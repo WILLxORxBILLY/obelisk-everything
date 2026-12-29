@@ -1,0 +1,14 @@
+one pair, real things: ready comparisons that make m = 2 k(m+1) k(m+2) + s(m) - k(m), in 120 records
+start (1, 1, 0): acts, mean shares, mean squared distance for each act: [(10, [0.337, 0.339, 0.324], 0.64), (100, [0.334, 0.333, 0.333], 0.65), (3000, [0.333, 0.333, 0.333], 0.66)]
+start (10, 1, 0): acts, mean shares, mean squared distance for each act: [(10, [0.525, 0.238, 0.237], 8.09), (100, [0.341, 0.329, 0.33], 0.77), (3000, [0.333, 0.333, 0.333], 0.67)]
+start (30, 2, 0): acts, mean shares, mean squared distance for each act: [(10, [0.725, 0.14, 0.135], 122.78), (100, [0.382, 0.309, 0.309], 2.67), (3000, [0.333, 0.333, 0.333], 0.69)]
+start (5, 5, 5): acts, mean shares, mean squared distance for each act: [(10, [0.333, 0.332, 0.334], 1.31), (100, [0.333, 0.333, 0.334], 0.73), (3000, [0.333, 0.333, 0.333], 0.67)]
+large start 3 : 1 : 0.5, after 150000 acts [6.931, 6.32, 6.249]: x² - y² = 8.10 (8), x² - z² = 9.00 (8.75)
+start (1, 1, 0): the growth law runs away at time 0.78539816; 1 / (2 × capacity of the ellipsoid with these half axes) = 0.78539816; π/4 = 0.78539816
+start (1, 2, 0): the growth law runs away at time 0.53912891; 1 / (2 × capacity of the ellipsoid with these half axes) = 0.53912891
+start (3, 1, 0.5): the growth law runs away at time 0.35564537; 1 / (2 × capacity of the ellipsoid with these half axes) = 0.35564537
+the time left, as a function on space through these ellipsoids, solves Laplace's equation: the miss at steps .16, .08, .04 is ['7.2e-04', '1.8e-04', '4.5e-05'], a quarter each time; far out, time left × 2 × distance = 1.0008
+growth law, 38 joined starts on two and three pairs that make [3, 6, 10, 12, 15, 20, 21, 30, 36] kinds: all kinds equally common in the end, largest miss 9e-16
+the process itself, two pairs, from a path of four: 10 kinds, after 60000 acts shares 0.0963 to 0.1035 (even: 0.1000)
+in rounds, all ready ones at once, from one x and one y, (x + y)/x never settles: [2.0, 0.4, 2.381, 0.4198, 2.3821, 0.4198, 2.3821, 0.4198, 2.3821]
+as Lean says

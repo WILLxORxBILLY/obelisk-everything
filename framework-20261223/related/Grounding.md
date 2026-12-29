@@ -511,6 +511,24 @@ Billy, Dec 29: "yes keep going. aggressively and rigorously. do a breakthrough".
 
 **Outcome.** Force. Complete for the statements above.
 
+### Run O. Which comparison goes next, if none is favoured?
+
+Billy, Dec 29: "keep going". Step 132.
+
+**Collision.** Two runs from one start can both be allowed, and one does x with y a thousand times more often than the other. So the rule does not say how common the kinds are.
+
+**Least repair.** Say how the next one is picked. The least that favours none is equal chance for each ready comparison. *Supplied.*
+
+**Report.**
+1. *Forced, one pair:* from any start with an x and a y, all three kinds end up equally common. [Lean, the process itself: `balance`]
+2. *Forced, every frame, large starts:* differences between two kinds that are other die out, and only even proportions last. [Lean: `differences_die`, `only_balance`] That all kinds end up even is then on paper.
+3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
+4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
+5. *The order matters for this.* In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
+6. *Limits:* the chance is supplied. More pairs are proved only for large starts. `.obl` has no word for chance or amounts, so there is no `.obl` file.
+
+**Outcome.** Force, given equal chance. Complete on one pair, in part for more.
+
 ---
 
 ## Where each earlier result stands
