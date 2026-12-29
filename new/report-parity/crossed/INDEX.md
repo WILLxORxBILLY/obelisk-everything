@@ -2,6 +2,16 @@
 
 [Result](README.md) · [Earlier future study](../futures/INDEX.md) · [Parent index](../INDEX.md)
 
+## Replay the entire study
+
+Use a full clone with the pinned source commits available, Lean 4.36.0 on PATH, Lean 4.15.0 for the framework files and the [archived language build](../FIRST-SESSION.md).
+
+~~~sh
+python3 -IB replay_all.py /path/to/obelisk-lang /path/to/4.15/bin/lean
+~~~
+
+[The runner](replay_all.py) and [combined log](logs/replay.txt) cover the complete study. The runner starts with a clean dictionary build, checks all three Lean logs and four enumerations, and replays all six native programs using the fresh build. Each native runner checks the JSON receipt, the Lean export and the companion proofs. The 134 original judgments must pass. Each of the 134 individual reversals must fail at the changed index. The raw certification limitation below applies throughout.
+
 ## Original statements and scope
 
 * [F13](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md) distinguishes a derivation from its meaning, preserves textual order and explicitly leaves operational disclosure open. [F14](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F14/text.md) makes equivalence depend on the required observations. [F15](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md) and [v6 recovery](../../../2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Recovery.lean#L6) test constancy on fibres.
@@ -84,3 +94,7 @@ LEAN415=/path/to/lean-4.15.0/bin/lean python3 -IB live/verify.py
 ~~~
 
 The second command takes `lean` 4.36.0 from PATH. The three clean builds contain 121, 24 and 18 local axiom reports respectively, excluding upstream and repeated dependencies in the integration replay.
+
+## The charged path
+
+[Signed realization](native/PATH.md) · [program](native/Path.obl) · [receipt](native/Path.json) · [certificate](native/Path.cert.lean) and [20 reports](native/Path.lean.log) · [GroupCross rebuild](native/PathGroup.lean.log) · [bridge](native/PathRows.lean) and [3 reports](native/PathRows.lean.log) · [runner](native/path.py) and [log](native/path.log). The ten native judgments and ten reversals verify the same one-edge discrepancy with charged words throughout. The raw export limitation applies.

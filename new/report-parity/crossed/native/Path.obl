@@ -1,0 +1,44 @@
+# Charged realization of the path D-X-Y-A. The word signs below
+# determine all comparisons by reversing the multiplication order.
+model Path {
+  port [p,q,r,s]
+  compare = [[0,1,0,1],[1,0,1,0],[0,1,0,0],[1,0,0,0]]
+}
+word X = word("iXI")
+word Y = word("iZZ")
+word A = word("iIX")
+word D = word("iZI")
+# X and A are silent. The crossed actor therefore remains X.
+word ML = enact(Y,X)
+word EL = enact(ML,A)
+word MR = enact(Y,A)
+word ER = enact(MR,X)
+word ratio = enact(EL,enact(ER,"inv"))
+case left = [X,Y,A,D,ML,EL]
+case right = [X,Y,A,D,MR,ER]
+case bank = [X,Y,A,D,ML,EL,MR,ER]
+read squares = [enact(enact(X,X),"sign"),enact(enact(Y,Y),"sign"),enact(enact(A,A),"sign"),enact(enact(D,D),"sign"),enact(enact(ML,ML),"sign"),enact(enact(EL,EL),"sign"),enact(enact(MR,MR),"sign"),enact(enact(ER,ER),"sign")]
+prove force([0,0,0,0,0,0,0,0],0,squares,1)
+read finalSigns = [enact(EL,"sign"),enact(ER,"sign"),enact(ratio,"sign")]
+prove force([0,0,1],0,finalSigns,1)
+prove force([0,0,1],1,finalSigns,0)
+
+# Pair order XY XA XD XM XE YA YD YM YE AD AM AE DM DE ME.
+read forwardL = [enact(enact(X,Y),"sign"),enact(enact(X,A),"sign"),enact(enact(X,D),"sign"),enact(enact(X,ML),"sign"),enact(enact(X,EL),"sign"),enact(enact(Y,A),"sign"),enact(enact(Y,D),"sign"),enact(enact(Y,ML),"sign"),enact(enact(Y,EL),"sign"),enact(enact(A,D),"sign"),enact(enact(A,ML),"sign"),enact(enact(A,EL),"sign"),enact(enact(D,ML),"sign"),enact(enact(D,EL),"sign"),enact(enact(ML,EL),"sign")]
+read backwardL = [enact(enact(Y,X),"sign"),enact(enact(A,X),"sign"),enact(enact(D,X),"sign"),enact(enact(ML,X),"sign"),enact(enact(EL,X),"sign"),enact(enact(A,Y),"sign"),enact(enact(D,Y),"sign"),enact(enact(ML,Y),"sign"),enact(enact(EL,Y),"sign"),enact(enact(D,A),"sign"),enact(enact(ML,A),"sign"),enact(enact(EL,A),"sign"),enact(enact(ML,D),"sign"),enact(enact(EL,D),"sign"),enact(enact(EL,ML),"sign")]
+read edgesL = other(forwardL,backwardL)
+read forwardR = [enact(enact(X,Y),"sign"),enact(enact(X,A),"sign"),enact(enact(X,D),"sign"),enact(enact(X,MR),"sign"),enact(enact(X,ER),"sign"),enact(enact(Y,A),"sign"),enact(enact(Y,D),"sign"),enact(enact(Y,MR),"sign"),enact(enact(Y,ER),"sign"),enact(enact(A,D),"sign"),enact(enact(A,MR),"sign"),enact(enact(A,ER),"sign"),enact(enact(D,MR),"sign"),enact(enact(D,ER),"sign"),enact(enact(MR,ER),"sign")]
+read backwardR = [enact(enact(Y,X),"sign"),enact(enact(A,X),"sign"),enact(enact(D,X),"sign"),enact(enact(MR,X),"sign"),enact(enact(ER,X),"sign"),enact(enact(A,Y),"sign"),enact(enact(D,Y),"sign"),enact(enact(MR,Y),"sign"),enact(enact(ER,Y),"sign"),enact(enact(D,A),"sign"),enact(enact(MR,A),"sign"),enact(enact(ER,A),"sign"),enact(enact(MR,D),"sign"),enact(enact(ER,D),"sign"),enact(enact(ER,MR),"sign")]
+read edgesR = other(forwardR,backwardR)
+read zero = other(edgesL,edgesL)
+read atDM = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0]
+prove force(zero,0,other(other(edgesL,edgesR),atDM),0)
+prove force(atDM,1,edgesL,1)
+prove force(atDM,1,edgesR,0)
+# XA is silent. XY, YA, XM and AM are active on both sides.
+read quiet = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read fires = [1,0,0,1,0,1,0,0,0,0,1,0,0,0,0]
+prove force(quiet,1,edgesL,0)
+prove force(quiet,1,edgesR,0)
+prove force(fires,1,edgesL,1)
+prove force(fires,1,edgesR,1)

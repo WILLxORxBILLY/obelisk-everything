@@ -11,7 +11,9 @@
 | Arbitrary signed right product in the dictionary | Exactly when the crossing actor has no active partner or squares to $-I$, in an active-product-closed collection |
 | A question on the trace in F21 | No. One plane, one bit and one common additional turn suffice even with preservation of every distinction |
 
-No rule selects a history or makes a new question compulsory. In particular the sign failure with a positive-square actor and the four-seed example are outside the bare one-pair charged-sign question.
+The [charged path](native/PATH.md) shows both sides in one calculation. Every input and product squares to $-I$. Both final words are $-iJJ$, yet comparing the retained intermediate with the same fourth input gives opposite answers. The two six-item comparison graphs differ by just one edge.
+
+This study adds no rule selecting a history or making a new question compulsory. In particular the sign failure with a positive-square actor and the four-seed example are outside the bare one-pair charged-sign question.
 
 In chronological order compare $L=[y,a]$ with $U=[a,T_a y]$ from target $x$, where $T_a x=x+B(x,a)a$. The order of application is opposite to the written order of functional composition. The original identity $T_a T_y=T_{T_a y}T_a$ equates the transformations on **all** targets. Every common subsequent word therefore gives the same profile. Any observation determined by that profile agrees forever.
 

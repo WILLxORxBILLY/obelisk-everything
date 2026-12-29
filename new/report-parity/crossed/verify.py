@@ -21,7 +21,7 @@ def show(rev, path):
     return subprocess.check_output(["git", "show", rev + ":" + path], cwd=HERE)
 
 
-def main(work):
+def main(work, modules):
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     check("version 4.36.0," in version, version)
     print(version)
@@ -61,7 +61,7 @@ def main(work):
         check(sha256(src).hexdigest() == digest, path)
         build(name, src)
     build("Future", show(BASE, "new/report-parity/futures/Future.lean"))
-    for name in sys.argv[1:] or sorted(f.stem for f in HERE.glob("*.lean")):
+    for name in modules or sorted(f.stem for f in HERE.glob("*.lean")):
         check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name), name)
         build(name, (HERE / (name + ".lean")).read_bytes(), True)
     print("PASS")
@@ -69,4 +69,4 @@ def main(work):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="crossed-") as temp:
-        main(Path(temp))
+        main(Path(temp), sys.argv[1:])
