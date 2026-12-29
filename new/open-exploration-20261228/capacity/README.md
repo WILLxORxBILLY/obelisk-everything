@@ -4,6 +4,8 @@
 
 **[The cost of further distinction](Budget.md)** Every irreversible step preserving future distinctions loses and gains a pair at every finite test horizon for finite menus and displays. One extra action suffices per step in the combined model. [Lean](Budget.lean)
 
+**[Can every preserving act create a new distinction?](Motion.md)** Reversible moves can force strict gains. All four combinations of strict gain and irreversible movement are possible. [Lean](Motion.lean)
+
 **[A forced first gain that blocks the next gain](Signed.md)** One of 135 questions preserves every currently attainable report. On one reply it makes a new distinction available. Protect that one too, and every further advance is forbidden. [Independent checks](Signed.py)
 
 This investigation separates occurrence, a change in what can be distinguished, and a change that no allowed word can undo. The [earlier return theorem](../preserve/README.md) applies when the cases are fixed continuations and the record is the displayed answer. The signed question here uses a different D4 problem with the original labels as cases.

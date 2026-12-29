@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Can preserving capacity require progress?](capacity/README.md)** A reversible escape is excluded at every step in one model. A forced gain blocks every subsequent advance in another.
+**[Can preserving capacity require progress?](capacity/README.md)** A reversible escape is excluded at every step in one model. A forced gain blocks every subsequent advance in another. [Four cases](capacity/Motion.md) · [Exact cost](capacity/Budget.md)
 
 **[Which distinctions must survive?](obligations/README.md)** A system can force 18 pairs apart without forcing a single nonconstant report. [Native turns](obligations/Two.obl) · [Uninterrupted survival](obligations/Survival.md) · [Permanent loss and recurrence](obligations/Recurrence.md)
 
