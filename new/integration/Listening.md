@@ -79,4 +79,4 @@ Cases 4 and 5 have the same multiset of commands. At every position they use ide
 
 ## 4. The next irreducible reduction
 
-Does the ordered positive construction on each target separately determine the missing bit **without identifying which firings occurred together**? For the specified eight-name menu, quantify over all pairs of finite words agreeing on the one-probe record and on both individual positive traces. Must their responses agree? This asks whether the common occurrence information used above can itself be dispensed with. No self-enactment or probability law follows from the existence of the monitor.
+**Resolved in [Triangle](Triangle.md).** Does the ordered positive construction on each target separately determine the missing bit **without identifying which firings occurred together**? For the specified eight-name menu, quantify over all pairs of finite words agreeing on the one-probe record and on both individual positive traces. Must their responses agree? This asks whether the common occurrence information used above can itself be dispensed with. No self-enactment or probability law follows from the existence of the monitor.

@@ -21,6 +21,12 @@ graph TD
   M -->|specified law| Q["Q joint ranks and marginal obstruction"]
   D["G00580 signed defect"] --> Q
   A --> B["Boundary universal peers"]
+  K --> Z["Swap gaps"]
+  ER["Entropy response"] --> Z
+  Z --> LS["Listening: odd membership class"]
+  LS --> TR["Triangle: three separate histories"]
+  S --> TR
+  LF["Four: local obstructions"] --> TR
   A --> H["Half reciprocal histories"]
   H --> N["N no later activation"]
   F --> N
@@ -110,3 +116,11 @@ The other changes limit what can be inferred about execution.
 * 8ac122a and b8ff79b, open-exploration generation/{README,Profile}.md. A response program on old coordinates can be available even when the operation never occurs. The membership calculation here uses occurrence data absent from old profiles. Cases 4 and 5 exclude a reduction to those profiles alone. Different domains preclude transferring the completion theorem directly.
 * 47652d2 report-parity operation/{FAIR,TOGETHER}.md. Shared positive syntax at different starting assignments can continue indefinitely. Here the starting table is fixed and the history varies. Even if an exhaustive future follows both cases 4 and 5, a common future cannot undo the original loss of the name distinction from profiles. Exhaustiveness supplies positive trees without specifying which past acts were shared.
 * 4b1d269 sparse/Observations.md uses cumulative suffixes for reversible tests. The suffixes here are required to be observable at every letter on both runs. The language and framework updates at 14 are contextual. The shared head remains a633699. No unpublished local work is used.
+
+## Observations [17](pins/17.tsv) and [18](pins/18.tsv)
+
+[Triangle](Triangle.md) removes the need for shared occurrence labels from Listening by using one extra positive target. [Triangle.lean](Triangle.lean) proves uniqueness under local overlap and checks the XOR specialization. [Four.lean](Four.lean) proves the three finite obstructions. The lifting to all duplicated trees, separate lower bound and unconditional bounds are written proofs.
+
+* e8ab650 algorithm-20261223/checks/lean/Chain.lean, turn_forced and production_forced. The forcing arguments use hypotheses including separation. Our formal space deliberately has a radical. The triangle decoder requires the stated linear turn and the sum law on the three current values. It does not invoke uniqueness of operations on nonseparating spaces.
+* 2f94afc and 8de10ac open-exploration generation/{Actors,Local}.md. Promotion of an arbitrary query and actual local realization are different tests. The triangle needs only an already positive product. This removes the preparation obstruction for this third target, leaving application of a common word and retention of named trees explicit.
+* [Updated four-lane inventory](pins/inventory-18.txt) from python3 inventory.py 18 includes these source revisions. The fourteen reported shared-boundary studies are still unverified.

@@ -1,6 +1,6 @@
 # Unresolved questions
 
-**First priority after [Listening](Listening.md)** — Can two separate positive traces replace a common occurrence log? [Seed cost](Cost.md) and minimum joint bank size are settled for the eight-name witness. Generalize to multiple redundant edges, where more than one invisible bit can survive. Determine which event information can be extracted from an actually retained positive construction alone.
+**First priority after [Triangle](Triangle.md)** — Can six separate positive histories determine the unconditional response on eight sites? Five fail and seven suffice. Three are optimal when only the ambiguity inside a one-probe fibre is in question. [Seed cost](Cost.md) and minimum joint bank size are settled for the eight-name witness. Generalize to multiple redundant edges, where more than one invisible bit can survive. Determine which event information can be extracted from an actually retained positive construction alone.
 
 1. Which subgroups of Hom(P,H) survive a restricted actor menu on the **original** ambient targets? Recomputing the radical in the span of a small menu can discard outside probes. On the star, AB, ABC and ABCD as available alphabets give kernels of size 1, 4 and 16. A state-dependent permission can destroy closure under composition altogether.
 2. Determine the least seed-word length realizing a specified shear. The proof by paired lifts and elimination is an existence proof. Minimum displacement rank, positive tree size and scheduled command count are different costs.

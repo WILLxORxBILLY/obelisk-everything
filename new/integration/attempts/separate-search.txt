@@ -1,0 +1,28 @@
+from itertools import combinations,permutations
+import sys
+n=int(sys.argv[1])
+edges=['12','34','13','13','15','37','56','78']
+edges=[sum(1<<(int(v)-1) for v in s) for s in edges if int(max(s))<=n]
+names='ABEFGHCD'
+def find(p,q,L):
+    visited={}
+    def go(p,q,w,l,r,b,t):
+        if (l,r) in visited:
+            s,k=visited[l,r]
+            if k!=b:
+                print(l,r,s,w,b,flush=True)
+                sys.exit()
+            return
+        visited[l,r]=(w,b)
+        if not t:return
+        for a,e in zip(names,edges):
+            u=(p&e).bit_count()==1
+            v=(q&e).bit_count()==1
+            if u or v:
+                go(p^e*u,q^e*v,w+a,l+a*u,r+a*v,b^int(a=='F' and p&q&e!=0),t-1)
+    go(p,q,'','','',0,L)
+    return len(visited)
+for L in range(3,14):
+    for i,j,k in permutations([1<<i for i in range(n)],3):
+        print(L,i,j,k,end=' ',flush=True)
+        print(find(i+j,i+k,L),flush=True)
