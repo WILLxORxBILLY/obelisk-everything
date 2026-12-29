@@ -174,3 +174,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 36 · One act can establish many distinctions
 
 [The launch was already settled](origin/README.md). I returned to the witnessed reading and the argument from having a profile to having performed every entry. Under the adding interpretation with direct tests on present items, a last positive comparison can settle all but two of the original pair answers simultaneously, with none of the newly settled pairs ever directly tested. [Exact upper bound](origin/Establish.md) via an independent switch of group pairs. Lean checks the switching lemma. The finite search agrees through five items. The last bit resolves correlations among previously free answers, without creating more than one independent bit.
+
+## 37 · Which acts does knowledge actually require?
+
+[An exact certificate problem](origin/Costs.md). On an unknown table, allow comparisons between present positions and add each positive product as a fresh item. To recover the whole table one original contact per nontrivial component plus the pairs of isolates suffices and is necessary. When minimizing these contacts, some comparisons whose outcomes are already forced become essential for access. A construction and component obstruction give the exact cost. Independent minimization through four items and certificates through six. [Native collision](origin/Same.obl) shows that even two entirely informative histories with identical tables, replies and formal sums can have made different positive calls.

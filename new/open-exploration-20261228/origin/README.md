@@ -2,6 +2,8 @@
 
 [One act settling many old comparisons](Establish.md) · [General switching lemma](Switch.lean) · [Native test](Last.obl) · [Independent search](Establish.py)
 
+**[Which pairs must meet?](Costs.md)** One call on original items can suffice in a connected table. Making use of a known answer can require a further act. [Native collision](Same.obl) · [Cost checks](Costs.py)
+
 **An actual comparison can force other answers the expression has never directly tested.** In the four-item example one positive comparison settles four old questions at once. One of those answers is positive. None of those four pairs was directly compared. That is a concrete limit on inferring a history from a complete set of answers.
 
 ## Starting point

@@ -1,0 +1,24 @@
+# Path a--b--c--x. First two calls ab,bc. Last three ax,bx,cx.
+# Two possible third calls (a+b,c) or (a,b+c).
+model Same {
+  port [a,b,c,x]
+  compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+u = turn(a,b)
+v = turn(b,c)
+case left = [u,a]
+case right = [c,v]
+case product = [turn(u,c),turn(a,v)]
+read choice = [0,1]
+read one = [1,1]
+read here = [compare(a,product),compare(b,product),compare(c,product),compare(x,product)]
+read which = compare(a,left)
+prove force(choice,0,compare(c,left),1)
+prove force(choice,1,compare(a,right),1)
+prove force(one,1,compare(a,product),1)
+prove force(one,1,compare(b,product),0)
+prove force(one,1,compare(c,product),1)
+prove force(one,1,compare(x,product),1)
+prove covers(one,here)
+refute covers(here,choice)
+prove covers(which,choice)
