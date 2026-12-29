@@ -9,6 +9,7 @@ export LEAN_PATH="$tmp"
 (cd ../occurrence && "$L" -o "$tmp/Majority.olean" Majority.lean)
 (cd ../preserve && "$L" -o "$tmp/Antichain.olean" Antichain.lean)
 "$L" Survival.lean
+"$L" Recurrence.lean
 git show d92abba426b55635cc47e15e88d22c280556e9bf:3-studies/otherness/gamma-necessity-01a2913b/Obligation.lean > "$tmp/Obligation.lean"
 unset LEAN_PATH
 lean --version
@@ -17,4 +18,5 @@ lean Components.lean
 python3 -B Records.py
 python3 -B Independent.py
 python3 -B Survival.py
+python3 -B Recurrence.py
 python3 -B ../occurrence/cases.py "$tmp"

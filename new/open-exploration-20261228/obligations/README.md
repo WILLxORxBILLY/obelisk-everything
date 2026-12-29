@@ -2,6 +2,8 @@
 
 **No universal choice of what to retain follows from comparison and preservation alone.** There can still be differences that every functioning record must retain. These two statements hold together in the same nine-state system below.
 
+**[Can a distinction disappear forever?](Recurrence.md)** Every finite sequence of actions can recur on histories with opposite outcomes for every distinguishable pair of continuations. [Lean revival test](Recurrence.lean)
+
 **[Same display and actions, incompatible futures](Survival.md)** A set of named tests can stay distinct forever exactly when their probes fail to span the whole space. [Lean thresholds](Survival.lean) · [Native check](Choice.obl)
 
 **[Classification for all fixed turn networks](Components.md)** Every reusable record on one orbit keeps a set of whole components. Across orbits, minimizing live storage becomes a weighted covering problem. [Lean](Components.lean)
