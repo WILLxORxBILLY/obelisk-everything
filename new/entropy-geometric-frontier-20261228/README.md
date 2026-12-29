@@ -8,6 +8,8 @@
 
 **Deterministic returns** · [One binary test for 512 to one](sweep/README.md) · [Full proof](sweep/Sweep.pdf) · [4,096-turn witness](sweep/optimal/commands.txt)
 
+**Execution theorem** · [What forces the weights and where the inference fails](execution/README.md) · [Proof and controls](execution/Execution.pdf) · [Local selector](execution/ring.py)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
