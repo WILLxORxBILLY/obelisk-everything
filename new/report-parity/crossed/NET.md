@@ -38,3 +38,7 @@ Thus, for $ij=01$ and $k=2$ on six sites, test $01$, $23$, $24$, $25$ and $02,02
 If two letters fix the starting class, their conjugate does too, by C. Thus the star on the outside sites suffices for all disjoint letters. The same conjugation carries the double test to every active letter by changing the outside site and exchanging the two endpoints. All squares therefore fix the starting class. They commute with every letter by C alone. Every class is reached by a prefix, so every square is identity everywhere. This proves K, and the previous argument applies. Necessity follows because every tested word returns the target. See [ReturnTest.everywhere](Return.lean) and [Probes.exact_test](Probes.lean).
 
 These results characterize when an observation discards history. They do not require any observation to do so. In particular a stored comparison parity can satisfy K and the return tests but violate C.
+
+## Two returns suffice
+
+[The family criterion](RETURNS-LOWER.md) determines exactly which return words suffice, still assuming C. It also gives the minimum number, total length and longest length in a pair. The pair `02 02 01 23 34` and `45` has minimum total length six. The pair `02 02 01 23` and `23 34 45` minimizes the maximum length at four. [Both equivalences](Certificates.lean) are verified in Lean, including the reduction to the five initial probes. The [native experiment](native/TWORETURNS.md) checks the unsigned actions of both pairs.

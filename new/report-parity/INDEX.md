@@ -96,3 +96,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Silent inputs and retained preparations](crossed/state/SILENT.md)
 
 [Classification for arbitrary views of unordered swaps](crossed/NET.md) · [Native support witness](crossed/native/NET.md)
+
+[Minimum return families on the six sites](crossed/RETURNS-LOWER.md) · [Native permutation tests](crossed/native/TWORETURNS.md)

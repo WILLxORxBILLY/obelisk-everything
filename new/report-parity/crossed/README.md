@@ -58,3 +58,5 @@ With [silent initial comparisons included](state/SILENT.md) and actor preparatio
 ## Arbitrary views on the fifteen unsigned actors
 
 [Length, permutation and the starting target](NET.md) gives a classification for the full transposition alphabet. If every distinction survives a common letter, contextual crossing equality holds exactly for views determined by word length and net permutation. Five return tests at the start, together with contextual crossing, force dependence on the final target alone even without assuming preservation.
+
+[Two return tests suffice](RETURNS-LOWER.md) if longer tests are allowed. On the six sites starting at 01, compare each of `02 02 01 23 34` and `45` with the empty word under every suffix. Together with contextual crossing equality this is equivalent to endpoint dependence. Two is the least possible number of such tests, and six is the least total length.

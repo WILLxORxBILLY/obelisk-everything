@@ -65,3 +65,9 @@ With Lean 4.36.0 restore the native command above substituting `native/worlds.py
 | [Support](Support.lean) | A crossing-invariant bit that loses distinctions | [6](logs/Support.log) |
 
 [Native scope](native/NET.md) · [program](native/Net.obl) · [receipt](native/Net.json) · [certificate](native/Net.cert.lean) with [17 reports](native/Net.lean.log) · rebuilt [Future](native/NetFuture.lean.log) and [Net](native/NetTheorem.lean.log) · [bridge](native/NetRows.lean) and [3 reports](native/NetRows.lean.log) · [runner](native/net.py) and [log](native/net.log). Use the command above with `native/net.py`. All 14 judgments pass and all 14 reversals fail. The same raw export limitation applies.
+
+## Minimum return families on the six sites
+
+[Criterion and sharp bounds](RETURNS-LOWER.md) · [search](returns.py) · [log and explicit equalities](logs/returns.txt). The general family classification and lower bounds are proved by hand. Run `python3 -IB returns.py`. [Cover](Cover.lean) with [6 reports](logs/Cover.log) derives injectivity for letters occurring in an identity-permutation return that preserves the starting row. [Two](Two.lean) with [5 reports](logs/Two.log) propagates the result on these sites and proves the cancellation test. [Certificates](Certificates.lean) with [2 reports](logs/Certificates.log) proves the equivalence for each pair by checking ten word identities. Included in the [clean build](logs/all.txt) with `python3 -IB verify.py`.
+
+[Native scope](native/TWORETURNS.md) · [program](native/TwoReturns.obl) · [receipt](native/TwoReturns.json) · [certificate](native/TwoReturns.cert.lean) with [118 reports](native/TwoReturns.lean.log) · [runner](native/tworeturns.py) and [log](native/tworeturns.log). Use the command above with `native/tworeturns.py`. All 37 judgments pass and all 37 reversals fail. The same raw export limitation applies.

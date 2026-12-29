@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+f631846180fb5f78ad759a142f13216c315439d9ef90375039120e6dec40d93f  TwoReturns.obl
+3c9179ce8f4ee7fc7f9201754e7a3b54cfcd4baee9771bc6fd1c763b6af92a87  TwoReturns.json
+TwoReturns exit 0. 37 judgments. All 37 single reversals returned 2 at the changed index.
+c482799430eeedb8178395bb519c62fe71003addba8858ec8279b1026daaed86  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+569f9fc5505959f4c9fa5b71b0eb79c9002d1d679620ce982531562ee74ef639  TwoReturns.cert.lean
+84b31ef257c4b2194ecb0621c7bbc92142f290587f6d664761f9bb345968fd84  TwoReturns.lean.log
+Lean exit 0 for TwoReturnsCert. 118 axiom reports, all standard or empty.
+w 02 02 01 23 -> 103245 order 2 images 01 13 12 14 15 03 02 04 05 23 34 35 24 25 45
+v 23 34 45 -> 015234 order 4 images 01 05 02 03 04 15 12 13 14 25 35 45 23 24 34
+u 02 02 01 23 34 -> 104235 order 6 images 01 14 12 13 15 04 02 03 05 24 34 45 23 25 35
+t 45 -> 012354 order 2 images 01 02 03 05 04 12 13 15 14 23 25 24 35 34 45
+w v generate all 48 permutations stabilizing the unordered pair {0,1}.
+u t generate all 48 permutations stabilizing the unordered pair {0,1}.
+PASS

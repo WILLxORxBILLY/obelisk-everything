@@ -1,0 +1,208 @@
+# Labels from Six.Incidence. The six sites are L,R,L+R,B,C,B+C.
+model TwoReturns {
+  port [L,R,B,C]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+I = other(L,L)
+e01 = other(L,R)
+e02 = other(R,I)
+e03 = other(L,B)
+e04 = other(L,C)
+e05 = other(L,other(B,C))
+e12 = other(L,I)
+e13 = other(R,B)
+e14 = other(R,C)
+e15 = other(R,other(B,C))
+e23 = other(e01,B)
+e24 = other(e01,C)
+e25 = other(e01,other(B,C))
+e34 = other(B,C)
+e35 = other(C,I)
+e45 = other(B,I)
+case edges = [e01,e02,e03,e04,e05,e12,e13,e14,e15,e23,e24,e25,e34,e35,e45]
+read none = compare(I,edges)
+prove perp([compare(L,edges),compare(R,edges),compare(B,edges),compare(C,edges)])
+
+# Chronological 02 02 01 23
+w01 = turn(e23,turn(e01,turn(e02,turn(e02,e01))))
+w02 = turn(e23,turn(e01,turn(e02,turn(e02,e02))))
+w03 = turn(e23,turn(e01,turn(e02,turn(e02,e03))))
+w04 = turn(e23,turn(e01,turn(e02,turn(e02,e04))))
+w05 = turn(e23,turn(e01,turn(e02,turn(e02,e05))))
+w12 = turn(e23,turn(e01,turn(e02,turn(e02,e12))))
+w13 = turn(e23,turn(e01,turn(e02,turn(e02,e13))))
+w14 = turn(e23,turn(e01,turn(e02,turn(e02,e14))))
+w15 = turn(e23,turn(e01,turn(e02,turn(e02,e15))))
+w23 = turn(e23,turn(e01,turn(e02,turn(e02,e23))))
+w24 = turn(e23,turn(e01,turn(e02,turn(e02,e24))))
+w25 = turn(e23,turn(e01,turn(e02,turn(e02,e25))))
+w34 = turn(e23,turn(e01,turn(e02,turn(e02,e34))))
+w35 = turn(e23,turn(e01,turn(e02,turn(e02,e35))))
+w45 = turn(e23,turn(e01,turn(e02,turn(e02,e45))))
+case w = [w01,w02,w03,w04,w05,w12,w13,w14,w15,w23,w24,w25,w34,w35,w45]
+case wGoal = [e01,e13,e12,e14,e15,e03,e02,e04,e05,e23,e34,e35,e24,e25,e45]
+prove force(none,0,other(compare(L,w),compare(L,wGoal)),0)
+prove force(none,0,other(compare(R,w),compare(R,wGoal)),0)
+prove force(none,0,other(compare(B,w),compare(B,wGoal)),0)
+prove force(none,0,other(compare(C,w),compare(C,wGoal)),0)
+read wBase = other(w01,e01)
+prove force(I,0,wBase,0)
+
+# Reapply to the actual fifteen outputs.
+case w2 = [turn(e23,turn(e01,turn(e02,turn(e02,w01)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w02)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w03)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w04)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w05)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w12)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w13)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w14)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w15)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w23)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w24)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w25)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w34)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w35)))),
+turn(e23,turn(e01,turn(e02,turn(e02,w45))))]
+prove force(none,0,other(compare(L,w2),compare(L,edges)),0)
+prove force(none,0,other(compare(R,w2),compare(R,edges)),0)
+prove force(none,0,other(compare(B,w2),compare(B,edges)),0)
+prove force(none,0,other(compare(C,w2),compare(C,edges)),0)
+
+# Chronological 23 34 45
+v01 = turn(e45,turn(e34,turn(e23,e01)))
+v02 = turn(e45,turn(e34,turn(e23,e02)))
+v03 = turn(e45,turn(e34,turn(e23,e03)))
+v04 = turn(e45,turn(e34,turn(e23,e04)))
+v05 = turn(e45,turn(e34,turn(e23,e05)))
+v12 = turn(e45,turn(e34,turn(e23,e12)))
+v13 = turn(e45,turn(e34,turn(e23,e13)))
+v14 = turn(e45,turn(e34,turn(e23,e14)))
+v15 = turn(e45,turn(e34,turn(e23,e15)))
+v23 = turn(e45,turn(e34,turn(e23,e23)))
+v24 = turn(e45,turn(e34,turn(e23,e24)))
+v25 = turn(e45,turn(e34,turn(e23,e25)))
+v34 = turn(e45,turn(e34,turn(e23,e34)))
+v35 = turn(e45,turn(e34,turn(e23,e35)))
+v45 = turn(e45,turn(e34,turn(e23,e45)))
+case v = [v01,v02,v03,v04,v05,v12,v13,v14,v15,v23,v24,v25,v34,v35,v45]
+case vGoal = [e01,e05,e02,e03,e04,e15,e12,e13,e14,e25,e35,e45,e23,e24,e34]
+prove force(none,0,other(compare(L,v),compare(L,vGoal)),0)
+prove force(none,0,other(compare(R,v),compare(R,vGoal)),0)
+prove force(none,0,other(compare(B,v),compare(B,vGoal)),0)
+prove force(none,0,other(compare(C,v),compare(C,vGoal)),0)
+read vBase = other(v01,e01)
+prove force(I,0,vBase,0)
+
+# Reapply to the actual fifteen outputs.
+case v4 = [turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v01))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v02))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v03))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v04))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v05))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v12))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v13))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v14))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v15))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v23))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v24))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v25))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v34))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v35))))))))),
+turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,turn(e45,turn(e34,turn(e23,v45)))))))))]
+prove force(none,0,other(compare(L,v4),compare(L,edges)),0)
+prove force(none,0,other(compare(R,v4),compare(R,edges)),0)
+prove force(none,0,other(compare(B,v4),compare(B,edges)),0)
+prove force(none,0,other(compare(C,v4),compare(C,edges)),0)
+
+# Chronological 02 02 01 23 34 (primed w).
+u01 = turn(e34,w01)
+u02 = turn(e34,w02)
+u03 = turn(e34,w03)
+u04 = turn(e34,w04)
+u05 = turn(e34,w05)
+u12 = turn(e34,w12)
+u13 = turn(e34,w13)
+u14 = turn(e34,w14)
+u15 = turn(e34,w15)
+u23 = turn(e34,w23)
+u24 = turn(e34,w24)
+u25 = turn(e34,w25)
+u34 = turn(e34,w34)
+u35 = turn(e34,w35)
+u45 = turn(e34,w45)
+case u = [u01,u02,u03,u04,u05,u12,u13,u14,u15,u23,u24,u25,u34,u35,u45]
+case uGoal = [e01,e14,e12,e13,e15,e04,e02,e03,e05,e24,e34,e45,e23,e25,e35]
+prove force(none,0,other(compare(L,u),compare(L,uGoal)),0)
+prove force(none,0,other(compare(R,u),compare(R,uGoal)),0)
+prove force(none,0,other(compare(B,u),compare(B,uGoal)),0)
+prove force(none,0,other(compare(C,u),compare(C,uGoal)),0)
+read uBase = other(u01,e01)
+prove force(I,0,uBase,0)
+
+# Reapply to the actual fifteen outputs.
+case u6 = [turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u01))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u02))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u03))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u04))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u05))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u12))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u13))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u14))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u15))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u23))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u24))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u25))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u34))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u35))))))))))))))))))))))))),
+turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,turn(e34,turn(e23,turn(e01,turn(e02,turn(e02,u45)))))))))))))))))))))))))]
+prove force(none,0,other(compare(L,u6),compare(L,edges)),0)
+prove force(none,0,other(compare(R,u6),compare(R,edges)),0)
+prove force(none,0,other(compare(B,u6),compare(B,edges)),0)
+prove force(none,0,other(compare(C,u6),compare(C,edges)),0)
+
+# Chronological 45 (primed v).
+t01 = turn(e45,e01)
+t02 = turn(e45,e02)
+t03 = turn(e45,e03)
+t04 = turn(e45,e04)
+t05 = turn(e45,e05)
+t12 = turn(e45,e12)
+t13 = turn(e45,e13)
+t14 = turn(e45,e14)
+t15 = turn(e45,e15)
+t23 = turn(e45,e23)
+t24 = turn(e45,e24)
+t25 = turn(e45,e25)
+t34 = turn(e45,e34)
+t35 = turn(e45,e35)
+t45 = turn(e45,e45)
+case t = [t01,t02,t03,t04,t05,t12,t13,t14,t15,t23,t24,t25,t34,t35,t45]
+case tGoal = [e01,e02,e03,e05,e04,e12,e13,e15,e14,e23,e25,e24,e35,e34,e45]
+prove force(none,0,other(compare(L,t),compare(L,tGoal)),0)
+prove force(none,0,other(compare(R,t),compare(R,tGoal)),0)
+prove force(none,0,other(compare(B,t),compare(B,tGoal)),0)
+prove force(none,0,other(compare(C,t),compare(C,tGoal)),0)
+read tBase = other(t01,e01)
+prove force(I,0,tBase,0)
+
+# Reapply to the actual fifteen outputs.
+case t2 = [turn(e45,t01),
+turn(e45,t02),
+turn(e45,t03),
+turn(e45,t04),
+turn(e45,t05),
+turn(e45,t12),
+turn(e45,t13),
+turn(e45,t14),
+turn(e45,t15),
+turn(e45,t23),
+turn(e45,t24),
+turn(e45,t25),
+turn(e45,t34),
+turn(e45,t35),
+turn(e45,t45)]
+prove force(none,0,other(compare(L,t2),compare(L,edges)),0)
+prove force(none,0,other(compare(R,t2),compare(R,edges)),0)
+prove force(none,0,other(compare(B,t2),compare(B,edges)),0)
+prove force(none,0,other(compare(C,t2),compare(C,edges)),0)
