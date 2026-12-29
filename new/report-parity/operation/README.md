@@ -11,3 +11,5 @@ The starting comparison table determines what can be made. An actual history tel
 [One common act is enough](BOUNDARY.md) for indefinite ambiguity. If the two answers permit disjoint first acts, one performed act is already decisive.
 
 [Exactly how close is a revealing act?](COST.md) The shortest separating history has a graph distance formula. Its cost never increases after a finite prefix. There can still be infinite histories in which it never happens.
+
+[Only one independent choice remains](LAST.md) after a shared prefix of 44 fresh acts. This narrows all possible ten-role tables to exactly two. Their intrinsic bits are opposite.

@@ -1,0 +1,200 @@
+# Input bank indices 0..9 in the order of Ten.initial. Both sides
+# append the very same 44 ordered products, then test two differences.
+model Last {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+AC = produce(A,C)
+AD = produce(A,D)
+AE = produce(A,E)
+BC = produce(B,C)
+BD = produce(B,D)
+BE = produce(B,E)
+CD = produce(C,D)
+CE = produce(C,E)
+DE = produce(D,E)
+L10 = produce(D,C)
+L11 = produce(E,C)
+L12 = produce(E,D)
+L13 = produce(AC,AB)
+L14 = produce(AD,AB)
+L15 = produce(AD,AC)
+L16 = produce(BC,C)
+L17 = produce(BC,AB)
+L18 = produce(BC,AC)
+L19 = produce(BE,E)
+L20 = produce(BE,BC)
+L21 = produce(CD,C)
+L22 = produce(CD,D)
+L23 = produce(CD,AC)
+L24 = produce(CD,AD)
+L25 = produce(CE,C)
+L26 = produce(CE,AC)
+L27 = produce(CE,BC)
+L28 = produce(CE,BE)
+L29 = produce(CE,CD)
+L30 = produce(L10,AC)
+L31 = produce(L10,CE)
+L32 = produce(L11,BC)
+L33 = produce(L12,BE)
+L34 = produce(L13,CD)
+L35 = produce(L13,CE)
+L36 = produce(L14,D)
+L37 = produce(L14,BC)
+L38 = produce(L14,L10)
+L39 = produce(L14,L12)
+L40 = produce(L15,D)
+L41 = produce(L15,L12)
+L42 = produce(L16,AB)
+L43 = produce(L17,L10)
+L44 = produce(L17,L11)
+L45 = produce(L18,BE)
+L46 = produce(L20,L10)
+L47 = produce(L20,L15)
+L48 = produce(L21,L19)
+L49 = produce(L22,BC)
+L50 = produce(L22,L20)
+L51 = produce(L25,L19)
+L52 = produce(L28,L14)
+L53 = produce(L31,AD)
+read actsL = [compare(D,C),
+  compare(E,C),
+  compare(E,D),
+  compare(AC,AB),
+  compare(AD,AB),
+  compare(AD,AC),
+  compare(BC,C),
+  compare(BC,AB),
+  compare(BC,AC),
+  compare(BE,E),
+  compare(BE,BC),
+  compare(CD,C),
+  compare(CD,D),
+  compare(CD,AC),
+  compare(CD,AD),
+  compare(CE,C),
+  compare(CE,AC),
+  compare(CE,BC),
+  compare(CE,BE),
+  compare(CE,CD),
+  compare(L10,AC),
+  compare(L10,CE),
+  compare(L11,BC),
+  compare(L12,BE),
+  compare(L13,CD),
+  compare(L13,CE),
+  compare(L14,D),
+  compare(L14,BC),
+  compare(L14,L10),
+  compare(L14,L12),
+  compare(L15,D),
+  compare(L15,L12),
+  compare(L16,AB),
+  compare(L17,L10),
+  compare(L17,L11),
+  compare(L18,BE),
+  compare(L20,L10),
+  compare(L20,L15),
+  compare(L21,L19),
+  compare(L22,BC),
+  compare(L22,L20),
+  compare(L25,L19),
+  compare(L28,L14),
+  compare(L31,AD)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,actsL,1)
+read finishL = [compare(C,AC),compare(C,BE)]
+prove force([1,0],1,finishL,1)
+prove force([1,0],0,finishL,0)
+R10 = produce(B,C)
+R11 = produce(E,C)
+R12 = produce(E,B)
+R13 = produce(BD,AB)
+R14 = produce(AD,AB)
+R15 = produce(AD,BD)
+R16 = produce(BC,C)
+R17 = produce(BC,AB)
+R18 = produce(BC,BD)
+R19 = produce(CE,E)
+R20 = produce(CE,BC)
+R21 = produce(D,C)
+R22 = produce(D,B)
+R23 = produce(D,BD)
+R24 = produce(D,AD)
+R25 = produce(CD,C)
+R26 = produce(CD,BD)
+R27 = produce(CD,BC)
+R28 = produce(CD,CE)
+R29 = produce(CD,D)
+R30 = produce(R10,BD)
+R31 = produce(R10,CD)
+R32 = produce(R11,BC)
+R33 = produce(R12,CE)
+R34 = produce(R13,D)
+R35 = produce(R13,CD)
+R36 = produce(R14,B)
+R37 = produce(R14,BC)
+R38 = produce(R14,R10)
+R39 = produce(R14,R12)
+R40 = produce(R15,B)
+R41 = produce(R15,R12)
+R42 = produce(R16,AB)
+R43 = produce(R17,R10)
+R44 = produce(R17,R11)
+R45 = produce(R18,CE)
+R46 = produce(R20,R10)
+R47 = produce(R20,R15)
+R48 = produce(R21,R19)
+R49 = produce(R22,BC)
+R50 = produce(R22,R20)
+R51 = produce(R25,R19)
+R52 = produce(R28,R14)
+R53 = produce(R31,AD)
+read actsR = [compare(B,C),
+  compare(E,C),
+  compare(E,B),
+  compare(BD,AB),
+  compare(AD,AB),
+  compare(AD,BD),
+  compare(BC,C),
+  compare(BC,AB),
+  compare(BC,BD),
+  compare(CE,E),
+  compare(CE,BC),
+  compare(D,C),
+  compare(D,B),
+  compare(D,BD),
+  compare(D,AD),
+  compare(CD,C),
+  compare(CD,BD),
+  compare(CD,BC),
+  compare(CD,CE),
+  compare(CD,D),
+  compare(R10,BD),
+  compare(R10,CD),
+  compare(R11,BC),
+  compare(R12,CE),
+  compare(R13,D),
+  compare(R13,CD),
+  compare(R14,B),
+  compare(R14,BC),
+  compare(R14,R10),
+  compare(R14,R12),
+  compare(R15,B),
+  compare(R15,R12),
+  compare(R16,AB),
+  compare(R17,R10),
+  compare(R17,R11),
+  compare(R18,CE),
+  compare(R20,R10),
+  compare(R20,R15),
+  compare(R21,R19),
+  compare(R22,BC),
+  compare(R22,R20),
+  compare(R25,R19),
+  compare(R28,R14),
+  compare(R31,AD)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,actsR,1)
+read finishR = [compare(C,BD),compare(C,CE)]
+prove force([1,0],1,finishR,0)
+prove force([1,0],0,finishR,1)

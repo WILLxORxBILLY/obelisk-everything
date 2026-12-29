@@ -202,3 +202,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The exact first-act boundary for disclosure by performed acts](operation/BOUNDARY.md)
 
 [Shortest history distinguishing any two tables, with reuse and disconnected inputs](operation/COST.md)
+
+[Optimal 44-act prefix leaving just the intrinsic bit undecided](operation/LAST.md)
