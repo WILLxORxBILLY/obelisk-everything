@@ -35,3 +35,7 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [Optimality argument](SUITE.md) · [174 comparisons](comparisons.tsv) · [independent saturation and rank check](suite.py) · [log](logs/suite.txt). Run `python3 -IB suite.py`. The adaptive lower bounds and minimum costs are paper proofs, with the ranks and the finite lists checked in Python.
 
 [Native projection](native/TAGS.md) · [source](native/Tags.obl) · [receipt](native/Tags.json) · [certificate](native/Tags.cert.lean) and [71 reports](native/Tags.lean.log) · [bridge](native/TagsRows.lean) and [5 reports](native/TagsRows.lean.log) · [log](native/tags.log). Use the same native command with `native/tags.py`. All 14 judgments passed and 14 single reversals failed. The same raw export limitation applies.
+
+## Four short comparisons
+
+[Proof and minimum costs](CYCLE-SUITE.md) · [short tests](Short.lean) and [5 reports](logs/Short.log) · [clean build](logs/short.txt) with `python3 -IB verify.py Short`. [Check of 16 cases](cycle_suite.py) and [results](logs/cycle_suite.txt) from `python3 -IB cycle_suite.py`. Lean proves equivalence with carrying under cyclic return. The adaptive lower bound and classification of smallest refinements preserving the sign are paper proofs.
