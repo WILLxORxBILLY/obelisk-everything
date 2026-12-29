@@ -1,0 +1,10 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+7c571e28619e2c054668b086bf30592e7d3785e1b144f30982157f4017798d71  Phase.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false Phase.lean
+'Phase.common_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.idle_iff' does not depend on any axioms
+'Phase.forget' does not depend on any axioms
+'Phase.potentials' depends on axioms: [propext]
+'Phase.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
