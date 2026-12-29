@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[What can a single actual comparison establish?](origin/README.md)** One act can settle all but two original pair answers at once. [Sharp bound](origin/Establish.md) · [Native test](origin/Last.obl)
+**[What can a single actual comparison establish?](origin/README.md)** One act can settle all but two original pair answers at once. [Sharp bound](origin/Establish.md) · [Native test](origin/Last.obl) · [When the probe is itself a history](origin/Triple.md)
 
 **[Can continued existence force preservation?](existence/README.md)** Four histories return to exactly the same slot values. Keeping them going requires remembering which first send occurred. [First choice theorem](existence/First.md) · [Lean](existence/First.lean) · [Self-produced contacts](existence/Fresh.md) · [Legal alternatives](existence/Gamma.md) · [Six-site ring](existence/Hexagon.md)
 

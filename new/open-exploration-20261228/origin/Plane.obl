@@ -1,0 +1,26 @@
+# Both minimal histories-as-probes models. x=f or e+f. Table parameter f*f = k e.
+model Plane { case 4 }
+read k = [0,1,0,1]
+read a = [0,0,1,1]
+read b = [1,1,1,1]
+read one = [1,1,1,1]
+# x=(a,b) in basis e,f. Product (a,b)(c,d)=(ac + k bd,ad+bc).
+read secondE = other(change(a,a),change(k,change(b,b)))
+read secondF = other(change(a,b),change(b,a))
+read thirdF = other(change(secondE,b),change(secondF,a))
+# Turn by e gives x+e
+read p = other(a,one)
+read mateE = other(change(p,p),change(k,change(b,b)))
+read mateF = other(change(p,b),change(b,p))
+read mateThird = other(change(mateE,b),change(mateF,p))
+read pair = other(change(p,b),change(a,b))
+read diff = other(thirdF,mateThird)
+prove force(one,1,pair,1)
+prove force(one,1,secondF,0)
+prove force(one,1,mateF,0)
+prove force(one,1,diff,1)
+prove force(a,0,thirdF,"free")
+prove force(a,1,thirdF,"free")
+refute covers([a,b,pair,secondF],thirdF)
+prove covers([a,thirdF],k)
+prove covers([k,thirdF],a)

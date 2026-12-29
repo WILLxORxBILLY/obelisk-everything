@@ -178,3 +178,9 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 37 · Which acts does knowledge actually require?
 
 [An exact certificate problem](origin/Costs.md). On an unknown table, allow comparisons between present positions and add each positive product as a fresh item. To recover the whole table one original contact per nontrivial component plus the pairs of isolates suffices and is necessary. When minimizing these contacts, some comparisons whose outcomes are already forced become essential for access. A construction and component obstruction give the exact cost. Independent minimization through four items and certificates through six. [Native collision](origin/Same.obl) shows that even two entirely informative histories with identical tables, replies and formal sums can have made different positive calls.
+
+## 38 · Test literal self-representation
+
+[Repetition theorem](origin/Triple.md). Grant the F22 converse for the whole linear grammar on the full domain of history words with F2 reciprocity and self-silence. A positive word and its turn by the origin give the same view once and twice, then opposite views on their third repetitions. The zero row forces a permanently silent continuation in this view. Lean checks both for arbitrary words. No execution is assumed compulsory.
+
+[Two possible products](origin/Laws.md). Concatenation induces bilinear associative multiplication. The turn about the empty-word row rules out an invariant product even though it preserves the entire unmarked comparison table and fixes the origin. Mark a positive partner too. Exactly two laws respect every remaining linear comparison symmetry, in any finite dimension. They disagree on the threefold answer. Checked by enumerating all candidate tensors in dimensions two and four. The domain condition is stronger than encoded probes, and the two laws are consistency witnesses only.
