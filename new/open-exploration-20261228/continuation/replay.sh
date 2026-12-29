@@ -1,6 +1,9 @@
 set -eu
 : "${B:?Set B per ../REPLAY.md}"
 lean --version
-lean -DwarningAsError=true End.lean
+export LEAN_PATH="$(mktemp -d)"
+lean -DwarningAsError=true -o "$LEAN_PATH/End.olean" End.lean
+lean -DwarningAsError=true Monitor.lean
 python3 --version
+python3 -B Check.py
 python3 -B ../occurrence/cases.py "$(mktemp -d)"
