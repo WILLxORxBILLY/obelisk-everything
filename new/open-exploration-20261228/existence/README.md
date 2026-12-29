@@ -2,6 +2,8 @@
 
 **Yes, for some expressions if existence requires continued operation.** An ordinary legal move can erase a specific difference that every indefinitely operating history has to keep. Storage of an unchanged expression alone makes no such demand. Nothing here makes continued operation obligatory.
 
+**[Legal contacts](Gamma.md)** A distinction between two possible sends disappears one step before activity ends. Both sends are still allowed. [Closed tables and small graph census](Gamma.py)
+
 **[Six sites](Hexagon.md)** After one pair of columns merges, the identity of the remaining different column becomes indispensable. Previously any one of the three pairs could merge. [Lean proof](Hexagon.lean) · [Native tests](Pair.obl) · [Complete classification](Hexagon.py)
 
 ## Exactly when survival makes a difference

@@ -156,3 +156,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 32 · When continued operation requires a distinction
 
 [Criterion](existence/README.md) and [six-site theorem](existence/Hexagon.md). Allow either of the two schedules of the archived extinction network. The first column merger can choose any pair, but then every continuing history preserves the identity of the odd column. C and RCR stay distinguishable even through future movement alone, until precisely the point at which movement becomes impossible. Of 78 experiment pairs 33 must stay separated under full comparison, with no nonconstant common report on the 13 transformations. Lean checks the survival and two-reading results. The matrix classification is proved in writing and reproduced from the raw law. Requiring genuine change is explicit.
+
+## 33 · The difference between two available alternatives can already be gone
+
+[Closed contact tables](existence/Gamma.md). Apply the archived ready guard over all ordered pairs, with no waiting or external supply. An exhaustive census puts the first coexistence of indefinite and terminating histories at six ports. In a 15-port example every indefinite history preserves a difference between the future permissions of P and Q. A legal departure makes those permissions identical while both sends remain available. This compares their actual legal futures, with the underlying graphs still unequal. No assertion of fresh handoffs in this example. [Replay](existence/Gamma.py)

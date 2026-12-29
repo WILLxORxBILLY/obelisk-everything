@@ -4,4 +4,5 @@ lean --version
 lean -DwarningAsError=true Hexagon.lean
 python3 --version
 python3 -B Hexagon.py
+python3 -B Gamma.py
 python3 -B ../occurrence/cases.py "$(mktemp -d)"
