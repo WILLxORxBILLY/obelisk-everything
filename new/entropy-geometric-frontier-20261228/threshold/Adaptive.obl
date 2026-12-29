@@ -1,0 +1,67 @@
+# External counts for each distinct case in order
+# 3 6 1 6 3 1 3 2 3 2 3 2 3 2 1 5 4 1 5 4 1 1 3 5 2 4 4
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+h12 = turn(s,turn(a,turn(b,turn(c,s))))
+h13 = turn(s,turn(a,turn(b,turn(d,s))))
+h14 = turn(s,turn(a,turn(b,turn(e,s))))
+h23 = turn(s,turn(a,turn(c,turn(d,s))))
+h24 = turn(s,turn(a,turn(c,turn(e,s))))
+h34 = turn(s,turn(a,turn(d,turn(e,s))))
+qprime = turn(h12,turn(c,turn(b,turn(a,q))))
+rprime = turn(h23,turn(d,turn(c,turn(a,r))))
+vprime = turn(h24,turn(h14,turn(c,turn(b,v))))
+actorvf = other(rprime,vprime)
+case basein0 = [p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p]
+case baseout0 = [turn(h34,turn(e,turn(d,turn(a,p)))),turn(h34,turn(h24,turn(d,turn(c,p)))),turn(h34,turn(h24,turn(h23,turn(a,p)))),turn(h12,turn(c,turn(b,turn(a,p)))),turn(h24,turn(h12,turn(e,turn(b,p)))),turn(h23,turn(h12,turn(d,turn(b,p)))),turn(h13,turn(d,turn(b,turn(a,p)))),turn(h34,turn(h13,turn(e,turn(b,p)))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,p)))))),turn(h34,turn(h23,turn(h13,turn(e,turn(d,turn(c,turn(b,turn(a,p)))))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,p)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,p)))))),turn(h34,turn(h24,turn(h13,turn(h12,p)))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,p)))))),turn(h14,turn(e,turn(b,turn(a,p)))),turn(h23,turn(h14,turn(e,turn(d,turn(c,turn(b,p)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,p)))))),turn(h34,turn(h14,turn(h12,turn(d,turn(c,turn(a,p)))))),turn(h34,turn(h23,turn(h14,turn(h12,p)))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h12,turn(e,turn(c,turn(a,p)))))))),turn(h34,turn(h14,turn(h13,turn(a,p)))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,p)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,p)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,p)))))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,p)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,p)))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,p))))))))]
+case basein1 = [qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime,qprime]
+case baseout1 = [turn(h34,turn(e,turn(d,turn(a,qprime)))),turn(h34,turn(h24,turn(d,turn(c,qprime)))),turn(h34,turn(h24,turn(h23,turn(a,qprime)))),turn(h12,turn(c,turn(b,turn(a,qprime)))),turn(h24,turn(h12,turn(e,turn(b,qprime)))),turn(h23,turn(h12,turn(d,turn(b,qprime)))),turn(h13,turn(d,turn(b,turn(a,qprime)))),turn(h34,turn(h13,turn(e,turn(b,qprime)))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,qprime)))))),turn(h34,turn(h23,turn(h13,turn(e,turn(d,turn(c,turn(b,turn(a,qprime)))))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,qprime)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,qprime)))))),turn(h34,turn(h24,turn(h13,turn(h12,qprime)))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,qprime)))))),turn(h14,turn(e,turn(b,turn(a,qprime)))),turn(h23,turn(h14,turn(e,turn(d,turn(c,turn(b,qprime)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,qprime)))))),turn(h34,turn(h14,turn(h12,turn(d,turn(c,turn(a,qprime)))))),turn(h34,turn(h23,turn(h14,turn(h12,qprime)))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h12,turn(e,turn(c,turn(a,qprime)))))))),turn(h34,turn(h14,turn(h13,turn(a,qprime)))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,qprime)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,qprime)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,qprime)))))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,qprime)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,qprime)))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,qprime))))))))]
+case basein2 = [rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime,rprime]
+case baseout2 = [turn(h34,turn(e,turn(d,turn(a,rprime)))),turn(h34,turn(h24,turn(d,turn(c,rprime)))),turn(h34,turn(h24,turn(h23,turn(a,rprime)))),turn(h12,turn(c,turn(b,turn(a,rprime)))),turn(h24,turn(h12,turn(e,turn(b,rprime)))),turn(h23,turn(h12,turn(d,turn(b,rprime)))),turn(h13,turn(d,turn(b,turn(a,rprime)))),turn(h34,turn(h13,turn(e,turn(b,rprime)))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,rprime)))))),turn(h34,turn(h23,turn(h13,turn(e,turn(d,turn(c,turn(b,turn(a,rprime)))))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,rprime)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,rprime)))))),turn(h34,turn(h24,turn(h13,turn(h12,rprime)))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,rprime)))))),turn(h14,turn(e,turn(b,turn(a,rprime)))),turn(h23,turn(h14,turn(e,turn(d,turn(c,turn(b,rprime)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,rprime)))))),turn(h34,turn(h14,turn(h12,turn(d,turn(c,turn(a,rprime)))))),turn(h34,turn(h23,turn(h14,turn(h12,rprime)))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h12,turn(e,turn(c,turn(a,rprime)))))))),turn(h34,turn(h14,turn(h13,turn(a,rprime)))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,rprime)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,rprime)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,rprime)))))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,rprime)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,rprime)))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,rprime))))))))]
+read base12 = other(compare(qprime,basein0),compare(qprime,baseout0))
+read base13 = other(compare(rprime,basein0),compare(rprime,baseout0))
+read base14 = other(compare(vprime,basein0),compare(vprime,baseout0))
+read base23 = other(compare(rprime,basein1),compare(rprime,baseout1))
+read base24 = other(compare(vprime,basein1),compare(vprime,baseout1))
+read base34 = other(compare(vprime,basein2),compare(vprime,baseout2))
+eastp0 = turn(qprime,p)
+eastp1 = turn(qprime,qprime)
+eastp2 = turn(qprime,rprime)
+eastp3 = turn(qprime,vprime)
+case eastin0 = [eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0,eastp0]
+case eastout0 = [turn(h34,turn(e,turn(d,turn(a,eastp0)))),turn(h34,turn(h24,turn(d,turn(c,eastp0)))),turn(h34,turn(h24,turn(h23,turn(a,eastp0)))),turn(h12,turn(c,turn(b,turn(a,eastp0)))),turn(h24,turn(h12,turn(e,turn(b,eastp0)))),turn(h23,turn(h12,turn(d,turn(b,eastp0)))),turn(h13,turn(d,turn(b,turn(a,eastp0)))),turn(h34,turn(h13,turn(e,turn(b,eastp0)))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,eastp0)))))),turn(h34,turn(h23,turn(h13,turn(e,turn(d,turn(c,turn(b,turn(a,eastp0)))))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,eastp0)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,eastp0)))))),turn(h34,turn(h24,turn(h13,turn(h12,eastp0)))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,eastp0)))))),turn(h14,turn(e,turn(b,turn(a,eastp0)))),turn(h23,turn(h14,turn(e,turn(d,turn(c,turn(b,eastp0)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,eastp0)))))),turn(h34,turn(h14,turn(h12,turn(d,turn(c,turn(a,eastp0)))))),turn(h34,turn(h23,turn(h14,turn(h12,eastp0)))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h12,turn(e,turn(c,turn(a,eastp0)))))))),turn(h34,turn(h14,turn(h13,turn(a,eastp0)))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,eastp0)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,eastp0)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,eastp0)))))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,eastp0)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,eastp0)))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,eastp0))))))))]
+read east12 = other(compare(eastp1,eastin0),compare(eastp1,eastout0))
+read east13 = other(compare(eastp2,eastin0),compare(eastp2,eastout0))
+read east14 = other(compare(eastp3,eastin0),compare(eastp3,eastout0))
+read eastsame = other(other(other(base13,base14),east13),east14)
+read eastextra = other(other(base12,base13),east13)
+westp0 = turn(actorvf,p)
+westp1 = turn(actorvf,qprime)
+westp2 = turn(actorvf,rprime)
+westp3 = turn(actorvf,vprime)
+case westin0 = [westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0,westp0]
+case westout0 = [turn(h34,turn(e,turn(d,turn(a,westp0)))),turn(h34,turn(h24,turn(d,turn(c,westp0)))),turn(h34,turn(h24,turn(h23,turn(a,westp0)))),turn(h12,turn(c,turn(b,turn(a,westp0)))),turn(h24,turn(h12,turn(e,turn(b,westp0)))),turn(h23,turn(h12,turn(d,turn(b,westp0)))),turn(h13,turn(d,turn(b,turn(a,westp0)))),turn(h34,turn(h13,turn(e,turn(b,westp0)))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,westp0)))))),turn(h34,turn(h23,turn(h13,turn(e,turn(d,turn(c,turn(b,turn(a,westp0)))))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,westp0)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,westp0)))))),turn(h34,turn(h24,turn(h13,turn(h12,westp0)))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,westp0)))))),turn(h14,turn(e,turn(b,turn(a,westp0)))),turn(h23,turn(h14,turn(e,turn(d,turn(c,turn(b,westp0)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,westp0)))))),turn(h34,turn(h14,turn(h12,turn(d,turn(c,turn(a,westp0)))))),turn(h34,turn(h23,turn(h14,turn(h12,westp0)))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h12,turn(e,turn(c,turn(a,westp0)))))))),turn(h34,turn(h14,turn(h13,turn(a,westp0)))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,westp0)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,westp0)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,westp0)))))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,westp0)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,westp0)))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,westp0))))))))]
+read west12 = other(compare(westp1,westin0),compare(westp1,westout0))
+read west13 = other(compare(westp2,westin0),compare(westp2,westout0))
+read west14 = other(compare(westp3,westin0),compare(westp3,westout0))
+read westsame = other(base12,west12)
+read westextra = other(base13,west13)
+read zero = other(base12,base12)
+read choice = other(base13,change(base13,base14))
+read switched = other(eastextra,change(choice,other(eastextra,westextra)))
+prove perp([base12,base13,base14,base34,base24,base23])
+refute covers([base12,base13,base14],[base34,base24,base23])
+prove force(zero,0,other(eastsame,other(base24,base23)),0)
+prove force(zero,0,other(westsame,eastsame),0)
+prove force(zero,0,other(eastextra,base23),0)
+prove force(zero,0,other(westextra,base34),0)
+refute perp([base12,base13,base14,east12,east13,east14])
+refute perp([base12,base13,base14,west12,west13,west14])
+prove covers([base12,base13,base14,eastsame,switched],[base34,base24,base23])
+prove perp([base12,base13,base14,eastsame,eastextra,westextra])
+prove derive([base12,base13,base14,eastsame,switched],base34)
+prove derive([base12,base13,base14,eastsame,switched],base24)
+prove derive([base12,base13,base14,eastsame,switched],base23)
