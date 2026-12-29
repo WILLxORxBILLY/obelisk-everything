@@ -2557,22 +2557,28 @@ in each the seventh mean is the first that differs):
 | 45 (3) | (0, 7, 14, 14, 21, 28, 28) |
 | 52 (3) | (0, 7, 14, 14, 14, 21, 28) |
 | 54 (5) | (0, 7, 7, 21, 21, 35, 35) |
+| 31 (3) | (0, 14, 14, 28, 35, 35, 42) |
+| 41 (6) | (0, 14, 14, 14, 28, 35, 42) |
+| 41 (6) | (0, 0, 14, 14, 35, 42, 49) |
 
-So class 3 has collisions from 38 on, and class 5 from 54 on.
+The last three came from the larger window K = 6 and 7.
 
 **23c. Where p = 7 stands.**
 - Forced, proved: every length below 21, and 22, 25, 27, 29, 32, 36, 43, 50, 57, 64.
-- Open, 10 lengths: 23, 24, 26, 30, 31, 33, 34, 40, 41, 47.
-- Every other length has a collision. By class:
+- Open, 8 lengths: 23, 24, 26, 30, 33, 34, 40, 47.
+- Every other length has a collision. By class, with the Lean theorem below:
   - class 1: complete, collisions from 71;
   - class 2: collisions from 37, open 23 and 30;
-  - class 3: collisions from 38, open 24 and 31;
+  - class 3: collisions from 31, open 24;
   - class 4: complete, collisions from 39;
   - class 5: collisions from 54, open 26, 33, 40 and 47;
-  - class 6: collisions from 48, open 34 and 41.
-- In the window K = 5 (A inside 7·{0..5}, B inside [-12, 47]), HiGHS reports no collision at any
-  of the 10. At 34 that also holds for K = 6. HiGHS works in floating point, so these "none"
-  reports are strong evidence, not proofs. Larger windows are running (`b16_highs_run2.out`).
+  - class 6: collisions from 41, open 34.
+- Lean theorem `lean/B16SevenFinal.lean` (`collision_by_class`): in each class, every length from
+  the threshold above has a collision. Kernel-checked base collisions and the join lemma, no
+  search in the proof. All seven new collisions are kernel-checked in `lean/Collision23.lean`.
+- HiGHS reports no collision at any of the 8 for every window up to K = 7 (A inside 7·{0..7}, B
+  inside [-16, 65]). HiGHS works in floating point, so these "none" reports are strong evidence,
+  not proofs. Larger windows are running (`b16_highs_par.out`).
 
 ## 6. What is still open after this pass
 

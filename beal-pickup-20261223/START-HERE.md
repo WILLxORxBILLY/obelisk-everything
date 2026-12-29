@@ -96,7 +96,8 @@ then went down to the primitives of the theory. Three files carry the content:
   gives 27 (p = 7) and 243 (p = 11). Tests sound on 26 known p = 5 collisions. Open at p = 7:
   23, 24, 26, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
 - **Joint search** (23): short and long list both unknown, one solve per window. New collisions
-  at 38, 45, 52, 54 (Lean-checked). Open at p = 7: 23, 24, 26, 30, 31, 33, 34, 40, 41, 47.
+  at 31, 38, 41, 45, 52, 54 (Lean-checked); Lean theorem with a threshold per class
+  (`B16SevenFinal.lean`). Open at p = 7: 23, 24, 26, 30, 33, 34, 40, 47.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
