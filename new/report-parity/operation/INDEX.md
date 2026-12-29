@@ -71,3 +71,5 @@ Continuation from `7f38e3b2f6573740ee22b54d40d620d7937c588a` on the same researc
 [Matching the entire tail of a sequence and every fixed word frequency](NORMAL.md) · [Stream.lean](Stream.lean) · [ten reports](logs/Stream.log). The general realization of individual runs and the numerical reserve bound are formal. The choice of words and application to the ten roles are by hand. [Finite arithmetic in Rounds.obl](native/Rounds.obl).
 
 [Exact meaning sequences and the fraction of common realizations](CONTACTS.md) · [Contacts.lean](Contacts.lean) · [five reports](logs/Contacts.log). The count of fresh choices and the permission test use Lean. The infinite-word comparison uses a stopped likelihood ratio, proved by hand under the external uniform distribution.
+
+[Two-sided waiting bounds at act 44](WAITING.md) · [Waiting.lean](Waiting.lean) · [eight reports](logs/Waiting.log) · [Waiting.obl](native/Waiting.obl) · [native bridge](native/waiting.py) · [30 judgments, 30 reversals and 129 reports](native/waiting.log). The menu and production inequalities are formal. The clique bound and the probability arguments are by hand.

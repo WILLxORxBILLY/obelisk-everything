@@ -31,3 +31,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Every finite pattern of interacting meanings](NORMAL.md) can have exactly the expected limiting frequency from uniform sampling while the bit stays hidden. In fact the two histories can copy any prescribed sequence of joint contacts with uniform limiting shares after a finite change at the beginning.
 
 [Even exact meaning sequences can have a common realization](CONTACTS.md). With positive probability two independently sampled runs give meaning contacts that can be reproduced forever by a single ordered history of individual acts on opposite inputs. The actual sampled acts still reveal the table almost surely.
+
+[How long would uniform sampling take?](WAITING.md) From the 44-act history, the mean wait is at most $28/11$ more acts. The probability of long delays has a polynomial lower bound.
