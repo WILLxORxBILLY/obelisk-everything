@@ -71,5 +71,6 @@ These are the choices where the dictionary is silent or where I followed the fil
 6. `derive` checks that a formula exists; it does not reproduce the folded `normBranch` form.
 7. `decide` and `perp_inf` check the listed finite pairs only.
 8. `prove` and `refute` produce no Lean certificate here.
+9. `compare`'s price of 0 (row 08) read as: with one side fixed as the anchor, reading the other side uses no `change`. With both sides varying, the bilinear form needs products of the two sides' bits, so the price can hold only in this reading. `ALGORITHM.md` 1.19 row 74 derives the comparison law from it (added Dec 29).
 
 If any of these readings is wrong, every judgment that uses it should be rerun under the right rule. `checks/obl_eval2.py` counts each word separately, so the effect of a change is easy to see.
