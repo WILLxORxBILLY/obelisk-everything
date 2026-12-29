@@ -1,0 +1,33 @@
+# A product of two dual-number algebras. a,b are the component identities.
+# c,d are their respective nilpotents. The overall identity is e.
+model Two {
+ port [a,c,b,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+e = other(a,b)
+z = other(a,a)
+u = other(a,c)
+w = other(b,d)
+case x = [z,d,b,w,c,other(c,d),other(c,b),other(c,w),a,other(a,d),e,other(a,w),u,other(u,d),other(u,b),other(u,w)]
+read live = [0,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1]
+read now = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p = compare(e,x)
+read q = compare(other(e,c),x)
+read r = compare(other(e,d),x)
+read s = compare(other(other(e,c),d),x)
+read probes = [compare(c,x),compare(d,x)]
+read single = [p,q,r]
+read units = [p,q,r,s]
+prove covers(probes,live)
+prove covers(single,live)
+prove covers(single,units)
+prove covers(units,single)
+prove covers(probes,[other(p,q),other(p,r)])
+prove covers([other(p,q),other(p,r)],probes)
+refute covers([p,q],live)
+refute covers([p,r],live)
+refute covers([p,s],live)
+refute covers([q,r],live)
+refute covers([q,s],live)
+refute covers([r,s],live)
+refute covers(units,now)
