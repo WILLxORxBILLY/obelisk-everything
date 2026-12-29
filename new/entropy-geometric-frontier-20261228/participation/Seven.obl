@@ -1,0 +1,29 @@
+# The seven-turn presentation gains a mixed, even-support actor
+model Seven {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+l = other(a,c)
+m = other(a,e)
+n = other(c,e)
+p = other(a,other(c,e))
+case x = [turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,a))))))),turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,b))))))),turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,c))))))),turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,d))))))),turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,e))))))),turn(l,turn(m,turn(n,turn(p,turn(b,turn(d,turn(f,f)))))))]
+case key = [b,other(a,b),d,other(c,d),f,other(e,f)]
+read zero = other(compare(b,key),compare(b,key))
+prove force(zero,0,other(compare(a,x),compare(a,key)),0)
+prove force(zero,0,other(compare(b,x),compare(b,key)),0)
+prove force(zero,0,other(compare(c,x),compare(c,key)),0)
+prove force(zero,0,other(compare(d,x),compare(d,key)),0)
+prove force(zero,0,other(compare(e,x),compare(e,key)),0)
+prove force(zero,0,other(compare(f,x),compare(f,key)),0)
+# Write x,y = l,b. Compare fire counts before and after crossing.
+lb = turn(l,b)
+case t = [a,b,other(a,b),l]
+case afterb = [turn(b,a),turn(b,b),turn(b,other(a,b)),turn(b,l)]
+case lx = [turn(l,a),turn(l,b),turn(l,other(a,b)),turn(l,l)]
+read left = other(compare(l,afterb),compare(b,t))
+read right = other(compare(lb,lx),compare(l,t))
+read lost = other(left,right)
+prove force(other(lost,lost),0,lost,"free")
+prove force(compare(b,t),1,lost,1)
+prove force(compare(b,t),0,lost,0)

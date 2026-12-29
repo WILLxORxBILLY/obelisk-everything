@@ -62,3 +62,4 @@ print(subprocess.check_output(['lean','--version'],text=True).strip())
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     check('Again',Path(tmp))
     check('Triad',Path(tmp))
+    check('Seven',Path(tmp))
