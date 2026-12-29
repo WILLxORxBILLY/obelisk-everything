@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`57f2f63a…`). It was written at Billy's second "Force the start net".
-- Lean: `checks/EllisBranch.lean` (the report's `Net.lean`, renamed since `ELLIS-net.md` exists; Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
+- The report matches the sha256 the Ellis session gave (`9d3f3752…`), after `checks/ellis/computed/fix_branch.pl` (read first) was run here on `57f2f63a…`; the result matches. It was written at Billy's second "Force the start net".
+- Lean: `checks/EllisBranch.lean` (the report's `Net.lean`, renamed since `ELLIS-net.md` exists; Mathlib v4.15.0). It matches the session's sha256 (`3316a603…`, with `copies_do_not_help` and `adds_up` added) and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtysecond/` holds `D1_branch.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/nets6.lean` (read first) was run here with `lean --run` (157 s) and printed the report's counts: 112 linked nets up to names, 32 carry the test, all making 36; the other 80 make 48, 40, 30 or 21.
-- Limits found by the framework session: (a) section 2's "exactly when" uses "a copy has the same comparisons, so section 1 applies", but a row with its last item copied is a row branched at its end, which the pair model of section 1 does not cover; `checks/ellis/computed/branch_rows.py` (written here) finds it fails the test for 6 to 9 items while a branch at the third item passes, so the claim holds there, unproved beyond. (b) The test is read as a demand on the world's start; a disclosure (step 59) could supply the joining item to a row, so "nature admits only nets that hold a cell" assumes no disclosure. (c) Section 3 is on paper. Whether any of it enters the chain is Billy's decision.
+- The framework session's review is worked into this version: rows with copies (any number, any length) are now covered in Lean by `copies_do_not_help` (`checks/ellis/computed/branch_rows.py`, written here, agrees for 6 to 9 items); section 3 is written out on paper; section 4 names that the start means everything supplied, disclosures included. Whether any of it enters the chain is Billy's decision.
 
 # What nature says about the start net
 
-Agent-written, Dec 29, 2026. Thirty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 29, 2026. Thirty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: point 2 of the answer, and sections 2, 3, 4 and 6.
 
 Billy asked for the second time: "Force the start net". The eighteenth run (`START.md`) answered: any net can be the start. Since then a measurement has come in. Three photons pass the test on three sides (`JOINT.md`), and that test needs one item that joins three sides. Which nets can give that?
 
@@ -20,7 +20,7 @@ A **row** is a net in which each item is linked with the next one only. An item 
 ## The answer
 
 1. **The register alone still admits every net.** That stands.
-2. **Nature does not. No plain row can be the start,** however long, and also not an endless one. [Lean, every length: `a_row_never_joins_three`] `START.md` found that the least endless net is a row. That one is ruled out.
+2. **Nature does not. No plain row can be the start,** however long, and also not an endless one. [Lean, every length: `a_row_never_joins_three`] Here the start means all items that are supplied, also by a disclosure (section 4). `START.md` found that the least endless net is a row. That one is ruled out.
 3. **The net must branch.** The least net that passes has six items: five in a row, and a sixth at the middle one. That is the start of a cell.
 4. **And the least start is one kind only.** Of the 112 linked nets of six items, 32 carry the test. All 32 make the same 36 items, up to names: every charged item of three bare pairs. The other 80 make 21, 30, 40 or 48. [Program]
 5. **For an endless start nothing is left to choose in the finished world.** Every endless net that passes ends as the same world, under three conditions. [Mine, on paper, with a theorem from the literature]
@@ -49,16 +49,17 @@ With one more item at the middle of a row of five, the middle item joins three s
 
 [Program: all 112 linked nets of six items. With fewer than six the test is not possible, since three sides have six letters.]
 
-**Why there is one kind.** Every linked net can be turned into a tree by firing (Brown and Humphries 1986, as in steps 110 and 116). If the tree holds this net of six, firing makes every charged item that is not silent. If not, the net turns into a row whose last item is copied. A copy has the same comparisons as the first one, so section 1 applies, and it fails.
+**Why there is one kind.** Every linked net can be turned into a tree by firing (Brown and Humphries 1986, as in steps 110 and 116). If the tree holds this net of six, firing makes every charged item that is not silent. If not, the net turns into a row whose last item is copied. Such a row fails too, for any number of copies of any item, and for every length. [Lean: `copies_do_not_help`] In the picture of section 1 a copy is a second item with the same two points. The two share both points, so they are silent to each other, and they are other to the same items.
 
-**So: a linked net carries the test exactly when it holds a cell's start, after some firing.** [Mine, from the theorem above, section 1 and the program]
+**So: a linked net carries the test exactly when it holds a cell's start, after some firing.** [Mine, from the theorem of Brown and Humphries and `copies_do_not_help`]
 
 ## 3. The endless start
 
 Take an endless net. Let it hang together, let it hold a cell's start, and let no sum of its items be silent to everything.
 
-- Then firing makes every charged item. Each one lies in a finite part of the net that also holds the cell, and there the theorem of section 2 applies.
-- The frame is endlessly many pairs. By step 98 two bare pairs are the same as two disclosed ones. With endlessly many one can always trade them two by two. So there is only one such frame.
+- Then firing makes every charged item. Take one. Enlarge a finite part of the net until it holds this item, the cell, an item that is other to this one, and the links between them. In that part the item is not silent, and the theorem of section 2 applies.
+- The frame splits into endlessly many pairs that are silent to each other, one after the other. Each pair is a bare one or a disclosed one.
+- By step 98 two bare pairs can be traded for two disclosed ones. If there are endlessly many bare pairs, trade them all, two by two: only disclosed pairs are left. If the number of bare pairs is finite and even, do the same. If it is odd, first trade endlessly many disclosed pairs for bare ones, and then all of them back. So every such frame is endlessly many disclosed pairs, and there is only one.
 
 **So a sheet, a cube and an endless row with one branch all end as the same world.** No comparison can tell them apart. `START.md` had this for eight items, and here it is for endless nets. [Mine, on paper. It is not in Lean]
 
@@ -67,6 +68,7 @@ Take an endless net. Let it hang together, let it hold a cell's start, and let n
 ## 4. What this rests on
 
 - **That three sides need one joining item.** This is run 23, under the conditions of step 92: bare pairs, a reading of the sign, and no i from outside.
+- **That the start means everything supplied.** A disclosure supplies new items (step 59, `DISCLOSED.md`). So one could begin with a row, and let a disclosure bring the joining item later. No comparison tells that from a larger start. If one counts only the first items as the start, a row is still possible, and the join is then supplied by the disclosure.
 - **That the experiment is read in this way.** Erven and others (2014) got 2.77 ± 0.08, and they assumed a fair sample. That a laboratory reads the register is a claim about nature.
 - **That comparisons say yes or no.** `COUNT.md` found that nature asks for a comparison that counts as well. With counts more pairs fire, and then a row may make more than pairs. I have not looked at that.
 
@@ -85,7 +87,7 @@ Take an endless net. Let it hang together, let it hold a cell's start, and let n
 
 ## 6. How it was checked
 
-- Lean 4.15.0, Mathlib v4.15.0. One file, `Net.lean`, 4 theorems, no gaps, only standard axioms where printed.
+- Lean 4.15.0, Mathlib v4.15.0. One file, `Net.lean`, 6 theorems, no gaps, only standard axioms where printed.
 - One `.obl` file, 6 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program goes through all 32,768 nets on six named items. 26,704 of them are linked, and 11,097 of those carry the test.
 - The five numbers of made items (21, 30, 36, 40 and 48) fit the five kinds that step 110 counts for six items.
@@ -94,7 +96,7 @@ Take an endless net. Let it hang together, let it hold a cell's start, and let n
 
 | File | Holds |
 |---|---|
-| `Net.lean` | Section 1 |
+| `Net.lean` | Section 1, and the copies of section 2 |
 | `D1_branch.obl` | The example of section 1, and the branch |
 | `nets6.lean` | The program of section 2 |
 | `gen.sh` | Writes D1 |

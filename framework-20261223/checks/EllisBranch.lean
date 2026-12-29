@@ -68,7 +68,39 @@ theorem row_net (i k : ℤ) (ne : i ≠ k) : Other ({i, i + 1} : Finset ℤ) {k,
     · have : ({k + 1, k + 1 + 1} : Finset ℤ) ∩ {k, k + 1} = {k + 1} := by
         ext x; simp only [Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]; omega
       rw [this]; simp
+/-! ## Copies. Now the start items have names ι, and p says which pair of points each one is. Two names may have the same pair: these are copies. They share both points, so they are silent to each other, and they are other to the same items. -/
+inductive D (ι : Type*) | start (i : ι) | fire (u v : D ι)
+/-- the points of a thing, by twos -/
+def pts {ι : Type*} (p : ι → Finset P) : D ι → Finset P | .start i => p i | .fire u v => symmDiff (pts p u) (pts p v)
+/-- it can be made: every firing in it is of two that are other -/
+def Fired {ι : Type*} (p : ι → Finset P) : D ι → Prop | .start _ => True | .fire u v => Fired p u ∧ Fired p v ∧ Other (pts p u) (pts p v)
+/-- **3. This is the comparison of the net (F8):** an item answers a made thing by the sum of its answers on the two makers. -/
+theorem adds_up (a b c : Finset P) : Other a (symmDiff b c) ↔ Xor' (Other a b) (Other a c) := by
+  have e : a ∩ symmDiff b c = symmDiff (a ∩ b) (a ∩ c) := by
+    ext x; simp only [Finset.mem_inter, Finset.mem_symmDiff]; tauto
+  have k : (symmDiff (a ∩ b) (a ∩ c)).card + 2 * ((a ∩ b) ∩ (a ∩ c)).card = (a ∩ b).card + (a ∩ c).card := by
+    have d : Disjoint ((a ∩ b) \ (a ∩ c)) ((a ∩ c) \ (a ∩ b)) := disjoint_sdiff_sdiff
+    have h1 := Finset.card_sdiff_add_card_inter (a ∩ b) (a ∩ c)
+    have h2 := Finset.card_sdiff_add_card_inter (a ∩ c) (a ∩ b)
+    rw [Finset.inter_comm (a ∩ c) (a ∩ b)] at h2
+    rw [symmDiff_def, Finset.sup_eq_union, Finset.card_union_of_disjoint d]; omega
+  unfold Other; rw [e]; simp only [Nat.odd_iff, Xor']; omega
+/-- **4. Copies do not help.** Take a row of any length in which any items are copied, any number of times. No made thing d is other to three made things that are silent to each other and that made things x1, x2, x3 tell apart. -/
+theorem copies_do_not_help {ι : Type*} (p : ι → Finset P) (h : ∀ i, (p i).card = 2) (d j1 j2 j3 x1 x2 : D ι) (hd : Fired p d) (h1 : Fired p j1) (h2 : Fired p j2) (h3 : Fired p j3)
+    (o1 : Other (pts p d) (pts p j1)) (o2 : Other (pts p d) (pts p j2)) (o3 : Other (pts p d) (pts p j3))
+    (s12 : ¬ Other (pts p j1) (pts p j2)) (s13 : ¬ Other (pts p j1) (pts p j3)) (s23 : ¬ Other (pts p j2) (pts p j3))
+    (t11 : Other (pts p x1) (pts p j1)) (t12 : ¬ Other (pts p x1) (pts p j2)) (t13 : ¬ Other (pts p x1) (pts p j3)) (t22 : Other (pts p x2) (pts p j2)) (t23 : ¬ Other (pts p x2) (pts p j3)) : False := by
+  have made : ∀ t : D ι, Fired p t → Made (Set.range p) (pts p t) := by
+    intro t; induction t with
+    | start i => intro _; exact Made.start _ ⟨i, rfl⟩
+    | fire u v iu iv => rintro ⟨a, b, o⟩; exact Made.fire _ _ (iu a) (iv b) o
+  refine a_row_never_joins_three (Set.range p) (by rintro _ ⟨i, rfl⟩; exact h i) _ _ _ _ (made d hd) (made j1 h1) (made j2 h2) (made j3 h3) o1 o2 o3 s12 s13 s23 ?_ ?_ ?_
+  · intro e; rw [e] at t11; exact t12 t11
+  · intro e; rw [e] at t11; exact t13 t11
+  · intro e; rw [e] at t22; exact t23 t22
 end Net
 #print axioms Net.only_pairs
 #print axioms Net.a_row_never_joins_three
 #print axioms Net.row_net
+#print axioms Net.adds_up
+#print axioms Net.copies_do_not_help
