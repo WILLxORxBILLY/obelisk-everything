@@ -1,0 +1,13 @@
+# What does it cost to prove a change cannot be undone?
+
+**One number answers three questions.** It gives the minimum width of an XOR record excluding every return to an earlier state. Subtract one to get the exact number of paid binary products for a one-bit certificate. Along an entire trajectory take the **minimum** over its individual steps to get the same number for the journey. No probability, symmetry or autonomous choice law is needed.
+
+[The reduction and proof](Price.md) · [Circuit theorem in Lean](Price.lean) · [Path law in Lean](Path.lean) · [Native example](Return.obl) · [Independent enumeration](Check.py)
+
+The questions are about F21 future responses, with a fixed domain of continuation words. The price is for processing their readings given access to them. It does not include acquisition or certify a way to perform incompatible experiments on a single copy. For infinite futures the theorem concerns finite tests, and an explicit failure of exact return detection is included.
+
+## Replay
+
+Build B per [the original replay](../REPLAY.md), put Lean 4.36.0 on PATH, then run `sh replay.sh` here. [Recorded output](replay.log) includes versions, dependencies, case counts and native collisions. The evaluator uses the consolidated stand-in for the unavailable v8 dependency. Each native verdict is reversed individually, requiring just that verdict to fail.
+
+The Lean files check the shared-circuit width equivalence, the path law and its cost version. The image-size bound and examples are written proofs. [Check.py](Check.py) enumerates shared libraries and output partitions on three bits, difference families through four bits and binary deterministic systems with two commands through four states. It identifies machines related by swapping the command names or complementing the view for this last check. It works directly on raw states with equality tested by suffix readings.

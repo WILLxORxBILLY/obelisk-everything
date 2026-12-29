@@ -1,0 +1,29 @@
+# A rotates the three positions. B sets the position on display.
+# From 000, B leaves exactly rows 1 through 7 reachable.
+# Columns are the empty continuation, A and AA.
+model Return { case 8 }
+read p = [0,1,0,1,0,1,0,1]
+read q = [0,0,1,1,0,0,1,1]
+read r = [0,0,0,0,1,1,1,1]
+read past = [1,0,0,0,0,0,0,0]
+read later = [0,1,1,1,1,1,1,1]
+read pq = other(p,q)
+read pr = other(p,r)
+read qr = other(q,r)
+# Representatives of all rank-two parity projections, one for each kernel.
+refute covers([p,q],past)
+refute covers([p,r],past)
+refute covers([q,r],past)
+refute covers([pq,r],past)
+refute covers([pr,q],past)
+refute covers([qr,p],past)
+refute covers([pq,pr],past)
+prove covers([p,q,r],past)
+read first = other(pq,change(p,q))
+read all = other(other(first,r),change(first,r))
+prove covers([first,r],past)
+refute covers(first,past)
+prove covers(all,past)
+prove force(later,1,all,1)
+prove force(later,0,all,0)
+prove force(later,1,first,"free")

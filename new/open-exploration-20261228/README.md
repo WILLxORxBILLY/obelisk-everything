@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[The cost of proving no return](invariant/README.md)** Each paid product replaces one bit of record. The cost across a history is exactly the minimum across the steps. [Proof](invariant/Price.md) · [Lean](invariant/Path.lean)
+
 **[Does one act compel another?](origin/Next.md)** [Research index](origin/README.md) · One act can settle all but two original pair answers at once. [Sharp bound](origin/Establish.md) · [Native test](origin/Last.obl) · [When the probe is itself a history](origin/Triple.md)
 
 **[Can continued existence force preservation?](existence/README.md)** Four histories return to exactly the same slot values. Keeping them going requires remembering which first send occurred. [First choice theorem](existence/First.md) · [Lean](existence/First.lean) · [Self-produced contacts](existence/Fresh.md) · [Legal alternatives](existence/Gamma.md) · [Six-site ring](existence/Hexagon.md)

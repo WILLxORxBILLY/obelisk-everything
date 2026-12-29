@@ -188,3 +188,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 39 · Present, known and actually used
 
 [The next act](origin/Next.md). In the adding model every positive contact creates two new named pairs whose positive answers are already settled. After p positive acts with j further informative positives, at least p+1+j such pairs remain unperformed, even though no uncertainty about the whole comparison table need remain. Lean checks the counting induction. A native positive pair checks the underlying triangle. Requiring actual future use of each new item excludes finite completion. Requiring actual past testing of every present pair fails at *every* finite stage. Neither follows from the launch, witnessed past or having all the answers.
+
+## 40 · A common invariant for recovery, force and irreversible steps
+
+[The price theorem](invariant/Price.md). Use the binary critical number of the differences between an earlier F21 row and all the rows still reachable. With r ≥ 1 output bits and g paid changes a proof of exclusion exists iff r+g reaches this number. Even counting distinct codewords gives a sharp exponential bound. The number across a chain is exactly the minimum across its steps, and its thresholds describe when the set of forced answers strictly grows. [Lean](invariant/Price.lean) checks arbitrary shared reuse and [the path theorem](invariant/Path.lean) checks arbitrary binary views. Finite-test indistinguishability can survive an irreversible move on infinite orbits.
