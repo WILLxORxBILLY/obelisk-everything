@@ -1,6 +1,8 @@
 # What can change while every profile stays fixed?
 
-**Newest result** · [Three histories recover their own common order](Triangle.md). Run the same word on two positive partners and their product. Each reported name heads two of the three remaining lists. This recovers their joint positive sequence without timestamps or links between occurrences. In the duplicated-tree family below, three separate target histories are necessary and sufficient for the hidden bit conditional on the one-probe answers. Without those answers the eight-site minimum is six or seven.
+**Newest reduction** · [Six without a probe promise](Six.md). The full response is equivalent to a permutation with an even sign set. Of 376,740 six-edge banks, 373,604 fail. Four shapes remain. [Lean collisions](Six.lean) · [Enumeration](logs/six.txt).
+
+**Synchronization** · [Three histories recover their own common order](Triangle.md). Run the same word on two positive partners and their product. Each reported name heads two of the three remaining lists. This recovers their joint positive sequence without timestamps or links between occurrences. In the duplicated-tree family below, three separate target histories are necessary and sufficient for the hidden bit conditional on the one-probe answers. Without those answers the eight-site minimum is six or seven.
 
 **Hidden response** · [Recovering hidden history](Listening.md). On a tree with one duplicated edge and a multiple of four sites (at least eight), the joint names of positive firings recover the missing response bit exactly when some membership class of watched sites has odd size. Two intersecting targets suffice. Even every intermediate old profile can fail. On eight names the streaming test needs 16 states and the shortest competing orders cost [12 turns each](Cost.md). The two-target bound assumes shared occurrences are identified.
 
@@ -13,4 +15,4 @@
 * [Crossings and closed runs](Crossings.md). Invariant firing parity is governed by H. A closed profile can carry the common extra bit only outside the positively attained targets.
 * [Limit of unification](Interfaces.md). A reciprocal history used as its own probe cannot implement even one visible fixed actor that becomes active after silence under the stated correspondence.
 
-These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-four.txt) · [Open problems](Frontier.md)
+These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-six.txt) · [Open problems](Frontier.md)

@@ -1,0 +1,70 @@
+# BFS product for star, normalize center and token permutation, simplify using synchronous schedule.
+from collections import deque
+from itertools import combinations
+import sys
+n=int(sys.argv[1])
+# work on COMPLETE physical graph; left sites normalize to token names: 0 center 1..n-2 leaves n-1 hole.
+# states: right permutation of sites, per-lane unresolved directed queues of actual edges.
+N=tuple(range(n))
+I=N[1:-1]
+cs=list(combinations(N,2))
+def tr(x,a,b):
+    return a if x==b else b if x==a else x
+def hi(c,t):return c in t
+def hit(p,t):
+    return [i for i in I if (p[0] in t)!=(p[i] in t)]
+def normal(p,q):
+    # canonical rename leaves with nonempty queues, sorted by length
+    used=set(i for i in I if q[i] or p[i]!=i)
+    for v in q:
+        for s,x,y in v:used.update((x,y))
+    used-= {0,n-1}
+    order=sorted(used,key=lambda i:(-len(q[i]),q[i],i))+sorted(set(I)-used)
+    rename={old:i for i,old in enumerate([0]+order+[n-1])}
+    def rem(a):return tuple((d,*sorted((rename[u],rename[v]))) for d,u,v in a)
+    return tuple(rename[p[i]] for i in [0]+order+[n-1]),tuple(rem(q[i]) for i in [0]+order+[n-1])
+def trans(z,l,r):
+    p,q=z
+    q=list(q)
+    for a,t,d in [(N,l,1),(p,r,-1)]:
+        if t is None:continue
+        for i in hit(a,t):
+            if q[i] and q[i][0][0]!=d:
+                if q[i][0][1:]!=t:return None
+                q[i]=q[i][1:]
+            else:q[i]=q[i]+((d,*t),)
+    if r:p=tuple(tr(i,*r) for i in p)
+    if l:
+        p=tuple(tr(i,*l) for i in p)
+        q=[tuple((d,*sorted((tr(u,*l),tr(v,*l)))) for d,u,v in a) for a in q]
+    return normal(p,q)
+def count(z):return sum(len(x) for x in z[1])
+def search():
+    root=N,tuple(() for _ in N)
+    prev={root:None}
+    Q=deque([root])
+    top=-1
+    while Q:
+        z=Q.popleft()
+        k=sum(any(0 in e[1:] for e in v) for v in z[1])
+        if k>top:
+            top=k
+            print('new',k,len(prev),z,flush=True)
+            t=z
+            while prev[t]:
+                print(prev[t][1:],end=' ')
+                t=prev[t][0]
+            print(flush=True)
+            if k>=3:return
+        # only consider low steps that consume a pending entry or letters before the high.
+        for l,r in [(a,None) for a in cs if 0 not in a]+[(None,a) for a in cs if 0 not in a]+[(a,a) for a in cs if 0 in a]:
+            y=trans(z,l,r)
+            if y is None or y in prev:continue
+            if count(y)>int(sys.argv[2]):continue
+            if (not l or not r) and count(y)>count(z):
+                if len(hit(N if l else z[0],l or r))>1:continue
+                if not any(not u or u[0][0]==(1 if l else -1) for u in z[1][1:-1]):continue
+            prev[y]=(z,l,r)
+            Q.append(y)
+    print('total',len(prev))
+search()

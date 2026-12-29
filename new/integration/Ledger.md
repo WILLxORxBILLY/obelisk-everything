@@ -124,3 +124,12 @@ The other changes limit what can be inferred about execution.
 * e8ab650 algorithm-20261223/checks/lean/Chain.lean, turn_forced and production_forced. The forcing arguments use hypotheses including separation. Our formal space deliberately has a radical. The triangle decoder requires the stated linear turn and the sum law on the three current values. It does not invoke uniqueness of operations on nonseparating spaces.
 * 2f94afc and 8de10ac open-exploration generation/{Actors,Local}.md. Promotion of an arbitrary query and actual local realization are different tests. The triangle needs only an already positive product. This removes the preparation obstruction for this third target, leaving application of a common word and retention of named trees explicit.
 * [Updated four-lane inventory](pins/inventory-18.txt) from python3 inventory.py 18 includes these source revisions. The fourteen reported shared-boundary studies are still unverified.
+
+## Observations [19](pins/19.tsv) and [20](pins/20.tsv)
+
+[Inventory](pins/inventory-20.txt). Triangle → [Six](Six.md) drops the one-probe premise. The signed-permutation formula is a written proof. [Six.lean](Six.lean) checks 17 actual failures, with the graph census and lift checks separate. No inference from bounded survival.
+
+* 8d2371f operation/COST.md gives the exact cost to separate two assignments by positive acts. 7f38e3b operation/{LAST,READY}.md isolates one remaining comparison choice despite recurrent availability. Here assignments coincide and the words vary. Distinct quantities are the number of supplied projections and the number of positive products executed.
+* 47d139c sign/README.md gives an entropy minimum for a distribution of responses with four specified signs. Token signs in Six are deterministic F parities. A law on words is unnecessary.
+* 0516db6 continuation/{End,Monitor}.md distinguishes a function of a finite table from a word reading it inside the system. The signed response is an external equivalence calculation. A specified monitor would require its own access analysis.
+* 326fc2a algorithm-20261223/ALGORITHM.md row 69 gives braid forcing with separation. The passage identity alone does not prove completeness of local rewrites of histories. 12d4219 open-questions/CURIE.md withdraws the earlier unrestricted symmetry reading. Relabelling the bank in Six is implemented by a common prefix. No symmetry of sampling or choice is assumed.

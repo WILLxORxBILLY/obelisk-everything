@@ -8,12 +8,12 @@ git show fa8a0e812a235a7665398c7a91dc6e05a39f7af4:new/open-exploration-20261228/
 for file in before/Envelope access/Symmetry access/Collision access/Local access/Relations; do
   git show "29b914c0536fb7ddcfd6f7ec973427844ced8315:new/report-parity/$file.lean" > "$dir/${file##*/}.lean"
 done
-cp Kernel.lean Swap.lean Listening.lean Triangle.lean Four.lean Readout.lean NoActivation.lean Loops.lean "$dir/"
+cp Kernel.lean Swap.lean Listening.lean Triangle.lean Four.lean Six.lean Readout.lean NoActivation.lean Loops.lean "$dir/"
 cd "$dir"
 export LEAN_PATH="$dir"
 lean --version
 lean --version | grep -F 'version 4.36.0'
-for f in Orbit Kernel Swap Listening Triangle Four Readout Half NoActivation Envelope Symmetry Collision Local Relations Loops; do
+for f in Orbit Kernel Swap Listening Triangle Four Six Readout Half NoActivation Envelope Symmetry Collision Local Relations Loops; do
   echo "lean -j2 -DwarningAsError=true -o $f.olean $f.lean"
   lean -j2 -DwarningAsError=true -o "$f.olean" "$f.lean"
   echo "exit 0"

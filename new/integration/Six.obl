@@ -1,0 +1,95 @@
+model Six {
+  port [A,B,C,D,E,F,G,H,X,Y]
+  compare = [[0, 0, 0, 0, 1, 1, 1, 0, 1, 0], [0, 0, 0, 0, 1, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 0, 0], [0, 1, 0, 1, 1, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+read same = [0,0]
+z272r0 = turn(H,turn(G,turn(F,turn(E,turn(A,turn(C,turn(G,turn(F,turn(E,turn(B,turn(D,turn(H,turn(F,turn(E,X))))))))))))))
+z272r1 = turn(F,turn(E,turn(H,turn(G,turn(A,turn(F,turn(E,turn(C,turn(G,turn(B,turn(F,turn(E,turn(D,turn(H,X))))))))))))))
+case end272 = [z272r0,z272r1]
+read ans272 = compare(Y,end272)
+refute derive([same],ans272)
+prove force(same,0,ans272,"free")
+z273r0 = turn(H,turn(G,turn(F,turn(E,turn(A,turn(C,turn(G,turn(F,turn(E,turn(D,turn(B,turn(H,turn(F,turn(E,X))))))))))))))
+z273r1 = turn(F,turn(E,turn(H,turn(G,turn(A,turn(F,turn(E,turn(C,turn(G,turn(D,turn(B,turn(F,turn(E,turn(H,X))))))))))))))
+case end273 = [z273r0,z273r1]
+read ans273 = compare(Y,end273)
+refute derive([same],ans273)
+prove force(same,0,ans273,"free")
+z274r0 = turn(H,turn(G,turn(F,turn(E,turn(D,turn(H,turn(A,turn(H,turn(F,turn(E,turn(C,turn(B,turn(G,turn(B,turn(F,turn(E,X))))))))))))))))
+z274r1 = turn(F,turn(E,turn(H,turn(G,turn(D,turn(H,turn(A,turn(F,turn(E,turn(H,turn(C,turn(B,turn(F,turn(E,turn(G,turn(B,X))))))))))))))))
+case end274 = [z274r0,z274r1]
+read ans274 = compare(Y,end274)
+refute derive([same],ans274)
+prove force(same,0,ans274,"free")
+z276r0 = turn(H,turn(G,turn(F,turn(E,turn(C,turn(B,turn(A,turn(D,turn(H,turn(G,turn(F,turn(E,X))))))))))))
+z276r1 = turn(F,turn(E,turn(H,turn(G,turn(C,turn(B,turn(A,turn(F,turn(E,turn(D,turn(H,turn(G,X))))))))))))
+case end276 = [z276r0,z276r1]
+read ans276 = compare(Y,end276)
+refute derive([same],ans276)
+prove force(same,0,ans276,"free")
+z278r0 = turn(H,turn(G,turn(F,turn(E,turn(H,turn(C,turn(A,turn(G,turn(B,turn(F,turn(E,turn(B,turn(D,turn(H,turn(F,turn(E,X))))))))))))))))
+z278r1 = turn(F,turn(E,turn(H,turn(G,turn(H,turn(C,turn(A,turn(F,turn(E,turn(G,turn(B,turn(B,turn(F,turn(E,turn(D,turn(H,X))))))))))))))))
+case end278 = [z278r0,z278r1]
+read ans278 = compare(Y,end278)
+refute derive([same],ans278)
+prove force(same,0,ans278,"free")
+z279r0 = turn(G,turn(C,turn(B,turn(F,turn(E,turn(H,turn(G,turn(D,turn(H,turn(A,turn(F,turn(E,X))))))))))))
+z279r1 = turn(F,turn(E,turn(G,turn(C,turn(B,turn(H,turn(G,turn(D,turn(F,turn(E,turn(H,turn(A,X))))))))))))
+case end279 = [z279r0,z279r1]
+read ans279 = compare(Y,end279)
+refute derive([same],ans279)
+prove force(same,0,ans279,"free")
+z280r0 = turn(H,turn(G,turn(F,turn(E,turn(D,turn(H,turn(A,turn(C,turn(G,turn(B,turn(F,turn(E,X))))))))))))
+z280r1 = turn(F,turn(E,turn(H,turn(G,turn(D,turn(H,turn(A,turn(F,turn(E,turn(C,turn(G,turn(B,X))))))))))))
+case end280 = [z280r0,z280r1]
+read ans280 = compare(Y,end280)
+refute derive([same],ans280)
+prove force(same,0,ans280,"free")
+z284r0 = turn(H,turn(G,turn(D,turn(F,turn(E,turn(H,turn(C,turn(A,turn(G,turn(B,turn(F,turn(E,X))))))))))))
+z284r1 = turn(F,turn(E,turn(H,turn(G,turn(D,turn(H,turn(C,turn(A,turn(F,turn(E,turn(G,turn(B,X))))))))))))
+case end284 = [z284r0,z284r1]
+read ans284 = compare(Y,end284)
+refute derive([same],ans284)
+prove force(same,0,ans284,"free")
+z285r0 = turn(F,turn(E,turn(H,turn(G,turn(H,turn(A,turn(F,turn(E,X))))))))
+z285r1 = turn(H,turn(G,turn(F,turn(E,turn(H,turn(A,X))))))
+case end285 = [z285r0,z285r1]
+read ans285 = compare(Y,end285)
+refute derive([same],ans285)
+prove force(same,0,ans285,"free")
+z286r0 = turn(H,turn(G,turn(D,turn(F,turn(E,turn(H,turn(C,turn(G,turn(B,turn(A,turn(F,turn(E,X))))))))))))
+z286r1 = turn(F,turn(E,turn(H,turn(G,turn(D,turn(H,turn(C,turn(G,turn(F,turn(E,turn(B,turn(A,X))))))))))))
+case end286 = [z286r0,z286r1]
+read ans286 = compare(Y,end286)
+refute derive([same],ans286)
+prove force(same,0,ans286,"free")
+z287r0 = turn(B,turn(A,turn(F,turn(E,X))))
+z287r1 = turn(F,turn(E,turn(B,turn(A,X))))
+case end287 = [z287r0,z287r1]
+read ans287 = compare(Y,end287)
+refute derive([same],ans287)
+prove force(same,0,ans287,"free")
+z288r0 = turn(H,turn(A,turn(F,turn(E,X))))
+z288r1 = turn(F,turn(E,turn(H,turn(A,X))))
+case end288 = [z288r0,z288r1]
+read ans288 = compare(Y,end288)
+refute derive([same],ans288)
+prove force(same,0,ans288,"free")
+z0r0 = turn(H,turn(G,turn(C,turn(F,turn(E,turn(G,turn(D,turn(B,turn(H,turn(A,turn(F,turn(E,X))))))))))))
+z0r1 = turn(F,turn(E,turn(H,turn(G,turn(C,turn(G,turn(D,turn(B,turn(F,turn(E,turn(H,turn(A,X))))))))))))
+case end0 = [z0r0,z0r1]
+read ans0 = compare(Y,end0)
+refute derive([same],ans0)
+prove force(same,0,ans0,"free")
+z1r0 = turn(H,turn(A,turn(F,turn(E,turn(D,turn(H,turn(G,turn(C,turn(G,turn(B,turn(F,turn(E,X))))))))))))
+z1r1 = turn(F,turn(E,turn(H,turn(A,turn(D,turn(H,turn(G,turn(F,turn(E,turn(C,turn(G,turn(B,X))))))))))))
+case end1 = [z1r0,z1r1]
+read ans1 = compare(Y,end1)
+refute derive([same],ans1)
+prove force(same,0,ans1,"free")
+z20r0 = turn(B,turn(A,turn(F,turn(E,X))))
+z20r1 = turn(F,turn(E,turn(B,turn(A,X))))
+case end20 = [z20r0,z20r1]
+read ans20 = compare(Y,end20)
+refute derive([same],ans20)
+prove force(same,0,ans20,"free")

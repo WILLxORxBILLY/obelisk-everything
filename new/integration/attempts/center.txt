@@ -1,0 +1,26 @@
+from itertools import combinations,permutations
+import sys
+edges=sys.argv[1].split(',')
+n=len(edges)+1
+E=[sum(1<<(int(v)-1) for v in s) for s in edges]
+def find(i,j,L):
+    visited={}
+    def go(c,p,w,l,b,t):
+        if l in visited:
+            s,k=visited[l]
+            if k!=b:
+                print('match',i,j,l,s,w,k,b,flush=True)
+                sys.exit()
+            return
+        visited[l]=(w,b)
+        if not t:return
+        for a,e in zip(edges,E):
+            h=[(x&e).bit_count()==1 for x in p]
+            cc = c^e if c&e else c
+            go(cc,[x^e*u for x,u in zip(p,h)],w+a,tuple(r+a*u for r,u in zip(l,h)),b+a*(cc!=c),t-1)
+    go(i,[i+k for k in vs if k not in (i,j)],'',('',)*(n-2),'',L)
+    return len(visited)
+vs=[1<<i for i in range(n)]
+for L in range(3,10):
+    for i,j in permutations(vs,2):
+        print(L,i,j,find(i,j,L),flush=True)

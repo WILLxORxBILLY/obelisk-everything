@@ -1,0 +1,80 @@
+from pysat.solvers import Solver
+from pysat.formula import IDPool
+from itertools import combinations,product
+import sys
+size=int(sys.argv[1]); n=int(sys.argv[2]); mode=sys.argv[3]
+es=['12','34','13','13','15','37','56','78']
+es=[tuple(int(x)-1 for x in a) for a in es if max(map(int,a))<=size]+[(-1,-1)]
+N=range(size); K=range(n); A=range(len(es)); lanes=range(1,size-1)
+pool=IDPool()
+def var(*k):return pool.id(k)
+s=Solver(name='cadical195')
+def add(*x):s.add_clause(list(x))
+def eq(x,y,*cond):
+    add(*cond,x,-y);add(*cond,-x,y)
+def one(l):
+    add(*l)
+    for a,b in combinations(l,2):add(-a,-b)
+def a(w,t,k):return var('a',w,t,k)
+def v(w,t,j,i):return var('v',w,t,j,i)
+def h(w,t,j):return var('h',w,t,j)
+for w in (0,1):
+    for t in range(n+1):
+        for i in N:one([v(w,t,j,i) for j in N])
+        for j in N:one([v(w,t,j,i) for i in N])
+    for t in K:
+        one([a(w,t,k) for k in A])
+        for k,(x,y) in enumerate(es):
+            for j in N:
+                for i in N:
+                    m=y if i==x else x if i==y else i
+                    eq(v(w,t,j,i),v(w,t+1,j,m),-a(w,t,k))
+                    add(-a(w,t,k),-v(w,t,j,i),h(w,t,j) if i!=m else -h(w,t,j))
+        for j in lanes:
+            x,y,z=h(w,t,0),h(w,t,j),var('fire',w,t,j)
+            for u in (1,-1):
+                for p in (1,-1):add(u*x,p*y,u*p*(-z))
+        if t:add(-a(w,t-1,len(es)-1),a(w,t,len(es)-1))
+    for i in N:
+        for j in N:eq(v(0,0,j,i),v(1,0,j,i))
+for j in range(1,size-2):
+    for i in N:
+        for k in range(i+1):add(-v(0,0,j,i),-v(0,0,j+1,k))
+for j in list(lanes)+[0]:
+    def f(w,t):return var('fire',w,t,j) if j else h(w,t,0)
+    for p,q in product(range(n+1),repeat=2):
+        r=var('eq',j,p,q)
+        if not p and not q:
+            add(r)
+            continue
+        if p:eq(r,var('eq',j,p-1,q),f(0,p-1))
+        if q:eq(r,var('eq',j,p,q-1),f(1,q-1))
+        if p and q:
+            left,right=f(0,p-1),f(1,q-1)
+            for k in A:
+                add(-left,-right,-r,-a(0,p-1,k),a(1,q-1,k))
+                add(-left,-right,-a(0,p-1,k),-a(1,q-1,k),-var('eq',j,p-1,q-1),r)
+            add(-left,-right,-r,var('eq',j,p-1,q-1))
+        else:add(-r,-(f(0,p-1) if p else f(1,q-1)))
+    if j:add(var('eq',j,n,n))
+    else:add(-var('eq',j,n,n))
+# first disagreement high vs low after commuting common steps
+add(h(0,0,0));add(-h(1,0,0))
+for i in lanes:add(-var('fire',0,0,i),-var('fire',1,0,i))
+for k,e in enumerate(es):
+    for l,d in enumerate(es):
+        if not set(e)&set(d):add(-a(0,0,k),-a(1,0,l))
+if mode=='sign':
+    for w in (0,1):
+        add(-var('b',w,0))
+        for t in K:
+            x,y=var('b',w,t),var('b',w,t+1)
+            eq(x,y,h(w,t,0));eq(x,y,a(w,t,3))
+            eq(-x,y,-a(w,t,3),-h(w,t,0))
+    eq(var('b',0,n),-var('b',1,n))
+print(size,n,mode,s.nof_vars(),s.nof_clauses(),flush=True)
+print(s.solve(),s.accum_stats(),flush=True)
+if s.get_model():
+    m=set(s.get_model())
+    print([i+1 for j in N for i in N if v(0,0,j,i) in m])
+    for w in (0,1):print(''.join('ABEFGHCD-'[k] for t in K for k in A if a(w,t,k) in m))

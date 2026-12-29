@@ -1,0 +1,27 @@
+from pulse import *
+from collections import deque
+def solve(E):
+    cuts={p:sum(1<<k for k,e in enumerate(E) if len(set(p)&set(e))==1) for p in combinations(N,2)}
+    seen={}
+    q=deque()
+    for p in permutations(N):
+        if p[0]>p[2]:continue
+        k=cuts[p[0],p[2]]
+        d=(1<<p[0])|(1<<p[2])
+        q.append((p,d,k,0,p,'+'))
+    while q:
+        p,d,a,b,start,w=q.popleft()
+        if not a|b and d:return start,w,d
+        if (p,d,a,b) in seen:continue
+        seen[p,d,a,b]=1
+        for k,(x,y) in enumerate(ed):
+            if k==5 or (a|b)&cuts[tuple(sorted((p[x],p[y])))]:continue
+            v=list(p);v[x],v[y]=v[y],v[x]
+            q.append((tuple(v),d,a,b,start,w+chr(65+k)))
+        t=cuts[tuple(sorted((p[0],p[2])))]
+        d1=d^(1<<p[0])^(1<<p[2])
+        if not a&t:q.append((p,d1,a|(t&~b),b&~t,start,w+'+'))
+        if not b&t:q.append((p,d1,a&~t,b|(t&~a),start,w+'-'))
+    return 'none',len(seen)
+for i,E in graphs.items():
+ print(i,''.join(str(x)+str(y) for x,y in E),solve(E),flush=True)
