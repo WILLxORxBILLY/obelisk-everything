@@ -16,3 +16,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o B
 'MomentTest.match_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MomentTest.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+3e5a2bde4f072dc95bcca6470ffe7f1235db6deeee5ae3dcedd3e3936e5c3fb6  Character.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Character.olean Character.lean
+'Characters.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Characters.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Characters.probe_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Characters.probe_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

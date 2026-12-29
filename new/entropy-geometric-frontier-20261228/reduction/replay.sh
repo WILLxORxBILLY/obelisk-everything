@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/reduction.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Probe Bound; do
+for file in Probe Bound Character; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
