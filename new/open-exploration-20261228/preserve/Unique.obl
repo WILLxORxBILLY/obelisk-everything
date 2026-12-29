@@ -1,0 +1,34 @@
+# Alternating planes (a,d),(b,c). z has profile d+b+c.
+# Three available actors a,b,c, not d or z.
+model TwoPlanes {
+  port [a,d,b,c,z]
+  compare = [[0,1,0,0,1],[1,0,0,0,0],[0,0,0,1,1],[0,0,1,0,1],[1,0,1,1,0]]
+}
+p = turn(a,z)
+case actors = [a,b,c]
+read onz = compare(z,actors)
+read onp = compare(p,actors)
+read blocked = other(compare(b,actors),compare(c,actors))
+read isa = compare(d,actors)
+prove force(onz,1,onp,1)
+prove force(onp,1,isa,"free")
+prove force(blocked,0,isa,1)
+prove force(isa,1,blocked,0)
+# The three tests here are empty, b, c. Losing pairs suffice to
+# refute preservation for b and c. The a proof for all tests is in Lean.
+case old = [z,turn(b,z),turn(c,z)]
+case acted = [p,turn(b,p),turn(c,p)]
+case bz = [turn(b,z),turn(b,turn(b,z)),turn(c,turn(b,z))]
+case cz = [turn(c,z),turn(b,turn(c,z)),turn(c,turn(c,z))]
+case undo = [turn(a,p),turn(b,turn(a,p)),turn(c,turn(a,p))]
+read oldpair = [compare(a,old),compare(d,old),compare(b,old),compare(c,old)]
+read newpair = [compare(a,acted),compare(d,acted),compare(b,acted),compare(c,acted)]
+read badb = [compare(a,bz),compare(d,bz),compare(b,bz),compare(c,bz)]
+read badc = [compare(a,cz),compare(d,cz),compare(b,cz),compare(c,cz)]
+prove covers(newpair,oldpair)
+prove covers(oldpair,newpair)
+refute covers(badb,oldpair)
+refute covers(badc,oldpair)
+read ones = [1,1,1]
+prove force(ones,1,other(compare(d,old),compare(d,acted)),1)
+prove force(ones,1,other(compare(d,old),compare(d,undo)),0)

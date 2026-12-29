@@ -1,0 +1,31 @@
+# F19 in the binary plane. One positive adjacent crossing per letter.
+model Plane {
+  port [a, x]
+  compare = [[0, 1], [1, 0]]
+}
+p = turn(a,x)
+q = turn(p,a)
+r = turn(q,p)
+s = turn(r,q)
+case before = [a,p,q]
+case after = [p,q,r]
+case later = [q,r,s]
+read ua = compare(a,before)
+read ux = compare(x,before)
+read va = compare(a,after)
+read vx = compare(x,after)
+read wa = compare(a,later)
+read wx = compare(x,later)
+read first = [ua,ux]
+read nextpair = [va,vx]
+read lastpair = [wa,wx]
+prove covers(nextpair,first)
+prove covers(first,nextpair)
+prove covers(lastpair,first)
+refute covers(va,ua)
+refute covers(ua,va)
+read ones = [1,1,1]
+prove force(ones,1,other(va,ux),0)
+prove force(ones,1,other(vx,other(ua,ux)),0)
+prove force(ones,1,other(wa,other(ua,ux)),0)
+prove force(ones,1,other(wx,ua),0)

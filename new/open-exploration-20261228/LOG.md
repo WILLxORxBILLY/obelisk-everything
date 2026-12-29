@@ -96,3 +96,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 17 · Apply preservation directly to the expression's own future query
 
 [The finite-answer theorem](preserve/README.md). D4 applied to F21 on unchanged continuation tests gives a decoder. The image of the new answer already sits inside the old one. Finiteness turns the decoder into a permutation and the shift turns its finite order into an actual return word. This is local to a single step. Prior work on preservation of original reports uses different cases in D4. The unchecked jump from a merely changed state to an irreversible one is eliminated. The proof also identifies the failure with expanding legal domains and with infinite answers.
+
+## 18 · Make the preservation constraint bind
+
+[Turn classification](preserve/Turns.md). Choosing an arbitrary permutation cycle could leave no unsafe alternatives. With a three-actor menu on two planes there are two active choices that immediately destroy a distinction and one uniquely preserving active choice. It remains unique forever. The Lean criterion classifies all total turn menus under the full-meaning reading. The adjacent crossing example uses the expression's own factors and can have arbitrary branching. The finite control on unrelated starting points required mutual recovery. The one-way implication is sufficient only with the shifted-image hypothesis.
