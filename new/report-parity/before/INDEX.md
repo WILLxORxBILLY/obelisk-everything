@@ -28,3 +28,5 @@ Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PAT
 [Testing positive representability](SEPARATE.md) · [extension search](separate.py) · [census](logs/separate.txt). The positive separation theorem uses the paper classification. The finite check independently computes all minimum separating sizes through seven names. Use `python3 -IB separate.py | diff -u logs/separate.txt -`.
 
 [The eighth probe](native/SEVEN.md) · [nine native judgments](native/Seven.obl) · [replay](native/seven.log) · [cost proof](QUESTIONS.md) · [tree lemma](Budget.lean) · [instance](FourQuestions.lean) · [fresh replay](logs/budget.txt). Run the Lean verifier with `FourQuestions` and the native runner above. The Lean files add 12 dependency reports. The two forms of the path data are compared independently by the native runner.
+
+[All extra markings, exact degree and access costs](QUESTIONS.md#all-connected-finite-starts) · [elimination and adaptive searches](cost.py) · [finite output](logs/cost.txt). The table concerns access by linear questions after specifying a target. The general proof is by hand.

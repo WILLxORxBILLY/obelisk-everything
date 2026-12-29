@@ -33,3 +33,5 @@ The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obel
 [Can new actors disguise an impossible product?](SEPARATE.md) A fixed old query has a positive representative on every enlargement exactly when it has one old positive construction with the same parity. Alongside the original test, one extra probe suffices on connected starts and two in general. Different formulas on different extensions give no escape.
 
 [The eighth probe](native/SEVEN.md) can be recovered from the seven-position path using four old answers and Boolean operations. [No adaptive three-question strategy](QUESTIONS.md) suffices, even with arbitrary linear tests.
+
+[Costs for every connected finite start](QUESTIONS.md#all-connected-finite-starts) distinguish the degree of a Boolean decoder from the number of probes. On pairs of ten sites the extra bit is quadratic yet still needs four adaptive questions.
