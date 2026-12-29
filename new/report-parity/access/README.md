@@ -9,3 +9,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [Evidence, source assumptions and replay](INDEX.md) · [Earlier geometry](../before/README.md)
 
 [Five old names](native/README.md) give a complete native test. Four successive recorded comparisons reconstruct the unknown input among 15 reached possibilities, even though no old linear query gives the specified extra bit.
+
+[One moving target](TURN.md) gives a stronger positive result. With the unknown as a repeatedly usable **actor**, fixed old turns suffice for any prescribed answer on a finite list of attainable inputs in a connected profile geometry larger than the triangle. Only one final comparison is needed. The sequence is a mathematical witness. A choice to enact it does not follow.

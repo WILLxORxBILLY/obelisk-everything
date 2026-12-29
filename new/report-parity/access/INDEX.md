@@ -12,3 +12,5 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 ## Native replay
 
 [Inside.obl](native/Inside.obl) · [proof bridge](native/InsideRows.lean) · [19 judgments and 19 reversal controls](native/inside.log) · [details](native/README.md) · [pinned dictionary replay](logs/native.txt). Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH and the [archived stand-in build](../FIRST-SESSION.md). The original Rust `run` passes. Raw `certify` exits 2 on an unused `StandardComplexity` import. The shared runner verifies that precisely this import was removed, then checks the generated proofs and the separate bridge. No compiler correctness claim.
+
+[One-target interpolation](TURN.md) · [Words.lean](Words.lean) · [Interpolate.lean](Interpolate.lean) · [isolated replay](logs/words.txt). Use the runner with `Interpolate`. The two files contribute 13 dependency reports. The general theorem concerns total F18 turn words. The three-point lower bound is a paper proof.
