@@ -8,6 +8,10 @@
 
 [Native test](Spare.obl) · [Schedules through 2,049 items](Space.py)
 
+**[From an existential fact to a witnessed comparison](Witness.md)** The exact worst-case call counts for stating existence, naming a positive pair and receiving a positive answer. A stored bit can save half the calls. Its preparation cost matters.
+
+[Lean reduction](Witness.lean) · [Native test](Prior.obl) · [Finite checks](Witness.py)
+
 ## Replay
 
 Run `sh replay.sh` here using Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the missing historical v8 dependency. Each native verdict is reversed individually and must then fail. The articles distinguish the general written proofs from the checked lemmas and finite searches.

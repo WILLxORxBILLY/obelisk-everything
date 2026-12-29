@@ -288,3 +288,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 62 · One reusable temporary position separates recognition from generation
 
 [Sharp bounds](presence/Space.md). A connected table on 2^(r−1)+1 distinct items takes r binary readings to distinguish, 2^(r−2)+1 supplied positions for permanent production and r+1 positions with one temporary. Unlimited temporary space does no better in supply size. At the optimal supply the number of single-use temporary products is exactly 2^(r−2)−r. With reuse the optimum is linear in r. The exact constant is open. [Native check](presence/Spare.obl) · [Two schedules](presence/Space.py) · [Output](presence/replay.log).
+
+## 63 · From a positive table entry to an actual positive reply
+
+[Exact cost](presence/Witness.md). For hidden symmetric self-silent inputs promised rank at least 2s, the difference between naming and obtaining a positive test is one call. A minimum cover gives the exact bound even with adaptation. The bounded-rank alternating matrix theorem determines its size τ. With b stored bits, p nonlinear products preparing them and w fresh calls needed to witness a positive, b+p+w≥τ. The whole tradeoff is sharp for one bit. [Lean reduction](presence/Witness.lean) · [Native four-position table](presence/Prior.obl) · [Independent checks](presence/Witness.py) · [Output](presence/replay.log).

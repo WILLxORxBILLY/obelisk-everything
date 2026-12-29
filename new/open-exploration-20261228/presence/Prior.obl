@@ -1,0 +1,22 @@
+# Every nonempty graph on four named slots. The six bits are in order
+# 01,02,03,12,13,23. Hidden-table candidates are supplied explicitly.
+model Prior { case [g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20,g21,g22,g23,g24,g25,g26,g27,g28,g29,g30,g31,g32,g33,g34,g35,g36,g37,g38,g39,g40,g41,g42,g43,g44,g45,g46,g47,g48,g49,g50,g51,g52,g53,g54,g55,g56,g57,g58,g59,g60,g61,g62,g63] }
+read b0 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read b1 = [0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b2 = [0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b3 = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b4 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read first = other(other(other(other(b0,b1),change(b0,b1)),b2),change(other(other(b0,b1),change(b0,b1)),b2))
+read second = other(other(other(other(b3,b4),change(b3,b4)),b5),change(other(other(b3,b4),change(b3,b4)),b5))
+read yes = other(other(first,second),change(first,second))
+read f = other(b0,b1)
+read s = other(b3,b4)
+prove force(first,0,second,1)
+prove force(first,1,second,"free")
+prove force(change(first,other(yes,f)),1,b2,"free")
+prove force(change(other(yes,first),other(yes,s)),1,b5,"free")
+prove force(change(change(first,other(yes,b0)),other(yes,b1)),1,b2,1)
+prove force(change(change(other(yes,first),other(yes,b3)),other(yes,b4)),1,b5,1)
+prove force(change(change(change(other(yes,b0),other(yes,b1)),other(yes,b2)),other(yes,b3)),1,b4,"free")
+prove force(change(change(change(change(other(yes,b0),other(yes,b1)),other(yes,b2)),other(yes,b3)),other(yes,b4)),1,b5,1)
