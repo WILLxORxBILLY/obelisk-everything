@@ -525,9 +525,23 @@ Billy, Dec 29: "keep going". Step 132.
 3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
 4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
 5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
-6. *Limits:* the chance is supplied. For more pairs only the growth law is proved, not the process. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
+6. *Limits:* the chance is supplied. For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
 
 **Outcome.** Force, given equal chance. Complete on one pair, in part for more.
+
+### Run P. The same for every frame, for the process itself
+
+Billy, Dec 30: "keep going". Step 140. The proof is in `related/Balance.md`.
+
+**Collision.** On two pairs a run can look the same as a run on one pair for a very long time: nearly all things are x, y and x + y, and a few are of other kinds. Does the rest stay left out?
+
+**Report.**
+1. *No.* A kind outside a shut part, if it is linked to it, is other to more than half as many kinds of that part as an insider is. [Lean: `outsiders_see_more`] So it grows faster for its size [Lean: `outsiders_grow`], and no part can keep the rest out.
+2. *So all kinds that hang together end up equally common,* with probability 1, in every frame. [paper, on algebra that is in Lean]
+3. *It can take very long.* The left-out share grows only like a power of the number of acts, and the power gets smaller as the part gets larger. In one start it took from 10¹⁷ to 10²⁵ acts. [scan: `EveryFrameScan.py`]
+4. *Limits:* the equal chance is supplied. The start must hang together. The argument with chance is not in Lean.
+
+**Outcome.** Force, given equal chance. Complete on paper.
 
 ---
 
