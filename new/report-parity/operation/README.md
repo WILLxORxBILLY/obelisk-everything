@@ -9,3 +9,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Every individual can meet every compatible meaning](TEN.md), yet even the entire sequence of performed constructions need not distinguish the answers. [Sharp sizes and coverage](MINIMA.md) show when this becomes possible.
 
 [One common act is enough](BOUNDARY.md) for indefinite ambiguity. If the two answers permit disjoint first acts, one performed act is already decisive.
+
+[Exactly how close is a revealing act?](COST.md) The shortest separating history has a graph distance formula. Its cost never increases after a finite prefix. There can still be infinite histories in which it never happens.

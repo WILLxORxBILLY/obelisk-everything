@@ -17,3 +17,5 @@ Run `python3 -IB verify.py /path/to/lean Fair` with Lean 4.36.0 and Python 3.10 
 [Size and discrepancy bounds](MINIMA.md) · [finite audit](pairs.py) · [output](logs/pairs.txt). The general minima are hand proofs.
 
 [First-act boundary](BOUNDARY.md) · [Boundary.lean](Boundary.lean) · [7 reports](logs/Boundary.log) · [combined replay](logs/all.txt). The two-assignment equivalence and the impossibility of a reader in the ten-position example are formal. The criterion for families of assignments follows by the indicated set argument.
+
+[Exact cost of distinguishing two inputs](COST.md) · [Distance.lean](Distance.lean) · [PathCost.lean](PathCost.lean) · [Walk.lean](Walk.lean) · [Exact.lean](Exact.lean) · [6](logs/Distance.log), [7](logs/PathCost.log), [8](logs/Walk.log) and [7](logs/Exact.log) reports · [combined replay](logs/all.txt). The path criterion and persistence are formal. The unbounded family and density interpretation are by hand.
