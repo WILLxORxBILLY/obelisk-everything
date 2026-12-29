@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Tactic
 /-! # Differences die, in every frame
 
@@ -9,7 +11,9 @@ the number x(m) of things of meaning m grows by x(m)' = the sum of x(n) x(m + n)
    same law, but for one term: 2 x(s) pushes the sum up and the difference down.
 2. `only_balance`: so if growth keeps the proportions, any two kinds that are other, and whose sum is there, are equally common.
 3. `differences_die`: from any start, the difference for its size falls at least as fast as exp(-4 I), where I is all that has been there of s so far.
-On paper: when growth runs away, I goes to infinity for each s, so all kinds that hang together become equally common (CHAIN.md, step 132). -/
+4. `Together.fixed_ratio`: so kinds that hang together stay within a fixed ratio of each other. This uses only that such differences never grow.
+5. `Together.even`: so they all end up even. However small ε is, once any one kind has grown large enough, any two kinds that are other differ by no
+   more than ε for their size. -/
 open Finset Filter Topology
 set_option linter.unusedSectionVars false
 namespace DifferencesDie
@@ -254,7 +258,152 @@ theorem differences_die {x : M → ℝ → ℝ} {I : ℝ → ℝ} {T ρ : ℝ} {
   rw [key]; constructor
   · rw [neg_le, le_div_iff₀ E0]; linarith
   · rw [le_div_iff₀ E0]; linarith
+/-! ## All kinds end up even -/
+/-- K holds the kinds that are there. Two others in K make a third in K, any two in K are linked by others, and nothing outside K is ever there. -/
+structure Together (F : Frame M) (K : Finset M) (x : M → ℝ → ℝ) (T : ℝ) : Prop where
+  shut : ∀ m ∈ K, ∀ n ∈ K, F.B m n = 1 → m + n ∈ K
+  link : ∀ m ∈ K, ∀ n ∈ K, Relation.ReflTransGen (fun a b => a ∈ K ∧ b ∈ K ∧ F.B a b = 1) m n
+  off : ∀ m, m ∉ K → ∀ t ∈ Set.Ico 0 T, x m t = 0
+  pos : ∀ m ∈ K, 0 < x m 0
+  x0 : ∀ m, ∀ t ∈ Set.Ico 0 T, 0 ≤ x m t
+  cx : ∀ m, ContinuousOn (x m) (Set.Ico 0 T)
+  dx : ∀ m, ∀ t ∈ Set.Ico 0 T, HasDerivWithinAt (x m) (Q F (fun n => x n t) m) (Set.Ici t) t
+variable {K : Finset M} {x : M → ℝ → ℝ} {T : ℝ}
+theorem Together.grows (w : Together F K x T) (m : M) {t : ℝ} (ht : t ∈ Set.Ico 0 T) : x m 0 ≤ x m t :=
+  image_le_of_deriv_right_le_deriv_boundary (f := fun _ => x m 0) (f' := fun _ => 0) (a := 0) (b := t) continuousOn_const (fun _ _ => hasDerivWithinAt_const _ _ _) le_rfl
+    ((w.cx m).mono fun _ hu => ⟨hu.1, lt_of_le_of_lt hu.2 ht.2⟩) (fun u hu => w.dx m u ⟨hu.1, lt_trans hu.2 ht.2⟩)
+    (fun u hu => sum_nonneg fun n _ => by split_ifs; exacts [mul_nonneg (w.x0 _ u ⟨hu.1, lt_trans hu.2 ht.2⟩) (w.x0 _ u ⟨hu.1, lt_trans hu.2 ht.2⟩), le_rfl]) ⟨ht.1, le_rfl⟩
+/-- what has been there of s, up to a time b -/
+theorem Together.sofar (w : Together F K x T) (s : M) {b : ℝ} (hb : b ∈ Set.Ico 0 T) : ∃ I : ℝ → ℝ, Continuous I ∧ I 0 = 0 ∧ ∀ t ∈ Set.Icc 0 b, HasDerivWithinAt I (x s t) (Set.Ici t) t := by
+  let f : ℝ → ℝ := fun u => x s (max 0 (min u b))
+  have cf : Continuous f := (w.cx s).comp_continuous (continuous_const.max (continuous_id.min continuous_const)) fun u => ⟨le_max_left _ _, max_lt (lt_of_le_of_lt hb.1 hb.2) (lt_of_le_of_lt (min_le_right _ _) hb.2)⟩
+  have d : ∀ t, HasDerivAt (fun t => ∫ u in (0 : ℝ)..t, f u) (f t) t := fun t => (cf.integral_hasStrictDerivAt 0 t).hasDerivAt
+  refine ⟨fun t => ∫ u in (0 : ℝ)..t, f u, continuous_iff_continuousAt.2 fun t => (d t).continuousAt, intervalIntegral.integral_same, fun t ht => ?_⟩
+  have : f t = x s t := by show x s (max 0 (min t b)) = _; rw [min_eq_left ht.2, max_eq_right ht.1]
+  rw [← this]; exact (d t).hasDerivWithinAt
+/-- differences_die, with nothing asked about I -/
+theorem Together.die (w : Together F K x T) {ρ : ℝ} {s : M} (start : ∀ m, F.B s m = 1 → |x m 0 - x (m + s) 0| ≤ ρ * (x m 0 + x (m + s) 0)) {t : ℝ} (ht : t ∈ Set.Ico 0 T) :
+    ∃ I, 0 ≤ I ∧ (∀ d : ℝ, (∀ u ∈ Set.Ico 0 T, Q F (fun n => x n u) s ≤ d * x s u ^ 2) → s ∈ K → Real.log (x s t) - Real.log (x s 0) ≤ d * I) ∧
+      ∀ m, F.B s m = 1 → |x m t - x (m + s) t| ≤ ρ * Real.exp (-(4 * I)) * (x m t + x (m + s) t) := by
+  obtain ⟨b, h1, h2⟩ := exists_between ht.2
+  have hb : b ∈ Set.Ico 0 T := ⟨by linarith [ht.1], h2⟩
+  have sub : ∀ u ∈ Set.Ico 0 b, u ∈ Set.Ico 0 T := fun u hu => ⟨hu.1, lt_trans hu.2 h2⟩
+  obtain ⟨I, cI, I0, dI⟩ := w.sofar s hb
+  have subt : ∀ u ∈ Set.Ico 0 t, u ∈ Set.Ico 0 T := fun u hu => ⟨hu.1, lt_trans hu.2 ht.2⟩
+  refine ⟨I t, ?_, fun d hd hs => ?_, differences_die (T := b) (fun m u hu => w.x0 m u (sub u hu)) (fun m => (w.cx m).mono sub) (fun m u hu => w.dx m u (sub u hu)) cI.continuousOn I0 (fun u hu => dI u ⟨hu.1, hu.2.le⟩) start t ⟨ht.1, h1⟩⟩
+  · have := image_le_of_deriv_right_le_deriv_boundary (f := fun _ => (0 : ℝ)) (f' := fun _ => 0) (a := 0) (b := t) continuousOn_const (fun _ _ => hasDerivWithinAt_const _ _ _) (B := I) (B' := x s) I0.ge
+      cI.continuousOn (fun u hu => dI u ⟨hu.1, by linarith [hu.2]⟩) (fun u hu => w.x0 s u (subt u hu)) ⟨ht.1, le_rfl⟩
+    exact this
+  · have p : ∀ u ∈ Set.Icc 0 t, 0 < x s u := fun u hu => lt_of_lt_of_le (w.pos s hs) (w.grows s ⟨hu.1, lt_of_le_of_lt hu.2 ht.2⟩)
+    have : Real.log (x s t) ≤ Real.log (x s 0) + d * I t := image_le_of_deriv_right_le_deriv_boundary (f := fun u => Real.log (x s u)) (f' := fun u => Q F (fun n => x n u) s / x s u) (a := 0) (b := t)
+      (((w.cx s).mono fun u hu => ⟨hu.1, lt_of_le_of_lt hu.2 ht.2⟩).log fun u hu => (p u hu).ne') (fun u hu => (w.dx s u (subt u hu)).log (p u ⟨hu.1, hu.2.le⟩).ne')
+      (B := fun u => Real.log (x s 0) + d * I u) (B' := fun u => d * x s u) (by show Real.log (x s 0) ≤ Real.log (x s 0) + d * I 0; rw [I0]; simp) (continuousOn_const.add (continuousOn_const.mul cI.continuousOn))
+      (fun u hu => ((dI u ⟨hu.1, by linarith [hu.2]⟩).const_mul d).const_add _) (fun u hu => by
+        have q := p u ⟨hu.1, hu.2.le⟩; rw [div_le_iff₀ q]; have := hd u (subt u hu); show _ ≤ d * x s u * x s u; nlinarith) ⟨ht.1, le_rfl⟩
+    linarith
+/-- **The kinds stay within a fixed ratio of each other,** for all time. It uses only that differences never grow for their size, and no balance. -/
+theorem Together.fixed_ratio (w : Together F K x T) : ∃ κ : ℝ, 1 ≤ κ ∧ ∀ m ∈ K, ∀ n ∈ K, ∀ t ∈ Set.Ico 0 T, x m t ≤ κ * x n t := by
+  -- at the start
+  obtain ⟨a, a1, ha⟩ : ∃ a : ℝ, 1 ≤ a ∧ ∀ m ∈ K, ∀ n ∈ K, x m 0 ≤ a * x n 0 := by
+    refine ⟨1 + ∑ m ∈ K, ∑ n ∈ K, x m 0 / x n 0, le_add_of_nonneg_right (sum_nonneg fun m hm => sum_nonneg fun n hn => (div_pos (w.pos m hm) (w.pos n hn)).le), fun m hm n hn => ?_⟩
+    have h1 := single_le_sum (f := fun n => x m 0 / x n 0) (fun n hn => (div_pos (w.pos m hm) (w.pos n hn)).le) hn
+    have h2 := single_le_sum (f := fun m => ∑ n ∈ K, x m 0 / x n 0) (fun m hm => sum_nonneg fun n hn => (div_pos (w.pos m hm) (w.pos n hn)).le) hm
+    have h3 : x m 0 / x n 0 ≤ 1 + ∑ m ∈ K, ∑ n ∈ K, x m 0 / x n 0 := by simp only at h1 h2; linarith
+    exact (div_le_iff₀ (w.pos n hn)).1 h3
+  have one : ∀ m ∈ K, ∀ n ∈ K, F.B m n = 1 → ∀ t ∈ Set.Ico 0 T, x m t ≤ a * x n t := by
+    intro m hm n hn h t ht
+    have hs := w.shut m hm n hn h
+    have b1 : F.B (m + n) m = 1 := by rw [B_add' F, F.self, zero_add, F.symm]; exact h
+    have st : ∀ k, F.B (m + n) k = 1 → |x k 0 - x (k + (m + n)) 0| ≤ (a - 1) / (a + 1) * (x k 0 + x (k + (m + n)) 0) := by
+      intro k hk
+      by_cases kK : k ∈ K
+      · have k2 : k + (m + n) ∈ K := w.shut k kK _ hs (by rw [F.symm]; exact hk)
+        have p := ha k kK _ k2; have q := ha _ k2 k kK
+        rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
+        rcases abs_cases (x k 0 - x (k + (m + n)) 0) with ⟨e, _⟩ | ⟨e, _⟩ <;> rw [e] <;> nlinarith
+      · have k2 : k + (m + n) ∉ K := fun h2 => kK (by have := w.shut _ h2 _ hs (by rw [B_add' F, F.self, add_zero, F.symm]; exact hk); rwa [back' F] at this)
+        have T0 : (0 : ℝ) ∈ Set.Ico 0 T := ⟨le_rfl, lt_of_le_of_lt ht.1 ht.2⟩
+        rw [w.off k kK 0 T0, w.off _ k2 0 T0]; simp
+    obtain ⟨I, I0, _, die⟩ := w.die (ρ := (a - 1) / (a + 1)) (s := m + n) st ht
+    have := die m b1; rw [back F] at this
+    have e : Real.exp (-(4 * I)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+    have g : 0 ≤ x m t + x n t := add_nonneg (w.x0 _ t ht) (w.x0 _ t ht)
+    have r0 : 0 ≤ (a - 1) / (a + 1) := div_nonneg (by linarith) (by linarith)
+    have h2 : (a - 1) / (a + 1) * Real.exp (-(4 * I)) * (x m t + x n t) ≤ (a - 1) / (a + 1) * (x m t + x n t) := mul_le_mul_of_nonneg_right (mul_le_of_le_one_right r0 e) g
+    have h3 : x m t - x n t ≤ (a - 1) / (a + 1) * (x m t + x n t) := le_trans (le_abs_self _) (le_trans this h2)
+    rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)] at h3; nlinarith
+  have pair : ∀ m ∈ K, ∀ n ∈ K, ∃ κ : ℝ, 1 ≤ κ ∧ ∀ t ∈ Set.Ico 0 T, x m t ≤ κ * x n t := by
+    intro m hm n hn
+    have r := w.link m hm n hn
+    clear hn; induction r with
+    | refl => exact ⟨1, le_rfl, fun t _ => by rw [one_mul]⟩
+    | @tail c e _ l ih =>
+      obtain ⟨κ, k1, h⟩ := ih
+      refine ⟨κ * a, by nlinarith, fun t ht => ?_⟩
+      have := one c l.1 e l.2.1 l.2.2 t ht; have := h t ht; nlinarith
+  choose! κ k1 hκ using pair
+  refine ⟨1 + ∑ m ∈ K, ∑ n ∈ K, κ m n, le_add_of_nonneg_right (sum_nonneg fun m hm => sum_nonneg fun n hn => by linarith [k1 m hm n hn]), fun m hm n hn t ht => ?_⟩
+  have h1 := single_le_sum (f := fun n => κ m n) (fun n hn => by linarith [k1 m hm n hn]) hn
+  have h2 := single_le_sum (f := fun m => ∑ n ∈ K, κ m n) (fun m hm => sum_nonneg fun n hn => by linarith [k1 m hm n hn]) hm
+  simp only at h1 h2
+  exact le_trans (hκ m hm n hn t ht) (mul_le_mul_of_nonneg_right (by linarith) (w.x0 n t ht))
+/-- **All kinds end up even.** Every frame, every start whose kinds hang together. However small ε is, once any one kind has grown large enough, any two kinds
+that are other differ by no more than ε for their size. -/
+theorem Together.even (w : Together F K x T) {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, ∀ t ∈ Set.Ico 0 T, (∃ k ∈ K, C ≤ x k t) →
+    ∀ m ∈ K, ∀ n ∈ K, F.B m n = 1 → |x m t - x n t| ≤ ε * (x m t + x n t) := by
+  obtain ⟨κ, k1, hκ⟩ := w.fixed_ratio
+  let d : ℝ := Fintype.card M * κ ^ 2 + 1
+  have d0 : 0 < d := by positivity
+  -- each kind grows at most like the square of itself
+  have sq : ∀ s ∈ K, ∀ u ∈ Set.Ico 0 T, Q F (fun n => x n u) s ≤ d * x s u ^ 2 := by
+    intro s hs u hu
+    have each : ∀ n ∈ (univ : Finset M), (if F.B s n = 1 then x n u * x (s + n) u else 0) ≤ κ ^ 2 * x s u ^ 2 := by
+      intro n _; have xs := w.x0 s u hu
+      split_ifs with h
+      · by_cases nK : n ∈ K
+        · have a1 := hκ n nK s hs u hu; have a2 := hκ (s + n) (w.shut s hs n nK h) s hs u hu
+          calc _ ≤ (κ * x s u) * (κ * x s u) := mul_le_mul a1 a2 (w.x0 _ u hu) (by positivity)
+            _ = _ := by ring
+        · rw [w.off n nK u hu, zero_mul]; positivity
+      · positivity
+    have := sum_le_card_nsmul univ _ _ each
+    rw [nsmul_eq_mul] at this
+    calc _ ≤ (Fintype.card M : ℝ) * (κ ^ 2 * x s u ^ 2) := this
+      _ ≤ d * x s u ^ 2 := by show _ ≤ (Fintype.card M * κ ^ 2 + 1) * _; nlinarith [sq_nonneg (x s u)]
+  let L : ℝ := Real.exp (d / 4 * Real.log (1 / ε))
+  refine ⟨κ * (L * ∑ s ∈ K, x s 0), fun t ht ⟨k, hk, hC⟩ m hm n hn h => ?_⟩
+  have hs := w.shut m hm n hn h
+  have b1 : F.B (m + n) m = 1 := by rw [B_add' F, F.self, zero_add, F.symm]; exact h
+  -- the differences at the start are no more than the sums
+  obtain ⟨I, I0, lg, die⟩ := w.die (ρ := 1) (s := m + n) (fun k _ => by
+    have T0 : (0 : ℝ) ∈ Set.Ico 0 T := ⟨le_rfl, lt_of_le_of_lt ht.1 ht.2⟩
+    rw [one_mul, abs_le]; constructor <;> linarith [w.x0 k 0 T0, w.x0 (k + (m + n)) 0 T0]) ht
+  have := die m b1; rw [back F, one_mul] at this
+  refine le_trans this (mul_le_mul_of_nonneg_right ?_ (add_nonneg (w.x0 _ t ht) (w.x0 _ t ht)))
+  have p0 := w.pos _ hs
+  have L0 : 0 < L := Real.exp_pos _
+  have big : L * x (m + n) 0 ≤ x (m + n) t := by
+    have a1 := hκ k hk _ hs t ht
+    have a2 : x (m + n) 0 ≤ ∑ s ∈ K, x s 0 := single_le_sum (f := fun s => x s 0) (fun s hs => (w.pos s hs).le) hs
+    have a3 : κ * (L * ∑ s ∈ K, x s 0) ≤ κ * x (m + n) t := le_trans hC a1
+    have a4 := le_of_mul_le_mul_left a3 (by linarith)
+    exact le_trans (mul_le_mul_of_nonneg_left a2 L0.le) a4
+  have l1 := Real.log_le_log (mul_pos L0 p0) big
+  rw [Real.log_mul L0.ne' p0.ne', Real.log_exp] at l1
+  have l2 := lg d (sq _ hs) hs
+  have l3 : Real.log (1 / ε) ≤ 4 * I := by
+    have : d * (Real.log (1 / ε)) ≤ d * (4 * I) := by
+      have h1 : d / 4 * Real.log (1 / ε) ≤ d * I := le_trans (le_sub_iff_add_le.2 l1) l2
+      calc _ = 4 * (d / 4 * Real.log (1 / ε)) := by ring
+        _ ≤ 4 * (d * I) := by linarith
+        _ = _ := by ring
+    exact le_of_mul_le_mul_left this d0
+  rw [one_div, Real.log_inv] at l3
+  calc Real.exp (-(4 * I)) ≤ Real.exp (Real.log ε) := Real.exp_le_exp.2 (by linarith)
+    _ = ε := Real.exp_log hε
 end DifferencesDie
 #print axioms DifferencesDie.only_balance
 #print axioms DifferencesDie.stay
 #print axioms DifferencesDie.differences_die
+#print axioms DifferencesDie.Together.fixed_ratio
+#print axioms DifferencesDie.Together.even

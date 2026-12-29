@@ -521,11 +521,11 @@ Billy, Dec 29: "keep going". Step 132.
 
 **Report.**
 1. *Forced, one pair:* from any start with an x and a y, all three kinds end up equally common. [Lean, the process itself: `balance`]
-2. *Forced, every frame, large starts:* differences between two kinds that are other die out, and only even proportions last. [Lean: `differences_die`, `only_balance`] That all kinds end up even is then on paper.
+2. *Forced, every frame, for the growth law of large starts:* differences between two kinds that are other die out, only even proportions last, and all kinds that hang together end up even. [Lean: `differences_die`, `only_balance`, `Together.even`] That large starts follow the law is Kurtz's theorem, cited.
 3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
 4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
-5. *The order matters for this.* In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
-6. *Limits:* the chance is supplied. More pairs are proved only for large starts. `.obl` has no word for chance or amounts, so there is no `.obl` file.
+5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
+6. *Limits:* the chance is supplied. For more pairs only the growth law is proved, not the process. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
 
 **Outcome.** Force, given equal chance. Complete on one pair, in part for more.
 
