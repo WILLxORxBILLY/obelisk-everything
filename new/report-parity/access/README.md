@@ -17,3 +17,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [What the witness distinguishes](WITNESS.md) depends on the geometry. In the pair geometries, a distinguished triangle admits a unique extra marking invariant under every symmetry preserving it. In the full nonzero space at rank six or higher, even two ordered witnesses admit none. Symmetry of a marking does not by itself provide a test.
 
 [The original two-sided interface](PORT.md) also admits a reversible exchange in which both participants change on every positive encounter while one side can never distinguish two starting values of an extra marking. This tests what crosses a particular port.
+
+[Closed lists of participants](LOCAL.md) admit an exact answer. All internal comparison histories depend only on the initial mutual comparisons. For every positive pair and every extra marking there is a third participant that looks exactly like the pair's product from within, forever, while carrying the opposite mark.

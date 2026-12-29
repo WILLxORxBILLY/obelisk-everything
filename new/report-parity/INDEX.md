@@ -174,3 +174,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [One final comparison, six verified turn words](access/native/WORD.md)
 
 [What survives the symmetries of a witness](access/WITNESS.md) · [Permanent indistinguishability during reversible positive meetings](access/PORT.md)
+
+[What every possible internal comparison test can recover](access/LOCAL.md)

@@ -20,3 +20,5 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [Stabilizers of a witness](WITNESS.md) · [script](witness.py) · [results](logs/witness.txt). The general classification is by hand. Use `python3 -IB witness.py | diff -u logs/witness.txt -`.
 
 [Port counterexample](PORT.md) · [proof](Port.lean) · [18 reports](logs/Port.log) · [original 224 reports](logs/Obl.log) · [replay](logs/port.txt). Use the runner with `Port`. Imports [Obl.lean](../../../obl-20261223/checks/Obl.lean#L344-L404) unchanged. One receiver uses the specified seven-contact interface. Its state is a controller, and only the sender is required to implement the F18 profile turn.
+
+[Complete information in a closed list](LOCAL.md) · [Collision.lean](Collision.lean) · [Local.lean](Local.lean) · [isolated replay with `Local`](logs/local.txt) · [3](logs/Collision.log) and [6](logs/Local.log) reports. The decision-tree statement is formal for finite comparison trees. The reference counts use the earlier hand proofs.
