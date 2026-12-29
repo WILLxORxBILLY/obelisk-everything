@@ -1,0 +1,75 @@
+# Positions 0..4. Every row starts at position zero and reads against it.
+# Time order 1 0 2 3 4 1 4 3 2 0 1 0 2 3 4
+model Five {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+AC = produce(A,C)
+AD = produce(A,D)
+AE = produce(A,E)
+BC = produce(B,C)
+BD = produce(B,D)
+BE = produce(B,E)
+CD = produce(C,D)
+CE = produce(C,E)
+DE = produce(D,E)
+case bank0 = [A,B,C,CD,CE]
+case bank1 = [A,B,AC,BD,CD]
+case bank2 = [A,B,AC,CD,BD]
+case bank3 = [A,B,C,BD,BE]
+case bank4 = [A,B,BC,AD,CD]
+case bank5 = [A,B,CD,C,CE]
+case bank6 = [A,B,CD,AC,BD]
+case bank7 = [A,B,BC,D,BE]
+case bank8 = [A,BC,B,AD,CD]
+case bank9 = [A,BC,B,D,BE]
+case bank10 = [A,BC,D,B,BE]
+case bank11 = [A,BC,D,AB,CD]
+case bank12 = [A,B,BC,CD,AD]
+case bank13 = [A,B,CD,BC,AD]
+case bank14 = [A,B,CD,CE,C]
+case bank15 = [A,B,BC,BD,E]
+case bank16 = [A,BC,B,CD,AD]
+case bank17 = [A,BC,B,BD,E]
+case bank18 = [A,BC,D,BD,AC]
+case bank19 = [A,BC,D,BE,B]
+case bank20 = [A,BC,BD,B,E]
+case bank21 = [A,BC,BD,C,AD]
+case bank22 = [A,BC,BD,D,AC]
+case bank23 = [A,BC,BD,E,B]
+case bank24 = [A,B,C,AD,AE]
+case bank25 = [A,B,AC,D,AE]
+case bank26 = [A,B,AC,AD,E]
+case bank27 = [A,B,C,D,E]
+case targets = [turn(CE,turn(CD,turn(C,turn(A,turn(B,turn(A,turn(C,turn(CD,turn(CE,turn(B,turn(CE,turn(CD,turn(C,turn(A,turn(B,A))))))))))))))),
+  turn(CD,turn(BD,turn(AC,turn(A,turn(B,turn(A,turn(AC,turn(BD,turn(CD,turn(B,turn(CD,turn(BD,turn(AC,turn(A,turn(B,A))))))))))))))),
+  turn(BD,turn(CD,turn(AC,turn(A,turn(B,turn(A,turn(AC,turn(CD,turn(BD,turn(B,turn(BD,turn(CD,turn(AC,turn(A,turn(B,A))))))))))))))),
+  turn(BE,turn(BD,turn(C,turn(A,turn(B,turn(A,turn(C,turn(BD,turn(BE,turn(B,turn(BE,turn(BD,turn(C,turn(A,turn(B,A))))))))))))))),
+  turn(CD,turn(AD,turn(BC,turn(A,turn(B,turn(A,turn(BC,turn(AD,turn(CD,turn(B,turn(CD,turn(AD,turn(BC,turn(A,turn(B,A))))))))))))))),
+  turn(CE,turn(C,turn(CD,turn(A,turn(B,turn(A,turn(CD,turn(C,turn(CE,turn(B,turn(CE,turn(C,turn(CD,turn(A,turn(B,A))))))))))))))),
+  turn(BD,turn(AC,turn(CD,turn(A,turn(B,turn(A,turn(CD,turn(AC,turn(BD,turn(B,turn(BD,turn(AC,turn(CD,turn(A,turn(B,A))))))))))))))),
+  turn(BE,turn(D,turn(BC,turn(A,turn(B,turn(A,turn(BC,turn(D,turn(BE,turn(B,turn(BE,turn(D,turn(BC,turn(A,turn(B,A))))))))))))))),
+  turn(CD,turn(AD,turn(B,turn(A,turn(BC,turn(A,turn(B,turn(AD,turn(CD,turn(BC,turn(CD,turn(AD,turn(B,turn(A,turn(BC,A))))))))))))))),
+  turn(BE,turn(D,turn(B,turn(A,turn(BC,turn(A,turn(B,turn(D,turn(BE,turn(BC,turn(BE,turn(D,turn(B,turn(A,turn(BC,A))))))))))))))),
+  turn(BE,turn(B,turn(D,turn(A,turn(BC,turn(A,turn(D,turn(B,turn(BE,turn(BC,turn(BE,turn(B,turn(D,turn(A,turn(BC,A))))))))))))))),
+  turn(CD,turn(AB,turn(D,turn(A,turn(BC,turn(A,turn(D,turn(AB,turn(CD,turn(BC,turn(CD,turn(AB,turn(D,turn(A,turn(BC,A))))))))))))))),
+  turn(AD,turn(CD,turn(BC,turn(A,turn(B,turn(A,turn(BC,turn(CD,turn(AD,turn(B,turn(AD,turn(CD,turn(BC,turn(A,turn(B,A))))))))))))))),
+  turn(AD,turn(BC,turn(CD,turn(A,turn(B,turn(A,turn(CD,turn(BC,turn(AD,turn(B,turn(AD,turn(BC,turn(CD,turn(A,turn(B,A))))))))))))))),
+  turn(C,turn(CE,turn(CD,turn(A,turn(B,turn(A,turn(CD,turn(CE,turn(C,turn(B,turn(C,turn(CE,turn(CD,turn(A,turn(B,A))))))))))))))),
+  turn(E,turn(BD,turn(BC,turn(A,turn(B,turn(A,turn(BC,turn(BD,turn(E,turn(B,turn(E,turn(BD,turn(BC,turn(A,turn(B,A))))))))))))))),
+  turn(AD,turn(CD,turn(B,turn(A,turn(BC,turn(A,turn(B,turn(CD,turn(AD,turn(BC,turn(AD,turn(CD,turn(B,turn(A,turn(BC,A))))))))))))))),
+  turn(E,turn(BD,turn(B,turn(A,turn(BC,turn(A,turn(B,turn(BD,turn(E,turn(BC,turn(E,turn(BD,turn(B,turn(A,turn(BC,A))))))))))))))),
+  turn(AC,turn(BD,turn(D,turn(A,turn(BC,turn(A,turn(D,turn(BD,turn(AC,turn(BC,turn(AC,turn(BD,turn(D,turn(A,turn(BC,A))))))))))))))),
+  turn(B,turn(BE,turn(D,turn(A,turn(BC,turn(A,turn(D,turn(BE,turn(B,turn(BC,turn(B,turn(BE,turn(D,turn(A,turn(BC,A))))))))))))))),
+  turn(E,turn(B,turn(BD,turn(A,turn(BC,turn(A,turn(BD,turn(B,turn(E,turn(BC,turn(E,turn(B,turn(BD,turn(A,turn(BC,A))))))))))))))),
+  turn(AD,turn(C,turn(BD,turn(A,turn(BC,turn(A,turn(BD,turn(C,turn(AD,turn(BC,turn(AD,turn(C,turn(BD,turn(A,turn(BC,A))))))))))))))),
+  turn(AC,turn(D,turn(BD,turn(A,turn(BC,turn(A,turn(BD,turn(D,turn(AC,turn(BC,turn(AC,turn(D,turn(BD,turn(A,turn(BC,A))))))))))))))),
+  turn(B,turn(E,turn(BD,turn(A,turn(BC,turn(A,turn(BD,turn(E,turn(B,turn(BC,turn(B,turn(E,turn(BD,turn(A,turn(BC,A))))))))))))))),
+  turn(AE,turn(AD,turn(C,turn(A,turn(B,turn(A,turn(C,turn(AD,turn(AE,turn(B,turn(AE,turn(AD,turn(C,turn(A,turn(B,A))))))))))))))),
+  turn(AE,turn(D,turn(AC,turn(A,turn(B,turn(A,turn(AC,turn(D,turn(AE,turn(B,turn(AE,turn(D,turn(AC,turn(A,turn(B,A))))))))))))))),
+  turn(E,turn(AD,turn(AC,turn(A,turn(B,turn(A,turn(AC,turn(AD,turn(E,turn(B,turn(E,turn(AD,turn(AC,turn(A,turn(B,A))))))))))))))),
+  turn(E,turn(D,turn(C,turn(A,turn(B,turn(A,turn(C,turn(D,turn(E,turn(B,turn(E,turn(D,turn(C,turn(A,turn(B,A)))))))))))))))]
+read result = compare(A,targets)
+prove force([1,0,0,1,0,1,0,1,0,1,1,0,0,0,1,1,0,1,0,1,1,0,0,1,1,1,1,1],0,result,0)
+prove force([1,0,0,1,0,1,0,1,0,1,1,0,0,0,1,1,0,1,0,1,1,0,0,1,1,1,1,1],1,result,1)

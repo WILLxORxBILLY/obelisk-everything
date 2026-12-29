@@ -28,3 +28,5 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [Intrinsic value on relations](RELATIONS.md) · [Relations.lean](Relations.lean) · [13 reports](logs/Relations.log) · [isolated replay](logs/relations.txt). The equivalence, kernel, charge formula and tests are checked with explicit `Covers`. The finite index bound, exceptional family and graph arguments are paper proofs.
 
 [Compiling internal tables into one final comparison](COMPILE.md) · [Block.lean](Block.lean) · [Detect.lean](Detect.lean) · [Compile.lean](Compile.lean) · [isolated replay](logs/compile.txt) · [8](logs/Block.log), [5](logs/Detect.log) and [3](logs/Compile.log) reports. The formal theorem uses lists of realizations satisfying its stated separation and size conditions.
+
+[Five-role example](native/FIVE.md) · [FiveTables.lean](FiveTables.lean) · [3 reports](logs/FiveTables.log) · [replay](logs/fiveTables.txt) · [Five.obl](native/Five.obl) · [bridge](native/FiveRows.lean) · [2 judgments and reversals, 17 reports](native/five.log). The same native runner now checks all four programs.
