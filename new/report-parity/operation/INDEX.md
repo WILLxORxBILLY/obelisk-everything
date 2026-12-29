@@ -15,3 +15,5 @@ Run `python3 -IB verify.py /path/to/lean Fair` with Lean 4.36.0 and Python 3.10 
 [Full partner coverage](TEN.md) · [FiveSpace.lean](FiveSpace.lean) · [kernel certificate](Data.lean) · [Ten.lean](Ten.lean) · [5](logs/FiveSpace.log), [1](logs/Data.log) and [9](logs/Ten.log) reports · [replay with `Ten`](logs/tenCore.txt). Run `python3 -IB certificate.py` to reproduce the finite input data in memory. The [native check](native/GATES.md) uses [Gates.obl](native/Gates.obl) and all ten columns of product replies, checked by [ten judgments, ten negative controls and 21 reports](native/gates.log). The native runner above now checks both examples with the same export limitation.
 
 [Size and discrepancy bounds](MINIMA.md) · [finite audit](pairs.py) · [output](logs/pairs.txt). The general minima are hand proofs.
+
+[First-act boundary](BOUNDARY.md) · [Boundary.lean](Boundary.lean) · [7 reports](logs/Boundary.log) · [combined replay](logs/all.txt). The two-assignment equivalence and the impossibility of a reader in the ten-position example are formal. The criterion for families of assignments follows by the indicated set argument.

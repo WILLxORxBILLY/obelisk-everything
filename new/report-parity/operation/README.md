@@ -7,3 +7,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Two histories of indefinite activity](TOGETHER.md) settle the universal claim negatively. [Five roles](native/SYNC.md) already suffice. Every individual can keep acting in both orders while no successful derivation distinguishes the two bits.
 
 [Every individual can meet every compatible meaning](TEN.md), yet even the entire sequence of performed constructions need not distinguish the answers. [Sharp sizes and coverage](MINIMA.md) show when this becomes possible.
+
+[One common act is enough](BOUNDARY.md) for indefinite ambiguity. If the two answers permit disjoint first acts, one performed act is already decisive.
