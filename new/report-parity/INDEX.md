@@ -216,3 +216,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Sharp thresholds for identifying the ten-role table from role parities](operation/CENSUS.md)
 
 [How many role parities can opposite intrinsic answers share?](operation/OPPOSITE.md)
+
+[Conditional recovery under uniform sampling, and how many pairs actually fire](operation/UNIFORM.md)
