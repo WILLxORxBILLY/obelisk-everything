@@ -1,0 +1,13 @@
+# Cases are 1,0,t. Toggle by 1+t. Probe by t.
+model Four { case 3 }
+read past = [1,0,0]
+read now = [0,0,1]
+read after = [1,0,1]
+read direct = [1,0,0]
+read changed = other(now,after)
+refute covers(now,past)
+refute covers(after,past)
+prove covers(changed,past)
+prove covers(direct,past)
+prove force(changed,0,direct,0)
+prove force(changed,1,direct,1)

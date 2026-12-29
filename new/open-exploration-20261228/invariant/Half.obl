@@ -1,0 +1,15 @@
+# Basis e,f,u,v,p,q. View reads parity of p,q.
+# Rows are the identity and all sixteen combinations of u,v,p,q in that order,
+# with u the low bit. Toggle by 1+p. Probe by p.
+model Half { case 17 }
+read past = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read now = [0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0]
+read after = [1,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0]
+read direct = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read changed = other(now,after)
+refute covers(now,past)
+refute covers(after,past)
+prove covers(changed,past)
+prove covers(direct,past)
+prove force(changed,0,direct,0)
+prove force(changed,1,direct,1)

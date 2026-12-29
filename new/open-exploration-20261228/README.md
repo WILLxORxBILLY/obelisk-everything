@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Reversible commands that detect permanent loss](invariant/Dual.md)** In the finite closed history model, the commands moving exactly half the states decide reachability from precisely the protected experiments. [Classification](invariant/Motion.md) · [Lean](invariant/Half.lean) · [Seven states without closure](invariant/Dual.md#removing-word-closure-breaks-the-test)
+
 **[The cost of proving no return](invariant/README.md)** Each paid product replaces one bit of record. The cost across a history is exactly the minimum across the steps. [Proof](invariant/Price.md) · [Lean](invariant/Path.lean)
 
 **[Does one act compel another?](origin/Next.md)** [Research index](origin/README.md) · One act can settle all but two original pair answers at once. [Sharp bound](origin/Establish.md) · [Native test](origin/Last.obl) · [When the probe is itself a history](origin/Triple.md)
