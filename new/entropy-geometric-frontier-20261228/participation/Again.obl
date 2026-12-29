@@ -1,0 +1,31 @@
+# One first factor for each of the four triangle decompositions
+model Triad {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+p = other(a,other(c,e))
+q = other(b,other(d,f))
+r = other(a,other(d,other(e,f)))
+s = other(b,other(other(c,d),e))
+u = other(a,other(other(c,d),f))
+v = other(b,other(c,other(e,f)))
+w = other(a,other(c,f))
+z = other(a,other(c,other(e,f)))
+case x = [turn(a,b),turn(p,b),turn(w,b),turn(z,b)]
+case tgt = [b,b,b,b]
+read first = compare(e,x)
+read second = compare(f,x)
+read joint = other(first,second)
+read now = compare(a,tgt)
+read zero = other(now,now)
+read gate = change(first,second)
+prove force(zero,0,first,"free")
+refute covers(now,second)
+refute covers(first,second)
+refute covers(second,first)
+prove perp([first,second])
+prove derive([first,second],joint)
+prove derive([first,joint],second)
+refute derive([joint],gate)
+prove force(first,0,gate,0)
+prove force(joint,0,gate,"free")

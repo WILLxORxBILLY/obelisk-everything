@@ -1,0 +1,27 @@
+# Two six-turn words, same action on a basis
+model Triad {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+p = other(a,other(c,e))
+q = other(b,other(d,f))
+r = other(a,other(d,other(e,f)))
+s = other(b,other(other(c,d),e))
+u = other(a,other(other(c,d),f))
+v = other(b,other(c,other(e,f)))
+case x = [turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,a)))))),turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,b)))))),turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,c)))))),turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,d)))))),turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,e)))))),turn(a,turn(b,turn(c,turn(d,turn(e,turn(f,f))))))]
+case y = [turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,a)))))),turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,b)))))),turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,c)))))),turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,d)))))),turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,e)))))),turn(p,turn(q,turn(r,turn(s,turn(u,turn(v,f))))))]
+case key = [b,other(a,b),d,other(c,d),f,other(e,f)]
+read zero = other(compare(b,key),compare(b,key))
+prove force(zero,0,other(compare(a,x),compare(a,key)),0)
+prove force(zero,0,other(compare(a,y),compare(a,key)),0)
+prove force(zero,0,other(compare(b,x),compare(b,key)),0)
+prove force(zero,0,other(compare(b,y),compare(b,key)),0)
+prove force(zero,0,other(compare(c,x),compare(c,key)),0)
+prove force(zero,0,other(compare(c,y),compare(c,key)),0)
+prove force(zero,0,other(compare(d,x),compare(d,key)),0)
+prove force(zero,0,other(compare(d,y),compare(d,key)),0)
+prove force(zero,0,other(compare(e,x),compare(e,key)),0)
+prove force(zero,0,other(compare(e,y),compare(e,key)),0)
+prove force(zero,0,other(compare(f,x),compare(f,key)),0)
+prove force(zero,0,other(compare(f,y),compare(f,key)),0)
