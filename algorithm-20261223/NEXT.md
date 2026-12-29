@@ -53,7 +53,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 - **What fires.** The selection between allowed actions (A1, A2, section 1.10; contradiction 13). Every dimension leaves this supplied: a larger reversible record "cannot select between the alternatives" (`drive:GAMMA` §5, line 58).
 - **Self-sustaining expressions.** "Whether the available expressions necessarily generate such complementary participation is the next unresolved mathematical question." (section 1.14).
-- **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points.
+- **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points. Dec 29: the algebra words are settled (`ALGORITHM.md` section 1.20). Above `compare` nothing is supplied once the comparison separates. Below it, three premises remain: name-freedom, compositionality (which forces bilinearity, row 72) and independent variation at fusion. The next question is whether those three follow from otherness alone.
 - **General proofs behind finite checks.** These are not checked:
   - the quantum lower bounds;
   - the minimum of 17 under full symmetry;
