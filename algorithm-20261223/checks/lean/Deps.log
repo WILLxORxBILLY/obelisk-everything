@@ -1,4 +1,4 @@
-673 theorems
+676 theorems
 A_mod4 <- [code_facts, hb_lt]
 Bd_alternating <- [xs_xor]
 Bd_eval <- []
@@ -43,6 +43,8 @@ Comparison.add_ne_zero <- []
 Comparison.add_self <- []
 Comparison.add_three <- [Comparison.add_assoc]
 Comparison.add_zero <- []
+Comparison.braid_forced <- [Comparison.T_invol, Comparison.conj, Comparison.turns_determine]
+Comparison.braid_works <- [Comparison.T_invol, Comparison.conj]
 Comparison.common_partner <- [Comparison.B_add_left, Comparison.B_symm, Comparison.witness_exists]
 Comparison.compose_gates <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm, Comparison.add_zero]
 Comparison.conj <- [Comparison.T_invol, Comparison.crossing]
@@ -101,6 +103,7 @@ Comparison.turn_needs_nondeg <- [Comparison.B_add_left, Comparison.B_add_right, 
 Comparison.turns_B <- [Comparison.T_preserves_B]
 Comparison.turns_add <- [Comparison.T_linear]
 Comparison.turns_append <- []
+Comparison.turns_determine <- [Comparison.B_symm, Comparison.add_assoc, Comparison.add_self, Comparison.zero_add']
 Comparison.turns_equiv <- []
 Comparison.turns_inj <- [Comparison.T_invol]
 Comparison.turns_sm <- [Comparison.T_sm]

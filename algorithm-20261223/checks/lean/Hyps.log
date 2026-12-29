@@ -42,6 +42,8 @@ Comparison.add_ne_zero :: u ≠ v
 Comparison.add_self :: 
 Comparison.add_three :: 
 Comparison.add_zero :: 
+Comparison.braid_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y (C.T a v) = C.T a (C.T x v)
+Comparison.braid_works :: 
 Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
 Comparison.compose_gates :: C.B d b = false
 Comparison.conj :: 
@@ -100,6 +102,7 @@ Comparison.turn_needs_nondeg :: ∀ (v : V), C.B r v = false ;; r ≠ C.zero ;; 
 Comparison.turns_B :: 
 Comparison.turns_add :: 
 Comparison.turns_append :: 
+Comparison.turns_determine :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y v = C.T w v
 Comparison.turns_equiv :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y)
 Comparison.turns_inj :: C.turns l u = C.turns l v
 Comparison.turns_sm :: 
