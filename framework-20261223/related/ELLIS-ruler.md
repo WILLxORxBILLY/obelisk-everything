@@ -1,17 +1,17 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`d824acb9…`). It was written at Billy's "Force the ruler".
+- The report matches the sha256 the Ellis session gave (`5830d3a4…`), after `checks/ellis/computed/fix_ruler.pl` (read first) was run here on `d824acb9…`; the result matches. It was written at Billy's "Force the ruler".
 - Lean: `checks/EllisRuler.lean` (the report's `Ruler.lean`; Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only). `not_farther_any` closes the by-hand step of runs 17 and 34 for rows of every length; with `EllisNets.shortest_is_a_row` this answers the framework session's point on run 34.
 - `.obl`: `checks/ellis/obl/thirtyfifth/` holds `R1_two_rulers.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/read.lean` (read first) was run here with `lean --run` and printed the table of section 1 exactly.
-- Notes from the framework session: "a ruler reads L/r" is a definition of the reading, not a process in the register (nothing carries a ruler along a way), so it is supplied; that "the same ruler" is the kept one is the session's reading of decision 2 (items are derivations, and they are kept); a kept ruler is usable only while it has many links, about log2 R rounds, so in the bare register every ruler wears out, as every linked pair ends near (sixteenth run). `never_grows` is the strong, clean part: in links, no distance ever grows, whatever is added. Whether any of it enters the chain is Billy's decision.
+- The framework session's review (the ruler's reading is a supplied definition; "same ruler = kept" marked as the session's reading, with the other reading named; Einstein's point needs rulers of different ages side by side; every kept ruler wears out, and with an endless start there is always a longer one) is worked into this version. `never_grows` is the clean, strong part: in links, no distance ever grows. Whether any of it enters the chain is Billy's decision.
 
 # What a ruler measures
 
-Agent-written, Dec 29, 2026. Thirty-fifth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 29, 2026. Thirty-fifth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: points 3 and 4, and sections 1, 3 and 4.
 
 The question left by `SHAPE.md`: run 17 found that all distances are halved in each round. But a ruler is made of things as well. What does it measure, and does it see the shrinking?
 
-A **ruler** here is a row of things, each linked with the next. One lays it end to end along the shortest way between two things and counts how often it fits. So a ruler only ever gives a **ratio**: the links of the distance, divided by the links of the ruler.
+A **ruler** here is a row of things, each linked with the next. One lays it end to end along the shortest way between two things and counts how often it fits. So a ruler only ever gives a **ratio**: the links of the distance, divided by the links of the ruler. This is a definition, and it is supplied: nothing in the register carries a ruler along a way and counts.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = counted by a compiled Lean program. **[Mine]** = my reading, or a proof by hand.
 
@@ -21,8 +21,8 @@ A **ruler** here is a row of things, each linked with the next. One lays it end 
 
 1. **There are two kinds of ruler, and they disagree.** A **kept** ruler has two ends that stay. It shrinks with everything else, so its reading does not change. A **fresh** ruler is made anew in each round from the same number of links. It sees every distance halve. [Lean: `kept`, `fresh`]
 2. **The two are alike inside.** Every comparison between the parts of the one comes out as in the other. [Lean, every length, every depth: `alike`; .obl: R1] So a ruler cannot tell from its own parts how old it is.
-3. **"The same ruler" means the kept one.** An item is its derivation, and items are kept (decision 2, reading I). So whoever measures again with the same ruler sees no shrinking.
-4. **No ruler of either kind sees distances grow. Nature's rulers do.** So the bare register does not give the expansion of space, with any ruler that is kept or that is made again in the same way. This is a failure against Ellis, and a plain one.
+3. **"The same ruler" means the kept one.** An item is its derivation, and items are kept (decision 2, reading I). So whoever measures again with the same ruler sees no shrinking. [Mine: a ruler in nature may also be a pattern that lasts while its parts are renewed. Then it is a fresh one.]
+4. **No ruler of either kind sees distances grow. Nature's rulers do.** So the bare register does not give the expansion of space, with any ruler that is kept or that is made again in the same way. This is a failure against Ellis, and a plain one. Nor does any kept ruler last (section 1).
 5. **The three dimensions stand,** and they need less than I said. Any one ruler will do.
 
 ---
@@ -31,7 +31,7 @@ A **ruler** here is a row of things, each linked with the next. One lays it end 
 
 Let its ends be R steps apart at the start, and let the measured things be D steps apart. After n rounds the ruler has r links and the distance has L. Then L/r is D/R, with an error of at most 2(D + R)/(rR). [Lean: `kept`, on the bounds of run 17]
 
-The error is small while the ruler still has many links. After about log₂ R rounds its ends are one or two links apart, and it is of no more use. A row of 257 items, with a ruler of 32 steps [Program]:
+The error is small while the ruler still has many links. After about log₂ R rounds its ends are one or two links apart, and it is of no more use. **So every kept ruler wears out.** If the start has an end, there comes a round after which no ruler is left, since all that is linked is near in the end (run 16). If it has no end, there is always a longer ruler to be found, but each single one wears out too. [Mine] A row of 257 items, with a ruler of 32 steps [Program]:
 
 | Round | Links between the ends | Links of the kept ruler | Kept ruler reads | Fresh ruler of 32 links reads |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ A ruler made in round m reads a distance of D steps as about D/(K · 2ᵐ), then
 
 **Alike rulers agree.** Einstein raised this against Weyl in 1918. In Weyl's theory, he argued, sharp spectral lines "would not be possible since atomic clocks would depend on their past history" (as Romero reports it). But the lines are sharp: atoms of one kind are alike, whatever their past.
 
-In the register, rulers that are alike inside can differ by their age. So Einstein's objection holds here too. To escape it, one must say that all rulers in nature were made in the same round, or that they are remade together. **Neither is forced. It is one more thing that nature asks for.** [Mine]
+In the register, rulers that are alike inside can differ by their age. So Einstein's objection holds here too. It has force if rulers of different ages exist side by side, as atoms with different pasts do in nature. To escape it, one must say that all rulers in nature were made in the same round, or that they are remade together. **Neither is forced. It is one more thing that nature asks for.** [Mine]
 
 **Distances grow.** Ellis's space expands: far galaxies move apart, measured with rulers that stay as they are. Here:
 
@@ -70,7 +70,7 @@ In the register, rulers that are alike inside can differ by their age. So Einste
 
 ## 4. What stands
 
-- **The three dimensions** (`SHAPE.md`). I said that a ruler must count links. It need not. Take any one ruler, kept or fresh, in one round. The count of things within so many ruler lengths grows with the same power. Only this is claimed now: that a ruler is laid end to end along the shortest way, and that a scale counts things. [Mine]
+- **The three dimensions** (`SHAPE.md`). I said that a ruler must count links. It need not. Take any one ruler, kept or fresh, in one round. The count of things within so many ruler lengths grows with the same power. Only this is claimed now: that a ruler is laid end to end along the shortest way, and that a scale counts things. Both are supplied. The first is the definition at the head of this report, and not something that happens in the register. [Mine]
 - **What is made** does not depend on rulers at all.
 
 ## 5. The next reduction
