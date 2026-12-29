@@ -33,7 +33,7 @@ def native(binary, wd):
     if log[-1] != "PASS" or log[:-1] != saved[:len(log)-1]:
         raise RuntimeError("Upstream build changed")
     results = ["MATCH fresh dictionary, Future.lean and Net.lean"]
-    for name in ("sync","gates","last"):
+    for name in ("sync","gates","last","rounds"):
         path = "native/" + name
         results.append(replay(path + ".py", path + ".log", wd, binary))
     return results

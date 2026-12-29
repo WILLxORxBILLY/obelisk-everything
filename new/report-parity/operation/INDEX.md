@@ -51,3 +51,9 @@ All seven increments were pushed individually to `codex/report-parity-20261228-2
 | [8d2371f26463df71088ef8eac6237f5afe05140c](https://github.com/WILLxORxBILLY/obelisk-everything/commit/8d2371f26463df71088ef8eac6237f5afe05140c) | Sharp cost of a distinguishing history with product reuse |
 | [4d389d515d4fa46563011d2fe49f0a3a4bb85268](https://github.com/WILLxORxBILLY/obelisk-everything/commit/4d389d515d4fa46563011d2fe49f0a3a4bb85268) | Optimal 44-act prefix, exact residual ambiguity and native checks |
 | [f05fc53f8395326436b03c3fddce240b0ec64389](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f05fc53f8395326436b03c3fddce240b0ec64389) | Seven decisive partners already present for every individual at every stage from 44 |
+
+## Balance and sampling
+
+Continuation from `7f38e3b2f6573740ee22b54d40d620d7937c588a` on the same research branch. [Eight updated pins](BALANCE-PINS.tsv). The [framework](BALANCE.md#scope-and-replay) law source still matches the checked port after the mechanical changes are reversed. The [algorithm advance](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2e1777615ae58f571b8210bfd78cdefd961f8e45/algorithm-20261223/checks/lean/Chain.lean) includes `perp_perp_span`, `change_forced` and `bilinear_forced`, concerning the origin of operations. Our comparisons already have the frame identities. The power-sums branch moved to its $p=11$ search.
+
+[Indefinite balance](BALANCE.md) · [Shell.lean](Shell.lean) · [nine reports](logs/Shell.log) · [isolated build](logs/shell.txt) · [finite construction](balance.py) · [replay](logs/balance.txt). Run `python3 -IB balance.py | diff -u logs/balance.txt -`. [Rounds.obl](native/Rounds.obl), [checker](native/rounds.py) and [native results](native/rounds.log) add 20 judgments, 20 reversal controls and 31 reports under the [same export limitation](#native-checks).

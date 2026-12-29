@@ -1,0 +1,176 @@
+# Every ordered gate of the six-site geometry, then all positive products.
+model Rounds {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+AC = produce(A,C)
+AD = produce(A,D)
+AE = produce(A,E)
+BC = produce(B,C)
+BD = produce(B,D)
+BE = produce(B,E)
+CD = produce(C,D)
+CE = produce(C,E)
+DE = produce(D,E)
+case bank = [A,B,C,D,E,AB,AC,AD,AE,BC,BD,BE,CD,CE,DE]
+read r0 = compare(A,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r0,[0,1,1,1,1,1,1,1,1,0,0,0,0,0,0]),0)
+read r1 = compare(B,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r1,[1,0,1,1,1,1,0,0,0,1,1,1,0,0,0]),0)
+read r2 = compare(C,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r2,[1,1,0,1,1,0,1,0,0,1,0,0,1,1,0]),0)
+read r3 = compare(D,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r3,[1,1,1,0,1,0,0,1,0,0,1,0,1,0,1]),0)
+read r4 = compare(E,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r4,[1,1,1,1,0,0,0,0,1,0,0,1,0,1,1]),0)
+read r5 = compare(AB,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r5,[1,1,0,0,0,0,1,1,1,1,1,1,0,0,0]),0)
+read r6 = compare(AC,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r6,[1,0,1,0,0,1,0,1,1,1,0,0,1,1,0]),0)
+read r7 = compare(AD,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r7,[1,0,0,1,0,1,1,0,1,0,1,0,1,0,1]),0)
+read r8 = compare(AE,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r8,[1,0,0,0,1,1,1,1,0,0,0,1,0,1,1]),0)
+read r9 = compare(BC,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r9,[0,1,1,0,0,1,1,0,0,0,1,1,1,1,0]),0)
+read r10 = compare(BD,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r10,[0,1,0,1,0,1,0,1,0,1,0,1,1,0,1]),0)
+read r11 = compare(BE,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r11,[0,1,0,0,1,1,0,0,1,1,1,0,0,1,1]),0)
+read r12 = compare(CD,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r12,[0,0,1,1,0,0,1,1,0,1,1,0,0,1,1]),0)
+read r13 = compare(CE,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r13,[0,0,1,0,1,0,1,0,1,1,0,1,1,0,1]),0)
+read r14 = compare(DE,bank)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(r14,[0,0,0,1,1,0,0,1,1,0,1,1,1,1,0]),0)
+case results = [produce(A,B),
+  produce(A,C),
+  produce(A,D),
+  produce(A,E),
+  produce(A,AB),
+  produce(A,AC),
+  produce(A,AD),
+  produce(A,AE),
+  produce(B,A),
+  produce(B,C),
+  produce(B,D),
+  produce(B,E),
+  produce(B,AB),
+  produce(B,BC),
+  produce(B,BD),
+  produce(B,BE),
+  produce(C,A),
+  produce(C,B),
+  produce(C,D),
+  produce(C,E),
+  produce(C,AC),
+  produce(C,BC),
+  produce(C,CD),
+  produce(C,CE),
+  produce(D,A),
+  produce(D,B),
+  produce(D,C),
+  produce(D,E),
+  produce(D,AD),
+  produce(D,BD),
+  produce(D,CD),
+  produce(D,DE),
+  produce(E,A),
+  produce(E,B),
+  produce(E,C),
+  produce(E,D),
+  produce(E,AE),
+  produce(E,BE),
+  produce(E,CE),
+  produce(E,DE),
+  produce(AB,A),
+  produce(AB,B),
+  produce(AB,AC),
+  produce(AB,AD),
+  produce(AB,AE),
+  produce(AB,BC),
+  produce(AB,BD),
+  produce(AB,BE),
+  produce(AC,A),
+  produce(AC,C),
+  produce(AC,AB),
+  produce(AC,AD),
+  produce(AC,AE),
+  produce(AC,BC),
+  produce(AC,CD),
+  produce(AC,CE),
+  produce(AD,A),
+  produce(AD,D),
+  produce(AD,AB),
+  produce(AD,AC),
+  produce(AD,AE),
+  produce(AD,BD),
+  produce(AD,CD),
+  produce(AD,DE),
+  produce(AE,A),
+  produce(AE,E),
+  produce(AE,AB),
+  produce(AE,AC),
+  produce(AE,AD),
+  produce(AE,BE),
+  produce(AE,CE),
+  produce(AE,DE),
+  produce(BC,B),
+  produce(BC,C),
+  produce(BC,AB),
+  produce(BC,AC),
+  produce(BC,BD),
+  produce(BC,BE),
+  produce(BC,CD),
+  produce(BC,CE),
+  produce(BD,B),
+  produce(BD,D),
+  produce(BD,AB),
+  produce(BD,AD),
+  produce(BD,BC),
+  produce(BD,BE),
+  produce(BD,CD),
+  produce(BD,DE),
+  produce(BE,B),
+  produce(BE,E),
+  produce(BE,AB),
+  produce(BE,AE),
+  produce(BE,BC),
+  produce(BE,BD),
+  produce(BE,CE),
+  produce(BE,DE),
+  produce(CD,C),
+  produce(CD,D),
+  produce(CD,AC),
+  produce(CD,AD),
+  produce(CD,BC),
+  produce(CD,BD),
+  produce(CD,CE),
+  produce(CD,DE),
+  produce(CE,C),
+  produce(CE,E),
+  produce(CE,AC),
+  produce(CE,AE),
+  produce(CE,BC),
+  produce(CE,BE),
+  produce(CE,CD),
+  produce(CE,DE),
+  produce(DE,D),
+  produce(DE,E),
+  produce(DE,AD),
+  produce(DE,AE),
+  produce(DE,BD),
+  produce(DE,BE),
+  produce(DE,CD),
+  produce(DE,CE)]
+read outA = compare(A,results)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(outA,[1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0]),0)
+read outB = compare(B,results)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(outB,[1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0]),0)
+read outC = compare(C,results)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(outC,[0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,1,1,1,0,0,1,0,0,0,1,1,1,1,0,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,1,0,0,1,0,1,0,1,1,1,0,0,0,0,1,1]),0)
+read outD = compare(D,results)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(outD,[0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,1,1,0,0,0,1,1,0,0,1,0,0,1,1,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,0,1,0,1,1,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,1,0,1,0,1]),0)
+read outE = compare(E,results)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(outE,[0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,0,1,1,1,1,0,0,0,1,1,0,0,0,1,0,1,1,1,0,0,0,1,0,1,0,1,1,0,1,1,0,0,1,1,0,0,0,0,1,1,0,1,1,0,1,0,1,0,0,1,1,0,1,0,1,0]),0)

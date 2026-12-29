@@ -15,3 +15,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Exactly how close is a revealing act?](COST.md) The shortest separating history has a graph distance formula. Its cost never increases after a finite prefix. There can still be infinite histories in which it never happens.
 
 [Only one independent choice remains](LAST.md) after a shared prefix of 44 fresh acts. This narrows all possible ten-role tables to exactly two. Their intrinsic bits are opposite.
+
+[Balanced histories](BALANCE.md) can keep every individual's 128 counts of partner meanings and operand orders within one of each other forever, even when nearly half the available partners would give the answer away.
