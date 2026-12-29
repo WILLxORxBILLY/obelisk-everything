@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[December 21 Beal thread](beal/README.md)** [F18 experiment and exact certificates](beal/Experiment.md)
+
 **[Can inputs be distinguished from products?](lineage/README.md)** [Derivation, handoff and actual origin](lineage/Interface.md) · [Unavoidable supplies](lineage/Supply.md) · [Complete reversals and memory](lineage/Masks.md) · [Rigid endpoints](lineage/Rigid.md) · [Native case](lineage/Interface.obl) · [Lean](lineage/Interface.lean)
 
 **[Does existence imply an interaction?](presence/README.md)** [Irredundant starting items](presence/Origins.md) · [Temporary storage](presence/Space.md) · [First witness cost](presence/Witness.md) · [Counting the past](presence/Duration.md) · [Native twins](presence/Twins.obl) · [Lean](presence/Seeds.lean)

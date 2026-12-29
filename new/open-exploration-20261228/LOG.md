@@ -312,3 +312,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 68 · Knowing both rigid endpoints
 
 [Rigid initial and final pictures](lineage/Rigid.md). Every position can be identified by its neighbors' degrees in each picture. Yet 68 starting sets give the same final picture, including two disjoint sets. Twelve is minimal for a complete reversal with rigid initial and final tables. Connecting k blocks gives exactly 36ᵏ possible starts on 12k final positions for k ≥ 7, with both pictures connected and rigid. This isolates the missing association between times even in the absence of any permutation symmetry. [Native histories](lineage/Rigid.obl) · [Computer-assisted counts and checks](lineage/Rigid.py) · [Output](lineage/replay.log).
+
+## 69 · Return to T03 and the 7:43 target
+
+[Independent F18 certificates](beal/Experiment.md). Rebuilt all 35 reported conditional matches plus 1, 2, 3, 4, 6. The recovered viewports lack the original weights. Through nine we re-solve the later pickup supports. From ten on we test a common family of columns with coupled positive odd lengths. [Solver](beal/Certificates.py) · [Results](beal/certificates.log).
