@@ -212,3 +212,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The same table evidence after forgetting chronology, ancestry and repetitions](operation/SUPPORT.md)
 
 [Equal total availability, and what separate role counts recover](operation/EQUAL.md)
+
+[Sharp thresholds for identifying the ten-role table from role parities](operation/CENSUS.md)
