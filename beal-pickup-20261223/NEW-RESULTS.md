@@ -2597,7 +2597,8 @@ at p = 5 and p = 7.
   equations instead of ten. It reproduces p = 7's collision at 39.
   - At p = 11 it ran at the lengths the symmetric law allows: 300 to 780, short-list entries up
     to 88, long-list entries up to the moment bound (about 160).
-  - No collision within 40 minutes per length (`b16_p11_sym_joint.out`).
+  - At 300, 350, 400 and 450 the solver reached its 40-minute limit without a solution. That is
+    undecided, not "none" (`b16_p11_sym_joint.out`); 500 to 780 are running.
 - Lattice reduction takes under a second at these sizes; the time goes into the integer search.
 
 **Where p = 11 stands.**

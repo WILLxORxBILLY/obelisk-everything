@@ -98,6 +98,8 @@ then went down to the primitives of the theory. Three files carry the content:
 - **Joint search** (23): short and long list both unknown, one solve per window. New collisions
   at 31, 38, 41, 45, 52, 54 (Lean-checked); Lean theorem with a threshold per class
   (`B16SevenFinal.lean`). Open at p = 7: 23, 24, 26, 30, 33, 34, 40, 47.
+- **p = 11** (24): one collision would make its forced set finite. Joint and symmetric joint
+  searches built and validated; none found yet (300 to 450 undecided at 40 minutes each).
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);
