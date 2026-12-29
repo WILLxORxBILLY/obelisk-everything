@@ -1,0 +1,76 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Economy.obl 70e41c28b6fd2a5a5ee708596732c1ab8beea633ae658e7db5aa446e64cd1110
+0 perp proved {'has_hidden_twins': False, 'least_twin': None}
+1 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 4}
+2 derive refuted {'least_twin': [11, 13], 'status': 'collision'}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+7 perp refuted {'has_hidden_twins': True, 'least_twin': [12, 13]}
+8 perp refuted {'has_hidden_twins': True, 'least_twin': [2, 4]}
+9 perp proved {'has_hidden_twins': False, 'least_twin': None}
+10 perp proved {'has_hidden_twins': False, 'least_twin': None}
+11 covers proved {'attained_classes': 25, 'status': 'determined'}
+12 derive proved {'status': 'derived', 'tree_change_cost': 35}
+13 derive proved {'status': 'derived', 'tree_change_cost': 26}
+14 derive proved {'status': 'derived', 'tree_change_cost': 32}
+15 positive judgments and 15 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 8646d42aded75f5d695a230d09b32bfb25208ae91952fd1c68d9fd2e42901187
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.alg_h12_verified' depends on axioms: [propext]
+'Cert_Star.alg_h13_verified' depends on axioms: [propext]
+'Cert_Star.alg_h14_verified' depends on axioms: [propext]
+'Cert_Star.alg_h23_verified' depends on axioms: [propext]
+'Cert_Star.alg_h24_verified' depends on axioms: [propext]
+'Cert_Star.alg_h34_verified' depends on axioms: [propext]
+'Cert_Star.alg_qprime_verified' depends on axioms: [propext]
+'Cert_Star.alg_rprime_verified' depends on axioms: [propext]
+'Cert_Star.alg_vprime_verified' depends on axioms: [propext]
+'Cert_Star.alg_actorqr_verified' depends on axioms: [propext]
+'Cert_Star.alg_eastp0_verified' depends on axioms: [propext]
+'Cert_Star.alg_eastp1_verified' depends on axioms: [propext]
+'Cert_Star.alg_eastp2_verified' depends on axioms: [propext]
+'Cert_Star.alg_eastp3_verified' depends on axioms: [propext]
+'Cert_Star.alg_westp0_verified' depends on axioms: [propext]
+'Cert_Star.alg_westp1_verified' depends on axioms: [propext]
+'Cert_Star.alg_westp2_verified' depends on axioms: [propext]
+'Cert_Star.alg_westp3_verified' depends on axioms: [propext]
+'Cert_Star.j_0_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_1_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_2_derive_refuted' depends on axioms: [propext]
+'Cert_Star.j_3_force_checked' depends on axioms: [propext]
+'Cert_Star.j_4_force_checked' depends on axioms: [propext]
+'Cert_Star.j_5_force_checked' depends on axioms: [propext]
+'Cert_Star.j_6_force_checked' depends on axioms: [propext]
+'Cert_Star.j_7_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_8_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_9_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_10_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_11_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_12_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_13_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_14_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 69fe7fefeddef6bcbccbd2635c1967b3aba06a3407bbc2c46090f48fa48d9baa
+Direct readings checked 300
+Reused.obl 2f6a0e0403f29531b4fd1f1aabf9841e8a1dbc6eab3a6843f78b8e426447d18f
+0 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+1 reuse proved {'status': 'reusable'}
+2 compile proved {'expected_classes': 8, 'is_reversible': True, 'num_classes': 8}
+3 reuse refuted {'actions': [0, 0], 'colliding_states': [0, 1], 'reason': 'successor_divergence'}
+4 compile refuted {'expected_classes': 8, 'is_reversible': True, 'num_classes': 16}
+5 compile proved {'expected_classes': 16, 'is_reversible': True, 'num_classes': 16}
+6 reuse proved {'status': 'reusable'}
+7 positive judgments and 7 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 5f8faf2040fec091319329a925cde9e17a22b4c505e0f65f568d5abae09b76d3
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.j_0_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_1_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_2_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_3_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_4_compile_checked' depends on axioms: [propext]
+'Cert_Star.j_5_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_6_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 1673f3eeda2099ccb66a3ab7bb20b70625e68afc32dc806fc6efd56f20fe41ae
+16 stored expressions. Every raw bit and selection checked

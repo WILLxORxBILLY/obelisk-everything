@@ -1,0 +1,18 @@
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+case x = [s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s))),turn(e,s),turn(e,turn(b,s)),turn(e,turn(c,s)),turn(e,turn(c,turn(b,s))),turn(e,turn(d,s)),turn(e,turn(d,turn(b,s))),turn(e,turn(d,turn(c,s))),turn(e,turn(d,turn(c,turn(b,s))))]
+read low = compare(p,x)
+read mid = compare(q,x)
+read high = compare(r,x)
+read zbit = compare(v,x)
+read adaptive = other(high,change(zbit,other(low,high)))
+refute covers([zbit,mid,adaptive],[low,high])
+prove reuse(x,[zbit,mid,adaptive],[turn(b),turn(c),turn(d)])
+prove compile(x,[zbit,mid,adaptive],[turn(b),turn(c),turn(d)],8)
+refute reuse(x,[zbit,mid,adaptive],[turn(e)])
+refute compile(x,[zbit,mid,adaptive],[turn(b),turn(c),turn(d),turn(e)],8)
+prove compile(x,[zbit,mid,adaptive],[turn(b),turn(c),turn(d),turn(e)],16)
+prove reuse(x,[zbit,mid,low,high],[turn(b),turn(c),turn(d),turn(e)])
