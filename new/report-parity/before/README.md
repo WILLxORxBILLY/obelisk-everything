@@ -27,3 +27,5 @@ The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obel
 [Three probes suffice](THREE.md) for the extension theorem on every finite starting table. On tables with zero or one independent invisible parity, one or two probes suffice respectively.
 
 [Positive geometry](GEOMETRY.md) gives the full finite classification. For a connected start with an edge, each attained row has exactly the same number of attainable parities. This is either all parities giving that row or exactly half. A missing row that even charge would permit forces a representation by pairs of sites. [Lean](ORBIT.md) covers the orbit and uniformity argument. The bound and classification are paper proofs.
+
+[One possible extra bit](ENVELOPE.md) comes from the triangles themselves. Form a binary vector space using just their equations. Its dimension is either the rank of the comparison table or one larger on each connected finite start with an edge. This pinpoints when an extra test can respect every positive construction equality yet split an unrestricted query equality.

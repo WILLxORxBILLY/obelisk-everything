@@ -152,3 +152,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Sharp finite test for uniform XOR answers](before/THREE.md)
 
 [Uniform multiplicities and the classification of positive closure](before/GEOMETRY.md) · [Lean scope](before/ORBIT.md)
+
+[The linear space determined by the positive triangles and its one possible extra bit](before/ENVELOPE.md)
