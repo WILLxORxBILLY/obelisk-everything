@@ -48,3 +48,7 @@ Fix a start and let the view be any function $v$ of the target and the accumulat
 ## Keeping all present meanings
 
 [The framework's retained-state test](state/README.md) gives a second counterexample without an extra bit. Both constructions are legal in the original `State.Can` semantics. They agree on the final target, yet their six retained items have 11 versus 10 active pairs. The exact criterion for equality in every active-input crossing is that every positive pair missing its sum be isolated from all other present meanings.
+
+## Keeping the dictionary sign
+
+[The signed criterion](WORDS.md) answers the preceding [fifteen-gap question](../futures/THRESHOLD.md) for ordered dictionary products. A crossing actor with an active partner preserves all crossed sign answers in an active-product-closed collection exactly when it squares to $-I$. Otherwise an active partner and their product give an immediate, permanent sign difference. [The unsigned-actor test](SQUARES.md) explains what is missed by comparing only four positive target steps.

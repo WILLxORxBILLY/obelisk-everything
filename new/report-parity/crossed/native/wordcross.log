@@ -1,0 +1,32 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+777548ee4bddc8268289cccde3d044d03d37dd9d716bcb44f9254693d71bd0f2  WordCross.obl
+407cb03997b2820197ff44e157c4f796d9d9630aa9d08635bef3926ffb560e94  WordCross.json
+WordCross exit 0. 19 judgments. All 19 single reversals returned 2 at the changed index.
+2385a4a4529a13aacff6578b61b6f2239ee858bc25308efe62d116cb43d7b215  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+87e9c00bd25e86ef550fc8ea8e93ca76405a779c0285cccc752ca90596229121  WordCross.cert.lean
+95e87fe351c1eddd54c40d60eb427ab17919bea5ee4318e20b6c2fda568b46fb  WordCross.lean.log
+Lean exit 0 for WordCrossCert. 95 axiom reports, all standard or empty.
+actor  target  y=xa  left  right  square
+   +X     +Z     -J     +X     -X     +I
+   -X     +Z     +J     -X     +X     +I
+  +iX     +Z    -iJ    +iX    +iX     -I
+  -iX     +Z    +iJ    -iX    -iX     -I
+   +Z     +X     +J     +Z     -Z     +I
+   -Z     +X     -J     -Z     +Z     +I
+  +iZ     +X    +iJ    +iZ    +iZ     -I
+  -iZ     +X    -iJ    -iZ    -iZ     -I
+   +J     +X     +Z     +J     +J     -I
+   -J     +X     -Z     -J     -J     -I
+  +iJ     +X    +iZ    +iJ    -iJ     +I
+  -iJ     +X    -iZ    -iJ    +iJ     +I
+Swapping x and y negates both results for each of +X,+Z,+J.
+At x=Z, y=ZX, changing only X to iX takes (+X,-X) to (+X,+X).
+Independent integer matrices. Six noncentral square-minus actors times 16 inputs, all 96 rotations agree.
+d60b53f4993eb3109962e5b3a9e0c3c61845f0c5328b25eaa14f649540f449f6  GroupCross.lean
+a06e5f9710d884329ef33011a5cb72532153e7778816b630f7690da05e5ecdb5  WordCrossGroup.lean.log
+Lean exit 0 for GroupCross. 12 axiom reports, all standard or empty.
+451c62b1c063e2e302e372e8e28fb7d0b87d1077eeacb3eef8692b1bd50a9b2b  WordCrossRows.lean
+0edaa26fe92adbae2ceffca5294ba7e813a4be29165f463f67719d3a918eca93  WordCrossRows.lean.log
+Lean exit 0 for WordCrossRows. 5 axiom reports, all standard or empty.
+PASS

@@ -1,0 +1,153 @@
+# Profile routing for the three rows (a,x) = (X,Z), (Z,X), (J,X).
+# y is the ordered product xa, with unsigned profile turn(a,x).
+model WordCross {
+  port [X,Z]
+  compare = [[0,1],[1,0]]
+}
+J = turn(X,Z)
+yX = turn(X,Z)
+yZ = turn(Z,X)
+yJ = turn(J,X)
+# Check the first and second comparisons on each side and preparation.
+read L1 = [compare(yX,Z),compare(yZ,X),compare(yJ,X)]
+read L2 = [compare(X,turn(yX,Z)),compare(Z,turn(yZ,X)),compare(J,turn(yJ,X))]
+read R1 = [compare(X,Z),compare(Z,X),compare(J,X)]
+read prep = [compare(X,yX),compare(Z,yZ),compare(J,yJ)]
+read R2 = [compare(turn(X,yX),turn(X,Z)),compare(turn(Z,yZ),turn(Z,X)),compare(turn(J,yJ),turn(J,X))]
+read same = [0,0,0]
+prove force(same,0,L1,1)
+prove force(same,0,L2,0)
+prove force(same,0,R1,1)
+prove force(same,0,prep,1)
+prove force(same,0,R2,1)
+
+# One-wire actors, written in order +, -, +i, -i for each mask.
+# On the left the second comparison is silent, so hold the first
+# product. On the right both factors change, then multiply in order.
+word aXp = word("X")
+word aXm = word("-X")
+word aXi = word("iX")
+word aXn = word("-iX")
+word aZp = word("Z")
+word aZm = word("-Z")
+word aZi = word("iZ")
+word aZn = word("-iZ")
+word aJp = word("J")
+word aJm = word("-J")
+word aJi = word("iJ")
+word aJn = word("-iJ")
+
+word yXp = enact(aZp,aXp)
+word lXp = enact(aZp,yXp)
+word rXp = enact(yXp,enact(yXp,aXp))
+word qXp = enact(aXp,aXp)
+
+word yXm = enact(aZp,aXm)
+word lXm = enact(aZp,yXm)
+word rXm = enact(yXm,enact(yXm,aXm))
+word qXm = enact(aXm,aXm)
+
+word yXi = enact(aZp,aXi)
+word lXi = enact(aZp,yXi)
+word rXi = enact(yXi,enact(yXi,aXi))
+word qXi = enact(aXi,aXi)
+
+word yXn = enact(aZp,aXn)
+word lXn = enact(aZp,yXn)
+word rXn = enact(yXn,enact(yXn,aXn))
+word qXn = enact(aXn,aXn)
+
+word yZp = enact(aXp,aZp)
+word lZp = enact(aXp,yZp)
+word rZp = enact(yZp,enact(yZp,aZp))
+word qZp = enact(aZp,aZp)
+
+word yZm = enact(aXp,aZm)
+word lZm = enact(aXp,yZm)
+word rZm = enact(yZm,enact(yZm,aZm))
+word qZm = enact(aZm,aZm)
+
+word yZi = enact(aXp,aZi)
+word lZi = enact(aXp,yZi)
+word rZi = enact(yZi,enact(yZi,aZi))
+word qZi = enact(aZi,aZi)
+
+word yZn = enact(aXp,aZn)
+word lZn = enact(aXp,yZn)
+word rZn = enact(yZn,enact(yZn,aZn))
+word qZn = enact(aZn,aZn)
+
+word yJp = enact(aXp,aJp)
+word lJp = enact(aXp,yJp)
+word rJp = enact(yJp,enact(yJp,aJp))
+word qJp = enact(aJp,aJp)
+
+word yJm = enact(aXp,aJm)
+word lJm = enact(aXp,yJm)
+word rJm = enact(yJm,enact(yJm,aJm))
+word qJm = enact(aJm,aJm)
+
+word yJi = enact(aXp,aJi)
+word lJi = enact(aXp,yJi)
+word rJi = enact(yJi,enact(yJi,aJi))
+word qJi = enact(aJi,aJi)
+
+word yJn = enact(aXp,aJn)
+word lJn = enact(aXp,yJn)
+word rJn = enact(yJn,enact(yJn,aJn))
+word qJn = enact(aJn,aJn)
+
+case actors = [aXp,aXm,aXi,aXn,aZp,aZm,aZi,aZn,aJp,aJm,aJi,aJn]
+case prepared = [yXp,yXm,yXi,yXn,yZp,yZm,yZi,yZn,yJp,yJm,yJi,yJn]
+case left = [lXp,lXm,lXi,lXn,lZp,lZm,lZi,lZn,lJp,lJm,lJi,lJn]
+case right = [rXp,rXm,rXi,rXn,rZp,rZm,rZi,rZn,rJp,rJm,rJi,rJn]
+case squares = [qXp,qXm,qXi,qXn,qZp,qZm,qZi,qZn,qJp,qJm,qJi,qJn]
+read actorSigns = [enact(aXp,"sign"),enact(aXm,"sign"),enact(aXi,"sign"),enact(aXn,"sign"),enact(aZp,"sign"),enact(aZm,"sign"),enact(aZi,"sign"),enact(aZn,"sign"),enact(aJp,"sign"),enact(aJm,"sign"),enact(aJi,"sign"),enact(aJn,"sign")]
+read leftSigns = [enact(lXp,"sign"),enact(lXm,"sign"),enact(lXi,"sign"),enact(lXn,"sign"),enact(lZp,"sign"),enact(lZm,"sign"),enact(lZi,"sign"),enact(lZn,"sign"),enact(lJp,"sign"),enact(lJm,"sign"),enact(lJi,"sign"),enact(lJn,"sign")]
+read rightSigns = [enact(rXp,"sign"),enact(rXm,"sign"),enact(rXi,"sign"),enact(rXn,"sign"),enact(rZp,"sign"),enact(rZm,"sign"),enact(rZi,"sign"),enact(rZn,"sign"),enact(rJp,"sign"),enact(rJm,"sign"),enact(rJi,"sign"),enact(rJn,"sign")]
+read sqSigns = [enact(qXp,"sign"),enact(qXm,"sign"),enact(qXi,"sign"),enact(qXn,"sign"),enact(qZp,"sign"),enact(qZm,"sign"),enact(qZi,"sign"),enact(qZn,"sign"),enact(qJp,"sign"),enact(qJm,"sign"),enact(qJi,"sign"),enact(qJn,"sign")]
+read split = other(leftSigns,rightSigns)
+read real = [1,1,0,0,1,1,0,0,1,1,0,0]
+read jMask = [0,0,0,0,0,0,0,0,1,1,1,1]
+read nil = other(real,real)
+prove force(nil,0,other(actorSigns,leftSigns),0)
+prove force(nil,0,other(other(real,jMask),split),0)
+prove force(sqSigns,0,split,1)
+prove force(sqSigns,1,split,0)
+
+# Exact cell a=X, x=Z. Use y=ZX=-J, then change only y to +J.
+word leftPlus = enact(aZp,aJp)
+word rightPlus = enact(yXp,enact(aJp,aXp))
+read callL = [enact(lXp,"sign"),enact(leftPlus,"sign")]
+read callR = [enact(rXp,"sign"),enact(rightPlus,"sign")]
+prove force([0,1],0,callL,0)
+prove force([0,1],1,callL,1)
+prove force([0,1],0,callR,1)
+prove force([0,1],1,callR,0)
+
+# Hold x=Z and y=ZX fixed. Change only the actor X to iX.
+# The left still holds +X. On the right, use both changed products.
+word fixedR = enact(yXi,enact(yXp,aXi))
+read fixedSigns = [enact(lXp,"sign"),enact(rXp,"sign"),enact(fixedR,"sign")]
+prove force([0,1,0],0,fixedSigns,0)
+prove force([0,1,0],1,fixedSigns,1)
+
+# Ordinary conjugation by the word itself is a different operation.
+word conjX = enact(enact(aXp,"inv"),aZp,aXp)
+word conjIX = enact(enact(aXi,"inv"),aZp,aXi)
+read conjugates = [enact(conjX,"sign"),enact(conjIX,"sign")]
+prove force([0,0],0,conjugates,1)
+
+# Swap x and y for each real positive actor. The two active inputs
+# have exchanged roles, so the comparison pattern stays the same.
+word swapLX = enact(yXp,aZp)
+word swapLZ = enact(yZp,aXp)
+word swapLJ = enact(yJp,aXp)
+word swapRX = enact(enact(yXp,aXp),yXp)
+word swapRZ = enact(enact(yZp,aZp),yZp)
+word swapRJ = enact(enact(yJp,aJp),yJp)
+read swapL = [enact(swapLX,"sign"),enact(swapLZ,"sign"),enact(swapLJ,"sign")]
+read swapR = [enact(swapRX,"sign"),enact(swapRZ,"sign"),enact(swapRJ,"sign")]
+prove force(same,0,swapL,1)
+prove force([0,0,1],0,swapR,0)
+prove force([0,0,1],1,swapR,1)
