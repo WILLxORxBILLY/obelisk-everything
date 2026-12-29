@@ -1,0 +1,26 @@
+# A gives p q r s the names 04 01 12 23.
+# B gives p q r s the names 02 03 13 14.
+model Path {
+ port [p,q,r,s]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+u = produce(p,q)
+v = produce(q,r)
+w = produce(r,s)
+x = produce(v,s)
+y = produce(p,v)
+# Common reporting order 04 01 12 23 | 02 03 13 14
+# A uses u v w x. B uses u v x y. Any other term is a check only.
+case red = [p,q,r,s,v,x,w,u]
+case blue = [x,v,y,u,p,q,r,s]
+read idx = [0,1,2,3,4,5,6,7]
+read a = [compare(p,red),compare(q,red),compare(r,red),compare(s,red),compare(v,red),compare(x,red),compare(w,red),compare(u,red)]
+read b = [compare(x,blue),compare(v,blue),compare(y,blue),compare(u,blue),compare(p,blue),compare(q,blue),compare(r,blue),compare(s,blue)]
+prove covers(a,idx)
+prove covers(b,idx)
+prove force(idx,1,compare(p,red),1)
+prove force(idx,2,compare(q,red),1)
+prove force(idx,3,compare(r,red),1)
+prove force(idx,3,compare(v,red),1)
+# v is 01 in B, hence at index 1.
+prove force(idx,1,compare(p,blue),1)

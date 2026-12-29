@@ -1,0 +1,25 @@
+# One native program on five starting ports, interpreted in two orders.
+# A gives p q r s t the names 01 12 23 34 04.
+# B gives p q r s t the names 02 24 14 13 03.
+model Pentagon {
+ port [p,q,r,s,t]
+ compare = [[0,1,0,0,1],[1,0,1,0,0],[0,1,0,1,0],[0,0,1,0,1],[1,0,0,1,0]]
+}
+u = produce(p,q)
+v = produce(q,r)
+w = produce(r,s)
+x = produce(s,t)
+y = produce(t,p)
+# Common reporting order 01 12 23 34 04 | 02 24 14 13 03
+case red = [p,q,r,s,t,u,w,y,v,x]
+case blue = [x,v,y,w,u,p,q,r,s,t]
+read idx = [0,1,2,3,4,5,6,7,8,9]
+read a = [compare(p,red),compare(q,red),compare(r,red),compare(s,red),compare(t,red),compare(u,red),compare(w,red),compare(y,red),compare(v,red),compare(x,red)]
+read b = [compare(x,blue),compare(v,blue),compare(y,blue),compare(w,blue),compare(u,blue),compare(p,blue),compare(q,blue),compare(r,blue),compare(s,blue),compare(t,blue)]
+prove covers(a,idx)
+prove covers(b,idx)
+prove force(idx,1,compare(p,red),1)
+prove force(idx,2,compare(q,red),1)
+prove force(idx,3,compare(r,red),1)
+prove force(idx,4,compare(s,red),1)
+prove force(idx,0,compare(t,red),1)

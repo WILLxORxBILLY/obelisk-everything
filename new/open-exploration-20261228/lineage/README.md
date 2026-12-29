@@ -8,6 +8,10 @@
 
 [Lean proof](Supply.lean) · [Native six-way case](First.obl) · [Checks](Constraints.py)
 
+**[Can every origin reverse?](Masks.md)** Yes, even with distinct profiles and the same initial pattern and length. Eight positions suffice, or ten with all products made directly from the supplies. Both bounds are sharp. A tree count determines every possible difference between histories and the exact number of parity bits needed to resolve it.
+
+[Eight positions](Path.obl) · [Ten positions](Pentagon.obl) · [Checks](Masks.py)
+
 ## Replay
 
 With Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md), run `sh replay.sh` here. The Rust build uses the consolidated stand-in for the missing historical v8 dependency. Every native judgment is also reversed individually and must fail. TypeCheck.py separately checks that the expected ill-typed calls are rejected.
