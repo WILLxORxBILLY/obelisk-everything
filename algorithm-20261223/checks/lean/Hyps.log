@@ -45,6 +45,7 @@ Comparison.add_zero ::
 Comparison.braid_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y (C.T a v) = C.T a (C.T x v)
 Comparison.braid_works :: 
 Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
+Comparison.commutation_covers_iff :: 
 Comparison.compose_gates :: C.B d b = false
 Comparison.conj :: 
 Comparison.crossing :: 
@@ -67,6 +68,7 @@ Comparison.pair_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x
 Comparison.pair_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y'
 Comparison.partner_characterization :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → (C.B t p ^^ C.B t' p) = c
 Comparison.perp_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (y : V), C.B a y = false → C.B v y = false
+Comparison.perp_perp_span :: ∀ (z : V), (∀ (s : V), s ∈ l → C.B s z = false) → C.B w z = false
 Comparison.prescribe :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q
 Comparison.prescribe3 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q ;; ∀ (c1 c2 : Bool), C.add (C.sm c1 p) (C.sm c2 q) ≠ r
 Comparison.prod_jacobi :: 

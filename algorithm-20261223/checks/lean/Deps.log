@@ -1,4 +1,4 @@
-676 theorems
+678 theorems
 A_mod4 <- [code_facts, hb_lt]
 Bd_alternating <- [xs_xor]
 Bd_eval <- []
@@ -46,6 +46,7 @@ Comparison.add_zero <- []
 Comparison.braid_forced <- [Comparison.T_invol, Comparison.conj, Comparison.turns_determine]
 Comparison.braid_works <- [Comparison.T_invol, Comparison.conj]
 Comparison.common_partner <- [Comparison.B_add_left, Comparison.B_symm, Comparison.witness_exists]
+Comparison.commutation_covers_iff <- [Comparison.B_zero_right, Comparison.add_assoc, Comparison.add_self, Comparison.perp_perp_span, Comparison.span_plus_radical_recovers, Comparison.zero_add']
 Comparison.compose_gates <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm, Comparison.add_zero]
 Comparison.conj <- [Comparison.T_invol, Comparison.crossing]
 Comparison.crossing <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm]
@@ -68,6 +69,7 @@ Comparison.pair_invariant <- [Comparison.pair_trans, Comparison.turns_add, Compa
 Comparison.pair_trans <- [Comparison.fix_move, Comparison.turns_B, Comparison.turns_append, Comparison.turns_inj, Comparison.turns_zero, Comparison.vec_trans_l]
 Comparison.partner_characterization <- [Comparison.B_add_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.witnesses_separate]
 Comparison.perp_perp <- [Comparison.B_symm, Comparison.prescribe]
+Comparison.perp_perp_span <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.add_assoc, Comparison.add_comm, Comparison.add_zero, Comparison.zero_add']
 Comparison.prescribe <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_zero_left, Comparison.add_ne_zero]
 Comparison.prescribe3 <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.prescribe, Comparison.zero_of_perp]
 Comparison.prod_jacobi <- [Comparison.B_add_left, Comparison.B_symm, Comparison.B_zero_left, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.zero_add']
