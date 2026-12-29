@@ -130,3 +130,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Five and six states for the exact two tests](direct/MINIMUM.md) · [Native witnesses](direct/native/README.md)
 
 [Signed minima of eight, ten and twelve](direct/SIGNED-MIN.md) · [Recovery and symmetry](direct/EXTREMA.md) · [A reversible twelve-state witness](direct/native/TWELVE.md)
+
+[Recurrence, single active use and the finest right-carrying quotient](direct/REUSE.md)

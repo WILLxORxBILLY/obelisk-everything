@@ -53,3 +53,7 @@ The [native comparison](native/Direct.obl) distinguishes the two direct orders s
 The [signed lower bounds](SIGNED-MIN.md) are eight for a single failure and ten for both. With either maker recoverable, even one failure needs twelve. Here the seed actors need **not** carry. Under the seed hypotheses plus recovery both equalities are forced, as explained in the [earlier analysis](../bare/SEED-BOUND.md).
 
 The [twelve-state example](native/TWELVE.md) reaches the bound with both makers recoverable, every permutation of meanings, a fixed opposite under order reversal and exact period four for every active turn on both sides. Every active pair generates the whole table. Of the 96 ordered starts, 24 give each pattern. A fixed opposite under reversal need not be the square of a turn. [Sharp bounds under other hypotheses](EXTREMA.md) distinguish these properties and give the counts through six states.
+
+## Can the difference come back?
+
+[The recurrence theorem](REUSE.md) answers this under right carrying by both seeds. Each equality holds exactly when its direct reading occurs on a legal tree of depth greater than one. One such occurrence gives arbitrarily deep ones. Every active use of a direct product already gives the same answer as using its longer form, in either slot. Global right carrying holds exactly when using a third-meaning reading once against $x$ on the right separates all such readings. Four turns on that fibre compute the finest globally right-carrying observation obtainable from the given one.
