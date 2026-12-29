@@ -1,0 +1,35 @@
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+# a is inert. Four commuting turns reverse the four active glides.
+case x = [a,s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s))),turn(e,s),turn(e,turn(b,s)),turn(e,turn(c,s)),turn(e,turn(c,turn(b,s))),turn(e,turn(d,s)),turn(e,turn(d,turn(b,s))),turn(e,turn(d,turn(c,s))),turn(e,turn(d,turn(c,turn(b,s))))]
+read live = compare(a,x)
+read g0 = compare(p,x)
+read g1 = compare(q,x)
+read g2 = compare(r,x)
+read g3 = compare(v,x)
+read parity = other(other(other(g0,g1),g2),g3)
+read mid = other(other(other(other(other(change(g0,g1),change(g0,g2)),change(g0,g3)),change(g1,g2)),change(g1,g3)),change(g2,g3))
+read top = change(change(change(g0,g1),g2),g3)
+# Low, high, sign of W/2 modulo eight. The first two bits encode the eighth turn.
+read hi = other(live,other(parity,mid))
+read neg = other(top,change(parity,mid))
+read after = other(other(g0,g1),other(g2,other(g3,live)))
+read zero = other(live,live)
+prove force(zero,0,other(live,other(parity,after)),0)
+prove force(live,0,parity,0)
+prove force(live,1,parity,"free")
+refute covers([parity,hi,neg],[live])
+refute derive([parity],after)
+prove derive([parity,live],after)
+refute reuse(x,[parity],[turn(e)])
+prove compile(x,[parity],[turn(b),turn(c),turn(d),turn(e)],3)
+prove reuse(x,[live,parity],[turn(b),turn(c),turn(d),turn(e)])
+refute reuse(x,[live,parity,hi],[turn(e)])
+prove compile(x,[parity,hi],[turn(e)],9)
+refute compile(x,[parity,hi],[turn(b),turn(c),turn(d),turn(e)],16)
+prove compile(x,[parity,hi],[turn(b),turn(c),turn(d),turn(e)],17)
+prove compile(x,[parity,hi,neg],[turn(b),turn(c),turn(d),turn(e)],17)
+prove perp([live,g0,g1,g2,g3])

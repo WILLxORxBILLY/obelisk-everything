@@ -1,0 +1,29 @@
+# All attained (early, mixed, number of odd visible triples, hidden parity, endpoint) values.
+model ReturnPhase { case 42 }
+read early = [0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read mixed = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read odd = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1]
+read even = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read hidden = [0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1]
+read low = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0]
+read high = [0,0,1,0,1,0,1,0,1,0,1,0,0,1,0,1,0,0,1,0,1,0,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,1,0,1,0,1]
+read third = [0,0,1,0,0,1,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,0,0,0,1,1,0,0,0,1,1,0,0]
+read fourth = [0,0,1,0,0,0,0,1,1,0,0,0,1,1,0,0,0,1,1,0,0,0,1,1,0,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0]
+read zero = other(early,early)
+read ans = other(mixed,other(odd,hidden))
+read next = other(mixed,other(odd,other(hidden,early)))
+read pivot = other(ans,next)
+prove force(zero,0,other(pivot,early),0)
+prove force(zero,0,other(ans,other(mixed,low)),0)
+prove force([early,mixed],0,ans,0)
+prove force([early,mixed],1,ans,1)
+prove force([early,mixed],2,ans,"free")
+refute covers([low,high,third,fourth],[early])
+refute covers([low,high,third,fourth],[ans])
+prove derive([low,mixed],ans)
+refute derive([ans,mixed],next)
+prove derive([ans,early],next)
+refute covers([early,mixed,odd,even],[ans])
+prove derive([mixed,odd,hidden],ans)
+refute covers([early,mixed,odd,even,hidden],[low,high])
+prove perp([early,mixed,odd,even,low,high,third,fourth])

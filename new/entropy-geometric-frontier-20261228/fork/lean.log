@@ -1,5 +1,95 @@
 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+e3e7528b104da55aa0175cf58604ea2504ba9abd34be13db7b1ba36d47f1fff8  Cover.lean
+lean -o Cover.olean Cover.lean
+'GravityCover.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.cover_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.baseline_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.second_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityCover.ambiguity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+abf97ac7af195b548454f245a5f5dd5f41331e30711457fcbff01875ef7d392c  ThreePorts.lean
+lean -o ThreePorts.olean ThreePorts.lean
+'GravityThreePorts.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.signal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.b_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.c_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityThreePorts.z_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+21785a21a1cddc2a3f610c157618f0764a6c83f3db6268375ab4c7a67aa894a6  Early.lean
+lean -o Early.olean Early.lean
+'GravityEarly.baseline_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.cover_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.unavoidable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.final_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityEarly.predictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+0acf6e87f8239b00bb06acdb6cdefc9596d798ff758db8c18060c20fc438013f  Walk.lean
+lean -o Walk.olean Walk.lean
+'GravityWalk.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.expected_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.squared_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWalk.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+b8b2f157fe402f82f9285fd3ef974e5e0f675a54fa087a348e88b934e1b14da3  Radius.lean
+lean -o Radius.olean Radius.lean
+'GravityRadius.expand_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.center_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityRadius.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+cff3fafc1af69e07f9ebbb6ff27d758347b04743b637549cba1a867897f536af  Projection.lean
+lean -o Projection.olean Projection.lean
+'GravityProjection.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityProjection.noise_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityProjection.upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityProjection.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityProjection.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityProjection.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+3ab3c0aae98e444b334957d81c3f96cbae185f146534632d5e0d939bf3db15e6  Bridge.lean
+lean -o Bridge.olean Bridge.lean
+'GravityBridge.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBridge.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBridge.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBridge.invariant_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBridge.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+a03c408e3114f698e4b2669d7b388ee9458b69bf9b454e32fb384ae91c6015f6  Sharp.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Sharp.olean Sharp.lean
+'EntropyFrontier.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.floorFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.floorTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.attainCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyFrontier.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
 6ebbc4267d54c3fa84e96cdd35314432577c2d330ebfff75a15cf8243945d80e  Dual.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Dual.olean Dual.lean
 'ForkDual.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,6 +159,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o P
 'Packet294.gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Packet294.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+8f41c506717c5fe67674211ed2de95cde547a363415bd3559335788f9459d223  PacketConnection.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o PacketConnection.olean PacketConnection.lean
+'PacketConnection.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketConnection.signed_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketConnection.pivot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketConnection.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
 4788b15f0daa9d2a3806b5023f9bd15b38dec96c56d238c51f26f64b587206d9  Carrier.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Carrier.olean Carrier.lean
 'ForkGeometry.Carrier.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -112,6 +209,21 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'ForkGeometry.Carrier.commutes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForkGeometry.Carrier.spread_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+8167debcabe2ed42fb0dde82151f1cbfa77ee323839baad23254943b1c920db8  Tilt.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Tilt.olean Tilt.lean
+'ForkGeometry.Tilt.dF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.dN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.dSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.N_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.ratio_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.tilted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkGeometry.Tilt.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
 f97ea3d5ba5984065ccf77c423578dcf2efcd0793f8097d5fb1367ded72ca81f  ShellFlags.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o ShellFlags.olean ShellFlags.lean
 'ShellFlags.cleared_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -122,4 +234,11 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'ShellFlags.exact_counts' does not depend on any axioms
 'ShellFlags.quartic_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShellFlags.cubic_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+d6745329a07d87b3cb0422d3ae3607af78d77d13b81c441146781bf0220f86e3  Buckets.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Buckets.olean Buckets.lean
+'Buckets.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buckets.bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buckets.labels_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buckets.labels_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

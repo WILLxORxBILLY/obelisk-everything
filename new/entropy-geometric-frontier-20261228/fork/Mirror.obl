@@ -1,0 +1,15 @@
+# Same pair of constructors as the midnight TwoBits example.
+model Mirror { case 4 }
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read record = other(a,b)
+read y = change(a,b)
+read forced = change(record,y)
+prove force(record,0,y,"free")
+prove force(record,1,y,0)
+refute covers([record],[y])
+refute derive([record],y)
+prove derive([record,a],y)
+refute perp([record,y])
+prove perp([a,b])
+prove force(forced,0,record,"free")
