@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Can preserving capacity require progress?](capacity/README.md)** A forced gain can itself block every subsequent advance.
+
 **[Which distinctions must survive?](obligations/README.md)** A system can force 18 pairs apart without forcing a single nonconstant report. [Native turns](obligations/Two.obl) · [Uninterrupted survival](obligations/Survival.md) · [Permanent loss and recurrence](obligations/Recurrence.md)
 
 **[Does preservation force irreversible progress?](preserve/README.md)** For finitely many answers, preserving every distinction between continuations guarantees an undo. [Lean proof](preserve/Return.lean)

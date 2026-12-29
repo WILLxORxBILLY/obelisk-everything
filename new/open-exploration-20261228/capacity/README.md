@@ -1,0 +1,13 @@
+# Can protecting the capacity for further distinction require progress?
+
+**[A forced first gain that blocks the next gain](Signed.md)** One of 135 questions preserves every currently attainable report. On one reply it makes a new distinction available. Protect that one too, and every further advance is forbidden. [Independent checks](Signed.py)
+
+This investigation separates occurrence, a change in what can be distinguished, and a change that no allowed word can undo. The [earlier return theorem](../preserve/README.md) applies when the cases are fixed continuations and the record is the displayed answer. The signed question here uses a different D4 problem with the original labels as cases.
+
+## A general obstruction for changing obligations
+
+A report in the signed model is any guaranteed function of the input label. Collect all currently obtainable binary reports. Two labels have the same complete tuple if and only if they agree on every attainable report of any size. Indeed any difference in a larger report can be isolated by a binary question about its value.
+
+If one finite strategy preserves all current binary reports through each possible reply and ends with every surviving report settled on every branch, the starting tuple must itself have been jointly obtainable. At each leaf all original binary reports are still obtainable by restriction and hence constant there. Label the leaf with their tuple. This proves the necessary condition directly.
+
+The five inputs show that even having such a finest report at the start is insufficient. New individually recoverable distinctions can make joint recovery impossible after a forced step. Keeping the original obligations alone still allows success. This is a distinction between preserving a possibility at each step and possessing one strategy to deliver it.
