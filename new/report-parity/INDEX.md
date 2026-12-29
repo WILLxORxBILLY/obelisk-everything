@@ -110,3 +110,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [An exact four-test criterion after cyclic return](bare/RETURN.md) · [Independent counterexamples](bare/PROBES.md)
 
 [Two answers and transitive symmetry](bare/BINARY.md) · [Nine states and 38 ternary classes](bare/CENSUS.md) · [Twelve states with both fourth powers](bare/FOURTH.md)
+
+[The 6, 8 and 14 exact bounds](bare/UNIVERSAL.md) · [Optimal equality tests](bare/SUITE.md) · [Single actor obstruction](bare/PERIOD.md)

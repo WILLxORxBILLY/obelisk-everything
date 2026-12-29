@@ -27,3 +27,11 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [Two answers per meaning](BINARY.md) · [proof](Binary.lean) with [15 reports](logs/Binary.log) · [isolated replay](logs/binary.txt). [All ternary classes](CENSUS.md) · [enumeration](census.py) and [output](logs/census.txt). [Period-four counterexample](FOURTH.md) · [calculation](fourth.py) and [output](logs/fourth.txt). Run `python3 -IB census.py` and `python3 -IB fourth.py`. The orbit census and the comparison for minimality are a paper argument with independent finite computation.
 
 [Native witness and scope](native/FOURTH.md) · [source](native/Fourth.obl) · [receipt](native/Fourth.json) · [certificate](native/Fourth.cert.lean) and [38 reports](native/Fourth.lean.log) · [bridge](native/FourthRows.lean) and [8 reports](native/FourthRows.lean.log) · [log](native/fourth.log). Use the native command above with `native/fourth.py`. All 18 judgments passed and 18 individual reversals failed. The same raw export limitation applies.
+
+## Exact bounds and tests
+
+[One actor and the parity obstruction](PERIOD.md) · [Lean](Period.lean) · [8 reports](logs/Period.log). [The three equivalences](UNIVERSAL.md) · [130 active cells](Rows.lean) and [6 reports](logs/Rows.log) · [fourteen tags](Universal.lean) and [15 reports](logs/Universal.log) · [equivalences](Limits.lean) and [6 reports](logs/Limits.log). Run `python3 -IB verify.py Universal` for [the first replay](logs/universal.txt) and `python3 -IB verify.py Limits Period` for [both extensions](logs/bounds.txt). Regenerate the proof from the local suite module with `python3 -B make_rows.py | cmp - Rows.lean`.
+
+[Optimality argument](SUITE.md) · [174 comparisons](comparisons.tsv) · [independent saturation and rank check](suite.py) · [log](logs/suite.txt). Run `python3 -IB suite.py`. The adaptive lower bounds and minimum costs are paper proofs, with the ranks and the finite lists checked in Python.
+
+[Native projection](native/TAGS.md) · [source](native/Tags.obl) · [receipt](native/Tags.json) · [certificate](native/Tags.cert.lean) and [71 reports](native/Tags.lean.log) · [bridge](native/TagsRows.lean) and [5 reports](native/TagsRows.lean.log) · [log](native/tags.log). Use the same native command with `native/tags.py`. All 14 judgments passed and 14 single reversals failed. The same raw export limitation applies.

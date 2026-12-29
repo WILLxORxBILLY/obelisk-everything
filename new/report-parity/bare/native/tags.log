@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+fef8a25c2435faeb9c65ec59591da07f12358bad921864b7c0e0bc6c9529fd4d  Tags.obl
+66a47ae51dbbc377f0f921c99004686941bcb20cac0e6d835b2b79fd44466857  Tags.json
+Tags exit 0. 14 judgments. All 14 single reversals returned 2 at the changed index.
+750488a5f2d65641318dfa9b6dd382a423b5f00435f2787cb98143c6eedd4597  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+5a39efcd23d1767097e0bad1f31e213ec0a6ca5029d40f74c42fb1ca9303ca15  Tags.cert.lean
+164dd3ab9f8c78ac74e05c20c4e72c57cb39ec28779a1ec39d0f6e38b1b5f7da  Tags.lean.log
+Lean exit 0 for TagsCert. 71 axiom reports, all standard or empty.
+made alone separates x [[x,y],[x,[x,y]]]
+first alone separates [x,y] [y,[y,[y,x]]]
+sign alone separates [x,y] [x,[x,[x,y]]]
+Actor [y,x] at x,y. Held and right route start with x, left route starts with y.
+14 native representatives reproduce the 118 ordered right-suite comparisons.
+b4b73aac7ad56b0228f87124ebf62ac62cbbb7b72331434697f0a7277e37bc86  TagsRows.lean
+6c5920505f144a8346e1263afe3d1916ef3b7c8497bdfa5d03c47ff9705011fa  TagsRows.lean.log
+Lean exit 0 for TagsRows. 5 axiom reports, all standard or empty.
+PASS

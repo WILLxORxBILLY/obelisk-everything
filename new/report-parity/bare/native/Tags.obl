@@ -1,0 +1,104 @@
+# The representatives from suite.py, in its order. Products are
+# written target first, hence a = X*Y uses turn(Y,X).
+model Tags {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+a = turn(Y,X)
+b = turn(X,Y)
+c = turn(a,X)
+d = turn(b,X)
+e = turn(a,Y)
+f = turn(b,Y)
+g = turn(Y,a)
+h = turn(X,b)
+i = turn(c,X)
+j = turn(f,Y)
+k = turn(c,a)
+l = turn(f,b)
+case rows = [X,Y,a,b,c,d,e,f,g,h,i,j,k,l]
+read bitX = compare(Y,rows)
+read bitY = compare(X,rows)
+
+# First original leaf of each tree. Made tests the top node's
+# comparison, padding each of the two leaves with a silent self pair.
+case starts = [X,Y,X,Y,X,X,Y,Y,X,Y,X,Y,X,Y]
+case firstMaker = [X,Y,X,Y,X,X,Y,Y,a,b,X,Y,a,b]
+case secondMaker = [X,Y,Y,X,a,b,a,b,Y,X,c,f,c,f]
+read first = compare(X,starts)
+read made = other(change(compare(Y,firstMaker),compare(X,secondMaker)),change(compare(X,firstMaker),compare(Y,secondMaker)))
+read leaf = [1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(leaf,1,made,0)
+prove force(leaf,0,made,1)
+
+# Read sign relative to qX, qY, qa, where qa represents the third
+# meaning. Use only ordered word products and inverses.
+word qX = word("iX")
+word qY = word("iZ")
+word qa = enact(qX,qY)
+word qb = enact(qY,qX)
+word qc = enact(qX,qa)
+word qd = enact(qX,qb)
+word qe = enact(qY,qa)
+word qf = enact(qY,qb)
+word qg = enact(qa,qY)
+word qh = enact(qb,qX)
+word qi = enact(qX,qc)
+word qj = enact(qY,qf)
+word qk = enact(qa,qc)
+word ql = enact(qb,qf)
+case raw = [qX,qY,qa,qb,qc,qd,qe,qf,qg,qh,qi,qj,qk,ql]
+word xInv = enact(qX,"inv")
+word yInv = enact(qY,"inv")
+word zInv = enact(qa,"inv")
+sX = enact(enact(qX,xInv),"sign")
+sY = enact(enact(qY,yInv),"sign")
+sa = enact(enact(qa,zInv),"sign")
+sb = enact(enact(qb,zInv),"sign")
+sc = enact(enact(qc,yInv),"sign")
+sd = enact(enact(qd,yInv),"sign")
+se = enact(enact(qe,xInv),"sign")
+sf = enact(enact(qf,xInv),"sign")
+sg = enact(enact(qg,xInv),"sign")
+sh = enact(enact(qh,yInv),"sign")
+si = enact(enact(qi,zInv),"sign")
+sj = enact(enact(qj,zInv),"sign")
+sk = enact(enact(qk,xInv),"sign")
+sl = enact(enact(ql,yInv),"sign")
+read sign = [sX,sY,sa,sb,sc,sd,se,sf,sg,sh,si,sj,sk,sl]
+prove perp([bitX,bitY,sign,first,made])
+refute covers([bitX,bitY,sign,first],made)
+refute covers([bitX,bitY,sign,made],first)
+refute covers([bitX,bitY,first,made],sign)
+
+# u=X, v=Y, actor b=Y*X. The target a=X*Y is silent to b.
+# Right route: (X*b)*(Y*b)=d*f. Left route: (b*X)*(b*Y)=h*m.
+held = turn(b,a)
+m = turn(Y,b)
+right = turn(f,d)
+left = turn(m,h)
+word qm = enact(qb,qY)
+word qr = enact(qd,qf)
+word qt = enact(qh,qm)
+sr = enact(enact(qr,zInv),"sign")
+st = enact(enact(qt,zInv),"sign")
+quiet = compare(b,a)
+ab = compare(X,Y)
+df = compare(d,f)
+hm = compare(h,m)
+case targets = [held,right,left]
+case origin = [X,X,Y]
+read on = [0,0,0]
+read routeX = compare(Y,targets)
+read routeY = compare(X,targets)
+read routeSign = [sa,sr,st]
+read routeMade = [ab,df,hm]
+read routeFirst = compare(X,origin)
+prove force([0],0,[quiet],0)
+prove force(on,0,routeX,1)
+prove force(on,0,routeY,1)
+prove force(on,0,routeSign,0)
+prove force(on,0,routeMade,1)
+prove force([0,0,1],0,routeFirst,0)
+prove force([0,0,1],1,routeFirst,1)
+refute covers([routeX,routeY,routeSign,routeMade],routeFirst)

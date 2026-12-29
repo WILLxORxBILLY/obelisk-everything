@@ -46,3 +46,7 @@ None of these questions is installed as a firing law. [The least retained state]
 ## How small can a symmetric counterexample be?
 
 With recovery of either maker, [two answers per meaning](BINARY.md) already suffice for a positive theorem if the symmetries act transitively on meanings. The first possible failure then has **nine reached states**. Even imposing full symmetry, order distinction and cyclic return leaves [one nine-state class](CENSUS.md) in which every actor fails. Requiring fourth powers on both sides while dropping cyclic return gives a different [sharp twelve-state example](FOURTH.md). Its [native witness](native/FOURTH.md) uses only the two seeds as inputs.
+
+## What can a carrying reading keep?
+
+[The three exact bounds](UNIVERSAL.md) are 6 with recovery and right carrying, 8 with carrying on both sides even with loss, and 14 with only right carrying. The last reading can retain the first leaf. [Optimal tests on legal trees](SUITE.md) decide the three questions with 20, 36 and 118 comparisons respectively. [Even one carrying actor](PERIOD.md) restricts every active return time to a multiple of four if opposite orders are always distinguished.
