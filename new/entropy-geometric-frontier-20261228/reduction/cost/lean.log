@@ -1,0 +1,18 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+0dadf8ab66c85b29fca8bf16938f08978b4da55eba5b4eb46b6f171ca254c52a  Cost.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Cost.olean Cost.lean
+'CrossingCost.capacity' depends on axioms: [propext, Quot.sound]
+'CrossingCost.budget' depends on axioms: [propext, Quot.sound]
+'CrossingCost.supporting' depends on axioms: [propext, Quot.sound]
+'CrossingCost.cut' depends on axioms: [propext, Quot.sound]
+exit 0
+00f6decf9596c0299bd57b10e090e058e0ad201bf71c968fde036963cd996d41  Sweep.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Sweep.olean Sweep.lean
+'ParticipationSweep.carry_iso' does not depend on any axioms
+'ParticipationSweep.triangular_iso' does not depend on any axioms
+'ParticipationSweep.sweep_eq' depends on axioms: [propext]
+'ParticipationSweep.mask' does not depend on any axioms
+'ParticipationSweep.unmask' does not depend on any axioms
+'ParticipationSweep.readback' depends on axioms: [propext]
+exit 0
