@@ -2,6 +2,8 @@
 
 **Yes, for some expressions if existence requires continued operation.** An ordinary legal move can erase a specific difference that every indefinitely operating history has to keep. Storage of an unchanged expression alone makes no such demand. Nothing here makes continued operation obligatory.
 
+**[What must survive of the first choice?](First.md)** Four named slots return to exactly the same values every three sends. Every continuing mechanism covering all four histories must still distinguish the first send forever. From five slots onward only its receiver must persist. [Lean](First.lean) · [Native turns](Fresh.obl)
+
 **[Creating the next contact](Fresh.md)** A whole set of pairwise comparisons must persist, even with no degree guard. [General Lean theorem](Fresh.lean) · [Two bits of operating memory](Memory.md) · [Native turns](Fresh.obl)
 
 **[Legal contacts](Gamma.md)** A distinction between two possible sends disappears one step before activity ends. Both sends are still allowed. [Closed tables and small graph census](Gamma.py)

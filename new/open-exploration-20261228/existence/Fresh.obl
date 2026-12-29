@@ -50,3 +50,29 @@ refute covers([current,byB],send)
 prove covers([current,prior],send)
 prove covers(fresh,send)
 prove covers(send,fresh)
+# Prepend the named send in each row, now from one common (c,c,a,b).
+# This makes all four distinct three-step returns.
+case startActor = [a,b,a,b]
+case fromU = [turn(a,c),turn(b,c),c,c]
+case fromV = [c,c,turn(a,c),turn(b,c)]
+read afterFirst = [compare(a,fromU),compare(b,fromU),compare(a,fromV),compare(b,fromV)]
+read okA = other(compare(a,fromU),compare(a,firstU))
+read okB = other(compare(b,fromU),compare(b,firstU))
+read okC = other(compare(a,fromV),compare(a,firstV))
+read okD = other(compare(b,fromV),compare(b,firstV))
+prove force(same,1,compare(c,startActor),1)
+prove force(same,1,okA,0)
+prove force(same,1,okB,0)
+prove force(same,1,okC,0)
+prove force(same,1,okD,0)
+prove covers(afterFirst,send)
+refute covers(current,afterFirst)
+# At the return, reversing the newly opened contact turns A or B
+# by the receiver. A and B now agree in all four cases.
+case stopA = [turn(c,a),a,turn(c,a),a]
+case stopB = [b,turn(c,b),b,turn(c,b)]
+read link = other(change(compare(a,stopA),compare(b,stopB)),change(compare(b,stopA),compare(a,stopB)))
+prove force(same,1,link,0)
+prove force(same,1,compare(c,stopA),1)
+prove force(same,1,compare(c,stopB),1)
+refute covers([link,compare(c,stopA),compare(c,stopB)],send)

@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Can continued existence force preservation?](existence/README.md)** Once any two columns merge, every continuing six-site run has to keep the third apart. [Classification](existence/Hexagon.md) · [Lean](existence/Hexagon.lean) · [Self-produced contacts](existence/Fresh.md) · [Memory cost](existence/Memory.md)
+**[Can continued existence force preservation?](existence/README.md)** Four histories return to exactly the same slot values. Keeping them going requires remembering which first send occurred. [First choice theorem](existence/First.md) · [Lean](existence/First.lean) · [Self-produced contacts](existence/Fresh.md) · [Legal alternatives](existence/Gamma.md) · [Six-site ring](existence/Hexagon.md)
 
 **[Do internal dependencies force preservation?](dependence/README.md)** Every defining equation survives while previously distinct future experiments merge. [Native turns](dependence/Frames.obl) · [Exact guard theorem](dependence/Guards.md) · [Three factors](dependence/Three.md) · [Finite criterion](dependence/Context.md) · [One crossing](dependence/Phases.md)
 

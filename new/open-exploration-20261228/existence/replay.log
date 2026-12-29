@@ -3,6 +3,9 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Hexagon.test' depends on axioms: [propext, Quot.sound]
 'Hexagon.forever' depends on axioms: [propext, Quot.sound]
 'Fresh.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.initial' depends on axioms: [propext, Quot.sound]
+'First.actual' depends on axioms: [propext, Quot.sound]
+'First.forever' depends on axioms: [propext, Quot.sound]
 Python 3.12.14
 raw 64 maps ['', 'C', 'R', 'CC', 'CR', 'RC', 'RR', 'CRR', 'RCR', 'RRC', 'RCRR', 'RRCR', 'RRCRR'] reachable 13 movement classes 5
 columns initial pairs 78 surviving sets of size 2,3,4,5 [33, 19, 4, 0]
@@ -23,10 +26,18 @@ n 6 raw with last openings 495 live 255 max tags for one send 4 for whole menu 8
 n 7 raw with last openings 966 live 441 max tags for one send 4 for whole menu 10
 n 8 raw with last openings 1708 live 700 max tags for one send 4 for whole menu 12
 n 9 raw with last openings 2808 live 1044 max tags for one send 4 for whole menu 14
-Fresh.obl 14 passed and individually reversed
+n 4 same receiver, different initial senders, first common graph 3 first common graph with last openings None
+n 5 same receiver, different initial senders, first common graph 3 first common graph with last openings 5
+n 6 same receiver, different initial senders, first common graph 3 first common graph with last openings 5
+n 7 same receiver, different initial senders, first common graph 3 first common graph with last openings 5
+n 8 same receiver, different initial senders, first common graph 3 first common graph with last openings 5
+n 9 same receiver, different initial senders, first common graph 3 first common graph with last openings 5
+Fresh.obl 25 passed and individually reversed
    [0, 1]
    [0, 1]
    [0, 2]
+   [0, 1]
+   [0, 1]
 Pair.obl 10 passed and individually reversed
    [0, 1]
    [0, 4]
