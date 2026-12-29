@@ -19,13 +19,16 @@ the things of meaning m. Every frame, every start.
    cosine is twice its total (`angle`).
 4. `edge_iff_flat`: the total runs away, for any larger start, exactly when the shape is flat: some direction has length nothing.
 5. `line_angles`: in every frame, if x and y are other and both are made, the three angles of x, y and x + y add up to a half turn or more.
-6. One pair: `triangle_of_total`, `total_of_triangle`. The count is a triangle on a sphere, and each such triangle is a count. The three equations are
-   the law of cosines, cos α = 2 w x + cos β cos γ. `edge_iff_half_turn`: the total runs away exactly when the angles add up to a half turn, as in a flat
-   triangle. `other_is_hyperbolic`: any other solution for the same start, with cosines from 0 to 1, has less
-   than a half turn.
+6. One pair, x, y and x + y: cos α = 2 w x + cos β cos γ, and the same for the other two (`triangle_of_total`, `total_of_triangle`). That gives two
+   triangles on a sphere, not one. (a) With α, β, γ as SIDES the equation is the law of cosines, and the start is the corners: what is not in the start
+   has a right corner (`corner`, `corners`). (b) With α, β, γ as CORNERS there is a triangle while they add up to more than a half turn, and the total
+   runs away exactly when they add up to a half turn, as in a flat triangle (`edge_iff_half_turn`). `other_is_hyperbolic`: any other solution for the
+   same start, with cosines from 0 to 1, has less than a half turn.
 7. `one_x_one_y`: from one x and one y of weight s the total is finite exactly when s ≤ 1/(3√3). There the cosines are 1/√3, 1/√3, 1/3.
 Known before: that such systems of tree counts run away where the largest eigenvalue of their slope is 1 (Drmota, Lalley, Woods), and that a table of
-this kind gives a simplex on a sphere, or a flat one when it is singular (Coxeter, Vinberg). Neither is used here; all is proved from the start. -/
+this kind gives a simplex on a sphere, or a flat one when it is singular (Coxeter, Vinberg). Neither is used here; all is proved from the start.
+Why a geometry at all: how much P m changes with P n is 2 P (m + n), the same from both sides. So the table is symmetric, and a symmetric table with 1 on
+the diagonal and no negative direction is a table of unit vectors. Items 2 and 4 are the known condition, in that form. -/
 open Finset Filter Topology
 set_option linter.unusedSectionVars false
 namespace Shape
@@ -674,8 +677,8 @@ theorem Q_line {x y : M} (b : F.B x y = 1) (h : ∀ k, k ≠ x → k ≠ y → k
   · rw [g, if_neg (se x), if_pos b, if_pos b2, e2]; ring
   · rw [g, if_pos b1, if_neg (se y), if_pos b4, e1, e4]; ring
   · rw [g, if_pos b3, if_pos b5, if_neg (se _), e3, e5]; ring
-/-- **From one pair, the count is a triangle.** The start weighs x, y and x + y only, with x and y in it. The three angles of the count obey the law of
-cosines, with the start as the part that bends it, and add up to a half turn or more. -/
+/-- **From one pair, the count is three angles.** The start weighs x, y and x + y only, with x and y in it. The angles obey three equations, and add up to a
+half turn or more. -/
 theorem triangle_of_total (hw : ∀ m, 0 ≤ w m) (t : IsTotal F w P) {x y : M} (b : F.B x y = 1) (off : ∀ k, k ≠ x → k ≠ y → k ≠ x + y → w k = 0) (wx : 0 < w x) (wy : 0 < w y) :
     Real.cos (angle P x) = 2 * w x + Real.cos (angle P y) * Real.cos (angle P (x + y)) ∧
     Real.cos (angle P y) = 2 * w y + Real.cos (angle P x) * Real.cos (angle P (x + y)) ∧
@@ -692,7 +695,46 @@ theorem triangle_of_total (hw : ∀ m, 0 ≤ w m) (t : IsTotal F w P) {x y : M} 
   have c2 : Real.cos (angle P y) = 2 * P y := Real.cos_arccos (by linarith) h2.le
   have c3 : Real.cos (angle P (x + y)) = 2 * P (x + y) := Real.cos_arccos (by have := P0 (x + y); linarith) h3.le
   refine ⟨?_, ?_, ?_, h4⟩ <;> rw [c1, c2, c3] <;> nlinarith
-/-- **And every such triangle is a count.** -/
+/-- **The start is the corners.** Where three angles a, b, c of a half turn or more obey cos a = s + cos b cos c, there is a triangle on a sphere with a, b, c as its
+SIDES: the corner A across from a has cos A = s / (sin b sin c). It is a right corner exactly when s = 0. -/
+theorem corner {a b c s : ℝ} (b0 : 0 < b) (c0 : 0 < c) (a2 : a ≤ Real.pi / 2) (b2 : b ≤ Real.pi / 2) (c2 : c ≤ Real.pi / 2) (sum : Real.pi ≤ a + b + c)
+    (hs : 0 ≤ s) (law : Real.cos a = s + Real.cos b * Real.cos c) :
+    ∃ A, 0 ≤ A ∧ A ≤ Real.pi / 2 ∧ Real.cos a = Real.cos b * Real.cos c + Real.sin b * Real.sin c * Real.cos A ∧ (A = Real.pi / 2 ↔ s = 0) := by
+  have pi := Real.pi_pos
+  have sb : 0 < Real.sin b := Real.sin_pos_of_pos_of_lt_pi b0 (by linarith)
+  have sc : 0 < Real.sin c := Real.sin_pos_of_pos_of_lt_pi c0 (by linarith)
+  have kb : 0 ≤ Real.cos b := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) b2
+  have kc : 0 ≤ Real.cos c := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith) c2
+  have h := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith : 0 ≤ Real.pi - (b + c)) (by linarith : a ≤ Real.pi) (by linarith)
+  rw [Real.cos_pi_sub, Real.cos_add] at h
+  have S := mul_pos sb sc; have T := mul_nonneg kb kc
+  have le : s / (Real.sin b * Real.sin c) ≤ 1 := by rw [div_le_one S]; linarith
+  have ge : 0 ≤ s / (Real.sin b * Real.sin c) := div_nonneg hs S.le
+  refine ⟨Real.arccos (s / (Real.sin b * Real.sin c)), Real.arccos_nonneg _, Real.arccos_le_pi_div_two.2 ge, ?_, ?_⟩
+  · rw [Real.cos_arccos (by linarith) le, mul_div_cancel₀ _ S.ne', law]; ring
+  · rw [Real.arccos_eq_pi_div_two, div_eq_zero_iff]; constructor
+    · rintro (h | h); exacts [h, absurd h S.ne']
+    · exact Or.inl
+/-- for one pair: a triangle whose sides are the three angles of the count, and whose corners are the start -/
+theorem corners (hw : ∀ m, 0 ≤ w m) (t : IsTotal F w P) {x y : M} (b : F.B x y = 1) (off : ∀ k, k ≠ x → k ≠ y → k ≠ x + y → w k = 0) (wx : 0 < w x) (wy : 0 < w y) :
+    ∃ A B C, (0 ≤ A ∧ A < Real.pi / 2) ∧ (0 ≤ B ∧ B < Real.pi / 2) ∧ (0 ≤ C ∧ C ≤ Real.pi / 2) ∧
+    Real.cos (angle P x) = Real.cos (angle P y) * Real.cos (angle P (x + y)) + Real.sin (angle P y) * Real.sin (angle P (x + y)) * Real.cos A ∧
+    Real.cos (angle P y) = Real.cos (angle P x) * Real.cos (angle P (x + y)) + Real.sin (angle P x) * Real.sin (angle P (x + y)) * Real.cos B ∧
+    Real.cos (angle P (x + y)) = Real.cos (angle P x) * Real.cos (angle P y) + Real.sin (angle P x) * Real.sin (angle P y) * Real.cos C ∧ (C = Real.pi / 2 ↔ w (x + y) = 0) := by
+  have P0 := t.nonneg hw
+  have px : 0 < P x := by rw [t.solves x]; exact add_pos_of_pos_of_nonneg wx (Q_nonneg P0 x)
+  have py : 0 < P y := by rw [t.solves y]; exact add_pos_of_pos_of_nonneg wy (Q_nonneg P0 y)
+  obtain ⟨h1, h2, h3, h4⟩ := line_angles hw t b px py
+  obtain ⟨l1, l2, l3, _⟩ := triangle_of_total hw t b off wx wy
+  have r : ∀ m, angle P m ≤ Real.pi / 2 := fun m => Real.arccos_le_pi_div_two.2 (by have := P0 m; linarith)
+  have p : ∀ {m}, 2 * P m < 1 → 0 < angle P m := fun h => Real.arccos_pos.2 h
+  obtain ⟨A, a1, a2, a3, a4⟩ := corner (p h2) (p h3) (r x) (r y) (r _) (by linarith) (by linarith : 0 ≤ 2 * w x) l1
+  obtain ⟨B, b1, b2, b3, b4⟩ := corner (p h1) (p h3) (r y) (r x) (r _) (by linarith) (by linarith : 0 ≤ 2 * w y) l2
+  obtain ⟨C, c1, c2, c3, c4⟩ := corner (p h1) (p h2) (r (x + y)) (r x) (r y) (by linarith) (by have := hw (x + y); linarith : 0 ≤ 2 * w (x + y)) l3
+  refine ⟨A, B, C, ⟨a1, lt_of_le_of_ne a2 fun h => ?_⟩, ⟨b1, lt_of_le_of_ne b2 fun h => ?_⟩, ⟨c1, c2⟩, a3, b3, c3, c4.trans ⟨fun h => by linarith, fun h => by rw [h, mul_zero]⟩⟩
+  · have := a4.1 h; linarith
+  · have := b4.1 h; linarith
+/-- **And every three such angles are a count.** -/
 theorem total_of_triangle (hw : ∀ m, 0 ≤ w m) {x y : M} (b : F.B x y = 1) (off : ∀ k, k ≠ x → k ≠ y → k ≠ x + y → w k = 0) {α β γ : ℝ}
     (a0 : 0 ≤ α) (b0 : 0 ≤ β) (c0 : 0 ≤ γ) (a2 : α ≤ Real.pi / 2) (b2 : β ≤ Real.pi / 2) (c2 : γ ≤ Real.pi / 2) (sum : Real.pi ≤ α + β + γ)
     (h1 : Real.cos α = 2 * w x + Real.cos β * Real.cos γ) (h2 : Real.cos β = 2 * w y + Real.cos α * Real.cos γ) (h3 : Real.cos γ = 2 * w (x + y) + Real.cos α * Real.cos β) :
@@ -825,6 +867,7 @@ end Shape
 #print axioms Shape.line_angles
 #print axioms Shape.triangle_of_total
 #print axioms Shape.total_of_triangle
+#print axioms Shape.corners
 #print axioms Shape.edge_iff_half_turn
 #print axioms Shape.other_is_hyperbolic
 #print axioms Shape.one_x_one_y
