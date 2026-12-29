@@ -2,6 +2,8 @@
 
 **No universal choice of what to retain follows from comparison and preservation alone.** There can still be differences that every functioning record must retain. These two statements hold together in the same nine-state system below.
 
+**[Same display and actions, incompatible futures](Survival.md)** A set of named tests can stay distinct forever exactly when their probes fail to span the whole space. [Lean thresholds](Survival.lean) · [Native check](Choice.obl)
+
 **[Classification for all fixed turn networks](Components.md)** Every reusable record on one orbit keeps a set of whole components. Across orbits, minimizing live storage becomes a weighted covering problem. [Lean](Components.lean)
 
 ## What "must" means here
@@ -43,3 +45,7 @@ python3 -B ../occurrence/cases.py "$(mktemp -d)"
 ```
 
 [Records.py](Records.py) enumerates all 21,147 partitions, verifies closure and liveness, checks the universal pair test and all Boolean reports, and refines each view by all successors to stability. [Two.obl](Two.obl) constructs the nine cases from z=a+c and computes actual turns for both records. All 16 native judgments in this file passed. Each reversal failed individually. The two failures of mutual recovery have row witnesses (0,1) and (0,3).
+
+## Full replay
+
+With Lean 4.36.0 on PATH, L an absolute path to Lean 4.15.0, and B exported as above, run `sh replay.sh`. This checks both original dependencies in isolation, the new proofs, enumeration and both native programs. Local exit 0 with [output](replay.log). The 24 native judgments use the stand-in dependency, and every single reversal was rejected.

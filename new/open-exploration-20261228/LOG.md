@@ -112,3 +112,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 21 · Complete classification on fixed wiring
 
 [Components](obligations/Components.md). I lifted the archived ambiguity propagation to each component and deleted invisible steps from paths. The exact test for a compulsory pair now has a Lean proof. Across state orbits, intersections of record images lead to a weighted covering problem. A family of three pairwise possible mergers need not be simultaneously possible. The direct merger closure check includes all graphs on at most five actors from size two.
+
+## 22 · Fixed expression, fixed operations and fixed display
+
+[Survival](obligations/Survival.md). For the intrinsic batch family from the pending majority construction, first-step feasibility is already equivalent to indefinite simultaneous survival. Every maximal family forces a unique first product but the comparison-preserving symmetries exchange all of them. Once one family is chosen, every successful continuation has forced product-class frequencies. Even maximizing the number of whole displays left attainable gives multiple equivalent answers. The remaining research question is whether arbitrary pairs of continuations admit a comparable joint survival test beyond the batch family.

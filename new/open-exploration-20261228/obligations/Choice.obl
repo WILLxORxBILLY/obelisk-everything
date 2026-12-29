@@ -1,0 +1,22 @@
+# Whole display masks after each possible first product in one pair.
+# Each kept bit tests whether that batch still differs from doing nothing.
+model Choice { case 3 }
+read productid = [1,2,3]
+read now = [6,5,3]
+read batch1 = [7,5,3]
+read kept1 = [1,0,0]
+read batch2 = [6,7,3]
+read kept2 = [0,1,0]
+read batch3 = [6,5,7]
+read kept3 = [0,0,1]
+read odd = other(kept1,other(kept2,kept3))
+read joint = other(change(kept1,kept2),other(change(kept1,kept3),change(kept2,kept3)))
+read none = other(odd,odd)
+prove force(none,0,odd,1)
+prove force(none,0,joint,0)
+prove force(none,0,kept1,"free")
+prove force(none,0,kept2,"free")
+prove force(none,0,kept3,"free")
+prove force(kept1,1,kept2,0)
+prove covers([kept1,kept2,kept3],productid)
+refute covers(kept1,productid)
