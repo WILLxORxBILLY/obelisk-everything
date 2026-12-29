@@ -124,3 +124,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 24 · Recompute what must be kept after each act
 
 [Signed questions](capacity/Signed.md). The seven-input tour showed that an original report can be deferred. With five inputs even an initially attainable finest report can lose every permissible route to its delivery when preservation expands to cover newly obtained distinctions. The first preserving nonzero question is forced. On reply 0 there are 70 ways to increase common dimension. Two keep the original report and none keep all current binary reports. Verified against all 135 questions by signed updates and a separate integer calculation. No minimality assertion.
+
+## 25 · Put F22 itself in the answer slot
+
+[Crossing](capacity/Crossing.md). Retain the ability to distinguish two future words by some further common experiment, allowing the witness to change. Combine the F19 cycle with the pending majority law. Preserving this capacity now forces irreversible progress on every act, despite a reversible option at every state. Deleting the original pair command restores the escape. [Menu](capacity/Menu.md) also isolates a circularity. The three-command example has no self-consistent stationary menu at birth. Giving all three fixed products instead yields exactly one such menu at every state. The exclusion uses allowed experiments alone. The general emission lemma shows why no candidate emission can justify its own exclusion. Lean checks the full three-command theorem on the reduced model. The menu proof is written.

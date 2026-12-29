@@ -1,0 +1,29 @@
+# After a crossing the current product becomes the next fixed product.
+# Rows are Current, Fixed c, Fixed b, Fixed a. Every product is a turn.
+model Pair {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+d = turn(c,a)
+e = turn(d,c)
+f = turn(e,d)
+case first = [c,c,b,a]
+case second = [d,c,b,a]
+case third = [e,c,b,a]
+case fourth = [f,c,b,a]
+read p = [compare(a,first),compare(b,first)]
+read q = [compare(a,second),compare(b,second)]
+read r = [compare(a,third),compare(b,third)]
+read u = [compare(a,fourth),compare(b,fourth)]
+refute covers(q,p)
+refute covers(r,q)
+refute covers(u,r)
+refute covers(p,q)
+refute covers(q,r)
+refute covers(r,u)
+prove covers(u,p)
+prove covers(p,u)
+read ones = [1,1,1,1]
+prove force(ones,1,other(compare(a,first),compare(a,fourth)),0)
+prove force(ones,1,other(compare(b,first),compare(b,fourth)),0)
