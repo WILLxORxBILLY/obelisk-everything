@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Finite, Past, OneMark, OneRun in order (Lean 4.15.0, core; each imports the one before). Written by the framework session. Usage: build.sh LEAN
+# Builds Finite, Past, OneMark, OneRun, GoBack in order (Lean 4.15.0, core; GoBack imports Past). Written by the framework session. Usage: build.sh LEAN
 set -u; L="$1"; H="$(cd "$(dirname "$0")" && pwd)"; T="$(mktemp -d)"; cp "$H"/*.lean "$T"/; cd "$T" || exit 1
-for f in Finite Past OneMark OneRun; do out=$(LEAN_PATH="$T" "$L" -o "$f.olean" "$f.lean" 2>&1) || { echo "$out"; exit 1; }; echo "$out" | grep -q "error\|sorryAx" && { echo "$out"; exit 1; }; done
+for f in Finite Past OneMark OneRun GoBack; do out=$(LEAN_PATH="$T" "$L" -o "$f.olean" "$f.lean" 2>&1) || { echo "$out"; exit 1; }; echo "$out" | grep -q "error\|sorryAx" && { echo "$out"; exit 1; }; done
 rm -rf "$T"; exit 0
