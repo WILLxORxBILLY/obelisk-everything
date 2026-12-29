@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `b16_joint.py`, `b16_joint_highs.py`, `b16_highs_run_K5.out`, `b16_highs_found.json`, `lean/Collision23.lean`: the joint search and its collisions (section 23).
 - `b16_local3c.py` (and `_validate.out`, `_K4.out`, `_p11.out`), `b16_soundness_p5.out`: 27 forced, the class-forcing lemma, prime powers (section 22).
 - `b16_m32.py`, `b16_m64.py`, `b16_local2c.py`, `b16_local2c_K5.out`, `b16_powers2_p11.out`: 32 and 64 forced, the automated test, powers of two (section 21).
 - `b16_filters.py` (and `.out`), `b16_scan_filtered.py`, `b16_p7_filtered_K56.out`: pruning by the law of 2e and the search for the open lengths (section 20).

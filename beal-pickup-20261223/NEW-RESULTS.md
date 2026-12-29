@@ -2534,6 +2534,46 @@ list of 7 rationals.
 - Open, 14 lengths: 23, 24, 26, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
 - Class 6 now: forced 6, 13, 20, 27; open 34, 41; collisions from 48.
 
+## 23. The joint search: collisions at 38, 45, 52 and 54 (`b16_joint.py`, `b16_joint_highs.py`)
+
+**23a. The method.**
+- Earlier searches fixed the short list and asked for a partner, one short list at a time.
+- The joint search makes both unknown: the counts of A on the grid 7·{0..K} and the counts of B
+  on a window around it, with the seven equations (count and six moments).
+- Lattice reduction rewrites all of it in small numbers, as before. One solve then covers every
+  short list in the window at once.
+- Solvers:
+  - CP-SAT (`b16_joint.py`) finds the known collisions at 37 and 39 in seconds. At 39 it also found
+    a new collision that is not symmetric, with the same short list that pairs at 37.
+  - HiGHS, a branch-and-cut solver (`b16_joint_highs.py`), finds feasible points faster at the
+    open lengths.
+
+**23b. New collisions** (each checked with exact fractions and in Lean, `lean/Collision23.lean`;
+in each the seventh mean is the first that differs):
+
+| length (class mod 7) | short list A |
+|---|---|
+| 38 (3) | (0, 7, 7, 21, 28, 35, 35) |
+| 45 (3) | (0, 7, 14, 14, 21, 28, 28) |
+| 52 (3) | (0, 7, 14, 14, 14, 21, 28) |
+| 54 (5) | (0, 7, 7, 21, 21, 35, 35) |
+
+So class 3 has collisions from 38 on, and class 5 from 54 on.
+
+**23c. Where p = 7 stands.**
+- Forced, proved: every length below 21, and 22, 25, 27, 29, 32, 36, 43, 50, 57, 64.
+- Open, 10 lengths: 23, 24, 26, 30, 31, 33, 34, 40, 41, 47.
+- Every other length has a collision. By class:
+  - class 1: complete, collisions from 71;
+  - class 2: collisions from 37, open 23 and 30;
+  - class 3: collisions from 38, open 24 and 31;
+  - class 4: complete, collisions from 39;
+  - class 5: collisions from 54, open 26, 33, 40 and 47;
+  - class 6: collisions from 48, open 34 and 41.
+- In the window K = 5 (A inside 7·{0..5}, B inside [-12, 47]), HiGHS reports no collision at any
+  of the 10. At 34 that also holds for K = 6. HiGHS works in floating point, so these "none"
+  reports are strong evidence, not proofs. Larger windows are running (`b16_highs_run2.out`).
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
