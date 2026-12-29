@@ -120,6 +120,36 @@ theorem mandatory (s : Laws X) (l : List X) (all : ∀ x, x ∈ l)
     intro a ha
     exact ⟨J a,⟨k a ha,fun r => ha.1 (c _ _ r ⟨s.one,(s.right y).symm⟩)⟩,re a⟩
 
+-- An arbitrary decoder exists iff membership is constant on equal records.
+def Decodable (F : (X → Prop) → Prop) (y : X) :=
+  ∀ x z, (∀ b, F b → (b x ↔ b z)) → (Ideal y x ↔ Ideal y z)
+
+theorem arbitraryDecoder (F : (X → Prop) → Prop)
+    (mul : ∀ b, F b → Mult b) (y : X) :
+    Decodable F y ↔ Enough F y := by
+  constructor
+  · intro dec x
+    constructor
+    · intro bad
+      apply Classical.byContradiction
+      intro none
+      have matchPair (b : X → Prop) (hb : F b) : b x ↔ b (y*x) := by
+        rw [mul b hb y x]
+        exact ⟨fun px => ⟨Classical.byContradiction fun ny => none ⟨b,⟨hb,ny⟩,px⟩,px⟩,
+          fun p => p.2⟩
+      exact bad ((dec x (y*x) matchPair).mpr ⟨x,rfl⟩)
+    · rintro ⟨b,⟨hb,ny⟩,p⟩ ⟨u,rfl⟩
+      exact ny (((mul b hb) _ _).mp p).1
+  · intro h x z same
+    have forward (v w : X) (m : ∀ b, F b → (b v ↔ b w)) (iv : Ideal y v) :
+        Ideal y w := by
+      apply Classical.byContradiction
+      intro nw
+      obtain ⟨b,hb,p⟩ := (h w).mp nw
+      exact (h v).mpr ⟨b,hb,(m b hb.1).mpr p⟩ iv
+    exact ⟨forward x z same,forward z x fun b hb => (same b hb).symm⟩
+
+#print axioms arbitraryDecoder
 #print axioms boundary
 #print axioms edgeTest
 #print axioms forced

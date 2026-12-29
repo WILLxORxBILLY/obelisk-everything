@@ -80,6 +80,10 @@ def check(table,e,v):
             assert actual==((J[y]==I) and all((H[y]-H[a])&choices for a in left))
             if choices==thin:
                 assert actual==((J[y]==I) and requirements<=thinbits)
+                assert actual==all(H[x]&thin!=H[z]&thin for x in I for z in C)
+                for a in both:
+                    pair={F[u] for u in thin if (a in F[u])!=(table[y][a] in F[u])}
+                    assert pair=={frozenset(x for x in S if a in J[x])}&thinbits
                 if actual:
                     minimal_masks={frozenset(F[u] for u in c&thin) for c in direct}
                     assert minimal_masks=={frozenset([r]) for r in requirements}

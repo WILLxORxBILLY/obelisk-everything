@@ -49,6 +49,12 @@ Conversely, if x is outside I, finiteness supplies a minimal excluded class C be
 
 [Boundary.lean](Boundary.lean) checks finite descent, the forced truth table and the necessary-and-sufficient theorem for arbitrary finite multiplication tables satisfying the monoid laws. The input family is a predicate on bit functions, so duplication and circuit presentation are immaterial.
 
+## Even arbitrary decoding of these bits gives the same criterion
+
+Suppose M(x) alone, together with the known source, suffices to decide membership by any decoder. Whenever M(x) ⊆ M(y) we have M(yx)=M(y) ∩ M(x)=M(x). Since yx belongs to I, x must belong too. The reverse implication is automatic by multiplicativity. Thus exact decoding already implies the inclusion rule. Adaptively choosing which of these movement bits to inspect cannot rescue a failed test.
+
+There is a concrete indistinguishable pair behind each missing bit. For a minimal outsider a, the reachable state ya differs from a only on bits b with b(a)=1 and b(y)=0. The proof above forces every such bit to be χ_C. Omitting that bit loses this pair even if all other multiplicative movement bits are supplied. If closure under prepending fails, choose a outside I below some member of I. All bits at a occur at y, hence a and ya again agree on the entire available record.
+
 ## Turning the forced bit into an actual command
 
 Here is an exact synthesis or failure certificate for each χ.
@@ -61,4 +67,4 @@ Indeed λ(txc)=χ(t)χ(x) for all t,x. Perfect pairing in the span gives xc=χ(x
 
 In the [seven-row example](../invariant/Dual.md#removing-word-closure-breaks-the-test), I=tS is all nonunits. The required bit is exactly the indicator of units. The unique formal probe is 1+t³. It is absent. Supplying just that one word suffices for the test from t in the enlarged system, since it fixes every nonunit and toggles the top coefficient at every unit. One must recompute reachability when enlarging the alphabet. Adding a test in general can itself change which returns are possible.
 
-This is a structural certification theorem from the finite word table. One can obtain I as the row of products with y and use the common divisibility order across many sources. It gives the exact tests to retain for later queries. It does not infer an unknown transition table from a few observations. The minimality statement is for the movement inclusion rule. Other reversible readings and other decoders are separate questions.
+This is a structural certification theorem from the finite word table. One can obtain I as the row of products with y and use the common divisibility order across many sources. It gives the exact tests to retain for later queries. It does not infer an unknown transition table from a few observations. Minimality counts the distinct bit functions needed in the available family. It does not say every input requires querying every bit. Other reversible readings can convey different information.

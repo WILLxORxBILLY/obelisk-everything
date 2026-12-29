@@ -10,3 +10,4 @@ python3 -B ../occurrence/cases.py "$(mktemp -d)"
 python3 -B Verify.py
 python3 -B Hazards.py
 python3 -B Observations.py
+python3 -B Lattice.py
