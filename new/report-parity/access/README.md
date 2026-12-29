@@ -1,0 +1,9 @@
+# Can the participants recover the extra bit?
+
+There are two questions. Does the comparison geometry pick an individual bit to read? Can the old participants obtain a specified bit through their own comparisons? These have different answers.
+
+The [extra dimension](../before/ENVELOPE.md) is a class of assignments modulo old linear questions. Adding an old comparison to any one assignment gives the same class. [Symmetry.lean](SYMMETRY.md) proves that even if we fix the values on both witnessed actors and on every invisible parity, assignments can disagree at *every* item outside the witnesses' plane. A fixed pair can nevertheless admit an invariant extra assignment. We give a five-name example.
+
+With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recover every specified extra assignment in the pair geometries. The price can grow beyond the four unrestricted linear questions of [the earlier study](../before/QUESTIONS.md).
+
+[Evidence, source assumptions and replay](INDEX.md) · [Earlier geometry](../before/README.md)

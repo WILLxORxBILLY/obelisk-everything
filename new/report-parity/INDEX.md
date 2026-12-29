@@ -162,3 +162,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Exact cost of every extra marking, with fixed or adaptive linear questions](before/QUESTIONS.md#all-connected-finite-starts)
 
 [Cross-corpus source comparison](before/SOURCES.md) · [Combined verification and precise incremental receipts](before/INDEX.md#combined-replay-and-receipts)
+
+## Internal access
+
+[The extra bit and the participants](access/README.md) · [Symmetries](access/SYMMETRY.md) · [Minimum questions using attainable actors](access/ACTORS.md) · [Evidence](access/INDEX.md)

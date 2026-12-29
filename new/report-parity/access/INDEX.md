@@ -1,0 +1,10 @@
+# Internal access evidence
+
+[Overview](README.md) · [Research index](../INDEX.md) · [Previous study](../before/INDEX.md). Same research branch `codex/report-parity-20261228-24d3d68`, starting at `c84066ae63657d065eb833afe9a4362845bf7dec`.
+
+The [eight Claude pins](BRANCHES.tsv) were compared against the previous study. The framework advanced during this work to [Step 120](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2409470bed52f48c9ee40a372717349a76a53938/framework-20261223/checks/TwoIsForced.lean). Its `any_view_made` assumes `GoesWithTurnsMade` and concerns continuation views of made trees with matching meanings and signs. Here we ask about bit assignments on different attained profiles and their evaluation. We do not impose its carrying assumption.
+
+Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `python3 -IB verify.py /path/to/lean Symmetry` for the first transcript, or omit the final name to check all local modules. The runner loads original dependencies by Git object, rebuilds in isolation with warnings as errors and compares dependency reports byte for byte. It rejects placeholders or custom axioms in new modules.
+
+* [What a pair fixes](SYMMETRY.md) · [Lean](Symmetry.lean) · [13 reports](logs/Symmetry.log) · [first replay](logs/first.txt). Imports [the earlier orbit](../before/Orbit.lean) and [linear criteria](../before/Envelope.lean).
+* [Attainable questions](ACTORS.md) · [finite checks](actors.py) · [output](logs/actors.txt). Run `python3 -IB actors.py | diff -u logs/actors.txt -`. The general bounds are hand proofs.
