@@ -1,0 +1,46 @@
+# Sites in order X,Z,J. The actor X interchanges Z,J and fixes X.
+model Net {
+  port [X,Z]
+  compare = [[0,1],[1,0]]
+}
+J = turn(X,Z)
+I = other(X,X)
+case sites = [X,Z,J]
+case xx = [turn(X,turn(X,X)),turn(X,turn(X,Z)),turn(X,turn(X,J))]
+case zz = [turn(Z,turn(Z,X)),turn(Z,turn(Z,Z)),turn(Z,turn(Z,J))]
+case xxx = [turn(X,turn(X,turn(X,X))),turn(X,turn(X,turn(X,Z))),turn(X,turn(X,turn(X,J)))]
+case zzx = [turn(X,turn(Z,turn(Z,X))),turn(X,turn(Z,turn(Z,Z))),turn(X,turn(Z,turn(Z,J)))]
+read baseX = compare(X,sites)
+read baseZ = compare(Z,sites)
+read none = compare(I,sites)
+prove perp([baseX,baseZ])
+prove force(none,0,other(compare(X,xx),baseX),0)
+prove force(none,0,other(compare(Z,xx),baseZ),0)
+prove force(none,0,other(compare(X,zz),baseX),0)
+prove force(none,0,other(compare(Z,zz),baseZ),0)
+prove force(none,0,other(compare(X,xxx),compare(X,zzx)),0)
+prove force(none,0,other(compare(Z,xxx),compare(Z,zzx)),0)
+
+# Columns are empty, XX, ZZ, XXX, ZZX. A row supplies a double of
+# the first actor and an optional suffix. I means an absent slot.
+case repeated = [I,X,Z,X,Z]
+case suffix = [I,I,I,X,X]
+read firstHit = compare(Z,repeated)
+read extraHit = compare(Z,suffix)
+# A repeated bit has the same OR as a single bit.
+read support = other(other(firstHit,extraHit),change(firstHit,extraHit))
+# On this family the high length bit is presence of the double,
+# and the low bit is presence of the suffix. Presence is OR of probes.
+read d = compare(X,repeated)
+read e = compare(X,suffix)
+read hi = other(other(d,firstHit),change(d,firstHit))
+read lo = other(other(e,extraHit),change(e,extraHit))
+read empty = [1,0,0,0,0]
+read extended = [0,0,0,1,1]
+prove force(empty,1,hi,0)
+prove force(empty,0,hi,1)
+prove force(extended,0,lo,0)
+prove force(extended,1,lo,1)
+refute covers([hi,lo],support)
+prove force(lo,1,support,1)
+refute covers([hi,lo,support],firstHit)

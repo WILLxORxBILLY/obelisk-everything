@@ -50,3 +50,18 @@ With Lean 4.36.0 restore the native command above substituting `native/worlds.py
 ## Including a silent initial comparison
 
 [Exact test and scope](state/SILENT.md) · [proof](state/Silent.lean) and [6 reports](state/Silent.log) in the same [4.15 build](state/build.txt) · [all 3,375 triples](state/all_triples.py) and [output](state/all_triples.txt). Run `python3 -B state/all_triples.py`. This case includes the preparation of a carried actor even when the subsequent comparison is silent. The existing [native witness](native/WORLDS.md) concerns positive inputs.
+
+## Classification on the transposition alphabet
+
+[Argument and scope](NET.md) · [clean build](logs/net.txt). Run `python3 -IB verify.py Probes Support`. The earlier [Six.transposition](../six/Incidence.lean#L56) identifies the actor alphabet. The general theorem uses arbitrary sites and all unordered swaps.
+
+| Proof | Result | Reports |
+|---|---|---|
+| [Net](Net.lean) | Common square and the two complete invariants | [10](logs/Net.log) |
+| [TraceNet](TraceNet.lean) | Exact statement for arbitrary F21 views | [5](logs/TraceNet.log) |
+| [Endpoint](Endpoint.lean) | Silent tests only at the start | [6](logs/Endpoint.log) |
+| [Return](Return.lean) | Derive survival from initial squares | [8](logs/Return.log) |
+| [Probes](Probes.lean) | Star reduction and one double | [6](logs/Probes.log) |
+| [Support](Support.lean) | A crossing-invariant bit that loses distinctions | [6](logs/Support.log) |
+
+[Native scope](native/NET.md) · [program](native/Net.obl) · [receipt](native/Net.json) · [certificate](native/Net.cert.lean) with [17 reports](native/Net.lean.log) · rebuilt [Future](native/NetFuture.lean.log) and [Net](native/NetTheorem.lean.log) · [bridge](native/NetRows.lean) and [3 reports](native/NetRows.lean.log) · [runner](native/net.py) and [log](native/net.log). Use the command above with `native/net.py`. All 14 judgments pass and all 14 reversals fail. The same raw export limitation applies.

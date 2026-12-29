@@ -94,3 +94,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Crossed sign answers and the square of the actor](crossed/WORDS.md) · [One-wire comparison](crossed/native/WORDCROSS.md) · [Eleven missing triangle comparisons](crossed/SQUARES.md)
 
 [Silent inputs and retained preparations](crossed/state/SILENT.md)
+
+[Classification for arbitrary views of unordered swaps](crossed/NET.md) · [Native support witness](crossed/native/NET.md)
