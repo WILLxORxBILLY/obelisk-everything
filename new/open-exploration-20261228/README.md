@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Can inputs be distinguished from products?](lineage/README.md)** [Derivation, handoff and actual origin](lineage/Interface.md) · [Native case](lineage/Interface.obl) · [Lean](lineage/Interface.lean)
+
 **[Does existence imply an interaction?](presence/README.md)** [Irredundant starting items](presence/Origins.md) · [Temporary storage](presence/Space.md) · [First witness cost](presence/Witness.md) · [Counting the past](presence/Duration.md) · [Native twins](presence/Twins.obl) · [Lean](presence/Seeds.lean)
 
 **[Does an actual event follow?](events/README.md)** [Recursive rule test](events/Start.md) · [Lean](events/Start.lean) · [Native four-port cases](events/Untouched.obl) · [Event counts](events/Counts.md) · [Permanent products](events/Birth.md) · [Past events and reading costs](events/Marks.md)

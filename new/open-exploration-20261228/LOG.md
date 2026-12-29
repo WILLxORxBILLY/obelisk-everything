@@ -296,3 +296,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 64 · Rank six is the first ambiguity in counting permanent acts
 
 [Threshold and exact interval](presence/Duration.md). Under irredundant supply the number of positive productions is the rank of the present triangle relations through comparison rank four. Proof by reduction and exhaustive enumeration of the 156 subgraph classes of K₆. At rank six a connected table of eighteen positions has 8,974 irredundant supplies of size seven and two of size eight. Gluing copies gives exactly 10k through 11k possible acts in one connected expression. [Native histories](presence/Duration.obl) · [Checks](presence/Duration.py) · [Output](presence/replay.log).
+
+## 65 · Supplied here, produced earlier
+
+[Origin across a boundary](lineage/Interface.md). D3, F13 and native type checks preserve the difference between an input and a derived term. It need not identify the history before delivery. For n supplied values with positive partners all 2ⁿ upstream origin masks are consistent with the same received values. The actual upstream acts may even be fixed, varying which occurrences are delivered. No implicit cast of a generated profile to a port is assumed. [Lean](lineage/Interface.lean) · [Native case](lineage/Interface.obl) · [Type checks](lineage/TypeCheck.py) · [Output](lineage/replay.log).

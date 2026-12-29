@@ -1,0 +1,26 @@
+# Upstream pair. Both calls producing each new representative are positive.
+model Interface {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+u = a
+p = produce(a,b)
+v = produce(p,b)
+w = other(other(a,b),b)
+edge = line(u,b)
+case left = [a,a,v,v]
+case right = [b,produce(p,a),b,produce(p,a)]
+read supplied = [1,1,0,0]
+read second = [1,0,1,0]
+read probes = [compare(a,left),compare(b,left),compare(a,right),compare(b,right)]
+read on = [1,1,1,1]
+prove force(on,1,compare(a,left),0)
+prove force(on,1,compare(b,left),1)
+prove force(on,1,compare(a,right),1)
+prove force(on,1,compare(b,right),0)
+prove force(on,1,compare(p,left),1)
+prove force(on,1,compare(p,right),1)
+prove force(on,1,supplied,"free")
+prove force(on,1,second,"free")
+refute covers(probes,supplied)
+refute covers(probes,second)
