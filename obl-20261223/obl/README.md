@@ -569,6 +569,17 @@ Step 5 read the price of putting u before v as u₂·v₁: `change` of the mark 
 
 So which charges are questions, and the sign of every product, follow from otherness alone, up to naming signs.
 
+## One state, one next act
+
+Step 12 assumed that the state fixes the next act ("`put` is a function of S"), and the table said the register leaves this out (A2). From the register it follows (`../checks/Next.lean`, 5 theorems).
+
+- **F21 and F22.** A trace is a query: its outcomes are what is seen after each continuation, and what the expression does next is one of them. Two traces are one state when every continuation gives the same outcome.
+- **One state, one next act** (`act_fixed`); **one state and one input, one next state** (`next_fixed`).
+- **The least machine.** Every machine that does the same holds at least the state of F22 (`machine_refines`), and the states of F22 are themselves such a machine (`f22_machine`, `f22_exact`). Before, checked on 200 machines.
+- With step 31 (`../checks/Futures.lean`), that state is the full state with its replies.
+
+What the register still leaves to a formulation is the need that picks the act (F12): "Which port next" above shows that the need, once given, picks the port.
+
 ## What could not be written in .obl
 
 - Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.
