@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`c2778bc2…`), after `checks/ellis/computed/fix_short_5.pl` (read first) was run here on `f397c9c1…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`164c94f1…`), after `checks/ellis/computed/fix_short_6.pl` (read first) was run here on `c2778bc2…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth run (`WEIGHT.md`): what Bell's number needs.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -37,7 +37,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 | **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
 
-Bell's number on two sides needs more of the third line. The reading must also count what a thing was made from (21), each reply must have one weight, and it must be given which port is the opposite of which (22).
+Bell's number on two sides needs more of the third line. The reading must also count what a thing was made from (21). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if a question on one side changes nothing on a silent side.
 
 ## 2. Where the other items went
 
@@ -47,7 +47,7 @@ Bell's number on two sides needs more of the third line. The reading must also c
 | The record that far sides share. "The first firing is disclosed" | **The start.** The item that joins three sides is supplied. A disclosure is a supply of new items (23, 24) |
 | "Every item is charged" | **A way of counting.** Firing never reads it. Count each start item as charged, and there is exactly one charge for all the rest [Lean, every net: `Short.one_charge`] |
 | The first port beyond the words, and all others | **Made.** Fire x with j, and the result with j again (21) |
-| That counts go by squares | **Forced,** once a port counts by its whole-number bracket and each reply has one weight (22) |
+| That counts go by squares | **Forced,** once a port counts by its whole-number bracket. Any other rule would send a message to a far side (22, 30) |
 | The minus in the law of the cell | **Forced** in every record that three sides share (23) |
 | What is called a place, an edge, a loop, matter, curvature | **Names** |
 | Decisions 2, 3 and 4 | **Choices among readings that the register admits** |
@@ -118,7 +118,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: must each reply have one weight?** Bell's number on two sides still needs that (22), and so far I only read it into the register.
+**The question to force now is: must a reading count what a thing was made from?** It is the last thing that Bell's number on two sides needs beyond the three-sided test.
 
 ## 8. How it was checked
 
@@ -135,3 +135,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | 22 | `SQUARE.md` | 26 | `READER.md` |
 | 23 | `JOINT.md` | 28 | `REAL.md` |
 | | | 29 | `ONE.md` |
+| | | 30 | `WEIGHT.md` |

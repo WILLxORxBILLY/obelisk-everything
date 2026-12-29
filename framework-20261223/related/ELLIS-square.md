@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`f9179179…`). Built here from the first version (`69d269d7…`) by `checks/ellis/computed/fix_square.pl` (each read first; text substitutions only); the result matches.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`d488c221…`), after `checks/ellis/computed/fix_square_2.pl` (read first) was run here on `f9179179…`; the result matches. Built here from the first version (`69d269d7…`) by `checks/ellis/computed/fix_square.pl` (each read first; text substitutions only); the result matches.
 - Lean: `checks/EllisPower.lean` (Mathlib). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twentysecond/` holds `Q1_adds_to_the_whole.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: The premise that does the work is that a port counts by its whole-number bracket; the bound 'power at least 1.998' assumes fair sampling; the Gleason remark is a likeness. Whether any of it enters the chain is Billy's decision.
 
 # Why squares
 
-Agent-written, Dec 28, 2026. Twenty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: the premise is named, and section 3 names its assumption.
+Agent-written, Dec 28, 2026. Twenty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: the premise is named, and section 3 names its assumption. Corrected on Dec 29 by the thirtieth run (`WEIGHT.md`): sections 4 and 5.
 
 The question left by `PORT.md`: a pool of replies is counted against a port by the squares of the brackets (step 78). Is the square supplied, or is it the only rule that works?
 
@@ -74,8 +74,8 @@ The most exact experiment gave 2.82759 ± 0.00051 (`TEST.md`). If the photons th
 
 ## 4. What this rests on
 
-- **One weight for each reply.** This is the condition that does the work. I read it from two things: a reading has exactly two answers (D1), and no port is singled out (decision 3). [Mine]
-- **The opposite of (a, b) is (−b, a).** Step 78 takes this from the language ("v6's interior duality"). For the start it says that x and j are each other's opposite: the two answers of one word.
+- **One weight for each reply.** This is the condition that does the work. I read it from two things: a reading has exactly two answers (D1), and no port is singled out (decision 3). [Mine] `WEIGHT.md` finds the better ground: otherwise a question on one side would send a message to a silent side.
+- **The opposite of (a, b) is (−b, a).** Step 78 takes this from the language ("v6's interior duality"). For the start it says that x and j are each other's opposite: the two answers of one word. `WEIGHT.md` shows that every other choice is the same one, up to which item is called x.
 - **A port counts by its whole-number bracket.** This is the premise that decision 3 and D1 do not give. It comes from `PORT.md`: the view counts what a thing was made from.
 - **Whole-number ports of every size.** If one knew only the angle between a port and a reply, other rules would be possible for one pair. That is why Gleason's well-known theorem of 1957 needs at least three dimensions. Here the ports have sizes, because they count what a thing was made from (`PORT.md`), and that is enough. [Mine. The remark on Gleason is general knowledge, and a likeness only: Busch's version of 2003 works in two dimensions too, with more general questions.]
 
@@ -83,7 +83,7 @@ The most exact experiment gave 2.82759 ± 0.00051 (`TEST.md`). If the photons th
 
 1. The start and that a step has happened.
 2. That a reading counts what a thing was built from (`PORT.md`).
-3. ~~That the count goes by squares.~~ In its place: one weight for each reply, and which port is the opposite of which.
+3. ~~That the count goes by squares.~~ In its place: ~~one weight for each reply, and which port is the opposite of which~~ that a question on one side changes nothing on a silent side (`WEIGHT.md`).
 4. One joint reply on both pairs.
 5. That a laboratory reading is such a reading.
 
