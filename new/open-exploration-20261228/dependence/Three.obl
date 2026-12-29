@@ -1,0 +1,37 @@
+# The internal triple (a,b,a). L crosses slots 1,2. R crosses 2,3.
+# Test words L and LLR. After prefixing L the words are LL and LLLR.
+model Internal {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+d = turn(c,a)
+e = turn(d,c)
+# L = (c,a,a)           LL = (d,c,a)
+# LLR = (d,turn(c,a),c) LLL = (e,d,a)  LLLR = (e,turn(d,a),d)
+case first = [c,d,d,e]
+case second = [a,turn(c,a),c,turn(d,a)]
+case third = [a,c,a,d]
+read u = compare(a,first)
+read v = compare(b,first)
+read s = compare(a,second)
+read t = compare(b,second)
+read f = compare(a,third)
+read g = compare(b,third)
+read l = other(change(u,t),change(v,s))
+read r = other(change(s,g),change(t,f))
+read outer = other(change(u,g),change(v,f))
+read allbits = [l,r,outer]
+read prefix = [0,0,1,1]
+read test = [0,1,0,1]
+read old = other(test,change(prefix,test))
+read now = change(prefix,test)
+prove force(prefix,1,l,1)
+prove force(prefix,1,r,1)
+prove force(prefix,1,outer,1)
+prove force(prefix,0,l,"free")
+prove force(prefix,0,r,"free")
+prove covers([prefix,old],allbits)
+refute covers(allbits,test)
+prove covers(allbits,old)
+refute covers(allbits,now)

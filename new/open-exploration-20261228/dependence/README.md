@@ -2,6 +2,10 @@
 
 **No in general.** There are closed systems where every step obeys all the defining equations, maintains every operating permission it needs and can be undone exactly, yet every step loses a distinction between two possible experiments. We can even make the two experiments end in literally identical configurations after the step.
 
+**[Internal permissions](Guards.md)** For positive ordered turns among the expression's own factors, preservation holds exactly when the actor has one neighbor. [Lean](Guards.lean) · [Witness lengths](Length.md)
+
+**[Only three factors](Three.md)** Every legal adjacent crossing maintains the composite transformation, permits continued operation and sacrifices a distinction. [Native counterexample](Three.obl)
+
 **[Two mutually acting triples](Frames.md)** Six live slots, each the disagreement of two others. [Actual turns](Frames.obl) · [Checks](Frames.py)
 
 ## The implication being tested
@@ -18,3 +22,7 @@ Internal dependencies can mean simultaneous equations, comparisons needed to aut
 No termination, action selection or global duty of preservation is postulated. [F12](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md) separates required outcomes from allowed acts. [D6](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md) explicitly distinguishes availability from execution. An actual controller that needs a particular historical distinction must keep enough information for it. The issue is whether that extends to *every* distinction between possible experiments without imposing that task separately.
 
 Base d92abba426b55635cc47e15e88d22c280556e9bf. New research branch codex/open-exploration-20261228-0df33de0.
+
+## Replay
+
+Export B as in [REPLAY](../REPLAY.md) and run `sh replay.sh` here. [Local output](replay.log), exit 0. Lean 4.36.0, Python 3.12.14. The new proofs use only the standard axioms reported in the log. No proof holes. The evaluator uses the consolidated v8 stand-in. All 14 judgments passed and each individual reversal failed. The archives are used for source definitions and previous results, without assuming they were rebuilt by this replay.

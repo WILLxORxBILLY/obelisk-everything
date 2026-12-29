@@ -140,3 +140,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 28 · Every defining equation survives a genuine loss
 
 [Two mutually acting triples](dependence/Frames.md). Each command preserves all six mutual definitions and all future commands. Two words of length two separate on a comparison that controls the next update, yet merge in the full literal configuration after the command. This holds for every command at every state. The center of the group gives the exact condition for the relative comparison record. It is important to distinguish simultaneous equations, correct reuse and cancellation of a prior act.
+
+## 29 · Let the expression's own permissions be the entire observation
+
+[Guard theorem](dependence/Guards.md). The actual ordered contact law admits a sharp classification with only words that stay positive from both starts. A contact preserves all F22 word distinctions iff it changes no permission, equivalently the actor is a leaf. The proof clears the neighbors of a third actor using the same positive turns on both sides. Lean checks the finite theorem with no cardinal bound. [Length](dependence/Length.md) proves linear worst-case witness length. [Positive crossings](dependence/Three.md) isolate a four-state orbit where every positive action changes the future permission function, preserves the composite and loses a distinction. A and C agree on today's permissions, which makes checking the entire future important.
