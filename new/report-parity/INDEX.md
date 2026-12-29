@@ -118,3 +118,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [All sixteen right-carrying quotients](bare/QUOTIENTS.md) · [One left test and the first leaf](bare/UPGRADE.md)
 
 [Carrying by the two original actors and the six-state obstruction with loss](bare/LOCAL.md)
+
+[The 16 and 10 bounds under seed tests](bare/SEED-BOUND.md) · [Two comparisons at the third actor](bare/Third.lean)

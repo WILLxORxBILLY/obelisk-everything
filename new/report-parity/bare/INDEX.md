@@ -51,3 +51,11 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [Positive theorem, smallest counterexamples and scope](LOCAL.md) · [propagation](Local.lean) and [8 reports](logs/Local.log) · [counterexample](LocalSplit.lean) and [8 reports](logs/LocalSplit.log) · [isolated replay](logs/local.txt) with `python3 -IB verify.py Local LocalSplit`. Minimality and classification are by hand with [enumeration](local_seed.py) and [output](logs/local_seed.txt) via `python3 -IB local_seed.py`.
 
 [Native seed-actor check](native/LOCAL.md) · [program](native/Local.obl) · [receipt](native/Local.json) · [certificate](native/Local.cert.lean) and [15 reports](native/Local.lean.log) · [bridge](native/LocalRows.lean) and [4 reports](native/LocalRows.lean.log) · [log](native/local.log). Use the native command with `native/local.py`. All 8 judgments passed and 8 individual reversals failed. The same raw export limitation applies.
+
+## Two seed actors with unrestricted loss
+
+[Classification, derivations and limitations](SEED-BOUND.md) · [independent saturation and quotients](seed_bound.py) · [output](logs/seed_bound.txt). Run `python3 -IB seed_bound.py`. The 29 and 15 congruence classifications, ten-state deduction and optimality claims use paper proofs and finite checks.
+
+[Sixteen-state realization](Bonus.lean) and [8 reports](logs/Bonus.log) · [elementary steps](SeedSteps.lean) and [6 reports](logs/SeedSteps.log) · [170 active cells](SeedTable.lean) and [1 report](logs/SeedTable.log) · [arbitrary legal trees](SeedClose.lean) and [4 reports](logs/SeedClose.log) · [both tests and a third actor](Third.lean) and [3 reports](logs/Third.log). Run `python3 -IB verify.py Third`. Regenerate the kernel proof with `python3 -B make_seed.py | cmp - SeedTable.lean`. The search is outside the trusted proof. [Native Local](native/LOCAL.md) checks the smallest failure. The upper bound uses the original Lean reading.
+
+[Full strict Lean 4.15.0 build](logs/all.txt) includes 19 local proof files with 135 dependency reports and the 11 reports from the unchanged source. Only standard Lean dependencies or none occur. The report counts are per printed declaration.

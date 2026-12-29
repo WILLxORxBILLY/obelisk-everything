@@ -70,3 +70,7 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 ## Do crossed histories have equal futures?
 
 [The crossing study](crossed/README.md) distinguishes the profile, the charged sign reading, the retained state and arbitrary trace answers. [The latest source comparison](crossed/live/README.md) covers the bare pair and larger starts. [Two optimal return tests](crossed/RETURNS-LOWER.md) characterize when a crossing-invariant observation on the six sites sees just the final edge.
+
+## Does the turn carry firing from the bare pair?
+
+[The bare-pair study](bare/README.md) separates the profile law from equality of ordered readings. It gives an earliest two-firing counterexample, the exact [limits on readings that carry](bare/UNIVERSAL.md), and the [two-seed criterion](bare/SEED-BOUND.md). [Sources, proofs and replay](bare/INDEX.md).

@@ -58,3 +58,5 @@ Under cyclic return, [four comparisons are optimal](CYCLE-SUITE.md) even for an 
 ## Do the two original actors suffice?
 
 [Test both seeds on every reached active pair](LOCAL.md). With recovery of the second maker this suffices for global right carrying. With loss, six states suffice for both seeds to pass on both sides while their very first product fails on the original pair.
+
+[What the two seed actors force](SEED-BOUND.md) gives the full classification with loss. Right carrying at both seeds leaves at most 16 states. Testing both sides at those seeds leaves at most 10. In either case, take any actor of the third meaning and test the two seed orders to decide global right carrying.
