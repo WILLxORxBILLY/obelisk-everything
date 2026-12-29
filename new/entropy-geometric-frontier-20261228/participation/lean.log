@@ -1,0 +1,15 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8e7745baebe340c53776436d4efdbde5a2ba01f5b1e759a128405aae3baae4f8  Survival.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Survival.olean Survival.lean
+'ParticipationLaw.actor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParticipationLaw.slot_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParticipationLaw.fire_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParticipationLaw.constant_on_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+9d216da115ccd58c97421383d3447595608cd4287516c3a4fdac9a5972294964  Rigidity.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Rigidity.olean Rigidity.lean
+'LocalFrames.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFrames.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalFrames.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
