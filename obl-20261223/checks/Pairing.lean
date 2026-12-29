@@ -3,12 +3,18 @@ Step 29 put in that the state is a pairing of ends. Here, from step 31's law alo
 add c), for any form where charges add and `other` adds (Bil):
 - The law keeps a state full (ask_full), and asking a full set of mutually silent questions gives its state, from any full
   state (reached).
-- On ends (step 29: two kinds, any two ends other): asking the N lines of a pairing gives that pairing, from any full state
+- On ends (step 29: two kinds; any two ends are other). Here a charge is a set of ends, with `other` = an odd number of
+  shared ends (eB). That is true otherness when one of the two is on an even number of ends (step 32), not for two odd sets
+  (two single ends are other but share none). The full states of this model are exactly the full states that force the
+  fusion of all ends: their charges are all even, what lines and their fusions make. All results below are about those.
+  Asking the N lines of the pairing of end i with end N + i gives that pairing, from any such full state
   (pairing_from_lines). A forced line lies inside or outside every forced charge (line_inside), so a forced charge on exterior
-  ends leaves those ends with no partner (no_partner).
+  ends leaves those ends with no partner of the other kind (no_partner). `full` here does not ask that the forced charges be
+  questions; in a state of questions a line is always between unlike ends.
 - On 4 + 4 ends there is a full state of questions with no line at all (S8_full, S8_no_line, comb_questions). It is reached by
-  asking its four questions, from any full state (S8_reached); the first is the Y on the four exterior ends.
-So the state is a pairing when lines made it, and not otherwise. With ../obl/50-Pairing.obl and pairing_checks.py. -/
+  asking its four questions, from any such full state (S8_reached); the first is the Y on the four exterior ends.
+So lines make a pairing; a forced question on four ends of one kind leaves its ends no partner. (A pairing can also be reached
+by asking questions on more ends.) With ../obl/50-Pairing.obl and pairing_checks.py. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 namespace Pairing

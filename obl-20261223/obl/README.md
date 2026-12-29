@@ -489,14 +489,16 @@ So a port to the inside is an act that is other to both. What must be kept depen
 
 Step 29 put in that the state is a pairing of ends: each end has one partner. Step 31's law decides when it is one (`../checks/Pairing.lean`, 12 theorems; `../checks/pairing_checks.py`; `50-Pairing`). The law is: ask c; keep every forced charge silent to c; add c.
 
-- **Lines make a pairing, from anywhere** (`pairing_from_lines`). From any full state, ask the N lines of a pairing, one by one. The state is then that pairing. The law gives this for any full set of questions that are silent to each other (`reached`), and the law keeps a state full (`ask_full`). Proved for any number of ends.
-- **Lines keep it.** In a pairing, ask a line between unlike ends. The state is a pairing again, with partners changed (step 29). Checked on every pairing of 4 + 4 ends and every such line.
-- **A forced line lies inside or outside every forced charge** (`line_inside`). A partner is always of the other kind. So a forced question that is on exterior ends only leaves each of those ends with no partner (`no_partner`). Proved for any number of ends.
-- **Fullness alone does not make a pairing** (`S8_full`, `S8_no_line`, `comb_questions`). On 4 + 4 ends, four questions, each on four ends, are silent to each other and leave no room. The first is a Y of step 29: the four exterior ends. Every line is other to one of the four. So the state they force has no line at all, and every line is exactly one whole bit. It is reached by asking the four, from any full state (`S8_reached`). On real amounts too: after the four, all 16 charges of the state are forced and all 28 lines are exactly balanced (20 random starts).
-- **In .obl** (`50-Pairing`, 112 claims, by the compiler): the eight ends as words on four wires and their two kinds; the four questions; that every two of them are silent; and each of the 28 lines, a question between unlike ends and a turn between like ends, with one of the four it is other to.
-- **Counted** (`pairing_checks.py`). Full states of questions on N + N ends: 1, 2 and 6 for N = 1, 2 and 3, all of them pairings. For N = 4: 30, of which 24 are pairings and 6 have no line. None is in between. A state has no line exactly when it forces the Y on the four exterior ends, and exactly when it forces the Y on the four interior ends.
+**Which states.** Step 32's rule, that two sets of ends are other exactly when they share an odd number of ends, holds when one of the two is on an even number of ends. Two single ends are other but share none. Lines and their fusions are always on an even number of ends. So the theorems here are about the full states whose charges are all even. Those are exactly the full states that force the fusion of all ends. With all charges there are more full states, and some force a single end (counts below).
 
-**So the state is a pairing when lines made it.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back. This takes the place of what step 29 put in.
+- **Lines make a pairing, from anywhere** (`pairing_from_lines`). From any such full state, ask the N lines of a pairing (end i with end N + i), one by one. The state is then that pairing. The law gives this for any full set of questions that are silent to each other (`reached`), and the law keeps a state full (`ask_full`). Proved for any number of ends. A pairing can also be reached by asking questions on more ends.
+- **Lines keep it.** In a pairing, ask a line between unlike ends. The state is a pairing again, with partners changed (step 29). Checked on every pairing of 4 + 4 ends and every such line.
+- **A forced line lies inside or outside every forced charge** (`line_inside`). In a state of questions a line is always between unlike ends. So a forced question on exterior ends only leaves each of those ends with no partner (`no_partner`; the same holds for interior ends by symmetry, not proved). Proved for any number of ends.
+- **Fullness alone does not make a pairing** (`S8_full`, `S8_no_line`, `comb_questions`). On 4 + 4 ends, four questions, each on four ends, are silent to each other and leave no room. The first is a Y of step 29: the four exterior ends. Every line is other to one of the four. So the state they force has no line at all, and every line is exactly one whole bit. It is reached by asking the four, from any such full state (`S8_reached`). On real amounts too: after the four, all 16 charges of the state are forced and all 16 lines between unlike ends are exactly balanced (20 random starts).
+- **In .obl** (`50-Pairing`, 112 claims, by the compiler): the eight ends as words on four wires and their two kinds; the four questions; that every two of them are silent; and each of the 28 lines, a question between unlike ends and a turn between like ends, with one of the four it is other to.
+- **Counted** (`pairing_checks.py`). Full states whose charges are all even, on N + N ends: 1, 2 and 6 for N = 1, 2 and 3, all of them pairings. For N = 4: 30, of which 24 are pairings and 6 have no line, none in between. Among these, a state has no line exactly when it forces the Y on the four exterior ends, and exactly when it forces the Y on the four interior ends. With all charges, and true otherness, there are 2, 6, 30 and 270 full states of questions. For N = 4 they force 0, 1, 3 or 4 lines (54, 96, 96 and 24 states).
+
+**So lines make a pairing, from any state that forces the fusion of all ends.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back. This takes the place of what step 29 put in, for those states.
 
 ## The full state is F22's state
 
@@ -506,9 +508,10 @@ Step 31 left this open: is its "full state" the state of F22? F22 says a state i
 - **The law with replies** (`next_good`). Ask a question c, and take a reply r it can give: its forced reply if it is forced, either if not. Keep every forced charge silent to c, with its reply; add c with r. The state is good again: full, all questions, replies that agree with fusion.
 - **The same state, the same futures** (`fut_same`). For any list of questions, the lists of replies that can come depend on the state alone.
 - **Two different states are told apart by one question** (`tell_apart`). It is a forced charge of one of them. Either it is free in the other, or it is forced there with the other reply.
+- **The replies a table allows are the ones the state allows** (`../checks/Law.lean`): a reply against a forced one leaves nothing (`wrong_reply_empties`), and a free question can give either reply (`free_gives_either`). So the model of replies used here is what tables do. (These two hold for any table; `full_is_F22` itself is proved for the model of replies.)
 - **So the full state is F22's state** (`full_is_F22`; on .obl's charges on n wires, `charges_F22`). Two good states give the same replies to every list of questions exactly when they are the same state. A good state exists: the plain start (`start_good`).
 - **On real amounts** (`futures_checks.py`). On 1 to 4 wires, 1,500 random steps: every forced charge is forced in the table with its reply, and every free one is exactly balanced. From the start, every state was reached, with both replies when free: 4, 24 and 240 on 1, 2 and 3 wires. Same state, same table; different states, different tables. These are the counts of real states, 2ⁿ (1+1)(2+1)(4+1)…(2ⁿ⁻¹+1): J is a turn and not a question, so no state needs an i.
-- **In .obl** (`51-Futures`, 14 claims): over the 24 states on two wires, the state and the table fix each other; the state fixes what each of the 9 questions answers; and those answers fix the state. The forced charges alone do not fix the table.
+- **In .obl** (`51-Futures`, 14 claims): over the 24 states on two wires, the answers of the 9 single questions fix the state. That is the claim with content; the others hold for any numbering of the states. The forced charges alone do not fix the table. The data were computed outside .obl, from the tables (`futures_checks.py` checks the same).
 
 **So the replies are part of the state.** Without them the full state is not F22's state. With them it is, exactly: nothing more is kept than the futures need, and nothing they need is lost.
 
@@ -516,7 +519,7 @@ Step 31 left this open: is its "full state" the state of F22? F22 says a state i
 
 Step 32 found the ports two sides share by taking them off one at a time: find a of side A and b of side B that are other; change every other charge of A by a where it is other to b, and every other charge of B by b where it is other to a; do the same with what is left. It said the number does not depend on the order or on how the sides are written, and that what is left is what is private. That was checked on 3,000 random pairs of sides. Now it is proved for any sides of any size (`../checks/Ports.lean`, 8 theorems; `52-Ports`).
 
-- **It always ends** (`run_exists`).
+- **It always ends** (`run_exists`). Each step takes the pair from the charges as written; however they are written, the count is the same.
 - **The count is the most pairs that can be other one to one** (`ports_max`). Take any charges of A and as many of B, each other to its own partner, with the right silences. They are never more than the ports a run takes off. Why: their 2ᴺ sums are all different, since the partners read each one apart (`bior_inj`), and they all lie among the 2ᵏ sums of what the run took off (`bound`).
 - **So every run gives the same number** (`ports_count`): in any order, and however the two sides are written down.
 - **What is left is what is private** (`private_is`): exactly the charges of A that are silent to all of B. That does not depend on the run either.
@@ -538,16 +541,16 @@ Step 33 made two counts, checked by number only (`pair_checks.py`). Both are now
 
 Steps 15 and 18 had claims checked only by number (`geometry_checks.py`). Now they are theorems (`../checks/Distance.lean`, 12 theorems; `54-Copy`).
 
-- **The cone's form gives every two states a distance.** Between two states of the cone, the form t t′ − x x′ − z z′ is never below zero (`ip_nonneg`), and its square is at least the product of their gaps (`rev_cs`). So cosh d = form / √(gap · gap′) is at least 1.
-- **Turns and evidence keep it** (`turned_ip`, `pushed_ip`): they scale the form between any two states by one factor, the same as the gaps.
+- **The cone's form gives every two states inside the cone a distance.** Between two states of the cone, the form t t′ − x x′ − z z′ is never below zero (`ip_nonneg`), and its square is at least the product of their gaps (`rev_cs`). So for gaps above zero, cosh d = form / √(gap · gap′) is at least 1. It is a distance between states up to scale: a state and twice it are at distance 0.
+- **Turns and evidence keep it** (`turned_ip`, `pushed_ip`): they scale the form between any two states by one factor, the same as the gaps. (Forced evidence, factor zero, sends every state to the surface.)
 - **It is a distance** (`triangle`): from A to B is never longer than through C. The reason is that the Gram determinant of three states is the square of the determinant of their amounts (`gram_square`).
-- **The three lines of step 15**: leans at right angles give cosh c = cosh a · cosh b (`right_angles`). Evidence adds distance from the centre, by the addition law of cosh and sinh, and the gaps multiply (`evidence_adds`). That distance is half the log of the odds (`half_log_odds`). The surface is endlessly far: no bound holds (`surface_far`).
-- **What a record tells is the spread of its leans** (`told_is_spread`), for a record of any size: V · N is the sum of each value's weight times the square of how far its lean is from the whole lean. So d² ≤ r² ≤ 1. The cone r = 1 − h holds exactly when the answer is forced at every value. The cylinder r = 1 holds exactly when every value leans as the whole: the record tells nothing (`record_region`).
-- **A state and its copy, in .obl** (`54-Copy`, 4 claims). One draw is never other to itself (F2). A forced state is never other to its copy. A state that is not forced can be, and the first answer does not settle it. The amount is step 16's entropy, 2 m n.
+- **The three lines of step 15**: at a right angle at the centre, cosh c = cosh a · cosh b (`right_angle_law`). With a the distance from the centre, e^a = (t + z)/√gap, and its square is the odds m/n: a = ½·log(m/n) (`half_log_odds`). Evidence multiplies e^a, so distances add, by the addition law of cosh and sinh, and the gaps multiply (`evidence_adds`, `evidence_adds_distance`). Mixed evidence never reaches the surface (`evidence_never_forces`), and no bound on the distance holds (`surface_far`).
+- **What a record tells is the spread of its leans** (`told_is_spread`), for a record of any size: V · N is the sum of each value's weight times the square of how far its lean is from the whole lean. So d² ≤ r² ≤ 1, with d the lean without its sign. The cone r = 1 − h holds exactly when the answer is forced at every value. The cylinder r = 1 holds exactly when every value leans as the whole: the record tells nothing (`record_region`).
+- **A state and its copy, in .obl** (`54-Copy`, 5 claims, two cases: 2 yes and 1 no, and 3 yes). One draw is never other to itself (F2). The forced state is never other to its copy. The other can be, and the first answer, yes or no, does not settle it. In general this is Obl.lean's `gap_is_self_otherness` with `forced_iff`; the amount is step 16's entropy, 2 m n, which the program does not count.
 
 - **Step 9 through a record, for any record** (`../checks/RecordTurn.lean`, 6 theorems). Keeping only the record, P, averages over the cases with the same record value; T is the signed answer. Keeping the record is symmetric, and keeping it twice is keeping it once (`P_symm`, `P_idem`). The defect of asking twice through the record, P − (PTP)², is Lᵀ L with L = (1 − P) T P (`defect_is_LL`). It is zero exactly when every record value forces the answer (`defect_zero_iff_forced`). With J = 2P − 1, the signed return done twice, (JT)², is −1 on what the record keeps exactly when every record value leaves the answer balanced (`quarter_iff_balanced`). Then it is −1 on its image by T too (`quarter_on_image`). Before, checked on 1,500 random records.
 
-- **Step 16's count of arrangements, for every count** (`../checks/Arrangements.lean`, 6 theorems). A(m, n), the ways to arrange m yes and n no, is (m + n)!/(m! n!) (`A_fact`). It is 1 exactly when the answer is forced (`A_one_iff`), and most when balanced (`A_max`). Moving one case toward balance never lowers it, because (m + 1) A(m + 1, n) = (n + 1) A(m, n + 1) (`A_ratio`). The gap 4mn agrees at both ends (`gap_ends`). Before, checked up to 199 cases.
+- **Step 16's count of arrangements, for every count** (`../checks/Arrangements.lean`, 6 theorems). A(m, n), the ways to arrange m yes and n no, built from the last case, is (m + n)!/(m! n!) (`A_fact`). It is 1 exactly when the answer is forced, no cases at all counting as forced (`A_one_iff`), and most when balanced (`A_max`). Moving one case toward balance never lowers it, because (m + 1) A(m + 1, n) = (n + 1) A(m, n + 1) (`A_ratio`). The gap 4mn is zero and largest at the same places (`gap_ends`). Before, checked up to 199 cases.
 
 ## Step 31's law is what asking does
 
@@ -555,7 +558,7 @@ The table said step 31's law is the known rule for asking charges silent to each
 
 - **What asking is.** A table of amounts. Each charge acts on it by its word. To ask c and hear r is to keep the part of the table that gives r: f + (±1)·W(c) f. That is F15 and F16: what the reply leaves, and what it forces.
 - **The sign rules of `word` are enough.** A question squares to +1; silent charges commute and other charges anticommute; the word of a b is the word of a after b, with the sign `left`. From these alone: after asking, c is forced with the reply (`c_forced`); every forced charge silent to c stays forced, with its reply (`kept`); fused forced charges are forced (`fused`); charges forced together in a table that is not zero are silent to each other (`forced_silent`).
-- **So the law follows** (`law_from_asking`): take a full set of charges forced in a table, ask a question, keep a reply. If anything is left, what is forced is exactly what step 31's law gives. A reply against a forced one leaves nothing (`wrong_reply_empties`).
+- **So the law follows** (`law_from_asking`): take a full set of charges forced in a table, ask a question, keep a reply. If anything is left, what is forced is exactly what step 31's law gives. A reply against a forced one leaves nothing (`wrong_reply_empties`), and a free question can give either reply (`free_gives_either`).
 - **For .obl's own words** (`Charges.words`, `charges_law`): the words of Obl.lean's charges, acting on tables over n wires (flip where the charge swaps, change the sign where it marks), obey the sign rules, for any n. So the law holds for them.
 
 ## The price of order is forced
@@ -567,18 +570,16 @@ Step 5 read the price of putting u before v as u₂·v₁: `change` of the mark 
 - **On any number of wires** every sign rule gives the same questions as .obl's own change (`own_forced`). Each is .obl's `left` up to giving each word a sign (`rule_is_left`). `left` is one (`left_is_rule`).
 - **`word` has this sign**: .obl's words on tables compose with exactly `left` (`Charges.words` in `../checks/Law.lean`).
 
-So which charges are questions, and the sign of every product, follow from otherness alone, up to naming signs.
+So, once the swap and the mark are questions (step 7), which other charges are questions, and the sign of every product, follow from otherness alone, up to naming signs. Without that condition there are 8 such prices on one pair, giving four different sets of questions.
 
 ## One state, one next act
 
-Step 12 assumed that the state fixes the next act ("`put` is a function of S"), and the table said the register leaves this out (A2). From the register it follows (`../checks/Next.lean`, 5 theorems).
+Step 12 assumed that the state fixes the next act ("`put` is a function of S"); the register leaves which act is enacted open (A2). What the register gives (`../checks/Next.lean`, 5 theorems, with Obl.lean's `present_is_enough`, `same_futures_step` and `least_state`):
 
-- **F21 and F22.** A trace is a query: its outcomes are what is seen after each continuation, and what the expression does next is one of them. Two traces are one state when every continuation gives the same outcome.
-- **One state, one next act** (`act_fixed`); **one state and one input, one next state** (`next_fixed`).
+- **If the next act is a function of the trace**, that is, among the outcomes of the trace (F21), then two traces of one state (F22) do the same next act (`act_fixed`) and reach one next state on each input (`next_fixed`).
 - **The least machine.** Every machine that does the same holds at least the state of F22 (`machine_refines`), and the states of F22 are themselves such a machine (`f22_machine`, `f22_exact`). Before, checked on 200 machines.
-- With step 31 (`../checks/Futures.lean`), that state is the full state with its replies.
 
-What the register still leaves to a formulation is the need that picks the act (F12): "Which port next" above shows that the need, once given, picks the port.
+This moves the assumption; it does not remove it. That the act is a function of the trace at all is A2. What the register leaves to a formulation (F12) is the need that picks the act: "Which port next" above shows that the need, once given, picks the port.
 
 ## What could not be written in .obl
 

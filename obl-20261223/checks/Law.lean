@@ -6,7 +6,7 @@ squares to +1; silent charges commute, other charges anticommute; a product carr
 - after asking, c is forced with the reply (c_forced); every forced charge silent to c stays forced with its reply (kept);
   fused forced charges are forced (fused); and two charges forced in a table that is not zero are silent (forced_silent);
 - so the charges forced after asking are exactly those step 31's law gives (law_from_asking), and a reply that contradicts a
-  forced one leaves nothing (wrong_reply_empties);
+  forced one leaves nothing (wrong_reply_empties), and a free question can give either reply (free_gives_either);
 - .obl's words on tables over n wires obey those sign rules (Charges.words), so the law holds for .obl's charges
   (Charges.charges_law). Part 1 copies step 31's law from Pairing.lean; the charges are Obl.lean's. -/
 set_option autoImplicit false
@@ -168,6 +168,23 @@ theorem forced_silent (g : K → Int) (hg : ∃ k, g k ≠ 0) (a b : V) (α β' 
     have := sgn_sq α; have := sgn_sq β'
     exfalso; apply hk
     cases α <;> cases β' <;> simp [sgn] at c <;> omega
+/-- **A free question can give either reply** (free_gives_either). If a table that is not zero forces s, and s is other to
+the question c, then keeping either reply of c leaves something. With wrong_reply_empties: the replies a table allows are
+exactly the ones the state allows, its forced reply if c is forced, either if not -/
+theorem free_gives_either (f : K → Int) (hf : ∃ k, f k ≠ 0) (s c : V) (σ : Bool) (hs : forced X f s σ)
+    (hsc : W.bil.B s c = true) (r : Bool) : ∃ k, keep X c r f k ≠ 0 := by
+  apply Classical.byContradiction; intro hn
+  have z : ∀ k, keep X c r f k = 0 := fun k => by
+    apply Classical.byContradiction; intro h; exact hn ⟨k, h⟩
+  have hc : ∀ k, X.act c f k = -(sgn r) * f k := by
+    intro k; have := z k; simp only [keep] at this; have := sgn_sq r; cases r <;> simp [sgn] at * <;> omega
+  obtain ⟨k, hk⟩ := hf
+  have e1 := X.cm s c f k
+  have hcf : X.act c f = fun i => -(sgn r) * f i := funext hc
+  have hsf : X.act s f = fun i => sgn σ * f i := funext hs
+  rw [hcf, act_smul, hs, hsc, hsf, act_smul, hc] at e1
+  apply hk
+  cases σ <;> cases r <;> simp [sgn] at e1 <;> omega
 /-- **Step 31's law is what asking does** (law_from_asking). Let F be a full set of charges, each forced in the table f.
 Ask a question c and keep the part with reply r. If anything is left, the charges forced in what is left are exactly those
 step 31's law gives: every charge of F silent to c, c itself, and their fusions. The law is not put in: it is the table -/
@@ -334,5 +351,6 @@ end Charges
 #print axioms Law.forced_silent
 #print axioms Law.law_from_asking
 #print axioms Law.wrong_reply_empties
+#print axioms Law.free_gives_either
 #print axioms Charges.words
 #print axioms Charges.charges_law

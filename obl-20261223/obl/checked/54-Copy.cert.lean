@@ -27,8 +27,15 @@ def fq_3_list : List Bool := [false, false, true, false, false, true, true, true
 def fq_3 (i : Fin 18) : Bool := fq_3_list.getD i.1 false
 theorem j_3_force_checked : ObeliskDictionary.evalForce fw_3 1 fq_3 = (ObeliskDictionary.ForceVal.free 0 2) := by decide
 
+def fw_4_list : List Nat := [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+def fw_4 (i : Fin 18) : Nat := fw_4_list.getD i.1 0
+def fq_4_list : List Bool := [false, false, true, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false]
+def fq_4 (i : Fin 18) : Bool := fq_4_list.getD i.1 false
+theorem j_4_force_checked : ObeliskDictionary.evalForce fw_4 0 fq_4 = (ObeliskDictionary.ForceVal.free 8 6) := by decide
+
 #print axioms j_0_force_checked
 #print axioms j_1_force_checked
 #print axioms j_2_force_checked
 #print axioms j_3_force_checked
+#print axioms j_4_force_checked
 end Cert_Copy

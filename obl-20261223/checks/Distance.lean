@@ -6,7 +6,7 @@ records. Here, over any ordered commutative ring (the reals too), with square ro
 - turns and evidence keep it (turned_ip, pushed_ip);
 - it is a distance: the triangle inequality (triangle), because the Gram determinant of three states is a square
   (gram_square);
-- leans at right angles give cosh c = cosh a cosh b (right_angles); evidence adds distance from the centre, by the addition
+- leans at right angles give cosh c = cosh a cosh b (right_angle_law); evidence adds distance from the centre, by the addition
   law of cosh and sinh (evidence_adds); that distance is half the log of the odds (half_log_odds); the surface is endlessly
   far (surface_far).
 And over any ordered field, for records of any size: what the record tells is the spread of the leans of its values
@@ -112,9 +112,9 @@ theorem triangle (A B C : St R) (hC : 0 < gap C) (SA SB : R) (hSA : 0 ≤ SA) (h
       grind
     have := le_of_sq (SA * SB) _ (OrderedRing.mul_nonneg hSA hSB) key
     grind
-/-- **Leans at right angles** (right_angles). A leans only on Z, B only on X, C is the centre: ip(A,B) = ip(A,C) ip(C,B),
+/-- **Leans at right angles** (right_angle_law). A leans only on Z, B only on X, C is the centre: ip(A,B) = ip(A,C) ip(C,B),
 so cosh d(A,B) = cosh d(A,C) · cosh d(C,B), and not c² = a² + b² -/
-theorem right_angles (tA zA tB xB : R) :
+theorem right_angle_law (tA zA tB xB : R) :
     ip (⟨tA, 0, zA⟩ : St R) ⟨tB, xB, 0⟩ * gap (⟨1, 0, 0⟩ : St R) = ip (⟨tA, 0, zA⟩ : St R) ⟨1, 0, 0⟩ * ip ⟨1, 0, 0⟩ ⟨tB, xB, 0⟩ := by
   simp only [ip, gap]; grind
 /-- Evidence on one question joins (t, z) and (t', z') into (t t' + z z', t z' + z t') (Obl.lean's agree) -/
@@ -128,11 +128,36 @@ theorem evidence_adds (t z t' z' : R) :
   refine ⟨rfl, ?_, ?_⟩
   · simp only [agree]; grind
   · simp only [agree, gap, ip]; grind
-/-- **The distance from the centre is half the log of the odds** (half_log_odds). With m yes and n no, t = m + n,
-z = m - n, gap = 4 m n; then (cosh a + sinh a)² = (t + z)²/gap = m/n, so e^(2a) is the odds -/
-theorem half_log_odds (m n : R) :
-    (((m + n) + (m - n)) * ((m + n) + (m - n))) * n = gap (⟨m + n, 0, m - n⟩ : St R) * m := by
-  simp only [gap, ip]; grind
+/-- **The distance from the centre is half the log of the odds** (half_log_odds). A state with m yes and n no (G > 0 below
+makes m n above zero) has t = m + n, z = m - n, gap = 4 m n. Let G > 0 be √gap; then cosh a = t/G and sinh a = z/G for its distance a from
+the centre. Let E and E' be the numbers with E G = t + z = 2m and E' G = t - z = 2n. Then E E' = 1, (E + E')/2 = t/G and
+(E - E')/2 = z/G: E is e^a and E' is e^-a. And E² n = m: e^(2a) is the odds m/n, so a = ½ log(m/n) -/
+theorem half_log_odds (m n G E E' : R) (hG : 0 < G)
+    (hG2 : G * G = gap (⟨m + n, 0, m - n⟩ : St R)) (hE : E * G = 2 * m) (hE' : E' * G = 2 * n) :
+    E * E' = 1 ∧ (E + E') * G = 2 * (m + n) ∧ (E - E') * G = 2 * (m - n) ∧ E * E * n = m := by
+  have g4 : G * G = 4 * (m * n) := by rw [hG2]; simp only [gap, ip]; grind
+  have p : (E * E') * (G * G) = 1 * (G * G) := by
+    rw [show (E * E') * (G * G) = (E * G) * (E' * G) by grind, hE, hE', g4]; grind
+  have GG : 0 < G * G := OrderedRing.mul_pos hG hG
+  have one : E * E' = 1 := by
+    have a := cancel_pos (G * G) (E * E') 1 GG (by rw [show G * G * (E * E') = (E * E') * (G * G) by grind, p]; grind)
+    have b := cancel_pos (G * G) 1 (E * E') GG (by rw [show G * G * (E * E') = (E * E') * (G * G) by grind, p]; grind)
+    grind
+  refine ⟨one, by grind, by grind, ?_⟩
+  have h2 : E * E * (2 * n) = E * (E * E') * G := by rw [← hE']; grind
+  rw [one] at h2
+  have h3 : E * E * (2 * n) = 2 * m := by rw [h2]; grind
+  grind
+/-- **Evidence multiplies e^a, so distances from the centre add** (evidence_adds_distance). For two states on one question
+with roots G, G' and e^a = E (E G = t + z), e^b = E' (E' G' = t' + z'), the joined state has root G G' and its e^c is E E' -/
+theorem evidence_adds_distance (t z t' z' G G' E E' : R) (hE : E * G = t + z) (hE' : E' * G' = t' + z') :
+    (E * E') * (G * G') = (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩).t + (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩).z := by
+  simp only [agree]; rw [show (E * E') * (G * G') = (E * G) * (E' * G') by grind, hE, hE']; grind
+/-- **No finite mixed evidence forces an answer** (evidence_never_forces): joining two states inside the cone, each with
+gap above zero, leaves the gap above zero -/
+theorem evidence_never_forces (t z t' z' : R) (h : 0 < gap (⟨t, 0, z⟩ : St R)) (h' : 0 < gap (⟨t', 0, z'⟩ : St R)) :
+    0 < gap (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩) := by
+  rw [(evidence_adds t z t' z').2.2]; exact OrderedRing.mul_pos h h'
 /-- **The surface is endlessly far** (surface_far). Evidence of finite counts never reaches it: the gap of joined evidence is
 the product of the gaps. And every bound on cosh of the distance from the centre is passed: m = 4M + 4, n = 1 -/
 theorem surface_far (M : R) (hM : 0 ≤ M) :
@@ -295,9 +320,11 @@ end Record
 #print axioms Distance.pushed_ip
 #print axioms Distance.gram_square
 #print axioms Distance.triangle
-#print axioms Distance.right_angles
+#print axioms Distance.right_angle_law
 #print axioms Distance.evidence_adds
 #print axioms Distance.half_log_odds
+#print axioms Distance.evidence_adds_distance
+#print axioms Distance.evidence_never_forces
 #print axioms Distance.surface_far
 #print axioms Record.told_is_spread
 #print axioms Record.record_region

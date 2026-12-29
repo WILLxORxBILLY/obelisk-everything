@@ -13,8 +13,11 @@ prove force(zero, 0, same, 0)
 # A draw and its copy. The forced state is never other to its copy
 read copy = other(q1, q2)
 prove force(which, 1, copy, 0)
-# The state that is not forced can be other to its own copy: that is its entropy (step 16; here 4 pairs of 9, 2 m n)
+# The state that is not forced can be other to its own copy: that is its entropy (step 16). Here the copy differs in 4 of
+# the 9 pairs, which is 2 m n; that count is not a claim of this program
 prove force(which, 0, copy, "free")
-# What the copy shows is the state, not the draw: given the first answer, whether the copy differs is still open
+# What the copy shows is the state, not the draw: given the first answer, yes or no, whether the copy differs is still open
 read state0_first_yes = other(which, q1)
 prove force(state0_first_yes, 1, copy, "free")
+# (q1 is 0 only in state 0)
+prove force(q1, 0, copy, "free")
