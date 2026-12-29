@@ -1,0 +1,30 @@
+# Seven future rows in order 1,g,t,tg,e,eg,0.
+model Missing {
+ port [a,g,t,b,e,d,z]
+ compare = [[0,1,1,0,0,1,0],[1,0,0,1,1,0,0],[1,0,0,1,0,1,0],[0,1,1,0,1,0,0],[0,1,0,1,0,1,0],[1,0,1,0,1,0,0],[0,0,0,0,0,0,0]]
+}
+c = other(t,e)
+s = turn(c,a)
+case old = [a,g,t,b,e,d,z]
+case next = [s,turn(c,g),turn(c,t),turn(c,b),turn(c,e),turn(c,d),turn(c,z)]
+read unit = [1,1,0,0,0,0,0]
+read before = compare(a,old)
+read backset = [before,compare(g,old)]
+read ask = other(compare(t,old),compare(e,old))
+read diff = other(before,compare(a,next))
+refute covers(backset,unit)
+prove force(unit,1,ask,1)
+prove force(unit,0,ask,0)
+prove force(unit,0,diff,0)
+prove force(unit,1,diff,1)
+case extended = [a,g,t,b,e,d,z,s]
+read added = [0,0,0,0,0,0,0,1]
+read table = [compare(a,extended),compare(g,extended),compare(t,extended),compare(b,extended),compare(e,extended),compare(d,extended),compare(z,extended)]
+prove covers(table,added)
+prove force(added,1,compare(a,extended),1)
+prove force(added,1,compare(g,extended),0)
+prove force(added,1,compare(t,extended),1)
+prove force(added,1,compare(b,extended),0)
+prove force(added,1,compare(e,extended),0)
+prove force(added,1,compare(d,extended),1)
+prove force(added,1,compare(z,extended),0)
