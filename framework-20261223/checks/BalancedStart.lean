@@ -42,6 +42,9 @@ off, because the top ones can be raised past any number while the rest waits (`r
    `Pairs.nothing`: if every piece is one x and one y, and shared turns can swap the pieces, nothing is withheld, though a law may read one piece while
    it acts in another. The proof is one long run and three mirrors of it (`Pairs.go_on`): each piece starts with x with y, then y with x, and two
    kinds of pair are never used up. In some mirror every kind becomes a withheld one, so the run would be bounded; but it always goes on.
+14. Asking that something acts in every world where two are other excludes nothing from a given start. `every_world_adds_nothing`: take any fair law that
+   permits something at each record it reaches; let it permit every pair in the worlds where it permits none. The new law meets the demand, and its runs
+   are the same. So `piece_ignored_every_world`: a smaller piece can still be left alone.
 Not settled: pieces of one size that are not alike; copies of a piece that allows withholding.
 Throughout, `Reach`, `Makeable` and `NoneShutOut` are about the runs of the law itself: a record is reached when acts that the law allows lead to it. -/
 namespace BalancedStart
@@ -4691,6 +4694,64 @@ theorem piece_goes_on (mono : Monotone w) {d : M} (hd : Live F s d) (big : N ≤
   simp at this; omega
 end always
 end BalancedStart
+/-! ## Asking that something acts in every world where two are other -/
+namespace BalancedStart
+section every_world
+variable {M : Type*} [AddCommGroup M] [DecidableEq M] [Fintype M] {F : Frame M} {s : M → ℕ} {L0 : (M → ℕ) → M → M → Prop} {w : ℕ → ℕ} {N : ℕ}
+/-- the law permits some other pair that is there -/
+def Permits (F : Frame M) (L : (M → ℕ) → M → M → Prop) (c : M → ℕ) : Prop := ∃ u v, 1 ≤ c u ∧ 1 ≤ c v ∧ F.B u v = 1 ∧ L c u v
+/-- something acts in every world where two are other -/
+def EveryWorld (F : Frame M) (L : (M → ℕ) → M → M → Prop) : Prop := ∀ c, (∃ u v, 1 ≤ c u ∧ 1 ≤ c v ∧ F.B u v = 1) → Permits F L c
+/-- the law L0, and in a world where L0 permits nothing, every pair -/
+def patch (F : Frame M) (L0 : (M → ℕ) → M → M → Prop) : (M → ℕ) → M → M → Prop := fun c u v => L0 c u v ∨ ¬ Permits F L0 c
+omit [DecidableEq M] [Fintype M] in
+theorem patch_every : EveryWorld F (patch F L0) := by
+  rintro c ⟨u, v, hu, hv, b⟩
+  by_cases h : Permits F L0 c
+  · obtain ⟨u, v, hu, hv, b, l⟩ := h; exact ⟨u, v, hu, hv, b, Or.inl l⟩
+  · exact ⟨u, v, hu, hv, b, Or.inr h⟩
+theorem fair_patch (fair : Fair F L0) : Fair F (patch F L0) := by
+  rintro a c u v (h | h)
+  · exact Or.inl (fair a c u v h)
+  · refine Or.inr fun ⟨x, y, hx, hy, b, l⟩ => h ⟨turn F a x, turn F a y, hx, hy, by rw [turn_B]; exact b, ?_⟩
+    have := fair a _ _ _ l; simpa only [turn_turn] using this
+/-- where L0 always permits something, the two laws have the same runs -/
+theorem patch_reach (always : ∀ R, Reach F s L0 R → Permits F L0 (cnt R)) {R : Finset (Item M)} : Reach F s (patch F L0) R ↔ Reach F s L0 R := by
+  constructor
+  · intro r; induction r with
+    | start => exact Reach.start
+    | act _ a hp ih => exact Reach.act ih ⟨a.1, a.2.resolve_right fun h => h (always _ ih)⟩ hp
+  · intro r; induction r with
+    | start => exact Reach.start
+    | act _ a hp ih => exact Reach.act ih ⟨a.1, Or.inl a.2⟩ hp
+/-- **The demand adds nothing from a given start.** Take any fair law that permits something at each record it reaches. Then a fair law that permits
+something in every world where two are other has the same runs from that start: it acts, shuts out nothing by order, and withholds, exactly as the first. -/
+theorem every_world_adds_nothing (always : ∀ R, Reach F s L0 R → Permits F L0 (cnt R)) :
+    EveryWorld F (patch F L0) ∧ (Fair F L0 → Fair F (patch F L0)) ∧ (Acts F s L0 → Acts F s (patch F L0)) ∧
+    (NoneShutOut F s L0 → NoneShutOut F s (patch F L0)) ∧ (Withholds F s L0 → Withholds F s (patch F L0)) := by
+  have same := fun {R} => patch_reach (R := R) always
+  have mk : ∀ {c}, Makeable F s (patch F L0) c ↔ Makeable F s L0 c := fun {c} =>
+    ⟨fun ⟨R, r, h⟩ => ⟨R, same.1 r, h⟩, fun ⟨R, r, h⟩ => ⟨R, same.2 r, h⟩⟩
+  refine ⟨patch_every, fair_patch, fun ⟨R, r, ne⟩ => ⟨R, same.2 r, ne⟩, fun NS R r c hc => ?_, fun ⟨u, v, hu, hv, o, no⟩ => ⟨u, v, mk.2 hu, mk.2 hv, o, fun h => no (mk.1 h)⟩⟩
+  obtain ⟨T, l, h⟩ := NS R (same.1 r) c (mk.1 hc)
+  refine ⟨T, ?_, h⟩
+  clear h; induction l with
+  | refl => exact Later.refl
+  | act _ a hp ih => exact Later.act ih ⟨a.1, Or.inl a.2⟩ hp
+/-- **So a smaller piece can still be left alone,** by a law that acts in every world where two are other: "if some piece has size N or more, act only in
+such pieces; else act everywhere". With size = the number of meanings that are there, it reads only which meanings are present. -/
+theorem piece_ignored_every_world (mono : Monotone w) {d e : M} (hd : Live F s d) (he : Live F s e) (lt : sz F w s e < sz F w s d) :
+    ∃ L, EveryWorld F L ∧ Fair F L ∧ Acts F s L ∧ NoneShutOut F s L ∧ Withholds F s L := by
+  obtain ⟨f, a, n, wh⟩ := piece_ignored mono hd he lt
+  have always : ∀ R, Reach F s (bigLaw F w (sz F w s d)) R → Permits F (bigLaw F w (sz F w s d)) (cnt R) := by
+    intro R r; obtain ⟨m, n, p, al, hp⟩ := piece_goes_on mono hd le_rfl r
+    have q := mem_und.1 hp
+    have h1 := cnt_pos q.1.1.1; have h2 := cnt_pos q.1.2.1; rw [q.1.1.2] at h1; rw [q.1.2.2] at h2
+    exact ⟨m, n, h1, h2, al.1, al.2⟩
+  obtain ⟨e1, e2, e3, e4, e5⟩ := every_world_adds_nothing (F := F) (s := s) always
+  exact ⟨_, e1, e2 f, e3 a, e4 n, e5 wh⟩
+end every_world
+end BalancedStart
 #print axioms BalancedStart.no_law_stops
 #print axioms BalancedStart.never_stops
 #print axioms BalancedStart.everything_is_made
@@ -4714,3 +4775,5 @@ end BalancedStart
 #print axioms BalancedStart.alike_nothing
 #print axioms BalancedStart.Pairs.nothing
 #print axioms BalancedStart.piece_goes_on
+#print axioms BalancedStart.every_world_adds_nothing
+#print axioms BalancedStart.piece_ignored_every_world

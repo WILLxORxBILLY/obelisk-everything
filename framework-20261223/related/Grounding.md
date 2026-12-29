@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -463,6 +463,21 @@ So there are two ways to leave something out: refuse a kind inside a piece, or i
 4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. For several acting pieces only the three cases above are settled. `.obl` has no word that counts, so there is no `.obl` file.
 
 **Outcome.** Force. Complete on any number of pairs when the acting part is joined. In part for several pieces.
+
+### Run L. Does it help to ask that something happens in every world where two are other?
+
+Billy, Dec 29: "Yes, require it". I had told Billy that this stops a rule from ignoring part of the start. I had tested that on two rules only. It is wrong.
+
+**Collision.** Take a rule that ignores the smaller piece. Change it only in worlds where it does nothing: there, let it do everything. Now it meets the demand. But its own runs never reach those worlds, so nothing in them changes. [Lean: `every_world_adds_nothing`, `piece_ignored_every_world`, `BalancedStart.lean`] The same works in one joined piece, a – b – c – d, for a rule that reads only which meanings are present: it always goes on, and never compares a with b. [Lean, core: `EveryWorld.lean`; scan: `EveryWorldScan.py`]
+
+**Report.**
+1. *Forced:* the demand alone does not give "make every comparison". It speaks of worlds that a run may never be in.
+2. *It does give it* in a closed world that hangs together, if the rule names nothing and reads only which meanings are present (step 97).
+3. *Enough, first way:* whether two things are compared depends on those two only (P2). Then the demand adds nothing. [Lean: `only_the_pair`]
+4. *Enough, second way:* the demand, and "more things never take a comparison away". [Lean, 16 meanings: `kept_in_company`]
+5. *Supplied:* which of these to adopt. The chain records "no priority" as P2, but P2 says more than "nobody is singled out" (step 79).
+
+**Outcome.** Force. The demand is too weak by itself.
 
 ---
 
