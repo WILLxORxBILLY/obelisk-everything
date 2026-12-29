@@ -4,6 +4,8 @@
 
 [Native turn](Missing.obl) · [Lean impossibility proof](Barrier.lean) · [Checks](Witness.py) · [Output](replay.log) · [Log](../LOG.md)
 
+**[A positive construction](Profile.md)** The entire minimum extension can be programmed on the old response coordinates. Even the new states need no new suffix columns to distinguish them. [Lean square identity](Square.lean) · [Native program](Program.obl).
+
 ## What is being tested
 
 Take the actual histories of a finite expression. With the [reciprocal comparison](../invariant/Reciprocal.md) their distinct future rows form a monoid S. The identity 1 is the empty history, λ the display, Qₓ(t)=λ(xt), and a product means taking one history after another. Assume silent self-comparison and a positive answer. We do not assume a word for every formal sum.
@@ -29,3 +31,5 @@ The seven-state example gives a stronger obstruction. Even the **answer** cannot
 From this directory run `sh replay.sh` with Lean 4.36.0, Python 3.12 and B built per [the original replay](../REPLAY.md). The evaluator uses the consolidated stand-in for the unavailable original v8 dependency. Every native verdict is reversed individually and required to fail alone. [Recorded output](replay.log) includes Lean dependencies.
 
 [Barrier.lean](Barrier.lean) proves an invariant for arbitrary finite decision trees and the seven-state impossibility, missing row and visible alternation. Any deterministic, always-terminating procedure on the finite promised inputs can be unrolled to such a tree, cutting off unused branches. [Witness.py](Witness.py) reconstructs both multiplication tables and the native comparison matrix. The minimum-size argument is a written proof.
+
+[Square.lean](Square.lean) proves the square identity and preservation of multiplicative bits on arbitrary words. [Profile.py](Profile.py) checks the program arrays, exhausts all nonconstant multiplicative bits jointly on 8,000 indexed quotient tables from [the previous enumeration](../sparse/Verify.py), then explicitly tries two larger examples. It checks the closure of the original response coordinates under the shifts and added toggles. The program synthesis and sharp cost argument are written proofs.

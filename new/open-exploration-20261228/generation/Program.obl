@@ -1,0 +1,19 @@
+# Old probes (0,0),(0,1),(1,0),(1,1) on the 15 completed cases.
+model Program { case 15 }
+read r0 = [0,1,0,1,0,1,1,0,0,1,1,0,0,1,0]
+read r1 = [0,1,0,1,1,0,0,1,1,0,0,1,0,1,0]
+read r2 = [0,1,1,0,0,1,1,0,0,1,0,1,0,1,0]
+read r3 = [1,0,0,1,1,0,0,1,0,1,0,1,0,1,0]
+read top = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0]
+read final = [1,0,1,0,1,0,0,1,1,0,0,1,0,1,0]
+read za = other(r0,r1)
+read zb = other(r2,r3)
+read flip = other(other(za,zb),change(za,zb))
+read outbit = other(r0,flip)
+refute covers(za,top)
+refute covers(zb,top)
+refute covers(other(za,zb),top)
+prove force(top,0,flip,0)
+prove force(top,1,flip,1)
+prove force(final,0,outbit,0)
+prove force(final,1,outbit,1)
