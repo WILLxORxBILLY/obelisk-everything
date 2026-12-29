@@ -146,3 +146,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The three levels of comparison](before/README.md) · [Optimal finite recognition of construction trees](before/HISTORY.md) · [Uniform formulas on all extensions](before/UNIFORM.md) · [Evidence](before/INDEX.md)
 
 [Native paths and star](before/native/README.md) · [When every two-probe test passes](before/native/STAR.md)
+
+[Exactly what positive contexts can tell apart](before/DOMAIN.md)

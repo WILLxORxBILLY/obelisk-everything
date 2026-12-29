@@ -21,3 +21,5 @@ The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obel
 [Source comparison and replay](INDEX.md) · [Previous two-actor question](../direct/README.md)
 
 [Four native experiments](native/README.md) show how much this matters. On the path of six names, 28 queries have charge one, yet positive comparisons make just 21. On a star one Boolean answer can be fitted by XOR on every two extra probes and still fail on three.
+
+[Permission alone](DOMAIN.md) distinguishes exactly the present rows. This statement quantifies over placing legal trees in arbitrary larger positive constructions, even many times. Repeating the question over every possible one-probe extension distinguishes exactly the odd occurrences.
