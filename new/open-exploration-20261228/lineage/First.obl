@@ -1,0 +1,115 @@
+# Six disputed items and six others. The higher six positions are supplied.
+model First {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+x11 = other(other(a,b),d)
+x20 = other(c,e)
+x32 = f
+x50 = other(other(b,e),f)
+x55 = other(other(other(other(a,b),c),e),f)
+x60 = other(other(other(c,d),e),f)
+x57 = other(other(other(a,d),e),f)
+x18 = other(b,e)
+x35 = other(other(a,b),f)
+x38 = other(other(b,c),f)
+x28 = other(other(c,d),e)
+x1 = a
+case y0 = [x50]
+prove force([1],1,compare(x11,y0),1)
+case y1 = [x55]
+prove force([1],1,compare(x11,y1),1)
+case y2 = [x50]
+prove force([1],1,compare(x20,y2),1)
+case y3 = [x55]
+prove force([1],1,compare(x20,y3),1)
+case y4 = [x50]
+prove force([1],1,compare(x32,y4),1)
+case y5 = [x60]
+prove force([1],1,compare(x32,y5),1)
+case actual = [x11,x20,x32,x50,x55,x60]
+read allSix = [1,1,1,1,1,1]
+read supplied0 = [1,0,0,0,0,0]
+prove force(allSix,1,supplied0,"free")
+read supplied1 = [0,1,0,0,0,0]
+prove force(allSix,1,supplied1,"free")
+read supplied2 = [0,0,1,0,0,0]
+prove force(allSix,1,supplied2,"free")
+read supplied3 = [0,0,0,1,0,0]
+prove force(allSix,1,supplied3,"free")
+read supplied4 = [0,0,0,0,1,0]
+prove force(allSix,1,supplied4,"free")
+read supplied5 = [0,0,0,0,0,1]
+prove force(allSix,1,supplied5,"free")
+s0x50 = produce(x11,x57)
+s0x20 = produce(x38,s0x50)
+s0x55 = produce(s0x20,x35)
+s0x60 = produce(x11,s0x55)
+s0x32 = produce(x18,s0x50)
+s1x50 = produce(x20,x38)
+s1x11 = produce(s1x50,x57)
+s1x55 = produce(x20,x35)
+s1x60 = produce(s1x11,s1x55)
+s1x32 = produce(x18,s1x50)
+s2x50 = produce(x18,x32)
+s2x11 = produce(s2x50,x57)
+s2x20 = produce(x38,s2x50)
+s2x55 = produce(s2x20,x35)
+s2x60 = produce(s2x11,s2x55)
+s3x11 = produce(x50,x57)
+s3x20 = produce(x38,x50)
+s3x55 = produce(s3x20,x35)
+s3x60 = produce(s3x11,s3x55)
+s3x32 = produce(x18,x50)
+s4x20 = produce(x35,x55)
+s4x50 = produce(s4x20,x38)
+s4x11 = produce(s4x50,x57)
+s4x60 = produce(s4x11,x55)
+s4x32 = produce(x18,s4x50)
+s5x32 = produce(x28,x60)
+s5x50 = produce(x18,s5x32)
+s5x11 = produce(s5x50,x57)
+s5x55 = produce(s5x11,x60)
+s5x20 = produce(x38,s5x50)
+case col0 = [x11,s1x11,s2x11,s3x11,s4x11,s5x11]
+prove force(allSix,1,compare(a,col0),1)
+prove force(allSix,1,compare(b,col0),1)
+prove force(allSix,1,compare(c,col0),1)
+prove force(allSix,1,compare(d,col0),0)
+prove force(allSix,1,compare(e,col0),0)
+prove force(allSix,1,compare(f,col0),0)
+case col1 = [s0x20,x20,s2x20,s3x20,s4x20,s5x20]
+prove force(allSix,1,compare(a,col1),0)
+prove force(allSix,1,compare(b,col1),0)
+prove force(allSix,1,compare(c,col1),0)
+prove force(allSix,1,compare(d,col1),1)
+prove force(allSix,1,compare(e,col1),0)
+prove force(allSix,1,compare(f,col1),1)
+case col2 = [s0x32,s1x32,x32,s3x32,s4x32,s5x32]
+prove force(allSix,1,compare(a,col2),0)
+prove force(allSix,1,compare(b,col2),0)
+prove force(allSix,1,compare(c,col2),0)
+prove force(allSix,1,compare(d,col2),0)
+prove force(allSix,1,compare(e,col2),1)
+prove force(allSix,1,compare(f,col2),0)
+case col3 = [s0x50,s1x50,s2x50,x50,s4x50,s5x50]
+prove force(allSix,1,compare(a,col3),1)
+prove force(allSix,1,compare(b,col3),0)
+prove force(allSix,1,compare(c,col3),0)
+prove force(allSix,1,compare(d,col3),0)
+prove force(allSix,1,compare(e,col3),1)
+prove force(allSix,1,compare(f,col3),1)
+case col4 = [s0x55,s1x55,s2x55,s3x55,x55,s5x55]
+prove force(allSix,1,compare(a,col4),1)
+prove force(allSix,1,compare(b,col4),1)
+prove force(allSix,1,compare(c,col4),0)
+prove force(allSix,1,compare(d,col4),1)
+prove force(allSix,1,compare(e,col4),1)
+prove force(allSix,1,compare(f,col4),1)
+case col5 = [s0x60,s1x60,s2x60,s3x60,s4x60,x60]
+prove force(allSix,1,compare(a,col5),0)
+prove force(allSix,1,compare(b,col5),0)
+prove force(allSix,1,compare(c,col5),1)
+prove force(allSix,1,compare(d,col5),1)
+prove force(allSix,1,compare(e,col5),1)
+prove force(allSix,1,compare(f,col5),1)

@@ -4,6 +4,10 @@
 
 [Lean](Interface.lean) · [Native test](Interface.obl) · [Type distinction](TypeCheck.py) · [Output](replay.log) · [Log](../LOG.md)
 
+**[Which positions must have been supplied?](Supply.md)** Without any economy assumption the present table determines every unavoidable group of supplies. A six-position requirement can remain hidden even after every additive equation has been used. Six is minimal, and comparison rank six is also the first failure.
+
+[Lean proof](Supply.lean) · [Native six-way case](First.obl) · [Checks](Constraints.py)
+
 ## Replay
 
 With Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md), run `sh replay.sh` here. The Rust build uses the consolidated stand-in for the missing historical v8 dependency. Every native judgment is also reversed individually and must fail. TypeCheck.py separately checks that the expected ill-typed calls are rejected.

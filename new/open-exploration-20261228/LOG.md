@@ -300,3 +300,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 65 · Supplied here, produced earlier
 
 [Origin across a boundary](lineage/Interface.md). D3, F13 and native type checks preserve the difference between an input and a derived term. It need not identify the history before delivery. For n supplied values with positive partners all 2ⁿ upstream origin masks are consistent with the same received values. The actual upstream acts may even be fixed, varying which occurrences are delivered. No implicit cast of a generated profile to a port is assumed. [Lean](lineage/Interface.lean) · [Native case](lineage/Interface.obl) · [Type checks](lineage/TypeCheck.py) · [Output](lineage/replay.log).
+
+## 66 · A necessary starting item invisible to every additive test
+
+[Complete origin constraints](lineage/Supply.md). Without irredundancy or a specified supply, a nonempty set meeting no productive triangle exactly once must already contain a supplied item. The minimal such sets give all clauses on possible origins, including after partial disclosure. For six disputed positions the six outside supplies can span the entire space and all additive production equations can determine the six inside values, while no first production can occur there. Six disputed positions and comparison rank six are sharp. [Lean](lineage/Supply.lean) · [Native histories](lineage/First.obl) · [Enumeration](lineage/Constraints.py) · [Output](lineage/replay.log).
