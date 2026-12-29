@@ -292,3 +292,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 63 · From a positive table entry to an actual positive reply
 
 [Exact cost](presence/Witness.md). For hidden symmetric self-silent inputs promised rank at least 2s, the difference between naming and obtaining a positive test is one call. A minimum cover gives the exact bound even with adaptation. The bounded-rank alternating matrix theorem determines its size τ. With b stored bits, p nonlinear products preparing them and w fresh calls needed to witness a positive, b+p+w≥τ. The whole tradeoff is sharp for one bit. [Lean reduction](presence/Witness.lean) · [Native four-position table](presence/Prior.obl) · [Independent checks](presence/Witness.py) · [Output](presence/replay.log).
+
+## 64 · Rank six is the first ambiguity in counting permanent acts
+
+[Threshold and exact interval](presence/Duration.md). Under irredundant supply the number of positive productions is the rank of the present triangle relations through comparison rank four. Proof by reduction and exhaustive enumeration of the 156 subgraph classes of K₆. At rank six a connected table of eighteen positions has 8,974 irredundant supplies of size seven and two of size eight. Gluing copies gives exactly 10k through 11k possible acts in one connected expression. [Native histories](presence/Duration.obl) · [Checks](presence/Duration.py) · [Output](presence/replay.log).

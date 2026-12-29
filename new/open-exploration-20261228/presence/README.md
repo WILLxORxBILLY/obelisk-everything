@@ -12,6 +12,10 @@
 
 [Lean reduction](Witness.lean) · [Native test](Prior.obl) · [Finite checks](Witness.py)
 
+**[When can one count the past?](Duration.md)** Under irredundant supply the count of permanent productions equals the rank of the triangle relations through comparison rank four. Rank six is the first failure. A connected family admits exactly all counts from 10k to 11k.
+
+[Two native histories](Duration.obl) · [Exhaustive rank check](Duration.py)
+
 ## Replay
 
 Run `sh replay.sh` here using Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the missing historical v8 dependency. Each native verdict is reversed individually and must then fail. The articles distinguish the general written proofs from the checked lemmas and finite searches.

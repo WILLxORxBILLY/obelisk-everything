@@ -1,0 +1,94 @@
+# Formal basis for calculation. The two histories use only the listed supplies.
+model Duration {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+u4 = c
+u18 = other(b,e)
+u26 = other(other(b,d),e)
+u28 = other(other(c,d),e)
+u32 = f
+u38 = other(other(b,c),f)
+u61 = other(other(other(other(a,c),d),e),f)
+# Products in order. Each argument is already present.
+u57 = turn(u4,u61)
+case parentu57 = [u61]
+prove force([1],1,compare(u4,parentu57),1)
+u50 = turn(u18,u32)
+case parentu50 = [u32]
+prove force([1],1,compare(u18,parentu50),1)
+u11 = turn(u50,u57)
+case parentu11 = [u57]
+prove force([1],1,compare(u50,parentu11),1)
+u20 = turn(u38,u50)
+case parentu20 = [u50]
+prove force([1],1,compare(u38,parentu20),1)
+u39 = turn(u26,u61)
+case parentu39 = [u61]
+prove force([1],1,compare(u26,parentu39),1)
+u1 = turn(u38,u39)
+case parentu1 = [u39]
+prove force([1],1,compare(u38,parentu1),1)
+u19 = turn(u1,u18)
+case parentu19 = [u18]
+prove force([1],1,compare(u1,parentu19),1)
+u60 = turn(u28,u32)
+case parentu60 = [u32]
+prove force([1],1,compare(u28,parentu60),1)
+u55 = turn(u11,u60)
+case parentu55 = [u60]
+prove force([1],1,compare(u11,parentu55),1)
+u35 = turn(u20,u55)
+case parentu35 = [u55]
+prove force([1],1,compare(u20,parentu35),1)
+u48 = turn(u19,u35)
+case parentu48 = [u35]
+prove force([1],1,compare(u19,parentu48),1)
+case ufull = [u1,u4,u11,u18,u19,u20,u26,u28,u32,u35,u38,u39,u48,u50,u55,u57,u60,u61]
+v4 = c
+v26 = other(other(b,d),e)
+v28 = other(other(c,d),e)
+v35 = other(other(a,b),f)
+v38 = other(other(b,c),f)
+v48 = other(e,f)
+v57 = other(other(other(a,d),e),f)
+v60 = other(other(other(c,d),e),f)
+# Products in order. Each argument is already present.
+v61 = turn(v4,v57)
+case parentv61 = [v57]
+prove force([1],1,compare(v4,parentv61),1)
+v19 = turn(v35,v48)
+case parentv19 = [v48]
+prove force([1],1,compare(v35,parentv19),1)
+v39 = turn(v26,v61)
+case parentv39 = [v61]
+prove force([1],1,compare(v26,parentv39),1)
+v1 = turn(v38,v39)
+case parentv1 = [v39]
+prove force([1],1,compare(v38,parentv1),1)
+v18 = turn(v1,v19)
+case parentv18 = [v19]
+prove force([1],1,compare(v1,parentv18),1)
+v32 = turn(v28,v60)
+case parentv32 = [v60]
+prove force([1],1,compare(v28,parentv32),1)
+v50 = turn(v18,v32)
+case parentv50 = [v32]
+prove force([1],1,compare(v18,parentv50),1)
+v11 = turn(v50,v57)
+case parentv11 = [v57]
+prove force([1],1,compare(v50,parentv11),1)
+v55 = turn(v11,v60)
+case parentv55 = [v60]
+prove force([1],1,compare(v11,parentv55),1)
+v20 = turn(v35,v55)
+case parentv20 = [v55]
+prove force([1],1,compare(v35,parentv20),1)
+case vfull = [v1,v4,v11,v18,v19,v20,v26,v28,v32,v35,v38,v39,v48,v50,v55,v57,v60,v61]
+read allCases = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(allCases,1,other(compare(a,ufull),compare(a,vfull)),0)
+prove force(allCases,1,other(compare(b,ufull),compare(b,vfull)),0)
+prove force(allCases,1,other(compare(c,ufull),compare(c,vfull)),0)
+prove force(allCases,1,other(compare(d,ufull),compare(d,vfull)),0)
+prove force(allCases,1,other(compare(e,ufull),compare(e,vfull)),0)
+prove force(allCases,1,other(compare(f,ufull),compare(f,vfull)),0)
