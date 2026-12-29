@@ -1,0 +1,42 @@
+# Rows 0 and 1 are U1 T2 and T3 U3. Old starts abc abc.
+# New starts abc acb, after A1 acts on the B triple.
+model Two {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+ba = turn(a,a)
+bb = turn(a,b)
+bc = turn(a,c)
+# U1 first, acting by B1. Its new A2 then acts on B.
+l1 = turn(a,a)
+l2 = turn(a,b)
+l3 = turn(a,c)
+# T3 first, acting by A3. Its new B3 then acts on A.
+r1 = turn(c,a)
+r2 = turn(c,b)
+r3 = turn(c,c)
+nr1 = turn(c,ba)
+nr2 = turn(c,bb)
+nr3 = turn(c,bc)
+case olda = [l1,turn(r3,a)]
+case oldb = [turn(l2,a),r1]
+case na = [turn(ba,a),turn(nr3,a)]
+case nb = [turn(ba,b),turn(nr3,b)]
+case nc = [turn(ba,c),turn(nr3,c)]
+case nd = [turn(turn(ba,b),ba),nr1]
+case ne = [turn(turn(ba,b),bb),nr2]
+case nf = [turn(turn(ba,b),bc),nr3]
+# Internal comparison of the two first slots before prefixing.
+read left = change(compare(a,olda),compare(b,oldb))
+read right = change(compare(b,olda),compare(a,oldb))
+read diff = other(left,right)
+read after = [compare(a,na),compare(b,na),compare(a,nb),compare(b,nb),compare(a,nc),compare(b,nc),compare(a,nd),compare(b,nd),compare(a,ne),compare(b,ne),compare(a,nf),compare(b,nf)]
+read single = [1,1]
+refute covers(after,diff)
+prove covers(single,after)
+prove force(single,1,diff,"free")
+read post = other(change(compare(a,na),compare(b,nd)),change(compare(b,na),compare(a,nd)))
+prove force(single,1,post,1)
+read extra = other(compare(a,na),other(compare(a,nb),compare(a,nc)))
+prove force(single,1,extra,0)

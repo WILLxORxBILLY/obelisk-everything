@@ -136,3 +136,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 27 · Genuine gain and irreversibility are independent
 
 [Reversible motion](capacity/Motion.md). A single local Boolean read on an unbounded binary array suffices to separate the two. Every command can be inverted. Every preserving step gains a formerly invisible pair, and the inverse loses one. Generalizing to an arbitrary readable subset revealed a necessary correction. Inclusion of the old readable positions in the new ones is insufficient for periodic patterns. Changes to the relative background must also agree along periods. Lean checks the corrected criterion. The four combinations of strict gain and absence of undo are realized under explicit laws. The half-line example relies on permission to use all physical future tests. No claim of a mandated storage law or selection.
+
+## 28 · Every defining equation survives a genuine loss
+
+[Two mutually acting triples](dependence/Frames.md). Each command preserves all six mutual definitions and all future commands. Two words of length two separate on a comparison that controls the next update, yet merge in the full literal configuration after the command. This holds for every command at every state. The center of the group gives the exact condition for the relative comparison record. It is important to distinguish simultaneous equations, correct reuse and cancellation of a prior act.
