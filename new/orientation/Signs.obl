@@ -1,0 +1,53 @@
+# 64 aligned triples of profiles x,y,z. Each coordinate pair is B(a,x),B(b,x).
+model Signs {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+o = other(a,a)
+p = other(a,b)
+case tX = [o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,b,b,b,b,b,b,b,b,b,b,b,b,b,b,b,b,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p]
+read Xa = compare(a,tX)
+read Xb = compare(b,tX)
+case tY = [o,o,o,o,a,a,a,a,b,b,b,b,p,p,p,p,o,o,o,o,a,a,a,a,b,b,b,b,p,p,p,p,o,o,o,o,a,a,a,a,b,b,b,b,p,p,p,p,o,o,o,o,a,a,a,a,b,b,b,b,p,p,p,p]
+read Ya = compare(a,tY)
+read Yb = compare(b,tY)
+case tZ = [o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p,o,a,b,p]
+read Za = compare(a,tZ)
+read Zb = compare(b,tZ)
+read zero = other(Xa,Xa)
+prove perp([Xa,Xb,Ya,Yb,Za,Zb])
+read positive = other(change(Xa,Yb),change(Xb,Ya))
+read Ua = other(Xa,Ya)
+read Va = other(Ya,Za)
+read Ub = other(Xb,Yb)
+read Vb = other(Yb,Zb)
+# The two signs are transposes.
+read firstXY = other(change(Xa,Ya),other(change(Xb,Yb),change(Xb,Ya)))
+read firstYX = other(change(Ya,Xa),other(change(Yb,Xb),change(Yb,Xa)))
+read firstYZ = other(change(Ya,Za),other(change(Yb,Zb),change(Yb,Za)))
+read firstUZ = other(change(Ua,Za),other(change(Ub,Zb),change(Ub,Za)))
+read firstXV = other(change(Xa,Va),other(change(Xb,Vb),change(Xb,Va)))
+read firstUX = other(change(Ua,Xa),other(change(Ub,Xb),change(Ub,Xa)))
+read firstXX = other(change(Xa,Xa),other(change(Xb,Xb),change(Xb,Xa)))
+prove force(zero,0,other(other(firstXY,firstUZ),other(firstYZ,firstXV)),0)
+prove force(zero,0,other(other(firstXY,firstYX),positive),0)
+prove force(positive,1,other(firstXY,firstUX),0)
+prove force(positive,1,firstXX,1)
+prove force(positive,1,firstXY,"free")
+# The two signs are transposes.
+read secondXY = other(change(Ya,Xa),other(change(Yb,Xb),change(Yb,Xa)))
+read secondYX = other(change(Xa,Ya),other(change(Xb,Yb),change(Xb,Ya)))
+read secondYZ = other(change(Za,Ya),other(change(Zb,Yb),change(Zb,Ya)))
+read secondUZ = other(change(Za,Ua),other(change(Zb,Ub),change(Zb,Ua)))
+read secondXV = other(change(Va,Xa),other(change(Vb,Xb),change(Vb,Xa)))
+read secondUX = other(change(Xa,Ua),other(change(Xb,Ub),change(Xb,Ua)))
+read secondXX = other(change(Xa,Xa),other(change(Xb,Xb),change(Xb,Xa)))
+prove force(zero,0,other(other(secondXY,secondUZ),other(secondYZ,secondXV)),0)
+prove force(zero,0,other(other(secondXY,secondYX),positive),0)
+prove force(positive,1,other(secondXY,secondUX),0)
+prove force(positive,1,secondXX,1)
+prove force(positive,1,secondXY,"free")
+prove force(positive,1,other(firstXY,secondXY),1)
+prove force(positive,0,other(firstXY,secondXY),0)
+refute covers([Ua,Ub,positive],firstXY)
+prove covers([Xa,Xb,Ya,Yb],firstXY)

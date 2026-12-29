@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives a meeting? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#182e33;font:16px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1030px;margin:auto;padding:26px 4vw 48px}
+header,.line,.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #b4c4bd;font-weight:650}
+small,label{font:700 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#4c655d}
+h1,h2{font:normal clamp(36px,5vw,58px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:26px 0 12px}
+h2{font-size:28px;margin:4px 0 10px}p{max-width:72ch;margin:8px 0 16px}
+section{background:#fffefa;border:1px solid #d6ded3;border-radius:15px;padding:20px;margin:15px 0}
+select,button{border:1px solid #a8beb5;padding:10px;background:white;color:#153938;border-radius:7px;font:600 14px system-ui;cursor:pointer}
+button:hover,select:hover{background:#ebf2ea}button[aria-pressed=true]{background:#115a51;border-color:#115a51;color:white}
+.buttons{justify-content:start;margin-top:14px}
+.note{font-size:14px;color:#4b605e;margin-bottom:0}code{font-size:15px;font-weight:600}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+select{width:100%;margin:4px 0}.results{background:#143b3c;color:white}
+.results small{color:#b9d7c9}.results h2{color:#c5f3cb}.results p{margin-bottom:0}
+.scroll{overflow:auto;margin:14px 0 5px}
+table{border-collapse:collapse;width:100%;font:600 16px ui-monospace,monospace;text-align:center}
+td,th{padding:10px 8px;border-bottom:1px solid #e3e8e0;white-space:nowrap}
+th{font:600 13px system-ui;color:#49675d}td:nth-child(2){background:#f5e7d4;color:#813f1c}
+td:nth-child(n+3){color:#165149;background:#e7f1e8}
+td:first-child{text-align:left}
+details{border-top:1px solid #cdd6cd;padding-top:10px;margin-top:16px}
+summary{font-weight:bold;cursor:pointer}
+#pairs{margin-top:10px;font:600 16px/1.8 ui-monospace,monospace;color:#174d4d;word-break:normal}
+@media(max-width:610px){main{padding:17px 4vw}section{padding:15px}.choice{grid-template-columns:1fr;gap:5px}td,th{padding:8px}header{font-size:14px}button{padding:8px}}
+</style>
+<main><header><span>Obelisk / Active expressions</span><small>F15 · F18 · F19 · F22</small></header>
+<h1>What survives a meeting?</h1>
+<p>Start with two profiles a and b that compare positively. Their sum p is the third active profile. All six ordered pairs of different profiles are possible. You see just one bit, the comparison of a with the first position.</p>
+<section>
+<div class="choice"><div><label for="off">When the bit is 0</label><select id="off"></select></div><div><label for="on">When the bit is 1</label><select id="on"></select></div></div>
+<div class="buttons" id="preset"></div>
+<p class="note">Each option tests a possible choice. L turns the first position by the second. R turns the second by the first. C uses the existing crossing and reorders the factors. A turn replaces its target with the sum of the two profiles here.</p></section>
+<section class="results" aria-live="polite"><small id="id"></small><h2 id="result"></h2><p id="reason"></p></section>
+<section>
+<div class="line"><h2>Six possible starts</h2><button id="toggle">Show full pair</button></div>
+<p class="note">The first column of numbers is the original reading. Cover that column. Can you reconstruct it from the green columns alone?</p>
+<div class="scroll"><table><thead><tr><th>Origin</th><th>Start</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="note" id="check"></p>
+<p id="amount"></p>
+</section>
+<section><h2>Why the step count matters</h2>
+<p>The second run starts exactly one step ahead of the first. Compare their complete pairs vertically at the same step. Then compare the first run's second entry with the second run's first entry.</p>
+<div id="pairs"></div>
+<p class="note">Every permitted move in this test changes the complete ordered pair. The two rows differ at each equal count. Hiding how many steps have passed lets the same pair refer to either origin.</p>
+<details><summary>How does one bit predict a whole future?</summary><p>Use C. If the two slots have readings (u,v), the next pair has readings (u ⊕ v,u). The successive first readings are u, u ⊕ v, v, then u again. The first two determine the third and everything after. There are three possible futures, 011…, 110… and 101… repeating.</p></details>
+<details><summary>Which test is the page running?</summary><p>For each of nine hypothetical choices the page follows all six origins until the vector of ordered pairs repeats. A later record covers the original display if every two origins with that same later record had the same first bit. The other test compares the record including the initial bit to the three observable classes derived by compile under C. No new action, deadline or automatic execution rule is supplied.</p></details>
+</section></main>
+<script>
+const el=id=>document.getElementById(id), names=['o','a','b','p'];
+const init=[[1,2],[3,1],[2,3],[2,1],[3,2],[1,3]], title=p=>'('+p.map(n=>names[n]).join(',')+')';
+const u=([x])=>Number(x!==1), visible=([x,y])=>[u([x]),u([y])].join('');
+function next(pair,key){const [x,y]=pair, p=x^y;return {L:[p,y],R:[x,p],C:[p,x]}[key[u(pair)]]}
+function track(pair,key){const row=[pair];for(let i=0;i<6;i++)row.push(next(row.at(-1),key));return row}
+function audit(key){
+ let state=init,seen=new Set(),rows=init.map(p=>[u(p)]);
+ while(!seen.has(JSON.stringify(state))){
+   seen.add(JSON.stringify(state));state=state.map(p=>next(p,key));
+   state.forEach((p,i)=>rows[i].push(u(p)));
+ }
+ let bad,all=true;
+ rows.forEach((r,i)=>rows.forEach((s,j)=>{
+   if(r[0]!==s[0]&&r.slice(1).join('')===s.slice(1).join(''))bad=[i,j];
+   if(r.join('')===s.join('')&&visible(init[i])!==visible(init[j]))all=false;
+ }));
+ return {rows,bad,all}
+}
+for(const id of ['off','on']){
+ const s=el(id);for(const [code,text] of Object.entries({L:'Turn the first',R:'Turn the second',C:'Cross the factors'}))s.add(new Option(code+'  ·  '+text,code));s.onchange=render;
+}
+for(const [k,text] of Object.entries({LR:'Lose the first bit',RL:'Learn it, then lose it',LL:'Recover in two turns',CC:'Follow the crossing'})){
+ const b=document.createElement('button');b.textContent=text;b.dataset.key=k;b.onclick=()=>load(k);el('preset').append(b);
+}
+let full=false;
+function load(k){el('off').value=k[0];el('on').value=k[1];render()}
+function render(){
+ const k=el('off').value+el('on').value,{bad,rows,all}=audit(k);
+ for(const b of el('preset').children)b.setAttribute('aria-pressed',String(k===b.dataset.key));
+ el('id').textContent=k+'  /  After discarding the start';
+ el('result').textContent=bad?'The old bit can be lost':'The old bit is recoverable';
+ el('reason').textContent=bad?'Origins '+title(init[bad[0]])+' and '+title(init[bad[1]])+' start with different bits. Every later public reading agrees.'+(k==='LR'?' All six emit 1 forever after the first turn.':''):{LL:'Two turns restore both profiles. Read the first comparison again after turn two.',RR:'The first slot stays put. The public comparison never changes even as the second slot moves.',CC:'The crossing returns after three steps. At step three the first bit reappears.'}[k];
+ el('body').innerHTML=init.map(p=>'<tr><td>'+title(p)+'</td>'+track(p,k).map(t=>'<td>'+(full?title(t):u(t))+'</td>').join('')+'</tr>').join('');
+ el('toggle').textContent=full?'Show public bit':'Show full pair';
+ el('check').textContent='All six ordered pairs stay positive. The joint configuration first repeats at step '+(rows[0].length-1)+'.';
+ el('amount').textContent=all?'If you kept the initial bit, the readings distinguish all three observable classes.':'Even with the initial bit, the readings leave some of the three observable classes unresolved.';
+ el('pairs').innerHTML=[init[0],next(init[0],k)].map(p=>track(p,k).slice(0,4).map(title).join(' → ')).join('<br>');
+}
+el('toggle').onclick=()=>{full=!full;render()};load('LR');
+</script></html>

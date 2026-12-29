@@ -1,0 +1,63 @@
+# The shared birth hits c and t. Only c links it to d, g and r.
+model Chain {
+  port [a,b,c,d,g,r,t,e]
+  compare = [[0,1,1,0,0,0,1,0],[1,0,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],
+             [0,0,1,0,1,0,0,0],[0,0,0,1,0,1,0,0],[0,0,0,0,1,0,0,0],
+             [1,0,0,0,0,0,0,1],[0,0,0,0,0,0,1,0]]
+}
+p = produce(a,b)
+pc = produce(p,c)
+pcd = produce(pc,d)
+pcdg = produce(pcd,g)
+pt = produce(p,t)
+ptc = produce(pt,c)
+ptcd = produce(ptc,d)
+ptcdg = produce(ptcd,g)
+# Different first positive calls. Both make a new reading of r.
+case start = [p,p]
+case first = [c,t]
+case after = [pc,pt]
+case arrived = [pcdg,ptcdg]
+read result = other(compare(r,start),compare(r,arrived))
+read side = compare(e,first)
+read nilbit = other(side,side)
+prove force(nilbit,0,compare(c,start),1)
+prove force(nilbit,0,compare(t,start),1)
+prove force(nilbit,0,compare(d,start),0)
+prove force(nilbit,0,compare(g,start),0)
+prove force(nilbit,0,result,1)
+prove force(result,1,side,"free")
+prove force(side,0,compare(d,after),1)
+prove force(side,1,compare(d,after),0)
+case beforeC = [p,pt]
+case beforeD = [pc,ptc]
+case beforeG = [pcd,ptcd]
+prove force(nilbit,0,compare(c,beforeC),1)
+prove force(nilbit,0,compare(d,beforeD),1)
+prove force(nilbit,0,compare(g,beforeG),1)
+# All six orders of the specifically supplied three, on the same input.
+# A silent turn leaves its target intact. Only positive calls count here.
+case firstRole = [c,c,d,d,g,g]
+case middleRole = [d,g,c,g,c,d]
+case lastRole = [g,d,g,c,d,c]
+read h1 = compare(p,firstRole)
+read h2 = [compare(d,middleRole),compare(g,middleRole)]
+case done = [turn(g,turn(d,turn(c,p))),turn(d,turn(g,turn(c,p))),
+             turn(g,turn(c,turn(d,p))),turn(c,turn(g,turn(d,p))),
+             turn(d,turn(c,turn(g,p))),turn(c,turn(d,turn(g,p)))]
+read goal = compare(r,done)
+read startsC = compare(a,firstRole)
+read endsG = compare(r,lastRole)
+read cdg = change(startsC,endsG)
+read zz = other(h1,h1)
+prove force(zz,0,other(goal,cdg),0)
+prove force(goal,1,h1,1)
+prove force(goal,1,startsC,1)
+prove force(goal,1,endsG,1)
+prove force(startsC,1,goal,"free")
+prove force(endsG,1,goal,"free")
+prove covers([startsC,endsG],goal)
+# A positive detour returns through the exact old profile.
+case again = [p,produce(pt,t)]
+read all = [compare(a,again),compare(b,again),compare(c,again),compare(d,again),compare(g,again),compare(r,again),compare(t,again),compare(e,again)]
+prove covers(nilbit,all)

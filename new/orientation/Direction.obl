@@ -1,0 +1,77 @@
+# All six ordered positive pairs on a single comparison plane.
+# A crossing acts on both slots. A comparison of a tuple reads its head.
+model Direction {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+r = [a,b]
+s = [b,a]
+r1 = braid(r,[0])
+r2 = braid(r1,[0])
+s1 = braid(s,[0])
+s2 = braid(s1,[0])
+case pairs = [r,r1,r2,s,s1,s2]
+case forward = [r1,r2,braid(r2,[0]),s1,s2,braid(s2,[0])]
+case reverse = [r2,braid(r2,[0]),braid(r2,[0,0]),s2,braid(s2,[0]),braid(s2,[0,0])]
+case heads = [a,p,b,b,p,a]
+case tails = [b,a,p,a,b,p]
+read A = compare(a,pairs)
+read B = compare(b,pairs)
+read C = compare(a,reverse)
+read D = compare(b,reverse)
+read E = compare(a,forward)
+read F = compare(b,forward)
+read zero = other(A,A)
+read one = other(other(A,B),change(A,B))
+prove force(zero,0,one,1)
+prove force(zero,0,other(A,compare(a,heads)),0)
+prove force(zero,0,other(B,compare(b,heads)),0)
+prove force(zero,0,other(C,compare(a,tails)),0)
+prove force(zero,0,other(D,compare(b,tails)),0)
+prove force(zero,0,other(E,other(A,C)),0)
+prove force(zero,0,other(F,other(B,D)),0)
+prove force(zero,0,other(change(A,D),change(B,C)),1)
+
+# At (u,v), P = T_u after T_v. Read the one bit B(b,P(a)).
+# P(a) = a + C v + (A + C) u since B(u,v)=1.
+# Independently evaluate both columns of each P on the basis.
+case imageA = [turn(a,turn(b,a)),turn(p,turn(a,a)),turn(b,turn(p,a)),turn(b,turn(a,a)),turn(p,turn(b,a)),turn(a,turn(p,a))]
+case imageB = [turn(a,turn(b,b)),turn(p,turn(a,b)),turn(b,turn(p,b)),turn(b,turn(a,b)),turn(p,turn(b,b)),turn(a,turn(p,b))]
+read orient = compare(b,imageA)
+read formula = other(one,other(change(C,D),change(other(A,C),B)))
+read record = [compare(a,imageA),compare(b,imageA),compare(a,imageB),compare(b,imageB)]
+prove force(zero,0,other(orient,formula),0)
+prove force(zero,0,orient,"free")
+prove covers(orient,record)
+prove covers(record,orient)
+
+# Read the same bit after each refactoring, or after swapping the slots.
+read fwd = other(one,other(change(A,B),change(other(E,A),F)))
+read rev = other(one,other(change(E,F),change(other(C,E),D)))
+read swap = other(one,other(change(A,B),change(other(C,A),D)))
+prove force(zero,0,other(orient,fwd),0)
+prove force(zero,0,other(orient,rev),0)
+prove force(zero,0,other(orient,swap),1)
+prove force(zero,0,other(change(A,F),change(B,E)),1)
+prove force(zero,0,other(change(C,F),change(D,E)),1)
+
+# F22. Choose the two displayed words of the same crossing as controls.
+# The operator forgets the starting slot. The starting slot forgets the operator.
+directions = compile(pairs,orient,[braid([0]),braid([0,0])])
+phases = compile(pairs,[A,B],[braid([0]),braid([0,0])])
+prove compile(pairs,orient,[braid([0]),braid([0,0])],2)
+prove compile(pairs,[A,B],[braid([0]),braid([0,0])],6)
+prove covers(orient,directions)
+prove covers(directions,orient)
+prove reuse(pairs,orient,[braid([0]),braid([0,0])])
+refute reuse(pairs,[A,B],[braid([0]),braid([0,0])])
+prove covers([A,B,orient],phases)
+prove covers(phases,[A,B,orient])
+refute covers(orient,phases)
+refute covers([A,B],orient)
+refute covers([C,D],orient)
+refute covers([E,F],orient)
+prove covers([C,D,orient],phases)
+prove covers([E,F,orient],phases)
+prove reversible(pairs,phases,[A,B],[braid([0]),braid([0,0])])

@@ -1,0 +1,90 @@
+# The smallest pair, including every meaning it generates.
+model Own {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+o = other(a,a)
+case bank = [o,a,b,p]
+read oldA = compare(a,bank)
+read oldB = compare(b,bank)
+read zero = other(oldA,oldA)
+
+# F19. Track a single ordered crossing each time. compare on a tuple
+# reports its head. The Lean bridge checks the full tuples as well.
+r0 = [a,b]
+r1 = braid(r0,[0])
+r2 = braid(r1,[0])
+r3 = braid(r2,[0])
+read frontA = [compare(a,r0),compare(a,r1),compare(a,r2),compare(a,r3)]
+read frontB = [compare(b,r0),compare(b,r1),compare(b,r2),compare(b,r3)]
+case cycle = [a,p,b,a]
+prove force(zero,0,other(frontA,compare(a,cycle)),0)
+prove force(zero,0,other(frontB,compare(b,cycle)),0)
+
+# The ordered effect M is a after b. The three positive
+# factorizations each act on all four possible targets.
+case ab = [turn(a,turn(b,o)),turn(a,turn(b,a)),turn(a,turn(b,b)),turn(a,turn(b,p))]
+case pa = [turn(p,turn(a,o)),turn(p,turn(a,a)),turn(p,turn(a,b)),turn(p,turn(a,p))]
+case bp = [turn(b,turn(p,o)),turn(b,turn(p,a)),turn(b,turn(p,b)),turn(b,turn(p,p))]
+case ba = [turn(b,turn(a,o)),turn(b,turn(a,a)),turn(b,turn(a,b)),turn(b,turn(a,p))]
+case rotation = [o,b,p,a]
+read ma = compare(a,ab)
+read mb = compare(b,ab)
+prove force(zero,0,other(ma,compare(a,pa)),0)
+prove force(zero,0,other(mb,compare(b,pa)),0)
+prove force(zero,0,other(ma,compare(a,bp)),0)
+prove force(zero,0,other(mb,compare(b,bp)),0)
+prove force(zero,0,other(ma,compare(a,rotation)),0)
+prove force(zero,0,other(mb,compare(b,rotation)),0)
+prove force(zero,0,other(ma,compare(a,ba)),"free")
+prove covers([ma,mb],[oldA,oldB])
+
+# Applying that very effect to both old factors gives the reverse
+# passage, while applying b after a gives the forward passage.
+case factors = [a,b]
+case self = [turn(a,turn(b,a)),turn(a,turn(b,b))]
+case back = [turn(b,turn(a,a)),turn(b,turn(a,b))]
+case bpFactors = [b,p]
+case paFactors = [p,a]
+read none = other(compare(a,factors),compare(a,factors))
+prove force(none,0,other(compare(a,self),compare(a,bpFactors)),0)
+prove force(none,0,other(compare(b,self),compare(b,bpFactors)),0)
+prove force(none,0,other(compare(a,back),compare(a,paFactors)),0)
+prove force(none,0,other(compare(b,back),compare(b,paFactors)),0)
+
+# Each distinction between the two current members survives, although
+# each member changes role. Applying each old partner's turn to the
+# other independently is a separate algebraic check.
+read mutual = [compare(a,b),compare(p,a),compare(b,p),compare(a,b)]
+prove force(zero,0,mutual,1)
+read mutualTurns = [compare(turn(b,a),turn(a,b)),compare(turn(a,p),turn(p,a))]
+prove force(none,0,mutualTurns,0)
+
+# The observer sees just the first factor as tested by a.
+# Include all six ordered positive pairs, and only the existing crossing.
+s0 = [b,a]
+s1 = braid(s0,[0])
+s2 = braid(s1,[0])
+case pairs = [r0,r1,r2,s0,s1,s2]
+case later = [r1,r2,r0,s1,s2,s0]
+case later2 = [r2,r0,r1,s2,s0,s1]
+read now = compare(a,pairs)
+read next = compare(a,later)
+read then = compare(a,later2)
+read none6 = other(now,now)
+future = compile(pairs,now,[braid([0])])
+prove compile(pairs,now,[braid([0])],3)
+refute covers(now,future)
+prove covers([now,next],future)
+prove covers([now,then],future)
+prove force(none6,0,other(other(now,next),then),0)
+refute reuse(pairs,now,[braid([0])])
+prove reuse(pairs,[now,next],[braid([0])])
+prove reversible(pairs,future,now,[braid([0])])
+read nowB = compare(b,pairs)
+read nextB = compare(b,later)
+allFuture = compile(pairs,[now,nowB],[braid([0])])
+prove compile(pairs,[now,nowB],[braid([0])],6)
+refute covers([now,nowB],allFuture)
+prove covers([now,nowB,next,nextB],allFuture)

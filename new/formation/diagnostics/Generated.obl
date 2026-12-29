@@ -1,0 +1,12 @@
+model Generated {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+u = other(a,c)
+v = other(b,c)
+p = other(u,v)
+gate = produce(u,v)
+pu = compare(p,u)
+pv = compare(p,v)
+first = produce(p,u)
+second = produce(p,v)

@@ -1,0 +1,51 @@
+# All 16 targets in bit order. Frozen original w is used in B(w,Uw).
+model Futures {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+zz = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(ab,d)
+cd = other(c,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case inputs = [zz,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case single = [turn(c,zz),turn(c,a),turn(c,b),turn(c,ab),turn(c,c),turn(c,ac),turn(c,bc),turn(c,abc),turn(c,d),turn(c,ad),turn(c,bd),turn(c,abd),turn(c,cd),turn(c,acd),turn(c,bcd),turn(c,abcd)]
+case doublet = [turn(ac,turn(a,zz)),turn(ac,turn(a,a)),turn(ac,turn(a,b)),turn(ac,turn(a,ab)),turn(ac,turn(a,c)),turn(ac,turn(a,ac)),turn(ac,turn(a,bc)),turn(ac,turn(a,abc)),turn(ac,turn(a,d)),turn(ac,turn(a,ad)),turn(ac,turn(a,bd)),turn(ac,turn(a,abd)),turn(ac,turn(a,cd)),turn(ac,turn(a,acd)),turn(ac,turn(a,bcd)),turn(ac,turn(a,abcd))]
+read u = compare(a,inputs)
+read v = compare(b,inputs)
+read j = compare(c,inputs)
+read k = compare(d,inputs)
+read nilBit = other(j,j)
+read first = other(other(change(u,compare(b,single)),change(v,compare(a,single))),other(change(j,compare(d,single)),change(k,compare(c,single))))
+read second = other(other(change(u,compare(b,doublet)),change(v,compare(a,doublet))),other(change(j,compare(d,doublet)),change(k,compare(c,doublet))))
+prove force(nilBit,0,other(first,j),0)
+prove force(nilBit,0,other(second,j),0)
+prove force(nilBit,0,other(compare(b,single),v),0)
+prove force(nilBit,0,other(compare(b,doublet),other(v,j)),0)
+read differ = other(compare(d,single),compare(d,doublet))
+prove force(nilBit,0,other(differ,u),0)
+refute covers([j,first,second],differ)
+# With the same input d, append one further turn by b+c.
+dcOne = turn(c,d)
+dcTwo = turn(ac,turn(a,d))
+case heads = [dcOne,dcTwo]
+case tail = [turn(bc,dcOne),turn(bc,dcTwo)]
+read atD = compare(d,heads)
+read appended = compare(d,tail)
+prove force(other(atD,atD),0,atD,1)
+refute covers(atD,appended)
+prove covers(compare(b,heads),appended)
+# Future equivalence with d as fixed observer.
+prove compile(inputs,k,[turn(a),turn(ac),turn(c)],8)
+prove compile(inputs,k,[turn(a),turn(ac),turn(c),turn(bc)],16)
+refute reuse(inputs,k,[turn(a),turn(ac),turn(c)])
+prove reuse(inputs,[k,j,u],[turn(a),turn(ac),turn(c)])
+refute reuse(inputs,[k,j,u],[turn(a),turn(ac),turn(c),turn(bc)])
+prove reuse(inputs,[k,j,u,v],[turn(a),turn(ac),turn(c),turn(bc)])

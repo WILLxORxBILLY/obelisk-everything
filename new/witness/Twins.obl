@@ -1,0 +1,73 @@
+# Only a,b,t are initial local roles. The experimenter supplies t.
+# The cases differ in the ambient value of the very same role.
+model Twins {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+y = other(p,c)
+start = produce(b,p)
+middle = produce(p,start)
+endA = produce(p,middle)
+endB = produce(y,middle)
+gapA = other(start,endA)
+gapB = other(start,endB)
+case label = [p,y]
+case finish = [endA,endB]
+case gaps = [gapA,gapB]
+case begin = [start,start]
+case born = [p,p]
+case cross = [middle,middle]
+read seedA = compare(a,label)
+read seedB = compare(b,label)
+read seedPair = compare(a,cross)
+read startHit = compare(b,born)
+read secondHit = compare(p,begin)
+read thirdHit = compare(middle,label)
+read finalA = compare(a,finish)
+read finalB = compare(b,finish)
+read finalT = compare(y,finish)
+read finalP = compare(p,finish)
+read remembered = compare(start,finish)
+read quietA = compare(a,gaps)
+read quietB = compare(b,gaps)
+read quietT = compare(y,gaps)
+read quietP = compare(p,gaps)
+read internalBits = [seedA,seedB,secondHit,thirdHit,finalA,finalB,finalT,finalP,remembered,quietA,quietB,quietP,quietT]
+read reveal = compare(d,gaps)
+read zero = other(reveal,reveal)
+prove force(zero,0,seedA,1)
+prove force(zero,0,seedB,1)
+prove force(zero,0,seedPair,1)
+prove force(zero,0,startHit,1)
+prove force(zero,0,secondHit,1)
+prove force(zero,0,thirdHit,1)
+prove force(zero,0,remembered,0)
+prove force(zero,0,quietA,0)
+prove force(zero,0,quietB,0)
+prove force(zero,0,quietT,0)
+prove force(zero,0,quietP,0)
+prove force(quietT,0,reveal,"free")
+refute covers(internalBits,reveal)
+refute derive(internalBits,reveal)
+prove covers(compare(d,finish),reveal)
+prove derive(compare(d,finish),reveal)
+# Keep all eight target profiles in the span of the larger local inventory.
+z = other(a,a)
+ac = other(a,c)
+bc = other(b,c)
+case space = [z,c,a,ac,b,bc,p,y]
+read old = [compare(a,space),compare(b,space),compare(y,space)]
+read extra = [compare(a,space),compare(b,space),compare(d,space)]
+prove reuse(space,old,[turn(a),turn(b),turn(p),turn(y),produce(p),produce(y)])
+prove compile(space,old,[turn(a),turn(b),turn(p),turn(y),produce(p),produce(y)],4)
+prove compile(space,extra,[turn(a),turn(b),turn(p),turn(y),produce(p),produce(y)],8)
+refute covers(old,compare(d,space))
+# The pair of turns changes exactly the targets hit by p, as seen from d.
+case later = [turn(y,turn(p,z)),turn(y,turn(p,c)),turn(y,turn(p,a)),turn(y,turn(p,ac)),turn(y,turn(p,b)),turn(y,turn(p,bc)),turn(y,turn(p,p)),turn(y,turn(p,y))]
+read moved = other(compare(d,space),compare(d,later))
+read acted = compare(p,space)
+prove force(acted,0,moved,0)
+prove force(acted,1,moved,1)
+prove force(acted,1,other(compare(b,space),compare(b,later)),0)
+prove force(acted,1,other(compare(a,space),compare(a,later)),0)

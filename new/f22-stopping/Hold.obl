@@ -1,0 +1,51 @@
+# Same ordered positive pairs as Own.obl in the preceding study.
+# C is the single crossing, L and R use the other factor to turn
+# the first and second targets respectively. No action for stopping.
+model Hold {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+r0 = [a,b]
+r1 = braid(r0,[0])
+r2 = braid(r1,[0])
+s0 = [b,a]
+s1 = braid(s0,[0])
+s2 = braid(s1,[0])
+case pairs = [r0,r1,r2,s0,s1,s2]
+case after = [r1,r2,braid(r2,[0]),s1,s2,braid(s2,[0])]
+case second = [b,a,p,a,b,p]
+read u = compare(a,pairs)
+read v = compare(a,second)
+read w = compare(a,after)
+read zero = other(u,u)
+read one = other(other(u,v),change(u,v))
+
+# The two coordinates identify the first-slot future exactly.
+classes = compile(pairs,u,[braid([0])])
+prove compile(pairs,u,[braid([0])],3)
+prove covers([u,v],classes)
+prove covers(classes,[u,v])
+refute covers(u,classes)
+prove force(zero,0,other(w,other(u,v)),0)
+
+# Compare current and successor classes componentwise.
+# Post-L = (w,v), post-R = (u,w), post-C = (w,u).
+read changeL = other(u,w)
+read changeR = other(v,w)
+read changeC = other(other(changeL,other(v,u)),change(changeL,other(v,u)))
+prove force(zero,0,other(changeL,v),0)
+prove force(zero,0,other(changeR,u),0)
+prove force(zero,0,changeC,1)
+# A known crossing is reversible although every class changed.
+prove covers([w,u],classes)
+prove reversible(pairs,classes,u,[braid([0])])
+# There are cases where the display did not change anyway.
+prove force(zero,0,other(u,w),"free")
+prove force(changeL,0,changeR,1)
+prove force(changeR,0,changeL,1)
+prove force(changeL,1,changeR,"free")
+# One native observation that distinguishes the six ordered pairs
+# has six different futures instead of three.
+read bFront = compare(b,pairs)
+prove compile(pairs,[u,bFront],[braid([0])],6)

@@ -1,0 +1,53 @@
+# Active births. The probe is a. All three production calls stay offered.
+model Being {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+u = other(b,c)
+v = other(b,d)
+w = other(u,d)
+p = produce(a,b)
+q = produce(a,u)
+r = produce(a,v)
+s = produce(a,w)
+case space = [z,b,u,v,w,p,q,r,s]
+read h = compare(a,space)
+read j = compare(c,space)
+read k = compare(d,space)
+read exact = [h,j,k]
+classes = compile(space,h,[produce(a),produce(c),produce(d)])
+prove compile(space,h,[produce(a),produce(c),produce(d)],5)
+prove covers(exact,classes)
+prove covers(classes,exact)
+refute covers(h,classes)
+refute reuse(space,h,[produce(a),produce(c),produce(d)])
+prove reuse(space,exact,[produce(a),produce(c),produce(d)])
+prove force(h,1,j,"free")
+prove force(h,1,k,"free")
+# compare the original, the produced target, and both potential other tests
+case acted = [z,p,q,r,s,produce(a,p),produce(a,q),produce(a,r),produce(a,s)]
+case ctest = [z,produce(c,b),produce(c,u),produce(c,v),produce(c,w),produce(c,p),produce(c,q),produce(c,r),produce(c,s)]
+case dtest = [z,produce(d,b),produce(d,u),produce(d,v),produce(d,w),produce(d,p),produce(d,q),produce(d,r),produce(d,s)]
+read next = compare(a,acted)
+read onC = compare(a,ctest)
+read onD = compare(a,dtest)
+read trace = [h,next]
+read nextState = [next,compare(c,acted),compare(d,acted)]
+read zero = other(h,h)
+prove force(zero,0,other(next,h),0)
+prove force(zero,0,other(compare(c,acted),j),0)
+prove force(zero,0,other(compare(d,acted),k),0)
+prove covers(classes,nextState)
+prove covers(nextState,classes)
+refute covers(trace,classes)
+prove force(zero,0,other(onC,j),0)
+prove force(zero,0,other(onD,k),0)
+prove covers([h,onC,onD],classes)
+refute covers([h,onC],classes)
+refute covers([h,onD],classes)
+# Holding only a fixed, using a alone for the entire future changes F22.
+localClass = compile(space,h,[produce(a)])
+prove compile(space,h,[produce(a)],2)
+prove covers(h,localClass)
+refute covers(localClass,classes)

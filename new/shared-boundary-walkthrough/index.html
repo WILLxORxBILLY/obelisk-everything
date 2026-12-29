@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One shared end · An Obelisk experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#142e32;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:30px 4vw 45px}header,.controls,.layout,.line{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #bdc9bf;padding-bottom:15px}
+.tag,small,legend,label{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#416764}
+header b{font-size:15px}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(36px,5.2vw,64px)/1.09 Georgia,serif;letter-spacing:-.04em}
+h1{margin-top:25px}h2{font-size:30px;letter-spacing:-.025em}h3{font-size:17px}code,.code{font:600 15px/1.5 ui-monospace,monospace}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:18px;margin:4px 0 22px}
+.hero p{max-width:600px}svg{width:100%;height:165px}svg text{font:bold 14px system-ui;fill:#0d554e}
+button, select{font:600 14px/1.2 system-ui;border:1px solid #adbeb6;background:#fff;color:#143436;border-radius:8px;padding:10px 13px;cursor:pointer}
+button:hover,select:hover{background:#dce9dc}button:focus-visible,select:focus-visible{outline:3px solid #da752c;outline-offset:3px}
+button:disabled{opacity:.45;cursor:auto}button[aria-pressed=true],button.primary{background:#175851;color:white;border-color:#175851}
+.controls{gap:7px;margin:9px 0 17px}.controls:last-child{margin-bottom:0}
+.card{padding:21px;background:#fffefa;border:1px solid #d7ded3;border-radius:15px;margin-bottom:14px;min-width:0}
+.layout{align-items:stretch;display:grid;grid-template-columns:.95fr 1.25fr;gap:14px}
+#actions button{min-width:43px;font:600 15px ui-monospace,monospace}
+#path{font:600 20px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:7px 0 16px}
+#outcome{background:#123b3c;color:white;border:0}#outcome small{color:#b5d4cc}#outcome h2{color:#b0ebcf;font-size:32px;margin:14px 0}
+#outcome.fail h2{color:#ffca99}#outcome p{font-size:15px}#summary{border-top:1px solid #517977;padding-top:11px;font-size:14px}
+.line{justify-content:space-between}.scroll{overflow:auto;max-width:100%;margin:12px 0}
+table{width:100%;border-collapse:collapse;text-align:center;font:15px/1.4 ui-monospace,monospace;white-space:nowrap}
+th,td{padding:7px 12px;border-bottom:1px solid #e2e7dc}th{color:#466760;font-size:13px}
+td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{background:#f4e8d7;color:#7c4221}
+.drop{color:#8a9894;background:#f4f4f1}.hit{color:#075144;background:#e3f3e9;font-weight:bold}.mark{background:#fbebd4}
+.note{font-size:14px;color:#466360;margin:0}details{padding:13px 0;border-top:1px solid #d8ded7}summary{cursor:pointer;font-weight:650;margin-bottom:6px}
+details p{font-size:15px;max-width:80ch;margin:8px 0}
+@media(max-width:730px){.hero,.layout{display:block}svg{height:125px}main{padding:18px 4vw}.card{padding:16px}header .tag{font-size:10px}td,th{padding:7px}button{padding:10px}#path{font-size:17px}}
+</style>
+<main>
+<header><b>Obelisk / Shared boundary</b><span class="tag">F15 · F18 &nbsp; / &nbsp; 16 profiles</span></header>
+<section class="hero"><div><h1>What can cross Q?</h1>
+<p>One bit is exposed at each reading. Can the observer recover whether the <em>original</em> profile compared positively with <code>xy</code>?</p>
+<p class="note">Try one turn, then two. Change which readings you keep. Each test uses the same 16 origins, the same comparison and the same goal.</p></div>
+<svg viewBox="0 0 330 164" role="img" aria-label="A Q is the local edge. Q X, Q Y and Q Z are the remote edges. The only common end is Q.">
+<rect x="7" y="6" width="130" height="150" rx="17" fill="#dfeae2"/><rect x="142" y="6" width="181" height="150" rx="17" fill="#e6e6da"/>
+<path d="M42 82H140" stroke="#175851" stroke-width="4"/><path d="M268 27L140 82H268M140 82L268 137" fill="none" stroke="#64857d" stroke-width="3"/>
+<g fill="#175851"><circle cx="42" cy="82" r="7"/><circle cx="268" cy="27" r="6"/><circle cx="268" cy="82" r="6"/><circle cx="268" cy="137" r="6"/><circle cx="140" cy="82" r="18"/></g>
+<text x="36" y="65">A</text><text x="134" y="87" style="fill:white">Q</text>
+<text x="286" y="32">X</text><text x="286" y="87">Y</text><text x="286" y="142">Z</text>
+<text x="82" y="72">a</text><text x="193" y="46">x</text><text x="209" y="74">y</text><text x="193" y="126">z</text></svg></section>
+<section class="card"><small>Load a sequence</small><div id="presets" class="controls"></div>
+<small>Append a turn</small><div class="controls" id="actions"></div>
+<p class="note">The three single letters x, y, z are the remote lines. Combined names use <code>other</code>. The profile o is zero. Adding a allows a local turn. These are alternative tests of which actors are available.</p></section>
+<div class="layout"><section class="card"><div class="line"><small>Turns applied</small><div><button id="undo">Undo</button> <button id="reset">Clear</button></div></div>
+<div id="path"></div><label for="keep">Keep for the observer</label><div class="controls"><select id="keep">
+<option value="all">Initial and all later bits</option><option value="later">All bits after turns</option>
+<option value="ends">Initial and last bits</option><option value="last">Last bit alone</option></select></div>
+<p class="note">Each turn uses the old profile v. If B(i,v) is 1, replace v by v ⊕ i. Otherwise v stays put. Read B(a,v) again.</p></section>
+<section class="card" id="outcome" aria-live="polite"><small>Does the record cover XY?</small><h2 id="answer"></h2><p id="why"></p><div id="summary"></div></section></div>
+<section class="card"><div class="line"><h2>Follow two origins</h2><button id="show">Show all 16</button></div>
+<p id="hint" class="note"></p><div class="scroll"><table id="matrix"></table></div>
+<p class="note">Green bits are retained. Gray bits are discarded. The rightmost column is the auditor’s original XY answer. The observer never receives it.</p></section>
+<section class="card"><h2>Read the results</h2>
+<details open><summary>Why does x followed by y work?</summary>
+<p>Write u = B(a,v) and dᵢ = u ⊕ B(i,v). A leaf turn swaps u and dᵢ and fixes the other two d values. The first x and y visits therefore display the old dₓ and dᵧ. Their disagreement is the old XY answer. On origins a and xz the readings are 011 and 010. The last turn changes only the second profile.</p></details>
+<details><summary>How can a turn that shows no change matter?</summary>
+<p>Try x → xy → x. The middle turn leaves u unchanged and swaps the meanings of x and y for later comparisons. The final x now shows what y would have shown. Two consecutive x turns alone undo one another.</p>
+<p>If all eight remote profiles can act, track earlier swaps xy, xz and yz as relabelings of future x, y, z. Leave xyz fixed. With the initial and all subsequent readings, recovery works exactly when the effective labels include x and y, or z and xyz. These are ways to analyze a given sequence. They do not prescribe a sequence.</p></details>
+<details><summary>What if the receiver keeps its own state?</summary>
+<p>With simultaneous exchange the receiver first offers x and ignores the initial reading. It enters state E. Both E and O offer y. A 1 swaps E and O, and a 0 preserves them. After meeting two it has the bit after x. After meeting three it has the disagreement of the two later bits. The third offer does not affect the bit already emitted at meeting three.</p>
+<p>The initial state, E and O suffice. No deterministic two-state receiver using the eight remote offers can store this answer in its state at any common meeting count from one fixed initial state. This is a property of the stated test. It supplies no stopping rule.</p></details>
+<details><summary>What is assumed?</summary><p>This is the binary shared-end model of Star.obl. Its four named generators compare by 0 with themselves and 1 with each other. The diagram records incidence. The full line model and its possible observations are a separate calculation. The controls simulate existing turns in JavaScript. The native checks are in Crossings.obl and Pairs.obl, with proofs in Remote.lean and Receiver.lean.</p></details>
+</section></main>
+<script>
+const names='o a x ax y ay xy axy z az xz axz yz ayz xyz all4'.split(' ');
+const el=id=>document.getElementById(id), pop=n=>n.toString(2).split('1').length-1;
+const B=(s,v)=>(pop(s)*pop(v)+pop(s&v))%2, T=(s,v)=>B(s,v)?v^s:v;
+let word=[2,4],showAll=false;
+const describe=w=>w.map(a=>names[a]).join(' → ')||'No turns';
+function solve(w,mode){
+ const keep=Array.from({length:w.length+1},(_,i)=>mode==='all'||(mode==='later'&&i>0)||(mode==='ends'&&(i===0||i===w.length))||(mode==='last'&&i===w.length));
+ const rows=names.map((name,v)=>{
+  const q=B(6,v),states=[v],bits=[B(1,v)];
+  for(const a of w){v=T(a,v);states.push(v);bits.push(B(1,v))}
+  return {name,q,states,bits,key:bits.filter((_,i)=>keep[i]).join('')};
+ });
+ let bad;
+ for(const i of [1,...rows.keys()]){const j=rows.findIndex(t=>t.q!==rows[i].q&&t.key===rows[i].key);if(j>=0){bad=[i,j];break}}
+ if(rows[1].key===rows[10].key)bad=[1,10];
+ return {rows,keep,bad,classes:new Set(rows.map(r=>r.key)).size};
+}
+const presets=[[],[2],[2,4],[4,2],[8,14],[2,6,2],[2,1,4]];
+function render(){
+ const mode=el('keep').value,{rows,keep,bad,classes}=solve(word,mode);
+ el('path').textContent=describe(word);
+ el('undo').disabled=el('reset').disabled=!word.length;
+ [...el('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(word.join()===presets[i].join())));
+ el('outcome').classList.toggle('fail',!!bad);
+ el('answer').textContent=bad?'Still ambiguous':'XY is determined';
+ let [r,s]=(bad||[1,10]).map(i=>rows[i]);
+ el('why').textContent=bad?'Origins '+r.name+' and '+s.name+' give the same retained record '+(r.key||'∅')+'. Their XY answers are '+r.q+' and '+s.q+'.':'Every pair of origins with different XY answers has different retained readings. For example, a gives '+r.key+' and xz gives '+s.key+'.';
+ el('summary').textContent=classes+' distinct records across 16 origins · '+keep.filter(Boolean).length+' of '+keep.length+' readings kept';
+ el('hint').textContent='Profiles along the path   ·   '+[r,s].map(t=>describe(t.states)).join('   /   ');
+ el('show').textContent=showAll?'Show two origins':'Show all 16';
+ const head=['Origin','Start',...word.map(i=>'After '+names[i]),'XY'];
+ el('matrix').innerHTML='<thead><tr>'+head.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+rows.filter(t=>showAll||t===r||t===s).map(t=>'<tr><td class="'+(t===r||t===s?'mark':'')+'">'+t.name+'</td>'+t.bits.map((b,i)=>'<td class="'+(keep[i]?'hit':'drop')+'">'+b+'</td>').join('')+'<td>'+t.q+'</td></tr>').join('')+'</tbody>';
+}
+function add(id,label,action){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{action();render()};el(id).appendChild(b)}
+presets.forEach(p=>add('presets',describe(p),()=>word=p.slice()));
+[2,4,8,6,10,12,14,0,1].forEach(a=>add('actions','+ '+names[a],()=>word.push(a)));
+el('reset').onclick=()=>{word=[];render()};el('undo').onclick=()=>{word.pop();render()};
+el('keep').onchange=render;el('show').onclick=()=>{showAll=!showAll;render()};render();
+</script></html>

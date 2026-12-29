@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One run, many futures · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153931;--green:#145543;--txt:#425e55;--edge:#cdd6c9;--sheet:#fffefa;--honey:#ffebc8;--rust:#803e06;--mono:ui-monospace,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#f5f3eb;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:26px 24px}
+header,.row,nav,footer,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,.small,.hint{font-size:11px;font-weight:720;letter-spacing:1.35px;color:#40665c;text-transform:uppercase}
+header{border-bottom:1px solid #bbc9be;padding-bottom:14px}
+h1,h2{font:normal 49px/1.08 Georgia,serif;letter-spacing:-1.4px;margin:21px 0 12px}
+h2{font-size:29px;letter-spacing:-.7px;margin:6px 0 10px}
+p{margin:8px 0 14px;color:var(--txt)}
+.intro{max-width:830px;font-size:17px}
+nav{justify-content:start;gap:0;margin:20px 0 15px;border-bottom:1px solid #bdccc3}
+button,select{background:var(--sheet);font:610 14px/1.3 system-ui,sans-serif;color:var(--ink);padding:10px 13px;border:1px solid #a5b8ac;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,select:hover{background:#e1f3e9}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c4782f;outline-offset:2px}
+nav button{border:none;border-radius:6px 6px 0 0;background:transparent;border-bottom:3px solid transparent;padding:12px 19px}
+nav button[aria-pressed=true]{background:#e2ece2;color:#16533e;border-color:#16533e}
+.grid{display:grid;grid-template-columns: minmax(0, .84fr) minmax(0,1.36fr);gap:15px;align-items:start}
+section{min-width:0;background:var(--sheet);border-radius:13px;border:1px solid var(--edge);padding:23px}
+code,.math,.bits,.name{font-family:var(--mono)}
+code{font-size:.95em}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}
+tr{border-bottom:1px solid #dfe5dc}
+th,td{text-align:left;height:50px;padding:5px 7px;line-height:1.25}
+th{font:600 13px/1.15 system-ui,sans-serif;color:var(--txt);height:36px}
+tbody th{font:500 15px var(--mono);color:var(--ink)}
+.fresh th:not(:first-child),.fresh td{text-align:center}
+.fresh th:first-child{width:40%}
+.bit{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font:600 15px var(--mono);width:27px;height:29px;margin:2px;border-radius:6px;background:#eef2ed;border:1px solid #c9d4c8;color:#51635d}
+.bit[data-v="1"]{background:#185645;color:white;border-color:#185645}
+.result{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#e3f2e8;color:#144636;font-size:14px}
+.result.warn{background:var(--honey);color:var(--rust)}
+.result.neutral{background:#eef1eb;color:#415d54}
+.focus{background:#fbf2e3;color:var(--rust)}
+.focus th,.focus td{color:var(--rust)}
+.note,.help{font-size:14px;color:var(--txt);margin:13px 0 0;line-height:1.5}
+#basics{margin-top:15px;border-top:1px solid var(--edge);padding-top:10px}
+#basics p{margin:6px 0}
+.actions{gap:6px;justify-content:start}
+.actor,#run,#example{color:#fff;background:var(--green);border-color:var(--green)}
+.actor{font:600 16px var(--mono);min-width:43px;height:41px}
+.actor:enabled:hover,#run:hover,#example:hover{background:#24785f}
+#run{height:41px}
+select{height:41px;padding:8px;min-width:96px;font:14px var(--mono)}
+.pair{display:flex;gap:5px;align-items:center}
+#word{display:block;padding:11px 0 10px;border-bottom:1px solid var(--edge);font:14px var(--mono);overflow-wrap:anywhere}
+#word strong{color:#3c655b;font:600 13px system-ui,sans-serif;margin-right:10px}
+#history th:nth-child(1){width:24%}
+#history th:nth-child(2){width:29%}
+#history .bits{overflow-wrap:anywhere;white-space:normal}
+#history td.name{font-size:15px;font-weight:500}
+#history tbody td:nth-child(2){overflow-wrap:anywhere}
+#history .bits .bit:first-child{box-shadow:inset 0 0 0 1px #fff8}
+#history .bits .bit:last-child:not(:first-child){outline:1px solid #577e69;outline-offset:1px}
+.line{margin-top:15px}
+.line button{font-size:13px;padding:9px 12px}
+footer{font-size:13px;color:var(--txt);border-top:1px solid #bdc9c1;margin-top:20px;padding-top:14px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:860px){
+main{max-width:620px;padding:18px 12px}
+.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+section{padding:16px}
+h1{font-size:39px}h2{font-size:27px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 12px}
+nav button{padding:10px 3px;font-size:13px}
+header,.small{font-size:10px;letter-spacing:1px}
+.fresh td,.fresh tbody th{height:40px}
+.intro{font-size:16px}
+}
+@media(max-width:500px){
+.actor{min-width:40px;padding:8px}
+.actions{gap:5px}
+#history th,.fresh th{font-size:12px}
+#history th,#history td{padding:5px 2px}
+#history td.name,#history tbody th,.fresh tbody th{font-size:13px}
+#history th:nth-child(1){width:25%}
+#history th:nth-child(2){width:32%}
+.bit{font-size:13px;width:22px;height:25px}
+#history td .bit{margin:2px}
+.line{gap:8px}.line button{font-size:12px;padding:9px 10px}
+}
+</style>
+<main>
+<header><span>Obelisk &nbsp; / &nbsp; Access</span><span>F8 · F15 · F22</span></header>
+<h1>Can one run tell them apart?</h1>
+<p class="intro">One of the starting profiles is hidden. You can only read its comparison with <code>p = a ⊕ b</code>. Try to identify the start by choosing a sequence of <code>produce</code> calls and keeping every reading.</p>
+<nav aria-label="Starting profiles">
+<button id="four" aria-pressed="true">Four starts</button>
+<button id="three" aria-pressed="false">Three starts</button>
+<button id="two" aria-pressed="false">Two parents</button>
+</nav>
+<div class="grid">
+<section>
+<div class="small">01 &nbsp; · &nbsp; Possible futures</div>
+<h2>Start fresh for each test</h2>
+<p id="prompt"></p>
+<table class="fresh" aria-label="Reading after each independent test">
+<thead><tr><th scope="col">Start</th><th id="f1" scope="col"></th><th id="f2" scope="col"></th></tr></thead>
+<tbody id="fresh"></tbody>
+</table>
+<p id="freshText" class="result"></p>
+<p class="note" id="suggest"></p>
+<div id="basics" class="note">
+<div class="small">Existing comparison rule</div>
+<p>The only positive basis pairs are <code>a,b</code> and <code>c,d</code> in either order. The comparison <code>B</code> extends by XOR.</p>
+<p>With actor <code>r</code> and target <code>x</code>, <code>produce(r,x)</code> returns <code>r ⊕ x</code> on a hit and zero on a miss. Zero stays zero.</p>
+</div>
+</section>
+<section>
+<div class="small">02 &nbsp; · &nbsp; One continuous run</div>
+<h2>Use the current target</h2>
+<p>Each choice acts on every possible current profile. Only the reading column is available to the observer. The other columns explain the calculation.</p>
+<div class="actions" aria-label="Apply one actor">
+<button class="actor" data-n="1">a</button><button class="actor" data-n="2">b</button><button class="actor" data-n="4">c</button><button class="actor" data-n="8">d</button><button class="actor" data-n="3">p</button>
+<div class="pair"><select aria-label="Any of the 16 actors" id="actor"></select><button id="run">Apply</button></div>
+</div>
+<div class="row line">
+<button id="example"></button>
+<div class="pair"><button id="undo">Undo</button><button id="reset">Reset</button></div>
+</div>
+<div id="word"></div>
+<table id="history" aria-label="Reading history for each original start">
+<thead><tr><th scope="col">Start</th><th scope="col">Current</th><th scope="col">Readings, initial first</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div id="live" aria-live="polite" aria-atomic="true">
+<p class="result" id="status"></p>
+<p class="note" id="why"></p>
+</div>
+</section>
+</div>
+<footer><span>Undo, reset and replay edit the experiment. They are outside the model.</span><a href="README.md">Open the study</a></footer>
+</main>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const names = ['0','a','b','p','c','a⊕c','b⊕c','p⊕c','d','a⊕d','b⊕d','p⊕d','c⊕d','a⊕c⊕d','b⊕c⊕d','p⊕c⊕d']
+const sets = {
+  four:{xs:[1,5,9,13],tests:[[4],[8]],word:[4,8],
+    suggest:'Try c first. Which two starts have the same readings and the same current target? Then try d on the result.',
+    why:'Any actor hits all four, two or none. Hitting all four translates them together and keeps their readings equal. Any miss kills at least two together. Even a choice based on every earlier reading cannot avoid this.'},
+  three:{xs:[1,5,9],tests:[[4],[8]],word:[7,8],
+    suggest:'Remove one candidate and try p ⊕ c followed by d. Their final targets alone are insufficient. Watch the readings accumulate.',
+    why:'The three starts are independent. A successful sequence can send just one remaining start to zero at each step. Try the replay.'},
+  two:{xs:[1,2],tests:[[1],[1,1]],word:[1,1],
+    suggest:'Try a twice in one run. The first use sends one parent to zero. The second use makes the surviving parent visible.',
+    why:'Both parents read 1 initially. No single production distinguishes them at this probe. Repeating a does.'}
+}
+let mode='four', word=[]
+function compare(r,x) {
+  return (((r&1)&&(x&2)?1:0)^((r&2)&&(x&1)?1:0)^((r&4)&&(x&8)?1:0)^((r&8)&&(x&4)?1:0))
+}
+const produce=(r,x)=>compare(r,x)?r^x:0
+const view=x=>compare(3,x)
+const bit=b=>'<span class="bit" data-v="'+b+'">'+b+'</span>'
+const nameWord=w=>w.map(i=>names[i]).join(' → ')
+function drawFresh(){
+  const s=sets[mode]
+  for(const [id] of Object.entries(sets)) el(id).setAttribute('aria-pressed',String(id===mode))
+  el('prompt').textContent='Each column shows the final reading after the actors named above it. Both columns begin from the original profile.'
+  el('f1').textContent=nameWord(s.tests[0])
+  el('f2').textContent=nameWord(s.tests[1])
+  el('fresh').innerHTML=s.xs.map(x=>'<tr><th scope="row">'+names[x]+'</th>'+s.tests.map(test=>'<td>'+bit(view(test.reduce((y,r)=>produce(r,y),x)))+'</td>').join('')+'</tr>').join('')
+  el('freshText').textContent='Every row is unique. These two possible experiments already separate all '+s.xs.length+' starts under F22.'
+  el('suggest').textContent=s.suggest
+  el('example').textContent='Replay '+nameWord(s.word)
+  el('actor').value=String(s.word[0])
+}
+function draw(){
+  const s=sets[mode]
+  el('word').innerHTML='<strong>Actors · '+word.length+'</strong>'+(word.length?nameWord(word):'No calls yet')
+  el('undo').disabled=el('reset').disabled=!word.length
+  const rows=s.xs.map(x=>{
+    let y=x,bits=[view(x)]
+    for(const r of word){y=produce(r,y);bits.push(view(y))}
+    return {x,y,bits,tape:bits.join('')}
+  })
+  const count=new Set(rows.map(t=>t.tape)).size
+  const lost=rows.filter(t=>rows.some(u=>u.x!==t.x&&u.y===t.y&&u.tape===t.tape))
+  el('rows').innerHTML=rows.map(t=>'<tr class="'+(lost.includes(t)?'focus':'')+'"><th scope="row">'+names[t.x]+'</th><td class="name">'+names[t.y]+'</td><td class="bits">'+t.bits.map(bit).join('')+'</td></tr>').join('')
+  let message=count+(count===1?' distinct history':' distinct histories')+' for '+rows.length+' starts. '
+  let style='neutral',why=s.why
+  if(lost.length){
+    style='warn'
+    message+='The highlighted starts have merged. No later choices can separate them all.'
+    why='Rows with identical readings and identical targets receive identical updates from here on. The original identity of the start is lost within each such group.'
+  }else if(count===rows.length){
+    style='';message+='The readings identify every starting profile.'
+    why='Compare the reading sequences from left to right. Even if two current targets are the same, an earlier difference between the readings still counts.'
+  }else if(mode==='two'&&word.length===1&&word[0]===1){
+    message+='Both new readings are zero, yet one target is still active.'
+    why='Use a again. The target p will become b and read 1. The zero target stays at zero.'
+  }else if(mode==='three'&&word.length===1&&word[0]===7){
+    message+='The first call isolates a ⊕ d.'
+    why='Choose d to separate the other two. Keep the previous readings.'
+  }else message+=word.length?'At least two starts still share their readings.':'All initial readings agree.'
+  el('status').className='result '+style
+  el('status').textContent=message
+  el('why').textContent=why
+}
+for(const id of Object.keys(sets)) el(id).onclick=()=>{mode=id;word=[];drawFresh();draw()}
+for(const btn of document.querySelectorAll('.actor')) btn.onclick=()=>{word.push(+btn.dataset.n);draw()}
+for(const [v,label] of names.entries()) el('actor').add(new Option(label,v))
+el('run').onclick=()=>{word.push(+el('actor').value);draw()}
+el('undo').onclick=()=>{word.pop();draw()}
+el('reset').onclick=()=>{word=[];draw()}
+el('example').onclick=()=>{word=[...sets[mode].word];draw()}
+drawFresh();draw()
+</script>
+</html>

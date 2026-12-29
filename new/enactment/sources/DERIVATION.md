@@ -1,0 +1,913 @@
+# .obl, derived
+
+One chain. Each step uses only the steps before it. The name in brackets is the Lean theorem in `checks/Obl.lean`. That file imports nothing. Lean 4.36 accepts all of it, with no gaps. Where a step was checked by exact count or by number instead, it says so.
+
+`+` is XOR, `·` is AND.
+
+## 0. How this is rooted in .obl
+
+Not all of this text has the same root. This table says which part has what.
+
+| Steps | Root in .obl | What is not from .obl |
+|---|---|---|
+| 1 to 5 | F1 to F9; the words `other`, `change`, `word` | That a price of order is read as `change`. The rule of `word` has the same product in its sign |
+| 6 | F18 and F19; `turn`, `braid` | |
+| 8 | F15 and F16; `covers`, `force` | |
+| 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean` | Entropy as a state with its copy, and distance |
+| 10, 11 | F21 and F22; sovereignty as in the Dec 8 Lean core | |
+| 12 | F16 | That the state fixes the next act. The register calls this A2 and leaves it out |
+| 19 to 28 | Only `word`, on more than one site. Since Dec 26: the amounts of one pair of inputs, and the cone, are counts (`obl/43-Amounts`, `checks/Amounts.lean`); for two sides, what each side alone sees and the one shared i that makes the rest knowable (`obl/44-TwoSides`); the link, both gaps, the sphere and the third axis of steps 19, 20, 21 and 25, as theorems about counts (`obl/45-Meeting`, `checks/Meeting.lean`); the three-way number, the floor, the triangle and the agreed unit of steps 21 and 25 (`obl/46-Three`, `checks/Three.lean`). the port, links composing and crossing of steps 22 and 23, and the group law of step 28 for any number of sides (`obl/47-Compose`, `checks/Port.lean`, `checks/Groups.lean`, `checks/GroupsAll.lean`). ; the axis counts of 25 and 26 for charges, for every number of wires, from `change` and the Arf invariant (`obl/48-Axes`, `checks/Axes.lean`, `checks/axes_checks.py`). and the mixed half of 26, by an elementary proof written out and checked, not Hurwitz (`checks/mixed_checks.py`). The one i of `word`: a theorem inside every group of i-wires; for all sites, one supplied group, which one launch keeps but does not make, and which two launches join by one meeting, as junction state of N − 1 bits (`checks/two_launches_checks.py`, `checks/record_meeting_checks.py`, `obl/49-SharedI`, `checks/GroupsAll.lean`, `checks/shared_i_checks.py`, `checks/launch_checks.py`) | **Most of it.** The table of amounts for two sides at once, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
+| 29 | "Two meet through a shared port"; `line`, `compose` | That the state is a pairing of ends |
+| 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
+| 31 | | The law is the known rule for asking a set of charges that are silent to each other. It is not in the register. Its "full state" is not shown to be the state of F22 |
+| 32, 33 | `turn` on one target | Ends built from pairs, and the counts |
+
+**A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
+
+**What no step here settles.** The register keeps two things open: A1, what interactions can happen, and A2, which one is enacted. For lines, `obl/10` to `obl/13` answer A1: two lines can interact exactly when they are other, and what it does is forced. `obl/14` to `obl/16` answer A2 for telling what is forced: the free side is the one that changes, and the order does not matter. When both sides are free, `obl/17` and `obl/18` keep both, and nothing has to pick. That something happens at all was decided by Billy on Dec 24 (F2 read as witnessed; see `obl/README.md`). A2 is open as to whether a side tells what it knows, and where it goes next. Step 12 and step 27 say which questions are free. They do not say that any of them is asked.
+
+**What is written in .obl itself.** The folder `obl/` has nineteen programs in the 32-word language, run through its own compiler and certified in Lean: 221 claims. They cover steps 1 to 6, 8, 10 to 12, 17, 24, 29, 30, 32 and 33, in part or whole, and the signs in 7, 20 and 25. **Where this text and those programs differ, trust the programs.** `obl/README.md` says what could not be written: amounts, and one state of two sides.
+
+`Obl.lean` has its own definitions. It does not import those of the repository. That the two agree is by reading, except where a program in `obl/` shows it.
+
+## 1. Start
+
+Two things are other: `D(a,b) = 1`. Otherness goes both ways, and a thing is not other to itself. That is the start. A few rules are put in later. They are listed near the end, under "What is put in".
+
+## 2. `other`
+
+Compare two answers. The comparison goes both ways, is silent on itself, and is not always silent. Only one rule does this: XOR. So `other` is not chosen. [`other_is_forced`]
+
+## 3. Is, isn't, both, neither
+
+Ask the pair about itself.
+
+| | against a | against b |
+|---|---|---|
+| a | 0 | 1 |
+| b | 1 | 0 |
+| a + b | 1 | 1 |
+| a + a | 0 | 0 |
+
+Four charges, closed under `other`. Nothing else can be made from the pair.
+
+## 4. The comparison of charges
+
+Let comparison respect `other`: `B(u+v, w) = B(u,w) + B(v,w)`. Then one pair that is other fixes the whole table:
+
+`B(u,v) = u₁·v₂ + u₂·v₁` [`comparison_is_forced`]
+
+## 5. `change`
+
+Write each charge as a swap and a mark. To join u and v, move the mark of u past the swap of v. The price is `u₂·v₁`. That product is `change`.
+
+- Join in one order: `u₂·v₁`. In the other order: `v₂·u₁`.
+- Their XOR is `B(u,v)`. [`order_is_otherness`]
+
+So `change` is what one order costs, and otherness is the difference between the two orders. **Two things are other exactly when their order matters.** Step 1 has come back as a result.
+
+The charge of the joined step is the same in both orders. Only one sign differs, and only when the two are other. [`orders_differ_by_one_sign`]
+
+## 6. The turn
+
+`T_a(x) = x + B(a,x)·a`
+
+- It undoes itself. [`turn_turn`]
+- It keeps every comparison. [`turn_keeps`]
+- When a and x are other, `T_a(x) = T_x(a)`: the same result whichever acts. [`same_result`]
+- A turn passes through a turn: `T_a T_b = T_c T_a`, with `c = T_a(b)`. [`crossing`]
+- On the four charges, a rule that adds no witness and keeps what is other can only be the turn, or nothing. [`idle_or_turn`]
+
+## 7. Superposition
+
+Give the swap X and the mark Z whole-number amounts. From step 5, `XZ = -ZX`. [`orders_differ_by_sign`]
+
+- `(xX + zZ)² = x² + z²`. A sum of questions is again a question. [`superposed_question`] (These are the questions whose two answers are at right angles. Step 30 has all of them.)
+- Two sums are other exactly when `x·u + z·w = 0`, at right angles. [`right_angles`]
+- Let `E = XZ`. Then `E² = -1`. [`square_is_minus`]
+- Pass Z through `p + qE`. The result is `(p² - q²)Z + 2pq·X`. [`pass_Z`]
+- That is one question again, and not a mix, only if p = 0, q = 0, or p = ±q. [`balanced`]
+- So the one true mix that carries questions to questions is `1 + E`. It takes Z to X, which is the turn. Twice, it takes Z to -Z. [`balanced_is_turn`]
+
+The turn of step 6 is the equal sum of "no step" and "step".
+
+## 8. The record and force
+
+A record r answers q exactly when equal records give equal answers. [`recover_iff`]
+
+At one record value, let m cases say yes and n say no.
+
+| m | n | |
+|---|---|---|
+| > 0 | 0 | Is |
+| 0 | > 0 | Isn't |
+| > 0 | > 0 | Both |
+| 0 | 0 | Neither |
+
+There is always one answer, and only one. [`force_unique`]
+
+## 9. Force and the sign are one measure
+
+Ask q, keep only the record, ask q again. The return fails by
+
+`(m + n)² - (m - n)² = 4mn` [`failure`]
+
+- Zero exactly when the answer is forced. [`forced_iff`]
+- Full exactly when m = n. [`balanced_iff`]
+
+So Is and Isn't are the clean return. Balanced Both is the full failure, and there the signed return, done twice, is `-1` (`obl_checks.py`, exact fractions, 1,500 cases). That is the E of step 7. Force measures how far a state is from a quarter turn.
+
+## 10. The expression
+
+An expression has a state S, puts something on a port, and takes what comes back:
+
+`put : S → Out`, `take : S → In → S`
+
+- **Markovian.** Two pasts that leave the same state have the same future. [`present_is_enough`]
+- "Same future" stays true after any reply, so it is itself a state. [`same_futures_step`]
+- No record that is enough can keep less. [`least_state`]
+- **The sign is in the state.** After one `1 + E`, the odds of the two starts are alike. After two, the starts are told apart. A rule on the odds alone takes alike to alike. [`odds_look_alike`, `difference_returns`, `odds_are_not_the_state`]
+
+## 11. The meeting
+
+Two expressions on one port. Each takes what the other puts.
+
+This step is the case where what is put is forced. Step 20 has the other case.
+
+Exchange one of them for any expression with the same future at the port. The other goes through exactly the same states, for any number of meetings. [`inside_stays_inside`]
+
+So the inside never crosses. Only what is put on the port does.
+
+## 12. The next step
+
+An expression holds the set U of cases still open to it. A reply to q closes the cases that disagree.
+
+**Which questions are steps?** Exactly the free ones. If U forces q, the reply changes nothing. If U leaves q at Both, every reply changes the state. [`step_iff_free`]
+
+So the present state itself says which steps there are. Nothing outside it is needed.
+
+**In what order?**
+
+- Two questions: the order does not matter. Both orders leave the same state. [`questions_commute`] Asking again adds nothing. [`question_once`]
+- Two turns: the order matters exactly when the two are other. [`order_matters_iff`]
+- Two signed steps: the two orders give the same charge, and differ by one sign exactly when they are other. [`orders_differ_by_one_sign`]
+
+So, for a given set of steps, order is a real choice only between steps that are other.
+
+- Joined signed steps: the order leaves one sign, and step 10 puts that sign in the state.
+- Turns: the two orders end in different places. The order is then a difference in what is done. It is fixed by the state of the expression that does it, because `put` is a function of S: one state, one next step.
+
+**No selector is needed above the expressions, if the state fixes what is put.** That is an assumption here (step 10). Free or forced is read from the state. Order between silent steps changes nothing. Order between steps that are other is part of the state that makes them.
+
+## 13. The cone
+
+Write a state in amounts: the whole t, and how far it leans on Z and on X, as z and x. For m yes and n no on Z: `t = m + n`, `z = m - n`, `x = 0`.
+
+`gap = t² - x² - z²`
+
+- For counts, the gap is `4mn`. That is the failure of step 9. [`gap_is_failure`]
+- No direction gets a negative weight exactly when `t ≥ 0` and `gap ≥ 0`. [`cone`]
+
+That region is a cone. Nobody drew it. It is what "no negative weight" means.
+
+- **On the surface** the gap is 0. One single direction is a line on the surface. [`ray_on_cone`]
+- **On the axis** x = z = 0, and every question is balanced.
+
+The weight that one direction gives to another is the square of their overlap. [`overlap_squared`]
+
+## 14. Right angles
+
+Two questions are other exactly when they are at right angles (step 7). Inside the cone this has a result:
+
+**If the state fully forces one of them, it is exactly balanced on the other.** [`forced_then_balanced`]
+
+So two questions that are other can never both be forced. Certainty about one is an open bit on the other.
+
+## 15. The geometry is not flat
+
+Two things can be done to a state without opening it.
+
+- **Turn:** pass it through `p + qE`. The gap keeps its size against the whole. [`turning_keeps`] The balanced one is a quarter turn of the disk. [`quarter`]
+- **Evidence:** join an independent reply to the same question. The counts multiply: `(m·m', n·n')`. [`evidence`] This pushes the state toward the surface and keeps the form. [`push_keeps`]
+
+Turns and pushes together keep `t² - x² - z²`. That form is all the geometry there is. Distance follows from it:
+
+- From the centre, the distance to a state is half the log of its odds, `½·log(m/n)`. Evidence adds along it.
+- The surface is endlessly far away. No finite amount of mixed evidence forces an answer.
+- Two leans at right angles give `cosh c = cosh a · cosh b`, and not `c² = a² + b²`. So the space curves inward.
+
+(The three lines on distance are checked by number in `geometry_checks.py`. The forms are proved.)
+
+## 16. Entropy
+
+Take a state and an independent copy of it. Compare them with `other`. Of `(m+n)²` pairs, `2mn` differ.
+
+**Twice that is the gap.** [`gap_is_self_otherness`]
+
+A thing is not other to itself (step 1). A state can be other to its own copy, and the amount is its entropy. It is zero when the answer is forced, and greatest when balanced.
+
+Counting says the same. The m yes and n no can be arranged in `(m+n)!/(m!·n!)` ways. That is 1 exactly when the answer is forced, and most when balanced. Its log is the number of bits. Taken per case, for many cases, the gap and the bits agree at both ends. In between they are different measures.
+
+**Wear.** Compare two independent states with `other`, and their leans multiply. [`leaning_multiplies`] Do it k times and a lean z, as a share of the whole, becomes `z^k`. Unless the lean is full, that is exponential decay to one whole bit, with no clock in it.
+
+So the two ways to join pull apart: evidence adds distance from the centre, and `other` wears it down.
+
+## 17. The arrow
+
+Turns and evidence keep the form. Dropping the lean on X does not:
+
+`gap after = gap before + x²` [`forgetting`]
+
+It can only grow, and it stays the same only if there was nothing to drop. **Forgetting is the only step here that opens a state.** That is the one-way step.
+
+## 18. The cone and the cylinder
+
+Now hold a record r, and ask q through it. Three amounts add up to one whole:
+
+`d² + U + V = 1`
+
+- d: how far q leans before you look.
+- V: what the record tells. It is a sum of squares. [`told_part`]
+- U: what stays hidden. It is the gap at each record value, added up. [`hidden_part`]
+
+Put `h = 1 - d` and `r² = d² + U`. Then every record lies in
+
+`1 - h ≤ r ≤ 1`
+
+- **`r = 1 - h`, the cone:** U = 0. The record forces the answer everywhere.
+- **`r = 1`, the cylinder:** V = 0. The record tells nothing.
+
+| Place | r | h | |
+|---|---|---|---|
+| Apex | 0 | 1 | balanced before, fully told: one whole bit is told |
+| Base rim | 1 | 0 | forced before you look |
+| Upper rim | 1 | 1 | balanced, and nothing told: one whole bit is hidden |
+
+The upper rim is maximum entropy given the record. By step 9 it is where the signed return, done twice, is `-1`. **The quarter turn lives where the record is blind.** Apex and upper rim have the same open question. They differ by one bit of record.
+
+(The region, and both edges, are checked in exact fractions on 3,000 random records.)
+
+## 19. Two at once
+
+Steps 19 to 28 give each side its own wires, silent to the other side's, and let any two sides ask a joint question. Step 29 says what makes that possible, what it costs, and where it does not hold.
+
+Give each side of a meeting its own pair: X₁, Z₁ and X₂, Z₂.
+
+- On one side, X and Z are other. [`one_side_other`] Asked jointly, `X₁X₂` and `Z₁Z₂` are silent to each other. [`joint_silent`] So both can be forced together.
+- One side's "both" squares to `-1`. Alone, it is not a yes-or-no question. [`both_alone`] Joined with the other side's "both", it squares to `+1`. [`both_together`] **It can be asked only at the meeting.**
+
+Take the state where the two bits agree, in equal amounts.
+
+- `X₁X₂` and `Z₁Z₂` are both forced. [`shared_forced`]
+- Each side alone is exactly balanced on its own X and Z. [`each_side_balanced`]
+
+The meeting is on the cone, and each side is on the axis. Entropy is 0 for the two together, and one whole bit for each. **So the state of a meeting is more than the two states side by side.** What is forced belongs to neither side.
+
+Nor was it there before. Join the joint questions in two ways. Both give "both together", with opposite signs. [`two_ways`] No list of answers written down beforehand can do that. [`no_list`] The answer comes from the meeting.
+
+## 20. Sovereign, and joined
+
+How can each side be private when the two together hold something? Write the state of the meeting as a table of amounts `f(a,b)`: a is side 1, b is side 2.
+
+**Each side has its own numbers.** Side 2 alone can find out only the sums over a. That is its private state.
+
+- Side 1 may do any step that can be undone. None of side 2's numbers change. [`alone_changes_nothing_there`]
+- Side 1 may ask itself and keep the reply. Side 2's numbers do not change until the reply crosses. [`asking_there_shows_nothing_here`]
+
+So sovereignty holds for joint states too. Nothing done on one side shows on the other.
+
+**What they hold together is one number.** Let
+
+`link = f(0,0)·f(1,1) - f(0,1)·f(1,0)`
+
+- The gap of side 1 and the gap of side 2 are both `link²` (`4·link²` in the scale of step 13). [`same_gap`] What is open for one is open for the other, by the same amount.
+- `link = 0` exactly when the joint state is just the two states side by side. [`beside_no_link`, `no_link_beside`]
+- Neither side can change the link by a step that can be undone. [`alone_keeps_link`]
+- Asking breaks it. Once one side asks itself and keeps the reply, no link is left. [`asking_breaks_link`] The other side cannot see that this happened.
+
+So, when the two together are one table and nothing else is involved, the entropy of each side is exactly what it holds jointly with the other.
+
+**A link is made only at a port.** The meeting is `other`, done across it: b becomes `other(a,b)`. Take two sides that are not yet linked, u and v. After the meeting,
+
+`link = u₀·u₁·(v₀² - v₁²)` [`meeting_links`]
+
+- **If side 1 is forced** (u₀ or u₁ is 0), there is no link. Its answer crosses as a plain message. [`message`] This is the put and take of steps 10 and 11.
+- **If side 1 is free,** its free question does not cross as an answer. It becomes a link, unless side 2 is already fully on X. [`shared_is_made`]
+- **If side 2 is forced on X,** side 2 stays as it was, and side 1 takes the sign. [`acts_back`]
+- The same meeting done again undoes itself. [`across_twice`]
+
+So put and take are the case where what is put is forced. Links are the case where it is free. Force decides which one a meeting is.
+
+**Which side acts on which?** The one step carries X from side 1 to side 2, and Z from side 2 to side 1. [`both_directions`] Both directions are in the same meeting. Which one you see depends on which question you ask, and the two questions are other.
+
+**What two sides hold together is the four charges.** Start from the shared state. Side 1 alone puts a charge on it: is, isn't, both or neither.
+
+- The four results are fully apart. [`four_apart`]
+- `X₁X₂` and `Z₁Z₂` read which charge it is. [`read_together`]
+- Each side alone finds the same numbers for all four: exactly balanced. [`seen_by_neither`]
+
+Two whole bits are there, and neither side has any of them. Step 3 has come back: the four charges of one pair are the four ways two sides can be joined.
+
+**A full link lets nobody else in.** If both joint questions are forced, whatever a third party holds stands beside the pair and is not linked to it. [`full_link_is_exclusive`]
+
+**So the two fit.** The private state is what a side can find out alone, and no act elsewhere touches it. The joint state is what only a meeting can find out. Neither side can read it or make it alone. Either side can lose it, by asking.
+
+It also says what must be kept. If two sides will never meet again, their private numbers are enough for every future. If they can meet again, the link must be kept too, because the next meeting can use it. State depends on the meetings that are still possible.
+
+## 21. Three sides, and more
+
+Now `f(a,b,c)` is the state of three sides. Sides 1, 2 and 3 each keep their own numbers.
+
+**One side against all the rest.** List every case of the others together. The gap of one side is the sum of its squared links over every two of those cases. This holds for any number of others. [`gap_is_links`] So a side with no gap is linked to nobody. [`closed_is_unlinked`] **To be forced is to stand alone.**
+
+**How the gap is shared out.** Let `p₁₂` be the lean of sides 1 and 2, together, on "both together": their link, added up over side 3's two answers.
+
+`gap₁ = p₁₂² + p₁₃² + T`
+
+- `p₁₂²` is held with side 2, `p₁₃²` with side 3. T is held only with the two at once. Nothing is left over. [`shared_out`]
+- T is one number, and it is the same from every side. [`three_way`]
+- No side can change T alone, by a step that can be undone. [`alone_keeps_three`]
+- When two sides meet, the third keeps its own gap. [`others_meet`]
+
+**The two ends.**
+
+| State | p² with each | T | gap |
+|---|---|---|---|
+| One free answer on all three wires | 0 | 1 | 1 |
+| Exactly one of the three is yes | 1 | 0 | 2 |
+
+In the first, everything is three-way, and no two are linked by themselves. In the second, everything is in pairs. [`port3_is_three_way`, `one3_is_in_pairs`]
+
+**The third side decides the link of the other two.** Let side 3 ask along the direction (u,v). The link left between 1 and 2 is
+
+`link₀·u² + m·u·v + link₁·v²` [`link_after_asking`]
+
+T is `m² - 4·link₀·link₁`, which tells how many directions make this zero. So T says which questions of side 3 unlink the other two:
+
+- `T > 0`: two directions do.
+- `T = 0`: one direction does, or all do.
+- `T < 0`: none does. [`cannot_unlink`] This is for the two axes X and Z only. Step 25 adds the third axis, and then one always does.
+
+**The triangle.** `gap₃ ≤ gap₁ + gap₂`. [`two_plus_two`] So the three gaps are the squared sides of a triangle with no angle past a right angle. The angle at side 3 is a right angle exactly when sides 1 and 2 are left unlinked, whatever side 3 asks. [`right_angle_iff`] **Right angle means nothing between them, here too.**
+
+**A state made of `change`.** T can be below zero. Then the pair parts add up to more than the gap: they overlap. Step 25 settles this. Take equal amounts, and let the sign be the `change` of every pair:
+
+`sign = a·b + b·c + a·c`
+
+Then "both together" is forced on all three pairs at once. [`both_on_every_pair`] So one joint question can be forced for every pair of the three. A full link cannot: it needs both joint questions forced, and that shuts everyone else out (step 20).
+
+## 22. A port with many wires
+
+A port holds one answer. Put a free answer on it.
+
+- One more wire joins by one more `other`. [`wire_joins`]
+- One wire asks X: the rest are still one port. For one of the two replies, it has a mark on one wire. [`ask_X_keeps_port`, `ask_X_other_reply`]
+- One wire asks Z: the port ends, and every other wire is forced to the same answer. [`ask_Z_ends_port`]
+- With three wires or more, any two of them always agree, and still hold no link. (Counted for 3 to 8 wires.)
+
+So a port gives plain agreement to any two, and holds the rest in all of them together. **What a wire asks decides if the port lives.**
+
+**A free answer cannot be copied.** If `other` onto a blank wire gave two copies side by side, the answer would have to be forced. [`no_copy`] A forced answer can be copied to any number of wires. A free one is only shared.
+
+## 23. Links compose, and questions cross
+
+A is linked to B with charge u. B is linked to C with charge v. A and C have never met. B asks its own two wires together, and finds the charge w.
+
+**Now A and C are linked, and the charge is `u + v + w`.** [`links_compose`]
+
+Links compose by `other`. The rule that compares two answers is the rule that joins two links.
+
+- Until w crosses, A and C see nothing new. Their joint cases are even. [`no_link_without_the_message`]
+- w is forced once B has found it, so it can cross as a plain message.
+
+The same step carries a free question. Side 1 holds any free question q, and one end of a link with charge u. It asks the two together and finds w. **Side 2 then holds q, turned by `u + w`.** [`crosses_whole`] When w arrives, it undoes that by the same charge again, up to one common sign. [`carry_back`] Side 1 never learns q: all four findings carry the same weight, whatever q is. [`finding_tells_nothing`]
+
+So sovereign sides can pass things in these ways:
+
+| What crosses | What is enough | What is left at the port |
+|---|---|---|
+| A forced answer | one message | nothing |
+| A free question, whole | one full link and two message bits | nothing |
+| A link to a third side | two links and two message bits | nothing |
+
+Links are used up. Messages are plain, forced and copyable. No one stands above and picks: each side acts on its own wires, and only forced answers cross.
+
+## 24. What a side must keep
+
+This step is read from steps 20 to 23. It is not a separate theorem.
+
+Each side keeps its own numbers. The meetings that are still possible decide what else must be kept.
+
+- No more meetings with anyone: its own numbers are enough.
+- It can meet one other again: that link.
+- Three can meet: the pair links and the three-way part.
+- It can meet someone it never met: its links to those between them, because links compose.
+
+That is still Markovian. The present state is enough, and nothing about the past beyond it is used. But the present state of several sides is not a list of private states. Part of it is held only between them.
+
+## 25. The third axis
+
+X and Z are two axes. "Both" is the third charge, and it squares to `-1`. Why, and where is its axis?
+
+**Why `-1`.** The sign of a square is the `change` of a charge with itself, `u₁·u₂`. A swap pays nothing, a mark pays nothing, and "both" pays one. [`square_is_own_change`]
+
+**One side alone has no third axis.** To make the square `+1`, "both" needs a unit: something that commutes with everything on that side, and squares to `-1`.
+
+- What commutes with X and Z on one side is a plain amount. So there is no unit there. [`no_unit_alone`]
+- What is other to X and Z on one side is an amount of "both". Its square is never above zero. [`no_third_alone`]
+
+**The unit is the other side's "both".** It commutes with all that side 1 has, and it squares to `-1`. [`the_unit`] Nothing new is put in. So the third axis is
+
+`Y = both₁ · both₂`
+
+It is a yes-or-no question, and it is other to X and to Z. [`third_axis`] With that unit there is only one such axis. [`third_axis_unique`] **The third axis exists only at a meeting.**
+
+**The sphere.** Take one side and one partner wire. Let x, y, z be the leans on X, Y, Z.
+
+`x² + y² + z² = t²`, always. [`sphere`]
+
+So the whole is always on the surface. And the gap of step 13 has a name:
+
+`gap = t² - x² - z² = y²`, with `y = 2·link` [`gap_is_third`]
+
+**What a side has open is its lean along the third axis.** The gap, the entropy and the link are that one lean. The disk of step 15 is the shadow of the sphere, as one side sees it. A side alone can find the size of y, and never its sign. [`hand_is_hidden`]
+
+**Three turns.**
+
+- A side's own turn goes around the third axis. It trades x and z, and y stays. [`own_turn`]
+- The other two turns need the partner. They trade x or z for y. [`meeting_turns`]
+
+So a meeting is what moves a state between "leaning" and "linked". That is step 20 again, now as a turn of the sphere.
+
+**No one has to hold the unit for all.** Two sides can have two different partners, and so two units. If "both together" is forced to `-1` on the two partners, the two units act as one on that state.
+
+Any number of sides can do this among themselves. Give every case the same amount, with the sign that `change` pays on every pair. Then "both together" is forced to `-1` on every two of them. [`agreed_unit`] **That is what the state made of `change` in step 21 is: one unit, agreed by all and held by none.** No common clock or outside mark is needed.
+
+**The three-way number is settled.** Let side 3 ask along the third axis. What is left between sides 1 and 2 has squared size `p₁₂² + T`. [`after_third_question`] So T is never less than `-p₁₂²`. [`three_floor`]
+
+| | true pair share | three-way share |
+|---|---|---|
+| `T ≥ 0` | `p²` | `T` |
+| `T < 0` | `p² + T` | `-T` |
+
+The shares add up to the gap in both rows, and none is below zero. [`shared_out`, `shares_settled`] The overlap of step 21 is gone. T below zero meant that part of the "pair" lean was not a link, but the agreed unit. In the state made of `change`, the true pair share is 0. [`paid_has_no_pair`]
+
+(That the true pair share is the least that side 3 can leave, over all its questions, is checked by number in `third_axis_checks.py`. It is not proved.)
+
+**More partner wires, more axes.** Count the questions that are all other to each other, X and Z among them:
+
+| Wires, with its own | Axes | Gap is |
+|---|---|---|
+| 1 | 2 | 0 |
+| 2 | 3 | 1 square |
+| 3 | 5 | 3 squares |
+| 4 | 9 | 7 squares |
+
+Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires, and the counts: `third_axis_checks.py`, exact.) So "the third axis" is what one partner wire gives. More partners give more axes, and up to four wires the gap is their squares added up. Step 26 shows that this stops there.
+
+## 26. Where the sphere stops
+
+Call a set of questions that are all other to each other, with X and Z among them, a **frame**. A frame is **full** if the squares of its leans add up to t² for every state. One to four wires have a full frame. **Five wires or more have none.** `change` is the reason.
+
+**What a full frame needs.** Every axis swaps some of the wires. Take a state with only two cases, in equal amounts: side 1 says no in one and yes in the other, and the partners differ by a pattern s.
+
+- X, Z and the other axes can lean on it only if their swap takes one case to the other. So the only axis that sees this state is one with the swap pattern s.
+- So a full frame needs an axis for every pattern s on the partner wires. With n wires that is `2ⁿ⁻¹` axes, and Z.
+
+**What `change` allows.** The axes are questions, so each has zero `change` with itself. Add several together, and the `change` of the sum is one for each pair that is other. [`own_add`]
+
+Suppose the swaps of the added axes cancel. Then only marks are left, and marks alone pay no `change`. [`marks_pay_nothing`] So the number of pairs must be even.
+
+- Take X and five more axes, with swaps that cancel. Six questions have 15 pairs. 15 is odd. **So six such axes cannot be.** [`six_cannot`]
+- With four partner wires there are such patterns: swap wire 1, wire 2, wire 3, wire 4, and all four. They cancel.
+- More partner wires still have those five patterns.
+- With one, two or three partner wires, the sets of patterns that cancel have 3, 4 or 7 members. With X that is 4, 5 or 8 questions: 6, 10 or 28 pairs. All are even, so nothing stops it, and step 25 has the frames.
+
+So the full frame ends at exactly four wires. (`stop_checks.py` solves the conditions for 1 to 8 wires and agrees.)
+
+**Mixed axes do not help.** The proof above is for axes that are charges. An axis can also be a mix of charges with amounts. Let `N = 2ⁿ⁻¹` be the number of cases of the partners. A full frame then gives `N - 1` quarter turns on the partners, all other to each other. Multiply them in every way. Half of the products, `2ᴺ⁻²`, must be independent of each other, and there is room for only `N²`.
+
+| Wires | N | `2ᴺ⁻²` | `N²` | |
+|---|---|---|---|---|
+| 4 | 8 | 64 | 64 | fits exactly |
+| 5 | 16 | 16,384 | 256 | impossible |
+
+(This part is an argument on paper, not in Lean. The result is known in mathematics as Hurwitz's theorem: sizes multiply only in 1, 2, 4 and 8 dimensions.)
+
+**What stops, and what does not.**
+
+- The number of axes does not stop. The most found for 5, 6, 7 and 8 wires is 10, 11, 13 and 17. A full frame would need 17, 33, 65 and 129.
+- Links do not stop. One side can be linked with any number of others, and its gap is still the sum of its squared links (step 21).
+- For any one state, one third axis is always enough, with any number of others. [`one_axis_per_state`] Two answers can use up only one quarter turn's worth of partner.
+- What stops is **one frame for all states**. From five wires on, whatever frame is held, some state has an open part that the frame misses. If the axes are charges, some state is not seen by the frame at all. With five wires and the ten axes found, seven patterns are unseen.
+
+So past four wires no fixed set of mutually other questions is enough. Which question is useful depends on the present state. Step 27 says how far the state picks it.
+
+## 27. Which question
+
+Take one side and its partner wire, with leans x, y, z and whole t.
+
+**A state is a question.** Add the axes in the amounts of the state's own leans: `xX + yY + zZ`. That question answers yes on the state, with certainty. [`state_is_its_question`] So the state and the question it forces are the same thing, written twice. Every other question is open by the angle between them.
+
+**Two kinds of question.** Side 1 has its own questions, along X and Z. The meeting has one question, Y, that is other to all of them.
+
+- The best own question is the one along the side's lean. Its openness is `y²`.
+- The openness of Y is `x² + z²`.
+
+**Together they are always the whole, t².** [`open_trade`] What is closed to one kind is open to the other.
+
+**What each does.**
+
+| Ask | What is left, for any state and any reply |
+|---|---|
+| an own question | no link [`own_question_unlinks`] |
+| the meeting question | a full link [`meeting_question_links`] |
+
+And each opens the other. With no link, Y is exactly balanced. With a full link, every own question is exactly balanced. [`each_opens_the_other`]
+
+So there is a beat of two: an own question cuts the link and opens the meeting. The meeting makes the link and opens the own questions. **After the first step, each change from one kind to the other is one whole open bit.** And because the two add up to t², there is always an open question. A state with a partner cannot run out of steps. Nothing outside has to start the next one.
+
+**What the state picks, and what it does not.**
+
+- It picks the kind. Y is no step when the link is full, and the question along the lean is no step when there is no link.
+- It picks one own direction, if it has a lean. Asking along the lean is the only own question that leaves the side's own numbers as they are. Any other adds the square of the lean at right angles to the gap. [`along_the_lean`]
+- With a full link there is no lean, and the state picks no direction. All own questions are the same to it.
+
+**The direction is then the side's own.** Whichever way it asks, the other side's numbers do not change. [`choice_is_private`] The other side is left along that same direction, and cannot tell until a message crosses. [`same_direction_there`] So the one thing the joint state does not fix is a thing that only the side itself holds. I read that as sovereignty: it needs no rule from above, and it breaks no rule.
+
+This corrects a stronger claim at the end of step 26. The state does not always name one question. It names the kind, and the rest is private.
+
+**A third joins.** Sides 1 and 3 have a full link. Side 2 stands alone. Sides 1 and 2 ask the meeting question. Now no two have a pair link of their own, and everything is three-way: one unit, agreed by all. [`a_third_joins`]
+
+**One leaves.** In that state, side 3 asks itself, along any direction. The other two are left with a full link, whatever the direction. [`one_leaves`] With more sides, they can leave one by one, and every two that remain still agree fully. (Checked by exact count for 3 to 7 sides, in `step_checks.py`.)
+
+So the agreed unit is a group that others can join and leave by their own questions. The plain port of step 22 is not like that: one wire that asks Z ends it for all.
+
+## 28. Many partners at once
+
+Now there is any number of sides. Each step is one of the two kinds of step 27: a side asks itself, or two sides ask the meeting question. This step gives one law for all of it.
+
+**Groups.** Call two sides joined if their meeting question is forced. If 1 is joined to 2, and 2 to 3, then 1 is joined to 3. So the sides fall into groups. A side alone is a group of one.
+
+**A group has one number.** It is `p + qE`, with `E² = -1`: the number of step 7. A side alone has it too: p and q are the amounts of its two answers. [`alone_is_a_group`]
+
+- Each member has a hand, `+` or `-`: which way round it holds the unit.
+- To read the amount of a case, add the hands of the members that say yes. Turn the number by that many quarters. Take the first part.
+- The turn of any one member is the turn of the whole group. [`one_turn`]
+
+**So a group of any size has the same kind of state as one side.** Many joined sides are one side at the next port. Nothing in the law asks how many are inside.
+
+**The law.** z and w are the numbers of two groups. `w̄` is `p - qE`.
+
+| Step | What happens | Number |
+|---|---|---|
+| Two groups meet, one reply | they become one group | `z·w` [`groups_join`] |
+| Two groups meet, the other reply | the same, with the hands of the second turned over | `z·w̄` [`groups_join_over`] |
+| Two of the same group meet | nothing: it is forced, so it is no step | z [`forced_inside`] |
+| A member asks itself, along w | it leaves with w, and the rest stay one group | `z·w̄` [`member_leaves`] |
+
+**Meeting multiplies. Leaving divides.** A number `p + qE` has a size and an angle. So angles add when groups meet, and subtract when a member leaves. For the other reply, turn the second group over, or turn the leaver's angle by a quarter.
+
+**Nothing is lost.** Put together what left and what stayed, and it is the same number, up to size. [`number_kept`]
+
+**Every real step is one whole bit.** When two groups meet, the two replies have equal weight. When a member leaves a group of two or more, the two replies have equal weight. [`always_balanced`] The number never tips a reply. Only a side alone has a lean of its own.
+
+**The number is held by all and by none.** In a group of two or more, each member alone is exactly balanced. The number shows only in all the replies together: each one that leaves takes its angle off, and the last one alone leans by what is left.
+
+**Order is local.**
+
+- Meeting questions never disturb each other, even when they share a side. The order in which groups join does not change the number. [`joining_order`]
+- A side's own question does not disturb the meetings of others.
+- A side's own question and its own meetings are other. There order matters. [`order_is_local`]
+
+**So the only order there is, is each side's own order between asking itself and meeting.** Steps with no side in common have no before and after. There is no common clock, because there is nothing for one to order.
+
+**How a group moves with no one directing it.** Each side makes its own steps, in its own order. Each step reads only the numbers of the groups it touches. Everything else stands still. The whole state is one number for each group and one hand for each side. The full table for n sides has `2ⁿ` amounts, and it is not needed.
+
+That is the Markovian state of the whole, written short. (`group_checks.py` walks 840 random steps with 2 to 6 sides, and keeps the full table beside the short record. They agree after every step.)
+
+**How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it. Step 31 has the law for those too.
+
+## 29. The meeting, from the shared port
+
+A word first. In this step, "port" means an **end** of a line. Step 30 finds the port that lies on the boundary itself. The two are not the same, and step 30 says how they fit.
+
+Start again from ports. A **line** is a pair of ports. A side holds some ports, and its own lines are the pairs of ports it holds.
+
+**Other and fusion.** Two lines are other exactly when they share one port. Fusion is `other` on the ports: the shared port cancels, and the outer ports stay. `AC + CB = AB`. [`shared_port_is_other`] Lines that share no port are silent. [`no_shared_port_is_silent`]
+
+**Step 1 was already a meeting.** Side 1 holds A and C. Side 2 holds C and B. They share C.
+
+| Charge | Line | Whose |
+|---|---|---|
+| a | AC | side 1's |
+| b | CB | side 2's |
+| both | AB | neither's: its two ports are held by two different sides |
+| neither | none | |
+
+So the four charges of step 3 are what one shared port makes of two sides. Steps 3 to 9 and 13 to 18 can be read as this one meeting.
+
+**Why two sides can meet.** Let the two sides fuse any number of their own lines.
+
+- With no port in common, no line across is ever made. [`no_port_no_crossing`]
+- With one port c in common, every line across is made: `pc + cq = pq`. [`port_makes_crossing`]
+
+**So two sides can meet directly exactly when they share a port.** This is now a result, and not something put in. (A third side that shares a port with each can still join them, because links compose.)
+
+**Two kinds of port.** AC and CB are questions, and their fusion AB is a quarter turn (step 7). For that, A and B must be of one kind, and C of the other. A line between unlike ports is a question. A line between like ports is a turn. (`port_checks.py`, every pair of 6 ports.) The turn by a line exchanges its two ports, and does nothing else. So a line always stays a line. [`turn_exchanges`]
+
+Step 30 shows what the two kinds are: an end of one kind lies in the exterior field, and an end of the other kind lies in the interior field.
+
+**The state is a pairing.** Let all the forced questions be lines. Then every port is in exactly one of them: each port has one partner.
+
+- p with its partner is forced. p with any other unlike port is exactly balanced: one whole bit.
+- Ask the line pq, where p was with r and q was with s. Now p is with q, **and r is with s**. [`rewiring`, `silent_stays`]
+- It stays a pairing, always between unlike ports. [`stays_a_pairing`, `stays_unlike`]
+- All other ports stand still. [`rest_stands_still`]
+
+That is the whole law of the step: **ask a line, and partners change.** The fusion `pr + qs` is silent to pq, so it is kept, and that is why r and s find each other. (`port_checks.py` walks 384 random steps on the full table of amounts, with 4 to 10 ports. The state is the pairing after every step, and every real step is one whole bit.)
+
+**How a link is made.** Side 1 takes c: p is with c. Then side 2 takes c: q is with c. Now p, inside side 1, is with q's old partner, inside side 2. [`two_takes`] Two takes of one port, and there is a line across. Neither side asked anything about the other. If they share no port, and start with no line across, they can never make one by their own lines. [`stays_apart`]
+
+**What of steps 19 to 28 comes back, and what changes.**
+
+| Earlier | From the shared port |
+|---|---|
+| A link is made only at a port | Now proved. It takes two takes of one shared port |
+| Links compose | Comes back: a side asks a line on two of its ports, and the partners of those ports, wherever they are, become partners |
+| One whole bit for each real step | Comes back |
+| The rest stands still, and no common clock | Comes back |
+| The beat of two | Comes back as **who holds the port**. While 1 holds c, 2's line to c is open, and the reverse |
+| Nothing one side does shows at the other | Changes. It holds for lines off the shared port. A take of the shared port does show: that is the contact |
+| The only order is each side's own | Changes. Two takes of the same port by two sides are other, so their order matters too |
+| Any two sides can ask Y | Falls. They need lines across, and those need a shared port |
+
+**What Y costs.** Y is on four ports, two of each side, all of one kind. Lines alone never force it: every partner is of the other kind, so those four ports never close among themselves. To ask it, two lines across are spent. Each side asks one question on four of its own ports: its two ports of Y, and its ends of the two lines. Each reply alone is an even bit. The two replies together give the answer to Y, with the right weights. (`port_checks.py`, exact, 10 random states.) So the group law of step 28 stands, at that price: two lines across and two messages for each meeting question. One thing is left over: a turn of one side stays tied to the spent ports. Clearing it is not done here.
+
+**Sovereign, from ports.** What is private to a side is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
+
+## 30. The two fields and the boundary
+
+Steps 7 and 13 used right angles. That is a measure, and it was put in. Take it out again, and the two fields appear.
+
+**All that one pair can make.** Besides a plain amount, that is `T = xX + zZ + eE`. [`el_is_sum`] Its square is a plain number:
+
+`T² = x² + z² - e²` [`square_is_field`]
+
+The sign of that number has three values, and nothing else is needed to tell them apart.
+
+**Ports.** A **direction** is a pair of amounts, up to size. A **port** of T is a direction that T keeps.
+
+| `T²` | Ports | Field |
+|---|---|---|
+| above 0 | two | **exterior** |
+| 0 | one | **the boundary** |
+| below 0 | none | **interior** |
+
+[`two_ports`, `ports_and_fields`, `interior_no_port`] (`field_checks.py` counts the ports of every element with amounts from -6 to 6.)
+
+- **Exterior: a question.** Its two ports are its yes and its no. T keeps one and turns the sign of the other.
+- **Boundary: one direction.** That is a forced answer.
+- **Interior: a turn.** It keeps no direction, so it has nothing to show. From outside, no port of it can be found.
+
+These are the two fields of the record: the same three cases, with the same count of ports. The point A is where T is nothing at all, so it is in neither field.
+
+**States.** A state with whole t and leans x, z lies in the interior exactly when its gap is above zero, and on the boundary exactly when its gap is zero. [`state_in_field`] **An open state is interior. A forced state is on the boundary. A question is exterior.** The cone of step 13 is this boundary.
+
+**Records.** In step 18 a record has h and r, with `r² - (1 - h)²` equal to what stays hidden. That is never below zero. So a record is never interior. It is a cell of the exterior field, or it is on the boundary `r = 1 - h`, and there it forces the answer everywhere. (For records with some lean, checked in exact fractions on 4,000 random ones.)
+
+**What the boundary is made of.** Take a of X, which is exterior, and c of E, which is interior.
+
+`(aX + cE)² = a² - c²` [`boundary_is_equal_amounts`]
+
+**It is on the boundary exactly when the two amounts are equal.** So the boundary is not a third thing. It is one part of each field, in equal amounts.
+
+- X with E is Z: a line from one field to the other is a **question**. Its two ports are the two equal mixes, `X - E` and `X + E`. The line crosses the boundary two times: once at yes and once at no.
+- X with Z is E: a line that stays among exterior ends is a **turn**. It has no port.
+
+[`line_across_the_fields`] This is why step 29 found two kinds of end, and why every question goes from one kind to the other. When such a line is forced, its two ends act the same on the state. [`forced_line_joins`] **So a state of step 29 is a way to join the two fields, end to end.**
+
+**The bracket.** For two directions p and q, let `[p,q] = p₁q₂ - p₂q₁`. It is zero for p with itself, and it changes sign when they change places. [`bracket_rules`] Counted by two, it is `other` on the charges. [`other_is_bracket`] The two ports of a question are p and q, and its square is `[p,q]²`. So `other`, with amounts and a sign, is what the two fields are made from. No distance and no angle is used.
+
+**Two questions meet.** Let one have ports p, q and the other r, s. Do them in both orders, and take the difference. The field of that is the sign of
+
+`[p,r]·[p,s]·[q,r]·[q,s]` [`meeting_field`]
+
+- **Zero: on the boundary.** This is so exactly when they share a port. [`shared_iff_boundary`]
+- **Below zero: interior.** Their ports lie crosswise. The meeting is a turn. X and Z are such a pair. [`linked_pair`]
+- **Above zero: exterior.** Their ports lie apart.
+
+So X and Z, which began this text, share an end but no port. What they share is interior. Only the first case is a meeting at the boundary.
+
+**What crosses at a shared port.** Let all questions here have one port in common. Then each has one number left, for its other port: a for one side, b for the other. Put the two questions together:
+
+**What comes out is `a - b`, and nothing else.** [`only_the_difference`]
+
+- Add the same amount to both, and nothing changes. What the two hold in common does not show. The meeting by itself tells neither a nor b. [`common_part_is_private`]
+- Meetings at one port add: `(a - b) + (b - c) = a - c`. The one between drops out. [`meetings_add`]
+- Counted by two, the difference is `other(a,b)`. [`difference_is_other`]
+
+**So the first word of .obl is what a port does.** `other` is what crosses when two meet at the boundary.
+
+**Memory, and the arrow.** Repeat the same meeting n times.
+
+- At a port the result is n times the difference. It never comes back to nothing, unless there was no difference. [`never_returns`] Every direction moves, except the port. [`only_the_port_stays`]
+- In the interior, four quarter turns are nothing. It comes back, and it does not count. [`interior_returns`]
+
+So the interior can go around without a trace. The boundary keeps count. There is no clock in this: the count is the number of meetings at that port, and it is in the present state.
+
+**How this fits step 29.** The counting there holds for any lines with two ends: who can meet, and what fusion cancels. The law that partners change is for ends, where the shared end is interior and the meeting is a turn. At a true port of the boundary the law is `a - b`. Step 31 joins the two.
+
+## 31. One law
+
+Two laws are left. Step 29: ask a line, and partners change. Step 30: at a shared port, only the difference crosses. They are one law.
+
+**The state.** Call a state **full** if the charges it forces are exactly the charges that are silent to all the charges it forces. Nothing can be added to it, and nothing in it disturbs anything else in it.
+
+**The law.**
+
+> **Ask c. Keep every forced charge that is silent to c. Add c.**
+
+- A full state stays full. [`law_keeps_full`]
+- **It cannot be any other way.** Take any full state that has c in it, and that keeps every forced charge silent to c. It is this one. [`law_is_forced`]
+- It is a step exactly when c is not already forced. [`law_step`]
+
+So the law of the step is not chosen. It is what is left when c is answered and nothing is lost without need.
+
+This holds for any number of sides and for every question that is a charge: a side's own question, the meeting question of steps 25 to 28, `X₁X₂` alone, and a line between two ends. "Partners change" is one case of it. [`partners_from_law`] (`law_checks.py` asks 160 random charges on 1 to 4 wires, and compares with the full table each time. All agree.)
+
+**With amounts.** Take any number of ends, some exterior and some interior. A **mix** gives an amount to each end. Two mixes have a bracket: multiply end by end, and count interior ends with a minus. A mix whose bracket with itself is zero is on the boundary. That is a port, now for many sides.
+
+The state of step 29 is then a set of ports, all silent to each other, as many as there are ends of one field. It need not be a pairing of single ends. It can lie anywhere between pairings.
+
+**The meeting, for many sides.** Two questions share the port v. Their other ports are p and q. One after the other, they do exactly what `m = p - q` does. Nothing else of p or q shows. [`only_the_difference_many`] Differences add. [`moves_add`] On a mix w that is silent to v, a meeting only adds some of v.
+
+**Asking is meeting, again and again.** Ask a line with ports v and o, and let the reply be v. Let s be the state's own port that is not silent to v, in the same size as o. Then
+
+`m = o - s`
+
+is the difference between the question and the state. The state after the reply is
+
+- v, and
+- the mirror in m of everything the state had that was silent to v.
+
+All of these are silent to each other, and what was silent to m too is kept as it was. [`asked_is_silent`] (Compared with the full table of amounts on 168 random questions, with ends mixed in many amounts. All agree, exactly.)
+
+Now do not ask. Only meet at v, with that same difference m, over and over. After k times:
+
+- s has gone to v, and that part grows as k².
+- Everything silent to v has gone to its mirror in m, with some v. That part grows as k.
+- What is left of the start does not grow at all. [`asking_is_meeting`]
+
+**So meeting without end goes to exactly the state that asking gives.** The two laws are one. A meeting at a port moves the state a little toward the port, by the difference. A reply is that, carried all the way.
+
+Three things follow.
+
+- **What a reply is.** A question and a state meet at a port. What crosses is the difference between them. When it is all across, the question is forced.
+- **The arrow.** Each single meeting can be undone: meet with `-m`. The end of all of them cannot. The way back is lost only there. I read this as the same one-way step as in step 17.
+- **No clock.** k counts meetings at one port. It is not time.
+
+(This needs `[m,m]` not zero. Which of the two ports the reply is, stays open: that is the one whole bit.)
+
+## 32. Where the ports come from
+
+Step 29 put in ports by hand: that a side has them, that a line is a pair of them, and that lines are other when they share one. None of that has to be put in. It comes from which things are other.
+
+**An end is not a new kind of thing.** Take one pair, a and b. The three charges a, b and both are all other to each other, and each one is the fusion of the other two. [`ends_are_lines`] So the same three are three ends, and also the three lines between them.
+
+**Every new pair gives two ends.** Suppose there is an even set of ends, all other to each other. Take a new pair a, b that is other, and is silent to all of them. Let s be the fusion of the ends so far. Then `s + a` and `s + b` are other to each other and to every end before. [`ends_grow`] So ends come two at a time, one pair for each new otherness. That is why they can be paired in step 29.
+
+- Every charge is a set of ends. (`origin_checks.py`, all charges of 1 to 4 pairs. The set is fixed, up to changing it for all the ends it leaves out.)
+- **Two even sets of ends are other exactly when the number of ends they share is odd.** [`other_counts_shared_ends`] That was the rule of step 29. It is now a result.
+- A line between two ends is a question exactly when the ends are of unlike kind. [`kind_rule`] Take X and "both" from every new pair, and there are always as many ends of one kind as of the other. (Checked for 1 to 8 pairs.)
+
+Which ends you get depends on which pairs you take, and in what order. So a list of ends is one way to write the otherness down. The otherness itself is the thing.
+
+**The ports on the boundary.** A port in step 30 is a direction that a question keeps. Every question with whole-number ports has both of them in itself: when `T² = k²`, the columns of `T + k` are its yes, and the columns of `T - k` are its no. [`ports_are_in_the_question`] So these are not put in either. To have a question is to have two ports.
+
+**The ports between two sides.** Say what a side can ask is a set of charges, closed under fusion. Compare all of one with all of the other.
+
+- If everything is silent, they share no port.
+- If some a of the first is other to some b of the second, that is a port. Take it off: every other charge of the first can be made silent to b, and every other charge of the second silent to a. [`port_comes_off`]
+- Look at what is left, and do the same again. When nothing is other any more, stop.
+
+**The number of ports they share is the number of times you could do this.** It does not depend on the order, or on how the two are written down. What is left at the end is silent to the whole other side: **that is what is private.** (Checked on 3,000 random pairs of sides. With sides that hold ends, it gives exactly the number of ends in common, when each side also has an end of its own.)
+
+So nobody has to say which ports are shared, and which part is private. The two sides already say it, by what in them is other.
+
+**What it is to hold a port.** Take a full state and a question c.
+
+- If c is forced, nothing in the state is other to it.
+- **If c is free, something in the state is other to it, always.** [`port_iff_free`]
+
+So a port is where a free question meets the state. Step 8 now has a plain meaning: Is and Isn't have no port to the state, and Both is a port. **To hold a port is to have something left open.** A side with nothing open has nowhere to be met.
+
+**How a side comes to hold a new one.** Let a and c be silent, and let b be other to both. Let b act on a, and not on c. Now a is other to c. [`port_passes`] So a port passes along, through the one between. (If b acts on both, nothing between a and c changes. Step 33 has the rule.)
+
+**And it comes from nowhere else.** If one set of things is silent to another, then no number of turns, by any of them, makes any port between. [`no_port_from_silence`] If nothing at all is other, nothing ever moves. [`all_silent_all_still`]
+
+So ports are not made out of nothing, and nobody hands them out. **They come from otherness, and they spread only along otherness.** The first one is step 1: two things are other. This step shows why it cannot be left out: without it there are no ports, no questions and no steps.
+
+## 33. Can a new pair arise from inside
+
+"Inside" can mean two things: inside everything there is, or inside one side. The answers are not the same.
+
+**In the whole: no.** Start with m things. Fuse them, and let any of them act on any other, for as long as you like.
+
+- What is made is always a fusion of the m things. [`turn_stays_inside`]
+- **Pairs that are silent to each other use up at least two of the m things each.** So there are never more than m/2. [`pairs_are_fixed`]
+- Every turn can be undone. So the number cannot fall either.
+
+**The number of pairs in the whole is fixed.** Nothing inside can add one or lose one. (`pair_checks.py`, 3,000 random starts, 12 steps each. Never a change.)
+
+And no one inside can find out if there is more. Something silent to everything here can never get a port to it (step 32). So the number cannot be derived from inside. It is how much there is to be other.
+
+**In one side, by its own steps: no.** A side holds some charges. Sort them:
+
+- **inner pairs:** charges of its own that are other to each other;
+- **bare ports:** charges that are silent to all it has. It can do nothing with these alone. Only something outside can be other to them.
+
+Its own steps never move a bare port, and never make anything it has other to it. [`own_steps_make_no_pair`]
+
+**In one side, by a meeting: yes.** Let a and c be two bare ports of one side. Let b, outside, be other to both. When b acts on a and not on c, a and c become other. [`port_passes`, `on_all_or_on_one`] **Two bare ports have become one inner pair.** The side has something new that it can ask itself, and that can be open.
+
+- The count is exact. A meeting changes (inner pairs, bare ports) by (+1, -2), by (-1, +2), or not at all. (`pair_checks.py`)
+- So nothing is made. What was open to the outside is now open inside, or the reverse. In the whole, the number stands still.
+- If one acts on everything at once, no comparison changes at all. Only a meeting that touches one thing and not the other can do this.
+
+**So a side cannot grow by itself.** It grows inward by meeting, and it pays with two places where it could be met.
+
+**What a state can hold.** Ask something free. It is now forced. Of the answers that were forced, the ones other to it go, but any two of those, fused, stay. [`one_in_one_out`] **So each new answer costs exactly one old one.** The number of independent answers a full state holds is the number of pairs, and it never changes. To hold one more, there must be one more pair.
+
+A count is different. The amounts of step 30 can grow without end in one pair. So a port can count its meetings for ever, in a fixed number of pairs. What is bounded is how many answers can be forced at one time.
+
+**New sides can arise from inside.** Let a and b be any inner pair. Everything else can be written as some of a and b, fused with a rest that is silent to both. [`cut_off_a_pair`] So whoever has two pairs or more can be cut into two that are silent to each other. Each is then private to the other. Step 28 went the other way: joined sides act as one.
+
+**The number of pairs is fixed. The number of sides is not.** How the pairs are cut into sides is a matter of who is joined to whom.
+
+## 34. It closes
+
+Start: two things are other. Step 5: that means their order matters. Step 7: that means they are at right angles. Step 12: for a given set of steps, order is the only choice, and it exists exactly where two steps are other. Step 16: entropy is how far a state is other to its own copy. Step 20: the four charges it makes are the four ways two sides can be joined. Step 23: `other` is also how two links make a third. Step 25: the sign of a square is a thing's `change` with itself, and what a side has open is its lean along the axis that only a meeting has. Step 26: one frame serves all states up to four wires, and `change` is what ends it. Step 27: an own question and the meeting question are other, and each opens the other. Step 28: joined sides act as one side. Step 29: two things are other when they share one port, so the pair of step 1 is already two sides at one port. Step 30: the two fields are the two signs of a square, the boundary is equal amounts of both, and what crosses it is `other`. Step 31: asking is meeting, carried all the way. Step 32: a port is otherness itself, so ports are no longer put in. Step 33: the number of pairs is fixed, and sides are how they are cut. It is one relation all the way.
+
+| | Forced | Balanced |
+|---|---|---|
+| Force | Is, Isn't | Both, evenly |
+| Return through the record | clean | fails fully |
+| Counts | mn = 0 | m = n |
+| Cone of states | on the surface | on the axis |
+| Record | on the cone | on the upper rim |
+| Entropy | 0 | one bit |
+| Order | commutes with the record | `-1` after two |
+| A question at right angles to it | balanced | |
+
+In short:
+
+1. `other` is the only comparison.
+2. `change` is what order costs.
+3. Force is whether a question comes back.
+4. A step is a question that the present state leaves free.
+5. The cone is where the record leaves nothing free.
+6. A meeting can force what neither side holds. A forced answer crosses as a message, and a free one becomes a link.
+7. Links compose by `other`.
+8. The whole is always on the surface. What a side has open is its lean along the third axis.
+9. One frame can serve all states up to four wires, and no more.
+10. A state is the question it forces. Asking itself cuts the link and opens the meeting. The meeting makes the link and opens the self.
+11. Joined sides act as one side. Meeting multiplies, leaving divides, and nothing is lost.
+12. Two can meet directly exactly when they share a port. Ask a line, and partners change.
+13. The only order is each side's own, and who took the shared port first.
+14. A turn is interior, a question is exterior, and a forced answer is on the boundary, where the two fields are equal.
+15. At a shared port, only the difference crosses.
+16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
+17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
+18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
+
+## What is put in, and not derived
+
+- That comparison respects `other` (step 4).
+- That amounts can be added and can cancel (step 7), and that a weight is never negative (step 13).
+- That a copy, a second state or a piece of evidence is independent of the first (steps 15 and 16).
+- That an expression has a state, and that the state gives what it puts and how it takes (step 10). This is what an expression is.
+- That the state of several sides is one table of amounts, and that asking keeps the part that fits the reply (steps 19 to 23).
+- That a reply is a fact about the case that holds, and does not alter that case (step 12). Turns do alter it, and they are treated separately.
+- Which charges a side can ask. Step 32 finds its ports from it.
+- How many pairs there are. Step 33 shows that this cannot be derived from inside.
+- In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
+
+## Not done here
+
+- Step 31 in Lean for the full table of amounts itself. The law for charges, and the algebra for mixes, are in Lean. That the table follows them is checked by exact count.
+- The two fields for more than one pair at once.
+- The fusion 2-category that the record aims at.
+- What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
+- The parts that have no .obl words yet (see `obl/README.md`).
+- When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
+- The count of ports in step 32 is proved for one port at a time. That the total never depends on the order is checked by count.
+- The turn that stays tied to the spent ports when Y is asked (step 29).
+- A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
+- The mixed-axes part of step 26, in Lean.
+- The proof that the true pair share is the least that side 3 can leave.
+- "Port" in step 22 means one answer on many wires. How that comes from the ports of step 29 is not shown.
+- Whether the amounts in the table of step 23 are the least that will do.
+- A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
+- More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
+- The general count of steps 13 to 18 for many questions at once.

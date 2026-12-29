@@ -1,0 +1,60 @@
+# Two separate derivations from a single shared positive birth.
+# Lines from both are placed in one file so F15 can compare their records.
+model TwoDerivations {
+  port [a,b,c,d,e,f]
+  compare = [[0,1,1,1,1,0],[1,0,0,0,0,0],[1,0,0,0,1,0],
+             [1,0,0,0,0,1],[1,0,1,0,0,0],[0,0,0,1,0,0]]
+}
+p = produce(a,b)
+pc = produce(p,c)
+u = produce(pc,d)
+pd = produce(p,d)
+v = produce(pd,c)
+case source = [p,p]
+case which = [c,d]
+case mid = [pc,pd]
+case end = [u,v]
+read start = [compare(a,source),compare(b,source),compare(c,source),compare(d,source),compare(e,source),compare(f,source)]
+read finish = [compare(a,end),compare(b,end),compare(c,end),compare(d,end),compare(e,end),compare(f,end)]
+read firstD = compare(f,which)
+read flipped = other(compare(f,end),compare(f,source))
+read middleE = compare(e,mid)
+read middleF = compare(f,mid)
+read zero = other(firstD,firstD)
+prove force(zero,0,compare(c,source),1)
+prove force(zero,0,compare(d,source),1)
+prove force(zero,0,compare(c,mid),1)
+prove force(zero,0,compare(d,mid),1)
+prove force(zero,0,flipped,1)
+prove covers(zero,finish)
+prove covers(zero,start)
+refute covers([start,finish,flipped],firstD)
+prove force(flipped,1,firstD,"free")
+prove force(zero,0,other(firstD,middleE),0)
+prove force(zero,0,other(firstD,middleF),0)
+prove covers(middleE,firstD)
+# A retrospective record of ALL role-to-role comparisons.
+# Order the roles as a,b,birth,first actor,first result,second actor,end.
+case L = [a,b,p,c,pc,d,u]
+case R = [a,b,p,d,pd,c,v]
+read nul = other(compare(a,L),compare(a,L))
+prove force(nul,0,other(compare(a,L),compare(a,R)),0)
+prove force(nul,0,other(compare(b,L),compare(b,R)),0)
+prove force(nul,0,other(compare(p,L),compare(p,R)),0)
+prove force(nul,0,other(compare(c,L),compare(d,R)),0)
+prove force(nul,0,other(compare(pc,L),compare(pd,R)),0)
+prove force(nul,0,other(compare(d,L),compare(c,R)),0)
+prove force(nul,0,other(compare(u,L),compare(v,R)),0)
+# Each record can be read from the present within its own derivation.
+case leftNow = [p,pc]
+case leftAct = [c,d]
+case rightNow = [p,pd]
+case rightAct = [d,c]
+prove covers(compare(e,leftNow),compare(f,leftAct))
+prove covers(compare(f,rightNow),compare(f,rightAct))
+prove force(zero,0,other(other(compare(e,leftNow),compare(f,leftAct)),compare(c,source)),0)
+prove force(zero,0,other(other(compare(f,rightNow),compare(f,rightAct)),compare(c,source)),0)
+# A comparison is supplied by the derivation. F22 tests a given action.
+case live = [p,pc,pd,u]
+prove compile(live,compare(f,live),[turn(c),turn(d)],2)
+prove compile(live,[compare(e,live),compare(f,live)],[turn(c),turn(d)],4)

@@ -1,0 +1,48 @@
+# Same eight F22 classes, different access on one target.
+model SameState {
+  port [a,b,c,d]
+  compare = [[0,1,1,0],[1,0,0,0],[1,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+ad = other(a,d)
+bc = other(b,c)
+bd = other(b,d)
+cd = other(c,d)
+abc = other(ab,c)
+abd = other(ab,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case space = [o,a,b,c,d,ab,ac,ad,bc,bd,cd,abc,abd,acd,bcd,abcd]
+read p = compare(a,space)
+read q = compare(b,space)
+read r = compare(c,space)
+read exact = [p,q,r]
+prove compile(space,p,[produce(b),produce(c)],8)
+prove reuse(space,exact,[produce(b),produce(c)])
+prove compile(space,p,[produce(b),produce(c),turn(b),turn(c)],8)
+prove reuse(space,exact,[produce(b),produce(c),turn(b),turn(c)])
+case f1 = [produce(b,o),produce(b,a),produce(b,b),produce(b,c),produce(b,d),produce(b,ab),produce(b,ac),produce(b,ad),produce(b,bc),produce(b,bd),produce(b,cd),produce(b,abc),produce(b,abd),produce(b,acd),produce(b,bcd),produce(b,abcd)]
+case f2 = [produce(b,produce(b,o)),produce(b,produce(b,a)),produce(b,produce(b,b)),produce(b,produce(b,c)),produce(b,produce(b,d)),produce(b,produce(b,ab)),produce(b,produce(b,ac)),produce(b,produce(b,ad)),produce(b,produce(b,bc)),produce(b,produce(b,bd)),produce(b,produce(b,cd)),produce(b,produce(b,abc)),produce(b,produce(b,abd)),produce(b,produce(b,acd)),produce(b,produce(b,bcd)),produce(b,produce(b,abcd))]
+case f3 = [produce(c,produce(b,produce(b,o))),produce(c,produce(b,produce(b,a))),produce(c,produce(b,produce(b,b))),produce(c,produce(b,produce(b,c))),produce(c,produce(b,produce(b,d))),produce(c,produce(b,produce(b,ab))),produce(c,produce(b,produce(b,ac))),produce(c,produce(b,produce(b,ad))),produce(c,produce(b,produce(b,bc))),produce(c,produce(b,produce(b,bd))),produce(c,produce(b,produce(b,cd))),produce(c,produce(b,produce(b,abc))),produce(c,produce(b,produce(b,abd))),produce(c,produce(b,produce(b,acd))),produce(c,produce(b,produce(b,bcd))),produce(c,produce(b,produce(b,abcd)))]
+case f4 = [produce(c,produce(c,produce(b,produce(b,o)))),produce(c,produce(c,produce(b,produce(b,a)))),produce(c,produce(c,produce(b,produce(b,b)))),produce(c,produce(c,produce(b,produce(b,c)))),produce(c,produce(c,produce(b,produce(b,d)))),produce(c,produce(c,produce(b,produce(b,ab)))),produce(c,produce(c,produce(b,produce(b,ac)))),produce(c,produce(c,produce(b,produce(b,ad)))),produce(c,produce(c,produce(b,produce(b,bc)))),produce(c,produce(c,produce(b,produce(b,bd)))),produce(c,produce(c,produce(b,produce(b,cd)))),produce(c,produce(c,produce(b,produce(b,abc)))),produce(c,produce(c,produce(b,produce(b,abd)))),produce(c,produce(c,produce(b,produce(b,acd)))),produce(c,produce(c,produce(b,produce(b,bcd)))),produce(c,produce(c,produce(b,produce(b,abcd))))]
+read tapef = [p,compare(a,f1),compare(a,f2),compare(a,f3),compare(a,f4)]
+case t1 = [turn(b,o),turn(b,a),turn(b,b),turn(b,c),turn(b,d),turn(b,ab),turn(b,ac),turn(b,ad),turn(b,bc),turn(b,bd),turn(b,cd),turn(b,abc),turn(b,abd),turn(b,acd),turn(b,bcd),turn(b,abcd)]
+case t2 = [turn(b,turn(b,o)),turn(b,turn(b,a)),turn(b,turn(b,b)),turn(b,turn(b,c)),turn(b,turn(b,d)),turn(b,turn(b,ab)),turn(b,turn(b,ac)),turn(b,turn(b,ad)),turn(b,turn(b,bc)),turn(b,turn(b,bd)),turn(b,turn(b,cd)),turn(b,turn(b,abc)),turn(b,turn(b,abd)),turn(b,turn(b,acd)),turn(b,turn(b,bcd)),turn(b,turn(b,abcd))]
+case t3 = [turn(c,turn(b,turn(b,o))),turn(c,turn(b,turn(b,a))),turn(c,turn(b,turn(b,b))),turn(c,turn(b,turn(b,c))),turn(c,turn(b,turn(b,d))),turn(c,turn(b,turn(b,ab))),turn(c,turn(b,turn(b,ac))),turn(c,turn(b,turn(b,ad))),turn(c,turn(b,turn(b,bc))),turn(c,turn(b,turn(b,bd))),turn(c,turn(b,turn(b,cd))),turn(c,turn(b,turn(b,abc))),turn(c,turn(b,turn(b,abd))),turn(c,turn(b,turn(b,acd))),turn(c,turn(b,turn(b,bcd))),turn(c,turn(b,turn(b,abcd)))]
+case t4 = [turn(c,turn(c,turn(b,turn(b,o)))),turn(c,turn(c,turn(b,turn(b,a)))),turn(c,turn(c,turn(b,turn(b,b)))),turn(c,turn(c,turn(b,turn(b,c)))),turn(c,turn(c,turn(b,turn(b,d)))),turn(c,turn(c,turn(b,turn(b,ab)))),turn(c,turn(c,turn(b,turn(b,ac)))),turn(c,turn(c,turn(b,turn(b,ad)))),turn(c,turn(c,turn(b,turn(b,bc)))),turn(c,turn(c,turn(b,turn(b,bd)))),turn(c,turn(c,turn(b,turn(b,cd)))),turn(c,turn(c,turn(b,turn(b,abc)))),turn(c,turn(c,turn(b,turn(b,abd)))),turn(c,turn(c,turn(b,turn(b,acd)))),turn(c,turn(c,turn(b,turn(b,bcd)))),turn(c,turn(c,turn(b,turn(b,abcd))))]
+read tapet = [p,compare(a,t1),compare(a,t2),compare(a,t3),compare(a,t4)]
+case fresh = [produce(c,produce(c,o)),produce(c,produce(c,a)),produce(c,produce(c,b)),produce(c,produce(c,c)),produce(c,produce(c,d)),produce(c,produce(c,ab)),produce(c,produce(c,ac)),produce(c,produce(c,ad)),produce(c,produce(c,bc)),produce(c,produce(c,bd)),produce(c,produce(c,cd)),produce(c,produce(c,abc)),produce(c,produce(c,abd)),produce(c,produce(c,acd)),produce(c,produce(c,bcd)),produce(c,produce(c,abcd))]
+case cfresh = [produce(c,o),produce(c,a),produce(c,b),produce(c,c),produce(c,d),produce(c,ab),produce(c,ac),produce(c,ad),produce(c,bc),produce(c,bd),produce(c,cd),produce(c,abc),produce(c,abd),produce(c,acd),produce(c,bcd),produce(c,abcd)]
+read second = compare(a,fresh)
+read expected = [p,q,change(q,r)]
+read freshRecords = [tapef,second,compare(a,cfresh)]
+prove covers(tapef,expected)
+prove covers(expected,tapef)
+refute covers(tapef,exact)
+prove covers(tapet,exact)
+prove covers(exact,tapet)
+prove covers(freshRecords,exact)
+prove covers(exact,freshRecords)

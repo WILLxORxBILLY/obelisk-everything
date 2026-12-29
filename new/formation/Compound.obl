@@ -1,0 +1,42 @@
+# Neither parent is a named port. Independent planes (a,b) and (c,d).
+model Compound {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+u = other(a,c)
+v = other(b,c)
+p = other(u,v)
+case factors = [u,v]
+read seen = compare(p,factors)
+read mark = compare(u,factors)
+read z = other(seen,seen)
+prove force(z,0,seen,1)
+prove force(z,0,other(compare(u,factors),compare(v,factors)),1)
+prove force(z,0,other(mark,seen),"free")
+case checks = [p,p]
+prove force(z,0,other(compare(a,checks),compare(c,checks)),1)
+prove force(z,0,other(compare(b,checks),compare(c,checks)),1)
+case next = [produce(p,u),produce(p,v)]
+prove force(seen,1,compare(u,next),"free")
+prove force(seen,1,other(compare(u,next),mark),1)
+prove compile(factors,seen,[turn(p)],1)
+# All four truth patterns of two comparisons against arbitrary actors.
+case actors = [c,d,a,b]
+read hitU = compare(u,actors)
+read hitV = compare(v,actors)
+read hitP = compare(p,actors)
+prove perp([hitU,hitV])
+prove force(hitP,0,other(hitU,hitV),0)
+prove force(hitP,1,other(hitU,hitV),1)
+# d hits both, a and b hit just one, c hits neither.
+case fromU = [turn(c,u),turn(d,u),turn(a,u),turn(b,u)]
+case fromV = [turn(c,v),turn(d,v),turn(a,v),turn(b,v)]
+read afterU = compare(p,fromU)
+read afterV = compare(p,fromV)
+read diff = other(afterU,afterV)
+prove force(hitP,0,diff,0)
+prove force(hitP,1,diff,1)
+prove force(change(hitU,hitV),1,diff,0)
+prove force(diff,1,change(hitU,hitV),0)
+prove force(diff,1,hitU,"free")
+prove force(diff,1,hitV,"free")

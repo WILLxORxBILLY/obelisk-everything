@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an active expression stop? / Obelisk F22</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183636;background:#f5f3ec;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:26px 4vw 42px}header,.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+header{padding-bottom:15px;border-bottom:1px solid #b2c4bc}h1,h2{font:normal clamp(36px,5.2vw,58px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:24px 0 12px}h2{font-size:27px;margin:5px 0 11px}
+p{max-width:78ch;margin:7px 0 15px}small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#496460}
+section{background:#fffefa;border:1px solid #d6ded3;padding:19px;border-radius:14px;margin:13px 0}.panel{background:#113e3d;color:white}.panel small{color:#9ad0ba}
+.panel h2{color:#c7f5da}.panel p{margin-bottom:2px}.actions{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}button{font:600 15px system-ui;color:#18423c;background:white;padding:9px 14px;border:1px solid #b5beb6;cursor:pointer;border-radius:7px}button:hover{background:#e6f0e7}
+button:disabled{opacity:.42;cursor:default}.actions button:enabled{background:#115c50;color:white;border-color:#115c50}.actions button:enabled:hover{background:#193932}
+#path{font:600 16px/1.6 ui-monospace,monospace;padding:5px 0 10px;overflow-wrap:anywhere}
+.note{font-size:14px;color:#465f59;margin:8px 0}.chart{overflow-x:auto;margin:10px 0}
+svg{display:block;min-width:604px;width:100%;font:600 16px ui-monospace,monospace}
+.node rect{fill:#e6eee7;stroke:#cfdad0}.node text{fill:#21403e;dominant-baseline:central;text-anchor:middle}
+.node.active rect{fill:#155c4f;stroke:#155c4f}.node.active text{fill:white}
+.node.dead rect{fill:#f0e6da;stroke:#dbcab5}.node.dead.active rect{fill:#a3481c;stroke:#a3481c}
+.link{stroke:#75988e;fill:none;stroke-width:1.7;marker-end:url(#tip)}
+.caption{fill:#43625b;text-anchor:middle;font-size:14px}
+table{border-collapse:collapse;line-height:1.5;width:100%;white-space:nowrap;text-align:left;font:15px ui-monospace,monospace}td,th{padding:10px;border-bottom:1px solid #dce6df}th{font:600 13px system-ui;color:#446661}td:first-child{font-weight:700}
+details{margin:16px 0 0;border-top:1px solid #d6ded3;padding-top:10px}summary{cursor:pointer;font-weight:650}
+@media(max-width:640px){main{padding:16px 4vw}section{padding:13px}button{padding:8px 11px}td,th{padding:9px 6px}svg{min-width:0}svg text{font-size:22px}.caption{font-size:19px}}
+</style>
+<main>
+<header><b>Obelisk / Stopping</b><small>F20 · F21 · F22</small></header>
+<h1>Can an active expression stop?</h1>
+<p>Try the same continuations from AQ and BQ. The visible bit says whether the line touches Q. Each continuation has to match the line’s right end and leave two distinct outer ends.</p>
+<section>
+<div class="bar"><small>Two possible origins</small><button id="reset">Start over</button></div>
+<div class="chart">
+<svg viewBox="0 0 696 247" aria-label="AC to AQ and back, AQ to AD to AE. BC to BQ and back, BQ to BD to BE to BA. At AE the last step is refused." role="img">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="#75988e"/></marker></defs>
+<g id="lines"></g><g id="nodes"></g></svg>
+</div>
+<div class="bar"><small>Continue with a right factor</small><button id="pause">End trace here</button></div>
+<div class="actions" id="acts"></div>
+<div id="path"></div>
+<p class="note">Ending the trace records no further call. Resume the experiment to test what remains possible. An action is selectable if at least one row permits it.</p>
+<div class="chart"><table><thead><tr><th>Origin</th><th>Line</th><th>Q readings</th><th>Allowed next</th><th>F22 class</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">The numbers name the eight classes for this view and these five factors. AE and BA coincide in class 3. Both refuse everything offered and show 0.</p>
+</section>
+<section class="panel" aria-live="polite"><small id="status"></small><h2 id="headline"></h2><p id="explain"></p></section>
+<section><h2>What does identity measure?</h2>
+<p>Under F22, two histories have the same state when every admitted continuation has the same observable result. For these partial operations, the permission to continue also matters. At a terminal state, the empty word still gives the current reading.</p>
+<details open><summary>Why the two routes disagree</summary>
+<p>QC followed by CQ returns both origins exactly. QD followed by DE reaches AE or BE. Only BE can accept EA. AE would close back on A, producing the forbidden one-ended AA. The refusal distinguishes the histories before a new successful interaction occurs on the A side.</p></details>
+<details><summary>Why a decision to stop can require memory</summary>
+<p>Suppose the next decision is a deterministic function of the F22 state. If the expression chooses QC at AQ and CQ at AC, returning to AQ gives exactly the same decision again. To stop after a chosen number of returns, the decision would have to depend on some further distinction. Nothing in the experiment requires another call.</p></details>
+<details><summary>What the diagram assumes</summary><p>The buttons test the five right factors of Fork.obl. The diagram keeps the two candidate origins side by side for analysis. They are separate possible histories. AE is terminal only for these offers. For example, EQ would permit AE to return to AQ. Ending and resuming are display controls outside the language.</p></details>
+</section></main>
+<script>
+const ids='AQ AC AD AE BQ BC BD BE BA'.split(' '),ops='QC QD CQ DE EA'.split(' '),names=[0,1,2,3,4,5,6,7,3],el=id=>document.getElementById(id);
+function step(s,a){return s[1]===a[0]&&s[0]!==a[1]?s[0]+a[1]:null}
+const choices=s=>ops.filter(a=>step(s,a)),svg=(tag,attrs,parent,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;el(parent).append(n)};
+for(const [i,y] of [[0,62],[1,184]]){
+ const route=i?['BC','BQ','BD','BE','BA']:['AC','AQ','AD','AE'];
+ const X=j=>48+150*j;
+ for(const [j,s] of route.entries()){
+  const x=X(j);
+  svg('g',{id:s,class:'node'+(choices(s).length?'':' dead')},'nodes');
+  svg('rect',{x:x-37,y:y-20,width:74,height:40,rx:9},s);
+  svg('text',{x,y},s,s);
+ }
+ for(const [j,k,d,a]of [[1,0,-16,'QC'],[0,1,16,'CQ'],[1,2,0,'QD'],[2,3,0,'DE'],[3,4,0,'EA']]){
+  if(j===3&&!i){svg('text',{x:605,y:y+5,class:'caption',style:'fill:#a3481c'},'lines','EA refused');continue}
+  const g=j<k?1:-1;
+  svg('path',{d:'M'+(X(j)+g*38)+' '+(y+d)+' H'+(X(k)-g*41),class:'link'},'lines');
+  svg('text',{x:(X(j)+X(k))/2,y:y+d+(d>0?24:-10),class:'caption'},'lines',a);
+ }
+}
+let hist=[],frozen=false;
+function load(w){let s=w,read=[1],denied=false;for(const a of hist){let next=step(s,a);if(!next){denied=true;break}s=next;read.push(+s.includes('Q'))}return {w,s,read,denied}}
+function render(){
+ const data=['AQ','BQ'].map(load),s=data[0].s;
+ for(const n of ids)el(n).classList.toggle('active',data.some(t=>t.s===n));
+ for(const b of el('acts').children)b.disabled=frozen||!data.some(t=>step(t.s,b.textContent));
+ el('pause').textContent=frozen?'Resume experiment':'End trace here';
+ el('pause').disabled=data.every(t=>!choices(t.s).length);
+ el('path').textContent=hist.join(' → ')||'ε  ·  empty trace';
+ el('rows').innerHTML=data.map(t=>'<tr><td>'+t.w+'</td><td>'+t.s+(t.denied?' (refusal)':'')+'</td><td>'+t.read.join(' ')+'</td><td>'+(choices(t.s).join(', ')||'none')+'</td><td>'+names[ids.indexOf(t.s)]+'</td></tr>').join('');
+ const z=frozen?['No call appended','The F22 states are unchanged','The current readings and the available continuations remain exactly as before. No clock tick or idle step was added.']:
+ data[0].denied?['Different permission','Only BE admitted EA','AE refused. BE became BA. AE and BA now have the same remaining future under the five offers. Their paths can still be told apart by the earlier refusal.']:
+ s==='AE'?['A genuine terminal','AE has no admitted continuation','The two visible readings agree, but BE still permits EA. The original A and B histories are mechanically distinct. Try EA.']:
+ s==='AQ'?(hist.length?['Exact return','Both starting classes have returned','QC and CQ can repeat. A decision using only the present class has no way to count how many times this happened.']:['A choice remains','One visible bit, two different futures','Try QC and CQ to return. Or choose QD and DE to expose the difference in future permissions.']):
+ s==='AC'?['On the return route','Only CQ is enabled','Both lines have changed F22 class. One more composition returns to the original pair of classes.']:
+ ['On the exit route','Only DE is enabled','The original A or B end is still concealed. DE leads to two lines that differ on whether they can admit EA.'];
+ ['status','headline','explain'].forEach((k,i)=>el(k).textContent=z[i])
+}
+for(const a of ops){const b=document.createElement('button');b.textContent=a;b.id='op'+a;b.onclick=()=>{hist.push(a);render()};el('acts').append(b)}
+el('pause').onclick=()=>{frozen=!frozen;render()};el('reset').onclick=()=>{hist=[];frozen=false;render()};render();
+</script></html>

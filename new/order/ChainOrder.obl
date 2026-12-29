@@ -1,0 +1,101 @@
+# The comparison graph is a-b-c-d. Fire a,b,c in this order.
+# The displacement plane generalizes to a three-dimensional space.
+# Its restricted comparison has radical a+c.
+model ChainOrder {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(ab,d)
+cd = other(c,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case liftsF = [o,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case changeF = [other(o,turn(c,turn(b,turn(a,o)))),other(a,turn(c,turn(b,turn(a,a)))),other(b,turn(c,turn(b,turn(a,b)))),other(ab,turn(c,turn(b,turn(a,ab)))),other(c,turn(c,turn(b,turn(a,c)))),other(ac,turn(c,turn(b,turn(a,ac)))),other(bc,turn(c,turn(b,turn(a,bc)))),other(abc,turn(c,turn(b,turn(a,abc)))),other(d,turn(c,turn(b,turn(a,d)))),other(ad,turn(c,turn(b,turn(a,ad)))),other(bd,turn(c,turn(b,turn(a,bd)))),other(abd,turn(c,turn(b,turn(a,abd)))),other(cd,turn(c,turn(b,turn(a,cd)))),other(acd,turn(c,turn(b,turn(a,acd)))),other(bcd,turn(c,turn(b,turn(a,bcd)))),other(abcd,turn(c,turn(b,turn(a,abcd))))]
+read AF = compare(a,liftsF)
+read VAF = compare(a,changeF)
+read BF = compare(b,liftsF)
+read VBF = compare(b,changeF)
+read CF = compare(c,liftsF)
+read VCF = compare(c,changeF)
+read DF = compare(d,liftsF)
+read VDF = compare(d,changeF)
+read zero = other(AF,AF)
+read displacement = [VAF,VBF,VCF,VDF]
+# Coordinates of the net displacement X a + Y b + Z c
+read X = other(VBF,VDF)
+read Y = VAF
+read Z = VDF
+prove perp([AF,BF,CF,DF])
+prove force(zero,0,other(VAF,VCF),0)
+prove perp([X,Y,Z,DF])
+prove covers(displacement,[X,Y,Z])
+prove covers([X,Y,Z],displacement)
+# Recover the chronological comparisons. Each row has a diagonal 1.
+# AF = X, BF = X+Y and CF = Y+Z give a before b and b before c.
+prove force(zero,0,other(AF,X),0)
+prove force(zero,0,other(BF,other(X,Y)),0)
+prove force(zero,0,other(CF,other(Y,Z)),0)
+prove covers(displacement,[AF,BF,CF])
+prove covers([AF,BF,CF],displacement)
+# A nonzero displacement a+c has no internal comparison witness.
+# Probe d sees its c-coordinate. The order form retains its row.
+refute covers([VAF,VBF,VCF],Z)
+refute covers([VAF,VBF,VCF],[AF,BF,CF])
+prove covers([VAF,VBF,VCF],compare(ac,liftsF))
+read radicalHit = change(X,change(other(Y,Z),Z))
+prove force(radicalHit,1,change(AF,change(BF,CF)),1)
+prove force(radicalHit,1,other(VAF,other(VBF,VCF)),0)
+prove force(radicalHit,1,DF,"free")
+prove covers([VAF,VBF,VCF,VDF],compare(ac,liftsF))
+# Test all fifteen nonzero probes. Exactly span(a,b,c) descends.
+prove covers(displacement,compare(a,liftsF))
+prove covers(displacement,compare(b,liftsF))
+prove covers(displacement,compare(ab,liftsF))
+prove covers(displacement,compare(c,liftsF))
+prove covers(displacement,compare(ac,liftsF))
+prove covers(displacement,compare(bc,liftsF))
+prove covers(displacement,compare(abc,liftsF))
+refute covers(displacement,compare(d,liftsF))
+refute covers(displacement,compare(ad,liftsF))
+refute covers(displacement,compare(bd,liftsF))
+refute covers(displacement,compare(abd,liftsF))
+refute covers(displacement,compare(cd,liftsF))
+refute covers(displacement,compare(acd,liftsF))
+refute covers(displacement,compare(bcd,liftsF))
+refute covers(displacement,compare(abcd,liftsF))
+
+# A separate six-case domain. Each actor occurs once.
+# Chronological orders abc, acb, bac, bca, cab, cba.
+# The next three lists label the given permutations.
+read beforeAB = [1,1,0,0,1,0]
+read beforeBC = [1,0,1,1,0,0]
+read beforeAC = [1,1,1,0,0,0]
+case outA = [turn(c,turn(b,turn(a,a))),turn(b,turn(c,turn(a,a))),turn(c,turn(a,turn(b,a))),turn(a,turn(c,turn(b,a))),turn(b,turn(a,turn(c,a))),turn(a,turn(b,turn(c,a)))]
+case outB = [turn(c,turn(b,turn(a,b))),turn(b,turn(c,turn(a,b))),turn(c,turn(a,turn(b,b))),turn(a,turn(c,turn(b,b))),turn(b,turn(a,turn(c,b))),turn(a,turn(b,turn(c,b)))]
+case outC = [turn(c,turn(b,turn(a,c))),turn(b,turn(c,turn(a,c))),turn(c,turn(a,turn(b,c))),turn(a,turn(c,turn(b,c))),turn(b,turn(a,turn(c,c))),turn(a,turn(b,turn(c,c)))]
+case outD = [turn(c,turn(b,turn(a,d))),turn(b,turn(c,turn(a,d))),turn(c,turn(a,turn(b,d))),turn(a,turn(c,turn(b,d))),turn(b,turn(a,turn(c,d))),turn(a,turn(b,turn(c,d)))]
+read bitB = compare(b,outA)
+read bitD = compare(d,outA)
+read blank = other(bitB,bitB)
+prove force(blank,0,other(bitD,beforeBC),0)
+prove force(blank,0,other(other(bitB,bitD),beforeAB),0)
+read directions = [beforeAB,beforeBC]
+read probePair = [bitB,bitD]
+read fullmap = [compare(a,outA),compare(b,outA),compare(c,outA),compare(d,outA),compare(a,outB),compare(b,outB),compare(c,outB),compare(d,outB),compare(a,outC),compare(b,outC),compare(c,outC),compare(d,outC),compare(a,outD),compare(b,outD),compare(c,outD),compare(d,outD)]
+prove covers(probePair,fullmap)
+prove covers(directions,fullmap)
+prove covers(fullmap,directions)
+refute covers(bitB,fullmap)
+refute covers(bitD,fullmap)
+refute covers(fullmap,beforeAC)
+prove force(change(beforeAB,beforeBC),1,beforeAC,1)
+prove force(change(beforeAB,other(beforeBC,beforeAB)),1,beforeAC,"free")
+prove force(change(beforeBC,other(beforeBC,beforeAB)),1,beforeAC,"free")

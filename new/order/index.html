@@ -1,0 +1,73 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The missing actor</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4ed;color:#153644;font:16px/1.5 system-ui;margin:0}main{width:min(950px,100% - 32px);margin:32px auto}header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #97abae;padding-bottom:14px}a{color:#166052}h1,h2{font:normal 43px/1.15 Georgia;margin:26px 0 14px;letter-spacing:-.02em}h2{font-size:28px;margin-top:0}section{background:white;border:1px solid #d6ded9;border-radius:12px;padding:24px;margin:20px 0}p{max-width:79ch;margin:10px 0 16px}small{display:block;font-size:14px;color:#496360}button,select{cursor:pointer;background:white;color:#183949;font:inherit;border:1px solid #97abae;padding:9px 13px;border-radius:6px}button[aria-pressed=true]{background:#184f51;color:white;border-color:#184f51}button:hover,select:hover{border-color:#106755}button:focus-visible,select:focus-visible{outline:3px solid #c67540}.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#1c6159;font-weight:700}.choices{display:flex;gap:7px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}.ink{padding:18px;color:#f9f5ec;background:#123b45;border-radius:8px}.ink b{color:#9eebc7;font:26px Georgia}.ink div{margin:9px 0;font-size:16px}#note{padding:14px 16px;background:#ebf5f0;border-left:3px solid #1f776c}.family{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;padding:12px 0}.family button{padding:9px 0;font-size:15px}.family strong{font:bold 18px ui-monospace,monospace;display:block}.family span{font:13px system-ui;display:block}.attention{color:#923409}.muted{color:#466162}.summary{background:#fff0d9;padding:16px;border-radius:8px}.summary b{font-size:20px}footer a{margin-right:16px}table{border-collapse:collapse;width:100%}td,th{text-align:center;padding:7px;border-bottom:1px solid #d6ded9}th:first-child{text-align:left}.forced{color:#106457;font-weight:680}label{display:inline-flex;gap:10px;align-items:center}@media(max-width:720px){main{margin:18px auto}h1{font-size:35px}section{padding:16px}.pair{grid-template-columns:1fr;gap:10px}.family{grid-template-columns:repeat(3,1fr)}h2{font-size:25px}td,th{font-size:14px;padding:6px 3px}.line{gap:5px}}
+</style>
+<main>
+<header><span class="label">Obelisk &nbsp; / &nbsp; order and access</span><a href="README.md">Proof guide</a></header>
+<h1>One missing actor</h1>
+<p>Take two independent comparison planes, a with b and c with d. Call the net effect of the chronological turns <i>a, b, a+c</i> the map U. Of the 15 nonzero profiles, U fixes just c.</p>
+<section>
+<h2>Read or act?</h2>
+<p>Choose a profile from the available pool. On the left you keep it as a probe. On the right you append its turn to U.</p>
+<div class="choices" id="pool"></div>
+<div class="pair" aria-live="polite"><div class="ink"><div>Passive reading of c</div><b id="passive"></b><div id="probe"></div></div>
+<div class="ink"><div>Fixed profiles after one turn</div><b id="active"></b><div id="count"></div></div></div>
+<div id="note"></div>
+</section>
+<section><h2>Nine histories, one endpoint</h2>
+<p>Each candidate prior map applies U and then a turn by m. The final call applies the same turn again. All nine end at U. Pick two candidates to find a question that separates their earlier records.</p>
+<small>Each tile shows m and three earlier orientation bits against d. The last candidate has no displacement d.</small>
+<div class="family" id="history"></div>
+<div class="line"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><button id="next">Next pair</button></div>
+<table><thead><tr><th>Basis images</th><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead><tbody id="values"></tbody></table>
+<p class="summary" id="answer" aria-live="polite"></p>
+<small>For a requested positive pair (u,v), take an input x whose change x + V(x) is v under the old map V. Read B(u,x). Every valid input gives the same answer here.</small>
+</section>
+<section><h2>How much must be kept?</h2>
+<p>Nine mutually incompatible histories require nine distinct labels. Three bits encode eight labels. Four suffice for all sixteen possibilities, including no further turn. The proof guide gives the exact count when only earlier positive questions matter.</p>
+<small>The two examples ask different questions. The first restricts the actor pool. The second allows every final actor and hides its identity. Neither example requires a call to happen.</small></section>
+<footer><a href="OrbitProbe.obl">Local access</a><a href="Collision.obl">Collision</a><a href="Nine.lean">Nine witnesses</a><a href="evidence/audit.json">Census</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), V=Array.from({length:16},(_,i)=>i),basis=[1,2,4,8],M=[8,9,10,11,12,13,14,15,4]
+function B(x,y){return basis.reduce((t,e,i)=>t^Number(!!((x&e)&&(y&basis[i^1]))),0)}
+const lab=x=>Array.from("abcd").filter((_,i)=>x&basis[i]).join("+")||"0"
+const turn=(a,x)=>x^(a*B(a,x)), U=x=>turn(5,turn(2,turn(1,x))), old=(m,x)=>turn(m,U(x))
+const source=(m,v)=>V.find(t=>(t^old(m,t))===v), bit=(m,u,v)=>B(u,source(m,v))
+function probe(m){
+ for(const b of $('pool').children)b.setAttribute("aria-pressed",b.value==m)
+ let fixed=V.filter(x=>x&&old(m,x)===x), size=new Set(V.map(x=>x^old(m,x))).size
+ $('passive').textContent='B('+lab(m)+', c) = '+B(m,4)
+ $('probe').textContent=B(m,4)?'All positive actor pairs can be separated.':'Some positive actor pairs stay indistinguishable.'
+ $('active').textContent=fixed.map(lab).join(', ')||'No nonzero profile'
+ $('count').textContent=size+' of 16 profiles occur as displacements.'
+ $('note').textContent=B(m,4)?'Only d hits c in this pool. One passive mark suffices. If completion must be by turns, every successful word includes d.':'A profile fixed by U and silent to the probe survives. Choose a different profile to resolve all directions.'
+}
+for(let v of [1,2,5,8]){
+ const b=document.createElement('button')
+ b.textContent=lab(v);b.value=v;b.onclick=()=>probe(v);$('pool').append(b)
+}
+let pairs=M.flatMap((m,i)=>M.slice(i+1).map(n=>[m,n]))
+function draw(m,n){
+ if(m===n)n=M[(M.indexOf(m)+1)%9]
+ $('left').value=m;$('right').value=n
+ for(const b of $('history').children)b.setAttribute('aria-pressed',b.value==m||b.value==n)
+ const row=(name,f)=>'<tr><th>'+name+'</th>'+basis.map(x=>'<td>'+lab(f(x))+'</td>').join('')+'</tr>'
+ $('values').innerHTML=row('Left · prior',x=>old(m,x))+row('Right · prior',x=>old(n,x))+row('Left · final',x=>turn(m,old(m,x)))+row('Right · final',x=>turn(n,old(n,x)))
+ let [u,v]=[[4,8],[5,8],[6,8],[1,2]].find(([u,v])=>source(m,v)!==undefined&&source(n,v)!==undefined&&bit(m,u,v)!==bit(n,u,v))
+ $('answer').innerHTML='<b>Earlier order at ('+lab(u)+', '+lab(v)+') gives '+bit(m,u,v)+' versus '+bit(n,u,v)+'.</b><br>The inputs '+lab(source(m,v))+' and '+lab(source(n,v))+' both change by '+lab(v)+' in their respective maps. The final maps agree on every input.'
+ $('next').onclick=()=>draw(...pairs[(pairs.findIndex(([x,y])=>x===m&&y===n||x===n&&y===m)+1)%pairs.length])
+}
+for(let m of M){
+ for(let id of ['left','right'])$(id).add(new Option(lab(m),m))
+ let b=document.createElement('button')
+ b.value=m;b.innerHTML='<span>'+lab(m)+'</span><strong>'+(m===4?'—':[4,5,6].map(x=>bit(m,x,8)).join(''))+'</strong>'
+ b.onclick=()=>draw(+$('right').value,m)
+ $('history').append(b)
+}
+$('left').onchange=()=>draw(+$('left').value,+$('right').value)
+$('right').onchange=()=>{let a=+$('left').value,b=+$('right').value;draw(a===b?M[(M.indexOf(b)+1)%9]:a,b)}
+probe(8);draw(8,4)
+</script></html>

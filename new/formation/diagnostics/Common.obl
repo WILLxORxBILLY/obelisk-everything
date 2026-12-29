@@ -1,0 +1,7 @@
+model Common {
+  port [a,b,c,d]
+  compare = [[0,1,0,1],[1,0,0,1],[0,0,0,1],[1,1,1,0]]
+}
+p = other(a,b)
+single = compare(p,d)
+expanded = other(compare(a,d),compare(b,d))

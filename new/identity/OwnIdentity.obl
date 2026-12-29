@@ -1,0 +1,49 @@
+# All six ordered positive pairs in the charge plane.
+model OwnIdentity {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+r0 = [p,a]
+r1 = [p,b]
+r2 = [a,p]
+s0 = [b,p]
+s1 = [a,b]
+s2 = [b,a]
+case pairs = [r0,r1,r2,s0,s1,s2]
+case partner = [a,b,p,p,b,a]
+case right = [turn(p,a),turn(p,b),turn(a,p),turn(b,p),turn(a,b),turn(b,a)]
+read u = compare(p,pairs)
+read v = compare(p,partner)
+read nextV = compare(p,right)
+read zero = other(u,u)
+read one = other(other(u,v),change(u,v))
+read isSelf = other(one,u)
+
+# Only the p-reading is used by this compiler.
+classes = compile(pairs,u,[braid([0])])
+prove compile(pairs,u,[braid([0])],3)
+prove covers([u,v],classes)
+prove covers(classes,[u,v])
+prove covers(classes,isSelf)
+prove force(isSelf,1,v,1)
+prove force(isSelf,1,other(v,nextV),0)
+prove force(zero,0,other(nextV,other(u,v)),0)
+
+# An outside audit using the original named a.
+read tag = compare(a,partner)
+read frontA = compare(a,pairs)
+refute covers(classes,tag)
+prove force(isSelf,1,tag,"free")
+prove compile(pairs,[u,frontA],[braid([0])],6)
+
+# Restrict the target to the two partners. The own turn exchanges them.
+case live = [a,b]
+case moved = [turn(p,a),turn(p,b)]
+read h = compare(p,live)
+read audit = compare(a,live)
+prove force(h,1,other(audit,compare(a,moved)),1)
+prove force(h,1,compare(p,moved),1)
+prove compile(live,h,[turn(p)],1)
+prove compile(live,audit,[turn(p)],2)
+refute reversible(live,h,audit,[turn(p)])

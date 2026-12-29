@@ -1,0 +1,36 @@
+# a fixed. y ranges through the entire four-profile plane.
+# Vary the pair, ask what observation predicts the two endpoint answers.
+model Fibres {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+o = other(a,a)
+p = other(a,b)
+case second = [o,a,b,p]
+case summed = [other(a,o),other(a,a),other(a,b),other(a,p)]
+case made = [produce(a,o),produce(a,a),produce(a,b),produce(a,p)]
+read d = compare(a,second)
+read atA = compare(a,summed)
+# The second parent changes by row. Read it using its two mask bits.
+read s = compare(b,second)
+read atY = other(change(s,atA),change(d,compare(b,summed)))
+read none = other(d,d)
+prove force(none,0,d,"free")
+prove force(d,0,atA,0)
+prove force(d,0,atY,0)
+prove force(d,1,atA,1)
+prove force(d,1,atY,1)
+prove covers(d,[atA,atY])
+prove covers(atA,d)
+prove covers(atY,d)
+refute covers(none,[atA,atY])
+prove force(none,0,other(atA,atY),0)
+prove force(none,0,other(atA,compare(a,made)),0)
+prove force(none,0,other(d,change(atA,atY)),0)
+# Supplying only the original positive witness makes both answers constant.
+case positive = [b,p]
+case back = [other(a,b),other(a,p)]
+read signal = compare(a,back)
+read silent = other(signal,signal)
+prove force(silent,0,signal,1)
+prove force(silent,0,compare(a,positive),1)

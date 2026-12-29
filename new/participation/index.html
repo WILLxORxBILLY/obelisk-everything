@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does q have to participate? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3f9;color:#27233c;font:16px/1.5 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:32px 22px}
+header,.line,nav,.switch,.quick,.metrics,.legend{display:flex;gap:8px;align-items:center}
+header,.line,nav{justify-content:space-between}
+header,.small,.legend{font:600 12px/1.5 ui-monospace,monospace;color:#5c5876;letter-spacing:.075em;text-transform:uppercase}
+header{padding-bottom:13px;border-bottom:1px solid #c8c5d9}
+header span:first-child:before{content:"";display:inline-block;background:#694bb9;clip-path:polygon(50% 0,100% 100%,0 100%);width:12px;height:13px;margin-right:8px}
+h1{font:500 clamp(34px,5vw,54px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:24px 0 9px}
+p{margin:0 0 14px}
+code,.number,.formula,output{font-family:ui-monospace,monospace}
+.lead{max-width:790px;color:#4c4961}
+section{border:1px solid #d1cfe0;border-radius:16px;background:#fff;overflow:hidden;margin:21px 0}
+nav{padding:14px 18px;flex-wrap:wrap}
+.switch{gap:4px}
+button{font:600 14px/1.3 system-ui,sans-serif;background:#fff;color:#393750;border:1px solid #cfccdd;padding:9px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:#694bb9}
+button:focus-visible{outline:3px solid #047474;outline-offset:2px}
+.switch [aria-pressed=true]{background:#282344;border-color:#282344;color:white}
+.metrics{background:#282344;color:white;padding:20px 22px;justify-content:space-between}
+.metrics .small{color:#d9d4f5}
+.number{font-size:28px;display:block;margin-top:2px}
+#calc{font-size:19px;color:#c4eee0}
+.legend{margin:15px 20px 10px;justify-content:space-between;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.purple{background:#6b4ec1}.green{background:#087b73}
+#targets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 18px 18px}
+.target{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:3px;background:#f2eefc;color:#4b3595;min-height:55px;border-color:#d1c6ec}
+.target[aria-pressed=false]{background:#ebf8f5;color:#085e57;border-color:#b5ded5}
+.target:hover{border-color:currentColor}
+.formula{font-weight:500;letter-spacing:-.035em}
+.target b{white-space:nowrap}
+.target b:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:6px}
+.target[aria-pressed=false] b:before{box-shadow:11px 0 currentColor;margin-right:17px}
+.comparison{padding:17px 20px;border-top:1px solid #dfddead0;background:#f8f8fc}
+.line{font-size:14px;gap:10px;display:grid;grid-template-columns:150px 1fr 65px}
+.line+.line{margin-top:12px}
+.line output{text-align:right}
+.rail{display:flex;height:12px;background:#e7e6ee;border-radius:4px;overflow:hidden}
+.gold{background:#a65b12}
+.comparison p{margin:14px 0 0;font-size:14px}
+h2{font:500 26px Georgia,serif;margin:0 0 8px}
+footer{font-size:14px;border-top:1px solid #cbc9dc;color:#535064;padding-top:14px}
+a{color:#543b9c}
+@media(max-width:650px){main{padding:20px 12px}header,.small,.legend{font-size:10px}body{font-size:15px}#targets{grid-template-columns:1fr;padding:0 10px 12px;gap:6px}.legend{margin:11px 12px 8px}.target{min-height:46px;font-size:13px}.metrics{padding:15px 12px;flex-wrap:wrap}.number{font-size:23px}#calc{width:100%;font-size:15px}.line{font-size:12px;grid-template-columns:109px 1fr 50px;gap:6px}.comparison,nav{padding:13px 10px}button{padding:9px 10px}.quick{width:100%}.quick button{flex:1}.switch button{padding:8px 13px}#calc{display:block}}
+</style>
+<main>
+<header><span>Obelisk · Participation</span><span>Positive acts</span></header>
+<h1>Does <i>q</i> have to participate?</h1>
+<p class="lead">We just made <code>q = produce(a,b)</code>. For each input t, the goal is the profile a + b + t. Use q directly in one act, or use its parents in two. Both routes reach the same profile.</p>
+<section>
+<nav aria-label="Choose a construction">
+<div class="switch"><span class="small">Targets</span>
+<button data-n="2">2</button><button data-n="4">4</button><button data-n="6">6</button><button data-n="8">8</button></div>
+<div class="quick"><button id="direct">All direct</button><button id="parents">All via parents</button></div>
+</nav>
+<div class="metrics" aria-live="polite">
+<div><span class="small">Targets N</span><span class="number" id="n"></span></div>
+<div><span class="small">Uses of q · D</span><span class="number" id="d"></span></div>
+<div><span class="small">Acts L</span><span class="number" id="l"></span></div>
+<output id="calc"></output>
+</div>
+<div class="legend"><span>Tap a target to switch</span><span><i class="purple"></i>Direct　<i class="green"></i>Parents</span></div>
+<div id="targets"></div>
+<div class="comparison">
+<div class="line"><span>Selected routes</span><div class="rail"><i id="directBar" class="purple"></i><i id="parentBar" class="green"></i></div><output id="selected"></output></div>
+<div class="line"><span>Reverse alias</span><div class="rail"><i id="aliasBar" class="gold"></i></div><output id="alias"></output></div>
+<div class="line"><span>Avoid q’s profile</span><div class="rail"><i class="green" style="width:100%"></i></div><output id="avoid"></output></div>
+<p id="note"></p>
+</div>
+</section>
+<h2>One profile, two items</h2>
+<p>Make <code>r = produce(b,a)</code> once and use r for each target. The reversed order creates another item with q’s profile. This route costs N + 1 acts. It avoids the original item while using its profile N times.</p>
+<footer>
+<p>Each + denotes a positive production here. The basis has B(a,b) = B(a,t) = 1 and B(b,t) = 0. Different target inputs compare positively. Thus B(q,t) = B(b,a+t) = 1. The two-target case uses c and d from the native example.</p>
+<p>Counts start after q was made. The controls compare possible constructions. Nothing here chooses a target, starts an act or requires the goal.</p>
+<a href="FirstUse.obl">Native example</a> · <a href="Tradeoff.md">Tradeoff proof</a> · <a href="README.md">Study</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let routes=[];
+function draw(){
+ const n=routes.length,d=routes.filter(Boolean).length,l=2*n-d;
+ el('n').textContent=n;el('d').textContent=d;el('l').textContent=l;
+ el('calc').textContent='2 × '+n+' − '+d+' = '+l;
+ el('selected').textContent=l+' acts';el('alias').textContent=(n+1)+' acts';el('avoid').textContent=(2*n)+' acts';
+ el('directBar').style.width=d*50/n+'%';
+ el('parentBar').style.width=(n-d)*100/n+'%';
+ el('aliasBar').style.width=(n+1)*50/n+'%';
+ el('note').textContent=(d===0?'Every act avoids q’s profile.':d===n?'Every target uses q directly.':d+' direct and '+(n-d)+' via the parents.')+
+  ' '+(l===n+1?'The alias route costs the same.':'The alias route costs '+Math.abs(l-n-1)+' '+(Math.abs(l-n-1)===1?'act':'acts')+(l>n+1?' less.':' more.'));
+ for(const btn of document.querySelectorAll('[data-n]'))btn.setAttribute('aria-pressed',Number(btn.dataset.n)===n);
+ routes.forEach((direct,i)=>{
+  const b=el('targets').children[i],t=n===2?'cd'[i]:'t'+'₁₂₃₄₅₆₇₈'[i];
+  b.setAttribute('aria-pressed',direct);
+  b.setAttribute('aria-label','Use q directly for target '+(i+1));
+  b.innerHTML='<span class="formula">y('+t+') = '+(direct?'q + '+t:'b + (a + '+t+')')+'</span><b>'+(direct?'1 act':'2 acts')+'</b>';
+ });
+}
+function size(n){
+ routes=Array.from({length:n},(_,i)=>i%2===0);
+ el('targets').replaceChildren();
+ routes.forEach((_,i)=>{
+  const b=document.createElement('button');b.className='target';
+  b.onclick=()=>{routes[i]=!routes[i];draw()};
+  el('targets').append(b);
+ });
+ draw();
+}
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>size(Number(b.dataset.n));
+el('direct').onclick=()=>{routes.fill(true);draw()};
+el('parents').onclick=()=>{routes.fill(false);draw()};
+size(2);
+</script>
+</html>

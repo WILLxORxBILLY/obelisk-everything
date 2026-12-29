@@ -1,0 +1,111 @@
+# Ordered positive inputs in the same order as Own.obl.
+# L denotes a turn of the first slot, R a turn of the second.
+model Direction {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+case first = [a,p,b,b,p,a]
+case second = [b,a,p,a,b,p]
+case moved = [turn(b,a),turn(a,p),turn(p,b),turn(a,b),turn(b,p),turn(p,a)]
+read u = compare(a,first)
+read v = compare(a,second)
+read w = compare(a,moved)
+read zero = other(u,u)
+read full = [u,compare(b,first),v,compare(b,second)]
+
+# Who can find out what? The original pair of a-readings is precisely
+# the future of the first a-reading under a succession of these turns.
+prove force(zero,0,other(other(u,v),w),0)
+prove force(u,0,v,1)
+prove force(u,1,v,"free")
+refute covers(u,[u,v])
+prove covers([u,w],[u,v])
+refute covers(w,[u,v])
+# From the pair after either known turn, recover the entire old pair.
+prove covers([w,compare(b,moved),v,compare(b,second)],full)
+prove covers([u,compare(b,first),w,compare(b,moved)],full)
+
+# Test all four possible functions of the single visible bit. A 1 turns
+# the first slot. No such selector is assumed. Initial reading is kept.
+read one = other(other(u,v),change(u,v))
+read after00 = branch(zero,w,u)
+read after01 = branch(u,w,u)
+read after10 = branch(other(one,u),w,u)
+read after11 = branch(one,w,u)
+refute covers([u,after00],[u,v])
+prove covers([u,after01],[u,v])
+refute covers([u,after10],[u,v])
+prove covers([u,after11],[u,v])
+
+# Hide the direction of exactly one actual positive turn.
+# Each input occurs twice. The entire resulting ordered pair is visible.
+case origin = [a,p,b,b,p,a, a,p,b,b,p,a]
+case partner = [b,a,p,a,b,p, b,a,p,a,b,p]
+case lhs = [turn(b,a),turn(a,p),turn(p,b),turn(a,b),turn(b,p),turn(p,a), a,p,b,b,p,a]
+case rhs = [b,a,p,a,b,p, turn(a,b),turn(p,a),turn(b,p),turn(b,a),turn(p,b),turn(a,p)]
+read image = [compare(a,lhs),compare(b,lhs),compare(a,rhs),compare(b,rhs)]
+refute covers(image,compare(a,origin))
+refute covers(image,compare(b,origin))
+refute covers(image,compare(p,origin))
+read acted = other(compare(a,origin),compare(a,lhs))
+read actedB = other(compare(b,origin),compare(b,lhs))
+read changed = other(other(acted,actedB),change(acted,actedB))
+prove covers([image,changed],[compare(a,origin),compare(b,origin),compare(a,partner),compare(b,partner)])
+
+# Even with no direction label, a particular orientation bit survives
+# a known step. It flips. This is an ordered pair property.
+read prior = [0,0,0,1,1,1,0,0,0,1,1,1]
+prove covers(image,prior)
+refute covers(compare(a,origin),prior)
+
+# Test the fate of the old first display after throwing away the
+# earlier reading. Both new coordinates are granted to the decoder.
+read second00 = branch(zero,v,w)
+read second01 = branch(u,v,w)
+read second10 = branch(other(one,u),v,w)
+read second11 = branch(one,v,w)
+prove covers([after00,second00],u)
+refute covers([after01,second01],u)
+refute covers([after10,second10],u)
+prove covers([after11,second11],u)
+prove covers([after00,second00],[u,v])
+prove covers([after11,second11],[u,v])
+
+# A weaker test. Each candidate transmits at least one old distinction.
+# For 10 the disagreement complements on each step, so count parity matters.
+prove force(zero,0,other(after00,u),0)
+prove force(zero,0,other(second01,v),0)
+prove force(zero,0,other(other(after10,second10),other(u,v)),1)
+prove force(zero,0,other(second11,v),0)
+
+# 11 can reproduce its own old display by observing once more.
+# 00 can do this immediately. Under 01 and 10 even the whole
+# pair of new comparison bits could not give the old display.
+read twice11 = other(after11,second11)
+prove force(zero,0,other(twice11,u),0)
+refute covers(after11,u)
+prove covers([after11,twice11],u)
+
+# Existing F19 crossing C has post-comparisons (w,u), in slot order.
+# Add it as an available alternative only in this separate test.
+# Names below are the choice on zero followed by the choice on one.
+read secondRC = branch(u,u,w)
+read secondLC = branch(u,u,v)
+read secondCR = branch(u,w,u)
+read secondCL = branch(u,v,u)
+refute covers([after01,secondRC],u)
+refute covers([w,secondLC],u)
+refute covers([after10,secondCR],u)
+refute covers([w,secondCL],u)
+prove covers([w,u],u)
+prove covers([w,u],[u,v])
+
+# Every possible positive ordered pair occurs in the input. With L on
+# zero and R on one, the new display is ALWAYS one. R then keeps it one.
+prove force(zero,0,after10,1)
+refute covers(after10,u)
+# With R on zero and L on one the full initial observation class is
+# learned in two readings. After the second reading the first can be lost.
+prove covers([u,after01],[u,v])
+refute covers([after01,second01],u)

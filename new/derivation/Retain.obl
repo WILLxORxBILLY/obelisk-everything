@@ -1,0 +1,48 @@
+# Two retained outputs x=a and q=a+c. Form z from them.
+model SameBit {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+t = other(p,c)
+x = produce(b,p)
+mid = produce(p,x)
+q = produce(t,mid)
+z = other(x,q)
+# Independent suffixes. Both one and rebuilt actually consume z.
+one = turn(z,d)
+halfway = turn(x,d)
+two = turn(q,halfway)
+recovered = other(z,x)
+rebuilt = turn(recovered,halfway)
+reverse = turn(x,turn(q,d))
+# Same full prefix. Read its retained profiles before any new choice.
+case sums = [z,z,z]
+case firsts = [x,x,x]
+case seconds = [q,q,q]
+case target = [d,one,two]
+read held = [compare(d,sums),compare(b,firsts),compare(b,seconds)]
+read selfBit = compare(d,target)
+read separator = compare(b,target)
+read nilBit = other(selfBit,selfBit)
+prove force(nilBit,0,selfBit,"free")
+refute covers(held,selfBit)
+refute covers([held,selfBit],separator)
+refute derive([held,selfBit],separator)
+prove force(selfBit,1,separator,"free")
+prove force(selfBit,0,separator,0)
+case results = [one,rebuilt,two,reverse]
+read observed = compare(d,results)
+read retained = compare(b,results)
+read sourceX = compare(x,results)
+read sourceQ = compare(q,results)
+prove force(other(observed,observed),0,observed,1)
+prove force(observed,1,sourceX,0)
+prove force(observed,1,sourceQ,1)
+refute covers([observed,sourceX,sourceQ],retained)
+# Repeat observation after appending a retained probe as a turn.
+case follow = [turn(b,one),turn(b,rebuilt),turn(b,two),turn(b,reverse)]
+read diff = compare(a,follow)
+refute covers(observed,diff)
+prove covers(retained,diff)
+prove force(observed,1,other(retained,diff),0)

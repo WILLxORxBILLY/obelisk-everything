@@ -1,0 +1,40 @@
+# a through e are the five initial actors. Only f is external.
+model Path {
+  port [a,b,c,d,e,f]
+  compare = [[0,1,0,0,0,0],[1,0,1,0,0,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,0,0,1,0,1],[0,0,0,0,1,0]]
+}
+ab = produce(a,b)
+bc = produce(b,c)
+cd = produce(c,d)
+de = produce(d,e)
+abc = produce(ab,c)
+bcd = produce(bc,d)
+cde = produce(cd,e)
+abcd = produce(abc,d)
+bcde = produce(bcd,e)
+abcde = produce(abcd,e)
+bornA = produce(b,ab)
+mid = produce(b,bc)
+bornE = produce(d,de)
+r = other(bornA,other(mid,bornE))
+case pairs = [bornA,b,mid,d,bornE,ab,bc,cd,de,abc,bcd,cde,abcd,bcde,abcde]
+read inside = [compare(a,pairs),compare(b,pairs),compare(c,pairs),compare(d,pairs),compare(e,pairs)]
+read outside = compare(f,pairs)
+read silent = compare(r,pairs)
+prove force(other(silent,silent),0,silent,0)
+prove covers(inside,outside)
+prove compile(pairs,inside,[turn(a),turn(b),turn(c),turn(d),turn(e)],15)
+prove reuse(pairs,inside,[turn(a),turn(b),turn(c),turn(d),turn(e)])
+case rTest = [r,other(a,other(c,e))]
+read q = compare(f,rTest)
+prove force(other(q,q),0,q,1)
+case oneMore = [bornA,other(mid,bornE)]
+read same = [compare(a,oneMore),compare(b,oneMore),compare(c,oneMore),compare(d,oneMore),compare(e,oneMore)]
+read ext = compare(f,oneMore)
+refute covers(same,ext)
+prove force(compare(b,oneMore),1,ext,"free")
+case bits = [ab,bc]
+read parent = compare(b,bits)
+prove force(other(parent,parent),0,parent,1)
+case lastPair = [de,de]
+prove force(other(parent,parent),0,compare(d,lastPair),1)

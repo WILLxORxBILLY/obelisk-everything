@@ -2,9 +2,15 @@
 
 Use branch **research/obelisk-shared-boundary-5d1b7f0-7e7d98cd** in WILLxORxBILLY/obelisk-everything. This branch descends from [codex/consolidated-20261228 at 5d1b7f0](https://github.com/WILLxORxBILLY/obelisk-everything/commit/5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d). The underlying collection and its earlier frontier remain available via [START-HERE](START-HERE.md) and [FRONTIER](FRONTIER.md). The studies under new/ are subsequent research. No result here adds a law to the register.
 
-**Current finding.** In the shared-end example, the old XY distinction can be recovered from the boundary readings exactly when both QX and QY have been used. Either order works. The same target is impossible from the last bit alone with only remote turns. Nothing in that conditional result causes a further meeting.
+## Publication through Parent Bit
 
-[Source and commit receipts](new/receipts/STUDIES.json) · [Complete file hashes](new/receipts/SHA256SUMS) · [Original packages](new/receipts/packages/) · [Latest derivation](new/shared-boundary/README.md)
+[All 21 follow-up studies, complete inventories and replay instructions](new/receipts/through-parent-bit/README.md) · [Parent Bit](new/parent-bit/README.md) · [Original cumulative ZIP](new/receipts/packages/Obelisk-Parent-Bit.zip)
+
+This handoff covers the five studies below plus 21 later studies. Start with the [Parent Bit result](new/parent-bit/README.md) and its [verification record](new/parent-bit/Run.md). The original cumulative ZIP omits two companion studies. Both are available separately in the index.
+
+**Earlier shared-boundary finding.** In the shared-end example, the old XY distinction can be recovered from the boundary readings exactly when both QX and QY have been used. Either order works. The same target is impossible from the last bit alone with only remote turns. Nothing in that conditional result causes a further meeting.
+
+[Source and commit receipts](new/receipts/STUDIES.json) · [Complete file hashes](new/receipts/SHA256SUMS) · [Original packages](new/receipts/packages/) · [Shared-boundary derivation](new/shared-boundary/README.md)
 
 ## 1. Execution and selection
 

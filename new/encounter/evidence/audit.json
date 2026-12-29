@@ -1,0 +1,386 @@
+{
+  "status": "PASS",
+  "encoding": "port i is mask 2^i, XOR denotes profile sum",
+  "exhaustive_small": "n=1..3, all symmetric self-silent tables, all row subspaces, all subsets of nonzero actor masks, every target mask",
+  "exhaustive_four": "n=4, all symmetric self-silent tables, all row subspaces, all subsets of the four port actors, every target mask",
+  "samples": "500 systems with n=4..7, mixed actor masks and arbitrary generated spans, every target mask",
+  "seed": 93811,
+  "small": {
+    "tables": 11,
+    "menus_with_space": 4658,
+    "rank_0_menus": 138,
+    "dependent_menus": 3955,
+    "record_fibres": 10082,
+    "target_instances": 37060,
+    "inactive": 10060,
+    "no_positive_call": 11770,
+    "forced_if_positive": 12144,
+    "arbitrary_inside_length": 13146,
+    "reachable_but_avoidable": 7578,
+    "impossible": 17338,
+    "rank_2_menus": 4520,
+    "zero_record_active_only_checks": 3616,
+    "free_individual_offers": 13500,
+    "minimum_1": 18204,
+    "minimum_2": 1518,
+    "some_offer_forced_no_single_one_forced": 1518
+  },
+  "four": {
+    "tables": 64,
+    "menus_with_space": 32832,
+    "rank_0_menus": 16,
+    "dependent_menus": 1600,
+    "record_fibres": 143712,
+    "target_instances": 525312,
+    "inactive": 41472,
+    "no_positive_call": 172512,
+    "forced_if_positive": 239704,
+    "arbitrary_inside_length": 113096,
+    "reachable_but_avoidable": 69624,
+    "impossible": 215984,
+    "rank_2_menus": 2800,
+    "zero_record_active_only_checks": 31808,
+    "free_individual_offers": 188160,
+    "minimum_1": 287536,
+    "minimum_2": 20988,
+    "some_offer_forced_no_single_one_forced": 18075,
+    "rank_4_menus": 30016,
+    "minimum_3": 780,
+    "minimum_4": 24
+  },
+  "sampled": {
+    "tables": 500,
+    "menus_with_space": 500,
+    "rank_4_menus": 224,
+    "dependent_menus": 352,
+    "record_fibres": 3810,
+    "free_individual_offers": 8541,
+    "zero_record_active_only_checks": 389,
+    "target_instances": 29616,
+    "inactive": 1959,
+    "no_positive_call": 6054,
+    "forced_if_positive": 12270,
+    "arbitrary_inside_length": 11292,
+    "reachable_but_avoidable": 6950,
+    "impossible": 10396,
+    "minimum_1": 18676,
+    "minimum_2": 534,
+    "rank_6_menus": 136,
+    "rank_2_menus": 129,
+    "some_offer_forced_no_single_one_forced": 1092,
+    "rank_0_menus": 11,
+    "minimum_3": 10
+  },
+  "totals": {
+    "tables": 575,
+    "menus_with_space": 37990,
+    "rank_0_menus": 165,
+    "dependent_menus": 5907,
+    "record_fibres": 157604,
+    "target_instances": 591988,
+    "inactive": 53491,
+    "no_positive_call": 190336,
+    "forced_if_positive": 264118,
+    "arbitrary_inside_length": 137534,
+    "reachable_but_avoidable": 84152,
+    "impossible": 243718,
+    "rank_2_menus": 7449,
+    "zero_record_active_only_checks": 35813,
+    "free_individual_offers": 210201,
+    "minimum_1": 324416,
+    "minimum_2": 23040,
+    "some_offer_forced_no_single_one_forced": 20685,
+    "rank_4_menus": 30240,
+    "minimum_3": 790,
+    "minimum_4": 24,
+    "rank_6_menus": 136
+  },
+  "geometry": {
+    "outside_hits_span_V": 30693,
+    "proper_space_active_target": 39171,
+    "exceptional_hyperplane": 8478
+  },
+  "extra_sharp_examples": "path tables of even size with B(i,j)=1 iff |i-j|=1, not counted in totals",
+  "sharp": [
+    {
+      "rank": 2,
+      "dim_S": 0,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2
+      ],
+      "shortest": [
+        2
+      ],
+      "minimum": 1,
+      "inside_cycle": false
+    },
+    {
+      "rank": 2,
+      "dim_S": 1,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2
+      ],
+      "shortest": [
+        2
+      ],
+      "minimum": 1,
+      "inside_cycle": false
+    },
+    {
+      "rank": 4,
+      "dim_S": 1,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4
+      ],
+      "shortest": [
+        2,
+        4
+      ],
+      "minimum": 2,
+      "inside_cycle": true
+    },
+    {
+      "rank": 4,
+      "dim_S": 2,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4
+      ],
+      "shortest": [
+        2,
+        4
+      ],
+      "minimum": 2,
+      "inside_cycle": true
+    },
+    {
+      "rank": 4,
+      "dim_S": 2,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4,
+        8
+      ],
+      "shortest": [
+        2,
+        4,
+        8
+      ],
+      "minimum": 3,
+      "inside_cycle": true
+    },
+    {
+      "rank": 4,
+      "dim_S": 3,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4,
+        8
+      ],
+      "shortest": [
+        2,
+        4,
+        8
+      ],
+      "minimum": 3,
+      "inside_cycle": true
+    },
+    {
+      "rank": 6,
+      "dim_S": 3,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "minimum": 4,
+      "inside_cycle": true
+    },
+    {
+      "rank": 6,
+      "dim_S": 4,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "minimum": 4,
+      "inside_cycle": true
+    },
+    {
+      "rank": 6,
+      "dim_S": 4,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "minimum": 5,
+      "inside_cycle": true
+    },
+    {
+      "rank": 6,
+      "dim_S": 5,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "minimum": 5,
+      "inside_cycle": true
+    },
+    {
+      "rank": 8,
+      "dim_S": 5,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "minimum": 6,
+      "inside_cycle": true
+    },
+    {
+      "rank": 8,
+      "dim_S": 6,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "minimum": 6,
+      "inside_cycle": true
+    },
+    {
+      "rank": 8,
+      "dim_S": 6,
+      "target": 1,
+      "target_inside": false,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "minimum": 7,
+      "inside_cycle": true
+    },
+    {
+      "rank": 8,
+      "dim_S": 7,
+      "target": 1,
+      "target_inside": true,
+      "menu": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "shortest": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "minimum": 7,
+      "inside_cycle": true
+    }
+  ]
+}

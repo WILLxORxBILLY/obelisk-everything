@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the partner stay fixed? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#142e2a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:36px 24px 28px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.small,th{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#425f55}
+header{border-bottom:1px solid #aec2b9;padding-bottom:14px}
+header span:first-child:before{content:"";display:inline-block;width:11px;height:12px;background:#c54c25;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:8px}
+h1{font:500 clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:25px 0 8px}
+p{margin:0 0 14px}
+code,.num,td{font-family:ui-monospace,monospace}
+.intro{max-width:780px;color:#354f46}
+section{border:1px solid #bfcec6;border-radius:14px;background:#fffefa;margin-top:20px;overflow:hidden}
+nav{flex-wrap:wrap;justify-content:flex-start;padding:16px 20px}
+button{font:600 15px system-ui,sans-serif;border:1px solid #185b50;color:#134f44;background:#eff7f1;padding:11px 15px;border-radius:8px;cursor:pointer}
+#use{background:#13594e;color:white}
+#end,#reset{border-color:#bcc8c1;background:transparent;color:#25483f}
+#reset{margin-left:auto;border-color:transparent;text-decoration:underline}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{box-shadow:0 0 0 2px #84bcad}
+button:focus-visible{outline:3px solid #c55028;outline-offset:3px}
+#status{background:#153c37;color:white;padding:13px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+#status code{font-size:16px;color:#f9daa8}
+#message{font-size:14px}
+.worlds{display:grid;grid-template-columns:1fr 1fr}
+.world{padding:20px;text-align:center;min-width:0}
+.world+.world{border-left:1px solid #d7ded6}
+.seed{display:block;font-size:14px;color:#516357;margin:3px 0 13px}
+.eq{display:flex;align-items:center;justify-content:center;gap:12px;color:#49675d;font-size:23px}
+em{font:italic 31px Georgia,serif;display:grid;place-items:center;border-radius:100%;width:52px;height:52px;background:#e8ece4;color:#2f473f}
+.a{background:#fce5c6;color:#9a4112}.b{background:#dcebea;color:#0a615c}
+.world p{margin:10px 0 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);background:#f2f5ee;border-top:1px solid #d7ded6}
+.grid>div{padding:14px 18px}
+.num{font-size:23px;display:block;margin-top:3px}
+.caption{padding:14px 20px;font-size:14px;margin:0;background:#f2f5ee;border-top:1px solid #d7ded6}
+h2{font:500 26px Georgia,serif;margin:23px 0 9px}
+.scroll{max-height:212px;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:8px 12px;border-top:1px solid #ccd7cf}
+th{background:#f6f5ed;position:sticky;top:0}
+td:first-child,th:first-child{padding-left:1px}
+tr:first-child td{font-weight:bold}
+footer{border-top:1px solid #bdcac2;padding-top:14px;margin-top:16px;color:#415d53;font-size:14px}
+a{color:#134f44}
+@media(max-width:635px){main{padding:20px 12px}header,.small,th{font-size:10px}body{font-size:15px}nav{display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:8px}button{padding:11px 2px;font-size:14px}#reset{margin:0}.world{padding:16px 3px}.eq{gap:4px;font-size:15px}em{width:31px;height:31px;font-size:21px}.world p,.seed{font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}.grid>div{padding:7px 12px}.num{font-size:19px}#status,.caption{padding:12px}.scroll{max-height:220px}td,th{padding:8px 3px;font-size:11px}th{font-size:9px}td{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><span>Obelisk · Fixation</span><span>Two positive partners</span></header>
+<h1>Can the partner stay fixed?</h1>
+<p class="intro">The same three acts have taken place in both worlds. The roles <code>u</code> and <code>v</code> exchange their absolute labels. Try repeating the last act, then using its result as the next input.</p>
+<section>
+<nav aria-label="Explore a supplied history">
+<button id="again">Repeat last act</button><button id="use">Use latest result</button><button id="end">End here</button><button id="reset">Reset example</button>
+</nav>
+<div id="status" aria-live="polite"><code id="formula"></code><span id="message"></span></div>
+<div class="worlds">
+<div class="world"><span class="small">World I</span><code class="seed">u = a · v = b</code><div class="eq" id="left"></div><p>Partner <strong id="aValue"></strong></p></div>
+<div class="world"><span class="small">World II</span><code class="seed">u = b · v = a</code><div class="eq" id="right"></div><p>Partner <strong id="bValue"></strong></p></div>
+</div>
+<div class="grid">
+<div><span class="small">Local F22 class</span><span class="num" id="local">01</span></div>
+<div><span class="small">F20 acts</span><span class="num" id="count"></span></div>
+<div><span class="small">Result depth</span><span class="num" id="depth"></span></div>
+<div><span class="small">Swap parity</span><span class="num" id="parity"></span></div>
+</div>
+<p class="caption" id="detail"></p>
+</section>
+<h2>Retained acts</h2>
+<div class="scroll" tabindex="0" aria-label="History, latest first"><table>
+<thead><tr><th>Act</th><th>Production</th><th>World I</th><th>World II</th><th>Old ↔ new</th></tr></thead>
+<tbody></tbody></table></div>
+<footer>
+<p>The two local readings are B(p,p) = 0 and B(p,partner) = 1. In this plane, even future local tests leave the two partners indistinguishable. The labels a and b are shown for an outside audit. Comparing consecutive partners gives 0 for the same profile and 1 for a swap. The last column uses that extra comparison.</p>
+<p>The initial acts make p from u and v, then produce q and r. A repeated act keeps its construction name. Using the current result makes a deeper item and changes exact named permissions, even though the local class stays fixed. The buttons supply choices for this example. Ending adds no action.</p>
+<a href="RetainOrUse.obl">Native cases</a> · <a href="Words.lean">Retained histories</a> · <a href="Moving.lean">Replacement proof</a> · <a href="README.md">Study</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), body=document.querySelector('tbody');
+const other=x=>x==='a'?'b':'a';
+const ball=x=>'<em class="'+x+'">'+x+'</em>';
+let last,n,swaps,ended;
+function row(output,arg,kind){
+  let prev=last;
+  last={output,arg,first:arg.first^arg.second,depth:arg.depth+1};
+  n++;
+  const label=x=>x===3?'p':x===1?'a':'b';
+  last.left=label(last.first);
+  last.right=last.first===3?'p':other(last.left);
+  const line=body.insertRow(0);
+  const bit=n<3?'—':Number(prev.first!==last.first);
+  for(const val of [n,output+' = ('+arg.names+')',last.left,last.right,bit])line.insertCell().textContent=val;
+  document.querySelector('.scroll').scrollTop=0;
+  if(n>3)swaps+=bit;
+  if(n>=3)show(kind);
+}
+function show(kind){
+ const {output,arg,left,right,depth}=last;
+ el('formula').textContent=output+' = produce('+arg.names+')';
+ el('message').textContent=kind;
+ el('left').innerHTML=ball('p')+' + '+ball(other(left))+' → '+ball(left);
+ el('right').innerHTML=ball('p')+' + '+ball(other(right))+' → '+ball(right);
+ el('aValue').textContent=left;el('bValue').textContent=right;
+ el('count').textContent=n;el('depth').textContent=depth;
+ el('parity').textContent=swaps%2?'Odd':'Even';
+ el('detail').textContent=ended?'Trace closed at act '+n+'. No additional comparison or update was performed.':
+  n===3?'The last act used v and produced a copy of u. Both roles remain available. Swap parity starts here.':
+  arg.repeat?'The act was positive again. Its input and result are unchanged. The trace gained one entry.':
+  'The latest result became an operand. This positive step must swap the partner. Its construction is one level deeper.';
+ for(const id of ['again','use','end'])el(id).disabled=ended;
+}
+function start(){
+ body.replaceChildren();n=swaps=0;ended=false;last=null;
+ row('p',{names:'u,v',first:1,second:2,depth:0});
+ row('q',{names:'p,u',first:3,second:1,depth:1});
+ row('r',{names:'p,v',first:3,second:2,depth:1},'Three positive acts already performed');
+}
+el('again').onclick=()=>row(last.output,{...last.arg,repeat:true},'Same partner · repeated act');
+el('use').onclick=()=>row('r'+(swaps+1),{names:'p,'+last.output,first:3,second:last.first,depth:last.depth},'Partner swapped · previous result used');
+el('end').onclick=()=>{ended=true;show('No further act')};
+el('reset').onclick=start;
+start();
+</script>
+</html>

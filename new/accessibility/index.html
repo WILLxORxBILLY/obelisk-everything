@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can the expression reach? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#1c3439;font:16px/1.5 system-ui,sans-serif}
+main{max-width:864px;margin:auto;padding:32px 22px}
+header,.row,.choices,.piece{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header,.cap,th{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:#456067}
+header{padding-bottom:13px;border-bottom:1px solid #b4c6c5}
+header span:first-child:before{content:"";display:inline-block;width:13px;height:14px;background:#c44f2c;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:7px}
+h1,h2{font:500 clamp(32px,5.2vw,52px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:22px 0 9px}
+h2{font-size:31px;margin-top:26px}
+p{margin:0 0 13px}
+code,output,td,.mono{font-family:ui-monospace,monospace}
+section{border:1px solid #c5d1cf;border-radius:15px;overflow:hidden;background:#fff;margin:16px 0}
+.pad{padding:17px 20px}
+.hero{background:#163e45;color:#fff}
+.hero output{color:#ffe4af;font-weight:600}
+input{accent-color:#efa06e;width:17px;height:17px;vertical-align:middle}
+label{cursor:pointer;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.split>div{padding:18px 12px}
+.split>div+div{border-left:1px solid #d3dedc}
+.big{display:block;font-size:25px;margin:5px 0}
+.bit{border-radius:20px;background:#e9efef;padding:5px 13px;color:#324e54;font-size:14px}
+.bit.one{background:#ffebc9;color:#81330c}
+.panel{border-top:1px solid #d3dedc;background:#fcfcf9}
+.choices{gap:8px;margin:10px 0}
+button{border:1px solid #b8c9c7;background:#fff;color:#20464a;border-radius:8px;padding:9px 13px;cursor:pointer;font:600 14px/1.35 system-ui,sans-serif}
+button:hover:enabled{border-color:#217565;box-shadow:0 0 0 1px #217565}
+button:focus-visible,input:focus-visible{outline-offset:3px;outline:3px solid #d26837}
+button:disabled{opacity:.5;cursor:default}
+#turns button{flex:1;min-height:43px;font:600 16px ui-monospace,monospace}
+#turns button:last-child:enabled{background:#ffedcc;color:#753510;border-color:#ecbd76}
+#route{margin-top:12px;color:#1c5248;font-size:15px}
+#history{display:block;max-height:80px;overflow:auto;overflow-wrap:anywhere;color:#465959;font-size:14px}
+.small,footer{font-size:14px;color:#405d62}
+.small{margin:0}
+#trees{display:grid;grid-template-columns:1fr 1fr;margin:0}
+#trees button{padding:12px;font:600 16px ui-monospace,monospace}
+[aria-pressed=true],#step:not(:disabled){background:#125952;color:white;border-color:#125952}
+.tree{background:#e8f3ee}
+.piece{justify-content:center;gap:8px;margin:12px 0}
+.piece code{padding:9px 14px;background:#fff;border-radius:9px;border:1px solid #acccc5;white-space:nowrap}
+.piece code.hit{color:#0b523d;background:#cfebd7;border-color:#73b095;font-weight:bold}
+#why{margin:12px auto 0;text-align:center}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;border-bottom:1px solid #d3dedc;padding:9px 18px}
+td:nth-child(3){color:#853e16;background:#fff2dc}
+td:last-child{background:#edf6f2;color:#145241}
+footer{border-top:1px solid #c2cfca;padding-top:14px;margin-top:20px}
+a{color:#14584f}
+@media(max-width:630px){main{padding:20px 12px}header,.cap,th{font-size:10px}body{font-size:15px}.pad{padding:13px}.hero output{margin-left:6px}.split>div{padding:14px 4px}.big{font-size:21px}.choices{gap:6px}#turns button{padding:8px 5px;min-width:39px;font-size:14px}#trees button{padding:10px 4px;font-size:14px}.bit{font-size:13px}.piece code{font-size:14px;padding:8px 10px}td,th{padding:8px 5px}td{font-size:12px}h2{font-size:27px}button{padding:9px 11px}#profile{font-size:14px}}
+</style>
+<main>
+<header><span>Obelisk · Access</span><span>Two comparison tables</span></header>
+<h1>Can a tell c and d apart?</h1>
+<p>Only a and b compare positively with each other on one side, and c and d on the other. Apply the same turn to both targets. The fixed probe a reads 0 on both until a turn can carry a distinction across.</p>
+<section>
+<div class="pad hero row">
+<label><input type="checkbox" id="offer"> Offer q = other(b,d)</label>
+<output id="classes"></output>
+</div>
+<div class="split" aria-live="polite">
+<div><span class="cap">Started at c</span><output class="big" id="left"></output><code id="readL" class="bit"></code></div>
+<div><span class="cap">Started at d</span><output class="big" id="right"></output><code id="readR" class="bit"></code></div>
+</div>
+<div class="pad panel">
+<div class="row"><span class="cap">Apply one turn</span><button id="reset">Reset targets</button></div>
+<div class="choices" id="turns"></div>
+<code id="history"></code>
+<div id="route" aria-live="polite"></div>
+</div>
+</section>
+<p class="small">Each turn adds its actor only on a positive comparison. Within either side, every positive product stays there. The two inputs of q are silent to each other, so their sum requires <code>other</code>. The checkbox resets the targets and changes only the offered turns. A future class groups profiles whose a readings agree after every allowed word, including the empty word.</p>
+<h2>Which child can act first?</h2>
+<p>In a separate model, the two positive production trees below both make z = c + d + g. Start at x and try to reproduce the positive turn by z using each tree’s own leaves. At each split, test its two children against the current target.</p>
+<section>
+<div class="pad">
+<div class="choices" id="trees"><button data-tree="0">((c + g) + d)</button><button data-tree="1">((d + g) + c)</button></div>
+</div>
+<div class="pad tree">
+<div class="row"><span class="cap">Current target</span><output id="profile"></output></div>
+<div class="piece" id="children"></div>
+<p id="why" aria-live="polite"></p>
+</div>
+<div class="pad row">
+<code id="path"></code>
+<div class="choices"><button id="restart">Reset</button><button id="step">Apply</button></div>
+</div>
+<table>
+<thead><tr><th>Leaves</th><th>After 1</th><th>After 2</th><th>After 3</th></tr></thead>
+<tbody id="summary"></tbody>
+</table>
+<p class="pad small">The e reading of the first intermediate result reveals the chosen tree. Both routes finish at x + z and change the r reading from 0 to 1. The observer cannot infer the tree from that endpoint alone.</p>
+</section>
+<footer>
+<p>Here + denotes profile addition. The second model has positive edges x–c, x–d, x–g, c–g, d–g, g–r and c–e. Requiring a positive expansion of a specified tree constrains its order. The profile alone supplies neither a preferred tree nor an instruction to start. All calls here come from you.</p>
+<a href="Islands.obl">Islands model</a> · <a href="OrderAccess.obl">Tree model</a> · <a href="README.md">Study</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function table(names,edges){
+ function profile(s){return [...s].reduce((v,c)=>v^(1<<names.indexOf(c)),0)}
+ const print=v=>[...names].filter((_,i)=>v&(1<<i)).join('+')||'0';
+ const pairs=edges.split(' ').map(e=>[profile(e[0]),profile(e[1])]);
+ function read(a,x){
+  let b=0;
+  for(const [u,v] of pairs)b^=Number(Boolean((a&u)&&(x&v)))^Number(Boolean((a&v)&&(x&u)));
+  return b;
+ }
+ const turn=(a,x)=>read(a,x)?a^x:x;
+ return {profile,print,turn,read};
+}
+const A=table('abcd','ab cd'),actors=['a','b','c','d','ab','cd','bd'].map(A.profile);
+const probe=A.profile('a'),q=A.profile('bd'),tag=m=>m===q?'q':A.print(m);
+let av,left,right,historyWord;
+function future(){
+ // Pull the fixed probe backwards through every word using self-inverse turns.
+ const todo=[[probe,[]]],known=new Set([probe]);
+ for(const [r,w] of todo)for(const m of av){
+  const s=A.turn(m,r);
+  if(!known.has(s)){known.add(s);todo.push([s,[m,...w]])}
+ }
+ const count=new Set(Array.from({length:16},(_,v)=>todo.map(([r])=>A.read(r,v)).join(''))).size;
+ el('classes').textContent=count+' classes / 16 profiles';
+ const found=todo.find(([r])=>A.read(r,left)!==A.read(r,right));
+ el('route').textContent=!found?'No sequence from this menu separates the two targets. Try offering q.':
+  found[1].length?'The readings still match. One shortest way to separate them is '+found[1].map(tag).join(' → ')+'.':
+  'The current readings differ. The fixed probe a can distinguish the targets now.';
+}
+function render(){
+ for(const [side,bit,v] of [['left','readL',left],['right','readR',right]]){
+  el(side).textContent=A.print(v);let b=A.read(probe,v);
+  el(bit).textContent='a reads '+b;el(bit).classList.toggle('one',!!b);
+ }
+ el('history').textContent=historyWord.length?historyWord.map(tag).join(' → '):'No turns yet';
+ el('history').scrollTop=el('history').scrollHeight;future();
+}
+function restart(){
+ left=A.profile('c');right=A.profile('d');historyWord=[];
+ av=actors.slice(0,el('offer').checked?7:6);el('q').disabled=!el('offer').checked;render();
+}
+for(const m of actors){
+ const b=document.createElement('button');b.id=tag(m)==='q'?'q':'use'+m;b.textContent=tag(m);
+ b.onclick=()=>{left=A.turn(m,left);right=A.turn(m,right);historyWord.push(m);render()};
+ el('turns').append(b);
+}
+el('offer').onchange=restart;el('reset').onclick=restart;restart();
+const B=table('xcdgre','xc xd xg cg dg gr ce'),x=B.profile('x'),z=B.profile('cdg'),r=B.profile('r');
+function expand(i){
+ const other=B.profile(i?'c':'d'),pair=z^other;
+ const steps=[[pair,other],[B.profile(i?'d':'c'),B.profile('g')],[B.profile('g')]];
+ const route=[];let target=x;
+ for(const options of steps){
+  const tests=options.map(m=>[m,B.read(m,target)]);
+  const hits=tests.filter(([m,t])=>t);
+  if(hits.length!==1)throw Error('Expected one positive child');
+  const actor=hits[0][0],after=B.turn(actor,target);
+  route.push({target,tests,actor,after});target=after;
+ }
+ return route;
+}
+const variants=[expand(0),expand(1)];
+for(const seq of variants){
+ const row=el('summary').insertRow();
+ for(const v of [seq.map(s=>B.print(s.actor)).join('→'),...seq.map(s=>B.print(s.after))])row.insertCell().textContent=v;
+}
+let tree=0,step=0;
+function draw(){
+ for(const b of el('trees').children)b.setAttribute('aria-pressed',String(Number(b.dataset.tree)===tree));
+ const seq=variants[tree],cur=seq[step],now=cur?cur.target:seq[2].after;
+ el('profile').textContent=B.print(now)+' · r = '+B.read(r,now);
+ el('children').replaceChildren();
+ el('path').textContent=step?seq.slice(0,step).map(s=>B.print(s.actor)).join(' → '):'No turns yet';
+ el('step').disabled=!cur;
+ if(!cur){
+  el('why').textContent='All three turns were positive. The result equals the single turn by z.';
+  el('step').textContent='Complete';return;
+ }
+ for(const [m,v] of cur.tests){
+  const t=document.createElement('code');t.className=v?'hit':'';
+  t.textContent=B.print(m)+' reads '+v;el('children').append(t);
+ }
+ el('step').textContent='Apply '+B.print(cur.actor);
+ el('why').textContent=step===0?'Only the single leaf hits x. Its sibling is silent.':step===1?
+  'The remaining pair now hits. Only one of its leaves hits the current target.':'The last leaf g now hits. This turn changes the r reading.';
+}
+for(const b of el('trees').children)b.onclick=()=>{tree=Number(b.dataset.tree);step=0;draw()};
+el('restart').onclick=()=>{step=0;draw()};el('step').onclick=()=>{step++;draw()};draw();
+</script>
+</html>

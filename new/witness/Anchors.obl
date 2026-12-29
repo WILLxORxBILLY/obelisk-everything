@@ -1,0 +1,46 @@
+# u and v are both initial ports, each hits both a and b.
+# Only d is external. All three operands of the history are initial or born.
+model Anchors {
+  port [a,b,u,v,d]
+  compare = [[0,1,1,1,0],[1,0,1,1,0],[1,1,0,0,0],[1,1,0,0,1],[0,0,0,1,0]]
+}
+p = produce(a,b)
+x = produce(b,p)
+mid = produce(u,x)
+q = produce(v,mid)
+r = other(x,q)
+s = other(u,v)
+miss = produce(x,q)
+tw = other(d,r)
+born = produce(d,tw)
+case marks = [a,b,u,v,p,x,mid,q,r,s,miss]
+read quiet = compare(r,marks)
+read check = compare(s,marks)
+read zero = other(quiet,quiet)
+prove force(zero,0,quiet,0)
+prove force(zero,0,check,0)
+case h1 = [b,b]
+case h2 = [p,p]
+case h3 = [x,x]
+case h4 = [mid,mid]
+read nilBit = other(compare(u,h3),compare(u,h3))
+prove force(nilBit,0,compare(a,h1),1)
+prove force(nilBit,0,compare(b,h2),1)
+prove force(nilBit,0,compare(u,h3),1)
+prove force(nilBit,0,compare(v,h4),1)
+case test = [miss,r,s,born]
+read ext = compare(d,test)
+read loc = [compare(a,test),compare(b,test),compare(u,test),compare(v,test)]
+refute covers(loc,ext)
+prove force(compare(u,test),0,ext,"free")
+case restored = [r,s,born]
+prove force(compare(a,restored),0,compare(d,restored),1)
+case exits = [d,tw]
+read hit = compare(r,exits)
+read orient = compare(d,exits)
+read old = [compare(a,exits),compare(b,exits),compare(u,exits),compare(v,exits),hit]
+prove force(other(hit,hit),0,hit,1)
+refute covers(old,orient)
+prove force(hit,1,orient,"free")
+prove compile(exits,old,[produce(r)],1)
+prove reuse(exits,old,[produce(r)])

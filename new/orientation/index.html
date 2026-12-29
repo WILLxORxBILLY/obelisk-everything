@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · What does order select?</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#172f35;font:16px/1.5 system-ui,sans-serif;margin:0}main{width:min(100% - 36px,960px);margin:38px auto}header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #b0bfb7;padding-bottom:14px}h1,h2{font:normal 42px/1.12 Georgia,serif;letter-spacing:-.025em;margin:26px 0 12px}h2{font-size:27px;margin-top:0}a{color:#116556}.tag{font-size:12px;letter-spacing:.115em;font-weight:720;text-transform:uppercase;color:#266559}p{max-width:74ch;margin:10px 0 18px}button{border:1px solid #a4b6af;border-radius:6px;padding:10px 14px;background:#fffefa;font:inherit;cursor:pointer;color:#103e38}button:hover{border-color:#175a52;background:#edf6ed}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid #e39e56}.panels{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin:22px 0}section{padding:23px;background:#fffefa;border:1px solid #d7dad1;border-radius:10px;min-width:0}section.figure{background:#113b3e;color:#fff;border:0;text-align:center}.figure .tag{color:#9cedcd}svg{max-width:302px;width:100%;display:block;margin:10px auto}svg text{font:italic 26px Georgia,serif;fill:#143e3e;text-anchor:middle}circle{fill:#f4ebd5}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{background:#185d53;font-size:16px;color:white;text-align:left;padding:14px}.actions button:hover{background:#144440}button b{display:block;font-size:22px;font-weight:560}.pair{font:italic 33px Georgia,serif}.key{font:16px ui-monospace,monospace;margin:12px 0;color:#ffcf88}code{font:15px ui-monospace,monospace;color:#8a430b;overflow-wrap:anywhere}.notice{background:#eaf2ea;border-left:3px solid #427568;padding:12px 14px;margin:15px 0}small{display:block;font-size:14px;color:#46605e}ol{padding-left:25px;max-height:185px;overflow:auto}li{padding:5px 0;border-bottom:1px solid #ddd}.results{margin-top:18px}.count{overflow-wrap:anywhere;font:clamp(21px,3vw,30px) Georgia,serif;color:#96521c}.stat{min-width:min(215px,100%);flex:1}.stat small{max-width:200px}footer{margin:28px 0;font-size:14px}footer a{margin-right:14px}@media(max-width:720px){.panels{grid-template-columns:1fr}section{padding:17px}main{margin-top:15px}h1{font-size:35px}.figure svg{width:220px}button{font-size:14px}.actions button{font-size:14px;padding:10px}.actions button b{font-size:19px}}
+</style>
+<main>
+<header><span class="tag">Obelisk &nbsp; / &nbsp; F18 · F19 · F22</span><a href="README.md">Proof guide</a></header>
+<h1>What does order select?</h1>
+<p>Start with a positive comparison. Its two inputs form <i>p = a + b</i>. Keep the ordered transformation fixed and see how many different histories can lead back to the same pair.</p>
+<div class="panels">
+<section class="figure">
+<span class="tag">The operator P = Tᵤ ∘ Tᵥ</span>
+<svg viewBox="0 0 300 238" role="img" aria-label="Action of the ordered operator on three profiles">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path fill="#9cedcd" d="M0,0 L6,3.5 L0,7Z"/></marker></defs>
+<g stroke="#9cedcd" fill="none" stroke-width="2.6" marker-end="url(#arrow)" id="edges"></g>
+<circle cx="150" cy="38" r="27"/><circle cx="255" cy="198" r="27"/><circle cx="45" cy="198" r="27"/>
+<text x="150" y="46">a</text><text x="255" y="206">b</text><text x="45" y="206">p</text>
+</svg>
+<div class="key" id="direction"></div>
+<div id="bit"></div>
+</section>
+<section>
+<div class="line"><div><span class="tag">Current pair (u,v)</span><div class="pair" id="current"></div></div><button id="swap">Reverse start</button></div>
+<p id="sentence"></p>
+<div class="actions"><button id="F">F · Result first<b id="left"></b></button><button id="R">R · Result second<b id="right"></b></button></div>
+<p><small>Each button adds one retained positive formation. At the level of profiles, F gives one F19 crossing. R gives the effect of two. No choice is made automatically.</small></p>
+<div class="line"><button id="undo">Undo</button><button id="clear">Reset path</button><span id="depth"></span></div>
+</section></div>
+<section aria-live="polite">
+<h2>What survives?</h2>
+<div class="line"><div class="stat"><div class="count" id="total"></div><small>Distinct named futures at this depth</small></div><div class="stat"><div class="count" id="collision"></div><small>With this same final profile pair</small></div><div class="stat"><div class="count" id="phase"></div><small>Displacement from the start in F steps, modulo 3</small></div></div>
+<div class="notice" id="advice"></div>
+<small>Names N₀, N₁, … are local references within this history. Equal meanings can have different makers.</small>
+<ol start="0" id="log"></ol>
+<small>Counts concern only the two recursive choices shown. Other permitted calls are outside this calculation. The display stops at 40 extra calls.</small>
+</section>
+<section class="results"><h2>Which paths can explicitly stop?</h2>
+<p>Suppose a deterministic selector sees only the current ordered profile pair and can request F, R or no further contact. Revisiting a pair repeats a decision.</p>
+<div id="stop"></div>
+<p><small>With the exact retained names visible, every finite path has a present-state selector that can follow it and then issue no request. Different paths can require different selectors.</small></p></section>
+<footer><a href="Direction.obl">Ordered pairs</a><a href="Contacts.obl">Contact test</a><a href="Spectator.obl">Two planes</a><a href="Signs.obl">Signs</a><a href="evidence/verification.log">Verification</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), names=['0','a','b','p'], pair=(a,b)=>'('+names[a]+', '+names[b]+')'
+let rev=false,w=''
+const sub=i=>String(i).split('').map(v=>'₀₁₂₃₄₅₆₇₈₉'[v]).join('')
+function draw(){
+ let a=rev?2:1,b=rev?1:2,u=names[a],v=names[b],phase=0,log=[],count=[1,0,0]
+ for(let i=0;i<=w.length;i++){
+   let child='N'+sub(i)
+   log.push('<li><code>'+child+' = ['+u+', '+v+']</code> &nbsp; '+pair(a,b)+' → '+names[a^b]+'</li>')
+   if(i===w.length)break
+   const f=w[i]==='F'
+   phase=(phase+(f?1:2))%3
+   ;[a,b,u,v]=f?[a^b,a,child,u]:[b,a^b,v,child]
+   count=count.map((x,k)=>count[(k+1)%3]+count[(k+2)%3])
+ }
+ const lines=[[150,38,255,198],[255,198,45,198],[45,198,150,38]]
+ el('edges').innerHTML=lines.map(row=>{
+   let [x,y,r,s]=rev?[row[2],row[3],row[0],row[1]]:row
+   const len=Math.hypot(r-x,s-y),dx=(r-x)/len,dy=(s-y)/len
+   return '<path d="M'+(x+34*dx)+','+(y+34*dy)+' L'+(r-37*dx)+','+(s-37*dy)+'"/>'
+ }).join('')
+ el('direction').textContent=rev?'a → p → b → a':'a → b → p → a'
+ el('bit').textContent='B(b, P(a)) = '+Number(rev)
+ el('current').textContent=pair(a,b)
+ el('sentence').textContent='The current result is '+names[a^b]+'. Both next pairs below preserve P. Choose its slot to select a contact.'
+ el('left').textContent=pair(a^b,a)
+ el('right').textContent=pair(b,a^b)
+ el('depth').textContent=w.length+' / 40'
+ el('F').disabled=el('R').disabled=w.length===40
+ el('undo').disabled=el('clear').disabled=!w
+ el('total').textContent=(2**w.length).toLocaleString('en-US')
+ el('collision').textContent=count[phase].toLocaleString('en-US')
+ el('phase').textContent=phase
+ el('advice').textContent=!w?'Try F followed by R. Then reset and try R followed by F.':(phase?'The ordered pair changed. The operator is unchanged.':'The starting pair is back. The retained history now permits new named calls.')
+ el('log').innerHTML=log.join('')
+ el('log').scrollTop=el('log').scrollHeight
+ el('stop').textContent=(/^(F{0,2}|R{1,2})$/.test(w)?'Yes. A pair-only table can stop here.':'No. This path has already repeated a pair. A pair-only table cannot produce this path and then stop.')+' Path '+(w||'ε')+'.'
+ el('stop').style.overflowWrap='anywhere'
+}
+for(const k of ['F','R']) el(k).onclick=()=>{w+=k;draw()}
+el('undo').onclick=()=>{w=w.slice(0,-1);draw()}
+el('swap').onclick=()=>{rev=!rev;w='';draw()}
+el('clear').onclick=()=>{w='';draw()}
+draw()
+</script></html>

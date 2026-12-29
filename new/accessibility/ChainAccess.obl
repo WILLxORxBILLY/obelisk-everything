@@ -1,0 +1,41 @@
+# Same comparison table as five/Chain.obl. Test the ancestry of z.
+model ChainAccess {
+  port [a,b,c,d,g,r,t,e]
+  compare = [[0,1,1,0,0,0,1,0],[1,0,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],
+             [0,0,1,0,1,0,0,0],[0,0,0,1,0,1,0,0],[0,0,0,0,1,0,0,0],
+             [1,0,0,0,0,0,0,1],[0,0,0,0,0,0,1,0]]
+}
+p = produce(a,b)
+dg = produce(d,g)
+cd = produce(c,d)
+z = other(c,other(d,g))
+left = produce(cd,g)
+right = produce(c,dg)
+pc = produce(p,c)
+pcd = produce(pc,d)
+pcdg = produce(pcd,g)
+case roots = [z,left,right]
+case all = [pcdg,produce(p,left),produce(p,right)]
+read root = [compare(a,roots),compare(b,roots),compare(c,roots),compare(d,roots),compare(g,roots),compare(r,roots),compare(t,roots),compare(e,roots)]
+read finish = [compare(a,all),compare(b,all),compare(c,all),compare(d,all),compare(g,all),compare(r,all),compare(t,all),compare(e,all)]
+read startHit = compare(p,roots)
+read zero = other(startHit,startHit)
+prove covers(zero,root)
+prove covers(zero,finish)
+prove force(zero,0,startHit,1)
+prove force(zero,0,compare(r,roots),1)
+prove force(zero,0,compare(r,all),1)
+# Evaluate the turn by z without treating z as an additional input.
+# This common program is valid on all targets by F19.
+case test = [p,c,d,g,r,t]
+case one = [turn(z,p),turn(z,c),turn(z,d),turn(z,g),turn(z,r),turn(z,t)]
+case several = [turn(c,turn(d,turn(g,turn(d,turn(c,p))))),turn(c,turn(d,turn(g,turn(d,turn(c,c))))),turn(c,turn(d,turn(g,turn(d,turn(c,d))))),turn(c,turn(d,turn(g,turn(d,turn(c,g))))),turn(c,turn(d,turn(g,turn(d,turn(c,r))))),turn(c,turn(d,turn(g,turn(d,turn(c,t)))))]
+read zbit = other(compare(c,test),compare(c,test))
+prove force(zbit,0,other(compare(a,one),compare(a,several)),0)
+prove force(zbit,0,other(compare(b,one),compare(b,several)),0)
+prove force(zbit,0,other(compare(c,one),compare(c,several)),0)
+prove force(zbit,0,other(compare(d,one),compare(d,several)),0)
+prove force(zbit,0,other(compare(g,one),compare(g,several)),0)
+prove force(zbit,0,other(compare(r,one),compare(r,several)),0)
+prove force(zbit,0,other(compare(t,one),compare(t,several)),0)
+prove force(zbit,0,other(compare(e,one),compare(e,several)),0)

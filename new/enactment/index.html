@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>One reading, two actions · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f33;--muted:#4e6063;--line:#c9d2ce;--paper:#f7f5ef;--white:#fffef9;--sea:#006457;--clay:#973c20;--gold:#ffdf9e;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(980px,92%);margin:0 auto;padding:27px 0}
+header,footer,.control,.formation,.line,.path,.item,.read,.formula,.heading{display:flex;align-items:center;gap:12px}
+header,footer,.heading,.line,.read,.formation{justify-content:space-between}
+header,.small,.eyebrow,.tag{font:600 12px/1.45 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{display:flex;gap:10px;align-items:center}
+header i{display:inline-block;height:23px;width:11px;clip-path:polygon(50% 0,84% 20%,100% 100%,0 100%,16% 20%);background:var(--sea)}
+header span,.small,.muted{color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(38px,6vw,67px);letter-spacing:-.04em;margin:24px 0 10px}
+em,a{color:var(--sea)}
+h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em}
+h3{font-size:24px}
+.lead{max-width:74ch;font-size:17px;color:var(--muted)}
+code,.val,.mono{font:500 1em/1.45 var(--mono);letter-spacing:-.035em}
+code{font-size:.94em}
+.formation{background:var(--white);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:18px 22px;margin-top:22px;flex-wrap:wrap}
+.formation p{font-size:14px;max-width:40ch;color:var(--muted)}
+.formula{flex-wrap:wrap;gap:8px 18px}
+.formula strong{color:var(--sea);background:#e3f1eb;border-radius:6px;padding:5px 9px;font-weight:600}
+.control{background:var(--ink);color:white;padding:14px 22px;flex-wrap:wrap;gap:16px}
+.item{gap:10px;font-size:15px}
+button,select{min-height:44px;font:500 15px/1.3 system-ui,sans-serif;border:1px solid #acbab9;border-radius:6px;cursor:pointer}
+select{background:var(--white);color:var(--ink);padding:6px 12px;font:600 16px var(--mono)}
+#w{min-width:132px}
+#p{min-width:70px}
+button{background:transparent;color:inherit;padding:8px 14px}
+.control button{margin-left:auto}
+button:hover{box-shadow:0 0 0 1px currentColor}
+:focus-visible{outline:3px solid #dc7b10;outline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-bottom:0;background:var(--white)}
+article{padding:21px;min-width:0;--accent:var(--sea);--pale:#e1f1ea}
+article+article{border-left:1px solid var(--line);--accent:var(--clay);--pale:#fae9df}
+.eyebrow,.val,.tag,.result{color:var(--accent)}
+.eyebrow{display:block;margin-bottom:5px}
+.tag{border:1px solid currentColor;border-radius:4px;padding:2px 6px}
+.line{align-items:flex-start}
+.path{min-height:110px;justify-content:space-around;gap:6px;margin:12px 0 4px;font:600 17px/1.3 var(--mono);letter-spacing:-.045em}
+.step{display:grid;align-items:center;text-align:center;font:500 13px/1.4 var(--mono);gap:2px;color:var(--muted)}
+.step b{font:500 27px/1 Arial,sans-serif;color:var(--accent)}
+.hits{font-size:14px;color:var(--muted);min-height:1.55em;margin-bottom:12px}
+.result{display:block;text-align:center;padding:12px 8px;border-radius:6px;background:var(--pale);font:600 20px/1.4 var(--mono)}
+.read{padding:10px 0;border-bottom:1px solid #dce3df;font-size:15px}
+.read:last-child{border:0;padding-bottom:0}
+.val{font-size:19px;font-weight:700}
+.read mark{background:var(--gold);padding:2px 8px;border-radius:4px;color:var(--ink)}
+.finding{border:1px solid var(--line);background:#e9eeea;border-radius:0 0 12px 12px;padding:19px 22px}
+.finding p{margin-top:8px;font-size:15px}
+.body{margin-top:26px}
+.body p{margin:10px 0;font-size:15px;max-width:82ch}
+.heading{flex-wrap:wrap;gap:6px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0}
+#grid button{border:1px solid var(--line);border-radius:6px;padding:6px 2px;font:600 15px/1.45 var(--mono);letter-spacing:-.045em;background:var(--white)}
+#grid button i{display:block;margin-top:3px;font:500 12px/1.4 system-ui,sans-serif;letter-spacing:normal;color:var(--muted)}
+#grid button.diff{background:#fcf0d6;border-color:#cfb47d}
+#grid [aria-pressed=true],#grid [aria-pressed=true] i{background:var(--ink)!important;color:var(--white)!important;border-color:var(--ink)}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:15px 0;font-size:14px}
+a{text-underline-offset:3px}
+@media(max-width:845px){
+#grid{grid-template-columns:repeat(4,1fr)}
+.pair .path{font-size:14px;gap:2px}
+article{padding:15px}
+.formation p{max-width:unset}
+}
+@media(max-width:745px){
+main{padding-top:16px}
+header{font-size:11px}
+.lead{font-size:16px}
+.formation,.finding{padding:15px}
+.control{padding:14px;gap:12px}
+.item{flex-direction:column;align-items:flex-start;gap:4px}
+.control button{align-self:flex-end;padding:6px 10px}
+#w{min-width:114px}
+#p{min-width:58px}
+.pair{grid-template-columns:1fr}
+article+article{border:0;border-top:1px solid var(--line)}
+.path{min-height:76px;margin:4px 0}
+.hits{margin-bottom:8px}
+.read{padding:5px 0}
+.result{padding:6px 0;font-size:18px}
+#grid{gap:5px}
+#grid button{font-size:14px}
+h1{max-width:12ch}
+}
+@media(max-width:395px){
+.control,.item{font-size:13px}
+.pair .path{font-size:13px}
+.step{font-size:12px}
+.control{gap:8px}
+.control button{font-size:13px}
+#grid button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b><i aria-hidden="true"></i>Obelisk</b><span>Formation and action</span></header>
+<h1>One reading, <em>two actions.</em></h1>
+<p class="lead">Form the difference between <code>x</code> and <code>q</code>. Then try two ways of acting on the same input. Can a comparison with the original input tell them apart?</p>
+<section aria-label="Form the difference">
+<div class="formation">
+<div>
+<div class="small">01 &nbsp; Form the query</div>
+<div class="formula"><code>x = a</code><code>q = a+c</code><strong><code>z = other(x,q) = c</code></strong></div>
+</div>
+<p>This calculation uses only the two profiles. No input <code>w</code> or instruction to turn it is needed.</p>
+</div>
+</section>
+<section aria-label="Compare possible actions">
+<div class="control">
+<label class="item">Input w<select id="w"></select></label>
+<label class="item">Probe p<select id="p"></select></label>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="pair">
+<article>
+<span class="eyebrow">02 A &nbsp; Turn by the difference</span>
+<div class="line"><code>turn(z,w)</code><span class="tag">1 turn</span></div>
+<div class="path"><span id="inA"></span><span class="step" id="stepZ">z <b>→</b><span></span></span><span class="val" id="outA"></span></div>
+<p class="hits" id="hitsA"></p>
+<span class="result" id="resultA"></span>
+<div class="read"><span>Input vs. result &nbsp; <code>B(w,A)</code></span><strong class="val" id="selfA"></strong></div>
+<div class="read"><span>Probe vs. result &nbsp; <code>B(p,A)</code></span><strong class="val" id="probeA"></strong></div>
+</article>
+<article>
+<span class="eyebrow">02 B &nbsp; Turn by each endpoint</span>
+<div class="line"><code>turn(q,turn(x,w))</code><span class="tag">2 turns</span></div>
+<div class="path"><span id="inC"></span><span class="step" id="stepX">x <b>→</b><span></span></span><span id="middle"></span><span class="step" id="stepQ">q <b>→</b><span></span></span><span class="val" id="outC"></span></div>
+<p class="hits" id="hitsC"></p>
+<span class="result" id="resultC"></span>
+<div class="read"><span>Input vs. result &nbsp; <code>B(w,C)</code></span><strong class="val" id="selfC"></strong></div>
+<div class="read"><span>Probe vs. result &nbsp; <code>B(p,C)</code></span><strong class="val" id="probeC"></strong></div>
+</article>
+</div>
+<div class="finding" role="status" aria-live="polite" aria-atomic="true">
+<h2 id="finding"></h2><p id="note"></p>
+</div>
+</section>
+<section class="body" aria-labelledby="all">
+<div class="heading"><h2 id="all">Try all 16 inputs</h2><span class="small" id="count"></span></div>
+<p>Each tile shows whether the full outputs match. The two input-to-result readings agree on all 16 inputs. Pick a tile to inspect its two paths.</p>
+<div id="grid"></div>
+</section>
+<section class="body" aria-labelledby="rule">
+<h2 id="rule">How to read the experiment</h2>
+<p>Only <code>a</code> with <code>b</code> and <code>c</code> with <code>d</code> compare positively among the four ports. The symbol <code>+</code> means XOR. A turn adds its actor on a hit and leaves the target alone on a miss. Both paths start from the same <code>w</code>.</p>
+<p>Here <code>B(x,q) = 0</code>, so turning by <code>x</code> preserves the hit bit for <code>q</code>. If exactly one hits, the second path returns that actor’s positive product. If both hit, the second path adds <code>z</code> even though <code>z</code> itself misses. The first path then stays put.</p>
+<p>Comparing each result with its own starting input gives <code>B(z,w)</code> either way. Comparing the results with a separate fixed probe can reveal the difference. This experiment supplies the input and runs both possible actions explicitly.</p>
+</section>
+<footer><a href="README.md">Study notes</a><a href="SameBit.obl">Native .obl example</a></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const ids=[...Array(16).keys()];
+const nameOf=v=>[..."abcd"].filter((_,i)=>(v>>i)&1).join("+")||"0";
+const x=1, q=5, z=x^q;
+function hit(actor,target){
+  let r=0;
+  for(let i=0;i<4;i++) r^=((actor>>i)&1)&((target>>(i^1))&1);
+  return r;
+}
+function turn(actor,target){return hit(actor,target)?target^actor:target;}
+function paths(w){
+  const A=turn(z,w),u=turn(x,w),C=turn(q,u);
+  return {A,u,C};
+}
+const wList=byId("w"),pList=byId("p"),grid=byId("grid");
+for(const v of ids){
+  wList.add(new Option(nameOf(v),v));
+  const btn=document.createElement("button"),{A,C}=paths(v);
+  btn.type="button";
+  btn.dataset.input=v;
+  btn.className=A===C?"same":"diff";
+  btn.append(nameOf(v));
+  const label=document.createElement("i");
+  label.textContent=A===C?"Same":"Differ";
+  btn.append(label);
+  btn.onclick=()=>{wList.value=String(v);show();};
+  grid.append(btn);
+}
+for(const v of [1,2,4,8]) pList.add(new Option(nameOf(v),v));
+byId("count").textContent=grid.querySelectorAll(".diff").length+" different outputs";
+function show(){
+  const w=Number(wList.value),p=Number(pList.value);
+  const {A,C,u}=paths(w),g=hit(z,w),l=hit(x,w),r=hit(q,u);
+  const va=hit(p,A),vc=hit(p,C);
+  const values={
+    inA:nameOf(w),inC:nameOf(w),middle:nameOf(u),outA:nameOf(A),outC:nameOf(C),
+    resultA:"A = "+nameOf(A),resultC:"C = "+nameOf(C),
+    selfA:hit(w,A),selfC:hit(w,C),probeA:va,probeC:vc,
+    hitsA:g?"The difference hits. Add z.":"The difference misses. Keep w.",
+    hitsC:l&&r?"Both hit. Their sum adds z.":l?"Only x hits. Add x.":r?"Only q hits. Add q.":"Both miss. Keep w.",
+    finding:A===C?"The outputs coincide.":va===vc?"Different outputs, same probe bit.":"Probe "+nameOf(p)+" separates the outputs."
+  };
+  for(const [id,t] of Object.entries(values)) byId(id).textContent=t;
+  for(const [id,s] of [["stepZ",g],["stepX",l],["stepQ",r]]) byId(id).querySelector("span").textContent=s?"hit":"miss";
+  for(const id of ["probeA","probeC"]) if(va!==vc){
+    const tag=document.createElement("mark");
+    tag.textContent=byId(id).textContent;
+    byId(id).replaceChildren(tag);
+  }
+  let extra="The two actions have the same result for this input.";
+  if(A!==C){
+    const test=[1,2,4,8].find(t=>hit(t,A)!==hit(t,C));
+    extra=va===vc?"Try probe "+nameOf(test)+" to see the difference.":"The outputs differ by "+nameOf(A^C)+".";
+  }
+  byId("note").textContent="Before either action, probe "+nameOf(p)+" reads "+hit(p,w)+" on "+nameOf(w)+". Both input-to-result readings equal B(z,w) = "+g+". "+extra;
+  for(const el of grid.children) el.setAttribute("aria-pressed",String(Number(el.dataset.input)===w));
+}
+function reset(){wList.value="8";pList.value="2";show();}
+wList.onchange=pList.onchange=show;
+byId("reset").onclick=reset;
+reset();
+</script>
+</body>
+</html>

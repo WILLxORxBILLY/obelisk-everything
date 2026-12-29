@@ -1,0 +1,53 @@
+# All positive ordered contacts with the new p inside the first plane.
+# Candidate order is (p,a), (p,b), (a,p), (b,p).
+model Contacts {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+case actor = [p,p,a,b]
+case target = [a,b,p,p]
+case output = [produce(p,a),produce(p,b),produce(a,p),produce(b,p)]
+read U = compare(a,actor)
+read V = compare(b,actor)
+read X = compare(a,target)
+read Y = compare(b,target)
+read zero = other(U,U)
+read firstP = change(U,V)
+read secondP = change(X,Y)
+read leavesB = compare(a,output)
+read leavesA = compare(b,output)
+prove force(zero,0,other(change(U,Y),change(V,X)),1)
+prove force(zero,0,other(firstP,secondP),1)
+prove force(zero,0,other(leavesB,leavesA),1)
+prove force(zero,0,other(other(U,X),leavesB),0)
+prove force(zero,0,other(other(V,Y),leavesA),0)
+
+# Compare the replacement product with the original T_a after T_b.
+case imageA = [turn(p,turn(a,a)),turn(p,turn(b,a)),turn(a,turn(p,a)),turn(b,turn(p,a))]
+case imageB = [turn(p,turn(a,b)),turn(p,turn(b,b)),turn(a,turn(p,b)),turn(b,turn(p,b))]
+startA = turn(a,turn(b,a))
+startB = turn(a,turn(b,b))
+case beforeA = [startA,startA,startA,startA]
+case beforeB = [startB,startB,startB,startB]
+read flipped = other(compare(b,beforeA),compare(b,imageA))
+prove force(zero,0,other(compare(a,beforeA),compare(a,imageA)),0)
+prove force(zero,0,other(compare(b,beforeB),compare(b,imageB)),0)
+prove force(zero,0,other(flipped,other(compare(a,beforeB),compare(a,imageB))),0)
+prove force(zero,0,other(flipped,other(firstP,leavesB)),0)
+
+# Product equality alone leaves the two different roles and results.
+prove force(flipped,0,firstP,"free")
+prove force(flipped,0,leavesB,"free")
+prove force(firstP,1,flipped,"free")
+prove force(firstP,0,flipped,"free")
+prove force(change(firstP,leavesA),1,flipped,1)
+prove force(change(firstP,leavesB),1,flipped,0)
+prove force(change(secondP,leavesA),1,flipped,0)
+prove force(change(secondP,leavesB),1,flipped,1)
+prove perp([firstP,flipped])
+prove covers([firstP,flipped],[U,V,X,Y])
+prove covers([leavesB,flipped],[U,V,X,Y])
+refute covers(flipped,[U,V,X,Y])
+refute covers(firstP,[U,V,X,Y])
+refute covers(leavesB,[U,V,X,Y])

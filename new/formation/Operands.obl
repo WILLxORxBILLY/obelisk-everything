@@ -1,0 +1,48 @@
+# F4 bracket as a query is other(a,b). The executable tuple [a,b] has slots.
+model Operands {
+  port [a,b,c,d]
+  compare = [[0,1,0,1],[1,0,0,1],[0,0,0,1],[1,1,1,0]]
+}
+p = other(a,b)
+y = produce(a,b)
+pair = [a,b]
+case parents = [a,b]
+read l = compare(a,parents)
+read r = compare(b,parents)
+read value = compare(p,parents)
+read z = other(l,l)
+prove force(z,0,value,1)
+prove force(z,0,other(l,r),1)
+prove force(z,0,change(l,r),0)
+prove force(z,0,compare(y,parents),1)
+refute covers(value,l)
+refute covers(value,r)
+prove covers(l,r)
+prove covers(r,l)
+case displayed = [pair,p]
+prove force(z,0,compare(a,displayed),"free")
+prove force(z,0,compare(b,displayed),1)
+
+# A single fixed positive pair, including probes beyond its two parents.
+case probes = [c,d,a,b]
+read u = compare(a,probes)
+read v = compare(b,probes)
+read w = compare(p,probes)
+read zero = other(u,u)
+prove force(zero,0,other(w,other(u,v)),0)
+prove perp([u,v])
+refute covers(u,w)
+refute covers(v,w)
+prove covers([u,v],w)
+prove force(w,1,u,"free")
+prove force(w,1,v,"free")
+prove force(w,0,u,"free")
+prove force(w,0,v,"free")
+prove covers([w,u],v)
+prove covers([w,v],u)
+# The silent pair a,c has both endpoint values zero.
+q = other(a,c)
+case quietEnds = [a,c]
+prove force(z,0,compare(q,quietEnds),0)
+case contrast = [q,produce(a,c)]
+prove force(z,0,compare(b,contrast),"free")

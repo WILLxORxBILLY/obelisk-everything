@@ -1,0 +1,8 @@
+model Compound {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+u = produce(a,b)
+v = turn(b,other(a,b))
+named = other(u,v)
+nested = other(produce(a,b),turn(b,other(a,b)))

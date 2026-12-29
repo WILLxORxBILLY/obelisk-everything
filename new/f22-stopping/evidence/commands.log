@@ -1,0 +1,89 @@
+Shared-boundary source commit a633699f71fa0ee615bd8b0d62ae6daad56552aa
+cwd /workspace/scratch/obelisk/f22-stopping/verified LEAN_PATH /workspace/scratch/obelisk/f22-stopping/verified:/workspace/scratch/obelisk/boundary/replay/olean
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] binary SHA-256 6a92e66813dffae2d5475766410c97a684ebf9a9744b5b0245792089afa70a7d
+lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Formulation.olean Formulation.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o PairLaw.olean PairLaw.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/OnePort.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Scores.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Star.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Stuck.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Window.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/f22-stopping/Still.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Still-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/f22-stopping/Still.obl /workspace/scratch/obelisk/f22-stopping/verified/evidence/Still.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Still.olean Still.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/f22-stopping/Hold.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Hold-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/f22-stopping/Hold.obl /workspace/scratch/obelisk/f22-stopping/verified/evidence/Hold.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Hold.olean Hold.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/f22-stopping/Triangle.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-15.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Triangle-16.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/f22-stopping/Triangle.obl /workspace/scratch/obelisk/f22-stopping/verified/evidence/Triangle.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Triangle.olean Triangle.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/f22-stopping/Fork.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/Fork-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/f22-stopping/Fork.obl /workspace/scratch/obelisk/f22-stopping/verified/evidence/Fork.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Fork.olean Fork.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Continuations.olean Continuations.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Ports.olean Ports.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Readings.olean Readings.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/f22-stopping/verified/evidence/Partial.rejected.obl -> 2

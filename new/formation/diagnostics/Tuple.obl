@@ -1,0 +1,10 @@
+model Tuple {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+slots = [a,b]
+p = other(a,b)
+headA = compare(a,slots)
+headB = compare(b,slots)
+pA = compare(a,p)
+pB = compare(b,p)

@@ -1,0 +1,35 @@
+# The dual question. The offered partners are fixed, the target varies.
+model WhichCall {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+bc = other(b,c)
+bd = other(b,d)
+bs = other(bc,d)
+ac = other(a,c)
+case live = [b,bc,bd,bs]
+read u = compare(a,live)
+read v = compare(b,live)
+read h = compare(c,live)
+read k = compare(ac,live)
+read old = [u,v]
+read zero = other(u,u)
+prove force(zero,0,u,1)
+prove force(u,1,v,0)
+prove force(u,1,h,"free")
+prove force(u,1,k,"free")
+prove force(u,1,other(h,k),1)
+prove force(u,1,change(h,k),0)
+refute covers(old,h)
+refute covers(old,k)
+prove covers(old,other(h,k))
+prove covers([u,v,h],k)
+# On a missed turn the target survives. A missed total production erases it.
+case byTurn = [turn(c,b),turn(c,bc),turn(c,bd),turn(c,bs)]
+case byProd = [produce(c,b),produce(c,bc),produce(c,bd),produce(c,bs)]
+read t = compare(ac,byTurn)
+read f = compare(ac,byProd)
+prove force(h,0,t,1)
+prove force(h,0,f,0)
+prove force(h,1,t,0)
+prove force(h,1,f,0)

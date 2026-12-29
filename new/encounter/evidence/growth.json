@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "encoding": "a,b,c,d,e,f have bits 1,2,4,8,16,32. H = hidden. D = detected.",
+  "results": [
+    {
+      "n": 2,
+      "initial_target": "a+b",
+      "contacts_examined": 0,
+      "visited_pairs": 1,
+      "distinct_patterns": 1,
+      "paths": {
+        "": 1
+      },
+      "labelled_total": 1
+    },
+    {
+      "n": 4,
+      "initial_target": "a+b",
+      "contacts_examined": 30,
+      "visited_pairs": 16,
+      "distinct_patterns": 1,
+      "paths": {
+        "HD": 24
+      },
+      "labelled_total": 24
+    },
+    {
+      "n": 6,
+      "initial_target": "a+b",
+      "contacts_examined": 14910,
+      "visited_pairs": 811,
+      "distinct_patterns": 2,
+      "paths": {
+        "HDHD": 184320,
+        "HHDD": 138240
+      },
+      "labelled_total": 322560,
+      "examples": [
+        {
+          "actors": [
+            6,
+            18,
+            8,
+            32
+          ],
+          "targets": [
+            3,
+            5,
+            23,
+            31,
+            63
+          ],
+          "radical_dimensions": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "pattern": "HHDD"
+        },
+        {
+          "actors": [
+            6,
+            8,
+            18,
+            32
+          ],
+          "targets": [
+            3,
+            5,
+            13,
+            31,
+            63
+          ],
+          "radical_dimensions": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "pattern": "HDHD"
+        }
+      ]
+    }
+  ]
+}

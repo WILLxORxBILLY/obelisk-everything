@@ -1,0 +1,48 @@
+model SilentChange {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+ad = other(a,d)
+bd = other(b,d)
+pd = other(p,d)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+dc = other(d,c)
+adc = other(ad,c)
+bdc = other(bd,c)
+pdc = other(pd,c)
+# Compare the representation preserving the bit with the elementary one.
+case first = [a,b,p,d,ad,bd,pd]
+case imagesA = [turn(produce(ac,produce(a,ac)),turn(ac,turn(a,a))),turn(produce(bc,produce(b,bc)),turn(bc,turn(b,a))),turn(produce(pc,produce(p,pc)),turn(pc,turn(p,a))),turn(produce(dc,produce(d,dc)),turn(dc,turn(d,a))),turn(produce(adc,produce(ad,adc)),turn(adc,turn(ad,a))),turn(produce(bdc,produce(bd,bdc)),turn(bdc,turn(bd,a))),turn(produce(pdc,produce(pd,pdc)),turn(pdc,turn(pd,a)))]
+case imagesB = [turn(produce(ac,produce(a,ac)),turn(ac,turn(a,b))),turn(produce(bc,produce(b,bc)),turn(bc,turn(b,b))),turn(produce(pc,produce(p,pc)),turn(pc,turn(p,b))),turn(produce(dc,produce(d,dc)),turn(dc,turn(d,b))),turn(produce(adc,produce(ad,adc)),turn(adc,turn(ad,b))),turn(produce(bdc,produce(bd,bdc)),turn(bdc,turn(bd,b))),turn(produce(pdc,produce(pd,pdc)),turn(pdc,turn(pd,b)))]
+case imagesD = [turn(produce(ac,produce(a,ac)),turn(ac,turn(a,d))),turn(produce(bc,produce(b,bc)),turn(bc,turn(b,d))),turn(produce(pc,produce(p,pc)),turn(pc,turn(p,d))),turn(produce(dc,produce(d,dc)),turn(dc,turn(d,d))),turn(produce(adc,produce(ad,adc)),turn(adc,turn(ad,d))),turn(produce(bdc,produce(bd,bdc)),turn(bdc,turn(bd,d))),turn(produce(pdc,produce(pd,pdc)),turn(pdc,turn(pd,d)))]
+case plainA = [turn(other(a,ac),a),turn(other(b,bc),a),turn(other(p,pc),a),turn(other(d,dc),a),turn(other(ad,adc),a),turn(other(bd,bdc),a),turn(other(pd,pdc),a)]
+case plainB = [turn(other(a,ac),b),turn(other(b,bc),b),turn(other(p,pc),b),turn(other(d,dc),b),turn(other(ad,adc),b),turn(other(bd,bdc),b),turn(other(pd,pdc),b)]
+read e = compare(c,first)
+read nilBit = other(e,e)
+read selfA = compare(a,imagesA)
+read selfB = compare(b,imagesB)
+read selfD = compare(d,imagesD)
+read deltaA = compare(d,imagesA)
+read deltaB = compare(d,imagesB)
+read moves = other(other(deltaA,deltaB),change(deltaA,deltaB))
+read single = [compare(d,plainA),compare(d,plainB)]
+prove force(nilBit,0,selfA,0)
+prove force(nilBit,0,selfB,0)
+prove force(nilBit,0,selfD,1)
+refute covers([selfA,selfB,selfD],e)
+refute covers([single,selfD],e)
+refute covers(deltaA,e)
+refute covers(deltaB,e)
+prove force(moves,1,e,0)
+prove force(moves,0,e,1)
+prove force(nilBit,0,other(e,moves),1)
+prove covers([deltaA,deltaB],e)
+prove derive([deltaA,deltaB,selfD],e)
+prove force(nilBit,0,other(deltaA,compare(a,imagesD)),0)
+prove force(nilBit,0,other(deltaB,compare(b,imagesD)),0)
+# A single turn still leaves enough information if the first endpoint is marked.
+case atFirst = [turn(c,a),turn(c,b),turn(c,p),turn(c,d),turn(c,ad),turn(c,bd),turn(c,pd)]
+prove force(nilBit,0,other(e,compare(c,atFirst)),0)

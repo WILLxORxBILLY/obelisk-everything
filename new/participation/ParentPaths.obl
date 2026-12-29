@@ -1,0 +1,45 @@
+# All sixteen targets, including silent and alias inputs.
+model ParentPaths {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,0,0],[1,0,0,1],[1,0,1,0]]
+}
+q = produce(a,b)
+o = other(a,a)
+ac = other(a,c)
+ad = other(a,d)
+bc = other(b,c)
+bd = other(b,d)
+cd = other(c,d)
+qc = other(q,c)
+qd = other(q,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+qcd = other(q,cd)
+case targets = [o,a,b,c,d,q,ac,ad,bc,bd,cd,qc,qd,acd,bcd,qcd]
+case direct = [produce(q,o),produce(q,a),produce(q,b),produce(q,c),produce(q,d),produce(q,q),produce(q,ac),produce(q,ad),produce(q,bc),produce(q,bd),produce(q,cd),produce(q,qc),produce(q,qd),produce(q,acd),produce(q,bcd),produce(q,qcd)]
+case aThenB = [produce(b,produce(a,o)),produce(b,produce(a,a)),produce(b,produce(a,b)),produce(b,produce(a,c)),produce(b,produce(a,d)),produce(b,produce(a,q)),produce(b,produce(a,ac)),produce(b,produce(a,ad)),produce(b,produce(a,bc)),produce(b,produce(a,bd)),produce(b,produce(a,cd)),produce(b,produce(a,qc)),produce(b,produce(a,qd)),produce(b,produce(a,acd)),produce(b,produce(a,bcd)),produce(b,produce(a,qcd))]
+case bThenA = [produce(a,produce(b,o)),produce(a,produce(b,a)),produce(a,produce(b,b)),produce(a,produce(b,c)),produce(a,produce(b,d)),produce(a,produce(b,q)),produce(a,produce(b,ac)),produce(a,produce(b,ad)),produce(a,produce(b,bc)),produce(a,produce(b,bd)),produce(a,produce(b,cd)),produce(a,produce(b,qc)),produce(a,produce(b,qd)),produce(a,produce(b,acd)),produce(a,produce(b,bcd)),produce(a,produce(b,qcd))]
+case directTurn = [turn(q,o),turn(q,a),turn(q,b),turn(q,c),turn(q,d),turn(q,q),turn(q,ac),turn(q,ad),turn(q,bc),turn(q,bd),turn(q,cd),turn(q,qc),turn(q,qd),turn(q,acd),turn(q,bcd),turn(q,qcd)]
+case conjugate = [turn(a,turn(b,turn(a,o))),turn(a,turn(b,turn(a,a))),turn(a,turn(b,turn(a,b))),turn(a,turn(b,turn(a,c))),turn(a,turn(b,turn(a,d))),turn(a,turn(b,turn(a,q))),turn(a,turn(b,turn(a,ac))),turn(a,turn(b,turn(a,ad))),turn(a,turn(b,turn(a,bc))),turn(a,turn(b,turn(a,bd))),turn(a,turn(b,turn(a,cd))),turn(a,turn(b,turn(a,qc))),turn(a,turn(b,turn(a,qd))),turn(a,turn(b,turn(a,acd))),turn(a,turn(b,turn(a,bcd))),turn(a,turn(b,turn(a,qcd)))]
+read hitA = compare(a,targets)
+read hitB = compare(b,targets)
+read hit = compare(q,targets)
+read zero = other(hit,hit)
+refute perp([hitA,hitB])
+prove perp([hitA,hitB,compare(c,targets),compare(d,targets)])
+prove force(zero,0,other(hit,other(hitA,hitB)),0)
+prove force(hit,1,hitA,"free")
+prove force(hit,1,change(hitA,hitB),0)
+prove force(hit,0,other(hitA,hitB),0)
+read viaa = other(compare(a,aThenB),compare(a,bThenA))
+prove force(zero,0,other(viaa,compare(a,direct)),0)
+prove force(zero,0,other(compare(a,directTurn),compare(a,conjugate)),0)
+read viab = other(compare(b,aThenB),compare(b,bThenA))
+prove force(zero,0,other(viab,compare(b,direct)),0)
+prove force(zero,0,other(compare(b,directTurn),compare(b,conjugate)),0)
+read viac = other(compare(c,aThenB),compare(c,bThenA))
+prove force(zero,0,other(viac,compare(c,direct)),0)
+prove force(zero,0,other(compare(c,directTurn),compare(c,conjugate)),0)
+read viad = other(compare(d,aThenB),compare(d,bThenA))
+prove force(zero,0,other(viad,compare(d,direct)),0)
+prove force(zero,0,other(compare(d,directTurn),compare(d,conjugate)),0)

@@ -1,0 +1,175 @@
+{
+  "states": [
+    "AQ",
+    "AC",
+    "AD",
+    "AE",
+    "BQ",
+    "BC",
+    "BD",
+    "BE",
+    "BA"
+  ],
+  "ops": [
+    "QC",
+    "QD",
+    "CQ",
+    "DE",
+    "EA"
+  ],
+  "steps": {
+    "AQ": {
+      "QC": "AC",
+      "QD": "AD",
+      "CQ": null,
+      "DE": null,
+      "EA": null
+    },
+    "AC": {
+      "QC": null,
+      "QD": null,
+      "CQ": "AQ",
+      "DE": null,
+      "EA": null
+    },
+    "AD": {
+      "QC": null,
+      "QD": null,
+      "CQ": null,
+      "DE": "AE",
+      "EA": null
+    },
+    "AE": {
+      "QC": null,
+      "QD": null,
+      "CQ": null,
+      "DE": null,
+      "EA": null
+    },
+    "BQ": {
+      "QC": "BC",
+      "QD": "BD",
+      "CQ": null,
+      "DE": null,
+      "EA": null
+    },
+    "BC": {
+      "QC": null,
+      "QD": null,
+      "CQ": "BQ",
+      "DE": null,
+      "EA": null
+    },
+    "BD": {
+      "QC": null,
+      "QD": null,
+      "CQ": null,
+      "DE": "BE",
+      "EA": null
+    },
+    "BE": {
+      "QC": null,
+      "QD": null,
+      "CQ": null,
+      "DE": null,
+      "EA": "BA"
+    },
+    "BA": {
+      "QC": null,
+      "QD": null,
+      "CQ": null,
+      "DE": null,
+      "EA": null
+    }
+  },
+  "refinement": [
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      4,
+      5,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      5,
+      6,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      3
+    ]
+  ],
+  "words_through_eight": 488281,
+  "distinguishing": [
+    [
+      "QD",
+      "DE",
+      "EA"
+    ],
+    [
+      "QC",
+      "CQ",
+      "QD",
+      "DE",
+      "EA"
+    ],
+    [
+      "QC",
+      "CQ",
+      "QC",
+      "CQ",
+      "QD",
+      "DE",
+      "EA"
+    ]
+  ],
+  "identity_preserving": {
+    "01": [
+      "R"
+    ],
+    "10": [
+      "L"
+    ],
+    "11": []
+  }
+}

@@ -1,0 +1,46 @@
+# Three actors c,d,g. Two fully positive trees have the same profile.
+model OrderAccess {
+  port [x,c,d,g,r,e]
+  compare = [[0,1,1,1,0,0],[1,0,0,1,0,1],[1,0,0,1,0,0],[1,1,1,0,1,0],[0,0,0,1,0,0],[0,1,0,0,0,0]]
+}
+cg = produce(c,g)
+dg = produce(d,g)
+l = produce(cg,d)
+h = produce(dg,c)
+xd = produce(x,d)
+xc = produce(x,c)
+xdc = produce(xd,c)
+xcd = produce(xc,d)
+left = produce(xdc,g)
+right = produce(xcd,g)
+case top = [l,h]
+case joined = [cg,dg]
+case fore = [d,c]
+case later = [c,d]
+case firstOut = [xd,xc]
+case nextOut = [xdc,xcd]
+case ans = [left,right]
+read full = [compare(x,top),compare(c,top),compare(d,top),compare(g,top),compare(r,top),compare(e,top)]
+read mid = [compare(x,firstOut),compare(c,firstOut),compare(d,firstOut),compare(g,firstOut),compare(r,firstOut),compare(e,firstOut)]
+read end = [compare(x,ans),compare(c,ans),compare(d,ans),compare(g,ans),compare(r,ans),compare(e,ans)]
+read initial = compare(x,top)
+read zero = other(initial,initial)
+prove covers(zero,full)
+prove force(zero,0,initial,1)
+prove force(initial,1,compare(x,joined),0)
+prove force(initial,1,compare(x,fore),1)
+prove force(initial,1,compare(c,firstOut),1)
+prove force(initial,1,compare(d,firstOut),1)
+prove force(initial,1,compare(g,firstOut),0)
+prove force(initial,1,compare(g,nextOut),1)
+prove covers(zero,end)
+prove force(initial,1,compare(r,ans),1)
+read firstC = compare(e,fore)
+prove force(initial,1,firstC,"free")
+refute covers([full,end],firstC)
+prove covers(mid,firstC)
+prove force(zero,0,other(firstC,compare(e,firstOut)),0)
+case check = [left,right,turn(l,x),turn(h,x)]
+read same = [compare(x,check),compare(c,check),compare(d,check),compare(g,check),compare(r,check),compare(e,check)]
+read rBit = compare(r,check)
+prove covers(other(rBit,rBit),same)

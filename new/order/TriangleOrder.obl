@@ -1,0 +1,53 @@
+# a,b,c compare positively in pairs. Probe d makes them independently readable.
+# Chronological words abc and bcaba have different precedence but the same map.
+model TriangleOrder {
+  port [a,b,c,d]
+  compare = [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]]
+}
+ad = other(a,d)
+bd = other(b,d)
+# bd hits just a, ad hits just b, d hits just c in the pool.
+case probes = [bd,ad,d]
+read X = compare(a,probes)
+read Y = compare(b,probes)
+read Z = compare(c,probes)
+read zero = other(X,X)
+prove force(zero,0,other(X,other(Y,Z)),1)
+prove force(zero,0,change(X,Y),0)
+prove force(zero,0,change(X,Z),0)
+prove force(zero,0,change(Y,Z),0)
+prove force(zero,0,X,"free")
+prove force(zero,0,Y,"free")
+prove force(zero,0,Z,"free")
+
+case shortPath = [turn(c,turn(b,turn(a,bd))),turn(c,turn(b,turn(a,ad))),turn(c,turn(b,turn(a,d)))]
+case longPath = [turn(b,turn(a,turn(b,turn(c,turn(b,bd))))),turn(b,turn(a,turn(b,turn(c,turn(b,ad))))),turn(b,turn(a,turn(b,turn(c,turn(b,d)))))]
+read A = other(compare(bd,probes),compare(bd,shortPath))
+read B = other(compare(ad,probes),compare(ad,shortPath))
+read C = other(compare(d,probes),compare(d,shortPath))
+prove force(zero,0,other(A,X),0)
+prove force(zero,0,other(B,other(X,Y)),0)
+prove force(zero,0,other(C,other(Y,Z)),0)
+# Off-diagonal precedence bits. Both adjacent pairs give one.
+# The outer pair a,c gives zero despite B(a,c)=1.
+prove force(X,1,B,1)
+prove force(Y,1,C,1)
+prove force(X,1,C,0)
+prove force(Y,1,A,0)
+prove force(Z,1,A,0)
+prove force(Z,1,B,0)
+prove force(zero,0,other(compare(a,shortPath),compare(a,longPath)),0)
+prove force(zero,0,other(compare(b,shortPath),compare(b,longPath)),0)
+prove force(zero,0,other(compare(c,shortPath),compare(c,longPath)),0)
+prove force(zero,0,other(compare(d,shortPath),compare(d,longPath)),0)
+prove covers([X,Y,Z],[A,B,C])
+prove covers([A,B,C],[X,Y,Z])
+
+# Check equality on each basis vector as well.
+case w = [turn(c,turn(b,turn(a,a))),turn(c,turn(b,turn(a,b))),turn(c,turn(b,turn(a,c))),turn(c,turn(b,turn(a,d)))]
+case v = [turn(b,turn(a,turn(b,turn(c,turn(b,a))))),turn(b,turn(a,turn(b,turn(c,turn(b,b))))),turn(b,turn(a,turn(b,turn(c,turn(b,c))))),turn(b,turn(a,turn(b,turn(c,turn(b,d)))))]
+read origin = other(compare(a,w),compare(a,w))
+prove force(origin,0,other(compare(a,w),compare(a,v)),0)
+prove force(origin,0,other(compare(b,w),compare(b,v)),0)
+prove force(origin,0,other(compare(c,w),compare(c,v)),0)
+prove force(origin,0,other(compare(d,w),compare(d,v)),0)

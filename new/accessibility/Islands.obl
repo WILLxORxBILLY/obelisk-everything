@@ -1,0 +1,35 @@
+# All four starting profiles are supplied. Two mutually silent planes.
+model Islands {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+s = produce(c,d)
+q = other(b,d)
+o = other(a,a)
+case space = [o,a,b,p,c,d,s,other(a,c),other(a,d),other(a,s),other(b,c),q,other(b,s),other(p,c),other(p,d),other(p,s)]
+read view = compare(a,space)
+read both = [compare(a,space),compare(b,space)]
+read full = [compare(a,space),compare(b,space),compare(c,space),compare(d,space)]
+read zero = other(view,view)
+prove compile(space,view,[turn(a),turn(b),turn(c),turn(d)],4)
+prove compile(space,view,[turn(a),turn(b),turn(c),turn(d),turn(p),turn(s)],4)
+prove compile(space,view,[turn(a),turn(b),turn(c),turn(d),turn(q)],16)
+prove reuse(space,both,[turn(a),turn(b),turn(c),turn(d),turn(p),turn(s)])
+refute reuse(space,both,[turn(a),turn(b),turn(c),turn(d),turn(q)])
+prove reuse(space,full,[turn(a),turn(b),turn(c),turn(d),turn(q)])
+# The question q is already readable from the two input comparisons.
+prove force(zero,0,other(compare(q,space),other(compare(b,space),compare(d,space))),0)
+case start = [c,d]
+case nextCase = [turn(q,c),turn(q,d)]
+case byTurns = [turn(d,turn(b,c)),turn(d,turn(b,d))]
+read old = compare(a,start)
+read mixedBit = compare(a,nextCase)
+read separateBit = compare(a,byTurns)
+prove force(old,0,mixedBit,"free")
+prove force(old,0,separateBit,0)
+refute covers([old,separateBit],mixedBit)
+prove force(old,0,other(mixedBit,compare(q,start)),0)
+# A silent production gives zero. A query sum still exists.
+case pairTest = [produce(b,d),q]
+prove force(old,0,compare(a,pairTest),"free")

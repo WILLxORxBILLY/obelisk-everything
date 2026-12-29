@@ -1,0 +1,42 @@
+# Positive returns. Only profile values flow through these expressions.
+model Retained {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = produce(a,b)
+again = produce(p,b)
+reverse = produce(b,a)
+case present = [a,again]
+case operands = [a,b]
+read aHere = compare(a,present)
+read bHere = compare(b,present)
+read source = compare(a,operands)
+prove force(aHere,0,bHere,1)
+prove force(bHere,1,aHere,0)
+refute covers([aHere,bHere],source)
+# A genuine positive sequence returns the full profile.
+case domain = [a,b,p]
+read obs = compare(a,domain)
+prove compile(domain,obs,[turn(a),turn(b),turn(p)],3)
+case restored = [turn(b,turn(b,a)),again]
+prove force(aHere,0,compare(b,restored),1)
+prove force(aHere,0,compare(a,restored),0)
+
+# The two retained operands can each interact positively with the result.
+case parents = [a,b]
+case back = [produce(a,p),produce(b,p)]
+case swapped = [turn(p,a),turn(p,b)]
+case forward = [p,reverse]
+read available = compare(p,parents)
+read choose = compare(a,parents)
+read mark = compare(a,back)
+prove force(aHere,0,available,1)
+prove force(available,1,compare(a,forward),1)
+prove force(available,1,compare(b,forward),1)
+prove force(available,1,choose,"free")
+prove force(available,1,mark,"free")
+prove force(available,1,other(mark,choose),1)
+prove force(available,1,other(mark,compare(a,swapped)),0)
+prove force(available,1,other(compare(b,back),compare(b,swapped)),0)
+prove covers(mark,choose)
+refute covers([compare(a,forward),compare(b,forward)],choose)

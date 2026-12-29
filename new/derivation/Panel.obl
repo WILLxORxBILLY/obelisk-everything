@@ -1,0 +1,44 @@
+# Silent x=a and q=a+c. First use just x,q,d and their span.
+model Panel {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+q = other(a,c)
+z = other(a,q)
+zero = other(a,a)
+ad = other(a,d)
+cd = other(c,d)
+qd = other(q,d)
+case localSpace = [zero,a,c,q,d,ad,cd,qd]
+read own = [compare(a,localSpace),compare(q,localSpace),compare(d,localSpace)]
+read common = compare(b,localSpace)
+prove reuse(localSpace,own,[turn(a),turn(q),turn(c),turn(d)])
+prove compile(localSpace,own,[turn(a),turn(q),turn(c),turn(d)],4)
+refute covers(own,common)
+prove compile(localSpace,[own,common],[turn(a),turn(q),turn(c),turn(d)],8)
+# Pairs of readings on v,w for the four types 00,01,10,11.
+bd = other(b,d)
+sb = turn(z,b)
+sd = turn(z,d)
+sbd = turn(z,bd)
+tb = turn(q,turn(a,b))
+td = turn(q,turn(a,d))
+tbd = turn(q,turn(a,bd))
+case before = [zero,d,bd,b]
+case afterA = [zero,sd,sbd,sb]
+case afterC = [zero,td,tbd,tb]
+read l = compare(a,before)
+read h = compare(q,before)
+read nilBit = other(l,l)
+# v=d gives 01, v=b+d gives 10, v=b gives 11.
+read rowD = other(compare(d,afterA),compare(d,afterC))
+read rowBD = other(compare(bd,afterA),compare(bd,afterC))
+read rowB = other(compare(b,afterA),compare(b,afterC))
+prove force(nilBit,0,other(l,rowD),0)
+prove force(nilBit,0,other(h,rowBD),0)
+prove force(nilBit,0,other(other(l,h),rowB),0)
+prove force(rowB,1,compare(z,before),1)
+prove force(rowB,0,compare(z,before),0)
+refute covers(rowB,rowD)
+prove covers([rowB,rowD],[l,h])
+prove derive([rowB,rowD],h)

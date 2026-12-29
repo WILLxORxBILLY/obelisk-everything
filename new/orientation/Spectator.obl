@@ -1,0 +1,54 @@
+# Edge b -> p on two planes. Every possible positive single-actor
+# isometric extension is shown, in order T_a, R_ab, R_a(b+c), R_a(b+d), R_a(b+c+d).
+model Spectator {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+bc = other(b,c)
+bd = other(b,d)
+bcd = other(bc,d)
+case edge = [turn(a,b),turn(a,turn(b,b)),turn(a,turn(bc,b)),turn(a,turn(bd,b)),turn(a,turn(bcd,b))]
+case image = [turn(a,a),turn(a,turn(b,a)),turn(a,turn(bc,a)),turn(a,turn(bd,a)),turn(a,turn(bcd,a))]
+read A = compare(a,image)
+read B = compare(b,image)
+read C = compare(c,image)
+read D = compare(d,image)
+read zero = other(A,A)
+prove force(zero,0,compare(a,edge),1)
+prove force(zero,0,compare(b,edge),1)
+prove force(zero,0,compare(c,edge),0)
+prove force(zero,0,compare(d,edge),0)
+prove force(zero,0,other(A,B),1)
+prove force(A,1,C,"free")
+prove force(A,1,D,"free")
+prove force(A,0,C,0)
+prove force(A,0,D,0)
+refute covers([A,B],[C,D])
+prove covers([A,C,D],[A,B,C,D])
+# With the edge fixed, the operator is preserved iff a goes to b.
+read same = other(A,change(A,other(other(C,D),change(C,D))))
+prove force(same,1,A,1)
+prove force(same,1,B,0)
+prove force(same,1,C,0)
+prove force(same,1,D,0)
+prove force(A,1,same,"free")
+
+# R_ab changes b+c by a. The local product T_a T_(b+c)
+# then differs on a from R_ab, seen by d across the second plane.
+case inputs = [b,bc]
+case applied = [turn(a,turn(b,b)),turn(a,turn(b,bc))]
+case direct = [produce(a,b),produce(a,bc)]
+case previous = [turn(a,turn(b,a)),turn(a,turn(b,a))]
+case localop = [turn(a,turn(b,a)),turn(a,turn(bc,a))]
+read hit = compare(a,inputs)
+read test = other(hit,hit)
+read detect = other(compare(d,previous),compare(d,localop))
+prove force(test,0,hit,1)
+prove force(test,0,other(compare(a,applied),compare(a,direct)),0)
+prove force(test,0,other(compare(b,applied),compare(b,direct)),0)
+prove force(test,0,other(compare(c,applied),compare(c,direct)),0)
+prove force(test,0,other(compare(d,applied),compare(d,direct)),0)
+prove force(test,0,other(detect,compare(d,inputs)),0)
+refute covers([compare(a,inputs),compare(b,inputs)],detect)
+prove covers(detect,compare(d,inputs))

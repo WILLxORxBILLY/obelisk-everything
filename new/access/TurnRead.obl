@@ -1,0 +1,30 @@
+# Same probe p and four possible inputs as in OneRun.
+# These are total turns, including silent applications.
+model TurnRead {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+ac = other(a,c)
+ad = other(a,d)
+acd = other(ac,d)
+r = other(b,c)
+s = other(b,d)
+case origin = [a,ac,ad,acd]
+case one = [turn(r,a),turn(r,ac),turn(r,ad),turn(r,acd)]
+case two = [turn(s,turn(r,a)),turn(s,turn(r,ac)),turn(s,turn(r,ad)),turn(s,turn(r,acd))]
+read initial = compare(p,origin)
+read k = compare(c,origin)
+read l = compare(d,origin)
+read u = compare(p,one)
+read v = compare(p,two)
+read zero = other(initial,initial)
+prove force(zero,0,initial,1)
+prove force(zero,0,other(k,u),0)
+prove force(zero,0,other(l,v),0)
+prove perp([u,v])
+refute covers([initial,u],[k,l])
+refute covers([initial,v],[k,l])
+prove covers([initial,u,v],[k,l])
+prove force(initial,1,compare(r,origin),"free")
+prove force(initial,1,compare(s,one),"free")

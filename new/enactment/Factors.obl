@@ -1,0 +1,42 @@
+# Four decompositions of the SAME profile c into silent pairs.
+model Factors {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+p = produce(a,b)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+case sums = [other(z,c),other(a,ac),other(b,bc),other(p,pc)]
+case actions = [turn(c,turn(z,d)),turn(ac,turn(a,d)),turn(bc,turn(b,d)),turn(pc,turn(p,d))]
+read given = [compare(a,sums),compare(b,sums),compare(c,sums),compare(d,sums)]
+read selfRead = compare(d,actions)
+read seenA = compare(a,actions)
+read seenB = compare(b,actions)
+read pairBits = [seenA,seenB]
+read zero = other(selfRead,selfRead)
+prove force(zero,0,selfRead,1)
+refute covers(given,seenA)
+refute covers(given,seenB)
+refute covers(given,pairBits)
+refute covers([given,seenA],pairBits)
+refute covers([given,seenB],pairBits)
+prove force(seenA,0,seenB,"free")
+prove force(seenA,1,seenB,"free")
+# Two equivalent brackets, each with nonzero factors.
+case fresh = [other(a,ac),other(b,bc)]
+case ends = [turn(ac,turn(a,d)),turn(bc,turn(b,d))]
+read same = [compare(a,fresh),compare(b,fresh),compare(c,fresh),compare(d,fresh)]
+read sharedBit = compare(d,ends)
+read old = compare(b,ends)
+refute covers([same,sharedBit],old)
+# A zero sum of three labels can still move b.
+u = other(a,ac)
+v = other(u,c)
+case vanish = [v,z]
+case projected = [turn(c,turn(ac,turn(a,b))),b]
+read zeroBits = [compare(a,vanish),compare(b,vanish),compare(c,vanish),compare(d,vanish)]
+read ownRead = compare(b,projected)
+prove force(other(ownRead,ownRead),0,ownRead,0)
+refute covers([zeroBits,ownRead],compare(d,projected))

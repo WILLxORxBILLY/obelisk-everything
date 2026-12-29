@@ -1,0 +1,73 @@
+model OneChain {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+# All parents arise from one chain of positive productions.
+base = other(a,b)
+p = other(b,c)
+r = other(other(a,c),d)
+t = other(a,d)
+x = produce(p,base)
+k = produce(p,x)
+q = produce(b,k)
+l = produce(b,q)
+u = produce(r,l)
+m = produce(r,u)
+v = produce(t,m)
+n = produce(t,v)
+z = other(x,q)
+zz = other(u,v)
+# Select the hitting parent on target d. Use the parent comparison to act.
+s = other(produce(d,produce(d,x)),produce(d,produce(d,q)))
+ss = other(produce(d,produce(d,u)),produce(d,produce(d,v)))
+gate = produce(x,q)
+gateTwo = produce(u,v)
+h = other(s,produce(gate,produce(gate,d)))
+j = other(ss,produce(gateTwo,produce(gateTwo,d)))
+sx = turn(h,d)
+sy = turn(z,sx)
+sz = turn(h,sy)
+px = turn(j,d)
+py = turn(zz,px)
+pz = turn(j,py)
+case parents = [x,u]
+case partners = [q,v]
+case sums = [z,zz]
+case chosen = [s,ss]
+case first = [sx,px]
+case second = [sy,py]
+case final = [sz,pz]
+case held = [turn(z,base),turn(zz,base)]
+read left = compare(c,parents)
+read right = compare(c,partners)
+read parentBit = other(other(change(compare(a,parents),compare(b,partners)),change(compare(b,parents),compare(a,partners))),other(change(compare(c,parents),compare(d,partners)),change(compare(d,parents),compare(c,partners))))
+read nilBit = other(left,left)
+read same = [compare(a,sums),compare(b,sums),compare(c,sums),compare(d,sums)]
+read checkpoint = compare(b,first)
+read endpoint = [compare(a,final),compare(b,final),compare(c,final),compare(d,final)]
+read fixedProbe = [compare(a,held),compare(b,held),compare(c,held),compare(d,held)]
+prove force(nilBit,0,parentBit,"free")
+prove force(nilBit,0,other(parentBit,left),0)
+prove force(nilBit,0,other(parentBit,right),0)
+refute covers(same,parentBit)
+refute covers([same,endpoint,fixedProbe],parentBit)
+refute derive([same,endpoint,fixedProbe],parentBit)
+prove force(parentBit,0,checkpoint,1)
+prove force(parentBit,1,checkpoint,0)
+prove covers(checkpoint,parentBit)
+prove derive([checkpoint,compare(d,sums)],parentBit)
+prove force(nilBit,0,compare(d,final),1)
+prove force(nilBit,0,compare(b,final),0)
+prove force(nilBit,0,compare(d,chosen),1)
+prove force(nilBit,0,compare(d,partners),0)
+read stepA = compare(d,first)
+read stepB = other(other(change(compare(a,first),compare(b,second)),change(compare(b,first),compare(a,second))),other(change(compare(c,first),compare(d,second)),change(compare(d,first),compare(c,second))))
+read stepC = other(other(change(compare(a,second),compare(b,final)),change(compare(b,second),compare(a,final))),other(change(compare(c,second),compare(d,final)),change(compare(d,second),compare(c,final))))
+prove force(nilBit,0,stepA,1)
+prove force(nilBit,0,stepB,1)
+prove force(nilBit,0,stepC,1)
+# Apply the same suffix.
+case later = [turn(base,turn(a,sz)),turn(base,turn(a,pz))]
+read future = [compare(a,later),compare(b,later),compare(c,later),compare(d,later)]
+refute covers(future,parentBit)
+prove covers(endpoint,future)

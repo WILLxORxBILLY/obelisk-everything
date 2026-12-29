@@ -1,0 +1,39 @@
+# Keep the observation fixed and retest after changing the offered turns.
+model AfterContact {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+p = produce(a,b)
+cd = other(c,d)
+q = other(b,c)
+case space = [z,c,d,cd,a,other(a,c),other(a,d),other(a,cd),b,q,other(b,d),other(b,cd),p,other(p,c),other(p,d),other(p,cd)]
+read u = compare(a,space)
+read v = compare(b,space)
+read j = compare(c,space)
+read k = compare(d,space)
+read headBits = [u,v]
+read three = [u,v,j]
+read full = [u,v,j,k]
+prove compile(space,headBits,[turn(a),turn(b)],4)
+prove compile(space,headBits,[turn(a),turn(b),turn(d)],4)
+prove compile(space,headBits,[turn(a),turn(b),turn(q)],8)
+prove compile(space,headBits,[turn(a),turn(b),turn(q),turn(d)],16)
+prove reuse(space,headBits,[turn(a),turn(b),turn(d)])
+refute reuse(space,headBits,[turn(a),turn(b),turn(q)])
+prove reuse(space,three,[turn(a),turn(b),turn(q)])
+refute reuse(space,three,[turn(a),turn(b),turn(q),turn(d)])
+prove reuse(space,full,[turn(a),turn(b),turn(q),turn(d)])
+# The particular twin b versus b+c. Neither turn alone separates at the probes.
+case two = [b,q]
+case byQ = [turn(q,b),turn(q,q)]
+case byD = [turn(d,b),turn(d,q)]
+case joint = [turn(q,turn(d,b)),turn(q,turn(d,q))]
+read want = compare(d,two)
+read now = [compare(a,two),compare(b,two)]
+read testQ = [compare(a,byQ),compare(b,byQ)]
+read testD = [compare(a,byD),compare(b,byD)]
+read answer = compare(a,joint)
+refute covers([now,testQ,testD],want)
+prove covers(answer,want)
+prove force(compare(a,two),1,other(answer,want),1)

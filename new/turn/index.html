@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the turn forced? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153931;--green:#145543;--txt:#425e55;--edge:#cdd6c9;--sheet:#fffefa;--honey:#ffebc8;--rust:#803e06;--mono:ui-monospace,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#f5f3eb;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:26px 24px}
+header,footer,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,.small{font-size:11px;font-weight:720;letter-spacing:1.35px;color:#40665c;text-transform:uppercase}
+header{border-bottom:1px solid #bbc9be;padding-bottom:14px}
+h1,h2{font:normal 49px/1.08 Georgia,serif;letter-spacing:-1.4px;margin:21px 0 12px}
+h2{font-size:29px;letter-spacing:-.7px;margin:6px 0 10px}
+p{margin:8px 0 14px;color:var(--txt)}
+.intro{max-width:850px;font-size:17px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:20px 0 12px}
+button,select{background:var(--sheet);font:610 14px/1.3 system-ui,sans-serif;color:var(--ink);padding:10px;border:1px solid #b4c4b9;border-radius:7px;cursor:pointer}
+button:hover,select:hover{background:#e1f3e9}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c4782f;outline-offset:2px}
+nav button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:14px;align-items:stretch}
+section{min-width:0;background:var(--sheet);border-radius:13px;border:1px solid var(--edge);padding:21px}
+code,#route,#word,.count,#details,select{font-family:var(--mono)}
+code{font-size:.95em}
+#word{font-size:17px;color:var(--green);margin:5px 0}
+#summary{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:14px;padding:15px 4px}
+#summary>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 5px;border-right:1px solid var(--edge)}
+#summary>div:last-child{border:0}
+.count{font-size:24px;line-height:1.25}
+#summary span{font-size:13px;color:var(--txt);text-align:center}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:15px 0}
+.tile{font:550 15px/1.23 var(--mono);letter-spacing:-.15px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:7px 1px;background:#f1f3ee;border:1px solid #d8dfd5;color:#576c63;min-height:69px}
+.tile.positive,.key.positive{color:#144636;background:#e3f2e8;border-color:#a9cdb4}
+.tile.silent,.key.silent,.warn{background:var(--honey);color:var(--rust);border-color:#deb879}
+.tile[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0}
+.tile:hover{box-shadow:inset 0 0 0 1px #537165}
+.tile .arrow{font:15px/1.05 system-ui,sans-serif}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;font-size:13px;color:var(--txt)}
+.key{display:inline-block;border:1px solid #d8dfd5;background:#f1f3ee;border-radius:3px;height:13px;width:13px;vertical-align:-2px;margin-right:5px}
+.note,#explain,#actor,#test{font-size:14px;color:var(--txt);margin:10px 0 0;line-height:1.5}
+#route{font-size:21px;font-weight:550;padding:10px 0 4px;letter-spacing:-.5px;overflow-wrap:anywhere}
+#route span{font-family:system-ui,sans-serif;color:#5b7b6f;font-weight:400;font-size:17px}
+#details{margin:7px 0 0;font-size:14px}
+hr{border:none;border-top:1px solid var(--edge);margin:17px 0 12px}
+.verdict{padding:11px 14px;border-radius:8px;margin-top:14px;background:#e3f2e8;color:#144636;font-size:14px;min-height:84px}
+.verdict.warn{color:var(--rust);background:var(--honey)}
+#pickY{margin:12px 0 5px}
+#pickY label{font-size:14px}
+select{font-size:14px;padding:7px 10px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+#compare div{border:1px solid var(--edge);border-radius:7px;background:#f5f5ed;padding:9px}
+#compare .warn{border-color:#deb879;background:#ffebc8}
+#compare code{font-size:14px}
+#compare strong{display:block;font-size:12px;font-weight:550;margin-bottom:3px}
+#pair{font-size:14px}
+#find{font-size:12px;padding:7px 9px}
+footer{font-size:13px;color:var(--txt);border-top:1px solid #bdc9c1;margin-top:20px;padding-top:14px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:910px){
+ main{max-width:640px;padding:18px 12px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ section{padding:16px}
+ h1{font-size:39px}h2{font-size:27px}
+ nav{grid-template-columns:repeat(3,1fr);margin:15px 0 12px}
+ nav button{padding:11px 3px;font-size:13px}
+ header,.small{font-size:10px;letter-spacing:1px}
+ .intro{font-size:16px}
+ #summary span{font-size:12px}
+}
+@media(max-width:500px){
+ #summary{padding:10px 0}
+ #summary span{font-size:11px;line-height:1.3}
+ #summary>div{padding:0 2px}
+ .count{font-size:19px}
+ .tile{font-size:12px;letter-spacing:-.25px;min-height:62px}
+ #tiles{gap:5px}
+ .legend{gap:6px 9px;font-size:12px}
+ #word{font-size:15px}
+ #route{font-size:18px}
+ #compare code{font-size:12px}
+ #compare div{padding:8px 4px}
+ #pickY{gap:7px}
+}
+</style>
+<main>
+<header><span>Obelisk &nbsp; / &nbsp; Geometry</span><span>F8 · F15 · F18</span></header>
+<h1>Does the geometry force a turn?</h1>
+<p class="intro">Apply the same update <code>U</code> to both sides of all 256 ordered comparisons. Can every answer survive even when no single actor explains all the changes?</p>
+<nav aria-label="Choose an update">
+<button id="identity">Identity</button>
+<button id="single">Turn by a</button>
+<button id="commute">a then c</button>
+<button id="rotate">a then b</button>
+<button id="translate">Add a</button>
+<button id="produce">Produce by a</button>
+</nav>
+<section id="summary" aria-label="Computed totals" aria-live="polite">
+<div><b class="count" id="unique"></b><span>Distinct outputs</span></div>
+<div><b class="count" id="moved"></b><span>Moved targets</span></div>
+<div><b class="count" id="offsets"></b><span>Nonzero shifts</span></div>
+<div><b class="count" id="silent"></b><span>Silent moves</span></div>
+<div><b class="count" id="broken"></b><span>Changed pairs</span></div>
+</section>
+<div class="grid">
+<section>
+<div class="small">01 &nbsp; · &nbsp; All sixteen targets</div>
+<h2 id="name"></h2>
+<div id="word"></div>
+<p class="note">Choose a tile to inspect its input and output. A move is positive if <code>B(x,U(x)) = 1</code> and silent if <code>B(x,U(x)) = 0</code>.</p>
+<div id="tiles" role="group" aria-label="Input and output by target"></div>
+<div class="legend"><span><i class="key"></i>Fixed</span><span><i class="key positive"></i>Positive move</span><span><i class="key silent"></i>Silent move</span></div>
+<hr>
+<div class="small">Does one actor work everywhere?</div>
+<p class="note" id="actor"></p>
+<p class="note">Each different nonzero <code>x ⊕ U(x)</code> counts as one shift. We test <code>turn(r,x) = U(x)</code> on every target for each of the 16 possible actors.</p>
+</section>
+<section aria-live="polite">
+<div class="small">02 &nbsp; · &nbsp; Selected target</div>
+<div id="route"></div>
+<div id="details"></div>
+<p class="note" id="test"></p>
+<div class="verdict" id="status"></div>
+<hr>
+<div class="small">03 &nbsp; · &nbsp; Compare both sides</div>
+<div class="row" id="pickY">
+<label for="y">Second input <code>y</code></label>
+<select id="y"></select><button id="find" hidden>Find a change</button>
+</div>
+<div id="compare">
+<div><strong>Before</strong><code id="before"></code></div>
+<div id="right"><strong>After</strong><code id="after"></code></div>
+</div>
+<p class="note" id="pair"></p>
+<hr>
+<div class="small">Comparison table</div>
+<p class="note">Only the basis pairs <code>a,b</code> and <code>c,d</code> compare positively, in either order. Pairing <code>B</code> extends by XOR. The arrows show evaluations of a supplied expression. No next act is prescribed.</p>
+</section>
+</div>
+<footer><span>All counts are computed on the two independent planes.</span><a href="README.md">Open the study</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const V=Array.from({length:16},(_,i)=>i);
+const B=(x,y)=>(((x&1)&(y>>1))^((y&1)&(x>>1))^((x>>2)&(y>>3))^((y>>2)&(x>>3)))&1;
+const T=(r,x)=>B(r,x)?r^x:x;
+function label(x){return [...'abcd'].filter((v,i)=>x&(1<<i)).join('⊕')||'0'}
+const ops={
+  identity:['Keep every target','x',x=>[x,x],2,1,'All comparisons survive without changing any target. This is the empty continuation.'],
+  single:['One direction of motion','turn(a,x)',x=>[x,T(1,x)],2,1,'The turn fixes every target silent to a. Every positive target changes by a, so a single actor explains the entire update.'],
+  commute:['Two independent turns','turn(c,turn(a,x))',x=>[x,T(1,x),T(4,T(1,x))],10,1,'Both turns fix a. Their composite preserves every pairing but can move a target to a result silent to it. Try b⊕d, where both changes occur.'],
+  rotate:['The three-cycle','turn(b,turn(a,x))',x=>[x,T(1,x),T(2,T(1,x))],2,1,'Every moved target compares positively with its result. Three different shifts occur. This map cycles a → a⊕b → b → a, so a single actor cannot produce the map by one turn.'],
+  translate:['Add a everywhere','other(a,x)',x=>[x,x^1],0,2,'Addition by a is reversible. It still changes half the pairings, including the pair 0,b. Distinct outputs alone do not preserve the comparison table.'],
+  produce:['Positive production','produce(a,x)',x=>[x,B(1,x)?1^x:0],1,2,'On a positive target this gives the same output as a turn. On a miss it returns zero. Multiple inputs become identical and some pairings change.']
+};
+let mode,x,y,map,paths,mismatches;
+function tile(i){
+  const v=map[i],s=i===v?'fixed':B(i,v)?'positive':'silent';
+  return '<button class="tile '+s+'" data-x="'+i+'" aria-pressed="'+(x===i)+'" aria-label="'+label(i)+' to '+label(v)+', '+s+'"><span>'+label(i)+'</span><span class="arrow">↓</span><span>'+label(v)+'</span></button>'
+}
+function choose(key){
+  mode=key;
+  const [name,word,fn,suggest,probe,description]=ops[key];
+  paths=V.map(fn);map=paths.map(w=>w.at(-1));x=suggest;y=probe;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',key===b.id));
+  $('word').textContent=word;$('name').textContent=name;
+  const moved=V.filter(i=>i!==map[i]);
+  const ds=new Set(moved.map(i=>i^map[i]));
+  mismatches=V.flatMap(i=>V.filter(j=>B(i,j)!==B(map[i],map[j])).map(j=>[i,j]));
+  $('unique').textContent=new Set(map).size;
+  $('moved').textContent=moved.length;
+  $('offsets').textContent=ds.size;
+  $('silent').textContent=moved.filter(i=>!B(i,map[i])).length;
+  $('broken').textContent=mismatches.length;
+  $('status').textContent=description;
+  $('status').classList.toggle('warn',mismatches.length>0);
+  $('find').hidden=!mismatches.length;
+  const matches=V.filter(r=>V.every(t=>T(r,t)===map[t]));
+  $('actor').textContent=matches.length?(matches[0]?'Yes. Actor '+label(matches[0])+' works on every input.':'Only the silent actor 0 matches this map.'):'No single actor matches this map.';
+  $('tiles').innerHTML=V.map(tile).join('');
+  inspect();
+}
+function inspect(){
+  $('y').value=y;
+  document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.x)===x));
+  $('route').innerHTML=paths[x].map(label).join(' <span>→</span> ');
+  const u=map[x],s=x^u,b=B(x,u);
+  $('details').textContent='x ⊕ U(x) = '+label(s)+'   ·   B(x,U(x)) = '+b;
+  $('test').textContent=x===u?'This input stays fixed. Every actor silent to it also fixes it.':
+    b?'Actor '+label(s)+' is the unique actor for this input and result in one positive turn.'+(paths[x].length===3?' The displayed program evaluates both turns.':''):
+    'A single turn cannot make this move. A changed target must compare positively with its result.';
+  const left=B(x,y),right=B(u,map[y]);
+  $('before').textContent='B('+label(x)+','+label(y)+') = '+left;
+  $('after').textContent='B('+label(u)+','+label(map[y])+') = '+right;
+  $('right').classList.toggle('warn',left!==right);
+  const changes=V.filter(j=>B(x,j)!==B(u,map[j])).length;
+  $('pair').textContent=(left===right?'This pair agrees.':'This pair changes.')+' For this x, '+changes+' of 16 pairings change as y varies.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>choose(b.id));
+$('tiles').onclick=e=>{const t=e.target.closest('button');if(t){x=Number(t.dataset.x);inspect()}};
+$('y').innerHTML=V.map(i=>'<option value="'+i+'">'+label(i)+'</option>').join('');
+$('y').onchange=()=>{y=Number($('y').value);inspect()};
+$('find').onclick=()=>{const pos=mismatches.findIndex(([i,j])=>i===x&&j===y);[x,y]=mismatches[(pos+1)%mismatches.length];inspect()};
+choose('rotate');
+</script>
+</html>

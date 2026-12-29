@@ -1,0 +1,18 @@
+model Signs {
+  port [a,b]
+  case [s,p]
+  compare = [[0,1],[1,0]]
+}
+word sw = word("XI","XX")
+word sr = word("XX","XI")
+word pw = word("IJ","IZ")
+word pr = word("IZ","IJ")
+sf = enact(sw,"sign")
+sb = enact(sr,"sign")
+pf = enact(pw,"sign")
+pb = enact(pr,"sign")
+read forward = [sf,pf]
+read reverse = [sb,pb]
+read bitPairs = other(forward,reverse)
+refute covers(forward,bitPairs)
+prove covers([forward,reverse],bitPairs)

@@ -1,0 +1,45 @@
+model Marked {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+ad = other(a,d)
+bd = other(b,d)
+pd = other(p,d)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+dc = other(d,c)
+adc = other(ad,c)
+bdc = other(bd,c)
+pdc = other(pd,c)
+# Seven distinct decompositions of c. One table T_c, different markings.
+case first = [a,b,p,d,ad,bd,pd]
+case second = [ac,bc,pc,dc,adc,bdc,pdc]
+case sums = [other(a,ac),other(b,bc),other(p,pc),other(d,dc),other(ad,adc),other(bd,bdc),other(pd,pdc)]
+case nextFirst = [turn(c,a),turn(c,b),turn(c,p),turn(c,d),turn(c,ad),turn(c,bd),turn(c,pd)]
+case nextSecond = [turn(c,ac),turn(c,bc),turn(c,pc),turn(c,dc),turn(c,adc),turn(c,bdc),turn(c,pdc)]
+case again = [turn(c,turn(c,a)),turn(c,turn(c,b)),turn(c,turn(c,p)),turn(c,turn(c,d)),turn(c,turn(c,ad)),turn(c,turn(c,bd)),turn(c,turn(c,pd))]
+read e = other(other(change(compare(a,first),compare(b,second)),change(compare(b,first),compare(a,second))),other(change(compare(c,first),compare(d,second)),change(compare(d,first),compare(c,second))))
+read asOne = other(other(change(compare(a,first),compare(b,nextFirst)),change(compare(b,first),compare(a,nextFirst))),other(change(compare(c,first),compare(d,nextFirst)),change(compare(d,first),compare(c,nextFirst))))
+read asTwo = other(other(change(compare(a,second),compare(b,nextSecond)),change(compare(b,second),compare(a,nextSecond))),other(change(compare(c,second),compare(d,nextSecond)),change(compare(d,second),compare(c,nextSecond))))
+read nextBit = other(other(change(compare(a,nextFirst),compare(b,again)),change(compare(b,nextFirst),compare(a,again))),other(change(compare(c,nextFirst),compare(d,again)),change(compare(d,nextFirst),compare(c,again))))
+read carried = other(other(change(compare(a,nextFirst),compare(b,nextSecond)),change(compare(b,nextFirst),compare(a,nextSecond))),other(change(compare(c,nextFirst),compare(d,nextSecond)),change(compare(d,nextFirst),compare(c,nextSecond))))
+read zero = other(e,e)
+read label = [compare(a,sums),compare(b,sums),compare(c,sums),compare(d,sums)]
+prove force(zero,0,e,"free")
+refute covers(label,e)
+refute derive(label,e)
+prove force(zero,0,other(e,asOne),0)
+prove force(zero,0,other(e,asTwo),0)
+prove force(zero,0,other(e,nextBit),0)
+prove force(zero,0,other(e,carried),0)
+prove covers(asOne,e)
+prove derive(asTwo,e)
+prove force(asOne,1,e,1)
+prove force(asOne,0,e,0)
+# On these seven cases test a fixed offset a silent to c, and a bad offset d.
+case good = [other(a,a),other(b,a),other(p,a),other(d,a),other(ad,a),other(bd,a),other(pd,a)]
+case bad = [other(a,d),other(b,d),other(p,d),other(d,d),other(ad,d),other(bd,d),other(pd,d)]
+prove force(zero,0,other(compare(c,good),e),0)
+prove force(zero,0,other(compare(c,bad),e),1)

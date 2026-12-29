@@ -1,0 +1,946 @@
+# Five endpoint names Q,A,X,Y,Z. The four profile names below stand for
+# the lines AQ,QX,QY,QZ. Their shared-end comparison is one off diagonal.
+# Q is the only common end of the two sides {A,Q} and {Q,X,Y,Z}.
+model Pairs {
+  port [a,x,y,z]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+o = other(a,a)
+ax = other(a,x)
+ay = other(a,y)
+az = other(a,z)
+xy = other(x,y)
+xz = other(x,z)
+yz = other(y,z)
+axy = other(ax,y)
+axz = other(ax,z)
+ayz = other(ay,z)
+xyz = other(xy,z)
+all4 = other(ax,yz)
+case start = [o,a,x,ax,y,ay,xy,axy,z,az,xz,axz,yz,ayz,xyz,all4]
+read initial = compare(a,start)
+read need = compare(xy,start)
+read zero = other(initial,initial)
+
+# Indices 0..7 correspond to o, x, y, xy, z, xz, yz, xyz.
+# The first origin is o, so joint label zero is (0,0). change = 1 tests (1,1).
+
+case c0 = [
+  turn(o,o), turn(o,a), turn(o,x), turn(o,ax),
+  turn(o,y), turn(o,ay), turn(o,xy), turn(o,axy),
+  turn(o,z), turn(o,az), turn(o,xz), turn(o,axz),
+  turn(o,yz), turn(o,ayz), turn(o,xyz), turn(o,all4)
+]
+read u0 = compare(a,c0)
+refute covers([initial,u0],need)
+prove force([initial,u0],0,need,"free")
+prove force(change(initial,u0),1,need,"free")
+
+case c1 = [
+  turn(x,o), turn(x,a), turn(x,x), turn(x,ax),
+  turn(x,y), turn(x,ay), turn(x,xy), turn(x,axy),
+  turn(x,z), turn(x,az), turn(x,xz), turn(x,axz),
+  turn(x,yz), turn(x,ayz), turn(x,xyz), turn(x,all4)
+]
+read u1 = compare(a,c1)
+refute covers([initial,u1],need)
+prove force([initial,u1],0,need,"free")
+prove force(change(initial,u1),1,need,"free")
+
+case c2 = [
+  turn(y,o), turn(y,a), turn(y,x), turn(y,ax),
+  turn(y,y), turn(y,ay), turn(y,xy), turn(y,axy),
+  turn(y,z), turn(y,az), turn(y,xz), turn(y,axz),
+  turn(y,yz), turn(y,ayz), turn(y,xyz), turn(y,all4)
+]
+read u2 = compare(a,c2)
+refute covers([initial,u2],need)
+prove force([initial,u2],0,need,"free")
+prove force(change(initial,u2),1,need,"free")
+
+case c3 = [
+  turn(xy,o), turn(xy,a), turn(xy,x), turn(xy,ax),
+  turn(xy,y), turn(xy,ay), turn(xy,xy), turn(xy,axy),
+  turn(xy,z), turn(xy,az), turn(xy,xz), turn(xy,axz),
+  turn(xy,yz), turn(xy,ayz), turn(xy,xyz), turn(xy,all4)
+]
+read u3 = compare(a,c3)
+refute covers([initial,u3],need)
+prove force([initial,u3],0,need,"free")
+prove force(change(initial,u3),1,need,"free")
+
+case c4 = [
+  turn(z,o), turn(z,a), turn(z,x), turn(z,ax),
+  turn(z,y), turn(z,ay), turn(z,xy), turn(z,axy),
+  turn(z,z), turn(z,az), turn(z,xz), turn(z,axz),
+  turn(z,yz), turn(z,ayz), turn(z,xyz), turn(z,all4)
+]
+read u4 = compare(a,c4)
+refute covers([initial,u4],need)
+prove force([initial,u4],0,need,"free")
+prove force(change(initial,u4),1,need,"free")
+
+case c5 = [
+  turn(xz,o), turn(xz,a), turn(xz,x), turn(xz,ax),
+  turn(xz,y), turn(xz,ay), turn(xz,xy), turn(xz,axy),
+  turn(xz,z), turn(xz,az), turn(xz,xz), turn(xz,axz),
+  turn(xz,yz), turn(xz,ayz), turn(xz,xyz), turn(xz,all4)
+]
+read u5 = compare(a,c5)
+refute covers([initial,u5],need)
+prove force([initial,u5],0,need,"free")
+prove force(change(initial,u5),1,need,"free")
+
+case c6 = [
+  turn(yz,o), turn(yz,a), turn(yz,x), turn(yz,ax),
+  turn(yz,y), turn(yz,ay), turn(yz,xy), turn(yz,axy),
+  turn(yz,z), turn(yz,az), turn(yz,xz), turn(yz,axz),
+  turn(yz,yz), turn(yz,ayz), turn(yz,xyz), turn(yz,all4)
+]
+read u6 = compare(a,c6)
+refute covers([initial,u6],need)
+prove force([initial,u6],0,need,"free")
+prove force(change(initial,u6),1,need,"free")
+
+case c7 = [
+  turn(xyz,o), turn(xyz,a), turn(xyz,x), turn(xyz,ax),
+  turn(xyz,y), turn(xyz,ay), turn(xyz,xy), turn(xyz,axy),
+  turn(xyz,z), turn(xyz,az), turn(xyz,xz), turn(xyz,axz),
+  turn(xyz,yz), turn(xyz,ayz), turn(xyz,xyz), turn(xyz,all4)
+]
+read u7 = compare(a,c7)
+refute covers([initial,u7],need)
+prove force([initial,u7],0,need,"free")
+prove force(change(initial,u7),1,need,"free")
+
+# o then o
+
+case c00 = [
+  turn(o,turn(o,o)), turn(o,turn(o,a)), turn(o,turn(o,x)), turn(o,turn(o,ax)),
+  turn(o,turn(o,y)), turn(o,turn(o,ay)), turn(o,turn(o,xy)), turn(o,turn(o,axy)),
+  turn(o,turn(o,z)), turn(o,turn(o,az)), turn(o,turn(o,xz)), turn(o,turn(o,axz)),
+  turn(o,turn(o,yz)), turn(o,turn(o,ayz)), turn(o,turn(o,xyz)), turn(o,turn(o,all4))
+]
+read u00 = compare(a,c00)
+refute covers([initial,u0,u00],need)
+prove force([u0,u00],0,need,"free")
+prove force(change(u0,u00),1,need,"free")
+
+# o then x
+
+case c01 = [
+  turn(x,turn(o,o)), turn(x,turn(o,a)), turn(x,turn(o,x)), turn(x,turn(o,ax)),
+  turn(x,turn(o,y)), turn(x,turn(o,ay)), turn(x,turn(o,xy)), turn(x,turn(o,axy)),
+  turn(x,turn(o,z)), turn(x,turn(o,az)), turn(x,turn(o,xz)), turn(x,turn(o,axz)),
+  turn(x,turn(o,yz)), turn(x,turn(o,ayz)), turn(x,turn(o,xyz)), turn(x,turn(o,all4))
+]
+read u01 = compare(a,c01)
+refute covers([initial,u0,u01],need)
+prove force([u0,u01],0,need,"free")
+prove force(change(u0,u01),1,need,"free")
+
+# o then y
+
+case c02 = [
+  turn(y,turn(o,o)), turn(y,turn(o,a)), turn(y,turn(o,x)), turn(y,turn(o,ax)),
+  turn(y,turn(o,y)), turn(y,turn(o,ay)), turn(y,turn(o,xy)), turn(y,turn(o,axy)),
+  turn(y,turn(o,z)), turn(y,turn(o,az)), turn(y,turn(o,xz)), turn(y,turn(o,axz)),
+  turn(y,turn(o,yz)), turn(y,turn(o,ayz)), turn(y,turn(o,xyz)), turn(y,turn(o,all4))
+]
+read u02 = compare(a,c02)
+refute covers([initial,u0,u02],need)
+prove force([u0,u02],0,need,"free")
+prove force(change(u0,u02),1,need,"free")
+
+# o then xy
+
+case c03 = [
+  turn(xy,turn(o,o)), turn(xy,turn(o,a)), turn(xy,turn(o,x)), turn(xy,turn(o,ax)),
+  turn(xy,turn(o,y)), turn(xy,turn(o,ay)), turn(xy,turn(o,xy)), turn(xy,turn(o,axy)),
+  turn(xy,turn(o,z)), turn(xy,turn(o,az)), turn(xy,turn(o,xz)), turn(xy,turn(o,axz)),
+  turn(xy,turn(o,yz)), turn(xy,turn(o,ayz)), turn(xy,turn(o,xyz)), turn(xy,turn(o,all4))
+]
+read u03 = compare(a,c03)
+refute covers([initial,u0,u03],need)
+prove force([u0,u03],0,need,"free")
+prove force(change(u0,u03),1,need,"free")
+
+# o then z
+
+case c04 = [
+  turn(z,turn(o,o)), turn(z,turn(o,a)), turn(z,turn(o,x)), turn(z,turn(o,ax)),
+  turn(z,turn(o,y)), turn(z,turn(o,ay)), turn(z,turn(o,xy)), turn(z,turn(o,axy)),
+  turn(z,turn(o,z)), turn(z,turn(o,az)), turn(z,turn(o,xz)), turn(z,turn(o,axz)),
+  turn(z,turn(o,yz)), turn(z,turn(o,ayz)), turn(z,turn(o,xyz)), turn(z,turn(o,all4))
+]
+read u04 = compare(a,c04)
+refute covers([initial,u0,u04],need)
+prove force([u0,u04],0,need,"free")
+prove force(change(u0,u04),1,need,"free")
+
+# o then xz
+
+case c05 = [
+  turn(xz,turn(o,o)), turn(xz,turn(o,a)), turn(xz,turn(o,x)), turn(xz,turn(o,ax)),
+  turn(xz,turn(o,y)), turn(xz,turn(o,ay)), turn(xz,turn(o,xy)), turn(xz,turn(o,axy)),
+  turn(xz,turn(o,z)), turn(xz,turn(o,az)), turn(xz,turn(o,xz)), turn(xz,turn(o,axz)),
+  turn(xz,turn(o,yz)), turn(xz,turn(o,ayz)), turn(xz,turn(o,xyz)), turn(xz,turn(o,all4))
+]
+read u05 = compare(a,c05)
+refute covers([initial,u0,u05],need)
+prove force([u0,u05],0,need,"free")
+prove force(change(u0,u05),1,need,"free")
+
+# o then yz
+
+case c06 = [
+  turn(yz,turn(o,o)), turn(yz,turn(o,a)), turn(yz,turn(o,x)), turn(yz,turn(o,ax)),
+  turn(yz,turn(o,y)), turn(yz,turn(o,ay)), turn(yz,turn(o,xy)), turn(yz,turn(o,axy)),
+  turn(yz,turn(o,z)), turn(yz,turn(o,az)), turn(yz,turn(o,xz)), turn(yz,turn(o,axz)),
+  turn(yz,turn(o,yz)), turn(yz,turn(o,ayz)), turn(yz,turn(o,xyz)), turn(yz,turn(o,all4))
+]
+read u06 = compare(a,c06)
+refute covers([initial,u0,u06],need)
+prove force([u0,u06],0,need,"free")
+prove force(change(u0,u06),1,need,"free")
+
+# o then xyz
+
+case c07 = [
+  turn(xyz,turn(o,o)), turn(xyz,turn(o,a)), turn(xyz,turn(o,x)), turn(xyz,turn(o,ax)),
+  turn(xyz,turn(o,y)), turn(xyz,turn(o,ay)), turn(xyz,turn(o,xy)), turn(xyz,turn(o,axy)),
+  turn(xyz,turn(o,z)), turn(xyz,turn(o,az)), turn(xyz,turn(o,xz)), turn(xyz,turn(o,axz)),
+  turn(xyz,turn(o,yz)), turn(xyz,turn(o,ayz)), turn(xyz,turn(o,xyz)), turn(xyz,turn(o,all4))
+]
+read u07 = compare(a,c07)
+refute covers([initial,u0,u07],need)
+prove force([u0,u07],0,need,"free")
+prove force(change(u0,u07),1,need,"free")
+
+# x then o
+
+case c10 = [
+  turn(o,turn(x,o)), turn(o,turn(x,a)), turn(o,turn(x,x)), turn(o,turn(x,ax)),
+  turn(o,turn(x,y)), turn(o,turn(x,ay)), turn(o,turn(x,xy)), turn(o,turn(x,axy)),
+  turn(o,turn(x,z)), turn(o,turn(x,az)), turn(o,turn(x,xz)), turn(o,turn(x,axz)),
+  turn(o,turn(x,yz)), turn(o,turn(x,ayz)), turn(o,turn(x,xyz)), turn(o,turn(x,all4))
+]
+read u10 = compare(a,c10)
+refute covers([initial,u1,u10],need)
+prove force([u1,u10],0,need,"free")
+prove force(change(u1,u10),1,need,"free")
+
+# x then x
+
+case c11 = [
+  turn(x,turn(x,o)), turn(x,turn(x,a)), turn(x,turn(x,x)), turn(x,turn(x,ax)),
+  turn(x,turn(x,y)), turn(x,turn(x,ay)), turn(x,turn(x,xy)), turn(x,turn(x,axy)),
+  turn(x,turn(x,z)), turn(x,turn(x,az)), turn(x,turn(x,xz)), turn(x,turn(x,axz)),
+  turn(x,turn(x,yz)), turn(x,turn(x,ayz)), turn(x,turn(x,xyz)), turn(x,turn(x,all4))
+]
+read u11 = compare(a,c11)
+refute covers([initial,u1,u11],need)
+prove force([u1,u11],0,need,"free")
+prove force(change(u1,u11),1,need,"free")
+
+# x then y
+
+case c12 = [
+  turn(y,turn(x,o)), turn(y,turn(x,a)), turn(y,turn(x,x)), turn(y,turn(x,ax)),
+  turn(y,turn(x,y)), turn(y,turn(x,ay)), turn(y,turn(x,xy)), turn(y,turn(x,axy)),
+  turn(y,turn(x,z)), turn(y,turn(x,az)), turn(y,turn(x,xz)), turn(y,turn(x,axz)),
+  turn(y,turn(x,yz)), turn(y,turn(x,ayz)), turn(y,turn(x,xyz)), turn(y,turn(x,all4))
+]
+read u12 = compare(a,c12)
+prove covers([initial,u1,u12],need)
+prove force([u1,u12],0,need,0)
+prove force(change(u1,u12),1,need,0)
+
+# x then xy
+
+case c13 = [
+  turn(xy,turn(x,o)), turn(xy,turn(x,a)), turn(xy,turn(x,x)), turn(xy,turn(x,ax)),
+  turn(xy,turn(x,y)), turn(xy,turn(x,ay)), turn(xy,turn(x,xy)), turn(xy,turn(x,axy)),
+  turn(xy,turn(x,z)), turn(xy,turn(x,az)), turn(xy,turn(x,xz)), turn(xy,turn(x,axz)),
+  turn(xy,turn(x,yz)), turn(xy,turn(x,ayz)), turn(xy,turn(x,xyz)), turn(xy,turn(x,all4))
+]
+read u13 = compare(a,c13)
+refute covers([initial,u1,u13],need)
+prove force([u1,u13],0,need,"free")
+prove force(change(u1,u13),1,need,"free")
+
+# x then z
+
+case c14 = [
+  turn(z,turn(x,o)), turn(z,turn(x,a)), turn(z,turn(x,x)), turn(z,turn(x,ax)),
+  turn(z,turn(x,y)), turn(z,turn(x,ay)), turn(z,turn(x,xy)), turn(z,turn(x,axy)),
+  turn(z,turn(x,z)), turn(z,turn(x,az)), turn(z,turn(x,xz)), turn(z,turn(x,axz)),
+  turn(z,turn(x,yz)), turn(z,turn(x,ayz)), turn(z,turn(x,xyz)), turn(z,turn(x,all4))
+]
+read u14 = compare(a,c14)
+refute covers([initial,u1,u14],need)
+prove force([u1,u14],0,need,"free")
+prove force(change(u1,u14),1,need,"free")
+
+# x then xz
+
+case c15 = [
+  turn(xz,turn(x,o)), turn(xz,turn(x,a)), turn(xz,turn(x,x)), turn(xz,turn(x,ax)),
+  turn(xz,turn(x,y)), turn(xz,turn(x,ay)), turn(xz,turn(x,xy)), turn(xz,turn(x,axy)),
+  turn(xz,turn(x,z)), turn(xz,turn(x,az)), turn(xz,turn(x,xz)), turn(xz,turn(x,axz)),
+  turn(xz,turn(x,yz)), turn(xz,turn(x,ayz)), turn(xz,turn(x,xyz)), turn(xz,turn(x,all4))
+]
+read u15 = compare(a,c15)
+refute covers([initial,u1,u15],need)
+prove force([u1,u15],0,need,"free")
+prove force(change(u1,u15),1,need,"free")
+
+# x then yz
+
+case c16 = [
+  turn(yz,turn(x,o)), turn(yz,turn(x,a)), turn(yz,turn(x,x)), turn(yz,turn(x,ax)),
+  turn(yz,turn(x,y)), turn(yz,turn(x,ay)), turn(yz,turn(x,xy)), turn(yz,turn(x,axy)),
+  turn(yz,turn(x,z)), turn(yz,turn(x,az)), turn(yz,turn(x,xz)), turn(yz,turn(x,axz)),
+  turn(yz,turn(x,yz)), turn(yz,turn(x,ayz)), turn(yz,turn(x,xyz)), turn(yz,turn(x,all4))
+]
+read u16 = compare(a,c16)
+refute covers([initial,u1,u16],need)
+prove force([u1,u16],0,need,"free")
+prove force(change(u1,u16),1,need,"free")
+
+# x then xyz
+
+case c17 = [
+  turn(xyz,turn(x,o)), turn(xyz,turn(x,a)), turn(xyz,turn(x,x)), turn(xyz,turn(x,ax)),
+  turn(xyz,turn(x,y)), turn(xyz,turn(x,ay)), turn(xyz,turn(x,xy)), turn(xyz,turn(x,axy)),
+  turn(xyz,turn(x,z)), turn(xyz,turn(x,az)), turn(xyz,turn(x,xz)), turn(xyz,turn(x,axz)),
+  turn(xyz,turn(x,yz)), turn(xyz,turn(x,ayz)), turn(xyz,turn(x,xyz)), turn(xyz,turn(x,all4))
+]
+read u17 = compare(a,c17)
+refute covers([initial,u1,u17],need)
+prove force([u1,u17],0,need,"free")
+prove force(change(u1,u17),1,need,"free")
+
+# y then o
+
+case c20 = [
+  turn(o,turn(y,o)), turn(o,turn(y,a)), turn(o,turn(y,x)), turn(o,turn(y,ax)),
+  turn(o,turn(y,y)), turn(o,turn(y,ay)), turn(o,turn(y,xy)), turn(o,turn(y,axy)),
+  turn(o,turn(y,z)), turn(o,turn(y,az)), turn(o,turn(y,xz)), turn(o,turn(y,axz)),
+  turn(o,turn(y,yz)), turn(o,turn(y,ayz)), turn(o,turn(y,xyz)), turn(o,turn(y,all4))
+]
+read u20 = compare(a,c20)
+refute covers([initial,u2,u20],need)
+prove force([u2,u20],0,need,"free")
+prove force(change(u2,u20),1,need,"free")
+
+# y then x
+
+case c21 = [
+  turn(x,turn(y,o)), turn(x,turn(y,a)), turn(x,turn(y,x)), turn(x,turn(y,ax)),
+  turn(x,turn(y,y)), turn(x,turn(y,ay)), turn(x,turn(y,xy)), turn(x,turn(y,axy)),
+  turn(x,turn(y,z)), turn(x,turn(y,az)), turn(x,turn(y,xz)), turn(x,turn(y,axz)),
+  turn(x,turn(y,yz)), turn(x,turn(y,ayz)), turn(x,turn(y,xyz)), turn(x,turn(y,all4))
+]
+read u21 = compare(a,c21)
+prove covers([initial,u2,u21],need)
+prove force([u2,u21],0,need,0)
+prove force(change(u2,u21),1,need,0)
+
+# y then y
+
+case c22 = [
+  turn(y,turn(y,o)), turn(y,turn(y,a)), turn(y,turn(y,x)), turn(y,turn(y,ax)),
+  turn(y,turn(y,y)), turn(y,turn(y,ay)), turn(y,turn(y,xy)), turn(y,turn(y,axy)),
+  turn(y,turn(y,z)), turn(y,turn(y,az)), turn(y,turn(y,xz)), turn(y,turn(y,axz)),
+  turn(y,turn(y,yz)), turn(y,turn(y,ayz)), turn(y,turn(y,xyz)), turn(y,turn(y,all4))
+]
+read u22 = compare(a,c22)
+refute covers([initial,u2,u22],need)
+prove force([u2,u22],0,need,"free")
+prove force(change(u2,u22),1,need,"free")
+
+# y then xy
+
+case c23 = [
+  turn(xy,turn(y,o)), turn(xy,turn(y,a)), turn(xy,turn(y,x)), turn(xy,turn(y,ax)),
+  turn(xy,turn(y,y)), turn(xy,turn(y,ay)), turn(xy,turn(y,xy)), turn(xy,turn(y,axy)),
+  turn(xy,turn(y,z)), turn(xy,turn(y,az)), turn(xy,turn(y,xz)), turn(xy,turn(y,axz)),
+  turn(xy,turn(y,yz)), turn(xy,turn(y,ayz)), turn(xy,turn(y,xyz)), turn(xy,turn(y,all4))
+]
+read u23 = compare(a,c23)
+refute covers([initial,u2,u23],need)
+prove force([u2,u23],0,need,"free")
+prove force(change(u2,u23),1,need,"free")
+
+# y then z
+
+case c24 = [
+  turn(z,turn(y,o)), turn(z,turn(y,a)), turn(z,turn(y,x)), turn(z,turn(y,ax)),
+  turn(z,turn(y,y)), turn(z,turn(y,ay)), turn(z,turn(y,xy)), turn(z,turn(y,axy)),
+  turn(z,turn(y,z)), turn(z,turn(y,az)), turn(z,turn(y,xz)), turn(z,turn(y,axz)),
+  turn(z,turn(y,yz)), turn(z,turn(y,ayz)), turn(z,turn(y,xyz)), turn(z,turn(y,all4))
+]
+read u24 = compare(a,c24)
+refute covers([initial,u2,u24],need)
+prove force([u2,u24],0,need,"free")
+prove force(change(u2,u24),1,need,"free")
+
+# y then xz
+
+case c25 = [
+  turn(xz,turn(y,o)), turn(xz,turn(y,a)), turn(xz,turn(y,x)), turn(xz,turn(y,ax)),
+  turn(xz,turn(y,y)), turn(xz,turn(y,ay)), turn(xz,turn(y,xy)), turn(xz,turn(y,axy)),
+  turn(xz,turn(y,z)), turn(xz,turn(y,az)), turn(xz,turn(y,xz)), turn(xz,turn(y,axz)),
+  turn(xz,turn(y,yz)), turn(xz,turn(y,ayz)), turn(xz,turn(y,xyz)), turn(xz,turn(y,all4))
+]
+read u25 = compare(a,c25)
+refute covers([initial,u2,u25],need)
+prove force([u2,u25],0,need,"free")
+prove force(change(u2,u25),1,need,"free")
+
+# y then yz
+
+case c26 = [
+  turn(yz,turn(y,o)), turn(yz,turn(y,a)), turn(yz,turn(y,x)), turn(yz,turn(y,ax)),
+  turn(yz,turn(y,y)), turn(yz,turn(y,ay)), turn(yz,turn(y,xy)), turn(yz,turn(y,axy)),
+  turn(yz,turn(y,z)), turn(yz,turn(y,az)), turn(yz,turn(y,xz)), turn(yz,turn(y,axz)),
+  turn(yz,turn(y,yz)), turn(yz,turn(y,ayz)), turn(yz,turn(y,xyz)), turn(yz,turn(y,all4))
+]
+read u26 = compare(a,c26)
+refute covers([initial,u2,u26],need)
+prove force([u2,u26],0,need,"free")
+prove force(change(u2,u26),1,need,"free")
+
+# y then xyz
+
+case c27 = [
+  turn(xyz,turn(y,o)), turn(xyz,turn(y,a)), turn(xyz,turn(y,x)), turn(xyz,turn(y,ax)),
+  turn(xyz,turn(y,y)), turn(xyz,turn(y,ay)), turn(xyz,turn(y,xy)), turn(xyz,turn(y,axy)),
+  turn(xyz,turn(y,z)), turn(xyz,turn(y,az)), turn(xyz,turn(y,xz)), turn(xyz,turn(y,axz)),
+  turn(xyz,turn(y,yz)), turn(xyz,turn(y,ayz)), turn(xyz,turn(y,xyz)), turn(xyz,turn(y,all4))
+]
+read u27 = compare(a,c27)
+refute covers([initial,u2,u27],need)
+prove force([u2,u27],0,need,"free")
+prove force(change(u2,u27),1,need,"free")
+
+# xy then o
+
+case c30 = [
+  turn(o,turn(xy,o)), turn(o,turn(xy,a)), turn(o,turn(xy,x)), turn(o,turn(xy,ax)),
+  turn(o,turn(xy,y)), turn(o,turn(xy,ay)), turn(o,turn(xy,xy)), turn(o,turn(xy,axy)),
+  turn(o,turn(xy,z)), turn(o,turn(xy,az)), turn(o,turn(xy,xz)), turn(o,turn(xy,axz)),
+  turn(o,turn(xy,yz)), turn(o,turn(xy,ayz)), turn(o,turn(xy,xyz)), turn(o,turn(xy,all4))
+]
+read u30 = compare(a,c30)
+refute covers([initial,u3,u30],need)
+prove force([u3,u30],0,need,"free")
+prove force(change(u3,u30),1,need,"free")
+
+# xy then x
+
+case c31 = [
+  turn(x,turn(xy,o)), turn(x,turn(xy,a)), turn(x,turn(xy,x)), turn(x,turn(xy,ax)),
+  turn(x,turn(xy,y)), turn(x,turn(xy,ay)), turn(x,turn(xy,xy)), turn(x,turn(xy,axy)),
+  turn(x,turn(xy,z)), turn(x,turn(xy,az)), turn(x,turn(xy,xz)), turn(x,turn(xy,axz)),
+  turn(x,turn(xy,yz)), turn(x,turn(xy,ayz)), turn(x,turn(xy,xyz)), turn(x,turn(xy,all4))
+]
+read u31 = compare(a,c31)
+refute covers([initial,u3,u31],need)
+prove force([u3,u31],0,need,"free")
+prove force(change(u3,u31),1,need,"free")
+
+# xy then y
+
+case c32 = [
+  turn(y,turn(xy,o)), turn(y,turn(xy,a)), turn(y,turn(xy,x)), turn(y,turn(xy,ax)),
+  turn(y,turn(xy,y)), turn(y,turn(xy,ay)), turn(y,turn(xy,xy)), turn(y,turn(xy,axy)),
+  turn(y,turn(xy,z)), turn(y,turn(xy,az)), turn(y,turn(xy,xz)), turn(y,turn(xy,axz)),
+  turn(y,turn(xy,yz)), turn(y,turn(xy,ayz)), turn(y,turn(xy,xyz)), turn(y,turn(xy,all4))
+]
+read u32 = compare(a,c32)
+refute covers([initial,u3,u32],need)
+prove force([u3,u32],0,need,"free")
+prove force(change(u3,u32),1,need,"free")
+
+# xy then xy
+
+case c33 = [
+  turn(xy,turn(xy,o)), turn(xy,turn(xy,a)), turn(xy,turn(xy,x)), turn(xy,turn(xy,ax)),
+  turn(xy,turn(xy,y)), turn(xy,turn(xy,ay)), turn(xy,turn(xy,xy)), turn(xy,turn(xy,axy)),
+  turn(xy,turn(xy,z)), turn(xy,turn(xy,az)), turn(xy,turn(xy,xz)), turn(xy,turn(xy,axz)),
+  turn(xy,turn(xy,yz)), turn(xy,turn(xy,ayz)), turn(xy,turn(xy,xyz)), turn(xy,turn(xy,all4))
+]
+read u33 = compare(a,c33)
+refute covers([initial,u3,u33],need)
+prove force([u3,u33],0,need,"free")
+prove force(change(u3,u33),1,need,"free")
+
+# xy then z
+
+case c34 = [
+  turn(z,turn(xy,o)), turn(z,turn(xy,a)), turn(z,turn(xy,x)), turn(z,turn(xy,ax)),
+  turn(z,turn(xy,y)), turn(z,turn(xy,ay)), turn(z,turn(xy,xy)), turn(z,turn(xy,axy)),
+  turn(z,turn(xy,z)), turn(z,turn(xy,az)), turn(z,turn(xy,xz)), turn(z,turn(xy,axz)),
+  turn(z,turn(xy,yz)), turn(z,turn(xy,ayz)), turn(z,turn(xy,xyz)), turn(z,turn(xy,all4))
+]
+read u34 = compare(a,c34)
+refute covers([initial,u3,u34],need)
+prove force([u3,u34],0,need,"free")
+prove force(change(u3,u34),1,need,"free")
+
+# xy then xz
+
+case c35 = [
+  turn(xz,turn(xy,o)), turn(xz,turn(xy,a)), turn(xz,turn(xy,x)), turn(xz,turn(xy,ax)),
+  turn(xz,turn(xy,y)), turn(xz,turn(xy,ay)), turn(xz,turn(xy,xy)), turn(xz,turn(xy,axy)),
+  turn(xz,turn(xy,z)), turn(xz,turn(xy,az)), turn(xz,turn(xy,xz)), turn(xz,turn(xy,axz)),
+  turn(xz,turn(xy,yz)), turn(xz,turn(xy,ayz)), turn(xz,turn(xy,xyz)), turn(xz,turn(xy,all4))
+]
+read u35 = compare(a,c35)
+refute covers([initial,u3,u35],need)
+prove force([u3,u35],0,need,"free")
+prove force(change(u3,u35),1,need,"free")
+
+# xy then yz
+
+case c36 = [
+  turn(yz,turn(xy,o)), turn(yz,turn(xy,a)), turn(yz,turn(xy,x)), turn(yz,turn(xy,ax)),
+  turn(yz,turn(xy,y)), turn(yz,turn(xy,ay)), turn(yz,turn(xy,xy)), turn(yz,turn(xy,axy)),
+  turn(yz,turn(xy,z)), turn(yz,turn(xy,az)), turn(yz,turn(xy,xz)), turn(yz,turn(xy,axz)),
+  turn(yz,turn(xy,yz)), turn(yz,turn(xy,ayz)), turn(yz,turn(xy,xyz)), turn(yz,turn(xy,all4))
+]
+read u36 = compare(a,c36)
+refute covers([initial,u3,u36],need)
+prove force([u3,u36],0,need,"free")
+prove force(change(u3,u36),1,need,"free")
+
+# xy then xyz
+
+case c37 = [
+  turn(xyz,turn(xy,o)), turn(xyz,turn(xy,a)), turn(xyz,turn(xy,x)), turn(xyz,turn(xy,ax)),
+  turn(xyz,turn(xy,y)), turn(xyz,turn(xy,ay)), turn(xyz,turn(xy,xy)), turn(xyz,turn(xy,axy)),
+  turn(xyz,turn(xy,z)), turn(xyz,turn(xy,az)), turn(xyz,turn(xy,xz)), turn(xyz,turn(xy,axz)),
+  turn(xyz,turn(xy,yz)), turn(xyz,turn(xy,ayz)), turn(xyz,turn(xy,xyz)), turn(xyz,turn(xy,all4))
+]
+read u37 = compare(a,c37)
+refute covers([initial,u3,u37],need)
+prove force([u3,u37],0,need,"free")
+prove force(change(u3,u37),1,need,"free")
+
+# z then o
+
+case c40 = [
+  turn(o,turn(z,o)), turn(o,turn(z,a)), turn(o,turn(z,x)), turn(o,turn(z,ax)),
+  turn(o,turn(z,y)), turn(o,turn(z,ay)), turn(o,turn(z,xy)), turn(o,turn(z,axy)),
+  turn(o,turn(z,z)), turn(o,turn(z,az)), turn(o,turn(z,xz)), turn(o,turn(z,axz)),
+  turn(o,turn(z,yz)), turn(o,turn(z,ayz)), turn(o,turn(z,xyz)), turn(o,turn(z,all4))
+]
+read u40 = compare(a,c40)
+refute covers([initial,u4,u40],need)
+prove force([u4,u40],0,need,"free")
+prove force(change(u4,u40),1,need,"free")
+
+# z then x
+
+case c41 = [
+  turn(x,turn(z,o)), turn(x,turn(z,a)), turn(x,turn(z,x)), turn(x,turn(z,ax)),
+  turn(x,turn(z,y)), turn(x,turn(z,ay)), turn(x,turn(z,xy)), turn(x,turn(z,axy)),
+  turn(x,turn(z,z)), turn(x,turn(z,az)), turn(x,turn(z,xz)), turn(x,turn(z,axz)),
+  turn(x,turn(z,yz)), turn(x,turn(z,ayz)), turn(x,turn(z,xyz)), turn(x,turn(z,all4))
+]
+read u41 = compare(a,c41)
+refute covers([initial,u4,u41],need)
+prove force([u4,u41],0,need,"free")
+prove force(change(u4,u41),1,need,"free")
+
+# z then y
+
+case c42 = [
+  turn(y,turn(z,o)), turn(y,turn(z,a)), turn(y,turn(z,x)), turn(y,turn(z,ax)),
+  turn(y,turn(z,y)), turn(y,turn(z,ay)), turn(y,turn(z,xy)), turn(y,turn(z,axy)),
+  turn(y,turn(z,z)), turn(y,turn(z,az)), turn(y,turn(z,xz)), turn(y,turn(z,axz)),
+  turn(y,turn(z,yz)), turn(y,turn(z,ayz)), turn(y,turn(z,xyz)), turn(y,turn(z,all4))
+]
+read u42 = compare(a,c42)
+refute covers([initial,u4,u42],need)
+prove force([u4,u42],0,need,"free")
+prove force(change(u4,u42),1,need,"free")
+
+# z then xy
+
+case c43 = [
+  turn(xy,turn(z,o)), turn(xy,turn(z,a)), turn(xy,turn(z,x)), turn(xy,turn(z,ax)),
+  turn(xy,turn(z,y)), turn(xy,turn(z,ay)), turn(xy,turn(z,xy)), turn(xy,turn(z,axy)),
+  turn(xy,turn(z,z)), turn(xy,turn(z,az)), turn(xy,turn(z,xz)), turn(xy,turn(z,axz)),
+  turn(xy,turn(z,yz)), turn(xy,turn(z,ayz)), turn(xy,turn(z,xyz)), turn(xy,turn(z,all4))
+]
+read u43 = compare(a,c43)
+refute covers([initial,u4,u43],need)
+prove force([u4,u43],0,need,"free")
+prove force(change(u4,u43),1,need,"free")
+
+# z then z
+
+case c44 = [
+  turn(z,turn(z,o)), turn(z,turn(z,a)), turn(z,turn(z,x)), turn(z,turn(z,ax)),
+  turn(z,turn(z,y)), turn(z,turn(z,ay)), turn(z,turn(z,xy)), turn(z,turn(z,axy)),
+  turn(z,turn(z,z)), turn(z,turn(z,az)), turn(z,turn(z,xz)), turn(z,turn(z,axz)),
+  turn(z,turn(z,yz)), turn(z,turn(z,ayz)), turn(z,turn(z,xyz)), turn(z,turn(z,all4))
+]
+read u44 = compare(a,c44)
+refute covers([initial,u4,u44],need)
+prove force([u4,u44],0,need,"free")
+prove force(change(u4,u44),1,need,"free")
+
+# z then xz
+
+case c45 = [
+  turn(xz,turn(z,o)), turn(xz,turn(z,a)), turn(xz,turn(z,x)), turn(xz,turn(z,ax)),
+  turn(xz,turn(z,y)), turn(xz,turn(z,ay)), turn(xz,turn(z,xy)), turn(xz,turn(z,axy)),
+  turn(xz,turn(z,z)), turn(xz,turn(z,az)), turn(xz,turn(z,xz)), turn(xz,turn(z,axz)),
+  turn(xz,turn(z,yz)), turn(xz,turn(z,ayz)), turn(xz,turn(z,xyz)), turn(xz,turn(z,all4))
+]
+read u45 = compare(a,c45)
+refute covers([initial,u4,u45],need)
+prove force([u4,u45],0,need,"free")
+prove force(change(u4,u45),1,need,"free")
+
+# z then yz
+
+case c46 = [
+  turn(yz,turn(z,o)), turn(yz,turn(z,a)), turn(yz,turn(z,x)), turn(yz,turn(z,ax)),
+  turn(yz,turn(z,y)), turn(yz,turn(z,ay)), turn(yz,turn(z,xy)), turn(yz,turn(z,axy)),
+  turn(yz,turn(z,z)), turn(yz,turn(z,az)), turn(yz,turn(z,xz)), turn(yz,turn(z,axz)),
+  turn(yz,turn(z,yz)), turn(yz,turn(z,ayz)), turn(yz,turn(z,xyz)), turn(yz,turn(z,all4))
+]
+read u46 = compare(a,c46)
+refute covers([initial,u4,u46],need)
+prove force([u4,u46],0,need,"free")
+prove force(change(u4,u46),1,need,"free")
+
+# z then xyz
+
+case c47 = [
+  turn(xyz,turn(z,o)), turn(xyz,turn(z,a)), turn(xyz,turn(z,x)), turn(xyz,turn(z,ax)),
+  turn(xyz,turn(z,y)), turn(xyz,turn(z,ay)), turn(xyz,turn(z,xy)), turn(xyz,turn(z,axy)),
+  turn(xyz,turn(z,z)), turn(xyz,turn(z,az)), turn(xyz,turn(z,xz)), turn(xyz,turn(z,axz)),
+  turn(xyz,turn(z,yz)), turn(xyz,turn(z,ayz)), turn(xyz,turn(z,xyz)), turn(xyz,turn(z,all4))
+]
+read u47 = compare(a,c47)
+prove covers([initial,u4,u47],need)
+prove force([u4,u47],0,need,"free")
+prove force(change(u4,u47),1,need,"free")
+
+# xz then o
+
+case c50 = [
+  turn(o,turn(xz,o)), turn(o,turn(xz,a)), turn(o,turn(xz,x)), turn(o,turn(xz,ax)),
+  turn(o,turn(xz,y)), turn(o,turn(xz,ay)), turn(o,turn(xz,xy)), turn(o,turn(xz,axy)),
+  turn(o,turn(xz,z)), turn(o,turn(xz,az)), turn(o,turn(xz,xz)), turn(o,turn(xz,axz)),
+  turn(o,turn(xz,yz)), turn(o,turn(xz,ayz)), turn(o,turn(xz,xyz)), turn(o,turn(xz,all4))
+]
+read u50 = compare(a,c50)
+refute covers([initial,u5,u50],need)
+prove force([u5,u50],0,need,"free")
+prove force(change(u5,u50),1,need,"free")
+
+# xz then x
+
+case c51 = [
+  turn(x,turn(xz,o)), turn(x,turn(xz,a)), turn(x,turn(xz,x)), turn(x,turn(xz,ax)),
+  turn(x,turn(xz,y)), turn(x,turn(xz,ay)), turn(x,turn(xz,xy)), turn(x,turn(xz,axy)),
+  turn(x,turn(xz,z)), turn(x,turn(xz,az)), turn(x,turn(xz,xz)), turn(x,turn(xz,axz)),
+  turn(x,turn(xz,yz)), turn(x,turn(xz,ayz)), turn(x,turn(xz,xyz)), turn(x,turn(xz,all4))
+]
+read u51 = compare(a,c51)
+refute covers([initial,u5,u51],need)
+prove force([u5,u51],0,need,"free")
+prove force(change(u5,u51),1,need,"free")
+
+# xz then y
+
+case c52 = [
+  turn(y,turn(xz,o)), turn(y,turn(xz,a)), turn(y,turn(xz,x)), turn(y,turn(xz,ax)),
+  turn(y,turn(xz,y)), turn(y,turn(xz,ay)), turn(y,turn(xz,xy)), turn(y,turn(xz,axy)),
+  turn(y,turn(xz,z)), turn(y,turn(xz,az)), turn(y,turn(xz,xz)), turn(y,turn(xz,axz)),
+  turn(y,turn(xz,yz)), turn(y,turn(xz,ayz)), turn(y,turn(xz,xyz)), turn(y,turn(xz,all4))
+]
+read u52 = compare(a,c52)
+refute covers([initial,u5,u52],need)
+prove force([u5,u52],0,need,"free")
+prove force(change(u5,u52),1,need,"free")
+
+# xz then xy
+
+case c53 = [
+  turn(xy,turn(xz,o)), turn(xy,turn(xz,a)), turn(xy,turn(xz,x)), turn(xy,turn(xz,ax)),
+  turn(xy,turn(xz,y)), turn(xy,turn(xz,ay)), turn(xy,turn(xz,xy)), turn(xy,turn(xz,axy)),
+  turn(xy,turn(xz,z)), turn(xy,turn(xz,az)), turn(xy,turn(xz,xz)), turn(xy,turn(xz,axz)),
+  turn(xy,turn(xz,yz)), turn(xy,turn(xz,ayz)), turn(xy,turn(xz,xyz)), turn(xy,turn(xz,all4))
+]
+read u53 = compare(a,c53)
+refute covers([initial,u5,u53],need)
+prove force([u5,u53],0,need,"free")
+prove force(change(u5,u53),1,need,"free")
+
+# xz then z
+
+case c54 = [
+  turn(z,turn(xz,o)), turn(z,turn(xz,a)), turn(z,turn(xz,x)), turn(z,turn(xz,ax)),
+  turn(z,turn(xz,y)), turn(z,turn(xz,ay)), turn(z,turn(xz,xy)), turn(z,turn(xz,axy)),
+  turn(z,turn(xz,z)), turn(z,turn(xz,az)), turn(z,turn(xz,xz)), turn(z,turn(xz,axz)),
+  turn(z,turn(xz,yz)), turn(z,turn(xz,ayz)), turn(z,turn(xz,xyz)), turn(z,turn(xz,all4))
+]
+read u54 = compare(a,c54)
+refute covers([initial,u5,u54],need)
+prove force([u5,u54],0,need,"free")
+prove force(change(u5,u54),1,need,"free")
+
+# xz then xz
+
+case c55 = [
+  turn(xz,turn(xz,o)), turn(xz,turn(xz,a)), turn(xz,turn(xz,x)), turn(xz,turn(xz,ax)),
+  turn(xz,turn(xz,y)), turn(xz,turn(xz,ay)), turn(xz,turn(xz,xy)), turn(xz,turn(xz,axy)),
+  turn(xz,turn(xz,z)), turn(xz,turn(xz,az)), turn(xz,turn(xz,xz)), turn(xz,turn(xz,axz)),
+  turn(xz,turn(xz,yz)), turn(xz,turn(xz,ayz)), turn(xz,turn(xz,xyz)), turn(xz,turn(xz,all4))
+]
+read u55 = compare(a,c55)
+refute covers([initial,u5,u55],need)
+prove force([u5,u55],0,need,"free")
+prove force(change(u5,u55),1,need,"free")
+
+# xz then yz
+
+case c56 = [
+  turn(yz,turn(xz,o)), turn(yz,turn(xz,a)), turn(yz,turn(xz,x)), turn(yz,turn(xz,ax)),
+  turn(yz,turn(xz,y)), turn(yz,turn(xz,ay)), turn(yz,turn(xz,xy)), turn(yz,turn(xz,axy)),
+  turn(yz,turn(xz,z)), turn(yz,turn(xz,az)), turn(yz,turn(xz,xz)), turn(yz,turn(xz,axz)),
+  turn(yz,turn(xz,yz)), turn(yz,turn(xz,ayz)), turn(yz,turn(xz,xyz)), turn(yz,turn(xz,all4))
+]
+read u56 = compare(a,c56)
+refute covers([initial,u5,u56],need)
+prove force([u5,u56],0,need,"free")
+prove force(change(u5,u56),1,need,"free")
+
+# xz then xyz
+
+case c57 = [
+  turn(xyz,turn(xz,o)), turn(xyz,turn(xz,a)), turn(xyz,turn(xz,x)), turn(xyz,turn(xz,ax)),
+  turn(xyz,turn(xz,y)), turn(xyz,turn(xz,ay)), turn(xyz,turn(xz,xy)), turn(xyz,turn(xz,axy)),
+  turn(xyz,turn(xz,z)), turn(xyz,turn(xz,az)), turn(xyz,turn(xz,xz)), turn(xyz,turn(xz,axz)),
+  turn(xyz,turn(xz,yz)), turn(xyz,turn(xz,ayz)), turn(xyz,turn(xz,xyz)), turn(xyz,turn(xz,all4))
+]
+read u57 = compare(a,c57)
+refute covers([initial,u5,u57],need)
+prove force([u5,u57],0,need,"free")
+prove force(change(u5,u57),1,need,"free")
+
+# yz then o
+
+case c60 = [
+  turn(o,turn(yz,o)), turn(o,turn(yz,a)), turn(o,turn(yz,x)), turn(o,turn(yz,ax)),
+  turn(o,turn(yz,y)), turn(o,turn(yz,ay)), turn(o,turn(yz,xy)), turn(o,turn(yz,axy)),
+  turn(o,turn(yz,z)), turn(o,turn(yz,az)), turn(o,turn(yz,xz)), turn(o,turn(yz,axz)),
+  turn(o,turn(yz,yz)), turn(o,turn(yz,ayz)), turn(o,turn(yz,xyz)), turn(o,turn(yz,all4))
+]
+read u60 = compare(a,c60)
+refute covers([initial,u6,u60],need)
+prove force([u6,u60],0,need,"free")
+prove force(change(u6,u60),1,need,"free")
+
+# yz then x
+
+case c61 = [
+  turn(x,turn(yz,o)), turn(x,turn(yz,a)), turn(x,turn(yz,x)), turn(x,turn(yz,ax)),
+  turn(x,turn(yz,y)), turn(x,turn(yz,ay)), turn(x,turn(yz,xy)), turn(x,turn(yz,axy)),
+  turn(x,turn(yz,z)), turn(x,turn(yz,az)), turn(x,turn(yz,xz)), turn(x,turn(yz,axz)),
+  turn(x,turn(yz,yz)), turn(x,turn(yz,ayz)), turn(x,turn(yz,xyz)), turn(x,turn(yz,all4))
+]
+read u61 = compare(a,c61)
+refute covers([initial,u6,u61],need)
+prove force([u6,u61],0,need,"free")
+prove force(change(u6,u61),1,need,"free")
+
+# yz then y
+
+case c62 = [
+  turn(y,turn(yz,o)), turn(y,turn(yz,a)), turn(y,turn(yz,x)), turn(y,turn(yz,ax)),
+  turn(y,turn(yz,y)), turn(y,turn(yz,ay)), turn(y,turn(yz,xy)), turn(y,turn(yz,axy)),
+  turn(y,turn(yz,z)), turn(y,turn(yz,az)), turn(y,turn(yz,xz)), turn(y,turn(yz,axz)),
+  turn(y,turn(yz,yz)), turn(y,turn(yz,ayz)), turn(y,turn(yz,xyz)), turn(y,turn(yz,all4))
+]
+read u62 = compare(a,c62)
+refute covers([initial,u6,u62],need)
+prove force([u6,u62],0,need,"free")
+prove force(change(u6,u62),1,need,"free")
+
+# yz then xy
+
+case c63 = [
+  turn(xy,turn(yz,o)), turn(xy,turn(yz,a)), turn(xy,turn(yz,x)), turn(xy,turn(yz,ax)),
+  turn(xy,turn(yz,y)), turn(xy,turn(yz,ay)), turn(xy,turn(yz,xy)), turn(xy,turn(yz,axy)),
+  turn(xy,turn(yz,z)), turn(xy,turn(yz,az)), turn(xy,turn(yz,xz)), turn(xy,turn(yz,axz)),
+  turn(xy,turn(yz,yz)), turn(xy,turn(yz,ayz)), turn(xy,turn(yz,xyz)), turn(xy,turn(yz,all4))
+]
+read u63 = compare(a,c63)
+refute covers([initial,u6,u63],need)
+prove force([u6,u63],0,need,"free")
+prove force(change(u6,u63),1,need,"free")
+
+# yz then z
+
+case c64 = [
+  turn(z,turn(yz,o)), turn(z,turn(yz,a)), turn(z,turn(yz,x)), turn(z,turn(yz,ax)),
+  turn(z,turn(yz,y)), turn(z,turn(yz,ay)), turn(z,turn(yz,xy)), turn(z,turn(yz,axy)),
+  turn(z,turn(yz,z)), turn(z,turn(yz,az)), turn(z,turn(yz,xz)), turn(z,turn(yz,axz)),
+  turn(z,turn(yz,yz)), turn(z,turn(yz,ayz)), turn(z,turn(yz,xyz)), turn(z,turn(yz,all4))
+]
+read u64 = compare(a,c64)
+refute covers([initial,u6,u64],need)
+prove force([u6,u64],0,need,"free")
+prove force(change(u6,u64),1,need,"free")
+
+# yz then xz
+
+case c65 = [
+  turn(xz,turn(yz,o)), turn(xz,turn(yz,a)), turn(xz,turn(yz,x)), turn(xz,turn(yz,ax)),
+  turn(xz,turn(yz,y)), turn(xz,turn(yz,ay)), turn(xz,turn(yz,xy)), turn(xz,turn(yz,axy)),
+  turn(xz,turn(yz,z)), turn(xz,turn(yz,az)), turn(xz,turn(yz,xz)), turn(xz,turn(yz,axz)),
+  turn(xz,turn(yz,yz)), turn(xz,turn(yz,ayz)), turn(xz,turn(yz,xyz)), turn(xz,turn(yz,all4))
+]
+read u65 = compare(a,c65)
+refute covers([initial,u6,u65],need)
+prove force([u6,u65],0,need,"free")
+prove force(change(u6,u65),1,need,"free")
+
+# yz then yz
+
+case c66 = [
+  turn(yz,turn(yz,o)), turn(yz,turn(yz,a)), turn(yz,turn(yz,x)), turn(yz,turn(yz,ax)),
+  turn(yz,turn(yz,y)), turn(yz,turn(yz,ay)), turn(yz,turn(yz,xy)), turn(yz,turn(yz,axy)),
+  turn(yz,turn(yz,z)), turn(yz,turn(yz,az)), turn(yz,turn(yz,xz)), turn(yz,turn(yz,axz)),
+  turn(yz,turn(yz,yz)), turn(yz,turn(yz,ayz)), turn(yz,turn(yz,xyz)), turn(yz,turn(yz,all4))
+]
+read u66 = compare(a,c66)
+refute covers([initial,u6,u66],need)
+prove force([u6,u66],0,need,"free")
+prove force(change(u6,u66),1,need,"free")
+
+# yz then xyz
+
+case c67 = [
+  turn(xyz,turn(yz,o)), turn(xyz,turn(yz,a)), turn(xyz,turn(yz,x)), turn(xyz,turn(yz,ax)),
+  turn(xyz,turn(yz,y)), turn(xyz,turn(yz,ay)), turn(xyz,turn(yz,xy)), turn(xyz,turn(yz,axy)),
+  turn(xyz,turn(yz,z)), turn(xyz,turn(yz,az)), turn(xyz,turn(yz,xz)), turn(xyz,turn(yz,axz)),
+  turn(xyz,turn(yz,yz)), turn(xyz,turn(yz,ayz)), turn(xyz,turn(yz,xyz)), turn(xyz,turn(yz,all4))
+]
+read u67 = compare(a,c67)
+refute covers([initial,u6,u67],need)
+prove force([u6,u67],0,need,"free")
+prove force(change(u6,u67),1,need,"free")
+
+# xyz then o
+
+case c70 = [
+  turn(o,turn(xyz,o)), turn(o,turn(xyz,a)), turn(o,turn(xyz,x)), turn(o,turn(xyz,ax)),
+  turn(o,turn(xyz,y)), turn(o,turn(xyz,ay)), turn(o,turn(xyz,xy)), turn(o,turn(xyz,axy)),
+  turn(o,turn(xyz,z)), turn(o,turn(xyz,az)), turn(o,turn(xyz,xz)), turn(o,turn(xyz,axz)),
+  turn(o,turn(xyz,yz)), turn(o,turn(xyz,ayz)), turn(o,turn(xyz,xyz)), turn(o,turn(xyz,all4))
+]
+read u70 = compare(a,c70)
+refute covers([initial,u7,u70],need)
+prove force([u7,u70],0,need,"free")
+prove force(change(u7,u70),1,need,"free")
+
+# xyz then x
+
+case c71 = [
+  turn(x,turn(xyz,o)), turn(x,turn(xyz,a)), turn(x,turn(xyz,x)), turn(x,turn(xyz,ax)),
+  turn(x,turn(xyz,y)), turn(x,turn(xyz,ay)), turn(x,turn(xyz,xy)), turn(x,turn(xyz,axy)),
+  turn(x,turn(xyz,z)), turn(x,turn(xyz,az)), turn(x,turn(xyz,xz)), turn(x,turn(xyz,axz)),
+  turn(x,turn(xyz,yz)), turn(x,turn(xyz,ayz)), turn(x,turn(xyz,xyz)), turn(x,turn(xyz,all4))
+]
+read u71 = compare(a,c71)
+refute covers([initial,u7,u71],need)
+prove force([u7,u71],0,need,"free")
+prove force(change(u7,u71),1,need,"free")
+
+# xyz then y
+
+case c72 = [
+  turn(y,turn(xyz,o)), turn(y,turn(xyz,a)), turn(y,turn(xyz,x)), turn(y,turn(xyz,ax)),
+  turn(y,turn(xyz,y)), turn(y,turn(xyz,ay)), turn(y,turn(xyz,xy)), turn(y,turn(xyz,axy)),
+  turn(y,turn(xyz,z)), turn(y,turn(xyz,az)), turn(y,turn(xyz,xz)), turn(y,turn(xyz,axz)),
+  turn(y,turn(xyz,yz)), turn(y,turn(xyz,ayz)), turn(y,turn(xyz,xyz)), turn(y,turn(xyz,all4))
+]
+read u72 = compare(a,c72)
+refute covers([initial,u7,u72],need)
+prove force([u7,u72],0,need,"free")
+prove force(change(u7,u72),1,need,"free")
+
+# xyz then xy
+
+case c73 = [
+  turn(xy,turn(xyz,o)), turn(xy,turn(xyz,a)), turn(xy,turn(xyz,x)), turn(xy,turn(xyz,ax)),
+  turn(xy,turn(xyz,y)), turn(xy,turn(xyz,ay)), turn(xy,turn(xyz,xy)), turn(xy,turn(xyz,axy)),
+  turn(xy,turn(xyz,z)), turn(xy,turn(xyz,az)), turn(xy,turn(xyz,xz)), turn(xy,turn(xyz,axz)),
+  turn(xy,turn(xyz,yz)), turn(xy,turn(xyz,ayz)), turn(xy,turn(xyz,xyz)), turn(xy,turn(xyz,all4))
+]
+read u73 = compare(a,c73)
+refute covers([initial,u7,u73],need)
+prove force([u7,u73],0,need,"free")
+prove force(change(u7,u73),1,need,"free")
+
+# xyz then z
+
+case c74 = [
+  turn(z,turn(xyz,o)), turn(z,turn(xyz,a)), turn(z,turn(xyz,x)), turn(z,turn(xyz,ax)),
+  turn(z,turn(xyz,y)), turn(z,turn(xyz,ay)), turn(z,turn(xyz,xy)), turn(z,turn(xyz,axy)),
+  turn(z,turn(xyz,z)), turn(z,turn(xyz,az)), turn(z,turn(xyz,xz)), turn(z,turn(xyz,axz)),
+  turn(z,turn(xyz,yz)), turn(z,turn(xyz,ayz)), turn(z,turn(xyz,xyz)), turn(z,turn(xyz,all4))
+]
+read u74 = compare(a,c74)
+prove covers([initial,u7,u74],need)
+prove force([u7,u74],0,need,"free")
+prove force(change(u7,u74),1,need,"free")
+
+# xyz then xz
+
+case c75 = [
+  turn(xz,turn(xyz,o)), turn(xz,turn(xyz,a)), turn(xz,turn(xyz,x)), turn(xz,turn(xyz,ax)),
+  turn(xz,turn(xyz,y)), turn(xz,turn(xyz,ay)), turn(xz,turn(xyz,xy)), turn(xz,turn(xyz,axy)),
+  turn(xz,turn(xyz,z)), turn(xz,turn(xyz,az)), turn(xz,turn(xyz,xz)), turn(xz,turn(xyz,axz)),
+  turn(xz,turn(xyz,yz)), turn(xz,turn(xyz,ayz)), turn(xz,turn(xyz,xyz)), turn(xz,turn(xyz,all4))
+]
+read u75 = compare(a,c75)
+refute covers([initial,u7,u75],need)
+prove force([u7,u75],0,need,"free")
+prove force(change(u7,u75),1,need,"free")
+
+# xyz then yz
+
+case c76 = [
+  turn(yz,turn(xyz,o)), turn(yz,turn(xyz,a)), turn(yz,turn(xyz,x)), turn(yz,turn(xyz,ax)),
+  turn(yz,turn(xyz,y)), turn(yz,turn(xyz,ay)), turn(yz,turn(xyz,xy)), turn(yz,turn(xyz,axy)),
+  turn(yz,turn(xyz,z)), turn(yz,turn(xyz,az)), turn(yz,turn(xyz,xz)), turn(yz,turn(xyz,axz)),
+  turn(yz,turn(xyz,yz)), turn(yz,turn(xyz,ayz)), turn(yz,turn(xyz,xyz)), turn(yz,turn(xyz,all4))
+]
+read u76 = compare(a,c76)
+refute covers([initial,u7,u76],need)
+prove force([u7,u76],0,need,"free")
+prove force(change(u7,u76),1,need,"free")
+
+# xyz then xyz
+
+case c77 = [
+  turn(xyz,turn(xyz,o)), turn(xyz,turn(xyz,a)), turn(xyz,turn(xyz,x)), turn(xyz,turn(xyz,ax)),
+  turn(xyz,turn(xyz,y)), turn(xyz,turn(xyz,ay)), turn(xyz,turn(xyz,xy)), turn(xyz,turn(xyz,axy)),
+  turn(xyz,turn(xyz,z)), turn(xyz,turn(xyz,az)), turn(xyz,turn(xyz,xz)), turn(xyz,turn(xyz,axz)),
+  turn(xyz,turn(xyz,yz)), turn(xyz,turn(xyz,ayz)), turn(xyz,turn(xyz,xyz)), turn(xyz,turn(xyz,all4))
+]
+read u77 = compare(a,c77)
+refute covers([initial,u7,u77],need)
+prove force([u7,u77],0,need,"free")
+prove force(change(u7,u77),1,need,"free")

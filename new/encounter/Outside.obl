@@ -1,0 +1,56 @@
+# All positive partners of p=a+b in the four-dimensional table.
+# The outside predicate is an audit target, not a reading given to the actor.
+model Outside {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+cd = other(c,d)
+bc = other(b,c)
+bd = other(b,d)
+bs = other(b,cd)
+ac = other(a,c)
+ad = other(a,d)
+asum = other(a,cd)
+case partner = [b,bc,bd,bs,a,ac,ad,asum]
+read u = compare(a,partner)
+read v = compare(b,partner)
+read hit = compare(p,partner)
+read j = compare(c,partner)
+read k = compare(d,partner)
+read mix = compare(cd,partner)
+read localBits = [u,v]
+read zero = other(hit,hit)
+read outside = other(other(j,k),change(j,k))
+prove force(zero,0,hit,1)
+prove force(hit,0,outside,"infeasible")
+prove force(hit,1,outside,"free")
+prove force(u,0,outside,"free")
+prove force(u,1,outside,"free")
+refute covers(localBits,outside)
+refute derive(localBits,outside)
+refute covers([u,v,j],outside)
+refute covers([u,v,k],outside)
+refute covers([u,v,mix],outside)
+prove covers([u,v,j,k],outside)
+prove derive([j,k],outside)
+prove force(j,1,outside,1)
+prove force(k,1,outside,1)
+prove force(mix,0,outside,"free")
+# Keep all old readings and read the positively produced output.
+case made = [produce(p,b),produce(p,bc),produce(p,bd),produce(p,bs),produce(p,a),produce(p,ac),produce(p,ad),produce(p,asum)]
+read uNext = compare(a,made)
+read vNext = compare(b,made)
+read pNext = compare(p,made)
+read jNext = compare(c,made)
+read kNext = compare(d,made)
+prove force(hit,1,pNext,1)
+prove force(hit,1,other(u,uNext),1)
+prove force(hit,1,other(v,vNext),1)
+prove force(hit,1,other(j,jNext),0)
+prove force(hit,1,other(k,kNext),0)
+refute covers([u,v,hit,uNext,vNext,pNext],outside)
+prove covers([jNext,kNext],outside)
+# Repetition is permitted. Both calls are positive, including on the first two cases.
+prove compile(partner,localBits,[produce(p)],2)
+prove reuse(partner,localBits,[produce(p)])

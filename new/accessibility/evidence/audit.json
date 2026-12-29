@@ -1,0 +1,47 @@
+{
+  "exhaustive": [
+    {
+      "n": 1,
+      "tables_with_menu": 2,
+      "endpoint_sets": 4,
+      "thresholds": 8,
+      "blocked": 7,
+      "reachable": 1
+    },
+    {
+      "n": 2,
+      "tables_with_menu": 8,
+      "endpoint_sets": 32,
+      "thresholds": 128,
+      "blocked": 96,
+      "reachable": 32
+    },
+    {
+      "n": 3,
+      "tables_with_menu": 64,
+      "endpoint_sets": 512,
+      "thresholds": 4096,
+      "blocked": 2582,
+      "reachable": 1514
+    },
+    {
+      "n": 4,
+      "tables_with_menu": 1024,
+      "endpoint_sets": 16384,
+      "thresholds": 262144,
+      "blocked": 136392,
+      "reachable": 125752
+    }
+  ],
+  "native_and_exception": {
+    "island_classes": [
+      4,
+      4,
+      16
+    ],
+    "clique_closure": 10,
+    "chain_targets": 256,
+    "distinct_expansions": 2,
+    "silent_example_targets": 64
+  }
+}

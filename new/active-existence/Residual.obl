@@ -1,0 +1,45 @@
+# A fixed start a, one reading at a, all nontrivial turns.
+# Since b and p compare positively with a, their probe words are
+# [turn(p)] and [turn(b)]. The empty probe reads a.
+model Residual {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+o = other(a,a)
+case active = [a,b,p]
+read current = compare(a,active)
+read no = other(current,current)
+case askB = [turn(p,a),turn(p,b),turn(p,p)]
+case askP = [turn(b,a),turn(b,b),turn(b,p)]
+prove compile(active,current,[turn(a),turn(b),turn(p)],3)
+prove force(no,0,other(compare(a,askB),compare(b,active)),0)
+prove force(no,0,other(compare(a,askP),compare(p,active)),0)
+prove covers([current,compare(a,askB)],compare(p,active))
+refute covers(current,compare(b,active))
+
+# A positive two-step return and a positive three-step return, from a.
+h = turn(b,a)
+i = turn(a,h)
+two = turn(b,h)
+three = turn(p,i)
+case path = [a,h,i]
+case end = [a,two,three]
+prove force(no,0,compare(a,end),0)
+prove force(no,0,compare(b,end),1)
+prove force(no,0,compare(p,end),1)
+refute covers([compare(a,end),compare(b,end)],compare(a,path))
+# The two possible distinct outputs at a require different actors.
+case actors = [b,p]
+case values = [turn(b,a),turn(p,a)]
+read avail = compare(a,actors)
+prove force(avail,1,compare(b,values),"free")
+prove covers(compare(b,values),compare(b,actors))
+
+# Optional zero profile via the existing total produce(o).
+case all = [o,a,b,p]
+read atA = compare(a,all)
+prove compile(all,atA,[turn(a),turn(b),turn(p),produce(o)],4)
+case erased = [produce(o,o),produce(o,a),produce(o,b),produce(o,p)]
+prove force(atA,0,compare(a,erased),0)
+prove force(atA,1,compare(a,erased),0)

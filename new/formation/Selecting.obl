@@ -1,0 +1,42 @@
+# Expose p's comparison only. Compare a with b as candidate targets.
+model Selecting {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+z = other(a,a)
+case parents = [a,b]
+read target = compare(a,parents)
+read self = compare(p,parents)
+read zero = compare(z,parents)
+case returned = [produce(p,a),produce(p,b)]
+case moved = [turn(p,a),turn(p,b)]
+prove force(zero,0,self,1)
+prove force(self,1,target,"free")
+prove force(self,1,compare(a,returned),"free")
+prove force(self,1,other(compare(a,returned),target),1)
+prove force(self,1,other(compare(a,moved),target),1)
+prove force(self,1,compare(p,returned),1)
+prove force(self,1,compare(p,moved),1)
+prove compile(parents,self,[turn(p),produce(p)],1)
+prove compile(parents,target,[turn(p),produce(p)],2)
+refute covers(compile(parents,self,[turn(p),produce(p)]),target)
+case all = [z,a,b,p]
+read view = compare(p,all)
+# p-only actions or actors that distinguish its constituent profiles.
+prove compile(all,view,[turn(p),turn(z)],2)
+prove compile(all,view,[turn(p),produce(p),turn(z),produce(z)],2)
+prove compile(all,view,[turn(a)],4)
+prove compile(all,view,[turn(b)],4)
+case left = [turn(a,a),turn(a,b)]
+case right = [turn(b,a),turn(b,b)]
+read aa = compare(p,left)
+read bb = compare(p,right)
+prove force(self,1,other(aa,bb),1)
+prove covers(aa,target)
+prove covers(bb,target)
+prove force(self,1,other(aa,target),1)
+prove force(self,1,other(bb,target),0)
+# Reusing the same target as the input of the second call is different.
+case second = [turn(b,turn(a,p)),turn(a,turn(b,p))]
+prove force(self,1,compare(a,second),"free")

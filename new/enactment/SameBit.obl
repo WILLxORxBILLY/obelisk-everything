@@ -1,0 +1,55 @@
+# Two retained outputs x=a and q=a+c. Form z from them.
+model SameBit {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+t = other(p,c)
+x = produce(b,p)
+mid = produce(p,x)
+q = produce(t,mid)
+z = other(x,q)
+# Independent controls on the same external input d.
+one = turn(z,d)
+halfway = turn(x,d)
+two = turn(q,halfway)
+reverse = turn(x,turn(q,d))
+# The same map can be evaluated without a turn declaration.
+m = other(d,produce(d,produce(d,x)))
+n = other(m,produce(m,produce(m,q)))
+case results = [one,two]
+read queryBit = compare(d,results)
+read parentBit = compare(b,results)
+read endX = compare(x,results)
+read endQ = compare(q,results)
+read zero = other(queryBit,queryBit)
+prove force(zero,0,queryBit,1)
+prove force(zero,0,endX,0)
+prove force(zero,0,endQ,1)
+prove force(queryBit,1,parentBit,"free")
+refute covers([queryBit,endX,endQ],parentBit)
+refute derive([queryBit,endX,endQ],parentBit)
+case runs = [two,reverse,n]
+read old = compare(b,runs)
+read seen = compare(d,runs)
+prove force(other(old,old),0,old,1)
+prove force(old,1,seen,1)
+case steps = [d,one,two]
+read afterBit = compare(d,steps)
+read sepBit = compare(b,steps)
+read picked = compare(other(b,d),steps)
+read leftBit = compare(x,steps)
+read rightBit = compare(q,steps)
+read formedBit = compare(z,steps)
+prove force(other(leftBit,leftBit),0,formedBit,1)
+prove force(formedBit,1,afterBit,"free")
+refute covers([leftBit,rightBit,formedBit],afterBit)
+refute covers(afterBit,sepBit)
+prove covers([afterBit,sepBit],picked)
+prove derive([afterBit,sepBit],picked)
+# On double hit b the pair shifts by c even with a silent readout.
+case doubles = [turn(z,b),turn(q,turn(x,b))]
+read beforeAfter = compare(b,doubles)
+read outside = compare(d,doubles)
+prove force(other(outside,outside),0,beforeAfter,0)
+refute covers(beforeAfter,outside)

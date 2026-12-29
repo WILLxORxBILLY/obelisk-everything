@@ -1,0 +1,40 @@
+# A living fibre. Same readings on a,b and all four assignments on c,d.
+model OneCopy {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+s = other(c,d)
+u = other(b,c)
+v = other(b,d)
+w = other(b,s)
+case closed = [o,b,u,v,w]
+read here = compare(a,closed)
+prove compile(closed,here,[turn(c),turn(d),produce(c)],5)
+case initial = [b,u,v,w]
+read first = compare(a,initial)
+read j = compare(c,initial)
+read k = compare(d,initial)
+# Two fresh starts can ask both questions.
+one = produce(c,b)
+two = produce(c,u)
+three = produce(c,v)
+four = produce(c,w)
+case direct = [one,two,three,four]
+case restarted = [produce(c,turn(d,b)),produce(c,turn(d,u)),produce(c,turn(d,v)),produce(c,turn(d,w))]
+read t1 = compare(a,direct)
+read t2 = compare(a,restarted)
+prove force(first,1,other(t1,j),0)
+prove force(first,1,other(other(t1,t2),k),0)
+prove covers([t1,t2],[j,k])
+# Exactly one original target. No restart.
+case mid = [turn(d,one),turn(d,two),turn(d,three),turn(d,four)]
+case last = [produce(c,turn(d,one)),produce(c,turn(d,two)),produce(c,turn(d,three)),produce(c,turn(d,four))]
+read tape = [first,t1,compare(a,mid),compare(a,last)]
+refute covers(tape,[j,k])
+prove covers(tape,[j,change(j,k)])
+prove covers([j,change(j,k)],tape)
+prove force(t1,0,k,"free")
+prove force(t1,1,k,"free")
+prove force(t1,0,compare(a,last),0)
+prove force(t1,1,compare(a,last),"free")

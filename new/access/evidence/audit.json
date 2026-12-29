@@ -1,0 +1,1629 @@
+{
+  "seed": 983055,
+  "rank2": {
+    "probes": 3,
+    "cases": 9,
+    "adaptive_reachable_beliefs": 15,
+    "fixed_bfs_visited": 6,
+    "optimal_lengths": {
+      "0": 6,
+      "2": 3
+    },
+    "breakdown": [
+      {
+        "k": 1,
+        "rank": 1,
+        "p_in_span": false,
+        "minimum": "0",
+        "count": 6
+      },
+      {
+        "k": 2,
+        "rank": 2,
+        "p_in_span": true,
+        "minimum": "2",
+        "count": 3
+      }
+    ],
+    "fixed_witnesses": {
+      "0": {
+        "p": 1,
+        "inputs": [
+          2
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      "2": {
+        "p": 1,
+        "inputs": [
+          2,
+          3
+        ],
+        "word": [
+          2,
+          2
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      }
+    }
+  },
+  "rank4": {
+    "probes": 15,
+    "cases": 3825,
+    "adaptive_reachable_beliefs": 5085,
+    "fixed_bfs_visited": 59745,
+    "optimal_lengths": {
+      "0": 120,
+      "1": 360,
+      "2": 540,
+      "3": 360,
+      "4": 840,
+      "impossible": 1605
+    },
+    "breakdown": [
+      {
+        "k": 1,
+        "rank": 1,
+        "p_in_span": false,
+        "minimum": "0",
+        "count": 120
+      },
+      {
+        "k": 2,
+        "rank": 2,
+        "p_in_span": false,
+        "minimum": "1",
+        "count": 360
+      },
+      {
+        "k": 2,
+        "rank": 2,
+        "p_in_span": true,
+        "minimum": "2",
+        "count": 60
+      },
+      {
+        "k": 3,
+        "rank": 3,
+        "p_in_span": false,
+        "minimum": "2",
+        "count": 480
+      },
+      {
+        "k": 3,
+        "rank": 3,
+        "p_in_span": true,
+        "minimum": "3",
+        "count": 360
+      },
+      {
+        "k": 4,
+        "rank": 3,
+        "p_in_span": false,
+        "minimum": "impossible",
+        "count": 120
+      },
+      {
+        "k": 4,
+        "rank": 3,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 90
+      },
+      {
+        "k": 4,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "4",
+        "count": 840
+      },
+      {
+        "k": 5,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 840
+      },
+      {
+        "k": 6,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 420
+      },
+      {
+        "k": 7,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 120
+      },
+      {
+        "k": 8,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 15
+      }
+    ],
+    "fixed_witnesses": {
+      "0": {
+        "p": 1,
+        "inputs": [
+          2
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      "2": {
+        "p": 1,
+        "inputs": [
+          2,
+          3
+        ],
+        "word": [
+          2,
+          2
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      },
+      "1": {
+        "p": 1,
+        "inputs": [
+          2,
+          6
+        ],
+        "word": [
+          8
+        ],
+        "outputs": [
+          "10",
+          "11"
+        ]
+      },
+      "3": {
+        "p": 1,
+        "inputs": [
+          2,
+          3,
+          6
+        ],
+        "word": [
+          3,
+          2,
+          8
+        ],
+        "outputs": [
+          "1010",
+          "1000",
+          "1011"
+        ]
+      },
+      "impossible": {
+        "p": 1,
+        "inputs": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "word": null,
+        "outputs": null
+      },
+      "4": {
+        "p": 1,
+        "inputs": [
+          2,
+          3,
+          6,
+          10
+        ],
+        "word": [
+          3,
+          2,
+          5,
+          8
+        ],
+        "outputs": [
+          "10111",
+          "10000",
+          "10110",
+          "10100"
+        ]
+      }
+    }
+  },
+  "rank6_sample": {
+    "probes": 4,
+    "cases": 68,
+    "adaptive_reachable_beliefs": 7700,
+    "fixed_bfs_visited": 7662,
+    "optimal_lengths": {
+      "0": 4,
+      "1": 4,
+      "2": 8,
+      "3": 7,
+      "4": 7,
+      "5": 5,
+      "6": 2,
+      "impossible": 31
+    },
+    "breakdown": [
+      {
+        "k": 1,
+        "rank": 1,
+        "p_in_span": false,
+        "minimum": "0",
+        "count": 4
+      },
+      {
+        "k": 2,
+        "rank": 2,
+        "p_in_span": false,
+        "minimum": "1",
+        "count": 4
+      },
+      {
+        "k": 2,
+        "rank": 2,
+        "p_in_span": true,
+        "minimum": "2",
+        "count": 4
+      },
+      {
+        "k": 3,
+        "rank": 3,
+        "p_in_span": false,
+        "minimum": "2",
+        "count": 4
+      },
+      {
+        "k": 3,
+        "rank": 3,
+        "p_in_span": true,
+        "minimum": "3",
+        "count": 4
+      },
+      {
+        "k": 4,
+        "rank": 3,
+        "p_in_span": false,
+        "minimum": "impossible",
+        "count": 4
+      },
+      {
+        "k": 4,
+        "rank": 4,
+        "p_in_span": false,
+        "minimum": "3",
+        "count": 3
+      },
+      {
+        "k": 4,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "4",
+        "count": 5
+      },
+      {
+        "k": 5,
+        "rank": 4,
+        "p_in_span": false,
+        "minimum": "impossible",
+        "count": 4
+      },
+      {
+        "k": 5,
+        "rank": 4,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 1
+      },
+      {
+        "k": 5,
+        "rank": 5,
+        "p_in_span": false,
+        "minimum": "4",
+        "count": 2
+      },
+      {
+        "k": 5,
+        "rank": 5,
+        "p_in_span": true,
+        "minimum": "5",
+        "count": 5
+      },
+      {
+        "k": 6,
+        "rank": 5,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 10
+      },
+      {
+        "k": 6,
+        "rank": 6,
+        "p_in_span": true,
+        "minimum": "6",
+        "count": 2
+      },
+      {
+        "k": 7,
+        "rank": 5,
+        "p_in_span": false,
+        "minimum": "impossible",
+        "count": 1
+      },
+      {
+        "k": 7,
+        "rank": 5,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 2
+      },
+      {
+        "k": 7,
+        "rank": 6,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 5
+      },
+      {
+        "k": 8,
+        "rank": 5,
+        "p_in_span": false,
+        "minimum": "impossible",
+        "count": 1
+      },
+      {
+        "k": 8,
+        "rank": 6,
+        "p_in_span": true,
+        "minimum": "impossible",
+        "count": 3
+      }
+    ],
+    "fixed_witnesses": {
+      "0": {
+        "p": 63,
+        "inputs": [
+          21
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      "1": {
+        "p": 63,
+        "inputs": [
+          7,
+          13
+        ],
+        "word": [
+          3
+        ],
+        "outputs": [
+          "10",
+          "11"
+        ]
+      },
+      "2": {
+        "p": 63,
+        "inputs": [
+          21,
+          42
+        ],
+        "word": [
+          1,
+          1
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      },
+      "3": {
+        "p": 63,
+        "inputs": [
+          13,
+          50,
+          55
+        ],
+        "word": [
+          1,
+          1,
+          3
+        ],
+        "outputs": [
+          "1000",
+          "1011",
+          "1010"
+        ]
+      },
+      "4": {
+        "p": 63,
+        "inputs": [
+          11,
+          38,
+          42,
+          52
+        ],
+        "word": [
+          1,
+          1,
+          3,
+          5
+        ],
+        "outputs": [
+          "10100",
+          "10110",
+          "10111",
+          "10000"
+        ]
+      },
+      "impossible": {
+        "p": 63,
+        "inputs": [
+          16,
+          26,
+          32,
+          42
+        ],
+        "word": null,
+        "outputs": null
+      },
+      "5": {
+        "p": 63,
+        "inputs": [
+          14,
+          21,
+          38,
+          44,
+          49
+        ],
+        "word": [
+          3,
+          5,
+          1,
+          1,
+          9
+        ],
+        "outputs": [
+          "111000",
+          "111011",
+          "110000",
+          "100000",
+          "111010"
+        ]
+      },
+      "6": {
+        "p": 63,
+        "inputs": [
+          11,
+          16,
+          25,
+          47,
+          55,
+          59
+        ],
+        "word": [
+          2,
+          2,
+          12,
+          6,
+          3,
+          17
+        ],
+        "outputs": [
+          "1011111",
+          "1000000",
+          "1011100",
+          "1010000",
+          "1011000",
+          "1011110"
+        ]
+      }
+    },
+    "samples": [
+      {
+        "p": 63,
+        "inputs": [
+          21
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          7,
+          13
+        ],
+        "word": [
+          3
+        ],
+        "outputs": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          21,
+          42
+        ],
+        "word": [
+          1,
+          1
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          13,
+          50,
+          55
+        ],
+        "word": [
+          1,
+          1,
+          3
+        ],
+        "outputs": [
+          "1000",
+          "1011",
+          "1010"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          14,
+          41,
+          47
+        ],
+        "word": [
+          3,
+          5
+        ],
+        "outputs": [
+          "111",
+          "110",
+          "100"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          1,
+          7,
+          13,
+          49
+        ],
+        "word": [
+          3,
+          5,
+          17
+        ],
+        "outputs": [
+          "1111",
+          "1000",
+          "1100",
+          "1110"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          11,
+          38,
+          42,
+          52
+        ],
+        "word": [
+          1,
+          1,
+          3,
+          5
+        ],
+        "outputs": [
+          "10100",
+          "10110",
+          "10111",
+          "10000"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          16,
+          26,
+          32,
+          42
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          1,
+          4,
+          8,
+          28,
+          41
+        ],
+        "word": [
+          10,
+          17,
+          6,
+          3
+        ],
+        "outputs": [
+          "11110",
+          "11100",
+          "10000",
+          "11111",
+          "11000"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          14,
+          21,
+          38,
+          44,
+          49
+        ],
+        "word": [
+          3,
+          5,
+          1,
+          1,
+          9
+        ],
+        "outputs": [
+          "111000",
+          "111011",
+          "110000",
+          "100000",
+          "111010"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          16,
+          22,
+          35,
+          37,
+          38
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          8,
+          25,
+          35,
+          38,
+          47,
+          55
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          11,
+          16,
+          25,
+          47,
+          55,
+          59
+        ],
+        "word": [
+          2,
+          2,
+          12,
+          6,
+          3,
+          17
+        ],
+        "outputs": [
+          "1011111",
+          "1000000",
+          "1011100",
+          "1010000",
+          "1011000",
+          "1011110"
+        ]
+      },
+      {
+        "p": 63,
+        "inputs": [
+          21,
+          25,
+          41,
+          50,
+          61,
+          62
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          13,
+          14,
+          21,
+          25,
+          28,
+          37,
+          38
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          14,
+          22,
+          41,
+          44,
+          47,
+          49,
+          50
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 63,
+        "inputs": [
+          7,
+          11,
+          14,
+          26,
+          42,
+          49,
+          52,
+          55
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          47
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          11,
+          47
+        ],
+        "word": [
+          8
+        ],
+        "outputs": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          16,
+          50
+        ],
+        "word": [
+          1,
+          1
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          7,
+          37,
+          62
+        ],
+        "word": [
+          1,
+          1,
+          2
+        ],
+        "outputs": [
+          "1011",
+          "1000",
+          "1010"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          24,
+          37,
+          43
+        ],
+        "word": [
+          2,
+          4
+        ],
+        "outputs": [
+          "100",
+          "110",
+          "111"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          7,
+          11,
+          41,
+          60
+        ],
+        "word": [
+          2,
+          3,
+          1,
+          4
+        ],
+        "outputs": [
+          "11010",
+          "11011",
+          "11000",
+          "10000"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          11,
+          20,
+          47,
+          54
+        ],
+        "word": [
+          1,
+          1,
+          2,
+          8
+        ],
+        "outputs": [
+          "10110",
+          "10000",
+          "10111",
+          "10100"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          20,
+          28,
+          35,
+          43
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          3,
+          16,
+          39,
+          48,
+          56
+        ],
+        "word": [
+          25,
+          4,
+          6,
+          8
+        ],
+        "outputs": [
+          "11110",
+          "10000",
+          "11111",
+          "11100",
+          "11000"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          9,
+          20,
+          24,
+          41,
+          58
+        ],
+        "word": [
+          4,
+          3,
+          3,
+          2,
+          17
+        ],
+        "outputs": [
+          "110111",
+          "100000",
+          "110000",
+          "110110",
+          "110100"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          37,
+          41,
+          48,
+          50,
+          62
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          5,
+          11,
+          16,
+          22,
+          41,
+          62
+        ],
+        "word": [
+          23,
+          3,
+          3,
+          10,
+          2,
+          4
+        ],
+        "outputs": [
+          "1101000",
+          "1100000",
+          "1000000",
+          "1101111",
+          "1101100",
+          "1101110"
+        ]
+      },
+      {
+        "p": 34,
+        "inputs": [
+          9,
+          18,
+          22,
+          48,
+          50,
+          54
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          13,
+          15,
+          22,
+          33,
+          35,
+          47
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          1,
+          20,
+          22,
+          26,
+          47,
+          52,
+          56
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          7,
+          28,
+          33,
+          47,
+          52,
+          56,
+          58
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 34,
+        "inputs": [
+          3,
+          33,
+          35,
+          37,
+          47,
+          50,
+          56,
+          60
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          20
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          3,
+          49
+        ],
+        "word": [
+          1
+        ],
+        "outputs": [
+          "11",
+          "10"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          21,
+          52
+        ],
+        "word": [
+          2,
+          2
+        ],
+        "outputs": [
+          "101",
+          "100"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          21,
+          53,
+          56
+        ],
+        "word": [
+          8,
+          18
+        ],
+        "outputs": [
+          "111",
+          "110",
+          "100"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          24,
+          28,
+          57
+        ],
+        "word": [
+          6,
+          3,
+          8
+        ],
+        "outputs": [
+          "1011",
+          "1010",
+          "1000"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          2,
+          6,
+          17,
+          21
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          15,
+          38,
+          53,
+          56
+        ],
+        "word": [
+          8,
+          1,
+          4
+        ],
+        "outputs": [
+          "1110",
+          "1111",
+          "1100",
+          "1000"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          21,
+          29,
+          35,
+          60
+        ],
+        "word": [
+          2,
+          2,
+          5,
+          1
+        ],
+        "outputs": [
+          "10100",
+          "10110",
+          "10111",
+          "10000"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          6,
+          15,
+          38,
+          47,
+          57
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          6,
+          34,
+          48,
+          53,
+          57
+        ],
+        "word": [
+          3,
+          3,
+          5,
+          1,
+          8
+        ],
+        "outputs": [
+          "101110",
+          "101111",
+          "100000",
+          "101000",
+          "101100"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          10,
+          25,
+          48,
+          52,
+          56
+        ],
+        "word": [
+          12,
+          7,
+          7,
+          5,
+          1
+        ],
+        "outputs": [
+          "110111",
+          "110100",
+          "100000",
+          "110110",
+          "110000"
+        ]
+      },
+      {
+        "p": 33,
+        "inputs": [
+          6,
+          14,
+          34,
+          35,
+          38,
+          39
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          6,
+          15,
+          16,
+          21,
+          25,
+          56
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          7,
+          11,
+          28,
+          35,
+          38,
+          42
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          3,
+          15,
+          16,
+          20,
+          25,
+          28,
+          56
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          7,
+          10,
+          14,
+          21,
+          47,
+          52,
+          53
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 33,
+        "inputs": [
+          25,
+          28,
+          34,
+          35,
+          38,
+          39,
+          48,
+          49
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          53
+        ],
+        "word": [],
+        "outputs": [
+          "1"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          21,
+          25
+        ],
+        "word": [
+          4,
+          4
+        ],
+        "outputs": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          38,
+          39
+        ],
+        "word": [
+          2
+        ],
+        "outputs": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          36,
+          38,
+          41
+        ],
+        "word": [
+          3,
+          1
+        ],
+        "outputs": [
+          "100",
+          "110",
+          "111"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          38,
+          39,
+          43
+        ],
+        "word": [
+          2,
+          4,
+          4
+        ],
+        "outputs": [
+          "1000",
+          "1100",
+          "1101"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          4,
+          20,
+          21,
+          24
+        ],
+        "word": [
+          8,
+          4,
+          14,
+          32
+        ],
+        "outputs": [
+          "10110",
+          "10111",
+          "10100",
+          "10000"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          4,
+          21,
+          37,
+          52
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          6,
+          36,
+          43,
+          56
+        ],
+        "word": [
+          14,
+          1,
+          32
+        ],
+        "outputs": [
+          "1100",
+          "1110",
+          "1000",
+          "1111"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          4,
+          26,
+          41,
+          55,
+          59
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          5,
+          6,
+          10,
+          42,
+          43
+        ],
+        "word": [
+          1,
+          2,
+          4,
+          4,
+          16
+        ],
+        "outputs": [
+          "100000",
+          "111000",
+          "111010",
+          "111011",
+          "110000"
+        ]
+      },
+      {
+        "p": 12,
+        "inputs": [
+          7,
+          22,
+          27,
+          53,
+          56
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          8,
+          24,
+          25,
+          40,
+          53,
+          57
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          10,
+          11,
+          21,
+          24,
+          25,
+          27
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          11,
+          21,
+          25,
+          36,
+          40,
+          42
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          7,
+          9,
+          23,
+          37,
+          52,
+          54,
+          58
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          20,
+          26,
+          27,
+          38,
+          41,
+          52,
+          57
+        ],
+        "word": null,
+        "outputs": null
+      },
+      {
+        "p": 12,
+        "inputs": [
+          4,
+          9,
+          21,
+          25,
+          26,
+          39,
+          54,
+          58
+        ],
+        "word": null,
+        "outputs": null
+      }
+    ]
+  }
+}

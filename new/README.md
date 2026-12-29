@@ -1,6 +1,8 @@
 # New material
 
-[Five subsequent Obelisk studies, assumptions and verification records](../OBELISK-RESEARCH.md)
+[21 follow-up studies through Parent Bit and all publication records](receipts/through-parent-bit/README.md)
+
+[Original five studies, assumptions and verification records](../OBELISK-RESEARCH.md)
 
 Agent-written, 2026-12-22.
 

@@ -1,0 +1,63 @@
+# A or B is the left end. Only incidence at Q is seen.
+# Available right compositions in order QC, QD, CQ, DE, EA.
+model Fork {
+  port [A = [1,0], B = [0,1], Q = [1,1], C = [-1,1], D = [2,1], E = [1,2]]
+}
+line aq = line(A,Q)
+line bq = line(B,Q)
+line qc = line(Q,C)
+line qd = line(Q,D)
+line cq = line(C,Q)
+line de = line(D,E)
+line ea = line(E,A)
+line ac = compose(aq,qc)
+line ad = compose(aq,qd)
+line ae = compose(ad,de)
+line bc = compose(bq,qc)
+line bd = compose(bq,qd)
+line be = compose(bd,de)
+line ba = compose(be,ea)
+case paths = [aq,ac,ad,ae,bq,bc,bd,be,ba]
+read atQ = compare(Q,paths)
+read atC = compare(C,paths)
+read atD = compare(D,paths)
+read atE = compare(E,paths)
+read atB = compare(B,paths)
+read beOnly = change(atB,atE)
+read bdOnly = change(atB,atD)
+read bqOnly = change(atB,atQ)
+read bcOnly = change(atB,atC)
+
+# Successive tests. No endpoint identity is put into the observation.
+# Extra fields here propose state records for reuse. Minimality is
+# checked independently on the emitted machine in Ports.lean.
+prove reuse(paths,[atQ,atC,atD,beOnly,bdOnly,bqOnly,bcOnly],[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)])
+refute reuse(paths,atQ,[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)])
+refute reuse(paths,[atQ,atC,atD,beOnly],[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)])
+refute reuse(paths,[atQ,atC,atD,beOnly,bdOnly],[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)])
+refute reuse(paths,[atQ,atC,atD,beOnly,bdOnly,bqOnly],[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)])
+# No hidden A/B distinction can be detected by returns QC,CQ alone.
+case ring = [aq,ac,bq,bc]
+prove reuse(ring,compare(Q,ring),[compose(qc),compose(cq)])
+
+# Return or separate the possible origins. Each of the first two
+# suffixes below has the same Q-reading from the two starting lines.
+line againA = compose(ac,cq)
+line againB = compose(bc,cq)
+case origin = [aq,bq]
+case returned = [againA,againB]
+case exit1 = [ad,bd]
+case exit2 = [ae,be]
+read target = compare(B,origin)
+refute covers([compare(Q,origin),compare(Q,returned),compare(Q,exit1),compare(Q,exit2)],target)
+prove covers(compare(B,returned),target)
+refute compose(ae,ea)
+prove compose(be,ea)
+# Every offered action at AE is refused. There is no idle action.
+refute compose(ae,qc)
+refute compose(ae,qd)
+refute compose(ae,cq)
+refute compose(ae,de)
+# A different interface could extend the same line.
+line eq = line(E,Q)
+prove compose(ae,eq)

@@ -1,0 +1,96 @@
+# Candidate sets lie on the same B(p,x)=1 side. Every intervention below
+# is the existing total produce. The only output observed in a run is B(p,x).
+model OneRun {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+z = other(p,p)
+ac = other(a,c)
+ad = other(a,d)
+acd = other(ac,d)
+r = other(p,c)
+
+# Dependent quartet. Two different one-step experiments from the original
+# input separate all four jointly. Both orders on one copy lose a distinction.
+case square = [a,ac,ad,acd]
+read start = compare(p,square)
+read x = compare(c,square)
+read y = compare(d,square)
+read quiet = other(x,x)
+prove force(quiet,0,start,1)
+prove perp([x,y])
+c0 = produce(c,a)
+c1 = produce(c,ac)
+c2 = produce(c,ad)
+c3 = produce(c,acd)
+d0 = produce(d,a)
+d1 = produce(d,ac)
+d2 = produce(d,ad)
+d3 = produce(d,acd)
+case cFirst = [c0,c1,c2,c3]
+case dFirst = [d0,d1,d2,d3]
+case cd = [produce(d,c0),produce(d,c1),produce(d,c2),produce(d,c3)]
+case dc = [produce(c,d0),produce(c,d1),produce(c,d2),produce(c,d3)]
+read u = compare(p,cFirst)
+read v = compare(p,dFirst)
+prove force(quiet,0,other(u,x),0)
+prove force(quiet,0,other(v,y),0)
+prove covers([u,v],[x,y])
+refute covers([start,u,compare(p,cd)],[x,y])
+refute covers([start,v,compare(p,dc)],[x,y])
+case closed = [z,a,ac,ad,acd]
+read screen = compare(p,closed)
+prove compile(closed,screen,[produce(c),produce(d)],5)
+
+# Independent triple. r then d identifies all three on the same target.
+case three = [a,ac,ad]
+r0 = produce(r,a)
+r1 = produce(r,ac)
+r2 = produce(r,ad)
+case step1 = [r0,r1,r2]
+case step2 = [produce(d,r0),produce(d,r1),produce(d,r2)]
+read begin = compare(p,three)
+read mid = compare(p,step1)
+read last = compare(p,step2)
+read keyC = compare(c,three)
+read keyD = compare(d,three)
+refute covers([begin,mid],[keyC,keyD])
+refute covers([begin,last],[keyC,keyD])
+prove covers([begin,mid,last],[keyC,keyD])
+
+# Independent quartet spanning p. b,b,r,d on a single copy.
+# The first b yields 0 on every candidate. Repeating b recovers exactly
+# the surviving triple and leaves b at zero.
+case four = [a,b,ac,ad]
+h0 = produce(b,a)
+h1 = produce(b,b)
+h2 = produce(b,ac)
+h3 = produce(b,ad)
+i0 = produce(b,h0)
+i1 = produce(b,h1)
+i2 = produce(b,h2)
+i3 = produce(b,h3)
+j0 = produce(r,i0)
+j1 = produce(r,i1)
+j2 = produce(r,i2)
+j3 = produce(r,i3)
+case first = [h0,h1,h2,h3]
+case second = [i0,i1,i2,i3]
+case third = [j0,j1,j2,j3]
+case fourth = [produce(d,j0),produce(d,j1),produce(d,j2),produce(d,j3)]
+read q0 = compare(p,four)
+read q1 = compare(p,first)
+read q2 = compare(p,second)
+read q3 = compare(p,third)
+read q4 = compare(p,fourth)
+read bMark = compare(a,four)
+read adMark = compare(c,four)
+read acMark = compare(d,four)
+prove force(other(q0,q0),0,q0,1)
+prove force(q0,1,q1,0)
+prove force(q0,1,other(q2,bMark),1)
+prove force(q0,1,other(other(q2,q3),adMark),0)
+prove force(q0,1,other(other(q3,q4),acMark),0)
+refute covers([q0,q1,q2,q3],[bMark,adMark,acMark])
+prove covers([q0,q1,q2,q3,q4],[bMark,adMark,acMark])

@@ -1,0 +1,76 @@
+# Same observation after one turn, eight distinct former records.
+# U = apply a,b,a+c in that order. Each old map is T_m after U.
+model Collision {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(ab,d)
+cd = other(c,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case actors = [d,ad,bd,abd,cd,acd,bcd,abcd]
+case sources = [c,abd,ad,b,ab,cd,bcd,ac]
+ga = turn(ac,turn(b,turn(a,a)))
+case priora = [turn(d,ga),turn(ad,ga),turn(bd,ga),turn(abd,ga),turn(cd,ga),turn(acd,ga),turn(bcd,ga),turn(abcd,ga)]
+case seena = [turn(d,turn(d,ga)),turn(ad,turn(ad,ga)),turn(bd,turn(bd,ga)),turn(abd,turn(abd,ga)),turn(cd,turn(cd,ga)),turn(acd,turn(acd,ga)),turn(bcd,turn(bcd,ga)),turn(abcd,turn(abcd,ga))]
+case fixeda = [ga,ga,ga,ga,ga,ga,ga,ga]
+gb = turn(ac,turn(b,turn(a,b)))
+case priorb = [turn(d,gb),turn(ad,gb),turn(bd,gb),turn(abd,gb),turn(cd,gb),turn(acd,gb),turn(bcd,gb),turn(abcd,gb)]
+case seenb = [turn(d,turn(d,gb)),turn(ad,turn(ad,gb)),turn(bd,turn(bd,gb)),turn(abd,turn(abd,gb)),turn(cd,turn(cd,gb)),turn(acd,turn(acd,gb)),turn(bcd,turn(bcd,gb)),turn(abcd,turn(abcd,gb))]
+case fixedb = [gb,gb,gb,gb,gb,gb,gb,gb]
+gc = turn(ac,turn(b,turn(a,c)))
+case priorc = [turn(d,gc),turn(ad,gc),turn(bd,gc),turn(abd,gc),turn(cd,gc),turn(acd,gc),turn(bcd,gc),turn(abcd,gc)]
+case seenc = [turn(d,turn(d,gc)),turn(ad,turn(ad,gc)),turn(bd,turn(bd,gc)),turn(abd,turn(abd,gc)),turn(cd,turn(cd,gc)),turn(acd,turn(acd,gc)),turn(bcd,turn(bcd,gc)),turn(abcd,turn(abcd,gc))]
+case fixedc = [gc,gc,gc,gc,gc,gc,gc,gc]
+gd = turn(ac,turn(b,turn(a,d)))
+case priord = [turn(d,gd),turn(ad,gd),turn(bd,gd),turn(abd,gd),turn(cd,gd),turn(acd,gd),turn(bcd,gd),turn(abcd,gd)]
+case seend = [turn(d,turn(d,gd)),turn(ad,turn(ad,gd)),turn(bd,turn(bd,gd)),turn(abd,turn(abd,gd)),turn(cd,turn(cd,gd)),turn(acd,turn(acd,gd)),turn(bcd,turn(bcd,gd)),turn(abcd,turn(abcd,gd))]
+case fixedd = [gd,gd,gd,gd,gd,gd,gd,gd]
+case delta = [other(c,turn(d,turn(ac,turn(b,turn(a,c))))),other(abd,turn(ad,turn(ac,turn(b,turn(a,abd))))),other(ad,turn(bd,turn(ac,turn(b,turn(a,ad))))),other(b,turn(abd,turn(ac,turn(b,turn(a,b))))),other(ab,turn(cd,turn(ac,turn(b,turn(a,ab))))),other(cd,turn(acd,turn(ac,turn(b,turn(a,cd))))),other(bcd,turn(bcd,turn(ac,turn(b,turn(a,bcd))))),other(ac,turn(abcd,turn(ac,turn(b,turn(a,ac)))))]
+read z = other(compare(a,sources),compare(a,sources))
+prove force(z,0,compare(c,actors),1)
+prove force(z,0,compare(a,delta),0)
+prove force(z,0,other(compare(a,seena),compare(a,fixeda)),0)
+prove force(z,0,other(compare(b,seena),compare(b,fixeda)),0)
+prove force(z,0,other(compare(c,seena),compare(c,fixeda)),0)
+prove force(z,0,other(compare(d,seena),compare(d,fixeda)),0)
+prove force(z,0,compare(b,delta),0)
+prove force(z,0,other(compare(a,seenb),compare(a,fixedb)),0)
+prove force(z,0,other(compare(b,seenb),compare(b,fixedb)),0)
+prove force(z,0,other(compare(c,seenb),compare(c,fixedb)),0)
+prove force(z,0,other(compare(d,seenb),compare(d,fixedb)),0)
+prove force(z,0,compare(c,delta),1)
+prove force(z,0,other(compare(a,seenc),compare(a,fixedc)),0)
+prove force(z,0,other(compare(b,seenc),compare(b,fixedc)),0)
+prove force(z,0,other(compare(c,seenc),compare(c,fixedc)),0)
+prove force(z,0,other(compare(d,seenc),compare(d,fixedc)),0)
+prove force(z,0,compare(d,delta),0)
+prove force(z,0,other(compare(a,seend),compare(a,fixedd)),0)
+prove force(z,0,other(compare(b,seend),compare(b,fixedd)),0)
+prove force(z,0,other(compare(c,seend),compare(c,fixedd)),0)
+prove force(z,0,other(compare(d,seend),compare(d,fixedd)),0)
+# Three positive queries against d.
+read sc = compare(c,sources)
+prove force(z,0,compare(ac,delta),1)
+read sac = compare(ac,sources)
+prove force(z,0,compare(bc,delta),1)
+read sbc = compare(bc,sources)
+read answers = [sc,sac,sbc]
+read seenAll = [compare(a,seena),compare(b,seena),compare(c,seena),compare(d,seena),compare(a,seenb),compare(b,seenb),compare(c,seenb),compare(d,seenb),compare(a,seenc),compare(b,seenc),compare(c,seenc),compare(d,seenc),compare(a,seend),compare(b,seend),compare(c,seend),compare(d,seend)]
+read priorAll = [compare(a,priora),compare(b,priora),compare(c,priora),compare(d,priora),compare(a,priorb),compare(b,priorb),compare(c,priorb),compare(d,priorb),compare(a,priorc),compare(b,priorc),compare(c,priorc),compare(d,priorc),compare(a,priord),compare(b,priord),compare(c,priord),compare(d,priord)]
+prove perp([sc,sac,sbc])
+prove covers(answers,priorAll)
+prove covers(priorAll,answers)
+refute covers(seenAll,answers)
+refute covers([seenAll,sc,sac],answers)
+refute covers([seenAll,sc,sbc],answers)
+refute covers([seenAll,sac,sbc],answers)
+prove covers([compare(a,actors),compare(b,actors),compare(d,actors)],answers)

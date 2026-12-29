@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "exhaustive": 4232,
+  "random": 900,
+  "block_samples": 200,
+  "seed": 3837,
+  "counts": {
+    "systems": 5336,
+    "no_initial_information": 1649,
+    "requires_production_to_light": 692,
+    "both_hidden_and_requires_production_to_light": 145,
+    "input_runs": 125360,
+    "budget_checks": 6487
+  },
+  "chain": {
+    "c": 1,
+    "b": 4,
+    "k": 4,
+    "N": 241,
+    "maximum_tapes": [
+      16,
+      58,
+      128,
+      194,
+      230,
+      240,
+      241
+    ]
+  },
+  "same_state": [
+    {
+      "c": 1,
+      "b": 3,
+      "k": 0,
+      "N": 8,
+      "maximum_tapes": [
+        6,
+        8
+      ]
+    },
+    {
+      "c": 3,
+      "b": 3,
+      "k": 0,
+      "N": 8,
+      "maximum_tapes": [
+        8
+      ]
+    }
+  ],
+  "three_pairs": {
+    "c": 2,
+    "b": 2,
+    "k": 4,
+    "N": 49,
+    "maximum_tapes": [
+      16,
+      34,
+      46,
+      49
+    ]
+  },
+  "live_fibre_example": [
+    5,
+    11,
+    15,
+    16
+  ]
+}

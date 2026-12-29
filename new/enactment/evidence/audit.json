@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "encoding": "a,b,c,d,e,f are masks 1,2,4,8,16,32. The four-dimensional example has x=a, q=a+c, z=c.",
+  "runs": [
+    {
+      "n": 2,
+      "counts": {
+        "isometries": 6,
+        "linear_readouts": 4,
+        "ordered_actor_pairs": 16,
+        "ordered_positive": 6,
+        "arbitrary_positive_representative_pairs": 6
+      },
+      "zero_by_displacement_rank": {
+        "0": 1
+      },
+      "each_nonzero_by_displacement_rank": {
+        "1": 1
+      },
+      "example": null
+    },
+    {
+      "n": 4,
+      "counts": {
+        "isometries": 720,
+        "linear_readouts": 76,
+        "ordered_actor_pairs": 256,
+        "ordered_positive": 120,
+        "independent_silent": 90,
+        "one_letter_tests": 1440,
+        "arbitrary_positive_representative_pairs": 1920
+      },
+      "zero_by_displacement_rank": {
+        "0": 1,
+        "2": 15
+      },
+      "each_nonzero_by_displacement_rank": {
+        "1": 1,
+        "2": 3
+      },
+      "example": [
+        {
+          "input_at_d": 12,
+          "available_from_pair": true,
+          "changed_inputs": 8
+        },
+        {
+          "input_at_d": 13,
+          "available_from_pair": true,
+          "changed_inputs": 12
+        },
+        {
+          "input_at_d": 14,
+          "available_from_pair": false,
+          "changed_inputs": 12
+        },
+        {
+          "input_at_d": 15,
+          "available_from_pair": false,
+          "changed_inputs": 12
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "counts": {
+        "isometries": 1451520,
+        "linear_readouts": 5104,
+        "ordered_actor_pairs": 4096,
+        "ordered_positive": 2016,
+        "independent_silent": 1890
+      },
+      "zero_by_displacement_rank": {
+        "0": 1,
+        "2": 315
+      },
+      "each_nonzero_by_displacement_rank": {
+        "1": 1,
+        "3": 60,
+        "2": 15
+      },
+      "example": null
+    }
+  ]
+}

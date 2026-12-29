@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can a see? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#1b3444;font:16px/1.5 system-ui,sans-serif}
+main{max-width:884px;margin:auto;padding:30px 22px}
+header,.row,.options,.levels{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header,.cap,th{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em;color:#475e69}
+header{padding-bottom:13px;border-bottom:1px solid #bdcbce}
+header span:first-child:before{content:"";display:inline-block;width:12px;height:13px;background:#ba512a;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:8px}
+h1,h2{font:500 clamp(34px,5.5vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:23px 0 9px}
+h1 i{color:#a9441d}
+h2{font-size:29px}
+p{margin:0 0 13px}
+code,output,td,.mono,select{font-family:ui-monospace,monospace}
+section{border:1px solid #c9d2d3;border-radius:16px;background:#fffefa;overflow:hidden;margin:18px 0}
+.pad{padding:17px 20px}
+.top{background:#173949;color:white}
+.top .cap{color:#d7e8ea}
+.top output{font-size:32px;color:#ffdcad}
+.options{gap:8px;margin-top:8px}
+.options label{background:#254e60;border:1px solid #51717d;cursor:pointer;padding:8px 11px;border-radius:7px;display:flex;align-items:center;gap:8px}
+.options label:has(:checked){background:#ffdfac;color:#512d16;border-color:#ffdfac}
+input{accent-color:#974424;margin:0;width:16px;height:16px}
+select,button{cursor:pointer;color:#1e3c4b;border:1px solid #b9c9cc;border-radius:8px;padding:9px;background:white;font-size:15px;max-width:100%}
+button{font-weight:600}
+button:enabled:hover,select:hover{border-color:#246c79;box-shadow:0 0 0 1px #246c79}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c05924;outline-offset:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+select{width:100%;margin:6px 0;display:block}
+.start{font-size:14px;color:#505f62}
+.report{background:#e9f2f1;border-top:1px solid #d8e3e2;border-bottom:1px solid #d8e3e2}
+#word{display:block;font-size:19px;color:#12534f;font-weight:600}
+#heading{margin-bottom:4px}
+#why{font-size:14px;margin:6px 0 0;color:#30545b}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;padding:12px 19px;vertical-align:top;border-bottom:1px solid #d5dedd}
+th:first-child{width:26%}
+td{overflow-wrap:anywhere;font-size:15px}
+td div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+td small{display:block;font:13px system-ui,sans-serif;color:#536873;margin-top:3px}
+td small.miss{color:#9f381a;font-weight:650}
+td b{font-size:14px;background:#e5e9eb;color:#364d5b;padding:2px 7px;border-radius:6px}
+td b.on{background:#ffe2b6;color:#7d3417}
+#reveal{background:#1a635d;color:white;border-color:#1a635d}
+#stage{font-size:14px}
+#tools button{font-size:14px}
+.explain,footer{font-size:14px;color:#435964}
+.gridRow{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px;margin-bottom:6px}
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.cells button{font:600 13px ui-monospace,monospace;min-width:0;padding:9px 0;border:0;border-radius:5px}
+.cells button.chosen{outline:2px solid #1f3a47;outline-offset:-2px}
+#cellInfo{margin:12px 0 0;font-size:14px;min-height:22px}
+.levels{margin-top:8px;font-size:14px;color:#3b5864}
+footer{border-top:1px solid #c5cfcd;margin-top:18px;padding-top:14px}
+a{color:#105d61}
+@media(max-width:670px){
+ main{padding:20px 12px}body{font-size:15px}.pad{padding:13px}header,.cap,th{font-size:10px}
+ h2{font-size:26px}.top output{font-size:26px}.options label{padding:8px;gap:6px;font-size:13px}.split{gap:9px}
+ select{font-size:13px;padding:10px 5px}.start,#stage{font-size:12px}#word{font-size:16px}td,th{padding:9px 6px}td{font-size:12px}
+ td small,td b{font-size:12px}td div{gap:4px}td b{padding:2px 5px}th:first-child{width:27%}
+ .gridRow{grid-template-columns:36px 1fr}.cells{grid-template-columns:repeat(8,1fr);gap:3px}
+ .cells button{font-size:12px;padding:7px 0}#tools button{font-size:13px;padding:8px}
+}
+
+#thresholds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 16px}
+#thresholds div{padding:12px;background:#ecf2f1;border-radius:9px;color:#20585b}
+#thresholds output{display:block;font:600 31px system-ui}
+#thresholds span{font:600 13px system-ui;display:block}
+.tline{display:grid;grid-template-columns:minmax(85px,1fr) 2fr 30px;align-items:center;gap:8px;margin:6px 0}
+.tline i{height:14px;background:#267675;display:inline-block;border-radius:3px}
+.tline code{letter-spacing:0.08em}
+.tline span{text-align:right}
+#testWord{font-size:14px;color:#14564d;display:block;overflow-wrap:anywhere}
+@media(max-width:520px){#thresholds div{padding:8px}#thresholds span{font-size:11px}}
+.budget{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}
+.budget>*{padding:7px 3px;border-bottom:1px solid #d4ddd9}
+.budget b{font:600 14px/1.25 system-ui;color:#21535c;align-self:stretch}
+.budget span{font-variant-numeric:tabular-nums}
+.budget .done{background:#d7ebe2;font-weight:600;color:#165747}
+</style>
+<main>
+<header><span>Obelisk · Visibility</span><span>64 starting profiles</span></header>
+<h1>What can <i>a</i> see?</h1>
+<p>Only the pairs a–b, c–d and e–f compare positively among the six ports. Try the same actions on two profiles. Can the fixed probe a ever read different bits?</p>
+<section>
+<div class="top pad row">
+<div><span class="cap">All six turns available · Add productions</span>
+<div class="options">
+<label><input id="c" type="checkbox" checked><code>produce(c)</code></label>
+<label><input id="e" type="checkbox"><code>produce(e)</code></label>
+</div></div>
+<div><output id="count"></output> <span class="cap">F22 classes</span></div>
+</div>
+<div class="split pad">
+<label><span class="cap">Left profile</span><select id="l"></select><span class="start" id="leftTag"></span></label>
+<label><span class="cap">Right profile</span><select id="r"></select><span class="start" id="rightTag"></span></label>
+</div>
+<div class="pad report" aria-live="polite"><div class="cap" id="heading"></div><output id="word"></output><p id="why"></p></div>
+<table>
+<thead><tr><th>Common call</th><th>Left · a bit</th><th>Right · a bit</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<div class="pad row" id="tools"><span id="stage" aria-live="polite"></span><div><button id="restart">Start over</button> <button id="reveal">Next call</button></div></div>
+</section>
+<p class="explain">On a hit, both operations add their actor to the target. On a miss, a turn keeps the whole target and a production sends it to zero. The table shows each intermediate profile for inspection. Only the a bit counts as an observation. You choose whether to try a call.</p>
+<h2>How much can one run reveal?</h2>
+<p>Fix the first pair at b. The other four coordinates give 16 possible inputs. The production controls above determine which of those inputs can be distinguished.</p>
+<section class="pad">
+<div id="thresholds">
+<div><output id="alternatives"></output><span>Classes among the 16 inputs</span></div>
+<div><output id="capacity"></output><span>Most records in one run</span></div>
+<div><output id="cost"></output><span>Minimum change gates for the full 64</span></div>
+</div>
+<div class="cap">One sequence attaining the maximum</div>
+<code id="testWord"></code>
+<div id="tapes"></div>
+<p class="explain">Each line is the complete a reading, starting before the first call. The bar counts inputs sharing that record. Once erased, all their later readings are zero.</p>
+</section>
+<p>Every possible test can begin with a fresh copy when defining the classes. A single run must continue with whatever remains. The gate count measures the static cost of representing exactly the future classes across all 64 starting profiles.</p>
+<h2>How much do fresh starts buy?</h2>
+<p>Each supplied target starts in the same unknown state. A failed production can erase only the target it acts on. The table shows the largest possible number of different observation records, even if the next call depends on earlier answers.</p>
+<section class="pad">
+<div id="budgets" class="budget"></div>
+<p id="loss" class="explain"></p>
+</section>
+<p>The middle column fixes the first pair at b as above. The last column allows all 64 inputs. Here all turns are available, so the two readings of the first pair can be recovered and the target restored. A green cell means every future class in that column can be identified.</p>
+<h2>All possible starting profiles</h2>
+<p>Each tile shows its future class. Equal numbers mean the a bit agrees after every common sequence of offered actions. The outlined tiles are the selected profiles. Select a tile to inspect it.</p>
+<section class="pad">
+<div id="map"></div>
+<p id="cellInfo" aria-live="polite"></p>
+<div class="levels" id="levels"></div>
+</section>
+<p>Without an a or b component, every future reading stays zero. Those 16 profiles share a class. Each of the three remaining rows splits into four times as many classes for every additional pair with a production. <span id="formula" class="mono"></span></p>
+<footer>
+<p>The map starts by grouping profiles by today’s bit. It repeatedly separates profiles whose next classes differ under any offered action, stopping when the groups stay unchanged. A search through ordered pairs of targets finds a shortest distinguishing sequence. Nothing here schedules a call.</p>
+<a href="IslandsMix.obl">Two-pair example</a> · <a href="Visibility.lean">Lean proof</a> · <a href="SameState.obl">Same states, different access</a> · <a href="README.md">Study</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),ports='abcdef',masks=Array.from({length:64},(_,i)=>i);
+const profile=x=>[...ports].filter((_,i)=>x&(1<<i)).join('+')||'0';
+const bit=x=>(x>>1)&1;
+const actor=k=>k%6;
+const call=k=>(k>=6?'produce':'turn')+'('+ports[actor(k)]+')';
+function apply(x,k){
+ const i=actor(k),hit=Boolean(x&(1<<(i^1)));
+ return {next:hit?x^(1<<i):k>=6?0:x,note:hit?'Hit':k>=6?'Miss · erased':'Miss · kept'};
+}
+function menu(c,e){return [...(c?[8]:[]),...(e?[10]:[]),0,1,2,3,4,5]}
+function partition(actions){
+ let labels=masks.map(bit),sizes=[2];
+ for(;;){
+  const groups=new Map();
+  const next=masks.map(x=>{
+   const key=[labels[x],...actions.map(k=>labels[apply(x,k).next])].join(',');
+   if(!groups.has(key))groups.set(key,groups.size+1);
+   return groups.get(key);
+  });
+  if(groups.size===sizes.at(-1))return {labels:next,sizes};
+  labels=next;sizes.push(groups.size);
+ }
+}
+function shortest(a,b,actions){
+ const seen=new Set([a*64+b]),queue=[[a,b,[]]];
+ for(const [x,y,path] of queue){
+  if(bit(x)!==bit(y))return path;
+  for(const k of actions){
+   const u=apply(x,k).next,v=apply(y,k).next,id=u*64+v;
+   if(!seen.has(id)){seen.add(id);queue.push([u,v,[...path,k]])}
+  }
+ }
+ return null;
+}
+let groups,actions,path,shown;
+for(const tag of ['l','r'])for(const x of masks)el(tag).add(new Option(profile(x),x));
+el('l').value=1;el('r').value=9;
+function describe(x){
+ const label=groups.labels[x],size=groups.labels.filter(v=>v===label).length;
+ el('cellInfo').textContent='Profile '+profile(x)+' · class '+label+' · '+size+' profiles in this class';
+}
+function grid(l,r){
+ el('map').replaceChildren();
+ for(let i=0;i<4;i++){
+  const row=document.createElement('div'),cells=document.createElement('div'),lab=document.createElement('code');
+  row.className='gridRow';cells.className='cells';lab.textContent=profile(i);
+  for(let j=0;j<16;j++){
+   const x=i+4*j,b=document.createElement('button'),label=groups.labels[x];
+   b.textContent=label;b.title=profile(x)+' · class '+label;b.setAttribute('aria-label',b.title);
+   b.dataset.mask=x;
+   b.style.background=i?'hsl('+[0,172,32,216][i]+' 50% '+(91-4*(Math.floor((label-2)/3)%5))+'%)':'#e8eaeb';
+   if(x===l||x===r)b.className='chosen';
+   b.onfocus=b.onclick=()=>describe(x);cells.append(b);
+  }
+  row.append(lab,cells);el('map').append(row);
+ }
+ describe(l);
+}
+function draw(){
+ let l=Number(el('l').value),r=Number(el('r').value);
+ const rows=el('results');rows.replaceChildren();
+ function addCell(row,x,note){
+  let td=row.insertCell();
+  td.innerHTML='<div><span>'+profile(x)+'</span><b class="'+(bit(x)?'on':'')+'">'+bit(x)+'</b></div>';
+  if(note){const n=document.createElement('small');n.textContent=note;if(note.includes('erased'))n.className='miss';td.append(n)}
+ }
+ function addRow(title,a,b){
+  const row=rows.insertRow();row.insertCell().textContent=title;addCell(row,l,a);addCell(row,r,b);
+ }
+ addRow('Start');
+ for(const k of (path||[]).slice(0,shown)){
+  const a=apply(l,k),b=apply(r,k);l=a.next;r=b.next;
+  addRow(call(k),a.note,b.note);
+ }
+ el('stage').textContent=path===null?'All futures agree':shown===path.length?'Readings differ':'Call '+shown+' of '+path.length;
+ el('reveal').disabled=!path||shown===path.length;el('restart').disabled=shown===0;
+}
+function compare(){
+ const l=Number(el('l').value),r=Number(el('r').value);
+ path=shortest(l,r,actions);shown=0;
+ for(const [id,x] of [['leftTag',l],['rightTag',r]])el(id).textContent='Class '+groups.labels[x]+(x&3?' · live':' · always zero');
+ el('heading').textContent=path===null?'Same class':'Shortest distinguishing sequence';
+ el('word').textContent=path===null?'No sequence separates them':path.length?path.map(call).join(' → '):'No call needed';
+ el('why').textContent=path===null?(l===r?'Both profiles are identical.':!(l&3)&&!(r&3)?'Neither profile has an a or b component.':'Their differences are confined to pairs with no production.') :
+  !path.length?'The a readings already differ.':path.some(k=>k>=6)?'One production can erase one target while the other survives. Step through to see when a detects it.':'A common turn can expose the difference in the first pair.';
+ grid(l,r);draw();
+}
+function capacity(c,e,count){
+ const w=[...(c?[8,3,8]:[]),...(e?[10,5,10]:[])], records=new Map();
+ for(let y=2;y<64;y+=4){
+  let x=y,t=''+bit(y);
+  for(const k of w){x=apply(x,k).next;t+=bit(x)}
+  records.set(t,(records.get(t)||0)+1)
+ }
+ let k=0,rem=count-1;while(rem%2===0){rem/=2;k++}
+ el('alternatives').textContent=2**k;el('capacity').textContent=k+1;
+ el('cost').textContent=k?Math.ceil(Math.log2(count))-1:0;
+ let row=[1];
+ for(let d=0;d<k;d++)row=[1,...row.slice(1).map((a,i)=>a+row[i]),1]
+ let cells='<b>Starting targets</b><b>Fixed first pair</b><b>All inputs</b>'
+ for(let r=1;r<=4;r++){
+   const m=row.slice(0,r+1).reduce((a,b)=>a+b,0)
+   const cls=r>=k?' class="done"':''
+   cells+='<span>'+r+'</span><span'+cls+'>'+m+'</span><span'+cls+'>'+(1+3*m)+'</span>'
+ }
+ el('budgets').innerHTML=cells
+ el('loss').textContent=k?'Identifying every class takes at least '+k+' starting targets. On some input all '+k+' must be erased.':'One target suffices. It can be restored after every test.'
+ el('testWord').textContent=w.length?w.map(call).join(' → '):'Initial reading only';
+ el('tapes').replaceChildren();
+ for(const [t,m] of [...records].sort()){
+  const line=document.createElement('div');line.className='tline';
+  line.innerHTML='<code>'+t+'</code><i style="width:'+100*m/16+'%"></i><span>'+m+'</span>';
+  el('tapes').append(line)
+ }
+}
+function configure(){
+ const c=el('c').checked,e=el('e').checked;
+ actions=menu(c,e);groups=partition(actions);
+ const count=groups.sizes.at(-1);
+ capacity(c,e,count);el('count').textContent=count;el('levels').textContent='Classes by refinement depth  ·  '+groups.sizes.join(' → ');
+ el('formula').textContent='1 + 3'+(c?' × 4':'')+(e?' × 4':'')+' = '+count+'.';
+ compare();
+}
+el('l').onchange=el('r').onchange=compare;el('c').onchange=el('e').onchange=configure;
+el('reveal').onclick=()=>{shown++;draw()};el('restart').onclick=()=>{shown=0;draw()};
+configure();
+</script>
+</html>

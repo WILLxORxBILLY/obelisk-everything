@@ -1,0 +1,35 @@
+# Two disconnected positive pairs. Probe a on all 16 profiles.
+model IslandsMix {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+s = produce(c,d)
+o = other(a,a)
+case space = [o,c,d,s,a,other(a,c),other(a,d),other(a,s),b,other(b,c),other(b,d),other(b,s),p,other(p,c),other(p,d),other(p,s)]
+read u = compare(a,space)
+read v = compare(b,space)
+read j = compare(c,space)
+read k = compare(d,space)
+# Exactly three paid change nodes, with the flag shared.
+read live = other(other(u,v),change(u,v))
+read jc = change(live,j)
+read kd = change(live,k)
+read core = [u,v]
+read exactRecord = [u,v,jc,kd]
+read full = [u,v,j,k]
+prove compile(space,u,[turn(a),turn(b),turn(c),turn(d)],4)
+prove compile(space,u,[turn(a),turn(b),turn(c),turn(d),produce(c)],13)
+prove reuse(space,core,[turn(a),turn(b),turn(c),turn(d)])
+refute reuse(space,core,[turn(a),turn(b),turn(c),turn(d),produce(c)])
+prove reuse(space,exactRecord,[turn(a),turn(b),turn(c),turn(d),produce(c)])
+prove covers(exactRecord,core)
+refute covers(core,exactRecord)
+refute covers(exactRecord,full)
+prove covers(full,exactRecord)
+prove force(live,0,jc,0)
+prove force(live,0,kd,0)
+prove force(live,1,other(j,jc),0)
+prove force(live,1,other(k,kd),0)
+prove force(live,0,j,"free")
+prove force(live,0,k,"free")

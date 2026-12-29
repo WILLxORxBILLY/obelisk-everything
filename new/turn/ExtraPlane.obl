@@ -1,0 +1,86 @@
+# Two independent positive pairs. Actor a has a silent neighbor c.
+model ExtraPlane {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+p = other(a,b)
+q = other(c,d)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+ad = other(a,d)
+bd = other(b,d)
+pd = other(p,d)
+aq = other(a,q)
+bq = other(b,q)
+pq = other(p,q)
+
+# Apply a then c. The same map acts on both sides of every comparison.
+case all = [z,a,b,p,c,ac,bc,pc,d,ad,bd,pd,q,aq,bq,pq]
+hz = turn(c,turn(a,z))
+ha = turn(c,turn(a,a))
+hb = turn(c,turn(a,b))
+hp = turn(c,turn(a,p))
+hc = turn(c,turn(a,c))
+hac = turn(c,turn(a,ac))
+hbc = turn(c,turn(a,bc))
+hpc = turn(c,turn(a,pc))
+hd = turn(c,turn(a,d))
+had = turn(c,turn(a,ad))
+hbd = turn(c,turn(a,bd))
+hpd = turn(c,turn(a,pd))
+hq = turn(c,turn(a,q))
+haq = turn(c,turn(a,aq))
+hbq = turn(c,turn(a,bq))
+hpq = turn(c,turn(a,pq))
+case image = [hz,ha,hb,hp,hc,hac,hbc,hpc,hd,had,hbd,hpd,hq,haq,hbq,hpq]
+read x = compare(a,all)
+read y = compare(b,all)
+read u = compare(c,all)
+read v = compare(d,all)
+read zero = other(x,x)
+prove perp([x,y,u,v])
+prove force(zero,0,other(compare(hz,image),compare(z,all)),0)
+prove force(zero,0,other(compare(ha,image),x),0)
+prove force(zero,0,other(compare(hb,image),y),0)
+prove force(zero,0,other(compare(hp,image),compare(p,all)),0)
+prove force(zero,0,other(compare(hc,image),u),0)
+prove force(zero,0,other(compare(hac,image),compare(ac,all)),0)
+prove force(zero,0,other(compare(hbc,image),compare(bc,all)),0)
+prove force(zero,0,other(compare(hpc,image),compare(pc,all)),0)
+prove force(zero,0,other(compare(hd,image),v),0)
+prove force(zero,0,other(compare(had,image),compare(ad,all)),0)
+prove force(zero,0,other(compare(hbd,image),compare(bd,all)),0)
+prove force(zero,0,other(compare(hpd,image),compare(pd,all)),0)
+prove force(zero,0,other(compare(hq,image),compare(q,all)),0)
+prove force(zero,0,other(compare(haq,image),compare(aq,all)),0)
+prove force(zero,0,other(compare(hbq,image),compare(bq,all)),0)
+prove force(zero,0,other(compare(hpq,image),compare(pq,all)),0)
+
+# Exactly the same action as turn(a) throughout the first plane.
+case plane = [hz,ha,hb,hp]
+case local = [turn(a,z),turn(a,a),turn(a,b),turn(a,p)]
+read t = compare(a,local)
+read none = other(t,t)
+prove force(none,0,other(compare(a,plane),t),0)
+prove force(none,0,other(compare(b,plane),compare(b,local)),0)
+prove force(none,0,other(compare(c,plane),compare(c,local)),0)
+prove force(none,0,other(compare(d,plane),compare(d,local)),0)
+
+# Outside that plane, d and b+d deviate on both a-silent and a-positive sides.
+case along = [turn(a,d),turn(a,bd)]
+case extra = [hd,hbd]
+read active = compare(a,along)
+read nil = other(active,active)
+prove force(nil,0,active,"free")
+prove force(nil,0,other(compare(a,extra),active),0)
+prove force(nil,0,other(compare(d,along),compare(d,extra)),1)
+
+# d is silent against a. Turning by d commutes with turn(a) everywhere,
+# but moving it before or after the extra transformation differs already at c.
+case before = [turn(a,turn(d,c)),turn(c,turn(a,turn(d,c)))]
+case after = [turn(d,turn(a,c)),turn(d,hc)]
+read different = other(compare(d,before),compare(d,after))
+prove force(active,0,different,0)
+prove force(active,1,different,1)

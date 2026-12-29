@@ -1,0 +1,36 @@
+# The order matters on a positive pair. The sum itself separates
+# its own turn from either two-letter word by self-comparison.
+model Crossing {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+z = other(a,a)
+case start = [z,a,b,p]
+case first = [turn(b,turn(a,z)),turn(b,turn(a,a)),turn(b,turn(a,b)),turn(b,turn(a,p))]
+case back = [turn(a,turn(b,z)),turn(a,turn(b,a)),turn(a,turn(b,b)),turn(a,turn(b,p))]
+case single = [turn(p,z),turn(p,a),turn(p,b),turn(p,p)]
+case three = [turn(a,turn(b,turn(a,z))),turn(a,turn(b,turn(a,a))),turn(a,turn(b,turn(a,b))),turn(a,turn(b,turn(a,p)))]
+read l = compare(a,start)
+read r = compare(b,start)
+read gap = compare(p,start)
+read hitBoth = change(l,r)
+read forwardBit = other(change(l,compare(b,first)),change(r,compare(a,first)))
+read reverseBit = other(change(l,compare(b,back)),change(r,compare(a,back)))
+read groupBit = other(change(l,compare(b,single)),change(r,compare(a,single)))
+read nilBit = other(l,l)
+prove force(nilBit,0,other(gap,other(l,r)),0)
+prove force(nilBit,0,other(gap,groupBit),0)
+prove force(nilBit,0,other(gap,other(forwardBit,hitBoth)),0)
+prove force(nilBit,0,other(forwardBit,reverseBit),0)
+prove force(hitBoth,1,gap,0)
+prove force(hitBoth,1,forwardBit,1)
+refute covers(gap,forwardBit)
+prove covers([gap,hitBoth],forwardBit)
+prove force(nilBit,0,other(compare(a,single),compare(a,three)),0)
+prove force(nilBit,0,other(compare(b,single),compare(b,three)),0)
+case orderTest = [turn(b,turn(a,p)),turn(a,turn(b,p))]
+read about = compare(p,orderTest)
+read which = compare(a,orderTest)
+prove force(other(which,which),0,about,1)
+refute covers(about,which)

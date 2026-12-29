@@ -1,0 +1,42 @@
+# Every permitted map is a turn. No total-production miss is used.
+model NoLoss {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x = other(b,d)
+y = other(a,x)
+z = other(a,d)
+u = turn(c,x)
+v = turn(c,y)
+w = turn(c,z)
+case space = [x,y,z,u,v,w]
+read h = compare(a,space)
+read t = compare(b,space)
+read pos = compare(c,space)
+read zero = other(h,h)
+cl = compile(space,h,[turn(c),turn(b)])
+prove compile(space,h,[turn(c),turn(b)],3)
+prove covers(cl,[h,t])
+prove covers([h,t],cl)
+refute covers([h,pos],cl)
+prove force(zero,0,pos,1)
+prove force(h,1,t,"free")
+case moved = [u,v,w,turn(c,u),turn(c,v),turn(c,w)]
+read m = compare(a,moved)
+read n = compare(b,moved)
+prove force(zero,0,other(h,m),0)
+prove force(zero,0,other(t,n),0)
+prove force(zero,0,compare(c,moved),1)
+refute covers([h,pos,m],cl)
+case tried = [turn(b,x),turn(b,y),turn(b,z),turn(b,u),turn(b,v),turn(b,w)]
+read answer = compare(a,tried)
+prove force(zero,0,other(answer,other(h,t)),0)
+prove covers([h,answer],cl)
+prove covers(cl,[h,answer])
+# Check the two inputs themselves compare positively.
+case pair = [x,y]
+read same = compare(a,pair)
+read versusX = compare(x,pair)
+read versusY = compare(y,pair)
+prove force(same,1,other(versusX,versusY),1)
+prove force(same,1,versusX,"free")

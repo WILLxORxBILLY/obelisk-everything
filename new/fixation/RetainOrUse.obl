@@ -1,0 +1,48 @@
+# Two possible assignments of u,v as a,b or b,a, with p unchanged.
+# In both, the act (p,v) has just produced u. Replay (p,v) or use (p,u).
+model RetainOrUse {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = produce(a,b)
+qa = produce(p,a)
+qb = produce(p,b)
+case last = [qb,qa,qb,qa]
+case inputRole = [b,a,a,b]
+case next = [produce(p,b),produce(p,a),produce(p,a),produce(p,b)]
+read live = compare(p,last)
+read hit = compare(p,inputRole)
+read visible = compare(p,next)
+read zero = other(live,live)
+prove force(zero,0,live,1)
+prove force(zero,0,hit,1)
+prove force(zero,0,visible,1)
+
+# External audit. a is unavailable as an absolute name inside the test.
+read oldTag = compare(a,last)
+read usedTag = compare(a,inputRole)
+read newTag = compare(a,next)
+read changed = other(oldTag,newTag)
+read differentInput = other(oldTag,usedTag)
+prove force(zero,0,other(usedTag,newTag),1)
+prove force(differentInput,0,changed,1)
+prove force(differentInput,1,changed,0)
+prove force(live,1,changed,"free")
+refute covers([live,hit,visible],changed)
+refute covers([live,hit,visible,changed],oldTag)
+refute covers([live,hit,visible,changed],newTag)
+prove covers([oldTag,changed],newTag)
+prove covers([newTag,changed],oldTag)
+
+# Replacing the partner by the actual product on every call.
+case targets = [a,b]
+case step = [qa,qb]
+case twice = [produce(p,qa),produce(p,qb)]
+read atStart = compare(a,targets)
+read local = compare(p,targets)
+prove compile(targets,local,[produce(p),turn(p)],1)
+prove compile(targets,atStart,[produce(p),turn(p)],2)
+prove force(local,1,other(atStart,compare(a,step)),1)
+prove force(local,1,other(atStart,compare(a,twice)),0)
+prove force(local,1,compare(p,twice),1)
+prove force(local,1,other(compare(a,step),compare(a,twice)),1)

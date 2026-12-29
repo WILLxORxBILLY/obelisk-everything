@@ -1,0 +1,60 @@
+# Same table as Chain. Can a profile expression be supplied as a turn argument?
+# This file compares explicit arguments. It grants no general permission.
+model AccessTest {
+  port [a,b,c,d,g,r,t,e]
+  compare = [[0,1,1,0,0,0,1,0],[1,0,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],
+             [0,0,1,0,1,0,0,0],[0,0,0,1,0,1,0,0],[0,0,0,0,1,0,0,0],
+             [1,0,0,0,0,0,0,1],[0,0,0,0,0,0,1,0]]
+}
+p = produce(a,b)
+pc = produce(p,c)
+pcd = produce(pc,d)
+pcdg = produce(pcd,g)
+z = other(c,other(d,g))
+direct = produce(p,z)
+case same = [pcdg,direct]
+case first = [c,z]
+read all = [compare(a,same),compare(b,same),compare(c,same),compare(d,same),compare(g,same),compare(r,same),compare(t,same),compare(e,same)]
+read startHit = compare(p,first)
+read anticipates = compare(r,first)
+read zero = other(startHit,startHit)
+prove force(zero,0,startHit,1)
+prove force(zero,0,compare(r,same),1)
+prove covers(zero,all)
+refute covers(all,anticipates)
+# Distinguish z from c,d,g,t by the conjunction of the two hits.
+case names = [c,d,g,t,z]
+read opens = compare(p,names)
+read closes = compare(r,names)
+read both = change(opens,closes)
+prove force(opens,1,closes,"free")
+prove force(closes,1,opens,"free")
+prove force(both,1,compare(a,names),1)
+# The smaller triangle uses only a,b and their positive result p.
+# Starting at p, actor b takes one step to a. Actors a then p reach a too.
+ba = produce(p,b)
+ab = produce(p,a)
+back = produce(ab,p)
+case end = [ba,back]
+case begin = [b,a]
+case second = [ab,ab]
+read target = [compare(a,end),compare(b,end),compare(c,end),compare(d,end),compare(g,end),compare(r,end),compare(t,end),compare(e,end)]
+read hit = compare(p,begin)
+read which = compare(a,begin)
+read blank = other(hit,hit)
+prove force(blank,0,hit,1)
+prove force(blank,0,compare(p,second),1)
+prove covers(blank,target)
+refute covers(target,which)
+
+# Recover the total contribution on every probe, from the two endpoints alone.
+case recovered = [other(p,pcdg),other(p,direct)]
+case contributed = [other(other(c,d),g),z]
+prove force(zero,0,other(compare(a,recovered),compare(a,contributed)),0)
+prove force(zero,0,other(compare(b,recovered),compare(b,contributed)),0)
+prove force(zero,0,other(compare(c,recovered),compare(c,contributed)),0)
+prove force(zero,0,other(compare(d,recovered),compare(d,contributed)),0)
+prove force(zero,0,other(compare(g,recovered),compare(g,contributed)),0)
+prove force(zero,0,other(compare(r,recovered),compare(r,contributed)),0)
+prove force(zero,0,other(compare(t,recovered),compare(t,contributed)),0)
+prove force(zero,0,other(compare(e,recovered),compare(e,contributed)),0)

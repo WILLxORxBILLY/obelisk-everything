@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "basis": "a=1 b=2 c=4 d=8. x=a, y=a+c, z=c. Output masks indexed by input 0 through 15.",
+  "counts": {
+    "basis_image_assignments": 65536,
+    "all_isometries": 720,
+    "hit_on_one_reference_without_menu": 384,
+    "agree_on_silent_half": 2,
+    "meet_two_candidate_condition": 2,
+    "correct_at_one_reference_without_menu": 48,
+    "also_hit_at_d": 1
+  },
+  "accepted": [
+    {
+      "images": [
+        1,
+        6,
+        4,
+        9
+      ],
+      "hits": 0,
+      "action": [
+        0,
+        1,
+        6,
+        7,
+        4,
+        5,
+        2,
+        3,
+        9,
+        8,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10
+      ]
+    },
+    {
+      "images": [
+        1,
+        6,
+        4,
+        13
+      ],
+      "hits": 8,
+      "action": [
+        0,
+        1,
+        6,
+        7,
+        4,
+        5,
+        2,
+        3,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        15,
+        14
+      ]
+    }
+  ]
+}

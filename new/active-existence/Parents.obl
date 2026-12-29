@@ -1,0 +1,83 @@
+# Fixed x. Rows are all the possible positive first factors for this x.
+model Parents {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x = other(a,c)
+ab = other(a,b)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+cd = other(c,d)
+acd = other(ad,c)
+case u = [b,ab,bc,abc,d,ad,cd,acd]
+case v = [abc,bc,ab,b,acd,cd,ad,d]
+case result = [produce(b,abc),produce(ab,bc),produce(bc,ab),produce(abc,b),
+               produce(d,acd),produce(ad,cd),produce(cd,ad),produce(acd,d)]
+case turned = [turn(x,b),turn(x,ab),turn(x,bc),turn(x,abc),
+               turn(x,d),turn(x,ad),turn(x,cd),turn(x,acd)]
+read live = compare(x,u)
+read off = other(live,live)
+prove force(off,0,live,1)
+prove force(off,0,compare(x,v),1)
+prove force(off,0,compare(a,result),0)
+prove force(off,0,compare(b,result),1)
+prove force(off,0,compare(c,result),0)
+prove force(off,0,compare(d,result),1)
+prove force(off,0,other(compare(a,turned),compare(a,v)),0)
+prove force(off,0,other(compare(b,turned),compare(b,v)),0)
+prove force(off,0,other(compare(c,turned),compare(c,v)),0)
+prove force(off,0,other(compare(d,turned),compare(d,v)),0)
+
+read full = [compare(a,result),compare(b,result),compare(c,result),compare(d,result)]
+read arg = [compare(a,u),compare(b,u),compare(c,u),compare(d,u)]
+read mate = [compare(a,v),compare(b,v),compare(c,v),compare(d,v)]
+refute covers(full,arg)
+refute covers(full,mate)
+prove covers(arg,mate)
+prove covers(mate,arg)
+# Two bits identify the unordered pair. A further bit orients it.
+read family = compare(a,u)
+read offset = other(compare(b,u),compare(d,u))
+read order = compare(b,u)
+prove perp([family,offset,order])
+prove covers([family,offset,order],arg)
+refute covers([family,offset],arg)
+refute covers(full,[family,offset])
+prove compile(u,order,[turn(x)],2)
+
+# r=a is silent to x=a+c. Each of b, ab, abc, bc is a common neighbour.
+# One preparation a -> b -> x. Reverse those turns to read x from a.
+z = other(a,a)
+ac = x
+bd = other(b,d)
+abd = other(ab,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case space = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case probed = [
+  turn(ab,turn(abc,z)),
+  turn(ab,turn(abc,a)),
+  turn(ab,turn(abc,b)),
+  turn(ab,turn(abc,ab)),
+  turn(ab,turn(abc,c)),
+  turn(ab,turn(abc,ac)),
+  turn(ab,turn(abc,bc)),
+  turn(ab,turn(abc,abc)),
+  turn(ab,turn(abc,d)),
+  turn(ab,turn(abc,ad)),
+  turn(ab,turn(abc,bd)),
+  turn(ab,turn(abc,abd)),
+  turn(ab,turn(abc,cd)),
+  turn(ab,turn(abc,acd)),
+  turn(ab,turn(abc,bcd)),
+  turn(ab,turn(abc,abcd))]
+read echo = compare(a,probed)
+read zed = compare(z,space)
+prove force(zed,0,other(echo,compare(x,space)),0)
+case prepare = [turn(abc,turn(ab,a)),x]
+prove force(compare(z,prepare),0,compare(b,prepare),1)
+prove force(compare(z,prepare),0,compare(d,prepare),1)
+# One-step access to every target from a requires a positive comparison.
+case once = [turn(b,a),turn(ab,a),turn(bc,a),turn(abc,a)]
+prove force(compare(z,once),0,compare(a,once),1)

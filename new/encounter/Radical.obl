@@ -1,0 +1,55 @@
+# The new partner b+c and the familiar partner b give identical internal readings.
+model Radical {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+p = produce(a,b)
+bc = other(b,c)
+ac = other(a,c)
+pc = other(p,c)
+old = produce(p,b)
+fresh = produce(p,bc)
+hidden = other(fresh,old)
+case before = [b,bc]
+case after = [old,fresh]
+case gaps = [z,hidden]
+read hit = compare(p,before)
+read u = compare(a,before)
+read v = compare(b,before)
+read au = compare(a,after)
+read av = compare(b,after)
+read gapD = compare(d,gaps)
+read zero = other(hit,hit)
+prove force(zero,0,hit,1)
+prove force(hit,1,gapD,"free")
+refute covers([u,v,au,av,hit],gapD)
+prove covers(compare(d,after),gapD)
+prove force(hit,1,other(compare(d,before),gapD),0)
+# All elements of the enlarged three-dimensional span, then its other coset.
+case known = [z,a,b,p,c,ac,bc,pc]
+case ambient = [z,a,b,p,c,ac,bc,pc,d,other(d,a),other(d,b),other(d,p),other(d,c),other(d,ac),other(d,bc),other(d,pc)]
+read silent = compare(hidden,known)
+read x = compare(hidden,ambient)
+read audit = compare(c,ambient)
+read now = [compare(a,known),compare(b,known),compare(bc,known)]
+read complete = compare(d,known)
+prove force(other(silent,silent),0,silent,0)
+prove force(x,1,audit,1)
+prove force(x,0,audit,0)
+prove force(other(x,x),0,x,"free")
+refute covers(now,complete)
+ad = other(a,d)
+prove covers([now,compare(ad,known)],complete)
+# Positive hits on c must be outside. The new product hits both retained parents.
+case outside = [d,other(d,a),other(d,b),other(d,p),other(d,c),other(d,ac),other(d,bc),other(d,pc)]
+case sons = [produce(c,d),produce(c,other(d,a)),produce(c,other(d,b)),produce(c,other(d,p)),produce(c,other(d,c)),produce(c,other(d,ac)),produce(c,other(d,bc)),produce(c,other(d,pc))]
+read forced = compare(hidden,outside)
+prove force(other(forced,forced),0,forced,1)
+prove force(forced,1,compare(c,sons),1)
+prove force(forced,1,compare(a,outside),"free")
+prove force(forced,1,compare(d,outside),"free")
+prove compile(outside,compare(hidden,outside),[produce(c)],1)
+case parents = [p,bc]
+read back = compare(fresh,parents)
+prove force(other(back,back),0,back,1)

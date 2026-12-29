@@ -1,0 +1,34 @@
+# A or B is the left end. Only incidence at Q is seen.
+# Available right compositions in order QC, QD, CQ, DE, EA.
+model Fork {
+  port [A = [1,0], B = [0,1], Q = [1,1], C = [-1,1], D = [2,1], E = [1,2]]
+}
+line aq = line(A,Q)
+line bq = line(B,Q)
+line qc = line(Q,C)
+line qd = line(Q,D)
+line cq = line(C,Q)
+line de = line(D,E)
+line ea = line(E,A)
+line ac = compose(aq,qc)
+line ad = compose(aq,qd)
+line ae = compose(ad,de)
+line bc = compose(bq,qc)
+line bd = compose(bq,qd)
+line be = compose(bd,de)
+line ba = compose(be,ea)
+case paths = [aq,ac,ad,ae,bq,bc,bd,be,ba]
+read atQ = compare(Q,paths)
+read atC = compare(C,paths)
+read atD = compare(D,paths)
+read atE = compare(E,paths)
+read atB = compare(B,paths)
+read beOnly = change(atB,atE)
+read bdOnly = change(atB,atD)
+read bqOnly = change(atB,atQ)
+read bcOnly = change(atB,atC)
+
+# Successive tests. No endpoint identity is put into the observation.
+# Extra fields here propose state records for reuse. Minimality is
+# checked independently on the emitted machine in Ports.lean.
+prove compile(paths,atQ,[compose(qc),compose(qd),compose(cq),compose(de),compose(ea)],8)

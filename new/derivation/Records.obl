@@ -1,0 +1,56 @@
+# All seven unordered nonzero, distinct decompositions of c in four dimensions.
+model Records {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+ad = other(a,d)
+bd = other(b,d)
+pd = other(p,d)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+dc = other(d,c)
+adc = other(ad,c)
+bdc = other(bd,c)
+pdc = other(pd,c)
+m0 = turn(produce(ac,produce(a,ac)),turn(ac,turn(a,d)))
+m1 = turn(produce(bc,produce(b,bc)),turn(bc,turn(b,d)))
+m2 = turn(produce(pc,produce(p,pc)),turn(pc,turn(p,d)))
+m3 = turn(produce(dc,produce(d,dc)),turn(dc,turn(d,d)))
+m4 = turn(produce(adc,produce(ad,adc)),turn(adc,turn(ad,d)))
+m5 = turn(produce(bdc,produce(bd,bdc)),turn(bdc,turn(bd,d)))
+m6 = turn(produce(pdc,produce(pd,pdc)),turn(pdc,turn(pd,d)))
+case first = [a,b,p,d,ad,bd,pd]
+case sums = [other(a,ac),other(b,bc),other(p,pc),other(d,dc),other(ad,adc),other(bd,bdc),other(pd,pdc)]
+case singles = [turn(other(a,ac),d),turn(other(b,bc),d),turn(other(p,pc),d),turn(other(d,dc),d),turn(other(ad,adc),d),turn(other(bd,bdc),d),turn(other(pd,pdc),d)]
+case updates = [m0,m1,m2,m3,m4,m5,m6]
+# B(x,x+c) = B(c,x). One direct observation of each output table at d.
+read parent = compare(c,first)
+read label = [compare(a,sums),compare(b,sums),compare(c,sums),compare(d,sums)]
+read plain = [compare(a,singles),compare(b,singles),compare(c,singles),compare(d,singles)]
+read selfBit = compare(d,updates)
+read u = compare(a,updates)
+read v = compare(b,updates)
+read zero = other(parent,parent)
+prove force(zero,0,selfBit,1)
+prove force(selfBit,1,parent,"free")
+refute covers([label,plain],parent)
+refute derive([label,plain],parent)
+refute covers([label,selfBit,u],parent)
+refute covers([label,selfBit,v],parent)
+prove covers([u,v],parent)
+prove derive([u,v,selfBit],parent)
+read decoded = other(selfBit,other(other(u,v),change(u,v)))
+prove force(zero,0,other(decoded,parent),0)
+prove force(u,1,parent,0)
+prove force(v,1,parent,0)
+# Distinct positive parents coalesce even at the strongest action.
+refute covers([label,selfBit,u,v],compare(a,first))
+# Sacrifice just one silent decomposition by using the single turn.
+case sacrifice = [turn(c,d),m1,m2,m3,m4,m5,m6]
+read reduced = [compare(a,sacrifice),compare(b,sacrifice),compare(c,sacrifice),compare(d,sacrifice)]
+refute covers(reduced,parent)
+prove covers([u,v],reduced)
+# Keeping parent profiles alongside any action already preserves this bit.
+prove covers([label,plain,compare(c,first)],parent)

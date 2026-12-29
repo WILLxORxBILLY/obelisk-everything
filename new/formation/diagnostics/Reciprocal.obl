@@ -1,0 +1,8 @@
+model Reciprocal {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+ab = compare(a,b)
+ba = compare(b,a)
+shared = other(ab,ba)
+explicit = other(compare(a,b),compare(b,a))

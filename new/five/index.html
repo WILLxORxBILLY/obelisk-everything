@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which turn has to come first? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#252f42;font:16px/1.52 system-ui,sans-serif}
+main{max-width:886px;margin:auto;padding:32px 22px}
+header,.row,.actions,.digits,.pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header,.cap,th{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.065em;color:#52637d;text-transform:uppercase}
+header{padding-bottom:12px;border-bottom:1px solid #b7c0cb}
+header span:first-child:before{content:"";display:inline-block;width:12px;height:13px;background:#ad4622;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:7px}
+h1,h2{font:500 clamp(33px,5.1vw,52px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:25px 0 10px}
+h2{font-size:31px;margin-top:27px}
+p{margin:0 0 13px}
+code,.digits,.pills,td{font-family:ui-monospace,monospace}
+section{background:#fffefa;border-radius:13px;overflow:hidden;border:1px solid #cccfcf;margin:18px 0}
+.pad{padding:17px 21px}
+.navy{background:#213249;color:#fff}
+.navy .cap{color:#d1ddf3}
+#value{font-size:24px;margin-top:4px;display:block}
+#goal{font-weight:600;font-size:16px;color:#ffdeab}
+#goal.yes{color:#9febcf}
+button{border:1px solid #c1c7cc;background:#fffefa;color:#243857;border-radius:8px;padding:9px 13px;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer}
+button:hover{border-color:#365c85;box-shadow:0 0 0 1px #365c85}
+button:focus-visible{outline:3px solid #d5713f;outline-offset:2px}
+.actions{margin:8px 0 13px}
+.actions button{flex:1;font:600 20px ui-monospace,monospace;min-height:47px;display:flex;align-items:center;justify-content:center;gap:8px}
+.actions button span{font:500 14px system-ui,sans-serif}
+.actions button.hit{background:#dff4e9;border-color:#83b7a0;color:#16523d}
+.small,footer{font-size:14px;color:#495775}
+.small{margin:0}
+.pills{gap:6px;max-height:104px;overflow:auto;margin:6px 0 14px;min-height:29px}
+.pills b{border-radius:6px;padding:3px 10px;color:#304c6e;background:#e5ebf1}
+.pills .found{background:#a63f1e;color:white}
+.pills .quiet{text-decoration:line-through;color:#5d6270;background:#efeeea}
+.track{border-top:1px solid #dddfe0;background:#f9faf9}
+.digits{gap:5px}
+.digits b{border-radius:50%;background:#f2edea;border:1px dashed #aeaca8;width:30px;height:30px;display:grid;place-items:center}
+.digits .done{background:#a63f1e;color:white;border-color:#a63f1e}
+#report{font-size:15px;margin:11px 0 0}
+.examples{border-top:1px solid #dddfe0;gap:7px;display:flex;align-items:center;flex-wrap:wrap;padding:13px 20px}
+.examples button{font-family:ui-monospace,monospace}
+label{font-weight:600}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px 20px;border-bottom:1px solid #dadfe4}
+td:nth-child(3){background:#fff0df;color:#983312}
+td:nth-child(4){color:#145943;background:#e6f5ed}
+td:first-child{font-weight:bold}
+#diff{margin-top:10px;font-size:15px}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid #b7c0cb}
+a{color:#25466c}
+@media(max-width:615px){main{padding:19px 12px}body{font-size:15px}header,.cap,th{font-size:10px}.pad{padding:13px}.actions{gap:6px}.actions button{display:grid;font-size:19px;gap:2px;padding:6px 1px}.actions button span{font-size:12px}.examples{padding:12px}.examples .cap{width:100%}.examples button{font-size:12px;padding:8px}button{font-size:13px;padding:8px 10px}td,th{padding:9px 6px}td{font-size:13px}h2{font-size:27px}#value{font-size:20px}}
+</style>
+<main>
+<header><span>Obelisk · Order</span><span>Two supplied models</span></header>
+<h1>Which turn has to come first?</h1>
+<p>Start at <code>p = produce(a,b)</code>. Try turns by c, d, g or t. The goal is to change the r reading from 0 to 1. Both c and t can go first. Every success still needs positive calls by c, then d, then g, possibly with other calls in between.</p>
+<section>
+<div class="pad navy row" aria-live="polite"><div><span class="cap">Current profile</span><code id="value"></code></div><span id="goal"></span></div>
+<div class="pad">
+<div class="row"><span class="cap">Choose a turn</span><button id="reset">Reset to p</button></div>
+<div class="actions" id="actors"></div>
+<p class="small">A hit adds the actor to the profile. Adding the same actor twice cancels. A silent turn leaves the profile unchanged.</p>
+</div>
+<div class="pad track">
+<div class="row"><span class="cap">Calls in order</span><span id="score" class="small"></span></div>
+<div class="pills" id="history"></div>
+<div class="row"><span class="cap">Required positive calls</span><div class="digits"><b>c</b>→<b>d</b>→<b>g</b></div></div>
+<p id="report" aria-live="polite"></p>
+</div>
+<div class="examples"><span class="cap">Load a test</span><button data-word="cdg">c d g</button><button data-word="tcdg">t c d g</button><button data-word="ttcdg">t t c d g</button><button data-word="cdgg">c d g g</button></div>
+</section>
+<p>Only g can flip r. A first positive g needs an earlier positive d, which in turn needs c. A second positive g undoes the flip. The required order alone cannot guarantee the goal.</p>
+<h2>What if the combined query can act?</h2>
+<p>Keep the first table and the starting profile p. Form <code>z = other(c,other(d,g))</code>. This test compares two sets of available actors. It leaves the controls above unchanged.</p>
+<section class="pad">
+<label><input id="access" type="checkbox"> Also offer z as one actor</label>
+<p id="accessReport" aria-live="polite"></p>
+<p class="small">The bits below give the final readings in order a, b, c, d, g, r, t, e.</p>
+<div class="row"><span>Three turns by c, d, g</span><code id="longRead"></code></div>
+<div class="row"><span>One turn by z</span><code id="shortRead"></code></div>
+</section>
+<p>The expression z still uses the three ingredients. Supplying their combination as one actor changes which individual turns are necessary.</p>
+<h2>Two orders, one endpoint</h2>
+<p>In a different comparison table, offer only c and d. Here the goal is to flip f. Both orders work and every call below is positive. Read each pair of bits as <code>(e,f)</code>.</p>
+<section>
+<table><thead><tr><th>Order</th><th>Start</th><th>Middle</th><th>End</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="pad">
+<label><input id="middle" type="checkbox" checked> Keep the middle readings</label>
+<p id="diff" aria-live="polite"></p>
+<p class="small">Both finish at p + c + d. The endpoint gives the same answer to all six probes. If d is never used, f cannot flip. That makes d necessary somewhere, with either first actor possible.</p>
+</div>
+</section>
+<footer>
+<p>You supply the calls. These examples test what a successful sequence must contain. They do not require a sequence to begin. Positive counts exclude the initial formation of p.</p>
+<a href="Chain.obl">Chain model</a> · <a href="AccessTest.obl">Combined query</a> · <a href="TwoDerivations.obl">Two orders</a> · <a href="LinksFive.lean">Lean proofs</a> · <a href="README.md">Study</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const chain=['ab','ac','at','cd','dg','gr','te'], second=['ab','ac','ad','ae','ce','df'];
+function read(edges,s,x){let b=0;for(const v of s)b^=Number(edges.includes(x+v)||edges.includes(v+x));return b}
+function turn(edges,s,x){
+ if(!read(edges,s,x))return 0;
+ if(s.has(x))s.delete(x);else s.add(x);
+ return 1;
+}
+let state,hits,matched;
+function draw(){
+ el('value').textContent=['p',...[...'cdgt'].filter(x=>state.has(x))].join(' + ');
+ const success=read(chain,state,'r');
+ el('goal').textContent='r = '+success+(success?' · Goal reached':' · Goal open');
+ el('goal').className=success?'yes':'';
+ for(const x of 'cdgt'){
+  let b=el('actor-'+x),hit=read(chain,state,x);
+  b.className=hit?'hit':'';
+  b.innerHTML=x+'<span>'+(hit?'Hit 1':'Silent 0')+'</span>';
+ }
+ const list=el('history');
+ if(!list.children.length)list.textContent='No turns yet';
+ el('score').textContent=hits+' positive / '+list.children.length+' calls';
+ [...document.querySelectorAll('.digits b')].forEach((b,i)=>b.className=i<matched?'done':'');
+ el('report').textContent=success?'The marked calls supply the required order. The current r reading is 1.':matched===3?'The order is present, but r has flipped back to 0.':'Next required hit is '+('cdg'[matched])+'. Crossed-out calls are silent.';
+}
+function call(x){
+ const active=turn(chain,state,x),b=document.createElement('b'),list=el('history');
+ if(!list.children.length)list.replaceChildren();
+ hits+=active;b.textContent=x;
+ if(!active)b.className='quiet';
+ else if(x==='cdg'[matched]){matched++;b.className='found'}
+ list.append(b);list.scrollTop=list.scrollHeight;draw();
+}
+function loadWord(w){
+ state=new Set('ab');hits=matched=0;el('history').replaceChildren();draw();
+ for(const x of w)call(x);
+}
+for(const x of 'cdgt'){
+ const b=document.createElement('button');b.id='actor-'+x;b.onclick=()=>call(x);el('actors').append(b);
+}
+for(const b of document.querySelectorAll('[data-word]'))b.onclick=()=>loadWord(b.dataset.word);
+el('reset').onclick=()=>loadWord('');
+function table(){
+ const keep=el('middle').checked;
+ el('rows').replaceChildren();
+ for(const word of ['cd','dc']){
+  const state=new Set('ab'),row=el('rows').insertRow();
+  const bits=()=>''+read(second,state,'e')+read(second,state,'f');
+  row.insertCell().textContent=word[0]+' → '+word[1];
+  row.insertCell().textContent=bits();
+  turn(second,state,word[0]);row.insertCell().textContent=keep?bits():'—';
+  turn(second,state,word[1]);row.insertCell().textContent=bits();
+ }
+ el('diff').textContent=keep?'The middle identifies the first actor. A 0 at e means c went first. A 1 means d went first.':'The two records coincide. Start and end alone cannot identify the first actor.';
+}
+el('middle').onchange=table;
+function accessTest(){
+ const long=new Set('ab'), short=new Set('ab');
+ const mask='cdg', same=s=>[...'abcdgrte'].map(x=>read(chain,s,x)).join('');
+ for(const x of mask)turn(chain,long,x);
+ let hit=0;for(const x of mask)hit^=read(chain,short,x);
+ if(hit)for(const x of mask)short.add(x);
+ const offered=el('access').checked;
+ el('longRead').textContent=same(long);
+ el('shortRead').textContent=offered?same(short):'Unavailable';
+ el('accessReport').textContent=offered?'The combined query hits p and flips r in a single turn. All eight final readings agree.':'With just c, d, g and t, every successful trace contains c, d and g in that order.';
+}
+el('access').onchange=accessTest;
+loadWord('');table();accessTest();
+</script>
+</html>

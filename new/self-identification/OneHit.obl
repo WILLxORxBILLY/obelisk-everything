@@ -1,0 +1,32 @@
+# How a particular successful contact can supply the last missing bit.
+model OneHit {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+u = other(b,c)
+v = other(b,d)
+w = other(u,d)
+p = produce(a,b)
+q = produce(a,u)
+r = produce(a,v)
+s = produce(a,w)
+case space = [z,b,u,v,w,p,q,r,s]
+read h = compare(a,space)
+read j = compare(c,space)
+futureClass = compile(space,h,[produce(a),produce(c)])
+prove compile(space,h,[produce(a),produce(c)],3)
+prove covers([h,j],futureClass)
+prove covers(futureClass,[h,j])
+refute covers(h,futureClass)
+prove force(h,1,j,"free")
+case afterC = [z,produce(c,b),produce(c,u),produce(c,v),produce(c,w),produce(c,p),produce(c,q),produce(c,r),produce(c,s)]
+read signal = compare(a,afterC)
+read guardAfter = compare(c,afterC)
+read zero = other(h,h)
+prove force(zero,0,other(signal,j),0)
+prove force(zero,0,other(guardAfter,j),0)
+prove force(j,1,other(h,signal),0)
+prove force(j,0,signal,0)
+prove covers([h,signal],futureClass)
+prove covers(futureClass,[h,signal])

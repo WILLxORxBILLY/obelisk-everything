@@ -1,0 +1,36 @@
+# Both cases have a positive turn by a. Test the same action under
+# two existing readings. Then change the set of possible continuations.
+model Still {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+case pair = [b,p]
+read aSide = compare(a,pair)
+read bSide = compare(b,pair)
+case moved = [turn(a,b),turn(a,p)]
+read zero = other(aSide,aSide)
+prove force(zero,0,aSide,1)
+prove force(zero,0,other(compare(b,moved),bSide),1)
+prove force(zero,0,other(compare(a,moved),aSide),0)
+coarse = compile(pair,aSide,[turn(a)])
+fine = compile(pair,bSide,[turn(a)])
+prove compile(pair,aSide,[turn(a)],1)
+prove compile(pair,bSide,[turn(a)],2)
+refute covers(coarse,fine)
+prove reversible(pair,coarse,aSide,[turn(a)])
+prove reversible(pair,fine,bSide,[turn(a)])
+
+# Allowing b can distinguish b from p at a even though the current
+# a-reading and every later a-only reading agree.
+case triple = [a,b,p]
+read show = compare(a,triple)
+singleton = compile(triple,show,[turn(a)])
+both = compile(triple,show,[turn(a),turn(b)])
+prove compile(triple,show,[turn(a)],2)
+prove compile(triple,show,[turn(a),turn(b)],3)
+prove reuse(triple,show,[turn(a)])
+refute reuse(triple,show,[turn(a),turn(b)])
+refute covers(singleton,both)
+case tested = [turn(b,b),turn(b,p)]
+prove covers(compare(a,tested),bSide)

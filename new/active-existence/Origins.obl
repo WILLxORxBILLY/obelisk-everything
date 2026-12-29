@@ -1,0 +1,55 @@
+# The same AC line is declared or obtained by composition.
+# A separate, supplied comparison table has two independent pairs.
+model Origins {
+  port [a=[1,0], b=[0,1], c=[1,1], d=[2,1]]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+line ac = line(a,c)
+line ab = line(a,b)
+line bc = line(b,c)
+line ad = line(a,d)
+line dc = line(d,c)
+line viaB = compose(ab,bc)
+line viaD = compose(ad,dc)
+prove compose(ab,bc)
+prove compose(ad,dc)
+case lines = [ac,viaB,viaD]
+read ends = [compare(a,lines),compare(b,lines),compare(c,lines),compare(d,lines)]
+read dark = compare(b,lines)
+prove force(dark,0,compare(a,lines),1)
+prove force(dark,0,compare(c,lines),1)
+prove force(dark,0,compare(d,lines),0)
+prove covers(dark,ends)
+# A question about the supplied source terms, external to the output line.
+case first = [ac,ab,ad]
+read middle = other(compare(b,first),compare(d,first))
+refute covers(ends,middle)
+prove force(dark,0,middle,"free")
+refute covers([ends,middle],compare(b,first))
+
+# The endpoints a and c are silent under this B. Their sum is active.
+x = other(a,c)
+bad = produce(a,c)
+case targets = [c,c]
+case contrast = [x,bad]
+read quiet = compare(a,targets)
+prove force(quiet,0,compare(b,contrast),"free")
+# Two constructions through silent or positive operands.
+mate = other(b,x)
+y = produce(b,mate)
+case value = [x,y]
+read full = [compare(a,value),compare(b,value),compare(c,value),compare(d,value)]
+case rootActor = [a,b]
+read kind = compare(a,rootActor)
+prove force(quiet,0,compare(b,value),1)
+prove force(quiet,0,compare(d,value),1)
+prove covers(quiet,full)
+refute covers(full,kind)
+prove force(compare(b,value),1,kind,"free")
+# A nonlinear reading can distinguish the sum from both inputs.
+# It still cannot distinguish two origins of the same sum.
+case items = [a,c,x,y]
+read gate = change(compare(b,items),compare(d,items))
+prove force(compare(b,items),0,gate,0)
+prove force(compare(d,items),0,gate,0)
+prove force(quiet,0,change(compare(b,value),compare(d,value)),1)

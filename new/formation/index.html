@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when p forms? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3eb;color:#172f2d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:32px 24px}
+header,footer,.line,nav,.buttons,.key{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header,footer{border-bottom:1px solid #becac2;padding:0 0 15px}
+header,.small{font-size:11px;font-weight:720;text-transform:uppercase;letter-spacing:1.5px;color:#3c655b}
+h1,h2{font:normal 49px/1.09 Georgia,serif;margin:22px 0 12px;letter-spacing:-1.3px}
+h2{font-size:29px;margin:5px 0 12px;letter-spacing:-.6px}
+p{margin:9px 0 16px}.intro{max-width:790px;font-size:17px;color:#39534c}
+code,.eq,.log,.node{font:15px/1.5 ui-monospace,"Liberation Mono",monospace}
+nav{gap:0;margin-top:18px;margin-bottom:14px;border-bottom:1px solid #bdccc3}
+button{border:1px solid #9aaea6;padding:10px 15px;border-radius:7px;color:#20443b;background:#fffefa;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.48;cursor:initial}
+button:enabled:hover{background:#e1f4e9}
+button:focus-visible{outline:3px solid #c0752f;outline-offset:2px}
+nav button{background:transparent;padding:12px 19px;border:none;border-radius:5px 5px 0 0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{background:#e2ece2;color:#154b3c;border-bottom-color:#154b3c}
+section{min-width:0;padding:23px;border-radius:14px;background:#fffefa;border:1px solid #d1d9ce}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+[hidden]{display:none!important}
+svg{display:block}svg text{font:15px monospace;text-anchor:middle;fill:#fafdfb}
+.scene{width:100%;height:216px;background:#103e37;border-radius:9px;margin:18px 0 12px}
+.circles text{font:bold 24px Georgia,serif;fill:#17473d}
+.note{font-size:14px;color:#456158;line-height:1.48;margin:12px 0 0}
+.eq{padding:13px 14px;background:#e3f2e8;border-radius:8px;color:#133f33}
+.eq span{display:block}
+.stats{display:flex;gap:12px;margin:15px 0}
+.stat{flex:1;border-top:1px solid #c7d4cd;font-size:13px;color:#51635d;padding-top:9px}
+.stat b{display:block;font:33px/1.15 Georgia,serif;color:#15483d}
+.buttons{margin:14px 0}
+.buttons.primary button{flex:1;min-width:126px;background:#185846;color:white;border-color:#185846}
+.buttons.primary button:hover{background:#247961}
+.buttons.primary button small{display:block;margin-top:3px;color:#c2efda;font-size:13px;font-weight:450}
+.log{overflow-wrap:anywhere;max-height:100px;overflow:auto;margin-top:4px;padding:9px 0;border-bottom:1px solid #e0e4dd}
+.status{padding:13px 14px;border-radius:8px;background:#faeed7;color:#72400a;font-size:14px;min-height:66px}
+.key{color:#455f56;font-size:13px;gap:18px}
+.dot{display:inline-block;width:12px;height:12px;background:#155444;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dot.ready{background:#ffefcb;border:1px dashed #936117}
+#viewport{border:1px solid #d9dfd6;border-radius:9px;max-height:394px;overflow:auto;background-color:#f6f7f2;margin:11px 0}
+#drawing{position:relative;min-width:100%;margin:auto}
+#drawing svg{position:absolute;top:0;left:0;pointer-events:none}
+.node{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;text-align:center;width:140px;height:65px;font-size:14px;line-height:1.3}
+.node small{font:12px system-ui,sans-serif;margin-top:2px}
+.node.done{border:1px solid #244f44;background:#174c41;color:#fff}
+.node.done small{color:#c5efd4}
+.node.pending{border:1.5px dashed #9c6719;background:#ffefcb;color:#63401c;white-space:nowrap}
+.node.pending:hover{background:#ffe0a0}
+#grow .stats{max-width:650px}
+footer{font-size:13px;border-top:1px solid #bdc9c1;border-bottom:none;margin-top:20px;padding:14px 0;color:#426056}
+a{color:#195d49;text-underline-offset:3px}
+@media(max-width:780px){
+main{padding:20px 12px;max-width:610px}h1{font-size:38px}h2{font-size:27px}
+section{padding:15px}.split{grid-template-columns:minmax(0,1fr)}
+header,.small{font-size:10px;letter-spacing:1px}
+.scene{height:180px;margin-top:12px}
+nav button{font-size:13px;padding:10px 11px}
+.stat{font-size:12px}.stat b{font-size:30px}
+button{padding:10px 11px}.buttons{gap:8px}
+#grow .buttons{margin:5px 0}.intro{font-size:16px}
+}
+</style>
+<main>
+<header><span>Obelisk &nbsp; / &nbsp; Formation</span><span>F4 · F8 · F20 · F22</span></header>
+<h1>What happens when <i>p</i> forms?</h1>
+<p class="intro">Start just after one witnessed positive act <code>(a,b)</code>. It leaves <code>p = [a,b]</code>. Its two parent readings already equal 1. Which further acts have actually happened?</p>
+<nav aria-label="Choose an experiment">
+<button id="oneTab" aria-pressed="true" aria-controls="one">01 &nbsp; One formation</button>
+<button id="growTab" aria-pressed="false" aria-controls="grow">02 &nbsp; Growing tree</button>
+</nav>
+<div class="split" id="one">
+<section>
+<div class="small">Fixed comparison values</div>
+<h2>The two answers coincide</h2>
+<p>In the register, <code>[a,b]</code> means <code>other(a,b)</code>. Since <code>B(a,b) = 1</code>, <code>produce(a,b)</code> has the same profile.</p>
+<svg class="scene" viewBox="0 0 350 216" role="img" aria-label="The three profiles a, b and p form a triangle. All three pairwise comparison values equal one.">
+<path d="M76 161L175 45L274 161Z" fill="none" stroke="#91bcaa" stroke-width="1.8"/>
+<g class="circles" fill="#f6f6e9">
+<circle cx="76" cy="161" r="25"/><text x="76" y="168">a</text>
+<circle cx="274" cy="161" r="25"/><text x="274" y="168">b</text>
+<circle cx="175" cy="45" r="27" fill="#b7ecd1"/><text x="175" y="52">p</text>
+</g>
+<text x="70" y="90">B(p,a)=1</text><text x="280" y="90">B(p,b)=1</text><text x="175" y="186">B(a,b)=1</text>
+</svg>
+<div class="eq"><span>B(p,a) = 0 ⊕ 1 = 1</span><span>B(p,b) = 1 ⊕ 0 = 1</span></div>
+<p class="note">The edges show comparison values. Both answers follow from the original positive bit, symmetry and a silent diagonal.</p>
+</section>
+<section>
+<div class="small">Editable interaction history</div>
+<h2>Which acts follow?</h2>
+<p>Use <code>p</code> as the actor. Each click appends one positive act and keeps its result. You can take either order, repeat an act or leave the history as it is.</p>
+<div class="buttons primary">
+<button id="left">Perform (p,a)<small>Returns profile b</small></button>
+<button id="right">Perform (p,b)<small>Returns profile a</small></button>
+</div>
+<div class="small">Ordered acts</div>
+<div aria-live="polite">
+<div class="log" id="history"></div>
+<div class="stats">
+<div class="stat"><b id="events"></b>Events</div>
+<div class="stat"><b id="distinct"></b>Distinct acts</div>
+<div class="stat"><b id="meanings"></b>Meanings</div>
+</div>
+<div class="status" id="verdict"></div>
+</div>
+<div class="buttons"><button id="undo">Undo act</button><button id="reset">Reset history</button></div>
+<p class="note">In this retained model, one ordered pair has one construction name. Repetition adds an event. The set of meanings remains <code>{a,b,p}</code> in every case.</p>
+</section>
+</div>
+<section id="grow" hidden>
+<div class="line"><div class="small">Only the two parent choices at each node</div><div class="buttons"><button id="undoTree">Undo act</button><button id="resetTree">Reset tree</button></div></div>
+<h2>Each fresh act opens two more</h2>
+<p>A positive act <code>(u,v)</code> leaves <code>t = [u,v]</code>. Choose <code>(t,u)</code> to return the meaning of <code>v</code>, or <code>(t,v)</code> to return that of <code>u</code>. Click any gold node to perform it.</p>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="treeCount"></b>Distinct acts</div>
+<div class="stat"><b id="ready"></b>Unvisited children</div>
+<div class="stat"><b>3</b>Meanings</div>
+</div>
+<div class="key"><span><i class="dot"></i>Performed</span><span><i class="dot ready"></i>Available</span><span>Scroll the tree to explore</span></div>
+<div id="viewport" tabindex="0" aria-label="Tree of ordered acts"><div id="drawing"></div></div>
+<div class="status" id="tally" aria-live="polite"></div>
+<p class="note">Each new node uses one available branch and opens two distinct children. Starting at the root, <code>m</code> performed nodes leave <code>m + 1</code> unvisited children in this tree. Repeated acts and other positive pairs are outside this view.</p>
+<p class="note">If both comparisons had to occur as new productive acts at every node, no finite tree could finish them all. The construction alone supplies no such obligation.</p>
+</section>
+<footer><span>The experiments are independent. Undo and reset edit the examples.</span><a href="README.md">Open the study</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), profile=['0','a','b','p']
+let suffix=[]
+function render(){
+ let kinds=new Set(suffix), full=['(a,b)',...suffix.map(x=>'(p,'+x+')')]
+ $('history').textContent=full.join('  →  ')
+ $('history').scrollTop=$('history').scrollHeight
+ $('events').textContent=full.length
+ $('distinct').textContent=kinds.size+1
+ $('meanings').textContent=new Set([1,2,3,...suffix.map(x=>3^profile.indexOf(x))]).size
+ const status=kinds.size===0?'No further act has occurred. Both parent answers are already 1.':kinds.size===2?'Both parent acts have occurred. Their order is visible in the history.':'Only (p,'+suffix[0]+') has occurred after formation. The other comparison still has value 1.'
+ $('verdict').textContent=status
+ $('undo').disabled=$('reset').disabled=!suffix.length
+}
+for(let [id,x] of [['left','a'],['right','b']])$(id).onclick=()=>{suffix.push(x);render()}
+$('undo').onclick=()=>{suffix.pop();render()}
+$('reset').onclick=()=>{suffix=[];render()}
+let steps=[]
+function tree(focusPath){
+ const drawing=$('drawing'), view=$('viewport'), names=new Map([['','p']])
+ steps.forEach((path,i)=>names.set(path,'t'+(i+1)))
+ const nodes=[], ar={name:'a',x:1},br={name:'b',x:2}
+ let cursor=0,depth=0
+ function add(path,u,v){
+   const name=names.get(path),x=u.x^v.x
+   let n={path,u,v,name,x,top:12+path.length*96}
+   depth=Math.max(depth,path.length)
+   nodes.push(n)
+   if(name){
+     const out={name,x}
+     n.children=[add(path+'0',out,u),add(path+'1',out,v)]
+     n.center=(n.children[0].center+n.children[1].center)/2
+   }else{n.center=82+150*cursor++}
+   return n
+ }
+ add('',ar,br)
+ let w=cursor*150+14,h=depth*96+89
+ drawing.replaceChildren()
+ drawing.style.width=w+'px';drawing.style.minWidth='0';drawing.style.height=h+'px'
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('width',w);svg.setAttribute('height',h)
+ drawing.appendChild(svg)
+ let focus
+ for(const n of nodes){
+   const b=document.createElement(n.name?'div':'button'), pair='('+n.u.name+','+n.v.name+')'
+   b.className='node '+(n.name?'done':'pending')
+   b.dataset.path=n.path;b.dataset.profile=profile[n.x];b.dataset.pair=pair
+   b.style.left=n.center-70+'px';b.style.top=n.top+'px'
+   let title=document.createElement('span')
+   title.textContent=n.name?n.name+' = ['+n.u.name+','+n.v.name+']':'+ '+pair
+   let sub=document.createElement('small')
+   sub.textContent=(n.name?'Profile ':'Returns profile ')+profile[n.x]
+   b.append(title,sub);drawing.appendChild(b)
+   if(n.name){
+     for(const child of n.children){
+       const line=document.createElementNS(svg.namespaceURI,'path')
+       line.setAttribute('d','M'+n.center+' '+(n.top+65)+' V'+(n.top+80)+' H'+child.center+' V'+child.top)
+       line.setAttribute('stroke','#81a49a');line.setAttribute('fill','none');line.setAttribute('stroke-width','1.7')
+       svg.appendChild(line)
+     }
+   }else{
+      b.onclick=()=>{steps.push(n.path);tree(n.path)}
+      b.setAttribute('aria-label','Perform '+pair+' to return profile '+profile[n.x])
+   }
+   if(n.path===focusPath)focus=b
+ }
+ if(focus){
+   view.scrollLeft=focus.offsetLeft+70-view.clientWidth/2
+   view.scrollTop=focus.offsetTop+174-view.clientHeight
+   focus.tabIndex=-1;focus.focus({preventScroll:true})
+ }else if(!steps.length){view.scrollLeft=0;view.scrollTop=0}
+ $('treeCount').textContent=names.size
+ $('ready').textContent=cursor
+ $('tally').textContent=steps.length?'After '+names.size+' distinct acts, '+cursor+' children are available. Each new name keeps one of the same three meanings.':'Only the root act has occurred. Either child could come next.'
+ $('undoTree').disabled=$('resetTree').disabled=!steps.length
+}
+$('undoTree').onclick=()=>{let last=steps.pop();tree(last)}
+$('resetTree').onclick=()=>{steps=[];tree()}
+function show(grow){
+ $('grow').hidden=!grow;$('one').hidden=grow
+ $('oneTab').setAttribute('aria-pressed',String(!grow));$('growTab').setAttribute('aria-pressed',String(grow))
+}
+$('oneTab').onclick=()=>show(false)
+$('growTab').onclick=()=>show(true)
+render();tree()
+</script>
+</html>

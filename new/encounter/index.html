@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the expression tell what entered? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f5f0;color:#193949;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:28px 22px}
+header,footer,.row,.probes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,th,.cap{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+header{border-bottom:1px solid #bccbcd;padding-bottom:13px;color:#48626c}
+header span:first-child:before{content:"";display:inline-block;width:12px;height:13px;background:#ba512a;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:8px}
+h1,h2{font:500 clamp(36px,6.5vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:24px 0 12px}
+i{color:#a9441d}
+h2{font-size:29px}
+p{margin:0 0 14px}
+code,td,output,button,.bits{font-family:ui-monospace,monospace}
+section{background:#fffefa;border:1px solid #c6d2d3;border-radius:15px;overflow:hidden;margin:18px 0}
+.pad{padding:16px 19px}
+.top{background:#193949;color:white}
+.probes{gap:7px}
+button,label{cursor:pointer;font:600 14px/1.2 ui-monospace,monospace;border:1px solid #a9bfc4;border-radius:7px;background:#fffefa;color:#173949;padding:11px 8px}
+label{display:inline-flex;gap:7px;align-items:center}
+input{accent-color:#155b55;margin:0;width:16px;height:16px}
+button:hover,button:focus-visible,label:focus-within{outline:2px solid #efab50;outline-offset:2px}
+button[aria-pressed="true"]{background:#ffdfac;border-color:#ffdfac}
+#reset{background:transparent;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 16px}
+.top p{margin:0;font-size:15px;color:#e1efef}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th,td{text-align:center;padding:10px 7px;border-bottom:1px solid #d5dede;overflow-wrap:anywhere}
+th{color:#46636d;background:#f5f7f6;font-size:11px}
+td{font-size:15px}
+th:first-child,td:first-child{width:30%;text-align:left;padding-left:19px}
+td.bit{font-weight:600;color:#126258;background:#f1faf6}
+td.missing{color:#687780;background:#fcfbf8}
+.box{background:#e7f2f0;color:#214b51}
+.box p{font-size:15px;margin:6px 0 0}
+#verdict{font-size:22px;color:#155b55}
+.summary{font-size:14px;color:#456069;margin:0}
+.twin{margin:12px 0 16px;background:#f8e9d9;padding:14px 18px;border-left:3px solid #b94d27}
+.twin p{margin:0}
+.caption{font-size:14px}
+#groups{display:grid;gap:6px;margin-top:12px}
+.group{background:#f4f5f1;display:grid;grid-template-columns:5em 1fr 4em;border-left:4px solid #c7d0ce;align-items:center;padding:8px 12px;gap:4px;font-size:14px}
+.group.match{background:#e4f0ed;border-left-color:#117365}
+.kind{font-size:13px;text-align:right}
+.bits{letter-spacing:.12em}
+footer{margin-top:22px;padding-top:13px;border-top:1px solid #bccbcd;font-size:14px}
+a{color:#15605e}
+@media(max-width:560px){
+ main{padding:18px 12px}
+ header{font-size:10px}
+ .pad{padding:13px 11px}
+ button,label{font-size:13px;padding:10px 6px}
+ .grid{gap:6px}
+ th,td{padding:10px 4px}
+ td{font-size:13px}
+ th{font-size:10px;letter-spacing:0}
+ th:first-child,td:first-child{padding-left:11px}
+ .group{font-size:13px;padding:7px;grid-template-columns:3.8em 1fr 3.5em}
+ .kind{font-size:12px}
+}
+</style>
+<main>
+<header><span>Obelisk · Encounter</span><span>Outside.obl</span></header>
+<h1>Can a hit reveal <i>what entered?</i></h1>
+<p>The expression <code>p = a+b</code> can compare against <code>a</code> and <code>b</code>. Its initial space is <code>{0, a, b, a+b}</code>. The only positive port pairs are a–b and c–d. Here <code>+</code> means XOR.</p>
+<p>Choose any partner below. All eight hit <code>p</code>. Try switching between <code>b</code> and <code>b+c</code>, then supply an extra probe.</p>
+<section>
+<div class="top pad">
+<div class="row"><span class="cap">Partner · outside audit</span><button id="reset">Reset</button></div>
+<div class="grid" role="group" aria-label="Select a positive partner" id="partners"></div>
+<p id="event"></p>
+</div>
+<div class="pad row">
+<span class="cap">Supply additional probes</span>
+<div class="probes"><label><input type="checkbox" id="c">c</label><label><input type="checkbox" id="d">d</label></div>
+</div>
+<table aria-label="Answers for each probe">
+<thead><tr><th>Compared</th><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead>
+<tbody id="readings"></tbody>
+</table>
+<div class="box pad" role="status">
+<div class="row"><b id="verdict"></b><span class="cap" id="count"></span></div>
+<p id="why"></p>
+</div>
+<div class="pad">
+<p class="summary">Only the displayed comparison bits are evidence. Dashes mark unavailable readings. The partner and result names above are shown for your audit. “Outside” always refers to the original space.</p>
+</div>
+</section>
+<h2>Which partners still look alike?</h2>
+<p>Each row groups partners by their common reading. The result adds <code>p</code> to the partner, so its readings supply no further distinction. The highlighted row matches your selection.</p>
+<section class="pad">
+<div class="row"><b id="labels" class="bits"></b><span class="cap" id="score"></span></div>
+<div id="groups"></div>
+</section>
+<div class="twin"><p><b>Where did c go?</b> The outputs for <code>b</code> and <code>b+c</code> are <code>a</code> and <code>a+c</code>. Their difference <code>c</code> is silent against all of <code>a, b, c</code>. Reading with <code>d</code> reveals it.</p></div>
+<h2>Why two extra probes?</h2>
+<p>One fixed binary comparison leaves some nonzero combination of <code>c</code> and <code>d</code> silent. Adding that combination to <code>b</code> produces an outside partner with the same record as <code>b</code>. Two independent readings, here <code>c</code> and <code>d</code>, settle membership for all eight partners.</p>
+<p class="caption">This tests recognition after a given positive encounter. It supplies no instruction to perform an encounter or to choose a partner.</p>
+<footer><a href="README.md">Read the study</a><a href="Outside.obl">Inspect the .obl source</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const ports=[1,2,4,8],p=3
+const nameOf=x=>Array.from("abcd").filter((_,i)=>x&(1<<i)).join("+")||"0"
+function B(x,y){
+ let s=0
+ for(let i=0;i<4;i++)s^=((x>>i)&1)&((y>>(i^1))&1)
+ return s
+}
+const partners=[2,6,10,14,1,5,9,13].filter(x=>B(p,x))
+const where=x=>x&12?'outside':'inside'
+function verdict(xs){return new Set(xs.map(where)).size>1?'both':where(xs[0])}
+let actor=6
+el('partners').innerHTML=partners.map(x=>'<button data-x="'+x+'">'+nameOf(x)+'</button>').join('')
+function draw(){
+ const available=[true,true,el('c').checked,el('d').checked]
+ const probes=ports.filter((a,i)=>available[i])
+ const bits=x=>probes.map(a=>B(a,x)).join('')
+ const groups=new Map()
+ for(const x of partners){
+   const id=bits(x)
+   if(!groups.has(id))groups.set(id,[])
+   groups.get(id).push(x)
+ }
+ document.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.x===actor)))
+ const key=bits(actor),choices=groups.get(key)
+ el('event').textContent='Hit · produce(p, '+nameOf(actor)+') = '+nameOf(p^actor)+' · partner '+where(actor)
+ el('readings').innerHTML=[['Original p',p],['Partner',actor],['Result',p^actor]].map(([label,x])=>'<tr><td>'+label+'</td>'+ports.map((a,i)=>available[i]?'<td class="bit">'+B(a,x)+'</td>':'<td class="missing" aria-label="unavailable">—</td>').join('')+'</tr>').join('')
+ const kind=verdict(choices)
+ el('verdict').textContent=({inside:'Inside forced',outside:'Outside forced',both:'Both possible'})[kind]
+ el('count').textContent=choices.length+(choices.length===1?' candidate':' candidates')
+ el('why').textContent=kind==='both'?'The same reading fits '+nameOf(choices.find(x=>x<4))+' inside and '+nameOf(choices.find(x=>x>=4))+' outside.':kind==='inside'?'The two additional readings exclude every partner with a c or d component.':'Every partner with this reading contains a c or d component.'
+ el('labels').textContent=probes.map(nameOf).join(' ')
+ const collisions=[...groups.values()].filter(g=>verdict(g)==='both').length
+ el('score').textContent=collisions+' of '+groups.size+' readings ambiguous'
+ el('groups').innerHTML=[...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([k,xs])=>'<div class="group'+(key===k?' match':'')+'"><span class="bits">'+k+'</span><code>'+xs.map(nameOf).join(', ')+'</code><span class="kind">'+verdict(xs)+'</span></div>').join('')
+}
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{actor=+b.dataset.x;draw()})
+for(const a of ['c','d'])el(a).onchange=draw
+el('reset').onclick=()=>{actor=6;el('c').checked=el('d').checked=false;draw()}
+draw()
+</script>
+</html>

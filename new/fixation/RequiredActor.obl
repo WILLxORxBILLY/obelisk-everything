@@ -1,0 +1,54 @@
+# p is active but need not be the actor that can replace the partner.
+model RequiredActor {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+x = other(b,d)
+y = other(x,c)
+case partners = [x,y]
+case byC = [produce(c,x),produce(c,y)]
+case byP = [produce(p,x),produce(p,y)]
+read on = compare(p,partners)
+read seen = [on,compare(b,partners),compare(c,partners)]
+read zero = other(on,on)
+read label = compare(d,partners)
+prove force(zero,0,on,1)
+prove force(zero,0,compare(c,partners),1)
+prove force(zero,0,compare(b,partners),0)
+prove force(zero,0,compare(b,byP),1)
+prove force(zero,0,compare(b,byC),0)
+prove force(zero,0,compare(c,byC),1)
+prove force(zero,0,compare(p,byC),1)
+prove force(zero,0,other(label,compare(d,byC)),1)
+prove force(zero,0,other(label,compare(d,byP)),0)
+refute covers(seen,label)
+prove compile(partners,seen,[produce(c),turn(c)],1)
+prove compile(partners,label,[produce(c),turn(c)],2)
+
+# All sixteen actors, with both alternatives tested as actual targets.
+o = other(a,a)
+ac = other(a,c)
+ad = other(a,d)
+bc = other(b,c)
+cd = other(c,d)
+pc = other(p,c)
+pd = other(p,d)
+acd = other(ac,d)
+pcd = other(p,cd)
+case actors = [o,a,b,c,d,p,ac,ad,bc,x,cd,pc,pd,acd,y,pcd]
+read positiveX = compare(x,actors)
+read positiveY = compare(y,actors)
+read visibleP = compare(p,actors)
+read visibleB = compare(b,actors)
+read visibleC = compare(c,actors)
+# The OR of the available comparisons must vanish on the actor.
+read ab = other(other(visibleP,visibleB),change(visibleP,visibleB))
+read anySeen = other(other(ab,visibleC),change(ab,visibleC))
+read passes = other(positiveX,change(positiveX,anySeen))
+prove force(passes,1,positiveY,1)
+prove force(passes,1,visibleP,0)
+prove force(passes,1,visibleB,0)
+prove force(passes,1,visibleC,0)
+prove force(passes,1,compare(d,actors),1)
+prove force(anySeen,0,positiveX,"free")

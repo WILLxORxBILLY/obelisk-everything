@@ -1,0 +1,81 @@
+# The two orders give the two three-cycles on the active triangle.
+# x=B(a,t), y=B(b,t). These are independent coordinates on this plane.
+model Cycles {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+p = other(a,b)
+case origin = [z,a,b,p]
+read x = compare(a,origin)
+read y = compare(b,origin)
+read zero = other(x,x)
+prove perp([x,y])
+
+fz = turn(b,turn(a,z))
+fa = turn(b,turn(a,a))
+fb = turn(b,turn(a,b))
+fp = turn(b,turn(a,p))
+gz = turn(a,turn(b,z))
+ga = turn(a,turn(b,a))
+gb = turn(a,turn(b,b))
+gp = turn(a,turn(b,p))
+case ab = [fz,fa,fb,fp]
+case ba = [gz,ga,gb,gp]
+read fx = compare(a,ab)
+read fy = compare(b,ab)
+read gx = compare(a,ba)
+read gy = compare(b,ba)
+prove force(zero,0,other(fx,y),0)
+prove force(zero,0,other(fy,other(x,y)),0)
+prove force(zero,0,other(gx,other(x,y)),0)
+prove force(zero,0,other(gy,x),0)
+
+# Each order preserves every entry of the comparison table.
+prove force(zero,0,other(compare(fz,ab),compare(z,origin)),0)
+prove force(zero,0,other(compare(fa,ab),x),0)
+prove force(zero,0,other(compare(fb,ab),y),0)
+prove force(zero,0,other(compare(fp,ab),compare(p,origin)),0)
+prove force(zero,0,other(compare(gz,ba),compare(z,origin)),0)
+prove force(zero,0,other(compare(ga,ba),x),0)
+prove force(zero,0,other(compare(gb,ba),y),0)
+prove force(zero,0,other(compare(gp,ba),compare(p,origin)),0)
+
+# B(t,F(t)) and B(t,G(t)) from the two independent coordinates.
+# The OR of x and y identifies active inputs on this plane.
+read active = other(other(x,y),change(x,y))
+read forward = other(change(x,fy),change(y,fx))
+read backward = other(change(x,gy),change(y,gx))
+read apart = other(change(fx,gy),change(fy,gx))
+prove force(zero,0,other(active,forward),0)
+prove force(zero,0,other(active,backward),0)
+prove force(zero,0,other(active,apart),0)
+prove force(active,1,x,"free")
+
+# F^2 = G and F followed by G is the identity, so F^3 = I.
+case ff = [turn(b,turn(a,fz)),turn(b,turn(a,fa)),turn(b,turn(a,fb)),turn(b,turn(a,fp))]
+case fg = [turn(a,turn(b,fz)),turn(a,turn(b,fa)),turn(a,turn(b,fb)),turn(a,turn(b,fp))]
+prove force(zero,0,other(compare(a,ff),gx),0)
+prove force(zero,0,other(compare(b,ff),gy),0)
+prove force(zero,0,other(compare(a,fg),x),0)
+prove force(zero,0,other(compare(b,fg),y),0)
+
+# Pointwise realization of the same outcome from one selected actor.
+# This computes a candidate from known data. It does not invoke a scheduler.
+da = other(a,fa)
+db = other(b,fb)
+dp = other(p,fp)
+case choices = [da,db,dp]
+case inputs = [a,b,p]
+case effects = [produce(da,a),produce(db,b),produce(dp,p)]
+case expected = [fa,fb,fp]
+read ax = compare(a,inputs)
+read ay = compare(b,inputs)
+read cx = compare(a,choices)
+read cy = compare(b,choices)
+read first = other(ax,ax)
+prove force(first,0,other(change(ax,cy),change(ay,cx)),1)
+prove force(first,0,other(compare(a,effects),compare(a,expected)),0)
+prove force(first,0,other(compare(b,effects),compare(b,expected)),0)
+prove covers([cx,cy],[ax,ay])
+refute covers([ax],[cx,cy])

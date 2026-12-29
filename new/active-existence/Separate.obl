@@ -1,0 +1,34 @@
+# Positive production with four supplied seeds stays in two planes.
+# Adding the silent result o makes all six produce transforms total.
+model Separate {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = produce(a,b)
+cd = produce(c,d)
+x = other(a,c)
+case bank = [o,a,b,ab,c,d,cd]
+read local = [compare(a,bank),compare(b,bank),compare(c,bank),compare(d,bank)]
+prove compile(bank,local,[produce(a),produce(b),produce(ab),produce(c),produce(d),produce(cd)],7)
+prove reuse(bank,local,[turn(a),turn(b),turn(ab),turn(c),turn(d),turn(cd)])
+read gate = change(compare(b,bank),compare(d,bank))
+prove force(compare(o,bank),0,gate,0)
+case mixed = [x,produce(b,other(b,x))]
+prove force(compare(o,mixed),0,change(compare(b,mixed),compare(d,mixed)),1)
+
+# Every supplied probe can nevertheless test x by acting first with a,
+# then c, and comparing that probe with its own transformed value.
+case outA = [turn(c,turn(a,a))]
+case outB = [turn(c,turn(a,b))]
+case outC = [turn(c,turn(a,c))]
+case outD = [turn(c,turn(a,d))]
+case inA = [a]
+case inB = [b]
+case inC = [c]
+case inD = [d]
+read quiet = compare(o,inA)
+prove force(quiet,0,other(compare(a,outA),compare(x,inA)),0)
+prove force(quiet,0,other(compare(b,outB),compare(x,inB)),0)
+prove force(quiet,0,other(compare(c,outC),compare(x,inC)),0)
+prove force(quiet,0,other(compare(d,outD),compare(x,inD)),0)

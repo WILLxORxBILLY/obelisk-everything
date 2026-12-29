@@ -1,0 +1,38 @@
+# Every ordered right factor on three distinct ports. The left end is
+# A in the closed test domain. There is exactly one successful factor
+# at either state. Incidence at A is constant throughout.
+model Triangle {
+  port [A = [1,0], Q = [0,1], C = [1,1]]
+}
+line aq = line(A,Q)
+line qa = line(Q,A)
+line ac = line(A,C)
+line ca = line(C,A)
+line qc = line(Q,C)
+line cq = line(C,Q)
+case two = [aq,ac]
+read anchor = compare(A,two)
+read which = compare(Q,two)
+prove reuse(two,which,[compose(aq),compose(qa),compose(ac),compose(ca),compose(qc),compose(cq)])
+refute reuse(two,anchor,[compose(aq),compose(qa),compose(ac),compose(ca),compose(qc),compose(cq)])
+refute compose(aq,aq)
+refute compose(aq,qa)
+refute compose(aq,ac)
+refute compose(aq,ca)
+prove compose(aq,qc)
+refute compose(aq,cq)
+refute compose(ac,aq)
+refute compose(ac,qa)
+refute compose(ac,ac)
+refute compose(ac,ca)
+refute compose(ac,qc)
+prove compose(ac,cq)
+line next = compose(aq,qc)
+line back = compose(next,cq)
+case visited = [aq,next,back]
+read onQ = compare(Q,visited)
+read onA = compare(A,visited)
+read onC = compare(C,visited)
+prove force(onA,1,onQ,"free")
+prove covers(onQ,onC)
+refute covers(onA,onC)

@@ -1,0 +1,119 @@
+Shared-boundary source commit a633699f71fa0ee615bd8b0d62ae6daad56552aa
+cwd /workspace/scratch/obelisk/active-existence/release LEAN_PATH /workspace/scratch/obelisk/active-existence/release:/workspace/scratch/obelisk/boundary/replay/olean
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] binary SHA-256 6a92e66813dffae2d5475766410c97a684ebf9a9744b5b0245792089afa70a7d
+lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/workspace/scratch/obelisk/lean-4.15.0-linux/bin/lean --version -> 0
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+Legacy checks use /workspace/scratch/obelisk/active-existence/release/legacy as cwd and LEAN_PATH
+/workspace/scratch/obelisk/lean-4.15.0-linux/bin/lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o TraceReading.olean TraceReading.lean -> 0
+/workspace/scratch/obelisk/lean-4.15.0-linux/bin/lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o WhatIsCounted.olean WhatIsCounted.lean -> 0
+/workspace/scratch/obelisk/lean-4.15.0-linux/bin/lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Past.olean Past.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o WhatIsCounted.olean WhatIsCounted.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/OnePort.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Scores.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Star.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Stuck.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/shared-boundary/Window.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/active-existence/Origins.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-15.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-16.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Origins-17.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/active-existence/Origins.obl /workspace/scratch/obelisk/active-existence/release/evidence/Origins.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Origins.olean Origins.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/active-existence/Retained.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Retained-15.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/active-existence/Retained.obl /workspace/scratch/obelisk/active-existence/release/evidence/Retained.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Retained.olean Retained.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/active-existence/Parents.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-15.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-16.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-17.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-18.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-19.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-20.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-21.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Parents-22.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/active-existence/Parents.obl /workspace/scratch/obelisk/active-existence/release/evidence/Parents.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Parents.olean Parents.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/active-existence/Residual.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Residual-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/active-existence/Residual.obl /workspace/scratch/obelisk/active-existence/release/evidence/Residual.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Residual.olean Residual.lean -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/active-existence/Separate.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/active-existence/release/Separate-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/active-existence/Separate.obl /workspace/scratch/obelisk/active-existence/release/evidence/Separate.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Separate.olean Separate.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Activity.olean Activity.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Past.olean Past.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Bridge.olean Bridge.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Projection.olean Projection.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Separation.olean Separation.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Choice.olean Choice.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Reading.olean Reading.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Endpoints.olean Endpoints.lean -> 0

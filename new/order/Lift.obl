@@ -1,0 +1,77 @@
+# Two turns in chronological order a,b. The independent c,d plane stays fixed.
+# Align all sixteen input lifts by the displaced value 0,a,b,a+b.
+# F and G denote the two opposite words. No inverse displacement is chosen.
+model Lift {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(ab,c)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(ab,d)
+cd = other(c,d)
+acd = other(ac,d)
+bcd = other(bc,d)
+abcd = other(abc,d)
+case liftsF = [o,ab,a,b,c,abc,ac,bc,d,abd,ad,bd,cd,abcd,acd,bcd]
+case changeF = [other(o,turn(b,turn(a,o))),other(ab,turn(b,turn(a,ab))),other(a,turn(b,turn(a,a))),other(b,turn(b,turn(a,b))),other(c,turn(b,turn(a,c))),other(abc,turn(b,turn(a,abc))),other(ac,turn(b,turn(a,ac))),other(bc,turn(b,turn(a,bc))),other(d,turn(b,turn(a,d))),other(abd,turn(b,turn(a,abd))),other(ad,turn(b,turn(a,ad))),other(bd,turn(b,turn(a,bd))),other(cd,turn(b,turn(a,cd))),other(abcd,turn(b,turn(a,abcd))),other(acd,turn(b,turn(a,acd))),other(bcd,turn(b,turn(a,bcd)))]
+read AF = compare(a,liftsF)
+read VAF = compare(a,changeF)
+read BF = compare(b,liftsF)
+read VBF = compare(b,changeF)
+read CF = compare(c,liftsF)
+read VCF = compare(c,changeF)
+read DF = compare(d,liftsF)
+read VDF = compare(d,changeF)
+case liftsG = [o,b,ab,a,c,bc,abc,ac,d,bd,abd,ad,cd,bcd,abcd,acd]
+case changeG = [other(o,turn(a,turn(b,o))),other(b,turn(a,turn(b,b))),other(ab,turn(a,turn(b,ab))),other(a,turn(a,turn(b,a))),other(c,turn(a,turn(b,c))),other(bc,turn(a,turn(b,bc))),other(abc,turn(a,turn(b,abc))),other(ac,turn(a,turn(b,ac))),other(d,turn(a,turn(b,d))),other(bd,turn(a,turn(b,bd))),other(abd,turn(a,turn(b,abd))),other(ad,turn(a,turn(b,ad))),other(cd,turn(a,turn(b,cd))),other(bcd,turn(a,turn(b,bcd))),other(abcd,turn(a,turn(b,abcd))),other(acd,turn(a,turn(b,acd)))]
+read AG = compare(a,liftsG)
+read VAG = compare(a,changeG)
+read BG = compare(b,liftsG)
+read VBG = compare(b,changeG)
+read CG = compare(c,liftsG)
+read VCG = compare(c,changeG)
+read DG = compare(d,liftsG)
+read VDG = compare(d,changeG)
+read zero = other(AF,AF)
+read displacement = [VAF,VBF,VCF,VDF]
+prove perp([AF,BF,CF,DF])
+prove perp([AG,BG,CG,DG])
+prove perp([VAF,VBF,CF,DF])
+prove force(zero,0,VCF,0)
+prove force(zero,0,VDF,0)
+prove force(zero,0,VCG,0)
+prove force(zero,0,VDG,0)
+prove force(zero,0,other(VAF,VAG),0)
+prove force(zero,0,other(VBF,VBG),0)
+# The two orders split the comparison. AF = s_F(a,v), AG = s_G(a,v).
+prove force(zero,0,other(other(AF,AG),VAF),0)
+prove force(zero,0,other(other(BF,BG),VBF),0)
+prove force(VAF,1,other(AF,AG),1)
+prove force(VBF,1,other(BF,BG),1)
+# X = VBF, Y = VAF are the coefficients of the displacement.
+prove force(zero,0,other(AF,VBF),0)
+prove force(zero,0,other(BF,other(VAF,VBF)),0)
+prove covers([AF,BF],displacement)
+prove covers(displacement,[AF,BF,AG,BG])
+refute covers(displacement,[AF,BF,CF,DF])
+# Test all fifteen nonzero probes. Exactly a,b,a+b descend.
+prove covers(displacement,compare(a,liftsF))
+prove covers(displacement,compare(b,liftsF))
+prove covers(displacement,compare(ab,liftsF))
+refute covers(displacement,compare(c,liftsF))
+refute covers(displacement,compare(ac,liftsF))
+refute covers(displacement,compare(bc,liftsF))
+refute covers(displacement,compare(abc,liftsF))
+refute covers(displacement,compare(d,liftsF))
+refute covers(displacement,compare(ad,liftsF))
+refute covers(displacement,compare(bd,liftsF))
+refute covers(displacement,compare(abd,liftsF))
+refute covers(displacement,compare(cd,liftsF))
+refute covers(displacement,compare(acd,liftsF))
+refute covers(displacement,compare(bcd,liftsF))
+refute covers(displacement,compare(abcd,liftsF))

@@ -1,0 +1,59 @@
+# Generated positive pair in two independent planes. d hits both and
+# changes both targets. The fixed p readout cannot see this change.
+model Both {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+u = other(a,c)
+v = other(b,c)
+p = produce(u,v)
+z = other(p,p)
+du = produce(d,u)
+dv = produce(d,v)
+case orbit = [u,v,du,dv]
+read always = compare(p,orbit)
+read both = compare(d,orbit)
+read phase = compare(c,orbit)
+read test = compare(u,orbit)
+read zero = other(test,test)
+prove force(zero,0,both,1)
+prove force(zero,0,always,1)
+prove perp([phase,test])
+prove compile(orbit,always,[produce(d),produce(p)],1)
+prove compile(orbit,[phase,test],[produce(d),produce(p)],4)
+case afterD = [du,dv,produce(d,du),produce(d,dv)]
+prove force(zero,0,other(compare(c,afterD),phase),1)
+prove force(zero,0,other(compare(u,afterD),test),1)
+prove force(zero,0,other(compare(p,afterD),always),0)
+# d and p act differently but agree under the u and p readouts.
+case afterP = [produce(p,u),produce(p,v),produce(p,du),produce(p,dv)]
+prove force(zero,0,other(compare(u,afterD),compare(u,afterP)),0)
+prove force(zero,0,other(compare(c,afterD),compare(c,afterP)),1)
+
+# A common positive d before the same two u gates reverses which
+# original parent survives. No p reading detects the change in advance.
+case parents = [u,v]
+case plain1 = [produce(u,u),produce(u,v)]
+case plain2 = [produce(u,produce(u,u)),produce(u,produce(u,v))]
+case delayed1 = [produce(u,du),produce(u,dv)]
+case delayed2 = [produce(u,produce(u,du)),produce(u,produce(u,dv))]
+read initial = compare(p,parents)
+read mark = compare(u,parents)
+prove force(initial,1,mark,"free")
+prove force(initial,1,compare(p,plain1),0)
+prove force(initial,1,compare(p,delayed1),0)
+prove force(initial,1,other(compare(p,plain2),mark),0)
+prove force(initial,1,other(compare(p,delayed2),mark),1)
+# The same closed seven cases. u exposes a previously hidden distinction.
+case pool = [z,p,d,u,v,du,dv]
+read readP = compare(p,pool)
+read readU = compare(u,pool)
+read readC = compare(c,pool)
+classes = compile(pool,readP,[produce(d),produce(p),produce(u)])
+prove compile(pool,readP,[produce(d),produce(p)],2)
+prove compile(pool,readP,[produce(d),produce(p),produce(u)],4)
+prove covers([readP,readU],classes)
+prove covers(classes,[readP,readU])
+refute covers(classes,readC)
+refute reuse(pool,readP,[produce(d),produce(p),produce(u)])
+prove reuse(pool,[readP,readU],[produce(d),produce(p),produce(u)])

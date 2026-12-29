@@ -1,0 +1,66 @@
+# Every independent positive pair is specified by this one symmetric table.
+model FirstUse {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,0,0],[1,0,0,1],[1,0,1,0]]
+}
+q = produce(a,b)
+yc = produce(q,c)
+yd = produce(q,d)
+ac = produce(a,c)
+ad = produce(a,d)
+rc = produce(b,ac)
+rd = produce(b,ad)
+cd = produce(c,d)
+bc = other(b,c)
+# All available unordered positive pairs after q was made.
+# First (q,c),(q,d), then (a,b),(a,c),(a,d),(c,d),(q,a),(q,b).
+case outputs = [yc,yd,q,ac,ad,cd,produce(q,a),produce(q,b)]
+read ra = compare(a,outputs)
+read rb = compare(b,outputs)
+read rcBit = compare(c,outputs)
+read rdBit = compare(d,outputs)
+read hasQ = compare(q,outputs)
+read target = change(hasQ,other(rcBit,rdBit))
+read oneOfTwo = change(rb,target)
+read wantC = change(oneOfTwo,rcBit)
+read wantD = change(oneOfTwo,rdBit)
+case firstOperand = [q,q,a,a,a,c,q,q]
+read usedQ = other(compare(b,firstOperand),change(compare(q,firstOperand),compare(b,firstOperand)))
+prove force(oneOfTwo,1,usedQ,1)
+prove force(usedQ,1,oneOfTwo,"free")
+prove force(wantC,1,wantD,0)
+prove force(wantD,1,wantC,0)
+prove force(oneOfTwo,1,other(wantC,wantD),1)
+prove force(oneOfTwo,1,wantC,"free")
+
+# Each target is recovered in two positive steps using a then b.
+case end = [yc,rc,yd,rd]
+case start = [c,c,d,d]
+case middle = [ac,ac,ad,ad]
+read final = [compare(a,end),compare(b,end),compare(c,end),compare(d,end)]
+read original = [compare(a,start),compare(b,start),compare(c,start),compare(d,start)]
+read class = [compare(q,start),compare(cd,start),compare(bc,start)]
+read one = compare(q,start)
+read zero = other(one,one)
+prove force(zero,0,one,1)
+prove force(zero,0,compare(a,start),1)
+prove force(zero,0,compare(b,start),0)
+prove force(zero,0,compare(b,middle),1)
+prove force(zero,0,compare(q,middle),0)
+prove force(zero,0,compare(q,end),1)
+prove covers(original,final)
+prove covers(final,original)
+prove covers(class,final)
+
+# Can the first required parent be selected from the hidden class?
+case both = [c,yc,d,yd]
+read local = [compare(q,both),compare(cd,both),compare(bc,both)]
+read firstA = compare(a,both)
+read firstB = compare(b,both)
+read active = compare(q,both)
+prove force(active,1,other(firstA,firstB),1)
+refute covers(local,firstA)
+refute covers(local,firstB)
+prove covers([local,firstA],[firstA,firstB])
+prove compile(both,local,[turn(q),produce(q)],2)
+prove compile(both,[local,firstA],[turn(q),produce(q)],4)

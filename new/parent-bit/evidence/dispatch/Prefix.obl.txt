@@ -1,0 +1,19 @@
+model OneChain {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+# All parents arise from one chain of positive productions.
+base = other(a,b)
+p = other(b,c)
+r = other(other(a,c),d)
+t = other(a,d)
+x = produce(p,base)
+k = produce(p,x)
+q = produce(b,k)
+l = produce(b,q)
+u = produce(r,l)
+m = produce(r,u)
+v = produce(t,m)
+n = produce(t,v)
+z = other(x,q)
+zz = other(u,v)

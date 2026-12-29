@@ -1,0 +1,50 @@
+# Three silent decompositions of c and two orders per pair.
+model Decode {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+pc = other(p,c)
+ma = turn(ac,turn(a,d))
+mb = turn(bc,turn(b,d))
+mp = turn(pc,turn(p,d))
+ha = other(d,ma)
+hb = other(d,mb)
+hp = other(d,mp)
+case hit = [ha,hb,hp]
+case miss = [other(c,ha),other(c,hb),other(c,hp)]
+case left = [a,b,p]
+case right = [ac,bc,pc]
+read h = [compare(a,hit),compare(b,hit),compare(c,hit),compare(d,hit)]
+read m = [compare(a,miss),compare(b,miss),compare(c,miss),compare(d,miss)]
+read expectedH = [compare(a,right),compare(b,right),compare(c,right),compare(d,right)]
+read expectedM = [compare(a,left),compare(b,left),compare(c,left),compare(d,left)]
+read x = compare(a,hit)
+read y = compare(b,hit)
+read zero = other(x,x)
+prove force(zero,0,compare(d,hit),1)
+prove force(zero,0,compare(d,miss),0)
+prove covers(h,expectedH)
+prove covers(m,expectedM)
+prove covers([x,y],[expectedH,expectedM])
+refute covers(x,[expectedH,expectedM])
+refute covers(y,[expectedH,expectedM])
+# Uniform single turns collapse every silent pair. An exceptional
+# single turn still allows a codebook for the silent-only domain.
+case uniform = [turn(c,d),turn(c,d),turn(c,d)]
+case exceptOne = [turn(c,d),mb,mp]
+case exceptTwo = [turn(c,d),turn(c,d),mp]
+read common = [compare(a,uniform),compare(b,uniform),compare(c,uniform),compare(d,uniform)]
+refute covers(common,[expectedH,expectedM])
+prove covers([compare(a,exceptOne),compare(b,exceptOne)],[expectedH,expectedM])
+refute covers([compare(a,exceptTwo),compare(b,exceptTwo)],[expectedH,expectedM])
+# A single output value cannot remember order, even retaining all four readings.
+case ordered = [ma,turn(a,turn(ac,d)),mb,turn(b,turn(bc,d)),mp,turn(p,turn(pc,d))]
+case named = [a,ac,b,bc,p,pc]
+read outBits = [compare(a,ordered),compare(b,ordered),compare(c,ordered),compare(d,ordered)]
+read orderBit = compare(d,named)
+refute covers(outBits,orderBit)
+refute derive(outBits,orderBit)
+prove force(other(orderBit,orderBit),0,orderBit,"free")

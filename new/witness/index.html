@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did we return to a? · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e36;--muted:#49626b;--line:#c8d3cc;--paper:#f8f7f1;--green:#006854;--clay:#a04022;--light:#e4f1e9;--sand:#ffead8;--mono:ui-monospace,"DejaVu Sans Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:25px 28px}
+header,footer,.bar,.controls,.switch,.track,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar,.controls{justify-content:space-between}
+header,.kicker,.badge,.figure{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--muted)}
+header span:first-child{display:flex;align-items:center;gap:10px;color:var(--ink)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(40px,7vw,66px)/1.08 Georgia,serif;letter-spacing:-.035em}
+h1{margin:24px 0 10px}
+h2{font-size:clamp(26px,4vw,34px)}
+em{color:var(--green)}
+p{max-width:76ch}
+.intro{font-size:17px}
+code,td,th{font-family:var(--mono);letter-spacing:-.02em}
+code{font-size:.97em}
+.card{margin:24px 0 21px;background:#fffefa;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.controls{background:var(--ink);padding:14px 19px 14px 23px;color:white}
+.controls div{display:flex;gap:10px}
+button,.switch{font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+button{background:none;color:#fffefa;border:1px solid #88a0a7;border-radius:7px;min-height:44px;padding:9px 14px}
+button:last-child{color:var(--ink);background:#ffe0ac;border-color:#ffe0ac}
+button:disabled{opacity:.58;cursor:default}
+button:enabled:hover{border-color:white;box-shadow:0 0 0 1px white}
+button:focus-visible,a:focus-visible,.switch:focus-within{outline:3px solid #df8526;outline-offset:3px}
+.pad{padding:18px 22px}
+#explanation{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.alternatives,.matrices{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.case{border-top:2px solid currentColor;padding-top:10px;color:var(--green)}
+.case:nth-child(2){color:var(--clay)}
+.figure,.kicker{color:var(--muted)}
+.track{font:500 clamp(21px,4vw,29px)/1.45 var(--mono);margin:7px 0;gap:10px}
+.track span{color:var(--muted);font:normal 19px/1 Georgia,serif}
+#statement{font:600 19px/1.3 var(--mono);overflow-wrap:anywhere}
+aside{padding:13px 22px;font-size:14px;background:#eff2ed;border-top:1px solid #dbe3dc;color:var(--muted)}
+.switch{gap:9px;display:inline-flex;color:var(--ink);background:#fffefa;padding:11px 13px;border:1px solid #849e96;border-radius:7px;min-height:44px}
+.switch:has(:checked){background:var(--sand);border-color:var(--clay)}
+input{width:19px;height:19px;accent-color:var(--clay);margin:0}
+.legend{font-size:14px;color:var(--muted);margin:10px 0}
+.legend i{font:600 normal 14px var(--mono);background:var(--light);color:var(--green);padding:2px 6px}
+table{table-layout:fixed;width:100%;border-spacing:2px;text-align:center}
+caption{text-align:left;padding:5px 0 7px;font-weight:700;color:var(--green)}
+table:nth-child(2) caption{color:var(--clay)}
+th,td{font-size:15px;padding:5px 0;line-height:1.38}
+th{color:var(--muted)}
+td{color:#586b70;background:#edeee9;border-radius:3px}
+td[data-hit="1"]{background:var(--light);font-weight:700;color:var(--green)}
+tbody tr:last-child th{border-left:3px solid var(--clay)}
+tbody tr:last-child td{box-shadow:inset 0 0 0 1px #889f93}
+td.extra,td.extra[data-hit="1"],th.extra{color:var(--clay);background:var(--sand)}
+td.extra[data-hit="1"]{background:var(--clay);color:white}
+.status{margin:18px 0 25px;border-left:4px solid var(--green);padding:14px 18px;background:var(--light)}
+.status[data-different="true"]{background:var(--sand);border-color:var(--clay)}
+h3{font-size:18px;line-height:1.3}
+.status p,.note p{margin-top:6px}
+.note{border-top:1px solid var(--line);padding:21px 0}
+.note p{font-size:15px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:17px;font-size:14px}
+@media(max-width:620px){
+ main{padding:17px 13px}
+ header{font-size:10px;gap:4px}
+ .controls{padding:12px;gap:6px}
+ .controls div{gap:6px}
+ button{font-size:13px;padding:8px 10px}
+ .kicker,.badge,.figure{font-size:11px;letter-spacing:.03em}
+ .pad{padding:14px 12px}
+ aside{padding:12px}
+ .track{font-size:18px;gap:4px}
+ .track span{font-size:15px}
+ .alternatives{gap:12px}
+ .matrices{gap:7px}
+ .case code{font-size:13px}
+ table{border-spacing:1px}
+ th,td{font-size:12px;padding:5px 0}
+ caption{font-size:14px}
+ .status{padding:13px}
+ .legend{gap:7px}
+ .intro{font-size:16px}
+ #statement{font-size:16px}
+}
+@media(max-width:340px){.matrices{grid-template-columns:1fr}.track{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#006854" stroke-width="1.7"><path d="M3 19 12 3l9 16H3Z"/><path d="M12 3v16" stroke="#a04022"/></svg>Obelisk · Witness</span>
+<span>Comparison experiment</span>
+</header>
+<h1>Did we return to <em>a</em>?</h1>
+<p class="intro">Take the same two positive steps in two different settings. Keep every intermediate result. Can the expression tell whether it came back to its original profile?</p>
+<noscript>This comparison requires JavaScript. See the study notes for the full argument.</noscript>
+<section class="card" aria-label="Trace controls">
+<div class="controls">
+<span id="counter" class="badge"></span>
+<div><button id="back" type="button">← Back</button><button id="next" type="button">Next →</button></div>
+</div>
+<div class="pad">
+<div aria-live="polite" aria-atomic="true">
+<h2 id="statement"></h2>
+<p id="explanation"></p>
+</div>
+<div class="alternatives">
+<div class="case">
+<span class="kicker">Case I</span> &nbsp;<code>t = a+b</code>
+<div class="track" id="track0"></div>
+<code id="result0"></code>
+</div>
+<div class="case">
+<span class="kicker">Case II</span> &nbsp;<code>t = a+b+c</code>
+<div class="track" id="track1"></div>
+<code id="result1"></code>
+</div>
+</div>
+</div>
+<aside>You can see the full formulas above. The expression starts with the names <code>a</code>, <code>b</code>, <code>t</code> and their comparisons. It has no separate input for <code>c</code> or <code>d</code>.</aside>
+</section>
+<section aria-labelledby="local">
+<div class="bar">
+<h2 id="local">What can it see?</h2>
+<label class="switch"><input id="external" type="checkbox">Add outside probe d</label>
+</div>
+<div class="legend"><span><i>1</i> hit</span><span>0 silent</span><span>Read each row against the names above it.</span></div>
+<div class="matrices">
+<table id="grid0" aria-label="Case I comparisons"></table>
+<table id="grid1" aria-label="Case II comparisons"></table>
+</div>
+<div class="status" role="status" aria-atomic="true">
+<h3 id="match"></h3><p id="verdict"></p>
+</div>
+</section>
+<section class="note">
+<h2>Why the readings agree</h2>
+<p>In <code>Twins.obl</code>, the four names <code>s</code>, <code>u</code>, <code>v</code> and <code>z</code> here correspond to the starting product, the middle, the finish and the gap. Two hits carry the starting product to the finish. Forming the gap is a separate calculation.</p>
+<p>The four ports have just two positive pairs, <code>a</code> with <code>b</code> and <code>c</code> with <code>d</code>. The order makes no difference. Addition means XOR, so equal terms cancel. On a hit, <code>produce</code> adds the two profiles. The operation <code>other</code> adds them even when they are silent to each other.</p>
+<p>Every internal expression uses only <code>a</code>, <code>b</code> and <code>c</code> in its full formula. The extra <code>c</code> in Case II can never change a comparison with any of those terms. This remains true after any number of internal steps. Supplying <code>d</code> changes which comparisons are possible. The example gives no rule requiring that probe to arrive.</p>
+</section>
+<footer><a href="README.md">Study notes</a><a href="Twins.obl">Twins.obl</a></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const a = 1, b = 2, c = 4, d = 8;
+function nameOf(x) {
+  return [...'abcd'].filter((v,i) => x & (1<<i)).join('+') || '0';
+}
+function compare(x,y) {
+  return ((x & (y>>1) & 1) ^ (y & (x>>1) & 1) ^
+    ((x>>2) & (y>>3) & 1) ^ ((y>>2) & (x>>3) & 1));
+}
+function produce(x,y) { return compare(x,y) ? x ^ y : 0; }
+function deriveProfiles(t) {
+  const p = produce(a,b);
+  const s = produce(b,p);
+  const u = produce(p,s);
+  const v = produce(t,u);
+  const z = s ^ v;
+  return {a,b,t,p,s,u,v,z};
+}
+const histories = [deriveProfiles(a^b),deriveProfiles(a^b^c)];
+const stages = [
+  ['Start at a','All three initial names hit one another in pairs. Only the full formula for t differs.'],
+  ['p = produce(a,b)','The first pair hits. Keep p as a new name. Its readings agree with those of t against all the internal names.'],
+  ['s = produce(b,p)','This hit gives a fresh starting expression s. It has the profile a. Keep the name s so the record includes its production.'],
+  ['u = produce(p,s)','Step one. The new profile p hits a. Both runs move to b. Keep u as the name of this result.'],
+  ['v = produce(t,u)','Step two. The profile t hits u in each run. The final profile v has the same internal readings as the starting profile a.'],
+  ['z = other(s,v)','Take the difference of the start and finish. This last line uses XOR. Its inputs are silent to each other.']
+];
+let stage = 0;
+function draw() {
+  const external = el('external').checked;
+  const names = Object.keys(histories[0]).slice(0,3+stage);
+  const last = names[names.length-1];
+  const probes = external ? [...names,'d'] : names;
+  el('counter').textContent = 'Stage '+(stage+1)+' / '+stages.length;
+  el('back').disabled = !stage;
+  el('next').textContent = stage===5 ? 'Restart ↺' : 'Next →';
+  el('statement').textContent = stages[stage][0];
+  el('explanation').textContent = stages[stage][1];
+  const tables = histories.map((h,i) => {
+    const path = [stage>=2?h.s:a,h.u,h.v].slice(0,1+(stage>=3)+(stage>=4));
+    el('track'+i).innerHTML = path.map(nameOf).join(' <span>→</span> ');
+    el('result'+i).textContent = stage===0 ? 'start = a' : last+' = '+nameOf(h[last]);
+    const values = names.map(n => probes.map(k => compare(h[n], k==='d' ? d : h[k])));
+    const header = probes.map(k => '<th scope="col" class="'+(k==='d'?'extra':'')+'">'+k+'</th>').join('');
+    const rows = values.map((row,r) =>
+      '<tr><th scope="row">'+names[r]+'</th>'+row.map((bit,j) =>
+        '<td data-hit="'+bit+'" class="'+(probes[j]==='d'?'extra':'')+'">'+bit+'</td>'
+      ).join('')+'</tr>').join('');
+    el('grid'+i).innerHTML = '<caption>Case '+(i?'II':'I')+'</caption><thead><tr><th scope="col">×</th>'+header+'</tr></thead><tbody>'+rows+'</tbody>';
+    return values;
+  });
+  const differences = names.filter((n,i)=>tables[0][i].some((value,j)=>value!==tables[1][i][j]));
+  const count = names.length**2;
+  el('match').textContent = external ? 'Probe d separates the cases' : 'All '+count+' internal readings agree';
+  document.querySelector('.status').dataset.different = String(differences.length>0);
+  el('verdict').textContent = external
+    ? 'The d column differs for '+differences.join(', ')+'. '+(stage===5
+      ? 'Comparing d with z gives 0 in Case I and 1 in Case II. This reveals the hidden c.'
+      : 'The formula for t includes c only in Case II. The internal readings still agree.')
+    : (stage===5
+      ? 'The row for z is all zeros in both cases. With these comparisons, zero and c look identical. Try adding the outside probe d.'
+      : stage===4 ? 'Each run appears to return to a. Take the difference to test this return.'
+      : 'Both runs give the same evidence so far. The outside probe is optional.');
+}
+el('next').onclick = () => {
+  if(stage===5) {stage=0;el('external').checked=false;} else stage++;
+  draw();
+};
+el('back').onclick = () => {if(stage>0)stage--;draw();};
+el('external').onchange = draw;
+draw();
+</script>
+</body>
+</html>

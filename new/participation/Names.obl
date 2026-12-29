@@ -1,0 +1,42 @@
+# Two different ordered terms. These tests ask what their profile values retain.
+model Names {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+q = produce(a,b)
+r = produce(b,a)
+case birth = [q,r]
+case left = [a,b]
+case right = [b,a]
+case first = [produce(q,a),produce(r,a)]
+case second = [produce(q,produce(q,a)),produce(r,produce(r,a))]
+read namedSide = compare(a,left)
+read self = compare(q,birth)
+read full = [compare(a,birth),compare(b,birth)]
+read initial = compare(a,right)
+prove force(namedSide,0,initial,1)
+prove force(namedSide,1,initial,0)
+prove force(self,0,compare(a,birth),1)
+prove force(self,0,compare(b,birth),1)
+refute covers(full,namedSide)
+prove force(self,0,compare(a,first),1)
+prove force(self,0,compare(b,first),0)
+prove force(self,0,compare(a,second),0)
+prove force(self,0,compare(b,second),1)
+refute covers([full,compare(a,first),compare(a,second)],namedSide)
+case live = [a,b]
+read local = compare(q,live)
+prove compile(live,local,[produce(q),produce(r)],1)
+prove compile(live,compare(a,live),[produce(q),produce(r)],2)
+# Without q's row only the two original ordered positive pairs survive.
+case allPositive = [q,r,produce(q,a),produce(a,q),produce(q,b),produce(b,q)]
+case front = [a,b,q,a,q,b]
+case back = [b,a,a,q,b,q]
+read noQ = change(compare(q,front),compare(q,back))
+read on = compare(q,allPositive)
+read zero = other(on,on)
+prove force(noQ,1,on,0)
+prove force(noQ,0,on,1)
+prove force(zero,0,other(noQ,on),1)
+prove force(noQ,1,compare(a,allPositive),1)
+prove force(noQ,1,compare(b,allPositive),1)

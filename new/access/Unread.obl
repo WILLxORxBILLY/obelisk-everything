@@ -1,0 +1,58 @@
+# Same initial candidates, fixed p readout, existing total operations only.
+# Compare the whole future with the readouts of prefixes actually specified.
+model Unread {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = other(a,b)
+z = other(a,a)
+case all = [z,a,b,p]
+read view = compare(p,all)
+read exactA = compare(a,all)
+read exactB = compare(b,all)
+gated = compile(all,view,[produce(a)])
+refute reuse(all,view,[produce(a)])
+prove compile(all,view,[produce(a)],4)
+prove covers(gated,[exactA,exactB])
+prove covers([exactA,exactB],gated)
+refute reversible(all,gated,view,[produce(a)])
+prove compile(all,view,[produce(p)],2)
+prove compile(all,view,[produce(p),produce(a),produce(b)],4)
+prove compile(all,view,[turn(a)],4)
+prove reversible(all,gated,view,[turn(a)])
+
+# With produce(a), the immediate p-reading is 1 only on p.
+case one = [produce(a,z),produce(a,a),produce(a,b),produce(a,p)]
+case two = [produce(a,produce(a,z)),produce(a,produce(a,a)),produce(a,produce(a,b)),produce(a,produce(a,p))]
+read soon = compare(p,one)
+read later = compare(p,two)
+read nil = other(view,view)
+prove force(nil,0,other(soon,change(exactA,exactB)),0)
+refute covers([view,soon],gated)
+prove covers([view,soon,later],gated)
+refute covers([view,later],gated)
+refute covers([compare(a,two),compare(b,two)],gated)
+
+# The two positive parents compare equally to p.
+case parents = [a,b]
+read start = compare(p,parents)
+read wanted = compare(a,parents)
+case acted = [produce(a,a),produce(a,b)]
+case repeated = [produce(a,produce(a,a)),produce(a,produce(a,b))]
+case turned = [turn(a,a),turn(a,b)]
+read first = compare(p,acted)
+read second = compare(p,repeated)
+read moved = compare(p,turned)
+prove force(start,1,wanted,"free")
+prove force(start,1,first,0)
+prove force(start,1,other(second,wanted),0)
+prove force(start,1,other(moved,wanted),1)
+prove covers([start,second],wanted)
+refute covers([start,first],wanted)
+prove covers(moved,wanted)
+# Check loss of activity via both independent comparison columns.
+prove force(wanted,0,compare(a,acted),0)
+prove force(wanted,0,compare(b,acted),0)
+prove force(wanted,1,compare(a,acted),1)
+prove force(wanted,1,compare(b,acted),1)
+prove force(start,1,compare(b,turned),1)

@@ -1,0 +1,53 @@
+# Retain two actual outputs x,q of the positive trace.
+# The outside partner is promised to hit their difference.
+model WhichTwin {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+t = other(p,c)
+x = produce(b,p)
+mid = produce(p,x)
+q = produce(t,mid)
+gap = other(x,q)
+da = other(d,a)
+db = other(d,b)
+dp = other(d,p)
+dc = other(d,c)
+dca = other(dc,a)
+dcb = other(dc,b)
+dcp = other(dc,p)
+case partner = [d,db,da,dp,dc,dcb,dca,dcp]
+read g = compare(gap,partner)
+read l = compare(x,partner)
+read r = compare(q,partner)
+read nilBit = other(g,g)
+prove force(nilBit,0,g,1)
+prove force(g,1,l,"free")
+prove force(g,1,r,"free")
+prove force(g,1,other(l,r),1)
+prove force(g,1,change(l,r),0)
+refute covers(g,l)
+refute covers(g,r)
+prove covers([g,l],r)
+prove derive([g,l],r)
+case forward = [turn(q,turn(x,d)),turn(q,turn(x,db)),turn(q,turn(x,da)),turn(q,turn(x,dp)),turn(q,turn(x,dc)),turn(q,turn(x,dcb)),turn(q,turn(x,dca)),turn(q,turn(x,dcp))]
+case backward = [turn(x,turn(q,d)),turn(x,turn(q,db)),turn(x,turn(q,da)),turn(x,turn(q,dp)),turn(x,turn(q,dc)),turn(x,turn(q,dcb)),turn(x,turn(q,dca)),turn(x,turn(q,dcp))]
+case expected = [produce(q,d),produce(x,db),produce(q,da),produce(x,dp),produce(q,dc),produce(x,dcb),produce(q,dca),produce(x,dcp)]
+read fa = compare(a,forward)
+read fb = compare(b,forward)
+read fc = compare(c,forward)
+read fd = compare(d,forward)
+prove force(g,1,other(fa,compare(a,expected)),0)
+prove force(g,1,other(fb,compare(b,expected)),0)
+prove force(g,1,other(fc,compare(c,expected)),0)
+prove force(g,1,other(fd,compare(d,expected)),0)
+prove force(g,1,other(fa,compare(a,backward)),0)
+prove force(g,1,other(fb,compare(b,backward)),0)
+prove force(g,1,other(fc,compare(c,backward)),0)
+prove force(g,1,other(fd,compare(d,backward)),0)
+case lost = [produce(q,produce(x,d)),produce(q,produce(x,db)),produce(q,produce(x,da)),produce(q,produce(x,dp)),produce(q,produce(x,dc)),produce(q,produce(x,dcb)),produce(q,produce(x,dca)),produce(q,produce(x,dcp))]
+prove force(g,1,compare(gap,lost),0)
+prove force(g,1,compare(gap,forward),1)
+prove reuse(partner,g,[turn(x),turn(q)])
+prove compile(partner,g,[turn(x),turn(q)],1)

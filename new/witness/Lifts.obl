@@ -1,0 +1,51 @@
+# Four initial roles a,b,t,u have the same comparison table in every case.
+# p=a+b. The residual words are t+p and u+p.
+# Their possible zero relations exhaust the five subspaces of a binary plane.
+model Lifts {
+  port [a,b,c,d,e,f]
+  compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+p = produce(a,b)
+pc = other(p,c)
+pe = other(p,e)
+b0 = produce(a,p)
+bc = produce(a,pc)
+be = produce(a,pe)
+z = other(b,b0)
+g = other(b,bc)
+h = other(b,be)
+case t = [p,p,pc,pc,pc]
+case u = [p,pc,p,pc,pe]
+case oneGap = [z,z,g,g,g]
+case twoGap = [z,g,z,g,h]
+case sumGap = [z,g,g,z,other(g,h)]
+read first = compare(a,t)
+read second = compare(a,u)
+read prior = [first,second,compare(b,t),compare(b,u),compare(p,t),compare(pc,u),compare(pe,u)]
+read ja = compare(d,oneGap)
+read jb = compare(d,twoGap)
+read kb = compare(f,twoGap)
+read joint = compare(d,sumGap)
+read revealOne = compare(d,oneGap)
+read revealTwo = other(other(jb,kb),change(jb,kb))
+read revealSum = other(other(joint,kb),change(joint,kb))
+read bothFree = change(ja,kb)
+read noBit = other(first,first)
+prove force(noBit,0,first,1)
+prove force(noBit,0,second,1)
+prove force(noBit,0,compare(pc,u),0)
+prove force(noBit,0,compare(pe,t),0)
+refute covers(prior,revealOne)
+refute covers(prior,revealTwo)
+refute covers(prior,revealSum)
+refute covers(prior,bothFree)
+prove force(first,1,bothFree,"free")
+prove force(revealOne,0,bothFree,0)
+prove force(revealTwo,0,bothFree,0)
+prove force(revealSum,0,bothFree,0)
+prove force(bothFree,1,revealSum,1)
+refute covers([revealOne,revealTwo],revealSum)
+prove covers([revealOne,revealTwo,revealSum],bothFree)
+prove derive([revealOne,revealTwo,revealSum],bothFree)
+prove force(noBit,0,other(compare(f,sumGap),kb),0)
+prove force(noBit,0,other(joint,other(ja,jb)),0)

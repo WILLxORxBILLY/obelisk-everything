@@ -1,0 +1,53 @@
+# A positive plane. Read a target by both independent comparisons.
+model PlaneMap {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+p = other(a,b)
+case start = [z,a,b,p]
+read x = compare(a,start)
+read y = compare(b,start)
+read none = other(x,x)
+prove perp([x,y])
+
+# Pure translation preserves all distinctions of the input.
+# Yet moving both probes and targets changes comparisons with the old zero.
+case shift = [other(a,z),other(a,a),other(a,b),other(a,p)]
+read sx = compare(a,shift)
+read sy = compare(b,shift)
+prove covers([sx,sy],[x,y])
+prove covers([x,y],[sx,sy])
+prove force(none,0,other(sx,x),0)
+prove force(none,0,other(sy,y),1)
+refute force(none,0,other(compare(other(a,z),shift),compare(z,start)),0)
+
+# Turn preserves the complete four by four table when both sides move.
+case moved = [turn(a,z),turn(a,a),turn(a,b),turn(a,p)]
+read u = compare(a,moved)
+read v = compare(b,moved)
+prove covers([u,v],[x,y])
+prove covers([x,y],[u,v])
+prove force(none,0,other(compare(turn(a,z),moved),compare(z,start)),0)
+prove force(none,0,other(compare(turn(a,a),moved),x),0)
+prove force(none,0,other(compare(turn(a,b),moved),y),0)
+prove force(none,0,other(compare(turn(a,p),moved),compare(p,start)),0)
+# Holding b fixed exposes the change on precisely the a-positive targets.
+prove force(x,0,other(v,y),0)
+prove force(x,1,other(v,y),1)
+prove force(none,0,other(u,x),0)
+
+# The positive branch alone agrees with production and translation.
+# On the two silent inputs production loses a distinction.
+case gated = [produce(a,z),produce(a,a),produce(a,b),produce(a,p)]
+read gx = compare(a,gated)
+read gy = compare(b,gated)
+prove force(x,1,other(u,gx),0)
+prove force(x,1,other(v,gy),0)
+prove force(x,1,other(v,sy),0)
+prove force(x,0,gx,0)
+prove force(x,0,gy,0)
+refute covers([gx,gy],[x,y])
+refute force(none,0,other(compare(produce(a,a),gated),x),0)
+# The two silent inputs stay unchanged under turn.
+prove force(x,0,other(v,gy),"free")

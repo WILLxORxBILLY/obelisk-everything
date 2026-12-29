@@ -1,0 +1,341 @@
+{
+  "status": "PASS",
+  "planes": "ab, cd, ef, gh in order, truncated per example",
+  "initial_visible_profile": "b",
+  "probe": "a",
+  "tapes": "Present reading followed by one probe reading after each action. Concatenated names denote XOR of the indicated hidden basis vectors.",
+  "upper_bound": "Exhaustive closure of survivor sets and nonempty first-miss counts, granting immediate detection of every first miss.",
+  "lower_bound": "One fixed word evaluated on all inputs with the ordinary probe alone.",
+  "examples": [
+    {
+      "hidden_planes": 1,
+      "offered_turns": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "offered_productions": [
+        "c"
+      ],
+      "inputs": 4,
+      "fresh_copy_tests": [
+        [
+          "produce(c)"
+        ],
+        [
+          "turn(d)",
+          "produce(c)"
+        ]
+      ],
+      "distinct_F22_classes_on_inputs": 4,
+      "search": {
+        "vertices": 8,
+        "outgoing_edges": 21,
+        "score_histogram": {
+          "1": 1,
+          "2": 3,
+          "3": 4
+        }
+      },
+      "single_copy_upper_bound": 3,
+      "shortest_witness": [
+        "produce(c)",
+        "turn(d)",
+        "produce(c)"
+      ],
+      "witness_length": 3,
+      "observed_tape_count": 3,
+      "per_plane_word": [
+        "produce(c)",
+        "turn(d)",
+        "produce(c)"
+      ],
+      "per_plane_tape_counts": {
+        "1000": 2,
+        "1110": 1,
+        "1111": 1
+      },
+      "tape_to_hidden_profiles": {
+        "1000": [
+          "0",
+          "c"
+        ],
+        "1110": [
+          "d"
+        ],
+        "1111": [
+          "cd"
+        ]
+      }
+    },
+    {
+      "hidden_planes": 2,
+      "offered_turns": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "offered_productions": [
+        "c",
+        "e"
+      ],
+      "inputs": 16,
+      "fresh_copy_tests": [
+        [
+          "produce(c)"
+        ],
+        [
+          "turn(d)",
+          "produce(c)"
+        ],
+        [
+          "produce(e)"
+        ],
+        [
+          "turn(f)",
+          "produce(e)"
+        ]
+      ],
+      "distinct_F22_classes_on_inputs": 16,
+      "search": {
+        "vertices": 52,
+        "outgoing_edges": 294,
+        "score_histogram": {
+          "1": 1,
+          "2": 6,
+          "3": 16,
+          "4": 19,
+          "5": 10
+        }
+      },
+      "single_copy_upper_bound": 5,
+      "shortest_witness": [
+        "produce(c)",
+        "produce(e)",
+        "turn(d)",
+        "produce(c)",
+        "turn(f)",
+        "produce(e)"
+      ],
+      "witness_length": 6,
+      "observed_tape_count": 5,
+      "per_plane_word": [
+        "produce(c)",
+        "turn(d)",
+        "produce(c)",
+        "produce(e)",
+        "turn(f)",
+        "produce(e)"
+      ],
+      "per_plane_tape_counts": {
+        "1000000": 8,
+        "1110000": 4,
+        "1111000": 2,
+        "1111110": 1,
+        "1111111": 1
+      },
+      "tape_to_hidden_profiles": {
+        "1000000": [
+          "0",
+          "c",
+          "e",
+          "ce",
+          "f",
+          "cf",
+          "ef",
+          "cef"
+        ],
+        "1100000": [
+          "d",
+          "cd",
+          "de",
+          "cde"
+        ],
+        "1111000": [
+          "df",
+          "def"
+        ],
+        "1111110": [
+          "cdf"
+        ],
+        "1111111": [
+          "cdef"
+        ]
+      }
+    },
+    {
+      "hidden_planes": 3,
+      "offered_turns": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "offered_productions": [
+        "c",
+        "e",
+        "g"
+      ],
+      "inputs": 64,
+      "fresh_copy_tests": [
+        [
+          "produce(c)"
+        ],
+        [
+          "turn(d)",
+          "produce(c)"
+        ],
+        [
+          "produce(e)"
+        ],
+        [
+          "turn(f)",
+          "produce(e)"
+        ],
+        [
+          "produce(g)"
+        ],
+        [
+          "turn(h)",
+          "produce(g)"
+        ]
+      ],
+      "distinct_F22_classes_on_inputs": 64,
+      "search": {
+        "vertices": 348,
+        "outgoing_edges": 3087,
+        "score_histogram": {
+          "1": 1,
+          "2": 9,
+          "3": 37,
+          "4": 82,
+          "5": 109,
+          "6": 82,
+          "7": 28
+        }
+      },
+      "single_copy_upper_bound": 7,
+      "shortest_witness": [
+        "produce(c)",
+        "produce(e)",
+        "produce(g)",
+        "turn(d)",
+        "produce(c)",
+        "turn(f)",
+        "produce(e)",
+        "turn(h)",
+        "produce(g)"
+      ],
+      "witness_length": 9,
+      "observed_tape_count": 7,
+      "per_plane_word": [
+        "produce(c)",
+        "turn(d)",
+        "produce(c)",
+        "produce(e)",
+        "turn(f)",
+        "produce(e)",
+        "produce(g)",
+        "turn(h)",
+        "produce(g)"
+      ],
+      "per_plane_tape_counts": {
+        "1000000000": 32,
+        "1110000000": 16,
+        "1111000000": 8,
+        "1111110000": 4,
+        "1111111000": 2,
+        "1111111110": 1,
+        "1111111111": 1
+      },
+      "tape_to_hidden_profiles": {
+        "1000000000": [
+          "0",
+          "c",
+          "e",
+          "ce",
+          "f",
+          "cf",
+          "ef",
+          "cef",
+          "g",
+          "cg",
+          "eg",
+          "ceg",
+          "fg",
+          "cfg",
+          "efg",
+          "cefg",
+          "h",
+          "ch",
+          "eh",
+          "ceh",
+          "fh",
+          "cfh",
+          "efh",
+          "cefh",
+          "gh",
+          "cgh",
+          "egh",
+          "cegh",
+          "fgh",
+          "cfgh",
+          "efgh",
+          "cefgh"
+        ],
+        "1100000000": [
+          "d",
+          "cd",
+          "de",
+          "cde",
+          "dg",
+          "cdg",
+          "deg",
+          "cdeg",
+          "dh",
+          "cdh",
+          "deh",
+          "cdeh",
+          "dgh",
+          "cdgh",
+          "degh",
+          "cdegh"
+        ],
+        "1110000000": [
+          "df",
+          "cdf",
+          "def",
+          "cdef",
+          "dfg",
+          "cdfg",
+          "defg",
+          "cdefg"
+        ],
+        "1111100000": [
+          "dfh",
+          "defh",
+          "dfgh",
+          "defgh"
+        ],
+        "1111111000": [
+          "cdfh",
+          "cdfgh"
+        ],
+        "1111111110": [
+          "cdefh"
+        ],
+        "1111111111": [
+          "cdefgh"
+        ]
+      }
+    }
+  ]
+}

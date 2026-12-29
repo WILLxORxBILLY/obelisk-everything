@@ -1,0 +1,28 @@
+Shared-boundary source commit a633699f71fa0ee615bd8b0d62ae6daad56552aa
+cwd /workspace/scratch/obelisk/identity/release LEAN_PATH /workspace/scratch/obelisk/identity/release:/workspace/scratch/obelisk/order/release:/workspace/scratch/obelisk/orientation/verified:/workspace/scratch/obelisk/turn/verified:/workspace/scratch/obelisk/access/release:/workspace/scratch/obelisk/formation/release:/workspace/scratch/obelisk/active-existence/release:/workspace/scratch/obelisk/boundary/replay/olean
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] binary SHA-256 6a92e66813dffae2d5475766410c97a684ebf9a9744b5b0245792089afa70a7d
+lean --version -> 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/obelisk-everything/new/identity/OwnIdentity.obl -> 0
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-0.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-1.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-2.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-3.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-4.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-5.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-6.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-7.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-8.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-9.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-10.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-11.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-12.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-13.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang run /workspace/scratch/obelisk/identity/release/OwnIdentity-14.obl -> 2
+/workspace/scratch/obelisk/boundary/replay/target/debug/obelisk-lang certify /workspace/obelisk-everything/new/identity/OwnIdentity.obl /workspace/scratch/obelisk/identity/release/evidence/OwnIdentity.raw.lean -> 2
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o OwnIdentity.olean OwnIdentity.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Self.olean Self.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Criterion.olean Criterion.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Limit.olean Limit.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o Exchange.olean Exchange.lean -> 0
+lean -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000 -o LinksSelf.olean LinksSelf.lean -> 0

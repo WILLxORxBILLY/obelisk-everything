@@ -1,0 +1,82 @@
+--- a/w/fundamental/rust/src/engine.rs
++++ b/w/fundamental/rust/src/engine.rs
+@@ -1211,7 +1211,7 @@
+                     })
+                 }
+             }
+-            DictWord::Compare => {
++            DictWord::Compare => { eprintln!("compare");
+                 // Endogenous reading projection across a CaseDomain!
+                 if let Val::CaseDomain(cases) = &ev[1] {
+                     match &ev[0] {
+@@ -1260,7 +1260,7 @@
+                 let c1 = self.to_coord(&ev[1])?;
+                 Ok(Val::Bit(sp.b(c0, c1)))
+             }
+-            DictWord::Other => {
++            DictWord::Other => { eprintln!("other");
+                 if matches!(ev[0], Val::Port { .. } | Val::Profile { .. })
+                     && matches!(ev[1], Val::Port { .. } | Val::Profile { .. })
+                 {
+@@ -1338,7 +1338,7 @@
+                     Ok(Val::Reading(out))
+                 }
+             }
+-            DictWord::Turn => {
++            DictWord::Turn => { eprintln!("turn");
+                 if ev.len() == 1 {
+                     let actor_coord = self.to_coord(&ev[0])?;
+                     let label = self.alloc_label();
+@@ -1431,7 +1431,7 @@
+                     ]))
+                 }
+             }
+-            DictWord::Produce => {
++            DictWord::Produce => { eprintln!("produce");
+                 if ev.len() == 1 {
+                     let actor_coord = self.to_coord(&ev[0])?;
+                     let label = self.alloc_label();
+@@ -3493,7 +3493,7 @@
+ }
+ 
+ pub fn execute_program(prog: &Program, env: &CheckedEnv) -> Result<ExecutionReport, EvalError> {
+-    let run_once = || -> Result<ExecutionReport, EvalError> {
++    let run_once = || -> Result<ExecutionReport, EvalError> { eprintln!("PASS");
+         let mut rt = Runtime::new(env);
+         let mut alg_checks = Vec::new();
+         let mut case_decls = Vec::new();
+@@ -3501,7 +3501,7 @@
+         let d_n = env.d_rows.as_ref().map(|d| d.len()).unwrap_or(0);
+ 
+         for decl in &prog.declarations {
+-            let alg_opt = rt.build_alg_expr(&decl.value);
++            eprintln!("decl {}", decl.name); let alg_opt = rt.build_alg_expr(&decl.value);
+             let read_opt = rt.resolve_read_expr(&decl.value);
+             let mut val = rt.eval_term(&decl.value)?;
+             match decl.tag {
+--- a/obelisk-v8/rust/crates/obelisk-core/src/lib.rs
++++ b/obelisk-v8/rust/crates/obelisk-core/src/lib.rs
+@@ -21,7 +21,7 @@
+         d: Vec<u64>,
+     }
+     impl Space {
+-        pub fn new(d: &[u64]) -> Result<Space, String> {
++        pub fn new(d: &[u64]) -> Result<Space, String> { eprintln!("setup");
+             let n = d.len();
+             for i in 0..n {
+                 if d[i] >> i & 1 == 1 { return Err(format!("row {i} is other to itself")); }
+@@ -49,11 +49,11 @@
+             Ok(Space { basis, rows, d: d.to_vec() })
+         }
+         /// The answers of a generated profile at every port, as a bit mask.
+-        pub fn profile(&self, coord: u64) -> u64 {
+-            self.basis.iter().enumerate().filter(|(k, _)| coord >> k & 1 == 1).fold(0, |a, (_, &p)| a ^ self.d[p])
++        pub fn profile(&self, coord: u64) -> u64 { eprintln!("profile {}", coord);
++            self.basis.iter().enumerate().filter(|(k, _)| coord >> k & 1 == 1).fold(0, |a, (_, &p)| { eprintln!("basis_row {}", p); a ^ self.d[p] })
+         }
+         /// The comparison, extended through `other` on both sides.
+-        pub fn b(&self, x: u64, y: u64) -> u64 {
++        pub fn b(&self, x: u64, y: u64) -> u64 { eprintln!("b {} {}", x, y);
+             let row = self.profile(x);
+             self.basis.iter().enumerate().filter(|(k, &p)| y >> k & 1 == 1 && row >> p & 1 == 1).count() as u64 & 1
+         }

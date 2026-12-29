@@ -1,0 +1,39 @@
+# A genuine active line. All four endpoint incidences are supplied.
+model DirectionGap {
+  port [A = [1,0], B = [0,1], C = [1,1], D = [1,-1]]
+}
+line ab = line(A,B)
+line ac = line(A,C)
+line ad = line(A,D)
+line ba = line(B,A)
+line bc = line(B,C)
+line bd = line(B,D)
+line ca = line(C,A)
+line cb = line(C,B)
+line cd = line(C,D)
+line da = line(D,A)
+line db = line(D,B)
+line dc = line(D,C)
+case space = [ab,ba,ac,ca,ad,da,bc,cb,bd,db,cd,dc]
+read incidence = [compare(A,space),compare(B,space),compare(C,space),compare(D,space)]
+refute reuse(space,incidence,[compose(ab),compose(ac),compose(ad),compose(ba),compose(bc),compose(bd),compose(ca),compose(cb),compose(cd),compose(da),compose(db),compose(dc)])
+case pair = [ab,ba]
+read both = [compare(A,pair),compare(B,pair),compare(C,pair),compare(D,pair)]
+read seen = compare(A,pair)
+prove covers(seen,both)
+prove force(other(seen,seen),0,seen,1)
+prove compose(ab,bc)
+prove compose(ab,bd)
+refute compose(ab,ac)
+refute compose(ab,ad)
+prove compose(ba,ac)
+prove compose(ba,ad)
+refute compose(ba,bc)
+refute compose(ba,bd)
+# Same ordered line can arise after a positive composition as well.
+line madeAB = compose(ac,cb)
+line madeBA = compose(bc,ca)
+prove compose(madeAB,bc)
+refute compose(madeBA,bc)
+case made = [madeAB,madeBA]
+prove covers(seen,[compare(A,made),compare(B,made),compare(C,made),compare(D,made)])

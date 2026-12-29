@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four active expressions · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f5f0;color:#193949;margin:0;font:16px/1.48 system-ui,sans-serif}
+main{max-width:832px;margin:auto;padding:28px 22px}
+header,footer,.row,.calls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,th,.cap{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+header{border-bottom:1px solid #bccbcd;padding-bottom:13px;color:#48626c}
+header span:first-child:before{content:"";display:inline-block;width:12px;height:13px;background:#ba512a;clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:8px}
+h1,h2{font:500 clamp(36px,6.5vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:24px 0 12px}
+i{color:#a9441d}
+h2{font-size:29px}
+p{margin:0 0 14px}
+code,td,output,button{font-family:ui-monospace,monospace}
+section{background:#fffefa;border:1px solid #c6d2d3;border-radius:15px;overflow:hidden;margin:18px 0}
+.pad{padding:16px 19px}
+.top{background:#193949;color:white}
+.calls{gap:7px}
+button{cursor:pointer;font-weight:600;font-size:14px;border:1px solid #a9bfc4;border-radius:7px;background:#fffefa;color:#173949;padding:9px}
+button:hover,button:focus-visible{outline:2px solid #f0c48d;outline-offset:2px}
+button:first-child{background:#ffdfac;border-color:#ffdfac}
+#reset{background:transparent;color:white}
+#word{display:block;font-size:15px;color:#e1efef;margin-top:13px;overflow-wrap:anywhere}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th,td{text-align:left;padding:12px 18px;border-bottom:1px solid #d5dede;overflow-wrap:anywhere}
+th{color:#46636d;background:#f5f7f6;font-size:11px}
+th:first-child{width:15%}
+th:nth-child(2){width:23%}
+th:nth-child(3){width:20%}
+td{font-size:15px}
+.tape{font-weight:600;color:#126258;background:#f1faf6;letter-spacing:.08em}
+.lost td{background:#fbece2;color:#843b1e}
+.box{background:#e7f2f0;color:#254f54}
+.box p{font-size:15px;margin:6px 0 0}
+#score{font-size:23px;color:#155b55}
+#why{font-size:14px;color:#456069;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.card{background:#fffefa;border:1px solid #c6d2d3;border-radius:11px;display:flex;justify-content:space-evenly;align-items:center;padding:12px 5px}
+.card code{font-size:23px;color:#175850}
+footer{margin-top:22px;padding-top:13px;border-top:1px solid #bccbcd;font-size:14px}
+a{color:#15605e}
+@media(max-width:600px){
+ main{padding:18px 12px}
+ header{font-size:10px}
+ .pad{padding:13px 10px}
+ button{font-size:12px;padding:9px 5px}
+ .calls{gap:5px}
+ th,td{padding:10px 5px}
+ td{font-size:13px}
+ th{font-size:10px;letter-spacing:0}
+ th:first-child{width:14%}
+ th:nth-child(2){width:25%}
+ th:nth-child(3){width:24%}
+ .grid{gap:5px}
+ .card{flex-direction:column}
+ .card code{font-size:20px}
+}
+</style>
+<main>
+<header><span>Obelisk · Self-identification</span><span>Being.obl</span></header>
+<h1>Four states, <i>one reading</i></h1>
+<p>Each row starts just after a positive production by <code>a</code>. The only observation is the comparison with <code>a</code>. Try producing by <code>a</code> again, then try <code>c</code> or <code>d</code>.</p>
+<section>
+<div class="top pad">
+<div class="row">
+<div class="calls">
+<button data-call="a">produce(a)</button><button data-call="c">produce(c)</button><button data-call="d">produce(d)</button>
+</div>
+<button id="reset">Start over</button>
+</div>
+<output id="word"></output>
+</div>
+<table aria-label="Four alternative origins and their observations">
+<thead><tr><th>Birth</th><th>Current profile</th><th>F22<br>start → now</th><th>Observed a bits</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<div class="box pad" aria-live="polite">
+<div class="row"><b id="score"></b><span class="cap" id="changes"></span></div>
+<p id="reason"></p></div>
+<div class="pad"><p id="why">Only the last column is observed. Birth names, profiles and class numbers are shown for an outside check. Each row is an alternative for the same unknown start. Starting over replays the example.</p></div>
+</section>
+<h2>Why the first test matters</h2>
+<p>Only a–b and c–d compare positively among the ports. A hit adds the actor by XOR. A miss sends the entire target to zero. Production by <code>a</code> repeatedly changes the profile while preserving its F22 class. The comparisons among the encountered targets and <code>a</code> repeat the same pattern in all four rows.</p>
+<p>The cards show two separate possible futures from each birth. The first bit is the reading after <code>produce(c)</code>. The second is the reading after <code>produce(d)</code> from the original birth again.</p>
+<div class="grid" id="cards"></div>
+<p>Each answer pair is unique. But in one continuing run, whichever of <code>c</code> and <code>d</code> comes first erases two possibilities together. They then have the same past observations and the same zero target. No subsequent choice based on their readings can tell them apart.</p>
+<p>Production by all three actors stays available throughout. The experiment leaves the next call up to you.</p>
+<footer><a href="README.md">Read the study</a><a href="Being.obl">Inspect the .obl source</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const actor={a:1,c:4,d:8}, dual={a:2,c:8,d:4}
+function production(k,x){return (x & dual[k])? x ^ actor[k]:0}
+function probe(x){return Number(Boolean(x&2))}
+function profile(x){return Array.from('abcd').filter((_,i)=>x&(1<<i)).join('+')||'0'}
+function state(x){return !x?0:1+((x>>2)&3)}
+const names='pqrs', starts=[2,6,10,14].map(x=>production('a',x))
+el('cards').innerHTML=starts.map((x,i)=>'<div class="card"><b>'+names[i]+'</b><code>'+probe(production('c',x))+probe(production('d',x))+'</code></div>').join('')
+let word,now,tapes
+function draw(){
+ const groups=new Set(tapes).size
+ const keep=now.filter((x,i)=>state(x)===state(starts[i])).length
+ el('word').textContent=word?'After birth · '+word.split('').join(' → '):'After birth · no further calls'
+ el('results').innerHTML=now.map((x,i)=>'<tr class="'+(x?'':'lost')+'"><td>'+names[i]+'</td><td>'+profile(x)+'</td><td>'+state(starts[i])+' → '+state(x)+'</td><td class="tape">'+tapes[i]+'</td></tr>').join('')
+ el('score').textContent=groups+(groups===1?' distinct record':' distinct records')
+ el('changes').textContent=keep+' of 4 in their birth class'
+ const first=word.match(/[cd]/)
+ el('reason').textContent=first?'The first '+first[0]+' call erased '+(first[0]==='c'?'p and q':'p and r')+' together. Those two alternatives are permanently indistinguishable in this run.':word?'Every call hit. All four remain active, in their own original classes, with the same observations.':'All four births are active. Their first observations agree even though their possible futures differ.'
+}
+function start(){word='';now=starts.slice();tapes=now.map(x=>String(probe(x)));draw()}
+function act(k){word+=k;now=now.map(x=>production(k,x));tapes=tapes.map((t,i)=>t+probe(now[i]));draw()}
+document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>act(b.dataset.call))
+el('reset').onclick=start
+start()
+</script>
+</html>

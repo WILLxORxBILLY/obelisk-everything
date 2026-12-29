@@ -1,0 +1,47 @@
+setup
+PASS
+decl ab
+compare
+b 1 2
+profile 1
+basis_row 0
+decl ba
+compare
+b 2 1
+profile 2
+basis_row 1
+decl shared
+other
+decl explicit
+compare
+b 1 2
+profile 1
+basis_row 0
+compare
+b 2 1
+profile 2
+basis_row 1
+other
+PASS
+decl ab
+compare
+b 1 2
+profile 1
+basis_row 0
+decl ba
+compare
+b 2 1
+profile 2
+basis_row 1
+decl shared
+other
+decl explicit
+compare
+b 1 2
+profile 1
+basis_row 0
+compare
+b 2 1
+profile 2
+basis_row 1
+other

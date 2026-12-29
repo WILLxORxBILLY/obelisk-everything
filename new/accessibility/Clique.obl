@@ -1,0 +1,43 @@
+# All six pairs hit. The sum of all four inputs hits all four as well.
+model Clique {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+ab = produce(a,b)
+ac = produce(a,c)
+ad = produce(a,d)
+bc = produce(b,c)
+bd = produce(b,d)
+cd = produce(c,d)
+z = other(ab,cd)
+za = turn(z,a)
+case portList = [a,b,c,d]
+read hits = compare(z,portList)
+read nilbit = other(hits,hits)
+prove force(nilbit,0,hits,1)
+# The query z is readable. Its turn on a leaves the positive closure.
+case pool = [a,b,c,d,ab,ac,ad,bc,bd,cd,z,za]
+read ra = compare(a,pool)
+read rb = compare(b,pool)
+read rc = compare(c,pool)
+read rd = compare(d,pool)
+# In this table the parity of all readings XOR the parity of all
+# pairwise products of readings takes value 0 or 1.
+read sum = other(other(ra,rb),other(rc,rd))
+read pairs = other(other(change(ra,rb),change(rc,rd)),change(other(ra,rb),other(rc,rd)))
+# A singleton has three positive readings, a pair two, a triple one.
+# Convert readings to coordinates by XORing their total into each one.
+read ca = other(ra,sum)
+read cb = other(rb,sum)
+read cc = other(rc,sum)
+read cD = other(rd,sum)
+read quad = other(sum,other(other(change(ca,cb),change(cc,cD)),change(other(ca,cb),other(cc,cD))))
+read zero = other(ra,ra)
+prove force(zero,0,other(sum,compare(z,pool)),0)
+prove force(zero,0,quad,"free")
+prove force(quad,0,ra,1)
+prove force(quad,0,rb,"free")
+refute covers(compare(z,pool),quad)
+case live = [a,b,c,d,ab,ac,ad,bc,bd,cd]
+read local = compare(a,live)
+prove compile(live,local,[turn(a),turn(b),turn(c),turn(d)],10)

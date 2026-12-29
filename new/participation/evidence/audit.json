@@ -1,0 +1,98 @@
+{
+  "native": "passed",
+  "routes": {
+    "all": 1920,
+    "already_present": 240,
+    "two_step": 720
+  },
+  "closures": {
+    "inventories": 4096,
+    "additional_rows_recovered": 22458,
+    "depth_needs_q": 4,
+    "depth_can_avoid_q": 4092
+  },
+  "search": [
+    {
+      "targets": 1,
+      "states_per_depth": [
+        1,
+        5,
+        11
+      ],
+      "min_by_direct_subset": {
+        "0": 2,
+        "1": 1
+      }
+    },
+    {
+      "targets": 2,
+      "states_per_depth": [
+        1,
+        5,
+        12,
+        18,
+        16
+      ],
+      "min_by_direct_subset": {
+        "00": 4,
+        "01": 3,
+        "10": 3,
+        "11": 2
+      }
+    },
+    {
+      "targets": 3,
+      "states_per_depth": [
+        1,
+        14,
+        94,
+        409,
+        1298,
+        2710,
+        3421
+      ],
+      "min_by_direct_subset": {
+        "000": 6,
+        "001": 5,
+        "010": 5,
+        "011": 4,
+        "100": 5,
+        "101": 4,
+        "110": 4,
+        "111": 3
+      }
+    },
+    {
+      "targets": 4,
+      "states_per_depth": [
+        1,
+        14,
+        95,
+        424,
+        1403,
+        3638,
+        7291,
+        10684,
+        9733
+      ],
+      "min_by_direct_subset": {
+        "0000": 8,
+        "0001": 7,
+        "0010": 7,
+        "0011": 6,
+        "0100": 7,
+        "0101": 6,
+        "0110": 6,
+        "0111": 5,
+        "1000": 7,
+        "1001": 6,
+        "1010": 6,
+        "1011": 5,
+        "1100": 6,
+        "1101": 5,
+        "1110": 5,
+        "1111": 4
+      }
+    }
+  ]
+}

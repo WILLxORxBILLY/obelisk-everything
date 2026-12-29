@@ -1,0 +1,14 @@
+# Two retained outputs x=a and q=a+c. Form z from them.
+model SameBit {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = produce(a,b)
+t = other(p,c)
+x = produce(b,p)
+mid = produce(p,x)
+q = produce(t,mid)
+z = other(x,q)
+recovered = other(z,x)
+halfway = turn(x,d)
+rebuilt = turn(recovered,halfway)

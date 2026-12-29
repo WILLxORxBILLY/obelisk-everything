@@ -1,0 +1,44 @@
+# Sixteen tests in order (assignment, first role, second role, third role).
+# q0=(p,v) emits u. q1=(p,u) emits v. The last event before these is q0.
+model Relative {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = produce(a,b)
+fromA = produce(p,a)
+fromB = produce(p,b)
+case t0 = [fromB,fromB,fromB,fromB,fromB,fromB,fromB,fromB,fromA,fromA,fromA,fromA,fromA,fromA,fromA,fromA]
+case t1 = [fromB,fromB,fromB,fromB,fromA,fromA,fromA,fromA,fromA,fromA,fromA,fromA,fromB,fromB,fromB,fromB]
+case t2 = [fromB,fromB,fromA,fromA,fromB,fromB,fromA,fromA,fromA,fromA,fromB,fromB,fromA,fromA,fromB,fromB]
+case t3 = [fromB,fromA,fromB,fromA,fromB,fromA,fromB,fromA,fromA,fromB,fromA,fromB,fromA,fromB,fromA,fromB]
+# Observer-side audit. The XOR bits equal B of successive retained
+# outputs. RelativePath.lean checks them without naming a.
+read initial = compare(a,t0)
+read first = compare(a,t1)
+read second = compare(a,t2)
+read third = compare(a,t3)
+read c1 = other(initial,first)
+read c2 = other(first,second)
+read c3 = other(second,third)
+read local = [compare(p,t0),compare(p,t1),compare(p,t2),compare(p,t3)]
+# Role labels are targets of the recovery judgment.
+case roles1 = [a,a,a,a,b,b,b,b,a,a,a,a,b,b,b,b]
+read r1 = compare(a,roles1)
+case roles2 = [a,a,b,b,a,a,b,b,a,a,b,b,a,a,b,b]
+read r2 = compare(a,roles2)
+case roles3 = [a,b,a,b,a,b,a,b,a,b,a,b,a,b,a,b]
+read r3 = compare(a,roles3)
+prove perp([initial,c1,c2,c3])
+prove covers([c1,c2,c3],[r1,r2,r3])
+prove covers([r1,r2,r3],[c1,c2,c3])
+refute covers([c1,c2,c3],initial)
+refute covers([c1,c2,c3],third)
+refute covers(local,[c1,c2,c3])
+refute covers([initial,third],[c1,c2,c3])
+prove covers([initial,c1,c2,c3],[first,second,third])
+prove covers([third,c1,c2,c3],[initial,first,second])
+prove covers([initial,third],other(other(c1,c2),c3))
+prove covers(other(other(c1,c2),c3),other(initial,third))
+refute covers([c1,c2],[r1,r2,r3])
+refute covers([c1,c3],[r1,r2,r3])
+refute covers([c2,c3],[r1,r2,r3])

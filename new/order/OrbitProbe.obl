@@ -1,0 +1,78 @@
+# A supplied composite U applies a,b,a+c in that order.
+# Inspect the same target x=a+b for each candidate a,b.
+model OrbitProbe {
+  port [a,b,c,d]
+  compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x = other(a,b)
+ac = other(a,c)
+ad = other(a,d)
+xd = other(x,d)
+ua = turn(ac,turn(b,turn(a,a)))
+ub = turn(ac,turn(b,turn(a,b)))
+ux = turn(ac,turn(b,turn(a,x)))
+va = turn(ac,turn(b,turn(a,ua)))
+vb = turn(ac,turn(b,turn(a,ub)))
+vx = turn(ac,turn(b,turn(a,ux)))
+wa = turn(ac,turn(b,turn(a,va)))
+wb = turn(ac,turn(b,turn(a,vb)))
+ra = turn(ac,turn(b,turn(a,wa)))
+rb = turn(ac,turn(b,turn(a,wb)))
+
+case start = [a,b]
+case step1 = [ua,ub]
+case step2 = [va,vb]
+case step3 = [wa,wb]
+case step4 = [ra,rb]
+case orbit = [a,ua,va,wa,b,ub,vb,wb,x,ux]
+read tag = compare(b,start)
+read zero = other(tag,tag)
+read silent = compare(c,orbit)
+read nilbit = other(silent,silent)
+prove force(nilbit,0,silent,0)
+
+# All lags on the two cycles. B(x,U^k x)=0.
+case xs = [x,ux,vx]
+read xx = compare(x,xs)
+prove force(other(xx,xx),0,xx,0)
+# B(candidate,U^k x) for k even and odd.
+read ex = compare(x,start)
+read ox = compare(ux,start)
+prove force(zero,0,ex,1)
+prove force(zero,0,ox,1)
+# B(x,U^k candidate)
+prove force(zero,0,compare(x,step1),1)
+prove force(zero,0,compare(x,step2),1)
+prove force(zero,0,compare(x,step3),1)
+prove force(zero,0,compare(x,step4),1)
+# B(candidate,U^k candidate) since the candidate is either a or b.
+read isB = compare(a,start)
+read s1 = other(change(tag,compare(a,step1)),change(isB,compare(b,step1)))
+read s2 = other(change(tag,compare(a,step2)),change(isB,compare(b,step2)))
+read s3 = other(change(tag,compare(a,step3)),change(isB,compare(b,step3)))
+read s4 = other(change(tag,compare(a,step4)),change(isB,compare(b,step4)))
+prove force(zero,0,s1,1)
+prove force(zero,0,s2,0)
+prove force(zero,0,s3,1)
+prove force(zero,0,s4,0)
+refute covers([s1,s2,s3,s4,ex,ox],tag)
+
+# One spectator d separates after one move. It is silent at lag zero.
+read before = compare(d,start)
+read after = compare(d,step1)
+refute covers(before,tag)
+prove covers(after,tag)
+prove force(zero,0,other(tag,after),0)
+
+# To obtain displacement b or a choose lifts a+d or x+d.
+# B(a, a+d)=0 and B(b, x+d)=1.
+case lifts = [ad,xd]
+case changes = [other(ad,turn(ac,turn(b,turn(a,ad)))),other(xd,turn(ac,turn(b,turn(a,xd))))]
+read half = other(change(tag,compare(a,lifts)),change(isB,compare(b,lifts)))
+prove force(zero,0,other(compare(a,changes),tag),0)
+prove force(zero,0,other(compare(b,changes),isB),0)
+prove force(zero,0,compare(c,changes),0)
+prove force(zero,0,compare(d,changes),0)
+prove force(zero,0,compare(c,lifts),1)
+prove force(zero,0,other(half,after),1)
+prove covers(half,tag)
