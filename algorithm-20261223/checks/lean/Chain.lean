@@ -9671,6 +9671,672 @@ theorem wire_single_orbit (n M D : Nat) (hn3 : 3 ≤ n) (hodd : n % 2 = 1) (hM :
     exact h j j' h0 h1 h0' h1' (fun t ht => (key j j' h0 h1 h0' h1' t).mp (hw t ht))
 end Wires3
 
+/-! ## 45. The Turn Forcing Theorem. In a comparison space whose comparison separates (B(v, ·) = 0 only for v = 0),
+    any onto map that keeps every comparison and fixes everything silent with a is the identity or the turn T_a.
+    The dictionary (row 12): "unique nonidentity B-symmetry fixing a^⊥". -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+theorem zero_add' (v : V) : C.add C.zero v = v := by rw [C.add_comm]; exact C.add_zero v
+theorem eq_of_add_zero (u v : V) (h : C.add u v = C.zero) : u = v := by
+  have e : u = C.add (C.add u v) v := by rw [C.add_assoc, C.add_self, C.add_zero]
+  rw [e, h, C.zero_add']
+theorem add_ne_zero (u v : V) (h : u ≠ v) : C.add u v ≠ C.zero := fun e => h (C.eq_of_add_zero u v e)
+/-- With a separating comparison, two distinct nonzero vectors can be given any pair of comparison values. -/
+theorem prescribe (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (p q : V) (hp : p ≠ C.zero) (hq : q ≠ C.zero)
+    (hpq : p ≠ q) (c1 c2 : Bool) : ∃ z, C.B z p = c1 ∧ C.B z q = c2 := by
+  have one_zero : ∀ p q : V, p ≠ C.zero → q ≠ C.zero → p ≠ q → ∃ z, C.B z p = true ∧ C.B z q = false := by
+    intro p q hp hq hpq
+    obtain ⟨z1, h1⟩ := nondeg p hp
+    cases e1 : C.B z1 q
+    · exact ⟨z1, h1, e1⟩
+    · obtain ⟨z2, h2⟩ := nondeg (C.add p q) (C.add_ne_zero p q hpq)
+      rw [C.B_add_right] at h2
+      cases e2 : C.B z2 p
+      · rw [e2] at h2
+        refine ⟨C.add z1 z2, ?_, ?_⟩
+        · rw [C.B_add_left, h1, e2]; rfl
+        · rw [C.B_add_left, e1]; simp at h2; rw [h2]; rfl
+      · rw [e2] at h2
+        exact ⟨z2, e2, by simpa using h2⟩
+  obtain ⟨u, hu1, hu2⟩ := one_zero p q hp hq hpq
+  obtain ⟨w, hw1, hw2⟩ := one_zero q p hq hp (Ne.symm hpq)
+  cases c1 <;> cases c2
+  · exact ⟨C.zero, C.B_zero_left p, C.B_zero_left q⟩
+  · exact ⟨w, hw2, hw1⟩
+  · exact ⟨u, hu1, hu2⟩
+  · exact ⟨C.add u w, by rw [C.B_add_left, hu1, hw2]; rfl, by rw [C.B_add_left, hu2, hw1]; rfl⟩
+/-- Everything that compares with nothing silent with a lies in {0, a}. -/
+theorem perp_perp (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (a v : V) (ha : a ≠ C.zero)
+    (h : ∀ y, C.B a y = false → C.B v y = false) : v = C.zero ∨ v = a := by
+  apply Classical.byContradiction; intro hn
+  have hv : v ≠ C.zero := fun e => hn (Or.inl e)
+  have hva : v ≠ a := fun e => hn (Or.inr e)
+  obtain ⟨z, hz1, hz2⟩ := C.prescribe nondeg a v ha hv (Ne.symm hva) false true
+  have := h z (by rw [C.B_symm]; exact hz1)
+  rw [C.B_symm] at this; rw [this] at hz2; cases hz2
+/-- The Turn Forcing Theorem. -/
+theorem turn_forced (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (a : V) (ha : a ≠ C.zero) (g : V → V)
+    (hsurj : ∀ v, ∃ w, g w = v) (hB : ∀ x y, C.B (g x) (g y) = C.B x y)
+    (hfix : ∀ x, C.B a x = false → g x = x) : (∀ x, g x = x) ∨ (∀ x, g x = C.T a x) := by
+  -- keeping every comparison and being onto makes g additive
+  have additive : ∀ x y, g (C.add x y) = C.add (g x) (g y) := by
+    intro x y
+    apply C.eq_of_add_zero
+    apply Classical.byContradiction; intro hne
+    obtain ⟨w0, hw0⟩ := nondeg _ hne
+    obtain ⟨z, rfl⟩ := hsurj w0
+    rw [C.B_add_right, C.B_add_right, hB, hB, hB, C.B_add_right] at hw0
+    revert hw0; cases C.B z x <;> cases C.B z y <;> simp
+  let d := fun x => C.add (g x) x
+  have dperp : ∀ x y, C.B a y = false → C.B (d x) y = false := by
+    intro x y hy
+    show C.B (C.add (g x) x) y = false
+    rw [C.B_add_left]
+    have := hB x y; rw [hfix y hy] at this; rw [this]; cases C.B x y <;> rfl
+  have dval : ∀ x, d x = C.zero ∨ d x = a := fun x => C.perp_perp nondeg a (d x) ha (fun y hy => dperp x y hy)
+  have dadd : ∀ x y, d (C.add x y) = C.add (d x) (d y) := by
+    intro x y
+    show C.add (g (C.add x y)) (C.add x y) = C.add (C.add (g x) x) (C.add (g y) y)
+    rw [additive, C.add_assoc, C.add_assoc]; congr 1
+    rw [← C.add_assoc, ← C.add_assoc, C.add_comm x (g y), C.add_assoc]
+  have gx : ∀ x, g x = C.add (d x) x := fun x => by
+    show g x = C.add (C.add (g x) x) x
+    rw [C.add_assoc, C.add_self, C.add_zero]
+  by_cases hall : ∀ x, d x = C.zero
+  · left; intro x; rw [gx, hall x, C.zero_add']
+  · right
+    obtain ⟨x1, hx1⟩ : ∃ x1, d x1 ≠ C.zero := Classical.byContradiction fun h => hall fun x =>
+      Classical.byContradiction fun h' => h ⟨x, h'⟩
+    have dx1 : d x1 = a := (dval x1).resolve_left hx1
+    have fwd : ∀ x, d x = a → C.B a x = true := by
+      intro x hx
+      cases e : C.B a x
+      · have : d x = C.zero := by show C.add (g x) x = C.zero; rw [hfix x e, C.add_self]
+        rw [this] at hx; exact absurd hx.symm ha
+      · rfl
+    have bx1 := fwd x1 dx1
+    intro x
+    rw [gx]; unfold T
+    cases e : C.B a x
+    · simp only [Bool.false_eq_true, if_false]
+      rw [show d x = C.zero by show C.add (g x) x = C.zero; rw [hfix x e, C.add_self], C.zero_add']
+    · simp only [if_true]
+      rcases dval x with h0 | ha'
+      · exfalso
+        have hs : C.B a (C.add x x1) = false := by rw [C.B_add_right, e, bx1]; rfl
+        have h1 : d (C.add x x1) = C.zero := by show C.add (g _) _ = C.zero; rw [hfix _ hs, C.add_self]
+        rw [dadd, h0, dx1, C.zero_add'] at h1; exact ha h1
+      · rw [ha', C.add_comm]
+end Comparison
+
+/-! ## 46. The Production Forcing Theorem (DICTIONARY.md row 14: "Jacobi-unique positive production",
+    F(x, y) = B(x, y)·(x + y), "128 → 56 → 1"). Part 1: produce cancels cyclically and respects every turn. -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+theorem sm_true (a : V) : C.sm true a = a := rfl
+theorem sm_false (a : V) : C.sm false a = C.zero := rfl
+/-- produce(x, y) = B(x, y)·(x + y). -/
+def prod (x y : V) : V := C.sm (C.B x y) (C.add x y)
+theorem T_by_zero (v : V) : C.T C.zero v = v := by unfold T; rw [C.B_zero_left]; rfl
+theorem T_sm (a v : V) (b : Bool) : C.T a (C.sm b v) = C.sm b (C.T a v) := by
+  cases b
+  · exact C.T_zero a
+  · rfl
+/-- produce respects every turn. -/
+theorem prod_turn (a x y : V) : C.prod (C.T a x) (C.T a y) = C.T a (C.prod x y) := by
+  unfold prod; rw [C.T_preserves_B, ← C.T_linear, C.T_sm]
+theorem add_three (u v w : V) : C.add (C.add u v) w = C.add u (C.add v w) := C.add_assoc u v w
+/-- Cyclic cancellation: produce(produce(x, y), z) + produce(produce(y, z), x) + produce(produce(z, x), y) = 0. -/
+theorem prod_jacobi (x y z : V) :
+    C.add (C.add (C.prod (C.prod x y) z) (C.prod (C.prod y z) x)) (C.prod (C.prod z x) y) = C.zero := by
+  -- each term is B-coefficient times x + y + z
+  let s := C.add (C.add x y) z
+  have term : ∀ (u v w : V), C.add (C.add u v) w = s ∨ True → C.prod (C.prod u v) w =
+      C.sm (C.B u v && xor (C.B u w) (C.B v w)) (C.add (C.add u v) w) := by
+    intro u v w _
+    unfold prod
+    cases h : C.B u v
+    · show C.sm (C.B C.zero w) (C.add C.zero w) = C.zero
+      rw [C.B_zero_left]; rfl
+    · show C.sm (C.B (C.add u v) w) (C.add (C.add u v) w) = _
+      rw [C.B_add_left]; rfl
+  rw [term x y z (Or.inr trivial), term y z x (Or.inr trivial), term z x y (Or.inr trivial)]
+  have e1 : C.add (C.add y z) x = s := by
+    show C.add (C.add y z) x = C.add (C.add x y) z
+    rw [C.add_comm (C.add y z) x, ← C.add_assoc]
+  have e2 : C.add (C.add z x) y = s := by
+    show C.add (C.add z x) y = C.add (C.add x y) z
+    rw [C.add_assoc, C.add_comm x y, C.add_comm z, C.add_assoc]
+  rw [e1, e2]
+  rw [C.B_symm y x, C.B_symm z y, C.B_symm x z]
+  generalize C.B x y = p; generalize C.B y z = q; generalize C.B z x = r
+  cases p <;> cases q <;> cases r <;>
+    simp only [Bool.and_false, Bool.and_true, Bool.xor_false, Bool.xor_true, Bool.not_false, Bool.not_true,
+      Bool.false_and, Bool.true_and, sm_true, sm_false] <;>
+    simp only [C.add_zero, C.zero_add', C.add_self]
+end Comparison
+
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+theorem B_sm_right (b : Bool) (u r : V) : C.B r (C.sm b u) = (b && C.B r u) := by
+  rw [C.B_symm, C.B_sm_left, C.B_symm]
+theorem zero_of_perp (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (v : V) (h : ∀ z, C.B z v = false) :
+    v = C.zero := Classical.byContradiction fun hv => by
+  obtain ⟨y, hy⟩ := nondeg v hv; rw [h y] at hy; cases hy
+/-- Three-way prescription: if r is outside the span of two distinct nonzero p, q, some z is silent with p and q and
+    active with r. -/
+theorem prescribe3 (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (p q r : V) (hp : p ≠ C.zero) (hq : q ≠ C.zero)
+    (hpq : p ≠ q) (hr : ∀ c1 c2 : Bool, C.add (C.sm c1 p) (C.sm c2 q) ≠ r) :
+    ∃ z, C.B z p = false ∧ C.B z q = false ∧ C.B z r = true := by
+  apply Classical.byContradiction; intro hno
+  have H : ∀ z, C.B z p = false → C.B z q = false → C.B z r = false := fun z h1 h2 => by
+    cases h3 : C.B z r; rfl; exact absurd ⟨z, h1, h2, h3⟩ hno
+  obtain ⟨u, hu1, hu2⟩ := C.prescribe nondeg p q hp hq hpq true false
+  obtain ⟨w, hw1, hw2⟩ := C.prescribe nondeg p q hp hq hpq false true
+  have law : ∀ z, C.B z r = xor (C.B z p && C.B u r) (C.B z q && C.B w r) := by
+    intro z
+    let z' := C.add (C.add z (C.sm (C.B z p) u)) (C.sm (C.B z q) w)
+    have e1 : C.B z' p = false := by
+      simp only [z', C.B_add_left, C.B_sm_left, hu1, hw1]; cases C.B z p <;> cases C.B z q <;> rfl
+    have e2 : C.B z' q = false := by
+      simp only [z', C.B_add_left, C.B_sm_left, hu2, hw2]; cases C.B z p <;> cases C.B z q <;> rfl
+    have := H z' e1 e2
+    simp only [z', C.B_add_left, C.B_sm_left] at this
+    revert this; cases C.B z r <;> cases C.B z p <;> cases C.B z q <;> cases C.B u r <;> cases C.B w r <;> simp
+  have hv := C.zero_of_perp nondeg (C.add r (C.add (C.sm (C.B u r) p) (C.sm (C.B w r) q))) (fun z => by
+    rw [C.B_add_right, C.B_add_right, C.B_sm_right, C.B_sm_right, law z]
+    cases C.B z p <;> cases C.B z q <;> cases C.B u r <;> cases C.B w r <;> rfl)
+  exact hr _ _ (C.eq_of_add_zero _ _ hv).symm
+theorem span2 (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (x y v : V) (hx : x ≠ C.zero) (hy : y ≠ C.zero)
+    (hxy : x ≠ y) (h : ∀ a, C.B a x = false → C.B a y = false → C.B a v = false) :
+    ∃ c1 c2 : Bool, v = C.add (C.sm c1 x) (C.sm c2 y) := by
+  apply Classical.byContradiction; intro hno
+  obtain ⟨z, h1, h2, h3⟩ := C.prescribe3 nondeg x y v hx hy hxy (fun c1 c2 e => hno ⟨c1, c2, e.symm⟩)
+  rw [h z h1 h2] at h3; cases h3
+theorem turn_fixes (a v : V) (ha : a ≠ C.zero) (h : C.T a v = v) : C.B a v = false := by
+  unfold T at h
+  cases e : C.B a v
+  · rfl
+  · rw [e] at h; simp only [if_true] at h
+    have e := congrArg (C.add v) h
+    rw [← C.add_assoc, C.add_self, C.zero_add'] at e
+    exact absurd e ha
+theorem turn_moves (x x' : V) (h : C.B x x' = true) : C.T (C.add x x') x = x' := by
+  unfold T
+  rw [C.B_add_left, C.B_self, C.B_symm, h]
+  simp only [Bool.false_xor, if_true]
+  rw [← C.add_assoc, C.add_self, C.zero_add']
+theorem turn_keeps (a v : V) (h : C.B a v = false) : C.T a v = v := by unfold T; rw [h]; rfl
+/-- Turns act transitively on nonzero vectors (at most two turns). -/
+theorem vec_trans (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (x x' : V) (hx : x ≠ C.zero) (hx' : x' ≠ C.zero) :
+    ∃ a b, C.T a (C.T b x) = x' := by
+  by_cases e : x = x'
+  · exact ⟨C.zero, C.zero, by rw [C.T_by_zero, C.T_by_zero, e]⟩
+  cases hb : C.B x x'
+  · obtain ⟨z, hz1, hz2⟩ := C.prescribe nondeg x x' hx hx' e true true
+    refine ⟨C.add z x', C.add x z, ?_⟩
+    rw [C.turn_moves x z (by rw [C.B_symm]; exact hz1), C.turn_moves z x' hz2]
+  · exact ⟨C.add x x', C.zero, by rw [C.T_by_zero, C.turn_moves x x' hb]⟩
+end Comparison
+
+/-! ## 47. Production forcing, part 2: turn sequences, pair transitivity, and the coefficient form of any
+    turn-respecting operation. -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+/-- Apply a list of turns, the last one first. -/
+def turns : List V → V → V
+  | [], v => v
+  | a :: l, v => C.T a (turns l v)
+theorem turns_append (l1 l2 : List V) (v : V) : C.turns (l1 ++ l2) v = C.turns l1 (C.turns l2 v) := by
+  induction l1 with
+  | nil => rfl
+  | cons a l ih => show C.T a (C.turns (l ++ l2) v) = C.T a (C.turns l (C.turns l2 v)); rw [ih]
+theorem turns_add (l : List V) (u v : V) : C.turns l (C.add u v) = C.add (C.turns l u) (C.turns l v) := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => show C.T a _ = C.add (C.T a _) (C.T a _); rw [ih, C.T_linear]
+theorem turns_sm (l : List V) (b : Bool) (v : V) : C.turns l (C.sm b v) = C.sm b (C.turns l v) := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => show C.T a _ = C.sm b (C.T a _); rw [ih, C.T_sm]
+theorem turns_B (l : List V) (u v : V) : C.B (C.turns l u) (C.turns l v) = C.B u v := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => show C.B (C.T a _) (C.T a _) = _; rw [C.T_preserves_B, ih]
+theorem turns_inj (l : List V) (u v : V) (h : C.turns l u = C.turns l v) : u = v := by
+  induction l with
+  | nil => exact h
+  | cons a l ih =>
+    apply ih
+    have := congrArg (C.T a) h
+    simp only [turns] at this
+    rwa [C.T_invol, C.T_invol] at this
+theorem turns_zero (l : List V) : C.turns l C.zero = C.zero := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => show C.T a _ = _; rw [ih, C.T_zero]
+/-- An operation that respects every turn respects every turn sequence. -/
+theorem turns_equiv (F : V → V → V) (hF : ∀ a x y, F (C.T a x) (C.T a y) = C.T a (F x y)) (l : List V) (x y : V) :
+    F (C.turns l x) (C.turns l y) = C.turns l (F x y) := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => show F (C.T a _) (C.T a _) = C.T a _; rw [hF, ih]
+/-- x and y are nonzero and distinct. -/
+def Ind2 (x y : V) : Prop := x ≠ C.zero ∧ y ≠ C.zero ∧ x ≠ y
+theorem vec_trans_l (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (x x' : V) (hx : x ≠ C.zero)
+    (hx' : x' ≠ C.zero) : ∃ l, C.turns l x = x' := by
+  obtain ⟨a, b, h⟩ := C.vec_trans nondeg x x' hx hx'
+  exact ⟨[a, b], h⟩
+/-- Turns that fix x' carry y1 to y' whenever both pairs are independent with the same comparison. -/
+theorem fix_move (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (x' y1 y' : V) (h1 : C.Ind2 x' y1)
+    (h2 : C.Ind2 x' y') (hb : C.B x' y1 = C.B x' y') : ∃ l, C.turns l x' = x' ∧ C.turns l y1 = y' := by
+  by_cases e : y1 = y'
+  · exact ⟨[], rfl, e⟩
+  cases hyy : C.B y1 y'
+  · -- two steps through a vector z
+    obtain ⟨z0, hz1, hz2⟩ := C.prescribe nondeg x' y1 h1.1 h1.2.1 h1.2.2 (C.B x' y1) true
+    have getz : ∃ z, C.B z x' = C.B x' y1 ∧ C.B z y1 = true ∧ C.B z y' = true := by
+      cases hz3 : C.B z0 y'
+      · by_cases hs : ∃ c1 c2 : Bool, C.add (C.sm c1 x') (C.sm c2 y1) = y'
+        · exfalso
+          obtain ⟨c1, c2, hc⟩ := hs
+          cases c1 <;> cases c2
+          · exact h2.2.1 (by rw [← hc, sm_false, sm_false, C.add_self])
+          · exact e (by rw [← hc, sm_false, sm_true, C.zero_add'])
+          · exact h2.2.2 (by rw [← hc, sm_false, sm_true, C.add_zero])
+          · rw [← hc, sm_true, sm_true] at hz3 hyy
+            rw [C.B_add_right, C.B_self, C.B_symm y1 x'] at hyy
+            rw [C.B_add_right, hz1, hz2] at hz3
+            revert hyy hz3; cases C.B x' y1 <;> simp
+        · obtain ⟨w, hw1, hw2, hw3⟩ := C.prescribe3 nondeg x' y1 y' h1.1 h1.2.1 h1.2.2
+            (fun c1 c2 hc => hs ⟨c1, c2, hc⟩)
+          refine ⟨C.add z0 w, ?_, ?_, ?_⟩
+          · rw [C.B_add_left, hz1, hw1]; cases C.B x' y1 <;> rfl
+          · rw [C.B_add_left, hz2, hw2]; rfl
+          · rw [C.B_add_left, hz3, hw3]; rfl
+      · exact ⟨z0, hz1, hz2, hz3⟩
+    obtain ⟨z, hzx, hzy1, hzy'⟩ := getz
+    refine ⟨[C.add z y', C.add y1 z], ?_, ?_⟩
+    · show C.T (C.add z y') (C.T (C.add y1 z) x') = x'
+      rw [C.turn_keeps (C.add y1 z) x' (by rw [C.B_add_left, C.B_symm y1, hzx]; cases C.B x' y1 <;> rfl),
+        C.turn_keeps (C.add z y') x' (by rw [C.B_add_left, hzx, C.B_symm y', ← hb]; cases C.B x' y1 <;> rfl)]
+    · show C.T (C.add z y') (C.T (C.add y1 z) y1) = y'
+      rw [C.turn_moves y1 z (by rw [C.B_symm]; exact hzy1), C.turn_moves z y' hzy']
+  · refine ⟨[C.add y1 y'], ?_, ?_⟩
+    · show C.T (C.add y1 y') x' = x'
+      exact C.turn_keeps _ x' (by rw [C.B_add_left, C.B_symm y1, C.B_symm y', hb]; cases C.B x' y' <;> rfl)
+    · exact C.turn_moves y1 y' hyy
+/-- Turn sequences act transitively on independent ordered pairs with the same comparison. -/
+theorem pair_trans (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (x y x' y' : V) (h1 : C.Ind2 x y)
+    (h2 : C.Ind2 x' y') (hb : C.B x y = C.B x' y') : ∃ l, C.turns l x = x' ∧ C.turns l y = y' := by
+  obtain ⟨l0, hl0⟩ := C.vec_trans_l nondeg x x' h1.1 h2.1
+  have i1 : C.Ind2 x' (C.turns l0 y) := by
+    refine ⟨h2.1, fun e => h1.2.1 ?_, fun e => h1.2.2 ?_⟩
+    · exact C.turns_inj l0 _ _ (by rw [e, C.turns_zero])
+    · exact C.turns_inj l0 _ _ (by rw [hl0, e])
+  obtain ⟨l1, hf, hm⟩ := C.fix_move nondeg x' (C.turns l0 y) y' i1 h2 (by rw [← hl0, C.turns_B, hl0]; exact hb)
+  exact ⟨l1 ++ l0, by rw [C.turns_append, hl0, hf], by rw [C.turns_append, hm]⟩
+theorem fixed_perp (a v : V) (h : C.T a v = v) : C.B a v = false := by
+  by_cases ha : a = C.zero
+  · rw [ha]; exact C.B_zero_left v
+  · exact C.turn_fixes a v ha h
+section Forms
+variable (F : V → V → V) (hF : ∀ a x y, F (C.T a x) (C.T a y) = C.T a (F x y))
+  (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true)
+include hF nondeg
+theorem form00 : F C.zero C.zero = C.zero :=
+  C.zero_of_perp nondeg _ fun a => C.fixed_perp a _ (by have := hF a C.zero C.zero; rw [C.T_zero] at this; exact this.symm)
+theorem form_x0 (x : V) (hx : x ≠ C.zero) : F x C.zero = C.zero ∨ F x C.zero = x :=
+  C.perp_perp nondeg x _ hx fun y hy => by
+    rw [C.B_symm]; apply C.fixed_perp
+    have := hF y x C.zero
+    rw [C.turn_keeps y x (by rw [C.B_symm]; exact hy), C.T_zero] at this; exact this.symm
+theorem form_0y (y : V) (hy : y ≠ C.zero) : F C.zero y = C.zero ∨ F C.zero y = y :=
+  C.perp_perp nondeg y _ hy fun z hz => by
+    rw [C.B_symm]; apply C.fixed_perp
+    have := hF z C.zero y
+    rw [C.turn_keeps z y (by rw [C.B_symm]; exact hz), C.T_zero] at this; exact this.symm
+theorem form_xx (x : V) (hx : x ≠ C.zero) : F x x = C.zero ∨ F x x = x :=
+  C.perp_perp nondeg x _ hx fun y hy => by
+    rw [C.B_symm]; apply C.fixed_perp
+    have := hF y x x
+    rw [C.turn_keeps y x (by rw [C.B_symm]; exact hy)] at this; exact this.symm
+theorem form_pair (x y : V) (h : C.Ind2 x y) : ∃ c1 c2 : Bool, F x y = C.add (C.sm c1 x) (C.sm c2 y) :=
+  C.span2 nondeg x y _ h.1 h.2.1 h.2.2 fun a ha1 ha2 => C.fixed_perp a _ (by
+    have := hF a x y; rw [C.turn_keeps a x ha1, C.turn_keeps a y ha2] at this; exact this.symm)
+/-- The coefficients are the same on every independent pair with the same comparison. -/
+theorem pair_invariant (x y x' y' : V) (h1 : C.Ind2 x y) (h2 : C.Ind2 x' y') (hb : C.B x y = C.B x' y')
+    (c1 c2 : Bool) (hc : F x y = C.add (C.sm c1 x) (C.sm c2 y)) : F x' y' = C.add (C.sm c1 x') (C.sm c2 y') := by
+  obtain ⟨l, hl1, hl2⟩ := C.pair_trans nondeg x y x' y' h1 h2 hb
+  rw [← hl1, ← hl2, C.turns_equiv F hF, hc, C.turns_add, C.turns_sm, C.turns_sm]
+theorem x0_invariant (x x' : V) (hx : x ≠ C.zero) (hx' : x' ≠ C.zero) (c : Bool) (hc : F x C.zero = C.sm c x) :
+    F x' C.zero = C.sm c x' := by
+  obtain ⟨l, hl⟩ := C.vec_trans_l nondeg x x' hx hx'
+  rw [← hl, ← C.turns_zero l, C.turns_equiv F hF, hc, C.turns_sm]
+theorem y0_invariant (x x' : V) (hx : x ≠ C.zero) (hx' : x' ≠ C.zero) (c : Bool) (hc : F C.zero x = C.sm c x) :
+    F C.zero x' = C.sm c x' := by
+  obtain ⟨l, hl⟩ := C.vec_trans_l nondeg x x' hx hx'
+  rw [← hl, ← C.turns_zero l, C.turns_equiv F hF, hc, C.turns_sm]
+theorem xx_invariant (x x' : V) (hx : x ≠ C.zero) (hx' : x' ≠ C.zero) (c : Bool) (hc : F x x = C.sm c x) :
+    F x' x' = C.sm c x' := by
+  obtain ⟨l, hl⟩ := C.vec_trans_l nondeg x x' hx hx'
+  rw [← hl, C.turns_equiv F hF, hc, C.turns_sm]
+end Forms
+end Comparison
+
+/-! ## 48. Production forcing, part 3: coordinates on an independent triple, and the theorems. -/
+namespace ProdCo
+abbrev Co := Bool × Bool × Bool
+def cz : Co := (false, false, false)
+def cx (c d : Co) : Co := (xor c.1 d.1, xor c.2.1 d.2.1, xor c.2.2 d.2.2)
+def cs (b : Bool) (c : Co) : Co := (b && c.1, b && c.2.1, b && c.2.2)
+/-- The comparison of two coordinate vectors, from the three comparisons B(x,y), B(y,z), B(z,x). -/
+def gr (gxy gyz gzx : Bool) (c d : Co) : Bool :=
+  xor (xor (xor (c.1 && (d.2.1 && gxy)) (c.2.1 && (d.1 && gxy)))
+    (xor (c.2.1 && (d.2.2 && gyz)) (c.2.2 && (d.2.1 && gyz))))
+    (xor (c.2.2 && (d.1 && gzx)) (c.1 && (d.2.2 && gzx)))
+/-- A seven-bit rule with the three edge bits already zero, read in coordinates. -/
+def sF (p0 q0 p1 q1 gxy gyz gzx : Bool) (c d : Co) : Co :=
+  if c = cz ∨ d = cz ∨ c = d then cz
+  else if gr gxy gyz gzx c d = true then cx (cs p1 c) (cs q1 d) else cx (cs p0 c) (cs q0 d)
+def sJ (p0 q0 p1 q1 gxy gyz gzx : Bool) (a b c : Co) : Co :=
+  let f := sF p0 q0 p1 q1 gxy gyz gzx
+  cx (cx (f (f a b) c) (f (f b c) a)) (f (f c a) b)
+def ex : Co := (true, false, false)
+def ey : Co := (false, true, false)
+def ez : Co := (false, false, true)
+def exy : Co := (true, true, false)
+theorem cx_eq (c d : Co) (h : cx c d = cz) : c = d := by
+  obtain ⟨c1, c2, c3⟩ := c; obtain ⟨d1, d2, d3⟩ := d
+  revert h; revert c1 c2 c3 d1 d2 d3; decide
+/-- The finite core: on x, y silent and z active with x only, the two triples leave silence and produce. -/
+theorem two_triples : ∀ p0 q0 p1 q1 : Bool, sJ p0 q0 p1 q1 false false true ex ey ez = cz →
+    sJ p0 q0 p1 q1 false false true ex exy ez = cz → p0 = false ∧ q0 = false ∧ p1 = q1 := by decide
+end ProdCo
+namespace Comparison
+open ProdCo
+variable {V : Type} (C : Comparison V)
+def L (x y z : V) (c : Co) : V := C.add (C.add (C.sm c.1 x) (C.sm c.2.1 y)) (C.sm c.2.2 z)
+theorem sm_xor (a b : Bool) (v : V) : C.sm (xor a b) v = C.add (C.sm a v) (C.sm b v) := by
+  cases a <;> cases b
+  · show C.zero = C.add C.zero C.zero; rw [C.add_zero]
+  · show v = C.add C.zero v; rw [C.zero_add']
+  · show v = C.add v C.zero; rw [C.add_zero]
+  · show C.zero = C.add v v; rw [C.add_self]
+theorem L_cx (x y z : V) (c d : Co) : C.L x y z (cx c d) = C.add (C.L x y z c) (C.L x y z d) := by
+  have : Std.Associative C.add := ⟨C.add_assoc⟩
+  have : Std.Commutative C.add := ⟨C.add_comm⟩
+  simp only [L, cx, C.sm_xor]
+  ac_rfl
+theorem L_cs (x y z : V) (b : Bool) (c : Co) : C.L x y z (cs b c) = C.sm b (C.L x y z c) := by
+  cases b
+  · show C.add (C.add C.zero C.zero) C.zero = C.zero; rw [C.add_zero, C.add_zero]
+  · rfl
+theorem L_cz (x y z : V) : C.L x y z cz = C.zero := by
+  show C.add (C.add C.zero C.zero) C.zero = C.zero; rw [C.add_zero, C.add_zero]
+theorem B_L (x y z : V) (c d : Co) : C.B (C.L x y z c) (C.L x y z d) = gr (C.B x y) (C.B y z) (C.B z x) c d := by
+  obtain ⟨c1, c2, c3⟩ := c; obtain ⟨d1, d2, d3⟩ := d
+  simp only [L, gr, C.B_add_left, C.B_add_right, C.B_sm_left, C.B_sm_right, C.B_self]
+  rw [C.B_symm y x, C.B_symm z y, C.B_symm x z]
+  generalize C.B x y = g1; generalize C.B y z = g2; generalize C.B z x = g3
+  revert c1 c2 c3 d1 d2 d3 g1 g2 g3; decide
+theorem L_inj (x y z : V) (indep : ∀ c, C.L x y z c = C.zero → c = cz) (c d : Co)
+    (h : C.L x y z c = C.L x y z d) : c = d :=
+  cx_eq c d (indep _ (by rw [C.L_cx, h, C.add_self]))
+/-- In coordinates on an independent triple, a rule with zero edges is the coordinate rule. -/
+theorem transfer (F : V → V → V) (x y z : V) (p0 q0 p1 q1 : Bool)
+    (indep : ∀ c, C.L x y z c = C.zero → c = cz)
+    (h0 : ∀ a, F a C.zero = C.zero) (h0' : ∀ a, F C.zero a = C.zero) (hd : ∀ a, F a a = C.zero)
+    (r0 : ∀ a b, C.Ind2 a b → C.B a b = false → F a b = C.add (C.sm p0 a) (C.sm q0 b))
+    (r1 : ∀ a b, C.Ind2 a b → C.B a b = true → F a b = C.add (C.sm p1 a) (C.sm q1 b)) (c d : Co) :
+    F (C.L x y z c) (C.L x y z d) = C.L x y z (sF p0 q0 p1 q1 (C.B x y) (C.B y z) (C.B z x) c d) := by
+  unfold sF
+  by_cases h : c = cz ∨ d = cz ∨ c = d
+  · rw [if_pos h, C.L_cz]
+    rcases h with h | h | h
+    · rw [h, C.L_cz, h0']
+    · rw [h, C.L_cz, h0]
+    · rw [h, hd]
+  · rw [if_neg h]
+    have hc : c ≠ cz := fun e => h (Or.inl e)
+    have hd' : d ≠ cz := fun e => h (Or.inr (Or.inl e))
+    have hcd : c ≠ d := fun e => h (Or.inr (Or.inr e))
+    have i : C.Ind2 (C.L x y z c) (C.L x y z d) :=
+      ⟨fun e => hc (indep c e), fun e => hd' (indep d e), fun e => hcd (C.L_inj x y z indep c d e)⟩
+    rw [← C.B_L]
+    cases hb : C.B (C.L x y z c) (C.L x y z d)
+    · simp only [Bool.false_eq_true, if_false]
+      rw [r0 _ _ i hb, C.L_cx, C.L_cs, C.L_cs]
+    · simp only [if_true]
+      rw [r1 _ _ i hb, C.L_cx, C.L_cs, C.L_cs]
+theorem L_ex (x y z : V) : C.L x y z ex = x := by
+  show C.add (C.add x C.zero) C.zero = x; rw [C.add_zero, C.add_zero]
+section Forcing
+variable (F : V → V → V) (hF : ∀ a x y, F (C.T a x) (C.T a y) = C.T a (F x y))
+  (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true)
+  (hJ : ∀ x y z, C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero)
+include hF nondeg hJ
+/-- Cyclic cancellation kills the three edge bits: F(a, 0) = F(0, a) = F(a, a) = 0. -/
+theorem edges (a : V) : F a C.zero = C.zero ∧ F C.zero a = C.zero ∧ F a a = C.zero := by
+  have h00 := C.form00 F hF nondeg
+  by_cases ha : a = C.zero
+  · subst ha; exact ⟨h00, h00, h00⟩
+  have side : F a C.zero = C.zero ∧ F C.zero a = C.zero := by
+    have j := hJ C.zero C.zero a
+    rcases C.form_x0 F hF nondeg a ha with h1 | h1 <;> rcases C.form_0y F hF nondeg a ha with h2 | h2
+    · exact ⟨h1, h2⟩
+    · simp only [h00, h1, h2, C.add_zero, C.zero_add', C.add_self] at j; exact absurd j ha
+    · simp only [h00, h1, h2, C.add_zero, C.zero_add', C.add_self] at j; exact absurd j ha
+    · simp only [h00, h1, h2, C.add_zero, C.zero_add', C.add_self] at j; exact absurd j ha
+  refine ⟨side.1, side.2, ?_⟩
+  rcases C.form_xx F hF nondeg a ha with h | h
+  · exact h
+  · have j := hJ a a a
+    simp only [h, C.add_self, C.zero_add'] at j; exact absurd j ha
+/-- The Jacobi Dichotomy: in a nondegenerate comparison space with a silent independent pair, an operation that
+    respects every turn and cancels cyclically is silence or produce. -/
+theorem jacobi_dichotomy (hsil : ∃ x y, C.Ind2 x y ∧ C.B x y = false) :
+    (∀ a b, F a b = C.zero) ∨ (∀ a b, F a b = C.prod a b) := by
+  obtain ⟨x, y, hxy, hb⟩ := hsil
+  obtain ⟨z, hzx, hzy⟩ := C.prescribe nondeg x y hxy.1 hxy.2.1 hxy.2.2 true false
+  have izx : C.Ind2 z x := ⟨fun e => (by rw [e, C.B_zero_left] at hzx; cases hzx), hxy.1,
+    fun e => (by rw [e, C.B_self] at hzx; cases hzx)⟩
+  obtain ⟨p0, q0, hc0⟩ := C.form_pair F hF nondeg x y hxy
+  obtain ⟨p1, q1, hc1⟩ := C.form_pair F hF nondeg z x izx
+  have r0 : ∀ a b, C.Ind2 a b → C.B a b = false → F a b = C.add (C.sm p0 a) (C.sm q0 b) := fun a b i e =>
+    C.pair_invariant F hF nondeg x y a b hxy i (by rw [hb, e]) p0 q0 hc0
+  have r1 : ∀ a b, C.Ind2 a b → C.B a b = true → F a b = C.add (C.sm p1 a) (C.sm q1 b) := fun a b i e =>
+    C.pair_invariant F hF nondeg z x a b izx i (by rw [hzx, e]) p1 q1 hc1
+  have E := C.edges F hF nondeg hJ
+  have indep : ∀ c, C.L x y z c = C.zero → c = cz := by
+    intro c hc
+    obtain ⟨c1, c2, c3⟩ := c
+    have k := C.B_L x y z (c1, c2, c3) ex
+    rw [hc, C.B_zero_left, hb, C.B_symm y z, hzy, hzx] at k
+    have h3 : c3 = false := by revert k; cases c1 <;> cases c2 <;> cases c3 <;> decide
+    subst h3
+    cases c1 <;> cases c2
+    · rfl
+    · exfalso; apply hxy.2.1
+      have : C.L x y z (false, true, false) = y := by
+        show C.add (C.add C.zero y) C.zero = y; rw [C.add_zero, C.zero_add']
+      rw [← this, hc]
+    · exfalso; apply hxy.1; rw [← C.L_ex x y z, show ex = (true, false, false) from rfl, hc]
+    · exfalso; apply hxy.2.2
+      apply C.eq_of_add_zero
+      have : C.L x y z (true, true, false) = C.add x y := by
+        show C.add (C.add x y) C.zero = C.add x y; rw [C.add_zero]
+      rw [← this, hc]
+  have tr := C.transfer F x y z p0 q0 p1 q1 indep (fun a => (E a).1) (fun a => (E a).2.1) (fun a => (E a).2.2) r0 r1
+  have jac : ∀ a b c, sJ p0 q0 p1 q1 (C.B x y) (C.B y z) (C.B z x) a b c = cz := by
+    intro a b c
+    apply indep
+    simp only [sJ, C.L_cx]
+    rw [← tr (sF p0 q0 p1 q1 _ _ _ a b) c, ← tr a b, ← tr (sF p0 q0 p1 q1 _ _ _ b c) a, ← tr b c,
+      ← tr (sF p0 q0 p1 q1 _ _ _ c a) b, ← tr c a]
+    exact hJ _ _ _
+  have j1 := jac ex ey ez
+  have j2 := jac ex exy ez
+  rw [hb, C.B_symm y z, hzy, hzx] at j1 j2
+  obtain ⟨e0, e0', e1⟩ := two_triples p0 q0 p1 q1 j1 j2
+  subst e0; subst e0'; subst e1
+  have pair : ∀ a b, C.Ind2 a b → F a b = C.sm (C.B a b) (C.sm p1 (C.add a b)) := by
+    intro a b i
+    cases e : C.B a b
+    · rw [r0 a b i e]; show C.add C.zero C.zero = C.zero; rw [C.add_zero]
+    · rw [r1 a b i e]; cases p1
+      · show C.add C.zero C.zero = C.zero; rw [C.add_zero]
+      · rfl
+  have rest : ∀ a b, ¬ C.Ind2 a b → F a b = C.zero ∧ C.prod a b = C.zero := by
+    intro a b ni
+    by_cases ea : a = C.zero
+    · subst ea; exact ⟨(E b).2.1, by show C.sm (C.B C.zero b) _ = _; rw [C.B_zero_left]; rfl⟩
+    by_cases eb : b = C.zero
+    · subst eb; exact ⟨(E a).1, by show C.sm (C.B a C.zero) _ = _; rw [C.B_zero_right]; rfl⟩
+    by_cases e : a = b
+    · subst e; exact ⟨(E a).2.2, by show C.sm (C.B a a) _ = _; rw [C.B_self]; rfl⟩
+    exact absurd ⟨ea, eb, e⟩ ni
+  cases p1
+  · left; intro a b
+    by_cases i : C.Ind2 a b
+    · rw [pair a b i]; show C.sm _ C.zero = C.zero; cases C.B a b <;> rfl
+    · exact (rest a b i).1
+  · right; intro a b
+    by_cases i : C.Ind2 a b
+    · rw [pair a b i]; rfl
+    · rw [(rest a b i).1, (rest a b i).2]
+/-- The Production Forcing Theorem (DICTIONARY.md row 14). In any nondegenerate comparison space, an operation
+    that respects every turn, cancels cyclically and produces at least once a value other than zero and its two
+    inputs is produce: F(x, y) = B(x, y)·(x + y). -/
+theorem production_forced (hprod : ∃ a b, F a b ≠ C.zero ∧ F a b ≠ a ∧ F a b ≠ b) :
+    ∀ a b, F a b = C.prod a b := by
+  by_cases hsil : ∃ x y, C.Ind2 x y ∧ C.B x y = false
+  · rcases C.jacobi_dichotomy F hF nondeg hJ hsil with h | h
+    · obtain ⟨a, b, hab, _, _⟩ := hprod; exact absurd (h a b) hab
+    · exact h
+  have E := C.edges F hF nondeg hJ
+  obtain ⟨u, v, h1, h2, h3⟩ := hprod
+  have iuv : C.Ind2 u v := by
+    refine ⟨fun e => h1 (by rw [e]; exact (E v).2.1), fun e => h1 (by rw [e]; exact (E u).1),
+      fun e => h1 (by rw [e]; exact (E v).2.2)⟩
+  have act : ∀ a b, C.Ind2 a b → C.B a b = true := fun a b i => by
+    cases e : C.B a b
+    · exact absurd ⟨a, b, i, e⟩ hsil
+    · rfl
+  obtain ⟨c1, c2, hc⟩ := C.form_pair F hF nondeg u v iuv
+  have both : c1 = true ∧ c2 = true := by
+    cases c1 <;> cases c2
+    · exfalso; apply h1; rw [hc]; show C.add C.zero C.zero = C.zero; rw [C.add_zero]
+    · exfalso; apply h3; rw [hc]; show C.add C.zero v = v; rw [C.zero_add']
+    · exfalso; apply h2; rw [hc]; show C.add u C.zero = u; rw [C.add_zero]
+    · exact ⟨rfl, rfl⟩
+  obtain ⟨rfl, rfl⟩ := both
+  intro a b
+  by_cases ea : a = C.zero
+  · subst ea; rw [(E b).2.1]; show C.zero = C.sm (C.B C.zero b) _; rw [C.B_zero_left]; rfl
+  by_cases eb : b = C.zero
+  · subst eb; rw [(E a).1]; show C.zero = C.sm (C.B a C.zero) _; rw [C.B_zero_right]; rfl
+  by_cases e : a = b
+  · subst e; rw [(E a).2.2]; show C.zero = C.sm (C.B a a) _; rw [C.B_self]; rfl
+  have i : C.Ind2 a b := ⟨ea, eb, e⟩
+  rw [C.pair_invariant F hF nondeg u v a b iuv i (by rw [act u v iuv, act a b i]) true true hc]
+  show C.add a b = C.sm (C.B a b) (C.add a b); rw [act a b i]; rfl
+end Forcing
+end Comparison
+
+/-! ## 49. The two forcing theorems are sharp. -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+/-- The turn is such a symmetry, and it is not the identity. With turn_forced: the unique nonidentity one. -/
+theorem turn_exists (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true) (a : V) (ha : a ≠ C.zero) :
+    (∀ x y, C.B (C.T a x) (C.T a y) = C.B x y) ∧ (∀ v, ∃ w, C.T a w = v) ∧
+    (∀ x, C.B a x = false → C.T a x = x) ∧ (∃ x, C.T a x ≠ x) := by
+  refine ⟨C.T_preserves_B a, fun v => ⟨C.T a v, C.T_invol a v⟩, C.turn_keeps a, ?_⟩
+  obtain ⟨y, hy⟩ := nondeg a ha
+  refine ⟨y, fun e => ha ?_⟩
+  unfold T at e; rw [C.B_symm, hy] at e; simp only [if_true] at e
+  have e2 := congrArg (C.add y) e
+  rwa [← C.add_assoc, C.add_self, C.zero_add'] at e2
+/-- Nondegeneracy is needed: a nonzero radical vector r other than a gives a third symmetry fixing a^⊥. -/
+theorem turn_needs_nondeg (a r : V) (hr : ∀ v, C.B r v = false) (hr0 : r ≠ C.zero) (hra : r ≠ a) (x0 : V)
+    (hx0 : C.B a x0 = true) : let g := fun x => C.add x (C.sm (C.B a x) r)
+    (∀ x y, C.B (g x) (g y) = C.B x y) ∧ (∀ v, ∃ w, g w = v) ∧ (∀ x, C.B a x = false → g x = x) ∧
+    g x0 ≠ x0 ∧ g x0 ≠ C.T a x0 := by
+  intro g
+  have hr' : ∀ v, C.B v r = false := fun v => by rw [C.B_symm]; exact hr v
+  have gg : ∀ x, g (g x) = x := fun x => by
+    show C.add (C.add x (C.sm (C.B a x) r)) (C.sm (C.B a (C.add x (C.sm (C.B a x) r))) r) = x
+    rw [C.B_add_right, C.B_sm_right, hr' a]
+    simp only [Bool.and_false, Bool.xor_false]
+    rw [C.add_assoc, C.add_self, C.add_zero]
+  refine ⟨fun x y => ?_, fun v => ⟨g v, gg v⟩, fun x hx => ?_, ?_, ?_⟩
+  · show C.B (C.add x (C.sm (C.B a x) r)) (C.add y (C.sm (C.B a y) r)) = C.B x y
+    simp only [C.B_add_left, C.B_add_right, C.B_sm_left, C.B_sm_right, hr, hr', Bool.and_false, Bool.xor_false]
+  · show C.add x (C.sm (C.B a x) r) = x; rw [hx]; exact C.add_zero x
+  · show C.add x0 (C.sm (C.B a x0) r) ≠ x0
+    rw [hx0]; intro e
+    have e2 := congrArg (C.add x0) e
+    rw [← C.add_assoc, C.add_self, C.zero_add'] at e2; exact hr0 e2
+  · show C.add x0 (C.sm (C.B a x0) r) ≠ C.T a x0
+    unfold T; rw [hx0]; simp only [if_true]; intro e
+    have e2 := congrArg (C.add x0) e
+    rw [← C.add_assoc, ← C.add_assoc, C.add_self, C.zero_add', C.zero_add'] at e2; exact hra e2
+/-- Without productivity: silence respects every turn and cancels cyclically, and it never produces. -/
+theorem silence_survives : let G : V → V → V := fun _ _ => C.zero
+    (∀ a x y, G (C.T a x) (C.T a y) = C.T a (G x y)) ∧
+    (∀ x y z, C.add (C.add (G (G x y) z) (G (G y z) x)) (G (G z x) y) = C.zero) ∧ ¬ ∃ a b, G a b ≠ C.zero := by
+  intro G
+  refine ⟨fun a _ _ => (C.T_zero a).symm, fun _ _ _ => ?_, fun ⟨_, _, h⟩ => h rfl⟩
+  show C.add (C.add C.zero C.zero) C.zero = C.zero; rw [C.add_zero, C.add_zero]
+/-- Without cyclic cancellation: the plain sum respects every turn and produces, but it does not cancel. -/
+theorem sum_survives_but_fails (x y : V) (hxy : C.Ind2 x y) :
+    (∀ a u v, C.add (C.T a u) (C.T a v) = C.T a (C.add u v)) ∧
+    (C.add x y ≠ C.zero ∧ C.add x y ≠ x ∧ C.add x y ≠ y) ∧
+    C.add (C.add (C.add (C.add x x) x) (C.add (C.add x x) x)) (C.add (C.add x x) x) ≠ C.zero := by
+  refine ⟨fun a u v => (C.T_linear a u v).symm, ⟨C.add_ne_zero x y hxy.2.2, fun e => hxy.2.1 ?_, fun e => hxy.1 ?_⟩, ?_⟩
+  · have e2 := congrArg (C.add x) e; rwa [← C.add_assoc, C.add_self, C.zero_add'] at e2
+  · have e2 := congrArg (fun w => C.add w y) e
+    simp only at e2; rwa [C.add_assoc, C.add_self, C.add_zero] at e2
+  · rw [C.add_self, C.zero_add', C.add_self, C.zero_add']; exact hxy.1
+section Seven
+variable (F : V → V → V) (hF : ∀ a x y, F (C.T a x) (C.T a y) = C.T a (F x y))
+  (nondeg : ∀ v, v ≠ C.zero → ∃ y, C.B y v = true)
+include hF nondeg
+/-- Every operation that respects every turn is fixed by seven bits: at most 2^3 · 4^2 = 128 operations. -/
+theorem seven_bits : F C.zero C.zero = C.zero ∧
+    (∃ al : Bool, ∀ a, a ≠ C.zero → F a C.zero = C.sm al a) ∧
+    (∃ be : Bool, ∀ a, a ≠ C.zero → F C.zero a = C.sm be a) ∧
+    (∃ ga : Bool, ∀ a, a ≠ C.zero → F a a = C.sm ga a) ∧
+    (∃ p q : Bool, ∀ a b, C.Ind2 a b → C.B a b = false → F a b = C.add (C.sm p a) (C.sm q b)) ∧
+    (∃ p q : Bool, ∀ a b, C.Ind2 a b → C.B a b = true → F a b = C.add (C.sm p a) (C.sm q b)) := by
+  have bit : ∀ (v w : V), (w = C.zero ∨ w = v) → ∃ c : Bool, w = C.sm c v := fun v w h => by
+    rcases h with h | h
+    · exact ⟨false, h⟩
+    · exact ⟨true, h⟩
+  have one : ∀ (G : V → V) (inv : ∀ a a' c, a ≠ C.zero → a' ≠ C.zero → G a = C.sm c a → G a' = C.sm c a')
+      (fm : ∀ a, a ≠ C.zero → G a = C.zero ∨ G a = a), ∃ c : Bool, ∀ a, a ≠ C.zero → G a = C.sm c a := by
+    intro G inv fm
+    by_cases h : ∃ a0, a0 ≠ C.zero
+    · obtain ⟨a0, h0⟩ := h
+      obtain ⟨c, hc⟩ := bit a0 (G a0) (fm a0 h0)
+      exact ⟨c, fun a ha => inv a0 a c h0 ha hc⟩
+    · exact ⟨false, fun a ha => absurd ⟨a, ha⟩ h⟩
+  have two : ∀ b : Bool, ∃ p q : Bool, ∀ a a', C.Ind2 a a' → C.B a a' = b →
+      F a a' = C.add (C.sm p a) (C.sm q a') := by
+    intro b
+    by_cases h : ∃ u v, C.Ind2 u v ∧ C.B u v = b
+    · obtain ⟨u, v, i, e⟩ := h
+      obtain ⟨p, q, hc⟩ := C.form_pair F hF nondeg u v i
+      exact ⟨p, q, fun a a' i' e' => C.pair_invariant F hF nondeg u v a a' i i' (by rw [e, e']) p q hc⟩
+    · exact ⟨false, false, fun a a' i e => absurd ⟨a, a', i, e⟩ h⟩
+  exact ⟨C.form00 F hF nondeg,
+    one (fun a => F a C.zero) (fun a a' c h h' => C.x0_invariant F hF nondeg a a' h h' c) (C.form_x0 F hF nondeg),
+    one (fun a => F C.zero a) (fun a a' c h h' => C.y0_invariant F hF nondeg a a' h h' c) (C.form_0y F hF nondeg),
+    one (fun a => F a a) (fun a a' c h h' => C.xx_invariant F hF nondeg a a' h h' c) (C.form_xx F hF nondeg),
+    two false, two true⟩
+end Seven
+end Comparison
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -9941,3 +10607,26 @@ end ObeliskChain
 #print axioms ObeliskChain.inspan_of_combination
 #print axioms ObeliskChain.complete_graph_odd
 #print axioms ObeliskChain.complete_graph_even
+#print axioms ObeliskChain.Comparison.prescribe
+#print axioms ObeliskChain.Comparison.perp_perp
+#print axioms ObeliskChain.Comparison.turn_forced
+#print axioms ObeliskChain.Comparison.turn_exists
+#print axioms ObeliskChain.Comparison.turn_needs_nondeg
+#print axioms ObeliskChain.Comparison.prod_turn
+#print axioms ObeliskChain.Comparison.prod_jacobi
+#print axioms ObeliskChain.Comparison.prescribe3
+#print axioms ObeliskChain.Comparison.span2
+#print axioms ObeliskChain.Comparison.vec_trans
+#print axioms ObeliskChain.Comparison.fix_move
+#print axioms ObeliskChain.Comparison.pair_trans
+#print axioms ObeliskChain.Comparison.form_pair
+#print axioms ObeliskChain.Comparison.pair_invariant
+#print axioms ObeliskChain.Comparison.seven_bits
+#print axioms ObeliskChain.Comparison.edges
+#print axioms ObeliskChain.Comparison.B_L
+#print axioms ObeliskChain.Comparison.transfer
+#print axioms ObeliskChain.Comparison.jacobi_dichotomy
+#print axioms ObeliskChain.Comparison.production_forced
+#print axioms ObeliskChain.Comparison.silence_survives
+#print axioms ObeliskChain.Comparison.sum_survives_but_fails
+#print axioms ObeliskChain.ProdCo.two_triples

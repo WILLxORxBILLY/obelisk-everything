@@ -7,6 +7,7 @@ Bd_well_defined :: ObeliskChain.prof D as = ObeliskChain.prof D as'
 Bform_rep :: ∀ (a b : U), D a b = D b a ;; u.val = ObeliskChain.P l D s
 CF.eval_zero :: 
 CF.lift_eval :: 
+Comparison.B_L :: 
 Comparison.B_T :: 
 Comparison.B_T_left :: 
 Comparison.B_add_left :: 
@@ -14,50 +15,105 @@ Comparison.B_add_right ::
 Comparison.B_resid_left :: 
 Comparison.B_self :: 
 Comparison.B_sm_left :: 
+Comparison.B_sm_right :: 
 Comparison.B_sumList :: 
 Comparison.B_sumList_zero :: ∀ (x : V), x ∈ l1 → ∀ (y : V), y ∈ l2 → C.B x y = false
 Comparison.B_sumPairs_perp :: ∀ (r : V × V), r ∈ ps → C.B r.fst x = false ∧ C.B r.snd x = false
 Comparison.B_symm :: 
 Comparison.B_zero_left :: 
 Comparison.B_zero_right :: 
+Comparison.L_cs :: 
+Comparison.L_cx :: 
+Comparison.L_cz :: 
+Comparison.L_ex :: 
+Comparison.L_inj :: ∀ (c : ObeliskChain.ProdCo.Co), C.L x y z c = C.zero → c = ObeliskChain.ProdCo.cz ;; C.L x y z c = C.L x y z d
+Comparison.T_by_zero :: 
 Comparison.T_invol :: 
 Comparison.T_linear :: 
 Comparison.T_ne_zero :: x ≠ C.zero
 Comparison.T_preserves_B :: 
+Comparison.T_sm :: 
 Comparison.T_zero :: 
 Comparison.add_assoc :: 
 Comparison.add_cancel_left :: 
 Comparison.add_comm :: 
 Comparison.add_left_comm :: 
+Comparison.add_ne_zero :: u ≠ v
 Comparison.add_self :: 
+Comparison.add_three :: 
 Comparison.add_zero :: 
 Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
 Comparison.compose_gates :: C.B d b = false
 Comparison.conj :: 
 Comparison.crossing :: 
+Comparison.edges :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero
 Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
 Comparison.fibres_are_radical_cosets :: 
+Comparison.fix_move :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x' y1 ;; C.Ind2 x' y' ;; C.B x' y1 = C.B x' y'
+Comparison.fixed_perp :: C.T a v = v
+Comparison.form00 :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.form_0y :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; y ≠ C.zero
+Comparison.form_pair :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y
+Comparison.form_x0 :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero
+Comparison.form_xx :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero
 Comparison.four_name_identity :: C.B d p = true
 Comparison.four_name_theorem :: C.B d p = true ;; ∀ (v : V), ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l
 Comparison.gates_commute_iff :: d ≠ C.zero ;; C.B d b = false ;; C.B d e = false
+Comparison.jacobi_dichotomy :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ x y, C.Ind2 x y ∧ C.B x y = false
 Comparison.length_filter_lt :: keep g0 = false ;; g0 ∈ l
+Comparison.pair_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y' ;; F x y = C.add (C.sm c1 x) (C.sm c2 y)
+Comparison.pair_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y'
 Comparison.partner_characterization :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → (C.B t p ^^ C.B t' p) = c
+Comparison.perp_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (y : V), C.B a y = false → C.B v y = false
+Comparison.prescribe :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q
+Comparison.prescribe3 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q ;; ∀ (c1 c2 : Bool), C.add (C.sm c1 p) (C.sm c2 q) ≠ r
+Comparison.prod_jacobi :: 
+Comparison.prod_turn :: 
+Comparison.production_forced :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ a b, F a b ≠ C.zero ∧ F a b ≠ a ∧ F a b ≠ b
 Comparison.resid_add :: 
 Comparison.resid_fix :: C.B a p = false ;; C.B a d = false
 Comparison.resid_silent :: C.B d p = true
 Comparison.resid_sumList :: 
 Comparison.resid_zero :: 
+Comparison.seven_bits :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.silence_survives :: 
 Comparison.silent_commute :: C.B a x = false
+Comparison.sm_false :: 
+Comparison.sm_true :: 
+Comparison.sm_xor :: 
+Comparison.span2 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; y ≠ C.zero ;; x ≠ y ;; ∀ (a : V), C.B a x = false → C.B a y = false → C.B a v = false
 Comparison.span_plus_radical_recovers :: ∀ (s : V), s ∈ l → S s ;; ∀ (x : V), C.B r x = false ;; ∀ (s : V), S s → C.B s v = C.B s v'
 Comparison.sumList_drop :: ∀ (x : V), keep x = false → r x = C.zero
 Comparison.sumList_zeros :: ∀ (x : V), x ∈ l → x = C.zero
 Comparison.sumPairs_mem :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (r : V × V), r ∈ ps → S r.fst ∧ S r.snd
 Comparison.sumPairs_unique :: C.Ortho ps ;; cs.length = ps.length ;; cs'.length = ps.length ;; C.sumPairs ps cs = C.sumPairs ps cs'
+Comparison.sum_survives_but_fails :: C.Ind2 x y
 Comparison.symplectic_basis :: gens.length ≤ n ;; S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
+Comparison.transfer :: ∀ (c : ObeliskChain.ProdCo.Co), C.L x y z c = C.zero → c = ObeliskChain.ProdCo.cz ;; ∀ (a : V), F a C.zero = C.zero ;; ∀ (a : V), F C.zero a = C.zero ;; ∀ (a : V), F a a = C.zero ;; ∀ (a b : V), C.Ind2 a b → C.B a b = false → F a b = C.add (C.sm p0 a) (C.sm q0 b) ;; ∀ (a b : V), C.Ind2 a b → C.B a b = true → F a b = C.add (C.sm p1 a) (C.sm q1 b)
 Comparison.transport_dichotomy :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; ∀ (a x y : V), x ≠ C.zero → y ≠ C.zero → g x = g y → g (C.T a x) = g (C.T a y)
+Comparison.turn_exists :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero
+Comparison.turn_fixes :: a ≠ C.zero ;; C.T a v = v
+Comparison.turn_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (v : V), ∃ w, g w = v ;; ∀ (x y : V), C.B (g x) (g y) = C.B x y ;; ∀ (x : V), C.B a x = false → g x = x
+Comparison.turn_keeps :: C.B a v = false
+Comparison.turn_moves :: C.B x x' = true
+Comparison.turn_needs_nondeg :: ∀ (v : V), C.B r v = false ;; r ≠ C.zero ;; r ≠ a ;; C.B a x0 = true
+Comparison.turns_B :: 
+Comparison.turns_add :: 
+Comparison.turns_append :: 
+Comparison.turns_equiv :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y)
+Comparison.turns_inj :: C.turns l u = C.turns l v
+Comparison.turns_sm :: 
+Comparison.turns_zero :: 
+Comparison.vec_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
+Comparison.vec_trans_l :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
 Comparison.witness_exists :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero
 Comparison.witness_flip :: C.B a v = true
 Comparison.witnesses_separate :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → C.B v p = false
+Comparison.x0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x C.zero = C.sm c x
+Comparison.xx_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x x = C.sm c x
+Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F C.zero x = C.sm c x
+Comparison.zero_add' :: 
+Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
 JBlocks.adj_mem :: ObeliskChain.JAdj es x y
 JBlocks.cyc :: self.mem C a ;; self.mem C b ;; ObeliskChain.JAdj es a b ;; self.mem C w ;; w ≠ a ;; w ≠ b
 JBlocks.ent_keep :: ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y
@@ -67,6 +123,8 @@ JBlocks.nbr :: self.mem C a ;; self.mem C z ;; z ≠ a
 JBlocks.tok_mem :: z ≠ x
 P_xor :: 
 P_zero :: 
+ProdCo.cx_eq :: ObeliskChain.ProdCo.cx c d = ObeliskChain.ProdCo.cz
+ProdCo.two_triples :: ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.ey     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz ;; ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.exy     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz
 Walk.sum_append :: 
 Walk.sum_cut :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b)
 Walk.sum_reverse :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a
