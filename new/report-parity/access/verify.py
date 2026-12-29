@@ -40,6 +40,12 @@ def replay(folder, modules, lean, version):
             data = blob(PIN, BASE + f) if name == "Obl" else blob(PIN, OLD + f)
         else:
             data = (HERE / f).read_bytes()
+        if name == "OnlyThoseTwo":
+            old = data.replace(b"ite_eq_left h",b"if_pos h").replace(b"ite_eq_right (",b"if_neg (")
+            old = old.replace(b"List.mem_cons_self",b"List.mem_cons_self _ _")
+            require(sha256(old).hexdigest() ==
+                    "f1fc5a935ed1fb4b751b11e218b56549ba2f7e9ac7218ca1c636732dd7c55f6d",
+                    "OnlyThoseTwo port drift")
         ref = (HERE / "logs" / (name + ".log")).read_bytes()
         for dep in re.findall(r"^import (\w+)", data.decode(), re.M):
             if dep not in ("Std", "Init"):

@@ -184,3 +184,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [One fixed word on the positions alone for every property of connected tables of rank at least four](access/COMPILE.md)
 
 [Five positions, one final reply, every ordering](access/native/FIVE.md)
+
+[What can actually fire under the updated pairwise theorem](access/FIRING.md)

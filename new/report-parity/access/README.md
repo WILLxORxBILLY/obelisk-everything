@@ -27,3 +27,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [No known actors required](COMPILE.md) for a connected relation in a fixed geometry. Apply one fixed sequence of turns using the positions themselves as actors and make just one final comparison. This works for every ordering of the participants.
 
 [Two explicit five-role words](native/FIVE.md) read the intrinsic bit with a single final comparison. Twenty turns handle all 38 connected even-degree tables. Fifteen suffice for the 28 with distinct rows.
+
+[Availability after any finite continuation](FIRING.md) connects the turn-word results to the Dec 29 pairwise permission theorem.
