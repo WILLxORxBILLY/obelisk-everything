@@ -29,3 +29,8 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o A
 'ObeliskReturn.Policy.one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ObeliskReturn.Policy.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+263aa2b69fc0079ccef28bc89695ce763a00b379a56e56a53193f66df273cb2f  Observer.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Observer.olean Observer.lean
+'ObeliskObserver.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskObserver.constant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

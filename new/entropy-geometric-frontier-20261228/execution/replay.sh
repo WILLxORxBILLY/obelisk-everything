@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/execute.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Interrupt Force Answer; do
+for file in Interrupt Force Answer Observer; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
