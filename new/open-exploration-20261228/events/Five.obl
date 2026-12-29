@@ -1,0 +1,39 @@
+# a,b,c form a triangle and d is attached to a.
+model Five {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]]
+}
+p = turn(b,c)
+q = turn(a,b)
+r = turn(q,p)
+s = turn(a,q)
+t = turn(a,r)
+# Verify each act is positive and visibly changes an outside comparison.
+# Pivots b,a,q,a,a. The comparison tested is between the target and a
+# second neighbor of the pivot.
+case stC = [c,p,p,r,r,t]
+case stB = [b,b,q,q,s,s]
+read ac = compare(a,stC)
+read db = compare(d,stB)
+read bc0 = compare(b,stC)
+read step = [0,1,2,3,4,5]
+read ends = [0,1,1,1,1,0]
+read parity = [0,1,0,1,0,1]
+read original = [compare(a,stB),compare(b,stB),compare(c,stB),db,ac,bc0,compare(c,stC),compare(d,stC)]
+prove force(step,0,bc0,1)
+prove force(step,1,compare(a,stB),1)
+prove force(step,2,compare(q,stC),1)
+prove force(step,3,compare(a,stB),1)
+prove force(step,4,ac,1)
+prove force(step,0,ac,1)
+prove force(step,1,ac,0)
+prove force(step,1,db,0)
+prove force(step,2,db,1)
+prove force(step,2,ac,0)
+prove force(step,3,ac,1)
+prove force(step,3,db,1)
+prove force(step,4,db,0)
+prove force(step,4,bc0,0)
+prove force(step,5,bc0,1)
+prove covers(original,ends)
+refute covers(original,parity)

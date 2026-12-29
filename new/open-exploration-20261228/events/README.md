@@ -4,6 +4,10 @@
 
 [Lean proofs](Start.lean) · [Native experiment](Untouched.obl) · [Output](replay.log) · [Investigation log](../LOG.md)
 
+**[Exactly what the present remembers about actual turns](Counts.md)** Five visibly changing acts can restore every slot. For unrestricted positive turns the graph and the full list of directed counts have only constant information in common. Exact exceptions for other observations and menus are classified.
+
+[Five native turns](Five.obl) · [Lean lemmas](Counts.lean) · [Graph checks](Counts.py)
+
 ## Replay
 
 Run `sh replay.sh` here with Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the unavailable historical v8 dependency. Each native judgment is reversed individually and must then fail. The Lean proofs concern the abstract theorems. The connection to the register is a written argument.
