@@ -36,3 +36,34 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [Pure positive certificates](POSITIVE.md) · [Positive.lean](Positive.lean) · [Record.lean](Record.lean) · [9](logs/Positive.log) and [5](logs/Record.log) reports · [replay](logs/record.txt). The tree and its exact `Makeable` equivalence are formal. The application to finite families uses enumeration by hand.
 
 [Positive certificates on five roles](native/FIRE.md) · [Fire.obl](native/Fire.obl) · [FireRows.lean](native/FireRows.lean) · [replay](native/fire.log). Four judgments, four reversals, 19 reports. The coverage of all 120 permutations per table was checked by [Python](native/fire.py).
+
+## Combined replay and receipts
+
+[Isolated build](logs/all.txt) · [fresh native rebuild](logs/native.txt). Lean 4.36.0 checked 18 modules and 375 dependency reports, with 104 reports for new declarations and 271 for the imported or ported modules. The five original-language runs passed 53 judgments and rejected all 53 individual reversals. Their generated proofs and finite bridges add 131 reports. Reports count checked declarations. The native build has the stand-in and unused-import limitations above. [OnlyThoseTwo](FIRING.md) was ported mechanically. The other branches were inspected selectively for overlap. This is a replay of this study and its named dependencies.
+
+```sh
+# From this directory in a clone containing the starting commit.
+# Lean 4.36.0 is on PATH. Use the executable described in FIRST-SESSION.md.
+python3 -IB verify.py "$(command -v lean)" | diff -u logs/all.txt -
+python3 -IB actors.py | diff -u logs/actors.txt -
+python3 -IB witness.py | diff -u logs/witness.txt -
+python3 -IB native_replay.py /path/to/obelisk-lang | diff -u logs/native.txt -
+```
+
+Research increments pushed individually on `codex/report-parity-20261228-24d3d68` from `c84066ae63657d065eb833afe9a4362845bf7dec`. The final index commit includes the combined transcript.
+
+| Commit | Scope |
+|---|---|
+| [a792b4c155a5bdd00fa440fdc829612737c19ae1](https://github.com/WILLxORxBILLY/obelisk-everything/commit/a792b4c155a5bdd00fa440fdc829612737c19ae1) | Distinguish identifying an extra marking from reading it with attainable actors |
+| [fcf3bfc84fde4e280347c2b2e30ed1cb56e59388](https://github.com/WILLxORxBILLY/obelisk-everything/commit/fcf3bfc84fde4e280347c2b2e30ed1cb56e59388) | Read the five-name extra markings by old turns on one changing target |
+| [f19d0a4c8b6fb9d5925b4ec7267fc0b819f67f4b](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f19d0a4c8b6fb9d5925b4ec7267fc0b819f67f4b) | Prove arbitrary finite interpolation by fixed turn words with one moving target |
+| [d5680f73ed31900b2607a0692e7de2a4de41d353](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d5680f73ed31900b2607a0692e7de2a4de41d353) | Exhibit turn-only access in .obl with six words and shortest length checks |
+| [e47ca4646f9bf6a8bd90a4cf8c014cb293dafe9b](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e47ca4646f9bf6a8bd90a4cf8c014cb293dafe9b) | Classify witness stabilizers and exhibit perpetual hidden information in the original meeting interface |
+| [97f1f280bd10aff4b686bfc5faf5c76737f2d5a3](https://github.com/WILLxORxBILLY/obelisk-everything/commit/97f1f280bd10aff4b686bfc5faf5c76737f2d5a3) | Prove complete internal comparison criterion and universal positive triangle obstruction |
+| [cd7695472c1cdf3142a91f997a83d689d71adf0e](https://github.com/WILLxORxBILLY/obelisk-everything/commit/cd7695472c1cdf3142a91f997a83d689d71adf0e) | Verify two indistinguishable lists with opposite intrinsic relation bits in the original dictionary |
+| [29b914c0536fb7ddcfd6f7ec973427844ced8315](https://github.com/WILLxORxBILLY/obelisk-everything/commit/29b914c0536fb7ddcfd6f7ec973427844ced8315) | Locate the intrinsic bit on silent sums and classify the internal tables that conceal it |
+| [1588fe85286dd621f373e18440177d7753ce259e](https://github.com/WILLxORxBILLY/obelisk-everything/commit/1588fe85286dd621f373e18440177d7753ce259e) | Compile arbitrary connected table predicates into position turns with no fixed actor values |
+| [d1782f1799aee3775ec152ca5b313f301948b4e1](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d1782f1799aee3775ec152ca5b313f301948b4e1) | Check fixed five-role words on all connected even tables and native representatives |
+| [b5e6b5c7a414b68d5d7280a9ae8789ae18742849](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b5e6b5c7a414b68d5d7280a9ae8789ae18742849) | Connect every turn word to makeability after arbitrary finite continuations under the Dec 29 law theorem |
+| [b935172915dafafb57240c8eee906573be58100b](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b935172915dafafb57240c8eee906573be58100b) | Prove exact connected table recognition by fixed positive products under the original makeability predicate |
+| [d680701357785c1e58d09c4d6e28a4a9d9aa1198](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d680701357785c1e58d09c4d6e28a4a9d9aa1198) | Verify positive witnesses for both answers on every five-role connected relation in the original dictionary |
