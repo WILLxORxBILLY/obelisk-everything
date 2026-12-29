@@ -1,0 +1,101 @@
+# Four test pairs from Tags.obl in order: (a,i), (a,j), (X,k), (Y,l).
+# Cases correspond to sign, first leaf, X as a leaf, Y as a leaf.
+model Flags {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+a = turn(Y,X)
+b = turn(X,Y)
+c = turn(a,X)
+f = turn(b,Y)
+i = turn(c,X)
+j = turn(f,Y)
+k = turn(c,a)
+l = turn(f,b)
+case src = [a,a,X,Y]
+case dst = [i,j,k,l]
+read zero = compare(I,src)
+prove force(zero,0,other(compare(X,src),compare(X,dst)),0)
+prove force(zero,0,other(compare(Y,src),compare(Y,dst)),0)
+
+# The meanings agree, so the relative signs differ just when the
+# native signs of the two ordered products differ.
+word qX = word("iX")
+word qY = word("iZ")
+word qa = enact(qX,qY)
+word qb = enact(qY,qX)
+word qc = enact(qX,qa)
+word qf = enact(qY,qb)
+word qi = enact(qX,qc)
+word qj = enact(qY,qf)
+word qk = enact(qa,qc)
+word ql = enact(qb,qf)
+case srcWords = [qa,qa,qX,qY]
+case dstWords = [qi,qj,qk,ql]
+sX = enact(qX,"sign")
+sY = enact(qY,"sign")
+sa = enact(qa,"sign")
+si = enact(qi,"sign")
+sj = enact(qj,"sign")
+sk = enact(qk,"sign")
+sl = enact(ql,"sign")
+read S = other([sa,sa,sX,sY],[si,sj,sk,sl])
+
+# First leaf and whether the root has a positive comparison.
+case srcFirst = [X,X,X,Y]
+case dstFirst = [X,Y,X,Y]
+read F = other(compare(X,srcFirst),compare(X,dstFirst))
+leafX = compare(X,X)
+leafY = compare(Y,Y)
+madeA = compare(X,Y)
+madeI = compare(X,c)
+madeJ = compare(Y,f)
+madeK = compare(a,c)
+madeL = compare(b,f)
+read built = other([madeA,madeA,leafX,leafY],[madeI,madeJ,madeK,madeL])
+read U = change(built,compare(Y,src))
+read V = change(built,compare(X,src))
+
+# Check disjointness so XOR is union on these four tests.
+prove force(zero,0,change(S,F),0)
+prove force(zero,0,change(S,U),0)
+prove force(zero,0,change(S,V),0)
+prove force(zero,0,change(F,U),0)
+prove force(zero,0,change(F,V),0)
+prove force(zero,0,change(U,V),0)
+
+# One row per projection. Its four output bits mark unequal pairs.
+read d0000 = other(zero,zero)
+read d0001 = other(V,zero)
+read d0010 = other(U,zero)
+read d0011 = other(U,V)
+read d0100 = other(F,zero)
+read d0101 = other(F,V)
+read d0110 = other(F,U)
+read d0111 = other(other(F,U),V)
+read d1000 = other(S,zero)
+read d1001 = other(S,V)
+read d1010 = other(S,U)
+read d1011 = other(other(S,U),V)
+read d1100 = other(S,F)
+read d1101 = other(other(S,F),V)
+read d1110 = other(other(S,F),U)
+read d1111 = other(other(other(S,F),U),V)
+
+prove force(zero,0,other(d0000,[0,0,0,0]),0)
+prove force(zero,0,other(d0001,[0,0,0,1]),0)
+prove force(zero,0,other(d0010,[0,0,1,0]),0)
+prove force(zero,0,other(d0011,[0,0,1,1]),0)
+prove force(zero,0,other(d0100,[0,1,0,0]),0)
+prove force(zero,0,other(d0101,[0,1,0,1]),0)
+prove force(zero,0,other(d0110,[0,1,1,0]),0)
+prove force(zero,0,other(d0111,[0,1,1,1]),0)
+prove force(zero,0,other(d1000,[1,0,0,0]),0)
+prove force(zero,0,other(d1001,[1,0,0,1]),0)
+prove force(zero,0,other(d1010,[1,0,1,0]),0)
+prove force(zero,0,other(d1011,[1,0,1,1]),0)
+prove force(zero,0,other(d1100,[1,1,0,0]),0)
+prove force(zero,0,other(d1101,[1,1,0,1]),0)
+prove force(zero,0,other(d1110,[1,1,1,0]),0)
+prove force(zero,0,other(d1111,[1,1,1,1]),0)

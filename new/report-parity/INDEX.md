@@ -114,3 +114,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The 6, 8 and 14 exact bounds](bare/UNIVERSAL.md) · [Optimal equality tests](bare/SUITE.md) · [Single actor obstruction](bare/PERIOD.md)
 
 [Optimal short comparisons and the 15 smallest cyclic sign refinements](bare/CYCLE-SUITE.md)
+
+[All sixteen right-carrying quotients](bare/QUOTIENTS.md) · [One left test and the first leaf](bare/UPGRADE.md)

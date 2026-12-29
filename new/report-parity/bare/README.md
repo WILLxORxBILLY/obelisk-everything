@@ -52,3 +52,5 @@ With recovery of either maker, [two answers per meaning](BINARY.md) already suff
 [The three exact bounds](UNIVERSAL.md) are 6 with recovery and right carrying, 8 with carrying on both sides even with loss, and 14 with only right carrying. The last reading can retain the first leaf. [Optimal tests on legal trees](SUITE.md) decide the three questions with 20, 36 and 118 comparisons respectively. [Even one carrying actor](PERIOD.md) restricts every active return time to a multiple of four if opposite orders are always distinguished.
 
 Under cyclic return, [four comparisons are optimal](CYCLE-SUITE.md) even for an adaptive test that can compare arbitrary legal trees. The four shortest comparisons cost 20 written firings in all. Their failures distinguish the 15 smallest proper refinements retaining the sign.
+
+[Exactly 16 right-carrying readings](QUOTIENTS.md) occur up to renaming and restriction to reached states. If right carrying holds, [one comparison identifies left carrying](UPGRADE.md). If it fails on the left the first leaf is recoverable everywhere.

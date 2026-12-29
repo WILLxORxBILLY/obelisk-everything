@@ -39,3 +39,9 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 ## Four short comparisons
 
 [Proof and minimum costs](CYCLE-SUITE.md) · [short tests](Short.lean) and [5 reports](logs/Short.log) · [clean build](logs/short.txt) with `python3 -IB verify.py Short`. [Check of 16 cases](cycle_suite.py) and [results](logs/cycle_suite.txt) from `python3 -IB cycle_suite.py`. Lean proves equivalence with carrying under cyclic return. The adaptive lower bound and classification of smallest refinements preserving the sign are paper proofs.
+
+## All right-carrying quotients
+
+[One left test](UPGRADE.md) · [Lean](Upgrade.lean) and [7 reports](logs/Upgrade.log) · [sixteen possibilities](QUOTIENTS.md) · [completeness proof](Quotients.lean) and [8 reports](logs/Quotients.log) · [clean build](logs/quotients.txt) with `python3 -IB verify.py Quotients`.
+
+[Projection table](native/FLAGS.md) · [native](native/Flags.obl) · [receipt](native/Flags.json) · [certificate](native/Flags.cert.lean) and [58 reports](native/Flags.lean.log) · [bridge](native/FlagsRows.lean) and [7 reports](native/FlagsRows.lean.log) · [log](native/flags.log). Use the native command with `native/flags.py`. The runner rebuilds the Tags dependencies. All 24 judgments passed and 24 single reversals failed. The same raw export limitation applies.
