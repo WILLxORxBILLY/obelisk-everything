@@ -1,0 +1,135 @@
+# Five positions with A at slot zero. The last comparison is the root gate.
+model Fire {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+AC = produce(A,C)
+AD = produce(A,D)
+AE = produce(A,E)
+BC = produce(B,C)
+BD = produce(B,D)
+BE = produce(B,E)
+CD = produce(C,D)
+CE = produce(C,E)
+DE = produce(D,E)
+case row0 = [A,B,C,CD,CE]
+case row1 = [A,B,AC,BD,CD]
+case row2 = [A,B,AC,CD,BD]
+case row3 = [A,B,C,BD,BE]
+case row4 = [A,B,BC,AD,CD]
+case row5 = [A,B,CD,C,CE]
+case row6 = [A,B,CD,AC,BD]
+case row7 = [A,B,BC,D,BE]
+case row8 = [A,BC,B,AD,CD]
+case row9 = [A,BC,B,D,BE]
+case row10 = [A,BC,D,B,BE]
+case row11 = [A,BC,D,AB,CD]
+case row12 = [A,B,BC,CD,AD]
+case row13 = [A,B,CD,BC,AD]
+case row14 = [A,B,CD,CE,C]
+case row15 = [A,B,BC,BD,E]
+case row16 = [A,BC,B,CD,AD]
+case row17 = [A,BC,B,BD,E]
+case row18 = [A,BC,D,BD,AC]
+case row19 = [A,BC,D,BE,B]
+case row20 = [A,BC,BD,B,E]
+case row21 = [A,BC,BD,C,AD]
+case row22 = [A,BC,BD,D,AC]
+case row23 = [A,BC,BD,E,B]
+case row24 = [A,B,C,AD,AE]
+case row25 = [A,B,AC,D,AE]
+case row26 = [A,B,AC,AD,E]
+case row27 = [A,B,C,D,E]
+case row28 = [A,A,A,B,AB]
+case row29 = [A,A,B,A,AB]
+case row30 = [A,A,B,AB,A]
+case row31 = [A,B,A,A,AB]
+case row32 = [A,B,A,AB,A]
+case row33 = [A,B,AB,A,A]
+case row34 = [A,B,B,B,AB]
+case row35 = [A,B,B,AB,B]
+case row36 = [A,B,AB,B,B]
+case row37 = [A,AB,B,B,B]
+case lowTail = [produce(B,produce(C,CD)),
+  produce(B,produce(AC,BD)),
+  produce(B,produce(AC,CD)),
+  produce(B,produce(C,BD)),
+  produce(B,produce(BC,AD)),
+  produce(B,produce(CD,C)),
+  produce(B,produce(CD,AC)),
+  produce(B,produce(BC,D)),
+  produce(BC,produce(B,AD)),
+  produce(BC,produce(B,D)),
+  produce(BC,produce(D,B)),
+  produce(BC,produce(D,AB)),
+  produce(B,produce(BC,CD)),
+  produce(B,produce(CD,BC)),
+  produce(B,produce(CD,CE)),
+  produce(B,produce(BC,BD)),
+  produce(BC,produce(B,CD)),
+  produce(BC,produce(B,BD)),
+  produce(BC,produce(D,BD)),
+  produce(BC,produce(D,BE)),
+  produce(BC,produce(BD,B)),
+  produce(BC,produce(BD,C)),
+  produce(BC,produce(BD,D)),
+  produce(BC,produce(BD,E)),
+  produce(B,produce(C,AD)),
+  produce(B,produce(AC,D)),
+  produce(B,produce(AC,AD)),
+  produce(B,produce(C,D)),
+  produce(A,produce(A,B)),
+  produce(A,produce(B,A)),
+  produce(A,produce(B,AB)),
+  produce(B,produce(A,A)),
+  produce(B,produce(A,AB)),
+  produce(B,produce(AB,A)),
+  produce(B,produce(B,B)),
+  produce(B,produce(B,AB)),
+  produce(B,produce(AB,B)),
+  produce(AB,produce(B,B))]
+read low = compare(A,lowTail)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0],0,low,0)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0],1,low,1)
+case highTail = [produce(B,produce(C,produce(CD,produce(produce(B,CE),produce(CD,CE))))),
+  produce(B,produce(AC,produce(BD,produce(produce(B,CD),produce(BD,CD))))),
+  produce(B,produce(AC,produce(CD,produce(produce(B,BD),produce(CD,BD))))),
+  produce(B,produce(C,produce(BD,produce(produce(B,BE),produce(BD,BE))))),
+  produce(B,produce(BC,produce(AD,produce(produce(B,CD),produce(AD,CD))))),
+  produce(B,produce(CD,produce(C,produce(produce(B,CE),produce(C,CE))))),
+  produce(B,produce(CD,produce(AC,produce(produce(B,BD),produce(AC,BD))))),
+  produce(B,produce(BC,produce(D,produce(produce(B,BE),produce(D,BE))))),
+  produce(BC,produce(B,produce(AD,produce(produce(BC,CD),produce(AD,CD))))),
+  produce(BC,produce(B,produce(D,produce(produce(BC,BE),produce(D,BE))))),
+  produce(BC,produce(D,produce(B,produce(produce(BC,BE),produce(B,BE))))),
+  produce(BC,produce(D,produce(AB,produce(produce(BC,CD),produce(AB,CD))))),
+  produce(B,produce(BC,produce(CD,produce(produce(B,AD),produce(CD,AD))))),
+  produce(B,produce(CD,produce(BC,produce(produce(B,AD),produce(BC,AD))))),
+  produce(B,produce(CD,produce(CE,produce(produce(B,C),produce(CE,C))))),
+  produce(B,produce(BC,produce(BD,produce(produce(B,E),produce(BD,E))))),
+  produce(BC,produce(B,produce(CD,produce(produce(BC,AD),produce(CD,AD))))),
+  produce(BC,produce(B,produce(BD,produce(produce(BC,E),produce(BD,E))))),
+  produce(BC,produce(D,produce(BD,produce(produce(BC,AC),produce(BD,AC))))),
+  produce(BC,produce(D,produce(BE,produce(produce(BC,B),produce(BE,B))))),
+  produce(BC,produce(BD,produce(B,produce(produce(BC,E),produce(B,E))))),
+  produce(BC,produce(BD,produce(C,produce(produce(BC,AD),produce(C,AD))))),
+  produce(BC,produce(BD,produce(D,produce(produce(BC,AC),produce(D,AC))))),
+  produce(BC,produce(BD,produce(E,produce(produce(BC,B),produce(E,B))))),
+  produce(B,produce(C,produce(AD,produce(produce(B,AE),produce(AD,AE))))),
+  produce(B,produce(AC,produce(D,produce(produce(B,AE),produce(D,AE))))),
+  produce(B,produce(AC,produce(AD,produce(produce(B,E),produce(AD,E))))),
+  produce(B,produce(C,produce(D,produce(produce(B,E),produce(D,E))))),
+  produce(A,produce(A,produce(B,produce(produce(A,AB),produce(B,AB))))),
+  produce(A,produce(B,produce(A,produce(produce(A,AB),produce(A,AB))))),
+  produce(A,produce(B,produce(AB,produce(produce(A,A),produce(AB,A))))),
+  produce(B,produce(A,produce(A,produce(produce(B,AB),produce(A,AB))))),
+  produce(B,produce(A,produce(AB,produce(produce(B,A),produce(AB,A))))),
+  produce(B,produce(AB,produce(A,produce(produce(B,A),produce(A,A))))),
+  produce(B,produce(B,produce(B,produce(produce(B,AB),produce(B,AB))))),
+  produce(B,produce(B,produce(AB,produce(produce(B,B),produce(AB,B))))),
+  produce(B,produce(AB,produce(B,produce(produce(B,B),produce(B,B))))),
+  produce(AB,produce(B,produce(B,produce(produce(AB,B),produce(B,B)))))]
+read high = compare(A,highTail)
+prove force([0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],0,high,0)
+prove force([0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],1,high,1)

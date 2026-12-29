@@ -82,3 +82,7 @@ Each equality is independent even with carrying by both original actors on both 
 ## What is fixed before choosing a view?
 
 [From a witnessed pair to the positive triangles](before/README.md) separates construction, parity and present meaning. [Where the assumptions enter](before/SOURCES.md) relates the register, algorithm, interface, geometric realizations and parallel studies. [Proofs, limits and receipts](before/INDEX.md).
+
+## Can expressions access the extra bit?
+
+[Internal access](access/README.md) locates the intrinsic bit on relations, proves [recognition by positive products alone](access/POSITIVE.md) and classifies [when the internal table loses the answer](access/RELATIONS.md). [Proofs, limitations and receipts](access/INDEX.md).

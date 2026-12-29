@@ -34,3 +34,5 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [Which final products can actually be made](FIRING.md) · [upstream port](OnlyThoseTwo.lean) · [Realize.lean](Realize.lean) · [8](logs/OnlyThoseTwo.log) and [5](logs/Realize.log) reports · [isolated replay](logs/realize.txt). See also the new Claude branch comparison there.
 
 [Pure positive certificates](POSITIVE.md) · [Positive.lean](Positive.lean) · [Record.lean](Record.lean) · [9](logs/Positive.log) and [5](logs/Record.log) reports · [replay](logs/record.txt). The tree and its exact `Makeable` equivalence are formal. The application to finite families uses enumeration by hand.
+
+[Positive certificates on five roles](native/FIRE.md) · [Fire.obl](native/Fire.obl) · [FireRows.lean](native/FireRows.lean) · [replay](native/fire.log). Four judgments, four reversals, 19 reports. The coverage of all 120 permutations per table was checked by [Python](native/fire.py).

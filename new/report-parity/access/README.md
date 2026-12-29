@@ -1,33 +1,27 @@
-# Can the participants recover the extra bit?
+# Can expressions access the extra bit by interacting?
 
-There are two questions. Does the comparison geometry pick an individual bit to read? Can the old participants obtain a specified bit through their own comparisons? These have different answers.
+**Yes for a relation inside a fixed geometry, when the participating expressions are connected by positive comparisons.** There is a way to exhibit either answer using only successful products. The framework gives no general guarantee that a participant will pick out that construction or that a particular run will perform it.
 
-The [extra dimension](../before/ENVELOPE.md) is a class of assignments modulo old linear questions. Adding an old comparison to any one assignment gives the same class. [Symmetry.lean](SYMMETRY.md) proves that even if we fix the values on both witnessed actors and on every invisible parity, assignments can disagree at *every* item outside the witnesses' plane. A fixed pair can nevertheless admit an invariant extra assignment. We give a five-name example.
+## Where there is a bit to access
 
-With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recover every specified extra assignment in the pair geometries. The price can grow beyond the four unrestricted linear questions of [the earlier study](../before/QUESTIONS.md).
+Start with a finite connected comparison table. A bare positive pair gives the [triangle](../before/README.md) and has no extra bit. Some larger starts have one extra dimension of markings that add correctly at every positive product. Adding an old linear comparison changes which individuals are marked while leaving the extra class the same. See [the earlier presentation](../before/ENVELOPE.md).
 
-[Evidence, source assumptions and replay](INDEX.md) · [Earlier geometry](../before/README.md)
+Take a list of reached expressions. Combine their marks by parity. **Every extra marking gives the same combined answer exactly when their comparison rows sum to zero against the entire start.** Call such a list a relation. On a relation the bit says whether the vanishing row also vanishes using just the linear identities of the positive products. [Proof and sharp classification](RELATIONS.md).
 
-[Five old names](native/README.md) give a complete native test. Four successive recorded comparisons reconstruct the unknown input among 15 reached possibilities, even though no old linear query gives the specified extra bit.
+## How the group can express it
 
-[One moving target](TURN.md) gives a stronger positive result. With the unknown as a repeatedly usable **actor**, fixed old turns suffice for any prescribed answer on a finite list of attainable inputs in a connected profile geometry larger than the triangle. Only one final comparison is needed. The sequence is a mathematical witness. A choice to enact it does not follow.
+1. [One positive expression can certify a whole connected table](POSITIVE.md). A shared neighbour can turn evidence of a missing edge into three successful products. The certificates for all entries can be joined into a single fixed expression. The result holds under the [original pairwise makeability theorem](FIRING.md), even after other finite activity. Either bit has possible positive evidence.
+2. [Two explicit shapes](native/FIRE.md) suffice on five positions, including repeated entries. Some ordering makes the right shape possible. No ordering makes the other shape possible. Both outcomes use positive products alone.
+3. [One sequence of turns](COMPILE.md) with a single final comparison also works. Positions have no required values, and any ordering of the inputs gives the same answer. [The worked example](native/FIVE.md) uses twenty turns on five roles or fifteen for distinct rows. The word theorem covers all properties of connected internal tables of rank at least four.
 
-[Six explicit turn-only words](native/WORD.md) verify this distinction in the original dictionary. For example start at A, use `C X C B X C X B C D X B` with X the unchanged input actor, then compare with E. This reads the C coefficient on all 15 attainable inputs. No intermediate answer is supplied to the word.
+These are statements about available expressions. They supply neither a grouping of inputs nor a schedule. Recognizing that a list is a global relation can itself need access to the larger start.
 
-[What the witness distinguishes](WITNESS.md) depends on the geometry. In the pair geometries, a distinguished triangle admits a unique extra marking invariant under every symmetry preserving it. In the full nonzero space at rank six or higher, even two ordered witnesses admit none. Symmetry of a marking does not by itself provide a test.
+## Where it fails
 
-[The original two-sided interface](PORT.md) also admits a reversible exchange in which both participants change on every positive encounter while one side can never distinguish two starting values of an extra marking. This tests what crosses a particular port.
+[All internal comparison histories factor through the initial mutual comparisons](LOCAL.md). In the [two-triangle example](native/RELATION.md), two groups of six distinct expressions in the same start have identical internal replies and opposite intrinsic bits. Even connected groups can give identical replies with opposite bits [across two different starts](RELATIONS.md#what-is-fixed-across-experiments). In a narrower [two-sided meeting](PORT.md), a receiver may learn nothing about a specified marking despite indefinitely many reversible positive encounters changing both sides.
 
-[Closed lists of participants](LOCAL.md) admit an exact answer. All internal comparison histories depend only on the initial mutual comparisons. For every positive pair and every extra marking there is a third participant that looks exactly like the pair's product from within, forever, while carrying the opposite mark.
+## If an individual marking has been specified
 
-[Two disjoint positive triples](native/RELATION.md) show how far that obstruction goes. Each list sums to silence against the whole start, so every extra marking gives the same combined answer on a given list. Yet their combined answers differ and the two internal tables agree.
+[Symmetry](SYMMETRY.md) and [the symmetries fixing a witness](WITNESS.md) explain which markings are selected by which data. A positive pair can never determine the marking of a third input from their interactions alone. [Attainable actors](ACTORS.md) give exact question counts in the pair families. [Four recorded comparisons](native/README.md) work on the complete five-name example. A repeatedly usable input actor gives [arbitrary prescribed outputs](TURN.md) on a finite bank of distinct attainable profiles in a connected geometry larger than a triangle. [Six verified words](native/WORD.md) illustrate the difference between asking several questions and producing a single final answer.
 
-[Which combinations have a preferred answer?](RELATIONS.md) Exactly the lists whose rows sum to silence globally. In each fixed geometry a connected list with this property determines the answer from its own interactions. The sharp failures are classified there.
-
-[No known actors required](COMPILE.md) for a connected relation in a fixed geometry. Apply one fixed sequence of turns using the positions themselves as actors and make just one final comparison. This works for every ordering of the participants.
-
-[Two explicit five-role words](native/FIVE.md) read the intrinsic bit with a single final comparison. Twenty turns handle all 38 connected even-degree tables. Fifteen suffice for the 28 with distinct rows.
-
-[Availability after any finite continuation](FIRING.md) connects the turn-word results to the Dec 29 pairwise permission theorem.
-
-[One positive tree per connected table](POSITIVE.md) goes further. For any property of the table, either answer can have a positive construction as evidence. No inference from a failed or delayed act is needed.
+[Evidence, source assumptions and precise receipts](INDEX.md) · [Research index](../INDEX.md)

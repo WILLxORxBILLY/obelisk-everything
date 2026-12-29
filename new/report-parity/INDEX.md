@@ -188,3 +188,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [What can actually fire under the updated pairwise theorem](access/FIRING.md)
 
 [One positive expression can certify a whole connected table](access/POSITIVE.md)
+
+[Either answer by positive products alone on five roles](access/native/FIRE.md) · [Internal access receipts](access/INDEX.md#combined-replay-and-receipts)
