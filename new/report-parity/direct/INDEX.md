@@ -32,3 +32,9 @@ Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDict
 ## Sharp cardinalities
 
 [Lower bounds and witnesses](MINIMUM.md) · [Lean](Minimum.lean) · [14 reports](logs/Minimum.log) · [clean replay](logs/minimum.txt) using `python3 -IB verify.py Minimum`. The [native comparison guide](native/README.md) gives the six-state tests. The five-state witness with a carrying repeated seed is checked separately in Lean.
+
+## Signed readings, recovery and symmetry
+
+* [Signed lower bounds](SIGNED-MIN.md) · [Lean](SignedMin.lean) · [11 reports](logs/SignedMin.log) · [clean replay](logs/signed.txt) with `python3 -IB verify.py SignedMin`. Only standard Lean dependencies occur. The arguments use the source's `Made`, `rd` and `KeepsSecond`. The dual recovery condition is spelled out in the file.
+* [Other sharp bounds](EXTREMA.md) · [enumeration and witnesses](extrema.py) · [output](logs/extrema.txt) with `python3 -IB extrema.py`. The symmetry lower bounds, counting recurrence and classification arguments are mathematical proofs with finite Python checks. These parts have no claim of a general Lean formalization.
+* [Twelve states](native/TWELVE.md) · [Twelve.obl](native/Twelve.obl) · [receipt](native/Twelve.json) · [export](native/Twelve.cert.lean) and [33 reports](native/Twelve.lean.log) · [bridge](native/TwelveRows.lean) and [9 reports](native/TwelveRows.lean.log) · [script](native/twelve.py) and [log](native/twelve.log). Use `python3 -IB native/twelve.py /path/to/kernel /path/to/obelisk-lang` with the versions above. All 13 judgments and 13 separate negative controls behaved as expected. The same unused-import limitation applies. The bridge checks the table and all active pairs. The count of automorphisms follows by hand from generation, symmetry and the four pattern counts.

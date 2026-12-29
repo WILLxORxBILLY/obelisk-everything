@@ -47,3 +47,9 @@ Keep the meaning and this one bit. Only the two leaves can have the bit set over
 The [native comparison](native/Direct.obl) distinguishes the two direct orders separately. Mark both leaves and select neither, either or both orders of direct product to mark. All four patterns occur even when each seed carries on both sides. Keeping the original sign as well gives 8, 9, 9 and 10 reached answers in those four cases. The [bridge](native/DirectRows.lean) checks the generated tables and both sides at both seed actors.
 
 [The exact minima](MINIMUM.md) are five reached readings to fail just one equation, six to fail both. Even a single failure needs six if the two seeds carry on the right. At five the repeated seed can still carry on every active pair. At six the [native examples](native/README.md) show independent failures even when both seeds carry on both sides.
+
+## With the original sign still readable
+
+The [signed lower bounds](SIGNED-MIN.md) are eight for a single failure and ten for both. With either maker recoverable, even one failure needs twelve. Here the seed actors need **not** carry. Under the seed hypotheses plus recovery both equalities are forced, as explained in the [earlier analysis](../bare/SEED-BOUND.md).
+
+The [twelve-state example](native/TWELVE.md) reaches the bound with both makers recoverable, every permutation of meanings, a fixed opposite under order reversal and exact period four for every active turn on both sides. Every active pair generates the whole table. Of the 96 ordered starts, 24 give each pattern. A fixed opposite under reversal need not be the square of a turn. [Sharp bounds under other hypotheses](EXTREMA.md) distinguish these properties and give the counts through six states.

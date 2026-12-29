@@ -1,0 +1,41 @@
+Counts by pattern PP FP PF FF (F means failed)
+generated (1, 1, 1) (1, 0, 0, 0)
+generated (1, 1, 2) (2, 0, 0, 0)
+generated (1, 2, 1) (3, 0, 0, 0)
+generated (2, 1, 1) (3, 0, 0, 0)
+generated (1, 1, 3) (0, 0, 0, 0)
+generated (1, 2, 2) (128, 64, 0, 0)
+generated (1, 3, 1) (2, 0, 0, 0)
+generated (2, 1, 2) (128, 0, 64, 0)
+generated (2, 2, 1) (216, 0, 0, 0)
+generated (3, 1, 1) (2, 0, 0, 0)
+generated (1, 1, 4) (0, 0, 0, 0)
+generated (1, 2, 3) (1128, 960, 0, 0)
+generated (1, 3, 2) (1644, 1216, 0, 0)
+generated (1, 4, 1) (0, 0, 0, 0)
+generated (2, 1, 3) (1128, 0, 960, 0)
+generated (2, 2, 2) (8507392, 3129344, 3129344, 1048576)
+generated (2, 3, 1) (3030, 0, 0, 0)
+generated (3, 1, 2) (1644, 0, 1216, 0)
+generated (3, 2, 1) (3030, 0, 0, 0)
+generated (4, 1, 1) (0, 0, 0, 0)
+through size 5, literal enumeration matches recurrence (485, 64, 64, 0)
+fibre 2 first raw 4096 generated (2176, 768, 768, 256) S3 (8, 0, 0, 0) S3+swap (8, 0, 0, 0)
+fibre 2 second raw 4096 generated (896, 1024, 1024, 1024) S3 (4, 0, 0, 4) S3+swap (4, 0, 0, 4)
+fibre 2 latin raw 64 generated (14, 16, 16, 16) S3 (2, 0, 0, 0) S3+swap (2, 0, 0, 0)
+fibre 2 order raw 4096 generated (2304, 768, 768, 256) S3 (20, 2, 2, 2) S3+swap (12, 0, 0, 2)
+fibre 2 latin_order raw 8 generated (2, 2, 2, 2) S3 (2, 0, 0, 0) S3+swap (2, 0, 0, 0)
+fibre 3 latin_order raw 13824 generated (1536, 3072, 3072, 6144) S3 (48, 48, 48, 144) S3+swap (48, 0, 0, 96)
+binary nonlinear 0 seeds 00 01 10 11 FP PP PP PF
+binary nonlinear 1 seeds 00 01 10 11 PP FF PP PP
+ternary addition: all nine seed pairs reach nine, X passes iff u=1, Y iff v=2
+ternary minus: all 54 active starts fail both, one orbit
+marked sign 0 0 PP reached 6
+marked sign 0 1 FP reached 8
+marked sign 1 0 PF reached 8
+marked sign 1 1 FF reached 10
+twelve 0 0 FP Z00 Z01 Z10 Z10
+twelve 0 1 FF Z11 Z10 Z01 Z00
+twelve 1 0 PP Z11 Z11 Z01 Z01
+twelve 1 1 PF Z00 Z00 Z10 Z11
+all 96 active starts generate, all reversals flip the same bit, both periods four

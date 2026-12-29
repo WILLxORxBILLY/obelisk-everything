@@ -1,0 +1,73 @@
+# Read P*Q and P*(P*(Q*P)) for P=X,Y respectively.
+# In turn(actor,target) the target is the left operand.
+model Twelve {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+A = turn(Y,X)
+B = turn(X,Y)
+D = turn(B,X)
+E = turn(A,Y)
+U = turn(D,X)
+V = turn(E,Y)
+case direct = [A,B]
+case longer = [U,V]
+read zero = compare(I,direct)
+read one = compare(X,direct)
+prove force(zero,0,one,1)
+prove force(zero,0,compare(Y,direct),1)
+prove force(zero,0,compare(X,longer),1)
+prove force(zero,0,compare(Y,longer),1)
+
+# Compute the cyclic orientation bit by comparing ordered word
+# products with the representative of the remaining meaning.
+word qX = word("iX")
+word qY = word("iZ")
+word qZ = enact(qX,qY)
+xy = enact(enact(qX,qY,enact(qZ,"inv")),"sign")
+yx = enact(enact(qY,qX,enact(qZ,"inv")),"sign")
+xz = enact(enact(qX,qZ,enact(qY,"inv")),"sign")
+yz = enact(enact(qY,qZ,enact(qX,"inv")),"sign")
+word qB = enact(qY,qX)
+word qU = enact(qX,enact(qX,qB))
+word qV = enact(qY,enact(qY,qZ))
+uSign = enact(enact(qU,enact(qZ,"inv")),"sign")
+vSign = enact(enact(qV,enact(qZ,"inv")),"sign")
+read signedLonger = [uSign,vSign]
+read signedDirect = [xy,yx]
+prove force(zero,0,other(signedDirect,signedLonger),0)
+
+# Four choices of seed middle bits (X,Y) = 00 01 10 11.
+# In each block the two rows have (P,Q) = (X,Y) and (Y,X).
+# Leaf last bits are always zero.
+case rightBits = [I,I,Y,I,I,Y,Y,Y]
+case leftBits = [I,I,I,Y,Y,I,Y,Y]
+read p = compare(X,leftBits)
+read q = compare(X,rightBits)
+read pq = [xy,yx,xy,yx,xy,yx,xy,yx]
+read qp = [yx,xy,yx,xy,yx,xy,yx,xy]
+read pz = [xz,yz,xz,yz,xz,yz,xz,yz]
+read roots = other(p,q)
+read directU = other(roots,pq)
+read directA = other(p,q)
+read innerU = other(roots,qp)
+read innerA = other(q,p)
+read middleU = other(other(p,innerU),pz)
+read middleA = other(innerA,other(p,innerU))
+read finalU = other(other(p,middleU),pq)
+read finalA = other(middleA,other(p,middleU))
+read allZero = other(p,p)
+read delta = other(directA,finalA)
+prove force(allZero,0,other(directU,innerU),1)
+prove force(allZero,0,other(directA,innerA),0)
+prove force(allZero,0,other(directU,finalU),0)
+prove force([1,0,1,1,0,0,0,1],0,delta,0)
+prove force([1,0,1,1,0,0,0,1],1,delta,1)
+
+# X00 and Y10 give both failures. The direct and longer
+# readings have the same middle bit, different last bits.
+read chosen = [0,0,1,1,0,0,0,0]
+prove force(chosen,1,directA,1)
+prove force(chosen,1,finalA,0)
+prove force(chosen,1,other(directU,pq),1)

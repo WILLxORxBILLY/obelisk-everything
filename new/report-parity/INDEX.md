@@ -128,3 +128,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Depth and the original complete-run definitions](direct/README.md) · [Sources and verification](direct/INDEX.md) · [Eight branch tips](direct/BRANCHES.tsv)
 
 [Five and six states for the exact two tests](direct/MINIMUM.md) · [Native witnesses](direct/native/README.md)
+
+[Signed minima of eight, ten and twelve](direct/SIGNED-MIN.md) · [Recovery and symmetry](direct/EXTREMA.md) · [A reversible twelve-state witness](direct/native/TWELVE.md)
