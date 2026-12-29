@@ -66,3 +66,7 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 [Recovering a maker](makers/README.md) asks when the existing operation can itself do the decoding.
 
 [Preservation of distinguishable futures](futures/README.md) tests interchangeability on the minimum signed readings and gives an optimal one-bit experiment.
+
+## Do crossed histories have equal futures?
+
+[The crossing study](crossed/README.md) distinguishes the profile, the charged sign reading, the retained state and arbitrary trace answers. [The latest source comparison](crossed/live/README.md) covers the bare pair and larger starts. [Two optimal return tests](crossed/RETURNS-LOWER.md) characterize when a crossing-invariant observation on the six sites sees just the final edge.

@@ -1,6 +1,17 @@
 # Does F19 force equal observable futures?
 
-**Yes for the resulting profile. No for every F21 trace question.** The same example proves both statements with the original profile turn. No multiplication table is edited.
+**The original crossing equates final profiles. It does not force every future answer to agree.** Which answers agree depends on what the framework is reading. The [comparison with the latest branches](live/README.md) uses their actual Lean definitions.
+
+| What is read | Does equality follow? |
+|---|---|
+| Current profile after any common suffix | Yes, for all starts and inputs |
+| Which meanings are present, from the bare pair | Yes, even after any legal prefix, with preparation retained |
+| Which meanings are present, for arbitrary starts | No. Three seeds separate named states. Four give 11 versus 10 active pairs with equal length and no dependence on names |
+| Final charged sign reading of Step 114 | Yes, on its stated domain, on either side |
+| Arbitrary signed right product in the dictionary | Exactly when the crossing actor has no active partner or squares to $-I$, in an active-product-closed collection |
+| A question on the trace in F21 | No. One plane, one bit and one common additional turn suffice even with preservation of every distinction |
+
+No rule selects a history or makes a new question compulsory. In particular the sign failure with a positive-square actor and the four-seed example are outside the bare one-pair charged-sign question.
 
 In chronological order compare $L=[y,a]$ with $U=[a,T_a y]$ from target $x$, where $T_a x=x+B(x,a)a$. The order of application is opposite to the written order of functional composition. The original identity $T_a T_y=T_{T_a y}T_a$ equates the transformations on **all** targets. Every common subsequent word therefore gives the same profile. Any observation determined by that profile agrees forever.
 
@@ -53,7 +64,7 @@ Fix a start and let the view be any function $v$ of the target and the accumulat
 
 [The signed criterion](WORDS.md) answers the preceding [fifteen-gap question](../futures/THRESHOLD.md) for ordered dictionary products. A crossing actor with an active partner preserves all crossed sign answers in an active-product-closed collection exactly when it squares to $-I$. Otherwise an active partner and their product give an immediate, permanent sign difference. [The unsigned-actor test](SQUARES.md) explains what is missed by comparing only four positive target steps.
 
-With [silent initial comparisons included](state/SILENT.md) and actor preparation still retained, every crossing preserves the state exactly for sets closed under positive sums and sets with at most two meanings.
+With [silent initial comparisons included](state/SILENT.md) and actor preparation still retained, every crossing preserves the state exactly when the set is closed under positive sums or contains at most two meanings. [Bare.future](state/Bare.lean) shows the same criterion holds after every legal prefix.
 
 ## Arbitrary views on the fifteen unsigned actors
 

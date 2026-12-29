@@ -98,3 +98,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Classification for arbitrary views of unordered swaps](crossed/NET.md) · [Native support witness](crossed/native/NET.md)
 
 [Minimum return families on the six sites](crossed/RETURNS-LOWER.md) · [Native permutation tests](crossed/native/TWORETURNS.md)
+
+[Bare start, charged signs and F22](crossed/live/README.md) · [Updated comparison of all eight branches](crossed/BRANCHES.tsv)

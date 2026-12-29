@@ -21,7 +21,7 @@ check("version 4.15.0," in version, version)
 print(version, REV)
 print("lean -j2 -DwarningAsError=true")
 with TemporaryDirectory(prefix="state97-") as wd:
-    for module in ("Bit", "Start", "State", "Retained", "Persistence", "Active", "Silent"):
+    for module in ("Bit", "Start", "State", "Retained", "Persistence", "Active", "Silent", "Bare"):
         f = module + ".lean"
         original = module in ("Bit", "Start", "State")
         if original:

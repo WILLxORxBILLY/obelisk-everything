@@ -46,3 +46,7 @@ The [15-profile census](CENSUS.md) checks all 32,768 sets. Exactly **593** satis
 These are comparisons of two legal construction histories before selection. They do not imply that an autonomous law picks one, that simultaneous closure prefers one, or that their final closures differ. The test starts with a positive input pair. A silent input pair can create extra actor-preparation work on one side and lies outside this equivalence. If a crossed actor is already offered without retaining its preparation, the retained-set formula can change. The criterion is independent of multiplicities and of how repeated derivations are named.
 
 [All initial comparisons](SILENT.md) gives the exact criterion if the first comparison may be silent and both inputs are still prepared. Only 263 sets pass.
+
+## The bare pair
+
+With the original `Start.two`, the first positive act fills `Start.three`. The latter is closed. [Bare.least](Bare.lean) proves equality in the all-triples test after every legal prefix. The four-input construction above uses a larger start. See [the live branch comparison](../live/README.md) for what remains true on charged words.
