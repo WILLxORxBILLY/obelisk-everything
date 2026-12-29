@@ -8,6 +8,10 @@
 
 [Lean obstruction](Monitor.lean) · [Finite checks](Check.py) · [Output](replay.log)
 
+**[Exactly which restrictions would suffice?](Guards.md)** No direct word can report the availability of even one more change in a nontrivial shared-word model. Under maximality the least restriction enforcing indefinite activity can require different choices at different states. Even a positive-comparison restriction can permit a last positive act.
+
+[Lean proof for arbitrary relations](Now.lean) · [Menu checks](Guards.py)
+
 ## Replay
 
 From this directory run `sh replay.sh` with Lean 4.36.0, Python 3.12 and B built per [the original instructions](../REPLAY.md). The evaluator uses the consolidated stand-in for the unavailable original v8 dependency. Each native judgment is reversed separately. End.lean checks the abstract proofs on a row multiplication with associativity, separation, cyclic comparison and self-silence. The four-state minimum and interpretation of the two histories have written proofs.

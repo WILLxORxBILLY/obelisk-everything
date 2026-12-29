@@ -6,10 +6,14 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Continuation.no_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Continuation.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Continuation.no_prophecy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuation.oneStep' does not depend on any axioms
+'Continuation.exactGuard' depends on axioms: [Classical.choice]
 Python 3.12.14
 four rows, exact direct read and reversible turn verified
 12 states, XOR of ten old readings detects liveness, direct extension impossible
 indexed quotient checks [('direct nonconstant', 3652), ('new rows', 5013), ('nonconstant', 7266), ('possible', 8023), ('tables', 8023)]
+6 states, positive changes only, both maximal outcomes after the first positive step
+10 states, all 1024 menus, only the identity is uniformly safe
 Fork.obl 14 passed and individually reversed
    [0, 3]
    [0, 1]
