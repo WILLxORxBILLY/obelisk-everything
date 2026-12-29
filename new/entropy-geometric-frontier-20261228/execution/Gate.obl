@@ -1,0 +1,25 @@
+# e = curve. m = current slot is marked on the flat. l = segment seven.
+# At a curve m is ignored. Both values are tested.
+model Gate { case 8 }
+read e = [0,0,0,0,1,1,1,1]
+read m = [0,0,1,1,0,0,1,1]
+read l = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read exit = change(other(one,e),m)
+read active = other(e,exit)
+read wait = other(one,active)
+read wrap = change(exit,l)
+read advance = other(wait,wrap)
+read out = other(e,active)
+prove force(e,1,active,1)
+prove force(e,1,advance,0)
+prove force(m,0,out,0)
+prove force(wait,1,advance,1)
+prove force(wrap,1,advance,1)
+prove covers([e,m],active)
+refute covers([e,m],advance)
+prove covers([e,m,l],advance)
+refute covers([m,l],advance)
+refute covers([e,l],advance)
+prove covers(out,exit)
+refute covers(active,out)

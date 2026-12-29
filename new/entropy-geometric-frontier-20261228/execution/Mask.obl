@@ -1,0 +1,23 @@
+# Last segment. b is a controller bit. c is the running conjunction of
+# lower controller bits. u is the hidden sign at the same index.
+model Mask { case 8 }
+read b = [0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1]
+read u = [0,1,0,1,0,1,0,1]
+read stop = other(c,change(c,b))
+read next = change(b,c)
+read slot = other(b,c)
+read rank = other(u,c)
+read zero = other(u,u)
+prove covers([b,c],next)
+refute covers(b,next)
+refute covers(c,next)
+prove force(stop,1,next,0)
+prove force(next,1,stop,0)
+prove force(zero,0,other(other(stop,next),c),0)
+prove force(zero,0,other(other(rank,u),c),0)
+prove force(zero,0,other(other(rank,slot),other(u,b)),0)
+refute covers([b,c],rank)
+prove covers([rank,c],u)
+refute covers([slot,rank],u)
+prove force(c,0,next,0)
