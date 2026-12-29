@@ -1,0 +1,114 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Focus.obl b6461db87dcc447821f8a8e3e990bb4dca64ce918dea337cbbdfa11ddc9594a1
+0 perp proved {'has_hidden_twins': False, 'least_twin': None}
+1 perp refuted {'has_hidden_twins': True, 'least_twin': [2, 3]}
+2 covers refuted {'answers': [2, 3], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+3 covers refuted {'answers': [2, 3], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+4 covers refuted {'answers': [2, 3], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [2, 3], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [6, 3], 'collision': [6, 7], 'shared_record': 6, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [6, 3], 'collision': [6, 7], 'shared_record': 6, 'status': 'collision', 'supplement_labels': 2}
+8 covers refuted {'answers': [2, 6], 'collision': [10, 11], 'shared_record': 10, 'status': 'collision', 'supplement_labels': 2}
+9 covers refuted {'answers': [2, 6], 'collision': [10, 11], 'shared_record': 10, 'status': 'collision', 'supplement_labels': 2}
+10 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+11 force proved {'least_witness': 1, 'status': 'forced', 'value': False}
+12 force proved {'least_false': 2, 'least_true': 3, 'status': 'free'}
+13 force proved {'least_false': 4, 'least_true': 5, 'status': 'free'}
+14 force proved {'least_witness': 6, 'status': 'forced', 'value': True}
+15 force proved {'least_witness': 8, 'status': 'forced', 'value': True}
+16 force proved {'least_false': 10, 'least_true': 11, 'status': 'free'}
+17 force proved {'least_false': 12, 'least_true': 13, 'status': 'free'}
+18 derive refuted {'least_twin': [2, 3], 'status': 'collision'}
+19 perp proved {'has_hidden_twins': False, 'least_twin': None}
+20 covers proved {'attained_classes': 14, 'status': 'determined'}
+21 derive proved {'status': 'derived', 'tree_change_cost': 6}
+22 derive proved {'status': 'derived', 'tree_change_cost': 4}
+23 derive proved {'status': 'derived', 'tree_change_cost': 1}
+24 positive judgments and 24 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity ee74c112c4be09425922c63f13a79a2fc58e06696283bd26ae458711c6e9ab8c
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.alg_h12_verified' depends on axioms: [propext]
+'Cert_Star.alg_h13_verified' depends on axioms: [propext]
+'Cert_Star.alg_h14_verified' depends on axioms: [propext]
+'Cert_Star.alg_h23_verified' depends on axioms: [propext]
+'Cert_Star.alg_h24_verified' depends on axioms: [propext]
+'Cert_Star.alg_h34_verified' depends on axioms: [propext]
+'Cert_Star.j_0_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_1_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_10_force_checked' depends on axioms: [propext]
+'Cert_Star.j_11_force_checked' depends on axioms: [propext]
+'Cert_Star.j_12_force_checked' depends on axioms: [propext]
+'Cert_Star.j_13_force_checked' depends on axioms: [propext]
+'Cert_Star.j_14_force_checked' depends on axioms: [propext]
+'Cert_Star.j_15_force_checked' depends on axioms: [propext]
+'Cert_Star.j_16_force_checked' depends on axioms: [propext]
+'Cert_Star.j_17_force_checked' depends on axioms: [propext]
+'Cert_Star.j_18_derive_refuted' depends on axioms: [propext]
+'Cert_Star.j_19_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_20_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_21_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_22_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_23_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 35a8f68d472ef0e07eba7dec4c1485862cf44360e086b6b619e6dec7bd00b3aa
+Individual bit readbacks 84 joint 14
+Bank.obl 691e4abe6911365fdd3ad5f4a793f5b52845bf78a7718abbf650977021e16676
+0 covers refuted {'answers': [0, 1], 'collision': [0, 24], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+1 derive refuted {'least_twin': [0, 24], 'status': 'collision'}
+2 reuse proved {'status': 'reusable'}
+3 compile proved {'expected_classes': 16, 'is_reversible': True, 'num_classes': 16}
+4 reuse refuted {'actions': [0, 0], 'colliding_states': [0, 24], 'reason': 'successor_divergence'}
+5 compile refuted {'expected_classes': 16, 'is_reversible': True, 'num_classes': 32}
+6 compile proved {'expected_classes': 32, 'is_reversible': True, 'num_classes': 32}
+7 reuse proved {'status': 'reusable'}
+8 positive judgments and 8 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity b1759d4c35216d3757c7fa904c6e6b12a75d84dca93dac57d4243811838fc2a2
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.j_0_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_1_derive_refuted' depends on axioms: [propext]
+'Cert_Star.j_2_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_3_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_4_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_5_compile_checked' depends on axioms: [propext]
+'Cert_Star.j_6_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_7_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 a495dbadd85dd31fb7d09aeae8f51df4f960ef8aeca356000dc8847570476e46
+Five bank variables and choice read on 32 expressions
+Menu.obl fab58a165c08e3f70a467dde72d714f8deacd36fa0b389a91e0865e831c613b1
+0 perp proved {'has_hidden_twins': False, 'least_twin': None}
+1 perp refuted {'has_hidden_twins': True, 'least_twin': [0, 1]}
+2 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 4}
+3 derive refuted {'least_twin': [0, 2], 'status': 'collision'}
+4 perp proved {'has_hidden_twins': False, 'least_twin': None}
+5 covers proved {'attained_classes': 31, 'status': 'determined'}
+6 derive proved {'status': 'derived', 'tree_change_cost': 38}
+7 derive proved {'status': 'derived', 'tree_change_cost': 22}
+8 derive proved {'status': 'derived', 'tree_change_cost': 32}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 5b7c4d67ff932de4a5e24f31e65ab46c35063ca1ffc17d22f21c973ed6a4e728
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.alg_h12_verified' depends on axioms: [propext]
+'Cert_Star.alg_h13_verified' depends on axioms: [propext]
+'Cert_Star.alg_h14_verified' depends on axioms: [propext]
+'Cert_Star.alg_h23_verified' depends on axioms: [propext]
+'Cert_Star.alg_h24_verified' depends on axioms: [propext]
+'Cert_Star.alg_h34_verified' depends on axioms: [propext]
+'Cert_Star.j_0_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_1_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_3_derive_refuted' depends on axioms: [propext]
+'Cert_Star.j_4_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_5_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_6_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_8_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 efc93bd28ce0b6390eaa1a83deac1dfedc84639da637cbb289617bc4e8fc6485
+Individual bit readbacks 186 joint 31

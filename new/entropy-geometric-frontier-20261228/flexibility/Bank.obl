@@ -1,0 +1,22 @@
+# Autonomous star bank in order b,c,d,e,a from the low bit.
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+case x = [s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s))),turn(e,s),turn(e,turn(b,s)),turn(e,turn(c,s)),turn(e,turn(c,turn(b,s))),turn(e,turn(d,s)),turn(e,turn(d,turn(b,s))),turn(e,turn(d,turn(c,s))),turn(e,turn(d,turn(c,turn(b,s)))),turn(a,s),turn(a,turn(b,s)),turn(a,turn(c,s)),turn(a,turn(c,turn(b,s))),turn(a,turn(d,s)),turn(a,turn(d,turn(b,s))),turn(a,turn(d,turn(c,s))),turn(a,turn(d,turn(c,turn(b,s)))),turn(a,turn(e,s)),turn(a,turn(e,turn(b,s))),turn(a,turn(e,turn(c,s))),turn(a,turn(e,turn(c,turn(b,s)))),turn(a,turn(e,turn(d,s))),turn(a,turn(e,turn(d,turn(b,s)))),turn(a,turn(e,turn(d,turn(c,s)))),turn(a,turn(e,turn(d,turn(c,turn(b,s)))))]
+read onebit = compare(p,x)
+read twobit = compare(q,x)
+read zbit = compare(r,x)
+read high = compare(v,x)
+read total = compare(s,x)
+read wbit = other(other(other(other(total,onebit),twobit),zbit),high)
+read choice = other(other(high,wbit),change(zbit,wbit))
+refute covers([onebit,twobit,zbit,choice],wbit)
+refute derive([onebit,twobit,zbit,choice],high)
+prove reuse(x,[onebit,twobit,zbit,choice],[turn(a),turn(b),turn(c),turn(e)])
+prove compile(x,[onebit,twobit,zbit,choice],[turn(a),turn(b),turn(c),turn(e)],16)
+refute reuse(x,[onebit,twobit,zbit,choice],[turn(d)])
+refute compile(x,[onebit,twobit,zbit,choice],[turn(a),turn(b),turn(c),turn(e),turn(d)],16)
+prove compile(x,[onebit,twobit,zbit,choice],[turn(a),turn(b),turn(c),turn(e),turn(d)],32)
+prove reuse(x,[onebit,twobit,zbit,high,wbit],[turn(a),turn(b),turn(c),turn(e),turn(d)])

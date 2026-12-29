@@ -1,0 +1,48 @@
+# One case per attained six-bit response. External occurrence counts
+# 2 2 1 1 1 1 1 1 1 1 1 1 1 1
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+h12 = turn(s,turn(a,turn(b,turn(c,s))))
+h13 = turn(s,turn(a,turn(b,turn(d,s))))
+h14 = turn(s,turn(a,turn(b,turn(e,s))))
+h23 = turn(s,turn(a,turn(c,turn(d,s))))
+h24 = turn(s,turn(a,turn(c,turn(e,s))))
+h34 = turn(s,turn(a,turn(d,turn(e,s))))
+case t1 = [p,turn(h34,turn(h12,turn(e,turn(d,turn(c,turn(b,p)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,p)))))),turn(h34,turn(h24,turn(h23,turn(h13,turn(d,turn(b,p)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,p)))))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,p)))))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,p)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,p)))))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,p)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,p)))))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,p)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,p)))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,p)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,p))))))]
+case t2 = [q,turn(h34,turn(h12,turn(e,turn(d,turn(c,turn(b,q)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,q)))))),turn(h34,turn(h24,turn(h23,turn(h13,turn(d,turn(b,q)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,q)))))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,q)))))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,q)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,q)))))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,q)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,q)))))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,q)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,q)))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,q)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,q))))))]
+case t3 = [r,turn(h34,turn(h12,turn(e,turn(d,turn(c,turn(b,r)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,r)))))),turn(h34,turn(h24,turn(h23,turn(h13,turn(d,turn(b,r)))))),turn(h24,turn(h13,turn(h12,turn(e,turn(d,turn(a,r)))))),turn(h24,turn(h23,turn(h13,turn(h12,turn(e,turn(c,r)))))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,r)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,r)))))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,r)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,r)))))),turn(h34,turn(h24,turn(h14,turn(h13,turn(e,turn(c,r)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,r)))))),turn(h24,turn(h14,turn(h13,turn(h12,turn(d,turn(b,r)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,r))))))]
+read b12 = compare(q,t1)
+read b13 = compare(r,t1)
+read b14 = compare(v,t1)
+read b23 = compare(r,t2)
+read b24 = compare(v,t2)
+read b34 = compare(v,t3)
+read joint = other(b14,b23)
+read choice = other(other(b24,b23),change(b14,b23))
+prove perp([b12,b13,b14,b34,b24,b23])
+refute perp([b12,b13,b14])
+refute covers([b12,b13,b14],[b34,b24,b23])
+refute covers([b12,b13,b14,b34],[b34,b24,b23])
+refute covers([b12,b13,b14,b24],[b34,b24,b23])
+refute covers([b12,b13,b14,other(b34,b24)],[b34,b24,b23])
+refute covers([b12,b13,b14,b23],[b34,b24,b23])
+refute covers([b12,b13,b14,other(b34,b23)],[b34,b24,b23])
+refute covers([b12,b13,b14,other(b24,b23)],[b34,b24,b23])
+refute covers([b12,b13,b14,other(other(b34,b24),b23)],[b34,b24,b23])
+prove force([b12,b13,b14],0,b23,0)
+prove force([b12,b13,b14],1,b23,0)
+prove force([b12,b13,b14],2,b23,"free")
+prove force([b12,b13,b14],3,b23,"free")
+prove force([b12,b13,b14],4,b23,1)
+prove force([b12,b13,b14],5,b23,1)
+prove force([b12,b13,b14],6,b23,"free")
+prove force([b12,b13,b14],7,b23,"free")
+refute derive([b12,b13,b14],b23)
+prove perp([b12,b13,b14,choice])
+prove covers([b12,b13,b14,choice],[b34,b24,b23])
+prove derive([b12,b13,b14,choice],b34)
+prove derive([b12,b13,b14,choice],b24)
+prove derive([b12,b13,b14,choice],b23)
