@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`6ad92258…`), after `checks/ellis/computed/fix_short_7.pl` (read first) was run here on `164c94f1…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`25120f88…`), after `checks/ellis/computed/fix_short_8.pl` (read first) was run here on `6ad92258…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
@@ -37,7 +37,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 | **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries two demands: it tells a thing from its opposite, and a question on one side sends no message to a silent side (30). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
 
-**Bell's number on two sides needs one thing more: a comparison that counts,** and does not only say yes or no. The register does not give it. By its own rule of silence a reading stops at the meaning and the sign, and that is the count by fours (31). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
+**Bell's number on two sides needs one thing more: a comparison that counts,** and does not only say yes or no. The chain has it as a supplied thing (step 78). It does not follow from the yes-or-no comparison: as long as silent means even, a reading stops at the meaning and the sign, and that is the count by fours (31). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
 
 ## 2. Where the other items went
 
@@ -85,7 +85,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 | A square of nine words (20) | at most 4 | 6 | 5.46 ± 0.04 |
 | Two separate sources (28) | at most 6 | no agreement on i: at most 7.66. **With agreement: up to 8.49** | 8.09 ± 0.01 |
 
-- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false. The register with yes-or-no comparisons cannot go beyond words (31). So it is not enough to describe nature.
+- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false. With yes-or-no comparisons alone, the register cannot go beyond words (31). So those are not enough to describe nature.
 - The experiments on three sides and the most exact one on two sides assume that the particles that were caught are a fair sample.
 - Every number in the Obelisk column is known from quantum theory. **I have found no number where the two differ,** for laboratories with a common past. For laboratories that never had a link they do differ: 7.66 against 8.49 (29). Nobody can test that today.
 

@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`9e1edbd0…`), after `checks/ellis/computed/fix_weight.pl` (read first) was run here on `e14f6e31…`; the result matches. It was written at Billy's "Force the one weight".
+- The report matches the sha256 the Ellis session gave (`eac0b6ad…`), after `checks/ellis/computed/fix_weight_2.pl` (read first) was run here on `9e1edbd0…`; the result matches. It was written at Billy's "Force the one weight".
 - Lean: `checks/EllisWeight.lean` (Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtieth/` holds `Z1_no_message.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Limits found by the framework session: silence for an outside reading is a demand on that reading, not F18 (which speaks of turns); the joint reply 1 0 1 1 of section 1 is what section 4 says a replacing step would make from 1 0 0 1, so in the bare register it must be supplied in the start, not made; the rule of the opposite assumes it goes along with fusion. The no-signalling argument for squares is Aaronson's (credited in the report). Whether any of it enters the chain is Billy's decision.
@@ -81,7 +81,7 @@ So this must not happen. In the bare register it does not: a firing adds an item
 
 A reading from outside now carries two demands: it tells a word from its opposite, and it sends no message. I count both as parts of one line. [Mine]
 
-**The next reduction is the last item: must a reading count?** With words alone, two sides never get above 2, and nature does. So a laboratory does count, if this is the right description. But nothing in the register has forced it so far. (`COUNT.md`: it is not forced. With yes-or-no comparisons the register even rules it out.)
+**The next reduction is the last item: must a reading count?** With words alone, two sides never get above 2, and nature does. So a laboratory does count, if this is the right description. But nothing in the register has forced it so far. (`COUNT.md`: it is not forced. It needs a second comparison, one that counts.)
 
 ## 6. How it was checked
 

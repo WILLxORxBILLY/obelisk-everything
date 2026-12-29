@@ -1,0 +1,3 @@
+# Turns SHORT.md (6ad92258) into the next one: perl -0pi fix_short_8.pl SHORT.md
+s{The register does not give it\. By its own rule of silence a reading stops at the meaning and the sign, and that is the count by fours \(31\)\.}{The chain has it as a supplied thing (step 78). It does not follow from the yes-or-no comparison: as long as silent means even, a reading stops at the meaning and the sign, and that is the count by fours (31).};
+s{The register with yes-or-no comparisons cannot go beyond words \(31\)\. So it is not enough to describe nature\.}{With yes-or-no comparisons alone, the register cannot go beyond words (31). So those are not enough to describe nature.};
