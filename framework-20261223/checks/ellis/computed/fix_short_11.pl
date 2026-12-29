@@ -1,0 +1,2 @@
+# Turns SHORT.md (131663b5) into the next one: perl -0pi fix_short_11.pl SHORT.md
+s{It carries two demands: it tells a thing from its opposite, and a question on one side sends no message to a silent side \(30\)\.}{It carries three demands: it tells a thing from its opposite, a question on one side sends no message to a silent side (30), and it counts in full. The third is not forced: it is supplied (step 78), and nature asks for it (31).};
