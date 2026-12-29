@@ -1,0 +1,25 @@
+# Every four-row binary truth table, in lexical order.
+# x,y are signed responses. a,b are responses at singleton flats.
+model Oracle { case 16 }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read y = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read mismatch = other(x,y)
+read achange = other(a,x)
+read bchange = other(b,x)
+read ab = other(achange,other(bchange,change(achange,bchange)))
+read lost = other(ab,other(mismatch,change(ab,mismatch)))
+# Nonconstancy in a name fibre, then nonconstancy over all four words.
+prove covers([x,y],mismatch)
+refute covers([a,b,x],mismatch)
+refute covers([a,b,y],mismatch)
+prove force(x,0,mismatch,"free")
+prove force(x,1,mismatch,"free")
+prove covers([a,b,x,y],lost)
+refute covers([b,x,y],lost)
+refute covers([a,x,y],lost)
+refute covers([a,b,x],lost)
+refute covers([a,b,y],lost)
+prove perp([a,b,x,y])
+refute perp([a,b,x])

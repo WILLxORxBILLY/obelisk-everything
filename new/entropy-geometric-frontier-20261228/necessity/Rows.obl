@@ -1,0 +1,23 @@
+# Two twelve-tick returns for the same binary question, flat A.
+# Drop ticks 1 and 7, starting at zero. These are all the light A hits.
+model Rows { case 12 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read normal = [0,1,1,0,0,0,0,1,1,0,0,0]
+read light = [0,1,0,0,0,0,0,1,0,0,0,0]
+read erased = [0,1,0,0,0,0,0,1,0,0,0,0]
+read survives = other(one,erased)
+read left = change(normal,survives)
+read right = change(light,survives)
+refute covers(zero,normal)
+refute covers(zero,light)
+prove force(zero,0,normal,"free")
+prove force(zero,0,light,"free")
+prove force(survives,1,normal,"free")
+prove force(survives,1,light,0)
+refute covers(survives,normal)
+prove covers(survives,light)
+prove force(zero,0,right,0)
+prove force(zero,0,left,"free")
+prove derive([left,erased],normal)
+refute derive([light,erased],normal)
