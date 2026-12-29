@@ -79,8 +79,32 @@ for n in range(2, 7):
             done.add(pick); items.append(items[pick[0]] ^ items[pick[1]])
             if not invariant(Counter(items), auts): ok = False; break
         lex_broken += nontrivial and not ok
+# how far symmetry alone forces equal weight: symmetry classes of the closure's meanings under the start's symmetries
+def closure_meanings(n, es):
+    adj = [0] * n
+    for a, b in es: adj[a] |= 1 << b; adj[b] |= 1 << a
+    row = lambda c: sum(1 << j for j in range(n) if bin(adj[j] & c).count('1') & 1)
+    B = lambda c, d: bin(row(c) & d).count('1') & 1
+    reps = {}
+    for i in range(n): reps.setdefault(row(1 << i), 1 << i)
+    while True:
+        new = {}
+        for p, c in reps.items():
+            for q, d in reps.items():
+                if B(c, d) and (p ^ q) not in reps: new.setdefault(p ^ q, c ^ d)
+        if not new: return set(reps) - {0}
+        reps.update(new)
+transitive = 0
+for n in range(2, 7):
+    for es in graphs(n):
+        S = set(es); M = closure_meanings(n, es)
+        auts = [p for p in itertools.permutations(range(n)) if all(tuple(sorted((p[a], p[b]))) in S for a, b in es)]
+        m0 = min(M)
+        transitive += {act(g, m0) for g in auts} == M
 print('starts up to 6 items: %d; with a nontrivial symmetry: %d' % (total, symmetric))
 for name in rules: print('   %-32s records not carried to themselves by some symmetry of the start: %d starts' % (name, broken[name]))
-print('   L  supplied lexicographic order   breaks a symmetry of the start in %d of the %d symmetric starts' % (lex_broken, symmetric))
-print(('PASS' if all(v == 0 for v in broken.values()) and lex_broken > 0 else 'FAIL') +
-      ' every rule that supplies nothing keeps every symmetry of the start at every step tested; the supplied lexicographic order breaks it in some starts')
+print('   L  supplied lexicographic order   breaks a symmetry of the start in %d of the %d symmetric starts (with this labelling of items)' % (lex_broken, symmetric))
+print('symmetry alone makes every meaning of the closure one class (so forces full equal weight) in %d of %d starts' % (transitive, total))
+print('NOTE: the zeros above are the theorem for records that keep every item and its derivation, with acts that need no order; they test the code, and cannot fail otherwise. R1 stops early on large records (over 4000 items).')
+print(('PASS' if all(v == 0 for v in broken.values()) and lex_broken > 0 and 0 < transitive < total else 'FAIL') +
+      ' the five symmetric rules keep every start symmetry as the theorem says; the supplied lexicographic order breaks one in some starts; symmetry alone forces full equal weight in only a few starts')

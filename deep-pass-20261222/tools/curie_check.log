@@ -4,5 +4,7 @@ starts up to 6 items: 202; with a nontrivial symmetry: 194
    R3 all in-place turns at once    records not carried to themselves by some symmetry of the start: 0 starts
    R4 shared partner                records not carried to themselves by some symmetry of the start: 0 starts
    R5 nothing                       records not carried to themselves by some symmetry of the start: 0 starts
-   L  supplied lexicographic order   breaks a symmetry of the start in 188 of the 194 symmetric starts
-PASS every rule that supplies nothing keeps every symmetry of the start at every step tested; the supplied lexicographic order breaks it in some starts
+   L  supplied lexicographic order   breaks a symmetry of the start in 188 of the 194 symmetric starts (with this labelling of items)
+symmetry alone makes every meaning of the closure one class (so forces full equal weight) in 6 of 202 starts
+NOTE: the zeros above are the theorem for records that keep every item and its derivation, with acts that need no order; they test the code, and cannot fail otherwise. R1 stops early on large records (over 4000 items).
+PASS the five symmetric rules keep every start symmetry as the theorem says; the supplied lexicographic order breaks one in some starts; symmetry alone forces full equal weight in only a few starts

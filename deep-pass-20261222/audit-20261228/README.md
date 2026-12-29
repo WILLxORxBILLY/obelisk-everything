@@ -55,3 +55,12 @@ Agent-written, 2026-12-28 (UTC). Billy asked for "another insanely deep pass to 
 - all-at-once in-place turns, which cycle;
 - the lasting two-round cycle;
 - acting once per pair of meanings.
+
+## Audit N3: the Curie claim (version 95)
+`N3.jsonl` holds 23 findings: 8 high, 8 medium, 7 low. Withdrawn:
+- that "commutes with isomorphisms" is what "no adopted laws" forces;
+- that nothing beyond symmetry is forced;
+- that the result is new: it is the collection's Two-Matching Rigidity Theorem and the Settlement's sufficiency by transport;
+- that single acts need a total order.
+
+What holds: the finite-model-theory fact, and symmetry along runs under named conditions. A new computed fact: symmetry alone forces full equal weight in only 6 of 202 starts.

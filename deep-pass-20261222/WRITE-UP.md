@@ -694,6 +694,7 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 - Theorem: under any such rule every symmetry of a record extends to the next record, so symmetry never shrinks. Equal weight within symmetry classes is forced for ever, and a single act must be fixed by every symmetry.
 - D7's tie-break and F13's textual order are the register's own symmetry breakers. Everything beyond symmetry is Free.
 - Check: five rules that supply nothing keep every start symmetry in all 202 starts; a supplied lexicographic order breaks one in 188 of 194 symmetric starts.
+(superseded in part, after audit N3: see `open-questions/CURIE.md`. The "supplies nothing" class is a reading, not what "no adopted laws" forces. The idea is the collection's Two-Matching Rigidity Theorem and the Settlement's sufficiency by transport. "Nothing beyond symmetry is forced" and "single acts need a total order" are false. What holds: the finite-model-theory fact, and symmetry along runs under named conditions; symmetry alone forces full equal weight in only 6 of 202 starts.)
 
 **Version 94.** What "no adopted laws" forces, read literally (`open-questions/NOTHING-SUPPLIED.md`, `nothing_supplied_check.py`).
 - Reading N, my statement of Billy's rule, says nothing may be supplied: no names, constants, orders, seeds, rosters or criteria.

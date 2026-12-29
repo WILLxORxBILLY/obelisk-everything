@@ -169,10 +169,14 @@ D7 asks any admitted selection for a fixed, specified tie-break; its requirement
 - With nothing supplied, execution is Free in many directions. Supply-free witnesses: the per-pair law; the shared-partner law; single acts; all-at-once turns; repeat rounds; once per pair of meanings.
 - Results that hold with their conditions: repeat rounds, equal weight on 126 of 126 connected starts with more than 3 meanings; once per pair of meanings, equal weight on 142 of 142 connected starts (`nothing_supplied_check.py`).
 
-## Curie's principle: what nothing supplied forces (Dec 29, `open-questions/CURIE.md`)
+## Symmetry along runs (Dec 29, `open-questions/CURIE.md`, corrected after audit N3)
 
-- **"Supplies nothing" made exact.** A deterministic rule that commutes with every isomorphism of records. By a classical fact of finite model theory, on each finite record these are exactly the rules definable in first-order logic with no parameters. Unlike reading N, this builds in neither P1 nor P2.
-- **Forced (a theorem, not a reading):** every symmetry of a record extends to the next record, for every such rule. So symmetry never shrinks, and equal weight within symmetry classes holds at every step.
-- **Free:** everything beyond symmetry, including whether anything happens.
-- **The register's symmetry breakers:** D7's tie-break and F13's textual order, both supplied total orders.
-
+- **Withdrawn:**
+  - that "commutes with isomorphisms" is what "no adopted laws" forces (it is a reading, and a class of laws);
+  - that nothing beyond symmetry is forced;
+  - that it is new (the collection's Two-Matching Rigidity Theorem; the Settlement's sufficiency by transport);
+  - that single acts need a total order.
+- **Holds:**
+  - the finite-model-theory fact;
+  - symmetry is kept along runs when the record keeps every item and its derivation, acts need no order, and the rule commutes with isomorphisms;
+  - symmetry alone forces full equal weight in only 6 of 202 starts (`curie_check.py`).
