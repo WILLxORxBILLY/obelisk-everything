@@ -1,0 +1,27 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+b0c26400667629cdc125b3b00a3c3745932e4f121ef67c9e8d1206c6a75650f1  Reduction.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Reduction.olean Reduction.lean
+'WordReduction.firing_iff' depends on axioms: [propext, Quot.sound]
+'WordReduction.firing_kernel' depends on axioms: [propext, Quot.sound]
+'WordReduction.firing_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.firing_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.relation_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.effective_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.memory_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.length_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.left_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.right_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.reduced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+dad9d4471758d5b09c75a3221d214acd6b51fbdbb726e3215a0a5f163d51db85  Word.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Word.olean Word.lean
+'WordReduction.block_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.prepend_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.prepend_fire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.prepend_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordReduction.word_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
