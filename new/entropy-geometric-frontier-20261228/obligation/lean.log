@@ -13,16 +13,26 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o B
 'Hidden.mixed' depends on axioms: [propext]
 'Hidden.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
-50478f9391c1bb709396064781f96e5670899c4a07f03707199947684045c17e  Bound.lean
+93fc9e605d1bb148bf609ea07c9640fa9bf43be03f33d35abb2acbc03577cecf  Bound.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Bound.olean Bound.lean
+'Obstruction.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.three' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
-3409ef38cbadab17179edab14a75428636ce504821b1cfeaa492e688b90ae14b  Split.lean
+dc6cac20d227ab4b944a5ef8b80dad42281230d5fefdbba4e3c4167c751ac1c0  Split.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Split.olean Split.lean
+'Obstruction.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Obstruction.rectangle' depends on axioms: [propext, Quot.sound]
 'Obstruction.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+033da61a95499ca6269b7da588759c790432764e76c4af7fb3a0d886aeb3146a  Pair.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Pair.olean Pair.lean
+'PairTest.offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTest.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTest.binaryRectangle' depends on axioms: [propext, Quot.sound]
+'PairTest.removed' depends on axioms: [propext, Quot.sound]
+'PairTest.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

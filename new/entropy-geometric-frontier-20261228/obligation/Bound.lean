@@ -42,7 +42,7 @@ theorem four (eq : w*(3+z) = 1+3*z) : z^2 = 1 := by
   linear_combination eq
 
 /-- One translated three-set with phases 1,1,z. -/
-theorem three (eq : w*(2+z) = 1+2*z) : z^6 = 1 := by
+theorem shape (eq : w*(2+z) = 1+2*z) : z^2 = 1 ∨ z^3 = 1 := by
   have k := small ((w*z)^2) ((z-w)*((z-w)+1)) 4 (by decide) n hn
     (by rw [← pow_mul,Nat.mul_comm,pow_mul,mul_pow,rw',rz,one_mul,one_pow])
     ((iz.sub iw).mul ((iz.sub iw).add isIntegral_one)) (by
@@ -51,11 +51,17 @@ theorem three (eq : w*(2+z) = 1+2*z) : z^6 = 1 := by
   rcases mul_eq_zero.mp k with k|k
   · rw [← sub_eq_zero.mp k] at eq
     have e : z^2 = 1 := by linear_combination eq
-    rw [show 6=2*3 by decide,pow_mul,e,one_pow]
+    exact Or.inl e
   · have e : z^3 = 1 := by
       linear_combination (z-1)*eq + (z-1)*(2+z)*k
-    rw [show 6=3*2 by decide,pow_mul,e,one_pow]
+    exact Or.inr e
 
+theorem three (eq : w*(2+z) = 1+2*z) : z^6 = 1 := by
+  rcases shape z w n hn rz rw' iz iw eq with e|e
+  · rw [show 6=2*3 by decide,pow_mul,e,one_pow]
+  · rw [show 6=3*2 by decide,pow_mul,e,one_pow]
+
+#print axioms shape
 #print axioms small
 #print axioms four
 #print axioms three

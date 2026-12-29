@@ -7,7 +7,16 @@ set_option autoImplicit false
 namespace Obstruction
 open NumberField
 
-/-- Subtract the six squared pair moduli from the squared quartet
+/-- Compare the three squared singleton moduli, three pair moduli and
+    one triple modulus. A,B,C are changes in twice the scalar products
+    with the fixed mask. The conclusion is the change of diagonal sum. -/
+theorem diagonal (a b c x y z A B C : ℝ)
+    (sa : a-A=0) (sb : b-B=0) (sc : c-C=0)
+    (ab : a+b+x=0) (ac : a+c+y=0) (bc : b+c+z=0)
+    (tri : a+b+c+x+y+z-A-B-C=0) : a+b+c=0 := by
+  linarith
+
+/-- Alternative argument with quartets. Subtract the six squared pair moduli from the squared quartet
     modulus. The inputs represent changes of the four diagonal entries
     and twice the real parts of the six off-diagonal entries. -/
 theorem quartet (a b c d x y z p q r : ℝ)
@@ -17,13 +26,14 @@ theorem quartet (a b c d x y z p q r : ℝ)
   linarith
 
 variable {K : Type} [Field K] [NumberField K]
-/-- Off-centre case after a four-set forces the two phases opposite.
-    u and v are the rotation factors for the one- and three-sets. -/
+/-- Two phases p,q. Take b here equal to twice the original mask
+    coefficient minus 3(p+q), x = p-q. The equations are the rotations
+    for mixed and homogeneous triples respectively. -/
 theorem off_center (b x u v : K) (n : ℕ) (hn : 0 < n)
     (ru : u^n = 1) (rv : v^n = 1)
     (iu : IsIntegral ℤ u) (iv : IsIntegral ℤ v) (nz : b-x ≠ 0)
     (one : u*(b-x) = b+x) (triple : v*(b-3*x) = b+3*x) :
-    u^6 = 1 := by
+    u^6 = 1 ∧ v^6 = 1 := by
   have e : -v*(2+(-u)) = 1+2*(-u) := by
     apply mul_right_cancel₀ nz
     linear_combination (v+2)*one - triple
@@ -31,7 +41,8 @@ theorem off_center (b x u v : K) (n : ℕ) (hn : 0 < n)
     rw [pow_mul,neg_sq,← pow_mul,Nat.mul_comm,pow_mul,ha,one_pow]
   have h := three (-u) (-v) (2*n) (by omega) (power u ru) (power v rv) iu.neg iv.neg e
   rw [show 6=2*3 by decide,pow_mul,neg_sq,← pow_mul] at h
-  exact h
+  have r := three v u n hn rv ru iv iu (by linear_combination e)
+  exact ⟨h,r⟩
 
 omit [NumberField K] in
 /-- For unit phases relative to 1, preservation of a pair distance
@@ -80,6 +91,7 @@ theorem capacity {A : Type} [Fintype A] (P : ℕ) (s : A → ℕ)
     omega
   simpa using Fintype.card_le_of_injective _ h
 
+#print axioms diagonal
 #print axioms quartet
 #print axioms off_center
 #print axioms rectangle
