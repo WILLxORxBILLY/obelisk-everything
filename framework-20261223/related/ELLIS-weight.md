@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`e14f6e31…`). It was written at Billy's "Force the one weight".
+- The report matches the sha256 the Ellis session gave (`9e1edbd0…`), after `checks/ellis/computed/fix_weight.pl` (read first) was run here on `e14f6e31…`; the result matches. It was written at Billy's "Force the one weight".
 - Lean: `checks/EllisWeight.lean` (Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtieth/` holds `Z1_no_message.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Limits found by the framework session: silence for an outside reading is a demand on that reading, not F18 (which speaks of turns); the joint reply 1 0 1 1 of section 1 is what section 4 says a replacing step would make from 1 0 0 1, so in the bare register it must be supplied in the start, not made; the rule of the opposite assumes it goes along with fusion. The no-signalling argument for squares is Aaronson's (credited in the report). Whether any of it enters the chain is Billy's decision.
 
 # Must each reply have one weight?
 
-Agent-written, Dec 29, 2026. Thirtieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 29, 2026. Thirtieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review (points 2 and 5 of the answer, sections 1 to 5) and by the thirty-first run (`COUNT.md`, section 5).
 
 The question left by `SQUARE.md` and `ONE.md`: the rule of squares rests on one premise that I only read into the register. Each reply weighs the same, whichever port is asked. Is that forced?
 
@@ -19,10 +19,10 @@ A **port** and a **reply** are pairs of whole numbers. A **rule** says how much 
 ## The answer
 
 1. **Yes, by a rule that the register already has: what happens on one side changes nothing on a silent side.** If the weight of a reply depended on the port, then a question on side A would change the shares on side B. That would be a message.
-2. **No message gives the squares directly.** One joint reply and one port on side B are enough. [Lean, every rule: `no_message_forces_the_square`]
+2. **No message gives the squares directly.** One joint reply and one port on side B are enough. [Lean, every rule: `no_message_forces_the_square`] The joint reply must be an uneven one, and the start must hold it.
 3. **Squares never send a message by asking.** [Lean, every joint reply: `the_square_sends_none`]
 4. **Which port is the opposite of which is no free choice either.** All choices are the same, up to which item is called x. [Lean: `plus_one_fails`, `a_first_port`]
-5. **So two premises of `SQUARE.md` go off the list.** What takes their place is no new thing: the rule of silence, applied to a reading from outside.
+5. **So two premises of `SQUARE.md` go off the list.** In their place, the reading from outside carries a second demand: it sends no message. That is the rule of silence, but F18 gives it for turns only.
 
 ---
 
@@ -46,6 +46,8 @@ With any rule but the square, side B could see from its own shares what side A h
 
 *Which joint reply one takes matters.* With x with x and j with j, and nothing else, B's shares are 1/2 for every rule. [Lean: `the_equal_reply_is_silent`] So that one shows nothing.
 
+**So the proof needs a start with an uneven joint reply.** In the bare register firing cannot make one from the equal one (section 4). But any start is admitted (eighteenth run), so there may be one. If every joint reply in the world were the equal one, any rule would do.
+
 ## 2. Does the register have this rule?
 
 **For turns, yes.** F18: "If a and x are silent to one another, the target is unchanged". The two sides are silent to each other. So no turn on side A changes what side B compares. [.obl: Z1] The fifteenth run found the same for links: they carry no message.
@@ -60,7 +62,7 @@ With any rule but the square, side B could see from its own shares what side A h
 
 - the opposite of the opposite is the same port;
 - no port is its own opposite;
-- the opposite goes along with fusion.
+- the opposite goes along with fusion. This is the one assumption that is left about it.
 
 **Then it is (−b, a), once the right item is called x.** A port is the same with both signs. So the opposite of the opposite of p is p or −p. With p, some port would be its own opposite. [Lean: `plus_one_fails`] So it is −p. And then there is always a port whose bracket with its own opposite is one. [Lean, all sizes: `a_first_port`] Call that port x, and its opposite j. Every other port is made from these two, and the opposite of (a, b) is (−b, a).
 
@@ -68,7 +70,7 @@ With any rule but the square, side B could see from its own shares what side A h
 
 **Asking sends no message. Changing the joint reply would.** Start with x with x and j with j. B's share at x is 1/2. Now let side A put [x, j] for its x, in the joint reply itself. Then B's share is 1/3. [Lean: `changing_the_reply_sends_one`]
 
-So this must not happen. In the bare register it does not: a firing adds an item and changes none (step 83). In a formulation that replaces items, firing on one side would send a message to the other, even with squares. **That speaks against every such formulation, if it reads counts and has far sides.** [Mine] In quantum theory the same is true, and there only turns that keep the length are allowed.
+So this must not happen. In the bare register it does not: a firing adds an item and changes none (step 83). In a formulation that replaces items, firing on one side would send a message to the other, even with squares. **So a formulation that replaces may do it only by turns that keep the length,** if it reads counts and has far sides. [Mine] In quantum theory it is the same.
 
 ## 5. What is supplied now
 
@@ -77,9 +79,9 @@ So this must not happen. In the bare register it does not: a firing adds an item
 | The test on three sides | The start, which hangs together. A reading from outside |
 | Bell's number on two sides | The same. And the reading counts what a thing was made from (`PORT.md`) |
 
-A reading from outside keeps to the rule of silence. I count that as a part of what such a reading is, and not as a line of its own. [Mine]
+A reading from outside now carries two demands: it tells a word from its opposite, and it sends no message. I count both as parts of one line. [Mine]
 
-**The next reduction is the last item: must a reading count?** With words alone, two sides never get above 2, and nature does. So a laboratory does count, if this is the right description. But nothing in the register has forced it so far.
+**The next reduction is the last item: must a reading count?** With words alone, two sides never get above 2, and nature does. So a laboratory does count, if this is the right description. But nothing in the register has forced it so far. (`COUNT.md`: it is not forced. With yes-or-no comparisons the register even rules it out.)
 
 ## 6. How it was checked
 

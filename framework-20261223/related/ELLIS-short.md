@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`164c94f1…`), after `checks/ellis/computed/fix_short_6.pl` (read first) was run here on `c2778bc2…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`6ad92258…`), after `checks/ellis/computed/fix_short_7.pl` (read first) was run here on `164c94f1…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth run (`WEIGHT.md`): what Bell's number needs.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -34,10 +34,10 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 |---|---|---|
 | **1. The start** | Everything | No step tells what it should be. Every net can be one (18) |
 | **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
-| **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). That a laboratory answer is such a reading is a claim about nature |
+| **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries two demands: it tells a thing from its opposite, and a question on one side sends no message to a silent side (30). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
 
-Bell's number on two sides needs more of the third line. The reading must also count what a thing was made from (21). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if a question on one side changes nothing on a silent side.
+**Bell's number on two sides needs one thing more: a comparison that counts,** and does not only say yes or no. The register does not give it. By its own rule of silence a reading stops at the meaning and the sign, and that is the count by fours (31). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
 
 ## 2. Where the other items went
 
@@ -81,11 +81,11 @@ Bell's number on two sides needs more of the third line. The reading must also c
 |---|---|---|---|
 | Three sides, words alone (23) | at most 2 | **4** | 2.77 ± 0.08 |
 | Two sides, words alone (20) | at most 2 | at most 2 | 2.42 ± 0.20 and 2.82759 ± 0.00051 |
-| Two sides, with counts (20, 21) | at most 2 | up to √8 = 2.828 | the same two |
+| Two sides, with a comparison that counts (20, 21, 31) | at most 2 | up to √8 = 2.828 | the same two |
 | A square of nine words (20) | at most 4 | 6 | 5.46 ± 0.04 |
 | Two separate sources (28) | at most 6 | no agreement on i: at most 7.66. **With agreement: up to 8.49** | 8.09 ± 0.01 |
 
-- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false.
+- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false. The register with yes-or-no comparisons cannot go beyond words (31). So it is not enough to describe nature.
 - The experiments on three sides and the most exact one on two sides assume that the particles that were caught are a fair sample.
 - Every number in the Obelisk column is known from quantum theory. **I have found no number where the two differ,** for laboratories with a common past. For laboratories that never had a link they do differ: 7.66 against 8.49 (29). Nobody can test that today.
 
@@ -118,7 +118,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: must a reading count what a thing was made from?** It is the last thing that Bell's number on two sides needs beyond the three-sided test.
+**The question to force now is: which results stand when the comparison counts?** Nature asks for such a comparison, and with it more pairs fire.
 
 ## 8. How it was checked
 
@@ -136,3 +136,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | 23 | `JOINT.md` | 28 | `REAL.md` |
 | | | 29 | `ONE.md` |
 | | | 30 | `WEIGHT.md` |
+| | | 31 | `COUNT.md` |

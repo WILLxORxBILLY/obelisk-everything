@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`cdc01712…`). Built here from the first version (`a08981ad…`) by `checks/ellis/computed/fix_port.pl`, `checks/ellis/computed/fix_port_2.pl` (each read first; text substitutions only); the result matches.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`01dd0f12…`), after `checks/ellis/computed/fix_port_3.pl` (read first) was run here on `cdc01712…`; the result matches. Built here from the first version (`a08981ad…`) by `checks/ellis/computed/fix_port.pl`, `checks/ellis/computed/fix_port_2.pl` (each read first; text substitutions only); the result matches.
 - Lean: `checks/EllisPort.lean` (Mathlib). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/twentyfirst/` holds `A1_ports_by_twos.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: The count is a reading of the trace, finer than cost; the two-pair rule is the Brahmagupta-Fibonacci identity on a Bell-state record; 'depth 4 at least' is for a version with ports, not a claim about laboratory angles. Whether any of it enters the chain is Billy's decision.
@@ -88,7 +88,7 @@ Step 89 says that four open items of the chain are one choice: "how far down a t
 | and the order sign | at most 2 |
 | **how a thing was built** | 14/5 at depth 2, up to but not including √8 |
 
-**If the readings in a laboratory are readings of this kind, then nature has chosen the third row.** The register does not choose it. For the law, decision 4 even forbids it: the law reads meanings only. So the law and the reading are two different things. The law cannot see how a thing was built, and a measurement must. [Mine]
+**If the readings in a laboratory are readings of this kind, then nature has chosen the third row.** The register does not choose it. For the law, decision 4 even forbids it: the law reads meanings only. So the law and the reading are two different things. The law cannot see how a thing was built, and a measurement must. [Mine] `COUNT.md` goes further: with yes-or-no comparisons the register's own rule of silence rules the third row out, so it is an added assumption.
 
 ## 6. What is supplied
 
