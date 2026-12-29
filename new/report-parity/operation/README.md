@@ -17,3 +17,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Only one independent choice remains](LAST.md) after a shared prefix of 44 fresh acts. This narrows all possible ten-role tables to exactly two. Their intrinsic bits are opposite.
 
 [Balanced histories](BALANCE.md) can keep every individual's 128 counts of partner meanings and operand orders within one of each other forever, even when nearly half the available partners would give the answer away.
+
+[An unordered set of role parities](SUPPORT.md) rules out exactly the same tables as all the successful acts and their full ancestry.
