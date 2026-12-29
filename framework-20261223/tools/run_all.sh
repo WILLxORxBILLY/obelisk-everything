@@ -19,7 +19,7 @@ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId C
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
 done
-for f in ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings; do
+for f in ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan ShapeScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings; do
   out=$(python3 -I "$FW/checks/$f.py" 2>&1); rc=$?; msg=$(echo "$out" | tail -1)
   # some scans print numbers that the chain uses, so the output must also match the saved log
   if [ $rc = 0 ] && [ "$out" != "$(cat "$FW/checks/$f.log")" ]; then rc=1; msg="output differs from the saved log"; fi
@@ -47,7 +47,7 @@ bash "$FW/checks/lincoln/state/build.sh" "$(command -v lean)"; rc=$?; report "ch
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
 
 # 2. Mathlib files (all-size proofs); each must show only standard axioms
-for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts NeverStops WhichStartsStop BalancedStart EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw EllisSwitch EllisCrossing EllisLoopHalves EllisSlide RouteByTwos EllisRoute EllisCarry EllisEnds EllisPlanes EllisLoops ThreeForced EllisMeet EllisTimeStep EllisSpeed EllisApart EllisScale EllisNets EllisShort EllisBell EllisPort EllisPower EllisDisc EllisTold EllisReader EllisReal EllisOne EllisWeight EllisCount EllisBranch EllisStand; do
+for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts NeverStops WhichStartsStop BalancedStart ShapeOfWhatIsMade EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw EllisSwitch EllisCrossing EllisLoopHalves EllisSlide RouteByTwos EllisRoute EllisCarry EllisEnds EllisPlanes EllisLoops ThreeForced EllisMeet EllisTimeStep EllisSpeed EllisApart EllisScale EllisNets EllisShort EllisBell EllisPort EllisPower EllisDisc EllisTold EllisReader EllisReal EllisOne EllisWeight EllisCount EllisBranch EllisStand; do
   cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?
   echo "$out" | grep -q "error\|sorryAx" && rc=1
   report "checks/$f.lean" $rc "error or sorry"

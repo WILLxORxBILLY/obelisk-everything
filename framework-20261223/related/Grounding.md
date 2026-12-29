@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L). Billy settled it on Dec 29: whether two things are compared depends on those two only. Then nothing can be withheld, from any start (Run M).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L). Billy settled it on Dec 29: whether two things are compared depends on those two only. Then nothing can be withheld, from any start (Run M). So the start fixes all that can be made, and counting it gives a shape: for one pair three angles, which add up to a half turn exactly where the count runs away, as in a flat triangle (Run N).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -491,6 +491,25 @@ Billy, Dec 29: "Yes, only those two". This is the first way of Run L, item 3.
 5. *What Runs I to K are now.* They say what a rule could do if a formulation lets it look around.
 
 **Outcome.** Force. Complete.
+
+### Run N. How many things can be made, and what does the count look like?
+
+Billy, Dec 29: "yes keep going. aggressively and rigorously. do a breakthrough". Step 130.
+
+**Collision.** Two starts can allow the same comparisons and hold different numbers of things. So the count says more than the rule does.
+
+**Least repair.** Count each thing once, by how it was made (decision 2), with a weight for each start item. Nothing else is needed. [Lean: `mem_upTo`, `W_succ`]
+
+**Report.**
+1. *Forced:* the count obeys one equation. For one pair, read twice each count as a cosine, and take the three angles as the sides of a triangle on a sphere. Then the equation is the law of cosines, and the start is the corners. What is not in the start has a right corner. [Lean: `triangle_of_total`, `corners`]
+2. *Forced, every frame and start:* the count is finite exactly when it has a shape, one unit vector for each meaning, silent ones at right angles. [Lean: `finite_iff_shape`, `walls`]
+3. *Forced, every frame and start:* it runs away exactly where the shape goes flat. For one pair: where the three angles add up to a half turn. This is a second triangle, with the three angles as its corners. (Corrected Dec 29: I had taken the two for one.) [Lean: `edge_iff_flat`, `edge_iff_half_turn`]
+4. *Numbers:* from one x and one y, 3√3 times as many things for each further start item, and a flat triangle of 54.74°, 54.74°, 70.53°. [Lean: `one_x_one_y`; scan: `ShapeScan.py`]
+5. *Supplied:* the weight. It is a tool for adding up; it says how near the edge one is.
+6. *Limits:* this is a count, not a space. Points 2 and 3 are the known condition for tree counts, read as a shape. That reading is open because the table is symmetric: 2P(m + n) is the same from m and from n. (The framework session's review.) `.obl` has no word for amounts, so there is no `.obl` file.
+7. *Seen, not used:* for one pair, with 4P written as x, y, z, the three equations say where the polynomial x² + y² + z² − xyz has a slope of 8w. That is Fricke's polynomial for the traces of two matrices and their product. I did not follow this up.
+
+**Outcome.** Force. Complete for the statements above.
 
 ---
 
