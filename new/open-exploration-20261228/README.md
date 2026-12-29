@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Does preservation force irreversible progress?](preserve/README.md)** For finitely many answers, preserving every distinction between continuations guarantees an undo. [Lean proof](preserve/Return.lean)
+
 **[What forces progress?](progress/README.md)** [Every four-step block can recur](progress/Blocks.md) · [What a fixed schedule can learn](progress/Backward.md) · [When the observer can count safely](progress/Learning.md)
 
 **[Can activity force an event?](occurrence/README.md)** [An endless sequence of genuine changes](occurrence/Progress.md) · [Exact reachability in the majority model](occurrence/Majority.md) · [Counting the past while preserving future options](occurrence/Memory.md)
