@@ -391,6 +391,248 @@ theorem first_favours_a_side : firstOfAll.Carries ∧ ¬ firstOfAll.CarriesFirst
     revert o; cases c <;> cases s <;> cases t <;> first | exact fun o => absurd rfl o | exact fun _ => rfl
   · have k : ((M.z, false) : M × Bool) = (.z, true) := h (.z, true) (.x, false) (.y, false) (fun i => M.noConfusion (show M.x = M.y from i))
     exact Bool.noConfusion (congrArg Prod.snd k)
+/-! ## Any view at all: its state lasts, so "it lasts" is no demand (CHAIN step 120)
+In `OneState` the view is also asked about [u, v] with u and v of one meaning, which never fire. The dummy value there, `third p p = p`, depends on the meanings alone. `any_view_made`
+below takes these cases away: its demand and its result speak only of made things and of firings that can take place. -/
+section AnyView
+variable {A : Type} (W : Th → A)
+/-- fire on, one after the other: each entry is a thing and the side on which it stands -/
+def onward : List (Bool × Th) → Th → Th
+  | [], d => d
+  | (false, v) :: l, d => onward l (.made d v)
+  | (true, v) :: l, d => onward l (.made v d)
+/-- two things with one meaning are in one state when the view answers alike after every way of firing on (made after F21 and F22) -/
+def OneState (d e : Th) : Prop := mean d = mean e ∧ ∀ l, W (onward l d) = W (onward l e)
+/-- **11. The state lasts.** Whatever the view W is. -/
+theorem state_lasts {d d' e e' : Th} (a : OneState W d d') (b : OneState W e e') : OneState W (.made d e) (.made d' e') :=
+  ⟨by show third _ _ = third _ _; rw [a.1, b.1], fun l => (a.2 ((false, e) :: l)).trans (b.2 ((true, d') :: l))⟩
+def stateOf : Setoid Th where
+  r := OneState W
+  iseqv := ⟨fun _ => ⟨rfl, fun _ => rfl⟩, fun h => ⟨h.1.symm, fun l => (h.2 l).symm⟩, fun h k => ⟨h.1.trans k.1, fun l => (h.2 l).trans (k.2 l)⟩⟩
+/-- the state of any view is a reading in the sense of this file -/
+def ofView : Reading where
+  S := Quotient (stateOf W)
+  m := Quotient.lift mean fun _ _ h => h.1
+  op := Quotient.lift₂ (fun d e => Quotient.mk (stateOf W) (.made d e)) fun _ _ _ _ a b => Quotient.sound (state_lasts W a b)
+  m_op := fun s t => Quotient.inductionOn₂ s t fun _ _ _ => rfl
+  X := Quotient.mk (stateOf W) .x
+  Y := Quotient.mk (stateOf W) .y
+  mX := rfl
+  mY := rfl
+theorem ofView_say (d : Th) : (ofView W).say d = Quotient.mk (stateOf W) d := by
+  induction d with
+  | x => rfl
+  | y => rfl
+  | made u v iu iv => show (ofView W).op ((ofView W).say u) ((ofView W).say v) = _; rw [iu, iv]; rfl
+/-- the turn of a thing by c, with c on the second side and on the first side -/
+def turned (c d : Th) : Th := if mean d = mean c then d else .made d c
+def turnedFirst (c d : Th) : Th := if mean d = mean c then d else .made c d
+/-- **The one demand on the view:** no way of firing on tells "fire, then turn" from "turn both, then fire", on either side. -/
+structure GoesWithTurns : Prop where
+  second : ∀ c u v, mean u ≠ mean v → OneState W (turned c (.made u v)) (.made (turned c u) (turned c v))
+  first : ∀ c u v, mean u ≠ mean v → OneState W (turnedFirst c (.made u v)) (.made (turnedFirst c u) (turnedFirst c v))
+theorem ofView_carries (h : GoesWithTurns W) : (ofView W).Carries ∧ (ofView W).CarriesFirst := by
+  have t : ∀ c d, (ofView W).turn (Quotient.mk (stateOf W) c) (Quotient.mk (stateOf W) d) = Quotient.mk (stateOf W) (turned c d) := fun c d => by
+    unfold Reading.turn turned
+    by_cases e : mean d = mean c
+    · rw [if_pos e, if_pos (show (ofView W).m (Quotient.mk (stateOf W) d) = (ofView W).m (Quotient.mk (stateOf W) c) from e)]
+    · rw [if_neg e, if_neg (show ¬ (ofView W).m (Quotient.mk (stateOf W) d) = (ofView W).m (Quotient.mk (stateOf W) c) from e)]; rfl
+  have t' : ∀ c d, Reading.turnFirst (ofView W) (Quotient.mk (stateOf W) c) (Quotient.mk (stateOf W) d) = Quotient.mk (stateOf W) (turnedFirst c d) := fun c d => by
+    unfold Reading.turnFirst turnedFirst
+    by_cases e : mean d = mean c
+    · rw [if_pos e, if_pos (show (ofView W).m (Quotient.mk (stateOf W) d) = (ofView W).m (Quotient.mk (stateOf W) c) from e)]
+    · rw [if_neg e, if_neg (show ¬ (ofView W).m (Quotient.mk (stateOf W) d) = (ofView W).m (Quotient.mk (stateOf W) c) from e)]; rfl
+  constructor
+  · intro c s u
+    refine Quotient.inductionOn₂ s u fun d e => Quotient.inductionOn c fun g o => ?_
+    show (ofView W).turn (Quotient.mk _ g) (Quotient.mk (stateOf W) (.made d e)) = _
+    rw [t, t, t]; exact Quotient.sound (h.second g d e o)
+  · intro c s u
+    refine Quotient.inductionOn₂ s u fun d e => Quotient.inductionOn c fun g o => ?_
+    show Reading.turnFirst (ofView W) (Quotient.mk _ g) (Quotient.mk (stateOf W) (.made d e)) = _
+    rw [t', t', t']; exact Quotient.sound (h.first g d e o)
+/-- **12. One demand is enough.** Any view, of any kind: if it goes with the turns, it answers alike on two made things with one meaning and one sign, now and after every way of firing on. -/
+theorem any_view (h : GoesWithTurns W) (u v u' v' : Th) (md : Made (.made u v)) (me : Made (.made u' v'))
+    (a : mean (.made u v) = mean (.made u' v')) (b : rd (.made u v) = rd (.made u' v')) : OneState W (.made u v) (.made u' v') := by
+  have k := Reading.made_things_alike (ofView_carries W h).1 (ofView_carries W h).2 u v u' v' md me a b
+  rw [ofView_say, ofView_say] at k; exact Quotient.exact k
+/-! ### The same, asked only of what can be made
+Above, the view answers on every expression, also on [u, v] with u and v of one meaning, which never fire. Here such expressions play no part. -/
+/-- put a made thing in the place of each expression; what is made stays as it is -/
+def fix : Th → Th
+  | .x => .x
+  | .y => .y
+  | .made u v => if mean (fix u) = mean (fix v) then fix u else .made (fix u) (fix v)
+theorem third_self (p : M) : third p p = p := by cases p <;> rfl
+theorem fix_mean (d : Th) : mean (fix d) = mean d := by
+  induction d with
+  | x => rfl
+  | y => rfl
+  | made u v iu iv =>
+    unfold fix; by_cases e : mean (fix u) = mean (fix v)
+    · rw [if_pos e]; show _ = third _ _; rw [← iu, ← iv, ← e, third_self]
+    · rw [if_neg e]; show third _ _ = third _ _; rw [iu, iv]
+theorem fix_made (d : Th) : Made (fix d) := by
+  induction d with
+  | x => exact .x
+  | y => exact .y
+  | made u v iu iv =>
+    unfold fix; by_cases e : mean (fix u) = mean (fix v)
+    · rw [if_pos e]; exact iu
+    · rw [if_neg e]; exact .fire _ _ iu iv e
+theorem fix_same (d : Th) (m : Made d) : fix d = d := by
+  induction m with
+  | x => rfl
+  | y => rfl
+  | fire u v _ _ o iu iv => unfold fix; rw [iu, iv, if_neg o]
+/-- a run of firings that can take place from a thing of meaning p: each entry is made, and other to what is there -/
+def Can : List (Bool × Th) → M → Prop
+  | [], _ => True
+  | (false, v) :: l, p => Made v ∧ p ≠ mean v ∧ Can l (third p (mean v))
+  | (true, v) :: l, p => Made v ∧ mean v ≠ p ∧ Can l (third (mean v) p)
+/-- one meaning, and the view answers alike after every run of firings that can take place -/
+def OneStateMade (d e : Th) : Prop := mean d = mean e ∧ ∀ l, Can l (mean d) → W (onward l d) = W (onward l e)
+theorem to_fix (l : List (Bool × Th)) : ∀ d e : Th, Made (fix d) → OneStateMade W (fix d) (fix e) → W (fix (onward l d)) = W (fix (onward l e)) := by
+  induction l with
+  | nil => exact fun d e _ h => h.2 [] trivial
+  | cons a l ih =>
+    intro d e md h
+    obtain ⟨side, v⟩ := a
+    cases side with
+    | false =>
+      refine ih (.made d v) (.made e v) (fix_made _) ?_
+      show OneStateMade W (if _ then _ else _) (if _ then _ else _)
+      by_cases o : mean (fix d) = mean (fix v)
+      · rw [if_pos o, if_pos (h.1.symm.trans o)]; exact h
+      · rw [if_neg o, if_neg (fun k => o (h.1.trans k))]
+        exact ⟨by show third _ _ = third _ _; rw [h.1], fun k c => h.2 ((false, fix v) :: k) ⟨fix_made v, o, c⟩⟩
+    | true =>
+      refine ih (.made v d) (.made v e) (fix_made _) ?_
+      show OneStateMade W (if _ then _ else _) (if _ then _ else _)
+      by_cases o : mean (fix v) = mean (fix d)
+      · rw [if_pos o, if_pos (o.trans h.1)]; exact ⟨rfl, fun _ _ => rfl⟩
+      · rw [if_neg o, if_neg (fun k => o (k.trans h.1.symm))]
+        exact ⟨by show third _ _ = third _ _; rw [h.1], fun k c => h.2 ((true, fix v) :: k) ⟨fix_made v, o, c⟩⟩
+/-- **The one demand, asked only of made things and of firings that can take place.** -/
+structure GoesWithTurnsMade : Prop where
+  second : ∀ c u v, Made c → Made u → Made v → mean u ≠ mean v → OneStateMade W (turned c (.made u v)) (.made (turned c u) (turned c v))
+  first : ∀ c u v, Made c → Made u → Made v → mean u ≠ mean v → OneStateMade W (turnedFirst c (.made u v)) (.made (turnedFirst c u) (turnedFirst c v))
+theorem turn_ne (c : M) {p r : M} (o : p ≠ r) : (if p = c then p else third p c) ≠ (if r = c then r else third r c) := by
+  revert o; cases c <;> cases p <;> cases r <;> decide
+theorem turn_ne' (c : M) {p r : M} (o : p ≠ r) : (if p = c then p else third c p) ≠ (if r = c then r else third c r) := by
+  revert o; cases c <;> cases p <;> cases r <;> decide
+theorem goes_fix (h : GoesWithTurnsMade W) : GoesWithTurns (fun d => W (fix d)) := by
+  have ft : ∀ c d, fix (turned c d) = turned (fix c) (fix d) := fun c d => by
+    unfold turned; rw [fix_mean, fix_mean]
+    by_cases e : mean d = mean c
+    · rw [if_pos e, if_pos e]
+    · rw [if_neg e, if_neg e]; show (if _ then _ else _) = _; rw [if_neg (by rw [fix_mean, fix_mean]; exact e)]
+  have ft' : ∀ c d, fix (turnedFirst c d) = turnedFirst (fix c) (fix d) := fun c d => by
+    unfold turnedFirst; rw [fix_mean, fix_mean]
+    by_cases e : mean d = mean c
+    · rw [if_pos e, if_pos e]
+    · rw [if_neg e, if_neg e]; show (if _ then _ else _) = _; rw [if_neg (by rw [fix_mean, fix_mean]; exact fun k => e k.symm)]
+  have fm : ∀ u v, mean u ≠ mean v → fix (.made u v) = .made (fix u) (fix v) := fun u v o => by
+    show (if _ then _ else _) = _; rw [if_neg (by rw [fix_mean, fix_mean]; exact o)]
+  have mt : ∀ c d, mean (turned c d) = if mean d = mean c then mean d else third (mean d) (mean c) := fun c d => by unfold turned; split <;> rfl
+  have mt' : ∀ c d, mean (turnedFirst c d) = if mean d = mean c then mean d else third (mean c) (mean d) := fun c d => by unfold turnedFirst; split <;> rfl
+  constructor
+  · intro c u v o
+    have o2 : mean (turned c u) ≠ mean (turned c v) := by rw [mt, mt]; exact turn_ne _ o
+    have k := h.second (fix c) (fix u) (fix v) (fix_made c) (fix_made u) (fix_made v) (by rw [fix_mean, fix_mean]; exact o)
+    rw [← fm u v o, ← ft, ← ft, ← ft, ← fm _ _ o2] at k
+    exact ⟨by rw [← fix_mean, k.1, fix_mean], fun l => to_fix W l _ _ (fix_made _) k⟩
+  · intro c u v o
+    have o2 : mean (turnedFirst c u) ≠ mean (turnedFirst c v) := by rw [mt', mt']; exact turn_ne' _ o
+    have k := h.first (fix c) (fix u) (fix v) (fix_made c) (fix_made u) (fix_made v) (by rw [fix_mean, fix_mean]; exact o)
+    rw [← fm u v o, ← ft', ← ft', ← ft', ← fm _ _ o2] at k
+    exact ⟨by rw [← fix_mean, k.1, fix_mean], fun l => to_fix W l _ _ (fix_made _) k⟩
+theorem onward_made (l : List (Bool × Th)) : ∀ d, Made d → Can l (mean d) → Made (onward l d) := by
+  induction l with
+  | nil => exact fun d m _ => m
+  | cons a l ih =>
+    intro d m c
+    obtain ⟨side, v⟩ := a
+    cases side with
+    | false => exact ih _ (.fire _ _ m c.1 c.2.1) c.2.2
+    | true => exact ih _ (.fire _ _ c.1 m c.2.1) c.2.2
+/-- **12b. One demand is enough, asked only of what can be made.** -/
+theorem any_view_made (h : GoesWithTurnsMade W) (u v u' v' : Th) (md : Made (.made u v)) (me : Made (.made u' v'))
+    (a : mean (.made u v) = mean (.made u' v')) (b : rd (.made u v) = rd (.made u' v')) : OneStateMade W (.made u v) (.made u' v') := by
+  refine ⟨a, fun l c => ?_⟩
+  have k := (any_view (fun d => W (fix d)) (goes_fix W h) u v u' v' md me a b).2 l
+  have k' : W (fix (onward l (.made u v))) = W (fix (onward l (.made u' v'))) := k
+  rw [fix_same _ (onward_made l _ md c), fix_same _ (onward_made l _ me (by rw [← a]; exact c))] at k'; exact k'
+end AnyView
+/-! ## How many such readings there are -/
+namespace Reading
+variable {R : Reading}
+/-- **13. The sign is read everywhere or nowhere.** If one [u, v] is read like its [v, u], then all made things with one meaning are read alike. -/
+theorem sign_all_or_none (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (.made u v)) (me : Made (.made v u)) (o : mean u ≠ mean v)
+    (same : R.say (.made u v) = R.say (.made v u)) (d d' e e' : Th) (m1 : Made (.made d e)) (m2 : Made (.made d' e')) (a : mean (.made d e) = mean (.made d' e')) :
+    R.say (.made d e) = R.say (.made d' e') := by
+  have hb := back_carries h h'
+  have kb := back_keeps h h'
+  have sv : ∀ u v, Made (.made u v) → R.say (.made u v) = (val (R.back h h') (mean (.made u v)) (rd (.made u v))).1.1 := fun u v m => by
+    rw [(copy h h' _ m).2 _ _ rfl, only_meaning_and_sign hb kb _ m]
+  -- one meaning whose two signs are read alike
+  have one : ∃ p, val (R.back h h') p false = val (R.back h h') p true := by
+    refine ⟨mean (.made u v), ?_⟩
+    have mm : mean (.made v u) = mean (.made u v) := by show third _ _ = third _ _; revert o; cases mean u <;> cases mean v <;> decide
+    have rr : rd (.made v u) = !rd (.made u v) := by
+      show xor (xor _ _) (sign _ _) = !(xor (xor _ _) (sign _ _)); revert o; cases rd u <;> cases rd v <;> cases mean u <;> cases mean v <;> decide
+    have k := back_ext h h' (s := val _ _ _) (t := val _ _ _) ((sv u v md).symm.trans (same.trans (sv v u me)))
+    rw [mm, rr] at k
+    cases r : rd (.made u v) <;> rw [r] at k
+    · exact k
+    · exact k.symm
+  obtain ⟨p, hp⟩ := one
+  have spread : ∀ r, p ≠ r → val (R.back h h') (third p r) false = val (R.back h h') (third p r) true := fun r n => by
+    have t1 := table hb kb p r n false false
+    have t2 := table hb kb p r n true false
+    rw [hp] at t1
+    have k := t1.symm.trans t2
+    revert k; cases sign p r
+    · exact fun k => k
+    · exact fun k => k.symm
+  have all : ∀ q, val (R.back h h') q false = val (R.back h h') q true := fun q => by
+    have w1 := spread; revert hp w1; cases p <;> cases q <;> intro hp w1 <;>
+      first | exact hp | exact w1 .x (by decide) | exact w1 .y (by decide) | exact w1 .z (by decide)
+  rw [sv d e m1, sv d' e' m2, a]
+  have w := all (mean (.made d' e'))
+  cases rd (.made d e) <;> cases rd (.made d' e') <;> first | rfl | rw [w]
+/-- **14.** If the start item x is read like a made thing of the other sign, no sign is read at all. So where the sign is read, x is read like the made things of its own sign, or it is
+read apart from all. (For y the same with the names changed.) -/
+theorem start_item (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (.made u v)) (a : mean (.made u v) = .x) (b : rd (.made u v) = true)
+    (same : R.say .x = R.say (.made u v)) : R.say (.made .x .y) = R.say (.made .y .x) := by
+  have m1 : Made (.made (.made u v) .y) := .fire _ _ md .y (by rw [a]; decide)
+  have m2 : Made (.made .y .x) := .fire _ _ .y .x (by decide)
+  have k : R.say (.made .x .y) = R.say (.made (.made u v) .y) := by show R.op (R.say .x) _ = R.op (R.say (.made u v)) _; rw [same]
+  rw [k]
+  refine made_things_alike h h' _ _ _ _ m1 m2 ?_ ?_
+  · show third (mean (.made u v)) .y = _; rw [a]; rfl
+  · show xor (xor (rd (.made u v)) false) (sign (mean (.made u v)) .y) = _; rw [a, b]; rfl
+end Reading
+/-- the four: the meaning alone; with made or not; with the sign; with both -/
+def two (withSign withMade : Bool) : Reading where
+  S := M × Bool × Bool
+  m := fun s => s.1
+  op := fun s t => (third s.1 t.1, withSign && xor (xor s.2.1 t.2.1) (sign s.1 t.1), withMade)
+  m_op := fun _ _ _ => rfl
+  X := (.x, false, false)
+  Y := (.y, false, false)
+  mX := rfl
+  mY := rfl
+/-- **15.** Each of the four meets the demand, and they are four. -/
+theorem four_readings (i j : Bool) : (two i j).Carries ∧ (two i j).CarriesFirst ∧
+    (((two i j).say (.made .x .y) = (two i j).say (.made .y .x)) ↔ i = false) ∧ (((two i j).say .x = (two i j).say (.made .y (.made .x .y))) ↔ j = false) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rintro ⟨c, g, g'⟩ ⟨s, e, e'⟩ ⟨t, f, f'⟩ o
+    revert o; cases c <;> cases s <;> cases t <;> first | exact fun o => absurd rfl o | (intro _; cases i <;> cases j <;> cases g <;> cases e <;> cases f <;> rfl)
+  · rintro ⟨c, g, g'⟩ ⟨s, e, e'⟩ ⟨t, f, f'⟩ o
+    revert o; cases c <;> cases s <;> cases t <;> first | exact fun o => absurd rfl o | (intro _; cases i <;> cases j <;> cases g <;> cases e <;> cases f <;> rfl)
+  · cases i <;> cases j <;> first | exact ⟨fun _ => rfl, fun _ => rfl⟩ | exact ⟨fun k => Bool.noConfusion (congrArg (fun p : M × Bool × Bool => p.2.1) k), fun k => Bool.noConfusion k⟩
+  · cases i <;> cases j <;> first | exact ⟨fun _ => rfl, fun _ => rfl⟩ | exact ⟨fun k => Bool.noConfusion (congrArg (fun p : M × Bool × Bool => p.2.2) k), fun k => Bool.noConfusion k⟩
 end TwoIsForced
 #print axioms TwoIsForced.Reading.round
 #print axioms TwoIsForced.Reading.table
@@ -403,3 +645,9 @@ end TwoIsForced
 #print axioms TwoIsForced.Reading.made_things_alike
 #print axioms TwoIsForced.it_meets_both
 #print axioms TwoIsForced.first_favours_a_side
+#print axioms TwoIsForced.state_lasts
+#print axioms TwoIsForced.any_view
+#print axioms TwoIsForced.any_view_made
+#print axioms TwoIsForced.Reading.sign_all_or_none
+#print axioms TwoIsForced.Reading.start_item
+#print axioms TwoIsForced.four_readings
