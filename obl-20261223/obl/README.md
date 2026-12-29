@@ -498,7 +498,9 @@ Step 29 put in that the state is a pairing of ends: each end has one partner. St
 - **In .obl** (`50-Pairing`, 112 claims, by the compiler): the eight ends as words on four wires and their two kinds; the four questions; that every two of them are silent; and each of the 28 lines, a question between unlike ends and a turn between like ends, with one of the four it is other to.
 - **Counted** (`pairing_checks.py`). Full states whose charges are all even, on N + N ends: 1, 2 and 6 for N = 1, 2 and 3, all of them pairings. For N = 4: 30, of which 24 are pairings and 6 have no line, none in between. Among these, a state has no line exactly when it forces the Y on the four exterior ends, and exactly when it forces the Y on the four interior ends. With all charges, and true otherness, there are 2, 6, 30 and 270 full states of questions. For N = 4 they force 0, 1, 3 or 4 lines (54, 96, 96 and 24 states).
 
-**So lines make a pairing, from any state that forces the fusion of all ends.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back. This takes the place of what step 29 put in, for those states.
+**The other full states** (`two_kinds`, `ask_allEnds`, `pairing_kind`, with true otherness). The fusion of all ends is a question, other exactly to the charges on an odd number of ends (`allEnds_reads`). So a full state either forces it, and then all its charges are even, or it leaves it free, and then exactly half its charges are odd. Asking that one question brings any full state to the pairing kind. The states of the pairing kind are exactly the full states that force it (`pairing_kind`), so the results above are about them. Counted: for each state of the pairing kind there are 2^(N−1) of the other kind (2, 6, 30, 270 = 1, 2, 6, 30 times 1 + 2^(N−1), N = 1 to 4).
+
+**So lines make a pairing, from any state that forces the fusion of all ends, and every full state is one question away from that kind.** Answering a question on four ends of one kind, such as Y, takes the partners of those ends away. Asking lines gives them back.
 
 ## The full state is F22's state
 

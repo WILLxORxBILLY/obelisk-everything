@@ -13,6 +13,10 @@ add c), for any form where charges add and `other` adds (Bil):
   questions; in a state of questions a line is always between unlike ends.
 - On 4 + 4 ends there is a full state of questions with no line at all (S8_full, S8_no_line, comb_questions). It is reached by
   asking its four questions, from any such full state (S8_reached); the first is the Y on the four exterior ends.
+- All charges, with true otherness (tB: on a and b ends sharing c, other when a b + c is odd). The fusion of all ends is
+  other exactly to the charges on an odd number of ends (allEnds_reads). So every full state forces it, and then all its
+  charges are even, or half its charges are odd (two_kinds); asking it brings any full state to the pairing kind
+  (ask_allEnds); and the full states of the model above are exactly the full states that force it (pairing_kind).
 So lines make a pairing; a forced question on four ends of one kind leaves its ends no partner. (A pairing can also be reached
 by asking questions on more ends.) With ../obl/50-Pairing.obl and pairing_checks.py. -/
 set_option autoImplicit false
@@ -309,6 +313,101 @@ theorem S8_reached {F : E → Prop} (hF : full (ends 8) (supp 8) F) : ∀ x, ask
   · intro c hc; simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
     refine ⟨g_supp c hc, ?_⟩; rcases hc with rfl | rfl | rfl | rfl <;> decide
   · decide
+/-! All charges, with true otherness. Two charges on a and b ends, sharing c, are other when a b + c is odd (step 32 for
+products of ends; eB is the case where a or b is even) -/
+def tB (P : Nat) (x y : E) : Bool := xor (par P x && par P y) (eB P x y)
+def endsT (P : Nat) : Bil E where
+  add := eAdd
+  zero := fun _ => false
+  B := tB P
+  assoc := (ends P).assoc
+  comm := (ends P).comm
+  zero_add := (ends P).zero_add
+  add_self := (ends P).add_self
+  B_add := fun a b c => by
+    have h1 : par P (eAdd a b) = xor (par P a) (par P b) := par_xor P a b
+    have h2 : eB P (eAdd a b) c = xor (eB P a c) (eB P b c) := (ends P).B_add a b c
+    simp only [tB]; rw [h1, h2]
+    generalize par P a = p; generalize par P b = q; generalize par P c = r; generalize eB P a c = u; generalize eB P b c = w
+    revert p q r u w; decide
+  B_symm := fun a b => by simp only [tB]; rw [show eB P a b = eB P b a from (ends P).B_symm a b, Bool.and_comm]
+/-- The fusion of all ends -/
+def allEnds (P : Nat) : E := fun i => decide (i < P)
+theorem par_allEnds : ∀ N, par (2 * N) (allEnds (2 * N)) = false
+  | 0 => rfl
+  | N + 1 => by
+    rw [show 2 * (N + 1) = 2 * N + 1 + 1 by omega]; simp only [par]
+    rw [par_congr (2 * N) (allEnds (2 * N + 1 + 1)) (allEnds (2 * N)) (fun i hi => by simp [allEnds]; omega), par_allEnds N]
+    simp only [allEnds, decide_eq_true (show 2 * N < 2 * N + 1 + 1 by omega), decide_eq_true (show 2 * N + 1 < 2 * N + 1 + 1 by omega)]
+    rfl
+/-- **The fusion of all ends is other exactly to the charges on an odd number of ends** (allEnds_reads) -/
+theorem allEnds_reads (N : Nat) (x : E) : tB (2 * N) (allEnds (2 * N)) x = par (2 * N) x := by
+  simp only [tB, par_allEnds, Bool.false_and, Bool.false_xor, eB]
+  apply par_congr; intro i hi; simp [allEnds, hi]
+theorem supp_allEnds (P : Nat) : supp P (allEnds P) := fun i hi => by simp [allEnds]; omega
+theorem full_add {W : Bil E} {Cr : E → Prop} (hadd : ∀ a b, Cr a → Cr b → Cr (W.add a b)) {F : E → Prop} (hF : full W Cr F)
+    {a b : E} (ha : F a) (hb : F b) : F (W.add a b) :=
+  (hF.2 _ (hadd _ _ (hF.1 a ha) (hF.1 b hb))).2 (fun y hy => by
+    rw [W.B_add, silent W Cr hF ha hy, silent W Cr hF hb hy]; rfl)
+/-- **Every full state forces the fusion of all ends, or half its charges are odd** (two_kinds). If it forces it, all its
+charges are on an even number of ends: the states of the pairing kind. If not, it has a charge on an odd number of ends, and
+adding that one charge turns its odd charges into its even ones and back -/
+theorem two_kinds (N : Nat) {F : E → Prop} (hF : full (endsT (2 * N)) (supp (2 * N)) F) :
+    (F (allEnds (2 * N)) → ∀ x, F x → par (2 * N) x = false) ∧
+    (¬ F (allEnds (2 * N)) → ∃ o, F o ∧ par (2 * N) o = true ∧
+      ∀ y, F y → F (eAdd o y) ∧ par (2 * N) (eAdd o y) = !par (2 * N) y) := by
+  constructor
+  · intro hP x hx
+    have := silent (endsT (2 * N)) (supp (2 * N)) hF hP hx
+    have e : tB (2 * N) (allEnds (2 * N)) x = false := this
+    rwa [allEnds_reads] at e
+  · intro hP
+    have : ∃ o, F o ∧ tB (2 * N) (allEnds (2 * N)) o = true := by
+      apply Classical.byContradiction; intro hn; apply hP
+      apply (hF.2 _ (supp_allEnds _)).2; intro y hy
+      cases e : tB (2 * N) (allEnds (2 * N)) y
+      · exact e
+      · exact absurd ⟨y, hy, e⟩ hn
+    obtain ⟨o, ho, hoP⟩ := this
+    rw [allEnds_reads] at hoP
+    refine ⟨o, ho, hoP, fun y hy => ⟨full_add (W := endsT (2 * N)) (supp_add _) hF ho hy, ?_⟩⟩
+    show par (2 * N) (fun i => xor (o i) (y i)) = _
+    rw [par_xor, hoP]; simp
+/-- **One question brings any full state to the pairing kind** (ask_allEnds): asking the fusion of all ends gives a full state
+that forces it, so all its charges are even -/
+theorem ask_allEnds (N : Nat) {F : E → Prop} (hF : full (endsT (2 * N)) (supp (2 * N)) F) :
+    full (endsT (2 * N)) (supp (2 * N)) (ask (endsT (2 * N)) F (allEnds (2 * N))) ∧
+    ∀ x, ask (endsT (2 * N)) F (allEnds (2 * N)) x → par (2 * N) x = false := by
+  have hcc : (endsT (2 * N)).B (allEnds (2 * N)) (allEnds (2 * N)) = false := by
+    show tB _ _ _ = false; rw [allEnds_reads, par_allEnds]
+  have AF := ask_full (endsT (2 * N)) (supp (2 * N)) (supp_add _) hF _ (supp_allEnds _) hcc
+  refine ⟨AF, (two_kinds N AF).1 (ask_c (endsT (2 * N)) (supp (2 * N)) (supp_zero _) hF _)⟩
+/-- **The states of the pairing kind are the full states that force the fusion of all ends** (pairing_kind): a state is full
+with `other` = an odd number of shared ends exactly when it is full with true otherness and forces the fusion of all ends.
+So everything above about ends is about those states -/
+theorem pairing_kind (N : Nat) (F : E → Prop) :
+    full (ends (2 * N)) (supp (2 * N)) F ↔ (full (endsT (2 * N)) (supp (2 * N)) F ∧ F (allEnds (2 * N))) := by
+  have tB_even : ∀ x y, par (2 * N) y = false → tB (2 * N) x y = eB (2 * N) x y := fun x y h => by
+    simp only [tB, h, Bool.and_false, Bool.false_xor]
+  have eB_self : ∀ x, eB (2 * N) x x = par (2 * N) x := fun x => by
+    simp only [eB]; apply par_congr; intro i _; cases x i <;> rfl
+  have eB_all : ∀ y, eB (2 * N) y (allEnds (2 * N)) = par (2 * N) y := fun y => by
+    simp only [eB]; apply par_congr; intro i hi; simp [allEnds, hi]
+  constructor
+  · intro hF
+    have ev : ∀ x, F x → par (2 * N) x = false := fun x hx => by
+      have := silent (ends (2 * N)) (supp (2 * N)) hF hx hx; rw [← eB_self]; exact this
+    refine ⟨⟨hF.1, fun x hx => ⟨fun h y hy => ?_, fun h => ?_⟩⟩, ?_⟩
+    · show tB _ x y = false; rw [tB_even x y (ev y hy)]; exact (hF.2 x hx).1 h y hy
+    · exact (hF.2 x hx).2 (fun y hy => by have := h y hy; show eB _ x y = false; rw [← tB_even x y (ev y hy)]; exact this)
+    · exact (hF.2 _ (supp_allEnds _)).2 (fun y hy => by
+        show eB _ (allEnds (2 * N)) y = false
+        rw [show eB (2 * N) (allEnds (2 * N)) y = eB (2 * N) y (allEnds (2 * N)) from (ends (2 * N)).B_symm _ _, eB_all]; exact ev y hy)
+  · intro ⟨hF, hP⟩
+    have ev := (two_kinds N hF).1 hP
+    refine ⟨hF.1, fun x hx => ⟨fun h y hy => ?_, fun h => ?_⟩⟩
+    · show eB _ x y = false; rw [← tB_even x y (ev y hy)]; exact (hF.2 x hx).1 h y hy
+    · exact (hF.2 x hx).2 (fun y hy => by have := h y hy; show tB _ x y = false; rw [tB_even x y (ev y hy)]; exact this)
 end Pairing
 #print axioms Pairing.ask_full
 #print axioms Pairing.reached
@@ -322,3 +421,6 @@ end Pairing
 #print axioms Pairing.S8_full
 #print axioms Pairing.S8_no_line
 #print axioms Pairing.S8_reached
+#print axioms Pairing.two_kinds
+#print axioms Pairing.ask_allEnds
+#print axioms Pairing.pairing_kind

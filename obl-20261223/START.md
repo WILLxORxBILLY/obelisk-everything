@@ -66,6 +66,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 43. Step 31's law is derived (`checks/Law.lean`): it is what asking does to a table of amounts, from the sign rules of `word` alone, and .obl's words over n wires obey those rules. Row 31 of the table has nothing left that is not from .obl.
 44. The price of order is forced (`checks/Order.lean`): any sign rule that adds up, whose two orders differ by otherness, with the swap and the mark as questions, is `left` = u₂·v₁ (`change` of the mark of u and the swap of v) up to the signs of words, and it fixes which charges are questions. Row 1 to 5 of the table has nothing left that is not from .obl, apart from step 7's choice that the swap and the mark are questions.
 45. If the next act is a function of the trace, the state of F22 fixes it and the next state, and the states of F22 are the least machine that does it (`checks/Next.lean`, with Obl.lean's `least_state`). That the act is a function of the trace is still A2. Left to a formulation (F12): the need that picks the act.
+46. Every full state on ends either forces the fusion of all ends, and then all its charges are even (the pairing kind of item 36), or has exactly half its charges odd and is one question away from that kind (`checks/Pairing.lean`: `two_kinds`, `ask_allEnds`, `pairing_kind`). For each state of the pairing kind there are 2^(N−1) of the other kind (counted, N = 1 to 4).
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 

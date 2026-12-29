@@ -42,7 +42,9 @@ for N in (1,2,3,4):
     for S in F: k=sum(l in S for l in L); dist[k]=dist.get(k,0)+1
     ev=[S for S in F if ALL in S]
     print(f'{N} + {N} ends, all charges: {len(F)} full states of questions; lines forced: {dict(sorted(dist.items()))};',
-          f'{len(ev)} force the fusion of all ends, all their charges even:',all(all(pc(x)%2==0 for x in S) for S in ev))
+          f'{len(ev)} force the fusion of all ends, all their charges even:',all(all(pc(x)%2==0 for x in S) for S in ev),
+          f'| the others are 2^(N-1) times as many: {len(F)-len(ev)} =',2**(N-1)*len(ev),len(F)-len(ev)==2**(N-1)*len(ev),
+          '| each other one has exactly half its charges odd:',all(sum(pc(x)%2 for x in S)*2==len(S) for S in F if ALL not in S))
 # 1. the full states whose charges are all even, for 1 to 4 ends of each kind
 for N in (1,2,3,4):
     F=full_states(N); L=lines(N)
