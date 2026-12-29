@@ -21,3 +21,9 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [Theorem and scope](RETURN.md) · [table closure](Return.lean) and [4 reports](logs/Return.log) · [equivalence](Exact.lean) and [7 reports](logs/Exact.log) · [clean replay](logs/return.txt) with `python3 -IB verify.py Exact`. The [independence argument](PROBES.md) and [enumeration](probes.py) with [output](logs/probes.txt) are separate. Run `python3 -IB probes.py`.
 
 [Native examples](native/ROUND.md) · [program](native/Round.obl) · [receipt](native/Round.json) · [certificate](native/Round.cert.lean) and [85 reports](native/Round.lean.log) · [bridge](native/RoundRows.lean) and [7 reports](native/RoundRows.lean.log) · [log](native/round.log). Use the same native command with `native/round.py`. All 22 judgments passed and 22 individual reversals failed. The same raw export limitation applies.
+
+## Symmetry and recovery
+
+[Two answers per meaning](BINARY.md) · [proof](Binary.lean) with [15 reports](logs/Binary.log) · [isolated replay](logs/binary.txt). [All ternary classes](CENSUS.md) · [enumeration](census.py) and [output](logs/census.txt). [Period-four counterexample](FOURTH.md) · [calculation](fourth.py) and [output](logs/fourth.txt). Run `python3 -IB census.py` and `python3 -IB fourth.py`. The orbit census and the comparison for minimality are a paper argument with independent finite computation.
+
+[Native witness and scope](native/FOURTH.md) · [source](native/Fourth.obl) · [receipt](native/Fourth.json) · [certificate](native/Fourth.cert.lean) and [38 reports](native/Fourth.lean.log) · [bridge](native/FourthRows.lean) and [8 reports](native/FourthRows.lean.log) · [log](native/fourth.log). Use the native command above with `native/fourth.py`. All 18 judgments passed and 18 individual reversals failed. The same raw export limitation applies.

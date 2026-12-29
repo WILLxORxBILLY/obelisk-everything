@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+9760e115bc6e58ffa58eeaaa2039006c4edd631834bf48eb182d7e3ca485f635  Fourth.obl
+1d7a925b9ead2a70a0b3980b2228ef3caaad5ee0069ab4935ec5434b17cfd8fc  Fourth.json
+Fourth exit 0. 18 judgments. All 18 single reversals returned 2 at the changed index.
+c2a4659a960bbf27d98d8de6090bf8fd6983291b314637805596d321753602d6  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+787de845f3b1828d168c5a423fa87e768d67f112152fa0d0d1d90b2244adadd2  Fourth.cert.lean
+e8d25de1225d831354ca5823ad70fb6571010aa3f735038c5852eb060b738f23  Fourth.lean.log
+Lean exit 0 for FourthCert. 38 axiom reports, all standard or empty.
+(Y*X)*Y = X01. Y*(X*Y) = X00. Y*((Y*X)*Y) = Z10, while Y*X = Z11.
+Y on the left X00 Z11 X11 Z00 X00
+Y on the right X00 Z00 X11 Z10 X00
+18b6caf22590b73c790a6aea0bef2248339a35136dd30b1a189b652edd158af0  FourthRows.lean
+7f98f257a0fa411d1d68f34d8ea0f6f4cbd3521a2251f272e9417bc56a39290d  FourthRows.lean.log
+Lean exit 0 for FourthRows. 8 axiom reports, all standard or empty.
+PASS

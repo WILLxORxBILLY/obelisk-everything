@@ -1,0 +1,75 @@
+# X,Y are the only seeds. The profile Z is made in either order.
+model Fourth {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+A = turn(X,Y)
+B = turn(Y,X)
+holdY = turn(Y,Y)
+L = turn(Y,A)
+R = turn(B,holdY)
+backA = turn(L,Y)
+backB = turn(Y,R)
+case roots = [L,R]
+case returns = [backA,backB]
+read rootX = compare(Y,roots)
+read rootY = compare(X,roots)
+read zero = compare(I,roots)
+prove force(zero,0,rootX,1)
+prove force(zero,0,rootY,0)
+prove force(zero,0,compare(X,returns),1)
+prove force(zero,0,compare(Y,returns),1)
+read hold = [compare(Y,Y)]
+prove force([0],0,hold,0)
+
+# Use the relative signs of the ordered products of the selected
+# representatives for each ordered pair of meanings.
+word qX = word("iX")
+word qY = word("iZ")
+word qZ = enact(qX,qY)
+xy = enact(enact(qX,qY,enact(qZ,"inv")),"sign")
+yx = enact(enact(qY,qX,enact(qZ,"inv")),"sign")
+yz = enact(enact(qY,qZ,enact(qX,"inv")),"sign")
+zy = enact(enact(qZ,qY,enact(qX,"inv")),"sign")
+read odd = [yx,xy]
+read even = [yz,zy]
+read cross = [zy,yz]
+# The two trees (Y*X)*Y and Y*(X*Y). The sign is XOR of the signs
+# at the two nodes. The last bit also adds the left child's sign.
+case first = [Y,X]
+read childOnLeft = compare(X,first)
+read sign = other(odd,cross)
+read extra = other(sign,change(odd,childOnLeft))
+prove force(zero,0,sign,0)
+prove force(childOnLeft,1,extra,1)
+prove force(childOnLeft,0,extra,0)
+refute covers([rootX,rootY,sign],extra)
+
+# Y*((Y*X)*Y) and (Y*(X*Y))*Y. Both roots above have sign zero.
+read afterSign = other(sign,odd)
+read afterExtra = other(extra,odd)
+prove force(zero,0,other(afterSign,odd),0)
+prove force(childOnLeft,1,other(afterExtra,odd),1)
+prove force(childOnLeft,0,other(afterExtra,odd),0)
+
+# Four successive turns by Y on X. Two rows, actor on left and
+# actor on right. The target alternates X,Z. Actor bits are zero.
+p1 = turn(Y,X)
+p2 = turn(Y,p1)
+p3 = turn(Y,p2)
+p4 = turn(Y,p3)
+case path = [p1,p2,p3,p4]
+prove force([0,1,0,1],0,compare(X,path),1)
+prove force([0,1,0,1],1,compare(X,path),0)
+prove force([0,0,0,0],0,compare(Y,path),1)
+read onRight = compare(Y,first)
+read s2 = other(odd,even)
+read t2 = other(other(odd,even),change(odd,onRight))
+read s3 = other(s2,odd)
+read t3 = other(other(t2,odd),change(s2,onRight))
+read s4 = other(s3,even)
+read t4 = other(other(t3,even),change(s3,onRight))
+prove force(zero,0,s2,1)
+prove force(zero,0,s4,0)
+prove force(zero,0,t4,0)

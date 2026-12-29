@@ -108,3 +108,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The first split and the lossless order-sensitive witness](bare/README.md) · [Sources and verification](bare/INDEX.md) · [Native computation](bare/native/README.md)
 
 [An exact four-test criterion after cyclic return](bare/RETURN.md) · [Independent counterexamples](bare/PROBES.md)
+
+[Two answers and transitive symmetry](bare/BINARY.md) · [Nine states and 38 ternary classes](bare/CENSUS.md) · [Twelve states with both fourth powers](bare/FOURTH.md)

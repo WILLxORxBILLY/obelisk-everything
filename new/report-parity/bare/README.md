@@ -42,3 +42,7 @@ None of these questions is installed as a firing law. [The least retained state]
 ## When does carrying follow?
 
 [Four tests after cyclic return](RETURN.md) give a necessary and sufficient criterion at the bare pair. [All four are independent](PROBES.md). [The native examples](native/ROUND.md) show why even cyclic return and access to the quaternionic sign leave a genuine question.
+
+## How small can a symmetric counterexample be?
+
+With recovery of either maker, [two answers per meaning](BINARY.md) already suffice for a positive theorem if the symmetries act transitively on meanings. The first possible failure then has **nine reached states**. Even imposing full symmetry, order distinction and cyclic return leaves [one nine-state class](CENSUS.md) in which every actor fails. Requiring fourth powers on both sides while dropping cyclic return gives a different [sharp twelve-state example](FOURTH.md). Its [native witness](native/FOURTH.md) uses only the two seeds as inputs.
