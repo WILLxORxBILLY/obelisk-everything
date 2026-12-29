@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Which distinctions must survive?](obligations/README.md)** A system can force 18 pairs apart without forcing a single nonconstant report. [Native turns](obligations/Two.obl)
+
 **[Does preservation force irreversible progress?](preserve/README.md)** For finitely many answers, preserving every distinction between continuations guarantees an undo. [Lean proof](preserve/Return.lean)
 
 **[What forces progress?](progress/README.md)** [Every four-step block can recur](progress/Blocks.md) · [What a fixed schedule can learn](progress/Backward.md) · [When the observer can count safely](progress/Learning.md)

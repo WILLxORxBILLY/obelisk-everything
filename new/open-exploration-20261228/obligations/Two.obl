@@ -1,0 +1,38 @@
+# Two planes with named request components ab and cde. e=c+d, z=a+c.
+model Planes {
+ port [a,b,c,d,e,z]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,1],[0,0,0,1,1,0],[0,0,1,0,1,1],[0,0,1,1,0,1],[0,1,0,1,1,0]]
+}
+u = turn(b,z)
+v = turn(a,u)
+s = turn(d,z)
+t = turn(c,s)
+case rows = [z,s,t,u,turn(d,u),turn(c,turn(d,u)),v,turn(d,v),turn(c,turn(d,v))]
+read aa = compare(a,rows)
+read bb = compare(b,rows)
+read cc = compare(c,rows)
+read dd = compare(d,rows)
+read ee = compare(e,rows)
+read planeone = [aa,bb]
+read planetwo = [cc,dd]
+refute covers(planeone,planetwo)
+refute covers(planetwo,planeone)
+prove covers(planetwo,ee)
+prove force(aa,0,bb,1)
+prove force(cc,0,dd,1)
+prove force(bb,1,dd,"free")
+case nexta = [turn(a,z),turn(a,s),turn(a,t),turn(a,u),turn(a,turn(d,u)),turn(a,turn(c,turn(d,u))),turn(a,v),turn(a,turn(d,v)),turn(a,turn(c,turn(d,v)))]
+prove covers(planeone,[compare(a,nexta),compare(b,nexta)])
+prove covers(planetwo,[compare(c,nexta),compare(d,nexta)])
+case nextb = [turn(b,z),turn(b,s),turn(b,t),turn(b,u),turn(b,turn(d,u)),turn(b,turn(c,turn(d,u))),turn(b,v),turn(b,turn(d,v)),turn(b,turn(c,turn(d,v)))]
+prove covers(planeone,[compare(a,nextb),compare(b,nextb)])
+prove covers(planetwo,[compare(c,nextb),compare(d,nextb)])
+case nextc = [turn(c,z),turn(c,s),turn(c,t),turn(c,u),turn(c,turn(d,u)),turn(c,turn(c,turn(d,u))),turn(c,v),turn(c,turn(d,v)),turn(c,turn(c,turn(d,v)))]
+prove covers(planeone,[compare(a,nextc),compare(b,nextc)])
+prove covers(planetwo,[compare(c,nextc),compare(d,nextc)])
+case nextd = [turn(d,z),turn(d,s),turn(d,t),turn(d,u),turn(d,turn(d,u)),turn(d,turn(c,turn(d,u))),turn(d,v),turn(d,turn(d,v)),turn(d,turn(c,turn(d,v)))]
+prove covers(planeone,[compare(a,nextd),compare(b,nextd)])
+prove covers(planetwo,[compare(c,nextd),compare(d,nextd)])
+case nexte = [turn(e,z),turn(e,s),turn(e,t),turn(e,u),turn(e,turn(d,u)),turn(e,turn(c,turn(d,u))),turn(e,v),turn(e,turn(d,v)),turn(e,turn(c,turn(d,v)))]
+prove covers(planeone,[compare(a,nexte),compare(b,nexte)])
+prove covers(planetwo,[compare(c,nexte),compare(d,nexte)])

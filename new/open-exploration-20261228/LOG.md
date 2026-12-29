@@ -104,3 +104,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 19 · No preserving exception for a repeated product
 
 [Majority antichain](preserve/Antichain.md). A display can be unchanged and all future displays still attainable while pairs of specified continuations split and merge. One batch by a chosen probe converts the preservation question into inclusion of two integer intervals with the same finite size. Lean checks the full assertion against the archived update and majority view. This resolves a possible confusion with section 16, where preservation counted available displays and allowed different ways to produce them.
+
+## 20 · Compulsory differences need not give a compulsory report
+
+[Two planes and nine states](obligations/README.md). The register makes the target a parameter. A stronger challenge comes from gamma-necessity-01a2913b, whose free-turn proof forces all comparisons from liveness and reuse on connected wiring. Keeping both requirements with two different components produces two incomparable minimum records. Even the relabeling objection fails since an edge and a triangle are structurally distinguishable. The exact 18 forced pairs have no nonconstant common report. Next isolate the general classification and what is forced by a continuing history itself.
