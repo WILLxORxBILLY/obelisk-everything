@@ -12,6 +12,8 @@
 
 **Interruption theorem** · [Which records survive an untimed turn?](persistence/README.md) · [17-page proof](persistence/Persistence.pdf) · [Full return and 293 questions](persistence/witness.py) · [Verification](persistence/Replay.md)
 
+**The missing obligation** · [Can Obelisk force the 293 tests?](obligation/README.md) · [24-page proof](obligation/Obligation.pdf) · [Eight-test obstruction](obligation/pairs/README.md) · [Verification](obligation/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
