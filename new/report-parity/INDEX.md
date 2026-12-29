@@ -156,3 +156,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The linear space determined by the positive triangles and its one possible extra bit](before/ENVELOPE.md)
 
 [Positive representability even when new probes can act](before/SEPARATE.md)
+
+[How to read the extra bit and why even three adaptive questions fail](before/QUESTIONS.md) · [Native four-question decoder](before/native/SEVEN.md)

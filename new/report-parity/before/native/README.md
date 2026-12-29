@@ -49,3 +49,5 @@ The [shared runner](../../six/native/replay.py) checks 12, 13 and 6 native judgm
 [grown]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/firing/Grown.lean
 [six]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/6bbd32ebc81cd56094c8c0254668a35af5eada3d/new/open-exploration-20261228/dependence/README.md
 [rank]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/351636c7c76e6db2618cad3bf2e1f4552727a48c/new/entropy-geometric-frontier-20261228/sweep/rank/README.md
+
+[Seven old names and the new actor X](SEVEN.md) give an example where four questions are necessary even under adaptive access.

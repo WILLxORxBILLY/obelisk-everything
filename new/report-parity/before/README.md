@@ -31,3 +31,5 @@ The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obel
 [One possible extra bit](ENVELOPE.md) comes from the triangles themselves. Form a binary vector space using just their equations. Its dimension is either the rank of the comparison table or one larger on each connected finite start with an edge. This pinpoints when an extra test can respect every positive construction equality yet split an unrestricted query equality.
 
 [Can new actors disguise an impossible product?](SEPARATE.md) A fixed old query has a positive representative on every enlargement exactly when it has one old positive construction with the same parity. Alongside the original test, one extra probe suffices on connected starts and two in general. Different formulas on different extensions give no escape.
+
+[The eighth probe](native/SEVEN.md) can be recovered from the seven-position path using four old answers and Boolean operations. [No adaptive three-question strategy](QUESTIONS.md) suffices, even with arbitrary linear tests.

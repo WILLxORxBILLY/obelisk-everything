@@ -1,0 +1,13 @@
+# The eighth probe
+
+Take the path $A,B,C,D,E,F,G$ with comparison positive exactly between neighbours. Add $X$ next to $G$. [Seven.obl](Seven.obl) supplies the enlarged table and constructs two banks. [SevenRows.lean](SevenRows.lean) uses the archived dictionary and the old principal block to check their contents. The 28 old and 36 enlarged attainable masks are exactly the nonempty consecutive intervals. In both cases a list of positive products makes them and all positive products stay in the list.
+
+* **On the 28.** The original seven answers separate the intervals. Therefore they determine $X$. The program computes its bit from just the four old answers $D,E,F,G$. Of all subsets of the seven individual seed questions, only these four succeed with at most four questions, by [exhaustive enumeration](seven.py).
+* **On the original seven seeds alone.** Every old XOR query has even total response on $A,C,E,G$, since their row sum vanishes. The $X$ column has odd total. The bridge also checks all 128 masks. Thus no single old XOR query gives the new answer, even on the seven seeds.
+* **On the two queries $A$ and $C+E+G$.** Both have charge one. Their answers on the old names are identical, positive at $B$ alone. The latter also answers positively at $X$. Once $X$ can act, its extra opportunities still yield no positive construction with that latter row. All 37 rows of the extended bank, including the missing query, are distinct.
+
+To understand the decoder, put the seven edges in order on eight sites. Each interval gives a pair of endpoints. Old answers are differences between successive endpoint indicators. Taking suffix XORs of $D,E,F,G$ compares four site indicators to the last site. If that last site is in the pair, at least three of these differences are one. If absent, at most two are one. The native `decoder` computes “at least three” by XORing the four triple products and the product of all four bits, using `other` and `change`. [The query bound](../QUESTIONS.md) also allows arbitrary adaptive XOR tests.
+
+## Replay
+
+Use `python3 -IB seven.py /path/to/kernel /path/to/obelisk-lang | diff -u seven.log -` with the same build as the [other experiments](README.md). [Native receipt](Seven.json) · [certificate](Seven.cert.lean) · [replay](seven.log). All nine judgments and nine single reversals behaved as required. The export needed the same removal of the unused `StandardComplexity` import. The certificate and bridge give 40 and 6 dependency reports respectively. The smallest fixed subset test is in Python. The general decision tree lower bound uses a separate Lean module.

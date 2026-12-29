@@ -1,0 +1,111 @@
+# Compare the old seven-port path before and after adding X at G.
+model Seven {
+  port [A,B,C,D,E,F,G,X]
+  compare = [[0,1,0,0,0,0,0,0],[1,0,1,0,0,0,0,0],[0,1,0,1,0,0,0,0],[0,0,1,0,1,0,0,0],[0,0,0,1,0,1,0,0],[0,0,0,0,1,0,1,0],[0,0,0,0,0,1,0,1],[0,0,0,0,0,0,1,0]]
+}
+AB = produce(A,B)
+BC = produce(B,C)
+CD = produce(C,D)
+DE = produce(D,E)
+EF = produce(E,F)
+FG = produce(F,G)
+GX = produce(G,X)
+ABC = produce(A,BC)
+BCD = produce(B,CD)
+CDE = produce(C,DE)
+DEF = produce(D,EF)
+EFG = produce(E,FG)
+FGX = produce(F,GX)
+ABCD = produce(AB,CD)
+BCDE = produce(BC,DE)
+CDEF = produce(CD,EF)
+DEFG = produce(DE,FG)
+EFGX = produce(EF,GX)
+ABCDE = produce(AB,CDE)
+BCDEF = produce(BC,DEF)
+CDEFG = produce(CD,EFG)
+DEFGX = produce(DE,FGX)
+ABCDEF = produce(ABC,DEF)
+BCDEFG = produce(BCD,EFG)
+CDEFGX = produce(CDE,FGX)
+ABCDEFG = produce(ABC,DEFG)
+BCDEFGX = produce(BCD,EFGX)
+ABCDEFGX = produce(ABCD,EFGX)
+CEG = other(C,other(E,G))
+R = other(A,CEG)
+
+# The old seven probes separate the old positive closure.
+case reached = [A,B,C,D,E,F,G,AB,BC,CD,DE,EF,FG,ABC,BCD,CDE,DEF,EFG,ABCD,BCDE,CDEF,DEFG,ABCDE,BCDEF,CDEFG,ABCDEF,BCDEFG,ABCDEFG]
+read qa = compare(A,reached)
+read qb = compare(B,reached)
+read qc = compare(C,reached)
+read qd = compare(D,reached)
+read qe = compare(E,reached)
+read qf = compare(F,reached)
+read qg = compare(G,reached)
+read qx = compare(X,reached)
+prove perp([qa,qb,qc,qd,qe,qf,qg])
+prove covers([qa,qb,qc,qd,qe,qf,qg],qx)
+
+# Edge masks in a path have two boundary endpoints for one interval.
+# Suffix XORs compare those endpoints with the endpoint after G.
+# Among four of these bits, at least three are set exactly when G is present.
+read r3 = qg
+read r2 = other(qf,r3)
+read r1 = other(qe,r2)
+read r0 = other(qd,r1)
+read ab = change(r0,r1)
+read cd = change(r2,r3)
+read three = other(change(ab,other(r2,r3)),change(cd,other(r0,r1)))
+read decoder = other(three,change(ab,cd))
+read zero = other(qa,qa)
+prove force(zero,0,other(decoder,qx),0)
+
+# Every old XOR query gives even parity on A,C,E,G. X gives odd parity.
+case probes = [A,B,C,D,E,F,G,X]
+read annihilator = compare(R,probes)
+prove force([0,0,0,0,0,0,0,1],0,annihilator,0)
+prove force([0,0,0,0,0,0,0,1],1,annihilator,1)
+
+# Beyond the old closure, A and C+E+G agree on all seven old probes.
+case twins = [A,CEG]
+read ta = compare(A,twins)
+read tb = compare(B,twins)
+read tc = compare(C,twins)
+read td = compare(D,twins)
+read te = compare(E,twins)
+read tf = compare(F,twins)
+read tg = compare(G,twins)
+read tx = compare(X,twins)
+refute covers([ta,tb,tc,td,te,tf,tg],tx)
+prove perp([ta,tb,tc,td,te,tf,tg,tx])
+
+# With X available for firing, the closure has 36 rows. The old
+# formal query C+E+G still supplies a separate, 37th row.
+case grown = [A,B,C,D,E,F,G,X,AB,BC,CD,DE,EF,FG,GX,ABC,BCD,CDE,DEF,EFG,FGX,ABCD,BCDE,CDEF,DEFG,EFGX,ABCDE,BCDEF,CDEFG,DEFGX,ABCDEF,BCDEFG,CDEFGX,ABCDEFG,BCDEFGX,ABCDEFGX]
+case bank = [A,B,C,D,E,F,G,X,AB,BC,CD,DE,EF,FG,GX,ABC,BCD,CDE,DEF,EFG,FGX,ABCD,BCDE,CDEF,DEFG,EFGX,ABCDE,BCDEF,CDEFG,DEFGX,ABCDEF,BCDEFG,CDEFGX,ABCDEFG,BCDEFGX,ABCDEFGX,CEG]
+read ba = compare(A,bank)
+read bb = compare(B,bank)
+read bc = compare(C,bank)
+read bd = compare(D,bank)
+read be = compare(E,bank)
+read bf = compare(F,bank)
+read bg = compare(G,bank)
+read bx = compare(X,bank)
+prove perp([ba,bb,bc,bd,be,bf,bg,bx])
+
+# Invert the enlarged path table. Charge counts occupied sites and
+# occupied adjacent pairs modulo two. It is one on all 37 masks.
+read xA = other(other(bb,bd),other(bf,bx))
+read xB = ba
+read xC = other(bd,other(bf,bx))
+read xD = other(ba,bc)
+read xE = other(bf,bx)
+read xF = other(ba,other(bc,be))
+read xG = bx
+read xX = other(other(ba,bc),other(be,bg))
+read sites = other(other(other(xA,xB),other(xC,xD)),other(other(xE,xF),other(xG,xX)))
+read edges = other(other(change(xA,xB),other(change(xB,xC),change(xC,xD))),other(other(change(xD,xE),change(xE,xF)),other(change(xF,xG),change(xG,xX))))
+read charge = other(sites,edges)
+read none = other(ba,ba)
+prove force(none,0,charge,1)

@@ -15,7 +15,7 @@ The [runner](verify.py) reads the pinned Git objects in fresh directories and ch
 
 [Paths](native/README.md) · [star](native/STAR.md) · [native log](native/before.log) · [star log](native/star.log) · [rebuild](native_replay.py) · [comparison](logs/native.txt).
 
-Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH, the [pinned language build](../FIRST-SESSION.md) and the Git objects above. This rebuilds the dictionary and checks both transcripts byte for byte. All 44 native judgments pass. All 44 single reversals fail at the changed judgment. The four certificates and two bridges yield 96 dependency reports. The raw exporter exits 2 on an unused `StandardComplexity` import. The runner checks the exact removal of that import before checking the exported proofs. The examples check finite instances only.
+Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH, the [pinned language build](../FIRST-SESSION.md) and the Git objects above. This rebuilds the dictionary and checks all three transcripts byte for byte. All 53 native judgments pass. All 53 single reversals fail at the changed judgment. The five certificates and three bridges yield 142 dependency reports. The raw exporter exits 2 on an unused `StandardComplexity` import. The runner checks the exact removal of that import before checking the exported proofs. The examples check finite instances only.
 
 [Positive contexts and all implementations](DOMAIN.md) · [proof](Domain.lean) · [9 reports](logs/Domain.log) · [clean replay](logs/domain.txt). Use `Domain` in the runner above. Legality means a tree of positive pairs. This gives no priority to a pair in an actual execution.
 
@@ -26,3 +26,5 @@ Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PAT
 [Triangle presentation and probe counts](ENVELOPE.md) · [proof](Envelope.lean) · [8 reports](logs/Envelope.log) · [fresh replay](logs/envelope.txt). Use `Envelope` in the runner. The paper index bound enters the final Lean implication as an explicit hypothesis.
 
 [Testing positive representability](SEPARATE.md) · [extension search](separate.py) · [census](logs/separate.txt). The positive separation theorem uses the paper classification. The finite check independently computes all minimum separating sizes through seven names. Use `python3 -IB separate.py | diff -u logs/separate.txt -`.
+
+[The eighth probe](native/SEVEN.md) · [nine native judgments](native/Seven.obl) · [replay](native/seven.log) · [cost proof](QUESTIONS.md) · [tree lemma](Budget.lean) · [instance](FourQuestions.lean) · [fresh replay](logs/budget.txt). Run the Lean verifier with `FourQuestions` and the native runner above. The Lean files add 12 dependency reports. The two forms of the path data are compared independently by the native runner.
