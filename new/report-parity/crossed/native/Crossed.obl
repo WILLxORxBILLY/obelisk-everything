@@ -1,0 +1,161 @@
+# One plane. I, X, Z, J are profiles. The first argument of turn is
+# the actor. Lists of histories below are in chronological order.
+model Crossed {
+  port [X,Z]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+J = turn(Z,X)
+K = turn(J,X)
+case starts = [I,X,Z,J]
+read hitX = compare(X,starts)
+read hitZ = compare(Z,starts)
+read zero = compare(I,starts)
+prove perp([hitX,hitZ])
+
+# X then Z against Z then T_Z(X)=J. Read both coordinates at the end.
+case afterX = [turn(X,I),turn(X,X),turn(X,Z),turn(X,J)]
+case afterZ = [turn(Z,I),turn(Z,X),turn(Z,Z),turn(Z,J)]
+case left = [turn(Z,turn(X,I)),turn(Z,turn(X,X)),turn(Z,turn(X,Z)),turn(Z,turn(X,J))]
+case right = [turn(J,turn(Z,I)),turn(J,turn(Z,X)),turn(J,turn(Z,Z)),turn(J,turn(Z,J))]
+read leftX = compare(X,left)
+read leftZ = compare(Z,left)
+read rightX = compare(X,right)
+read rightZ = compare(Z,right)
+prove force(zero,0,other(leftX,rightX),0)
+prove force(zero,0,other(leftZ,rightZ),0)
+
+# Read the two encounters with the evolving target. Actor preparation
+# (forming J) is a different comparison and is outside this record.
+read nextZ = compare(Z,afterX)
+read nextJ = compare(J,afterZ)
+read parityL = other(hitX,nextZ)
+read parityR = other(hitZ,nextJ)
+read parityGap = other(parityL,parityR)
+prove force(zero,0,other(parityGap,hitX),0)
+prove force(hitX,1,parityGap,1)
+prove force(hitX,0,parityGap,0)
+# First mark (at least one positive comparison) agrees on all starts.
+read firstL = other(parityL,change(hitX,nextZ))
+read firstR = other(parityR,change(hitZ,nextJ))
+prove force(zero,0,other(firstL,firstR),0)
+
+# Restrict to starting target Z. Read both traces side by side.
+case finalAtZ = [turn(Z,turn(X,Z)),turn(J,turn(Z,Z))]
+read endA = compare(X,finalAtZ)
+read endB = compare(Z,finalAtZ)
+a1 = compare(X,Z)
+a2 = compare(Z,turn(X,Z))
+b1 = compare(Z,Z)
+b2 = compare(J,turn(Z,Z))
+read firstHits = [a1,b1]
+read lastHits = [a2,b2]
+read mark = other(firstHits,lastHits)
+prove force([0,0],0,endA,0)
+prove force([0,0],0,endB,1)
+prove force([0,0],0,lastHits,1)
+prove force([0,1],0,mark,0)
+prove force([0,1],1,mark,1)
+refute covers([endA,endB],mark)
+
+# On those same target histories, display parity AND the current X
+# answer. Append the same Z to both and use exactly the same read.
+read shown = change(mark,endA)
+read extra = compare(Z,finalAtZ)
+case extended = [turn(Z,turn(Z,turn(X,Z))),turn(Z,turn(J,turn(Z,Z)))]
+read extA = compare(X,extended)
+read extB = compare(Z,extended)
+read markPlus = other(mark,extra)
+read shownPlus = change(markPlus,extA)
+prove force([0,0],0,shown,0)
+prove force([0,0],0,extra,1)
+prove force([0,0],0,extA,1)
+prove force([0,0],0,extB,1)
+prove force([0,1],0,shownPlus,1)
+prove force([0,1],1,shownPlus,0)
+refute covers([endA,endB,shown],shownPlus)
+
+# X then J versus J then T_J(X)=K=Z, and a common X appended.
+case earlyL = [turn(J,turn(X,I)),turn(J,turn(X,X)),turn(J,turn(X,Z)),turn(J,turn(X,J))]
+case earlyR = [turn(K,turn(J,I)),turn(K,turn(J,X)),turn(K,turn(J,Z)),turn(K,turn(J,J))]
+case lateL = [turn(X,turn(J,turn(X,I))),turn(X,turn(J,turn(X,X))),turn(X,turn(J,turn(X,Z))),turn(X,turn(J,turn(X,J)))]
+case lateR = [turn(X,turn(K,turn(J,I))),turn(X,turn(K,turn(J,X))),turn(X,turn(K,turn(J,Z))),turn(X,turn(K,turn(J,J)))]
+prove force(zero,0,other(compare(X,earlyL),compare(X,earlyR)),0)
+prove force(zero,0,other(compare(Z,earlyL),compare(Z,earlyR)),0)
+prove force(zero,0,other(compare(X,lateL),compare(X,lateR)),0)
+prove force(zero,0,other(compare(Z,lateL),compare(Z,lateR)),0)
+
+# Supply a view of the scheduled actors. Use other to add their profiles,
+# and example 04's conjunction of the two boundary answers.
+actorL = other(X,J)
+actorR = other(J,K)
+case before = [actorL,actorR]
+case later = [other(actorL,X),other(actorR,X)]
+read viewNow = change(compare(X,before),compare(Z,before))
+read viewLater = change(compare(X,later),compare(Z,later))
+prove force([0,0],0,viewNow,0)
+prove force([0,1],0,viewLater,1)
+prove force([0,1],1,viewLater,0)
+refute covers(viewNow,viewLater)
+
+# Separate control with retained slots in composition order (Z,X).
+# Compare reads the head slot. This continuation is one braid, not a turn.
+slots = [Z,X]
+crossing = braid(slots,[0])
+crossing2 = braid(crossing,[0])
+head0 = compare(X,slots)
+head1 = compare(X,crossing)
+head2 = compare(X,crossing2)
+read slotNow = [head0,head1]
+read slotLater = [head1,head2]
+prove force([0,0],0,slotNow,1)
+refute covers(slotNow,slotLater)
+
+# Separate signed-word view. Use the real representatives of X, Z, J.
+word wx = word("X")
+word wz = word("Z")
+word wj = word("X","Z")
+word xz = enact(wx,wz)
+word zj = enact(wz,wj)
+word xj = enact(wx,wj)
+word jz = enact(wj,wz)
+word xjx = enact(xj,wx)
+word jzx = enact(jz,wx)
+word xjj = enact(xj,wj)
+word jzj = enact(jz,wj)
+sxz = enact(xz,"sign")
+szj = enact(zj,"sign")
+sxj = enact(xj,"sign")
+sjz = enact(jz,"sign")
+sxjx = enact(xjx,"sign")
+sjzx = enact(jzx,"sign")
+sxjj = enact(xjj,"sign")
+sjzj = enact(jzj,"sign")
+read signNow = [sxj,sjz]
+read signAfterX = [sxjx,sjzx]
+read signAfterJ = [sxjj,sjzj]
+prove force([0,1],0,[sxz,szj],0)
+prove force([0,1],1,[sxz,szj],1)
+prove force([0,0],0,signNow,0)
+refute covers(signNow,signAfterX)
+refute covers(signNow,signAfterJ)
+
+# The native future partition for this separate sign observation.
+# Use the eight real words with the three positive actor suffixes.
+word wi = word("I")
+word mi = enact(wj,wj)
+word mx = enact(mi,wx)
+word mz = enact(mi,wz)
+word mj = enact(mi,wj)
+case bank = [wi,wx,wz,wj,mi,mx,mz,mj]
+si = enact(wi,"sign")
+sx = enact(wx,"sign")
+sz = enact(wz,"sign")
+sj = enact(wj,"sign")
+ni = enact(mi,"sign")
+nx = enact(mx,"sign")
+nz = enact(mz,"sign")
+nj = enact(mj,"sign")
+read rawSigns = [si,sx,sz,sj,ni,nx,nz,nj]
+prove compile(bank,rawSigns,[enact(wx),enact(wz),enact(wj)],4)
+refute reuse(bank,rawSigns,[enact(wx),enact(wz),enact(wj)])

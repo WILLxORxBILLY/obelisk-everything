@@ -84,3 +84,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Smallest possible failure and classification](futures/DISTANCE.md) · [608 signed discrepancies](futures/native/DISTANCE.md)
 
 [Minimum 50 comparisons at one sign sensor](futures/SUITE.md) · [Test list](futures/suite.tsv)
+
+## Original crossing and trace futures
+
+[Profile theorem and one-bit obstruction](crossed/README.md) · [Sources and replay](crossed/INDEX.md) · [Smallest nontrivial plane](crossed/native/CROSSED.md)

@@ -1,0 +1,34 @@
+# Sources and verification
+
+[Result](README.md) · [Earlier future study](../futures/INDEX.md) · [Parent index](../INDEX.md)
+
+## Original statements and scope
+
+* [F13](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md) distinguishes a derivation from its meaning, preserves textual order and explicitly leaves operational disclosure open. [F14](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F14/text.md) makes equivalence depend on the required observations. [F15](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F15/text.md) and [v6 recovery](../../../2-core-and-proofs/20261222-repo-obelisk-v6/core/Obelisk/Recovery.lean#L6) test constancy on fibres.
+* [F18](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md) and [F19](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F19/text.md) concern profile transformations. In particular F19 explicitly qualifies mechanical equality by “as transformations”. [F20](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md) through [F21](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md) and [F22](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md) use the supplied view of a trace, initially with all finite continuations. Right congruence transports an existing equality. It cannot establish the antecedent for two different histories.
+* The [recorded discussion](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md#L776) distinguishes a silent crossing from refusal. Its [three factorizations](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md#L3425) preserve a transformation. [D6](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md) and [D7](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md) leave execution and selection separate. [Crossings, continuity and admission](../../../obl-20261223/drive/CROSSINGS-CONTINUITY-AND-ADMISSION.md#L8) studies ordered slot passages and explicit coherence. None of our comparisons picks a history for an autonomous system.
+* The historical [First Mark proof](../../../3-studies/exchange-and-witnesses/port-holonomy-3e80/Proof.md#L11) assumes equality at every port under F19. Its [Lean source](../../../3-studies/exchange-and-witnesses/port-holonomy-3e80/Port.lean#L96) makes that hypothesis visible. Its permission example already gives the two-versus-one firing split in ten bits. The [Clock Correction Theorem](../../../3-studies/exchange-and-witnesses/clock-standing-3e80/Proof.md#L63) already obtains the dual space of parity corrections by an eight-step identity and conjugation in a restricted menu. This study derives the exact difference for every suffix in the dictionary model, a shortest uniform length of four in the full menu even for degenerate forms, and the fixed-start criterion for any view of this bit. No historical priority beyond the comparisons made here is claimed.
+* Source base `e2caa82851b9fc2144d9d158049e333a03b44015`. All eight remote Claude tips matched the [prior snapshot](../futures/BRANCHES.tsv) at the new scan. The [parallel progress study](https://github.com/WILLxORxBILLY/obelisk-everything/blob/35422478/new/open-exploration-20261228/progress/README.md) concerns recoverability for every admitted reply on a bank. It uses a different action from deterministic F18.
+
+## Clean replay
+
+[verify.py](verify.py) uses Lean 4.36.0 and Python 3.12. From this directory run
+
+~~~sh
+python3 -IB -u verify.py DictionaryFrame Views
+python3 -IB native/crossed.py /workspace/scratch/leancheck/objs \
+  /workspace/scratch/obltest/w/fundamental/rust/target/debug/obelisk-lang
+~~~
+
+Omit module names for all local proofs. The driver requires the base commit and [a633699](../FIRST-SESSION.md) in Git. It retrieves the 20 original dictionary sources from the base, checks them against the first session manifest, builds them with a fresh search path, builds [Future](../futures/Future.lean) at the base, then compiles each requested proof from source. It rejects placeholders in local proofs and compares axiom reports byte for byte. All local reports contain only standard Lean axioms or none. Source digests, exit status and version are in the logs.
+
+| Proof | Scope | Reports |
+|---|---|---|
+| [Encounter](Encounter.lean) | Reversibility, exact suffix discrepancy and braid | [11](logs/Encounter.log) |
+| [DictionaryFrame](DictionaryFrame.lean) | Original `pairD` and `turnProfile` for every symmetric zero-diagonal matrix | [12](logs/DictionaryFrame.log) |
+| [Loops](Loops.lean) | Shortest identities and all comparison rows | [9](logs/Loops.log) |
+| [Views](Views.lean) | Exact criterion for a fixed starting profile and future classes | [4](logs/Views.log) |
+
+[Lean build](logs/encounter.txt) · [native scope](native/CROSSED.md) · [program](native/Crossed.obl) · [receipt](native/Crossed.json) · [certificate](native/Crossed.cert.lean) · [85 reports](native/Crossed.lean.log) · [dictionary census](native/CrossedRows.lean) · [3 reports](native/CrossedRows.lean.log) · [runner](native/crossed.py) · [log](native/crossed.log)
+
+The native replay uses the [previously audited stand-in](../FIRST-SESSION.md). All 37 judgments pass and all 37 individually reversed judgments fail at their intended index. Raw `certify` exits 2 because StandardComplexity is unavailable. Exactly that unused import is removed in the checked export. A native finite example and a verified certificate do not prove correctness of the compiler.
