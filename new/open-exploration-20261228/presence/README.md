@@ -4,6 +4,10 @@
 
 [Lean lemmas](Seeds.lean) · [Native example](Twins.obl) · [Exhaustive checks](Seeds.py) · [Output](replay.log) · [Research log](../LOG.md)
 
+**[One temporary position changes the cost exponentially](Space.md)** The same 129 distinct items require eight readings to identify, 65 starting items to produce when every product stays, or nine with a reusable temporary position. All three minima are proved.
+
+[Native test](Spare.obl) · [Schedules through 2,049 items](Space.py)
+
 ## Replay
 
 Run `sh replay.sh` here using Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the missing historical v8 dependency. Each native verdict is reversed individually and must then fail. The articles distinguish the general written proofs from the checked lemmas and finite searches.

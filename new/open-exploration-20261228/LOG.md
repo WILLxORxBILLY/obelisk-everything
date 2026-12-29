@@ -284,3 +284,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 61 · A forced interaction even when every position could have been supplied
 
 [Existence and origin](presence/Origins.md). F1 availability, launch and a query actually being used give different evidence. Under permanent production, assume only an inclusion-minimal starting supply. Every named item can be a supplied item. A particular pair must have acted exactly when it alone can produce a profile present at least twice. That lower bound needs only that at most one copy was supplied. [Lean lemmas](presence/Seeds.lean) · [Four-position case](presence/Twins.obl) · [All tables through six](presence/Seeds.py) · [Output](presence/replay.log).
+
+## 62 · One reusable temporary position separates recognition from generation
+
+[Sharp bounds](presence/Space.md). A connected table on 2^(r−1)+1 distinct items takes r binary readings to distinguish, 2^(r−2)+1 supplied positions for permanent production and r+1 positions with one temporary. Unlimited temporary space does no better in supply size. At the optimal supply the number of single-use temporary products is exactly 2^(r−2)−r. With reuse the optimum is linear in r. The exact constant is open. [Native check](presence/Spare.obl) · [Two schedules](presence/Space.py) · [Output](presence/replay.log).

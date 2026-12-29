@@ -1,0 +1,41 @@
+# Dimension 6. Independent axes p,u,v,w,y,z are edges 01,02,...,06.
+# The seventh starting position g has tail 234. It is supplied as a
+# position, with its profile represented as XOR for the checker.
+model Spare {
+ port [p,u,v,w,y,z]
+ compare = [[0,1,1,1,1,1],[1,0,1,1,1,1],[1,1,0,1,1,1],[1,1,1,0,1,1],[1,1,1,1,0,1],[1,1,1,1,1,0]]
+}
+g = other(other(u,v),w)
+# Add tail 5. Slots s,t and h are used sequentially and then forgotten.
+s = turn(y,u)
+t = turn(y,v)
+a = turn(t,g)
+h = turn(a,turn(p,w))
+# s=25, t=35, a=0245, h=0125. Suffix readings on old and new inputs.
+case old = [u,v,w,g]
+case more = [turn(h,u),turn(h,v),turn(h,w),turn(h,g)]
+case changed = [turn(s,u),turn(s,v),turn(s,w),turn(s,g)]
+read on = [1,1,1,1]
+read first = compare(s,old)
+read third = compare(h,old)
+read predicted = other(on,first)
+prove covers(first,third)
+prove force(first,1,third,0)
+prove force(first,0,third,1)
+prove covers(predicted,third)
+prove force(on,1,compare(p,more),1)
+prove force(on,1,compare(p,changed),1)
+prove force(on,1,compare(p,old),1)
+case us = [u,u,u,u]
+case vs = [v,v,v,v]
+case as = [a,a,a,a]
+case gs = [g,g,g,g]
+read index = [0,1,2,3]
+prove force(on,1,compare(y,us),1)
+prove force(on,1,compare(y,vs),1)
+prove force(on,1,compare(t,gs),1)
+prove force(on,1,compare(turn(p,w),as),1)
+prove force(index,0,first,1)
+prove force(index,3,first,1)
+prove force(index,1,third,1)
+prove force(index,2,third,1)

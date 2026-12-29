@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Does existence imply an interaction?](presence/README.md)** [Irredundant starting items](presence/Origins.md) · [Native twins](presence/Twins.obl) · [Lean](presence/Seeds.lean)
+**[Does existence imply an interaction?](presence/README.md)** [Irredundant starting items](presence/Origins.md) · [Temporary storage](presence/Space.md) · [Native twins](presence/Twins.obl) · [Lean](presence/Seeds.lean)
 
 **[Does an actual event follow?](events/README.md)** [Recursive rule test](events/Start.md) · [Lean](events/Start.lean) · [Native four-port cases](events/Untouched.obl) · [Event counts](events/Counts.md) · [Permanent products](events/Birth.md) · [Past events and reading costs](events/Marks.md)
 

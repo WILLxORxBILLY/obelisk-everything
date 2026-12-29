@@ -6,4 +6,5 @@ lean --version
 lean -DwarningAsError=true Seeds.lean
 python3 --version
 python3 -B Seeds.py
+python3 -B Space.py
 python3 -B ../occurrence/cases.py "$(mktemp -d)"
