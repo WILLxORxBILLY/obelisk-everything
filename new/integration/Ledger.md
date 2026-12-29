@@ -102,3 +102,11 @@ The other changes limit what can be inferred about execution.
 * a633699 remains the shared-boundary head. No additional local studies were assumed.
 
 [Observation 13](pins/13.tsv) adds report-parity 9f3354c. The two positive shapes in access/native/FIRE.md test the stipulated connected five-role relation by ranging over assignments. This suggests looking for a retained connected set of actual actors in the swap problem. It does not supply such a set or a test for arbitrary histories.
+
+## Observations [14](pins/14.tsv), [15](pins/15.tsv) and [16](pins/16.tsv)
+
+* 9ea0203 algorithm-20261223/ALGORITHM.md §4 → [Listening](Listening.md), [native receipt](logs/listening.json). Apply the ordered collision, joint force and repair protocol to the six cases. The suffix question is asked separately for streaming state.
+* 21a08a8 reduction + Swap → alternating radical difference → token membership reading → [Lean deletion criterion](Listening.lean) → odd class sufficiency. Matched doublets give necessity. These last two applications and [length bounds](Cost.md) are written proofs. The finite 16-state lower certificate is checked in Python.
+* 8ac122a and b8ff79b, open-exploration generation/{README,Profile}.md. A response program on old coordinates can be available even when the operation never occurs. The membership calculation here uses occurrence data absent from old profiles. Cases 4 and 5 exclude a reduction to those profiles alone. Different domains preclude transferring the completion theorem directly.
+* 47652d2 report-parity operation/{FAIR,TOGETHER}.md. Shared positive syntax at different starting assignments can continue indefinitely. Here the starting table is fixed and the history varies. Even if an exhaustive future follows both cases 4 and 5, a common future cannot undo the original loss of the name distinction from profiles. Exhaustiveness supplies positive trees without specifying which past acts were shared.
+* 4b1d269 sparse/Observations.md uses cumulative suffixes for reversible tests. The suffixes here are required to be observable at every letter on both runs. The language and framework updates at 14 are contextual. The shared head remains a633699. No unpublished local work is used.

@@ -1,0 +1,123 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 -DwarningAsError=true -o Orbit.olean Orbit.lean
+'Orbit.involution' depends on axioms: [propext]
+'Orbit.additive' does not depend on any axioms
+'Orbit.preserves' depends on axioms: [propext]
+'Orbit.conjugate' depends on axioms: [propext]
+'Orbit.undo' depends on axioms: [propext]
+'Orbit.word_pair' depends on axioms: [propext]
+'Orbit.generated' depends on axioms: [propext]
+'Orbit.stable' does not depend on any axioms
+'Orbit.union_orbits' depends on axioms: [propext]
+'Orbit.one_orbit' depends on axioms: [propext]
+'Orbit.transitive' depends on axioms: [propext]
+'Orbit.graph' depends on axioms: [propext]
+'Orbit.remade' does not depend on any axioms
+'Orbit.not_radical' does not depend on any axioms
+'Orbit.translation' does not depend on any axioms
+'Orbit.fixed' does not depend on any axioms
+'Orbit.subspace' depends on axioms: [propext]
+'Orbit.stabilizer' depends on axioms: [propext]
+'Orbit.loops' depends on axioms: [propext]
+'Orbit.fibre' depends on axioms: [propext]
+'Orbit.charged' does not depend on any axioms
+'Orbit.neutral' does not depend on any axioms
+'Orbit.charged_fibre' does not depend on any axioms
+'Orbit.profile_iff' depends on axioms: [propext, Quot.sound]
+'Orbit.profile_fibre' depends on axioms: [propext, Quot.sound]
+'Orbit.uniform' depends on axioms: [propext, Quot.sound]
+'Orbit.profile_count' depends on axioms: [propext, Quot.sound]
+'Orbit.charged_count' depends on axioms: [propext, Quot.sound]
+'Orbit.charge_unique' depends on axioms: [Quot.sound]
+'Orbit.charge_descends' depends on axioms: [propext, Quot.sound]
+'Orbit.toggle' depends on axioms: [Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Kernel.olean Kernel.lean
+'Integration.necessary' depends on axioms: [propext]
+'Integration.paired' depends on axioms: [propext]
+'Integration.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Integration.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Swap.olean Swap.lean
+'Integration.swap' depends on axioms: [propext]
+'Integration.observed' depends on axioms: [propext]
+'Integration.self_silent' depends on axioms: [propext]
+exit 0
+lean -j2 -DwarningAsError=true -o Listening.olean Listening.lean
+'Listening.covers' depends on axioms: [propext]
+'Listening.union_log' depends on axioms: [propext, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Readout.olean Readout.lean
+'Integration.accounting' depends on axioms: [propext]
+'Integration.readout_iff' depends on axioms: [propext, Quot.sound]
+'Integration.crossing_iff' does not depend on any axioms
+exit 0
+lean -j2 -DwarningAsError=true -o Half.olean Half.lean
+'Half.equivalence' depends on axioms: [propext]
+'Half.central' depends on axioms: [propext]
+'Half.undo' depends on axioms: [propext]
+'Half.disappears' depends on axioms: [propext]
+exit 0
+lean -j2 -DwarningAsError=true -o NoActivation.olean NoActivation.lean
+'Bridge.thin_of_one' depends on axioms: [propext]
+'Bridge.no_activation' depends on axioms: [propext]
+exit 0
+lean -j2 -DwarningAsError=true -o Envelope.olean Envelope.lean
+'Envelope.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.extend' does not depend on any axioms
+'Envelope.unique' depends on axioms: [Quot.sound]
+'Envelope.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.on_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.on_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.plus' does not depend on any axioms
+'Envelope.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Symmetry.olean Symmetry.lean
+'Symmetry.constant' depends on axioms: [propext]
+'Symmetry.zero' depends on axioms: [propext]
+'Symmetry.changed' depends on axioms: [propext]
+'Symmetry.shift_class' depends on axioms: [propext]
+'Symmetry.shift_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.moving' depends on axioms: [propext]
+'Symmetry.Five.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.Five.formula' depends on axioms: [propext, Quot.sound]
+'Symmetry.Five.fixed' depends on axioms: [propext, Quot.sound]
+'Symmetry.Five.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Collision.olean Collision.lean
+'Collision.neighbour' depends on axioms: [propext]
+'Collision.rigid' depends on axioms: [propext]
+'Collision.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Local.olean Local.lean
+'Local.compare' does not depend on any axioms
+'Local.link' does not depend on any axioms
+'Local.identical' does not depend on any axioms
+'Local.exact_information' does not depend on any axioms
+'Local.triangle' depends on axioms: [propext]
+'Local.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Relations.olean Relations.lean
+'Relations.fold' does not depend on any axioms
+'Relations.extra_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.all_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.as_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.reads_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.check_eval' depends on axioms: [propext, Quot.sound]
+'Relations.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lean -j2 -DwarningAsError=true -o Loops.olean Loops.lean
+'Integration.return_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Integration.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Integration.attained_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

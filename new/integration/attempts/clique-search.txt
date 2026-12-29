@@ -1,0 +1,25 @@
+from itertools import combinations
+from collections import deque
+edges=[{1,2},{3,4},{5,6},{7,8},{1,3},{1,3},{1,5},{3,7}]
+def move(i,e):return next(iter(e-{i})) if i in e else i
+def check(a,b):
+    q=deque([(a,b,'')]); seen=set()
+    while q:
+        (i,t),(j,u),w=q.popleft()
+        if (i,t,j,u) in seen:continue
+        seen.add((i,t,j,u))
+        for k,e in enumerate(edges):
+            if not (t&e and u&e): continue
+            if k==5 and ((i in e)!=(j in e)):return w+'F'
+            q.append(((move(i,e),frozenset(move(x,e) for x in t)),(move(j,e),frozenset(move(x,e) for x in u)),w+chr(65+k)))
+def clique(lst):
+    if len(lst)==8:return lst
+    i=len(lst)+1
+    for a,b in combinations(set(range(1,9))-{i},2):
+        v=(i,frozenset([a,b,i]))
+        if all(check(v,u) for u in lst):
+            r=clique(lst+[v])
+            if r:return r
+c=clique([])
+print(c)
+for a,b in combinations(c,2): print(a[0],b[0],check(a,b))

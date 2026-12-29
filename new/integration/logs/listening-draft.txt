@@ -1,0 +1,10 @@
+Listening.lean:92:15: error: Application type mismatch: The argument
+  transport flip u c
+has type
+  I → K
+of sort `Type` but is expected to have type
+  seen ends (run (transport flip) x p) a = false
+of sort `Prop` in the application
+  ih (transport flip u c)
+'Listening.covers' depends on axioms: [propext]
+'Listening.union_log' depends on axioms: [propext, sorryAx, Quot.sound]

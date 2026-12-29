@@ -1,6 +1,8 @@
 # What can change while every profile stays fixed?
 
-**Newest result** · [What swapping two blocks reveals](Swap.md). Equal old actions can conceal a difference from every single added probe while two probes expose the order. The closed-run bit determines when swaps reach beyond the identity-block case.
+**Newest result** · [Recovering hidden history](Listening.md). On a tree with one duplicated edge and a multiple of four sites (at least eight), the joint names of positive firings recover the missing response bit exactly when some membership class of watched sites has odd size. Two intersecting targets suffice. Even every intermediate old profile can fail. On eight names the streaming test needs 16 states and the shortest competing orders cost [12 turns each](Cost.md). Keeping common occurrences is an explicit input.
+
+**Order** · [What swapping two blocks reveals](Swap.md). Equal old actions can conceal a difference from every single added probe while two probes expose the order. The closed-run bit determines when swaps reach beyond the identity-block case.
 
 **One word can realize an entire linear table of hidden changes.** Give a finite connected binary comparison table, use the formal leaf parities V, and allow all words of the starting turns. Let P be the comparison profiles, R the silent parities and H the translations in R preserving the positively attainable set. The kernel of the action on P is exactly Hom(P,H). The extra marking problem instead sees R/H. [Proof](Kernel.md) · [Lean](Kernel.lean) · [Graph and theorem ledger](Ledger.md)
 
