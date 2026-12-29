@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Can continued existence force preservation?](existence/README.md)** Once any two columns merge, every continuing six-site run has to keep the third apart. [Classification](existence/Hexagon.md) · [Lean](existence/Hexagon.lean)
+
 **[Do internal dependencies force preservation?](dependence/README.md)** Every defining equation survives while previously distinct future experiments merge. [Native turns](dependence/Frames.obl) · [Exact guard theorem](dependence/Guards.md) · [Three factors](dependence/Three.md) · [Finite criterion](dependence/Context.md) · [One crossing](dependence/Phases.md)
 
 **[Can preserving capacity require progress?](capacity/README.md)** A reversible escape is excluded at every step in one model. A forced gain blocks every subsequent advance in another. [Four cases](capacity/Motion.md) · [Exact cost](capacity/Budget.md)

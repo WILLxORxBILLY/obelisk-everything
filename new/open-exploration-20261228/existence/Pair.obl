@@ -1,0 +1,39 @@
+model Ring {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+# Relative inputs are x=(a,b), y=(c,d). C gives (e,e) for e=x+y.
+# R then C then R gives (0,y). Change is AND. Other is XOR.
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read x = other(other(a,b),change(a,b))
+read y = other(other(c,d),change(c,d))
+read active = other(other(x,y),change(x,y))
+read p = other(a,c)
+read q = other(b,d)
+read left = other(other(p,q),change(p,q))
+read right = y
+read immediate = other(left,right)
+# Another C always freezes the left and gives (y,y) on the right.
+read later = y
+read either = other(other(immediate,later),change(immediate,later))
+prove force(active,1,either,1)
+prove force(active,0,either,0)
+prove covers(either,active)
+refute covers(immediate,active)
+refute covers(later,active)
+# A particular pair of columns differs iff a or c.
+read cols = other(other(a,c),change(a,c))
+# The output first bits of R are p,a. For C they are p,p.
+read serial = other(other(p,a),change(p,a))
+prove covers(serial,cols)
+prove covers(cols,serial)
+refute covers(p,cols)
+# The determinant detects three different columns. Rank <= 1 otherwise.
+read det = other(change(a,d),change(b,c))
+read loss = other(cols,p)
+read movingloss = change(left,loss)
+prove force(det,0,movingloss,0)
+prove force(det,1,movingloss,"free")

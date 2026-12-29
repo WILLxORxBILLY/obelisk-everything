@@ -1,0 +1,7 @@
+set -eu
+: "${B:?Set B to the evaluator from ../REPLAY.md}"
+lean --version
+lean -DwarningAsError=true Hexagon.lean
+python3 --version
+python3 -B Hexagon.py
+python3 -B ../occurrence/cases.py "$(mktemp -d)"
