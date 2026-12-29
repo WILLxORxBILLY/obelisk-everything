@@ -8,6 +8,10 @@
 
 [Five native turns](Five.obl) · [Lean lemmas](Counts.lean) · [Graph checks](Counts.py)
 
+**[What if every act leaves a permanent item?](Birth.md)** With the origin unspecified, one fifteen-item table admits every history length from zero to ten. Exactly 1,296 initial sets attain ten. With the origin specified, there is an exact test for which contacts must have been performed.
+
+[Lean cut criterion](Birth.lean) · [History enumeration](Birth.py)
+
 ## Replay
 
 Run `sh replay.sh` here with Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the unavailable historical v8 dependency. Each native judgment is reversed individually and must then fail. The Lean proofs concern the abstract theorems. The connection to the register is a written argument.

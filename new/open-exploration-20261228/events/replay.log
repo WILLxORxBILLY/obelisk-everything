@@ -6,10 +6,18 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Start.invisible' depends on axioms: [propext]
 'Counts.common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counts.forget' does not depend on any axioms
+'Birth.exactCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 Python 3.12.14
 all n=2..5 (starts,visited,families) [(2, 2, 2), (8, 8, 5), (64, 64, 16), (1024, 1024, 59)]
 visible n=2..5 (starts,visited,families) [(2, 2, 2), (8, 8, 5), (64, 64, 16), (1024, 1024, 59)]
 slots n=2..4 (starts,visited,families) [(2, 7, 2), (8, 115, 8), (64, 76543, 64)]
+2 dimensions, supplies 2 possible lengths 0 through 1
+minimum supplies by direct enumeration {2: 3}
+4 dimensions, supplies 5 possible lengths 0 through 10
+minimum supplies by direct enumeration {5: 1296}
+6 dimensions, supplies 7 possible lengths 0 through 56
+8 dimensions, supplies 9 possible lengths 0 through 246
+closed-subset vs full history tests 156928
 Five.obl 17 passed and individually reversed
    [0, 5]
 Untouched.obl 9 passed and individually reversed
