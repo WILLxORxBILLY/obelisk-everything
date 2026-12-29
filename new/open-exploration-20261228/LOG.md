@@ -280,3 +280,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 60 · The recoverable past and the cost of reading it
 
 [Occurrence invariant](events/Marks.md). A marked event family is readable after every word iff its absence indicator factors multiplicatively through the actual rows. Under finite XOR closure these are exactly losses of invertibility in chosen components of the semisimple quotient. For components of sizes n over fields of binary dimensions r, the fixed cost sums rn² while the adaptive cost sums rn(n+1)/2. Returning every input to itself costs exactly one extra reading in each case. Fixed and adaptive cost proofs use perfect pairing and counting of affine fibers. [Lean reduction](events/Marks.lean) · [Binary two-by-two example](events/Marks.py) · [Output](events/replay.log).
+
+## 61 · A forced interaction even when every position could have been supplied
+
+[Existence and origin](presence/Origins.md). F1 availability, launch and a query actually being used give different evidence. Under permanent production, assume only an inclusion-minimal starting supply. Every named item can be a supplied item. A particular pair must have acted exactly when it alone can produce a profile present at least twice. That lower bound needs only that at most one copy was supplied. [Lean lemmas](presence/Seeds.lean) · [Four-position case](presence/Twins.obl) · [All tables through six](presence/Seeds.py) · [Output](presence/replay.log).

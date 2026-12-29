@@ -1,0 +1,35 @@
+# Positions c and d have identical comparison profiles.
+model Twins {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,0],[1,1,0,0]]
+}
+case present = [a,b,c,d]
+case made = [turn(b,c),turn(a,c),turn(a,b),turn(b,a)]
+read x = compare(a,present)
+read y = compare(b,present)
+read z = compare(c,present)
+read w = compare(d,present)
+read rows = [x,y,z,w]
+read rebuilt = [compare(a,made),compare(b,made),compare(c,made),compare(d,made)]
+read named = [0,1,2,3]
+prove covers([x,y],rows)
+prove covers([x,z],rows)
+prove covers([y,z],rows)
+prove covers(rows,rebuilt)
+prove covers(rebuilt,rows)
+refute covers(rows,named)
+# Five irredundant origins ab,ac,ad,bc,bd. Last case supplies everything.
+# History facts obtained by the production proof, no chronology in the graph.
+read compact = [1,1,1,1,1,0]
+read sameTable = [1,1,1,1,1,1]
+read didAB = [1,1,1,1,1,0]
+read suppliedA = [1,1,1,0,0,1]
+read suppliedB = [1,0,0,1,1,1]
+read suppliedC = [0,1,0,1,0,1]
+read suppliedD = [0,0,1,0,1,1]
+prove force(compact,1,didAB,1)
+prove force(compact,1,suppliedA,"free")
+prove force(compact,1,suppliedB,"free")
+prove force(compact,1,suppliedC,"free")
+prove force(compact,1,suppliedD,"free")
+prove force(sameTable,1,didAB,"free")
