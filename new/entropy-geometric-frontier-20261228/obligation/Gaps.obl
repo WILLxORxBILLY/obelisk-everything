@@ -1,0 +1,33 @@
+# Four rank offsets a=0,1,2,3 (multiply by 64). Two starting curves.
+# On the projected counter the actor at curve zero changes the offset by
+# one. At curve one the same actor is idle. The table is on orbit offsets.
+model Gaps { case 8 }
+read active = [1,1,1,1,0,0,0,0]
+read low = [0,1,0,1,0,1,0,1]
+read high = [0,0,1,1,0,0,1,1]
+read one = [1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+# q0 and q3 sampled at subcycles 0 and 64, at the designated curve.
+read atzero = change(other(one,low),other(one,high))
+read atthree = change(low,high)
+read atone = change(low,other(one,high))
+read attwo = change(other(one,low),high)
+read qzero = other(one,atzero)
+read qthree = other(one,atthree)
+read qnext = other(one,atone)
+read rnext = other(one,attwo)
+read outside = other(qzero,qthree)
+read adjacent = other(qnext,rnext)
+read movedlow = other(low,active)
+read moved = other(movedlow,high)
+prove force(zero,0,other(outside,adjacent),1)
+prove force(zero,0,other(adjacent,other(low,high)),0)
+prove force(zero,0,other(other(adjacent,active),moved),0)
+refute covers(adjacent,moved)
+prove force(adjacent,0,moved,"free")
+prove force(adjacent,1,moved,"free")
+prove covers([adjacent,active],moved)
+prove derive([moved,active],adjacent)
+refute covers([low,high],moved)
+refute perp([low,high])
+prove perp([active,low,high])

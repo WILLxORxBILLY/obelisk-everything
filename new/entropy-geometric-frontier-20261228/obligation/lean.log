@@ -1,0 +1,28 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3b9ce32efc4194af2acd4ca6e6178c49d2b8e095a005c9cb3bb0884b88ee0b50  Future.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Future.olean Future.lean
+'PacketFuture.compiled' depends on axioms: [Quot.sound]
+'PacketFuture.criterion' depends on axioms: [Quot.sound]
+'PacketFuture.minimal' depends on axioms: [Quot.sound]
+'PacketFuture.cosets' depends on axioms: [propext]
+'PacketFuture.exception' depends on axioms: [propext]
+exit 0
+d97816c8b0fd12933e074cf331a9679903e465dc5e08a878c6a6bb52c528057c  Blind.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Blind.olean Blind.lean
+'Hidden.mixed' depends on axioms: [propext]
+'Hidden.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+50478f9391c1bb709396064781f96e5670899c4a07f03707199947684045c17e  Bound.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Bound.olean Bound.lean
+'Obstruction.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+3409ef38cbadab17179edab14a75428636ce504821b1cfeaa492e688b90ae14b  Split.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Split.olean Split.lean
+'Obstruction.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obstruction.rectangle' depends on axioms: [propext, Quot.sound]
+'Obstruction.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
