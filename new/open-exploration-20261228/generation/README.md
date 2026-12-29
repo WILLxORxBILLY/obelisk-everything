@@ -6,6 +6,8 @@
 
 **[A positive construction](Profile.md)** The entire minimum extension can be programmed on the old response coordinates. Even the new states need no new suffix columns to distinguish them. [Lean square identity](Square.lean) · [Native program](Program.obl).
 
+**[Can positive interactions generate the missing actor?](Actors.md)** A turn and a shift suffice in the seven-state example. In a larger family even unrestricted repetitions and products require exactly k extra admissions of XOR results as actors. [Lean](Grades.lean) · [Checks](Actors.py).
+
 ## What is being tested
 
 Take the actual histories of a finite expression. With the [reciprocal comparison](../invariant/Reciprocal.md) their distinct future rows form a monoid S. The identity 1 is the empty history, λ the display, Qₓ(t)=λ(xt), and a product means taking one history after another. Assume silent self-comparison and a positive answer. We do not assume a word for every formal sum.

@@ -6,6 +6,8 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Square.linear' does not depend on any axioms
 'Square.square' depends on axioms: [propext, Quot.sound]
 'Square.faithful' depends on axioms: [propext, Quot.sound]
+'Grades.bound' depends on axioms: [propext, Quot.sound]
+'Grades.allGrades' depends on axioms: [propext, Classical.choice, Quot.sound]
 Python 3.12.14
 5 rows 00010 00100 01010 10100 00000 required 11000 missing 11010
 7 rows 0110010 1001100 1001010 0110100 0101010 1010100 0000000 required 1100000 missing 1010010
@@ -13,6 +15,14 @@ Python 3.12.14
 all nonconstant multiplicative bits in 8000 indexed quotients, completed states 100398
 9 old states, with all nonconstant multiplicative bits 27
 7 old states, with all nonconstant multiplicative bits 9
+k 0 old states 7 free closure 16 supplied sums 0
+k 1 old states 13 free closure 31 supplied sums 1
+k 2 old states 25 free closure 61 supplied sums 2
+k 3 old states 49 free closure 121 supplied sums 3
+k 4 old states 97 free closure 241 supplied sums 4
+k 5 old states 193 free closure 481 supplied sums 5
+connected, top size 4 free closure 37 of 64 both missing
+connected, top size 8 free closure 529 of 1024 both missing
 Missing.obl 13 passed and individually reversed
    [0, 3]
 Program.obl 7 passed and individually reversed
