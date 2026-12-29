@@ -1,0 +1,88 @@
+from itertools import permutations,combinations,product
+from collections import deque
+from functools import lru_cache
+I=range(8)
+T=[(0,i) for i in (1,2,3)]+[(4,i) for i in (5,6,7)]
+K=[sum(1<<i for i,(a,b) in enumerate(T) if ((d>>a)^(d>>b))&1) for d in range(256)]
+def norm(p,d):
+  if p.index(0)>p.index(4):
+    p=tuple(i^4 for i in p); d=(d>>4)|((d&15)<<4)
+  used=[{},{}];dd=0;l=[]
+  for i in p:
+    u=used[i//4]
+    a=u.setdefault(i,len(u)+1+i//4*4) if i%4 else i
+    l.append(a)
+    if d>>i&1:dd|=1<<a
+  return tuple(l),dd
+E=dict(zip('ABCDEGH',[(0,1),(2,3),(4,5),(6,7),(0,2),(0,4),(2,6)]))
+def calc(p,w):
+ p=list(p);d=0;l=[[] for _ in T]
+ for n in w:
+  a,b=E[n if n!='*' else 'E']
+  c=(1<<p[a])|(1<<p[b])
+  if n=='*':d^=c;continue
+  if n!='E':
+   for k in range(6):
+    if K[c]>>k&1:l[k].append((n,(K[d]>>k)&1))
+  p[a],p[b]=p[b],p[a]
+ return tuple(p),d,l
+def both(p,u,v):
+ a,x,L=calc(p,u);b,y,R=calc(p,v)
+ if a!=b:return
+ m=h=0
+ for k,(l,r) in enumerate(zip(L,R)):
+    if len(l)!=len(r):return
+    if not l:continue
+    m|=1<<k
+    t=l[0][1]^r[0][1];h|=t<<k
+    if any(i!=j or b^c!=t for (i,b),(j,c) in zip(l,r)):return
+ return m,h,x^y,a
+import sys
+bound=int(sys.argv[1])
+@lru_cache(None)
+def macros(p):
+ out={}
+ def enum(v,w,L,j):
+    if j==bound:return
+    for n,(a,b) in E.items():
+     if n=='E' and w.endswith('E'):continue
+     m=K[(1<<v[a])|(1<<v[b])]
+     if n!='E' and w and w[-1]>n and not set(E[w[-1]])&{a,b} and not m&K[(1<<v[E[w[-1]][0]])|(1<<v[E[w[-1]][1]])]:continue
+     r=list(v);r[a],r[b]=r[b],r[a];r=tuple(r)
+     l=L if n=='E' else tuple(x+n if m>>i&1 else x for i,x in enumerate(L))
+     t=w+n
+     key=r,l
+     for u in dct.get(key,[]):
+        if u[0]==t[0] or u[-1]==t[-1]:continue
+        add(u,t)
+     dct.setdefault(key,[]).append(t)
+     enum(r,t,l,j+1)
+ def add(u,t):
+    def variants(w):
+       for a in product(('','*'),repeat=len(w)-1):
+          yield ''.join(x+y for x,y in zip(w,(*a,'')))
+    for a in variants(u):
+     for b in variants(t):
+       m=both(p,a,b)
+       if m:out[m]=a,b
+ dct={}
+ enum(p,'',('',)*6,0)
+ return out
+roots={norm(p,0) for p in permutations(I)}
+q=deque((p,d,[]) for p,d in sorted(roots));seen=set()
+while q:
+ p,d,w=q.popleft()
+ if (p,d) in seen:continue
+ if d and not K[d]:print('SUCCESS',w,p,d);break
+ seen.add((p,d))
+ def step(v,x,n):
+  r,z=norm(v,d^x)
+  if (r,z) not in seen:q.append((r,z,w+[(p,d,n)]))
+ for n,(a,b) in E.items():
+    c=(1<<p[a])|(1<<p[b])
+    if n=='E':step(p,c,'*')
+    if n=='E' or not K[d]&K[c]:
+     v=list(p);v[a],v[b]=v[b],v[a];step(tuple(v),0,n)
+ for (m,h,x,v),n in macros(p).items():
+    if K[d]&m==h:step(v,x,n)
+else:print('failed',len(seen))

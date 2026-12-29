@@ -1,0 +1,22 @@
+exec(open('invariant.py').read().split('from collections import Counter')[0])
+def pars(p,d):
+ for offset in (0,4):
+  c,l=offset,range(offset+1,offset+4)
+  inner={p[0],p[2]}
+  yield (c in inner, d>>c&1, tuple(sorted((i in inner,d>>i&1) for i in l)))
+table={x for p,d in seen for x in pars(p,d)}
+print(*sorted(table),sep='\n')
+ext={(p,d) for p,_ in roots for d in range(256) if not d.bit_count()%2 and all(x in table for x in pars(p,d))}
+print(len(ext),len(ext-seen))
+bad=[]
+for p,d in sorted(ext):
+ for (m,h,x,v),n in macros(p).items():
+    if K[d]&m==h and norm(v,d^x) not in ext:bad.append((p,d,n,'X'))
+ for n,(a,b) in E.items():
+    c=(1<<p[a])|(1<<p[b])
+    if n=='E' or not K[d]&K[c]:
+     v=list(p);v[a],v[b]=v[b],v[a]
+     if norm(v,d) not in ext:bad.append((p,d,n))
+print('bad',len(bad),bad[:3])
+print('exception')
+print([(p,d,list(pars(p,d))) for p,d in sorted(ext-seen)[:3]])

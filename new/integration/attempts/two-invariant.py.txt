@@ -1,0 +1,75 @@
+from itertools import permutations,combinations,product
+from collections import deque
+from functools import lru_cache
+I=range(8)
+T=[(0,i) for i in (1,2,3)]+[(4,i) for i in (5,6,7)]
+K=[sum(1<<i for i,(a,b) in enumerate(T) if ((d>>a)^(d>>b))&1) for d in range(256)]
+def norm(p,d):
+  if p.index(0)>p.index(4):
+    p=tuple(i^4 for i in p); d=(d>>4)|((d&15)<<4)
+  used=[{},{}];dd=0;l=[]
+  for i in p:
+    u=used[i//4]
+    a=u.setdefault(i,len(u)+1+i//4*4) if i%4 else i
+    l.append(a)
+    if d>>i&1:dd|=1<<a
+  return tuple(l),dd
+E=dict(zip('ABCDEGH',[(0,1),(2,3),(4,5),(6,7),(0,2),(0,4),(2,6)]))
+def calc(p,w):
+ p=list(p);d=0;l=[[] for _ in T]
+ for n in w:
+  a,b=E[n if n!='*' else 'E']
+  c=(1<<p[a])|(1<<p[b])
+  if n=='*':d^=c;continue
+  if n!='E':
+   for k in range(6):
+    if K[c]>>k&1:l[k].append((n,(K[d]>>k)&1))
+  p[a],p[b]=p[b],p[a]
+ return tuple(p),d,l
+def both(p,u,v):
+ a,x,L=calc(p,u);b,y,R=calc(p,v)
+ if a!=b:return
+ m=h=0
+ for k,(l,r) in enumerate(zip(L,R)):
+    if len(l)!=len(r):return
+    if not l:continue
+    m|=1<<k
+    t=l[0][1]^r[0][1];h|=t<<k
+    if any(i!=j or b^c!=t for (i,b),(j,c) in zip(l,r)):return
+ return m,h,x^y,a
+@lru_cache(None)
+def macros(p):
+ out={}
+ for a,b in combinations(E,2):
+  if 'E' in (a,b) or not set(E[a])&set(E[b]):continue
+  for x,y,z,t in product(('','*'),repeat=4):
+   u=a+x+b+y+a;v=b+z+a+t+b
+   r=both(p,u,v)
+   if r:out[r]=(u,v)
+ return out
+roots={norm(p,0) for p in permutations(I)}
+q=deque((p,d,[]) for p,d in sorted(roots));seen=set()
+while q:
+ p,d,w=q.popleft()
+ if (p,d) in seen:continue
+ if d and not K[d]:print('SUCCESS',w,p,d);break
+ seen.add((p,d))
+ def step(v,x,n):
+  r,z=norm(v,d^x)
+  if (r,z) not in seen:q.append((r,z,w+[(p,d,n)]))
+ for n,(a,b) in E.items():
+    c=(1<<p[a])|(1<<p[b])
+    if n=='E':step(p,c,'*')
+    if n=='E' or not K[d]&K[c]:
+     v=list(p);v[a],v[b]=v[b],v[a];step(tuple(v),0,n)
+ for (m,h,x,v),n in macros(p).items():
+    if K[d]&m==h:step(v,x,n)
+else:print('failed',len(seen))
+from collections import Counter
+print(Counter(tuple((d>>j&15).bit_count() for j in [0,4]) for p,d in seen))
+for p,d in sorted(seen):
+ if (d&15).bit_count()>=3:print(p,d);break
+print(Counter((sum((d>>p[i]&1)<<i for i in I)) for p,d in seen))
+def display(p,d):
+ return ''.join(('C' if i%4==0 else 'L') if d>>i&1 else ('c' if i%4==0 else 'l') for i in p if i<4)
+print(set((display(p,d), ''.join(('C' if i%4==0 else 'L') if d>>i&1 else ('c' if i%4==0 else 'l') for i in [p[0],p[2]] if i<4)) for p,d in seen))

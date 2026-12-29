@@ -1,0 +1,14 @@
+model Terminal {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read same = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read reports = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+read large = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1]
+read answer = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+refute covers(reports,answer)
+refute covers(large,answer)
+prove covers([reports,large],answer)
+prove force(reports,0,answer,"free")
+prove force(large,0,answer,"free")

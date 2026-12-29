@@ -1,0 +1,6 @@
+from six import lifts,fired
+from signed import coordinates
+T=[(1,2),(1,4),(1,5),(3,6),(3,7),(3,8)]
+for w in ['EHDHDEFHE','EDHDHDEFHED']:
+ print(w,coordinates(w))
+ for e in T:print(e,fired(w,lifts[e][0])[0])

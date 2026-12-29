@@ -1,0 +1,15 @@
+from itertools import product
+def gen(n):
+ q=[('',(1,2,4),'','',set())]
+ h={}
+ for w,p,a,b,prev in q:
+  if (a,b) in h and len(w)>4:
+    for v,P in h[a,b]:
+     if not P & prev:
+      print(w,v,a,b);exit()
+  h.setdefault((a,b),[]).append((w,prev))
+  if len(w)<n:
+   for i,x in enumerate('AB'):
+     u=list(p);r= u[i]+u[i+1];u[i],u[i+1]=u[i+1],u[i]
+     q.append((w+x,tuple(u),a+x*(r!=6),b+x*(r!=3),prev|({(a,b)} if w else set())))
+gen(12)
