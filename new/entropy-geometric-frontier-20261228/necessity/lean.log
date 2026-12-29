@@ -1,0 +1,18 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+305e76f56241ec6a4dea9ba5866d78bc7d41d84e8aa27ffef763791e7d313cc9  Live.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Live.olean Live.lean
+'ReturnGraph.append' depends on axioms: [propext]
+'ReturnGraph.telescope' depends on axioms: [propext, Quot.sound]
+'ReturnGraph.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGraph.bad_edge' depends on axioms: [propext, Quot.sound]
+'ReturnGraph.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGraph.repeat_vertex' depends on axioms: [propext, Quot.sound]
+exit 0
+f542cb35b86f2341d064bcc6cb1176f3f5be5b2885152d646d03b3be7f80cfeb  Clock.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Clock.olean Clock.lean
+'Dwell.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dwell.many' depends on axioms: [propext, Quot.sound]
+'Dwell.cut' depends on axioms: [propext, Quot.sound]
+'Dwell.extend_cut' depends on axioms: [propext, Quot.sound]
+exit 0
