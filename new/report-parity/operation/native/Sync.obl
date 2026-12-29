@@ -1,0 +1,119 @@
+# Five positions. Adjacent indices are cyclic. Every product uses the
+# existing positive gate. XOR totals and joint columns are diagnostics.
+model Sync {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+BC = produce(B,C)
+CD = produce(C,D)
+DE = produce(D,E)
+EA = produce(E,A)
+w0 = produce(A,AB)
+w1 = produce(AB,BC)
+w2 = produce(BC,CD)
+w3 = produce(CD,D)
+w4 = produce(D,A)
+
+case rolesL = [A,B,C,D,E]
+case rolesR = [A,AB,BC,CD,D]
+sumL = other(A,other(B,other(C,other(D,E))))
+sumR = other(A,other(AB,other(BC,other(CD,D))))
+read totalL = compare(sumL,rolesL)
+read totalR = compare(sumR,rolesL)
+prove force([0,0,0,0,0],0,totalL,0)
+prove force([0,0,0,0,0],0,totalR,0)
+
+# Two experiments side by side, left then right. Read all ten edges.
+# The five cyclic edges are present on both sides. Only L has chords.
+read cycle0 = [compare(A,B),compare(A,AB)]
+prove force([0,0],0,cycle0,1)
+read cycle1 = [compare(B,C),compare(AB,BC)]
+prove force([0,0],0,cycle1,1)
+read cycle2 = [compare(C,D),compare(BC,CD)]
+prove force([0,0],0,cycle2,1)
+read cycle3 = [compare(D,E),compare(CD,D)]
+prove force([0,0],0,cycle3,1)
+read cycle4 = [compare(E,A),compare(D,A)]
+prove force([0,0],0,cycle4,1)
+read chord0 = [compare(A,C),compare(A,BC)]
+prove force([1,0],1,chord0,1)
+prove force([1,0],0,chord0,0)
+read chord1 = [compare(B,D),compare(AB,CD)]
+prove force([1,0],1,chord1,1)
+prove force([1,0],0,chord1,0)
+read chord2 = [compare(C,E),compare(BC,D)]
+prove force([1,0],1,chord2,1)
+prove force([1,0],0,chord2,0)
+read chord3 = [compare(D,A),compare(CD,A)]
+prove force([1,0],1,chord3,1)
+prove force([1,0],0,chord3,0)
+read chord4 = [compare(E,B),compare(D,AB)]
+prove force([1,0],1,chord4,1)
+prove force([1,0],0,chord4,0)
+
+# The parity of five positions equals the common positive edge bit.
+read cycleParity = other(cycle0,other(cycle1,other(cycle2,other(cycle3,cycle4))))
+read chordParity = other(chord0,other(chord1,other(chord2,other(chord3,chord4))))
+read intrinsic = other(cycle0,other(cycleParity,chordParity))
+prove force([1,0],1,intrinsic,1)
+prove force([1,0],0,intrinsic,0)
+
+# Each cyclic product is positive against both of its makers.
+read again0 = [compare(AB,A),compare(AB,B),compare(w0,A),compare(w0,AB)]
+prove force([0,0,0,0],0,again0,1)
+read again1 = [compare(BC,B),compare(BC,C),compare(w1,AB),compare(w1,BC)]
+prove force([0,0,0,0],0,again1,1)
+read again2 = [compare(CD,C),compare(CD,D),compare(w2,BC),compare(w2,CD)]
+prove force([0,0,0,0],0,again2,1)
+read again3 = [compare(DE,D),compare(DE,E),compare(w3,CD),compare(w3,D)]
+prove force([0,0,0,0],0,again3,1)
+read again4 = [compare(EA,E),compare(EA,A),compare(w4,D),compare(w4,A)]
+prove force([0,0,0,0],0,again4,1)
+
+# Two positive witnesses in different directions. The first is chord0.
+read second = [compare(AB,CD),compare(w0,w2)]
+prove force([1,0],1,second,0)
+prove force([1,0],0,second,1)
+
+# Seeds followed by cyclic products. A joint comparison must fire on both.
+case bankL = [A,B,C,D,E,AB,BC,CD,DE,EA]
+case bankR = [A,AB,BC,CD,D,w0,w1,w2,w3,w4]
+read l0 = compare(A,bankL)
+read r0 = compare(A,bankR)
+read j0 = change(l0,r0)
+read l1 = compare(B,bankL)
+read r1 = compare(AB,bankR)
+read j1 = change(l1,r1)
+read l2 = compare(C,bankL)
+read r2 = compare(BC,bankR)
+read j2 = change(l2,r2)
+read l3 = compare(D,bankL)
+read r3 = compare(CD,bankR)
+read j3 = change(l3,r3)
+read l4 = compare(E,bankL)
+read r4 = compare(D,bankR)
+read j4 = change(l4,r4)
+read l5 = compare(AB,bankL)
+read r5 = compare(w0,bankR)
+read j5 = change(l5,r5)
+read l6 = compare(BC,bankL)
+read r6 = compare(w1,bankR)
+read j6 = change(l6,r6)
+read l7 = compare(CD,bankL)
+read r7 = compare(w2,bankR)
+read j7 = change(l7,r7)
+read l8 = compare(DE,bankL)
+read r8 = compare(w3,bankR)
+read j8 = change(l8,r8)
+read l9 = compare(EA,bankL)
+read r9 = compare(w4,bankR)
+read j9 = change(l9,r9)
+prove perp([l0,l1,l2,l3,l4,l5,l6,l7,l8,l9])
+prove perp([r0,r1,r2,r3,r4,r5,r6,r7,r8,r9])
+prove perp([j0,j1,j2,j3,j4,j5,j6,j7,j8,j9])
+
+# The five original roles alone already separate the ten rows.
+prove perp([l0,l1,l2,l3,l4])
+prove perp([r0,r1,r2,r3,r4])
+prove perp([j0,j1,j2,j3,j4])

@@ -194,3 +194,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 ## Is the bit forced into operation?
 
 [Operational evidence](operation/README.md) · [Exact condition for eventual appearance of every construction](operation/FAIR.md) · [Verification and branch pins](operation/INDEX.md)
+
+[Same performed positive histories, opposite bits](operation/TOGETHER.md) · [Five-role native test](operation/native/SYNC.md)

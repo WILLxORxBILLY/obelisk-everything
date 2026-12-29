@@ -5,3 +5,9 @@
 Run `python3 -IB verify.py /path/to/lean Fair` with Lean 4.36.0 and Python 3.10 or later. Omit the module for all top-level proofs. The [isolated runner](verify.py) takes prior modules from pinned Git objects, checks the mechanical [OnlyThoseTwo port](../access/FIRING.md), enforces warnings as errors, rejects placeholders and compares all dependency reports byte for byte. [Source comparison and proof scope](FAIR.md#source-comparison).
 
 [Permission and eventual appearance](FAIR.md) · [Fair.lean](Fair.lean) · [15 reports](logs/Fair.log) · [rebuild](logs/fair.txt).
+
+[Paired runs](TOGETHER.md) · [Together.lean](Together.lean) · [Return.lean](Return.lean) · [7](logs/Together.log) and [4](logs/Return.log) reports · [combined replay with `Return`](logs/return.txt).
+
+## Native checks
+
+[Five-role example](native/SYNC.md) · [Sync.obl](native/Sync.obl) · [SyncRows.lean](native/SyncRows.lean) · [32 judgments, 32 reversal controls and 49 reports](native/sync.log). Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH and the [archived stand-in build](../FIRST-SESSION.md). [The runner](native_replay.py) rebuilds the pinned dictionary before replay. Raw `run` passes. Raw `certify` exits 2 for missing `StandardComplexity`. The [shared verifier](../six/native/replay.py) checks that only that unused import is removed before Lean checks the exported proofs and the independent bridge. [Fresh log](logs/native.txt). No compiler correctness claim.
