@@ -1,0 +1,11 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c6b0a596d58aedd741614f751629b022f34dceac11cde35b5963d542a4730877  Detector.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Detector.olean Detector.lean
+'Detector.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.constantTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.decoderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.decoderAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
