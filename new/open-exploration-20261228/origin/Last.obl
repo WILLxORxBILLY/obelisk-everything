@@ -1,0 +1,26 @@
+# All four-anchor worlds with ab=bc=1. Bits ab,ac,ax,bc,bx,cx.
+# On the actual path u=a+b, v=b+c, l=u+x. Only the all-yes prefix uses l.
+model Last { case 16 }
+read ac = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read ax = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bx = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read cx = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read yes = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ux = other(ax,bx)
+read vx = other(bx,cx)
+read uc = other(ac,yes)
+read lc = other(uc,cx)
+read prior = change(change(ux,vx),lc)
+read final = change(prior,uc)
+read originals = [ac,ax,bx,cx]
+prove force(prior,1,ac,"free")
+prove force(final,1,ac,0)
+prove force(prior,1,ax,"free")
+prove force(final,1,ax,0)
+prove force(prior,1,bx,"free")
+prove force(final,1,bx,1)
+prove force(prior,1,cx,"free")
+prove force(final,1,cx,0)
+prove force(prior,1,uc,"free")
+refute covers([ux,vx,lc],originals)
+prove covers([ux,vx,lc,uc],originals)
