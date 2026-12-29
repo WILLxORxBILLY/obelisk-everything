@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`28dea3c7…`). It was written at Billy's "Force what stands".
+- The report matches the sha256 the Ellis session gave (`4157d663…`), after `checks/ellis/computed/fix_stand.pl` (read first) was run here on `28dea3c7…`; the result matches. It was written at Billy's "Force what stands".
 - Lean: `checks/EllisStand.lean` (Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtythird/` holds `E1_law_by_twos.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 4 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/find.lean` (read first) was run here with `lean --run` and printed 13, 77 and 3,470 items at depths 1 to 3, with `[r2, [r4, r3]]` first.
-- Notes from the framework session: the ground (decision 4 at its source, P1) is the one step 95 uses to keep a size limit out of the law; section 3 is the session's sorting, not a rerun; "one line" for the reading from outside still holds its separate demands (it sends no message, run 30) and the full count beyond four stays supplied (step 78), as the report says. Whether any of it enters the chain is Billy's decision.
+- The framework session's review (step 95 beside decision 4; the counting reader reads derivations, which only the law may not; the three demands under one line, "counts in full" not forced) is worked into this version. Section 3 is the session's sorting. Whether any of it enters the chain is Billy's decision.
 
 # What stands when a comparison counts
 
-Agent-written, Dec 29, 2026. Thirty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 29, 2026. Thirty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: sections 1, 3, 4 and 5.
 
 The question left by `COUNT.md` and `BRANCH.md`: nature asks for a comparison that gives a number, and not only yes or no. I wrote that more pairs fire then, and that all earlier results must be looked at again. Which of them stand?
 
@@ -31,7 +31,7 @@ The **law** says which pairs fire. A **reading** says what somebody learns of a 
 
 Take x and z = [[x, j], j]. Their counts are (1, 0) and (1, 2), and their counted comparison is 2. By yes or no they are silent: z answers as x does, and the turn of one by the other changes nothing. [.obl: E1]
 
-To see the 2, one must know that z was built with two j. That is the derivation. Decision 4 keeps the law from reading it. So x and z do not fire, whatever a laboratory may count.
+To see the 2, one must know that z was built with two j. That is the derivation. Decision 4 keeps the law from reading it. Step 95 made the same move: x and [[x, j], j] have one profile and different costs. So x and z do not fire, whatever a laboratory may count.
 
 ## 2. If somebody let the law count
 
@@ -62,19 +62,25 @@ This is a formulation, and not the bare register. Let every two fire whose count
 | 24 to 26: steps seen, the reader | yes-or-no comparisons between items | **stand** for those |
 | 28, 29: the i | words and readings | **stand** |
 
-**The sentence that changes.** Run 14 says: the same step taken twice leads back, and no comparison shows that it happened. Read "no yes-or-no comparison". A reading that counts does show it: the thing is back in meaning, and it holds the actor twice more. So for a reader that counts, a step is never lost.
+**The sentence that changes.** Run 14 says: the same step taken twice leads back, and no comparison shows that it happened. Read "no yes-or-no comparison". A reading that counts does show it: the thing is back in meaning, and it holds the actor twice more. So for a reader that counts, a step is never lost. Such a reader reads how a thing was made. Decision 4 forbids that to the law, and only to the law.
 
 ## 4. Two lines become one
 
 `READER.md` found that no item can tell a thing from its opposite, so that reading comes from outside. `COUNT.md` found that this reading is the count by fours. Now the law cannot count either. So no item compares by counts, and every count comes from outside.
 
-**So the list has one line for both: a reading from outside, and it counts.** Up to fours, that is enough for the test on three sides. In full, it is needed for Bell's number on two sides. Why it goes beyond four is not forced. Nature asks for it. [Mine]
+**So the list has one line for both: a reading from outside, and it counts.** [Mine] The line holds three demands:
+
+| Demand | Where it comes from |
+|---|---|
+| It tells a thing from its opposite. That is the count by fours | Needed for the test on three sides (`READER.md`, `COUNT.md`) |
+| It sends no message to a silent side | A demand of mine, which nature meets (`WEIGHT.md`) |
+| It counts in full | **Not forced.** Supplied (step 78). Nature asks for it, by Bell's number on two sides |
 
 ## 5. What is supplied now
 
 1. **The start.** It hangs together, and it branches.
 2. **A step has happened.**
-3. **A reading from outside, which counts.** It sends no message. That a laboratory is such a reading is a claim about nature.
+3. **A reading from outside, which counts,** with the three demands of section 4. That a laboratory is such a reading is a claim about nature.
 
 **What is open in line 3.** For one side and for two sides the counted reading is written out (step 78, `PORT.md`). For more sides nobody has done it: step 82 says so for more than one pair.
 
