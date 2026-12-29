@@ -1,0 +1,8 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+1b42e1c61dc799acb2811fe5ae7e88d419f1be0f079772c592edc438f195be29  Mask.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Mask.olean Mask.lean
+'Mask.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

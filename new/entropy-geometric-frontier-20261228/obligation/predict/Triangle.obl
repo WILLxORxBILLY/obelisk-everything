@@ -1,0 +1,28 @@
+# Autonomous turn a. The cyclic q record is 11 on a and 01 on b, ab.
+model Triangle {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+ab = other(a,b)
+case x = [a,b,ab]
+case y = [turn(a,a),turn(a,b),turn(a,ab)]
+case z = [turn(b,a),turn(b,b),turn(b,ab)]
+case yz = [turn(a,turn(b,a)),turn(a,turn(b,b)),turn(a,turn(b,ab))]
+read q = compare(b,x)
+read next = compare(b,y)
+read cycle = other(q,next)
+read after = other(compare(b,z),compare(b,yz))
+read code = compare(a,x)
+read aftercode = compare(a,z)
+read zero = other(q,q)
+prove force(zero,0,other(code,cycle),0)
+prove force(zero,0,other(aftercode,after),0)
+prove force(cycle,1,after,"free")
+refute covers(cycle,after)
+prove covers([cycle,q],after)
+prove derive([cycle,q],after)
+prove perp([cycle,q])
+prove reuse(x,code,[turn(a)])
+refute reuse(x,code,[turn(a),turn(b)])
+prove compile(x,code,[turn(a),turn(b)],3)
+prove reuse(x,[code,q],[turn(a),turn(b)])
