@@ -5,6 +5,8 @@ Bd_nondegenerate :: ObeliskChain.prof D as x = true
 Bd_symm :: ∀ (a b : U), D a b = D b a
 Bd_well_defined :: ObeliskChain.prof D as = ObeliskChain.prof D as'
 Bform_rep :: ∀ (a b : U), D a b = D b a ;; u.val = ObeliskChain.P l D s
+BilinearForced.bilinear_forced :: ∀ (s t : P), add s t = add t s ;; ∀ (s : P), add s zero = s ;; ∀ (s : P), add s s = zero ;; ∀ (u : P), B zero u = false ;; ∀ (s t u : P), B (add s t) u = f (B s u) (B t u)
+BilinearForced.compositional_needed :: 
 CF.eval_zero :: 
 CF.lift_eval :: 
 ChangeForced.and_not_affine :: 
