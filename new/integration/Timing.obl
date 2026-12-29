@@ -1,0 +1,15 @@
+model Timing {
+  port [A,B,C,D,E,F,G,H,X,Y]
+  compare = [[0, 0, 0, 0, 1, 1, 1, 0, 1, 0], [0, 0, 0, 0, 1, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 0, 0], [0, 1, 0, 1, 1, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+read same = [0,0]
+left = turn(F,turn(E,turn(H,turn(C,turn(G,turn(D,turn(B,turn(F,turn(E,turn(H,turn(C,turn(A,X))))))))))))
+right = turn(H,turn(G,turn(F,turn(E,turn(D,turn(C,turn(G,turn(B,turn(H,turn(A,turn(F,turn(E,X))))))))))))
+case ends = [left,right]
+read answer = compare(Y,ends)
+read Hfirst = [1,0]
+refute covers(same,answer)
+prove force(same,0,answer,"free")
+prove covers(Hfirst,answer)
+prove force(Hfirst,0,answer,0)
+prove force(Hfirst,1,answer,1)

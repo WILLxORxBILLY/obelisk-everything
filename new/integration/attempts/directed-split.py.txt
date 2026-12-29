@@ -1,0 +1,6 @@
+s=open('oriented-search.cpp').read().replace('seenBy[40320][6]','seenBy[40320][7]').replace('s[6]={}', 's[7]={}').replace('a[6]={}', 'a[7]={}').replace('letters[6][64]', 'letters[7][64]').replace('int i=0;i<6;i++','int i=0;i<7;i++').replace('for(int i=0;i<7;i++)target','for(int i=0;i<6;i++)target')
+s=s.replace('bank[p][k]=m;', 'if((k==4||k==5)&&(m&32))m+=32; bank[p][k]=m;').replace('for(int j=0;j<6;j++)if','for(int j=0;j<7;j++)if')
+s=s.replace('pos.begin()+5,pos.end()', 'pos.begin()+5,pos.begin()+7').replace('if(type && (!is_sorted','if(type && (!is_sorted')
+s=s.replace('void recurse','int initP;\nvoid recurse').replace('cout<<"FOUND "','for(int i:P[initP])cout<<i;cout<<" FOUND "').replace('recurse(p,p,t,bound','initP=p;recurse(p,p,t,bound')
+s=s.replace('if(rem==bound){','if(false){')
+open('split.cpp','w').write(s)

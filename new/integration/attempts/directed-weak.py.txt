@@ -1,0 +1,8 @@
+from doublecheck import *
+from six import col
+T=[(1,2),(2,5),(2,6),(3,4),(4,7),(4,8)]
+u='ABEFGHCDGH'
+v='EFABGHEFCDGHEF'
+for w in (u,v):
+ print(w,coordinates(w),run(w,1))
+ for t in T:print(t,fired(w,lifts[t][0])[0],col(lifts[t][0]))

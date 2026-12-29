@@ -1,5 +1,7 @@
 # Equal clocks and eventual ambiguity
 
+**Update.** [Directed](Directed.md) excludes the four-answer case on two stars and raises the lower bound on combined collision length there to 34.
+
 ## 1. What is forced
 
 Fix any bank of positive targets on the eight-site menu with distinct incidence signatures on starting tokens. Keep its separate firing lists and ask for the [full response](Six.md). No one-probe promise. Let D be the set of sign differences across all equal-list pairs of arbitrary finite words.

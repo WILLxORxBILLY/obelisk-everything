@@ -1,5 +1,7 @@
 # How long would an unrestricted collision have to be?
 
+**Update.** [Directed](Directed.md) excludes the four-answer case on two stars and raises the lower bound on combined collision length there to 34.
+
 ## 1. What is forced
 
 The [search](horizon.cpp) tests arbitrary pairs of words, including unequal lengths and different reductions. Measure length by the **sum** of their scheduled seed counts. Minimize over all placements of the targets in a shape. It is enough to test one sign mask per orbit of possible nonempty discrepancies from [Six](Six.md). This is an independent finite search with no common reduction or one-probe hypothesis.

@@ -1,0 +1,72 @@
+from pysat.solvers import Solver
+from pysat.formula import IDPool
+from itertools import combinations,product
+import sys
+n=int(sys.argv[1]);mode=sys.argv[2]
+es=[(0,1),(2,3),(4,5),(6,7),(0,2),(0,2),(0,4),(2,6),(-1,-1)]
+N=range(8);K=range(n);A=range(9)
+T=[(0,1),(0,2),(0,3),(4,5),(4,6),(4,7)]
+P=IDPool()
+s=Solver(name='cadical195')
+def add(*x):s.add_clause(list(x))
+def eq(x,y,*cond):
+    add(*cond,x,-y);add(*cond,-x,y)
+def one(l):
+    add(*l)
+    for a,b in combinations(l,2):add(-a,-b)
+def a(w,t,k):return P.id(('a',w,t,k))
+def v(w,t,j,i):return P.id(('v',w,t,j,i))
+def h(w,t,j):return P.id(('h',w,t,j))
+def r(w,t,j):return P.id(('r',w,t,j))
+def f(w,t,j):return P.id(('f',w,t,j))
+if mode=='13':pat=[[(0,4)],[(1,5),(2,6),(3,7)]]
+else:pat=[[(0,3),(7,4)],[(1,5),(2,6)]]
+for w in (0,1):
+ for t in range(n+1):
+    for i in N:one([v(w,t,j,i) for j in N])
+    for j in N:one([v(w,t,j,i) for i in N])
+    for k,(c,l) in enumerate(T):
+     for i in N:
+      z=P.id(('z',w,t,k,i))
+      add(-v(w,t,c,i),z);add(-v(w,t,l,i),z);add(-z,v(w,t,c,i),v(w,t,l,i))
+ for t in K:
+    one([a(w,t,k) for k in A])
+    if t>0:add(-a(w,t-1,8),a(w,t,8))
+    for k,(x,y) in enumerate(es):
+        for j in N:
+            for i in N:
+                m=y if i==x else x if i==y else i
+                eq(v(w,t,j,i),v(w,t+1,j,m),-a(w,t,k))
+                add(-a(w,t,k),-v(w,t,j,i),h(w,t,j) if i!=m else -h(w,t,j))
+    for j,(b,c) in enumerate(T):
+        x,y,z=h(w,t,b),h(w,t,c),f(w,t,j)
+        for u in (1,-1):
+            for d in (1,-1):
+                add(u*x,d*y,-u*d*z)
+    add(-a(w,t,5),*[r(w,t,j) for j in range(len(pat[w]))])
+    for j,(c,d) in enumerate(pat[w]):
+        for z in [a(w,t,5),v(w,t,c,0),v(w,t,d,2)]:add(-r(w,t,j),z)
+        if j:add(-r(w,t,j),*[r(w,i,j-1) for i in range(t)])
+ for j in range(len(pat[w])):one([r(w,t,j) for t in K])
+for j in N:
+ for i in N:
+    for t in (0,n):eq(v(0,t,j,i),v(1,t,j,i))
+for j in range(6):
+ for p,q in product(range(n+1),repeat=2):
+    y=P.id(('eq',j,p,q))
+    if p==q==0 or p==q==n:add(y)
+    if p:eq(y,P.id(('eq',j,p-1,q)),f(0,p-1,j))
+    if q:eq(y,P.id(('eq',j,p,q-1)),f(1,q-1,j))
+    if p and q:
+        l,b=f(0,p-1,j),f(1,q-1,j)
+        for k in A:add(-l,-b,-y,-a(0,p-1,k),a(1,q-1,k))
+        add(-l,-b,-y,P.id(('eq',j,p-1,q-1)))
+    elif p or q:add(-y,-(f(0,p-1,j) if p else f(1,q-1,j)))
+    for i in N:eq(P.id(('z',0,p,j,i)),P.id(('z',1,q,j,i)),-y)
+for i in range(6):add(-f(0,0,i),-f(1,0,i))
+print(n,mode,s.nof_vars(),s.nof_clauses(),flush=True)
+print(s.solve(),s.accum_stats(),flush=True)
+if s.get_model():
+    m=set(s.get_model())
+    print([i+1 for j in N for i in N if v(0,0,j,i) in m])
+    for w in (0,1):print(''.join('ABCDEF GH-'.replace(' ','')[k] for t in K for k in A if a(w,t,k) in m))

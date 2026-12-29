@@ -1,0 +1,11 @@
+from doublecheck import *
+from six import col
+def pair(p,u,v):
+ T=[tuple(sorted((p.index(str(i//3*4))+1,p.index(str(i//3*4+i%3+1))+1))) for i in range(6)]
+ print(T)
+ for w in (u,v):
+  print(w,coordinates(w),run(w,1))
+  for t in T:print(t,fired(w,lifts[t][0])[0],col(lifts[t][0]))
+for i in [24]:
+ p,_,u,v=open('/workspace/scratch/deco%d.txt'%i).readlines()[1].split()
+ pair(p,u,v)
