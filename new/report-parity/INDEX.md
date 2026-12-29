@@ -196,3 +196,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Operational evidence](operation/README.md) · [Exact condition for eventual appearance of every construction](operation/FAIR.md) · [Verification and branch pins](operation/INDEX.md)
 
 [Same performed positive histories, opposite bits](operation/TOGETHER.md) · [Five-role native test](operation/native/SYNC.md)
+
+[Every individual and every compatible partner meaning](operation/TEN.md) · [Sharp sizes](operation/MINIMA.md)

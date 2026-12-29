@@ -5,3 +5,5 @@
 The starting comparison table determines what can be made. An actual history tells which of those possibilities have occurred. The question is whether the intrinsic relation bit must leave positive evidence in every history, even with no special selection mechanism.
 
 [Two histories of indefinite activity](TOGETHER.md) settle the universal claim negatively. [Five roles](native/SYNC.md) already suffice. Every individual can keep acting in both orders while no successful derivation distinguishes the two bits.
+
+[Every individual can meet every compatible meaning](TEN.md), yet even the entire sequence of performed constructions need not distinguish the answers. [Sharp sizes and coverage](MINIMA.md) show when this becomes possible.

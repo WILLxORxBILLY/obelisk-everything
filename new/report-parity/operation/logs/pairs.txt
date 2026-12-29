@@ -1,0 +1,72 @@
+Complete vs cycle
+  L 01 02 03 04 05 (whole relation)
+  R 01 12 23 34 04 (whole relation)
+  changed roles [1, 2, 3, 4] changed contacts 5 [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)]
+  states, meanings L R, ordered contacts L R 10 10 10 30 30
+Complete vs relabelled cycle, one common new role
+  L 01 02 03 04 05 + 13
+  R 04 24 25 15 01 + 13
+  changed roles [0, 1, 2, 3, 4] changed contacts 9 [(0, 2), (0, 3), (0, 5), (1, 3), (1, 4), (2, 4), (2, 5), (3, 5), (4, 5)]
+  states, meanings L R, ordered contacts L R 15 15 15 60 60
+Complete vs cycle, three common new roles, repeats
+  L 01 02 03 04 05 + 02 03 05
+  R 01 12 23 34 04 + 02 03 05
+  changed roles [1, 2, 3, 4] changed contacts 13 [(0, 2), (0, 3), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 4), (2, 6), (2, 7), (3, 5), (3, 7), (4, 7)]
+  states, meanings L R, ordered contacts L R 56 15 15 120 120
+Complete vs cycle, three new roles, distinct
+  L 01 02 03 04 05 + 14 45 34
+  R 01 12 23 34 04 + 24 15 05
+  changed roles [1, 2, 3, 4, 5, 6, 7] changed contacts 19 [(0, 2), (0, 3), (0, 5), (0, 6), (0, 7), (1, 3), (1, 4), (1, 5), (1, 6), (2, 4), (2, 5), (2, 7), (3, 6), (3, 7), (4, 5), (4, 6), (4, 7), (5, 6), (5, 7)]
+  states, meanings L R, ordered contacts L R 58 15 15 120 120
+Five
+  L 01 02 03 14 15 (whole relation)
+  R 01 02 23 35 15 (whole relation)
+  changed roles [2, 3] changed contacts 3 [(0, 2), (0, 3), (2, 3)]
+  states, meanings L R, ordered contacts L R 10 10 10 36 36
+Five plus one common new role
+  L 01 02 03 14 15 + 34
+  R 01 02 23 35 15 + 34
+  changed roles [2, 3] changed contacts 3 [(0, 2), (0, 3), (2, 3)]
+  states, meanings L R, ordered contacts L R 15 15 15 72 72
+Six
+  L 01 12 02 03 14 25 (whole relation)
+  R 01 24 35 03 14 25 (whole relation)
+  changed roles [1, 2] changed contacts 3 [(0, 1), (0, 2), (1, 2)]
+  states, meanings L R, ordered contacts L R 15 15 15 72 72
+Six plus one common new role
+  L 01 12 02 03 14 25 + 05
+  R 01 24 35 03 14 25 + 05
+  changed roles [1, 2] changed contacts 3 [(0, 1), (0, 2), (1, 2)]
+  states, meanings L R, ordered contacts L R 29 15 15 120 120
+Seven
+  L 01 12 23 03 02 14 35 (whole relation)
+  R 24 12 23 05 02 14 35 (whole relation)
+  changed roles [0, 3] changed contacts 3 [(0, 2), (0, 3), (2, 3)]
+  states, meanings L R, ordered contacts L R 29 15 15 120 120
+Ten
+  L 03 04 05 12 13 14 23 25 34 35 (whole relation)
+  R 03 02 05 12 24 14 23 35 04 34 (whole relation)
+  changed roles [1, 4, 7, 8, 9] changed contacts 11 [(0, 4), (0, 7), (1, 3), (1, 4), (1, 5), (1, 6), (2, 8), (2, 9), (3, 7), (5, 9), (6, 8)]
+  states, meanings L R, ordered contacts L R 225 15 15 120 120
+  simultaneous ordered contact pairs 14400 with identical partner 960
+Eleven, repeats
+  L 03 05 12 13 14 23 25 34 35 05 45 (whole relation)
+  R 03 05 12 24 14 23 35 04 34 23 03 (whole relation)
+  changed roles [3, 6, 7, 8, 9, 10] changed contacts 11 [(0, 3), (0, 6), (1, 7), (1, 8), (2, 6), (2, 9), (3, 9), (4, 8), (4, 10), (5, 7), (5, 10)]
+  states, meanings L R, ordered contacts L R 225 15 15 120 120
+  simultaneous ordered contact pairs 14400 with identical partner 960
+Eleven, distinct
+  L 03 04 12 13 14 23 25 34 35 01 15 (whole relation)
+  R 03 23 01 04 14 05 25 34 45 13 15 (whole relation)
+  changed roles [1, 2, 3, 5, 8, 9] changed contacts 11 [(0, 2), (0, 8), (1, 4), (1, 6), (2, 6), (3, 9), (3, 10), (4, 8), (5, 7), (5, 10), (7, 9)]
+  states, meanings L R, ordered contacts L R 225 15 15 120 120
+  simultaneous ordered contact pairs 14400 with identical partner 960
+Length 5 representative counts L R 2 3
+  alignments tested 400 best common projection sizes 10 36
+  entire meaning projections []
+Length 6 representative counts L R 3 10
+  alignments tested 7698 best common projection sizes 15 72
+  entire meaning projections [(15, 15, 15, 60, 60), (15, 15, 15, 72, 72)]
+Complete vs cycle, one extra role, all 225 choices, entire projections [(15, 15, 15, 60, 60)]
+Complete vs cycle, two extra roles, assignments tested 16875 none cover both contact projections
+PASS

@@ -11,3 +11,7 @@ Run `python3 -IB verify.py /path/to/lean Fair` with Lean 4.36.0 and Python 3.10 
 ## Native checks
 
 [Five-role example](native/SYNC.md) · [Sync.obl](native/Sync.obl) · [SyncRows.lean](native/SyncRows.lean) · [32 judgments, 32 reversal controls and 49 reports](native/sync.log). Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH and the [archived stand-in build](../FIRST-SESSION.md). [The runner](native_replay.py) rebuilds the pinned dictionary before replay. Raw `run` passes. Raw `certify` exits 2 for missing `StandardComplexity`. The [shared verifier](../six/native/replay.py) checks that only that unused import is removed before Lean checks the exported proofs and the independent bridge. [Fresh log](logs/native.txt). No compiler correctness claim.
+
+[Full partner coverage](TEN.md) · [FiveSpace.lean](FiveSpace.lean) · [kernel certificate](Data.lean) · [Ten.lean](Ten.lean) · [5](logs/FiveSpace.log), [1](logs/Data.log) and [9](logs/Ten.log) reports · [replay with `Ten`](logs/tenCore.txt). Run `python3 -IB certificate.py` to reproduce the finite input data in memory. The [native check](native/GATES.md) uses [Gates.obl](native/Gates.obl) and all ten columns of product replies, checked by [ten judgments, ten negative controls and 21 reports](native/gates.log). The native runner above now checks both examples with the same export limitation.
+
+[Size and discrepancy bounds](MINIMA.md) · [finite audit](pairs.py) · [output](logs/pairs.txt). The general minima are hand proofs.
