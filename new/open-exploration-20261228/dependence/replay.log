@@ -1,5 +1,31 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Return.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return.same_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return.same_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return.back_iff' depends on axioms: [propext, Quot.sound]
+'Context.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Context.full_cancel' depends on axioms: [propext]
+'Context.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Context.reusable' depends on axioms: [propext, Quot.sound]
+'Context.onto' depends on axioms: [propext, Quot.sound]
+'Context.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.exact_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.all_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.no_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 Python 3.12.14
+states 1 accessible 1 by (permutations,contextual) [((True, True), 1)]
+states 2 accessible 12 by (permutations,contextual) [((False, False), 6), ((False, True), 3), ((True, True), 3)]
+states 3 accessible 432 by (permutations,contextual) [((False, False), 374), ((False, True), 32), ((True, False), 18), ((True, True), 8)]
+states 4 accessible 31488 by (permutations,contextual) [((False, False), 30702), ((False, True), 360), ((True, False), 384), ((True, True), 42)]
+3 commands, distinct phase tables through length 10 1201
+allocations by final count triple 455 maximum cost 13
+5 commands, distinct phase tables through length 10 7098
+allocations by final count triple 455 maximum cost 61
 'Guards.domain' depends on axioms: [propext, Quot.sound]
 'Guards.obstruction' depends on axioms: [propext, Quot.sound]
 'Guards.dichotomy' depends on axioms: [propext, Quot.sound]
@@ -23,6 +49,11 @@ literal losses with minimum equal length two 216
 states 6 transformations 36 minimum test inputs 3
 states 36 transformations 972 minimum test inputs 3
 Frames.obl 5 passed and individually reversed
+   [0, 1]
+Reuse.obl 7 passed and individually reversed
+   [1, 2]
+   [0, 2]
+   [0, 1]
    [0, 1]
 Three.obl 9 passed and individually reversed
    [2, 3]

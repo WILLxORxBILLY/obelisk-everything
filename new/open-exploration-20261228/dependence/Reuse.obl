@@ -1,0 +1,31 @@
+# Total named requests on one plane. The reading is the positive contact bits.
+model Plane {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+case states = [a,b,c]
+read qa = compare(a,states)
+read qb = compare(b,states)
+read profile = [qa,qb]
+prove reuse(states,profile,[turn(a),turn(b)])
+prove reversible(states,profile,profile,[turn(a),turn(b)])
+# A consequence recoverable jointly and genuinely dependent on both.
+read qc = compare(c,states)
+prove covers(profile,qc)
+refute covers(qa,qc)
+refute covers(qb,qc)
+# Two continuations of c are stop or turn by a. Prefix a turn by b.
+z = turn(b,c)
+case old = [c,turn(a,c)]
+case fresh = [z,turn(a,z)]
+read before = [compare(a,old),compare(b,old)]
+read after = [compare(a,fresh),compare(b,fresh)]
+refute covers(after,before)
+# The empty fragment and a,b,a fix c equally. As operations they
+# differ on another input a, which the same system can reach.
+case atc = [c,turn(a,turn(b,turn(a,c)))]
+case ata = [a,turn(a,turn(b,turn(a,a)))]
+read oneinput = [compare(a,atc),compare(b,atc)]
+read otherinput = [compare(a,ata),compare(b,ata)]
+refute covers(oneinput,otherinput)

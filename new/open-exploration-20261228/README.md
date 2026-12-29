@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Do internal dependencies force preservation?](dependence/README.md)** Every defining equation survives while previously distinct future experiments merge. [Native turns](dependence/Frames.obl) · [Exact guard theorem](dependence/Guards.md) · [Three factors](dependence/Three.md)
+**[Do internal dependencies force preservation?](dependence/README.md)** Every defining equation survives while previously distinct future experiments merge. [Native turns](dependence/Frames.obl) · [Exact guard theorem](dependence/Guards.md) · [Three factors](dependence/Three.md) · [Finite criterion](dependence/Context.md) · [One crossing](dependence/Phases.md)
 
 **[Can preserving capacity require progress?](capacity/README.md)** A reversible escape is excluded at every step in one model. A forced gain blocks every subsequent advance in another. [Four cases](capacity/Motion.md) · [Exact cost](capacity/Budget.md)
 
