@@ -629,6 +629,12 @@ theorem start_item (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (
   refine made_things_alike h h' _ _ _ _ m1 m2 ?_ ?_
   · show third (mean (.made u v)) .y = _; rw [a]; rfl
   · show xor (xor (rd (.made u v)) false) (sign (mean (.made u v)) .y) = _; rw [a, b]; rfl
+/-- **14b. All that is left of a way round (CHAIN step 126).** Take any two ways to come back from x to the meaning and the sign of x, by whatever firings, however many. They are read
+alike. So a view can tell at most that x is not one of them: that something happened, and not what, how often or in which order. -/
+theorem only_that_it_happened (h : R.Carries) (h' : R.CarriesFirst) (u v u' v' : Th) (md : Made (.made u v)) (me : Made (.made u' v'))
+    (a : mean (.made u v) = mean .x) (a' : mean (.made u' v') = mean .x) (b : rd (.made u v) = rd .x) (b' : rd (.made u' v') = rd .x) :
+    R.say (.made u v) = R.say (.made u' v') :=
+  made_things_alike h h' u v u' v' md me (a.trans a'.symm) (b.trans b'.symm)
 end Reading
 /-- the four: the meaning alone; with made or not; with the sign; with both -/
 def two (withSign withMade : Bool) : Reading where
@@ -668,4 +674,5 @@ end TwoIsForced
 #print axioms TwoIsForced.Reading.sign_all_or_none
 #print axioms TwoIsForced.Reading.twice_is_nothing
 #print axioms TwoIsForced.Reading.start_item
+#print axioms TwoIsForced.Reading.only_that_it_happened
 #print axioms TwoIsForced.four_readings

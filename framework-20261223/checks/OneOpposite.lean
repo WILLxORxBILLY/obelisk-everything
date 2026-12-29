@@ -166,6 +166,24 @@ theorem four_times (h : R.Carries) {s c : R.S} (b : R.Back s) (o : R.ot s c = tr
   have m := makers_swapped h oc (c := c) (by rw [b c o']; exact o)
   rw [b c o'] at m
   unfold turn; rw [if_pos o, if_pos o1, if_pos o2, if_pos o3]; exact m.2
+/-! ## All the way round (CHAIN step 126) -/
+/-- **4c.** In every frame: any thing s, a start item too, turned four times by c, is [c, [s, c]]. That fires like s, on both sides, with everything. If s is made it is s. So going
+all the way round changes nothing but this: what comes back is made. -/
+theorem all_the_way_round (h : R.Carries) {s c : R.S} (o : R.ot s c = true) :
+    R.turn c (R.turn c (R.turn c (R.turn c s))) = R.op c (R.op s c) ∧
+    (∀ r, R.ot r s = true → R.op r (R.op c (R.op s c)) = R.op r s ∧ R.op (R.op c (R.op s c)) r = R.op s r) ∧ (R.Back s → R.op c (R.op s c) = s) := by
+  have o' : R.ot c s = true := by rw [ot_symm]; exact o
+  have o1 : R.ot (R.op s c) c = true := by rw [ot_op o, o, ot_self]; rfl
+  have o2 : R.ot (R.op (R.op s c) c) c = true := by rw [ot_op o1, o1, ot_self]; rfl
+  have oc : R.ot c (R.op s c) = true := by rw [ot_symm]; exact o1
+  have cp : R.ot (R.op c (R.op s c)) c = true := by rw [ot_round o]; exact o
+  refine ⟨?_, fun r n => round_alike h o r n, fun b => b c o'⟩
+  -- the copy [c, [s, c]] is made, so four turns bring it back; and its first turn is that of s
+  have k := (makers_swapped h oc (c := c) cp).2
+  have e : R.op (R.op c (R.op s c)) c = R.op s c := (round_alike h o c o').2
+  unfold turn
+  rw [if_pos o, if_pos o1, if_pos o2, if_pos (show R.ot (R.op (R.op (R.op s c) c) c) c = true by rw [ot_op o2, o2, ot_self]; rfl)]
+  unfold twice at k; rw [e] at k; exact k
 /-! ## The demand in one line (CHAIN step 124) -/
 /-- **A third that goes into both makers drops out.** For s, t and c each other to the other two: [[s, c], [t, c]] and [[c, s], [c, t]] are read as [s, t]. -/
 structure DropsOut (R : Reading) : Prop where
@@ -520,6 +538,7 @@ end OneOpposite
 #print axioms OneOpposite.Reading.one_opposite
 #print axioms OneOpposite.Reading.makers_swapped
 #print axioms OneOpposite.Reading.four_times
+#print axioms OneOpposite.Reading.all_the_way_round
 #print axioms OneOpposite.Reading.drops_out_is_enough
 #print axioms OneOpposite.Reading.carries_drops_out
 #print axioms OneOpposite.the_sign_meets_it
