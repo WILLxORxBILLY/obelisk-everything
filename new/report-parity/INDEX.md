@@ -122,3 +122,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [The 16 and 10 bounds under seed tests](bare/SEED-BOUND.md) · [Two comparisons at the third actor](bare/Third.lean)
 
 [Bare-pair replay and receipts](bare/INDEX.md#complete-replay)
+
+## The two remaining equalities
+
+[Depth and the original complete-run definitions](direct/README.md) · [Sources and verification](direct/INDEX.md) · [Eight branch tips](direct/BRANCHES.tsv)

@@ -74,3 +74,5 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 ## Does the turn carry firing from the bare pair?
 
 [The bare-pair study](bare/README.md) separates the profile law from equality of ordered readings. It gives an earliest two-firing counterexample, the exact [limits on readings that carry](bare/UNIVERSAL.md), and the [two-seed criterion](bare/SEED-BOUND.md). [Sources, proofs and replay](bare/INDEX.md).
+
+[The two direct-product tests](direct/README.md) compare the proposed equalities with the original record by depth and with the charged reading.

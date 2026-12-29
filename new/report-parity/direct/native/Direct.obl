@@ -1,0 +1,88 @@
+# Only X,Y are leaves. The first operand is the target of turn.
+# A = X*Y versus U = X*(X*(Y*X)).
+# B = Y*X versus V = Y*(Y*(X*Y)).
+model Direct {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+A = turn(Y,X)
+B = turn(X,Y)
+D = turn(B,X)
+E = turn(A,Y)
+U = turn(D,X)
+V = turn(E,Y)
+C = turn(A,X)
+F = turn(B,Y)
+case bank = [X,Y,A,U,B,V,E,F,D,C]
+case pairs = [A,U,B,V]
+read bx = compare(Y,bank)
+read byY = compare(X,bank)
+read none = compare(I,bank)
+prove force([0,0,0,0],0,compare(X,pairs),1)
+prove force([0,0,0,0],0,compare(Y,pairs),1)
+
+# Read an existing tree. The zero profile denotes an absent leaf.
+# Original leaves, left children that are leaves, right children that
+# are leaves. All three columns are checked in DirectRows.lean.
+case leaf = [X,Y,I,I,I,I,I,I,I,I]
+case leftLeaf = [I,I,X,X,Y,Y,Y,Y,X,X]
+case rightLeaf = [I,I,Y,I,X,I,I,I,I,I]
+read seedX = compare(Y,leaf)
+read seedY = compare(X,leaf)
+read m00 = other(seedX,seedY)
+read directXY = change(compare(Y,leftLeaf),compare(X,rightLeaf))
+read directYX = change(compare(X,leftLeaf),compare(Y,rightLeaf))
+read m10 = other(m00,directXY)
+read m01 = other(m00,directYX)
+read m11 = other(m10,directYX)
+prove force(none,0,change(directXY,directYX),0)
+prove force(none,0,change(m00,other(directXY,directYX)),0)
+prove force(none,0,other(m11,other(m01,directXY)),0)
+
+# Ordered products in the signed dictionary. Use the relative sign
+# with respect to qX, qY and qA (the third representative).
+word qX = word("iX")
+word qY = word("iZ")
+word qA = enact(qX,qY)
+word qB = enact(qY,qX)
+word qD = enact(qX,qB)
+word qE = enact(qY,qA)
+word qU = enact(qX,qD)
+word qV = enact(qY,qE)
+word qC = enact(qX,qA)
+word qF = enact(qY,qB)
+case words = [qX,qY,qA,qU,qB,qV,qE,qF,qD,qC]
+word invX = enact(qX,"inv")
+word invY = enact(qY,"inv")
+word invZ = enact(qA,"inv")
+sX = enact(enact(qX,invX),"sign")
+sY = enact(enact(qY,invY),"sign")
+sA = enact(enact(qA,invZ),"sign")
+sU = enact(enact(qU,invZ),"sign")
+sB = enact(enact(qB,invZ),"sign")
+sV = enact(enact(qV,invZ),"sign")
+sE = enact(enact(qE,invX),"sign")
+sF = enact(enact(qF,invX),"sign")
+sD = enact(enact(qD,invY),"sign")
+sC = enact(enact(qC,invY),"sign")
+read sign = [sX,sY,sA,sU,sB,sV,sE,sF,sD,sC]
+read relative = [sA,sU,sB,sV]
+prove force([0,0,1,1],0,relative,0)
+prove force([0,0,1,1],1,relative,1)
+
+# On the four Z rows, only the selected direct products can split
+# from their respective signed twins.
+read isZ = change(bx,byY)
+read positiveZ = other(isZ,change(isZ,sign))
+read negativeZ = change(isZ,sign)
+prove force(isZ,1,m00,0)
+prove force(positiveZ,1,m10,"free")
+prove force(positiveZ,1,m01,0)
+prove force(negativeZ,1,m10,0)
+prove force(negativeZ,1,m01,"free")
+prove force(positiveZ,1,m11,"free")
+prove force(negativeZ,1,m11,"free")
+refute covers([bx,byY,sign,m01],m10)
+refute covers([bx,byY,sign,m10],m01)
+prove perp([bx,byY,sign,m11])

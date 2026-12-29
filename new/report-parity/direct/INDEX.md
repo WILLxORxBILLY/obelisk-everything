@@ -1,0 +1,30 @@
+# Direct products from two starts
+
+[Main argument](README.md) · [Research index](../INDEX.md) · [Earlier two-actor theorem](../bare/SEED-BOUND.md)
+
+## Sources and status
+
+This study continues from `c836b7be28857f7dd40811c676623d33de933da2`. [Eight remote tips](BRANCHES.tsv) were compared with the [previous pins](../crossed/BRANCHES.tsv). Only the framework advanced, by one commit to `8132b39cfe7a5cbd29a19d5d509f929279c00157`. The [new Step 118][step] takes carrying on both sides as a premise. In particular [`Count.together_carries`][count] receives `h : R.Carries`. The step adds the parities of the start items, then appeals to the Step 116 argument on paper. Both pairs here have the same parities. This argument cannot give carrying from those parities. The source `TwoIsForced.lean` is unchanged. The separate [parallel study][parallel] distinguishes continuation and preservation for supplied executions. Here the inputs are just the two legal construction trees in each comparison.
+
+* [`TwoIsForced`][source] defines `Th`, `Made`, `Reading` and the turns. [`ByDepth`][depth] and [`ByDepthExists`][exist] give the depth lists, the binary plane and complete-run theorems. [Step 96][order] keeps the two orders separate.
+* The [previous study](../bare/INDEX.md) identified the two tests, the exceptional direct products, and the six-state obstruction. Here we verify their exact readings in the framework's own semantics and identify the six-state bit with membership in its depth-one list. These are questions about ordered derivations. No added selection or firing rule is involved.
+
+## Verification
+
+Run from `new/report-parity/direct` with Lean 4.15.0 on PATH. The Git objects for both pins must be available. [verify.py](verify.py) materializes the three framework modules and needed prior proofs from their pinned Git objects in a fresh directory. It checks the strict build, source hashes in the transcript and exact dependency logs. Use `python3 -IB verify.py Depth` for [the first build](logs/depth.txt) or omit the module names for all local top-level proofs. Warnings are errors. The verifier rejects placeholders and nonstandard dependency reports.
+
+[Depth.lean](Depth.lean) · [11 reports](logs/Depth.log) · upstream [ByDepth](logs/ByDepth.log), [ByDepthExists](logs/ByDepthExists.log), [TwoIsForced](logs/TwoIsForced.log).
+
+[step]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/CHAIN.md#L585
+[order]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/CHAIN.md#L426
+[count]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/OneOpposite.lean
+[source]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/TwoIsForced.lean
+[depth]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/pending/ByDepth.lean
+[exist]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/pending/ByDepthExists.lean
+[parallel]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/745231d88a72b42a8d7f75c7ef8428fa8564e3c3/new/open-exploration-20261228/capacity/Crossing.md
+
+### Native depth comparison
+
+[Direct.obl](native/Direct.obl) · [native receipt](native/Direct.json) · [export](native/Direct.cert.lean) and [50 reports](native/Direct.lean.log) · [bridge](native/DirectRows.lean) and [6 reports](native/DirectRows.lean.log) · [replay](native/direct.py) and [result](native/direct.log).
+
+Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDictionary.olean` and the [archived stand-in executable](../FIRST-SESSION.md). Run `python3 -IB native/direct.py /path/to/kernel /path/to/obelisk-lang`. All 17 judgments passed. Each individual reversal failed only at the changed index. Raw `certify` exits 2 for the missing `StandardComplexity` module. The [shared runner](../six/native/replay.py) drops precisely the unused import, checks the resulting certificate with strict warnings, then checks the bridge and compares the files byte for byte. This is a check of the examples and resulting proofs. Compiler correctness is outside the claim.
