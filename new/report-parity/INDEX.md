@@ -138,3 +138,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [What survives every finite list of right turns](direct/REUSE.md#every-finite-sequence-of-right-turns)
 
 [Exactly which depths give each direct answer](direct/SPECTRUM.md) · [Two active extensions](direct/native/Spectrum.obl)
+
+[Complete replay and branch receipts](direct/INDEX.md#complete-replay)

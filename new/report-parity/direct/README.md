@@ -11,6 +11,18 @@ $$
 
 The pairs $A,C$ and $B,D$ have the same meaning $Z$, the same leaf multiplicities modulo two, the same first leaf and the same made status. Their signs agree within each pair. The orders $A,B$ have opposite signs. These are the two [specific tests](../bare/SeedClose.lean) remaining after right carrying by the seeds on every active pair has been granted. That grant is a hypothesis in the earlier theorem. The bare pair itself supplies no such grant.
 
+Under that hypothesis each direct answer satisfies a sharp [depth dichotomy](SPECTRUM.md). Failure means the answer is confined to depth one. Success means it occurs at one and every depth from three onward. [One actual firing](REUSE.md) gives the same output from either side of each proposed equality, even when the two roots differ.
+
+| Reached readings needed | Exactly one failure | Both failures |
+|---|---:|---:|
+| [Unrestricted](MINIMUM.md) | 5 | 6 |
+| [Both seeds carry on the right](MINIMUM.md) | 6 | 6 |
+| [Original sign readable](SIGNED-MIN.md) | 8 | 10 |
+| [Original sign readable and both seeds carry on the right](REUSE.md#why-both-leaves-matter) | 9 | 10 |
+| [Original sign readable and either maker recoverable](native/TWELVE.md) | 12 | 12 |
+
+Each row lists its own hypotheses. Combining both seed tests with recovery of either maker excludes failures. [Proofs, native runs and replay](INDEX.md#complete-replay).
+
 ## A distinction already in the framework
 
 Use the framework's [list of things made by depth][depth]. Ask whether a tree belongs to its list through depth one. This depends entirely on the construction, with no clock, choice of actor or count of repeated events.

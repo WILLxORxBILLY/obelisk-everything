@@ -58,3 +58,29 @@ Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDict
 [Argument](SPECTRUM.md) · [Spectrum.lean](Spectrum.lean) and [6 reports](logs/Spectrum.log) · [isolated build](logs/all.txt) with `python3 -IB verify.py`. The positive extensions and impossibility of depth two concern legal trees in the original syntax. Their implications for arbitrary lasting readings require the two indicated seed hypotheses.
 
 [Spectrum.obl](native/Spectrum.obl) · [receipt](native/Spectrum.json) · [certificate](native/Spectrum.cert.lean) and [38 reports](native/Spectrum.lean.log) · [bridge](native/SpectrumRows.lean) and [3 reports](native/SpectrumRows.lean.log) · [runner](native/spectrum.py) and [log](native/spectrum.log). Run `python3 -IB native/spectrum.py /path/to/kernel /path/to/obelisk-lang` with the same prerequisites and import limitation as above. The 8 judgments and 8 negative controls concern the finite representatives at depths one, three and four. The induction for all depths is in the 4.15.0 proof.
+
+## Complete replay
+
+Use Lean 4.36.0 on PATH and pass the archived [Obelisk executable](../FIRST-SESSION.md#what-was-independently-checked) and Lean 4.15.0 explicitly. The Git object store must include the two pins above and the [dictionary verifier's](../crossed/verify.py) pins `a633699f71fa0ee615bd8b0d62ae6daad56552aa` and `e2caa82851b9fc2144d9d158049e333a03b44015`.
+
+```sh
+python3 -IB replay_all.py /path/to/obelisk-lang /path/to/lean-4.15.0/bin/lean
+```
+
+The [runner](replay_all.py) compares the [strict source build](logs/all.txt), [enumeration](logs/extrema.txt), fresh dictionary through `Net.lean` and all four native logs with the recorded bytes. [Combined receipt](logs/replay.txt). The 4.15 build checks 28 files with 197 dependency reports, including 80 reports from the ten new modules. The three distinct .obl programs contain 38 judgments. All 38 individual reversed controls fail at their changed index. The reuse experiment replays the first program. Counting each certificate and bridge once gives 145 Lean 4.36 reports.
+
+The original `certify` command exits 2 on all three files because the archived executable's export imports the unavailable `StandardComplexity` module. Only this unused import is removed for the subsequent strict proof builds. The native checks provide finite examples, with the general statements in the separate proofs above. No change to the framework, dictionary, turn, or conditions for firing is assumed.
+
+## Branch receipts
+
+The work stays on `codex/report-parity-20261228-24d3d68`, continuing from `c836b7be28857f7dd40811c676623d33de933da2`. All eight [Claude tips](BRANCHES.tsv) still matched at the final comparison.
+
+| Result | Commit |
+|---|---|
+| Original depth lists and complete runs | `90098f2385c54e09293201a25ad5fad4630e2446` |
+| Minimum of five or six | `8ed4b59a8b49c53a98240c3c361786e44e22cf9d` |
+| Signed lower bounds and twelve-state example | `f6bfd6ebf6780f9f748583d42b1a69b2cfe3e971` |
+| Recurrence, active use and finest quotient | `2ca4ab59cecfdb8b79ad08cb97d8a2dc98cd3f12` |
+| All failures and nine signed readings | `ea74e1600539a8bfdd85f07d50fe9b213d81505a` |
+| Arbitrary right-turn sequences | `39e48f9b0e5a2b870defb5d035427141f053026f` |
+| Exact depths | `51810781b3db3b02c35768c207ecebec8d2a3418` |
