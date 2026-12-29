@@ -1,0 +1,138 @@
+Kernel.lean:34:31: error: Application type mismatch: The argument
+  x
+has type
+  V
+but is expected to have type
+  Form V
+in the application
+  interchange f x
+Kernel.lean:34:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Add (Form V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Kernel.lean:94:48: error: unsolved goals
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+i : A
+l : List A
+ih :
+  ∀ (d : V → V),
+    Linear d →
+      (∀ (x : V), H f s (d x)) → (∀ (x : V), (∀ (i : A), i ∈ l → f.B x (s i) = false) → d x = 0) → Realized f s d
+d : V → V
+lin : Linear d
+ok : ∀ (x : V), H f s (d x)
+detect : ∀ (x : V), (∀ (i_1 : A), i_1 ∈ i :: l → f.B x (s i_1) = false) → d x = 0
+test : ¬∀ (x : V), (∀ (j : A), j ∈ l → f.B x (s j) = false) → d x = 0
+y : V
+hy : ¬((∀ (j : A), j ∈ l → f.B y (s j) = false) → d y = 0)
+yl : ∀ (j : A), j ∈ l → f.B y (s j) = false
+e : f.B y (s i) = false
+p : ∀ (j : A), j ∈ l → f.B y (s j) = false
+⊢ ∀ (a : A), a ∈ l → f.B y (s a) = false
+Kernel.lean:105:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d (?x + ?y)
+in the target expression
+  (fun x => d x + p x) (a + b) = (fun x => d x + p x) a + (fun x => d x + p x) b
+
+case lin
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+i : A
+l : List A
+ih :
+  ∀ (d : V → V),
+    Linear d →
+      (∀ (x : V), H f s (d x)) → (∀ (x : V), (∀ (i : A), i ∈ l → f.B x (s i) = false) → d x = 0) → Realized f s d
+d : V → V
+lin : Linear d
+ok : ∀ (x : V), H f s (d x)
+detect : ∀ (x : V), (∀ (i_1 : A), i_1 ∈ i :: l → f.B x (s i_1) = false) → d x = 0
+test : ¬∀ (x : V), (∀ (j : A), j ∈ l → f.B x (s j) = false) → d x = 0
+y : V
+hy : ¬((∀ (j : A), j ∈ l → f.B y (s j) = false) → d y = 0)
+yl : ∀ (j : A), j ∈ l → f.B y (s j) = false
+yi : f.B y (s i) = true
+p : V → V := pulse f (s i) (d y)
+hp : ∀ (x : V), H f s (p x)
+a b : V
+⊢ (fun x => d x + p x) (a + b) = (fun x => d x + p x) a + (fun x => d x + p x) b
+Kernel.lean:110:33: error: unsolved goals
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+i : A
+l : List A
+ih :
+  ∀ (d : V → V),
+    Linear d →
+      (∀ (x : V), H f s (d x)) → (∀ (x : V), (∀ (i : A), i ∈ l → f.B x (s i) = false) → d x = 0) → Realized f s d
+d : V → V
+lin : Linear d
+ok : ∀ (x : V), H f s (d x)
+detect : ∀ (x : V), (∀ (i_1 : A), i_1 ∈ i :: l → f.B x (s i_1) = false) → d x = 0
+test : ¬∀ (x : V), (∀ (j : A), j ∈ l → f.B x (s j) = false) → d x = 0
+y : V
+hy : ¬((∀ (j : A), j ∈ l → f.B y (s j) = false) → d y = 0)
+yl : ∀ (j : A), j ∈ l → f.B y (s j) = false
+yi : f.B y (s i) = true
+p : V → V := pulse f (s i) (d y)
+hp : ∀ (x : V), H f s (p x)
+x : V
+hx : ∀ (i : A), i ∈ l → f.B x (s i) = false
+e : f.B x (s i) = false
+⊢ ∀ (a : A), a ∈ l → f.B x (s a) = false
+Kernel.lean:110:8: error: unsolved goals
+case detect.false
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+i : A
+l : List A
+ih :
+  ∀ (d : V → V),
+    Linear d →
+      (∀ (x : V), H f s (d x)) → (∀ (x : V), (∀ (i : A), i ∈ l → f.B x (s i) = false) → d x = 0) → Realized f s d
+d : V → V
+lin : Linear d
+ok : ∀ (x : V), H f s (d x)
+detect : ∀ (x : V), (∀ (i_1 : A), i_1 ∈ i :: l → f.B x (s i_1) = false) → d x = 0
+test : ¬∀ (x : V), (∀ (j : A), j ∈ l → f.B x (s j) = false) → d x = 0
+y : V
+hy : ¬((∀ (j : A), j ∈ l → f.B y (s j) = false) → d y = 0)
+yl : ∀ (j : A), j ∈ l → f.B y (s j) = false
+yi : f.B y (s i) = true
+p : V → V := pulse f (s i) (d y)
+hp : ∀ (x : V), H f s (p x)
+x : V
+hx : ∀ (i : A), i ∈ l → f.B x (s i) = false
+e : f.B x (s i) = false
+⊢ d x = 0
+Kernel.lean:94:59: error: This simp argument is unused:
+  p
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Kernel.lean:110:44: error: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Integration.necessary' depends on axioms: [propext, sorryAx]
+'Integration.paired' depends on axioms: [propext]
+'Integration.eliminate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Integration.kernel_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
