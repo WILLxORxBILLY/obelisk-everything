@@ -132,3 +132,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Signed minima of eight, ten and twelve](direct/SIGNED-MIN.md) · [Recovery and symmetry](direct/EXTREMA.md) · [A reversible twelve-state witness](direct/native/TWELVE.md)
 
 [Recurrence, single active use and the finest right-carrying quotient](direct/REUSE.md)
+
+[All right carrying failures and the nine-state signed minimum with both seeds carrying](direct/REUSE.md#where-can-a-carrying-equation-fail) · [Native replay](direct/native/REUSE.md)

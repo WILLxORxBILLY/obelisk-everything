@@ -39,3 +39,26 @@ A discrepancy at the root is consequently invisible **after one actual firing** 
 Now let $T$ be any globally right-carrying reading determined by $R$ on legal trees. Replace a tree by the ordinary representative of its fourteen-state tag. This keeps its $T$ answer, by the same universal theorem. Its new $R$ answer is precisely the old projected answer. Therefore equal projected answers imply equal $T$ answers. Conversely any reading determined by the projection is already determined by $R$. This is the sense in which the projection is finest. Unused states, silent products and the choice of which view to keep are outside the claim.
 
 [source]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/TwoIsForced.lean#L233-L234
+
+## Where can a carrying equation fail?
+
+Write $T_c$ for the original right turn. For all legal trees $c,s,t$ with $s,t$ active, the two routes satisfy the exact formula
+
+$$
+T_c(s)*T_c(t)=p(T_c(s*t)).
+$$
+
+Operations in the display are on readings. The [Lean proof](Routes.lean) works even if the carrier has extra states, since the inputs here are trees. The fourteen ordinary tags agree on the two routes by global right carrying in that table. The right side of the ordinary carrying test, turning the inputs and then firing, is always a tree of depth at least two. Indeed at least one input must have fired with the actor. The projection therefore leaves that route unchanged.
+
+In particular **the complete list of failures** on the original trees is as follows.
+
+* The actor means $Z$, the two trees are literally $x,y$ in that order, and $R(A)\ne R(C)$.
+* The actor means $Z$, the two trees are literally $y,x$ in that order, and $R(B)\ne R(D)$.
+
+An active turn of the product would make a new tree of depth at least two. The only other case is that the actor holds the direct product fixed. These are exactly the listed failures. Once such a pair of differing results is used in an actual firing on either side against a common reached partner the results agree. The [native checks](native/REUSE.md) verify the formula on all 2,480 choices of actor and active pair in the eight direct examples.
+
+## Why both leaves matter
+
+[Leaves.lean](Leaves.lean) shows that if either original answer also comes from a made tree, substitute that tree for the leaf in each direct order. This makes both products deeper without changing their readings. The recurrence theorem gives both equalities. This sufficient condition need not hold when the equalities hold. For instance, keeping the leaf marker alone in the [native comparison](native/README.md) retains both leaves separately.
+
+Thus a single failure duplicates the two positive seed labels and at least one signed $Z$ label. With the sign retained this raises the sharp single-failure minimum from [eight without the seed premises](SIGNED-MIN.md) to nine with them. Both failures cost ten either way. The signed modes of the native comparison attain both bounds even with carrying on both sides by each seed.

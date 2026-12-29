@@ -57,3 +57,5 @@ The [twelve-state example](native/TWELVE.md) reaches the bound with both makers 
 ## Can the difference come back?
 
 [The recurrence theorem](REUSE.md) answers this under right carrying by both seeds. Each equality holds exactly when its direct reading occurs on a legal tree of depth greater than one. One such occurrence gives arbitrarily deep ones. Every active use of a direct product already gives the same answer as using its longer form, in either slot. Global right carrying holds exactly when using a third-meaning reading once against $x$ on the right separates all such readings. Four turns on that fibre compute the finest globally right-carrying observation obtainable from the given one.
+
+[The exact failure list](REUSE.md#where-can-a-carrying-equation-fail) applies to every actor and every active pair of legal trees under the same seed hypotheses. Only an actor over $Z$ acting on the two literal leaves in a failed order can witness a failure. A made copy of either seed answer would force both equalities.
