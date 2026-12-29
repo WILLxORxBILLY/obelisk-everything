@@ -220,3 +220,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Conditional recovery under uniform sampling, and how many pairs actually fire](operation/UNIFORM.md)
 
 [Matching all finite patterns of meaning contacts while the intrinsic bit stays hidden](operation/NORMAL.md)
+
+[Positive probability of matching even the entire contact sequences of two independent runs](operation/CONTACTS.md)
