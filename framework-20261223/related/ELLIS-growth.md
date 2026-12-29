@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`46cbda54…`). It was written at Billy's "Force the growth".
+- The report matches the sha256 the Ellis session gave (`4b033361…`), after `checks/ellis/computed/fix_growth.pl` and `fix_growth_2.pl` (read first) were run here on `46cbda54…`; the result matches. It was written at Billy's "Force the growth".
 - Lean: `checks/EllisGrowth.lean` (the report's `Growth.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_growth.sh` (read first) from `checks/EllisRuler.lean`, `checks/EllisScale.lean` and `checks/ellis/computed/part3.lean`. The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtysixth/` holds `G1_crowded.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/nets.lean` (read first) was run here with `lean --run` on 8 2000 2 (4,533,704 tests, 0 against the bound, largest growth 1.25) 10 60 3 (464,310 tests, 0 against, 1.25) and 11 12 4 (151,195 tests, 0 against, 1.25): 5,149,209 tests on 2,072 nets, as reported.
-- Notes from the framework session: `Shortest` is a certificate that two items are D steps apart (a count of steps that changes by at most one along a link, and a way that realises it); that is the right hypothesis. The contradiction with nature is conditional on reading the redshift as the growth of a ratio of links, as the report says in sections 3 and 5. "Disclosures inside matter" is allowed formally by step 59 (a disclosure supplies new items with their comparisons), but "inside matter" needs a way to tell matter from space, which the register does not have, as the report itself says; so the line put back on the short list is "something that tells matter from space and shortens it", supplied with a formulation or a disclosure, never by the law (decision 3, P2). Whether any of it enters the chain is Billy's decision.
+- The framework session's review (the contradiction is conditional on reading the redshift as growth of a ratio of links; the line put back holds two supplies, telling matter from space and shortening matter, neither of them the law) is worked into this version. `Shortest` is the right hypothesis. Whether any of it enters the chain is Billy's decision.
 
 # Can space grow in the net?
 
-Agent-written, Dec 29, 2026. Thirty-sixth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 29, 2026. Thirty-sixth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: points 3 and 4, and section 4.
 
 The question left by `RULER.md`: nature's rulers see space grow, and here every distance shrinks. A ruler could still see growth if it shortened faster than the space between things. Does anything make crowded places shorten faster than empty ones?
 
@@ -21,8 +21,8 @@ As in `RULER.md`, a ruler reads the links of the distance divided by its own lin
 
 1. **No. Not the law, and not the shape of any start.** Every way shortens by the same factor in every net, however crowded it is in one place and empty in another. [Lean, every start, every depth: `no_growth`; .obl: G1]
 2. **There is a number.** Let a kept ruler read q at the start. It never reads more than one and a half times q, plus one. [Lean: `no_growth`]
-3. **Nature reads about 1,091 times as much.** That is the growth since the first light (Planck, 2018). So the bare register, with rulers that are kept, is contradicted here, and no choice of start repairs it.
-4. **Growth can be supplied:** something must bring short ways into matter, and not into the space between. That goes on the short list.
+3. **Nature reads about 1,091 times as much.** That is the growth since the first light (Planck, 2018). So the bare register, with rulers that are kept, is contradicted here, and no choice of start repairs it. This leans on three things: that a ruler reads a ratio of links, that nature's rulers are kept, and that the redshift means growth. What is measured is a ratio of wavelengths, and not a ruler (section 3). (Dec 29, `SHIFT.md`: this takes the redshift as growth of a length. What is measured is light, and there it is a matter of the clock.)
+4. **Growth can be supplied, and it takes two supplies:** something that tells matter from space, and something that shortens matter. That goes on the short list.
 5. **Even then it ends.** Whatever is added, the reading grows at most by the number of links that the ruler had. [Lean: `at_most_its_links`]
 
 ---
@@ -74,13 +74,13 @@ In the register this means: matter shortens, and the space between does not. Two
 
 - The second is a formulation, and not the bare register: it prefers some pairs (decision 3).
 - In both, a ruler loses its links and has one at least. So growth ends. To see 1,091 times, a ruler needs at least 1,091 links at the first light. With the second way that takes about ten rounds. [Mine]
-- Neither says why matter should be singled out. Nothing in the register tells matter from space.
+- **Both need something that tells matter from space,** and nothing in the register does. A disclosure may supply new items anywhere (step 59). But "inside matter" already uses the difference. So this is a supply of its own.
 
-**So the short list gets a line back:** something that shortens matter and not the space between. [Mine]
+**So the short list gets a line back, and it holds two supplies:** something that tells matter from space, and something that shortens matter. Neither can be the law (decision 3). [Mine]
 
 ## 5. The next reduction
 
-Nobody lays a ruler between galaxies. What is measured is light: it arrives stretched, compared with the light of the same atoms here. That is a comparison of two rates, and not of two lengths. **So the question to force is: does a signal that crosses the net arrive stretched?** If it does, the failure above is one of rulers only. If it does not, it stands on two legs.
+Nobody lays a ruler between galaxies. What is measured is light: it arrives stretched, compared with the light of the same atoms here. That is a comparison of two rates, and not of two lengths. **So the question was: does a signal that crosses the net arrive stretched?** `SHIFT.md`: not if time is counted in rounds. On a clock that counts faster than it doubles, it does.
 
 ## 6. How it was checked
 

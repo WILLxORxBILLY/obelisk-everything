@@ -1,0 +1,3 @@
+# Turns the first GROWTH.md (46cbda54) into the second one: perl -0pi fix_growth.pl GROWTH.md
+s{(So the bare register, with rulers that are kept, is contradicted here, and no choice of start repairs it\.)}{$1 (Dec 29, `SHIFT.md`: this takes the redshift as growth of a length. What is measured is light, and there it is a matter of the clock.)};
+s{\*\*So the question to force is: does a signal that crosses the net arrive stretched\?\*\* If it does, the failure above is one of rulers only\. If it does not, it stands on two legs\.}{**So the question was: does a signal that crosses the net arrive stretched?** `SHIFT.md`: not if time is counted in rounds. On a clock that counts faster than it doubles, it does.};
