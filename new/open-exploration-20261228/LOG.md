@@ -260,3 +260,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 55 · Knowing one can move can be harder than knowing one can keep moving
 
 [Exact costs and classification](continuation/Cost.md). In a finite XOR-closed history algebra of dimension N with dead subspace of dimension d, testing capacity for endless change requires N−d independent binary readings, one more with restoration when d>0. This is at least N/2, with equality exactly for products of the four-state example. The four-state example alone admits a single linear answer. Testing whether even one change is available costs N and is impossible with restoration for d≥2. Written proofs use the earlier unit-span theorem. [Two copies in the evaluator](continuation/Two.obl) · [Checks](continuation/Cost.py) · [Output](continuation/replay.log).
+
+## 56 · When a reversible test creates the activity it reports
+
+[Self-consistency theorem](continuation/Feedback.md). An extension admitting one executable turn that moves exactly where indefinite change is possible exists precisely when closing the live set under products and factors avoids zero. All possible answers on old states follow from the same criterion. Five old states are necessary and sufficient for ambiguity when there was already activity. With finite XOR closure only the four-state example admits a solution, and the turn already exists. Unique self-consistency still permits a finite maximal history. [Checks](continuation/Feedback.py) · [Output](continuation/replay.log).

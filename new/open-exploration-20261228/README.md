@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Does knowing one can continue require continuing?](continuation/README.md)** [Universal stop and destructive reading](continuation/End.md) · [Lean](continuation/End.lean) · [Internal feedback](continuation/Fork.obl) · [Exact self-test](continuation/Monitor.md) · [Least restriction](continuation/Guards.md) · [Cost of diagnosis](continuation/Cost.md)
+**[Does knowing one can continue require continuing?](continuation/README.md)** [Universal stop and destructive reading](continuation/End.md) · [Lean](continuation/End.lean) · [Internal feedback](continuation/Fork.obl) · [Exact self-test](continuation/Monitor.md) · [Least restriction](continuation/Guards.md) · [Cost of diagnosis](continuation/Cost.md) · [Self-consistent turn](continuation/Feedback.md)
 
 **[Can the expression generate its own missing operation?](generation/README.md)** [Forced local use](generation/Local.md) · [Global obstruction](generation/Witness.md) · [Intrinsic profile program](generation/Profile.md) · [Actor generation](generation/Actors.md)
 

@@ -1,6 +1,8 @@
 # Can the distinction between life and inactivity compel another act?
 
-**[Main theorem and proof](End.md).** Whenever some histories admit indefinite genuine change and others do not, the same actual word can end activity from any state. Even excluding voluntary stops at live states leaves a finite maximal future after every live prefix. A direct one-word reading of the live bit always destroys that capacity. A reversible comparison of two readings can preserve it.
+**No.** A true answer to “Can I keep changing?” is compatible with this being the last actual event. Even if we require the expression to take a step whenever it can, a permitted step may remove its last possibility of changing. In a four-state example the expression checks its own capacity, gets a positive answer and restores its starting state. From that identical past it can alternate forever or reach permanent rest in two changes.
+
+**[Main theorem and proof](End.md).** Assume the same words are available everywhere, states are identified by future answers, comparison is reciprocal, and self-comparison is silent. Whenever some histories admit indefinite genuine change and others do not, the same actual word can end activity from any state. Even excluding voluntary stops at live states leaves a finite maximal future after every live prefix. A direct one-word reading of the live bit always destroys that capacity. A reversible comparison of two readings can preserve it.
 
 [Lean proof](End.lean) · [Four-state native test](Fork.obl) · [Output](replay.log) · [Earlier result on inevitable local effects](../generation/Local.md) · [Research log](../LOG.md)
 
@@ -15,6 +17,10 @@
 **[The exact cost of self-diagnosis](Cost.md)** In finite XOR-closed systems it can take fewer readings to decide whether activity can continue forever than whether one more change is possible. With restoration the latter may even be impossible. Only the four-state example allows one linear reading of indefinite capacity.
 
 [Two-component native test](Two.obl) · [Finite checks](Cost.py)
+
+**[When a test creates the activity it reports](Feedback.md)** The self-consistency problem for one executable turn has an exact solution by closing the old live set under products and factors. Five states suffice for two different answers. Even a unique answer with an existing operation permits a last act.
+
+[Finite checks](Feedback.py)
 
 ## Replay
 
