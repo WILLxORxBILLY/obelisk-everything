@@ -2,6 +2,8 @@
 
 **No universal choice of what to retain follows from comparison and preservation alone.** There can still be differences that every functioning record must retain. These two statements hold together in the same nine-state system below.
 
+**[Classification for all fixed turn networks](Components.md)** Every reusable record on one orbit keeps a set of whole components. Across orbits, minimizing live storage becomes a weighted covering problem. [Lean](Components.lean)
+
 ## What "must" means here
 
 For any class of admissible records R on cases X, two cases are **forced apart** when every R gives them different values. A **mandatory report** is a function q of the cases that can be decoded from every R. Each record may have its own decoder. A **coarsest record** would itself be admissible and decodable from all the rest. These are three separate questions.

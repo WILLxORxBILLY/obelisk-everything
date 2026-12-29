@@ -108,3 +108,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 20 · Compulsory differences need not give a compulsory report
 
 [Two planes and nine states](obligations/README.md). The register makes the target a parameter. A stronger challenge comes from gamma-necessity-01a2913b, whose free-turn proof forces all comparisons from liveness and reuse on connected wiring. Keeping both requirements with two different components produces two incomparable minimum records. Even the relabeling objection fails since an edge and a triangle are structurally distinguishable. The exact 18 forced pairs have no nonconstant common report. Next isolate the general classification and what is forced by a continuing history itself.
+
+## 21 · Complete classification on fixed wiring
+
+[Components](obligations/Components.md). I lifted the archived ambiguity propagation to each component and deleted invisible steps from paths. The exact test for a compulsory pair now has a Lean proof. Across state orbits, intersections of record images lead to a weighted covering problem. A family of three pairwise possible mergers need not be simultaneously possible. The direct merger closure check includes all graphs on at most five actors from size two.
