@@ -1,0 +1,593 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Python 3.12.14
+Obelisk/Primitives.lean: OK
+Obelisk/Recovery.lean: OK
+Obelisk/ExteriorField.lean: OK
+Obelisk/Distinctions.lean: OK
+Obelisk/SharedPorts.lean: OK
+Obelisk/Geometry.lean: OK
+Obelisk/Readings/Games/TwoPort.lean: OK
+Obelisk/Readings/Games/PortGraph.lean: OK
+Obelisk/Pairs.lean: OK
+Obelisk/EndpointKernel.lean: OK
+Obelisk/Readings/Games/Tables.lean: OK
+Obelisk/Readings/Games/Split.lean: OK
+Obelisk/Readings/Games/Triangle.lean: OK
+ObeliskV6/Forms/HarmonicQuadruple.lean: OK
+ObeliskV6/Forms/BinaryForm.lean: OK
+ObeliskV6/Forms/Traceless.lean: OK
+ObeliskV6/Forms/SharedPort.lean: OK
+Fundamental.lean: OK
+'ObeliskFundamental.only_xor' depends on axioms: [Quot.sound]
+'ObeliskFundamental.pair_sym' does not depend on any axioms
+'ObeliskFundamental.pair_diag' does not depend on any axioms
+'ObeliskFundamental.same_iff_all' does not depend on any axioms
+'ObeliskFundamental.same_pair_congr' does not depend on any axioms
+'ObeliskFundamental.turn_preserves' does not depend on any axioms
+'ObeliskFundamental.turn_involutive' depends on axioms: [propext]
+'ObeliskFundamental.crossing_preserves' depends on axioms: [propext]
+'ObeliskFundamental.four_profiles_emerge' depends on axioms: [propext]
+'ObeliskFundamental.neutral_has_no_item_rep' depends on axioms: [propext]
+'ObeliskFundamental.both_has_no_item_rep' depends on axioms: [propext]
+'ObeliskFundamental.turn_order_matters' depends on axioms: [propext]
+'ObeliskFundamental.fibre_iff' depends on axioms: [Classical.choice]
+'ObeliskFundamental.collision_refutes' depends on axioms: [Classical.choice]
+'ObeliskFundamental.reusable_along' does not depend on any axioms
+'ObeliskFundamental.separating_word_refutes_reuse' depends on axioms: [Classical.choice]
+'ObeliskFundamental.two_case_cancels_iff' does not depend on any axioms
+'ObeliskFundamental.cancellation_refutes_free_build' does not depend on any axioms
+'ObeliskFundamental.four_case_charge_bridge' does not depend on any axioms
+'ObeliskFundamental.checkSymDiag_sound' depends on axioms: [propext]
+'ObeliskFundamental.checkFibre_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskFundamental.checkReusable_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskFundamental.reusable_not_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskFundamental.checkBoolEq_sound' depends on axioms: [propext, Quot.sound]
+UnifiedDots.lean: OK
+'ObeliskUnified.el_fixPoly_eq_neg_two_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.comm_el_fixPoly_eq_neg_two_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.tlSq_el' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.tl_comm_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.commring_witness_shared_port_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.comm_sq_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.witness_comm_sq_eq_tr_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.witness_shared_port_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.witness_boundary_iff_port_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.borel_linear_preserves_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.borel_comm_preserves_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.quadratic_port_compilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.exterior_cell_wire_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.four_mark_rewiring_failure_iff_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.covers_iff_recovery' depends on axioms: [Classical.choice]
+'ObeliskUnified.zero_record_reversible_iff' depends on axioms: [Quot.sound]
+'ObeliskUnified.cell_two_distinct_ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.excitation_strict_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskUnified.state_exists_iff_active_two_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+ForceDictionary.lean: OK
+'ObeliskDictionary.branchBit_eq_ite' does not depend on any axioms
+'ObeliskDictionary.s_vs_bbs_return_count' does not depend on any axioms
+'ObeliskDictionary.mkLine_isSome_iff' depends on axioms: [propext]
+'ObeliskDictionary.ChargeVal.fourth_charge_forced' does not depend on any axioms
+'ObeliskDictionary.SignedWord.cell1_relations' depends on axioms: [propext]
+'ObeliskDictionary.Formula.normBranch_eval' depends on axioms: [propext]
+'ObeliskDictionary.evalForce_infeasible_iff' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.evalCovers_sound_complete' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.deriveFormula_sound_complete' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.dict_exact_32_unique_tokens' does not depend on any axioms
+20 modules built, exit 0
+34911dec02692a1e06ee53d949bb0e96dcbaccfae5a74919af3c8d76ce36753c  w/fundamental/rust/Cargo.lock
+01f6b7f5d0051982c7808d9555da56ed05efb5b7d4f55741ebe09e0556c171d0  w/fundamental/rust/Cargo.toml
+53683e3bd1f34b8cea9000b26271c6269dc8784702478d0014cadcf2f0a20161  w/fundamental/rust/src/ast.rs
+5005309741d42fb8b5c143276f0d109e883284270c5d6c63490dce27f6bf3976  w/fundamental/rust/src/checker.rs
+9fbbcf51c6c1603bc41d7b548b5c6a4daa6011ed981aefd1729f499fc98c5934  w/fundamental/rust/src/codegen.rs
+951cb6fcc5315ef8b95e80de085e64c4e13324199f9268f4a3e054f9f1f28165  w/fundamental/rust/src/dictionary.rs
+11328da14321db77901f39f51b3f7da8534894f73083539199b04ac9b8f251f8  w/fundamental/rust/src/engine.rs
+50d7c2d12626e571a1709725b56d47c2dd46d822bd9584f14b51f8db08bceee5  w/fundamental/rust/src/lean_cert.rs
+542570accbbdfeef52d7ada0b99aefcb099aa18164a2ea58ab3072e03e343266  w/fundamental/rust/src/lib.rs
+16f2437fc6c53c1839564f1e0dc91785844e33a2943aded8c9fdcf6cc80e9193  w/fundamental/rust/src/main.rs
+230b773022339d16f92f6177847cd6774a69644a6940e8a51b941bc81663a513  w/fundamental/rust/src/parser.rs
+7eb750a60d670e9be2e1b8cc2a1e18be3340465eb4fa7cabe5e9e23df7c4bc34  w/fundamental/rust/tests/conformance.rs
+5d18d51165b2e69ad640b1f81c3523767e4df181e4f61f050f3c52f8f09a18e9  obelisk-v8/rust/crates/obelisk-core/Cargo.toml
+f0ae330a72ac202a3018e423772ac2f38a8e9f5b459508f2ea4d50f325a9fe8e  obelisk-v8/rust/crates/obelisk-core/src/lib.rs
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling generic-array v0.14.7
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling obelisk-core v0.1.0 (/workspace/scratch/tmp.CfAZUrvb2W/obelisk-v8/rust/crates/obelisk-core)
+   Compiling obelisk-fundamental v0.1.0 (/workspace/scratch/tmp.CfAZUrvb2W/w/fundamental/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.81s
+Matrix.obl 0a34ee2f5e563d6bdb97a8700c9263faef8eda37450665a3b42abf1ca702ea9d 40 judgments exit 0
+reverse line 106 exit 2, sole rejection 0
+reverse line 108 exit 2, sole rejection 1
+reverse line 110 exit 2, sole rejection 2
+reverse line 112 exit 2, sole rejection 3
+reverse line 113 exit 2, sole rejection 4
+reverse line 114 exit 2, sole rejection 5
+reverse line 213 exit 2, sole rejection 6
+reverse line 215 exit 2, sole rejection 7
+reverse line 217 exit 2, sole rejection 8
+reverse line 219 exit 2, sole rejection 9
+reverse line 220 exit 2, sole rejection 10
+reverse line 221 exit 2, sole rejection 11
+reverse line 320 exit 2, sole rejection 12
+reverse line 322 exit 2, sole rejection 13
+reverse line 324 exit 2, sole rejection 14
+reverse line 326 exit 2, sole rejection 15
+reverse line 327 exit 2, sole rejection 16
+reverse line 328 exit 2, sole rejection 17
+reverse line 427 exit 2, sole rejection 18
+reverse line 429 exit 2, sole rejection 19
+reverse line 431 exit 2, sole rejection 20
+reverse line 433 exit 2, sole rejection 21
+reverse line 434 exit 2, sole rejection 22
+reverse line 435 exit 2, sole rejection 23
+reverse line 436 exit 2, sole rejection 24
+reverse line 437 exit 2, sole rejection 25
+reverse line 438 exit 2, sole rejection 26
+reverse line 439 exit 2, sole rejection 27
+reverse line 440 exit 2, sole rejection 28
+reverse line 441 exit 2, sole rejection 29
+reverse line 443 exit 2, sole rejection 30
+reverse line 444 exit 2, sole rejection 31
+reverse line 445 exit 2, sole rejection 32
+reverse line 446 exit 2, sole rejection 33
+reverse line 447 exit 2, sole rejection 34
+reverse line 448 exit 2, sole rejection 35
+reverse line 449 exit 2, sole rejection 36
+reverse line 450 exit 2, sole rejection 37
+reverse line 451 exit 2, sole rejection 38
+reverse line 452 exit 2, sole rejection 39
+Activation.obl 4482310c7a9c4ca9859f31765ab7623e2335be54c3c4c07aacb2de69583386e7 5 judgments exit 0
+reverse line 15 exit 2, sole rejection 0
+reverse line 16 exit 2, sole rejection 1
+reverse line 17 exit 2, sole rejection 2
+reverse line 18 exit 2, sole rejection 3
+reverse line 19 exit 2, sole rejection 4
+raw certify exit 2
+Lean kernel rejected certificate /workspace/scratch/tmp.CfAZUrvb2W/Raw.lean:
+/workspace/scratch/tmp.CfAZUrvb2W/Raw.lean:1:0: error: unknown module prefix 'StandardComplexity'
+
+No directory 'StandardComplexity' or file 'StandardComplexity.olean' in the search path entries:
+/workspace/scratch/tmp.CfAZUrvb2W
+/workspace/scratch/lean-4.36.0-linux/lib/lean
+
+
+'Cert_Matrix.modelD_valid' depends on axioms: [propext]
+'Cert_Matrix.alg_I_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_AB_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w1v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w1v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w1v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w1v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w2v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w2v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w2v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w2v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w3v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w4v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w4v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w5v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w6v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w7v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w8v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w8v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w9v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w10v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w11v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w12v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w12v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w12v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w12v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w13v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w14v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v10_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x0w15v11_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w1v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w1v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w1v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w1v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w2v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w2v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w2v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w2v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w3v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w4v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w4v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w5v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w6v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w7v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w8v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w8v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w9v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w10v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w11v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w12v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w12v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w12v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w12v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w13v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w14v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v10_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x1w15v11_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w1v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w1v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w1v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w1v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w2v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w2v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w2v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w2v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w3v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w4v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w4v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w5v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w6v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w7v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w8v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w8v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w9v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w10v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w11v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w12v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w12v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w12v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w12v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w13v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w14v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v10_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x2w15v11_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w1v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w1v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w1v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w1v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w2v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w2v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w2v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w2v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w3v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w4v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w4v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w5v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w6v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w7v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w8v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w8v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w9v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w10v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w11v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w12v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w12v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w12v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w12v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w13v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w14v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v0_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v1_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v2_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v3_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v4_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v5_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v6_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v7_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v8_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v9_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v10_verified' depends on axioms: [propext]
+'Cert_Matrix.alg_x3w15v11_verified' depends on axioms: [propext]
+'Cert_Matrix.j_0_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_1_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_2_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_3_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_4_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_5_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_6_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_7_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_8_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_9_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_10_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_11_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_12_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_13_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_14_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_15_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_16_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_17_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_18_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_19_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_20_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_21_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_22_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_23_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_24_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_25_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_26_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_27_force_checked' depends on axioms: [propext]
+'Cert_Matrix.j_28_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Matrix.j_29_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_30_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_31_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_32_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_33_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_34_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_35_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_36_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_37_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_38_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Matrix.j_39_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+adapted Lean exit 0

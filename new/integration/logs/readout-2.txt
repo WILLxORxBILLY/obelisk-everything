@@ -1,0 +1,28 @@
+Readout.lean:47:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if True then ?a else ?b
+in the target expression
+  (L (s i) ^^ L (s i + if true = true then h else 0)) = hits f s L [] (s i)
+
+case mp
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+c : Connected f s
+span : Spans s
+L : V → Bool
+lin : AddBit L
+can : ReadsAction f s L
+h : V
+hh : H f s h
+i j : A
+e : f.B (s i) (s j) = true
+w : List A
+hw : ∀ (x : V), run f s w x = x + pulse f (s j) h x
+same : ∀ (x : V), profile f s (run f s w x) = profile f s (run f s [] x)
+a : (L (s i) ^^ L (s i + if true = true then h else 0)) = hits f s L [] (s i)
+⊢ L h = false
+'Integration.accounting' depends on axioms: [propext]
+'Integration.readout_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+'Integration.crossing_iff' does not depend on any axioms

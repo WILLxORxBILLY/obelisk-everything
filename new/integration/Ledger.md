@@ -1,0 +1,91 @@
+# Dependency graph and theorem ledger
+
+[Remote observations](pins/09.tsv) give full commit IDs for the source keys below. Earlier observations preserve changed heads. Local proof files are relative to this ledger's own commit. An edge is a mathematical dependence unless labelled historical or conditional. A source location is not a claim of independent replay.
+
+```mermaid
+graph TD
+  E["G01210 two kernels"] -. historical .-> A["Record and target"]
+  F["F12, F13, F18–22"] --> A
+  F --> S["Positive closure and Orbit"]
+  S --> K["K simultaneous kernel"]
+  K --> R["R invariant readouts"]
+  S --> P["Envelope positive presentation"]
+  P --> R
+  R --> J["J closed-target bit"]
+  L["Relations plus two-coset cover"] --> J
+  K --> O["O reversal rank bound"]
+  O -->|independent and order three| T["Slot triangularity"]
+  K --> M["M answer table"]
+  A --> M
+  M -->|affine plus products| C["Price specialization"]
+  M -->|specified law| Q["Q joint ranks and marginal obstruction"]
+  D["G00580 signed defect"] --> Q
+  A --> B["Boundary universal peers"]
+  A --> H["Half reciprocal histories"]
+  H --> N["N no later activation"]
+  F --> N
+```
+
+## New results
+
+| ID | Test and exact conclusion | Evidence |
+|---|---|---|
+| K | Connected spanning seeds, finite covering list, all words and all targets. Kernel = Hom(P,H). | [Kernel](Kernel.md), Lean kernel_iff. Splitting written. |
+| R | With a positive edge, binary additive firing sums factor through total profile action iff the readout kills H. With every positive triangle tested, crossing conservation has the same criterion. | [Readout](Readout.lean), [crossings](Crossings.md). General abelian weights written. |
+| J | Return at one target, extra marking, two-coset cover. The common bit is zero iff the displacement lies in H. Every attained return has zero bit. | [Loops](Loops.lean). Stabilizer and even-cycle criterion written. |
+| O | Use each named seed once. Reversed positive edges have rank at most dim R + dim H for equal actions. | [Order](Order.md), general proof and [finite controls](logs/order.txt). |
+| M, C | On a fixed action fibre a requested t by k table needs tk bits. Certifying one table costs tk−1 products for one output when tk positive. | Written deduction from K and the independently compiled Price theorem. |
+| Q | Full target and dual output menus. Joint laws first determine all frequencies at order min(t,k). Centered product span counts nonzero matrices through that rank. | [General proof](Questions.md), [native finite test](Matrix.obl), [counts](logs/census.txt). |
+| N | One nonzero row displacement in a reciprocal binary history view forbids reactivation after silence. An active plane violates this identification. | [Lean](NoActivation.lean), [interpretation](Interfaces.md), [native control](Activation.obl). |
+
+[Final Lean reports](logs/lean-all.txt) cover the four new modules plus their imports. [Fifteen independent builds](logs/sources.txt) cover selected upstream modules. [Replay guide](Replay.md) separates written deductions, emitted certificates and failed drafts. These results are new here relative to the reviewed source claims. No external priority claim is made.
+
+## Evidence spine
+
+Base d92abba. Under `1-obl-language/20261222-repo-obelisk-obl-foundations/`, read `conversation/main.md` request 7158 at line 1790 for the single launch, and `sources/spec/{D2,D4,D6,F8,F12,F13,F18,F19,F20,F21,F22}/text.md` for the semantic boundaries. D6 line 27 explicitly distinguishes authorizing and selecting. F13 requires textual order, F19 preserves a transformation, F20 leaves extensions open. `deep-pass-20261222/open-questions/WHY-A-STEP.md` §7 records adoption of witnessed positivity. The premise ledger lines 29–35 record reading I and present-state selection and qualify P2. These are decision records, not recovered verbatim copies of every original chat.
+
+December 21 locations below are under `recovery-20261228/reports/`. Use `Codex-verbatim-load-bearing-excerpts.md` for G labels and `Codex-15-minute-checked-excerpts.md` for screen labels. These are transcriptions from displayed material, not native session bytes. The midnight chain, operational spine and breakthrough reading map are retrospective. Original images and all missing native turns were not reconstructed here.
+
+| Evidence | Constraint carried forward |
+|---|---|
+| G01212, G01210, G01205 and G01224 | Incidence duality separates hidden inputs from interchangeable constructions. Force requires an inhabited fibre. K asks which construction differences can occur simultaneously. |
+| Atlas S10-F0017 as reported in the midnight chain | Explicit import of Reductions. No inference of direct exchange merely from parallel terminology. |
+| G00580–579 at 6:48, G00575–573 | Projection residual, variance and counted crossing under a declared experiment. Equal averages need not identify force or support. Q keeps the entire family of signs. |
+| S08-F0180 and G00308, G00306/305 | Correction uses fibre recovery. Shared cost counts the actual queried columns. The 8:18 reopening of Fork is reported by the recovery chain, with view attribution qualified. |
+| G00219/217/216 and G00203 | Recurrence and stability need calibration and stationarity hypotheses. The chain continues to arithmetic tests and an unfinished 10:47 step. No transfer of those arithmetic assertions into K. |
+
+## Four research lanes
+
+Paths use the indicated prefix at each pin. Proof status refers only to this checkout.
+
+* **Shared a633699**, `new/`. execution-selection/Pair.lean supplies the fresh construction argument. preservation/README.md separates preservation targets, two-ends/Ends.lean separates projections, shared-boundary/Interface.lean (rebuilt) gives peers_iff and stable_iff. These agree with the answer-row test under arbitrary reply words. The five published study directories also include first-principles. No package for the reported fourteen further local studies was found on this head. In particular Participation, Five Assumptions and Accessibility from that session are not treated as imported. The entropy study of the same name is separate.
+* **Report 29b914c**, `new/report-parity/`. before/Orbit.lean and Envelope.lean (rebuilt) supply orbit and marking tests. GEOMETRY.md has a written finite index bound. The proofs here requiring Covers state it explicitly. before/HISTORY.md uses a specified trace reading, crossed/README.md gives the parity control. access/ACTORS.md and native/WORD.md distinguish probes from reuse of the unknown as an actor. PORT.md hides a marking forever with a restricted interface. Local.lean and Collision.lean (rebuilt) bound internal tests. native/RELATION.md gives equal internal tables. Relations.lean (rebuilt) identifies the common relation bit. Its written geometry classification is separate.
+* **Entropy cb8b6d6**, `new/entropy-geometric-frontier-20261228/`. history/README.md and proofs.md distinguish direct evidence and derivation. Geometry.md, Realization.md and Transfer.md separate conditional entropy, carrier and acquisition. crossing and intrinsic test the 294-context construction against the packet. weight, sweep and execution add explicit swap and counting rules. persistence tests cyclic reuse and obligation tests whether the demands themselves follow. necessity/README.md and sources/README.md distinguish the minimum-memory test forcing the 512-to-one ratio from the changed observation problem that defeats it. participation/reach/Reach.lean and slot/{Slot,Return}.lean (rebuilt) supply path detection, triangularity and pattern capacity. The four crossing classes for three pairs, the five-line frame constraint and the real charge result are source results, not a universal frequency law. An invariant real commanded-slot charge, real fired charge and binary fired charge solve different equations.
+* **Open fa8a0e8**, `new/open-exploration-20261228/`. origin/{Frontier,Switch}.lean and existence/First.lean (rebuilt) separate determined contacts from calls and conditional activity from storage. dependence/Context.md tests cancellation of a prefix, unlike ordinary right congruence. invariant/{Price,Path}.lean (rebuilt) measure separation from all returns. Reciprocal.md separates real words from linear reachability. Motion.md and Dual.md assume the whole XOR-closed history algebra for their finite classification. N imports only the weaker word theorem Half.lean (rebuilt).
+
+## Claude sources and scope
+
+| Head | Exact location | Use or boundary |
+|---|---|---|
+| 0b49eb6 | START-HERE.md | Relocation and archive identity only. |
+| a05821e | deep-pass-20261222/second-session/THE-THREAD.md, version 5 preamble | Withdrawal of the assumption that contracts form a single run. |
+| 7ceaebe | deep-pass-20261222/audit-20261228/README.md N2, open-questions/CURIE.md | Reading N withdrawn. Equivariance on a finite record constrains a deterministic rule. It does not select one. |
+| 9ea0203 | algorithm-20261223/ALGORITHM.md and checks/lean/Chain.lean | Distinguish realizable transfer and four-wire reports from arbitrary latent cells. |
+| 9899f5f | obl-20261223/DERIVATION.md, checks/Next.lean, f22_exact | Canonical future state given the view. The view and next-action problem remain parameters. |
+| ce8b86e | framework-20261223/CHAIN.md steps 83, 85, 87, 93, 122 and checks/{OnlyThoseTwo,OneOpposite,EllisBranch}.lean | Keeping and deduplication premises matter. Order confluence assumes pair-local permission. The two-or-four result uses a two-sided signed view. copies_do_not_help tests a particular incidence configuration. |
+| 0af9f15 | framework-20261223/checks/turok/obl/{Ten_1_Cells,Block_1_Tests}.obl | Supplied exact and likelihood columns differ. A chance estimate cannot exclude a pair. |
+| f90f0c7 | beal-pickup-20261223/NEW-RESULTS.md | Pickup after a visible unfinished step, not evidence that the overnight argument was complete. |
+
+These branch references are scoped readings and source comparisons. The full archive, every transcript, every entropy continuation artifact and all independent proof suites have not been audited. No older verification claim is upgraded by inclusion here.
+
+## Subsequent advance
+
+[Snapshot 10](pins/10.tsv) adds 1588fe8, report-parity/access/COMPILE.md and Compile.lean. The stated compiler ranges over fixed-size connected internal tables of rank at least four. It uses labelled positions as actors and a repeated position-zero endpoint comparison. Conditional on that theorem, any threshold on **the size of the formal kernel calculated from that very table** can be tested by one such word, since formal closure, its H and the rank of D are functions of the table alone. The same statement need not hold for a hidden ambient realization with further identifications. This compiler cannot identify which of two equal-action histories occurred from their common final profile. The four-name star has rank two and lies outside the positive class.
+
+## Two ways to hide a difference
+
+In the signed trace setting (entropy participation/trace/Center.lean, internal_iff), under the stated algebra assumptions a cyclic linear reading can have support only on the silent part of the allowed span. Enlarging that span can remove support. In our binary lift setting it is instead the translation subgroup H that invariant firing bits must kill. For the three-name path H equals the radical, while for the seven-name path H is zero and the radical is not. The two tests even have different codomains. Identifying them because they both mention silence would erase the obstruction in the seven-name example.
+
+The same caution applies to syntax. The report lane's before/HISTORY.md separates two ordered trees by a chosen finite compositional reading. AB and BA have identical formal parity whenever both are positive. No further linear probe of that common parity tells them apart. The order theorem instead compares lists acting on one target. On a positive pair, starting at A, AB ends at A+B whereas BA ends at B. A profile comparison can see this order because the second command acts on the output of the first.
+
+[Observation 11](pins/11.tsv) adds d1782f1, access/native/FIVE.md and FiveTables.lean. A closed-target word whose **fired occurrences** form a connected five-position roster satisfies the global silence promise by summing its displacements. Under the source's finite connected extra-dimension hypotheses, the reported twenty-turn test on those five retained actors therefore reads J. This conditional deduction needs the fired roster as input, including copies and access to the original first value. A profile-only endpoint does not supply it. The five-role certificate was not rerun here.

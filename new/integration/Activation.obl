@@ -1,0 +1,19 @@
+# A single fixed actor a is silent at a but becomes active after b.
+model Activation {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+p = turn(b,a)
+q = turn(a,p)
+case inputs = [a,p]
+case outputs = [turn(a,a),q]
+read test = [0,1]
+read old = compare(b,inputs)
+read new = compare(b,outputs)
+read fires = compare(a,inputs)
+read changeAtB = other(old,new)
+prove force(test,0,fires,0)
+prove force(test,1,fires,1)
+prove force(test,0,changeAtB,0)
+prove force(test,1,changeAtB,1)
+refute covers(old,fires)

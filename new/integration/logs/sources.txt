@@ -1,0 +1,160 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+cd7695472c1cdf3142a91f997a83d689d71adf0e new/report-parity/before/Orbit.lean
+a01578c85699b2550c7a0b0997221902b65395bff07cd82d58e20aaa3dcf227c  Orbit.lean
+lean -j2 -DwarningAsError=true -o Orbit.olean Orbit.lean
+'Orbit.involution' depends on axioms: [propext]
+'Orbit.additive' does not depend on any axioms
+'Orbit.preserves' depends on axioms: [propext]
+'Orbit.conjugate' depends on axioms: [propext]
+'Orbit.undo' depends on axioms: [propext]
+'Orbit.word_pair' depends on axioms: [propext]
+'Orbit.generated' depends on axioms: [propext]
+'Orbit.stable' does not depend on any axioms
+'Orbit.union_orbits' depends on axioms: [propext]
+'Orbit.one_orbit' depends on axioms: [propext]
+'Orbit.transitive' depends on axioms: [propext]
+'Orbit.graph' depends on axioms: [propext]
+'Orbit.remade' does not depend on any axioms
+'Orbit.not_radical' does not depend on any axioms
+'Orbit.translation' does not depend on any axioms
+'Orbit.fixed' does not depend on any axioms
+'Orbit.subspace' depends on axioms: [propext]
+'Orbit.stabilizer' depends on axioms: [propext]
+'Orbit.loops' depends on axioms: [propext]
+'Orbit.fibre' depends on axioms: [propext]
+'Orbit.charged' does not depend on any axioms
+'Orbit.neutral' does not depend on any axioms
+'Orbit.charged_fibre' does not depend on any axioms
+'Orbit.profile_iff' depends on axioms: [propext, Quot.sound]
+'Orbit.profile_fibre' depends on axioms: [propext, Quot.sound]
+'Orbit.uniform' depends on axioms: [propext, Quot.sound]
+'Orbit.profile_count' depends on axioms: [propext, Quot.sound]
+'Orbit.charged_count' depends on axioms: [propext, Quot.sound]
+'Orbit.charge_unique' depends on axioms: [Quot.sound]
+'Orbit.charge_descends' depends on axioms: [propext, Quot.sound]
+'Orbit.toggle' depends on axioms: [Quot.sound]
+exit 0
+cd7695472c1cdf3142a91f997a83d689d71adf0e new/report-parity/before/Envelope.lean
+61748c853e4a24ff4b1d0ef2950f156ff0369c274e076a64632781c749bce39b  Envelope.lean
+lean -j2 -DwarningAsError=true -o Envelope.olean Envelope.lean
+'Envelope.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.extend' does not depend on any axioms
+'Envelope.unique' depends on axioms: [Quot.sound]
+'Envelope.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.on_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.on_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.plus' does not depend on any axioms
+'Envelope.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+cd7695472c1cdf3142a91f997a83d689d71adf0e new/report-parity/access/Symmetry.lean
+9439c7d18c3933175c603479998dc0c5593aba0f6fbf0e1d40d32e3ee086cfc5  Symmetry.lean
+lean -j2 -DwarningAsError=true -o Symmetry.olean Symmetry.lean
+'Symmetry.constant' depends on axioms: [propext]
+'Symmetry.zero' depends on axioms: [propext]
+'Symmetry.changed' depends on axioms: [propext]
+'Symmetry.shift_class' depends on axioms: [propext]
+'Symmetry.shift_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.moving' depends on axioms: [propext]
+'Symmetry.Five.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Symmetry.Five.formula' depends on axioms: [propext, Quot.sound]
+'Symmetry.Five.fixed' depends on axioms: [propext, Quot.sound]
+'Symmetry.Five.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+cd7695472c1cdf3142a91f997a83d689d71adf0e new/report-parity/access/Collision.lean
+713e2146d470e5722f7c886db9ea6134a4b911f72b023222025e4c0a81ee96a6  Collision.lean
+lean -j2 -DwarningAsError=true -o Collision.olean Collision.lean
+'Collision.neighbour' depends on axioms: [propext]
+'Collision.rigid' depends on axioms: [propext]
+'Collision.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+cd7695472c1cdf3142a91f997a83d689d71adf0e new/report-parity/access/Local.lean
+836c4719fd467990e9c9ea117dd4894d9e8b2fc263d747fa44866bd6f757e9e9  Local.lean
+lean -j2 -DwarningAsError=true -o Local.olean Local.lean
+'Local.compare' does not depend on any axioms
+'Local.link' does not depend on any axioms
+'Local.identical' does not depend on any axioms
+'Local.exact_information' does not depend on any axioms
+'Local.triangle' depends on axioms: [propext]
+'Local.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+cb8b6d65017a9449fc60f19ee7991a8a60997788 new/entropy-geometric-frontier-20261228/participation/reach/Reach.lean
+5fe204e0f78181ac30c49fcaab9b06372b5a86f571e27d094b8fd168f10bf0d9  Reach.lean
+lean -j2 -DwarningAsError=true -o Reach.olean Reach.lean
+'Participation.first' depends on axioms: [propext]
+'Participation.boundary' depends on axioms: [propext]
+'Participation.propagate' does not depend on any axioms
+'Participation.extract' depends on axioms: [propext]
+'Participation.realize' does not depend on any axioms
+'Participation.window' depends on axioms: [propext]
+'Participation.admission' depends on axioms: [propext]
+'Participation.horizon' depends on axioms: [propext]
+exit 0
+cb8b6d65017a9449fc60f19ee7991a8a60997788 new/entropy-geometric-frontier-20261228/participation/slot/Slot.lean
+5c4d693a8eec17242f28233de4080ed1c747e87648af82c37f4a6e79d196535b  Slot.lean
+lean -j2 -DwarningAsError=true -o Slot.olean Slot.lean
+'TurnSlot.displacement' depends on axioms: [propext]
+'TurnSlot.forced' depends on axioms: [propext]
+'TurnSlot.silent' depends on axioms: [propext, Quot.sound]
+'TurnSlot.expose' depends on axioms: [propext, Quot.sound]
+'TurnSlot.column' depends on axioms: [propext, Quot.sound]
+'TurnSlot.triangular' depends on axioms: [propext, Quot.sound]
+'TurnSlot.run_add' depends on axioms: [propext]
+'TurnSlot.generator' depends on axioms: [propext, Quot.sound]
+'TurnSlot.factor' depends on axioms: [propext, Quot.sound]
+'TurnSlot.factor_iff' depends on axioms: [propext, Quot.sound]
+exit 0
+cb8b6d65017a9449fc60f19ee7991a8a60997788 new/entropy-geometric-frontier-20261228/participation/slot/Return.lean
+b309e3aca79d565b113d35c692f6a104f60741e5ab006a34429dd1fd120c6da5  Return.lean
+lean -j2 -DwarningAsError=true -o Return.olean Return.lean
+'TurnSlot.read_back' depends on axioms: [propext]
+'TurnSlot.all_patterns' depends on axioms: [propext]
+'TurnSlot.register' depends on axioms: [propext]
+'TurnSlot.crossing_bits' depends on axioms: [propext]
+'TurnSlot.unmask' depends on axioms: [propext]
+exit 0
+657e33b39c1fef73a00545234bc43b86b1677805 new/open-exploration-20261228/origin/Frontier.lean
+b74e7240e16aa79402e07a9a4ad468b2b5125731ff2a3c1bedf24a91f662f489  Frontier.lean
+lean -j2 -DwarningAsError=true -o Frontier.olean Frontier.lean
+'Frontier.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+657e33b39c1fef73a00545234bc43b86b1677805 new/open-exploration-20261228/origin/Switch.lean
+d0e3f3277c550cc06dab635354f04a10533ca536bc2ad21502110588f2f0b8cf  Switch.lean
+lean -j2 -DwarningAsError=true -o Switch.olean Switch.lean
+'Switch.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+657e33b39c1fef73a00545234bc43b86b1677805 new/open-exploration-20261228/existence/First.lean
+50f65b3c45a2042105aecf961fc7a6bc9a7f646bd1c1f6916cffd9c9c38f9858  First.lean
+lean -j2 -DwarningAsError=true -o First.olean First.lean
+'First.initial' depends on axioms: [propext, Quot.sound]
+'First.actual' depends on axioms: [propext, Quot.sound]
+'First.forever' depends on axioms: [propext, Quot.sound]
+exit 0
+657e33b39c1fef73a00545234bc43b86b1677805 new/open-exploration-20261228/invariant/Price.lean
+2549634497c3818e16071f482f259f920cd141a84b912cc6a3ae29922bfe8e77  Price.lean
+lean -j2 -DwarningAsError=true -o Price.olean Price.lean
+'Price.price' depends on axioms: [propext, Quot.sound]
+exit 0
+657e33b39c1fef73a00545234bc43b86b1677805 new/open-exploration-20261228/invariant/Path.lean
+d782793497033627dc414fa1f735e925e1a20373ce352096e0aeeb57978b89dd  Path.lean
+lean -j2 -DwarningAsError=true -o Path.olean Path.lean
+'Price.paid_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.baseStable' depends on axioms: [propext, Quot.sound]
+exit 0
+a633699f71fa0ee615bd8b0d62ae6daad56552aa new/shared-boundary/PortSource.lean
+d247be6c2439310ed1abdae345ff8a5134bccd40ada9d7c1a535171691d50da6  PortSource.lean
+lean -j2 -DwarningAsError=true -o PortSource.olean PortSource.lean
+exit 0
+a633699f71fa0ee615bd8b0d62ae6daad56552aa new/shared-boundary/Interface.lean
+daf0ee5fb20cb972d9f9d29cc944c9bd477b7877f1dd8f893aa1b998085ab2ba  Interface.lean
+lean -j2 -DwarningAsError=true -o Interface.olean Interface.lean
+'Expr.inside_stays_inside' does not depend on any axioms
+'Boundary.last' does not depend on any axioms
+'Boundary.peers_iff' does not depend on any axioms
+'Boundary.stable_iff' depends on axioms: [Quot.sound]
+'Boundary.step_fibre' does not depend on any axioms
+'Boundary.local_iff' does not depend on any axioms
+'Boundary.possible' depends on axioms: [propext]
+exit 0

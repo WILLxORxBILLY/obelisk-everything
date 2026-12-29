@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-here=$PWD
 base=d92abba426b55635cc47e15e88d22c280556e9bf
 tmp=$(mktemp -d)
 export LEAN_PATH=$tmp
@@ -32,6 +31,7 @@ done
 (cd "$tmp/w/fundamental/rust" && cargo build --locked)
 export B="$tmp/w/fundamental/rust/target/debug/obelisk-lang"
 python3 native.py
+python3 -B -c 'from native import replay, Path; replay(Path("Activation.obl"))'
 "$B" run Matrix.obl > "$tmp/Matrix.json"
 if [[ ${1:-} == --record ]]; then cp "$tmp/Matrix.json" cert/; fi
 cmp "$tmp/Matrix.json" cert/Matrix.json

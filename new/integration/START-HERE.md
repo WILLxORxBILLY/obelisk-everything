@@ -1,11 +1,10 @@
 # What can change while every profile stays fixed?
 
-For a finite connected comparison table, let P be the space of profiles and H the translations preserving the positively attainable leaf parities. **The invisible changes made by words of the starting turns are exactly all linear maps from P to H.** One word implements the whole map on all inputs. This upgrades a one-point orbit calculation to a simultaneous realization result.
+**One word can realize an entire linear table of hidden changes.** Give a finite connected binary comparison table, use the formal leaf parities V, and allow all words of the starting turns. Let P be the comparison profiles, R the silent parities and H the translations in R preserving the positively attainable set. The kernel of the action on P is exactly Hom(P,H). The extra marking problem instead sees R/H. [Proof](Kernel.md) · [Lean](Kernel.lean) · [Graph and theorem ledger](Ledger.md)
 
-[Theorem and proof](Kernel.md) · [Lean](Kernel.lean) · [dependencies](logs/kernel.txt)
+* [Memory and frequency](Questions.md). On a four-name star, sixteen words all act identically on profiles. Four bits identify their firing tables. Every individual linear test on every target can be fair under two different laws. Two questions expose the difference.
+* [Order](Order.md). A single missing relation can coexist with complete rigidity of the order of positive pairs. The reversal graph has rank at most dim R + dim H.
+* [Crossings and closed runs](Crossings.md). Invariant firing parity is governed by H. A closed profile can carry the common extra bit only outside the positively attained targets.
+* [Limit of unification](Interfaces.md). A reciprocal history used as its own probe cannot implement even one visible fixed actor that becomes active after silence under the stated correspondence.
 
-The universe here is the span of the starting items. All seed words are allowed, including silent holds. No selected word, memory obligation, time or measure follows. More restrictive menus and observations require separate tests.
-
-[Three costs and a sharp obstruction](Questions.md) · [native witness](Matrix.obl) · [replay](Replay.md)
-
-On a four-name star, sixteen words all act identically on profiles. Their firing records give a full two-by-two binary matrix. Four bits identify the matrix. Every individual linear question on every target can look fair under two different laws. Two questions suffice to reveal the difference.
+These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-all.txt) · [Open problems](Frontier.md)

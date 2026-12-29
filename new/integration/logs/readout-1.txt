@@ -1,0 +1,195 @@
+Readout.lean:23:24: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  false ^^ (L (x + s i) ^^ false)
+is not definitionally equal to the right-hand side
+  false ^^ false
+
+case cons.true.false.false.false
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (false ^^ (L (x + s i) ^^ false)) = (false ^^ false)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (L (x + s i) ^^ false)
+is not definitionally equal to the right-hand side
+  false ^^ false
+
+case cons.true.false.false.true
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (true ^^ (L (x + s i) ^^ false)) = (false ^^ false)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  false ^^ (L (x + s i) ^^ false)
+is not definitionally equal to the right-hand side
+  true ^^ false
+
+case cons.true.false.true.false
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (false ^^ (L (x + s i) ^^ false)) = (true ^^ false)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (L (x + s i) ^^ false)
+is not definitionally equal to the right-hand side
+  true ^^ false
+
+case cons.true.false.true.true
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (true ^^ (L (x + s i) ^^ false)) = (true ^^ false)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  false ^^ (L (x + s i) ^^ true)
+is not definitionally equal to the right-hand side
+  false ^^ true
+
+case cons.true.true.false.false
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (false ^^ (L (x + s i) ^^ true)) = (false ^^ true)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (L (x + s i) ^^ true)
+is not definitionally equal to the right-hand side
+  false ^^ true
+
+case cons.true.true.false.true
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (true ^^ (L (x + s i) ^^ true)) = (false ^^ true)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  false ^^ (L (x + s i) ^^ true)
+is not definitionally equal to the right-hand side
+  true ^^ true
+
+case cons.true.true.true.false
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (false ^^ (L (x + s i) ^^ true)) = (true ^^ true)
+Readout.lean:25:50: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (L (x + s i) ^^ true)
+is not definitionally equal to the right-hand side
+  true ^^ true
+
+case cons.true.true.true.true
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+L : V → Bool
+lin : AddBit L
+i : A
+w : List A
+ih : ∀ (x : V), hits f s L w x = (L x ^^ L (run f s w x))
+x : V
+e : f.B x (s i) = true
+⊢ (true ^^ (L (x + s i) ^^ true)) = (true ^^ true)
+Readout.lean:23:32: error: This simp argument is unused:
+  lin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [turn, e, if_true, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Readout.lean:47:34: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Readout.lean:47:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if True then ?t else ?e
+in the target expression
+  (L (s i) ^^ L (s i + if true = true then h else 0)) = hits f s L [] (s i)
+
+case mp
+A V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+s : A → V
+c : Connected f s
+span : Spans s
+L : V → Bool
+lin : AddBit L
+can : ReadsAction f s L
+h : V
+hh : H f s h
+i j : A
+e : f.B (s i) (s j) = true
+w : List A
+hw : ∀ (x : V), run f s w x = x + pulse f (s j) h x
+same : ∀ (x : V), profile f s (run f s w x) = profile f s (run f s [] x)
+a : (L (s i) ^^ L (s i + if true = true then h else 0)) = hits f s L [] (s i)
+⊢ L h = false
+'Integration.accounting' depends on axioms: [propext, sorryAx]
+'Integration.readout_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+'Integration.crossing_iff' does not depend on any axioms
