@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Does an actual event follow?](events/README.md)** [Recursive rule test](events/Start.md) · [Lean](events/Start.lean) · [Native four-port cases](events/Untouched.obl) · [Event counts](events/Counts.md) · [Permanent products](events/Birth.md)
+**[Does an actual event follow?](events/README.md)** [Recursive rule test](events/Start.md) · [Lean](events/Start.lean) · [Native four-port cases](events/Untouched.obl) · [Event counts](events/Counts.md) · [Permanent products](events/Birth.md) · [Past events and reading costs](events/Marks.md)
 
 **[Does knowing one can continue require continuing?](continuation/README.md)** [Universal stop and destructive reading](continuation/End.md) · [Lean](continuation/End.lean) · [Internal feedback](continuation/Fork.obl) · [Exact self-test](continuation/Monitor.md) · [Least restriction](continuation/Guards.md) · [Cost of diagnosis](continuation/Cost.md) · [Self-consistent turn](continuation/Feedback.md)
 

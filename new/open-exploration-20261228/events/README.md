@@ -12,6 +12,10 @@
 
 [Lean cut criterion](Birth.lean) · [History enumeration](Birth.py)
 
+**[Which events can be recognized permanently?](Marks.md)** Whether an act from a specified family occurred is readable from a word row exactly when absence is a multiplicative bit. With finite XOR closure this yields a classification by singular matrix components and sharp costs for adaptive reading and restoration.
+
+[Lean factorization](Marks.lean) · [Finite checks](Marks.py)
+
 ## Replay
 
 Run `sh replay.sh` here with Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md). The Rust evaluator uses the consolidated stand-in for the unavailable historical v8 dependency. Each native judgment is reversed individually and must then fail. The Lean proofs concern the abstract theorems. The connection to the register is a written argument.
