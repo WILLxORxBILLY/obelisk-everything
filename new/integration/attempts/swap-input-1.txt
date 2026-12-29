@@ -1,0 +1,24 @@
+model Swap {
+  port [A,B,C,D,E,F,G,H,X,Y]
+  compare = [[0, 0, 0, 0, 1, 1, 1, 0, 1, 0], [0, 0, 0, 0, 1, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 0, 0], [0, 1, 0, 1, 1, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+out0 = turn(G,turn(H,turn(F,turn(E,turn(H,turn(G,turn(F,turn(E,turn(D,turn(C,turn(B,turn(A,X))))))))))))
+out1 = turn(D,turn(C,turn(B,turn(A,turn(G,turn(H,turn(F,turn(E,turn(H,turn(G,turn(F,turn(E,X))))))))))))
+out2 = turn(G,turn(H,turn(F,turn(E,turn(H,turn(G,turn(F,turn(E,turn(D,turn(C,turn(B,turn(A,turn(D,turn(C,turn(B,turn(A,X))))))))))))))))
+out3 = turn(D,turn(C,turn(B,turn(A,turn(G,turn(H,turn(F,turn(E,turn(H,turn(G,turn(F,turn(E,turn(D,turn(C,turn(B,turn(A,X))))))))))))))))
+case ends = [out0,out1,out2,out3]
+read order = [1,0,0,1]
+read zero = [0,0,0,0]
+read seen = compare(Y,ends)
+prove force(order,1,seen,1)
+prove force(order,0,seen,0)
+prove force(zero,0,compare(A,ends),1)
+prove force(zero,0,compare(B,ends),0)
+prove force(zero,0,compare(C,ends),0)
+prove force(zero,0,compare(D,ends),0)
+prove force(zero,0,compare(E,ends),0)
+prove force(zero,0,compare(F,ends),0)
+prove force(zero,0,compare(G,ends),0)
+prove force(zero,0,compare(H,ends),0)
+prove force(zero,0,compare(X,ends),0)
+refute covers(compare(X,ends),seen)

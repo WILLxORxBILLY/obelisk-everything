@@ -89,3 +89,16 @@ In the signed trace setting (entropy participation/trace/Center.lean, internal_i
 The same caution applies to syntax. The report lane's before/HISTORY.md separates two ordered trees by a chosen finite compositional reading. AB and BA have identical formal parity whenever both are positive. No further linear probe of that common parity tells them apart. The order theorem instead compares lists acting on one target. On a positive pair, starting at A, AB ends at A+B whereas BA ends at B. A profile comparison can see this order because the second command acts on the output of the first.
 
 [Observation 11](pins/11.tsv) adds d1782f1, access/native/FIVE.md and FiveTables.lean. A closed-target word whose **fired occurrences** form a connected five-position roster satisfies the global silence promise by summing its displacements. Under the source's finite connected extra-dimension hypotheses, the reported twenty-turn test on those five retained actors therefore reads J. This conditional deduction needs the fired roster as input, including copies and access to the original first value. A profile-only endpoint does not supply it. The five-role certificate was not rerun here.
+
+## Observation 12 — what changing the order can expose
+
+[Verified tips](pins/12.tsv). [Swap theorem](Swap.md) combines K and J with the response matrix of 21a08a8, new/entropy-geometric-frontier-20261228/reduction/{README,Sources}.md. The distinction between old parity, one arbitrary probe and two arbitrary probes changes the order problem. The new fixed-action criterion uses no probability or classification. The claim about the entire exterior square across actions additionally uses the connected-start classification. [Lean](Swap.lean) covers the operator and observation identities. The set equality and rank bounds are written proofs.
+
+The other changes limit what can be inferred about execution.
+
+* 454bf33, framework-20261223/CHAIN.md, steps 90, 93 and 130. Pair-local accumulating availability preserves makeability. Generating functions count constructions with specified weights. A count need not specify which history occurs.
+* b935172, new/report-parity/access/{FIRING,POSITIVE}.md and Realize.lean. In the stated retaining model a final positive comparison is equivalent to makeability of a product. A connected internal table can itself be recognized by a fixed positive expression. Neither supplies arbitrary new columns or turns indefinite postponement into a negative answer.
+* 5d2321a, new/open-exploration-20261228/sparse/{Boundary,Completion}.md. Separate the formal span of reciprocal rows from executable representatives. Its cost for extending the reciprocal algebra is not a probe cost in the alternating space here.
+* a633699 remains the shared-boundary head. No additional local studies were assumed.
+
+[Observation 13](pins/13.tsv) adds report-parity 9f3354c. The two positive shapes in access/native/FIRE.md test the stipulated connected five-role relation by ranging over assignments. This suggests looking for a retained connected set of actual actors in the swap problem. It does not supply such a set or a test for arbitrary histories.

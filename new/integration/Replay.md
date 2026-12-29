@@ -25,3 +25,5 @@ The [complete inventory at observation 10](pins/inventory.txt) covers the four n
 
 [Fresh comparison replay](logs/replay-final.txt) ran `bash replay.sh` without recording, exit 0. It reproduced the saved Matrix receipt and both certificate files byte for byte, reran 45 judgments and all 45 individual reversals, and checked the adapted certificate. The first successful recording script is retained as attempts/replay-2.txt. Activation has no certificate claim.
 The [observation 11 inventory](pins/latest.txt) is the result of `python3 inventory.py 11`. It retains the later five-role package alongside the earlier snapshot.
+
+[Swap study](Swap.md) adds `Swap.lean` to `bash lean.sh` ([exit 0](logs/lean-swap.txt)). With the same B and Python as above, `python3 -B swapcheck.py` reproduced the [native log](logs/swap-native.txt), exit 0, and `python3 -B fixed.py` produced the [direct enumeration](logs/fixed.txt), exit 0. The swap example is a native evaluator test only.

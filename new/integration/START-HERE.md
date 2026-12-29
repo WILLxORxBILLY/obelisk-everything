@@ -1,5 +1,7 @@
 # What can change while every profile stays fixed?
 
+**Newest result** · [What swapping two blocks reveals](Swap.md). Equal old actions can conceal a difference from every single added probe while two probes expose the order. The closed-run bit determines when swaps reach beyond the identity-block case.
+
 **One word can realize an entire linear table of hidden changes.** Give a finite connected binary comparison table, use the formal leaf parities V, and allow all words of the starting turns. Let P be the comparison profiles, R the silent parities and H the translations in R preserving the positively attainable set. The kernel of the action on P is exactly Hom(P,H). The extra marking problem instead sees R/H. [Proof](Kernel.md) · [Lean](Kernel.lean) · [Graph and theorem ledger](Ledger.md)
 
 * [Memory and frequency](Questions.md). On a four-name star, sixteen words all act identically on profiles. Four bits identify their firing tables. Every individual linear test on every target can be fair under two different laws. Two questions expose the difference.

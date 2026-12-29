@@ -1,0 +1,20 @@
+Swap.lean:26:23: error: unsolved goals
+V : Type
+inst✝¹ : Add V
+inst✝ : Zero V
+f : Form V
+W : V → V
+lin : Linear W
+iso : ∀ (x y : V), f.B (W x) (W y) = f.B x y
+p h r x : V
+hp : W p = p + r
+hh : W h = h
+hr : W r = r
+wh : f.B (W x) h = f.B x h
+wr : f.B (W x) r = f.B x r
+wp : (f.B (W x) p ^^ f.B x r) = f.B x p
+e : f.B (W x) p = (f.B x p ^^ f.B x r)
+⊢ 0 = p + p
+'Integration.swap' depends on axioms: [propext, sorryAx]
+'Integration.observed' depends on axioms: [propext]
+'Integration.self_silent' depends on axioms: [propext]

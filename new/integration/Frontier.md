@@ -1,5 +1,7 @@
 # Unresolved questions
 
+**First priority after [the swap theorem](Swap.md)** — Find the minimum seed cost for an order witness and the minimum retained observation that distinguishes it from within the evolving expression. Preserve the distinction between possible extensions and available actors.
+
 1. Which subgroups of Hom(P,H) survive a restricted actor menu on the **original** ambient targets? Recomputing the radical in the span of a small menu can discard outside probes. On the star, AB, ABC and ABCD as available alphabets give kernels of size 1, 4 and 16. A state-dependent permission can destroy closure under composition altogether.
 2. Determine the least seed-word length realizing a specified shear. The proof by paired lifts and elimination is an existence proof. Minimum displacement rank, positive tree size and scheduled command count are different costs.
 3. Classify the attainable reversal graphs at the rank bound. Exact tests are known for two given orders. Counting the whole fibre without enumerating schedules remains open here.
