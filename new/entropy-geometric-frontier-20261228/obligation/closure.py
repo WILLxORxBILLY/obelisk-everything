@@ -31,6 +31,17 @@ def main():
         else:
             assert not ok((0,3),h)
             assert moved((0,3),1)==(1,2)
+    # At lags that are whole multiples of a layer, each marked layer
+    # contributes 36 coincidences exactly when its translate is marked.
+    good=[]
+    for h in range(1,512):
+        gaps={min(abs((x^h)-x),512-abs((x^h)-x))
+              for x in range(512)}
+        assert (len(gaps)==1)==((h&255).bit_count()<=1)
+        if len(gaps)==1:good.append(h)
+    assert len(good)==17
+    print('512-layer directions passing', good, 'failing', 511-len(good))
+    assert (512//4-1)*8*256==260096
     # An explicit native witness. Each row denotes the common added rank
     # on the eight displayed subcycle positions. A turn toggles rank bit 0.
     def gap(a):

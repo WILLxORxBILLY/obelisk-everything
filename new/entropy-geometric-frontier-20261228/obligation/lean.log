@@ -36,3 +36,8 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o P
 'PairTest.removed' depends on axioms: [propext, Quot.sound]
 'PairTest.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+233e55f9e8029694704618113ff102b0255e975e4993af64bfdc9eb96a8d66b3  Directions.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Directions.olean Directions.lean
+'Directions.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

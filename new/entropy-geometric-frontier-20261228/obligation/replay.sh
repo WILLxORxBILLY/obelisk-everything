@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/obligation.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Future Blind Bound Split Pair; do
+for file in Future Blind Bound Split Pair Directions; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
