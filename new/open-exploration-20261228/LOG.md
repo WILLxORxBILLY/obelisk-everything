@@ -210,3 +210,7 @@ The open boundary is the actual set of words. For a reciprocal system whose rows
 ## 44 · The unique necessary tests without word closure
 
 [Local theorem](sparse/Boundary.md). In the actual word monoid a multiplicative movement test is exact from y iff yS is a two-sided ideal and the principal upper set of every minimal excluded Green J-class occurs as a test. Each whole bit table is forced. For operations with a single nonzero displacement the word row is forced too. The criterion distinguishes a failed multiplication law, a failed linear relation and a missing word. This addresses the boundary left in §43. [Lean](sparse/Boundary.lean) checks finite descent, uniqueness of a witness bit and the equivalence for any finite monoid. [Output](sparse/replay.log).
+
+## 45 · Sharp cost of supplying missing tests
+
+[Minimum extension](sparse/Completion.md). Keep the old monoid, view and reachability answers from specified sources. Exactly two obstructions prevent any extension making the thin tests complete. If neither occurs there is a unique minimum-state extension up to relabeling. The minimum possible rank is N+2h for h mandatory bits outside the old span. For one protected source y, retaining protection as well is possible exactly when every z killing y belongs to yS. [Checks](sparse/Completion.py) include 7→9 states at constant rank, 9→15 states gaining two dimensions and a product gaining four. [Table](sparse/Stack.obl) · [Output](sparse/replay.log).

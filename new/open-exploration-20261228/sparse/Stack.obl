@@ -1,0 +1,11 @@
+# Six old top cases and their toggled versions, two lower cases, zero.
+model Stack { case 15 }
+read inside = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1]
+read now = [0,1,0,1,0,1,1,0,0,1,1,0,0,1,0]
+read after = [1,0,1,0,1,0,0,1,1,0,0,1,0,1,0]
+read flip = other(now,after)
+refute covers(now,inside)
+refute covers(after,inside)
+prove covers(flip,inside)
+prove force(flip,0,inside,1)
+prove force(flip,1,inside,0)
