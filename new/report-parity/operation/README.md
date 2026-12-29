@@ -19,3 +19,5 @@ The starting comparison table determines what can be made. An actual history tel
 [Balanced histories](BALANCE.md) can keep every individual's 128 counts of partner meanings and operand orders within one of each other forever, even when nearly half the available partners would give the answer away.
 
 [An unordered set of role parities](SUPPORT.md) rules out exactly the same tables as all the successful acts and their full ancestry.
+
+[Equal numbers of available acts forever](EQUAL.md) can coexist with opposite answers. Separate count parities at the original roles recover the table under a finite participation condition.
