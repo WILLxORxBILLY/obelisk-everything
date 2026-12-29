@@ -7,4 +7,5 @@ lean --version
 lean -o "$tmp/Return.olean" Return.lean
 LEAN_PATH="$tmp" lean Turn.lean
 python3 -B enumeration.py
+python3 -B change.py
 python3 -B ../occurrence/cases.py "$tmp"

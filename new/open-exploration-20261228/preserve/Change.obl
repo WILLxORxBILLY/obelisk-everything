@@ -1,0 +1,11 @@
+# One pair. Product prefixes [1] and [1,1]. The test suffixes are
+# [], [2], [2,1,3], [2,2,2], [2,2,2,1,3].
+model Thresholds { case 5 }
+read before = [6,4,6,5,5]
+read after = [6,6,6,5,7]
+read beforetwo = [1,0,1,0,0]
+read aftertwo = [1,1,1,0,1]
+refute covers(after,before)
+refute covers(before,after)
+prove force(after,6,beforetwo,"free")
+prove force(before,5,aftertwo,"free")

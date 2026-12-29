@@ -3,6 +3,8 @@
 **No. For a finite answer range and the same possible tests, preserving every distinction between continuations forces a reversible step.** Even if taking another step is compulsory, the rule can keep an expression cycling forever. There is also a statement with no finiteness assumption below.
 
 **[Three active choices, one safe turn](Turns.md)** The only preserving action leads straight back in two steps. The F19 example also allows arbitrarily many branches. [Lean](Turn.lean) · [Native turns](Unique.obl)
+**[Every majority addition gains and loses distinctions](Antichain.md)** Even a repeated product can change which specific continuations can be told apart. [Lean](Antichain.lean) · [Example](Change.obl)
+
 
 [Lean proof](Return.lean) · [Previous signed result](../progress/README.md) · [Majority model](../occurrence/Majority.md)
 

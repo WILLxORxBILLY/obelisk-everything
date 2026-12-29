@@ -100,3 +100,7 @@ Open questions. Can the linear feasibility criterion be replaced by a closed des
 ## 18 · Make the preservation constraint bind
 
 [Turn classification](preserve/Turns.md). Choosing an arbitrary permutation cycle could leave no unsafe alternatives. With a three-actor menu on two planes there are two active choices that immediately destroy a distinction and one uniquely preserving active choice. It remains unique forever. The Lean criterion classifies all total turn menus under the full-meaning reading. The adjacent crossing example uses the expression's own factors and can have arbitrary branching. The finite control on unrelated starting points required mutual recovery. The one-way implication is sufficient only with the shifted-image hypothesis.
+
+## 19 · No preserving exception for a repeated product
+
+[Majority antichain](preserve/Antichain.md). A display can be unchanged and all future displays still attainable while pairs of specified continuations split and merge. One batch by a chosen probe converts the preservation question into inclusion of two integer intervals with the same finite size. Lean checks the full assertion against the archived update and majority view. This resolves a possible confusion with section 16, where preservation counted available displays and allowed different ways to produce them.
