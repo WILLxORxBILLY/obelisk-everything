@@ -1,0 +1,20 @@
+# Two actual inputs. The retained result produces both positive answers.
+model Birth {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+c = turn(a,b)
+case present = [a,b,c]
+read l = compare(a,present)
+read r = compare(b,present)
+read new = compare(c,present)
+read id = [0,1,2]
+read parents = [l,r]
+prove covers(parents,id)
+prove covers(parents,new)
+prove force(id,2,l,1)
+prove force(id,2,r,1)
+prove force(id,0,new,1)
+prove force(id,1,new,1)
+prove force(id,2,new,0)
+prove force(id,2,other(other(l,r),new),0)
