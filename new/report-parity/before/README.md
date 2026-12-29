@@ -1,0 +1,21 @@
+# Before choosing a view
+
+Start with the available names and their yes or no comparison table. We can then ask exactly which products are possible, which formulas give the same replies, and which constructions have the same history. These are different questions even with two names.
+
+**There is a canonical map from ways of making a query to what it answers.** Its middle step records which names occur an odd number of times.
+
+$$
+\text{ordered tree}\longrightarrow
+\text{odd occurrences of names}\longrightarrow
+\text{comparison row on the present names}.
+$$
+
+The first arrow discards shape and order. The second can discard still more. The two arrows exist without selecting a view. Neither arrow instructs an expression to forget anything.
+
+* [Construction](HISTORY.md). Each compositional reading has a unique evaluation on the legal trees. Any two distinct trees can be separated by a finite such reading. This is a mathematical possibility, with no promise that an expression sees its derivation.
+* [Extension](UNIFORM.md). The odd occurrences are exactly what the comparison grammar can transport across **all** extensions of the starting table. Even allowing a different formula on every extension adds nothing if replies agree on restriction.
+* [Current meaning](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F8/text.md). The present row determines every comparison within the generated algebra. Equality on this table may be broken by another probe.
+
+The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/). A witnessed positive pair yields four query profiles on its two probes. The positive-only construction study uses a further restriction. On the bare pair it reaches just the three nonzero profiles. In particular the legal XOR query $x+x$ need never be a positive firing. All these statements concern possible constructions. No clock, distribution, priority or execution order has been used.
+
+[Source comparison and replay](INDEX.md) · [Previous two-actor question](../direct/README.md)

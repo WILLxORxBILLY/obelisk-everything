@@ -1,0 +1,12 @@
+# Before choosing a view
+
+[Overview](README.md) · [Research index](../INDEX.md) · [First session and prior replays](../FIRST-SESSION.md)
+
+This continues `codex/report-parity-20261228-24d3d68` from `8b7c4890c1de73a62151aab075171b43f7ec2f68`. All eight [Claude branches](BRANCHES.tsv) matched the [previous pins](../direct/BRANCHES.tsv). The archive is a collection of different research programs. This study uses the [original register](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/), with the [premise ledger](../../../deep-pass-20261222/PREMISE-LEDGER.md) to separate the witnessed pair and retained derivation from assumptions on execution.
+
+## Proofs
+
+The [runner](verify.py) reads the pinned Git objects in fresh directories and checks the dependency reports byte for byte, with warnings as errors. Use `python3 -IB verify.py /path/to/lean-4.15.0/bin/lean /path/to/lean-4.36.0/bin/lean History Uniform` for [the first transcript](logs/first.txt), or omit names for all the top-level proofs. See the transcript for the exact sources and SHA-256 digests. The local modules have no placeholders or added axioms.
+
+* [History](HISTORY.md) · [proof](History.lean) · [15 reports](logs/History.log). Imports [ByDepth](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/pending/ByDepth.lean) unchanged, Lean 4.15.0.
+* [Uniformity](UNIFORM.md) · [proof](Uniform.lean) · [8 reports](logs/Uniform.log). Imports [the older comparison terms and Future](../../../3-studies/otherness/Otherness-Discoveries-2006/input/Future/) unchanged, Lean 4.36.0. Its requirement of compatible answers across tables is explicit.

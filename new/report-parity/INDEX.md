@@ -140,3 +140,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Exactly which depths give each direct answer](direct/SPECTRUM.md) · [Two active extensions](direct/native/Spectrum.obl)
 
 [Complete replay and branch receipts](direct/INDEX.md#complete-replay)
+
+## Before choosing a view
+
+[The three levels of comparison](before/README.md) · [Optimal finite recognition of construction trees](before/HISTORY.md) · [Uniform formulas on all extensions](before/UNIFORM.md) · [Evidence](before/INDEX.md)
