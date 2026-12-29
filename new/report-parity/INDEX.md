@@ -160,3 +160,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [How to read the extra bit and why even three adaptive questions fail](before/QUESTIONS.md) · [Native four-question decoder](before/native/SEVEN.md)
 
 [Exact cost of every extra marking, with fixed or adaptive linear questions](before/QUESTIONS.md#all-connected-finite-starts)
+
+[Cross-corpus source comparison](before/SOURCES.md) · [Combined verification and precise incremental receipts](before/INDEX.md#combined-replay-and-receipts)

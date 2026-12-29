@@ -78,3 +78,7 @@ See also the [five-study replay and exact limitations](FIRST-SESSION.md).
 [The two direct-product tests](direct/README.md) compare the proposed equalities with the original record by depth and with the charged reading.
 
 Each equality is independent even with carrying by both original actors on both sides. Under the right seed tests, each direct answer has an [exact set of possible depths](direct/SPECTRUM.md) and [every active right-turn sequence makes the same distinctions on the third meaning](direct/REUSE.md#every-finite-sequence-of-right-turns). [Bounds, replay and branch receipts](direct/INDEX.md).
+
+## What is fixed before choosing a view?
+
+[From a witnessed pair to the positive triangles](before/README.md) separates construction, parity and present meaning. [Where the assumptions enter](before/SOURCES.md) relates the register, algorithm, interface, geometric realizations and parallel studies. [Proofs, limits and receipts](before/INDEX.md).
