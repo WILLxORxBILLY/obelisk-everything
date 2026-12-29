@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`180ed44f…`). It was written at Billy's "Force the start net", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_start.pl` (read first; text substitutions only) run here from the first version (`173c1641…`); the result matches.
+- The report matches the sha256 the session gave (`90d0b817…`), after `checks/ellis/computed/fix_start_2.pl` (read first) was run here on `180ed44f…`; the result matches. It was written at Billy's "Force the start net", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_start.pl` (read first; text substitutions only) run here from the first version (`173c1641…`); the result matches.
 - Lean: `checks/EllisNets.lean` (Mathlib v4.15.0, every net) and `checks/EllisForget.lean` (core, 35 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). The counting program is saved as `checks/ellis/computed/count_nets.lean` (the session's `count.lean`, `486179e8…`); run here with `lean --run`, it prints the counts the report gives. `find.lean` was not sent.
 - `.obl`: `checks/ellis/obl/eighteenth/` holds S1 and its generator. `gen.sh` (read before running, text only) rewrites S1 byte for byte. `obelisk-lang run` decides all 8 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits found by the framework session, now in the report: "the least endless net is a line" is by hand, and the least by number of links is a ray, endless one way (every endless net in one piece with finitely many links at each item holds one, by König's lemma); that is still one dimension. "The same 120" is more than step 56 says, because the plain row lies in the same frame (four planes, 120 charged items) and makes only 36: what is forgotten is the net among the nets that reach every charged item. "Nobody can tell the net afterwards" holds for comparisons (step 59); the record keeps the start (decision 2, step 85). The physics rows are by shape only. Whether any of it enters the chain is Billy's decision.
@@ -20,9 +20,9 @@ The **net** of a start says which of its items are other to each other (linked).
 
 1. **No. Any net can be the start.** The register asks three things of a comparison, and every net with one link in it has them.
 2. **That no place is singled out does not help.** For each number of dimensions there is an endless net in which all places are alike.
-3. **If one asks for the least endless net, one gets a line.** That is one dimension, and not three.
+3. **If one asks for the least endless net, one gets a line.** That is one dimension, and not three. (Dec 29, `BRANCH.md`: a measurement rules the plain line out. The least endless net that passes is a line with one branch.)
 4. **A finished world forgets its net,** if the net reaches every charged item. No comparison can tell it any more. A line with one branch, a sheet and a cube, of eight items each, all end as *the same* 120 items.
-5. **So three dimensions must be supplied, with the start.** Afterwards only the record holds them.
+5. **So three dimensions must be supplied, with the start.** Afterwards only the record holds them. (That still holds after `BRANCH.md`.)
 
 ---
 

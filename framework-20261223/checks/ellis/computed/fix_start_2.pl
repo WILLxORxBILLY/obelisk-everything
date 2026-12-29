@@ -1,0 +1,3 @@
+# Turns START.md (180ed44f) into the next one: perl -0pi fix_start_2.pl START.md
+s{3\. \*\*If one asks for the least endless net, one gets a line\.\*\* That is one dimension, and not three\.}{3. **If one asks for the least endless net, one gets a line.** That is one dimension, and not three. (Dec 29, `BRANCH.md`: a measurement rules the plain line out. The least endless net that passes is a line with one branch.)};
+s{5\. \*\*So three dimensions must be supplied, with the start\.\*\* Afterwards only the record holds them\.}{5. **So three dimensions must be supplied, with the start.** Afterwards only the record holds them. (That still holds after `BRANCH.md`.)};
