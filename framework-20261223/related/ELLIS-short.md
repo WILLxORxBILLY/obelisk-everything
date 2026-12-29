@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`12ad1c62…`), after `checks/ellis/computed/fix_short_12.pl` (read first) was run here on `cc074f09…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`13b1852a…`), after `checks/ellis/computed/fix_short_13.pl` (read first) was run here on `12ad1c62…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to thirty-fourth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`): lines 1 and 3.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to thirty-fifth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`): lines 1 and 3, and section 5.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -32,7 +32,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 
 | | For | Can it be taken off the list? |
 |---|---|---|
-| **1. The start** | Everything | No step tells what it should be. For the register every net can be one (18). Nature admits less: the net must branch, so that one item joins three sides. A plain row fails, also an endless one. The least that passes has six items, and is of one kind (32). Its number of dimensions is not forced, but it can be read off at every depth by counting things and links. Nature reads three, if a ruler counts links. Smaller details fade from the distances (34) |
+| **1. The start** | Everything | No step tells what it should be. For the register every net can be one (18). Nature admits less: the net must branch, so that one item joins three sides. A plain row fails, also an endless one. The least that passes has six items, and is of one kind (32). Its number of dimensions is not forced, but it can be read off at every depth by counting things and links. Nature reads three, with any one ruler that is laid end to end (35). Smaller details fade from the distances (34) |
 | **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
 | **3. A reading from outside, which counts** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries three demands: it tells a thing from its opposite, a question on one side sends no message to a silent side (30), and it counts in full. The third is not forced: it is supplied (step 78), and nature asks for it (31). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
@@ -73,7 +73,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 
 **In the large, if the net has no end**
 
-- Every distance shrinks by the same factor, one half at each depth. The number of dimensions stays (17).
+- Every distance shrinks by the same factor, one half at each depth. A ruler that is kept shrinks too and sees nothing of it. A ruler made afresh sees it, and the two are alike inside (35). The number of dimensions stays (17).
 
 ## 4. Beside measurement
 
@@ -93,9 +93,9 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 
 | | |
 |---|---|
-| **The same shape** | Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this is the weakest of the likenesses). A closed space with everything spread evenly. One factor for all distances. No direction of time at a higher level, if the law below can be undone (1) |
+| **The same shape** | Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this is the weakest of the likenesses). A closed space with everything spread evenly. One factor for all distances, but only on paper: no ruler sees it grow (35). No direction of time at a higher level, if the law below can be undone (1) |
 | **Not given** | Three dimensions (they are put in with the start). Any length or duration. How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
-| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
+| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink, and no ruler that is kept, or made again in the same way, sees them grow (35). Rulers that are alike can differ by their age, and nature's do not. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
 
 The same shape is not the same thing. Each match is between a pattern of comparisons and a pattern in an equation, and the names on the Obelisk side are mine.
 
@@ -111,6 +111,7 @@ The same shape is not the same thing. Each match is between a pattern of compari
 - That the first thing ever made joins the three sides (23).
 - That without the sign no lasting reading shows a step (24).
 - That the sign is not supplied (25).
+- That the common factor of all distances is like the scale factor of the universe in more than form (17, taken back in 35).
 
 ## 7. The next reduction
 
@@ -118,7 +119,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: what does a ruler that is made in the net measure, and does it see the shrinking?** The reading of three dimensions stands on the claim that a ruler counts links (34).
+**The question to force now is: does anything in the register make crowded places shorten faster than empty ones?** Without that, no ruler sees space grow (35).
 
 ## 8. How it was checked
 
@@ -140,3 +141,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 32 | `BRANCH.md` |
 | | | 33 | `STAND.md` |
 | | | 34 | `SHAPE.md` |
+| | | 35 | `RULER.md` |

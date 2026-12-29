@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`274abd6d…`), built here from the first version (`9ad56fe4…`) by `checks/ellis/computed/fix_least.pl` (read first; text substitutions only) after the framework session's attack. It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
+- The report matches the sha256 the session gave (`87707d9d…`), built here from the first version (`9ad56fe4…`) by `checks/ellis/computed/fix_least.pl` and then `fix_least_2.pl` (Dec 29, after the thirty-fifth run) (read first; text substitutions only) after the framework session's attack. It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
 - Lean: `checks/EllisScale.lean` (Mathlib v4.15.0, every start). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventeenth/` holds H1 and its generator. `gen.sh` (read before running, text only) rewrites H1 byte for byte. `obelisk-lang run` decides all 14 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Section 1's reading of decision 4 was checked here at its source (`beal-pickup-20261223/NEW-RESULTS.md`, 14m line 1457 and 14o lines 1518–1520, branch `claude/charming-lamport-jwhw0a`); CHAIN step 95 now rests on it.
@@ -48,7 +48,7 @@ Let two start items be d links apart.
 
 A shortest way between any two start items is a row. So this holds for all distances of the whole net at once: each is divided by 2ⁿ, up to an error that does not grow with the distance. [Mine] Two points complete this by hand:
 
-- *Rows of other lengths.* The last stretch is then shorter. It is made at depth n too (`Speed.reached`), so the way is at most one link longer.
+- *Rows of other lengths.* The last stretch is then shorter. It is made at depth n too (`Speed.reached`), so the way is at most one link longer. (Dec 29: this is now in Lean, for every length, `Ruler.not_farther_any`.)
 - *Made items.* An item is other to both of its makers. So an item of depth n is at most n links from any start item that it was made from. No made item lies far away from the start net.
 
 What follows, for a start without an end:
@@ -87,11 +87,11 @@ The start says which items are linked. That is all that it says: "The start is i
 
 *Where it fails.*
 
-- Our universe expands. Here distances shrink, if one counts links. One can also say that the items grow and the net stays. The register has no ruler that decides between the two.
+- Our universe expands. Here distances shrink, if one counts links. One can also say that the items grow and the net stays. ~~The register has no ruler that decides between the two.~~ (Dec 29, `RULER.md`: it has two kinds of ruler. A kept one sees no change, and a fresh one sees the distances shrink. None sees them grow.)
 - In cosmology, matter sets the rate. Here the rate is always one half.
 - A depth is not a length of time.
 
-This is the first of these runs that has something like a scale factor, which is the heart of Ellis's subject. It is a likeness of form. [Mine]
+This is the first of these runs that has something like a scale factor, which is the heart of Ellis's subject. It is a likeness of form. [Mine] (Dec 29, `RULER.md`: and no more than that. No measurement in the net shows a growing factor.)
 
 ## 6. What is supplied
 
