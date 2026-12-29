@@ -23,3 +23,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [Two disjoint positive triples](native/RELATION.md) show how far that obstruction goes. Each list sums to silence against the whole start, so every extra marking gives the same combined answer on a given list. Yet their combined answers differ and the two internal tables agree.
 
 [Which combinations have a preferred answer?](RELATIONS.md) Exactly the lists whose rows sum to silence globally. In each fixed geometry a connected list with this property determines the answer from its own interactions. The sharp failures are classified there.
+
+[No known actors required](COMPILE.md) for a connected relation in a fixed geometry. Apply one fixed sequence of turns using the positions themselves as actors and make just one final comparison. This works for every ordering of the participants.
