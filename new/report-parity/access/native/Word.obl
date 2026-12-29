@@ -1,0 +1,53 @@
+# K5 OLD inputs. A trajectory starts at A. X denotes the same input
+# at every occurrence in its word. Each case spells out all 15 rows.
+model Word {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = turn(B,A)
+AC = turn(C,A)
+AD = turn(D,A)
+AE = turn(E,A)
+BC = turn(C,B)
+BD = turn(D,B)
+BE = turn(E,B)
+CD = turn(D,C)
+CE = turn(E,C)
+DE = turn(E,D)
+case inputs = [A,B,C,D,E,AB,AC,AD,AE,BC,BD,BE,CD,CE,DE]
+
+# BXBXCBXCXC in time order. Compare against E once. Cut ADE.
+case tripleTargets = [turn(C,turn(A,turn(C,turn(A,turn(B,turn(C,turn(A,turn(B,turn(A,turn(B,A)))))))))),turn(C,turn(B,turn(C,turn(B,turn(B,turn(C,turn(B,turn(B,turn(B,turn(B,A)))))))))),turn(C,turn(C,turn(C,turn(C,turn(B,turn(C,turn(C,turn(B,turn(C,turn(B,A)))))))))),turn(C,turn(D,turn(C,turn(D,turn(B,turn(C,turn(D,turn(B,turn(D,turn(B,A)))))))))),turn(C,turn(E,turn(C,turn(E,turn(B,turn(C,turn(E,turn(B,turn(E,turn(B,A)))))))))),turn(C,turn(AB,turn(C,turn(AB,turn(B,turn(C,turn(AB,turn(B,turn(AB,turn(B,A)))))))))),turn(C,turn(AC,turn(C,turn(AC,turn(B,turn(C,turn(AC,turn(B,turn(AC,turn(B,A)))))))))),turn(C,turn(AD,turn(C,turn(AD,turn(B,turn(C,turn(AD,turn(B,turn(AD,turn(B,A)))))))))),turn(C,turn(AE,turn(C,turn(AE,turn(B,turn(C,turn(AE,turn(B,turn(AE,turn(B,A)))))))))),turn(C,turn(BC,turn(C,turn(BC,turn(B,turn(C,turn(BC,turn(B,turn(BC,turn(B,A)))))))))),turn(C,turn(BD,turn(C,turn(BD,turn(B,turn(C,turn(BD,turn(B,turn(BD,turn(B,A)))))))))),turn(C,turn(BE,turn(C,turn(BE,turn(B,turn(C,turn(BE,turn(B,turn(BE,turn(B,A)))))))))),turn(C,turn(CD,turn(C,turn(CD,turn(B,turn(C,turn(CD,turn(B,turn(CD,turn(B,A)))))))))),turn(C,turn(CE,turn(C,turn(CE,turn(B,turn(C,turn(CE,turn(B,turn(CE,turn(B,A)))))))))),turn(C,turn(DE,turn(C,turn(DE,turn(B,turn(C,turn(DE,turn(B,turn(DE,turn(B,A))))))))))]
+read triple = compare(E,tripleTargets)
+prove force([1,0,0,1,1,1,1,0,0,0,1,1,1,1,0],0,triple,0)
+prove force([1,0,0,1,1,1,1,0,0,0,1,1,1,1,0],1,triple,1)
+
+# BXBCDXCXCBX in time order. Compare against E once. Cut ABCDE.
+case totalTargets = [turn(A,turn(B,turn(C,turn(A,turn(C,turn(A,turn(D,turn(C,turn(B,turn(A,turn(B,A))))))))))),turn(B,turn(B,turn(C,turn(B,turn(C,turn(B,turn(D,turn(C,turn(B,turn(B,turn(B,A))))))))))),turn(C,turn(B,turn(C,turn(C,turn(C,turn(C,turn(D,turn(C,turn(B,turn(C,turn(B,A))))))))))),turn(D,turn(B,turn(C,turn(D,turn(C,turn(D,turn(D,turn(C,turn(B,turn(D,turn(B,A))))))))))),turn(E,turn(B,turn(C,turn(E,turn(C,turn(E,turn(D,turn(C,turn(B,turn(E,turn(B,A))))))))))),turn(AB,turn(B,turn(C,turn(AB,turn(C,turn(AB,turn(D,turn(C,turn(B,turn(AB,turn(B,A))))))))))),turn(AC,turn(B,turn(C,turn(AC,turn(C,turn(AC,turn(D,turn(C,turn(B,turn(AC,turn(B,A))))))))))),turn(AD,turn(B,turn(C,turn(AD,turn(C,turn(AD,turn(D,turn(C,turn(B,turn(AD,turn(B,A))))))))))),turn(AE,turn(B,turn(C,turn(AE,turn(C,turn(AE,turn(D,turn(C,turn(B,turn(AE,turn(B,A))))))))))),turn(BC,turn(B,turn(C,turn(BC,turn(C,turn(BC,turn(D,turn(C,turn(B,turn(BC,turn(B,A))))))))))),turn(BD,turn(B,turn(C,turn(BD,turn(C,turn(BD,turn(D,turn(C,turn(B,turn(BD,turn(B,A))))))))))),turn(BE,turn(B,turn(C,turn(BE,turn(C,turn(BE,turn(D,turn(C,turn(B,turn(BE,turn(B,A))))))))))),turn(CD,turn(B,turn(C,turn(CD,turn(C,turn(CD,turn(D,turn(C,turn(B,turn(CD,turn(B,A))))))))))),turn(CE,turn(B,turn(C,turn(CE,turn(C,turn(CE,turn(D,turn(C,turn(B,turn(CE,turn(B,A))))))))))),turn(DE,turn(B,turn(C,turn(DE,turn(C,turn(DE,turn(D,turn(C,turn(B,turn(DE,turn(B,A)))))))))))]
+read total = compare(E,totalTargets)
+prove force([1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],0,total,0)
+prove force([1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],1,total,1)
+
+# CXCBXCXBCDXB in time order. Compare against E once. Cut C.
+case singleTargets = [turn(B,turn(A,turn(D,turn(C,turn(B,turn(A,turn(C,turn(A,turn(B,turn(C,turn(A,turn(C,A)))))))))))),turn(B,turn(B,turn(D,turn(C,turn(B,turn(B,turn(C,turn(B,turn(B,turn(C,turn(B,turn(C,A)))))))))))),turn(B,turn(C,turn(D,turn(C,turn(B,turn(C,turn(C,turn(C,turn(B,turn(C,turn(C,turn(C,A)))))))))))),turn(B,turn(D,turn(D,turn(C,turn(B,turn(D,turn(C,turn(D,turn(B,turn(C,turn(D,turn(C,A)))))))))))),turn(B,turn(E,turn(D,turn(C,turn(B,turn(E,turn(C,turn(E,turn(B,turn(C,turn(E,turn(C,A)))))))))))),turn(B,turn(AB,turn(D,turn(C,turn(B,turn(AB,turn(C,turn(AB,turn(B,turn(C,turn(AB,turn(C,A)))))))))))),turn(B,turn(AC,turn(D,turn(C,turn(B,turn(AC,turn(C,turn(AC,turn(B,turn(C,turn(AC,turn(C,A)))))))))))),turn(B,turn(AD,turn(D,turn(C,turn(B,turn(AD,turn(C,turn(AD,turn(B,turn(C,turn(AD,turn(C,A)))))))))))),turn(B,turn(AE,turn(D,turn(C,turn(B,turn(AE,turn(C,turn(AE,turn(B,turn(C,turn(AE,turn(C,A)))))))))))),turn(B,turn(BC,turn(D,turn(C,turn(B,turn(BC,turn(C,turn(BC,turn(B,turn(C,turn(BC,turn(C,A)))))))))))),turn(B,turn(BD,turn(D,turn(C,turn(B,turn(BD,turn(C,turn(BD,turn(B,turn(C,turn(BD,turn(C,A)))))))))))),turn(B,turn(BE,turn(D,turn(C,turn(B,turn(BE,turn(C,turn(BE,turn(B,turn(C,turn(BE,turn(C,A)))))))))))),turn(B,turn(CD,turn(D,turn(C,turn(B,turn(CD,turn(C,turn(CD,turn(B,turn(C,turn(CD,turn(C,A)))))))))))),turn(B,turn(CE,turn(D,turn(C,turn(B,turn(CE,turn(C,turn(CE,turn(B,turn(C,turn(CE,turn(C,A)))))))))))),turn(B,turn(DE,turn(D,turn(C,turn(B,turn(DE,turn(C,turn(DE,turn(B,turn(C,turn(DE,turn(C,A))))))))))))]
+read single = compare(E,singleTargets)
+prove force([0,0,1,0,0,0,1,0,0,1,0,0,1,1,0],0,single,0)
+prove force([0,0,1,0,0,0,1,0,0,1,0,0,1,1,0],1,single,1)
+
+# BXCDAEXBCX in time order. Compare against D once. Cut C.
+case shortTargets = [turn(A,turn(C,turn(B,turn(A,turn(E,turn(A,turn(D,turn(C,turn(A,turn(B,A)))))))))),turn(B,turn(C,turn(B,turn(B,turn(E,turn(A,turn(D,turn(C,turn(B,turn(B,A)))))))))),turn(C,turn(C,turn(B,turn(C,turn(E,turn(A,turn(D,turn(C,turn(C,turn(B,A)))))))))),turn(D,turn(C,turn(B,turn(D,turn(E,turn(A,turn(D,turn(C,turn(D,turn(B,A)))))))))),turn(E,turn(C,turn(B,turn(E,turn(E,turn(A,turn(D,turn(C,turn(E,turn(B,A)))))))))),turn(AB,turn(C,turn(B,turn(AB,turn(E,turn(A,turn(D,turn(C,turn(AB,turn(B,A)))))))))),turn(AC,turn(C,turn(B,turn(AC,turn(E,turn(A,turn(D,turn(C,turn(AC,turn(B,A)))))))))),turn(AD,turn(C,turn(B,turn(AD,turn(E,turn(A,turn(D,turn(C,turn(AD,turn(B,A)))))))))),turn(AE,turn(C,turn(B,turn(AE,turn(E,turn(A,turn(D,turn(C,turn(AE,turn(B,A)))))))))),turn(BC,turn(C,turn(B,turn(BC,turn(E,turn(A,turn(D,turn(C,turn(BC,turn(B,A)))))))))),turn(BD,turn(C,turn(B,turn(BD,turn(E,turn(A,turn(D,turn(C,turn(BD,turn(B,A)))))))))),turn(BE,turn(C,turn(B,turn(BE,turn(E,turn(A,turn(D,turn(C,turn(BE,turn(B,A)))))))))),turn(CD,turn(C,turn(B,turn(CD,turn(E,turn(A,turn(D,turn(C,turn(CD,turn(B,A)))))))))),turn(CE,turn(C,turn(B,turn(CE,turn(E,turn(A,turn(D,turn(C,turn(CE,turn(B,A)))))))))),turn(DE,turn(C,turn(B,turn(DE,turn(E,turn(A,turn(D,turn(C,turn(DE,turn(B,A))))))))))]
+read short = compare(D,shortTargets)
+prove force([0,0,1,0,0,0,1,0,0,1,0,0,1,1,0],0,short,0)
+prove force([0,0,1,0,0,0,1,0,0,1,0,0,1,1,0],1,short,1)
+
+# BXACBXCX in time order. Compare against D once. Cut ACE.
+case oddTargets = [turn(A,turn(C,turn(A,turn(B,turn(C,turn(A,turn(A,turn(B,A)))))))),turn(B,turn(C,turn(B,turn(B,turn(C,turn(A,turn(B,turn(B,A)))))))),turn(C,turn(C,turn(C,turn(B,turn(C,turn(A,turn(C,turn(B,A)))))))),turn(D,turn(C,turn(D,turn(B,turn(C,turn(A,turn(D,turn(B,A)))))))),turn(E,turn(C,turn(E,turn(B,turn(C,turn(A,turn(E,turn(B,A)))))))),turn(AB,turn(C,turn(AB,turn(B,turn(C,turn(A,turn(AB,turn(B,A)))))))),turn(AC,turn(C,turn(AC,turn(B,turn(C,turn(A,turn(AC,turn(B,A)))))))),turn(AD,turn(C,turn(AD,turn(B,turn(C,turn(A,turn(AD,turn(B,A)))))))),turn(AE,turn(C,turn(AE,turn(B,turn(C,turn(A,turn(AE,turn(B,A)))))))),turn(BC,turn(C,turn(BC,turn(B,turn(C,turn(A,turn(BC,turn(B,A)))))))),turn(BD,turn(C,turn(BD,turn(B,turn(C,turn(A,turn(BD,turn(B,A)))))))),turn(BE,turn(C,turn(BE,turn(B,turn(C,turn(A,turn(BE,turn(B,A)))))))),turn(CD,turn(C,turn(CD,turn(B,turn(C,turn(A,turn(CD,turn(B,A)))))))),turn(CE,turn(C,turn(CE,turn(B,turn(C,turn(A,turn(CE,turn(B,A)))))))),turn(DE,turn(C,turn(DE,turn(B,turn(C,turn(A,turn(DE,turn(B,A))))))))]
+read odd = compare(D,oddTargets)
+prove force([1,0,1,0,1,1,0,1,0,1,0,1,1,0,1],0,odd,0)
+prove force([1,0,1,0,1,1,0,1,0,1,0,1,1,0,1],1,odd,1)
+
+# BXBXCXCXDX in time order. Compare against C once. Cut ABCDE.
+case allFiveTargets = [turn(A,turn(D,turn(A,turn(C,turn(A,turn(C,turn(A,turn(B,turn(A,turn(B,A)))))))))),turn(B,turn(D,turn(B,turn(C,turn(B,turn(C,turn(B,turn(B,turn(B,turn(B,A)))))))))),turn(C,turn(D,turn(C,turn(C,turn(C,turn(C,turn(C,turn(B,turn(C,turn(B,A)))))))))),turn(D,turn(D,turn(D,turn(C,turn(D,turn(C,turn(D,turn(B,turn(D,turn(B,A)))))))))),turn(E,turn(D,turn(E,turn(C,turn(E,turn(C,turn(E,turn(B,turn(E,turn(B,A)))))))))),turn(AB,turn(D,turn(AB,turn(C,turn(AB,turn(C,turn(AB,turn(B,turn(AB,turn(B,A)))))))))),turn(AC,turn(D,turn(AC,turn(C,turn(AC,turn(C,turn(AC,turn(B,turn(AC,turn(B,A)))))))))),turn(AD,turn(D,turn(AD,turn(C,turn(AD,turn(C,turn(AD,turn(B,turn(AD,turn(B,A)))))))))),turn(AE,turn(D,turn(AE,turn(C,turn(AE,turn(C,turn(AE,turn(B,turn(AE,turn(B,A)))))))))),turn(BC,turn(D,turn(BC,turn(C,turn(BC,turn(C,turn(BC,turn(B,turn(BC,turn(B,A)))))))))),turn(BD,turn(D,turn(BD,turn(C,turn(BD,turn(C,turn(BD,turn(B,turn(BD,turn(B,A)))))))))),turn(BE,turn(D,turn(BE,turn(C,turn(BE,turn(C,turn(BE,turn(B,turn(BE,turn(B,A)))))))))),turn(CD,turn(D,turn(CD,turn(C,turn(CD,turn(C,turn(CD,turn(B,turn(CD,turn(B,A)))))))))),turn(CE,turn(D,turn(CE,turn(C,turn(CE,turn(C,turn(CE,turn(B,turn(CE,turn(B,A)))))))))),turn(DE,turn(D,turn(DE,turn(C,turn(DE,turn(C,turn(DE,turn(B,turn(DE,turn(B,A))))))))))]
+read allFive = compare(C,allFiveTargets)
+prove force([1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],0,allFive,0)
+prove force([1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],1,allFive,1)

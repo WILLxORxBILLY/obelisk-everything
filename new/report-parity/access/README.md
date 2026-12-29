@@ -11,3 +11,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [Five old names](native/README.md) give a complete native test. Four successive recorded comparisons reconstruct the unknown input among 15 reached possibilities, even though no old linear query gives the specified extra bit.
 
 [One moving target](TURN.md) gives a stronger positive result. With the unknown as a repeatedly usable **actor**, fixed old turns suffice for any prescribed answer on a finite list of attainable inputs in a connected profile geometry larger than the triangle. Only one final comparison is needed. The sequence is a mathematical witness. A choice to enact it does not follow.
+
+[Six explicit turn-only words](native/WORD.md) verify this distinction in the original dictionary. For example start at A, use `C X C B X C X B C D X B` with X the unchanged input actor, then compare with E. This reads the C coefficient on all 15 attainable inputs. No intermediate answer is supplied to the word.

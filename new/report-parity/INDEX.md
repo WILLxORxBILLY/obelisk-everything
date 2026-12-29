@@ -170,3 +170,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [One target, four recorded interactions and all 15 cases](access/native/README.md)
 
 [Arbitrary prescribed outputs by old turn words, with one moving target](access/TURN.md)
+
+[One final comparison, six verified turn words](access/native/WORD.md)
