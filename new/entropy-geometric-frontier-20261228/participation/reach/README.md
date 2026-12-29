@@ -108,16 +108,16 @@ For a seed basis, seed sensors meeting every component, and the seed menu, every
 
 **No single spatial geometry follows.** Every finite nonempty simple graph $G$ occurs exactly as an array of first detection times. Add a private leaf $i'$ at each vertex $i$. Use this enlarged graph for [F2 comparison](../../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F2/text.md). Its matrix is invertible over the binary field since
 
-$
+$$
 \begin{pmatrix}G&I\\I&0\end{pmatrix}
 \begin{pmatrix}0&I\\I&G\end{pmatrix}=I.
-$
+$$
 
 Use the anchor profiles as the actor menu. Compare the state at $i$ with the state produced by turning it by $i'$. Their difference is the leaf profile $i'$. With the single sensor $j$, section 1 gives
 
-$
+$$
 m_{\{j\}}(i,T_{i'}i)=d_G(i,j).
-$
+$$
 
 Indeed the leaf pairs only with $i$. It is visible immediately at $i$. To get elsewhere the first actor must be $i$, and further excursions to leaves never shorten a path. Disconnected pairs give infinite time. This realizes arbitrary graph distances even when testing the consequence of an actual positive turn. Here the sensor varies with $j$. For a fixed view the nested future partitions still give the ultrametric of section 2.
 

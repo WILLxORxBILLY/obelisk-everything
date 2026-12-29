@@ -13,3 +13,11 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'TurnSlot.factor' depends on axioms: [propext, Quot.sound]
 'TurnSlot.factor_iff' depends on axioms: [propext, Quot.sound]
 exit 0
+b309e3aca79d565b113d35c692f6a104f60741e5ab006a34429dd1fd120c6da5  Return.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Return.olean Return.lean
+'TurnSlot.read_back' depends on axioms: [propext]
+'TurnSlot.all_patterns' depends on axioms: [propext]
+'TurnSlot.register' depends on axioms: [propext]
+'TurnSlot.crossing_bits' depends on axioms: [propext]
+'TurnSlot.unmask' depends on axioms: [propext]
+exit 0

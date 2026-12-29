@@ -40,3 +40,11 @@ For replay set MATHLIB to the prepared checkout pinned by [replay.sh](replay.sh)
     bash replay.sh | diff -u lean.log -
 
 [lean.log](lean.log) records the exact source hash, strict compiler flags, exit status and axiom reports.
+
+## A single firing window
+
+[Participation](../README.md#one-window-can-require-the-entire-history) gives the full window theorem, including the horizon and optimal readback cost. [Return.lean](Return.lean) proves that every bit list of the right length is the firing list of exactly one target under the stated shortest-word assumptions. Its decoder applies the whole word to the subset sum. It also proves both forward crossing identities and cancellation of arbitrary known XOR masks. The shortest-path and cut arguments are written proofs.
+
+[Direct search](ports.py) starts from the actual F18 turns and recomputes the firing bits for every input difference after each rewrite. For every nonempty view of the positions it breadth-first searches words for first distinguishing requests, then searches pairs of words and surviving difference sets for the shortest single trajectory that resolves every input. The latter search suffices for adaptive cost as well. Along the branch of zero inputs every query is linear, and the word choices are known. A nonzero difference giving zero answers throughout that branch would also follow it. Conversely if none survives, that fixed word of requests separates all inputs. Search uses all orders of basis actors in dimensions two and four up to equality of the labeled pairing matrix. Such bases are related by an isometry, preserving bits and costs. [Results](ports.log).
+
+Run the Lean replay as above, then run `python3 -I ports.py | diff -u ports.log -`.
