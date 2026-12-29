@@ -1,0 +1,30 @@
+# Old leaves A B C and centre O. The three mutually silent extra
+# probes U,V,W see B, C and both, respectively.
+model Star {
+  port [A,B,C,O,U,V,W]
+  compare = [[0,0,0,1,0,0,0],[0,0,0,1,1,0,1],[0,0,0,1,0,1,1],[1,1,1,0,0,0,0],[0,1,0,0,0,0,0],[0,0,1,0,0,0,0],[0,1,1,0,0,0,0]]
+}
+P = other(A,B)
+Q = other(A,C)
+R = other(U,other(V,W))
+case probes = [A,B,C,O,U,V,W]
+read p = compare(P,probes)
+read q = compare(Q,probes)
+read f = change(p,q)
+read even = compare(R,probes)
+prove force([0,0,0,0,0,0,0],0,even,0)
+prove force([0,0,0,0,1,0,1],1,p,1)
+prove force([0,0,0,0,1,0,1],0,p,0)
+prove force([0,0,0,0,0,1,1],1,q,1)
+prove force([0,0,0,0,0,1,1],0,q,0)
+prove force([0,0,0,0,0,0,1],1,f,1)
+prove force([0,0,0,0,0,0,1],0,f,0)
+
+# Retaining both bits determines f. Dropping any one new probe
+# makes f match an XOR query on the remaining six.
+prove covers([p,q],f)
+refute covers(p,f)
+refute covers(q,f)
+prove force([1,1,1,1,0,1,1],1,other(f,p),0)
+prove force([1,1,1,1,1,0,1],1,other(f,q),0)
+prove force([1,1,1,1,1,1,0],1,f,0)

@@ -1,0 +1,50 @@
+# ACE is charged and visible to F, but outside the positive closure.
+model Line6 {
+  port [A,B,C,D,E,F]
+  compare = [[0,1,0,0,0,0],[1,0,1,0,0,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,0,0,1,0,1],[0,0,0,0,1,0]]
+}
+AB = produce(A,B)
+BC = produce(B,C)
+CD = produce(C,D)
+DE = produce(D,E)
+EF = produce(E,F)
+ABC = produce(A,BC)
+BCD = produce(B,CD)
+CDE = produce(C,DE)
+DEF = produce(D,EF)
+ABCD = produce(AB,CD)
+BCDE = produce(BC,DE)
+CDEF = produce(CD,EF)
+ABCDE = produce(AB,CDE)
+BCDEF = produce(BC,DEF)
+ABCDEF = produce(ABC,DEF)
+ACE = other(A,other(C,E))
+case reached = [A,B,C,D,E,F,AB,BC,CD,DE,EF,ABC,BCD,CDE,DEF,ABCD,BCDE,CDEF,ABCDE,BCDEF,ABCDEF]
+case bank = [A,B,C,D,E,F,AB,BC,CD,DE,EF,ABC,BCD,CDE,DEF,ABCD,BCDE,CDEF,ABCDE,BCDEF,ABCDEF,ACE]
+read qa = compare(A,bank)
+read qb = compare(B,bank)
+read qc = compare(C,bank)
+read qd = compare(D,bank)
+read qe = compare(E,bank)
+read qf = compare(F,bank)
+prove perp([qa,qb,qc,qd,qe,qf])
+read acl = [compare(A,ACE),compare(B,ACE),compare(C,ACE),compare(D,ACE),compare(E,ACE),compare(F,ACE)]
+prove force([0,0,0,0,0,1],0,acl,0)
+prove force([0,0,0,0,0,1],1,acl,1)
+
+# Recover occupied sites from the answers, then read the parity of runs.
+read xA = other(qb,other(qd,qf))
+read xB = qa
+read xC = other(qd,qf)
+read xD = other(qa,qc)
+read xE = qf
+read xF = other(qa,other(qc,qe))
+read sites = other(other(xA,other(xB,xC)),other(xD,other(xE,xF)))
+read edges = other(other(change(xA,xB),change(xB,xC)),other(change(xC,xD),other(change(xD,xE),change(xE,xF))))
+read charge = other(sites,edges)
+read zero = other(qa,qa)
+prove force(zero,0,charge,1)
+# A and C without B singles out ACE among these 22 rows.
+read split = change(other(xA,change(xA,xB)),xC)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],0,split,0)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],1,split,1)

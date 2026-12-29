@@ -1,0 +1,59 @@
+# Extend Twins only by D, a new probe positive on C alone.
+model Path {
+  port [A,B,C,D]
+  compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+I = other(A,A)
+R = other(A,C)
+blocked = produce(A,C)
+AB = produce(A,B)
+BC = produce(B,C)
+CD = produce(C,D)
+ABC = produce(A,BC)
+BCD = produce(B,CD)
+ABCD = produce(AB,CD)
+read fire = [compare(A,B),compare(B,C),compare(C,D),compare(A,BC),compare(B,CD),compare(AB,CD)]
+prove force([0,0,0,0,0,0],0,fire,1)
+case bank = [A,C,B,ABC,AB,BC]
+read a = compare(A,bank)
+read b = compare(B,bank)
+read c = compare(C,bank)
+read d = compare(D,bank)
+refute covers([a,b,c],d)
+prove perp([a,b,c,d])
+# Zero, the formerly silent query, and the output placeholder for
+# the blocked production. D sees the middle entry only.
+case checkR = [I,R,blocked]
+read seen = compare(D,checkR)
+prove force([0,1,0],1,seen,1)
+prove force([0,1,0],0,seen,0)
+prove force([0,0,0],0,compare(A,checkR),0)
+prove force([0,0,0],0,compare(B,checkR),0)
+prove force([0,0,0],0,compare(C,checkR),0)
+read gate = [compare(A,C)]
+prove force([0],0,gate,0)
+
+# Ten reached masks. Five more nonzero query masks and zero.
+AD = other(A,D)
+BD = other(B,D)
+ABD = other(AB,D)
+ACD = other(A,CD)
+case reached = [A,B,C,D,AB,BC,CD,ABC,BCD,ABCD]
+case cube = [I,A,B,AB,C,R,BC,ABC,D,AD,BD,ABD,CD,ACD,BCD,ABCD]
+read qa = compare(A,cube)
+read qb = compare(B,cube)
+read qc = compare(C,cube)
+read qd = compare(D,cube)
+prove perp([qa,qb,qc,qd])
+refute covers([qa,qb,qc],qd)
+
+# Recover occupied sites from the answers, then read the parity of runs.
+read xA = other(qb,qd)
+read xB = qa
+read xC = qd
+read xD = other(qa,qc)
+read sites = other(other(xA,xB),other(xC,xD))
+read edges = other(change(xA,xB),other(change(xB,xC),change(xC,xD)))
+read charge = other(sites,edges)
+prove force([0,1,1,1,1,0,1,1,1,0,0,0,1,0,1,1],0,charge,0)
+prove force([0,1,1,1,1,0,1,1,1,0,0,0,1,0,1,1],1,charge,1)

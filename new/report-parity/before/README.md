@@ -19,3 +19,5 @@ The first arrow discards shape and order. The second can discard still more. The
 The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/). A witnessed positive pair yields four query profiles on its two probes. The positive-only construction study uses a further restriction. On the bare pair it reaches just the three nonzero profiles. In particular the legal XOR query $x+x$ need never be a positive firing. All these statements concern possible constructions. No clock, distribution, priority or execution order has been used.
 
 [Source comparison and replay](INDEX.md) · [Previous two-actor question](../direct/README.md)
+
+[Four native experiments](native/README.md) show how much this matters. On the path of six names, 28 queries have charge one, yet positive comparisons make just 21. On a star one Boolean answer can be fitted by XOR on every two extra probes and still fail on three.

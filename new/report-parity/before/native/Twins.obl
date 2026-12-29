@@ -1,0 +1,44 @@
+# Three named ports, with A and C giving identical answers.
+model Twins {
+  port [A,B,C]
+  compare = [[0,1,0],[1,0,1],[0,1,0]]
+}
+I = other(A,A)
+R = other(A,C)
+blocked = produce(A,C)
+AB = produce(A,B)
+BC = produce(B,C)
+ABC = produce(A,BC)
+read fire = [compare(A,B),compare(B,C),compare(A,C),compare(A,BC)]
+prove force([1,1,0,1],1,fire,1)
+prove force([1,1,0,1],0,fire,0)
+
+# List all eight seed parity masks. The radical R is silent.
+case cube = [I,A,B,AB,C,R,BC,ABC]
+read silent = compare(R,cube)
+prove force([0,0,0,0,0,0,0,0],0,silent,0)
+
+# Six distinct reached masks in three pairs with the same row.
+case bank = [A,C,B,ABC,AB,BC]
+read a = compare(A,bank)
+read b = compare(B,bank)
+read c = compare(C,bank)
+read zero = compare(I,bank)
+prove force(zero,0,other(a,c),0)
+prove force(zero,0,other(compare(AB,bank),other(a,b)),0)
+prove force(zero,0,other(compare(BC,bank),other(b,c)),0)
+prove force(zero,0,other(compare(ABC,bank),b),0)
+refute perp([a,b,c])
+# Explicit tree data checked against the constructors in BeforeRows.
+case cTags = [I,B,I,B,I,B]
+case madeTags = [I,I,I,B,B,B]
+read cParity = compare(A,cTags)
+read made = compare(A,madeTags)
+prove perp([a,b,c,cParity])
+refute covers([a,b,c],cParity)
+refute covers([a,b,c],made)
+
+# Even parity forgets the order of the two positive makers.
+BA = produce(B,A)
+case orders = [AB,BA]
+refute covers([compare(A,orders),compare(B,orders),compare(C,orders)],[0,1])

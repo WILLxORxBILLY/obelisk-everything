@@ -10,3 +10,9 @@ The [runner](verify.py) reads the pinned Git objects in fresh directories and ch
 
 * [History](HISTORY.md) · [proof](History.lean) · [15 reports](logs/History.log). Imports [ByDepth](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8132b39cfe7a5cbd29a19d5d509f929279c00157/framework-20261223/checks/pending/ByDepth.lean) unchanged, Lean 4.15.0.
 * [Uniformity](UNIFORM.md) · [proof](Uniform.lean) · [8 reports](logs/Uniform.log). Imports [the older comparison terms and Future](../../../3-studies/otherness/Otherness-Discoveries-2006/input/Future/) unchanged, Lean 4.36.0. Its requirement of compatible answers across tables is explicit.
+
+## Native checks
+
+[Paths](native/README.md) · [star](native/STAR.md) · [native log](native/before.log) · [star log](native/star.log) · [rebuild](native_replay.py) · [comparison](logs/native.txt).
+
+Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH, the [pinned language build](../six/native/README.md) and the Git objects above. This rebuilds the dictionary and checks both transcripts byte for byte. All 44 native judgments pass. All 44 single reversals fail at the changed judgment. The four certificates and two bridges yield 96 dependency reports. The raw exporter exits 2 on an unused `StandardComplexity` import. The runner checks the exact removal of that import before checking the exported proofs. The examples check finite instances only.
