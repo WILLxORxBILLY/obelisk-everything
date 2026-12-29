@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Can the expression generate its own missing operation?](generation/README.md)** [Seven states](generation/Witness.md) · [Native turn](generation/Missing.obl) · [Lean](generation/Barrier.lean)
+**[Can the expression generate its own missing operation?](generation/README.md)** [Forced local use](generation/Local.md) · [Global obstruction](generation/Witness.md) · [Intrinsic profile program](generation/Profile.md) · [Actor generation](generation/Actors.md)
 
 **[Reachability without executable sums](sparse/README.md)** [Weakest conditions](sparse/Units.md) · [Unique required bits](sparse/Boundary.md) · [Minimum extension](sparse/Completion.md) · [All finite lattices](sparse/Lattice.md) · [Restored readings](sparse/Observations.md)
 

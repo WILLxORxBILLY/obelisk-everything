@@ -8,6 +8,8 @@
 
 **[Can positive interactions generate the missing actor?](Actors.md)** A turn and a shift suffice in the seven-state example. In a larger family even unrestricted repetitions and products require exactly k extra admissions of XOR results as actors. [Lean](Grades.lean) · [Checks](Actors.py).
 
+**[When the effect itself becomes inevitable](Local.md)** A single positive pair with the prescribed difference is equivalent to a uniform preparation and local implementation by old words. Conditional on indefinite genuine change, the effect can even become unavoidable. Two systems of minimum size have identical named comparison tables and opposite outcomes. [Lean proof](Local.lean) · [Checks](Local.py).
+
 ## What is being tested
 
 Take the actual histories of a finite expression. With the [reciprocal comparison](../invariant/Reciprocal.md) their distinct future rows form a monoid S. The identity 1 is the empty history, λ the display, Qₓ(t)=λ(xt), and a product means taking one history after another. Assume silent self-comparison and a positive answer. We do not assume a word for every formal sum.
@@ -35,3 +37,5 @@ From this directory run `sh replay.sh` with Lean 4.36.0, Python 3.12 and B built
 [Barrier.lean](Barrier.lean) proves an invariant for arbitrary finite decision trees and the seven-state impossibility, missing row and visible alternation. Any deterministic, always-terminating procedure on the finite promised inputs can be unrolled to such a tree, cutting off unused branches. [Witness.py](Witness.py) reconstructs both multiplication tables and the native comparison matrix. The minimum-size argument is a written proof.
 
 [Square.lean](Square.lean) proves the square identity and preservation of multiplicative bits on arbitrary words. [Profile.py](Profile.py) checks the program arrays, exhausts all nonconstant multiplicative bits jointly on 8,000 indexed quotient tables from [the previous enumeration](../sparse/Verify.py), then explicitly tries two larger examples. It checks the closure of the original response coordinates under the shifts and added toggles. The program synthesis and sharp cost argument are written proofs.
+
+[Grades.lean](Grades.lean) checks the support bound for any finite derivation under the stated generation rules. [Local.lean](Local.lean) checks the forced and avoiding trajectories on the same named comparison table. [Local.py](Local.py) tests the uniform preparation and cycle criteria on the earlier finite families after eliminating duplicate indexed tables. Counts of tests concern these tables, without any assumption about a distribution. The exact turn orbit, least-size proofs, general local criterion and realization of the support bound are written proofs.
