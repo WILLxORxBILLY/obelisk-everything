@@ -54,3 +54,7 @@ With recovery of either maker, [two answers per meaning](BINARY.md) already suff
 Under cyclic return, [four comparisons are optimal](CYCLE-SUITE.md) even for an adaptive test that can compare arbitrary legal trees. The four shortest comparisons cost 20 written firings in all. Their failures distinguish the 15 smallest proper refinements retaining the sign.
 
 [Exactly 16 right-carrying readings](QUOTIENTS.md) occur up to renaming and restriction to reached states. If right carrying holds, [one comparison identifies left carrying](UPGRADE.md). If it fails on the left the first leaf is recoverable everywhere.
+
+## Do the two original actors suffice?
+
+[Test both seeds on every reached active pair](LOCAL.md). With recovery of the second maker this suffices for global right carrying. With loss, six states suffice for both seeds to pass on both sides while their very first product fails on the original pair.

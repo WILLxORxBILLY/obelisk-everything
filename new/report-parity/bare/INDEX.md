@@ -45,3 +45,9 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [One left test](UPGRADE.md) · [Lean](Upgrade.lean) and [7 reports](logs/Upgrade.log) · [sixteen possibilities](QUOTIENTS.md) · [completeness proof](Quotients.lean) and [8 reports](logs/Quotients.log) · [clean build](logs/quotients.txt) with `python3 -IB verify.py Quotients`.
 
 [Projection table](native/FLAGS.md) · [native](native/Flags.obl) · [receipt](native/Flags.json) · [certificate](native/Flags.cert.lean) and [58 reports](native/Flags.lean.log) · [bridge](native/FlagsRows.lean) and [7 reports](native/FlagsRows.lean.log) · [log](native/flags.log). Use the native command with `native/flags.py`. The runner rebuilds the Tags dependencies. All 24 judgments passed and 24 single reversals failed. The same raw export limitation applies.
+
+## Carrying by the two original actors
+
+[Positive theorem, smallest counterexamples and scope](LOCAL.md) · [propagation](Local.lean) and [8 reports](logs/Local.log) · [counterexample](LocalSplit.lean) and [8 reports](logs/LocalSplit.log) · [isolated replay](logs/local.txt) with `python3 -IB verify.py Local LocalSplit`. Minimality and classification are by hand with [enumeration](local_seed.py) and [output](logs/local_seed.txt) via `python3 -IB local_seed.py`.
+
+[Native seed-actor check](native/LOCAL.md) · [program](native/Local.obl) · [receipt](native/Local.json) · [certificate](native/Local.cert.lean) and [15 reports](native/Local.lean.log) · [bridge](native/LocalRows.lean) and [4 reports](native/LocalRows.lean.log) · [log](native/local.log). Use the native command with `native/local.py`. All 8 judgments passed and 8 individual reversals failed. The same raw export limitation applies.

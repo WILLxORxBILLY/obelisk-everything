@@ -116,3 +116,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Optimal short comparisons and the 15 smallest cyclic sign refinements](bare/CYCLE-SUITE.md)
 
 [All sixteen right-carrying quotients](bare/QUOTIENTS.md) · [One left test and the first leaf](bare/UPGRADE.md)
+
+[Carrying by the two original actors and the six-state obstruction with loss](bare/LOCAL.md)

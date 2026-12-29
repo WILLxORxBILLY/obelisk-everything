@@ -1,0 +1,53 @@
+# Only two ports. Both leaves and both direct products have bit 1.
+model Local {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+A = turn(Y,X)
+B = turn(X,Y)
+x0 = turn(A,Y)
+y0 = turn(A,X)
+z0 = turn(x0,y0)
+case bank = [X,Y,A,x0,y0,z0]
+read bx = compare(Y,bank)
+read bY = compare(X,bank)
+read isZ = change(bx,bY)
+# On the six chosen representatives the last node alone has
+# unmarked children. Leaves have no incoming node.
+case lf = [Y,Y,X,X,X,X]
+read leaf = compare(X,lf)
+case bt = [X,X,Y,Y,Y,X]
+read both = compare(X,bt)
+read mark = other(leaf,change(isZ,both))
+prove perp([bx,bY,mark])
+
+# The same input pair X,Y. Test actors X,Y,A=X*Y,B=Y*X.
+case actors = [X,Y,A,B]
+case target = [turn(X,A),turn(Y,A),turn(A,A),turn(B,A)]
+case fromX = [turn(X,X),turn(Y,X),turn(A,X),turn(B,X)]
+case fromY = [turn(X,Y),turn(Y,Y),turn(A,Y),turn(B,Y)]
+case joined = [turn(turn(X,Y),turn(X,X)),turn(turn(Y,Y),turn(Y,X)),turn(turn(A,Y),turn(A,X)),turn(turn(B,Y),turn(B,X))]
+read zero = compare(I,actors)
+case ones = [Y,Y,Y,Y]
+read one = compare(X,ones)
+read tx = compare(Y,target)
+read ty = compare(X,target)
+read jx = compare(Y,joined)
+read jy = compare(X,joined)
+prove force(zero,0,other(tx,jx),0)
+prove force(zero,0,other(ty,jy),0)
+# For a marked target and marked actor: hold 1 when silent,
+# otherwise read 1 exactly if the new meaning is Z.
+read ab = compare(A,actors)
+read xb = compare(X,actors)
+read yb = compare(Y,actors)
+read first = other(other(one,xb),change(xb,change(compare(X,fromX),compare(Y,fromX))))
+read second = other(other(one,yb),change(yb,change(compare(X,fromY),compare(Y,fromY))))
+read before = other(other(one,ab),change(ab,change(tx,ty)))
+read after = change(change(first,second),change(jx,jy))
+prove force(ab,1,before,0)
+prove force(ab,0,before,1)
+prove force(zero,0,after,0)
+prove force(ab,1,other(before,after),0)
+prove force(ab,0,other(before,after),1)
