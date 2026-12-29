@@ -48,3 +48,7 @@ Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDict
 [The exact failure list and the cost of keeping both leaves](REUSE.md#where-can-a-carrying-equation-fail) · [Routes](Routes.lean) and [4 reports](logs/Routes.log) · [Leaves](Leaves.lean) and [3 reports](logs/Leaves.log) · [replay](logs/routes.txt) with `python3 -IB verify.py Routes Leaves`.
 
 [Finite check](native/REUSE.md) · [ReuseRows.lean](native/ReuseRows.lean) · [script](native/reuse.py) and [log with 6 new reports](native/reuse.log). Run `python3 -IB native/reuse.py /path/to/kernel /path/to/obelisk-lang`. It replays Direct.obl and imports the original DirectRows bridge. Of 2,480 right carrying comparisons in the eight readings, 22 fail. Every failure has the predicted actor meaning and order.
+
+## Any finite list of right turns
+
+[Result](REUSE.md#every-finite-sequence-of-right-turns) · [Paths.lean](Paths.lean) and [8 reports](logs/Paths.log) · [build through this increment](logs/paths.txt). To reproduce this transcript in later checkouts, run `python3 -IB verify.py Core Depth Leaves Minimum Paths ReturnTest Reuse Routes SignedMin`. The proof uses the finite tag theorem and induction on lists of arbitrary length.

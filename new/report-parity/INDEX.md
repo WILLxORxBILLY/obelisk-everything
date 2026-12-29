@@ -134,3 +134,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Recurrence, single active use and the finest right-carrying quotient](direct/REUSE.md)
 
 [All right carrying failures and the nine-state signed minimum with both seeds carrying](direct/REUSE.md#where-can-a-carrying-equation-fail) · [Native replay](direct/native/REUSE.md)
+
+[What survives every finite list of right turns](direct/REUSE.md#every-finite-sequence-of-right-turns)

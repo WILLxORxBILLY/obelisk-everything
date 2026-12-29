@@ -62,3 +62,14 @@ An active turn of the product would make a new tree of depth at least two. The o
 [Leaves.lean](Leaves.lean) shows that if either original answer also comes from a made tree, substitute that tree for the leaf in each direct order. This makes both products deeper without changing their readings. The recurrence theorem gives both equalities. This sufficient condition need not hold when the equalities hold. For instance, keeping the leaf marker alone in the [native comparison](native/README.md) retains both leaves separately.
 
 Thus a single failure duplicates the two positive seed labels and at least one signed $Z$ label. With the sign retained this raises the sharp single-failure minimum from [eight without the seed premises](SIGNED-MIN.md) to nine with them. Both failures cost ten either way. The signed modes of the native comparison attain both bounds even with carrying on both sides by each seed.
+
+## Every finite sequence of right turns
+
+For generated readings with the same two seed hypotheses, take any fixed finite list of reached actors. Apply their right turns in order to an answer of meaning $Z$. [Paths.lean](Paths.lean) gives exactly two possibilities.
+
+* If every actor means $Z$, the sequence is silent and preserves the answer, including any direct distinction.
+* Otherwise two starting answers have the same final reading exactly when their projections $p$ agree. **Every such sequence makes exactly the same distinctions** on the original $Z$ fibre. In particular any one of them is injective there precisely when global right carrying holds.
+
+For the proof, four turns by any active partner on a made answer give its projection, by the sixteen-state calculation. The first actual firing from $Z$ supplies a representative of depth greater than one, as do all later actual firings. On answers with such a representative, every right turn has fourth power identity, including a silent turn. Thus any further fixed list acts injectively on those answers. At the first firing, equality implies equality after four turns by the same partner, and equal projections already imply equality by the single-use result.
+
+This concerns the **same list** applied to both starting answers and compares the final reading. It does not compare different unknown lists, include the initial answer in the output, or claim that arbitrary left turns preserve the first leaf.
