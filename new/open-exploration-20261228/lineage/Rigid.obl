@@ -1,0 +1,38 @@
+# Two assignments of initial ports to final positions.
+# A   a b c d e f = 01 02 03 24 15 56
+# B   a b c d e f = 05 04 06 34 25 12
+model Rigid {
+ port [a,b,c,d,e,f]
+ compare = [[0,1,1,0,1,0],[1,0,1,1,0,0],[1,1,0,0,0,0],[0,1,0,0,0,0],[1,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+x12 = produce(b,a)
+x04 = produce(d,b)
+x05 = produce(e,a)
+x25 = produce(x12,e)
+x34 = produce(x04,c)
+x06 = produce(x05,f)
+y56 = produce(c,a)
+y03 = produce(d,b)
+y02 = produce(e,a)
+y15 = produce(f,e)
+y24 = produce(y02,b)
+y01 = produce(y02,f)
+case red = [a,b,c,d,e,f,x05,x04,x06,x34,x25,x12]
+case blue = [y01,y02,y03,y24,y15,y56,a,b,c,d,e,f]
+read idx = [0,1,2,3,4,5,6,7,8,9,10,11]
+read first = [compare(a,red),compare(b,red),compare(c,red),compare(d,red),compare(e,red),compare(f,red),compare(x05,red),compare(x04,red),compare(x06,red),compare(x34,red),compare(x25,red),compare(x12,red)]
+read second = [compare(y01,blue),compare(y02,blue),compare(y03,blue),compare(y24,blue),compare(y15,blue),compare(y56,blue),compare(a,blue),compare(b,blue),compare(c,blue),compare(d,blue),compare(e,blue),compare(f,blue)]
+prove covers(first,idx)
+prove covers(second,idx)
+prove force(idx,0,compare(b,red),1)
+prove force(idx,1,compare(d,red),1)
+prove force(idx,0,compare(e,red),1)
+prove force(idx,4,compare(x12,red),1)
+prove force(idx,2,compare(x04,red),1)
+prove force(idx,5,compare(x05,red),1)
+prove force(idx,6,compare(c,blue),1)
+prove force(idx,7,compare(d,blue),1)
+prove force(idx,6,compare(e,blue),1)
+prove force(idx,10,compare(f,blue),1)
+prove force(idx,7,compare(y02,blue),1)
+prove force(idx,11,compare(y02,blue),1)

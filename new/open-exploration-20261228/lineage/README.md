@@ -12,6 +12,10 @@
 
 [Eight positions](Path.obl) · [Ten positions](Pentagon.obl) · [Checks](Masks.py)
 
+**[Do two asymmetric pictures determine the past?](Rigid.md)** Even if every position is uniquely identifiable in each picture, all twelve origins can reverse. Both the initial and final tables are rigid. Connected examples admit exactly 36ᵏ possible starting sets with the same two endpoint tables.
+
+[Native twelve-position example](Rigid.obl) · [Counts and checks](Rigid.py)
+
 ## Replay
 
 With Lean 4.36.0, Python 3.12 and B built per [the evaluator instructions](../REPLAY.md), run `sh replay.sh` here. The Rust build uses the consolidated stand-in for the missing historical v8 dependency. Every native judgment is also reversed individually and must fail. TypeCheck.py separately checks that the expected ill-typed calls are rejected.

@@ -308,3 +308,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 67 · Every origin reversed
 
 [Exact differences between origins](lineage/Masks.md). With distinct profiles, all origins can reverse at eight positions, or ten if every production uses only supplied items. Both examples preserve the initial pattern and the count. Both sizes are minimal. A proposed set of disagreements is attainable iff it contains no entire tree component of the incidence graph of productive triangles. Equal counts add just even cardinality. This gives sharp parity storage bounds, including the case when the total count is retained. General written proofs and exhaustive comparisons through six positions. [Eight](lineage/Path.obl) · [Ten](lineage/Pentagon.obl) · [Checks](lineage/Masks.py) · [Output](lineage/replay.log).
+
+## 68 · Knowing both rigid endpoints
+
+[Rigid initial and final pictures](lineage/Rigid.md). Every position can be identified by its neighbors' degrees in each picture. Yet 68 starting sets give the same final picture, including two disjoint sets. Twelve is minimal for a complete reversal with rigid initial and final tables. Connecting k blocks gives exactly 36ᵏ possible starts on 12k final positions for k ≥ 7, with both pictures connected and rigid. This isolates the missing association between times even in the absence of any permutation symmetry. [Native histories](lineage/Rigid.obl) · [Computer-assisted counts and checks](lineage/Rigid.py) · [Output](lineage/replay.log).
