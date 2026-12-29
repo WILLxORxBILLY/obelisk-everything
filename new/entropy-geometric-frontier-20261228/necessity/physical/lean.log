@@ -1,0 +1,24 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+675e4c4f0545f84205c934816836836b93ad60dfd5fb4e81a052377bd7fc0201  Force.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Force.olean Force.lean
+'ObeliskReturn.Policy.local_inj' depends on axioms: [propext]
+'ObeliskReturn.Policy.iter' depends on axioms: [propext, Quot.sound]
+'ObeliskReturn.Policy.full' depends on axioms: [propext, Quot.sound]
+'ObeliskReturn.Policy.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.slot_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskReturn.Policy.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+002f591e002397c03220dbd7616d290e2e80f08faca76d1b18ca47b53c65761e  Physical.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Physical.olean Physical.lean
+'Physical.entry' depends on axioms: [propext, Quot.sound]
+'Physical.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physical.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physical.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
