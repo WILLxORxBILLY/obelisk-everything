@@ -59,3 +59,30 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [Sixteen-state realization](Bonus.lean) and [8 reports](logs/Bonus.log) · [elementary steps](SeedSteps.lean) and [6 reports](logs/SeedSteps.log) · [170 active cells](SeedTable.lean) and [1 report](logs/SeedTable.log) · [arbitrary legal trees](SeedClose.lean) and [4 reports](logs/SeedClose.log) · [both tests and a third actor](Third.lean) and [3 reports](logs/Third.log). Run `python3 -IB verify.py Third`. Regenerate the kernel proof with `python3 -B make_seed.py | cmp - SeedTable.lean`. The search is outside the trusted proof. [Native Local](native/LOCAL.md) checks the smallest failure. The upper bound uses the original Lean reading.
 
 [Full strict Lean 4.15.0 build](logs/all.txt) includes 19 local proof files with 135 dependency reports and the 11 reports from the unchanged source. Only standard Lean dependencies or none occur. The report counts are per printed declaration.
+
+## Complete replay
+
+Use the repository with Git access to the pinned objects, Python 3.10 or newer, Lean 4.36.0 on PATH, and the archived stand-in Rust build described in [the earlier replay](../FIRST-SESSION.md). Supply the path to the Lean 4.15.0 executable for the original framework proofs. Run from this directory.
+
+```sh
+python3 -IB replay_all.py /path/to/obelisk-lang /path/to/lean-4.15.0/bin/lean
+```
+
+[Runner](replay_all.py) · [combined result](logs/replay.txt) · [strict build and source hashes](logs/all.txt). The runner rebuilds the pinned dictionary in temporary storage using [the crossing verifier](../crossed/verify.py), matches its build through `Net.lean`, and separately rebuilds the framework proofs. It compares the seven Python studies, all 174 comparison rows, both generated proofs, and all six native replays with their recorded output. The total of 96 original judgments includes both `prove` and `refute` forms. Each of the 96 reversed controls changes one judgment and fails only at that position. The native exports and their six bridges have 316 dependency reports, counting each file once.
+
+The command checks the native programs and the Lean exports after removal of the unavailable, unused import. Each unmodified `certify` attempt exits 2. The evidence makes no claim that the compiler is verified. The finite native examples do not prove general necessity. The universal proofs use the pinned Lean definitions, while the combinatorial lower bounds and classifications are identified separately above.
+
+## Branch receipts
+
+Work is on `codex/report-parity-20261228-24d3d68`. The parent of the first increment here is `9de415df26419dd20e6240ad8db14ff43e0b9bda`. The eight [Claude pins](../crossed/BRANCHES.tsv) matched again after the proofs.
+
+| Increment | Commit |
+|---|---|
+| Ordered trees and lossless example | `e86ef7c2ec5ff56f717e4e07a9a58b893fc127e6` |
+| Fourth-power equivalence | `bc5530f96e5f6ce13fb16b72dec50aadec3801d5` |
+| Symmetry, census and period four | `f3ae456fc11b157a9c98237584db2baabc8cf1d8` |
+| Fourteen-state proof and optimal tests | `c54fb5d2ce7506f4495cfc9c7426e457429554e6` |
+| Optimal tests after cyclic return | `491e7006a8638b044818e1eb2cef26bbfb8970f1` |
+| All right-carrying quotients | `6a7ac337c8a71341e4873273d057511d56556768` |
+| Carrying at the seeds and a smallest failure | `1ac1124e798620c8f0746e0785303c52721dec9d` |
+| Upper bound from two actors and two final comparisons | `a3bec170c30fbd037f38088986886b5c70ca5ed2` |

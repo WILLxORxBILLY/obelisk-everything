@@ -120,3 +120,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Carrying by the two original actors and the six-state obstruction with loss](bare/LOCAL.md)
 
 [The 16 and 10 bounds under seed tests](bare/SEED-BOUND.md) · [Two comparisons at the third actor](bare/Third.lean)
+
+[Bare-pair replay and receipts](bare/INDEX.md#complete-replay)
