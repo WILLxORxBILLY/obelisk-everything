@@ -38,3 +38,7 @@ None of these questions is installed as a firing law. [The least retained state]
 [source]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/checks/TwoIsForced.lean#L5
 [f18]: ../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md
 [f13]: ../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md
+
+## When does carrying follow?
+
+[Four tests after cyclic return](RETURN.md) give a necessary and sufficient criterion at the bare pair. [All four are independent](PROBES.md). [The native examples](native/ROUND.md) show why even cyclic return and access to the quaternionic sign leave a genuine question.

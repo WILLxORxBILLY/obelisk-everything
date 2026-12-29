@@ -15,3 +15,9 @@ With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/t
 [chain]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/CHAIN.md#L496
 [original]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/checks/TwoIsForced.lean#L5
 [adding]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/CHAIN.md#L285
+
+## Cyclic return and fourth powers
+
+[Theorem and scope](RETURN.md) · [table closure](Return.lean) and [4 reports](logs/Return.log) · [equivalence](Exact.lean) and [7 reports](logs/Exact.log) · [clean replay](logs/return.txt) with `python3 -IB verify.py Exact`. The [independence argument](PROBES.md) and [enumeration](probes.py) with [output](logs/probes.txt) are separate. Run `python3 -IB probes.py`.
+
+[Native examples](native/ROUND.md) · [program](native/Round.obl) · [receipt](native/Round.json) · [certificate](native/Round.cert.lean) and [85 reports](native/Round.lean.log) · [bridge](native/RoundRows.lean) and [7 reports](native/RoundRows.lean.log) · [log](native/round.log). Use the same native command with `native/round.py`. All 22 judgments passed and 22 individual reversals failed. The same raw export limitation applies.

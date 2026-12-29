@@ -106,3 +106,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 ## Carrying from the bare pair
 
 [The first split and the lossless order-sensitive witness](bare/README.md) · [Sources and verification](bare/INDEX.md) · [Native computation](bare/native/README.md)
+
+[An exact four-test criterion after cyclic return](bare/RETURN.md) · [Independent counterexamples](bare/PROBES.md)

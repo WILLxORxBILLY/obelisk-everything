@@ -1,0 +1,123 @@
+# Names X,Y,Z follow the cycle in the mathematical note. Only X and Y
+# are seeds. In turn(actor,target) the ordered node is target * actor.
+model Round {
+  port [X,Y]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+Z = turn(Y,X)
+C = turn(X,Y)
+L = turn(C,Z)
+XC = turn(C,X)
+YC = turn(C,Y)
+R = turn(YC,XC)
+back = turn(Z,Y)
+case ends = [L,R]
+read endX = compare(X,ends)
+read endY = compare(Y,ends)
+prove force([0,0],0,endX,1)
+prove force([0,0],0,endY,1)
+read returned = other(back,X)
+prove force(I,0,returned,0)
+
+# Reverse direction iff B(T_X T_Y first, second)=1 on positive nodes.
+# Nodes in order XY, YX, XC, YC, (XC)(YC), Y(XY).
+rx = turn(X,turn(Y,X))
+ry = turn(X,turn(Y,Y))
+ru = turn(X,turn(Y,XC))
+read active = [compare(X,Y),compare(Y,X),compare(X,C),compare(Y,C),compare(XC,YC),compare(Y,Z)]
+read orientation = [compare(rx,Y),compare(ry,X),compare(rx,C),compare(ry,C),compare(ru,YC),compare(ry,Z)]
+read pattern = [0,1,1,0,1,0]
+prove force([0,0,0,0,0,0],0,active,1)
+prove force([0,0,0,0,0,0],0,other(pattern,orientation),0)
+read held = [compare(Z,C)]
+prove force([0],0,held,0)
+
+# Mod 3 readout. Encode 0,1,2 by X,Y,Z. With one zero child,
+# forward is 1-r = turn(Z,r), reverse is -1-r = turn(Y,r).
+uv3 = turn(Z,X)
+c3 = turn(Y,X)
+xc3 = turn(Y,c3)
+yc3 = turn(Z,c3)
+read checkZero = other(xc3,X)
+prove force(I,0,checkZero,0)
+r3 = turn(Y,yc3)
+back3 = turn(Z,uv3)
+read tagBack = other(back3,X)
+prove force(I,0,tagBack,0)
+case result3 = [uv3,r3]
+read seen3 = compare(X,result3)
+prove force([0,1],0,seen3,1)
+prove force([0,1],1,seen3,0)
+refute covers([endX,endY],seen3)
+
+# Mod 4 readout. Encode r by i^r I. Invert the product of the
+# child codes, then multiply by i exactly on reverse nodes.
+word unit = word("I")
+word inc = word("iI")
+word uv4 = enact(unit,"inv")
+word c4 = enact(enact(unit,"inv"),inc)
+word xc4 = enact(enact(c4,"inv"),inc)
+word yc4 = enact(c4,"inv")
+word r4 = enact(enact(enact(xc4,yc4),"inv"),inc)
+word back4 = enact(uv4,"inv")
+read seen4 = [enact(uv4,"sign"),enact(r4,"sign")]
+prove force([0,1],0,seen4,0)
+prove force([0,1],1,seen4,1)
+refute covers([endX,endY],seen4)
+
+# A cyclic quaternionic section. Compare products with the chosen
+# output representative, in order XY,YZ,ZX,YX,ZY,XZ.
+word qX = word("iX")
+word qY = word("iZ")
+word qZ = enact(qX,qY)
+word xy = enact(qX,qY,enact(qZ,"inv"))
+word yz = enact(qY,qZ,enact(qX,"inv"))
+word zx = enact(qZ,qX,enact(qY,"inv"))
+word yx = enact(qY,qX,enact(qZ,"inv"))
+word zy = enact(qZ,qY,enact(qX,"inv"))
+word xz = enact(qX,qZ,enact(qY,"inv"))
+read relativeSigns = [enact(xy,"sign"),enact(yz,"sign"),enact(zx,"sign"),enact(yx,"sign"),enact(zy,"sign"),enact(xz,"sign")]
+prove force([0,0,0,1,1,1],0,relativeSigns,0)
+prove force([0,0,0,1,1,1],1,relativeSigns,1)
+
+# Repeated Y on the right starting at X. The target alternates X,Z,
+# so the positive nodes alternate forward, reverse.
+p1 = turn(Y,X)
+p2 = turn(Y,p1)
+p3 = turn(Y,p2)
+p4 = turn(Y,p3)
+p5 = turn(Y,p4)
+p6 = turn(Y,p5)
+p7 = turn(Y,p6)
+p8 = turn(Y,p7)
+t1 = turn(Z,X)
+t2 = turn(Y,t1)
+t3 = turn(Z,t2)
+t4 = turn(Y,t3)
+t5 = turn(Z,t4)
+t6 = turn(Y,t5)
+case sites3 = [X,p1,p2,p3,p4,p5]
+case tags3 = [X,t1,t2,t3,t4,t5]
+prove perp([compare(X,sites3),compare(X,tags3),compare(Y,tags3)])
+read home3 = other(t6,X)
+read root3 = other(p6,X)
+prove force(I,0,home3,0)
+prove force(I,0,root3,0)
+word f1 = enact(unit,"inv")
+word f2 = enact(enact(f1,"inv"),inc)
+word f3 = enact(f2,"inv")
+word f4 = enact(enact(f3,"inv"),inc)
+word f5 = enact(f4,"inv")
+word f6 = enact(enact(f5,"inv"),inc)
+word f7 = enact(f6,"inv")
+word f8 = enact(enact(f7,"inv"),inc)
+case sites4 = [X,p1,p2,p3,p4,p5,p6,p7]
+case tags4 = [unit,f1,f2,f3,f4,f5,f6,f7]
+read high = [enact(unit,"sign"),enact(f1,"sign"),enact(f2,"sign"),enact(f3,"sign"),enact(f4,"sign"),enact(f5,"sign"),enact(f6,"sign"),enact(f7,"sign")]
+read highNext = [enact(inc,"sign"),enact(enact(f1,inc),"sign"),enact(enact(f2,inc),"sign"),enact(enact(f3,inc),"sign"),enact(enact(f4,inc),"sign"),enact(enact(f5,inc),"sign"),enact(enact(f6,inc),"sign"),enact(enact(f7,inc),"sign")]
+prove perp([compare(X,sites4),high,highNext])
+read root4 = other(p8,X)
+read home4 = [enact(f8,"sign"),enact(enact(f8,inc),"sign")]
+prove force(I,0,root4,0)
+prove force([0,0],0,home4,0)
