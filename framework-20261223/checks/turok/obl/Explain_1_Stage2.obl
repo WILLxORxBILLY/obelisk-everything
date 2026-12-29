@@ -1,0 +1,12 @@
+# Which triple counts fix the stage-2 tables of length-48 codes?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a set of counts of ordered triples of words of weight 4 and 8 (by overlap class), over 120 codes of the two patterns.
+# INPUT, from explain.py: w888 = the set includes triples of three weight-8 words.  explains = the stage-2 tables are an affine function of the set.
+model Explain { case [pairs_only, two_weight4, at_most_one_weight8, at_most_two_weight8, all_triples] }
+read one = [1,1,1,1,1]
+read w888 = [0,0,0,0,1]
+read explains = [0,0,0,0,1]
+# without triples of three weight-8 words, the counts do not fix stage 2
+prove force(other(one,w888),1,explains,0)
+prove force(w888,1,explains,1)
+prove covers([w888], explains)
+refute covers([one], explains)

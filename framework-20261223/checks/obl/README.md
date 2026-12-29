@@ -49,6 +49,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `42a_the_loop_is_one_more_bit.obl`, `42b_names_never_change_the_loop.obl` | Step 108 (added Dec 28): three start items each other to the other two. For all 16 rules with one bit for each charge plane, the sum over the four planes is free, and no turn changes it; none of the 64 choices of names changes it either. 16 judgments; each one flipped is rejected. |
 | `43a_the_turn_carries_the_sign.obl` | Step 110 (added Dec 28): for all 144 ways to fire two of the six signed meanings of one pair and to turn by a third, the sign of the result turned is the sign of the turned makers fired; for "who came first in the last firing" it is not. 4 judgments; each one flipped is rejected. |
 | `44a_which_side.obl` | Step 112 (added Dec 28): three bits beside the meaning, on all 144 ways to fire two and turn by a third. The sign and "was it made" go with the turn on either side; "which start item stands first of all" goes with it on one side and not on the other. 6 judgments; each one flipped is rejected. |
+| `45a_one_opposite.obl` | Step 114 (added Dec 28): three start items each other to the other two. For all 192 ways to take a signed thing and two things that are other to it, turning it twice by the one or by the other gives the same, and it is the other sign; turning it once does not. 3 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
