@@ -1,0 +1,20 @@
+from itertools import permutations,product
+from collections import deque
+C,O=0,7
+I=range(8)
+def cut(d):return ((d>>1)^(-(d&1)))&63
+def key(x,y,a,b):return ('CLLLLLLO'[x]+'CLLLLLLO'[y],a,b)
+def ok(x,y,a,b):
+ return any((d>>x&1)==a and (d>>y&1)==b and not cut(d)&cut((1<<x)+(1<<y)) for d in range(256) if d.bit_count()%2==0)
+print({key(x,y,a,b) for x,y in permutations(I,2) for a,b in product(range(2),repeat=2) if ok(x,y,a,b)})
+q=deque((x,y,0,0) for x,y in permutations(I,2))
+seen=set()
+while q:
+ x,y,a,b=q.popleft()
+ if (x,y,a,b) in seen: continue
+ seen.add((x,y,a,b))
+ if ok(x,y,a,b): q.append((y,x,b,a))
+ for z in set(I)-{x,y}:
+  for d in range(256):
+   if d.bit_count()%2==0 and d>>x&1==a and d>>y&1==b and not cut(d)&cut((1<<y)+(1<<z)):q.append((x,z,a,d>>z&1))
+print({key(*s) for s in seen})

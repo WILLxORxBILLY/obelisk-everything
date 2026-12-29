@@ -1,0 +1,18 @@
+from signed import *
+def obs(w):
+ p=list(range(8));b=0;l=[[] for _ in p]
+ for a in w:
+  x,y=[i-1 for i in edges[ord(a)-65]]
+  pair={p[x],p[y]}
+  for i in [1,2,3,4,5,7]:
+   if len({0,i}&pair)==1:
+    l[i].append((a,(b^(b>>i))&1,1+p.index(i if 0 in pair else 0)))
+  if a=='F':b^=sum(1<<i for i in pair)
+  p[x],p[y]=p[y],p[x]
+ print(w,p,b)
+ for i,r in enumerate(l):
+  if r:print(i+1,''.join(a for a,_,_ in r),*[t for t in r if t[0] in 'CDGH'])
+ return [[t for t in r if t[0] in 'CDGH'] for r in l]
+u='EF'+'AH'+'EFHEFDH'+'H'+'EF'+'EG'+'FEGFE CG'.replace(' ','')+'BG'
+v='AH'+'EFEFDHEFD'+'H'+'EG'+'FEFECGFEC'+'BG'+'FE'
+obs(u);obs(v)

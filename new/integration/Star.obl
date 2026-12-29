@@ -1,0 +1,14 @@
+model Star {
+  port [A,B,C,D,E,F,G,H,X,Y]
+  compare = [[0, 0, 0, 0, 1, 1, 1, 0, 1, 0], [0, 0, 0, 0, 1, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 0, 0], [0, 1, 0, 1, 1, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+read same = [0,0]
+left = turn(E,turn(F,turn(G,turn(B,turn(G,turn(C,turn(E,turn(F,turn(G,turn(E,turn(F,turn(G,turn(E,turn(F,turn(E,turn(H,turn(H,turn(D,turn(F,turn(E,turn(H,turn(F,turn(E,turn(H,turn(A,turn(F,turn(E,X)))))))))))))))))))))))))))
+right = turn(G,turn(B,turn(C,turn(E,turn(F,turn(G,turn(C,turn(E,turn(F,turn(E,turn(F,turn(G,turn(E,turn(H,turn(D,turn(F,turn(E,turn(H,turn(D,turn(F,turn(E,turn(F,turn(E,turn(H,turn(A,X)))))))))))))))))))))))))
+case ends = [left,right]
+read answer = compare(Y,ends)
+refute covers(same,answer)
+refute derive([same],answer)
+prove force(same,0,answer,"free")
+prove force(answer,0,answer,0)
+prove force(answer,1,answer,1)

@@ -1,0 +1,9 @@
+from signed import *
+from six import fired,lifts,pairs
+u='EFAHEFHEFDHHEFEGFEGFECGBGFE'
+v='AHEFEFDHEFDHEGFEFECGFECBG'
+print(len(u),len(v))
+for t,l in lifts.items():
+ if fired(u,l[0])[0]==fired(v,l[0])[0]:print(t,end=' ')
+print()
+for i in range(8):print(1<<i,run(u,1<<i),run(v,1<<i))

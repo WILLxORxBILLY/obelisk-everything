@@ -1,0 +1,31 @@
+from collections import deque
+I=range(8)
+def cut(d):return ((d>>1)^(-(d&1)))&63
+def norm(p,d):
+  used={};dd=0;l=[]
+  for i in p:
+    a=used.setdefault(i,len(used)+1) if i not in (0,7) else i
+    l.append(a)
+    if d>>i&1:dd|=1<<a
+  return tuple(l),dd
+E=[(0,1),(2,3),(4,5),(6,7),(0,2),(0,4),(2,6)]
+q=deque();seen=set()
+for i in I:
+ for j in I:
+  if i!=j:q.append((tuple(0 if a==i else 7 if a==j else a+10 for a in I),0,[]))
+while q:
+ p,d=norm(*q[0][:2]);w=q.popleft()[2]
+ if (p,d) in seen:continue
+ if d==255:print('SUCCESS',w,p,d);break
+ seen.add((p,d))
+ def step(a,b,x,n):
+  v=list(p);v[a],v[b]=v[b],v[a]
+  q.append((tuple(v),d^x,w+[(p,d,n)]))
+ for (a,b),n in zip(E,'ABCDEGH'):
+    c=(1<<p[a])|(1<<p[b])
+    if n=='E':step(0,0,c,'*')
+    if n=='E' or not cut(d)&cut(c):step(a,b,0,n)
+ for a,b,c,e in [(0,2,6,7),(2,0,4,5)]:
+    m=sum(1<<p[i] for i in (a,b,c,e))
+    if p[a]==0 and p[c]==7 and not (cut(d)&~cut(m)):step(b,e,m,'X')
+else:print('failed',len(seen))

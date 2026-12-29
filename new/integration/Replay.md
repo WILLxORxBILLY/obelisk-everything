@@ -42,3 +42,7 @@ Exploration only. The first C++ traversal, the high-event queue search and the S
 
 The two final bounded checks at 32 and 22 repeated byte for byte. [The eight-seed check](logs/seedbank.txt) is python3 -B seedbank.py. The [combined proof build](logs/lean-seedbank.txt) now checks SeedBank as well. The 19 graph certificates and the eight-seed specialization are separate Lean theorems.
 Trailing spaces were stripped from the exploratory count and prefix-partial logs.
+
+[Star](Star.md). Run python3 -B doublecheck.py for the [literal check](logs/star.txt) and source comparison. Use bash lean.sh for the [combined build](logs/lean-star.txt), repeated byte identically. The unsuccessful first Lean generator passed leaf masks where the recurrence takes comparison profiles. Its source and [diagnostic](logs/star-input.txt) are preserved. The corrected generator applies col to both lifts. Run "$B" run Star.obl and python3 -B -c "from native import replay,Path; replay(Path('Star.obl'))" for the receipt and reversals.
+
+Discovery files in attempts/star-*.py.txt are exploratory. The tree, pair and restriction searches motivated the pendant argument. partial and part2 keep branch readings or prefixes only. braid proposes a route in parity, win used a different starting placement, win2 placed the last block on the wrong side, win3 verifies the corrected lift. Replay the latter files as Python from this directory with PYTHONPATH=. and compare the corresponding logs after stripping trailing spaces. None is a dependency of the Lean check.
