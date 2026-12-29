@@ -1,0 +1,2 @@
+# Turns the second COUNT.md (dd091cac) into the third one: perl -0pi fix_count_2.pl COUNT.md
+s{\*\*The next reduction\.\*\* With a comparison that counts, more pairs are other:.*?(?=\n\n## 6\.)}{**The next reduction.** ~~With a comparison that counts, more pairs fire. So the results of the earlier runs must be looked at again.~~ That was wrong. The law reads meanings only (decision 4), so it does not count, and what is made does not change. `STAND.md` goes through the runs.}s;

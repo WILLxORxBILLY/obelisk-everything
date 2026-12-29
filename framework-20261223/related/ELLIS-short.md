@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`ab2ccb68…`), after `checks/ellis/computed/fix_short_9.pl` (read first) was run here on `25120f88…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`131663b5…`), after `checks/ellis/computed/fix_short_10.pl` (read first) was run here on `ab2ccb68…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second run (`BRANCH.md`): line 1.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second and thirty-third runs (`BRANCH.md`, `STAND.md`): lines 1 and 3.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -34,10 +34,10 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 |---|---|---|
 | **1. The start** | Everything | No step tells what it should be. For the register every net can be one (18). Nature admits less: the net must branch, so that one item joins three sides. A plain row fails, also an endless one. The least that passes has six items, and is of one kind (32) |
 | **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
-| **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries two demands: it tells a thing from its opposite, and a question on one side sends no message to a silent side (30). That a laboratory answer is such a reading is a claim about nature |
+| **3. A reading from outside, which counts** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries two demands: it tells a thing from its opposite, and a question on one side sends no message to a silent side (30). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
 
-**Bell's number on two sides needs one thing more: a comparison that counts,** and does not only say yes or no. The chain has it as a supplied thing (step 78). It does not follow from the yes-or-no comparison: as long as silent means even, a reading stops at the meaning and the sign, and that is the count by fours (31). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
+**How far the reading counts.** By fours it sees the meaning and the sign (31). That is enough for the test on three sides. Bell's number on two sides needs the full count. The chain has that as a supplied thing (step 78), and nothing forces it but nature. The law itself does not count, by decision 4, so what is made does not depend on this (33). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
 
 ## 2. Where the other items went
 
@@ -60,7 +60,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 
 - What is not linked is never joined. What is linked is near in the end (16).
 - Links reach twice as far at each depth, and they carry no message (15).
-- The same step taken twice leads back, and no comparison shows that it happened. Only the record has a direction: it grows (14).
+- The same step taken twice leads back, and no yes-or-no comparison shows that it happened. Only the record has a direction: it grows (14).
 - A reader that knows only N answers sees at most N steps, for ever (25).
 - In a formulation that replaces the target of a turn (step 83), an item can tell which of two makers was first (26).
 
@@ -118,7 +118,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: which results stand when the comparison counts?** The proof that a plain row fails is among them (32). Nature asks for such a comparison, and with it more pairs fire.
+**The question to force now is: can a reading that counts tell how many dimensions the start has?** By yes or no a finished world forgets it (18).
 
 ## 8. How it was checked
 
@@ -138,3 +138,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 30 | `WEIGHT.md` |
 | | | 31 | `COUNT.md` |
 | | | 32 | `BRANCH.md` |
+| | | 33 | `STAND.md` |

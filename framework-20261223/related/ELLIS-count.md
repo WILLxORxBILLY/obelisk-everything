@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`dd091cac…`), after `checks/ellis/computed/fix_count.pl` (read first) was run here on `1f6b989c…`; the result matches. It was written at Billy's "Force the counting".
+- The report matches the sha256 the Ellis session gave (`605d2cf3…`), after `checks/ellis/computed/fix_count_2.pl` (read first) was run here on `dd091cac…`; the result matches. It was written at Billy's "Force the counting".
 - Lean: `checks/EllisCount.lean` (Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyfirst/` holds `C1_twos_and_fours.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 4 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - The framework session's review (a counting comparison is a second comparison, not one the register rules out; step 78 already supplies one; sources for the measured values; the uneven joint reply; [Mine] on the verdict) is worked into this version by the Ellis session. Whether any of it enters the chain is Billy's decision.
@@ -90,7 +90,7 @@ The first number is from Hensen and others (2015), and the second from Poh and o
 | The test on three sides | The start, which hangs together. A reading from outside, by fours |
 | Bell's number on two sides | The same, and **a comparison that counts** (step 78) |
 
-**The next reduction.** With a comparison that counts, more pairs are other: x and [[x, j], j] fire on each other, and by twos they do not. So the results of the earlier runs must be looked at again. **The question to force is: which of them stand when the comparison counts?**
+**The next reduction.** ~~With a comparison that counts, more pairs fire. So the results of the earlier runs must be looked at again.~~ That was wrong. The law reads meanings only (decision 4), so it does not count, and what is made does not change. `STAND.md` goes through the runs.
 
 ## 6. How it was checked
 

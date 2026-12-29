@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`9d3f3752…`), after `checks/ellis/computed/fix_branch.pl` (read first) was run here on `57f2f63a…`; the result matches. It was written at Billy's second "Force the start net".
+- The report matches the sha256 the Ellis session gave (`3fcbfc1f…`), after `checks/ellis/computed/fix_branch_2.pl` (read first) was run here on `9d3f3752…`; the result matches. It was written at Billy's second "Force the start net".
 - Lean: `checks/EllisBranch.lean` (the report's `Net.lean`, renamed since `ELLIS-net.md` exists; Mathlib v4.15.0). It matches the session's sha256 (`3316a603…`, with `copies_do_not_help` and `adds_up` added) and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtysecond/` holds `D1_branch.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/nets6.lean` (read first) was run here with `lean --run` (157 s) and printed the report's counts: 112 linked nets up to names, 32 carry the test, all making 36; the other 80 make 48, 40, 30 or 21.
@@ -70,7 +70,7 @@ Take an endless net. Let it hang together, let it hold a cell's start, and let n
 - **That three sides need one joining item.** This is run 23, under the conditions of step 92: bare pairs, a reading of the sign, and no i from outside.
 - **That the start means everything supplied.** A disclosure supplies new items (step 59, `DISCLOSED.md`). So one could begin with a row, and let a disclosure bring the joining item later. No comparison tells that from a larger start. If one counts only the first items as the start, a row is still possible, and the join is then supplied by the disclosure.
 - **That the experiment is read in this way.** Erven and others (2014) got 2.77 ± 0.08, and they assumed a fair sample. That a laboratory reads the register is a claim about nature.
-- **That comparisons say yes or no.** `COUNT.md` found that nature asks for a comparison that counts as well. With counts more pairs fire, and then a row may make more than pairs. I have not looked at that.
+- **That comparisons say yes or no.** `COUNT.md` found that nature asks for a comparison that counts as well. That does not touch this proof: the law does not count (decision 4), and even if it did, a row would make the same meanings (`STAND.md`).
 
 ## 5. What it means
 
@@ -83,7 +83,7 @@ Take an endless net. Let it hang together, let it hold a cell's start, and let n
 
 **For Ellis:** his space has three dimensions, and nothing here gives them. But the cell, on which the runs about his three curvatures rest, is no longer only one start among many. It is the least that nature admits. [Mine]
 
-**The next reduction.** The proof of section 1 lives on yes or no. So the question from `COUNT.md` is now the more pressing one: **which results stand when the comparison counts, and does a row still fail?**
+**The next reduction** was: which results stand when the comparison counts, and does a row still fail? `STAND.md`: they stand, and it does.
 
 ## 6. How it was checked
 

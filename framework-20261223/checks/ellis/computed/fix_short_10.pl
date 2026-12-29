@@ -1,0 +1,7 @@
+# Turns SHORT.md (ab2ccb68) into the next one: perl -0pi fix_short_10.pl SHORT.md
+s{And by the thirty-second run \(`BRANCH\.md`\): line 1\.}{And by the thirty-second and thirty-third runs (`BRANCH.md`, `STAND.md`): lines 1 and 3.};
+s{\*\*3\. A reading from outside\*\*}{**3. A reading from outside, which counts**};
+s{\*\*Bell's number on two sides needs one thing more: a comparison that counts,\*\* and does not only say yes or no\. The chain has it as a supplied thing \(step 78\)\. It does not follow from the yes-or-no comparison: as long as silent means even, a reading stops at the meaning and the sign, and that is the count by fours \(31\)\.}{**How far the reading counts.** By fours it sees the meaning and the sign (31). That is enough for the test on three sides. Bell's number on two sides needs the full count. The chain has that as a supplied thing (step 78), and nothing forces it but nature. The law itself does not count, by decision 4, so what is made does not depend on this (33).};
+s{(The same step taken twice leads back, and no) comparison shows}{$1 yes-or-no comparison shows};
+s{\*\*The question to force now is: which results stand when the comparison counts\?\*\* The proof that a plain row fails is among them \(32\)\. Nature asks for such a comparison, and with it more pairs fire\.}{**The question to force now is: can a reading that counts tell how many dimensions the start has?** By yes or no a finished world forgets it (18).};
+s{\| \| \| 32 \| `BRANCH\.md` \|}{| | | 32 | `BRANCH.md` |\n| | | 33 | `STAND.md` |};
