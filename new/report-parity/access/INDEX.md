@@ -32,3 +32,5 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 [Five-role example](native/FIVE.md) · [FiveTables.lean](FiveTables.lean) · [3 reports](logs/FiveTables.log) · [replay](logs/fiveTables.txt) · [Five.obl](native/Five.obl) · [bridge](native/FiveRows.lean) · [2 judgments and reversals, 17 reports](native/five.log). The same native runner now checks all four programs.
 
 [Which final products can actually be made](FIRING.md) · [upstream port](OnlyThoseTwo.lean) · [Realize.lean](Realize.lean) · [8](logs/OnlyThoseTwo.log) and [5](logs/Realize.log) reports · [isolated replay](logs/realize.txt). See also the new Claude branch comparison there.
+
+[Pure positive certificates](POSITIVE.md) · [Positive.lean](Positive.lean) · [Record.lean](Record.lean) · [9](logs/Positive.log) and [5](logs/Record.log) reports · [replay](logs/record.txt). The tree and its exact `Makeable` equivalence are formal. The application to finite families uses enumeration by hand.

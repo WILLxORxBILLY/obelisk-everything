@@ -186,3 +186,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Five positions, one final reply, every ordering](access/native/FIVE.md)
 
 [What can actually fire under the updated pairwise theorem](access/FIRING.md)
+
+[One positive expression can certify a whole connected table](access/POSITIVE.md)

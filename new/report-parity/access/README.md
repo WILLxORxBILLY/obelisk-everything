@@ -29,3 +29,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [Two explicit five-role words](native/FIVE.md) read the intrinsic bit with a single final comparison. Twenty turns handle all 38 connected even-degree tables. Fifteen suffice for the 28 with distinct rows.
 
 [Availability after any finite continuation](FIRING.md) connects the turn-word results to the Dec 29 pairwise permission theorem.
+
+[One positive tree per connected table](POSITIVE.md) goes further. For any property of the table, either answer can have a positive construction as evidence. No inference from a failed or delayed act is needed.
