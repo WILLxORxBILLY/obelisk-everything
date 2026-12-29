@@ -1,0 +1,30 @@
+# Four visits in one reference cycle, and the same visits translated
+# in the low bit. An individual parity can forget its starting phase.
+# The two parities cannot both use the same shift.
+model Exposure { case 8 }
+read a = [0,1,0,1,0,1,0,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,0,0,0,1,1,1,1]
+read step = [0,0,0,0,0,0,0,0]
+read unit = [1,1,1,1,1,1,1,1]
+read low = other(a,c)
+read high = b
+read next = other(high,a)
+read flip = other(high,unit)
+read again = other(next,unit)
+read mark = change(other(unit,low),other(unit,high))
+read guess = other(high,low)
+read delta = other(next,guess)
+refute perp([a,b])
+prove perp([a,b,c])
+prove covers([high,next],flip)
+prove covers([high,next],[a,b,flip,again])
+refute covers([low,high],next)
+prove force(mark,1,next,"free")
+prove covers([low,high,next],c)
+prove derive([low,high,c],next)
+prove force(step,0,other(delta,c),0)
+prove covers([low,high],mark)
+refute covers(mark,high)
+refute covers(high,next)
+prove force(high,0,flip,1)
