@@ -155,6 +155,17 @@ theorem makers_swapped (h : R.Carries) {s t c : R.S} (o : R.ot s t = true) (n : 
   refine ⟨a, ?_⟩
   rw [a, one_opposite h (made_comes_back h o') (c := s) (by rw [ot_op o', ← Bool.xor_comm]; rw [ot_op o] at n; exact n) (by rw [ot_op o', o', ot_self]; rfl)]
   exact (twice_swaps h o').1
+/-- **4b. Four times is nothing, always.** In every frame, a made thing turned four times by the same item is the thing again (CHAIN step 122). -/
+theorem four_times (h : R.Carries) {s c : R.S} (b : R.Back s) (o : R.ot s c = true) : R.turn c (R.turn c (R.turn c (R.turn c s))) = s := by
+  have o' : R.ot c s = true := by rw [ot_symm]; exact o
+  have o1 : R.ot (R.op s c) c = true := by rw [ot_op o, o, ot_self]; rfl
+  have o2 : R.ot (R.op (R.op s c) c) c = true := by rw [ot_op o1, o1, ot_self]; rfl
+  have o3 : R.ot (R.op (R.op (R.op s c) c) c) c = true := by rw [ot_op o2, o2, ot_self]; rfl
+  have oc : R.ot c (R.op s c) = true := by rw [ot_symm]; exact o1
+  -- s itself is made: s = [c, [s, c]]
+  have m := makers_swapped h oc (c := c) (by rw [b c o']; exact o)
+  rw [b c o'] at m
+  unfold turn; rw [if_pos o, if_pos o1, if_pos o2, if_pos o3]; exact m.2
 end Reading
 /-! ## The demand is met in every frame: by the sign -/
 /-- a frame with its charge q, and a rule β that gives the sign that order leaves (step 100: every frame has one) -/
@@ -377,6 +388,7 @@ end OneOpposite
 #print axioms OneOpposite.Reading.keeps_second
 #print axioms OneOpposite.Reading.one_opposite
 #print axioms OneOpposite.Reading.makers_swapped
+#print axioms OneOpposite.Reading.four_times
 #print axioms OneOpposite.the_sign_meets_it
 #print axioms OneOpposite.opposite_is_another
 #print axioms OneOpposite.Count.together_carries

@@ -53,6 +53,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `45a_one_opposite.obl` | Step 114 (added Dec 28): three start items each other to the other two. For all 192 ways to take a signed thing and two things that are other to it, turning it twice by the one or by the other gives the same, and it is the other sign; turning it once does not. 3 judgments; each one flipped is rejected. |
 | `46a_what_went_in.obl` | Step 118 (added Dec 29): start items x, y and z, where z means x + y. On the 12 things that are left, which start items went in gives the meaning; the meaning and the sign do not give what went in; one bit more does. 6 judgments; each one flipped is rejected. |
 | `47a_which_bits_last.obl` | Step 120 (added Dec 29): on all 42 ways to fire two of the eight things that are left on one pair, the sign of the makers gives the sign of what is made, and "was it made" gives itself; the two added up do not, and the meanings alone do not give the sign. 4 judgments; each one flipped is rejected. |
+| `48a_two_or_four_turns.obl` | Step 122 (added Dec 29): on all 24 ways to take a signed meaning of one pair and turn it by another, one turn gives another meaning, two give the meaning again with the other sign, four give the thing again. 6 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 

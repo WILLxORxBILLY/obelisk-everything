@@ -144,6 +144,8 @@ This does not break Obelisk's derivations of the sign. It shows what they add:
 
 Each of these is a real premise beyond B. I would add it to the "supplied" list in `CHAIN.md`.
 
+**Added Dec 29.** `CHAIN.md` steps 104 to 122 say how much room there is between the two. For a view that goes with the turns, in any number of answers, the sign is read everywhere or nowhere. So the turn comes back after two (the toy theory) or after four (qubit words), and there is no third way (step 122). Coecke, Edwards and Spekkens found "only two" first, in another framework, with two eigenstates for each observable put in. Here the two comes out.
+
 ### 2.3 One cell: the turn itself
 
 On labels, a turn done twice does nothing. On signed words it does something: Z → Y → −Z → −Y → Z. The core's `signed_turn_classified` states this: twice gives the minus sign, and four times gives the start.

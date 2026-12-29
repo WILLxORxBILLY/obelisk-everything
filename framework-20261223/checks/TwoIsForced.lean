@@ -567,9 +567,10 @@ end AnyView
 /-! ## How many such readings there are -/
 namespace Reading
 variable {R : Reading}
-/-- **13. The sign is read everywhere or nowhere.** If one [u, v] is read like its [v, u], then all made things with one meaning are read alike. -/
-theorem sign_all_or_none (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (.made u v)) (me : Made (.made v u)) (o : mean u ≠ mean v)
-    (same : R.say (.made u v) = R.say (.made v u)) (d d' e e' : Th) (m1 : Made (.made d e)) (m2 : Made (.made d' e')) (a : mean (.made d e) = mean (.made d' e')) :
+/-- **13. The sign is read everywhere or nowhere.** If two made things with one meaning and other signs are read alike, all made things with one meaning are read alike. -/
+theorem alike_once (h : R.Carries) (h' : R.CarriesFirst) (u v u' v' : Th) (md : Made (.made u v)) (me : Made (.made u' v'))
+    (mm : mean (.made u' v') = mean (.made u v)) (rr : rd (.made u' v') = !rd (.made u v))
+    (same : R.say (.made u v) = R.say (.made u' v')) (d d' e e' : Th) (m1 : Made (.made d e)) (m2 : Made (.made d' e')) (a : mean (.made d e) = mean (.made d' e')) :
     R.say (.made d e) = R.say (.made d' e') := by
   have hb := back_carries h h'
   have kb := back_keeps h h'
@@ -578,10 +579,7 @@ theorem sign_all_or_none (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : 
   -- one meaning whose two signs are read alike
   have one : ∃ p, val (R.back h h') p false = val (R.back h h') p true := by
     refine ⟨mean (.made u v), ?_⟩
-    have mm : mean (.made v u) = mean (.made u v) := by show third _ _ = third _ _; revert o; cases mean u <;> cases mean v <;> decide
-    have rr : rd (.made v u) = !rd (.made u v) := by
-      show xor (xor _ _) (sign _ _) = !(xor (xor _ _) (sign _ _)); revert o; cases rd u <;> cases rd v <;> cases mean u <;> cases mean v <;> decide
-    have k := back_ext h h' (s := val _ _ _) (t := val _ _ _) ((sv u v md).symm.trans (same.trans (sv v u me)))
+    have k := back_ext h h' (s := val _ _ _) (t := val _ _ _) ((sv u v md).symm.trans (same.trans (sv u' v' me)))
     rw [mm, rr] at k
     cases r : rd (.made u v) <;> rw [r] at k
     · exact k
@@ -601,6 +599,25 @@ theorem sign_all_or_none (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : 
   rw [sv d e m1, sv d' e' m2, a]
   have w := all (mean (.made d' e'))
   cases rd (.made d e) <;> cases rd (.made d' e') <;> first | rfl | rw [w]
+theorem swapped_sign (u v : Th) (o : mean u ≠ mean v) : mean (.made v u) = mean (.made u v) ∧ rd (.made v u) = !rd (.made u v) := by
+  constructor
+  · show third _ _ = third _ _; revert o; cases mean u <;> cases mean v <;> decide
+  · show xor (xor _ _) (sign _ _) = !(xor (xor _ _) (sign _ _)); revert o; cases rd u <;> cases rd v <;> cases mean u <;> cases mean v <;> decide
+/-- The same, for [u, v] and [v, u]. -/
+theorem sign_all_or_none (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (.made u v)) (me : Made (.made v u)) (o : mean u ≠ mean v)
+    (same : R.say (.made u v) = R.say (.made v u)) (d d' e e' : Th) (m1 : Made (.made d e)) (m2 : Made (.made d' e')) (a : mean (.made d e) = mean (.made d' e')) :
+    R.say (.made d e) = R.say (.made d' e') :=
+  alike_once h h' u v v u md me (swapped_sign u v o).1 (swapped_sign u v o).2 same d d' e e' m1 m2 a
+/-- **13b. Two or four (CHAIN step 122).** If one made thing turned twice by one c is read as the thing again, then no sign is read at all. So the turns come back after two for all
+made things, or after four and not after two for all. -/
+theorem twice_is_nothing (h : R.Carries) (h' : R.CarriesFirst) (u v c : Th) (md : Made (.made u v)) (mc : Made c) (o : mean (.made u v) ≠ mean c)
+    (same : R.say (.made u v) = R.say (.made (.made (.made u v) c) c)) (d d' e e' : Th) (m1 : Made (.made d e)) (m2 : Made (.made d' e'))
+    (a : mean (.made d e) = mean (.made d' e')) : R.say (.made d e) = R.say (.made d' e') := by
+  have o1 : mean (.made (.made u v) c) ≠ mean c := by show third (mean (.made u v)) (mean c) ≠ _; revert o; cases mean (.made u v) <;> cases mean c <;> decide
+  refine alike_once h h' u v (.made (.made u v) c) c md (.fire _ _ (.fire _ _ md mc o) mc o1) ?_ ?_ same d d' e e' m1 m2 a
+  · show third (third (mean (.made u v)) (mean c)) (mean c) = _; revert o; cases mean (.made u v) <;> cases mean c <;> decide
+  · show xor (xor (xor (xor (rd (.made u v)) (rd c)) (sign (mean (.made u v)) (mean c))) (rd c)) (sign (third (mean (.made u v)) (mean c)) (mean c)) = _
+    revert o; cases mean (.made u v) <;> cases mean c <;> cases rd (.made u v) <;> cases rd c <;> decide
 /-- **14.** If the start item x is read like a made thing of the other sign, no sign is read at all. So where the sign is read, x is read like the made things of its own sign, or it is
 read apart from all. (For y the same with the names changed.) -/
 theorem start_item (h : R.Carries) (h' : R.CarriesFirst) (u v : Th) (md : Made (.made u v)) (a : mean (.made u v) = .x) (b : rd (.made u v) = true)
@@ -649,5 +666,6 @@ end TwoIsForced
 #print axioms TwoIsForced.any_view
 #print axioms TwoIsForced.any_view_made
 #print axioms TwoIsForced.Reading.sign_all_or_none
+#print axioms TwoIsForced.Reading.twice_is_nothing
 #print axioms TwoIsForced.Reading.start_item
 #print axioms TwoIsForced.four_readings
