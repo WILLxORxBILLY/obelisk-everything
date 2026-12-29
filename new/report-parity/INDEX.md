@@ -224,3 +224,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Positive probability of matching even the entire contact sequences of two independent runs](operation/CONTACTS.md)
 
 [Short mean waiting time and a polynomial lower bound on rare delays](operation/WAITING.md)
+
+[Continuation verification, updated source comparison and all nine receipts](operation/INDEX.md#continuation-replay-and-receipts)

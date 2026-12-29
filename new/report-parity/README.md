@@ -90,3 +90,5 @@ Each equality is independent even with carrying by both original actors on both 
 ## Must the bit become operational?
 
 [The operational study](operation/README.md) separates possible actions from performed ones. In [two infinite histories](operation/READY.md) every individual always has a revealing act available from stage 44 on. Both histories keep growing while the last independent bit remains undecided. [Exact distance to disclosure](operation/COST.md) · [Evidence and limits](operation/INDEX.md).
+
+[Which expression acts matters](operation/CONTACTS.md). The same two complete sequences of interacting meanings can be realized by histories that reveal their respective tables or by a shared sequence of individual acts that leaves opposite answers possible forever. [Uniform sampling](operation/UNIFORM.md) of ready ordered pairs gives almost sure recovery, with [a short mean and a long tail](operation/WAITING.md) after the specific 44-act start. That distribution is an external assumption. [Verification, source comparison and nine receipts](operation/INDEX.md#continuation-replay-and-receipts).

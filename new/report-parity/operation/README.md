@@ -2,7 +2,9 @@
 
 [What is sufficient for positive evidence](FAIR.md) · [Sources, verification and receipts](INDEX.md) · [Previous study](../access/README.md)
 
-**The bit can change what every expression can do next, forever, without ever being revealed by what they actually do.** In [the strongest example](READY.md), every individual has at least seven partners already present who could settle the answer with one act. Every individual keeps acting and no such act ever occurs.
+**The bit can change what every expression can do next, forever, without ever being revealed by what they actually do.** In [the ten-position example](READY.md), from act 44 onward every individual has at least seven partners already present who could settle the answer with one act. Every individual keeps acting and no such act ever occurs.
+
+Here the extra bit asks whether the six sites occur [all oddly or all evenly](TEN.md) in the starting list. The common history retains the starting positions, the two parents of each product and the order of every act. The assigned starting values and the comparisons that never fired are omitted. In this sense the bit can remain undecided even for someone with the complete history. No participant is assumed to read that history.
 
 The starting comparison table determines what can be made. An actual history tells which of those possibilities have occurred. The question is whether the intrinsic relation bit must leave positive evidence in every history, even with no special selection mechanism.
 
@@ -33,3 +35,10 @@ The starting comparison table determines what can be made. An actual history tel
 [Even exact meaning sequences can have a common realization](CONTACTS.md). With positive probability two independently sampled runs give meaning contacts that can be reproduced forever by a single ordered history of individual acts on opposite inputs. The actual sampled acts still reveal the table almost surely.
 
 [How long would uniform sampling take?](WAITING.md) From the 44-act history, the mean wait is at most $28/11$ more acts. The probability of long delays has a polynomial lower bound.
+
+## Where to start
+
+* For the question without any choice mechanism, see [the exact two remaining possibilities](LAST.md), [balanced participation](BALANCE.md) and [matching every finite pattern](NORMAL.md).
+* For what information the actual expressions carry, see [the set of role parities](SUPPORT.md). For example, the product of roles 0 and 1 followed by another product with role 0 has the same role parity as role 1. The first role occurred twice. A comparison table giving charge one to every appearing parity can replay the full ordered history.
+* For the difference between a possible history and a probable history, see [the exact meaning sequences](CONTACTS.md) and [the waiting-time bounds](WAITING.md).
+* [Complete replay and push receipts](INDEX.md#continuation-replay-and-receipts)
