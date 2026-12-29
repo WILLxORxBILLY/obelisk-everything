@@ -1,0 +1,34 @@
+# Four star turns. The fourth actor t is also generated only by positive turns.
+model Pair {
+ port [a,b,c,s,p,q]
+ compare = [[0,0,0,1,1,0],[0,0,0,1,0,1],[0,0,0,1,0,0],[1,1,1,0,0,0],[1,0,0,0,0,0],[0,1,0,0,0,0]]
+}
+u = turn(c,s)
+v = turn(b,u)
+w = turn(a,v)
+t = turn(s,w)
+case before = [a,b,c,s,p,q]
+case after = [turn(a,turn(b,turn(c,turn(t,a)))),turn(a,turn(b,turn(c,turn(t,b)))),turn(a,turn(b,turn(c,turn(t,c)))),turn(a,turn(b,turn(c,turn(t,s)))),turn(a,turn(b,turn(c,turn(t,p)))),turn(a,turn(b,turn(c,turn(t,q))))]
+read zero = other(compare(a,before),compare(a,before))
+read diffa = other(compare(a,before),compare(a,after))
+read diffb = other(compare(b,before),compare(b,after))
+read diffc = other(compare(c,before),compare(c,after))
+read diffs = other(compare(s,before),compare(s,after))
+read diffp = other(compare(p,before),compare(p,after))
+read diffq = other(compare(q,before),compare(q,after))
+prove force(zero,0,diffa,0)
+prove force(zero,0,diffb,0)
+prove force(zero,0,diffc,0)
+prove force(zero,0,diffs,0)
+# The only new replies are at p against q and q against p.
+read left = compare(a,before)
+read right = compare(b,before)
+# Both old readings are also one at the centre. Strip that common case.
+read side = other(left,right)
+prove force(zero,0,other(diffq,change(side,left)),0)
+prove force(zero,0,other(diffp,change(side,right)),0)
+prove force(zero,0,diffq,"free")
+refute covers(zero,diffp)
+prove derive([left,right],diffq)
+refute perp([left,right])
+prove perp([left,right,compare(p,before),compare(q,before),compare(s,before)])
