@@ -56,6 +56,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `48a_two_or_four_turns.obl` | Step 122 (added Dec 29): on all 24 ways to take a signed meaning of one pair and turn it by another, one turn gives another meaning, two give the meaning again with the other sign, four give the thing again. 6 judgments; each one flipped is rejected. |
 | `49a_a_third_drops_out.obl` | Step 124 (added Dec 29): on all 48 ways to take three signed meanings of one pair, each other to the other two, a third that goes into both makers drops out of the sign, on either side. "Which start item stands first of all" meets this on one side and not on the other. 4 judgments; each one flipped is rejected. |
 | `50a_all_the_way_round.obl` | Step 126 (added Dec 29): on all 42 ways to take one of the eight things of one pair and turn it four times by another, the meaning and the sign are back, and the only thing that moved is that a start item is now made. 4 judgments; each one flipped is rejected. |
+| `51a_counts_and_sign.obl` | Step 128 (added Dec 29): on all 90 made things at most three deep from one x and one y, swapping the two makers changes the sign and no count; how often a start item went in is told by the meaning if counted by twos, and not beyond; the counts do not give the sign. 7 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
