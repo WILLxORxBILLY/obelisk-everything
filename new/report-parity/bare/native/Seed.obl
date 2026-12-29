@@ -1,0 +1,66 @@
+# Actors come from the same two seeds as the factors.
+# In order (u,v,c) = (X,Z,X), (Z,X,Z), (X,Z,Z), (Z,X,X).
+model Seed {
+  port [X,Z]
+  compare = [[0,1],[1,0]]
+}
+I = other(X,X)
+J = turn(Z,X)
+K = turn(X,Z)
+case left = [turn(X,J),turn(Z,K),turn(Z,J),turn(X,K)]
+case right = [turn(K,turn(X,X)),turn(J,turn(Z,Z)),turn(turn(Z,Z),J),turn(turn(X,X),K)]
+read none = compare(I,left)
+prove force(none,0,other(compare(X,left),compare(X,right)),0)
+prove force(none,0,other(compare(Z,left),compare(Z,right)),0)
+
+# Eight derivations, first the four left rows, then the four right.
+case u = [X,Z,X,Z,X,Z,X,Z]
+case v = [Z,X,Z,X,Z,X,Z,X]
+case actor = [X,Z,Z,X,X,Z,Z,X]
+case ends = [turn(X,J),turn(Z,K),turn(Z,J),turn(X,K),
+turn(K,turn(X,X)),turn(J,turn(Z,Z)),turn(turn(Z,Z),J),turn(turn(X,X),K)]
+
+# Each tree has two positive nodes. In order their children are p,q
+# and r,s. A silent comparison leaves the target intact.
+case p = [X,Z,X,Z,Z,X,X,Z]
+case q = [Z,X,Z,X,X,Z,Z,X]
+case r = [J,K,J,K,turn(X,X),turn(Z,Z),J,K]
+case s = [X,Z,Z,X,K,J,turn(Z,Z),turn(X,X)]
+read zero = compare(I,ends)
+read pX = compare(Z,p)
+read pZ = compare(X,p)
+read qX = compare(Z,q)
+read qZ = compare(X,q)
+read rX = compare(Z,r)
+read rZ = compare(X,r)
+read sX = compare(Z,s)
+read sZ = compare(X,s)
+read hit1 = other(change(pX,qZ),change(pZ,qX))
+read hit2 = other(change(rX,sZ),change(rZ,sX))
+prove force(zero,0,hit1,1)
+prove force(zero,0,hit2,1)
+
+# X -> Z -> J -> X is turn(X,turn(Z,_)). For a positive pair
+# the comparison of the rotated first child with the second is 1
+# exactly in reverse order. Use coordinates (z,x XOR z) of the rotation.
+read rev1 = other(change(pZ,qZ),change(compare(J,p),qX))
+read rev2 = other(change(rZ,sZ),change(compare(J,r),sX))
+
+# All leaves have residue 0. Two reverse nodes give -2 = 1,
+# mixed nodes give 0, and two forward nodes give +2 = 2 modulo 3.
+read isOne = change(rev1,rev2)
+read isZero = other(rev1,rev2)
+read isTwo = other(hit1,other(isOne,isZero))
+read fromZ = compare(X,u)
+read fromX = compare(X,v)
+read byZ = compare(X,actor)
+read bySecond = other(fromZ,byZ)
+read side = [0,0,0,0,1,1,1,1]
+read endX = compare(Z,ends)
+read endZ = compare(X,ends)
+prove force(zero,0,other(isZero,bySecond),0)
+prove force(bySecond,0,other(isOne,other(fromZ,side)),0)
+prove force(bySecond,0,other(isTwo,other(fromX,side)),0)
+prove force(bySecond,1,isOne,0)
+prove force(bySecond,1,isTwo,0)
+refute covers([fromZ,byZ,endX,endZ],isOne)

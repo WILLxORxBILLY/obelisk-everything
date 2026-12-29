@@ -102,3 +102,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Bare start, charged signs and F22](crossed/live/README.md) · [Updated comparison of all eight branches](crossed/BRANCHES.tsv)
 
 [Equal charged endpoints and one different retained comparison](crossed/native/PATH.md) · [Complete replay](crossed/INDEX.md#replay-the-entire-study)
+
+## Carrying from the bare pair
+
+[The first split and the lossless order-sensitive witness](bare/README.md) · [Sources and verification](bare/INDEX.md) · [Native computation](bare/native/README.md)

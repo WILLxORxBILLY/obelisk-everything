@@ -1,0 +1,17 @@
+# Bare pair sources and checks
+
+[Argument](README.md) · [Parent index](../INDEX.md) · [Prior crossing study](../crossed/README.md)
+
+* [F5](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F5/text.md) supplies the profiles. [F13](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F13/text.md) retains the derivation distinction. [F18](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F18/text.md) is linear on profiles. [F21](../../../1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F21/text.md) takes the observation as supplied. A classification of readings does not select one or execute a history.
+* The framework's [Steps 104–112][chain] separate lasting, loss, relabeling and carrying. [TwoIsForced][original] defines `Th`, `Made`, `Reading` and `Carries`. The historical `without_the_turn` already refutes unrestricted carrying by counting positive nodes modulo three, with one maker recoverable given the first. Counting is blind to order. The [new witness](Seed.lean) distinguishes every reversal, is lossless in both directions and fails with $c$ itself an original seed. [Origin](Origin.lean) also works directly with the unmodified ordered terms. [Step 83][adding] keeps the makers. No step in these examples requires replacing them.
+* Research base `9de415df26419dd20e6240ad8db14ff43e0b9bda`. All eight Claude branch heads matched the previous [pins](../crossed/BRANCHES.tsv) at intake. The updated [parallel exploration](https://github.com/WILLxORxBILLY/obelisk-everything/commits/b7869dd8bf09c96df9f442204578389d762461bc) concerns recurrence and survival for families of continuations. Here we study equality of two evaluations of an ordered firing.
+
+## Replay
+
+Use a checkout containing the referenced Git objects. [verify.py](verify.py) retrieves `TwoIsForced.lean` unchanged at `7c929b8e8855339944c1118b9f31f3c6421e4789`. With Lean 4.15.0 on PATH run `python3 -IB verify.py Seed` or omit names to rebuild all top-level proofs. It uses an empty temporary search path and strict warnings, compares every dependency report and checks for placeholders. [First clean build](logs/seed.txt) · [11 upstream reports](logs/TwoIsForced.log) · [9 Origin](logs/Origin.log) · [7 Seed](logs/Seed.log).
+
+With Lean 4.36.0 on PATH use `python3 -IB native/seed.py /path/to/kernel /path/to/obelisk-lang` as described in the [native note](native/README.md). [Source](native/Seed.obl) · [receipt](native/Seed.json) · [certificate](native/Seed.cert.lean) and [14 reports](native/Seed.lean.log) · [companion](native/SeedRows.lean) and [4 reports](native/SeedRows.lean.log) · [log](native/seed.log). All ten judgments passed. All ten individual reversals failed at the changed index. We use the [archived stand-in build](../FIRST-SESSION.md). Raw `certify` exits 2 on missing `StandardComplexity`. The replay omits exactly that unused import and verifies the resulting export, without claiming compiler correctness.
+
+[chain]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/CHAIN.md#L496
+[original]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/checks/TwoIsForced.lean#L5
+[adding]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/7c929b8e8855339944c1118b9f31f3c6421e4789/framework-20261223/CHAIN.md#L285
