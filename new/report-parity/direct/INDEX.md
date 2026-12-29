@@ -28,3 +28,7 @@ Run from `new/report-parity/direct` with Lean 4.15.0 on PATH. The Git objects fo
 [Direct.obl](native/Direct.obl) · [native receipt](native/Direct.json) · [export](native/Direct.cert.lean) and [50 reports](native/Direct.lean.log) · [bridge](native/DirectRows.lean) and [6 reports](native/DirectRows.lean.log) · [replay](native/direct.py) and [result](native/direct.log).
 
 Use Lean 4.36.0 on PATH. Supply the directory containing the compiled `ForceDictionary.olean` and the [archived stand-in executable](../FIRST-SESSION.md). Run `python3 -IB native/direct.py /path/to/kernel /path/to/obelisk-lang`. All 17 judgments passed. Each individual reversal failed only at the changed index. Raw `certify` exits 2 for the missing `StandardComplexity` module. The [shared runner](../six/native/replay.py) drops precisely the unused import, checks the resulting certificate with strict warnings, then checks the bridge and compares the files byte for byte. This is a check of the examples and resulting proofs. Compiler correctness is outside the claim.
+
+## Sharp cardinalities
+
+[Lower bounds and witnesses](MINIMUM.md) · [Lean](Minimum.lean) · [14 reports](logs/Minimum.log) · [clean replay](logs/minimum.txt) using `python3 -IB verify.py Minimum`. The [native comparison guide](native/README.md) gives the six-state tests. The five-state witness with a carrying repeated seed is checked separately in Lean.
