@@ -1,0 +1,6 @@
+# Turns SHORT.md (a15fd231) into the next one: perl -0pi fix_short_15.pl SHORT.md
+s{And by the thirty-second to thirty-fifth runs \(`BRANCH\.md`, `STAND\.md`, `SHAPE\.md`, `RULER\.md`\): lines 1 and 3, and section 5\.}{And by the thirty-second to thirty-sixth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`): lines 1 and 3, the new line 5, and section 5.};
+s{(\| ~~4\. One i for all~~ \|[^\n]*\n)}{$1| **5. Something that shortens matter, and not the space between** | That space grows for a ruler | Not from the law, and not from any start: a kept ruler never reads more than 1.5 times its first reading, plus one. Nature has about 1,091 times (36). This leans on what a ruler is (35) |\n};
+s{and no ruler that is kept, or made again in the same way, sees them grow \(35\)\.}{and no ruler that is kept, or made again in the same way, sees them grow (35), in any start (36).};
+s{\*\*The question to force now is: does anything in the register make crowded places shorten faster than empty ones\?\*\* Without that, no ruler sees space grow \(35\)\.}{**The question to force now is: does a signal that crosses the net arrive stretched?** What is measured of the growth of space is light, and not a ruler (36).};
+s{\| \| \| 35 \| `RULER\.md` \|}{| | | 35 | `RULER.md` |\n| | | 36 | `GROWTH.md` |};

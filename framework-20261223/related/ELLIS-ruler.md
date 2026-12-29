@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`5830d3a4…`), after `checks/ellis/computed/fix_ruler.pl` (read first) was run here on `d824acb9…`; the result matches. It was written at Billy's "Force the ruler".
+- The report matches the sha256 the Ellis session gave (`2744ceb3…`), after `checks/ellis/computed/fix_ruler.pl` and `fix_ruler_2.pl` (read first) were run here on `d824acb9…`; the result matches. It was written at Billy's "Force the ruler".
 - Lean: `checks/EllisRuler.lean` (the report's `Ruler.lean`; Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only). `not_farther_any` closes the by-hand step of runs 17 and 34 for rows of every length; with `EllisNets.shortest_is_a_row` this answers the framework session's point on run 34.
 - `.obl`: `checks/ellis/obl/thirtyfifth/` holds `R1_two_rulers.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/read.lean` (read first) was run here with `lean --run` and printed the table of section 1 exactly.
@@ -75,7 +75,7 @@ In the register, rulers that are alike inside can differ by their age. So Einste
 
 ## 5. The next reduction
 
-Nature's rulers see growth, and the bare law gives none. For growth, matter would have to shorten faster than the space between. In the bare law every pair that is other may fire, so all places shorten alike. **So the question to force is: does anything in the register make crowded places shorten faster than empty ones?**
+Nature's rulers see growth, and the bare law gives none. For growth, matter would have to shorten faster than the space between. In the bare law every pair that is other may fire, so all places shorten alike. **So the question was: does anything in the register make crowded places shorten faster than empty ones?** `GROWTH.md`: nothing does, for any start.
 
 ## 6. How it was checked
 

@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`a15fd231…`), after `checks/ellis/computed/fix_short_14.pl` (read first) was run here on `13b1852a…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`829fca1c…`), after `checks/ellis/computed/fix_short_15.pl` (read first) was run here on `a15fd231…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to thirty-fifth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`): lines 1 and 3, and section 5.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to thirty-sixth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`): lines 1 and 3, the new line 5, and section 5.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -36,6 +36,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 | **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
 | **3. A reading from outside, which counts** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries three demands: it tells a thing from its opposite, a question on one side sends no message to a silent side (30), and it counts in full. The third is not forced: it is supplied (step 78), and nature asks for it (31). That a laboratory answer is such a reading is a claim about nature |
 | ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
+| **5. Something that shortens matter, and not the space between** | That space grows for a ruler | Not from the law, and not from any start: a kept ruler never reads more than 1.5 times its first reading, plus one. Nature has about 1,091 times (36). This leans on what a ruler is (35) |
 
 **How far the reading counts.** By fours it sees the meaning and the sign (31). That is enough for the test on three sides. Bell's number on two sides needs the full count. The chain has that as a supplied thing (step 78), and nothing forces it but nature. The law itself does not count, by decision 4, so what is made does not depend on this (33). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
 
@@ -95,7 +96,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 |---|---|
 | **The same shape** | Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this is the weakest of the likenesses). A closed space with everything spread evenly. One factor for all distances, but only on paper: no ruler sees it grow (35). No direction of time at a higher level, if the law below can be undone (1) |
 | **Not given** | Three dimensions (they are put in with the start). Any length or duration. How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
-| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink, and no ruler that is kept, or made again in the same way, sees them grow (35). Rulers that are alike can differ by their age, and nature's do not. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
+| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink, and no ruler that is kept, or made again in the same way, sees them grow (35), in any start (36). Rulers that are alike can differ by their age, and nature's do not. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
 
 The same shape is not the same thing. Each match is between a pattern of comparisons and a pattern in an equation, and the names on the Obelisk side are mine.
 
@@ -119,7 +120,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: does anything in the register make crowded places shorten faster than empty ones?** Without that, no ruler sees space grow (35).
+**The question to force now is: does a signal that crosses the net arrive stretched?** What is measured of the growth of space is light, and not a ruler (36).
 
 ## 8. How it was checked
 
@@ -142,3 +143,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 33 | `STAND.md` |
 | | | 34 | `SHAPE.md` |
 | | | 35 | `RULER.md` |
+| | | 36 | `GROWTH.md` |
