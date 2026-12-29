@@ -18,6 +18,8 @@
 
 **Geometry of participation** · [What must survive to act again?](participation/README.md) · [26-page proof](participation/Participation.pdf) · [Crossing test](participation/slot/README.md) · [Measure thresholds](participation/charged/README.md) · [Verification](participation/Replay.md)
 
+**Response geometry and sharp entropy bounds** · [What two new probes can recover](reduction/README.md) · [34-page proof](reduction/Reduction.pdf) · [Word lengths](reduction/length/README.md) · [Verification](reduction/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
