@@ -190,3 +190,7 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [One positive expression can certify a whole connected table](access/POSITIVE.md)
 
 [Either answer by positive products alone on five roles](access/native/FIRE.md) · [Internal access receipts](access/INDEX.md#combined-replay-and-receipts)
+
+## Is the bit forced into operation?
+
+[Operational evidence](operation/README.md) · [Exact condition for eventual appearance of every construction](operation/FAIR.md) · [Verification and branch pins](operation/INDEX.md)
