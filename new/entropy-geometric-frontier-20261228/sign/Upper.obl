@@ -1,0 +1,30 @@
+# One row per response. Conditional bias magnitude 10/19
+# Multiplicities for this example 9 28 1 9 28 1 9 28 1 9 28 1 9 9 10 10 9 9 10 10 9 9 10 10 9 9 10 10
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+h12 = turn(s,turn(a,turn(b,turn(c,s))))
+h13 = turn(s,turn(a,turn(b,turn(d,s))))
+h14 = turn(s,turn(a,turn(b,turn(e,s))))
+h23 = turn(s,turn(a,turn(c,turn(d,s))))
+h24 = turn(s,turn(a,turn(c,turn(e,s))))
+h34 = turn(s,turn(a,turn(d,turn(e,s))))
+case t1 = [turn(h23,turn(d,turn(c,turn(a,p)))),p,turn(h34,turn(e,turn(d,turn(a,p)))),turn(h34,turn(h24,turn(h23,turn(h12,turn(c,turn(b,p)))))),turn(h34,turn(h24,turn(h12,turn(d,turn(b,turn(a,p)))))),turn(h24,turn(h12,turn(e,turn(b,p)))),turn(h24,turn(h23,turn(h13,turn(e,turn(b,turn(a,p)))))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,p)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,p)))))),turn(h34,turn(h23,turn(h13,turn(h12,turn(e,turn(d,p)))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,p)))))),turn(h13,turn(h12,turn(d,turn(c,p)))),turn(h14,turn(e,turn(b,turn(a,p)))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,p)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,p)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,p)))))),turn(h34,turn(h24,turn(h14,turn(h12,turn(e,turn(d,p)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,p)))))),turn(h34,turn(h23,turn(h14,turn(h12,p)))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,p)))))),turn(h24,turn(h14,turn(h13,turn(d,turn(c,turn(a,p)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,p)))))))),turn(h23,turn(h14,turn(h13,turn(e,turn(c,turn(a,p)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,p)))))),turn(h34,turn(h14,turn(h13,turn(h12,turn(c,turn(b,p)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,p)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(d,turn(c,turn(b,p)))))))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,p))))))))]
+case t2 = [turn(h23,turn(d,turn(c,turn(a,q)))),q,turn(h34,turn(e,turn(d,turn(a,q)))),turn(h34,turn(h24,turn(h23,turn(h12,turn(c,turn(b,q)))))),turn(h34,turn(h24,turn(h12,turn(d,turn(b,turn(a,q)))))),turn(h24,turn(h12,turn(e,turn(b,q)))),turn(h24,turn(h23,turn(h13,turn(e,turn(b,turn(a,q)))))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,q)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,q)))))),turn(h34,turn(h23,turn(h13,turn(h12,turn(e,turn(d,q)))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,q)))))),turn(h13,turn(h12,turn(d,turn(c,q)))),turn(h14,turn(e,turn(b,turn(a,q)))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,q)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,q)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,q)))))),turn(h34,turn(h24,turn(h14,turn(h12,turn(e,turn(d,q)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,q)))))),turn(h34,turn(h23,turn(h14,turn(h12,q)))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,q)))))),turn(h24,turn(h14,turn(h13,turn(d,turn(c,turn(a,q)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,q)))))))),turn(h23,turn(h14,turn(h13,turn(e,turn(c,turn(a,q)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,q)))))),turn(h34,turn(h14,turn(h13,turn(h12,turn(c,turn(b,q)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,q)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(d,turn(c,turn(b,q)))))))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,q))))))))]
+case t3 = [turn(h23,turn(d,turn(c,turn(a,r)))),r,turn(h34,turn(e,turn(d,turn(a,r)))),turn(h34,turn(h24,turn(h23,turn(h12,turn(c,turn(b,r)))))),turn(h34,turn(h24,turn(h12,turn(d,turn(b,turn(a,r)))))),turn(h24,turn(h12,turn(e,turn(b,r)))),turn(h24,turn(h23,turn(h13,turn(e,turn(b,turn(a,r)))))),turn(h24,turn(h13,turn(e,turn(d,turn(c,turn(b,r)))))),turn(h34,turn(h24,turn(h13,turn(c,turn(b,turn(a,r)))))),turn(h34,turn(h23,turn(h13,turn(h12,turn(e,turn(d,r)))))),turn(h34,turn(h13,turn(h12,turn(e,turn(c,turn(a,r)))))),turn(h13,turn(h12,turn(d,turn(c,r)))),turn(h14,turn(e,turn(b,turn(a,r)))),turn(h34,turn(h23,turn(h14,turn(c,turn(b,turn(a,r)))))),turn(h24,turn(h23,turn(h14,turn(d,turn(b,turn(a,r)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(e,turn(b,r)))))),turn(h34,turn(h24,turn(h14,turn(h12,turn(e,turn(d,r)))))),turn(h24,turn(h23,turn(h14,turn(h12,turn(d,turn(c,r)))))),turn(h34,turn(h23,turn(h14,turn(h12,r)))),turn(h23,turn(h14,turn(h12,turn(e,turn(d,turn(a,r)))))),turn(h24,turn(h14,turn(h13,turn(d,turn(c,turn(a,r)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(e,turn(d,turn(a,r)))))))),turn(h23,turn(h14,turn(h13,turn(e,turn(c,turn(a,r)))))),turn(h34,turn(h23,turn(h14,turn(h13,turn(d,turn(c,r)))))),turn(h34,turn(h14,turn(h13,turn(h12,turn(c,turn(b,r)))))),turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(b,r)))))),turn(h34,turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(e,turn(d,turn(c,turn(b,r)))))))))),turn(h24,turn(h23,turn(h14,turn(h13,turn(h12,turn(c,turn(b,turn(a,r))))))))]
+read b12 = compare(q,t1)
+read b13 = compare(r,t1)
+read b14 = compare(v,t1)
+read b23 = compare(r,t2)
+read b24 = compare(v,t2)
+read b34 = compare(v,t3)
+read joint = other(b14,b23)
+prove perp([b12,b13,b14,b23,b24,b34])
+refute perp([b12,b13,b14])
+refute derive([b12,b13,b14],b23)
+refute covers(b14,b23)
+prove force(b14,0,b23,"free")
+prove force(b14,1,b23,"free")
+prove derive([b14,b23],joint)

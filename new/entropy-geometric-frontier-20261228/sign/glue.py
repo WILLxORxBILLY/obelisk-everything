@@ -84,5 +84,22 @@ def run():
         assert not exc and not both
 
 
+def memory():
+    # Row alphabets, first given R, then given R and X.
+    def sizes(v, w):
+        u = [int(a+b>0) for a,b in zip(v,w)]
+        i,j,k,l = (sum(u[z:z+4]) for z in (0,4,8,12))
+        return max(i+k,j+l),max(i,j,k,l)
+    for key, W in sorted(families.items()):
+        bins = sorted({sizes(v,w) for v,w in W})
+        print(key, "worst local costs", bins)
+        for a,b in bins:
+            m, possible = counts([(v,w) for v,w in W
+                                  if sizes(v,w)[0] <= a and sizes(v,w)[1] <= b])
+            assert not possible and m
+            print("  budgets", a,b, "number of laws", m)
+
+
 if __name__ == "__main__":
     run()
+    memory()
