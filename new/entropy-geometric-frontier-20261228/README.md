@@ -22,6 +22,8 @@
 
 **Exact positive-sign minimum** · [Four signs at every radius](sign/README.md) · [18-page proof](sign/Signs.pdf) · [Integer certificate](sign/polytope.py) · [Verification](sign/Replay.md)
 
+**One weight and the two-snapshot theorem** · [The 14-response geometry](flexibility/README.md) · [34-page proof](flexibility/Flexibility.pdf) · [Native probe turns](flexibility/Turns.obl) · [Verification](flexibility/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
