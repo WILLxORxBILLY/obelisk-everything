@@ -1,0 +1,73 @@
+# A complete seven-name start. Every two-name input below is a
+# positive product. All other sums here are formal XOR queries.
+model Relation {
+  port [A,B,C,D,E,F,G]
+  compare = [[0,1,1,1,1,1,1],[1,0,1,1,1,1,1],[1,1,0,1,1,1,1],[1,1,1,0,1,1,1],[1,1,1,1,0,1,1],[1,1,1,1,1,0,1],[1,1,1,1,1,1,0]]
+}
+AB = produce(A,B)
+DE = produce(D,E)
+DF = produce(D,F)
+DG = produce(D,G)
+EF = produce(E,F)
+read gates = [compare(A,B),compare(D,E),compare(D,F),compare(D,G),compare(E,F)]
+prove force([0,0,0,0,0],0,gates,1)
+case rosterL = [A,B,C,DE,DF,DG]
+case rosterR = [A,B,AB,DE,DF,EF]
+read l1 = compare(A,rosterL)
+read l2 = compare(B,rosterL)
+read l3 = compare(C,rosterL)
+read l4 = compare(DE,rosterL)
+read l5 = compare(DF,rosterL)
+read l6 = compare(DG,rosterL)
+read r1 = compare(A,rosterR)
+read r2 = compare(B,rosterR)
+read r3 = compare(AB,rosterR)
+read r4 = compare(DE,rosterR)
+read r5 = compare(DF,rosterR)
+read r6 = compare(EF,rosterR)
+# Compare all 36 positions of the two internal tables.
+prove force([0,0,0,0,0,0],0,other(l1,r1),0)
+prove force([0,0,0,0,0,0],0,other(l2,r2),0)
+prove force([0,0,0,0,0,0],0,other(l3,r3),0)
+prove force([0,0,0,0,0,0],0,other(l4,r4),0)
+prove force([0,0,0,0,0,0],0,other(l5,r5),0)
+prove force([0,0,0,0,0,0],0,other(l6,r6),0)
+prove perp([l1,l2,l3,l4,l5,l6])
+
+# Compare the totals with every old name.
+topL = other(A,other(B,C))
+topR = other(A,other(B,AB))
+sumL = other(topL,other(DE,other(DF,DG)))
+sumR = other(topR,other(DE,other(DF,EF)))
+case seeds = [A,B,C,D,E,F,G]
+read silenceL = compare(sumL,seeds)
+read silenceR = compare(sumR,seeds)
+prove force([0,0,0,0,0,0,0],0,silenceL,0)
+prove force([0,0,0,0,0,0,0],0,silenceR,0)
+
+# D is an old name absent from both rosters as a standalone item.
+case third = [C,AB]
+read d = compare(D,third)
+prove force([1,0],1,d,1)
+prove force([1,0],0,d,0)
+read self = [compare(C,C),compare(AB,AB)]
+read finalSlot = [compare(DG,C),compare(EF,AB)]
+refute covers([compare(A,third),compare(B,third),self,compare(DE,third),compare(DF,third),finalSlot],d)
+
+# On each roster entry, at least three positives among A,B,D,E
+# identify a singleton. XOR this bit with its answer to C.
+read dl = compare(D,rosterL)
+read el = compare(E,rosterL)
+read dr = compare(D,rosterR)
+read er = compare(E,rosterR)
+read abl = change(l1,l2)
+read del = change(dl,el)
+read abr = change(r1,r2)
+read der = change(dr,er)
+read sl = other(other(change(abl,other(dl,el)),change(del,other(l1,l2))),change(abl,del))
+read sr = other(other(change(abr,other(dr,er)),change(der,other(r1,r2))),change(abr,der))
+read coeffL = other(sl,l3)
+read coeffR = other(sr,compare(C,rosterR))
+prove force([0,0,1,0,0,0],0,coeffL,0)
+prove force([0,0,1,0,0,0],1,coeffL,1)
+prove force([0,0,0,0,0,0],0,coeffR,0)

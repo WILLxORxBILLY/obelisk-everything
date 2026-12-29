@@ -19,3 +19,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [The original two-sided interface](PORT.md) also admits a reversible exchange in which both participants change on every positive encounter while one side can never distinguish two starting values of an extra marking. This tests what crosses a particular port.
 
 [Closed lists of participants](LOCAL.md) admit an exact answer. All internal comparison histories depend only on the initial mutual comparisons. For every positive pair and every extra marking there is a third participant that looks exactly like the pair's product from within, forever, while carrying the opposite mark.
+
+[Two disjoint positive triples](native/RELATION.md) show how far that obstruction goes. Each list sums to silence against the whole start, so every extra marking gives the same combined answer on a given list. Yet their combined answers differ and the two internal tables agree.
