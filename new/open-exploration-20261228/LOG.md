@@ -264,3 +264,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 56 · When a reversible test creates the activity it reports
 
 [Self-consistency theorem](continuation/Feedback.md). An extension admitting one executable turn that moves exactly where indefinite change is possible exists precisely when closing the live set under products and factors avoids zero. All possible answers on old states follow from the same criterion. Five old states are necessary and sufficient for ambiguity when there was already activity. With finite XOR closure only the four-state example admits a solution, and the turn already exists. Unique self-consistency still permits a finite maximal history. [Checks](continuation/Feedback.py) · [Output](continuation/replay.log).
+
+## 57 · The first event, including recursive proposals
+
+[Source audit and proof](events/Start.md). The later ledger on modest-ramanujan, checked at 12d4219bfc239ed085a4c3f38200dcbac9b9b1e6, withdraws the derivation of a performed witness. Applied to simultaneous occurrence equations, F16 needs both a fixed point and a nonempty demand at empty performance. For arbitrary positive implications, the individual events forced are exactly those with well-founded proofs. The original four-port XOR verdict holds on its two performed cases. Adding the untouched state and an undo destroys recoverability of occurrence even from the actual full comparison graph. [Lean](events/Start.lean) · [Native turns](events/Untouched.obl) · [Output](events/replay.log).

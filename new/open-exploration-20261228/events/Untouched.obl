@@ -1,0 +1,26 @@
+# Starting graph A-B-C-D. Rows are untouched, B acts on C,
+# C acts on B, and B acts on C twice. History labels are supplied.
+model Untouched {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+case y = [b,b,turn(c,b),b]
+case z = [c,turn(b,c),c,turn(b,turn(b,c))]
+case w = [d,d,d,d]
+read start = [1,1,1,1]
+read once = [0,1,1,0]
+read happened = [0,1,1,1]
+read ac = compare(a,z)
+read bd = compare(d,y)
+read changed = other(ac,bd)
+# Since y=b+bd*c and z=c+ac*b, their pairing is 1+ac*bd.
+read graph = [compare(a,y),ac,compare(a,w),other(start,change(ac,bd)),bd,compare(d,z)]
+prove force(once,1,ac,"free")
+prove force(once,1,changed,1)
+prove force(start,1,changed,"free")
+prove force(start,1,happened,"free")
+prove force(start,1,change(ac,bd),0)
+prove force(changed,1,happened,1)
+prove force(changed,0,happened,"free")
+refute covers(graph,happened)
+prove covers(graph,once)
