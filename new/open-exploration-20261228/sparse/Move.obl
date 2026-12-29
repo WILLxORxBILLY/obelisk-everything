@@ -1,0 +1,11 @@
+# Modulo t^4, order 0,1,t,t^2,1+t^2,t^3,t+t^3. Source t^2.
+# Apply 1+t^2. Row movement and the displayed answer are separate inputs.
+model Move { case 7 }
+read inside = [1,0,0,1,0,1,0]
+read moved = [0,1,1,0,1,0,1]
+read now = [0,0,0,0,0,1,1]
+read after = [0,0,1,0,0,1,0]
+prove covers(moved,inside)
+refute covers([now,after],inside)
+prove force(moved,0,inside,1)
+prove force(moved,1,inside,0)

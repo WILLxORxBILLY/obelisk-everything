@@ -60,6 +60,16 @@ Assume an actual silent zero and an originally protected y. Then protection can 
 
 Necessity holds in every extension. A nonzero bit would make z live by repeating the implementing involution, and the old equation zy=0 would still hold. In the construction, (z,u)y is zero precisely when zy=0, by undoing u. For each such z all toggles are inactive under the criterion, and stay inactive after all words by multiplicativity. Its entire orbit is therefore unchanged. It remains dead since y was protected. This proves sufficiency for all selected protected sources simultaneously. For a single protected y this additional condition says exactly that its left annihilator among actual words is contained in yS.
 
+### A stronger consequence for a single source
+
+**For one protected source that passes the two structural checks, protection is automatic in the minimum extension.** Here is why the extra test above cannot fail in that case.
+
+Suppose zy=0 with z outside I. Take an idempotent positive power e of z. Such a power exists by eventual periodicity. Every outsider has a required multiplicative bit equal to one, so all its powers are outside I. Thus e is nonzero and ey=0. In the finite corner eSe choose a minimal nonzero idempotent f under the order g ≤ f defined by gf=fg=g. Then fy=0, hence f kills all of I.
+
+Every nonzero a in fSf is outside I since fa=a. Its idempotent power is nonzero, belongs to eSe and lies below f. It must be f. Therefore a is a unit of fSf. If a differs from f, repeating a gives indefinite activity from f, contradicting protection since fy=0. But if this corner is just {0,f}, then λ(ft)=λ(ftf)=0 for every t by cyclicity and self-silence. That makes f the zero row, also impossible.
+
+The general criterion above still matters when adding tests for other sources. It checks whether those additional tests act on a prefix that kills y.
+
 ## Examples
 
 * In the [seven-state polynomial system](../invariant/Dual.md#removing-word-closure-breaks-the-test) take y=t. The bit of being a unit is linear on old rows. Its missing command 1+t³ enlarges seven states to nine, keeps rank four and preserves protection.

@@ -3,10 +3,22 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'Boundary.edgeTest' does not depend on any axioms
 'Boundary.forced' depends on axioms: [propext, Quot.sound]
 'Boundary.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.leftClosed' does not depend on any axioms
+'Boundary.closedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 Python 3.12.14
 polynomial bits 1 outside span 0 states 7 -> 9 rank 4 -> 4
 stack bits 1 outside span 1 states 9 -> 15 rank 6 -> 8
 product bits 2 outside span 2 states 81 -> 225 rank 12 -> 16
+Move.obl 4 passed and individually reversed
+   [0, 1]
 Stack.obl 5 passed and individually reversed
    [0, 12]
    [0, 13]
+protected square obstruction and 10-state global unit example passed
+80 four-dimensional laws, submonoids incl repeats 18952 distinct indexed quotients 8000 sources 71599
+noncommuting family, distinct indexed quotients 28 sources 188
+rows 6 units 2 literal half 1 reversible half 0 live 4 protected 4
+rows 12 units 2 literal half 3 reversible half 1 live 8 protected 11
+9 rows, 4 units, 9 unit records, 9 adaptive records, all source checks passed
+7 rows, 2 units, 4 unit records, 7 adaptive records, all source checks passed
