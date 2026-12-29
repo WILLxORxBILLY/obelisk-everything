@@ -2607,6 +2607,36 @@ at p = 5 and p = 7.
 - No collision is known yet. By the Hilbert-Kamke reading of 16b, collisions should exist at
   large enough lengths, beyond the reach of these searches so far.
 
+## 25. The local-global picture at p = 7, and large searches (`b16_sample_large.py`, `b16_p7_sample_sym.py`, `b16_p11_sample_sym.py`)
+
+**25a. What the Hilbert-Kamke principle predicts (my reading of a known theorem).**
+- A collision of length m is a solution of the Hilbert-Kamke system: m unknowns whose power sums
+  1..6 take the values (m/7)·S_j(A).
+- Wooley (arXiv:2201.02699) proves the local-global principle for this system once the number of
+  unknowns is at least k(k+1). With k = 6 that is m >= 42.
+- Scale the short list up by t: the targets grow like t^j, the large-target regime of the
+  theorem. Then a length m >= 42 can be forced only by a local obstruction, a prime at which the
+  equations have no solution.
+- Check against the classification:
+  - the forced lengths from 42 up are 43, 50, 57 and 64, each excluded by a 2-adic argument
+    (2a, section 21);
+  - every other length from 42 up has a collision, except 47, where no test at 2, 3 or 7 finds
+    an obstruction.
+  - So the data agree with the principle.
+- Prediction: 47 has a collision, with a short list larger than the windows searched so far.
+- Below 42 the principle says nothing. The open lengths 23 to 40 may be places where it fails.
+- Not checked here: Wooley's hypotheses for these targets (local solvability at every prime,
+  and a nonsingular real solution).
+
+**25b. Large searches (running).**
+- p = 7, non-symmetric short lists with entries from 56 to 98, sampled and filtered (20a), with
+  a partner search by HiGHS for each: about 40 lists at 33, 34, 40 and 47, no partner.
+- p = 7, symmetric short lists with entries up to 280 at 26, 33, 34, 40 and 47 (all allowed by the
+  symmetric law). The partner search takes under a second when there is none.
+- p = 11, symmetric short lists with entries up to 176 at lengths the symmetric law allows (207 to
+  about 1,100). 511 lists so far at 207, 240, 300 and 350, no partner.
+- Logs: `b16_sample_large.jsonl`, `b16_p7_sample_sym.jsonl`, `b16_p11_sample_sym.jsonl`.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?

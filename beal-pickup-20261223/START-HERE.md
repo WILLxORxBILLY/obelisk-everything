@@ -100,6 +100,9 @@ then went down to the primitives of the theory. Three files carry the content:
   (`B16SevenFinal.lean`). Open at p = 7: 23, 24, 26, 30, 33, 34, 40, 47.
 - **p = 11** (24): one collision would make its forced set finite. Joint and symmetric joint
   searches built and validated; none found yet (300 to 450 undecided at 40 minutes each).
+- **Local-global picture** (25): Wooley's principle (m >= 42 at p = 7) predicts that lengths from
+  42 up are forced only by local obstructions. The data agree: 43, 50, 57 and 64 are 2-adic, and
+  47 is predicted to have a collision with a larger short list. Large samplers running.
 - **Not rooted in the primitives** (ROOTS.md):
   - B16, which is number theory on a supplied moment record;
   - B05 probabilities, which use a supplied measure (the measure-free form is section 13);

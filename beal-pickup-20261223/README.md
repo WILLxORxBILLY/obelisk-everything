@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `b16_sample_large.py`, `b16_p7_sample_sym.py`, `b16_p11_sample_sym.py` (and `.jsonl` logs): large sampled searches (section 25).
 - `b16_joint_p.py`, `b16_joint_sym.py`, `b16_p11_sym_joint.out`: joint searches for any prime; p = 11 (section 24).
 - `b16_joint.py`, `b16_joint_highs.py`, `b16_highs_run_K5.out`, `b16_highs_found.json`, `lean/Collision23.lean`, `lean/B16SevenFinal.lean`, `b16_highs_par.out`: the joint search, its collisions and the per-class Lean theorem (section 23).
 - `b16_local3c.py` (and `_validate.out`, `_K4.out`, `_p11.out`), `b16_soundness_p5.out`: 27 forced, the class-forcing lemma, prime powers (section 22).
