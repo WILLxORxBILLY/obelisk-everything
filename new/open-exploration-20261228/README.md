@@ -1,5 +1,7 @@
 # What recoverability can force
 
+**[Does knowing one can continue require continuing?](continuation/README.md)** [Universal stop and destructive reading](continuation/End.md) · [Lean](continuation/End.lean) · [Internal feedback](continuation/Fork.obl)
+
 **[Can the expression generate its own missing operation?](generation/README.md)** [Forced local use](generation/Local.md) · [Global obstruction](generation/Witness.md) · [Intrinsic profile program](generation/Profile.md) · [Actor generation](generation/Actors.md)
 
 **[Reachability without executable sums](sparse/README.md)** [Weakest conditions](sparse/Units.md) · [Unique required bits](sparse/Boundary.md) · [Minimum extension](sparse/Completion.md) · [All finite lattices](sparse/Lattice.md) · [Restored readings](sparse/Observations.md)

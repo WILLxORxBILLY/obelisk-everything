@@ -1,0 +1,40 @@
+# Two independent axes e=1 and c. The XOR sum u is 1+c.
+model Fork {
+ port [e,c]
+ compare = [[0,1],[1,0]]
+}
+u = turn(c,e)
+z = other(e,e)
+case states = [e,u,c,z]
+case step = [turn(c,e),turn(c,u),turn(c,c),turn(c,z)]
+case back = [turn(c,turn(c,e)),turn(c,turn(c,u)),turn(c,turn(c,c)),turn(c,turn(c,z))]
+# Supplied products by c in the dual numbers.
+case byc = [c,c,z,z]
+read live = [1,1,0,0]
+read direct = compare(e,byc)
+read present = compare(e,states)
+read effect = other(present,compare(e,step))
+read preserved = compare(c,step)
+read restored = [compare(e,back),compare(c,back)]
+read old = [present,compare(c,states)]
+prove force(live,1,direct,1)
+prove force(live,0,direct,0)
+prove force(live,1,effect,1)
+prove force(live,0,effect,0)
+prove force(live,1,preserved,1)
+prove force(live,0,preserved,0)
+prove force(live,1,compare(c,byc),0)
+prove force(live,0,compare(c,byc),0)
+prove covers(restored,old)
+refute covers(present,live)
+# Two complete futures at u after a round trip, and two at e.
+# The outcome labels are supplied by the path proof.
+case cut = [u,u,e,e]
+case midway = [turn(c,u),turn(c,u),turn(c,e),turn(c,e)]
+case again = [turn(c,turn(c,u)),turn(c,turn(c,u)),turn(c,turn(c,e)),turn(c,turn(c,e))]
+read knows = [compare(e,cut),compare(c,cut),compare(e,midway),compare(e,again),compare(c,again)]
+read endless = [1,0,1,0]
+prove force(compare(c,cut),1,endless,"free")
+prove force(compare(e,cut),1,endless,"free")
+prove force(compare(e,cut),0,endless,"free")
+refute covers(knows,endless)
