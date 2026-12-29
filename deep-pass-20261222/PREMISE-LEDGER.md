@@ -168,3 +168,11 @@ D7 asks any admitted selection for a fixed, specified tie-break; its requirement
   - repeats come only from P1, against D7 l.38 and F20 (N2-09).
 - With nothing supplied, execution is Free in many directions. Supply-free witnesses: the per-pair law; the shared-partner law; single acts; all-at-once turns; repeat rounds; once per pair of meanings.
 - Results that hold with their conditions: repeat rounds, equal weight on 126 of 126 connected starts with more than 3 meanings; once per pair of meanings, equal weight on 142 of 142 connected starts (`nothing_supplied_check.py`).
+
+## Curie's principle: what nothing supplied forces (Dec 29, `open-questions/CURIE.md`)
+
+- **"Supplies nothing" made exact.** A deterministic rule that commutes with every isomorphism of records. By a classical fact of finite model theory, on each finite record these are exactly the rules definable in first-order logic with no parameters. Unlike reading N, this builds in neither P1 nor P2.
+- **Forced (a theorem, not a reading):** every symmetry of a record extends to the next record, for every such rule. So symmetry never shrinks, and equal weight within symmetry classes holds at every step.
+- **Free:** everything beyond symmetry, including whether anything happens.
+- **The register's symmetry breakers:** D7's tie-break and F13's textual order, both supplied total orders.
+

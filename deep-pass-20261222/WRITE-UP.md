@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 94, 2026-12-28 (after the Dec 28 audits L1 to L5 and M1 to M5). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 95, 2026-12-29 (after the Dec 28 audits L1 to L5 and M1 to M5). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,12 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 95.** What "no adopted laws" forces: Curie's principle (`open-questions/CURIE.md`, `curie_check.py`).
+- "Supplies nothing" is made exact: a deterministic rule that commutes with every isomorphism of records. On a finite record these are exactly the rules first-order logic writes with no names (a classical fact, proved in the file).
+- Theorem: under any such rule every symmetry of a record extends to the next record, so symmetry never shrinks. Equal weight within symmetry classes is forced for ever, and a single act must be fixed by every symmetry.
+- D7's tie-break and F13's textual order are the register's own symmetry breakers. Everything beyond symmetry is Free.
+- Check: five rules that supply nothing keep every start symmetry in all 202 starts; a supplied lexicographic order breaks one in 188 of 194 symmetric starts.
 
 **Version 94.** What "no adopted laws" forces, read literally (`open-questions/NOTHING-SUPPLIED.md`, `nothing_supplied_check.py`).
 - Reading N, my statement of Billy's rule, says nothing may be supplied: no names, constants, orders, seeds, rosters or criteria.
