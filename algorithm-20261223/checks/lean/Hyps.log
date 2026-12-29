@@ -34,6 +34,8 @@ Comparison.L_cz ::
 Comparison.L_ex :: 
 Comparison.L_inj :: ∀ (c : ObeliskChain.ProdCo.Co), C.L x y z c = C.zero → c = ObeliskChain.ProdCo.cz ;; C.L x y z c = C.L x y z d
 Comparison.T_by_zero :: 
+Comparison.T_eq_iff :: 
+Comparison.T_eq_zero_iff :: 
 Comparison.T_invol :: 
 Comparison.T_linear :: 
 Comparison.T_ne_zero :: x ≠ C.zero
@@ -50,6 +52,7 @@ Comparison.add_three ::
 Comparison.add_zero :: 
 Comparison.braid_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y (C.T a v) = C.T a (C.T x v)
 Comparison.braid_works :: 
+Comparison.coeff_unique :: C.Ind2 u v ;; C.add (C.sm p u) (C.sm q v) = C.add (C.sm p' u) (C.sm q' v)
 Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
 Comparison.commutation_covers_iff :: 
 Comparison.compose_gates :: C.B d b = false
@@ -70,6 +73,7 @@ Comparison.four_name_theorem :: C.B d p = true ;; ∀ (v : V), ∃ l, (∀ (x : 
 Comparison.gates_commute_iff :: d ≠ C.zero ;; C.B d b = false ;; C.B d e = false
 Comparison.jacobi_dichotomy :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ x y, C.Ind2 x y ∧ C.B x y = false
 Comparison.length_filter_lt :: keep g0 = false ;; g0 ∈ l
+Comparison.lin2_zero :: C.Ind2 u v ;; C.add (C.sm c1 u) (C.sm c2 v) = C.zero
 Comparison.pair_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y' ;; F x y = C.add (C.sm c1 x) (C.sm c2 y)
 Comparison.pair_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y'
 Comparison.partner_characterization :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → (C.B t p ^^ C.B t' p) = c
@@ -85,10 +89,15 @@ Comparison.resid_fix :: C.B a p = false ;; C.B a d = false
 Comparison.resid_silent :: C.B d p = true
 Comparison.resid_sumList :: 
 Comparison.resid_zero :: 
+Comparison.rule7_complete :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.rule7_inj :: C.Ind2 u v ;; C.B u v = false ;; C.Ind2 u' v' ;; C.B u' v' = true ;; ∀ (x y : V), C.rule7 al be ga p0 q0 p1 q1 x y = C.rule7 al' be' ga' p0' q0' p1' q1' x y
+Comparison.rule7_productive :: 
+Comparison.rule7_turns :: 
 Comparison.seven_bits :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
 Comparison.silence_survives :: 
 Comparison.silent_commute :: C.B a x = false
 Comparison.sm_false :: 
+Comparison.sm_inj :: v ≠ C.zero ;; C.sm b v = C.sm b' v
 Comparison.sm_true :: 
 Comparison.sm_xor :: 
 Comparison.span2 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; y ≠ C.zero ;; x ≠ y ;; ∀ (a : V), C.B a x = false → C.B a y = false → C.B a v = false
@@ -125,6 +134,7 @@ Comparison.xx_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y
 Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F C.zero x = C.sm c x
 Comparison.zero_add' :: 
 Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
+Count7.count :: 
 JBlocks.adj_mem :: ObeliskChain.JAdj es x y
 JBlocks.cyc :: self.mem C a ;; self.mem C b ;; ObeliskChain.JAdj es a b ;; self.mem C w ;; w ≠ a ;; w ≠ b
 JBlocks.ent_keep :: ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y
