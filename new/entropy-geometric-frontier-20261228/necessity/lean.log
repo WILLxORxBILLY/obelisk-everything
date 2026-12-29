@@ -21,3 +21,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o A
 'TestAudit.support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TestAudit.all_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+1faeaa2b63c8f7c444f9d600e74a91b5394f7298a87058ea3600ad1eeb83125b  Sense.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Sense.olean Sense.lean
+'Sense.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sense.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

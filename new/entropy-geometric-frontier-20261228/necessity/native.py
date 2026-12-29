@@ -62,3 +62,4 @@ print(subprocess.check_output(['lean','--version'],text=True).strip())
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     check('Rows',Path(tmp))
     check('Oracle',Path(tmp))
+    check("Sensor",Path(tmp))

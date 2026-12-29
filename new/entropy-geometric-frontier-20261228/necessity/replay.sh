@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/necessity.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Live Clock Audit; do
+for file in Live Clock Audit Sense; do
   cp "$here/$file.lean" .
   file=${file##*/}
   sha256sum "$file.lean"
