@@ -558,6 +558,17 @@ The table said step 31's law is the known rule for asking charges silent to each
 - **So the law follows** (`law_from_asking`): take a full set of charges forced in a table, ask a question, keep a reply. If anything is left, what is forced is exactly what step 31's law gives. A reply against a forced one leaves nothing (`wrong_reply_empties`).
 - **For .obl's own words** (`Charges.words`, `charges_law`): the words of Obl.lean's charges, acting on tables over n wires (flip where the charge swaps, change the sign where it marks), obey the sign rules, for any n. So the law holds for them.
 
+## The price of order is forced
+
+Step 5 read the price of putting u before v as u₂·v₁: `change` of the mark of u and the swap of v. The table said that reading was not from .obl. It is forced (`../checks/Order.lean`, 5 theorems).
+
+- **A sign rule** is a price β of putting u before v that adds up in each charge, whose two orders differ exactly by otherness (β(u,v) + β(v,u) = other), and for which the swap and the mark are questions.
+- **On one pair it is u₂·v₁ or u₁·v₂** (`price_one_pair`). The two differ only by the sign of J (`relabel_J`).
+- **On any number of wires** every sign rule gives the same questions as .obl's own change (`own_forced`). Each is .obl's `left` up to giving each word a sign (`rule_is_left`). `left` is one (`left_is_rule`).
+- **`word` has this sign**: .obl's words on tables compose with exactly `left` (`Charges.words` in `../checks/Law.lean`).
+
+So which charges are questions, and the sign of every product, follow from otherness alone, up to naming signs.
+
 ## What could not be written in .obl
 
 - Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.

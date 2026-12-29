@@ -10,7 +10,7 @@ Not all of this text has the same root. This table says which part has what.
 
 | Steps | Root in .obl | What is not from .obl |
 |---|---|---|
-| 1 to 5 | F1 to F9; the words `other`, `change`, `word` | That a price of order is read as `change`. The rule of `word` has the same product in its sign |
+| 1 to 5 | F1 to F9; the words `other`, `change`, `word`. Since Dec 29 the price of order is forced: any sign rule that adds up, whose two orders differ by otherness, with the swap and the mark as questions, is `left` (u₂·v₁, `change` of the mark of u and the swap of v) up to the signs of words, and it fixes the questions; `word` composes with exactly this sign (`checks/Order.lean`, `checks/Law.lean`) | |
 | 6 | F18 and F19; `turn`, `braid` | |
 | 8 | F15 and F16; `covers`, `force` | |
 | 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean`. Since Dec 28: distance is a theorem of the cone's form, kept by turns and evidence, with the triangle inequality (`checks/Distance.lean`); the region of a record of any size (same file); a state is other to its own copy exactly when it is not forced (`obl/54-Copy`); step 9 through a record of any size (`checks/RecordTurn.lean`); step 16's count of arrangements (`checks/Arrangements.lean`) | |
@@ -67,6 +67,8 @@ Write each charge as a swap and a mark. To join u and v, move the mark of u past
 So `change` is what one order costs, and otherness is the difference between the two orders. **Two things are other exactly when their order matters.** Step 1 has come back as a result.
 
 The charge of the joined step is the same in both orders. Only one sign differs, and only when the two are other. [`orders_differ_by_one_sign`]
+
+**The price is forced** (Dec 29; `checks/Order.lean`). Take any price β of putting u before v that adds up in each charge, whose two orders differ exactly by otherness, and for which the swap and the mark are questions. On one pair it is u₂·v₁ or u₁·v₂ [`price_one_pair`], and these differ only by the sign of J [`relabel_J`]. On any number of wires it gives the same questions as the own change [`own_forced`], and it is u₂·v₁ added over the wires, up to giving each word a sign [`rule_is_left`]. So reading the price as `change` is not a choice. `word` composes with exactly this sign [`Charges.words` in `checks/Law.lean`].
 
 ## 6. The turn
 
