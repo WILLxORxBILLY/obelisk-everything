@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`4157d663…`), after `checks/ellis/computed/fix_stand.pl` (read first) was run here on `28dea3c7…`; the result matches. It was written at Billy's "Force what stands".
+- The report matches the sha256 the Ellis session gave (`57451f1d…`), after `checks/ellis/computed/fix_stand.pl` and `fix_stand_2.pl` (read first) were run here on `28dea3c7…`; the result matches. It was written at Billy's "Force what stands".
 - Lean: `checks/EllisStand.lean` (Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtythird/` holds `E1_law_by_twos.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 4 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/find.lean` (read first) was run here with `lean --run` and printed 13, 77 and 3,470 items at depths 1 to 3, with `[r2, [r4, r3]]` first.
@@ -91,7 +91,7 @@ This is a formulation, and not the bare register. Let every two fire whose count
 - Lean 4.15.0, Mathlib v4.15.0. One file, `Stand.lean`, 5 theorems, no gaps, only standard axioms. The first two hold for every net, with any number of start items.
 - One `.obl` file, 4 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program counts the row of five: 13, 77 and 3,470 items up to sign at depths 1, 2 and 3, if the law counts.
-- Section 3 is my sorting of the reports. I did not run the older proofs again. The framework session's last full rerun was before run 30.
+- Section 3 is my sorting of the reports. The framework session ran all saved files again on Dec 29, with those of runs 1 to 33 among them: 462 checks passed and none failed (`NEXT.md`). That covers the files, and not the sentences of the older reports.
 - Decision 4 was read at its source (`NEW-RESULTS.md`, 14o). F18, F19 and steps 78, 82 and 95 were read, and not rerun.
 
 | File | Holds |
