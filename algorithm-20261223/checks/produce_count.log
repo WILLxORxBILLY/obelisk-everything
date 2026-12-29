@@ -1,0 +1,9 @@
+seven-bit rules: 128 | distinct as functions: 128 | each respects every turn: True
+productive (some value other than 0 and both inputs): 56
+cyclically cancelling, all 128: [(0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 1)] | among the productive: [(0, 0, 0, 0, 0, 1, 1)] (produce = (0,0,0,0,0,1,1))
+fixed readers, cyclic sums at (A,A,B) then (A,A,C) equal to 0: 56 -> 16 -> 6 [(0, 0, 0, 0, 0, 1, 1), (0, 0, 0, 1, 1, 0, 0), (0, 0, 0, 1, 1, 1, 1), (1, 0, 0, 0, 0, 1, 1), (1, 0, 0, 1, 1, 0, 0), (1, 0, 0, 1, 1, 1, 1)]
+terminal silence with A and B on (A C), ((A A) A), (B (C A)): 56 -> 16 -> 4 -> 1 [(0, 0, 0, 0, 0, 1, 1)]
+fixed readers, cyclic sum zero: 56 -> 16 -> 6
+fixed readers, three nested returns equal: 56 -> 12 -> 2
+fixed readers, readers A, B see equal bits on the three returns: 56 -> 12 -> 6
+fixed readers, readers A, B see the cyclic sum silent: 56 -> 16 -> 10
