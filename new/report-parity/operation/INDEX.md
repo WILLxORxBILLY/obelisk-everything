@@ -23,3 +23,31 @@ Run `python3 -IB verify.py /path/to/lean Fair` with Lean 4.36.0 and Python 3.10 
 [Only one independent choice remains](LAST.md) · [Last.lean](Last.lean) · [Prefix.lean](Prefix.lean) · [3](logs/Last.log) and [5](logs/Prefix.log) reports · [replay](logs/all.txt). [Finite elimination](rank.py) · [44 gates](logs/rank.txt) · [proof generator and recipe check](prove_rank.py). [Last.obl](native/Last.obl) · [replay and reversal controls](native/last.py) · [results](native/last.log). The [native runner](native_replay.py) now covers all three examples.
 
 [Every individual is one act away](READY.md) · [Immediate.lean](Immediate.lean) · [Ready.lean](Ready.lean) · [6](logs/Immediate.log) and [6](logs/Ready.log) reports. The bound of seven and the two orders at every stage from 44 are formal. Uniform growth is a hand consequence.
+
+## Combined replay and receipts
+
+[Fresh isolated Lean run](logs/all.txt) · [fresh dictionary and three native runs](logs/native.txt) · [branch snapshot](BRANCHES.tsv). Python 3.12.14 and Lean 4.36.0. All 24 modules compiled with warnings as errors. The 184 dependency reports comprise 96 from this study and 88 from the pinned predecessors. No placeholder dependencies. All reports are empty or restricted to `propext`, `Classical.choice` and `Quot.sound`. The three separate native replays passed 48 judgments and rejected 48 individual reversals, with 175 additional Lean reports including the Sync bridge. The stand-in compiler build, missing unused import and scope of the exported checks are described [above](#native-checks). In particular, the infinite statements use Lean, and the size lower bounds and geometric identifications use the cited hand arguments.
+
+From this directory with the starting Git commit available, Lean 4.36 on PATH and the [archived build](../FIRST-SESSION.md) as the binary, the following checks exit zero.
+
+```sh
+set -eo pipefail
+python3 -IB verify.py "$(command -v lean)" | diff -u logs/all.txt -
+python3 -IB certificate.py
+python3 -IB pairs.py | diff -u logs/pairs.txt -
+python3 -IB rank.py | diff -u logs/rank.txt -
+python3 -IB prove_rank.py
+python3 -IB native_replay.py /path/to/obelisk-lang | diff -u logs/native.txt -
+```
+
+All seven increments were pushed individually to `codex/report-parity-20261228-24d3d68`, starting from `9f3354cfac913542a8dd9eb8fe0f952d71b1e78e`. The closing index commit records the receipts below.
+
+| Commit | Result |
+|---|---|
+| [b765c45cc8453c59f2b00972148e88394c353668](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b765c45cc8453c59f2b00972148e88394c353668) | Permission, exhaustive histories and eventual positive evidence |
+| [47652d2006834a63ed2b79d75721e5eb296bc692](https://github.com/WILLxORxBILLY/obelisk-everything/commit/47652d2006834a63ed2b79d75721e5eb296bc692) | Synchronized infinite histories and recurring participation, five-role native check |
+| [449725bd2521ff6e3ee623d02940676493349d86](https://github.com/WILLxORxBILLY/obelisk-everything/commit/449725bd2521ff6e3ee623d02940676493349d86) | Full coverage on ten positions and the size bounds |
+| [e941a65b7415b35703efea98b47dd358ae5415cc](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e941a65b7415b35703efea98b47dd358ae5415cc) | First-act criterion and failure of any reader of the performed positive history |
+| [8d2371f26463df71088ef8eac6237f5afe05140c](https://github.com/WILLxORxBILLY/obelisk-everything/commit/8d2371f26463df71088ef8eac6237f5afe05140c) | Sharp cost of a distinguishing history with product reuse |
+| [4d389d515d4fa46563011d2fe49f0a3a4bb85268](https://github.com/WILLxORxBILLY/obelisk-everything/commit/4d389d515d4fa46563011d2fe49f0a3a4bb85268) | Optimal 44-act prefix, exact residual ambiguity and native checks |
+| [f05fc53f8395326436b03c3fddce240b0ec64389](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f05fc53f8395326436b03c3fddce240b0ec64389) | Seven decisive partners already present for every individual at every stage from 44 |
