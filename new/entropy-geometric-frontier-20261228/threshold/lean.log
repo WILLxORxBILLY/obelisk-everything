@@ -15,3 +15,20 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'Components.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Components.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+1e5bf726b5ea06dc5bf201f9975bdb9d247839ecd9d53713e976da20d2ef1ea0  Counts.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Counts.olean Counts.lean
+'Counts.residue' depends on axioms: [propext, Quot.sound]
+'Counts.even_of_census' depends on axioms: [propext, Quot.sound]
+'Counts.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.split_of_census' depends on axioms: [propext]
+'Counts.sum_even' depends on axioms: [propext, Quot.sound]
+'Counts.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.ordered_odd_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.prime_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.scale' depends on axioms: [propext]
+'Counts.odd_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.double_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.census_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
