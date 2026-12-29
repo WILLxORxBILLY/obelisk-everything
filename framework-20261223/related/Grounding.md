@@ -12,7 +12,7 @@ Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked
 4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
 5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
 6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
-7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L). Billy settled it on Dec 29: whether two things are compared depends on those two only. Then nothing can be withheld, from any start (Run M).
 8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
 
 The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
@@ -478,6 +478,19 @@ Billy, Dec 29: "Yes, require it". I had told Billy that this stops a rule from i
 5. *Supplied:* which of these to adopt. The chain records "no priority" as P2, but P2 says more than "nobody is singled out" (step 79).
 
 **Outcome.** Force. The demand is too weak by itself.
+
+### Run M. Whether two things are compared depends on those two only
+
+Billy, Dec 29: "Yes, only those two". This is the first way of Run L, item 3.
+
+**Report.**
+1. *Forced,* with decisions 1 (something happens), 3 (no names) and 4 (the rule reads meanings): every two others may be compared, whatever else is there. Nothing is withheld, and there is always a next comparison. [Lean, every frame and start: `OnlyThoseTwo.lean`; `.obl`: `35_only_those_two.obl`]
+2. *No longer supplied:* that who went first shuts nothing out. Runs I to L adopted it. It follows from "only those two" alone. [Lean: `order_shuts_nothing`]
+3. *Each premise is needed.* Take one away, and some rule leaves a comparison out. [Lean: `without_names`, `without_meaning`, `without_acts`; Run L for "only those two"]
+4. *Still open:* which comparison comes next. A run can put an allowed comparison off for ever. [Lean: `can_be_put_off`]
+5. *What Runs I to K are now.* They say what a rule could do if a formulation lets it look around.
+
+**Outcome.** Force. Complete.
 
 ---
 
