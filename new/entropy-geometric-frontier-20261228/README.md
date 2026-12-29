@@ -14,6 +14,8 @@
 
 **The missing obligation** · [Can Obelisk force the 293 tests?](obligation/README.md) · [24-page proof](obligation/Obligation.pdf) · [Eight-test obstruction](obligation/pairs/README.md) · [Verification](obligation/Replay.md)
 
+**Operational necessity** · [What would make 512 to one necessary?](necessity/README.md) · [21-page proof](necessity/Necessity.pdf) · [Evidence protection](necessity/robust/README.md) · [Inspection thresholds](necessity/physical/README.md) · [Verification](necessity/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

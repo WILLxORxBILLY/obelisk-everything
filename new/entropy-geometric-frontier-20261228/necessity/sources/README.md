@@ -13,6 +13,12 @@
 
 These references concern the scope of the stated tasks. The proofs below are independent of the numerical and historical claims on those branches.
 
+### Two later branch updates
+
+The [second snapshot](../heads-final.txt) records two advances by the time of verification. The [fresh contact result](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6bbd32ebc81cd56094c8c0254668a35af5eada3d/new/open-exploration-20261228/existence/Fresh.md#L5-L10) restricts each next contact to a comparison just made positive. Its [first-send theorem](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6bbd32ebc81cd56094c8c0254668a35af5eada3d/new/open-exploration-20261228/existence/First.md#L5-L14) distinguishes an operating record that has to support all first choices from a mechanism already committed to one. That experiment concerns a moving comparison graph. In the packet experiment a requirement that every counted command physically move the case would itself exclude the proposed ratio. The only moves alternate flats and profiles, giving exactly half the return to each side. Even erasing just the idle ticks of the exact controller yields that result on the reduced clock.
+
+The [direct-product continuation](https://github.com/WILLxORxBILLY/obelisk-everything/blob/39e48f9b0e5a2b870defb5d035427141f053026f/new/report-parity/direct/REUSE.md#L1-L12) relates agreement of derivation readings to the existence of arbitrarily deep representatives under a carrying hypothesis. Repeating a representative to arbitrary depth gives no relative visitation rates between the packet's finished histories.
+
 ## Prefix cancellation has an exact obstruction on the packet
 
 Grant the [reversible packet extension](../../execution/README.md#the-intervention-and-the-autonomous-tick). Fix a memory value. The manual actors act transitively on the physical states and each actor is idle somewhere. Let $V$ be **any** function of the present physical state. It can even be the entire future response to requests from that state. Write $xw$ for applying a word $w$ at $x$.
