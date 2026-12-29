@@ -150,3 +150,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [Exactly what positive contexts can tell apart](before/DOMAIN.md)
 
 [Sharp finite test for uniform XOR answers](before/THREE.md)
+
+[Uniform multiplicities and the classification of positive closure](before/GEOMETRY.md) · [Lean scope](before/ORBIT.md)

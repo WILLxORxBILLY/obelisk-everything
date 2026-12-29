@@ -25,3 +25,5 @@ The comparison algebra uses [F1–F8](../../../1-obl-language/20261222-repo-obel
 [Permission alone](DOMAIN.md) distinguishes exactly the present rows. This statement quantifies over placing legal trees in arbitrary larger positive constructions, even many times. Repeating the question over every possible one-probe extension distinguishes exactly the odd occurrences.
 
 [Three probes suffice](THREE.md) for the extension theorem on every finite starting table. On tables with zero or one independent invisible parity, one or two probes suffice respectively.
+
+[Positive geometry](GEOMETRY.md) gives the full finite classification. For a connected start with an edge, each attained row has exactly the same number of attainable parities. This is either all parities giving that row or exactly half. A missing row that even charge would permit forces a representation by pairs of sites. [Lean](ORBIT.md) covers the orbit and uniformity argument. The bound and classification are paper proofs.

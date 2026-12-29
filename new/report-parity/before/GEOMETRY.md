@@ -1,0 +1,196 @@
+# What positive comparisons can make
+
+A symmetric comparison table with zero diagonal determines a space of profiles. It also determines a usually smaller set of profiles attained by starting items and finite trees of **positive** comparisons. The distinction can already be seen on the path with four starting items. There are fifteen nonzero profiles, ten attainable.
+
+Here are three sharper conclusions for one finite connected start with an edge.
+
+* Every nonzero profile is attained exactly when sums of **two** distinct mutually silent attained profiles are attained. Restrict the target to profiles admitting a charged expression and the corresponding test uses **three** independent mutually silent attained profiles. The first failures occur at four and six starting items, respectively.
+* Count which starting items occur an odd number of times in a tree. Every attained profile has the **same number** of attainable such parities. They form one translate of a subspace calculable directly from the start.
+* Among **all** parities over any attained profile, the attainable fraction is **one or one half**. One way to lose half is that charge rules out the others. The only way to lose half even among the charged parities has a precise geometry. After dividing out the translations preserving the attainable set, it consists of two-element subsets of $4m$ points, $m\ge 2$, inside the space of even subsets. Seven starting items suffice and are necessary for that obstruction.
+* A single missing charge-compatible profile forces the entire [pair geometry](#complete-classification-of-missing-compatible-profiles) on seven or at least nine sites.
+
+These are statements about possible finite expressions. In particular, the silent sums in the first test are mathematical targets. The test never authorizes firing a silent pair. No preservation requirement, run order, sign reader or assumption that expressions with one profile are identical enters the arguments.
+
+## Two spaces and two sets
+
+Number the starting **positions** from $1$ to $n$. Let $D$ be the binary comparison matrix. In the formal parity space $V=\mathbb F_2^n$, position $i$ has vector $e_i$. Each expression has a vector obtained by adding its leaves. The comparison of two expressions expands to
+
+$$B(v,w)=v^\top D w.$$
+
+Thus the answers to the starting tests are $\pi(v)=Dv$. They determine every comparison with any other expression on this start. Conversely a changed entry is witnessed by that very starting test. The profile space is
+
+$$P=\operatorname{im} D\simeq V/R,\qquad R=\ker D.$$
+
+The induced alternating form on $P$ is nondegenerate by definition of $R$. Its dimension $d$ is even. Splitting off one positive pair and passing to its orthogonal complement proves this by induction. The unrestricted comparison grammar can express every parity by finite sums, including zero by repeating a leaf. This is the span calculation.
+
+For the positive construction grammar let $S$ be the least set containing the $e_i$ and closed under $u+v$ whenever $u,v\in S$ and $B(u,v)=1$. Write $T=\pi(S)$. These are exactly the attainable parities and profiles, including the start, by induction on trees and on closure steps. Both span their respective spaces. An output of a positive pair compares positively with both inputs, so it never has zero profile. In a connected start with an edge every seed itself also has a positive construction of the same parity, since $(u+v)+v=u$ when $B(u,v)=1$.
+
+For a disconnected table, the components are orthogonal, positive products stay within a component, and the attainable sets are unions of the component sets. Isolated seeds have zero profile and never enter a positive product. All results below concern one component with an edge. With infinitely many positions, individual expressions still have finite support. The numerical bounds and classification below assume a finite component.
+
+The unique quadratic form on **formal parities** taking value one on each seed with polar form $B$ is
+
+$$q(v)=\sum_i v_i+\sum_{i<j}D_{ij}v_i v_j.$$
+
+Indeed $q(v+w)=q(v)+q(w)+B(v,w)$, which also fixes the values on all sums. This formula gives $q(s)=1$ on $S$ by induction. On $R$ it is linear. Write $R_0=\{r\in R:q(r)=0\}$. Charge descends to profiles exactly when $R_0=R$. If it does not descend, adding any radical vector of charge one toggles charge within every profile. Call a **nonzero** profile compatible if it has a lift of charge one. This is a necessary condition for attainment.
+
+More generally, a linear representation of the seeds preserving all the comparisons has kernel $K\le R$ on their formal span. Every such subspace works by using the induced form on $V/K$. The seed charge descends exactly when $K\le R_0$. This describes linear possibilities. It imposes no equivalence on ordered trees or on arbitrary readings.
+
+## One orbit and a uniform count
+
+Write $\tau_a(v)=v+B(v,a)a$. Direct substitution gives $\tau_a^2=1$ and preservation of $B$. Let $G$ be generated by the turns $\tau_{e_i}$ of the **starting** positions. The set $S$ is exactly the union of their seed orbits. Indeed $S$ is stable under each generator. Conversely, for $s=g e_i$ in the union, $\tau_s=g\tau_{e_i}g^{-1}$ lies in $G$, so this union is closed under positive sums. Along an edge $a,b$ we have $\tau_a\tau_b(a)=b$. Connectivity therefore gives just one orbit. The graph on $S$ with edges at positive comparisons is connected too, since every new output meets its makers.
+
+The group fixes $R$ pointwise. Define the translation stabilizer
+
+$$H=\{r\in R:S+r=S\}.$$
+
+It is a subspace of $R_0$, by charge conservation. If $s,s+r\in S$ for $r\in R$, move $s$ to any other $t\in S$ by an element of $G$. This carries $s+r$ to $t+r$. Hence $r\in H$. In particular, for **every** $K\le R$,
+
+$$S\cap(s+K)=s+(K\cap H),\qquad s\in S.$$
+
+This is an exact count for every supplied linear dependency space. For $K=R$, each attained profile thus has $|H|$ attainable parities, versus $|R_0|$ charged parities. The count concerns leaf multiplicities modulo two. Arbitrarily many different trees can have one parity.
+
+## Which profiles are missing?
+
+Work in $P$, using $B$ also for its induced form. The following tests use only $T$ and this form.
+
+1. **All nonzero profiles.** Require $a+b\in T$ for all distinct $a,b\in T$ with $B(a,b)=0$.
+2. **All compatible profiles.** Require $a+b+c\in T$ for all linearly independent pairwise orthogonal $a,b,c\in T$.
+
+Each test is necessary for the named coverage. For the second, any three orthogonal charged lifts add to a charged lift, and independence excludes zero.
+
+For sufficiency, express a target profile as the sum of profiles of elements of $S$, using as few summands as possible. In the second case minimize among expressions whose formal sum has charge one. Such an expression exists since the seeds span $V$. A positive pair could be merged without changing the sum, so all terms are orthogonal. Two equal profiles could be cancelled since their lifts sum to an element of $R_0$. Thus the profiles are distinct.
+
+For the first test any two remaining terms could be replaced by a single attainable lift of their profile sum. Minimality leaves just one. In the second test the number of summands is odd. If there are at least three, some triple has nonzero sum. For three this is the target itself. For more, fixing two and varying the third gives distinct sums. The triple is independent because its profiles are distinct and nonzero with nonzero sum. Replacing it by an attainable lift changes the formal sum by an element of $R_0$, again contradicting minimality.
+
+An orthogonal independent family in $P$ has size at most $d/2$ since its span lies in its orthogonal complement. Consequently the first failure requires rank at least four and the second at least six.
+
+## The one missing bit in a fibre
+
+We prove that $[R_0:H]\le 2$ and classify equality. This argument is independent of the external orbit classification quoted by the historical sources below.
+
+Pass to $V/H$. Both $B$ and $q$ descend. Write $V,S,R,R_0$ temporarily for the reduced objects. The image of $S$ still spans, has connected positive graph, and is closed under positive sums. **Two of its elements with the same profile are equal** by the uniform count. The reduced $R_0$ is the original $R_0/H$.
+
+Suppose $0\ne r\in R_0$. Choose a shortest expression $r=u_1+\cdots+u_k$ with $u_i\in S$. The terms are distinct and pairwise orthogonal as before. Charge makes $k$ even, and $k=2$ is excluded by profile injectivity. Thus $k\ge4$.
+
+**Possible comparisons with the summands.** For $s\in S$ put $I(s)=\{i:B(s,u_i)=1\}$. Its size is even since $r$ is radical. It is at most two. Otherwise replace two met summands $u_i,u_j$ by $u_i+s,u_j+s$. The sum is unchanged and the new terms are in $S$. The first new term meets a third old one, permitting a shorter expression. This argument works for any minimum expression of $r$.
+
+Thus $I(s)$ is empty or an edge on the $k$ indices. Call $s$ a lift of that edge in the latter case. Every index occurs since $u_i$ is nonsilent and $S$ spans. Lifts of disjoint edges are orthogonal, since their positive sum would meet four indices. Edges $ij,jh$ force $ih$. Take lifts and if necessary add $u_j$ to the first, preserving its edge and toggling the mutual comparison. Their positive sum lifts $ih$. The realized edges therefore form disjoint complete graphs.
+
+**Empty comparison sets.** For $I(v)=\varnothing$ let $L(v)$ be the edges with some lift meeting $v$. Two edges in $L(v)$ cannot be disjoint. If they were, add a witnessing lift of each edge to both its endpoint summands in the expression for $r$. The four changed terms are all attainable. This is another minimum expression, now met at four indices by $v$.
+
+Every such $L(v)$ is nonempty. Otherwise $v$ is orthogonal to all edge lifts and also to any empty-set $w$ with $L(w)$ nonempty. Indeed if $s$ is a lift meeting $w$, then $s+w$ is another lift and $v$ is orthogonal to both. This would disconnect the positive graph of $S$. Each $L(v)$ lies in one complete component. Two empty-set elements assigned to different components cannot meet, since their sum would have witnesses on disjoint edges in both components. Together with orthogonality of disjoint lifts this implies just one component by connectivity of $S$. All edges are present.
+
+Take $ij\in L(v)$ with witness $s$. For $h$ outside $i,j$, take a lift $t$ of $ih$ and add $u_i$ if necessary so $t$ meets $s$. This adjustment preserves comparison with $v$. Either $t$ or $s+t$ meets $v$, so $ih$ or $jh$ belongs to $L(v)$. Hence $L(v)$ touches every vertex. A pairwise intersecting family of edges on at least four vertices touching them all is a full star. Indeed two intersecting edges and any edge avoiding their common vertex force the family into a triangle.
+
+In fact **every** lift of an edge through the centre $i$ meets $v$. For a lift $t$ of $ij$ take a witness $s$ of $ih$ with $h\ne i,j$. Adjust $s$ by $u_i$ if needed to meet $t$. Then $s+t$ is a lift of $jh$, outside the star, so $t$ meets $v$.
+
+Two empty-set elements cannot meet each other. Their sum would have empty comparison set with the summands and its $L$ would be the symmetric difference of the two stars. This would be empty or would contain disjoint edges. Consequently $v$ agrees with $u_i$ on all of $S$ and is $u_i$ by spanning and profile injectivity.
+
+**Recovering the whole geometry.** Each edge $ij$ has exactly four lifts. Starting from one lift $s$ we can add either or both of $u_i,u_j$ by positive sums. Given another lift $t$, adjust it by $u_i$ if needed to meet $s$. Their sum is an empty-set element, hence some $u_\ell$, and $\ell$ must be $i$ or $j$ since the sum meets $s$.
+
+Choose one lift $p_j$ of $1j$ for each $j>1$. The $u_i,p_j$ span $V$, since adjusted sums of star lifts supply a lift of every remaining edge. The $u_i$ are independent. Pairing a relation with the $p_j$ makes its coefficients equal and their sum with all coefficients one gives $r\ne0$. The $p_j$ are independent modulo the span of the $u_i$ by their comparison sets. A radical vector has no $p_j$ coefficients and has all $u_i$ coefficients equal. Thus $R=R_0=\langle r\rangle$ and the reduced dimension is $2k-1$.
+
+Adjust $p_j$ for $j>2$ by $u_1$ so it meets $p_2$. For distinct $j,h>2$, $p_j+p_2$ lifts $2j$ and is orthogonal to $p_h$, so $p_j$ meets $p_h$. On the $2k$ points $(i,0),(i,1)$ map $u_i$ to the pair within block $i$ and $p_j$ to the pair $(1,0),(j,0)$. These edges form a spanning tree, hence a basis of even subsets under symmetric difference. Pairings agree with intersection parity. Charge agrees with half the subset size modulo two, since the polar form and basis values agree. The four lifts of each edge and the within-block pairs give **all** pairs.
+
+Here $2k$ is a multiple of four at least eight. Conversely on that many points the radical in even subsets consists of zero and the full set. The latter has charge zero and sends pairs to complements, which are too large to be pairs. This proves the claimed half case in both directions and gives the lower bound of seven starting positions. Restoring the quotient by $H$ finishes the proof.
+
+**Consequently $[R:H]\le 2$ even before filtering by charge.** If $H=R_0$ this follows from linearity of $q$ on $R$. If $H<R_0$, the proof gave $R/H=R_0/H$, so $R=R_0$. The two possible losses of a bit can never occur together. For any supplied kernel $K\le R$, every attained class modulo $K$ likewise has either $|K|$ or $|K|/2$ attainable parities, according as $K\le H$ or otherwise.
+
+**A criterion on the starting table alone.** We have $H<R_0$ exactly when the positions can be represented by edges of a connected graph on $d+2=4m\ge8$ sites, comparing positively precisely at one shared endpoint. Repeated copies of an edge are allowed and compare silently to each other. Necessity follows by taking the images of the seeds in the reduced geometry. They span the even subsets, so their graph is connected. Conversely send each seed to its edge. This linear map onto even subsets preserves comparison and charge, and sends every attainable parity to a pair. A preimage of the full set belongs to $R_0$ but translates pairs to larger complements, so lies outside $H$. In fact $H$ is exactly the kernel of this map. Any element of $H$ maps into the radical and cannot map to the full set. The kernel has index two in $R$ by surjectivity onto the even subsets, proving equality by the bound.
+
+## Sharp examples and all first failures
+
+Take a tree on $n+1$ sites. Use its $n$ edges as starting positions, comparing positively exactly when edges share one endpoint. In graph terminology the start is the line graph of the tree. As above, identify formal parities with even subsets of the sites. The radical is trivial for odd site count and generated by the full set for even site count, since a subset orthogonal to every pair has constant membership. The attainable parities are exactly the pairs. Joining along a path makes every pair, and positive addition of pairs stays in pairs.
+
+| Starting positions | Rank | Attained parities | Charged nonsilent parities | Attained profiles | Compatible profiles | Nonzero profiles |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 6 | 6 | 3 | 3 | 3 |
+| 4 | 4 | 10 | 10 | 10 | 10 | 15 |
+| 5 | 4 | 15 | 15 | 15 | 15 | 15 |
+| 6 | 6 | 21 | 28 | 21 | 28 | 63 |
+| 7 | 6 | 28 | 56 | 28 | 28 | 63 |
+| 9 | 8 | 45 | 255 | 45 | 255 | 255 |
+
+At four positions, disjoint pairs have a missing sum of weight four. At six, three disjoint pairs have a missing sum of weight six even though it is charged. At seven the same weight-six sum now has the profile of its complementary pair. This is the first half case among charged parities. At nine the full set has charge one, so **every** nonzero profile is compatible, yet only 45 of 255 occur. Failure of charge to descend is insufficient for full coverage.
+
+These tree examples exhaust the starts of minimum size for each of the three obstructions. For seven with $H<R_0$, the reduced dimension bound forces $H=0$ and eight sites. In the geometry proved above the original independent seeds are a basis of pairs. Such edges form a tree, since any cycle sums to zero.
+
+For the other two claims, let $n=2k$ with $k=2$ or $3$. Suppose the corresponding profile test fails. Rank is $n$ by the lower bounds, so identify profiles with parities. Choose $k$ independent orthogonal $u_i\in S$ with missing sum $r$. Their span is its own orthogonal complement. As above record $I(s)$, the indices met by $s\in S$.
+
+* An empty set forces $s=u_i$ for some $i$. Indeed charge requires an odd sum of the $u_i$, and the only possible triple is missing. For $k=3$ no $s$ can meet all three. Adding all three successively to $s$ and then meeting $s$ again would give $r$.
+* A two-index set $ij$ has exactly four lifts if present. Toggling either endpoint is possible. Two lifts differ by a sum of $u_\ell$ since they have equal comparisons with the $u_i$. On such a difference, equality of charges requires an even number of indices outside $ij$, hence none.
+* A singleton $i$ has exactly two lifts if present. Again we can toggle $u_i$. Any further lift must also toggle both other indices by charge, possible only for $k=3$. Adjust the $i$ coordinate to make the difference exactly $r$. The two lifts would then meet and give $r$.
+
+The two-index sets form disjoint complete graphs on the indices by the shared-index adjustment used earlier. If a singleton occurs at one vertex it occurs throughout its component, by combining its lift with a lift of an incident edge after adjusting their common index. There is only one component. Indeed lifts supported in different components cannot meet. Two singletons meeting would make a connecting edge, and a singleton meeting a disjoint edge would give three indices. The empty-set lifts $u_i$ meet only lifts in their own component, so multiple components contradict connectivity of $S$.
+
+A singleton must occur since the comparison patterns span all $k$ bits by nondegeneracy. Choose lifts $p_i$ of each singleton. For distinct $i,j$ we have $B(p_i,p_j)=1$. To see this, combine a lift of $ij$ with $p_i$ after adjustment to obtain a lift of $j$ meeting $p_i$. Both lifts of $j$ have the same comparison with $p_i$. Thus $u_i,p_i$ give a basis realized by disjoint pairs $u_i$ and edges $p_i$ from an extra site to one endpoint of each pair. The listed lifts give exactly all pairs. The original seeds form a basis of pairs, hence again a tree.
+
+For named positions the number of these first failures is $(n+1)^{n-2}$, giving **25, 2401, 32768** for $n=4,6,7$. Indeed a tree with labelled edges can be reconstructed up to site names from the comparison table. Maximal cliques of size at least two give its non-leaf sites, since three pairwise incident edges in a tree have one common endpoint. Supply leaf sites to fill the missing endpoints of each edge. No nonidentity site permutation fixes every edge of a connected tree with at least two edges. Thus Cayley's $(n+1)^{n-1}$ trees on named sites, times $n!$ edge labellings, count each table $(n+1)!$ times.
+
+## How the source claims fit together
+
+For the first two groups of references use `8132b39cfe7a5cbd29a19d5d509f929279c00157`. The file names and line numbers refer to that snapshot.
+
+**Original specification.** Under `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`, each `Fj` below refers to `Fj/text.md`.
+
+* `F2` lines 3–10 give the comparison table and witnessed positivity. `F4` lines 3–16 allow unrestricted recursive queries. The fourth entry in `F5` lines 3–11 is `[A,A]`, the zero query of `F6` line 3. Thus the four queries on one positive pair include a silent sum. Positive production on the same pair reaches just the three nonzero profiles.
+* `F7` lines 3–15 identify the row span, with a finite-rank caveat. `F8` lines 3–5 and 18–25 justify comparison by evaluation on generators. The source's $V$ there is our $P$. The formal parity space here retains separate coordinates even when starting profiles coincide.
+* `F13` lines 5–26 distinguish equal profiles from derivations, including the same two-step return used above. `F18` lines 2–6 and 22 and `F19` lines 2–11 establish transformations and conjugation and leave execution subject to admissibility. None of these equalities stipulates erasure of a derivation.
+
+**Framework.** Under `framework-20261223/` the following passages separate different actor sets and different hypotheses.
+
+* `CHAIN.md` lines 49–50 discuss the full set of symplectic turns. Restricting to generated actors can change the group. On the tree examples an edge turn simply exchanges its endpoints, hence the generated action preserves subset size before projection. For five sites it has a ten-element orbit in fifteen nonzero profiles.
+* `CHAIN.md` lines 119–129 qualify universal positive firing by the pair-only premise P2. `checks/StartFixesPairs.lean` lines 19–36 separate `Reach` from `InSpan`. Lines 51–58 check the first pair through ten rounds and the mutually positive five in one round. That five is the line graph of a star on six sites in the table above. The closure here takes the possible positive products from that definition. A selector's actual run could reach less. See `CHAIN.md` lines 333–337.
+* `related/What-firing-makes.md` lines 46–56 give the quadratic count and exclusions. `CHAIN.md` lines 141–146 put the converse that every charged meaning is made in a particular disclosure family. The six-position path shows the consequence of dropping the family restriction.
+* `CHAIN.md` lines 468–471 separate sign from comparisons. Lines 575–595 give the conditional conclusions of steps 116 and 118. `checks/EqualOrOpposite-proof.md` lines 7–17, 57–61 and 71–73 state the carrying assumptions and cite Brown and Humphries on the tree and row cases, including the pair model. `checks/OneOpposite.lean` lines 284–318 add a parity count to a reading **given** carrying. The remaining step 116 argument is identified as a paper proof in the source.
+* `checks/AnyStart.py` lines 29–38 sample independent dependence spaces and test the seven-position path with kernel generator `1010101`. `checks/AnyStart.log` line 8 gives 28 meanings with two signed answers each. On the path that vector is the full eight-site set. The uniform count above explains the single attainable parity per profile there, and gives the count for arbitrary kernels without a sign assumption.
+
+**Parallel studies.** At `6bbd32ebc81cd56094c8c0254668a35af5eada3d`, `new/open-exploration-20261228/existence/README.md` lines 13–31 condition survival on existence of an infinite continuation. `existence/First.md` lines 5–10 require that each later contact use a comparison made positive by the preceding step. At `351636c7c76e6db2618cad3bf2e1f4552727a48c`, `new/entropy-geometric-frontier-20261228/necessity/README.md` lines 5–24 and 38–40 distinguish deterministic preservation from frequencies obtained with a sensor, controller and return experiment. Neither condition follows from the positive closure used here.
+
+## Independent finite replay
+
+Run `python3 -IB geometry.py` from this directory with Python 3.10 or later. Compare with [the recorded output](logs/geometry.txt). The [script](geometry.py) generates every connected graph up to eight positions by adjoining one vertex with nonempty neighbourhood. Deleting a leaf of a spanning tree proves coverage. It identifies graphs only by exact adjacency comparison under permutations, using iterated neighbour colours to reduce the search.
+
+For each representative it computes closure by seed turns and checks closure again on every attainable positive pair. It enumerates the full parity space, compares each attained fibre with the translation stabilizer, checks both profile criteria and the numerical consequences of the half case. The numbers of unlabelled starts at the first three obstructions are 3, 11 and 23. The numerical census is finite. The general arguments and structural identification above are hand proofs.
+
+## Complete classification of missing compatible profiles
+
+The preceding local triple test yields a global classification. The argument below works **in profile space**, even when charge fails to descend. It gives a direct proof for this question without appealing to a classification theorem about groups.
+
+**Theorem.** A connected table with an edge misses a compatible profile if and only if its starting positions can be represented by edges of a connected graph on $m=7$ or $m\ge9$ sites, comparing positively exactly at one shared endpoint. Repetitions of an edge are allowed. For such a table $T$ consists of the profiles of all pairs of sites. In all other cases $T$ consists of every compatible profile.
+
+**From sites to missing profiles.** For a connected graph on $m$ sites, mapping each seed to its pair gives the entire even-subset space by joining along paths. Charge there is half the size modulo two. Its pullback agrees with the formal charge since both have the same polar form and seed values. As in the tree examples the attainable vectors in this space are exactly the pairs, and two subsets have the same profile exactly when equal or complementary, the latter possible only for even $m$. The weight-six subsets supply missing compatible profiles for $m=7$ or $m\ge9$. At $m=6$ the weight-six subset is silent, and at $m=8$ the weight-six subsets are complementary to pairs. At smaller sizes every charged subset is a pair.
+
+**From one missing triple to sites.** Suppose a compatible profile is missing. By the triple test choose independent mutually orthogonal $u_1,u_2,u_3\in T$ with $r=u_1+u_2+u_3\notin T$. For $s\in T$ write $I(s)$ for the subset of the three indices met by $s$. No $s$ meets all three. Otherwise adding all three successively to $s$ and then meeting $s$ again would give $r$. This works for any orthogonal triple in $T$ summing to $r$.
+
+Call a profile with $I(s)=ij$ a lift of edge $ij$, and one with $I(s)=\{i\}$ a singleton at $i$. Write $ij$ for $\{i,j\}$. A lift and a singleton outside its edge are orthogonal, since their positive sum would meet all three indices. The sets $I(s)$ span all three bits because $P$ is nondegenerate, the $u_i$ are independent and $T$ spans $P$. In particular a singleton exists.
+
+**All three edges occur.** As before two edges sharing an index force the third by adjusting one lift by the shared $u_i$ to make a positive sum. Singletons propagate along edges by the same adjustment. Thus the edge graph on the three indices consists of complete components, allowing isolated vertices.
+
+For $v\in T$ with $I(v)$ empty let $L(v)$ be the edges with a lift meeting $v$, and $M(v)$ the indices with a singleton meeting $v$. At least one of these sets is nonempty. Otherwise $v$ is orthogonal to every profile with nonempty $I$, and to any empty-$I$ profile $w$ meeting such a profile $s$, since $w+s$ also has nonempty $I$. This would disconnect $T$.
+
+If $ij\in L(v)$ then the remaining index $h$ cannot belong to $M(v)$. To see this, take a witnessing lift $s$ of $ij$ and replace $u_i,u_j$ by $u_i+s,u_j+s$. This is still an orthogonal triple summing to $r$. Relative to that triple $v$ meets $i,j$ and any singleton at $h$ still meets only $h$, so they are orthogonal. Also, if $v$ meets singletons at $i$ and $j$ then edge $ij$ is present. Either these singletons meet, or adding $v$ to one of them makes them meet.
+
+It follows that all witnesses for a given $v$ belong to one component. Profiles with nonempty $I$ in different components are orthogonal by the preceding rules. If two empty-$I$ profiles assigned to different components met, their sum would have witnesses in both components. Connectivity of $T$ therefore forces one component. All three edges occur and all three indices have singletons.
+
+**The profiles with empty $I$.** Suppose $ij\in L(v)$. For the third index $h$ take lifts of $ij$ and $ih$, the first meeting $v$. Adjust one by $u_i$ if needed to make the lifts meet, without affecting their comparisons with $v$. The second lift or the sum meets $v$. Thus $L(v)$ contains at least two edges. Moreover $M(v)$ is nonempty. Combine the witnessing lift of $ij$ with a singleton at $i$, again adjusting to meet. Either that singleton or the resulting singleton at $j$ meets $v$.
+
+Every member of $M(v)$ must lie on every edge of $L(v)$, as just proved by changing the triple. Hence $L(v)$ is the two-edge star centred at some $i$, and $M(v)=\{i\}$. Every lift through $i$ meets $v$. For an arbitrary lift of $ij$, combine it with a witnessing lift of $ih$, adjusting the latter by $u_i$ if needed. Their sum lifts $jh$ and misses $v$, forcing the arbitrary lift to meet $v$. Every singleton at $i$ also meets $v$, since combining it with an adjusted lift of $ij$ gives a singleton at $j$ missing $v$.
+
+This star profile $v$ is orthogonal to all empty-$I$ profiles. First it is a sum $s+(s+v)$ of two lifts of the same edge, taking any witnessing lift $s$, so is orthogonal to any $w$ with empty $I$ and empty $L$. Two star profiles with the same centre cannot meet. Their sum would have empty $L$ yet meet both. Two with different centres cannot meet either. Their sum would meet the singleton families at both centres while meeting lifts on the two edges through the third index. This violates the condition on $M$ and $L$. Thus $v$ agrees with $u_i$ on every profile of $T$, proving $v=u_i$ by spanning and nondegeneracy.
+
+Consequently each edge $ij$ has exactly four lifts. Both endpoint toggles are possible, and after adjusting two lifts to meet, their sum has empty $I$ and meets a lift of $ij$. By the star analysis it must be $u_i$ or $u_j$.
+
+**Recover the remaining sites.** Choose lifts $a,b$ of $12,13$ meeting each other. Take $X$ to consist of the singletons at $1$ meeting $a$, one from each pair differing by $u_1$. These meet $b$ too, since $a+b$ lifts $23$ and is orthogonal to all singletons at $1$. The full lists of singletons at $1,2,3$ are respectively
+
+$$x,\qquad x+a,\qquad x+b,\qquad x\in X,$$
+
+together with the toggles by $u_1,u_2,u_3$ in the corresponding columns. For example any singleton at $2$ can be adjusted by $u_2$ to meet $a$, and adding $a$ then yields a member of $X$.
+
+Distinct $x,y\in X$ must meet. Otherwise $x$ meets $y+a$, so $x+y+a$ lifts $12$. The four-lift description gives $x+y=\alpha u_1+\beta u_2$. Comparing with $a$ shows $\alpha=\beta$, hence both are one since $x\ne y$. But $x$ then meets $y+u_1$, with sum $u_2$, impossible since a positive sum meets $x$ and $u_2$ does not.
+
+An empty-$I$ profile $w$ with empty $L$ must meet some singleton. From the displayed lists and its orthogonality to $u_i,a,b$, it meets a member $x$ of $X$. Then $w+x$ belongs to $X$ too, so $w$ is the sum of two members of $X$.
+
+Use six sites in three disjoint blocks of size two and an additional site for each $x\in X$. Associate $u_i$ to its block, $a,b$ to edges from the first site of block one to the first site of blocks two and three, and $x$ to the edge from the first site of block one to its additional site. These edges form a spanning tree. Mapping this basis of even subsets to the indicated profiles preserves all comparisons by the calculations above. Every pair maps into $T$ by joining along the tree. Every element of $T$ is the image of a pair by the four-lift description, singleton lists and empty-$I$ analysis. The map is therefore onto $P$, with kernel precisely the radical of the even-subset form.
+
+Finally represent each original starting position by a pair mapping to its profile. These edges connect all sites. Indeed, positive joins of these edges can only make pairs internal to their components, yet they must reach the profile of every pair. Distinct pairs have distinct profiles here since there are at least seven sites. The first direction of the theorem excludes eight sites. This proves the classification.
