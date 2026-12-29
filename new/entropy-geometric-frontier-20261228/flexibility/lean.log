@@ -39,3 +39,18 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'Radial.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+b1bfead1110d1139c2e73bc663b31b607450b81a3c355330e313fdfb84ebc356  Direction.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Direction.olean Direction.lean
+'Direction.alternating' depends on axioms: [propext]
+'Direction.symmetric' depends on axioms: [propext]
+'Direction.additive' depends on axioms: [propext]
+'Direction.characterization' depends on axioms: [propext]
+'Direction.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+bf8141eb6fb30e5b2b57985c1aec2bddbb15d4607a43eaae6a0271827fb10376  Selector.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Selector.olean Selector.lean
+'Direction.selector_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.constant_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

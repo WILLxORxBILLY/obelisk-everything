@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/flexible.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Sharp Modal Radial; do
+for file in Sharp Modal Radial Direction Selector; do
   if [ "$file" = Sharp ]; then cp "$here/../formal/Sharp.lean" .; else cp "$here/$file.lean" .; fi
   file=${file##*/}
   sha256sum "$file.lean"
