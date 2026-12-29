@@ -1,0 +1,30 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Orbit.obl 573b8f3091e98ae55a89e7c92cb4b4efa015eb1d27e385c8711a4b3558dac295
+0 perp proved {'has_hidden_twins': False, 'least_twin': None}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+3 force proved {'least_false': 0, 'least_true': 2, 'status': 'free'}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+5 derive proved {'status': 'derived', 'tree_change_cost': 1}
+6 reuse refuted {'actions': [0, 0], 'colliding_states': [0, 2], 'reason': 'successor_divergence'}
+7 compile proved {'expected_classes': 3, 'is_reversible': True, 'num_classes': 3}
+8 reuse proved {'status': 'reusable'}
+9 reuse proved {'status': 'reusable'}
+10 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+11 positive judgments and 11 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 54313cff8fb7dad6eaea9a869ec9071ad03d05bee967ab3c81ed54a1653e9fcf
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.j_0_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_1_force_checked' depends on axioms: [propext]
+'Cert_Star.j_2_force_checked' depends on axioms: [propext]
+'Cert_Star.j_3_force_checked' depends on axioms: [propext]
+'Cert_Star.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_5_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_6_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_7_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_8_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_9_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_10_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 c778ba9e5b2dccbfbc69af93ca40fe45bb880616639ab893c8b301ee4fe2326e
+All 14 projected states and both observables before and after the unique nonidentity translation

@@ -1,0 +1,38 @@
+# Autonomous star bank in order b,c,d,e,a from the low bit.
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+case x = [s,turn(b,s),turn(e,turn(c,s)),turn(a,turn(e,turn(c,s))),turn(e,turn(c,turn(b,s))),turn(a,turn(e,turn(c,turn(b,s)))),turn(a,turn(d,s)),turn(a,turn(e,turn(d,s))),turn(a,turn(d,turn(b,s))),turn(a,turn(e,turn(d,turn(b,s)))),turn(e,turn(d,turn(c,s))),turn(a,turn(d,turn(c,s))),turn(e,turn(d,turn(c,turn(b,s)))),turn(a,turn(d,turn(c,turn(b,s))))]
+read onebit = compare(p,x)
+read twobit = compare(q,x)
+read zbit = compare(r,x)
+read high = compare(v,x)
+read total = compare(s,x)
+read wbit = other(other(other(other(total,onebit),twobit),zbit),high)
+read choice = other(other(high,wbit),change(zbit,wbit))
+
+read base = other(other(twobit,zbit),other(change(onebit,other(twobit,zbit)),change(onebit,change(twobit,zbit))))
+read arm = other(choice,base)
+read active = other(other(twobit,zbit),change(twobit,zbit))
+read touch = other(other(onebit,zbit),wbit)
+case shifted = [turn(b,s),turn(b,turn(b,s)),turn(b,turn(e,turn(c,s))),turn(b,turn(a,turn(e,turn(c,s)))),turn(b,turn(e,turn(c,turn(b,s)))),turn(b,turn(a,turn(e,turn(c,turn(b,s))))),turn(b,turn(a,turn(d,s))),turn(b,turn(a,turn(e,turn(d,s)))),turn(b,turn(a,turn(d,turn(b,s)))),turn(b,turn(a,turn(e,turn(d,turn(b,s))))),turn(b,turn(e,turn(d,turn(c,s)))),turn(b,turn(a,turn(d,turn(c,s)))),turn(b,turn(e,turn(d,turn(c,turn(b,s))))),turn(b,turn(a,turn(d,turn(c,turn(b,s)))))]
+read first = compare(p,shifted)
+read last = other(other(other(other(compare(s,shifted),first),compare(q,shifted)),compare(r,shifted)),compare(v,shifted))
+read newchoice = other(other(compare(v,shifted),last),change(zbit,last))
+read newbase = other(other(twobit,zbit),other(change(first,other(twobit,zbit)),change(first,change(twobit,zbit))))
+read nextarm = other(newchoice,newbase)
+read nexttouch = other(other(first,zbit),last)
+read zero = other(first,first)
+prove perp([onebit,twobit,zbit,high,wbit])
+prove force(zero,0,other(nextarm,other(arm,active)),0)
+prove force(zero,0,other(touch,nexttouch),1)
+prove force(arm,0,nextarm,"free")
+refute covers(arm,nextarm)
+prove derive([arm,active],nextarm)
+refute reuse(x,arm,[turn(b)])
+prove compile(x,arm,[turn(b)],3)
+prove reuse(x,[arm,active],[turn(b)])
+prove reuse(x,touch,[turn(b)])
+prove compile(x,touch,[turn(b)],2)
