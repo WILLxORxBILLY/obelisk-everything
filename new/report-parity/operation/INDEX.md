@@ -67,3 +67,5 @@ Continuation from `7f38e3b2f6573740ee22b54d40d620d7937c588a` on the same researc
 [Sharp coverage with an opposite-bit promise in the fixed geometry](OPPOSITE.md) · [Opposite.lean](Opposite.lean) · [three reports](logs/Opposite.log) · [replay](logs/oppositeLean.txt) · [Python](opposite.py) · [closure, projections and rank](logs/opposite.txt). Run `python3 -IB opposite.py | diff -u logs/opposite.txt -`. The dimension bounds are by hand.
 
 [Almost sure recovery under a specified external distribution](UNIFORM.md) · [Exposure.lean](Exposure.lean) · [seven reports](logs/Exposure.log) · [isolated replay](logs/exposure.txt). This is a conditional hand proof, with its source comparison and dependencies in the note. Lean verifies finite algebra and inequalities. No adopted probability or scheduling law.
+
+[Matching the entire tail of a sequence and every fixed word frequency](NORMAL.md) · [Stream.lean](Stream.lean) · [ten reports](logs/Stream.log). The general realization of individual runs and the numerical reserve bound are formal. The choice of words and application to the ten roles are by hand. [Finite arithmetic in Rounds.obl](native/Rounds.obl).

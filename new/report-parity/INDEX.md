@@ -218,3 +218,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [How many role parities can opposite intrinsic answers share?](operation/OPPOSITE.md)
 
 [Conditional recovery under uniform sampling, and how many pairs actually fire](operation/UNIFORM.md)
+
+[Matching all finite patterns of meaning contacts while the intrinsic bit stays hidden](operation/NORMAL.md)

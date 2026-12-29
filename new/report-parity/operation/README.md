@@ -27,3 +27,5 @@ The starting comparison table determines what can be made. An actual history tel
 [With the opposite-bit promise](OPPOSITE.md), all 120 ordered meaning contacts can occur on each side and as many as 232 leaf parities can be shared. The bound is sharp.
 
 [Giving every ready ordered pair the same chance](UNIFORM.md) changes the answer. The entire connected starting table then becomes identifiable almost surely. This claim is conditional on an external distribution.
+
+[Every finite pattern of interacting meanings](NORMAL.md) can have exactly the expected limiting frequency from uniform sampling while the bit stays hidden. In fact the two histories can copy any prescribed sequence of joint contacts with uniform limiting shares after a finite change at the beginning.
