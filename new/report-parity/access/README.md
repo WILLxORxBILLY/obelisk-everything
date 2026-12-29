@@ -7,3 +7,5 @@ The [extra dimension](../before/ENVELOPE.md) is a class of assignments modulo ol
 With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recover every specified extra assignment in the pair geometries. The price can grow beyond the four unrestricted linear questions of [the earlier study](../before/QUESTIONS.md).
 
 [Evidence, source assumptions and replay](INDEX.md) · [Earlier geometry](../before/README.md)
+
+[Five old names](native/README.md) give a complete native test. Four successive recorded comparisons reconstruct the unknown input among 15 reached possibilities, even though no old linear query gives the specified extra bit.

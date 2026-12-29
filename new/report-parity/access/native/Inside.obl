@@ -1,0 +1,88 @@
+# Only the five original names. The declared start is the complete graph.
+model Inside {
+  port [A,B,C,D,E]
+  compare = [[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]
+}
+AB = produce(A,B)
+AC = produce(A,C)
+AD = produce(A,D)
+AE = produce(A,E)
+BC = produce(B,C)
+BD = produce(B,D)
+BE = produce(B,E)
+CD = produce(C,D)
+CE = produce(C,E)
+DE = produce(D,E)
+R = other(A,other(BC,DE))
+case start = [A,B,C,D,E,AB,AC,AD,AE,BC,BD,BE,CD,CE,DE]
+read qA = compare(A,start)
+read qB = compare(B,start)
+read qC = compare(C,start)
+read qD = compare(D,start)
+read qE = compare(E,start)
+read z = compare(R,start)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,z,0)
+prove perp([qA,qB,qC,qD])
+
+# One changing target per row. Read the comparison just before
+# each of four turns. Each step spells out its full prefix.
+read f1 = compare(A,start)
+case step1 = [turn(A,A),turn(A,B),turn(A,C),turn(A,D),turn(A,E),turn(A,AB),turn(A,AC),turn(A,AD),turn(A,AE),turn(A,BC),turn(A,BD),turn(A,BE),turn(A,CD),turn(A,CE),turn(A,DE)]
+read f2 = compare(B,step1)
+case step2 = [turn(B,turn(A,A)),turn(B,turn(A,B)),turn(B,turn(A,C)),turn(B,turn(A,D)),turn(B,turn(A,E)),turn(B,turn(A,AB)),turn(B,turn(A,AC)),turn(B,turn(A,AD)),turn(B,turn(A,AE)),turn(B,turn(A,BC)),turn(B,turn(A,BD)),turn(B,turn(A,BE)),turn(B,turn(A,CD)),turn(B,turn(A,CE)),turn(B,turn(A,DE))]
+read f3 = compare(C,step2)
+case step3 = [turn(C,turn(B,turn(A,A))),turn(C,turn(B,turn(A,B))),turn(C,turn(B,turn(A,C))),turn(C,turn(B,turn(A,D))),turn(C,turn(B,turn(A,E))),turn(C,turn(B,turn(A,AB))),turn(C,turn(B,turn(A,AC))),turn(C,turn(B,turn(A,AD))),turn(C,turn(B,turn(A,AE))),turn(C,turn(B,turn(A,BC))),turn(C,turn(B,turn(A,BD))),turn(C,turn(B,turn(A,BE))),turn(C,turn(B,turn(A,CD))),turn(C,turn(B,turn(A,CE))),turn(C,turn(B,turn(A,DE)))]
+read f4 = compare(D,step3)
+case step4 = [turn(D,turn(C,turn(B,turn(A,A)))),turn(D,turn(C,turn(B,turn(A,B)))),turn(D,turn(C,turn(B,turn(A,C)))),turn(D,turn(C,turn(B,turn(A,D)))),turn(D,turn(C,turn(B,turn(A,E)))),turn(D,turn(C,turn(B,turn(A,AB)))),turn(D,turn(C,turn(B,turn(A,AC)))),turn(D,turn(C,turn(B,turn(A,AD)))),turn(D,turn(C,turn(B,turn(A,AE)))),turn(D,turn(C,turn(B,turn(A,BC)))),turn(D,turn(C,turn(B,turn(A,BD)))),turn(D,turn(C,turn(B,turn(A,BE)))),turn(D,turn(C,turn(B,turn(A,CD)))),turn(D,turn(C,turn(B,turn(A,CE)))),turn(D,turn(C,turn(B,turn(A,DE))))]
+prove perp([f1,f2,f3,f4])
+prove perp([compare(A,step4),compare(B,step4),compare(C,step4),compare(D,step4)])
+
+# Each earlier firing toggles the following comparison. Recover
+# the starting answers by prefix XOR, then use even parity for E.
+read a = f1
+read b = other(a,f2)
+read c = other(b,f3)
+read d = other(c,f4)
+read e = other(other(a,b),other(c,d))
+prove force(z,0,other(a,qA),0)
+prove force(z,0,other(b,qB),0)
+prove force(z,0,other(c,qC),0)
+prove force(z,0,other(d,qD),0)
+prove force(z,0,other(e,qE),0)
+
+# Three or more ones among the first four indicate a singleton.
+# Removing that common bit recovers the five starting coefficients.
+read ab = change(a,b)
+read cd = change(c,d)
+read three = other(change(ab,other(c,d)),change(cd,other(a,b)))
+read single = other(three,change(ab,cd))
+read gA = other(a,single)
+read gB = other(b,single)
+read gC = other(c,single)
+read gD = other(d,single)
+read gE = other(e,single)
+prove perp([gA,gB,gC,gD,gE])
+prove covers([f1,f2,f3,f4],gC)
+prove covers([f1,f2,f3,f4],single)
+refute covers([qA,qB],single)
+refute covers([f1,f2,f3],gC)
+refute covers([qA,qB,qE],gC)
+refute covers([qA,qB,compare(AB,start)],gC)
+
+# A separate conditional test of gC alone. Use the already available
+# product AB and then C. Test AD, A, nothing, D for 00,01,10,11.
+# Columns show all alternatives. This prescribes no execution order.
+read first = compare(AB,start)
+case afterAB = [turn(AB,A),turn(AB,B),turn(AB,C),turn(AB,D),turn(AB,E),turn(AB,AB),turn(AB,AC),turn(AB,AD),turn(AB,AE),turn(AB,BC),turn(AB,BD),turn(AB,BE),turn(AB,CD),turn(AB,CE),turn(AB,DE)]
+read second = compare(C,afterAB)
+case afterC = [turn(C,turn(AB,A)),turn(C,turn(AB,B)),turn(C,turn(AB,C)),turn(C,turn(AB,D)),turn(C,turn(AB,E)),turn(C,turn(AB,AB)),turn(C,turn(AB,AC)),turn(C,turn(AB,AD)),turn(C,turn(AB,AE)),turn(C,turn(AB,BC)),turn(C,turn(AB,BD)),turn(C,turn(AB,BE)),turn(C,turn(AB,CD)),turn(C,turn(AB,CE)),turn(C,turn(AB,DE))]
+read adBit = compare(AD,afterC)
+read aBit = compare(A,afterC)
+read dBit = compare(D,afterC)
+read anyBit = other(other(first,second),change(first,second))
+read when00 = other(adBit,change(anyBit,adBit))
+read when01or11 = change(second,other(aBit,change(first,other(aBit,dBit))))
+read third = other(when00,when01or11)
+prove covers([first,second,third],gC)
+prove force(anyBit,0,other(gC,third),1)
+prove force(anyBit,1,other(gC,third),0)

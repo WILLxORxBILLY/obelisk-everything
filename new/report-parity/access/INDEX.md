@@ -8,3 +8,7 @@ Use [verify.py](verify.py) with Lean 4.36.0 and Python 3.10 or later. Run `pytho
 
 * [What a pair fixes](SYMMETRY.md) · [Lean](Symmetry.lean) · [13 reports](logs/Symmetry.log) · [first replay](logs/first.txt). Imports [the earlier orbit](../before/Orbit.lean) and [linear criteria](../before/Envelope.lean).
 * [Attainable questions](ACTORS.md) · [finite checks](actors.py) · [output](logs/actors.txt). Run `python3 -IB actors.py | diff -u logs/actors.txt -`. The general bounds are hand proofs.
+
+## Native replay
+
+[Inside.obl](native/Inside.obl) · [proof bridge](native/InsideRows.lean) · [19 judgments and 19 reversal controls](native/inside.log) · [details](native/README.md) · [pinned dictionary replay](logs/native.txt). Run `python3 -IB native_replay.py /path/to/obelisk-lang` with Lean 4.36.0 on PATH and the [archived stand-in build](../FIRST-SESSION.md). The original Rust `run` passes. Raw `certify` exits 2 on an unused `StandardComplexity` import. The shared runner verifies that precisely this import was removed, then checks the generated proofs and the separate bridge. No compiler correctness claim.
