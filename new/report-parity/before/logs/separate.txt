@@ -1,0 +1,21 @@
+All graphs with an edge. Counts of masks include zero.
+n connected classes named_graphs attainable min0 min1 min2 graphs_needing_two
+2 True 1 1 3 1 0 0 0
+3 False 1 3 12 0 12 0 0
+3 True 2 4 24 8 0 0 0
+4 False 4 25 160 30 210 0 0
+4 True 6 38 406 202 0 0 0
+5 False 12 295 3065 2320 4045 10 10
+5 True 21 728 13640 6416 3240 0 0
+6 False 43 6063 106878 108550 172464 140 95
+6 True 112 26704 910121 591935 207000 0 0
+7 False 190 230895 7405048 10334870 11812416 2226 1596
+7 True 853 1866256 122027472 64065624 52787672 0 0
+First min2 cases exactly one edge and three isolates, mask of all three isolates.
+Through seven positions min2 iff the mask is an odd subset of at least three isolates.
+Single edge 01. Mask 11100 survives all 32 single probes.
+Separating successive columns 00100 001000, target profile 1100000.
+Path on seven seeds, pairs on eight sites. 28 attained masks, 28 hidden.
+One probe 1000000 separates all 28 hidden masks simultaneously.
+Mask 1010100 shares old profile 0000010 with 0000001. New profile 10000010 absent.
+PASS
