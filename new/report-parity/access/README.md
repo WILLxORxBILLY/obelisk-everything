@@ -21,3 +21,5 @@ With recorded comparisons, [attainable actors alone](ACTORS.md) suffice to recov
 [Closed lists of participants](LOCAL.md) admit an exact answer. All internal comparison histories depend only on the initial mutual comparisons. For every positive pair and every extra marking there is a third participant that looks exactly like the pair's product from within, forever, while carrying the opposite mark.
 
 [Two disjoint positive triples](native/RELATION.md) show how far that obstruction goes. Each list sums to silence against the whole start, so every extra marking gives the same combined answer on a given list. Yet their combined answers differ and the two internal tables agree.
+
+[Which combinations have a preferred answer?](RELATIONS.md) Exactly the lists whose rows sum to silence globally. In each fixed geometry a connected list with this property determines the answer from its own interactions. The sharp failures are classified there.

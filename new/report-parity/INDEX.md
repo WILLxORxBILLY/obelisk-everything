@@ -178,3 +178,5 @@ Lean 4.15.0 independently reproduced the full printed logs of `Chain.lean` at ro
 [What every possible internal comparison test can recover](access/LOCAL.md)
 
 [Two silent sums, same internal comparisons, opposite combined answers](access/native/RELATION.md)
+
+[The intrinsic bit of a relation and the exact ambiguity criterion](access/RELATIONS.md)
