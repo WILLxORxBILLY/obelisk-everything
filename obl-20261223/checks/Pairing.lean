@@ -16,7 +16,9 @@ add c), for any form where charges add and `other` adds (Bil):
 - All charges, with true otherness (tB: on a and b ends sharing c, other when a b + c is odd). The fusion of all ends is
   other exactly to the charges on an odd number of ends (allEnds_reads). So every full state forces it, and then all its
   charges are even, or half its charges are odd (two_kinds); asking it brings any full state to the pairing kind
-  (ask_allEnds); and the full states of the model above are exactly the full states that force it (pairing_kind).
+  (ask_allEnds); and the full states of the model above are exactly the full states that force it (pairing_kind). The own
+  change on ends adds up through true otherness (own_add, own'_eq), the fusion of all ends is a question (allEnds_question),
+  and a full state of questions of the other kind is fixed by its even half (other_kind_by_even).
 So lines make a pairing; a forced question on four ends of one kind leaves its ends no partner. (A pairing can also be reached
 by asking questions on more ends.) With ../obl/50-Pairing.obl and pairing_checks.py. -/
 set_option autoImplicit false
@@ -408,6 +410,149 @@ theorem pairing_kind (N : Nat) (F : E → Prop) :
     refine ⟨hF.1, fun x hx => ⟨fun h y hy => ?_, fun h => ?_⟩⟩
     · show eB _ x y = false; rw [← tB_even x y (ev y hy)]; exact (hF.2 x hx).1 h y hy
     · exact (hF.2 x hx).2 (fun y hy => by have := h y hy; show tB _ x y = false; rw [tB_even x y (ev y hy)]; exact this)
+/-! The own change on ends adds up through true otherness -/
+/-- The own change over the first P ends, with the ends at N and above interior -/
+def own' (N P : Nat) (x : E) : Bool := xor (tri (cnt P x)) (par P (fun i => x i && decide (N ≤ i)))
+theorem tri_succ (k : Nat) : tri (k + 1) = xor (tri k) (k % 2 == 1) := rfl
+theorem cnt_par : ∀ (P : Nat) (x : E), (cnt P x % 2 == 1) = par P x
+  | 0, _ => rfl
+  | P + 1, x => by
+    simp only [cnt, par, ← cnt_par P x]
+    rcases Nat.mod_two_eq_zero_or_one (cnt P x) with h | h <;> cases x P <;> simp [h, Nat.add_mod]
+theorem own'_succ (N P : Nat) (x : E) :
+    own' N (P + 1) x = xor (own' N P x) (x P && xor (par P x) (decide (N ≤ P))) := by
+  simp only [own', cnt, par]
+  cases h : x P
+  · simp
+  · simp only [ite_true, tri_succ, cnt_par]; generalize tri (cnt P x) = a; generalize par P x = b
+    generalize par P (fun i => x i && decide (N ≤ i)) = c; generalize decide (N ≤ P) = d; revert a b c d; decide
+/-- **The own change adds up through otherness** (own_add): own(x + y) = own x + own y + other(x, y) -/
+theorem own_add (N : Nat) : ∀ (P : Nat) (x y : E), own' N P (eAdd x y) = xor (xor (own' N P x) (own' N P y)) (tB P x y)
+  | 0, _, _ => rfl
+  | P + 1, x, y => by
+    rw [own'_succ, own'_succ, own'_succ, own_add N P x y]
+    have h1 : par P (eAdd x y) = xor (par P x) (par P y) := par_xor P x y
+    simp only [tB, eB, par] at *
+    rw [h1]
+    simp only [eAdd]
+    generalize own' N P x = a; generalize own' N P y = b; generalize par P x = c; generalize par P y = d
+    generalize par P (fun i => x i && y i) = e; generalize x P = f; generalize y P = g; generalize decide (N ≤ P) = h
+    revert a b c d e f g h; decide
+theorem tri_double : ∀ N, tri (2 * N) = (N % 2 == 1)
+  | 0 => rfl
+  | N + 1 => by
+    rw [show 2 * (N + 1) = 2 * N + 1 + 1 by omega, tri_succ, tri_succ, tri_double N]
+    have : (2 * N + 1) % 2 = 1 := by omega
+    have : (2 * N) % 2 = 0 := by omega
+    simp [*]; cases h : N % 2 == 1 <;> simp_all <;> omega
+theorem cnt_all : ∀ P, cnt P (allEnds P) = P := by
+  intro P
+  have : ∀ Q, Q ≤ P → cnt Q (allEnds P) = Q := by
+    intro Q; induction Q with
+    | zero => intro _; rfl
+    | succ k ih => intro h; simp only [cnt, ih (by omega)]; simp [allEnds]; omega
+  exact this P (Nat.le_refl P)
+theorem par_true : ∀ N, par N (fun _ => true) = (N % 2 == 1)
+  | 0 => rfl
+  | N + 1 => by
+    simp only [par, par_true N]
+    rcases Nat.mod_two_eq_zero_or_one N with h | h <;> simp [h, Nat.add_mod]
+theorem par_false : ∀ N, par N (fun _ => false) = false
+  | 0 => rfl
+  | N + 1 => by simp only [par, par_false N]; rfl
+/-- **The fusion of all ends is a question** (allEnds_question) -/
+theorem allEnds_question (N : Nat) : own' N (2 * N) (allEnds (2 * N)) = false := by
+  simp only [own', cnt_all, tri_double]
+  rw [show 2 * N = N + N by omega, par_add]
+  rw [par_congr N (fun i => allEnds (N + N) i && decide (N ≤ i)) (fun _ => false) (fun i hi => by
+        simp only [allEnds]; rw [decide_eq_false (show ¬ N ≤ i by omega)]; simp),
+    par_congr N (fun i => allEnds (N + N) (N + i) && decide (N ≤ N + i)) (fun _ => true) (fun i hi => by
+        simp only [allEnds]; rw [decide_eq_true (show N + i < N + N by omega), decide_eq_true (show N ≤ N + i by omega)]; rfl),
+    par_false, par_true]
+  simp
+theorem tB_symm (P : Nat) (x y : E) : tB P x y = tB P y x := (endsT P).B_symm x y
+theorem reads_all (N : Nat) (x : E) : tB (2 * N) x (allEnds (2 * N)) = par (2 * N) x := by rw [tB_symm, allEnds_reads]
+/-- This own change is the one used above (own'_eq): on 2 N ends, with ends N .. 2N-1 interior, it is ownE -/
+theorem own'_eq (N : Nat) (x : E) : own' N (2 * N) x = ownE N x := by
+  simp only [own', ownE]; congr 1
+  rw [show 2 * N = N + N by omega, par_add,
+    par_congr N (fun i => x i && decide (N ≤ i)) (fun _ => false) (fun i hi => by rw [decide_eq_false (show ¬ N ≤ i by omega)]; simp),
+    par_false, par_congr N (fun i => x (N + i) && decide (N ≤ N + i)) (fun i => x (N + i))
+      (fun i _ => by rw [decide_eq_true (show N ≤ N + i by omega)]; simp)]
+  simp
+/-- **A state of the other kind is fixed by its even half** (other_kind_by_even). Two full states of questions, neither
+forcing the fusion of all ends, with the same charges on an even number of ends, are the same state -/
+theorem other_kind_by_even (N : Nat) {F1 F2 : E → Prop} (h1 : full (endsT (2 * N)) (supp (2 * N)) F1)
+    (h2 : full (endsT (2 * N)) (supp (2 * N)) F2) (q1 : ∀ x, F1 x → own' N (2 * N) x = false)
+    (q2 : ∀ x, F2 x → own' N (2 * N) x = false) (n1 : ¬ F1 (allEnds (2 * N))) (n2 : ¬ F2 (allEnds (2 * N)))
+    (ev : ∀ x, par (2 * N) x = false → (F1 x ↔ F2 x)) : ∀ x, F1 x ↔ F2 x := by
+  let W := endsT (2 * N)
+  obtain ⟨o1, f1, p1, sh1⟩ := (two_kinds N h1).2 n1
+  obtain ⟨o2, f2, p2, sh2⟩ := (two_kinds N h2).2 n2
+  -- the even half plus the fusion of all ends is full: it is F1 asked the fusion of all ends
+  have A := ask_allEnds N h1
+  have xev : par (2 * N) (eAdd o1 o2) = false := by
+    show par _ (fun i => xor (o1 i) (o2 i)) = false; rw [par_xor, p1, p2]; rfl
+  have sil : ∀ y, ask W F1 (allEnds (2 * N)) y → tB (2 * N) (eAdd o1 o2) y = false := by
+    intro y hy
+    obtain ⟨a, ha, hac, e⟩ := ask_char W hy
+    have aev : par (2 * N) a = false := by
+      have : tB (2 * N) a (allEnds (2 * N)) = false := hac
+      rwa [reads_all] at this
+    have a2 : F2 a := (ev a aev).1 ha
+    have s1 : tB (2 * N) o1 a = false := silent W _ h1 f1 ha
+    have s2 : tB (2 * N) o2 a = false := silent W _ h2 f2 a2
+    have sx : tB (2 * N) (eAdd o1 o2) a = false := by
+      show W.B (W.add o1 o2) a = false; rw [W.B_add]; show xor (tB _ o1 a) (tB _ o2 a) = false; rw [s1, s2]; rfl
+    rcases e with e | e <;> rw [e]
+    · exact sx
+    · show W.B (eAdd o1 o2) (W.add a (allEnds (2 * N))) = false
+      rw [B_add_r]; show xor (tB _ (eAdd o1 o2) a) (tB _ (eAdd o1 o2) (allEnds (2 * N))) = false
+      rw [sx, reads_all, xev]; rfl
+  have inA : ask W F1 (allEnds (2 * N)) (eAdd o1 o2) :=
+    (A.1.2 _ (supp_add _ o1 o2 (h1.1 o1 f1) (h2.1 o2 f2))).2 (fun y hy => sil y hy)
+  obtain ⟨a, ha, _, e⟩ := ask_char W inA
+  have aev : par (2 * N) a = false := by
+    rcases e with e | e
+    · rw [← e]; exact xev
+    · have : par (2 * N) (eAdd o1 o2) = par (2 * N) (W.add a (allEnds (2 * N))) := by rw [e]
+      rw [xev] at this; show par _ a = false
+      have k : par (2 * N) (W.add a (allEnds (2 * N))) = xor (par (2 * N) a) (par (2 * N) (allEnds (2 * N))) := par_xor _ _ _
+      rw [k, par_allEnds] at this; simpa using this.symm
+  have a2 : F2 a := (ev a aev).1 ha
+  rcases e with e | e
+  · -- o2 = o1 + a: so the odd charges of F2 are in F1, and F2 is inside F1
+    have o2in : F1 o2 := by
+      have : W.add o1 (eAdd o1 o2) = o2 := by
+        show eAdd o1 (eAdd o1 o2) = o2; funext i; simp [eAdd]
+      rw [← this, e]; exact full_add (W := W) (supp_add _) h1 f1 ha
+    have sub : ∀ y, F2 y → F1 y := by
+      intro y hy
+      by_cases py : par (2 * N) y = false
+      · exact (ev y py).2 hy
+      · have : par (2 * N) y = true := by simpa using py
+        have e1 := (sh2 y hy).1
+        have ev1 : par (2 * N) (eAdd o2 y) = false := by rw [(sh2 y hy).2, this]; rfl
+        have : F1 (eAdd o2 y) := (ev _ ev1).2 e1
+        have k := full_add (W := W) (supp_add _) h1 o2in this
+        have : W.add o2 (eAdd o2 y) = y := by show eAdd o2 (eAdd o2 y) = y; funext i; simp [eAdd]
+        rwa [this] at k
+    intro x; refine ⟨fun hx => ?_, sub x⟩
+    exact (h2.2 x (h1.1 x hx)).2 (fun y hy => silent W _ h1 hx (sub y hy))
+  · -- o2 = o1 + a + all: then o2 is not a question
+    exfalso
+    have : o2 = W.add o1 (W.add a (allEnds (2 * N))) := by
+      rw [← e]; show o2 = eAdd o1 (eAdd o1 o2); funext i; simp [eAdd]
+    have q := q2 o2 f2
+    rw [this] at q
+    rw [show W.add o1 (W.add a (allEnds (2 * N))) = eAdd o1 (eAdd a (allEnds (2 * N))) from rfl, own_add, own_add,
+      q1 o1 f1, q1 a ha, allEnds_question] at q
+    have t1 : tB (2 * N) a (allEnds (2 * N)) = false := by rw [reads_all, aev]
+    have t2 : tB (2 * N) o1 (eAdd a (allEnds (2 * N))) = true := by
+      show W.B o1 (W.add a (allEnds (2 * N))) = true
+      rw [B_add_r]; show xor (tB _ o1 a) (tB _ o1 (allEnds (2 * N))) = true
+      rw [show tB (2 * N) o1 a = false from silent W _ h1 f1 ha, reads_all, p1]; rfl
+    rw [t1, t2] at q; simp at q
 end Pairing
 #print axioms Pairing.ask_full
 #print axioms Pairing.reached
@@ -424,3 +569,7 @@ end Pairing
 #print axioms Pairing.two_kinds
 #print axioms Pairing.ask_allEnds
 #print axioms Pairing.pairing_kind
+#print axioms Pairing.own_add
+#print axioms Pairing.allEnds_question
+#print axioms Pairing.other_kind_by_even
+#print axioms Pairing.own'_eq
