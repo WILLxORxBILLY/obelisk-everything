@@ -655,8 +655,8 @@ Billy, Dec 30: "keep going". Step 180. After Run V the start is all that comes f
 1. *No.* Worlds with the same otherness among their start items are the same. [Lean: `same_graph_same_world`] So a start supplies who is other to whom, and nothing else.
 2. *Any two others start it all.* What can be made of them is a copy of the world of one x and one y. [Lean: `every_pair_starts_it_all`] So that world is inside every world where anything is made, and inside itself without end.
 3. *The least start is forced, up to names:* decision 1 asks for one comparison, so for two others.
-4. *What can not come from inside:* a second pair. [Lean: `can_not_grow`]
-5. *Sorts:* up to which world can be copied into which, there is one sort of start on one pair, two on two pairs, four on three pairs. [scan: `OneStartScan.py`]
+4. *What can not come from inside:* a second pair. [Lean: `can_not_grow`] The least start beyond one pair is a row of four: every world where silence breaks holds a copy of its world. [Lean: `row_of_four`, `holds_if_it_fits`]
+5. *Sorts:* up to which world can be copied into which, there is one sort of start on one pair, two on two pairs, four on three pairs. The first three stand one above the other. The fork comes at three pairs. [scan: `OneStartScan.py`]
 
 **Outcome.** Force for the least start. A larger one is supplied: a net, of one of a few sorts.
 
