@@ -53,3 +53,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Full records at the last possible width](after/WIDTH.md) are forced on a single family of real CNFs for every panel up to order $2^{n/2}$ changes on $n$ varying signs. One more bit defeats every table for free. The formulas have an exponentially large fixed part.
 
 [Finite-cap atlas](after/atlas/README.md) includes an explicit anchoring counterexample on ordered promised formulas and a size-calibrated width plot.
+
+[The order forced by a nontrivial minimum cap](after/atlas/ORDER.md) distinguishes all earlier choices while hiding every later choice. This gives separate necessary shared costs with and without external decoding.
