@@ -9,7 +9,7 @@ These results concern methods of constructing witnesses. No exclusion collapse o
 
 ## Compilation and scope
 
-* [1. Synthesis proof and algorithm](COMPILE.md) · [2. All-split obstruction and guarded rewrite](SWITCH.md) · [3. History theorem and cross-reading](RESOURCES.md).
+* [1. Synthesis proof and algorithm](COMPILE.md) · [2. All-split obstruction and guarded rewrite](SWITCH.md) · [4. History theorem and cross-reading](RESOURCES.md).
 * [Compiler](linear.py) · [Control driver](control.py) · [Exact bit strings, models, ranks and reversals](control.json) · [Log](control.log). The 9-bit and 33-bit controls use the stated finite lists of shifts. They test the layout, extraction and gluing, without substituting finite estimates for the asymptotic proof. The 9-bit control compares all 512 words on all nine circuits. The 33-bit search compiles the four guard branches directly and checks the source models. The binary expansion of the order-three extension-field transform is checked through eight pairs.
 * [Lean](Rep.lean) · [Log](Rep.log) · [Rebuild driver](verify.py) · [Joint import](rebuild.log). The new modules check row transfer, actual representative recovery, product distributivity and the section controls. Algorithms, time bounds, estimates, asymptotic obstructions and the general history theorem are written proofs. [History data](history.json) · [Replay](history.log).
 
@@ -21,3 +21,7 @@ python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
 for t in shift control history; do python3 -IB "$t.py" | diff -u "$t.log" -; done
 (cd native && python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/dictionary | diff -u verify.log -)
 ```
+
+## Parity restrictions
+
+[3. After arbitrary affine readings](PARITY.md) sharpens the single-split obstruction. [Grid.lean](Grid.lean) proves the kernel of the exponential dot-product matrix is trivial in every dimension over a field with the chosen element different from one. Apply it to an element of order three. [Dependency log](Grid.log) · [Grid and weight checks](parity.py) · [Data](parity.json) · [Log](parity.log). Run **python3 -IB parity.py | diff -u parity.log -**. The asymptotic pivot argument and the finite-field rank comparison are written proofs.
