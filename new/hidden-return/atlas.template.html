@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden history · Obelisk 01</title>
+<style>
+:root{--paper:#fcfaf5;--ink:#182e43;--teal:#006d67;--rust:#b84625;--line:#d5dddf;--dim:#486076}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1160px;width:91%;margin:auto}header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}
+header b,.tag{font:700 13px monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+nav{display:flex;gap:20px;font-size:14px}a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(36px,5vw,66px);line-height:1.04;letter-spacing:-.05em;margin:42px 0 17px}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.14;letter-spacing:-.03em;margin:10px 0 16px}
+p{margin:10px 0 20px;color:var(--dim);max-width:74ch}.lead{font-size:19px;max-width:80ch}
+.grid{display:grid;grid-template-columns:1fr 1.16fr;gap:4%}section{padding:34px 0;border-top:1px solid var(--line);margin-top:22px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+button{background:transparent;color:var(--ink);font:600 14px system-ui;border:1px solid #a4b8bd;padding:9px 15px;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover{outline:2px solid #7fb4a7}input{display:block;width:100%;accent-color:var(--teal);margin:14px 0 20px}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}td,th{padding:8px;border:1px solid var(--line)}
+td{font-family:monospace;font-size:18px}th{font-size:13px;color:var(--dim)}
+.measure{display:flex;align-items:center;gap:16px;margin-bottom:14px}.measure b{font:600 20px monospace;width:75px;text-align:right}
+.metrics{padding:23px;background:#edf2ee;border-radius:10px}.track{height:13px;background:#dce3e4;flex:1;overflow:hidden;border-radius:2px}.track i{height:100%;display:block;background:var(--teal)}
+.orange,.metrics strong{color:var(--rust)}.metrics p{margin:0}.metrics label{font-weight:600;font-size:15px}
+.small{font-size:14px}canvas{width:100%;height:auto;cursor:grab;touch-action:none;background:#edf2ee;border-radius:9px}
+.plate svg{width:100%;height:auto;vertical-align:top}.plate{border:1px solid var(--line);margin:16px 0;overflow:auto}
+code{font-size:14px;color:var(--ink)}#values{font:15px/1.7 monospace;white-space:pre-wrap}
+@media(max-width:740px){.grid{display:block}.metrics,canvas{margin-top:16px}header{gap:12px}.plate svg{min-width:720px}nav{gap:15px}.lead{font-size:17px}}
+@media print{section,.plate{break-inside:avoid}nav,button,input{display:none}}
+</style>
+<main>
+<header><b>Obelisk &nbsp; / &nbsp; Research 01</b><nav><a href="#law">Experiment</a><a href="#geometry">Geometry</a><a href="#plates">Plates</a></nav></header>
+<h1>What survives a return?</h1>
+<p class="lead">A bit returns to zero. The controller still holds its earlier record A and last stop K. Ordinary reuse writes K. A gate writes K only when A is one. Move the joint mass and watch which predictions change.</p>
+<section id="law" class="grid">
+<div>
+<span class="tag">01 &nbsp; / &nbsp; Supplied law</span><h2>Hold both margins fixed</h2>
+<label for="mass">Overlap &nbsp; z = P(A = 1, K = 1) &nbsp; <b class="orange" id="zz"></b></label>
+<input id="mass" type="range" min="0" max="96" value="72" step="1">
+<div class="controls" id="presets"><button data-i="24">Minus</button><button data-i="48">Independent</button><button data-i="72">Plus</button></div>
+<table aria-label="Joint probability"><thead><tr><th>Mass</th><th>K = 0</th><th>K = 1</th><th>All</th></tr></thead>
+<tbody><tr><th>A = 0</th><td id="w0"></td><td id="w1"></td><th>1/2</th></tr>
+<tr><th>A = 1</th><td id="w2"></td><td id="w3" class="orange"></td><th>1/2</th></tr>
+<tr><th>All</th><th>2/3</th><th>1/3</th><th>1</th></tr></tbody></table>
+<p class="small">Each step transfers 1/288 around the four cells. Zero-weight cases remain admitted at the endpoints. The three presets use strictly positive masses.</p>
+</div>
+<div class="metrics" aria-live="polite">
+<label>Plain replay &nbsp; P(Y = 1)</label><div class="measure"><div class="track"><i style="width:33.333%"></i></div><b>1/3</b></div>
+<label>Look back &nbsp; P(A = 1 | replay = 1)</label><div class="measure"><div class="track"><i id="post" style="background:#684893"></i></div><b id="postn"></b></div>
+<label>Enact the gate &nbsp; P(Y = 1)</label><div class="measure"><div class="track"><i id="gate" style="background:#b84625"></i></div><b id="gaten"></b></div>
+<label>Resampling cycle &nbsp; eigenvalue λ</label><div class="measure"><div class="track"><i id="lam"></i></div><b id="lamn"></b></div>
+<p class="small">All bars run from 0 to 1. The cycle draws A given K, then a new K given A. Its eigenvalue measures the fraction of a centered bit contrast that survives.</p>
+<hr style="border:0;border-top:1px solid #becfcf;margin:18px 0">
+<p>Compared with an independent gate that opens half the time, the effect is <strong id="effect"></strong>. <span id="advice"></span></p>
+</div>
+</section>
+<section class="grid" id="geometry"><div><span class="tag">02 &nbsp; / &nbsp; Exact chart</span><h2>Keep the record or change the action</h2>
+<p>The slider above controls all four points. The teal line links records for the same sign (−1)ᴷ. The dashed orange line switches to (−1)<sup>AK</sup> at fixed record A. Here AK means the product of two bits.</p>
+<div class="controls"><button id="cell" aria-pressed="true">Cone and cylinder</button><button id="fold" aria-pressed="false">Folded hemisphere</button></div>
+<label for="rotate">Camera azimuth</label><input type="range" min="-180" max="180" value="-28" id="rotate">
+<div id="values"></div>
+<p class="small">Depth d is the absolute mean sign. U is the mean conditional variance. The cell has r² = d² + U and h = 1 − d. The fold sends r to s = √U at axial coordinate d. The displayed meridian θ = 0 is a convention. No azimuth or trajectory in physical space follows from the law.</p></div>
+<div><canvas id="view" width="1150" height="920" aria-label="Rotatable wireframe of the cell or the hemisphere with four record choices"></canvas>
+<p class="small">Drag to rotate. Dots are measured quantities, segments are visual guides. Coincident dots represent equal coordinates. The cone has r = d. Its outer cylinder has r = 1.</p></div></section>
+<section id="plates"><span class="tag">03 &nbsp; / &nbsp; Fixed controls</span><h2>Five reference plates</h2>
+<p>These retain the stated parameters when you move the slider. For a ring the error factor is the sharp ratio of total variation in the joint law to total variation in the reported bins.</p>
+<div class="plate">@@1@@</div><div class="plate">@@2@@</div><div class="plate">@@3@@</div><div class="plate">@@4@@</div><div class="plate">@@5@@</div></section>
+<footer><b>Hidden history &nbsp; / &nbsp; 01</b><a href="#law">Back to the joint law</a></footer>
+<p class="small">Rebuild from the study directory with <code>python3 experiment.py</code>, <code>python3 networks.py</code> and <code>python3 plates.py</code>. The entire atlas runs offline.</p>
+</main>
+<script>
+const data=@@data@@;
+const $=id=>document.getElementById(id), ctx=$('view').getContext('2d'), pi=Math.PI;
+const N=s=>s.includes('/')?s.split('/').reduce((a,b)=>a/b):Number(s);
+function frac(a,b){let x=Math.abs(a),y=b;while(y){[x,y]=[y,x%y]}return a? a/x+(b===x?'':'/'+(b/x)):'0'}
+let fold=false;
+function update(){
+ const i=+$('mass').value, v=data[i];
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))
+ $('zz').textContent=v.z;
+ [48+i,96-i,144-i,i].forEach((n,j)=>{$('w'+j).textContent=frac(n,288);$('w'+j).style.background='rgba(0,109,103,'+(n/780)+')'})
+ for (const [k,x] of [['gate',v.z],['post',v.posterior],['lam',v.cycle]]){
+   $(k).style.width=100*N(x)+'%';$(k+'n').textContent=x;
+ }
+ $('effect').textContent=(i>48?'+':'')+v.gap;
+ $('advice').textContent=i===48?'Both sides of A work equally well.':'For more ones, open on A = '+(i>48?'1.':'0.');
+ $('values').textContent='Record A, ordinary replay\n d = 1/3    U = '+v.U+'    r² = '+v.r2+'\nRecord A, gated replay\n d = '+frac(288-2*i,288)+'    U = '+frac(4*i*(288-2*i),288**2)+'    r² = '+frac(288**2-4*i*i,288**2);
+ draw()
+}
+function draw(){
+ const a=+$('rotate').value*pi/180, t=.39, c=Math.cos, s=Math.sin, v=data[+$('mass').value], z=N(v.z);
+ const proj=([x,y,h])=>[284+205*(x*c(a)-y*s(a)),234-204*((h-.5)*c(t)+(x*s(a)+y*c(a))*s(t))];
+ const C=ctx;C.setTransform(2,0,0,2,0,0);C.clearRect(0,0,575,460);C.lineJoin='round';
+ function path(xy,color,width=1,dash=[]){C.setLineDash(dash);C.strokeStyle=color;C.lineWidth=width;C.beginPath();xy.forEach((p,i)=>C[i?'lineTo':'moveTo'](...proj(p)));C.stroke();C.setLineDash([])}
+ const circle=(r,h,angle)=>[r*c(angle),r*s(angle),h], range=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+ for(let j=0;j<=10;j++){
+   const h=j/10;
+   if(!fold)path(range(80,q=>circle(1,h,2*pi*q)),'#b7c9ce');
+   path(range(80,q=>circle(fold?Math.sqrt(1-h*h):1-h,h,2*pi*q)),j===0?'#006d67':'#a5c6c3');
+ }
+ for(let j=0;j<16;j++){
+    const b=j*pi/8;
+    if(!fold)path([circle(1,0,b),circle(1,1,b)],'#c4d1d4');
+    path(range(36,q=>circle(fold?c(pi*q/2):1-q,fold?s(pi*q/2):q,b)),'#9cbcb9')
+ }
+ const teal='#006d67',rust='#b84625',ink='#182e43';
+ path([[0,0,0],[0,0,1]],ink,1,[4,3]);
+ const points=[[1/3,8/9],[1/3,N(v.U)],[1/3,0],[1-2*z,4*z*(1-2*z)]].map(([d,u])=>[Math.sqrt(u+(fold?0:d*d)),0,fold?d:1-d]);
+ path(points.slice(0,3),teal,3);path([points[1],points[3]],rust,2.5,[6,4]);
+ const legend=['No record','Keep A','Reveal K','Gate by A'];
+ const offsets=[[16,-36],[-50,-32],[-40,37],[20,44]];
+ const labels=[];
+ C.font='bold 13px system-ui';
+ points.forEach((p,j)=>{
+    const [x,y]=proj(p),col=[ink,teal,ink,rust][j];
+    C.fillStyle=col;C.beginPath();C.arc(x,y,5.5,0,2*pi);C.fill();
+    let lx=Math.min(488,Math.max(70,x+offsets[j][0])),ly=Math.min(415,Math.max(44,y+offsets[j][1]));
+    while(labels.some(([u,w])=>Math.abs(u-lx)<90&&Math.abs(w-ly)<21))ly+=23;
+    labels.push([lx,ly]);C.strokeStyle=col;C.lineWidth=1;C.beginPath();C.moveTo(x,y);C.lineTo(lx,ly);C.stroke();
+    C.textAlign='center';const w=C.measureText(legend[j]).width;
+    C.fillStyle='#edf2ee';C.fillRect(lx-w/2-4,ly-9,w+8,18);C.fillStyle=col;C.fillText(legend[j],lx,ly+5)
+ })
+ C.textAlign='left';C.fillStyle=ink;C.fillText(fold?'FOLD   /   (s cos θ, s sin θ, d)':'CELL   /   (r cos θ, r sin θ, h)',22,27)
+}
+$('mass').oninput=update;$('rotate').oninput=draw;
+for(const b of document.querySelectorAll('#presets button'))b.onclick=()=>{$('mass').value=b.dataset.i;update()};
+for(const k of ['cell','fold'])$(k).onclick=()=>{fold=k==='fold';$('fold').setAttribute('aria-pressed',fold);$('cell').setAttribute('aria-pressed',!fold);draw()};
+const canvas=$('view');let x0;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);x0=e.clientX};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){const val=+$('rotate').value+e.clientX-x0;$('rotate').value=(val+540)%360-180;x0=e.clientX;draw()}};
+update();
+</script></html>

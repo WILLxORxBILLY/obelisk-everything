@@ -11,3 +11,5 @@ rustc -D warnings -C overflow-checks=yes -O checks/independent.rs -o "$1/control
 "$1/control"
 python3 experiment.py
 python3 networks.py
+python3 checks/order.py
+python3 checks/operators.py

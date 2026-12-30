@@ -2,7 +2,8 @@
 set -eu
 export LEAN_PATH="$1/lean"
 engine="$1/work/fund/rust/target/debug/obelisk-lang"
-for m in Return Bridge; do
+python3 checks/ring.py
+for m in Return Bridge Ring; do
   "$engine" run native/$m.obl >native/$m.json
   "$engine" check native/$m.obl >native/$m.cost.json
   r=native/${m}Raw.lean
@@ -18,3 +19,4 @@ for m in Return Bridge; do
   test "$(grep -c '^theorem ' "$a")" = "$(grep -c 'axioms' native/$m.checked.log)"
   echo "$m  $(grep -c '^theorem ' "$a") checked"
 done
+python3 checks/ring.py verify

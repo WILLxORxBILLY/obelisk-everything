@@ -1,6 +1,6 @@
 """Compare a linear oracle on tables with a combinatorial oracle on the expanded graph."""
 from collections import defaultdict, Counter
-from itertools import product
+from itertools import product, combinations
 from fractions import Fraction as F
 from experiment import save
 
@@ -90,6 +90,16 @@ def controls():
             sample.append(dict(support=mask,gate=''.join(map(str,g)),nullity=null,amplification=ratio))
     print("binary joint readouts on 3 x 3 supports",sum(stats.values()),dict(stats))
     save("networks",sample)
+    cube=list(product(range(2),repeat=4))
+    for triple in combinations(cube,3):
+        assert rank([[1,*x] for x in triple])==3
+    rectangles=0
+    for quad in combinations(cube,4):
+        dependent=rank([[1,*x] for x in quad])<4
+        ab=[tuple(x+y for x,y in zip(u,v)) for u,v in combinations(quad,2)]
+        assert dependent==(len(set(ab))<6)
+        rectangles+=dependent
+    print("4-bit cube, 560 triples, 1820 quadruples, dependent quadruples",rectangles)
     # Four pasts with all four two-bit codes, two stops. Each separate bit query
     # sees a balanced perturbation. Reading both as a tuple detects it.
     delta=(1,-1,-1,1)

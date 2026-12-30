@@ -1,0 +1,51 @@
+# Hidden history · Obelisk 01
+
+**What survives a return?** Two preparations give the same display, the same replay probability, the same variance coordinates and the same Bayesian cycle. One earlier reading makes feedback improve the probability of a one by 1/12 under the first law and reduce it by 1/12 under the second, relative to an independent gate with the same opening rate. The missing association is measurable.
+
+Start with the [illustrated report](Report-01.pdf), [Markdown report](REPORT-01.md), [graph and ordering proofs](CYCLES.md) or [research ledger](LEDGER.md). The ledger distinguishes historical evidence, reconstruction and the results developed here.
+
+## Visual index
+
+[Interactive HTML](atlas/index.html) runs offline. Save and open it in a browser to vary the coupling, compare the posterior with enacted reuse, rotate the cell and switch to the folded hemisphere. [Print all five plates](atlas/Atlas-01.pdf). The bill of materials includes the [template](atlas.template.html) and [plot source](plates.py).
+
+| Plate | Static formats | Exact inputs |
+|---|---|---|
+| 01 · Returned display and retained actor | [PNG](atlas/01.png) · [SVG](atlas/01.svg) | [Two cases](native/Return.obl), weights 2 and 1 |
+| 02 · Filters, smoothing and controlled actions | [PNG](atlas/02.png) · [SVG](atlas/02.svg) | [Time](data/time.csv) · [Histories](data/histories.csv) |
+| 03 · Equal variance, opposite association and cycle stability | [PNG](atlas/03.png) · [SVG](atlas/03.svg) | [Sweep](data/sweep.csv) · [Rings](data/rings.csv) · [Network census](data/networks.csv) |
+| 04 · Meridians and conditional sign readings | [PNG](atlas/04.png) · [SVG](atlas/04.svg) | [Coordinates](data/geometry.csv) · [Laws](data/laws.csv) · [Kernels](data/kernels.csv) |
+| 05 · Optimal raw site under two orders | [PNG](atlas/05.png) · [SVG](atlas/05.svg) | [Order bounds](data/ordering.csv) · [Native ring](native/Ring.obl) |
+
+All reported probabilities, squared coordinates and ratios use exact fractions. Values under square roots and the symbolic entropy formulas define the exact quantities. Floating point is used only for plotting. The data contains no fit, randomized estimate or measured physical coordinate. Site indices are zero-based. In the histories CSV a gate is the bit string g(0)g(1). In the network CSV bit 3a+k of support indicates that cell (a,k) is present. Gate strings follow past order. Infinity denotes non-identifiability. Zero amplification denotes a singleton feasible table.
+
+## Local verification
+
+Run in this directory with a fresh absolute scratch path. In the downloadable source bundle use the directory containing this README and the inputs directory together. Verify the bundle before rebuilding. No Git operations are required inside the bundle.
+
+~~~sh
+# Bundle only
+sha256sum -c BUNDLE.sha256
+# Full local run in either layout
+sh replay.sh "$PWD/../run-01"
+~~~
+
+In a checkout, include the pinned paths in [the engine manifest](checks/engine.sha256) and [module list](checks/modules.txt), plus the Git object for the [Blueprint pin](https://github.com/WILLxORxBILLY/obelisk-everything/commit/47b952b34bb8bb76587f680889c86c455485909c). The bundle adds those build inputs, with no compiler binaries or downloaded crates. Use Python 3.12.14, [plot and browser packages](requirements.txt), Chromium on PATH, Lean 4.36.0 (611c117b), Cargo and Rust 1.91.1, Poppler, Pandoc 3.1.11.1 and XeLaTeX with Latin Modern, microtype, needspace and float. Cargo builds with the archived lock, using the local cache or registry. With cached crates the run also works with CARGO_NET_OFFLINE=true. For just the exact Python checks run the following with the supplied native receipts.
+
+~~~sh
+python3 -B experiment.py
+python3 -B networks.py
+python3 -B checks/order.py
+python3 -B checks/operators.py
+python3 -B checks/ring.py verify
+~~~
+
+The full replay regenerates logs, CSV files, native receipts, certificates, plates and the print report. It places build artifacts and rendered inspection copies in scratch. Use a copy for a read-only audit. Timings and absolute paths in diagnostics vary. The [SHA list](SHA256SUMS) covers the published study apart from the list itself. In the Git checkout [source checks](checks/sources.py) and [packaging](checks/package.py) are separate, optional custody tools.
+
+### What passed
+
+* [Exact log](checks/run.log) includes 62,500 comparisons between an explicit path list and a receiver that actually discards the list, 1,295 nonempty weight tables, 4,088 binary-gate support tests, 118,016 independent Rust graph/code tests, 13,802 ring words and direct matrix controls. The [Rust](checks/independent.rs) and [Python](experiment.py) implementations use distinct counting methods.
+* [Lean return results](proof/Return.log) and [flow results](proof/Flow.log) cover 13 declarations in [Return](proof/Return.lean) and [Flow](proof/Flow.lean). The archived [dependencies](checks/dependencies.log), including Joint, Checkpoint and ArchimedesChart, were built locally in isolation. Printed axiom sets use subsets of propext, Quot.sound and Classical.choice. No new axioms, sorry or native_decide occur in the study proofs or checked certificates.
+* The unchanged fundamental-9d56c052 evaluator was built with the repository's obelisk-core stand-in at its expected relative path. [Return](native/Return.json), [Bridge](native/Bridge.json) and [Ring](native/Ring.json) pass 8 + 13 + 35 native judgments. Three raw certify calls exit 2 because StandardComplexity is unavailable in this build. Its archived source refers to an incomplete dependency chain. [The replay](checks/native.sh) preserves every raw certificate and error, removes only the unused import in a second file and checks those copies with Lean warnings as errors. The copies have 58 theorem checks including two extra profile checks. The checks concern emitted columns and specified equations. They do not certify the compiler or the original external core.
+* [Browser validation](checks/browser.log) ran the embedded document with networking disabled at desktop and phone widths. It checked all 97 slider positions against exact values, both geometry modes and the five inline diagrams. Poppler renders and browser screenshots were inspected. The manuscript proofs, numerical tests and Lean results have separate scopes in the ledger.
+
+[Native sources and original diagnostics](native/) · [View code and receipts](checks/) · [Study on GitHub](https://github.com/WILLxORxBILLY/obelisk-everything/tree/research/hidden-return-d92abba-7c41/new/hidden-return)

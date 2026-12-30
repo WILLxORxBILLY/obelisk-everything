@@ -12,3 +12,11 @@ python3 --version
 sh checks/prepare.sh "$1" >checks/dependencies.log 2>&1
 sh checks/run.sh "$1" >checks/run.log
 cat checks/run.log
+python3 plates.py
+python3 checks/browser.py "$1" >checks/browser.log
+cat checks/browser.log
+pdfinfo atlas/Atlas-01.pdf | grep -E '^Pages: +5$'
+pdftoppm -png -scale-to 950 atlas/Atlas-01.pdf "$1/plate"
+sh checks/report.sh "$1"
+pdfinfo Report-01.pdf | grep Pages
+pdftoppm -png -scale-to 440 Report-01.pdf "$1/report"
