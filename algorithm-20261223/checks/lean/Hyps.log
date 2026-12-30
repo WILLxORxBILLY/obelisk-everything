@@ -63,6 +63,8 @@ Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y)
 Comparison.fibres_are_radical_cosets :: 
 Comparison.fix_move :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x' y1 ;; C.Ind2 x' y' ;; C.B x' y1 = C.B x' y'
 Comparison.fixed_perp :: C.T a v = v
+Comparison.flip_minus_id :: 
+Comparison.flip_rank_one :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; v ≠ C.zero
 Comparison.form00 :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
 Comparison.form_0y :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; y ≠ C.zero
 Comparison.form_pair :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y
@@ -126,10 +128,13 @@ Comparison.turns_equiv :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y)
 Comparison.turns_inj :: C.turns l u = C.turns l v
 Comparison.turns_sm :: 
 Comparison.turns_zero :: 
+Comparison.two_flips_rank_two :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; u ≠ C.zero ;; v ≠ C.zero ;; u ≠ v
+Comparison.two_flips_value :: 
 Comparison.vec_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
 Comparison.vec_trans_l :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
 Comparison.witness_exists :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero
 Comparison.witness_flip :: C.B a v = true
+Comparison.witnesses_generate :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; d ≠ C.zero
 Comparison.witnesses_separate :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → C.B v p = false
 Comparison.x0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x C.zero = C.sm c x
 Comparison.xx_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x x = C.sm c x
