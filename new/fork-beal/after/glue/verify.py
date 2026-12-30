@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as w:
     cmd=['lean','-j2','-DwarningAsError=true']
     names=[]
     total=prior=0
-    for name in ['pinned/One','Population','Context','Dense','Third','native/Rectangles']:
+    for name in ['pinned/One','Population','Context','Dense','Third','Filters','native/Rectangles']:
         f=root/(name+'.lean')
         doc=f.read_text()
         assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|run_cmd)\b',doc)

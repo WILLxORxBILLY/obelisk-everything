@@ -1,6 +1,8 @@
 # What survives a shared product?
 
-**[Report 06 · Joint answers](after/glue/README.md)** · [Interactive atlas](after/glue/atlas.html) · [Population and certificate proofs](after/glue/LIFT.md)
+**[Report 06 · Joint answers](after/glue/REPORT.md) · [Seven-view explorer](after/glue/atlas.html) · [Proof and replay index](after/glue/README.md)**
+
+A shared port forces sharp bounds on joint dependence above one third and one half coverage. Polynomially many sampled certificates suffice under fixed exclusion with a sound check. A seed-retaining table has a sharp linear limit at the first failing budget.
 
 **[Report 05](after/exclusion/REPORT.md) · [Six-view explorer](after/exclusion/atlas.html) · [Proof and replay index](after/exclusion/README.md)**
 

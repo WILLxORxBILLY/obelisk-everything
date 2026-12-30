@@ -14,10 +14,10 @@ code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word
 .matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
 @media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
 .seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653307;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}@media(max-width:500px){.seed{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px;overflow-wrap:anywhere}td,th,.box{overflow-wrap:anywhere}}@media(min-width:791px) and (max-width:930px){.seed{grid-template-columns:repeat(4,1fr)}} .kg{display:grid;gap:6px;align-items:center;text-align:center;margin:16px 0}.kg .cell{font-size:25px;padding:12px 4px;border:2px solid transparent}.kg .z1{background:#067369;color:white}.kg .z0{background:#e4efec;color:#163449}.kg .cell[aria-pressed="true"]{border-color:#cc6b27;box-shadow:0 0 0 2px #dd9958}.badge{padding:3px;border-radius:4px}.ruler{background:#e3e8eb;height:16px;position:relative;margin-top:10px}.ruler div{background:#08766c;height:16px}.ruler i{position:absolute;top:-3px;height:22px;border-left:2px solid #c45c25}.leg{position:relative;height:26px}.leg span{position:absolute}.leg span:nth-child(2){left:32%}.leg span:nth-child(3){left:49%}.leg span:nth-child(4){right:0}td,.stat strong{overflow-wrap:anywhere}
-</style></head><body>
+.wide{overflow-wrap:anywhere}</style></head><body>
 <header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 06 &nbsp; · &nbsp; Shared fibres</div></div></header>
 <main><nav aria-label="Views"></nav><section id="page"></section></main>
-<footer><div>Offline edition &nbsp; · &nbsp; 6 Lean modules &nbsp; · &nbsp; 78 native judgments and 78 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<footer><div>Offline edition &nbsp; · &nbsp; 7 Lean modules &nbsp; · &nbsp; 78 native judgments and 78 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
 <script>
 'use strict';
 const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
@@ -32,7 +32,7 @@ const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s
 const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
 function bin(i,d=3){return i.toString(2).padStart(d,'0')}
 const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
-const tabs=['Port density','Joint fibre','Future tests','Recovery','Certificates','Population'],names=['density','join','tests','recovery','lifts','population'];
+const tabs=['Port density','Joint fibre','Future tests','Recovery','Certificates','Population','Seed retention'],names=['density','join','tests','recovery','lifts','population','retention'];
 let section=0,shape=1,cell=3,actor=2,ma=9,mb=6,twin=0,menu=104,test=1,obs='111?',eid=4,example=1,model=0,C=3,depth=5,mod=16,disc=1;
 const num=x=>BigInt(x).toLocaleString('en-US'), values=(xs)=>xs.map(x=>[x,x]);
 const choose=(lab,id,xs,v,extra='')=>sel(lab,id,xs,v,id+'=+this.value;'+extra);
@@ -156,10 +156,35 @@ function population(){
  note(v[4]?'Violation':exact?'Zero':'Modular alias',v[4]?'The pair charges M. One directed charge can be as small as 1.':exact?'With |z| < M the zero sum forces exact equality.':'At z = ±M the same zero sum hides a nonzero discrepancy. Independent guards enforce the strict bound.',!exact)))+
  note('What remains sound','Every positive singleton still lifts to a genuine model on this schedule. A certificate for one possibility does not certify that every answer agrees.')
 }
+let sampleIndex=5,bucket=0;
+function retention(){
+ const series=D.keep.series,r=series[sampleIndex],f=D.keep.filters[bucket],u=D.keep.small[sampleIndex];
+ const x=a=>42+(a.cnf.length-series[0].cnf.length)*386/(series.at(-1).cnf.length-series[0].cnf.length),y=n=>172-n*1.22;
+ const line=(g,col)=>`<polyline fill="none" stroke-width="3" stroke="${col}" points="${html(series,q=>x(q)+','+y(g(q))+' ')}"/>${html(series,q=>`<circle cx="${x(q)}" cy="${y(g(q))}" r="${q===r?5:2.5}" fill="${col}"/>`)}`;
+ const chart=`<svg viewBox="0 0 462 225" role="img" aria-label="Binary logarithms of the seed count and the sharp capacity per table, by tagged CNF length">
+ <g font-family="Liberation Sans,Arial" font-size="13" fill="#355060" text-anchor="end">
+ ${html([0,32,64,96,128],n=>`<text x="31" y="${y(n)+4}">${n}</text><path d="M42 ${y(n)}H428" stroke="#d5dfdd"/>`)}
+ <path d="M${x(r)} 8V172" stroke="#7897a0" stroke-dasharray="4 3"/>
+ ${line(q=>q.ell,'#ac4525')}${line(q=>Math.log2(q.upper),'#006c62')}
+ ${html([0,7,9,10,11],i=>`<text x="${x(series[i])}" text-anchor="middle" y="192">${fmt(series[i].cnf.length)}</text>`)}
+ <text x="235" y="218" text-anchor="middle">Tagged CNF bits</text></g></svg>`;
+ return header('07  /  Bounded certificates    ·    uniform controls','How many original seeds fit in one table?',
+ 'At depth seven with at most ten tokens, one table can retain at most ℓ + 3 seeds for ℓ ≥ 7. Every tested restriction of a retained seed must have positive count. Replacing the seed removes this requirement.')+
+ bar(choose('Seed bits','sampleIndex',series.map((q,i)=>[i,q.ell]),sampleIndex)+choose('Filter (t, z)','bucket',D.keep.filters.map((v,i)=>[i,v.t+', '+v.z]),bucket))+
+ stats([['Tagged bits',fmt(r.cnf.length)],['Seed count','2<sup>'+r.ell+'</sup>'],['Per table',r.upper],['Filtered tapes',f.count+' / 256']])+
+ row(box('Capacity on a constant circuit',`<div class="legend"><span class="amber">log₂ all seeds</span><span class="kicker">log₂ retained at most</span></div>`+chart+
+ `<p>The circuit uses ${fmt(r.raw.length)} bits and ${r.ell} dead ANDs. Its tagged CNF has ${fmt(r.clauses)} clauses, ${fmt(r.clean)} after removing one repeated unit. To retain every seed requires at least <b class="wide">${num(r.needed)}</b> tables.</p>`+
+ (u?more('Retained seeds at mass ten · '+fmt(u.splits)+' splits',u.retained.join(' · ')):'<p class="slim">For enumerated retained seeds, choose 7 to 10 seed bits.</p>')+
+ more('Circuit encoding',r.raw)+more('CNF encoding',r.cnf)),
+ box('A separate filter experiment',`<p>The XOR circuit returns 01 or 10 on success. Keep a word w when w mod t = z. Repeat four times. Six branches are legal and three never succeed.</p>`+
+ table(['t','z','Output','Enabled','Bits'],D.keep.filters.map(q=>[q.t,q.z,q.word?tag(q.word,true):tag('Blank',false),q.count,fmt(q.raw.length)]),bucket)+
+ `<p class="slim">Selected circuit has ${f.a} ANDs and ${f.b} NOTs. ${f.word?'Every success returns '+f.word+'.':'No exclusion answer can be trusted on this branch.'}</p>`+more('Filtered circuit encoding',f.raw)))+
+ note('Conditional on Dₘ','A polynomial bound on distinct sampled certificates suffices with a sound verifier and inverse-polynomial success. Only verified candidates count. The general filter procedure can run the total program on off-promise inputs.',true)
+}
 function paint(){
  const id=document.activeElement.id;
  document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
- $('page').innerHTML=[density,join,tests,recovery,lifts,population][section]();
+ $('page').innerHTML=[density,join,tests,recovery,lifts,population,retention][section]();
  if(id&&$(id))$(id).focus({preventScroll:true});
 }
 function go(i){section=i;location.hash=names[i]}

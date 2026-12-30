@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import json, sys
 root = Path(__file__).resolve().parent
 data = json.loads((root/'atlas.json').read_bytes())
-names = ['density','join','tests','recovery','lifts','population']
+names = ['density','join','tests','recovery','lifts','population','retention']
 err = []
 fig = root/'figures'
 write = '--write' in sys.argv
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         print(name,len(png),'bytes')
     counts=page.evaluate("""()=>{
       const assert=(v,lab)=>{if(!v)throw Error(lab)};
-      let counts=[0,0,0,0,0,0];
+      let counts=[0,0,0,0,0,0,0];
       function render(i){
         section=i;paint(); counts[i]++;
         return [...document.querySelectorAll('.stat strong')].map(e=>e.textContent)
@@ -85,13 +85,19 @@ with sync_playwright() as pw:
         assert(+y[0]===7&& +document.querySelector('table:last-of-type').rows.length>1,'population')
         assert(+[...document.querySelectorAll('td')].at(-1).textContent===(disc%mod?mod:0),'pair')
       }
-      shape=1;cell=3;actor=2;ma=9;mb=6;twin=0;menu=104;test=1;obs='111?';eid=4;example=1;model=0;C=3;depth=5;mod=16;disc=1;section=5;paint();
+      for(const [i,r] of D.keep.series.entries())for(const [j,f] of D.keep.filters.entries()){
+        sampleIndex=i;bucket=j;
+        let y=render(6);
+        assert(y[0]===fmt(r.cnf.length)&&+y[2]===(r.ell+3)&&y[3]===f.count+' / 256','retention')
+      }
+      sampleIndex=5;bucket=0;
+      shape=1;cell=3;actor=2;ma=9;mb=6;twin=0;menu=104;test=1;obs='111?';eid=4;example=1;model=0;C=3;depth=5;mod=16;disc=1;section=6;paint();
       return counts
     }""")
     print('Desktop scripted checks',counts)
     for width in [810,375,320]:
         page.set_viewport_size({'width':width,'height':812})
-        for i in range(6):
+        for i in range(7):
             click(i)
         print('All layouts',width)
     page.set_viewport_size({'width':375,'height':812})
@@ -140,5 +146,14 @@ with sync_playwright() as pw:
     assert 'Modular alias' in page.inner_text('#page')
     action('Alias M')
     assert page.locator('#disc').input_value()=='32'
+    click(6)
+    pick('sampleIndex',11)
+    pick('bucket',8)
+    assert stats()[3]=='0 / 256'
+    for item in page.locator('summary').all():
+        item.click()
+        layout()
+    pick('sampleIndex',1)
+    assert stats()[2]=='11'
     browser.close()
     print('PASS mobile clicks, selections, encodings, reversals and alias control')

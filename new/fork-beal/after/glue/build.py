@@ -263,6 +263,9 @@ native=json.loads((ROOT/'native/fixtures.json').read_text())
 data=dict(controls=native,small=small,big=big,sizes=sizes,pop=population(big),
           contexts=contexts(),anchors=anchors(),penalty=penalty(),embed=exact_half(),
           shapes=[ports(n) for n in ['Full','Half','Balanced','Third']])
+sys.path.insert(0,str(ROOT))
+from filters import controls
+data["keep"]=controls(small,data["pop"],decode,binary)
 payload=json.dumps(data,separators=(',',':'))
 put('atlas.json',payload+'\n')
 put('atlas.html',(ROOT/'template.html').read_text().replace('@@DATA@@',payload))
