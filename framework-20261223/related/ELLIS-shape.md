@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`bdf41fbb…`), after `checks/ellis/computed/fix_shape.pl` (read first) was run here on `44468b56…`; the result matches. It was written at Billy's third "Force the start net".
+- The report matches the sha256 the Ellis session gave (`bbc689ca…`), after `checks/ellis/computed/fix_shape.pl` and `fix_shape_2.pl` (read first) were run here on `44468b56…`; the result matches. It was written at Billy's third "Force the start net".
 - Lean: `checks/EllisShape.lean` (the report's `Shape.lean`; Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyfourth/` holds `S1_plane.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/grow.lean` (read first) was run here with `lean --run` on rows of 25 (1 and 2 rounds), planes of 9 (1 round) and 7 (2 rounds) and a cube of 5 (1 round): nothing outside the bounds, as reported.
@@ -67,11 +67,11 @@ After ten rounds this covers everything smaller than 1,024 steps.
 |---|---|---|
 | It hangs together | Nature: laboratories agree on i (`REAL.md`, `ONE.md`) | No |
 | It branches | Nature: the test on three sides (`BRANCH.md`) | No |
-| It has no end, or is very large | Asked for: space and new things must last. N links across last about log₂ N rounds (`LEAST.md`) | No |
+| ~~It has no end, or is very large~~ It is larger than anybody has looked (Dec 30, `LARGE.md`) | N links across last about log₂ N rounds (`LEAST.md`). That there is no end can never be seen | No |
 | Three dimensions in the large | Nature: the ball, if a ruler counts links | No |
 | Everything smaller than 2ⁿ steps | Fades from the distances | It cannot be read from them |
 
-**Small details fade. The shape in the large stays readable.** The register takes every net, so nothing inside it will ever pick one. Nature picks a family: one piece, branching, large, three dimensions. Two nets of that family that differ only in small details cannot be told apart by distances, beyond four links. But two that differ in the large can: a net that closes on itself stops growing in the count, and a net with a bent region counts differently there. I have not looked at what nature says about that. (~~This is as far as the start net goes.~~ That was too strong.) [Mine]
+**Small details fade. The shape in the large stays readable.** The register takes every net, so nothing inside it will ever pick one. Nature picks a family: one piece, branching, large, three dimensions. Two nets of that family that differ only in small details cannot be told apart by distances, beyond four links. But two that differ in the large can: a net that closes on itself stops growing in the count, and a net with a bent region counts differently there. `LARGE.md` looks at it. (~~This is as far as the start net goes.~~ That was too strong.) [Mine]
 
 **For Ellis:** his space has three dimensions, and they are put in by hand. Here they are supplied too. What is new is that they are a fact about the start that somebody can still read today.
 
