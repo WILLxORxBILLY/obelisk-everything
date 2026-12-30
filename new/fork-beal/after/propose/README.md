@@ -8,7 +8,7 @@ With Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` on the s
 
 [Sharp degree threshold](DEGREE.md) · [Binary oracle reduction](SHIELD.md) · [Conditional hierarchy theorem](ORACLES.md) · [Reply checks](Shield.lean)
 
-The full proof driver imports all three handwritten modules together. Run these commands in this folder with the above toolchain, Python 3.12 and the Mathlib checkout at the stated pin.
+The full proof driver imports all four handwritten modules together. Run these commands in this folder with the above toolchain, Python 3.12 and the Mathlib checkout at the stated pin.
 
 ```sh
 set -eo pipefail
@@ -17,3 +17,7 @@ python3 -IB controls.py | diff -u controls.log -
 ```
 
 [Rebuild log](rebuild.log) · [Ranks and encodings](controls.log) · [Raw witness and rank data](controls.json). The eight reports for Shield check integer amplification, reply cases, a finite union estimate and summing the assumed per-factor costs. The degree filtration, sharp examples, complexity arguments and oracle constructions are written proofs. The verified cases are finite controls. The native verifier has separate dependencies and both export paths in its [replay notes](native/README.md#4-replay).
+
+[Complete witnesses](TRACE.md) · [Character estimates](Character.lean) · [Wire tests](wires.py) · [Log](wires.log) · [Exact data](wires.json)
+
+The proof driver now includes Character with four further dependency reports. Run `python3 -IB wires.py | diff -u wires.log -` with pipefail to check the saved model traces, complete coordinate degrees, projected optima and 720 rational edit bounds. The underlying Fourier and complexity arguments are written proofs with the exact Lean coverage specified in §5.
