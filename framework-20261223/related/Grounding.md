@@ -640,7 +640,7 @@ Billy, Dec 30: "figure it out by following pure math and logic". Step 176.
 4. *My own error in this.* P1 and P2 were about what is performed. In step 93 I read P2 as what is allowed. The gap I then asked Billy about was one I had made.
 5. *Where it can be pressed:* point 1 takes "only those two" as true at each moment, not only of the whole run. Point 2 does not need that.
 
-6. *Corrected by the Lincoln session, Dec 30:* I had concluded "rounds are forced". Between two things of which neither is a part of the other there is no before or after, so rounds say more than the things do.
+6. *Corrected by the Lincoln session, Dec 30:* I had concluded "rounds are forced". Between two things of which neither is a part of the other, nothing fixes a before or after, so rounds say more than the things do.
 7. *A consequence I had missed:* "all kinds end equally common" (Run S) holds counted by depth. Counted by size it does not hold. [scan: `TwoCountsScan.py`]
 
 **Outcome.** Force: as soon as both are there. The bare frame has no chance, no choice, no schedule and no shared moment: the start fixes everything.
