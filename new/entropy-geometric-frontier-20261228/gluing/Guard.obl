@@ -1,0 +1,33 @@
+# Total production on the two-leaf listener example. A miss gives zero.
+model Guard {
+ port [b,c,s,p,q]
+ compare = [[0,0,1,1,0],[0,0,1,0,1],[1,1,0,0,0],[1,0,0,0,0],[0,1,0,0,0]]
+}
+d = other(q,other(b,c))
+e = other(p,d)
+a0 = s
+a1 = other(s,b)
+a2 = other(s,c)
+a3 = other(a1,c)
+case x = [a0,a1,a2,a3]
+case y = [produce(p,a0),produce(p,a1),produce(p,a2),produce(p,a3)]
+case z = [produce(d,produce(p,a0)),produce(d,produce(p,a1)),produce(d,produce(p,a2)),produce(d,produce(p,a3))]
+case w = [produce(e,produce(d,produce(p,a0))),produce(e,produce(d,produce(p,a1))),produce(e,produce(d,produce(p,a2))),produce(e,produce(d,produce(p,a3)))]
+read u = compare(p,x)
+read v = compare(q,x)
+read firstHit = compare(c,y)
+read secondHit = compare(e,z)
+read alive = compare(c,w)
+read retained = compare(p,w)
+read gone = compare(q,w)
+read sign = compare(s,w)
+read zero = other(u,u)
+read expect = other(u,change(u,v))
+prove force(zero,0,other(firstHit,u),0)
+prove force(zero,0,other(secondHit,expect),0)
+prove force(zero,0,other(alive,expect),0)
+prove force(zero,0,other(retained,expect),0)
+prove force(zero,0,gone,0)
+prove force(zero,0,other(sign,expect),0)
+refute covers([u],alive)
+refute covers([v],alive)

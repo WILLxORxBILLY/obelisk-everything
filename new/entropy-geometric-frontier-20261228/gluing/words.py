@@ -6,7 +6,7 @@ from itertools import product, chain
 import sys, json, hashlib, csv
 if not __debug__: raise RuntimeError("Assertions required")
 root=Path(__file__).resolve().parent
-examples=('Joined','Apart','Move','Pair','Shear')
+examples=('Joined','Apart','Move','Pair','Shear','Guard')
 
 def local(out):
     # Independent reconstruction, followed by comparison to the native columns.
@@ -39,6 +39,8 @@ def local(out):
                      nextLive=1,sign=i^j,nextSign=i,zero=0,firstBit=1,secondBit=1).items():
             t[a].append(v)
     L['Shear']=dict(t)
+    L['Guard']=dict(u=[0,1,0,1],v=[0,0,1,1],firstHit=[0,1,0,1],gone=[0]*4,zero=[0]*4,
+                    **{k:[0,1,0,0] for k in ('secondHit','alive','retained','sign','expect')})
     if out is not None:
         for k,r in L.items():
             for a,v in r.items(): assert out[k][a]==v,(k,a)
@@ -416,6 +418,38 @@ def bin_data(H,c,L,labels,flats,enc):
                 allHolds=Q(frozen,M),law=a,leaf=b,repeated=same,transport=j,separated=j['K'],
                 transportProxy=Q(j['score'],M),transportTV=2*(j['K']-ideal)/M)
 
+def guards(enc):
+    # e_0,...,e_11 followed by listener coordinates then s.
+    s=1<<24
+    def hit(x,y):
+        return (((x>>24)*y)^((y>>24)*x)^((x>>12)&y)^((y>>12)&x)) # masked below
+    def B(x,y):
+        return (hit(x,y)&4095).bit_count()&1
+    def prod(a,x):return a^x if B(a,x) else 0
+    out=[]
+    for t in range(16):
+        # Target t contains the 3 address bits, then the parity.
+        actors=[];prefix=0
+        for j,mask in enumerate((73,146,292,4095)):
+            a=mask<<12
+            if j==3 and not B(a,prefix):a^=513
+            if (t>>j&1)^B(a,prefix)^1:a^=512
+            prefix^=a
+            actors.append(a)
+        actors.append(prefix)
+        count=Counter()
+        for i,x in enumerate(enc):
+            w=i|s
+            for h,a in enumerate(actors):
+                w=prod(a,w)
+                if w:count[h]+=1
+            assert w==((s|i) if ((x//512)+8*(x%2))==t else 0)
+        assert list(count.values())==[2048,1024,512,256,256]
+        out.append(dict(target=t,actors=actors,live=list(count.values())))
+    print('Four guards and one restoring production per sign cell. All 65536 cases.')
+    return out
+
+
 def compose(out=None):
     L=local(out);enc=encode(L['Move'])
     original_data=original(enc,L)
@@ -433,7 +467,7 @@ def compose(out=None):
         totals.append({k:total(k) for k in ('W','proxy','tv','leafProxy','leafTV','transportProxy','transportTV')})
         print('H',h,'overall W',total('W'),'best two pivots',total('proxy'),
               'one leaf per move',total('leafProxy'),'joint TV',total('tv'))
-    data=dict(fixedWord=fixed_word(enc,L["Shear"]),bins=bins,totals=totals,original=original_data,
+    data=dict(guards=guards(enc),fixedWord=fixed_word(enc,L["Shear"]),bins=bins,totals=totals,original=original_data,
               columns={k:{a:r[a]for a in ('left','right','rightAfter','fused')}for k,r in L.items()if k in ['Joined','Apart']})
     s=json.dumps(data,indent=2,default=str)+'\n'
     target=root/'native.json'
