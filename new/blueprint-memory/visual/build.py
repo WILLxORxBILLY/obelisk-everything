@@ -107,10 +107,10 @@ def support():
     return svg(856,376,"A square of admissible pairs hides an alternating mass change. Splitting stops removes the cycle.", b, '#edf2ef')
 
 
-def plot(rows, key, title, unit):
+def plot(rows, key, title, unit, limits=False):
     """Use equally spaced log2 x values and a log2 y axis. Keep all raw values in titles."""
     b = text(21, 32, title, 20, INK, 'start', True)
-    b += text(21, 57, unit + " · both axes log₂", 15, GRAY, 'start')
+    b += text(21, 57, unit + (" · vertical axis log₂" if limits else " · both axes log₂"), 15, GRAY, 'start')
     series = [('old', 'Wide', RUST), ('new', 'Response classes', TEAL)]
     values = [log2(row[prefix+'_'+key]) for prefix, _, _ in series for row in rows]
     step = max(1, ceil((max(values)-min(values))/5))
@@ -118,13 +118,15 @@ def plot(rows, key, title, unit):
     end = max(start+step, step*ceil(max(values)/step))
     y = lambda v: round(310 - 198*(v-start)/(end-start), 2)
     x = lambda n: round(106 + (log2(n)-2)*38, 2)
+    if limits:
+        x = lambda n: round(106 + (n-1)*380/9, 2)
     for exp in range(start, end+1, step):
         b += line(106, y(exp), 486, y(exp))
         b += text(96, y(exp)+5, f'{2**exp:,}', 14, GRAY, 'end')
     for row in rows:
         xx = x(row['stops'])
         b += text(xx, 335, f"{row['stops']:,}", 14, GRAY)
-    b += text(296, 362, 'Available stops  N', 15, GRAY)
+    b += text(296, 362, 'Independently visible sites' if limits else 'Available stops  N', 15, GRAY)
     for i, (prefix, label, color) in enumerate(series):
         left = [22, 154][i]
         b += line(left, 82, left+30, 82, color, 2.5, '6 4' if i else '')
@@ -135,13 +137,13 @@ def plot(rows, key, title, unit):
         for xx, yy, row in [(left+15,82,None),*values]:
             b += '<g>'
             if row:
-                b += f"<title>N = {row['stops']:,} · {label} · {row[prefix+'_'+key]:,} {unit}</title>"
+                b += f"<title>{'Sites' if limits else 'N'} = {row['stops']:,} · {label} · {row[prefix+'_'+key]:,} {unit}</title>"
             if i:
                 b += rect(xx-4, yy-4, 8, 8, color, 0)
             else:
                 b += f'<circle cx="{xx}" cy="{yy}" r="6" fill="white" stroke="{color}" stroke-width="2.5"/>'
             b += '</g>'
-    return svg(526,382,title+'. '+unit+' versus available stops on log scales.',b)
+    return svg(526,382,title+'. '+unit+(' versus visible sites.' if limits else ' versus available stops on log scales.'),b)
 
 
 def main():
@@ -154,7 +156,10 @@ def main():
         assert r['old_bins'] == n and r['new_bins'] == 4
         assert r['old_bits'] == 2*n*(n**63).bit_length()
         assert r['new_bits'] == 8*(n**64//4).bit_length()
-    figures = {'pipeline':pipeline(), 'support':support(),
+    with (HERE.parent/'evidence/limit.csv').open() as file:
+        limits = [dict(stops=int(r['sites']),old_bytes=int(r['old_bytes']),new_bytes=int(r['new_bytes'])) for r in csv.DictReader(file)]
+    figures = {'limit':plot(limits, 'bytes', 'When the map costs more', 'JSON bytes', True),
+               'pipeline':pipeline(), 'support':support(),
                'states':plot(rows,'bins','Saved checkpoint size','Bins'),
                'bits':plot(rows,'bits','Count and mass storage','Coefficient bits'),
                'runtime':plot(rows,'ns','Median continuation time','Nanoseconds')}
@@ -162,6 +167,7 @@ def main():
         (HERE/(name+'.svg')).write_text(figure+'\n', encoding='utf-8')
     page = (HERE/'page.html.in').read_text(encoding='utf-8')
     for name,data in {**figures, 'hero':hero(), 'square':graph(False), 'split':graph(True),
+                      'nativeRows':(HERE.parent/'evidence/rows.json').read_text().strip(),
                       'data':json.dumps(rows, separators=(',',':'))}.items():
         page = page.replace('@@'+name+'@@', data)
     assert '@@' not in page

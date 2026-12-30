@@ -50,6 +50,12 @@ def check(page):
     for n in [4,16,64,256,1024,4096]:
         text('#size').select_option(str(n))
         assert text('#huge').text_content()==str(n**64)
+    for idx, counts in enumerate([(8,10),(3,4),(6,7),(1,1),(2,4),(2,4)]):
+        text('#track').select_option(index=idx)
+        for joint, count in enumerate(counts):
+            text('#joint').set_checked(bool(joint))
+            assert text('#equiv').text_content().split()[0]==str(count)
+            assert text('#books tbody tr').count()==12
     assert not errors, errors
 
 if __name__ == '__main__':
@@ -57,4 +63,4 @@ if __name__ == '__main__':
         browser=pw.chromium.launch(executable_path=which('chromium'))
         check(browser.new_page())
         browser.close()
-    print("PASS · 84 trace states, 4 probe menus, 5 perturbations, 6 benchmark sizes, 4 viewport widths")
+    print("PASS · 84 trace states, 4 probe menus, 5 perturbations, 6 benchmark sizes, 4 viewport widths, 12 observable record partitions")

@@ -1,0 +1,47 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+    Finished `release` profile [optimized] target(s) in 0.19s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-memory/target/release/deps/blueprint_memory-59a3b80a8ecf3389)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/receiver.rs (/workspace/scratch/dec21-memory/target/release/deps/receiver-148faf5c55e6db24)
+
+running 6 tests
+test conditional_zero_weight ... ok
+test noncontiguous_and_full ... ok
+test parity_and_support_families ... ok
+test protocols_are_smaller_than_joint_records ... ok
+test retained_equations ... 10368 continuation checks, 32 words, 16 reachable at checkpoint
+ok
+test scope_and_rejection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+   Doc-tests blueprint_memory
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running `/workspace/scratch/dec21-memory/target/release/examples/native`
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running `/workspace/scratch/dec21-memory/target/release/examples/limit`
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running `/workspace/scratch/dec21-memory/target/release/examples/scaling`
+Rust answers, stored states, sizes and integer bits reproduced. Timings remeasured.
+K2,2 and K4,2 verified. 36,608 event/menu tests, 5 threshold trees.
+All 2x2 and 3x3 unit-margin masks and events verified
+Memory 27 Lean axiom reports reproduced
+Integer 5 Lean axiom reports reproduced
+72 cases, 288 class pairs, 144 answer pairs, 12 native judgments
+Force totals {'Is': 15, 'Isnt': 15, 'Both': 24, 'Neither': 18}
+Raw import failure reproduced, adjusted certificate verified
+All six SVGs and self-contained HTML reproduced
+PASS · 84 trace states, 4 probe menus, 5 perturbations, 6 benchmark sizes, 4 viewport widths, 12 observable record partitions
+PASS

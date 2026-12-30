@@ -1,5 +1,7 @@
 # Observable checkpoint memory
 
+[Report 01](REPORT-01.md) · [Interactive explorer](visual/index.html) · [Replay](REPLAY.md) · [Native control](native/README.md) · [Integer criterion](INTEGER.md)
+
 [Lean proofs](lean/Memory.lean) distinguish entire records from the hidden
 states they contain. For a declared family of continuations, two records
 agree exactly when no permitted experiment separates them. Merging

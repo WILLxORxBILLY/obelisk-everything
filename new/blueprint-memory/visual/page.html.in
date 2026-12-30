@@ -195,6 +195,15 @@ figure,.panel,.readout,.cards,table{break-inside:avoid}
 <div id="classes" role="status"></div>
 <p class="note" id="classnote"></p>
 </div>
+<div class="panel spacer">
+<h3>Which entire records may merge?</h3>
+<p>In the native test, each of the four A,B response pairs now contains two lengths. The 12 inputs combine three weight tables with four prior filters. Compare answers from separate questions, then allow a filter on A before the final question.</p>
+<div class="control"><label>Return <select id="track"><option>Count and mass</option><option>Count</option><option>Mass</option><option>Parity</option><option>Support</option><option>Force</option></select></label>
+<label class="switch"><input type="checkbox" id="joint">Allow conditioning</label>
+<strong id="equiv" class="teal" role="status"></strong></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Equivalence classes"><table id="books" style="margin-top:16px"></table></div>
+<p class="note">A shared letter means identical answers to every permitted question. Letters are local to the current settings. Each result lists yes then no. Count and mass uses (count, mass) per side. Parity means count modulo two. The mixed weights in length order are 1, 0, 2, 1, 0, 0, 3, 0. All rows come from the Rust and native checks.</p>
+</div>
 </section>
 <section id="support">
 <div class="overline">03 &nbsp; / &nbsp; Feedback from a past reading</div>
@@ -252,6 +261,13 @@ figure,.panel,.readout,.cards,table{break-inside:avoid}
 <div class="scroll" tabindex="0" role="region" aria-label="Timing data"><table id="timing"></table></div>
 <p class="note">All times are nanoseconds. Build is the Wide checkpoint and reduction is the extra compilation step. Each setup is a single measurement. The median continuation figures exclude setup.</p>
 </div></details>
+<div class="cards spacer">
+<div class="panel"><h3>Ten sites that resist this compression</h3>
+<p>Now give each visible site its own independent length 0 or 1, with weights 1 and 0. All 1,024 words can occur. A full reading distinguishes each word, even though 1,023 have zero mass.</p>
+<p>At ten sites the explicit map occupies <strong>743,563 bytes</strong>. Wide keeps independent factors in <strong>813 bytes</strong>. It peaks at two live sweep states on each equality query. Both paths agree for every word at every size shown.</p>
+<p class="note">This growth is specific to the explicit map. The bits of the input need not grow exponentially.</p></div>
+<div class="panel">@@limit@@</div>
+</div>
 </section>
 </main>
 <footer><span>Obelisk &nbsp; / &nbsp; Blueprint memory &nbsp; · &nbsp; Data embedded from evidence/scaling.csv</span><a href="#top">Back to top ↑</a></footer>
@@ -393,6 +409,30 @@ function selectSize(){
     fmt(r.new_bits/8)+' = '+fmt(r.new_bits)+' bits. A fixed bin count still requires growing integers.';
 }
 $('size').onchange=selectSize;
+const nativeRows = @@nativeRows@@;
+function books(){
+  const n=$('joint').checked?6:2;
+  const field=$('track').selectedIndex;
+  const headings=['A','B','A after A=0','B after A=0','A after A=1','B after A=1'];
+  let html='<thead><tr>'+['Weights / kept','Class',...headings.slice(0,n)].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>';
+  const groups=new Map();
+  for(let i=0;i<12;i++){
+    const desc=['Unit','Zero','Mixed'][Math.floor(i/4)]+' / '+['all','A=B','A≠B','none'][i%4];
+    const cells=nativeRows.slice(6*i,6*i+n).map(r=>{
+      const [y,z]=r[5];
+      if(field===5) return y[0]?(z[0]?'Both':'Is'):(z[0]?'Isnt':'Neither');
+      return r[5].map(([c,m])=>['('+c+', '+m+')',c,m,c%2,Number(c>0)][field]).join(' / ');
+    });
+    const k=JSON.stringify(cells);
+    if(!groups.has(k)) groups.set(k,String.fromCharCode(65+groups.size));
+    html+=tr([desc,'<b class="teal">'+groups.get(k)+'</b>',...cells]);
+  }
+  $('books').innerHTML=html+'</tbody>';
+  $('equiv').textContent=groups.size+(groups.size===1?' class':' classes')+' from 12 inputs';
+}
+$('joint').onchange=books;
+$('track').onchange=books;
+books();
 render();
 updateCycle();
 selectSize();
