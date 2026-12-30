@@ -14,8 +14,11 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'Shared.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shared.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
-2f8483230ec45d5c3657c04cfea27ef2c44f8b669df6149a28134949b772d97c  Signs.lean
+ee001084709e4764a3129d5b42e6cba6a61ae1fdf3a412daa6f2adc1e74aca3f  Signs.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Signs.olean Signs.lean
+'Signs.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.upper_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Signs.latent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Signs.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Signs.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]

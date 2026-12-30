@@ -39,6 +39,28 @@ theorem odds (v r x y z : ℝ) (a : x*(1+v)=1)
       show 1-z=z*v*r^2 by linarith]
   ring
 
+
+theorem fourth (w s : ℝ) :
+    w*(2-2*(2*(2*s-1)^2-1))=16*w*s*(1-s) := by ring
+
+theorem equality (m : ℝ) :
+    m^2*(1-m^2)=0 ↔ m*(1-m^2)=0 := by
+  simp [mul_eq_zero]
+
+theorem upper_literal (a b d u z : ℝ) (hd : d ≠ 0)
+    (ha : a*z = b*d) (hb : (1-u)*z = b*d) (hpos : b ≠ 0) :
+    a = 1-u := by
+  have hz : z ≠ 0 := by
+    intro h
+    rw [h, mul_zero] at ha
+    exact (mul_ne_zero hpos hd) ha.symm
+  exact mul_right_cancel₀ hz (ha.trans hb.symm)
+
+#print axioms fourth
+#print axioms equality
+#print axioms upper_literal
+
+
 #print axioms latent
 #print axioms lag
 #print axioms sphere
