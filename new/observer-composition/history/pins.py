@@ -30,3 +30,19 @@ assert manifest.read_text()==data
 print('Checked',len(lines),'pinned files against hashes and paths.')
 if os.environ.get('CHECK_REFS')=='1':
     print('All pinned files also matched the Git objects.')
+
+lines=[]
+refs.update({'laterOrigin':('bab659d9eab282435c4e3d589dcf68a87765f19d','new/relational-origin/exterior/'),
+             'laterIntegration':('c37a97ff9fdc4661aaa5bdd29e1ae12af0a06232','new/integration/report-09/')})
+for f in sorted(Path('update').glob('*')):
+    if f.suffix in {'.lean','.obl'}:
+        check(f,'laterIntegration' if f.stem=='Trace' else 'laterOrigin',f.name)
+assert len(lines)==6
+manifest=Path('update/pins.tsv')
+data='\n'.join(lines)+'\n'
+if not manifest.exists() and os.environ.get('CHECK_REFS')=='1':
+    manifest.write_text(data)
+assert manifest.read_text()==data
+print('Checked six additional peer sources for the retest comparison.')
+if os.environ.get('CHECK_REFS')=='1':
+    print('All six updates matched their pinned Git objects.')

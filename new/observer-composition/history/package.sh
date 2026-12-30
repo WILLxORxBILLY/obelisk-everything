@@ -64,9 +64,9 @@ exec bash new/observer-composition/history/offline.sh
 RUN
 chmod +x "$root/REPLAY.sh"
 cat >"$root/README.txt" <<'README'
-Which history survived? | Obelisk, Reports 19–21
+Which history survived? | Obelisk, Reports 19–22
 Open new/observer-composition/history/ATLAS.md, REPORT-19.md or history/index.html.
-The five static plates are in new/observer-composition/history/evidence/plates.pdf.
+The six static plates are in new/observer-composition/history/evidence/plates.pdf.
 
 Use bash REPLAY.sh from this unzipped directory on Linux. Extract hidden
 directories too. No Git checkout or network is needed to run the checks.
@@ -77,7 +77,7 @@ Keep the output path printed at the start for the rebuilt results.
 The archive includes pinned Rust sources and locked dependencies, including
 the repository replacement core. No historical v8 implementation is assumed.
 See SOURCE.txt, peer-texts/ and new/observer-composition/history/pins.tsv.
-The replay covers Reports 19–21 and the specified upstream components.
+The replay covers Reports 19–22 and the specified upstream components.
 The earlier reports and their saved evidence are included for context.
 Historical external links and pre-existing research archives are not mirrored.
 README

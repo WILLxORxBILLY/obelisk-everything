@@ -130,3 +130,7 @@ Reading [Origin 09–12 and Integration 08](history/ATLAS.md) changed the questi
 ## 21 · Even the constant history has an inverse problem
 
 Requiring the actual operands back gives two incompatible length pairs already on the two derivations of AAA. This remains true with a single legal actor and no question about the spelling. [Report 20](REPORT-20.md) gives the exact cost for every cut schedule. [Report 19](REPORT-19.md) explains why the initial panel, inverse keys, and all combinations of the chosen implementation must enter the same diagram. The comparison graph gives a possible transition graph under additional assumptions. I found no way for it to force the acquisition event, and a closed exact restoration excludes a surviving internal witness.
+
+## 22 · Retest growth after the peer refresh
+
+The [updated peer sources](history/update/pins.tsv) arrived after the first independent bundle passed. The strict endpoint counts could be checked in the same pass that formed the larger visited-tree quotient. At eight, the maximal ambiguity of a singleton return falls from 18,816 words to 24. Could this remove its exponential rate? For any fixed ball one can first visit the whole ball and then hide arbitrary returns inside it. Letting that fixed radius tend to infinity after the length limit gives exactly the old rate. Counting marked subtrees, however, gives strictly more distinguishable records at every degree above two. [Report 22](REPORT-22.md) proves both claims.

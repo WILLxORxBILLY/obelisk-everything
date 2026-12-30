@@ -1,4 +1,4 @@
-"""Build a self-contained inspector, test its controls offline, then export five plates."""
+"""Build a self-contained inspector, test its controls offline, then export six plates."""
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,7 @@ from io import BytesIO
 from itertools import product
 def load(path):
     return json.loads(Path(path).read_text())
-data=dict(examples=load('acquire/data.json')['examples'],levels=load('fibre/census.json')['4']['levels'],
+data=dict(trees=load('trees.json'),examples=load('acquire/data.json')['examples'],levels=load('fibre/census.json')['4']['levels'],
           splits=load('split.json'),types=load('liftcounts/data.json')['types'])
 page=Path('index.html')
 page.write_text(Path('template.html').read_text().replace('__DATA__',json.dumps(data,separators=(',',':'))))
@@ -55,6 +55,11 @@ def inspect(p):
         choose(p,4,dict(access=access,same=same,back=back))
         ok=access and (not same or not back or same==back==1)
         assert p.locator('.pill').inner_text()==('Tables exist' if ok else 'Impossible')
+    for r in data['trees']:
+        choose(p,5,{'y':r['y']})
+        assert p.locator('svg circle').count()==len(r['visited'])
+        assert p.locator('tr.same td').all_inner_texts()[1:]==[f"{r['classes']:,}",str(r['largest'])]
+    print('All three retest trees and largest classes passed.')
     print('3 paired effects, 26 recorder stages, 90 panel states, 49 inverse schedules, all 18 realization contracts and keyboard controls passed.')
 with sync_playwright() as pl:
     b=pl.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -66,7 +71,7 @@ with sync_playwright() as pl:
     inspect(p)
     for w in [320,390,780,825,960,1240]:
         p.set_viewport_size(dict(width=w,height=930))
-        for i,opts in [(j,{}) for j in range(5)]+[(0,{'ex':2}),(3,{'k':7}),(2,{'show':1,'d':15}),(4,{'same':2,'access':0})]:
+        for i,opts in [(j,{}) for j in range(6)]+[(0,{'ex':2}),(3,{'k':7}),(2,{'show':1,'d':15}),(4,{'same':2,'access':0})]:
             choose(p,i,opts)
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(i,w,opts)
             if w==390 and not opts:
@@ -77,7 +82,7 @@ with sync_playwright() as pl:
         .controls{margin:10px 0}blockquote{margin-top:13px}footer{margin-top:11px}
         *{-webkit-print-color-adjust:exact}""")
     pdf=PdfWriter()
-    for i in range(5):
+    for i in range(6):
         choose(p,i)
         height=p.evaluate("Math.ceil(document.querySelector('main').getBoundingClientRect().height)")
         print('Plate',i+1,'height',height)
@@ -89,7 +94,7 @@ with sync_playwright() as pl:
         pdf.add_page(doc.pages[0])
     pdf.add_metadata({'/Title':'Obelisk | Which history survived?'})
     pdf.write(dest/'plates.pdf')
-    assert len(PdfReader(dest/'plates.pdf').pages)==5
+    assert len(PdfReader(dest/'plates.pdf').pages)==6
     assert not errors,errors
-    print('Chromium',b.version,'offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Five plates and one PDF.')
+    print('Chromium',b.version,'offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Six plates and one PDF.')
     b.close()

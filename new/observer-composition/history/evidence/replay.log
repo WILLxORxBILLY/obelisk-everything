@@ -2,6 +2,8 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 Python 3.12.14
 Checked 26 pinned files against hashes and paths.
 All pinned files also matched the Git objects.
+Checked six additional peer sources for the retest comparison.
+All six updates matched their pinned Git objects.
 ../realize/spine/Selector.lean
 'Launch.finiteUse' depends on axioms: [propext, Quot.sound]
 'Launch.fork' depends on axioms: [propext]
@@ -93,6 +95,40 @@ proof/Split.lean
 'Split.distinguish' depends on axioms: [propext]
 'Split.anonymousCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Split.collapse' does not depend on any axioms
+update/Links.lean
+'Links.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.reverse' depends on axioms: [propext, Quot.sound]
+'Links.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.braidColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.braidRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.strictSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.lostSlide' does not depend on any axioms
+update/Strict.lean
+'Strict.factor' depends on axioms: [propext]
+'Strict.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+update/Trace.lean
+'TraceAudit.suffix' does not depend on any axioms
+'TraceAudit.pullback' does not depend on any axioms
+'TraceAudit.collapsed' does not depend on any axioms
+'TraceAudit.cell' does not depend on any axioms
+'TraceAudit.consecutive' depends on axioms: [propext, Quot.sound]
+'TraceAudit.reversal' does not depend on any axioms
+'TraceAudit.forcedThree' depends on axioms: [propext, Quot.sound]
+'TraceAudit.pairs' depends on axioms: [propext, Quot.sound]
+'TraceAudit.triple' depends on axioms: [propext]
+'TraceAudit.singleStart' depends on axioms: [propext]
+'TraceAudit.returnPair' depends on axioms: [propext]
+'TraceAudit.emptySeparate' depends on axioms: [propext]
+'TraceAudit.window' depends on axioms: [propext]
+'TraceAudit.oneProbe' does not depend on any axioms
+'TraceAudit.phaseCharge' depends on axioms: [propext, Quot.sound]
+'TraceAudit.four' does not depend on any axioms
+'TraceAudit.six' does not depend on any axioms
+'TraceAudit.tagged' does not depend on any axioms
+'TraceAudit.rank4total' does not depend on any axioms
+'TraceAudit.rank6total' does not depend on any axioms
+'TraceAudit.historyDefect' depends on axioms: [propext, Quot.sound]
 Respell.obl 28 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Transport.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Operational.obl 22 judgments exit 0, each reversed alone exit 2 with only its own index rejected
@@ -121,6 +157,13 @@ Acquire.obl 11 judgments exit 0, each reversed alone exit 2 with only its own in
 {'type': 'silent', 'x': 1, 'y': 4, 'pairs': 90, 'words': 1075200, 'P': {'classes': 402, 'largest': 37816, 'bits_left': 16, 'singles': 0}, 'SP': {'classes': 5488, 'largest': 1218, 'bits_left': 11, 'singles': 0}, 'SP_repeat': {'classes': 10752, 'largest': 984, 'bits_left': 10, 'singles': 0}, 'histogram': {'classes': 8682, 'largest': 984, 'bits_left': 10, 'singles': 0}, 'histogram_repeat': {'classes': 17138, 'largest': 984, 'bits_left': 10, 'singles': 0}}
 {'type': 'hit', 'x': 1, 'y': 2, 'pairs': 120, 'words': 1053864, 'P': {'classes': 404, 'largest': 30198, 'bits_left': 15, 'singles': 0}, 'SP': {'classes': 5574, 'largest': 1242, 'bits_left': 11, 'singles': 0}, 'SP_repeat': {'classes': 10942, 'largest': 848, 'bits_left': 10, 'singles': 30}, 'histogram': {'classes': 8717, 'largest': 848, 'bits_left': 10, 'singles': 108}, 'histogram_repeat': {'classes': 17036, 'largest': 848, 'bits_left': 10, 'singles': 276}}
 19 generators cover 1458 relations [(3, 35), (4, 105), (5, 168), (6, 280), (7, 435), (8, 435)]
+Links.obl 32 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+LiveLinks.obl 13 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Trace.obl 27 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Retest {'y': 1, 'passive': 427609, 'classes': 913816, 'largest': 24, 'singles': 885120, 'histogram': {1: 885120, 2: 16704, 4: 672, 6: 9536, 7: 1728, 24: 56}, 'terminal': '0x0', 'visited': ['0x0', '0x2', '0x3', '0x6', '0xa']}
+Retest {'y': 4, 'passive': 442788, 'classes': 974048, 'largest': 18, 'singles': 937216, 'histogram': {1: 937216, 2: 22176, 6: 11120, 7: 3072, 8: 192, 13: 128, 14: 96, 18: 48}, 'terminal': '0xaf', 'visited': ['0x0', '0xa', '0xa1', '0xa2', '0xaf']}
+Retest {'y': 2, 'passive': 439856, 'classes': 959424, 'largest': 18, 'singles': 924240, 'histogram': {1: 924240, 2: 21600, 6: 10488, 7: 2688, 8: 192, 13: 72, 14: 96, 18: 48}, 'terminal': '0x21', 'visited': ['0x0', '0x2', '0x21', '0x25', '0x29']}
+Degree eight, class growth 7.818932207848495 worst ambiguity 5.291502622129181
 Split alphabet 1 rates [1, 1, 2, 5, 14, 42, 132, 429] peak 461260800 bits 29
 Split alphabet 2 rates [1, 1, 1, 2, 3, 6, 11, 22] peak 23654400 bits 25
 Split alphabet 3 rates [1, 1, 1, 1, 2, 3, 4, 7] peak 7526400 bits 23
@@ -129,11 +172,13 @@ Split alphabet 5 rates [1, 1, 1, 1, 1, 1, 2, 2] peak 2150400 bits 22
 Split alphabet 6 rates [1, 1, 1, 1, 1, 1, 1, 2] peak 2150400 bits 22
 Split alphabet 7 rates [1, 1, 1, 1, 1, 1, 1, 1] peak 1075200 bits 21
 709905 shape pairs tested.
+All three retest trees and largest classes passed.
 3 paired effects, 26 recorder stages, 90 panel states, 49 inverse schedules, all 18 realization contracts and keyboard controls passed.
 Plate 1 height 969
 Plate 2 height 931
 Plate 3 height 929
 Plate 4 height 830
 Plate 5 height 858
-Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Five plates and one PDF.
+Plate 6 height 919
+Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Six plates and one PDF.
 Exterior verification passed.

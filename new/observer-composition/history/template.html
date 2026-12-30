@@ -70,7 +70,7 @@ input{max-width:160px;accent-color:var(--sea)}
 </main>
 <script>
 const data=__DATA__, $=s=>document.querySelector(s), fmt=x=>x.toLocaleString("en-US")
-const pages=["01  Respelling","02  Recorder","03  Lost direction","04  Undo","05  Realization"]
+const pages=["01  Respelling","02  Recorder","03  Lost direction","04  Undo","05  Realization","06  Retest"]
 const init={page:0,ex:0,look:0,steps:3,shift:1,y:4,d:1,show:0,n:8,k:1,same:1,access:1,back:2}
 let s={...init}
 function go(key,v) {
@@ -202,13 +202,35 @@ function realize(){
  `<h2>${bad?'A forced collision':'A construction'}</h2>${bad?`<table><tr><th>Expression</th><th>Length / action</th></tr>${bad.map(t=>`<tr><td>${t.t}</td><td>${t.y}</td></tr>`).join('')}</table><p class=hint>Three action digits give outputs on A, B and C. Zero means failure. 1, 2 and 3 identify A, B and C.</p>`:'<p>Load each actor’s class. For every row, install its result class under the shared key and input classes. Unused table entries can be filled arbitrarily.</p>'}<div class=line></div><h3>Compare with the alternatives</h3><p>Keep the named loader and require one code per spelling. Change anonymous undo to a given cut, or remove the ties while keeping anonymous undo.</p>`)+
  law('Some lawful initial panel J must satisfy L<sub>J</sub> ⊆ ker y.','L<sub>J</sub> is the least equivalence closed under the shared operation rows, initialization and mandatory ties. This is exact for programmable tables. Supplied hardware still has to realize those operations.')
 }
+
+function trees(){
+ let {y}=s,z=data.trees.find(r=>r.y===y),g=data.types.find(r=>r.y===y)
+ let entries=[[ 'Old action only',1,g.words ],['Uniform lift, retested',g.SP.classes,g.SP.largest],['Strict endpoint',z.passive,y===1?18816:7872],['Strict with retests',z.classes,z.largest],['Directed links',g.words,1]]
+ let top=z.visited.map(v=>v.slice(2)).sort((a,b)=>a.length-b.length),desc=top.slice(1).map((v,i)=>[v,65+i*112,v.length*85+26])
+ let pos={'0':[238,26]}
+ for(let [v,x,h] of desc)pos[v]=[x,h]
+ let shape=Object.keys(pos).map(v=>{
+   let [x,h]=pos[v], [px,ph]=pos[v.slice(0,-1)||'0']
+   return (v==='0'?'':`<path stroke="#799697" stroke-width="3" d="M${px} ${ph} L${x} ${h}"/>`)
+ }).join('')+Object.keys(pos).map(v=>{
+   let [x,h]=pos[v]
+   return `<circle fill="${v===z.terminal.slice(2)?'#ac5327':'#006962'}" cx=${x} cy=${h} r=22 /><text text-anchor="middle" x=${x} y=${h+7} font-size=21 fill=white>${v==='0'?'ε':v}</text>`
+ }).join('')
+ return head('What if every test device were available?','Hold the entire old action and duration fixed. Compare passive endpoints, arbitrary prepared tests of partial involutions, and the directed integer links from Relational Origin 13.')+
+ `<div class=controls>${select('Eight-call singleton effect','y',[[1,'1 → 1 · fixed'],[4,'1 → 4 · silent'],[2,'1 → 2 · hit']])}</div>`+
+ box(`<h2>What each recorder distinguishes</h2><table><tr><th>Record</th><th>Classes</th><th>Largest class</th></tr>${entries.map(([t,m,n],i)=>`<tr class="${i===3?'same':''}"><td>${t}</td><td>${fmt(m)}</td><td>${fmt(n)}</td></tr>`).join('')}</table><div class=line></div><div class=number>${fmt(z.singles)}</div><b>spellings uniquely identified by strict retests</b><p class=hint>Each strict step is a partial involution on the whole state. Directed links use a separate inverse. They require additional numerical precision. A retest is a new trial with its own preparation.</p>`,
+ `<h3>One largest class after strict retests</h3><svg viewBox="0 0 470 ${y===1?150:235}" role="img" aria-label="Tree of reduced prefixes ending at ${z.terminal}">${shape}</svg><div class=number>${z.largest} spellings</div><p>All visit this exact tree and end at the orange node. Start at ε. Each hexadecimal digit is an actor. ${y===1?'The four excursions can occur in any order.':'The full set of visits still loses order and repetitions.'}</p>`)+
+ law('Degree eight &nbsp; · &nbsp; 7.819 per call for class counts &nbsp; · &nbsp; 5.292 for maximum ambiguity','These are asymptotic growth factors at full rank four. Strict retesting increases the class-count factor from seven. The worst hidden multiplicity keeps its original exponential rate.')
+}
+
+
 function draw(){
  let old=document.activeElement,key=old?.id,query=old?.dataset.k?'[data-k="'+old.dataset.k+'"][data-v="'+old.dataset.v+'"]':''
  let slider=old?.type==='range'?old.parentElement.parentElement.parentElement:null
  let ix=s.page
  $('nav').innerHTML=pages.map((t,i)=>button(t,'page',i)).join('')
- $('#plate').textContent='Reports 19–21    /    Plate 0'+(ix+1)+' of 05'
- let page=[plane,routed,lost,undo,realize][ix]()
+ $('#plate').textContent='Reports 19–22    /    Plate 0'+(ix+1)+' of 06'
+ let page=[plane,routed,lost,undo,realize,trees][ix]()
  let tmp=document.createElement('div');tmp.innerHTML=page
  if(slider&&ix===3){
    for(let i of ['n','k']){$('#'+i).value=s[i];$('#'+i).nextSibling.textContent=s[i]}
@@ -218,7 +240,7 @@ function draw(){
   $('#body').innerHTML=page
   if(query||key)$(query||'#'+key)?.focus({preventScroll:true})
  }
- $('#src').textContent=['21 §§1–2  ·  Lifts and reduced paths','21 §4  ·  Routed lift','21 §3  ·  Panel criterion','20.1  ·  Inverse cost','19.3  ·  Table synthesis'][ix]
+ $('#src').textContent=['21 §§1–2  ·  Lifts and reduced paths','21 §4  ·  Routed lift','21 §3  ·  Panel criterion','20.1  ·  Inverse cost','19.3  ·  Table synthesis','22  ·  Retest classes'][ix]
 }
 draw()
 </script></html>

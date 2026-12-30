@@ -1,8 +1,8 @@
 # Which history survived?
 
-[Theorem atlas](history/ATLAS.md) · [Offline lab](history/index.html) · [Five plates](history/evidence/plates.pdf) · [Checks](history/evidence/replay.log) · [Source releases](releases/README.md)
+[Theorem atlas](history/ATLAS.md) · [Offline lab](history/index.html) · [Six plates](history/evidence/plates.pdf) · [Checks](history/evidence/replay.log) · [Source releases](releases/README.md)
 
-**Start with [19](REPORT-19.md)** for the realization test. Generate every equality forced by the available inputs, shared wires and actual commands, including undo. An unrestricted implementation exists precisely if some lawful finite input panel makes every such equality safe for the demanded answers. [20](REPORT-20.md) computes the exact extra storage forced by restoring both original operands. [21](REPORT-21.md) determines which histories fixed comparison extensions can record and builds an exterior using one extra motion.
+**Start with [19](REPORT-19.md)** for the realization test. Generate every equality forced by the available inputs, shared wires and actual commands, including undo. An unrestricted implementation exists precisely if some lawful finite input panel makes every such equality safe for the demanded answers. [20](REPORT-20.md) computes the exact extra storage forced by restoring both original operands. [21](REPORT-21.md) determines which histories fixed comparison extensions can record and builds an exterior using one extra motion. [22](REPORT-22.md) counts the histories that still agree after every external retest by partial involutions.
 
 ![Two histories with the same action and distinct intermediate targets](history/evidence/plate-1.png)
 

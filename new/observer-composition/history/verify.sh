@@ -14,6 +14,7 @@ from pathlib import Path
 p=Path('../realize/peers')
 files=[Path('../realize/spine/Selector.lean')]+[p/'origin'/f'{k}.lean' for k in ['Origin','Motion','Occurrence','Guard']]
 files+=[p/'policy/Operational.lean']+sorted(Path('refs/origin').glob('*.lean'))+sorted(Path('proof').glob('*.lean'))
+files+=[Path('update')/f'{k}.lean' for k in ['Links','Strict','Trace']]
 with tempfile.TemporaryDirectory() as d:
     for f in files:
         print(f,flush=True)
@@ -30,6 +31,8 @@ python3 -B route.py
 bash fibre/verify.sh
 bash acquire/verify.sh
 (cd liftcounts && python3 -B audit.py)
+(cd update && python3 -B ../../boundary/native.py Links.obl LiveLinks.obl Trace.obl)
+python3 -B trees.py
 python3 -B split.py
 python3 -B render.py
 echo 'Exterior verification passed.'
