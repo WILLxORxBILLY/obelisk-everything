@@ -70,3 +70,15 @@ At maximal empirical sign entropy and $r\ge3$, the exact receipt still needs $r$
 ## 6. Checks
 
 Run `bash verify.sh` here for all closed plane paths through length twelve, all even-length binary words through ten, the original 4,382 rows and every active intervention and inverse. Run `bash verify.sh --full` with the prepared `WORKDIR` from [the study ledger](../Replay.md). The native evaluator passes 34 judgments and each isolated reversal fails at the expected index. [The independent reader](independent.log) agrees with zero skips. The archival certificate command exits 2 on its missing `StandardComplexity` import. Lean 4.36.0 checks scratch copies dropping only the unused import, with fatal warnings and no admitted proofs. The [driver](native.py) compares every named profile and read to direct calculations. Arbitrary-length arguments are written proofs.
+
+## 7. What if repeating the actor must also undo the exterior?
+
+[Relational Origin 13](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a7ea8a68/new/relational-origin/REPORT-13.md) distinguishes forward involutions from reversible recording with a separately designated inverse. Here impose the strict requirement that each actual letter on the **entire** system is an involution. Do not require different letters to commute upstairs. At even length $2l$ the two-letter packet words of section 2 then give at most
+$$
+ l+\mathbf1_{\{l\bmod2=d\}}
+$$
+distinct reduced classes given the effect, where $d=0$ means identity and $d=1$ means $T_bT_a$. This formula is for nonempty guarded-effect classes.
+
+Cancel adjacent equal letters. The result is empty or a power of $ab$ or $ba$. Encode it by a signed exponent $j\in[-l,l]$. Its parity is $d$. Every nonzero such exponent is attainable by padding with repeated letters. At zero use $aabb$ and pad when $l\ge2$. Each nonempty power uses both actors, so the exact domain requirement is preserved in the original word. Zero at $l=1$ has no qualifying word. A reversible counter starting at zero and mapping $j$ to $-j$ on $a$, $1-j$ on $b$, retains exactly the signed exponent after even length. Reduction modulo $2l+1$ works over this horizon. These are two involutive permutations on an explicitly supplied exterior, without a claim of native implementation. This attains the class count. If the lifts must also commute, only one class remains given the effect.
+
+The [direct test](../strict.py) checks through fourteen calls. At eight calls and identity there are 126 exact-domain words and just five strict classes. The 68 words with exponent zero require seven additional bits for exact spelling even after the strict record. Under the strict law they cannot be stored by any further extension that also cancels every adjacent repeat. This is a loss of past occurrences even when the visible process is reversible.
