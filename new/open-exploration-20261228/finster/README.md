@@ -47,3 +47,7 @@ At squared radius one this family gives global minimizers at their own budgets. 
 ## The multiplier can move
 
 [Two-sided perturbation](interval/README.md). Within the same .01 neighborhood, the unique minimizer survives throughout $[0.124999,0.125001]$. At the center the action gap controls $10^{-6}|T-9/80|$ in addition to the spectral penalty. The formula also shows why a single strict outer estimate at $1/8$ would certify a genuine interval on the full space.
+
+## Arbitrary radii
+
+[All radii with small pair splitting](band/README.md) extends the supporting theorem, uniqueness and two-sided stability to another class. Allow any $0<w\le1$ and require $\max(\xi,|d|)\le 2^{-18}(1-w^2)+2^{-56}$ on the positive-trace part. The proof retains the smaller paired product in the sign correction and bypasses the Newton enclosure altogether. This includes mixtures of arbitrarily different radii and spectra with four distinct eigenvalues.

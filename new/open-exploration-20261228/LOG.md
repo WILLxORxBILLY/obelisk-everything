@@ -352,3 +352,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 78 · Move the supporting multiplier
 
 [A new kernel perturbation](finster/interval/README.md) fixes both null spaces, matches all three values and first derivatives, and passes both exact and directed tests at $1/8\pm10^{-6}$ within the .01 neighborhood. This gives a quantitative penalty for size deviation and a conditional transfer theorem for any strict exterior margin. [Checks](finster/interval/replay.log) · [Lean scalar implication](finster/interval/Stability.lean).
+
+## 79 · Remove the radius restriction for a thin band of split spectra
+
+[All radii](finster/band/README.md). The sign correction improves from $\sqrt U/2$ to $(\sqrt U-\sqrt V)/2$. A two-coordinate enclosure and cubic spectral check prove the supporting and stability estimates for arbitrary radii with small offset and splitting, including mixed radii and noncompact laws. [Lean](finster/band/Sign.lean) · [Replay](finster/band/replay.log). Larger splits outside the .01 theorem remain open.
