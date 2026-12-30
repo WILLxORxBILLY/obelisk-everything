@@ -140,3 +140,87 @@ fn noncontiguous_and_full() {
         assert_eq!(m.bins(), size);
     }
 }
+
+#[test]
+fn protocols_are_smaller_than_joint_records() {
+    use blueprint_memory::menu::{Book, Inquiry, Value, View};
+    let (p, r) = (square(false, &[1; 4]), square(true, &[1; 4]));
+    assert_ne!(p, r);
+    let q = vec![(2, true)];
+    for view in [
+        View::Count,
+        View::Mass,
+        View::Parity,
+        View::Support,
+        View::Force,
+    ] {
+        let mut menu = vec![
+            Inquiry(vec![Reuse(0)], q.clone(), view),
+            Inquiry(vec![Reuse(1)], q.clone(), view),
+        ];
+        let x = Book::compile(&p, &menu).unwrap();
+        assert_eq!(x, Book::compile(&r, &menu).unwrap());
+        assert!(x
+            .resume(&Reuse(0))
+            .unwrap()
+            .resume(&Keep(q.clone()))
+            .is_none());
+        let plan = vec![Reuse(0), Keep(q.clone()), Reuse(0), Reuse(1)];
+        menu.push(Inquiry(plan.clone(), q.clone(), view));
+        let (mut a, b) = (
+            Book::compile(&p, &menu).unwrap(),
+            Book::compile(&r, &menu).unwrap(),
+        );
+        assert_ne!(a, b);
+        assert!(a.ask(&q, view).is_none());
+        for s in plan {
+            a = a.resume(&s).unwrap();
+        }
+        if view == View::Force {
+            assert_eq!(a.ask(&q, view), Some(&Value::Verdict(Force::Is)));
+        }
+    }
+    let single = Contract::new(5, 3, vec![2], vec![vec![0, 2]]).unwrap();
+    let a = p.narrow(single.clone()).unwrap();
+    assert_eq!(a, r.narrow(single).unwrap());
+    assert!(a
+        .narrow(Contract::new(5, 3, vec![2], vec![vec![1]]).unwrap())
+        .is_none());
+}
+#[test]
+fn parity_and_support_families() {
+    use blueprint_memory::menu::{Book, Inquiry, View};
+    let mut checkpoints = vec![];
+    for j in 0..4 {
+        let mut p = Wide::new(3, 3);
+        p.draw(&[0], &[0; 4]);
+        p.keep(&[(j % 3, false)]);
+        if j == 3 {
+            p.keep(&[(0, true)]);
+        }
+        p.reuse(&[0]);
+        checkpoints.push(
+            Memory::from_pinned(
+                &p.checkpoint(&[false; 3]),
+                Contract::new(3, 3, vec![], vec![]).unwrap(),
+            )
+            .unwrap(),
+        );
+    }
+    for (view, classes) in [
+        (View::Count, 4),
+        (View::Mass, 1),
+        (View::Parity, 2),
+        (View::Support, 2),
+        (View::Force, 2),
+    ] {
+        let mut distinct = vec![];
+        for p in &checkpoints {
+            let b = Book::compile(p, &[Inquiry(vec![], vec![], view)]).unwrap();
+            if !distinct.contains(&b) {
+                distinct.push(b);
+            }
+        }
+        assert_eq!(distinct.len(), classes);
+    }
+}
