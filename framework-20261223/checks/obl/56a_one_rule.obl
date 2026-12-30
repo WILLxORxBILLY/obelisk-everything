@@ -1,0 +1,37 @@
+# Step 184. Billy, Dec 30: keep going. What is a made thing [u, v] to w, if that is fixed by what u is to w and what v is to w? All 16 tables. A case is a table, named by its answers on 00, 01, 10, 11.
+# z is [x, y], for x and y that are other. x answers 0 to x and 1 to y; y answers 1 to x and 0 to y. t = [u, v], w is silent to u and v, s = [w, t].
+# force(kept, 0, q, v) reads the group of the first case, the table that meets every demand. Lean, every start: checks/OneRule.lean.
+model Tables {
+  case [t0110, t0000, t0001, t0010, t0011, t0100, t0101, t0111, t1000, t1001, t1010, t1011, t1100, t1101, t1110, t1111]
+}
+read p_00 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p_01 = [1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p_10 = [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read p_11 = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# the demands: 0 is what is asked
+# z answers x and y as nothing does
+read is_nothing = [0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+# as x does
+read is_x = [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+# as y does
+read is_y = [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+# z is other to itself
+read to_itself = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1]
+# t to s is not the same as s to t
+read two_ways = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+# z is new, nothing is other to itself, and both ways agree: the table is the sum
+prove force([is_nothing, is_x, is_y, to_itself, two_ways], 0, p_00, 0)
+prove force([is_nothing, is_x, is_y, to_itself, two_ways], 0, p_01, 1)
+prove force([is_nothing, is_x, is_y, to_itself, two_ways], 0, p_10, 1)
+prove force([is_nothing, is_x, is_y, to_itself, two_ways], 0, p_11, 0)
+# three answers are taken, so what is new has the fourth
+prove force([is_nothing, is_x, is_y], 0, p_01, 1)
+prove force([is_nothing, is_x, is_y], 0, p_10, 1)
+# without 'both ways agree' the answer on 00 stays free ('unless both are')
+prove force([is_nothing, is_x, is_y, to_itself], 0, p_00, "free")
+# without 'nothing is other to itself' the answer on 11 stays free ('when either is')
+prove force([is_nothing, is_x, is_y, two_ways], 0, p_11, "free")
+# without 'z is not nothing' ('never', 'when both are'), without 'not x', without 'not y' ('as the first', 'as the second')
+prove force([is_x, is_y, to_itself, two_ways], 0, p_01, "free")
+prove force([is_nothing, is_y, to_itself, two_ways], 0, p_01, "free")
+prove force([is_nothing, is_x, to_itself, two_ways], 0, p_10, "free")

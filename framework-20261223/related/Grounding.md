@@ -660,6 +660,22 @@ Billy, Dec 30: "keep going". Step 180. After Run V the start is all that comes f
 
 **Outcome.** Force for the least start. A larger one is supplied: a net, of one of a few sorts.
 
+### Run X. Why does a made thing compare as the sum?
+
+Billy, Dec 30: "keep going". Step 184.
+
+**Collision.** Two rules for [u, v]. One says it is other to w when exactly one maker is. The other says so when both are. The start is the same, x and y, and so is the first act. In the first world the made thing is other to x and to y. In the second it is other to nothing.
+
+**What could the rule be?** What u is to w and what v is to w: four cases, so 16 rules.
+
+**Report.**
+1. *Forced:* if the made thing is really new, and F2 holds, the rule is the sum. [Lean: `one_rule`, no axioms; `.obl`: `56a_one_rule.obl`]
+2. *Why, in one line:* x and y can give four answers; nothing, x and y take three; what is new has the fourth.
+3. *Nothing about adding was asked.* That things add by twos comes out.
+4. *Stripped:* without "new" a made thing is nothing, or repeats a maker. Without "nothing is other to itself", "either" would do. Without "what a is to b, b is to a", "unless both are" would do.
+
+**Outcome.** Force. D2 and F8 of the register are not choices, given F2 and decisions 2 to 4.
+
 ---
 
 ## Where each earlier result stands
