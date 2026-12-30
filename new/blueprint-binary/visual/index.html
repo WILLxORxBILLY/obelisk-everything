@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two letters and one receipt bit · Obelisk</title>
+<style>
+.panel h3+p{margin-top:8px}
+.flex{gap:8px}
+.mono,output,code{overflow-wrap:anywhere}
+.result code{color:#fff}
+.matrix select{padding:6px 8px;font-family:var(--mono);background:#f5f8f3;min-width:58px}
+.matrix select.idle{color:var(--muted);background:white}
+.panel svg{margin-top:12px}
+.letter{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 15px var(--mono);padding:9px 0;border-bottom:1px solid var(--line)}
+.letter:last-child{border:none}
+.tip{padding-block:8px;border-bottom:1px solid #436160}
+.tip:last-child{border:none}
+#proof div:last-child{color:#b1f6d8}
+.negative #proof div:last-child,.result.negative .big{color:#ffbe91}
+#history{display:flex;flex-wrap:wrap;gap:5px}
+#history b{font:500 14px/1.4 var(--mono);background:#eef3ee;padding:7px 10px;border-radius:5px}
+.orig{display:flex;gap:5px;align-items:center;margin-top:6px}
+button.primary{background:var(--teal);color:#fff}
+button:disabled{background:#e6e9e6;color:#62756c;border-color:transparent;cursor:default}
+#address{width:11.5em}
+input[type=number]{font:600 15px/1.3 var(--mono);width:100%;min-height:42px;padding:6px 8px;border-radius:7px;border:1px solid #b4c6be;background:#fff}
+.group,.orig{margin-top:7px}
+.tile{background:#f1f5f0;border-radius:8px;padding:12px}
+.way{border-top:1px solid var(--line);margin-bottom:16px;padding-top:10px}
+#inv-output{font:600 15px/1.5 var(--mono);overflow-wrap:anywhere}
+#stack .row{margin-top:9px}
+.meters{display:grid;grid-template-columns:auto 1fr minmax(4rem,auto);align-items:center;gap:8px;font-size:14px}
+.meters div{background:#e9efeb;border-radius:4px;overflow:hidden;height:12px}
+.meters em{display:block;height:100%;background:var(--teal)}
+.meters code{text-align:right}
+.plots{margin-top:15px}
+.plots figcaption{margin:9px 3px 12px}
+#identity{overflow-x:auto}
+code,td,output{font-variant-numeric:tabular-nums}
+select{max-width:100%}
+@media(max-width:500px){.matrix select{padding:5px 2px;min-width:46px}.matrix td,.matrix th{padding:7px 1px}.hero h1{font-size:41px}.matrix td{font-size:13px}.button-row button{font-size:12px}.controls{gap:12px}.result .big{font-size:27px}.trace li{font-size:13px}.trace code{font-size:14px}.result .row{font-size:13px}.tag{letter-spacing:.03em}}
+:root{--ink:#132f34;--muted:#4b6264;--teal:#00685d;--rust:#a43817;--line:#d3dfd9;--bg:#f6f7f2;--tint:#e4f4ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+header,nav,footer,.brand,.flex,.row,.controls,.group,.binary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding-block:21px;font-size:14px}
+.brand{font-weight:750;gap:10px}
+.brand svg{width:28px}
+.brand span{font-weight:500;color:var(--muted)}
+nav{gap:19px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+section,.hero,footer{border-top:1px solid #c9d4ce}
+section,.hero{padding-block:38px}
+.hero,.two,.three,.balance,.plots,.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:42px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.machine{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+.balance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font:500 clamp(42px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.044em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.032em}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h4{font-size:15px;font-weight:650}
+p{max-width:78ch}
+.hero p{margin-top:15px;font-size:17px}
+.eyebrow,.tag{display:block;font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:10px}.tag i{font-style:normal;text-transform:none;font-size:14px}
+.lead{margin:12px 0 22px}
+.note,small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption,.note{margin-top:9px}
+svg{display:block;width:100%;height:auto}
+.panel,.result,.callout{padding:clamp(15px,2vw,23px);border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.gap{margin-top:17px}
+.callout{border:0;background:var(--tint);border-radius:9px;padding:15px 18px}
+.result{background:var(--ink);color:white;border:0}
+.result .note,.result .tag{color:#c6e3db}
+.result h3,.result strong{color:#a4efcd}
+.result .row{border-bottom:1px solid #476264;padding:8px 0;font-size:15px}
+.result .row:last-child{border-bottom:0}
+.result .big{font:500 32px/1.18 Georgia,serif;margin:7px 0 12px;color:#a4efcd}
+.controls{align-items:flex-end;gap:16px 26px;margin-bottom:18px}
+.group,.binary{gap:5px}
+.group{margin-top:5px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:42px;min-width:42px;padding:9px 13px;background:white;border:1px solid #b4c6be;border-radius:7px;color:var(--ink)}
+button:hover,select:hover{background:#eff7f3;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #dc6c2f;outline-offset:3px}
+input{accent-color:var(--teal);margin:0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;height:30px}
+.control-line{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:13px;font-weight:600;font-size:15px;margin:10px 0}
+.control-line output{text-align:right}
+.binary{gap:9px}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600}
+table{width:100%;font:500 15px/1.4 var(--mono);border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.4 system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+.matrix{margin-top:5px}
+.matrix th,.matrix td{text-align:center;padding:6px 4px}
+.matrix td{font-size:15px}
+.matrix button{width:100%;padding:6px 3px;min-height:37px;border-color:transparent;font:600 15px var(--mono)}
+.pos{background:var(--tint);color:var(--teal);font-weight:700}
+.zero{color:#687c7d}
+.matrix button:hover{border-color:var(--teal)}
+
+.matrix.raw tr:nth-child(3) th,.matrix.raw tr:nth-child(3) td{border-top:0}
+.result .track{height:9px;margin:7px 0 14px;border-radius:3px;background:#446266}
+.track span{display:block;height:100%;border-radius:3px;background:#99e8c6}
+.track.alt span{background:#ffc298}
+.live,output{color:var(--teal)}
+.rust{color:var(--rust)}
+code,output,.mono{font:600 .97em/1.4 var(--mono)}
+details{margin-top:18px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+details figure{max-width:810px;margin-inline:auto}
+.trace{padding:0;margin:0;list-style:none;counter-reset:step}
+.trace li{counter-increment:step;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(step);display:grid;place-items:center;color:var(--teal);background:var(--tint);font:600 13px var(--mono);height:24px;border-radius:50%}
+.trace code{font-size:17px}
+.trace small{display:block;font-size:13px}
+#schedule b{font:600 19px var(--mono);margin:5px 0}
+.plots svg,details figure svg{border-radius:13px;border:1px solid var(--line)}
+.scroll{max-width:100%;overflow-x:auto}
+#cost td:first-child{font:500 14px system-ui;white-space:normal}
+#cost td:nth-child(2){color:var(--rust)}
+#cost td:last-child{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.hero{gap:25px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .result{grid-column:1/-1}
+.machine,.balance{grid-template-columns:minmax(0,1fr)}
+#graph{max-width:580px;margin:auto;width:100%}
+header{gap:15px}nav{font-size:13px;gap:13px}
+}
+@media(max-width:700px){
+.hero,.two,.three,.plots{grid-template-columns:minmax(0,1fr)}
+.hero figure{max-width:490px}
+.hero,section{padding-block:27px}
+header{padding-block:14px}
+.controls{gap:14px}
+.tag,.eyebrow{font-size:11px}
+#signed .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{padding:10px 8px}
+.tile .tag{font-size:10px;letter-spacing:.01em}
+.binary{gap:6px}
+button,select{padding:9px 11px;max-width:100%}
+.binary button{padding:7px 10px;gap:7px}
+th,td{padding:9px 5px;font-size:13px}
+#cost td:first-child{font-size:13px}
+#cost td{font-size:12px}
+}
+@media print{
+body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,footer,summary{display:none}
+section,.hero{padding-block:16px}
+.panel,figure,.result,.callout,table{break-inside:avoid}
+}
+
+#controller .letter{flex-wrap:wrap}
+.indented{padding-left:20px}
+.showcase{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}
+#grid select{min-width:58px;text-align:center}
+#pack-bits,#next-bits{display:flex;gap:3px;flex-wrap:wrap;margin:6px 0 12px}
+#pack-bits b,#next-bits b{display:inline-grid;place-items:center;width:22px;height:27px;font:700 16px var(--mono);border-radius:4px;background:#d3e4df;color:var(--ink)}
+#pack-bits b.out{background:#ffba90}
+#next-bits b.in{background:#9cf3cd}
+#history{max-height:95px;overflow:auto}
+#big-interval{height:19px;display:flex;overflow:hidden;border-radius:5px;margin-bottom:8px}
+#big-interval span:nth-child(even){background:#86b0a1}
+#big-interval span:nth-child(odd){background:#42786b}
+#big-interval span.active{background:var(--rust)}
+#codes td:last-child{color:var(--teal)}
+#codes tr.chosen{background:var(--tint)}
+#codes td,#codes th{padding-block:5px}
+.pair-matrix td{padding:10px 5px}
+#counts td,#counts th{white-space:normal;text-align:center}
+#ledger{padding-top:8px}
+#ledger b{color:var(--teal)}
+#lo-data{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lo-data .mono{font-weight:500}
+@media(max-width:390px){#lo-data{grid-template-columns:1fr}.result .big{font-size:27px}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path fill="#00685d" d="M14 0 24 8 14 32 4 8Z"/><path fill="#132f34" d="M14 0v32L4 8Z"/><path fill="#94dfc2" d="m14 0 10 8-10 5Z"/></svg>Obelisk <span>Binary controllers</span></div>
+<nav aria-label="Sections"><a href="#controller">Decide</a><a href="#run">Run</a><a href="#gap">Whole copies</a><a href="#reuse">Reuse</a><a href="#timing">Costs</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><span class="eyebrow">Report 04 &nbsp; / &nbsp; Binary controllers</span>
+<h1>How much can one bit undo?</h1>
+<p>A controller receives either 0 or 1. Each legal step can leave a one-bit receipt. Sometimes this lets the controller run forever with a fixed number of live codes. In other cases an extra predecessor forces those codes to grow without bound.</p>
+<p>Here the two input letters, the two possible receipts and the live memory each have a distinct job.</p></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 330" role="img" aria-label="Letter one enters the live rank. The old low bit leaves as a receipt." font-family="Arial,sans-serif"><title>Letter one enters the live rank. The old low bit leaves as a receipt.</title><rect width="494" height="330" fill="#132f34" rx="13"/><text x="25" y="33" font-size="21" text-anchor="start" fill="white" font-weight="700">One reversible step</text><text x="25" y="57" font-size="15" text-anchor="start" fill="#c9e3dd" font-weight="400">Four labels · eight codes · three live bits</text><rect x="43" y="106" width="54" height="44" rx="7" fill="#92e9c8"/><text x="70" y="136" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="70" y1="151" x2="108" y2="187" stroke="#92e9c8" stroke-width="2.6"/><rect x="157" y="106" width="54" height="44" rx="7" fill="#e0efeb"/><text x="184" y="136" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="184" y1="151" x2="185" y2="187" stroke="#e0efeb" stroke-width="2.6"/><rect x="234" y="106" width="54" height="44" rx="7" fill="#e0efeb"/><text x="261" y="136" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">0</text><line x1="261" y1="151" x2="262" y2="187" stroke="#e0efeb" stroke-width="2.6"/><rect x="311" y="106" width="54" height="44" rx="7" fill="#ffc197"/><text x="338" y="136" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="338" y1="151" x2="430" y2="187" stroke="#ffc197" stroke-width="2.6"/><text x="70" y="93" font-size="15" text-anchor="middle" fill="#92e9c8" font-weight="700">Letter</text><text x="261" y="93" font-size="15" text-anchor="middle" fill="white" font-weight="700">Old rank 5</text><rect x="81" y="188" width="54" height="44" rx="7" fill="#92e9c8"/><text x="108" y="218" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="158" y="188" width="54" height="44" rx="7" fill="#e0efeb"/><text x="185" y="218" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="235" y="188" width="54" height="44" rx="7" fill="#e0efeb"/><text x="262" y="218" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="403" y="188" width="54" height="44" rx="7" fill="#ffc197"/><text x="430" y="218" font-size="24" text-anchor="middle" fill="#132f34" font-weight="700">1</text><text x="185" y="257" font-size="16" text-anchor="middle" fill="white" font-weight="700">New rank 6</text><text x="430" y="257" font-size="16" text-anchor="middle" fill="#ffc197" font-weight="700">Receipt</text><line x1="30" y1="277" x2="466" y2="277" stroke="#567a76" stroke-width="1.5"/><text x="247" y="307" font-size="17" text-anchor="middle" fill="white" font-weight="700">Undo takes 110 and 1 back to 101.</text></svg><figcaption>In this reset chain the input enters at the left. The bit displaced at the right is exactly what the inverse needs.</figcaption></figure>
+</div>
+<noscript><p class="callout">Enable JavaScript to run the examples. The atlas uses no external files.</p></noscript>
+
+<section id="controller">
+<span class="eyebrow">01 &nbsp; / &nbsp; The binary boundary</span>
+<h2>Change one incoming letter</h2>
+<p class="lead">Each state begins with at least one copy. All copies entering a destination on the same letter compete for its receipt slots. On a different letter the same slots can be reused. Choose an example or edit any transition. A dash disables that letter at that state.</p>
+<label class="tag" for="preset">Controller</label>
+<select id="preset" class="group">
+<option value="shared">Shared letter · unbounded</option>
+<option value="split">Separate letter · bounded</option>
+<option value="chain">Three-label reset chain</option>
+<option value="inactive">All letters disabled</option>
+<option value="edited" disabled>Edited controller</option>
+</select>
+<div class="three gap">
+<div class="panel">
+<h3>Legal transitions</h3>
+<table class="matrix"><thead><tr><th>From</th><th>Letter 0</th><th>Letter 1</th></tr></thead><tbody id="grid"></tbody></table>
+<p class="note">Each entry is the destination on the supplied letter. Every visible label can be a starting point.</p></div>
+<div class="panel"><h3>Capacity inequalities</h3><div id="rules"></div>
+<p class="note">Uppercase X, Y and Z count copies. One bit gives a destination two slots per copy, separately for each letter.</p></div>
+<div class="result" id="decision" aria-live="polite">
+<span class="tag" id="mode"></span>
+<div class="big" id="status"></div>
+<div id="proof"></div>
+<div class="row gap"><span>Growth (λ, d)</span><code id="growth"></code></div>
+<div class="row"><span>Tight components</span><code id="blocks"></code></div>
+</div></div>
+<div class="two gap">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 282" role="img" aria-label="Only the letter on the z to x edge changes. The memory requirements diverge." font-family="Arial,sans-serif"><title>Only the letter on the z to x edge changes. The memory requirements diverge.</title><rect width="536" height="282" fill="#132f34" rx="13"/><text x="129" y="35" font-size="20" text-anchor="middle" fill="white" font-weight="700">Separate input</text><text x="129" y="60" font-size="15" text-anchor="middle" fill="#96efd1" font-weight="400">One copy per label</text><line x1="74" y1="157" x2="184" y2="186" stroke="#92b1af" stroke-width="1.8"/><line x1="74" y1="157" x2="184" y2="134" stroke="#92b1af" stroke-width="1.8"/><line x1="74" y1="105" x2="184" y2="186" stroke="#92b1af" stroke-width="1.8"/><line x1="74" y1="105" x2="184" y2="134" stroke="#92b1af" stroke-width="1.8"/><line x1="74" y1="209" x2="184" y2="134" stroke="#96efd1" stroke-width="2.7" stroke-dasharray="6 4"/><rect x="36" y="88" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="56" y="111" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">x</text><rect x="36" y="140" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="56" y="163" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">y</text><rect x="36" y="192" width="40" height="35" rx="7" fill="#96efd1"/><text x="56" y="215" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">z</text><rect x="183" y="117" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="203" y="140" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">x</text><rect x="183" y="169" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="203" y="192" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">y</text><text x="129" y="254" font-size="16" text-anchor="middle" fill="#96efd1" font-weight="700">z → x   on letter 1</text><text x="407" y="35" font-size="20" text-anchor="middle" fill="white" font-weight="700">Shared input</text><text x="407" y="60" font-size="15" text-anchor="middle" fill="#ffc197" font-weight="400">No finite capacity</text><line x1="352" y1="157" x2="462" y2="186" stroke="#92b1af" stroke-width="1.8"/><line x1="352" y1="157" x2="462" y2="134" stroke="#92b1af" stroke-width="1.8"/><line x1="352" y1="105" x2="462" y2="186" stroke="#92b1af" stroke-width="1.8"/><line x1="352" y1="105" x2="462" y2="134" stroke="#92b1af" stroke-width="1.8"/><line x1="352" y1="209" x2="462" y2="134" stroke="#ffb086" stroke-width="2.7" stroke-dasharray="6 4"/><rect x="314" y="88" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="334" y="111" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">x</text><rect x="314" y="140" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="334" y="163" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">y</text><rect x="314" y="192" width="40" height="35" rx="7" fill="#ffc197"/><text x="334" y="215" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">z</text><rect x="461" y="117" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="481" y="140" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">x</text><rect x="461" y="169" width="40" height="35" rx="7" fill="#e0f0ea"/><text x="481" y="192" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700">y</text><text x="407" y="254" font-size="16" text-anchor="middle" fill="#ffc197" font-weight="700">z → x   on letter 0</text><line x1="268" y1="24" x2="268" y2="257" stroke="#49696a" stroke-width="1.5"/></svg><figcaption>The two internal states both reset to x on 0 and to y on 1. The entry from z competes for x’s occupied slots only when its letter is 0.</figcaption></figure>
+<div class="panel"><h3>Watch the closure grow</h3>
+<label class="control-line">Steps<input type="range" min="0" max="256" value="12" id="time"><output id="tval"></output></label>
+<div id="capacities" class="meters"></div>
+<div class="callout gap" id="total"></div>
+<p class="note">These are minimum capacities for public stages with fresh starts allowed at every stage. They also lower-bound a stationary implementation through that many steps. Each update rounds every incoming half-sum up, then keeps the largest requirement for each label.</p>
+</div></div>
+<details><summary>Why the component test works</summary>
+<div class="panel"><p>A strongly connected component lets every member reach every other. Call it tight here if every member sends both letters inside and each destination receives just one letter internally. The letter may differ by destination.</p>
+<p class="gap">Adding those internal rows consumes every available slot. One extra predecessor on a binding letter forces a contradiction. On the alternate letter its copies fit separately after enough common scaling. Every tight component is a sink. The remaining components have internal slack after a suitable positive rescaling. With two letters and two receipt values, this leaves bounded or linear growth in the number of codes. The bit cost of linear growth is logarithmic. The displayed pair (λ, d) records growth proportional to λᵗ times tᵈ at large horizons t.</p>
+<p class="gap">For three states the solver also computes the least finite counts by iteration from all ones. A fixed point is feasible and every increase is forced. The offline regression checks all 4,096 possible partial transition tables.</p></div>
+</details>
+</section>
+
+<section id="run">
+<span class="eyebrow">02 &nbsp; / &nbsp; A reversible program</span>
+<h2>Run a reset chain and reverse it</h2>
+<p class="lead">Letter 0 resets to label zero. Letter 1 increments the label and stops at the last label. Every letter is legal. Choose the number of labels and an initial rank. The state panel previews your next move. Changing a starting value clears the saved receipts.</p>
+<div class="two">
+<div class="panel">
+<label class="control-line">Labels n<input type="range" id="n" min="2" max="20" value="4"><output id="nval"></output></label>
+<label class="tag" for="start">Starting rank</label><div class="orig"><input type="number" id="start" value="5" min="0" max="7" step="1"><button id="last">Last</button></div>
+<p id="range" class="note"></p>
+<div class="controls gap">
+<div><span class="tag">Input</span><div class="group" role="group" aria-label="Input letter"><button data-letter="0">0</button><button data-letter="1" aria-pressed="true">1</button></div></div>
+<button class="primary" id="advance">Advance</button><button id="undo">Undo</button><button id="restart">Restart</button></div>
+<h4>Saved receipt stack</h4><div class="gap" id="history"></div>
+<p class="note" id="last-action"></p>
+<div class="way gap"><h4>Incoming interval</h4><p class="note" id="incoming"></p></div>
+</div>
+<div class="result" aria-live="polite"><span class="tag">Live rank · label and local copy</span><div id="active" class="big"></div>
+<h3>Current code</h3>
+<div id="pack-bits"></div>
+<div class="row"><span>Receipt to save</span><code id="digit"></code></div>
+<h3 class="gap">Proposed next code</h3><div id="next-bits"></div>
+<p id="predicted"></p>
+<div class="row gap"><span>Live index</span><code id="live"></code></div>
+<div class="row"><span>Receipts held</span><code id="saved"></code></div>
+<div class="row"><span>Stored input history</span><code>0 bits</code></div>
+<p class="note">The new high bit reproduces the last letter in this chain. Reading it during undo avoids a separate input log. Other controllers may require that log.</p>
+</div></div>
+<div class="two gap">
+<div class="panel"><h3>Where the current rank lives</h3>
+<p class="note">The bar divides the full rank space into label intervals. The active interval is highlighted.</p>
+<div class="gap" id="big-interval"></div>
+<div class="scroll"><table><thead><tr><th>Label</th><th>Copies</th><th>Rank range</th></tr></thead><tbody id="codes"></tbody></table></div>
+</div>
+<div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 340" role="img" aria-label="Eight three-bit ranks encode capacities four, two, one and one in label order." font-family="Arial,sans-serif"><title>Eight three-bit ranks encode capacities four, two, one and one in label order.</title><rect width="494" height="340" fill="white" rx="13"/><text x="20" y="33" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">The complete four-label code</text><text x="20" y="58" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Each block stores one visible label.</text><rect x="25" y="81" width="220" height="35" rx="7" fill="#cdf3de"/><text x="135" y="104" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="249" y="81" width="108" height="35" rx="7" fill="#dfeaf5"/><text x="303" y="104" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="361" y="81" width="52" height="35" rx="7" fill="#ffe3cf"/><text x="387" y="104" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">2</text><rect x="417" y="81" width="52" height="35" rx="7" fill="#edf3ef"/><text x="443" y="104" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">3</text><text x="51" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">000</text><text x="51" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#0</text><line x1="51" y1="184" x2="51" y2="202" stroke="#00685d" stroke-width="2"/><text x="51" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">0</text><text x="107" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">001</text><text x="107" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#1</text><line x1="107" y1="184" x2="107" y2="202" stroke="#00685d" stroke-width="2"/><text x="107" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">1</text><text x="163" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">010</text><text x="163" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#2</text><line x1="163" y1="184" x2="163" y2="202" stroke="#00685d" stroke-width="2"/><text x="163" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">0</text><text x="219" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">011</text><text x="219" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#3</text><line x1="219" y1="184" x2="219" y2="202" stroke="#00685d" stroke-width="2"/><text x="219" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">1</text><text x="275" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">100</text><text x="275" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#4</text><line x1="275" y1="184" x2="275" y2="202" stroke="#00685d" stroke-width="2"/><text x="275" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">0</text><text x="331" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">101</text><text x="331" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#5</text><line x1="331" y1="184" x2="331" y2="202" stroke="#00685d" stroke-width="2"/><text x="331" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">1</text><text x="387" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">110</text><text x="387" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#6</text><line x1="387" y1="184" x2="387" y2="202" stroke="#00685d" stroke-width="2"/><text x="387" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">0</text><text x="443" y="143" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">111</text><text x="443" y="170" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">#7</text><line x1="443" y1="184" x2="443" y2="202" stroke="#00685d" stroke-width="2"/><text x="443" y="223" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">1</text><text x="246" y="250" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">Saved low bit for each old rank</text><rect x="22" y="267" width="450" height="52" rx="7" fill="#edf3ef"/><text x="247" y="289" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">The number of leading ones is the label.</text><text x="247" y="309" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">The offset within that block is the copy index.</text></svg><figcaption>Four labels give the native fixture. In the general chain only the number of rank bits changes.</figcaption></figure>
+<div class="panel gap">
+<h3>Try an inverse proposal</h3>
+<p class="note">Test the proposed next rank with a claimed input and receipt. A mistaken input is detectable. A changed receipt can still identify a legal, different predecessor.</p>
+<div class="controls gap">
+<div><label class="tag" for="claim">Input</label><select class="group" id="claim"><option>0</option><option selected>1</option></select></div>
+<div><label class="tag" for="receipt">Receipt</label><select class="group" id="receipt"><option>0</option><option selected>1</option></select></div>
+<button id="match">Use actual</button>
+</div>
+<p id="inverse" class="callout" aria-live="polite"></p>
+</div></div></div>
+<details><summary>Why the rank has exactly n − 1 bits</summary>
+<p>Each internal destination has incoming edges of only one letter. All source slots are used, so the copy equations bind. Halve the first count at each intermediate label. The final label repeats the previous count. Its least positive value is one. Therefore the capacities are 2<sup>n−2</sup>, 2<sup>n−3</sup>, …, 1, 1 and their sum is 2<sup>n−1</sup>. At n = 2 both capacities are one.</p>
+<p class="gap">Let k be the rank and a the supplied letter. The next rank is a · 2<sup>n−2</sup> + ⌊k/2⌋. Save k mod 2. To undo, drop the leading bit and append the receipt at the right. The arithmetic needs only the rank, the receipt and the known width.</p>
+</details>
+</section>
+
+<section id="gap">
+<span class="eyebrow">03 &nbsp; / &nbsp; Whole copies</span>
+<h2>When the real solution is tiny</h2>
+<p class="lead">A binary controller can have a small real allocation and still need exponentially many whole copies. This family isolates the gap. Its integer optimum is easy to compute, so the gap alone establishes no hardness claim.</p>
+<div class="two">
+<div class="panel"><h3>Rescale the modified ring</h3>
+<label class="control-line">Labels n<input type="range" id="ring" min="4" max="30" step="2" value="12"><output id="ringN"></output></label>
+<div class="scroll"><table><thead><tr><th>Minimum</th><th>Total</th><th>⌈log₂⌉</th></tr></thead><tbody id="ringRows"></tbody></table></div>
+<div class="callout gap" id="ratio"></div>
+<h4 class="gap">Least integer vector</h4><p id="ringVec" class="mono gap"></p>
+<p class="note">The real problem also requires every coordinate to be at least one. The bit column for its total measures a lower bound only.</p>
+</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 394" role="img" aria-label="Real and integer minima" font-family="Arial,sans-serif"><title>Real and integer minima</title><rect width="474" height="394" fill="white" rx="13"/><text x="21" y="31" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Real and integer minima</text><text x="21" y="56" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Modified ring · total copies · log₂ scale</text><line x1="62.0" y1="286.0" x2="422" y2="286.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="291.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^2</text><line x1="62.0" y1="246.4" x2="422" y2="246.4" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="251.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^9</text><line x1="62.0" y1="206.8" x2="422" y2="206.8" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="211.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="62.0" y1="167.2" x2="422" y2="167.2" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="172.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^23</text><line x1="62.0" y1="127.6" x2="422" y2="127.6" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="132.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^30</text><line x1="62.0" y1="88.0" x2="422" y2="88.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="93.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^37</text><text x="62.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="89.6923076923077" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="117.38461538461539" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="145.0769230769231" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">10</text><text x="172.76923076923077" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">12</text><text x="200.46153846153845" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">14</text><text x="228.15384615384616" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="255.84615384615384" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">18</text><text x="283.53846153846155" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">20</text><text x="311.2307692307692" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">22</text><text x="338.9230769230769" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">24</text><text x="366.61538461538464" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">26</text><text x="394.3076923076923" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">28</text><text x="422.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">30</text><text x="242" y="331" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Labels n</text><polyline points="62,281.433 89.6923,278.728 117.385,276.741 145.077,275.153 172.769,273.826 200.462,272.685 228.154,271.685 255.846,270.793 283.538,269.99 311.231,269.258 338.923,268.587 366.615,267.967 394.308,267.391 422,266.852" stroke="#00685d" fill="none" stroke-width="2.4"/><circle cx="62" cy="281.433" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="89.6923" cy="278.728" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="117.385" cy="276.741" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="145.077" cy="275.153" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="172.769" cy="273.826" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="200.462" cy="272.685" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="228.154" cy="271.685" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="255.846" cy="270.793" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="283.538" cy="269.99" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="311.231" cy="269.258" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="338.923" cy="268.587" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="366.615" cy="267.967" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="394.308" cy="267.391" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="422" cy="266.852" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><line x1="34" y1="366" x2="60" y2="366" stroke="#00685d" stroke-width="3"/><text x="68" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Real minimum</text><polyline points="62,275.776 89.6923,261.757 117.385,248.456 145.077,235.553 172.769,222.912 200.462,210.457 228.154,198.142 255.846,185.936 283.538,173.818 311.231,161.773 338.923,149.787 366.615,137.853 394.308,125.962 422,114.11" stroke="#a43817" fill="none" stroke-width="2.4"/><rect x="59.0" y="272.77553501235985" width="6" height="6" rx="0" fill="#a43817"/><rect x="86.6923076923077" y="258.7568674475793" width="6" height="6" rx="0" fill="#a43817"/><rect x="114.38461538461539" y="245.45566643235307" width="6" height="6" rx="0" fill="#a43817"/><rect x="142.0769230769231" y="232.55315223610245" width="6" height="6" rx="0" fill="#a43817"/><rect x="169.76923076923077" y="219.91172461566566" width="6" height="6" rx="0" fill="#a43817"/><rect x="197.46153846153845" y="207.45661140199206" width="6" height="6" rx="0" fill="#a43817"/><rect x="225.15384615384616" y="195.14166918230373" width="6" height="6" rx="0" fill="#a43817"/><rect x="252.84615384615384" y="182.9361425257376" width="6" height="6" rx="0" fill="#a43817"/><rect x="280.53846153846155" y="170.81843335176745" width="6" height="6" rx="0" fill="#a43817"/><rect x="308.2307692307692" y="158.77277476634848" width="6" height="6" rx="0" fill="#a43817"/><rect x="335.9230769230769" y="146.78730010056765" width="6" height="6" rx="0" fill="#a43817"/><rect x="363.61538461538464" y="134.85285295939528" width="6" height="6" rx="0" fill="#a43817"/><rect x="391.3076923076923" y="122.9622197098218" width="6" height="6" rx="0" fill="#a43817"/><rect x="419.0" y="111.1096159332779" width="6" height="6" rx="0" fill="#a43817"/><line x1="248" y1="366" x2="274" y2="366" stroke="#a43817" stroke-width="3"/><text x="282" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Integer minimum</text></svg><figcaption>Each point comes from the exact primitive vector, with a common normalization for the real optimum.</figcaption></figure>
+</div>
+<details><summary>Build this ring with two letters</summary>
+<p>Take n even. From i, go forward one or two positions modulo n. Replace the last label’s edge to 1 with a loop. Use the parity of the destination as the input letter. Each source has one edge of each colour, and each destination receives just one colour. The ring stays strongly connected, so all its incoming inequalities bind.</p>
+<p class="gap">Write c₀ = 2t, c₁ = t. For 2 ≤ i ≤ n − 2 take the average of the previous two values. Close with c<sub>n−1</sub> = c<sub>n−2</sub> + c<sub>n−3</sub>. Each successive difference through n − 2 is −½ of the preceding one. Thus integrality requires 2<sup>n−3</sup> to divide t and that condition suffices. The smallest coordinate is t. The real optimum takes t = 1.</p>
+</details>
+<div class="two gap">
+<div class="result">
+<span class="tag">Seven-label allocation · example.json</span>
+<div class="big">Four bits suffice</div>
+<p>Labels 0, 1 and 2 all enter 3 on letter 0 and 4 on letter 1. Labels 3, 4 and 5 then enter 6 on letter 0. At least two copies are needed at 3 and 4. Their incoming load at 6, including label 5, totals five.</p>
+<p class="note">The compiler certifies a lower total of 10 and an executable total of 12. Both fit in four bits and exceed eight codes. Resolving the exact copy total requires one more inequality.</p>
+</div>
+<div class="panel">
+<h3>Try the lower, exact and upper vectors</h3>
+<label class="control-line">Copies at 6<input type="range" id="guess" min="2" max="4" value="2"><output id="guessVal"></output></label>
+<p class="mono" id="proposal"></p>
+<div class="callout gap" id="guessNote"></div>
+<p class="note">The other six counts already meet their least integer requirements. The first feasible setting gives the minimum total.</p>
+</div></div>
+<div class="two gap">
+<div class="panel">
+<h3>Test a rounding threshold</h3>
+<p>For each h from 0 to 4, round Y + h up to a multiple of five. Select one offset and raise it by one before rounding. At h = 4 this permits offset 5.</p>
+<label class="control-line">Y<input type="range" id="penY" min="1" max="50" value="8"><output id="penValue"></output></label>
+<span class="tag">Raised offset h</span>
+<div id="penH" class="group" role="group" aria-label="Raised offset"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div class="scroll gap"><table><thead><tr><th>h</th><th>Y + h</th><th>Rounded</th><th>Adjusted</th></tr></thead><tbody id="penRows"></tbody></table></div>
+<div class="callout gap" id="penalty"></div>
+</div>
+<div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 365" role="img" aria-label="Incrementing offset two increases the rounded sum by five only at the indicated residue." font-family="Arial,sans-serif"><title>Incrementing offset two increases the rounded sum by five only at the indicated residue.</title><rect width="466" height="365" fill="white" rx="13"/><text x="20" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">One changed offset</text><text x="20" y="56" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Y = 8 · choose offset 2 and raise it to 3</text><text x="60" y="98" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Offset</text><text x="174" y="98" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Input</text><text x="288" y="98" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Rounded</text><text x="402" y="98" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Adjusted</text><rect x="21" y="114" width="424" height="34" rx="7" fill="#edf3ef"/><text x="60" y="137" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">0</text><text x="174" y="137" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">8</text><text x="288" y="137" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">10</text><text x="402" y="137" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">10</text><rect x="21" y="153" width="424" height="34" rx="7" fill="#edf3ef"/><text x="60" y="176" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">1</text><text x="174" y="176" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">9</text><text x="288" y="176" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">10</text><text x="402" y="176" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">10</text><rect x="21" y="192" width="424" height="34" rx="7" fill="#ffe3cf"/><text x="60" y="215" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">2</text><text x="174" y="215" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">10</text><text x="288" y="215" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">10</text><text x="402" y="215" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">15</text><rect x="21" y="231" width="424" height="34" rx="7" fill="#edf3ef"/><text x="60" y="254" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">3</text><text x="174" y="254" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">11</text><text x="288" y="254" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">15</text><text x="402" y="254" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">15</text><rect x="21" y="270" width="424" height="34" rx="7" fill="#edf3ef"/><text x="60" y="293" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">4</text><text x="174" y="293" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">12</text><text x="288" y="293" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">15</text><text x="402" y="293" font-size="16" text-anchor="middle" fill="#132f34" font-weight="400">15</text><text x="60" y="342" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Sum</text><text x="288" y="342" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">60</text><text x="402" y="342" font-size="17" text-anchor="middle" fill="#a43817" font-weight="700">65</text></svg><figcaption>The highlighted input lands exactly on a multiple. A unit increase crosses the threshold.</figcaption></figure>
+<p class="gap">The five inputs sum to 5Y + 10. Their rounding increments are 0, 1, 2, 3 and 4 in some order. The unadjusted sum is therefore 5Y + 20. Raising one offset changes that sum by five exactly when Y + h ≡ 0 modulo five. This is the local cost used in the reduction.</p></div>
+</div>
+</section>
+
+<section id="reuse">
+<span class="eyebrow">04 &nbsp; / &nbsp; Conditioning and reuse</span>
+<h2>Which distinctions survive a return?</h2>
+<p class="lead">Two sites start at 0 and E, with a shared actor U. The input pair PQ determines which sites turn. Observe L and R, undo both moves, then ask the left site to turn again using U. At a known legal input, the joint observations recover E. The returned sites alone can lose U.</p>
+<div class="controls">
+<div><label class="tag" for="joint">Input PQ</label><select id="joint" class="group"><option>00</option><option>01</option><option>10</option><option selected>11</option></select></div>
+<div><label class="tag" for="initial">Admitted E</label><select id="initial" class="group"><option value="mix">Both</option><option>0</option><option>1</option></select></div>
+<div><label class="tag" for="weight">Weight at E = 1</label><select id="weight" class="group"><option>0</option><option>1</option><option>3</option><option>5</option></select></div>
+<div><label class="tag" for="keep">Keep L</label><select id="keep" class="group"><option>0</option><option selected>1</option></select></div>
+<label class="check"><input type="checkbox" id="admit" checked>Admit zero-weight histories</label></div>
+<div class="two">
+<div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 318" role="img" aria-label="Two independent bits turn by XOR with a shared hidden bit." font-family="Arial,sans-serif"><title>Two independent bits turn by XOR with a shared hidden bit.</title><rect width="482" height="318" fill="white" rx="13"/><text x="20" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">A shared actor</text><text x="20" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Both sites turn under the same U at 11.</text><line x1="241" y1="98" x2="99" y2="166" stroke="#00685d" stroke-width="2.2"/><line x1="99" y1="107" x2="99" y2="166" stroke="#00685d" stroke-width="2.2"/><line x1="99" y1="190" x2="99" y2="229" stroke="#00685d" stroke-width="2.2"/><rect x="69" y="79" width="60" height="36" rx="7" fill="#edf3ef"/><text x="99" y="103" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="69" y="227" width="60" height="36" rx="7" fill="#cdf3de"/><text x="99" y="251" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">L</text><rect x="77" y="152" width="44" height="44" rx="7" fill="#132f34"/><text x="99" y="181" font-size="24" text-anchor="middle" fill="white" font-weight="400">⊕</text><line x1="241" y1="98" x2="383" y2="166" stroke="#00685d" stroke-width="2.2"/><line x1="383" y1="107" x2="383" y2="166" stroke="#00685d" stroke-width="2.2"/><line x1="383" y1="190" x2="383" y2="229" stroke="#00685d" stroke-width="2.2"/><rect x="353" y="79" width="60" height="36" rx="7" fill="#edf3ef"/><text x="383" y="103" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">E</text><rect x="353" y="227" width="60" height="36" rx="7" fill="#cdf3de"/><text x="383" y="251" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">R</text><rect x="361" y="152" width="44" height="44" rx="7" fill="#132f34"/><text x="383" y="181" font-size="24" text-anchor="middle" fill="white" font-weight="400">⊕</text><rect x="211" y="79" width="60" height="36" rx="7" fill="#ffe3cf"/><text x="241" y="103" font-size="17" text-anchor="middle" fill="#a43817" font-weight="700">U</text><text x="241" y="172" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Given U, the two</text><text x="241" y="193" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">sites separate.</text><text x="240" y="295" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">Forgetting U mixes the two products.</text></svg><figcaption>At 11 the sites output U and E ⊕ U. Fix E to zero and then to one with equal positive weights. Each separate output still has equal counts. Keeping L = 1 forces opposite values of R.</figcaption></figure>
+<div class="panel gap"><h3>Legal histories</h3>
+<p class="note" id="syncNote"></p>
+<div class="scroll"><table class="matrix"><thead><tr><th>UE</th><th>LR</th><th>Undo</th><th>Reuse L</th><th>Mass</th></tr></thead><tbody id="raw"></tbody></table></div>
+<p class="note">Each admitted pair contributes one count. E = 0 has weight three. Unchecking admission deliberately changes the domain. It is a counterfactual control for spotting invalid pruning.</p>
+</div></div>
+<div>
+<div class="panel"><h3>Joint count · mass</h3>
+<div id="counts" class="scroll"><table class="pair-matrix"><thead><tr><th>L</th><th>R = 0</th><th>R = 1</th><th>Total</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<p class="note">The highlighted row is the retained fibre. The bottom and right margins summarize separate probes.</p></div>
+<div class="result gap" aria-live="polite"><span class="tag">Force on the retained fibre</span><div class="big" id="force"></div>
+<div id="ledgerSide"></div>
+<p class="note" id="forceNote"></p>
+</div>
+<figure class="gap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 294" role="img" aria-label="Subtract the E = 1 count table from E = 0. Every marginal difference vanishes." font-family="Arial,sans-serif"><title>Subtract the E = 1 count table from E = 0. Every marginal difference vanishes.</title><rect width="478" height="294" fill="white" rx="13"/><text x="21" y="30" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">An invisible square</text><text x="21" y="53" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Equal count margins · opposite conditional answers</text><line x1="73" y1="113" x2="246" y2="113" stroke="#00685d" stroke-width="3"/><rect x="139.5" y="98.0" width="40" height="30" rx="7" fill="#cdf3de"/><text x="159.5" y="119.0" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">+1</text><line x1="246" y1="113" x2="246" y2="214" stroke="#a43817" stroke-width="3" stroke-dasharray="5 3"/><rect x="226.0" y="148.5" width="40" height="30" rx="7" fill="#ffe3cf"/><text x="246.0" y="169.5" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">−1</text><line x1="246" y1="214" x2="73" y2="214" stroke="#00685d" stroke-width="3"/><rect x="139.5" y="199.0" width="40" height="30" rx="7" fill="#cdf3de"/><text x="159.5" y="220.0" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">+1</text><line x1="73" y1="214" x2="73" y2="113" stroke="#a43817" stroke-width="3" stroke-dasharray="5 3"/><rect x="53.0" y="148.5" width="40" height="30" rx="7" fill="#ffe3cf"/><text x="73.0" y="169.5" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">−1</text><rect x="53" y="97" width="40" height="32" rx="7" fill="#132f34"/><text x="73" y="118" font-size="15" text-anchor="middle" fill="white" font-weight="700">L0</text><rect x="226" y="97" width="40" height="32" rx="7" fill="#132f34"/><text x="246" y="118" font-size="15" text-anchor="middle" fill="white" font-weight="700">R0</text><rect x="226" y="198" width="40" height="32" rx="7" fill="#132f34"/><text x="246" y="219" font-size="15" text-anchor="middle" fill="white" font-weight="700">L1</text><rect x="53" y="198" width="40" height="32" rx="7" fill="#132f34"/><text x="73" y="219" font-size="15" text-anchor="middle" fill="white" font-weight="700">R1</text><text x="373" y="98" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">Keep L = 1</text><rect x="297" y="120" width="152" height="40" rx="7" fill="#cdf3de"/><text x="373" y="145" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">E = 0  →  R = 1</text><rect x="297" y="174" width="152" height="40" rx="7" fill="#ffe3cf"/><text x="373" y="199" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">E = 1  →  R = 0</text><text x="239" y="270" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">One joint count fixes the split.</text></svg><figcaption>At 11 the signed edges are the count table at E = 0 minus that at E = 1. Each vertex sees a net difference of zero.</figcaption></figure>
+</div></div>
+<details><summary>Locate the invisible cycle</summary>
+<p>At PQ = 11 the four possible cells form a square between the two L values and the two R values. The two diagonals give different joint tables with identical count margins. Their difference is the alternating move (+1, −1, −1, +1). One joint cell and the margins recover all four counts. For masses a separate cell is required unless weights or another relation determine it. A cell of zero mass can still have a positive count.</p>
+<p class="gap">For this product input family, retaining U separates the two turns given their inputs. A reversible step also retains the legal input relation. Here each individual input can be 0 or 1, while 01 remains unavailable. No branch in this explorer enacts a selection.</p>
+</details>
+</section>
+
+<section id="timing">
+<span class="eyebrow">05 &nbsp; / &nbsp; Scaling</span>
+<h2>Price the code, the compiler and one call</h2>
+<p class="lead">The reset chain has a compact arithmetic implementation. Compare the size of its live code with the work of finding the capacities by repeated updates. Timings measure the general interval implementation on this family.</p>
+<div class="two">
+<div class="panel"><h3>Reset chain measurements</h3>
+<label class="control-line">Labels n<input id="size" type="range" min="2" max="20" value="20"><output id="sizeOut"></output></label>
+<table id="cost"><tbody id="values"></tbody></table></div>
+<div class="result"><span class="tag">Old sweep · strict updates</span><div class="big" id="sweepCount"></div>
+<div class="row"><span>Lower bound</span><code id="minRounds"></code></div>
+<div class="row"><span>Scans including final check</span><code id="scanCost"></code></div>
+<p class="gap">Each scan starts with the current capacities. Before rounding, the next vector has the same total. At most ⌊n/2⌋ copies can be added by rounding. From n unit copies, gaining 2<sup>n−1</sup> − n copies therefore takes exponentially many scans.</p>
+<p class="note">The direct formula produces n entries. Their binary payload excludes interval endpoints, the graph and certificate overhead. One live index and each saved receipt have separate costs.</p></div></div>
+<div class="plots">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 394" role="img" aria-label="Codes and live bits" font-family="Arial,sans-serif"><title>Codes and live bits</title><rect width="474" height="394" fill="white" rx="13"/><text x="21" y="31" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Codes and live bits</text><text x="21" y="56" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Count · log₂ scale</text><line x1="62.0" y1="286.0" x2="422" y2="286.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="291.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^0</text><line x1="62.0" y1="246.4" x2="422" y2="246.4" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="251.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="62.0" y1="206.8" x2="422" y2="206.8" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="211.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="62.0" y1="167.2" x2="422" y2="167.2" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="172.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="62.0" y1="127.6" x2="422" y2="127.6" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="132.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="62.0" y1="88.0" x2="422" y2="88.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="93.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><text x="62.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="102.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="142.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="182.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="222.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">10</text><text x="262.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">12</text><text x="302.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">14</text><text x="342.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="382.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">18</text><text x="422.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">20</text><text x="242" y="331" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Labels n</text><line class="cursor" x1="422" x2="422" y1="79" y2="292" stroke="#a7c3b3" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,276.1 82,266.2 102,256.3 122,246.4 142,236.5 162,226.6 182,216.7 202,206.8 222,196.9 242,187 262,177.1 282,167.2 302,157.3 322,147.4 342,137.5 362,127.6 382,117.7 402,107.8 422,97.9" stroke="#00685d" fill="none" stroke-width="2.4"/><circle cx="62" cy="276.1" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="82" cy="266.2" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="102" cy="256.3" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="122" cy="246.4" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="142" cy="236.5" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="162" cy="226.6" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="182" cy="216.7" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="202" cy="206.8" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="222" cy="196.9" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="242" cy="187" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="262" cy="177.1" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282" cy="167.2" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="302" cy="157.3" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="322" cy="147.4" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="342" cy="137.5" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="362" cy="127.6" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="382" cy="117.7" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="402" cy="107.8" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="422" cy="97.9" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><line x1="34" y1="366" x2="60" y2="366" stroke="#00685d" stroke-width="3"/><text x="68" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Live codes</text><polyline points="62,286 82,276.1 102,270.309 122,266.2 142,263.013 162,260.409 182,258.207 202,256.3 222,254.618 242,253.113 262,251.752 282,250.509 302,249.366 322,248.307 342,247.322 362,246.4 382,245.534 402,244.718 422,243.946" stroke="#a43817" fill="none" stroke-width="2.4"/><rect x="59.0" y="283.0" width="6" height="6" rx="0" fill="#a43817"/><rect x="79.0" y="273.1" width="6" height="6" rx="0" fill="#a43817"/><rect x="99.0" y="267.30887124286056" width="6" height="6" rx="0" fill="#a43817"/><rect x="119.0" y="263.2" width="6" height="6" rx="0" fill="#a43817"/><rect x="139.0" y="260.01291186061513" width="6" height="6" rx="0" fill="#a43817"/><rect x="159.0" y="257.4088712428605" width="6" height="6" rx="0" fill="#a43817"/><rect x="179.0" y="255.20718627162972" width="6" height="6" rx="0" fill="#a43817"/><rect x="199.0" y="253.3" width="6" height="6" rx="0" fill="#a43817"/><rect x="219.0" y="251.61774248572112" width="6" height="6" rx="0" fill="#a43817"/><rect x="239.0" y="250.1129118606151" width="6" height="6" rx="0" fill="#a43817"/><rect x="259.0" y="248.75162697549075" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.0" y="247.50887124286055" width="6" height="6" rx="0" fill="#a43817"/><rect x="299.0" y="246.3656467904032" width="6" height="6" rx="0" fill="#a43817"/><rect x="319.0" y="245.30718627162972" width="6" height="6" rx="0" fill="#a43817"/><rect x="339.0" y="244.32178310347567" width="6" height="6" rx="0" fill="#a43817"/><rect x="359.0" y="243.4" width="6" height="6" rx="0" fill="#a43817"/><rect x="379.0" y="242.53411787162165" width="6" height="6" rx="0" fill="#a43817"/><rect x="399.0" y="241.71774248572112" width="6" height="6" rx="0" fill="#a43817"/><rect x="419.0" y="240.9455176169085" width="6" height="6" rx="0" fill="#a43817"/><line x1="248" y1="366" x2="274" y2="366" stroke="#a43817" stroke-width="3"/><text x="282" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Live bits</text></svg><figcaption>Live codes double with every extra label. The rank grows by one bit.</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 394" role="img" aria-label="Monotone sweep cost" font-family="Arial,sans-serif"><title>Monotone sweep cost</title><rect width="474" height="394" fill="white" rx="13"/><text x="21" y="31" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Monotone sweep cost</text><text x="21" y="56" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Count · log₂ scale</text><line x1="62.0" y1="286.0" x2="422" y2="286.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="291.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^0</text><line x1="62.0" y1="246.4" x2="422" y2="246.4" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="251.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="62.0" y1="206.8" x2="422" y2="206.8" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="211.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="62.0" y1="167.2" x2="422" y2="167.2" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="172.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="62.0" y1="127.6" x2="422" y2="127.6" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="132.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="62.0" y1="88.0" x2="422" y2="88.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="93.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><text x="62.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="102.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="142.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="182.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="222.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">10</text><text x="262.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">12</text><text x="302.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">14</text><text x="342.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="382.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">18</text><text x="422.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">20</text><text x="242" y="331" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Labels n</text><line class="cursor" x1="422" x2="422" y1="79" y2="292" stroke="#a7c3b3" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,286 82,276.1 102,263.013 122,254.618 142,244.718 162,235.634 182,226.379 202,217.622 222,208.707 242,199.969 262,191.315 282,182.615 302,173.829 322,164.964 342,156.028 362,147.03 382,137.982 402,128.892 422,119.764" stroke="#00685d" fill="none" stroke-width="2.4"/><circle cx="62" cy="286" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="82" cy="276.1" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="102" cy="263.013" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="122" cy="254.618" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="142" cy="244.718" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="162" cy="235.634" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="182" cy="226.379" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="202" cy="217.622" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="222" cy="208.707" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="242" cy="199.969" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="262" cy="191.315" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282" cy="182.615" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="302" cy="173.829" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="322" cy="164.964" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="342" cy="156.028" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="362" cy="147.03" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="382" cy="137.982" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="402" cy="128.892" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="422" cy="119.764" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><line x1="34" y1="366" x2="60" y2="366" stroke="#00685d" stroke-width="3"/><text x="68" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Scans incl. final</text><polyline points="62,276.1 82,270.309 102,266.2 122,263.013 142,260.409 162,258.207 182,256.3 202,254.618 222,253.113 242,251.752 262,250.509 282,249.366 302,248.307 322,247.322 342,246.4 362,245.534 382,244.718 402,243.946 422,243.213" stroke="#a43817" fill="none" stroke-width="2.4"/><rect x="59.0" y="273.1" width="6" height="6" rx="0" fill="#a43817"/><rect x="79.0" y="267.30887124286056" width="6" height="6" rx="0" fill="#a43817"/><rect x="99.0" y="263.2" width="6" height="6" rx="0" fill="#a43817"/><rect x="119.0" y="260.01291186061513" width="6" height="6" rx="0" fill="#a43817"/><rect x="139.0" y="257.4088712428605" width="6" height="6" rx="0" fill="#a43817"/><rect x="159.0" y="255.20718627162972" width="6" height="6" rx="0" fill="#a43817"/><rect x="179.0" y="253.3" width="6" height="6" rx="0" fill="#a43817"/><rect x="199.0" y="251.61774248572112" width="6" height="6" rx="0" fill="#a43817"/><rect x="219.0" y="250.1129118606151" width="6" height="6" rx="0" fill="#a43817"/><rect x="239.0" y="248.75162697549075" width="6" height="6" rx="0" fill="#a43817"/><rect x="259.0" y="247.50887124286055" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.0" y="246.3656467904032" width="6" height="6" rx="0" fill="#a43817"/><rect x="299.0" y="245.30718627162972" width="6" height="6" rx="0" fill="#a43817"/><rect x="319.0" y="244.32178310347567" width="6" height="6" rx="0" fill="#a43817"/><rect x="339.0" y="243.4" width="6" height="6" rx="0" fill="#a43817"/><rect x="359.0" y="242.53411787162165" width="6" height="6" rx="0" fill="#a43817"/><rect x="379.0" y="241.71774248572112" width="6" height="6" rx="0" fill="#a43817"/><rect x="399.0" y="240.9455176169085" width="6" height="6" rx="0" fill="#a43817"/><rect x="419.0" y="240.21291186061512" width="6" height="6" rx="0" fill="#a43817"/><line x1="248" y1="366" x2="274" y2="366" stroke="#a43817" stroke-width="3"/><text x="282" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Labels</text></svg><figcaption>Exact scans of the old monotone closure compared with the number of direct capacity entries.</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 394" role="img" aria-label="Exact construction" font-family="Arial,sans-serif"><title>Exact construction</title><rect width="474" height="394" fill="white" rx="13"/><text x="21" y="31" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Exact construction</text><text x="21" y="56" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Median nanoseconds · log₂ scale</text><line x1="62.0" y1="286.0" x2="422" y2="286.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="291.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="62.0" y1="246.4" x2="422" y2="246.4" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="251.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^14</text><line x1="62.0" y1="206.8" x2="422" y2="206.8" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="211.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="62.0" y1="167.2" x2="422" y2="167.2" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="172.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^18</text><line x1="62.0" y1="127.6" x2="422" y2="127.6" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="132.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="62.0" y1="88.0" x2="422" y2="88.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="93.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^22</text><text x="62.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="102.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="142.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="182.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="222.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">10</text><text x="262.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">12</text><text x="302.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">14</text><text x="342.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="382.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">18</text><text x="422.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">20</text><text x="242" y="331" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Labels n</text><line class="cursor" x1="422" x2="422" y1="79" y2="292" stroke="#a7c3b3" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,285.612 82,272.844 102,260.555 122,245.524 142,232.544 162,222.854 182,213.606 202,203.339 222,198.043 242,183.604 262,182.821 282,174.602 302,158.855 322,162.216 342,157.592 362,153.597 382,148.111 402,125.667 422,135.428" stroke="#00685d" fill="none" stroke-width="2.4"/><circle cx="62" cy="285.612" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="82" cy="272.844" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="102" cy="260.555" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="122" cy="245.524" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="142" cy="232.544" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="162" cy="222.854" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="182" cy="213.606" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="202" cy="203.339" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="222" cy="198.043" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="242" cy="183.604" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="262" cy="182.821" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282" cy="174.602" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="302" cy="158.855" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="322" cy="162.216" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="342" cy="157.592" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="362" cy="153.597" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="382" cy="148.111" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="402" cy="125.667" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="422" cy="135.428" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><line x1="34" y1="366" x2="60" y2="366" stroke="#00685d" stroke-width="3"/><text x="68" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Build with intervals</text></svg><figcaption>Allocation includes a linear feasibility certificate, tight vector, integral bounds and intervals. The raw graph is supplied.</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 394" role="img" aria-label="One use of the code" font-family="Arial,sans-serif"><title>One use of the code</title><rect width="474" height="394" fill="white" rx="13"/><text x="21" y="31" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">One use of the code</text><text x="21" y="56" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Median nanoseconds · log₂ scale</text><line x1="62.0" y1="286.0" x2="422" y2="286.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="291.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^5</text><line x1="62.0" y1="246.4" x2="422" y2="246.4" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="251.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^6</text><line x1="62.0" y1="206.8" x2="422" y2="206.8" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="211.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^7</text><line x1="62.0" y1="167.2" x2="422" y2="167.2" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="172.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="62.0" y1="127.6" x2="422" y2="127.6" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="132.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^9</text><line x1="62.0" y1="88.0" x2="422" y2="88.0" stroke="#cfddd7" stroke-width="1.5"/><text x="51" y="93.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2^10</text><text x="62.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="102.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="142.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="182.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="222.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">10</text><text x="262.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">12</text><text x="302.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">14</text><text x="342.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="382.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">18</text><text x="422.0" y="309" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">20</text><text x="242" y="331" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Labels n</text><line class="cursor" x1="422" x2="422" y1="79" y2="292" stroke="#a7c3b3" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,257.174 82,260.503 102,260.503 122,259.372 142,258.263 162,261.657 182,253.018 202,259.372 222,258.263 242,258.263 262,258.263 282,257.174 302,261.657 322,259.372 342,259.372 362,258.263 382,258.263 402,257.174 422,257.174" stroke="#00685d" fill="none" stroke-width="2.4"/><circle cx="62" cy="257.174" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="82" cy="260.503" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="102" cy="260.503" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="122" cy="259.372" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="142" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="162" cy="261.657" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="182" cy="253.018" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="202" cy="259.372" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="222" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="242" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="262" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282" cy="257.174" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="302" cy="261.657" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="322" cy="259.372" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="342" cy="259.372" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="362" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="382" cy="258.263" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="402" cy="257.174" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="422" cy="257.174" r="3.4" fill="white" stroke="#00685d" stroke-width="2"/><line x1="34" y1="366" x2="60" y2="366" stroke="#00685d" stroke-width="3"/><text x="68" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Dispatch</text><polyline points="62,265.267 82,260.503 102,255.058 122,256.106 142,255.058 162,259.372 182,257.174 202,252.024 222,249.143 242,243.783 262,247.3 282,249.143 302,210.487 322,218.663 342,251.047 362,240.47 382,243.783 402,243.783 422,242.936" stroke="#a43817" fill="none" stroke-width="2.4"/><rect x="59.0" y="262.26694654014227" width="6" height="6" rx="0" fill="#a43817"/><rect x="79.0" y="257.50329488492093" width="6" height="6" rx="0" fill="#a43817"/><rect x="99.0" y="252.05815534442345" width="6" height="6" rx="0" fill="#a43817"/><rect x="119.0" y="253.10645491432666" width="6" height="6" rx="0" fill="#a43817"/><rect x="139.0" y="252.05815534442345" width="6" height="6" rx="0" fill="#a43817"/><rect x="159.0" y="256.3719564579288" width="6" height="6" rx="0" fill="#a43817"/><rect x="179.0" y="254.1743499992973" width="6" height="6" rx="0" fill="#a43817"/><rect x="199.0" y="249.02395259294815" width="6" height="6" rx="0" fill="#a43817"/><rect x="219.0" y="246.14280143250969" width="6" height="6" rx="0" fill="#a43817"/><rect x="239.0" y="240.78286805787224" width="6" height="6" rx="0" fill="#a43817"/><rect x="259.0" y="244.2997150294033" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.0" y="246.14280143250969" width="6" height="6" rx="0" fill="#a43817"/><rect x="299.0" y="207.48713241390266" width="6" height="6" rx="0" fill="#a43817"/><rect x="319.0" y="215.66258716161278" width="6" height="6" rx="0" fill="#a43817"/><rect x="339.0" y="248.04733524527109" width="6" height="6" rx="0" fill="#a43817"/><rect x="359.0" y="237.47001406761458" width="6" height="6" rx="0" fill="#a43817"/><rect x="379.0" y="240.78286805787224" width="6" height="6" rx="0" fill="#a43817"/><rect x="399.0" y="240.78286805787224" width="6" height="6" rx="0" fill="#a43817"/><rect x="419.0" y="239.93647148648657" width="6" height="6" rx="0" fill="#a43817"/><line x1="248" y1="366" x2="274" y2="366" stroke="#a43817" stroke-width="3"/><text x="282" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Undo</text></svg><figcaption>Dispatch and undo per call. For the reset chain the specialized rank shift additionally avoids interval lookup.</figcaption></figure>
+</div>
+<p class="note">Seven-trial medians from evidence/scaling.csv. Dispatch and undo use batches of 1,000 calls. Elapsed times depend on the machine. The plots use a base-two vertical scale and connect measured sizes only. The recurrence counts and exact state sizes are independent of the timings.</p>
+</section>
+</main>
+<footer><span>Obelisk &nbsp; / &nbsp; Blueprint 04 &nbsp; / &nbsp; Offline atlas</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(id,s)=>$(id).textContent=s;
+const html=(id,s)=>$(id).innerHTML=s;
+const num=n=>n.toLocaleString('en-US');
+const bits=(i,w)=>i.toString(2).padStart(w,'0');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function fraction(a,b){
+  if(!b)return 'undefined';
+  let p=a,q=b;
+  while(q)[p,q]=[q,p%q];
+  return b===p?num(a/p):num(a/p)+'/'+num(b/p);
+}
+function press(where,a){
+  document.querySelectorAll('#'+where+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===a));
+}
+const rows=[{"n":2,"states":2,"live_bits":1,"capacity_bits":2,"build_ns":4152,"dispatch_ns":53,"undo_ns":46,"rounds":0,"labels":2,"scans":1},{"n":3,"states":4,"live_bits":2,"capacity_bits":4,"build_ns":6492,"dispatch_ns":50,"undo_ns":50,"rounds":1,"labels":3,"scans":2},{"n":4,"states":8,"live_bits":3,"capacity_bits":7,"build_ns":9982,"dispatch_ns":50,"undo_ns":55,"rounds":4,"labels":4,"scans":5},{"n":5,"states":16,"live_bits":4,"capacity_bits":11,"build_ns":16894,"dispatch_ns":51,"undo_ns":54,"rounds":8,"labels":5,"scans":9},{"n":6,"states":32,"live_bits":5,"capacity_bits":16,"build_ns":26612,"dispatch_ns":52,"undo_ns":55,"rounds":17,"labels":6,"scans":18},{"n":7,"states":64,"live_bits":6,"capacity_bits":22,"build_ns":37360,"dispatch_ns":49,"undo_ns":51,"rounds":33,"labels":7,"scans":34},{"n":8,"states":128,"live_bits":7,"capacity_bits":29,"build_ns":51643,"dispatch_ns":57,"undo_ns":53,"rounds":64,"labels":8,"scans":65},{"n":9,"states":256,"live_bits":8,"capacity_bits":37,"build_ns":73977,"dispatch_ns":51,"undo_ns":58,"rounds":119,"labels":9,"scans":120},{"n":10,"states":512,"live_bits":9,"capacity_bits":46,"build_ns":89046,"dispatch_ns":52,"undo_ns":61,"rounds":223,"labels":10,"scans":224},{"n":11,"states":1024,"live_bits":10,"capacity_bits":56,"build_ns":147618,"dispatch_ns":52,"undo_ns":67,"rounds":412,"labels":11,"scans":413},{"n":12,"states":2048,"live_bits":11,"capacity_bits":67,"build_ns":151719,"dispatch_ns":52,"undo_ns":63,"rounds":756,"labels":12,"scans":757},{"n":13,"states":4096,"live_bits":12,"capacity_bits":79,"build_ns":202303,"dispatch_ns":53,"undo_ns":61,"rounds":1391,"labels":13,"scans":1392},{"n":14,"states":8192,"live_bits":13,"capacity_bits":92,"build_ns":351083,"dispatch_ns":49,"undo_ns":120,"rounds":2574,"labels":14,"scans":2575},{"n":15,"states":16384,"live_bits":14,"capacity_bits":106,"build_ns":312115,"dispatch_ns":51,"undo_ns":104,"rounds":4789,"labels":15,"scans":4790},{"n":16,"states":32768,"live_bits":15,"capacity_bits":121,"build_ns":366954,"dispatch_ns":51,"undo_ns":59,"rounds":8954,"labels":16,"scans":8955},{"n":17,"states":65536,"live_bits":16,"capacity_bits":137,"build_ns":422039,"dispatch_ns":52,"undo_ns":71,"rounds":16813,"labels":17,"scans":16814},{"n":18,"states":131072,"live_bits":17,"capacity_bits":154,"build_ns":511397,"dispatch_ns":52,"undo_ns":67,"rounds":31679,"labels":18,"scans":31680},{"n":19,"states":262144,"live_bits":18,"capacity_bits":172,"build_ns":1121972,"dispatch_ns":53,"undo_ns":67,"rounds":59866,"labels":19,"scans":59867},{"n":20,"states":524288,"live_bits":19,"capacity_bits":191,"build_ns":797235,"dispatch_ns":53,"undo_ns":68,"rounds":113432,"labels":20,"scans":113433}];
+const idx=[0,1,2],letters=[0,1],nameOf=i=>'xyz'[i],upper=i=>'XYZ'[i];
+const presets={shared:[[0,1],[0,1],[0,-1]],split:[[0,1],[0,1],[-1,0]],chain:[[0,1],[0,2],[0,2]],inactive:[[-1,-1],[-1,-1],[-1,-1]]};
+function sweep(rr,c){
+  const d=c.slice();
+  for(const r of rr)d[r.t]=Math.max(d[r.t],Math.ceil(sum(r.src.map(s=>c[s]))/2));
+  return d;
+}
+function classify(f){
+  const rr=[];
+  for(const a of letters)for(const t of idx){
+    const src=idx.filter(s=>f[s][a]===t);
+    if(src.length)rr.push({a,t,src});
+  }
+  const reach=idx.map(s=>idx.map(t=>s===t||f[s].includes(t)));
+  for(const k of idx)for(const i of idx)for(const j of idx)
+    reach[i][j]||=reach[i][k]&&reach[k][j];
+  const tight=[],leaks=[];
+  for(const i of idx){
+    const g=idx.filter(j=>reach[i][j]&&reach[j][i]);
+    if(g[0]!==i||g.some(j=>f[j].some(t=>!g.includes(t))))continue;
+    const used=rr.filter(r=>g.includes(r.t)&&r.src.some(s=>g.includes(s)));
+    if(used.length!==g.length)continue;
+    tight.push(g);
+    for(const r of used)for(const s of r.src)if(!g.includes(s))leaks.push({s,r});
+  }
+  if(leaks.length)return {rr,tight,leaks};
+  let c=[1,1,1],steps=0;
+  for(;;){
+    const next=sweep(rr,c);
+    if(next.every((v,i)=>v===c[i]))return {rr,tight,leaks,c,steps};
+    c=next; steps++;
+    if(Math.max(...c)>48)throw Error('capacity inconsistent with the three-state bound');
+  }
+}
+let result;
+function review(){
+  const f=idx.map(s=>letters.map(a=>{
+    const box=$('to'+s+a);
+    box.classList.toggle('idle',box.value==='-1');
+    return +box.value;
+  }));
+  result=classify(f);
+  const {rr,tight,leaks,c,steps}=result;
+  html('rules',rr.map(r=>'<div class="letter"><small>'+r.a+' → '+nameOf(r.t)+'</small><span>'+r.src.map(upper).join(' + ')+' ≤ 2'+upper(r.t)+'</span></div>').join('')||'<p class="note">All letters are disabled.</p>');
+  $('decision').classList.toggle('negative',!c);
+  say('mode',c?'Finite allocation':'Occupied incoming row');
+  say('status',c?'Least ('+c.join(', ')+')':'No finite lift');
+  if(c){
+    html('proof','<div>Use '+sum(c)+' live codes, or '+Math.ceil(Math.log2(sum(c)))+' bits.</div><div>'+steps+' strict updates from unit counts.</div>');
+  }else{
+    const {s,r}=leaks[0];
+    html('proof','<div>'+nameOf(s)+' enters '+nameOf(r.t)+' on letter '+r.a+'. Sum the internal requirements with this extra source.</div><div>'+upper(s)+' ≤ 0 contradicts its required copy.</div>');
+  }
+  say('growth',c?'(1, 0)':'(1, 1)');
+  say('blocks',tight.map(g=>'{'+g.map(nameOf).join(', ')+'}').join(' ')||'none');
+  horizon();
+}
+function horizon(){
+  const t=+$('time').value;
+  let c=[1,1,1];
+  for(let i=0;i<t;i++)c=sweep(result.rr,c);
+  say('tval',t);
+  html('capacities',c.map((v,i)=>'<span>'+upper(i)+'</span><div><em style="width:'+100*v/Math.max(...c)+'%"></em></div><code>'+v+'</code>').join(''));
+  say('total',sum(c)+' live codes · '+Math.ceil(Math.log2(sum(c)))+' live bits');
+}
+function choose(){
+  const f=presets[$('preset').value];
+  for(const s of idx)for(const a of letters)$('to'+s+a).value=f[s][a];
+  review();
+}
+html('grid',idx.map(s=>'<tr><td>'+nameOf(s)+'</td>'+letters.map(a=>'<td><select id="to'+s+a+'" aria-label="From '+nameOf(s)+' on '+a+'">'+[-1,...idx].map(t=>'<option value="'+t+'">'+(t===-1?'—':nameOf(t))+'</option>').join('')+'</select></td>').join('')+'</tr>').join(''));
+$('grid').onchange=()=>{$('preset').value='edited';review()};
+$('preset').onchange=choose;
+$('time').oninput=horizon;
+choose();
+
+function vector(n){return Array.from({length:n},(_,i)=>2**Math.max(0,n-2-i))}
+function decode(n,k){
+  const c=vector(n);
+  for(let i=0;i<n;i++){
+    if(k<c[i])return {label:i,copy:k};
+    k-=c[i];
+  }
+  throw Error('invalid rank');
+}
+function shift(n,k,a){return {next:a*2**(n-2)+Math.floor(k/2),d:k%2}}
+function back(n,k,a,d){
+  const half=2**(n-2);
+  if(!Number.isInteger(k)||!letters.includes(a)||!letters.includes(d)||Math.floor(k/half)!==a)return null;
+  return (k%half)*2+d;
+}
+let n,k,a=1,stack;
+function checkInverse(){
+  const p=shift(n,k,a),old=back(n,p.next,+$('claim').value,+$('receipt').value);
+  say('inverse',old===null?'Rejected. The letter disagrees with the high bit.':old===k?'Recovered rank '+num(k)+'.':'Different valid predecessor at rank '+num(old)+'.');
+}
+function match(){
+  $('claim').value=a;
+  $('receipt').value=shift(n,k,a).d;
+  checkInverse();
+}
+function renderRun(message){
+  const {label,copy}=decode(n,k),c=vector(n);
+  const {next,d}=shift(n,k,a),post=decode(n,next);
+  say('nval',n);
+  say('range','Choose an integer from 0 to '+num(sum(c)-1)+'.');
+  say('active',num(k)+' · '+label+' / '+num(copy));
+  html('pack-bits',bits(k,n-1).split('').map((x,i)=>'<b class="'+(i===n-2?'out':'')+'">'+x+'</b>').join(''));
+  html('next-bits',bits(next,n-1).split('').map((x,i)=>'<b class="'+(!i?'in':'')+'">'+x+'</b>').join(''));
+  say('digit',d);
+  const start=2*post.copy+d-copy;
+  say('incoming','Label '+label+' enters '+post.label+' on '+a+'. Its block starts at '+num(start)+' in the incoming list. Adding local copy '+num(copy)+' gives '+num(start+copy)+'. Divide by 2 to obtain copy '+num(post.copy)+' and receipt '+d+'.');
+  say('predicted','Rank '+num(next)+' · label '+post.label+' · copy '+num(post.copy));
+  say('live',n-1+(n===2?' bit':' bits'));
+  say('saved',stack.length+(stack.length===1?' bit':' bits'));
+  if(message)say('last-action',message);
+  $('undo').disabled=!stack.length;
+  html('history',stack.map(b=>'<b>'+b+'</b>').join('')||'Empty');
+  $('history').scrollTop=$('history').scrollHeight;
+  document.querySelectorAll('[data-letter]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.letter===a));
+  let lower=0;
+  html('big-interval',c.map((v,i)=>'<span class="'+(i===label?'active':'')+'" title="Label '+i+' · '+num(v)+' codes" style="width:'+100*v/sum(c)+'%"></span>').join(''));
+  html('codes',c.map((v,i)=>{
+    const start=lower;
+    lower+=v;
+    return '<tr class="'+(i===label?'chosen':'')+'"><td>'+i+'</td><td>'+num(v)+'</td><td>'+num(start)+(v===1?'':'–'+num(lower-1))+'</td></tr>';
+  }).join(''));
+  match();
+}
+function restart(){
+  n=+$('n').value;
+  $('start').max=2**(n-1)-1;
+  k=Math.max(0,Math.min(+$('start').max,Math.floor(+$('start').value)));
+  $('start').value=k;stack=[];
+  renderRun('Undo reads the newest receipt first.');
+}
+$('n').oninput=$('start').onchange=$('restart').onclick=restart;
+$('last').onclick=()=>{$('start').value=$('start').max;restart()};
+document.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{a=+b.dataset.letter;renderRun()});
+$('advance').onclick=()=>{
+  const {next,d}=shift(n,k,a);
+  stack.push(d); k=next;
+  renderRun('Applied '+a+' and saved receipt '+d+'.');
+};
+$('undo').onclick=()=>{
+  const d=stack.pop(),u=Math.floor(k/2**(n-2));
+  k=back(n,k,u,d);
+  renderRun('Undid '+u+' using receipt '+d+'.');
+};
+$('claim').onchange=$('receipt').onchange=checkInverse;
+$('match').onclick=match;
+restart();
+
+function ringVector(n){
+  const v=[2**(n-2),2**(n-3)];
+  for(let i=2;i<n-1;i++)v.push((v[i-1]+v[i-2])/2);
+  v.push(v[n-2]+v[n-3]);
+  return v;
+}
+function ring(){
+  const n=+$('ring').value,c=ringVector(n),m=Math.min(...c),z=sum(c);
+  say('ringN',n);
+  html('ringRows',[['Real',m],['Integer',1]].map(([name,b])=>'<tr><td>'+name+'</td><td>'+fraction(z,b)+'</td><td>'+Math.ceil(Math.log2(z/b))+'</td></tr>').join(''));
+  say('ratio','The integer minimum is '+num(m)+'× the real minimum. That adds exactly '+(n-3)+' bits to the rounded lower bound.');
+  say('ringVec',c.map(num).join(' · '));
+}
+$('ring').oninput=ring;ring();
+function allocation(){
+  const g=+$('guess').value;
+  say('guessVal',g);
+  say('proposal','(1, 1, 1, 2, 2, 1, '+g+') · '+(8+g)+' codes · 4 bits');
+  say('guessNote','Five arrivals compete for '+(g*2)+' slots. '+(g<3?'The lower vector fails.':g===3?'This is feasible and least.':'The certified upper vector has a spare copy.'));
+}
+$('guess').oninput=allocation;allocation();
+let offset=2;
+function penalty(){
+  press('penH',offset);
+  const y=+$('penY').value,up=x=>Math.ceil(x/5)*5;
+  let before=0,after=0;
+  say('penValue',y);
+  const body=[0,1,2,3,4].map(i=>{
+    const z=y+i,b=up(z),d=up(z+(i===offset));
+    before+=b; after+=d;
+    return '<tr class="'+(i===offset?'pos':'')+'"><td>'+i+'</td><td>'+z+'</td><td>'+b+'</td><td>'+d+'</td></tr>';
+  }).join('');
+  html('penRows',body+'<tr><th>Sum</th><td></td><td>'+before+'</td><td>'+after+'</td></tr>');
+  say('penalty','Residue '+(y+offset)%5+' · increase '+(after-before)+' · adjusted total '+after);
+}
+document.querySelectorAll('#penH button').forEach((b,i)=>b.onclick=()=>{offset=i;penalty()});
+$('penY').oninput=penalty;penalty();
+
+function sync(pair,U,E){
+  const [P,Q]=pair.split('').map(Number),left=P*U,right=P*Q*U;
+  const L=left,R=E^right,L0=L^left,R0=R^right;
+  return {P,Q,U,E,legal:+(pair!=='01'),L,R,L0,R0,future:L0^U};
+}
+function population(pair,first,w,admit){
+  const records=[];
+  for(const U of letters)for(const E of letters){
+    const r=sync(pair,U,E),mass=E?w:3;
+    if(r.legal&&(first==='mix'||+first===E)&&(admit||mass))records.push({...r,mass});
+  }
+  return records;
+}
+function reuse(){
+  const pair=$('joint').value,w=+$('weight').value,admit=$('admit').checked,retained=+$('keep').value;
+  const all=population(pair,$('initial').value,w,admit),bad=pair==='01';
+  say('syncNote',bad?'01 is unavailable. The native test flags it and leaves both sites unchanged.':pair==='11'?'11 turns both sites with the same actor.':pair==='10'?'10 turns only the left site.':'00 keeps both sites unchanged.');
+  html('raw',all.map(r=>'<tr class="'+(r.L===retained?'pos':'')+'"><td>'+r.U+r.E+'</td><td>'+r.L+r.R+'</td><td>'+r.L0+r.R0+'</td><td>'+r.future+'</td><td>'+r.mass+'</td></tr>').join('')||'<tr><td colspan="5">No legal histories</td></tr>');
+  const mass=rs=>sum(rs.map(r=>r.mass)),col=(rs,b)=>rs.filter(r=>r.R===b);
+  function row(l,rs){
+    return '<tr class="'+(l===retained?'pos':'')+'"><th>'+l+'</th>'+[col(rs,0),col(rs,1),rs].map(t=>'<td>'+t.length+' · '+mass(t)+'</td>').join('')+'</tr>';
+  }
+  html('ledger',letters.map(l=>row(l,all.filter(r=>r.L===l))).join('')+row('Total',all));
+  const kept=all.filter(r=>r.L===retained);
+  const cells=letters.map(b=>col(kept,b)),counts=cells.map(t=>t.length),masses=cells.map(mass);
+  const [low,high]=counts;
+  say('force',bad?'Unavailable':low&&high?'Both values possible':low?'Forced 0':high?'Forced 1':'Empty fibre');
+  const data=[['Count · R = 0, 1',counts.join(', ')],['Mass · R = 0, 1',masses.join(', ')],['Count parity',counts.map(x=>x%2).join(', ')],['Support',counts.map(x=>+!!x).join(', ')],['Pr(R = 1 | kept)',fraction(masses[1],sum(masses))]];
+  html('ledgerSide',data.map(([t,v])=>'<div class="row"><span>'+t+'</span><code>'+v+'</code></div>').join(''));
+  say('forceNote',bad?'An unavailable input has no legal continuation.':!kept.length?'No admitted history remains. Neither value is forced.':!sum(masses)?'This fibre is reachable even though normalization is undefined.':counts.some((c,i)=>c&&!masses[i])?'A reachable value has zero mass. Force still sees it.':'Force reads the support of the retained fibre. The normalized mass answers a separate question.');
+}
+for(const id of ['joint','weight','admit','initial','keep'])$(id).onchange=reuse;
+reuse();
+
+function timing(){
+  const n=+$('size').value,r=rows[n-2];
+  say('sizeOut',n);
+  const data=[['states','Live codes'],['live_bits','Live bits'],['capacity_bits','Capacity vector bits'],['build_ns','Build · ns'],['dispatch_ns','Dispatch · ns'],['undo_ns','Undo · ns']];
+  html('values',data.map(([k,t])=>'<tr><td>'+t+'</td><td>'+num(r[k])+'</td></tr>').join(''));
+  say('sweepCount',num(r.rounds));
+  say('minRounds',num(Math.ceil((r.states-n)/Math.floor(n/2))));
+  say('scanCost',num(r.scans));
+  document.querySelectorAll('.cursor').forEach(l=>{for(const a of ['x1','x2'])l.setAttribute(a,62+20*(n-2))});
+}
+$('size').oninput=timing;timing();
+</script>
+</body></html>

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two letters and one receipt bit · Obelisk</title>
+<style>
+.panel h3+p{margin-top:8px}
+.flex{gap:8px}
+.mono,output,code{overflow-wrap:anywhere}
+.result code{color:#fff}
+.matrix select{padding:6px 8px;font-family:var(--mono);background:#f5f8f3;min-width:58px}
+.matrix select.idle{color:var(--muted);background:white}
+.panel svg{margin-top:12px}
+.letter{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 15px var(--mono);padding:9px 0;border-bottom:1px solid var(--line)}
+.letter:last-child{border:none}
+.tip{padding-block:8px;border-bottom:1px solid #436160}
+.tip:last-child{border:none}
+#proof div:last-child{color:#b1f6d8}
+.negative #proof div:last-child,.result.negative .big{color:#ffbe91}
+#history{display:flex;flex-wrap:wrap;gap:5px}
+#history b{font:500 14px/1.4 var(--mono);background:#eef3ee;padding:7px 10px;border-radius:5px}
+.orig{display:flex;gap:5px;align-items:center;margin-top:6px}
+button.primary{background:var(--teal);color:#fff}
+button:disabled{background:#e6e9e6;color:#62756c;border-color:transparent;cursor:default}
+#address{width:11.5em}
+input[type=number]{font:600 15px/1.3 var(--mono);width:100%;min-height:42px;padding:6px 8px;border-radius:7px;border:1px solid #b4c6be;background:#fff}
+.group,.orig{margin-top:7px}
+.tile{background:#f1f5f0;border-radius:8px;padding:12px}
+.way{border-top:1px solid var(--line);margin-bottom:16px;padding-top:10px}
+#inv-output{font:600 15px/1.5 var(--mono);overflow-wrap:anywhere}
+#stack .row{margin-top:9px}
+.meters{display:grid;grid-template-columns:auto 1fr minmax(4rem,auto);align-items:center;gap:8px;font-size:14px}
+.meters div{background:#e9efeb;border-radius:4px;overflow:hidden;height:12px}
+.meters em{display:block;height:100%;background:var(--teal)}
+.meters code{text-align:right}
+.plots{margin-top:15px}
+.plots figcaption{margin:9px 3px 12px}
+#identity{overflow-x:auto}
+code,td,output{font-variant-numeric:tabular-nums}
+select{max-width:100%}
+@media(max-width:500px){.matrix select{padding:5px 2px;min-width:46px}.matrix td,.matrix th{padding:7px 1px}.hero h1{font-size:41px}.matrix td{font-size:13px}.button-row button{font-size:12px}.controls{gap:12px}.result .big{font-size:27px}.trace li{font-size:13px}.trace code{font-size:14px}.result .row{font-size:13px}.tag{letter-spacing:.03em}}
+:root{--ink:#132f34;--muted:#4b6264;--teal:#00685d;--rust:#a43817;--line:#d3dfd9;--bg:#f6f7f2;--tint:#e4f4ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+header,nav,footer,.brand,.flex,.row,.controls,.group,.binary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding-block:21px;font-size:14px}
+.brand{font-weight:750;gap:10px}
+.brand svg{width:28px}
+.brand span{font-weight:500;color:var(--muted)}
+nav{gap:19px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+section,.hero,footer{border-top:1px solid #c9d4ce}
+section,.hero{padding-block:38px}
+.hero,.two,.three,.balance,.plots,.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:42px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.machine{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+.balance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font:500 clamp(42px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.044em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.032em}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h4{font-size:15px;font-weight:650}
+p{max-width:78ch}
+.hero p{margin-top:15px;font-size:17px}
+.eyebrow,.tag{display:block;font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:10px}.tag i{font-style:normal;text-transform:none;font-size:14px}
+.lead{margin:12px 0 22px}
+.note,small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption,.note{margin-top:9px}
+svg{display:block;width:100%;height:auto}
+.panel,.result,.callout{padding:clamp(15px,2vw,23px);border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.gap{margin-top:17px}
+.callout{border:0;background:var(--tint);border-radius:9px;padding:15px 18px}
+.result{background:var(--ink);color:white;border:0}
+.result .note,.result .tag{color:#c6e3db}
+.result h3,.result strong{color:#a4efcd}
+.result .row{border-bottom:1px solid #476264;padding:8px 0;font-size:15px}
+.result .row:last-child{border-bottom:0}
+.result .big{font:500 32px/1.18 Georgia,serif;margin:7px 0 12px;color:#a4efcd}
+.controls{align-items:flex-end;gap:16px 26px;margin-bottom:18px}
+.group,.binary{gap:5px}
+.group{margin-top:5px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:42px;min-width:42px;padding:9px 13px;background:white;border:1px solid #b4c6be;border-radius:7px;color:var(--ink)}
+button:hover,select:hover{background:#eff7f3;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #dc6c2f;outline-offset:3px}
+input{accent-color:var(--teal);margin:0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;height:30px}
+.control-line{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:13px;font-weight:600;font-size:15px;margin:10px 0}
+.control-line output{text-align:right}
+.binary{gap:9px}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600}
+table{width:100%;font:500 15px/1.4 var(--mono);border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.4 system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+.matrix{margin-top:5px}
+.matrix th,.matrix td{text-align:center;padding:6px 4px}
+.matrix td{font-size:15px}
+.matrix button{width:100%;padding:6px 3px;min-height:37px;border-color:transparent;font:600 15px var(--mono)}
+.pos{background:var(--tint);color:var(--teal);font-weight:700}
+.zero{color:#687c7d}
+.matrix button:hover{border-color:var(--teal)}
+
+.matrix.raw tr:nth-child(3) th,.matrix.raw tr:nth-child(3) td{border-top:0}
+.result .track{height:9px;margin:7px 0 14px;border-radius:3px;background:#446266}
+.track span{display:block;height:100%;border-radius:3px;background:#99e8c6}
+.track.alt span{background:#ffc298}
+.live,output{color:var(--teal)}
+.rust{color:var(--rust)}
+code,output,.mono{font:600 .97em/1.4 var(--mono)}
+details{margin-top:18px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+details figure{max-width:810px;margin-inline:auto}
+.trace{padding:0;margin:0;list-style:none;counter-reset:step}
+.trace li{counter-increment:step;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(step);display:grid;place-items:center;color:var(--teal);background:var(--tint);font:600 13px var(--mono);height:24px;border-radius:50%}
+.trace code{font-size:17px}
+.trace small{display:block;font-size:13px}
+#schedule b{font:600 19px var(--mono);margin:5px 0}
+.plots svg,details figure svg{border-radius:13px;border:1px solid var(--line)}
+.scroll{max-width:100%;overflow-x:auto}
+#cost td:first-child{font:500 14px system-ui;white-space:normal}
+#cost td:nth-child(2){color:var(--rust)}
+#cost td:last-child{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.hero{gap:25px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .result{grid-column:1/-1}
+.machine,.balance{grid-template-columns:minmax(0,1fr)}
+#graph{max-width:580px;margin:auto;width:100%}
+header{gap:15px}nav{font-size:13px;gap:13px}
+}
+@media(max-width:700px){
+.hero,.two,.three,.plots{grid-template-columns:minmax(0,1fr)}
+.hero figure{max-width:490px}
+.hero,section{padding-block:27px}
+header{padding-block:14px}
+.controls{gap:14px}
+.tag,.eyebrow{font-size:11px}
+#signed .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{padding:10px 8px}
+.tile .tag{font-size:10px;letter-spacing:.01em}
+.binary{gap:6px}
+button,select{padding:9px 11px;max-width:100%}
+.binary button{padding:7px 10px;gap:7px}
+th,td{padding:9px 5px;font-size:13px}
+#cost td:first-child{font-size:13px}
+#cost td{font-size:12px}
+}
+@media print{
+body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,footer,summary{display:none}
+section,.hero{padding-block:16px}
+.panel,figure,.result,.callout,table{break-inside:avoid}
+}
+
+#controller .letter{flex-wrap:wrap}
+.indented{padding-left:20px}
+.showcase{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}
+#grid select{min-width:58px;text-align:center}
+#pack-bits,#next-bits{display:flex;gap:3px;flex-wrap:wrap;margin:6px 0 12px}
+#pack-bits b,#next-bits b{display:inline-grid;place-items:center;width:22px;height:27px;font:700 16px var(--mono);border-radius:4px;background:#d3e4df;color:var(--ink)}
+#pack-bits b.out{background:#ffba90}
+#next-bits b.in{background:#9cf3cd}
+#history{max-height:95px;overflow:auto}
+#big-interval{height:19px;display:flex;overflow:hidden;border-radius:5px;margin-bottom:8px}
+#big-interval span:nth-child(even){background:#86b0a1}
+#big-interval span:nth-child(odd){background:#42786b}
+#big-interval span.active{background:var(--rust)}
+#codes td:last-child{color:var(--teal)}
+#codes tr.chosen{background:var(--tint)}
+#codes td,#codes th{padding-block:5px}
+.pair-matrix td{padding:10px 5px}
+#counts td,#counts th{white-space:normal;text-align:center}
+#ledger{padding-top:8px}
+#ledger b{color:var(--teal)}
+#lo-data{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lo-data .mono{font-weight:500}
+@media(max-width:390px){#lo-data{grid-template-columns:1fr}.result .big{font-size:27px}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path fill="#00685d" d="M14 0 24 8 14 32 4 8Z"/><path fill="#132f34" d="M14 0v32L4 8Z"/><path fill="#94dfc2" d="m14 0 10 8-10 5Z"/></svg>Obelisk <span>Binary controllers</span></div>
+<nav aria-label="Sections"><a href="#controller">Decide</a><a href="#run">Run</a><a href="#gap">Whole copies</a><a href="#reuse">Reuse</a><a href="#timing">Costs</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><span class="eyebrow">Report 04 &nbsp; / &nbsp; Binary controllers</span>
+<h1>How much can one bit undo?</h1>
+<p>A controller receives either 0 or 1. Each legal step can leave a one-bit receipt. Sometimes this lets the controller run forever with a fixed number of live codes. In other cases an extra predecessor forces those codes to grow without bound.</p>
+<p>Here the two input letters, the two possible receipts and the live memory each have a distinct job.</p></div>
+<figure>@@shift@@<figcaption>In this reset chain the input enters at the left. The bit displaced at the right is exactly what the inverse needs.</figcaption></figure>
+</div>
+<noscript><p class="callout">Enable JavaScript to run the examples. The atlas uses no external files.</p></noscript>
+
+<section id="controller">
+<span class="eyebrow">01 &nbsp; / &nbsp; The binary boundary</span>
+<h2>Change one incoming letter</h2>
+<p class="lead">Each state begins with at least one copy. All copies entering a destination on the same letter compete for its receipt slots. On a different letter the same slots can be reused. Choose an example or edit any transition. A dash disables that letter at that state.</p>
+<label class="tag" for="preset">Controller</label>
+<select id="preset" class="group">
+<option value="shared">Shared letter · unbounded</option>
+<option value="split">Separate letter · bounded</option>
+<option value="chain">Three-label reset chain</option>
+<option value="inactive">All letters disabled</option>
+<option value="edited" disabled>Edited controller</option>
+</select>
+<div class="three gap">
+<div class="panel">
+<h3>Legal transitions</h3>
+<table class="matrix"><thead><tr><th>From</th><th>Letter 0</th><th>Letter 1</th></tr></thead><tbody id="grid"></tbody></table>
+<p class="note">Each entry is the destination on the supplied letter. Every visible label can be a starting point.</p></div>
+<div class="panel"><h3>Capacity inequalities</h3><div id="rules"></div>
+<p class="note">Uppercase X, Y and Z count copies. One bit gives a destination two slots per copy, separately for each letter.</p></div>
+<div class="result" id="decision" aria-live="polite">
+<span class="tag" id="mode"></span>
+<div class="big" id="status"></div>
+<div id="proof"></div>
+<div class="row gap"><span>Growth (λ, d)</span><code id="growth"></code></div>
+<div class="row"><span>Tight components</span><code id="blocks"></code></div>
+</div></div>
+<div class="two gap">
+<figure>@@leak@@<figcaption>The two internal states both reset to x on 0 and to y on 1. The entry from z competes for x’s occupied slots only when its letter is 0.</figcaption></figure>
+<div class="panel"><h3>Watch the closure grow</h3>
+<label class="control-line">Steps<input type="range" min="0" max="256" value="12" id="time"><output id="tval"></output></label>
+<div id="capacities" class="meters"></div>
+<div class="callout gap" id="total"></div>
+<p class="note">These are minimum capacities for public stages with fresh starts allowed at every stage. They also lower-bound a stationary implementation through that many steps. Each update rounds every incoming half-sum up, then keeps the largest requirement for each label.</p>
+</div></div>
+<details><summary>Why the component test works</summary>
+<div class="panel"><p>A strongly connected component lets every member reach every other. Call it tight here if every member sends both letters inside and each destination receives just one letter internally. The letter may differ by destination.</p>
+<p class="gap">Adding those internal rows consumes every available slot. One extra predecessor on a binding letter forces a contradiction. On the alternate letter its copies fit separately after enough common scaling. Every tight component is a sink. The remaining components have internal slack after a suitable positive rescaling. With two letters and two receipt values, this leaves bounded or linear growth in the number of codes. The bit cost of linear growth is logarithmic. The displayed pair (λ, d) records growth proportional to λᵗ times tᵈ at large horizons t.</p>
+<p class="gap">For three states the solver also computes the least finite counts by iteration from all ones. A fixed point is feasible and every increase is forced. The offline regression checks all 4,096 possible partial transition tables.</p></div>
+</details>
+</section>
+
+<section id="run">
+<span class="eyebrow">02 &nbsp; / &nbsp; A reversible program</span>
+<h2>Run a reset chain and reverse it</h2>
+<p class="lead">Letter 0 resets to label zero. Letter 1 increments the label and stops at the last label. Every letter is legal. Choose the number of labels and an initial rank. The state panel previews your next move. Changing a starting value clears the saved receipts.</p>
+<div class="two">
+<div class="panel">
+<label class="control-line">Labels n<input type="range" id="n" min="2" max="20" value="4"><output id="nval"></output></label>
+<label class="tag" for="start">Starting rank</label><div class="orig"><input type="number" id="start" value="5" min="0" max="7" step="1"><button id="last">Last</button></div>
+<p id="range" class="note"></p>
+<div class="controls gap">
+<div><span class="tag">Input</span><div class="group" role="group" aria-label="Input letter"><button data-letter="0">0</button><button data-letter="1" aria-pressed="true">1</button></div></div>
+<button class="primary" id="advance">Advance</button><button id="undo">Undo</button><button id="restart">Restart</button></div>
+<h4>Saved receipt stack</h4><div class="gap" id="history"></div>
+<p class="note" id="last-action"></p>
+<div class="way gap"><h4>Incoming interval</h4><p class="note" id="incoming"></p></div>
+</div>
+<div class="result" aria-live="polite"><span class="tag">Live rank · label and local copy</span><div id="active" class="big"></div>
+<h3>Current code</h3>
+<div id="pack-bits"></div>
+<div class="row"><span>Receipt to save</span><code id="digit"></code></div>
+<h3 class="gap">Proposed next code</h3><div id="next-bits"></div>
+<p id="predicted"></p>
+<div class="row gap"><span>Live index</span><code id="live"></code></div>
+<div class="row"><span>Receipts held</span><code id="saved"></code></div>
+<div class="row"><span>Stored input history</span><code>0 bits</code></div>
+<p class="note">The new high bit reproduces the last letter in this chain. Reading it during undo avoids a separate input log. Other controllers may require that log.</p>
+</div></div>
+<div class="two gap">
+<div class="panel"><h3>Where the current rank lives</h3>
+<p class="note">The bar divides the full rank space into label intervals. The active interval is highlighted.</p>
+<div class="gap" id="big-interval"></div>
+<div class="scroll"><table><thead><tr><th>Label</th><th>Copies</th><th>Rank range</th></tr></thead><tbody id="codes"></tbody></table></div>
+</div>
+<div>
+<figure>@@packing@@<figcaption>Four labels give the native fixture. In the general chain only the number of rank bits changes.</figcaption></figure>
+<div class="panel gap">
+<h3>Try an inverse proposal</h3>
+<p class="note">Test the proposed next rank with a claimed input and receipt. A mistaken input is detectable. A changed receipt can still identify a legal, different predecessor.</p>
+<div class="controls gap">
+<div><label class="tag" for="claim">Input</label><select class="group" id="claim"><option>0</option><option selected>1</option></select></div>
+<div><label class="tag" for="receipt">Receipt</label><select class="group" id="receipt"><option>0</option><option selected>1</option></select></div>
+<button id="match">Use actual</button>
+</div>
+<p id="inverse" class="callout" aria-live="polite"></p>
+</div></div></div>
+<details><summary>Why the rank has exactly n − 1 bits</summary>
+<p>Each internal destination has incoming edges of only one letter. All source slots are used, so the copy equations bind. Halve the first count at each intermediate label. The final label repeats the previous count. Its least positive value is one. Therefore the capacities are 2<sup>n−2</sup>, 2<sup>n−3</sup>, …, 1, 1 and their sum is 2<sup>n−1</sup>. At n = 2 both capacities are one.</p>
+<p class="gap">Let k be the rank and a the supplied letter. The next rank is a · 2<sup>n−2</sup> + ⌊k/2⌋. Save k mod 2. To undo, drop the leading bit and append the receipt at the right. The arithmetic needs only the rank, the receipt and the known width.</p>
+</details>
+</section>
+
+<section id="gap">
+<span class="eyebrow">03 &nbsp; / &nbsp; Whole copies</span>
+<h2>When the real solution is tiny</h2>
+<p class="lead">A binary controller can have a small real allocation and still need exponentially many whole copies. This family isolates the gap. Its integer optimum is easy to compute, so the gap alone establishes no hardness claim.</p>
+<div class="two">
+<div class="panel"><h3>Rescale the modified ring</h3>
+<label class="control-line">Labels n<input type="range" id="ring" min="4" max="30" step="2" value="12"><output id="ringN"></output></label>
+<div class="scroll"><table><thead><tr><th>Minimum</th><th>Total</th><th>⌈log₂⌉</th></tr></thead><tbody id="ringRows"></tbody></table></div>
+<div class="callout gap" id="ratio"></div>
+<h4 class="gap">Least integer vector</h4><p id="ringVec" class="mono gap"></p>
+<p class="note">The real problem also requires every coordinate to be at least one. The bit column for its total measures a lower bound only.</p>
+</div>
+<figure>@@gap@@<figcaption>Each point comes from the exact primitive vector, with a common normalization for the real optimum.</figcaption></figure>
+</div>
+<details><summary>Build this ring with two letters</summary>
+<p>Take n even. From i, go forward one or two positions modulo n. Replace the last label’s edge to 1 with a loop. Use the parity of the destination as the input letter. Each source has one edge of each colour, and each destination receives just one colour. The ring stays strongly connected, so all its incoming inequalities bind.</p>
+<p class="gap">Write c₀ = 2t, c₁ = t. For 2 ≤ i ≤ n − 2 take the average of the previous two values. Close with c<sub>n−1</sub> = c<sub>n−2</sub> + c<sub>n−3</sub>. Each successive difference through n − 2 is −½ of the preceding one. Thus integrality requires 2<sup>n−3</sup> to divide t and that condition suffices. The smallest coordinate is t. The real optimum takes t = 1.</p>
+</details>
+<div class="two gap">
+<div class="result">
+<span class="tag">Seven-label allocation · example.json</span>
+<div class="big">Four bits suffice</div>
+<p>Labels 0, 1 and 2 all enter 3 on letter 0 and 4 on letter 1. Labels 3, 4 and 5 then enter 6 on letter 0. At least two copies are needed at 3 and 4. Their incoming load at 6, including label 5, totals five.</p>
+<p class="note">The compiler certifies a lower total of 10 and an executable total of 12. Both fit in four bits and exceed eight codes. Resolving the exact copy total requires one more inequality.</p>
+</div>
+<div class="panel">
+<h3>Try the lower, exact and upper vectors</h3>
+<label class="control-line">Copies at 6<input type="range" id="guess" min="2" max="4" value="2"><output id="guessVal"></output></label>
+<p class="mono" id="proposal"></p>
+<div class="callout gap" id="guessNote"></div>
+<p class="note">The other six counts already meet their least integer requirements. The first feasible setting gives the minimum total.</p>
+</div></div>
+<div class="two gap">
+<div class="panel">
+<h3>Test a rounding threshold</h3>
+<p>For each h from 0 to 4, round Y + h up to a multiple of five. Select one offset and raise it by one before rounding. At h = 4 this permits offset 5.</p>
+<label class="control-line">Y<input type="range" id="penY" min="1" max="50" value="8"><output id="penValue"></output></label>
+<span class="tag">Raised offset h</span>
+<div id="penH" class="group" role="group" aria-label="Raised offset"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div class="scroll gap"><table><thead><tr><th>h</th><th>Y + h</th><th>Rounded</th><th>Adjusted</th></tr></thead><tbody id="penRows"></tbody></table></div>
+<div class="callout gap" id="penalty"></div>
+</div>
+<div><figure>@@penalty@@<figcaption>The highlighted input lands exactly on a multiple. A unit increase crosses the threshold.</figcaption></figure>
+<p class="gap">The five inputs sum to 5Y + 10. Their rounding increments are 0, 1, 2, 3 and 4 in some order. The unadjusted sum is therefore 5Y + 20. Raising one offset changes that sum by five exactly when Y + h ≡ 0 modulo five. This is the local cost used in the reduction.</p></div>
+</div>
+</section>
+
+<section id="reuse">
+<span class="eyebrow">04 &nbsp; / &nbsp; Conditioning and reuse</span>
+<h2>Which distinctions survive a return?</h2>
+<p class="lead">Two sites start at 0 and E, with a shared actor U. The input pair PQ determines which sites turn. Observe L and R, undo both moves, then ask the left site to turn again using U. At a known legal input, the joint observations recover E. The returned sites alone can lose U.</p>
+<div class="controls">
+<div><label class="tag" for="joint">Input PQ</label><select id="joint" class="group"><option>00</option><option>01</option><option>10</option><option selected>11</option></select></div>
+<div><label class="tag" for="initial">Admitted E</label><select id="initial" class="group"><option value="mix">Both</option><option>0</option><option>1</option></select></div>
+<div><label class="tag" for="weight">Weight at E = 1</label><select id="weight" class="group"><option>0</option><option>1</option><option>3</option><option>5</option></select></div>
+<div><label class="tag" for="keep">Keep L</label><select id="keep" class="group"><option>0</option><option selected>1</option></select></div>
+<label class="check"><input type="checkbox" id="admit" checked>Admit zero-weight histories</label></div>
+<div class="two">
+<div>
+<figure>@@separator@@<figcaption>At 11 the sites output U and E ⊕ U. Fix E to zero and then to one with equal positive weights. Each separate output still has equal counts. Keeping L = 1 forces opposite values of R.</figcaption></figure>
+<div class="panel gap"><h3>Legal histories</h3>
+<p class="note" id="syncNote"></p>
+<div class="scroll"><table class="matrix"><thead><tr><th>UE</th><th>LR</th><th>Undo</th><th>Reuse L</th><th>Mass</th></tr></thead><tbody id="raw"></tbody></table></div>
+<p class="note">Each admitted pair contributes one count. E = 0 has weight three. Unchecking admission deliberately changes the domain. It is a counterfactual control for spotting invalid pruning.</p>
+</div></div>
+<div>
+<div class="panel"><h3>Joint count · mass</h3>
+<div id="counts" class="scroll"><table class="pair-matrix"><thead><tr><th>L</th><th>R = 0</th><th>R = 1</th><th>Total</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<p class="note">The highlighted row is the retained fibre. The bottom and right margins summarize separate probes.</p></div>
+<div class="result gap" aria-live="polite"><span class="tag">Force on the retained fibre</span><div class="big" id="force"></div>
+<div id="ledgerSide"></div>
+<p class="note" id="forceNote"></p>
+</div>
+<figure class="gap">@@cycle@@<figcaption>At 11 the signed edges are the count table at E = 0 minus that at E = 1. Each vertex sees a net difference of zero.</figcaption></figure>
+</div></div>
+<details><summary>Locate the invisible cycle</summary>
+<p>At PQ = 11 the four possible cells form a square between the two L values and the two R values. The two diagonals give different joint tables with identical count margins. Their difference is the alternating move (+1, −1, −1, +1). One joint cell and the margins recover all four counts. For masses a separate cell is required unless weights or another relation determine it. A cell of zero mass can still have a positive count.</p>
+<p class="gap">For this product input family, retaining U separates the two turns given their inputs. A reversible step also retains the legal input relation. Here each individual input can be 0 or 1, while 01 remains unavailable. No branch in this explorer enacts a selection.</p>
+</details>
+</section>
+
+<section id="timing">
+<span class="eyebrow">05 &nbsp; / &nbsp; Scaling</span>
+<h2>Price the code, the compiler and one call</h2>
+<p class="lead">The reset chain has a compact arithmetic implementation. Compare the size of its live code with the work of finding the capacities by repeated updates. Timings measure the general interval implementation on this family.</p>
+<div class="two">
+<div class="panel"><h3>Reset chain measurements</h3>
+<label class="control-line">Labels n<input id="size" type="range" min="2" max="20" value="20"><output id="sizeOut"></output></label>
+<table id="cost"><tbody id="values"></tbody></table></div>
+<div class="result"><span class="tag">Old sweep · strict updates</span><div class="big" id="sweepCount"></div>
+<div class="row"><span>Lower bound</span><code id="minRounds"></code></div>
+<div class="row"><span>Scans including final check</span><code id="scanCost"></code></div>
+<p class="gap">Each scan starts with the current capacities. Before rounding, the next vector has the same total. At most ⌊n/2⌋ copies can be added by rounding. From n unit copies, gaining 2<sup>n−1</sup> − n copies therefore takes exponentially many scans.</p>
+<p class="note">The direct formula produces n entries. Their binary payload excludes interval endpoints, the graph and certificate overhead. One live index and each saved receipt have separate costs.</p></div></div>
+<div class="plots">
+<figure>@@codes@@<figcaption>Live codes double with every extra label. The rank grows by one bit.</figcaption></figure>
+<figure>@@rounds@@<figcaption>Exact scans of the old monotone closure compared with the number of direct capacity entries.</figcaption></figure>
+<figure>@@build@@<figcaption>Allocation includes a linear feasibility certificate, tight vector, integral bounds and intervals. The raw graph is supplied.</figcaption></figure>
+<figure>@@operations@@<figcaption>Dispatch and undo per call. For the reset chain the specialized rank shift additionally avoids interval lookup.</figcaption></figure>
+</div>
+<p class="note">Seven-trial medians from evidence/scaling.csv. Dispatch and undo use batches of 1,000 calls. Elapsed times depend on the machine. The plots use a base-two vertical scale and connect measured sizes only. The recurrence counts and exact state sizes are independent of the timings.</p>
+</section>
+</main>
+<footer><span>Obelisk &nbsp; / &nbsp; Blueprint 04 &nbsp; / &nbsp; Offline atlas</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(id,s)=>$(id).textContent=s;
+const html=(id,s)=>$(id).innerHTML=s;
+const num=n=>n.toLocaleString('en-US');
+const bits=(i,w)=>i.toString(2).padStart(w,'0');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function fraction(a,b){
+  if(!b)return 'undefined';
+  let p=a,q=b;
+  while(q)[p,q]=[q,p%q];
+  return b===p?num(a/p):num(a/p)+'/'+num(b/p);
+}
+function press(where,a){
+  document.querySelectorAll('#'+where+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===a));
+}
+const rows=@@rows@@;
+const idx=[0,1,2],letters=[0,1],nameOf=i=>'xyz'[i],upper=i=>'XYZ'[i];
+const presets={shared:[[0,1],[0,1],[0,-1]],split:[[0,1],[0,1],[-1,0]],chain:[[0,1],[0,2],[0,2]],inactive:[[-1,-1],[-1,-1],[-1,-1]]};
+function sweep(rr,c){
+  const d=c.slice();
+  for(const r of rr)d[r.t]=Math.max(d[r.t],Math.ceil(sum(r.src.map(s=>c[s]))/2));
+  return d;
+}
+function classify(f){
+  const rr=[];
+  for(const a of letters)for(const t of idx){
+    const src=idx.filter(s=>f[s][a]===t);
+    if(src.length)rr.push({a,t,src});
+  }
+  const reach=idx.map(s=>idx.map(t=>s===t||f[s].includes(t)));
+  for(const k of idx)for(const i of idx)for(const j of idx)
+    reach[i][j]||=reach[i][k]&&reach[k][j];
+  const tight=[],leaks=[];
+  for(const i of idx){
+    const g=idx.filter(j=>reach[i][j]&&reach[j][i]);
+    if(g[0]!==i||g.some(j=>f[j].some(t=>!g.includes(t))))continue;
+    const used=rr.filter(r=>g.includes(r.t)&&r.src.some(s=>g.includes(s)));
+    if(used.length!==g.length)continue;
+    tight.push(g);
+    for(const r of used)for(const s of r.src)if(!g.includes(s))leaks.push({s,r});
+  }
+  if(leaks.length)return {rr,tight,leaks};
+  let c=[1,1,1],steps=0;
+  for(;;){
+    const next=sweep(rr,c);
+    if(next.every((v,i)=>v===c[i]))return {rr,tight,leaks,c,steps};
+    c=next; steps++;
+    if(Math.max(...c)>48)throw Error('capacity inconsistent with the three-state bound');
+  }
+}
+let result;
+function review(){
+  const f=idx.map(s=>letters.map(a=>{
+    const box=$('to'+s+a);
+    box.classList.toggle('idle',box.value==='-1');
+    return +box.value;
+  }));
+  result=classify(f);
+  const {rr,tight,leaks,c,steps}=result;
+  html('rules',rr.map(r=>'<div class="letter"><small>'+r.a+' → '+nameOf(r.t)+'</small><span>'+r.src.map(upper).join(' + ')+' ≤ 2'+upper(r.t)+'</span></div>').join('')||'<p class="note">All letters are disabled.</p>');
+  $('decision').classList.toggle('negative',!c);
+  say('mode',c?'Finite allocation':'Occupied incoming row');
+  say('status',c?'Least ('+c.join(', ')+')':'No finite lift');
+  if(c){
+    html('proof','<div>Use '+sum(c)+' live codes, or '+Math.ceil(Math.log2(sum(c)))+' bits.</div><div>'+steps+' strict updates from unit counts.</div>');
+  }else{
+    const {s,r}=leaks[0];
+    html('proof','<div>'+nameOf(s)+' enters '+nameOf(r.t)+' on letter '+r.a+'. Sum the internal requirements with this extra source.</div><div>'+upper(s)+' ≤ 0 contradicts its required copy.</div>');
+  }
+  say('growth',c?'(1, 0)':'(1, 1)');
+  say('blocks',tight.map(g=>'{'+g.map(nameOf).join(', ')+'}').join(' ')||'none');
+  horizon();
+}
+function horizon(){
+  const t=+$('time').value;
+  let c=[1,1,1];
+  for(let i=0;i<t;i++)c=sweep(result.rr,c);
+  say('tval',t);
+  html('capacities',c.map((v,i)=>'<span>'+upper(i)+'</span><div><em style="width:'+100*v/Math.max(...c)+'%"></em></div><code>'+v+'</code>').join(''));
+  say('total',sum(c)+' live codes · '+Math.ceil(Math.log2(sum(c)))+' live bits');
+}
+function choose(){
+  const f=presets[$('preset').value];
+  for(const s of idx)for(const a of letters)$('to'+s+a).value=f[s][a];
+  review();
+}
+html('grid',idx.map(s=>'<tr><td>'+nameOf(s)+'</td>'+letters.map(a=>'<td><select id="to'+s+a+'" aria-label="From '+nameOf(s)+' on '+a+'">'+[-1,...idx].map(t=>'<option value="'+t+'">'+(t===-1?'—':nameOf(t))+'</option>').join('')+'</select></td>').join('')+'</tr>').join(''));
+$('grid').onchange=()=>{$('preset').value='edited';review()};
+$('preset').onchange=choose;
+$('time').oninput=horizon;
+choose();
+
+function vector(n){return Array.from({length:n},(_,i)=>2**Math.max(0,n-2-i))}
+function decode(n,k){
+  const c=vector(n);
+  for(let i=0;i<n;i++){
+    if(k<c[i])return {label:i,copy:k};
+    k-=c[i];
+  }
+  throw Error('invalid rank');
+}
+function shift(n,k,a){return {next:a*2**(n-2)+Math.floor(k/2),d:k%2}}
+function back(n,k,a,d){
+  const half=2**(n-2);
+  if(!Number.isInteger(k)||!letters.includes(a)||!letters.includes(d)||Math.floor(k/half)!==a)return null;
+  return (k%half)*2+d;
+}
+let n,k,a=1,stack;
+function checkInverse(){
+  const p=shift(n,k,a),old=back(n,p.next,+$('claim').value,+$('receipt').value);
+  say('inverse',old===null?'Rejected. The letter disagrees with the high bit.':old===k?'Recovered rank '+num(k)+'.':'Different valid predecessor at rank '+num(old)+'.');
+}
+function match(){
+  $('claim').value=a;
+  $('receipt').value=shift(n,k,a).d;
+  checkInverse();
+}
+function renderRun(message){
+  const {label,copy}=decode(n,k),c=vector(n);
+  const {next,d}=shift(n,k,a),post=decode(n,next);
+  say('nval',n);
+  say('range','Choose an integer from 0 to '+num(sum(c)-1)+'.');
+  say('active',num(k)+' · '+label+' / '+num(copy));
+  html('pack-bits',bits(k,n-1).split('').map((x,i)=>'<b class="'+(i===n-2?'out':'')+'">'+x+'</b>').join(''));
+  html('next-bits',bits(next,n-1).split('').map((x,i)=>'<b class="'+(!i?'in':'')+'">'+x+'</b>').join(''));
+  say('digit',d);
+  const start=2*post.copy+d-copy;
+  say('incoming','Label '+label+' enters '+post.label+' on '+a+'. Its block starts at '+num(start)+' in the incoming list. Adding local copy '+num(copy)+' gives '+num(start+copy)+'. Divide by 2 to obtain copy '+num(post.copy)+' and receipt '+d+'.');
+  say('predicted','Rank '+num(next)+' · label '+post.label+' · copy '+num(post.copy));
+  say('live',n-1+(n===2?' bit':' bits'));
+  say('saved',stack.length+(stack.length===1?' bit':' bits'));
+  if(message)say('last-action',message);
+  $('undo').disabled=!stack.length;
+  html('history',stack.map(b=>'<b>'+b+'</b>').join('')||'Empty');
+  $('history').scrollTop=$('history').scrollHeight;
+  document.querySelectorAll('[data-letter]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.letter===a));
+  let lower=0;
+  html('big-interval',c.map((v,i)=>'<span class="'+(i===label?'active':'')+'" title="Label '+i+' · '+num(v)+' codes" style="width:'+100*v/sum(c)+'%"></span>').join(''));
+  html('codes',c.map((v,i)=>{
+    const start=lower;
+    lower+=v;
+    return '<tr class="'+(i===label?'chosen':'')+'"><td>'+i+'</td><td>'+num(v)+'</td><td>'+num(start)+(v===1?'':'–'+num(lower-1))+'</td></tr>';
+  }).join(''));
+  match();
+}
+function restart(){
+  n=+$('n').value;
+  $('start').max=2**(n-1)-1;
+  k=Math.max(0,Math.min(+$('start').max,Math.floor(+$('start').value)));
+  $('start').value=k;stack=[];
+  renderRun('Undo reads the newest receipt first.');
+}
+$('n').oninput=$('start').onchange=$('restart').onclick=restart;
+$('last').onclick=()=>{$('start').value=$('start').max;restart()};
+document.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{a=+b.dataset.letter;renderRun()});
+$('advance').onclick=()=>{
+  const {next,d}=shift(n,k,a);
+  stack.push(d); k=next;
+  renderRun('Applied '+a+' and saved receipt '+d+'.');
+};
+$('undo').onclick=()=>{
+  const d=stack.pop(),u=Math.floor(k/2**(n-2));
+  k=back(n,k,u,d);
+  renderRun('Undid '+u+' using receipt '+d+'.');
+};
+$('claim').onchange=$('receipt').onchange=checkInverse;
+$('match').onclick=match;
+restart();
+
+function ringVector(n){
+  const v=[2**(n-2),2**(n-3)];
+  for(let i=2;i<n-1;i++)v.push((v[i-1]+v[i-2])/2);
+  v.push(v[n-2]+v[n-3]);
+  return v;
+}
+function ring(){
+  const n=+$('ring').value,c=ringVector(n),m=Math.min(...c),z=sum(c);
+  say('ringN',n);
+  html('ringRows',[['Real',m],['Integer',1]].map(([name,b])=>'<tr><td>'+name+'</td><td>'+fraction(z,b)+'</td><td>'+Math.ceil(Math.log2(z/b))+'</td></tr>').join(''));
+  say('ratio','The integer minimum is '+num(m)+'× the real minimum. That adds exactly '+(n-3)+' bits to the rounded lower bound.');
+  say('ringVec',c.map(num).join(' · '));
+}
+$('ring').oninput=ring;ring();
+function allocation(){
+  const g=+$('guess').value;
+  say('guessVal',g);
+  say('proposal','(1, 1, 1, 2, 2, 1, '+g+') · '+(8+g)+' codes · 4 bits');
+  say('guessNote','Five arrivals compete for '+(g*2)+' slots. '+(g<3?'The lower vector fails.':g===3?'This is feasible and least.':'The certified upper vector has a spare copy.'));
+}
+$('guess').oninput=allocation;allocation();
+let offset=2;
+function penalty(){
+  press('penH',offset);
+  const y=+$('penY').value,up=x=>Math.ceil(x/5)*5;
+  let before=0,after=0;
+  say('penValue',y);
+  const body=[0,1,2,3,4].map(i=>{
+    const z=y+i,b=up(z),d=up(z+(i===offset));
+    before+=b; after+=d;
+    return '<tr class="'+(i===offset?'pos':'')+'"><td>'+i+'</td><td>'+z+'</td><td>'+b+'</td><td>'+d+'</td></tr>';
+  }).join('');
+  html('penRows',body+'<tr><th>Sum</th><td></td><td>'+before+'</td><td>'+after+'</td></tr>');
+  say('penalty','Residue '+(y+offset)%5+' · increase '+(after-before)+' · adjusted total '+after);
+}
+document.querySelectorAll('#penH button').forEach((b,i)=>b.onclick=()=>{offset=i;penalty()});
+$('penY').oninput=penalty;penalty();
+
+function sync(pair,U,E){
+  const [P,Q]=pair.split('').map(Number),left=P*U,right=P*Q*U;
+  const L=left,R=E^right,L0=L^left,R0=R^right;
+  return {P,Q,U,E,legal:+(pair!=='01'),L,R,L0,R0,future:L0^U};
+}
+function population(pair,first,w,admit){
+  const records=[];
+  for(const U of letters)for(const E of letters){
+    const r=sync(pair,U,E),mass=E?w:3;
+    if(r.legal&&(first==='mix'||+first===E)&&(admit||mass))records.push({...r,mass});
+  }
+  return records;
+}
+function reuse(){
+  const pair=$('joint').value,w=+$('weight').value,admit=$('admit').checked,retained=+$('keep').value;
+  const all=population(pair,$('initial').value,w,admit),bad=pair==='01';
+  say('syncNote',bad?'01 is unavailable. The native test flags it and leaves both sites unchanged.':pair==='11'?'11 turns both sites with the same actor.':pair==='10'?'10 turns only the left site.':'00 keeps both sites unchanged.');
+  html('raw',all.map(r=>'<tr class="'+(r.L===retained?'pos':'')+'"><td>'+r.U+r.E+'</td><td>'+r.L+r.R+'</td><td>'+r.L0+r.R0+'</td><td>'+r.future+'</td><td>'+r.mass+'</td></tr>').join('')||'<tr><td colspan="5">No legal histories</td></tr>');
+  const mass=rs=>sum(rs.map(r=>r.mass)),col=(rs,b)=>rs.filter(r=>r.R===b);
+  function row(l,rs){
+    return '<tr class="'+(l===retained?'pos':'')+'"><th>'+l+'</th>'+[col(rs,0),col(rs,1),rs].map(t=>'<td>'+t.length+' · '+mass(t)+'</td>').join('')+'</tr>';
+  }
+  html('ledger',letters.map(l=>row(l,all.filter(r=>r.L===l))).join('')+row('Total',all));
+  const kept=all.filter(r=>r.L===retained);
+  const cells=letters.map(b=>col(kept,b)),counts=cells.map(t=>t.length),masses=cells.map(mass);
+  const [low,high]=counts;
+  say('force',bad?'Unavailable':low&&high?'Both values possible':low?'Forced 0':high?'Forced 1':'Empty fibre');
+  const data=[['Count · R = 0, 1',counts.join(', ')],['Mass · R = 0, 1',masses.join(', ')],['Count parity',counts.map(x=>x%2).join(', ')],['Support',counts.map(x=>+!!x).join(', ')],['Pr(R = 1 | kept)',fraction(masses[1],sum(masses))]];
+  html('ledgerSide',data.map(([t,v])=>'<div class="row"><span>'+t+'</span><code>'+v+'</code></div>').join(''));
+  say('forceNote',bad?'An unavailable input has no legal continuation.':!kept.length?'No admitted history remains. Neither value is forced.':!sum(masses)?'This fibre is reachable even though normalization is undefined.':counts.some((c,i)=>c&&!masses[i])?'A reachable value has zero mass. Force still sees it.':'Force reads the support of the retained fibre. The normalized mass answers a separate question.');
+}
+for(const id of ['joint','weight','admit','initial','keep'])$(id).onchange=reuse;
+reuse();
+
+function timing(){
+  const n=+$('size').value,r=rows[n-2];
+  say('sizeOut',n);
+  const data=[['states','Live codes'],['live_bits','Live bits'],['capacity_bits','Capacity vector bits'],['build_ns','Build · ns'],['dispatch_ns','Dispatch · ns'],['undo_ns','Undo · ns']];
+  html('values',data.map(([k,t])=>'<tr><td>'+t+'</td><td>'+num(r[k])+'</td></tr>').join(''));
+  say('sweepCount',num(r.rounds));
+  say('minRounds',num(Math.ceil((r.states-n)/Math.floor(n/2))));
+  say('scanCost',num(r.scans));
+  document.querySelectorAll('.cursor').forEach(l=>{for(const a of ['x1','x2'])l.setAttribute(a,62+20*(n-2))});
+}
+$('size').oninput=timing;timing();
+</script>
+</body></html>

@@ -1,5 +1,6 @@
 //! Two actual input letters, two available reversal digits. Uses report 03's
 //! certified rational LP. Counting rows do not add moves to the controller.
+pub mod cut;
 use blueprint_cyclic::{Graph, Proof, Row};
 use num_bigint::BigInt as Z;
 use num_integer::Integer;
