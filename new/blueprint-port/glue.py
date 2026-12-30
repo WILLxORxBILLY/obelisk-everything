@@ -144,3 +144,56 @@ if __name__=='__main__':
     b,s=join(Counter({(0,0):2}),c,[0],[0])
     assert not s and sum(b.values())==2
     print('Shared count 2 with and without switch. Independent product count 4')
+
+def pair_witness(t,n,d):
+    """A word with all pairs in support. No claim to match frequencies."""
+    k=validate(t,n,d)
+    if d<2 or k==0:
+        raise ValueError("need pair coverage and positive total")
+    if n<=d:
+        return next(iter(t[tuple(range(n))]))
+    if d==2:
+        return witness(t,n,d,2)
+    for i in range(n):
+        if len(t[i,])>=3:
+            a,=min(t[i,],key=t[i,].get)
+            small=pin(t,n,d,i,a)
+            return insert(pair_witness(small,n-1,d-1),i,a)
+    x=[]
+    for i in range(n):
+        ok={a for (a,) in t[i,]}
+        for j,v in enumerate(x):
+            ok&={b for a,b in t[j,i] if a==v}
+        assert ok
+        x.append(min(ok))
+    return tuple(x)
+
+
+if __name__=='__main__':
+    # Positive controls. The first uses up all spare depth. The second
+    # gives every port exactly two values without assuming joint balance.
+    for d in range(3,7):
+        n=d+1
+        k=2*3**(d-2)-1
+        for base in [3,2]:
+            c=Counter(tuple((i//base**j)%base for j in range(n)) for i in range(k))
+            local=tables(c,n,d)
+            x=pair_witness(local,n,d)
+            assert all((x[i],x[j]) in local[i,j] for i,j in combinations(range(n),2))
+        bad=Counter(permutations(range(d)))
+        subsets=tables(bad,d,d)
+        local={s:subsets[tuple(range(len(s)))] for s in sets(tuple(range(n)),d)}
+        assert validate(local,n,d)==len(bad)
+        assert all(set(local[i,j])==set(permutations(range(d),2))
+                   for i,j in combinations(range(n),2))
+        # All pairs must differ on d+1 ports, but only d colours exist.
+        print('Pairs depth',d,'constructed at',k,'permutation obstruction at',len(bad))
+    # Triple tables on four ports have one 1 per triple. No full population,
+    # yet the greedy branch constructs a pair-supported word.
+    t={s:Counter({tuple(int(i==j) for i in s):1 for j in s})
+       for s in sets(tuple(range(4)),3)}
+    for s in t:
+        if len(s)<3:
+            t[s][(0,)*len(s)]=3-len(s)
+    assert reconstruct(t,4,3) is None and pair_witness(t,4,3)==(0,0,0,0)
+    print('Binary completion from inconsistent triples passed')

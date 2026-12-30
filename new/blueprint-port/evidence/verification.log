@@ -15,6 +15,11 @@ No arity 2 witness at depth 3 and k=6, alphabet 3 ports 4
 No arity 3 witness at depth 4 and k=6, alphabet 2 ports 5
 12 positive controls at d=7, through k=47 via minority test
 Shared count 2 with and without switch. Independent product count 4
+Pairs depth 3 constructed at 5 permutation obstruction at 6
+Pairs depth 4 constructed at 17 permutation obstruction at 24
+Pairs depth 5 constructed at 53 permutation obstruction at 120
+Pairs depth 6 constructed at 161 permutation obstruction at 720
+Binary completion from inconsistent triples passed
 flip bits 1..1 copies 2..2 paid sweeps 0
 reset bits 2..2 copies 4..4 paid sweeps 0
 shared-3 bits 4..4 copies 12..12 paid sweeps 0
@@ -32,7 +37,7 @@ guard-7-10000 bits 36..36 copies 47278194688..47278194688 paid sweeps 167
 balance bits 36..36 copies 68719476736..68719476736 paid sweeps 0
 leak impossible by positive leak
 long-read bits 72..72 copies 4722366482869645213696..4722366482869645213696 paid sweeps 0
-    Finished `release` profile [optimized] target(s) in 0.06s
+    Finished `release` profile [optimized] target(s) in 0.34s
      Running unittests src/lib.rs (/workspace/scratch/dec21-port/target/release/deps/blueprint_port-c878eb7241c7cd6a)
 
 running 0 tests
@@ -53,7 +58,7 @@ test expand ... ok
 test reject ... ok
 test saturation ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 
    Doc-tests blueprint_port
 
@@ -61,7 +66,7 @@ running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
 Rust binary allocation, interval and separator checks passed. Timings remeasured.
 Port 15 Lean axiom reports reproduced
 Boundary 8 raw judgments reproduced, missing import confirmed, adjusted proof checked

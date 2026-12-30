@@ -52,3 +52,15 @@ Suppose scopes are covered by a tree of bags and each port occurs in a connected
 The criterion is stronger than checking pairs of neighboring bags for uniqueness. A chain of bags $(A,S),(S,T),(T,B)$ with constant $S,T$ and balanced exterior bits has both adjacent transports forced but permits both alignments of $A,B$. An empty separator still needs this test. Marginals on a sparse tree can be consistent at any total while missing this dependence.
 
 **Usage restriction.** Transport witnesses demonstrate possible couplings. They supply no permission to choose one as the physical interaction. A declared shared population requires its actual coupling, logical uniqueness or invariance of all future answers over admissible couplings. Independent draws instead give products. For a conditioned common key with independent sides the conditional product formula uses the declared key probabilities. It need not give integer counts. A missing weight cannot be filled by copying the frequency of an unrelated event.
+
+## 6. A stronger bound for pairs at every depth
+
+For pair support alone, **$0<k<2\cdot3^{d-2}$ suffices for every $d\ge2$**. The first unavailable total is exact for $d=2,3$. For larger depths the proof improves the factor-two iteration in §4. It leaves a gap up to $d!$.
+
+At depth two and total one take the unique word. At depth at least three, if a port has at least three values, pin its least positive cell. The total falls by a factor at least three and depth falls by one, so iterate. Restoring a pin is safe for pairs containing it by singleton support of the remaining word and safe for pairs omitting it by projection.
+
+Once every port has at most two values and depth is at least three, **every pair-supported prefix extends**. For the next port each earlier value permits a nonempty subset of that port's domain. Any two such subsets intersect since the corresponding old pair has positive count and extends in the triple table. Pairwise intersecting nonempty subsets of a two-element set have a common element. Append that value and repeat. This part has no total bound. The witness need not realize the triple counts. For example, on four ports the one-hot triples of total three have no global population, but all zeros satisfies all their pair supports.
+
+For the upper obstruction prescribe the uniform permutation counts on every $d$-subset of $d+1$ ports over $d$ symbols. Each ordered distinct $m$-tuple has count $(d-m)!$, hence faces agree. The pairs require $d+1$ different values from an alphabet of size $d$. The binary-prefix argument cannot be extrapolated by assuming the earlier prefix also occurs on triples. It only maintains pairs.
+
+[The executable procedure](glue.py) chooses a representative solely to exhibit a proof witness. It checks through depth six. This result is separate from the full-extension and unique-reconstruction thresholds.
