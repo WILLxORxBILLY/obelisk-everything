@@ -186,3 +186,91 @@ src=['model Boundary {',' port [a,b]',' compare = [[0,1],[1,0]]','}',
      'prove force(zero,0,other(other(right,left),r),0)',
      'prove force(left,1,right,0)']
 file('Boundary.obl','\n'.join(src)+'\n')
+
+def h(p):
+    return R(0) if p==0 else -(p*p.log()+(1-p)*(1-p).log())/R(2).log()
+def bracket(x):
+    k=int((x*10**12).mid().floor().unique_fmpz())
+    assert x*10**12>k-1 and x*10**12<k+2
+    return [k-1,k+2]
+radial=[[0,0]]
+for n in range(1,101):
+    t=R(n)/100
+    radial.append(bracket(h((1-3*t/5)/2)-h((1-t)/2)))
+assert all(x[1]<y[0] for x,y in zip(radial,radial[1:]))
+exact=bracket(h(R(2)/5)-h((1-R(17).sqrt()/5)/2))
+save('data/radial.json',dict(scale=10**12,radial=radial,bloch=exact))
+print('Reset rate brackets at 101 radii and the interior Bloch pair',exact)
+
+# Scalar square identity behind the Hilbert--Schmidt cancellation.
+# A polarization sum applies to real and imaginary coordinates separately.
+import sympy as sy
+l0,l1,r0,r1=sy.symbols('l0 l1 r0 r1')
+cross=(l0-r1)**2+(l1-r0)**2-(l0-r0)**2-(l1-r1)**2
+assert sy.expand(cross-2*(l0-l1)*(r0-r1))==0
+assert sy.expand((l0-l1)**2+(r0-r1)**2-cross-((l0-l1)-(r0-r1))**2)==0
+assert F(7,10)**2<F(1,2) and sum(F(7,10)**i/int(sy.factorial(i)) for i in range(5))>2
+from math import isqrt,comb
+def bits(d):return (d-1).bit_length()
+budget={}
+for u in range(2,7):
+    rows=[]
+    for j in range(14):
+        r=2**j
+        T=3*r*r+1
+        p=F(1,4*r)
+        a=F(7,10)-2*F(1,2**u)
+        lo=r*r*p*a*a/(4*F(7,10)*(1+12*p+16*r*r*p*p))
+        assert lo>=a*a*r/(80*F(7,10))
+        K=1+isqrt(T-1)
+        q=((u+1)*T+K-1)//K
+        N=16*(T+1)*4**u
+        assert K*q>=(u+1)*T and F(N,2*4**u)==8*(T+1)
+        hi=K+q+bits(N)+3*bits(T+2)+bits(K+1)+2
+        rows.append(dict(T=T,bottom=str(lo),top=hi,K=K,q=q,plans=N,seed=bits(N)))
+    budget[u]=rows
+# Exhaust every legal trajectory through depth 7 and all two-sample lists.
+# For each layer, letter and plan, enforce injectivity on actual memory states.
+def check_tape(T,K):
+    G=bank(2)
+    spectra=defaultdict(int)
+    tests=0
+    from collections import Counter
+    for plan in product(range(1,T+1),repeat=2):
+        tree=[('u',(0,(),(),0,''),0)]
+        for t in range(1,T+1):
+            pairs={}
+            later=set()
+            for vertex,old,mask in tree:
+                for a,target in G[vertex].items():
+                    ex,samples,log,stop,flag=old
+                    gates=mask
+                    if a.startswith('g'):gates|=1<<(t-2)
+                    if not stop:
+                        if a=='x':ex=t
+                        sample=0 if a[0] in 'ax' else int(a[-1])
+                        samples=samples+(sample,)*plan.count(t)
+                        if a.startswith('g'):
+                            if (t-1) in plan:
+                                index=sum(v<t-1 for v in plan)
+                                stop,flag=t,'LR'[samples[index]]
+                            else:
+                                log=log+(int(a[1]),)
+                                if len(log)==K:stop,flag=t,'!'
+                    new=(ex,samples,log,stop,flag)
+                    assert pairs.setdefault((a,new),old)==old
+                    tests+=1
+                    if flag in ('L','R'):assert flag==target[1]
+                    if not flag and len(target)==3:assert (log[-1] if log else 0)==int(target[0])
+                    if gates.bit_count()>=K:
+                        first=[i+1 for i in range(T) if gates>>i&1][:K]
+                        assert (flag=='!')==set(first).isdisjoint(plan)
+                    else:assert flag!='!'
+                    later.add((target,new,gates))
+            tree=later
+    for m in range(1,T+1):
+        assert sum(set(range(1,m+1)).isdisjoint(plan) for plan in product(range(1,T+1),repeat=2))==(T-m)**2
+    return tests
+tested=check_tape(7,2)
+save('certificates/stretched.json',dict(rows=budget,transitions=tested))
+print('Hellinger polynomial identity, 70 rational budgets, 49 sampling plans and',tested,'reachable transitions')

@@ -66,7 +66,7 @@ $$
  \lim_{e\downarrow0}\limsup_T T^{-1}\log_2 D_Q(T,e)=0,\qquad
  \lim_T T^{-1}\log_2 D_Q(T,0)=\log_2(4/3)
 $$
-are different. The same holds for mixed classical memory. The sharp order inside the unbounded subexponential region is left open.
+are different. The same holds for mixed classical memory. Chapter 07 identifies the sharp intermediate order at fixed interior tolerance.
 
 ## A family of exact bases without sharp answers
 

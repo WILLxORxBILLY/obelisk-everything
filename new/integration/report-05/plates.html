@@ -1,0 +1,101 @@
+<section id="banks">
+<small>01 &nbsp; / &nbsp; Reducible graphs &nbsp; · &nbsp; sharp separation</small>
+<h1>Three memory regimes on one graph</h1>
+<p>Two upper vertices feed two lower components. A gate is legal only at complementary positions. At zero error a common decoder forces dimension growth with base 4/3. With vanishing error the bit rate drops to zero.</p>
+<div class="pair">
+<article class="card">
+<div class="row"><h3>Ten vertices, one terminal test</h3><button id="restart5">Start over</button></div>
+<div id="map5"></div>
+<div class="row wrap5" id="commands5"></div>
+<div class="readout" id="location5"></div>
+<p>The gold ring tracks the actual vertex. Buttons follow its legal menu. Reset c changes position in the same bank. Gate g selects a bank and a position, retaining the side. A missing test is a promise. No refusal is emitted.</p>
+</article>
+<article class="card">
+<div class="row"><h3>What the folds force</h3><select id="case5" aria-label="Obligation graph"><option value="bank">Ten vertices</option><option value="nine">Nine vertices</option></select></div>
+<div id="fold5"></div>
+<div class="row gap5"><label for="round5">Pass</label><input type="range" min="0" max="3" value="1" id="round5" class="grow"><output id="pass5"></output></div>
+<div class="readout" id="obligation5"></div>
+<p id="explain5"></p>
+</article>
+</div>
+<div class="pair">
+<article class="card">
+<div class="row"><h3>Exact exponential base</h3><select id="bankN5" aria-label="Number of banks"></select></div>
+<div id="growth5"></div>
+<div class="row"><span class="key">Allocated register</span><span class="key" style="--c:#355eb0">T log₂ λ</span></div>
+<div class="row gap5"><label for="bankT5">Horizon</label><input id="bankT5" class="grow" type="range" min="1" max="40" value="24"><output id="horizon5"></output></div>
+<div id="width5" class="readout"></div>
+<p>Green counts all clock layers of a feasible construction. Blue is the asymptotic term. For k banks the proved dimension order is Θ((2k/(k+1))ᵀ). The extra named tests in the k-bank version are terminal alternatives.</p>
+</article>
+<article class="card">
+<small>Exact intersections &nbsp; / &nbsp; lower and upper match</small>
+<h3>Which gate sets the price?</h3>
+<div id="balance5"></div>
+<div class="row gap5"><label for="share5">w / s</label><input id="share5" type="range" class="grow" min="0" max="1000" value="667"><button id="best5">Balance</button></div>
+<div id="cut5" class="readout"></div>
+<p>s sums each bank’s smaller synchronized dimension. w sums intersections over both positions. The reset stretches the part outside the intersection. The gate combines the shared parts across banks. Their inequalities hold even for quantum supports.</p>
+</article>
+</div>
+<div class="pair">
+<article class="card">
+<small>Ten vertices &nbsp; / &nbsp; fixed positive tolerance</small>
+<h3>The intermediate rate is sharp</h3>
+<div id="scale5"></div>
+<div class="row"><span class="key">Sampled upper budget</span><span class="key" style="--c:#bb4c25">Entropy lower bound</span></div>
+<div class="row gap5"><label for="eps5">Error</label><select id="eps5"><option value="2">1/4</option><option value="3" selected>1/8</option><option value="4">1/16</option><option value="5">1/32</option><option value="6">1/64</option></select><label for="size5">Horizon</label><input id="size5" class="grow" type="range" min="0" max="13" value="10"></div>
+<div class="readout" id="scaleRead5"></div>
+<p>Both axes are logarithmic. The slopes of the two certified bounds tend to ½. At any fixed positive error below 1/√8, the optimal log dimension is Θ(√T). From 1/√8 onward a constant midpoint works.</p>
+</article>
+<article class="card">
+<small>Sample before a gate &nbsp; / &nbsp; one illustrated plan</small>
+<h3>How the hidden side becomes recoverable</h3>
+<div id="sample5"></div>
+<div class="row gap5"><label for="side5">Side</label><select id="side5"><option>L</option><option>R</option></select><label for="hit5">Sample index</label><input type="range" id="hit5" min="1" max="8" value="4" class="grow"><output id="hitNum5"></output></div>
+<div class="readout" id="hitMsg5"></div>
+<p>Side sets the legal example word in this illustration. The device gets only the letters. A gate is legal after position 0 on L and 1 on R. A sampled position immediately before a gate reveals the side. Two misses freeze this small example. Only the mixture of plans has a worst-word error guarantee.</p>
+</article></div>
+</section>
+<section id="blocks5">
+<small>02 &nbsp; / &nbsp; Exact faithful resets</small>
+<h2>One correction branch per block</h2>
+<p>For faithful qubit targets, the exact quantum rate equals the maximum Holevo information. Each branch pays for a tape in one block. The decoder can read that internal tape. There is no external word input.</p>
+<div class="pair">
+<article class="card">
+<h3>Correct a prefix exactly</h3>
+<div class="row gap5"><label for="block5">Stopping block</label><select id="block5"><option>1</option><option selected>2</option><option>3</option><option>4</option></select><label for="prefix5">Local word</label><select id="prefix5"></select></div>
+<div id="tape5"></div>
+<div id="fix5" class="readout"></div>
+<p>The target is (1/5, 0, ±4/5). The small rational test perturbs x by the first bit and z by word parity. Three ordinary replies plus one corrected reply average to the target. The example checks the terminal algebra. The asymptotic code uses fresh compressed registers.</p>
+</article>
+<article class="card">
+<small>Support boundary &nbsp; / &nbsp; a different qubit pair</small>
+<h3>Where does the exact rate jump?</h3>
+<div id="radial5"></div>
+<div class="row gap5"><label for="radius5">Radius r</label><input type="range" id="radius5" class="grow" min="0" max="100" value="100"><output id="r5"></output></div>
+<div id="jump5" class="readout"></div>
+<p>The two signals have Bloch vectors r(3/5, 0, ±4/5). The maximum Holevo information is continuous. At r = 1 two independent pure output lines force one full bit of exact growth per update, even though their overlap is nonzero.</p>
+</article>
+</div>
+</section>
+<section id="selectors5">
+<small>03 &nbsp; / &nbsp; Hidden predecessor &nbsp; · &nbsp; unrestricted dimension</small>
+<h2>The mean must change under the origin test</h2>
+<p>At a common command the two origins occupy orthogonal supports. In the proof, project the mean memory onto those two blocks and ignore the cross terms. How much does this change the output? The device never performs this test en route.</p>
+<div class="pair">
+<article class="card">
+<h3>A lower bound for each sign pair</h3>
+<div id="tangent5"></div>
+<div class="row gap5"><label for="dist5">Disturbance</label><input id="dist5" class="grow" type="range" min="0" max="150" value="45"><output id="distTag5"></output></div>
+<div class="readout" id="priceText5"></div>
+<p>The sloped test uses the spectral diameter of one common four-dimensional derivative. The ordinary output bound supplies the floor. The vertical axis magnifies a single command contribution D, before adding one bit for the origin.</p>
+</article>
+<article class="card">
+<small>Proof projections &nbsp; / &nbsp; common decoder</small><h3>Test a proposed equality structure</h3>
+<div id="terms5"></div>
+<div class="row wrap5" id="signs5"></div>
+<div id="exclusion5" class="readout"></div>
+<p>Toggle which commands are assumed to leave the output mean unchanged. Any two already exclude a competitive encoder. Passing this test does not prove existence. Exact and vanishing-error Bloch rates now coincide, with the price-zero interval still open.</p>
+<p><a href="#experiment">Hidden controls and channel</a> · <a href="#price4">Negative-price endpoint</a> · <a href="#proof">Primal and converse</a></p>
+</article>
+</div>
+</section>

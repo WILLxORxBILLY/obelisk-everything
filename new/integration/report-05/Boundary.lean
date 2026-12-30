@@ -42,4 +42,15 @@ theorem gateInj : ∀ b f i c g j : Bool, dest b f i = dest c g j →
 #print axioms promised
 #print axioms oneOwner
 #print axioms gateInj
+theorem crossed (a b c d : Int) :
+    (a-d)^2+(b-c)^2-((a-c)^2+(b-d)^2) + ((a-b)-(c-d))^2 =
+    (a-b)^2+(c-d)^2 := by grind
+theorem paired (p q f o h g : Nat) (weight : q + 2*p = 100)
+    (cross : f + o ≤ 2*h + g) :
+    p*f+p*o+q*h ≤ 100*h+p*g := by
+  have ht := Nat.mul_le_mul_left p cross
+  have he := congrArg (fun a : Nat => a*h) weight
+  grind
+#print axioms crossed
+#print axioms paired
 end Boundary
