@@ -1,0 +1,41 @@
+# Split uses raw integer masks as case labels. x0 is the low bit.
+model Split { case [p0,p1,p2,p4,p8,p16,p32,p64,p128,p3,p5,p9,p17,p33,p65,p129,p6,p10,p18,p34,p66,p130,p12,p20,p36,p68,p132,p24,p40,p72,p136,p48,p80,p144,p96,p160,p192] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x0 = [0,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read y0 = other(one,x0)
+read x1 = [0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read y1 = other(one,x1)
+read x2 = [0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]
+read y2 = other(one,x2)
+read x3 = [0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0]
+read y3 = other(one,x3)
+read x4 = [0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,1,1,1,0,0,0]
+read y4 = other(one,x4)
+read x5 = [0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,1,0]
+read y5 = other(one,x5)
+read x6 = [0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,1]
+read y6 = other(one,x6)
+read x7 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,1,0,1,1]
+read y7 = other(one,x7)
+read l0 = other(x0,x3)
+prove build([x0,x1,x2,x3,x4,x5,x6,x7],[l0],0)
+read l1 = other(x1,x2)
+prove build([x0,x1,x2,x3,x4,x5,x6,x7],[l1],0)
+read l2 = other(x4,x7)
+prove build([x0,x1,x2,x3,x4,x5,x6,x7],[l2],0)
+read l3 = other(x5,x6)
+prove build([x0,x1,x2,x3,x4,x5,x6,x7],[l3],0)
+read l4 = other(other(other(x1,x3),x5),x7)
+prove build([x0,x1,x2,x3,x4,x5,x6,x7],[l4],0)
+read g = change(l0,l1)
+prove build([l0,l1],[g],1)
+read h = change(l2,l3)
+prove build([l2,l3],[h],1)
+read q = other(g,h)
+prove build([g,h],[q],0)
+# hit is an external test of record 11. Its AND is outside the panel.
+read hit = change(q,l4)
+prove build([q,l4],[hit],1)
+read matches = [0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1]
+prove force(hit,1,matches,1)
+prove force(matches,1,hit,1)

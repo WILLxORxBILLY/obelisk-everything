@@ -1,0 +1,56 @@
+One-gate 16-column universal tables. Rank counts [(6, 16)]
+Full2 n 2 columns [1, 2]
+  (mass, indicator degree, rank) for 00 01 10 11 [(1, 2, 2), (1, 2, 2), (1, 2, 2), (1, 2, 2)]
+  11 matched pairs [(0, 1)]
+Full3 n 6 columns [1, 6, 2, 5, 3, 4]
+  (mass, indicator degree, rank) for 00 01 10 11 [(24, 3, 6), (24, 3, 6), (8, 3, 6), (8, 3, 6)]
+  11 matched pairs [(0, 1), (2, 3), (4, 5)]
+Full4 n 14 columns [1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8]
+  (mass, indicator degree, rank) for 00 01 10 11 [(7168, 4, 14), (7168, 4, 14), (1024, 4, 14), (1024, 4, 14)]
+  11 matched pairs [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13)]
+Eight n 8 columns [1, 14, 2, 13, 4, 11, 8, 7]
+  (mass, indicator degree, rank) for 00 01 10 11 [(112, 4, 2), (112, 4, 8), (16, 4, 2), (16, 4, 8)]
+  11 matched pairs [(0, 1), (2, 3), (4, 5), (6, 7)]
+Split n 8 columns [1, 18, 2, 17, 4, 24, 8, 20]
+  (mass, indicator degree, rank) for 00 01 10 11 [(80, 3, 8), (80, 3, 8), (48, 3, 8), (48, 3, 8)]
+  11 matched pairs [(0, 1), (2, 3), (4, 5), (6, 7)]
+Balanced n 8 columns [33, 18, 34, 17, 4, 24, 8, 20]
+  (mass, indicator degree, rank) for 00 01 10 11 [(64, 3, 8), (64, 3, 8), (64, 3, 8), (64, 3, 8)]
+  one-gate comparison (mass, indicator degree, rank) = (64,3,6) at each record
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+452c8825da9839fb018b2e1065c0eea28d5c0c01f851ca686d9865f3ca35194d  Six.obl
+92f72a88ac241a58c6e86c2633fb5f2b825b68bc397907799b543c6b3a0c56df  Six.json
+Six exit 0. 5 judgments. All 5 single reversals returned 2 at the changed index.
+1e4b9df253c9e885b06cd578d41642b4bf9852b05eefc09cc1d67525a361630c  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+5a5ff6f9a0e437c0b59ac0324c6d0385cadb6183651c5331dba5be84b22a0ff0  Six.cert.lean
+6c58b394b1a57f07e38ad046e94f170cd7c55623498026f0a1fe43587c4eafbf  Six.lean.log
+Lean exit 0 for SixCert. 5 axiom reports, all standard or empty.
+Six native cases 64 11 rows as masks [2, 1, 8, 4, 32, 16] rank 6
+892b7a3537bc8726cae34dc0ca459c696d07bcced0cbbeafe09ac5d413b4507a  Eight.obl
+dc4980f0daf39d4f16f4f376e4d29064b5dde8e0a1ad20746c0b2f2ef98e7564  Eight.json
+Eight exit 0. 9 judgments. All 9 single reversals returned 2 at the changed index.
+c9eb9c89a570990433d9071c71a8febc765775a488af4d9af628a0e3a2d4ce7a  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+5170ba54298f01abbe504a3cacbdf120260d23d88df3fcbc156984ed274b12d9  Eight.cert.lean
+b1b895e9160ca1807b0e2e6d32770e3fb51eced01a79f03097ac4c053328fccf  Eight.lean.log
+Lean exit 0 for EightCert. 9 axiom reports, all standard or empty.
+Eight native cases 37 11 rows as masks [2, 1, 8, 4, 32, 16, 128, 64] rank 8
+f0e715a0e0ca7d4ebee09214ea070c5529578c421d18041c60199e6dbcd556ae  Split.obl
+d61a98f14cc34e0c029bf1b8d7ddb842dbaf1404a990de07f9aa5a2f33ca2c98  Split.json
+Split exit 0. 11 judgments. All 11 single reversals returned 2 at the changed index.
+804019697b8a0ba43895f3a7a672f885f60541f62542f267b90d86f1dbf79f52  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+e2c46d758f9e30b16d5b2f59075a734f41e63f82db038ebc59be4c89782dab6b  Split.cert.lean
+27f67b59eebd78b1412b4626e9dcf83d675ae8082aac56bad81257a2ddc9c3f6  Split.lean.log
+Lean exit 0 for SplitCert. 11 axiom reports, all standard or empty.
+Split native cases 37 11 rows as masks [2, 1, 8, 4, 32, 16, 128, 64] rank 8
+7cdda02adce43c2b7d2cca372e4e1859ed6f3126e74f7777548680837425e397  Balanced.obl
+db65de199e7d84746bf332e7f0217969867c001c5b6e8ce00c38480723efa6f5  Balanced.json
+Balanced exit 0. 12 judgments. All 12 single reversals returned 2 at the changed index.
+f922d7f06b51f1e95ba1cd0e53232cfbe905e49510bbc2168cb5ff0b1e6ccfd0  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+521d82c67c11d48a37f0edf354737c12da5954762f4213d4a6b0eb1f09fb8563  Balanced.cert.lean
+1c1f7c2794a31ec221fc83700879ae518cc1883d4216808502a35184e47da571  Balanced.lean.log
+Lean exit 0 for BalancedCert. 12 axiom reports, all standard or empty.
+Balanced native cases 37 11 rows as masks [168, 4, 162, 1, 32, 21, 128, 69] rank 8
+f0a6ab9ba2bd39211921d598df349ea301eff75e7dddb1e03838c7179f001229  Match.lean.log
+Lean exit 0 for Match. 7 axiom reports, all standard or empty.
+PASS

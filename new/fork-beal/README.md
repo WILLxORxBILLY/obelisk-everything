@@ -23,3 +23,7 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 ## The shared-product obstruction
 
 [Joint answers](GATES.md) gives an exact expansion at any depth. At the first possible nonzero layer all tests must use **one common list of affine factors**. One layer later, even when every record and every pairwise sum is individually possible, one shared computation can still fail. The gap example works at every positive gate count.
+
+## One record already excludes the cheaper program
+
+[Translation rank](RANK.md) bounds all Boolean decodings of a shared panel. On eight inputs, [balanced panels](polar/README.md) match all four record sizes and indicator degrees. At record 11, the sixth-order parities form a matrix of rank eight for one panel, above the sharp one-change ceiling of six. The example needs precisely two changes.
