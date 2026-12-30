@@ -2669,8 +2669,13 @@ at p = 5 and p = 7.
 - The short lists searched at 47 are locally fine, and HiGHS's "no partner" is reliable. So the
   absence of partners is a matter of scale: Wooley's count takes over only for larger short
   lists.
-- A test of that is running (`b16_scaled.jsonl`): the short lists of known collisions, scaled by
-  2 and 3, searched for partners at the eight open lengths.
+- A test of that (`b16_scaled.jsonl`): the 8 short lists of known collisions, scaled by 2 and 3,
+  searched for partners at the eight open lengths.
+  - First 71 of 128 cases (every scale-2 case, part of scale 3): 67 have no partner, 4 hit the time
+    limit, none found.
+  - So doubling a short list does not bring new partners at these lengths. If 47 has a collision
+    in Wooley's sense, the scale where it appears is larger than 3 times these short lists, or it
+    needs a different short list.
 
 ## 6. What is still open after this pass
 

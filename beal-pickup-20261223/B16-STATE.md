@@ -47,6 +47,9 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
     K = 7; also 8 for 24, 26, 33). HiGHS uses floating point, so "none" is evidence.
   - No obstruction found by the 2-adic, 3-adic or 7-adic tests.
   - reading: Wooley's principle (m >= 42) predicts a collision at 47 with a larger short list.
+    Its local half (solutions at every prime) is not checked; short lists at 47 pass the local
+    tests at 2 and 3, and doubled known short lists still give no partner (section 26).
+  - search check: HiGHS's "no partner" agrees with the exact solver in all 144 decided test cases.
 - **Least added distinction:** for symmetric collisions the eighth mean (16c, proof); for the
   other collisions found, the seventh.
 
