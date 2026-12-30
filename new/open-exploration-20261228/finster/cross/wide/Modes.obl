@@ -1,0 +1,86 @@
+model Modes {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x0 = other(a,a)
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x3 = other(other(other(a,a),a),b)
+x4 = other(other(a,a),c)
+x5 = other(other(other(a,a),a),c)
+x6 = other(other(other(a,a),b),c)
+x7 = other(other(other(other(a,a),a),b),c)
+x8 = other(other(a,a),d)
+x9 = other(other(other(a,a),a),d)
+x10 = other(other(other(a,a),b),d)
+x11 = other(other(other(other(a,a),a),b),d)
+x12 = other(other(other(a,a),c),d)
+x13 = other(other(other(other(a,a),a),c),d)
+x14 = other(other(other(other(a,a),b),c),d)
+x15 = other(other(other(other(other(a,a),a),b),c),d)
+case frame = [x1,x2,x7,x11,x15]
+read blank = [0,0,0,0,0]
+read r0 = compare(x0,frame)
+read t0 = [0, 0, 0, 0, 0]
+read d0 = other(r0,t0)
+prove force(blank,0,d0,0)
+read r1 = compare(x1,frame)
+read t1 = [0, 1, 1, 1, 1]
+read d1 = other(r1,t1)
+prove force(blank,0,d1,0)
+read r2 = compare(x2,frame)
+read t2 = [1, 0, 1, 1, 1]
+read d2 = other(r2,t2)
+prove force(blank,0,d2,0)
+read r3 = compare(x3,frame)
+read t3 = [1, 1, 0, 0, 0]
+read d3 = other(r3,t3)
+prove force(blank,0,d3,0)
+read r4 = compare(x4,frame)
+read t4 = [0, 0, 0, 1, 1]
+read d4 = other(r4,t4)
+prove force(blank,0,d4,0)
+read r5 = compare(x5,frame)
+read t5 = [0, 1, 1, 0, 0]
+read d5 = other(r5,t5)
+prove force(blank,0,d5,0)
+read r6 = compare(x6,frame)
+read t6 = [1, 0, 1, 0, 0]
+read d6 = other(r6,t6)
+prove force(blank,0,d6,0)
+read r7 = compare(x7,frame)
+read t7 = [1, 1, 0, 1, 1]
+read d7 = other(r7,t7)
+prove force(blank,0,d7,0)
+read r8 = compare(x8,frame)
+read t8 = [0, 0, 1, 0, 1]
+read d8 = other(r8,t8)
+prove force(blank,0,d8,0)
+read r9 = compare(x9,frame)
+read t9 = [0, 1, 0, 1, 0]
+read d9 = other(r9,t9)
+prove force(blank,0,d9,0)
+read r10 = compare(x10,frame)
+read t10 = [1, 0, 0, 1, 0]
+read d10 = other(r10,t10)
+prove force(blank,0,d10,0)
+read r11 = compare(x11,frame)
+read t11 = [1, 1, 1, 0, 1]
+read d11 = other(r11,t11)
+prove force(blank,0,d11,0)
+read r12 = compare(x12,frame)
+read t12 = [0, 0, 1, 1, 0]
+read d12 = other(r12,t12)
+prove force(blank,0,d12,0)
+read r13 = compare(x13,frame)
+read t13 = [0, 1, 0, 0, 1]
+read d13 = other(r13,t13)
+prove force(blank,0,d13,0)
+read r14 = compare(x14,frame)
+read t14 = [1, 0, 0, 0, 1]
+read d14 = other(r14,t14)
+prove force(blank,0,d14,0)
+read r15 = compare(x15,frame)
+read t15 = [1, 1, 1, 1, 0]
+read d15 = other(r15,t15)
+prove force(blank,0,d15,0)
