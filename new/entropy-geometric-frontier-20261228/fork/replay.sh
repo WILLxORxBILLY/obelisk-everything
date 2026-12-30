@@ -17,7 +17,7 @@ for m in Cover ThreePorts Early Walk Radius Projection Bridge; do
   lean -o "$m.olean" "$m.lean"
   echo 'exit 0'
 done
-for file in ../formal/Sharp Dual ChartCost PacketSpectrum Packet294 PacketConnection Carrier Tilt ShellFlags Buckets ReturnRead; do
+for file in ../formal/Sharp Dual ChartCost PacketSpectrum Packet294 PacketConnection Carrier Tilt ShellFlags Buckets ReturnRead Flags Audit; do
   m=${file##*/}
   cp "$here/$file.lean" .
   sha256sum "$m.lean"

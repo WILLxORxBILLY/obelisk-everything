@@ -96,4 +96,26 @@ for n in (42,43):
     if n==42:assert cube(hi)<F(6,7)
     else:assert cube(lo)>F(6,7)
     print(n,'slots, signed gap bounds scaled by 10^6',*[int((cube(b)-F(6,7))*10**6) for b in (lo,hi)])
+
+
+# Return-only test on two laws with identical single-index observations.
+def audit(xs):
+    p=F(1,len(xs))
+    d=sum(xs)*p
+    q=sum(x*x for x in xs)*p
+    u=1-q
+    M=(1-q+d*d)/2
+    r=[F(1,2)-(x*x-2*d*x+q)/4 for x in xs]
+    z=[(1-x*x)*u/4 for x in xs]
+    g=sum(p*p*z[i]*z[j]*(F(1,2)-(x-y)**2/4-r[i]-r[j]+M)
+        for i,x in enumerate(xs) for j,y in enumerate(xs))
+    skew=sum(p*x**3 for x in xs)-d*q
+    assert g==u*u*skew**2/32
+    assert all(u*(a-M)-(b-u*u/4)==u*d*(x-d)/2 for x,a,b in zip(xs,r,z))
+    print('Return-only audit. d, skew, Gamma',d,skew,g)
+    return (r,z),g
+first,g=audit([F(i,2) for i in (1,-1,1,-1,2,-2)])
+second,h=audit([F(i,2) for i in (1,1,1,1,-2,-2)])
+assert first==second and g==0 and h>0
+assert audit([F(1)]*269+[F(-1)]*17+[F(0)]*8)[1]>0
 print('PASS')

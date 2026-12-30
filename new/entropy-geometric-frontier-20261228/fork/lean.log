@@ -251,3 +251,15 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'ReturnRead.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReturnRead.observed_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+d08e1b04c7021e589e11abcae76de528f3c3dd68a99d5ce7599f0892e9e4aee5  Flags.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Flags.olean Flags.lean
+'ForkFlags.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkFlags.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkFlags.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+a981faef5df7046ca64d8da0088b5b24b94c6c02552bf9c393c90d3198f13f1c  Audit.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Audit.olean Audit.lean
+'ReturnAudit.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnAudit.positive_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnAudit.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
