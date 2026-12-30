@@ -1,0 +1,88 @@
+# The ten words 1 +- sqrt2 G are five profiles on two other pairs, each with a sign.
+# Cases: the 16 profiles v. Reads c1..c5: is v other to g1..g5?
+model TwoPairs {
+  port [p1, p2, p3, p4]
+  case [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+zero = other(p1, p1)
+g1 = other(p1, zero)
+g2 = other(p2, zero)
+g3 = other(other(p1, p2), p3)
+g4 = other(other(p1, p2), p4)
+g5 = other(other(other(p1, p2), p3), p4)
+q0 = other(p1, p1)
+q1 = other(p1, zero)
+q2 = other(p2, zero)
+q3 = other(p1, p2)
+q4 = other(p3, zero)
+q5 = other(p1, p3)
+q6 = other(p2, p3)
+q7 = other(other(p1, p2), p3)
+q8 = other(p4, zero)
+q9 = other(p1, p4)
+q10 = other(p2, p4)
+q11 = other(other(p1, p2), p4)
+q12 = other(p3, p4)
+q13 = other(other(p1, p3), p4)
+q14 = other(other(p2, p3), p4)
+q15 = other(other(other(p1, p2), p3), p4)
+read flat = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read name = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+read c1 = [compare(g1, q0), compare(g1, q1), compare(g1, q2), compare(g1, q3), compare(g1, q4), compare(g1, q5), compare(g1, q6), compare(g1, q7), compare(g1, q8), compare(g1, q9), compare(g1, q10), compare(g1, q11), compare(g1, q12), compare(g1, q13), compare(g1, q14), compare(g1, q15)]
+read c2 = [compare(g2, q0), compare(g2, q1), compare(g2, q2), compare(g2, q3), compare(g2, q4), compare(g2, q5), compare(g2, q6), compare(g2, q7), compare(g2, q8), compare(g2, q9), compare(g2, q10), compare(g2, q11), compare(g2, q12), compare(g2, q13), compare(g2, q14), compare(g2, q15)]
+read c3 = [compare(g3, q0), compare(g3, q1), compare(g3, q2), compare(g3, q3), compare(g3, q4), compare(g3, q5), compare(g3, q6), compare(g3, q7), compare(g3, q8), compare(g3, q9), compare(g3, q10), compare(g3, q11), compare(g3, q12), compare(g3, q13), compare(g3, q14), compare(g3, q15)]
+read c4 = [compare(g4, q0), compare(g4, q1), compare(g4, q2), compare(g4, q3), compare(g4, q4), compare(g4, q5), compare(g4, q6), compare(g4, q7), compare(g4, q8), compare(g4, q9), compare(g4, q10), compare(g4, q11), compare(g4, q12), compare(g4, q13), compare(g4, q14), compare(g4, q15)]
+read c5 = [compare(g5, q0), compare(g5, q1), compare(g5, q2), compare(g5, q3), compare(g5, q4), compare(g5, q5), compare(g5, q6), compare(g5, q7), compare(g5, q8), compare(g5, q9), compare(g5, q10), compare(g5, q11), compare(g5, q12), compare(g5, q13), compare(g5, q14), compare(g5, q15)]
+# the five are pairwise other (case g_b of read c_a)
+read is1 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read is2 = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read is3 = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read is4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read is5 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+prove force(is1, 1, c1, 0)
+prove force(is2, 1, c1, 1)
+prove force(is3, 1, c1, 1)
+prove force(is4, 1, c1, 1)
+prove force(is5, 1, c1, 1)
+prove force(is1, 1, c2, 1)
+prove force(is2, 1, c2, 0)
+prove force(is3, 1, c2, 1)
+prove force(is4, 1, c2, 1)
+prove force(is5, 1, c2, 1)
+prove force(is1, 1, c3, 1)
+prove force(is2, 1, c3, 1)
+prove force(is3, 1, c3, 0)
+prove force(is4, 1, c3, 1)
+prove force(is5, 1, c3, 1)
+prove force(is1, 1, c4, 1)
+prove force(is2, 1, c4, 1)
+prove force(is3, 1, c4, 1)
+prove force(is4, 1, c4, 0)
+prove force(is5, 1, c4, 1)
+prove force(is1, 1, c5, 1)
+prove force(is2, 1, c5, 1)
+prove force(is3, 1, c5, 1)
+prove force(is4, 1, c5, 1)
+prove force(is5, 1, c5, 0)
+# the five sum to neither, so the five answers always cancel: no profile is other to all five, there is no sixth word
+read cancel5 = other(other(other(other(c1, c2), c3), c4), c5)
+prove force(flat, 0, cancel5, 0)
+read all5 = change(change(change(change(c1, c2), c3), c4), c5)
+prove force(flat, 0, all5, 0)
+# any four of them recover every profile; three do not
+prove covers([c1, c2, c3, c4], name)
+prove covers([c1, c2, c3, c5], name)
+prove covers([c1, c2, c4, c5], name)
+prove covers([c1, c3, c4, c5], name)
+prove covers([c2, c3, c4, c5], name)
+refute covers([c1, c2, c3], name)
+refute covers([c1, c2, c4], name)
+refute covers([c1, c2, c5], name)
+refute covers([c1, c3, c4], name)
+refute covers([c1, c3, c5], name)
+refute covers([c1, c4, c5], name)
+refute covers([c2, c3, c4], name)
+refute covers([c2, c3, c5], name)
+refute covers([c2, c4, c5], name)
+refute covers([c3, c4, c5], name)

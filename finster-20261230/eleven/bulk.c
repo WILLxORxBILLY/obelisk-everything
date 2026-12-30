@@ -1,0 +1,211 @@
+/* kappa = 1/8, ALL points (two cells).  point p = (w, m, d):  w = 2/N, m = m2, d = offset ;  P=(1-w^2)/2, m1 = P-d^2-m, xi = P-d^2+w d-2m, |E|^2 = xi^2+d^2-d^4.
+   K = A h3+B s21+C e3+D h2+E e2+F (t-ww')+G+R<E,E'> ; coefficient n = sum M_n[a][b] f_a(p) f_b(p'), f = (2xi)^a d^b w^i.
+   For a box of (p,p',S):  f >= (smallest corner value) - sum_i width_i^2/8 * max(0, sup d^2f/dx_i^2)   (chord bound, one coordinate at a time).
+   f = L - K - correction at the forced spectra, both poles s = +-1.  Spectra: a) (r,r,.,.) with r in a range ; b) top pair.
+   Curvature bounds: interval arithmetic from a table of ranges of every form and its first and second derivatives on pairs of base boxes. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include <time.h>
+#include <omp.h>
+#define NF 64
+#define NT 20   /* monomials of degree <= 3 in 3 local variables */
+#define W0 0.70710678118654752
+#define CW 0.5 /* powers of w - CW */
+typedef struct {double lo,hi;} iv;
+static inline iv I(double a,double b){iv r={a,b};return r;} static inline iv add(iv a,iv b){return I(a.lo+b.lo,a.hi+b.hi);} static inline iv sub(iv a,iv b){return I(a.lo-b.hi,a.hi-b.lo);} static inline iv neg(iv a){return I(-a.hi,-a.lo);}
+static inline iv mul(iv a,iv b){double p=a.lo*b.lo,q=a.lo*b.hi,r=a.hi*b.lo,s=a.hi*b.hi;return I(fmin(fmin(p,q),fmin(r,s)),fmax(fmax(p,q),fmax(r,s)));} static inline iv sc(iv a,double k){return k>=0?I(a.lo*k,a.hi*k):I(a.hi*k,a.lo*k);} static inline iv hull(iv a,iv b){return I(fmin(a.lo,b.lo),fmax(a.hi,b.hi));}
+static inline iv sq(iv a){double p=a.lo*a.lo,q=a.hi*a.hi;return I(a.lo<=0&&a.hi>=0?0:fmin(p,q),fmax(p,q));} static inline iv isc(iv a,iv b){iv r=I(fmax(a.lo,b.lo),fmin(a.hi,b.hi));if(r.lo>r.hi){r.lo=r.hi=(r.lo+r.hi)/2;}return r;}
+static int nf[8],fa[8][NF],fb[8][NF],fi[8][NF],off[9]; static double M[8][NF][NF],MA[8][NF][NF]; static double TOL=1e-8,RLw=0,RLx=0,SB=0,SL=9; static int MONO[NT][3];
+/* ---------- local series with remainder */
+typedef struct {double c[NT],r;} Ser; static int MI[NT][NT];
+static void sinit(void){int k=0;for(int d=0;d<=3;d++)for(int a=0;a<=d;a++)for(int b=0;b<=d-a;b++){MONO[k][0]=a;MONO[k][1]=b;MONO[k][2]=d-a-b;k++;}for(int i=0;i<NT;i++)for(int j=0;j<NT;j++){MI[i][j]=-1;for(int l=0;l<NT;l++)if(MONO[l][0]==MONO[i][0]+MONO[j][0]&&MONO[l][1]==MONO[i][1]+MONO[j][1]&&MONO[l][2]==MONO[i][2]+MONO[j][2])MI[i][j]=l;}}
+static double sabs(const Ser*a){double z=0;for(int i=0;i<NT;i++)z+=fabs(a->c[i]);return z;}
+static Ser smul(const Ser*a,const Ser*b){Ser o;memset(&o,0,sizeof o);for(int i=0;i<NT;i++)if(a->c[i]!=0)for(int j=0;j<NT;j++)if(b->c[j]!=0){double z=a->c[i]*b->c[j];if(MI[i][j]>=0)o.c[MI[i][j]]+=z;else o.r+=fabs(z);}o.r+=a->r*(sabs(b)+b->r)+b->r*sabs(a);return o;}
+static void sacc(Ser*o,const Ser*a,double k){for(int i=0;i<NT;i++)o->c[i]+=k*a->c[i];o->r+=fabs(k)*a->r;}
+typedef struct {double lo[3],hi[3]; Ser*T;} Base; /* T[7][total features] */
+static int NTOT;
+static void mkbase(Base*B){ /* derivatives: 0 f, 1 fw, 2 fm, 3 fd, 4 fww, 5 fmm, 6 fdd */
+  double c[3],r[3];for(int i=0;i<3;i++){c[i]=(B->lo[i]+B->hi[i])/2;r[i]=(B->hi[i]-B->lo[i])/2;} int e[3]={-1,-1,-1};for(int l=0;l<NT;l++){int d=MONO[l][0]+MONO[l][1]+MONO[l][2];if(d==1)for(int i=0;i<3;i++)if(MONO[l][i])e[i]=l;}
+  Ser one;memset(&one,0,sizeof one);one.c[0]=1;Ser W=one,Mm=one,D=one;W.c[0]=c[0];W.c[e[0]]=r[0];Mm.c[0]=c[1];Mm.c[e[1]]=r[1];D.c[0]=c[2];D.c[e[2]]=r[2];
+  Ser WW=smul(&W,&W),DD=smul(&D,&D),WD=smul(&W,&D),H;memset(&H,0,sizeof H);sacc(&H,&one,1);sacc(&H,&WW,-1);sacc(&H,&DD,-2);sacc(&H,&WD,2);sacc(&H,&Mm,-4); Ser Hw;memset(&Hw,0,sizeof Hw);sacc(&Hw,&W,-2);sacc(&Hw,&D,2);Ser Hd;memset(&Hd,0,sizeof Hd);sacc(&Hd,&D,-4);sacc(&Hd,&W,2);
+  Ser pw[12],ph[8],pd[8];pw[0]=ph[0]=pd[0]=one;Ser Wc=W;Wc.c[0]-=CW;for(int i=1;i<12;i++)pw[i]=smul(&pw[i-1],&Wc);for(int i=1;i<8;i++){ph[i]=smul(&ph[i-1],&H);pd[i]=smul(&pd[i-1],&D);}
+  if(!B->T)B->T=malloc(7*NTOT*sizeof(Ser));memset(B->T,0,7*NTOT*sizeof(Ser)); Ser Hw2=smul(&Hw,&Hw),Hd2=smul(&Hd,&Hd);
+  for(int n=0;n<8;n++)for(int k=0;k<nf[n];k++){int a=fa[n][k],b=fb[n][k],i=fi[n][k],q=off[n]+k; Ser dw=smul(&pd[b],&pw[i]),t,u;
+    B->T[q]=smul(&ph[a],&dw);
+    #define ACC(der,coef,S1,S2) if((coef)!=0){t=smul(&(S1),&(S2));sacc(&B->T[(der)*NTOT+q],&t,coef);}
+    if(a){Ser h1=smul(&ph[a-1],&dw);ACC(1,(double)a,h1,Hw) ACC(3,(double)a,h1,Hd) sacc(&B->T[2*NTOT+q],&h1,-4.*a);sacc(&B->T[4*NTOT+q],&h1,-2.*a);sacc(&B->T[6*NTOT+q],&h1,-4.*a);}
+    if(a>1){Ser h2=smul(&ph[a-2],&dw);ACC(4,(double)a*(a-1),h2,Hw2) ACC(6,(double)a*(a-1),h2,Hd2) sacc(&B->T[5*NTOT+q],&h2,16.*a*(a-1));}
+    if(i){u=smul(&pd[b],&pw[i-1]);ACC(1,(double)i,ph[a],u) if(a){Ser h1=smul(&ph[a-1],&Hw);ACC(4,2.*a*i,h1,u)}}
+    if(i>1){u=smul(&pd[b],&pw[i-2]);ACC(4,(double)i*(i-1),ph[a],u)}
+    if(b){u=smul(&pd[b-1],&pw[i]);ACC(3,(double)b,ph[a],u) if(a){Ser h1=smul(&ph[a-1],&Hd);ACC(6,2.*a*b,h1,u)}}
+    if(b>1){u=smul(&pd[b-2],&pw[i]);ACC(6,(double)b*(b-1),ph[a],u)} } }
+typedef struct {iv f[8][13];} Tab; /* 0: f ; 1..3 d/dp ; 4..6 d2/dp2 ; 7..9 d/dp' ; 10..12 d2/dp'2 */
+static void mktab(const Base*P,const Base*Q,Tab*T){ /* range of f_L(p)' M f_R(p') : centre +- sum of the other coefficients in local variables */
+  for(int n=0;n<8;n++){int m=nf[n],o=off[n]; static __thread double MR[7][NF][NT],sr[7][NF],rr[7][NF],lc[7][NF][NT],lr[7][NF],la[7][NF];
+    for(int d=0;d<7;d++)for(int a=0;a<m;a++){const Ser*L=P->T+d*NTOT+o+a;double z=0;for(int t=0;t<NT;t++){lc[d][a][t]=L->c[t];z+=fabs(L->c[t]);}lr[d][a]=L->r;la[d][a]=z;}
+    for(int d=0;d<7;d++){const Ser*R=Q->T+d*NTOT+o;for(int a=0;a<m;a++){double z[NT]={0},q=0;for(int b=0;b<m;b++){double k=M[n][a][b];const double*c=R[b].c;for(int t=0;t<NT;t++)z[t]+=k*c[t];q+=fabs(k)*R[b].r;}double w=0;for(int t=0;t<NT;t++){MR[d][a][t]=z[t];w+=fabs(z[t]);}sr[d][a]=w;rr[d][a]=q;}}
+    for(int k=0;k<13;k++){int dl=k<7?k:0,dr=k<7?0:k-6;double cen=0,rad=0;for(int t=0;t<NT;t++){double z[NT]={0};for(int a=0;a<m;a++){double c=lc[dl][a][t];if(c!=0)for(int u=0;u<NT;u++)z[u]+=c*MR[dr][a][u];}for(int u=0;u<NT;u++)rad+=fabs(z[u]);if(t==0)cen=z[0];}rad-=fabs(cen);for(int a=0;a<m;a++)rad+=lr[dl][a]*(sr[dr][a]+rr[dr][a])+la[dl][a]*rr[dr][a];rad+=1e-10;T->f[n][k]=I(cen-rad,cen+rad);}}}
+/* ---------- cells */
+typedef struct {double lo[7],hi[7];int dep,fp;} Cell; /* w,m,d,w',m',d',S */
+static inline double PP(double w){return (1-w*w)/2;}
+static inline int outside(const double*lo,const double*hi){ /* no point of the box is a real point */
+  double Ph=PP(lo[0]),d0=lo[2],d1=hi[2],ad0=d0>0?d0:(d1<0?-d1:0),ad1=fmax(fabs(d0),fabs(d1)); if(ad0*ad0>Ph)return 1; {double a=lo[0]-2*hi[2],b=hi[0]-2*lo[2],q=a>0?a:(b<0?-b:0);if(q*q+2*ad0*ad0>1+1e-13)return 1;} /* (w-2d)^2+2d^2 <= 1 for every real point */ if(ad1>.7072)ad1=.7072;
+  double up; if(d0>=0){double f=hi[0]-sqrt(fmax(0,1-2*d1*d1));up=Ph-ad0*ad0+(f>0?d1*f:d0*(hi[0]-sqrt(fmax(0,1-2*d1*d1))));}else if(d1<=0)up=Ph-ad0*ad0-ad0*(lo[0]+sqrt(fmax(0,1-2*ad1*ad1)));else up=Ph+fmax(0,d1*(hi[0]-sqrt(fmax(0,1-2*d1*d1))));
+  return 2*lo[1]>up+1e-13;}
+typedef struct {iv w,m,d,P,m1,q,xi,e,m1s,qs; /* m1s, qs: signed, valid on the whole box; m1, q: clipped to real points */ iv qi[3],qii[3],m1i[3],m1ii[3]; double ei[3],eii[3];} Side;
+static void side(const double*lo,const double*hi,Side*s){ s->w=I(lo[0],hi[0]);s->m=I(lo[1],hi[1]);s->d=I(lo[2],hi[2]);iv d2=sq(s->d);s->P=I(PP(hi[0]),PP(lo[0]));iv U=sub(s->P,d2);s->m1=sub(U,s->m);s->m1s=s->m1;s->m1=I(fmax(0,s->m1.lo),fmax(0,fmin(.5,s->m1.hi)));
+  {double a1=lo[1]*(U.lo-lo[1]),b1=hi[1]*(U.lo-hi[1]),mm1=fmin(hi[1],fmax(lo[1],U.hi/2));s->qs=I(fmin(a1,b1),mm1*(U.hi-mm1));}
+  double Ul=fmax(U.lo,0),Uh=fmax(U.hi,0);double a=lo[1]*(Ul-lo[1]),b=hi[1]*(Ul-hi[1]);s->q.lo=fmax(0,fmin(a,b));double mm=fmin(hi[1],fmax(lo[1],Uh/2));s->q.hi=fmax(0,mm*(Uh-mm));
+  s->xi=sub(add(U,mul(s->w,s->d)),sc(s->m,2));iv x2=sq(s->xi),s2=I(d2.lo-d2.lo*d2.lo,d2.hi-d2.hi*d2.hi);if(s2.lo>s2.hi){double t=s2.lo;s2.lo=s2.hi;s2.hi=t;}s->e=I(sqrt(fmax(0,x2.lo+s2.lo)),sqrt(fmax(0,x2.hi+s2.hi))*(1+1e-14));
+  s->qi[0]=neg(mul(s->w,s->m));s->qii[0]=neg(s->m);s->qi[1]=sub(U,sc(s->m,2));s->qii[1]=I(-2,-2);s->qi[2]=sc(mul(s->d,s->m),-2);s->qii[2]=sc(s->m,-2);
+  s->m1i[0]=neg(s->w);s->m1ii[0]=I(-1,-1);s->m1i[1]=I(-1,-1);s->m1ii[1]=I(0,0);s->m1i[2]=sc(s->d,-2);s->m1ii[2]=I(-2,-2);
+  double ad=fmax(fabs(lo[2]),fabs(hi[2])),o=fmax(1-ad*ad,.4); s->ei[0]=fmax(fabs(lo[2]-hi[0]),fabs(hi[2]-lo[0]));s->eii[0]=1;s->ei[1]=2;s->eii[1]=0; double xd=fmax(fabs(lo[0]-2*hi[2]),fabs(hi[0]-2*lo[2]));s->ei[2]=sqrt(xd*xd+1);s->eii[2]=2+(3*ad)/(o*sqrt(o)); } /* |e_i| <= ei , e_ii >= -eii */
+static int inlocal(const double*lo,const double*hi){ /* box inside the neighbourhood of the words: |w-w0|<=RLw, xi<=RLx (then |d|<=xi/sqrt(..)) */
+  if(RLw<=0)return 0; if(lo[0]<W0-RLw||hi[0]>W0+RLw)return 0; double ad=0; double xmax=PP(lo[0])+fmax(hi[0]*hi[2],lo[0]*hi[2])-2*lo[1]; (void)ad; return xmax<=RLx;}
+static double rootr(double S,double Z){ /* largest root of 3r+Z/r^3 = S, for S >= 4 Z^(1/4) */ double r=S/3;for(int k=0;k<40;k++){double z=Z/(r*r*r),h=3*r+z-S,hp=3-3*z/r;if(hp<1e-9)break;double x=h/hp;r-=x;if(fabs(x)<1e-15*S)break;}return r;}
+static __thread double worst=1e9,gmin=1e9; static int DBG=0;
+static void feats(const double*p,double*f){double w=p[0],m=p[1],d=p[2],h=1-w*w-2*d*d+2*w*d-4*m,pw[12],ph[8],pd[8];pw[0]=ph[0]=pd[0]=1;for(int i=1;i<12;i++)pw[i]=pw[i-1]*(w-CW);for(int i=1;i<8;i++){ph[i]=ph[i-1]*h;pd[i]=pd[i-1]*d;}for(int n=0;n<8;n++)for(int k=0;k<nf[n];k++)f[off[n]+k]=ph[fa[n][k]]*pd[fb[n][k]]*pw[fi[n][k]];}
+static double emod(const double*p){double w=p[0],m=p[1],d=p[2],x=PP(w)-d*d+w*d-2*m;return sqrt(fmax(0,x*x+d*d-d*d*d*d));}
+typedef struct {iv A,B,C,D,E,F,g,M2;double gabs,rmx,rmn;} Rg;
+/* lower bound of d(slack)/dS on the box for S in [Sa,Sb], pole s, when no correction is active (worst spectrum fixed: envelope).
+   The slack with the true worst spectrum is continuous in S and every smooth piece (three equal ; top pair (rho,rho) ; free top pair) has the derivative bounded here. */
+static double slopeS(const Rg*G,iv Z,iv T1,iv T2,double Sa,double Sb,double s){ double mar=1e9; int K=(int)ceil((Sb-Sa)/.04);if(K<1)K=1;if(K>12)K=12; iv sA=sc(G->A,s),sM=sc(G->M2,s),P3=sc(G->g,s),TT=add(T1,T2); double dt=fmax(0,T1.hi-T2.lo),z4=sqrt(sqrt(Z.lo));
+  for(int k=0;k<K&&mar>0;k++){double a=Sa+(Sb-Sa)*k/K,b=Sa+(Sb-Sa)*(k+1)/K;iv S=I(a*(1-1e-14),b*(1+1e-14)),P2=add(sub(I(2,2),mul(sM,S)),sub(G->E,G->D)); if(P2.lo<(P3.lo<0?-P3.lo*b:0)+1e-3)return -1;
+    iv co=sub(sub(I(1.75,1.75),sc(mul(sA,S),3)),sc(G->D,2)),base=sub(mul(S,co),sc(G->F,s));
+    {double rhi=fmin(G->rmx,b>4*z4?rootr(b,Z.lo)*(1+1e-9):b/4),rlo=fmin(rhi,z4*(1-1e-12));iv r=I(rlo,rhi),E2=I(6*sqrt(Z.lo)*(1-1e-12),.375*b*b);iv sa=sub(sub(add(base,mul(sM,E2)),sc(mul(P2,r),2)),mul(P3,sq(r)));mar=fmin(mar,sa.lo);}
+    double zeta=P3.lo<0?-P3.lo*T1.hi/P2.lo:0;if(b>4*G->rmn-zeta){double ex=G->gabs*G->gabs*dt*dt/(4*P2.lo*P2.lo)*fmax(fabs(sM.lo),fabs(sM.hi));iv sb=sub(sub(add(base,mul(sM,add(sc(sq(S),.25),TT))),mul(P2,sc(S,.5))),mul(P3,sc(TT,.5)));mar=fmin(mar,sb.lo-ex);} }
+  return mar;}
+/* slack on the surface S = 4 r, r = (q q')^(1/4): f = 2 r^2 - s r^3 (20A+20B+4C) - r^2 (10D+6E) - F (4 s r - w w') - G - |R| e e'  ; needs q,q' > 0 on the whole box. returns the lower bound, er = losses */
+static double surfE(const Tab*T,const Side*a,const Side*b,double Fv[8][64],const double*ww,const double*q1,const double*EE,const Rg*G,iv Ri,int nR,const double*wd,double s,double*er){
+  iv Z=mul(a->qs,b->qs),r=I(sqrt(sqrt(Z.lo))*(1-1e-14),sqrt(sqrt(Z.hi))*(1+1e-14)),r2=sq(r),r3=mul(r2,r); const Side*sd[2]={a,b}; double tot=0,mn=1e99;
+  iv g3=add(sc(add(G->A,G->B),20),sc(G->C,4)),g2=sub(I(2,2),add(sc(G->D,10),sc(G->E,6)));
+  for(int k=0;k<6;k++){int j=k/3,i=k%3,d1=j?7+i:1+i,d2=j?10+i:4+i;const Side*me=sd[j],*ot=sd[1-j]; iv iq=I(1/me->qs.hi,1/me->qs.lo),l=mul(me->qi[i],iq),ri=sc(mul(r,l),.25),rii=mul(r,sub(sc(mul(me->qii[i],iq),.25),sc(sq(l),3/16.)));
+    iv a3=sc(mul(r2,ri),3),b3=add(sc(mul(r,sq(ri)),6),sc(mul(r2,rii),3)),a2=sc(mul(r,ri),2),b2=sc(add(sq(ri),mul(r,rii)),2);
+    #define FF(n,d) (T->f[n][d])
+    iv m3=add(sc(add(FF(0,d2),FF(1,d2)),20),sc(FF(2,d2),4)),m3i=add(sc(add(FF(0,d1),FF(1,d1)),20),sc(FF(2,d1),4)),m2=add(sc(FF(3,d2),10),sc(FF(4,d2),6)),m2i=add(sc(FF(3,d1),10),sc(FF(4,d1),6));
+    iv y=add(add(mul(m3,r3),sc(mul(m3i,a3),2)),mul(g3,b3)); y=sc(y,-s); y=sub(y,add(mul(m2,r2),sc(mul(m2i,a2),2))); y=add(y,mul(g2,b2));
+    iv wwi=mul(a->w,b->w),cF=sub(sc(r,4*s),wwi),cFi=sc(ri,4*s);if(i==0)cFi=sub(cFi,ot->w); y=sub(y,add(add(mul(FF(5,d2),cF),sc(mul(FF(5,d1),cFi),2)),mul(G->F,sc(rii,4*s)))); y=sub(y,FF(6,d2)); double u=y.hi;
+    iv R2=FF(7,d2),R1=FF(7,d1);double Ra=fmax(fabs(Ri.lo),fabs(Ri.hi)),R1a=fmax(fabs(R1.lo),fabs(R1.hi)),R2a=nR>0?fmax(0,-R2.lo):(nR<0?fmax(0,R2.hi):fmax(fabs(R2.lo),fabs(R2.hi)));u+=ot->e.hi*(R2a*me->e.hi+2*R1a*me->ei[i]+Ra*me->eii[i]);
+    er[k]=wd[k]*wd[k]/8*fmax(0,u);tot+=er[k];}
+  double v[64];for(int k=0;k<64;k++){double x=sqrt(sqrt(q1[k])),x2=x*x;v[k]=2*x2-s*x2*x*(20*(Fv[0][k]+Fv[1][k])+4*Fv[2][k])-x2*(10*Fv[3][k]+6*Fv[4][k])-Fv[5][k]*(4*s*x-ww[k])-Fv[6][k]-fabs(Fv[7][k])*EE[k];mn=fmin(mn,v[k]);}
+  for(int i=0;i<6;i++){double t=0;for(int k=0;k<64;k++){int bit=i<3?8<<i:1<<(i-3);if(!(k&bit))t=fmax(t,fabs(v[k]-v[k|bit]));}er[i]+=mn<TOL?t*.5:t*.02;} return mn-tot;}
+static __thread long NSU=0;
+static int cell(const Cell*c,const Tab*T,int*cut,int*fpo){ const double*lo=c->lo,*hi=c->hi; double wd[7];for(int i=0;i<7;i++)wd[i]=hi[i]-lo[i];
+  if(outside(lo,hi)||outside(lo+3,hi+3))return 1; double S0=lo[6],S1=hi[6]; Side a,b;side(lo,hi,&a);side(lo+3,hi+3,&b); iv Z=mul(a.q,b.q);double q4lo=4*sqrt(sqrt(Z.lo)),q4hi=4*sqrt(sqrt(Z.hi)); if(S1<q4lo*(1-1e-12))return 1; if(S0>sqrt((1+hi[0]*hi[0])*(1+hi[3]*hi[3]))*(1+1e-12))return 1;
+  int loc=inlocal(lo,hi)&&inlocal(lo+3,hi+3),skm=loc&&S1<=SB,skp=skm||(loc&&S0>=SL); if(skm)return 1;
+  /* corner values of the forms */
+  int nt=off[8]; double X[8][8*NF],Y[8][8*NF],pe[8],qe[8],pc[8][3],qc[8][3];
+  for(int v=0;v<8;v++){for(int i=0;i<3;i++){pc[v][i]=(v>>i&1)?hi[i]:lo[i];qc[v][i]=(v>>i&1)?hi[3+i]:lo[3+i];}feats(pc[v],X[v]);double g[8*NF];feats(qc[v],g);pe[v]=emod(pc[v]);qe[v]=emod(qc[v]);for(int n=0;n<8;n++)for(int k=0;k<nf[n];k++){double z=0;const double*r=M[n][k],*gg=g+off[n];for(int l=0;l<nf[n];l++)z+=r[l]*gg[l];Y[v][off[n]+k]=z;}}
+  (void)nt; double Fv[8][64],ww[64],q1[64],t1[64],t2[64],EE[64];
+  for(int u=0;u<8;u++)for(int v=0;v<8;v++){int k=u*8+v;for(int n=0;n<8;n++){double z=0;for(int l=off[n];l<off[n+1];l++)z+=X[u][l]*Y[v][l];Fv[n][k]=z;}ww[k]=pc[u][0]*qc[v][0];double pm1=PP(pc[u][0])-pc[u][2]*pc[u][2]-pc[u][1],qm1=PP(qc[v][0])-qc[v][2]*qc[v][2]-qc[v][1]; /* signed */t1[k]=pm1*qm1;t2[k]=pc[u][1]*qc[v][1];q1[k]=t1[k]*t2[k];EE[k]=pe[u]*qe[v];}
+  /* ranges */
+  iv S=I(S0,S1),wwi=mul(a.w,b.w),A=T->f[0][0],B=T->f[1][0],C=T->f[2][0],D=T->f[3][0],E=T->f[4][0],Fi=T->f[5][0],Ri=T->f[7][0],T1=mul(a.m1,b.m1),T2=mul(a.m,b.m);
+  /* sharpen the values of the forms by the corners */
+  #define SHARP(n,V) {double mn=1e99,mx=-1e99;for(int k=0;k<64;k++){mn=fmin(mn,Fv[n][k]);mx=fmax(mx,Fv[n][k]);}double e1=0;for(int i=0;i<3;i++){iv z=T->f[n][4+i],y=T->f[n][10+i];e1+=wd[i]*wd[i]/8*fmax(fabs(z.lo),fabs(z.hi))+wd[3+i]*wd[3+i]/8*fmax(fabs(y.lo),fabs(y.hi));}V=isc(V,I(mn-e1,mx+e1));}
+  SHARP(0,A) SHARP(1,B) SHARP(2,C) SHARP(3,D) SHARP(4,E) SHARP(5,Fi) SHARP(7,Ri)
+  iv g=add(sub(A,B),C),M2=sub(sc(A,2),B),ED=sub(E,D); double rmx=sqrt(T1.hi)*(1+1e-14),rmn=sqrt(T1.lo)*(1-1e-14); double gabs=fmax(fabs(g.lo),fabs(g.hi)); int bad=0,surfcut=-1;double score[7];for(int i=0;i<7;i++)score[i]=0; Rg G={A,B,C,D,E,Fi,g,M2,gabs,rmx,rmn};
+  for(int pq=0;pq<2&&!bad;pq++){int ps=pq?1-c->fp:c->fp;double s=ps?-1:1;*fpo=ps;if((ps&&skm)||(!ps&&skp))continue;
+    iv sM=sc(M2,s),P2=add(sub(I(2,2),mul(sM,S)),ED),P3=sc(g,s); if(P2.lo<(P3.lo<0?-P3.lo*S1:0)+1e-3){bad=1;for(int i=0;i<7;i++)score[i]=wd[i]*(i==6?.5:1);continue;}
+    double tmax=fmin(S1,1+(s>0?wwi.hi:-wwi.lo)); iv sA=sc(A,s),sB=sc(B,s); int c1on=fmin(D.lo,D.lo+tmax*sA.lo)<0; double Q0=D.lo+E.lo-gabs*rmx/2;int c2on=fmin(Q0,Q0+tmax*sB.lo)<0; double cr=fmax(sqrt((T1.lo+T1.hi)/2),1e-3);
+    double zeta=P3.lo<0?-P3.lo*T1.hi/P2.lo:0;int needb=S1>4*rmn-zeta,needa=S0<4*rmx;double hmx=3*rmx+fmin(rmx,Z.hi/fmax(rmx*rmx*rmx,1e-300));int rok=S0>=hmx&&T1.lo>1e-9;
+    double rlo=S0>q4hi*(1+1e-12)?rootr(S0,Z.hi)*(1-1e-7):S0/4,rhi=S1>q4lo?rootr(S1,Z.lo)*(1+1e-9):S1/4;rhi=fmin(rhi,rmx);if(rlo>rhi)rlo=rhi;if(rlo<1e-7)rlo=1e-7;if(rhi<rlo)rhi=rlo;
+    int nR=(Ri.lo>=0)?1:(Ri.hi<=0?-1:0);
+    if(DBG==3){double v=1e9;if(!c1on&&!c2on&&a.qs.lo>1e-7&&b.qs.lo>1e-7){iv Zs=mul(a.qs,b.qs);double es[6];if(slopeS(&G,Z,T1,T2,4*sqrt(sqrt(Zs.lo))*(1-1e-12),S1,s)>0)v=surfE(T,&a,&b,Fv,ww,q1,EE,&G,Ri,nR,wd,s,es);}printf("%d %.9g ",ps,v);continue;}
+    int try3=S1<.35||S0<1.25*q4hi,all3=0;
+    for(int fam=try3?-1:0;fam<2&&!bad;fam++){ if(all3)break;if(fam==0&&!needa)continue;if(fam==1&&!needb)continue; int okf=0;double bestsc[7],bestm=-1e99;
+      for(int ty=0;ty<(fam==0?2:1)&&!okf;ty++){ if(fam==0&&ty==1&&!rok)continue; if(fam==0&&ty==0&&S0<1e-5)continue; /* r is not bounded away from 0: use kind 3 */ int kind=fam<0?3:fam?2:ty; /* 0: r in [rlo,rhi]; 1: r=rho ; 2: top pair */
+        /* curvature bounds */
+        iv E2,E3,E2i[6],E2ii[6],E3i[6],E3ii[6],E2S,E3S,E2SS=I(0,0); double beps=0;
+        const Side*sd[2]={&a,&b}; iv r=I(rlo,rhi),rho=I(rmn,rmx);
+        if(kind==0){iv ir=I(1/rhi,1/rlo),ir2=sq(ir);{double a1=2*rlo*S0-3*rlo*rlo,a2=2*rhi*S0-3*rhi*rhi;iv Zs=mul(a.qs,b.qs);E2=I(fmin(a1,a2)+fmin(Zs.lo/(rhi*rhi),Zs.lo/(rlo*rlo)),S1*S1/3+fmax(0,Zs.hi)/(rlo*rlo));a1=rlo*rlo*S0-2*rlo*rlo*rlo;a2=rhi*rhi*S0-2*rhi*rhi*rhi;E3=I(fmin(a1,a2)+2*fmin(Zs.lo/rhi,Zs.lo/rlo),S1*S1*S1/27+2*fmax(0,Zs.hi)/rlo);}E2S=sc(r,2);E3S=sq(r);
+          for(int j=0;j<2;j++){iv qo=sd[1-j]->qs;iv f2=mul(qo,ir2),f3=sc(mul(qo,ir),2);for(int i=0;i<3;i++){int k=j*3+i;E2i[k]=mul(sd[j]->qi[i],f2);E2ii[k]=mul(sd[j]->qii[i],f2);E3i[k]=mul(sd[j]->qi[i],f3);E3ii[k]=mul(sd[j]->qii[i],f3);}}}
+        else if(kind==3){E2=sc(sq(S),.375);E3=I(0,S1*S1*S1/16);E2S=sc(S,.75);E3S=I(0,3*S1*S1/16);E2SS=I(.75,.75);for(int k=0;k<6;k++)E2i[k]=E2ii[k]=E3i[k]=E3ii[k]=I(0,0);}
+        else { iv T1i[6],T1ii[6],T2i[6],T2ii[6];for(int j=0;j<2;j++)for(int i=0;i<3;i++){int k=j*3+i;T1i[k]=mul(sd[j]->m1i[i],sd[1-j]->m1s);T1ii[k]=mul(sd[j]->m1ii[i],sd[1-j]->m1s);T2i[k]=i==1?sd[1-j]->m:I(0,0);T2ii[k]=I(0,0);}
+          if(kind==1){E2=add(sub(sc(mul(rho,S),2),sc(T1,3)),T2);E3=add(sub(mul(T1,S),sc(mul(rho,T1),2)),sc(mul(rho,T2),2));E2S=sc(rho,2);E3S=T1;for(int k=0;k<6;k++){iv ir=I(1/rmx,1/rmn);iv ri=sc(mul(T1i[k],ir),.5),rii=sub(sc(mul(T1ii[k],ir),.5),sc(mul(sq(ri),ir),1));E2i[k]=add(sub(sc(mul(S,ri),2),sc(T1i[k],3)),T2i[k]);E2ii[k]=sub(sc(mul(S,rii),2),sc(T1ii[k],3));
+              iv dT=sub(T2,T1),dTi=sub(T2i[k],T1i[k]),dTii=neg(T1ii[k]);E3i[k]=add(mul(S,T1i[k]),sc(add(mul(ri,dT),mul(rho,dTi)),2));E3ii[k]=add(mul(S,T1ii[k]),sc(add(add(mul(rii,dT),sc(mul(ri,dTi),2)),mul(rho,dTii)),2));}}
+          else{iv TT=add(mul(a.m1s,b.m1s),T2);E2=add(sc(sq(S),.25),TT);E3=sc(mul(TT,S),.5);E2S=sc(S,.5);E3S=sc(TT,.5);E2SS=I(.5,.5);double dt=fmax(0,T1.hi-T2.lo);beps=gabs*gabs*dt*dt/(4*P2.lo)*(1+1e-12);for(int k=0;k<6;k++){E2i[k]=add(T1i[k],T2i[k]);E2ii[k]=T1ii[k];E3i[k]=sc(mul(E2i[k],S),.5);E3ii[k]=sc(mul(E2ii[k],S),.5);}}}
+        iv S2=sq(S),S3=I(S0*S0*S0,S1*S1*S1),aA=sc(add(sub(S3,sc(mul(S,E2),2)),E3),s),aB=sc(sub(mul(S,E2),E3),s),aC=sc(E3,s),aD=sub(S2,E2),aE=E2,aF=sub(sc(S,s),wwi); double U[7];
+        for(int k=0;k<6;k++){int j=k/3,i=k%3,d1=j?7+i:1+i,d2=j?10+i:4+i;const Side*me=sd[j],*ot=sd[1-j];
+          iv aAi=sc(add(sc(mul(S,E2i[k]),-2),E3i[k]),s),aBi=sc(sub(mul(S,E2i[k]),E3i[k]),s),aCi=sc(E3i[k],s),aDi=neg(E2i[k]),aEi=E2i[k];
+          iv z=mul(T->f[0][d2],aA);z=add(z,mul(T->f[1][d2],aB));z=add(z,mul(T->f[2][d2],aC));z=add(z,mul(T->f[3][d2],aD));z=add(z,mul(T->f[4][d2],aE));z=add(z,mul(T->f[5][d2],aF));z=add(z,T->f[6][d2]);
+          iv y=mul(T->f[0][d1],aAi);y=add(y,mul(T->f[1][d1],aBi));y=add(y,mul(T->f[2][d1],aCi));y=add(y,mul(T->f[3][d1],aDi));y=add(y,mul(T->f[4][d1],aEi));if(i==0)y=sub(y,mul(T->f[5][d1],ot->w));
+          z=add(z,sc(y,2));z=add(z,mul(P2,E2ii[k]));z=add(z,mul(P3,E3ii[k])); double u=-z.lo;
+          /* - |R| e e' */ iv R2=T->f[7][d2],R1=T->f[7][d1];double Ra=fmax(fabs(Ri.lo),fabs(Ri.hi)),R1a=fmax(fabs(R1.lo),fabs(R1.hi)),R2a=nR>0?fmax(0,-R2.lo):(nR<0?fmax(0,R2.hi):fmax(fabs(R2.lo),fabs(R2.hi)));u+=ot->e.hi*(R2a*me->e.hi+2*R1a*me->ei[i]+Ra*me->eii[i]);
+          if(c1on){iv q=hull(T->f[3][d2],add(T->f[3][d2],sc(T->f[0][d2],s*tmax)));u+=fmax(0,fmax(2*S1*S1*q.hi,tmax>S0?-2*S1*(tmax-S0)*q.lo:0));} /* tau can be > S0 : S(S-tau) in [-S1(tmax-S0), S1^2] */
+          if(c2on){iv gi=add(sub(T->f[0][d1],T->f[1][d1]),T->f[2][d1]),gii=add(sub(T->f[0][d2],T->f[1][d2]),T->f[2][d2]);iv T1s=mul(a.m1s,b.m1s);double rh=(fmax(fabs(T1s.lo),fabs(T1s.hi))/cr+cr)/2,oa=fmax(fabs(ot->m1s.lo),fabs(ot->m1s.hi)),ri=fmax(fabs(me->m1i[i].lo),fabs(me->m1i[i].hi))*oa/(2*cr),rii=fmax(fabs(me->m1ii[i].lo),fabs(me->m1ii[i].hi))*oa/(2*cr);iv q=add(T->f[3][d2],T->f[4][d2]);q=hull(q,add(q,sc(T->f[1][d2],s*tmax)));double gx=(fmax(fabs(gii.lo),fabs(gii.hi))*rh+2*fmax(fabs(gi.lo),fabs(gi.hi))*ri+gabs*rii)/2;u+=fmax(0,fmax(S1*S1*(q.hi+gx),tmax>S0?S1*(tmax-S0)*(gx-q.lo):0));}
+          U[k]=u;}
+        {iv z=sub(I(1.75,1.75),sc(mul(sA,S),6));z=sub(z,sc(D,2));z=add(z,sc(mul(sM,E2S),2));z=sub(z,mul(P2,E2SS));(void)E3S;U[6]=z.hi+(kind==3?fmax(0,-P3.lo)*.375*S1+2*fabs(1.)*0:0);if(kind==3){/* - (P3 e3)_SS with e3 = c S^3, c in {0,1/16} */ }if(c1on)U[6]+=fmax(0,4*fmax(D.hi,D.hi+tmax*sA.hi));if(c2on){iv T1s=mul(a.m1s,b.m1s);double rh=(fmax(fabs(T1s.lo),fabs(T1s.hi))/cr+cr)/2,gx=(g.lo<0&&g.hi>0)||T1s.lo<0?gabs*rh/2:0;U[6]+=fmax(0,2*(fmax(D.hi+E.hi,D.hi+E.hi+tmax*sB.hi)+gx));}} /* +-g X with a fixed sign */
+        /* corner values */
+        double val[128];
+        for(int is=0;is<2;is++){double Sv=is?S1:S0;double S2v=Sv*Sv;
+          #pragma omp simd
+          for(int k=0;k<64;k++){double Av=Fv[0][k],Bv=Fv[1][k],Cv=Fv[2][k],Dv=Fv[3][k],Ev=Fv[4][k],P2v=2-s*(2*Av-Bv)*Sv-Dv+Ev,P3v=s*(Av-Bv+Cv),z=.875*S2v-s*Av*S2v*Sv-Dv*S2v-Fv[5][k]*(s*Sv-ww[k])-Fv[6][k]-fabs(Fv[7][k])*EE[k],pen;
+            if(kind==0){double Zv=q1[k]>0?q1[k]:0,r=Sv/3;for(int it=0;it<9;it++){double r3=Zv/(r*r*r),hp=3-3*r3/r;hp=hp<.05?.05:hp;r-=(3*r+r3-Sv)/hp;r=r<Sv/4?Sv/4:r;}double hh=3*r+Zv/(r*r*r)-Sv,ad=hh>0&&r>Sv/4?2*hh*(r-Sv/4)*(P2v+fabs(P3v)*r):0; /* Newton stays above the root: this bounds what is missing to the maximum */ r=r<rlo?rlo:(r>rhi?rhi:r);double x=ad+P2v*(2*r*Sv-3*r*r+Zv/(r*r))+P3v*(r*r*Sv-2*r*r*r+2*Zv/r);r=rlo;double y=P2v*(2*r*Sv-3*r*r+Zv/(r*r))+P3v*(r*r*Sv-2*r*r*r+2*Zv/r);pen=x>y?x:y;r=rhi;y=P2v*(2*r*Sv-3*r*r+Zv/(r*r))+P3v*(r*r*Sv-2*r*r*r+2*Zv/r);pen=pen>y?pen:y;}
+            else if(kind==1){double r=sqrt(fabs(t1[k]));pen=P2v*(2*r*Sv-3*t1[k]+t2[k])+P3v*(t1[k]*Sv-2*r*t1[k]+2*r*t2[k]);}
+            else if(kind==3)pen=P2v*.375*S2v+(P3v>0?P3v:0)*S2v*Sv/16;
+            else{double Tv=(t1[k]>0?t1[k]:0)+t2[k];pen=P2v*(S2v/4+Tv)+P3v*Tv*Sv/2+beps;}
+            val[is*64+k]=z-pen;}
+          if(c1on||c2on)for(int k=0;k<64;k++){double co=0,Av=Fv[0][k]*s,Bv=Fv[1][k]*s,Dv=Fv[3][k],Q=Dv+Fv[4][k]-fabs(Fv[0][k]-Fv[1][k]+Fv[2][k])*fabs(t1[k]/cr+cr)/4; /* |g||X| >= +-g X for both signs */
+            for(int kk=0;kk<2;kk++){if(kk?!c2on:!c1on)continue;double sl=kk?Bv:Av,d=kk?Q:Dv,fac=kk?Sv:2*Sv;double ts[3]={0,tmax,0};ts[2]=fabs(sl)>1e-12?(Sv-d/sl)/2:0;ts[2]=ts[2]<0?0:(ts[2]>tmax?tmax:ts[2]);for(int j=0;j<3;j++)co=fmin(co,fac*(Sv-ts[j])*(d+sl*ts[j]));}
+            val[is*64+k]+=co;}}
+        double er[7];for(int i=0;i<7;i++)er[i]=wd[i]*wd[i]/8*fmax(0,U[i]); double mn=1e99;for(int k=0;k<128;k++)mn=fmin(mn,val[k]);double tot=0;for(int i=0;i<7;i++)tot+=er[i]; double res=mn-tot;
+        if(res<TOL){ /* use a constraint g>=0 with a constant multiplier */
+          for(int cn=0;cn<4&&res<TOL;cn++){double gv[128],nu[7]={0}; if(cn==0){if(S0>=q4hi)continue;}else if(kind==3)continue;else if(cn==1){if(fam!=1||S0>=4*rmx-zeta)continue;}else if(cn==2){if(fam!=0||S1<=4*rmn)continue;}else if(S1*S1<=(1+lo[0]*lo[0])*(1+lo[3]*lo[3]))continue;
+            for(int is=0;is<2;is++)for(int k=0;k<64;k++){double Sv=is?S1:S0,w1=1+pc[k/8][0]*pc[k/8][0],w2=1+qc[k%8][0]*qc[k%8][0];gv[is*64+k]=cn==0?Sv*Sv*Sv*Sv-256*q1[k]:cn==1?(Sv+zeta)*(Sv+zeta)-16*t1[k]:cn==2?16*t1[k]-Sv*Sv:w1*w2-Sv*Sv;}
+            /* nu_i >= sup(-g_ii) */ if(cn==0){nu[6]=-12*S0*S0;for(int j=0;j<2;j++){const Side*me=j?&b:&a,*ot=j?&a:&b;double z=256*fmax(0,-ot->qs.lo);nu[3*j]=z*me->m.hi;nu[3*j+1]=2*z;nu[3*j+2]=2*z*me->m.hi;}}else if(cn==1){nu[6]=-2;for(int j=0;j<2;j++){double z=16*fmax(0,-(j?a:b).m1s.lo);nu[3*j]=z;nu[3*j+2]=2*z;}}else if(cn==2){nu[6]=2;nu[0]=16*b.m1.hi;nu[2]=32*b.m1.hi;nu[3]=16*a.m1.hi;nu[5]=32*a.m1.hi;}else nu[6]=2;
+            double l=0,h=cn==0?64:8;double bb=res,bm=0;for(int it=0;it<26;it++){double x1=l+(h-l)/3,x2=h-(h-l)/3,f[2];for(int z=0;z<2;z++){double mu=z?x2:x1,m1=1e99;for(int k=0;k<128;k++)m1=fmin(m1,val[k]-mu*gv[k]);for(int i=0;i<7;i++)m1-=wd[i]*wd[i]/8*fmax(0,U[i]+mu*nu[i]);f[z]=m1;if(m1>bb){bb=m1;bm=mu;}}if(bb>=TOL)break;if(f[0]<f[1])l=x1;else h=x2;}
+            if(bb>res){res=bb;for(int k=0;k<128;k++)val[k]-=bm*gv[k];for(int i=0;i<7;i++){U[i]+=bm*nu[i];er[i]=wd[i]*wd[i]/8*fmax(0,U[i]);}}}}
+        if(res>=TOL){okf=1;if(res<worst)worst=res;}
+        else if(res>bestm){bestm=res;double vm=1e99;for(int k=0;k<128;k++)vm=fmin(vm,val[k]);for(int i=0;i<7;i++){double v=0;for(int k=0;k<128;k++){int bit=i<3?8<<i:(i<6?1<<(i-3):64);if(!(k&bit))v=fmax(v,fabs(val[k]-val[k|bit]));}bestsc[i]=er[i]+(vm<TOL?v*.5:v*.02);}} }
+      if(fam<0){if(DBG)continue;if(okf)all3=1;continue;}
+      if(DBG){gmin=fmin(gmin,bestm);continue;}
+      if(!okf&&!DBG&&!c1on&&!c2on&&a.qs.lo>1e-7&&b.qs.lo>1e-7){ /* second way: the slack grows with S from S = 4 sqrt D, so only that surface counts */
+        iv Zs=mul(a.qs,b.qs);double Sa=fmin(S0,4*sqrt(sqrt(Zs.lo))*(1-1e-12)); if(q4hi>S0*.8&&slopeS(&G,Z,T1,T2,4*sqrt(sqrt(Zs.lo))*(1-1e-12),S1,s)>0){(void)Sa;double es[6],v=surfE(T,&a,&b,Fv,ww,q1,EE,&G,Ri,nR,wd,s,es);if(v>=TOL){if(v<worst)worst=v;NSU++;break;}bad=1;surfcut=0;for(int i=1;i<6;i++)if(es[i]>es[surfcut])surfcut=i;break;}}
+      if(!okf){bad=1;if(bestm>-1e98)memcpy(score,bestsc,sizeof score);else for(int i=0;i<7;i++)score[i]=wd[i];} } }
+  if(!bad)return 1;
+  if(surfcut>=0){*cut=surfcut;return 0;} if(S0<.5*S1&&S1>.017){*cut=6;return 0;} /* geometric slices in S */
+  if(q4hi>1.4*S1&&S1>.017){double r1=lo[1]/hi[1],r2=lo[4]/hi[4];if(fmin(r1,r2)<.5){*cut=r1<r2?1:4;return 0;}} /* most of the box is infeasible (S < 4 sqrt D): shrink m */
+  if(c->dep%9==8)for(int i=0;i<7;i++)score[i]=wd[i]*(i==6?.5:i%3==1?2:1); *cut=0;for(int i=1;i<7;i++)if(score[i]>score[*cut])*cut=i;return 0;}
+/* inside the neighbourhood of the words: the slack grows with S from S = 4 sqrt D (both poles, both families) up to SB, falls with S from SL to Smax at pole +, and no correction is active */
+static int cellL(const Cell*c,const Tab*T,int which,int*cut){ const double*lo=c->lo,*hi=c->hi;double wd[7];for(int i=0;i<7;i++)wd[i]=hi[i]-lo[i]; if(outside(lo,hi)||outside(lo+3,hi+3))return 1; double S0=lo[6],S1=hi[6];Side a,b;side(lo,hi,&a);side(lo+3,hi+3,&b); if(a.xi.lo>RLx||b.xi.lo>RLx)return 1; iv Z=mul(a.q,b.q);double q4lo=4*sqrt(sqrt(Z.lo));if(S1<q4lo*(1-1e-12))return 1;if(S0>sqrt((1+hi[0]*hi[0])*(1+hi[3]*hi[3]))*(1+1e-12))return 1;
+  iv S=I(S0,S1),A=T->f[0][0],B=T->f[1][0],C=T->f[2][0],D=T->f[3][0],E=T->f[4][0],Fi=T->f[5][0],Ri=T->f[7][0],T1=mul(a.m1,b.m1),T2=mul(a.m,b.m),TT=add(T1,T2),g=add(sub(A,B),C),M2=sub(sc(A,2),B); double rmx=sqrt(T1.hi),rmn=sqrt(T1.lo),gabs=fmax(fabs(g.lo),fabs(g.hi)),mar=Ri.lo;
+  for(int ps=0;ps<2;ps++){double s=ps?-1:1;if(which==1&&ps)continue;iv sA=sc(A,s),sB=sc(B,s),sM=sc(M2,s),P3=sc(g,s),P2=add(sub(I(2,2),mul(sM,S)),sub(E,D)); mar=fmin(mar,P2.lo-gabs*S1-1e-3);mar=fmin(mar,fmin(D.lo,D.lo+S1*sA.lo));double Q=D.lo+E.lo-gabs*rmx/2;mar=fmin(mar,fmin(Q,Q+S1*sB.lo)); if(P2.lo<=0)break;
+    iv base=sub(sub(sub(sc(S,1.75),sc(mul(sA,sq(S)),3)),sc(mul(D,S),2)),sc(Fi,s)); double dt=fmax(0,T1.hi-T2.lo),ex=gabs*gabs*dt*dt/(4*P2.lo*P2.lo)*fmax(fabs(sM.lo),fabs(sM.hi)); iv sb=sub(sub(add(base,mul(sM,add(sc(sq(S),.25),TT))),mul(P2,sc(S,.5))),mul(P3,sc(TT,.5)));
+    if(which==0){double rhi=fmin(rmx,S1>q4lo?rootr(S1,Z.lo)*(1+1e-9):S1/4),rlo=fmin(rhi,sqrt(sqrt(Z.lo)));iv r=I(rlo,rhi),E2=I(6*sqrt(Z.lo),.375*S1*S1);iv sa=sub(sub(add(base,mul(sM,E2)),sc(mul(P2,r),2)),mul(P3,sq(r)));mar=fmin(mar,sa.lo);double zeta=P3.lo<0?-P3.lo*T1.hi/P2.lo:0;if(S1>4*rmn-zeta)mar=fmin(mar,sb.lo-ex);}
+    else mar=fmin(mar,-(sb.hi+ex)); }
+  if(mar>1e-6){if(mar<worst)worst=mar;return 1;} double k[7]={1,2,1,1,2,1,.7},v=-1;for(int i=0;i<7;i++)if(wd[i]*k[i]>v){v=wd[i]*k[i];*cut=i;}return 0;}
+static double VR=1/24.; static __thread long NC,NTB_; static __thread double TEND; static __thread Cell BADC; static __thread int BADP;
+static int process(const Cell*c0,const Tab*T,double vol,int same,int lev){ static __thread Base BP[12],BQ[12]; Cell st[400];int sp=0;st[sp++]=*c0;
+  while(sp){Cell c=st[--sp];int d=0,fp=0;NC++;if(same&&c.lo[0]>=c.hi[3])continue;
+    double v=1;for(int i=0;i<6;i++)v*=c.hi[i]-c.lo[i]; if(v<vol*VR&&lev<11&&!(outside(c.lo,c.hi)||outside(c.lo+3,c.hi+3))){Base*P=&BP[lev],*Q=&BQ[lev];for(int i=0;i<3;i++){P->lo[i]=c.lo[i];P->hi[i]=c.hi[i];Q->lo[i]=c.lo[3+i];Q->hi[i]=c.hi[3+i];} if(cell(&c,T,&d,&fp))continue; mkbase(P);mkbase(Q);Tab*N=malloc(sizeof(Tab));mktab(P,Q,N);NTB_++;int k=process(&c,N,v,same,lev+1);free(N);if(!k)return 0;continue;}
+    if(cell(&c,T,&d,&fp))continue; if(c.dep>=110||sp>396||((NC&255)==0&&omp_get_wtime()>TEND)){BADC=c;BADP=fp;return 0;}
+    Cell u=c,w=c;u.dep++;w.dep++;u.fp=w.fp=fp;u.hi[d]=w.lo[d]=(c.lo[d]+c.hi[d])/2;st[sp++]=u;st[sp++]=w;}
+  return 1;}
+int main(int argc,char**argv){ /* bulk coef.txt pairlist(from,step) seconds_per_pair hardfile */
+  sinit();FILE*f=fopen(argv[1],"r");if(fscanf(f,"%lf %lf %lf %lf",&RLw,&RLx,&SB,&SL)!=4)return 1;off[0]=0;for(int n=0;n<8;n++){if(fscanf(f,"%d",&nf[n])!=1)return 1;off[n+1]=off[n]+nf[n];for(int i=0;i<nf[n];i++)if(fscanf(f,"%d %d %d",&fa[n][i],&fb[n][i],&fi[n][i])!=3)return 1;for(int i=0;i<nf[n];i++)for(int j=0;j<nf[n];j++)if(fscanf(f,"%lf",&M[n][i][j])!=1)return 1;}fclose(f);NTOT=off[8];
+  if(argc>2&&(argv[2][0]=='D'||argv[2][0]=='E')){ /* lower bounds for boxes read from stdin: 7 centres, half width ; E: the bound on the surface S = 4 sqrt D */ DBG=argv[2][0]=='E'?3:1;TOL=1e9;double x[7],hh;while(scanf("%lf %lf %lf %lf %lf %lf %lf %lf",x,x+1,x+2,x+3,x+4,x+5,x+6,&hh)==8){Cell c;Base P,Q;double k[7]={1,.5,1,1,.5,1,1};for(int i=0;i<7;i++){c.lo[i]=x[i]-hh*k[i];c.hi[i]=x[i]+hh*k[i];}c.dep=0;c.fp=0;for(int i=0;i<3;i++){P.lo[i]=c.lo[i];P.hi[i]=c.hi[i];Q.lo[i]=c.lo[3+i];Q.hi[i]=c.hi[3+i];}P.T=Q.T=0;mkbase(&P);mkbase(&Q);Tab T;mktab(&P,&Q,&T);int d=0,fp=0;gmin=1e9;int k0=cell(&c,&T,&d,&fp);printf("%d %.9g\n",k0,gmin);free(P.T);free(Q.T);}return 0;}
+  if(argc>2&&argv[2][0]=='C'){ /* debug one cell */ Cell c;double r=atof(argv[10]);Base P,Q;for(int i=0;i<7;i++){double x=atof(argv[3+i]);c.lo[i]=x-r;c.hi[i]=x+r;}c.dep=0;c.fp=0;for(int i=0;i<3;i++){P.lo[i]=c.lo[i];P.hi[i]=c.hi[i];Q.lo[i]=c.lo[3+i];Q.hi[i]=c.hi[3+i];}P.T=Q.T=0;mkbase(&P);mkbase(&Q);Tab T;mktab(&P,&Q,&T);int d=0,fp=0;int k=cell(&c,&T,&d,&fp);printf("ok %d cut %d pole %d worst %.3e\n",k,d,fp,worst);return 0;}
+  if(argc>2&&argv[2][0]=='L'){ /* slopes near the words, on a grid of small base boxes */ int G=argc>3?atoi(argv[3]):3;long tot=0;int fail=0;double mP=PP(W0-RLw)/2,mm=PP(W0+RLw)/2-RLx;Base*B=malloc(4096*sizeof(Base));int nb=0;for(int i=0;i<G;i++)for(int j=0;j<G;j++)for(int k=0;k<2*G;k++){Base x;x.T=0;x.lo[0]=W0-RLw+2*RLw*i/G;x.hi[0]=W0-RLw+2*RLw*(i+1)/G;x.lo[1]=mm+(mP-mm)*j/G;x.hi[1]=mm+(mP-mm)*(j+1)/G;x.lo[2]=-1.1*RLx+2.2*RLx*k/(2*G);x.hi[2]=-1.1*RLx+2.2*RLx*(k+1)/(2*G);if(!outside(x.lo,x.hi)){mkbase(&x);B[nb++]=x;}}
+    double least=1e9;
+    #pragma omp parallel for schedule(dynamic) reduction(+:tot,fail) reduction(min:least)
+    for(int i=0;i<nb;i++)for(int j=i;j<nb;j++){Tab T;mktab(&B[i],&B[j],&T);for(int k=0;k<2;k++){Cell st[200];int sp=0;Cell c;for(int l=0;l<3;l++){c.lo[l]=B[i].lo[l];c.hi[l]=B[i].hi[l];c.lo[3+l]=B[j].lo[l];c.hi[3+l]=B[j].hi[l];}c.lo[6]=k?SL:0;c.hi[6]=k?2:SB;c.dep=0;st[sp++]=c;worst=1e9;long tt=0;while(sp){Cell q=st[--sp];int d=0;tt++;if(cellL(&q,&T,k,&d))continue;if(q.dep>60||sp>190||tt>200000){fail++;break;}Cell u=q,v=q;u.dep++;v.dep++;u.hi[d]=v.lo[d]=(q.lo[d]+q.hi[d])/2;st[sp++]=u;st[sp++]=v;}tot+=tt;least=fmin(least,worst);}}
+    printf("%s slopes near the words: base boxes %d cells %ld failed %d least %.1e\n",fail?"OPEN":"PROVED",nb,tot,fail,least);return 0;}
+  int from=argv[2][0]=='@'?0:atoi(argv[2]),step=atoi(argv[3]);double TL=atof(argv[4]);FILE*hf=argc>5?fopen(argv[5],"w"):0; int nw=16,nm=8,nd=17;static Base B[4096];int nb=0;for(int i=0;i<nw;i++)for(int j=0;j<nm;j++)for(int k=0;k<nd;k++){Base x;x.T=0;x.lo[0]=i/16.;x.hi[0]=(i+1)/16.;x.lo[1]=j/32.;x.hi[1]=(j+1)/32.;x.lo[2]=-.4375+k/16.;x.hi[2]=x.lo[2]+1/16.;if(!outside(x.lo,x.hi))B[nb++]=x;}
+  #pragma omp parallel for schedule(dynamic)
+  for(int i=0;i<nb;i++)mkbase(&B[i]);
+  if(getenv("VR"))VR=atof(getenv("VR"));long np=(long)nb*(nb+1)/2,tabs=0,done=0,okp=0,cells=0,openp=0;double t0=omp_get_wtime(),least=1e9; static int pi[2000000],pj[2000000];long n=0;for(int i=0;i<nb;i++)for(int j=i;j<nb;j++){pi[n]=i;pj[n]=j;n++;} static int id[2000000];for(long q=0;q<np;q++)id[q]=q; if(argv[2][0]=='@'){FILE*g=fopen(argv[2]+1,"r");np=0;while(fscanf(g,"%d",&id[np])==1)np++;fclose(g);} if(argv[2][0]=='@'&&step==0){/* near-diagonal pairs only */ np=0;long q=0;for(int i=0;i<nb;i++)for(int j=i;j<nb;j++,q++){double z=0;for(int l=0;l<3;l++)z=fmax(z,fabs(B[i].lo[l]-B[j].lo[l])/(l==1?1/32.:1/16.));if(z<1.5)id[np++]=q;}step=1;} if(argc>6)printf("base boxes %d pairs %ld\n",nb,np);
+  #pragma omp parallel for schedule(dynamic,1) reduction(+:done,okp,cells,openp,tabs) reduction(min:least)
+  for(long q_=from;q_<np;q_+=step){long q=id[q_];int i=pi[q],j=pj[q];Tab T;mktab(&B[i],&B[j],&T);long tot=0;int opn=0;worst=1e9;NC=0;NTB_=0;TEND=omp_get_wtime()+TL;double vol=1;for(int l=0;l<3;l++)vol*=(B[i].hi[l]-B[i].lo[l])*(B[j].hi[l]-B[j].lo[l]);
+    for(int k=0;k<8&&!opn;k++){Cell c;for(int l=0;l<3;l++){c.lo[l]=B[i].lo[l];c.hi[l]=B[i].hi[l];c.lo[3+l]=B[j].lo[l];c.hi[3+l]=B[j].hi[l];}c.lo[6]=k/4.;c.hi[6]=(k+1)/4.;c.dep=0;c.fp=0;
+      if(!process(&c,&T,vol,i==j,0)){opn=1;if(hf){
+          #pragma omp critical
+          fprintf(hf,"%d %.9g %.9g %.9g %.9g %.9g %.9g %.9g %d %ld\n",BADP?-1:1,(BADC.lo[0]+BADC.hi[0])/2,(BADC.lo[1]+BADC.hi[1])/2,(BADC.lo[2]+BADC.hi[2])/2,(BADC.lo[3]+BADC.hi[3])/2,(BADC.lo[4]+BADC.hi[4])/2,(BADC.lo[5]+BADC.hi[5])/2,(BADC.lo[6]+BADC.hi[6])/2,BADC.dep,q);}}}
+    tot=NC;tabs+=NTB_;done++;cells+=tot;if(argc>6){static long pd=0;long v;
+    #pragma omp atomic capture
+    v=++pd;
+    if(v%4000==0){
+    #pragma omp critical
+    {fprintf(stderr,"  %ld of %ld pairs, %.0f s\n",v,(np-from+step-1)/step,omp_get_wtime()-t0);fflush(stderr);}}}if(opn)openp++;else okp++;least=fmin(least,worst);}
+  printf("pairs done %ld proved %ld open %ld cells %ld tables %ld least %.1e time %.0f\n",done,okp,openp,cells,tabs,least,omp_get_wtime()-t0);return 0;}
