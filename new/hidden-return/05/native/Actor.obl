@@ -1,0 +1,17 @@
+# K is the same actual actor at both ports. X and Y are private target bits.
+model Actor { case 8 }
+read k = [0,0,0,0,1,1,1,1]
+read x = [0,0,1,1,0,0,1,1]
+read y = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read a = other(x,k)
+read b = other(y,k)
+read d = other(a,b)
+read raw = other(x,y)
+prove force(one,1,other(d,raw),0)
+prove force(one,1,other(other(a,k),x),0)
+prove force(one,1,other(other(b,k),y),0)
+refute covers(a,b)
+refute covers([a,b],k)
+prove covers([x,a],k)
+prove covers([a,raw],b)

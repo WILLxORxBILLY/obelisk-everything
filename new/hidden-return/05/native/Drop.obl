@@ -1,0 +1,18 @@
+# low / high at consecutive dates. f or g must cover a drop.
+model Drop { case 16 }
+read x = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read f = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read g = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read drop = change(x,other(one,y))
+read none = change(other(one,f),other(one,g))
+read bad = change(drop,none)
+read ok = other(one,bad)
+read liveDrop = change(drop,ok)
+prove force(liveDrop,1,none,0)
+prove force(bad,1,x,1)
+prove force(bad,1,y,0)
+refute covers([x,y],ok)
+refute covers([f,g],ok)
+prove covers([drop,none],ok)

@@ -1,0 +1,17 @@
+# x and y are Boolean colors. The witness chooses x or y by s.
+model Choice { case 8 }
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read s = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read zero = other(x,x)
+read diff = other(x,y)
+read z = other(x,change(s,diff))
+read wrong = change(other(z,x),other(z,y))
+read same = other(one,diff)
+prove force(one,1,wrong,0)
+prove force(same,1,other(x,z),0)
+prove force(s,0,other(z,x),0)
+prove force(s,1,other(z,y),0)
+refute covers([x,y],z)
+prove covers([x,y,s],z)
