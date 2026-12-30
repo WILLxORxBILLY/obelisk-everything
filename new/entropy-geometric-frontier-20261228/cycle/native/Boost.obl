@@ -1,0 +1,45 @@
+# Full table of the two-turn addition. a and b are mutually silent.
+model Boost {
+ port [a,b,u,v]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+c = other(a,b)
+z0 = other(a,a)
+z1 = a
+z2 = b
+z3 = c
+z4 = u
+z5 = other(u,a)
+z6 = other(u,b)
+z7 = other(u,c)
+z8 = v
+z9 = other(v,a)
+z10 = other(v,b)
+z11 = other(v,c)
+z12 = other(u,v)
+z13 = other(z12,a)
+z14 = other(z12,b)
+z15 = other(z12,c)
+case bank = [z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15]
+case post = [turn(c,turn(b,z0)),turn(c,turn(b,z1)),turn(c,turn(b,z2)),turn(c,turn(b,z3)),turn(c,turn(b,z4)),turn(c,turn(b,z5)),turn(c,turn(b,z6)),turn(c,turn(b,z7)),turn(c,turn(b,z8)),turn(c,turn(b,z9)),turn(c,turn(b,z10)),turn(c,turn(b,z11)),turn(c,turn(b,z12)),turn(c,turn(b,z13)),turn(c,turn(b,z14)),turn(c,turn(b,z15))]
+read x = compare(a,bank)
+read y = compare(b,bank)
+read r = compare(u,bank)
+read l = compare(v,bank)
+read xp = compare(a,post)
+read yp = compare(b,post)
+read rp = compare(u,post)
+read lp = compare(v,post)
+read zero = other(x,x)
+read dr = other(r,rp)
+read dl = other(l,lp)
+prove force(zero,0,other(x,xp),0)
+prove force(zero,0,other(y,yp),0)
+prove force(zero,0,other(other(x,y),dr),0)
+prove force(zero,0,other(x,dl),0)
+prove force(x,0,other(y,dr),0)
+prove force(x,1,other(y,dr),1)
+refute covers([y],dr)
+refute covers([r,l,y],rp)
+prove derive([dr,dl],y)
+prove perp([rp,lp,xp,yp])

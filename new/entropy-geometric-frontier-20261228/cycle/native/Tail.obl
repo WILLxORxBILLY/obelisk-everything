@@ -1,0 +1,40 @@
+# One stored derivative at the end of the chain.
+model Tail {
+ port [f,p,e,s,h,t]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+b = other(s,t)
+c = other(b,f)
+z0 = b
+z1 = other(b,e)
+z2 = other(b,h)
+z3 = other(z1,h)
+z4 = other(b,f)
+z5 = other(z1,f)
+z6 = other(z2,f)
+z7 = other(z3,f)
+case bank = [z0,z1,z2,z3,z4,z5,z6,z7]
+case post = [turn(h,turn(c,turn(b,z0))),turn(h,turn(c,turn(b,z1))),turn(h,turn(c,turn(b,z2))),turn(h,turn(c,turn(b,z3))),turn(h,turn(c,turn(b,z4))),turn(h,turn(c,turn(b,z5))),turn(h,turn(c,turn(b,z6))),turn(h,turn(c,turn(b,z7)))]
+read n = compare(s,bank)
+read g = compare(t,bank)
+read saved = compare(p,bank)
+read top = compare(b,bank)
+read np = compare(s,post)
+read gp = compare(t,post)
+read savedp = compare(p,post)
+read topp = compare(b,post)
+read public = compare(e,post)
+read privateBit = compare(h,post)
+read clean = compare(f,post)
+read zero = other(n,n)
+prove force(zero,0,other(np,n),0)
+prove force(zero,0,other(gp,g),1)
+prove force(zero,0,other(top,topp),1)
+prove force(zero,0,other(other(savedp,saved),top),0)
+prove force(zero,0,public,1)
+prove force(zero,0,privateBit,1)
+prove force(zero,0,clean,0)
+refute covers([saved,n],savedp)
+refute covers([saved,g],savedp)
+prove derive([n,g],top)
+prove perp([np,gp,savedp])
