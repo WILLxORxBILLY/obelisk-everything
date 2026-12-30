@@ -11,7 +11,8 @@ where S is the start. D is the group of the steps d: whole numbers for a row, pa
 2. `same_shape`: at every depth that reach is one number times the start's, the same number for all directions.
 3. `round`: on the net of k dimensions made of straight steps the reach is alike in every direction, slanting ones too: it depends on the length of the direction only, by the rule of Pythagoras.
 4. `doubles`: the mean square of the reach at least doubles from one beat to the next.
-5 to 7. `gap`, `same_wave`, `square_law`: what waves over the net see of the counts (step 158). -/
+5 to 7. `gap`, `same_wave`, `square_law`: what waves over the net see of the counts (step 158).
+8 to 10. `dies`, `local_law`, `one_more_direction`: along a line of made things (step 160). -/
 open AddMonoidAlgebra Finsupp
 namespace RoundByCounting
 set_option linter.unusedSectionVars false
@@ -147,6 +148,39 @@ theorem square_law {B R : Type*} [CommRing B] [Algebra ℝ B] [CommRing R] [Alge
     conv_lhs => rw [h]
     rw [map_add, map_smul, map_smul, map_sub, map_mul, AlgHom.commutes, Algebra.smul_def, two_smul]; ring
   linear_combination (-8) * k v + 8 * k w
+/-! ## Lines (CHAIN step 160)
+A line is a row of things, each made from the one before and some other made thing, first or second. One step more: L (n + 1) = 4 P · L n, for the new partner may be fired at either end of the thing
+and in either order. (Lines whose two ends meet are let through here.) -/
+section Lines
+variable {B : Type*} [CommRing B] [Algebra ℝ B]
+/-- the lines of n steps that begin with what is in A -/
+def line (P A : B) : ℕ → B
+  | 0 => A
+  | n + 1 => 4 * P * line P A n
+theorem line_eq (P A : B) (n : ℕ) : line P A n = (4 * P) ^ n * A := by
+  induction n with
+  | zero => simp [line]
+  | succ n ih => show 4 * P * line P A n = _; rw [ih, pow_succ]; ring
+/-- **8. A wave dies along a line by the part e at each step.** -/
+theorem dies {R : Type*} [CommRing R] [Algebra ℝ R] (w : B →ₐ[ℝ] R) (P A : B) (n : ℕ) : w (line P A n) = (1 - (1 - 4 * w P)) ^ n * w A := by
+  have h4 : w (4 : B) = 4 := map_ofNat w 4
+  rw [line_eq, map_mul, map_pow, map_mul, h4]; ring
+/-- **9. The local law.** A step may be of any length, for P joins places at any distance. Yet the change of the change from step to step is given by the start alone, that is, by next neighbours:
+it is (1 + 16 C) L n − 8 t S · L n. Here S · L adds up L over the next neighbours. -/
+theorem local_law (P S : B) (t C : ℝ) (h : P = t • S + (2 : ℝ) • (P * P - algebraMap ℝ B C)) (A : B) (n : ℕ) :
+    line P A (n + 2) - 2 * line P A (n + 1) + line P A n = algebraMap ℝ B (1 + 16 * C) * line P A n - 8 * algebraMap ℝ B t * (S * line P A n) := by
+  have k : P = algebraMap ℝ B t * S + 2 * (P * P - algebraMap ℝ B C) := by
+    conv_lhs => rw [h]
+    rw [Algebra.smul_def, two_smul]; ring
+  have e : line P A (n + 2) = 4 * P * (4 * P * line P A n) := rfl
+  have e' : line P A (n + 1) = 4 * P * line P A n := rfl
+  rw [e, e', map_add, map_one, map_mul, map_ofNat]
+  linear_combination (-8 * line P A n) * k
+/-- **10.** With s₀ what the longest wave makes of S and e₀² = 1 + 16 C − 8 t s₀: (the change of the change with depth) + 8 t (neighbours less itself) = e₀² (itself). At the edge e₀ is 0. -/
+theorem one_more_direction (P S : B) (t C s₀ : ℝ) (h : P = t • S + (2 : ℝ) • (P * P - algebraMap ℝ B C)) (A : B) (n : ℕ) :
+    (line P A (n + 2) - 2 * line P A (n + 1) + line P A n) + 8 * algebraMap ℝ B t * (S * line P A n - algebraMap ℝ B s₀ * line P A n) = algebraMap ℝ B (1 + 16 * C - 8 * t * s₀) * line P A n := by
+  rw [local_law P S t C h]; simp only [map_sub, map_add, map_mul, map_one, map_ofNat]; ring
+end Lines
 end RoundByCounting
 #print axioms RoundByCounting.reach
 #print axioms RoundByCounting.same_shape
@@ -155,3 +189,6 @@ end RoundByCounting
 #print axioms RoundByCounting.gap
 #print axioms RoundByCounting.same_wave
 #print axioms RoundByCounting.square_law
+#print axioms RoundByCounting.dies
+#print axioms RoundByCounting.local_law
+#print axioms RoundByCounting.one_more_direction

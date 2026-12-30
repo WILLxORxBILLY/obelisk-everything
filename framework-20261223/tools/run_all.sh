@@ -19,7 +19,7 @@ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId C
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
 done
-for f in ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan ShapeScan NoneFavouredScan EveryFrameScan MemoryScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings OneWeightScan NeitherSignScan WhatKeepsALeadScan HowReadilyScan InRoundsScan OutsideClockScan EachRunAlikeScan NoNextScan RoundByCountingScan SquareLawScan; do
+for f in ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan ShapeScan NoneFavouredScan EveryFrameScan MemoryScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings OneWeightScan NeitherSignScan WhatKeepsALeadScan HowReadilyScan InRoundsScan OutsideClockScan EachRunAlikeScan NoNextScan RoundByCountingScan SquareLawScan DepthScan; do
   out=$(python3 -I "$FW/checks/$f.py" 2>&1); rc=$?; msg=$(echo "$out" | tail -1)
   # some scans print numbers that the chain uses, so the output must also match the saved log
   if [ $rc = 0 ] && [ "$out" != "$(cat "$FW/checks/$f.log")" ]; then rc=1; msg="output differs from the saved log"; fi
