@@ -636,11 +636,14 @@ Billy, Dec 30: "figure it out by following pure math and logic". Step 176.
 **Report.**
 1. *Forced:* nothing tells them apart, so all go or none does. One was performed (decision 1). So all go. [Lean: `performed_now`, no axioms; `so_rounds`]
 2. *By another road, with no premise on rules:* any two runs that leave nothing out make the same things, and the only order in the things is "a part before the whole". [Lean: `same_things`, `before_is_part`] Any other order is rounds with waits put in, and no thing records a wait. [Lean: `no_sooner`]
-3. *The beat is a thing's depth,* the least count that puts it after its makers. [Lean: `least_clock`]
+3. *Depth is a count, not a time.* It is the least one that puts a thing after its makers [Lean: `least_clock`], but size is another [Lean: `two_clocks`, Lincoln session]. A moment that all things share is supplied, if one wants it. With nothing waiting it can only be the depth, and that is rounds.
 4. *My own error in this.* P1 and P2 were about what is performed. In step 93 I read P2 as what is allowed. The gap I then asked Billy about was one I had made.
 5. *Where it can be pressed:* point 1 takes "only those two" as true at each moment, not only of the whole run. Point 2 does not need that.
 
-**Outcome.** Force. The bare frame has no chance, no choice and no schedule: the start fixes everything.
+6. *Corrected by the Lincoln session, Dec 30:* I had concluded "rounds are forced". Between two things of which neither is a part of the other there is no before or after, so rounds say more than the things do.
+7. *A consequence I had missed:* "all kinds end equally common" (Run S) holds counted by depth. Counted by size it does not hold. [scan: `TwoCountsScan.py`]
+
+**Outcome.** Force: as soon as both are there. The bare frame has no chance, no choice, no schedule and no shared moment: the start fixes everything.
 
 ---
 
