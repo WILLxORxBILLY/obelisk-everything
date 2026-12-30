@@ -524,7 +524,7 @@ Billy, Dec 29: "keep going". Step 132.
 2. *Forced, every frame, for the growth law of large starts:* differences between two kinds that are other die out, only even proportions last, and all kinds that hang together end up even. [Lean: `differences_die`, `only_balance`, `Together.even`] That large starts follow the law is Kurtz's theorem, cited.
 3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
 4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
-5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
+5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever on one pair and its copies. In every other frame they even out in rounds too (step 148). [scan: `NoneFavouredScan.py`]
 6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
 
 **Outcome.** Force, given equal chance. Complete on one pair, in part for more.
@@ -570,7 +570,7 @@ Runs O, P and Q supply that every ready comparison is as likely as any other. Th
 **Report.**
 1. *Forced:* with decisions 3 (no names) and 4 (meanings), no ready comparison is more likely than another. [Lean: `even_odds` in `HowReadily.lean`, with turns by any meaning; `no_favourite` in `EqualOdds.lean`, with turns by kinds that are there, where all hangs together]
 2. *Said with care:* the chance itself does depend on how many are ready, for each of k has 1/k. What depends on the two only is the odds of one against another.
-3. *So Runs O, P and Q now stand on Billy's decisions,* and on this: that chance picks at all, and one at a time. That stays supplied. In rounds, all at once, there is no balance (Run O).
+3. *So Runs O, P and Q now stand on Billy's decisions,* and on this: that chance picks at all, and one at a time. That stays supplied. In rounds, all at once, there is no balance on one pair and its copies; every other frame evens out in rounds too (step 148, the Pusey session's).
 4. *What it excludes in the bare frame:* favouring the rare, the new, or what has waited long. A formulation may still add such a rule.
 
 **Outcome.** Force, given that chance picks.
