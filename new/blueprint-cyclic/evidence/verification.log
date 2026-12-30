@@ -1,0 +1,63 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Phase exact native columns reproduced
+Cycle exact native columns reproduced
+Dispatch exact native columns reproduced
+Return exact native columns reproduced
+Pack exact native columns reproduced
+Unpack exact native columns reproduced
+Separate exact native columns reproduced
+Couple exact native columns reproduced
+Pack       24 rows  11 judgments  5 refutations
+Unpack     60 rows   9 judgments  1 refutations
+Separate    9 rows   8 judgments  3 refutations
+Couple      4 rows  12 judgments  1 refutations
+Undo accepted exactly 21/60 inputs, rejecting 3 padding digits and 36 wrong endpoints.
+Reversed 35 legal reset words from fresh starts at stages 0, 1 and 2.
+Coupled turn gives identical separate margins and disjoint joint supports.
+Verified 19 controllers, sparse primal/dual equalities, growth regimes, radix neighbors and least vectors.
+Bounded, critical, exponential and degrees 1 through 5 checked at 257 horizons.
+Integer lower bound controls: 13850 residue cases and 29791 positive row triples.
+Scaling coordinates and 256-target conditional ledger checked.
+   Compiling blueprint-cyclic v0.1.0 (/workspace/obelisk-everything/new/blueprint-cyclic)
+    Finished `release` profile [optimized] target(s) in 11.29s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-cyclic/target/release/deps/blueprint_cyclic-645f98e909502bf9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/workspace/scratch/dec21-cyclic/target/release/deps/blueprint_cyclic-de39883da5da5258)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/controller.rs (/workspace/scratch/dec21-cyclic/target/release/deps/controller-8189fb51c7d0426a)
+
+running 4 tests
+test inadmissible ... ok
+test old_differential ... ok
+test rounding_is_not_closure ... ok
+test tight ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+   Doc-tests blueprint_cyclic
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Rust controller proofs, 19 cases and conditional reuse reproduced. Timings remeasured.
+Dual 8 Lean axiom reports reproduced
+Residues 6 Lean axiom reports reproduced
+Couple 12 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Pack 11 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Separate 8 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Unpack 9 raw judgments reproduced, missing import confirmed, adjusted proof checked
+9 SVGs and self-contained HTML reproduced
+PASS · offline · 6 widths, 9 plates, 20 rounding cases, 786432 controller/radix checks, 24 Pack and 60 Unpack rows, 16 population and 6 cycle ledgers, 257 horizons, 13 timing rows
+PASS

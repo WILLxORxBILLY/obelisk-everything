@@ -19,7 +19,7 @@ def verify(page):
     html=(HERE/'index.html').read_text()
     assert '@@' not in html
     plates=sorted(HERE.glob('*.svg'))
-    assert len(plates)==8
+    assert len(plates)==9
     for svg in plates:
         img=svg.read_text().strip()
         assert img in html and ET.fromstring(img).tag.endswith('svg')
@@ -163,6 +163,9 @@ def verify(page):
             assert loc('#values td:last-child').all_text_contents()==[
                 f'{int(n):,}' for key,n in row.items() if key not in ['k','radix']]
             assert loc('.cursor[x1="'+str(62+(k-2)*20)+'"]').count()==4
+    for x in range(256,276):
+        loc('#trialX').fill(str(x))
+        assert loc('#trialAnswer').text_content().startswith('Fails' if x%5==2 else 'Fits')
     assert not errors,errors
 
 
@@ -171,6 +174,6 @@ if __name__=='__main__':
         b=pw.chromium.launch(executable_path=shutil.which('chromium'))
         verify(b.new_page(offline=True))
         b.close()
-    print('PASS · offline · 6 widths, 8 plates, 786432 controller/radix checks, '
+    print('PASS · offline · 6 widths, 9 plates, 20 rounding cases, 786432 controller/radix checks, '
           '24 Pack and 60 Unpack rows, 16 population and 6 cycle ledgers, '
           '257 horizons, 13 timing rows')

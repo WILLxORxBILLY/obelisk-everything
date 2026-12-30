@@ -149,12 +149,32 @@ def plot(rows,title,axis,series):
     return svg(474,394,title,body)
 
 
+def integer():
+    s=label(22,31,'The whole-copy test',20,INK,'start',True)
+    s+=label(22,56,'Five consecutive proposed capacities',14,GRAY,'start')
+    for j in range(5):
+        x=256+j
+        a=(x*250+255)//256
+        b=(a+4)//5
+        w=5*b+3
+        for i,v in enumerate([x,a,b,w]):
+            at=132+j*69
+            s+=box(at-31,78+48*i,62,39,(MINT if x>=w else PEACH) if i==3 else LIGHT)
+            s+=label(at,103+48*i,v,15,(TEAL if x>=w else RED) if i==3 else INK,'middle',True)
+        s+=label(at,291,'fits' if x>=w else 'fails',14,TEAL if x>=w else RED,'middle',True)
+    for j,name in enumerate(['X','a','b','5b + 3']):
+        s+=label(23,103+48*j,name,15,GRAY,'start',True)
+    s+=box(20,310,432,58,PEACH)
+    s+=label(236,334,'257 needs at least 258 copies.',16,RED,'middle',True)
+    s+=label(236,353,'The other four proposed values fit.',14,RED)
+    return svg(474,389,'A single failed residue in five capacities',s)
+
 def build():
     with (HERE.parent/'evidence'/'scaling.csv').open() as f:
         rows=[{k:int(v) for k,v in row.items()} for row in csv.DictReader(f)]
     assert [r['k'] for r in rows]==[2,3,4,5,6,7,8,10,12,14,16,18,20]
     assert all(r['radix']==2 for r in rows)
-    plates={'critical':hero(),'packing':packing(),'correlation':circulation(),'growth':growth_table()}
+    plates={'integer':integer(),'critical':hero(),'packing':packing(),'correlation':circulation(),'growth':growth_table()}
     for slug,title,axis,series in [
        ('rounds','Iterations and capacity','Count',[('naive_rounds','Naive rounds'),('least_max','Largest capacity')]),
        ('bits','Storage and graph size','Count',[('states','States'),('least_bits','Capacity bits')]),

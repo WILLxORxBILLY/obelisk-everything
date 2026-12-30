@@ -169,7 +169,7 @@ section,.hero{padding-block:16px}
 <body>
 <header id="top">
 <div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path fill="#00685d" d="M14 0 24 8 14 32 4 8Z"/><path fill="#132f34" d="M14 0v32L4 8Z"/><path fill="#94dfc2" d="m14 0 10 8-10 5Z"/></svg>Obelisk <span>Cyclic controllers</span></div>
-<nav aria-label="Sections"><a href="#check">Decide</a><a href="#pack">Run</a><a href="#scale">Growth</a><a href="#reuse">Reuse</a><a href="#timings">Costs</a></nav>
+<nav aria-label="Sections"><a href="#check">Decide</a><a href="#pack">Run</a><a href="#scale">Growth</a><a href="#reuse">Reuse</a><a href="#timings">Costs</a><a href="#integer">Integers</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -338,6 +338,23 @@ section,.hero{padding-block:16px}
 <figure>@@solve@@<figcaption>Total exact solve time includes the LP certificate. Solver timings can vary between runs.</figcaption></figure>
 <figure>@@dispatch@@<figcaption>Per-operation interval costs measured in batches. The two curves exclude initial construction.</figcaption></figure></div>
 <p class="note">Vertical markers track the chosen family parameter. Times are medians of seven release trials. LP includes independent certificate verification. The exact solve includes LP and checks the rounded answer. Dispatch and undo use per-call averages of 1,000 operations per trial. Slow growth of the iterative lower bound is an obstruction for that iteration alone.</p>
+</section>
+<section id="integer">
+<span class="eyebrow">06 &nbsp; / &nbsp; Where rounding matters</span>
+<h2>One missing value in every five</h2>
+<p class="lead">An LP can certify that a finite machine exists. Asking for the least whole number of copies adds another constraint. Here three linked capacity bounds make one position in each group of five impossible.</p>
+<div class="two">
+<figure>@@integer@@<figcaption>The last bound sends the rounded result back to the starting label. Changing which values are excluded lets one capacity carry several independent constraints.</figcaption></figure>
+<div class="panel">
+<label for="trialX" class="tag">Proposed X &nbsp; <output id="trialLabel"></output></label>
+<input style="width:100%" type="range" min="256" max="275" value="257" id="trialX">
+<div class="row gap"><span>Least a = ⌈250 X / 256⌉</span><code id="trialA"></code></div>
+<div class="row"><span>Least b = ⌈a / 5⌉</span><code id="trialB"></code></div>
+<div class="row"><span>Required X ≥ 5b + 3</span><code id="trialNeed"></code></div>
+<p class="callout gap" id="trialAnswer" aria-live="polite"></p>
+<p class="note">A continuous solution is possible throughout. With whole copies, the failed values are 257, 262, 267 and 272. The inequalities use only extra legal input rows with receipt radix two.</p>
+</div></div>
+<p class="gap"><strong>Why this matters.</strong> The same construction can exclude one residue for other divisors. Report 03B proves that testing a binary upper bound on one least integer capacity is NP-complete, even when two is already known to be the minimum feasible radix. The example above illustrates the local arithmetic.</p>
 </section>
 </main>
 <footer><span>Obelisk &nbsp; / &nbsp; Reversible capacity &nbsp; · &nbsp; Offline edition</span><a href="#top">Back to top ↑</a></footer>
@@ -590,6 +607,13 @@ for(const id of ['keep','weight','zero'])$(id).onchange=population;
 for(const id of ['c','all'])$(id).onchange=cycle;
 $('family').onchange=costs;
 preset();compare();population();cycle();costs();
+
+function trial(){
+ const x=+$('trialX').value,a=Math.ceil(250*x/256),b=Math.ceil(a/5),need=5*b+3;
+ text('trialLabel',x);text('trialA',a);text('trialB',b);text('trialNeed',need);
+ text('trialAnswer',need>x?'Fails. The bound requires '+need+' copies.':'Fits. This row has '+(x-need)+' unused places.');
+}
+$('trialX').addEventListener('input',trial);trial();
 </script>
 </body>
 </html>
