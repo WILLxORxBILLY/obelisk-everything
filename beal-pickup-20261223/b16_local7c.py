@@ -33,16 +33,16 @@ def test(m, K, secs):
         a = [M.NewIntVar(0, 7, f"a{r}") for r in range(q)]
         c = [M.NewIntVar(0, m, f"c{r}") for r in range(q)]
         M.Add(sum(a) == 7); M.Add(sum(c) == m)
-        k0 = M.NewIntVar(-10 ** 9, 10 ** 9, "k0"); M.Add(sum(r * a[r] for r in range(q)) - mu == q * k0)
-        kz = M.NewIntVar(-10 ** 9, 10 ** 9, "kz"); M.Add(sum(r * c[r] for r in range(q)) == q * kz)
+        k0 = M.NewIntVar(-1, 8, "k0"); M.Add(sum(r * a[r] for r in range(q)) - mu == q * k0)
+        kz = M.NewIntVar(0, m, "kz"); M.Add(sum(r * c[r] for r in range(q)) == q * kz)
         M.Add(sum(c[r] for r in range(q) if (r + mu) % 7) >= 1)
         for j in range(1, 7):
-            # D = sum_A d^j modulo 7^K (as an integer combination), T = D / 7 modulo 7^(K-1)
+            # D = sum_A d^j modulo 7^K (as an integer combination, 0 <= D < 7 q), T = D / 7 modulo 7^(K-1)
             D = sum((pow(7 * r - mu, j, q)) * a[r] for r in range(q))
-            t = M.NewIntVar(-10 ** 12, 10 ** 12, f"t{j}"); w = M.NewIntVar(-10 ** 12, 10 ** 12, f"w{j}")
+            t = M.NewIntVar(0, Q - 1, f"t{j}"); w = M.NewIntVar(0, 8, f"w{j}")
             M.Add(D == 7 * t + q * w)                                  # D = 7 t (mod 7^K): t = D/7 mod 7^(K-1)
             Z = sum((pow(r, j, Q)) * c[r] for r in range(q))
-            v = M.NewIntVar(-10 ** 12, 10 ** 12, f"v{j}")
+            v = M.NewIntVar(-m * Q, m * Q, f"v{j}")
             M.Add(Z - m * t == Q * v)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = secs; S.parameters.num_workers = 4
         st = S.StatusName(S.Solve(M)); out.append(st)

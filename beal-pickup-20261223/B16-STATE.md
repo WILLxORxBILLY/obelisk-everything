@@ -36,7 +36,8 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
   - 22, 25, 29, 36, 43, 50, 57 (2a);
   - 32 and 64 (section 21; written reduction plus an exhaustive residue check, which is **Lean**,
     `lean/Forced32and64.lean`, section 27);
-  - 27 (section 22; class-forcing lemma, then the 3-adic central test over all 105 splits).
+  - 27 (section 22; class-forcing lemma, then a complete written proof, section 29; the 3-adic
+    central test over all 105 splits agrees).
 - **Collision (proved):** every other length that 7 does not divide, except the 8 open ones.
   - Per class, every length from the threshold has a collision: class 1 from 71, class 2 from
     37, class 3 from 31, class 4 from 39, class 5 from 54, class 6 from 41.

@@ -2706,6 +2706,32 @@ at p = 5 and p = 7.
 - The doubled and tripled known short lists (26d): 80 of 128 cases done, 72 proved partner-free,
   8 undecided, none found.
 
+## 29. A complete written proof that 27 is forced at p = 7 (`b16_m27.py`)
+
+Section 22b proved one case by hand and the other by the exact solver. Both are now by hand.
+
+- Setting: by the class-forcing lemma (22a), all 27 entries of B lie in one class mod 3. Shift so B
+  lies in 3Z. In lowest form A does not. The common mean is a 3-adic integer. With deviations d
+  (short list) and delta (long list) from it, the six relations read
+  sum over B of delta^j = 27 · mu_j, with mu_j = (sum over A of d^j)/7.
+- Case 1, the mean divisible by 3 (as in 22b):
+  - every delta is 3e, so the sum of e^6 is mu_6/27, and 27 must divide the sum of d^6;
+  - a deviation not divisible by 3 has sixth power 1 modulo 9, so the number of such deviations must
+    be divisible by 9, and with 7 entries it is 0;
+  - then every entry of both lists lies in 3Z, which is not lowest form.
+- Case 2, the mean not divisible by 3:
+  - every delta lies in the same nonzero class, so delta = e·(1 + 3y), with e = +1 or -1 the same
+    for all 27;
+  - the relations for j = 1, 2, 3 give: the sum of y is -9; the sum of y^2 is 3·mu_2 + 3; the sum
+    of y^3 is e·mu_3 - 1 - 3·mu_2;
+  - since y^3 and y have the same remainder mod 3, the sum of y^3 is 0 mod 3, so mu_3 = e mod 3;
+  - but on the short list d^3 and d have the same remainder, and the d sum to 0, so mu_3 = 0
+    mod 3. Contradiction.
+- Checks (`b16_m27.py`): the three identities on 4,000 random lists of 27 deviations; the two
+  residue facts (x^3 = x mod 3; units have sixth power 1 mod 9).
+- So all three forced lengths that sections 21 and 22 found at p = 7 beyond 2a's (27, 32, 64)
+  now have written proofs. Those of 32 and 64 have their exhaustive part in Lean.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
