@@ -17,3 +17,7 @@ The formula encoding, diagram coordinates and experiments here are independent w
 [Order, cost and proof report](ORDER.md) derives a triangular distinction matrix for any nontrivial minimum finite cap. The comparison must work on actual formula blocks. The proofs allow arbitrary suffix widths and distinguish the cost of emitting the transcript from exposing wires to a free decoder.
 
 Replay with the [pinned Lean and mathlib](../../INDEX.md) and the earlier Local and Protected modules on `LEAN_PATH`. Use a fresh directory `d` on that path and run `lean -j2 -DwarningAsError=true -o "$d/$m.olean" "$m.lean"` in this directory for `Order Independent Bridge Messages` in order. The four [logs](logs) contain 18 standard or empty axiom reports.
+
+## 6. Consistency test on a different promise
+
+[Visible histories](history/README.md) give an explicit synthetic model with **every** finite cap $c\ge2$. The allowed questions include all ordinary polynomial-time questions. Comparing two histories determines the earlier answer, while the longest histories on a list share one unseen color. The construction has no supplied polynomial witness for the next symbol. It tests the logic of the proposed inference. It is not a counterexample for promised CNFs.

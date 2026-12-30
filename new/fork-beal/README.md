@@ -55,3 +55,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Finite-cap atlas](after/atlas/README.md) includes an explicit anchoring counterexample on ordered promised formulas and a size-calibrated width plot.
 
 [The order forced by a nontrivial minimum cap](after/atlas/ORDER.md) distinguishes all earlier choices while hiding every later choice. This gives separate necessary shared costs with and without external decoding.
+
+[Visible histories](after/atlas/history/README.md) exhibit intermediate finite caps despite all polynomial observations on a synthetic promise. They identify a limitation of general closure arguments.
