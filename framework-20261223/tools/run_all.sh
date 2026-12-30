@@ -19,7 +19,7 @@ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId C
   echo "$out" | grep -q "error" && rc=1
   report "checks/$f.lean" $rc "see output"
 done
-for f in ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan ShapeScan NoneFavouredScan EveryFrameScan MemoryScan EveryRoundScan LinkTableScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings OneWeightScan NeitherSignScan WhatKeepsALeadScan HowReadilyScan InRoundsScan OutsideClockScan EachRunAlikeScan NoNextScan RoundByCountingScan SquareLawScan DepthScan EdgeScan; do
+for f in NeverMadeScan ActorScan RewriteScan StoppingLawScan WhichStartsScan BalancedScan TwoPairsStarts LooseEndScan EveryWorldScan ShapeScan NoneFavouredScan EveryFrameScan MemoryScan EveryRoundScan LinkTableScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan RulesOnMorePairs WhatElseIsRead NoExtraBit HowManyAnswers EveryStart EqualOrOpposite AnyStart HowManyReadings OneWeightScan NeitherSignScan WhatKeepsALeadScan HowReadilyScan InRoundsScan OutsideClockScan EachRunAlikeScan NoNextScan RoundByCountingScan SquareLawScan DepthScan EdgeScan; do
   out=$(python3 -I "$FW/checks/$f.py" 2>&1); rc=$?; msg=$(echo "$out" | tail -1)
   # some scans print numbers that the chain uses, so the output must also match the saved log
   if [ $rc = 0 ] && [ "$out" != "$(cat "$FW/checks/$f.log")" ]; then rc=1; msg="output differs from the saved log"; fi
@@ -36,6 +36,11 @@ out=$(cd "$FW/checks/firing" && lean -R . -o "$WORK/olean/PairLaw.olean" PairLaw
       LEAN_PATH="$WORK/olean" timeout 1200 lean NoDirection.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
+# Now (Lincoln session) imports OnlyThoseTwo as a module
+out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/OnlyThoseTwo.olean" OnlyThoseTwo.lean 2>&1 && \
+      LEAN_PATH="$WORK/olean" timeout 1200 lean Now.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/Now.lean (imports OnlyThoseTwo)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
