@@ -400,3 +400,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 90 · Size cutoffs and split spectra
 
 [Report 22](finster/joint/split/README.md) excludes every split insertion into W. [Report 23](finster/joint/rank/README.md) proves the pure action theorem on ten shapes and the weighted triple count for split spectra. [Report 25](finster/joint/tube/README.md) pays for splitting quadratically in an explicit spectral band. [Report 26](finster/joint/cutoff/README.md) gives finite upper cutoffs for the whole balanced search and a weighted bound for split lists. The unrestricted crossing remains open. [Atlas 04](finster/joint/atlas/Joint.html) · [Replay](finster/joint/Replay.md).
+
+## 91 · What survives a shared context
+
+[Reports 27–29](finster/descent/README.md) reproduce the balanced sign lift and its angular price, characterize minimum-design mixtures with a single cubic test under extendibility, separate labeled and unitary observations, and determine exactly how long the false plane pairs can extend. The marked F18 experiment gives disjoint collision intervals under independent counts, shared counts and retained frames.
+
+## 92 · When the cap is empty
+
+[Report 30](finster/descent/interleaved/README.md) uses a symmetric-cube constraint on one common measure to exclude the entire interleaved region with a strict premium. [Report 31](finster/descent/flags/README.md) adds an ordered eigenvector count, the obstruction at opposite-sign resonance and a test after removing complete frames. A general cheaper law or global proof at the lower crossing remains open. [Atlas 05](finster/descent/atlas/Descent.html) · [Replay](finster/descent/Replay.md).

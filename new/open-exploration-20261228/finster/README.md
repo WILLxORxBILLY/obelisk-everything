@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 05 · shared context and interleaved spectra](descent/README.md) · [Updated atlas](descent/atlas/Descent.html) · [Replay](descent/Replay.md)
+
 [Bundle 04 · one common law](joint/README.md) · [Updated atlas](joint/atlas/Joint.html) · [Replay](joint/Replay.md)
 
 [Bundle 03 · three planes and the support problem](support/README.md) · [Updated atlas](support/atlas/Support.html) · [Replay](support/Replay.md)

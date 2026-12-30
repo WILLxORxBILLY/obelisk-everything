@@ -136,3 +136,7 @@ for row in csv.DictReader(open('rays.csv')):
 assert all((s,w[:k]) not in seen for s,w in seen for k in range(len(w)))
 assert tot==dict.fromkeys([-3,-1,1,3],1)
 print('PASS all four unit areas, every cell margin > 1/500 by projective substitution')
+z=data['signs']
+left,right=[Counter(t for w in b for t in product(map(tuple,w),repeat=3)) for b in (z[:6],z[6:])]
+assert Q(sum((left-right).values()),sum(left.values()))==Q(6,25)
+print('PASS labeled three-table TV by ordered response counts, 1440/6000 = 6/25')
