@@ -82,3 +82,17 @@ assert Q(21,100)-Q(1,100)==Q(1,5)
 assert (Q(3072,1000)+Q(4,5))**2/4 < Q(16,3)*Q(73,100)
 assert Q(4,25)**2*2+Q(3072,1000)*Q(4,25)<Q(73,100)
 print('96 exterior-algebra minors match. Sharp spectral minimum exceeds 9/10. Contact error and averaging reserve passed.')
+
+# Symbolic balanced product. r,s are radii, m is cosine and sig the sign.
+r,rp,m=s.symbols('r rp m')
+w,wp=r*r-1,rp*rp-1
+H=1+r*rp*m
+for sig in (-1,1):
+    t=sig*H
+    half=sig+t/wp
+    norm2=r*r+(t*rp/wp)**2-2*sig*r*rp*t*m/wp
+    assert s.cancel(wp*(half**2-norm2)-H**2+w*wp)==0
+    assert s.expand(s.limit(wp*(half**2-norm2),rp,1)-(1+r*m)**2)==0
+    if sig==-1:assert half.subs({r:Q(3,2),rp:2,m:-1})==-Q(1,3)
+assert (H**2-w*wp).subs({r:Q(3,2),rp:2,m:-1})==Q(1,4)
+print('Both overall signs, Clifford discriminant and singular limit verified')

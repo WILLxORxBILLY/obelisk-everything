@@ -30,7 +30,11 @@ $$
  \boxed{ C\ge .14g_Xg_Y+\tfrac12\alpha\gamma(\lambda_2)_+
              [(\lambda_3)_++(\lambda_4)_+]. } \tag{1}
 $$
-The best of the two orders and all such t may be used, with zero extra term at a singular denominator. The proof also gives a stronger product bound below. At balanced shapes with a common Clifford star, (1) with $t=|\tau(XY)|$ and the sign of $\tau(XY)$ is exact. Indeed both high and both low eigenvalues of T coincide in pairs, and the product of one high and one low is $(\tau(XY)^2-(a-1)(a'-1))/(a'-1)$. At a positive hinge their sum is positive. This reproduces the full two-block cost.
+Use both orders and all such t. **Also allow the negative of the entire pencil T**, recomputing the four ordered eigenvalues. This follows from the same proof with both X and Y negated. Their product and $\alpha\gamma$ are unchanged, and the argument uses only inertia, never the trace sign. At a singular denominator one may use zero extra term or take a limsup of valid charges along invertible approximations. This follows by continuity of the price and determinant floor, even at defective products.
+
+**Sharpness, including the lower clipping hinge.** On balanced shapes in a common Clifford star, put $w=a-1,w'=a'-1,H=\tau(XY)$ and $t=|H|$. For $w'>0$ take the sign of H on X (either sign at zero). The two eigenvalues of T, each doubled, have product $(H^2-ww')/w'$ by the Clifford relations. If this is positive choose the overall pencil sign making both positive. Since $\alpha\gamma=w'$, (1) now pays exactly $(H^2-ww')_+$. For a nonpositive product it pays zero. This is precisely the excess in the common-star two-block formula. At $w'=0$ use balanced approximations $a'\downarrow1$ at that orientation for the sharp limit.
+
+The extra sign matters in a fixed order. For $X=I+3U/2,\ Y=I-2U$ with a balanced involution U, $H=-2$, and $T=-X-2Y^{-1}=-I/3-U/6$ is negative definite. Its one-sided charge vanishes. The negated pencil pays $3(1/2)(1/6)=1/4$, exactly the missing cost. The split-cloud proof in §§3–6 only uses the positive pencil on adjacent labels and is unchanged.
 
 **Proof.** Any pairing of the moduli as $u\pm h,v\pm k$ gives
 $$

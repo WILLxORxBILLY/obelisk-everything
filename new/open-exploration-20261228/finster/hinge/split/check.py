@@ -111,3 +111,15 @@ assert q(.16)**2*2+q(3.072)*q(.16)<q(.73)
 assert q(1.053)**2<4*q(.75)*q(.37)
 assert q(1.936)**2<Q(16,3)*q(.73)
 print('Scalar enclosures for spectral ratios, block Schur loss, hinge weights and conditional errors passed.')
+
+# Fixed order on the lower clipping hinge, using individual diagonal entries.
+from fractions import Fraction
+aa=[Fraction(5,2),Fraction(-1,2)]*2
+bb=[Fraction(-1),Fraction(3)]*2
+roots=[x*y for x,y in zip(aa,bb)]
+pencil=[-x-2/y for x,y in zip(aa,bb)]
+assert max(pencil)<0
+assert (sum(roots)/4)==-2
+price=Fraction(43,50)*sum(x*x for x in roots)/4-Fraction(18,25)*(sum(map(abs,roots))/4)**2
+assert price-Fraction(7,50)*Fraction(15,4)==3*max(pencil)*min(pencil)==Fraction(1,4)
+print('Lower hinge, fixed order: zero on T, exact 1/4 on -T')

@@ -43,7 +43,7 @@ In a cheaper balanced law within the band **more than 7/40 of the squared mark d
 
 ## 3. Split spectra and quantitative isolation
 
-[52](split/README.md) gives an inertia bound for arbitrary admissible pairs, exact on balanced pairs in one Clifford star. On the sixteen projected directions it proves the crossing for arbitrary clouds throughout $200/83\le R^2\le200/77$ and maximum split $10^{-4}$, uniquely at D. A capped operator displacement extends the test to movable orientations with an explicit debit. [54 §3](orbit/README.md#3-conditional-payment-at-one-orientation-with-arbitrary-spectra) adds a second, unbounded within-orientation estimate.
+[52](split/README.md) gives an inertia bound for arbitrary admissible pairs, exact on balanced pairs in one Clifford star when both pencil signs and singular limits are included. On the sixteen projected directions it proves the crossing for arbitrary clouds throughout $200/83\le R^2\le200/77$ and maximum split $10^{-4}$, uniquely at D. A capped operator displacement extends the test to movable orientations with an explicit debit. [54 §3](orbit/README.md#3-conditional-payment-at-one-orientation-with-arbitrary-spectra) adds a second, unbounded within-orientation estimate.
 
 [51](width/README.md) and its [cap addendum](width/Caps.md) replace both existential widths of 48. For $I_-=[\sqrt2,\sqrt{5/2}]$, $I_+=[\sqrt{5/2},\infty)$ and block splits $p,q$, put $b_I=E_\mu\min(1,\operatorname{dist}(R,I)^2+(p^2+q^2)/2)$. Write $d_2$ for quadratic Wasserstein distance to the nearer unitary orbit of W and D.
 
