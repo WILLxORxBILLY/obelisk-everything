@@ -87,3 +87,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [03 · Complete report](after/bridge/REPORT.md) · [34-module rebuild](after/bridge/rebuild.log) · [Interactive atlas](after/bridge/bridge.html) · [Six figures, exact data and replay](after/bridge/README.md#atlas).
 
 * [04 · Forced certificate sensitivity](after/sensitivity/FIBRE.md) · [Lean files and verification](after/sensitivity/README.md) · [Native signs and reversals](after/sensitivity/native/README.md).
+
+* [04.2–4 · Diagonal tags, capacity multiplicity and deterministic colour exclusion](after/sensitivity/README.md) · [44-module replay](after/sensitivity/rebuild.log) · [Literature](after/sensitivity/SOURCES.md).
