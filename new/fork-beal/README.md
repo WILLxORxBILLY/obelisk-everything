@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-[09 · Disclosed gates and witness recovery](after/factor/README.md)
+**[Report 09 · Disclosed gates and witness recovery](after/factor/REPORT.md)** · [Interactive atlas](after/factor/atlas.html) · [Proof index](after/factor/README.md) · [Affine obstruction](after/factor/PARITY.md) · [History repair](after/factor/RESOURCES.md)
 
 **[Report 08 · Learning through blanks](after/propose/REPORT.md)** · [Interactive atlas](after/propose/atlas.html) · [Proof index](after/propose/README.md) · [Complete witnesses](after/propose/TRACE.md) · [Oracle consequence](after/propose/ORACLES.md)
 
