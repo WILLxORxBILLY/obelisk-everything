@@ -79,5 +79,31 @@ for address in range(8):
         assert (x^(x>>3)^(x>>6))&7==address and (x.bit_count()^q)&1==0
         return x
     assert len({expand(q) for q in seed})==512
-Path("trajectory.json").write_text(json.dumps(dict(trajectories=rows,trace=seq,seed=seed,rank=r),indent=1)+'\n')
+# A primitive order 2h vanishes iff every opposite residue sum agrees.
+modes=[]
+for j in range(9):
+    h=1<<j
+    modes.append(max(abs(sum(seq[a::2*h])-sum(seq[a+h::2*h])) for a in range(h)))
+assert modes==[12,6,6,8,6,5,4,2,1]
+print('Nonconstant real frequencies',sum(1<<i for i,v in enumerate(modes) if v),'residue contrasts',modes)
+Path("trajectory.json").write_text(json.dumps(dict(trajectories=rows,trace=seq,seed=seed,rank=r,contrasts=modes),indent=1)+'\n')
 print('Every old active address traversed. PASS')
+# Closed realization of one restoring cell test. Public -1 denotes zero.
+def cell(x):
+    return ((x^(x>>3)^(x>>6))&7)+8*(x.bit_count()&1)
+bad=[x for x in range(4096) if cell(x)!=0]
+assert len(bad)==3840
+for h in (1,2,4,9):
+    S={}
+    for i,x in enumerate(bad):
+        cycle=[(x,0)]+[(-1,h*i+j) for j in range(h)]
+        S.update(zip(cycle,cycle[1:]+cycle[:1]))
+    assert len(S)==3840*(h+1) and set(S)==set(S.values())
+    for x in range(4096):
+        y=x,0
+        for _ in range(h):
+            y=S.get(y,y)
+            assert y[0]==(-1 if cell(x) else x)
+        assert S.get(y,y)==(x,0)
+    print('Guard horizon',h,'hidden dimension',len({b for a,b in S if a==-1}))
+print('Closed receipt cycles PASS')

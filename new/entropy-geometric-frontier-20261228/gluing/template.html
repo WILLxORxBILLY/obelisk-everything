@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>What must survive a fourth turn? • Obelisk 22</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+svg text{font:15px system-ui;fill:var(--ink)}
+.chip{display:inline-block;background:#f6e7db;padding:4px 10px;border-radius:4px;margin:2px}
+.live{background:#caeae3}.rail b{display:inline-block;width:1.5em;text-align:center;margin:2px 1px}
+.rail{line-height:1.9}.row button{flex-grow:1}
+</style><body>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 fork &nbsp; • &nbsp; 22</small>
+<h1>What survives a fourth turn?</h1>
+<p>Two probes can meet at one port. What makes their readings independent? Follow the same 4,382 words from incidence to a weighted return and then test a single running copy.</p></div></header>
+<nav><div><a href="#turn">Return</a><a href="#meet">Shared ends</a><a href="#run">Trajectory</a><a href="#pivot">Pivots</a><a href="#limits">Entropy</a><a href="#frame">Orientation</a><a href="#dec">Conversion</a><a href="#history">Earlier experiments ↓</a></div></nav><main>
+<section id="turn"><small>01 &nbsp; / &nbsp; An operator experiment</small>
+<h2>Same crossing, different return</h2>
+<p>Take the counted assignment of 512 per flat and one per early word. Keep the original observation or change its partition. H = 13 uses 13 copies. Every choice below has d = 6/7, height 1/7, U = 4/147 and r² = 16/21. These three observations give the same crossing 4k²U = r⁴ with k = 4/√3.</p>
+<div class="controls"><label>Record and mixed row<select id="obs"></select></label><label>Turn <span id="step"></span><input id="j" type="range" min="0" max="16" value="4"></label><button id="four">Fourth turn</button></div>
+<div class="pair"><div><h3>One row • visible and hidden</h3><div id="circle"></div><output id="local"></output></div>
+<div><h3>All rows • weighted return</h3><div id="cor"></div><output id="total"></output></div></div>
+<details open><summary>Unfold the counted meridian</summary><div class="pair">
+<div><h3>Original radius r and height 1 − d</h3><div id="unfold"></div></div>
+<div><h3>Folded radius √U and height 1 − d</h3><div id="fold"></div></div></div>
+<div class="controls"><label>Depth on crossing<input type="range" id="depth" min="0" max="1000" value="857"></label><button id="counted">Exact counted depth</button><button id="rim">Cylinder wall</button></div>
+<output id="geo"></output><p class="note">Blue is the cone boundary, teal the outer wall and red the crossing. The original cone becomes the axis on folding. At fixed azimuth the unit sphere wall and cylinder have the same strip area per unit depth. This scan of the scalar curve carries no presumed record law. The operator above stays at counted.</p></details>
+<div id="mass" class="panel"></div>
+<p class="note">Q = (2P − I)T in the weighted function space. The cyclic carrier uses only the orbit of the constant. Named indicators and the raw words have separate costs. No coherent device or measurement rule is presumed.</p>
+<details><summary>Plates 1 and 4 · Cone, orbit and closure</summary>@1@@4@</details></section>
+<section id="meet"><small>02 &nbsp; / &nbsp; Present incidence</small>
+<h2>Which ends meet?</h2><p>Each arm alone starts with the same local answers. Choose a joint configuration. The diagram tests what a pulse at the left leaf does to the right centre on the four possible leaf settings.</p>
+<div class="pair"><div><div class="controls"><label>Wiring<select id="wire"><option>Joined</option><option>Apart</option></select></label><button id="pulse">Apply left pulse</button></div><div id="wiring"></div></div>
+<div><h3>Right centre • native evaluations</h3><div id="cols"></div><output id="joint"></output></div></div>
+<p class="result" id="hide"></p>
+<div class="panel"><h3>Restore one cell by total production</h3>
+<p>Use F4 actors from the extended star with listeners. Each test is a hit followed by addition, or a miss going to zero. No external decisions are made during a word.</p>
+<div class="controls"><label>Target address<select id="address"></select></label><label>Required sign<select id="sgn"><option>+</option><option>−</option></select></label><label>Number of productions<input id="stage" type="range" min="0" max="5" value="5"></label></div>
+<div id="guards"></div><output id="act"></output><label>Calls on a closed reversible lift<input id="horizon" type="range" min="1" max="64" value="4"></label><output id="receipt"></output></div></section>
+<section id="run"><small>03 &nbsp; / &nbsp; A path on one of eight active addresses</small>
+<h2>Nine independent signs from a word</h2>
+<p>The triple parities are fixed. The remaining coordinates are sign parity, leaves 0 through 5, 10 and 11. Choose an input among 512 equally weighted words. Count windows across inputs or along the selected orbit.</p>
+<div class="controls"><label>Program<select id="program"><option>Rotate nine bits</option><option>Hold</option><option>Repeat leaf c₀</option><option>512-step circuit</option></select></label><label>Address<select id="adr"></select></label><label>Free word <span id="seedno"></span><input id="seed" type="range" min="0" max="511" value="113"></label><label>Length <span id="length"></span><input id="width" type="range" min="1" max="12" value="9"></label><button id="next">Advance once</button></div>
+<div class="pair"><div><h3>Selected input</h3><div id="wheel"></div><output id="sequence"></output></div><div><h3>Distinct sign windows</h3><div id="support"></div><output id="frequency"></output></div></div>
+<p id="grant" class="result"></p>
+<details><summary>Plate 2 · Rotation and finite support</summary>@2@</details></section>
+<section id="pivot"><small>04 &nbsp; / &nbsp; Measured comparisons</small><h2>How far can two pivots move apart?</h2>
+<p>Y and Z mark disagreements of two pairs of actual signs in one repaired bin. Each comparison moves mass 2r and is calibrated to t = (1 − m²)/2. Independence would put K = Mt² units in their overlap.</p>
+<div class="controls"><label>Bin<select id="bin"></select></label><label>Endpoint permissions<select id="access"></select></label></div>
+<div class="pair"><div><h3>Minimum overlap • units of mass</h3><div id="obstruction"></div><output id="error"></output></div><div><h3>Joint law at that optimum</h3><div id="cells"></div><output id="cal"></output></div></div>
+<div class="panel"><h3>Relaxation • every unit can be split and reassigned</h3>
+<label>Independent sign window <span id="window"></span><input id="k" type="range" min="2" max="10" value="4"></label><output id="idle"></output></div>
+<details><summary>Plate 3 · Frozen support</summary>@3@</details></section>
+<section id="limits"><small>05 &nbsp; / &nbsp; Weighted laws</small><h2>What the fourth turn fixes</h2>
+<p>Impose E[m(1 − m²)] = dU on the counted coordinates. Vary a = W/U over its full literal interval. Each vertical slice gives all possible conditional sign entropies. The axial and spectral entropies stay fixed. Joint entropy also depends on the names.</p>
+<div class="pair"><div><h3>Sharp feasible region • bits</h3><div id="ribbon"></div>
+<label>Defect-weighted second moment<input type="range" id="a" min="0" max="240" value="86"></label><output id="est"></output></div>
+<div><h3>Exact H = 1 partition • a = 3063/4165</h3><div id="narrow"></div><p class="note">Printed decimals are rounded. The gain is certified by rational enclosures. The two top curves on the left compare a signed constraint with an even-only bound.</p></div></div>
+<details><summary>Plate 5 · The sixth dimension</summary>@5@</details></section>
+<section id="frame"><small>06 &nbsp; / &nbsp; Twelve arrays on the seven-sphere</small><h2>What a cosine forgets</h2>
+<p>Here one orbit is fixed and each draw selects one of its six designs uniformly and independently. Choose five distinct positions in order. Flip the orbit and inspect the Gram entries and the signed volume. The sign needs a common oriented frame.</p>
+<div class="controls"><label>Orbit<select id="side"><option>A</option><option>B • negated</option></select></label><button id="clear">Clear selection</button><button id="five">Example order</button></div>
+<div id="buttons" class="row"></div><div class="pair"><div><h3>Ordered Gram entries • units of v/5</h3><div id="gram"></div><output id="det"></output></div><div><h3>Last design • all eight means</h3><div id="array"></div><output id="mom"></output></div></div>
+<div class="panel"><h3>Change the experiment • one hidden design</h3><p>Use fresh observer tables conditional on that one design. Each table reveals an edge and its membership. Products of the ten membership signs span the accessible functions. The twelve designs are six opposite pairs.</p>
+<label>Tables in a product<input id="degree" min="0" max="4" type="range" value="2"></label><div id="ladder"></div><output id="closure"></output></div>
+<div class="panel"><label>Independent array draws<input type="range" id="draws" min="1" max="23" value="5"></label><output id="chance"></output></div>
+<details><summary>Plate 6 · Orientation law</summary>@6@</details></section>
+<section id="dec"><small>07 &nbsp; / &nbsp; Two different supplied sources</small><h2>Where the digits come from</h2>
+<div class="pair"><div><h3>Observer tables → packet</h3><p>Hold one latent design, draw fresh whole tables. Each has ten equiprobable possibilities. A single deterministic decoder achieves these tails for all designs.</p><div class="controls"><label>Design<select id="design"></select></label><label>Whole tables<input type="range" min="0" max="21" id="count" value="3"></label></div><div id="tail"></div><output id="unresolved"></output></div>
+<div><h3>Waiting process • precision</h3><p>Independent unmarked arrivals and conditional misses are supplied here. A four-outcome lottery in base 257 illustrates how many transitions can pay for one fine denominator.</p><label>Available steps<select id="steps"></select></label><div id="bits"></div><output id="rate"></output></div></div>
+<p class="note">No claim that the selected transitions are compulsory. The simultaneous approximation type of the exact calibrated odds is open. A finite closed permutation cannot provide unlimited fresh inputs.</p>
+<details><summary>Plates 7 and 8 · Survival and precision</summary>@7@@8@</details></section>
+<details id="history"><summary>Explore Report 21 • seven-sphere, observer ranks, earlier controls and atlases</summary><iframe id="mount" title="Report 21 interactive atlas"></iframe></details>
+<footer>Report 22 &nbsp; • &nbsp; All data and figures are embedded. The sliders run deterministic calculations. Fractions come from the replay files. Plot coordinates use floating point.</footer></main>
+<script>
+'use strict';
+const D=@bank@, $=id=>document.getElementById(id), idx=id=>$(id).selectedIndex, val=id=>+$(id).value,
+range=n=>Array.from({length:n},(_,i)=>i), num=x=>String(x).split('/').map(Number).reduce((a,b)=>a/b),
+set=(id,s)=>$(id).innerHTML=s, opt=(id,list)=>set(id,list.map(x=>'<option>'+x+'</option>').join('')),
+on=(ids,f)=>ids.split(' ').forEach(id=>$(id).oninput=f), teal='#007468',red='#b84228',blue='#3968b0',ink='#112d40',light='#dce9e6',
+line=(x,y,X,Y,c=light,w=1)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}"/>`,
+dot=(x,y,c=teal,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+word=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,
+path=(p,c,w=2)=>`<polyline points="${p.join(' ')}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+svg=(s,h=255)=>`<svg viewBox="0 0 440 ${h}" aria-hidden="true">${s}</svg>`,
+chip=(s,l)=>`<span class="chip ${l?'live':''}">${s}</span>`, fmt=x=>x.toFixed(6), exp=x=>x===0?'0':x.toExponential(4),
+entropy=x=>Math.abs(x)>=1?0:1-((1+x)*Math.log2(1+x)+(1-x)*Math.log2(1-x))/2;
+const table=(heads,rows,focus=-1)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(focus===i?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>',
+bars=(arr,max)=>svg(arr.map(([label,v,c],i)=>word(6,34+i*43,label,'start')+line(146,29+43*i,146+208*v/max,29+43*i,c,14)+word(428,34+i*43,v,'end')).join(''),arr.length*43+12),
+wave=(arr,j,min,max,c=teal)=>{const X=i=>52+365*i/(arr.length-1),Y=v=>187-158*(v-min)/(max-min);
+return svg([min,max].map(v=>word(45,Y(v)+4,v,'end')+line(51,Y(v),421,Y(v))).join('')+line(X(j),20,X(j),187,blue)+path(arr.map((v,i)=>[X(i),Y(v)]),c,2.4)+arr.map((v,i)=>dot(X(i),Y(v),i===j?red:c,i===j?6:3)).join('')+word(52,214,'0')+word(240,214,'index '+j)+word(418,214,arr.length-1),224)};
+const modes=['original','H1','H1','H13'],names=['Original • any active','H = 1 • A','H = 1 • B','H = 13 • A'],ms=['0','15/17','29/35','6/7'];
+opt('obs',names);opt('bin',names.slice(1));$('obs').selectedIndex=1;
+function turn(){
+const i=idx('obs'),j=val('j'),o=D.orbits[modes[i]],m=num(ms[i]),a=Math.acos(m),
+pt=q=>[220+102*Math.cos(q*a),127+102*Math.sin(q*a)],pts=range(j+1).map(pt);
+set('step',j);
+set('circle',svg(line(82,127,362,127)+line(220,13,220,239)+'<circle cx="220" cy="127" r="102" fill="none" stroke="#96afb9"/>'+path(pts,teal,2)+pts.map(([x,y],t)=>dot(x,y,t===j?red:teal,t===j?7:3)).join('')+word(348,122,'+1')+word(259,21,'+L')+word(265,241,'−L')));
+set('local',`Row m = <b>${ms[i]}</b> · Q<sup>${j}</sup>eᵢ ≈ (${fmt(Math.cos(j*a))}, ${fmt(-Math.sin(j*a))})`);
+set('cor',wave(o.allC.map(num),j,.6,1));
+set('total',`<b>c<sub>${j}</sub> = ${o.allC[j]}</b><br>W = ${o.W} · 1 − c₄ = 8W`);
+set('mass',`<h3>Distinct means and masses</h3>`+Object.entries(o.mass).map(([x,y])=>chip(x+' → '+y,x===ms[i])).join('')+
+`<p>Rank at prefix ${j} is <b>${Math.min(j+1,o.R)}</b>. Full cyclic rank ${o.R} · Named carrier ${[302,266,266,265][i]} · Raw ${4382*(i===3?13:1)}</p>`+
+range(11).map(x=>chip('k'+x+' · '+o.ranks[x],x===j)).join('')+
+`<p>${j>=o.R?'Singular Gram matrix. The weighted bias law is fixed.':'A full-rank prefix still admits other laws.'} ${i?'The literal plane condition holds.':'The literal plane condition fails.'}</p>`);
+}
+on('obs j',turn);$('four').onclick=()=>{$('j').value=4;turn()};turn();
+let pulse=false;
+function wiring(){
+let a=idx('wire'),x=a?144:220,y=440-x,b=D.native.columns[a?'Apart':'Joined'],right=pulse?b.rightAfter:b.right;
+set('wiring',svg(line(80,56,x,145,pulse?red:ink,4)+line(360,56,y,145,ink,4)+dot(80,56,pulse?red:teal,13)+dot(360,56,teal,13)+dot(x,145,ink,13)+dot(y,145,ink,13)+word(80,30,'Left b')+word(360,30,'Right c')+word(x,184,a?'s':'shared s')+(a?word(y,184,'t'):'')+word(220,218,pulse?'After Tᵦ':'Initial setting'),230));
+set('cols',table(['Leaves','Start L','Start R','Now R'],right.map((v,i)=>[[i%2,i>>1].join(' '),b.left[i],b.right[i],v]),0));
+set('joint',chip((a?4:2)+' compiled classes',true)+(pulse?(a?' Right unchanged.':' Right flips in every case.'):' Test with the left pulse.'));
+$('pulse').textContent=pulse?'Undo pulse':'Apply left pulse';
+}
+on('wire',wiring);$('pulse').onclick=()=>{pulse=!pulse;wiring()};wiring();
+set('hide',`Another joint experiment can lose information. With two binary ends, two positive fusions agree on the joined readings and incidence yet the pre-fusion W values differ by ${D.P.gap}. The inputs there are the weighted crossing in Appendix B.`);
+opt('adr',range(8).map(i=>i.toString(2).padStart(3,'0')));
+const next=(x,p)=>[(x>>1)|((x&1)<<8),x,x^1,D.trace.seed[(D.trace.seed.indexOf(x)+1)%512]][p],
+trace=(x,p,k)=>{let u='';for(let i=0;i<k;i++){u+=x&1?'−':'+';x=next(x,p)}return u};
+function run(){
+let p=idx('program'),x=val('seed'),k=val('width'),cycle=[],state=x;do{cycle.push(state);state=next(state,p)}while(state!==x);
+const len=cycle.length,all=range(512),diversity=v=>new Set(v.map(q=>trace(q,p,k))).size,plus=cycle.filter(v=>!(v&1)).length;
+set('seedno',x);set('length',k);
+let f=x>>1&63;f|=((idx('adr')^f^(f>>3))&7)<<6;f|=(x>>7)<<10;f|=(range(12).reduce((r,i)=>r^(f>>i&1),x&1))<<9;
+const pos=(i,r)=>[220+r*Math.sin(i*Math.PI*2/9),126-r*Math.cos(i*Math.PI*2/9)],list=['n',0,1,2,3,4,5,10,11];
+set('wheel',svg(range(9).map(i=>line(...pos(i,86),...pos((i+1)%9,86),light,5)+dot(...pos(i,86),x>>i&1?red:teal,11)+word(pos(i,114)[0],pos(i,114)[1]+5,list[i])).join('')+word(220,125,x&1?'− sign':'+ sign')+word(220,150,'Next '+next(x,p)),256));
+set('sequence',`Leaves 11 … 0 &nbsp; <code>${f.toString(2).padStart(12,'0')}</code><br>Red bits are 1. Read n at the top.<div class="rail">`+Array.from(trace(x,p,k)).map(s=>' <b class="'+(s==='+'?'value':'bad')+'">'+s+'</b>').join('')+'</div>');
+set('support',bars([['Required',2**k,ink],['All inputs',diversity(all),teal],['One orbit',diversity(cycle),blue]],2**k));
+set('frequency',`<b>Period ${len} · positive fraction ${plus}/${len}</b><p>Across uniform inputs, the fresh sign law ${k===1||((p===0||p===3)&&k<=9)?'holds.':'fails.'} Over this cycle it ${(p===3&&k<=9)||(p===2&&k===1)?'holds.':'fails.'}</p>`);
+set('grant',['The fixed rotation costs 171 F18 turns in one implementation with listeners and a private pair. The tenth sign repeats the first.','The identity preserves every word and every mass. No new sign is drawn.','A repeated c₀ pulse alternates signs and preserves the address.','This circuit needs endpoint choice or extra initialized storage. Under a fixed linear program its prescribed trace has orbit span '+D.trace.rank+'. Its real shift rank with the constant is 512. Every fixed F18 program giving a fair nine-window cycle needs binary span at least 257.'][p]);
+}
+on('program adr seed width',run);$('next').onclick=()=>{$('seed').value=next(val('seed'),idx('program'));run()};run();
+const perms=['One leaf per move','Paths within components','Paths and bridge','All odd masks','Mobile bridge'];
+opt('access',perms);$('bin').selectedIndex=1;$('access').selectedIndex=4;
+function pivot(){
+const i=idx('bin'),b=D.native.bins[i],t=num(b.t),N=b.N,M=2*b.r,ideal=num(b.ideal),v=[b.leafOverlap,b.pathChecks?.[0].K??b.leafOverlap,b.pathChecks?.[1].K??b.leafOverlap,b.overlap,b.separated],
+u=idx('access'),K=v[u],k=val('k'),h=D.trace.trajectories[i][k-2];
+set('obstruction',bars([...v.map((x,j)=>[['Leaf','Paths','Paths + bridge','Odd','Mobile bridge'][j],x,j===u?blue:ink]),['Independent',b.ideal,teal]].map(([label,x,c])=>[label,num(x),c]),Math.max(...v)).replace('>'+ideal+'<','>'+b.ideal+'<'));
+set('error',`K = ${K} against ${b.ideal} required.<br>Joint TV = 2|K/M − t²| ≈ <b class="bad">${fmt(2*Math.abs(K/N-t*t))}</b>`);
+set('cells',table(['Mass','Z = 0','Z = 1'],[['Y = 0',N-2*M+K,M-K],['Y = 1',M-K,K]],1));
+set('cal',`M = ${N} · frozen ${b.frozen} · r = ${b.r}<br>m = ${b.m} · t = ${b.t}<p>Target W in this bin = ${b.W} ≈ ${fmt(num(b.W))}<br>Best E[2Z(1 − 2Y)] = <b class="bad">${2*M-4*K}/${N}</b> ≈ ${fmt((2*M-4*K)/N)}</p>Giving up first calibration permits the exact score at ${b.aux} copies with a first rate of ${b.nearest}.`);
+set('window',k);set('idle',`For the full iid sign law at length ${k}, use at least <b>${h.copies}</b> equal copies per integer mass unit and free <b>${h.release}</b> units of frozen mass. This grants arbitrary permutations within the bin and subdivision of flat atoms. With the original immobilities even unlimited replication fails here.`);
+}
+on('bin access k',pivot);pivot();
+function bounds(){
+let j=val('a'),r=D.curves[j],X=i=>56+i*360/240,Y=y=>211-(y-.037)*8380,curve=(i,c)=>path(D.curves.map((a,j)=>[X(j),Y(a[i])]),c,2.3);
+set('ribbon',svg([.04,.05,.06].map(y=>word(45,Y(y)+5,y,'end')+line(56,Y(y),416,Y(y))).join('')+curve(1,teal)+curve(2,blue)+curve(5,ink)+line(X(j),14,X(j),211,red,1)+[1,5].map(i=>dot(X(j),Y(r[i]),red)).join('')+word(56,234,'d²')+word(408,234,'1 − U')+word(230,234,'a')));
+set('est',`a ≈ ${fmt(r[0])} · grid ${j}/240<br>Minimum <b class="value">${fmt(r[1])}</b> · maximum <b>${fmt(r[5])}</b><br>Blue · even only ${fmt(r[2])}`);
+}
+on('a',bounds);bounds();set('narrow',table(['Reading','Bits'],D.h1.map((x,i)=>[['Minimum','Actual','Maximum','Even upper'][i],x.toFixed(11)]),1)+
+'<p>The sixth dimension adds <b>(1.096, 1.139) × 10<sup>−243</sup></b> bits to the best five-dimensional upper value.</p>');
+const O=D.orbit;let order=[0,1,2,3,4];
+function gram(){
+const neg=idx('side'),list=neg?O.B:O.A,n=order.length,g=order.map(i=>order.map(j=>O.gram[i][j])),key=g.flatMap((row,i)=>row.slice(i+1)),d=O.orientation.find(t=>String(t.gram)===String(key))?.det;
+set('buttons',list.map((x,i)=>`<button class="${order.includes(i)?'active':''}" data-pos="${i}" ${n===5&&!order.includes(i)?'disabled':''}>${x+1} ${order.includes(i)?'· #'+(1+order.indexOf(i)):''}</button>`).join(''));
+set('gram',n?table(['Design',...order.map(i=>list[i]+1)],g.map((row,i)=>[list[order[i]]+1,...row])):'Select any position.');
+set('det',n===5?`<b>Ordered determinant ${neg?-d:d}</b> in Walsh coefficient units. Negating all rows preserves this Gram matrix.`:'A reflection can still fix the span. Select five for a volume.');
+const last=O.designs[list[order[n-1]??0]],v=num(O.v),u=num(O.u),arr=last.row.map(x=>u+Math.sqrt(v/5)*x);
+set('array',wave(arr,0,-.23,.01,neg?red:teal).replace('index 0','active address').replace('r="6" fill="'+red+'"','r="3" fill="'+(neg?red:teal)+'"'));
+set('mom',`Design ${last.i+1} • m = u + √(v/5)L<br>L = (${last.row.join(', ')})<br>Mean L³ = ${last.cube} · mean L⁴ = ${last.quartic}<br>W ≈ ${(arr.reduce((s,x)=>s+x*x*(1-x*x),0)/294).toFixed(10)}`);
+}
+$('buttons').onclick=e=>{if(e.target.dataset.pos!=null){let i=+e.target.dataset.pos;order=order.includes(i)?order.filter(x=>x!==i):[...order,i];gram()}};
+$('clear').onclick=()=>{order=[];gram()};$('five').onclick=()=>{order=[0,1,2,3,4];gram()};on('side',gram);gram();
+function chance(){let j=val('draws'),v=O.tv[j];set('chance',`After ${j} draws · Gram only TV = 0 · oriented TV = <b>${v}</b> ≈ ${fmt(num(v))}<span class="gauge" style="width:${100*num(v)}%"></span>`)}
+on('draws',chance);chance();
+opt('design',range(12).map(i=>i+1));opt('steps',D.Z.lottery.map(x=>x.steps));$('steps').selectedIndex=D.Z.lottery.length-1;
+function dec(){
+let t=D.P.tail[idx('design')],j=val('count'),z=D.Z.lottery[idx('steps')];
+set('tail',wave(t.n.map((x,i)=>Math.log10(x)-i),j,-18,0));
+set('unresolved',`Log₁₀ survival · after ${j} tables<br>P(unresolved) = <b>${t.n[j]}/10<sup>${j}</sup></b> ≈ ${exp(t.n[j]/10**j)}<br>Mean table cost ≈ ${num(t.lo).toFixed(9)}. Exact finite-state conversion fails.`);
+set('bits',bars([['Direct bits',z.direct_bits,ink],['Slot bits',z.slot_bits,teal]],521));
+set('rate',`${z.steps} steps · ${z.slot_bits} bits for a shared denominator of ${z.common_slot}. Direct precision costs ${z.direct_bits} bits.<p>The delayed implementation uses extra states during guaranteed misses. It cannot provide an immediate draw.</p>`);
+}
+on('steps count design',dec);dec();
+const endpoint=Math.sqrt(61)/8;
+function geo(d){
+const k=4/Math.sqrt(3),point=z=>{const u=z*z/(k+Math.sqrt(k*k-z*z));return [Math.hypot(z,u),u]},[r,u]=point(d);
+for(let i=0;i<2;i++){
+const pt=(x,z)=>[93+224*x,15+224*z],t=j=>j/120;
+set(i?'fold':'unfold',svg(line(...pt(0,0),...pt(0,1),ink)+line(...pt(0,0),...pt(1,0),light)+line(...pt(0,1),...pt(1,1),ink)+
+line(...pt(0,0),...pt(1-i,1),blue,2.4)+path(range(121).map(j=>pt(i?Math.sqrt(1-t(j)**2):1,t(j))),teal,2.4)+path(range(121).map(j=>{let z=endpoint*t(j);return pt(point(z)[i],z)}),red,2.5)+line(...pt(0,d),...pt([r,u][i],d),ink,1)+dot(...pt([r,u][i],d),ink,6)+word(79,21,'1')+word(78,244,'0')+word(315,260,'1')+word(196,261,i?'√U':'r')+word(45,127,'1 − d'),274));
+}
+set('geo','d ≈ '+fmt(d)+' · r ≈ '+fmt(r)+' · √U ≈ '+fmt(u)+' · 4k²U = r⁴ ≈ '+fmt(r**4)+(d===6/7?' · exact r = 4/√21, √U = 2/√147':d===endpoint?' · d = √61/8, r = 1':''));
+}
+$('depth').max=1000;$('depth').step='any';
+function move(d){$('depth').value=1000*d/endpoint;geo(d)}
+$('counted').onclick=()=>move(6/7);$('rim').onclick=()=>move(endpoint);on('depth',()=>geo(endpoint*val('depth')/1000));move(6/7);
+opt('address',range(8).map(i=>i.toString(2).padStart(3,'0')));
+function guards(){
+let g=D.native.guards[idx('address')+8*idx('sgn')],m=val('stage'),n=[4096,...g.live][m];
+set('guards',table(['Step','F4 actor • hexadecimal','Live','Lost'],[4096,...g.live].map((v,i)=>[i,i?'0x'+g.actors[i-1].toString(16).padStart(6,'0'):'input',v,4096-v]),m));
+set('act','After '+m+' steps, '+n+' remain. '+(m===5?'All survivors are restored. Repetition on them succeeds with certainty.':m===4?'The selected cell survives, translated.':'The final cell is still unresolved.')+' Low twelve bits are leaves, high twelve are listeners. Counts are active words, not probabilities.');
+}
+on('address sgn stage',guards);guards();
+function lift(){const h=val('horizon');set('receipt','For '+h+' repeats of the full restoring test, exactly <b>'+3840*h+'</b> hidden dimensions are required with one fixed unitary or permutation. Rejected labels must still display zero at each boundary. A new orthogonal space of dimension 3,840 is occupied at each call.')}
+on('horizon',lift);lift();
+function ladder(){
+const j=val('degree'),a=D.hierarchy;
+set('ladder',bars(a.map((v,i)=>[i+(i===1?' table':' tables'),v,j===i?blue:teal]),12));
+set('closure','Rank '+a[j]+' of 12. '+['Only the constant.','Five independent linear coordinates join the constant.','All six pairs can be separated but one odd direction is missing.','The type algebra is full.','Plateau. Further products add no directions.'][j]+' This contract needs a retained design and fresh conditional tables.');
+}
+on('degree',ladder);ladder();
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></body></html>

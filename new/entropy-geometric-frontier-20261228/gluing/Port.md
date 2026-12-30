@@ -69,7 +69,7 @@ This is a two-end attachment for the comparison test above. In a parity-of-overl
 
 On each side $K_i$ reads just the hub coefficient and $H_i=\langle11\rangle$. An active word $x=s+\sum_j b_j e_j$ has $p(x)=10$ or $01$ according to the parity of its sign. Two active inputs have a positive cross comparison exactly when their signs agree. Every such fusion leaves $P=00$ and both restricted rows equal to the hub reading, regardless of either sign. Here $e=1$, and the lost distinction is realized even on positive cases. One accessible comparison against a parent by its local hub recovers the missing sign. This loss needs two binary ends because one gives $e=0$.
 
-For an exact separation use one old raw word as the common argument fed to both sides, with no independent redraw. Treat flats by their original fixed responses. The two rational quartet laws of [Report 21 `2.4](../descent/README.md#24-exact-first-advantage-and-a-sharper-separation) each put positive probability on every one of the 4,382 words. They have identical names, scalar crossing, first three posterior moments and post-fusion observation law. For each active name the sign means are the Walsh sums with $a_0=-2310/21038$ and
+For an exact separation use one old raw word as the common argument fed to both sides, with no independent redraw. Treat flats by their original fixed responses. The two rational quartet laws of [Report 21 section 2.4](../descent/README.md#24-exact-first-advantage-and-a-sharper-separation) each put positive probability on every one of the 4,382 words. They have identical names, scalar crossing, first three posterior moments and post-fusion observation law. For each active name the sign means are the Walsh sums with $a_0=-2310/21038$ and
 $$
  (a_1,a_2,a_4,a_7)=(597,499,507,\pm417)/21038 .
 $$
@@ -83,7 +83,7 @@ The quartet contributes all $4!$ permutations with opposite product signs in the
 
 ## The price of producing a packet from observer tables
 
-Use the twelve designs of [Report 21 `3](../descent/README.md#31-an-actual-copy-of-the-observer-filtration) and that report's embedded conditional packet laws. Each design $C$ is a labelled five-cycle. One **whole table** reveals a uniformly chosen edge of $K_5$ and its membership in $C$. Grant independent fresh tables conditional on that same unknown design. A decoder is deterministic, starts in a fixed state, receives only these tables and eventually stops with one whole word. No side seed or known design is available. The cost counts whole tables. This experiment differs from three passive sign calls with a supplied stochastic decoder.
+Use the twelve designs of [Report 21 section 3](../descent/README.md#31-an-actual-copy-of-the-observer-filtration) and that report's embedded conditional packet laws. Each design $C$ is a labelled five-cycle. One **whole table** reveals a uniformly chosen edge of $K_5$ and its membership in $C$. Grant independent fresh tables conditional on that same unknown design. A decoder is deterministic, starts in a fixed state, receives only these tables and eventually stops with one whole word. No side seed or known design is available. The cost counts whole tables. This experiment differs from three passive sign calls with a supplied stochastic decoder.
 
 **Optimal simultaneous stopping law.** For each design let $\pi_C(x)$ be the target probability of a raw word. Then one decoder achieves, at every depth $k\ge0$ and for every design,
 $$

@@ -42,6 +42,8 @@
 
 **21 · What does the second use reveal?** · [Shared contexts, signed returns and rational precision](descent/README.md) · [Report](descent/Report.pdf) · [Offline atlas](descent/atlas/Atlas.html) · [Seven plates](descent/atlas/Plates.pdf) · [Replay](descent/Replay.md)
 
+**22 · What must survive a fourth turn?** · [Port composition, sharp entropy and precision](gluing/README.md) · [Report](gluing/Report.pdf) · [Offline atlas](gluing/atlas/Atlas.html) · [Eight plates](gluing/atlas/Plates.pdf) · [Replay](gluing/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
