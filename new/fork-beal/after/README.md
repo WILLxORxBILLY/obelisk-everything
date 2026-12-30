@@ -39,3 +39,7 @@ The [finite native example](native/README.md#a-separate-finite-prefix-control) c
 ## A reduction at all fixed prefix lengths
 
 [The cap and covering theorem](CAP.md) gives a sharp alternative for panels on ordered CNFs. Either every positive prefix length has the full-cube property or a single finite cap bounds the minimum worst remaining support at all lengths. The exact profile is `min(2^k,c)`. Thus **unbounded growth at any rate would suffice**. The argument preserves the actual promise, including every completion. The result leaves the cap undetermined.
+
+## What the high-degree matrix cannot decide
+
+[Equal labelled counts](native/equal/README.md) compares exact-cost panels on one finite formula family. All nonlinear coefficients and every record size agree, yet at label zero the two prefix supports have sizes $2^k$ and one. The distinction persists for all $k\ge2$ in the family. It concerns the high coefficients of the individual readings, without assuming that their products agree.

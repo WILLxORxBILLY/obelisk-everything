@@ -1,0 +1,48 @@
+# First two signs a,b are the prefix. Triple order ace and bdf.
+model EqualMass { case [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63] }
+read a = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read b = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read c = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read d = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read e = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read f = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p = other(a,change(other(a,b),other(a,c)))
+prove build([a,b,c],[p],1)
+read low = other(a,other(b,c))
+read carry = other(low,change(other(low,d),other(low,e)))
+prove build([low,d,e],[carry],1)
+read t = change(p,carry)
+prove build([p,carry],[t],1)
+read q = change(t,f)
+prove build([t,f],[q],1)
+read g0 = change(q,other(a,e))
+prove build([q,a,e],[g0],1)
+read g1 = change(q,other(b,e))
+prove build([q,b,e],[g1],1)
+read g2 = change(q,other(c,e))
+prove build([q,c,e],[g2],1)
+read g3 = change(q,other(d,e))
+prove build([q,d,e],[g3],1)
+read y4 = other(q,other(g0,other(g1,other(g2,g3))))
+read y0 = other(y4,g0)
+read y1 = other(y4,g1)
+read y2 = other(y4,g2)
+read y3 = other(y4,g3)
+read y5 = change(t,other(low,other(d,e)))
+prove build([t,low,d,e],[y5],1)
+read P0 = other(y0,c)
+read P1 = other(y1,d)
+read P2 = other(y2,e)
+read P3 = other(y3,f)
+read P4 = other(y4,other(c,e))
+read P5 = other(y5,other(d,f))
+refute covers([P0,P1,P2,P3,P4,P5],a)
+refute covers([P0,P1,P2,P3,P4,P5],b)
+read Q0 = other(y0,e)
+read Q1 = other(y1,f)
+read Q2 = other(y2,a)
+read Q3 = other(y3,b)
+read Q4 = other(y4,other(a,e))
+read Q5 = other(y5,other(b,f))
+prove covers([Q0,Q1,Q2,Q3,Q4,Q5],a)
+prove covers([Q0,Q1,Q2,Q3,Q4,Q5],b)

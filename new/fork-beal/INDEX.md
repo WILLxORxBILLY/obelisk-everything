@@ -45,3 +45,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [Promise](after/Promise.lean), [Probes](after/Probes.lean) and [Activation](after/Activation.lean), in order after Uniform. [Seven](after/logs/Promise.log), [twelve](after/logs/Probes.log) and [two](after/logs/Activation.log) reports. [Source, examples and reproduction](after/PROMISE.md).
 
 * [Wrap](after/Wrap.lean), [Cap](after/Cap.lean) and [Cover](after/Cover.lean), in order after Promise. [Six](after/logs/Wrap.log), [five](after/logs/Cap.log) and [six](after/logs/Cover.log) reports. [Proof, conditional closure and exact coverage](after/CAP.md).
+
+* [EqualMass.obl](after/native/equal/EqualMass.obl) · [Finite controls and 13 reversals](after/native/equal/verify.log) · [Unedited certificate](after/native/equal/exports.log). [General argument and scope](after/native/equal/README.md). The five new programs together passed 75 judgments, 75 negative controls and 75 raw export theorem checks with the independent dependency.
