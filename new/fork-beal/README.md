@@ -7,3 +7,9 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Protecting outputs while acquiring another bit](PROTECTED.md) proves the reduced-denominator lower bound directly from an arbitrary shared program. For independent conjunctions and requested XOR rows, every used block of length $m$ costs $(m-1)_+$ once. Recovering answers after a free external decoding is a different optimization. In particular, actually computing a panel of parities may cost more than exposing a record of the same rank.
 
 [Proof index and verification](INDEX.md). The finite results do not settle P versus NP.
+
+## When the first parity test loses the answer
+
+[Exact parity criterion](PARITY.md) · [Sharp obstruction](SHARP.md). Even for two fixed targets and one exposed bit, two panels of full degree can share the identical paid gates and agree in all joint parity tests weighted through raw degree $n-2$. One has all four answers at one record. The other never does. Degree $n-1$ always suffices for the algebraic test. This degree counts a diagnostic weight in the proof, separate from the cost of producing the panel.
+
+[December 21 source audit](PROVENANCE.md) · [Beal reading](BEAL-READING.md).

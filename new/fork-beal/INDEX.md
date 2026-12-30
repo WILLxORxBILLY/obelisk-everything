@@ -3,3 +3,21 @@
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
 * [Protected.lean](Protected.lean) · [Nine reports](logs/Protected.log) · [Source, assumptions and scope](PROTECTED.md). Run `lean -j2 -DwarningAsError=true Protected.lean`. Exit 0. The signed mean argument is formal. This first increment gives the row induction by hand.
+
+* [Historical declarations and limits](PROVENANCE.md) · [T03](BEAL-READING.md).
+* [Cube.lean](Cube.lean) · [Four reports](logs/Cube.log). Reconstructed G00551, strengthened to inclusion minimality, and mixed expansion.
+* [Dual.lean](Dual.lean) · [Five reports](logs/Dual.log) · [Degree.lean](Degree.lean) · [Five reports](logs/Degree.log). [Proof and scope](PARITY.md) · [Sharp family](SHARP.md) · [Independent check](logs/sharp.txt). Run `python3 -IB sharp.py` with Python 3.12.14. Exit 0.
+
+Use Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` for the last three modules. With the Mathlib environment on `LEAN_PATH`, add a temporary directory to it and run in order from this directory.
+
+```sh
+set -eo pipefail
+d=$(mktemp -d)
+export LEAN_PATH="$d:$LEAN_PATH"
+for m in Cube Dual Degree
+do
+  lean -j2 -DwarningAsError=true -o "$d/$m.olean" "$m.lean" | diff -u "logs/$m.log" -
+done
+```
+
+All three compiled with exit 0. The ANF coefficient convention in `Degree` is the parity on a coordinate face. The proof index separates these checks from the arguments by hand.
