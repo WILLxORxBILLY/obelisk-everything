@@ -13,7 +13,7 @@ with sync_playwright() as e:
     page.set_content(Path('Third-draw.html').read_text())
     assert not errors,errors
     def tab(i):
-        page.locator('nav button').nth(i).click()
+        page.locator('nav button').nth(i+1).click()
     def check():
         assert not errors,errors
         assert not page.locator('main svg [fill=""], main svg [fill="undefined"]').count()
@@ -26,6 +26,14 @@ with sync_playwright() as e:
         page.screenshot(full_page=True,path=name+'.png')
     def pick(sel,j): page.locator('#'+sel).select_option(str(j))
     def slider(sel,j):page.locator('#'+sel).evaluate("(el,n)=>{el.value=n;el.dispatchEvent(new Event('input'))}",j)
+    snap('46-high-side')
+    for j in range(64):
+        page.locator('[data-hi="'+str(j)+'"]').dispatch_event('click')
+        check()
+    page.locator('#qOnlyD').click()
+    snap('47-double-root')
+    slider('qH1',800);slider('qH2',800);slider('qHM',1000);check()
+    tab(0)
     snap('39-simplex')
     for j in range(201):slider('qMark',j)
     for k,n in enumerate([16,10]):
@@ -72,9 +80,9 @@ with sync_playwright() as e:
         if i==34:fr.locator('h1').filter(has_text='gap').first.wait_for()
         print(i,fr.locator('h1').first.inner_text())
     page.set_viewport_size(dict(width=385,height=750))
-    for i in range(32):
+    for i in range(-1,32):
         tab(i)
         check()
     assert not errors,errors
     b.close()
-    print('PASS 35 offline views, 201 cap rows, 26 anchors, 7 radius slices, weakest branch, 24 split settings, 10 eigenbasis settings, 32 mobile layouts')
+    print('PASS 36 offline views, 64 angular blocks, 201 cap rows, 26 anchors, 7 radius slices, weakest branch, 24 split settings, 10 eigenbasis settings, 33 mobile layouts')

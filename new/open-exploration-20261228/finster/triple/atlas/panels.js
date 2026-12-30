@@ -141,3 +141,41 @@ function qRank(){
  el('qShapes').innerHTML=svg(249,s)+table(['R','p','q','Mean square u'],[[fmt(r),fmt(p),fmt(q),'3']])+stats([['Basis weight','1/5'],['Overall rank','15'],['L at least','166/125']])+'<p class=qSub>Blue and violet mark positive and negative eigenvalues. Slots are padded by zeros. The lower bound concerns the whole mixture.</p>';
  });
 }
+
+function qHigh(){
+ main.innerHTML=head('43　 /　 UNCONDITIONAL HIGH-RADIUS THEOREM','The demicube wins on the high side','At κ = 7/172 every balanced law supported on a ≥ 5/2 has normalized price at least 47/50. Only D reaches it. Directions, radii and masses may depend arbitrarily on one another. The general crossing remains open.')+
+ box('<h2>Two marks in the exact certificate</h2><div class=row><label>First '+input('qH1',800,220)+'</label><label>Second '+input('qH2',800,687)+'</label><button id=qOnlyD>D contact</button></div><div id=qHighMap></div>',
+ '<h2>Angular slack</h2><div class=row><label>Cosine m '+input('qHM',1000,200)+'</label>'+select('qTrace',['Price and cubic','Slack near zero'])+'</div><div id=qHiCurve></div>')+
+ note('The compact comparison ends at a = 206045/37538. Beyond it, the determinant bound covers all pairs on this high side. The previous band theorem covers laws entirely within [2, 5/2]. Neither argument alone prices every cross term between those two classes.',true);
+ function draw(){
+ function mark(id){
+  let t=+el(id).value/100,x=t/160,k=Math.min(7,Math.floor(t)),r=t-k,T=(1-6*x*x-6*x)/(1+6*x*x)*Math.sqrt(.4),Q=(1-6*x*x+4*x)/(1+6*x*x)*Math.sqrt(.6);
+  return {t,i:1-2*T*T,k,T,Q,a:1/(T*T),v:d.qFactors[k].map((w,j)=>w*(1-r)+d.qFactors[k+1][j]*r)};
+ }
+ const a=mark('qH1'),b=mark('qH2'),R=range(3).map(i=>a.v[i]*b.v[i]),C=3*R[0]/7,H=25*R[1]/32,Z=25*R[2]/32,l=a.Q*b.Q-a.T*b.T,h=a.Q*b.Q+a.T*b.T,g=.2*(1+a.i*b.i)-.27*(a.i+b.i)+(a.i+b.i-.4)/2500;
+ let P='',idx;
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+  let x=53+38*i,y=9+38*(7-j),t=d.qProofs.find(u=>u.left==Math.min(i,j)&&u.right==Math.max(i,j)&&u.test=='discriminant'),active=(a.k==i&&b.k==j);
+  if(active)idx=t;
+  P+=oRect(x,y,37,37,i+j==0?V:active?N:i>=j?G:'#52a79c','Use this radius block','class="qSw" data-hi="'+(8*i+j)+'"')+tx(x+18.5,y+22,i+'·'+j,'white','middle',12);
+  if(active)P+=oRect(x,y,37,37,'none','','stroke="'+A+'" stroke-width="3"');
+  if(i===0)P+=tx(40,y+23,j,N,'end');
+  if(j===0)P+=tx(x+18,334,i,N);
+ }
+ let S=[['ORDERED HALF','36 blocks'],['EXACT SIGNS','10,980'],['OPEN BLOCKS','0'],['ORIGIN ZEROS','3']];
+ S.forEach(([h,v],i)=>P+=tx(385,40+75*i,h,gray,'start',12)+tx(385,68+75*i,v,i==2?G:N,'start',21));
+ P+=tx(205,359,'Interval in the first mark',N);
+ el('qHighMap').innerHTML=svg(366,P)+stats([['Radius a',fmt(a.a,5)],['Radius a′',fmt(b.a,5)],['Block',a.k+' × '+b.k]])+'<p class=qSub>Choose a block. Teal cells pass strictly, with the upper triangle filled by symmetry. Purple has equality at D. Intervals are uniform in x.</p>';
+ qPick('hi',n=>{el('qH1').value=Math.floor(n/8)*100+50;el('qH2').value=(n%8)*100+50;draw()});
+ const focus=+el('qTrace').value,m=el('qHM').value/500-1,rhs=m=>g+C*m+H*(m*m-.2)+Z*(m**3-3*m/7),cost=m=>(m+h)*Math.max(0,m-l),gap=m=>cost(m)-rhs(m),xx=qTicks(-1,1,500).concat([l]).sort((a,b)=>a-b),X=t=>60+(1+t)*232,top=focus?.12:1.8,base=focus?-.01:-.8,Y=t=>29+248*(top-Math.max(base,Math.min(t,top)))/(top-base);
+ let p='';
+ for(let y of focus?[0,.03,.06,.09,.12]:[-.6,0,.6,1.2,1.8])p+=line(60,Y(y),524,Y(y),y?L:N)+tx(50,Y(y)+4,fmt(y,focus?2:1),gray,'end');
+ for(let t of [-1,-.5,0,.5,1])p+=tx(X(t),302,t,N);
+ p+=line(X(l),26,X(l),278,V,1,'4 3')+tx(X(l),17,'Hinge',V)+line(X(m),24,X(m),278,N,1,'3 4');
+ if(focus)p+=path(xx.map(t=>[X(t),Y(gap(t))]),G,3)+pt(X(m),Y(gap(m)),5,G)+tx(62,330,'Slack   ·   display capped at 0.12',G,'start');
+ else p+=path(xx.map(t=>[X(t),Y(cost(t))]),G,3)+path(xx.map(t=>[X(t),Y(rhs(t))]),B,2.3,'6 4')+pt(X(m),Y(cost(m)),5,G)+pt(X(m),Y(rhs(m)),4,B)+tx(65,330,'━ Positive branch',G,'start')+tx(520,330,'– – Cubic minorant',B,'end');
+ const T=(a.a+b.a)/2;
+ el('qHiCurve').innerHTML=svg(344,p)+stats([['Cosine m',fmt(m,3)],['Scalar slack',qH(gap(m),6)],['Hinge',fmt(l,5)]])+'<p class=qSub>At equal physical weights and mean A = '+fmt(T,4)+', the balanced theorem gives <b>L ≥ '+fmt(.94+2*T*(T-2.5)/3125,7)+'</b>. The sufficient RMS split limit from Report 43 is '+Math.sqrt(Math.max(0,2*T*(T-2.5)/3125/(13064+1.4*(T-1)))).toExponential(3)+'.</p>';
+ }
+ wire('qH1 qH2 qHM qTrace',draw);el('qOnlyD').onclick=()=>{el('qH1').value=0;el('qH2').value=0;el('qHM').value=200;el('qTrace').value=1;draw()};
+}

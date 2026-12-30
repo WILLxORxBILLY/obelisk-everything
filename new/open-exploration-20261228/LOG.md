@@ -416,3 +416,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 94 · The entire balanced band and a split exclusion
 
 [Bundle 06](finster/boundary/README.md) proves the crossing for arbitrary dependence between radius and plane throughout the balanced band, a strict radial margin, and a quantitative transfer to split spectra. It also proves unrestricted probe bounds for both contacts, a common square and cube constraint on every residual, and an obstruction to extending the same rooted estimate by any continuous positive semidefinite correction. The unrestricted sign remains open. [Atlas](finster/boundary/atlas/Boundary.html) · [Replay](finster/boundary/Replay.md).
+
+## 95 · The third draw and sharp cap equality
+
+[Reports 38–42](finster/triple/README.md) retain products of conditional rows and actual leaf costs. The all-radius conditional theorem has a quantitative penalty for radial mixing. The sharp cap bound forces a five-point simplex at demicube saturation. Split estimates and effective rank restrictions apply beyond the balanced band. The signed row test alone has an exact obstruction.
+
+## 96 · Unbounded high side
+
+[Report 43](finster/triple/upper/README.md) proves the crossing for arbitrary dependence between balanced radii and planes when every squared radius is at least 5/2. Only D attains the target there. The analytic reduction and 10,980 exact coefficient signs also give a quadratic transfer to split spectra. Cross terms of general mixed laws remain open. [Atlas](finster/triple/atlas/Third-draw.html) · [Verification](finster/triple/Replay.md).

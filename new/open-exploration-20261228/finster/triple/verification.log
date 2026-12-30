@@ -91,6 +91,11 @@ caps / replay
 16 Clifford anchors verified
 201 exact moment and cap rows reconstructed
 216 tensor nodes prove diagonal polynomial by degree four
+upper / check
+144 integer polynomials, 10980 nonnegative coefficients, three origin zeros, full product cover
+upper / replay
+Independent interpolation of 10980 nonnegative signs, three zeros at D, ledger minima match
+Final mark 130969/206045 max squared radius 206045/37538 tail excess 157/7358750
 lean -j1 radial/Root.lean
 exit 0 and 4 axiom reports match
 lean -j1 split/Split.lean
@@ -101,4 +106,6 @@ lean -j1 rooted/Roots.lean
 exit 0 and 8 axiom reports match
 lean -j1 caps/Caps.lean
 exit 0 and 7 axiom reports match
-PASS reports 38 through 42. Two readers, native judgments and Lean controls.
+lean -j1 upper/Upper.lean
+exit 0 and 8 axiom reports match
+PASS reports 38 through 43. Two readers, native judgments and Lean controls.

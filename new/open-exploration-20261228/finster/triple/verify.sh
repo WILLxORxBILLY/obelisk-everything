@@ -17,11 +17,11 @@ check() {
 check radial sign
 check split constants
 check hunt controls
-for d in radial split hunt rooted caps; do
+for d in radial split hunt rooted caps upper; do
  check "$d" check
  check "$d" replay
 done
-for f in radial/Root.lean split/Split.lean hunt/Spinor.lean rooted/Roots.lean caps/Caps.lean
+for f in radial/Root.lean split/Split.lean hunt/Spinor.lean rooted/Roots.lean caps/Caps.lean upper/Upper.lean
 do
  echo "lean -j1 $f"
  (cd "${f%/*}" && lean -j1 "${f##*/}") >"$tmp/report"
@@ -29,4 +29,4 @@ do
  if grep -Ei 'sorry|^axiom |admit|warning:|error:' "$tmp/report" "$f";then exit 1;fi
  echo "exit 0 and $(grep -c 'depends on axioms' "$tmp/report") axiom reports match"
 done
-echo "PASS reports 38 through 42. Two readers, native judgments and Lean controls."
+echo "PASS reports 38 through 43. Two readers, native judgments and Lean controls."
