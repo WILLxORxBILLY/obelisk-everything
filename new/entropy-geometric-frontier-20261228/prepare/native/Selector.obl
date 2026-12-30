@@ -1,0 +1,67 @@
+# Three reusable F18 values per case. The raw profile is also an actor.
+model Selector {
+ port [e,a,f,c,d,h]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+b = other(c,d)
+z0 = other(e,e)
+z1 = e
+z2 = f
+z3 = other(e,f)
+z4 = d
+z5 = other(e,d)
+z6 = other(f,d)
+z7 = other(z3,d)
+case bank = [z0,z1,z2,z3,z4,z5,z6,z7]
+# u(x) = x B(a,x). Turning by x is different from turning by a.
+u0 = other(a,turn(z0,a))
+u1 = other(a,turn(z1,a))
+u2 = other(a,turn(z2,a))
+u3 = other(a,turn(z3,a))
+u4 = other(a,turn(z4,a))
+u5 = other(a,turn(z5,a))
+u6 = other(a,turn(z6,a))
+u7 = other(a,turn(z7,a))
+v0 = other(turn(c,u0),turn(b,u0))
+v1 = other(turn(c,u1),turn(b,u1))
+v2 = other(turn(c,u2),turn(b,u2))
+v3 = other(turn(c,u3),turn(b,u3))
+v4 = other(turn(c,u4),turn(b,u4))
+v5 = other(turn(c,u5),turn(b,u5))
+v6 = other(turn(c,u6),turn(b,u6))
+v7 = other(turn(c,u7),turn(b,u7))
+case mask = [u0,u1,u2,u3,u4,u5,u6,u7]
+case post = [other(z0,v0),other(z1,v1),other(z2,v2),other(z3,v3),other(z4,v4),other(z5,v5),other(z6,v6),other(z7,v7)]
+case swap = [other(a,turn(a,z0)),other(a,turn(a,z1)),other(a,turn(a,z2)),other(a,turn(a,z3)),other(a,turn(a,z4)),other(a,turn(a,z5)),other(a,turn(a,z6)),other(a,turn(a,z7))]
+read p = compare(a,bank)
+read q = compare(c,bank)
+read z = compare(h,bank)
+read ebit = compare(e,post)
+read fbit = compare(f,post)
+read dbit = compare(d,post)
+read pp = compare(a,post)
+read qp = compare(c,post)
+read zp = compare(h,post)
+read masked = compare(c,mask)
+read flipped = compare(c,swap)
+read both = change(p,q)
+read zero = other(p,p)
+read expected = other(z,both)
+read undo = other(zp,change(pp,qp))
+read controlled = branch(p,other(q,z),z)
+prove force(zero,0,other(masked,both),0)
+refute force(zero,0,other(flipped,both),0)
+prove force(zero,0,other(p,pp),0)
+prove force(zero,0,other(q,qp),0)
+prove force(zero,0,other(zp,expected),0)
+prove force(zero,0,other(zp,controlled),0)
+prove force(zero,0,other(undo,z),0)
+prove force(zero,0,ebit,0)
+prove force(zero,0,fbit,0)
+prove force(zero,0,dbit,0)
+prove perp([pp,qp,zp])
+prove derive([pp,qp,zp],z)
+refute covers([pp,qp],z)
+refute covers([q,z],zp)
+refute build([p,q,z],[pp,qp,zp],0)
+prove build([p,q,z],[pp,qp,zp],1)

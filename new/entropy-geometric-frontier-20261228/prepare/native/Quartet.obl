@@ -1,0 +1,30 @@
+# Address-fixed chronological labels 142,134,158,150 in the winner.
+# Only bits 3 and 4 vary. x = bit 3 XOR 1, y = bit 4.
+model Quartet {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+O = other(a,a)
+C = other(a,b)
+case section = [O,b,a,C]
+case cut = [produce(a,O),produce(a,b),produce(a,a),produce(a,C)]
+read x = compare(a,section)
+read y = compare(b,section)
+read j = compare(C,cut)
+read both = change(x,y)
+read ninth = [1,1,1,0]
+read zero = other(x,x)
+read one = other(x,other(x,[1,1,1,1]))
+prove force(zero,0,other(j,both),0)
+prove force(zero,0,other(j,ninth),1)
+prove force(zero,0,one,1)
+prove cancel([one,x,y],[0,1,2,3])
+refute cancel([one,x,y,ninth],[0,1,2,3])
+refute cancel([one,x,y,j],[0,1,2,3])
+prove covers([x,y],ninth)
+prove derive([x,y],ninth)
+refute build([x,y],[ninth],0)
+refute build([x,y],[j],0)
+prove build([x,y],[ninth,j],1)
+refute reuse(section,y,[produce(a)])
+prove reversible(section,[x,y],y,[turn(a)])
