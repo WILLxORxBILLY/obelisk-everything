@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What must cross a shared port? · Obelisk</title>
+<style>
+select{max-width:100%}
+@media(max-width:500px){.matrix select{padding:5px 2px;min-width:46px}.matrix td,.matrix th{padding:7px 1px}.hero h1{font-size:41px}.matrix td{font-size:13px}.button-row button{font-size:12px}.controls{gap:12px}.result .big{font-size:27px}.trace li{font-size:13px}.trace code{font-size:14px}.result .row{font-size:13px}.tag{letter-spacing:.03em}}
+:root{--ink:#132f34;--muted:#4b6264;--teal:#00685d;--rust:#a43817;--line:#d3dfd9;--bg:#f6f7f2;--tint:#e4f4ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+header,nav,footer,.brand,.flex,.row,.controls,.group,.binary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding-block:21px;font-size:14px}
+.brand{font-weight:750;gap:10px}
+.brand svg{width:28px}
+.brand span{font-weight:500;color:var(--muted)}
+nav{gap:19px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+section,.hero,footer{border-top:1px solid #c9d4ce}
+section,.hero{padding-block:38px}
+.hero,.two,.three,.balance,.plots,.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:42px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.machine{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+.balance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font:500 clamp(42px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.044em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.032em}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h4{font-size:15px;font-weight:650}
+p{max-width:78ch}
+.hero p{margin-top:15px;font-size:17px}
+.eyebrow,.tag{display:block;font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:10px}.tag i{font-style:normal;text-transform:none;font-size:14px}
+.lead{margin:12px 0 22px}
+.note,small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption,.note{margin-top:9px}
+svg{display:block;width:100%;height:auto}
+.panel,.result,.callout{padding:clamp(15px,2vw,23px);border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.gap{margin-top:17px}
+.callout{border:0;background:var(--tint);border-radius:9px;padding:15px 18px}
+.result{background:var(--ink);color:white;border:0}
+.result .note,.result .tag{color:#c6e3db}
+.result h3,.result strong{color:#a4efcd}
+.result .row{border-bottom:1px solid #476264;padding:8px 0;font-size:15px}
+.result .row:last-child{border-bottom:0}
+.result .big{font:500 32px/1.18 Georgia,serif;margin:7px 0 12px;color:#a4efcd}
+.controls{align-items:flex-end;gap:16px 26px;margin-bottom:18px}
+.group,.binary{gap:5px}
+.group{margin-top:5px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:42px;min-width:42px;padding:9px 13px;background:white;border:1px solid #b4c6be;border-radius:7px;color:var(--ink)}
+button:hover,select:hover{background:#eff7f3;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #dc6c2f;outline-offset:3px}
+input{accent-color:var(--teal);margin:0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;height:30px}
+.control-line{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:13px;font-weight:600;font-size:15px;margin:10px 0}
+.control-line output{text-align:right}
+.binary{gap:9px}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600}
+table{width:100%;font:500 15px/1.4 var(--mono);border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.4 system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+.matrix{margin-top:5px}
+.matrix th,.matrix td{text-align:center;padding:6px 4px}
+.matrix td{font-size:15px}
+.matrix button{width:100%;padding:6px 3px;min-height:37px;border-color:transparent;font:600 15px var(--mono)}
+.pos{background:var(--tint);color:var(--teal);font-weight:700}
+.zero{color:#687c7d}
+.matrix button:hover{border-color:var(--teal)}
+
+.matrix.raw tr:nth-child(3) th,.matrix.raw tr:nth-child(3) td{border-top:0}
+.result .track{height:9px;margin:7px 0 14px;border-radius:3px;background:#446266}
+.track span{display:block;height:100%;border-radius:3px;background:#99e8c6}
+.track.alt span{background:#ffc298}
+.live,output{color:var(--teal)}
+.rust{color:var(--rust)}
+code,output,.mono{font:600 .97em/1.4 var(--mono)}
+details{margin-top:18px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+details figure{max-width:810px;margin-inline:auto}
+.trace{padding:0;margin:0;list-style:none;counter-reset:step}
+.trace li{counter-increment:step;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(step);display:grid;place-items:center;color:var(--teal);background:var(--tint);font:600 13px var(--mono);height:24px;border-radius:50%}
+.trace code{font-size:17px}
+.trace small{display:block;font-size:13px}
+#schedule b{font:600 19px var(--mono);margin:5px 0}
+.plots svg,details figure svg{border-radius:13px;border:1px solid var(--line)}
+.scroll{max-width:100%;overflow-x:auto}
+#cost td:first-child{font:500 14px system-ui;white-space:normal}
+#cost td:nth-child(2){color:var(--rust)}
+#cost td:last-child{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.hero{gap:25px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .result{grid-column:1/-1}
+.machine,.balance{grid-template-columns:minmax(0,1fr)}
+#graph{max-width:580px;margin:auto;width:100%}
+header{gap:15px}nav{font-size:13px;gap:13px}
+}
+@media(max-width:700px){
+.hero,.two,.three,.plots{grid-template-columns:minmax(0,1fr)}
+.hero figure{max-width:490px}
+.hero,section{padding-block:27px}
+header{padding-block:14px}
+.controls{gap:14px}
+.tag,.eyebrow{font-size:11px}
+#signed .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{padding:10px 8px}
+.tile .tag{font-size:10px;letter-spacing:.01em}
+.binary{gap:6px}
+button,select{padding:9px 11px;max-width:100%}
+.binary button{padding:7px 10px;gap:7px}
+th,td{padding:9px 5px;font-size:13px}
+#cost td:first-child{font-size:13px}
+#cost td{font-size:12px}
+}
+@media print{
+body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,footer,summary{display:none}
+section,.hero{padding-block:16px}
+.panel,figure,.result,.callout,table{break-inside:avoid}
+
+}
+input[type=text]{width:100%;font:500 16px var(--mono);padding:11px;color:var(--ink);border:1px solid #b4c6be;border-radius:7px;cursor:text}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--teal);color:white}
+.flex label{max-width:100%}
+.roll{max-height:214px;overflow:auto;scrollbar-width:thin}
+.roll th{position:sticky;top:0;background:white}
+#route{max-width:900px;margin:0 auto 22px}
+.big,.mono,code,b,strong{overflow-wrap:anywhere}
+#numbers code{display:block;font-weight:500;font-size:14px;margin:3px 0 13px}
+label small{display:block;margin-bottom:6px}
+.pairs .row{align-items:start}
+.pairs .row span{text-align:right}
+#summary{color:#a4efcd}
+#exactness{min-height:110px}
+@media(max-width:580px){#route{margin-bottom:6px}.row{gap:6px}.panel .row{font-size:14px}.result .row{font-size:13px}th,td{padding:8px 4px;font-size:13px}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2,16 16,2 30,16 16,30Z" fill="none" stroke="#00685d" stroke-width="3"/><path d="M2,16h28M16,2v28" stroke="#00685d" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#132f34"/></svg> Obelisk <span>/ Blueprint &nbsp;06</span></div>
+ <nav><a href="#boundary">Live state</a><a href="#support">Support</a><a href="#extend">Completion</a><a href="#trade">Parity</a><a href="#capacity">Capacity</a><a href="#width">Width</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div><span class="eyebrow">The December 21 Blueprint · interactive atlas</span>
+   <h1>What must cross a shared port?</h1>
+   <p>If two bits can only flip together, their parity is enough to predict every later parity. Allow a reset of the left bit and the next answer reveals the right one.</p>
+   <p>Change the legal calls, inspect the surviving histories and run a reversible program on a pair of 1,024-bit ports.</p>
+  </div><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 342" role="img" aria-label="Four pairs reduce to two parity classes for a joint flip. Resetting L reveals R." font-family="Arial,sans-serif"><title>Four pairs reduce to two parity classes for a joint flip. Resetting L reveals R.</title><rect width="482" height="342" fill="#132f34" rx="13"/><text x="24" y="33" font-size="21" text-anchor="start" fill="white" font-weight="700">Two calls on the same pair</text><text x="24" y="59" font-size="16" text-anchor="start" fill="#c9e3dd" font-weight="400">Alternative calls. The only reading is L ⊕ R.</text><text x="51" y="96" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Pairs</text><text x="157" y="96" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Parity</text><text x="286" y="96" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Flip both</text><text x="410" y="96" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Reset L</text><line x1="80" y1="125" x2="137" y2="146" stroke="#96efd1" stroke-width="2"/><rect x="24" y="110" width="54" height="30" rx="7" fill="#e3eee9"/><text x="51.0" y="130.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">00</text><rect x="389" y="110" width="42" height="30" rx="7" fill="#96efd1"/><text x="410.0" y="130.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">0</text><line x1="177" y1="146" x2="265" y2="146" stroke="#96efd1" stroke-width="2"/><rect x="136" y="120" width="42" height="52" rx="7" fill="#96efd1"/><text x="157.0" y="151.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="265" y="120" width="42" height="52" rx="7" fill="#96efd1"/><text x="286.0" y="151.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">0</text><line x1="308" y1="146" x2="388" y2="125" stroke="#a9c6be" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="308" y1="146" x2="388" y2="168" stroke="#a9c6be" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="80" y1="168" x2="137" y2="146" stroke="#96efd1" stroke-width="2"/><rect x="24" y="153" width="54" height="30" rx="7" fill="#e3eee9"/><text x="51.0" y="173.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11</text><rect x="389" y="153" width="42" height="30" rx="7" fill="#ffc197"/><text x="410.0" y="173.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="80" y1="211" x2="137" y2="232" stroke="#ffc197" stroke-width="2"/><rect x="24" y="196" width="54" height="30" rx="7" fill="#e3eee9"/><text x="51.0" y="216.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01</text><rect x="389" y="196" width="42" height="30" rx="7" fill="#ffc197"/><text x="410.0" y="216.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="177" y1="232" x2="265" y2="232" stroke="#ffc197" stroke-width="2"/><rect x="136" y="206" width="42" height="52" rx="7" fill="#ffc197"/><text x="157.0" y="237.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="265" y="206" width="42" height="52" rx="7" fill="#ffc197"/><text x="286.0" y="237.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="308" y1="232" x2="388" y2="211" stroke="#a9c6be" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="308" y1="232" x2="388" y2="254" stroke="#a9c6be" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="80" y1="254" x2="137" y2="232" stroke="#ffc197" stroke-width="2"/><rect x="24" y="239" width="54" height="30" rx="7" fill="#e3eee9"/><text x="51.0" y="259.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">10</text><rect x="389" y="239" width="42" height="30" rx="7" fill="#96efd1"/><text x="410.0" y="259.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">0</text><line x1="23" y1="291" x2="459" y2="291" stroke="#557477" stroke-width="1.5"/><text x="241" y="320" font-size="16" text-anchor="middle" fill="white" font-weight="700">Flip keeps each class. Reset splits each class.</text></svg></figure>
+ </div>
+ <figure id="route"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 77" role="img" aria-label="Declare the legal interface. Merge equivalent futures. Pack and update a live code. Use the digit to undo." font-family="Arial,sans-serif"><title>Declare the legal interface. Merge equivalent futures. Pack and update a live code. Use the digit to undo.</title><rect width="816" height="77" fill="#f6f7f2" rx="13"/><line x1="148" y1="38" x2="168" y2="38" stroke="#00685d" stroke-width="2"/><path d="M163,33 l6,5 -6,5" fill="none" stroke="#00685d" stroke-width="2"/><rect x="8" y="7" width="140" height="62" rx="7" fill="#cdf3de"/><text x="78" y="33" font-size="17" text-anchor="middle" fill="#00685d" font-weight="700">Declare</text><text x="78" y="55" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">Calls + replies</text><line x1="313" y1="38" x2="333" y2="38" stroke="#00685d" stroke-width="2"/><path d="M328,33 l6,5 -6,5" fill="none" stroke="#00685d" stroke-width="2"/><rect x="173" y="7" width="140" height="62" rx="7" fill="#cdf3de"/><text x="243" y="33" font-size="17" text-anchor="middle" fill="#00685d" font-weight="700">Merge</text><text x="243" y="55" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">Future classes</text><line x1="478" y1="38" x2="498" y2="38" stroke="#00685d" stroke-width="2"/><path d="M493,33 l6,5 -6,5" fill="none" stroke="#00685d" stroke-width="2"/><rect x="338" y="7" width="140" height="62" rx="7" fill="#cdf3de"/><text x="408" y="33" font-size="17" text-anchor="middle" fill="#00685d" font-weight="700">Pack</text><text x="408" y="55" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">Live index</text><line x1="643" y1="38" x2="663" y2="38" stroke="#00685d" stroke-width="2"/><path d="M658,33 l6,5 -6,5" fill="none" stroke="#00685d" stroke-width="2"/><rect x="503" y="7" width="140" height="62" rx="7" fill="#cdf3de"/><text x="573" y="33" font-size="17" text-anchor="middle" fill="#00685d" font-weight="700">Enact</text><text x="573" y="55" font-size="15" text-anchor="middle" fill="#132f34" font-weight="400">Code + digit</text><rect x="668" y="7" width="140" height="62" rx="7" fill="#132f34"/><text x="738" y="33" font-size="17" text-anchor="middle" fill="white" font-weight="700">Reverse</text><text x="738" y="55" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="400">Restore code</text></svg></figure>
+ <noscript>The static plates work offline. Enable JavaScript to run the examples.</noscript>
+ <section id="boundary">
+  <span class="eyebrow">01 · Declare the future</span>
+  <h2>Which distinctions survive a call?</h2>
+  <p class="lead">All four starting pairs are legal. The receiver reports L ⊕ R. Letter 0 flips both bits. Change any condition to restart with a new interface.</p>
+  <div class="two">
+   <div class="panel">
+    <div class="controls">
+     <label class="check"><input type="checkbox" id="ask">Read L too</label>
+     <label class="check"><input type="checkbox" id="guard">Flip only if L = 1</label>
+     <label class="check"><input type="checkbox" id="allow">Allow reset L</label>
+    </div>
+    <div class="scroll"><table aria-label="Live partition and next readings">
+     <thead><tr><th>Pair</th><th>Code</th><th>Reply</th><th>Flip →</th><th>Reset →</th></tr></thead><tbody id="parts"></tbody>
+    </table></div>
+    <p class="note">Highlighted rows match the current live code. Call columns show the next reply. A dash marks an unavailable call.</p>
+    <div id="exactness" class="gap callout"></div>
+   </div>
+   <div class="result">
+    <span class="tag">Executable checkpoint</span>
+    <div id="classes" class="big" aria-live="polite"></div>
+    <div class="flex">
+     <label for="start">Start</label><select id="start"><option>00</option><option selected>11</option><option>01</option><option>10</option></select>
+     <button id="restart">Restart</button>
+    </div>
+    <div class="gap">
+     <div class="row">Current code <strong id="current"></strong></div>
+     <div class="row">Current reply <strong id="reply"></strong></div>
+     <div class="row">Known call log <strong id="calls"></strong></div>
+     <div class="row">Saved digits <strong id="receipts"></strong></div>
+     <div class="row">Input bits + receipt bits <strong id="expense"></strong></div>
+    </div>
+    <div class="flex gap"><button id="flip">0 · Flip</button><button id="reset">1 · Reset L</button><button id="back">Undo</button></div>
+    <p id="event" class="note" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="balance gap">
+   <div class="panel">
+    <h3>Specify the object the inverse must recover</h3>
+    <p class="gap">In the two-class interface the implementation stores only parity. Flip acts as the identity on that bit. Undo restores the class. Requiring recovery of the original raw pair would keep a second bit.</p>
+    <p class="gap">With reset enabled, both old values of L reach the same new code for fixed R. Save one bit on each reset. The inverse reads the known call and the saved bit. Flip is its own inverse on its image.</p>
+    <p class="note">The demo logs one input bit per call when both letters exist, plus one digit per reset. A fixed single letter costs zero input bits. Stack length and framing are external and excluded from these payload counts. The start menu supplies a new run only.</p>
+    <details><summary>Compare with Boundary.obl</summary><p>The native control uses the reflected case. It erases R and reads L. Swapping L and R preserves parity and joint flip. The same two pairs break each parity class, with the surviving coordinate reversed.</p></details>
+   </div>
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 312" role="img" aria-label="Before reset both 01 and 11 reach 01. Saving the old left bit separates the inverse choices." font-family="Arial,sans-serif"><title>Before reset both 01 and 11 reach 01. Saving the old left bit separates the inverse choices.</title><rect width="468" height="312" fill="white" rx="13"/><text x="20" y="33" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Which left bit was erased?</text><text x="20" y="58" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Reset L with R = 1. Save D = old L.</text><text x="57" y="99" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">Before</text><text x="230" y="99" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">After</text><text x="409" y="99" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">Inverse</text><line x1="88" y1="139" x2="199" y2="174" stroke="#00685d" stroke-width="2"/><line x1="261" y1="174" x2="377" y2="139" stroke="#00685d" stroke-width="2"/><rect x="26" y="120" width="62" height="38" rx="7" fill="#cdf3de"/><text x="57.0" y="144.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01</text><rect x="378" y="120" width="62" height="38" rx="7" fill="#cdf3de"/><text x="409.0" y="144.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01</text><text x="320" y="131" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">D = 0</text><line x1="88" y1="210" x2="199" y2="174" stroke="#a43817" stroke-width="2"/><line x1="261" y1="174" x2="377" y2="210" stroke="#a43817" stroke-width="2"/><rect x="26" y="191" width="62" height="38" rx="7" fill="#ffe3cf"/><text x="57.0" y="215.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11</text><rect x="378" y="191" width="62" height="38" rx="7" fill="#ffe3cf"/><text x="409.0" y="215.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11</text><text x="320" y="216" font-size="15" text-anchor="middle" fill="#a43817" font-weight="700">D = 1</text><rect x="198" y="155" width="64" height="38" rx="7" fill="#132f34"/><text x="230.0" y="179.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">01</text><rect x="16" y="250" width="435" height="43" rx="7" fill="#edf3ef"/><text x="234" y="277" font-size="15" text-anchor="middle" fill="#132f34" font-weight="700">The inverse knows which call was made.</text></svg></figure>
+  </div>
+ </section>
+ <section id="support">
+  <span class="eyebrow">02 · Count, mass and legal reuse</span>
+  <h2>Who is actually at the port?</h2>
+  <p class="lead">Shared ports carry one value twice. Independent ports allow every ordered pair. Write a legal history as (U, E), with L = U and R = U ⊕ E. E is fixed to 0 for equal pairs, fixed to 1 for opposite pairs and free for the product.</p>
+  <div class="plots"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 302" role="img" aria-label="The shared model reads one bit at both ports. The independent model admits the Cartesian product." font-family="Arial,sans-serif"><title>The shared model reads one bit at both ports. The independent model admits the Cartesian product.</title><rect width="468" height="302" fill="white" rx="13"/><text x="21" y="34" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Which occurrences are paired?</text><text x="21" y="59" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">The rule L = R constrains the joint support.</text><text x="117" y="103" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">Shared</text><line x1="117" y1="162" x2="69" y2="199" stroke="#00685d" stroke-width="2.5"/><rect x="42" y="199" width="54" height="37" rx="7" fill="#edf3ef"/><text x="69.0" y="222.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">L</text><rect x="90" y="125" width="54" height="37" rx="7" fill="#cdf3de"/><text x="117.0" y="148.94" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">U</text><line x1="117" y1="162" x2="165" y2="199" stroke="#00685d" stroke-width="2.5"/><rect x="138" y="199" width="54" height="37" rx="7" fill="#edf3ef"/><text x="165.0" y="222.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">R</text><text x="117" y="273" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">2 choices</text><text x="351" y="103" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">Independent</text><line x1="303" y1="162" x2="303" y2="199" stroke="#00685d" stroke-width="2.5"/><rect x="276" y="199" width="54" height="37" rx="7" fill="#edf3ef"/><text x="303.0" y="222.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">L</text><rect x="276" y="125" width="54" height="37" rx="7" fill="#cdf3de"/><text x="303.0" y="148.94" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">U</text><line x1="399" y1="162" x2="399" y2="199" stroke="#00685d" stroke-width="2.5"/><rect x="372" y="199" width="54" height="37" rx="7" fill="#edf3ef"/><text x="399.0" y="222.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">R</text><rect x="372" y="125" width="54" height="37" rx="7" fill="#cdf3de"/><text x="399.0" y="148.94" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">V</text><text x="351" y="273" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">4 choices</text><line x1="234" y1="82" x2="234" y2="279" stroke="#cfddd7" stroke-width="1.5"/></svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 308" role="img" aria-label="The difference of the two supports vanishes on each margin. One joint count and the margins determine the table." font-family="Arial,sans-serif"><title>The difference of the two supports vanishes on each margin. One joint count and the margins determine the table.</title><rect width="470" height="308" fill="white" rx="13"/><text x="20" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">One invisible square</text><text x="20" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Equal pairs minus opposite pairs</text><line x1="46" y1="109" x2="46" y2="226" stroke="#a43817" stroke-width="3" stroke-dasharray="5 4"/><rect x="29" y="153" width="34" height="28" rx="7" fill="#ffe3cf"/><text x="46.0" y="172.44" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">−1</text><line x1="196" y1="109" x2="196" y2="226" stroke="#a43817" stroke-width="3" stroke-dasharray="5 4"/><rect x="179" y="153" width="34" height="28" rx="7" fill="#ffe3cf"/><text x="196.0" y="172.44" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">−1</text><line x1="46" y1="109" x2="196" y2="109" stroke="#00685d" stroke-width="3"/><rect x="104" y="95" width="34" height="28" rx="7" fill="#cdf3de"/><text x="121.0" y="114.44" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">+1</text><rect x="23" y="91" width="46" height="36" rx="7" fill="#132f34"/><text x="46.0" y="114.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">L0</text><rect x="173" y="91" width="46" height="36" rx="7" fill="#132f34"/><text x="196.0" y="114.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">R0</text><line x1="46" y1="226" x2="196" y2="226" stroke="#00685d" stroke-width="3"/><rect x="104" y="212" width="34" height="28" rx="7" fill="#cdf3de"/><text x="121.0" y="231.44" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">+1</text><rect x="23" y="208" width="46" height="36" rx="7" fill="#132f34"/><text x="46.0" y="231.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">R1</text><rect x="173" y="208" width="46" height="36" rx="7" fill="#132f34"/><text x="196.0" y="231.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">L1</text><text x="259" y="99" font-size="16" text-anchor="start" fill="#132f34" font-weight="700">After keeping L = 1</text><rect x="259" y="116" width="183" height="38" rx="7" fill="#cdf3de"/><text x="350.5" y="140.44" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">Equal   →   R = 1</text><rect x="259" y="163" width="183" height="38" rx="7" fill="#ffe3cf"/><text x="350.5" y="187.44" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">Opposite   →   R = 0</text><text x="259" y="232" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">One joint cell repairs it.</text><line x1="22" y1="261" x2="448" y2="261" stroke="#cfddd7" stroke-width="1.5"/><text x="235" y="287" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">At each vertex, +1 and −1 cancel.</text></svg></figure></div>
+  <div class="panel gap">
+   <div class="controls">
+    <label><small>Admitted histories</small><select id="domain"><option value="0">Shared · equal pairs</option><option value="1">Opposite pairs</option><option value="*" selected>Product · all pairs</option></select></label>
+    <label><small>Keep L</small><select id="left"><option value="*">Both</option><option>0</option><option selected>1</option></select></label>
+    <label><small>Then keep L ⊕ R</small><select id="xor"><option value="*">Both</option><option>0</option><option>1</option></select></label>
+    <label><small>Then keep R</small><select id="right"><option value="*">Both</option><option>0</option><option>1</option></select></label>
+    <button id="clear">Clear keeps</button>
+   </div>
+   <label class="control-line">Mass if E = 1<input type="range" id="weight" min="0" max="5" value="0"><output id="mw"></output></label>
+   <p class="note">Each legal history contributes one count. Equal pairs carry mass 3. The slider changes mass only. The product describes allowed pairs even when their weights are correlated.</p>
+  </div>
+  <div class="two gap">
+   <div class="panel">
+    <h3>Hidden histories</h3>
+    <div class="scroll"><table class="gap" aria-label="Individual histories"><thead><tr><th>U E</th><th>L R</th><th>Count</th><th>Mass</th><th>Kept</th></tr></thead><tbody id="history"></tbody></table></div>
+    <p class="note">All three filters must hold. The history labels here are for auditing the population. A quotient cannot use a discarded E as free memory.</p>
+   </div>
+   <div class="panel">
+    <h3>Joint table after conditioning</h3>
+    <div class="scroll"><table class="gap" aria-label="Counts and masses"><thead><tr><th>Count / mass</th><th>R = 0</th><th>R = 1</th><th>All</th></tr></thead><tbody id="joint"></tbody></table></div>
+    <p class="note">One joint count with both count margins fixes the square by subtraction. Reconstructing mass independently requires its own joint entry and margins.</p>
+   </div>
+  </div>
+  <div class="two gap">
+   <div class="result" aria-live="polite">
+    <span class="tag">Next probe · R</span><div class="big" id="forced"></div>
+    <div class="row">Counts for (0, 1)<strong id="counts"></strong></div>
+    <div class="row">Masses for (0, 1)<strong id="masses"></strong></div>
+    <div class="row">Count parity for (0, 1)<strong id="parities"></strong></div>
+    <div class="row">Support of R<strong id="reachable"></strong></div>
+    <div class="row">Weighted share of R = 1<strong id="share"></strong></div>
+   </div>
+   <div class="panel">
+    <h3>A conditional Force test</h3>
+    <p class="gap" id="verdict"></p>
+    <p class="note">Force requires a nonempty support and the same reply on every surviving history. Even a count of two has parity zero while certifying reachability.</p>
+    <div class="flex gap"><button id="zero">Zero-mass witness</button><button id="equal">Keep equal</button><button id="opposite">Keep opposite</button></div>
+   </div>
+  </div>
+ </section>
+
+
+ <section id="extend">
+  <span class="eyebrow">03 · Integer witnesses</span>
+  <h2>Can all the local tables come from one population?</h2>
+  <p class="lead">Suppose every subset of at most d coordinates has an integer count table, all agree on overlaps and their common total is k. For d ≥ 2 and k &lt; d there is a unique global table. At k = d, even existence can fail.</p>
+  <div class="two">
+   <div class="panel">
+    <label><small>Consistent marginal family</small><select id="family">
+     <option value="single">k = d − 1 · global unit words</option>
+     <option value="missing" selected>k = d · exactly one 1 in every view</option>
+     <option value="trade">k = 2ᵈ · one of each visible word</option>
+    </select></label>
+    <label class="control-line">Depth d<input type="range" id="depth" min="2" max="7" value="2"><output id="depthOut"></output></label>
+    <div class="flex"><label for="omit">Omit one coordinate</label><select id="omit"></select></div>
+    <div class="roll gap" tabindex="0"><table aria-label="Visible word counts and split by omitted bit"><thead><tr><th id="visibleCols"></th><th>Count</th><th>Bit = 0</th><th>Bit = 1</th></tr></thead><tbody id="local"></tbody></table></div>
+    <p class="note">The last columns split each count by the missing bit in a valid completion. A dash means no completion exists. Zero-count rows are implicit.</p>
+   </div>
+   <div class="result">
+    <span class="tag">Exact completion search · n = d + 1</span><div class="big" id="answer" aria-live="polite"></div>
+    <div class="row">Common total k<strong id="total"></strong></div>
+    <div class="row">Agreements checked<strong id="pairs"></strong></div>
+    <div class="row">Global words checked per trial<strong id="words"></strong></div>
+    <div class="row">Feasible counts at 0…0<strong id="possible"></strong></div>
+    <div class="flex gap" id="chooser"><label for="witness">Show completion</label><select id="witness"></select></div>
+    <p id="proof" class="note"></p>
+   </div>
+  </div>
+  <div class="balance gap">
+   <div class="panel">
+    <h3>Why the search is exact for these examples</h3>
+    <p class="gap">Every visible count is the sum of two adjacent full-word counts that differ in the hidden bit. Try each possible integer count at the all-zero word. Subtraction determines the rest along the edges of the binary cube. Reject a negative count or a failed edge equation.</p>
+    <p class="note">This interactive check uses n = d + 1 only. It visits 2ⁿ words per trial. The general small-total proof applies to arbitrary finite coordinate sets.</p>
+    <details><summary>Why k &lt; d suffices more generally</summary>
+     <p>Remove constant coordinates. If any variable remains, split on one varying coordinate. Each nonempty slice has total at most k − 1 and consistent depth d − 1, so induction gives its global table. Total zero or one is immediate.</p>
+     <p class="gap">The sum agrees with all tables to depth d − 1. On a d-coordinate view a nonzero integer difference with vanishing proper margins needs at least 2ᵈ⁻¹ positive units, more than k. Hence every depth-d table agrees too. The same argument fixes the slices of any completion uniquely.</p>
+    </details>
+   </div>
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 320" role="img" aria-label="The three binary coordinates cannot all disagree in pairs. Pair counts agree on every intersection." font-family="Arial,sans-serif"><title>The three binary coordinates cannot all disagree in pairs. Pair counts agree on every intersection.</title><rect width="470" height="320" fill="white" rx="13"/><text x="22" y="35" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Three incompatible views</text><text x="22" y="60" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">d = 2 and k = 2. Every pair must disagree.</text><line x1="118" y1="114" x2="55" y2="227" stroke="#a43817" stroke-width="3"/><rect x="73.5" y="158.5" width="26" height="24" rx="7" fill="#ffe3cf"/><text x="86.5" y="175.94" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">≠</text><line x1="55" y1="227" x2="181" y2="227" stroke="#a43817" stroke-width="3"/><rect x="105.0" y="215.0" width="26" height="24" rx="7" fill="#ffe3cf"/><text x="118.0" y="232.44" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">≠</text><line x1="181" y1="227" x2="118" y2="114" stroke="#a43817" stroke-width="3"/><rect x="136.5" y="158.5" width="26" height="24" rx="7" fill="#ffe3cf"/><text x="149.5" y="175.94" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">≠</text><rect x="97" y="96" width="42" height="36" rx="7" fill="#132f34"/><text x="118.0" y="119.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">A</text><rect x="34" y="209" width="42" height="36" rx="7" fill="#132f34"/><text x="55.0" y="232.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">B</text><rect x="160" y="209" width="42" height="36" rx="7" fill="#132f34"/><text x="181.0" y="232.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">C</text><text x="254" y="110" font-size="15" text-anchor="start" fill="#132f34" font-weight="700">Every pair admits</text><rect x="255" y="125" width="66" height="37" rx="7" fill="#cdf3de"/><text x="288.0" y="148.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01</text><rect x="333" y="125" width="66" height="37" rx="7" fill="#cdf3de"/><text x="366.0" y="148.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">10</text><text x="254" y="197" font-size="15" text-anchor="start" fill="#132f34" font-weight="400">If A = 0 then B = C = 1.</text><text x="254" y="220" font-size="15" text-anchor="start" fill="#132f34" font-weight="400">If A = 1 then B = C = 0.</text><text x="254" y="243" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Either way B = C.</text><line x1="21" y1="271" x2="448" y2="271" stroke="#cfddd7" stroke-width="1.5"/><text x="235" y="298" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="700">Both one-bit margins are fair on every edge.</text></svg></figure>
+  </div>
+ </section>
+ <section id="trade">
+  <span class="eyebrow">04 · Whole support</span>
+  <h2>How much can a missing coordinate hide?</h2>
+  <p class="lead">Give each even-parity N-bit word one count. Do the same separately for the odd words. Every proper projection agrees. The complete supports are disjoint.</p>
+  <div class="two">
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 344" role="img" aria-label="The four even and four odd words on three bits both project to all four two-bit words once." font-family="Arial,sans-serif"><title>The four even and four odd words on three bits both project to all four two-bit words once.</title><rect width="470" height="344" fill="#132f34" rx="13"/><text x="22" y="35" font-size="20" text-anchor="start" fill="white" font-weight="700">Same projections, opposite parity</text><text x="22" y="60" font-size="15" text-anchor="start" fill="#c9e3dd" font-weight="400">Hide the third coordinate of each word.</text><text x="72" y="99" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Even</text><text x="235" y="99" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Visible</text><text x="398" y="99" font-size="15" text-anchor="middle" fill="#c9e3dd" font-weight="700">Odd</text><line x1="104" y1="136" x2="360" y2="136" stroke="#89a29e" stroke-width="2"/><rect x="36" y="119" width="72" height="34" rx="7" fill="#96efd1"/><text x="72.0" y="141.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">00 0</text><rect x="362" y="119" width="72" height="34" rx="7" fill="#ffc197"/><text x="398.0" y="141.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">00 1</text><rect x="199" y="119" width="72" height="34" rx="7" fill="#dceae7"/><text x="235.0" y="141.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">00</text><line x1="104" y1="181" x2="360" y2="181" stroke="#89a29e" stroke-width="2"/><rect x="36" y="164" width="72" height="34" rx="7" fill="#96efd1"/><text x="72.0" y="186.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01 1</text><rect x="362" y="164" width="72" height="34" rx="7" fill="#ffc197"/><text x="398.0" y="186.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01 0</text><rect x="199" y="164" width="72" height="34" rx="7" fill="#dceae7"/><text x="235.0" y="186.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">01</text><line x1="104" y1="226" x2="360" y2="226" stroke="#89a29e" stroke-width="2"/><rect x="36" y="209" width="72" height="34" rx="7" fill="#96efd1"/><text x="72.0" y="231.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">10 1</text><rect x="362" y="209" width="72" height="34" rx="7" fill="#ffc197"/><text x="398.0" y="231.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">10 0</text><rect x="199" y="209" width="72" height="34" rx="7" fill="#dceae7"/><text x="235.0" y="231.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">10</text><line x1="104" y1="271" x2="360" y2="271" stroke="#89a29e" stroke-width="2"/><rect x="36" y="254" width="72" height="34" rx="7" fill="#96efd1"/><text x="72.0" y="276.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11 0</text><rect x="362" y="254" width="72" height="34" rx="7" fill="#ffc197"/><text x="398.0" y="276.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11 1</text><rect x="199" y="254" width="72" height="34" rx="7" fill="#dceae7"/><text x="235.0" y="276.44" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">11</text><text x="235" y="320" font-size="16" text-anchor="middle" fill="white" font-weight="700">Four occurrences on each side suffice.</text></svg></figure>
+   <div class="panel">
+    <label class="control-line">Total bits<input type="range" id="n" min="2" max="50" value="3"><output id="nout"></output></label>
+    <label class="control-line">Visible bits<input type="range" id="h" min="0" max="3" value="2"><output id="hout"></output></label>
+    <div class="scroll"><table aria-label="Even and odd counts"><thead><tr><th>Count</th><th>Even</th><th>Odd</th></tr></thead><tbody id="diff"></tbody></table></div>
+    <p class="callout gap" id="why"></p>
+   </div>
+  </div>
+  <p class="note">The lower bound holds for all finite alphabets. A nonzero signed integer table with all proper margins zero has at least two nonzero slices along any coordinate. Each slice again has zero proper margins. Starting from one positive unit in dimension one and doubling gives at least 2ᴺ⁻¹ positive units. This is the ambiguity threshold for full proper marginals, distinct from the existence threshold above.</p>
+ </section>
+ <section id="capacity">
+  <span class="eyebrow">05 · Rust compiler · measured and exact</span>
+  <h2>Two program types can encode a huge live space</h2>
+  <p class="lead">Now both b-bit values are fully readable. One legal call, letter 0, erases the pair and enters a terminal with no calls. The inverse receives a single bit. Choose the actual domain and run the packed update.</p>
+  <div class="two">
+   <div class="panel">
+    <div class="flex">
+     <label><small>Legal starting pairs</small><select id="mode"><option value="shared">Shared</option><option value="independent" selected>Independent</option></select></label>
+     <span>Free bits B = <output id="free"></output></span>
+    </div>
+    <label class="control-line">Bits per port<input type="range" id="size" min="0" max="10" value="3"><output id="bitsOut"></output></label>
+    <label><small>Source rank x in decimal</small><input id="rank" type="text" maxlength="650" inputmode="numeric" value="65535"></label>
+    <div class="flex gap"><button id="first">First</button><button id="mid">Middle</button><button id="last">Last</button><button id="load" class="primary">Load rank</button></div>
+    <p class="note" id="inputNote" aria-live="polite"></p>
+    <div class="callout gap">Shared uses L = R = x. Independent uses high and low b-bit fields. Changing size or domain loads the last source rank.</div>
+   </div>
+   <div class="result">
+    <span class="tag">Packed program · 2 types</span>
+    <div class="big" id="phase" aria-live="polite"></div>
+    <div class="row">Live index<strong id="code"></strong></div>
+    <div class="row">Left / right<strong id="decoded"></strong></div>
+    <div class="row">Terminal copy<strong id="copy"></strong></div>
+    <div class="row">Saved receipt<strong id="digit"></strong></div>
+    <div class="row">Live bits + saved bits<strong id="charge"></strong></div>
+    <div class="flex gap"><button id="erase">Erase pair</button><button id="undo">Undo erasure</button></div>
+    <p class="note">Only one input exists. The code range identifies the phase. The inverse uses the terminal code and receipt alone. Long values appear in full below.</p>
+   </div>
+  </div>
+  <div class="two gap">
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 331" role="img" aria-label="Pair adjacent ordinal codes and keep one receipt bit for a known erasure input." font-family="Arial,sans-serif"><title>Pair adjacent ordinal codes and keep one receipt bit for a known erasure input.</title><rect width="466" height="331" fill="white" rx="13"/><text x="20" y="33" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Erase one of eight readable codes</text><text x="20" y="59" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Three free bits · four copies of one terminal</text><rect x="18" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="40.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">000</text><line x1="40" y1="128" x2="67.5" y2="199" stroke="#00685d" stroke-width="2"/><rect x="25" y="137" width="30" height="26" rx="7" fill="#cdf3de"/><text x="40.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="24.5" y="200" width="86" height="36" rx="7" fill="#132f34"/><text x="67.5" y="223.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">Copy 0</text><rect x="73" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="95.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">001</text><line x1="95" y1="128" x2="67.5" y2="199" stroke="#a43817" stroke-width="2"/><rect x="80" y="137" width="30" height="26" rx="7" fill="#ffe3cf"/><text x="95.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="128" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="150.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">010</text><line x1="150" y1="128" x2="177.5" y2="199" stroke="#00685d" stroke-width="2"/><rect x="135" y="137" width="30" height="26" rx="7" fill="#cdf3de"/><text x="150.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="134.5" y="200" width="86" height="36" rx="7" fill="#132f34"/><text x="177.5" y="223.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">Copy 1</text><rect x="183" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="205.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">011</text><line x1="205" y1="128" x2="177.5" y2="199" stroke="#a43817" stroke-width="2"/><rect x="190" y="137" width="30" height="26" rx="7" fill="#ffe3cf"/><text x="205.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="238" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="260.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">100</text><line x1="260" y1="128" x2="287.5" y2="199" stroke="#00685d" stroke-width="2"/><rect x="245" y="137" width="30" height="26" rx="7" fill="#cdf3de"/><text x="260.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="244.5" y="200" width="86" height="36" rx="7" fill="#132f34"/><text x="287.5" y="223.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">Copy 2</text><rect x="293" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="315.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">101</text><line x1="315" y1="128" x2="287.5" y2="199" stroke="#a43817" stroke-width="2"/><rect x="300" y="137" width="30" height="26" rx="7" fill="#ffe3cf"/><text x="315.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">1</text><rect x="348" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="370.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">110</text><line x1="370" y1="128" x2="397.5" y2="199" stroke="#00685d" stroke-width="2"/><rect x="355" y="137" width="30" height="26" rx="7" fill="#cdf3de"/><text x="370.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="354.5" y="200" width="86" height="36" rx="7" fill="#132f34"/><text x="397.5" y="223.44" font-size="16" text-anchor="middle" fill="white" font-weight="700">Copy 3</text><rect x="403" y="95" width="44" height="33" rx="7" fill="#edf3ef"/><text x="425.0" y="116.94" font-size="16" text-anchor="middle" fill="#132f34" font-weight="700">111</text><line x1="425" y1="128" x2="397.5" y2="199" stroke="#a43817" stroke-width="2"/><rect x="410" y="137" width="30" height="26" rx="7" fill="#ffe3cf"/><text x="425.0" y="154.76" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">1</text><text x="233" y="264" font-size="15" text-anchor="middle" fill="#132f34" font-weight="700">Receipt D is the low bit. Copy is the high pair.</text><line x1="18" y1="283" x2="444" y2="283" stroke="#cfddd7" stroke-width="1.5"/><text x="233" y="312" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">8 source codes + 4 terminal copies = 12 codes</text></svg></figure>
+   <div class="panel">
+    <h3>Matching lower and upper bounds</h3>
+    <p class="gap">There are 2ᴮ readable starts. If the terminal has c live copies, its copies and one digit distinguish at most 2c starts. Hence c ≥ 2ᴮ⁻¹. Assign copy ⌊x/2⌋ and save x mod 2. This reaches the bound.</p>
+    <p class="gap">The disjoint source and terminal ranges need exactly 3 × 2ᴮ⁻¹ codes, or B + 1 packed bits. Both types use the same rule for every rank. Sharing saves b live bits here because equality removes legal starts.</p>
+    <p class="note">A zero weight alone never removes the corresponding start.</p>
+    <details><summary>Compare with Erase.obl</summary><p>The native eight-row check reads three bits A, B, C. H and K retain A and B in the terminal copy. The separate digit D retains C. Removing any one of H, K, D breaks recovery. The second tested map sends (A ⊕ B, C ⊕ B) and retains A. Then B = A ⊕ (A ⊕ B) recovers the middle bit and C follows.</p></details>
+   </div>
+  </div>
+  <details class="panel" id="numbers"><summary>Exact integers for the current checkpoint</summary><div id="digits"></div></details>
+  <div class="two gap">
+   <div class="panel">
+    <h3 id="compare"></h3>
+    <div class="scroll"><table aria-label="Exact code and bit costs"><thead><tr><th>Domain</th><th>Live codes</th><th>Bits</th></tr></thead><tbody id="costs"></tbody></table></div>
+    <p class="note">Counts use integer arithmetic. The first plot shows log₂ of the exact counts. The second rounds up to packed bits.</p>
+   </div>
+   <div class="panel">
+    <h3>Rust timings · independent case</h3>
+    <div class="scroll"><table aria-label="Median nanoseconds per operation"><thead><tr><th>Build</th><th>Dispatch</th><th>Undo</th></tr></thead><tbody id="timing"></tbody></table></div>
+    <p class="note">Median of seven batches, each of 100 builds or 1,000 calls. The last rank is the timing input. These frozen samples describe one run. They do not bound future runtime.</p>
+   </div>
+  </div>
+  <div class="plots gap"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 392" role="img" aria-label="Live codes" font-family="Arial,sans-serif"><title>Live codes</title><rect width="476" height="392" fill="white" rx="13"/><text x="22" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Live codes</text><text x="22" y="56" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">log₂ of total count</text><line x1="62" y1="280.0" x2="430" y2="280.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="285.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">0</text><line x1="62" y1="240.4" x2="430" y2="240.4" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="245.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">500</text><line x1="62" y1="200.8" x2="430" y2="200.8" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="205.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">1000</text><line x1="62" y1="161.2" x2="430" y2="161.2" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="166.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">1500</text><line x1="62" y1="121.6" x2="430" y2="121.6" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="126.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2000</text><line x1="62" y1="82.0" x2="430" y2="82.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="87.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2500</text><text x="62.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="98.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="135.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="172.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="209.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="246.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">32</text><text x="282.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">64</text><text x="319.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">128</text><text x="356.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">256</text><text x="393.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">512</text><text x="430.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1024</text><text x="242" y="329" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Bits per port · doubling each step</text><line x1="430" y1="74" x2="430" y2="285" stroke="#88a698" class="cursor" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,279.874 98.8,279.795 135.6,279.637 172.4,279.32 209.2,278.686 246,277.419 282.8,274.885 319.6,269.816 356.4,259.678 393.2,239.403 430,198.853" stroke="#00685d" fill="none" stroke-width="2.3"/><circle cx="62" cy="279.874" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="98.8" cy="279.795" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="135.6" cy="279.637" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="172.4" cy="279.32" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="209.2" cy="278.686" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="246" cy="277.419" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282.8" cy="274.885" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="319.6" cy="269.816" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="356.4" cy="259.678" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="393.2" cy="239.403" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="430" cy="198.853" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><line x1="31" y1="366" x2="54" y2="366" stroke="#00685d" stroke-width="3"/><text x="61" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Shared</text><polyline points="62,279.795 98.8,279.637 135.6,279.32 172.4,278.686 209.2,277.419 246,274.885 282.8,269.816 319.6,259.678 356.4,239.403 393.2,198.853 430,117.752" stroke="#a43817" fill="none" stroke-width="2.3"/><rect x="59.0" y="276.79527096994286" width="6" height="6" rx="0" fill="#a43817"/><rect x="95.8" y="276.6368709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="132.6" y="276.3200709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="169.4" y="275.6864709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="206.2" y="274.4192709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="243.0" y="271.8848709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.8" y="266.81607096994287" width="6" height="6" rx="0" fill="#a43817"/><rect x="316.6" y="256.6784709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="353.4" y="236.40327096994287" width="6" height="6" rx="0" fill="#a43817"/><rect x="390.2" y="195.8528709699429" width="6" height="6" rx="0" fill="#a43817"/><rect x="427.0" y="114.75207096994288" width="6" height="6" rx="0" fill="#a43817"/><line x1="188" y1="366" x2="211" y2="366" stroke="#a43817" stroke-width="3"/><text x="218" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Independent</text></svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 392" role="img" aria-label="Packed live index" font-family="Arial,sans-serif"><title>Packed live index</title><rect width="476" height="392" fill="white" rx="13"/><text x="22" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Packed live index</text><text x="22" y="56" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Whole bits · linear scale</text><line x1="62" y1="280.0" x2="430" y2="280.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="285.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">0</text><line x1="62" y1="240.4" x2="430" y2="240.4" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="245.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">500</text><line x1="62" y1="200.8" x2="430" y2="200.8" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="205.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">1000</text><line x1="62" y1="161.2" x2="430" y2="161.2" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="166.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">1500</text><line x1="62" y1="121.6" x2="430" y2="121.6" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="126.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2000</text><line x1="62" y1="82.0" x2="430" y2="82.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="87.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">2500</text><text x="62.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="98.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="135.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="172.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="209.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="246.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">32</text><text x="282.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">64</text><text x="319.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">128</text><text x="356.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">256</text><text x="393.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">512</text><text x="430.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1024</text><text x="242" y="329" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Bits per port · doubling each step</text><line x1="430" y1="74" x2="430" y2="285" stroke="#88a698" class="cursor" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,279.842 98.8,279.762 135.6,279.604 172.4,279.287 209.2,278.654 246,277.386 282.8,274.852 319.6,269.783 356.4,259.646 393.2,239.37 430,198.82" stroke="#00685d" fill="none" stroke-width="2.3"/><circle cx="62" cy="279.842" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="98.8" cy="279.762" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="135.6" cy="279.604" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="172.4" cy="279.287" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="209.2" cy="278.654" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="246" cy="277.386" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282.8" cy="274.852" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="319.6" cy="269.783" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="356.4" cy="259.646" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="393.2" cy="239.37" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="430" cy="198.82" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><line x1="31" y1="366" x2="54" y2="366" stroke="#00685d" stroke-width="3"/><text x="61" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Shared</text><polyline points="62,279.762 98.8,279.604 135.6,279.287 172.4,278.654 209.2,277.386 246,274.852 282.8,269.783 319.6,259.646 356.4,239.37 393.2,198.82 430,117.719" stroke="#a43817" fill="none" stroke-width="2.3"/><rect x="59.0" y="276.7624" width="6" height="6" rx="0" fill="#a43817"/><rect x="95.8" y="276.604" width="6" height="6" rx="0" fill="#a43817"/><rect x="132.6" y="276.2872" width="6" height="6" rx="0" fill="#a43817"/><rect x="169.4" y="275.6536" width="6" height="6" rx="0" fill="#a43817"/><rect x="206.2" y="274.3864" width="6" height="6" rx="0" fill="#a43817"/><rect x="243.0" y="271.852" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.8" y="266.7832" width="6" height="6" rx="0" fill="#a43817"/><rect x="316.6" y="256.6456" width="6" height="6" rx="0" fill="#a43817"/><rect x="353.4" y="236.3704" width="6" height="6" rx="0" fill="#a43817"/><rect x="390.2" y="195.82" width="6" height="6" rx="0" fill="#a43817"/><rect x="427.0" y="114.7192" width="6" height="6" rx="0" fill="#a43817"/><line x1="188" y1="366" x2="211" y2="366" stroke="#a43817" stroke-width="3"/><text x="218" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Independent</text></svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 392" role="img" aria-label="Compile the interface" font-family="Arial,sans-serif"><title>Compile the interface</title><rect width="476" height="392" fill="white" rx="13"/><text x="22" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Compile the interface</text><text x="22" y="56" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Nanoseconds · linear scale</text><line x1="62" y1="280.0" x2="430" y2="280.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="285.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">0</text><line x1="62" y1="240.4" x2="430" y2="240.4" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="245.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">7000</text><line x1="62" y1="200.8" x2="430" y2="200.8" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="205.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">14000</text><line x1="62" y1="161.2" x2="430" y2="161.2" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="166.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">21000</text><line x1="62" y1="121.6" x2="430" y2="121.6" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="126.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">28000</text><line x1="62" y1="82.0" x2="430" y2="82.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="87.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">35000</text><text x="62.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="98.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="135.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="172.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="209.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="246.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">32</text><text x="282.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">64</text><text x="319.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">128</text><text x="356.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">256</text><text x="393.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">512</text><text x="430.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1024</text><text x="242" y="329" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Bits per port · doubling each step</text><line x1="430" y1="74" x2="430" y2="285" stroke="#88a698" class="cursor" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,230.919 98.8,210.095 135.6,176.865 172.4,207.515 209.2,232.48 246,231.315 282.8,225.516 319.6,198.147 356.4,228.084 393.2,190.691 430,98.7791" stroke="#00685d" fill="none" stroke-width="2.3"/><circle cx="62" cy="230.919" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="98.8" cy="210.095" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="135.6" cy="176.865" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="172.4" cy="207.515" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="209.2" cy="232.48" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="246" cy="231.315" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282.8" cy="225.516" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="319.6" cy="198.147" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="356.4" cy="228.084" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="393.2" cy="190.691" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="430" cy="98.7791" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><line x1="31" y1="366" x2="54" y2="366" stroke="#00685d" stroke-width="3"/><text x="61" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Build</text></svg></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 392" role="img" aria-label="One call and its inverse" font-family="Arial,sans-serif"><title>One call and its inverse</title><rect width="476" height="392" fill="white" rx="13"/><text x="22" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">One call and its inverse</text><text x="22" y="56" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Nanoseconds · linear scale</text><line x1="62" y1="280.0" x2="430" y2="280.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="285.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">0</text><line x1="62" y1="240.4" x2="430" y2="240.4" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="245.4" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">60</text><line x1="62" y1="200.8" x2="430" y2="200.8" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="205.8" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">120</text><line x1="62" y1="161.2" x2="430" y2="161.2" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="166.2" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">180</text><line x1="62" y1="121.6" x2="430" y2="121.6" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="126.6" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">240</text><line x1="62" y1="82.0" x2="430" y2="82.0" stroke="#cfddd7" stroke-width="1.5"/><text x="54" y="87.0" font-size="13" text-anchor="end" fill="#4b6264" font-weight="400">300</text><text x="62.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="98.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="135.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="172.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">8</text><text x="209.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">16</text><text x="246.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">32</text><text x="282.8" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">64</text><text x="319.6" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">128</text><text x="356.4" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">256</text><text x="393.2" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">512</text><text x="430.0" y="302" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">1024</text><text x="242" y="329" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">Bits per port · doubling each step</text><line x1="430" y1="74" x2="430" y2="285" stroke="#88a698" class="cursor" stroke-width="2" stroke-dasharray="4 3"/><polyline points="62,182.98 98.8,182.98 135.6,148 172.4,182.32 209.2,171.76 246,165.16 282.8,124.9 319.6,141.4 356.4,138.1 393.2,87.94 430,87.28" stroke="#00685d" fill="none" stroke-width="2.3"/><circle cx="62" cy="182.98" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="98.8" cy="182.98" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="135.6" cy="148" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="172.4" cy="182.32" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="209.2" cy="171.76" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="246" cy="165.16" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="282.8" cy="124.9" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="319.6" cy="141.4" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="356.4" cy="138.1" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="393.2" cy="87.94" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><circle cx="430" cy="87.28" r="4.3" fill="white" stroke="#00685d" stroke-width="2"/><line x1="31" y1="366" x2="54" y2="366" stroke="#00685d" stroke-width="3"/><text x="61" y="371" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Dispatch</text><polyline points="62,171.76 98.8,109.06 135.6,171.76 172.4,170.44 209.2,171.76 246,152.62 282.8,150.64 319.6,149.32 356.4,133.48 393.2,125.56 430,124.9" stroke="#a43817" fill="none" stroke-width="2.3"/><rect x="59.0" y="168.76" width="6" height="6" rx="0" fill="#a43817"/><rect x="95.8" y="106.06" width="6" height="6" rx="0" fill="#a43817"/><rect x="132.6" y="168.76" width="6" height="6" rx="0" fill="#a43817"/><rect x="169.4" y="167.44" width="6" height="6" rx="0" fill="#a43817"/><rect x="206.2" y="168.76" width="6" height="6" rx="0" fill="#a43817"/><rect x="243.0" y="149.62" width="6" height="6" rx="0" fill="#a43817"/><rect x="279.8" y="147.64" width="6" height="6" rx="0" fill="#a43817"/><rect x="316.6" y="146.32" width="6" height="6" rx="0" fill="#a43817"/><rect x="353.4" y="130.48" width="6" height="6" rx="0" fill="#a43817"/><rect x="390.2" y="122.56" width="6" height="6" rx="0" fill="#a43817"/><rect x="427.0" y="121.9" width="6" height="6" rx="0" fill="#a43817"/><line x1="188" y1="366" x2="211" y2="366" stroke="#a43817" stroke-width="3"/><text x="218" y="371" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Undo</text></svg></figure></div>
+  <details><summary>All 11 Rust samples and exact counts</summary>
+   <div class="scroll" tabindex="0"><table aria-label="Frozen performance data"><thead><tr><th>b</th><th>Shared bits</th><th>Independent bits</th><th>Build ns</th><th>Call ns</th><th>Undo ns</th></tr></thead><tbody id="full"></tbody></table></div>
+   <button class="gap" id="export">Download CSV with exact counts</button>
+  </details>
+  <p class="note">Two types compress this regular interface. Arbitrary controllers of small graph width need separate analysis. Report 06 proves exact allocation hardness even at incidence treewidth two.</p>
+ </section>
+ <section id="width">
+  <span class="eyebrow">06 · Incidence width two</span>
+  <h2>How much can one integer communicate?</h2>
+  <p class="lead">A wire in the allocation problem carries a positive copy count. A splitter with input u returns two copies of ⌈u/2⌉. Set one aside and split the other again. At the end add the saved branches back. Inspect how the rounding cost depends on the low digits of the incoming count x.</p>
+  <div class="two">
+   <div class="panel">
+    <label class="control-line">Splitters j<input type="range" min="1" max="18" value="6" id="chain"><output id="jout"></output></label>
+    <label class="control-line">Input x<input type="range" min="1" max="128" value="25" id="wire"><output id="xout"></output></label>
+    <label class="check"><input type="checkbox" checked id="inject">Add one unit before step r + 1</label>
+    <label class="control-line">Offset r<input type="range" min="0" max="5" value="2" id="offset"><output id="rout"></output></label>
+    <div class="roll" tabindex="0"><table aria-label="Ceiling halving and restoration"><thead><tr><th>Step</th><th>Input</th><th>Unit</th><th>Half</th><th>Rounding</th></tr></thead><tbody id="splitters"></tbody></table></div>
+   </div>
+   <div class="result" aria-live="polite">
+    <span class="tag">Least transfer · one chain</span>
+    <div class="big" id="transfer"></div>
+    <div class="row">Adjusted low bits<strong class="mono" id="low"></strong></div>
+    <div class="row">Rounding units<strong id="rounding"></strong></div>
+    <div class="row">Surplus period<strong id="period"></strong></div>
+    <div class="row">Independent formula<strong id="closed"></strong></div>
+    <p class="note">With injection flag e = 0 or 1, take the low j bits of x − 1 + e · 2ʳ. Every zero contributes one rounding unit. Add that count and e to x. The surplus repeats every 2ʲ inputs and reaches its minimum only once per period.</p>
+   </div>
+  </div>
+  <p class="note">This chain is one component of the width-two reduction in WIDTH.md. Its period grows exponentially in the number of splitters. A narrow graph can carry a large integer domain. The period alone proves no running-time lower bound. These wires describe allocation constraints and supply no extra call or storage to a running controller.</p>
+ </section>
+ <section id="precision">
+  <span class="eyebrow">07 · Certified allocation</span>
+  <h2>How close is the executable plan?</h2>
+  <p class="lead">Try two cyclic controllers with readable 24-bit payloads. The lower count comes from exact rational prices and integer propagation. The upper count is a checked allocation. Only its copies run.</p>
+  <div class="two">
+   <div class="panel">
+    <label class="control-line">Feedback component<select id="kernel"><option value="7">26 types</option><option value="3">18 types</option></select></label>
+    <label class="control-line">Refinement<select id="refine"><option value="0">Selective rounding</option><option value="1" selected>Short sweep</option><option value="2">To closure</option></select></label>
+    <div class="row">Strict sweeps<strong id="paid"></strong></div>
+    <div class="row">Lower count<strong id="certlow"></strong></div>
+    <div class="row">Upper count<strong id="certhi"></strong></div>
+    <p id="desc" class="note"></p>
+   </div>
+   <div class="result" aria-live="polite">
+    <div class="row">Packed live bits<strong id="cbits"></strong></div>
+    <div class="row">Maximum excess<strong id="cgap"></strong></div>
+    <div style="display:flex;gap:5px;margin-top:26px" id="barmap"></div>
+    <p class="note">Mint bits are unavoidable. Gold bits are still in question at this budget. A saved digit and the known binary input are separate per accepted update. No old actor name enters the index.</p>
+   </div>
+  </div>
+  <p class="note">Frozen Rust certificates, checked by independent integer arithmetic. Each type specifies a required mode. The source payload moves unchanged until erasure into a terminal. Counts include every admitted start. Rounds affect allocation only. Every answer and every reversal must remain exact.</p>
+ </section>
+</main>
+<footer>Obelisk · Blueprint 06 · all computations run locally<a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(id,s)=>{$(id).textContent=s};
+const put=(id,s)=>{$(id).innerHTML=s};
+const value=id=>$(id).value;
+const checked=id=>$(id).checked;
+const bind=(ids,fn,event='change')=>ids.split(' ').forEach(id=>$(id).addEventListener(event,fn));
+const click=(id,fn)=>bind(id,fn,'click');
+const row=(cells,hi=false)=>'<tr'+(hi?' class="pos"':'')+'>'+cells.map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+const bin=(x,n)=>x.toString(2).padStart(n,'0');
+const pairs=[0,3,1,2];
+const parity=x=>(x>>1)^(x&1);
+
+
+// The live code below contains a parity or a pair. Only logged letters and
+// saved digits are passed to the inverse, never a snapshot of prior codes.
+let state,letters='',digits='',length=0;
+function split(){return checked('ask')||checked('guard')||checked('allow')}
+function code(x){return split()?x:parity(x)}
+function reply(c){return split()?String(parity(c))+(checked('ask')?' · '+(c>>1):''):String(c)}
+function showCode(c){return bin(c,split()?2:1)}
+function canFlip(c){return !checked('guard')||c>=2}
+function draw(message){
+ put('parts',pairs.map(x=>row([bin(x,2),showCode(code(x)),reply(code(x)),
+   canFlip(code(x))?reply(code(x^3)):'—',checked('allow')?reply(code(x&1)):'—'],code(x)===state)).join(''));
+ say('exactness',checked('ask')?'The reply (parity, L) determines R immediately. All four pairs differ.':
+   checked('guard')?'The legal menu reveals L. Together with parity it determines R, even before a flip.':
+   checked('allow')?'Reset L to 0 and the next parity equals R. The old parity and R determine L.':
+   'The two members of a parity class have the same reply and legal calls. Every flip preserves that class.');
+ say('classes',split()?'4 classes · 2 live bits':'2 classes · 1 live bit');
+ say('current',showCode(state)); say('reply',reply(state));
+ say('calls',checked('allow')?letters||'empty':'0 × '+length);
+ say('receipts',digits||'empty'); say('expense',letters.length+' + '+digits.length);
+ $('back').disabled=length===0;
+ $('flip').disabled=!canFlip(state);
+ $('reset').disabled=!checked('allow');
+ say('event',message);
+}
+function restart(){
+ state=code(parseInt(value('start'),2));letters=digits='';length=0;
+ draw('Ready. A single fixed input needs no call log.');
+}
+function step(a){
+ if(a?!checked('allow'):!canFlip(state))return;
+ if(checked('allow'))letters+=a;
+ length++;
+ if(a){
+  digits+=state>>1; state&=1;
+  draw('Reset kept R and saved old L as a digit.');
+ } else{
+  if(split())state^=3;
+  draw(split()?'Both bits flipped. No digit needed.':'Same parity. No hidden pair was retained.');
+ }
+}
+function reverse(){
+ if(!length)return;
+ const reset=letters.endsWith('1');
+ if(reset){
+  state|=Number(digits.slice(-1))<<1;
+  digits=digits.slice(0,-1);
+ }else if(split())state^=3;
+ letters=letters.slice(0,-1);length--;
+ draw(reset?'Consumed one saved digit to restore L.':'Reversed the flip on the live code.');
+}
+bind('ask guard allow start',restart);
+click('flip',()=>step(0));click('reset',()=>step(1));click('back',reverse);click('restart',restart);
+restart();
+
+// Condition on legal histories before aggregating. Count support is the
+// source of Force even if the independent mass ledger sums to zero.
+const fits=(id,x)=>value(id)==='*'||+value(id)===x;
+function condition(){
+ let hist='',c=[0,0],m=[0,0],joint=Array.from({length:3},()=>Array.from({length:3},()=>[0,0]));
+ say('mw',value('weight'));
+ for(const u of [0,1])for(const e of [0,1]){
+  if(!fits('domain',e))continue;
+  const r=u^e,w=e?+value('weight'):3,keep=fits('left',u)&&fits('xor',e)&&fits('right',r);
+  hist+=row([u+' '+e,u+' '+r,1,w,keep?'yes':'no'],keep);
+  if(keep){
+    c[r]++;m[r]+=w;
+    for(const i of [u,2])for(const j of [r,2]){joint[i][j][0]++;joint[i][j][1]+=w}
+  }
+ }
+ put('history',hist);
+ put('joint',joint.map((a,i)=>row([i===2?'All':'L = '+i,...a.map(p=>p.join(' / '))])).join(''));
+ const support=[0,1].filter(r=>c[r]>0),mass=m[0]+m[1];
+ const fmt=a=>'('+a.join(', ')+')';
+ say('counts',fmt(c));say('masses',fmt(m));say('parities',fmt(c.map(x=>x%2)));
+ say('reachable',support.length?'{'+support.join(', ')+'}':'∅');
+ say('share',mass?m[1]+' / '+mass:'undefined');
+ say('forced',['Empty support','Forced to '+support[0],'Both replies legal'][support.length]);
+ say('verdict',!support.length?'No legal history survives these filters. There is no forced value.':
+ !mass?'The selected histories have zero total mass. Their replies are still legal. A weighted probability cannot be normalized.':
+ support.length===1?'Every surviving history reports R = '+support[0]+'. This conclusion follows from the legal support.':
+ m[0]*m[1]===0?'All positive mass points to R = '+Number(m[1]>0)+'. The other value still has a legal witness, so R is free.':
+ 'Both replies have positive count. A larger mass for a value could change the odds, never force that reply.');
+}
+bind('domain left xor right',condition);bind('weight',condition,'input');
+function preset(e){$('domain').value='*';$('left').value='1';$('right').value='*';$('xor').value=e;$('weight').value=0;condition()}
+click('clear',()=>{for(const id of ['left','xor','right'])$(id).value='*';condition()});
+click('zero',()=>preset('*'));click('equal',()=>preset(0));click('opposite',()=>preset(1));
+condition();
+
+// Exact marginal extension for n=d+1 binary variables.
+// drop(w,i) deletes the ith bit from the right. insert reverses it.
+const drop=(w,i)=>((w>>(i+1))<<i)|(w&((1<<i)-1));
+const insert=(v,i,b)=>((v>>i)<<(i+1))|(b<<i)|(v&((1<<i)-1));
+const range=n=>Array.from({length:n},(_,i)=>i);
+function complete(d,mode){
+ const n=d+1,N=1<<n,M=N>>1,idx=range(n);
+ const tables=idx.map(i=>{
+   const tab=Array(M).fill(0);
+   if(mode==='single')for(let j=0;j<d-1;j++)tab[drop(1<<j,i)]++;
+   if(mode==='missing')for(let j=0;j<d;j++)tab[1<<j]++;
+   if(mode==='trade')tab.fill(1);
+   return tab;
+ });
+ let checks=0;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   for(let v=0;v<M/2;v++){
+    const proj=(a,b)=>tables[a][insert(v,b,0)]+tables[a][insert(v,b,1)];
+    if(proj(i,j-1)!==proj(j,i))throw Error('inconsistent projections');
+   }
+   checks++;
+ }
+ const results=[];
+ const hi=Math.min(...tables.map(tab=>tab[0]));
+ for(let t=0;t<=hi;t++){
+   const x=[t];
+   for(let w=1;w<N;w++){
+    const i=Math.log2(w&-w);
+    x[w]=tables[i][drop(w,i)]-x[w^(1<<i)];
+   }
+   let ok=true;
+   for(let w=0;w<N;w++){
+    if(x[w]<0)ok=false;
+    for(let i=0;i<n;i++)if(x[w]+x[w^(1<<i)]!==tables[i][drop(w,i)])ok=false;
+   }
+   if(ok)results.push(x);
+ }
+ return {n,N,M,tables,checks,results};
+}
+let data;
+function showMarginal(){
+ const {n,N,M,tables,checks,results}=data,i=+value('omit'),x=results[+value('witness')];
+ const names='ABCDEFGH'.slice(0,n);
+ say('visibleCols',names.slice(0,n-1-i)+names.slice(n-i));
+ put('local',tables[i].map((a,w)=>a?row([bin(w,n-1),a,...[0,1].map(b=>x?x[insert(w,i,b)]:'—')]):'').join(''));
+}
+function updateFamily(){
+ const d=+value('depth'),mode=value('family');
+ data=complete(d,mode);
+ const {n,N,M,tables,checks,results}=data;
+ const hidden=Math.min(d,+value('omit'));
+ put('omit',range(n).map(i=>'<option value="'+(d-i)+'">'+'ABCDEFGH'[i]+'</option>').join(''));
+ $('omit').value=hidden;
+ say('depthOut',d);say('total',tables[0].reduce((a,b)=>a+b));
+ say('pairs',checks+' overlaps');say('words',N);
+ say('answer',['No global table','Unique global table','Two global tables'][results.length]);
+ say('possible',results.map(x=>x[0]).join(' or ')||'none');
+ $('chooser').hidden=results.length<2;
+ put('witness',results.map((x,i)=>'<option value="'+i+'">'+(x[0]?'Even':'Odd')+' parity</option>').join(''));
+ say('proof',mode==='single'?'The first d − 1 unit words generate every projection here. They are the only completion.':
+   mode==='missing'?'Every d-bit view requires exactly one 1. Subtracting two such requirements makes any two omitted bits equal. All bits would agree, impossible for d ≥ 2.':
+   'Each proper view is uniform. Each choice at the all-zero word forces alternating counts along all cube edges.');
+ showMarginal();
+}
+bind('family',updateFamily);bind('depth',updateFamily,'input');bind('omit witness',showMarginal);updateFamily();
+function trade(){
+ const n=+value('n');$('h').max=n;
+ const h=+value('h'),k=2**(n-1),v=h===n?1:2**(n-h-1);
+ say('nout',n);say('hout',h);
+ put('diff',row(['Total',k,k])+row([h?'Visible 0…0':'Empty view',v,h===n?0:v])+row(['Parity 0',k,0]));
+ say('why',h===n?'All coordinates are visible. The all-zero word belongs to the even table alone.':
+  'Every visible word has '+v+' extension'+(v===1?'':'s')+' of each parity. After fixing all but one hidden bit, the last bit sets the required parity.');
+}
+bind('n h',trade,'input');trade();
+
+
+// Replay of examples/scaling.rs for the special erase interface.
+// All code arithmetic is integer. The only retained dynamic data are z and D.
+const samples=[{"b":1,"shared":"3","independent":"6","shared_bits":2,"independent_bits":3,"types":2,"build_ns":8676,"dispatch_ns":147,"undo_ns":164},{"b":2,"shared":"6","independent":"24","shared_bits":3,"independent_bits":5,"types":2,"build_ns":12357,"dispatch_ns":147,"undo_ns":259},{"b":4,"shared":"24","independent":"384","shared_bits":5,"independent_bits":9,"types":2,"build_ns":18231,"dispatch_ns":200,"undo_ns":164},{"b":8,"shared":"384","independent":"98304","shared_bits":9,"independent_bits":17,"types":2,"build_ns":12813,"dispatch_ns":148,"undo_ns":166},{"b":16,"shared":"98304","independent":"6442450944","shared_bits":17,"independent_bits":33,"types":2,"build_ns":8400,"dispatch_ns":164,"undo_ns":164},{"b":32,"shared":"6442450944","independent":"27670116110564327424","shared_bits":33,"independent_bits":65,"types":2,"build_ns":8606,"dispatch_ns":174,"undo_ns":193},{"b":64,"shared":"27670116110564327424","independent":"510423550381407695195061911147652317184","shared_bits":65,"independent_bits":129,"types":2,"build_ns":9631,"dispatch_ns":235,"undo_ns":196},{"b":128,"shared":"510423550381407695195061911147652317184","independent":"173688133855974293135356477513031861779904976998460846059186376011869694459904","shared_bits":129,"independent_bits":257,"types":2,"build_ns":14469,"dispatch_ns":210,"undo_ns":198},{"b":256,"shared":"173688133855974293135356477513031861779904976998460846059186376011869694459904","independent":"20111711894913895649361037497308769191219048730888590066585342165582646045110320465202811447250355141535047787279729076280630824217919854919650473509126144","shared_bits":257,"independent_bits":513,"types":2,"build_ns":9177,"dispatch_ns":215,"undo_ns":222},{"b":512,"shared":"20111711894913895649361037497308769191219048730888590066585342165582646045110320465202811447250355141535047787279729076280630824217919854919650473509126144","independent":"269653970229347386159395778618353710042696546841345985910145121736599013708251444699062715983611304031680170819807090036488184653221624933739271145959211186566651840137298227914453329401869141179179624428127508653257226023513694322210869665811240855745025766026879447359920868907719574457253034494436336205824","shared_bits":513,"independent_bits":1025,"types":2,"build_ns":15787,"dispatch_ns":291,"undo_ns":234},{"b":1024,"shared":"269653970229347386159395778618353710042696546841345985910145121736599013708251444699062715983611304031680170819807090036488184653221624933739271145959211186566651840137298227914453329401869141179179624428127508653257226023513694322210869665811240855745025766026879447359920868907719574457253034494436336205824","independent":"48475509106966510951072315033004927940666154004573226048195518141286982708301836339795802117284370195533076941382847029241179338725736381642632228579672424680946316050951494137625296625584478160194086457576101352415188327963929634242757141507714255705872468778054457564331363837311598712911328598685895578282871500084502513631027462179846854242284264052989483087116708488996539289062690471225387889296265675088915405577692786036397526728452468856605546419849930846840688527066230314587735652590396985204517813870985046902568995902529497957323287749584156003315403203149844406967977717907428222290333780416589394345984","shared_bits":1025,"independent_bits":2049,"types":2,"build_ns":32034,"dispatch_ns":292,"undo_ns":235}];
+const short=x=>String(x).length>16?String(x).slice(0,6)+'…'+String(x).slice(-4):String(x);
+let z=0n,D=null;
+function shape(){
+ const r=samples[+value('size')],b=r.b,domain=value('mode'),shared=domain==='shared',B=shared?b:2*b,S=1n<<BigInt(B);
+ return {r,b,domain,shared,B,S};
+}
+function drawCode(){
+ const {r,b,domain,shared,B,S}=shape(),term=z>=S,copy=term?z-S:null;
+ const L=term?null:shared?z:z>>BigInt(b),R=term?null:z% (1n<<BigInt(b));
+ say('phase',term?'Terminal · no calls':'Source · readable');
+ say('code',short(z));say('decoded',term?'erased':short(L)+' / '+short(R));
+ say('copy',term?short(copy):'—');say('digit',D===null?'none':D);
+ say('charge',(B+1)+' + '+Number(term));
+ $('erase').disabled=term;$('undo').disabled=!term;
+ const facts=[['Source codes',S],['Terminal copies',S>>1n],['All live codes',r[domain]],['Live index',z]];
+ if(term)facts.push(['Terminal copy',copy],['Saved digit',D]);else facts.push(['Left',L],['Right',R]);
+ put('digits',facts.map(([title,x])=>'<small>'+title+'</small><code>'+x+'</code>').join(''));
+}
+function loadRank(x){
+ if(x<0n||x>=shape().S){say('inputNote','Outside the source range. The checkpoint is unchanged.');return}
+ z=x;D=null;
+ $('rank').value='';
+ say('inputNote','Source ranks run from 0 to '+short(shape().S-1n)+'.');
+ drawCode();
+}
+function scaling(){
+ const {r,b,B,S}=shape();
+ say('free',B);say('bitsOut',b);say('compare','Both domains at b = '+b);
+ put('costs',['shared','independent'].map(k=>row([k,short(r[k]),r[k+'_bits']],k===value('mode'))).join(''));
+ put('timing',row([r.build_ns+' ns',r.dispatch_ns+' ns',r.undo_ns+' ns']));
+ put('full',samples.map(q=>row([q.b,q.shared_bits,q.independent_bits,q.build_ns,q.dispatch_ns,q.undo_ns],r===q)).join(''));
+ for(const el of document.querySelectorAll('.cursor')){
+  for(const k of ['x1','x2'])el.setAttribute(k,62+36.8*Math.log2(b));
+ }
+ loadRank(S-1n);
+}
+function enterRank(){
+ const s=value('rank').trim();
+ if(!/^\d{1,650}$/.test(s)){say('inputNote','Enter a nonnegative decimal integer. The checkpoint is unchanged.');return}
+ loadRank(BigInt(s));
+}
+click('first',()=>loadRank(0n));click('mid',()=>loadRank(shape().S>>1n));click('last',()=>loadRank(shape().S-1n));
+click('load',enterRank);$('rank').addEventListener('keydown',e=>{if(e.key==='Enter')enterRank()});
+click('erase',()=>{
+ const {S}=shape();
+ if(z>=S)return;
+ D=z&1n;z=S+(z>>1n);$('rank').value='';drawCode();
+});
+click('undo',()=>{
+ const {S}=shape();
+ if(z<S)return;
+ z=((z-S)<<1n)|D;D=null;drawCode();
+});
+bind('mode',scaling);bind('size',scaling,'input');scaling();
+click('export',()=>{
+ const cols=Object.keys(samples[0]),csv=[cols.join(','),...samples.map(r=>cols.map(k=>r[k]).join(','))].join('\n')+'\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='scaling.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+function chain(x,j,r,e){
+ let u=x,saved=0,excess=0,steps='';
+ for(let i=0;i<j;i++){
+  const add=(r===i?e:0),odd=(u+add)%2,h=Math.ceil((u+add)/2);
+  steps+=row([i+1,u,add,h,odd],!!add);
+  saved+=h;excess+=odd;u=h;
+ }
+ const low=bin((x-1+e*2**r)%2**j,j),pred=x+e+low.split('0').length-1;
+ if(pred!==saved+u)throw Error('inconsistent splitter transfer');
+ return {low,pred,steps,excess};
+}
+function wiring(){
+ const j=+value('chain'),e=+checked('inject');
+ $('wire').max=2**(j+1);$('offset').max=j-1;$('offset').disabled=!e;
+ const x=+value('wire'),r=+value('offset');
+ const {low,pred,steps,excess}=chain(x,j,r,e);
+ put('splitters',steps);
+ say('jout',j);say('xout',x);say('rout',r);say('low',low);say('rounding',excess);
+ say('period',2**j);say('transfer',x+' → '+pred);say('closed',x+' + '+e+' + '+excess+' = '+pred);
+}
+bind('chain offset wire inject',wiring,'input');wiring();
+const certificates={"3": [{"lower": "2030043136", "upper": "5888802816", "bits": 33, "lower_bits": 31, "gap": 2, "rounds": 0}, {"lower": "2231369728", "upper": "5888802816", "bits": 33, "lower_bits": 32, "gap": 1, "rounds": 5}, {"lower": "2986344448", "upper": "2986344448", "bits": 32, "lower_bits": 32, "gap": 0, "rounds": 16}], "7": [{"lower": "31557943296", "upper": "94472503296", "bits": 37, "lower_bits": 35, "gap": 2, "rounds": 0}, {"lower": "35299262464", "upper": "94472503296", "bits": 37, "lower_bits": 36, "gap": 1, "rounds": 35}, {"lower": "47278194688", "upper": "47278194688", "bits": 36, "lower_bits": 36, "gap": 0, "rounds": 167}]};
+function refine(){
+ const c=certificates[value('kernel')][+value('refine')];
+ say('paid',c.rounds);say('certlow',BigInt(c.lower).toLocaleString('en-US'));say('certhi',BigInt(c.upper).toLocaleString('en-US'));
+ say('desc',['The first pass marks only rows that fail after rounding.','Tightening the lower bound alone can certify a one-bit guarantee.','The vectors agree. Every live copy in this allocation is necessary.'][+value('refine')]);
+ say('cbits',c.lower_bits===c.bits?String(c.bits):c.lower_bits+' – '+c.bits);
+ say('cgap',c.gap+' bit'+(c.gap===1?'':'s'));
+ put('barmap',Array.from({length:c.bits},(_,i)=>'<div style="flex:1;height:54px;border-radius:3px;background:'+(i<c.lower_bits?'#a4efcd':'#ffbe67')+'"></div>').join(''));
+}
+bind('kernel refine',refine);refine();
+</script>
+</body>
+</html>

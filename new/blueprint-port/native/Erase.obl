@@ -1,0 +1,24 @@
+model Erase { case [v0,v1,v2,v3,v4,v5,v6,v7] }
+read unit = [1,1,1,1,1,1,1,1]
+read A = [0,0,0,0,1,1,1,1]
+read B = [0,0,1,1,0,0,1,1]
+read C = [0,1,0,1,0,1,0,1]
+
+# Actual three-bit source A B C drops to a single terminal.
+# Copy H K, external digit D. The query word is separately retained.
+read H = change(unit,A)
+read K = change(unit,B)
+read D = change(unit,C)
+read terminal = other(A,A)
+# A second edge would instead publish A xor B and C xor B.
+read P = other(A,B)
+read Q = other(C,B)
+read lost = change(unit,A)
+prove covers([terminal,H,K,D],[A,B,C])
+refute covers([terminal,H,K],[A,B,C])
+refute covers([terminal,H,D],[A,B,C])
+refute covers([terminal,K,D],[A,B,C])
+refute covers(terminal,[A,B,C])
+prove covers([P,Q,lost],[A,B,C])
+refute covers([P,Q],[A,B,C])
+prove force(unit,1,other(other(Q,other(P,lost)),C),0)
