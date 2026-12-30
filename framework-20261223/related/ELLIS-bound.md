@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`48c01392…`), after `checks/ellis/computed/fix_bound.pl` (read first) was run here on `6ea0d95d…`; the result matches. It was written at Billy's "Force the binding". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`bcd0afdc…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_bound_2.pl`) were run here on `48c01392…`; the result matches. First version `6ea0d95d…`, corrected by `fix_bound.pl`. It was written at Billy's "Force the binding". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisBound.lean` (the report's `Bound.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fiftysecond/` holds `Q1_taking_turns.obl` and its generator `gen_q1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/pair.lean` (read first) was run here with half side 20 (41 places a side): it gives the report's table (less by 0.082586, 0.039417, 0.016837, 0.009945, 0.006613, equal to F of the one at the other), and each line alone holds 0.875, less than 1 by half its own F.
@@ -87,7 +87,7 @@ Nothing new. It follows from the price as it stood (`PRICE.md`): one store, and 
 
 ## 8. The next reduction
 
-The costliest line on the price list is where each thing is, from tick to tick (`HEAVY.md`). But the store of a thing is the length of its line. If a small change of the way costs nothing, that may fix the way. **So the question to force is: does the one store say where a thing goes next?** Then only the start would have to say where things are.
+The costliest line on the price list is where each thing is, from tick to tick (`HEAVY.md`). But the store of a thing is the length of its line. If a small change of the way costs nothing, that may fix the way. **So the question to force is: does the one store say where a thing goes next?** (`MOVE.md`: yes. Only the start must say where things are, and how fast.) Then only the start would have to say where things are.
 
 ## 9. How it was checked
 

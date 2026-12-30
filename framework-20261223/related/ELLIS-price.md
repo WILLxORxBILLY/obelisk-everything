@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`3527c9ae…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_2.pl`) were run here on `8535894f…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
+- The report matches the sha256 the Ellis session gave (`5835fbdc…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_3.pl`) were run here on `3527c9ae…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl` and `fix_price_2.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
 - Lean: `checks/EllisPrice.lean` (the report's `Price.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `no_clock_shows`, `strength_is_unit`, `one_number_no_bend` and `plus_no_news` are short: what they say lies in their premises, as the report says of the first.
 - `.obl`: `checks/ellis/obl/fiftieth/` holds `P1_tick_or_link.obl` and its generator `gen_p1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Notes from the framework session: P1 shows on a strip of two places and two ticks that a turn of the ring takes links to ticks. [Mine] The same holds on every square or hypercubic net, which has a symmetry swapping a space direction with time, so no comparison on such a net tells ticks from links. Lovelock's theorem (four dimensions, a store of lengths only, at most second differences, a law that keeps its own sums) gives Einstein's law with one free number, as the report says; that a conformal factor alone bends no light is the known fault of Nordström's law. Line 4 is the coupling of matter to lengths (a clock reads the length of its own line); it is apart from lines 1 and 2, and it is the same statement as "matter's store is M times the length of its line". The papers were not read here.
@@ -18,7 +18,7 @@ Runs 41 to 49 built one added formulation, with a pull, news, and a space that g
 
 | | What must be added | Goes against | Without it |
 |---|---|---|---|
-| **0** | **Where each thing is.** Each thing is at a place, from tick to tick (51) | Decision 3 | No comparing can say it. A place that is other to a thing would take away all weight [Lean: `place_no_thing`, `no_where` in `Heavy.lean`] |
+| **0** | **Where each thing is, once.** Each thing is at a place (51). Only the start must say where, and how fast it goes. From there on it follows (`MOVE.md`, 53) | Decision 3 | No comparing can say it. A place that is other to a thing would take away all weight [Lean: `place_no_thing`, `no_where` in `Heavy.lean`] |
 | **1** | **Lengths.** A number for each link between places, ticks among them | Decision 3 | Nothing in the bare register slows all clocks near a crowd (41), and nothing grows (35, 36) |
 | **2** | **One store.** All lengths together have a store, and as they really run, a small change of any one of them costs nothing | Decision 3 | Lengths do as they like. By chance alone, news smears like heat (43). That rule comes from no store [Lean: `smear_no_store`] |
 | **3** | **News never carries less than nothing.** | Decision 4 | A tick may count like a link. Then there are no waves [Lean: `plus_no_news`] |
@@ -60,6 +60,8 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 | One direction of time (46) | fits |
 | Space with matter must grow or shrink. By Friedmann's law: shown for equal cells only (47) | fits, with the number for the empty cell |
 | Light from far away arrives stretched (47) | fits |
+| Things go straight on, and fall near matter, by Newton's law (53) | fits |
+| The orbit of Mercury (53) | **open.** With F as it stands it fails: 50 seconds in a century, and nature has 43. The next power of F decides |
 
 **None of this is new.** In fine nets it is Einstein's law. For smooth space D. Lovelock proved in 1971 that nothing else can come from a store that reads only lengths, by no more than two steps, in three directions and time: just Einstein's law, with one free number for empty space. That is lines 1 and 2, and it gives the same free number. New here is only the road.
 
