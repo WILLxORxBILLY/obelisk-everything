@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`6ea0d95d…`). It was written at Billy's "Force the binding". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`48c01392…`), after `checks/ellis/computed/fix_bound.pl` (read first) was run here on `6ea0d95d…`; the result matches. It was written at Billy's "Force the binding". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisBound.lean` (the report's `Bound.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fiftysecond/` holds `Q1_taking_turns.obl` and its generator `gen_q1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/pair.lean` (read first) was run here with half side 20 (41 places a side): it gives the report's table (less by 0.082586, 0.039417, 0.016837, 0.009945, 0.006613, equal to F of the one at the other), and each line alone holds 0.875, less than 1 by half its own F.
-- Notes from the framework session: `holds` at rest is the Newtonian form, mass less half the sum of m times the pull, and `together` is the mutual pull of two bodies; both are known in that form. The 0.125 a lone line loses is half the net's own value at a point; on the endless cubic net that value is Watson's integral over 6, about 0.2527, so the half is about 0.126. The weak point of section 6 is sharper than the report says: if the pull goes with the count of lines and not with what a body holds, a neutron star, which holds about a tenth less, would fall differently by about that much, against the measured 2 parts in a million (Voisin and others 2020). So as it stands the formulation fails that test unless the full rule repairs it.
+- Notes from the framework session: `holds` at rest is the Newtonian form, mass less half the sum of m times the pull, and `together` is the mutual pull of two bodies; both are known in that form. The 0.125 a lone line loses is half the net's own value at a point; on the endless cubic net that value is Watson's integral over 6, about 0.2527, so the half is about 0.126. The weak point of section 6 is sharper than the report says: if the pull goes with the count of lines and not with what a body holds, a neutron star, which holds about a tenth less, would fall differently by about that much, against the measured 2 parts in a million (Voisin and others 2020). The corrected report says it fairly: the sum is good to the first power of F, where the fall is alike, and the difference is of the next power, where the sum says nothing; so the test is open, and if the pull stayed with the count while inertia went with what the body holds, the formulation would be struck by more than four powers of ten.
 
 # Does a bound body weigh less than its parts?
 
-Agent-written, Dec 30, 2026. Fifty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Fifty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: answer 6, and sections 2 and 6.
 
 The question left by `HEAVY.md`: all things weigh the same, so a body weighs the count of its lines. But in nature a bound body weighs less than its parts. Can that come out? My guess was that bound parts must take turns, and so act less often.
 
@@ -24,6 +24,7 @@ The question left by `HEAVY.md`: all things weigh the same, so a body weighs the
 3. **By how much:** by the pull of the one at the place of the other, times both counts. Far apart that falls with one over the distance. That is nature's rule.
 4. **`HEAVY.md` was too harsh.** It said that a count of lines cannot give this. It can, in two ways: lines can be shorter, and lines can leave.
 5. **What binds the core of an atom is not there.** The pull is more than 10³⁶ times too weak for that. The formulation has no other force.
+6. **There is a test that can strike this,** and I have not shown that it is passed: a body that its own pull binds must fall like all others (section 6).
 
 ---
 
@@ -41,7 +42,7 @@ The lengths hold something as well: half of what the lines have lost. (That is t
 
 **the count of lines, less half the sum of F over all lines.** [Lean: `less`; that it is the rest: `is_rest`]
 
-And two bodies together hold less than the two by themselves. The difference is F of the one, summed over the lines of the other. [Lean: `together`, for every net] Here the half is gone: each loses by the other, and the lengths hold half of that back.
+And two bodies together hold less than the two by themselves. The difference is F of the one, summed over the lines of the other. [Lean: `together`, for every net] Here the half is gone: each loses by the other, and the lengths hold half of that back. This is known: it is the store of the pull as Newton has it.
 
 The test: two lines, d links apart, on a net of 41 × 41 × 41 places. [Program]
 
@@ -53,7 +54,7 @@ The test: two lines, d links apart, on a net of 41 × 41 × 41 places. [Program]
 | 6 | 0.0099 | 0.0099 | 0.010 |
 | 8 | 0.0066 | 0.0066 | 0.007 |
 
-(The edge of the net, where F is held at nothing, takes 0.0033 off. In a cube of 25 it takes 0.005.)
+(The edge of the net, where F is held at nothing, takes 0.0033 off. In a cube of 25 it takes 0.005. A line by itself also counts less than 1, by half of its own F: 0.125 here. On a net with no end it is half of 0.2527, a number known from G. N. Watson. I count that into the unit.)
 
 **So the nearer, the lighter.** To take them apart again, one must put in just what is missing.
 
@@ -76,7 +77,7 @@ Ellis and others (2011) had to check just this for their law: that a star weighs
 
 ## 6. What is not shown
 
-- **That a bound body pulls, and is pulled, by what it holds.** In `together` the pull still goes with the count of lines. The difference is F times F, and this sum is good only for F alone. In Einstein's law it comes out right. Here one would need the full rule, area × gap, for such a body.
+- **That a bound body pulls, is pulled, and is hard to move, by what it holds.** In `together` the pull goes with the count of lines, and not with what the body holds. This sum is good to the first power of F, and the difference is of the next one. So it does not say what happens there. **But nature does.** If the pull stayed with the count, and how hard the body is to move went with what it holds, then a neutron star would fall differently by about a tenth. Nature allows 2 parts in a million. **So then the formulation would be struck, by more than four powers of ten.** Only the full rule, area × gap, can save it. For smooth space that rule is Einstein's law, and there it comes out right [Standard]. On the net it is open.
 - Bodies whose parts move. Two that fall toward each other gain by motion what they lose by nearness.
 - What binds the core of an atom, or an atom.
 
