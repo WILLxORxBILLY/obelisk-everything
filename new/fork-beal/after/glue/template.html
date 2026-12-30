@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint answers · Fork &amp; Beal 06</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006c62;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#172f44;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+.seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653307;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}@media(max-width:500px){.seed{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px;overflow-wrap:anywhere}td,th,.box{overflow-wrap:anywhere}}@media(min-width:791px) and (max-width:930px){.seed{grid-template-columns:repeat(4,1fr)}} .kg{display:grid;gap:6px;align-items:center;text-align:center;margin:16px 0}.kg .cell{font-size:25px;padding:12px 4px;border:2px solid transparent}.kg .z1{background:#067369;color:white}.kg .z0{background:#e4efec;color:#163449}.kg .cell[aria-pressed="true"]{border-color:#cc6b27;box-shadow:0 0 0 2px #dd9958}.badge{padding:3px;border-radius:4px}.ruler{background:#e3e8eb;height:16px;position:relative;margin-top:10px}.ruler div{background:#08766c;height:16px}.ruler i{position:absolute;top:-3px;height:22px;border-left:2px solid #c45c25}.leg{position:relative;height:26px}.leg span{position:absolute}.leg span:nth-child(2){left:32%}.leg span:nth-child(3){left:49%}.leg span:nth-child(4){right:0}td,.stat strong{overflow-wrap:anywhere}
+</style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 06 &nbsp; · &nbsp; Shared fibres</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 6 Lean modules &nbsp; · &nbsp; 78 native judgments and 78 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function bin(i,d=3){return i.toString(2).padStart(d,'0')}
+const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
+const tabs=['Port density','Joint fibre','Future tests','Recovery','Certificates','Population'],names=['density','join','tests','recovery','lifts','population'];
+let section=0,shape=1,cell=3,actor=2,ma=9,mb=6,twin=0,menu=104,test=1,obs='111?',eid=4,example=1,model=0,C=3,depth=5,mod=16,disc=1;
+const num=x=>BigInt(x).toLocaleString('en-US'), values=(xs)=>xs.map(x=>[x,x]);
+const choose=(lab,id,xs,v,extra='')=>sel(lab,id,xs,v,id+'=+this.value;'+extra);
+const mask=(x,n)=>range(n).filter(i=>(x>>i)&1);
+const match=(x,n)=>mask(x,n).join(', ')||'∅';
+const tag=(s,v)=>`<span class="badge ${v?'ok':'no'}">${s}</span>`;
+const marker=(v,i)=>v===null?'<span class="mut">–</span>':`<b style="color:${i?'#9e401d':'#006c62'}">${v}</b>`;
+function grid(K,focus,click,offset=0){
+ const n=K.length;
+ return `<div class="kg" style="grid-template-columns:24px repeat(${n},1fr)"><span></span>${html(range(n),k=>'<small>b'+(k+offset)+'</small>')}${html(K,(r,i)=>'<small>a'+(i+offset)+'</small>'+html(r,(z,j)=>`<button class="cell z${z}" aria-pressed="${i*n+j===focus}" onclick="${click(i*n+j)};paint()">${z}</button>`))}</div>`
+}
+function density(){
+ const sh=D.shapes[shape],N=sh.ports.length,n=sh.n,i=Math.floor(cell/n),j=cell%n,p=sh.ports[actor],active=sh.cells[cell],yes=active.some(z=>z[0]===actor);
+ const rank=[0,1,1,2][shape],L=p.L[i],R=p.R[j];
+ const rows=sh.ports.map((k,t)=>[t,marker(k.L[i],0),marker(k.R[j],1),k.L[i]===null||k.R[j]===null?'–':tag(k.L[i]^k.R[j],true)]);
+ const activeList=active.map(z=>z[0]).join(', ');
+ return header('01  /  Exact thresholds    ·    port-only support','A joint bit can survive two ambiguous answers',
+ 'A port admits a rectangle of exterior pairs. Each compatible port must give the same XOR at a selected pair. Both private readings vary in all four examples.')+
+ bar(buttons(['Full · XOR','Half · AND','Half · balanced','Third · rank 2'],shape,s=>'shape='+s+';cell='+(s===3?4:3)+';actor='+(s===0?0:2))+choose('Inspect port','actor',ints(0,N-1),actor))+
+ stats([['Joint support',active.length+' / '+N],['Marginals','Both free'],['Forced XOR',sh.K[i][j]],['Centered rank',rank]])+
+ row(box('Select an exterior pair',grid(sh.K,cell,c=>'cell='+c)+
+ `<p>At a${i}, b${j} the compatible port indices are <b>${activeList}</b>. Selected port ${actor} ${yes?'contributes ('+L+', '+R+').':'does not contribute.'}</p>
+ <h3>Coverage across the whole grid</h3>
+ <div class="ruler"><div style="width:${100*active.length/N}%"></div><i style="left:33.333%"></i><i style="left:50%"></i></div>
+ <div class="leg"><span>0</span><span>⅓</span><span>½</span><span>1</span></div>`+
+ table(['Every cell','Centered rank'],[['Above ½','0'],['Above ⅓','At most 1'],['Exactly ⅓','2 is possible']],shape===0?0:shape===3?2:1)),
+ box('One row per port assignment',table(['Port','Left bit','Right bit','XOR'],rows,actor)+
+ `<p>Missing local answers are shown as dashes. A missing side cannot be paired with a value on another row. Paired results at this cell are ${active.map(z=>z.slice(1).join('')).join(', ')}.</p>`+
+ note('Centering','XOR each cell with its first-row entry, first-column entry and upper-left corner. The rank of this binary matrix measures the joint part left over.')))+
+ note('Conditional on the wiring','The support must factor through the identified port. An extra joint filter can cut a rectangle into an arbitrary shape. These bounds do not price discovery of the local features.',true)
+}
+
+function join(){
+ const v=D.controls.relations.find(x=>x.A===ma&&x.B===mb),z=D.controls.doubled[twin],other=D.controls.doubled[z.twin];
+ const opts=range(16).map(i=>[i,i+' · '+bin(i,4)]);
+ const xy=range(4).map(i=>[bin(i,2),v.boundary[i].join(', ')||'–',(v.joint>>i)&1?'Yes':'–',(v.separate>>i)&1?'Yes':'–']);
+ const word=(m,h)=>range(2).filter(x=>m&(1<<(2*h+x))).join(', ')||'∅';
+ const name=x=>['0','1'].includes(x)?'Forced '+x:x==='free'?'Free':'Infeasible';
+ return header('02  /  256 pairs of one-bit relations    ·    78 native judgments','Hiding too soon can create impossible answers',
+ 'Read the same port h on both sides. The join requires a single h licensing both answers. Separately erasing h lets the two sides use incompatible witnesses.')+
+ bar(buttons(['Opposite','Equal','Incompatible','Free','Empty'],['9,6','9,9','1,4','15,15','0,0'].indexOf([ma,mb].join(',')),i=>'ma='+[9,9,1,15,0][i]+';mb='+[6,9,4,15,0][i])+choose('Left','ma',opts,ma)+choose('Right','mb',opts,mb))+
+ stats([['True XOR',name(v.z)],['Early XOR',name(v.zSeparate)],['True pairs',mask(v.joint,4).length],['Spurious pairs',mask(v.separate^v.joint,4).length]])+
+ row(box('What the boundary permits',table(['h','Allowed x','Allowed y'],range(2).map(h=>[h,word(ma,h),word(mb,h)]))+
+ `<h3>Keep the same witness on both sides</h3>`+table(['xy','Shared h','Join','Early'],xy)+
+ `<p class="slim">Bit 2h + x of the left mask permits x at h, starting at the least significant bit. The right mask uses y. Each mask ranges from 0 to 15.</p>`),
+ box('What disappears from ancestry',`<p>In a separate experiment the shared port is (h,k). The local bits are x = h ⊕ k ⊕ p and y = h ⊕ k ⊕ q. Both histories below give the same observations.</p>`+
+ bar(choose('h k p q','twin',D.controls.doubled.map((t,i)=>[i,bin(i,4)]),twin))+
+ table(['History','h','k','p','q','x','y','XOR'],[z,other].map((w,i)=>[i?'Twin':'First',w.h,w.k,w.p,w.q,w.x,w.y,w.z]))+
+ note('Retained distinction','Fixing the offsets makes h ⊕ k recoverable on either side. Neither original coordinate is determined by the combined output.')+
+ `<p>Among the 256 relation pairs, 94 grow under early hiding. In 18, both sides are locally feasible with no common port.</p>`))+
+ note('No execution assumed','A possible answer is witnessed by one compatible row. Force requires existence and agreement of every compatible row. An infeasible join has no forced bit.',true)
+}
+
+function tests(){
+ const v=D.contexts[menu],r=v.tests[test],same=!r.split.length;
+ const subset=x=>x?'{'+match(x,3)+'}':'∅';
+ const acts=range(8).map(i=>`<button aria-pressed="${!!(menu&(1<<i))}" onclick="menu^=${1<<i};paint()">${subset(i)}</button>`).join('');
+ return header('03  /  Right congruence    ·    union of tests','Can a later peer expose a lost distinction?',
+ 'A test asks whether a possible transcript belongs to its named set. Toggle the tests retained now. A future observation pulls back through gluing and hiding to one more set.')+
+ bar(buttons(['All pairs','Singletons','Empty menu'],[104,22,0].indexOf(menu),i=>'menu='+[104,22,0][i])+choose('Future set','test',range(8).map(i=>[i,subset(i)]),test))+
+ stats([['Tests kept',v.allowed.length],['Current classes',new Set(v.obs).size],['Future test',same?'Preserved':'Can split'],['Missing points',subset(test^r.union)]])+
+ row(box('Choose tests on ports 0, 1, 2',bar(acts)+
+ `<h3>Union of kept tests inside the future set</h3><div class="block">${html(range(3),i=>`<div class="${r.union&(1<<i)?'ok':test&(1<<i)?'no':'slate'}">${i}<br>${r.union&(1<<i)?'Covered':test&(1<<i)?'Missing':'Outside'}</div>`)}</div>`+
+ note(same?'Preserved':'Counterexample',same?'The future set is a union of retained tests. A hit is determined by the observed answers.':'Supports '+r.split[0].map(subset).join(' and ')+' agree now and disagree on the future set.',!same)+
+ `<p>Point separation alone fails. With all pair tests, each singleton looks different, yet a two-point support can look like the full set.</p>`),
+ box('All possible current supports',table(['Support','Answers now','Future hit'],range(8).map(i=>[r.split.length&&r.split[0].includes(i)?tag(subset(i),false):subset(i),v.obs[i]||'–',+(!!(test&i))]))+
+ `<p class="slim">Tests run in the order shown at left. A 1 means nonempty intersection. The empty support has no completion.</p>`))+
+ note('Keep the whole tape','A hidden bit repeated twice gives 00 or 11. Complementing it on the second put gives 01 or 10. The sets at either instant agree. A peer testing equality of the two replies distinguishes the runs.')
+}
+
+function recovery(){
+ const valid=D.anchors.find(t=>t.obs===obs).valid,z=D.embed[eid],rowset=[obs.slice(0,2),obs.slice(2)],cnt=valid.length;
+ const can=i=>Array.from(new Set(valid.map(w=>w[i]))).sort().join(' or ')||'–';
+ const edit=i=>'obs=obs.slice(0,'+i+')+&quot;1?0&quot;[&quot;01?&quot;.indexOf(obs['+i+'])]+obs.slice('+(i+1)+')';
+ const labels=['11','12','21','22'];
+ return header('04  /  Reference values    ·    actual half-support embedding','How many corners determine the last one?',
+ 'Above one third, a centered binary matrix has rank at most one. Assume the base row and column are known. Click entries of the remaining block to cycle through 0, 1 and unknown.')+
+ bar(buttons(['Known pivot','Forced zero','Open corner','Conflict'],['111?','110?','000?','1110'].indexOf(obs),i=>"obs='"+['111?','110?','000?','1110'][i]+"'")+choose('Circuit case','eid',ints(0,47),eid))+
+ stats([['Observed entries',obs.replaceAll("?","").length],['Valid completions',cnt],['Bottom right',can(3)],['Half-case target',z.target]])+
+ row(box('Complete the centered block',grid(rowset.map(r=>r.split('')),-1,edit,1)+
+ table(['Entry',...labels],[['Observed',...obs],['Possible',...range(4).map(can)]])+
+ note(cnt?'Compatible':'Impossible',cnt?'A 1 marks its row and column. Their crossings must be 1. Try marking both endpoints of an unknown. A conflict with a reported 0 forces that unknown to 0.':'A reported zero lies between a marked row and column. No rank-one or zero completion exists.',!cnt)+
+ more('Every compatible block in row order',valid.join(' · ')||'None')),
+ box('A separate exact-half circuit',`<p>Shared seed h and bit t. Left always emits t ⊕ a·e(h)·c(h). Right emits t only when b = e(h). Each exterior pair admits four of eight ports.</p>`+
+ table(['Seed h','00','01','10','11'],[['Enable e',...range(4).map(h=>+z.enable.includes(h))],['Payload c',...z.payload]])+
+ table(['ab','All admitted xy pairs','XOR'],z.cells.map((p,i)=>[bin(i,2),p.map(x=>x.join('')).join(' · '),p[0][0]^p[0][1]]),3)+
+ `<p>All 48 cases keep three base values at zero. The fourth holds the original bit. Changing a disabled payload has no effect.</p>`))+
+ note('Conditional recovery','A known nonzero centered pivot gives the opposite entry by one AND of its two cross entries. A disclosed circuit may reveal more. No general way to obtain sufficient anchors follows from this test.',true)
+}
+function lifts(){
+ const sample=[D.small,D.big][example],d=D.sizes[example][C],w=sample.models[model],cnt=sample.models.length;
+ return header('05  /  Two fully disclosed circuits    ·    exact bit counts','One certificate still has to pick a seed',
+ 'Each successful seed extends uniquely through the gate equations. All models share prefix 1. Change the model to see the private wires move, or adjust the published bit budget.')+
+ bar(buttons(['XOR of two seeds','Eight bits + guard'],example,i=>'example='+i+';model=0')+choose('Model index','model',ints(0,cnt-1),model)+choose('Extra bits C','C',ints(0,4),C))+
+ stats([['Circuit bits',fmt(sample.raw.length)],['CNF bits',fmt(sample.cnf.length)],['Enabled seeds',cnt+' / '+sample.answers.length],['Max k by bound',d.maximum]])+
+ row(box('The actual witness',`<p>${example?'Enable when the last bit is zero or the first eight contain at most one 1. Payload is constant 1.':'Enable on 01 and 10 only. Payload is the enable bit.'}</p>
+ <div class="ruler"><div style="width:${100*cnt/sample.answers.length}%"></div><i style="left:50%"></i></div>
+ <div class="legend"><span class="kicker">Success</span><span class="amber">Half threshold</span></div>`+
+ table(['AND','NOT','Variables','Clauses'],[[sample.a,sample.b,sample.V,sample.clauses.length]])+
+ `<h3>Prefix · seed · constants and gates</h3>`+bits(w[0]+' <mark>'+w.slice(1,sample.ell+1)+'</mark> '+w.slice(sample.ell+1))+
+ more('Circuit encoding',sample.raw)+more('Tagged CNF encoding',sample.cnf)+
+ `<p class="slim">All ${fmt(sample.flips)} single flips of a nonseed bit in these models fail the formula check.</p>`),
+ box('Symbolic controller dimensions',table(['Quantity','Exact value'],[['Budget',2**C+' U'],['Depth d',d.d],['Table entries',num(d.v)],['Table bits',num(d.tableBits)],['Split equations',num(d.splits)],['Term occurrences',num(d.r)],['H and M','2<sup>'+d.H+'</sup>, 2<sup>'+d.M+'</sup>']])+
+ note('At U','The cost forces k = 1. Each successful seed yields many distinct optimal-width allocations. Table entries disclose the chosen seed.')+
+ `<p class="slim">At 2<sup>C</sup> U the integer bound is k ≤ ⌊4·2<sup>C</sup>/3⌋. The dimensions are exact counts. The full controller is not materialized.</p>`))+
+ note('Uniform question','Under Dₘ a canonical population sampler for all legal circuits is equivalent to deterministic polynomial-time dense seed search. The constant-payload case already needs the latter for that lift.',true)
+}
+function population(){
+ const t=D.pop.tables[(1<<depth)-1].counts.filter(x=>x[1]),v=D.penalty.find(x=>x[0]===mod&&x[1]===disc),exact=Math.abs(disc)<mod;
+ const rows=D.sizes[1].map(r=>[r.C,2**r.C+' U',r.d,r.maximum,r.C<3?'Guaranteed':r.C===3?'Fails here':'See bound']);
+ return header('06  /  Local integer tables    ·    modular controls','Seven tokens cannot cover eight disjoint ones',
+ 'On the guarded circuit, fix the guard to 1 and every pairwise AND to 0. Each bit needs one token and no two bits can use the same token. Inspect a proper projection of this inconsistent population.')+
+ bar(choose('Bits retained','depth',ints(0,7),depth)+choose('Toy modulus','mod',values([4,8,16,32]),mod,'disc=1;')+choose('Discrepancy z','disc',ints(-mod-1,mod+1),disc)+buttons(['Alias M'],disc===mod?0:-1,()=>'disc=mod'))+
+ stats([['Local mass',t.reduce((s,x)=>s+x[1],0)],['Tokens needed','≥ 8'],['Split checks',fmt(D.pop.checks)],['Clause checks',D.pop.forbidden.length]])+
+ row(box('A projection of the eight seed bits',`<div class="block">${html(range(8),i=>`<div class="${i<depth?'ok':'slate'}">x${i+1}<br>${i<depth?1:'–'}</div>`)}</div><p class="slim">Green bits each take one token. Every remaining token projects to zero.</p>`+
+ table(['Positive tuple','Tokens'],t.map(([a,b])=>[depth?bin(a,depth).split('').reverse().join(''):'Empty tuple',b]))+
+ note('Extension fails','All 255 proper subsets pass, including every depth-seven projection. A genuine model can still be extracted. A joint population realizing these marginals cannot.',true)),
+ box('The first failing budget',table(['C','Budget','Depth','k ≤','Gluing'],rows,3)+
+ `<p class="slim">Whole-table gluing is guaranteed if d ≥ k + 1 or d = n. The failure at C = 3 uses k = 7. Enlarging C also changes the required depth.</p>
+ <h3>Two signs, one modulus</h3>`+table(['z','−z mod M','z mod M','Sum'],[[disc,...v.slice(2)]])+
+ note(v[4]?'Violation':exact?'Zero':'Modular alias',v[4]?'The pair charges M. One directed charge can be as small as 1.':exact?'With |z| < M the zero sum forces exact equality.':'At z = ±M the same zero sum hides a nonzero discrepancy. Independent guards enforce the strict bound.',!exact)))+
+ note('What remains sound','Every positive singleton still lifts to a genuine model on this schedule. A certificate for one possibility does not certify that every answer agrees.')
+}
+function paint(){
+ const id=document.activeElement.id;
+ document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+ $('page').innerHTML=[density,join,tests,recovery,lifts,population][section]();
+ if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>

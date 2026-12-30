@@ -16,3 +16,19 @@ New work from `bb9e254a865668c5d689368d0abd08866769f5c9`. [Blueprint pin](https:
 | [Rectangles](native/Rectangles.lean) | Active port criterion, implicit shared distinction and ancestry twins | [8](native/Rectangles.lean.log) |
 
 [Fresh log](rebuild.log) · [Driver](verify.py). Run `set -eo pipefail` and `python3 -IB verify.py | diff -u rebuild.log -` with Lean 4.36.0 on PATH. Six modules rebuilt in isolation and imported together. Exit zero. No added axioms, placeholders or native proof shortcuts. Reports allow only the standard Lean dependencies propext, Classical.choice and Quot.sound. Classical logical reasoning in predicate proofs supplies no operational choice function. The density proofs use no classical selection. The 78 native judgments are separate and were replayed with 78 individual reversals and both [certificate checks](native/verify.log). The original dictionary lacks an unused StandardComplexity import. For raw export the documented independent replacement and its pinned Mathlib dependencies must be on the enclosing path.
+
+## Visual and numerical replay
+
+[Offline explorer](atlas.html) · [Exact data](atlas.json) · [Builder](build.py) · [HTML source](template.html) · [Browser tests](render.py) · [Data log](build.log) · [Chromium log](render.log)
+
+[Port thresholds](figures/density.png) · [Joint fibre](figures/join.png) · [Future tests](figures/tests.png) · [Anchor recovery](figures/recovery.png) · [Circuits](figures/lifts.png) · [Population](figures/population.png)
+
+Open the HTML locally. All data are embedded. The Python replay imports the gamma encoder from the study's `after/witness/scale` directory. Run from here with Python 3.12, Playwright 1.62 and system Chromium 156.0.8078.79 at `/usr/bin/chromium` with Liberation fonts.
+
+```sh
+set -eo pipefail
+python3 -IB build.py | diff -u build.log -
+python3 -IB render.py | diff -u render.log -
+```
+
+`--write` regenerates the corresponding outputs. The default mode checks exact bytes. The rendering comparison is environment specific. Browser tests also exercise state changes and widths down to 320 pixels. Counts of enormous controllers are symbolic. The displayed formulas and models are explicit, including disabled seeds in the source data as null outputs.

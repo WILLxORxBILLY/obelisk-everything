@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-**[Report 06 · Joint answers](after/glue/README.md)** · [Population and certificate proofs](after/glue/LIFT.md)
+**[Report 06 · Joint answers](after/glue/README.md)** · [Interactive atlas](after/glue/atlas.html) · [Population and certificate proofs](after/glue/LIFT.md)
 
 **[Report 05](after/exclusion/REPORT.md) · [Six-view explorer](after/exclusion/atlas.html) · [Proof and replay index](after/exclusion/README.md)**
 
