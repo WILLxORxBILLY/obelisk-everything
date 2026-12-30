@@ -336,3 +336,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 74 · Rebuild the three contact inequalities
 
 [Independent contact proof](finster/cells/README.md). At af428fa8 the series tail uses a finite observed ratio. A weighted norm at 0.01002 and new directed chord checker give a rigorous $2^{-17}\rho^2$ bound on both lower strips and the positive upper strip. [Native replay](finster/frames/original.log) covers all 132 archived judgments and each reversal. The general bulk comparison remains separate.
+
+## 75 · Split spectral rigidity from the remaining inequality
+
+[Independent kernels](finster/kernel/README.md) · [Geometry](finster/geometry/README.md) · [Range](finster/range/README.md) · [Lean](finster/lean/README.md). Two exact angular computations and integer tests at rational endpoints give a positive scalar remainder. It controls distance to word spectra assuming only non-strict bulk comparison. Separate unconditional proofs give sharp S and T on that orbit, the exact unrestricted lower-budget segment, and a sign-cube perturbation excluding every budget above 9/80.
