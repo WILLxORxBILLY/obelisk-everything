@@ -291,3 +291,103 @@ impl Intervals {
         Some((s, k - &self.forward.get(&(a, s))?.1))
     }
 }
+
+/// Dependency components and induced local fibres. Filtering the sources is
+/// crucial: an external source on a critical row acts as a positive forcing term.
+impl Graph {
+    pub fn components(&self) -> Vec<(Vec<usize>, Self)> {
+        let mut reach = vec![vec![false; self.n]; self.n];
+        for (i, row) in reach.iter_mut().enumerate() {
+            row[i] = true
+        }
+        for a in &self.rows {
+            for &s in &a.sources {
+                reach[a.target][s] = true
+            }
+        }
+        for k in 0..self.n {
+            let next = reach[k].clone();
+            for row in &mut reach {
+                if row[k] {
+                    for (b, t) in row.iter_mut().zip(&next) {
+                        *b |= *t
+                    }
+                }
+            }
+        }
+        let mut out = vec![];
+        for i in 0..self.n {
+            let set = (0..self.n)
+                .filter(|&s| reach[i][s] && reach[s][i])
+                .collect::<Vec<_>>();
+            if set[0] != i {
+                continue;
+            }
+            let mut edges = vec![];
+            for a in &self.rows {
+                if let Ok(t) = set.binary_search(&a.target) {
+                    for &s in &a.sources {
+                        if let Ok(j) = set.binary_search(&s) {
+                            edges.push((a.letter, j, t))
+                        }
+                    }
+                }
+            }
+            let g = Self::edges(set.len(), &edges).unwrap();
+            out.push((set, g));
+        }
+        out
+    }
+    pub fn growth_certificate(&self, r: usize) -> Value {
+        let global = self.certify(r);
+        let mut class = if global.finite() {
+            "bounded"
+        } else {
+            "critical"
+        };
+        let mut local = vec![];
+        for (set, g) in self.components() {
+            let p = g.certify(r);
+            if !p.finite() {
+                class = "exponential";
+            }
+            local.push(json!({"blocks":set,"graph":g.json(),"proof":p.json()}));
+        }
+        json!({"regime":class,"radix":r,"graph":self.json(),"proof":global.json(),"components":local})
+    }
+    /// Complete simultaneous product of independent input alphabets. Returns
+    /// the mixed-radix letter stride so callers can decode the known pair.
+    pub fn product(&self, b: &Self) -> Result<(usize, Self), &'static str> {
+        let stride = b
+            .rows
+            .iter()
+            .map(|a| a.letter)
+            .max()
+            .unwrap_or(0)
+            .checked_add(1)
+            .ok_or("alphabet")?;
+        let n = self.n.checked_mul(b.n).ok_or("state count")?;
+        let mut rows = vec![];
+        for x in &self.rows {
+            for y in &b.rows {
+                let letter = x
+                    .letter
+                    .checked_mul(stride)
+                    .and_then(|z| z.checked_add(y.letter))
+                    .ok_or("letter")?;
+                let sources = x
+                    .sources
+                    .iter()
+                    .flat_map(|s| y.sources.iter().map(move |t| s * b.n + t))
+                    .collect();
+                rows.push(Row {
+                    letter,
+                    target: x.target * b.n + y.target,
+                    sources,
+                })
+            }
+        }
+        Ok((stride, Self::new(n, rows)?))
+    }
+}
+pub mod hub;

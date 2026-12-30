@@ -36,7 +36,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     println!(
         "{}",
-        json!({"graph":g.json(),"radix":r,"proof":p.json(),"minimum_radix":best,"at_minimum":upper.json(),"below_minimum":lower.map(|p|p.json()),"least":c.map(|v|v.iter().map(ToString::to_string).collect::<Vec<_>>()),"steps":steps,"status":status})
+        json!({"growth":g.growth_certificate(r),"graph":g.json(),"radix":r,"proof":p.json(),"minimum_radix":best,"at_minimum":upper.json(),"below_minimum":lower.map(|p|p.json()),"least":c.map(|v|v.iter().map(ToString::to_string).collect::<Vec<_>>()),"steps":steps,"status":status})
     );
     Ok(())
 }
