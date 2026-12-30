@@ -39,6 +39,9 @@ insertion -t*(257*t - 150)/300
 insertion t*(7256*t**4 - 15600*t**3 - 41355*t**2 + 85118*t + 1440)/(1680*(t - 2)*(19*t - 50))
 insertion -t*(779*t - 930)/2240
 boost reciprocal difference, order four -4928*m/1125 - 1408*sqrt(10)*m/1125 - 32*sqrt(10)/125 + 944/375
+rank / check
+PASS trace-four expansions, three rational signs, 27 direct interpolation identities
+PASS large-spectrum mass cutoff and strict per-point inequality
 mark / check
 m=4 direct determinant modulo 101 3
 m=2..16 independently full spectral and observation ranks. Positive exact bases m=2..9
@@ -68,4 +71,6 @@ lean -j1 split/Contact.lean
 exit 0 and 12 axiom reports match
 lean -j1 mark/Selector.lean
 exit 0 and 5 axiom reports match
-PASS reports 14 through 18, including revalidation of angular incidence and the archived global proof digests. No fresh global C++ traversal.
+lean -j1 rank/Support.lean
+exit 0 and 8 axiom reports match
+PASS reports 14 through 19, including revalidation of angular incidence and the archived global proof digests. No fresh global C++ traversal.

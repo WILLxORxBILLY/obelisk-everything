@@ -21,11 +21,12 @@ run triples check certify harmonic replay
 run mixed check edges replay
 for script in rank replay independent stars; do run codes "$script" "$script";done
 run split check check
+run rank check check
 run mark check check
 run mark hierarchy hierarchy
 run ../structure/planes check check
 run ../structure/bridge check check
-for file in triples/Triple.lean mixed/Midpoint.lean codes/Controls.lean split/Contact.lean mark/Selector.lean
+for file in triples/Triple.lean mixed/Midpoint.lean codes/Controls.lean split/Contact.lean mark/Selector.lean rank/Support.lean
 do
  echo "lean -j1 $file"
  (cd "${file%/*}"
@@ -35,4 +36,4 @@ do
  if grep -Ei 'sorry|^axiom |admit|warning:|error:' "$tmp/lean" "$file";then exit 1;fi
  echo "exit 0 and $(grep -c 'depends on axioms' "$tmp/lean") axiom reports match"
 done
-echo 'PASS reports 14 through 18, including revalidation of angular incidence and the archived global proof digests. No fresh global C++ traversal.'
+echo 'PASS reports 14 through 19, including revalidation of angular incidence and the archived global proof digests. No fresh global C++ traversal.'
