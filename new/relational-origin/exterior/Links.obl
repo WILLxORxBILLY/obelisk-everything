@@ -1,0 +1,114 @@
+model Links {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read zero = other(compare(a,start),compare(a,start))
+case n0p0 = [produce(b,produce(a,produce(a,ab))),produce(b,produce(a,produce(a,ab)))]
+read zzn0p0 = other(compare(a,n0p0),compare(a,n0p0))
+prove force(zzn0p0,0,compare(a,n0p0),0)
+case n0p1 = [produce(b,produce(a,produce(a,ab))),produce(b,produce(a,produce(a,ab)))]
+read zzn0p1 = other(compare(a,n0p1),compare(a,n0p1))
+prove force(zzn0p1,0,compare(b,n0p1),1)
+case n0p2 = [produce(b,produce(a,produce(a,ab))),produce(b,produce(a,produce(a,ab)))]
+read zzn0p2 = other(compare(a,n0p2),compare(a,n0p2))
+prove force(zzn0p2,0,compare(c,n0p2),0)
+case n0p3 = [produce(b,produce(a,produce(a,ab))),produce(b,produce(a,produce(a,ab)))]
+read zzn0p3 = other(compare(a,n0p3),compare(a,n0p3))
+prove force(zzn0p3,0,compare(d,n0p3),0)
+case n1p0 = [produce(ab,produce(ab,produce(b,ab))),produce(ab,produce(ab,produce(b,ab)))]
+read zzn1p0 = other(compare(a,n1p0),compare(a,n1p0))
+prove force(zzn1p0,0,compare(a,n1p0),0)
+case n1p1 = [produce(ab,produce(ab,produce(b,ab))),produce(ab,produce(ab,produce(b,ab)))]
+read zzn1p1 = other(compare(a,n1p1),compare(a,n1p1))
+prove force(zzn1p1,0,compare(b,n1p1),1)
+case n1p2 = [produce(ab,produce(ab,produce(b,ab))),produce(ab,produce(ab,produce(b,ab)))]
+read zzn1p2 = other(compare(a,n1p2),compare(a,n1p2))
+prove force(zzn1p2,0,compare(c,n1p2),0)
+case n1p3 = [produce(ab,produce(ab,produce(b,ab))),produce(ab,produce(ab,produce(b,ab)))]
+read zzn1p3 = other(compare(a,n1p3),compare(a,n1p3))
+prove force(zzn1p3,0,compare(d,n1p3),0)
+case n2p0 = [produce(ab,produce(b,produce(a,b))),produce(ab,produce(b,produce(a,b)))]
+read zzn2p0 = other(compare(a,n2p0),compare(a,n2p0))
+prove force(zzn2p0,0,compare(a,n2p0),1)
+case n2p1 = [produce(ab,produce(b,produce(a,b))),produce(ab,produce(b,produce(a,b)))]
+read zzn2p1 = other(compare(a,n2p1),compare(a,n2p1))
+prove force(zzn2p1,0,compare(b,n2p1),0)
+case n2p2 = [produce(ab,produce(b,produce(a,b))),produce(ab,produce(b,produce(a,b)))]
+read zzn2p2 = other(compare(a,n2p2),compare(a,n2p2))
+prove force(zzn2p2,0,compare(c,n2p2),0)
+case n2p3 = [produce(ab,produce(b,produce(a,b))),produce(ab,produce(b,produce(a,b)))]
+read zzn2p3 = other(compare(a,n2p3),compare(a,n2p3))
+prove force(zzn2p3,0,compare(d,n2p3),0)
+case n3p0 = [produce(a,produce(b,produce(ab,b))),produce(a,produce(b,produce(ab,b)))]
+read zzn3p0 = other(compare(a,n3p0),compare(a,n3p0))
+prove force(zzn3p0,0,compare(a,n3p0),1)
+case n3p1 = [produce(a,produce(b,produce(ab,b))),produce(a,produce(b,produce(ab,b)))]
+read zzn3p1 = other(compare(a,n3p1),compare(a,n3p1))
+prove force(zzn3p1,0,compare(b,n3p1),0)
+case n3p2 = [produce(a,produce(b,produce(ab,b))),produce(a,produce(b,produce(ab,b)))]
+read zzn3p2 = other(compare(a,n3p2),compare(a,n3p2))
+prove force(zzn3p2,0,compare(c,n3p2),0)
+case n3p3 = [produce(a,produce(b,produce(ab,b))),produce(a,produce(b,produce(ab,b)))]
+read zzn3p3 = other(compare(a,n3p3),compare(a,n3p3))
+prove force(zzn3p3,0,compare(d,n3p3),0)
+case n4p0 = [produce(c,produce(a,bd)),produce(c,produce(a,bd))]
+read zzn4p0 = other(compare(a,n4p0),compare(a,n4p0))
+prove force(zzn4p0,0,compare(a,n4p0),1)
+case n4p1 = [produce(c,produce(a,bd)),produce(c,produce(a,bd))]
+read zzn4p1 = other(compare(a,n4p1),compare(a,n4p1))
+prove force(zzn4p1,0,compare(b,n4p1),1)
+case n4p2 = [produce(c,produce(a,bd)),produce(c,produce(a,bd))]
+read zzn4p2 = other(compare(a,n4p2),compare(a,n4p2))
+prove force(zzn4p2,0,compare(c,n4p2),1)
+case n4p3 = [produce(c,produce(a,bd)),produce(c,produce(a,bd))]
+read zzn4p3 = other(compare(a,n4p3),compare(a,n4p3))
+prove force(zzn4p3,0,compare(d,n4p3),1)
+case n5p0 = [produce(a,produce(c,bd)),produce(a,produce(c,bd))]
+read zzn5p0 = other(compare(a,n5p0),compare(a,n5p0))
+prove force(zzn5p0,0,compare(a,n5p0),1)
+case n5p1 = [produce(a,produce(c,bd)),produce(a,produce(c,bd))]
+read zzn5p1 = other(compare(a,n5p1),compare(a,n5p1))
+prove force(zzn5p1,0,compare(b,n5p1),1)
+case n5p2 = [produce(a,produce(c,bd)),produce(a,produce(c,bd))]
+read zzn5p2 = other(compare(a,n5p2),compare(a,n5p2))
+prove force(zzn5p2,0,compare(c,n5p2),1)
+case n5p3 = [produce(a,produce(c,bd)),produce(a,produce(c,bd))]
+read zzn5p3 = other(compare(a,n5p3),compare(a,n5p3))
+prove force(zzn5p3,0,compare(d,n5p3),1)
+case n6p0 = [produce(ac,produce(b,produce(a,bd))),produce(ac,produce(b,produce(a,bd)))]
+read zzn6p0 = other(compare(a,n6p0),compare(a,n6p0))
+prove force(zzn6p0,0,compare(a,n6p0),0)
+case n6p1 = [produce(ac,produce(b,produce(a,bd))),produce(ac,produce(b,produce(a,bd)))]
+read zzn6p1 = other(compare(a,n6p1),compare(a,n6p1))
+prove force(zzn6p1,0,compare(b,n6p1),0)
+case n6p2 = [produce(ac,produce(b,produce(a,bd))),produce(ac,produce(b,produce(a,bd)))]
+read zzn6p2 = other(compare(a,n6p2),compare(a,n6p2))
+prove force(zzn6p2,0,compare(c,n6p2),1)
+case n6p3 = [produce(ac,produce(b,produce(a,bd))),produce(ac,produce(b,produce(a,bd)))]
+read zzn6p3 = other(compare(a,n6p3),compare(a,n6p3))
+prove force(zzn6p3,0,compare(d,n6p3),1)
+case n7p0 = [produce(abc,produce(b,produce(ab,bd))),produce(abc,produce(b,produce(ab,bd)))]
+read zzn7p0 = other(compare(a,n7p0),compare(a,n7p0))
+prove force(zzn7p0,0,compare(a,n7p0),0)
+case n7p1 = [produce(abc,produce(b,produce(ab,bd))),produce(abc,produce(b,produce(ab,bd)))]
+read zzn7p1 = other(compare(a,n7p1),compare(a,n7p1))
+prove force(zzn7p1,0,compare(b,n7p1),0)
+case n7p2 = [produce(abc,produce(b,produce(ab,bd))),produce(abc,produce(b,produce(ab,bd)))]
+read zzn7p2 = other(compare(a,n7p2),compare(a,n7p2))
+prove force(zzn7p2,0,compare(c,n7p2),1)
+case n7p3 = [produce(abc,produce(b,produce(ab,bd))),produce(abc,produce(b,produce(ab,bd)))]
+read zzn7p3 = other(compare(a,n7p3),compare(a,n7p3))
+prove force(zzn7p3,0,compare(d,n7p3),1)

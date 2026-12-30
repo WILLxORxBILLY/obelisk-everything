@@ -123,3 +123,15 @@ All exit zero. [Lean](evidence/transport.txt) checks both directions of the fram
 [Native replay](evidence/transport-native.txt) compares the fusion of the first three pulled tests with the fourth on two lists of sixteen words. For the first list they agree. For the second they differ by generator c. All four generator readings of each case agree with prediction and each individually reversed judgment fails at only the required index. Native checks concern the underlying operations. The native interpreter is never used to assign probabilities.
 
 [Browser replay](evidence/history-ui.txt) now includes a third tab. Independent JavaScript big-integer counts by composition agree for every nonempty effect rank at every length through 32, including the minimum and maximum multiplicities, effect and word counts. All controls passed at both widths. [Desktop](evidence/record-1220.png) · [Phone](evidence/record-390.png).
+
+## Exterior crossings · Report 13
+
+Lean 4.36.0 (611c117), CPython 3.12.14, the isolated native executable B described above.
+
+```sh
+lean exterior/Links.lean
+python3 exterior/links.py
+(cd exterior && python3 ../native.py Links.obl)
+```
+
+All exit zero. [Lean](evidence/links-lean.txt) checks the positive-column inverse and injective recovery, scalar incoming and outgoing braid expansions, strict square and involutive collision, using Std with the axioms reported there. No admitted proofs or project axioms. The general pairing representation, strict normal form and universal claims are written proofs. [Enumeration](evidence/links.txt) checks effective triples at ranks two and four, equal-effect pairs, parity, both oriented braid words and inverse crossings. The script generates Links.obl using the initial four-profile basis syntax of Respell.obl. [Native](evidence/links-native.txt) checks all four generator readings for eight test words against the predicted residue. Each of 32 judgments was reversed alone and failed at its own index. This is a check of the projection. Native binary turns do not implement integer storage.

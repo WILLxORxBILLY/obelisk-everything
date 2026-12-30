@@ -1,6 +1,8 @@
 # Can a relationship define an expression?
 
-**Latest result** · [12 · What a repeat tells us about occurrence](REPORT-12.md)
+[13 · Can exterior relations carry an occurrence?](REPORT-13.md)
+
+**Earlier result** · [12 · What a repeat tells us about occurrence](REPORT-12.md)
 
 At rank four, eight effective calls can identify the starting profile uniquely. Every such complete effect still has at least 991,872 distinct eight-call histories. [Explore the counts offline](histories.html) or [view the record cost](evidence/record-1220.png).
 
