@@ -2,7 +2,7 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
-**Noncommuting hidden predecessor.** **1.270426537008 < R < 1.270619955522** bits per update by the [Hessian converse](capacity/Curvature.md) and [coherent extension](capacity/Coherent.md). [A four-flag quantum construction](capacity/Bloch.md) beats every classical intermediate record on the Bloch example. [Arithmetic](logs/bloch.txt). [Strict lower obstruction](capacity/Rigidity.md) and [parallel rate](capacity/Parallel.md) prove a separation between one legal stop per update and grouped inputs.
+**Noncommuting hidden predecessor.** **1.270426537008 < R < 1.270586289362** bits per update by the [Hessian converse](capacity/Curvature.md) and [coherent extension](capacity/Compact.md). [A four-flag quantum construction](capacity/Bloch.md) beats every classical intermediate record on the Bloch example. [Arithmetic](logs/bloch.txt). [Strict lower obstruction](capacity/Rigidity.md) and [parallel rate](capacity/Parallel.md) prove a separation between one legal stop per update and grouped inputs.
 
 [Quantum balanced flows](capacity/Flow.md) give an exact formula and dimension bound when states commute within each incoming command, with a converse under a rank condition. [A pure-qubit counterexample](capacity/Order.md) separates the two limit orders.
 
