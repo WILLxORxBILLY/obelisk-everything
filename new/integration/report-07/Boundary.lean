@@ -23,6 +23,18 @@ theorem degree (k : Nat) : 2*(k+1)-k = k+2 := by omega
 theorem feedback (a b c d : Nat) (h : a+b ≤ c+d)
     (i : c ≤ a) (j : d ≤ b) : c = a ∧ d = b := by omega
 theorem loss (a b c : Nat) (x : a+2*b ≤ c) (y : c ≤ a+b) : b=0 := by omega
+theorem cropped (v y u a b : Nat) :
+    min v u - (a+b) ≤ (min v u - (a+y)) + (min y u - b) := by omega
+theorem allowance (a b c d : Nat) (h : a+b ≤ c) (k : c+d ≤ a+b) :
+    d = 0 := by omega
+theorem roundPair (n m h g : Int) (hyp : m*(n-g) = n*(n-h)) :
+    m*g+(n-m)*n = n*h := by grind
+theorem commonSlot (x y t : Nat) :
+    t ≤ max x y ↔ t ≤ x ∨ t ≤ y := by omega
+#print axioms cropped
+#print axioms allowance
+#print axioms roundPair
+#print axioms commonSlot
 #print axioms routed
 #print axioms equalPosition
 #print axioms growth
