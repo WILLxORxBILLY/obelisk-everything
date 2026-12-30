@@ -1,0 +1,24 @@
+model Bloch {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read ca = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read cb = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read side = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read q = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read origin = [0,1,1,0,0,1,0,1,1,0,1,0,1,0,0,1]
+read selected = [0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+read common = change(side,other(ca,cb))
+read key = other(ca,common)
+read estimate = other(key,other(side,q))
+prove covers([ca,cb,side,q],origin)
+refute covers([side,q],origin)
+refute covers([ca,side,q],origin)
+refute covers([cb,side,q],origin)
+prove force(side,0,other(key,selected),0)
+prove force(side,1,other(key,selected),0)
+prove force(q,0,other(estimate,origin),0)
+prove force(q,1,other(estimate,origin),0)
+prove force(q,0,origin,"free")
+prove force(q,1,origin,"free")
+prove covers([key,side,q],origin)
