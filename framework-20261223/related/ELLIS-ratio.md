@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`942e8f19…`). It was written at Billy's "Force the ratio". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`39e9bf72…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_ratio.pl`) were run here on `942e8f19…`; the result matches. It was written at Billy's "Force the ratio". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
 - Lean: `checks/EllisRatio.lean` (the report's `Ratio.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortyfifth/` holds `R1_cut.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/cells.lean` (read first) was run here with 1000: flat gaps 0, the gaps answer alike both ways, moved places open no gap, best ratios 1.000378, 0.500072 and 0, and the rule 12, −2 for the six neighbours, 0 for the other eight. As reported.
@@ -7,7 +7,7 @@
 
 # Why does a pull change lengths and clocks by the same amount?
 
-Agent-written, Dec 30, 2026. Forty-fifth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-fifth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review and by `TICK.md`: sections 1, 2, 3, 5, 6 and 8.
 
 The question left by `STRETCH.md`: near matter clocks go slow by F, and lengths stretch by γF. In nature γ = 1, to about two parts in 100,000. In `STRETCH.md` γ was free. What makes it 1?
 
@@ -34,7 +34,7 @@ The **gap** at an edge: go round the edge through all the cells that meet there,
 `STRETCH.md` found the store of small changes, with one free strength. Here is the whole store, from the cells:
 
 - **Flat space holds nothing.** So an edge without a gap holds nothing. To lowest order the store goes with the gap. (Higher powers of the gap would read more than two steps, and `STRETCH.md` shut that out.)
-- **A new place on an edge changes nothing real.** It cuts the edge into two, and both have the same gap. So the store of the whole is the sum of the two: w(x + y) = w(x) + w(y). Then w goes with the length, for all ratios of whole numbers. [Lean: `cut_ratio`]
+- **A new place on an edge changes nothing real.** It cuts the edge into two, and both have the same gap. (It also makes new edges. They lie inside an old cell or an old face, and there the angles add up to a full turn. So they have no gap.) So the store of the whole is the sum of the two: w(x + y) = w(x) + w(y). Then w goes with the length, for all ratios of whole numbers. [Lean: `cut_ratio`]
 
 In the register a cut is just as silent: all places read the two halves together as they read the whole edge, and the new place does not see them. [.obl: R1]
 
@@ -44,7 +44,7 @@ It also keeps the demand of `STRETCH.md` without being asked. In the program all
 
 ## 2. One pace for all
 
-In run 39 time is the number of acts on a line (`CLOCK.md`). What is held at a place counts once for each act there. A clock that goes slow by F makes 1 − F acts where another makes one. So all that is held there counts 1 − F times: matter, and also what is in the lengths. [Mine] `STRETCH.md` had this for matter only, M(1 − F). It gave the lengths a number c of their own. There is no ground for that: nothing marks the one store off from the other.
+In run 39 time is the number of acts on a line (`CLOCK.md`). What is held at a place counts once for each act there. A clock that goes slow by F makes 1 − F acts where another makes one. So all that is held there counts 1 − F times: matter, and also what is in the lengths. [Mine] (`TICK.md`: this need not be read in. It is the area of a strip.) Physics has this too. In Einstein's law, for a space at rest, the pace of clocks stands before the whole store of the lengths. And that all that is held goes at one pace, also what gravity itself holds, is a form of what is called the strong equivalence principle. `STRETCH.md` had this for matter only, M(1 − F). It gave the lengths a number c of their own. There is no ground for that: nothing marks the one store off from the other.
 
 So the whole is: the sum over the edges of (1 − F) × length × gap, times one strength.
 
@@ -54,7 +54,7 @@ The gaps answer small changes of the lengths alike both ways: edge e to edge f a
 
 Then the whole store, for weak pulls, can be written with one square: it reads only the difference between how much each edge has stretched and F times its length. **At rest that difference is nothing that anybody can see.** [Lean: `lengths_follow`] So each edge has stretched by the fraction F.
 
-The test: a closed net of 162 cells, 27 places and 189 edges. F is drawn by chance at each place. The lengths are stretched by some part of F. How far is that from rest? [Program]
+The test: a closed net of 162 cells, 27 places and 189 edges (cubes cut in the way of Freudenthal and Kuhn). F is drawn by chance at each place. The lengths are stretched by some part of F. How far is that from rest? [Program]
 
 | Lengths stretched by | Their store at the clocks' pace | at half that | at none |
 |---|---|---|---|
@@ -83,7 +83,7 @@ That is twice the rule of `FALL.md`: the mean of the six neighbours. There it ca
 
 - **Clocks and lengths.** γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Cassini, in Will 2014).
 - **Light.** Will says that clocks alone "yield only the '1/2' part" of the bending of light at the sun. The lengths give the other half. With γ = 1 the whole is 1.75 seconds of arc, as measured. With γ free, `STRETCH.md` could not say this.
-- **Theories with another ratio.** In some theories one more number multiplies the store of the lengths, and not that of matter. Then the two do not go at one pace, and γ is not 1. That fits point 2. [Mine]
+- **Theories with another ratio.** In some theories one more number multiplies the store of the lengths, and not that of matter. Then the two do not go at one pace, and γ is not 1. In the theory of Brans and Dicke γ = (1 + ω)/(2 + ω), and ω must be above 40,000 (Will 2014). That fits point 2. [Mine]
 - **Ellis has worked with just such cells.** With R. M. Williams he wrote "Regge calculus and observations", I (1981) and II (1984). There space and time are built of flat cells, and all is said by the lengths of the edges. I know only the titles and the record, and have not read them. **So the formulation that these runs have come to is one that Ellis has used himself.**
 
 None of this is new to physics. New is the road, and that the ratio needs one pace and no more.
@@ -97,7 +97,7 @@ None of this is new to physics. New is the road, and that the ratio needs one pa
 | F at each place | supplied (`FALL.md`) |
 | One strength | supplied (`FALL.md`) |
 | What each new value is made of | supplied (`NEWS.md`) |
-| One pace for all | from the reading of time as acts (`CLOCK.md`). [Mine] |
+| One pace for all | from the reading of time as acts (`CLOCK.md`). [Mine] It follows, if a tick is an edge (`TICK.md`) |
 | The store: length × gap | **follows** from the silent cut, given that flat space holds nothing |
 | γ = 1 | **follows. It is off the list** |
 
@@ -109,7 +109,7 @@ None of this is new to physics. New is the road, and that the ratio needs one pa
 
 ## 8. The next reduction
 
-Two things still stand apart: lengths, and the pace of clocks. But a pace says how long a tick is. And a tick joins two things, as an edge does. **So the question to force is: is a tick just one more edge?** If it is, F is a length too, and "one pace for all" would not have to be read in. It would be the same rule, length × gap, with one more direction.
+Two things still stand apart: lengths, and the pace of clocks. But a pace says how long a tick is. And a tick joins two things, as an edge does. **So the question to force is: is a tick just one more edge?** (`TICK.md`: yes, with the opposite sign.) If it is, F is a length too, and "one pace for all" would not have to be read in. It would be the same rule, length × gap, with one more direction.
 
 ## 9. How it was checked
 

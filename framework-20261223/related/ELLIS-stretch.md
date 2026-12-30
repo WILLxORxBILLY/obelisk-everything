@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`977b9eb1…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_stretch.pl`) were run here on `c457fce8…`; the result matches. It was written at Billy's "Force the shape". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`be99b012…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_stretch_2.pl`) were run here on `977b9eb1…`; the result matches. It was written at Billy's "Force the shape". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
 - Lean: `checks/EllisStretch.lean` (the report's `Stretch.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortyfourth/` holds `S1_three_pairs.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 15 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/signs.lean` (read first) was run here: 0, 2, 5 and 9 shapes for 2 to 5 directions, as reported. That is (k + 1)(k − 2)/2, the known count of the polarisations of a graviton with k directions of space.
@@ -112,7 +112,7 @@ None of this is new to physics. The store is that of Einstein's law for weak pul
 ## 7. What is not shown
 
 - What makes such waves. Matter that moves must do it, and that is not worked out.
-- That all that can be seen travels at one link in a tick at most. The size is held all at once, over the whole net. In Einstein's law that does no harm, and nothing seen goes faster. Here I have not shown it.
+- That all that can be seen travels at one link in a tick at most. The size is held all at once, over the whole net. In Einstein's law that does no harm, and nothing seen goes faster. ~~Here I have not shown it.~~ (`TICK.md`: nor does it here.)
 - An act for all seven numbers together on the net.
 - Strong pulls.
 
