@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`6208db9e…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_content_4.pl`) were run here on `abfaa4a0…`; the result matches. First version `b83e1db2…`, corrected by `fix_content.pl` to `fix_content_3.pl`. It was written at Billy's "Force the content". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`0185e7b8…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_content_5.pl`) were run here on `6208db9e…`; the result matches. First version `b83e1db2…`, corrected by `fix_content.pl` to `fix_content_4.pl`. It was written at Billy's "Force the content". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisContent.lean` (the report's `Content.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `cut_parts` and `growth_parts` are short algebra: their content lies in the premises, which the report argues in words.
 - `.obl`: `checks/ellis/obl/fortyninth/` holds `C1_count_unread.obl` and its generator `gen_c1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/between.lean` (read first) was run here with 60, 160 and 240 ticks. At 240 ticks it gives the report's table: along an edge line 1.01, 1.10, 1.42, 2.81, 7.42; along a diagonal 1.01, 1.05, 1.20, 1.77, 3.03; on a row 1.017 at rest and 1.046 at 0.8 of light; 13,219,857 acts between for 144 links in 240 ticks. The speeds along an edge are rounded to even link counts (0.795 and 0.895 in place of 0.8 and 0.9), which is why the 160-tick run gives 9.5 at 0.909.
@@ -110,7 +110,7 @@ That would be another formulation. The two do not go together:
 
 ## 8. The next reduction
 
-Runs 41 to 49 are all about one added formulation. It has grown step by step, and some demands have been dropped on the way. Billy has to decide whether to keep it, and for that the price must stand in one place. **So the question to force is: what is the least that must be added, to have the pull, the news, and a space that grows?** (`PRICE.md`: five things. Places that stay, lengths, one store, news that never carries less than nothing, and things that go by the lengths.)
+Runs 41 to 49 are all about one added formulation. It has grown step by step, and some demands have been dropped on the way. Billy has to decide whether to keep it, and for that the price must stand in one place. **So the question to force is: what is the least that must be added, to have the pull, the news, and a space that grows?** (`PRICE.md`: five things. Where each thing is, lengths, one store, news that never carries less than nothing, and things that go by the lengths.)
 
 ## 9. How it was checked
 

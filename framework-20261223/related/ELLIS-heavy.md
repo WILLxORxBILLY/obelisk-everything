@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`711e3315…`). It was written at Billy's "Force the weight". It is about a formulation, against decision 3, as it says at its head.
-- Lean: `checks/EllisHeavy.lean` (the report's `Heavy.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `body`, `falls_alike` and `both_ways` are one line each, as the report says.
+- The report matches the sha256 the Ellis session gave (`beb22876…`), after `checks/ellis/computed/fix_heavy.pl` (read first) was run here on `711e3315…`; the result matches. It was written at Billy's "Force the weight". It is about a formulation, against decision 3, as it says at its head.
+- Lean: `checks/EllisHeavy.lean` (the report's `Heavy.lean`; Mathlib v4.15.0, stands alone). It is the session's `Heavy.lean` after `fix_heavy_lean.pl` (read first; `18623d62…` to `cdeaaa74…`, matched), with 12 theorems, and compiles (exit 0, no `sorry`, standard axioms only). `body`, `falls_alike` and `both_ways` are one line each, as the report says.
 - `.obl`: `checks/ellis/obl/fiftyfirst/` holds `W1_all_alike.obl` and its generator `gen_w1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/kept.lean` (read first) was run here with 20,000 tries: 5,954 turns; lines 8 all along; start items in the meanings between 9 and 45; acts 5,954. As the report says.
-- Notes from the framework session: (1) `place_no_thing` needs the place to be other to some thing. A place that is silent to every thing is free by `silent_free`, and weighs nothing by the ground of the cut. So the three options of section 3 have a fourth: a place is a thing silent to all. Then places need not be a new kind. (2) Section 9 says that things other to each other "cannot act at the same beat" (step 24). Step 24 says that their turns do not commute (`Dynamics.lean`); that they then may not turn at one beat is the reading of the line "Forced: nothing goes further than one link at a beat" (under step 156), which adds that no one supplies the order.
+- Notes from the framework session: (1) The first version made places a new kind; at the framework session's review (a place may be an item silent to all things) the corrected report takes that up, and finds that what must be supplied is instead where each thing is (`no_where`). (2) Section 9 says that things other to each other "cannot act at the same beat" (step 24). Step 24 says that their turns do not commute (`Dynamics.lean`); that they then may not turn at one beat is the reading of the line "Forced: nothing goes further than one link at a beat" (under step 170), which adds that no one supplies the order.
 
 # How much does a made thing weigh?
 
-Agent-written, Dec 30, 2026. Fifty-first run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Fifty-first run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: answer 3, and sections 1, 3, 7, 9 and 10.
 
 The question left by `PRICE.md`: in the added formulation a thing counts by the length of its line. But how much does each thing count? In `FALL.md` that was a choice.
 
@@ -21,7 +21,7 @@ The question left by `PRICE.md`: in the added formulation a thing counts by the 
 
 1. **All things weigh the same.** That is forced, for all that can be turned. [Lean: `all_alike`; .obl: W1]
 2. **So a body weighs the count of its lines.** [Lean: `body`] Matter is no free number for each thing. Only the count is in the start.
-3. **A place is no thing.** A place weighs nothing, and a thing weighs. [Lean: `place_no_thing`] **So `PRICE.md` was wrong in one line:** places are not just the items of the start. They are a kind of their own, and must be supplied. The price is five things, and not four.
+3. **A place must be silent to all things.** If a place were other to a thing, nothing would weigh anything. [Lean: `place_no_thing`] So no comparing says where a thing is. [Lean: `no_where`] **Where each thing is must be supplied.** `PRICE.md` had that hidden. The price is five things, and not four.
 4. **All bodies fall alike,** and what one does to another, the other does to it. [Lean: `falls_alike`, `both_ways`]
 5. **In nature a count of lines is not enough.** A bound body weighs a little less than its parts. A count cannot do that, if each line acts as often as when it is free.
 
@@ -31,8 +31,8 @@ The question left by `PRICE.md`: in the added formulation a thing counts by the 
 
 Two things are used, and both are there already.
 
-- **The weight reads the meaning, and not how a thing was made.** That is decision 4. So the count of acts in a derivation is no weight. (`CONTENT.md`: no reading of the meaning gives it.)
-- **Matter keeps its amount.** That follows from the one store, for weak pulls (`PRICE.md`). An act of x on y leaves x as it is. So the weight of y must be the same before and after.
+- **The weight reads the meaning, and not how a thing was made.** That is decision 4. (Outside decision 4 it would be a choice.) So the count of acts in a derivation is no weight. (`CONTENT.md`: no reading of the meaning gives it.)
+- **Matter keeps its amount.** That follows from the one store, for weak pulls (`PRICE.md`). An act of x on y leaves x as it is. So the weight of y must be the same before and after. (Items are kept, and so a turn makes a new item. A thing is here a line: one item at each tick, each the next of the one before. That a line does not branch belongs to line 4 of the price.)
 
 Now let x and y be other. Then y turned by x reads as x and y together. And x turned by y reads as x and y together as well. It is the same thing. So x and y weigh the same. [Lean: `pair_alike`]
 
@@ -56,17 +56,17 @@ But the cut has a ground of its own: what changes no reading costs nothing. A th
 
 (Nature has about 5.4 times as much matter that nobody sees as matter that is seen. If silent things did weigh, they would be of that kind. The ground of the cut speaks against it, and I do not claim it.)
 
-## 3. A place is no thing
+## 3. What a place can be
 
-`EMPTY.md` found that a new place in an empty cell must cost nothing. Now let such a place be a thing like the others, and other to one of them. Then it weighs what they all weigh. So nothing would weigh anything. [Lean: `place_no_thing`]
+`EMPTY.md` found that a new place in an empty cell must cost nothing. Now let a place be other to one of the things. Then it weighs what they all weigh. So nothing would weigh anything. [Lean: `place_no_thing`] **So a place must be silent to every thing** (given that a cut costs nothing, and that matter keeps its amount).
 
-So one of three must go:
+I first wrote here that places must then be a new kind, and no items at all. A review found a cheaper way: **a place may be an item that is silent to every thing.**
 
-- that a cut costs nothing. But then length × gap has no ground;
-- that matter keeps its amount. But that follows from the one store;
-- **that a place is a thing.**
+- **Not silent to each other as well.** Then all places would read the same. A law that reads what they read as would give all links one length, and there would be no shape. [Lean: `silent_same`]
+- **Other to their neighbours, and silent to all things.** That works. The start has two parts that are silent to each other. Places may weigh nothing and things one, no turn changes that, and turns never mix the two. [Lean: `two_parts`]
+- **They stay by themselves.** Items are kept (step 83 of the chain).
 
-The third is the cheapest. A place carries lengths, nothing turns it, and it weighs nothing. A thing is at a place, is turned, and weighs. `FALL.md` had called places "a new kind of thing" already. `PRICE.md` took that back, and should not have.
+So no new kind is needed. But something else is. If a thing is silent to all places, it reads the same at each of them. [Lean: `no_where`] And if it were not silent, it would lose its weight. **So no comparing can say where a thing is. That must be supplied: each thing is at a place, from tick to tick.** Line 4 of the price ("things go by the lengths") had it hidden: to go by a length, a thing must be somewhere.
 
 ## 4. Matter that pulls
 
@@ -89,7 +89,8 @@ In the law that Ellis and others argue for (2011, see `EMPTY.md`), what stands i
 
 | | |
 |---|---|
-| **Places that stay, and are no things** | **supplied. Back on the list** |
+| **Where each thing is** | **supplied. It was hidden** |
+| Places | items of the start, other to their neighbours and silent to all things |
 | Lengths, one store, news that is never less than nothing, things that go by the lengths | supplied (`PRICE.md`) |
 | How much each thing weighs | **off the list:** all alike |
 | How many things, and where | the start |
@@ -102,11 +103,11 @@ In the law that Ellis and others argue for (2011, see `EMPTY.md`), what stands i
 
 ## 9. The next reduction
 
-By line 4 of the price a thing counts by its acts. But things that are other to each other cannot act at the same beat (step 24 of the chain; I have it from the Pusey session, and have not checked it here). So in a body whose parts are other to each other, the parts must take turns. **So the question to force is: does a bound body act less often than its parts would, and so weigh less?** That is where section 5 fails.
+By line 4 of the price a thing counts by its acts. But things that are other to each other cannot act at the same beat (step 170 of the chain, `one_item_each`: which of the two is first would have to be supplied; not checked here). So in a body whose parts are other to each other, the parts must take turns. **So the question to force is: does a bound body act less often than its parts would, and so weigh less?** That is where section 5 fails.
 
 ## 10. How it was checked
 
-- Lean 4.15.0, Mathlib v4.15.0. `Heavy.lean`: 9 theorems. No gaps in the proofs, only standard axioms. `body`, `falls_alike` and `both_ways` are one line each: what they say lies in what they are given.
+- Lean 4.15.0, Mathlib v4.15.0. `Heavy.lean`: 12 theorems. No gaps in the proofs, only standard axioms. `body`, `falls_alike` and `both_ways` are one line each: what they say lies in what they are given.
 - One `.obl` file, 7 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program `kept.lean`: 20,000 tries, of which 5,954 were turns.
 - Papers, read in part: P. Touboul and others, "MICROSCOPE mission: final results of the test of the equivalence principle" (2022), arXiv:2209.15487: (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵. V. V. Singh, J. Müller, L. Biskupek, E. Hackmann and C. Lämmerzahl, "Equivalence of active and passive gravitational mass tested with lunar laser ranging" (2022), arXiv:2212.09407: 3.9 × 10⁻¹⁴. G. F. R. Ellis and others (2011), arXiv:1008.1196. Planck Collaboration (2018), arXiv:1807.06209, for the matter that nobody sees.

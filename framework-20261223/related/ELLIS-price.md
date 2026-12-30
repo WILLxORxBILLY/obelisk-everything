@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`8535894f…`), after `checks/ellis/computed/fix_price.pl` (read first) was run here on `70f8074d…`; the result matches. The fix puts places back on the list (five things, not four), after the fifty-first run. It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
+- The report matches the sha256 the Ellis session gave (`3527c9ae…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_2.pl`) were run here on `8535894f…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
 - Lean: `checks/EllisPrice.lean` (the report's `Price.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `no_clock_shows`, `strength_is_unit`, `one_number_no_bend` and `plus_no_news` are short: what they say lies in their premises, as the report says of the first.
 - `.obl`: `checks/ellis/obl/fiftieth/` holds `P1_tick_or_link.obl` and its generator `gen_p1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Notes from the framework session: P1 shows on a strip of two places and two ticks that a turn of the ring takes links to ticks. [Mine] The same holds on every square or hypercubic net, which has a symmetry swapping a space direction with time, so no comparison on such a net tells ticks from links. Lovelock's theorem (four dimensions, a store of lengths only, at most second differences, a law that keeps its own sums) gives Einstein's law with one free number, as the report says; that a conformal factor alone bends no light is the known fault of Nordström's law. Line 4 is the coupling of matter to lengths (a clock reads the length of its own line); it is apart from lines 1 and 2, and it is the same statement as "matter's store is M times the length of its line". The papers were not read here.
 
 # What is the least that must be added?
 
-Agent-written, Dec 30, 2026. Fiftieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day by the fifty-first run (`HEAVY.md`) and after a review: **places are back on the list. It is five things, and not four.**
+Agent-written, Dec 30, 2026. Fiftieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day by the fifty-first run (`HEAVY.md`) and after a review: **it is five things, and not four. One was hidden: where each thing is.**
 
 Runs 41 to 49 built one added formulation, with a pull, news, and a space that grows. It goes against decision 3 ("only those two"). Its price stood in nine reports. This page puts it in one place, and makes it as short as I can. **Whether to keep it is Billy's to say.**
 
@@ -18,7 +18,7 @@ Runs 41 to 49 built one added formulation, with a pull, news, and a space that g
 
 | | What must be added | Goes against | Without it |
 |---|---|---|---|
-| **0** | **Places that stay.** They carry the lengths. They are no things: nothing turns them, and they weigh nothing (51) | Decision 3: a second kind beside the things | Then either nothing weighs anything, or a cut costs something [Lean: `place_no_thing` in `Heavy.lean`] |
+| **0** | **Where each thing is.** Each thing is at a place, from tick to tick (51) | Decision 3 | No comparing can say it. A place that is other to a thing would take away all weight [Lean: `place_no_thing`, `no_where` in `Heavy.lean`] |
 | **1** | **Lengths.** A number for each link between places, ticks among them | Decision 3 | Nothing in the bare register slows all clocks near a crowd (41), and nothing grows (35, 36) |
 | **2** | **One store.** All lengths together have a store, and as they really run, a small change of any one of them costs nothing | Decision 3 | Lengths do as they like. By chance alone, news smears like heat (43). That rule comes from no store [Lean: `smear_no_store`] |
 | **3** | **News never carries less than nothing.** | Decision 4 | A tick may count like a link. Then there are no waves [Lean: `plus_no_news`] |
@@ -32,7 +32,7 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 
 | Was on the list | Why it can go |
 |---|---|
-| ~~Places that stay~~ | ~~They are the items of the start~~ Wrong. They are back, as line 0 (51) |
+| Places that stay | They are items of the start, other to their neighbours and silent to all things. Items are kept, so they stay (51) [Lean: `two_parts` in `Heavy.lean`] |
 | What each new value is made of | Follows from 2. The store fixes the next value from the neighbours, the value itself, and the one before. So each place waits for them [Lean: `made_of`, `act_of_news`] |
 | That something is kept (43) | Follows from 2, with ticks that are all alike [Lean: `kept` in `News.lean`] |
 | One strength | It is only the unit in which matter is counted [Lean: `strength_is_unit`] |
@@ -42,6 +42,7 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 
 ## What the start must give
 
+- Two parts that are silent to each other: places, and things.
 - A net of three directions. With two there is no such news (44).
 - How much matter, and how fast space grows at some size.
 - Many cells: about a million or more (47).
