@@ -63,3 +63,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [History model](after/atlas/history/README.md) · [Lean](after/atlas/history/History.lean) · [Seven reports](after/atlas/history/History.log) · [Isolated verifier](after/atlas/history/verify.sh). This model has a different promise.
 
 * [Ramsey](after/atlas/ramsey/Ramsey.lean) · [Three reports](after/atlas/ramsey/Ramsey.log). [Switch](after/atlas/Switch.lean) after Bridge and Ramsey, [OneBit](after/atlas/OneBit.lean) after Switch · [Four](after/atlas/logs/Switch.log) and [one](after/atlas/logs/OneBit.log) reports. [Proof and scope](after/atlas/SWITCH.md).
+
+* [Numbered proof report](after/atlas/REPORT.md) · [Offline atlas](after/atlas/atlas.html) · [Exact data](after/atlas/atlas.json) · [Builder](after/atlas/build.py) · [Browser checks](after/atlas/render.py) and [log](after/atlas/logs/render.log) · [21-module replay](after/atlas/verify.py) and [log](after/atlas/logs/rebuild.log) · [Static figures and instructions](after/atlas/README.md).

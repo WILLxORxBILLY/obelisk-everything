@@ -59,3 +59,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Visible histories](after/atlas/history/README.md) exhibit intermediate finite caps despite all polynomial observations on a synthetic promise. They identify a limitation of general closure arguments.
 
 [The single-bit theorem](after/atlas/SWITCH.md) removes optimality. Under one-bit ambiguity a panel missing even one list cube must contain an output bit of unbounded rank across a single input position and its context.
+
+[Interactive ambiguity atlas](after/atlas/atlas.html) · [Numbered proof report](after/atlas/REPORT.md) · [Exact data](after/atlas/atlas.json) · [Reproduction and static figures](after/atlas/README.md). The explorer works offline after download. The actual CNF cap remains open.
