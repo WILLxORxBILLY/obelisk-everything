@@ -1,0 +1,61 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+observer / native
+Even.obl 48 passed and individually reversed
+PASS 60 address images on frame [1, 2, 7, 11, 15] and closure exactly A5
+observer / rays
+PASS 91 closed cells, 1456 strict Bernstein signs. Minimum 242056574118713674507223223125509889177/107374182400000000000000000000000000000000
+observer / check
+PASS 1024 orientations, 12 minima, two A5 orbits, all sign moments through order three, Petersen adjacency
+PASS all 144 ordered design prices, third tensor contractions and angular remainders
+PASS full one/two-table equality and all 1000 ordered triple questions, path -16/375 vs +16/375
+PASS 252 subsets, 30240 ordered distinct samples, TV of complete 5-point unitary invariants 99/625
+PASS exposing cubic and sharp distinct-slot correction on every minimum batch
+observer / replay
+PASS determinant-one basis, Clifford volume and all 60 conjugacies
+PASS 200 product quartics, both symmetric-square identities checked as matrices
+PASS all 12 cycle laws, prices, 252 exact Clifford products, 15840/100000 separating tuples
+PASS all four unit areas, every cell margin > 1/500 by projective substitution
+exchange / check
+PASS 38 triangle-free six-vertex classes, 10 interior singularities, 6 feasible Gram types
+PASS constructive angular ranges, x decreasing, y increasing, four interpolation cuts
+PASS six exceptional attainable and forbidden next sizes 7 8 8 8 7 7
+PASS robust TV, seven slots 23/1638 infinite 139/1170
+exchange / replay
+PASS all 32768 labeled graphs, 5789 triangle-free, 38 orbits
+PASS Newton trace interpolation, Descartes exclusion and isolation, 6 feasible roots
+PASS exceptional intervals and both count envelopes
+PASS projection tolerance 1/500, all 8 path extensions and matched gap
+PASS all finite TV rows independently recovered
+mark / check
+PASS duals.csv 4 rows
+PASS moments.csv 32 rows
+PASS regimes.csv 6 rows
+PASS colours.csv 15 rows
+PASS native 240 turns, exact dimension target and collision identities, five incompatible full batches at lengths 3,4,5
+PASS hierarchy.csv 135 rows
+PASS node ranks for m=2..16 and r=0..8, initial tail signs m=2..6 r=0..3
+mark / replay
+PASS m 2 full ranks through three visible histories from actual discrete actor counts [3, 6, 9, 12]
+PASS m 3 full ranks through three visible histories from actual discrete actor counts [4, 11, 21, 34]
+PASS m 4 full ranks through three visible histories from actual discrete actor counts [5, 14, 27, 44]
+PASS primal masses and infinite tail certificates, independent pair costs via disjoint edge counts
+interleaved / check
+PASS determinant, symmetric cube, exterior square and trace identities
+PASS 3 charts of degree 20, all coefficients positive
+PASS full dual cover 66 boxes 100751 leaves, zero open
+interleaved / replay
+PASS 25-node interpolation per chart via multiset sums
+PASS complete cover 66 boxes 100751 cells {'+': 98354, 's': 2397}
+minimum certified margin + box 3 path 000000000011110+ >= 70901/500000000000
+minimum certified margin s box 33 path 111010100001s >= 2692187/200000000000
+lean -j1 observer/Bridge.lean
+exit 0 and 6 axiom reports match
+lean -j1 exchange/Extend.lean
+exit 0 and 8 axiom reports match
+lean -j1 mark/Filtration.lean
+exit 0 and 7 axiom reports match
+lean -j1 interleaved/Power.lean
+exit 0 and 9 axiom reports match
+PASS reports 27 through 30. Two exact readers, native frame tests and Lean controls.
