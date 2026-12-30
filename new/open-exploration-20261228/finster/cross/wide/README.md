@@ -101,7 +101,7 @@ $$
 $$
 The identity $2T^2+3Q^2=5d_0^2$ and strict decrease of $T/d_0$ give the stated full interval. Denote leaf factors by primes and $D_0=d_0d'_0$. Use positive denominators $D_0$ for $l,b$, $D_0^2$ for $R_0,G$, $D_0^4$ for $C,H,Z,f,F$. In the cap region use denominator
 $$
- A_{ij}=[d_0^6+(2/5)T^2(5d_0^2/3+1.3x d_0^2)^2](d'_0)^2 .
+ A_{ij}=[d_0^6+(2/5)T^2(5d_0^2/3+1.3x d_0^2)^2]\,(d'_0)^2 .
 $$
 All signs in §3 are checked by expanding numerators in tensor Bernstein form on closed rectangles. In the m coordinate the breakpoints are $-1,-.81,-.72,-.54,-.505,-.47,-.30,-.15,0,l$. The last interval uses $m=l t$, $0\le t\le1$. Its last Bernstein coefficient for the base and spread tests is exactly the hinge numerator times a positive power of $D_0$, handled separately. The two signs at $l$ and 1 have a second-order zero. For either symmetric polynomial take $Y_0=X_0 t$, $-1\le t\le1$, and divide by $X_0^2$ exactly. Symmetry covers the other sector.
 

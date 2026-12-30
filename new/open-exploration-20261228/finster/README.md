@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 08 · mixed spectra, cap rigidity and selector reuse](cross/README.md) · [Updated atlas](cross/atlas/Across.html) · [Replay](cross/Replay.md)
+
 [Bundle 07 · sharp caps, three radii and the entire high side](triple/README.md) · [Updated atlas](triple/atlas/Third-draw.html) · [Replay](triple/Replay.md)
 
 [Bundle 06 · signed ports, the balanced band and mixed spectra](boundary/README.md) · [Updated atlas](boundary/atlas/Boundary.html) · [Replay](boundary/Replay.md)

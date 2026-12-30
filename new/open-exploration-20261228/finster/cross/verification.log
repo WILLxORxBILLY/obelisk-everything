@@ -1,0 +1,154 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+stability / check
+14 anchors, 60 adjacent pairs, 6 complete and 10 forced partial incidence columns
+residual rank 9 kernel with all entries nonzero [1, -1, -1, -1, -1, 1, -1, 1, 1, 1]
+total incidence bound 240 = 4 * 60
+homogeneous 4 gap -(2*a - 5)*(5*a - 16)/100
+homogeneous 5 gap -2*(a - 2)*(2*a - 5)/25
+homogeneous 10 gap -(2*a - 5)*(23*a - 16)/100
+mixed scalar gap at least 1.188 t U^2 + V^2, vector price excess > .175 t
+mixed uniform score 4 -t*(200*t**3 - 400*t**2 + 279*t + 56)/320
+mixed uniform score 5 -t*(160*t**3 - 320*t**2 + 267*t - 32)/160
+mixed uniform score 10 -t*(920*t**3 - 1840*t**2 + 1809*t - 664)/320
+passed
+stability / replay
+All 40 omitted opposite pairs, every residual deletion, incidence and 6D Gram verified
+Reconstructed all degree-four bounds, homogeneous formulas and mixed factorization
+split / check
+three 137 leaves 5306001388032906173789/92771293593600000000000000000000
+edge 26 leaves 47949272017/196608000000000000000
+free 1 leaves 34252623/256000000000000
+norm 1 leaves 7436245761110277/11000000000000000
+pair 85 leaves 9355146021410173634041705039219567370611/334808404937828361830400000000000000000000
+PASS
+split / replay
+three 137 rectangles 3288 exact controls
+edge 26 rectangles 624 exact controls
+free 1 rectangles 35 exact controls
+norm 1 rectangles 7 exact controls
+pair 85 rectangles 7173 exact controls
+PASS 250 leaves
+attack / check
+PASS blocks 78 cells 948 coefficients 1006200 zeros 1572
+PASS split rank threshold 31/10 with margin 1/1000 in 281 closed cells
+Negative directions in masked degrees 1, 3, 5 [18, 17, 18]
+attack / replay
+PASS independent tensor interpolation at 1006200 integer homogeneous nodes, checked all 948 records and 1572 zeros
+PASS split support polynomials, coverage and positivity on 281 closed leaves
+Independent LDL, masked negative directions [18, 17, 18]
+wide / check
+84 positive rectangular arrays, 44268 rational Bernstein signs. No open cells.
+Both orientations via symmetric sectors. Minimum positive coefficient >= 6427703 e-12.
+i 213920944729/1250135003645 a 1250135003645/518107029458
+i 285917056729/1250135003645 a 1250135003645/482108973458
+wide / transfer
+test,angular_index,nx,ny,count,floor_min_times_1e12
+Hlo,0,8,8,81,91004341294
+Hhi,0,8,8,81,78005492560
+Zlo,0,8,8,81,104174127641
+Zhi,0,8,8,81,36163545998
+angle,0,2,2,9,85173421383
+positive,0,2,2,9,171136755783
+clip,0,10,10,121,103033759062
+reserve-470,0,12,12,169,55224986060
+reserve-470,1,12,12,169,35125712687
+reserve-470,2,12,12,169,42477745497
+reserve-470,3,12,12,169,58655277674
+rise-470,0,10,10,121,1731765183147
+rise-470,1,10,10,121,1501520286174
+rise-470,2,10,10,121,1386043876207
+reserve-300,0,12,12,169,58655277674
+reserve-300,1,12,12,169,69864487856
+reserve-300,2,12,12,169,87276430055
+reserve-300,3,12,12,169,102672743107
+rise-300,0,10,10,121,1386043876207
+rise-300,1,10,10,121,1284152926236
+rise-300,2,10,10,121,1271614604557
+reserve-150,0,12,12,169,102672743107
+reserve-150,1,12,12,169,118063718331
+reserve-150,2,12,12,169,131468770753
+reserve-150,3,12,12,169,124393370258
+rise-150,0,10,10,121,1271614604557
+rise-150,1,10,10,121,1259076282879
+rise-150,2,10,10,121,1335890589492
+reserve0,0,18,18,361,124433679151
+reserve0,1,18,18,361,113682067015
+reserve0,2,18,18,361,78561627662
+rise0,0,14,14,225,1336179165233
+rise0,1,14,14,225,1413509090162
+rise0,2,14,14,225,1627783264939
+wide / native8
+Modes.obl 16 passed and individually reversed
+16 even signs, cubic eigenvalues per draw 0 (1), 16/875 (5), 6/125 (10)
+wide / replay
+endpoint -1 i = 213920944729/1250135003645 a = 1250135003645/518107029458
+endpoint 1 i = 285917056729/1250135003645 a = 1250135003645/482108973458
+hinge 1 arrays, floor scaled by 10^12 33285635
+one 1 arrays, floor scaled by 10^12 107675843
+slope 1 arrays, floor scaled by 10^12 1630532218104
+Z 1 arrays, floor scaled by 10^12 1804908666458
+F1 1 arrays, floor scaled by 10^12 16944677584
+Fl 1 arrays, floor scaled by 10^12 219997878344
+Fneg 2 arrays, floor scaled by 10^12 73963238763
+cap 3 arrays, floor scaled by 10^12 46933992045
+far 4 arrays, floor scaled by 10^12 87680882414
+square-a 7 arrays, floor scaled by 10^12 5308902328
+square-b 7 arrays, floor scaled by 10^12 16981245
+curvature 5 arrays, floor scaled by 10^12 2660507801
+tangent-1 1 arrays, floor scaled by 10^12 6427703
+derivative-1 1 arrays, floor scaled by 10^12 3268274362
+tangent1 1 arrays, floor scaled by 10^12 7031756
+derivative1 1 arrays, floor scaled by 10^12 226772338
+transition 4 arrays, floor scaled by 10^12 337485264
+base-470 4 arrays, floor scaled by 10^12 15911493045
+spread-470 4 arrays, floor scaled by 10^12 36827333203
+growth-470 3 arrays, floor scaled by 10^12 1407988224844
+base-300 4 arrays, floor scaled by 10^12 99960811642
+spread-300 4 arrays, floor scaled by 10^12 63825027795
+growth-300 3 arrays, floor scaled by 10^12 1303961614254
+base-150 4 arrays, floor scaled by 10^12 149340071132
+spread-150 4 arrays, floor scaled by 10^12 108036621667
+growth-150 3 arrays, floor scaled by 10^12 1292563140000
+base0 3 arrays, floor scaled by 10^12 78561627662
+spread0 3 arrays, floor scaled by 10^12 78561627662
+growth0 3 arrays, floor scaled by 10^12 1362688628843
+PASS ledger.csv 84 arrays, 44268 positive controls. All exact scaled lower floors match.
+Hlo 1 arrays, floor scaled by 10^12 91004341294
+Hhi 1 arrays, floor scaled by 10^12 78005492560
+Zlo 1 arrays, floor scaled by 10^12 104174127641
+Zhi 1 arrays, floor scaled by 10^12 36163545998
+angle 1 arrays, floor scaled by 10^12 85173421383
+positive 1 arrays, floor scaled by 10^12 171136755783
+clip 1 arrays, floor scaled by 10^12 103033759062
+reserve-470 4 arrays, floor scaled by 10^12 35125712687
+rise-470 3 arrays, floor scaled by 10^12 1386043876207
+reserve-300 4 arrays, floor scaled by 10^12 58655277674
+rise-300 3 arrays, floor scaled by 10^12 1271614604557
+reserve-150 4 arrays, floor scaled by 10^12 102672743107
+rise-150 3 arrays, floor scaled by 10^12 1259076282879
+reserve0 3 arrays, floor scaled by 10^12 78561627662
+rise0 3 arrays, floor scaled by 10^12 1336179165233
+PASS transfer.log 34 arrays, 5338 positive controls. All exact scaled lower floors match.
+PSD pivots, omitted moving endpoints, sector poles and double contact checked.
+selector / check
+16 native labels. Mark norm 1/4. Eigenvalue 3/8. Six retained kernels, diagonal 11, off diagonal 1.
+closed 9/64 [0, 2, 4] weights [15/539, 268/539, 256/539] dual -17/28672 1241/32768 220825/229376
+closed 5/8 [0, 2, 3] weights [3/91, 24/91, 64/91] dual 28/195 243/130 -79/78
+ordered [27/49000, 1/1300, 364617/200704000, 99/28000, 242/6125, 36/875]
+selector / replay
+15 character rows, 240 cubic equations, signed dual checks including both infinite tails and six rational endpoints passed.
+lean -j1 stability/Stability.lean
+exit 0 and 11 axiom reports match
+lean -j1 split/Split.lean
+exit 0 and 3 axiom reports match
+lean -j1 attack/Masks.lean
+exit 0 and 6 axiom reports match
+lean -j1 wide/Wide.lean
+exit 0 and 9 axiom reports match
+lean -j1 isolation/Isolate.lean
+exit 0 and 4 axiom reports match
+lean -j1 selector/History.lean
+exit 0 and 4 axiom reports match
+PASS Reports 44–49, two readers of finite certificates, native comparisons, Lean scalar controls.

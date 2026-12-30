@@ -424,3 +424,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 96 · Unbounded high side
 
 [Report 43](finster/triple/upper/README.md) proves the crossing for arbitrary dependence between balanced radii and planes when every squared radius is at least 5/2. Only D attains the target there. The analytic reduction and 10,980 exact coefficient signs also give a quadratic transfer to split spectra. Cross terms of general mixed laws remain open. [Atlas](finster/triple/atlas/Third-draw.html) · [Verification](finster/triple/Replay.md).
+
+## 97 · Fourteen anchors and a mixed-radius operator
+
+[Reports 44–47](finster/cross/README.md) extend near-cap rigidity to split spectra and prove a two-sided comparison about the demicube with one radial cubic term. There are separate all-radius tests for the singular sector, signed harmonics and effective rank. Independent checks replay all 49,606 Bernstein signs of the two-sided comparison and split reserve.
+
+## 98 · Uniform isolation and sharp reuse ranges
+
+[Report 48](finster/cross/isolation/README.md) gives an existential neighborhood of each solved spectral range and a sharp fourth-power stability estimate. [Report 49](finster/cross/selector/README.md) distinguishes three F18 protocols by the mixed cubic moment while proving that all their actual prices exceed the target. The unrestricted lower crossing remains open. [Atlas and reproducibility](finster/cross/Replay.md).
