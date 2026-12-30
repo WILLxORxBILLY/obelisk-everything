@@ -364,3 +364,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 81 · Isolate the exact residual domain
 
 [Domain and boundary proof](finster/residual/domain/README.md) with [Lean](finster/residual/domain/Maps.lean) reduces the initial closed intersection test to one exact witness. It leaves 734 shapes and 269,745 pairs, including two boxes meeting the shape domain at only one point each. [Interactive spectral explorer](finster/residual/domain/domain.html) and [starting frontier, ten words, competitors and Beal frames](finster/residual/atlas/README.md) distinguish analytic results from sampled measures. The visual atlas records the frontier known at the start of this continuation.
+
+## 82 · Independent true cost near equality
+
+[Exact equal-shape slices](finster/residual/atlas/slack/README.md) bound the actual normalized gap over all admissible w and splitting at d = 0 in three block orientations. The orders at contact are quadratic for aligned or opposed blocks and linear for transverse blocks. [Exact coefficient ledger](finster/residual/atlas/slack/bernstein.csv) and [interactive comparison](finster/residual/atlas/slack/index.html). [Lean interpolation lemmas](finster/residual/proof/Chords.lean) check the rational curvature step and chord maximum of the separate box verifier.

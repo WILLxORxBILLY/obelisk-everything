@@ -1,0 +1,22 @@
+kernel 3ae8b9b4d034a4c3d174c65d71a193d951b7bd9bf43351764cf707252391144d
+aligned/same 0..1/3 lower half zeros [] negative []
+aligned/same 0..1/3 upper half zeros [] negative []
+aligned/same 1/3..omega full zeros [(0, 0), (0, 1), (1, 0)] negative [(1, 1)]
+  three-term block positive, discriminant negative
+aligned/same omega..7/8 full zeros [(0, 0), (0, 1), (1, 0)] negative []
+aligned/same 7/8..1 full zeros [] negative []
+opposed/same 0..omega full zeros [(0, 0), (0, 1), (1, 0)] negative []
+opposed/same omega..1 full zeros [(0, 0), (0, 1), (1, 0)] negative [(1, 1)]
+  three-term block positive, discriminant negative
+transverse/cc 0..omega inner zeros [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6)] negative []
+transverse/cr 0..omega outer zeros [(0, 0)] negative []
+transverse/rr omega..41/50 inner zeros [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6)] negative []
+transverse/cr omega..41/50 outer zeros [(0, 0)] negative []
+transverse/rr 41/50..1 full zeros [] negative []
+PASS 1596 exact coefficients on 12 continuous patches
+repeated 126 zeros 3 least positive lower enclosure (Fraction(663570777572297560442225153, 50000000000000000000000000000000), 'aligned', '7/10') max 0.15645579685022895
+middle 126 zeros 0 least positive lower enclosure (Fraction(8685510431301980416758214953, 10000000000000000000000000000000), 'aligned', '1') max 0.19690103263482975
+singular 126 zeros 0 least positive lower enclosure (Fraction(8685510431301980416758214953, 10000000000000000000000000000000), 'aligned', '1') max 0.36258747522420104
+split 66 zeros 0 least positive lower enclosure (Fraction(93805105837854133, 100000000000000000000000000000000), 'opposed', '24') max 0.02292392947302889
+left 66 zeros 0 least positive lower enclosure (Fraction(87365412130685913, 100000000000000000000000000000000), 'aligned', '24') max 0.0650751958874479
+right 66 zeros 0 least positive lower enclosure (Fraction(43682655914952923, 50000000000000000000000000000000), 'aligned', '24') max 0.02497541439478586

@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary comparison • Exact kernel slack</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f4;font:15px/1.4 "DejaVu Sans",sans-serif;color:#163448}main{max-width:1490px;margin:auto;padding:24px 28px}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#007768;font-weight:bold}h1{font:normal 36px "DejaVu Serif",serif;letter-spacing:-.7px;margin:10px 0}
+p{margin:5px 0;color:#455d6e}h2{font-size:18px;margin:0 0 3px}.row,.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.legend{margin:18px 0 13px;gap:22px;font-size:14px}.legend span{display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;padding:17px;border:1px solid #d3dee2;border-radius:12px;min-width:0}
+svg{display:block;width:100%;margin:8px 0}select{background:white;font:inherit;padding:4px;border:1px solid #bbcdd5;border-radius:5px;color:#183448;max-width:100%}
+small{font-size:13px;color:#466274}label{font-weight:bold}input{flex:1;accent-color:#007768}
+i{border:2px solid;width:10px;height:10px;display:inline-block;background:white}
+#details{margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.proof{background:#e0f3ec;padding:15px;border-radius:9px;color:#125e51;font-size:14px}
+.val{font:14px/1.6 monospace;color:#183549;overflow-wrap:anywhere}strong{color:#163448}.note{font-size:13px}
+#controls{background:#f3f6f8;border-radius:7px;padding:9px 14px;margin:10px 0}
+@media(max-width:1040px){.grid,#details{grid-template-columns:1fr}.grid .card{max-width:670px;width:100%;margin:auto}}
+@media(max-width:530px){main{padding:15px}h1{font-size:28px}.card{padding:10px}.val{font-size:12px}}
+</style>
+<main>
+<div class="eyebrow">Finster &nbsp; / &nbsp; Normalized pair comparison &nbsp; / &nbsp; Equal shapes, d = 0</div>
+<h1>How fast does the gap close near the ten words?</h1>
+<p>The true pair cost L minus the pinned kernel K vanishes at w = ω = 1/√2 and z = 2ξ = 0. The two commuting orientations approach zero quadratically. The transverse orientation approaches it linearly.</p>
+<div class="legend"><span><i style="border-radius:50%;color:#006d65"></i>Aligned</span><span><i style="color:#bf550b"></i>Opposed</span><span><i style="color:#365fb6;transform:rotate(45deg)"></i>Transverse</span><span><i style="color:#713d9b;background:#713d9b;transform:rotate(45deg)"></i>Exact zero</span><span>Samples have exact enclosures. Thin lines guide the eye.</span></div>
+<div class="grid">
+<div class="card"><h2>Repeated eigenvalues</h2><small>z = 0 &nbsp; · &nbsp; m = (1 − w²) / 4</small><svg id="repeated" viewBox="0 0 420 316"></svg><small id="min0"></small></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h2>Split eigenvalues</h2><select id="face" aria-label="Split face"><option value="singular">m = 0</option><option value="middle">Half split</option></select></div><small id="splitLabel"></small><svg id="faceplot" viewBox="0 0 420 316"></svg><small id="min1"></small></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h2>Near equality</h2><select id="near" aria-label="Approach to equality"><option value="split">Vary z</option><option value="left">Vary w below</option><option value="right">Vary w above</option></select></div><small id="nearLabel"></small><svg id="nearplot" viewBox="0 0 420 316"></svg><small id="min2"></small></div>
+</div>
+<div class="card" id="details">
+<div>
+<div class="row"><h2>Inspect a sample</h2><select id="panel" aria-label="Sample chart"><option value="0">Repeated</option><option value="1">Split</option><option value="2" selected>Near equality</option></select><select id="mode" aria-label="Orientation"><option>Aligned</option><option selected>Opposed</option><option>Transverse</option></select></div>
+<div class="row" id="controls"><input type="range" min="0" max="21" value="21" id="index" aria-label="Sample index"><label id="sample"></label></div>
+<p id="point"></p><div class="val" id="gap"></div>
+</div>
+<div class="proof">
+<h2>Certified across each continuous slice</h2>
+Let Δ = w − ω. For all 0 ≤ w ≤ 1 and 0 ≤ z ≤ 1 − w², the 12 polynomial patches give the following lower bounds.
+<div style="margin:11px 0"><b>Aligned and opposed</b> &nbsp; (Δ² + z²) / 65,536<br><b>Transverse</b> &nbsp; (|Δ| + z) / 65,536</div>
+Both operators have the same shape. The orientation is fixed within each two-dimensional block. Other pairs require a separate comparison.
+</div></div>
+<p class="note"><strong>Reading the plots</strong> &nbsp; The vertical axes use log scales for positive gaps. The separate zero row contains the shared contact of all three orientations. Values are in normalized units. These gaps compare actual matrices. Bounds over whole spectral boxes can be smaller.</p>
+</main>
+<script>
+const data=%%DATA%%, $=x=>document.getElementById(x), omega=Math.SQRT1_2;
+const modes=['aligned','opposed','transverse'], colors=['#006d65','#bf550b','#365fb6'], ink='#385668',gray='#d9e3e7',purple='#713d9b';
+const text=(x,y,v,a='start',c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" font-size="13">${v}</text>`;
+const line=(x,y,X,Y,c=gray,z='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" ${z}/>`;
+const dot=(x,y,c,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="1.7" fill="white"/>`;
+const diamond=(x,y,c,f='white',r=4)=>`<path d="M${x-r} ${y}l${r} -${r} ${r} ${r} -${r} ${r}Z" stroke="${c}" stroke-width="1.6" fill="${f}"/>`;
+const lab=q=>q.replace('omega','ω').replace('0+1/2rt2','ω').replace('1/2rt2','ω').replace('+-','−');
+function show(){
+ let panels=['repeated',$('face').value,$('near').value],panel=+$('panel').value,idx=$('index'),mode=$('mode').value.toLowerCase();
+ idx.max=data[panels[panel]].length-1;
+ $('splitLabel').textContent=panels[1]==='singular'?'z = 1 − w²   ·   A zero eigenvalue':'z = (1 − w²) / 2   ·   Interior path';
+ $('nearLabel').textContent=({split:'w = ω   ·   z = 2⁻ⁿ   ·   Commuting curves nearly overlap',left:'z = 0   ·   w = ω − 2⁻ⁿ',right:'z = 0   ·   w = ω + 2⁻ⁿ'})[panels[2]];
+ panels.forEach((name,p)=>{
+  let a=data[name], near=p===2, ord=near?16:5;
+  let X=t=>60+340*(near?(t-3)/21:t), Y=e=>27-218*e/ord;
+  let s=text(8,15,'L − K');
+  for(let i=0;i<=ord;i+=near?4:1)s+=line(60,Y(-i),400,Y(-i))+text(52,Y(-i)+4,i?'10⁻'+String(i).split('').map(j=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+j]).join(''):'1','end');
+  for(let t of (near?[3,6,9,12,15,18,21,24]:[0,.2,.4,.6,omega,.8,1])){
+    s+=line(X(t),27,X(t),p===0?270:245,t===omega?purple:gray,t===omega?'stroke-dasharray="4 4"':'')+text(X(t),291,t===omega?'ω':t,'middle',t===omega?purple:ink)
+  }
+  s+=text(228,312,near?'Exponent n':'Shape coordinate w','middle');
+  if(!p)s+=line(60,268,400,268,'#d1c0e0')+text(52,272,'zero','end',purple);
+  let markers='',best=Infinity,ring='';
+  modes.forEach((m,k)=>{
+    let c=colors[k],last=null;
+    a.forEach((row,i)=>{
+      let x=X(near?+row.label:row.label==='ω'?omega:(i-(i>29?1:0))/40),d=+row[m].gap[0],y=d?Y(Math.log10(d)):268;
+      if(d&&last)s+=line(...last,x,y,c,'opacity=".56" stroke-width="1.4"');
+      last=d?[x,y]:null;
+      if(d)best=Math.min(best,d);
+      let g=!d?diamond(x,y,purple,purple,5):k===0?dot(x,y,c):k===1?`<rect x="${x-2.8}" y="${y-2.8}" width="5.6" height="5.6" fill="white" stroke="${c}" stroke-width="1.6"/>`:diamond(x,y,c);
+      markers+=`<g data-p="${p}" data-m="${k}" data-i="${i}" style="cursor:pointer"><title>${m} • ${row.label} • ${d.toPrecision(7)}</title>${g}</g>`;
+      if(p===panel&&m===mode&&+idx.value===i)ring=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#192c41" stroke-width="2" pointer-events="none"/>`;
+    })
+  });
+  $(['repeated','faceplot','nearplot'][p]).innerHTML=s+markers+ring;
+  $('min'+p).textContent='Smallest positive sample ≈ '+best.toExponential(4);
+ });
+ document.querySelectorAll('g[data-p]').forEach(g=>g.onclick=()=>{$('panel').value=g.dataset.p;$('mode').selectedIndex=+g.dataset.m;idx.max=data[panels[+g.dataset.p]].length-1;idx.value=g.dataset.i;show()});
+ let row=data[panels[panel]][+idx.value],m=row[mode];
+ $('sample').textContent=(panel===2?'n = ':'w = ')+row.label;
+ $('point').textContent='w = '+lab(row.x)+'   ·   z = '+row.z+'   ·   L ≈ '+Number(m.L[0]).toPrecision(7)+'   ·   K ≈ '+Number(m.K[0]).toPrecision(7);
+ $('gap').innerHTML=+m.gap[0]?'L − K ≥ '+m.gap[0]+'<br>L − K ≤ '+m.gap[1]:'L − K = 0 exactly';
+}
+['face','near','panel','index','mode'].forEach(id=>$(id).oninput=show); show()
+</script></html>
