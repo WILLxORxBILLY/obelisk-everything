@@ -60,10 +60,17 @@ footer a{margin-left:12px}
 #diagram[hidden]{display:none}
 #diagramMsg{padding:52px 20px;font-size:18px;text-align:center}
 @media(max-width:600px){.choices{gap:7px}.choices select{padding:7px 8px}#metrics .value{font-size:19px}#metrics{gap:9px}.intro h1{font-size:37px}footer a{margin-left:0;margin-right:12px}}
+#budget{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 12px}
+#budget span{border-radius:9px;text-align:center;font-weight:600;padding:16px 0;color:white;background:var(--sea)}
+#budget span.state{background:var(--brick)}
+.ledger{display:flex;flex-direction:column;gap:5px;margin-top:15px}
+.ledger .value{font-size:clamp(16px,1.6vw,21px);overflow-wrap:anywhere}
+#horizon{width:100%;margin:10px 0}
+@media(max-width:600px){nav{width:100%;gap:3px}nav button{font-size:12px;padding:9px 2px}#budget span{font-size:14px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#086960" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Histories</div>
-<nav aria-label="Experiments"><button id="first">01 &nbsp; Same effect</button><button id="second">02 &nbsp; Open future</button></nav></header>
+<nav aria-label="Experiments"><button id="first">01 &nbsp; Same effect</button><button id="second">02 &nbsp; Open future</button><button id="third">03 &nbsp; Record cost</button></nav></header>
 <section id="same">
 <div class="intro"><div class="cap">Three calls &nbsp; / &nbsp; One target</div><h1>Can the effect tell us what happened?</h1>
 <p>Choose three actors. The search checks every possible three-call history against every starting profile. To count as a match, a history must also fail on exactly the same inputs.</p></div>
@@ -97,7 +104,29 @@ footer a{margin-left:12px}
 </article></div>
 <div class="result"><div class="cap">After identification</div><p id="next" aria-live="polite"></p></div>
 </section>
-<footer><span id="foot"></span><div><a href="REPORT-09.md">History</a><a href="REPORT-10.md">Mixtures</a><a href="REPORT-11.md">Probability</a></div></footer></main>
+<section id="record" hidden>
+<div class="intro"><div class="cap">Rank four &nbsp; / &nbsp; Exact counts</div><h1>How much of the story is missing?</h1>
+<p>Suppose you know the number of calls and their effect on every possible input. Choose how many starting profiles can produce that effect. See how many histories still fit the evidence.</p></div>
+<div class="grid"><article>
+<div class="cap">01 &nbsp; / &nbsp; Compatible starting profiles</div>
+<div class="switch" id="starts"><button id="s8">8 starts</button><button id="s4">4 starts</button><button id="s2">2 starts</button><button id="s1">1 start</button></div>
+<div class="note"><b>How the two quantities add up</b>
+<div id="budget"></div>
+<p class="small" id="bits"></p></div>
+<p class="note small" id="choices"></p>
+</article>
+<article>
+<div class="line"><label class="cap" for="horizon">02 &nbsp; / &nbsp; Number of calls</label><output class="value" id="calls"></output></div>
+<input id="horizon" type="range" min="4" max="32" value="8">
+<div class="line small"><span>4</span><span>32</span></div>
+<p class="small" id="effectCount"></p>
+<div class="ledger"><span class="small">Fewest histories for one effect</span><span id="few" class="value"></span>
+<span class="small">Most histories for one effect</span><span id="many" class="value"></span></div>
+<p class="note small" id="cost"></p>
+</article></div>
+<div class="result"><div class="cap">With probabilities</div><p id="rate" aria-live="polite"></p></div>
+</section>
+<footer><span id="foot"></span><div><a href="REPORT-09.md">History</a><a href="REPORT-10.md">Mixtures</a><a href="REPORT-11.md">Probability</a><a href="REPORT-12.md">Record cost</a></div></footer></main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id),P=Array.from({length:15},(_,i)=>i+1),groups=new Map(),T=new Map();
@@ -172,7 +201,53 @@ function curve(){
  el('next').textContent='The current target is known exactly. Under this law, all '+d+' actors that can move it are equally likely next. That leaves '+(n-1)+' bit'+(n==2?'':'s')+' of uncertainty in the next call.'
 }
 el('rank').onchange=curve;el('length').oninput=curve;
-function tab(a){el('first').setAttribute('aria-pressed',a);el('second').setAttribute('aria-pressed',!a);el('same').hidden=!a;el('open').hidden=a;el('foot').textContent=a?'Rank four. Decimal labels pair bits 1 and 2, and bits 4 and 8.':'The displayed counting law assumes continued effective calls.'}
-el('first').onclick=()=>tab(true);el('second').onclick=()=>tab(false);
-preset([1,2,5]);curve();tab(true);
+
+// Count words by direct composition of partial maps on the fifteen nonzero inputs.
+function computeCounts(){
+ const key=xs=>String.fromCharCode(...xs),moves=P.map(a=>[0,...P.map(x=>B(x,a)?x^a:0)]);
+ const empty=key(P.map(()=>0)),graph=new Map(),rows=[];
+ let words=new Map([[key(P),1n]]);
+ for(let i=1;i<=32;i++){
+  const next=new Map(),summary={};
+  for(const [w,k] of words){
+   if(!graph.has(w))graph.set(w,moves.map(m=>key(Array.from(w,z=>m[z.charCodeAt(0)]))).filter(x=>x!==empty));
+   for(const v of graph.get(w))next.set(v,(next.get(v)||0n)+k);
+  }
+  for(const [v,k] of next){
+   const r=4-Math.log2(Array.from(v,z=>z.charCodeAt(0)>0?1:0).reduce((a,b)=>a+b));
+   const t=summary[r]??=[0,k,k,0n];
+   t[0]++;if(k<t[1])t[1]=k;if(k>t[2])t[2]=k;t[3]+=k;
+  }
+  rows.push(summary);words=next;
+ }
+ return rows
+}
+let counts=null,starts=1;
+function record(){
+ counts??=computeCounts();
+ const n=+el('horizon').value,b=Math.log2(starts),h=3-b,q=2**h;
+ const [effects,low,high]=counts[n-1][4-b];
+ for(const a of [8,4,2,1])el('s'+a).setAttribute('aria-pressed',a===starts);
+ el('budget').innerHTML='<span class="state">Start</span>'.repeat(b)+'<span>History</span>'.repeat(h);
+ el('bits').textContent='Orange counts '+b+' bit'+(b===1?'':'s')+' of uncertainty in the start. Green counts '+h+' bit'+(h===1?'':'s')+' per call needed to record the order in the long run.';
+ el('choices').textContent=q===1?'One actor works for all these starts. Every call must use it.':'At each step exactly '+q+' different actors can move all the compatible targets. Each independent restriction on the start doubles this number.';
+ el('calls').textContent=n;
+ el('effectCount').textContent='There are '+effects.toLocaleString('en-US')+' distinct effects with these settings. The counts below are exact.';
+ el('few').textContent=low.toLocaleString('en-US');
+ el('many').textContent=high.toLocaleString('en-US');
+ const size=x=>x===1n?0:(x-1n).toString(2).length;
+ el('cost').textContent=high===1n?'No extra bits are needed to recover the history.':'For the most ambiguous effect, a fixed-length record needs '+size(high)+' bits to identify the exact word of '+n+' calls.';
+ el('rate').textContent='If activity continues and equal-length histories with identical effects have equal probabilities, the long-run repeat fraction is almost surely '+100/q+'% when '+(starts===1?'one possible start remains.':starts+' possible starts remain.');
+}
+for(const a of [8,4,2,1])el('s'+a).onclick=()=>{starts=a;record()};
+el('horizon').oninput=record;
+const pages=['same','open','record'];
+['first','second','third'].forEach((id,i)=>el(id).onclick=()=>tab(i));
+function tab(i){
+ ['first','second','third'].forEach((id,j)=>el(id).setAttribute('aria-pressed',i===j));
+ pages.forEach((id,j)=>el(id).hidden=i!==j);
+ if(i===2)record();
+ el('foot').textContent=['Rank four. Decimal labels pair bits 1 and 2, and bits 4 and 8.','The displayed counting law assumes continued effective calls.','All 32 lengths are counted locally by composing partial maps.'][i]
+}
+preset([1,2,5]);curve();tab(0);
 </script></html>

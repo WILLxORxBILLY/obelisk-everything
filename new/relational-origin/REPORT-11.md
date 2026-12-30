@@ -72,3 +72,5 @@ $$1+\sum_{r=1}^{N-1}\frac{1}{1-2^{r-N}}=N+\sum_{i=1}^{N-1}\frac{1}{2^i-1}.$$
 At rank four this is $115/21$ calls. At every rank the excess over $N$ is less than two by summing the geometric upper bounds. There is no finite worst-case guarantee. The repeated-actor prefix remains feasible at every length.
 
 This identifies exactly where a probability law enters the Shannon claim. If one takes the maximum-rate question seriously, a new independent hit reveals one bit of the starting target while the open future retains the full branching rate. An individual actual trajectory is still unselected. Under $\nu$ **every particular infinite history has probability zero**, since its length-$l$ weights are bounded by $d^{-l}$. Possibility of endless activity, its law, and an enacted trace are separate questions.
+
+[12 · How to read the remaining ambiguity from repeats](REPORT-12.md)

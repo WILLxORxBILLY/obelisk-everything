@@ -1,7 +1,7 @@
 """Check both history experiments against independent counts and render offline."""
 from itertools import product
 from pathlib import Path
-import shutil
+import shutil,json
 from playwright.sync_api import sync_playwright
 from spelling import vactor
 
@@ -77,8 +77,19 @@ with sync_playwright() as pw:
               return el('exacts').textContent})''')
             assert totals==list(paths(n))
             check()
+        click('third')
+        capture('record')
+        summary=json.loads(Path('evidence/spellings-4.json').read_text())
+        assert p.evaluate("JSON.stringify(counts,(k,v)=>typeof v==='bigint'?v.toString():v)")==json.dumps(summary,separators=(',',':'))
+        for a in [8,4,2,1]:
+            click('s'+str(a))
+            for k in [4,32]:
+                p.evaluate("n=>{el('horizon').value=n;el('horizon').dispatchEvent(new Event('input'))}",k)
+                row=summary[k-1][str(5-a.bit_length())]
+                assert val('few')==f'{int(row[1]):,}' and val('many')==f'{int(row[2]):,}'
+                check()
         click('first')
         check()
-        print(width,'controls, both tabs and 144 exact path counts pass')
+        print(width,'controls, three tabs, 144 exact path counts and 32 exact word tables pass')
         p.close()
     browser.close()

@@ -1,0 +1,34 @@
+model Transport {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read zero = other(compare(a,start),compare(a,start))
+case closed0 = [a,a,a,a,a,a,a,a,a,ab,ab,ab,ab,ab,ab,ab]
+case closed1 = [turn(a,b),turn(a,b),turn(a,b),turn(a,ac),turn(a,ac),turn(a,ac),turn(a,bc),turn(a,bc),turn(a,bc),turn(ab,b),turn(ab,b),turn(ab,b),turn(ab,bc),turn(ab,bc),turn(ab,bc),turn(ab,abc)]
+case closed2 = [turn(a,turn(b,ab)),turn(a,turn(b,abc)),turn(a,turn(b,bc)),turn(a,turn(ac,a)),turn(a,turn(ac,abc)),turn(a,turn(ac,ab)),turn(a,turn(bc,abc)),turn(a,turn(bc,b)),turn(a,turn(bc,ab)),turn(ab,turn(b,a)),turn(ab,turn(b,bc)),turn(ab,turn(b,ac)),turn(ab,turn(bc,b)),turn(ab,turn(bc,ac)),turn(ab,turn(bc,a)),turn(ab,turn(abc,ac))]
+case closed3 = [turn(a,turn(b,turn(ab,a))),turn(a,turn(b,turn(abc,a))),turn(a,turn(b,turn(bc,a))),turn(a,turn(ac,turn(a,ac))),turn(a,turn(ac,turn(abc,ab))),turn(a,turn(ac,turn(ab,abc))),turn(a,turn(bc,turn(abc,a))),turn(a,turn(bc,turn(b,a))),turn(a,turn(bc,turn(ab,a))),turn(ab,turn(b,turn(a,ab))),turn(ab,turn(b,turn(bc,ab))),turn(ab,turn(b,turn(ac,ab))),turn(ab,turn(bc,turn(b,ab))),turn(ab,turn(bc,turn(ac,ab))),turn(ab,turn(bc,turn(a,ab))),turn(ab,turn(abc,turn(ac,a)))]
+prove force(zero,0,other(other(compare(a,closed0),compare(a,closed1)),other(compare(a,closed2),compare(a,closed3))),0)
+prove force(zero,0,other(other(compare(b,closed0),compare(b,closed1)),other(compare(b,closed2),compare(b,closed3))),0)
+prove force(zero,0,other(other(compare(c,closed0),compare(c,closed1)),other(compare(c,closed2),compare(c,closed3))),0)
+prove force(zero,0,other(other(compare(d,closed0),compare(d,closed1)),other(compare(d,closed2),compare(d,closed3))),0)
+case open0 = [a,a,a,a,a,a,a,a,a,ab,ab,ab,ab,ab,ab,ab]
+case open1 = [turn(a,b),turn(a,b),turn(a,b),turn(a,ac),turn(a,ac),turn(a,ac),turn(a,bc),turn(a,bc),turn(a,bc),turn(ab,b),turn(ab,b),turn(ab,b),turn(ab,bc),turn(ab,bc),turn(ab,bc),turn(ab,abc)]
+case open2 = [turn(a,turn(b,ab)),turn(a,turn(b,abc)),turn(a,turn(b,bc)),turn(a,turn(ac,a)),turn(a,turn(ac,abc)),turn(a,turn(ac,ab)),turn(a,turn(bc,abc)),turn(a,turn(bc,b)),turn(a,turn(bc,ab)),turn(ab,turn(b,a)),turn(ab,turn(b,bc)),turn(ab,turn(b,ac)),turn(ab,turn(bc,b)),turn(ab,turn(bc,ac)),turn(ab,turn(bc,a)),turn(ab,turn(abc,ac))]
+case open3 = [turn(a,turn(b,turn(ab,ac))),turn(a,turn(b,turn(abc,ac))),turn(a,turn(b,turn(bc,ac))),turn(a,turn(ac,turn(a,a))),turn(a,turn(ac,turn(abc,abc))),turn(a,turn(ac,turn(ab,ab))),turn(a,turn(bc,turn(abc,ac))),turn(a,turn(bc,turn(b,ac))),turn(a,turn(bc,turn(ab,ac))),turn(ab,turn(b,turn(a,abc))),turn(ab,turn(b,turn(bc,abc))),turn(ab,turn(b,turn(ac,abc))),turn(ab,turn(bc,turn(b,abc))),turn(ab,turn(bc,turn(ac,abc))),turn(ab,turn(bc,turn(a,abc))),turn(ab,turn(abc,turn(ac,ac)))]
+prove force(zero,0,other(other(compare(a,open0),compare(a,open1)),other(compare(a,open2),compare(a,open3))),0)
+prove force(zero,0,other(other(compare(b,open0),compare(b,open1)),other(compare(b,open2),compare(b,open3))),0)
+prove force(zero,0,other(other(compare(c,open0),compare(c,open1)),other(compare(c,open2),compare(c,open3))),0)
+prove force(zero,0,other(other(compare(d,open0),compare(d,open1)),other(compare(d,open2),compare(d,open3))),1)

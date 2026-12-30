@@ -106,3 +106,20 @@ All exit zero. [Lean](evidence/mixture.txt) checks the rational variance identit
 [Exact checks](evidence/continuation.txt) use rational arithmetic, direct composition of partial maps, all 6 and 240 components in ranks two and four, and a signed perturbation giving identical shorter frequency tables. The [rank two](evidence/weights-2.json) and [rank four](evidence/weights-4.json) files give exact counts through length 24. The field `pinned` gives the fraction of paths with a unique start, `distance` the total variation distance of uniform words from the projected path count, and `bridge` the largest discrepancy in the first-letter distribution for a prescribed effect at each rank.
 
 [Offline browser checks](evidence/history-ui.txt) compare all 3,375 triple tables on all 15 nonzero inputs with the Python partial maps. In both viewports the controls and the integer counts for all 144 rank and length settings pass an independent rank recurrence. The [routes](evidence/history-1220.png) and [open future](evidence/open-1220.png) screens were inspected at both desktop and phone widths.
+
+## Transport, repeats and the four-call test · Report 12
+
+Use the same environment as above, including the built Occurrence.olean and the native executable B.
+
+```sh
+lean Transport.lean
+python3 transport.py
+python3 native.py Transport.obl
+python3 render_history.py
+```
+
+All exit zero. [Lean](evidence/transport.txt) checks both directions of the frame conversion, common-input success and adjacent equality. Only the indicated standard axioms are used. The probability and coding arguments are written proofs. [Exact enumeration](evidence/transport-counts.txt) checks every four-letter word in ranks two and four, all repeat masks for every component, and 12,869 integer mass vectors of total mass one through eight on a fixed eight-point hit set. Of those, exactly 205 satisfy the four-test equality. The script also compares the two rational counterexample laws before and after translating to actual calls and generates [Transport.obl](Transport.obl).
+
+[Native replay](evidence/transport-native.txt) compares the fusion of the first three pulled tests with the fourth on two lists of sixteen words. For the first list they agree. For the second they differ by generator c. All four generator readings of each case agree with prediction and each individually reversed judgment fails at only the required index. Native checks concern the underlying operations. The native interpreter is never used to assign probabilities.
+
+[Browser replay](evidence/history-ui.txt) now includes a third tab. Independent JavaScript big-integer counts by composition agree for every nonempty effect rank at every length through 32, including the minimum and maximum multiplicities, effect and word counts. All controls passed at both widths. [Desktop](evidence/record-1220.png) · [Phone](evidence/record-390.png).

@@ -1,5 +1,9 @@
 # Can a relationship define an expression?
 
+**Latest result** · [12 · What a repeat tells us about occurrence](REPORT-12.md)
+
+At rank four, eight effective calls can identify the starting profile uniquely. Every such complete effect still has at least 991,872 distinct eight-call histories. [Explore the counts offline](histories.html) or [view the record cost](evidence/record-1220.png).
+
 [09 · Can a complete effect determine a history?](REPORT-09.md) · [10 · All consistent laws](REPORT-10.md) · [11 · One law from three questions](REPORT-11.md) · [Explore histories](histories.html)
 
 [06 · Possible occurrence](REPORT-06.md) · [07 · What must have happened?](REPORT-07.md) · [08 · Reconstruction from composition](REPORT-08.md) · [Try the two experiments](occurrence.html)
@@ -26,7 +30,7 @@ From three calls onward every feasible history with at least two actors has a di
 
 Treating equally long histories of the same effect as equally probable yields [an exact mixture formula](REPORT-10.md). The [limit from counting words](REPORT-11.md) is also the unique stationary law of maximal Shannon entropy rate. At rank four, learning the start exactly still leaves eight choices for the next actor. No occurrence or sampling law is assumed in the static primitives.
 
-[Try both calculations](histories.html) · [Phone view](evidence/open-390.png)
+[Try all three calculations](histories.html) · [Phone view](evidence/open-390.png)
 
 ![Two different routes starting at profile ten have the same full effect](evidence/history-1220.png)
 
