@@ -13,7 +13,7 @@ Results:
    step 93 adopted. It now follows.
 3. `nothing_withheld`: with all four, if u and v can be made and are other, so can [u, v].
 4. `never_stops`: with all four, from a start in which two are other, every record has an allowed pair that is not yet done.
-5. Each premise is needed: `without_names`, `without_meaning`, `without_acts`; for `OnlyTwo`, `EveryWorld.lean`.
+5. Each premise is needed: `without_names`, `without_meaning`, `without_acts`; for `OnlyTwo`, `ActsInEveryWorld.lean`.
 6. `can_be_put_off`: allowed is not done. There are runs of any length that never do an allowed pair that was ready at the start. -/
 namespace OnlyThoseTwo
 /-- a comparison: symmetric, silent to itself, additive -/

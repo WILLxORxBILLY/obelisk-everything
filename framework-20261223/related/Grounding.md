@@ -468,7 +468,7 @@ So there are two ways to leave something out: refuse a kind inside a piece, or i
 
 Billy, Dec 29: "Yes, require it". I had told Billy that this stops a rule from ignoring part of the start. I had tested that on two rules only. It is wrong.
 
-**Collision.** Take a rule that ignores the smaller piece. Change it only in worlds where it does nothing: there, let it do everything. Now it meets the demand. But its own runs never reach those worlds, so nothing in them changes. [Lean: `every_world_adds_nothing`, `piece_ignored_every_world`, `BalancedStart.lean`] The same works in one joined piece, a – b – c – d, for a rule that reads only which meanings are present: it always goes on, and never compares a with b. [Lean, core: `EveryWorld.lean`; scan: `EveryWorldScan.py`]
+**Collision.** Take a rule that ignores the smaller piece. Change it only in worlds where it does nothing: there, let it do everything. Now it meets the demand. But its own runs never reach those worlds, so nothing in them changes. [Lean: `every_world_adds_nothing`, `piece_ignored_every_world`, `BalancedStart.lean`] The same works in one joined piece, a – b – c – d, for a rule that reads only which meanings are present: it always goes on, and never compares a with b. [Lean, core: `ActsInEveryWorld.lean`; scan: `EveryWorldScan.py`]
 
 **Report.**
 1. *Forced:* the demand alone does not give "make every comparison". It speaks of worlds that a run may never be in.
