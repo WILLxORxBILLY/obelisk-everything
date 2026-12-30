@@ -15,6 +15,9 @@ done
 python3 -B audit_dual.py | diff -u certificates/audit-dual.log -
 python3 -B crosscheck.py | diff -u certificates/crosscheck.log -
 python3 -B audit48.py | diff -u certificates/audit48.log -
-bash finite.sh |sed "s|$B|obelisk-lang|g" | diff -u certificates/finite.log -
+# Rust debug builds embed absolute paths. Record this build's hash and
+# compare every source hash and judgment, excluding only the executable hash.
+sha256sum "$B"
+bash finite.sh | sed '2d' | diff -u <(sed '2d' certificates/finite.log) -
 python3 -B build.py
 echo 'Certificates, numerical fixtures, finite controls and offline page rebuilt'
