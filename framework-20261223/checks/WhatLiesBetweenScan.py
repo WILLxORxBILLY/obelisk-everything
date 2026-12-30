@@ -27,3 +27,10 @@ def C(d):      # sum over k > d of P(k) = 1/(8(2d + 1)), as 1/(4k^2-1) = (1/(2k-
     return 2*(sum(k*P(k) for k in range(1,d+1))+d/(8*(2*d+1)))
 for l,m,r in ((1,1,1),(3,2,5),(40,7,20)): assert abs(content(l,m,r)-(C(l+m-1)+C(m-1+r)-C(m-1)-C(l+m-1+r))/2)<1e-12
 print('content between = half of C(left + middle) + C(middle + right) - C(middle) - C(all), to 12 digits, stretches counted in places. C at length 10, 100, 1000, 10000:',['%.5f'%C(d) for d in (10,100,1000,10000)],'| more for each factor 10: %.5f, and 1/8 x log 10 = %.5f'%(C(10000)-C(1000),log(10)/8))
+# 4. straight things only: 2^(d-1) Catalan(d-1) of them over d links, edge at w = 1/8 (the Maldacena session's point)
+T=[0,1/8]
+for d in range(2,4001): T.append(T[-1]*(2*d-3)/(2*d))
+for d in range(1,8): assert abs(T[d]*8**d-len(make(0,d)))<1e-6
+def straight(l,m,r): return sum(T[m+k]*(min(k,l-1,r-1,l+r-2-k)+1) for k in range(l+r-1))
+print('straight only: weight x d^(3/2) at d = 100, 1000, 4000:',['%.4f'%(T[d]*d**1.5) for d in (100,1000,4000)],'| content of (2, 1, 3) at scale 1, 10, 100, 500:',['%.3f'%straight(2*k,k,3*k) for k in (1,10,100,500)])
+we=3.141592653589793**2/128; print('share of the straight in the weight of all things with ends d apart, at the edge weight, d = 1, 2, 5, 10, 20:',['%.4f'%(T[d]*(8*we)**d/P(d)) for d in (1,2,5,10,20)])
