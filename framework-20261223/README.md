@@ -21,7 +21,7 @@ framework-20261223/tools/setup.sh  ~/obelisk-check-tools   # once: Lean 4.15.0, 
 framework-20261223/tools/run_all.sh ~/obelisk-check-tools  # every Lean file, the bridge, every .obl file, the quotes
 ```
 
-Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It needs `git`, `curl`, `zstd`, a Rust toolchain (`cargo`) and `python3`, and about 10 GB of disk. Nothing is written inside the repo. A full run takes about an hour, most of it in the finite receiver checks. The last full rerun (Dec 30, at `2e8ca99f0`) gave 580 PASS, 0 FAIL; see `NEXT.md`.
+Setup downloads Lean, Mathlib's prebuilt cache (about 5 GB) and Rust crates. It needs `git`, `curl`, `zstd`, a Rust toolchain (`cargo`) and `python3`, and about 10 GB of disk. Nothing is written inside the repo. A full run takes about an hour, most of it in the finite receiver checks. The last full rerun (Dec 30, at `07cf66a4e`) gave 593 PASS, 0 FAIL; see `NEXT.md`.
 
 ## The standing caveats
 
