@@ -1,0 +1,375 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 04 · When can a controller undo?</title>
+<style>
+:root{--ink:#152f42;--teal:#00766c;--red:#b84421;--violet:#694797;--line:#d1dcd9;--muted:#475e6a}
+*{box-sizing:border-box}body{margin:0;background:#f0f3ef;color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header,main,nav>div{width:min(1140px,96%);margin:auto}header{padding:32px 8px 16px}
+h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal clamp(29px,4.4vw,52px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:28px}
+h3,.tag,summary{font:700 12px/1.55 system-ui;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+header p,section p{color:var(--muted);max-width:85ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+section{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;margin:0 0 16px}
+nav{background:var(--ink);color:white;padding:12px 0;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #19334318;margin-bottom:17px}
+nav .row{gap:7px}#tick{width:160px;flex:1;accent-color:#f1be69}#stamp{color:#ffdc94;min-width:62px;font:bold 14px monospace}
+nav span{font-size:13px}button,select{background:white;color:var(--ink);border:1px solid #aabdbd;border-radius:6px;padding:7px 10px;font:600 14px system-ui;max-width:100%;cursor:pointer}
+button.on,button:hover{background:var(--teal);border-color:var(--teal);color:white}nav button{padding:6px 10px}#play{width:68px}
+label{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}.options{margin:0 0 12px;align-items:end}
+svg{width:100%;height:auto;display:block;overflow:visible;font:13px system-ui,sans-serif;color:var(--ink)}svg text{fill:currentColor}
+.key{font-size:13px;color:var(--muted);margin-top:10px}.t{color:var(--teal)}.r{color:var(--red)}.v{color:var(--violet)}.hot{background:#fbe9dd;color:#993715}
+.kpi{background:#e7f2ee;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.kpi b{font:600 16px ui-monospace,monospace}.n{font:600 14px ui-monospace,monospace}
+#cuts button{min-width:40px}#cuts{gap:6px}.presets{margin:12px 0}.presets button{font-size:13px}
+#geo{touch-action:none;cursor:grab}summary{cursor:pointer}details{margin-top:15px}.legend{font-size:13px;letter-spacing:.015em}
+footer{font-size:13px;color:var(--muted);padding:6px 0 28px}.track{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}section{padding:15px}nav .row{gap:5px}#tick{min-width:60px}nav span{font-size:12px}header{padding:22px 6px 10px}#live{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+:root{--paper:#faf8f1}body{background:#eaf0ed}header{padding:25px 0 12px}section{background:#fffefa;padding:22px}h1{letter-spacing:-.035em}
+#topics{gap:5px;margin:20px 0 14px}#topics button{border:1px solid #8aa9a7}#topics button.on{background:#163749;color:white}
+#summary{display:grid;grid-template-columns:1.8fr 1fr;gap:14px;padding:0;background:transparent;border:0}
+#summary>div{border:1px solid var(--line);border-radius:13px;background:#fffefa;padding:19px 23px}
+#summary #bill{background:#15334a;color:#fff;border:0}#bill h3{color:#95d9c9}#bill p{color:#d6e5e8;font-size:14px}
+#price{font:normal 32px/1.2 Georgia;color:#ffdc94;margin-bottom:7px}
+#subtitle{margin:0 0 9px}.options{margin:0 0 12px}#graph svg{margin:3px 0 6px}.key{margin-bottom:0}
+#trip span{padding:4px;display:inline-block}
+@media(max-width:710px){#summary{grid-template-columns:1fr}section{padding:16px}header{padding-left:6px}#price{font-size:27px}#topics button{font-size:13px;padding:6px}}
+</style>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Hidden return &nbsp; / &nbsp; Report 04</div>
+<h1>When can a controller undo?</h1>
+<p id="subtitle">Choose what the experiment can ask. Follow a released outcome and see how much memory a reversible machine must keep.</p>
+<div id="topics" class="row"></div>
+<div class="row options">
+<label>Experiment<select id="mode"></select></label>
+<label id="caseLabel">Legal interface<select id="kind"></select></label>
+<label id="edgeLabel">Probe pair<select id="edge"><option value="0">A → B</option><option value="1">B → C</option><option value="2">C → A</option></select></label>
+<label id="qLabel">Error probability<select id="q"><option>0</option><option selected>1/8</option><option>1/4</option><option>1/2</option></select></label>
+<label id="gateLabel">Snapshot gate<select id="gate"><option>U</option><option>V</option></select></label>
+<label>Future-test weight<select id="weight"><option>1</option><option>2</option><option>4</option></select></label>
+</div></header>
+<nav><div class="row"><button id="play">Play</button><button id="prev" aria-label="Previous">−</button><span id="stamp"></span><input id="tick" aria-label="Time" type="range" min="0" max="3" value="2"><button id="next" aria-label="Next">+</button><button id="rev">Forward →</button><span id="live"></span></div></nav>
+<main><section id="summary"><div><h3 id="contract"></h3><h2 id="headline"></h2><p id="hint"></p></div>
+<div id="bill"><h3 id="budget">Closed memory</h3><div id="price"></div><p id="fine"></p></div></section>
+<div class="grid">
+<section><h3>01 &nbsp; / &nbsp; Physical state</h3><h2 id="direction"></h2><p id="clock"></p><div id="graph"></div>
+<div id="trip" class="kpi"></div><p class="key" id="graphkey"></p>
+<div class="track"><h3>Observation and intervention</h3><div id="actions"></div><p class="key" id="schedule"></p></div></section>
+<section><h3>02 &nbsp; / &nbsp; Inference</h3><h2>What did the last bit reveal?</h2>
+<p id="evidence"></p><div class="legend"><b class="t">● Forecast</b> &nbsp; <b class="v">● Smoothed</b> &nbsp; <b class="r">┈ Likelihood on path</b></div>
+<div id="plot"></div><div id="mass"></div><div id="posterior" class="kpi"></div></section>
+<section><h3>03 &nbsp; / &nbsp; Completion test</h3><h2 id="testhead"></h2><p id="theory"></p>
+<div id="diagram"></div><div id="loop"></div><div class="kpi" id="result"></div><p class="key" id="note"></p></section>
+<section><h3>04 &nbsp; / &nbsp; Prediction</h3><h2>Which points still agree?</h2>
+<p>Group initial points by their probability of a one at the selected tick. Gold marks the starting point on this path.</p>
+<div id="types"></div><div class="kpi" id="classes"></div>
+<div class="track"><h3>Test Gram and uncertainty</h3><div id="gram"></div><p id="metric" class="key"></p></div></section>
+<section><h3>05 &nbsp; / &nbsp; Executability</h3><h2>Where does information go?</h2><p id="trace"></p><div id="resources"></div><div class="kpi" id="machine"></div>
+<p class="key" id="scope"></p></section>
+<section><h3>06 &nbsp; / &nbsp; Signed compression</h3><h2>Geometry of the bit</h2><p id="measure"></p>
+<div class="row"><button id="cell" class="on">Cone and cylinder</button><button id="fold">Folded hemisphere</button></div>
+<div id="geo"></div><div class="row"><label>View angle<input type="range" id="angle" min="-180" max="180" value="30"></label><label>Elevation<input type="range" id="el" min="0" max="70" value="28"></label></div><div id="coords" class="kpi"></div>
+<p class="key">Discrete mean and conditional variance on a chosen meridian. Drag to rotate. Overlap is possible. This projection supplies no physical motion.</p></section></div>
+<footer>Offline atlas &nbsp;·&nbsp; Report 04. Each tab has its own supplied clock and law. Gold follows one possible history. The posterior is an analyst’s calculation. No additional observation is passed to the machine.</footer></main>
+<script>
+const DATA=SOURCE_DATA;
+const $=s=>document.getElementById(s), Q=s=>{let [a,b=1]=String(s).split('/');return a/b},
+G='UVZabcd',masks=[12,10,6,1,2,4,8],bit=(i,a)=>(masks[i]>>a)&1,
+turn=a=>[0,3,1,2][a], seq=n=>Array.from({length:n},(_,i)=>i), defaultTicks=seq(7), states=seq(8),cuts=seq(7),
+sum=a=>a.reduce((x,y)=>x+y,0), norm=a=>a.map(v=>v/sum(a)), dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),
+ink='#152f42',teal='#00766c',red='#b84421',purple='#694797',gold='#e4a02f',pale='#d1dcd9',
+tag=(x,y,s,color=ink,a='middle',sz=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+color+';font-size:'+sz+'px">'+s+'</text>',
+line=(x,y,u,v,c,w=1,more='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" '+more+'/>',
+circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>',
+rect=(x,y,w,h,c,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" '+attr+'/>',
+svg=(id,h,s)=>$(id).innerHTML='<svg viewBox="0 0 480 '+h+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>',
+fmt=x=>Math.abs(x)<1e-10?'0':(+x.toFixed(4)).toString(), name=x=>['00','01','10','11'][x>>1]+' · '+(x%2),
+probK=a=>sum(a.filter((_,i)=>i%2)), disp=(a,g)=>sum(a.filter((_,i)=>(i%2)*bit(g,i>>1))),
+entropy=q=>(q===1||!q)?0:-q*Math.log2(q)-(1-q)*Math.log2(1-q);
+function plot(id,series,cols,h=175,dash=[],max=1){
+ const X=i=>40+(417/T)*i,Y=q=>h-28-(h-45)*q/max;
+ let s=rect(X(t)-10,7,20,h-26,'#fff0d3');
+ for(let q of [0,max/2,max])s+=line(38,Y(q),463,Y(q),pale)+tag(32,Y(q)+4,fmt(q),ink,'end',12);
+ ticks.forEach(i=>s+=tag(X(i),h-6,i,i===t?red:ink));
+ series.forEach((a,j)=>a.forEach((q,i)=>{
+ if(q==null)return;
+ if(i&&a[i-1]!=null)s+=line(X(i-1),Y(a[i-1]),X(i),Y(q),cols[j],2.3,dash.includes(j)?'stroke-dasharray="5 4"':'');
+ s+=circ(X(i),Y(q),i===t?5:3.4,cols[j],'stroke="white" stroke-width="1"')
+ }));svg(id,h,s)
+}
+const menu={
+ring:['01 · Three probes',{odd:'Exact opposite · true undo',free:'Exact opposite · separate command',psd:'One-quarter error · true undo',tight:'One-third error · true undo',independent:'Independent fair pairs',reuse:'Same sign every time'}],
+door:['02 · Four states',{phase:'Public phase',erased:'Only the mark',absent:'Sinks unspecified',refusal:'Refuse and hold'}],
+bridge:['03 · Overlap',{overlap:'Missing probe',public:'Report availability'}],
+delay:['04 · Two reads',{'3':'Seven dates · eight states','2':'Three dates · four states',anchor:'Fixed first date · six states',free:'Separate return · four states'}],
+pulse:['05 · Pulse',{pulse:'Pulse on every tick',hold:'Hold on every tick',feedback:'Pulse on observed one'}],
+alias:['06 · Resonance',{'1':'Positive perturbation','-1':'Negative perturbation'}],
+stop:['07 · Reuse',{held:'Reuse retained actor',fresh:'Fresh actor each turn'}]};
+const set=(k,s)=>$(k).innerHTML=s, show=(k,v)=>$(k).style.display=v?'grid':'none',
+num=x=>Math.abs(x)<1e-10?'0':Math.abs(x)<.001?x.toExponential(2):fmt(x),
+decode=v=>Array.isArray(v)?v.map(decode):typeof v==='string'?v.split('|').reduce((s,q,i)=>s+Q(q)*(i?Math.sqrt(3):1),0):v,
+best=r=>r.indexOf(Math.max(...r)),opt=(x,s)=>'<option value="'+x+'">'+s+'</option>';
+let t,T,ticks,mode,k,P,route,points,backwards=false,timer=0,fold=false,key;
+set('mode',Object.keys(menu).map(a=>opt(a,menu[a][0])).join(''));
+set('topics',Object.keys(menu).map(a=>'<button data-for="'+a+'">'+menu[a][0].slice(5)+'</button>').join(''));
+function setup(){
+ mode=$('mode').value;
+ for(let b of document.querySelectorAll('[data-for]'))b.classList.toggle('on',b.dataset.for===mode);
+ set('kind',Object.entries(menu[mode][1]).map(([a,b])=>opt(a,b)).join(''));
+ show('qLabel',mode==='pulse');show('edgeLabel',mode==='ring');show('gateLabel',mode==='alias');
+ if(mode==='delay')$('kind').value='3';
+ $('tick').max=8;$('tick').value=mode==='delay'?5:mode==='door'||mode==='bridge'?1:2;
+ draw()
+}
+function graph(){
+ const i=backwards?Math.max(0,t-1):Math.min(t,T-1),l=backwards?i+1:i,r=backwards?i:i+1;
+ const W=backwards?P.rev[i]:P.M[i],n=P.labels.length,L=seq(n),pitch=Math.min(75,260/n),Y=x=>49+x*pitch,H=Y(n-1)+27;
+ let s=tag(63,19,'Tick '+l)+tag(417,19,'Tick '+r)+tag(240,19,backwards?'Conditional reverse →':P.act[i]+' →',teal);
+ const hot=(x,y)=>x===route[l]&&y===route[r];
+ function edge(x,y){
+ let w=W[x][y];if(w<1e-13)return '';
+ let d='M119 '+Y(x)+' C217 '+Y(x)+' 264 '+Y(y)+' 361 '+Y(y);
+ let f='<path d="'+d+'" fill="none" stroke="'+(hot(x,y)?gold:backwards?purple:teal)+'" opacity="'+(hot(x,y)?1:P.f[l][x]?.48:.14)+'" stroke-width="'+(1+4*w)+'"/>';
+ if(timer&&hot(x,y))f+='<circle r="4" fill="'+ink+'"><animateMotion dur="1s" path="'+d+'" fill="freeze"/></circle>';
+ return f
+ }
+ for(let x of L)for(let y of L)if(!hot(x,y))s+=edge(x,y);
+ s+=edge(route[l],route[r]);
+ for(let [X,j] of [[6,l],[361,r]])for(let x of L){
+ let h=Math.min(30,pitch-3),sel=x===route[j];
+ s+=rect(X,Y(x)-h/2,113,h,sel?'#ffe4a3':P.f[j][x]?'#dbefe8':'#eef0ef',sel&&j===t?'stroke="'+red+'" stroke-width="2"':'');
+ s+=tag(X+38,Y(x)+5,P.labels[x],ink,'middle',13)+tag(X+89,Y(x)+5,'· '+P.Y[j][x],P.Y[j][x]?purple:teal)
+ }
+ svg('graph',H,s);set('direction',backwards?'Backward conditioning':'Forward transition');set('clock',P.caption);
+ set('trip','State indices &nbsp; '+route.map((v,j)=>'<span class="'+(j===t?'hot':'')+'">'+v+'</span>').join('→')+'<br>Highlighted edge probability &nbsp; <b>'+num(W[route[l]][route[r]])+'</b>');
+ set('graphkey','Labels show state and diagnostic bit. Width gives '+(backwards?'conditional probability of the predecessor. Unattained destinations have no reverse edges.':'the transition probability. Faint edges leave unoccupied states.')+' The nearest edge stays visible at either boundary.');
+ let y=ticks.map(j=>P.Y[j][route[j]]),rows=[['Tick',ticks],['Bit',y],['Action',ticks.map(j=>{
+ if(j===T)return '–';
+ if(mode==='pulse')return k==='feedback'?y[j]===1?'P':'H':k==='hold'?'H':'P';
+ if(mode==='ring')return j===1?k==='free'?'swap':'undo':'read';
+ if(mode==='delay')return j?'wait':'pair';
+ return P.act[j].slice(0,4)
+ })]];
+ if(mode==='pulse')rows.push(['Error',ticks.map(j=>j<T?(y[j]^y[j+1]^((rows[2][1][j]==='P'?1:0)*(route[j]>>2))):'–')]);
+ if(mode==='delay')rows.push(['Delay',ticks.map(j=>j>0?j-1:'–')]);
+ s='';let dx=395/ticks.length;
+ rows.forEach(([lab,vs],i)=>{
+ let y=14+25*i;s+=tag(3,y+5,lab,teal,'start');vs.forEach((v,j)=>{let x=83+dx*(j+.5);s+=rect(x-dx*.48,y-10,dx*.96,21,j===t?'#ffecbf':'#edf1ef')+tag(x,y+5,v,j===t?red:ink,'middle',12)})});
+ svg('actions',rows.length*25+5,s);
+ set('schedule',mode==='pulse'?'P pulses the sign by U, H holds it. Errors are hidden.':mode==='delay'?'Pair combines the first read with its return. Wait advances the silent clock.':mode==='ring'?'Read, return, read. The second probe name determines the bit after the return.':'Actions begin at their displayed tick. The diagnostic row can include private values.')
+}
+function posterior(){
+ const Y=P.Y,fp=P.f.map((r,i)=>dot(r,Y[i])),sp=P.s.map((r,i)=>dot(r,Y[i]));
+ set('evidence','Only the purple curve uses the diagnostic bit '+P.ev+' at tick '+T+'. The dashed line gives the chance of this evidence along the gold path.');
+ plot('plot',[fp,sp,ticks.map(i=>P.b[i][route[i]])],[teal,purple,red],154,[2]);
+ let n=P.labels.length,s=tag(1,17,'Posterior state mass · pale 0 to violet 1',ink,'start'),dx=432/ticks.length,y=57+21*n;
+ for(let j of ticks){
+ let x=45+dx*(j+.5);s+=tag(x,39,j,j===t?red:ink);
+ for(let i of seq(n)){
+ let v=P.s[j][i],z=55+21*i;if(!j)s+=tag(14,z+4,'x'+i);
+ s+=rect(x-dx*.48,z-9,dx*.96,18,'#edf0ee')+rect(x-dx*.48,z-9,dx*.96,18,purple,'opacity="'+v+'"');
+ if(v>.001)s+=tag(x,z+4,v.toFixed(2),v>.54?'white':ink,'middle',11);
+ if(i===route[j])s+=rect(x-dx*.48,z-9,dx*.96,18,'none','stroke="'+(t===j?red:gold)+'" stroke-width="2"')
+ }
+ let h=entropy(Math.min(1,Math.max(sp[j],0)));
+ s+=rect(x-dx*.48,y,dx*.96,18,teal,'opacity="'+h+'"')+tag(x,y+13,h.toFixed(2),h>.58?'white':ink,'middle',11)
+ }
+ svg('mass',y+20,s+tag(13,y+13,'H'));
+ set('posterior','Tick '+t+' &nbsp; forecast <b>'+num(fp[t])+'</b> &nbsp; smoothed <b>'+num(sp[t])+'</b><br>H is posterior binary entropy in bits.')
+}
+function tests(){
+ let n=P.labels.length,s='',C=P.classes[t],ids=[...new Set(C)];
+ for(let i of seq(n)){
+ let y=14+i*23,v=P.response[t][i],j=ids.indexOf(C[i]);
+ s+=tag(4,y+5,P.labels[i],ink,'start')+rect(70,y-7,260,15,'#ecf1f2')+rect(70,y-7,260*v,15,i===route[0]?gold:teal)+tag(405,y+5,num(v),ink,'end')+tag(451,y+5,String.fromCharCode(65+j),purple)
+ }
+ svg('types',n*23+8,s);
+ let w=+$('weight').value;
+ set('classes','Single-test classes <b>'+ids.length+'</b> &nbsp; Gram eigenvalue <b>'+num(P.geo[t][3]*w)+'</b>');
+ plot('gram',[P.geo.map(z=>w*z[3]),P.geo.map(z=>z[1])],[purple,teal],165,[],w);
+ set('metric','Violet · weighted variance across starting states of the expected signed response. Teal · mean sign defect on the current record. Zero-weight starting points affect the classes only.');
+ set('measure','Record '+(mode==='pulse'?'UV':'constant')+'. Signed bit X = (−1)ʸ. Depth d = |E X|. Residual U is the mean conditional variance of X.');
+ points=P.geo.map(z=>[Math.abs(z[0]),z[1],z[2]])
+}
+function matrix(rows,labels,cols=labels){
+ let s='',h=Math.min(50,240/rows.length),w=Math.min(100,395/cols.length);
+ cols.forEach((c,j)=>s+=tag(80+w*(j+.5),18,c));
+ rows.forEach((v,i)=>{
+ let y=29+i*h;s+=tag(34,y+h/2+4,labels[i]);
+ v.forEach((z,j)=>{
+ let x=80+w*j;s+=rect(x,y,w-4,h-4,z===null?'#ecf0f2':z<0?'#fad9ce':z===0?'#eeeaf5':'#cce7dd')+tag(x+w/2-2,y+h/2+3,z===null?'–':num(z))})});
+ svg('diagram',36+h*rows.length,s)
+}
+function bars(id,labels,values,cols,prec=fmt){
+ let k=Math.max(1,...values),s='';values.forEach((v,i)=>{
+ let y=22+i*37;s+=tag(1,y+4,labels[i],ink,'start',13)+rect(151,y-10,211,20,'#e8efef')+rect(151,y-10,211*v/k,20,cols[i%cols.length])+tag(477,y+4,prec(v),ink,'end')
+ });svg(id,values.length*37+10,s)
+}
+function geometry(){
+ let s='',theta=+$('angle').value*Math.PI/180,el=+$('el').value*Math.PI/180;
+ function point(r,z,b=0){let u=b+theta;return [240+145*r*Math.cos(u),157+145*((.5-z)*Math.cos(el)+r*Math.sin(u)*Math.sin(el))]}
+ function path(n,f,color,w=1){let points=seq(n+1).map(i=>f(i/n));s+='<polyline points="'+points.join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>'}
+ for(let j of seq(9)){
+ let z=j/8;
+ if(!fold)path(72,q=>point(1,z,q*Math.PI*2),'#cbd7da');
+ path(72,q=>point(fold?Math.sqrt(1-z*z):1-z,z,q*Math.PI*2),j?'#9dc9c0':teal)
+ }
+ for(let j of seq(16)){
+ let b=j*Math.PI/8;
+ if(!fold)path(1,h=>point(1,h,b),pale);
+ path(30,q=>point(fold?Math.cos(q*Math.PI/2):1-q,fold?Math.sin(q*Math.PI/2):q,b),'#a3c6c8')
+ }
+ let coords=points,dots=coords.map(([d,u,r])=>point(Math.sqrt(fold?u:r),fold?d:1-d));
+ s+=line(...point(0,0),...point(0,1),ink,1,'stroke-dasharray="4 4"');
+ dots.forEach((q,i)=>{if(i)s+=line(...dots[i-1],...q,red,2.6);s+=circ(...q,4.5,red)});
+ let [x,y]=dots[t];s+=circ(x,y,8,gold,'stroke="'+ink+'" stroke-width="1.5"')+tag(x+15,y-10,'t '+t,ink,'start',15);
+ svg('geo',316,s);
+ let [d,U,r]=points[t];set('coords','d = '+num(d)+' &nbsp; U = '+num(U)+' &nbsp; r² = '+num(r)+'<br>'+(fold?'Fold radius √U at height d':'Cell radius √(d² + U) at height 1 − d'))
+}
+function compare(){
+ set('loop','');
+ let h,why,price,fine,head,theory,res,note,trace,machine,scope,metrics,contract;
+ if(mode==='door'||mode==='bridge'){
+  let m=DATA.menus[k],bridge=mode==='bridge',N=m.minimum?.n;
+  contract=bridge?'Permit only shared probes':'Single input · four raw points';
+  h=bridge?(m.equivalence?'A public flag splits the bridge':'Agreement fails transitivity'):(k==='refusal'?'A refusal can block every finite machine':'Which distinctions survive the door?');
+  why=bridge?'All points answer the common question alike. The outer points disagree on probe p. The middle point '+(k==='public'?'must announce its missing probe.':'has no answer prescribed on p.'):'Two live points have different marks. One letter sends them to two sinks with the same mark. '+({phase:'Phase is observable at every stop.',erased:'Only the mark can be requested.',absent:'No test at all is required at a sink.',refusal:'Every further call refuses at the same sink and public phase remains visible.'}[k]);
+  price=N?N+' states':'Impossible';
+  fine=N?Math.ceil(Math.log2(N))+' bits · minimum across all legal stops.':'Any finite permutation eventually revisits the live start.';
+  head='Common future agreement';theory='One means compatible. A zero supplies a separating test. '+(bridge?'L, M and R name the three points.':'L and S label live points and sinks.');
+  matrix(m.overlap.map(row=>row.map(Number)),bridge?['L','M','R']:['L0','L1','S0','S1']);
+  res=m.equivalence?'Agreement is an equivalence on this menu.':'A bridge joins two incompatible rows. No quotient by agreement exists.';
+  note='Assignment to minimum state labels in row order · '+(N?m.minimum.code.join(' · '):'no finite assignment');
+  trace=bridge?'Independent labels for distinct requests may share a physical state.':'For one input, distinct source colors need distinct target colors even when the outputs identify the source.';
+  machine=k==='refusal'?'At horizon H ≥ 1, two live starts need 2(H + 1) states when phase and live mark are visible.':N?'One witnessing code uses '+N+' colors. The minimum counts physical states.':'No code.';
+  scope=bridge?'No actuation is prescribed in this comparison. The hold above only illustrates the latent point.':'Only phase zero can advance. Refusal is a separate public contract. The finite source graph illustrates the requested behavior.';
+  metrics=bridge?[3,N]:[4,k==='absent'||k==='erased'?2:3,N||2*(t+1)];
+ }else if(mode==='ring'){
+  let z={odd:0,free:0,psd:.25,tight:1/3,independent:.5,reuse:1}[k],c=2*z-1,err=Math.max(0,1/3-z),free=k==='free',bad=!free&&z<1/3;
+  contract='Two outcomes · return between probes';h=free?'A command can change the latent sign':bad?'Three pair laws cannot share one start':'One joint preparation works';
+  why='Every pair has fair marginals and requests equality with probability '+num(z)+'. '+(free?'The middle command toggles the sign.':'A genuine inverse restores the seed before the second probe.');
+  let n=bad?0:DATA.plans[k].witness.n;
+  price=bad?'Impossible':n+' states';
+  fine=bad?'Best possible worst pair TV gap · '+num(err)+'. The displayed machine is the closest symmetric repair.':'Exact realization with '+Math.ceil(Math.log2(n))+' fixed-width bits.';
+  head='Can one triple explain every edge?';theory=free?'Pair correlations with a separate toggle. These need no simultaneous sign Gram.':'The requested sign Gram has diagonal 1 and off-diagonal '+num(c)+'. Its smallest eigenvalue is '+num(Math.min(1+2*c,1-c))+'.';
+  matrix(seq(3).map(i=>seq(3).map(j=>i===j?1:c)),['A','B','C']);
+  if(!free){
+    let signs=P.labels[route[t]],idx=+$('edge').value,xy=[[112,26],[38,129],[184,129]],fig='';
+    xy.forEach(([x,y],j)=>{let i=(j+1)%3,[u,v]=xy[i];
+      let same=signs[i]===signs[j];
+      if(j===idx)fig+=line(x,y,u,v,gold,11);
+      fig+=line(x,y,u,v,same?red:teal,4)
+    });
+    xy.forEach(([x,y],j)=>{fig+=circ(x,y,22,j===(idx+(t>=2?1:0))%3?'#ffe4a3':'#e8efef')+tag(x,y+5,'ABC'[j]+' '+signs[j])});
+    fig+=tag(234,48,'Current seed · '+signs,ink,'start',15)+tag(234,78,'Teal · opposite',teal,'start')+tag(234,102,'Red · equal',red,'start')+tag(234,126,'Gold · selected edge',ink,'start');
+    svg('loop',161,fig);
+  }
+  res=free?'Different times need no common assignment.':k==='psd'?'Positive semidefinite, yet the three equality probabilities sum to 3/4. At least 1 is necessary.':'Expected equal edges · '+num(3*z)+' requested, '+num(Math.max(1,3*z))+' in the displayed machine.';
+  note=free?'These entries compare signs at two different times. They need not form a positive Gram matrix.':'Any fixed triple has at least one equal pair. This inequality is stronger here than positivity of the Gram alone.';
+  trace='Teal gives the requested equality probability for each pair. Violet gives the law implemented by the pictured machine.';
+  let vals=[z,free?z:Math.max(z,1/3)];
+  bars('resources',['Requested','Implemented'],vals,[teal,purple],num);
+  machine=free?'One toggle after the first reading gives three perfect anti-correlations.':bad?'Each pair needs 1/3 equality in the symmetric repair. The six nonconstant triples are equally likely.':'Positive seed count · '+n+'. Every probe can leave the state unchanged.';
+  scope='The trajectory uses the selected pair only. Existence and the minimum enforce all three pairs with a common preparation.';
+ }else if(mode==='delay'){
+  let free=k==='free',N=P.labels.length,d=Math.max(0,t-1),hit=!free&&t===T;
+  contract='Read · return · wait · read';h=free?'Four states work at every delay':'A return time forces a repeated bit';
+  why=free?'The middle command swaps two independent bits. Waiting does nothing.':'The first read is undone. The wait permutation cycles the nonzero register states. At its period every seed repeats the first bit.';
+  price=free?'4 states':N+' states';
+  fine=free?'Exact for every positive delay. The return is a different command.':'Sharp for any two distinct dates among the first '+(N-1)+'. No finite device covers every positive delay.';
+  head='Pair agreement by delay';theory='Teal · exact agreement in the displayed device. Violet · independent target. The first two ticks show preparation and return.';
+  let actual=P.response.map(row=>sum(row.map((u,i)=>P.f[0][i]*(P.Y[0][i]?u:1-u))));
+  let joint=[0,0,0,0];P.response[t].forEach((u,i)=>{let z=2*P.Y[0][i];joint[z]+=P.f[0][i]*(1-u);joint[z+1]+=P.f[0][i]*u});
+  let tv=sum(joint.map(x=>Math.abs(x-.25)))/2;
+  plot('diagram',[actual,ticks.map(i=>i<2?null:.5)],[teal,purple],164,[1]);
+  res=t<2?'Choose a positive delay at tick 2 or later.':'Delay '+d+' · TV gap '+num(tv)+(hit?' · forced collision':'');
+  note='On a finite permutation some positive power is identity. At that delay the TV error is at least 1/2 for a true undo.';
+  trace='Distinct fair pairwise independent dates require orthogonal signs plus the constant. Their Gram forces at least one state beyond the number of dates.';
+  machine=free?'All four ordered answer pairs must occur. Two independent stored bits suffice.':(N-1)+' dates + mass = '+N+' orthogonal columns. The last tick tests the first excluded date.';
+  scope='The first date can also be chosen after silent waits. Each run asks for only two signs. The axis counts the initial read and return as one step.';
+  metrics=free?[4,4]:[N-1,N,N];
+  if(!free) trace='Even when the first date is fixed, H requested consecutive delays from one require at least H + 2 states. Equality forces uniform weights and all pairs independent.';
+  if(k==='anchor'){
+   h='Four seeds need six physical states';
+   why='Fix the first read at date zero. Demand a fair independent pair at delays 1, 2 and 3 only. Try the two excluded dates to see this machine fail.';
+   fine='At five states equality would force uniform weights. Four equal pair cells cannot partition five points.';
+   machine='One fixed point and a five-cycle. Only states 0 to 3 can start, each with probability 1/4.';
+   scope='Dates 4 and 5 show this completion. At date 4 even the second marginal changes.';
+   trace+=' At H = 3 the next size works.';
+   metrics=[4,5,6];note='Ordered pair masses 00, 01, 10, 11 at this tick · '+joint.map(num).join(' / ');
+  }
+ }else if(mode==='pulse'){
+  let q=Q($('q').value),rho=1-2*q,N=+DATA.memory[(rho===0?'0':rho===1?'1':'3/4')+'|'+t].records;
+  contract='Sign reads · hidden UV · six steps';h=q?'Released noise consumes closed memory':'All actions permute eight points';
+  why='The observer reads K, then chooses an action. Each error is an independent sign flip. The graph follows one chosen policy. The minimum below supports the whole switch menu.';
+  price=q?'Unbounded':'8 states';fine=q?'Exact closed operation forever, even if the forward stochastic receiver is finite.':'A three-bit UVK code suffices.';
+  let lo=q===0?Math.min(8,2**(t+1)):2**(t+1)+(q<.5&&t>0?1:0),hi=!t?2:q===0?lo:q===.5?lo:8*2**t;
+  head='Release every sign or only the last?';theory='Teal · all-word rank. Violet · terminal-only rank. Compare point preparations and all permitted pulse choices.';
+  let complete=ticks.map(i=>rho?Math.min(8,2**(1+i)):2),term=ticks.map(i=>rho?[2,3,5][Math.min(2,i)]:2);
+  plot('diagram',[complete,term],[teal,purple],165,[1],8);
+  res='Through tick '+t+' · '+complete[t]+' released vs '+term[t]+' terminal rank.';
+  note=!q?'With no sign errors, two consecutive pulses expose the initial rotor pair. Every longer word still uses just those two bits and the initial sign.':'One hold word has full noise support. Each deterministic seed gives just one transcript. Summing the earlier readings removes this support constraint.';
+  trace='The clocked observer starts uniformly and has completed '+t+' dispatches. The closed device must also allow point starts and release K through tick '+t+'.';
+  machine=N+' observer records · '+Math.ceil(Math.log2(N))+' bits.<br>Closed state '+(lo===hi?'minimum '+lo:'bounds '+lo+' to '+hi)+'.';
+  scope='Positive interior noise uses the same record counts at all rates shown. Bounds and endpoints use Report 03 §9.1.';
+  metrics=[8,complete[t],Math.ceil(Math.log2(N))]
+ }else if(mode==='alias'){
+  let gate=$('gate').value,U=gate==='U',v=ticks.map(i=>Math.abs((2-Math.sqrt(3))**i*[1,0,-1,-1,0,1][i%6])/12);
+  contract='Twelve-phase call cycle · q = 2√3 − 3';h=U?'One gate hides the clock':'A new gate excludes finite replay';
+  why='Compare the two sign perturbations of Report 03 on a rotating four-past table. Only one joint gate and sign outcome is released at a selected stop. Earlier comparisons are absent.';
+  price=U?'4 states':'Unbounded';fine=U?'A constant distribution on four tagged outcomes. A free stochastic terminal sampler would need just one state.':'A nonzero decaying mode is incompatible with a finite permutation clock.';
+  head=U?'A zero in every opening':'A contrast every third tick';theory='Total variation between the two starts. Red · full table. Teal · selected joint law.';
+  let visible=v.map((x,i)=>!U&&i%3===0?x:0);plot('diagram',[v,visible],[red,teal],167,[],1/12);
+  let raw=decode(DATA.paths['alias/1'].f[t][0])-decode(DATA.paths['alias/-1'].f[t][0]);
+  let fig=tag(4,20,'Cell mass differences at this stop',ink,'start',14)+tag(217,48,'K = 0')+tag(365,48,'K = 1');
+  for(let j=0;j<4;j++){
+    let p=j;for(let i=0;i<t;i++)p=turn(p);
+    fig+=tag(60,73+27*j,j.toString(2).padStart(2,'0')+' → '+p.toString(2).padStart(2,'0'));
+    for(let b=0;b<2;b++){
+      let v=raw*(j%2?-1:1)*(b?-1:1)/4,x=217+b*148;
+      fig+=rect(x-70,56+27*j,140,23,v<0?'#fad9ce':'#dbefe8',!j&&P.Y[t][route[t]]===b?'stroke="'+gold+'" stroke-width="2"':'')+tag(x,72+27*j,num(v))
+    }
+  }
+  svg('loop',170,fig);
+  res='Tick '+t+' · measured TV '+num(visible[t])+' · full table TV '+num(v[t]);
+  note='U reaches the missing initial V direction only at dates 1 mod 3, when its coefficient vanishes. V reaches it at multiples of three.';
+  trace='The initial hidden direction has TV 1/12. The reported distortion refers to that direction alone. A delay can remove it from all installed tests.';
+  machine=U?'Witness rank 0 · inverse distortion infinite.':'Witness rank 1 · full contrast already at date zero.';
+  scope='The twelve-phase source uses fresh random calls. The four-state realization generates only the requested terminal law.';
+  metrics=[12,4,+!U]
+ }else{
+  let held=k==='held';contract='Original restored mark · 2 to 1 weights';h=held?'The same actor returns':'Redrawing breaks the return';
+  why='The mark starts at zero. A one toggles it. Retaining the actor and resampling it agree after one turn and disagree after two.';
+  price=held?'3 states':'Unbounded';fine=held?'Worst transcript TV for 1, 2, 3 states · 1⁄3, 1⁄3, 0.':'Worst transcript TV is 1 at every finite size.';
+  head='Which bit toggled the mark?';theory='Teal · reuse. Violet · fresh draws. Both are probabilities of a displayed one.';
+  plot('diagram',[ticks.map(i=>i%2/3),ticks.map(i=>(1-3**(-i))/2)],[teal,purple],165,[1]);
+  res='Tick '+t+' · reuse '+num(t%2/3)+' · redraw '+num((1-3**(-t))/2);
+  note='Repeating a signed comparison restores the mark on every path. Multiplying independent expectations answers another experiment.';
+  trace='At the restored cut, actor sign mean 1/3 gives signed defect 8/9. The current geometry panel instead follows the displayed mark.';
+  machine=held?'Finite return · one actor bit beyond the restored mark.':'At '+t+' transitions the output law has '+2**t+' positive words from the common mark.';
+  scope='The pre-turn marked streams from reachable configurations are 000…, 010… and 101… under reuse.';
+  metrics=[2,held?3:2**t]
+ }
+ if(metrics)bars('resources',({bridge:['Points','Minimum'],door:['Raw points','Forward','Closed'],delay:k==='free'?['Answer pairs','States']:k==='anchor'?['Seeds','H + 2','Minimum']:['Dates','Gram rank','States'],pulse:['Live points','Word rank','Observer bits'],alias:['Phases','Outputs','Witness rank'],stop:['First answers',k==='held'?'Live states':'Words']})[mode],metrics,[teal,purple,red],num);
+ for(let [id,v] of Object.entries({contract,headline:h,hint:why,price,fine,testhead:head,theory,result:res,note,trace,machine,scope}))set(id,v)
+}
+function draw(){
+ k=$('kind').value;key=mode+'/'+k+(mode==='ring'?'/'+$('edge').value:mode==='pulse'?'/'+$('q').value:'');
+ let s=DATA.paths[key];
+ P=Object.fromEntries(Object.entries(s).map(([a,v])=>[a,['caption','act','labels'].includes(a)?v:decode(v)]));
+ T=P.M.length;ticks=seq(T+1);$('tick').max=T;t=+$('tick').value;
+ route=[best(P.s[T])];for(let i=T-1;i>=0;i--)route.unshift(best(P.rev[i][route[0]]));
+ set('stamp','t = '+t+' / '+T);set('live',P.labels[route[t]]+' · bit '+P.Y[t][route[t]]+' · '+(t<T?P.act[t]:'Stop'));
+ graph();posterior();compare();tests();geometry()
+}
+function step(z){$('tick').value=(t+z+T+1)%(T+1);draw()}
+document.querySelectorAll('select,input').forEach(e=>e.oninput=draw);
+$('mode').oninput=setup;
+document.querySelectorAll('[data-for]').forEach(b=>b.onclick=()=>{$('mode').value=b.dataset.for;setup()});
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('rev').onclick=()=>{backwards=!backwards;$('rev').textContent=backwards?'← Backward':'Forward →';draw()};
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0}else{timer=setInterval(()=>step(backwards?-1:1),1350)}
+$('play').textContent=timer?'Pause':'Play';draw()};
+for(let id of ['fold','cell'])$(id).onclick=()=>{fold=id==='fold';$('fold').classList.toggle('on',fold);$('cell').classList.toggle('on',!fold);geometry()};
+let drag;
+$('geo').onpointerdown=e=>{drag=[e.clientX,+$('angle').value];$('geo').setPointerCapture(e.pointerId)};
+$('geo').onpointermove=e=>{if(drag){$('angle').value=drag[1]+e.clientX-drag[0];geometry()}};
+$('geo').onpointerup=$('geo').onpointercancel=()=>drag=null;setup();
+</script></html>

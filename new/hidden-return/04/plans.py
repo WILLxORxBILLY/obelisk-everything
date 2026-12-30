@@ -157,7 +157,7 @@ def cases():
     for n in [1,2,3]:
         laws={'Aa'+'W'*d+'A':{u+'-'*(d+1)+v:F(1,4) for u,v in product('01',repeat=2)} for d in range(1,n+1)}
         out['delay'+str(n)]=minimum(laws,inv)
-        if n<3:assert out['delay'+str(n)]['witness']['n']==4
+        assert out['delay'+str(n)]['witness']['n']==[4,4,6][n-1]
     Path('data/plans.json').write_text(json.dumps(out,sort_keys=True,indent=1)+'\n')
     print('exact plan minima', {s:(v['witness'] or {}).get('n') for s,v in out.items()})
 if __name__=='__main__':cases()

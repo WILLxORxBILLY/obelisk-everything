@@ -7,5 +7,8 @@ if grep -En 'sorryAx|native_decide|^axiom |^opaque |\bsorry\b|\badmit\b' proof/*
 python3 plans.py
 python3 controls.py
 python3 ledgers.py
+python3 streams.py
+python3 endpoint.py
+python3 paths.py
 rustc -D warnings -C overflow-checks=yes -O checks/independent.rs -o "$1/partial"
 "$1/partial"

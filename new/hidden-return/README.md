@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–03
+# Hidden history · Obelisk 01–04
 
-**Latest · [Report 03](03/README.md)** · [PDF](03/Report-03.pdf) · [Standalone atlas](03/atlas/index.html) · [Faults](03/FAULTS.md) · [Realization](03/REPORT-03.md) · [Replay](03/replay.sh)
+**Latest · [Report 04](04/README.md)** · [PDF](04/Report-04.pdf) · [Standalone atlas](04/atlas/index.html) · [Completion proofs](04/COMPLETION.md) · [Evidence](04/LEDGER.md) · [Replay](04/replay.sh)
+
+**[Report 03](03/README.md)** · [PDF](03/Report-03.pdf) · [Standalone atlas](03/atlas/index.html) · [Faults](03/FAULTS.md) · [Realization](03/REPORT-03.md) · [Replay](03/replay.sh)
 
 **[Report 02](02/README.md)** · [PDF](02/Report-02.pdf) · [Interactive atlas](02/atlas/index.html) · [Proof of sharp gate counts](02/STABILITY.md) · [Replay](02/replay.sh).
 

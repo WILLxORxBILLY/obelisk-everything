@@ -1,0 +1,75 @@
+"""Regression checks in an offline Chromium context, including the four boundaries."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys,shutil
+out=Path(sys.argv[1])
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    p=b.new_page(viewport=dict(width=1160,height=880),offline=True)
+    errors=[]
+    p.on("pageerror",lambda e:errors.append(str(e)))
+    p.set_content(Path('atlas/index.html').read_text())
+    def snap(name):
+        assert not errors,errors
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert p.locator('svg').count()>=9
+        p.evaluate('scrollTo(0,0)')
+        p.screenshot(path=str(out/(name+'.png')),full_page=True)
+    def sel(key,v):p.locator('#'+key).select_option(v)
+    def val(k):return p.locator('#'+k).inner_text()
+    def tick(i):p.locator('#tick').fill(str(i))
+    snap('main')
+    assert val('price')=='Impossible'
+    sel('kind','psd')
+    assert 'semidefinite' in val('result')
+    sel('kind','tight')
+    assert val('price')=='6 states'
+    sel('kind','free')
+    assert val('price')=='2 states'
+    sel('mode','door')
+    assert val('price')=='4 states'
+    sel('kind','refusal')
+    assert val('price')=='Impossible'
+    sel('mode','delay')
+    tick(8)
+    assert 'gap 0.5' in val('result')
+    p.locator('#fold').click();p.locator('#rev').click()
+    p.locator('#angle').fill('116')
+    snap('delay')
+    p.locator('#play').click();p.wait_for_function('t===7')
+    p.locator('#play').click()
+    assert val('result').endswith('gap 0')
+    sel('kind','anchor');tick(4)
+    assert val('price')=='6 states' and val('result').endswith('gap 0')
+    tick(5);assert val('result').endswith('gap 0.25')
+    snap('anchor')
+    sel('mode','pulse');tick(6)
+    assert '300' in val('machine') and '8 released vs 5' in val('result')
+    snap('pulse')
+    sel('mode','alias');sel('gate','V')
+    assert val('price')=='Unbounded'
+    p.set_viewport_size(dict(width=390,height=820))
+    snap('mobile')
+    sel('mode','stop');snap('return')
+    for width in (1160,390):
+        p.set_viewport_size(dict(width=width,height=880))
+        result=p.evaluate("""()=>{
+            let n=0,steps=0;
+            for (let path of Object.keys(DATA.paths)){
+                let [m,c,...rest]=path.split('/'),v=rest.join('/');
+                $('mode').value=m;setup();$('kind').value=c;
+                if(m==='ring')$('edge').value=v;
+                if(m==='pulse')$('q').value=v;
+                draw();if(path!==key)throw Error(path);
+                for(let j of ticks){
+                    $('tick').value=j;draw();steps++;
+                    if(document.documentElement.scrollWidth>innerWidth||/NaN|undefined/.test(document.body.innerText))throw Error(key);
+                    let check=z=>{if(!Number.isFinite(z)||Math.abs(z)>1e-10)throw Error(key+' reverse '+z)};
+                    check(sum(P.s[j])-1);check(sum(P.f[j])-1);
+                    if(j>0)P.s[j-1].forEach((x,i)=>check(x-sum(P.s[j].map((p,y)=>p*P.rev[j-1][y][i]))));
+                    if(!$('types').querySelector('rect')||!$('mass').querySelector('rect'))throw Error(key+' empty')
+                }n++
+            }return [n,steps]}""")
+        assert result==[44,221] and not errors,errors
+    print('Offline Chromium',b.version,*result,'paths and ticks per width, reverse error < 1e-10, selector boundaries and timer, 1160 and 390 px')
+    b.close()

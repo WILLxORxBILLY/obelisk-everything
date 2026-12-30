@@ -48,3 +48,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Third installment
 
 [Report 03](03/REPORT-03.md) develops predictive repair, positive and closed realization, finite execution and transcript rates. [Appendix A](03/FAULTS.md) treats bounded faults, receipt costs, stochastic resonance and uncontrolled mixtures. [Updated evidence](03/LEDGER.md) · [Visual index](03/README.md).
+
+## Fourth installment
+
+[Report 04](04/REPORT-04.md) and its [completion appendix](04/COMPLETION.md) treat partial legal domains, shared preparation atoms, inverse declarations and released outcomes. The delayed-read equality case forces uniform preparation. [Evidence map](04/LEDGER.md) · [Visual index](04/README.md).
