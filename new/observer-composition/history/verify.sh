@@ -25,7 +25,8 @@ with tempfile.TemporaryDirectory() as d:
 PY
 (cd refs/origin && python3 -B ../../../boundary/native.py Respell.obl Transport.obl)
 (cd ../realize/peers/policy && python3 -B ../../../boundary/native.py Operational.obl)
-(cd proof && python3 -B ../../boundary/native.py Exterior.obl)
+python3 -B route.py
+(cd proof && python3 -B ../../boundary/native.py Exterior.obl Route.obl)
 bash fibre/verify.sh
 bash acquire/verify.sh
 (cd liftcounts && python3 -B audit.py)

@@ -76,6 +76,11 @@ proof/Exterior.lean
 'Exterior.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Exterior.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Exterior.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+proof/Route.lean
+'Route.loops' depends on axioms: [propext]
+'Route.mixed' does not depend on any axioms
+'Route.join' depends on axioms: [propext]
+'Route.recover' depends on axioms: [propext]
 proof/Split.lean
 'Split.distinguish' depends on axioms: [propext]
 'Split.anonymousCut' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -83,7 +88,10 @@ proof/Split.lean
 Respell.obl 28 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Transport.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Operational.obl 22 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+216651 tree comparisons passed including all pairs through three on four names.
+6516 routed successes. All swap states and all circuit columns passed.
 Exterior.obl 13 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Route.obl 14 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 'ExternalRecord.sameLast' depends on axioms: [propext]
 'ExternalRecord.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
 Rank 2 transition blocks 168 sampled codes 184
