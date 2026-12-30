@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+**[Report 06 · Joint answers](after/glue/README.md)** · [Population and certificate proofs](after/glue/LIFT.md)
+
 **[Report 05](after/exclusion/REPORT.md) · [Six-view explorer](after/exclusion/atlas.html) · [Proof and replay index](after/exclusion/README.md)**
 
 The report bounds how often black-box exclusion reductions must issue genuinely conflicting queries. It also gives a conditional linear lower bound across consecutive lengths of actual guarded lists. The explicit circuit hierarchy remains open.
