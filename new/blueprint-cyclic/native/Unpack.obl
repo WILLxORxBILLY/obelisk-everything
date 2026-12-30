@@ -1,0 +1,43 @@
+# Stage t, supplied letter, complete next code and proposed digit.
+model Unpack { case [t0a0x0d0,t0a0x0d1,t0a0x1d0,t0a0x1d1,t0a0y0d0,t0a0y0d1,t0a0z0d0,t0a0z0d1,t0a1x0d0,t0a1x0d1,t0a1x1d0,t0a1x1d1,t0a1y0d0,t0a1y0d1,t0a1z0d0,t0a1z0d1,t1a0x0d0,t1a0x0d1,t1a0x1d0,t1a0x1d1,t1a0y0d0,t1a0y0d1,t1a0y1d0,t1a0y1d1,t1a0z0d0,t1a0z0d1,t1a1x0d0,t1a1x0d1,t1a1x1d0,t1a1x1d1,t1a1y0d0,t1a1y0d1,t1a1y1d0,t1a1y1d1,t1a1z0d0,t1a1z0d1,t2a0x0d0,t2a0x0d1,t2a0x1d0,t2a0x1d1,t2a0x2d0,t2a0x2d1,t2a0y0d0,t2a0y0d1,t2a0y1d0,t2a0y1d1,t2a0z0d0,t2a0z0d1,t2a1x0d0,t2a1x0d1,t2a1x1d0,t2a1x1d1,t2a1x2d0,t2a1x2d1,t2a1y0d0,t2a1y0d1,t2a1y1d0,t2a1y1d1,t2a1z0d0,t2a1z0d1] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read first = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read mid = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read A = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read NY = [0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0]
+read NZ = [0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1]
+read hi = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0]
+read lo = [0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0]
+read D = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# Reject wrong endpoints and padding. The supplied domain has exactly the
+# allocated next codes, including z (a legal starting code, never a target).
+read late = other(unit,other(first,mid))
+read endpoint = change(other(unit,NZ),other(unit,other(A,NY)))
+read spare = other(change(first,lo),other(change(mid,change(NY,lo)),change(late,hi)))
+read padded = change(endpoint,change(spare,D))
+read legal = other(endpoint,padded)
+
+# Recover only on the accepted image. A zero output with legal=0 is inert.
+# For the first stage k=1 means y and k=2 means z. At stage one
+# positions 2 and 3 are y and z. At stage two 2,3 are both y and 4 is z.
+read isY = other(change(first,D),other(change(mid,change(lo,other(unit,D))),change(late,lo)))
+read isZ = other(change(first,lo),other(change(mid,change(lo,D)),change(late,hi)))
+read Y = change(legal,isY)
+read Z = change(legal,isZ)
+read C = change(legal,change(other(unit,first),change(D,other(unit,Z))))
+read disabled = change(A,Z)
+prove force(legal,1,disabled,0)
+prove force(padded,1,legal,0)
+prove force(endpoint,0,legal,0)
+prove force(legal,1,other(NY,A),0)
+prove force(legal,1,NZ,0)
+refute covers([first,mid,A,NY,NZ,hi,lo],legal)
+
+# Replay the forward interval split. Verify each recovered index.
+read newHi = change(late,Z)
+read newLo = other(change(Y,other(unit,first)),change(Z,other(unit,late)))
+read newD = other(C,other(change(Y,first),change(Z,mid)))
+prove force(legal,1,other(newHi,hi),0)
+prove force(legal,1,other(newLo,lo),0)
+prove force(legal,1,other(newD,D),0)

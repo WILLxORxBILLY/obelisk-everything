@@ -1,0 +1,23 @@
+# Every permitted input has its own action identity.
+# On x and y, ordinary A=0,1 reset to x and y. The external call E
+# resets z to x. Its independent input slot leaves ordinary slots free.
+model Separate { case [x0,x1,xe,y0,y1,ye,z0,z1,ze] }
+read unit = [1,1,1,1,1,1,1,1,1]
+read Y = [0,0,0,1,1,1,0,0,0]
+read Z = [0,0,0,0,0,0,1,1,1]
+read A = [0,1,0,0,1,0,0,1,0]
+read E = [0,0,1,0,0,1,0,0,1]
+read enabled = other(unit,other(E,Z))
+read flipY = change(enabled,other(Y,A))
+read flipZ = change(enabled,Z)
+read NY = other(Y,flipY)
+read NZ = other(Z,flipZ)
+read D = change(enabled,Y)
+prove force(enabled,1,other(NY,A),0)
+prove force(enabled,1,NZ,0)
+prove force(enabled,1,other(Z,E),0)
+prove force(enabled,1,other(Y,D),0)
+prove covers([enabled,E,A,NY,NZ,D],[Y,Z])
+refute covers([enabled,A,NY,NZ,D],[Y,Z])
+refute covers([enabled,E,A,NY,NZ],[Y,Z])
+refute covers([A,E],enabled)

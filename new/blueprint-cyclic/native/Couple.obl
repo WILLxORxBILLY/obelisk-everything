@@ -1,0 +1,36 @@
+# Four starts. Compare on b for an actor X and a separate target Y.
+# Reuse the same actor. Start from the fibre Y=0 or Y=1.
+model Couple {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(a,b)
+case actor = [z,z,a,a]
+case site = [b,c,b,c]
+w00 = turn(z,b)
+w01 = turn(z,c)
+w10 = turn(a,b)
+w11 = turn(a,c)
+case moved = [w00,w01,w10,w11]
+case returned = [turn(z,w00),turn(z,w01),turn(a,w10),turn(a,w11)]
+read X = compare(b,actor)
+read Y = compare(b,site)
+read Ynext = compare(b,moved)
+read Yback = compare(b,returned)
+read unit = compare(a,site)
+read parity = other(X,Ynext)
+read yesZero = change(other(unit,Y),X)
+read yesOne = change(Y,X)
+prove force(unit,1,other(Ynext,other(X,Y)),0)
+prove force(unit,1,other(Yback,Y),0)
+prove force(Y,0,X,"free")
+prove force(Y,1,X,"free")
+prove force(Y,0,Ynext,"free")
+prove force(Y,1,Ynext,"free")
+prove force(yesZero,1,Ynext,1)
+prove force(yesOne,1,Ynext,0)
+prove force(Y,0,parity,0)
+prove force(Y,1,parity,1)
+prove covers([X,Ynext],Yback)
+refute covers(Ynext,Yback)

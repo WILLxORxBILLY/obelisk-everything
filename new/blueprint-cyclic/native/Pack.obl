@@ -1,0 +1,37 @@
+# Stage t, old display, copy and supplied letter. No implicit action on z.
+model Pack { case [t0x0a0,t0x0a1,t0y0a0,t0y0a1,t0z0a0,t0z0a1,t1x0a0,t1x0a1,t1x1a0,t1x1a1,t1y0a0,t1y0a1,t1z0a0,t1z0a1,t2x0a0,t2x0a1,t2x1a0,t2x1a1,t2y0a0,t2y0a1,t2y1a0,t2y1a1,t2z0a0,t2z0a1] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read first = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read mid = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]
+read Y = [0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0]
+read Z = [0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1]
+read C = [0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,0]
+read A = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# Letter A resets to x or y, excluding z under letter one.
+# Gating both flips preserves the old display on a disabled row.
+read late = other(unit,other(first,mid))
+read disabled = change(Z,A)
+read enabled = other(unit,disabled)
+read flipY = change(enabled,other(Y,A))
+read flipZ = change(enabled,Z)
+read NY = other(Y,flipY)
+read NZ = other(Z,flipZ)
+prove force(disabled,1,Z,1)
+prove force(disabled,1,A,1)
+prove force(enabled,1,other(NY,A),0)
+prove force(enabled,1,NZ,0)
+refute covers([A],enabled)
+refute covers([enabled,A],[flipY,flipZ])
+prove covers([A,Y,Z],[enabled,flipY,flipZ])
+
+# Index k enumerates source copies x then y then z.
+# Dividing k by two gives (hi,lo). Its low bit D is the receipt.
+# A disabled row has padded zeros for the indices, with enabled=0.
+read hi = change(enabled,change(Z,late))
+read lo = change(enabled,other(change(Y,other(unit,first)),change(Z,other(unit,late))))
+read D = change(enabled,other(C,other(change(Y,first),change(Z,mid))))
+prove covers([enabled,first,mid,A,NY,NZ,hi,lo,D],[Y,Z,C])
+refute covers([enabled,first,mid,A,NY,NZ,hi,lo],[Y,Z,C])
+refute covers([enabled,first,mid,A,NY,NZ,hi,lo,flipY,flipZ],C)
+refute covers([enabled,A,NY,NZ,hi,lo,D],[Y,Z,C])
