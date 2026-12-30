@@ -21,3 +21,7 @@ Replay with the [pinned Lean and mathlib](../../INDEX.md) and the earlier Local 
 ## 6. Consistency test on a different promise
 
 [Visible histories](history/README.md) give an explicit synthetic model with **every** finite cap $c\ge2$. The allowed questions include all ordinary polynomial-time questions. Comparing two histories determines the earlier answer, while the longest histories on a list share one unseen color. The construction has no supplied polynomial witness for the next symbol. It tests the logic of the proposed inference. It is not a counterexample for promised CNFs.
+
+## 7–8. Every panel that misses a cube
+
+[One fixed output](SWITCH.md) strengthens the order theorem to a single bit even for panels above the optimal cap. It uses the one-bit ambiguity premise and an independently verified infinite Ramsey lemma.
