@@ -1,0 +1,20 @@
+# What can change while every profile stays fixed?
+
+**Latest result** · [One integer controls both stars](Directed.md). A reversal on just one star is impossible at every length. The only remaining failure would reverse all eight signs. A [shortest example for a weaker record](Interleave.lean) matches five full histories and differs on the sixth by HHEF versus EFHH. Six versus seven with full order is open.
+
+**Only one six-history shape remains.** [The six-leaf star fails](Star.md). Two words of lengths 27 and 25 give identical ordered lists and opposite signs on every token. [Equal-length loops](Clock.md) show that knowing the exact length still fails. Under independent full-support sampling the hidden sign becomes asymptotically fair. Together with [the earlier enumeration](Six.md) and [two further exclusions](Runs.md), this eliminates 376,180 of 376,740 six-pair banks. The remaining 560 are all two disjoint three-leaf stars. [Unrestricted search](Directed.md) excludes combined length through 32 there. [Stages](Stages.md) excludes unlimited compositions of short factorizations. Even [all original seeds](Six.md#even-the-eight-seed-histories-can-fail-together) can fail together. [Lean](Star.lean) · [Direct replay](logs/star.txt).
+
+**Synchronization** · [Three histories recover their own common order](Triangle.md). Run the same word on two positive partners and their product. Each reported name heads two of the three remaining lists. This recovers their joint positive sequence without timestamps or links between occurrences. In the duplicated-tree family below, three separate target histories are necessary and sufficient for the hidden bit conditional on the one-probe answers. Without those answers the eight-site minimum is six or seven.
+
+**Hidden response** · [Recovering hidden history](Listening.md). On a tree with one duplicated edge and a multiple of four sites (at least eight), the joint names of positive firings recover the missing response bit exactly when some membership class of watched sites has odd size. Two intersecting targets suffice. Even every intermediate old profile can fail. On eight names the streaming test needs 16 states and the shortest competing orders cost [12 turns each](Cost.md). The two-target bound assumes shared occurrences are identified.
+
+**Order** · [What swapping two blocks reveals](Swap.md). Equal old actions can conceal a difference from every single added probe while two probes expose the order. The closed-run bit determines when swaps reach beyond the identity-block case.
+
+**One word can realize an entire linear table of hidden changes.** Give a finite connected binary comparison table, use the formal leaf parities V, and allow all words of the starting turns. Let P be the comparison profiles, R the silent parities and H the translations in R preserving the positively attainable set. The kernel of the action on P is exactly Hom(P,H). The extra marking problem instead sees R/H. [Proof](Kernel.md) · [Lean](Kernel.lean) · [Graph and theorem ledger](Ledger.md)
+
+* [Memory and frequency](Questions.md). On a four-name star, sixteen words all act identically on profiles. Four bits identify their firing tables. Every individual linear test on every target can be fair under two different laws. Two questions expose the difference.
+* [Order](Order.md). A single missing relation can coexist with complete rigidity of the order of positive pairs. The reversal graph has rank at most dim R + dim H.
+* [Crossings and closed runs](Crossings.md). Invariant firing parity is governed by H. A closed profile can carry the common extra bit only outside the positively attained targets.
+* [Limit of unification](Interfaces.md). A reciprocal history used as its own probe cannot implement even one visible fixed actor that becomes active after silence under the stated correspondence.
+
+These are statements about available words and specified answers. They impose no rule selecting, executing, weighting or continuing a word. [Replay and limitations](Replay.md) · [Latest combined proof log](logs/lean-oriented.txt) · [Open problems](Frontier.md)
