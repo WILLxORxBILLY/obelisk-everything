@@ -1,0 +1,15 @@
+
+running 2 tests
+test two_site::connected_cost_witness ... control cell 0: Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
+control cell 1: Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
+control cell 2: Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
+control cell 3: Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
+ok
+test two_site::connected_four_cells ... sites 0,1 = 00  Answer { yes: Total { count: 132861, mass: 11136787200 }, no: Total { count: 398580, mass: 32452358400 } }  parity=1  support=true  Force=Both
+sites 0,1 = 10  Answer { yes: Total { count: 132860, mass: 10897286400 }, no: Total { count: 398581, mass: 32691859200 } }  parity=0  support=true  Force=Both
+sites 0,1 = 01  Answer { yes: Total { count: 132860, mass: 10897286400 }, no: Total { count: 398581, mass: 32691859200 } }  parity=0  support=true  Force=Both
+sites 0,1 = 11  Answer { yes: Total { count: 132860, mass: 10657785600 }, no: Total { count: 398581, mass: 32931360000 } }  parity=0  support=true  Force=Both
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.20s
+

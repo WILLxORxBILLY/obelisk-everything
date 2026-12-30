@@ -173,15 +173,4 @@ fn arbitrarily_many_independent_pairs() {
     );
 }
 
-#[test]
-fn connected_cost_witness() {
-    // This measures the current implementation, not a lower bound on the problem.
-    let mut r = Wide::new(2, 2);
-    for n in 1..=12u64 {
-        r.draw(&[0], &[1, n, 1]);
-    }
-    let (a, s) = r.inspect(&[(0, false), (1, false)]);
-    assert_eq!(a.force(), Force::Both);
-    assert_eq!(s.peak_states, 4096);
-    println!("connected stress control: 12 profiles, 2 sites, {s:?}");
-}
+mod two_site;
