@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+For the full-cube question, start with the [sharp width and cost order](WIDTH.md), then the [one-bit list criterion](LISTS.md). [New commits and verification](RECEIPTS.md).
+
 The ceiling $2^{s+w}$ reaches the number of rows at $s+w=n$. A different obstruction still constrains the **simultaneous** production of output bits even at $s>n$. It uses the same [affine bank and shared products](../ALGORITHM.md).
 
 ## Independent parities

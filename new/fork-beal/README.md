@@ -6,6 +6,8 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 
 [Verification index](INDEX.md) · [Unedited certificates](standard/README.md#unedited-native-certificates) · [Source audit](PROVENANCE.md) · [Gap to the uniform problem](GAP.md) · [Branch receipts](RECEIPTS.md)
 
+**After rank saturation** the [full-record theorem](after/WIDTH.md) works up to the last possible width. For the original question on all input lengths, the [fixed tuple criterion](after/LISTS.md) shows precisely what remains open. [Continuation receipts](after/RECEIPTS.md)
+
 ## Two different costs
 
 [Protecting outputs while acquiring another bit](PROTECTED.md) proves the reduced-denominator lower bound directly from an arbitrary shared program. For independent conjunctions and requested XOR rows, every used block of length $m$ costs $(m-1)_+$ once. Recovering answers after a free external decoding is a different optimization. In particular, actually computing a panel of parities may cost more than exposing a record of the same rank.
