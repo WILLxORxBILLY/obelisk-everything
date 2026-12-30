@@ -1,0 +1,64 @@
+model Fibre {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(a,b)
+ac = other(a,c)
+bc = other(b,c)
+abc = other(a,bc)
+ad = other(a,d)
+bd = other(b,d)
+abd = other(a,bd)
+cd = other(c,d)
+acd = other(a,cd)
+bcd = other(b,cd)
+abcd = other(a,bcd)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read zero = other(compare(a,start),compare(a,start))
+case last = [produce(c,produce(a,produce(a,z))),produce(c,produce(a,produce(a,a))),produce(c,produce(a,produce(a,b))),produce(c,produce(a,produce(a,ab))),produce(c,produce(a,produce(a,c))),produce(c,produce(a,produce(a,ac))),produce(c,produce(a,produce(a,bc))),produce(c,produce(a,produce(a,abc))),produce(c,produce(a,produce(a,d))),produce(c,produce(a,produce(a,ad))),produce(c,produce(a,produce(a,bd))),produce(c,produce(a,produce(a,abd))),produce(c,produce(a,produce(a,cd))),produce(c,produce(a,produce(a,acd))),produce(c,produce(a,produce(a,bcd))),produce(c,produce(a,produce(a,abcd)))]
+case mid = [produce(a,produce(c,produce(a,z))),produce(a,produce(c,produce(a,a))),produce(a,produce(c,produce(a,b))),produce(a,produce(c,produce(a,ab))),produce(a,produce(c,produce(a,c))),produce(a,produce(c,produce(a,ac))),produce(a,produce(c,produce(a,bc))),produce(a,produce(c,produce(a,abc))),produce(a,produce(c,produce(a,d))),produce(a,produce(c,produce(a,ad))),produce(a,produce(c,produce(a,bd))),produce(a,produce(c,produce(a,abd))),produce(a,produce(c,produce(a,cd))),produce(a,produce(c,produce(a,acd))),produce(a,produce(c,produce(a,bcd))),produce(a,produce(c,produce(a,abcd)))]
+case first = [produce(a,produce(a,produce(c,z))),produce(a,produce(a,produce(c,a))),produce(a,produce(a,produce(c,b))),produce(a,produce(a,produce(c,ab))),produce(a,produce(a,produce(c,c))),produce(a,produce(a,produce(c,ac))),produce(a,produce(a,produce(c,bc))),produce(a,produce(a,produce(c,abc))),produce(a,produce(a,produce(c,d))),produce(a,produce(a,produce(c,ad))),produce(a,produce(a,produce(c,bd))),produce(a,produce(a,produce(c,abd))),produce(a,produce(a,produce(c,cd))),produce(a,produce(a,produce(c,acd))),produce(a,produce(a,produce(c,bcd))),produce(a,produce(a,produce(c,abcd)))]
+prove force(zero,0,other(compare(a,last),compare(a,mid)),0)
+prove force(zero,0,other(compare(a,last),compare(a,first)),0)
+prove force(zero,0,other(compare(b,last),compare(b,mid)),0)
+prove force(zero,0,other(compare(b,last),compare(b,first)),0)
+prove force(zero,0,other(compare(c,last),compare(c,mid)),0)
+prove force(zero,0,other(compare(c,last),compare(c,first)),0)
+prove force(zero,0,other(compare(d,last),compare(d,mid)),0)
+prove force(zero,0,other(compare(d,last),compare(d,first)),0)
+case aa = [produce(a,produce(a,z)),produce(a,produce(a,a)),produce(a,produce(a,b)),produce(a,produce(a,ab)),produce(a,produce(a,c)),produce(a,produce(a,ac)),produce(a,produce(a,bc)),produce(a,produce(a,abc)),produce(a,produce(a,d)),produce(a,produce(a,ad)),produce(a,produce(a,bd)),produce(a,produce(a,abd)),produce(a,produce(a,cd)),produce(a,produce(a,acd)),produce(a,produce(a,bcd)),produce(a,produce(a,abcd))]
+case undo = [turn(a,turn(a,z)),turn(a,turn(a,a)),turn(a,turn(a,b)),turn(a,turn(a,ab)),turn(a,turn(a,c)),turn(a,turn(a,ac)),turn(a,turn(a,bc)),turn(a,turn(a,abc)),turn(a,turn(a,d)),turn(a,turn(a,ad)),turn(a,turn(a,bd)),turn(a,turn(a,abd)),turn(a,turn(a,cd)),turn(a,turn(a,acd)),turn(a,turn(a,bcd)),turn(a,turn(a,abcd))]
+refute force(zero,0,other(compare(b,start),compare(b,aa)),0)
+prove force(zero,0,other(compare(b,start),compare(b,undo)),0)
+case p0 = [c,a,a]
+read u0 = compare(d,p0)
+case p1 = [a,c,a]
+read u1 = compare(d,p1)
+case p2 = [a,a,c]
+read u2 = compare(d,p2)
+read parity = other(u0,other(u1,u2))
+refute covers([parity],u0)
+refute covers([u0],u1)
+prove covers([u0,u1],u2)
+prove force(parity,1,change(u0,u1),0)
+prove force(u0,1,u1,0)
+refute force(u0,0,u1,1)
+case begin = [produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,z)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,a)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,b)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,ab)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,c)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,ac)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,bc)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,abc)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,d)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,ad)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,bd)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,abd)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,cd)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,acd)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,bcd)))))),produce(bd,produce(cd,produce(bc,produce(ab,produce(a,produce(b,abcd))))))]
+read select = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(a,begin),zero),0)
+prove force(zero,0,other(compare(b,begin),select),0)
+prove force(zero,0,other(compare(c,begin),zero),0)
+prove force(zero,0,other(compare(d,begin),zero),0)
+case loops = [produce(abcd,produce(d,produce(abc,produce(ab,produce(a,produce(b,a)))))),produce(abcd,produce(d,produce(abc,produce(bd,produce(cd,produce(bc,a))))))]
+read none = [0,0]
+prove force(none,0,compare(a,loops),0)
+prove force(none,0,compare(b,loops),1)
+prove force(none,0,compare(c,loops),0)
+prove force(none,0,compare(d,loops),0)
+case name = [b,bc]
+refute covers([compare(b,loops)],compare(d,name))
+read j = [0,0,1,1]
+read k = [0,1,0,1]
+prove force(j,1,other(other(j,k),k),1)
+prove force(j,0,other(other(j,k),k),0)
