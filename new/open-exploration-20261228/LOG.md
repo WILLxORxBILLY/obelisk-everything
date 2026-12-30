@@ -328,3 +328,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 72 · The 10:47 prime obstruction and a decoder at the parity bound
 
 [Ordinary moments](beal/prime/README.md). Reconstruct the triangular bound with p≥5, p ∤ m, 0<m<p(p−1)/2, and the additional-power argument at smaller odd primes. Preserve the different log condition for periodic competitors. The 7 versus 15 discrepancy is 48/7. A [moments-only decoder](beal/prime/Decoder.py) works at the parity exclusion itself, including even rivals, by centering and searching the binomial scale. [Lean](beal/prime/Moments.lean) checks the arithmetic implication and small sharp witnesses. [Checks](beal/prime/replay.log).
+
+## 73 · Native replay and independent controls
+
+[Native checks](beal/Native.md). All 256 two-pair actor-input outcomes evaluated natively. The resulting 15-plane table gives the exact (3,0,24,64)/91 length certificate, checked in [Lean](beal/Count.lean). All 28 new native judgments passed and were individually reversed. Rechecked the separate pickup QuarterTurn and B16SevenAll sources. The archived B16-decoder Boolean derive mismatch is reproducible, and a lossless 18-bit recoding passes with bidirectional coverage. [Full replay](beal/replay.log) · [Study index](beal/README.md).

@@ -1,0 +1,15 @@
+# Four pairs of possibilities. Encoded integer readings checked by Native.py.
+model Moments { case [a7,b15,a5,b4,a2,b4tie,again7,repeat14] }
+read kind = [0,0,1,1,2,2,3,3]
+read earlier = [0,0,0,0,0,0,0,0]
+# The last ordinary mean times 7,5,2,7 respectively.
+read last = [184820,184772,354,360,113077,113293,184820,184820]
+read wanted = [1,0,1,0,1,0,1,0]
+read allowed = [1,1,1,1,1,1,0,0]
+read promisedTarget = [1,0,1,0,1,0,0,0]
+refute covers([kind,earlier],promisedTarget)
+prove covers([kind,earlier,last],promisedTarget)
+refute covers([kind,earlier,last],wanted)
+prove force(kind,3,wanted,"free")
+prove force(last,184772,wanted,0)
+prove force(last,184820,wanted,"free")

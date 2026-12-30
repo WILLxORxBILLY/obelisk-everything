@@ -1,0 +1,29 @@
+# Four actor choices, each on all four hidden inputs (0,a,b,a+b).
+model Loss {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(a,b)
+case before = [z,a,b,c,z,a,b,c,z,a,b,c,z,a,b,c]
+case after = [turn(z,z),turn(z,a),turn(z,b),turn(z,c),turn(a,z),turn(a,a),turn(a,b),turn(a,c),turn(b,z),turn(b,a),turn(b,b),turn(b,c),turn(c,z),turn(c,a),turn(c,b),turn(c,c)]
+read actor = [0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3]
+read target = compare(a,before)
+read hidden = compare(b,before)
+read kept = compare(a,after)
+read extra = compare(b,after)
+read prior = [target,hidden]
+read now = [kept,extra]
+read traced = [actor,kept,extra]
+prove covers(traced,prior)
+refute covers(now,prior)
+refute covers([actor,kept],target)
+refute covers([actor,kept,hidden],target)
+# Class code 2*actor+kept, audited against raw probe outcomes by Native.py.
+read code = [0,0,1,1,2,2,3,3,4,5,5,4,6,7,6,7]
+prove covers([actor,kept],code)
+prove covers(code,[actor,kept])
+prove force(code,0,target,0)
+prove force(code,3,target,1)
+prove force(code,4,target,"free")
+prove force(code,7,target,"free")

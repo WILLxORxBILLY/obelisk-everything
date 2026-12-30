@@ -1,0 +1,17 @@
+# Phase of the minimal binary persistence-two orbit.
+model Phase { case [p0,p1,p2,p3] }
+read a = [0,0,1,1]
+read b = [0,1,1,0]
+read c = [1,1,0,0]
+read d = [1,0,0,1]
+read id = [0,1,2,3]
+prove force(a,0,b,"free")
+prove force(a,1,b,"free")
+refute covers(a,b)
+refute covers(b,c)
+prove covers([a,b],id)
+prove covers([b,c],id)
+prove covers([a,b],[c,d])
+prove derive([a,b],c)
+prove force(a,0,c,1)
+prove force(a,1,c,0)
