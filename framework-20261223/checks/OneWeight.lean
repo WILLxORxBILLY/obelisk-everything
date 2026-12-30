@@ -207,7 +207,65 @@ theorem one_weight [Fintype ι] [DecidableEq ι] (μ : ι → W.V) (w : ι → A
     show weight W μ w b u + weight W μ w b v + b (mn W μ u) (mn W μ v) = (∑ i, (count i u + count i v) • (w i + c (μ i))) - c (W.add (mn W μ u) (mn W μ v))
     rw [iu, iv, hc _ _ lu.2 ⟨lu.1, lv.1, o⟩]
     simp only [add_nsmul, Finset.sum_add_distrib, names]; abel
+/-! ## Any start, charged or not (the Maldacena session's repair, Dec 30)
+Step 130 lets the start hold items of any charge. Add one meaning that is silent to all and charged. Then every meaning m has a charged companion with the same comparisons: m itself if m is
+charged, and m with the silent one if not. Two others have companions that add up to the companion of their sum. So nothing changes in what fires, and `one_weight` holds. -/
+/-- the frame with one more meaning, silent to all and charged -/
+def wider : Frame where
+  V := W.V × Bool
+  add x y := (W.add x.1 y.1, xor x.2 y.2)
+  B x y := W.B x.1 y.1
+  q x := xor (W.q x.1) x.2
+  assoc a b c := by simp [W.assoc]
+  comm a b := by simp [W.comm a.1, Bool.xor_comm a.2]
+  back a b := by simp [W.back]
+  Bsymm x y := W.Bsymm _ _
+  Badd x y w := W.Badd _ _ _
+  Bself x := W.Bself _
+  charge x y := by simp only [W.charge]; cases W.q x.1 <;> cases W.q y.1 <;> cases W.B x.1 y.1 <;> cases x.2 <;> cases y.2 <;> rfl
+def up (m : W.V) : (wider W).V := (m, !W.q m)
+theorem up_q (m : W.V) : (wider W).q (up W m) = true := by show xor (W.q m) (!W.q m) = true; cases W.q m <;> rfl
+theorem up_add (p r : W.V) (o : W.B p r = true) : (wider W).add (up W p) (up W r) = up W (W.add p r) := by
+  show (W.add p r, xor (!W.q p) (!W.q r)) = (W.add p r, !W.q (W.add p r)); rw [W.charge, o]; cases W.q p <;> cases W.q r <;> rfl
+/-- every turn keeps b up to names, the turns by uncharged items too -/
+def SinglesNoneAny (b : W.V → W.V → A) : Prop := ∀ a, ∃ c : W.V → A, ∀ p r, W.B p r = true → b (turn W a p) (turn W a r) = b p r + names W c p r
+/-- joined by a run of other pairs, whatever the charges -/
+inductive Joined : W.V → W.V → Prop
+  | here (p : W.V) : Joined p p
+  | step (p r s : W.V) : Joined p r → W.B r s = true → Joined p s
+theorem up_joined {p m : W.V} (l : Joined W p m) : Linked (wider W) (up W p) (up W m) := by
+  induction l with
+  | here => exact .here _
+  | step r s _ o ih => exact .step _ (up W r) _ ih (up_q W s) o
+/-- **3. One weight, for any start.** As `one_weight`, with start items of any charge: any finite set of start items that hang together. -/
+theorem one_weight_any [Fintype ι] [DecidableEq ι] (μ : ι → W.V) (w : ι → A) (b : W.V → W.V → A) (h : SinglesNoneAny W b) (p : W.V) (st : ∀ i, Joined W p (μ i)) :
+    ∃ c : W.V → A, ∀ d, Made W μ d → weight W μ w b d = (∑ i, count i d • (w i + c (μ i))) - c (mn W μ d) := by
+  haveI : Fintype (wider W).V := inferInstanceAs (Fintype (W.V × Bool))
+  haveI : DecidableEq (wider W).V := inferInstanceAs (DecidableEq (W.V × Bool))
+  let b' : (wider W).V → (wider W).V → A := fun x y => b x.1 y.1
+  have h' : SinglesNone (wider W) b' := by
+    intro a _; obtain ⟨c, hc⟩ := h a.1
+    have t : ∀ x : (wider W).V, (turn (wider W) a x).1 = turn W a.1 x.1 := fun x => by
+      unfold turn; show (if W.B x.1 a.1 = true then ((W.add x.1 a.1, xor x.2 a.2) : W.V × Bool) else x).1 = _; split_ifs <;> rfl
+    refine ⟨fun x => c x.1, fun x y f => ?_⟩
+    show b (turn (wider W) a x).1 (turn (wider W) a y).1 = _; rw [t, t, hc _ _ f.2.2]; rfl
+  obtain ⟨c, hc⟩ := one_weight (wider W) (fun i => up W (μ i)) w b' h' (up W p) (up_q W p) fun i => ⟨up_q W _, up_joined W (st i)⟩
+  have m1 : ∀ d, Made W μ d → mn (wider W) (fun i => up W (μ i)) d = up W (mn W μ d) := by
+    intro d m; induction m with
+    | start i => rfl
+    | fire u v _ _ o iu iv => show (wider W).add _ _ = _; rw [iu, iv, up_add W _ _ o]; rfl
+  have m2 : ∀ d, Made W μ d → Made (wider W) (fun i => up W (μ i)) d := by
+    intro d m; induction m with
+    | start i => exact .start i
+    | fire u v mu mv o iu iv => exact .fire u v iu iv (by rw [m1 u mu, m1 v mv]; exact o)
+  have m3 : ∀ d, Made W μ d → weight (wider W) (fun i => up W (μ i)) w b' d = weight W μ w b d := by
+    intro d m; induction m with
+    | start i => rfl
+    | fire u v mu mv _ iu iv => show _ + _ + b' _ _ = _ + _ + b _ _; rw [iu, iv, m1 u mu, m1 v mv]; rfl
+  refine ⟨fun m => c (up W m), fun d m => ?_⟩
+  rw [← m3 d m, hc d (m2 d m), m1 d m]
 end Forced
 end OneWeight
 #print axioms OneWeight.only_names
 #print axioms OneWeight.one_weight
+#print axioms OneWeight.one_weight_any

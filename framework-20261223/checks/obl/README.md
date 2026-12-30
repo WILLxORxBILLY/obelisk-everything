@@ -58,6 +58,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `50a_all_the_way_round.obl` | Step 126 (added Dec 29): on all 42 ways to take one of the eight things of one pair and turn it four times by another, the meaning and the sign are back, and the only thing that moved is that a start item is now made. 4 judgments; each one flipped is rejected. |
 | `51a_counts_and_sign.obl` | Step 128 (added Dec 29): on all 90 made things at most three deep from one x and one y, swapping the two makers changes the sign and no count; how often a start item went in is told by the meaning if counted by twos, and not beyond; the counts do not give the sign. 7 judgments; each one flipped is rejected. |
 | `52a_neither_sign.obl` | Step 138 (added Dec 30): on all 64 records reached from one x and one y in at most three acts, one act at a time: what is there has more of one sign than the start just when what is ready has more of the other; and along the way a sign can be ahead. 8 judgments; each one flipped is rejected. |
+| `53a_what_keeps_a_lead.obl` | Step 142 (added Dec 30): all 24 firings on one pair, by meanings and signs: the two orders always make opposite signs; the sign of what is made is told by the two meanings and both signs together, and by no less. 6 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 
