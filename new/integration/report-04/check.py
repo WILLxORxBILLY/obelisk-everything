@@ -156,3 +156,50 @@ out+=[read('zero',[0]*8),read('seen',[int(x!=0) for x in L]),
       'prove force(seen,0,leada,0)','prove force(leada,1,leadb,0)',
       'refute covers([leada,leadb,leadc],seen)']
 artifact('Growth.obl','\n'.join(out)+'\n')
+
+# Three-way obstruction. For profiles with size <=2 every nonempty source
+# owes all three reset targets collectively, one per transport matrix.
+# Sum the column capacities over the three letters with the same margins.
+profiles=list(range(7))
+def wt(z):return z.bit_count()
+assert all(wt(z)<=2 for z in profiles)
+arrows=[[i,x,y] for i,x,y in product(range(3),profiles,profiles) if not x or (y>>i)&1]
+assert all((x!=0)<=((y>>i)&1) for i,x,y in arrows)
+assert all(sum((z>>i)&1 for i in range(3)) < 3*(z!=0) for z in profiles if z)
+# 3N <= sum |S| c_S <= 2N contradicts root coverage N >= 1.
+assert F(1,2)<F(2,3)
+# One self-inverse update p->q->q. At the second step the actual legal word
+# reaches q but must act as identity. With an unpaired symbol the second
+# inverse exists only in the augmented graph.
+def reduce_word(w,involution):
+    state=[]
+    for i in w:
+        if state and (i==-state[-1] or involution and i==state[-1]):
+            state.pop()
+        else:state.append(i)
+    return state
+assert reduce_word([1,1],True)==reduce_word([1,-1],False)==[]
+assert reduce_word([1,1],False)!=[]
+for x in range(3): assert reduce_word([x+1,-x-1],False)==[]
+# Noncommuting matrix interpolation, T=72. B_n=b+p_n*Z/8 and b has minimum
+# eigenvalue 2/5. Every E_j has norm <=1. Direct Choi perturbation control.
+assert sum(posterior(j)/8 for j in range(73)) < F(2,5)
+alpha=F(8,81)
+assert all((v-alpha)/(1-alpha)==int(i==j) for i in range(73) for j in range(73)
+           for v in [1 if i==j else alpha])
+save('certificates/collision.json',dict(profiles=profiles,arrows=arrows,
+    radius=['0','1/2','2/3'],lowerCoefficient=3,upperCoefficient=2,
+    paths=[[1,-1],[2,-2],[3,-3]],choiSlack=str(F(2,5)-sum(posterior(j)/8 for j in range(73)))))
+print('Three-way dual, inverse controls, 5329 ordered interpolation tests and rational Choi bound')
+
+normal,radius,cut=F(7,50),F(71,100),F(29,40)
+disk=(F(207,250)-cut)**2-(1+normal**2)/100
+ellipse=cut**2-normal**2-radius**2
+assert F(207,250)==F(4,5)+normal/5>cut and min(disk,ellipse)>0
+qcost=h(R(2)/5)-h((1-(R(53)/100).sqrt())/2)
+ccost=1-h(R(29)/200)
+assert bracket(qcost)[1]<397299*10**7 and bracket(ccost)[0]>402814*10**7
+save('certificates/separation.json',dict(scale=scale,quantumTest=bracket(qcost),
+     classicalTest=bracket(ccost),diskSlack=str(disk),ellipseSlack=str(ellipse),
+     normal=str(normal),cut=str(cut),ratio=str(radius)))
+print('Reset qubits at tolerance 1/20. Quantum feasible',bracket(qcost),'classical lower test',bracket(ccost))

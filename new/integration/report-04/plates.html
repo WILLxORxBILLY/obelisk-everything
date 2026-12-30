@@ -1,0 +1,102 @@
+<section id="orbit">
+<small>01 &nbsp; / &nbsp; Reversible growth &nbsp; · &nbsp; one-way transition</small>
+<h1>How much memory does a lost distinction cost?</h1>
+<p>One command takes p to q, then keeps q forever. A single decoder must give A at the start and B after every update. Choose the terminal states and an exact clock horizon. No clock reading leaves the device.</p>
+<div class="pair">
+<article class="card">
+<div class="row"><h3>Classical and quantum minima</h3><select id="support" aria-label="Output pair"><option value="mixed">Mixed · full support</option><option value="pure">Pure · squared overlap ½</option></select></div>
+<div id="orbitPlot"></div>
+<div class="row"><span class="key">Quantum dimension</span><span class="key" style="--c:#bb4c25">Classical states</span></div>
+<div class="row gap4"><label for="plane">Horizon T</label><input type="range" min="0" max="6" value="5" id="plane" class="grow"><output id="planeN"></output></div>
+<div class="readout" id="minima"></div>
+<p>Only the seven marked horizons are priced here. The mixed pair has Bloch vectors Z/2 and X/2. For Z and X the pure states have squared overlap ½. An event vanishes at B and survives at A.</p>
+</article>
+<article class="card">
+<small>Positive output test &nbsp; / &nbsp; exact difference counts</small><h3>Can the clock realize the pair?</h3>
+<div id="wheel"></div>
+<div class="row gap4"><label for="step4">Stop n</label><input type="range" min="0" max="72" value="7" id="step4" class="grow"><output id="time4"></output></div>
+<div class="readout" id="state4"></div>
+<p>The clock starts uniformly over d coordinates. A step adds the indicated eigenphases. Every nonzero ordered difference occurs once. A test of the initial ray is made only upon stopping.</p>
+</article>
+</div>
+<div class="pair">
+<article class="card">
+<small>Infinite conditioned control &nbsp; / &nbsp; positive exposure</small><h3>Why full support alone is insufficient</h3>
+<div id="keepPlot"></div>
+<div class="row gap4"><label for="keep4">Keeps</label><input id="keep4" class="grow" type="range" min="0" max="24" value="6"><output id="nKeep"></output></div>
+<div class="readout" id="law4"></div>
+<p>Two separate stop requests in separate experiments. Terminal noise changes the exact quantum order from linear to square root. Each classical order is linear.</p>
+</article>
+<article class="card">
+<small>Positive error &nbsp; / &nbsp; dimension orders below threshold</small><h3>Which clocks can return?</h3>
+<table class="comparison"><thead><tr><th>One-way pair</th><th>Classical</th><th>Quantum</th></tr></thead><tbody><tr><td>Mixed, exact</td><td>T + 1</td><td>~ √T</td></tr><tr><td>Pure, exact</td><td>T + 1</td><td>T + 1</td></tr><tr><td>Either, fixed ε</td><td>Θ(log² T / log log T)</td><td>Θ(log T)</td></tr></tbody></table>
+<h3>Test the five-cycle mixture</h3>
+<div class="row gap4"><label for="prime4">Time</label><input id="prime4" type="range" min="1" max="7428" value="323" class="grow"><output id="pn4"></output></div>
+<div class="row gap4" id="primeList"></div>
+<div class="readout" id="primeErr"></div>
+<p>Pick a cycle uniformly at preparation. Return A on its zero position and B elsewhere. Through T = 7,428 at most two primes divide the time. The construction has 119 states. Error is in units of the distance γ between A and B. A constant midpoint suffices from ε = γ/2.</p>
+</article>
+</div>
+</section>
+<section id="overwrite">
+<small>02 &nbsp; / &nbsp; Strongly connected controls</small>
+<h2>Reset commands make the loss recur</h2>
+<p>Both letters are always legal and set the vertex to their bit. An optional hold is promised only at 0. A terminal availability report asks about the current vertex. Below the error threshold each required report forces fresh information into a closed register.</p>
+<div class="pair">
+<article class="card">
+<div class="row"><h3>Exact dimension exponent</h3><select id="policy4" aria-label="Availability contract"><option value="noisy">Noisy report</option><option value="sharp">Sharp report</option><option value="none">Promise only</option></select></div>
+<div id="ratePlot"></div>
+<div class="row gap4"><label for="p4">Noise p</label><input id="p4" type="range" class="grow" min="0" max="64" value="16"><output id="p4value"></output></div>
+<div class="row gap4"><label for="e4">Error ε</label><input id="e4" type="range" class="grow" min="0" max="64" value="8"><output id="e4value"></output></div>
+<div id="rateTag" class="readout"></div>
+<p>For a required report the optimal cost is 1 − h₂(min{p + ε, ½}) bits per update. This holds for both mixed classical and quantum devices. A promise by itself requires one state.</p>
+</article>
+<article class="card">
+<small>Fixed example &nbsp; / &nbsp; p = ⅛ &nbsp; · &nbsp; ε = 0</small><h3>Recycle three bits and retain four</h3>
+<div id="syndrome"></div>
+<div class="row gap4"><label for="word4">Word</label><input type="range" min="0" max="127" id="word4" value="43" class="grow"><output id="word4value"></output></div>
+<div class="row gap4"><label for="seed4">Seed</label><input type="range" min="0" max="7" id="seed4" value="5" class="grow"><output id="seed4value"></output></div>
+<div class="row gap4"><label for="shift4">Rotation</label><input type="range" min="0" max="6" id="shift4" value="2" class="grow"><output id="shift4value"></output></div>
+<div id="seedTag" class="readout"></div>
+<p>Every position is wrong for 7 of 56 starting pairs. Every fixed word permutes the eight seeds at each rotation. This finite code uses 4/7 bits per reset plus initialization and clock costs. Larger blocks approach the optimum.</p>
+</article>
+</div>
+<div class="pair">
+<article class="card">
+<small>Noncommuting reset &nbsp; / &nbsp; trace error 1/20</small>
+<h3>A qubit separates the two rates</h3>
+<div id="lens4"></div>
+<div class="row gap4"><label for="zoom4">Scale</label><select id="zoom4"><option value="full">Positive sign</option><option value="detail">Separation detail</option></select></div>
+<p>Allowed stops lie in the disk around (1/5, 4/5). The other sign reflects z. The line 7x/50 + z = 29/40 separates the disk from every pair with classical contrast z/√(1 − x²) at most 71/100.</p>
+</article>
+<article class="card">
+<small>Last reset only &nbsp; / &nbsp; bits per command</small>
+<h3>Disjoint rate certificates</h3>
+<div id="bands4"></div>
+<div class="readout" id="gap4"></div>
+<p>For every positive error below 2/5 the quantum exponent is strictly smaller. Both exact variational formulas are in chapter 08. The quantum test at (1/5, 7/10) and the classical lower test need no numerical optimizer.</p>
+<p>The next section uses a different experiment. A common command there must preserve orthogonality of the two incoming origins.</p>
+</article></div>
+</section>
+<section id="price4">
+<small>03 &nbsp; / &nbsp; Hidden predecessor &nbsp; · &nbsp; unrestricted dimensions</small>
+<h2>Equality forces the entire unused bit</h2>
+<p>The row consists of the predecessor and the used sign. The terminal decoder sees neither that label nor the command history. At signed price −1, the cost C minus unused information η can equal Δ only when every row retains one whole unused bit.</p>
+<div class="pair">
+<article class="card">
+<h3>One exposed point in the closed region</h3><div id="pricePlot"></div>
+<div class="row"><span class="key">Achievable mixtures</span><span class="key" style="--c:#bb4c25">C = Δ + η</span></div>
+<div class="row gap4"><label for="mix4">Endpoint weight</label><input id="mix4" class="grow" type="range" min="0" max="100" value="80"><output id="mixTag"></output></div>
+<div class="readout" id="mixCost"></div>
+<p>The green path joins the six-flag witness to the parity endpoint by direct sums. The orange line is strict everywhere else. The blue guide marks the unrestricted price-zero interval, enlarged in section 09. The optimal interior curve remains unknown.</p>
+</article>
+<article class="card">
+<small>Choose a command &nbsp; / &nbsp; endpoint construction</small><h3>Opposite origins, opposite internal tags</h3>
+<div class="row gap4"><label for="ac4">Signs (a, c)</label><select id="ac4"><option value="0">+ +</option><option value="1">+ −</option><option value="2">− +</option><option value="3">− −</option></select></div>
+<div id="tags4"></div>
+<div class="readout" id="tagNote"></div>
+<p>The tag (−1)ⁱac separates the two inputs at a common command. At fixed row it flips with the unused sign. The shared decoder drops the tag. The destination stays readable. The two-qubit output uses b = (I + X/5)/2 and u± = b ± 2Z/5.</p>
+<p><a href="#experiment">Inspect the Bloch channel</a> · <a href="#proof">Inspect the certificates</a></p>
+</article>
+</div>
+</section>

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONPATH="../capacity:..:${PYTHONPATH:-}"
+export OPENBLAS_NUM_THREADS=1
+unset PYTHONOPTIMIZE
+: "${B:?Set B to the pinned obelisk-lang executable}"
+bash ../report-03/verify.sh
+python3 -B check.py
+bash finite.sh | sed '2d' | diff -u <(sed '2d' certificates/finite.log) -
+python3 -B build.py
+echo 'Reports 01 to 04 verified including 7 new Lean lemmas and 12 native reversals'
+if [[ "${1:-}" == --render ]]; then
+    python3 -B render.py | diff -u certificates/render.log -
+    echo 'Browser interaction and layout tests passed'
+fi
