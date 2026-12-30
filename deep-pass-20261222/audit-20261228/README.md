@@ -64,3 +64,23 @@ Agent-written, 2026-12-28 (UTC). Billy asked for "another insanely deep pass to 
 - that single acts need a total order.
 
 What holds: the finite-model-theory fact, and symmetry along runs under named conditions. A new computed fact: symmetry alone forces full equal weight in only 6 of 202 starts.
+
+## Audit N4: the contracts map (Dec 29)
+`N4.jsonl` holds 20 findings: 3 high, 8 medium, 9 low. All are applied in `open-questions/CONTRACTS.md`.
+- **The weights.** K4's "forced, exact, unequal" weights rested on an unnamed counting convention. Counting only the witnesses gives exactly equal shares in every start.
+- **Novelty.** Obligations, owed answers, fairness, a pending set fired in whole rounds, and named contracts are already in the collection. K3 is OBL-TIEBREAK's ONCE law.
+- **Readings.** F13 does not support K4's reading of "distinction" as a pair of meanings.
+- **A quote** dropped "a proof of", and "fixes its observation family and persistence" was circular.
+- **Repeat rounds** is not fixed by its contract alone.
+- **History.** The round process reads history, against P1. STATE and the ledger are corrected.
+
+A new fact came out of the fix: the turns make every connected closure one orbit (`closure_orbit_check.py`). This gives the equal witness counts a short proof.
+
+## Audit N5: the six steps run as an executor (Dec 29)
+`N5.jsonl` holds 18 findings: 8 high, 7 medium, 3 low. All are applied in `open-questions/ALGORITHM-AS-EXECUTOR.md`, now rewritten as an attempt that was refuted.
+- **The order.** The "least-first" order was supplied: it used invariant 5 to choose acts again, and it moved step 5's "least" from the size of the repair to an order.
+- **"Beyond it".** The item version's "beyond it" came from that order. The colexicographic and least-index-sum orders perform the starved pair.
+- **"Finite".** "Finite, not endless" generalized from one reading.
+- **Target and collision.** The requirement is not a target in the text's sense, and no owed pair is a collision in the text's sense.
+- **Roles.** Steps 1 and 2 were never carried out.
+- **One qubit.** K4 breaks "every tested reading" for one qubit in STATE and NO-ADOPTED-LAW. Both are corrected.

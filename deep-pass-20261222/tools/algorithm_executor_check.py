@@ -1,14 +1,15 @@
-"""The record's six-step algorithm as the executor of a contract (Dec 29, open-questions/ALGORITHM-AS-EXECUTOR.md).
-The record's steps (7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/28): find two
-possibilities that collide; determine whether they disagree on something required; derive the least additional
-distinction that separates them; repeat after composition. Here the requirement is "every distinction among present
-meanings is recorded" (M) or "every distinction among present items is recorded" (I). A required distinction not yet
-recorded is taken as a collision; the least one is taken first (.obl core invariant 5: "Every collision refutation
-selects the lexicographically least twin pair"); recording it performs `produce` on the pair and keeps the witness
-(named ingredients: the act form and enlistment). Every start up to 6 items with an edge, up to isomorphism.
-Checked: M ends, after as many acts as the closure has positive meaning pairs, with final counts "start count plus the
-number of positive meaning pairs that produce the meaning"; under I the pair (j, a+j) made owed by the first act (a, j)
-is never performed (every step is led by item a), within 300 acts. Own code, Python 3."""
+"""The Dec 18 six steps run as an executor: what holds after audit N5 (Dec 29; rewritten Dec 30,
+open-questions/ALGORITHM-AS-EXECUTOR.md). Version 1's framing is withdrawn; this checks only the facts that hold, with
+every ingredient named: the owed set is the positive comparisons between present meanings (M) or present items (I),
+each owed once; an owed pair is taken as "a collision" (a reading); recording it performs `produce` on the pair
+(reading W and the act form); new items may act (enlistment) and take the next index (a convention); the start is
+finite. Orders of owed pairs: lexicographic (least first index, then second), colexicographic (least second index,
+then first) and least index sum. Every start up to 6 items with an edge, up to isomorphism. Checked: M, lexicographic,
+ends after as many acts as the closure has positive meaning pairs, with final counts "start count plus the number of
+positive meaning pairs that produce the meaning" (that these are the same in every order is proved in CONTRACTS.md,
+K4); I, lexicographic: every step is led by the first actor a and the pair (j, a + j), owed after the first act
+(a, j), is never performed within 300 acts; I, colexicographic and least index sum: that pair, and every positive
+pair of start items, are performed. Own code, Python 3."""
 import itertools
 from collections import Counter
 def graphs(n):
@@ -17,7 +18,16 @@ def graphs(n):
         es = [E[k] for k in range(len(E)) if m >> k & 1]
         key = min(tuple(sorted(tuple(sorted((p[a], p[b]))) for a, b in es)) for p in perms)
         if key not in seen: seen.add(key); yield es
-total = 0; m_end = 0; m_acts = 0; m_counts = 0; i_starved = 0; i_led = 0
+def first_owed(order, items, wit, B):
+    m = len(items)
+    if order == 'lex':
+        gen = ((i, j) for i in range(m) for j in range(i + 1, m))
+    elif order == 'colex':
+        gen = ((i, j) for j in range(1, m) for i in range(j))
+    else:
+        gen = ((i, s - i) for s in range(1, 2 * m - 2) for i in range(max(0, s - m + 1), (s + 1) // 2) if i < s - i)
+    return next((a for a in gen if (a not in wit) and B(items[a[0]], items[a[1]])), None)
+total = 0; m_end = m_acts = m_counts = 0; i_led = i_starved = 0; other = {'colex': [0, 0, 0], 'isum': [0, 0, 0]}
 for n in range(2, 7):
     for es in graphs(n):
         total += 1
@@ -38,7 +48,7 @@ for n in range(2, 7):
         pos_pairs = [(a, b) for a, b in itertools.combinations(clos, 2) if B(reps[a], reps[b])]
         pred = Counter(row(1 << i) for i in range(n))
         for a, b in pos_pairs: pred[a ^ b] += 1
-        # M, least first
+        # M, lexicographic
         items = [1 << i for i in range(n)]; mw = set(); acts = 0; ended = False
         while acts <= 10 * len(pos_pairs) + 10:
             m = len(items); act = None
@@ -52,19 +62,28 @@ for n in range(2, 7):
             mw.add(act[2]); items.append(items[act[0]] ^ items[act[1]]); acts += 1
         m_end += ended; m_acts += ended and acts == len(pos_pairs)
         m_counts += ended and Counter(row(c) for c in items) == pred
-        # I, least first
-        items = [1 << i for i in range(n)]; wit = set(); first = None; leaders = set()
-        for t in range(300):
-            m = len(items)
-            o = next(((i, j) for i in range(m) for j in range(i + 1, m) if B(items[i], items[j]) and (i, j) not in wit), None)
-            if o is None: break
-            if first is None: first = o; tidx = m
-            wit.add(o); leaders.add(o[0]); items.append(items[o[0]] ^ items[o[1]])
-        a, j = first
-        starved = B(items[j], items[tidx]) and (min(j, tidx), max(j, tidx)) not in wit
-        i_starved += starved; i_led += leaders == {a}
+        # I, three orders
+        start_pos = {(i, j) for i in range(n) for j in range(i + 1, n) if B(1 << i, 1 << j)}
+        for order in ('lex', 'colex', 'isum'):
+            items = [1 << i for i in range(n)]; wit = set(); first = None; leaders = set(); done_at = None
+            for t in range(300):
+                o = first_owed(order, items, wit, B)
+                if first is None: first = o; tidx = len(items)
+                wit.add(o); leaders.add(o[0]); items.append(items[o[0]] ^ items[o[1]])
+                target = (min(first[1], tidx), max(first[1], tidx))
+                if order != 'lex' and target in wit and start_pos <= wit: done_at = t + 1; break
+            if order == 'lex':
+                a, j = first
+                i_led += leaders == {a}
+                i_starved += B(items[j], items[tidx]) and (min(j, tidx), max(j, tidx)) not in wit
+            else:
+                other[order][0] += target in wit; other[order][1] += start_pos <= wit
+                if done_at: other[order][2] = max(other[order][2], done_at)
 print('starts up to 6 items: %d' % total)
-print('M (meaning distinctions), least first: ends in %d; acts equal the number of positive meaning pairs of the closure in %d; final counts follow the formula in %d' % (m_end, m_acts, m_counts))
-print('I (item distinctions), least first, 300 acts: every step led by the first actor in %d; the pair (j, a + j) owed after the first act is never performed in %d' % (i_led, i_starved))
-print(('PASS' if m_end == m_acts == m_counts == total and i_starved == total and i_led == total else 'FAIL') +
-      ' run least first, the meaning version always ends with forced counts; the item version starves a pair it owes, in every start')
+print('M (meaning pairs), lexicographic: ends in %d; acts equal the number of positive meaning pairs of the closure in %d; final counts follow the formula in %d' % (m_end, m_acts, m_counts))
+print('I (item pairs), lexicographic, 300 acts: every step led by the first actor in %d; the pair (j, a + j) owed after the first act is never performed in %d' % (i_led, i_starved))
+for order, name in (('colex', 'colexicographic'), ('isum', 'least index sum')):
+    print('I, %s: the pair (j, a + j) performed in %d; every positive pair of start items performed in %d; both by act %d at the latest' % (name, other[order][0], other[order][1], other[order][2]))
+ok = (m_end == m_acts == m_counts == total and i_led == i_starved == total and
+      all(other[o][0] == other[o][1] == total for o in other))
+print(('PASS' if ok else 'FAIL') + ' run lexicographically, the meaning version ends with counts equal to the formula and the item version starves a pair it owes, in every start; the colexicographic and least-index-sum orders perform that pair')

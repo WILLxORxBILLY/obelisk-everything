@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 95, 2026-12-29 (after the Dec 28 audits L1 to L5 and M1 to M5). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 96, 2026-12-30 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 audits N1 to N5). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,12 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 96.** Contracts as obligations, and the closure as one orbit (`open-questions/CONTRACTS.md`, `contract_check.py`, `closure_orbit_check.py`; corrected after audit N4; audit N6 running). The six steps run as an executor: refuted (`open-questions/ALGORITHM-AS-EXECUTOR.md`, audit N5).
+- **Contracts.** A declared obligation forces what the bare frame leaves Free, as the collection already says (Blueprint, the A1/A2 derivation, the conversation record). K4 (each pair of meanings witnessed once) ends with forced final counts: start count plus the number of positive meaning pairs that produce the meaning (47 of 47 starts up to 5 items). K3 is OBL-TIEBREAK's ONCE law. No contract is forced by the frame, and weights need a counting convention.
+- **One orbit.** For a connected start, the turns of the start meanings (F18) carry any meaning of the closure to any other: two turns swap adjacent start meanings, and each turn maps the closure onto itself and keeps comparison and addition. So every meaning of a connected closure has the same number of positive partners, and is produced by half that many positive pairs (142 of 142 connected starts up to 6 items). Under K4 the witnesses are therefore spread exactly equally. Equal production was already in version 82 (Killing form, simple families) and in the observatory's classification (O038); the two-turn proof covers every connected start directly. The start's own symmetries give one class in only 6 of 202 starts.
+- **Withdrawn (audit N5).** That the record's six steps, run as an executor, can carry out only the meaning version; that the item version is beyond them; that they are a finite refinement, not endless enactment. The least-first order was supplied (other fixed orders perform every owed pair), "collision" renamed an owed act, and steps 1 and 2 were never carried out.
+- **Corrected.** STATE and the ledger no longer list P1 for the round process, which reads history (N4-09). The one-qubit claim "every tested reading in which derived items act" is restricted: K4 ends at 2/5, 2/5 and 1/5 counting all items (N5-14).
 
 **Version 95.** What "no adopted laws" forces: Curie's principle (`open-questions/CURIE.md`, `curie_check.py`).
 - "Supplies nothing" is made exact: a deterministic rule that commutes with every isomorphism of records. On a finite record these are exactly the rules first-order logic writes with no names (a classical fact, proved in the file).
