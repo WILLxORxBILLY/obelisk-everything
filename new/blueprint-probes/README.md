@@ -46,3 +46,9 @@ with the repository core stand-in. In [cert](evidence/cert/) the compiler
 emits a raw file then exits 2 on the unavailable StandardComplexity module.
 The checked copy drops just that unused import. Certificates check the
 judgments on emitted columns. They do not certify the compiler or generators.
+
+## What must a checkpoint remember?
+
+[Exact restricted probes and a counterexample for separate answers](PROBES.md)
+identifies when adjacent bins may merge, and when two individually
+indistinguishable records give opposite Force answers after conditioning.

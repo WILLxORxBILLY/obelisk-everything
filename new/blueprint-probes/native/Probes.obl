@@ -1,0 +1,42 @@
+# Last length is retained. Every cut below is the disagreement after
+# a single reuse at origin 0, at site 0, 1 or 2 respectively.
+model Probes { case [j0,j1,j2,j3] }
+read unit = [1,1,1,1]
+read cut1 = [0,1,1,1]
+read cut2 = [0,0,1,1]
+read cut3 = [0,0,0,1]
+read stop0 = other(unit,cut1)
+read stop1 = other(cut1,cut2)
+read stop2 = other(cut2,cut3)
+read stop3 = cut3
+read interior = other(cut1,cut3)
+prove covers([cut1,cut3],[stop0,interior,stop3])
+prove covers([stop0,interior,stop3],[cut1,cut3])
+refute covers([cut1,cut3],cut2)
+prove covers([cut1,cut2,cut3],[stop0,stop1,stop2,stop3])
+prove force(interior,1,cut2,"free")
+
+# Site 2 at origins 0,1,2 sees cut3 XOR cut2 XOR cut1.
+# Condition on the response, then apply the same use to restore the word.
+read odd = other(other(cut3,cut2),cut1)
+read even = other(unit,odd)
+read restored = other(odd,odd)
+prove force(unit,1,restored,0)
+refute covers([restored],odd)
+
+# At site 2, A uses origins 0,2 and B uses origin 1.
+# Probe A, keep its positive side, undo A and probe B.
+read probeA = other(cut3,cut1)
+read probeB = cut2
+read atB = other(other(probeA,probeA),probeB)
+read keepEven = change(even,probeA)
+read keepOdd = change(odd,probeA)
+prove force(even,1,probeA,"free")
+prove force(even,1,probeB,"free")
+prove force(odd,1,probeA,"free")
+prove force(odd,1,probeB,"free")
+prove force(keepEven,1,atB,1)
+prove force(keepOdd,1,atB,0)
+prove covers([probeA,probeB],[stop0,stop1,stop2,stop3])
+refute covers([probeA],odd)
+refute covers([probeB],odd)
