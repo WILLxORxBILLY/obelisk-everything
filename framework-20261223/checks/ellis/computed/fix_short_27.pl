@@ -1,0 +1,7 @@
+# Turns SHORT.md (f964d669) into the next one: perl -0pi fix_short_27.pl SHORT.md
+s{And by the thirty-second to forty-third runs \((.*?)`NEWS\.md`\)}{And by the thirty-second to forty-fourth runs ($1`NEWS.md`, `STRETCH.md`)};
+s{the news is a wave with one speed if each place waits for all its neighbours, and that order is supplied too\.}{the news is a wave with one speed if each place waits for all its neighbours. That follows if one supplies what each new value is made of, and it goes against decision 4 as well.};
+s{(So one number at each place is too little \(43\)\.)}{$1 A length for each of the six edges of the cell is enough. Then two shapes travel, and they are nature's two. The number at each place holds the size, and does not travel. That matter slows clocks, and does not speed them up, follows (44).};
+s{\(this is the weakest of the likenesses\)}{(this was the weakest of the likenesses; in the formulation of run 44 it is the only thing that the pace of clocks can read)};
+s{\*\*The question to force now is: what must each place carry, so that the news stretches one way and squeezes the other, as in nature\?\*\* That is about line 6, and so about a formulation, and not about the bare register \(43\)\.}{**The question to force now is: why does a pull change lengths and clocks by the same amount?** That is about line 6, and so about a formulation, and not about the bare register (44).};
+s{\| \| \| 43 \| `NEWS\.md` \|}{| | | 43 | `NEWS.md` |\n| | | 44 | `STRETCH.md` |};

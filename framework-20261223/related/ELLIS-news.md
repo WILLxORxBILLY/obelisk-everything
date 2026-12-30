@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`78c4f89e…`), after `checks/ellis/computed/fix_news.pl` (read first) was run here on the first version (`f02b39f0…`); the result matches. It was written at Billy's "Force the news". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`b0f10840…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_news_2.pl`) were run here on `78c4f89e…`; the result matches. It was written at Billy's "Force the news". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisNews.lean` (the report's `News.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortythird/` holds `N1_undo.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core. It is about the register's turn only.
 - Programs: `checks/ellis/computed/order.lean` and `travel.lean` (read first) are saved.
@@ -7,7 +7,7 @@
 
 # When matter moves, how does the news of it travel?
 
-Agent-written, Dec 30, 2026. Forty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 1, 2 and 6.
 
 The question left by `FALL.md`: there each place has a number F, which says how slow the clocks are there. F is the mean of its neighbours, but for matter. That rule holds all at once, over the whole net. But things come by acts. So when matter moves, how does the news of it travel?
 
@@ -19,11 +19,11 @@ The question left by `FALL.md`: there each place has a number F, which says how 
 
 ## The answer
 
-1. **The act is forced.** New F = twice the mean of the neighbours, less the old F. It is the only act of its kind that is its own undoing, as the turn of the register is. [Lean: `act_forced`, `twice`; the turn is .obl: N1]
+1. **The act is forced.** New F = twice the mean of the neighbours, less the old F. It is the only act of its kind that keeps anything that sees F. [Lean: `kept_forces` in `Stretch.lean`, and `kept`] It is also its own undoing. [Lean: `act_forced`, `twice`]
 2. **How the news travels depends on the order of the acts.**
    - **If each place waits until all its neighbours have acted, the news is a wave with one speed.** [Lean: `one_wave`, `front`, `wave`; Program]
    - **If chance picks the next place, the news smears like heat.** Twice as far takes four times as long. [Lean, for the mean: `by_chance`; Program]
-3. **Nature has the first.** The news of gravity and light arrive together, to about one part in 10¹⁵. So the waiting must be supplied. By chance alone, which is step 146, it does not come out.
+3. **Nature has the first.** The news of gravity and light arrive together, to about one part in 10¹⁵. So the waiting must be supplied, or what it follows from: what each new value is made of (section 2). By chance alone, which is step 146, it does not come out.
 4. **But the wave is of the wrong kind.** One number at each place gives a wave that only swells and shrinks. Nature's waves stretch one way and squeeze the other. The data rule out the first kind by a factor of about 10²³. **So one number at each place is not gravity.** It gives the pull at rest and the speed, and fails here.
 
 ---
@@ -34,9 +34,9 @@ At a place p, let M be the mean of F over its neighbours (with the matter at p).
 
 - It reads the neighbours and p itself, as they are now. That is decision 4, "present state only".
 - An even F may stand (`FALL.md`).
-- **The same act twice leads back.** The register's own act does this: turn y by x twice, and y is as before (F18). [.obl: N1]
+- **Something is kept.** There is a store that sees F and that no act changes.
 
-Then the new F is 2M − F, and nothing else. [Lean: `act_forced`] F is thrown over to the other side of the mean.
+Then the new F is 2M − F, and nothing else. [Lean: `kept_forces`; that such a store is there: `kept`] So the same act twice leads back. [Lean: `twice`] The register's own act does that too: turn y by x twice, and y is as before (F18). [.obl: N1] But it has another reason for it: there 1 + 1 = 0. So the turn is a likeness here, and not the ground. F is thrown over to the other side of the mean.
 
 - It stands still just where the rule of `FALL.md` holds. [Lean: `still`] So the fall-off at rest is the same as there.
 - Acts at places that are not linked can change their order. [Lean: `swap`]
@@ -62,6 +62,10 @@ The register has one act after another, and does not say which comes next (step 
 - There is always one that may act. [Lean: `never_stuck`]
 - **After every such run, each place holds just the value of the wave at its own time.** [Lean: `one_wave`] No clock for all is needed, and no beat. In the program, three runs in different orders by chance, 133,750 acts each, gave the wave to the last bit at all 6,859 places. Halfway, the own times ran from 16 to 25.
 - *A limit.* At the start the own times of neighbours must be one apart. That can be done only in a net whose places can be sorted into two colours, so that no two of one colour are linked. The plain net of three directions is such a net. A net with loops of three, as in the cell of the short list, is not. There I have not worked it out.
+
+**Can the waiting be had from the register? In part.** Take each F as a made thing. All made things are kept, so the old F at p stays beside the new one. The new one is made of parts: F at p at its time t, and F at the neighbours at time t + 1. A thing can be made only when its parts are there. **So to wait for the neighbours is just to wait for the parts.** [Lean: `waiting_is_parts` in `Stretch.lean`] No order need be supplied then: every order that is possible gives the same values. [Lean: `one_wave`]
+
+What is supplied is what each value is made of. In the order by chance that is "the latest value of each neighbour". But where things are kept, nothing is marked as the latest. [Mine] The price: to read the own time of a value is to read how it was made. Decision 4 says that the law reads meanings, and not derivations. So this goes against decision 4 as well.
 
 **Chance only.** Then on the mean F at each place moves a little toward the mean of its neighbours. [Lean: `by_chance`] That is the rule of heat. The news needs 97 ticks to distance 4, and more than 400 to distance 8.
 
@@ -105,8 +109,9 @@ That is 1.75 ticks for each step along a direction, and 1.73 across. When the wa
 | Places that stay | supplied (`FALL.md`) |
 | A number F at each of them | supplied (`FALL.md`) |
 | One strength | supplied (`FALL.md`) |
-| The act | **forced**, by the demand that it is its own undoing. That demand is taken over from the turn |
-| The order: each place waits for all its neighbours | **supplied, new** |
+| The act | **forced**, by the demand that something which sees F is kept |
+| What each new value is made of | **supplied, new** |
+| The order: each place waits for all its neighbours | follows from that |
 | The speed in links for each tick | follows |
 | What a link and a tick are in metres and seconds | not given |
 
@@ -114,7 +119,7 @@ Step 150 says that a clock which looks at the two things only runs out, and that
 
 ## 7. The next reduction
 
-One number is too little. Nature's news stretches one way and squeezes the other. **So the question to force is: what must each place carry, so that the news has that shape?**
+One number is too little. Nature's news stretches one way and squeezes the other. **So the question to force is: what must each place carry, so that the news has that shape?** (`STRETCH.md`: a length for each of the six edges of the cell. Then F does not travel any more. It holds the size.)
 
 ## 8. How it was checked
 
