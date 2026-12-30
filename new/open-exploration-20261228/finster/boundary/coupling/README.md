@@ -153,3 +153,12 @@ $$
  (\sum_i p_i^{4/3})^{-3}<25600(575/16)^8<2^{56}.
 $$
 This is a bound of 56 bits on the order-$4/3$ Rényi entropy of shape occupation. It does not bound support size, Shannon memory, or the cost to execute an update.
+
+## 7. Stronger cross terms
+
+With the [improved cone tests](../probe/plus/README.md), replace $3+12\eta$ in (5) by **$15+26\eta$**. Indeed on the small caps the uniform D and W premia now exceed $.08$ and $.21$ respectively, leaving at least $.075+.13\eta$ beyond $j/200$. For interleaved residual fraction $\pi$, both $m_Q,w_Q\ge\pi$. Thus a necessary condition to tie or beat the crossing, for $r>0$, is
+$$
+ \pi < \frac{14/25-(G_Q-2)^2/40}
+ {2/3+(.16+.26\eta)(1-r)/r}.
+$$
+For example at $G_Q=2$, after removing 90% complete W, even $\pi=84/667$ rules out a tie. These are restrictions on moments, without a claim that the surviving moments are realizable.
