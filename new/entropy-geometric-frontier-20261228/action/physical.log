@@ -1,0 +1,13 @@
+install rank histogram {265: 1, 496: 1, 510: 2, 511: 252} linear 1 isometric 1
+Max factor (one sign) {1: 252, 2: 2, 16: 2}
+Pulse 1 {'v': 1, 'rank': [265, 511], 'pair': False, 'lift': False, 'menu': [1, 512]}
+Ten later | ones by initial parity [129, 127]
+install XOR 511 basis 268 actors 482 4096+286 incl inverses via offsets
+extended cycle basis 514 actors 1026 4096+286 incl inverses via offsets
+install XOR 1 basis 514 actors 1026 4096+286 incl inverses via offsets
+design rank histogram {265: 64, 271: 64, 511: 128} linear 64 isometric 64
+Max factor (one sign) {16: 128, 1: 128}
+Pulse 1 {'v': 1, 'rank': [265], 'pair': True, 'lift': True, 'menu': [1, 2, 4, 8, 16, 256, 512]}
+Ten later | ones by initial parity [128, 128]
+design XOR 1 basis 268 actors 387 4096+286 incl inverses via offsets
+PASS
