@@ -34,6 +34,8 @@
 
 **17 · Does Obelisk require blind reciprocal service?** · [Two-tick test and occupation theorem](reciprocal/README.md) · [Reading copy](reciprocal/Report.pdf) · [Interactive atlas](reciprocal/atlas/Atlas.html) · [Eight plates](reciprocal/atlas/Plates.pdf) · [Verification](reciprocal/Replay.md)
 
+**18 · Which clock measures participation?** · [Clock theorem and reversible execution](clocks/README.md) · [Reading copy](clocks/Report.pdf) · [Interactive atlas](clocks/atlas/Atlas.html) · [Eleven plates](clocks/atlas/Plates.pdf) · [Verification](clocks/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

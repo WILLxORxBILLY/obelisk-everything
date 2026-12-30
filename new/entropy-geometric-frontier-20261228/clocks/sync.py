@@ -17,11 +17,18 @@ sources=[
  ('801e1d9b895eecebf33db5cee5fd781fbf7804db','new/open-exploration-20261228/beal/certificates.log',
   '48dc1aebc794e0125eb1170a8add2d798aac0f029f0c8186a05a69947cfe50e3')]
 def pinned(check):
+    def refs(name):
+        return dict(line.split()[::-1] for line in (here/name).read_text().splitlines())
+    first=refs("heads.txt")
+    later=refs("rechecked.txt")
     for pin,path,h in sources:
         b=(bank/Path(path).name).read_bytes()
         assert hashlib.sha256(b).hexdigest()==h and pin in (here/'heads.txt').read_text()
         if check:assert b==subprocess.check_output(['git','show',pin+':'+path],cwd=here)
-        print(pin,path,h)
+        branch,=[r for r in first if first[r]==pin]
+        again=later[branch]
+        if check:assert b==subprocess.check_output(['git','show',again+':'+path],cwd=here)
+        print(pin,again,path,h)
 
 def receipt():
     rows=list(csv.DictReader((bank/'receipts.csv').read_text().splitlines()))
