@@ -4,6 +4,8 @@
 
 **Noncommuting hidden predecessor.** **1.270426537008 < R < 1.270619955522** bits per update by the [Hessian converse](capacity/Curvature.md) and [coherent extension](capacity/Coherent.md). [A four-flag quantum construction](capacity/Bloch.md) beats every classical intermediate record on the Bloch example. [Arithmetic](logs/bloch.txt). [Strict lower obstruction](capacity/Rigidity.md) and [parallel rate](capacity/Parallel.md) prove a separation between one legal stop per update and grouped inputs.
 
+[Quantum balanced flows](capacity/Flow.md) give an exact formula and dimension bound when states commute within each incoming command, with a converse under a rank condition. [A pure-qubit counterexample](capacity/Order.md) separates the two limit orders.
+
 **Hidden predecessor resolved.** The proposed extension of the edge-weight rule is false. [Two vertices and a two-bit answer](capacity/Hidden.md) cost exactly **1.5 bits per update** with a hidden origin and **2** when it must be readable. The discrepancy persists for full-rank noncommuting signals and can be unbounded in larger classical examples. The destination remains readable.
 
 [Classical replacement formula and equality test](capacity/Transport.md) · [Quantum menu variational law](capacity/HiddenQuantum.md) · [Obelisk audit](capacity/Hidden-audit.md) · [Verification](logs/hidden.txt)
