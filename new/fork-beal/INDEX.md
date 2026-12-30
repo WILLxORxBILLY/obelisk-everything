@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+* [07 · Seed replacement](after/replace/README.md) · [Lean replay](after/replace/rebuild.log) · [Obelisk replay](after/replace/native/verify.log) · [Syntax tests](after/replace/syntax.log).
+
 * [06 · Joint answers](after/glue/REPORT.md) · [Replay](after/glue/README.md) · [Filters](after/glue/Filters.log) · [Data](after/glue/atlas.json) · [Visual checks](after/glue/render.log) · [Blueprint replay](after/glue/pinned/One.axioms.txt) · [Population](after/glue/Population.log) · [Congruence](after/glue/Context.lean) · [Density](after/glue/Dense.lean) · [Native controls](after/glue/native/verify.log).
 
 * [05 · Exclusion and guarded syntax](after/exclusion/README.md) · [Trace proof](after/exclusion/Conflict.lean) · [Batch proof](after/exclusion/Reserve.lean) · [50 modules](after/exclusion/rebuild.log) · [Stage count](after/exclusion/Stages.lean) · [Explorer checks](after/exclusion/render.log) · [Native verification](after/exclusion/native/verify.log).
