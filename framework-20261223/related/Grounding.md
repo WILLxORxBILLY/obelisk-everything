@@ -553,10 +553,11 @@ Billy, Dec 30: "keep going". Step 144.
 1. *One number decides:* 2r/d, where each kind is other to d kinds, and r is how strongly a leaning is pulled by the others of each kind. Below ½ chance drowns the start. Above ½ the start stays readable for ever. [Lean: `near_even`; the three cases are known mathematics, cited]
 2. *Forced, complete frames:* the largest is 2^(1−p) for p pairs. It is ½ for two pairs, and for no other number. [Lean: `complete`, `border`]
 3. *Forced, rows of k start items:* up to four forget, five is on the border, six or more remember. What is remembered is how many things touch each point of the row. [Lean: `row`, `row_rest`, `row_border`]
-4. *Seen:* after 10⁹ acts two starts are 0.17 and 0.34 spreads apart for rows of 3 and 4, and 1.69, 2.34 and 2.69 for rows of 5, 6 and 8. [scan: `MemoryScan.py`]
-5. *Limits:* the equal chance is supplied. The law holds near even. It rests on step 140, whose chance part is on paper.
+4. *The complete answer.* By a known list of all such frames (Shult 1974), with the numbers of all its sorts in Lean [`row`, `complete`, `charged`]: only rows of six or more remember, only the 15 kinds of two pairs stand on the border, and all others forget. Copies of kinds change nothing.
+5. *Seen:* after 10⁹ acts two starts are 0.17 and 0.34 spreads apart for rows of 3 and 4, and 1.69, 2.34 and 2.69 for rows of 5, 6 and 8. [scan: `MemoryScan.py`]
+6. *Limits:* the equal chance is supplied. The law holds near even. It rests on step 140, whose chance part is on paper, and on two theorems that are cited.
 
-**Outcome.** Force, given equal chance, for complete frames and rows. The number for other frames is computed only.
+**Outcome.** Force, given equal chance. Complete, on the cited theorems.
 
 ---
 

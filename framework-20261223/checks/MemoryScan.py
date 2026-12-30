@@ -1,5 +1,5 @@
 """Does the mix remember its start? A second road to checks/Memory.lean, with no Lean. Agent-written, Dec 30, 2026 (Maldacena session). Step 144.
-1. The exponents 2r/d of every kind of joined frame found on up to four pairs.
+1. The exponents 2r/d of every kind of joined frame found on up to four pairs, and of the charged sort on up to five.
 2. Runs on the kinds that a row of k items makes (the pairs of k + 1 points), 300 each, up to 10^9 acts: how the leaning grows. They start with 3 things
    of each kind, since the law is about what happens near even. From a bare row it takes far longer to come near (step 140).
 3. Can one tell two starts apart after a long time? Start A has about 20 more things at point 0, start B at point 1. The number given is the distance between
@@ -35,14 +35,22 @@ if __name__ == "__main__":
     ok = True
     def say(good, text):
         global ok; ok &= bool(good); print(("" if good else "NOT AS PROVED: ") + text, flush=True)
-    g = np.random.default_rng(0); seen = {}
+    g = np.random.default_rng(0); seen = {}; sorts = {}
     for p, many in ((1, 5), (2, 120), (3, 160), (4, 12)):
         N, B = frame(p)
         for c in [closure(g.choice(np.arange(1, N), g.integers(2, min(2 * p + 3, N)), replace=False), B) for _ in range(many)] + [list(range(1, N))]:
             if len(c) < 3 or not joined(c, B): continue
-            e = np.linalg.eigvalsh(B[np.ix_(c, c)].astype(float)); d = round(e[-1]); seen[len(c), d] = round(2 * float(e[-2] if e[-2] < d - 1e-6 else e[-3]) / d, 4) + 0.
+            e = np.linalg.eigvalsh(B[np.ix_(c, c)].astype(float)); d = round(e[-1]); seen[len(c), d] = round(2 * float(e[-2]) / d, 4) + 0.; one = {tuple(B[m, c]) for m in c}; sorts[len(c), d] = (len(one), len(c) // len(one), seen[len(c), d])
             if len(c) == N - 1: ok &= abs(max(abs(2 * v / d) for v in e[:-1]) - 2 ** (1 - p)) < 1e-9
     say(True, f"(kinds, others of each): exponent {dict(sorted(seen.items()))}"); say(all(abs(max(seen[4 ** p - 1, 4 ** p // 2], 0) - 2 ** (1 - p)) < 1e-3 for p in (2, 3, 4)), "complete frames on 2, 3, 4 pairs: 1/2, 1/4, 1/8")
+    rows = {n * (n - 1) // 2 for n in range(7, 20)}
+    say(all((v[2] == .5) == (v[0] == 15) and (v[2] > .5) == (v[0] in rows and k[1] // v[1] == 2 * (round((1 + (1 + 8 * v[0]) ** .5) / 2) - 2)) for k, v in sorts.items()),
+        f"kinds, others: (different kinds, copies of each, exponent) {dict(sorted(sorts.items()))}. On the border: only copies of the 15 kinds of two pairs. Above it: only rows of six or more")
+    for n in (3, 4, 5):
+        N, B = frame(n); v = np.arange(N); q0 = sum((v >> 2 * i & 1) * (v >> 2 * i + 1 & 1) for i in range(n)) % 2
+        for q in (q0, (q0 + (v & 1) + (v >> 1 & 1)) % 2):
+            C = np.flatnonzero(q == 1); t = N - 2 * len(C); A = B[np.ix_(C, C)].astype(float); e = np.linalg.eigvalsh(A); d = round(e[-1])
+            say(t * t == N and 4 * d == t * t - 2 * t and set(np.round(e[:-1], 6)) == {t / 2, -t / 4}, f"charged sort, {n} pairs, t = {t}: {len(C)} kinds, each other to {d}, r = {t / 2:g} or {-t / 4:g}, largest exponent {max(t, -t / 2) / d:.4f}")
     marks = [10 ** 3, 10 ** 5, 10 ** 7, 10 ** 9]; jobs = [(k, marks, 0, 1) for k in (3, 4, 5, 6, 8)] + [(k, marks, 20, 2) for k in (3, 4, 5, 6, 8)]
     with ProcessPoolExecutor(4) as ex: res = dict(((a[0], a[2]), r) for a, r in ex.map(job, jobs))
     for k in (3, 4, 5, 6, 8):
