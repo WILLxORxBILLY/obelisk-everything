@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`5835fbdc…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_3.pl`) were run here on `3527c9ae…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl` and `fix_price_2.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
+- The report matches the sha256 the Ellis session gave (`77829bf2…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_4.pl`) were run here on `5835fbdc…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl` to `fix_price_3.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
 - Lean: `checks/EllisPrice.lean` (the report's `Price.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `no_clock_shows`, `strength_is_unit`, `one_number_no_bend` and `plus_no_news` are short: what they say lies in their premises, as the report says of the first.
 - `.obl`: `checks/ellis/obl/fiftieth/` holds `P1_tick_or_link.obl` and its generator `gen_p1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Notes from the framework session: P1 shows on a strip of two places and two ticks that a turn of the ring takes links to ticks. [Mine] The same holds on every square or hypercubic net, which has a symmetry swapping a space direction with time, so no comparison on such a net tells ticks from links. Lovelock's theorem (four dimensions, a store of lengths only, at most second differences, a law that keeps its own sums) gives Einstein's law with one free number, as the report says; that a conformal factor alone bends no light is the known fault of Nordström's law. Line 4 is the coupling of matter to lengths (a clock reads the length of its own line); it is apart from lines 1 and 2, and it is the same statement as "matter's store is M times the length of its line". The papers were not read here.
@@ -45,7 +45,7 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 - Two parts that are silent to each other: places, and things.
 - A net of three directions. With two there is no such news (44).
 - How much matter, and how fast space grows at some size.
-- Many cells: about a million or more (47).
+- Many cells: about a million or more (47), and about 60,000 places round the sun at Mercury's distance (54).
 - For nature also one number: what an empty cell holds. It may stand in the law or in the start (48).
 
 ## What you get for it
@@ -61,7 +61,7 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 | Space with matter must grow or shrink. By Friedmann's law: shown for equal cells only (47) | fits, with the number for the empty cell |
 | Light from far away arrives stretched (47) | fits |
 | Things go straight on, and fall near matter, by Newton's law (53) | fits |
-| The orbit of Mercury (53) | **open.** With F as it stands it fails: 50 seconds in a century, and nature has 43. The next power of F decides |
+| The orbit of Mercury (53) | fits on a fine net: 43 seconds in a century (`SHELLS.md`, 54). With 12 places round the sun it would be 53 |
 
 **None of this is new.** In fine nets it is Einstein's law. For smooth space D. Lovelock proved in 1971 that nothing else can come from a store that reads only lengths, by no more than two steps, in three directions and time: just Einstein's law, with one free number for empty space. That is lines 1 and 2, and it gives the same free number. New here is only the road.
 

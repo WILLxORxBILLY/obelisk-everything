@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`7676f106…`), after `checks/ellis/computed/fix_move.pl` (read first) was run here on `8ed21f1c…`; the result matches. It was written at Billy's "Force the motion". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`71c3d55a…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_move_2.pl`) were run here on `7676f106…`; the result matches. First version `8ed21f1c…`, corrected by `fix_move.pl`. It was written at Billy's "Force the motion". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisMove.lean` (the report's `Move.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fiftythird/` holds `M1_ends_only.obl` and its generator `gen_m1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/orbit.lean` (the session's program after `fix_orbit.pl`, read first; `75d86205…` to `dfecc413…`, matched) was run here with steps of 20 ticks: with a tick 1 − F + bF², b = ½ gives 2.9955 and 2.9985, as the report says; and 3.5018 and 3.5006 (lengths stretch by F) and 1.5017 and 1.5006 (they do not), for nearest distances 1000 and 3000; a small change costs at most 0.000000; let go at rest at 1000, at 500 after 28,800 ticks (Newton 28,742). As the report says.
@@ -23,7 +23,7 @@ The question left by `BOUND.md`: the price of the added formulation has a line "
 2. **Far from matter it goes straight on. Near matter it falls,** toward where ticks are shorter, and what it weighs is not in it. [Lean: `falls`] That is Newton's law of motion and of the pull, both from one demand.
 3. **The demand need not even be asked of the thing.** The rule for the lengths alone forces it. [Lean: `by_the_lengths`]
 4. **It needs the free cut.** If a thing can stand only at the places of the net, the store says nothing. [Lean: `tie`]
-5. **Mercury shows where the formulation is still open.** If F is taken as it stands, its orbit turns by 50 seconds of arc in a century. Nature has 43. [Program] The next power of F decides that, and I do not have it.
+5. **Mercury shows where the formulation is still open.** If F is taken as it stands, its orbit turns by 50 seconds of arc in a century. Nature has 43. [Program] The next power of F decides that, and I do not have it. (`SHELLS.md` has it: on a fine net it is 43.)
 
 ---
 
@@ -100,7 +100,7 @@ So with F as it stands, nature strikes it. **But F as it stands is good only to 
 
 ## 9. The next reduction
 
-Two tests hang on the next power of F. For one round body at rest the full rule can be worked out: shells of cells, with area × gap at each edge. **So the question to force is: what does the full rule say near one heavy body?** If it gives 3 for the orbit, both tests are likely passed. If not, the formulation is struck.
+Two tests hang on the next power of F. For one round body at rest the full rule can be worked out: shells of cells, with area × gap at each edge. **So the question to force is: what does the full rule say near one heavy body?** (`SHELLS.md`: b = ½ on a fine net. Both tests are passed, one step beyond weak pulls.) If it gives 3 for the orbit, both tests are likely passed. If not, the formulation is struck.
 
 ## 10. How it was checked
 
