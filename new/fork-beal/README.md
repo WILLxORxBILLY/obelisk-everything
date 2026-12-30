@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+**[Report 05 · Exclusion and guarded syntax](after/exclusion/README.md)** · [Adaptive reduction barriers](after/exclusion/ROUNDS.md) · [Index controls](after/exclusion/native/README.md)
+
 **[Report 04](after/sensitivity/REPORT.md) · [Seven-view explorer](after/sensitivity/atlas.html) · [Checks and figures](after/sensitivity/README.md)**
 
 The new study derives a conditional lower bound on one fixed certificate, distinguishes least capacity from unique verification and gives a conditional converse for the finite cap.
