@@ -1,6 +1,6 @@
 # Exact costs of a fixed F18 realization
 
-[Report 23](README.md) · [Code](carrier.py) · [Five lists of actors](actors.json) · [Log](carrier.log) · [One live pair](native/Native.md)
+[Report 23](README.md) · [Code](carrier.py) · [Six lists of actors](actors.json) · [Log](carrier.log) · [One live pair](native/Native.md)
 
 ## 1. Three resources
 
@@ -74,7 +74,7 @@ All displacement actors have last coordinate zero, so their public realizations 
 
 ## 6. Reproduction and cost frontier
 
-[carrier.py](carrier.py) computes a basis of private rows, descends the form, changes the tree basis and emits the actual actor masks for five ranks at nine signs. Each mask in [actors.json](actors.json) uses the twelve public leaves in bits 0–11, the public hub at 12, then $h$ private coordinates. The next $13+h$ positions are corresponding listeners with the hub's listener position unused. The private block is given by the hexadecimal columns of `privateForm`. Each active address has its own listed start. These are descriptions of enlarged comparison spaces. The arithmetic rank $q$ excludes listener directions with zero boundary coefficients.
+[carrier.py](carrier.py) computes a basis of private rows, descends the form, changes the tree basis and emits the actual actor masks for five ranks at nine signs, including two distinct encodings at rank two. Each mask in [actors.json](actors.json) uses the twelve public leaves in bits 0–11, the public hub at 12, then $h$ private coordinates. The next $13+h$ positions are corresponding listeners with the hub's listener position unused. The private block is given by the hexadecimal columns of `privateForm`. Each active address has its own listed start. These are descriptions of enlarged comparison spaces. The arithmetic rank $q$ excludes listener directions with zero boundary coefficients.
 
 The replay checks all desired linear images on a basis, the tree and private Gram matrices, independence of all actors, every intermediate actor's activity on some input, the 512 steps and inverses, and all eight offsets. Since the suffix is invertible, deleting any single active turn gives a wrong result somewhere. The [independent local construction](native/Native.md) realizes the two smallest ranks with its own actor lists and explicit inert flats.
 

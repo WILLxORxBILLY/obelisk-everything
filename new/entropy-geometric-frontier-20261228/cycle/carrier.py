@@ -66,7 +66,7 @@ def tail(q):
     assert change(H,actors)==[x&((1<<(q-1))-1) for x in G[:-1]]
     return H,actors
 
-def compile_step(k,r,q,store=False):
+def compile_step(k,r,q,store=False,compact=False):
     # The column coordinate i is the ith forward difference.
     assert r>=k+1 and 0<=q<=r and q%2==0
     t=r-q;h0,T=tail(q)
@@ -82,6 +82,14 @@ def compile_step(k,r,q,store=False):
     gramsize=len(private)
     for v in unit(r):
         if rank(K+private+[v])>rank(K+private):private.append(v)
+    if compact:
+        assert q==2 and store
+        # Half-difference is one at both residues. Their parities differ.
+        a=8; b=9 if text[9]!=text[8] else 265
+        diff=jets[a]^jets[b]
+        assert bit(diff&1) and bit(diff>>t&1)
+        private=[1|(1<<t)]+[(1<<j)^(((diff>>j)&1)<<t) for j in range(k,r) if j!=t]
+        assert all(not bit(v&diff) for v in private) and rank(private+K)==r
     h=len(private)
     assert h==(r-k+1 if q==0 else r-2 if q==r else max(r-k,q))
     assert gramsize==(2 if not q else q if q<r else r-2)
@@ -151,8 +159,10 @@ def compile_step(k,r,q,store=False):
             assert (w^(w>>3)^(w>>6))&7==a and bit(w)==int(text[j])
             all_words.add(w)
     assert len(all_words)==4096
-    print('q',q,'private',h,'private Gram',gramsize,'turns',len(ops),'inputs',len(all_words),'undo yes')
-    return dict(q=q,h=h,privateRank=gramsize,privateForm=list(map(hex,R)),
+    unique=len({v>>13 for v in states})
+    if compact:assert unique==382
+    print('q',q,'private labels',unique,'private',h,'private Gram',gramsize,'turns',len(ops),'inputs',len(all_words),'undo yes')
+    return dict(q=q,h=h,compact=compact,privateRank=gramsize,privateForm=list(map(hex,R)),
                 actors=list(map(hex,word)),starts=[hex(states[0]^o) for o in offsets])
 
 def main():
@@ -168,6 +178,7 @@ def main():
         for q in range(0,r+1,2):compile_step(k,r,q)
     print('Every form size at optimum through k=6')
     result=[compile_step(9,265,q,True) for q in (0,2,128,256,264)]
+    result.append(compile_step(9,265,2,True,True))
     content=json.dumps(result,separators=(',',':'))+'\n'
     p=Path('actors.json')
     if '--build' in sys.argv:p.write_text(content)
