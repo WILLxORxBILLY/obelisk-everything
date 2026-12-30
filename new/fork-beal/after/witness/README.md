@@ -40,3 +40,7 @@ With `Fix.olean` and the earlier pins on `LEAN_PATH`, `lean -j2 -DwarningAsError
 A finite cap $c>1$ would make every total language in NP and coNP $\lceil\log_2 c\rceil$-cheatable. Applying the Amir–Beigel–Gasarch results gives polynomial-size circuits and, under their self-reducibility hypothesis, membership in P. A general promise restriction has no such totality guarantee.
 
 [Uniform scale plot](scale/fix.png) · [128 sizes](scale/sizes.csv) · [Exact masks](scale/masks.json). In `scale` run `python3 -IB scale.py --render`. The isolated run exited zero with 254 masks, 43,688 assignment checks and 128 duplicate-unit controls. In this directory, with [Independent](../atlas/Independent.lean) on `LEAN_PATH`, `lean -j2 -DwarningAsError=true Trace.lean` reproduced `Trace.log` with exit zero.
+
+## 6–8. Certified omissions
+
+[The hierarchy obstruction](OMIT.md) shows that even a sound, total polynomial certificate excluding one possible threshold of survival on nested commitments would imply Boolean hierarchy collapse. The cap alone gives no such certificate.
