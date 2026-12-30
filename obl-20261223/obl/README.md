@@ -591,12 +591,13 @@ This moves the assumption; it does not remove it. That the act is a function of 
 
 ## Step 23's message bits are the least
 
-Step 23 crosses a forced answer with one message, and a free question whole, or a link to a third side, with two message bits. `../checks/Least.lean` (5 theorems, over any ordered field; `../checks/least_checks.py`) shows the message bits are the least, whatever links are spent.
+Step 23 crosses a forced answer with one message, and a free question whole, or a link to a third side, with two message bits. `../checks/Least.lean` (12 theorems, over any ordered field; `../checks/least_checks.py`) shows the message bits are the least, whatever links are spent, and so are the links.
 
 - **Messages count** (`messages_count`). A shared state is any table on the two sides' cases, so it holds any links. Side 1's steps for its input are any maps on its own cases, one per message, that keep the weight together. Summed over the messages they change nothing side 2 can read. So if side 2 always answers right, there are at least as many messages as values: k bits tell at most 2^k values. A forced answer, two values, needs one bit.
 - **Carrying whole** (`carry_count`, with Bessel's inequality, `bessel`). If side 2 ends up holding a table side 1 had, carrying apart states every two at right angles takes as many messages as states.
 - **A free question needs two bits** (`free_needs_two_bits`). Side 1 puts one of the four charges of step 20 on its wire, shared with a wire of side 2; the four are every two at right angles (`bell_orth`). Carrying the wire whole leaves side 2 holding the charge, so it takes four messages. The same holds for a link to a third side, with the two that end up linked counted as side 2.
-- One full link and four messages do it (`least_checks.py`), so two bits are exactly the least. That one full link, and two links, are the least is not shown.
+- One full link and four messages do it (`least_checks.py`), so two bits are exactly the least.
+- **The links are the least too** (`link_needed`). Measure a link by how much of a state's weight one product direction, a direction of side 1 times one of side 2, can catch: a full link, at most half. Side 1's own steps never let a product direction catch more (`link_monotone`; with Cauchy–Schwarz summed, `cs_sum`), and a full link times anything is at most half caught (`branch_half`). So carrying a free question whole needs a shared state that no product direction catches more than half of: at least one full link. No link fails this (`no_link_fails`), and so does one link that is not full (`partial_fails`). With more pairs of wires, links that are not full can together meet it. For a link to a third side, the same theorem across each of the two cuts asks both links to be full.
 
 ## The two fields, for any number of pairs
 

@@ -39,3 +39,14 @@ for _ in range(50):
     if all(v==0 for v in g.values()): continue
     lhs=sum(sum(L(m,a,a2)*g[a2] for a2 in A)**2 for m in range(4) for a in A); kap.add(lhs/sum(v*v for v in g.values()))
 print('four messages carry a free question whole, in the form free_needs_two_bits assumes:',ok,'| side 1 keeps the weight, kappa =',kap)
+# The link bound (link_needed): side 1's wire q starts fully linked with a reference R' that side 1 keeps; one full link (a,b)
+# is shared. After side 1 reads (q,a) in the four-charge basis, every branch is a full link between side 1 and side 2 times
+# anything: as a table from side 1's cases (q,R',a) to side 2's case b, its two columns are at right angles with one size.
+ok2=True
+for m in range(4):
+    F0={(q,r,a,b):int(q==r)*link[(a,b)] for q in B for r in B for a in B for b in B}
+    G={(q,r,a,b):sum(L(m,(q,a),(q2,a2))*F0[(q2,r,a2,b)] for q2 in B for a2 in B) for q in B for r in B for a in B for b in B}
+    col=lambda b:[G[(q,r,a,b)] for q in B for r in B for a in B]
+    c0,c1=col(0),col(1)
+    ok2&=sum(x*y for x,y in zip(c0,c1))==0 and sum(x*x for x in c0)==sum(x*x for x in c1)!=0
+print('one full link and four messages leave a full link times anything in every branch:',ok2)

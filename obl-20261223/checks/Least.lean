@@ -13,8 +13,14 @@ weight; side 2's reading given the message is any set of directions that takes a
   as tables, are every two at right angles (bell_orth). A protocol that carries side 1's wire whole leaves side 2 holding the
   charge, so it needs four messages: two bits. With side 2 taken as the two sides that end up linked, the same holds for a link
   to a third side.
-least_checks.py checks that the usual way, one full link and four messages, meets these hypotheses, so four is met. That one
-full link, and two links, are the least is not shown here. -/
+- The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
+  side 2) can catch: a full link, at most half. Side 1's own steps never let a product direction catch more (link_monotone,
+  with Cauchy–Schwarz summed, cs_sum, and inner products kept, bil_keep). A full link times anything is at most half caught
+  (branch_half). So carrying a free question whole (side 1's wire starting fully linked with a reference side 1 keeps) needs a
+  shared state that no product direction catches more than half of: at least one full link (link_needed). No link fails this
+  (no_link_fails), and so does one link that is not full (partial_fails). For a link to a third side, the same theorem across
+  each of the two cuts asks both links to be full.
+least_checks.py checks that the usual way, one full link and four messages, meets these hypotheses, so both bounds are met. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -275,9 +281,304 @@ theorem free_needs_two_bits (aL : List α) (bL : List β) (ms : List μ) (f : α
   have := carry_count aL bL cells [0, 1, 2, 3] (by decide) ms f hN L κ hκ hA bell 2 two
     (fun x y _ _ => bell_orth x y) E (fun m hm x y _ _ => hE m hm x y) c (fun x _ m hm a b => carry x m hm a b)
   simpa using this
+/-! The links: how much of a state's weight one product direction can catch. -/
+theorem sq_pos (x : F) (h : x ≠ 0) : 0 < x * x := by
+  have t : x < 0 ∨ 0 < x := by
+    rcases (Std.le_total (a := x) (b := 0)) with h1 | h1
+    · left; grind
+    · right; grind
+  rcases t with h | h
+  · have : 0 < -x := by grind
+    have := OrderedRing.mul_pos this this; grind
+  · exact OrderedRing.mul_pos h h
+/-- Cauchy–Schwarz summed (cs_sum): if each X i squared is at most α i times β i, the square of the sum of the X is at most
+the sum of the α times the sum of the β -/
+theorem cs_sum {ι : Type} (l : List ι) (X α' β' : ι → F) (ha : ∀ i, i ∈ l → 0 ≤ α' i) (hb : ∀ i, i ∈ l → 0 ≤ β' i)
+    (h : ∀ i, i ∈ l → X i * X i ≤ α' i * β' i) : S l X * S l X ≤ S l α' * S l β' := by
+  have term : ∀ s t, ∀ i, i ∈ l → 0 ≤ α' i * s * s + (X i + X i) * s * t + β' i * t * t := by
+    intro s t i hi
+    have a0 := ha i hi; have b0 := hb i hi; have hx := h i hi
+    by_cases az : α' i = 0
+    · have x0 : X i = 0 := by
+        apply Classical.byContradiction; intro hn
+        have := sq_pos (X i) hn; rw [az] at hx; grind
+      rw [az, x0]; have := sq_nn t; have := OrderedRing.mul_nonneg b0 this; grind
+    · have ap : 0 < α' i := by grind
+      have k : α' i * (α' i * s * s + (X i + X i) * s * t + β' i * t * t) =
+          (α' i * s + X i * t) * (α' i * s + X i * t) + (α' i * β' i - X i * X i) * (t * t) := by grind
+      have r : 0 ≤ (α' i * s + X i * t) * (α' i * s + X i * t) + (α' i * β' i - X i * X i) * (t * t) := by
+        have := sq_nn (α' i * s + X i * t); have := OrderedRing.mul_nonneg (show 0 ≤ α' i * β' i - X i * X i by grind) (sq_nn t)
+        grind
+      rw [← k] at r
+      apply Classical.byContradiction; intro hn
+      have : α' i * (α' i * s * s + (X i + X i) * s * t + β' i * t * t) < 0 := OrderedRing.mul_neg_of_pos_of_neg ap (by grind)
+      grind
+  have tot : ∀ s t, 0 ≤ S l α' * s * s + (S l X + S l X) * s * t + S l β' * t * t := by
+    intro s t
+    have := S_nonneg l (fun i => α' i * s * s + (X i + X i) * s * t + β' i * t * t) (term s t)
+    have e : S l (fun i => α' i * s * s + (X i + X i) * s * t + β' i * t * t) =
+        S l α' * s * s + (S l X + S l X) * s * t + S l β' * t * t := by
+      rw [S_add, S_add]
+      have e1 : S l (fun i => α' i * s * s) = S l α' * s * s := by
+        rw [S_congr l _ (fun i => (s * s) * α' i) (fun i _ => by grind), S_mul]; grind
+      have e2 : S l (fun i => (X i + X i) * s * t) = (S l X + S l X) * s * t := by
+        rw [S_congr l _ (fun i => (s * t + s * t) * X i) (fun i _ => by grind), S_mul]; grind
+      have e3 : S l (fun i => β' i * t * t) = S l β' * t * t := by
+        rw [S_congr l _ (fun i => (t * t) * β' i) (fun i _ => by grind), S_mul]; grind
+      rw [e1, e2, e3]
+    rw [e] at this; exact this
+  have A0 : 0 ≤ S l α' := S_nonneg l α' ha
+  have B0 : 0 ≤ S l β' := S_nonneg l β' hb
+  by_cases az : S l α' = 0
+  · have y0 : S l X = 0 := by
+      apply Classical.byContradiction; intro hn
+      have := tot (-(S l β' + 1)) (S l X)
+      rw [az] at this
+      have p := sq_pos (S l X) hn
+      have : 0 ≤ -((S l β' + 1 + 1) * (S l X * S l X)) := by grind
+      have := OrderedRing.mul_pos (show (0 : F) < S l β' + 1 + 1 by have := OrderedRing.zero_lt_one (R := F); grind) p
+      grind
+    rw [y0, az]; grind
+  · have ap : 0 < S l α' := by grind
+    have := tot (S l X) (-(S l α'))
+    have k : S l α' * S l X * S l X + (S l X + S l X) * S l X * -S l α' + S l β' * -S l α' * -S l α' =
+        S l α' * (S l α' * S l β' - S l X * S l X) := by grind
+    rw [k] at this
+    apply Classical.byContradiction; intro hn
+    have : S l α' * (S l α' * S l β' - S l X * S l X) < 0 := OrderedRing.mul_neg_of_pos_of_neg ap (by grind)
+    grind
+/-- How much of a table G the product direction u ⊗ v catches -/
+def ov (aL : List α) (bL : List β) (u : α → F) (v : β → F) (G : α → β → F) : F := S aL (fun a => S bL (fun b => u a * v b * G a b))
+def nrm {δ : Type} (l : List δ) (u : δ → F) : F := S l (fun i => u i * u i)
+def nrm2 (aL : List α) (bL : List β) (G : α → β → F) : F := S aL (fun a => S bL (fun b => G a b * G a b))
+theorem two_pos : (0 : F) < 2 := by have := OrderedRing.zero_lt_one (R := F); grind
+/-- Side 1's maps keep inner products as well as weights -/
+theorem bil_keep (aL : List α) (ms : List μ) (K : μ → α → α → F) (κ : F)
+    (hA : ∀ g : α → F, S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a'))) =
+      κ * S aL (fun a => g a * g a)) (g h : α → F) :
+    S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * h a'))) = κ * S aL (fun a => g a * h a) := by
+  have lin : ∀ m a, S aL (fun a' => K m a a' * (g a' + h a')) = S aL (fun a' => K m a a' * g a') + S aL (fun a' => K m a a' * h a') := by
+    intro m a; rw [← S_add]; apply S_congr; intro a' _; grind
+  have e := hA (fun a => g a + h a)
+  rw [S_congr ms _ (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a')) +
+      (S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * h a')) +
+       S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * h a'))) +
+      S aL (fun a => S aL (fun a' => K m a a' * h a') * S aL (fun a' => K m a a' * h a')))
+    (fun m _ => by
+      rw [← S_add, ← S_add, ← S_add]; apply S_congr; intro a _; rw [lin]; grind)] at e
+  rw [S_add, S_add, S_add, hA g, hA h] at e
+  have e2 : S aL (fun a => (g a + h a) * (g a + h a)) = S aL (fun a => g a * g a) + (S aL (fun a => g a * h a) + S aL (fun a => g a * h a)) + S aL (fun a => h a * h a) := by
+    rw [← S_add, ← S_add, ← S_add]; apply S_congr; intro a _; grind
+  rw [e2] at e
+  have : (2 : F) * S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * h a'))) =
+      2 * (κ * S aL (fun a => g a * h a)) := by grind
+  have h2 : (2 : F) ≠ 0 := by have := two_pos (F := F); grind
+  generalize hAeq : S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * h a'))) = A at this ⊢
+  have le1 : A ≤ κ * S aL (fun a => g a * h a) := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
+  have le2 : κ * S aL (fun a => g a * h a) ≤ A := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
+  exact Std.le_antisymm le1 le2
+/-- **Side 1's own steps do not let a product direction catch more** (link_monotone). If in every branch no product direction
+catches more than half the weight, the same holds for the state before -/
+theorem link_monotone (aL : List α) (bL : List β) (ms : List μ) (K : μ → α → α → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : α → F, S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a'))) =
+      κ * S aL (fun a => g a * g a))
+    (Fs : α → β → F)
+    (half : ∀ m, m ∈ ms → ∀ (u : α → F) (v : β → F),
+      2 * (ov aL bL u v (fun a b => S aL (fun a' => K m a a' * Fs a' b)) * ov aL bL u v (fun a b => S aL (fun a' => K m a a' * Fs a' b))) ≤
+        nrm aL u * nrm bL v * nrm2 aL bL (fun a b => S aL (fun a' => K m a a' * Fs a' b)))
+    (u : α → F) (v : β → F) : 2 * (ov aL bL u v Fs * ov aL bL u v Fs) ≤ nrm aL u * nrm bL v * nrm2 aL bL Fs := by
+  let Ku : μ → α → F := fun m a => S aL (fun a' => K m a a' * u a')
+  let G : μ → α → β → F := fun m a b => S aL (fun a' => K m a a' * Fs a' b)
+  let X : μ → F := fun m => ov aL bL (Ku m) v (G m)
+  -- the catch of the state before is the sum of the catches of the branches, along side 1's maps of u
+  have sumX : S ms X = κ * ov aL bL u v Fs := by
+    have w : ∀ m a, S bL (fun b => v b * G m a b) = S aL (fun a' => K m a a' * S bL (fun b => v b * Fs a' b)) := by
+      intro m a
+      simp only [G]
+      rw [S_congr bL _ (fun b => S aL (fun a' => v b * (K m a a' * Fs a' b))) (fun b _ => by rw [← S_mul]), S_comm]
+      apply S_congr; intro a' _; rw [← S_mul]; apply S_congr; intro b _; grind
+    have ovX : ∀ m, X m = S aL (fun a => Ku m a * S aL (fun a' => K m a a' * S bL (fun b => v b * Fs a' b))) := by
+      intro m; simp only [X, ov]; apply S_congr; intro a _
+      rw [← w, ← S_mul]; apply S_congr; intro b _; grind
+    rw [S_congr ms X _ (fun m _ => ovX m)]
+    simp only [Ku]
+    rw [bil_keep aL ms K κ hA u (fun a' => S bL (fun b => v b * Fs a' b))]
+    simp only [ov]; congr 1; apply S_congr; intro a _; rw [← S_mul]; apply S_congr; intro b _; grind
+  have nKu : S ms (fun m => nrm aL (Ku m)) = κ * nrm aL u := hA u
+  have nG : S ms (fun m => nrm2 aL bL (G m)) = κ * nrm2 aL bL Fs := by
+    simp only [nrm2, G]
+    rw [S_congr ms _ (fun m => S bL (fun b => S aL (fun a => S aL (fun a' => K m a a' * Fs a' b) * S aL (fun a' => K m a a' * Fs a' b))))
+      (fun m _ => S_comm _ _ _), S_comm, S_comm aL bL, ← S_mul]
+    apply S_congr; intro b _; exact hA (fun a' => Fs a' b)
+  -- Cauchy–Schwarz over the branches, with 2 X for X
+  have cs := cs_sum ms (fun m => X m + X m) (fun m => nrm aL (Ku m) * nrm bL v + nrm aL (Ku m) * nrm bL v) (fun m => nrm2 aL bL (G m))
+    (fun m _ => by have := OrderedRing.mul_nonneg (S_nonneg aL _ (fun a _ => sq_nn (Ku m a))) (S_nonneg bL _ (fun b _ => sq_nn (v b))); simp only [nrm]; grind)
+    (fun m _ => S_nonneg _ _ (fun a _ => S_nonneg _ _ (fun b _ => sq_nn _)))
+    (fun m hm => by have := half m hm (Ku m) v; simp only [X, G] at this ⊢; grind)
+  rw [S_add, sumX, S_add, nG] at cs
+  have e1 : S ms (fun m => nrm aL (Ku m) * nrm bL v) = κ * nrm aL u * nrm bL v := by
+    rw [S_congr ms _ (fun m => nrm bL v * nrm aL (Ku m)) (fun m _ => by grind), S_mul, nKu]; grind
+  rw [e1] at cs
+  have : κ * κ * (2 * (ov aL bL u v Fs * ov aL bL u v Fs)) ≤ κ * κ * (nrm aL u * nrm bL v * nrm2 aL bL Fs) := by grind
+  exact cancel_pos _ _ _ (OrderedRing.mul_pos hκ hκ) this
+/-- **A full link, times anything, is at most half caught** (branch_half): a table that is the sum over two values j of P j on
+side 1 times Q j on side 2, with the Q every two at right angles and of size 1, and the P every two at right angles and of
+one size ρ, catches at most half its weight in any product direction -/
+theorem branch_half (aL : List α) (bL : List β) (P : Bool → α → F) (Q : Bool → β → F) (ρ : F) (hρ : 0 < ρ)
+    (hP : ∀ j j', S aL (fun a => P j a * P j' a) = if j = j' then ρ else 0)
+    (hQ : ∀ j j', S bL (fun b => Q j b * Q j' b) = if j = j' then 1 else 0) (u : α → F) (v : β → F) :
+    let G : α → β → F := fun a b => S [false, true] (fun j => P j a * Q j b)
+    2 * (ov aL bL u v G * ov aL bL u v G) ≤ nrm aL u * nrm bL v * nrm2 aL bL G := by
+  intro G
+  let js : List Bool := [false, true]
+  let pu : Bool → F := fun j => S aL (fun a => P j a * u a)
+  let qv : Bool → F := fun j => S bL (fun b => Q j b * v b)
+  have hov : ov aL bL u v G = S js (fun j => pu j * qv j) := by
+    simp only [ov, G, pu, qv]
+    rw [S_congr aL _ (fun a => S js (fun j => S bL (fun b => u a * P j a * (v b * Q j b))))
+      (fun a _ => by
+        rw [S_congr bL _ (fun b => S js (fun j => u a * P j a * (v b * Q j b))) (fun b _ => by rw [← S_mul]; apply S_congr; intro j _; grind)]
+        exact S_comm _ _ _)]
+    rw [S_comm]; apply S_congr; intro j _
+    rw [S_prod]; apply S_congr; intro a _; apply S_congr; intro b _; grind
+  have hG : nrm2 aL bL G = ρ + ρ := by
+    simp only [nrm2, G]
+    have e : ∀ a b, S js (fun j => P j a * Q j b) * S js (fun j => P j a * Q j b) =
+        S js (fun j => S js (fun j' => P j a * P j' a * (Q j b * Q j' b))) := by
+      intro a b; rw [S_prod]; apply S_congr; intro j _; apply S_congr; intro j' _; grind
+    rw [S_congr aL _ (fun a => S bL (fun b => S js (fun j => S js (fun j' => P j a * P j' a * (Q j b * Q j' b)))))
+      (fun a _ => S_congr bL _ _ (fun b _ => e a b))]
+    rw [S_congr aL _ (fun a => S js (fun j => S js (fun j' => S bL (fun b => P j a * P j' a * (Q j b * Q j' b)))))
+      (fun a _ => by rw [S_comm]; apply S_congr; intro j _; rw [S_comm])]
+    rw [S_comm]
+    rw [S_congr js _ (fun j => S js (fun j' => (if j = j' then ρ else 0) * (if j = j' then 1 else 0)))
+      (fun j _ => by
+        rw [S_comm]; apply S_congr; intro j' _
+        rw [S_congr aL _ (fun a => P j a * P j' a * S bL (fun b => Q j b * Q j' b)) (fun a _ => by rw [S_mul]),
+          S_congr aL _ (fun a => S bL (fun b => Q j b * Q j' b) * (P j a * P j' a)) (fun a _ => by grind), S_mul, hQ, hP]; grind)]
+    simp [js, S]; grind
+  have bu := bessel aL js (by decide) P ρ hρ (fun j j' _ _ => hP j j') u
+  have bv := bessel bL js (by decide) Q 1 (OrderedRing.zero_lt_one) (fun j j' _ _ => hQ j j') v
+  have cs := cs_sum js (fun j => pu j * qv j) (fun j => pu j * pu j) (fun j => qv j * qv j)
+    (fun j _ => sq_nn _) (fun j _ => sq_nn _) (fun j _ => by grind)
+  simp only [pu, qv] at cs bu bv
+  rw [hov, hG]
+  have : S js (fun j => pu j * qv j) * S js (fun j => pu j * qv j) ≤ (ρ * nrm aL u) * nrm bL v := by
+    have h1 : S js (fun j => pu j * pu j) ≤ ρ * nrm aL u := by
+      simp only [pu, nrm]; rw [S_congr js _ (fun j => S aL (fun a => P j a * u a) * S aL (fun a => P j a * u a)) (fun j _ => rfl)]; exact bu
+    have h2 : S js (fun j => qv j * qv j) ≤ 1 * nrm bL v := by
+      simp only [qv, nrm]; exact bv
+    have n1 : 0 ≤ S js (fun j => pu j * pu j) := S_nonneg _ _ (fun j _ => sq_nn _)
+    have n2 : 0 ≤ S js (fun j => qv j * qv j) := S_nonneg _ _ (fun j _ => sq_nn _)
+    have c2 : S js (fun j => pu j * pu j) * S js (fun j => qv j * qv j) ≤ (ρ * nrm aL u) * (1 * nrm bL v) := by
+      have := OrderedRing.mul_le_mul_of_nonneg_right h1 n2
+      have := OrderedRing.mul_le_mul_of_nonneg_left h2 (show 0 ≤ ρ * nrm aL u by
+        have := S_nonneg aL (fun a => u a * u a) (fun a _ => sq_nn _); simp only [nrm]; exact OrderedRing.mul_nonneg (Std.le_of_lt hρ) this)
+      grind
+    grind
+  grind
+@[simp] theorem S_zero {ι : Type} (l : List ι) : S l (fun _ => (0 : F)) = 0 := by
+  induction l with
+  | nil => rfl
+  | cons i l ih => simp only [S, ih]; grind
+/-- Side 1's cases: its wire q and its reference R' (a cell), with its part α of the shared state -/
+def cellsA (aL : List α) : List ((Bool × Bool) × α) := cells.flatMap (fun qr => aL.map (fun a => (qr, a)))
+theorem S_cellsA (aL : List α) (g : (Bool × Bool) × α → F) : S (cellsA aL) g = S cells (fun qr => S aL (fun a => g (qr, a))) := by
+  have : ∀ (cl : List (Bool × Bool)), S (cl.flatMap (fun qr => aL.map (fun a => (qr, a)))) g = S cl (fun qr => S aL (fun a => g (qr, a))) := by
+    intro cl; induction cl with
+    | nil => rfl
+    | cons qr cl ih =>
+      simp only [List.flatMap_cons]
+      have app : ∀ (l1 l2 : List ((Bool × Bool) × α)), S (l1 ++ l2) g = S l1 g + S l2 g := by
+        intro l1 l2; induction l1 with
+        | nil => show S l2 g = 0 + S l2 g; grind
+        | cons x l1 ih2 => simp only [List.cons_append, S]; rw [ih2]; grind
+      have mp : ∀ (l : List α), S (l.map (fun a => (qr, a))) g = S l (fun a => g (qr, a)) := by
+        intro l; induction l with
+        | nil => rfl
+        | cons a l ih3 => simp only [List.map_cons, S]; rw [ih3]
+      rw [app, mp, ih]; rfl
+  exact this cells
+/-- **Carrying a free question whole needs a full link** (link_needed). Side 1's wire q starts fully linked with a reference
+R' that side 1 keeps; the rest is the shared state f. If side 1's steps (maps on its cases, keeping the weight together)
+leave, in every branch, a full link between side 1 and side 2 times anything (as carrying q whole to side 2 does), then no
+product direction catches more than half the weight of f: f is at least as linked as one full link -/
+theorem link_needed (aL : List α) (bL : List β) (ms : List μ) (f : α → β → F)
+    (K : μ → (Bool × Bool) × α → (Bool × Bool) × α → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : (Bool × Bool) × α → F, S ms (fun m => S (cellsA aL) (fun a => S (cellsA aL) (fun a' => K m a a' * g a') *
+      S (cellsA aL) (fun a' => K m a a' * g a'))) = κ * S (cellsA aL) (fun a => g a * g a))
+    (P : μ → Bool → (Bool × Bool) × α → F) (Q : μ → Bool → β → F) (ρ : μ → F) (hρ : ∀ m, 0 < ρ m)
+    (hP : ∀ m j j', S (cellsA aL) (fun a => P m j a * P m j' a) = if j = j' then ρ m else 0)
+    (hQ : ∀ m j j', S bL (fun b => Q m j b * Q m j' b) = if j = j' then 1 else 0)
+    (carry : ∀ m, m ∈ ms → ∀ a b, S (cellsA aL) (fun a' => K m a a' * ((if a'.1.1 = a'.1.2 then 1 else 0) * f a'.2 b)) =
+      S [false, true] (fun j => P m j a * Q m j b))
+    (u : α → F) (v : β → F) :
+    2 * (ov aL bL u v f * ov aL bL u v f) ≤ nrm aL u * nrm bL v * nrm2 aL bL f := by
+  let Fs : (Bool × Bool) × α → β → F := fun a b => (if a.1.1 = a.1.2 then 1 else 0) * f a.2 b
+  let U : (Bool × Bool) × α → F := fun a => (if a.1.1 = a.1.2 then 1 else 0) * u a.2
+  have mono := link_monotone (cellsA aL) bL ms K κ hκ hA Fs (fun m hm u' v' => by
+    have := branch_half (cellsA aL) bL (P m) (Q m) (ρ m) (hρ m) (hP m) (hQ m) u' v'
+    simp only at this
+    have e : (fun a b => S (cellsA aL) (fun a' => K m a a' * Fs a' b)) = (fun a b => S [false, true] (fun j => P m j a * Q m j b)) := by
+      funext a b; exact carry m hm a b
+    rw [e]; exact this) U v
+  have cnt : ∀ X : F, S cells (fun qr : Bool × Bool => if qr.1 = qr.2 then X else 0) = 2 * X := by
+    intro X; simp [S, cells]; grind
+  have o : ov (cellsA aL) bL U v Fs = 2 * ov aL bL u v f := by
+    simp only [ov]; rw [S_cellsA, ← cnt]
+    apply S_congr; intro qr _
+    by_cases h : qr.1 = qr.2
+    · rw [if_pos h]; apply S_congr; intro a _; apply S_congr; intro b _; simp only [U, Fs, h, ite_true]; grind
+    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by
+        rw [S_congr bL _ (fun _ => 0) (fun b _ => by simp only [U, Fs, h, ite_false]; grind)]; exact S_zero bL)]; exact S_zero aL
+  have nu : nrm (cellsA aL) U = 2 * nrm aL u := by
+    simp only [nrm]; rw [S_cellsA, ← cnt]
+    apply S_congr; intro qr _
+    by_cases h : qr.1 = qr.2
+    · rw [if_pos h]; apply S_congr; intro a _; simp only [U, h, ite_true]; grind
+    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by simp only [U, h, ite_false]; grind)]; exact S_zero aL
+  have nf : nrm2 (cellsA aL) bL Fs = 2 * nrm2 aL bL f := by
+    simp only [nrm2]; rw [S_cellsA, ← cnt]
+    apply S_congr; intro qr _
+    by_cases h : qr.1 = qr.2
+    · rw [if_pos h]; apply S_congr; intro a _; apply S_congr; intro b _; simp only [Fs, h, ite_true]; grind
+    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by
+        rw [S_congr bL _ (fun _ => 0) (fun b _ => by simp only [Fs, h, ite_false]; grind)]; exact S_zero bL)]; exact S_zero aL
+  rw [o, nu, nf] at mono
+  have : (4 : F) * (2 * (ov aL bL u v f * ov aL bL u v f)) ≤ 4 * (nrm aL u * nrm bL v * nrm2 aL bL f) := by grind
+  exact cancel_pos _ _ _ (by have := two_pos (F := F); grind) this
+/-- **No link is not enough** (no_link_fails): a state with no link, u0 on side 1 times v0 on side 2, is wholly caught by the
+product direction u0 ⊗ v0, so it breaks the bound of link_needed -/
+theorem no_link_fails (aL : List α) (bL : List β) (u0 : α → F) (v0 : β → F) (hu : 0 < nrm aL u0) (hv : 0 < nrm bL v0) :
+    ¬ (2 * (ov aL bL u0 v0 (fun a b => u0 a * v0 b) * ov aL bL u0 v0 (fun a b => u0 a * v0 b)) ≤
+      nrm aL u0 * nrm bL v0 * nrm2 aL bL (fun a b => u0 a * v0 b)) := by
+  have o : ov aL bL u0 v0 (fun a b => u0 a * v0 b) = nrm aL u0 * nrm bL v0 := by
+    simp only [ov, nrm]; rw [S_prod]; apply S_congr; intro a _; apply S_congr; intro b _; grind
+  have n : nrm2 aL bL (fun a b => u0 a * v0 b) = nrm aL u0 * nrm bL v0 := by
+    simp only [nrm2, nrm]; rw [S_prod]; apply S_congr; intro a _; apply S_congr; intro b _; grind
+  rw [o, n]; intro h
+  have p := OrderedRing.mul_pos hu hv
+  have := OrderedRing.mul_pos p p
+  grind
+/-- **One link that is not full is not enough** (partial_fails): on one wire each, amounts p on (no, no) and q on (yes, yes)
+with p² > q², the direction (no) ⊗ (no) catches more than half -/
+theorem partial_fails (p q : F) (h : q * q < p * p) :
+    let f : Bool → Bool → F := fun a b => if a = false ∧ b = false then p else if a = true ∧ b = true then q else 0
+    let e0 : Bool → F := fun a => if a then 0 else 1
+    ¬ (2 * (ov [false, true] [false, true] e0 e0 f * ov [false, true] [false, true] e0 e0 f) ≤
+      nrm [false, true] e0 * nrm [false, true] e0 * nrm2 [false, true] [false, true] f) := by
+  intro f e0
+  simp only [ov, nrm, nrm2, f, e0, S]; simp; grind
 end Least
 #print axioms Least.messages_count
 #print axioms Least.bessel
 #print axioms Least.carry_count
 #print axioms Least.bell_orth
 #print axioms Least.free_needs_two_bits
+#print axioms Least.cs_sum
+#print axioms Least.bil_keep
+#print axioms Least.link_monotone
+#print axioms Least.branch_half
+#print axioms Least.link_needed
+#print axioms Least.no_link_fails
+#print axioms Least.partial_fails
