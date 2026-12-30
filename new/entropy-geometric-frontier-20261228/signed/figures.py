@@ -155,4 +155,20 @@ a.set(xlabel='Private atoms H',ylabel='Packet move probability',xticks=[1,2,3,4]
 key(a)
 textbank(.55,['KNOWN-LETTER UNDO','Forecast    •    295 codes, 1 receipt value','Command    •    303 codes, 2 receipt values','Raw word    •    4,405 codes, 23 receipt values','WHERE DO THE OLD BITS GO?','One code per raw class needs 512 values.','The 23-value scheme also saves a fresh index.','Receipt logs can grow without bound.'])
 done(f,'06-memory','Open word exchange, a saved receipt and an autonomous closed replay make different resources available. No register here is imposed by the clock.')
+
+data=json.loads(Path('information.json').read_text())
+f=start('07','How much can a sign know about its wait?','Independent names • p = 3/620 at an active start • fair starting sign. Minimize information about future names at a fixed elapsed bias.')
+a,b=pair('Minimum information per start, in bits','Optimal conditional sign at m = 1/5')
+xx=np.linspace(0,.255,52)
+a.plot(xx,xx*xx/(2*(1-3/620)*np.log(2)),ls='--',c=steel,label='Quadratic bound')
+for j,c,lab in [(0,blue,'144'),(1,red,'288'),(5,teal,'8192')]:
+    a.plot(xx,[r[j]['bits'] for r in data['curves']],lw=2.1,label='Delay '+lab,c=c)
+    obj=data['curves'][40][j];L=obj['L']
+    z=np.arange(1,1101)
+    y=np.tanh(obj['intercept']+obj['slope']*np.where(z<=L,z*3/620-1,L*3/620))
+    b.plot(z,y,lw=2,c=c,label=lab+' letters')
+a.set(xlabel='Absolute held mean',ylabel='Bits')
+b.set(xlabel='Return time in attempts',ylabel='Mean sign given the wait')
+key(a);key(b,3)
+done(f,'07-information','Finite delays use a supplied queue. The unlimited optimum at nonzero bias has infinite Hankel rank. Curves use rounded numerical solutions.')
 pdf.close()

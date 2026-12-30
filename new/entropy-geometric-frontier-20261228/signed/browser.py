@@ -21,13 +21,20 @@ with sync_playwright() as api:
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
             assert p.evaluate("Array.from(document.querySelectorAll('.panel,.pair>div,table')).every(x=>x.scrollWidth<=x.clientWidth+1)")
             assert not errs,errs
-        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==6
+        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==7
         assert '62894/73633' in txt('exact'),errs
         for k in ['sphere','signature','lag','path','repair','gate']:photo(k)
         for i in range(8):
             sel('seed',i)
             fits()
             assert p.evaluate("Math.abs(64*U-3*t*t)<1e-12")
+        photo('info')
+        for j in range(6):
+            sel('delay',j)
+            for m in [0,40,51]:
+                p.locator('#bias').fill(str(m))
+                assert txt('biasValue')==format(m/200,'.3f')
+                fits()
         p.click('#pick')
         combos=set()
         for i in range(56):
@@ -70,6 +77,6 @@ with sync_playwright() as api:
         assert '930' in fr.locator('#route').inner_text()
         assert p.frames[1].evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==11
         fits()
-        print(width,'offline, 6 new + 11 previous plates, 56 assignments, 7 contrasts, 6 probes, 8 addresses, 39 auxiliary sizes, 21 windows, 3 inverse interfaces, nested menus PASS')
+        print(width,'offline, 7 new + 11 previous plates, 56 assignments, 7 contrasts, 6 probes, 8 addresses, 39 auxiliary sizes, 21 windows, 6 delays, 3 inverse interfaces, nested menus PASS')
         p.close()
     b.close()

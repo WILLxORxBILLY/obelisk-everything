@@ -78,7 +78,7 @@ summary{line-height:1.8}.narrow{max-width:560px}
 <header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; / &nbsp; Report 19</small>
 <h1>Which signed return?</h1>
 <p>Every point below crosses the same scalar boundary. Follow a single active address, change the observed record, then test what a reversible device can retain.</p></div></header>
-<nav><div><a href="#sphere">Sphere</a><a href="#signature">Probes</a><a href="#lag">Repetition</a><a href="#repair">Plane repair</a><a href="#path">One path</a><a href="#gate">Private states</a><a href="#prior">Report 18</a></div></nav>
+<nav><div><a href="#sphere">Sphere</a><a href="#signature">Probes</a><a href="#lag">Repetition</a><a href="#repair">Plane repair</a><a href="#path">One path</a><a href="#info">Delay</a><a href="#gate">Private states</a><a href="#prior">Report 18</a></div></nav>
 <main>
 <section id="sphere"><small>01 &nbsp; / &nbsp; Signed geometry</small>
 <h2>One curve, seven free coordinates</h2>
@@ -126,6 +126,12 @@ summary{line-height:1.8}.narrow{max-width:560px}
 <div><h3>One actual trace, two clocks</h3><div id="status"></div><p class="note">This second comparison holds every letter and operation fixed. A clock may count each attempt or additionally count the effective temporary pivot. The pivot is undone before reset.</p></div></div>
 <details><summary>Window length and sparse bias</summary>@5@</details></section>
 
+<section id="info"><small>05B &nbsp; / &nbsp; Information in a wait</small><h2>The least a starting sign must know</h2>
+<p>Give a fair starting sign access to a delayed stream of independent names. Fix the elapsed sign bias. The optimum below minimizes mutual information between that sign and future names at an active start. Here p = 3/620. No matching requirement on longer raw windows is imposed.</p>
+<div class="controls"><label>Absolute held bias <b id="biasValue"></b><input type="range" min="0" max="51" value="40" id="bias"></label><label>Delay in letters<select id="delay"></select></label></div>
+<div class="pair"><div><h3>Conditional mean sign given return time</h3><svg id="logistic" viewBox="0 0 400 260" role="img" aria-label="Best starting sign predictor by waiting length"></svg><p class="note">Teal uses the selected delay. Blue uses 8,192 letters as a numerical approximation to the unlimited optimum. The sign can see only whether a longer wait exceeded its cutoff.</p></div>
+<div id="costcurve"></div></div>
+<details><summary>Exact means at different information costs</summary>@7@</details></section>
 <section id="gate"><small>06 &nbsp; / &nbsp; Reversible capacity</small><h2>What does the inverse know?</h2>
 <div class="pair"><div><h3>Undo on the disjoint parser</h3><label>What must survive?<select id="survive"><option>Named slot</option><option>Command</option><option selected>Raw held word</option></select></label>
 <label>Receipt alphabet R <b id="Rcount"></b><input id="radix" type="range" min="1" max="512" value="23"></label><div id="undo"></div></div>
@@ -276,5 +282,22 @@ $('window').onchange=windows;$('four').onclick=()=>{$('window').selectedIndex=3;
 $('hundred').onclick=()=>{$('window').selectedIndex=20;preset(2)};
 $('survive').onchange=$('radix').oninput=$('private').oninput=gate;
 $('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+const infoData=D.info;
+$('delay').innerHTML=infoData.levels.map(x=>'<option>'+x+'</option>').join('');
+function info(){
+ let i=val('bias'),j=idx('delay'),q=infoData.curves[i],p=3/620;
+ $('biasValue').textContent=fmt(i/200,3);
+ let s=line(39,12,39,220)+line(39,116,386,116)+tx(22,20,'+1')+tx(22,121,'0')+tx(22,222,'−1')+tx(39,243,'1')+tx(208,243,'550')+tx(372,243,'1100');
+ for(let k of [5,j]){
+  let d=q[k],pts=range(1100).map(t=>{
+   let z=t+1>d.L?p*d.L:p*(t+1)-1;
+   return [39+342*t/1100,116-99*Math.tanh(d.intercept+d.slope*z)].join(',')
+  }).join(' ');
+  s+='<polyline fill="none" stroke="'+(k===j?teal:blue)+'" stroke-width="2.4" points="'+pts+'"/>'
+ }
+ $('logistic').innerHTML=s;
+ $('costcurve').innerHTML='<h3>Minimum bits per active start ≈</h3>'+table(['Delay','Bits'],q.map((o,k)=>[o.L,k===j?hi(fmt(o.bits,9)):fmt(o.bits,9)]))+'<p class="note">'+(i?'At nonzero bias no finite homogeneous hidden source reaches the infinite-delay optimum. The same bias can be realized exactly with a finite queue at higher information cost.':'At zero bias a fresh independent sign suffices.')+'</p>'
+}
+$('delay').onchange=$('bias').oninput=info;info();
 preset(3);repair();gate();
 </script></body></html>
