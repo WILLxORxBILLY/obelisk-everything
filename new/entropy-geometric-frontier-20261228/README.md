@@ -48,6 +48,8 @@
 
 **24 · Preparing a fair cycle** · [Exact product, slot and controller costs](prepare/README.md) · [Report](prepare/Report.pdf) · [Offline atlas](prepare/atlas/Atlas.html) · [Eight plates](prepare/atlas/Plates.pdf) · [Replay](prepare/Replay.md)
 
+**25 · Entropy and reusable action** · [What the geometry forces](action/README.md) · [Report](action/Report.pdf) · [Offline atlas](action/atlas/Atlas.html) · [Eight plates](action/atlas/Plates.pdf) · [Replay](action/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

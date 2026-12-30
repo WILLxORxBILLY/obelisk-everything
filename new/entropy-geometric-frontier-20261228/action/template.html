@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>Entropy and action • Obelisk 25</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+.grid span{text-align:center;border-radius:4px;padding:7px 0;color:white;font-size:1.3em}
+code{font:600 .98em ui-monospace,monospace;letter-spacing:.03em}
+.kpi{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.kpi b{font:2em Georgia,serif;display:block;color:var(--teal)}
+.legend{display:inline-block;width:13px;height:13px;border-radius:4px;margin:0 6px 0 0}
+label.wide{width:min(100%,280px)}.wide input{width:100%}
+#live code{font-size:.86em}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink);font-size:15px}
+</style><body>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; / &nbsp; 25</small>
+<h1>What survives a turn?</h1>
+<p>One sign can remain perfectly unpredictable at every future date while five bits about its origin survive. Change the permitted controls and even one retained bit can become too much.</p></div></header>
+<nav><div><a href="#geometry">01 &nbsp; The fold</a><a href="#defect">02 &nbsp; The record</a><a href="#historyTest">03 &nbsp; Histories</a><a href="#motion">04 &nbsp; The pulse</a><a href="#memory">05 &nbsp; Hidden memory</a><a href="#context">06 &nbsp; Origins</a><a href="#plates">Plates</a></div></nav>
+<main>
+<section id="geometry"><small>01 &nbsp; / &nbsp; Original coordinates</small><h2>The cone, the cylinder and the fold</h2>
+<p>Set the depth and the fraction of the available squared radius assigned to unresolved variance. The top disk is a limiting boundary. The azimuth remains a label even where the image collapses.</p>
+<div class="controls"><button id="counted">Counted crossing</button><button id="eq">Equilibrium</button><button id="apex">Apex</button><button id="rim">Rim</button><button id="bottom">Cleavage</button></div>
+<div class="controls"><label class="wide">Depth d &nbsp; <b id="dp"></b><input id="dn" type="range" min="0" max="1000"></label><label class="wide">Share U / (1 − d²) &nbsp; <b id="up"></b><input id="un" type="range" min="0" max="1000"></label><label class="wide">Azimuth &nbsp; <b id="angle"></b><input id="theta" type="range" min="0" max="360" value="40"></label></div>
+<div class="pair"><div><h3>Meridian &nbsp; / &nbsp; radius, height</h3><div id="meridian"></div></div><div><h3>Folded hemisphere &nbsp; / &nbsp; positive branch</h3><div id="fold"></div></div></div>
+<div id="coords" class="result"></div><div class="pair"><div><h3>Entropy in bits</h3><div id="ent"></div></div><div><h3>What is determined?</h3><div id="explain"></div></div></div>
+<div class="pair" id="ports"><div><h3>Retest a collapsed direction</h3>
+<p>Each incoming unit rim direction below folds to the same pole. Choose the left operand and test it against a fixed right operand at 0°. A positive output depth and radius at most one are required.</p>
+<div class="controls"><button id="same">Same rim</button><button id="source">Counted input</button><button id="edge">Cap</button></div>
+<label class="wide">Incident angle <b id="ray"></b><input id="alpha" type="range" min="0" max="36000"></label>
+<label class="wide">Right operands <b id="ns"></b><input id="portsN" type="range" min="1" max="32" value="8"></label>
+<div id="legal" class="result"></div></div>
+<div><h3>What can a panel separate?</h3><div id="arcs"></div><div id="classCost"></div></div></div></section>
+<section id="defect"><small>02 &nbsp; / &nbsp; 4,382 original words</small><h2>The signed defect in motion</h2>
+<p>Each row has a cosine m and defect 1 − m². On a mixed row the signed operation JT rotates by −arccos m. This is a calculation on two real directions. The active word has no obligation to follow this rotation.</p>
+<div class="controls"><label>Observation<select id="obs"><option>Original 294 names</option><option>H = 1 repair</option><option>Optimum · two rows per address</option><option>Optimum · four rows per address</option></select></label><label>Counts × multiplicity<select id="row"></select></label><label class="wide">Signed turns &nbsp; <b id="tn"></b><input id="rot" type="range" min="0" max="12" value="1"></label><button id="turn">Turn once</button></div>
+<div class="pair"><div><h3>Record and residual</h3><div id="orbit"></div></div><div><h3>Whole packet</h3><div id="joint"></div></div></div>
+<div id="signed" class="result"></div><p class="note">There are 286 inert flats at weight 512 and 4,096 active inputs at weight one. Repairs change the observation. Refinements keep every old address. The unmodified counted crossing uses 150,528 units.</p></section>
+<section id="historyTest"><small>03 &nbsp; / &nbsp; Reversible histories</small><h2>Same sign at every stop</h2><p>Start at raw code zero. A is leaf 9 and B is leaf 10. They commute on the packet. Click any letter to change a history. Each step shows the public sign and the raw code, which a sign reader cannot see.</p>
+<div class="controls"><label>Calls<select id="length"></select></label><button id="ab">AB and BA</button><button id="identity">Eight-call identity</button></div>
+<div id="words" class="pair"></div><div id="trace" class="result"></div>
+<p class="note">The guarded domain requires both letters. A strict exterior undoes itself at an immediate repeat. Retaining all ordered calls requires separate access when those cancellations lose them.</p></section>
+<section id="motion"><small>04 &nbsp; / &nbsp; Same phase trace, different assignments</small><h2>Change one leaf before advancing</h2>
+<p>Raw code bit zero is the sign. Choose an odd mask v to change that sign and keep the three address parities. Mask 1 is the original leaf-9 pulse. Each assignment starts at the same incoming word.</p>
+<div class="controls"><label class="wide">Raw code &nbsp; <b id="qc"></b><input id="q" type="range" min="0" max="511" value="0"></label><label>Address<select id="address"></select></label><label>Pulse mask<select id="v"></select></label><label class="wide">Advances after pulse &nbsp; <b id="nn"></b><input id="lag" type="range" min="0" max="511" value="10"></label></div>
+<div class="controls"><button id="plain">Just advance</button><button id="flip">Use pulse</button><button id="one">Leaf 9 + ten</button><button id="all">Mask 511</button></div>
+<div class="pair" id="prog"></div><div class="result" id="reason"></div>
+<p class="note">The requested states after a pulse are the prepared states of the changed words. Execution costs here assume fixed linear actions. Unload, flip and reload uses a different interface with expression reuse. When no 265-dimensional lift exists the preview shows the required answers.</p>
+</section>
+<section id="memory"><small>05 &nbsp; / &nbsp; All delays and words of the selected menu</small><h2>What can the observer keep?</h2>
+<p>Keep the selected pulse and advance options above. One terminal test reads a window after any fixed script. The record must leave the whole window uniform in every cell, under the supplied counting law.</p>
+<div class="controls"><label class="wide">Window length &nbsp; <b id="wn"></b><input type="range" min="1" max="9" value="1" id="window"></label><label>Phase residue record<select id="p"></select></label><button id="test4">Four signs</button><button id="test1">One sign</button></div>
+<div class="pair"><div><h3>Sharp information ceiling</h3><div id="limits"></div></div><div><h3>Row sums at the initial phase</h3><div id="cells"></div></div></div><div id="cross" class="result"></div>
+<p class="note">Changing the phase residue record tests the scalar crossing for one sign. The stronger ceiling on the left accounts for every later script and all outcomes of the selected terminal window.</p></section>
+<section id="context"><small>06 &nbsp; / &nbsp; Posterior geometry</small><h2>Same signed record, different menus</h2>
+<p>On one active address the full packet optimum allows four cells of 128 origins. Exchange labels on two pairs of words without changing a single signed count. Examine all raw affine tests, indexed by the 512 masks including zero.</p>
+<div class="controls"><label>Membership<select id="swap"><option>Original split</option><option>Exchange four labels</option></select></label><label>Cell<select id="label"></select></label><label class="wide">Raw mask &nbsp; <b id="mn"></b><input type="range" min="0" max="511" value="256" id="mask"></label></div>
+<div class="pair"><div><h3>Each dot is one word</h3><div id="cloud"></div></div><div><h3>Full profile access &nbsp; / &nbsp; rank 534</h3><div id="menu"></div></div></div></section>
+<section id="plates"><small>07 &nbsp; / &nbsp; Static evidence</small><h2>Eight proof plates</h2>
+<details><summary>01–02 &nbsp; Fold and finite equilibrium</summary>@1@@2@</details>
+<details><summary>03–04 &nbsp; Defect and raw fibres</summary>@3@@4@</details>
+<details><summary>05–06 &nbsp; Invisible memory and effective actors</summary>@5@@6@</details>
+<details><summary>07–08 &nbsp; The 511 obstruction and fixed lifts</summary>@7@@8@</details></section>
+<details id="history"><summary>Open Report 24 &nbsp; / &nbsp; preparation circuits, Report 23 and earlier atlases</summary><iframe id="mount" title="Report 24"></iframe></details>
+<footer>All choices are tests of declared experiments. No actor law is inferred. This atlas works offline.</footer></main>
+<script>
+'use strict';
+const D=@bank@, $=id=>document.getElementById(id), idx=id=>$(id).selectedIndex, val=id=>+$(id).value,
+range=n=>Array.from({length:n},(_,i)=>i), num=x=>String(x).split('/').map(Number).reduce((a,b)=>a/b),
+set=(id,s)=>$(id).innerHTML=s, opt=(id,list)=>set(id,list.map(x=>'<option>'+x+'</option>').join('')),
+on=(ids,f)=>ids.split(' ').forEach(id=>$(id).oninput=f), teal='#007468',red='#b84228',blue='#3968b0',ink='#112d40',light='#dce9e6',
+line=(x,y,X,Y,c=light,w=1)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}"/>`,
+dot=(x,y,c=teal,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+word=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,
+path=(p,c,w=2)=>`<polyline points="${p.join(' ')}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+svg=(s,h=255)=>`<svg viewBox="0 0 440 ${h}" aria-hidden="true">${s}</svg>`,
+chip=(s,l)=>`<span class="chip ${l?'live':''}">${s}</span>`, fmt=x=>x.toFixed(6), exp=x=>x===0?'0':x.toExponential(4),
+entropy=x=>Math.abs(x)>=1?0:1-((1+x)*Math.log2(1+x)+(1-x)*Math.log2(1-x))/2;
+const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="2" fill="none"/>`,
+tab=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',
+pop=x=>x.toString(2).replaceAll('0','').length,bit=x=>pop(x)%2,sign=q=>1-2*(q&1),
+bar=(s,x,c)=>`<div class="track"><span>${s}</span><span><b style="width:${x*100}%;background:${c}"></b>${fmt(x)}</span></div>`,
+points=(n,fn)=>range(n+1).map(i=>fn(i/n).join(','));
+let dep,share;
+function choose(d,u){dep=d;share=u;$('dn').value=d*1000;$('un').value=u*1000;geometry()}
+function geometry(){
+ let d=dep,U=share*(1-d*d),s=Math.sqrt(U),t=d*d+U,r=Math.sqrt(t),θ=val('theta')*Math.PI/180,
+ x=a=>54+280*a,y=a=>28+280*a,rs=64*U-3*t*t,isCount=Math.abs(d-6/7)<1e-12&&Math.abs(rs)<1e-12;
+ set('dp',fmt(d));set('up',d==1?'undefined':fmt(share));set('angle',val('theta')+'°');
+ set('meridian',svg(line(54,28,334,28,steel(),2)+line(54,28,334,308,blue,3)+line(334,28,334,308,teal,3)+
+ path(points(100,r=>[x(r),y(r*Math.sqrt(1-3*r*r/64))]),red,2)+line(x(d),y(d),x(r),y(d),ink,2)+line(x(r),y(d),x(r),y(r),ink,2)+dot(x(d),y(d),blue)+dot(x(r),y(r),blue)+dot(x(r),y(d),ink,6)+word(54,18,'Apex')+word(343,169,'Wall','start')+word(110,184,'r = d')+word(236,333,'Radius r   →')+word(66,281,'Height 1 − d','start'),349));
+ let f=(v,a,b)=>[215+140*v*Math.cos(a),165-113*b+57*v*Math.sin(a)];
+ let z=path(points(100,x=>f(1,x*2*Math.PI,0)),teal);
+ for(let j=0;j<12;j++)z+=path(points(60,u=>f(Math.cos(u*1.57),j*Math.PI/6,Math.sin(u*1.57))),light);
+ let w=Math.sqrt(1-d*d);
+ set('fold',svg(z+path(points(100,x=>f(w,x*2*Math.PI,d)),blue)+line(...f(0,0,0),...f(0,0,1),ink)+line(...f(0,0,d),...f(w,θ,d),red,2)+dot(...f(s,θ,d),ink,7)+word(215,24,'Cleavage pole')+word(215,279,'Folded radius  '+fmt(s))+word(215,312,'Wall area  |dd| dθ'),349));
+ set('coords',(isCount?'Counted • d = 6/7 · h = 1/7 · U = 4/147 · r² = 16/21<br>':'')+`Height ${fmt(1-d)} &nbsp; · &nbsp; r ${fmt(r)} &nbsp; · &nbsp; U ${fmt(U)} &nbsp; · &nbsp; V ${fmt(1-t)} &nbsp; · &nbsp; 64U − 3r⁴ = ${fmt(Math.abs(rs)<1e-10?0:rs)}`);
+ set('ent',bar('Axial H',entropy(d),ink)+bar('Spectral S',entropy(r),blue)+bar('C lower',U,teal)+bar('C upper',entropy(Math.sqrt(1-U)),teal)+bar('Gain H − S',entropy(d)-entropy(r),red));
+ set('explain',`<p>${d===0?'Limiting upper disk. The axial bit is balanced.':d===1?'All meridians fold to the pole.':'Positive cell. The azimuth is independent of the conditional bias law.'}</p><p>${Math.abs(U-1+t)<1e-9?'Equal variance lengths. Equilibrium also needs constant absolute bias.':'Equal lengths would require U = V = '+fmt((1-d*d)/2)+'.'}</p>S + C can reach <b>${fmt(entropy(r)+entropy(Math.sqrt(1-U)))}</b> here with freely assigned conditional masses.${isCount?' The actual original C is 4/147.':''}`)
+}
+function steel(){return '#7492a1'}
+on('theta',geometry);on('dn',()=>{dep=val('dn')/1000;geometry()});on('un',()=>{share=val('un')/1000;geometry()});
+for(const [id,v] of Object.entries({counted:[6/7,4/39],eq:[0,.5],apex:[0,0],rim:[0,1],bottom:[1,0]}))$(id).onclick=()=>choose(...v);
+choose(6/7,4/39);
+const tau=2*Math.PI,beta=Math.acos(29/32),poleAngle=Math.acos(13/14);
+function pole(a){
+ let n=val('portsN'),starts=range(n).map(i=>n<15?3*beta*i/4:tau*i/n);
+ let point=(t,r)=>[220+r*Math.cos(t),169-r*Math.sin(t)];
+ let trial=x=>starts.map(t=>{let u=(x-t+tau)%tau;return +(u>0&&u<=beta+1e-13)}).join('');
+ let boundaries=starts.flatMap(t=>[t,(t+beta)%tau]).sort((x,y)=>x-y);
+ let count=new Set(boundaries.map((t,i)=>trial((t+(boundaries[i+1]??tau))/2))).size;
+ let k=4/Math.sqrt(3),script=trial(a);
+ set('ray',(a*360/tau).toFixed(3)+'°');set('ns',n);
+ set('legal',(a===poleAngle?'Accepted · d = 6/7 · r² = 16/21':a===0?'Zero output · rejected':a===beta?'Accepted · r² = 1':(script[0]==='1'?'Accepted':'Rejected')+' · output d = '+fmt(k*Math.sin(a))+' · r² = '+fmt(2*k*k*(1-Math.cos(a)))));
+ let img=circle(220,169,129,light);
+ starts.forEach((t,i)=>{let r=129-12*(i%4),c=script[i]==1?teal:'#b2bdc4';img+=path(points(30,x=>point(t+beta*x,r)),c,6)+dot(...point(t+beta,r),c,3)});
+ set('arcs',svg(img+line(220,169,...point(a,145),red,2)+dot(...point(a,145),red,5)+dot(220,169,ink,5)+word(220,16,'Accepted sectors · width '+(beta*360/tau).toFixed(3)+'°')+word(220,337,'Incoming direction in red'),351));
+ set('classCost','<b>'+count+' distinct rows · '+Math.ceil(Math.log2(count))+' bits</b><p class="note">Each probe uses the same input. Green arcs accept it. The panel uses staggered starts through 14 tests and equal spacing thereafter.</p><div style="overflow-wrap:anywhere">'+script+'</div>')
+}
+let incident;function aim(a){incident=a;$('alpha').value=a*36000/tau;pole(a)}
+on('alpha',()=>aim(val('alpha')*tau/36000));on('portsN',()=>pole(incident));
+for(const [id,a] of Object.entries({same:0,source:poleAngle,edge:beta}))$(id).onclick=()=>aim(a);
+aim(poleAngle);
+const view=()=>D.e.views[['old','repair','coarse','split'][idx('obs')]];
+function rows(){
+ let m=view().M;opt('row',m.map(([a,b,n])=>a+' + / '+b+' −   × '+n));$('row').selectedIndex=m.findIndex(([a,b])=>a*b>0);rotate()
+}
+function rotate(){
+ let v=view(),[a,b]=v.M[idx('row')],m=(a-b)/(a+b),δ=1-m*m,n=val('rot'),z=-Math.acos(m),xy=j=>[211+106*Math.cos(j*z),141-106*Math.sin(j*z)];
+ set('tn',n);
+ set('orbit',svg((δ?circle(211,141,106,light)+line(211,21,211,261):'')+line(83,141,339,141,ink)+
+ range(n).map(j=>line(...xy(j),...xy(j+1),light,2)+dot(...xy(j),teal,4)).join('')+line(211,141,...xy(n),red,3)+dot(...xy(n),red,6)+word(351,146,'visible','start')+word(211,15,δ?'residual':'pure row')+word(212,280,`m = ${fmt(m)}    ·    δ = ${fmt(δ)}`),301));
+ set('joint',tab([['Record labels',v.names],['Signed dimension',v.signed],['r²',v.t],['b₀ = U',v.b[0]],['b₁',v.b[1]],['b₂',v.b[2]],['b₁ / U',v.plane],['S + C',fmt(v.S+v.C)]]));
+ set('signed',`${v.residual=='0'?'On the counted crossing.':'Away from crossing by '+v.residual+'.'} ${v.plane=='6/7'?'The literal plane condition holds.':'The literal plane needs b₁ / U = 6/7.'} ${δ?'The arrow shows the row vector after '+n+' signed turns.':'This pure row has just one dimension.'}`)
+}
+on('obs',rows);on('rot row',rotate);$('turn').onclick=()=>{$('rot').value=(val('rot')+1)%13;rotate()};rows();
+let histories;
+opt('length',[2,4,6,8,10,12,14]);
+function start(n){$('length').selectedIndex=n/2-1;histories=['AB'.repeat(n/2),'BA'.repeat(n/2)];spell()}
+function spell(){
+ let n=val('length'),vals=[];
+ set('words',histories.map((s,k)=>{
+  let q=0,j=0,l=[],both=s.includes('A')&&s.includes('B');
+  for(let c of s){q^=c=='B'?129:1;j=+(c=='B')-j;l.push(q)}
+  vals.push([q,both,j]);return `<div><h3>Word ${k+1}</h3><div class="row">${s.split('').map((c,i)=>`<button data-k="${k}" data-i="${i}">${c}</button>`).join('')}</div><p>Sign &nbsp; + ${l.map(i=>i&1?'−':'+').join(' ')}</p>Code &nbsp; 0 → ${l.join(' → ')}<p>Strict exponent ${j} · ${both?'both guards':'one guard'}</p></div>`
+ }).join(''));
+ let [a,b]=vals,d=+(a[0]!==0),l=n/2;
+ set('trace',`${a[0]===b[0]?'Equal endpoints.':'Different endpoints.'} ${a[1]&&b[1]&&a[0]===b[0]?'Equal full guarded and total effects.':''} ${a[1]?'Word 1 belongs to a class of '+(2**(n-1)-2*(1-d))+' spellings. A strict exterior retains at most '+(l+ +(l%2===d))+' classes here.':'Word 1 uses only one actor.'}`)
+}
+$('words').onclick=e=>{let {k,i}=e.target.dataset;if(i!=null){let s=histories[k];histories[k]=s.slice(0,+i)+(s[i]=='A'?'B':'A')+s.slice(+i+1);spell()}};
+on('length',()=>start(val('length')));$('ab').onclick=()=>start(2);$('identity').onclick=()=>start(8);start(2);
+let pulse=true;
+const keys=['lit','free'],names=['Prescribed','Optimized'],mask=()=>pulse?val('v'):0,menu=k=>D.m[k][idx('v')],
+pub=(q,a)=>{let x=((q>>1)&63)|((q>>7)<<10);x|=((a^x^(x>>3))&7)<<6;return x|(((q&1)^bit(x))<<9)},
+bin=(a,n)=>a.toString(2).padStart(n,'0').split('').reverse().join('');
+opt('v',range(256).map(i=>2*i+1));opt('address',range(8).map(i=>bin(i,3)));opt('p',range(10).map(i=>2**i));$('p').selectedIndex=5;
+function motion(){
+ let q=val('q'),v=mask(),h=val('lag'),a=idx('address');set('qc',q);set('nn',h);
+ $('plain').classList.toggle('active',!pulse);$('flip').classList.toggle('active',pulse);
+ set('prog',keys.map((k,j)=>{
+ let Q=D.d[k],P=menu(k),u=Q.indexOf(q^v),i=(u+h)%512,r=Q[i],s=range(9).map(t=>sign(Q[(i+t)%512])<0?'−':'+');
+ let c=[0,0];Q.forEach((z,t)=>c[t%2]+=Q[(Q.indexOf(z^v)+h)%512]&1);
+ return `<div><h3>${names[j]}</h3><div class="big">${s.join(' ')}</div>${tab([['Phase before',Q.indexOf(q)],['After control',u],['After advance',i],['Final raw code',r],['Final leaves',bin(pub(r,a),12)],['Negative by parity',c.join(' / ')],['Minimum span',v?P.rank.at(-1):265]])}<p class="${!v||P.lift?'value':'bad'}">${!v?'Existing advance only':P.lift?'Fixed lift at 265':'Requires extended carrier'}</p></div>`
+ }).join(''));
+ set('reason',(v===1&&h===10?'The odd counts 129 and 127 certify the sharp 511 bound. ':'')+'Both entry charts give identical unanchored sign histories. This test compares the same raw input with the selected action. Leaves read from bit zero upward.');memory()
+}
+function memory(){
+ let l=val('window'),p=val('p'),P=D.d.powers[idx('p')],r=D.d.windows[l-1].p;set('wn',l);
+ set('limits',keys.map((k,i)=>{
+ let m=mask()?Math.max(...menu(k).menu.filter(v=>v<=r)):r;
+ return `<p>${names[i]} &nbsp; · &nbsp; ${Math.log2(m)} bits &nbsp; · &nbsp; modulo ${m}</p><div style="height:15px;background:${light}"><div style="height:100%;width:${20*Math.log2(m)}%;background:${i?teal:blue}"></div></div><p class="note">${p<=m&&(!mask()||menu(k).menu.includes(p))?'Selected residue itself works and updates.':p<=m?'Selected residue is invisible but needs more state to update.':'Selected residue fails for some script.'}</p>`
+ }).join(''));
+ let u=1-P.delta.reduce((n,d)=>n+(d*p/512)**2,0)/p,c=P.delta.reduce((n,d)=>n+entropy(d*p/512),0)/p;
+ let verdict=keys.map((k,i)=>names[i]+' · '+(!mask()?'128':menu(k).menu.includes(256)?'256':'all allowed factors tie')).join('<br>');
+ let groups={};P.delta.forEach(d=>groups[d]=(groups[d]||0)+1);
+ set('cells',tab([['Signed sum','Residues'],...Object.entries(groups)])+`<p>${512/p} words in each of ${p} cells. Active row means equal the sums divided by this count.</p>`);
+ set('cross',`<p>Initial sign only &nbsp; · &nbsp; U = ${P.U} &nbsp; · &nbsp; r² = ${P.t} &nbsp; · &nbsp; crossing residual ${P.res}</p><p>One address at this residue · S + C = ${fmt(entropy(Math.sqrt(u))+c)}<br>All eight at this residue · packet S + C = ${fmt(entropy(Math.sqrt(36/49+4*u/147))+4*c/147)}</p><p>Best self-updating modulus at one address<br>${verdict}</p><p>For the full packet only modulus 512 on every address maximizes this sum. It leaves the crossing.</p>`)
+}
+on('q lag address',motion);on('v',()=>{pulse=true;motion()});on('window p',memory);
+for(const [id,v] of Object.entries({test4:4,test1:1}))$(id).onclick=()=>{$('window').value=v;memory()};
+$('plain').onclick=()=>{pulse=false;motion()};$('flip').onclick=()=>{pulse=true;motion()};$('all').onclick=()=>{pulse=true;$('v').value=511;motion()};$('one').onclick=()=>{pulse=true;$('v').value=1;$('lag').value=10;motion()};motion();
+opt('label',range(4));
+function posterior(){
+ let x=idx('swap'),k=idx('label'),w=val('mask'),f=D.e[x?'swap':'split'],S=range(512).filter(q=>f[q]==k);
+ set('mn',w);
+ let M=range(512).map(a=>S.reduce((s,q)=>s+1-2*bit(q&a),0)/S.length);
+ let m=M[w],constant=M.filter(i=>Math.abs(i)===1).length;
+ set('cloud',svg(range(512).map(q=>dot(12+13*(q%32),12+14*Math.floor(q/32),f[q]!==k?light:bit(q&w)?red:teal,f[q]===k?5:3)).join(''),240)+'<p class="note">Selected cell · teal is +1, red is −1 under this probe. Codes increase from left to right.</p>');
+ set('menu',tab([['Sign mean',M[1]+''],['Selected mean',fmt(m)],['Selected defect',fmt(1-m*m)],['Constant masks',constant],['Affine dimension',9-Math.log2(constant)],['Common actors','2^'+(524+Math.log2(constant))],['Mean fourth return',fmt(M.reduce((z,m)=>z+m*m*(1-m*m),0)/512)]]))
+}
+on('swap label mask',posterior);posterior();
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></body></html>

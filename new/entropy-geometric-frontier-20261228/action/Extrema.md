@@ -93,11 +93,25 @@ Both four-label records have identical masses, named sign matrices, defect and e
 
 ## 4. What if the crossing must survive?
 
-Keep the original name counts. For any refinement of the old record,
+Keep the original name counts. For any refinement of the old record, compare the variance drop with the shell residual.
 $$
  U-U'=E(m'-m)^2,\qquad
- 64U-3(d^2+U)^2
+ R(U)=64U-3(d^2+U)^2.
 $$
-has strictly increasing second expression as a function of $U$ on the cell. The identity is conditional orthogonality. Therefore a refinement preserves the counted crossing **iff** it preserves every original conditional bias. At each active address it must remain balanced on each child. All such records tie on $S+C$. An arbitrary pairing of positive and negative words already permits eight bits of refinement. The optimum of section 3 has $U=51/7168$ and leaves the crossing. The next appendix on [controlled histories](Dynamics.md) imposes the same test at every continuation.
+The first identity follows by conditional orthogonality. The residual increases strictly since its derivative is at least 58 on the cell. Therefore a refinement preserves the counted crossing **iff** it preserves every original conditional bias. At each active address it must remain balanced on each child. All such records tie on $S+C$. An arbitrary pairing of positive and negative words already permits eight bits of refinement. The optimum of section 3 has $U=51/7168$ and leaves the crossing. The appendix on [controlled histories](Dynamics.md) imposes the same test at every continuation.
 
 For a fair pivotal switch with unchanged interpretation, forced positive, forced negative and pivotal masses have to be $(1-U+d)/2,(1-U-d)/2,U$. In particular $U\le1-d$. The geometric first shell $64U=3t^2$ extends past this bound near the wall. The [original derivation](../crossing/README.md) proves the equal-count minimum of 294 and its exact calibrated meaning. A finite mixture of forced and fair rows has $C=U$ and cannot satisfy the interior conditional upper equality. The packet crossing and continuous entropy equilibrium are different constraints.
+
+## 5. The counted crossing as a direct test of the fold
+
+Use the [ordered real representative product](../native/README.md), with its explicitly granted unit rim operands, cap and positive output depth. Fix $Q=(1,1,0)$ and compare it to
+$$
+ P=(1,13/14,3\sqrt3/14).
+$$
+Both inputs fold to exactly the same pole, with zero axial and spectral entropy. Yet $K(Q,Q)=0$ is inadmissible and $K(P,Q)=(6/7,6/7,2/(7\sqrt3))$ has exactly the original counted depth and squared radius $16/21$. One bit is necessary and sufficient to retain the response on this pair. The product realizes the coordinates only. It cannot name the 294 occurrences.
+
+**Exact finite cost on that pole.** With $m\ge1$ specified right rim operands, the largest possible number of different one-call legality rows on the entire left rim is $2m$. Thus $\lceil\log_2(2m)\rceil$ bits can be necessary even with precisely the same folded state. Granting every right operand requires distinguishing every angle. Already a dense countable menu separates them.
+
+Indeed let $\theta$ be the left angle minus the right angle modulo $2\pi$. The output has depth $k\sin\theta$ and squared radius $2k^2(1-\cos\theta)$. The difference of squared radius and depth squared is $k^2(1-\cos\theta)^2$. Thus acceptance is exactly the half-open arc $(0,\beta]$ where $\cos\beta=29/32$. Each right operand rotates that arc. With at most $2m$ endpoints there are at most $2m$ rows, including endpoint ties since all arcs have the same closure convention. Distinct angles give distinct translated response arcs differing on an open interval.
+
+For $m\le14$ place successive starts $3\beta/4$ apart. The total length is below $2\pi$, and the empty row, all singletons and all neighboring pairs occur. For $m\ge15$ place the starts equally around the circle. Here $2\pi/15<\beta<2\pi/14$ by the cosine Taylor bounds through degrees two and four. Also $\beta/(2\pi)$ is irrational. Otherwise $2\cos\beta$ would be a rational algebraic integer, whereas it is $29/16$. The rows are all consecutive circular blocks of either $\lfloor m\beta/(2\pi)\rfloor$ or one more starts, both sizes positive and below $m$. Both occur between consecutive starting angles and rotation gives every translate. This attains $2m$ in both cases. Only the response of each single probe on the original case is requested.

@@ -133,8 +133,8 @@ Each split pair contributes one bit of weight in either orientation. Each unspli
 
 Both banks have $C=1/512$ and a common actor. The raw bank gives $\bar W=0$ and $I=511/512$ bits under uniform actual-hit choice. In the prepared bank
 $$
- M_4=\frac{203}{2^{24}},\qquad
- \bar W=\frac{32565}{2^{24}},\qquad
+ M_4=\frac{203}{2^{24}},\quad
+ \bar W=\frac{32565}{2^{24}},\quad
  0.998589657089995915<I<0.998589657089995916.
 $$
 The exact information is $\sum_j A_j h_2(j/512)/2^{265}$. The integer checker brackets it by the first 48 terms in section 4 with tail at most $M_{96}$, enclosing $\ln2$ by the positive series for $2\operatorname{atanh}(1/3)$ and a geometric remainder. The centre by itself remains balanced at every address under either loader. Even the full **unlabeled** probe histogram distinguishes raw from prepared yet cannot identify which assignment was used. The two linear codes actually agree as sets of phase readings. Their associations to raw origins can still differ.

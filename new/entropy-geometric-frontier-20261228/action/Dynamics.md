@@ -77,3 +77,30 @@ For the sign alone the largest invisible phase record has 32 values. In either r
 At the one-address optimum in Appendix A the cell sizes are 255 and 257. A permutation inducing an update on that two-cell quotient must fix both cells by size, impossible for a transitive cycle. At the packet optimum every cell has size 128 or 256. A transitive factor can have only equal sizes, hence would have to be phase modulo four or two. Both factors have balanced signs and cannot have the optimizing biases. Thus **no maximizing refinement in either finite optimization updates by itself under this advance**. Equilibrium of a conditional entropy functional is weaker than reusability.
 
 In the other direction an autonomous refinement of the address for the single cycle must be a residue factor. Among them the crossing survives exactly up to 32 labels. At 64, 44 rows remain balanced while twenty have signed imbalance four in eight. The [fixture](dynamics.json) includes all ten possible sizes, the exact residual $64U-3t^2$ and all signed row sums.
+
+## 5. What does entropy favor if the record must update itself?
+
+Keep the advance. Every deterministic refinement of the address which updates itself on every step is a cyclic residue, up to renaming. Indeed if a pair is identified, all its translates remain identified. The following sharp results use **the same objective** $S+C$ as Appendix A, with no preference for the number of labels.
+
+**One address.** For modulus $p$ the mean defect $u$ and the sum in bits are as follows. Write $c=(44+20g(1/2))/64$.
+$$
+\begin{array}{c|c|l}
+ p & u & S+C\\ \hline
+ 1,\ldots,32\text{ (powers of two)}&1&1\\
+ 64&59/64& f(59/64)+c\\
+ 128&3/4& f(3/4)+3/4\\
+ 256&1/2& f(1/2)+1/2\\
+ 512&0&1
+\end{array}
+$$
+Read the biases by summing each residue in the trace. At 128 and 256 every row is either fair or pure, so $C=u$. The three interior sums lie in $(1.082062,1.082063)$, $(1.104578,1.104579)$ and $(1.100876,1.100877)$ respectively. The [integer certificate](autonomous.py) uses the series in Appendix A up to degree 199, bounding the tail before division by $\ln2$ by $x^{200}/(400\cdot399(1-x))$. The winner is **phase modulo 128**. Equal variance at 256 loses because conditional entropy hits its lower bound.
+
+Include any one odd pulse. Neither 64 nor 128 survives on either chart by the [descent tests](menus.json). Hence 256 is uniquely best when available, otherwise every surviving factor ties at one bit. This gives respectively one win and 255 ties over the prescribed menus, 128 wins and 128 ties over the optimized menus. For several pulses intersect the allowed sets.
+
+**All 294 names.** Allow different moduli at every address. From the table every local conditional entropy is at most $1.03u$. The same bound holds after averaging, since the inactive terms vanish. But $-f'(36/49)>1.07$ by the first 24 positive terms of the derivative series. Therefore
+$$
+ S+C\le f(36/49)-1.07U+1.03U .
+$$
+Full disclosure attains $f(36/49)$. It is the **only maximizing partition**, because only modulus 512 has zero defect. This remains true under any additional permutations within addresses. Requiring the old scalar crossing instead leaves all feasible factors through modulus 32 tied. The weights and the question matter even after fixing the motion.
+
+**The exact hidden cost of retaining a static optimizer.** If a larger state carries one of Appendix A's maximizing displays and updates under advance, its future rows must distinguish every phase. At one address the 255-word cell cannot be a union of even-sized residue classes. At the packet optimum each local defect is $1-(55/64)^2<1/2$. Any display factoring through a proper residue has defect at least $1/2$ by the table and conditional orthogonality. Consequently the least additional alphabet at one address has size 257. On the packet it has size 256 if any orientation is left unsplit and 128 if all are split. Full phase indexed within the displayed cell suffices for reversible updates. These lower bounds persist with additional controls.
