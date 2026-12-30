@@ -13,7 +13,12 @@ def H(t):
     r=[Q(1)]
     for _ in range(6):
         r=[a*t*t+b*(1-t*t) for a,b in zip(r+[0],[0]+r)]
-    return sum(a*3/((2*i+1)*(2*i+3)) for i,a in enumerate(r))
+    moment=Q(1)
+    total=0
+    for j,a in enumerate(r):
+        total+=a*moment
+        moment*=Q(2*j+1,2*j+4)
+    return total
 def costs(l):
     G=(47*(1-l)**2-7*(1+l)**2)/200
     v=(1+l)/(1+5*l)
@@ -36,14 +41,14 @@ def harmonic(i,l):
     z=1-y-x
     assert x-v*y+l*z==x-v**3*y+l**3*z==0
     if i=='even':return x-y/2-z*H(l)
-    if i=='odd':return (x-y*H(v)-3*z*l/2)/l
+    if i=='odd':return (x-y*H(v)-41*z*l/20)/l
     if i=='tail':return x-y*H(v)-z*H(l)
     n=int(i)
     return (x+y*P(n,-v)+z*P(n,l))/(l**(n%2)*(1-5*l if n==7 else 1))
 names='B H high low mixed mixed2 floor derivative E z h minus plus'.split()
 expected=[(n,Q(),Q(9,20) if j<6 else Q(1,5)) for j,n in enumerate(names)]
 expected+=[(str(i),Q(j,10),Q(j+1,10)) for i in range(4,12) for j in range(2)]
-expected+=[('even',Q(),Q(1,100)),('odd',Q(),Q(1,100)),('tail',Q(1,100),Q(1,5))]
+expected+=[('even',Q(),Q(1,50)),('odd',Q(),Q(1,50)),('tail',Q(1,50),Q(1,5))]
 def read():
     for f in ['coefficients','harmonic']:
         for i,a,b,c,m,*values in csv.reader(Path(__file__).with_name(f+'.csv').open()):
@@ -67,6 +72,6 @@ for j,(name,a,b) in enumerate(expected):
         t=a+i*(b-a)/82
         f=costs(t)[j] if j<len(names) else harmonic(name,t)
         assert f*unmap(den,t,a,b)==unmap(num,t,a,b)
-assert Q(13*3*101,12**2*100)/Q(49,100)**2<Q(3,2)
+assert 4 < Q(41,20)**2*(1-Q(1,50)**2)**3
 print('PASS 32 sign tests, 2592 exact interpolation equalities, including degree 7 endpoint')
 print('PASS independent zonal recurrence and derivative tail')

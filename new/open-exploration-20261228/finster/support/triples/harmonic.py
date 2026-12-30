@@ -10,7 +10,7 @@ x=(1-5*l*l)/(10*(1-l)*(1+3*l))
 y=(1+5*l)**3/(10*(1+3*l)*(1+2*l+5*l*l))
 z=4/(5*(1-l)*(1+2*l+5*l*l))
 def P(n,u):return s.gegenbauer(n,Q(3,2),u)/s.binomial(n+2,2)
-def H(u):return sum(s.binomial(6,i)*u**(12-2*i)*(1-u*u)**i*3/((2*i+1)*(2*i+3)) for i in range(7))
+def H(u):return sum(s.binomial(6,i)*u**(12-2*i)*(1-u*u)**i*s.catalan(i)/4**i for i in range(7))
 rows=[]
 def proof(k,a,b,f):
     n,d=s.cancel(f).as_numer_denom()
@@ -24,9 +24,9 @@ def proof(k,a,b,f):
         rows.append([k,a,b,part,m,*q])
 for i in range(4,12):
     for j in range(2):proof(i,Q(j,10),Q(j+1,10),(x+y*P(i,-v)+z*P(i,l))/(l**(i%2)*(1-5*l if i==7 else 1)))
-end=Q(1,100)
+end=Q(1,50)
 proof('even',0,end,x-y/2-z*H(l))
-proof('odd',0,end,(x-y*H(v)-3*z*l/2)/l)
+proof('odd',0,end,(x-y*H(v)-41*z*l/20)/l)
 proof('tail',end,Q(1,5),x-y*H(v)-z*H(l))
 with Path(__file__).with_name('harmonic.csv').open('w') as out:
     csv.writer(out,lineterminator='\n').writerows(rows)

@@ -110,15 +110,17 @@ $$
 $$
 at $1,-v,l$ respectively. Its moments through degree three are $1,0,1/5,0$. Its conditional cost is the constant $2(1-l)x=F$. It defeats every continuous PSD pair minorant with a larger constant, even if the minorant is specified on **all** planes.
 
+**Correction after independent review.** Report 11 and the first draft of this report used the wrong transverse density. A coordinate on the sphere in four real coordinates has second moment $1/4$, not $1/5$. The corrected density follows from slicing by latitude and the even moments below follow by integration by parts. The new ledger and reader replace both old tail checks. The order-three proof above never used the harmonic tail.
+
 Here are details extending the [short-interval harmonic proof](../../structure/shell/README.md#an-obstruction-at-every-harmonic-degree). By the zonal decomposition proved there it suffices that $x+yP_j(-v)+z_*P_j(l)\ge0$ for all j, where
-$$ P_j(t)=\mathbb E(t+i\sqrt{1-t^2}\,s)^j,\qquad s\text{ has density }\tfrac34(1-s^2)\text{ on }[-1,1]. $$
+$$ P_j(t)=\mathbb E(t+i\sqrt{1-t^2}\,s)^j,\qquad s\text{ has density }2\sqrt{1-s^2}/\pi\text{ on }[-1,1]. $$
 The first moments settle degrees 0 through 3. [Rational coefficients](harmonic.csv) settle degrees 4 through 11 on $[0,1/10],[1/10,1/5]$, after removing a factor l in odd degrees and also $1-5l$ in degree 7.
 
-For $j\ge12$ the modulus is bounded by $H_{12}(t)=\mathbb E(t^2+(1-t^2)s^2)^6$ with $\mathbb E s^{2i}=3/((2i+1)(2i+3))$. On $[1/100,1/5]$ we check $x-yH_{12}(v)-z_*H_{12}(l)>0$. Below $1/100$ and in even degree, $P_j(-v)=P_j(v)\ge-1/2$ by PSD on three equiangular vectors of inner product v. We check $x-y/2-z_*H_{12}(l)>0$. In odd degree $j\ge13$, $P_j(0)=0$. Differentiating on $0\le t\le1/100$, the complex base has derivative bounded by $101/100$ and modulus bounded by $\exp[-(49/100)(1-|s|)]$. Integrating with $1-s^2\le2(1-|s|)$ gives
+For $j\ge12$ the modulus is bounded by $H_{12}(t)=\mathbb E(t^2+(1-t^2)s^2)^6$ with $\mathbb E s^{2i}=\binom{2i}i/(4^i(i+1))$. On $[1/50,1/5]$ we check $x-yH_{12}(v)-z_*H_{12}(l)>0$. Below $1/50$ and in even degree, $P_j(-v)=P_j(v)\ge-1/2$ by PSD on three equiangular vectors of inner product v. We check $x-y/2-z_*H_{12}(l)>0$. In odd degree $j\ge13$, $P_j(0)=0$. Write $r=|t+i\sqrt{1-t^2}\,s|$. For $j\ge3$, $j(1-r^2)r^{j-1}\le1$. The maximum occurs at $r^2=(j-1)/(j+1)$ and $(1+2/(j-1))^{(j-1)/2}\ge2$. The derivative of the base has modulus at most $(1-t^2)^{-1/2}$. Differentiating and using $\mathbb E(1-s^2)^{-1}=2$ gives
 $$
- |P_j'(t)|\le (101/100)3j/[(49/100)^2(j-1)^2]<3/2.
+ |P_j'(t)|\le 2/(1-t^2)^{3/2}<41/20,\qquad 0\le t\le1/50 .
 $$
-The final check is $(x-yH_{12}(v)-3z_*l/2)/l>0$ by continuous extension. These tests cover infinite harmonic degree.
+The final check is $(x-yH_{12}(v)-41z_*l/20)/l>0$ by continuous extension. These tests cover infinite harmonic degree.
 
 ## Where the order count comes from
 
