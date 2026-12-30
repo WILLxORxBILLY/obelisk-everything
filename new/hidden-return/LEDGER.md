@@ -64,3 +64,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 07 · A recurrent entrance
 
 [Report 07](07/REPORT-07.md) gives a stationary window criterion, a distance bound and a rational target at distance zero from finite devices with no finite realization. [Five fixed names](07/RECURRENCE.md) suffice even at one recurrent public vertex. Two fair names with a constant tail and whole-pair requests admit a cutoff. A hidden positive unit can be enforced at every date. The original computation also needs synchronized initialization. Undecidability for fully recurrent numerical inputs remains open. [Ledger](07/LEDGER.md) · [Interactive atlas](07/atlas/index.html) · [Exact replay](07/replay.sh).
+
+## Edition 08 · Synchronized computation under full recurrence
+
+[Report 08](08/REPORT-08.md) resolves the remaining decision question of Edition 07. A private conditional entry and a verification loop on the machine's own trajectory give **recursively enumerable completeness with fixed names and fixed public guard**. No computable flat depth, seed, size or order bound exists in the full rational input. The first positive delay is the sharp class boundary. [Theorem 08.8](08/REPORT-08.md) gives exact wait order for the universal input family and separates it from seed count. The least hard probe count remains open. [Proof](08/REDUCTION.md) · [Ledger](08/LEDGER.md) · [Atlas](08/atlas/index.html) · [Exact replay](08/replay.sh).

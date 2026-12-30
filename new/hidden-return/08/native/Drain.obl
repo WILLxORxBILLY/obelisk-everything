@@ -1,0 +1,13 @@
+# Correct and too-early decisions for scratch counts zero through three.
+model Drain { case 8 }
+read count = [0,1,2,3,0,1,2,3]
+read leave = [1,0,0,0,0,1,1,1]
+read empty = [1,0,0,0,1,0,0,0]
+read error = other(empty,leave)
+read shallow = [0,0,0,0,0,1,0,0]
+refute covers(count,leave)
+refute covers(leave,error)
+refute covers(empty,leave)
+prove covers([leave,empty],error)
+prove covers([error,count],leave)
+prove covers([leave,count],shallow)
