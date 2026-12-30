@@ -5,3 +5,15 @@
 Starting point `c6695e0bcc10e15bf286e930238f2a6644490bd6`. For a partial sampler a frequent verified word together with a low-degree cover on retained tapes suffices under fixed exclusion. The proof permits hidden low-rank errors. These are sufficient hypotheses. No general sampler or new language rule is assumed.
 
 With Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` on the search path, run `lean -j2 -DwarningAsError=true Learn.lean` here. Four dependency reports check the rank budget and transfer from a per-span bound to a fixed test index. The [native proof](native/Interpolate.lean) checks six interpolation statements. The structural arguments, explicit generator use and complexity reductions are written mathematics.
+
+[Sharp degree threshold](DEGREE.md) · [Binary oracle reduction](SHIELD.md) · [Conditional hierarchy theorem](ORACLES.md) · [Reply checks](Shield.lean)
+
+The full proof driver imports all three handwritten modules together. Run these commands in this folder with the above toolchain, Python 3.12 and the Mathlib checkout at the stated pin.
+
+```sh
+set -eo pipefail
+python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
+python3 -IB controls.py | diff -u controls.log -
+```
+
+[Rebuild log](rebuild.log) · [Ranks and encodings](controls.log) · [Raw witness and rank data](controls.json). The eight reports for Shield check integer amplification, reply cases, a finite union estimate and summing the assumed per-factor costs. The degree filtration, sharp examples, complexity arguments and oracle constructions are written proofs. The verified cases are finite controls. The native verifier has separate dependencies and both export paths in its [replay notes](native/README.md#4-replay).
