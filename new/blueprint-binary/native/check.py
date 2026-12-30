@@ -253,7 +253,10 @@ def check_population(vals):
 
 
 def main(exe):
+    import feedback
+    equal(feedback.program(), (HERE/"Feedback.obl").read_text(), "feedback source")
     specs = {
+        "Feedback": (40, 7, columns(feedback.FIELDS, feedback.rows())),
         "Shift": (16, 11, columns("unit H L C1 C0 A B2 B1 B0 N2 N1 N0 D top bottom "
                                   "flipH flipL NH NL NC1 NC0 incH incL", forward_rows())),
         "Undo": (32, 9, columns("unit A N2 N1 N0 D legal B2 B1 B0 H L C1 C0 next2 next1 next0 digit",

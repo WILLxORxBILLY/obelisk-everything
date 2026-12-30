@@ -27,7 +27,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
         return Ok(());
     }
-    let a = allocate(&g)?;
+    let a = match input.get("precision") {
+        Some(s) => blueprint_binary::allocate_bits(&g, serde_json::from_value(s.clone())?)?,
+        None => allocate(&g)?,
+    };
     let program = Intervals::new(&g, 2, a.upper.clone()).unwrap();
     let mut probes = vec![];
     if let Some(obj) = input.get("probes") {

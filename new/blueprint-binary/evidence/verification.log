@@ -1,0 +1,70 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Shift exact native columns reproduced
+Undo exact native columns reproduced
+Sync exact native columns reproduced
+Feedback exact native columns reproduced
+Feedback   40 rows   7 judgments  2 refutations
+Shift      16 rows  11 judgments  4 refutations
+Undo       32 rows   9 judgments  2 refutations
+Sync       16 rows  17 judgments  5 refutations
+All 8 copies reached. Inverted 4,088 paths through depth 8 from terminal code and digits.
+Undo accepted 16/32 proposed inverses. The other 16 use the wrong supplied letter.
+Sync rare=1 retainZero=1 count=[1, 1] mass=[1, 3] parity=[1, 1] support=[1, 1] Force=both
+Sync rare=0 retainZero=1 count=[1, 1] mass=[0, 3] parity=[1, 1] support=[1, 1] Force=both
+Sync rare=0 retainZero=0 count=[0, 1] mass=[0, 3] parity=[0, 1] support=[0, 1] Force=one
+Two-layer feedback m=3..32: 10515 strict rounds, 35355 penalties, 34000 chain losses
+Two independent LP equalities. Lower, exact, executable = 10, 11, 12 codes. Four bits each.
+28 policy witnesses rechecked without search. 19 old regimes, degrees through 5, three irrational chains.
+   Compiling blueprint-binary v0.1.0 (/workspace/obelisk-everything/new/blueprint-binary)
+    Finished `release` profile [optimized] target(s) in 6.42s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-binary/target/release/deps/blueprint_binary-84bb264b2b3772cd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/workspace/scratch/dec21-binary/target/release/deps/blueprint_binary-3def3501e95aacaa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/binary.rs (/workspace/scratch/dec21-binary/target/release/deps/binary-c73ee2bb6ccaad12)
+
+running 6 tests
+test bit_scheme ... ok
+test exhaustive ... ok
+test feedback ... ok
+test gap_and_chain ... ok
+test native ... ok
+test slack ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/cut.rs (/workspace/scratch/dec21-binary/target/release/deps/cut-a10eea7dbb66ad8e)
+
+running 3 tests
+test affine_and_native ... ok
+test check_rectangles ... ok
+test controlled_drop ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests blueprint_binary
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Rust binary allocation, interval and separator checks passed. Timings remeasured.
+Binary 16 Lean axiom reports reproduced
+Feedback 7 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Shift 11 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Sync 17 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Undo 9 raw judgments reproduced, missing import confirmed, adjusted proof checked
+11 SVGs and self-contained HTML reproduced
+PASS · offline · 6 widths, 11 plates, 4054 bounded and 42 unbounded tables, 257 horizons, 16 Shift, 32 Undo, 16 Sync rows, 192 conditional ledgers, 14 rings, 250 penalties, 19 timing rows
+PASS

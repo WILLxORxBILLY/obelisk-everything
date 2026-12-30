@@ -1,0 +1,35 @@
+model Feedback { case [v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17,v18,v19,v20,v21,v22,v23,v24,v25,v26,v27,v28,v29,v30,v31,v32,v33,v34,v35,v36,v37,v38,v39] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read W = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read E = [0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read M = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]
+read L = [0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,0,0,1,1]
+read B = [0,0,0,0,1,1,1,1,0,1,0,1,0,1,0,1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,1,1,0,1,0,1,0,1,0,1]
+read H = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read J = [0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0]
+read A = [0,1,0,1,1,0,1,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,0,0,1,1,0,1,0,1,0,1,0,1]
+
+# W names the disjoint test component. B is the layer. A is the actual letter.
+# E M L = node. 000 is the root, 001 feeds back, 010 has no wired output.
+# W=0 receives three unit wires, W=1 receives four. H J = source copy.
+read linkBit = other(B,A)
+read isRoot = change(other(unit,E),other(unit,L))
+read Y = change(isRoot,linkBit)
+read Z = change(isRoot,other(unit,linkBit))
+# Feedback copies precede the unit wires in the incoming list at the root.
+read U = other(unit,W)
+read low = other(L,U)
+read carry = change(L,U)
+read midBit = other(carry,W)
+read high = other(M,midBit)
+read top = change(M,midBit)
+read N1 = change(E,top)
+read N0 = other(change(E,high),change(other(unit,E),H))
+read D = other(change(E,low),change(other(unit,E),J))
+prove force(E,1,linkBit,0)
+prove force(linkBit,1,isRoot,1)
+prove force(W,0,N1,0)
+refute covers([W,A,Y,Z,N1,N0],[E,M,L,B,H,J])
+prove covers([W,A,Y,Z,N1,N0,D],[E,M,L,B,H,J])
+prove covers([W,E,M,L,B,A],[Y,Z])
+refute covers([W,E,M,L,B,A],D)

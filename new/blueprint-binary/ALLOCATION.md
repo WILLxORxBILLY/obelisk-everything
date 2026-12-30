@@ -56,3 +56,9 @@ For $i=n-2$ the reduced denominator of the ratio is $2^{n-2}$ since the remainin
 ## 4. Proof and implementation boundary
 
 [Rust](src/lib.rs) implements the two-LP bound and verifies the resulting integer inequalities before building intervals. The command-line interface returns the lower and upper vectors, real witness and dual prices, tight rays and optional slack evidence. [Lean](lean/README.md) proves slot pressure, balance, a separate sufficient ceiling-rounding test and generic bit-certificate implications. The sorted-prefix argument, approximation and exact-class proofs are mathematical. The exact Bland backend inherited from report 03 has no polynomial pivot bound. The theoretical bit complexity uses the standard polynomial-time rational LP theorem.
+
+### Executing the bit scheme
+
+The optional positive integer `precision` $s$ in the Rust command requests relative excess at most $1/s$. Start at the certified lower vector $L$. If it becomes feasible, return it exactly. Otherwise stop when $s(b_U-b_L)\le b_L$ for the current lower and executable upper bit widths. While the inequality fails, replace the lower vector by the old inflationary integer update. Each strict update is still bounded by the least feasible vector. At every continued iteration $b_L<s\lceil\log_2 A\rceil$, so there can be at most $2^{s\lceil\log_2 A\rceil}$ such iterations. This implements the PTAS with an instance-specific early exit. A user-specified large $s$ can still entail a long scan. The returned certificate contains the initial lower vector and a replayable round count.
+
+[Precision example](precision.json) appends five isolated starts to the seven-label controller. The three totals become 15, 16 and 17. At $s=4$ a five-bit allocation is within tolerance. At $s=8$ the [run](evidence/precision.json) performs one update and certifies four bits and 16 codes. The original commands on the first seven labels are unchanged.

@@ -126,3 +126,86 @@ fn native() {
         assert_eq!(map.undo(1 - act, t, &j, d), None)
     }
 }
+
+#[test]
+fn bit_scheme() {
+    // Five isolated legal starts shift the lower, optimum and upper to 15,16,17.
+    let g = Graph::edges(
+        12,
+        &[
+            (0, 0, 3),
+            (0, 1, 3),
+            (0, 2, 3),
+            (1, 0, 4),
+            (1, 1, 4),
+            (1, 2, 4),
+            (0, 3, 6),
+            (0, 4, 6),
+            (0, 5, 6),
+        ],
+    )
+    .unwrap();
+    let coarse = blueprint_binary::allocate_bits(&g, 4).unwrap();
+    assert_eq!((bits(&coarse.lower), bits(&coarse.upper)), (4, 5));
+    assert_eq!(coarse.evidence["refinement"]["rounds"], "0");
+    let fine = blueprint_binary::allocate_bits(&g, 8).unwrap();
+    assert_eq!(fine.evidence["refinement"]["rounds"], "1");
+    assert_eq!(fine.lower, fine.upper);
+    assert_eq!(bits(&fine.upper), 4);
+    assert!(blueprint_binary::allocate_bits(&g, 0).is_err());
+    let one = blueprint_binary::allocate_bits(&Graph::edges(1, &[]).unwrap(), 1).unwrap();
+    assert_eq!(bits(&one.upper), 0);
+}
+
+#[test]
+fn feedback() {
+    let data: serde_json::Value =
+        serde_json::from_str(include_str!("../evidence/Feedback.json")).unwrap();
+    let mut tested = 0;
+    for w in 0..2usize {
+        let mut es = vec![];
+        for b in 0..2 {
+            es.extend([(b, b, 2 + b), (1 - b, b, 4 + (1 - b)), (b, 2 + b, b)]);
+            for s in 3..6 + w {
+                es.push((b, 2 * s + b, b));
+            }
+        }
+        let g = Graph::edges(2 * (6 + w), &es).unwrap();
+        let c = g.least(2, 10).1.unwrap();
+        for b in 0..2 {
+            assert_eq!(c[b], Z::from(2 + w));
+            assert_eq!(c[2 + b], Z::from(1 + w));
+            assert_eq!(c[4 + b], Z::from(1 + w));
+            assert_eq!(&c[2 + b] + 2 * &c[4 + b], Z::from(3 + 3 * w));
+        }
+        let map = Intervals::new(&g, 2, c).unwrap();
+        let mut keys = std::collections::BTreeSet::new();
+        for i in 0..40 {
+            let r = |name: &str| {
+                data["payload"]["result"]["values"][name][i]
+                    .as_u64()
+                    .unwrap() as usize
+            };
+            if r("W") != w {
+                continue;
+            }
+            let s = 2 * (3 * r("E") + 2 * r("M") + r("L")) + r("B");
+            let copy = Z::from(2 * r("H") + r("J"));
+            let a = r("A");
+            assert!(keys.insert((s, copy.clone(), a)));
+            let (t, j, d) = map.dispatch(a, s, &copy).unwrap();
+            assert_eq!(
+                (t, j.clone(), d),
+                (
+                    2 * (2 * r("Y") + r("Z")) + a,
+                    Z::from(2 * r("N1") + r("N0")),
+                    r("D")
+                )
+            );
+            assert_eq!(map.undo(a, t, &j, d), Some((s, copy)));
+        }
+        assert_eq!(keys.len(), 16 + 8 * w);
+        tested += keys.len();
+    }
+    assert_eq!(tested, 40);
+}

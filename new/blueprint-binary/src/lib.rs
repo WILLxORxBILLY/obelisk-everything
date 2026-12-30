@@ -152,3 +152,30 @@ pub fn gap(n: usize) -> Graph {
         .collect::<Vec<_>>();
     Graph::edges(n, &v).unwrap()
 }
+
+/// Relative tolerance 1/s on packed live bits. Scan from the certified lower
+/// vector only while the observed bit gap is too large. See 04B, section 3.
+pub fn allocate_bits(g: &Graph, s: u32) -> Result<Allocation, String> {
+    if s == 0 {
+        return Err("precision must be positive".into());
+    }
+    let mut a = allocate(g)?;
+    let initial = words(&a.lower);
+    let mut rounds = Z::ZERO;
+    loop {
+        if g.feasible(2, &a.lower) {
+            a.upper.clone_from(&a.lower);
+            break;
+        }
+        let low = bits(&a.lower);
+        if u128::from(bits(&a.upper) - low) * u128::from(s) <= u128::from(low) {
+            break;
+        }
+        a.lower = g.next(2, &a.lower);
+        rounds += 1u8;
+    }
+    assert!(g.feasible(2, &a.upper));
+    a.evidence["refinement"] =
+        json!({"initial_lower":initial,"rounds":rounds.to_string(),"precision":s});
+    Ok(a)
+}
