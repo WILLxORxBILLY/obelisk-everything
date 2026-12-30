@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · A common reversal</title>
+<style>
+:root{--ink:#172e33;--sub:#465c61;--teal:#006d66;--sea:#d4ede6;--rust:#a04024;--rose:#fae0ce;--paper:#f6f4ee;--line:#c8d4ce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 "Open Sans",Arial,sans-serif}
+main{max-width:1160px;padding:24px 36px 42px;margin:auto}
+header,nav,.flex,.scale,.nums{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand,.label,.tag,small{font:700 12px/1.35 "Open Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:28px}
+.tag,.label{color:var(--teal)}
+nav{gap:4px;padding:4px;border:1px solid var(--line);border-radius:40px}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:600}
+button:hover{background:#dfe9e4}
+button:focus-visible,input:focus-visible{outline:3px solid #2c66c7;outline-offset:4px}
+nav button{border:0;border-radius:30px;font-size:14px;padding:7px 18px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,4vw,54px)/1.04 Georgia,serif;letter-spacing:-1.7px;margin:10px 0 12px}
+h2{font:normal 27px/1.2 Georgia,serif;margin:9px 0 12px;letter-spacing:-.45px}
+p{color:var(--sub)}.intro{padding:28px 0 22px}.intro p{max-width:80ch}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
+article{min-width:0;border:1px solid var(--line);border-radius:16px;background:#fffefb;padding:24px}
+.note{padding:16px 0 0;margin-top:18px;border-top:1px solid var(--line);font-size:14px}
+b,strong{color:var(--ink)}
+.mono,.num,output{font-family:"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+output{color:var(--teal);font-size:15px;font-weight:bold}
+input{width:100%;margin:14px 0 2px;accent-color:var(--teal);cursor:pointer}
+.scale{font-size:12px;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.chip{position:relative;text-align:center;isolation:isolate;overflow:hidden;border-radius:9px;border:1px solid var(--line);padding:12px 0;line-height:1.3}
+.chip:before{content:"";position:absolute;inset:auto 0 0;height:var(--v);background:var(--t);z-index:-1}
+.chip b{display:block;font:600 17px "DejaVu Sans Mono",monospace;letter-spacing:2px}
+.chip span{font-size:14px}
+.warm{color:var(--rust)}.cool{color:var(--teal)}
+.num{font-size:24px;letter-spacing:-1px}
+.nums{justify-content:start;gap:30px;flex-wrap:wrap}
+.nums small{display:block;letter-spacing:.5px;font-size:11px;color:var(--sub)}
+.bars{margin:22px 0;display:grid;grid-template-columns:26px repeat(4,1fr);gap:12px 10px;align-items:center;text-align:center}
+.bar{position:relative;border-radius:6px;background:var(--sea);padding:12px 0;font-size:14px}
+.low{font-size:14px}
+.bar:after{content:"";position:absolute;bottom:0;left:0;height:4px;width:100%;background:var(--teal);border-radius:0 0 6px 6px}
+.verdict{border-radius:12px;padding:20px;background:var(--ink);color:#fff;margin-top:18px;display:flex;align-items:center;gap:25px}
+.verdict p,.verdict b{color:#fff}
+.verdict .tag{color:#96dccc;flex:none}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+.steps button{padding:9px 3px}
+.plot{display:block;width:100%;background:#f3f5f2;margin:18px 0;border-radius:12px;padding:6px}
+.results{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:16px 0}
+.delta{background:var(--sea);padding:12px 15px;border-radius:9px}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.linkgrid{margin:16px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.duo{display:flex;align-items:center;justify-content:space-evenly;border:1px solid var(--line);border-radius:10px;padding:12px;font:normal 32px Georgia,serif}
+.duo .dot{font-size:13px;line-height:30px;width:30px;border-radius:50%;text-align:center;background:var(--sea);font-family:monospace}
+.duo.dim{background:#f8f8f7;color:#748485;text-decoration:line-through}
+.duo.yes{background:var(--sea);border-color:var(--teal)}
+.duo.yes .dot{background:white}
+[hidden]{display:none!important}
+a{color:var(--teal)}.foot{margin-top:19px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:790px){main{padding:18px 16px 30px}header,.verdict{align-items:stretch;flex-direction:column;gap:12px}header{padding-bottom:12px}.brand{justify-content:center}nav button{flex:1;padding:8px 0;font-size:13px}.grid{grid-template-columns:1fr;gap:12px}article{padding:18px}.intro{padding:20px 0 18px}.num{font-size:21px}.nums{gap:18px}.bars{gap:9px 6px;margin:18px 0}.bar{font-size:13px}.steps{gap:4px}#edge button{font-size:14px;padding:8px 10px}.cards{gap:6px}h1{font-size:38px}.verdict{padding:16px}.foot{display:block}.foot a{display:inline-block;margin-right:9px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#006d66" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Comparison</div>
+<nav aria-label="Hidden directions"><button data-tab="1">01 &nbsp; Reversal</button><button data-tab="2">02 &nbsp; Entropy</button><button data-tab="3">03 &nbsp; Seven</button></nav>
+</header>
+<section id="view1" hidden>
+<div class="intro"><div class="tag">One hidden direction</div><h1>Which side is which?</h1>
+<p>Two words both answer 1 to the same reference q. On this plane each can be a or b. Keep a comparison between them and see which possibilities survive.</p></div>
+<div class="grid">
+<article><div class="label">01 / Choose what is known</div><h2>What do the two words say?</h2>
+<div id="edge" class="switch"><button data-v="any">Unseen</button><button data-v="0">0 · Same</button><button data-v="1">1 · Opposite</button></div>
+<p class="low">Each side still hits q = a + b. The comparison between a and b is 1. Each word is silent to itself.</p>
+<div class="note"><div class="label">Optional · An actual word</div><h2>Reveal the left word</h2>
+<div class="switch" id="anchor"><button data-v="any">Hidden</button><button data-v="a">a</button><button data-v="b">b</button></div>
+<p class="low">A revealed value gives more information than its answer to q.</p></div></article>
+<article><div class="label">02 / Compatible completions</div><h2 id="remain"></h2>
+<div id="duos" class="linkgrid"></div><p class="low">Left word &nbsp; · &nbsp; comparison bit &nbsp; · &nbsp; right word</p>
+<div class="note nums"><div><small>Left can be</small><span class="num" id="left"></span></div><div><small>Right can be</small><span class="num" id="right"></span></div></div></article></div>
+<div class="verdict"><span class="tag">The test</span><p id="explain1" aria-live="polite"></p></div>
+</section>
+<section id="view2" hidden>
+<div class="intro"><div class="tag">Two hidden directions</div><h1>Same local entropy, different whole.</h1>
+<p>Each triple of bits describes one way to fill the same comparison table. Change the weight of even and odd triples. Watch what any single expression can reveal.</p></div>
+<div class="grid">
+<article><div class="flex"><label class="label" for="bias">01 / Parity bias</label><output id="biasNum" for="bias"></output></div>
+<input id="bias" type="range" min="-1" max="1" step=".04" value="0.6">
+<div class="scale"><span class="warm">All odd</span><span>Equal</span><span class="cool">All even</span></div>
+<div id="chips" class="cards"></div>
+<div class="nums"><div><small>Joint entropy</small><span id="jointH" class="num"></span></div><div><small>Possible triples</small><span id="possible" class="num"></span></div></div>
+<p class="note">Read a triple as <b>u v w</b>. Even triples have zero or two ones. Each tile shows its share of the population.</p>
+</article>
+<article><div class="label">02 / Individual outcomes</div><h2>Each word still has two bits.</h2>
+<div class="bars" id="bars"></div>
+<p class="low mono">X = (u, v) &nbsp; Y = (v, w) &nbsp; Z = X ⊕ Y</p>
+<p class="note">Each row shows one word’s shift from a chosen reference. Any two words determine the third. Every nonfixed fusion has one of these three rows.</p>
+</article>
+</div>
+<div class="verdict"><span class="tag">Two presentations</span><p id="explain2" aria-live="polite"></p></div>
+</section>
+<section id="view3" hidden>
+<div class="intro"><div class="tag">Three hidden directions</div><h1>Six agree. Seven can tell.</h1>
+<p>Each list has 512 entries spread across the same 64 completions. Every nonfixed single fusion gives each of its eight outcomes 64 times. How can we tell the lists apart?</p></div>
+<div class="grid">
+<article><div class="label">01 / Population counts</div><h2>Two lists, the same possibilities</h2>
+<svg id="plot" viewBox="0 0 455 210" class="plot" role="img" aria-label="Multiplicities at each of 64 matrices for both lists"></svg>
+<p class="low"><b class="cool">Upper · List A</b> &nbsp; &nbsp; <b class="warm">Lower · List B</b></p>
+<p class="low">Aligned columns represent the same completion. Height is the number of occurrences, from 1 to 15.</p></article>
+<article><div class="label">02 / Number of presentations</div><div class="steps" id="steps"></div>
+<p id="question"></p>
+<div class="results"><b class="cool">List A</b><span id="totalA" class="num"></span><b class="warm">List B</b><span id="totalB" class="num"></span></div>
+<div class="flex delta"><b>Difference</b><span id="diff" class="num"></span></div>
+<p class="note">For each possible completion with count n, add n raised to the selected power. Coincidence is detectable by comparing the presentations with one another.</p>
+</article></div>
+<div class="verdict"><span class="tag">What is proved</span><p id="explain3" aria-live="polite"></p></div>
+</section>
+<div class="foot"><p>Finite examples · Counts are an added observation. A comparison alone gives no probabilities.</p><a id="report" href="REPORT-02.md">Read the proof</a></div>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), vals=[0,1,2,3,4,5,6,7], fmt=x=>x.toLocaleString('en-US'), bits=(v,n)=>v.toString(2).padStart(n,'0');
+const pct=x=>Number((x*100).toFixed(2))+'%';
+let edge='1',anchor='any';
+function buttons(id,v){for(const b of el(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.v==v))}
+function plane(){
+ buttons('edge',edge);buttons('anchor',anchor);
+ let cases=[];el('duos').innerHTML='';
+ for(const l of 'ab')for(const r of 'ab'){
+  const bit=Number(l!==r),ok=(edge==='any'||edge==bit)&&(anchor==='any'||l===anchor);
+  if(ok)cases.push([l,r]);
+  el('duos').innerHTML+='<div class="duo '+(ok?'yes':'dim')+'" aria-label="'+l+r+(ok?' allowed':' excluded')+'">'+l+'<span class="dot">'+bit+'</span>'+r+'</div>';
+ }
+ el('remain').textContent=cases.length+' of 4 remain';
+ ['left','right'].forEach((id,i)=>el(id).textContent=[...new Set(cases.map(c=>c[i]))].sort().join(' or '));
+ el('explain1').textContent=edge==='any'?'Without the pair comparison, the right word can take either value even if the left is revealed.':anchor==='any'?'Turning by q swaps both sides at once. The comparison fixes their relation and leaves both assignments possible.':'The left value and the comparison now force the right value. The answer to q alone never supplied the left value.';
+}
+for(const id of ['edge','anchor'])for(const b of el(id).children)b.onclick=()=>{if(id==='edge')edge=b.dataset.v;else anchor=b.dataset.v;plane()};
+function entropy(){
+ let bias=Number(el('bias').value),H=0,N=0;
+ el('biasNum').textContent='λ = '+bias.toFixed(2).replace('-','−');
+ let rows=[0,1,2].map(()=>[0,0,0,0]);el('chips').innerHTML='';
+ for(let i of vals){
+  let u=i>>2,v=i>>1&1,w=i&1,odd=u^v^w,prob=(1+(odd?-bias:bias))/8;
+  [2*u+v,2*v+w,2*(u^v)+(v^w)].forEach((out,j)=>rows[j][out]+=prob);
+  if(prob>0){H-=prob*Math.log2(prob);N++}
+  el('chips').innerHTML+='<div class="chip '+(odd?'warm':'cool')+'" style="--t:var('+(odd?'--rose':'--sea')+');--v:'+pct(4*prob)+'"><b>'+bits(i,3)+'</b><span>'+pct(prob)+'</span></div>';
+ }
+ el('jointH').textContent=H.toFixed(3)+' bits';el('possible').textContent=N+' / 8';
+ el('bars').innerHTML='<span></span>'+vals.slice(0,4).map(v=>'<span class="mono low">'+bits(v,2)+'</span>').join('')+rows.map((row,i)=>'<b>'+'XYZ'[i]+'</b>'+row.map(p=>'<span class="bar">'+pct(p)+'</span>').join('')).join('');
+ el('explain2').innerHTML='Of all ordered pairs counted with replacement, <b>'+pct((1+bias*bias)/2)+'</b> have matching parity. Changing the sign of the bias leaves this comparison unchanged.';
+}
+el('bias').oninput=entropy;
+// Upper-triangle codes 00,01,02,11,12,22 occupy bits 0 through 5.
+const masks=[58,34,15,21,44,31], sign=x=>bits(x,6).split('1').length%2?1:-1;
+let lists=[1,-1].map(e=>Array.from({length:64},(_,x)=>8+masks.reduce((a,z)=>a+sign(x&z),0)+e*sign(x&49)));
+let svg='';
+lists.forEach((f,j)=>{
+ let y=j?117:94;
+ svg+='<text x="3" y="'+(y-34+76*j)+'" font-size="13" fill="#172e33">'+('AB'[j])+'</text>';
+ f.forEach((c,i)=>{svg+='<rect x="'+(24+6.7*i)+'" y="'+(y-(j?0:c*5.5))+'" width="5" height="'+(c*5.5)+'" rx="1" fill="'+(j?'#a04024':'#006d66')+'"><title>Code '+i+' · '+c+' occurrences</title></rect>'});
+});
+el('plot').innerHTML=svg;
+function seven(r){
+ buttons('steps',r);
+ const [a,b]=lists.map(f=>f.reduce((n,v)=>n+v**r,0));
+ el('totalA').textContent=fmt(a);el('totalB').textContent=fmt(b);el('diff').textContent=fmt(a-b);
+ el('question').textContent=r===1?'Count every entry once.':'How many ordered groups of '+r+' entries, with replacement, all show the same completion?';
+ el('explain3').textContent=r<7?'Through order six, every possible comparison table has the same count in both lists. The proof checks all comparison patterns. This panel shows one event.':'At order seven this one count separates the lists. Their sets of possible outcomes still agree at every order.';
+}
+for(let r=1;r<=7;r++){let b=document.createElement('button');b.dataset.v=r;b.textContent=r;b.onclick=()=>seven(r);el('steps').appendChild(b)}
+function tab(n){
+ for(let i=1;i<=3;i++)el('view'+i).hidden=i!==n;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab==n)));
+ el('report').href='REPORT-0'+n+'.md';
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab(+b.dataset.tab)};
+plane();entropy();seven(7);tab([1,2,3].includes(+location.hash.slice(1))?+location.hash.slice(1):2);
+</script>
+</html>

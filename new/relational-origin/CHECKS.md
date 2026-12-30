@@ -23,3 +23,20 @@ python3 native.py Cleavage.obl
 ```
 
 All three exited zero. [Lean](evidence/pair.txt) checks the general cross term expansion, the integer uniformity equations for two hidden directions, the ordered pair contrast, and the three single-map flips. [Python](evidence/populations.txt) regenerates the native example, the [k=3](evidence/k3.csv) and [k=4](evidence/k4.csv) lists and checks the certificates by enumerating all masks in the given sets and all possible single-fusion tests. It uses a seeded search only to find the displayed witnesses. The check of their properties is exhaustive. The script also compares the eight orientations directly against the ambient four-dimensional table with silent first two coordinates, tests all 64 pairings and exhausts all 6435 nonnegative size-eight populations. [Native](evidence/cleavage.txt) checks 16 judgments and the 16 individual reversals. The native source lists compatible cases. It does not generate the fibre or assert probability statements. The general reconstruction proof is mathematical, with no Lean claim for that theorem.
+
+## Calibration and reconstruction
+
+```sh
+python3 calibrated.py
+out=$(mktemp -d)
+lean -o "$out/Origin.olean" Origin.lean
+LEAN_PATH="$out" lean Motion.lean
+python3 motions.py
+python3 render.py
+```
+
+All exited zero. [Calibration](evidence/calibrated.txt) cross-checks two different enumerations for every mask at k=1 through 5. [Motion](evidence/motion.txt) gives axiom output for the minimal-support classification, fusion reconstruction, naming, comparison reconstruction and commutation criterion. The only dependencies reported anywhere in these three Lean files are subsets of the standard propext, Classical.choice and Quot.sound. No sorry, admit, custom axiom or native_decide is present. The linear dimension and population reconstruction arguments in the reports are paper proofs. [Backtracking](evidence/motions.txt) checks every preserving map on the two scrambled tables without assuming a permutation. The third example is deliberately outside the closure assumption.
+
+[UI checks](evidence/render.txt) ran offline with Python Playwright 1.62.0 and Chromium 156.0.8078.79 using the generated markup in memory. Tested all three tabs, nine reference settings, 51 slider values and seven count orders, including exact correspondence with both CSV lists at 1220 and 390 pixels. Six screenshots in evidence. Visually checked all three views at both widths and removed a missing arrow glyph. The generated HTML requires no installed libraries.
+
+The native binary used here had SHA-256 abcd4bbcfac7c0a34f50571b8d6260805a60a6204d6b29a49ac6987317629c1a. Absolute build paths can affect the bytes. The replay checks the pinned source trees and native source digests. The interpreter build requires the parent repository. The Lean, Python algebra checks and interactive viewer can be run from just this directory.

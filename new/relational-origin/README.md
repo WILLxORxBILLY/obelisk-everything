@@ -1,9 +1,25 @@
-# What determines a new expression?
+# Can a relationship define an expression?
 
-[01 · The criterion](REPORT-01.md) · [02 · The port](REPORT-02.md) · [03 · The seven-presentation example](REPORT-03.md) · [Working journal](JOURNAL.md) · [Reproduction](CHECKS.md)
+**Yes, on the full space of generated comparison profiles.** Start with every function preserving all comparisons. Keep the nontrivial ones whose sets of moved points are minimal by inclusion. Each names exactly one nonzero profile. Keeping just these actions on unlabelled points is enough to reconstruct both comparison and fusion. [Start with the reconstruction proof in 05](REPORT-05.md).
 
-Two unknown words can each keep every value allowed by the reference comparisons while the actual other words determine each one uniquely. There is a test for this on the comparison table alone when every pair is compared. A minimal group satisfies a single forced fusion equation. The case domain matters.
+[Try the three examples offline](index.html) · [Lean reconstruction](Motion.lean) · [Research journal](JOURNAL.md) · [Reproduce the checks](CHECKS.md)
 
-Start with [the four cases on a plane](Plane.obl). For two words that both hit $q$, the comparison between them settles whether they agree. Both ways of naming the two sides remain possible.
+For a positive pair $a,b$ the questions where their answers agree determine a unique nonidentity change fixing those questions pointwise. Its name is $a+b$. It swaps the two sides. Thus identifying the port can leave the orientation undecided.
 
-Work on a separate research branch from [d92abba4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/d92abba426b55635cc47e15e88d22c280556e9bf). No canon or baseline edits.
+![Two bits in each individual row as the weights of the joint population change](evidence/view2-1220.png)
+
+## Route through the results
+
+| Question | Result |
+|---|---|
+| [01 · Can all solo values survive when the others determine the individual?](REPORT-01.md) | A hit on an internally silent reference and a span test are necessary and sufficient. With $k$ missing dimensions the smallest such group has $k+1$ members. |
+| [02 · What does the port fix?](REPORT-02.md) | One shared reversal per connected component in the single-direction case. With two mutually silent directions every nonfixed fusion can be uniform while the joint entropy varies continuously from two to three bits. |
+| [03 · Can comparison alone distinguish populations?](REPORT-03.md) | At three mutually silent hidden directions even exact counts of all tables through six presentations can agree. Seven suffice up to a common shift. The general sharp threshold is proved. |
+| [04 · What changes with calibrated access?](REPORT-04.md) | All joint histograms of $\lfloor k/2\rfloor+1$ calibrated fusions suffice for the population. A single actual presentation needs $k$ independent reads. |
+| [05 · Can the expressions be recovered from the changes?](REPORT-05.md) | The minimal actions recover the entire profile structure without assuming finite rank, linear updates or reversibility. |
+
+Reports 01 and 05 use comparison and fusion on the full space of profiles. Report 01 additionally specifies what is retained and which assignments count as cases. The population results specify a counting experiment and a restricted class of cuts. No empirical frequency, time law, game, physical cone or relation between two independent universes is inferred from the primitives.
+
+To use the interactive examples, download this directory and open `index.html` in a browser. [Phone view](evidence/view1-390.png) · [Seven-presentation count](evidence/view3-1220.png). The viewer works offline. Its proof links point to the accompanying Markdown files.
+
+New work only under `new/relational-origin` on a separate research branch from [d92abba4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/d92abba426b55635cc47e15e88d22c280556e9bf).
