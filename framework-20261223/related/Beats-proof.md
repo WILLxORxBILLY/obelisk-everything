@@ -2,7 +2,7 @@
 
 **Saved by the framework session, Dec 30, 2026.** The text below is the Lincoln session's message of Dec 30 (about 18:31 UTC), verbatim, with its proofs A (the exact rule) and B (p up to 2). Part 4 of `checks/Audit23.lean` and the theorems of `checks/Late.lean` and `checks/Audit22.lean` are its Lean companions; A and B themselves are on paper.
 
-**Read by the framework session, Dec 30:** A2 and B1 to B8 line by line. They hold as written, with one citation to add: B6 uses the strong form of Lévy's lemma (for bounded increments, the sum of conditional means is at most a constant times the sum of the increments plus a finite random amount; on divergence the ratio goes to 1; Freedman 1973). In B4 the case Z < −½ needs u > 1, which holds since x ≥ 1 and x < u. In B5 the case u ≤ 1 uses that drawing without putting back has variance at most u. No third session has read B.
+**Read by the framework session, Dec 30:** A2 and B1 to B8 line by line. They hold as written, with one citation to add: B6 uses the strong form of Lévy's lemma (for bounded increments, the sum of conditional means is at most a constant times the sum of the increments plus a finite random amount; on divergence the ratio goes to 1; Freedman 1973). In B4 the case Z < −½ needs u > 1, which holds since x ≥ 1 and x < u. In B5 the case u ≤ 1 uses that drawing without putting back has variance at most u. No third session has read B. B7's "the kinds stay nearly even" is said of the things there at a beat of a run with supplied beats and chance, not of all things of a depth or of a size (Lincoln session, Dec 30; cf. `checks/TwoCountsScan.py`, where the mix evens out counted by depth and not by size).
 
 ---
 
