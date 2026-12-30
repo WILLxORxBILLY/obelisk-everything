@@ -1,0 +1,48 @@
+# One live input on the 2-dimensional comparison plane. A, B are fixed.
+model Production {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+O = other(A,A)
+C = other(A,B)
+case plane = [O,A,B,C]
+case gate = [produce(A,O),produce(A,A),produce(A,B),produce(A,C)]
+case swap = [turn(A,O),turn(A,A),turn(A,B),turn(A,C)]
+read p = compare(A,plane)
+read q = compare(B,plane)
+read out = compare(C,gate)
+read moved = compare(B,swap)
+read both = change(p,q)
+read inclusive = other(other(p,q),both)
+read zero = other(p,p)
+prove force(zero,0,other(out,both),0)
+prove force(zero,0,other(moved,other(p,q)),0)
+prove covers([p,q],inclusive)
+prove derive([p,q],inclusive)
+refute covers([p],inclusive)
+prove cancel([p,q], [0,1,2,3])
+refute cancel([p,q,out], [0,1,2,3])
+refute build([p,q], [out], 0)
+prove build([p,q], [out], 1)
+prove build([p,q], [moved], 0)
+refute build([p,q], [inclusive], 0)
+prove build([p,q], [inclusive], 1)
+prove build([p,q], [out,inclusive], 1)
+prove encode([p,q], inclusive, 2, 0)
+refute encode([p,q], inclusive, 1, 0)
+# A one-bit function with valid derivation need not survive this production.
+refute reuse(plane, inclusive, [produce(A)])
+prove reuse(plane, p, [produce(A)])
+refute reversible(plane, [p,q], p, [produce(A)])
+prove reversible(plane, [p,q], p, [turn(A)])
+# Keep the whole live output. The old p survives but the old q does not.
+read gateP = compare(A,gate)
+read gateQ = compare(B,gate)
+prove covers([gateP,gateQ],p)
+refute covers([gateP,gateQ],q)
+# Restrict to the promise that A hits. Disagreement suffices on this slice.
+case hits = [B,C]
+case hitGate = [produce(A,B),produce(A,C)]
+read live = compare(B,hits)
+read hitOut = compare(C,hitGate)
+prove build([live], [hitOut], 0)

@@ -1,0 +1,2 @@
+def Covers {X Y Z : Type} (r : X → Y) (q : X → Z) : Prop :=
+  ∀ x y, r x = r y → q x = q y

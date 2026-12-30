@@ -1,0 +1,115 @@
+integration/Boundary.lean: OK
+integration/Boundary.obl: OK
+glue/Context.lean: OK
+glue/Glue.obl: OK
+entropy/Pair.obl: OK
+blueprint/Port.lean: OK
+blueprint/Boundary.obl: OK
+hidden/Cutoff.lean: OK
+hidden/OneWait.lean: OK
+hidden/Flow.lean: OK
+hidden/Drain.lean: OK
+hidden/Simulation.lean: OK
+hidden/Frequency.lean: OK
+hidden/Order.lean: OK
+hidden/Drain.obl: OK
+hidden/Anchor.obl: OK
+hidden/Carry.obl: OK
+integration/Boundary
+'Junction.cropped' depends on axioms: [propext, Quot.sound]
+'Junction.allowance' depends on axioms: [propext, Quot.sound]
+'Junction.roundPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.commonSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.equalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.growth' depends on axioms: [propext, Quot.sound]
+'Junction.unionCost' depends on axioms: [propext, Quot.sound]
+'Junction.identify' does not depend on any axioms
+'Junction.hidden' does not depend on any axioms
+'Junction.partition' does not depend on any axioms
+'Junction.degree' depends on axioms: [propext, Quot.sound]
+'Junction.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.loss' depends on axioms: [propext, Quot.sound]
+glue/Context
+'Glue.Context.exact_hide' does not depend on any axioms
+'Glue.Context.reassoc' does not depend on any axioms
+'Glue.Context.transfer' does not depend on any axioms
+'Glue.Context.redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.pull_hit' does not depend on any axioms
+'Glue.Context.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+blueprint/Port
+'Port.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.extend_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.unique_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.law' depends on axioms: [propext, Quot.sound]
+'Port.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.whole_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.some_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.total' depends on axioms: [propext]
+'Port.Sharp.no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.depth_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Cutoff
+'Cutoff.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.scale_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.no_false_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.no_false_decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.selector' depends on axioms: [propext, Quot.sound]
+hidden/OneWait
+'OneWait.maskedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.half_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.positive_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.periodic_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.code_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.padded_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.lift_lag' depends on axioms: [propext, Quot.sound]
+'OneWait.squared_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Flow
+'OneWait.Flow.gate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.reg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.forced_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Drain
+'Drain.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Simulation
+'Simulation.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Frequency
+'Frequency.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Order
+'Period.lower' depends on axioms: [propext, Quot.sound]
+'Period.first' depends on axioms: [propext, Quot.sound]
+'Period.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.obl 12 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Glue.obl 78 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Pair.obl 11 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Boundary.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Anchor.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Carry.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Drain.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected

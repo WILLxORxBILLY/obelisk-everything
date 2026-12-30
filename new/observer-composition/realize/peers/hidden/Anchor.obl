@@ -1,0 +1,16 @@
+# Four equally possible phase offsets. They are private, not clock inputs.
+model Anchor { case 4 }
+read m = [1,0,0,0]
+read tick = [0,1,2,3]
+read half = [0,0,1,1]
+read odd = [0,1,0,1]
+read scratch = [0,1,1,0]
+read active = [0,1,0,0]
+refute covers(m,tick)
+refute covers(half,m)
+refute covers(odd,m)
+prove covers([half,odd],tick)
+refute covers([m,odd],half)
+prove covers(tick,active)
+refute covers(scratch,active)
+prove covers([scratch,odd],active)

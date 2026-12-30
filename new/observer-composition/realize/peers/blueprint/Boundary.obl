@@ -1,0 +1,22 @@
+model Boundary { case [v0,v1,v2,v3] }
+read unit = [1,1,1,1]
+read L = [0,0,1,1]
+read R = [0,1,0,1]
+
+# Current common comparison and simultaneous complement.
+read P = other(L,R)
+read NL = other(unit,L)
+read NR = other(unit,R)
+read Q = other(NL,NR)
+# Erasing R and comparing again would read L.
+read E = other(L,other(R,R))
+read restore = other(P,L)
+read eq = other(unit,P)
+prove covers(P,Q)
+prove covers(Q,P)
+refute covers(P,E)
+refute force(P,0,E,0)
+prove force(eq,1,P,0)
+refute covers(P,[L,R])
+prove covers([P,L],[L,R])
+prove force(unit,1,other(restore,R),0)

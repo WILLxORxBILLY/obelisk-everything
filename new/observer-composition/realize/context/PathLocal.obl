@@ -1,0 +1,18 @@
+# The unextended path. Every old probe gives identical answers in each pair.
+model PathLocal {
+ port [x,y,z]
+ compare = [[0,1,0],[1,0,1],[0,1,0]]
+}
+xy = produce(x,y)
+zy = produce(z,y)
+yOther = produce(x,zy)
+case X = [x,z]
+case Y = [y,yOther]
+case P = [xy,zy]
+read zero = other(compare(x,X),compare(x,X))
+prove covers(zero,[compare(x,X),compare(y,X),compare(z,X)])
+prove covers(zero,[compare(x,Y),compare(y,Y),compare(z,Y)])
+prove covers(zero,[compare(x,P),compare(y,P),compare(z,P)])
+prove force(zero,0,compare(x,P),1)
+prove force(zero,0,compare(y,P),1)
+prove force(zero,0,compare(z,P),1)

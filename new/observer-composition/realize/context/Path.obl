@@ -1,0 +1,36 @@
+# The original path has three labels, x-y-z. Probe t hits only x.
+# Evaluate positive products with the native interpreter.
+model Path {
+ port [x,y,z,t]
+ compare = [[0,1,0,1],[1,0,1,0],[0,1,0,0],[1,0,0,0]]
+}
+xy = produce(x,y)
+zy = produce(z,y)
+yOther = produce(x,zy)
+case X = [x,z]
+case Y = [y,yOther]
+case P = [xy,zy]
+read rx = [compare(x,X),compare(y,X),compare(z,X)]
+read ry = [compare(x,Y),compare(y,Y),compare(z,Y)]
+read rp = [compare(x,P),compare(y,P),compare(z,P)]
+read zero = other(compare(x,X),compare(x,X))
+prove covers(zero,rx)
+prove covers(zero,ry)
+prove covers(zero,rp)
+refute covers(rx,compare(t,X))
+refute covers(ry,compare(t,Y))
+refute covers(rp,compare(t,P))
+prove force(zero,0,compare(x,P),1)
+prove force(zero,0,compare(y,P),1)
+prove force(zero,0,compare(z,P),1)
+prove force(zero,0,other(compare(t,X),compare(t,P)),0)
+prove force(zero,0,other(compare(t,Y),compare(t,P)),1)
+# Old rows plus one extra bit retain all observed new-probe distinctions.
+case allSix = [x,z,y,yOther,xy,zy]
+read old = [compare(x,allSix),compare(y,allSix),compare(z,allSix)]
+read newBit = compare(t,allSix)
+refute covers(old,newBit)
+case turned = [turn(t,x),turn(t,z),turn(t,y),turn(t,yOther),turn(t,xy),turn(t,zy)]
+read next = [compare(x,turned),compare(y,turned),compare(z,turned)]
+refute covers(old,next)
+prove covers([old,newBit],next)

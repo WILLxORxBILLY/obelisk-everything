@@ -1,0 +1,28 @@
+# Two tested sign comparisons. A 1 denotes a negative sign.
+model Pair { case 16 }
+read first = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read next = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read third = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read last = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(first,first)
+read y = other(first,next)
+read z = other(third,last)
+read bridge = other(next,third)
+read parity = other(y,z)
+read plus = change(other(y,one),z)
+read minus = change(y,z)
+read union = other(plus,y)
+read replay = other(next,y)
+read fused = other(other(first,last),bridge)
+prove force(zero,0,other(parity,fused),0)
+prove force(zero,0,other(z,other(plus,minus)),0)
+prove force(zero,0,other(replay,first),0)
+prove force(bridge,0,other(parity,other(first,last)),0)
+refute covers([y],minus)
+refute covers([z],minus)
+refute covers([parity],minus)
+refute covers([parity],plus)
+prove derive([parity,z],minus)
+prove derive([parity,z],plus)
+prove perp([first,y,bridge,z])

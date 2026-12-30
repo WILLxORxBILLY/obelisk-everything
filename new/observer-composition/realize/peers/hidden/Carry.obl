@@ -1,0 +1,14 @@
+# Ordered pair of residues modulo four. The actual wait adds one to both.
+model Carry { case 16 }
+read e = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]
+read h = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+read d = [1,0,0,0,1,1,0,0,1,1,1,0,1,1,1,1]
+read nextd = [1,0,0,1,1,1,0,1,1,1,1,1,0,0,0,1]
+read parityFlip = other(d,nextd)
+read unequal = other(e,h)
+prove covers([d,e,h],nextd)
+refute covers([d,e],nextd)
+refute covers([d,h],nextd)
+refute covers([e,h],nextd)
+prove covers(parityFlip,unequal)
+prove covers(unequal,parityFlip)

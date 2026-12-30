@@ -1,0 +1,28 @@
+model Boundary {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+read p = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read q = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read s = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read pair = other(p,q)
+refute covers([pair],p)
+refute covers([pair],q)
+prove covers([pair,p],q)
+prove covers([pair,q],p)
+read gate = other(one,other(q,r))
+prove force(gate,1,other(q,r),0)
+refute covers([p,r,s],gate)
+read split = change(p,s)
+read unused = change(other(one,p),s)
+prove force(zero,0,other(other(split,unused),s),0)
+refute covers([unused,p],s)
+read overwritten = other(r,change(p,q))
+prove covers([p,q,overwritten],r)
+refute covers([p,overwritten],r)
+read agree = change(other(one,pair),other(one,other(q,s)))
+prove force(agree,1,other(p,s),0)
+refute covers([p,r,s],agree)
