@@ -1,0 +1,28 @@
+# q is available. Seeing its answers is weaker than reading the slots.
+model Plane {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+q = produce(a,b)
+case first = [a,a,b,b]
+case second = [a,b,a,b]
+read left = compare(q,first)
+read right = compare(q,second)
+# B(first,second) equals B(a,first+second) on these cases.
+case fused = [other(a,a),other(a,b),other(b,a),other(b,b)]
+read joint = compare(a,fused)
+read x = compare(a,first)
+read y = compare(a,second)
+read seen = [left,right,joint]
+read zero = other(left,left)
+prove force(zero,0,left,1)
+prove force(zero,0,right,1)
+refute covers([left,right],joint)
+refute covers(seen,x)
+refute covers(seen,y)
+prove covers([seen,x],y)
+prove covers([seen,y],x)
+prove force(joint,0,x,"free")
+prove force(joint,1,x,"free")
+prove force(joint,0,other(x,y),0)
+prove force(joint,1,other(x,y),1)
