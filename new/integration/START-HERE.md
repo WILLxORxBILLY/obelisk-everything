@@ -2,7 +2,7 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
-**Noncommuting hidden predecessor.** [A four-flag quantum construction](capacity/Bloch.md) beats every classical intermediate record on the Bloch example. [Arithmetic](logs/bloch.txt).
+**Noncommuting hidden predecessor.** [A four-flag quantum construction](capacity/Bloch.md) beats every classical intermediate record on the Bloch example. [Arithmetic](logs/bloch.txt). [Strict lower obstruction](capacity/Rigidity.md) and [parallel rate](capacity/Parallel.md) prove a separation between one legal stop per update and grouped inputs.
 
 **Hidden predecessor resolved.** The proposed extension of the edge-weight rule is false. [Two vertices and a two-bit answer](capacity/Hidden.md) cost exactly **1.5 bits per update** with a hidden origin and **2** when it must be readable. The discrepancy persists for full-rank noncommuting signals and can be unbounded in larger classical examples. The destination remains readable.
 
