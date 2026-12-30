@@ -1,0 +1,38 @@
+model Arms { case [v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17,v18,v19,v20,v21,v22,v23,v24,v25,v26,v27,v28,v29,v30,v31,v32,v33,v34,v35,v36,v37,v38,v39,v40,v41,v42,v43,v44,v45] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read W = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read V = [0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read H = [0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1]
+read M = [0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0]
+read L = [0,0,1,1,0,0,1,0,0,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,0,0,1,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,0,1,1]
+read C = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1]
+read A = [0,1,0,1,1,0,0,1,0,0,0,1,0,1,1,0,0,1,0,0,0,0,1,0,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0,0,1,1,0,0,0,0]
+
+# W and V describe the two free widths in this allocation, never a command.
+# Source label H M L, local copy C, actual input A. All listed rows legal.
+read nh = other(unit,H)
+read nm = other(unit,M)
+read nl = other(unit,L)
+read na = other(unit,A)
+read X0 = change(nh,change(nm,nl))
+read X1 = change(nh,change(nm,L))
+read X2 = change(nh,change(M,nl))
+read X3 = change(nh,change(M,L))
+read Y0 = change(H,nl)
+read Y1 = change(H,L)
+read enter = change(X0,A)
+read along = change(Y0,na)
+read TH = other(enter,along)
+read TM = other(other(change(X2,na),X3),other(change(Y0,A),Y1))
+read TL = other(change(other(X1,X2),A),other(along,Y1))
+# Every destination copy is zero. D is the only external digit.
+read dropBit = other(change(na,other(X1,X3)),change(X2,A))
+read D = other(dropBit,C)
+read diff = other(W,V)
+prove covers([H,M,L,A],[TH,TM,TL])
+prove covers([A,TH,TM,TL,D],[H,M,L,C])
+refute covers([A,TH,TM,TL],[H,M,L,C])
+refute covers([H,M,L,A],D)
+refute covers([H,M,L,A,C],W)
+refute covers([H,M,L,A,C],V)
+prove force(diff,1,other(W,V),1)

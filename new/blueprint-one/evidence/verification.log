@@ -1,0 +1,57 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Arms exact native columns reproduced
+Penalty exact native columns reproduced
+Residues, full witness arithmetic, and majority-free conditioning reproduced.
+Arms       46 rows   7 judgments  4 refutations
+Penalty    16 rows   8 judgments  2 refutations
+Path controls: 2232 endpoints, 50096 excluded-offset totals
+Endpoint path: 190 labels, widths (state, incidence, primal) <= (2, 3, 8), hub 262144, return 260120, total 7424475
+Grouped dividers: 288 labels, widths (state, incidence, primal) <= (3, 3, 11), hub 262144, return 260115, total 7790911
+example (10, 11, 0)
+precision (15, 16, 0)
+delayed (35502, 70998, 1)
+odd_depth (472, 1404, 2)
+anchor (24, 24, 0)
+tight (32768, 32768, 0)
+Four modified upper vectors rejected
+full_starts lambda=1 d=1 least radix 3
+diagonal_only lambda=1 d=0 least radix 2
+    Finished `release` profile [optimized] target(s) in 0.30s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-one/target/release/deps/blueprint_one-6517c995c87cd494)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/workspace/scratch/dec21-one/target/release/deps/blueprint_one-8337e6b3207ba3c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/guards.rs (/workspace/scratch/dec21-one/target/release/deps/guards-e5031c2dce88ef69)
+
+running 4 tests
+test anchored ... ok
+test delay_amplification ... ok
+test native_arms ... ok
+test structured ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+   Doc-tests blueprint_one
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Rust binary allocation, interval and separator checks passed. Timings remeasured.
+One 34 Lean axiom reports reproduced
+Arms 7 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Penalty 8 raw judgments reproduced, missing import confirmed, adjusted proof checked
+11 SVGs and self-contained HTML reproduced
+PASS · offline · 6 widths, 11 SVGs, 13 budgets, 512 paired tests, 81 conditioned ledgers, 9 Rust measurements, 512 certificate proposals, 16 forward and 32 inverse checks, 3 stack replays
+PASS

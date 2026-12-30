@@ -1,0 +1,27 @@
+model Penalty { case [v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read A = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read B = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read H = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read L = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# Two inputs of one bit, parent H L. Q and P are opposite roundups mod 4.
+read sumLow = other(A,B)
+read sumHigh = change(A,B)
+read borrow = change(other(unit,sumLow),L)
+read Q0 = other(sumLow,L)
+read Q1 = other(other(sumHigh,H),borrow)
+read P1 = other(Q1,Q0)
+read P0 = change(unit,Q0)
+read jump = other(other(Q1,Q0),change(Q1,Q0))
+read matchBit = other(unit,jump)
+read cHigh = change(P1,Q1)
+read cLow = change(P0,Q0)
+prove force(unit,1,other(P0,Q0),0)
+prove force(unit,1,other(other(P1,Q1),cLow),0)
+prove force(unit,1,other(other(cHigh,cLow),jump),0)
+prove covers([Q1,Q0],[P1,P0,jump])
+refute covers(Q0,jump)
+refute covers(Q1,jump)
+prove force(matchBit,1,other(sumHigh,H),0)
+prove force(matchBit,1,other(sumLow,L),0)
