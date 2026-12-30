@@ -1,0 +1,47 @@
+# Coordinate edges, triangle sums, all-odd frame sum and a periodic actor
+model Ports {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x0 = other(a,a)
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x3 = other(other(other(a,a),a),b)
+x4 = other(other(a,a),c)
+x5 = other(other(other(a,a),a),c)
+x6 = other(other(other(a,a),b),c)
+x7 = other(other(other(other(a,a),a),b),c)
+x8 = other(other(a,a),d)
+x9 = other(other(other(a,a),a),d)
+x10 = other(other(other(a,a),b),d)
+x11 = other(other(other(other(a,a),a),b),d)
+x12 = other(other(other(a,a),c),d)
+x13 = other(other(other(other(a,a),a),c),d)
+x14 = other(other(other(other(a,a),b),c),d)
+x15 = other(other(other(other(other(a,a),a),b),c),d)
+case got = [other(x0,x1),other(x0,x2),other(x0,x7),other(x0,x11),other(x0,x15),other(x1,x2),other(x1,x7),other(x1,x11),other(x1,x15),other(x2,x7),other(x2,x11),other(x2,x15),other(x7,x11),other(x7,x15),other(x11,x15),other(other(other(x0,x1),other(x0,x2)),other(x1,x2)),other(other(other(x0,x1),other(x0,x7)),other(x1,x7)),other(other(other(x0,x1),other(x0,x11)),other(x1,x11)),other(other(other(x0,x1),other(x0,x15)),other(x1,x15)),other(other(other(x0,x2),other(x0,x7)),other(x2,x7)),other(other(other(x0,x2),other(x0,x11)),other(x2,x11)),other(other(other(x0,x2),other(x0,x15)),other(x2,x15)),other(other(other(x0,x7),other(x0,x11)),other(x7,x11)),other(other(other(x0,x7),other(x0,x15)),other(x7,x15)),other(other(other(x0,x11),other(x0,x15)),other(x11,x15)),other(other(other(x1,x2),other(x1,x7)),other(x2,x7)),other(other(other(x1,x2),other(x1,x11)),other(x2,x11)),other(other(other(x1,x2),other(x1,x15)),other(x2,x15)),other(other(other(x1,x7),other(x1,x11)),other(x7,x11)),other(other(other(x1,x7),other(x1,x15)),other(x7,x15)),other(other(other(x1,x11),other(x1,x15)),other(x11,x15)),other(other(other(x2,x7),other(x2,x11)),other(x7,x11)),other(other(other(x2,x7),other(x2,x15)),other(x7,x15)),other(other(other(x2,x11),other(x2,x15)),other(x11,x15)),other(other(other(x7,x11),other(x7,x15)),other(x11,x15)),other(other(other(other(other(x0,x1),other(x0,x2)),other(x0,x7)),other(x0,x11)),other(x0,x15)),x2,turn(x1,x2),turn(x1,turn(x1,x2)),turn(x1,turn(x1,turn(x1,x2)))]
+case aim = [x1,x2,x7,x11,x15,x3,x6,x10,x14,x5,x9,x13,x12,x8,x4,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x0,x2,x3,x2,x3]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read r2 = compare(x2,got)
+read d2 = other(r2,compare(x2,aim))
+prove force(zero,0,d2,0)
+read r1 = compare(x1,got)
+read d1 = other(r1,compare(x1,aim))
+prove force(zero,0,d1,0)
+read r8 = compare(x8,got)
+read d8 = other(r8,compare(x8,aim))
+prove force(zero,0,d8,0)
+read r4 = compare(x4,got)
+read d4 = other(r4,compare(x4,aim))
+prove force(zero,0,d4,0)
+case edges = [other(x0,x1),other(x0,x2),other(x0,x7),other(x0,x11),other(x0,x15),other(x1,x2),other(x1,x7),other(x1,x11),other(x1,x15),other(x2,x7),other(x2,x11),other(x2,x15),other(x7,x11),other(x7,x15),other(x11,x15)]
+read h1 = compare(x1,edges)
+read h2 = compare(x2,edges)
+read h7 = compare(x7,edges)
+read h11 = compare(x11,edges)
+read h15 = compare(x15,edges)
+read member = other(other(other(other(change(change(change(h1,h2),h7),h11),change(change(change(h1,h2),h7),h15)),change(change(change(h1,h2),h11),h15)),change(change(change(h1,h7),h11),h15)),change(change(change(h2,h7),h11),h15))
+read expected = [1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]
+read base = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read err = other(member,expected)
+prove force(base,0,err,0)
