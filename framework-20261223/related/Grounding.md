@@ -517,7 +517,7 @@ Billy, Dec 29: "keep going". Step 132.
 
 **Collision.** Two runs from one start can both be allowed, and one does x with y a thousand times more often than the other. So the rule does not say how common the kinds are.
 
-**Least repair.** Say how the next one is picked. The least that favours none is equal chance for each ready comparison. *Supplied.*
+**Least repair.** Say how the next one is picked. The least that favours none is equal chance for each ready comparison. That it is equal follows from Billy's answer in Run R. That chance picks is *supplied*.
 
 **Report.**
 1. *Forced, one pair:* from any start with an x and a y, all three kinds end up equally common. [Lean, the process itself: `balance`]
@@ -525,7 +525,7 @@ Billy, Dec 29: "keep going". Step 132.
 3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
 4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
 5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever. [scan: `NoneFavouredScan.py`]
-6. *Limits:* the chance is supplied. For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
+6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
 
 **Outcome.** Force, given equal chance. Complete on one pair, in part for more.
 
@@ -539,7 +539,7 @@ Billy, Dec 30: "keep going". Step 140. The proof is in `related/Balance.md`.
 1. *No.* A kind outside a shut part, if it is linked to it, is other to more than half as many kinds of that part as an insider is. [Lean: `outsiders_see_more`] So it grows faster for its size [Lean: `outsiders_grow`], and no part can keep the rest out.
 2. *So all kinds that hang together end up equally common,* with probability 1, in every frame. [paper, on algebra that is in Lean]
 3. *It can take very long.* The left-out share grows only like a power of the number of acts, and the power gets smaller as the part gets larger. In one start it took from 10¹⁷ to 10²⁵ acts. [scan: `EveryFrameScan.py`]
-4. *Limits:* the equal chance is supplied. The start must hang together. The argument with chance is not in Lean.
+4. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The start must hang together. The argument with chance is not in Lean.
 
 **Outcome.** Force, given equal chance. Complete on paper.
 
@@ -555,9 +555,25 @@ Billy, Dec 30: "keep going". Step 144.
 3. *Forced, rows of k start items:* up to four forget, five is on the border, six or more remember. What is remembered is how many things touch each point of the row. [Lean: `row`, `row_rest`, `row_border`]
 4. *The complete answer.* By a known list of all such frames (Shult 1974), with the numbers of all its sorts in Lean [`row`, `complete`, `charged`]: only rows of six or more remember, only the 15 kinds of two pairs stand on the border, and all others forget. Copies of kinds change nothing.
 5. *Seen:* after 10⁹ acts two starts are 0.17 and 0.34 spreads apart for rows of 3 and 4, and 1.69, 2.34 and 2.69 for rows of 5, 6 and 8. [scan: `MemoryScan.py`]
-6. *Limits:* the equal chance is supplied. The law holds near even. It rests on step 140, whose chance part is on paper, and on two theorems that are cited.
+6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The law holds near even. It rests on step 140, whose chance part is on paper, and on two theorems that are cited.
 
 **Outcome.** Force, given equal chance. Complete, on the cited theorems.
+
+### Run R. Is equal chance one more thing to supply?
+
+Runs O, P and Q supply that every ready comparison is as likely as any other. The Pusey session asked whether that follows from "only those two" (its step 146).
+
+**Collision.** Two rules can allow the same comparisons and prefer different ones: one does the rarest kind first, one does all alike. Billy's answer of Dec 29 was about *whether* two things are compared, so it does not tell them apart.
+
+**Billy, Dec 30.** Asked "If chance picks what's compared next, should only the two things themselves affect the odds?", the answer was "Yes, only those two".
+
+**Report.**
+1. *Forced:* with decisions 3 (no names) and 4 (meanings), no ready comparison is more likely than another. [Lean: `even_odds` in `HowReadily.lean`, with turns by any meaning; `no_favourite` in `EqualOdds.lean`, with turns by kinds that are there, where all hangs together]
+2. *Said with care:* the chance itself does depend on how many are ready, for each of k has 1/k. What depends on the two only is the odds of one against another.
+3. *So Runs O, P and Q now stand on Billy's decisions,* and on this: that chance picks at all, and one at a time. That stays supplied. In rounds, all at once, there is no balance (Run O).
+4. *What it excludes in the bare frame:* favouring the rare, the new, or what has waited long. A formulation may still add such a rule.
+
+**Outcome.** Force, given that chance picks.
 
 ---
 

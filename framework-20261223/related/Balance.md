@@ -6,7 +6,7 @@ Agent-written, Dec 30, 2026 (Maldacena session). For step 140. The algebra is ch
 
 Start with any things in which some two are other and all hang together: from any one to any other there is a chain of others. At each act, every ready comparison is as likely as any other. A comparison is an ordered pair (u, v) of things that are other, with `[u, v]` not yet made. Let K be all the kinds that can be made. Then, with probability 1, the share of each kind in K goes to 1/|K|.
 
-*Supplied:* the equal chance (step 132).
+*Supplied:* that chance picks at all, and one at a time. That all ready comparisons are equally likely follows from Billy's answer of Dec 30 (steps 132 and 146).
 
 ## Words
 
