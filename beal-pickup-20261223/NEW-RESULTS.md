@@ -2677,6 +2677,21 @@ at p = 5 and p = 7.
     in Wooley's sense, the scale where it appears is larger than 3 times these short lists, or it
     needs a different short list.
 
+## 27. The finite steps for 32 and 64 in Lean (`lean/Forced32and64.lean`)
+
+- The proofs that 32 and 64 are forced (21a, 21b) have two parts:
+  - a written reduction from "same six means" to statements about residues;
+  - an exhaustive check of those statements.
+- The exhaustive part is now checked by the Lean kernel, over every multiset of 7 residues
+  modulo 16 for the short list's deviations (about 170,000 lists):
+  - `step32`: with 2, 4 or 6 odd entries, no even count N of odd half-steps up to 32 satisfies
+    both the fourth-power and the sixth-power relation;
+  - `step64even`: the same for 64 when the mean is even;
+  - `step64odd`: with an even number of odd deviations, the fourth central moment is even (the
+    contradiction in the odd-mean case of 64).
+- All three theorems depend on no axioms (pure kernel computation, about 5 minutes).
+- The same predicates, run independently in Python, also find no counterexample.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
