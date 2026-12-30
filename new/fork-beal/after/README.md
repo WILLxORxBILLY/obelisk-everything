@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 09](factor/README.md) studies disclosed gate structure and recovery of actual witnesses.
+
 [Report 08](propose/REPORT.md) gives the partial interpolation theorem, sharp tape degrees and a separate result for complete CNF models. [Atlas](propose/atlas.html) · [Verification](propose/README.md).
 
 For the full-cube question, start with the [sharp width and cost order](WIDTH.md), then the [one-bit list criterion](LISTS.md). [New commits and verification](RECEIPTS.md).

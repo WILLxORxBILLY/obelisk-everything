@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[09 · Disclosed gates and witness recovery](after/factor/README.md)
+
 **[Report 08 · Learning through blanks](after/propose/REPORT.md)** · [Interactive atlas](after/propose/atlas.html) · [Proof index](after/propose/README.md) · [Complete witnesses](after/propose/TRACE.md) · [Oracle consequence](after/propose/ORACLES.md)
 
 **[Report 07 · Seed replacement](after/replace/REPORT.md)** · [Interactive atlas](after/replace/atlas.html) · [Proof index](after/replace/README.md) · [Path threshold](after/replace/HOPS.md) · [Full syntax](after/replace/SYNTAX.md)
