@@ -1,0 +1,93 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+conditional / build.py
+PASS cleared radial degree (6,6,6), 338 positive and 5 zero Bernstein coefficients
+PASS p slope
+PASS p decreases
+PASS gap upper
+PASS angular w
+PASS angular z high
+PASS angular z middle
+PASS low angular determinant 497/500
+PASS low angular determinant 1
+PASS exchangeable four
+PASS matched Gram
+PASS exact fourth-order control and scalar bounds
+conditional / replay.py
+PASS radial identity at 343 unisolvent nodes against all 343 nonnegative ledger entries
+PASS exchangeable four weights 19/234 81/130 173/585 iid deficit 87/33800
+even / build.py
+(1, 0, 1) 4
+(1, 0, -1) 7
+(1, 1, 1) 4
+(1, 1, -1) 102
+(1, 2, 1) 1
+(1, 2, -1) 4
+(-1, 0, 1) 8
+(-1, 0, -1) 1
+(-1, 1, 1) 1
+(-1, 1, -1) 1
+(-1, 2, 1) 1
+(-1, 2, -1) 1
+PASS 135 cells, 293625 integer coefficients
+even / replay.py
+PASS exact interpolation of 26100 rational samples, 12 root boxes
+PASS complete prefix partition of 135 leaves, signs and all zero counts
+rank / check.py
+PASS trace, determinant, row identities and inward projection bound
+PASS two charts covering h >= 0 with 14 positive integer coefficients
+PASS summed row law and split penalty 1852/625
+PASS cubic index bounds and exact determinant variance remainder
+PASS scaled row interpolation for every n >= 10
+rank / replay.py
+PASS exact sextic by independent rational interpolation on two charts
+PASS 259 rational thresholds, including W and D
+PASS iid triple charge on two actual planes, trace 16/11 charge 75/1331
+PASS certified index brackets for 10 through 100
+split / replay.py
+joint.json sha256 376deb60ab13e6917a44dbdd87dd87e9dd30428314511970fb97825180a44ae2
+complete [7/5,18] x [0,1] 33 rectangles 1584 x intervals
+28512 Bernstein coefficients checked. Least slack 29552669012052451/384000000000000000000
+132 average constraints checked. Least slack 112763/1464843750
+Certified excess > 1/1000000 under the two cap restrictions.
+split / crosscheck.py
+Pauli basis, Z squared, all d and w identities and ten signed trace polynomials checked.
+Pair averaging identity checked.
+Area and pairwise disjoint interiors certify closed rectangle coverage.
+Minimum endpoint slack by direct quadratic minimization: 29552669012052451/384000000000000000000
+split / crosscheck.py --growth
+Pauli basis, Z squared, all d and w identities and ten signed trace polynomials checked.
+Pair averaging identity checked.
+Area and pairwise disjoint interiors certify closed rectangle coverage.
+Minimum endpoint slack by direct quadratic minimization: 1498228034443057/24000000000000000000
+Minimum residual margin above (A+3)/100000: 2365418760929171/72000000000000000000
+dplus / check.py
+Five-dimensional skew matrix null vector and fourth trace checked.
+Cubic and fourth Pauli traces for the determinant checked.
+All eight joint moment polynomials checked coefficientwise.
+control 1 weights [82080/781693, 1871/11481, 77250000/116885747, 2429750/34159071] B [0, 0, 0, 0]
+mean scalar lower bound 2560432213/2732725680 fourth excess 1915677/4000000 B second excess 0
+control 2 weights [300805/3292289, 1565765/3660371, 820305/3083633, 470108/2188043] B [0, 253/50, 17/10, 20923853753/541921698080]
+mean scalar lower bound 23683531669099/25222884486800 fourth excess -28699563/10000000 B second excess 1580049340286288688059/527876279893502176000
+mark / check.py
+PASS native axis and intersection transitions, 240 turns, 6 stars, 15 silent planes
+inverse6.csv 6 rows
+inverse12.csv 12 rows
+PASS inverse identities, complete homogeneous tail recurrences and next-count null vectors
+phase.csv 25 rows
+PASS exact independent 15-axis prices, crossing 107/146 and minimum 2766/1625
+witness.csv 180 rows
+PASS two positive definite 180-name clocks, identical adjacent laws, distinct lag-two laws
+PASS cap-independent impossibility at off-star profile 3 with zero-count functional 3/1000000
+lean -j1 conditional/Rows.lean
+exit 0 and 6 axiom reports match
+lean -j1 even/Blur.lean
+exit 0 and 5 axiom reports match
+lean -j1 split/Probe.lean
+exit 0 and 7 axiom reports match
+lean -j1 rank/Rank.lean
+exit 0 and 10 axiom reports match
+lean -j1 mark/Marks.lean
+exit 0 and 8 axiom reports match
+PASS reports 20 through 24. Exact checks, native frame replay and Lean controls.
