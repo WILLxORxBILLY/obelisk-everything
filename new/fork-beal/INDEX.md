@@ -2,7 +2,7 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
-* [05 · Exclusion and guarded syntax](after/exclusion/README.md) · [Trace proof](after/exclusion/Conflict.lean) · [Batch proof](after/exclusion/Reserve.lean) · [49 modules](after/exclusion/rebuild.log) · [Native verification](after/exclusion/native/verify.log).
+* [05 · Exclusion and guarded syntax](after/exclusion/README.md) · [Trace proof](after/exclusion/Conflict.lean) · [Batch proof](after/exclusion/Reserve.lean) · [50 modules](after/exclusion/rebuild.log) · [Stage count](after/exclusion/Stages.lean) · [Explorer checks](after/exclusion/render.log) · [Native verification](after/exclusion/native/verify.log).
 
 * [Protected.lean](Protected.lean) · [Nine reports](logs/Protected.log) · [Source, assumptions and scope](PROTECTED.md). Run `lean -j2 -DwarningAsError=true Protected.lean`. Exit 0. The signed mean argument is formal. This first increment gives the row induction by hand.
 

@@ -1,6 +1,6 @@
 # 4. A unique assignment still gives many optimal-width certificates
 
-Pinned independent study [Blueprint 04](https://github.com/WILLxORxBILLY/obelisk-everything/tree/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary) · [Hardness ``1–5](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/HARDNESS.md) · [Approximation ``2–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/ALLOCATION.md) · [Arithmetic Lean proof](Headroom.lean)
+Pinned independent study [Blueprint 04](https://github.com/WILLxORxBILLY/obelisk-everything/tree/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary) · [Hardness §§1–5](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/HARDNESS.md) · [Approximation §§2–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/ALLOCATION.md) · [Arithmetic Lean proof](Headroom.lean)
 
 ## 4.1 Contract
 

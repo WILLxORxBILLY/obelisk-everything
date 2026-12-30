@@ -1,10 +1,12 @@
 # What survives a shared product?
 
-**[Report 05 · Exclusion and guarded syntax](after/exclusion/README.md)** · [Adaptive reduction barriers](after/exclusion/ROUNDS.md) · [Index controls](after/exclusion/native/README.md)
+**[Report 05](after/exclusion/REPORT.md) · [Six-view explorer](after/exclusion/atlas.html) · [Proof and replay index](after/exclusion/README.md)**
+
+The report bounds how often black-box exclusion reductions must issue genuinely conflicting queries. It also gives a conditional linear lower bound across consecutive lengths of actual guarded lists. The explicit circuit hierarchy remains open.
 
 **[Report 04](after/sensitivity/REPORT.md) · [Seven-view explorer](after/sensitivity/atlas.html) · [Checks and figures](after/sensitivity/README.md)**
 
-The new study derives a conditional lower bound on one fixed certificate, distinguishes least capacity from unique verification and gives a conditional converse for the finite cap.
+Report 04 derives a conditional lower bound on one fixed certificate, distinguishes least capacity from unique verification and gives a conditional converse for the finite cap.
 
 **[Report 03](after/bridge/REPORT.md) · [Six-view explorer](after/bridge/bridge.html) · [Replay index](after/bridge/README.md)**
 

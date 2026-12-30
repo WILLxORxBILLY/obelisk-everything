@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour exclusion · Fork &amp; Beal 05</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006c62;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#172f44;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+.seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653307;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}@media(max-width:500px){.seed{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px;overflow-wrap:anywhere}td,th,.box{overflow-wrap:anywhere}}@media(min-width:791px) and (max-width:930px){.seed{grid-template-columns:repeat(4,1fr)}} </style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 05 &nbsp; · &nbsp; Dense exclusion</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 50 Lean modules &nbsp; · &nbsp; 49 native judgments and 49 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function bin(i,d=3){return i.toString(2).padStart(d,'0')}
+const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
+const tabs=['Exclusion','Trace test','Guard cube','Cost & length','Packed bits','Hierarchy'],names=['rounds','trace','guards','cost','packed','profile'];
+let section=0,J=2,sz=2,batch=2,n=24,round=4,step=0,hit=2,source=0,tag=0,signed=0,width=2,m=3,ix=5,seg=0,allocation=1,lift=0,cap=2,mc=2;
+const choice=(name,id,x,y)=>sel(name,id,x.map(z=>[z,z]),y,id+'=+this.value');
+const pretty=x=>BigInt(x).toLocaleString('en-US');
+function rounds(){
+ const list=D.budget.filter(v=>v[0]===J&&v[1]===sz&&v[2]===batch&&v[3]===n);
+ const r=list[round-1],g=2n**BigInt(n-1),plain=r[7],open=r[8];
+ const status=f=>f?'Blocked':'Unresolved';
+ const threshold=BigInt(r[6]).toString(2).length-1+(BigInt(r[6])&(BigInt(r[6])-1n)?1:0)+1;
+ const conflict=r[9]===0?'The violation bound is silent at these settings.':r[9]>round?'The required conflict count exceeds the batch limit.':'Success requires at least '+r[9]+' batch'+(r[9]===1?'':'es')+' with fresh conflicts on one run.';
+ const paintBlock=(ok,i)=>`<div style="background:${ok?'#08766c':'#fae9d6'};color:${ok?'white':'#773819'};${i===round?'outline:3px solid #172f44':''}" title="${status(ok)}">${i}</div>`;
+ const bands=(ix,title)=>`<h3>${title}</h3><div class="block">${html(list,x=>paintBlock(x[ix],x[4]))}</div>`;
+ return header('01  /  Lower bound in an oracle model','How many rounds can a common reply survive?',
+ 'A controller sees a table gate and probes hidden entries. Each query requests one wrong colour from a larger alphabet. A shared reply leaves all source colours possible.')+
+ bar(choice('Colours','J',[2,3,4],J)+choice('Seed probes','sz',[1,2,4],sz)+choice('Batch','batch',[1,2,4],batch)+choice('Seed bits','n',[8,12,16,24,32,48,64],n)+choice('Rounds','round',range(10).map(i=>i+1),round))+
+ stats([['Source → target',J+' → '+(J+1)],['Queries allowed',round*batch],['One colour',status(plain)],['Arbitrary calls',status(open)]])+
+ row(box('Where the proof applies',`<p>Each cell is a number of batches. Four direct reads are allowed in total. The outline marks your choice.</p>`+
+ bands(7,'Single colour, even at low density')+bands(8,'Any target, including conflicting colours')+
+ `<div class="legend"><span class="kicker">Reduction ruled out</span><span class="amber">Proof silent</span></div>
+ <p>For this unrestricted batch size and round count the bound starts at <b>${threshold} seed bits</b>. The single-colour argument also covers arbitrary polynomially many adaptive calls as the seed length grows.</p>`),
+ box('Blank addresses available',`<p>Keep at least half the table active. Compare each sufficient budget to the available half, including the reserve for future decisions.</p>`+
+ table(['Quantity','Entries'],[['Half the table',pretty(g)],['Single-colour test',fmt(r[5])],['Unrestricted test','<span class="bits" style="margin:0">'+pretty(r[6])+'</span>']])+
+ `<p class="slim">With J colours, b targets per round, s probes per seed and T = br, the tests are 4 + JTs² + 2s and (1 + Jb(2s + 1))ʳ (4 + 2sT + s²). Each suffices at equality.</p>`))+
+ note('Actual conflicts',conflict+' The bound also applies to sequential replies, counting a conflicting target only at its first appearance.')+
+ note('Scope','This adversary controls hidden table entries. A deterministic program can inspect every gate in an ordinary input circuit. The hierarchy for those inputs remains open.',true)
+}
+function trace(){
+ const S=D.trace.steps[step],h=D.hits[hit],state=S.live;
+ const lines=D.trace.paths.map(([v,...p],i)=>[`<b class="${state.includes(i)?'kicker':'mut'}">T${i+1}</b>`,...p.map((x,k)=>S.blanks.includes('abcd'[k])?fl(x===1?'×':'0',x!==1):x===null?'·':x),v,state.includes(i)?'Live':'Dead']);
+ return header('02  /  Trace lemma   ·   finite control','Each conflict removes a layer of uncertainty',
+ 'Four possible nonblank traces use at most two table entries each. Force queried entries blank in pairs. A surviving trace loses at least one free coordinate per step.')+
+ bar(buttons(['Start','Blank a, b, c','Then blank d'],step,i=>'step='+i)+choice('Collision blanks','hit',range(7),hit))+
+ stats([['Live traces',state.length],['Residual width',S.w],['Forced blank',S.blanks.length+' of 4'],['Next pair',S.pair?S.pair.map(i=>'T'+(i+1)).join(' + '):'Finished']])+
+ row(box('Four paths on one source colour',table(['Path','a','b','c','d','Out','State'],lines)+
+ `<p class="slim">1 requires an active entry, 0 requires blank, and · ignores that address. A cross marks an impossible positive demand. A shaded zero is already fixed.</p>
+ <h3>Outputs across all 16 membership patterns</h3><div class="seed">${html(D.trace.table,([w,o])=>`<div class="${S.blanks.every(c=>w['abcd'.indexOf(c)]==='0')?'ok':'slate'}"><small>${w}</small><br>${o[0]??'–'}</div>`)}</div><p class="slim">Green cells remain possible locally. Blank output is allowed here. Both colours never occur together.</p>`),
+ box('When two colours can coexist',`<p>A different target reports whether a selected address is active. A conflicting pair needs one active entry and one blank. Try forcing more of six addresses blank.</p>
+ <div class="block">${html(range(6),i=>`<div class="${i<hit?'slate':'ok'}">${i<hit?'0':'?'}</div>`)}</div>`+
+ table(['Collision family','Count'],[['Ordered possibilities',h.patches.length],['Smallest hitting set',h.minHit],['Largest footprint',Math.max(0,...h.patches.map(t=>t.length))]])+
+ `<p>Count only cells outside existing blanks. A hit at a required zero shrinks the footprint even if the conflict survives. A surviving conflict can excuse any exclusion reply.</p>`))+
+ note('Check','The two experiments use local restrictions, without requiring their tiny tables to remain half full. The general proof budgets for density on a larger table. The separate triple check covers '+fmt(D.trace.checks)+' surviving cases.')
+}
+function guards(){
+ const a=D.native.rows[source*16+(tag%16)],v=signed?D.signed.rows[source*64+tag]:a.B,
+ off=signed?D.signed.offsets:D.native.index_offsets_B.base;
+ const k=signed?6:4,N=2**k,pair=a.A.fixed.models.length*v.fixed.models.length,active=v.fixed.models.length>0;
+ const rank=source+Number(active),base=v.base.bits,raw=base.split('').map((x,i)=>off.includes(i)?'<mark>'+x+'</mark>':x).join('');
+ const g=signed?v.slots.map(([i,b])=>(b?'':'¬')+'z'+(i-4)).join(' ∨ '):'z'+a.a+' ∨ z'+a.b;
+ const matrix=`<div style="display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:14px auto;max-width:326px">${html(range(256),i=>{
+ let r=i>>4,c=i%16,x=D.native.translation[r][c],t=tag%16;
+ return `<div title="${r} XOR ${c} → ${x}" style="aspect-ratio:1;background:${x?'#006c62':r===t||c===t?'#e4bc8b':'#e5ecec'}"></div>`})}</div>`;
+ return header('03  /  Actual prefix CNFs   ·   finite control','One special corner, many identical witness sets',
+ 'Each base forces prefix x = 1. Appending the switch unit tests survival. The two guards use independent copies of the variables. Failure carries no answer.')+
+ bar(buttons(['Contradiction','Satisfiable'],source,i=>'source='+i)+buttons(['Four index bits','Indices + signs'],signed,i=>'signed='+i+';tag%=16')+sel('Word','tag',range(N).map(i=>[i,bin(i,k)]),tag,'tag=+this.value'))+
+ stats([['Framed base bits',3+a.A.base.size+base.length],['Survival',String(source)+Number(active)],['Joint witnesses',pair],['Local exclusion',tag?1:2]])+
+ row(box('What changes in the second guard',`<p>First test w ∧ ${source?'w':'¬w'}. The second also pins ${signed?'z₀ to zero':'z to 0111'} and adds <b>${g}</b>. Both include the same switch guard.</p>`+
+ table(['Component','Base models','After fix','Answer'],[['A',a.A.base.models.length,a.A.fixed.models.length,source?'1':'None'],['B',v.base.models.length,v.fixed.models.length,active?'1':'None']])+
+ `<h3>B · ${base.length} bits with varying positions marked</h3>`+bits(raw)+
+ `<p class="slim">B offsets from zero are ${off.join(', ')}. The survival rank is ${rank}. Joint parity equals ${pair%2}. The fixed pair occupies ${3+a.A.fixed.size+v.fixed.bits.length} bits.</p>`+
+ more('Committed B witnesses',v.fixed.models.join('  ')||'None')+more('Complete base list','010'+a.A.base.bits+base)),
+ box('The XOR translation matrix',`<p>Teal marks a 1 when row XOR column is zero. The selection highlights a row and column.${signed?' The leading 16 × 16 block shows the low four bits.':''}</p>`+matrix+
+ `<p class="slim">Full binary rank is ${N}. All ${N-1} nonzero words give the same acceptance bit for this corner test.</p>`))+
+ note('Finite control','The rule excludes 2 at zero and 1 elsewhere. It is sound on these layouts. The conditional theorem selects a missed negative source for an arbitrary proposed global verifier.',true)
+}
+function cost(){
+ const all=D.lengths.filter(x=>x.m===m),v=all[ix],z=v.segment[seg],d=z[2],q=v.q;
+ const ratio=x=>x.d*(m-1)/x.H;
+ const points=all.map((x,i)=>[50+i*39,212-185*ratio(x)]);
+ const graph=`<svg viewBox="0 0 510 270" aria-label="Dimension as fraction of length divided by m minus one, versus base clause count">
+ ${html([0,.25,.5,.75,1],x=>`<path d="M45 ${212-185*x} H496" stroke="#d2dcde"/><text x="38" y="${217-185*x}" text-anchor="end" font-size="12">${100*x}%</text>`)}
+ <polyline fill="none" stroke="#006c62" stroke-width="3" points="${points.map(p=>p.join(',')).join(' ')}"/>
+ ${html(points,([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===ix?7:4}" fill="${i===ix?'#ac442a':'#006c62'}"><title>${all[i].clauses} clauses · ${all[i].H} bits</title></circle>
+ <text x="${x}" y="233" text-anchor="middle" font-size="12" fill="#23404a">${all[i].clauses}</text>`)}
+ <text x="260" y="258" text-anchor="middle" font-weight="bold" font-size="13">Base clauses · sampled sources in order</text></svg>`;
+ return header('04  /  Conditional lower bound   ·   actual serializer','How much of the encoded length is exposed?',
+ 'Assuming NP differs from coNP, one uniform sound total verifier would face intervals covering every integer length from N to Nʲ for arbitrarily large j. The samples show the layout arithmetic only.')+
+ bar(sel('Components','m',[2,3,4,6].map(i=>[i,i]),m,'m=+this.value;seg=0')+sel('Source bits','ix',all.map((a,i)=>[i,a.n]),ix,'ix=+this.value;seg=0')+
+ sel('List bits','seg',v.segment.map((a,i)=>[i,fmt(a[1])]),seg,'seg=+this.value')+choice('Width','width',[1,2,4,8,16,32],width))+
+ stats([['Clauses',v.clauses],['Free bits d',fmt(d)],['Paid at width '+width,fmt(Math.max(0,d-width))],['Rank over F₂','2^'+fmt(d)]])+
+ row(box('Fraction of H / (m − 1)',graph+`<p>At the first padded length per source the line plots (m − 1)d / H. Horizontal spacing is by sample. Orange marks the selected clause count.</p>
+ <p class="slim">The sample source contains contradictory units and a unit for every other occurring variable. No sample is claimed to be missed by an unknown verifier.</p>`),
+ box('Exact layout for your length',table(['Field','Value'],[['Masked variables',fmt(v.V)],['Bits per literal',q],['Disjunction slots',fmt(z[0])],['Pads enlarged by q and q + 2',z[3]+' and '+z[4]],['List length H',fmt(z[1])],['Selected fraction',((m-1)*100*d/z[1]).toFixed(2)+'%']])+
+ `<h3>Boundary on a four-bit corner</h3>`+
+ table(['Width','0 paid','1 paid','2 paid','3 paid'],[1,2,3,4].map(w=>[w,...range(4).map(s=>fl(w+s>=4?'Yes':'No',w+s>=4))]),width-1)+
+ more('Plain source bits',v.source)+(v.sample?more('First padded base list',v.sample):'')))+
+ note('Sharp for this test','At least one output and s + w ≥ d are necessary and sufficient for the restricted indicator with free decoding. A uniform verifier may spend more. This linear bound permits polynomial time.')
+}
+function packed(){
+ const p=D.packed,u=p.tab[allocation],Y=p.lifts[lift];
+ return header('05  /  Blueprint 76337dd1   ·   two letters, radix two','Optimal bit width leaves room for many witnesses',
+ 'The threshold verifier checks capacity inequalities and total size. The least vector is unique. The set of allocations fitting the same bit budget can be much larger.')+
+ bar(sel('Vector','allocation',p.tab.map((x,i)=>[i,x.word]),allocation,'allocation=+this.value')+
+ sel('Allowed Y','lift',p.lifts.map((x,i)=>[i,fmt(x.y)]),lift,'lift=+this.value'))+
+ stats([['Three labels',u.pass2?'Pass':'Fail'],['Optimum','2 bits'],['Image optimum','83 bits'],['Slack at return',Y.margin]])+
+ row(box('Exhaustive three-label control',`<p>On X, Y, Z the two letters send sources to YYX and XZY respectively. Entries below are twice target capacity minus incoming sum, including empty rows.</p>`+
+ table(['XYZ','0X','0Y','0Z','1X','1Y','1Z'],p.tab.map(t=>[t.word,...t.slack[1].map(z=>fl(z,z>=0))]),allocation)+
+ `<p>Exactly three vectors fit four codes. The least is 111. The two full allocations are incomparable. All four fail at radix one.</p>
+ <h3>Separate source for the reduction</h3><p>Seven clauses rule out all words except 100. The source takes 108 bits in the plain encoding.</p>`+more('Source CNF bits',p.source)),
+ box('Symbolic count on the actual image',table(['Quantity','Exact value'],[['Loss after seven levels',fmt(Y.loss)],['Initial hub',fmt(Y.X)],['Chain length Q',fmt(p.Q)],['Labels',fmt(p.labels)],['Input bits',fmt(p.input)],['Certificate bits',fmt(p.certificate)]])+
+ `<p>Decrease a prefix of the hub and delay chain by one on both layers. The return still fits. Each prefix length gives a different threshold certificate.</p>`+
+ note('At least',fmt(p.Q+1)+' allocations for this Y at the optimal bit width.')+
+ more('Seven rounded terms',Y.terms.map(fmt).join('  ·  '))))+
+ note('Scale','The controller size is calculated symbolically from the published trees and delay counts. The approximation scheme controls relative bit excess. Neither that guarantee nor feasibility selects one accepted allocation.',true)
+}
+function profile(){
+ const r=D.recodes[mc-1],cs=cap===0?null:cap;
+ return header('06  /  Uniform consequences   ·   conditional profiles','A short list can still leave a decision open',
+ 'For the exclusive prefix problem the minimum endpoint c is unknown. A finite bound c ≤ m is equivalent to NP = RP together with deterministic exclusion Dₘ. The selector below explores assumptions.')+
+ bar(sel('Assume c','cap',[[1,1],[2,2],[3,3],[4,4],[8,8],[0,'∞']],cap,'cap=+this.value')+choice('Recoding m','mc',[1,2,3,4],mc))+
+ stats([['Endpoint',cs??'∞'],['Width 5 maximum',Math.min(32,cs??32)],['c ≤ m',cs&&cs<=mc?'Yes':'No'],['Circuit bits',fmt(r.circuit)]])+
+ row(box('Maximum support on a record',`<p>At fixed k the best panel has worst ambiguity h(k) = min(2ᵏ,c). Each bar is scaled to the full cube at that width.</p>`+
+ html(range(7),i=>{let k=i+1,n=2**k,h=Math.min(n,cs??n);return `<div class="histo"><span>k = ${k}</span><div><i style="width:${100*h/n}%"></i></div><b>${h}</b> / ${n}</div>`})+
+ note('If assumed',!cs?'Every fixed width reaches a full cube. This alone does not decide NP versus RP.':cs===1?'Unique recovery and deterministic binary exclusion follow.':'Binary exclusion would fail, even though bounded enumeration succeeds. No such intermediate endpoint has been established.',true)),
+ box('A full circuit and its prefix encoding',`<p>An m-bit seed enables on its first bit. Mask each seed bit by the complemented enable. The resulting tuple, read modulo m + 1, is zero whenever enabled.</p>`+
+ table(['Measured item','Value'],[['Tuple maps in the proof',fmt(r.maps)],['AND / NOT for one map',r.a+' / '+r.b],['Variables / clauses',r.V+' / '+r.clauses],['CNF length',fmt(r.cnf)+' bits'],['Prefix / verified witnesses',bin(0,r.k)+' / '+r.witnesses.length]])+
+ more('Serialized gates',r.serial)+more('Complete prefix CNF',r.bits)+more('Satisfying assignments',r.witnesses.join('  '))))+
+ note('Verification matters','For a sampler with a single successful word, Dₘ gives at most m candidates. Directly checking the word can complete a search. A promised prefix may hide its suffix, and a failed guard supplies no label.')
+}
+function paint(){
+ const id=document.activeElement.id;
+ document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+ $('page').innerHTML=[rounds,trace,guards,cost,packed,profile][section]();
+ if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
