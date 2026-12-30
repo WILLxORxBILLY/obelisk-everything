@@ -1,0 +1,38 @@
+# Two plane intervals. 0 selects aab, 1 selects bcc. Both send c to a.
+# K is the declared relation at this shared boundary (0 same, 1 opposite).
+model Join { case [v0,v1,v2,v3,v4,v5,v6,v7] }
+read unit = [1,1,1,1,1,1,1,1]
+read L = [0,0,0,0,1,1,1,1]
+read R = [0,0,1,1,0,0,1,1]
+read K = [0,1,0,1,0,1,0,1]
+read different = other(L,R)
+read accept = other(unit,other(K,different))
+read payload = change(unit,L)
+# Decode using the one common trace bit and the public relation.
+read backL = change(payload,unit)
+read backR = other(payload,K)
+read firstLeftLow = other(unit,backL)
+read firstLeftHigh = change(unit,backL)
+read lastRightLow = change(unit,backR)
+read lastRightHigh = change(unit,unit)
+prove force(accept,1,other(L,backL),0)
+prove force(accept,1,other(R,backR),0)
+prove force(accept,0,other(R,backR),1)
+refute covers([K,payload],R)
+prove covers([K,payload,accept],[L,R])
+refute covers(different,L)
+refute covers(accept,firstLeftHigh)
+# Three simultaneous occurrences, same bit permitted at every incident edge.
+# Reuse K as the third bit in this distinct test, unrelated to the first contract.
+read AB = other(L,R)
+read BC = other(R,K)
+read AC = other(L,K)
+read path = change(AB,BC)
+read impossible = change(path,AC)
+read repaired = change(path,other(unit,AC))
+prove force(unit,1,other(AB,other(BC,AC)),0)
+prove force(unit,1,impossible,0)
+prove force(path,1,AC,0)
+prove force(repaired,1,L,"free")
+prove covers([L,AB,BC],[L,R,K])
+refute covers([AB,BC,AC],[L,R,K])
