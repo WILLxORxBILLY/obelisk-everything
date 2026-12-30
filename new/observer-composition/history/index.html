@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Which history survived? · Obelisk</title>
+<style>
+:root{--ink:#172f3b;--dim:#48626c;--line:#ccdbd9;--sea:#006962;--mint:#d9f0e8;--sun:#f7e8cf;--fire:#913c1b;--paper:#f4f5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.48 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1190px;margin:auto;padding:25px 32px}
+header,footer,.flex,.track,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{color:var(--dim);font:600 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header b{color:var(--sea)}
+h1,h2,.number{font:normal 43px/1.14 Georgia,serif;margin:19px 0 6px;letter-spacing:-.025em}
+h2{font-size:27px;margin:0 0 9px}
+h3,.tag,label{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:0 0 6px}
+.number{font-size:36px;color:var(--sea);margin:0 0 5px;font-variant-numeric:tabular-nums}
+p{margin:6px 0 12px;color:var(--dim)}p:last-child{margin-bottom:0}
+strong{color:var(--ink)}
+button,select,.pill{font:600 14px/1.4 system-ui;background:white;padding:9px 14px;color:var(--ink);border-radius:7px;border:1px solid #afc3c0;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{cursor:default;opacity:.45}
+button:enabled:hover,select:hover{box-shadow:0 0 0 2px #7ebbb3}*:focus-visible{outline:3px solid #bf6723;outline-offset:2px}
+nav{gap:6px;justify-content:flex-start;margin:16px 0 19px}nav button{flex:auto}
+label{margin:0;display:grid;gap:4px}
+.controls{justify-content:flex-start;gap:12px;margin:15px 0;align-items:flex-end}
+select{height:41px}
+.grid{display:grid;gap:15px;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);margin-top:16px}
+section{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;min-width:0}
+section>*:last-child{margin-bottom:0}
+.line{border-bottom:1px solid var(--line);margin:14px 0}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.cell{background:#edf2f1;flex:1 1 auto;text-align:center;border-radius:6px;padding:9px 2px;min-width:20px;font:600 18px/1.3 monospace}
+.diff,.bad{color:var(--fire);background:var(--sun)}
+.same{color:var(--sea);background:var(--mint)}
+.pill{border:none;cursor:default;font-size:13px;padding:5px 9px}
+.track{gap:5px;flex-wrap:nowrap;margin:6px 0}
+.track b{font:15px monospace;color:var(--dim);width:28px}
+.track .cell{flex:1 1 0;min-width:0}
+.head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 5px;text-align:left;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+td:nth-child(2){font-family:monospace}
+tr:last-child td{border-bottom:0}
+small,.hint{display:block;font-size:14px;color:var(--dim)}
+blockquote{margin:16px 0 10px;color:#fff;background:var(--ink);padding:19px 24px;border-radius:12px;font:23px/1.3 Georgia,serif}
+blockquote small{font:15px/1.5 system-ui;color:#d5eae6;margin-top:6px}
+footer{margin-top:16px}a{color:inherit;text-underline-offset:4px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.slider{display:flex;gap:9px;align-items:center}
+input{max-width:160px;accent-color:var(--sea)}
+.bar{height:10px;background:#dfe8e8;border-radius:6px;overflow:hidden;margin:6px 0 13px}
+.bar i{display:block;height:100%;background:#158578}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:5px 0}
+.row b{font-variant-numeric:tabular-nums}
+.slot{display:flex;gap:7px;margin:12px 0}
+.slot span{display:block;text-align:center;border-radius:8px;padding:10px 0;flex:1;border:1px solid #92aea7}
+.slot em{font:24px/1.35 monospace;display:block}
+.cuts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.cuts span{flex:auto;text-align:center;font:15px/1.35 monospace;padding:9px 4px;border-radius:8px}
+.cuts small{font-size:12px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:18px 15px}h1{font-size:36px}.head{display:block}.grid section{padding:16px}}
+@media(max-width:480px){body{font-size:15px}main{padding:14px 10px}header,footer{font-size:10px}nav{gap:4px}nav button,button,select{font-size:13px;padding:9px 10px}.controls{gap:7px}h1{font-size:31px}h2{font-size:23px}th,td{font-size:13px;padding:8px 2px}td{overflow-wrap:anywhere}.track{gap:3px}.track b{width:18px;font-size:12px}.track .cell{font-size:14px;padding:6px 0}.pill{font-size:12px;padding:4px 6px}blockquote{font-size:20px;padding:14px}label{max-width:100%}}
+</style>
+<main>
+<header><b>◈ &nbsp;Obelisk &nbsp; / &nbsp; Observer composition</b><span id=plate></span></header>
+<nav aria-label="Experiments"></nav>
+<div id=body></div>
+<footer><span>Obelisk &nbsp; · &nbsp; History &amp; exterior</span><span id=src></span></footer>
+</main>
+<script>
+const data={"examples":[{"x":1,"y":1,"d":1,"w":[2,1,5,8,14,2,1,3],"t":[2,1,5,8,14,3,1,2]},{"x":1,"y":1,"d":2,"w":[2,6,8,15,1,2,3,3],"t":[2,6,8,15,3,2,1,3]},{"x":1,"y":1,"d":3,"w":[3,7,8,14,1,3,2,2],"t":[3,7,8,14,2,3,1,2]},{"x":1,"y":1,"d":4,"w":[2,6,8,15,9,4,13,3],"t":[2,6,8,15,13,4,9,3]},{"x":1,"y":1,"d":5,"w":[2,5,8,4,3,5,6,11],"t":[2,5,8,4,6,5,3,11]},{"x":1,"y":1,"d":6,"w":[2,6,8,15,1,6,7,3],"t":[2,6,8,15,7,6,1,3]},{"x":1,"y":1,"d":7,"w":[3,7,8,14,1,7,6,2],"t":[3,7,8,14,6,7,1,2]},{"x":1,"y":1,"d":8,"w":[2,6,8,15,5,8,13,3],"t":[2,6,8,15,13,8,5,3]},{"x":1,"y":1,"d":9,"w":[2,6,9,10,3,9,10,7],"t":[2,6,9,10,10,9,3,7]},{"x":1,"y":1,"d":10,"w":[2,6,8,15,1,10,11,3],"t":[2,6,8,15,11,10,1,3]},{"x":1,"y":1,"d":11,"w":[3,7,8,14,1,11,10,2],"t":[3,7,8,14,10,11,1,2]},{"x":1,"y":1,"d":12,"w":[2,6,8,15,5,12,9,3],"t":[2,6,8,15,9,12,5,3]},{"x":1,"y":1,"d":13,"w":[2,6,9,10,3,13,14,7],"t":[2,6,9,10,14,13,3,7]},{"x":1,"y":1,"d":14,"w":[2,6,8,15,1,14,15,3],"t":[2,6,8,15,15,14,1,3]},{"x":1,"y":1,"d":15,"w":[3,7,8,14,1,15,14,2],"t":[3,7,8,14,14,15,1,2]},{"x":1,"y":2,"d":1,"w":[2,1,11,12,2,1,3,7],"t":[2,1,11,12,3,1,2,7]},{"x":1,"y":2,"d":2,"w":[7,3,2,1,12,11,2,1],"t":[7,1,2,3,12,11,2,1]},{"x":1,"y":2,"d":3,"w":[3,7,8,14,1,3,2,1],"t":[3,7,8,14,2,3,1,1]},{"x":1,"y":2,"d":4,"w":[3,7,8,14,9,4,13,1],"t":[3,7,8,14,13,4,9,1]},{"x":1,"y":2,"d":5,"w":[2,1,11,12,2,5,7,7],"t":[2,1,11,12,7,5,2,7]},{"x":1,"y":2,"d":6,"w":[2,1,7,12,3,6,5,11],"t":[2,1,7,12,5,6,3,11]},{"x":1,"y":2,"d":7,"w":[3,7,8,14,1,7,6,1],"t":[3,7,8,14,6,7,1,1]},{"x":1,"y":2,"d":8,"w":[3,7,8,14,5,8,13,1],"t":[3,7,8,14,13,8,5,1]},{"x":1,"y":2,"d":9,"w":[2,1,9,12,2,9,11,5],"t":[2,1,9,12,11,9,2,5]},{"x":1,"y":2,"d":10,"w":[2,1,11,12,3,10,9,7],"t":[2,1,11,12,9,10,3,7]},{"x":1,"y":2,"d":11,"w":[3,7,8,14,1,11,10,1],"t":[3,7,8,14,10,11,1,1]},{"x":1,"y":2,"d":12,"w":[3,7,8,14,5,12,9,1],"t":[3,7,8,14,9,12,5,1]},{"x":1,"y":2,"d":13,"w":[2,1,9,12,2,13,15,5],"t":[2,1,9,12,15,13,2,5]},{"x":1,"y":2,"d":14,"w":[2,1,11,12,3,14,13,7],"t":[2,1,11,12,13,14,3,7]},{"x":1,"y":2,"d":15,"w":[3,7,8,14,1,15,14,1],"t":[3,7,8,14,14,15,1,1]},{"x":1,"y":4,"d":1,"w":[2,1,5,15,6,1,7,12],"t":[2,1,5,15,7,1,6,12]},{"x":1,"y":4,"d":2,"w":[2,1,5,15,5,2,7,12],"t":[2,1,5,15,7,2,5,12]},{"x":1,"y":4,"d":3,"w":[2,1,5,15,5,3,6,12],"t":[2,1,5,15,6,3,5,12]},{"x":1,"y":4,"d":4,"w":[3,13,4,9,15,5,4,8],"t":[3,9,4,13,15,5,4,8]},{"x":1,"y":4,"d":5,"w":[2,5,8,4,3,5,6,14],"t":[2,5,8,4,6,5,3,14]},{"x":1,"y":4,"d":6,"w":[2,1,7,12,3,6,5,13],"t":[2,1,7,12,5,6,3,13]},{"x":1,"y":4,"d":7,"w":[2,1,7,12,2,7,5,13],"t":[2,1,7,12,5,7,2,13]},{"x":1,"y":4,"d":8,"w":[2,1,5,15,4,8,12,12],"t":[2,1,5,15,12,8,4,12]},{"x":1,"y":4,"d":9,"w":[2,1,5,15,4,9,13,12],"t":[2,1,5,15,13,9,4,12]},{"x":1,"y":4,"d":10,"w":[2,1,5,15,4,10,14,12],"t":[2,1,5,15,14,10,4,12]},{"x":1,"y":4,"d":11,"w":[2,1,5,15,4,11,15,12],"t":[2,1,5,15,15,11,4,12]},{"x":1,"y":4,"d":12,"w":[2,1,5,11,4,12,8,8],"t":[2,1,5,11,8,12,4,8]},{"x":1,"y":4,"d":13,"w":[2,5,8,4,3,13,14,14],"t":[2,5,8,4,14,13,3,14]},{"x":1,"y":4,"d":14,"w":[2,1,7,12,3,14,13,13],"t":[2,1,7,12,13,14,3,13]},{"x":1,"y":4,"d":15,"w":[2,1,7,12,2,15,13,13],"t":[2,1,7,12,13,15,2,13]}],"levels":[{"duration":0,"effects":1,"max_fibre":1,"max_repeat":1,"max_terminal":1,"repeat_classes":1,"singleton_repeat_classes":{},"singleton_sizes":{},"singleton_terminal":{},"terminal_classes":1,"words":1},{"duration":1,"effects":15,"max_fibre":1,"max_repeat":1,"max_terminal":1,"repeat_classes":15,"singleton_repeat_classes":{},"singleton_sizes":{},"singleton_terminal":{},"terminal_classes":15,"words":15},{"duration":2,"effects":180,"max_fibre":2,"max_repeat":2,"max_terminal":1,"repeat_classes":225,"singleton_repeat_classes":{},"singleton_sizes":{},"singleton_terminal":{},"terminal_classes":180,"words":225},{"duration":3,"effects":870,"max_fibre":8,"max_repeat":8,"max_terminal":2,"repeat_classes":3165,"singleton_repeat_classes":{},"singleton_sizes":{},"singleton_terminal":{},"terminal_classes":1365,"words":3165},{"duration":4,"effects":1245,"max_fibre":128,"max_repeat":56,"max_terminal":20,"repeat_classes":23235,"singleton_repeat_classes":{"36":120,"56":90},"singleton_sizes":{"72":120,"128":90},"singleton_terminal":{"12":120,"20":90},"terminal_classes":10110,"words":39285},{"duration":5,"effects":1260,"max_fibre":1536,"max_repeat":120,"max_terminal":208,"repeat_classes":48075,"singleton_repeat_classes":{"56":15,"105":120,"120":90},"singleton_sizes":{"576":15,"1296":120,"1536":90},"singleton_terminal":{"72":15,"186":120,"208":90},"terminal_classes":69885,"words":393765},{"duration":6,"effects":1260,"max_fibre":14848,"max_repeat":128,"max_terminal":1968,"repeat_classes":53655,"singleton_repeat_classes":{"120":15,"127":120,"128":90},"singleton_sizes":{"10368":15,"13608":120,"14848":90},"singleton_terminal":{"1296":15,"1884":120,"1968":90},"terminal_classes":526470,"words":3521925},{"duration":7,"effects":1260,"max_fibre":129024,"max_repeat":128,"max_terminal":16448,"repeat_classes":53895,"singleton_repeat_classes":{"128":225},"singleton_sizes":{"108864":15,"123984":120,"129024":90},"singleton_terminal":{"13608":15,"15844":120,"16448":90},"terminal_classes":4018305,"words":29776965},{"duration":8,"effects":1260,"max_fibre":1075200,"max_repeat":128,"max_terminal":135744,"repeat_classes":53895,"singleton_repeat_classes":{"128":225},"singleton_sizes":{"991872":15,"1053864":120,"1075200":90},"singleton_terminal":{"123984":15,"134186":120,"135744":90},"terminal_classes":31897950,"words":244857285}],"splits":[{"k":1,"T":[0,1,1,2,5,14,42,132,429],"patterns":[[],[],[0],[0,0],[0,0,0],[0,0,0,0],[0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0,0]],"offset":[[],[],[0],[0,1],[0,2,3],[0,5,7,9],[0,14,19,23,28],[0,42,56,66,76,90],[0,132,174,202,227,255,297]],"controls":101415,"peak":461260800,"bits":29},{"k":2,"T":[0,1,1,1,2,3,6,11,22],"patterns":[[],[],[0],[0,1],[0,0,1],[0,0,1,1],[0,0,0,1,1],[0,0,0,1,1,1],[0,1,1,1,1,1,0]],"offset":[[],[],[0],[0,0],[0,1,0],[0,2,0,1],[0,3,5,0,2],[0,6,9,0,2,5],[0,0,6,9,13,16,11]],"controls":101415,"peak":23654400,"bits":25},{"k":3,"T":[0,1,1,1,1,2,3,4,7],"patterns":[[],[],[0],[0,1],[0,1,2],[0,0,1,1],[0,0,1,1,2],[0,1,0,2,1,2],[0,0,1,1,1,2,2]],"offset":[[],[],[0],[0,0],[0,0,0],[0,1,0,1],[0,2,0,1,0],[0,0,3,0,2,1],[0,4,0,2,3,0,3]],"controls":101415,"peak":7526400,"bits":23},{"k":4,"T":[0,1,1,1,1,1,2,2,3],"patterns":[[],[],[0],[0,1],[0,1,2],[0,1,2,3],[0,0,1,1,2],[0,1,1,2,2,3],[0,1,0,1,2,2,3]],"offset":[[],[],[0],[0,0],[0,0,0],[0,0,0,0],[0,1,0,1,0],[0,0,1,0,1,0],[0,0,2,2,0,1,0]],"controls":101415,"peak":3225600,"bits":22},{"k":5,"T":[0,1,1,1,1,1,1,2,2],"patterns":[[],[],[0],[0,1],[0,1,2],[0,1,2,3],[0,1,2,3,4],[0,0,1,1,2,2],[0,1,1,2,2,3,4]],"offset":[[],[],[0],[0,0],[0,0,0],[0,0,0,0],[0,0,0,0,0],[0,1,0,1,0,1],[0,0,1,0,1,0,0]],"controls":101415,"peak":2150400,"bits":22},{"k":6,"T":[0,1,1,1,1,1,1,1,2],"patterns":[[],[],[0],[0,1],[0,1,2],[0,1,2,3],[0,1,2,3,4],[0,1,2,3,4,5],[0,0,1,1,2,2,3]],"offset":[[],[],[0],[0,0],[0,0,0],[0,0,0,0],[0,0,0,0,0],[0,0,0,0,0,0],[0,1,0,1,0,1,0]],"controls":101415,"peak":2150400,"bits":22},{"k":7,"T":[0,1,1,1,1,1,1,1,1],"patterns":[[],[],[0],[0,1],[0,1,2],[0,1,2,3],[0,1,2,3,4],[0,1,2,3,4,5],[0,1,2,3,4,5,6]],"offset":[[],[],[0],[0,0],[0,0,0],[0,0,0,0],[0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0,0]],"controls":101415,"peak":1075200,"bits":21}],"types":[{"type":"equal","x":1,"y":1,"pairs":15,"words":991872,"P":{"classes":401,"largest":44352,"bits_left":16,"singles":0},"SP":{"classes":5295,"largest":2240,"bits_left":12,"singles":48},"SP_repeat":{"classes":10109,"largest":1280,"bits_left":11,"singles":48},"histogram":{"classes":7515,"largest":768,"bits_left":10,"singles":48},"histogram_repeat":{"classes":14273,"largest":768,"bits_left":10,"singles":48},"witness":[{"actors":[2,1,3,6,5,9,4,14],"path":[1,3,2,1,7,2,11,15,1]},{"actors":[3,1,2,6,5,9,4,14],"path":[1,2,3,1,7,2,11,15,1]}]},{"type":"silent","x":1,"y":4,"pairs":90,"words":1075200,"P":{"classes":402,"largest":37816,"bits_left":16,"singles":0},"SP":{"classes":5488,"largest":1218,"bits_left":11,"singles":0},"SP_repeat":{"classes":10752,"largest":984,"bits_left":10,"singles":0},"histogram":{"classes":8682,"largest":984,"bits_left":10,"singles":0},"histogram_repeat":{"classes":17138,"largest":984,"bits_left":10,"singles":0},"witness":[{"actors":[2,1,3,6,5,7,8,9],"path":[1,3,2,1,7,2,5,13,4]},{"actors":[3,1,2,6,5,7,8,9],"path":[1,2,3,1,7,2,5,13,4]}]},{"type":"hit","x":1,"y":2,"pairs":120,"words":1053864,"P":{"classes":404,"largest":30198,"bits_left":15,"singles":0},"SP":{"classes":5574,"largest":1242,"bits_left":11,"singles":0},"SP_repeat":{"classes":10942,"largest":848,"bits_left":10,"singles":30},"histogram":{"classes":8717,"largest":848,"bits_left":10,"singles":108},"histogram_repeat":{"classes":17036,"largest":848,"bits_left":10,"singles":276},"witness":[{"actors":[2,1,3,6,5,7,8,15],"path":[1,3,2,1,7,2,5,13,2]},{"actors":[3,1,2,6,5,7,8,15],"path":[1,2,3,1,7,2,5,13,2]}]}]}, $=s=>document.querySelector(s), fmt=x=>x.toLocaleString("en-US")
+const pages=["01  Respelling","02  Recorder","03  Lost direction","04  Undo","05  Realization"]
+const init={page:0,ex:0,look:0,steps:3,shift:1,y:4,d:1,show:0,n:8,k:1,same:1,access:1,back:2}
+let s={...init}
+function go(key,v) {
+ s[key]=+v
+ if(key==="ex") s.steps=witnesses[s.ex][0].length
+ draw()
+}
+const button=(text,k,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${s[k]===i}" onclick="go('${k}',${i})">${text}</button>`
+const select=(title,k,a)=>`<label>${title}<select id="${k}" onchange="go('${k}',this.value)">${a.map((v,i)=>{let [x,t]=Array.isArray(v)?v:[i,v];return `<option value="${x}" ${+x===s[k]?'selected':''}>${t}</option>`}).join('')}</select></label>`
+const cycle=(t,k,m,M)=>`<label>${t}<span class=slider><input id="${k}" aria-label="${t}" type=range min=${m} max=${M} value=${s[k]} oninput="go('${k}',this.value)"><output>${s[k]}</output></span></label>`
+const head=(t,u)=>`<h1>${t}</h1><p>${u}</p>`
+const box=(a,b)=>`<div class=grid><section>${a}</section><section>${b}</section></div>`
+const law=(a,b)=>`<blockquote>${a}<small>${b}</small></blockquote>`
+const pill=(sep)=>`<span class="pill ${sep?'bad':'same'}">${sep?'Distinct':'Equal'}</span>`
+const xs=n=>Array.from({length:n},(_,i)=>i+1)
+const witnesses=[['ABC','CBA',2],['AAB','BCC',3],['AABB','BBAA',3]]
+const choose=()=>select('Two spellings','ex',witnesses.map(([a,b])=>a+' / '+b))
+const num=a=>"_ABC".indexOf(a), name=x=>"_ABC"[x], letters=w=>[...w].map(num)
+function hit(x,a){return (x&(a>>1)&1)^(x>>1&a&1)^(x>>2&a>>3&1)^(x>>3&a>>2&1)}
+function walk(x,w){let v=[x];for(const a of w){x=hit(x,a)?x^a:0;v.push(x)}return v}
+const act=(w,m=3)=>xs(m).map(x=>walk(x,w).at(-1))
+function stack(w){let v='',p=new Set(['ε']);for(let a of w){v=v.endsWith(a)?v.slice(0,-1):v+a;p.add(v||'ε')}return [v||'ε',[...p].sort().join(' ')]}
+const repeat=w=>[...w].reduce((p,a,i)=>p^+(a===w[i-1]),0)
+function value(w){
+ let [r,D]=stack(w),a=act(letters(w)),p=[...'ABC'].filter(x=>w.split(x).length%2===0).join('')||'∅'
+ return [a.map((x,i)=>x?name(i+1)+' → '+name(x):'').filter(Boolean).join(', '),p,[...new Set(w)].sort().join('')+' / '+p,r,D+' · '+r,w[0]+' '+w.at(-1)+' · '+repeat(w),w]
+}
+function tracks(a,b,l='I',r='II'){return [a,b].map((v,k)=>`<div class=track><b>${k?r:l}</b>${[...v].map((x,i)=>`<span class="cell ${a[i]!==b[i]?'diff':''}">${x}</span>`).join('')}</div>`).join('')}
+function pathChart(a,b,x) {
+ let n=a.length,W=540,u=(W-60)/n,
+ nodes=[a,b].map((w,i)=>walk(x,letters(w)).map((p,j)=>[30+j*u,35+(p-1)*77+(i?6:-6)]))
+ return `<svg viewBox="0 0 540 223" role="img" aria-label="Two successive target paths starting at ${name(x)}">${[35,112,189].map(y=>`<path stroke="#cadbd8" stroke-dasharray="5 5" d="M14 ${y}H526"/>`).join('')}${nodes.map((pts,i)=>`<polyline points="${pts.map(z=>z.join(',')).join(' ')}" fill="none" stroke="${i?'#ac5327':'#007169'}" stroke-width="4" ${i?'stroke-dasharray="9 4"':''}/>`).join('')}${nodes.map((pts,i)=>pts.map(([px,y],j)=>{let p=(y-35-(i?6:-6))/77+1,together=Math.abs(nodes[1-i][j][1]-y)<20;if(i&&together)return '';if(together)y+=6;return `<circle cx="${px}" cy="${y}" r="19" fill="${together?'#172f3b':i?'#ac5327':'#007169'}"/><text x="${px}" y="${y+7}" font-size="20" text-anchor="middle" fill="white">${name(p)}</text>`}).join('')).join('')}</svg>`
+}
+function plane(){
+ let [a,b,x]=witnesses[s.ex],p=value(a),q=value(b)
+ let rows=['Guarded action','Fixed lift · P','Full lift · S / P','Stack endpoint','Visited · end','Repeat context','Ordered tape']
+ return head('Can the exterior tell which word ran?','The same three profiles A, B and C compare positively in every distinct pair. A hit adds the actor. The final action hides the intermediate states.')+
+ `<div class=controls>${choose()}${select("Prefix test","look",["No prefix","Prepend first actor"])}</div>`+
+ box(`<h3>Actors in order</h3>${tracks(a,b)}<div class=line></div><h3>Target after each call, starting at ${name(x)}</h3>${pathChart(a,b,x)}<small><b style="color:#006962">I &nbsp;Solid</b> &nbsp; &nbsp; <b style="color:#913c1b">II &nbsp;Dashed</b> &nbsp; &nbsp; Dark nodes are shared.</small><div class=line></div><div class=row><b>Repeat parity ${s.look?'after prefix '+a[0]:'of each word'}</b>${pill(repeat((s.look?a[0]:'')+a)!==repeat((s.look?a[0]:'')+b))}</div><p>${s.look?'The prefix is legal for both. Its boundary contributes a repeat only when the next actor matches.':'Select a prefix to test both words in the same larger expression.'}</p>`,
+ `<h2>What survives</h2><small>Original words, with duration known</small><table><tr><th>Observation</th><th>I</th><th>II</th></tr>${rows.map((t,i)=>`<tr class="${p[i]!==q[i]?'bad':''}"><td>${t}</td><td>${p[i]}</td><td>${q[i]}</td></tr>`).join('')}</table><p class=hint>Amber marks a distinction. S lists used actors, P those used an odd number of times. Repeat context keeps both endpoints and parity. ε is the empty stack.</p>`)+
+ law(['ABC and CBA defeat every fixed pairing-preserving lift.','AAB and BCC both reduce to the single letter B.','AABB and BBAA defeat all fixed partial involutions.'][s.ex],
+ ['The two lifted guard systems impose the same three readings. Both words add the same three vectors. A recorder that sees intermediate states can separate them.','On every common successful start, each doubled letter acts as identity. Separate retests can still see where these returns were possible.','Every square tests a domain and restores the input. Two such tests commute. The reduced stacks and all visited stacks agree.'][s.ex])
+}
+
+
+function record(w,n,shift){
+ let slots=w.split('').map(()=>0)
+ for(let a of w.slice(0,n)){slots[0]^=num(a);if(shift)slots.unshift(slots.pop())}
+ return slots.map(x=>name(x)||'·').map(x=>x==='_'?'·':x)
+}
+function routed(){
+ let [a,b,x]=witnesses[s.ex], h=a.length,n=s.steps,p=record(a,n,s.shift),q=record(b,n,s.shift),z=[a,b].map(w=>name(walk(x,letters(w.slice(0,n))).at(-1)))
+ let show=(y,t)=>`<h3>${t} &nbsp; / &nbsp; target ${z[+(y===q)]}</h3><div class=slot>${y.map((d,i)=>`<span class="${p[i]!==q[i]?'diff':d==='·'?'':'same'}"><small>Slot ${i}</small><em>${d}</em></span>`).join('')}</div>`
+ return head('Give each hit a place to write','Each lifted actor adds its own two-bit value to slot zero. The routing option then rotates the slots by one place. The target sees the same actors in both experiments.')+
+ `<div class=controls>${choose()}${select("After each hit","shift",["No routing","Rotate by one"])}<button id=prev onclick="go('steps',${n-1})" ${!n?'disabled':''}>− Undo</button><button id=next onclick="go('steps',${n+1})" ${n===h?'disabled':''}>Next hit +</button><b>${n} / ${h}</b></div>`+
+ box(`<h3>Event stream · complete script</h3>${tracks(a,b)}<div class=line></div>${show(p,'I')}${show(q,'II')}<div class=row><b>External slots after ${n} calls</b>${pill(String(p)!==String(q))}</div><p class=hint>· means zero. The two-bit values are A = 01, B = 10 and C = 11. Amber marks different values in the same slot.</p>`,
+ `<h2>${s.shift?'Moving slots':'One static tag'}</h2><p>${s.shift?'Read the newest digit at 1 and continue by increasing slot number, then wrap to 0. Each digit has its own position.':'All writes accumulate in one place by disagreement. Their sum is just the displacement of the original target.'}</p><div class=line></div><h3>Instructions per successful hit</h3><div class=number>1 + ${s.shift?18*(h-1):0}</div><p>One lifted production plus the displayed number of total turns in this two-channel construction. This is an upper bound.</p><small>Undo uses the supplied actor and reverses the rotation first. The viewer also knows the number of calls.</small>`)+
+ law('s(uv) = R<sup>|v|</sup> s(u) + s(v) &nbsp; · &nbsp; |v| is the length of the right chunk','A rotation of the older block places the two records in disjoint slots through the cap. A known cut and full digits recover both words. This requires writable blank pairs, comparison access and a pulse tied to each effective call.')
+}
+function lost(){
+ let {x,y,d,w,t}=data.examples.find(z=>z.y===s.y&&z.d===s.d)
+ let g=data.types.find(z=>z.y===y),proj=z=>s.show?z:Math.min(z,z^d),p=walk(x,w),q=walk(x,t)
+ let sep=String(w.map(proj))!==String(t.map(proj))
+ let probe=xs(15).find(z=>hit(z,d))
+ return head('One missed direction hides an entire exchange','Rank four, eight calls. Each displayed word succeeds only at input 1. Both have exactly the selected output. The restricted panel reads every comparison perpendicular to d.')+
+ `<div class=controls>${select('Effect','y',[[1,'1 → 1 · fixed'],[4,'1 → 4 · silent'],[2,'1 → 2 · hit']])}${select("Missed d","d",xs(15).map(i=>[i,i]))}${select("Readable panel","show",["All probes missing d","Add probe "+probe+" hitting d"])}</div>`+
+ box(`<h3>Actual actor names</h3>${tracks(w,t)}<div class=line></div><h3>Target history, including the start</h3>${tracks(p,q)}<div class=line></div><div class=row><h3>Recorded actor classes</h3>${pill(sep)}</div>${tracks(w.map(proj),t.map(proj))}<p class=hint>${s.show?'With the extra independent reading, every class is a singleton.':'Each reading identifies a pair {a, a + d}. Its smaller binary name is shown. Zero can be an observed class even when the actor is nonzero.'}</p>`,
+ `<h3>Per effect of this type</h3><div class=number>${fmt(g.words)}</div><p>distinct spellings · ${g.pairs} such effects</p><table><tr><th>Exterior</th><th>Classes</th><th>Largest</th></tr>${[['Endpoint lift',g.P],['Retest lift',g.SP],['Full tape',{classes:g.words,largest:1}]].map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v.classes)}</td><td>${fmt(v.largest)}</td></tr>`).join('')}</table><p class=hint>The two lift rows are the best over all uniform pairing-preserving lifts. They are different observers from the changing panel on the left.</p>`)+
+ law('A fixed panel recovers every spelling exactly when its invisible subspace is zero.','The finite audit constructs a collision for all 225 singleton actions and all 15 missed directions. This explorer shows 45 representatives with input 1. The alphabet uses the binary partners 1 ↔ 2 and 4 ↔ 8.')
+}
+function undo(){
+ let {n,k}=s,row=data.splits[k-1],L=data.levels[n],c=L.max_fibre,t=row.T[n],labels=c*t,bits=Math.ceil(Math.log2(labels)),p=row.patterns[n],loads=Array(k).fill(0)
+ let cuts=p.map((v,j)=>{let i=j+1,w=row.T[i]*row.T[n-i];loads[v]+=w;return `<span style="background:hsl(${160+v*36} 45% 89%)"><small>${i} + ${n-i}</small>${String.fromCharCode(65+v)} · ${w}</span>`}).join('')
+ let pricing=[['Forward repeat tests',7],['Known side at deadline',18],['Known cut',21],['Anonymous split',29]]
+ return head('How much must undo know?','Restore both actual operands of every legal binary join. A receipt is an external symbol supplied to that inverse. Its value depends only on the length and cut.')+
+ `<div class=controls>${cycle('Calls','n',2,8)}${cycle('Receipt symbols','k',1,7)}${button("Anonymous","k",1)}${button("All cuts known","k",7)}</div>`+
+ box(`<h3>Optimal receipt assignment · cut above each symbol</h3><div class=cuts>${cuts}</div><small>The number following each letter is the product of the two child capacities. Cuts with the same receipt need disjoint ranges.</small><div class=line></div><h3>Labels needed in each occupied range</h3>${loads.map((v,i)=>v?`<div class=row><b>Receipt ${String.fromCharCode(65+i)}</b><b>${v}</b></div><div class=bar><i style="width:${100*v/t}%"></i></div>`:'').join('')}<div class=line></div><small>${fmt(c)} spellings in the largest action fibre × ${t} labels per spelling</small><div class=number>${fmt(labels)}</div><b>${bits} additional bits for ${n} calls</b>`,
+ `<h2>Same repeat question</h2><p>Peak bits through eight calls at rank four, with duration and action available.</p>${pricing.map(([a,b])=>`<div class=row>${a}<b>${b}</b></div><div class=bar><i style="width:${100*b/29}%"></i></div>`).join('')}<p class=hint>Known side means a correct nonempty operand, a hard cap and no terminal probe. Known cut restores both operands. The anonymous version receives no hint.</p>`)+
+ law('t<sub>1</sub> = 1 &nbsp; · &nbsp; t<sub>n</sub> = max over receipts of the sum of t<sub>i</sub> t<sub>n−i</sub> at their cuts','At a common receipt, an inverse must tell all choices apart. An interval code attains the maximum load. Even a single ambiguous length d forces a lasting rate of at least 1/d extra bits per call.')
+}
+
+
+function saturate({access,same,back}){
+ let nodes=[],rows=[],seed=new Map(),m=[]
+ function create(w,t,l,r){
+  let g=act(letters(w)).join('')
+  if(g==='000')return
+  let i=nodes.length,n=w.length,y=n+' / '+g
+  nodes.push({w,t,y,n,i});m.push(i)
+  if(l===undefined) rows.push(['load'+(access?w:''),-1,-1,i])
+  else{
+   rows.push(['join',l,r,i])
+   if(back)for(let j of [0,1])rows.push(['undo '+j+(back===1?' cut '+nodes[l].n:''),i,i,[l,r][j]])
+  }
+ }
+ for(let a of 'ABC')create(a,a)
+ for(let n of [2,3]){
+  let old=nodes.slice()
+  for(let l of old)for(let r of old)if(l.n+r.n===n)create(l.w+r.w,'('+l.t+r.t+')',l.i,r.i)
+ }
+ function merge(a,b){if(m[a]===m[b])return false;let old=m[b],now=m[a];m=m.map(v=>v===old?now:v);return true}
+ if(same)for(let o of nodes){
+  let id=same===1?o.w:o.y
+  if(seed.has(id))merge(o.i,seed.get(id))
+  else seed.set(id,o.i)
+ }
+ let rounds=[new Set(m).size]
+ while(true){
+  let d=new Map(),change=false
+  for(let [k,l,r,i] of rows){
+   let name=[k,m[l],m[r]].join(':')
+   if(d.has(name))change=merge(i,d.get(name))||change
+   else d.set(name,i)
+  }
+  if(!change)break
+  rounds.push(new Set(m).size)
+ }
+ let bad=null
+ for(let o of nodes)for(let p of nodes)if(m[o.i]===m[p.i]&&o.y!==p.y&&(!bad||o.n!==p.n&&bad[0].n===bad[1].n))bad=[o,p]
+ return {nodes,rows,rounds,bad}
+}
+function realize(){
+ let r=saturate(s),bad=r.bad
+ let msg=bad?(!s.access?'A blank with no actor input cannot load three visibly different letters.':s.back===2?'The anonymous inverse must restore different cuts from the same code. Even the two parenthesizations of AAA require different child lengths.':'At a fixed cut, the inverse must recover the letters erased by equality of effects.'):
+ 'No forced equality contradicts the base readout. Use the resulting classes as codes. A smaller carrier would need a separate coarsening test.'
+ return head('Do any lawful tables exist?','Try the finite closure test on every feasible parenthesized plane word through three letters. The output must reveal length and action. All feasible pairs, including a repeated operand, are joined.')+
+ `<div class=controls>${select('Access at load','access',['Only a blank','Actor name'])}${select('Require one code per','same',['No additional ties','Spelling','Length and effect'])}${select('Restore both inputs','back',['No undo','Given cut','Anonymous'])}</div>`+
+ box(`<h3>Forced identifications</h3><h2>${r.nodes.length} occurrences &nbsp; · &nbsp; ${r.rows.length} operation rows</h2><p>Start with the indicated ties. Each pass merges results whenever the physical key and both inputs are equal.</p>${r.rounds.map((v,i)=>`<div class=row>${i?'After pass '+i:'After initial ties'}<b>${v} classes</b></div><div class=bar><i style="width:${v*100/r.nodes.length}%"></i></div>`).join('')}<div class=line></div><span class="pill ${bad?'bad':'same'}">${bad?'Impossible':'Tables exist'}</span><p>${msg}</p>`,
+ `<h2>${bad?'A forced collision':'A construction'}</h2>${bad?`<table><tr><th>Expression</th><th>Length / action</th></tr>${bad.map(t=>`<tr><td>${t.t}</td><td>${t.y}</td></tr>`).join('')}</table><p class=hint>Three action digits give outputs on A, B and C. Zero means failure. 1, 2 and 3 identify A, B and C.</p>`:'<p>Load each actor’s class. For every row, install its result class under the shared key and input classes. Unused table entries can be filled arbitrarily.</p>'}<div class=line></div><h3>Compare with the alternatives</h3><p>Keep the named loader and require one code per spelling. Change anonymous undo to a given cut, or remove the ties while keeping anonymous undo.</p>`)+
+ law('Some lawful initial panel J must satisfy L<sub>J</sub> ⊆ ker y.','L<sub>J</sub> is the least equivalence closed under the shared operation rows, initialization and mandatory ties. This is exact for programmable tables. Supplied hardware still has to realize those operations.')
+}
+function draw(){
+ let old=document.activeElement,key=old?.id,query=old?.dataset.k?'[data-k="'+old.dataset.k+'"][data-v="'+old.dataset.v+'"]':''
+ let slider=old?.type==='range'?old.parentElement.parentElement.parentElement:null
+ let ix=s.page
+ $('nav').innerHTML=pages.map((t,i)=>button(t,'page',i)).join('')
+ $('#plate').textContent='Reports 19–21    /    Plate 0'+(ix+1)+' of 05'
+ let page=[plane,routed,lost,undo,realize][ix]()
+ let tmp=document.createElement('div');tmp.innerHTML=page
+ if(slider&&ix===3){
+   for(let i of ['n','k']){$('#'+i).value=s[i];$('#'+i).nextSibling.textContent=s[i]}
+   $('.controls').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==s.k))
+   $('.grid').replaceWith(tmp.querySelector('.grid'));$('blockquote').replaceWith(tmp.querySelector('blockquote'))
+ } else {
+  $('#body').innerHTML=page
+  if(query||key)$(query||'#'+key)?.focus({preventScroll:true})
+ }
+ $('#src').textContent=['21 §§1–2  ·  Lifts and reduced paths','21 §4  ·  Routed lift','21 §3  ·  Panel criterion','20.1  ·  Inverse cost','19.3  ·  Table synthesis'][ix]
+}
+draw()
+</script></html>

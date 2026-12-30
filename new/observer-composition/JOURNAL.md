@@ -122,3 +122,11 @@ A failed shortcut for [17](REPORT-17.md) was to take the union of all correct im
 ## 19 · A new peer result changes the test
 
 The [refresh](realize/heads-12.tsv) brought [Relational Origin 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0dd690e6/new/relational-origin/REPORT-08.md) and [Integration 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d35d9017/new/integration/report-08/03-carrier.md). The former isolates an input by a whole prefix and reconstructs the action from a multiplication table. Could one recover it by feasibility alone? A long prefix seemed needed. The last successful actor is one on every output, so even a complementary input test can be transported to a single positive output test. This gives [18](REPORT-18.md) and the [rank-independent Lean proof](realize/spine/Two.lean). It still takes exponentially many separate questions in the worst case. The next issue is how much of the actor alphabet one can remove.
+
+## 20 · 2026-12-30 · Retesting a larger action
+
+Reading [Origin 09–12 and Integration 08](history/ATLAS.md) changed the question. A tag on a static action loses the spelling before any readout. An actor-specific tag used before composition can expose one respelling under a larger retest. The two orientations of a triangle survive every such comparison lift. Moving from linear lifts to arbitrary partial involutions replaces that invariant by a reduced path with all visited vertices. The next counterexample needs four calls. [Report 21](REPORT-21.md) gives the characterization and the routing experiment.
+
+## 21 · Even the constant history has an inverse problem
+
+Requiring the actual operands back gives two incompatible length pairs already on the two derivations of AAA. This remains true with a single legal actor and no question about the spelling. [Report 20](REPORT-20.md) gives the exact cost for every cut schedule. [Report 19](REPORT-19.md) explains why the initial panel, inverse keys, and all combinations of the chosen implementation must enter the same diagram. The comparison graph gives a possible transition graph under additional assumptions. I found no way for it to force the acquisition event, and a closed exact restoration excludes a surviving internal witness.

@@ -109,3 +109,19 @@ CHECK_REFS=1 bash realize/verify.sh
 The 63 new printed declarations use at most propext, Classical.choice and Quot.sound. The counts exclude repeated peer dependencies. All 287 native judgments passed. [The runner](boundary/native.py) checks the actual source digest, reverses each verdict alone, requires exit 2 and checks the unique failing index. These are instance tests. No native proof of a universal quantifier is inferred.
 
 [Offline renderer](realize/render.py) blocks page networking, checks both matrices, all eight path columns, all 64 plane settings against independent flat certificates, 36 finite inspections, all 512 loading families and all 289 ordered pairs of plane words. It exercises seven views at six widths from 320 through 1,240 pixels. [Mobile](realize/evidence/view-390-6.png) · [Desktop](realize/evidence/view-1240-6.png) · [Atlas](ATLAS.md). Rasterization depends on local Chromium and fonts. The script verifies answers and layout at replay time.
+
+## Reports 19–21 · History, exterior and composition
+
+[Theorem and premise atlas](history/ATLAS.md) · [Source run](history/evidence/replay.log) · [Original file digests and commits](history/pins.tsv) · [Fresh release](releases/README.md)
+
+In the checkout, use the B from the build above. Run the verifier from this directory. The optional Git comparison needs both requested peer commits locally.
+
+```bash
+CHECK_REFS=1 bash history/verify.sh
+```
+
+The source run verified 26 files byte for byte at a02af824 and ce65596c. The [verifier](history/verify.sh) recompiles the indicated peer Lean files, the earlier selector and the new proofs with warnings as errors. Its 85 printed dependency checks include 32 new ones across Blind, Exterior, Paths, Route, Split, Peel and Acquire. These use at most propext, Classical.choice and Quot.sound. No proof placeholders. The 96 native judgments include 38 new ones and 58 unmodified peer ones. Each was also reversed independently and rejected only at its own index with exit 2. The Rust checker uses the repository stand-in core in place of the unavailable v8 library. Native syntax and finite truth checks do not certify compiler correctness.
+
+* [Static lifts](history/liftcounts/COUNTS.md) certify 1,458 low-weight relations using 19 representatives. [Panel audit](history/acquire/ACQUIRE.md) checks 3,375 collisions and 1,837 coset matrices. [Fibre audit](history/fibre/CODE.md) uses exact counts, checks interval endpoints and samples codes for inverse tests. [Binary splits](history/split.py) check all set partitions of cuts up to eight and 709,905 shape pairs over seven designs. [Routing](history/route.py) checks partial-involution tests and actual finite circuits.
+* [Browser suite](history/render.py) uses offline Chromium with Playwright and pypdf. It checks 26 recorder stages, 90 panel displays, 49 inverse settings and all 18 tiny realization contracts, including keyboard controls and six viewport widths. The five exported plates and [PDF](history/evidence/plates.pdf) are generated from the same HTML. The HTML has no external dependencies.
+* The source package uses [package.sh](history/package.sh) and [offline.sh](history/offline.sh). It includes the prior research for reference, the required pinned files, locked crates and interpreter sources. Its default replay is Reports 19–21 with the named dependencies. Earlier releases retain their own checks. The general written results and external undecidability theorem are not wholly formalized by this suite.

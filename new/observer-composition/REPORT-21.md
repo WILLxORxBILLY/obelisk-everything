@@ -34,6 +34,8 @@ Define $r(w)$ by keeping a stack of letters, popping if the next actor equals th
 
 For sharpness let the exterior walk on the full labelled stack tree from its root. Each transition is an involution. It returns $r$ as the final point, independently of the original target. For the full retest add disjoint test components consisting of all finite rooted subtrees, allowing a step only along an edge present. Each component still has partial involutions. From the root of the component $D(w)$, another word succeeds iff its visited set is contained there. If sets differ, test the component of the word missing a vertex of the other. Pair this test with a common successful old input. Include the full tree as the blank component so none of the original runs is lost. For finite alphabet through horizon $H$ use the full ball of radius $H$ and its rooted subtrees. This is a finite construction. At unrestricted horizons a growing stack with finite subtree descriptions can implement the tests given the respective preparation rights.
 
+[Paths.exact_retest](history/proof/Paths.lean) proves the two directions over arbitrary carrier types by testing the two visited sets themselves. [Paths.trace](history/proof/Paths.lean) proves the common-success endpoint reduction. Lists in that file are newest first. The direct product with the old system and the assembly into a common test space are the written constructions above.
+
 The product is explicit. Write $u\star v$ for reduction of concatenation of two stacks. Then
 
 $$ (D,r)(wv)=\left(D(w)\cup\{r(w)\star s:s\in D(v)\},\

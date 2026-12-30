@@ -1,3 +1,9 @@
+# History and exterior records · Reports 19–21
+
+[New dependency atlas](history/ATLAS.md) · [19 · One common realization](REPORT-19.md) · [20 · Cost of exact restoration](REPORT-20.md) · [21 · What the exterior can see](REPORT-21.md) · [Interactive experiments](history/index.html)
+
+The realization test below now applies to actual occurrences, even when the same actor list has several physical derivations. Keeping a single code per list can already fail for three calls of the same actor.
+
 # Theorem atlas · When a question can run
 
 [Reader](README.md) · [Interactive experiments](realize/index.html) · [Seven plates](realize/evidence/plates.pdf) · [Audit record](CHECKS.md) · [Joint work with the operational results](HANDOFF.md)

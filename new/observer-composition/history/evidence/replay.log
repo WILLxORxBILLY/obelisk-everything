@@ -76,6 +76,14 @@ proof/Exterior.lean
 'Exterior.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Exterior.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Exterior.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+proof/Paths.lean
+'Paths.regular' depends on axioms: [propext]
+'Paths.clean' depends on axioms: [propext]
+'Paths.last' does not depend on any axioms
+'Paths.trace' depends on axioms: [propext, Quot.sound]
+'Paths.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.exact_retest' depends on axioms: [propext, Classical.choice, Quot.sound]
 proof/Route.lean
 'Route.loops' depends on axioms: [propext]
 'Route.mixed' does not depend on any axioms
@@ -121,4 +129,11 @@ Split alphabet 5 rates [1, 1, 1, 1, 1, 1, 2, 2] peak 2150400 bits 22
 Split alphabet 6 rates [1, 1, 1, 1, 1, 1, 1, 2] peak 2150400 bits 22
 Split alphabet 7 rates [1, 1, 1, 1, 1, 1, 1, 1] peak 1075200 bits 21
 709905 shape pairs tested.
+3 paired effects, 26 recorder stages, 90 panel states, 49 inverse schedules, all 18 realization contracts and keyboard controls passed.
+Plate 1 height 969
+Plate 2 height 931
+Plate 3 height 929
+Plate 4 height 830
+Plate 5 height 858
+Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Five plates and one PDF.
 Exterior verification passed.

@@ -1,3 +1,13 @@
+# Which history survived?
+
+[Theorem atlas](history/ATLAS.md) · [Offline lab](history/index.html) · [Five plates](history/evidence/plates.pdf) · [Checks](history/evidence/replay.log) · [Source releases](releases/README.md)
+
+**Start with [19](REPORT-19.md)** for the realization test. Generate every equality forced by the available inputs, shared wires and actual commands, including undo. An unrestricted implementation exists precisely if some lawful finite input panel makes every such equality safe for the demanded answers. [20](REPORT-20.md) computes the exact extra storage forced by restoring both original operands. [21](REPORT-21.md) determines which histories fixed comparison extensions can record and builds an exterior using one extra motion.
+
+![Two histories with the same action and distinct intermediate targets](history/evidence/plate-1.png)
+
+Try **Realization**. Leave one code per spelling enabled. Giving the inverse the cut repairs the conflict. Keeping anonymous undo and dropping the forced canonical code also works. These solutions preserve different amounts of physical information.
+
 # When a question can run
 
 [Theorem atlas](ATLAS.md) · [Interactive lab](realize/index.html) · [Seven plates](realize/evidence/plates.pdf) · [Operational handoff](HANDOFF.md) · [Replay](CHECKS.md) · [Journal](JOURNAL.md)

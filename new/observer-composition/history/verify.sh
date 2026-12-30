@@ -31,4 +31,5 @@ bash fibre/verify.sh
 bash acquire/verify.sh
 (cd liftcounts && python3 -B audit.py)
 python3 -B split.py
+python3 -B render.py
 echo 'Exterior verification passed.'

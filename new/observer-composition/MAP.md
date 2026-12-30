@@ -44,3 +44,7 @@ Start with [11](REPORT-11.md) for the actual divisions of a binary comparison an
 
 * [Integration 08 §02](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d35d9017/new/integration/report-08/02-repair.md) places an entire implementation inside each color. Our common relation must span colors when their outputs can meet. [Relational Origin 07](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0dd690e6/new/relational-origin/REPORT-07.md) infers compulsory groups conditional on a known change. Relational Origin 08 recovers a structure from the supplied table of all guarded effects.
 * [Entropy 23, Memory](https://github.com/WILLxORxBILLY/obelisk-everything/blob/addab499/new/entropy-geometric-frontier-20261228/cycle/Memory.md) counts private projections and states a phase law for entropy. [Fork 08c](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9727b000/new/fork-beal/after/propose/TRACE.md) states a verified-word sampling and bounded-degree verifier premise. Neither a distribution of visits nor an input sampler is supplied by determination. [Hidden Return 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/af3a4ee9/new/hidden-return/08/REDUCTION.md) prevents a blanket computable search cap. The short test in 18 uses a specific set of maps.
+
+## History after the action is known
+
+[The next dependency atlas](history/ATLAS.md) reconciles the four Relational Origin reports and all ten Integration 08 chapters with an occurrence-level implementation test. [Pin ledger](history/pins.tsv) · [Branch snapshot](history/heads-14.tsv).
