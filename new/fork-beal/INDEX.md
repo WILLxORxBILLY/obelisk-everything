@@ -79,3 +79,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [Numbered report](after/witness/REPORT.md) · [Witness atlas](after/witness/witness.html) · [Data](after/witness/witness.json) · [27-module rebuild](after/witness/rebuild.log) · [Browser checks](after/witness/render.log) · [Necessary condition for an intermediate minimum](after/witness/TOTAL.md#12-excluding-total-validity-histories-under-an-intermediate-minimum).
 
 * [03 · Promise separators](after/bridge/README.md) · [Counting, advice and proof limits](after/bridge/SEPARATOR.md) · [44 native judgments and reversals](after/bridge/native/README.md).
+
+* [03.2 · What certified omissions imply](after/bridge/OMISSION.md) · [03.3 · Labelled support, Force and weighted mass](after/bridge/READINGS.md) · [Proof logs](after/bridge/README.md).
