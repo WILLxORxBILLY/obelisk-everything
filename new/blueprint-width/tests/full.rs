@@ -142,3 +142,46 @@ fn current_alignment_is_insufficient() {
     b.reuse(&[0]);
     assert_eq!(b.ask(&[(0, true)]).force(), Force::Is);
 }
+
+#[test]
+fn arbitrarily_many_independent_pairs() {
+    let k = 512;
+    let mut r = Wide::new(4 * k, 2);
+    let mut expected = BigUint::from(1u8);
+    let mut q = vec![];
+    for i in 0..k {
+        let w = [1, (i + 2) as u64, 3];
+        let origins = [2 * i, 2 * k + 2 * i];
+        r.draw(&origins, &w);
+        let j = i % 3;
+        expected *= w[j];
+        for x in origins {
+            q.extend([(x, j >= 1), (x + 1, j == 2)]);
+        }
+    }
+    let (a, s) = r.inspect(&q);
+    assert_eq!(a.yes.count, 1u32.into());
+    assert_eq!(a.yes.mass, expected);
+    assert_eq!(s.peak_states, 2);
+    assert_eq!(&a.yes.count + &a.no.count, BigUint::from(3u8).pow(k as u32));
+    let mut bad = q.clone();
+    bad[2].1 ^= true;
+    assert_eq!(r.ask(&bad).force(), Force::Isnt);
+    println!(
+        "{k} paired two-site sectors, 3^{k} assignments, {} sites, {s:?}",
+        q.len()
+    );
+}
+
+#[test]
+fn connected_cost_witness() {
+    // This measures the current implementation, not a lower bound on the problem.
+    let mut r = Wide::new(2, 2);
+    for n in 1..=12u64 {
+        r.draw(&[0], &[1, n, 1]);
+    }
+    let (a, s) = r.inspect(&[(0, false), (1, false)]);
+    assert_eq!(a.force(), Force::Both);
+    assert_eq!(s.peak_states, 4096);
+    println!("connected stress control: 12 profiles, 2 sites, {s:?}");
+}

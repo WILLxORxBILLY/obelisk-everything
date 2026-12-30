@@ -84,6 +84,50 @@ fn advance(input: Layer, group: &mut Group<'_>, g: usize, t: usize) -> Layer {
     out
 }
 
+// A row links the populations that it compares. Finish a connected
+// component before starting the next one. Within each population the
+// thresholds are still nondecreasing, as required by sweep_exact.
+fn separate(cuts: BTreeMap<usize, Cut>, n: usize, rows: usize) -> BTreeMap<(usize, usize), Cut> {
+    let mut edges = vec![vec![]; n];
+    let mut owner: Vec<Option<usize>> = vec![None; rows];
+    for c in cuts.values() {
+        for (&row, ids) in &c.rows {
+            let h = *owner[row].get_or_insert(ids[0]);
+            for &g in ids {
+                if h != g {
+                    edges[h].push(g);
+                    edges[g].push(h);
+                }
+            }
+        }
+    }
+    let mut part = vec![usize::MAX; n];
+    for g in 0..n {
+        if part[g] != usize::MAX {
+            continue;
+        }
+        part[g] = g;
+        let mut stack = vec![g];
+        while let Some(i) = stack.pop() {
+            for &j in &edges[i] {
+                if part[j] == usize::MAX {
+                    part[j] = g;
+                    stack.push(j);
+                }
+            }
+        }
+    }
+    let mut schedule = BTreeMap::<(usize, usize), Cut>::new();
+    for (t, c) in cuts {
+        for (row, ids) in c.rows {
+            let cut = schedule.entry((part[ids[0]], t)).or_default();
+            cut.groups.extend(ids.iter().copied());
+            cut.rows.insert(row, ids);
+        }
+    }
+    schedule
+}
+
 impl Wide {
     pub fn evaluate(&self) -> (Total, Stats) {
         // A query can merge more columns than a reusable record. Never
@@ -108,7 +152,6 @@ impl Wide {
             let (mut first, mut last) = (usize::MAX, 0);
             for &(row, t) in incidence {
                 let cut = cuts.entry(t).or_default();
-                cut.groups.insert(g);
                 cut.rows.entry(row).or_default().push(g);
                 first = first.min(t);
                 last = last.max(t);
@@ -123,6 +166,7 @@ impl Wide {
                 profile,
             });
         }
+        let cuts = separate(cuts, groups.len(), self.required.len());
         let mut stats = Stats {
             populations: groups.len(),
             cuts: cuts.len(),
@@ -144,7 +188,7 @@ impl Wide {
         let mut layer = Layer::from([(start, scalar)]);
         let mut pending = 0usize;
         let mut bound = BigUint::from(1u8);
-        for (t, cut) in cuts {
+        for ((_, t), cut) in cuts {
             for &g in &cut.groups {
                 if groups[g].first == t {
                     bound *= groups[g].n + 1;

@@ -1,0 +1,71 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-width/target/release/deps/blueprint_width-0489aba9c4fc8c8b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint.rs (/workspace/scratch/dec21-width/target/release/deps/checkpoint-b3675552f4cb415a)
+
+running 4 tests
+test every_pinned_word ... 31104 continuations agree after conditioning all 32 words
+ok
+test overlapped_full_word ... 1283 sites, 257 overlapping origins, 18 labels, Stats { populations: 1, cuts: 1024, peak_states: 19, pending_peak: 0, envelope: 19 }
+ok
+test repeated_checkpoints ... 40 full checkpoints, count 3284991617734080554600230949666548954558653358617448247969150543212890625, mass 39937829124217173639879442912994575974857908509408518178935322803226881660521030426025390625, 12334 saved bytes
+ok
+test silent_return_preserves_the_hidden_stop ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s
+
+     Running tests/full.rs (/workspace/scratch/dec21-width/target/release/deps/full-f96d95ff4b97ce82)
+
+running 5 tests
+test all_native_queries ... 81 native-fixture events, Force [1, 1, 79, 0] in enum order, 17 positive counts with zero mass
+ok
+test arbitrarily_many_independent_pairs ... 512 paired two-site sectors, 3^512 assignments, 2048 sites, Stats { populations: 512, cuts: 1024, peak_states: 2, pending_peak: 0, envelope: 2 }
+ok
+test connected_cost_witness ... connected stress control: 12 profiles, 2 sites, Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
+ok
+test current_alignment_is_insufficient ... ok
+test full_width_retained_stop ... 12288 sites, 32 draws, 3 shared sectors, 16681 saved bytes
+before Stats { populations: 1, cuts: 4096, peak_states: 33, pending_peak: 0, envelope: 33 }, count 263130836933693530167218012160000000, mass 95463092982360079950913882521820200960000000
+after  Stats { populations: 2, cuts: 4096, peak_states: 64, pending_peak: 0, envelope: 64 }, count 8222838654177922817725562880000000, mass 2983221655698752498466058828806881280000000
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+
+     Running tests/oracle.rs (/workspace/scratch/dec21-width/target/release/deps/oracle-929ef051dbc74b0a)
+
+running 7 tests
+test a_zero_mass_counterexample_can_be_revealed_later ... ok
+test contradictory_filter_survives_renewal ... ok
+test empty_word_has_one_label_per_draw ... ok
+test every_pair_of_origin_subsets_through_width_four ... 448 ordered wiring pairs, 150000 partial readings at five instants
+ok
+test late_absolute_probes ... ok
+test overlapping_shifts_with_three_intermediate_filters ... ok
+test repeated_draws_before_and_after_a_filter ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+
+   Doc-tests blueprint_width
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.15s
+     Running `/workspace/scratch/dec21-width/target/release/examples/readings`
+Checked all 16 Rust records.
+Checked mathematical proof Population
+Checked mathematical proof Alignment
+Checked mathematical proof Checkpoint
+Checked generated source and explicit labelled oracle.
+Checked Population 24 native judgments and adjusted certificate
+Checked Recovery 12 native judgments and adjusted certificate
+PASS

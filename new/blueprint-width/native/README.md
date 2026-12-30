@@ -40,3 +40,13 @@ The native judgments compare 17 output bits, check the unobserved totals, exerci
 | 10 | `0101` | 0 | 0 |
 
 The first two cases refute determination of positive mass by the entire count. The last two refute determination of possibility by the entire mass. A mismatch between the first two sites requires a stop at length 1, which has weight zero. The word `0101` also requires odd numbers of stops at lengths 2, 3 and 4, exceeding the three draws. These are finite checks on the stated inputs. A certificate for the evaluated judgment columns does not establish correctness of the generator or evaluator.
+
+## Recovery from Rust checkpoints
+
+[Recovery.obl](Recovery.obl) receives only total and single-site disagreement readings from [the Rust example](../examples/readings.rs). Three independent labelled draws use weights [2,0,1,3] and overlapping origins 0 and 1. For each of the sixteen four-bit targets Rust imposes the whole word, saves the last-stop bins, reloads them, and reuses the last stop at origin zero. [readings.json](../evidence/readings.json) records T[0] through T[3] as pairs, with T[0] the conditioned total. Bit zero is the first site. T[4] is always (0,0).
+
+The generated circuit uses `other` and `change` to subtract successive pairs with a borrow wire. It checks every resulting bin against labelled triples computed independently in the generator. For word 0000 the inputs are (10,68), (6,40), (4,40), (2,36). Thus the four possible stop lengths have bins (4,28), (2,0), (2,4), (2,36). The zero-mass bin must still contribute two witnesses.
+
+A separate native calculation undoes the shift overlap. It obtains p₀=y₀, p₁=y₁ XOR p₀, p₂=y₂ XOR p₁ and checks y₃=p₂. The leading block determines the parity stream but alone cannot certify the last site. Eight subtraction judgments and four geometry and coverage judgments are checked. [Generator](recovery.py) · [raw](../evidence/cert/Recovery.raw.lean) · [adjusted](../evidence/cert/Recovery.lean) · [Lean log](../evidence/cert/Recovery.log).
+
+Both programs use the pinned grammar. Counts and masses have fixture-specific, proven-sufficient wire widths. The shared generator factors are supplied arithmetic coefficients. No new native construct chooses or samples a path.

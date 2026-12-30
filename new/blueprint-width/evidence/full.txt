@@ -1,5 +1,9 @@
-running 3 tests
+running 5 tests
 test all_native_queries ... 81 native-fixture events, Force [1, 1, 79, 0] in enum order, 17 positive counts with zero mass
+ok
+test arbitrarily_many_independent_pairs ... 512 paired two-site sectors, 3^512 assignments, 2048 sites, Stats { populations: 512, cuts: 1024, peak_states: 2, pending_peak: 0, envelope: 2 }
+ok
+test connected_cost_witness ... connected stress control: 12 profiles, 2 sites, Stats { populations: 12, cuts: 2, peak_states: 4096, pending_peak: 0, envelope: 4096 }
 ok
 test current_alignment_is_insufficient ... ok
 test full_width_retained_stop ... 12288 sites, 32 draws, 3 shared sectors, 16681 saved bytes
@@ -7,4 +11,4 @@ before Stats { populations: 1, cuts: 4096, peak_states: 33, pending_peak: 0, env
 after  Stats { populations: 2, cuts: 4096, peak_states: 64, pending_peak: 0, envelope: 64 }, count 8222838654177922817725562880000000, mass 2983221655698752498466058828806881280000000
 ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.09s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
