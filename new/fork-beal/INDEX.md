@@ -77,3 +77,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [Tags](after/witness/Tags.lean) after PairFamily · [Six reports](after/witness/Tags.log) · [Sharp cost](after/witness/TAGS.md) · [Stops](after/witness/blueprint/Stops.lean) · [Eight reports](after/witness/blueprint/Stops.log) · [Blueprint comparison](after/witness/blueprint/README.md) · [Exact data](after/witness/controls.json).
 
 * [Numbered report](after/witness/REPORT.md) · [Witness atlas](after/witness/witness.html) · [Data](after/witness/witness.json) · [27-module rebuild](after/witness/rebuild.log) · [Browser checks](after/witness/render.log) · [Necessary condition for an intermediate minimum](after/witness/TOTAL.md#12-excluding-total-validity-histories-under-an-intermediate-minimum).
+
+* [03 · Promise separators](after/bridge/README.md) · [Counting, advice and proof limits](after/bridge/SEPARATOR.md) · [44 native judgments and reversals](after/bridge/native/README.md).

@@ -1,0 +1,82 @@
+# Three independent pairs of guarded CNFs. Each block checks eight possible x,s,u values.
+model Nested { case [r0a000,r0a001,r0a010,r0a011,r0a100,r0a101,r0a110,r0a111,r1a000,r1a001,r1a010,r1a011,r1a100,r1a101,r1a110,r1a111,r2a000,r2a001,r2a010,r2a011,r2a100,r2a101,r2a110,r2a111] }
+read first = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read second = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read s = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read u = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+# In each base the first unit forces x. If s=1 then u=1 and the tag must equal u.
+read zero = other(one,one)
+read ns = other(one,s)
+read us = change(u,s)
+read baseA = change(x,other(ns,change(us,first)))
+read baseB = change(x,other(ns,change(us,second)))
+read offA = change(ns,baseA)
+read offB = change(ns,baseB)
+read onA = change(s,baseA)
+read onB = change(s,baseB)
+prove force(baseA,1,x,1)
+prove force(baseB,1,x,1)
+prove force(offA,1,x,1)
+prove force(offB,1,x,1)
+prove force(onA,1,x,1)
+prove force(onB,1,x,1)
+prove force(onA,1,u,1)
+prove force(onB,1,u,1)
+prove force(onA,1,first,1)
+prove force(onB,1,second,1)
+prove force(first,0,onA,0)
+prove force(second,0,onB,0)
+# Witness probes at 100 for the bases, and 111 for the only possible on-branch witness.
+read oldA = change(one,other(one,change(zero,first)))
+read oldB = change(one,other(one,change(zero,second)))
+read hitA = change(one,other(zero,change(one,first)))
+read hitB = change(one,other(zero,change(one,second)))
+prove force(one,1,oldA,1)
+prove force(one,1,oldB,1)
+prove force(first,1,hitA,1)
+prove force(first,0,hitA,0)
+prove force(second,1,hitB,1)
+prove force(second,0,hitB,0)
+prove force(hitB,1,hitA,1)
+# Failed restrictions are infeasible, not an answer of zero.
+read r0 = other(one,hitA)
+read r1 = other(hitA,hitB)
+read r2 = other(zero,hitB)
+read failA = change(r0,onA)
+read failB = change(r1,onB)
+prove force(failA,1,x,"infeasible")
+prove force(failB,1,x,"infeasible")
+prove force(r1,1,hitA,1)
+prove force(r1,1,hitB,0)
+# Extending every prefix answer by 1 on failure still leaves all thresholds together.
+refute covers([oldA,oldB],r0)
+refute covers([oldA,oldB],r1)
+refute covers([oldA,oldB],r2)
+refute covers([oldA,oldB],hitA)
+refute covers([oldA,oldB],hitB)
+# One literal sign suffices for a sound omission on these three concrete inputs.
+# Signal e=1 omits rank 1. Signal e=0 omits rank 0.
+read e = other(one,first)
+prove build([first],[e],0)
+prove covers([first],e)
+refute covers([oldA,oldB],e)
+prove force(e,1,r1,0)
+prove force(e,0,r0,0)
+prove force(e,0,hitB,"free")
+# Each rank admits two exclusions. The codeword below rotates by one.
+read omit0 = other(zero,second)
+read omit1 = other(one,first)
+read omit2 = other(first,second)
+read oddOmit = other(other(omit0,omit1),omit2)
+prove build([first,second],[omit0],0)
+prove build([first,second],[omit1],0)
+prove build([first,second],[omit2],0)
+prove force(one,1,oddOmit,1)
+prove force(omit0,1,r0,0)
+prove force(omit1,1,r1,0)
+prove force(omit2,1,r2,0)
+prove force(omit0,1,omit1,0)
+prove force(omit1,1,omit2,0)
+prove force(omit2,1,omit0,0)

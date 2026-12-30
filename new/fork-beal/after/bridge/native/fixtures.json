@@ -1,0 +1,409 @@
+{
+  "variables": [
+    "x",
+    "s",
+    "u"
+  ],
+  "guard_order": [
+    "base",
+    "off",
+    "on"
+  ],
+  "guard": {
+    "0": [
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ],
+        "bits": "011100100010001011010101011010100",
+        "size": 33,
+        "models": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "bits": "011100101010001011010101011010100010010",
+        "size": 39,
+        "models": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "bits": "011100101010001011010101011010100010011",
+        "size": 39,
+        "models": []
+      }
+    ],
+    "1": [
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "bits": "011100100010001011010101011010101",
+        "size": 33,
+        "models": [
+          "100",
+          "101",
+          "111"
+        ]
+      },
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "bits": "011100101010001011010101011010101010010",
+        "size": 39,
+        "models": [
+          "100",
+          "101"
+        ]
+      },
+      {
+        "clauses": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "bits": "011100101010001011010101011010101010011",
+        "size": 39,
+        "models": [
+          "111"
+        ]
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "rank": 0,
+      "base_tags": "00",
+      "old_labels": "11",
+      "fixed_labels": [
+        null,
+        null
+      ],
+      "all_ones_extension": "11",
+      "survival": "00",
+      "models_before": [
+        [
+          "100",
+          "101"
+        ],
+        [
+          "100",
+          "101"
+        ]
+      ],
+      "models_after": [
+        [],
+        []
+      ],
+      "independent_before": 4,
+      "independent_after": 0,
+      "sound_omissions": [
+        1,
+        2
+      ],
+      "binary_omission": 1,
+      "cyclic_omission": 1
+    },
+    {
+      "rank": 1,
+      "base_tags": "10",
+      "old_labels": "11",
+      "fixed_labels": [
+        1,
+        null
+      ],
+      "all_ones_extension": "11",
+      "survival": "10",
+      "models_before": [
+        [
+          "100",
+          "101",
+          "111"
+        ],
+        [
+          "100",
+          "101"
+        ]
+      ],
+      "models_after": [
+        [
+          "111"
+        ],
+        []
+      ],
+      "independent_before": 6,
+      "independent_after": 0,
+      "sound_omissions": [
+        0,
+        2
+      ],
+      "binary_omission": 0,
+      "cyclic_omission": 2
+    },
+    {
+      "rank": 2,
+      "base_tags": "11",
+      "old_labels": "11",
+      "fixed_labels": [
+        1,
+        1
+      ],
+      "all_ones_extension": "11",
+      "survival": "11",
+      "models_before": [
+        [
+          "100",
+          "101",
+          "111"
+        ],
+        [
+          "100",
+          "101",
+          "111"
+        ]
+      ],
+      "models_after": [
+        [
+          "111"
+        ],
+        [
+          "111"
+        ]
+      ],
+      "independent_before": 9,
+      "independent_after": 1,
+      "sound_omissions": [
+        0,
+        1
+      ],
+      "binary_omission": 0,
+      "cyclic_omission": 0
+    }
+  ],
+  "records": {
+    "old_labels": {
+      "11": [
+        0,
+        1,
+        2
+      ]
+    },
+    "all_ones_extension": {
+      "11": [
+        0,
+        1,
+        2
+      ]
+    },
+    "binary_omission": {
+      "1": [
+        0
+      ],
+      "0": [
+        1,
+        2
+      ]
+    },
+    "cyclic_omission": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "0": [
+        2
+      ]
+    }
+  },
+  "pair_payload_bits": {
+    "before": 66,
+    "after": 78
+  },
+  "length_prefixed_pair_bits": {
+    "before": 69,
+    "after": 81
+  }
+}

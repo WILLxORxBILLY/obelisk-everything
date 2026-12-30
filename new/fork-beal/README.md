@@ -65,3 +65,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Witness verification and variable fixing](after/witness/README.md) classify all feasible families of zero commitments and locate the promise failure on a base with a supplied witness.
 
 [The witness atlas](after/witness/witness.html) · [Numbered report](after/witness/REPORT.md) · [Reproduction](after/witness/README.md). An intermediate minimum cap would imply NP and coNP differ. Its existence on the actual CNF promise and the full-cube problem remain open.
+
+[03 · Promise separators and failed restrictions](after/bridge/README.md) derives a nonuniform circuit consequence directly on partial domains and checks what a guarded failure reveals.
