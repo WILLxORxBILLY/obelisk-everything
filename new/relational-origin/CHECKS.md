@@ -135,3 +135,16 @@ python3 exterior/links.py
 ```
 
 All exit zero. [Lean](evidence/links-lean.txt) checks the positive-column inverse and injective recovery, scalar incoming and outgoing braid expansions, strict square and involutive collision, using Std with the axioms reported there. No admitted proofs or project axioms. The general pairing representation, strict normal form and universal claims are written proofs. [Enumeration](evidence/links.txt) checks effective triples at ranks two and four, equal-effect pairs, parity, both oriented braid words and inverse crossings. The script generates Links.obl using the initial four-profile basis syntax of Respell.obl. [Native](evidence/links-native.txt) checks all four generator readings for eight test words against the predicted residue. Each of 32 judgments was reversed alone and failed at its own index. This is a check of the projection. Native binary turns do not implement integer storage.
+
+## Effect fibres and precision · Report 14
+
+Run here with Python 3.12.14 and g++ 14.2.0, assertions enabled.
+
+```sh
+python3 exterior/fibres.py
+g++ -std=c++17 -O3 -Wall -Wextra -pedantic exterior/direct.cpp -o /workspace/scratch/proof-direct
+/workspace/scratch/proof-direct > evidence/fibres-direct.txt
+python3 exterior/check.py
+```
+
+Use a fresh temporary executable path if replaying elsewhere. All exit zero. [Subspace inversion](evidence/fibres.txt) uses all subspaces in ranks 2, 4 and 6 for length eight. [Independent rank-four program](evidence/fibres-direct.txt) checks all words effective from 1, counts full spans by endpoint, decodes both exteriors on every member of each representative full-span fibre, and sorts complete bit planes. [Cross-check](evidence/fibres-checked.txt) compares all histograms, independently replays the limiting precision witnesses and verifies plane lengths 1 through 10 against explicit word enumeration. [Full data](evidence/outside.json) uses detail tuples in order reduced length, reduced span, distinct records, words per record. Each histogram pair gives words per record then number of records. The general inversion and rate estimates are mathematical proofs.

@@ -1,6 +1,6 @@
 # Can a relationship define an expression?
 
-[13 · Can exterior relations carry an occurrence?](REPORT-13.md)
+[13 · Can exterior relations carry an occurrence?](REPORT-13.md) · [14 · Exact recovery counts and precision](REPORT-14.md)
 
 **Earlier result** · [12 · What a repeat tells us about occurrence](REPORT-12.md)
 
