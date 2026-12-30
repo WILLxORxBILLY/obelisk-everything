@@ -43,3 +43,7 @@ The [finite native example](native/README.md#a-separate-finite-prefix-control) c
 ## What the high-degree matrix cannot decide
 
 [Equal labelled counts](native/equal/README.md) compares exact-cost panels on one finite formula family. All nonlinear coefficients and every record size agree, yet at label zero the two prefix supports have sizes $2^k$ and one. The distinction persists for all $k\ge2$ in the family. It concerns the high coefficients of the individual readings, without assuming that their products agree.
+
+## One fixed panel across all list lengths
+
+[One-bit lists](LISTS.md) reduce the remaining question to unbounded ambiguity under joint tests of fixed arity. A finite cap would be attained at **every** positive list length by a single panel on tuples of that arity.

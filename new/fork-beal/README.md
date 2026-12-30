@@ -45,3 +45,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [One common cap across prefix lengths](after/CAP.md) reduces the full-cube question to unboundedness and gives the exact covering requirement on the allowed record supports.
 
 [Matched panels](after/native/equal/README.md) have opposite prefix behavior even when all their nonlinear coefficients, exact formation prices and labelled record sizes match.
+
+[One-bit formula lists](after/LISTS.md) give an equivalent unboundedness problem for a single repeated tuple panel, with a sharp uniform conclusion under failure.
