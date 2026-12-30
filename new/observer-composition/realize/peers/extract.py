@@ -4,7 +4,7 @@ from subprocess import check_output
 import hashlib
 here=Path(__file__).resolve().parent
 files=[
- ('policy','d35d9017','new/integration/report-08','Operational.lean Operational.obl'),
+ ('policy','ce65596c','new/integration/report-08','Operational.lean Operational.obl'),
  ('origin','0dd690e6','new/relational-origin','Origin.lean Motion.lean Occurrence.lean Guard.lean Guard.obl'),
  ('integration','1c4deb1e','new/integration/report-07','Boundary.lean Boundary.obl'),
  ('glue','c6695e0b','new/fork-beal/after/glue','Context.lean native/Glue.obl'),

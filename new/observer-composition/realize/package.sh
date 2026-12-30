@@ -14,11 +14,19 @@ test "$(git rev-parse "$base:$stand")" = d3fa6b7f50383c662c439463be8903eea9ac8aa
 tmp=$(mktemp -d)
 root="$tmp/obelisk-realization"
 mkdir -p "$root"/{w/fundamental/rust,obelisk-v8/rust/crates/obelisk-core,.cargo,peer-texts}
-git archive "$tip" new/observer-composition | tar xf - -C "$root"
+mkdir -p "$root/new/observer-composition"
+git archive "$tip:new/observer-composition" | tar xf - -C "$root/new/observer-composition"
 (cd "$root/new/observer-composition" && sha256sum --check --quiet SHA256SUMS)
 git archive "$base:$rust" | tar xf - -C "$root/w/fundamental/rust"
 git archive "$base:$stand" | tar xf - -C "$root/obelisk-v8/rust/crates/obelisk-core"
-git archive "$base" "$src/sources/spec" "$src/fundamental-9d56c052"/{DICTIONARY.md,lean/UnifiedDots.lean,rust/src} | tar xf - -C "$root"
+for d in sources/spec fundamental-9d56c052/rust/src; do
+  mkdir -p "$root/$src/$d"
+  git archive "$base:$src/$d" | tar xf - -C "$root/$src/$d"
+done
+mkdir -p "$root/$src/fundamental-9d56c052/lean"
+for file in DICTIONARY.md lean/UnifiedDots.lean; do
+  git show "$base:$src/fundamental-9d56c052/$file" >"$root/$src/fundamental-9d56c052/$file"
+done
 echo "WILLxORxBILLY/obelisk-everything
 new/observer-composition $tip
 foundations $base
@@ -38,6 +46,7 @@ af3a4ee9 new/hidden-return/08/REDUCTION.md
 b3c3831d new/relational-origin/REPORT-06.md
 d35d9017 new/integration/report-08/02-repair.md
 d35d9017 new/integration/report-08/03-carrier.md
+ce65596c new/integration/report-08/10-commitment.md
 0dd690e6 new/relational-origin/REPORT-08.md
 REFS
 (cd "$root/w/fundamental/rust" && cargo vendor --locked "$root/vendor" >/dev/null)

@@ -32,3 +32,17 @@ The probability constraints of [Hidden Return 08](https://github.com/WILLxORxBIL
 Under the full guarded alphabet of [Relational Origin 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0dd690e6/new/relational-origin/REPORT-08.md), [18](REPORT-18.md) replaces equality of all two-sided feasibility contexts by the tests $L(awb)$ for actor pairs. For rank four this raises the number of necessary classical codes from 242 for suffixes to 1,367 for factors. Both numbers are sharp for freely tabulated exact evaluation in their respective interfaces. The effect algebra contains noninvertible operations, so costs derived for permutation carriers require another implementation argument.
 
 [Component pins](realize/peers/pins.tsv) · [Replay](realize/evidence/peers.log) · [Formal scope](CHECKS.md)
+
+## Commitment and an exact error curve
+
+[Integration 08, Theorem 9](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ce65596c/new/integration/report-08/10-commitment.md) distinguishes fixing a design, choosing it by a shared lottery and waiting to see the request. Here is a sharp instance arising from compositional safety. The new assumption is that the supported low slots must be safe for arbitrary reuse on **every** draw, and a request outside the support may return an explicit failure. A lottery is chosen before the challenge and the challenger cannot see the draw.
+
+Take any finite conflict graph with an edge, with $m$ maximal independent sets. For every such set $I$ include the request with list $V\setminus I$ of [17 §6](REPORT-17.md). A deployed implementation commits to some independent set of slots. Extending it to a maximal one only improves its service. A maximal implementation $I$ fails precisely the request indexed by $I$. The request names are readable. Upon success any allowed slot in the support can be chosen and the resulting codes remain compatible at every depth.
+
+Allow at most $k\ge1$ distinct implementations in the lottery. The challenger names up to $t$ distinct requests on this one deployment and scores a failure if **any** fails. The minimum worst-case probability of failure is
+
+$$\boxed{\min\{1,t/\min(k,m)\}.}$$
+
+Indeed the challenger takes the $t$ heaviest missing requests or the whole support if smaller. Their total probability is at least the displayed value. A uniform choice of $\min(k,m)$ distinct maximal sets attains it. The same lower bound for nonmaximal deployments follows by assigning one maximal extension to each. In particular the two-triangle experiment with one demand has error $1$ for one design, $1/9$ with all nine equally likely and zero with request-specific advance design. Testing all nine requests on the same deployment restores certain failure. This is a written corollary under the specified refusal and commitment model. Allowing incompatible stored codes and scoring only a sampled pair would be a different optimization.
+
+The [latest pin](realize/heads-13.tsv) includes the revised Operational code. The relevant [repair](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ce65596c/new/integration/report-08/02-repair.md) and [carrier](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ce65596c/new/integration/report-08/03-carrier.md) chapters are unchanged from d35d9017.

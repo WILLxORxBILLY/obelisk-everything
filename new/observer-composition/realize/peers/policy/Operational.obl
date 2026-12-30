@@ -35,3 +35,10 @@ prove covers([x,y,z],test)
 read repair = other(test,pay)
 prove covers([repair,test],pay)
 refute covers([repair],pay)
+read three = [0,0,1,0,0,1,0,1]
+read first = [1,0,0,1,0,0,1,0]
+read second = other(unit,other(first,three))
+refute covers([first],second)
+refute covers([second],three)
+refute covers([three],first)
+prove covers([three,first],second)

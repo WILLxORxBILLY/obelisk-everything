@@ -63,3 +63,18 @@ end Operational
 #print axioms Operational.twoCounters
 #print axioms Operational.toggle
 #print axioms Operational.oddCycle
+
+namespace Operational
+theorem threeMessages : ∀ a b c : Bool, a = b ∨ b = c ∨ a = c := by decide
+theorem quantumThree (p q : Nat) (h : q ≤ p+4*p) : q ≤ 5*p := by omega
+theorem clockFour (p q : Nat) (h : q ≤ p+2*p) : q ≤ 3*p := by omega
+theorem cyclicFour : ¬ ∃ l : Nat, 2*1 = 3*l := by omega
+theorem seven : ∀ j : Fin 7, j.val ≠ 0 →
+    ∃ x y : Fin 7, (x.val=0 ∨ x.val=1 ∨ x.val=3) ∧
+      (y.val=0 ∨ y.val=1 ∨ y.val=3) ∧ (x.val+7-y.val)%7=j.val := by decide
+end Operational
+#print axioms Operational.threeMessages
+#print axioms Operational.quantumThree
+#print axioms Operational.clockFour
+#print axioms Operational.cyclicFour
+#print axioms Operational.seven

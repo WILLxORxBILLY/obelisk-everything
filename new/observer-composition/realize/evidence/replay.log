@@ -83,6 +83,11 @@ policy/Operational
 'Operational.twoCounters' depends on axioms: [propext, Quot.sound]
 'Operational.toggle' does not depend on any axioms
 'Operational.oddCycle' does not depend on any axioms
+'Operational.threeMessages' does not depend on any axioms
+'Operational.quantumThree' depends on axioms: [propext, Quot.sound]
+'Operational.clockFour' depends on axioms: [propext, Quot.sound]
+'Operational.cyclicFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Operational.seven' depends on axioms: [propext, Quot.sound]
 origin/Origin
 'Origin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Origin.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -162,7 +167,7 @@ Boundary.obl 8 judgments exit 0, each reversed alone exit 2 with only its own in
 Anchor.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Carry.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Drain.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
-Operational.obl 18 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Operational.obl 22 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Guard.obl 16 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Python 3.12.14
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
