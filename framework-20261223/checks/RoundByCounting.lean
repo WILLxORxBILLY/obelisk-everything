@@ -1,6 +1,7 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 /-! # How far do things reach on a net with no end? Lean 4.15.0, Mathlib. Agent-written, Dec 30, 2026. (CHAIN step 156)
 The start is a net with no end that is alike in every place. A start item joins two places, and two items are other when they share just one place. Then every kind that is made joins two places too:
@@ -12,7 +13,8 @@ where S is the start. D is the group of the steps d: whole numbers for a row, pa
 3. `round`: on the net of k dimensions made of straight steps the reach is alike in every direction, slanting ones too: it depends on the length of the direction only, by the rule of Pythagoras.
 4. `doubles`: the mean square of the reach at least doubles from one beat to the next.
 5 to 7. `gap`, `same_wave`, `square_law`: what waves over the net see of the counts (step 158).
-8 to 10. `dies`, `local_law`, `one_more_direction`: along a line of made things (step 160). -/
+8 to 10. `dies`, `local_law`, `one_more_direction`: along a line of made things (step 160).
+11, 12. `deeper`, `quarter`: at the edge (step 164). -/
 open AddMonoidAlgebra Finsupp
 namespace RoundByCounting
 set_option linter.unusedSectionVars false
@@ -181,6 +183,30 @@ theorem one_more_direction (P S : B) (t C s₀ : ℝ) (h : P = t • S + (2 : �
     (line P A (n + 2) - 2 * line P A (n + 1) + line P A n) + 8 * algebraMap ℝ B t * (S * line P A n - algebraMap ℝ B s₀ * line P A n) = algebraMap ℝ B (1 + 16 * C - 8 * t * s₀) * line P A n := by
   rw [local_law P S t C h]; simp only [map_sub, map_add, map_mul, map_one, map_ofNat]; ring
 end Lines
+/-! ## Why the sign is plus (the Ellis session's theorems, Dec 30, from its attack on step 160) -/
+/-- the change of the change, taken at the end of the three steps, is e²; taken in the middle it is e² / (1 − e). So a line turned round obeys another law, and depth is a direction like the others only
+where e is small: for long lines. -/
+theorem in_the_middle (e L : ℝ) (h : 1 - e ≠ 0) : (1 - e) * L - 2 * L + L / (1 - e) = e ^ 2 / (1 - e) * L := by field_simp; ring
+/-- **No count gives the sign of a time.** Add up any counts P d, none below nothing, each times the cosine that a wave has there. The wave keeps strictly less than the even one, as soon as one counted step
+has a cosine that is not 1 or −1. A wave in time keeps all of itself. -/
+theorem keeps_less {X : Type*} (s : Finset X) (P x : X → ℝ) (pos : ∀ d ∈ s, 0 ≤ P d) (d : X) (hd : d ∈ s) (c : 0 < P d) (n : |Real.cos (x d)| < 1) :
+    |∑ d ∈ s, P d * Real.cos (x d)| < ∑ d ∈ s, P d := by
+  refine (Finset.abs_sum_le_sum_abs _ _).trans_lt (Finset.sum_lt_sum (fun d hd => ?_) ⟨d, hd, ?_⟩)
+  · rw [abs_mul, abs_of_nonneg (pos d hd)]; exact mul_le_of_le_one_right (pos d hd) (Real.abs_cos_le_one _)
+  · rw [abs_mul, abs_of_pos c]; exact mul_lt_of_lt_one_right c n
+/-! ## At the edge (CHAIN step 164) -/
+section Edge
+variable {B : Type*} [CommRing B] [Algebra ℝ B]
+/-- **11. What is deeper.** P counts everything, A what is at most n deep, and U = P − A what is deeper. One depth more: U goes to 4 P · U − 2 U · U, less what differs in what comes back. -/
+theorem deeper (P A S : B) (t C C' : ℝ) (h : P = t • S + (2 : ℝ) • (P * P - algebraMap ℝ B C)) :
+    P - (t • S + (2 : ℝ) • (A * A - algebraMap ℝ B C')) = 4 * P * (P - A) - 2 * (P - A) ^ 2 - 2 * (algebraMap ℝ B C - algebraMap ℝ B C') := by
+  have k : P = t • S + 2 * (P * P - algebraMap ℝ B C) := by
+    conv_lhs => rw [h]
+    rw [two_smul ℝ (P * P - algebraMap ℝ B C)]; ring
+  rw [two_smul ℝ (A * A - algebraMap ℝ B C')]; linear_combination k
+/-- **12. A quarter.** At the edge the longest wave has e = 0. Then the total at a place is 1/4, whatever the net. -/
+theorem quarter (p : ℝ) (edge : 1 - 4 * p = 0) : p = 1 / 4 := by linarith
+end Edge
 end RoundByCounting
 #print axioms RoundByCounting.reach
 #print axioms RoundByCounting.same_shape
@@ -192,3 +218,6 @@ end RoundByCounting
 #print axioms RoundByCounting.dies
 #print axioms RoundByCounting.local_law
 #print axioms RoundByCounting.one_more_direction
+#print axioms RoundByCounting.deeper
+#print axioms RoundByCounting.in_the_middle
+#print axioms RoundByCounting.keeps_less
