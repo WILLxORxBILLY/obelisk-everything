@@ -1,0 +1,52 @@
+<section id="lift">
+<small>01 &nbsp; / &nbsp; Physical realization</small>
+<h1>What does prediction leave out?</h1>
+<p>Start with the legal future questions. Add a common decoder, then require a reversible operation for each letter. Each step can increase the memory needed.</p>
+<div class="pair">
+<article class="card"><small>One cut &nbsp; / &nbsp; exact minima</small><h3>Rank and static device size</h3>
+<div id="rankPlot"></div>
+<div class="row"><span class="key" style="--c:#355eb0">Linear rank</span><span class="key" style="--c:#bb4c25">Classical states</span><span class="key">Quantum dimension</span></div>
+<p style="margin-top:12px">The cycle asks either pair (U,K) or (V,K). The pulse uses only a final sign at retention ¾. Bloch counts one readable destination. All counts include the constant where applicable.</p></article>
+<article class="card"><small>Four pasts × two stops &nbsp; / &nbsp; population totals</small>
+<h3>One direction escapes two readings</h3>
+<div class="row smallrow"><label for="table">Stop-one displacement</label><input id="table" type="range" min="-2" max="2" value="1" step=".25"><output id="disp"></output></div>
+<div id="cyclePlot"></div>
+<div class="readout" id="readings"></div>
+<p style="margin-top:9px">Move the slider. Each row still totals four. The two separate gated totals stay fixed while the rotated parity gate detects the missing direction.</p></article>
+</div>
+<div class="pair">
+<article class="card"><small>Bloch &nbsp; / &nbsp; shared measurement</small><h3>Why a static qutrit fails after a merge</h3>
+<div id="tracePlot"></div>
+<label for="tolerance">Local trace tolerance δ &nbsp;</label><input id="tolerance" type="range" min="0" max="100" value="0"><output id="tol"></output>
+<p id="traces" style="margin-top:10px"></p>
+</article>
+<article class="card"><small>Uniform prior &nbsp; / &nbsp; local information</small><h3>Equal answers can require different encodings</h3>
+<div id="infoPlot"></div>
+<div class="readout" id="eta"></div>
+<p style="margin-top:10px">The hidden 48-dimensional ensemble splits each row by the unused sign. The terminal receiver gets neither sign as a label. The lower certificate on unused information applies at or below the current upper cost.</p>
+</article></div>
+</section>
+<section id="clocks">
+<small>02 &nbsp; / &nbsp; closed terminal pulse</small>
+<h2>Five linear coordinates, growing memory</h2>
+<p>One command at a time. No sign is released until the chosen stop. An unobserved refresh contracts each sign expectation by ¾.</p>
+<div class="pair">
+<article class="card"><small>Holds and pulses</small><h3>Follow an eight-state preparation</h3>
+<div class="row smallrow"><label for="cell">Initial UVK</label><select id="cell"></select><button id="hold">Hold · 0</button><button id="pulse">Pulse · 1</button><button id="clear">Clear</button></div>
+<div id="rotorPlot"></div><div class="readout" id="signal"></div>
+<p style="margin-top:8px">The highlighted cell tracks the noiseless permutation. The clock supplies the attenuation. An experiment that releases all sign readings has a different rank, eight, and 300 observer records at six updates.</p>
+</article>
+<article class="card"><small>Exact bounds &nbsp; / &nbsp; logarithmic axes</small><h3>Dimension at every legal stop through T</h3>
+<div id="growthPlot"></div>
+<div class="row"><span class="key" style="--c:#bb4c25">Classical</span><span class="key">Quantum</span><span class="subtle">Solid upper · dashed lower</span></div>
+<div class="row smallrow"><label for="timeT">Horizon</label><input id="timeT" class="grow" type="range" min="1" max="512" value="256"><output id="timeN"></output></div><div id="sizes" class="readout"></div>
+</article>
+<article class="card"><small>Clock &nbsp; / &nbsp; independent numerical check</small><h3>Residual of the propagated observable</h3>
+<div id="residPlot"></div>
+<p>Maximum absolute sign error through each horizon, in units of 10⁻¹⁵. Floating-point replay of the exact cyclic construction. The written identity has zero error.</p>
+</article>
+<article class="card"><small>Realizability &nbsp; / &nbsp; all actions legal</small><h3>Does every action map the prediction polytope onto itself?</h3>
+<div id="permPlot"></div>
+<p>Bounded closed memory requires every shift to permute the extreme predictions. At the static minimum, these permutations must also be implementable on the actual states. A tetrahedral qubit cannot implement a reflection. A qutrit can.</p>
+</article></div>
+</section>
