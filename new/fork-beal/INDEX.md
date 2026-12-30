@@ -69,3 +69,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 ## Witness verification
 
 * [Fix](after/witness/Fix.lean) after Promise · [15 reports](after/witness/Fix.log) · [Guard](after/witness/Guard.lean) after Fix · [Six reports](after/witness/Guard.log) · [Proof and scope](after/witness/README.md). [Witness.obl](after/witness/native/Witness.obl) · [41 checks and reversals](after/witness/native/verify.log) · [Exact CNF fixtures](after/witness/native/fixtures.json).
+
+* [Trace](after/witness/Trace.lean) after Independent · [Six reports](after/witness/Trace.log) · [Total-language consequences](after/witness/TOTAL.md) · [Uniform family](after/witness/scale/fix.png) and [checks](after/witness/scale/scale.py).

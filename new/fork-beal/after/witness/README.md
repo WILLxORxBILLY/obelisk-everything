@@ -32,3 +32,11 @@ This is polynomial in the complete explicit input, even with empty clauses. Unde
 On the total family indexed by $G$, survival of this one fix is NP-complete by the identity above and ordinary CNF satisfiability. On general promised bases the same witness test verifies survival, given the promise. No membership test for the promise itself is assumed.
 
 With `Fix.olean` and the earlier pins on `LEAN_PATH`, `lean -j2 -DwarningAsError=true Guard.lean` exits zero with [six standard dependency reports](Guard.log). The bit arithmetic, sparse certificate convention and complexity interpretations are written arguments.
+
+## 3–5. Total languages and certified histories
+
+[Structural consequence and proof](TOTAL.md) · [Lean pullback and trace theorem](Trace.lean) · [Six reports](Trace.log)
+
+A finite cap $c>1$ would make every total language in NP and coNP $\lceil\log_2 c\rceil$-cheatable. Applying the Amir–Beigel–Gasarch results gives polynomial-size circuits and, under their self-reducibility hypothesis, membership in P. A general promise restriction has no such totality guarantee.
+
+[Uniform scale plot](scale/fix.png) · [128 sizes](scale/sizes.csv) · [Exact masks](scale/masks.json). In `scale` run `python3 -IB scale.py --render`. The isolated run exited zero with 254 masks, 43,688 assignment checks and 128 duplicate-unit controls. In this directory, with [Independent](../atlas/Independent.lean) on `LEAN_PATH`, `lean -j2 -DwarningAsError=true Trace.lean` reproduced `Trace.log` with exit zero.
