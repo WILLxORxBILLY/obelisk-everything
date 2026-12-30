@@ -589,6 +589,15 @@ Step 12 assumed that the state fixes the next act ("`put` is a function of S"); 
 
 This moves the assumption; it does not remove it. That the act is a function of the trace at all is A2. What the register leaves to a formulation (F12) is the need that picks the act: "Which port next" above shows that the need, once given, picks the port.
 
+## Step 23's message bits are the least
+
+Step 23 crosses a forced answer with one message, and a free question whole, or a link to a third side, with two message bits. `../checks/Least.lean` (5 theorems, over any ordered field; `../checks/least_checks.py`) shows the message bits are the least, whatever links are spent.
+
+- **Messages count** (`messages_count`). A shared state is any table on the two sides' cases, so it holds any links. Side 1's steps for its input are any maps on its own cases, one per message, that keep the weight together. Summed over the messages they change nothing side 2 can read. So if side 2 always answers right, there are at least as many messages as values: k bits tell at most 2^k values. A forced answer, two values, needs one bit.
+- **Carrying whole** (`carry_count`, with Bessel's inequality, `bessel`). If side 2 ends up holding a table side 1 had, carrying apart states every two at right angles takes as many messages as states.
+- **A free question needs two bits** (`free_needs_two_bits`). Side 1 puts one of the four charges of step 20 on its wire, shared with a wire of side 2; the four are every two at right angles (`bell_orth`). Carrying the wire whole leaves side 2 holding the charge, so it takes four messages. The same holds for a link to a third side, with the two that end up linked counted as side 2.
+- One full link and four messages do it (`least_checks.py`), so two bits are exactly the least. That one full link, and two links, are the least is not shown.
+
 ## The two fields, for any number of pairs
 
 Step 30 found the two fields for one pair: x X + z Z + e E squares to x² + z² − e², and its sign says the field. `../checks/Fields.lean` (5 theorems; `../checks/fields_checks.py`) does it for any number of pairs, from the sign rules of `word` alone.

@@ -396,6 +396,8 @@ So sovereign sides can pass things in these ways:
 | A free question, whole | one full link and two message bits | nothing |
 | A link to a third side | two links and two message bits | nothing |
 
+(Since Dec 30 the message bits in this table are shown to be the least, whatever links are spent, in `checks/Least.lean`. Summed over the messages, side 1's steps change nothing side 2 can read; so if side 2 always answers right, there are at least as many messages as values [`messages_count`]: a forced answer, two values, needs one bit. Side 1 can put one of the four charges of step 20 on its wire, shared with a wire of side 2, and the four are every two at right angles [`bell_orth`]. A protocol that carries the wire whole leaves side 2 holding the charge, so it needs four messages, two bits [`carry_count`, `free_needs_two_bits`]; the same for a link to a third side, with the two that end up linked as side 2. One full link and four messages do it (`least_checks.py`). That the links are the least is not shown.)
+
 Links are used up. Messages are plain, forced and copyable. No one stands above and picks: each side acts on its own wires, and only forced answers cross.
 
 ## 24. What a side must keep
@@ -915,7 +917,7 @@ In short:
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
 - The parts that have no .obl words yet (see `obl/README.md`).
 - When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
-- Whether the amounts in the table of step 23 are the least that will do.
+- Whether one full link, and two links, are the least for step 23's table. The message bits are shown to be the least (`checks/Least.lean`).
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
 - The general count of steps 13 to 18 for many questions at once.
