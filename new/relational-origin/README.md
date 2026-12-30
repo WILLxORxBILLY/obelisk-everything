@@ -1,6 +1,6 @@
 # What determines a new expression?
 
-[01 · The criterion](REPORT-01.md) · [Working journal](JOURNAL.md) · [Reproduction](CHECKS.md)
+[01 · The criterion](REPORT-01.md) · [02 · The port](REPORT-02.md) · [03 · The seven-presentation example](REPORT-03.md) · [Working journal](JOURNAL.md) · [Reproduction](CHECKS.md)
 
 Two unknown words can each keep every value allowed by the reference comparisons while the actual other words determine each one uniquely. There is a test for this on the comparison table alone when every pair is compared. A minimal group satisfies a single forced fusion equation. The case domain matters.
 

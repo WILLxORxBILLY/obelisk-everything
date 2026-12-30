@@ -1,0 +1,29 @@
+# Ordered by the code a+2b+4c of the symmetric matrix (entries in the report).
+model Cleavage {
+ port [a,b,c,d]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+case one = [c,other(a,c),other(b,c),other(other(a,b),c),c,other(a,c),other(b,c),other(other(a,b),c)]
+read row0 = [compare(c,one),compare(d,one)]
+case two = [d,d,other(a,d),other(a,d),other(b,d),other(b,d),other(other(a,b),d),other(other(a,b),d)]
+read row1 = [compare(c,two),compare(d,two)]
+case sum = [other(c,d),other(other(a,c),d),other(other(other(a,b),c),d),other(other(b,c),d),other(other(b,c),d),other(other(other(a,b),c),d),other(other(a,c),d),other(c,d)]
+read row2 = [compare(c,sum),compare(d,sum)]
+read zero = other(compare(a,one),compare(a,one))
+read parity = other(other(compare(c,one),compare(d,one)),compare(d,two))
+prove force(zero,0,compare(a,one),1)
+prove force(zero,0,compare(b,one),0)
+refute covers(row0,parity)
+prove force(zero,0,compare(a,two),0)
+prove force(zero,0,compare(b,two),1)
+refute covers(row1,parity)
+prove force(zero,0,compare(a,sum),1)
+prove force(zero,0,compare(b,sum),1)
+refute covers(row2,parity)
+prove covers([row0,row1],parity)
+prove covers([row0,row1],row2)
+prove covers([row0,row2],parity)
+prove covers([row0,row2],row1)
+prove covers([row1,row2],parity)
+prove covers([row1,row2],row0)
+prove force(zero,0,other(compare(d,one),compare(c,two)),0)
