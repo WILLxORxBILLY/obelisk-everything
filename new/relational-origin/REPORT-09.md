@@ -1,6 +1,6 @@
 # 09 · Can the complete effect single out an actual history?
 
-[Lean](Respelling.lean) · [Checks](CHECKS.md) · [Earlier identification of actors](REPORT-08.md)
+[Explore the examples](histories.html) · [10 · What if probabilities are assigned?](REPORT-10.md) · [Lean](Respelling.lean) · [Checks](CHECKS.md) · [Earlier identification of actors](REPORT-08.md)
 
 **If the duration and the complete effect of an interval of three or more effective calls determine its spelling, the same actor repeats throughout.** For a long interval the ambiguity is much larger. One may replace practically the entire opening by an arbitrary compatible alternative and repair the whole effect in bounded space at the end, even keeping the length fixed.
 

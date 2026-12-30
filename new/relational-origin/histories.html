@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Can an effect choose a history?</title>
+<style>
+:root{--ink:#18353b;--paper:#f6f4ee;--sea:#086960;--light:#d9efe9;--brick:#a33a20;--sand:#fbe2d1;--line:#c8d5cf}
+*{box-sizing:border-box}body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.52 "Open Sans",sans-serif}
+main{max-width:1160px;margin:auto;padding:25px 34px}header,nav,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand,.cap{font:bold 12px/1.4 "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:1.6px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:28px}.cap,a{color:var(--sea)}
+nav{padding:4px;border-radius:40px;border:1px solid var(--line);gap:6px}
+button{font:600 14px/1.35 "Open Sans",sans-serif;color:var(--ink);cursor:pointer;border-radius:8px;background:#fffefb;border:1px solid var(--line);padding:9px 13px}
+button:hover{border-color:var(--sea);background:#e6f3f0}
+button:focus-visible{outline:3px solid #395db6;outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--ink);color:white;background:var(--ink)}
+nav button{border:0;border-radius:28px;background:transparent;padding:9px 18px}
+h1,h2,p{margin:0}h1{font:normal clamp(35px,4vw,53px)/1.05 Georgia,serif;letter-spacing:-1.45px;margin:10px 0 12px}
+h2{font:normal 26px/1.23 Georgia,serif;margin:8px 0 13px}p{color:#41595c;max-width:78ch}
+.intro{margin:25px 0 22px}.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:16px}
+article{background:#fffefb;border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0}
+.pads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.pads button{padding:10px 2px;border-radius:9px;font:600 18px "DejaVu Sans Mono",monospace}
+.pads button[aria-pressed=true],.blocked{background:var(--sand);color:var(--brick);border-color:#e19e85}
+.pads button.allow{background:var(--light);color:var(--sea);border-color:#95cabc}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.small{font-size:14px}
+.note{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.viz{display:block;margin:auto;max-width:100%;width:420px}
+.tile{background:#edf3ef;border-radius:10px;padding:11px 14px;font-size:14px}.tile.off{background:var(--sand);color:var(--brick)}
+.value{font:normal 21px "DejaVu Sans Mono",monospace}.result{font-size:15px;background:var(--ink);color:white;border-radius:12px;margin-top:16px;padding:17px 20px;display:flex;gap:20px;align-items:center}
+.result .cap{color:#a7e4d4;flex-shrink:0}.result p{color:white;max-width:none}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;color:#466065;font-size:13px}
+.rack{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;min-height:42px}
+#survive:empty{display:none}.token{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:9px;width:39px;height:39px;font:600 16px "DejaVu Sans Mono",monospace}
+.token.no{background:var(--brick)}.token.ghost{background:#e5eae7;color:#637472}
+.meter{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0}
+.track{height:18px;flex:1;border-radius:5px;background:#eef1ee;overflow:hidden}.fill{height:100%;background:#14857b}
+.meter b{width:65px;font-size:14px}.meter span{font:normal 17px "DejaVu Sans Mono",monospace;width:25px;text-align:right}
+[hidden]{display:none!important}
+@media(max-width:800px){main{padding:16px}header,.result{align-items:stretch;flex-direction:column;gap:11px}.brand{justify-content:center}nav button{flex:1;padding:8px 3px;font-size:13px}.intro{margin:18px 0}.grid{grid-template-columns:1fr;gap:12px}article{padding:17px}button{padding:8px 10px;font-size:13px}h2{font-size:24px}.value{font-size:18px}.result{padding:15px}.line{flex-wrap:wrap}.small{font-size:14px}}
+select,input{font:inherit;color:var(--ink);accent-color:var(--sea)}
+select{border:1px solid #adc3bb;background:white;border-radius:9px;padding:7px 12px}
+select:focus-visible{outline:2px solid #275bbc}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.choices label{display:grid;gap:5px;color:#526967;font-size:13px}
+.choices select{font:600 20px "DejaVu Sans Mono",monospace}
+#diagram,#curve{display:block;width:100%;max-width:510px;margin:6px auto}
+#diagram text,#curve text{font-family:"Open Sans",sans-serif}
+#compatible{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:36px}
+#compatible button{padding:7px 12px}
+#length{width:100%;margin:12px 0}
+#metrics{display:flex;gap:14px;justify-content:space-between;margin:16px 0;flex-wrap:wrap}
+#metrics .value{display:block;font-size:23px}
+#other{max-width:150px;color:var(--brick);font-weight:600}
+footer a{margin-left:12px}
+#outcomes{display:flex;gap:3px;margin:18px 0 8px}
+#outcomes span{height:9px;flex:1;border-radius:2px;background:#e1e8e3}
+#outcomes .hit{background:var(--sea)}
+#caption{min-height:45px}
+#diagram[hidden]{display:none}
+#diagramMsg{padding:52px 20px;font-size:18px;text-align:center}
+@media(max-width:600px){.choices{gap:7px}.choices select{padding:7px 8px}#metrics .value{font-size:19px}#metrics{gap:9px}.intro h1{font-size:37px}footer a{margin-left:0;margin-right:12px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#086960" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Histories</div>
+<nav aria-label="Experiments"><button id="first">01 &nbsp; Same effect</button><button id="second">02 &nbsp; Open future</button></nav></header>
+<section id="same">
+<div class="intro"><div class="cap">Three calls &nbsp; / &nbsp; One target</div><h1>Can the effect tell us what happened?</h1>
+<p>Choose three actors. The search checks every possible three-call history against every starting profile. To count as a match, a history must also fail on exactly the same inputs.</p></div>
+<div class="grid">
+<article><div class="cap">01 &nbsp; / &nbsp; Actors in order</div>
+<div class="choices"><label>First<select id="a"></select></label><label>Second<select id="b"></select></label><label>Third<select id="c"></select></label></div>
+<div class="switch"><button id="swap">Two routes</button><button id="loop">Closed loop</button><button id="repeat">Repeat</button><button id="fail">Impossible</button></div>
+<div class="note line"><b>Matching triples</b><span class="value" id="matches"></span></div>
+<div class="line" style="margin-top:9px"><label for="other" id="with">Compare with</label><select id="other"></select></div>
+<div id="outcomes"></div><p id="caption" class="small"></p>
+</article>
+<article><div class="cap">02 &nbsp; / &nbsp; The target's path</div>
+<svg id="diagram" viewBox="0 0 460 210" role="img" aria-label="Two possible routes between the same endpoints"></svg>
+<div id="diagramMsg" hidden></div>
+<div class="note"><b>Choose a compatible start</b><div id="compatible"></div></div>
+</article></div>
+<div class="result"><div class="cap">Exact result</div><p id="detail" aria-live="polite"></p></div>
+</section>
+<section id="open" hidden>
+<div class="intro"><div class="cap">Counting &nbsp; / &nbsp; Conditional on continued activity</div><h1>Knowing the start leaves the future open.</h1><p>Count each possible starting target and effective path once. The curve shows the fraction of paths whose actors fix the starting point uniquely. This is a counting experiment, with no claim that a path must occur.</p></div>
+<div class="grid"><article>
+<div class="line"><label for="rank" class="cap">Comparison rank</label><select id="rank"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
+<div class="note line"><label for="length"><b>Calls observed</b></label><output class="value" id="l"></output></div>
+<input type="range" min="1" max="24" value="6" id="length">
+<div class="line small"><span>1</span><span>24</span></div>
+<div id="metrics"><div><span class="small">Start identified</span><span id="frac" class="value"></span></div><div><span class="small">Mean wait</span><span class="value" id="mean"></span></div></div>
+<p class="note small" id="exacts"></p>
+</article><article><div class="cap">Full identification by call number</div>
+<svg id="curve" viewBox="0 0 460 250" role="img" aria-label="Fraction identifying the start by the selected call number"></svg>
+<p class="small">Repeating a single actor leaves several starts possible, however long you watch. Every finite horizon on this curve stays below 100%.</p>
+</article></div>
+<div class="result"><div class="cap">After identification</div><p id="next" aria-live="polite"></p></div>
+</section>
+<footer><span id="foot"></span><div><a href="REPORT-09.md">History</a><a href="REPORT-10.md">Mixtures</a><a href="REPORT-11.md">Probability</a></div></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),P=Array.from({length:15},(_,i)=>i+1),groups=new Map(),T=new Map();
+function B(x,y){let z=(((x&5)<<1)|((x&10)>>1))&y;return (z^(z>>1)^(z>>2)^(z>>3))&1}
+function trace(w,x){const row=[x];for(const a of w){if(!B(x,a))return null;x^=a;row.push(x)}return row}
+function table(w){return P.map(x=>trace(w,x)?.[3]||0).join(',')}
+for(const a of P)for(const b of P)for(const c of P){
+ const w=[a,b,c],t=table(w);
+ if(!groups.has(t))groups.set(t,[]);
+ groups.get(t).push(w);T.set(w.join(','),t)
+}
+function opt(s,v){s.add(new Option(String(v),String(v)))}
+for(const id of ['a','b','c']){for(const p of P)opt(el(id),p);el(id).onchange=show}
+function preset(w){['a','b','c'].forEach((id,i)=>el(id).value=w[i]);show()}
+const getWord=()=>['a','b','c'].map(i=>+el(i).value);
+let start=10;
+function show(){
+ const w=getWord(),key=table(w),all=groups.get(key),alternatives=all.filter(v=>v.join()!=w.join()),starts=P.filter(x=>trace(w,x));
+ const sel=el('other');sel.replaceChildren();
+ if(starts.length)for(const alt of alternatives)sel.add(new Option(alt.join(' · '),alt.join(',')));
+ if(w.join()==='1,2,5')sel.value='3,2,7';
+ sel.hidden=el('with').hidden=!sel.length;
+ el('matches').textContent=starts.length?all.length+' / 3,375':'0 effective';
+ el('outcomes').innerHTML=P.map(x=>'<span title="Start '+x+'" class="'+(starts.includes(x)?'hit':'')+'"></span>').join('');
+ el('caption').textContent=starts.length+' of 15 nonzero starting profiles survive all three calls. Green marks the successful inputs in numerical order.';
+ el('compatible').replaceChildren();
+ for(const x of starts){const b=document.createElement('button');b.textContent=x;b.id='x'+x;b.onclick=()=>{start=x;draw()};el('compatible').append(b)}
+ if(!starts.length)el('compatible').textContent='No starting profile survives.';
+ start=starts[0];draw()
+}
+function draw(){
+ const w=getWord(),v=el('other').value.split(',').map(Number);
+ const has=!!start,paired=has&&!!el('other').value;
+ for(const b of el('compatible').children)b.setAttribute('aria-pressed',Number(b.textContent)===start);
+ el('diagram').style.display=has?'block':'none';el('diagramMsg').hidden=has;
+ el('diagramMsg').textContent='The calls have no common successful starting target.';
+ if(!has){el('detail').textContent='This is the empty effect. A history with a failed call does not qualify as three effective occurrences.';return}
+ const f=trace(w,start),g=paired?trace(v,start):f;
+ const text=(x,y,s,col,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-weight="600" font-size="'+size+'" fill="'+col+'">'+s+'</text>';
+ const point=(x,y,s,col)=>'<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+col+'"/>'+text(x,y+6,s,'white',18);
+ let svg='';
+ function path(t,h,y,col,dy){
+  svg+='<path d="M36 105 L162 '+y+' H298 L424 105" stroke="'+col+'" fill="none" stroke-width="3"/>';
+  svg+=point(162,y,t[1],col)+point(298,y,t[2],col);
+  svg+=text(86,(105+y)/2+dy,h[0],col,17)+text(230,y+dy,h[1],col,17)+text(373,(105+y)/2+dy,h[2],col,17)
+ }
+ path(f,w,paired?42:105,'#096960',-18);
+ if(paired)path(g,v,168,'#a33a20',27);
+ svg+=point(36,105,f[0],'#18353b')+point(424,105,f[3],'#18353b')+text(36,146,'Start','#18353b',13)+text(424,146,'End','#18353b',13);
+ el('diagram').innerHTML=svg;
+ el('detail').textContent=paired?'The circles are target profiles. The small numbers are actors. Both routes start at '+start+' and finish at '+f[3]+'. They give the same complete effect even when you vary the start.':'This is the only triple with its effect. Repeating one actor is the only way a feasible sequence of three or more calls can be identified from its duration and effect alone.'
+}
+el('other').onchange=draw;
+for(const [id,w] of Object.entries({swap:[1,2,5],loop:[1,2,3],repeat:[1,1,1],fail:[1,2,1]}))el(id).onclick=()=>preset(w);
+function fraction(n,k){let s=1;for(let i=1;i<n;i++)s*=1-2**(i-k);return Math.max(0,s)}
+function curve(){
+ const n=+el('rank').value,k=+el('length').value,d=2**(n-1),f=fraction(n,k);
+ let mean=n;for(let i=1;i<n;i++)mean+=1/(2**i-1);
+ el('l').textContent=k;el('frac').textContent=f>.99995?'>99.995%':(f*100).toFixed(2)+'%';el('mean').textContent=mean.toFixed(3)+' calls';
+ let den=BigInt(2**n-1)*BigInt(d)**BigInt(k),num=den;
+ if(k<n)num=0n;else for(let i=1;i<n;i++)num=num*((1n<<BigInt(k-i))-1n)/(1n<<BigInt(k-i));
+ el('exacts').style.overflowWrap='anywhere';
+ el('exacts').textContent=num.toLocaleString('en-US')+' of '+den.toLocaleString('en-US')+' paths determine their starting target.';
+ const x=j=>52+16.8*(j-1),y=p=>205-175*p;
+ let fig='',path='';
+ for(const h of [0,.25,.5,.75,1])fig+='<path d="M52 '+y(h)+' H439" stroke="#d3dfda"/><text x="45" y="'+(y(h)+4)+'" text-anchor="end" font-size="14" fill="#41595c">'+(100*h)+'%</text>';
+ for(let j=1;j<=24;j++){
+  path+=(j==1?'M':'L')+x(j)+' '+y(fraction(n,j))+' ';
+  if(j==1||j%4==0)fig+='<text x="'+x(j)+'" y="231" text-anchor="middle" font-size="14">'+j+'</text>';
+ }
+ el('curve').innerHTML=fig+'<path d="'+path+'" stroke="#096960" stroke-width="3" fill="none"/><path d="M'+x(k)+' 205 V'+y(f)+'" stroke="#a33a20" stroke-dasharray="5 4" stroke-width="2"/><circle cx="'+x(k)+'" cy="'+y(f)+'" r="7" fill="#a33a20"/>';
+ el('next').textContent='The current target is known exactly. Under this law, all '+d+' actors that can move it are equally likely next. That leaves '+(n-1)+' bit'+(n==2?'':'s')+' of uncertainty in the next call.'
+}
+el('rank').onchange=curve;el('length').oninput=curve;
+function tab(a){el('first').setAttribute('aria-pressed',a);el('second').setAttribute('aria-pressed',!a);el('same').hidden=!a;el('open').hidden=a;el('foot').textContent=a?'Rank four. Decimal labels pair bits 1 and 2, and bits 4 and 8.':'The displayed counting law assumes continued effective calls.'}
+el('first').onclick=()=>tab(true);el('second').onclick=()=>tab(false);
+preset([1,2,5]);curve();tab(true);
+</script></html>

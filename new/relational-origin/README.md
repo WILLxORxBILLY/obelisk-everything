@@ -1,6 +1,6 @@
 # Can a relationship define an expression?
 
-[09 · Can a complete effect determine a history?](REPORT-09.md)
+[09 · Can a complete effect determine a history?](REPORT-09.md) · [10 · All consistent laws](REPORT-10.md) · [11 · One law from three questions](REPORT-11.md) · [Explore histories](histories.html)
 
 [06 · Possible occurrence](REPORT-06.md) · [07 · What must have happened?](REPORT-07.md) · [08 · Reconstruction from composition](REPORT-08.md) · [Try the two experiments](occurrence.html)
 
@@ -20,6 +20,16 @@ In [the occurrence explorer](occurrence.html) restore any orange actor to find a
 
 ![The five removed actors split the space of targets into two components](evidence/actors-1220.png)
 
+## Can an effect tell us what happened?
+
+From three calls onward every feasible history with at least two actors has a different spelling of the same length. It works on exactly the same inputs and gives the same outputs. The [proof](REPORT-09.md) also classifies all possible families of continuing histories closed under such substitutions.
+
+Treating equally long histories of the same effect as equally probable yields [an exact mixture formula](REPORT-10.md). The [limit from counting words](REPORT-11.md) is also the unique stationary law of maximal Shannon entropy rate. At rank four, learning the start exactly still leaves eight choices for the next actor. No occurrence or sampling law is assumed in the static primitives.
+
+[Try both calculations](histories.html) · [Phone view](evidence/open-390.png)
+
+![Two different routes starting at profile ten have the same full effect](evidence/history-1220.png)
+
 ## Route through the results
 
 | Question | Result |
@@ -32,6 +42,6 @@ In [the occurrence explorer](occurrence.html) restore any orange actor to find a
 
 Reports 01 and 05 use comparison and fusion on the full space of profiles. Report 01 additionally specifies what is retained and which assignments count as cases. The population results specify a counting experiment and a restricted class of cuts. No empirical frequency, time law, game, physical cone or relation between two independent universes is inferred from the primitives.
 
-To use the interactive examples, download this directory and open `index.html` or `occurrence.html` in a browser. [Phone view](evidence/view1-390.png) · [Seven-presentation count](evidence/view3-1220.png). The viewer works offline. Its proof links point to the accompanying Markdown files.
+To use the interactive examples, download this directory and open `index.html`, `occurrence.html` or `histories.html` in a browser. [Phone view](evidence/view1-390.png) · [Seven-presentation count](evidence/view3-1220.png). The viewer works offline. Its proof links point to the accompanying Markdown files.
 
 New work only under `new/relational-origin` on a separate research branch from [d92abba4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/d92abba426b55635cc47e15e88d22c280556e9bf).

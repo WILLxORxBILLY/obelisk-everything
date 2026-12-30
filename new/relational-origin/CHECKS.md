@@ -90,3 +90,19 @@ python3 native.py Respell.obl
 ```
 
 All exit zero. [Lean log](evidence/respelling.txt) checks the mixed triple identity and substitution in every context, using only previously listed standard axioms. The constructive graph and infinite-tree arguments are mathematical proofs. [Exhaustive counts](evidence/spelling.txt) test all mixed triples through rank six, including impossible triples. The script aggregates by actual partial map through length 32 at ranks [two](evidence/spellings-2.json) and [four](evidence/spellings-4.json). For each rank in each length the JSON lists the number of nonzero effects, minimum, maximum and sum of multiplicities. Large integers are strings to avoid rounding. [Native](evidence/spelling-native.txt) tests seven mixed triples on all sixteen inputs by all four generator comparisons. All 28 controls individually reversed fail only at the reversed index.
+
+## Continuing laws and probabilities · Reports 10 and 11
+
+Use the same Lean, Python, Playwright and Chromium installations.
+
+```sh
+lean Mixture.lean
+python3 continuation.py
+python3 render_history.py
+```
+
+All exit zero. [Lean](evidence/mixture.txt) checks the rational variance identity and its rigidity implication using the standard axioms listed there. There are no admitted results or project axioms in this file. The mixture theorem, convergence, real-weight argument and entropy maximization are written proofs.
+
+[Exact checks](evidence/continuation.txt) use rational arithmetic, direct composition of partial maps, all 6 and 240 components in ranks two and four, and a signed perturbation giving identical shorter frequency tables. The [rank two](evidence/weights-2.json) and [rank four](evidence/weights-4.json) files give exact counts through length 24. The field `pinned` gives the fraction of paths with a unique start, `distance` the total variation distance of uniform words from the projected path count, and `bridge` the largest discrepancy in the first-letter distribution for a prescribed effect at each rank.
+
+[Offline browser checks](evidence/history-ui.txt) compare all 3,375 triple tables on all 15 nonzero inputs with the Python partial maps. In both viewports the controls and the integer counts for all 144 rank and length settings pass an independent rank recurrence. The [routes](evidence/history-1220.png) and [open future](evidence/open-1220.png) screens were inspected at both desktop and phone widths.
