@@ -1,5 +1,7 @@
 # Native tests of retained choices and independent stops
 
+The fifth program, [Bridge.obl](Bridge.obl), is a [Rust checkpoint consumer](../BRIDGE.md) with 19 additional judgments. The four standalone controls follow.
+
 These four new programs run in the [pinned evaluator](../README.md#native-baseline-reproduced-here). The recovered T02 passages G00076, G00085 and G00116–G00120 and the S13 passages G01113–G01117 motivate their questions. The cases, circuits and counts here belong to this reconstruction.
 
 | Program | Inputs per case | Cases | Satisfied judgments |

@@ -1,0 +1,11 @@
+running 4 tests
+test dynamic_and_overlapping ... 729 projected queries against the full exact backend, including overlaps
+ok
+test future_refinement ... first use alone gives 2 gaps; future-compatible wiring needs 3
+ok
+test long_weighted_shared_stop ... 2049 weighted stops shared across three sectors, 8 gaps, 573 saved bytes, 729 queries checked
+ok
+test uniform_without_expansion ... 1,000,000,001 uniform shared stops in three gaps; renewed paths 1000000001000000000
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s

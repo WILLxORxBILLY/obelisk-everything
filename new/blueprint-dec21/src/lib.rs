@@ -35,3 +35,5 @@ mod record;
 pub use record::{Actual, Answer, Edge, Mode, Record, Total, MAX_SITES};
 mod exchange;
 pub use exchange::Exchange;
+mod gaps;
+pub use gaps::{Plan, Track};

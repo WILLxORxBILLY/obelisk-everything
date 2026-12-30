@@ -245,9 +245,20 @@ impl Record {
 
     /// Advance all compatible alternatives. A source with no edge dies.
     pub fn step(&self, edges: &[Edge]) -> Self {
+        self.batches(edges.iter().map(|e| (e, 1)))
+    }
+
+    pub(crate) fn labels(&self) -> impl Iterator<Item = Mode> + '_ {
+        self.roots.keys().copied()
+    }
+
+    // In a grouped menu the edge holds the SUM of the weights of
+    // indistinguishable alternatives. Its companion is their cardinality.
+    pub(crate) fn batches<'a>(&self, edges: impl Iterator<Item = (&'a Edge, usize)>) -> Self {
         let mut p = Pool::new();
         let mut dest = BTreeMap::new();
-        for e in edges {
+        for (e, copies) in edges {
+            assert!(copies > 0);
             let mask = e.mask(self.width);
             let Some(&src) = self.roots.get(&e.from) else {
                 continue;
@@ -256,7 +267,7 @@ impl Record {
             for node in &self.nodes {
                 let v = match node {
                     Node::Leaf(t) => Node::Leaf(Total {
-                        count: t.count.clone(),
+                        count: &t.count * copies,
                         mass: &t.mass * &e.weight,
                     }),
                     &Node::Bit(i, l, r) => {

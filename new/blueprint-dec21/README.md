@@ -1,5 +1,7 @@
 # December 21 · .obl Blueprint
 
+The [shared-stop extension](GAPS.md) keeps exact counts and weights under repeated interactions and intermediate filters. It groups stops by what every declared later wiring can see. This gives a polynomial bound for fixed or logarithmic observation width. The [independent decoder](INDEPENDENT.md) retains its wider polynomial guarantee for possibility and parity.
+
 ## Two-process demo on a four-letter link
 
 [Bridge instructions](BRIDGE.md) · [exchange adapter](src/exchange.rs) · [generated native consumer](native/Bridge.obl). The full replay now checks **63 native judgments in five programs**, including 19 on the return records produced by the Rust example.
@@ -16,6 +18,7 @@ From this directory with Rust 1.90 and Lean 4.36, run the following. Use a fresh
 export CARGO_TARGET_DIR="$(mktemp -d)"
 cargo test --release --locked -- --nocapture --test-threads=1
 lean -DwarningAsError=true lean/Joint.lean
+lean -DwarningAsError=true lean/Gaps.lean
 python3 -B replay.py /tmp/dec21-check > /tmp/check.tsv
 diff -u evidence/archive.tsv /tmp/check.tsv
 python3 -B verify_native.py /tmp/dec21-check
