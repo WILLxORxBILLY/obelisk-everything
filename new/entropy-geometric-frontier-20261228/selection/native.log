@@ -1,0 +1,93 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Choice.obl aaac1b1bf9457c570cad902ce05c3429c63b89e199e2aca548d9b03259f1fd25
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_false': 1, 'least_true': 2, 'status': 'free'}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 derive proved {'status': 'derived', 'tree_change_cost': 1}
+7 derive refuted {'least_twin': [1, 4], 'status': 'collision'}
+8 derive proved {'status': 'derived', 'tree_change_cost': 4}
+9 reuse refuted {'actions': [0, 0], 'colliding_states': [0, 1], 'reason': 'successor_divergence'}
+10 reuse proved {'status': 'reusable'}
+11 reuse refuted {'actions': [0, 0], 'colliding_states': [2, 3], 'reason': 'successor_divergence'}
+12 compile proved {'expected_classes': 3, 'is_reversible': True, 'num_classes': 3}
+13 compile refuted {'expected_classes': 8, 'is_reversible': True, 'num_classes': 9}
+14 compile proved {'expected_classes': 9, 'is_reversible': True, 'num_classes': 9}
+15 perp proved {'has_hidden_twins': False, 'least_twin': None}
+16 positive judgments and 16 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity f0d2539d4d1224a42e77e7b65d7cfe206a05e40af066c2845b9d2193ef82be8d
+'Cert_Star.modelD_valid' depends on axioms: [propext]
+'Cert_Star.j_0_force_checked' depends on axioms: [propext]
+'Cert_Star.j_1_force_checked' depends on axioms: [propext]
+'Cert_Star.j_2_force_checked' depends on axioms: [propext]
+'Cert_Star.j_3_force_checked' depends on axioms: [propext]
+'Cert_Star.j_4_force_checked' depends on axioms: [propext]
+'Cert_Star.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Star.j_6_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_7_derive_refuted' depends on axioms: [propext]
+'Cert_Star.j_8_derive_proved' depends on axioms: [propext]
+'Cert_Star.j_9_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_10_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_11_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_12_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_13_compile_checked' depends on axioms: [propext]
+'Cert_Star.j_14_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Star.j_15_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 3f8a1a750001c55ec63b9241d9094b7637a7cf64f258edc93e661ac81a31ef7e
+Endpoint.obl 94f745d1fb54fad025759b986acb814c1bb9e237a770e97b470a9eae078ecbbc
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_false': 8, 'least_true': 3, 'status': 'free'}
+3 covers refuted {'answers': [2, 4], 'collision': [3, 8], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+4 derive refuted {'least_twin': [3, 8], 'status': 'collision'}
+5 covers proved {'attained_classes': 16, 'status': 'determined'}
+6 covers proved {'attained_classes': 16, 'status': 'determined'}
+7 derive proved {'status': 'derived', 'tree_change_cost': 7}
+8 derive proved {'status': 'derived', 'tree_change_cost': 13}
+9 derive proved {'status': 'derived', 'tree_change_cost': 3}
+10 covers refuted {'answers': [1, 0], 'collision': [6, 8], 'shared_record': 4, 'status': 'collision', 'supplement_labels': 2}
+11 covers proved {'attained_classes': 32, 'status': 'determined'}
+12 positive judgments and 12 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity ed8614898393f934f3ff2946b04be430c3896bfafae9c34c35ac0d9095e40a0c
+'Cert_Endpoint.j_0_force_checked' depends on axioms: [propext]
+'Cert_Endpoint.j_1_force_checked' depends on axioms: [propext]
+'Cert_Endpoint.j_2_force_checked' depends on axioms: [propext]
+'Cert_Endpoint.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Endpoint.j_4_derive_refuted' depends on axioms: [propext]
+'Cert_Endpoint.j_5_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Endpoint.j_6_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Endpoint.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Endpoint.j_8_derive_proved' depends on axioms: [propext]
+'Cert_Endpoint.j_9_derive_proved' depends on axioms: [propext]
+'Cert_Endpoint.j_10_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Endpoint.j_11_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 39c7c6a06fd671c66295f46de11b6dd6892a635c2b70575eaaa5f926629e8300
+Endpoint check on 4096 packet words
+Trial.obl 7acff6338bd9f9dbeee8b24a18888dace3dffc86c21690a820e2dc6aaa2cd269
+0 force proved {'least_witness': 8, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_false': 3, 'least_true': 7, 'status': 'free'}
+3 covers refuted {'answers': [0, 1], 'collision': [3, 7], 'shared_record': 3, 'status': 'collision', 'supplement_labels': 2}
+4 covers refuted {'answers': [1, 0], 'collision': [1, 9], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 covers proved {'attained_classes': 9, 'status': 'determined'}
+8 derive proved {'status': 'derived', 'tree_change_cost': 5}
+9 force proved {'least_witness': 7, 'status': 'forced', 'value': False}
+10 positive judgments and 10 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity dbb651b79301030114fb36f225b8e77792e010b046181b7ee92b2597431b08b9
+'Cert_Trial.j_0_force_checked' depends on axioms: [propext]
+'Cert_Trial.j_1_force_checked' depends on axioms: [propext]
+'Cert_Trial.j_2_force_checked' depends on axioms: [propext]
+'Cert_Trial.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Trial.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Trial.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Trial.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Trial.j_7_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Trial.j_8_derive_proved' depends on axioms: [propext]
+'Cert_Trial.j_9_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 6e6516e588ee95a19362c6bb38b3fbbc0e4e98041a5188cc0277fdaa20fb9314
+Five-draw factors checked on all 32 inputs

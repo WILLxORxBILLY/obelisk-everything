@@ -1,0 +1,36 @@
+# Independent p,q,r,v listen to leaves b,c,d,e respectively.
+model Star {
+ port [a,b,c,d,e,s,p,q,r,v]
+ compare = [[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,1,0,0,0],[0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,1,0],[0,0,0,0,0,1,0,0,0,1],[1,1,1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0]]
+}
+# Only the first three leaves are used. Inert case, then hidden words 0..7.
+case x = [a,s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s)))]
+read live = compare(a,x)
+read g = compare(p,x)
+read h = compare(q,x)
+read i = compare(r,x)
+read low = other(other(g,h),i)
+read high = other(g,change(other(g,h),other(g,i)))
+read ng = other(g,live)
+read nh = other(h,live)
+read ni = other(i,live)
+read two = other(other(ng,nh),i)
+read three = other(other(ng,nh),ni)
+read nextHigh = other(ng,change(other(ng,nh),other(ng,ni)))
+read zero = other(g,g)
+prove force(live,0,low,0)
+prove force(live,1,low,"free")
+prove force(zero,0,other(two,low),0)
+prove force(zero,0,other(other(three,low),live),0)
+prove force(zero,0,other(other(nextHigh,high),live),0)
+refute covers([low],three)
+prove derive([live,low],three)
+refute derive([live,low],high)
+prove derive([g,h,i],high)
+refute reuse(x,[low],[turn(b)])
+prove reuse(x,[live,low],[turn(b),turn(c),turn(d)])
+refute reuse(x,[live,low,high],[turn(b)])
+prove compile(x,[live,low],[turn(b),turn(c),turn(d)],3)
+refute compile(x,[live,low,high],[turn(b),turn(c),turn(d)],8)
+prove compile(x,[live,low,high],[turn(b),turn(c),turn(d)],9)
+prove perp([live,g,h,i])

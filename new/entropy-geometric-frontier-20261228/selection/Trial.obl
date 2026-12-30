@@ -1,0 +1,28 @@
+# Sign before, after, fresh. Equal records on (root,fresh) and (fresh,third).
+model Trial { case 32 }
+read before = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read after = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read fresh = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read here = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read there = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read pivot = other(before,after)
+read tied = change(there,other(one,pivot))
+read plusA = change(tied,other(one,before))
+read minusA = change(tied,before)
+read plusB = change(here,other(one,fresh))
+read minusB = change(here,fresh)
+read odd = other(tied,here)
+read twice = change(change(tied,here),other(before,fresh))
+read nonzero = other(odd,twice)
+prove force(pivot,1,tied,0)
+prove force([here,there],0,nonzero,0)
+prove force([here,there],3,nonzero,"free")
+refute covers([before,after,here,there],twice)
+refute covers([before,fresh,here,there],nonzero)
+refute covers([before,after,fresh,here],nonzero)
+refute covers([before,after,fresh,there],nonzero)
+prove covers([plusA,minusA,plusB,minusB],[odd,twice])
+prove derive([pivot,here,there,other(before,fresh)],nonzero)
+prove force(twice,1,pivot,0)

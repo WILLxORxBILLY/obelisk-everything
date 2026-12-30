@@ -1,0 +1,29 @@
+# Every attained combination of visible excess pairs and hidden signs.
+model Endpoint { case 32 }
+read g = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read h = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read i = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read w0 = [0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1]
+read w1 = [0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,0]
+read w2 = [0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,0]
+read w3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1]
+read y0 = [1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0]
+read y1 = [1,1,1,0,1,0,0,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,1,0,1,1,1]
+read y2 = [0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,1,1,1,1,1,1,1,1,0,0,0,1,0,1,1,1]
+read y3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read low = other(other(g,h),i)
+read high = other(g,change(other(g,h),other(g,i)))
+read zero = other(g,g)
+prove force(zero,0,other(low,w0),0)
+prove force(zero,0,other(other(low,y0),one),0)
+prove force([w0,w1,w2,w3],2,high,"free")
+refute covers([w0,w1,w2,w3],[y0,y1,y2,y3])
+refute derive([w0,w1,w2,w3],y2)
+prove covers([w0,w1,w2,w3,high],[y0,y1,y2,y3])
+prove covers([y0,y1,y2,y3,high],[w0,w1,w2,w3])
+prove derive([w0,w1,w2,w3,high],y1)
+prove derive([w0,w1,w2,w3,high],y2)
+prove derive([w0,w1,w2,w3,high],y3)
+refute covers([w0,w1,w2,w3,g],high)
+prove covers([w0,w1,w2,w3,g,h],high)
