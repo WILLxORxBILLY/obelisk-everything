@@ -52,3 +52,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Fourth installment
 
 [Report 04](04/REPORT-04.md) and its [completion appendix](04/COMPLETION.md) treat partial legal domains, shared preparation atoms, inverse declarations and released outcomes. The delayed-read equality case forces uniform preparation. [Evidence map](04/LEDGER.md) · [Visual index](04/README.md).
+
+## Fifth installment
+
+[Report 05](05/REPORT-05.md) and [proof appendix](05/BARRIER.md) settle the general preparation cutoff by a halting reduction with two released colors. One wait already gives sharp linear seed and quadratic physical prices in the rare-flag family. [Correction and evidence](05/LEDGER.md) · [Visual and replay index](05/README.md).

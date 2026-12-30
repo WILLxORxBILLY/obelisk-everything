@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–04
+# Hidden history · Obelisk 01–05
 
-**Latest · [Report 04](04/README.md)** · [PDF](04/Report-04.pdf) · [Standalone atlas](04/atlas/index.html) · [Completion proofs](04/COMPLETION.md) · [Evidence](04/LEDGER.md) · [Replay](04/replay.sh)
+**Latest · [Report 05](05/README.md)** · [PDF](05/Report-05.pdf) · [Offline atlas](05/atlas/index.html) · [No computable cutoff](05/BARRIER.md) · [Evidence](05/LEDGER.md) · [Replay](05/replay.sh)
+
+**[Report 04](04/README.md)** · [PDF](04/Report-04.pdf) · [Standalone atlas](04/atlas/index.html) · [Completion proofs](04/COMPLETION.md) · [Evidence](04/LEDGER.md) · [Replay](04/replay.sh)
 
 **[Report 03](03/README.md)** · [PDF](03/Report-03.pdf) · [Standalone atlas](03/atlas/index.html) · [Faults](03/FAULTS.md) · [Realization](03/REPORT-03.md) · [Replay](03/replay.sh)
 

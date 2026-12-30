@@ -5,7 +5,7 @@ One permutation of the palette is chosen independently at the root only.
 from fractions import Fraction as F
 from math import lcm
 from itertools import permutations,product
-import hashlib,json
+import json
 from pathlib import Path
 
 def save(name,d):
@@ -117,8 +117,10 @@ def generate(kind,program,dim):
         row((2,x),(-1,y),(-1,t),le=True)
         row((1,'Q/'+y),(-4,y),le=True)
         row((1,'Q/'+y),(-2,'Q/'+x),(-4,y),(4,x),le=True)
-    if kind!='aux':
-        if kind=='root':row((1,'p0'),(-1,'1'))
+    if kind=='root':
+        return ['p0','1'],{},[(((1,'p0'),(-1,'1')),False)],tracks
+    if kind=='time':
+        rows=[]
         row(*[(1,ctrl(i)) for i in range(len(program))],(-1,'1'))
         for k in range(dim):
             for v in xy(k):
@@ -165,7 +167,7 @@ def fixture():
             if not j:
                 val['p'+str(pc)]=1
                 val['b%d.%d'%(pc,int(branch))]=1
-                for v in pins:val[v]=1
+                for v in spec['time'][1]:val[v]=1
             for r,((u,x,y),L) in enumerate(zip(tr,lengths)):
                 if r==2 and pc==2 and not counter:continue
                 val[u]=1;val[x],val[y]=code(L-1-j%L)
@@ -173,7 +175,7 @@ def fixture():
             ids[t,j]={x:i+3 for i,x in enumerate(names)}
     for (t,j),(kind,val,L) in position.items():
         G=Pairs(D)
-        names,pins,rows,_=spec[kind]; idx={}
+        idx={}
         def named(x,value):
             n=F(value*D,unit)
             assert n.denominator==1 and 0<=n<=D//unit
@@ -181,24 +183,48 @@ def fixture():
         for v in names:named(v,val[v])
         assert idx==ids[t,j]
         G.pin(idx['1'],F(1,unit))
-        for x in pins:G.pin(idx[x],F(1,unit))
         dest={'Q':(t,(j+1)%L)}
         if not j:dest['W']=((t+1)%len(trace),0)
-        for a,target in dest.items():
-            _,vals,_=position[target]
-            H=Pairs(D)
-            for i in sorted(vals):assert H.bit(low(int(F(vals[i]*D,unit))))==ids[target][i]
-            for i in range(3):G.edge(i,i,1,a,H)
-            for x in sorted({v for pairs,_ in rows for _,v in pairs if v.startswith(a+'/')}):
-                v=x[2:];named(x,vals[v]);G.edge(idx[x],ids[target][v],1,a,H)
-        for terms,le in rows:
-            left,right=([idx[v] for c,v in terms for _ in range(s*c)] for s in [1,-1])
-            G.row(left,right,le)
+        # A time location also returns from a positive Q walk. Entry also
+        # returns at a positive W time. Append rows, never recycle names.
+        for layer in ['aux','time','root']:
+            _,pins,rows,_=spec[layer]
+            for x in pins:G.pin(idx[x],F(1,unit))
+            if layer!='root':
+                a='W' if layer=='time' else 'Q'
+                target=dest[a]
+                _,vals,_=position[target]
+                H=Pairs(D)
+                for i in sorted(vals):assert H.bit(low(int(F(vals[i]*D,unit))))==ids[target][i]
+                for i in range(3):G.edge(i,i,1,a,H)
+                for x in sorted({v for pairs,_ in rows for _,v in pairs if v.startswith(a+'/')}):
+                    v=x[2:];named(x,vals[v]);G.edge(idx[x],ids[target][v],1,a,H)
+            for terms,le in rows:
+                left,right=([idx[v] for c,v in terms for _ in range(s*c)] for s in [1,-1])
+                G.row(left,right,le)
+            if layer==kind:break
         table=G.export()
         sizes.append([t,j,kind,len(G.col),len(table)])
         assert graphs.setdefault(kind,table)==table
+    # Exhaust the product of public guard and physical location. Every Q loop,
+    # time return and all script comparisons must share actual outputs.
+    sets={k:set(map(tuple,table)) for k,table in graphs.items()}
+    assert sets['aux']<sets['time']<sets['root']
+    work=[(0,0,'root')]; reached=set()
+    while work:
+        t,j,g=work.pop()
+        if (t,j,g) in reached:continue
+        reached.add((t,j,g))
+        kind,_,L=position[t,j]
+        assert sets[g]<=sets[kind]
+        work.append((t,(j+1)%L,'aux'))
+        if g!='aux':
+            assert j==0
+            work.append(((t+1)%len(trace),0,'time'))
+    assert len(reached)==len(position)+len(trace)+1
+    print('simultaneous guard / location pairs',len(reached),'including time and auxiliary returns')
     save('guard',graphs)
-    save('device',dict(program=program,trace=trace,locations=sizes,grid=D,unit=unit,
+    save('device',dict(reachable=sorted(reached),program=program,trace=trace,locations=sizes,grid=D,unit=unit,
                        seeds=6*D,physical=6*D*len(position),rowCounts={k:len(s[2]) for k,s in spec.items()}))
     print('guard: %d locations, %d ordered pair tests, %d uniform grid points'%(len(position),sum(r[-1] for r in sizes),D))
 if __name__=='__main__':

@@ -1,0 +1,8 @@
+body{background:#eaf0f2}header{padding-top:20px}
+#topics{gap:6px;margin:16px 0 12px}#topics button{font-size:13px;padding:7px 9px;border-radius:20px}
+#focus{background:#fdfcf8;padding:18px 22px}#focus .key{margin-top:6px}
+#scene{display:grid;grid-template-columns:.94fr 1.3fr;gap:26px;align-items:center;min-width:0}
+#scene p{font-size:14px}#scene>div{min-width:0}
+#scene h2{font-size:25px}#chart{max-width:610px;width:100%;justify-self:center}
+#chart svg text{font-family:system-ui,sans-serif}#scene b{color:var(--teal)}
+@media(max-width:810px){#scene{grid-template-columns:1fr;gap:9px}#focus{padding:14px}#topics button{font-size:12px;padding:5px 8px}#chart{max-width:500px}}
