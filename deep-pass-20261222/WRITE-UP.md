@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 96, 2026-12-30 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 audits N1 to N5). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 97, 2026-12-30 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 and 30 audits N1 to N6). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,12 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 97.** The item reading with a finite record (`open-questions/ITEM-READING.md`, `item_reading_check.py`; audit N7 running).
+- **Question.** Read a distinction as a pair of items, as F2's `D : U × U → {0,1}` does, keep the record finite (F4 OF.2), and ask what once-per-distinction duties force.
+- **With the turn** (F18, in place), the duties KT (each positive pair of items once), KT2 (each ordered pair once) and K4T (each pair of present meanings once) always end. They keep the closure at every state (F19's conjugation identity; standard, and in the collection). Their final multiset of meanings is Free in 47 of 47 starts up to 5 items. Up to the start's symmetries it is Forced in 13 (KT), 6 (KT2) and 0 (K4T).
+- **With adding,** the item-pair duty is never stuck, so it never ends, and it is Infeasible on any bounded record that keeps every item.
+- **So,** of the four pairings, only adding with meaning pairs (K4) ends with an outcome that is the same in every order. Adding acts commute, and the meaning pairs to witness are fixed by the closure. Turns overwrite and do not commute (F19). None of the four is forced.
 
 **Version 96.** Contracts as obligations, and the closure as one orbit (`open-questions/CONTRACTS.md`, `contract_check.py`, `closure_orbit_check.py`; corrected after audit N4; audit N6 running). The six steps run as an executor: refuted (`open-questions/ALGORITHM-AS-EXECUTOR.md`, audit N5).
 - **Contracts.** A declared obligation forces what the bare frame leaves Free, as the collection already says (Blueprint, the A1/A2 derivation, the conversation record). K4 (each pair of meanings witnessed once) ends with forced final counts: start count plus the number of positive meaning pairs that produce the meaning (47 of 47 starts up to 5 items). K3 is OBL-TIEBREAK's ONCE law. No contract is forced by the frame, and weights need a counting convention.
