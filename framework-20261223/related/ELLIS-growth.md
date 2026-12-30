@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`4b033361…`), after `checks/ellis/computed/fix_growth.pl` and `fix_growth_2.pl` (read first) were run here on `46cbda54…`; the result matches. It was written at Billy's "Force the growth".
+- The report matches the sha256 the Ellis session gave (`ca1fddee…`), after `checks/ellis/computed/fix_growth.pl`, `fix_growth_2.pl` and `fix_growth_3.pl` (read first) were run here on `46cbda54…`; the result matches. It was written at Billy's "Force the growth".
 - Lean: `checks/EllisGrowth.lean` (the report's `Growth.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_growth.sh` (read first) from `checks/EllisRuler.lean`, `checks/EllisScale.lean` and `checks/ellis/computed/part3.lean`. The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtysixth/` holds `G1_crowded.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/nets.lean` (read first) was run here with `lean --run` on 8 2000 2 (4,533,704 tests, 0 against the bound, largest growth 1.25) 10 60 3 (464,310 tests, 0 against, 1.25) and 11 12 4 (151,195 tests, 0 against, 1.25): 5,149,209 tests on 2,072 nets, as reported.
@@ -80,7 +80,7 @@ In the register this means: matter shortens, and the space between does not. Two
 
 ## 5. The next reduction
 
-Nobody lays a ruler between galaxies. What is measured is light: it arrives stretched, compared with the light of the same atoms here. That is a comparison of two rates, and not of two lengths. **So the question was: does a signal that crosses the net arrive stretched?** `SHIFT.md`: not if time is counted in rounds. On a clock that counts faster than it doubles, it does.
+Nobody lays a ruler between galaxies. What is measured is light: it arrives stretched, compared with the light of the same atoms here. That is a comparison of two rates, and not of two lengths. **So the question was: does a signal that crosses the net arrive stretched?** `SHIFT.md`: not if time is counted in rounds. On a clock that counts faster than it doubles, it does. `CLOCK.md`: the net has no such clock.
 
 ## 6. How it was checked
 

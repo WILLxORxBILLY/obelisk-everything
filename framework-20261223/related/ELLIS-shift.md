@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`9f781741…`), after `checks/ellis/computed/fix_shift.pl` and `fix_shift_2.pl` (read first) were run here on the first version (`c7f92f70…`); the result matches. It was written at Billy's "Force the redshift".
+- The report matches the sha256 the Ellis session gave (`316bef3f…`), after `checks/ellis/computed/fix_shift.pl`, `fix_shift_2.pl` and `fix_shift_3.pl` (read first) were run here on the first version (`c7f92f70…`); the result matches. It was written at Billy's "Force the redshift".
 - Lean: `checks/EllisSignal.lean` (the report's `Signal.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_signal.sh` (read first) from `checks/EllisGrowth.lean` and `checks/ellis/computed/part2.lean`. The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyseventh/` holds `W1_together.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/arrive.lean` (read first) was run here with `lean --run` on the session's five argument sets (7 100 1, 9 10 2, 7 2000 11, 8 200 12, 10 6 13): 2,316 nets, 65,800 arrivals, 0 against the law; 49,350 pairs one round apart, 0 stretched, 14,744 together, as reported.
@@ -23,7 +23,7 @@ The question left by `GROWTH.md`: nobody lays a ruler between galaxies. What is 
 2. **There is an exact law of arrival, for every start.** The front of a signal that is sent in round t over d steps arrives in the first round n with **d + 2ᵗ ≤ 2ⁿ**. The front is a link, and not yet a message that somebody has read (section 1). [Lean, every start: `arrival_law`]
 3. **Old signals arrive together.** All that was sent in the first rounds, while 2ᵗ ≤ d, arrives within two rounds that follow each other. That is the opposite of what nature shows. [Lean: `bunched`; .obl: W1]
 4. **A clock made of a ruler and a signal does not help,** if the source is two ruler lengths away or more. [Lean: `ticks_not_stretched`]
-5. **So the failure of `GROWTH.md` stands on two legs, if a round is a unit of time.** But that "if" is all of it. A round is a supplied schedule, and a count. **Once things are made in rounds, only the clock decides whether light is stretched.** With a clock that counts faster than it doubles, far signals do arrive stretched, and the more so the farther they come.
+5. **So the failure of `GROWTH.md` stands on two legs, if a round is a unit of time.** But that "if" is all of it. A round is a supplied schedule, and a count. **Once things are made in rounds, only the clock decides whether light is stretched.** With a clock that counts faster than it doubles, far signals do arrive stretched, and the more so the farther they come. (Dec 30, `CLOCK.md`: no thing in the net can be such a clock.)
 
 ---
 
@@ -71,13 +71,13 @@ The last row is not far-fetched. Take a row, and count at each place the things 
 
 > 1 + d/2ᵗ.
 
-So it is stretched, and the stretching grows evenly with the distance, as Hubble found for near galaxies. No distance grows, and no atom shrinks. **I do not claim that this is the clock.** It is one count among many, and I chose it. It shows that the door is open. [Mine]
+So it is stretched, and the stretching grows evenly with the distance, as Hubble found for near galaxies. No distance grows, and no atom shrinks. **I do not claim that this is the clock.** It is one count among many, and I chose it. ~~It shows that the door is open.~~ (Dec 30, `CLOCK.md`: the door is closed. After n rounds a thing holds at most 2ⁿ − 1 acts, and this count is larger.) [Mine]
 
 *What the rounding does.* In whole rounds, signals arrive in bunches. For a smooth stretching one would need a finer order than rounds. That is open. The trace of F20 is such an order: one act after another. Step 132 looks at it with an even chance for each pair that is ready. That chance is supplied too. When a signal arrives there is another question, and I have not looked at it.
 
 ## 5. The next reduction
 
-`GROWTH.md` put a line back on the short list, with two supplies: something that tells matter from space, and something that shortens matter. Now there is a second way: a clock that counts faster than it doubles. It could be a count of what is made. A clock is supplied in any case, as said at the head. So this way needs less, if the register says which count is time. F20 has a trace: "Extending a trace by an action gives h′ = ha." There every action counts, and not every round. Things alone cannot answer it: the start fixes things, and not events (step 90). A count of acts needs an order, and somebody has to supply it. **So the question to force is: which count is time?**
+`GROWTH.md` put a line back on the short list, with two supplies: something that tells matter from space, and something that shortens matter. Now there is a second way: a clock that counts faster than it doubles. It could be a count of what is made. A clock is supplied in any case, as said at the head. So this way needs less, if the register says which count is time. F20 has a trace: "Extending a trace by an action gives h′ = ha." There every action counts, and not every round. Things alone cannot answer it: the start fixes things, and not events (step 90). A count of acts needs an order, and somebody has to supply it. **So the question was: which count is time?** `CLOCK.md`: the acts on a line. The longest line has as many as a round counts.
 
 ## 6. How it was checked
 
