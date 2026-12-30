@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 04 · one common law](joint/README.md) · [Updated atlas](joint/atlas/Joint.html) · [Replay](joint/Replay.md)
+
 [Bundle 03 · three planes and the support problem](support/README.md) · [Updated atlas](support/atlas/Support.html) · [Replay](support/Replay.md)
 
 [Structural continuation and new exact competitor](structure/README.md) · [Interactive atlas](structure/atlas/Structure.html) · [Reproduction](structure/Replay.md)

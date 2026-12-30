@@ -392,3 +392,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 88 · Whole supports and observable records
 
 [Report 17](finster/support/split/README.md) proves collective local stability including split spectra. [Report 18](finster/support/mark/README.md) separates iid samples from shared F18 counts and the specified attempt clock. [Report 19](finster/support/rank/README.md) rules out index-ten improvements for balanced spectra or normalized determinant at most one. [Bundle 03](finster/support/README.md) · [Atlas](finster/support/atlas/Support.html) · [Replay](finster/support/Replay.md). The unrestricted lower switch and general sharp Beal support remain unresolved.
+
+## 89 · One common sampling law
+
+[Reports 20–21](finster/joint/README.md) extend the rooted comparison to conditional angular moments, construct an exchangeable four-plane law incompatible with iid sampling, and cover arbitrary balanced radii under a sign ratio of at most 19. [Report 24](finster/joint/mark/README.md) detects impossible shared counts from lag-two records and solves the conditional radial transition for the F18 frame.
+
+## 90 · Size cutoffs and split spectra
+
+[Report 22](finster/joint/split/README.md) excludes every split insertion into W. [Report 23](finster/joint/rank/README.md) proves the pure action theorem on ten shapes and the weighted triple count for split spectra. [Report 25](finster/joint/tube/README.md) pays for splitting quadratically in an explicit spectral band. [Report 26](finster/joint/cutoff/README.md) gives finite upper cutoffs for the whole balanced search and a weighted bound for split lists. The unrestricted crossing remains open. [Atlas 04](finster/joint/atlas/Joint.html) · [Replay](finster/joint/Replay.md).
