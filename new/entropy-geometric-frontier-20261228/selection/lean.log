@@ -29,6 +29,18 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o M
 'Match.universal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Match.two_not_three' depends on axioms: [propext]
 exit 0
+1d83f324f118fe67f8cf8f0ae3d5063752fc7e6ae74d3825f9429f6e9bdb9386  Coincidence.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Coincidence.olean Coincidence.lean
+'Coincidence.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coincidence.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
 e45b882696b5627a1f0625c6dcaf37fa7a3b4516ec24f9c440648f3582d8d9bd  Count.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Count.olean Count.lean
 'Regroup.total_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
