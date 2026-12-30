@@ -1,6 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Topology.Instances.Real
 import Mathlib.Tactic
 /-! # How readily two things are compared: if the odds look at the comparisons only, they are even. Lean 4.15.0, Mathlib. Agent-written, Dec 30, 2026. (CHAIN step 146)
 Steps 132, 138, 140 and 144 supply that every ready comparison is as likely as any other. Billy, Dec 29, asked "Should whether two things get compared depend only on those two things?":
@@ -9,7 +11,8 @@ Steps 132, 138, 140 and 144 supply that every ready comparison is as likely as a
    every record.
 2. `even_odds`: weaker: only the odds between two comparisons are asked to look at these comparisons only. Then all odds between comparisons of two others are 1.
 3. `equal_chance`: so every ready comparison has the chance 1 / (how many are ready).
-4. Each premise is needed: `an_order_favoured`, `start_items_favoured`, `the_rare_favoured`. -/
+4. Each premise is needed: `an_order_favoured`, `start_items_favoured`, `the_rare_favoured`.
+5. A start with no end (step 154): `still_endless`, `no_next`, and `no_place_alike`: no chance picks a next act there without favouring a place. -/
 namespace HowReadily
 /-- a comparison: symmetric, silent to itself, additive -/
 structure Frame (M : Type) where
@@ -176,6 +179,50 @@ theorem the_rare_favoured : ∃ w : Readily (Bool × Bool) ℕ, ByMeaning pair w
   have inj : ∀ a m n : Bool × Bool, (turn pair a m = turn pair a n) ↔ m = n := by decide
   refine ⟨fun R u v => (R.filter fun t => decide (mean pair t = pair.add (mean pair u) (mean pair v))).length + 1, fun _ _ _ _ _ h k => by simp only [h, k], fun a R u v => ?_, fun _ _ _ => Nat.succ_pos _, by decide⟩
   simp only [mean_turnT, ← turn_add, List.filter_map, List.length_map, Function.comp_def, inj]
+/-! ## 5. A start with no end has no next act (CHAIN step 154) -/
+section Endless
+/-- what is ready in a record that may be endless -/
+def readyIn (R : Set (Thing M)) : Set (Act M) := {p | p.1 ∈ R ∧ p.2 ∈ R ∧ Others F p ∧ made p.1 p.2 ∉ R}
+/-- **5a.** If endlessly many comparisons are ready at the start, endlessly many are ready after any finite number of acts. -/
+theorem still_endless {S : Set (Thing M)} (st : ∀ t ∈ S, ∀ u v, t ≠ made u v) (inf : (readyIn F S).Infinite) {D : Set (Thing M)} (fin : D.Finite) : (readyIn F (S ∪ D)).Infinite := by
+  have inj : Function.Injective fun p : Act M => made p.1 p.2 := fun p q h => by injection h with h1 h2; exact Prod.ext h1 h2
+  have f : {p : Act M | made p.1 p.2 ∈ D}.Finite := fin.preimage inj.injOn
+  refine (inf.diff f).mono ?_
+  rintro p ⟨⟨h1, h2, h3, _⟩, h5⟩
+  exact ⟨Or.inl h1, Or.inl h2, h3, fun h => h.elim (fun q => st _ q _ _ rfl) h5⟩
+/-- **5b. No next act.** Let endlessly many comparisons be ready, and let the odds look at the two comparisons only. Then no chance picks one of them: the chances cannot add up to 1. -/
+theorem no_next {O : Act M → Act M → ℝ} (h : Odds F O) {ready : Set (Act M)} (inf : ready.Infinite) (o : ∀ p ∈ ready, Others F p) (P : Act M → ℝ)
+    (odds : ∀ p ∈ ready, ∀ q ∈ ready, P p = O p q * P q) : ¬ HasSum (fun p : ready => P p) 1 := by
+  intro s
+  haveI : Infinite ready := inf.to_subtype
+  obtain ⟨q, hq⟩ := inf.nonempty
+  have e : (fun p : ready => P p) = fun _ => P q := by
+    funext p; rw [odds p p.2 q hq, even_odds F h p q (o p p.2) (o q hq), one_mul]
+  rw [e] at s
+  have z : P q = 0 := (summable_const_iff _).1 s.summable
+  rw [z] at s; exact one_ne_zero (s.unique hasSum_zero)
+end Endless
+/-- **5c. No chance is the same in every place.** Here nothing is asked of the odds but this: let g move the acts to other places, so that no act comes back to itself, however often it is moved.
+Then no chance that adds up to 1 is unchanged by g. So on a start that has no end and is alike in every place, any chance of the next act favours some place. -/
+theorem no_place_alike {A : Type*} (g : A → A) (inj : Function.Injective g) (away : ∀ p n, 0 < n → g^[n] p ≠ p) (P : A → ℝ) (alike : ∀ p, P (g p) = P p) : ¬ HasSum P 1 := by
+  intro s
+  have z : ∀ p, P p = 0 := by
+    intro p
+    have orb : ∀ n, P (g^[n] p) = P p := fun n => by induction n with
+      | zero => rfl
+      | succ n ih => rw [Function.iterate_succ_apply', alike, ih]
+    have i : Function.Injective fun n : ℕ => g^[n] p := by
+      have key : ∀ m k, g^[m + k] p = g^[m] p → k = 0 := fun m k e => by
+        by_contra k0; rw [Function.iterate_add_apply] at e
+        exact away p k (Nat.pos_of_ne_zero k0) (inj.iterate m e)
+      intro m n e
+      rcases le_total m n with l | l
+      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le l; rw [key m k e.symm, add_zero]
+      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le l; rw [key n k e, add_zero]
+    have t := s.summable.comp_injective i
+    have : (P ∘ fun n : ℕ => g^[n] p) = fun _ => P p := funext orb
+    rw [this] at t; exact (summable_const_iff _).1 t
+  rw [show P = fun _ => 0 from funext z] at s; exact one_ne_zero (s.unique hasSum_zero)
 end HowReadily
 #print axioms HowReadily.one_amount
 #print axioms HowReadily.even_odds
@@ -183,3 +230,6 @@ end HowReadily
 #print axioms HowReadily.an_order_favoured
 #print axioms HowReadily.start_items_favoured
 #print axioms HowReadily.the_rare_favoured
+#print axioms HowReadily.still_endless
+#print axioms HowReadily.no_next
+#print axioms HowReadily.no_place_alike
