@@ -539,7 +539,8 @@ Billy, Dec 30: "keep going". Step 140. The proof is in `related/Balance.md`.
 1. *No.* A kind outside a shut part, if it is linked to it, is other to more than half as many kinds of that part as an insider is. [Lean: `outsiders_see_more`] So it grows faster for its size [Lean: `outsiders_grow`], and no part can keep the rest out.
 2. *So all kinds that hang together end up equally common,* with probability 1, in every frame. [paper, on algebra that is in Lean]
 3. *It can take very long.* The left-out share grows only like a power of the number of acts, and the power gets smaller as the part gets larger. In one start it took from 10¹⁷ to 10²⁵ acts. [scan: `EveryFrameScan.py`]
-4. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The start must hang together. The argument with chance is not in Lean.
+4. *Kinds, not things.* No kind is left out. But nearly all single things that could be made never are, with chance and one at a time (step 140). In rounds none is left out.
+5. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The start must hang together. The argument with chance is not in Lean.
 
 **Outcome.** Force, given equal chance. Complete on paper.
 
