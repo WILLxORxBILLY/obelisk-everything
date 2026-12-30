@@ -1,0 +1,24 @@
+obelisk-lang b22ccb27b1bec7737ba31a36884b184b3ae9c62c18ac21b091aa79e704750606
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean flags -j1 -DwarningAsError=true -DmaxRecDepth=100000 -DmaxHeartbeats=4000000
+c81cfadb2d79746bed58f76eebcfba5353faa1d7fbbeebb38c6370a789e3cea5  Glue.obl
+be29a204eda063fdbfc81b52a9f244e5e39a8e0e3341e986f18e03a525fec20f  Glue.json
+Glue exit 0. 78 judgments. All 78 single reversals returned 2 at the changed index.
+1c0f66969849ec37d97094109fc76c040f7c8bc09d8117ddf40b290423be226e  raw export, certify exit 2. Omitted only the unused StandardComplexity import.
+3bf97d89f96c370c167a08b1f25aea83f87cf7891bbb0ec47e0e0b426ea68ab8  Glue.cert.lean
+ecdd2e3c522f470647e4a326577f1cc5fa2899c2ffa603659d937d962da0096f  Glue.lean.log
+Lean exit 0 for GlueCert. 78 axiom reports, all standard or empty.
+16 rows. 12 offset/link slices. 8 linked XORs forced, 4 separate XORs free.
+Pin fibres {'leftZero': [0, 4], 'rightOne': [4, 12], 'pins': [4], 'incompatible': [], 'compatible': [4]}
+All 256 joins. Exact early hiding 162 strict enlargement 94
+Locally nonempty yet incompatible 18 free to forced XOR 36
+Force transitions after identification [(('0', '0'), 14), (('0', 'infeasible'), 4), (('1', '1'), 14), (('1', 'infeasible'), 4), (('free', '0'), 18), (('free', '1'), 18), (('free', 'free'), 143), (('free', 'infeasible'), 10), (('infeasible', 'infeasible'), 31)]
+Four full-projection forced XOR joins [(6, 6, 9), (6, 9, 6), (9, 6, 6), (9, 9, 9)]
+Two-bit port. All 16 inputs have a twin. With offsets exactly parity of h,k survives.
+5f1d24a2ba3c354c846b9d1d1d37227969d423e57558918b50f4ec717aaeede3  fixtures.json
+1c0f66969849ec37d97094109fc76c040f7c8bc09d8117ddf40b290423be226e  Glue.raw.lean
+Unedited certify exit 0 with StandardReplay. 78 theorems. SHA256 1c0f66969849ec37d97094109fc76c040f7c8bc09d8117ddf40b290423be226e
+8 build judgments, 16 coverage judgments, 54 force checks.
+8db276eee336e4e1cce850433b4b760ab75f8c9a58358d28a5b84de22b071eb7  Rectangles.lean.log
+Lean exit 0 for Rectangles. 8 axiom reports, all standard or empty.
+PASS

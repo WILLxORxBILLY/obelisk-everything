@@ -1,0 +1,5487 @@
+{
+  "rows": [
+    {
+      "h": 0,
+      "k": 0,
+      "p": 0,
+      "q": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 0,
+      "q": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 1,
+      "q": 0,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 1,
+      "q": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 0,
+      "q": 0,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 0,
+      "q": 1,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 1,
+      "q": 0,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 1,
+      "q": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 0,
+      "q": 0,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 0,
+      "q": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 1,
+      "q": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 1,
+      "q": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "same": 0,
+      "crossed": 1
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 0,
+      "q": 0,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 0,
+      "q": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 1,
+      "q": 0,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "same": 1,
+      "crossed": 0
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 1,
+      "q": 1,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "same": 1,
+      "crossed": 0
+    }
+  ],
+  "slices": [
+    {
+      "p": 0,
+      "q": 0,
+      "kind": "same",
+      "pairs": [
+        "00",
+        "11"
+      ],
+      "xor": [
+        0
+      ],
+      "count": 2,
+      "ids": [
+        0,
+        12
+      ],
+      "conflicts": [
+        "01",
+        "10"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "0"
+    },
+    {
+      "p": 0,
+      "q": 0,
+      "kind": "crossed",
+      "pairs": [
+        "01",
+        "10"
+      ],
+      "xor": [
+        1
+      ],
+      "count": 2,
+      "ids": [
+        4,
+        8
+      ],
+      "conflicts": [
+        "00",
+        "11"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "1"
+    },
+    {
+      "p": 0,
+      "q": 0,
+      "kind": "separate",
+      "pairs": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "xor": [
+        0,
+        1
+      ],
+      "count": 4,
+      "ids": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "conflicts": [],
+      "x": "free",
+      "y": "free",
+      "z": "free"
+    },
+    {
+      "p": 0,
+      "q": 1,
+      "kind": "same",
+      "pairs": [
+        "01",
+        "10"
+      ],
+      "xor": [
+        1
+      ],
+      "count": 2,
+      "ids": [
+        1,
+        13
+      ],
+      "conflicts": [
+        "00",
+        "11"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "1"
+    },
+    {
+      "p": 0,
+      "q": 1,
+      "kind": "crossed",
+      "pairs": [
+        "00",
+        "11"
+      ],
+      "xor": [
+        0
+      ],
+      "count": 2,
+      "ids": [
+        5,
+        9
+      ],
+      "conflicts": [
+        "01",
+        "10"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "0"
+    },
+    {
+      "p": 0,
+      "q": 1,
+      "kind": "separate",
+      "pairs": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "xor": [
+        0,
+        1
+      ],
+      "count": 4,
+      "ids": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "conflicts": [],
+      "x": "free",
+      "y": "free",
+      "z": "free"
+    },
+    {
+      "p": 1,
+      "q": 0,
+      "kind": "same",
+      "pairs": [
+        "01",
+        "10"
+      ],
+      "xor": [
+        1
+      ],
+      "count": 2,
+      "ids": [
+        2,
+        14
+      ],
+      "conflicts": [
+        "00",
+        "11"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "1"
+    },
+    {
+      "p": 1,
+      "q": 0,
+      "kind": "crossed",
+      "pairs": [
+        "00",
+        "11"
+      ],
+      "xor": [
+        0
+      ],
+      "count": 2,
+      "ids": [
+        6,
+        10
+      ],
+      "conflicts": [
+        "01",
+        "10"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "0"
+    },
+    {
+      "p": 1,
+      "q": 0,
+      "kind": "separate",
+      "pairs": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "xor": [
+        0,
+        1
+      ],
+      "count": 4,
+      "ids": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "conflicts": [],
+      "x": "free",
+      "y": "free",
+      "z": "free"
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "kind": "same",
+      "pairs": [
+        "00",
+        "11"
+      ],
+      "xor": [
+        0
+      ],
+      "count": 2,
+      "ids": [
+        3,
+        15
+      ],
+      "conflicts": [
+        "01",
+        "10"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "0"
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "kind": "crossed",
+      "pairs": [
+        "01",
+        "10"
+      ],
+      "xor": [
+        1
+      ],
+      "count": 2,
+      "ids": [
+        7,
+        11
+      ],
+      "conflicts": [
+        "00",
+        "11"
+      ],
+      "x": "free",
+      "y": "free",
+      "z": "1"
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "kind": "separate",
+      "pairs": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "xor": [
+        0,
+        1
+      ],
+      "count": 4,
+      "ids": [
+        3,
+        7,
+        11,
+        15
+      ],
+      "conflicts": [],
+      "x": "free",
+      "y": "free",
+      "z": "free"
+    }
+  ],
+  "pins": {
+    "leftZero": [
+      0,
+      4
+    ],
+    "rightOne": [
+      4,
+      12
+    ],
+    "pins": [
+      4
+    ],
+    "incompatible": [],
+    "compatible": [
+      4
+    ]
+  },
+  "relations": [
+    {
+      "A": 0,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 1,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 2,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 3,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 4,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 5,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 6,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 7,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 8,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 9,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 10,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 11,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 12,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 13,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 14,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 0,
+      "B": 15,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 1,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 1,
+      "B": 1,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 1,
+      "B": 2,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 1,
+      "B": 3,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 4,
+      "joint": 0,
+      "separate": 1,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "0"
+    },
+    {
+      "A": 1,
+      "B": 5,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 1,
+      "B": 6,
+      "joint": 2,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 7,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 8,
+      "joint": 0,
+      "separate": 2,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "1"
+    },
+    {
+      "A": 1,
+      "B": 9,
+      "joint": 1,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 10,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 1,
+      "B": 11,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 12,
+      "joint": 0,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 13,
+      "joint": 1,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 14,
+      "joint": 2,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 1,
+      "B": 15,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 2,
+      "B": 1,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 2,
+      "B": 2,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 2,
+      "B": 3,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 4,
+      "joint": 0,
+      "separate": 4,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "1"
+    },
+    {
+      "A": 2,
+      "B": 5,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 2,
+      "B": 6,
+      "joint": 8,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 7,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 8,
+      "joint": 0,
+      "separate": 8,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "0"
+    },
+    {
+      "A": 2,
+      "B": 9,
+      "joint": 4,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 10,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 2,
+      "B": 11,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 12,
+      "joint": 0,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 13,
+      "joint": 4,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 14,
+      "joint": 8,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 2,
+      "B": 15,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 3,
+      "B": 1,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 2,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 3,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 4,
+      "joint": 0,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 6,
+      "joint": 10,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 7,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 8,
+      "joint": 0,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 9,
+      "joint": 5,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 11,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 12,
+      "joint": 0,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 13,
+      "joint": 5,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 14,
+      "joint": 10,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 3,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 4,
+      "B": 1,
+      "joint": 0,
+      "separate": 1,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "0"
+    },
+    {
+      "A": 4,
+      "B": 2,
+      "joint": 0,
+      "separate": 2,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "1"
+    },
+    {
+      "A": 4,
+      "B": 3,
+      "joint": 0,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 4,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 4,
+      "B": 5,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 4,
+      "B": 6,
+      "joint": 1,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 7,
+      "joint": 1,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 8,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 4,
+      "B": 9,
+      "joint": 2,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 10,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 4,
+      "B": 11,
+      "joint": 2,
+      "separate": 3,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 12,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 13,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 14,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 4,
+      "B": 15,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 5,
+      "B": 1,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 5,
+      "B": 2,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 5,
+      "B": 3,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 4,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 5,
+      "B": 5,
+      "joint": 1,
+      "separate": 1,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 5,
+      "B": 6,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 7,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 8,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 5,
+      "B": 9,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 10,
+      "joint": 2,
+      "separate": 2,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0,
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 5,
+      "B": 11,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 12,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 13,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 14,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 5,
+      "B": 15,
+      "joint": 3,
+      "separate": 3,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 6,
+      "B": 1,
+      "joint": 4,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 2,
+      "joint": 8,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 3,
+      "joint": 12,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 4,
+      "joint": 1,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 6,
+      "joint": 9,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 7,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 8,
+      "joint": 2,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 9,
+      "joint": 6,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 11,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 12,
+      "joint": 3,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 13,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 14,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 6,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 7,
+      "B": 1,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 2,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 3,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 4,
+      "joint": 1,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 6,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 7,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 8,
+      "joint": 2,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 9,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 11,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 12,
+      "joint": 3,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 13,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 14,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 7,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 8,
+      "B": 1,
+      "joint": 0,
+      "separate": 4,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "1"
+    },
+    {
+      "A": 8,
+      "B": 2,
+      "joint": 0,
+      "separate": 8,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "0"
+    },
+    {
+      "A": 8,
+      "B": 3,
+      "joint": 0,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 4,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 8,
+      "B": 5,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 8,
+      "B": 6,
+      "joint": 4,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 7,
+      "joint": 4,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 8,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 8,
+      "B": 9,
+      "joint": 8,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 10,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 8,
+      "B": 11,
+      "joint": 8,
+      "separate": 12,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 12,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 13,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 14,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 8,
+      "B": 15,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 9,
+      "B": 1,
+      "joint": 1,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 2,
+      "joint": 2,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 3,
+      "joint": 3,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 4,
+      "joint": 4,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 6,
+      "joint": 6,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 7,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 8,
+      "joint": 8,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 9,
+      "joint": 9,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 11,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 12,
+      "joint": 12,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 13,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 14,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 9,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 10,
+      "B": 1,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 10,
+      "B": 2,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 10,
+      "B": 3,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 4,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 10,
+      "B": 5,
+      "joint": 4,
+      "separate": 4,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "1"
+    },
+    {
+      "A": 10,
+      "B": 6,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 7,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 8,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 10,
+      "B": 9,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 10,
+      "joint": 8,
+      "separate": 8,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "0"
+    },
+    {
+      "A": 10,
+      "B": 11,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 12,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 13,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 14,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 10,
+      "B": 15,
+      "joint": 12,
+      "separate": 12,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 11,
+      "B": 1,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 2,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 3,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 4,
+      "joint": 4,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 6,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 7,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 8,
+      "joint": 8,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 9,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 11,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 12,
+      "joint": 12,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 13,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 14,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 11,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 12,
+      "B": 1,
+      "joint": 0,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 2,
+      "joint": 0,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 3,
+      "joint": 0,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 4,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 6,
+      "joint": 5,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 7,
+      "joint": 5,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 8,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 9,
+      "joint": 10,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 11,
+      "joint": 10,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 12,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 13,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 14,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 12,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 13,
+      "B": 1,
+      "joint": 1,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 2,
+      "joint": 2,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 3,
+      "joint": 3,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 4,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 6,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 7,
+      "joint": 7,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 8,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 9,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 11,
+      "joint": 11,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 12,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 13,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 14,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 13,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 14,
+      "B": 1,
+      "joint": 4,
+      "separate": 5,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "1",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 2,
+      "joint": 8,
+      "separate": 10,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "0",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 3,
+      "joint": 12,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 4,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 6,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 7,
+      "joint": 13,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 8,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 9,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 11,
+      "joint": 14,
+      "separate": 15,
+      "exact": false,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 12,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 13,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 14,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 14,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 0,
+      "joint": 0,
+      "separate": 0,
+      "exact": true,
+      "boundary": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "z": "infeasible",
+      "zSeparate": "infeasible"
+    },
+    {
+      "A": 15,
+      "B": 1,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 2,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 3,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 4,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 5,
+      "joint": 5,
+      "separate": 5,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 6,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 7,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 8,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 9,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 10,
+      "joint": 10,
+      "separate": 10,
+      "exact": true,
+      "boundary": [
+        [],
+        [
+          0,
+          1
+        ],
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 11,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 12,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 13,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 14,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    },
+    {
+      "A": 15,
+      "B": 15,
+      "joint": 15,
+      "separate": 15,
+      "exact": true,
+      "boundary": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z": "free",
+      "zSeparate": "free"
+    }
+  ],
+  "doubled": [
+    {
+      "h": 0,
+      "k": 0,
+      "p": 0,
+      "q": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "twin": 12
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 0,
+      "q": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "twin": 13
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 1,
+      "q": 0,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "twin": 14
+    },
+    {
+      "h": 0,
+      "k": 0,
+      "p": 1,
+      "q": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "twin": 15
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 0,
+      "q": 0,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "twin": 8
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 0,
+      "q": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "twin": 9
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 1,
+      "q": 0,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "twin": 10
+    },
+    {
+      "h": 0,
+      "k": 1,
+      "p": 1,
+      "q": 1,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "twin": 11
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 0,
+      "q": 0,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "twin": 4
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 0,
+      "q": 1,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "twin": 5
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 1,
+      "q": 0,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "twin": 6
+    },
+    {
+      "h": 1,
+      "k": 0,
+      "p": 1,
+      "q": 1,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "twin": 7
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 0,
+      "q": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "twin": 0
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 0,
+      "q": 1,
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "twin": 1
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 1,
+      "q": 0,
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "twin": 2
+    },
+    {
+      "h": 1,
+      "k": 1,
+      "p": 1,
+      "q": 1,
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "twin": 3
+    }
+  ],
+  "linked": [
+    [
+      6,
+      6,
+      9
+    ],
+    [
+      6,
+      9,
+      6
+    ],
+    [
+      9,
+      6,
+      6
+    ],
+    [
+      9,
+      9,
+      9
+    ]
+  ],
+  "summary": {
+    "exact": 162,
+    "enlarged": 94,
+    "incompatible": 18,
+    "newlyForced": 36
+  }
+}
