@@ -1,4 +1,8 @@
-# Hidden history · Obelisk 01
+# Hidden history · Obelisk 01–02
+
+**New in [Report 02](02/README.md)** · [PDF](02/Report-02.pdf) · [Interactive atlas](02/atlas/index.html) · [Proof of sharp gate counts](02/STABILITY.md) · [Replay](02/replay.sh). For the latest experiment start in the 02 directory.
+
+## Report 01
 
 **What survives a return?** Two preparations give the same display, the same replay probability, the same variance coordinates and the same Bayesian cycle. One earlier reading makes feedback improve the probability of a one by 1/12 under the first law and reduce it by 1/12 under the second, relative to an independent gate with the same opening rate. The missing association is measurable.
 

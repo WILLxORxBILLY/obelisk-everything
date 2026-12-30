@@ -1,0 +1,34 @@
+# Research ledger · 02
+
+This installment continues [d412c18](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d412c188ebbf05616f29aebd6e2b5ac403a3c130) and [c74024b](https://github.com/WILLxORxBILLY/obelisk-everything/commit/c74024b8a0eddb84790939ca2e4752069780094c). The [first increment](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d75782c440fa0a946f8f545b700b55d2266d6fb7) isolates the design and native controls. The earlier [grounding ledger](../LEDGER.md) and [receipts](../checks/sources.log) identify the recovered December sources and the register. New supplied experiments in section 02 are reconstructions and mathematical deductions. No later experiment is attributed to a recovered conversation.
+
+## Updated lane checks
+
+* [Blueprint](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0684b044db2d5810d23b7acfbcd871ebbc23e065/new/blueprint-memory/graph/OBSERVABLE.md) proves the target-specific finite rank and ratio tests. Use them as the finite comparator. Here iterated likelihood closure supplies the infinite controlled menu and moving-cut weights determine stability.
+* [Entropy](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2fcae083999bebdb43c15e7b3137de775f6842e1/new/entropy-geometric-frontier-20261228/reciprocal/Runs.md) treats success runs, bounded actuator memory, the seven active directions and the record-sign conditional product. The present receipt measures sign recovery after actual actions. The independent redrawing product and the success detector have different interfaces. The live drift and kind-count results do not select the arrival process used here.
+* [Integration](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4fff82e8979a6f1e151e665151b0a32fcacb18b5/new/integration/report-01/04-coupling.md) advances coherent copy coupling. [Fork](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5eedd3697831449778f360eebde9d246859c99ae/new/fork-beal/after/atlas/ORDER.md) treats finite ambiguity on a formula promise. [Open exploration](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5ccb5da28e06079c69f034a935be4d7ea3555c59/new/open-exploration-20261228/finster/residual/analytic/README.md) refines a spectral penalty. No quantum capacity, complexity cap or pole criterion transfers to this classical finite panel.
+
+## Statements and evidence
+
+| Written result | Decisive control | Independent scope |
+|---|---|---|
+| A1–A3 · finite support design, rectangular obstruction, all four-past static budgets | Omission witnesses and transfer triples | [LP](design.py), [witness tests](checks/sharp.py), [static enumeration](checks/closure.py) |
+| A4 · sharp dynamic maximum norm for all retentions and horizons | 127 nonempty settings menus, three horizons, seven laws | [Python](gates.py) and [Rust](checks/menus.rs) certify sampled maximum and sum. [Lean](proof/Feedback.lean) proves algebraic bounds and witnesses. |
+| §§1–4 · invisible cycles, minimal prediction and Markov closure | 4, 7, 6 classes for product under the three regimes. Persistent masks defeat identical adjacent pairs. | Exact [word spans, partitions and histories](process.py), [conditional Force](native/Collision.obl) and [turns](native/Rotor.obl) |
+| §3 · exact clocked observer memory | 300 switch records after six steps, versus 14 product records at the same time | [Integer belief enumeration](checks/memory.py) for five menus across seven laws through tick 12 |
+| §§5–7 · adjoint, sharp service retention and parity | Erasing parity destroys an inverse even if match and visitor remain. All flags leave distortion unchanged. | [Service truth table](native/Loop.obl), [binary receipts](checks/receipts.py), [Lean cumulative XOR](proof/Feedback.lean) |
+| §§8–9 · seven-cycle installation, projected returns, sign geometry | Eight-label schedule needs 19 high-precision settings at lag six with parity. Gate bins return while the next law differs. | [Cover](data/eight.csv), [coordinate data](data/geometry.csv), [atlas](atlas/index.html) |
+
+The 24 stated native judgements pass, and the adapted Lean files check 32 declarations including profile checks. Thirteen additional Lean results cover specified algebra and operations. This is partial formalization. General minimax, closure, entropy, and dynamical theorems have manuscript proofs. The browser compares model arrays, while human inspection checks the rendered views. Data and source indices are in the [replay guide](README.md).
+
+## Open boundary
+
+The arrival law, private controls, mismatch policy, pulse schedule and phase advance are explicit inputs. Perfect hardware and fair fresh visitors make the category sequence independent of the starting pair. A hidden faulty phase can destroy this independence. Tight rates and receipt requirements uniform over bounded faulty machines remain open. For larger rectangular tables A1 is a finite prescription and A2 gives a many-column reduction. No general small closed formula for every intermediate rectangle is asserted.
+
+## Publication cross-check
+
+A final refresh during the offline rebuild found five later heads. These references add context to the snapshot above.
+
+* The entropy [renewal clock](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0796945041caf01bee4f89462cd40333dda00299/new/entropy-geometric-frontier-20261228/reciprocal/Wait.lean) starts a new held name after a terminating guest. Its off-diagonal name transition has mass $p_i p_j$. The [conditional redraw](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0796945041caf01bee4f89462cd40333dda00299/new/entropy-geometric-frontier-20261228/reciprocal/Redraw.lean) uses the induced table. Here the held name stays fixed across attempts, including after success. Neither occupation weights nor redraw powers replace the sign-channel multiplier.
+* The Blueprint [integer lifting proof](https://github.com/WILLxORxBILLY/obelisk-everything/blob/afdf646838a887b51d47c240601bdad01da5d24e/new/blueprint-memory/INTEGER.md) treats unrestricted integer tables on a split graph. Our small perturbations assume real masses. Integer parity and constrained separate marginals require their own feasibility tests.
+* The integration [record comparison](https://github.com/WILLxORxBILLY/obelisk-everything/blob/52202beef01b79e2db44a29fa5e2c83eea4bf578/new/integration/report-01/06-records.md) explicitly excludes calling an earlier sign after overwrite. That access is a declared control here. The newer [Fork report](https://github.com/WILLxORxBILLY/obelisk-everything/blob/181ae2f6f4c5568341ea431d14fc28d2ac8b4510/new/fork-beal/after/atlas/REPORT.md) and [residual atlas](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e14235dcdc3d927d013dac659388f91088f35c56/new/open-exploration-20261228/finster/residual/atlas/README.md) retain their own promise and spectral domains.

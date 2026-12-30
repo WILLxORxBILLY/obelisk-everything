@@ -66,6 +66,20 @@ For at least four stops all singletons achieve 2. The three pairs alone miss the
 
 Thus the minimum count **falls** from seven to four when the optimum itself worsens. Counting settings without stating the target precision can conceal the loss.
 
+### Every static budget
+
+In fact the entire optimal frontier is as follows. Fewer than three settings always fail.
+
+| Stops | Three settings | Four through six | Seven |
+|---:|---:|---:|---:|
+| 2 | $3/2$ | $3/2$ | 1 |
+| 3 | $7/4$ | $7/4$ | $3/2$ |
+| 4 | $9/4$ | 2 | 2 |
+| 5 | $5/2$ | 2 | 2 |
+| 6 or more | 3 | 2 | 2 |
+
+**Proof.** For $UVZ$ normalize the maximum error to 1. Each pair-coordinate row across stops is independently zero-sum with absolute sum at most 1. It is a convex combination of half differences of unit vectors by matching its positive and negative masses, using opposite pairs for any slack. The convex TV attains its maximum at a triple of such transfers. Draw one edge per transfer on the stops, allowing repetition. At a stop of positive degree $j$ the column contributes $\max(1/2,j/4)$ by the formula for $h$. Summing gives $3/2$ plus one quarter of the number of degree-one stops. Six endpoints, degree at most three, give maxima $0,1,3,4,6$ for the five rows. Attain them by three parallel edges, a doubled edge with a pendant edge, a three-star, a two-edge path plus an isolated edge, and three disjoint edges respectively. Every other triple costs at least 3 by the witnesses above. For three stops the omitted-cut witnesses force at least $7/4$ until all seven are available. The remaining entries follow from A2 and the singleton construction.
+
 <!-- page -->
 
 ## A4. Dynamic design theorem

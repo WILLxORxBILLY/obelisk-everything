@@ -88,3 +88,25 @@ theorem loss : serve false true true = serve true true true := rfl
 #print axioms receipt
 #print axioms loss
 end Service
+
+namespace Service
+
+def parity : List Bool → Bool
+  | [] => false
+  | b :: bs => xor b (parity bs)
+
+theorem cumulative (moves : List Bool) (k : Bool) :
+    moves.foldl xor k = xor k (parity moves) := by
+  induction moves generalizing k with
+  | nil => cases k <;> rfl
+  | cons a l ih =>
+    rw [List.foldl_cons, ih, parity]
+    cases a <;> cases k <;> cases parity l <;> rfl
+
+theorem restored (moves : List Bool) (k : Bool) :
+    xor (moves.foldl xor k) (parity moves) = k := by
+  rw [cumulative]
+  cases k <;> cases parity moves <;> rfl
+#print axioms cumulative
+#print axioms restored
+end Service

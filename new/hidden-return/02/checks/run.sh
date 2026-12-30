@@ -10,3 +10,6 @@ rustc -D warnings -C overflow-checks=yes -O checks/menus.rs -o "$1/menus"
 "$1/menus"
 python3 design.py
 python3 process.py
+python3 checks/receipts.py
+python3 checks/closure.py
+python3 checks/memory.py

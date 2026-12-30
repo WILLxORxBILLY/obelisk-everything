@@ -40,3 +40,7 @@ I used the [breakthrough reading map](../../5-conversations/20261223-drive-recov
 | 01F | No universal autonomous choice, time reversal, first-shell crossing or equivalence of D with arbitrary transition loss. | Explicit counterexamples in [§§4–5](REPORT-01.md) and [geometry CSV](data/geometry.csv). |
 
 Theorems 1–4 are derivations in this edition. Classical lumpability, conditional expectations, graph incidence, cycle decomposition and vertex arboricity are established mathematical tools. No claim of external literature priority. The remaining design problem is to find a minimum stable family of separately readable gates when four or more pasts can feed a stop. A square of codes already conceals a nonzero table perturbation. The next test is to separate purely local rectangle obstructions from global row constraints at a specified distortion bound.
+
+## Second installment
+
+[Report 02 research ledger](02/LEDGER.md) records the updated branch snapshots, dynamic closure results, separate-gate frontier and receipt theorem. [New visual index](02/README.md).

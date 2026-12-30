@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 02 · Memory in motion</title>
+<style>
+:root{--ink:#152f42;--teal:#00766c;--red:#b84421;--violet:#694797;--line:#d1dcd9;--muted:#475e6a}
+*{box-sizing:border-box}body{margin:0;background:#f0f3ef;color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header,main,nav>div{width:min(1140px,96%);margin:auto}header{padding:32px 8px 16px}
+h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal clamp(29px,4.4vw,52px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:28px}
+h3,.tag,summary{font:700 12px/1.55 system-ui;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+header p,section p{color:var(--muted);max-width:85ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+section{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;margin:0 0 16px}
+nav{background:var(--ink);color:white;padding:12px 0;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #19334318;margin-bottom:17px}
+nav .row{gap:7px}#tick{width:160px;flex:1;accent-color:#f1be69}#stamp{color:#ffdc94;min-width:62px;font:bold 14px monospace}
+nav span{font-size:13px}button,select{background:white;color:var(--ink);border:1px solid #aabdbd;border-radius:6px;padding:7px 10px;font:600 14px system-ui;max-width:100%;cursor:pointer}
+button.on,button:hover{background:var(--teal);border-color:var(--teal);color:white}nav button{padding:6px 10px}#play{width:68px}
+label{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}.options{margin:0 0 12px;align-items:end}
+svg{width:100%;height:auto;display:block;overflow:visible;font:13px system-ui,sans-serif;color:var(--ink)}svg text{fill:currentColor}
+.key{font-size:13px;color:var(--muted);margin-top:10px}.t{color:var(--teal)}.r{color:var(--red)}.v{color:var(--violet)}.hot{background:#fbe9dd;color:#993715}
+.kpi{background:#e7f2ee;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.kpi b{font:600 16px ui-monospace,monospace}.n{font:600 14px ui-monospace,monospace}
+#cuts button{min-width:40px}#cuts{gap:6px}.presets{margin:12px 0}.presets button{font-size:13px}
+#geo{touch-action:none;cursor:grab}summary{cursor:pointer}details{margin-top:15px}.legend{font-size:13px;letter-spacing:.015em}
+footer{font-size:13px;color:var(--muted);padding:6px 0 28px}.track{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}section{padding:15px}nav .row{gap:5px}#tick{min-width:60px}nav span{font-size:12px}header{padding:22px 6px 10px}#live{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Hidden return &nbsp; · &nbsp; Experiment 02</div>
+<h1>How long does a hidden past last?</h1>
+<p>A three-step turn can reveal a correlation the first two readings miss. Watch a fresh visitor erase part of it, or use a saved bit to change the next response.</p>
+<div class="row options">
+<label>Initial parity contrast c<select id="c"><option>1</option><option>-1</option><option>1/2</option><option>-1/2</option><option>0</option></select></label>
+<label>Retention ρ per dispatch<select id="rho"><option value="1">1 · no reset</option><option value="293/294">293/294 · blind optimum</option><option selected>3/4</option><option>2/3</option><option>1/2</option><option>1/4</option><option value="0">0 · full reset</option></select></label>
+<label>After the first read<select id="pulse"><option value="0">Hold</option><option value="1">Flip if U₀ = 1</option></select></label>
+<label>Displayed gate g<select id="gate"><option>U</option><option selected>V</option><option>Z</option><option>a</option><option>b</option><option>c</option><option>d</option></select></label>
+<label>Witness history<select id="route"><option value="0">Most likely</option><option value="1">Alternative if possible</option></select></label>
+</div>
+</header>
+<nav><div class="row"><button id="play">Play</button><button id="prev" aria-label="Previous tick">−</button><span id="stamp">t = 1</span>
+<input type="range" id="tick" min="0" max="6" step="1" value="1" aria-label="Time"><button id="next" aria-label="Next tick">+</button>
+<button id="reverse">Forward →</button><span id="live"></span></div></nav>
+<main><div class="grid">
+<section><h3>01 &nbsp; / &nbsp; Hidden transitions</h3><h2 id="dir">Forward law</h2>
+<p>Each node is UV · K. Its badge reads gK. A gold line follows one admitted history consistent with both readings.</p>
+<div id="graph"></div>
+<p class="key" id="graphkey"></p><div id="path" class="kpi"></div>
+</section>
+<section><h3>02 &nbsp; / &nbsp; One observed history</h3><h2>Predict, then look back</h2>
+<p>Read U₀ = 1 and K₆ = 1 on the same run. The forecast uses just the first reading. Smoothing uses both.</p>
+<div class="legend"><b class="t">● Forecast</b> &nbsp; <b class="v">● Smoothed</b> &nbsp; <b class="r">┈ Backward likelihood on path</b></div>
+<div id="post"></div><div id="postkey" class="kpi"></div>
+<div class="track"><h3>Posterior state mass &nbsp; / &nbsp; pale 0 to dark 1</h3><div id="heat"></div><h3>Uncertainty in bits · binary entropy of K</h3><div id="uncertain"></div></div>
+</section></div>
+<div class="grid"><section><h3>03 &nbsp; / &nbsp; Intervention on fresh runs</h3><h2>Same input, different word</h2>
+<p>Unconditioned P(gK = 1) measured just before each dispatch. A pulse changes K at tick 0 after the first reading. Both tracks use the same reset law.</p>
+<div class="legend"><b class="t">● Hold</b> &nbsp; <b class="r">● Pulse U₀</b></div><div id="tracks"></div>
+<div id="impact" class="kpi"></div><div class="track">
+<h3>Invisible circulation &nbsp; / &nbsp; selected law minus opposite sign</h3><div id="flow"></div>
+<p class="key">Each row and column sums to zero. Gold marks the witness. Teal is positive mass, vermilion negative. The border marks rows selected by g.</p></div>
+</section><section>
+<h3>04 &nbsp; / &nbsp; Separate gates on fresh runs</h3><h2>Can the reader recover the table?</h2>
+<p id="panelnote">Passive calibration with the pulse off. Gates on separate copies give individual laws of (g,K). Each gate is available from tick 0 to the cursor.</p>
+<label class="presets">Extra receipt for calibration only<select id="receipt"><option value="none">No receipt</option><option value="flags">All service success flags</option><option value="parity">Running parity of moves</option></select></label>
+<div id="cuts" class="row"></div>
+<div class="row presets"><button data-set="UV">Miss Z</button><button data-set="U">One moving cut</button><button data-set="UVZ">Instant repair</button><button data-set="UVZabcd">All cuts</button></div>
+<div id="cost" class="kpi"></div>
+<div id="signal"></div><p class="key">Dot radius above baseline shows TV between opposite signs under passive calibration with the chosen receipt. Green marks installed gates. The ring follows the display selector. The identification test and distortion above refer to all compatible tables under passive calibration. Select “Miss Z” at tick 0, then advance one step.</p>
+<div id="precision"></div></section></div>
+<div class="grid"><section><h3>05 &nbsp; / &nbsp; Loss under erased receipts</h3><h2>Which information survives?</h2>
+<p>TV compares the two initial signs at equal |c|. Conditional entropy is in bits. Both curves use the unconditioned ensembles.</p>
+<div class="legend"><b class="t">● Table TV</b> &nbsp; <b class="v">● H(K | A)</b> &nbsp; <b class="r">┈ Reversal error without receipt</b></div>
+<div id="loss"></div><div id="losskey" class="kpi"></div>
+<div class="track"><h3>Predictive states &nbsp; / &nbsp; complete eight-state model</h3><div id="memory"></div>
+<p class="key">The product interface reads V·K. The pair interface reads both V and K. Switch reads K and can request a U-controlled turn at any tick.</p></div>
+<div class="track"><h3>Observer records · independent start c = 0</h3><p class="key">The observer knows the tick and sees only its own transcript. Below, height measures log₂ of the exact number of distinguishable predictions. The gold cursor follows the first six dispatches.</p>
+<div class="legend"><b class="t">● Product</b> &nbsp; <b class="v">● Switch</b></div><div id="observer"></div><div class="kpi" id="needed"></div></div></section>
+<section><h3>06 &nbsp; / &nbsp; Comparison geometry</h3><h2>One measured meridian</h2>
+<p>Use the signed question (−1)<sup>gK</sup> conditioned on A. Each dot is one tick. Gold follows the clock. Segments only connect the measurements.</p>
+<div class="row"><button id="cell" class="on">Cone and cylinder</button><button id="fold">Folded hemisphere</button></div>
+<div id="geo"></div><div class="row"><label>View angle<input type="range" id="angle" min="-180" max="180" value="32"></label><label>Elevation<input type="range" id="el" min="0" max="85" value="23"></label></div>
+<div id="coords" class="kpi"></div><p id="caption" class="key"></p><div class="track"><h3>Comparison defect by past</h3><p class="key">The residual 1 − m² measures lost signed information on each past. Exactly balanced fibres admit the quarter turn. The controller still needs a supplied action rule.</p><div id="defects"></div></div></section></div>
+<footer>All ticks, arrival choices and weights are supplied. A = UV rotates to (V, U ⊕ V). Z = U ⊕ V. The singleton gates a, b, c, d select 00, 01, 10, 11. The atlas carries its exact menu and coordinate tables offline. Animation is a playback clock.</footer>
+</main>
+<script>
+const historyCounts=MEMORY_DATA,exact=EXACT_DATA, menus=MENU_DATA;
+const $=s=>document.getElementById(s), Q=s=>{let [a,b=1]=String(s).split('/');return a/b},
+G='UVZabcd',masks=[12,10,6,1,2,4,8],bit=(i,a)=>(masks[i]>>a)&1,
+turn=a=>[0,3,1,2][a], seq=n=>Array.from({length:n},(_,i)=>i), ticks=seq(7), states=seq(8),cuts=seq(7),
+sum=a=>a.reduce((x,y)=>x+y,0), norm=a=>a.map(v=>v/sum(a)), dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),
+ink='#152f42',teal='#00766c',red='#b84421',purple='#694797',gold='#e4a02f',pale='#d1dcd9',
+tag=(x,y,s,color=ink,a='middle',sz=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+color+';font-size:'+sz+'px">'+s+'</text>',
+line=(x,y,u,v,c,w=1,more='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" '+more+'/>',
+circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>',
+rect=(x,y,w,h,c,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" '+attr+'/>',
+svg=(id,h,s)=>$(id).innerHTML='<svg viewBox="0 0 480 '+h+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>',
+fmt=x=>Math.abs(x)<1e-10?'0':(+x.toFixed(4)).toString(), name=x=>['00','01','10','11'][x>>1]+' · '+(x%2),
+probK=a=>sum(a.filter((_,i)=>i%2)), disp=(a,g)=>sum(a.filter((_,i)=>(i%2)*bit(g,i>>1))),
+entropy=q=>(q===1||!q)?0:-q*Math.log2(q)-(1-q)*Math.log2(1-q);
+let t=1,c,p,A,g,flip=false,fold=false,playing=null,menu='UV',row,route,model;
+function run(z,pulse){
+ let law=[states.map(x=>(1+z*(-1)**((x>>2)+(x>>1&1)+(x&1)))/8)],M=[],B=[states.map(x=>x%2)],F=[norm(law[0].map((v,x)=>x<4?0:v))];
+ for(let i=0;i<6;i++){
+  let P=states.map(x=>states.map(y=>turn(x>>1)===(y>>1)?(1-p)/2+p*(((x&1)^((i===0&&pulse)?x>>2:0))===(y&1)):0));
+  M.push(P);for(let q of [law,F])q.push(states.map(y=>sum(q[i].map((v,x)=>v*P[x][y]))))
+ }
+ for(let i=5;i>=0;i--)B.unshift(M[i].map(r=>dot(r,B[0])));
+ let S=F.map((r,i)=>norm(r.map((v,x)=>v*B[i][x])));
+ return {law,M,B,F,S}
+}
+function paths(m){
+ let arr=[];
+ function add(xs,q){let x=xs.at(-1),j=xs.length-1;
+  if(j===6){if(x%2)arr.push([xs,q]);return}
+  m.M[j][x].forEach((v,y)=>{if(v)add(xs.concat(y),q*v)})
+ }
+ m.F[0].forEach((v,x)=>{if(v)add([x],v)});
+ arr.sort((a,b)=>b[1]-a[1]);return arr
+}
+function plot(id,series,cols,h=175,dash=[],max=1){
+ const X=i=>40+69*i,Y=q=>h-28-(h-45)*q/max;
+ let s=rect(X(t)-10,7,20,h-26,'#fff0d3');
+ for(let q of [0,max/2,max])s+=line(38,Y(q),463,Y(q),pale)+tag(32,Y(q)+4,fmt(q),ink,'end',12);
+ ticks.forEach(i=>s+=tag(X(i),h-6,i,i===t?red:ink));
+ series.forEach((a,j)=>a.forEach((q,i)=>{
+ if(q==null)return;
+ if(i&&a[i-1]!=null)s+=line(X(i-1),Y(a[i-1]),X(i),Y(q),cols[j],2.3,dash.includes(j)?'stroke-dasharray="5 4"':'');
+ s+=circ(X(i),Y(q),i===t?5:3.4,cols[j],'stroke="white" stroke-width="1"')
+ }));svg(id,h,s)
+}
+function graph(){
+ let {F,S,M,B}=model,i=flip?Math.max(0,t-1):Math.min(5,t),j=i+1,L=flip?j:i,R=flip?i:j,Y=x=>45+41*x;
+ const hi=route[L],lo=route[R],W=(a,b)=>flip?(F[j][a]?F[i][b]*M[i][b][a]/F[j][a]:0):M[i][a][b];
+ let s=tag(67,16,'t = '+L+(L===t?'  •':''))+tag(413,16,'t = '+R+(R===t?'  •':''))+tag(240,16,flip?'Bayes reverse →':'Dispatch →',teal);
+ function edge(a,b,hot){
+   let w=W(a,b);if(!w)return '';
+   let path='M125 '+Y(a)+' C204 '+Y(a)+' 276 '+Y(b)+' 355 '+Y(b);
+   let d='<path d="'+path+'" fill="none" stroke="'+(hot?gold:flip?purple:teal)+'" stroke-width="'+(1+4*w)+'" opacity="'+(hot?1:.38)+'"/>';
+   if(hot&&playing)d+='<circle r="5" fill="'+ink+'"><animateMotion dur="1.1s" path="'+path+'" fill="freeze"/></circle>';
+   return d
+ }
+ states.forEach(a=>states.forEach(b=>s+=edge(a,b,false)));s+=edge(hi,lo,true);
+ for(let [x,k] of [[10,L],[355,R]])for(let a of states){
+  let hot=route[k]===a, badge=(a%2)*bit(g,a>>1);
+  s+=rect(x,Y(a)-15,115,31,hot?'#ffe5af':S[k][a]?'#e0f0ec':'#edf0ef',k===t&&hot?'stroke="#b84421" stroke-width="2"':'');
+  s+=tag(x+37,Y(a)+5,name(a),ink,'middle',15)+circ(x+94,Y(a),11,badge?teal:'white')+tag(x+94,Y(a)+4,badge,badge?'white':ink);
+ }
+ svg('graph',357,s);
+ $('dir').textContent=flip?'Backward conditional':'Forward transition';
+ $('graphkey').textContent='Edge width scales with '+(flip?'P(earlier | later, U₀ = 1). Zero-mass inputs have no reverse edges.':'P(later | earlier). Green and gold nodes have positive smoothed mass.')+' Highlighted edge '+fmt(W(hi,lo))+'.';
+ $('path').innerHTML='<b>'+name(route[t])+'</b> &nbsp; '+G[g]+'K = '+bit(g,route[t]>>1)*(route[t]%2)+'<br>'+route.map((x,k)=>'<span class="'+(k===t?'hot':'')+'">'+x.toString(2).padStart(3,'0')+'</span>').join(' → ')+'<br><span class="key">Hidden UVK path · '+(i===0&&A?'U₀ pulse then service':'service only')+' on edge '+i+' → '+j+'<br>Service move bit '+((route[i]^route[j]^((i===0&&A)?route[i]>>2:0))&1)+' · the name match can remain hidden.</span>';
+ let r=ticks.map(i=>B[i][route[i]]);
+ plot('post',[F.map(probK),S.map(probK),r],[teal,purple,red],165,[2]);
+ $('postkey').innerHTML='P(K = 1) &nbsp; forecast <b>'+fmt(probK(F[t]))+'</b> &nbsp; smoothed <b id="smooth">'+row[2]+'</b>';
+ s='';for(let [offset,d,title,color] of [[0,F,'Forecast',teal],[246,S,'Smoothed',purple]]){
+ s+=tag(offset+131,12,title,color);
+ for(let k of ticks){s+=tag(offset+52+27*k,33,k,k===t?red:ink);
+ for(let x of states){let v=d[k][x],px=offset+40+27*k,py=40+22*x;
+ if(!k)s+=tag(offset+33,py+14,name(x),ink,'end',12);
+ s+=rect(px,py,24,19,'#edf0ef')+rect(px,py,24,19,color,'opacity="'+v+'"');
+ if(route[k]===x)s+=rect(px,py,24,19,'none','stroke="'+(t===k?red:gold)+'" stroke-width="2"');
+ s+='<title>'+fmt(v)+'</title>'
+ }}
+ }svg('heat',221,s)
+ s='';
+ for(let [j,d,title,color] of [[0,F,'Forecast',teal],[1,S,'Smoothed',purple]]){
+  let y=30+30*j;s+=tag(2,y+4,title,ink,'start',13);
+  for(let i of ticks){
+   let x=117+53*i,u=entropy(probK(d[i]));
+   if(!j)s+=tag(x,9,i,i===t?red:ink,'middle',11);
+   s+=rect(x-24,y-12,48,25,color,'opacity="'+u+'"')+tag(x,y+5,u.toFixed(2),u>.6?'white':ink);
+   if(i===t)s+=rect(x-24,y-12,48,25,'none','stroke="'+gold+'" stroke-width="2"')
+  }
+ }svg('uncertain',77,s)
+}
+function panel(hold,pulse,opp){
+ const d=m=>m.law.map(a=>disp(a,g)),a=d(hold),b=d(pulse);
+ plot('tracks',[a,b],[teal,red],157);
+ $('impact').innerHTML='Pulse minus hold &nbsp; <b>'+fmt(b[t]-a[t])+'</b> &nbsp; selected P('+G[g]+'K) = <b>'+fmt((A?b:a)[t])+'</b>';
+ let s=tag(65,18,'Past')+tag(200,18,'K = 0')+tag(351,18,'K = 1');
+ for(let x of states){
+ let u=x>>1,y=29+35*u,X=128+151*(x%2),v=model.law[t][x]-opp.law[t][x],color=v<0?red:teal;
+ if(x%2===0)s+=tag(65,y+21,name(x).slice(0,2),ink,'middle',15);
+ s+=rect(X,y,143,30,color,'opacity="'+(.05+2.7*Math.abs(v))+'"')+tag(X+72,y+20,(v>0?'+':'')+fmt(v),Math.abs(v)>.16?'white':ink);
+ if(bit(g,u))s+=rect(X,y,143,30,'none','stroke="'+ink+'"');
+ if(route[t]===x)s+=rect(X+2,y+2,139,26,'none','stroke="'+gold+'" stroke-width="3"')
+ }svg('flow',170,s);
+ let which=$('receipt').value,parity=which==='parity',scale=parity?'1':$('rho').value;
+ let vals=cuts.map(j=>ticks.map(k=>{
+  let q=j;
+  for(let i=0;i<k;i++)q=[1,2,0,3,5,6,4][q];
+  return Math.abs(c)*(parity?1:p**k)*(q===2?1:q>=3?.5:0)
+ }));
+ s='';ticks.forEach(i=>s+=tag(71+60*i,20,i,i===t?red:ink));cuts.forEach(j=>{
+ let y=44+j*27,installed=menu.includes(G[j]);
+ s+=tag(18,y+4,G[j],installed?teal:ink,'middle',15);
+ ticks.forEach(i=>{let v=vals[j][i],x=71+60*i;s+=circ(x,y,3+8*v,installed?teal:pale);if(j===g&&i===t)s+=circ(x,y,12,'none','stroke="'+red+'" stroke-width="2"')})
+ });svg('signal',222,s);
+ $('cuts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.classList.toggle('on',menu.includes(b.textContent))));
+ let key=i=>scale+'|'+Math.min(i,2)+'|'+menu;
+ const ks=ticks.map(k=>menus[key(k)]||'inf'),value=ks[t],v=ks.map(k=>k==='inf'?null:Q(k));
+ $('cost').className=value==='inf'?'kpi hot':'kpi';
+ $('cost').innerHTML='<b id="ratio">'+(value==='inf'?'∞':value)+'</b> &nbsp; '+(value==='inf'?'Invisible direction remains':'Sharp worst-case TV ratio')+'<br>'+menu.length+' installed · lags 0 to '+t+' · pulse off<br>Retained fraction at cursor '+(parity?'1':fmt(p**t))+(which==='flags'?' · unchanged by success flags':parity?' · exact sign undo':'');
+ s=tag(6,15,'Passive distortion by last authorized tick',teal,'start',14);
+ ticks.forEach(i=>{let x=40+67*i,h=v[i]?69*v[i]/Math.max(1,...v):69;
+ s+=rect(x-16,110-h,32,h,v[i]?(i===t?gold:teal):'#f9ded4')+tag(x,102-h,v[i]?Number(v[i].toFixed(3)):'∞',v[i]?ink:red)+tag(x,128,i,i===t?red:ink)
+ });svg('precision',134,s)
+}
+function geometry(){
+ let s='',theta=+$('angle').value*Math.PI/180,el=+$('el').value*Math.PI/180;
+ function point(r,z,b=0){let u=b+theta;return [240+145*r*Math.cos(u),157+145*((.5-z)*Math.cos(el)+r*Math.sin(u)*Math.sin(el))]}
+ function path(n,f,color,w=1){let points=seq(n+1).map(i=>f(i/n));s+='<polyline points="'+points.join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>'}
+ for(let j of seq(9)){
+ let z=j/8;
+ if(!fold)path(72,q=>point(1,z,q*Math.PI*2),'#cbd7da');
+ path(72,q=>point(fold?Math.sqrt(1-z*z):1-z,z,q*Math.PI*2),j?'#9dc9c0':teal)
+ }
+ for(let j of seq(16)){
+ let b=j*Math.PI/8;
+ if(!fold)path(1,h=>point(1,h,b),pale);
+ path(30,q=>point(fold?Math.cos(q*Math.PI/2):1-q,fold?Math.sin(q*Math.PI/2):q,b),'#a3c6c8')
+ }
+ let coords=ticks.map(i=>exact[base(i)][3+g].map(Q)),dots=coords.map(([d,u,r])=>point(Math.sqrt(fold?u:r),fold?d:1-d));
+ s+=line(...point(0,0),...point(0,1),ink,1,'stroke-dasharray="4 4"');
+ dots.forEach((q,i)=>{if(i)s+=line(...dots[i-1],...q,red,2.6);s+=circ(...q,4.5,red)});
+ let [x,y]=dots[t];s+=circ(x,y,8,gold,'stroke="'+ink+'" stroke-width="1.5"')+tag(x+15,y-10,'t '+t,ink,'start',15);
+ svg('geo',316,s);
+ s='';
+ for(let j of seq(4)){
+  const m=1-8*model.law[t][j*2+1]*bit(g,j),d=1-m*m,y=18+32*j;
+  s+=tag(1,y+4,name(j*2).slice(0,2),ink,'start',14);
+  s+=rect(34,y-10,210,20,'#e6efed')+rect(34,y-10,210*d,20,teal);
+  s+=tag(260,y+4,fmt(d),ink,'start',14)+tag(479,y+4,m===0?'Balanced':Math.abs(m)===1?'Deterministic':'Biased',m===0?purple:ink,'end',13);
+  if(j===route[t]>>1)s+=rect(34,y-10,210,20,'none','stroke="'+gold+'" stroke-width="2"')
+ }
+ svg('defects',136,s);
+ let [d,u,r]=row[3+g];$('coords').innerHTML='d = '+d+' &nbsp; U = '+u+'<br>r² = '+r+' &nbsp; s² = U';
+ $('caption').textContent=(fold?'Folded radius s = √U, height d. The hemisphere has s² + d² = 1.':'Radius r = √(d² + U), height h = 1 − d. Teal cone r = d, gray cylinder r = 1.')+' Depth d is the absolute mean sign. U here is mean conditional variance. The viewing angle is free. Coincident ticks overlap.';
+}
+function base(i){return [$('c').value,$('rho').value,A,i].join('|')}
+function draw(){
+ t=+$('tick').value;c=Q($('c').value);p=Q($('rho').value);A=+$('pulse').value;g=G.indexOf($('gate').value);
+ row=exact[base(t)];let hold=run(c,0),pulse=run(c,1);model=A?pulse:hold;
+ let candidates=paths(model);route=candidates[Math.min(candidates.length-1,+$('route').value)][0];
+ $('stamp').textContent='t = '+t+' / 6';$('live').textContent=name(route[t])+'   /   '+G[g]+'K = '+(bit(g,route[t]>>1)*(route[t]%2))+'   /   '+(A?'pulse':'hold')+'   /   ρ '+$('rho').value;
+ graph();panel(hold,pulse,run(-c,A));geometry();
+ plot('loss',[ticks.map(k=>Math.abs(c)*p**k),ticks.map(k=>entropy((1+Math.abs(c)*p**k)/2)),ticks.map(k=>(1-p**k)/2)],[teal,purple,red],199,[2]);
+ $('losskey').innerHTML='TV = '+row[0]+'<br>H = '+row[1]+' ≈ '+fmt(entropy((1+Math.abs(c)*p**t)/2))+' bits';
+ let s='';[1,2,p===1?4:p===0?6:7,8,p===0?2:8].forEach((n,i)=>{
+ let y=19+i*31;s+=tag(4,y+4,['Blind','K','Product','Pair','Switch'][i],ink,'start',14);
+ for(let j of states)s+=rect(87+43*j,y-10,38,21,j<n?teal:'#e3eae8');s+=tag(453,y+5,n,ink,'middle',15)
+ });svg('memory',158,s)
+ let curves=['product','switch'].map(k=>historyCounts[$('rho').value+'|'+k]);
+ const X=i=>40+35*i,Y=n=>156-11*Math.log2(n);
+ s=rect(X(t)-9,10,18,155,'#fff0d3');
+ for(let b of [0,3,6,9,12])s+=line(38,Y(2**b),465,Y(2**b),pale)+tag(28,Y(2**b)+4,b,ink,'end');
+ for(let i of seq(13))s+=tag(X(i),180,i,i===t?red:ink);
+ curves.forEach((a,j)=>a.forEach((n,i)=>{
+    let color=j?purple:teal;
+    if(i)s+=line(X(i-1),Y(a[i-1]),X(i),Y(n),color,2);
+    s+=circ(X(i),Y(n),i===t?5:3,color)
+ }));
+ svg('observer',190,s);
+ $('needed').innerHTML=curves.map((a,j)=>(j?'Switch':'Product')+' &nbsp; <b>'+a[t]+'</b>'+(a[t]===1?' record':' records')+' · '+Math.ceil(Math.log2(a[t]))+(a[t]===2?' bit':' bits')).join('<br>')
+
+}
+for(let a of G){let b=document.createElement('button');b.textContent=a;b.onclick=()=>{menu=[...G].filter(x=>x===a?!menu.includes(x):menu.includes(x)).join('');draw()};$('cuts').appendChild(b)}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{menu=b.dataset.set;draw()});
+document.querySelectorAll('select,input').forEach(e=>e.oninput=draw);
+function step(k){$('tick').value=(t+k+7)%7;draw()}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('reverse').onclick=()=>{flip=!flip;$('reverse').textContent=flip?'← Backward':'Forward →';draw()};
+$('play').onclick=()=>{if(playing){clearInterval(playing);playing=null}else{playing=setInterval(()=>step(flip?-1:1),1350)}
+$('play').textContent=playing?'Pause':'Play';draw()};
+for(let id of ['fold','cell'])$(id).onclick=()=>{fold=id==='fold';$('fold').classList.toggle('on',fold);$('cell').classList.toggle('on',!fold);geometry()};
+let drag;
+$('geo').onpointerdown=e=>{drag=[e.clientX,+$('angle').value];$('geo').setPointerCapture(e.pointerId)};
+$('geo').onpointermove=e=>{if(drag){$('angle').value=drag[1]+e.clientX-drag[0];geometry()}};
+$('geo').onpointerup=$('geo').onpointercancel=()=>drag=null;draw();
+</script></html>
