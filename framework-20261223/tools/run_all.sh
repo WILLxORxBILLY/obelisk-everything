@@ -38,9 +38,9 @@ echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
 # Now (Lincoln session) imports OnlyThoseTwo as a module
 out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/OnlyThoseTwo.olean" OnlyThoseTwo.lean 2>&1 && \
-      LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/Now.olean" Now.lean 2>&1 && LEAN_PATH="$WORK/olean" timeout 1800 lean Late.lean 2>&1); rc=$?
+      LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/Now.olean" Now.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/Late.olean" Late.lean 2>&1 && LEAN_PATH="$WORK/olean" timeout 1800 lean Audit22.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
-report "checks/Now.lean and Late.lean (import OnlyThoseTwo)" $rc "see output"
+report "checks/Now.lean, Late.lean, Audit22.lean (import OnlyThoseTwo)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi

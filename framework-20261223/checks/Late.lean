@@ -319,7 +319,7 @@ theorem enough_ready (ms : List M) (cov : ∀ m, m ∈ ms) (M0 : 0 < ms.length) 
     omega
   omega
 open Classical in
-/-- **Hardly ever made, for every number of acts.** Every finite frame (M meanings), every record R that a run can reach in which at least half the things are made, with s² things or more, s ≥ 26 M². One act at a time, all ready ones equally likely. Take any list G of things. Then for EVERY L the chance that something in G is made within L acts is at most |G| × 26 M² / s. The bound does not grow with L. So with chance at least 1 − |G| × 26 M² / s nothing in G is ever made. -/
+/-- **Hardly ever made, for every number of acts.** Every finite frame (M meanings), every record R that a run can reach in which at least half the things are made, with s² things or more, s ≥ 26 M². One act at a time, all ready ones equally likely. Take any list G of things. Then for EVERY L the chance that something in G is made within L acts is at most |G| × 26 M² / s. The bound does not grow with L. So with chance at least 1 − |G| × 26 M² / s nothing in G gets made from then on. -/
 theorem hardly_ever (ms : List M) (cov : ∀ m, m ∈ ms) (M0 : 0 < ms.length) {R : Rec M} (g : Good F R) (half : R.length ≤ 2 * (R.filter isMade).length) (G : List (Thing M)) {s : Nat} (size : s * s ≤ R.length) (big : 26 * ms.length ^ 2 ≤ s)
     {L w h : Nat} (sh : Share (fun c => decide (c ∈ G)) (rdyL F) L R w h) : h * s ≤ G.length * (26 * ms.length ^ 2) * w := by
   obtain ⟨r, t, e, l⟩ := root R.length
