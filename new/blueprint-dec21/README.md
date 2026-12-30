@@ -1,0 +1,38 @@
+# December 21 · .obl Blueprint
+
+## Source and replay checkpoint
+
+All locators refer to [the unchanged source tree](https://github.com/WILLxORxBILLY/obelisk-everything/tree/40b85a58275272ba094c78797fd6b204e1c877b2). [Direct hashes](archive/sources.sha256) and [ZIP member hashes](archive/members.sha256) separate recorded claims from executable material.
+
+* [T02, lines 5349–10144](../../recovery-20261228/reports/RECOVERED-THREADS.md.parts/0001.part#L5349) is a collection of recovered views with OCR gaps. Read with `13-sprint30i/T02-language-memory-reconstruction.md` (especially G00076, G00085, G00107, G00114, G01111) and `14-sprint30j/Blueprint-{S07-native-rate-reconstruction,S13-archive-boundary}.md`. [recover.py](recover.py) extracts these three members with CRC and SHA-256 checks using only parts aaa, aae and aaq of the pinned 3.26GB-version additions. It does not run archived code.
+* [The 97-page Living Expression](../../recovery-20261228/reports/RECOVERED-THREADS.md.parts/0002.part#L13659) reports 15,522 words, 119 links and 408 native judgments. [The 114-page expansion](../../recovery-20261228/reports/RECOVERED-THREADS.md.parts/0002.part#L10890) reports 18,568 words, 137 links, Rust compilation and expressions reused as computational memory. See [chronology](../../recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md#L13) and [PDF search limits](../../recovery-20261228/reports/Codex-complete-archived-dialogue-and-linked-artifact-bank-20261224.md#L7). This is the recorded lineage. Neither book was available here as a verified PDF. The earlier 114-page Unified edition is distinct.
+* [Operational substitution](../../recovery-20261228/reports/RECOVERED-THREADS.md.parts/0002.part#L13457) requires agreement in every allowed surrounding context, closed under composition. This sets the test for a reusable record. Equal truth today can conceal different successors. [Nonempty Force](../../recovery-20261228/reports/RECOVERED-THREADS.md.parts/0002.part#L13921) distinguishes no compatible case from agreement.
+* [Native-frame review](../../obl-20261223/drive/passages/SRC-7028a478beaee579-BLUEPRINT-NATIVE-ADJUDICATION.md#L33) and the [10:42 close](../../recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md#L77) describe the independent decoder. A forced interval and optional prefix extensions give a translated XOR sum. Project stop intervals into gaps between observed sites. Target changes plus endpoints fix their required parities. Pair intersecting intervals for existence, evaluate det(I + VᵀV + diag(d)) mod 2 for odd multiplicity. Test both sides of a conditioned equality separately for Force. The clipped end of the boxed line is unknown.
+
+### Exact historical evidence, as reported
+
+| Measurement | December 21 report |
+|---|---:|
+| Four-letter support records | 1,597 |
+| Direct event comparisons against integer multiplicities | 452,954 |
+| Additional mask and target projections over three routes | 19,683 |
+| Conditional Force comparisons across four judgments | 9,582 |
+| Additional interval observations | 15,968 |
+| Native pairing and determinant programs | reported evaluated |
+| Separate native consumer | 7 judgments |
+| Single-position deletions | 272 |
+| Integrity manifest | 1,799 files |
+
+The first implementation had a saturated interval-count offset error. The recorded correction retained a seven-witness regression. The available views do not supply its exact inputs, the event list or the linked December 21 decoder and native program bytes. The counts above remain historical evidence. Any reconstruction must label its own inputs and comparison counts. The three-sector receiver assumed independent fresh choices. Reuse, intermediate conditioning, correlated choices and exact weighting require separate treatment. Selection still requires an input or a derived law.
+
+### Native baseline reproduced here
+
+[All 77 archived December 20 final-edition programs](archive/programs.sha256) passed **289 judgments** in a scratch build of [the pinned evaluator](archive/engine.sha256), with the repository’s obelisk-core stand-in. [Receipts](evidence/archive.tsv) hash the canonical JSON payload including evidence. Acquire85 checks retained records against post-state distinctions, Resume85 uses the retained data with later requests, Return85 checks restoration, and Futures checks different ordered responses. These are concrete predecessors. This replay does not certify the full production compiler or the missing later release.
+
+From this directory, use fresh destinations, Python 3.12 and Cargo 1.90 with the locked dependencies available.
+
+```sh
+python3 recover.py /tmp/dec21-recovered
+python3 replay.py /tmp/dec21-native > /tmp/replay.tsv
+diff -u evidence/archive.tsv /tmp/replay.tsv
+```
