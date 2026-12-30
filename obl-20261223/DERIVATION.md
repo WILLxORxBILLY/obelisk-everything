@@ -371,6 +371,8 @@ A port holds one answer. Put a free answer on it.
 
 So a port gives plain agreement to any two, and holds the rest in all of them together. **What a wire asks decides if the port lives.**
 
+(Since Dec 30, how this port comes from the ports of step 29, in `checks/PortRing.lean`, for any number of wires. Each wire has two ends. Pair each wire's interior end with the next wire's exterior end, around a ring. Read on the wires, each line is X on two neighbouring wires, and the fusion of all ends is Z on every wire: one answer on all the wires, along X [`ring_is_xport`]. Each wire's own quarter turn exchanges X and Z on it [`turns_swap`]. So a charge is forced by the ring pairing exactly when its word, after every wire's quarter turn, is forced by this port [`port_from_ring`]. The reading of ends as words is one to one and keeps otherness [`phi_iso`, `phi_psi`, `psi_phi`].)
+
 **A free answer cannot be copied.** If `other` onto a blank wire gave two copies side by side, the answer would have to be forced. [`no_copy`] A forced answer can be copied to any number of wires. A free one is only shared.
 
 ## 23. Links compose, and questions cross
@@ -912,7 +914,6 @@ In short:
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
 - The parts that have no .obl words yet (see `obl/README.md`).
 - When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
-- "Port" in step 22 means one answer on many wires. How that comes from the ports of step 29 is not shown.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).

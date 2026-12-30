@@ -589,6 +589,15 @@ Step 12 assumed that the state fixes the next act ("`put` is a function of S"); 
 
 This moves the assumption; it does not remove it. That the act is a function of the trace at all is A2. What the register leaves to a formulation (F12) is the need that picks the act: "Which port next" above shows that the need, once given, picks the port.
 
+## Step 22's port, from step 29's ends
+
+Step 22's port is one free answer on many wires: every two wires agree, and X on all wires is forced. Step 29's ports are ends. `../checks/PortRing.lean` (8 theorems, for any number of wires; `../checks/ring_checks.py`) shows how the one comes from the other.
+
+- **Ends read as words on wires, one to one, keeping otherness** (`phi_iso`, `phi_psi`, `psi_phi`). The dictionary is `50-Pairing`'s: the exterior end of a wire is Z on the wires before it and X on it; the interior end is the same with J on it.
+- **The ring pairing is one answer on all the wires, along X** (`ring_is_xport`). Pair each wire's interior end with the next wire's exterior end. Each such line reads as X on two neighbouring wires (`line_reads`), and the fusion of all ends reads as Z on every wire (`all_reads`). The last line of the ring is the fusion of the others and of all ends.
+- **Each wire's own quarter turn exchanges X and Z on it** (`turns_swap`).
+- **So step 22's port is the ring pairing, seen after each wire's quarter turn** (`port_from_ring`): a charge is forced by the ring pairing exactly when its word, after every wire's quarter turn, is forced by the port.
+
 ## Steps 19 to 28, audited
 
 Every result named in steps 19 to 28 of DERIVATION.md is a Lean theorem (`../checks/Obl.lean`, and the files the table lists). They hold for any amounts, and for any number of sides or wires where the text says so. Four claims there were checked only by number, and one count was left as algebra. Now they are proved (`../checks/ManySides.lean`, 8 theorems; `../checks/GroupRun.lean`, 5 theorems; `../checks/Unlink.lean`, 4 theorems):
