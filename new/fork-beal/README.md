@@ -19,3 +19,7 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 ## Checking the actual rules
 
 [Program equivalence](ALGORITHM.md) connects the proof to the algorithm's `Build` at every paid count. [Native experiments](native/README.md) check force, construction, sharing and seven-row access. [Fano reconstruction](FANO.md) proves the seven-point obstruction from its matrix hypotheses. One test input forces the missing entry of the 21-turn actor table to be **64**. The endpoint works. A strictly earlier simultaneous snapshot does not.
+
+## The shared-product obstruction
+
+[Joint answers](GATES.md) gives an exact expansion at any depth. At the first possible nonzero layer all tests must use **one common list of affine factors**. One layer later, even when every record and every pairwise sum is individually possible, one shared computation can still fail. The gap example works at every positive gate count.
