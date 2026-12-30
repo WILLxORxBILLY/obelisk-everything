@@ -1,0 +1,28 @@
+# Old A and last K. The complete histories have two closed excursions.
+# Integer weights, smoothing and scheduling are external.
+model Bridge { case [p00,p01,p10,p11] }
+read a = [0,0,1,1]
+read k = [0,1,0,1]
+read zero = other(a,a)
+read first = other(zero,a)
+read rest = other(first,a)
+read second = other(rest,k)
+read now = other(second,k)
+read play = other(now,k)
+read active = change(a,k)
+read gated = other(now,active)
+read undo = other(gated,active)
+read oracle = [0,0,0,1]
+prove force(zero,0,now,0)
+prove force(zero,0,other(gated,oracle),0)
+prove force(zero,0,other(undo,now),0)
+prove force(now,0,play,"free")
+prove force(play,1,a,"free")
+prove force(gated,1,a,1)
+prove force(gated,1,k,1)
+refute covers(now,play)
+prove covers(k,play)
+refute covers(k,gated)
+refute covers(a,gated)
+prove covers([a,k],[play,gated])
+refute covers([play,gated],a)

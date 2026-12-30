@@ -1,0 +1,25 @@
+# One site, two labelled histories. Reapply the same actor, then ask again.
+model ReturnSite {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+case start = [b,b]
+case first = [turn(z,b),turn(a,b)]
+case reset = [turn(z,turn(z,b)),turn(a,turn(a,b))]
+case again = [turn(z,turn(z,turn(z,b))),turn(a,turn(a,turn(a,b)))]
+read zero = compare(b,start)
+read k = [0,1]
+read past = compare(b,first)
+read now = compare(b,reset)
+read next = compare(b,again)
+read replayBit = other(now,k)
+read gated = other(now,change(past,k))
+prove force(zero,0,now,0)
+prove force(zero,0,other(past,k),0)
+prove force(zero,0,other(next,replayBit),0)
+prove force(zero,0,other(next,gated),0)
+prove force(now,0,next,"free")
+refute covers(now,next)
+prove covers([now,past],next)
+prove covers(next,past)
