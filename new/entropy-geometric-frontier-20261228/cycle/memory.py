@@ -21,7 +21,7 @@ def anf(cols):
             if i&h:v[i]^=v[i^h]
         h*=2
     return v
-def star(word,r):
+def star(word,r,boundaries=None):
     n=r['h']+13
     R=[int(x,16) for x in r['privateForm']]
     mask=(1<<n)-1
@@ -42,6 +42,7 @@ def star(word,r):
         x=run(x,ops)
         assert run(x,reversed(ops))==states[-1]
     assert first==x and rank(states)==265
+    if boundaries is not None:boundaries.extend(map(hex,states))
     sample=[0]*512
     raw=set()
     for a,x0 in enumerate(r['starts']):
@@ -64,25 +65,26 @@ def star(word,r):
     H=sum(-n/512*log2(n/512) for n in freq.values())
     print('q',r['q'],'span',r['h'],'states',len(freq),'bits',H,'degree 8 rank 9')
     return dict(compact=r["compact"],q=r['q'],states=len(freq),H=H,h=r['h'],m=len(ops),labels=[list(freq).index(x>>13) for x in states])
-rows=[]
-for k in range(3,18):
-    p=1<<(k-1).bit_length();w=2**((p-k).bit_count());m=2**(k-1)
-    a=[0]*(k-1)+[1]
-    for i in range(k,p):
-        a.append(sum(a[i-k+t] for t in range(k) if t&k==t)%2)
-    assert sum(a)==w
-    if k<=10:
-        counts=Counter()
-        for v in range(1<<p):
-            x=v;r=0
-            while x:
-                x^=(x>>1)|((x&1)<<(p-1));r+=1
-            if r==k:counts[v.bit_count()]+=1
-        assert min(counts)==w
-    rows.append([k,p,w,m+w*(m//p),k-1+w/p])
-text=Path('winner.txt').read_text().strip()
-data=[star(text,lift) for lift in json.load(open('actors.json'))]
-out=json.dumps(dict(family=rows,profiles=data),separators=(',',':'))+'\n'
-if '--build' in sys.argv:Path('memory.json').write_text(out)
-assert Path('memory.json').read_text()==out
-print('PASS')
+if __name__=="__main__":
+    rows=[]
+    for k in range(3,18):
+        p=1<<(k-1).bit_length();w=2**((p-k).bit_count());m=2**(k-1)
+        a=[0]*(k-1)+[1]
+        for i in range(k,p):
+            a.append(sum(a[i-k+t] for t in range(k) if t&k==t)%2)
+        assert sum(a)==w
+        if k<=10:
+            counts=Counter()
+            for v in range(1<<p):
+                x=v;r=0
+                while x:
+                    x^=(x>>1)|((x&1)<<(p-1));r+=1
+                if r==k:counts[v.bit_count()]+=1
+            assert min(counts)==w
+        rows.append([k,p,w,m+w*(m//p),k-1+w/p])
+    text=Path('winner.txt').read_text().strip()
+    data=[star(text,lift) for lift in json.load(open('actors.json'))]
+    out=json.dumps(dict(family=rows,profiles=data),separators=(',',':'))+'\n'
+    if '--build' in sys.argv:Path('memory.json').write_text(out)
+    assert Path('memory.json').read_text()==out
+    print('PASS')

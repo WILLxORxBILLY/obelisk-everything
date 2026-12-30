@@ -44,6 +44,8 @@
 
 **22 · What must survive a fourth turn?** · [Port composition, sharp entropy and precision](gluing/README.md) · [Report](gluing/Report.pdf) · [Offline atlas](gluing/atlas/Atlas.html) · [Eight plates](gluing/atlas/Plates.pdf) · [Replay](gluing/Replay.md)
 
+**23 · A fair cycle in 265 dimensions** · [Exact minimum and F18 costs](cycle/README.md) · [Report](cycle/Report.pdf) · [Offline atlas](cycle/atlas/Atlas.html) · [Eight plates](cycle/atlas/Plates.pdf) · [Replay](cycle/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

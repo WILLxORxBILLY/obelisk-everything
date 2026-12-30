@@ -33,7 +33,7 @@ A binary word of period dividing $p$ and rank $k$ has weight at least $w$ per $p
 
 ### A private collision test
 
-Let $L$ denote the kernel of the private projection on the full orbit span. It lies in the radical of the private form $G$ of Carrier `3. Also $L\subset\ker c$ for $q<r$ because $c$ is a private row. If $q=0$ then $L\subset\ker\lambda$. If $0<q<r$, put $t=r-q$. The invariant form on the tail pairs $e_t$ with $c$ by the fixed-vector argument of Carrier `3. Consequently
+Let $L$ denote the kernel of the private projection on the full orbit span. It lies in the radical of the private form $G$ of Carrier section 3. Also $L\subset\ker c$ for $q<r$ because $c$ is a private row. If $q=0$ then $L\subset\ker\lambda$. If $0<q<r$, put $t=r-q$. The invariant form on the tail pairs $e_t$ with $c$ by the fixed-vector argument of Carrier section 3. Consequently
 $$
  \operatorname{rad}G=\langle e_1,\ldots,e_{t-1},e_0+e_t\rangle .
 $$
@@ -61,7 +61,7 @@ At even $k$ the two-state saving requires both residues to split. If the half-di
 
 ### Equality constructions
 
-Use the paired trace of Orders `3. For $q=0$ store $\lambda$ and all rows of indices $k$ through $r-1$. For $0<q\le M$ store those same high rows with the row at $t$ replaced by $e_t^*+\lambda$. This spans the required image of $G$ and completes the public rows as in Carrier `3. Opposite phases separate exactly when $d_u=1$. The ordinary choices at $q\ne2$ attain the bounds. Above $M$ every choice is injective on phases.
+Use the paired trace of Orders section 3. For $q=0$ store $\lambda$ and all rows of indices $k$ through $r-1$. For $0<q\le M$ store those same high rows with the row at $t$ replaced by $e_t^*+\lambda$. This spans the required image of $G$ and completes the public rows as in Carrier section 3. Opposite phases separate exactly when $d_u=1$. The ordinary choices at $q\ne2$ attain the bounds. Above $M$ every choice is injective on phases.
 
 For $q=2$ choose two residues of opposite parity. At odd $k$ choose consecutive one positions of $d$ (supermasks $k-1,k$). In each residue the two phases have opposite signs. Choose phases $i,j$ on the two residues with different signs. Use the private kernel
 $$
@@ -75,6 +75,6 @@ At even $k$ instead choose two opposite-parity zero positions of $d$ with differ
 
 The one-cycle realization accepts a phase-matched private input. Suppose instead every one of the $2^k$ public words is to start at its point of this same cycle. What must a preparation map from that raw word compute? Use affine coordinates on the fibre with $s_i$ as the first bit. For $k\ge3$ and any optimal trace, at least one private coordinate function must have algebraic degree $k-1$ or greater.
 
-Indeed $s_{i+k}$ is a linear combination of initial coordinates by F18 linearity. As a function on the raw cube it has even total weight. Its coefficient on the monomial of all variables except the first is the XOR of its values over first bit zero, which is $b_k=1$ by Orders `4 and balance. Public coordinates have degree at most one. This obstructs a clean common private start and every affine initializer. It does not charge a choice of the single starting phase.
+Indeed $s_{i+k}$ is a linear combination of initial coordinates by F18 linearity. As a function on the raw cube it has even total weight. Its coefficient on the monomial of all variables except the first is the XOR of its values over first bit zero, which is $b_k=1$ by Orders section 4 and balance. Public coordinates have degree at most one. This obstructs a clean common private start and every affine initializer. It does not charge a choice of the single starting phase.
 
 For the sliding-window chart the sharp claim is stronger. The next $k$ signs against the first $k$ sign variables have parity matrix $(b_{k+j-i})_{0\le i,j<k}$, triangular with ones on the diagonal. These entries give the degree-$(k-1)$ coefficients by the same argument. Hence the private rows must span **all $k$ leading monomials**. No degree-$k$ term occurs at minimum orbit dimension. All coordinates lie in the cyclic shift span of the balanced sign and therefore have even weight. The reader verifies this by an independent binary Möbius transform on all 512 inputs for each of the six lifts. This prices correlations in the supplied preparation. It supplies no new native operation for preparing them.

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>The fair cycle • Obelisk 23</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+.grid span{text-align:center;border-radius:4px;padding:7px 0;color:white;font-size:1.3em}
+code{font:600 .98em ui-monospace,monospace;letter-spacing:.03em}
+.kpi{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.kpi b{font:2em Georgia,serif;display:block;color:var(--teal)}
+.legend{display:inline-block;width:13px;height:13px;border-radius:4px;margin:0 6px 0 0}
+label.wide{width:min(100%,280px)}.wide input{width:100%}
+#live code{font-size:.86em}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink);font-size:15px}
+</style><body>
+<header><div><small>Obelisk &nbsp; / &nbsp; Entropy and geometry &nbsp; / &nbsp; 23</small>
+<h1>The 265-dimensional cycle</h1>
+<p>One fixed word of reversible comparisons. One sign at each call. Every possible nine-sign window, once in 512 calls. Explore the exact minimum and what the carrier must remember.</p></div></header>
+<nav><div><a href="#address">01 &nbsp; Packet</a><a href="#rank">02 &nbsp; Rank and lags</a><a href="#tree">03 &nbsp; All orders</a><a href="#live">04 &nbsp; F18 replay</a><a href="#cost">05 &nbsp; Cost</a><a href="#history">Earlier atlas ↓</a></div></nav>
+<main>
+<section id="address"><small>01 &nbsp; / &nbsp; One active address</small><h2>Follow the nine signs</h2>
+<p>The window is the public chart. Its first bit sets total parity and its next eight set leaves 0–5, 10 and 11. Three address parities fix leaves 6–8, leaving leaf 9 for the sign correction. A minus is a binary one.</p>
+<div class="controls"><label>Trace<select id="which"><option>Optimal</option><option>Report 22</option><option>Two flipped bits</option></select></label><label>Address R<select id="a"></select></label><label class="wide">Phase <span id="phase"></span><input type="range" id="t" min="0" max="511" value="8"></label><button id="next">Next call</button><button id="anti">Opposite +256</button></div>
+<div class="pair"><div><h3>Window &nbsp; i … i + 8</h3><div class="grid" id="signs"></div><p id="raw"></p><h3>Opposite window</h3><div class="grid" id="other"></div><p id="delta"></p></div>
+<div><h3>Traversal in window order</h3><div id="walk"></div><div id="check"></div></div></div>
+<p class="note">Read the grid from left to right, then down. Each cell is one phase. Colour gives the sign. Rings mark the chosen phase and its opposite. This chart also maps the Report 22 sign trace into the present coordinates.</p>
+<div class="result">The original 286 flats each carry supplied mass 512. The 4,096 active words each carry one. Only the chosen address moves here. For the full counted packet, d = 6/7, r² = 16/21, U = 4/147 and 4(4/√3)²U = r⁴. The original W is zero. The scalar crossing and the operator repair remain separate.</div>
+<details><summary>Plates 1–2 &nbsp; Cone, cylinder, packet and opposite phases</summary>@1@@2@</details></section>
+<section id="rank"><small>02 &nbsp; / &nbsp; Evidence for minimality</small><h2>Count the surviving differences</h2>
+<p>Over the binary field D adds a row to its next shift. D²⁵⁶ compares opposite dates. The first zero row gives the binary rank. Fairness requires the half-difference to survive at least nine rows, by parity on a half-period.</p>
+<p><span class="legend" style="background:var(--teal)"></span>Optimal &nbsp; <span class="legend" style="background:var(--blue)"></span>Report 22</p>
+<div class="pair"><div><h3>Weight of Dʲs &nbsp; / &nbsp; 512</h3><div id="diffplot"></div><label>Difference order j<input type="range" id="j" min="0" max="511" value="265"></label><output id="diff"></output><button id="half">Half-turn</button> <button id="zero">First zero</button></div>
+<div><h3>Joint negatives &nbsp; / &nbsp; 512</h3><div id="lagplot"></div><label>Lag ℓ<input type="range" id="lag" min="0" max="511" value="9"></label><output id="joint"></output><button id="nine">First free lag</button></div></div>
+<p>On a fair 512-cycle the exact test for rank 265 is odd pair counts precisely at odd residues from 9 through 23 modulo 32. A single match is inconclusive. C is the signed time correlation.</p><div class="result" id="score"></div>
+<div class="panel"><h3>Terminal readout &nbsp; / &nbsp; winning trace</h3><label>Register dimension<input id="dim" type="range" min="257" max="265" value="257"></label><div id="terminal" class="kpi"></div>
+<p id="threshold"></p><p class="note">The product formula uses three separate probes and a Boolean product. A single live sequence of total productions with final comparison must pass the split-residue test. The original sign uses one incidence.</p></div>
+<details><summary>Plates 4–5 &nbsp; Rank, exhaustions and signed lag parity</summary>@4@@5@</details></section>
+<section id="tree"><small>03 &nbsp; / &nbsp; Constructive upper bound</small><h2>Join the two sides in step</h2>
+<p>The affine successor drops the first sign and appends one plus the parity selected by its mask. Pair the initial cycles by a last-bit flip. Join them on a tree in one half and make each identical join in the other. One final swap at the root connects the two halves.</p>
+<div class="controls"><label>Order k<select id="order"></select></label><label class="wide">Join on the first side<input type="range" id="edge" min="0" value="0"></label><button id="more">Next join</button></div>
+<div class="panel"><div id="general" class="kpi"></div><div class="result" id="mechanism"></div><div id="join"></div></div>
+<p class="note">The displayed windows use chronological order, with the oldest bit at left. Each row is an actual pair of targets whose incoming edges are exchanged. Cases k = 1 and 2 have minima 2 and 3. At every k ≥ 3 the minimum is 2ᵏ⁻¹ + k.</p>
+<details><summary>Plates 3 and 8 &nbsp; The tree at nine signs and scaling across orders</summary>@3@@8@</details></section>
+<section id="live"><small>04 &nbsp; / &nbsp; Actuator inspection</small><h2>Inside one reversible call</h2>
+<p>Replay the optimal sign cycle with a specified extension and matched private start. Each turn adds its actor exactly when the current comparison is one. A listener can be occupied between calls. The public word is read only at the boundaries.</p>
+<div class="controls"><label>Orbit comparison and private support<select id="lift"></select></label><label>Address R<select id="ra"></select></label><label class="wide">Phase <span id="start"></span><input type="range" id="rt" min="0" max="511" value="8"></label></div>
+<div class="controls"><button id="back">Start</button><button id="less">−1</button><label class="wide">Executed turns <span id="nt"></span><input id="turn" type="range" min="0" value="1"></label><button id="plus">+1</button><button id="end">Finish</button><button id="again">Next call</button></div>
+<div class="pair"><div><h3>Current coefficients</h3><div id="carrier"></div><div class="result" id="boundary"></div><details><summary>Inspect bit masks in hex</summary><div id="hex"></div></details></div>
+<div><h3>Activity of the actual word</h3><div id="strip"></div><div id="fibre"></div></div></div>
+<p class="note">Teal turns fire and pale turns miss. Orange marks the last executed turn. The complete call is previewed from the prepared phase. Private labels count identical private projections on this cycle only. Controls inspect a precomputed trajectory and do not supply phase information to any actor.</p>
+<details><summary>Plate 7 &nbsp; Why 382 states are possible with one pair</summary>@7@</details></section>
+<section id="cost"><small>05 &nbsp; / &nbsp; Sharp capacity bounds</small><h2>Price the live comparisons</h2>
+<p>q is the even rank of the comparison between full orbit states. Private comparisons are orthogonal to the original star. The word has access to F4 sums and listeners, with all listeners reset at call boundaries. The orbit span stays at 265.</p>
+<div class="panel"><label>Orbit comparison rank q<input id="q" type="range" min="0" max="264" step="2" value="2"></label><div id="prices" class="kpi"></div><div id="frontier"></div></div>
+<p>These are simultaneous minima at fixed q. Entropy uses the supplied uniform phase. Preparation is separate. Every matched initializer from the public nine-bit chart needs all nine degree-eight coefficients in its private row span modulo lower degrees.</p>
+<details><summary>Plate 6 &nbsp; The full tradeoff</summary>@6@</details></section>
+<details id="history"><summary>Open the complete Report 22 atlas with the original geometry, measures and port controls</summary><iframe title="Report 22 • Fourth turn" id="mount"></iframe></details>
+<footer>Obelisk &nbsp; / &nbsp; Report 23 &nbsp; • &nbsp; Offline atlas &nbsp; • &nbsp; All integer computations use the included traces and masks.</footer></main>
+<script>
+'use strict';
+const D=@bank@, $=id=>document.getElementById(id), idx=id=>$(id).selectedIndex, val=id=>+$(id).value,
+range=n=>Array.from({length:n},(_,i)=>i), num=x=>String(x).split('/').map(Number).reduce((a,b)=>a/b),
+set=(id,s)=>$(id).innerHTML=s, opt=(id,list)=>set(id,list.map(x=>'<option>'+x+'</option>').join('')),
+on=(ids,f)=>ids.split(' ').forEach(id=>$(id).oninput=f), teal='#007468',red='#b84228',blue='#3968b0',ink='#112d40',light='#dce9e6',
+line=(x,y,X,Y,c=light,w=1)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}"/>`,
+dot=(x,y,c=teal,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+word=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,
+path=(p,c,w=2)=>`<polyline points="${p.join(' ')}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+svg=(s,h=255)=>`<svg viewBox="0 0 440 ${h}" aria-hidden="true">${s}</svg>`,
+chip=(s,l)=>`<span class="chip ${l?'live':''}">${s}</span>`, fmt=x=>x.toFixed(6), exp=x=>x===0?'0':x.toExponential(4),
+entropy=x=>Math.abs(x)>=1?0:1-((1+x)*Math.log2(1+x)+(1-x)*Math.log2(1-x))/2;
+const bin=(x,n)=>x.toString(2).padStart(n,'0'),wt=x=>x.toString(2).replaceAll('0','').length,bit=x=>wt(x)&1,
+kpi=entries=>entries.map(([s,v])=>`<div><b>${v}</b>${s}</div>`).join(''),
+raw=(a,bits)=>{let j=parseInt([...bits].reverse().join(''),2),x=(j>>1&63)|((j>>7)<<10);x|=((a^x^(x>>3))&7)<<6;return x|((bit(x)^(j&1))<<9)},
+grid=(s,i)=>range(9).map(j=>`<span style="background:${+s[i+j]?blue:teal}">${+s[i+j]?'−':'+'}</span>`).join(''),
+bank=[D.w.best.bits,D.w.prior.bits,D.w.bad], traces=bank.map(s=>s+s),
+pattern=(s,n,mark,alt=-1,hit=false)=>{
+let h=Math.ceil(s.length/n),dx=432/n,dy=Math.min(dx,212/h)
+return svg([...s].map((c,i)=>`<rect x="${4+i%n*dx}" y="${4+Math.floor(i/n)*dy}" width="${dx-1.5}" height="${dy-1.5}" rx="1.5" fill="${hit?(+c?teal:light):(+c?blue:teal)}"/>`).join('')+[mark,alt].filter(i=>i>=0).map(i=>`<circle cx="${3.25+i%n*dx+dx/2}" cy="${3.25+Math.floor(i/n)*dy+dy/2}" r="${dy*.45}" fill="none" stroke="#fff" stroke-width="6"/><circle cx="${3.25+i%n*dx+dx/2}" cy="${3.25+Math.floor(i/n)*dy+dy/2}" r="${dy*.45}" fill="none" stroke="${red}" stroke-width="3"/>`).join(''),8+dy*h)};
+for(let id of ['a','ra'])opt(id,range(8).map(x=>bin(x,3)))
+function walk(){
+let i=val('t'),a=idx('a'),s=traces[idx('which')],j=(i+256)%512,x=raw(a,s.slice(i,i+9)),n=new Set(range(512).map(p=>s.slice(p,p+9))).size
+set('phase',i);set('signs',grid(s,i));set('other',grid(s,j))
+set('raw',`<code>${s.slice(i,i+9)}</code> &nbsp; → &nbsp; w₁₁ … w₀ = <code>${bin(x,12)}</code><br>Address ${bin((x^(x>>3)^(x>>6))&7,3)} &nbsp; · &nbsp; Parity ${bit(x)}`)
+set('delta',`Phase ${j} &nbsp; · &nbsp; XOR of windows <code>${range(9).map(k=>s[i+k]^s[j+k]).join('')}</code>`)
+set('walk',pattern(s.slice(0,512),32,i,j))
+set('check',`<span class="${n===512?'value':'bad'}">${n} distinct windows</span> &nbsp; · &nbsp; Binary rank ${idx('which')===1?507:265}`)
+}
+on('t a which',walk);for(let [id,n] of [['next',1],['anti',256]])$(id).onclick=()=>{$('t').value=(val('t')+n)%512;walk()};walk()
+const best=D.w.best,prior=D.w.prior,odd=i=>(i%32>=9&&i%32<=23&&i%2===1)
+function plot(id,f,t,max){
+let x=i=>42+380*i/511,y=w=>206-w*180/max,
+s=[0,max/2,max].map(w=>line(42,y(w),422,y(w))+word(36,y(w)+5,w,'end')).join('')+[0,128,256,384,511].map(i=>word(x(i),230,i)).join('')
+for(let [d,c] of [[prior,blue],[best,teal]]){
+let points=range(512).map(j=>[x(j),y(d[f][j]||0)])
+s+=path(points,c,1.35)+dot(...points[t],c,5)
+}
+set(id,svg(s+line(x(t),18,x(t),208,red,1.6),240))}
+function readings(){
+let j=val('j'),l=val('lag');plot('diffplot','weights',j,512);plot('lagplot','counts',l,256)
+set('diff',`j = ${j} &nbsp; · &nbsp; weights <b>${best.weights[j]||0}</b> and <b>${prior.weights[j]||0}</b><br>First zeros at 265 and 507`)
+set('joint',`ℓ = ${l} &nbsp; · &nbsp; expected ${odd(l)?'odd':'even'}<br>`+[best,prior].map(d=>`<b>${d.counts[l]}</b> &nbsp; C = ${d.counts[l]/128-1}`).join(' &nbsp; / &nbsp; '))
+set('score',[best,prior].map(d=>`Rank ${d.rank} matches ${d.counts.filter((n,l)=>Boolean(n&1)===odd(l)).length} of 512 parity tests.`).join(' &nbsp; '))}
+on('j lag',readings);for(let [id,n] of [['half',256],['zero',265],['nine',9]])$(id).onclick=()=>{$(id=='nine'?'lag':'j').value=n;readings()};readings()
+function terminal(){
+let s=best.bits,j=val('dim')-256,P=range(256).filter(u=>s[u]==1&&s[u+256]==1),S=range(256).filter(u=>s[u]!=s[u+256]),
+rows=range(256).map(u=>range(j).reduce((z,a)=>z|(((a&u)==a?1:0)<<a),0)),
+gs=range(1<<j).filter(g=>P.every(u=>!bit(rows[u]&g))),n=S.filter(u=>gs.some(g=>bit(rows[u]&g))).length
+set('terminal',kpi([['dimensions',256+j],['split residues separated',n+' / '+S.length],['usable upper coefficients',gs.length]]))
+set('threshold',n===S.length?'All split residues separate. A single incidence now suffices.':'One separate product suffices. A fixed production word cannot separate every split, even at a terminal stop. Only the zero upper coefficient survives the double-one tests.')}
+on('dim',terminal);terminal()
+opt('order',range(10).map(n=>n+3));$('order').selectedIndex=6
+function construct(){
+let k=val('order'),d=D.c[k-1],n=d.tree.length
+$('edge').max=Math.max(n-1,0);$('edge').disabled=$('more').disabled=!n
+let i=val('edge'),[x,y,j]=n?d.tree[i]:[d.root,d.root^1,0],
+roll=x=>{for(let h=0;h<j;h++)x=((2*x)&((1<<k)-1))|(1^bit(x&d.mask));return x}
+set('general',kpi([['phases',d.phases],['minimum rank',d.rank],['opposite rank',d.halfRank],['cycle length before joins',d.L],['tree edges',n]]))
+set('mechanism',`Mask <code>${bin(d.mask,k)}</code> &nbsp; · &nbsp; ${n?'Join '+(i+1)+' of '+n+' at phase '+j:'Only the final root swap is needed'} &nbsp; · &nbsp; Root ${d.root}`)
+set('join',`<table><thead><tr><th>Side</th><th>Starts</th><th>Target 1</th><th>Target 2</th></tr></thead><tbody>`+range(n?2:1).map(a=>`<tr><td>${n?(a?'Mirror':'First'):'Root'}</td><td>${x^a}, ${y^a}</td>`+[x^a,y^a].map(z=>`<td><code>${bin(roll(z)>>1,k-1)}<b class="bad">${roll(z)&1}</b></code></td>`).join('')+'</tr>').join('')+'</tbody></table>')}
+on('order',()=>{$('edge').value=0;construct()});on('edge',construct);$('more').onclick=()=>{$('edge').value=(val('edge')+1)%(1+Number($('edge').max));construct()};construct()
+function parity(z){for(let n=512n;n;n>>=1n)z^=z>>n;return z&1n}
+const ops=D.l.map(r=>{
+let n=13n+BigInt(r.h),mask=(1n<<n)-1n
+return r.actors.map(y=>{
+let z=BigInt(y),b=(z>>n)^((z&4096n)?4095n:0n)^(parity(z&4095n)<<12n)^((z&mask)<<n)
+for(let i=0;i<r.h;i++)if(z&(1n<<BigInt(13+i)))b^=BigInt(r.privateForm[i])<<13n
+return [z,b]})})
+opt('lift',D.m.map(d=>`q = ${d.q} · ${d.states} states · ${d.m} turns`));$('lift').selectedIndex=5
+function runBlock(l,i,a){
+let r=D.l[l],delta=BigInt(r.starts[0])^BigInt(r.starts[a]),x=BigInt(r.boundaries[i])^delta,states=[x],hits=''
+for(let [z,b] of ops[l]){let fires=parity(x&b);hits+=String(fires);if(fires)x^=z;states.push(x)}
+if(x!==(BigInt(r.boundaries[(i+1)%512])^delta))throw Error('Boundary mismatch')
+return {states,hits}}
+function replay(){
+let l=idx('lift'),m=D.m[l],i=val('rt'),a=idx('ra'),n=BigInt(13+m.h)
+$('turn').max=m.m
+let t=val('turn'),{states,hits}=runBlock(l,i,a),x=states[t],v=Number(x&4095n),h=Number((x>>12n)&1n),priv=(x>>13n)&((1n<<BigInt(m.h))-1n),listeners=x>>n,
+label=m.labels[i],group=range(512).filter(j=>m.labels[j]===label),address=(v^(v>>3)^(v>>6))&7
+set('start',i);set('nt',t+' / '+m.m);$('less').disabled=t===0;$('plus').disabled=t===m.m
+set('carrier',`<p>Hub ${h} &nbsp; · &nbsp; leaf parity ${bit(v)} &nbsp; · &nbsp; R ${bin(address,3)}<br>Leaves <code>${bin(v,12)}</code></p>`+[['Public leaves',wt(v),12],['Private',wt(priv),m.h],['Listeners',wt(listeners),12+m.h]].map(([s,w,total])=>`<div class="track"><span>${s}</span><div style="background:${light}"><b style="width:${100*w/total}%;background:${s=='Listeners'?red:teal}"></b></div></div><div class="note">${w} of ${total} set</div>`).join(''))
+set('boundary',(t===m.m?'Next boundary verified at phase '+((i+1)%512):t===0?'Prepared boundary':'Inside the word')+(t?`<br>Turn ${t} ${+hits[t-1]?'fired':'missed'}`:''))
+set('hex',`Current state<br><code>0x${x.toString(16)}</code>`+(t?`<br>Last actor<br><code>${D.l[l].actors[t-1]}</code>`:''))
+set('strip',pattern(hits,32,t-1,-1,true))
+set('fibre',`<p>${hits.slice(0,t).replaceAll('0','').length} executed turns fired. ${m.m-t} turns remain.</p>Private label <b>${label}</b> at the start occurs at phase${group.length===1?'':'s'} <b>${group.join(' and ')}</b>.<br>Next boundary label ${m.labels[(i+1)%512]} &nbsp; · &nbsp; Total ${m.states}`)
+}
+on('lift ra rt turn',replay)
+for(let [id,n] of [['back',-999],['less',-1],['plus',1],['end',999]])$(id).onclick=()=>{$('turn').value=val('turn')+n;replay()}
+$('again').onclick=()=>{$('rt').value=(val('rt')+1)%512;$('turn').value=0;replay()};replay()
+function prices(){
+let q=val('q'),p=u=>528-Math.max(u-1,0),h=u=>u?Math.max(256,u):257
+set('prices',kpi([['rank q',q],['turns',p(q)],['private span',h(q)],['private states',q==2?382:q>256?512:384],['private bits',q==2?8.4921875:q>256?9:8.5]]))
+let x=u=>45+365*u/264,y=v=>156-(v-250)*.44,s=[256,384,528].map(v=>line(45,y(v),410,y(v))+word(40,y(v)+5,v,'end')).join('')
+for(let [fn,c] of [[p,teal],[h,blue]])s+=path(range(133).map(j=>[x(2*j),y(fn(2*j))]),c,2.4)+dot(x(q),y(fn(q)),c,5)
+set('frontier',svg(s+line(x(q),25,x(q),164,red,1.3)+[0,64,128,192,264].map(u=>word(x(u),181,u)).join('')+word(230,205,'Comparison rank q')+dot(100,227,teal)+word(112,232,'F18 turns','start')+dot(228,227,blue)+word(240,232,'Private span','start'),244))
+}
+on('q',prices);prices()
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></body></html>
