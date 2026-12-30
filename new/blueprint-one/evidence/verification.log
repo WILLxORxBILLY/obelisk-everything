@@ -4,12 +4,17 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 Python 3.12.14
 Arms exact native columns reproduced
 Penalty exact native columns reproduced
-Residues, full witness arithmetic, and majority-free conditioning reproduced.
+Residues, full witness arithmetic, and minority conditioning reproduced.
 Arms       46 rows   7 judgments  4 refutations
 Penalty    16 rows   8 judgments  2 refutations
 Path controls: 2232 endpoints, 50096 excluded-offset totals
 Endpoint path: 190 labels, widths (state, incidence, primal) <= (2, 3, 8), hub 262144, return 260120, total 7424475
 Grouped dividers: 288 labels, widths (state, incidence, primal) <= (3, 3, 11), hub 262144, return 260115, total 7790911
+Opposite tests Y=33760: 1027 labels, widths (state, incidence, primal) <= (3, 3, 11), hub 540160, return 539139, total 22580781
+Opposite tests Y=237728: 1027 labels, widths (state, incidence, primal) <= (3, 3, 11), hub 3803648, return 3796219, total 159000825
+Symbolic witness counts and bounds
+F 35184372088832 groups 221 precolor upper 78277946836956422230704078 N upper 156555893673912844461408156 Q 9903520314283042199192993792
+u 3619 yes upper bits 3619 conditional no-case cutoff (bits) 3621
 example (10, 11, 0)
 precision (15, 16, 0)
 delayed (35502, 70998, 1)
@@ -19,7 +24,7 @@ tight (32768, 32768, 0)
 Four modified upper vectors rejected
 full_starts lambda=1 d=1 least radix 3
 diagonal_only lambda=1 d=0 least radix 2
-    Finished `release` profile [optimized] target(s) in 0.30s
+    Finished `release` profile [optimized] target(s) in 0.08s
      Running unittests src/lib.rs (/workspace/scratch/dec21-one/target/release/deps/blueprint_one-6517c995c87cd494)
 
 running 0 tests
@@ -40,7 +45,7 @@ test delay_amplification ... ok
 test native_arms ... ok
 test structured ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 
    Doc-tests blueprint_one
 

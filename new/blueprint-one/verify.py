@@ -46,8 +46,8 @@ def verify(work):
     for name in ("Sync","Shift","Undo"):
         check(run(EXE,"run",ROOT.parent/"blueprint-binary/native"/(name+".obl")),(ROOT.parent/"blueprint-binary/evidence"/(name+".json")).read_bytes())
     check(run(sys.executable,"-B","gap_check.py"),(DATA/"gap.json").read_bytes())
-    print("Residues, full witness arithmetic, and majority-free conditioning reproduced.")
-    for args,receipt in [(["native/check.py",EXE],"native.txt"),(["width_check.py"],"width.txt"),(["audit.py"],"audit.txt")]:
+    print("Residues, full witness arithmetic, and minority conditioning reproduced.")
+    for args,receipt in [(["native/check.py",EXE],"native.txt"),(["width_check.py"],"width.txt"),(["size_check.py"],"size.txt"),(["audit.py"],"audit.txt")]:
         log=run(sys.executable,"-B",*args)
         check(log,(DATA/receipt).read_bytes())
         print(log.decode().strip(),flush=True)
