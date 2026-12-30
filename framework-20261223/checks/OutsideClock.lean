@@ -201,7 +201,52 @@ theorem clock_runs_out {R : ℕ → Rec V} (r : Run F R) : Summable fun n => 1 /
     · rw [← z, mul_zero] at low; linarith
     · exact z
   rw [Real.norm_of_nonneg (by positivity), p, mul_one_div, div_le_div_iff₀ k0 l0]; linarith
+/-! ## How many are ready after an act (CHAIN step 152) -/
+/-- **4. An act opens twice as many as there are things other to what it makes,** and uses up one. So how many runs go on from an act depends on what else is there, not on the two things only. -/
+theorem opens (silent : ∀ m, F.other m m = false) {p : Item V × Item V} (g : Good F s R) (hp : p ∈ ready F R) :
+    (ready F (insert (made p.1 p.2) R)).card + 1 = (ready F R).card + 2 * (off F R (mean F (made p.1 p.2))).card := by
+  set t := made p.1 p.2 with ht
+  obtain ⟨h1, h2⟩ := mem_filter.1 hp
+  have new : t ∉ R := h2
+  -- all pairs of others after the act: those before, and t with each thing other to it, both ways
+  have P : pairs F (insert t R) = pairs F R ∪ ((off F R (mean F t)).image (fun i => (t, i)) ∪ (off F R (mean F t)).image fun i => (i, t)) := by
+    ext ⟨a, b⟩; simp only [mem_pairs, mem_union, mem_image, mem_insert, off, mem_filter, Prod.mk.injEq]
+    constructor
+    · rintro ⟨⟨rfl | ha, rfl | hb⟩, o⟩
+      · rw [silent] at o; exact Bool.noConfusion o
+      · exact Or.inr (Or.inl ⟨b, ⟨hb, by rw [F.symm]; exact o⟩, rfl, rfl⟩)
+      · exact Or.inr (Or.inr ⟨a, ⟨ha, o⟩, rfl, rfl⟩)
+      · exact Or.inl ⟨⟨ha, hb⟩, o⟩
+    · rintro (⟨⟨ha, hb⟩, o⟩ | ⟨i, ⟨hi, o⟩, rfl, rfl⟩ | ⟨i, ⟨hi, o⟩, rfl, rfl⟩)
+      · exact ⟨⟨Or.inr ha, Or.inr hb⟩, o⟩
+      · exact ⟨⟨Or.inl rfl, Or.inr hi⟩, by rw [F.symm]; exact o⟩
+      · exact ⟨⟨Or.inr hi, Or.inl rfl⟩, o⟩
+  have cardP : (pairs F (insert t R)).card = (pairs F R).card + 2 * (off F R (mean F t)).card := by
+    rw [P, card_union_of_disjoint, card_union_of_disjoint, card_image_of_injective _ fun a b h => (Prod.mk.inj h).2, card_image_of_injective _ fun a b h => (Prod.mk.inj h).1, two_mul]
+    · rw [disjoint_left]; rintro ⟨a, b⟩ h h'
+      obtain ⟨i, _, e⟩ := mem_image.1 h; obtain ⟨j, hj, e'⟩ := mem_image.1 h'
+      have : j = t := (Prod.mk.inj e').1.trans (Prod.mk.inj e).1.symm
+      exact new (this ▸ (mem_filter.1 hj).1)
+    · rw [disjoint_left]; rintro ⟨a, b⟩ h h'
+      have q := (mem_pairs.1 h).1
+      rcases mem_union.1 h' with h' | h' <;> obtain ⟨i, _, e⟩ := mem_image.1 h'
+      · exact new ((Prod.mk.inj e).1 ▸ q.1)
+      · exact new ((Prod.mk.inj e).2 ▸ q.2)
+  -- in a record of the process, ready ones are the pairs less the made things
+  have all : ∀ {T : Rec V}, Good F s T → (pairs F T).card = (ready F T).card + (T.filter fun i => isMade i = true).card := by
+    intro T gT
+    rw [← filter_card_add_filter_neg_card_eq_card (s := pairs F T) fun p => made p.1 p.2 ∉ T]; congr 1
+    refine card_bij (fun p _ => made p.1 p.2) (fun p hp => mem_filter.2 ⟨not_not.1 (mem_filter.1 hp).2, rfl⟩) (fun p _ q _ h => ?_) fun i hi => ?_
+    · injection h with h1 h2; exact Prod.ext h1 h2
+    · obtain ⟨a, b⟩ := mem_filter.1 hi
+      cases i with
+      | start => exact Bool.noConfusion b
+      | made u v => obtain ⟨c, d, e⟩ := gT.closed u v a; exact ⟨(u, v), mem_filter.2 ⟨mem_pairs.2 ⟨⟨c, d⟩, e⟩, not_not.2 a⟩, rfl⟩
+  have m1 : ((insert t R).filter fun i => isMade i = true).card = (R.filter fun i => isMade i = true).card + 1 := by
+    rw [filter_insert, if_pos (by rw [ht]; rfl), card_insert_of_not_mem fun q => new (mem_filter.1 q).1]
+  have A := all g; have B := all (g.act hp); rw [← ht] at B; omega
 end OutsideClock
 #print axioms OutsideClock.waits
 #print axioms OutsideClock.ready_many
 #print axioms OutsideClock.clock_runs_out
+#print axioms OutsideClock.opens

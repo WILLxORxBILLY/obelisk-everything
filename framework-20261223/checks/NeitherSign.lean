@@ -306,9 +306,39 @@ theorem lots (g : Good F N s R) (m : V) (Ls : Finset (Finset (Item V × Item V))
     simp only [mul_sum]; rw [sum_comm]; refine sum_congr rfl fun p hp => ?_
     rw [← fair p (mem_filter.1 hp).1, sum_mul]; refine sum_congr rfl fun L _ => ?_; split_ifs <;> ring
   simp only [mul_add, sum_add_distrib]; rw [← sum_mul, one, e]; have := ledger g m; linear_combination c * this
+/-! ## No chance: count the runs (CHAIN step 152) -/
+/-- the sum of f over all runs of n acts, each run once -/
+def Runs (F : Frame V) (f : Rec V → ℝ) : ℕ → Rec V → ℝ
+  | 0, R => f R
+  | n + 1, R => ∑ p ∈ ready F R, Runs F f n (act R p)
+theorem pulled_runs {X : Rec V → ℝ} {m : V} {c : ℝ} (h : Pulled F N s X m c) : ∀ n, ∃ G : (V → ℕ) → ℝ, ∀ R, Good F N s R → Runs F X n R = X R * G (k F R)
+  | 0 => ⟨fun _ => 1, fun R _ => by simp [Runs]⟩
+  | n + 1 => by
+    obtain ⟨G, hG⟩ := pulled_runs h n
+    refine ⟨fun κ => ∑ m', (rate F s κ m' - if m' = m then c else 0) * G (up κ m'), fun R g => ?_⟩
+    show ∑ p ∈ ready F R, Runs F X n (act R p) = _
+    rw [← sum_fiberwise (ready F R) (fun p => mean F (mk p)), mul_sum]
+    refine sum_congr rfl fun m' _ => ?_
+    have e : ∀ p ∈ (ready F R).filter (fun p => mean F (mk p) = m'), Runs F X n (act R p) = X (act R p) * G (up (k F R) m') := by
+      intro p hp; obtain ⟨h1, h2⟩ := mem_filter.1 hp; rw [hG _ (g.act h1), k_act h1, h2]
+    rw [sum_congr rfl e, ← sum_mul]
+    have := h R g m'; unfold readyAt at this; rw [this, ← ready_count g m']; unfold readyAt; ring
+/-- **6. Over all runs of n acts, each counted once, the net differs from the start by nothing in sum.** -/
+theorem runs_net (g : Good F N s R) (m : V) (h : net F R m = N m) (n : ℕ) : Runs F (fun R => net F R m - N m) n R = 0 := by
+  obtain ⟨G, hG⟩ := pulled_runs (net_pulled (F := F) (N := N) (s := s) m) n; rw [hG R g]; simp [h]
+theorem Runs_sub (f h : Rec V → ℝ) : ∀ n (R : Rec V), Runs F (fun R => f R - h R) n R = Runs F f n R - Runs F h n R
+  | 0, _ => rfl
+  | n + 1, R => by show ∑ p ∈ _, _ = ∑ p ∈ _, _ - ∑ p ∈ _, _; rw [sum_congr rfl fun p _ => Runs_sub f h n _, sum_sub_distrib]
+/-- **7.** and the squares of the difference add up to the numbers of half done comparisons -/
+theorem runs_square (g : Good F N s R) (m : V) (h : net F R m = N m) (h' : (half F R m).card = 0) (n : ℕ) :
+    Runs F (fun R => (net F R m - N m) ^ 2) n R = Runs F (fun R => ((half F R m).card : ℝ)) n R := by
+  obtain ⟨G, hG⟩ := pulled_runs (square_pulled (F := F) (N := N) (s := s) m) n
+  have := hG R g; rw [Runs_sub] at this; simp only [h, h', sub_self] at this; norm_num at this; linarith
 end NeitherSign
 #print axioms NeitherSign.ledger
 #print axioms NeitherSign.mean_net
 #print axioms NeitherSign.mean_square
 #print axioms NeitherSign.neither_ahead
 #print axioms NeitherSign.lots
+#print axioms NeitherSign.runs_net
+#print axioms NeitherSign.runs_square
