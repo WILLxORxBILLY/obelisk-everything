@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What must survive a hidden transition? · Obelisk 01</title>
+<style>
+:root{--ink:#102c3d;--sub:#496372;--teal:#00776c;--rust:#bb4c25;--line:#d0dcd9;--pale:#ebf3f0;--blue:#355eb0;--white:#fff;--gold:#f8db9b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f2f5f3;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav{max-width:1250px;margin:auto}header{background:#102c3d;color:white}nav{display:flex;align-items:center;gap:25px;padding:16px 28px;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}nav a{color:#e6f5ee;text-decoration:none}nav a:hover{color:#f8db9b}section{padding:28px 26px 24px}section+section{border-top:1px solid #b7c9c5}h1,h2,h3,p{margin:0}h1,h2{font:normal 40px/1.17 Georgia,serif;letter-spacing:-1px;margin:6px 0}h2{font-size:34px}h3{font-size:17px;line-height:1.3}p{color:var(--sub);font-size:14px}b{font-weight:650}small,.label{font:600 11px/1.4 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}.mono,output,button,.num{font-family:ui-monospace,Consolas,monospace}.num{font-weight:bold}output{color:var(--teal)}.row,.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}.pair,.triple,.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:1fr 1.07fr 1.24fr}.card,.range{border:1px solid var(--line);border-radius:14px;background:white;padding:18px 20px;min-width:0}.card h3+p{margin-top:6px}.range{margin-top:18px}.pill{padding:6px 11px;border:1px solid #bbcfc8;border-radius:50px;color:var(--teal);font-size:13px;background:var(--pale)}
+button,select{cursor:pointer;font-size:13px;border:1px solid #bbcfc8;color:var(--ink);background:white;border-radius:7px;padding:8px 11px}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c66d2e}select{max-width:100%}.subtle{color:var(--sub);font-size:13px}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 1px 2px}.controls div{display:flex;align-items:center;gap:5px}.controls b{margin-right:4px;font-size:13px}.plot{display:block;width:100%;height:auto;overflow:visible}.plot text{font-family:system-ui,sans-serif;fill:var(--sub)}.plot text.em{fill:var(--ink);font-weight:650}.plot text.hot{fill:var(--rust);font-weight:650}.plot text.cold{fill:var(--teal);font-weight:650}.plot text.white{fill:white}.dark{background:var(--ink);color:white;border-color:var(--ink)}.dark small,.dark output{color:#8de0cc}.dark p{color:#cfdee3}.dark .subtle{color:#d5e1e7}.matrix{display:flex;align-items:center;gap:12px;margin:12px 0}
+canvas{image-rendering:pixelated;background:white;border:1px solid #ccd8d9;max-width:100%;aspect-ratio:1}#mem{width:48%}.matrix strong{display:block}.readout{font:12px/1.55 ui-monospace,monospace;color:var(--ink);padding:8px 10px;background:var(--pale);border-radius:6px;overflow:auto}.smallrow{font-size:13px;color:var(--sub);margin:8px 0}.key{display:inline-flex;align-items:center;gap:6px;font-size:13px}.key:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--teal))}.sep{border:0;border-top:1px solid var(--line);margin:12px 0}.foot{padding:14px 0 0;color:var(--sub);font-size:13px}.chart{margin:10px 0 3px}.large{font-size:20px}input{accent-color:var(--teal);max-width:100%}.grow{flex:1;min-width:72px}.math{font-family:Georgia,serif;font-size:23px}.bar{background:var(--pale);padding:12px;border-radius:8px;margin-top:8px}.dim{font-size:12px;color:var(--sub)}.btns{display:flex;gap:4px;flex-wrap:wrap}.charttitle{margin-top:13px}.tint{color:var(--teal)}.hot{color:var(--rust)}.dark .hot{color:#ffbe8d}.dark canvas{border:4px solid white;border-radius:4px}.numbox{border-left:3px solid var(--teal);padding:3px 12px;margin-top:10px}.numbox p{font-size:13px}.big{font-family:Georgia,serif;font-size:26px}footer{padding:18px 28px 28px;font-size:13px;color:var(--sub)}.dark .sep{border-color:#527079}
+@media(max-width:970px){.flow,.triple{grid-template-columns:1fr 1fr}.flow article:last-child,.triple article:last-child{grid-column:1/-1}.flow article:last-child .plot{max-width:440px;margin:auto}.pair{grid-template-columns:1fr}nav{gap:12px;flex-wrap:wrap}.controls{justify-content:flex-start}}
+@media(max-width:620px){nav strong{width:100%}nav{padding:14px 16px}h1{font-size:33px}h2{font-size:28px}section{padding:22px 12px}.flow,.triple{grid-template-columns:1fr}.card,.range{padding:15px 12px}.large{font-size:16px}.card .plot{max-width:440px;margin:auto}button,select{min-height:36px}.controls{display:grid;grid-template-columns:1fr 1fr}.controls div{flex-wrap:wrap}.controls b{width:100%}.row{gap:6px}#range{margin-top:8px}}
+@media print{header,footer{display:none}section{break-after:page}body{print-color-adjust:exact}main{width:1180px}section{break-inside:avoid}}
+</style>
+<header><nav><strong>◈ &nbsp; OBELISK &nbsp; / &nbsp; 01</strong><a href="#experiment">Experiment</a><a href="#proof">Certificates</a><a href="#parallel">Parallel inputs</a><button id="export">Save data ↓</button></nav></header>
+<main>
+<section id="experiment">
+<div class="row"><div><small>01 &nbsp; / &nbsp; Stateful reversible capacity</small><h1>What must survive a hidden transition?</h1></div><span class="pill">Open interval · sequential rate</span></div>
+<p>One closed device must be ready to stop after every legal update. The decoder returns the destination and two qubits.</p>
+<div class="range">
+<div class="row"><div><b>Bits per update</b> &nbsp; <span class="subtle" id="gap"></span></div><div class="btns"><button id="zoom" aria-pressed="true">Magnified</button><button id="wide" aria-pressed="false">Include classical</button></div></div>
+<div id="range"></div><div class="row"><span class="key">Lower &nbsp; <b class="mono" id="low"></b></span><span class="key" style="--c:var(--rust)">Upper &nbsp; <b class="mono" id="high"></b></span><span class="subtle">Both bounds rounded outward</span></div>
+</div>
+<div class="controls" id="controls"></div>
+<div class="flow">
+<article class="card">
+<small>01 &nbsp; / &nbsp; legal controls</small><h3>Two possible predecessors</h3>
+<div id="graph"></div>
+<div class="bar"><div class="row"><b>Command</b><output id="cmd"></output></div><div class="row"><b>Readable vertex</b><output id="dest"></output></div></div>
+<p style="margin-top:10px">Both origins accept all eight letters. The selected source is shown for analysis. It is hidden at the stop.</p>
+</article>
+<article class="card dark">
+<small>02 &nbsp; / &nbsp; one-step witness</small><h3>Encode on orthogonal supports</h3>
+<div class="matrix"><canvas id="mem" width="48" height="48" aria-label="Signed real entries of the 48-dimensional signal"></canvas><div><output id="operator"></output><strong>48 × 48 signal</strong><p>Rank 24</p><p><span style="color:#81e4d2">Positive</span> · <span class="hot">negative</span></p><p id="entry">Point at a cell</p></div></div>
+<p class="subtle">Signed square-root scale · real entries</p>
+<hr class="sep"><div class="math">Q = Tr<sub>E</sub> τ &nbsp;→&nbsp; J, Q</div>
+<p>One terminal channel traces out the 12-dimensional environment. It gets no command history.</p>
+<hr class="sep"><p>Each command uses a fixed reversible update. No intermediate outputs leave the device.</p>
+</article>
+<article class="card">
+<small>03 &nbsp; / &nbsp; terminal output</small><h3>Two Bloch vectors</h3>
+<div id="bloch"></div><div class="inline"><span class="key">Conditional</span><span class="key" style="--c:var(--rust)">Source average</span></div>
+<div class="row smallrow"><label for="theta">Test angle from +Z</label><input id="theta" class="grow" type="range" min="-180" max="180" value="0"><output id="thetaOut"></output></div>
+<p id="prob"></p><details><summary class="smallrow">See the exact joint output matrix</summary><pre class="readout" id="state"></pre></details></article>
+</div>
+<div class="foot">The heatmap is an auxiliary state for the capacity proof. The sequential device also pays for its rank register, clock and plan. Both qubits have Y = 0, so the XZ disks are exact sections.</div>
+</section>
+
+<section id="proof">
+<small>02 &nbsp; / &nbsp; arithmetic and search</small><h2>What the certificates establish</h2><p>Every witness below has zero terminal error and exact orthogonality at a fixed letter. Numerical convergence alone does not establish optimality.</p>
+<div class="pair">
+<article class="card"><h3>Information cost and dimension</h3><p>Excess over the averaged-state value in microbits per update</p>
+<div class="chart" id="ladder"></div><div class="inline"><span class="key">Certified lower</span><span class="key" style="--c:var(--rust)">Achievable cost</span></div><p class="foot">The 16-dimensional frame removes a redundant flag. Different internal marginals and coherent coupling lower the cost further.</p></article>
+<article class="card">
+<div class="row"><h3>Ensemble spectra</h3><select id="spectrum" aria-label="Choose a witness"><option value="0">32 · original</option><option value="1">16 · signed swap</option><option value="2">32 · two branches</option><option value="3" selected>48 · coupled</option></select></div>
+<p>Sorted eigenvalues, largest first</p><div id="spec" class="chart"></div><div class="row"><span class="key" id="sm"></span><span class="key" style="--c:var(--blue)" id="sk"></span></div>
+<div class="bar"><div id="holevo" class="mono"></div><div class="inline"><label for="idx">Index</label><input class="grow" type="range" id="idx" value="1" min="1" max="48"><output id="ev"></output></div></div></article>
+</div>
+<div class="pair">
+<article class="card"><h3>Coupled search trajectory</h3><p>Computed excess above 1.2705413069 bits, on a log scale</p>
+<div id="conv" class="chart"></div><p>Each point ends one optimization run. The next run re-expresses the same subspace in a new basis.</p></article>
+<article class="card"><h3>Worst terminal trace distance</h3><p>Floating arithmetic across all eight signals, units of 10⁻¹⁶</p><div id="err" class="chart"></div>
+<p>The exact rational reconstruction has error <b>0</b>. The measured residuals above show floating-point rounding.</p></article>
+</div><div class="pair"><article class="card"><h3>Polynomial certificate by degree</h3><p>Shortfall from degree 9 in microbits, log scale · exact slack tests</p><div class="chart" id="degree"></div><div class="inline"><label for="deg">Degree</label><input class="grow" type="range" min="2" max="9" value="8" id="deg"><output id="degOut"></output></div></article>
+<article class="card"><h3>What is certified at each degree?</h3><p>Truncating a resolvent trial can invalidate its lower bound. Five separate matrix shifts restore positivity. Their cost is charged before the value is plotted.</p><div class="numbox"><div id="degval" class="num"></div><p>Lower bound at selected degree</p></div><p class="foot">The degree 9 reference is the full rational trial. Earlier degrees reuse its coefficients without refitting them. Convergence here means reaching this particular certificate. It does not imply convergence to the true rate.</p></article></div>
+<div class="foot">Entropy uses base 2. M averages the two sources at one letter. K averages the four M states. The first bit is forced by same-letter orthogonality.</div>
+</section>
+<section id="parallel">
+<small>03 &nbsp; / &nbsp; operational limits</small><h2>When can the inputs be grouped?</h2>
+<div class="pair">
+<article class="card"><h3>Sequential · any prefix can stop</h3><div id="seq"></div>
+<p>Only the next command is supplied. Each stop must already work. The proof cannot borrow the next input to complete the current state.</p>
+<div class="numbox"><span class="num" id="seqval"></span><p>Certified sequential interval · bits per update</p></div></article>
+<article class="card"><h3>Parallel · one joint request</h3><div id="par"></div>
+<p>A joint letter arrives on all ports. One decoder returns the product state. Width increases with vanishing joint error along a suitable schedule.</p>
+<div class="numbox"><span class="num">1.270422092220…</span><p>Exact asymptotic Bloch value · bits per port</p></div></article>
+</div>
+<div class="bar"><b>Finite Bloch separation</b> &nbsp; At 2⁴⁸ simultaneous ports and joint trace distance 2⁻³², the cost per port is below 1.270434 bits. At one port with the same tolerance it exceeds 1.270450 bits. These are analytic bounds.</div>
+<div class="pair">
+<article class="card"><div class="row"><h3>Order of limits</h3><select id="delta" aria-label="Error schedule"><option value="exp">δ = 9⁻ⁿ</option><option value="0">δ = 0</option><option value="6">δ = 10⁻⁶</option><option value="12">δ = 10⁻¹²</option><option value="24">δ = 10⁻²⁴</option><option value="36">δ = 10⁻³⁶</option></select></div><p>Separate pure-qubit fixture · proved lower bound per port</p><div id="limit" class="chart"></div>
+<div class="inline"><label for="width">Width n</label><input class="grow" id="width" type="range" min="1" max="40" value="18"><output id="widthOut"></output></div>
+<div class="bar" id="limitOut"></div><p class="foot">When a bound drops to one, the test has lost power. The curve does not measure the optimum.</p></article>
+<article class="card"><h3>Same mean, different experiments</h3>
+<p>Four pure target states have a common average at each command. Their squared overlaps determine the test.</p><div id="overlap" class="chart"></div>
+<p>For every fixed width, sending error to zero first costs at least <b>1 + log₂(25/21) ≈ 1.25154</b> bits per port. With width first and then vanishing tolerance the answer is <b>1</b>.</p><p class="foot">This example has pure outputs. The fixed-width question for the faithful two-qubit experiment remains open.</p></article>
+</div>
+<footer>OBELISK &nbsp; / &nbsp; INTEGRATION 01 &nbsp; · &nbsp; Mathematical witnesses and explicit finite controls &nbsp; · &nbsp; Offline data included</footer>
+</section></main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id),R=D.rates,lo=R.lower[2],hi=R.upper
+let a=1,c=-1,i=0,j=1,wide=false,current
+const ink='#102c3d',gray='#a8bcb9',green='#00776c',rust='#bb4c25',blue='#355eb0',light='#dfebe7'
+const line=(x,y,u,v,col=gray,w=1,dash='')=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+const text=(x,y,s,cl='',size=13,anchor='middle')=>'<text x="'+x+'" y="'+y+'" class="'+cl+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>'
+const dot=(x,y,r,col=green,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.5"/>'
+const rect=(x,y,w,h,col,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" rx="'+r+'"/>'
+const path=(d,col=green,w=2)=>'<path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="'+w+'"/>'
+const svg=(id,w,h,s,desc)=>$(id).innerHTML='<svg role="img" aria-label="'+(desc||id)+'" class="plot" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'
+const map=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const fmt=x=>x.toFixed(12), sign=x=>x>0?'+':'−'
+$('gap').textContent=((hi-lo)*1e6).toFixed(3)+' μbits still open · '+(100*(1-(hi-lo)/(R.oldHigh-R.oldLow))).toFixed(1)+'% narrower'
+$('low').textContent=fmt(lo);$('high').textContent=fmt(hi);$('seqval').textContent=fmt(lo)+' < R < '+fmt(hi)
+function range(){
+ let w=Math.max(300,$('range').clientWidth),p=w<530?26:55,xmin=wide?1.2701:1.2704,xmax=wide?1.2791:1.27061,X=x=>p+(x-xmin)/(xmax-xmin)*(w-2*p),s='',y=61
+ let n=wide?(w<530?3:8):(w<530?2:5)
+ for(let k=0;k<=n;k++){let x=wide?1.271+.008*k/n:1.2704+.0002*k/n;s+=line(X(x),y+12,X(x),y+18)+text(X(x),y+34,x.toFixed(wide?3:5),'',w<530?10:12)}
+ s+=line(p,y,w-p,y,gray,2)+rect(X(R.oldLow),y-9,X(R.oldHigh)-X(R.oldLow),18,'#e3ebe9',2)+rect(X(lo),y-9,Math.max(3,X(hi)-X(lo)),18,'#a2d8c6',2)
+ for(let [x,t,cl,col,k] of (wide?[[lo,'Quantum interval','cold',green,'start'],[R.classic,'Classical  1.278855…','hot',rust,'end']]:[[lo,'Lower','cold',green,'middle'],[hi,'Upper','hot',rust,'middle']]))s+=line(X(x),y,X(x),y-21,col,2)+dot(X(x),y,5,col)+text(X(x),y-27,t,cl,13,k)
+ if(!wide)s+=line(X(R.base),y-10,X(R.base),y+11,blue,2)+text(X(R.base),16,'Parallel','',12,'middle')+line(X(R.base),22,X(R.base),y-12,blue,1,'3 3')+text(X(R.oldHigh),w<530?14:y-16,'Prior upper','',11,'end')
+ svg('range',w,106,s,'Certified interval with earlier endpoints in gray')
+ $('wide').setAttribute('aria-pressed',wide);$('zoom').setAttribute('aria-pressed',!wide)
+}
+$('wide').onclick=()=>{wide=true;range()};$('zoom').onclick=()=>{wide=false;range()}
+function graph(){
+ let s='',x=[75,235]
+ for(let q=0;q<2;q++)for(let r=0;r<2;r++){
+ let col=q==i&&r==j?green:q==i||r==j?'#8facac':'#cad6d4',w=q==i&&r==j?4:1.7,id='edge'+q+r
+ let d=q==r?'M '+(x[q]-16)+' 68 C '+(x[q]-67)+' 0 '+(x[q]+67)+' 0 '+(x[q]+16)+' 68':q==0?'M 102 80 Q 155 39 208 80':'M 208 110 Q 155 151 102 110'
+ s+='<defs><marker id="'+id+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="'+col+'"/></marker></defs><path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="'+w+'" marker-end="url(#'+id+')"/>'
+ }
+ for(let k=0;k<2;k++){s+=dot(x[k],95,29,k==j?ink:'#f0f6f4',ink)+text(x[k],102,k,k==j?'white':'em',21)
+ if(i==k)s+=dot(x[k],95,34,'none',rust)
+ s+=text(x[k],158,(k===i?'Source':'')+(i===j&&k===i?' + ':'')+(k===j?'Destination':''),k===i?'hot':'em',12)}
+ svg('graph',310,174,s,'Four legal edges with chosen update in teal')
+}
+function choose(){
+ let groups=[['Source i',[0,1],i,x=>i=x],['Destination j',[0,1],j,x=>j=x],['First sign a',[1,-1],a,x=>a=x],['Second sign c',[1,-1],c,x=>c=x]]
+ $('controls').innerHTML=''
+ groups.forEach(([l,vals,v,f],k)=>{let el=document.createElement('div');el.innerHTML='<b>'+l+'</b>';vals.forEach(x=>{let t=document.createElement('button');t.textContent=k<2?x:sign(x);t.setAttribute('aria-label',l+' '+t.textContent);t.setAttribute('aria-pressed',v===x);t.onclick=()=>{f(x);choose();$('controls').children[k].querySelector('[aria-pressed=true]').focus({preventScroll:true})};el.appendChild(t)});$('controls').appendChild(el)})
+ current=D.cases.find(t=>t.a==a&&t.c==c&&t.origin==i)
+ $('cmd').textContent='('+j+', '+sign(a)+', '+sign(c)+')';$('dest').textContent='J = '+j;graph()
+ $('operator').textContent='τ'+(i?'₁':'₀')+' ('+sign(a)+sign(c)+')'
+ let ctx=$('mem').getContext('2d'),m=current.code,top=Math.max(...m.flat().map(Math.abs))
+ m.forEach((row,r)=>row.forEach((v,k)=>{let ratio=Math.sqrt(Math.abs(v)/top),end=v<0?[180,61,19]:[0,111,104];ctx.fillStyle='rgb('+end.map(y=>Math.round(250*(1-ratio)+y*ratio)).join(',')+')';ctx.fillRect(k,r,1,1)}))
+ $('state').textContent='ρ = 1/100 ×\n'+current.target.map(row=>row.map(v=>String(Math.round(v*100)).padStart(4)).join(' ')).join('\n')
+ $('entry').textContent='Point at a cell';bloch()
+}
+$('mem').onpointermove=e=>{let r=$('mem').getBoundingClientRect(),x=Math.floor(48*(e.clientX-r.left)/r.width),y=Math.floor(48*(e.clientY-r.top)/r.height);if(x<48&&y<48)$('entry').textContent='['+(y+1)+','+(x+1)+'] '+current.code[y][x].toPrecision(3)}
+function bloch(){
+ let s='',q=+$('theta').value*Math.PI/180,prob=[]
+ for(let k=0;k<2;k++){let x=95+190*k,z=.8*(k?c:a)*(k==i),avg=.4*(k?c:a),y=98,r=69
+ s+=dot(x,y,r,'#f0f6f4',gray)+line(x-r,y,x+r,y)+line(x,y-r,x,y+r)+text(x,y-r-7,'+Z','',12)+text(x+r+12,y+4,'X','',11)
+ s+=line(x-r*Math.sin(q),y+r*Math.cos(q),x+r*Math.sin(q),y-r*Math.cos(q),blue,1.5,'4 3')+dot(x+r*Math.sin(q),y-r*Math.cos(q),3,blue)
+ for(let [v,col,w] of [[avg,rust,2],[z,green,3]])s+=line(x,y,x+.2*r,y-v*r,col,w)+dot(x+.2*r,y-v*r,4.5,col)
+ s+=text(x,187,'Q'+(k?'₂':'₁')+'  (0.2, 0, '+z.toFixed(1)+')','em',13)
+ prob.push((1+.2*Math.sin(q)+z*Math.cos(q))/2)}
+ svg('bloch',380,198,s,'Conditional Bloch vectors and uniform-source averages')
+ $('thetaOut').textContent=$('theta').value+'°';$('prob').textContent='P(+) along the blue axis  ·  Q₁ '+prob[0].toFixed(4)+'   /   Q₂ '+prob[1].toFixed(4)
+}
+$('theta').oninput=bloch
+
+
+function ladder(){
+ let X=t=>162+(t-R.base)*1e6*2.08
+ let s=map(5,k=>line(162+83.2*k,15,162+83.2*k,222,light)+text(162+83.2*k,240,k*40,'',12))
+ let items=[['Hessian',R.oldLow],['Four signs',R.lower[1]],['One sign',R.lower[0]],['Free trial',lo],['Original · 32',D.info[0][2]],['Exchange · 16',D.info[1][2]],['Mixture · 32',D.info[2][2]],['Coupled · 48',D.info[3][2]]]
+ items.forEach(([l,t],k)=>{let y=24+k*25+(k>=4?9:0),col=k<4?green:rust;s+=text(4,y+5,l,'em',14,'start')+line(162,y,X(t),y,col,3)+dot(X(t),y,5,col)+text(X(t)+(X(t)>440?-10:10),y-5,((t-R.base)*1e6).toFixed(2),k<4?'cold':'hot',12,X(t)>440?'end':'start')})
+ svg('ladder',540,252,s,'Measured witness costs and dual bounds')
+}
+function spectrum(){
+ let k=+$('spectrum').value,[a,b]=D.spectra[k],[sa,sb,z]=D.info[k],n=a.length
+ $('idx').max=n;let j=+$('idx').value-1
+ let w=468/n,Y=y=>202-y*170/a[0]
+ let s=rect(54+w*j,20,w,184,'#f4e4c7',0)
+ for(let l=0;l<=4;l++){let v=a[0]*l/4;s+=line(53,Y(v),524,Y(v),light)+text(45,Y(v)+4,v.toFixed(3),'',12,'end')}
+ for(let t=0;t<n;t++){let x=54+w*t;s+=rect(x+.08*w,Y(a[t]),w*.4,202-Y(a[t]),green,0)+rect(x+.51*w,Y(b[t]),w*.4,202-Y(b[t]),blue,0);if(!t||(t+1)%(n/4)==0)s+=text(x+w*.5,222,t+1,'',12)}
+ svg('spec',540,232,s,'Spectrum of conditional and average encoded states')
+ $('sm').textContent='S(M) '+sa.toFixed(6);$('sk').textContent='S(K) '+sb.toFixed(6)
+ $('holevo').textContent='1 + S(K) − S(M) = '+z.toFixed(14)
+ $('ev').textContent=(j+1)+' · '+a[j].toFixed(7)+' / '+b[j].toFixed(7)
+}
+$('idx').oninput=spectrum;$('spectrum').onchange=spectrum
+function series(id,xs,ys,ticks,lower,upper,color,ref=false){
+ let n=xs.length,X=k=>64+452*(xs[k]-xs[0])/(xs[n-1]-xs[0]),Y=t=>174-(t-lower)*151/(upper-lower),s=''
+ ticks.forEach(([v,l])=>s+=line(64,Y(v),516,Y(v),light)+text(56,Y(v)+4,l,'',12,'end'))
+ if(ref){s+=line(64,Y(1+Math.log2(25/21)),516,Y(1+Math.log2(25/21)),rust,1.4,'5 4')+line(64,Y(1),516,Y(1),gray,1.5)}
+ xs.forEach((v,k)=>{if(n<10||k==0||!(v%5))s+=text(X(k),197,v,'',12)})
+ s+=path(ys.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v)).join(' '),color,2.5)
+ ys.forEach((v,k)=>s+=dot(X(k),Y(v),ref?(k==+$('width').value-1?6:2):4,k==+$('width').value-1&&ref?rust:color))
+ s+=text(290,218,ref?'Parallel width':'BFGS iterations','',12)
+ svg(id,540,224,s,id=='err'?'Floating terminal distance':id=='conv'?'Search convergence':'Pure output lower bound versus width')
+}
+function search(){
+ let xs=D.trace.map(t=>t.iterations)
+ series('conv',xs,D.trace.map(t=>Math.log10(t.bits-1.2705413069)),[[-7,'10⁻⁷'],[-8,'10⁻⁸'],[-9,'10⁻⁹'],[-10,'10⁻¹⁰']],-10.6,-6.8,rust)
+ series('err',xs,D.trace.map(t=>t.trace_distance*1e16),[0,.3,.6,.9,1.2].map(x=>[x,x]),0,1.3,blue)
+}
+function degrees(){
+ let v=+$('deg').value,ref=D.degrees[7].floor12,s=''
+ for(let k=-1;k<5;k++){let y=175-(k+1)*29;s+=line(62,y,516,y,light)+text(52,y+4,String(10**k),'',12,'end')}
+ let points=[]
+ for(let k=0;k<7;k++){
+ let d=D.degrees[k],x=69+72*k,y=175-(Math.log10((ref-d.floor12)/1e6)+1)*29;points.push([x,y]);s+=text(x,197,d.degree,'',12)}
+ s+=path(points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),green,2.5)
+ points.forEach(([x,y],i)=>s+=dot(x,y,i+2==v?6:4,i+2==v?rust:green))
+ s+=text(285,219,'Trial degree · zero shortfall at 9 omitted','',12)
+ $('degOut').textContent=v+' / 9';$('degval').textContent='R > '+fmt(D.degrees[v-2].floor12/1e12)
+ svg('degree',540,226,s,'Certified loss relative to degree nine, on a log scale')
+}
+$('deg').oninput=degrees
+function timeline(){
+ let a='',b=''
+ for(let k=0;k<3;k++){
+ let x=12+k*177,y=18+41*k
+ a+=rect(x,46,142,42,ink)+text(x+71,72,'Update '+(k+1),'white',14)
+ if(k<2)a+=line(x+142,67,x+177,67,green,3)
+ a+=line(x+71,88,x+71,110,green,2)+dot(x+71,110,4)+text(x+71,132,'Legal stop','cold',14)
+ b+=rect(14,y,118,30,light)+text(73,y+20,'Port '+(k+1),'em',14)+line(132,y+15,223,y+15,green,2)
+ }
+ b+=rect(223,18,145,112,ink)+text(295,68,'Joint','white',16)+text(295,88,'encoding','white',16)+line(368,74,428,74,green,2)+dot(428,74,5)+text(483,70,'One','em',14)+text(483,89,'stop','em',14)
+ svg('seq',520,150,a,'Three consecutive updates, three possible stops');svg('par',520,150,b,'Three independent ports, one joint stop')
+ let s='',names=['X+','X−','Z+','Z−']
+ for(let k=0;k<4;k++){
+ s+=text(92+k*59,20,names[k],'em')+text(44,48+36*k,names[k],'em')
+ for(let l=0;l<4;l++){let v=k==l?25:(k>>1)==(l>>1)?9:17;s+=rect(64+k*59,28+l*36,56,33,v==25?ink:v==9?'#f6d4be':'#b1e2d6',4)+text(92+k*59,49+l*36,v+'/25',v==25?'white':'em',13)}
+ }
+ s+=text(323,51,'Pure Bloch vectors','em',14,'start')+text(323,76,'X±   (±4, 3, 0) / 5','',14,'start')+text(323,100,'Z±   (0, 3, ±4) / 5','',14,'start')+text(323,140,'Mean   (0, 3, 0) / 5','cold',14,'start')
+ svg('overlap',540,182,s,'Squared overlaps of the four pure states')
+}
+function limit(){
+ let val=$('delta').value,n=+$('width').value,xs=Array.from({length:40},(_,i)=>i+1)
+ let ys=xs.map(t=>{let delta=val=='exp'?9**(-t):val=='0'?0:10**(-val),a=1-Math.sqrt(delta)*(2*(8/3)**t-1),b=(21/25)**t+Math.sqrt(delta)
+ return 1+(a<=b?0:(a*Math.log2(a/b)+(a<1?(1-a)*Math.log2((1-a)/(1-b)):0))/t)})
+ series('limit',xs,ys,[1,1.05,1.1,1.15,1.2,1.25].map(v=>[v,v.toFixed(2)]),.99,1.27,green,true)
+ $('widthOut').textContent='n = '+n
+ $('limitOut').innerHTML='<b>Lower bound &nbsp; '+ys[n-1].toFixed(6)+'</b> bits per port<br><span class="hot">Dashed line</span> &nbsp; Zero-error test at every width'
+}
+$('width').oninput=limit;$('delta').onchange=limit
+$('export').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));link.download='obelisk-01-data.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+window.addEventListener('resize',range)
+choose();range();ladder();spectrum();search();degrees();timeline();limit()
+</script></html>

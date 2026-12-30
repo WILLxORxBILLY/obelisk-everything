@@ -38,6 +38,13 @@ theorem overlap_sum (xs : List Bool) : pairSum xs = 8 ^ xs.length := by
     rw [pairSum, ih, List.length_cons, Nat.pow_succ, Nat.mul_comm _ 8]
     omega
 
+-- n t² = 4096, with ln 2 below 7/10. Final bit comparisons clear denominators.
+theorem separation :
+    (2^48 : Nat) = 4096*(2^18)^2 ∧ 2*4096*10 > 321*7*36 ∧
+    192*10^12 < 366546*2^32 ∧
+    (3*2^60 + 3*2^30 + 6)*10^12 < 11907779*2^78 := by decide
+
+#print axioms separation
 #print axioms shared
 #print axioms exchange
 #print axioms square

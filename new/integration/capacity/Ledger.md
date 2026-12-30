@@ -96,6 +96,10 @@ The same stop contract and legal words apply throughout the sequential results. 
 
 ## Priority questions
 
-1. Close the [Bloch interval](Curvature.md). Determine attainment for this faithful row and additivity at fixed width with the entire joint product required to arbitrary accuracy. Keep the order-of-limits obstruction explicit.
+1. Close the [Bloch interval](../report-01/04-coupling.md). Determine attainment for this faithful row and additivity at fixed width with the entire joint product required to arbitrary accuracy. Keep the order-of-limits obstruction explicit.
 2. Obtain the precise streamed effect, success rule and access protocols, and the delayed local construction. Check cuts and upper circuits on the very same normalized object.
 3. Characterize the best execution decomposition inside the intermittent group regime. Keep the separate six-history frontier in [its own index](../Six-index.md).
+
+## Report 01 after b26b4e4
+
+[The numbered report](../report-01/README.md) supersedes the numerical interval above. It derives an output-side supporting functional with universal Gibbs tests, improves the primal by first coupling marginals and then coupling the subspaces coherently, and tests a polynomial dual by exact sign moments. The older certificates are retained for comparison. [Finite parallel separation](../report-01/05-parallel.md) and the explicit faster-error counterexample concern simultaneous ports. [Record and projection audit](../report-01/06-records.md) gives the latest matched-law checks, with [heads](../pins/38.tsv) and [inventory](../pins/inventory-38.txt).

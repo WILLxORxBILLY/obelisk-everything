@@ -20,13 +20,14 @@ def certify_psd(t):
     assert margin>0
     return str(margin)
 D=10**13
-def verify(count,n,name="dual"):
+def verify(count,n,name="dual",degree=None):
     path=Path(f"certificates/{name}{count}.txt")
     values=iter(map(int,path.read_text().split()))
     def read(*shape):
         return np.array([next(values) for _ in range(prod(shape))],dtype=object).reshape(shape)
     rows=2 if count==4 else 5
     x=read(n,4,4,68)
+    if degree is not None:x[degree+1:]=0
     a=read(rows,4,4)
     l=read(rows,count,16,16)
     r=read(rows,count,4,64)
@@ -78,6 +79,7 @@ def verify(count,n,name="dual"):
         return t.reshape(4,4,4,4).transpose(3,2,1,0).reshape(4,64)
     P=np.zeros((4,h-4),dtype=object)
     for i,j in np.ndindex(4,4):P[i,16*i+5*j]=1
+    shifts=[]
     margins=[]
     total=0
     for row in range(rows):
@@ -103,10 +105,25 @@ def verify(count,n,name="dual"):
         if row<2:
             p=P*(1-2*row)
             t=t[4:,4:]+p.T@t[:4,:4]@p+p.T@t[:4,4:]+t[4:,:4]@p
+        if degree is not None:
+            # Pay for the truncated trial by a scalar multiplier on each slab.
+            # N N^t is not identity. Normalize N^t N to compute a candidate shift.
+            A=np.eye(len(t)) if row>=2 else np.eye(len(t))+np.array(P.T@P,float)
+            from scipy.linalg import eigvalsh
+            d=eigvalsh(t.astype(float)/float(F0),A)[0]
+            units=max(0,int(np.ceil(-d*1e12))+2)
+            shifts.append(units)
+            assert F0%10**12==0
+            shift=units*(F0//10**12)
+            t+=shift*A.astype(int).astype(object)
+            total-=int(shift*(1+4*count)*m[row].trace())
         margins.append(certify_psd(t))
     v=F(total,200*F0*(4 if count==1 else 1))
     ln2=sum(F(2,(2*j+1)*3**(2*j+1)) for j in range(32))+F(9,4*65*3**65)
     lo=1+v/ln2
+    if degree is not None:
+        assert v>0
+        return dict(degree=degree,shifts=shifts,floor12=int(lo*10**12),margins=margins)
     assert lo>F(1270426537008,10**12)
     print('signs',count,'degree',n-1,'lower trillionths',int(lo*10**12),'positive slacks',len(margins),flush=True)
     return dict(count=count,degree=n-1,margin=margins,nats=str(v),floor12=int(lo*10**12))
@@ -114,3 +131,6 @@ if __name__=='__main__':
     if not __debug__:raise RuntimeError("assertions required")
     results=[verify(1,10),verify(4,11),verify(1,10,"free")]
     Path('certificates/dual.json').write_text(json.dumps(results,indent=1)+'\n')
+    series=[verify(1,10,"free",j) for j in range(2,10)]
+    Path("certificates/degrees.json").write_text(json.dumps(series,indent=1)+"\n")
+    print("degree sequence",[v["floor12"] for v in series])
