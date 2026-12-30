@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`ebbb1b94…`), after `checks/ellis/computed/fix_tick.pl` (read first) was run here on `5dbc202c…`; the result matches. It was written at Billy's "Force the tick". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`5f80aefe…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_tick_2.pl`) were run here on `ebbb1b94…`; the result matches. It was written at Billy's "Force the tick". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisTick.lean` (the report's `Tick.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). Also saved: `checks/EllisPlus.lean` (sha256 `f647f2cf…`), the session's attack on step 160 of the Pusey session: a count of lines keeps less of every pattern than of the even one, so no count gives the sign of a time (`less`); it compiles, standard axioms.
 - `.obl`: `checks/ellis/obl/fortysixth/` holds `K1_tick.obl` and its generator, as changed by `checks/ellis/computed/fix_gen.pl` (read first; the result matches `7f0a0ada…`); the generator (text only) rewrites the file byte for byte (`fe72d463…`). `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/strips.lean` (read first) was run here with 1000: −47.233643 against −47.232402, −127.090446 against −127.089186, −180.632037 against −180.630795, as reported.
@@ -120,13 +120,13 @@ None of this is new to physics. It is T. Regge's form of Einstein's law, with ti
 ## 9. What is not shown
 
 - What makes the waves, in numbers. A thing that moves has a slanted line, and the length of that line reads all ten numbers. So it should be the source. Not worked out.
-- Strong pulls. Area × gap is a rule for them too, but nothing here tests it.
-- The cells with the opposite sign. The program counts the squares of ticks with a plus, so that all angles are plain ones. For a net at rest `at_rest` says that the sign does not matter.
+- Strong pulls. Area × gap is a rule for them too, but nothing here tests it. (`EXPAND.md` tests it for closed spaces of equal cells.)
+- The cells with the opposite sign. (`EXPAND.md` has them.) The program counts the squares of ticks with a plus, so that all angles are plain ones. For a net at rest `at_rest` says that the sign does not matter.
 - Three directions of space.
 
 ## 10. The next reduction
 
-Now there is one rule for lengths and ticks, and it is not only for weak pulls. In run 13 sixteen cells closed up like a sphere. Its edges can now get longer or shorter from tick to tick. And line 5 of the short list still asks what stretches the light from far away. **So the question to force is: does a closed space of cells grow, by this rule?** This is Ellis's own subject.
+Now there is one rule for lengths and ticks, and it is not only for weak pulls. In run 13 sixteen cells closed up like a sphere. Its edges can now get longer or shorter from tick to tick. And line 5 of the short list still asks what stretches the light from far away. **So the question to force is: does a closed space of cells grow, by this rule?** (`EXPAND.md`: yes, it cannot stand still. In fine cells it obeys Friedmann's law.) This is Ellis's own subject.
 
 ## 11. How it was checked
 
