@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 09 · charging the hinge, global contact completion and exact obstruction](hinge/README.md) · [Updated atlas](hinge/atlas/Hinge.html) · [Replay](hinge/Replay.md)
+
 [Bundle 08 · mixed spectra, cap rigidity and selector reuse](cross/README.md) · [Updated atlas](cross/atlas/Across.html) · [Replay](cross/Replay.md)
 
 [Bundle 07 · sharp caps, three radii and the entire high side](triple/README.md) · [Updated atlas](triple/atlas/Third-draw.html) · [Replay](triple/Replay.md)

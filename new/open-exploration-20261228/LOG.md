@@ -432,3 +432,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 98 · Uniform isolation and sharp reuse ranges
 
 [Report 48](finster/cross/isolation/README.md) gives an existential neighborhood of each solved spectral range and a sharp fourth-power stability estimate. [Report 49](finster/cross/selector/README.md) distinguishes three F18 protocols by the mixed cubic moment while proving that all their actual prices exceed the target. The unrestricted lower crossing remains open. [Atlas and reproducibility](finster/cross/Replay.md).
+
+## 99 · Paying the mixed hinge
+
+[Reports 50–53](finster/hinge/README.md) price the original failed cubic test, prove simultaneous explicit spectral and cap isolation widths, and charge arbitrary split clouds on the sixteen projected directions. A new cap comparison confines the angular debit to a quadratic strip. The selector experiment separates three actual prices and gives a sharp nine-call occurrence ambiguity outside the four-call restriction.
+
+## 100 · Global closure and the exact remaining test
+
+[Report 54](finster/hinge/orbit/README.md) classifies the closed demicube graph under one-sided separation, prices the whole unbounded boost family and handles arbitrary split clouds under explicit determinant conditions. [Report 55](finster/hinge/capacity/README.md) solves the original fixture for all masses and gives an equivalent finite rational obstruction with the full pair price. Excluding all such lists remains open. [Atlas and replay](finster/hinge/Replay.md).
