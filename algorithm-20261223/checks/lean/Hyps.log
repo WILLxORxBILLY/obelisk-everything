@@ -83,6 +83,8 @@ Comparison.prescribe :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p
 Comparison.prescribe3 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q ;; ∀ (c1 c2 : Bool), C.add (C.sm c1 p) (C.sm c2 q) ≠ r
 Comparison.prod_jacobi :: 
 Comparison.prod_turn :: 
+Comparison.produce_one_register :: C.add z (C.prod x y) = C.add z' (C.prod x y)
+Comparison.produce_one_register_out :: 
 Comparison.production_forced :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ a b, F a b ≠ C.zero ∧ F a b ≠ a ∧ F a b ≠ b
 Comparison.resid_add :: 
 Comparison.resid_fix :: C.B a p = false ;; C.B a d = false
@@ -176,6 +178,11 @@ Prices.table_core ::
 Prices.table_eq :: 
 ProdCo.cx_eq :: ObeliskChain.ProdCo.cx c d = ObeliskChain.ProdCo.cz
 ProdCo.two_triples :: ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.ey     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz ;; ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.exy     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz
+ProducePrice.no_register :: ∀ (x y : Bool × Bool), t x y = ObeliskChain.PriceCheck2.prod2 x y ;; ∀ (x y x' y' : Bool × Bool), (t x y, u x y) = (t x' y', u x' y') → x = x' ∧ y = y'
+ProducePrice.pigeon :: 
+ProducePrice.produce_needs_register :: ∀ (x y x' y' : Bool × Bool), s x y = s x' y' → x = x' ∧ y = y'
+ProducePrice.pts_dist :: i ≠ j
+ProducePrice.pts_zero :: 
 Types.app_inj :: ObeliskChain.Types.app l x = ObeliskChain.Types.app l y
 Types.bit_fusion_is_xor :: ∀ (x : Bool), op x false = x ;; ∀ (x y : Bool), op x (op x y) = y
 Types.pattern_is_invariant :: 

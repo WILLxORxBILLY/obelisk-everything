@@ -22,7 +22,7 @@ Agent-written, 2026-12-25. A list of what would advance the work from here. Sect
    - is the closure complete;
    - is reuse compulsory;
    - how much does one law carry;
-   - what `produce` costs (added Dec 30).
+   - what `produce` costs (added Dec 30; **ruled by Billy, Dec 30: cost 1**, exact by `ALGORITHM.md` 1.19 row 80).
 2. **Gaps in the language dictionary**, found by evaluating the record's .obl (section 1.18):
    - **Registers.** `DICTIONARY.md` does not say what `compare(u, register)` or `compare(register, register)` reads. The files' usage, and every judgment that depends on it (147 uses), fit "the first slot".
    - **Word letters.** `J` and `Y` as letters: I read J = XZ and Y = iXZ.
@@ -54,7 +54,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 - **What fires.** The selection between allowed actions (A1, A2, section 1.10; contradiction 13). Every dimension leaves this supplied: a larger reversible record "cannot select between the alternatives" (`drive:GAMMA` §5, line 58).
 - **Self-sustaining expressions.** "Whether the available expressions necessarily generate such complementary participation is the next unresolved mathematical question." (section 1.14).
-- **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points. Dec 29: the algebra words are settled (`ALGORITHM.md` section 1.20). Above `compare` nothing is supplied once the comparison separates. Below it, compositionality is derived from the price of `compare` (row 74), name-freedom is the type of `port` (row 02), and independent variation is the absence of a declared tie (row 75). Dec 30: the prices follow from erasure-free steps (row 77) and the port type is name-freedom (row 78). What is left: one bit as the unit of a reading, two readings of mine (choice 9 in `SEMANTICS.md`, and `compare` as an interaction term, row 76), and the misfit price of `produce` (contradiction 18).
+- **Supplied against forced.** Which tables, dynamics, menus and weights can be derived instead of supplied (section 1.18). The forcing results listed there are the starting points. Dec 29: the algebra words are settled (`ALGORITHM.md` section 1.20). Above `compare` nothing is supplied once the comparison separates. Below it, compositionality is derived from the price of `compare` (row 74), name-freedom is the type of `port` (row 02), and independent variation is the absence of a declared tie (row 75). Dec 30: the prices follow from erasure-free steps (row 77) and the port type is name-freedom (row 78). What is left: one bit as the unit of a reading, two readings of mine (choice 9 in `SEMANTICS.md`, and `compare` as an interaction term, row 76), and the price of `produce`, now ruled 1 (contradiction 18, row 80).
 - **General proofs behind finite checks.** These are not checked:
   - the quantum lower bounds;
   - the minimum of 17 under full symmetry;
@@ -69,7 +69,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`: the headline numbers and the sharp construction are checked (`ALGORITHM.md` 1.16 item 35); the necessity proof is not;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Done Dec 28: `SEMANTICS.md` states the evaluator's rule for each word, marks each as same, narrower, my reading or the files' other form, and lists nine choices for Billy to rule on.
-3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 79, L1 and L2. Still open, each checked only on finite cases so far:
+3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 80, L1 and L2. Still open, each checked only on finite cases so far:
    - the rest of `descent-3e80-ports`: the Invisible Loop and Sharp Coherent Envelope Theorems (sections 4 and 5), which are operator-algebra results. They are now checked by exact computation of the algebra (`ALGORITHM.md` 1.16 item 34: every 5-site graph and sensor set, and both constructions through n = 7), not proved in general; the counting step of section 5 is proved in Lean for every k (1.19 row 64). A Lean proof needs matrix algebras over ℂ, which core Lean lacks. Section 3 is proved (rows 52, 53, 56, 58). The Junction Theorem in full (rows 45 to 48 and 51) is proved. The Minimum Placement Theorem is proved in full (rows 49, 50, 57). (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
 
    Each new theorem goes into the table in `ALGORITHM.md` 1.19. Then refresh `Chain.log` and run `checks/refresh_counts.py`, which refuses a named theorem that is missing from the axiom log.
