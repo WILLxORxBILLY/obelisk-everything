@@ -85,3 +85,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [03.2.5 · Exact common-omission equivalence](after/bridge/OMISSION.md#25-an-exact-equivalence-for-one-extra-requirement) · [Formal implications](after/bridge/Common.lean) and [reports](after/bridge/Common.log).
 
 * [03 · Complete report](after/bridge/REPORT.md) · [34-module rebuild](after/bridge/rebuild.log) · [Interactive atlas](after/bridge/bridge.html) · [Six figures, exact data and replay](after/bridge/README.md#atlas).
+
+* [04 · Forced certificate sensitivity](after/sensitivity/FIBRE.md) · [Lean files and verification](after/sensitivity/README.md) · [Native signs and reversals](after/sensitivity/native/README.md).
