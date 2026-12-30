@@ -524,7 +524,7 @@ Billy, Dec 29: "keep going". Step 132.
 2. *Forced, every frame, for the growth law of large starts:* differences between two kinds that are other die out, only even proportions last, and all kinds that hang together end up even. [Lean: `differences_die`, `only_balance`, `Together.even`] That large starts follow the law is Kurtz's theorem, cited.
 3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
 4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
-5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever on one pair and its copies. In every other frame they even out in rounds too (step 148). [scan: `NoneFavouredScan.py`]
+5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever on one pair and its copies. In every other frame they even out in rounds too (steps 148 and 162). [scan: `NoneFavouredScan.py`]
 6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
 
 **Outcome.** Force, given equal chance. Complete on one pair, in part for more.
@@ -574,6 +574,23 @@ Runs O, P and Q supply that every ready comparison is as likely as any other. Th
 4. *What it excludes in the bare frame:* favouring the rare, the new, or what has waited long. A formulation may still add such a rule.
 
 **Outcome.** Force, given that chance picks.
+
+### Run S. Do rounds even out from far away as well?
+
+Step 148 (the Pusey session's) proved for rounds, near even, that every frame settles except one pair and its copies. The way there it had only from computed runs.
+
+**Collision.** Two mixes in one frame: one near even, one a million to one. Near even, one number decides. Far away, that number says nothing: a mix could swing for ever without coming near.
+
+**Least distinction.** The ratio of a kind to one that is other to it. Take the greatest.
+
+**Report.**
+1. *Forced:* it never grows in a round, in any frame. [Lean: `Within.round`]
+2. *Forced:* it can stand still for 12 rounds only where silence carries over. That is one pair and its copies. [Lean: `no_standstill`, `five_steps`]
+3. *So:* every other frame evens out from every finite start. [Lean: `rounds_even_out`, step 162]
+4. *Stripped:* on one pair the ratio of x + y to x stays beyond 2, now one way, now the other. [Lean: `one_pair_swings`]
+5. *What it takes away:* beyond one pair and its copies, the even mix needs no word on which comes first. By chance, one at a time (Run P, on paper), or all together: the end is the same. Something must still say that the next ones go at all.
+
+**Outcome.** Force, given the beat. Complete.
 
 ---
 
