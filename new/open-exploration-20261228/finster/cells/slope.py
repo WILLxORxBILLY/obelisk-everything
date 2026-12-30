@@ -39,7 +39,7 @@ def prove(fn):
                     return 1
                 def free(t):
                     return ((B('1.75')-2*D-h/2)*t+(M*3/4-3*s*A)*t*t
-                          -s*F+(M-g/2)*T+M*(g*(top-bot)/(2*(h-M*t)))**2)
+                          -s*F+(M-g/2)*T-M*(g*(top-bot)/(2*(h-M*t)))**2)
                 if s>0:
                     for t in cover(B('1.35'),B('1.52'),12):
                         if not free(t)<0:return 2

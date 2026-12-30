@@ -18,3 +18,22 @@ The target is $S+T/8\ge17/640$ on all spin-two admissible probability measures o
 Two independent Pauli expansions and an exact reconstruction of all six radial blocks passed. A positive scalar remainder forces the spectrum in equality, even on noncompact probability spaces. Thus **a non-strict global pair comparison suffices**. With the spectrum fixed, the ten equally weighted words are the unique minimizer up to unitary equivalence, simultaneously for S and T. This last theorem has two proofs independent of the bulk tests.
 
 Every budget above 9/80 admits a strictly better competitor for S, and below 9/80 the ten words are infeasible. The proposed budget is therefore the only possible one. The unrestricted multiplier set is contained in [1/36,1/6]. There is an unconditional sharp minimum on the entire lower budget interval [1/15,3/40]. See the range proof for the competitors and qualifications.
+
+## What failed, and what can be proved without it
+
+[Bulk audit](bulk/README.md) · [Real root proof](bulk/Root.lean) · [Original numerical diagnostics](bulk/numerical.log) · [Earlier through EIGHT](history/earlier.md) · [NINE and TEN](history/middle.md)
+
+The initial grid covers the full domain. The archived upper root enclosure fails even one floating-point step below a multiple-root input. The negative quartic residual is exact. This defeats a numerical premise of the proof, without exhibiting a lower-action competitor. I independently replayed the quick pass, 3,204 sampled base pairs with retries and the direct ten-point and 200,000 random pair diagnostics. I did not rerun the full historical bulk traversal. Its aggregate log cannot certify the missing bounds.
+
+[The corrected local proof](cells/README.md) now **closes all orientations** in the full neighborhood $|w-1/\sqrt2|,\xi\le .01$. For arbitrary probabilities with mean trace one whose positive-trace part is supported there, the supporting inequality, uniqueness and quantitative stability hold. No estimated error margin from the original C loop enters this result.
+
+To obtain the audit inputs without checking out or modifying the source branch, run from the research checkout with the pin fetched.
+
+```sh
+pin=af428fa80610b086ee44f6834c107fb2fcb6ddfc
+a=$(mktemp -d)
+git archive "$pin:finster-20261230" | tar -x -C "$a"
+(cd "$a" && sha256sum -c SHA256SUMS)
+```
+
+The tree is ebe5b9bf78bdc7cc93e3d3c4a57bc89f3f9db912. The manifest SHA-256 is fe6cb3cd791c622e69b3ec1c9055f85de9a38be2ce35de3597bd254c21875373. All 86 entries checked. The supplements describe earlier sources and their separate levels of verification. Exact checks for earlier/ run as documented there with [output](history/earlier.log) stripped of trailing spaces. For the two numerical diagnostics run `python3 allfloat.py kernel_all.json` and `python3 direct.py 1 0` inside eleven/. The zero skips downhill searches.

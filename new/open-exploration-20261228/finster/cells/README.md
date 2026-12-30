@@ -30,8 +30,21 @@ Put $\rho=\max(|w-1/\sqrt2|,\xi,|w'-1/\sqrt2|,\xi')$, scale the coordinates by $
 
 [faces.cpp](faces.cpp) checks the negative of this lower bound on the three faces $y_w=\pm1,y_\xi=1$. Exchange symmetry covers the other three. The code upper-bounds its corners. For the polynomial part it retains the signed constant second derivative of pure squares and uses absolute monomial bounds elsewhere. For the subtracted norm product the upper bound on the second derivative of the lower bound costs at most $|R_{ii}|hh'+2|R_i|h'$ for a variable of the first norm h, interchanging partners as needed. This follows from convexity and the unit Lipschitz bound. At a zero norm the derivative jump of the lower bound is downward. The chord loss is therefore still at most the positive curvature bound times width squared over eight. Apply in each coordinate.
 
-Input intervals are outward-checked hexadecimal endpoints. All cost sums, magnitudes, square roots and curvature losses use IEEE binary64 rounding toward positive infinity. Negative corner coefficients use lower absolute powers via negated products. Both children use the same split point. The executable requires assertions and tests dynamic rounding. All worst upper bounds are below $-2^{-17}$. Thus the slack on these strips is at least $2^{-17}\rho^2$. This proof does not certify any other bulk cells.
+Input intervals are outward-checked hexadecimal endpoints. All cost sums, magnitudes, square roots and curvature losses use IEEE binary64 rounding toward positive infinity. Negative corner coefficients use lower absolute powers via negated products. Both children use the same split point. The executable requires assertions and tests dynamic rounding. All worst upper bounds are below $-2^{-17}$. Thus the slack on these strips is at least $2^{-17}\rho^2$. This face calculation alone does not certify the intermediate spectral weights.
 [sign]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/af428fa80610b086ee44f6834c107fb2fcb6ddfc/finster-20261230/nine/Forced2.lean#L6-L73
 [jets]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/af428fa80610b086ee44f6834c107fb2fcb6ddfc/finster-20261230/eleven/jets6.py#L43-L66
 [driver]: https://github.com/WILLxORxBILLY/obelisk-everything/blob/af428fa80610b086ee44f6834c107fb2fcb6ddfc/finster-20261230/eleven/local6.py
 [src]: https://github.com/WILLxORxBILLY/obelisk-everything/tree/af428fa80610b086ee44f6834c107fb2fcb6ddfc/finster-20261230
+
+## Closing the entire spectral neighborhood
+
+[strip.py](strip.py) treats the **remaining** spectral weights in this same neighborhood, including all orientations. Write $T_0=U+V$, $h=2-D+E$. The free top value bounds every penalty even if its vertex is infeasible. Expanding the slack leaves a cubic
+$$
+ (M/4-\sigma A)s^3+(7/8-D-h/4)s^2+
+ ((M-g/2)T_0-\sigma F)s+Fww'-G-hT_0
+$$
+minus $(g(U-V))^2/(4P)+|R|ee'$. On $[.65,1.35]$ for the positive pole and $[.65,1.52]$ for the negative pole, bound the subtracted terms by absolute norms as above, with $ee'\le2H^2$. Check the sign conditions separately, using $|\operatorname{tr}AA'|\le1-ww'$ when the trace is negative. For a cubic f on $[a,b]$ the Bernstein coefficients are $f(a), f(a)+(b-a)f'(a)/3, f(b)-(b-a)f'(b)/3, f(b)$. Form these as jets **before** bounding by the norm. Every coefficient after both losses exceeds $1/64$ by interval arithmetic. The Bernstein weights are nonnegative and sum to one.
+
+Consequently the [support and stability theorem](../geometry/README.md) holds **unconditionally for all probability measures whose positive-trace points almost surely satisfy** $|w-1/\sqrt2|,\xi\le .01$. Zero and negative traces require no such restriction. The equality classification and the constrained optimum follow in this class. No support cardinality, orientation or atomicity hypothesis is used.
+
+**Review correction.** In the first version of slope.py the correction in the derivative of the free slack was added with the wrong sign. It is $-M(g(U-V)/(2P))^2$ since $P=h-Ms$. The current [replay](replay.log) includes the corrected derivative and the additional cubic check. Both strips still pass without subdividing the shape coordinates.

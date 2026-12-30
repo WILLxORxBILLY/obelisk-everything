@@ -340,3 +340,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 75 · Split spectral rigidity from the remaining inequality
 
 [Independent kernels](finster/kernel/README.md) · [Geometry](finster/geometry/README.md) · [Range](finster/range/README.md) · [Lean](finster/lean/README.md). Two exact angular computations and integer tests at rational endpoints give a positive scalar remainder. It controls distance to word spectra assuming only non-strict bulk comparison. Separate unconditional proofs give sharp S and T on that orbit, the exact unrestricted lower-budget segment, and a sign-cube perturbation excluding every budget above 9/80.
+
+## 76 · Isolate a false upper bound and close the entire local theorem
+
+[Exact Newton counterexample](finster/bulk/README.md). The one-step examples fail in both fast and strict builds on different inputs. [Lean](finster/bulk/Root.lean) verifies the returned rationals lie below real roots. This refutes the enclosure, not the variational claim. Corrected the sign in the free-vertex derivative in the first local audit and replayed all checks. A [cubic Bernstein argument](finster/cells/strip.py) now covers every remaining spectral weight in the .01 neighborhood. [Historical certificate audits](finster/history/earlier.md) · [NINE and TEN](finster/history/middle.md).
