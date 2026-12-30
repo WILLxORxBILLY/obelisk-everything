@@ -603,12 +603,27 @@ The Lincoln session read "get compared" in the answer of Dec 29 (Run M) as *done
 
 **Report.**
 1. *Forced:* from one x and one y, comparisons do not go one at a time. A rule that picks the first one uses names. Chance with even odds leaves things out. Chance with uneven odds goes against the answer on the odds (Run R). [step 168; `Late.lean`, Lincoln session; part on paper]
-2. *The least that is left:* a beat, in which each ready one goes with one and the same chance c. Rounds are c = 1. Only there is nothing left out in every run. Below 1 it is so with probability 1. Read strictly, the answer leaves rounds.
+2. *The least that is left:* a beat, in which each ready one goes with one and the same chance c. Rounds are c = 1. Only there is nothing left out in every run. Below 1 it is so with probability 1. Billy said "Always" to this, so c below 1 is out (Run U).
 3. *c changes little.* Everything is made for every c. In every frame except one pair and its copies the mix ends even for every c. [Lean: `any_beat`; the part with chance on paper: `related/Beat.md`]
 4. *Runs O, P and Q* are now about an added order, not the bare frame's. Run S is about rounds, which keep to the answer.
 5. *Limits:* the beat, c, and that comparisons in one beat do not sway each other are supplied. *When* a thing gets compared has not been asked. Uneven starts, where a rule might pick without names, are open.
 
 **Outcome.** Force, for "not one at a time" from one x and one y. The beat is the least repair.
+
+### Run U. Is the order settled?
+
+Told that a chance below 1 lets some runs leave a thing out for ever, with chance 0, Billy said "Always, keep going" (Dec 30). So: in every run.
+
+**Collision.** Two rules leave nothing out in any run and name nothing. One does all that is ready at each beat. The other holds back a thing that is the only one of its kind. What is made in the end is the same. When it is made is not.
+
+**Report.**
+1. *Forced:* with chance and even odds, a point comes again and again where all that is ready goes at once. [Lean: `a_sweep_comes`]
+2. *Forced, if the wait looks at the two only:* nothing may be put off. Every run is the run of rounds. [Lean: `none_may_wait`, `then_rounds`, `only_rounds`]
+3. *Then the beat is not supplied either.* The beat of a thing is its depth. [Lean: `when_is_depth`, Lincoln session]
+4. *Stripped:* the second rule above shows that "looks at the two only" is needed. [Lean: `without_two`]
+5. *What it would settle:* no chance, no schedule, one history for each start.
+
+**Outcome.** Underdetermined, by one question: "Once two things can be compared, should only those two decide when it happens?" It is Billy's.
 
 ---
 
