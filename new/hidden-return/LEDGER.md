@@ -60,3 +60,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 06 · The first positive delay
 
 [Report 06](06/REPORT-06.md) gives a decision threshold for two genuine undo-linked releases and one silent wait. Periodic positive-delay menus have a finite test even with time-dependent entrance requirements. An isolated one-step menu permits an effective halting reduction with fair binary answers. The one-wait construction needs a transient entrance and growing names. [Proof](06/ONE-WAIT.md) · [Ledger and limits](06/LEDGER.md) · [Interactive atlas](06/atlas/index.html) · [Verification](06/replay.sh). The audit keeps the two-direction fixed-interpreter result distinct and reconstructs the observer product and parity tests on their stated source assumptions.
+
+## Edition 07 · A recurrent entrance
+
+[Report 07](07/REPORT-07.md) gives a stationary window criterion, a distance bound and a rational target at distance zero from finite devices with no finite realization. [Five fixed names](07/RECURRENCE.md) suffice even at one recurrent public vertex. Two fair names with a constant tail and whole-pair requests admit a cutoff. A hidden positive unit can be enforced at every date. The original computation also needs synchronized initialization. Undecidability for fully recurrent numerical inputs remains open. [Ledger](07/LEDGER.md) · [Interactive atlas](07/atlas/index.html) · [Exact replay](07/replay.sh).

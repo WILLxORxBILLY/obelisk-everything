@@ -9,7 +9,7 @@ echo '06 replay: 27 Lean checks and both original devices match'
 sh checks/native.sh "$1"
 lean --root=../06/proof -o "$1/lean/Flow.olean" -DwarningAsError=true ../06/proof/Flow.lean >"$1/Flow.log"
 cmp "$1/Flow.log" ../06/proof/Flow.log
-for m in Audit Recurrent; do
+for m in Audit Recurrent Transport; do
   lean -DwarningAsError=true proof/$m.lean >proof/$m.log
   echo "$m $(grep -c 'axioms' proof/$m.log) checked"
 done
@@ -17,3 +17,7 @@ if grep -En 'sorryAx|native_decide|^axiom |^opaque |\bsorry\b|\badmit\b' proof/*
 python3 recurrent.py "$1"
 rustc -D warnings -C overflow-checks=yes -O checks/independent.rs -o "$1/check07"
 "$1/check07" "$1/signs.bin"
+python3 transport.py
+python3 five.py
+python3 experiments.py
+python3 checks/variant.py

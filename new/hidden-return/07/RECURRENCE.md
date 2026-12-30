@@ -105,3 +105,52 @@ Drop $A$ as a probe name. Keep the six-by-six local principal submatrix and ever
 Repeating the finite window from a uniform phase gives rational positive-instance vectors converging to the impossible one. In this variant several one-step entries vary. Each change in a pair-cell probability is at most $1/n$. No other row changes. Fixed initial support cannot suffice along this sequence. Otherwise take a converging subsequence of its bounded list of weights, padding by zeros and fixing an order, and a diagonal subsequence of the sign tables converging at each date. Every fixed cylinder passes to the limit. That would give finitely many sign paths with the impossible infinitely many distinct correlations in A2. This also proves unbounded physical size. A claim that six is minimal would require new arguments.
 
 **Control on the obstruction.** Dropping the three all-delay rows restores a finite realization at zero discrepancy. The stationary adjacent-window marginal of any stationary extension of the pair construction gives a balanced flow on the finite alphabet of local sign vectors. For an explicit stationary extension, use a uniform angle in place of the four phases for this existence proof. Its second moments are identical. Alternatively average adjacent pairs over increasingly long finite windows and take a subsequential limit. Decompose the balanced flow into finite directed cycles and realize those cycles. The adjacent-law constraints are rational, so an exact rational flow exists. Replacing the exceptional copies by unconstrained edges instead allows the one-column construction. Both ingredients matter.
+
+<!-- page -->
+
+## A7. Five names by sharing a response across dates
+
+**Theorem 07.8.** The fixed-guard obstruction and unbounded positive-instance costs already hold with five names $X,A,B,S,V$. One of the three residual signs now belongs to the next date. Its mass must agree on both sides of the transition.
+
+Use fair signs. Set $C=B_{t+1}, U=S_{t+1}$ in the following six columns. Require all within-date and one-step pair products among $(A,B,S,V,C,U)$ given by the edge law $f$ below, and $A_{t+1}=B_t$. These specify only products of two signs per test. The letters $C,U$ reuse names. Also require
+
+$$E[X_t A_t]=1/64,\qquad E[X_t B_t]=1/16,\qquad
+E[X_t S_{t+j}]=E[X_t V_{t+j}]=0\quad(j\ge0).$$
+
+Take each listed row and its global sign negative. On negatives keep $f$ and negate the auxiliary coefficients $h,k$.
+
+$$
+\begin{array}{rrrrrr|rrr}
+ A&B&S&V&C&U&18f&8h&8k\\\hline
+ -&-&-&-&-&-&1&0&-1\\
+ -&-&-&+&+&+&1&0&-1\\
+ -&-&+&+&+&-&2&-2&-1\\
+ -&-&+&-&+&+&1&0&1\\
+ -&+&-&+&+&-&1&0&2\\
+ -&+&-&-&+&+&1&-2&0\\
+ -&+&+&-&+&-&2&0&0
+\end{array}
+$$
+
+The rows give $2A-B+2C=S+U+V$. The specified products force the same identity by its expected square, regardless of whether the device uses the listed edges. Multiply at each date by $X_0$ and average. The lag-zero condition on $A$ supplies the missing negative index. For $b_j=E[X_0B_j]$ this gives $b_0=1/16$, $b_1=1/64$ and the old recurrence. Thus $5b_j=c_j$ of A2. The same odd-numerator obstruction applies.
+
+<!-- page -->
+
+## A8. The shared edge really transports
+
+Let $O,I$ sum edge weights by source $(A,B,S)$ or destination $(B,C,U)$. Summing the fourteen entries gives
+
+$$Of=If,\quad Ih=-Ok,\quad Ik=Oh+Ok/2.$$
+
+The column sums against $h,k$ are respectively $(1,0,0,0,-1,0)$ and $(0,1,0,0,1/2,0)$. Against $f$ they vanish. Choose uniformly one of the following two sequences or their negatives, negating $z$ together with $u$.
+
+* $u_t=\cos(t\theta)$ and $z_t=u_t$.
+* $u_t=-\sin(t\theta)/\sin\theta$ and $z_t=15u_t/16$.
+
+Both sequences satisfy $u_{t+1}=u_t/2-u_{t-1}$ with rational initial pairs $(u_{-1},u_0)$ equal to $(1/4,1)$ and $(1,0)$. Thus $|z_t|\le1$, $|u_t|<16/15$. At date $t$ assign edge law
+
+$$g_t=f+(u_{t-1}h+u_t k)/8.$$
+
+It sums to one. Each perturbation has size at most $(16/15)(3/8)/8=1/20<1/18$. The identities give $I g_t=O g_{t+1}$. Start with the source law and use each edge weight divided by its source mass. This produces one consistent finite path law. Given the chosen modulation draw $X_t$ independently of the path with mean $z_t$. Expand everything into rational words before execution.
+
+Averaging restores $f$. The conditional means of $S,V$ vanish. Those of $A,B$ are $u_{t-1}/8,u_t/8$. Since $E[z_i u_j]=\cos((i-j)\theta)/2$, all required products hold, even at signed offsets for the tail. Thus every horizon works. Closing the path into a cycle with a uniform initial phase changes only one-step cells by at most $1/n$. The compactness argument of A6 gives unbounded costs. [Exact data](data/five.json) include the six-column Gram matrix. [Replay](five.py) constructs whole words as well as checking the transport equations. No minimality below five is asserted.

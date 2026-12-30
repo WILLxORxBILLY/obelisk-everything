@@ -1,0 +1,42 @@
+# Research ledger · Report 07
+
+[Baseline 06](https://github.com/WILLxORxBILLY/obelisk-everything/commit/dcd1993726f921cad8560bde32c37d4b58d6caa3) · [First verified increment](https://github.com/WILLxORxBILLY/obelisk-everything/commit/5f0546cd6c4c98730d9c44fde5851958962dd8c0) · [Commit and blob pins](checks/sources.log) · [Report](REPORT-07.md) · [Proof appendix](RECURRENCE.md) · [Replay](replay.sh)
+
+## Theorems, controls and scope
+
+| Claim | Evidence | Boundary |
+|---|---|---|
+| 07.1 · Missing rational endpoint | [A1–A6](RECURRENCE.md), [rational generator](recurrent.py), [Rust](checks/independent.rs), [signed recurrence](proof/Recurrent.lean) | Seven fixed names for the one-parameter line. Six suffice for the obstruction by moving one column. All fixed pairs have fair margins. All waits before the first read are legal returns. |
+| 07.2 · Finite iff some balanced window is flat for every single response | [§§2–4](REPORT-07.md), [balanced transport](proof/Transport.lean), [face search](transport.py), [support checks](data/flat.json) | A single recurrent wait, actual undo and a periodic tail from delay two. No uniform bound on private plans. Window rank is measured on positive words. A first numerical vertex can miss another valid support. |
+| 07.3 · Closure and distance | [§5](REPORT-07.md), [seams](data/seams.json) | Outer LP error at most 1/n on full public coordinates. Fixed extra affine equalities need not be preserved. An exact rejection at distance zero needs more than distance estimates. |
+| 07.4 · Two-name decision | [§6](REPORT-07.md), [pair solver](transport.py), [grid](data/two.json) | Single vertex, constant tail, fair signs and whole-pair requests. The one-name family with increasing public period uses [complementary clocks](data/clocks.json). |
+| 07.5 · Fixed names with a growing transient | [§7](REPORT-07.md), [old compiler](../06/ONE-WAIT.md) | Written effective reduction. The fixed interpreter needs a variable number of initial loading dates. The finite palette and uniform name bound do not give a fixed guard. |
+| 07.6 · Recurrence can force a private positive event | [§8](REPORT-07.md), [fair encoding control](checks/variant.py), [data](data/variant.json) | Arbitrarily small mass, one disjoint calendar for each period at least four. This supplies the unit in the earlier proof. Synchronized initialization remains a separate problem. |
+| 07.7 · Identifying current commands and points | [§§9–10](REPORT-07.md), [45 partitions](data/ports.json), [Lean separation](proof/Recurrent.lean) | Sharp configurations, independently completable permutation letters with the specified inverse ties. With a supplied stochastic law use the displayed-row criterion. An unspecified word differs from an observable refusal. |
+| 07.8 · Five names | [A7–A8](RECURRENCE.md), [14-edge calculation](five.py), [complete four-date law](data/fivewords.json), [Lean](proof/Recurrent.lean) | Every horizon works. No finite device works at the limit. Unbounded costs among finite devices at fixed guard, alphabet and bounded response rank. No minimality claim for five. |
+
+## Interpreting the boundary question
+
+The request identified the seventh session by topic. I used the [recovered Markovian exchange, answer 7413](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d08ea2506816c232b3804ca09a6a540cd9decef/1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md#L1908), including lines 2104–2163 on private states, wiring and current operative junctions. The [sovereignty development](https://github.com/WILLxORxBILLY/obelisk-everything/tree/c3305f4c8204fd5371cc0acda82066081323891c/obl-20261223) adds OBL §§3.5, 3.7, DERIVATION §§24, 29–30 and the finite Meeting checks. A shared line end, an invariant direction and a supplied operational name have different definitions. Here only joint incidence and actual permitted commands enter the new experiment. The inference is mathematical. I have no independent identification of a separately numbered conversation.
+
+[Observer-composition 06](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d08ea2506816c232b3804ca09a6a540cd9decef/new/observer-composition/REPORT-06.md) distinguishes a specified fusion from identical internal comparison rows in a larger domain. [Integration 06](https://github.com/WILLxORxBILLY/obelisk-everything/tree/ef1402f45a116c960ba42bbe35e7c62300e22e96/new/integration/report-06) supplies the distributive descent, reverse matching qualification and nested-bank estimates used in §11. Their shared decoder and permitted suffix are essential. No general translation from a nonorthogonal basis to a physical measurement or from quantum dimension to seed support is used.
+
+## Audit record
+
+* [Run](checks/run.sh) rechecks the [06 inputs](../06/LEDGER.md) in scratch and verifies their manifest. Its 27 Lean checks and independent comparisons include the earlier false split, calendar, finite binary comparison table and actual ordered starts. [Audit](proof/Audit.lean) adds six lemmas. In particular the physical return theorem consumes a single positive atom, a return with a drop and a compiled table satisfying the local rows. It derives a positive unit and a halt before the physical period. It does not formalize universal-machine simulation.
+* [Recurrent](proof/Recurrent.lean) adds ten checks for dyadic parity, sum and scaling, no return, unnamed inverse separation, invariant linear tests and the five-name transfer. [Transport](proof/Transport.lean) adds three checks for the step from a positive conserved prefix law to unique incoming arrows. The written proof constructs that law and the successor from the flat window. The [proof logs](proof/) record dependencies. No proof by enumeration of an unbounded input is claimed.
+* [Native](checks/native.sh) tests parity visibility, command plus endpoint identification and the six allowed sign triples. The pinned raw engine runs and checks all models. Certification exits 2 on StandardComplexity. [Raw and adapted evidence](native/) is kept separately. Exactly one unused import is deleted per generated file. Lean checks 18 claims with warnings treated as errors. These judgments describe the finite native rows only.
+* [Rust](checks/independent.rs) reads integer-weighted sign words directly and checks all five-date seven-name products, both seams and positive masses on 25,280 physical slots. [Python](recurrent.py) verifies all open and cyclic constraints through six dates. [Five](five.py) additionally checks exact symbolic edge coefficients, 1,088 whole words and 4,225 ordered offsets. In the six-name variant the actual sign at the previous date is reused. The phase-selection and wrapped-copy events appear together in [the variant table](data/variant.json).
+* [Browser](checks/browser.py) exercises 103 paths and 592 tick positions per width at 1160 and 390 pixels, including timer reversal, selector changes, impossibility examples, posterior normalization and reverse residuals below 1e-10. The source probabilities are rational. [Atlas](atlas/index.html), [five print plates](atlas/Atlas-07.pdf) and [21 pages](Report-07.pdf) are regenerated in the replay. Browser screenshots and rasterized pages go to scratch.
+
+## Next falsifiable target
+
+Determine whether the rational boundary admits an effective test for flat extension. A negative proof by the old program would need a replacement for the pure shared entry after stationary averaging. For a smaller witness, three and four fair names with one vertex and constant tail remain between §§6 and A7. Fixing all numerical choices to a finite list as well as both menus would give only finitely many specifications.
+
+## Stronger control for the separate-rank test
+
+A pooled plateau can even certify an impossible target if used by itself. Take four fair names numbered 0 through 3. Force next name i to equal present name i+1 modulo four. Require name 2 followed by name 0 to have correlation zero at every lag. The uniform law of the sixteen simultaneous letters followed by their left rotations balances exactly. It passes the required products at all displacements fitting two dates, including −1 by saturation. All columns together have rank five including the constant, at both widths. But after two steps name 0 must equal the original name 2 on every positive seed, forcing product one. The individual plateau test rejects this window. Run the standalone additional check from 07 with
+
+~~~sh
+PYTHONPATH=. python3 -B checks/pooled.py
+~~~

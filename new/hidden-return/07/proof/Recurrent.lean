@@ -120,4 +120,21 @@ theorem propagates {α : Type} (B : (α → Rat) → Prop) (W : α → α)
 #print axioms separate
 #print axioms closes
 #print axioms propagates
+-- The shifted shared sign uses both the incoming and outgoing edge sums.
+theorem five_flux (base ih ik oh ok x y : Rat) (hi : ih = -ok)
+    (hk : ik = oh + ok/2) :
+    base + (x*ih + y*ik)/8 = base + (y*oh + (y/2-x)*ok)/8 := by
+  subst ih ik
+  grind
+
+theorem five_no_return (b : Nat → Rat) (start : b 0 = 1/16)
+    (next : b 1 = 1/64) (row : ∀ j, 2*b j - b (j+1) + 2*b (j+2) = 0)
+    (P : Nat) (hp : 0 < P) : b P ≠ b 0 := by
+  have bad := no_return (fun j => 5 * b j) (by grind) (by grind)
+    (by intro j; have := row j; grind) P hp
+  intro eq
+  exact bad (congrArg (fun x => 5 * x) eq)
+
+#print axioms five_flux
+#print axioms five_no_return
 end Recurrent
