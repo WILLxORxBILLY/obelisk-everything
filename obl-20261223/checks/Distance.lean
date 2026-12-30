@@ -1,13 +1,14 @@
 /- Agent-written, 2026-12-28. Steps 15 and 18 of DERIVATION.md: distance, and the region of a record. Until now the three
 lines on distance were checked by number (geometry_checks.py, floating point), and the region of a record on 3,000 random
 records. Here, over any ordered commutative ring (the reals too), with square roots given as numbers whose squares are named:
-- the cone's form gives every two states a distance: the form between them is never below zero (ip_nonneg), and its square
-  is at least the product of their gaps (rev_cs), so cosh d = ip / √(gap gap') ≥ 1;
-- turns and evidence keep it (turned_ip, pushed_ip);
+- the cone's form gives every two states inside the cone, gap above zero, a distance, up to scale: the form between them is
+  never below zero (ip_nonneg), and its square is at least the product of their gaps (rev_cs), so cosh d = ip / √(gap gap') ≥ 1;
+- turns and evidence that are not forced keep it (turned_ip, pushed_ip);
 - it is a distance: the triangle inequality (triangle), because the Gram determinant of three states is a square
   (gram_square);
-- leans at right angles give cosh c = cosh a cosh b (right_angle_law); evidence adds distance from the centre, by the addition
-  law of cosh and sinh (evidence_adds); that distance is half the log of the odds (half_log_odds); the surface is endlessly
+- leans at right angles give cosh c = cosh a cosh b (right_angle_law); evidence adds signed distance from the centre, by the
+  addition law of cosh and sinh (evidence_adds, evidence_adds_distance); that signed distance is half the log of the odds
+  (half_log_odds; exp and log are not in core Lean, so the step from E = e^a is read, not proved); the surface is endlessly
   far (surface_far).
 And over any ordered field, for records of any size: what the record tells is the spread of the leans of its values
 (told_is_spread); d² ≤ r² ≤ 1, with the cone and the cylinder exactly where step 18 says (record_region). -/
@@ -148,10 +149,14 @@ theorem half_log_odds (m n G E E' : R) (hG : 0 < G)
   rw [one] at h2
   have h3 : E * E * (2 * n) = 2 * m := by rw [h2]; grind
   grind
-/-- **Evidence multiplies e^a, so distances from the centre add** (evidence_adds_distance). For two states on one question
-with roots G, G' and e^a = E (E G = t + z), e^b = E' (E' G' = t' + z'), the joined state has root G G' and its e^c is E E' -/
-theorem evidence_adds_distance (t z t' z' G G' E E' : R) (hE : E * G = t + z) (hE' : E' * G' = t' + z') :
+/-- **Evidence multiplies e^a, so signed distances from the centre add** (evidence_adds_distance). For two states on one
+question with roots G, G' of their gaps (G G = gap, G' G' = gap') and e^a = E (E G = t + z), e^b = E' (E' G' = t' + z'), the
+joined state has root G G' of its gap, and its e^c is E E' -/
+theorem evidence_adds_distance (t z t' z' G G' E E' : R) (hG : G * G = gap (⟨t, 0, z⟩ : St R))
+    (hG' : G' * G' = gap (⟨t', 0, z'⟩ : St R)) (hE : E * G = t + z) (hE' : E' * G' = t' + z') :
+    (G * G') * (G * G') = gap (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩) ∧
     (E * E') * (G * G') = (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩).t + (agree (⟨t, 0, z⟩ : St R) ⟨t', 0, z'⟩).z := by
+  refine ⟨by rw [(evidence_adds t z t' z').2.2, ← hG, ← hG']; grind, ?_⟩
   simp only [agree]; rw [show (E * E') * (G * G') = (E * G) * (E' * G') by grind, hE, hE']; grind
 /-- **No finite mixed evidence forces an answer** (evidence_never_forces): joining two states inside the cone, each with
 gap above zero, leaves the gap above zero -/

@@ -1,17 +1,21 @@
-/- Agent-written, 2026-12-29. Every half extends (DERIVATION step 29; obl/README.md, "Which states are pairings"). Pairing.lean
-proved that a full state of questions of the other kind (not forcing the fusion of all ends) is fixed by its even half,
-which is a half of a state F of the pairing kind. Here every half extends. A half of F is what an additive reading φ of F
-reads as 0, where φ reads the fusion of all ends as 1.
+/- Agent-written, 2026-12-29. The states of questions of the other kind, counted (DERIVATION step 29; obl/README.md, "Which
+states are pairings"). Pairing.lean proved that a full state of questions of the other kind (not forcing the fusion of all
+ends) is fixed by its even half (other_kind_by_even). Here F is a full state of questions of the pairing kind (forcing the
+fusion of all ends). A half of F is what an additive reading φ of F reads as 0, where φ reads the fusion of all ends as 1.
 - Every additive reading of a full state is cut out by a charge (cut_by_charge): step 32's procedure between F and all
-  charges (Ports.lean, copied) gives charges other one to one with F's (solve), and nothing but nothing is silent to every
-  charge (nondegT).
+  charges gives charges other one to one with F's (solve), and nothing but nothing is silent to every charge (nondegT).
 - So every half extends (every_half_extends): of the cutting charge o and o with the fusion of all ends, one is a question;
-  asking it in F gives a full state of questions of the other kind whose even half is the half.
-- A full state on 2 N ends holds exactly N independent charges (full_count_ends), as on wires (Counts.lean).
-- So the halves are counted (halves_count): every additive reading of F is fixed by its values on those N charges, every list
-  of values gives one, and exactly 2^(N-1) of the lists read the fusion of all ends as 1 (half_of_values).
-With other_kind_by_even, the states of the other kind over F are one to one with its halves: exactly 2^(N-1) of them. Ports.lean and Pairing.lean
-are copied here whole, since checks are compiled one file at a time. -/
+  asking it in F gives a full state of questions of the other kind whose even half is the half. Asking the fusion of all
+  ends in it gives F back (ask_back).
+- Every state of the other kind comes from a reading (other_kind_reading): x ↦ other(o, x), for an odd charge o of it.
+- A full state on 2 N ends holds exactly N independent charges (full_count_ends), as on wires (Counts.lean). A reading of F is
+  fixed by its values on them, every list of values gives one (halves_count), and exactly 2^(N-1) of the lists read the
+  fusion of all ends as 1 (half_of_values).
+- Together (other_kind_count): the full states of questions of the other kind over F are one to one with those 2^(N-1) lists.
+"Of questions" is needed: with all full states, each even half has two states of the other kind over it (N = 1: the states
+forcing end 0 and end 1 both have even half {0}), and over an F that is not all questions there are none of questions.
+Ports.lean is copied here whole, with four lemmas of Counts.lean (bior_symm, bior_read, sumM_append, span_append), and
+Pairing.lean whole, since checks are compiled one file at a time. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.deprecated false
@@ -1391,6 +1395,116 @@ theorem halves_count (N : Nat) (hN : 1 ≤ N) (F : E → Prop) (hF : full (endsT
     have z : Ports.sumM W as c = W.zero := by rw [cf, hc]; exact Ports.sumM_zeros W as
     have := congrFun (hcP.trans z) 0
     simp [allEnds, W, endsP] at this; omega
+/-- **Every state of the other kind comes from a reading** (other_kind_reading). A full state G that does not force the
+fusion of all ends is, over the state F = G asked the fusion of all ends (which is of the pairing kind), the extension of the
+reading x ↦ other(o, x), for any odd charge o of G: that reading is additive, reads the fusion of all ends as 1, and the even
+charges of G are exactly the charges of F it reads as 0. With every_half_extends, other_kind_by_even and halves_count: the
+states of the other kind over F are one to one with the readings of F that read the fusion of all ends as 1 -/
+theorem other_kind_reading (N : Nat) (G : E → Prop) (hG : full (endsT (2 * N)) (supp (2 * N)) G) (nG : ¬ G (allEnds (2 * N))) :
+    ∃ φ : E → Bool, (∀ x y, φ (eAdd x y) = xor (φ x) (φ y)) ∧ φ (allEnds (2 * N)) = true ∧
+      ∀ x, par (2 * N) x = false → (G x ↔ ask (endsT (2 * N)) G (allEnds (2 * N)) x ∧ φ x = false) := by
+  let W := endsT (2 * N)
+  obtain ⟨o, ho, po, -⟩ := (two_kinds N hG).2 nG
+  refine ⟨tB (2 * N) o, fun x y => B_add_r W o x y, by rw [reads_all, po], fun x hx => ⟨fun h => ?_, fun ⟨h1, h2⟩ => ?_⟩⟩
+  · refine ⟨Or.inl ⟨h, ?_⟩, silent W _ hG ho h⟩
+    show tB _ x (allEnds (2 * N)) = false; rw [reads_all, hx]
+  · obtain ⟨a, ha, hac, e⟩ := ask_char W h1
+    rcases e with e | e
+    · rw [e]; exact ha
+    · exfalso
+      have k : tB (2 * N) o x = xor (tB (2 * N) o a) (tB (2 * N) o (allEnds (2 * N))) := by
+        rw [e]; exact B_add_r W o a (allEnds (2 * N))
+      have s1 : tB (2 * N) o a = false := silent W _ hG ho ha
+      rw [s1, reads_all, po, h2] at k
+      exact absurd k (by decide)
+/-- **Asking the fusion of all ends brings it back** (ask_back): if F is a full state forcing the fusion of all ends, and G
+is a full state whose even charges are the charges of F that φ reads as 0, then asking the fusion of all ends in G gives F -/
+theorem ask_back (N : Nat) (F G : E → Prop) (hF : full (endsT (2 * N)) (supp (2 * N)) F) (hP : F (allEnds (2 * N)))
+    (hG : full (endsT (2 * N)) (supp (2 * N)) G) (φ : E → Bool)
+    (hev : ∀ x, par (2 * N) x = false → (G x ↔ F x ∧ φ x = false)) :
+    ∀ x, ask (endsT (2 * N)) G (allEnds (2 * N)) x ↔ F x := by
+  let W := endsT (2 * N)
+  have Fadd : ∀ a b, F a → F b → F (eAdd a b) := fun a b ha hb => full_add (W := endsT (2 * N)) (supp_add _) hF ha hb
+  have sub : ∀ x, ask W G (allEnds (2 * N)) x → F x := by
+    intro x hx
+    obtain ⟨a, ha, hac, e⟩ := ask_char W hx
+    have pa : par (2 * N) a = false := by have := hac; rw [show W.B a (allEnds (2 * N)) = tB _ a _ from rfl, reads_all] at this; exact this
+    have Fa := ((hev a pa).1 ha).1
+    rcases e with e | e <;> rw [e]
+    · exact Fa
+    · exact Fadd a _ Fa hP
+  intro x; refine ⟨sub x, fun hx => ?_⟩
+  have AF := (ask_allEnds N hG).1
+  exact (AF.2 x (hF.1 x hx)).2 (fun y hy => silent W _ hF hx (sub y hy))
+/-- The full states of questions of the other kind over F: those that do not force the fusion of all ends, and give F
+when it is asked -/
+def Other (N : Nat) (F G : E → Prop) : Prop :=
+  full (endsT (2 * N)) (supp (2 * N)) G ∧ (∀ x, G x → own' N (2 * N) x = false) ∧ ¬ G (allEnds (2 * N)) ∧
+    ∀ x, ask (endsT (2 * N)) G (allEnds (2 * N)) x ↔ F x
+theorem dot_ext : ∀ (N : Nat) (v v' : List Bool), v.length = N → v'.length = N →
+    (∀ m : List Bool, m.length = N → dot m v = dot m v') → v = v'
+  | 0, [], [], _, _, _ => rfl
+  | N + 1, b :: v, b' :: v', h, h', H => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h h'
+    have hb : b = b' := by
+      have := H (true :: List.replicate N false) (by simp)
+      simp only [dot, Bool.true_and] at this
+      rwa [dot_false _ v (fun x hx => List.eq_of_mem_replicate hx), dot_false _ v' (fun x hx => List.eq_of_mem_replicate hx),
+        Bool.xor_false, Bool.xor_false] at this
+    have ht : v = v' := dot_ext N v v' h h' (fun m hm => by
+      have := H (false :: m) (by simp [hm]); simpa [dot] using this)
+    rw [hb, ht]
+  | 0, _ :: _, _, h, _, _ => by simp at h
+  | 0, [], _ :: _, _, h', _ => by simp at h'
+  | N + 1, [], _, h, _, _ => by simp at h
+  | N + 1, _ :: _, [], _, h', _ => by simp at h'
+/-- **The other states are counted** (other_kind_count). Take a full state of questions F on 2 N ends (N ≥ 1) that forces
+the fusion of all ends. It is the span of N independent charges as, and the fusion of all ends is the sum of the pick c of
+them. The full states of questions of the other kind over F are one to one with the lists v of N values that read c as 1:
+each such list gives one, whose charges among F's are those v reads as 0; each one comes from such a list; two with the same
+list are the same state; and one state has one list. Exactly 2^(N-1) lists read c as 1 -/
+theorem other_kind_count (N : Nat) (hN : 1 ≤ N) (F : E → Prop) (hF : full (endsT (2 * N)) (supp (2 * N)) F)
+    (hP : F (allEnds (2 * N))) (hq : ∀ x, F x → own' N (2 * N) x = false) :
+    ∃ (as : List E) (c : List Bool), as.length = N ∧ (∀ x, F x ↔ Ports.span (endsP (2 * N)) as x) ∧
+      allEnds (2 * N) = Ports.sumM (endsP (2 * N)) as c ∧ (Ports.allM N).countP (fun v => dot c v) = 2 ^ (N - 1) ∧
+      (∀ v, v.length = N → dot c v = true → ∃ G, Other N F G ∧
+        ∀ m, m.length = N → (G (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v = false)) ∧
+      (∀ G, Other N F G → ∃ v, v.length = N ∧ dot c v = true ∧
+        ∀ m, m.length = N → (G (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v = false)) ∧
+      (∀ (G G' : E → Prop) (v : List Bool), Other N F G → Other N F G' →
+        (∀ m, m.length = N → (G (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v = false)) →
+        (∀ m, m.length = N → (G' (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v = false)) → ∀ x, G x ↔ G' x) ∧
+      (∀ (G : E → Prop) (v v' : List Bool), v.length = N → v'.length = N →
+        (∀ m, m.length = N → (G (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v = false)) →
+        (∀ m, m.length = N → (G (Ports.sumM (endsP (2 * N)) as m) ↔ dot m v' = false)) → v = v') := by
+  let W := endsP (2 * N)
+  obtain ⟨as, c, hl, hc, Fas, hcP, fixed, every, cnt⟩ := halves_count N hN F hF hP
+  have Fev := (two_kinds N hF).1 hP
+  have Fsum : ∀ m, m.length = N → F (Ports.sumM W as m) := fun m hm => (Fas _).2 ⟨m, by omega, rfl⟩
+  refine ⟨as, c, hl, Fas, hcP, cnt, ?_, ?_, ?_, ?_⟩
+  · intro v hv hcv
+    obtain ⟨φ, hφ, hφv⟩ := every v hv
+    have hφP : φ (allEnds (2 * N)) = true := by rw [hcP, hφv c hc]; exact hcv
+    obtain ⟨G, hG, qG, nG, evG⟩ := every_half_extends N F hF hP hq φ hφ hφP
+    refine ⟨G, ⟨hG, qG, nG, ask_back N F G hF hP hG φ evG⟩, fun m hm => ?_⟩
+    rw [evG _ (Fev _ (Fsum m hm)), hφv m hm]; simp [Fsum m hm]
+  · intro G ⟨hG, qG, nG, over⟩
+    obtain ⟨φ, hφ, hφP, evG⟩ := other_kind_reading N G hG nG
+    have fx := fixed φ (fun x y _ _ => hφ x y)
+    refine ⟨as.map φ, by simp [hl], by rw [← fx c hc, ← hcP]; exact hφP, fun m hm => ?_⟩
+    rw [evG _ (Fev _ (Fsum m hm)), over, fx m hm]; simp [Fsum m hm]
+  · intro G G' v ⟨hG, qG, nG, over⟩ ⟨hG', qG', nG', over'⟩ e e'
+    refine other_kind_by_even N hG hG' qG qG' nG nG' (fun x hx => ⟨fun h => ?_, fun h => ?_⟩)
+    · have Fx := (over x).1 (Or.inl ⟨h, by show tB _ x _ = false; rw [reads_all, hx]⟩)
+      obtain ⟨m, hm, rfl⟩ := (Fas x).1 Fx
+      exact (e' m (by omega)).2 ((e m (by omega)).1 h)
+    · have Fx := (over' x).1 (Or.inl ⟨h, by show tB _ x _ = false; rw [reads_all, hx]⟩)
+      obtain ⟨m, hm, rfl⟩ := (Fas x).1 Fx
+      exact (e m (by omega)).2 ((e' m (by omega)).1 h)
+  · intro G v v' hv hv' e e'
+    refine dot_ext N v v' hv hv' (fun m hm => ?_)
+    have a := e m hm; have b := e' m hm
+    revert a b; cases dot m v <;> cases dot m v' <;> simp
 end Halves
 #print axioms Halves.nondegT
 #print axioms Halves.solve
@@ -1399,3 +1513,6 @@ end Halves
 #print axioms Halves.full_count_ends
 #print axioms Halves.half_of_values
 #print axioms Halves.halves_count
+#print axioms Halves.other_kind_reading
+#print axioms Halves.ask_back
+#print axioms Halves.other_kind_count

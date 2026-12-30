@@ -2,7 +2,7 @@
 cases (geometry_checks.py). Here for every count. A m n is the number of ways to arrange m yes and n no, built from the last
 case (A_fact: A m n · m! · n! = (m + n)!). It is 1 exactly when the answer is forced (A_one_iff), and most when balanced
 (A_max): moving one case toward balance never lowers it, because (m + 1) A(m + 1, n) = (n + 1) A(m, n + 1) (A_ratio). The gap
-4 m n agrees at both ends (gap_ends). -/
+4 m n is zero exactly when A is 1, and balance is a largest point of both (gap_ends, A_max). -/
 set_option autoImplicit false
 namespace Arrangements
 /-- The ways to arrange m yes and n no: the last case is a yes or a no -/
@@ -84,7 +84,8 @@ theorem max_of_toward (f : Nat → Nat → Nat) (hsym : ∀ m n, f m n = f n m) 
   · rw [hsym m n, Nat.add_comm m n]; exact main (m - n) n m rfl (by omega)
 /-- **The most arrangements when balanced** (A_max): of all splits of N cases, N/2 yes and the rest no has the most -/
 theorem A_max (m n : Nat) : A m n ≤ A ((m + n) / 2) (m + n - (m + n) / 2) := max_of_toward A A_symm toward m n
-/-- **The gap agrees at both ends** (gap_ends): 4 m n is zero exactly when forced, and largest when balanced -/
+/-- **The gap and A agree at the forced end, and balance is largest for both** (gap_ends): 4 m n is zero exactly when forced,
+and largest when balanced -/
 theorem gap_ends (m n : Nat) : (4 * (m * n) = 0 ↔ m = 0 ∨ n = 0) ∧
     4 * (m * n) ≤ 4 * (((m + n) / 2) * (m + n - (m + n) / 2)) := by
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ?_⟩

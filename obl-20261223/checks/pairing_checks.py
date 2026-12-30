@@ -45,6 +45,12 @@ for N in (1,2,3,4):
           f'{len(ev)} force the fusion of all ends, all their charges even:',all(all(pc(x)%2==0 for x in S) for S in ev),
           f'| the others are 2^(N-1) times as many: {len(F)-len(ev)} =',2**(N-1)*len(ev),len(F)-len(ev)==2**(N-1)*len(ev),
           '| each other one has exactly half its charges odd:',all(sum(pc(x)%2 for x in S)*2==len(S) for S in F if ALL not in S))
+    askT=lambda S,c:frozenset({x for x in S if not Bt(x,c)}|{x^c for x in S if not Bt(x,c)})
+    over={S:0 for S in ev}
+    for T in F:
+        if ALL not in T: over[askT(T,ALL)]+=1
+    print(f'  over each of the {len(ev)}, asking the fusion of all ends in the others: exactly 2^(N-1) = {2**(N-1)} each:',
+          all(k==2**(N-1) for k in over.values()))
 # 1. the full states whose charges are all even, for 1 to 4 ends of each kind
 for N in (1,2,3,4):
     F=full_states(N); L=lines(N)

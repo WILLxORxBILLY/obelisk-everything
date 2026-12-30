@@ -1,11 +1,14 @@
-/- Agent-written, 2026-12-29. The state fixes the next act (DERIVATION step 12; obl/README.md, "One state, one next act").
-Step 12 assumed it ("`put` is a function of S"); the table said the register calls this A2 and leaves it out. From the
-register: F21, a trace is a query whose outcomes are what is seen after each continuation, the next act included; F22, two
+/- Agent-written, 2026-12-29. If the next act is a function of the trace, the state fixes it (DERIVATION step 12;
+obl/README.md, "One state, one next act"). Step 12 assumed it ("`put` is a function of S"); the register calls this A2 and
+leaves it out. It is not removed here, only moved: the behaviour f below is a function of the trace, and that is A2. With it,
+the rest is from the register: F21, a trace is a query whose outcomes are what is seen after each continuation, the next act included; F22, two
 traces are one state when every continuation gives the same outcome. For any behaviour f:
 - one state, one next act (act_fixed), and one state and one input, one next state (next_fixed);
 - every machine that does f holds at least the state of F22 (machine_refines), and the states of F22 are themselves such a
   machine (f22_machine, f22_exact): the least one. Before, checked on 200 machines.
-With Futures.lean (the full state with replies is the state of F22), the state that fixes the next act is the full state. -/
+With Futures.lean (the full state with replies is the state of F22), the state that fixes the next act is the full state.
+act_fixed is close to the definition of the state (F22 with the empty continuation); the content is in f22_machine and
+f22_exact, and it largely repeats Obl.lean's present_is_enough and least_state. -/
 set_option autoImplicit false
 namespace Next
 /-! F20 to F22. A trace is a list of what came in (I). After each trace the expression gives an outcome (O): what is seen
@@ -16,7 +19,8 @@ def same (h h' : List I) : Prop := ∀ t, f (h ++ t) = f (h' ++ t)
 theorem same_refl (h : List I) : same f h h := fun _ => rfl
 theorem same_symm {h h' : List I} (e : same f h h') : same f h' h := fun t => (e t).symm
 theorem same_trans {h h' h'' : List I} (e : same f h h') (e' : same f h' h'') : same f h h'' := fun t => (e t).trans (e' t)
-/-- **One state, one next act** (act_fixed): what an expression does next is fixed by its state -/
+/-- **One state, one next act** (act_fixed): if what an expression does next is a function f of its trace (A2), it is
+fixed by its state -/
 theorem act_fixed {h h' : List I} (e : same f h h') : f h = f h' := by
   have := e []; simpa using this
 /-- **One state and one input, one next state** (next_fixed) -/
