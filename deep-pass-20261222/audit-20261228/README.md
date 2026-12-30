@@ -74,7 +74,7 @@ What holds: the finite-model-theory fact, and symmetry along runs under named co
 - **Repeat rounds** is not fixed by its contract alone.
 - **History.** The round process reads history, against P1. STATE and the ledger are corrected.
 
-A new fact came out of the fix: the turns make every connected closure one orbit (`closure_orbit_check.py`). This gives the equal witness counts a short proof.
+The fix used a fact that is standard and already in the collection (audit N6-01): the turns make every connected closure one orbit (`closure_orbit_check.py`). It gives the equal witness counts a short proof.
 
 ## Audit N5: the six steps run as an executor (Dec 29)
 `N5.jsonl` holds 18 findings: 8 high, 7 medium, 3 low. All are applied in `open-questions/ALGORITHM-AS-EXECUTOR.md`, now rewritten as an attempt that was refuted.
@@ -84,3 +84,12 @@ A new fact came out of the fix: the turns make every connected closure one orbit
 - **Target and collision.** The requirement is not a target in the text's sense, and no owed pair is a collision in the text's sense.
 - **Roles.** Steps 1 and 2 were never carried out.
 - **One qubit.** K4 breaks "every tested reading" for one qubit in STATE and NO-ADOPTED-LAW. Both are corrected.
+
+## Audit N6: the orbit theorem and the N4 and N5 fixes (Dec 30)
+`N6.jsonl` holds 19 findings: 1 high, 4 medium, 14 low. All are applied.
+- **False novelty.** "Not found elsewhere: the two-turn proof" was wrong. The theorem and its proof are standard, and already in the collection: the enactment-3e80 Pair-Turn proof, the Completeness study, the observatory's O036 and O038, and FROM-OTHERNESS item 8.
+- **Incomplete fixes.** The P1 and one-qubit fixes had been applied in only some places. They are now made in STATE, the ledger, MEASURE and FROM-OTHERNESS.
+- **Unnamed premise.** The finite start (S5) was used but not named. It is now named.
+- **Low findings.** Unequal bases in the CURIE contrast, an over-general "what breaks the balance", a stars result stated as general, a misleading split count, a PASS part that could not fail, two dropped qualifiers, and a fixed-point claim joined across two processes.
+
+What N6 confirmed: the theorem and its proof, both inclusions (needing self-silence and bilinearity, not nondegeneracy); every number in the three logs; and the repeat-rounds fixed point.
