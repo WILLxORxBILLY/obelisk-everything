@@ -29,3 +29,9 @@ These are joint parities of the complemented targets summed over records with $Q
 ## Sharpness
 
 For all $\binom n2$ pairwise products the degree-two matrix is the identity. For all $n$ products omitting one input at a time, the degree-$(n-1)$ matrix is the identity for $n\ge3$. This forces $2n-3$ gates. On five bits six changes leave only four possible independent signatures. Five are needed. [The construction and controls](native/README.md) attain the price by carrying one bit between pairs of inputs. General rank is machine checked. The face interpretation and assembly of the general upper bound are by hand.
+
+## What forces a full cube on actual formulas?
+
+[Unique-prefix CNFs](PROMISE.md) show why failure of the full-cube condition has a strong consequence for every fixed layout. Turn any subset of $B$ disjoint blocks from tautologies into constraints fixing the same word. Some word must make the original record occur **only** at the all-off input. Thus one and the same record indicator has every ANF coefficient one on this restriction. A single unchanged activation for each word, even at different positions, would give the entire cube at the baseline record. Only the nonzero activations in this argument are promised formulas.
+
+The [finite native example](native/README.md#a-separate-finite-prefix-control) checks actual prefixes with multiple completions. Even a perfectly correct finite certificate of absence on a selected sample leaves open what happens outside the sample.

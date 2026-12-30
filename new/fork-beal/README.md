@@ -39,3 +39,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 ## Beyond the old ceiling
 
 [After saturation](after/README.md) bounds the number of independent high-order parity vectors that one program can emit. For example, producing all pairwise products requires exactly one paid change per pair, even when the paid count exceeds the input dimension.
+
+[Actual promised CNFs](after/PROMISE.md) force a panel that avoids the full cube to isolate one input on arbitrarily large Boolean cubes of clause choices. This requirement applies to panels of any cost.
