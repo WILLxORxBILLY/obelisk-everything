@@ -38,3 +38,20 @@ for _ in range(300):
     n+=1; D,X=ask(S,Y),ask(ask(S,A),B)
     ok+=Y in X and X==turn(A^L1,D) and ask(X,L1)==D
 print('random starts with both lines forced and Y free:',ok,'of',n,'agree')
+# own steps from the protocol's state: questions and turns on one side's ends (Links.lean)
+turnS=lambda t,S:frozenset(x^t if other(t,x) else x for x in S)
+D,X=ask(S0,Y),ask(ask(S0,A),B); side2=4095-side1
+loc=lambda S:sum(1 for x in S if x&~side1==0)
+print('local charges on side 1: protocol',loc(X),'| direct',loc(D))
+def sub(side): return sum(1<<i for i in range(12) if side>>i&1 and random.random()<.5)
+for parity in ('even','any'):
+    drops=reached=0
+    for _ in range(2000):
+        S=X
+        for _ in range(6):
+            c=sub(random.choice((side1,side2)))
+            if not c or (parity=='even' and pc(c)%2): continue
+            S2=ask(S,c) if own(c)==0 else turnS(c,S)
+            drops+=loc(S2)<loc(S); S=S2
+        reached+=S==D
+    print(f'2000 random runs of own steps on {parity} numbers of ends: local charges dropped {drops} times; reached the direct state {reached} times')
