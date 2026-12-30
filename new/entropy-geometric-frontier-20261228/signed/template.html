@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>Which signed return • Obelisk 19</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before{content:"Scroll horizontally to inspect the plate →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+#signature button{padding:6px 10px;font-size:14px}.pair span{font-variant-numeric:tabular-nums}
+#measure{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.metric{font-size:13px;padding:14px;border-left:2px solid var(--teal);background:var(--paper)}
+.metric strong{display:block;font:24px Georgia,serif;line-height:1.65}
+summary{line-height:1.8}.narrow{max-width:560px}
+#bins span{vertical-align:middle;display:inline-block}
+#chips button{font:14px monospace;min-height:43px}
+.chosen{color:white;background:var(--teal)}
+@media(max-width:480px){#chips button{padding:6px}td,th{font-size:11.5px}}
+</style></head>
+<body>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; / &nbsp; Report 19</small>
+<h1>Which signed return?</h1>
+<p>Every point below crosses the same scalar boundary. Follow a single active address, change the observed record, then test what a reversible device can retain.</p></div></header>
+<nav><div><a href="#sphere">Sphere</a><a href="#signature">Probes</a><a href="#lag">Repetition</a><a href="#repair">Plane repair</a><a href="#path">One path</a><a href="#gate">Private states</a><a href="#prior">Report 18</a></div></nav>
+<main>
+<section id="sphere"><small>01 &nbsp; / &nbsp; Signed geometry</small>
+<h2>One curve, seven free coordinates</h2>
+<p>Assume uniform occupation of the 294 names. The eight active means are expectations of the December sign. Depth sets the latitude. Seven nonconstant Walsh coefficients lie on a six-sphere at that latitude. The end spheres shrink to points.</p>
+<div class="controls"><label>Load a crossing<select id="seed"><option>Counted point</option><option>Report 18 witness</option><option>Hidden at length 100</option><option selected>Order-nine pair A</option><option>Order-nine pair B</option><option>Equal magnitude • 56 assignments</option><option>Far pole</option><option>Custom</option></select></label>
+<label>Active mean u <b id="u"></b><input id="latitude" type="range" min="0" max="10000" value="5000"></label>
+<button id="pole">Return to counted</button></div>
+<div id="measure"></div>
+<div class="pair"><div><h3>Slice through the seven-sphere</h3>
+<svg id="disk" role="img" aria-label="Circular projection onto the mean and first two Walsh axes" viewBox="0 0 400 304"></svg>
+<p class="note">Drag across the projection to change latitude. Teal shows a slice in two Walsh axes. Orange marks the projection of the current vector. Remaining directions can put it inside the ring.</p></div>
+<div><h3>Held sign by address</h3><svg id="bars" role="img" aria-label="Conditional sign means of the active names" viewBox="0 0 400 304"></svg><p id="exact" class="note"></p></div></div>
+<div class="panel"><h3>Direction of the seven contrasts</h3><div id="angles"></div>
+<p class="note">The direction is normalized automatically. At either pole the coefficients vanish. Away from the poles, the seven sliders span every direction. Calculated readouts are rounded.</p></div>
+<div id="entropy" class="panel"></div>
+<details><summary>Original cone, cylinder and the entropy maxima</summary>@1@</details></section>
+
+<section id="signature"><small>02 &nbsp; / &nbsp; Distinguishing the names</small><h2>What survives a reading?</h2>
+<p>Turn on the equal-magnitude example. Every selection of three positive addresses among eight produces the same labelled defect, all unlabelled signed moments and all four entropies. The signed matrix answers change.</p>
+<div class="controls"><button id="pick">Load 56-way ambiguity</button><button id="next">Next assignment</button><b id="counter"></b></div>
+<div id="chips" class="row"></div><p class="note">Select any address to follow its signed rotation below. Numbering begins at 286.</p>
+<div class="controls"><button id="a">Pair A</button><button id="b">Pair B</button><label>Allowed reading<select id="mode"><option>Passive products through order 3</option><option>Passive through 6</option><option selected>Passive through 8</option><option>Passive through 9</option><option>Passive through 12</option><option>Address dispatch and three hidden leaves</option></select></label></div>
+<div class="pair"><div id="coeff"></div><div><h3>Local reflection × sign</h3><div id="matrix"></div>
+<p>A hidden-leaf turn selected from the observed address can encode one mask in the hidden triple. This option assumes conditional dispatch and a three-leaf read. All passive rows use separate expectations.</p><div class="result" id="diagnosis"></div></div></div>
+<details><summary>Inspect the exact rational pair</summary>@2@</details></section>
+
+<section id="lag"><small>03 &nbsp; / &nbsp; Rotation and execution</small><h2>Can a binary path have these two lags?</h2>
+<p>The computed operation is JT on the signed two-dimensional block. The proposed test asks if the correlations of a stationary binary trajectory equal those rotation readings. This is a separate requirement from a single signed reply.</p>
+<div class="controls"><label>Address<select id="addr"></select></label><label>Operator repetitions <b id="nt"></b><input id="n" type="range" min="0" max="30" value="3"></label></div>
+<div class="pair"><div><h3>Rotation of the visible unit vector</h3><svg role="img" aria-label="Successive vectors under the block rotation" id="turn" viewBox="0 0 380 270"></svg><div id="pulse"></div></div>
+<div><h3>Two simultaneous lag tests</h3><svg id="triangle" viewBox="0 0 380 270" role="img" aria-label="Target and nearest binary correlations"></svg><div id="err"></div></div></div>
+<details><summary>Sharp binary approximation</summary>@4@</details></section>
+
+<section id="repair"><small>04 &nbsp; / &nbsp; Physical record</small><h2>Which observation has to change?</h2>
+<p>Fix the original counted word law. Each positive flat has 512 raw units. Active positive and negative words contribute 2,048 units each. Putting a formerly certain positive flat in a mixed output counts as one touched name.</p>
+<div class="controls"><label>Independent uniform auxiliary states H<input type="range" min="1" max="39" value="1" id="H"></label><button id="plain">One state</button><button id="split">13 states</button></div>
+<div class="pair"><div id="bins"></div><div id="price"></div></div>
+<p class="note">Mixed bins alone are shown. Positive and negative numbers count microstates after splitting each raw unit into H equal pieces. New labels need the original word or equivalent access. The new record changes the meaning of pivotality.</p>
+@3@</section>
+
+<section id="path"><small>05 &nbsp; / &nbsp; Arrival and elapsed time</small><h2>How far can a memory test see?</h2>
+<p>Give each active name probability 3/620 at an arrival. Names are independent. At each active name allow a mark to depend on future names spaced k steps apart through a delayed release queue. Every window of k raw letters has the same law as fresh draws.</p>
+<div class="controls"><label>Matched window k<select id="window"></select></label><button id="four">Four letters</button><button id="five">Five letters</button><button id="hundred">100-letter witness</button></div>
+<div class="pair"><div><h3>Sharp available bias</h3><svg id="windows" role="img" aria-label="Sparse mark bound against observed window length" viewBox="0 0 400 206"></svg><div id="possible"></div></div>
+<div><h3>One actual trace, two clocks</h3><div id="status"></div><p class="note">This second comparison holds every letter and operation fixed. A clock may count each attempt or additionally count the effective temporary pivot. The pivot is undone before reset.</p></div></div>
+<details><summary>Window length and sparse bias</summary>@5@</details></section>
+
+<section id="gate"><small>06 &nbsp; / &nbsp; Reversible capacity</small><h2>What does the inverse know?</h2>
+<div class="pair"><div><h3>Undo on the disjoint parser</h3><label>What must survive?<select id="survive"><option>Named slot</option><option>Command</option><option selected>Raw held word</option></select></label>
+<label>Receipt alphabet R <b id="Rcount"></b><input id="radix" type="range" min="1" max="512" value="23"></label><div id="undo"></div></div>
+<div><h3>Common independent private law</h3>
+<label>Auxiliary states <b id="privateCount"></b><input type="range" min="1" max="4" value="2" id="private"></label>
+<div id="bank"></div></div></div>
+<p class="note">The receipt calculation supplies the whole input letter to the inverse. The private-law experiment fixes the rational crossing of report 18 with uniform ranks within signs. It allows a stationary permutation inside each opposite pair.</p>
+@6@</section>
+<section id="prior"><small>07 &nbsp; / &nbsp; Earlier clocks and operations</small><h2>Return to the running machine</h2>
+<p>The original atlas is embedded in full. Its clocks, 36 counters, four-menu routing, private three-phase actuator and finite calendars have independent controls.</p>
+<details id="history"><summary>Open report 18 within this file</summary><iframe id="mount" title="Report 18 • The measure of a wait"></iframe></details></section>
+<footer>Report 19 • Offline atlas. All controls are local. Only the stated preparations and operations are used. Fractions at the saved examples come from the accompanying exact tables.</footer></main>
+<script>
+"use strict";
+const D=@bank@;
+const $=x=>document.getElementById(x),val=x=>+$(x).value,idx=x=>$(x).selectedIndex;
+const ink='#112d40',teal='#007468',blue='#3968b0',red='#b84228',steel='#486478',gray='#d6e4e2';
+const fmt=(x,d=6)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):x.toFixed(d);
+const Q=q=>String(q).split('/').map(Number).reduce((x,y)=>x/y);
+const range=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>sum(x)/x.length;
+const bits=i=>i.toString(2).padStart(3,'0'),pop=x=>bits(x).split('1').length-1;
+const chi=(i,j)=>(-1)**pop(i&j),W=m=>m.map((_,i)=>avg(m.map((v,j)=>v*chi(i,j))));
+const line=(x,y,x1,y1,c=gray,w=1)=>'<path stroke="'+c+'" stroke-width="'+w+'" d="M'+x+' '+y+' L'+x1+' '+y1+'"/>';
+const circle=(x,y,c=red,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const tx=(x,y,t,c=ink,a='middle',s=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="'+s+'">'+t+'</text>';
+const table=(head,body)=>'<table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>';
+const hi=(s,e=false)=>'<span class="'+(e?'bad':'value')+'">'+s+'</span>';
+const g=x=>-sum([(1+x)/2,(1-x)/2].map(t=>t>0?t*Math.log2(t):0));
+let m=[],pos=0,seed=3,member=0,co=[],u=0,depth=0,U=0,t=0,gap=0;
+const beta=-Q(D.roots[3].aLo);
+const norm=v=>Math.hypot(...v);
+function latitude(y){
+ let d=6/7+4*y/147,t=2*d*d/(1+Math.sqrt(1-3*d*d/16));
+ return y===0||y===beta?0:Math.sqrt(Math.max(0,1-441*t*t/256-y*y))
+}
+$('angles').innerHTML=range(7).map(j=>'<label>Mask '+bits(j+1)+'<input type="range" min="-1" step=".001" max="1" id="f'+j+'"></label>').join('');
+$('addr').innerHTML=range(8).map(i=>'<option>'+(286+i)+' • '+bits(i)+'</option>').join('');
+$('window').innerHTML=D.paths.bounds.map(q=>'<option>'+q.k+'</option>').join('');
+$('window').selectedIndex=3;
+function preset(z){
+ if(z===7){custom();return}
+ seed=z;$('seed').selectedIndex=z;
+ m=z<5?D.rows[z].m.map(Q):z===5?range(8).map(i=>Q(D.roots[0].aLo)*(D.classes[member].includes(i)?1:-1)):Array(8).fill(beta);
+ u=avg(m);$('latitude').value=Math.round(10000*(1-u/beta));
+ let a=W(m).slice(1),n=norm(a);
+ range(7).forEach(i=>$('f'+i).value=n>1e-12?a[i]/n:+(i===0));update()
+}
+function custom(){
+ seed=7;$('seed').selectedIndex=7;
+ u=beta*(1-val('latitude')/10000);
+ let a=range(7).map(i=>val('f'+i)),n=norm(a);
+ if(n<1e-10){a[0]=1;n=1;$('f0').value=1}
+ m=range(8).map(i=>u+latitude(u)*sum(a.map((v,j)=>v*chi(i,j+1)))/n);
+ update()
+}
+function update(){
+ co=W(m);depth=6/7+4*u/147;U=sum(m.map(x=>1-x*x))/294;t=depth**2+U;
+ gap=depth-sum(m.map(x=>x*(1-x*x)))/(294*U);
+ $('u').textContent=fmt(u);
+ let r=D.rows[seed];
+ $('measure').innerHTML=[['Depth d',fmt(depth)],['Mean defect U',fmt(U)],['Radius squared',fmt(t)],['64U − 3r⁴',r?'0':'≈ '+fmt(64*U-3*t*t,8)],['Hidden gap',fmt(gap)]].map(a=>'<div class="metric">'+a[0]+'<strong>'+a[1]+'</strong></div>').join('');
+ $('exact').innerHTML=r?'Exact d = '+hi(r.d)+'<br>Exact r² = '+hi(r.t):'The sphere equation fixes the radius. The hidden gap measures the error in the second diagonal of the required plane.';
+ let X=y=>200+2450*(y-beta/2),Y=(y,k)=>148-170*(y-beta/2)-1820*k;
+ let proj=(y,a,b)=>[X(y)+580*b,Y(y,a)+420*b],s='';
+ for(let j=0;j<17;j++){
+   let v=beta*(1-j/16),l=latitude(v);
+   let arc=range(65).map(j=>proj(v,l*Math.cos(j*Math.PI/32),l*Math.sin(j*Math.PI/32)).join(',')).join(' ');
+   s+='<polyline fill="none" stroke="'+gray+'" points="'+arc+'"/>'
+ }
+ for(let j=0;j<12;j++){
+   let theta=j*Math.PI/6;
+   let path=D.curve.map(([v,t,q])=>{let l=Math.sqrt(Math.max(0,q-v*v));return proj(v,l*Math.cos(theta),l*Math.sin(theta)).join(',')}).join(' ');
+   s+='<polyline fill="none" stroke="#83aaa9" points="'+path+'"/>'
+ }
+ let l=latitude(u),c=proj(u,co[1],co[2]);
+ let ring=range(97).map(j=>proj(u,l*Math.cos(j*Math.PI/48),l*Math.sin(j*Math.PI/48)).join(',')).join(' ');
+ s+='<polyline fill="none" stroke="'+teal+'" stroke-width="2.7" points="'+ring+'"/>';
+ s+=line(X(beta),Y(beta,0),X(0),Y(0,0),steel)+circle(...proj(u,0,0),ink,3)+line(X(u),Y(u,0),...c,red,2)+circle(...c,red,6)+tx(13,197,'β',ink,'start')+tx(387,110,'0',ink,'end')+tx(200,299,'Contrast length  '+fmt(l),teal);
+ $('disk').innerHTML=s;
+ $('bars').innerHTML=line(217,6,217,280,ink)+m.map((x,i)=>{
+ let y=21+34*i;
+ return tx(0,y+4,(286+i)+'  '+bits(i),i===pos?red:ink,'start')+line(217,y,217+465*x,y,i===pos?red:x>0?teal:blue,14)+tx(400,y+4,fmt(x,5),ink,'end')
+ }).join('')+tx(217,299,'0')+tx(100,299,'−¼')+tx(333,299,'¼');
+ let C=sum(m.map(g))/294;
+ $('entropy').innerHTML='<h3>Four entropies • bits</h3>'+table(['Spectral','Axial','Conditional','Joint'],[[g(Math.sqrt(t)),g(depth),C,C+Math.log2(294)].map(x=>fmt(x,8))])+'<p class="note">The conditional entropy concerns the answer given its name. Joint counts the name and answer together. The active information lost on forgetting the address is '+fmt(g(u)-C*294/8,9)+' bits per active occurrence.</p>';
+ $('counter').textContent=seed===5?(member+1)+' of 56':'';
+ $('chips').innerHTML=m.map((x,j)=>'<button data-n="'+j+'" class="'+(pos===j?'chosen':'')+'">'+(286+j)+' '+(x>0?'+':x<0?'−':'0')+'</button>').join('');
+ for(let el of $('chips').children)el.onclick=()=>{pos=+el.dataset.n;update()};
+ $('addr').selectedIndex=pos;
+ probe();rotation();windows();
+}
+function probe(){
+ let mode=idx('mode'),limit=[3,6,8,9,12,12][mode];
+ $('coeff').innerHTML='<h3>Signed expectations</h3>'+table(['Mask','Order','Available value'],co.map((x,i)=>{
+ let n=12-3*pop(i);return [bits(i),mode===5?3:n,n<=limit?hi(fmt(x),i===1):'unread']
+ }));
+ let x=m[pos],p=Math.sqrt(1-x*x);
+ $('matrix').innerHTML='Address '+(286+pos)+' &nbsp; δ = '+hi(fmt(1-x*x,8))+table(['JT','Visible','Hidden'],[['Visible',fmt(x),fmt(p)],['Hidden',fmt(-p),fmt(x)]]);
+ $('diagnosis').textContent=limit<9?'The two rational preparations still agree on every allowed table.':'This access separates A and B at mask 001. Their exact difference is 597/10519.'
+}
+function rotation(){
+ let x=m[pos],z=val('n'),theta=Math.acos(x),a=Math.abs(x),e=2*a*(1-a)/3;
+ $('nt').textContent=z;
+ let s='<circle cx="190" cy="132" r="104" stroke="'+steel+'" fill="none"/>'+line(50,132,330,132)+line(190,5,190,257)+tx(341,136,'Visible')+tx(153,16,'Hidden');
+ for(let j=0;j<=z;j++){
+   let A=190+104*Math.cos(theta*j),B=132+104*Math.sin(theta*j);
+   if(j===z)s+=line(190,132,A,B,red,2);
+   s+=circle(A,B,j===z?red:teal,j===z?6:3)
+ }
+ $('turn').innerHTML=s;
+ $('pulse').innerHTML='Angle '+hi(fmt(theta*180/Math.PI,3)+'°')+' &nbsp; Reading '+hi(fmt(Math.cos(theta*z)))+'<p class="note">Positive hidden axis points up. The operator turns clockwise. Dots show the selected repetitions.</p>';
+ let X=x=>190+156*x,Y=y=>126-99*y;
+ s='<path d="M34 27 H346 L190 225Z" fill="#dceee6" stroke="'+teal+'"/>'+line(34,126,346,126)+line(190,27,190,225)+tx(28,245,'−1')+tx(190,245,'0')+tx(352,245,'1')+tx(190,70,'Binary region',teal);
+ let pts=range(101).map(j=>{let a=j/50-1;return [X(a),Y(2*a*a-1)].join(',')}).join(' ');
+ let y=2*x*x-1,p=Math.sign(x)*(a-e);
+ $('triangle').innerHTML=s+'<polyline fill="none" stroke="'+red+'" points="'+pts+'"/>'+circle(X(p),Y(2*Math.abs(p)-1),teal,7)+circle(X(x),Y(y),red,4);
+ $('err').innerHTML='Orange target '+hi('('+fmt(x,4)+', '+fmt(y,4)+')',true)+'<br>Green optimum '+hi('('+fmt(p,4)+', '+fmt(2*Math.abs(p)-1,4)+')')+'<p>Minimum maximum error '+hi(fmt(e,7))+'<br>Best squared stationary reflection error '+hi(fmt(6*e,7))+'</p>';
+}
+function repair(){
+ let h=val('H'),ok=h%13===0,part=D.parts[+ok].map(pair=>pair.map(n=>n*h/(ok?13:1)));
+ $('bins').innerHTML='<h3>H = '+h+' • minimum touched</h3><div class="big">'+(ok?24:25)+' positive names</div>'+part.map(([a,b],i)=>'<p>Bin '+(i?'B':'A')+' &nbsp; Positive '+a+' &nbsp; Negative '+b+'</p><span style="background:#067369;height:16px;width:'+94*a/(a+b)+'%"></span><span style="background:#b84228;height:16px;width:'+94*b/(a+b)+'%"></span>').join('');
+ $('price').innerHTML='<h3>Literal compression now holds</h3><p>Mean defect '+hi('4/147')+'<br>Defect-weighted sign mean '+hi('6/7')+'</p><p>'+(ok?'Split the active negative mass in ratio 7 to 6. The mixed posterior has mean 6/7.':'The 24-name optimum would require exactly 14336 × '+h+' / 13 negative units. This is not an integer. Two mixed posteriors with means 15/17 and 29/35 work.')+'</p>'
+}
+function windows(){
+ let rows=D.paths.bounds,j=idx('window'),r=rows[j],M=r.Mlo/1e12,max=Math.max(...m.map(Math.abs));
+ let s=rows.map((row,i)=>line(17+18*i,170,17+18*i,170-row.Mlo/1e12*226,i===j?red:teal,11)).join('');
+ $('windows').innerHTML=s+line(10,170-max*226,390,170-max*226,ink,1.7)+tx(17,191,'1')+tx(89,191,'5')+tx(179,191,'10')+tx(359,191,'20')+tx(385,191,'100',ink,'middle',10)+tx(390,24,'k = '+r.k,red,'end');
+ $('possible').innerHTML='Available '+hi(fmt(M,9))+' &nbsp; Selected maximum '+hi(fmt(max,9))+'<p>'+hi(max<=M?'Selected crossing fits':'Selected crossing exceeds the bound',max>M)+'</p><p class="note">The black line follows the active means above. Bar heights use the exact rational bound rounded down at 12 digits. The last bar jumps to 100.</p>';
+ $('status').innerHTML=table(['Reading','Active share'],[['Arrivals','6/155'],['Attempt time','4/147'],['Extra pivot tick',D.paths.clockActive],['Closures','6/155']])
+}
+function gate(){
+ let r=val('radix'),a=D.parser[idx('survive')],v=a[1],cost=286+8*v+Math.ceil(v/r),h=val('private'),b=D.private.shared[h-1];
+ $('Rcount').textContent=r;$('privateCount').textContent=h;
+ $('undo').innerHTML='<p>Classes per active name '+hi(v)+'</p>Minimum alphabet '+hi(a[2])+'<p class="big">'+(r*r<v?'No finite lift':cost+' codes')+'</p><p class="note">The inverse has today’s receipt and code. Old receipts can accumulate. The test is R² ≥ '+v+'.</p>';
+ $('bank').innerHTML=table(['Preparation','Move probability'],[['Common',b.move],['By name',fmt(Q(b.separate),9)],['Correlated',D.private.ceiling],['Mean defect',D.private.U]])+'<p class="note">Shared weights '+b.weights.join(' • ')+'. The search adds '+b.sets+' connected sets at this size.</p>';
+}
+$('seed').onchange=()=>preset(idx('seed'));$('pole').onclick=()=>preset(0);
+for(let j=0;j<7;j++)$('f'+j).oninput=custom;
+$('latitude').oninput=custom;
+$('disk').onpointerdown=e=>{$('disk').setPointerCapture(e.pointerId);drag(e)};
+$('disk').onpointermove=e=>{if(e.buttons)drag(e)};
+function drag(e){let b=$('disk').getBoundingClientRect();$('latitude').value=10000*(.5+((e.clientX-b.left)*400/b.width-200)/(-2450*beta));custom()}
+$('pick').onclick=()=>{member=0;preset(5)};$('next').onclick=()=>{member=(member+1)%56;preset(5)};
+$('a').onclick=()=>preset(3);$('b').onclick=()=>preset(4);
+$('mode').onchange=probe;$('addr').onchange=()=>{pos=idx('addr');update()};$('n').oninput=rotation;
+$('H').oninput=repair;$('plain').onclick=()=>{$('H').value=1;repair()};$('split').onclick=()=>{$('H').value=13;repair()};
+$('window').onchange=windows;$('four').onclick=()=>{$('window').selectedIndex=3;windows()};$('five').onclick=()=>{$('window').selectedIndex=4;windows()};
+$('hundred').onclick=()=>{$('window').selectedIndex=20;preset(2)};
+$('survive').onchange=$('radix').oninput=$('private').oninput=gate;
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+preset(3);repair();gate();
+</script></body></html>
