@@ -1,4 +1,25 @@
-# Five positions, one reader
+# What survives fusion?
+
+[Interactive boundary explorer](boundary/index.html) · [Inspected desktop render](boundary/evidence/boundary-1280.png) · [Mobile](boundary/evidence/boundary-390.png) · [Journal](JOURNAL.md) · [Checks and limits](CHECKS.md)
+
+**Start with [08](REPORT-08.md).** An input must occur at least twice in every production of a particular answer. All its copies cancel. Change the operation to unrestricted XOR and the same answer needs none. Try removing c in the explorer.
+
+The investigations below use the operations as defined. Historical decisions are hypotheses to test. No result requires a rule that everything fires.
+
+
+[06 · What can a shared port leave in the fusion?](REPORT-06.md) returns to F2–F8 directly. A positive result retains both comparison meanings at a fixed one-contact division. The end reading obeys a parity law when several sides join.
+
+[07 · Which line remembers the missing junction?](REPORT-07.md) tests actual rational directions. Two lines with known roles or three suitably constructed anonymous lines recover a direction they all omit.
+
+[08 · A necessary input can cancel completely](REPORT-08.md) derives a sharp six-input example, a deletion test and an exact description of all possible leaf sets and odd counts.
+
+[09 · Can a port be its own state?](REPORT-09.md) classifies every summary that can update itself under total production with all original inputs. A single bit can require the full row for prediction.
+
+[10 · When recovery itself forces XOR](REPORT-10.md) starts without a fusion law. If either parent's comparison answer can be recovered from the other and the result, XOR follows outside one exactly characterized exception.
+
+![One trial on the four-label path](boundary/evidence/port-1280.png)
+
+## Earlier investigations · Five positions, one reader
 
 [Interactive explorer](index.html) · [Source map](MAP.md) · [Living journal](JOURNAL.md) · [Verification](CHECKS.md)
 
@@ -15,11 +36,3 @@
 ![Triangles and the adaptive identification experiment](evidence/triangles-1360.png)
 
 [Full static view](evidence/view-1440.png) · [Mobile](evidence/view-375.png) · [Native probes](Five.obl) · [Lean](Five.lean)
-
-## The sovereign boundary
-
-[06 · What can a shared port leave in the fusion?](REPORT-06.md) returns to F2–F8 directly. A positive result retains both comparison meanings at a fixed one-contact division. The end reading obeys a parity law when several sides join.
-
-[07 · Which line remembers the missing junction?](REPORT-07.md) tests actual rational directions. Two lines with known roles or three suitably constructed anonymous lines recover a direction they all omit.
-
-[08 · A necessary input can cancel completely](REPORT-08.md) derives a sharp six-input example, a deletion test and an exact description of all possible leaf sets and odd counts.

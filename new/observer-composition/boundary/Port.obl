@@ -1,0 +1,73 @@
+# All positive meanings plus zero. A nonconstant one-bit view needs 11 states.
+model Port {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = produce(a,b)
+bc = produce(b,c)
+cd = produce(c,d)
+abc = produce(ab,c)
+bcd = produce(bc,d)
+long = produce(abc,d)
+case domain = [z,a,b,c,d,ab,bc,cd,abc,bcd,long]
+read p = compare(a,domain)
+prove compile(domain,p,[produce(a),produce(b),produce(c),produce(d)],11)
+prove compile(domain,p,[produce(a)],2)
+prove compile(domain,other(p,p),[produce(a),produce(b),produce(c),produce(d)],1)
+# a and d give the same port bit now, but a different one after producing with b.
+case pair = [a,d]
+case nextPair = [produce(a,b),produce(d,b)]
+refute covers(compare(a,pair),compare(a,nextPair))
+# BEGIN FILTER
+# The word b,c,d,a accepts just a and produces bcd.
+p0x0 = produce(b,z)
+p0x1 = produce(b,a)
+p0x2 = produce(b,b)
+p0x3 = produce(b,c)
+p0x4 = produce(b,d)
+p0x5 = produce(b,ab)
+p0x6 = produce(b,bc)
+p0x7 = produce(b,cd)
+p0x8 = produce(b,abc)
+p0x9 = produce(b,bcd)
+p0x10 = produce(b,long)
+p1x0 = produce(c,p0x0)
+p1x1 = produce(c,p0x1)
+p1x2 = produce(c,p0x2)
+p1x3 = produce(c,p0x3)
+p1x4 = produce(c,p0x4)
+p1x5 = produce(c,p0x5)
+p1x6 = produce(c,p0x6)
+p1x7 = produce(c,p0x7)
+p1x8 = produce(c,p0x8)
+p1x9 = produce(c,p0x9)
+p1x10 = produce(c,p0x10)
+p2x0 = produce(d,p1x0)
+p2x1 = produce(d,p1x1)
+p2x2 = produce(d,p1x2)
+p2x3 = produce(d,p1x3)
+p2x4 = produce(d,p1x4)
+p2x5 = produce(d,p1x5)
+p2x6 = produce(d,p1x6)
+p2x7 = produce(d,p1x7)
+p2x8 = produce(d,p1x8)
+p2x9 = produce(d,p1x9)
+p2x10 = produce(d,p1x10)
+p3x0 = produce(a,p2x0)
+p3x1 = produce(a,p2x1)
+p3x2 = produce(a,p2x2)
+p3x3 = produce(a,p2x3)
+p3x4 = produce(a,p2x4)
+p3x5 = produce(a,p2x5)
+p3x6 = produce(a,p2x6)
+p3x7 = produce(a,p2x7)
+p3x8 = produce(a,p2x8)
+p3x9 = produce(a,p2x9)
+p3x10 = produce(a,p2x10)
+case end = [p3x0,p3x1,p3x2,p3x3,p3x4,p3x5,p3x6,p3x7,p3x8,p3x9,p3x10]
+case expected = [z,bcd,z,z,z,z,z,z,z,z,z]
+prove force(other(p,p),0,other(compare(a,end),compare(a,expected)),0)
+prove force(other(p,p),0,other(compare(b,end),compare(b,expected)),0)
+prove force(other(p,p),0,other(compare(c,end),compare(c,expected)),0)
+prove force(other(p,p),0,other(compare(d,end),compare(d,expected)),0)

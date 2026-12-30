@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives fusion? · Obelisk</title>
+<style>
+:root{--ink:#112f39;--hint:#46616a;--jade:#00695e;--pale:#e0efe7;--rule:#cad5cf;--orange:#a3421d;--bg:#f4f3eb;--paper:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:1080px;margin:auto;padding:0 26px}header{background:#123640;color:white;padding:37px 0 32px}h1,h2{font:normal clamp(34px,5vw,60px)/1.08 Georgia,serif;margin:9px 0 13px;letter-spacing:-.035em}h2{font-size:clamp(27px,3.4vw,41px);margin:7px 0 12px}p{margin:0 0 14px;max-width:77ch;color:var(--hint)}header p{color:#deebe7;margin-bottom:0}.k{font:bold 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--jade)}header .k{color:#98ddc1}section{padding:32px 0;border-bottom:1px solid var(--rule)}.sheet{margin:17px 0 0;display:grid;grid-template-columns:1.08fr 1fr;background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}.pane{padding:24px;min-width:0}.pane+.pane{border-left:1px solid var(--rule)}.muted{color:var(--hint);font-size:14px}.small{font:600 14px/1.4 system-ui,sans-serif;display:block;margin-bottom:7px;color:var(--hint)}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button,select{cursor:pointer;border:1px solid #a8bcb6;border-radius:7px;font:600 15px/1.15 system-ui,sans-serif;color:var(--ink);background:var(--paper);padding:10px 15px;min-height:40px}button:hover{background:#e9efea}button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}button:focus-visible,select:focus-visible{outline:3px solid #d58956;outline-offset:2px}
+svg{display:block;width:100%;margin:4px 0 11px}svg text{text-anchor:middle;font:bold 19px ui-monospace,monospace;fill:var(--ink)}svg .sub{font:14px system-ui;fill:var(--hint)}svg .cut{fill:var(--orange)}.num{font:600 27px/1.2 ui-monospace,monospace;color:var(--jade)}.result{padding:14px;border-radius:9px;background:var(--pale);color:#0b5046;min-height:84px;margin:12px 0}.result.fail{background:#faeadf;color:#843817}.result strong{display:block;margin-bottom:5px;font-size:17px}.formula{font:600 15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.cells{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:4px;margin:10px 0 15px}.cell{border-radius:5px;background:#eef1ed;padding:5px 0;color:var(--hint);font:14px/1.4 ui-monospace,monospace}.cell b{display:block;color:var(--ink);font-size:19px}.cell.hot{background:#f8e7dc}.cell.hot b{color:var(--orange)}label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}input{accent-color:var(--jade);height:18px;width:18px}table{border-collapse:collapse;width:100%;text-align:left}th{font-weight:600;color:var(--hint);font-size:13px}th,td{padding:7px 5px;border-bottom:1px solid var(--rule)}td{font:15px ui-monospace,monospace}td:last-child{text-align:right}.tape{display:flex;flex-wrap:wrap;gap:5px}.tape span{background:var(--pale);color:#0b5046;border-radius:5px;padding:5px 9px;font:600 15px ui-monospace,monospace}.tape .off{background:#ecece6;color:var(--hint)}.dark{background:#153b44;color:#f9fcf6}.dark .small,.dark .muted{color:#d6e8e2}.dark .num{color:#a7f0ca}.dark p{color:#e3eeea}.dark button{background:#254c54;color:white;border-color:#668187}.dark button:hover{background:#315d63}.dark button[aria-pressed=true]{background:#b8ead0;color:#103c32}.dark button:disabled{color:#8fa6ab;background:transparent;cursor:default;border-style:dashed}.dark label{font-size:14px}.gap{margin:20px 0 8px}.line{background:var(--rule);height:1px;margin:18px 0}.warn{color:var(--orange);font-weight:bold}.ok{color:var(--jade)}footer{font-size:14px;color:var(--hint);padding:20px 0 32px}#numLines{max-width:100%}
+@media(max-width:730px){.sheet{grid-template-columns:1fr}.pane+.pane{border:0;border-top:1px solid var(--rule)}.pane{padding:18px}main,header>div{padding:0 16px}header{padding:25px 0}section{padding:24px 0}body{font-size:15px}.tools button{padding:9px 12px}#leaves button{padding:8px 10px;flex:1}.formula{font-size:14px}td{font-size:14px}.cell b{font-size:17px}}
+</style></head><body>
+<header><div><div class="k">Obelisk &nbsp; / &nbsp; boundary studies &nbsp; 06–09</div><h1>What survives fusion?</h1><p>Separate the comparison answer, the inputs needed to make it and the state needed to predict its next answer. Every calculation below runs locally.</p></div></header>
+<main><section id="necessary">
+<div class="k">01 &nbsp; / &nbsp; The six-input counterexample</div><h2>Can a required input cancel?</h2>
+<p>Each edge is a positive comparison. Keep the target answer fixed. Remove one input from the available leaves while keeping all six comparisons as tests.</p>
+<div class="sheet"><div class="pane">
+<span class="small">Allowed operation</span><div class="tools" id="op"><button id="prod">produce</button><button id="xor">other</button></div>
+<svg viewBox="0 0 400 174" role="img" aria-label="Path u a c b v with d attached to c. Dashed edges indicate a removed input." id="graph"></svg>
+<span class="small">Remove a leaf</span><div class="tools" id="leaves"></div>
+<div class="muted" id="rule"></div></div>
+<div class="pane" aria-live="polite">
+<span class="small">A shortest expression before deletion</span><div id="word" class="formula"></div>
+<div class="small gap">Occurrences in that expression</div><div class="cells" id="mult"></div>
+<div class="small">Target row in the same six positions</div><div id="target" class="num"></div>
+<div id="possible" class="result"></div>
+<div class="muted" id="why"></div></div></div></section>
+<section id="port">
+<div class="k">02 &nbsp; / &nbsp; Predicting a port</div><h2>How much can one bit require?</h2>
+<p>On the path a — b — c — d, read only the comparison with a. Try the same sequence of production arguments on every possible starting row. A miss gives zero forever.</p>
+<div class="sheet"><div class="pane dark">
+<span class="small">Allowed next arguments</span><div class="tools"><button id="menuAll">All four</button><button id="menuOne">Only a</button></div>
+<div class="num" id="stable"></div><p id="prediction"></p>
+<div class="small gap">Apply one argument to every case</div><div class="tools" id="steps"></div>
+<div class="tools"><button id="testword">Try b c d a</button><button id="reset">Reset</button></div>
+<div class="small">Common sequence</div><div id="sequence" class="formula"></div>
+<div class="small gap">Starting cases still nonzero</div><div class="tape" id="live"></div></div>
+<div class="pane">
+<span class="small">Cases grouped by the answers seen so far</span><div id="groups" aria-live="polite"></div>
+<div class="line"></div><div id="prefix" class="muted"></div></div></div></section>
+<section id="projective">
+<div class="k">03 &nbsp; / &nbsp; Rational projective dictionary</div><h2>Which direction was shared?</h2>
+<p>Start with junction ∞ and outer ends −1 and 1. Every returned line misses ∞. Test whether a rival with junction 0 can give exactly the same collection of lines.</p>
+<div class="sheet"><div class="pane">
+<span class="small">Legs used for the next reflection</span><div class="tools"><button id="orig">Original legs</button><button id="fresh">Newest legs</button></div>
+<label for="numLines" class="small">Number of lines</label><div class="tools"><select id="numLines"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><label><input id="roles" type="checkbox">Keep calculation roles</label></div>
+<div class="muted">Each ± pair is one unordered line. Without roles, compare sorted collections. With roles, each line must match its own position.</div>
+</div><div class="pane" aria-live="polite"><div id="lines"></div><div id="roots" class="result"></div><div class="muted" id="invert"></div></div></div></section>
+<footer>Proofs and exact checks accompany Reports 06–09. The two binary tables and the projective construction are different formulations. No calculation chooses which act occurs.</footer></main>
+<script>
+'use strict'
+const $=x=>document.getElementById(x), press=(x,b)=>$(x).setAttribute('aria-pressed',b)
+const letters='cabduv',pos=[[200,49],[119,49],[281,49],[200,136],[38,49],[362,49]],edges=[[0,1],[0,2],[0,3],[1,4],[2,5]],rows=[14,17,33,1,2,4]
+let positive=true,cut=0
+function reach(){
+ const seen=new Set(rows.filter((_,i)=>i!==cut))
+ for(const x of seen)for(const [i,r] of rows.entries())if(i!==cut&&(!positive||x>>i&1))seen.add(x^r)
+ return seen
+}
+function display(){
+ press('prod',positive);press('xor',!positive)
+ const counts=positive?[2,1,1,1,0,0]:[0,1,1,1,0,0]
+ let z=0
+ counts.forEach((q,i)=>{if(q%2)z^=rows[i];press('leaf'+i,i===cut)})
+ $('graph').innerHTML=edges.map(([i,j])=>'<line x1="'+pos[i][0]+'" y1="'+pos[i][1]+'" x2="'+pos[j][0]+'" y2="'+pos[j][1]+'" stroke="'+([i,j].includes(cut)?'#b3694a" stroke-dasharray="5 6':'#678883')+'" stroke-width="3"/>').join('')+pos.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="23" stroke="'+(i===cut?'#a3421d':'#59877b')+'" stroke-width="2" fill="'+(i===cut?'#faeadf':'#e0efe7')+'"/><text class="'+(i===cut?'cut':'')+'" y="6">'+letters[i]+'</text>'+(i===cut?'<text class="sub cut" y="-31">out</text>':'')+'</g>').join('')
+ $('word').textContent=positive?'((((c · a) · b) · d) · c)':'((a + b) + d)'
+ $('rule').textContent=positive?'The dot means produce. A hit returns the XOR. A miss gives zero, which cannot lead to this target.':'The plus sign means other. It always returns the XOR, even for a silent pair.'
+ $('mult').innerHTML=counts.map((q,i)=>'<span class="cell '+(cut===i?'hot':'')+'">'+letters[i]+'<b>'+q+'</b></span>').join('')
+ $('target').textContent=counts.map((_,i)=>z>>i&1).join(' ')
+ const found=reach().has(z),c=letters[cut]
+ $('possible').className='result'+(found?'':' fail')
+ $('possible').innerHTML='<strong>'+(found?'Still possible without ':'Impossible without ')+c+'</strong>'+(cut===0&&positive?'Both copies of c cancel. Every successful expression needs at least two.':found?'The displayed expression already omits '+c+'.':'Every expression for the target uses '+c+' an odd number of times.')
+ $('why').textContent=cut===0?(positive?'Deleting c separates u–a from b–v. The target hits both u and v. A nonzero production cannot join these disconnected parts.':'The unrestricted sum a + b + d gives the same answer. No hit is required between its terms.'):['','Only a hits u.','Only b hits v.','The probes u and v force odd a and b. The answer at c then forces odd d.','The test at u still distinguishes a even when u cannot be a leaf.','The test at v still distinguishes b even when v cannot be a leaf.'][cut]
+}
+for(let i=0;i<6;i++){const b=document.createElement('button');b.id='leaf'+i;b.textContent=letters[i];b.onclick=()=>{cut=i;display()};$('leaves').append(b)}
+$('prod').onclick=()=>{positive=true;display()};$('xor').onclick=()=>{positive=false;display()};display()
+const terms=['0','a','b','c','d','ab','bc','cd','abc','bcd','abcd'],ops=[2,5,10,4],codes=terms.map(s=>[...s].reduce((x,c)=>x^(ops['abcd'.indexOf(c)]||0),0))
+const one=(x,i)=>(x>>i&1)?x^ops[i]:0
+let full=true,w=[]
+function predict(){
+ press('menuOne',!full);press('menuAll',full)
+ const actions=full?[0,1,2,3]:[0]
+ let parts=codes.map(x=>x&1)
+ while(true){
+  const keys=codes.map((x,j)=>[parts[j],...actions.map(i=>parts[codes.indexOf(one(x,i))])].join('/'))
+  const P=keys.map(k=>keys.indexOf(k))
+  if(new Set(P).size===new Set(parts).size)break
+  parts=P
+ }
+ const total=new Set(parts).size
+ $('stable').textContent=total+' predictive states'
+ $('prediction').textContent=full?'All eleven starts can be distinguished across possible future words.':'With a alone the bit predicts itself. All starts with the same bit stay together.'
+ for(let i=0;i<4;i++)$('step'+i).disabled=(!full&&i!==0)||w.length>=12
+ $('testword').disabled=!full
+ const seen={},live=[]
+ codes.forEach((x,j)=>{
+  let s=''+(x&1)
+  for(const i of w){x=one(x,i);s+=x&1}
+  if(x)live.push(terms[j])
+  ;(seen[s]??=[]).push(terms[j])
+ })
+ $('sequence').textContent=w.length?w.map(i=>'abcd'[i]).join(' '):'No arguments yet'
+ $('live').innerHTML=live.length?live.map(t=>'<span>'+t+'</span>').join(''):'<span class="off">None</span>'
+ $('groups').innerHTML=Object.keys(seen).sort().map(k=>'<div class="formula gap">'+k+'</div><div class="tape">'+seen[k].map(t=>'<span class="'+(live.includes(t)?'':'off')+'">'+t+'</span>').join('')+'</div>').join('')
+ $('prefix').textContent=Object.keys(seen).length+' groups on this run. Each string includes the initial bit. Gray labels have reached zero. '+(w.length===12?'Reset to try another word.':'Try up to 12 arguments.')
+}
+for(let i=0;i<4;i++){const b=document.createElement('button');b.id='step'+i;b.textContent='abcd'[i];b.onclick=()=>{w.push(i);predict()};$('steps').append(b)}
+$('reset').onclick=()=>{w=[];predict()};$('testword').onclick=()=>{w=[1,2,3,0];predict()};$('menuOne').onclick=()=>{full=false;w=[];predict()};$('menuAll').onclick=()=>{full=true;w=[];predict()};predict()
+let newest=false
+function project(){
+ press('orig',!newest);press('fresh',newest)
+ const n=+$('numLines').value,roles=$('roles').checked
+ const T=Array.from({length:n},(_,i)=>newest?3**i:1+2*i)
+ const d=roles?1:T[n-1],U=roles?T:[...T].reverse()
+ let ok=true
+ function gcd(a,b){return b?gcd(b,a%b):a}
+ $('lines').innerHTML='<table><thead><tr><th>Original</th><th>Rival</th><th></th></tr></thead><tbody>'+T.map((t,i)=>{
+  const u=U[i],g=gcd(d,u),v=d/g+(u===g?'':'/'+u/g),match=t*u===d
+  ok=ok&&match
+  return '<tr><td>±'+t+'</td><td>±'+v+'</td><td class="'+(match?'ok':'warn')+'">'+(match?'equal':'different')+'</td></tr>'
+ }).join('')+'</tbody></table>'
+ $('roots').className='result'+(ok?' fail':'')
+ $('roots').innerHTML='<strong>'+(n===1?'Infinitely many junctions':ok?'Two junctions, ∞ and 0':'One junction, ∞')+'</strong>'+(n===1?'Every rational projective direction except the two ends is possible.':ok?'Inversion preserves the record and moves the junction.':'No inversion preserves this record.')
+ $('invert').textContent=n===1?'One example of a rival is shown.':roles?'Keeping the first role forces the inversion 1/z up to sign. Its second line fails.':'Any rival must use '+d+'/z up to sign, exchanging the smallest and largest multipliers.'
+}
+$('orig').onclick=()=>{newest=false;project()};$('fresh').onclick=()=>{newest=true;project()};$('numLines').onchange=project;$('roles').onchange=project;project()
+</script></body></html>
