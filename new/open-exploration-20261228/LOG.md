@@ -356,3 +356,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 79 · Remove the radius restriction for a thin band of split spectra
 
 [All radii](finster/band/README.md). The sign correction improves from $\sqrt U/2$ to $(\sqrt U-\sqrt V)/2$. A two-coordinate enclosure and cubic spectral check prove the supporting and stability estimates for arbitrary radii with small offset and splitting, including mixed radii and noncompact laws. [Lean](finster/band/Sign.lean) · [Replay](finster/band/replay.log). Larger splits outside the .01 theorem remain open.
+
+## 80 · Remove the largest-root computation
+
+[Two elementary bounds](finster/residual/analytic/README.md) and [Lean identities](finster/residual/analytic/Chord.lean) replace the quartic optimization by a determinant chord and a capped quadratic. The [exact singular witness](finster/residual/analytic/example.log) separates the bounds. This is a reduction of the remaining global comparison.
