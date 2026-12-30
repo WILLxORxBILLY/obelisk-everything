@@ -623,7 +623,24 @@ Told that a chance below 1 lets some runs leave a thing out for ever, with chanc
 4. *Stripped:* the second rule above shows that "looks at the two only" is needed. [Lean: `without_two`]
 5. *What it would settle:* no chance, no schedule, one history for each start.
 
-**Outcome.** Underdetermined, by one question: "Once two things can be compared, should only those two decide when it happens?" It is Billy's.
+**Outcome.** Underdetermined, by one question: "Once two things can be compared, should only those two decide when it happens?" Billy handed it to the argument (Run V).
+
+### Run V. When are two things compared?
+
+Billy, Dec 30: "figure it out by following pure math and logic". Step 176.
+
+**Collision.** Two ready comparisons. One goes now, the other waits.
+
+**What could tell them apart?** What the two mean: no, by decision 3. How they were made or how long they have waited: no, by decision 4. What else is there: no, by P2. A coin or a clock: no, it is not one of the two; the register admits chance "only as an explicit seed in the record", and P2 does not look at it.
+
+**Report.**
+1. *Forced:* nothing tells them apart, so all go or none does. One was performed (decision 1). So all go. [Lean: `performed_now`, no axioms; `so_rounds`]
+2. *By another road, with no premise on rules:* any two runs that leave nothing out make the same things, and the only order in the things is "a part before the whole". [Lean: `same_things`, `before_is_part`] Any other order is rounds with waits put in, and no thing records a wait. [Lean: `no_sooner`]
+3. *The beat is a thing's depth,* the least count that puts it after its makers. [Lean: `least_clock`]
+4. *My own error in this.* P1 and P2 were about what is performed. In step 93 I read P2 as what is allowed. The gap I then asked Billy about was one I had made.
+5. *Where it can be pressed:* point 1 takes "only those two" as true at each moment, not only of the whole run. Point 2 does not need that.
+
+**Outcome.** Force. The bare frame has no chance, no choice and no schedule: the start fixes everything.
 
 ---
 

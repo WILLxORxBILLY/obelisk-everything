@@ -42,9 +42,9 @@ out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/OnlyThoseTwo.olean" OnlyThose
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Now.lean, Late.lean, Audit22.lean, Audit23.lean, EveryRun.lean, Audit25.lean (import OnlyThoseTwo)" $rc "see output"
 # When (Maldacena session) imports Now
-out=$(cd "$FW/checks" && LEAN_PATH="$WORK/olean" lean When.lean 2>&1); rc=$?
+out=$(cd "$FW/checks" && LEAN_PATH="$WORK/olean" lean When.lean 2>&1 && LEAN_PATH="$WORK/olean" lean Settled.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
-report "checks/When.lean (imports Now)" $rc "see output"
+report "checks/When.lean and Settled.lean (import Now)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
