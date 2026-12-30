@@ -104,6 +104,18 @@ void precision(int x,const std::vector<Key>& words){
                 needed=j+2;left=r[i-1].word;right=r[i].word;
             }
         }
+        // At ten joint bits the positive fibre has only double collisions.
+        if(x==2 && mode[0]=='j'){
+            unsigned pairs=0;
+            for(std::size_t j=1;j<r.size();j++){
+                const auto& a=r[j].planes;
+                if(std::equal(a.begin(),a.begin()+9,r[j-1].planes.begin())){
+                    assert(j==1 || !std::equal(a.begin(),a.begin()+9,r[j-2].planes.begin()));
+                    pairs++;
+                }
+            }
+            assert(pairs==3);
+        }
         std::size_t distinct=1;
         for(int b=1;b<=needed;b++){
             distinct+=first[b];

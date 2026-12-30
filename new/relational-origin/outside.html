@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Exterior records</title>
+<style>
+:root{--ink:#142f3c;--muted:#4b6266;--bg:#f5f3ed;--line:#c8d4ce;--teal:#03665e;--rust:#993c25;--mint:#def0e9;--orange:#fce8d8}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.46 "Open Sans",Arial,sans-serif}
+main{max-width:1170px;padding:22px 32px;margin:auto}header,.line,nav,footer,.controls,.remark{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}.brand,.cap{font-weight:700;letter-spacing:1.6px;font-size:12px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:13px}.cap,a{color:var(--teal)}nav{border:1px solid var(--line);border-radius:36px;padding:4px;gap:2px}button,input,select{font:600 14px/1.4 "Open Sans",sans-serif;color:var(--ink);background:#fffefa;padding:8px 13px;border:1px solid var(--line);border-radius:9px;cursor:pointer;min-height:38px}input{cursor:text;min-width:0;accent-color:var(--teal)}input[type=range]{width:100%;cursor:pointer;padding:0;margin:4px 0}
+nav button{border:0;border-radius:24px;background:transparent;padding:9px 17px}button:hover{background:#e7f3ef}button[aria-pressed=true],.solid{background:var(--ink);color:white;border-color:var(--ink)}.solid:hover{background:var(--teal)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #156696;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2,big{font-family:Georgia,"DejaVu Serif",serif;font-weight:400}
+h1{letter-spacing:-1.45px;font-size:clamp(36px,4.1vw,55px);line-height:1.08;margin:6px 0 10px}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.45px}p{max-width:87ch;color:var(--muted)}.small,footer{font-size:14px;color:var(--muted)}
+.intro{margin:22px 0 19px}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:14px}
+article{min-width:0;background:#fffefa;padding:21px 23px;border-radius:18px;border:1px solid var(--line)}
+.controls{justify-content:start;gap:7px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.split label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.split input{width:100%;font-size:18px;letter-spacing:1.4px;font-family:monospace}.rule{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.note{border-radius:10px;background:#edf2ef;margin-top:12px;padding:10px 13px;font-size:14px;color:#304e52}
+.mono,.value,td{font-family:"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+.value{font-size:20px;letter-spacing:-.6px}.path{min-height:90px;display:grid;align-items:center;overflow:auto;padding:5px 0}
+.path svg{width:100%;max-height:139px}.routeA{color:var(--teal)}.routeB,.bad{color:var(--rust)}
+#pairs{max-height:218px;overflow:auto;margin-top:10px}.links{width:100%;font-size:14px;border-collapse:collapse}
+td,th{text-align:right;padding:7px;border-bottom:1px solid #e1e7e3}th{position:sticky;top:0;background:#fffefa;color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left}.mark{background:var(--orange);color:var(--rust)}.lo{background:var(--mint);color:var(--teal);font-weight:bold}
+.remark{background:var(--ink);border-radius:14px;padding:16px 21px;color:white;flex-wrap:nowrap;gap:22px;margin:17px 0}
+.remark p{color:white;font-size:15px;flex:1;max-width:none}.remark .cap{color:#99e0ce;min-width:110px}
+.badge{color:var(--teal);background:var(--mint);padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}.badge.bad{color:var(--rust);background:var(--orange)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}.metrics div{display:grid;gap:3px}
+.metrics b{font-family:Georgia,serif;font-weight:400;letter-spacing:-.8px;font-size:clamp(24px,2.3vw,32px);line-height:1.2}
+#bars{margin:16px 0}.bar{display:grid;grid-template-columns:60px 1fr 29%;align-items:center;font-size:13px;gap:10px;margin-top:11px}
+.bar i{height:15px;background:var(--teal);border-radius:2px;display:block}.bar div{background:#f1f0ea;border-radius:2px}.bar span:last-child{text-align:right}
+#plot{width:100%;margin:8px auto;display:block}.word{font:600 18px monospace;letter-spacing:1.5px;overflow-wrap:anywhere}
+#decode{margin-top:12px}.warn{padding:14px 0;color:var(--rust);font-weight:600}
+footer{font-size:13px}footer a{margin-right:10px}.hidden,[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}main{padding:16px}header{justify-content:center}article{padding:16px}nav button{font-size:13px;padding:7px 12px}.intro{margin:16px 0}.remark{flex-direction:column;align-items:start;gap:6px;padding:14px}.metrics b{font-size:28px}}
+@media(max-width:500px){nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12px}h1{font-size:37px}.controls button{padding:7px 9px;font-size:13px}.line{gap:7px}.bar{grid-template-columns:49px 1fr 35%;gap:6px;font-size:12px}.metrics{gap:12px}.metrics b{font-size:23px}.small{font-size:13px}select{padding:7px 9px}td,th{padding:6px 4px}.split{gap:8px}.value{font-size:18px}h2{font-size:23px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 40" width="29" aria-hidden="true"><path fill="#086960" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Exterior records</div>
+<nav aria-label="Experiment"><button id="tab0">01 &nbsp; Crossings</button><button id="tab1">02 &nbsp; Fibres</button><button id="tab2">03 &nbsp; Precision</button></nav></header>
+<section id="p0">
+<div class="intro"><div class="cap">01 &nbsp; / &nbsp; Compare two routes</div>
+<h1>What survives a return?</h1>
+<p>Both routes act on one target. The links between that target and the available actors change at each hit. Try a strict reflection, then a directed crossing. Both project to the same binary turns.</p></div>
+<div class="controls" id="presets"><button>Double hit</button><button>Closed triangle</button><button>Silent pair</button><button>Mixed triple</button><button>Eight calls</button><button>Retest limit</button></div>
+<div class="grid"><article>
+<div class="line"><label for="size" class="cap">Actor words</label><select id="size"><option value="2">Rank 2</option><option value="4">Rank 4</option></select></div>
+<div class="split"><label class="routeA">Route A<input id="w0" value="112" spellcheck="false" maxlength="24"></label><label class="routeB">Route B<input id="w1" value="233" spellcheck="false" maxlength="24"></label></div>
+<p class="small" style="margin-top:7px">One digit per actor, 1–3 or 1–f in hexadecimal. Up to 24 calls.</p>
+<div id="warning" role="alert" class="warn" hidden></div>
+<div id="trace">
+<div class="line rule"><label for="start">Starting profile</label><select id="start"></select><span id="match" class="badge"></span></div>
+<div id="paths" class="path"></div>
+<div class="line small"><span>Circles show targets. Edge labels show actors.</span></div>
+<div class="line rule"><button id="less">− Undo</button><span id="progress" class="mono"></span><button id="more">Next +</button><button id="end">End</button></div>
+<p id="status" class="note"></p></div>
+</article><article>
+<div class="line"><div class="controls" id="models"><button id="strict">Strict</button><button id="dir">Directed</button></div><span id="separate" class="badge"></span></div>
+<div id="output"><div class="line rule"><label for="direction" class="cap">Link readings</label><select id="direction"><option value="0">Into target</option><option value="1">Out of target</option></select></div>
+<div id="pairs"></div><p class="small" id="help" style="margin-top:10px"></p>
+<div class="line rule"><span class="cap">Decoded from incoming links</span><span id="dec" class="small"></span></div>
+<div id="decode" class="note mono"></div></div>
+</article></div>
+<div class="remark"><div class="cap" id="finding">Finding</div><p id="lesson" aria-live="polite"></p></div>
+</section>
+<section id="p1" hidden>
+<div class="intro"><div class="cap">02 &nbsp; / &nbsp; Exact count &nbsp; · &nbsp; Eight calls</div>
+<h1>One effect, many histories</h1><p>A fibre contains all histories of the same length that succeed on exactly the same inputs and give exactly the same outputs. Here every word has full actor span, so only one starting point succeeds.</p></div>
+<div class="controls"><select id="rank" aria-label="Comparison rank"><option value="4">Rank 4</option><option value="6">Rank 6</option><option value="2">Rank 2</option></select><div id="ends" class="controls"></div></div>
+<div class="grid"><article><div class="cap" id="evidence"></div><div class="metrics" id="stats"></div><p class="note" id="price"></p><p class="rule small">The strict exterior cancels adjacent equal actors until no pair remains. Every directed integer record in this experiment identifies exactly one history.</p></article>
+<article><h2>What the strict exterior keeps</h2><div class="line small rule"><span>Histories per record</span><span>Number of records</span></div><div id="bars"></div><p class="small">Bar widths use a logarithmic scale. The numbers are exact. A row of size one means each such record identifies a single history.</p></article></div>
+<div class="remark"><div class="cap">Worst case</div><p id="extra" aria-live="polite"></p></div>
+</section>
+<section id="p2" hidden>
+<div class="intro"><div class="cap">03 &nbsp; / &nbsp; Rank four &nbsp; · &nbsp; Eight calls</div>
+<h1>When do two records separate?</h1>
+<p>Keep only the lowest bits of each directed link. Change the precision to see when every record in this fibre becomes distinct. Each point comes from the exhaustive computation.</p></div>
+<div id="kinds" class="controls"></div>
+<div class="grid"><article><div class="line"><label class="cap" for="mode">Read access</label><select id="mode"><option value="joint">Both directions</option><option value="in">Incoming only</option></select></div>
+<div class="line rule"><label for="bits">Bits per link</label><output id="bval" class="value"></output></div>
+<input id="bits" type="range" min="1" max="14" value="10">
+<div class="line small"><span>1 bit</span><span>14 bits</span></div>
+<div class="metrics" id="prec"></div><p id="precprice" class="note"></p>
+</article>
+<article><div class="cap">Histories beyond the first per record</div>
+<svg id="plot" viewBox="0 0 480 196" role="img" aria-label="Excess histories on a logarithmic scale by precision"></svg>
+<div class="line"><span class="word routeA" id="ca"></span><span class="word routeB" id="cb"></span><span id="coll" class="badge"></span></div>
+<p id="proof" class="small" style="margin:10px 0"></p><button id="send">Inspect exact routes</button></article></div>
+<div class="remark"><div class="cap">Resource</div><p id="over" aria-live="polite"></p></div>
+</section>
+<footer><span>Reports 13–14 &nbsp; · &nbsp; All calculations and tables available offline</span><div><a href="REPORT-13.md">Braid proof</a><a href="REPORT-14.md">Counts</a><a href="evidence/outside.json">Data</a></div></footer>
+</main>
+<script>
+'use strict';
+const data=[{"n":2,"length":8,"type":"same","x":1,"y":1,"count":84,"bits":7,"strict":3,"unique":0,"worst":68,"extra":7,"histogram":[[8,2],[68,1]],"detail":[[0,0,1,68],[6,2,2,8]],"sum_defect":"27/7"},{"n":2,"length":8,"type":"positive","x":1,"y":2,"count":85,"bits":7,"strict":3,"unique":1,"worst":56,"extra":6,"histogram":[[1,1],[28,1],[56,1]],"detail":[[2,2,1,56],[4,2,1,28],[8,2,1,1]],"sum_defect":"328/85"},{"n":4,"length":8,"type":"same","x":1,"y":1,"count":991872,"bits":20,"strict":427609,"unique":418176,"worst":18816,"extra":15,"histogram":[[1,418176],[28,1776],[50,7488],[480,24],[828,144],[18816,1]],"detail":[[0,0,1,18816],[4,2,24,480],[4,3,144,828],[6,3,1776,28],[6,4,7488,50],[8,4,418176,1]],"mod":{"in":[1,8,2048,581373,951792,981672,988356,990756,991488,991800,991824,991848,991872],"joint":[1,64,128170,963870,988620,990672,991680,991848,991872]},"witness":{"joint":[[6,6,2,1,5,15,6,15],[6,6,2,1,5,11,6,11]],"in":[[14,13,1,10,10,2,6,6],[14,13,1,6,6,2,10,10]]},"sum_defect":"80609/35424"},{"n":4,"length":8,"type":"positive","x":1,"y":2,"count":1053864,"bits":21,"strict":439856,"unique":430728,"worst":7872,"extra":13,"histogram":[[1,430728],[28,948],[50,7992],[480,4],[828,108],[1030,72],[7872,4]],"detail":[[2,2,4,7872],[4,2,4,480],[4,3,108,828],[4,4,72,1030],[6,3,948,28],[6,4,7992,50],[8,4,430728,1]],"mod":{"in":[1,8,2048,611245,1010886,1042479,1049805,1052616,1053534,1053705,1053780,1053849,1053864],"joint":[1,64,129959,1025022,1050054,1052469,1053693,1053858,1053861,1053861,1053864]},"witness":{"joint":[[3,15,2,11,13,13,13,11],[3,15,2,7,13,13,13,7]],"in":[[2,6,6,1,5,15,5,15],[2,6,6,1,5,11,5,11]]},"sum_defect":"307004/131733"},{"n":4,"length":8,"type":"silent","x":1,"y":4,"count":1075200,"bits":21,"strict":442788,"unique":433664,"worst":7872,"extra":13,"histogram":[[1,433664],[28,680],[50,8256],[828,56],[1030,128],[7872,4]],"detail":[[2,2,4,7872],[4,3,56,828],[4,4,128,1030],[6,3,680,28],[6,4,8256,50],[8,4,433664,1]],"mod":{"in":[1,8,2048,614288,1030663,1064169,1071419,1074069,1074896,1075052,1075160,1075188,1075196,1075200],"joint":[1,64,129321,1045688,1071340,1073784,1075016,1075192,1075200]},"witness":{"joint":[[10,12,1,8,8,12,4,10],[11,12,1,8,8,12,4,11]],"in":[[14,4,12,12,9,1,14,9],[14,4,9,9,12,1,14,12]]},"sum_defect":"52701/22400"},{"n":6,"length":8,"type":"same","x":1,"y":1,"count":10159718400,"bits":34,"strict":9044674560,"unique":9034629120,"worst":112,"extra":7,"histogram":[[1,9034629120],[112,10045440]],"detail":[[6,5,10045440,112],[8,6,9034629120,1]],"sum_defect":"12099/27560"},{"n":6,"length":8,"type":"positive","x":1,"y":2,"count":13493376000,"bits":34,"strict":11389001760,"unique":11375723520,"worst":7680,"extra":13,"histogram":[[1,11375723520],[112,8242560],[218,5022720],[7680,12960]],"detail":[[4,4,12960,7680],[6,5,8242560,112],[6,6,5022720,218],[8,6,11375723520,1]],"sum_defect":"85963/137800"},{"n":6,"length":8,"type":"silent","x":1,"y":4,"count":13714587648,"bits":34,"strict":11544734336,"unique":11531206656,"worst":7680,"extra":13,"histogram":[[1,11531206656],[112,8205312],[218,5308416],[7680,13952]],"detail":[[4,4,13952,7680],[6,5,8205312,112],[6,6,5308416,218],[8,6,11531206656,1]],"sum_defect":"16951979/26786304"}];
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),hex=x=>x.toString(16),string=w=>w.map(hex).join(''),parse=s=>Array.from(s,c=>parseInt(c,16)),range=n=>Array.from({length:(1<<n)-1},(_,i)=>i+1);
+const eq=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]);
+function B(a,b){let z=(((a&5)<<1)|((a&10)>>1))&b;return (z^(z>>1)^(z>>2)^(z>>3))&1}
+function path(x,w){let r=[x];for(const a of w){if(!B(x,a))return null;x^=a;r.push(x)}return r}
+function effect(n,w){return range(n).map(x=>path(x,w)?.at(-1)??0)}
+function K(i,j,s){return i===j?(s?-2n:0n):BigInt(2+B(i,j))}
+function apply(h,a,s,inverse=false){
+ const k=BigInt(inverse?-1:1)*h[a-1];
+ return h.map((v,i)=>v+K(i+1,a,s)*k)
+}
+function play(n,w,x,s){
+ let c=range(n).map(i=>K(i,x,s)),r=c;
+ for(const a of w){
+  if(c[a-1]%2n===0n)throw Error('Ineffective call');
+  c=apply(c,a,s); r=apply(r,a,s,!s)
+ }
+ return [c,r]
+}
+function read(h,s){
+ const w=[];
+ for(;;){
+  let i=h.reduce((u,v,j)=>v<h[u]?j:u,0);
+  if(h[i]===(s?-2n:0n)){
+   if(!h.every((z,j)=>z===K(j+1,i+1,s)))throw Error('Invalid start');
+   return {x:i+1,w:w.reverse()}
+  }
+  if(h[i]%2n===0n||h.filter(z=>z===h[i]).length!==1)throw Error('Invalid pivot');
+  w.push(i+1); h=apply(h,i+1,s,!s)
+ }
+}
+function group(id,i){[...el(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function chip(id,msg,bad=false){el(id).textContent=msg;el(id).className='badge'+(bad?' bad':'')}
+function tab(i){for(let j=0;j<3;j++){el('p'+j).hidden=i!==j;el('tab'+j).setAttribute('aria-pressed',i===j)}}
+for(let i=0;i<3;i++)el('tab'+i).onclick=()=>tab(i);
+const presets=[[2,'112','233'],[2,'123','321'],[4,'14','41'],[4,'125','327'],[4,'3f2bdddb','3f27ddd7'],[2,'1122','2211']];
+let words,n,x,k,strict=false,ready=false;
+function preset([m,a,b]){
+ el('size').value=m;el('w0').value=a;el('w1').value=b;
+ el('start').value='';el('direction').value=0;reload()
+}
+function reload(){
+ n=+el('size').value;
+ let names=['w0','w1'].map(id=>el(id).value.trim().toLowerCase());
+ group('presets',presets.findIndex(([m,a,b])=>m===n&&a===names[0]&&b===names[1]));
+ const warn=msg=>{
+  ready=false;el('warning').hidden=false;el('warning').textContent=msg;
+  el('output').hidden=el('trace').hidden=true;chip('separate','No comparison',true);
+  el('lesson').textContent='Both words must move one common starting target at every call. A failed step has no successful continuation.'
+ };
+ if(names.some(w=>!(n===2?/^[123]{1,24}$/:/^[1-9a-f]{1,24}$/).test(w)))return warn('Enter 1–24 digits in each box. Use only nonzero actors of this rank.');
+ if(names[0].length!==names[1].length)return warn('The two words must have the same number of calls.');
+ words=names.map(parse);k=words[0].length;
+ const [f,g]=words.map(w=>effect(n,w)),xs=range(n).filter(i=>f[i-1]&&g[i-1]);
+ if(!xs.length)return warn('No start survives both words. Choose a preset or edit an actor.');
+ x=xs.includes(+el('start').value)?+el('start').value:xs[0];
+ el('start').replaceChildren(...xs.map(a=>new Option(hex(a),a)));el('start').value=x;
+ chip('match',eq(f,g)?'Same full effect':'Different effects',!eq(f,g));
+ el('output').hidden=el('trace').hidden=false;el('warning').hidden=true;el('warning').textContent='';
+ ready=true;draw()
+}
+function diagram(){
+ const m=words[0].length,W=Math.max(410,m*51+56),gap=(W-52)/m;
+ let t='';
+ words.forEach((w,j)=>{
+  let y=36+j*66,c=j?'#9b3a24':'#02675d';
+  const pts=path(x,w);
+  t+='<path d="M26 '+y+'H'+(W-26)+'" stroke="#d6ded9" stroke-width="3"/><path d="M26 '+y+'h'+(gap*k)+'" stroke="'+c+'" stroke-width="3"/>';
+  pts.forEach((v,i)=>{
+   const z=26+i*gap;
+   t+='<circle cx="'+z+'" cy="'+y+'" r="16" fill="'+(i<=k?c:'#e1e5e2')+'"/><text x="'+z+'" y="'+(y+5)+'" fill="'+(i<=k?'white':'#51595d')+'">'+hex(v)+'</text>';
+   if(i)t+='<text x="'+(z-gap/2)+'" y="'+(y-10)+'" fill="'+(i<=k?c:'#586867')+'">'+hex(w[i-1])+'</text>'
+  })
+ });
+ el('paths').innerHTML='<svg role="img" aria-label="'+words.map(w=>path(x,w).map(hex).join(' to ')).join(' and ')+'" style="min-width:'+W*.77+'px" viewBox="0 0 '+W+' 128" font-family="monospace" font-size="16" text-anchor="middle" font-weight="bold">'+t+'</svg>';
+ el('paths').scrollLeft=Math.max(0,(26+k*gap)*el('paths').scrollWidth/W-el('paths').clientWidth*.8)
+}
+function draw(){
+ group('models',strict?0:1);if(!ready)return;
+ diagram();
+ const u=words.map(w=>w.slice(0,k)),pair=u.map(w=>play(n,w,x,strict)),f=u.map(w=>effect(n,w));
+ const same=pair[0].every((h,i)=>eq(h,pair[1][i])),full=eq(f[0],f[1]);
+ chip('separate',same?'Same record':'Records differ',same);
+ el('progress').textContent=k+' / '+words[0].length;
+ el('less').disabled=!k;el('more').disabled=el('end').disabled=k===words[0].length;
+ const [a,b]=pair.map(p=>p[+el('direction').value]);
+ let html='<table class="links"><thead><tr><th>Actor</th><th>Route A</th><th>Route B</th><th>Parity A / B</th></tr></thead><tbody>';
+ const cell=(h,i)=>'<td class="'+(h.every(z=>z>=h[i])?'lo':a[i]!==b[i]?'mark':'')+'">'+h[i]+'</td>';
+ a.forEach((v,i)=>html+='<tr><td>'+hex(i+1)+'</td>'+cell(a,i)+cell(b,i)+'<td>'+(v&1n)+' / '+(b[i]&1n)+'</td></tr>');
+ el('pairs').innerHTML=html+'</tbody></table>';
+ const result=pair.map(p=>read(p[0],strict));
+ el('dec').textContent=strict?'Reduced path':'Entire word';
+ el('decode').textContent=result.map((r,i)=>(i?'B':'A')+'  '+(string(r.w)||'∅')).join('     ·     ');
+ el('help').textContent=(+el('direction').value?'The decoder uses incoming links. ':'Green marks the smallest incoming link. ')+(strict?'The negative entry gives the last uncancelled actor, or the starting profile when it is −2.':'A zero gives the start. Otherwise the smallest incoming value names the last actor.');
+ const ends=u.map(w=>hex(path(x,w).at(-1)));
+ el('status').textContent='After '+k+' call'+(k===1?'':'s')+', the targets are '+ends.join(' and ')+'. '+(full?'These prefixes agree on all inputs.':'These prefixes have different full effects.');
+ el('lesson').textContent=eq(u[0],u[1])?'These prefixes are identical. Change a letter or take another step.':!full?'The binary action already distinguishes these prefixes. Continue to compare the full words.':strict?(same?'Adjacent returns cancel. Every extension that undoes a forward hit on immediate repetition must merge these paths.':'The reduced paths differ. Even a strict reflection can preserve this distinction.'):'Both words have the same full effect. The directed links distinguish them. An inverse crossing removes a hit, while a second forward hit changes the record again.';
+}
+[...el('presets').children].forEach((b,i)=>b.onclick=()=>preset(presets[i]));
+el('size').onchange=reload;el('start').onchange=()=>{x=+el('start').value;draw()};
+el('w0').oninput=el('w1').oninput=reload;
+el('less').onclick=()=>{k--;draw()};el('more').onclick=()=>{k++;draw()};el('end').onclick=()=>{k=words[0].length;draw()};
+el('direction').onchange=draw;el('strict').onclick=()=>{strict=true;draw()};el('dir').onclick=()=>{strict=false;draw()};
+const titles=['Same endpoint','Positive comparison','Distinct silent'];
+function buttons(id,f){titles.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>f(i);el(id).append(b)})}
+const metrics=t=>t.map(([a,b])=>'<div><span class="small">'+a+'</span><b>'+fmt(b)+'</b></div>').join('');
+let kind=0,etype=1;
+function fibre(){
+ const rank=Number(el('rank').value);
+ el('ends').lastChild.hidden=rank===2;if(rank===2&&kind===2)kind=0;
+ group('ends',kind);const r=data.filter(r=>r.n===rank)[kind];
+ el('evidence').textContent='Rank '+rank+'   /   Target 1 → '+r.y;
+ el('stats').innerHTML=metrics([['Histories',r.count],['Strict records',r.strict],['Unambiguous histories',r.unique],['Largest class',r.worst]]);
+ el('price').textContent='With only the complete binary effect and duration, a fixed-length index needs '+r.bits+' bits for this fibre.';
+ const l=Math.log1p(Math.max(...r.histogram.map(a=>a[1])));
+ el('bars').innerHTML=r.histogram.map(([m,f])=>'<div class="bar mono"><span>'+fmt(m)+'</span><div><i style="width:'+100*Math.log1p(f)/l+'%;background:'+(m===1?'#03665e':'#ac4b30')+'"></i></div><span>'+fmt(f)+'</span></div>').join('');
+ el('extra').textContent='Even given the strict record, '+fmt(r.worst)+' histories can remain compatible. Recovering the exact word then requires '+r.extra+' extra bits in a fixed-length offline index.'
+}
+buttons('ends',i=>{kind=i;fibre()});el('rank').onchange=fibre;
+function pick(){return data.filter(r=>r.n===4)[etype]}
+function precision(reset=false){
+ group('kinds',etype);
+ const r=pick(),mode=el('mode').value,t=r.mod[mode],w=r.witness[mode],need=t.length;
+ if(reset)el('bits').value=need-1;
+ const b=+el('bits').value,nums=Array.from({length:14},(_,i)=>r.count-(t[i]??r.count)),left=nums[b-1];
+ el('bval').textContent=b;
+ el('prec').innerHTML=metrics([['Distinct records',r.count-left],['Excess histories',left],['First exact precision',need+' bits'],['Links read',mode==='joint'?30:15]]);
+ el('precprice').textContent='At '+b+' bits, the accessible record uses '+(mode==='joint'?30:15)*b+' raw bits. An offline index for the entire fibre needs '+r.bits+'.';
+ const sx=i=>74+i*29.8,sy=d=>160-140*Math.log10(1+d)/6.2;
+ let svg='';
+ for(const j of [0,10,1000,1000000])svg+='<path d="M74 '+sy(j)+'H462" stroke="#d0dcd5"/><text x="65" y="'+(sy(j)+5)+'" font-size="13" text-anchor="end">'+fmt(j)+'</text>';
+ svg+='<polyline fill="none" stroke="#07675d" stroke-width="3" points="'+nums.map((z,i)=>sx(i)+','+sy(z)).join(' ')+'"/>';
+ nums.forEach((z,i)=>svg+='<circle cx="'+sx(i)+'" cy="'+sy(z)+'" r="'+(b===i+1?7:3.5)+'" fill="'+(b===i+1?'#a5391f':'#08675e')+'"/><text x="'+sx(i)+'" y="184" font-size="13" text-anchor="middle">'+(i+1)+'</text>');
+ el('plot').innerHTML=svg;
+ const [l,h]=w.map(a=>play(4,a,1,false)),mask=(1n<<BigInt(b))-1n;
+ const merged=l.slice(0,mode==='joint'?2:1).every((u,j)=>u.every((v,i)=>((v^h[j][i])&mask)===0n));
+ el('ca').textContent=string(w[0]);el('cb').textContent=string(w[1]);chip('coll',merged?'Still merged':'Separated',merged);
+ el('proof').textContent='From 1 to '+r.y+', this pair agrees through '+(need-1)+' bits per link. The highlighted point shows the excess at your precision.';
+ el('over').textContent='Precision is a real storage cost. These thresholds apply to this table, at eight calls with full actor span. Every fixed finite precision fails at some longer duration.'
+}
+buttons('kinds',i=>{etype=i;precision(true)});
+el('mode').onchange=()=>precision(true);el('bits').oninput=()=>precision();
+el('send').onclick=()=>{const w=pick().witness[el('mode').value];strict=false;preset([4,string(w[0]),string(w[1])]);tab(0);window.scrollTo(0,0)};
+tab(0);preset(presets[0]);fibre();precision(true);
+
+</script>
+</html>

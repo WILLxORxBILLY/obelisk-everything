@@ -2,6 +2,12 @@
 
 [13 · Can exterior relations carry an occurrence?](REPORT-13.md) · [14 · Exact recovery counts and precision](REPORT-14.md)
 
+[Open the exterior explorer](outside.html) · [Two routes](evidence/plate-1.svg) · [Exact counts](evidence/plate-2.svg) · [Checks](CHECKS.md)
+
+**Does the exterior identify a history?** Strict reversal retains exactly the path after adjacent equal calls cancel. An oriented crossing on directed integer links retains every effective call by a fixed actor, using growing precision. The smallest incoming link identifies the last actor. Both constructions preserve the binary projection and the decorated braid law. Neither makes an interaction happen.
+
+![Two routes and their directed links](evidence/plate-1.png)
+
 **Earlier result** · [12 · What a repeat tells us about occurrence](REPORT-12.md)
 
 At rank four, eight effective calls can identify the starting profile uniquely. Every such complete effect still has at least 991,872 distinct eight-call histories. [Explore the counts offline](histories.html) or [view the record cost](evidence/record-1220.png).

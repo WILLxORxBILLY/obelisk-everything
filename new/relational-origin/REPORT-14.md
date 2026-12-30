@@ -89,3 +89,7 @@ Consequently 11 bits per link in the joint experiment suffice **with the supplie
 ## 6 · Link to the recovered December defect
 
 For a finite exact fibre of size $C$, a record partition with $R$ classes leaves $C-R$ independent real directions invisible under projection onto record-measurable functions. In the uniform **counting experiment** use one contrast $X_u=1-2[\,w=u\,]$ for each word. For $u$ in a class of size $m$, the mean signed compression defect of [Integration 08 `05](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ce65596c73becb07441694f50e496d68c27c188e/new/integration/report-08/05-defect.md) is $4(m-1)/(m C)$. Indeed only its own bin contributes, with conditional mean $1-2/m$ and bin weight $m/C$. Summing over these specified contrasts gives $4(C-R)/C$. For any positive weights the common zero condition still means exact separation. The counting average would change. The older defect on one prespecified question can vanish while many trace distinctions remain invisible.
+
+[Explore counts, residues and the last indistinguishable pairs](outside.html) · [Vector plate](evidence/plate-2.svg)
+
+![Six exact effect fibres and three joint precision thresholds](evidence/plate-2.png)

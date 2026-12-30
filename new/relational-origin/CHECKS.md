@@ -148,3 +148,22 @@ python3 exterior/check.py
 ```
 
 Use a fresh temporary executable path if replaying elsewhere. All exit zero. [Subspace inversion](evidence/fibres.txt) uses all subspaces in ranks 2, 4 and 6 for length eight. [Independent rank-four program](evidence/fibres-direct.txt) checks all words effective from 1, counts full spans by endpoint, decodes both exteriors on every member of each representative full-span fibre, and sorts complete bit planes. [Cross-check](evidence/fibres-checked.txt) compares all histograms, independently replays the limiting precision witnesses and verifies plane lengths 1 through 10 against explicit word enumeration. [Full data](evidence/outside.json) uses detail tuples in order reduced length, reduced span, distinct records, words per record. Each histogram pair gives words per record then number of records. The general inversion and rate estimates are mathematical proofs.
+
+## Strict decoder, native integer circuit and visual checks
+
+Use the same versions and a writable LEAN_PATH as above. The first command builds the local dependency. Playwright 1.62.0 drives Chromium 156.0.8078.79 offline.
+
+```sh
+lean -o "$LEAN_PATH/Links.olean" exterior/Links.lean
+lean exterior/Strict.lean
+python3 exterior/circuit.py
+(cd exterior && python3 ../native.py LiveLinks.obl)
+python3 exterior/render.py
+python3 exterior/plates.py
+```
+
+All exit zero. [Strict Lean](evidence/strict-lean.txt) proves factorization through pair cancellation for involutive actions and recovery of the origin and word on reduced paths satisfying the pivot hypotheses. No admissions or custom axioms. The written proof establishes how these conditions follow from the projected experiment and extends cancellation to arbitrary inverse edge transports.
+
+[Native circuit](evidence/links-circuit.txt) runs 24 simultaneous three-call cases on the plane. Incoming links start at 0 or 3. A forward crossing selects the indicated pivot and adds three times that value to both other entries. The inverse sees only the current three bytes, compares them by subtraction with carry, and subtracts three times the minimum from the other entries. Only postconditions compare against supplied actors, origins and expected final links. All 13 judgments and their individual reversals pass. The generated file unrolls the three steps at width eight. The maximum entry on these trajectories is 147. This tests finite arithmetic on the indicated cases. The general decoder does not require a supplied duration.
+
+[Browser test](evidence/outside-ui.txt) checks all feasible rank-four triples against Python, all exact eight-call summary rows, all 84 precision settings for each viewport, the forward controls and inverse display, invalid inputs and witness transfer. The integer tab uses BigInt. The other tabs embed the enumeration output from check.py and recompute pair equality modulo the selected power of two. Open [outside.html](outside.html) offline. The two plates are standalone [SVG 1](evidence/plate-1.svg) and [SVG 2](evidence/plate-2.svg) with corresponding PNG renders. Their text bounds and layouts are checked before publication.

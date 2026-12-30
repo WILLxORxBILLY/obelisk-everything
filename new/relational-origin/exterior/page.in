@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Exterior records</title>
+<style>
+:root{--ink:#142f3c;--muted:#4b6266;--bg:#f5f3ed;--line:#c8d4ce;--teal:#03665e;--rust:#993c25;--mint:#def0e9;--orange:#fce8d8}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.46 "Open Sans",Arial,sans-serif}
+main{max-width:1170px;padding:22px 32px;margin:auto}header,.line,nav,footer,.controls,.remark{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}.brand,.cap{font-weight:700;letter-spacing:1.6px;font-size:12px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:13px}.cap,a{color:var(--teal)}nav{border:1px solid var(--line);border-radius:36px;padding:4px;gap:2px}button,input,select{font:600 14px/1.4 "Open Sans",sans-serif;color:var(--ink);background:#fffefa;padding:8px 13px;border:1px solid var(--line);border-radius:9px;cursor:pointer;min-height:38px}input{cursor:text;min-width:0;accent-color:var(--teal)}input[type=range]{width:100%;cursor:pointer;padding:0;margin:4px 0}
+nav button{border:0;border-radius:24px;background:transparent;padding:9px 17px}button:hover{background:#e7f3ef}button[aria-pressed=true],.solid{background:var(--ink);color:white;border-color:var(--ink)}.solid:hover{background:var(--teal)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #156696;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2,big{font-family:Georgia,"DejaVu Serif",serif;font-weight:400}
+h1{letter-spacing:-1.45px;font-size:clamp(36px,4.1vw,55px);line-height:1.08;margin:6px 0 10px}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.45px}p{max-width:87ch;color:var(--muted)}.small,footer{font-size:14px;color:var(--muted)}
+.intro{margin:22px 0 19px}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:14px}
+article{min-width:0;background:#fffefa;padding:21px 23px;border-radius:18px;border:1px solid var(--line)}
+.controls{justify-content:start;gap:7px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.split label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.split input{width:100%;font-size:18px;letter-spacing:1.4px;font-family:monospace}.rule{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.note{border-radius:10px;background:#edf2ef;margin-top:12px;padding:10px 13px;font-size:14px;color:#304e52}
+.mono,.value,td{font-family:"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+.value{font-size:20px;letter-spacing:-.6px}.path{min-height:90px;display:grid;align-items:center;overflow:auto;padding:5px 0}
+.path svg{width:100%;max-height:139px}.routeA{color:var(--teal)}.routeB,.bad{color:var(--rust)}
+#pairs{max-height:218px;overflow:auto;margin-top:10px}.links{width:100%;font-size:14px;border-collapse:collapse}
+td,th{text-align:right;padding:7px;border-bottom:1px solid #e1e7e3}th{position:sticky;top:0;background:#fffefa;color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left}.mark{background:var(--orange);color:var(--rust)}.lo{background:var(--mint);color:var(--teal);font-weight:bold}
+.remark{background:var(--ink);border-radius:14px;padding:16px 21px;color:white;flex-wrap:nowrap;gap:22px;margin:17px 0}
+.remark p{color:white;font-size:15px;flex:1;max-width:none}.remark .cap{color:#99e0ce;min-width:110px}
+.badge{color:var(--teal);background:var(--mint);padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}.badge.bad{color:var(--rust);background:var(--orange)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}.metrics div{display:grid;gap:3px}
+.metrics b{font-family:Georgia,serif;font-weight:400;letter-spacing:-.8px;font-size:clamp(24px,2.3vw,32px);line-height:1.2}
+#bars{margin:16px 0}.bar{display:grid;grid-template-columns:60px 1fr 29%;align-items:center;font-size:13px;gap:10px;margin-top:11px}
+.bar i{height:15px;background:var(--teal);border-radius:2px;display:block}.bar div{background:#f1f0ea;border-radius:2px}.bar span:last-child{text-align:right}
+#plot{width:100%;margin:8px auto;display:block}.word{font:600 18px monospace;letter-spacing:1.5px;overflow-wrap:anywhere}
+#decode{margin-top:12px}.warn{padding:14px 0;color:var(--rust);font-weight:600}
+footer{font-size:13px}footer a{margin-right:10px}.hidden,[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:12px}main{padding:16px}header{justify-content:center}article{padding:16px}nav button{font-size:13px;padding:7px 12px}.intro{margin:16px 0}.remark{flex-direction:column;align-items:start;gap:6px;padding:14px}.metrics b{font-size:28px}}
+@media(max-width:500px){nav{width:100%}nav button{flex:1;padding:7px 2px;font-size:12px}h1{font-size:37px}.controls button{padding:7px 9px;font-size:13px}.line{gap:7px}.bar{grid-template-columns:49px 1fr 35%;gap:6px;font-size:12px}.metrics{gap:12px}.metrics b{font-size:23px}.small{font-size:13px}select{padding:7px 9px}td,th{padding:6px 4px}.split{gap:8px}.value{font-size:18px}h2{font-size:23px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 40" width="29" aria-hidden="true"><path fill="#086960" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Exterior records</div>
+<nav aria-label="Experiment"><button id="tab0">01 &nbsp; Crossings</button><button id="tab1">02 &nbsp; Fibres</button><button id="tab2">03 &nbsp; Precision</button></nav></header>
+<section id="p0">
+<div class="intro"><div class="cap">01 &nbsp; / &nbsp; Compare two routes</div>
+<h1>What survives a return?</h1>
+<p>Both routes act on one target. The links between that target and the available actors change at each hit. Try a strict reflection, then a directed crossing. Both project to the same binary turns.</p></div>
+<div class="controls" id="presets"><button>Double hit</button><button>Closed triangle</button><button>Silent pair</button><button>Mixed triple</button><button>Eight calls</button><button>Retest limit</button></div>
+<div class="grid"><article>
+<div class="line"><label for="size" class="cap">Actor words</label><select id="size"><option value="2">Rank 2</option><option value="4">Rank 4</option></select></div>
+<div class="split"><label class="routeA">Route A<input id="w0" value="112" spellcheck="false" maxlength="24"></label><label class="routeB">Route B<input id="w1" value="233" spellcheck="false" maxlength="24"></label></div>
+<p class="small" style="margin-top:7px">One digit per actor, 1–3 or 1–f in hexadecimal. Up to 24 calls.</p>
+<div id="warning" role="alert" class="warn" hidden></div>
+<div id="trace">
+<div class="line rule"><label for="start">Starting profile</label><select id="start"></select><span id="match" class="badge"></span></div>
+<div id="paths" class="path"></div>
+<div class="line small"><span>Circles show targets. Edge labels show actors.</span></div>
+<div class="line rule"><button id="less">− Undo</button><span id="progress" class="mono"></span><button id="more">Next +</button><button id="end">End</button></div>
+<p id="status" class="note"></p></div>
+</article><article>
+<div class="line"><div class="controls" id="models"><button id="strict">Strict</button><button id="dir">Directed</button></div><span id="separate" class="badge"></span></div>
+<div id="output"><div class="line rule"><label for="direction" class="cap">Link readings</label><select id="direction"><option value="0">Into target</option><option value="1">Out of target</option></select></div>
+<div id="pairs"></div><p class="small" id="help" style="margin-top:10px"></p>
+<div class="line rule"><span class="cap">Decoded from incoming links</span><span id="dec" class="small"></span></div>
+<div id="decode" class="note mono"></div></div>
+</article></div>
+<div class="remark"><div class="cap" id="finding">Finding</div><p id="lesson" aria-live="polite"></p></div>
+</section>
+<section id="p1" hidden>
+<div class="intro"><div class="cap">02 &nbsp; / &nbsp; Exact count &nbsp; · &nbsp; Eight calls</div>
+<h1>One effect, many histories</h1><p>A fibre contains all histories of the same length that succeed on exactly the same inputs and give exactly the same outputs. Here every word has full actor span, so only one starting point succeeds.</p></div>
+<div class="controls"><select id="rank" aria-label="Comparison rank"><option value="4">Rank 4</option><option value="6">Rank 6</option><option value="2">Rank 2</option></select><div id="ends" class="controls"></div></div>
+<div class="grid"><article><div class="cap" id="evidence"></div><div class="metrics" id="stats"></div><p class="note" id="price"></p><p class="rule small">The strict exterior cancels adjacent equal actors until no pair remains. Every directed integer record in this experiment identifies exactly one history.</p></article>
+<article><h2>What the strict exterior keeps</h2><div class="line small rule"><span>Histories per record</span><span>Number of records</span></div><div id="bars"></div><p class="small">Bar widths use a logarithmic scale. The numbers are exact. A row of size one means each such record identifies a single history.</p></article></div>
+<div class="remark"><div class="cap">Worst case</div><p id="extra" aria-live="polite"></p></div>
+</section>
+<section id="p2" hidden>
+<div class="intro"><div class="cap">03 &nbsp; / &nbsp; Rank four &nbsp; · &nbsp; Eight calls</div>
+<h1>When do two records separate?</h1>
+<p>Keep only the lowest bits of each directed link. Change the precision to see when every record in this fibre becomes distinct. Each point comes from the exhaustive computation.</p></div>
+<div id="kinds" class="controls"></div>
+<div class="grid"><article><div class="line"><label class="cap" for="mode">Read access</label><select id="mode"><option value="joint">Both directions</option><option value="in">Incoming only</option></select></div>
+<div class="line rule"><label for="bits">Bits per link</label><output id="bval" class="value"></output></div>
+<input id="bits" type="range" min="1" max="14" value="10">
+<div class="line small"><span>1 bit</span><span>14 bits</span></div>
+<div class="metrics" id="prec"></div><p id="precprice" class="note"></p>
+</article>
+<article><div class="cap">Histories beyond the first per record</div>
+<svg id="plot" viewBox="0 0 480 196" role="img" aria-label="Excess histories on a logarithmic scale by precision"></svg>
+<div class="line"><span class="word routeA" id="ca"></span><span class="word routeB" id="cb"></span><span id="coll" class="badge"></span></div>
+<p id="proof" class="small" style="margin:10px 0"></p><button id="send">Inspect exact routes</button></article></div>
+<div class="remark"><div class="cap">Resource</div><p id="over" aria-live="polite"></p></div>
+</section>
+<footer><span>Reports 13–14 &nbsp; · &nbsp; All calculations and tables available offline</span><div><a href="REPORT-13.md">Braid proof</a><a href="REPORT-14.md">Counts</a><a href="evidence/outside.json">Data</a></div></footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__;
+__JS__
+</script>
+</html>
