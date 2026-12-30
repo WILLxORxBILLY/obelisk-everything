@@ -51,3 +51,7 @@ python3 -IB replay.py /path/to/obelisk-lang | diff -u replay.log -
 ```
 
 [Replay log](replay.log). The default command rebuilds the 20 dictionary dependencies from Git at `5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d`, checking [module hashes](modules.txt) copied from [the first-session manifest](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a633699f71fa0ee615bd8b0d62ae6daad56552aa/new/first-principles/modules.txt). The tested executable had SHA-256 `b22ccb27b1bec7737ba31a36884b184b3ae9c62c18ac21b091aa79e704750606`. The checker compares payloads, reverses each judgment separately, and requires exactly that reversal to fail. The archived compiler's raw `certify` exits 2 for missing `StandardComplexity`. The verifier checks this diagnostic and removes only that unused import before compiling the three exports with Lean. The 74 native judgments and 74 expected reversal failures are finite controls. The three Lean export logs and handwritten bridge contain 78 dependency reports combined. No compiler correctness theorem, proof of the original sources' provenance, or reconstruction of a missing dialogue is claimed.
+
+### Additional certificate check
+
+The [second replay](../standard/README.md#unedited-native-certificates) supplies the independent reconstruction of the missing dependency. All seven unedited exports passed `certify` in that environment. The [first replay](../native/replay.log) preserves the original missing-import diagnostic.

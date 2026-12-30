@@ -36,3 +36,15 @@ The default command requests a fresh build of project sources in a temporary dir
 
 Lines 58–86 of the replay log match the entire archived `StandardComplexity.log` byte for byte, SHA-256 `800d7c190422a330efa19533ae045ce899fc7a8b9a0d9bbe1935c8360c0ab334`. Matching axiom reports leave the change of dependency in place.
 The default command rebuilds project sources in a temporary directory. [replay.log](replay.log) records the clean run of all 38 modules without cached project dependencies. The check uses the prebuilt pinned mathlib. Lines 58–86 match the full archived `StandardComplexity.log` byte for byte. An optional `REPLAY_CACHE` path list allows reusing compiled dependencies with adjacent byte-matching sources. It always rebuilds the three final modules.
+
+## Unedited native certificates
+
+The [original interpreter](../native/README.md) emits `import StandardComplexity` even in programs that never use it. Without that dependency `certify` exits 2. The original finite replays isolated that diagnostic and checked the exports after removing the unused import.
+
+[exports.py](exports.py) supplies the dependency by compiling a one-line module `StandardComplexity.lean` containing `import StandardReplay`. The latter is the independent reconstruction described above. With this build, **the unmodified CLI verified all seven unedited exports**, 111 judgments and 112 generated theorems. One Sharp judgment requests two outputs. [Receipts and SHA-256](exports.log). The script requires the full native payloads and dependency reports to match the earlier runs, and checks that removing the single import from each fresh export yields exactly the tracked file. The certificate hash is checked against the bytes written by the CLI.
+
+```sh
+python3 -B exports.py /path/to/mathlib4 /path/to/obelisk-lang
+```
+
+The recorded certificate pass reused the 35 byte-matched dependency objects via `REPLAY_CACHE` and recompiled the final three modules. The separate [38-module build](replay.log) used no cached project dependencies. These checks establish the result with the named replacement. The original missing source remains unrecovered.

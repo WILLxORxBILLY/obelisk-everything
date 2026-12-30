@@ -56,3 +56,7 @@ set -eo pipefail
 python3 -IB verify.py
 python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/compiled/dictionary | diff -u verify.log -
 ```
+
+### Additional certificate check
+
+The [second replay](../standard/README.md#unedited-native-certificates) supplies the independent reconstruction of the missing dependency. All seven unedited exports passed `certify` in that environment. The [first replay](../native/replay.log) preserves the original missing-import diagnostic.
