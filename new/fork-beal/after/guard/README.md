@@ -3,6 +3,8 @@
 [Report 09](../factor/REPORT.md) · [Study](../../README.md) · [December 21 ledger](../../PROVENANCE.md)
 
 The contract asks for at least one enabled seed, traced back to the original disclosed gates. The starting revision is 77517c73ca62de32de7e17e91ad4b2b8122788ab. The results here are independent deductions. No new Obelisk operation or foundational assumption is used.
+* [One witness and almost full input sets](ONE.md) · [Extractor counting in Lean](Rows.lean) · [Exact sampler](rows.py) · [Data](rows.json) · [Replay](rows.log).
+* [All-field obstruction](BAND.md) · [Explicit circuit](band.py) · [Data](band.json) · [Replay](band.log).
 
 * [Joint list theorem](LISTS.md) · [Lean packing](Packing.lean) · [11-bit control](phases.py) · [Data](phases.json) · [Log](phases.log).
 * [Modular obstruction](RESIDUE.md) · [Mask and histogram checks](residue.py) · [Data](residue.json) · [Log](residue.log).
@@ -16,7 +18,7 @@ Use Python 3.12.14, Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8c
 ~~~sh
 set -eo pipefail
 python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
-for name in phases residue; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+for name in phases residue rows band; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 (cd native && python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/dictionary | diff -u verify.log -)
 ~~~
 

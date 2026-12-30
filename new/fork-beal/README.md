@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-**[Report 10 · Guarded search](after/guard/README.md)** · [Joint lists](after/guard/LISTS.md) · [Sound route obstruction](after/guard/RESIDUE.md)
+**[Report 10 · Guarded search](after/guard/README.md)** · [One-witness equivalence](after/guard/ONE.md) · [Joint lists](after/guard/LISTS.md) · [Sound route obstruction](after/guard/RESIDUE.md)
 
 **[Report 09 · Disclosed gates and witness recovery](after/factor/REPORT.md)** · [Interactive atlas](after/factor/atlas.html) · [Proof index](after/factor/README.md) · [Affine obstruction](after/factor/PARITY.md) · [History repair](after/factor/RESOURCES.md)
 
