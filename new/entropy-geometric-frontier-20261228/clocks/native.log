@@ -1,0 +1,59 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GateSlice.obl 093ae9d633a2838cb62cfa6db5881c08473c0dc81cc163b6c8a9f7db380bfe87
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 8, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 8, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 8, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 perp proved {'has_hidden_twins': False, 'least_twin': None}
+7 covers refuted {'answers': [0, 1], 'collision': [8, 14], 'shared_record': 4, 'status': 'collision', 'supplement_labels': 2}
+8 derive proved {'status': 'derived', 'tree_change_cost': 1}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 1125bdb99e417446031bd1bcae6f5d3b675e187816563039dfc6000a60f5a453
+'Cert_GateSlice.j_0_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_1_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_2_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_3_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_4_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_5_force_checked' depends on axioms: [propext]
+'Cert_GateSlice.j_6_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_GateSlice.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_GateSlice.j_8_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 2472dfae494a8d84998cffff33283b1ddb3031712c3569602807e03e9e353510
+16 address slices and inverses checked
+GateReply.obl 1992471593ebe3697699bdf24f2874051b34f1f9863d7b75793d28fba01efef0
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers refuted {'answers': [0, 1], 'collision': [12, 14], 'shared_record': 12, 'status': 'collision', 'supplement_labels': 2}
+5 derive proved {'status': 'derived', 'tree_change_cost': 1}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 50611fb81ece53d679311c0929509d554c3c736158974eb4dd79311376361d4a
+'Cert_GateReply.j_0_force_checked' depends on axioms: [propext]
+'Cert_GateReply.j_1_force_checked' depends on axioms: [propext]
+'Cert_GateReply.j_2_force_checked' depends on axioms: [propext]
+'Cert_GateReply.j_3_force_checked' depends on axioms: [propext]
+'Cert_GateReply.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_GateReply.j_5_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 3e323b81c7a6510d4e85638559b1ec205482a3b8efbd6d4ba4e2ab9d9cb75c21
+16 temporary correction inputs and uncomputations checked
+GatePacket.obl 14e2b36bc18b852ad7c6a49fd99520935f5e4c5547a02d88e402b7681ed3b972
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 15], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity a71fa6429bf307c7701638bfbaa88471d8d83cf93da7a868c5ab6cb6bc48e2a8
+'Cert_GatePacket.j_0_force_checked' depends on axioms: [propext]
+'Cert_GatePacket.j_1_force_checked' depends on axioms: [propext]
+'Cert_GatePacket.j_2_force_checked' depends on axioms: [propext]
+'Cert_GatePacket.j_3_force_checked' depends on axioms: [propext]
+'Cert_GatePacket.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_GatePacket.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 a6d225889666a4bf8036a04467a4098b261b92eb34ab9f2a4f6b8e14cf2c6e9f
+16 packet fixtures, all 54 output wires and the temporary payload verified

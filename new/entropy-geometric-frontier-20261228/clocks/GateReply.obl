@@ -1,0 +1,22 @@
+# Admissible hit, activity, old answer, order. Unrealizable flat conflicts included.
+model GateReply { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read hit = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read live = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read before = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read want = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read changeable = change(hit,live)
+read mismatch = other(before,want)
+read scratch = change(changeable,mismatch)
+read shown = other(before,scratch)
+read restored = other(shown,scratch)
+read clean = other(scratch,change(changeable,other(restored,want)))
+read valid = other(one,change(change(hit,other(live,one)),mismatch))
+read success = change(hit,other(one,other(shown,want)))
+prove force(valid,1,other(success,hit),0)
+prove force(zero,0,other(restored,before),0)
+prove force(zero,0,clean,0)
+prove force(live,0,scratch,0)
+refute covers([hit,live,shown,want],before)
+prove derive([shown,scratch],before)

@@ -1,0 +1,26 @@
+# A single address wire and the conjunction of all other matches.
+model GateSlice { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read rest = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read held = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read first = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read second = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read here = other(one,other(held,first))
+read hit = change(rest,here)
+read flip = change(hit,other(held,second))
+read nextHeld = other(held,flip)
+read nextFirst = other(first,flip)
+read nextSecond = other(second,flip)
+read still = change(rest,other(one,other(nextHeld,nextFirst)))
+read reverse = change(still,other(nextHeld,nextSecond))
+read back = other(nextHeld,reverse)
+prove force(zero,0,other(still,hit),0)
+prove force(zero,0,other(reverse,flip),0)
+prove force(hit,1,other(nextHeld,second),0)
+prove force(hit,1,other(nextFirst,second),0)
+prove force(hit,1,other(nextSecond,first),0)
+prove force(hit,0,flip,0)
+prove perp([rest,nextHeld,nextFirst,nextSecond])
+refute covers([rest,nextHeld,nextFirst],held)
+prove derive([nextHeld,reverse],back)

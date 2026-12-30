@@ -1,0 +1,32 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+50427459c506cf4c81399a09d334d196033142fc640e17d2041f95246a4147a0  Slots.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Slots.olean Slots.lean
+'Slots.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slots.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+616d8ced6fbcc24779193c88e7967824839371ffc5604f5a73e616b29fa163d3  Flow.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Flow.olean Flow.lean
+'ClockFlow.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.no_hidden_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFlow.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+c68b7da2b4b78dd204e687c2496c51b139a4f09cca15c822659ac7ef02ea7b94  Shell.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Shell.olean Shell.lean
+'Shell.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
