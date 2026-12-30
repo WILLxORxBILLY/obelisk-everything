@@ -70,3 +70,11 @@ exit 0
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Endpoint.olean Endpoint.lean
 'Endpoint.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+c53b90601214255c0e41a5e82ad7b5a233f03f1773feaa8c0be1626aa0536ca4  Split.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Split.olean Split.lean
+'Split.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.cannot_hide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.divisible' depends on axioms: [propext]
+'Split.endpoints' depends on axioms: [propext]
+'Split.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

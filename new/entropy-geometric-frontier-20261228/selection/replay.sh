@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/selection.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in ../fork/ReturnRead Regroup Match Coincidence Count Replica Concealed Endpoint; do
+for file in ../fork/ReturnRead Regroup Match Coincidence Count Replica Concealed Endpoint Split; do
   m=${file##*/}
   cp "$here/$file.lean" .
   sha256sum "$m.lean"
