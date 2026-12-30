@@ -1,0 +1,11 @@
+[package]
+name = "blueprint-binary"
+version = "0.1.0"
+publish = false
+edition = "2021"
+
+[dependencies]
+blueprint-cyclic = {path="../blueprint-cyclic"}
+num-bigint = "0.4"
+num-integer = "0.1"
+serde_json = "1"

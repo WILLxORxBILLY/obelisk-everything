@@ -1,0 +1,33 @@
+# Proposed letter, destination rank and receipt, including wrong endpoints.
+model Undo { case [a0n0d0,a0n0d1,a0n1d0,a0n1d1,a0n2d0,a0n2d1,a0n3d0,a0n3d1,a0n4d0,a0n4d1,a0n5d0,a0n5d1,a0n6d0,a0n6d1,a0n7d0,a0n7d1,a1n0d0,a1n0d1,a1n1d0,a1n1d1,a1n2d0,a1n2d1,a1n3d0,a1n3d1,a1n4d0,a1n4d1,a1n5d0,a1n5d1,a1n6d0,a1n6d1,a1n7d0,a1n7d1] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read A = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read N2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read N1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read N0 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read D = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# The high bit of the new rank is the last letter.
+read legal = other(unit,other(N2,A))
+read B2 = change(legal,N1)
+read B1 = change(legal,N0)
+read B0 = change(legal,D)
+
+# Decode the old label and its local copy. Illegal rows have padded zeros.
+read H = change(B2,B1)
+read L = change(B2,other(other(unit,B1),change(B1,B0)))
+read C1 = change(other(unit,B2),B1)
+read C0 = change(other(unit,H),B0)
+read next2 = change(legal,A)
+read next1 = other(other(H,L),change(H,L))
+read next0 = other(H,C1)
+read digit = other(change(H,L),C0)
+prove force(legal,1,other(next2,N2),0)
+prove force(legal,1,other(next1,N1),0)
+prove force(legal,1,other(next0,N0),0)
+prove force(legal,1,other(digit,D),0)
+prove force(legal,0,other(N2,A),1)
+prove covers([A,N2],legal)
+refute covers([N2,N1,N0,D],legal)
+refute covers([A,N2,N1,N0],C0)
+prove covers([legal,N1,N0,D],[H,L,C1,C0])

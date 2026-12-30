@@ -1,0 +1,59 @@
+# Rows are the four digits (P,Q,U,E) in binary order.
+# E specifies the initial right site. U is the stored actor.
+# Input pairs 00,10,11 are legal. A 01 proposal is inert and flagged.
+model Sync {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(a,b)
+w00 = turn(z,b)
+w01 = turn(z,c)
+w10 = turn(a,b)
+w11 = turn(a,c)
+case leftPort = [b,b,b,b,b,b,b,b,b,b,b,b,b,b,b,b]
+case rightPort = [b,c,b,c,b,c,b,c,b,c,b,c,b,c,b,c]
+case leftAsk = [z,z,z,z,z,z,z,z,a,a,a,a,a,a,a,a]
+case rightAsk = [z,z,z,z,a,a,a,a,z,z,z,z,a,a,a,a]
+case held = [z,z,a,a,z,z,a,a,z,z,a,a,z,z,a,a]
+case first = [w00,w00,w00,w00,w00,w00,w00,w00,w00,w00,w10,w10,w00,w00,w10,w10]
+case second = [w00,w01,w00,w01,w00,w01,w00,w01,w00,w01,w00,w01,w00,w01,w10,w11]
+case backLeft = [turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(z,w00),turn(a,w10),turn(a,w10),turn(z,w00),turn(z,w00),turn(a,w10),turn(a,w10)]
+case backRight = [turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(z,w00),turn(z,w01),turn(a,w10),turn(a,w11)]
+case again = [turn(z,turn(z,w00)),turn(z,turn(z,w00)),turn(a,turn(z,w00)),turn(a,turn(z,w00)),turn(z,turn(z,w00)),turn(z,turn(z,w00)),turn(a,turn(z,w00)),turn(a,turn(z,w00)),turn(z,turn(z,w00)),turn(z,turn(z,w00)),turn(a,turn(a,w10)),turn(a,turn(a,w10)),turn(z,turn(z,w00)),turn(z,turn(z,w00)),turn(a,turn(a,w10)),turn(a,turn(a,w10))]
+
+read P = compare(b,leftAsk)
+read Q = compare(b,rightAsk)
+read U = compare(b,held)
+read E = compare(b,rightPort)
+read unit = compare(a,leftPort)
+read bad = change(other(unit,P),Q)
+read legal = other(unit,bad)
+read together = change(P,Q)
+read L = compare(b,first)
+read R = compare(b,second)
+read L0 = compare(b,backLeft)
+read R0 = compare(b,backRight)
+read future = compare(b,again)
+read movedL = change(P,U)
+read movedR = change(together,U)
+read parity = other(L,R)
+read equalHit = change(change(together,L),other(unit,E))
+read oppositeHit = change(change(together,L),E)
+prove force(unit,1,other(movedL,L),0)
+prove force(unit,1,other(other(movedR,E),R),0)
+prove force(bad,1,L,0)
+prove force(bad,1,other(E,R),0)
+prove force(legal,1,L0,0)
+prove force(legal,1,other(E,R0),0)
+prove force(legal,1,other(U,future),0)
+prove force(together,1,other(E,parity),0)
+prove force(equalHit,1,R,1)
+prove force(oppositeHit,1,R,0)
+refute covers(P,legal)
+refute covers(Q,legal)
+refute covers([P,Q,L],E)
+refute covers([P,Q,R],E)
+prove covers([P,Q,L,R],E)
+refute covers([P,Q,L0,R0],future)
+prove covers([P,Q,L0,R0,U],future)

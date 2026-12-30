@@ -1,0 +1,42 @@
+# Supplied source state, local copy and letter. All letters are legal.
+model Shift { case [s0c0a0,s0c0a1,s0c1a0,s0c1a1,s0c2a0,s0c2a1,s0c3a0,s0c3a1,s1c0a0,s1c0a1,s1c1a0,s1c1a1,s2c0a0,s2c0a1,s3c0a0,s3c0a1] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read H = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]
+read L = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1]
+read C1 = [0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read C0 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,0,0]
+read A = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# Interval rank in source order. Codes 0..3, 4..5, 6, 7.
+read B2 = other(other(H,L),change(H,L))
+read B1 = other(H,C1)
+read B0 = other(change(H,L),C0)
+
+# Shift the packed code. Receipt D is the bit falling out.
+read N2 = change(unit,A)
+read N1 = change(unit,B2)
+read N0 = change(unit,B1)
+read D = change(unit,B0)
+
+# Decode destination label and emit flips of the two public bits.
+read top = change(N2,N1)
+read bottom = change(N2,other(other(unit,N1),change(N1,N0)))
+read flipH = other(H,top)
+read flipL = other(L,bottom)
+read NH = other(H,flipH)
+read NL = other(L,flipL)
+read NC1 = change(other(unit,N2),N1)
+read NC0 = change(other(unit,NH),N0)
+read incH = other(other(H,L),change(H,L))
+read incL = other(other(unit,L),change(H,L))
+prove force(A,0,NH,0)
+prove force(A,0,NL,0)
+prove force(A,1,other(NH,incH),0)
+prove force(A,1,other(NL,incL),0)
+prove covers([A,H,L],[flipH,flipL,NH,NL])
+refute covers([A,H,L],D)
+refute covers([A,H,L],NC0)
+refute covers([A,NH,NL,NC1,NC0],L)
+refute covers([A,NH,NL,NC1,NC0,flipH,flipL],C0)
+prove covers([NH,NL,NC1,NC0,D],[A,H,L,C1,C0])
+prove covers([N2,N1,N0,D],[A,B2,B1,B0])
