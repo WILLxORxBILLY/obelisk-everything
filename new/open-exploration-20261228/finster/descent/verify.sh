@@ -20,11 +20,11 @@ check() {
 }
 check observer native
 check observer rays
-for d in observer exchange mark interleaved; do
+for d in observer exchange mark interleaved flags; do
  check "$d" check
  check "$d" replay
 done
-for file in observer/Bridge.lean exchange/Extend.lean mark/Filtration.lean interleaved/Power.lean
+for file in observer/Bridge.lean exchange/Extend.lean mark/Filtration.lean interleaved/Power.lean flags/Flags.lean
 do
  echo "lean -j1 $file"
  (cd "${file%/*}" && lean -j1 "${file#*/}") >"$tmp/lean"
@@ -32,4 +32,4 @@ do
  if grep -Ei 'sorry|^axiom |admit|warning:|error:' "$tmp/lean" "$file";then exit 1;fi
  echo "exit 0 and $(grep -c 'depends on axioms' "$tmp/lean") axiom reports match"
 done
-echo 'PASS reports 27 through 30. Two exact readers, native frame tests and Lean controls.'
+echo 'PASS reports 27 through 31. Two exact readers, native frame tests and Lean controls.'

@@ -50,6 +50,10 @@ PASS 25-node interpolation per chart via multiset sums
 PASS complete cover 66 boxes 100751 cells {'+': 98354, 's': 2397}
 minimum certified margin + box 3 path 000000000011110+ >= 70901/500000000000
 minimum certified margin s box 33 path 111010100001s >= 2692187/200000000000
+flags / check
+PASS all six sign orders, flag constants, seven spectra and opposite-block tests
+flags / replay
+PASS all recorded volume factors and six exact noncommuting quartic root counts
 lean -j1 observer/Bridge.lean
 exit 0 and 6 axiom reports match
 lean -j1 exchange/Extend.lean
@@ -58,4 +62,6 @@ lean -j1 mark/Filtration.lean
 exit 0 and 7 axiom reports match
 lean -j1 interleaved/Power.lean
 exit 0 and 9 axiom reports match
-PASS reports 27 through 30. Two exact readers, native frame tests and Lean controls.
+lean -j1 flags/Flags.lean
+exit 0 and 5 axiom reports match
+PASS reports 27 through 31. Two exact readers, native frame tests and Lean controls.
