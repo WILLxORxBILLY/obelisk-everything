@@ -61,3 +61,17 @@ in trace norm, with $\omega=\mathrm{Tr}_Q K$. The finite block-norm estimate use
 In particular if even **one** flow maximizing the averaged objective uses a rank-condition row with a violating pair of positive conditional weights (binary case), then the true rate is strictly higher. If a maximizing flow uses every legal pair, has at most two origins per command per row and satisfies the rank condition throughout, equality of the two optimized rates holds **if and only if** there is within-command commutation. For [Bloch](Bloch.md) uniform is such a maximizing flow, the rank check uses $t=1/3$, and the commutation requirement fails. [Curvature](Curvature.md) gives a quantitative separation. This characterizes attainment of the proposed lower formula, not the numerical optimum when it fails.
 
 **Countertest without rank.** Take two commands with the same two noncommuting states in opposite order, and fair origin. Both means coincide. Store the index of the state only, one bit, and prepare it at the stop. The command is unavailable, so this label does not identify the predecessor across commands. This attains the averaged optimum of one by same-letter orthogonality. The rank condition fails, since all $F_a$ are scalar. In contrast [Order](Order.md) has equal means too and requires strictly more. Neither noncommutation alone nor the conditional means alone decide the question.
+
+## Faithful targets remove one limit, with a quantitative estimate
+
+If all prescribed single-state outputs at a row satisfy $\sigma_e\ge\lambda I$ for a common $\lambda>0$, then at any potential the exact-output **infimum** equals $F^0_{*,j}$. More precisely it exceeds $F^\delta_j$ by at most $(2\delta/\lambda)\log_2|E_j|$ for $0<2\delta<\lambda$. Given a witness with actual outputs $\tilde\sigma_e$, take an independent flag of probability $p=2\delta/\lambda$. On that flag use orthogonal input labels with decoder preparing
+$$
+ \frac{\sigma_e-(1-p)\tilde\sigma_e}{p}.
+$$
+This is a state by the operator norm bound $\|\tilde\sigma_e-\sigma_e\|_\infty\le 2\delta$. The common flagged channel is exact, orthogonality survives and Holevo information rises by at most $p\log_2|E_j|$ for **every** prior. This argument also works with a fixed finite menu of faithful targets by using the corresponding decoder on each request.
+
+For the [Bloch example](Bloch.md), $\lambda=(1-\sqrt{17}/5)(1-1/5)/4$ works. Thus the unresolved number has the exact form
+$$
+ R=1+\inf\left[S(\bar M)-\tfrac14\sum_z S(M_z)\right],
+$$
+over finite extensions on output times environment with exact marginals $\mathrm{Tr}_E\tau_{iz}=\sigma_{iz}$ and same-letter orthogonality, $M_z=(\tau_{0z}+\tau_{1z})/2$. Indeed sign flips and interchange of the two ports act transitively, and symmetrizing with an input-independent direct sum flag makes the uniform cost maximal without changing its value. Both destinations use the same row. There is no regularization over time or tolerance here. The remaining infimum over dimensions cannot be dropped on this evidence. At width $n$ the automatic eigenvalue floor becomes $\lambda^n$, so this correction alone cannot interchange the limits in [Parallel](Parallel.md).

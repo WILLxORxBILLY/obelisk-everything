@@ -2,9 +2,9 @@
 
 For the [Bloch experiment](Bloch.md) the sequential rate obeys
 $$
- \boxed{1.270426537008 < R < 1.270619955522}.
+ \boxed{1.270426537008 < R < 1.270586289362}.
 $$
-The upper certificate is [here](Coherent.md). The lower proof compresses an arbitrary environment to a fixed list of output matrices and uses both orders of multiplication by the same-letter sign. The whole experiment has one terminal output. A simultaneous list of different requested observables would require separate justification.
+The upper certificate is [here](Compact.md). The lower proof compresses an arbitrary environment to a fixed list of output matrices and uses both orders of multiplication by the same-letter sign. The whole experiment has one terminal output. A simultaneous list of different requested observables would require separate justification.
 
 ## A Hessian estimate
 

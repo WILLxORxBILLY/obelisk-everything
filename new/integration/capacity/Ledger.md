@@ -22,6 +22,11 @@ graph TD
   P --> H1[Hidden classical flow]
   H1 --> H2[Counterexample to readable rate]
   C --> H3[Hidden quantum menu]
+  H3 --> BF[Quantum balanced flows]
+  BF --> EQ[Conditional commutation test]
+  H3 --> DI[Single-output dimension obstruction]
+  EQ --> BL[Bloch interval]
+  BL --> PA[Parallel separation]
   P --> S[Sharp sector growth]
   S --> R[Weighted independent rows]
   M --> R
@@ -68,8 +73,29 @@ Run **bash capacity/replay.sh** from new/integration with Lean 4.36.0, Python 3.
 
 [Branch snapshot](../pins/31.tsv) and [inventory](../pins/inventory-31.txt) follow [the preceding scan](../pins/30.tsv). The response-table construction is the concrete transfer from the earlier integration. No assumption of full attainability, a preferred law, or permission to repeat a command follows from the other lanes by default. Their proofs and interfaces remain in the [earlier ledger](../Ledger.md). For further work the shared-boundary lane can test which commands really merge, report-parity can certify restricted response libraries, entropy can bound optimizations under supplied laws, and open exploration can distinguish readable from assumed selectors. None is a dependency merely by analogy.
 
+## Noncommuting continuation after da459b4
+
+The same stop contract and legal words apply throughout the sequential results. The native two-port table and the shared selector product are detailed in [Dimension](Dimension.md). All auxiliary unitaries and dilations in the proofs are mathematical witnesses for the existing memory problem. A measurement used after undoing a specified command in a converse is never added to the decoder.
+
+| Claim | Scope and evidence |
+|---|---|
+| [Balanced quantum flows](Flow.md) | Exact one-step loss term. Finite partition optimizer when signals within each command commute. Necessity in binary rows under the stated rank and support conditions. Exact-output infimum for faithful signals. |
+| [Bloch cost](Bloch.md) | Corrected averaged lower value and exact classical bottleneck optimum. [Rigidity](Rigidity.md) excludes equality for all auxiliary sizes. |
+| [Stronger converse](Curvature.md) | Uniform Hessian lower bound with a rational dual certificate. The relaxation need not be attainable. |
+| [Coherent frames](Compact.md) | 32-dimensional rational one-step witness after exchange, improving the [48-dimensional graphs](Coherent.md). [Numerical attempts](../attempts/bloch/README.md) are independent of certification. |
+| [Parallel theorem](Parallel.md) | Exact collective value for joint width increasing with vanishing output error. [Pure output example](Order.md) proves strict dependence on limit order. Parallel width never replaces the time horizon. |
+| [Single-output obstruction](Words.md) | No cap for one fixed finite experiment. Even for faithful states, sizes alone cannot give a universal cap. [Earlier separate-question proof](Dimension.md). |
+
+**Replays.** From new/integration with B selected as in [Hidden-audit](Hidden-audit.md), run **bash capacity/bloch.sh**, **bash capacity/strong.sh**, **bash capacity/words.sh**. [First receipt](../logs/bloch-replay.txt) · [second](../logs/strong.txt) · [third](../logs/words.txt). Lean 4.36.0 checks ten finite declarations, using only propext and Quot.sound where printed. The three native programs give 11, 8 and 11 judgments. Each individual reversal produces just that rejection. The [entropy brackets](../logs/bloch.txt), [rank test](../logs/obstruction.txt), [rational dual](../logs/curvature.txt), [first](../logs/coherent.txt) and [second](../logs/compact.txt) graph certificates and word table are arithmetic checks. The quantum theorems, coding arguments and interpretation of certificates are written proofs. No global minimizer was inferred from the numerical search.
+
+**Branch refresh.** [33](../pins/33.tsv) · [34](../pins/34.tsv) · [35](../pins/35.tsv) and [inventories](../pins/inventory-35.txt). Three live comparisons affect the interpretation of these proofs.
+
+* [Entropy, enactment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4196d5410fe2a08c924e58bcc371895f6eded6e2/new/entropy-geometric-frontier-20261228/enact/README.md) derives particular weights under blind dispatch with a prescribed intervention and a worst-state success objective. Here the flow is a mathematical adversary from the variational principle. Symmetry and concavity prove the uniform choice on the Bloch row. No dispatch premise fixes it.
+* [Weighted Blueprint](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8ccfb721d0f4f8978334c54cc6cea0d5148290d5/new/blueprint-width/README.md) counts surviving labelled stops and recovers a checkpoint after a complete visible reading. [Its probes](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8ccfb721d0f4f8978334c54cc6cea0d5148290d5/new/blueprint-probes/PROBES.md) recover tail sums via actual reuse. The shared partition in Flow uses a single refinement across all commands. It preserves a common marginal. It does not admit subsequent threshold probes on that label, assume fresh independent draws at every update, or turn peak arithmetic width into a Hilbert-space capacity.
+* [Hidden return](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d412c188ebbf05616f29aebd6e2b5ac403a3c130/new/hidden-return/CYCLES.md) allows an earlier private reading to control prefix reuse. This is a control against overgeneralizing the recurrence. If older records can change which suffix responses are legal, the current vertex and last pair may no longer specify the required experiment. One must then refine the state description or use the full legal-prefix problem.
+
 ## Priority questions
 
-1. Bound the dimension needed by the hidden quantum optimization, or give a noncommuting equality test. The classical case is resolved in [Transport](Transport.md).
+1. Close the [Bloch interval](Curvature.md). Determine attainment for this faithful row and additivity at fixed width with the entire joint product required to arbitrary accuracy. Keep the order-of-limits obstruction explicit.
 2. Obtain the precise streamed effect, success rule and access protocols, and the delayed local construction. Check cuts and upper circuits on the very same normalized object.
 3. Characterize the best execution decomposition inside the intermittent group regime. Keep the separate six-history frontier in [its own index](../Six-index.md).
