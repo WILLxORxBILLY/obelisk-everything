@@ -60,6 +60,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `52a_neither_sign.obl` | Step 138 (added Dec 30): on all 64 records reached from one x and one y in at most three acts, one act at a time: what is there has more of one sign than the start just when what is ready has more of the other; and along the way a sign can be ahead. 8 judgments; each one flipped is rejected. |
 | `53a_what_keeps_a_lead.obl` | Step 142 (added Dec 30): all 24 firings on one pair, by meanings and signs: the two orders always make opposite signs; the sign of what is made is told by the two meanings and both signs together, and by no less. 6 judgments; each one flipped is rejected. |
 | `54a_turns_travel.obl` | Step 170 (added Dec 30): a row of eight places, with the register's own `turn`: things with two even or two odd ends travel as they are, one link at each beat; one of each kind grows; the items of one beat may turn in any order, two neighbours may not. 9 judgments; each one flipped is rejected. |
+| `55a_two_colours.obl` | Step 174 (added Dec 30): a square piece of nine items in two colours, with the register's own `turn`: the items of a colour may turn in any order, two neighbours may not; what a colour holds next is the sum of its neighbours and what it held before; after four pairs of beats everything is back. 8 judgments; each one flipped is rejected. |
 
 ## What I could not write in .obl, and why
 

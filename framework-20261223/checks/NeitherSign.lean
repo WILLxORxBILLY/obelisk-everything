@@ -11,7 +11,9 @@ used of the sign: for two others, [u, v] and [v, u] have opposite signs.
 1. `ledger`: at every act, for each meaning: the net of what is there and the net of what is ready add up to the net of the start. (Net: how many of one sign, less how many of the other.)
 2. `mean_net`: the mean of the net is that of the start, after any number of acts.
 3. `mean_square`: the mean square of the difference from the start is the mean number of comparisons done in one order and not yet in the other.
-4. `neither_ahead`: as a share of all things, the net goes to nothing. -/
+4. `neither_ahead`: as a share of all things, the net goes to nothing.
+8. `full_beat`: after a beat in which all that is ready goes, the net of each meaning is exactly that of the start, whatever went before.
+9. `passed_over`, `lead_le`: after any beat the net is that of the start less the net of what was passed over; so no lead is greater than the number of comparisons passed over. -/
 open Finset Filter Topology
 namespace NeitherSign
 set_option linter.unusedSectionVars false
@@ -334,6 +336,70 @@ theorem runs_square (g : Good F N s R) (m : V) (h : net F R m = N m) (h' : (half
     Runs F (fun R => (net F R m - N m) ^ 2) n R = Runs F (fun R => ((half F R m).card : ℝ)) n R := by
   obtain ⟨G, hG⟩ := pulled_runs (square_pulled (F := F) (N := N) (s := s) m) n
   have := hG R g; rw [Runs_sub] at this; simp only [h, h', sub_self] at this; norm_num at this; linarith
+/-! ## A beat in which all that is ready goes -/
+/-- every ready comparison goes at once -/
+def fullBeat (F : Frame V) (R : Rec V) : Rec V := R ∪ (ready F R).image mk
+/-- **8. After such a beat the net of each meaning is that of the start, whatever went before.** No chance is used, and no order. -/
+theorem full_beat (g : Good F N s R) (m : V) : net F (fullBeat F R) m = N m := by
+  have a : at' F (fullBeat F R) m = at' F R m ∪ (readyAt F R m).image mk := by
+    unfold at' fullBeat readyAt; ext i; simp only [mem_filter, mem_union, mem_image]
+    constructor
+    · rintro ⟨h | ⟨p, hp, rfl⟩, e⟩
+      · exact Or.inl ⟨h, e⟩
+      · exact Or.inr ⟨p, ⟨hp, e⟩, rfl⟩
+    · rintro (⟨h, e⟩ | ⟨p, ⟨hp, e⟩, rfl⟩)
+      · exact ⟨Or.inl h, e⟩
+      · exact ⟨Or.inr ⟨p, hp, rfl⟩, e⟩
+  have d : Disjoint (at' F R m) ((readyAt F R m).image mk) := by
+    rw [disjoint_left]; intro i hi hj
+    obtain ⟨p, hp, rfl⟩ := mem_image.1 hj
+    exact (mem_ready.1 (mem_filter.1 hp).1).2.2 (mem_filter.1 hi).1
+  unfold net; rw [a, sum_union d, sum_image fun p _ q _ h => by injection h with h1 h2; exact Prod.ext h1 h2]
+  exact ledger g m
+/-- some of the ready comparisons go at once; the others are passed over -/
+def someBeat (R : Rec V) (L : Finset (Item V × Item V)) : Rec V := R ∪ L.image mk
+/-- **9. After any beat the net is that of the start, less the net of what was passed over.** So one sign is ahead only by what was passed over. -/
+theorem passed_over (g : Good F N s R) (m : V) {L : Finset (Item V × Item V)} (hL : L ⊆ ready F R) :
+    net F (someBeat R L) m = N m - ∑ p ∈ (readyAt F R m).filter (fun p => p ∉ L), val F (mk p) := by
+  have a : at' F (someBeat R L) m = at' F R m ∪ ((readyAt F R m).filter fun p => p ∈ L).image mk := by
+    unfold at' someBeat readyAt; ext i; simp only [mem_filter, mem_union, mem_image]
+    constructor
+    · rintro ⟨h | ⟨p, hp, rfl⟩, e⟩
+      · exact Or.inl ⟨h, e⟩
+      · exact Or.inr ⟨p, ⟨⟨hL hp, e⟩, hp⟩, rfl⟩
+    · rintro (⟨h, e⟩ | ⟨p, ⟨⟨_, e⟩, hp⟩, rfl⟩)
+      · exact ⟨Or.inl h, e⟩
+      · exact ⟨Or.inr ⟨p, hp, rfl⟩, e⟩
+  have d : Disjoint (at' F R m) (((readyAt F R m).filter fun p => p ∈ L).image mk) := by
+    rw [disjoint_left]; intro i hi hj
+    obtain ⟨p, hp, rfl⟩ := mem_image.1 hj
+    exact (mem_ready.1 (mem_filter.1 (mem_filter.1 hp).1).1).2.2 (mem_filter.1 hi).1
+  have l := ledger g m
+  rw [← sum_filter_add_sum_filter_not (readyAt F R m) (fun p => p ∈ L)] at l
+  unfold net at l ⊢; rw [a, sum_union d, sum_image fun p _ q _ h => by injection h with h1 h2; exact Prod.ext h1 h2]
+  linarith
+/-- so no lead is greater than the number passed over -/
+theorem lead_le (g : Good F N s R) (m : V) {L : Finset (Item V × Item V)} (hL : L ⊆ ready F R) :
+    |net F (someBeat R L) m - N m| ≤ (((readyAt F R m).filter fun p => p ∉ L).card : ℝ) := by
+  rw [passed_over g m hL, sub_sub_cancel_left, abs_neg]
+  refine (abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)
+  rw [sum_congr rfl fun p _ => show |val F (mk p)| = 1 by unfold val; split_ifs <;> simp, sum_const, nsmul_eq_mul, mul_one]
+/-- and such a beat may be done again and again: what holds of the start still holds -/
+theorem Good.full (g : Good F N s R) : Good F N s (fullBeat F R) := by
+  have e : ∀ m, (at' F (fullBeat F R) m).filter (fun i => isMade i = false) = (at' F R m).filter fun i => isMade i = false := by
+    intro m; unfold at' fullBeat; ext i; simp only [mem_filter, mem_union, mem_image]
+    constructor
+    · rintro ⟨⟨h | ⟨p, _, rfl⟩, a⟩, b⟩
+      · exact ⟨⟨h, a⟩, b⟩
+      · exact Bool.noConfusion b
+    · rintro ⟨⟨h, a⟩, b⟩; exact ⟨⟨Or.inl h, a⟩, b⟩
+  refine ⟨fun m => by rw [e, g.net0], fun m => by rw [e, g.num0], fun u v h => ?_⟩
+  unfold fullBeat at h ⊢
+  rcases mem_union.1 h with h | h
+  · obtain ⟨a, b, c⟩ := g.closed u v h; exact ⟨mem_union_left _ a, mem_union_left _ b, c⟩
+  · obtain ⟨p, hp, h⟩ := mem_image.1 h
+    injection h with e1 e2; obtain ⟨⟨a, b⟩, c, _⟩ := mem_ready.1 hp
+    rw [← e1, ← e2]; exact ⟨mem_union_left _ a, mem_union_left _ b, c⟩
 end NeitherSign
 #print axioms NeitherSign.ledger
 #print axioms NeitherSign.mean_net
@@ -342,3 +408,7 @@ end NeitherSign
 #print axioms NeitherSign.lots
 #print axioms NeitherSign.runs_net
 #print axioms NeitherSign.runs_square
+#print axioms NeitherSign.full_beat
+#print axioms NeitherSign.Good.full
+#print axioms NeitherSign.passed_over
+#print axioms NeitherSign.lead_le
