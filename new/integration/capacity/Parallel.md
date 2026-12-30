@@ -47,6 +47,8 @@ This separation shows why regularizing across grouped inputs would give the wron
 
 ## Limits of the argument
 
+[An explicit pure qubit counterexample](Order.md) proves that the two limit orders really can differ.
+
 The proof does not interchange $n\to\infty$ and $\delta\downarrow0$. In particular it leaves open whether $\lim_{\delta\downarrow0}C_n(\delta)$ is additive for every fixed $n$ with the whole product demanded. Projection onto a correct outcome changes the decoded output. Replacing it by an isometry appending a perfect outcome and then inverting the coherent measurement also generally changes that output. For a concrete obstruction, a tilted projective measurement on $|0\rangle$ can succeed with probability $1-\epsilon$, yet projecting on success rotates the state and introduces positive mass on $|1\rangle$. No positive weight of that resulting density can be subtracted from $|0\rangle\langle0|$. With faithful product targets, the smallest eigenvalue can itself be exponentially small. Trace closeness alone does not justify an exact positive correction at negligible rate.
 
 If only **one selected coordinate** may be requested, faithful one-letter targets do admit such a correction uniformly. Given approximate marginals $\tilde\sigma$ within trace distance $\epsilon$, use a flag of probability $p=2\epsilon/\lambda_{\min}$ where $\lambda_{\min}>0$ bounds all single-target eigenvalues below and $\epsilon$ is small. On that flag store the whole input label and prepare the requested $(\sigma-(1-p)\tilde\sigma)/p$. This is positive by the operator norm bound, and the extra Holevo cost is at most $p n\log|E|$. This gives a strict finite-width saving even at exact output for that weaker menu. It supplies no right to relax the joint-output target.

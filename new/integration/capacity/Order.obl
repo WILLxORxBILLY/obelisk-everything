@@ -1,0 +1,20 @@
+model Order {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read i = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read j = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read mid = [0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0]
+read low = [0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,0]
+read delta = other(a,b)
+read diff = other(i,j)
+prove covers([delta],mid)
+prove covers([delta,diff],low)
+refute covers([delta],low)
+refute covers([diff],low)
+prove force(delta,0,other(low,diff),0)
+prove force(delta,1,low,0)
+prove force(delta,1,diff,"free")
+refute covers([mid,low],i)
