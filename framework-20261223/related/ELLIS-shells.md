@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`e5a93696…`). It was written at Billy's "Force the heavy body". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`aac4fccd…`), after `checks/ellis/computed/fix_shells.pl` (read first) was run here on `e5a93696…`; the result matches. The fix keeps the two sizes apart in section 3, as noted below. It was written at Billy's "Force the heavy body". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisShells.lean` (the report's `Shells.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `length_gap` and `tick_is_slope` take the two demands (`ticks`, `edges`) as given, as the report says.
 - `.obl`: `checks/ellis/obl/fiftyfourth/` holds `H1_shell_of_twelve.obl` and its generator `gen_h1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 11 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/shells.lean` (read first) was run here with 200 steps: one block's angle from the corners equals the formula (1.103416); for v = 3, 4, 5, 5.9, 5.99, 5.999, b = −5.625, −1.524, −0.180, 0.446, 0.493, 0.497 (formula −5.5, −1.5, −0.174, 0.448, 0.495, 0.4995); length × gap and tick / slope stay to a few parts in a million, and the third demand holds. As the report's table says.
@@ -7,7 +7,7 @@
 
 # What does the full rule say near one heavy body?
 
-Agent-written, Dec 30, 2026. Fifty-fourth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Fifty-fourth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 3 and 4.
 
 The question left by `MOVE.md`: the orbit of Mercury and the fall of a neutron star hang on one number b. Near matter a tick is as long as 1 − F + bF². Nature has b = ½, to about one part in ten thousand. Does the full rule, area × gap, give ½? If not, the added formulation is struck.
 
@@ -63,13 +63,14 @@ The program starts from the bare store, with all angles taken from the corners o
 
 - Length × gap, and tick beside slope, stay the same to one part in a million, and the third demand holds as well as that.
 - The program reads b at a place where F is 0.004. There the smooth law itself gives 0.498. That is the small difference between the columns.
+- **Two sizes must be kept apart.** One is the size l of a shell itself, as its triangles have it. The other is the distance in which lengths stretch evenly in all directions, as `MOVE.md` has it. There F is one over that distance. The first is larger, by the weight of the body. The program reads the tick beside the size of the shell: 1 − x − cx². Smooth space has c = ½ there. Put into the other distance that is 1 − F + bF², with b = 1 − c. (That uses γ = 1, which the second law gives.) So smooth space has b = ½ as well, but who takes x for F gets −½.
 - The formula: b = ½ − 3u / (4 − 3u) − u / (2 (1 − u)), with u a third of (link / distance)². [Mine: from the second power in the first law] For fine shells it is ½ − (5/12) (link / distance)².
 
 **With more than five triangles at a place the count is a mean,** as in `EXPAND.md`. Real fine shells have twelve places with five and all others with six.
 
 ## 4. Beside nature
 
-- **Mercury:** the turning of the orbit is 3 + (½ − b) parts, and nature has 3. So links shorter than 1/65 of the distance do. **Fits.**
+- **Mercury:** the turning of the orbit is 3 + (½ − b) parts, and nature has 3. So links shorter than 1/65 of the distance do. (That is for b right to one part in ten thousand. The error of the measurement is 8 × 10⁻⁵, and for that it is 1/72, or 75,000 places.) **Fits.**
 - **Lengths near matter:** by the second law they stretch by just as much as ticks get shorter, on any shell. That is the γ = 1 of `RATIO.md`, now for all powers. **Fits.**
 - **The neutron star:** the difference in its fall goes with b − ½ as well, one step beyond weak pulls. There it is nothing on a fine net. **Fits as far as this goes.** Such a star is more than one step beyond. For fine nets the rule is Einstein's law, where it comes out right [Standard].
 - **It is still Einstein's law.** That b comes out as ½ says that the net and its rule are well made. It says nothing new about nature.
