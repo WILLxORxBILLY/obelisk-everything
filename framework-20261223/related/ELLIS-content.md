@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`b83e1db2…`). It was written at Billy's "Force the content". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`97b3e528…`), after `checks/ellis/computed/fix_content.pl` (read first) was run here on `b83e1db2…`; the result matches. It was written at Billy's "Force the content". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisContent.lean` (the report's `Content.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `cut_parts` and `growth_parts` are short algebra: their content lies in the premises, which the report argues in words.
 - `.obl`: `checks/ellis/obl/fortyninth/` holds `C1_count_unread.obl` and its generator `gen_c1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/between.lean` (read first) was run here with 60, 160 and 240 ticks. At 240 ticks it gives the report's table: along an edge line 1.01, 1.10, 1.42, 2.81, 7.42; along a diagonal 1.01, 1.05, 1.20, 1.77, 3.03; on a row 1.017 at rest and 1.046 at 0.8 of light; 13,219,857 acts between for 144 links in 240 ticks. The speeds along an edge are rounded to even link counts (0.795 and 0.895 in place of 0.8 and 0.9), which is why the 160-tick run gives 9.5 at 0.909.
-- Notes from the framework session: "light" in sections 3 and 4 means the speed of long waves on the plain net (`NEWS.md`), 1/√3 link per tick; "rests on" is the reach of one link per tick. That they differ off the diagonals is the known anisotropy of a cubic net. Section 4's "the recipe that carries news has a sharp count" is marked [Mine] by the report. The papers were not read here.
+- Notes from the framework session: "light" in sections 3 and 4 means the speed of long waves on the plain net (`NEWS.md`), 1/√3 link per tick; "rests on" is the reach of one link per tick. That they differ off the diagonals is the known anisotropy of a cubic net. Section 4's "the recipe that carries news has a sharp count" is marked [Mine] by the report. The papers were not read here. Section 3's added [Mine] (on no net that repeats itself in two or more directions do the reach and light agree) holds by the framework session's reading: with finitely many links of bounded length, the reach after t ticks is t times a fixed polytope, up to a bounded edge; the long-wave front is an ellipsoid (a ball when the net is cubic), and no ellipsoid is a polytope.
 
 # Is the content of a cell a count of its acts?
 
-Agent-written, Dec 30, 2026. Forty-ninth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-ninth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 3 and 9.
 
 The question left by `EMPTY.md`: an empty cell may hold something by its content, and nothing forces how much. If content were a count of acts, that might give a ground for "keep each content", and a size for the number. Is it one?
 
@@ -51,7 +51,7 @@ M. Saravani and S. Aslanbeigi (2014) found the like for other rows: there regula
 
 ## 3. In three directions
 
-There an act rests on all that is at most as many links away as ticks. Waves go 1/√3 link in each tick.
+I take the plain cubic net. There an act rests on all that is at most as many links away as ticks. Waves go 1/√3 link in each tick.
 
 - What light reaches lies inside that. The two are equal only straight along the diagonals. [Lean: `light_inside`, `only_diagonals`]
 - Two links along an edge line in two ticks: the later act rests on the earlier one, and light does not get there. [Lean: `beyond_light`] With 144 links in 240 ticks there are 13 million acts between, and light would come too late. [Program]
@@ -66,7 +66,11 @@ So the count between two acts does not go with own time. [Program: count / own t
 | 0.8 | 2.8 | 1.8 |
 | 0.9 | 7.4 | 3.0 |
 
+(240 ticks. The speeds are rounded to whole even links; the last one along an edge line is 0.895.)
+
 **By such a count one could tell who is at rest, and in which direction the edges lie.** Waves that are long beside a link do not show it.
+
+On another net the numbers are others. But the two agree on no net that repeats itself in two or more directions. Each place has only so many links, so what is reached in many ticks is a body with flat faces and corners. What light reaches is round. On a row there are no corners to have. [Mine]
 
 This does not say that waves outrun light. It says that "rests on" reaches farther than waves do.
 
@@ -110,7 +114,7 @@ Runs 41 to 49 are all about one added formulation. It has grown step by step, an
 
 ## 9. How it was checked
 
-- Lean 4.15.0, Mathlib v4.15.0. `Content.lean`: 10 theorems. No gaps in the proofs, only standard axioms. `count_unread` is about made things of the form "x is other to y"; C1 has the turn as well.
+- Lean 4.15.0, Mathlib v4.15.0. `Content.lean`: 10 theorems. No gaps in the proofs, only standard axioms. `cut_parts` and `growth_parts` are one line of sums each: what they say lies in what they are given. `count_unread` is about made things of the form "x is other to y"; C1 has the turn as well.
 - One `.obl` file, 6 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program `between.lean`: 60, 160 and 240 ticks.
 - Papers, read in part: M. Saravani and S. Aslanbeigi, "On the causal set-continuum correspondence" (2014), arXiv:1403.6429. M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, "Everpresent Λ" (2002), arXiv:astro-ph/0209274. S. Das, A. Nasiri and Y. K. Yazdi, "Aspects of Everpresent Λ (II)" (2023), arXiv:2307.13743. G. F. R. Ellis, "The evolving block universe and the meshing together of times" (2014), arXiv:1407.7243.
