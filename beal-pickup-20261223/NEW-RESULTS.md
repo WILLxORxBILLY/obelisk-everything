@@ -2637,6 +2637,41 @@ at p = 5 and p = 7.
   about 1,100). 511 lists so far at 207, 240, 300 and 350, no partner.
 - Logs: `b16_sample_large.jsonl`, `b16_p7_sample_sym.jsonl`, `b16_p11_sample_sym.jsonl`.
 
+## 26. Rigor on the searches, and what blocks 47 (`b16_localA.py`, `b16_highs_soundness.out`, `b16_scaled.py`)
+
+**26a. Wooley's theorem, read exactly** (arXiv:2201.02699, Theorem 1.1, k = 6, s >= 42 unknowns).
+- The number of solutions equals a real factor times a local factor times X^(s-21), plus a smaller
+  error, once the targets are large.
+- The real factor is bounded below if the system has a non-singular real solution with positive
+  coordinates.
+- The local factor is bounded below if the system has a primitive non-singular solution at every
+  prime.
+- So proving that 47 has a collision this way needs, for one short list scaled up:
+  - a non-singular real solution, which is easy;
+  - a primitive non-singular solution at every prime. Wooley notes this is not automatic with fewer
+    than 2^k - 1 = 63 unknowns, and 47 is fewer.
+- That second part is not done here.
+
+**26b. Local tests on single short lists** (`b16_localA.py`).
+- For a fixed short list, the six relations of the central form must hold modulo powers of 2, 3
+  and 7, with the long list's deviations counted by residue.
+- Sound on all six known collision short lists: none is excluded.
+- At 47, all 120 short lists checked (entries up to 56, passing the root-of-unity filters) pass at
+  2 and 3. The 7-adic test is mostly undecided at this precision.
+- So, at the precision tested, a local obstruction does not explain why no partner was found.
+
+**26c. HiGHS's "none" answers are reliable on a test set** (`b16_highs_soundness.out`).
+- The 49 short lists with entries up to 28, at lengths 30, 32 and 37, where the exact solver
+  (CP-SAT, integer arithmetic) had already decided each case.
+- HiGHS agrees in all 144 cases both decided (0 disagreements).
+
+**26d. What this says about 47 (my reading).**
+- The short lists searched at 47 are locally fine, and HiGHS's "no partner" is reliable. So the
+  absence of partners is a matter of scale: Wooley's count takes over only for larger short
+  lists.
+- A test of that is running (`b16_scaled.jsonl`): the short lists of known collisions, scaled by
+  2 and 3, searched for partners at the eight open lengths.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
