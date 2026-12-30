@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/clocks.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Slots Flow Shell; do
+for file in Slots Flow Shell Locus; do
   m=${file##*/}
   cp "$here/$file.lean" .
   sha256sum "$m.lean"

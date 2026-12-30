@@ -30,3 +30,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'Shell.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shell.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+4f908f56fb539268bf3cff49e037fe08aae354e40b5748a1905f7e0b0b8e1b38  Locus.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Locus.olean Locus.lean
+'Locus.equal_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.hidden_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locus.rational_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

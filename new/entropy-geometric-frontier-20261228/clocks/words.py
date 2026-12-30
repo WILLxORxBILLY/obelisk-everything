@@ -6,7 +6,7 @@ import sys
 if not __debug__:
     raise RuntimeError("Enable assertions")
 root=Path(__file__).resolve().parent
-examples=['GateSlice','GateReply','GatePacket']
+examples=['GateSlice','GateReply','GatePacket','SlotWire']
 def bit(k,v):return f'read {k} = ['+','.join(str(int(x)) for x in v)+']\n'
 def read(k,v):return f'read {k} = {v}\n'
 def start(name,desc,rows):
@@ -113,8 +113,37 @@ prove force(hit,1,other(outy0,x0),0)
 refute covers([hit,shown,want,outi0,outx0],before)
 refute covers([hit,before,want,outi0,outx0],u0)
 '''
+def slot_meters():
+    # rel0 fresh, rel1 held matching, otherwise held other.
+    t=[(v,a,x,y) for v in range(3) for a,x,y in product(range(2),repeat=3)]
+    rows=[(v==0,v==1,a,x,y) for v,a,x,y in t]
+    src=start("SlotWire","All relative slots and a single rank slice. Last two ports are retained.",t)
+    for j,name in enumerate(("empty","match","active","rank","guest")):
+        src+=bit(name,[r[j] for r in rows])
+    return src+'''read nextEmpty = other(match,zero)
+read nextMatch = other(empty,zero)
+read cross = change(active,other(empty,match))
+read shift = change(cross,other(rank,guest))
+read nextRank = other(rank,shift)
+read nextGuest = other(guest,shift)
+read reverse = change(change(active,other(nextEmpty,nextMatch)),other(nextRank,nextGuest))
+read back = other(nextRank,reverse)
+read backGuest = other(nextGuest,reverse)
+read begin = change(active,empty)
+read off = other(one,cross)
+prove force(zero,0,other(rank,back),0)
+prove force(zero,0,other(guest,backGuest),0)
+prove force(begin,1,other(nextRank,guest),0)
+prove force(off,1,other(nextRank,rank),0)
+prove covers([nextEmpty,nextMatch,active,nextRank,nextGuest],rank)
+refute covers([nextEmpty,nextMatch,active,nextRank],rank)
+refute covers([nextEmpty,nextMatch,active,nextGuest],rank)
+refute covers([nextEmpty,active,nextRank,nextGuest],rank)
+'''
+
+
 def build(name):
-    return dict(GateSlice=slice_gate,GateReply=reply,GatePacket=packet)[name]()
+    return dict(SlotWire=slot_meters,GateSlice=slice_gate,GateReply=reply,GatePacket=packet)[name]()
 
 def checkpacket(v):
     def decode(c,r):return sum(v['out'+c+str(k)][r]<<k for k in range(9))
@@ -132,6 +161,11 @@ def verify(name,v):
     assert (root/(name+'.obl')).read_text()==build(name)
     if name=='GatePacket':
         checkpacket(v)
+    elif name=='SlotWire':
+        for r,(q,a,x,y) in enumerate(product(range(3),range(2),range(2),range(2))):
+            assert (v['nextEmpty'][r],v['nextMatch'][r])==(q==1,q==0)
+            assert (v['nextRank'][r],v['nextGuest'][r])==((y,x) if a and q<2 else (x,y))
+        print('24 slot slices agree')
     elif name=='GateReply':
         for r,(h,l,x,u) in enumerate(product(range(2),repeat=4)):
             assert v['shown'][r]==(u if h and l else x)

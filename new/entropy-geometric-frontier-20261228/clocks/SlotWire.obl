@@ -1,0 +1,28 @@
+# All relative slots and a single rank slice. Last two ports are retained.
+model SlotWire { case 24 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read empty = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read match = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]
+read active = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read rank = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read guest = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read nextEmpty = other(match,zero)
+read nextMatch = other(empty,zero)
+read cross = change(active,other(empty,match))
+read shift = change(cross,other(rank,guest))
+read nextRank = other(rank,shift)
+read nextGuest = other(guest,shift)
+read reverse = change(change(active,other(nextEmpty,nextMatch)),other(nextRank,nextGuest))
+read back = other(nextRank,reverse)
+read backGuest = other(nextGuest,reverse)
+read begin = change(active,empty)
+read off = other(one,cross)
+prove force(zero,0,other(rank,back),0)
+prove force(zero,0,other(guest,backGuest),0)
+prove force(begin,1,other(nextRank,guest),0)
+prove force(off,1,other(nextRank,rank),0)
+prove covers([nextEmpty,nextMatch,active,nextRank,nextGuest],rank)
+refute covers([nextEmpty,nextMatch,active,nextRank],rank)
+refute covers([nextEmpty,nextMatch,active,nextGuest],rank)
+refute covers([nextEmpty,active,nextRank,nextGuest],rank)

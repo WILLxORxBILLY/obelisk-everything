@@ -57,3 +57,24 @@ Raw certify exit 2 missing StandardComplexity a71fa6429bf307c7701638bfbaa88471d8
 'Cert_GatePacket.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
 Copy without unused import, exit 0 a6d225889666a4bf8036a04467a4098b261b92eb34ab9f2a4f6b8e14cf2c6e9f
 16 packet fixtures, all 54 output wires and the temporary payload verified
+SlotWire.obl d805efb588b5371cbb8ca61109fe6a4e4ed31309e290f093e9cabaf0ba1d37f7
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 4, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers proved {'attained_classes': 24, 'status': 'determined'}
+5 covers refuted {'answers': [0, 1], 'collision': [4, 6], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [0, 1], 'collision': [5, 22], 'shared_record': 5, 'status': 'collision', 'supplement_labels': 2}
+8 positive judgments and 8 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 37f14ea07ba02284917593049fcc85a337eb4803337968574f06445f8f5018ef
+'Cert_SlotWire.j_0_force_checked' depends on axioms: [propext]
+'Cert_SlotWire.j_1_force_checked' depends on axioms: [propext]
+'Cert_SlotWire.j_2_force_checked' depends on axioms: [propext]
+'Cert_SlotWire.j_3_force_checked' depends on axioms: [propext]
+'Cert_SlotWire.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_SlotWire.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_SlotWire.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_SlotWire.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 5486ca3098d98e80b0ffecd2a7f4c967b077e3a01b77b5b418b77fe1223b7c1f
+24 slot slices agree
