@@ -1,0 +1,702 @@
+{
+  "variables": [
+    "x",
+    "z",
+    "t"
+  ],
+  "assignments": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "fixtures": {
+    "F0": {
+      "clauses": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "bits": "011100100010000011010101011011100",
+      "encoded_bits": 33,
+      "solutions": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "truth": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 2,
+          "parity": 0,
+          "exists": true,
+          "positive_mass": 5,
+          "signed_mass": 0
+        },
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        }
+      ],
+      "count": 2,
+      "parity": 0,
+      "exists": true,
+      "positive_mass": 5,
+      "signed_mass": 0
+    },
+    "F1": {
+      "clauses": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "bits": "011100100010001011010101011011100",
+      "encoded_bits": 33,
+      "solutions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "per_prefix": [
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        },
+        {
+          "count": 2,
+          "parity": 0,
+          "exists": true,
+          "positive_mass": 5,
+          "signed_mass": 0
+        }
+      ],
+      "count": 2,
+      "parity": 0,
+      "exists": true,
+      "positive_mass": 5,
+      "signed_mass": 0
+    },
+    "Z0": {
+      "clauses": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "bits": "011100101010000011010101011011100010010",
+      "encoded_bits": 39,
+      "solutions": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "truth": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 1,
+          "parity": 1,
+          "exists": true,
+          "positive_mass": 2,
+          "signed_mass": 1
+        },
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        }
+      ],
+      "count": 1,
+      "parity": 1,
+      "exists": true,
+      "positive_mass": 2,
+      "signed_mass": 1
+    },
+    "Z1": {
+      "clauses": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "bits": "011100101010001011010101011011100010010",
+      "encoded_bits": 39,
+      "solutions": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        },
+        {
+          "count": 1,
+          "parity": 1,
+          "exists": true,
+          "positive_mass": 2,
+          "signed_mass": 1
+        }
+      ],
+      "count": 1,
+      "parity": 1,
+      "exists": true,
+      "positive_mass": 2,
+      "signed_mass": 1
+    },
+    "T0": {
+      "clauses": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "bits": "011100101010000011010101011011100010101",
+      "encoded_bits": 39,
+      "solutions": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "truth": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 1,
+          "parity": 1,
+          "exists": true,
+          "positive_mass": 3,
+          "signed_mass": -1
+        },
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        }
+      ],
+      "count": 1,
+      "parity": 1,
+      "exists": true,
+      "positive_mass": 3,
+      "signed_mass": -1
+    },
+    "T1": {
+      "clauses": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "bits": "011100101010001011010101011011100010101",
+      "encoded_bits": 39,
+      "solutions": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_prefix": [
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        },
+        {
+          "count": 1,
+          "parity": 1,
+          "exists": true,
+          "positive_mass": 3,
+          "signed_mass": -1
+        }
+      ],
+      "count": 1,
+      "parity": 1,
+      "exists": true,
+      "positive_mass": 3,
+      "signed_mass": -1
+    },
+    "D0": {
+      "clauses": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "bits": "011100110010000011010101011011100010010010101",
+      "encoded_bits": 45,
+      "solutions": [],
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        },
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        }
+      ],
+      "count": 0,
+      "parity": 0,
+      "exists": false,
+      "positive_mass": 0,
+      "signed_mass": 0
+    },
+    "D1": {
+      "clauses": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "bits": "011100110010001011010101011011100010010010101",
+      "encoded_bits": 45,
+      "solutions": [],
+      "truth": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_prefix": [
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        },
+        {
+          "count": 0,
+          "parity": 0,
+          "exists": false,
+          "positive_mass": 0,
+          "signed_mass": 0
+        }
+      ],
+      "count": 0,
+      "parity": 0,
+      "exists": false,
+      "positive_mass": 0,
+      "signed_mass": 0
+    }
+  },
+  "weight_by_z": {
+    "positive_mass": [
+      2,
+      3
+    ],
+    "signed_mass": [
+      1,
+      -1
+    ]
+  },
+  "cost": {
+    "base": {
+      "columns": [
+        "F0",
+        "F1"
+      ],
+      "joint_output_patterns": 3,
+      "minimum_products_for_wires": 1,
+      "zero_cost_decoder_inputs": [
+        "x",
+        "eqBit"
+      ],
+      "minimum_decoding_width": 2
+    },
+    "all": {
+      "columns": [
+        "F0",
+        "F1",
+        "Z0",
+        "Z1",
+        "T0",
+        "T1",
+        "D0",
+        "D1"
+      ],
+      "joint_output_patterns": 5,
+      "minimum_products_for_wires": 3,
+      "zero_cost_decoder_inputs": [
+        "x",
+        "z",
+        "t"
+      ],
+      "minimum_decoding_width": 3
+    }
+  }
+}
