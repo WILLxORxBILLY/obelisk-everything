@@ -1,4 +1,4 @@
-# How many private transformations must return?
+# Counting the private transformations
 
 Fix one active name. Its 512 words fall into two sets of 256 by the comparison sign. In the packet star the centre pairs to one with every updating leaf, the leaves pair to zero with one another and separate probes read all leaves. Thus two word profiles pair to one exactly when their signs differ. Differences preserving the visible triples and total parity form a binary space $E$ of dimension $m=12-3-1=8$. It is totally isotropic. Choose one ordered pair of opposite signs as origins $s,s+g$. Then $H=\langle s,g\rangle$ is a nondegenerate plane orthogonal to $E$. The two banks are
 $$
@@ -37,6 +37,8 @@ $$
 It is central because the two conjugation actions commute on every generator. Its order divides two. Reversing the commutator shows the expression is independent of the subscript. Call it $z(u,v)$. This is symmetric with $z(u,u)=1$. It is multiplicatively bilinear because $d_a(u+v)=z(u,v)d_a(u)d_a(v)$ and commutators here are central. Finally $d_{a+b}(u)=d_a(u)d_b(u)$ follows by expanding $t_{a,u}h_b t_{a,u}=t_{a+b,u}$.
 
 Consequently any word reduces to central factors, at most two families of $m$ independent binary exponents on $d$ and one plane permutation. The central factors need at most $\binom m2$ exponents on $z(e_i,e_j)$ for a basis $e_i$ of $E$.
+
+## Detecting the central coefficients
 
 To see all coordinates faithfully, first observe the action on $H+E$. The plane permutation is read modulo $E$. After removing it, $d_a(u)$ sends $h+v$ to $h+v+B(a,h)u$ for $h\in H$, $v\in E$. This detects both $m$-component exponents. For an ambient probe $r$, direct multiplication of the two commuting transvections in $d_a(u)$ gives
 $$

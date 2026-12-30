@@ -30,6 +30,8 @@
 
 **Can the packet select its own crossing?** · [Joint intervention and occurrence test](selection/README.md) · [Sharp endpoint obstruction and split-pair repair](selection/Selection.pdf) · [Verification](selection/Replay.md)
 
+**Enacting the December reflection** · [Blind service, equal odds and the four-choice minimum](enact/README.md) · [Counting private transformations](enact/Theorem.md) · [40-page proof and atlas](enact/Enact.pdf) · [Verification](enact/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
