@@ -1,5 +1,9 @@
 # What survives a shared product?
 
+**[Report 04](after/sensitivity/REPORT.md) · [Seven-view explorer](after/sensitivity/atlas.html) · [Checks and figures](after/sensitivity/README.md)**
+
+The new study derives a conditional lower bound on one fixed certificate, distinguishes least capacity from unique verification and gives a conditional converse for the finite cap.
+
 **[Report 03](after/bridge/REPORT.md) · [Six-view explorer](after/bridge/bridge.html) · [Replay index](after/bridge/README.md)**
 
 A finite cap would imply NP = RP. A sound total verifier guaranteeing one common rank exclusion on the specified failed layouts exists exactly if NP = coNP. The actual cap and unrestricted omissions remain open.

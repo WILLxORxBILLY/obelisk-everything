@@ -16,7 +16,7 @@ groups=[("../..","Protected Cube Dual Degree Uniform Gates Half Translate Bound"
         ("../atlas","Order Independent Bridge Messages Switch OneBit","logs"),
         ("../witness","Fix Guard Trace Omit Tags","."),("../witness/blueprint","Stops","."),
         ("../bridge","CoverSide Separator Pull Tail Escape Common Sides","."),
-        (".","Masked Fibre SignCost Tags4 Palette Arms",".")]
+        (".","Masked Fibre SignCost Tags4 Palette Arms Orbit",".")]
 with TemporaryDirectory() as place:
     paths=[place,math/".lake/build/lib/lean",*sorted((math/".lake/packages").glob("*/.lake/build/lib/lean"))]
     env=dict(os.environ, LEAN_PATH=os.pathsep.join(map(str,paths)))

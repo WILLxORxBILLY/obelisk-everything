@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When syntax matters · Fork &amp; Beal 04</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006c62;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#172f44;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+.seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653307;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}</style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 04 &nbsp; · &nbsp; Syntax and witnesses</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 45 Lean modules &nbsp; · &nbsp; 44 native judgments and 44 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const tabs=['Equal models','Product cost','Diagonal tags','Seed access','Capacity','Cap profile','Swaps'],names=['models','cost','tags','colours','capacity','profile','swaps'];
+let section=0,source=0,sign=0,pin=1,m=3,ix=6,width=2,tag=2,tab=9,ell=3,count=4,col=2,arms=4,vec=5,cap=2,v=6,od=4,os=1,oh=3;
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function bin(i,d=3){return i.toString(2).padStart(d,'0')}
+const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
+const high=(b,pos)=>html([...b],(x,i)=>pos.includes(i)?`<mark>${x}</mark>`:x);
+function models(){
+const rows=D.native.rows.slice(8*source,8*source+8),r=rows[sign],mode=pin?'fixed':'base',a=r.A[mode],b=r.B[mode];
+return header('01 / Native .obl · exact finite experiment','Eight encodings, one failed witness relation','The first guard contains G = (w) ∧ [w = d]. The second adds (z) and a clause with three signs. With d = 0 the source fails. Changing any of the three signs leaves every base and committed model set unchanged.')+
+bar(buttons(['d = 0 · fails','d = 1 · succeeds'],source,i=>'source='+i)+'<label>Inspect</label>'+buttons(['Base','Pin s = 1'],pin,i=>'pin='+i)+sel('Signs','sign',range(8).map(i=>[i,bin(i)]),sign,'sign=+this.value'))+
+stats([['Framed pair',(3+a.size+b.size)+' bits'],['After fixing',r.survival],['True rank',r.rank],['Selected model pairs',pin?r.independent_after:r.independent_before]])+
+row(box('One row per sign word',table(['abc','Base pairs','Fixed pairs','Rank','Sound¹'],rows.map((x,i)=>[x.tags,x.independent_before,x.independent_after,x.rank,range(3).filter(j=>j!==x.rank).join(', ')]),sign)+
+'<p class="slim">¹ Ranks that can be excluded by truth alone. The additional condition at right is a separate theorem about a verifier and sufficiently hard inputs.</p>'),
+box('Inspect the two actual CNFs',`<b>A · ${a.size} bits</b>${bits(a.bits)}<p>Models &nbsp; <b>${a.models.join(' · ')||'none'}</b></p><h3>B · ${b.size} bits</h3>${bits(high(b.bits,D.native.sign_offsets_B[mode]))}<p>Models &nbsp; <b>${b.models.join(' · ')||'none'}</b></p><p class="slim">Order x, s, w in A and x, s, w, z in B. The highlighted sign positions are 54, 57, 60 counting from zero in B.</p>`+
+note('Conditional prediction',`On an unmarked negative source the only certified omission for signs ${r.tags} would be <b>${sign?1:2}</b>. This rule uses all three signs.`)))+
+note('Finite control','This fixture demonstrates equal model sets. The theorem gives arbitrarily long unmarked negative sources for each proposed verifier under NP ≠ coNP. No such status is assigned to this small G.',true)
+}
+function costPlot(){
+const data=D.cost,X=t=>42+449*(Math.log2(t/10)/Math.log2(136/10)),Y=t=>175-155*Math.log2(t)/10;
+return `<svg viewBox="0 0 520 221" role="img" aria-label="Paid products for a single acceptance wire by number of clauses in both fixed formulas">
+${html([1,4,16,64,256,1024],v=>`<path stroke="#dae4e1" d="M42 ${Y(v)}H500"/><text text-anchor="end" x="35" y="${Y(v)+4}" font-size="12">${v}</text>`)}
+<polyline stroke="#007368" stroke-width="2.5" fill="none" points="${data.map(r=>X(r.C)+','+Y(r.one)).join(' ')}"/>
+${html(data,(r,i)=>`<circle cx="${X(r.C)}" cy="${Y(r.one)}" r="${i===ix?6:3.4}" fill="${i===ix?'#c05b31':'#007368'}"/>`)}
+${html([10,16,24,40,72,136],c=>`<text x="${X(c)}" y="192" text-anchor="middle" font-size="12">${c}</text>`)}
+<text x="264" y="215" text-anchor="middle" font-size="13">Committed clauses · both axes logarithmic</text></svg>`
+}
+function cost(){
+const s=D.cost[ix],d=s.n,w=[1,2,Math.ceil(d/2),d][width],a=D.sensitivity[m-2],term=a.allowed[0][0][0];
+return header('02 / Proved conditional cost · unrestricted sharing','One fixed certificate forces a point test','At the all-zero corner take any accepted omission i. In its face, repeat the sign word in components 2 through i and leave later words zero. On a missed negative source, that same certificate fails at every other point of this face.')+
+bar(sel('Number of fixes','m',ints(2,8),m,'m=+this.value')+sel('Scale example','v',D.cost.map((z,i)=>[i,z.v+' source variables']),ix,'ix=+this.value')+sel('Exposed width','w',[[0,'1'],[1,'2'],[2,'⌈d / 2⌉'],[3,'d']],width,'width=+this.value'))+
+stats([['Sign bits d',d],['Exposed width w',w],['Paid products s',d-w],['Translation rank','2^'+d]])+
+row(box('Conditional translation matrix',`<p>Rows and columns are sign words. The entry tests the XOR of the two words. Leading 8 × 8 minor shown.</p>`+
+table(['⊕',...range(8).map(i=>bin(i))],range(8).map(i=>[bin(i),...range(8).map(j=>+(i===j))]),-1,'matrix')+
+`<p>With m = ${m}, the corner allows ${m-1} possible ranks before a certificate is chosen. There are ${a.allowed[0].length} nonempty subsets. For example, choosing i = ${term} forces the displayed point test for rank ${term}.</p>`),
+box('Fixed two-formula layouts · w = 1',costPlot()+
+table(['Clauses','Bits','Signs','Products¹'],D.cost.slice(Math.max(0,Math.min(ix-1,D.cost.length-3)),Math.max(0,Math.min(ix-1,D.cost.length-3))+3).map(r=>[r.C,fmt(r.H),r.n,r.one]),Math.min(2,Math.max(0,ix-Math.max(0,Math.min(ix-1,D.cost.length-3)))))+
+`<p class="slim">¹ Exact cost of the point indicator. In these finite examples d equals the source bit length. The selected pair has ${s.L} literal occurrences. The plot does not assert that any specific example is missed.</p>`+more('Inspect the fixed pair',s.committed)))+
+note('Scope','For d ≥ 1 the exact boundary for the indicator is w ≥ 1 and s + w ≥ d. It allows reuse and free decoding. It leaves polynomial-time verification possible.',true)
+}
+function tags(){
+const r=D.diag.rows[tag],t=D.diag.tables[tab],labels=['Positive A','Negative in L','Diagonal G','Positive B'],flagged=t.flags.some(Boolean);
+return header('03 / Two nested guards · conditional exclusions','The negative source can miss itself','Use independent copies of G and G ∧ F. With G unsatisfiable, all four tag choices have rank zero. Each admits three locally sound nonempty sets of omitted ranks. Change the choices to see which events mark G.')+
+bar(sel('Inspect tag','tag',labels.map((s,i)=>[i,s]),tag,'tag=+this.value')+sel('Table','tab',D.diag.tables.map((a,i)=>[i,(i+1)+' / 81']),tab,'tab=+this.value')+'<button onclick="tab=9;paint()">Only unmarked table</button>')+
+stats([['True rank','0'],['Local tables','81'],['Mark events',t.flags.reduce((a,b)=>a+b,0)],['Current table',flagged?'Marked':'Unmarked']])+
+row(box('Change the certified rank sets',table(['Tag F','Set','Marks if','Flag'],labels.map((name,i)=>[name,`<select aria-label="Set for ${name}" id="set${i}" onchange="pick(${i},+this.value)">${html(['1','2','1,2'],(v,j)=>`<option value="${j}" ${v===t.sets[i].join(',')?'selected':''}>${v}</option>`)}</select>`,[2,1,2,2][i]+' in set',fl(t.flags[i]?'Yes':'No',!t.flags[i])]),tag)+
+'<p>Each flag has an existential certificate. If G were satisfiable, any flagged answer would exclude the true rank. For negative G, a flag is consistent with local soundness.</p>'),
+box('Same assignment predicates',`<b>${labels[tag]} · plain tag</b>${bits(r.tag)}<p>G fixes w both ways. The positive tags repeat a unit. The other negative tag reverses the order of G’s units.</p><h3>Framed committed pair · ${r.parts[1].bits.length} bits</h3>${bits(r.parts[1].bits)}<p>Second base models &nbsp; <b>${r.parts[0].second_models.join(' · ')}</b></p><p>Second committed models &nbsp; <b>none</b></p>`+
+note('If unmarked','Rank 2 must be certified on the designated negative tag. It must have no certificate on G itself.'))) +
+note('Quantifiers','This exhausts four finite tags. The theorem allows a polynomial-length window and any fixed NP-certified subset of negatives. It gives no effective sequence of unmarked G.',true)
+}
+function pick(i,value){let a=3**(3-i);tab+=(value-Math.floor(tab/a)%3)*a;paint()}
+function colours(){
+const N=2**ell,r=D.colors.find(a=>a.l===ell&&a.q===count&&a.j===col);
+return header('04 / Conditional converse · finite access barrier','One wrong colour is enough','Assume NP = RP. A cap of at most m is equivalent to a deterministic polynomial-time exclusion of one of m + 1 colours when all nonblank outputs agree and at least half the seeds are nonblank. Here m = 2.')+
+bar(sel('Seed bits','ell',ints(1,5),ell,'ell=+this.value;count=2**(ell-1)')+sel('Probes','count',ints(1,N/2),count,'count=+this.value')+'<label>True colour</label>'+buttons(['0','1','2'],col,i=>'col='+i))+
+stats([['Nonblank seeds',(N-count)+' / '+N],['Colours still possible',3],['Guaranteed hit',1+N/2+' probes'],['Actual CNF',fmt(r.H)+' bits']])+
+row(box('One all-blank transcript','<p>Each row is a compatible completion. The inspected seeds give blank in every row. The other seeds return one fixed colour.</p>'+
+html([0,1,2],j=>`<h3>Colour ${j}${j===col?' · selected':''}</h3><div class="seed">${html(range(N),i=>`<div title="Seed ${i}" class="${i<count?'slate':j===col?'hot':'ok'}">${i<count?'–':j}</div>`)}</div>`)+
+'<p class="slim">The point-query bound allows adaptivity on a blank transcript. N / 2 + 1 distinct seeds necessarily hit a support of size at least N / 2.</p>'),
+box('Full syntax distinguishes the rows',table(['AND','NOT','Variables','Clauses'],[[r.a,r.b,r.V,r.C]])+
+`<p>Output bits are tied to constants. The legal prefix is <b>${bin(col,2)}</b>. Exactly <b>${r.models.length}</b> complete witnesses survive because each gate is constrained in both directions.</p><h3>One complete assignment</h3>${bits(r.models[0])}`+
+more('Inspect all '+fmt(r.H)+' encoded bits',r.encoding)+more('All assignments',r.models.join(' / '))+
+'<p class="slim">Two constant units, an enable unit and four prefix ties are included. The first q seeds are blank. Different choices of q seeds have the same gate counts.</p>'))+
+note('No time lower bound','The probe limit measures seed access. The original panel can read the entire circuit. Here it can see the colour references directly. At half the seeds the explicit circuit already grows exponentially in seed length.',true)
+}
+function capacity(){
+const r=D.arms[arms-1],t=r.V[vec];
+return header('05 / Blueprint · exact control','The least vector is unique. Its certificate need not be.','At radix two, each arm enforces X + Yᵢ ≤ 2Yᵢ and Yᵢ ≤ 2X. Positivity and the tight threshold X ≤ 1 fix X = 1. Both values 1 and 2 remain legal on every arm.')+
+bar(sel('Arms','arms',ints(1,8),arms,'arms=+this.value;vec=0')+sel('Certificate','vec',r.V.map((v,i)=>[i,v.join(' ')]),vec,'vec=+this.value')+'<button onclick="vec=0;paint()">Least vector</button>')+
+stats([['States',r.N],['Representation',r.size+' bits'],['Accepted vectors',r.V.length],['Selected vector',vec?'Above least':'Least']])+
+row(box('Accepted capacity vectors',`<p>Leading rows in lexicographic order, including the selected vector. Each column after X varies independently.</p>`+
+table(['#','X',...range(arms).map(i=>'Y'+(i+1))],range(Math.min(8,r.V.length)).map(i=>{const j=i===7&&vec>7?vec:i;return [j+1,...r.V[j]]}),Math.min(vec,7),'matrix')+
+`<p>Each accepted vector fits <b>${2*r.N} bits</b> here. The general determinant bound allows up to ${r.maxbits} bits at fixed widths.</p>`),
+box('Check this vector',table(['Arm','X + Yᵢ ≤ 2Yᵢ','Yᵢ ≤ 2X'],t.slice(1).map((y,i)=>[i+1,fl((1+y)+' ≤ '+(2*y),true),fl(y+' ≤ 2',true)]))+
+`<p>All inequalities hold. At radix one the first inequality on any arm contradicts positive X. Each row uses a different letter.</p><h3>Encoded system</h3>${bits(r.encoding)}`))+
+note('What the reduction shows','The published threshold verifier accepts any qualifying vector. A total certificate of the exact least coordinate on every instance of the always-feasible hard image would imply NP = coNP.',true)
+}
+function profile(){
+const h=[1,2,3,5,Infinity][cap],c=D.guard[v],n=c[0].base.V-2;
+return header('06 / Classification · proved and open','A unique prefix gives no density guarantee','The curve at left is the proven form of the ambiguity profile under a chosen endpoint. The right panel counts suffix assignments for an explicit guard. Only one unit sign separates survival from failure.')+
+bar(sel('Assumed endpoint','cap',[[0,1],[1,2],[2,3],[3,5],[4,'∞']],cap,'cap=+this.value')+sel('Old variables','density',D.guard.map((a,i)=>[i,a[0].base.V-2]),v,'v=+this.value'))+
+stats([['Raw suffix space','2^'+(n+1)],['Fixed CNF',c[0].fixed.bits.length+' bits'],['Live models',1],['Failed models',0]])+
+row(box('h(k) = min(2ᵏ, c)',html(range(7),i=>{const x=Math.min(2**(i+1),h);return `<div class="histo"><span>k = ${i+1}</span><div><i style="width:${100*x/Math.min(h,128)}%"></i></div><b>${x}</b></div>`})+
+note('Selected hypothesis',h===Infinity?'Every panel at every fixed prefix width leaves a full cube. NP ≠ RP would suffice.':h===1?'The original promise bit can be recovered uniformly. The prior implication gives NP = RP.':'The minimum lies strictly between one and infinity. This would imply NP = RP and NP ≠ coNP. The sign and diagonal obstructions would apply.')),
+box('Counting assignments at x = 1',`<p>Require all ${n} variables to be true. Repeat the last unit or reverse it. Guard every old clause with ¬s and compare before and after appending (s).</p>`+
+table(['Source','Base','Committed'],c.map((a,i)=>[i?'Reversed':'Repeated',...a.counts.map(fmt)]))+
+`<h3>True density on the fixed live guard</h3><p><b>1 / ${fmt(c[0].den)}</b> of raw suffix assignments. The prefix answer stays 1.</p>`+
+more('Live encoding',c[0].fixed.bits)+more('Failed encoding',c[1].fixed.bits)+
+'<p>Conditional circuit density in view 04 comes from the RP assumption. It is not a statement about the fraction of raw assignments.</p>'))+
+note('Unresolved','The actual cap, existence of unrestricted omission verifiers and deterministic recovery for arbitrary satisfiable inputs have not been established.',true)
+}
+function swaps(){
+ const a=D.orbits[od-1],r=a.trade[os],N=2**od,h=oh%N,partial=i=>Math.floor(i/r[0])===Math.floor(h/r[0]);
+ return header('07 / Proved symmetry barrier · explicit CNFs','One prefix, an entire orbit of witnesses','Require x and exactly one true bit in each pair (uᵢ, vᵢ). Swapping any subset of pairs preserves the assignment relation. Those swaps carry any one witness to every other witness.')+
+ bar(sel('Pairs','od',ints(1,8),od,'od=+this.value;os=Math.min(os,od);oh=0')+sel('Size of trace','os',a.trade.map(([k],i)=>[i,k]),os,'os=+this.value')+sel('Swap mask','oh',range(N).map(i=>[i,bin(i,od)]),h,'oh=+this.value'))+
+ stats([['Formula size',a.encoding.length+' bits'],['Models',N],['Trace size',r[0]],['Distinct translates',r[1]]])+
+ row(box('Witness indices after the swaps',`<p>The first bit is always 1. The u bits give the index. The v bits are their complements. Shading marks the translated trace.</p><div class="seed orbit">${html(range(N),i=>`<div title="${a.models[i]}" class="${i===h?'hot':partial(i)?'ok':'slate'}">${i}</div>`)}</div><h3>Selected complete assignment</h3>${bits(a.models[h])}<p>${a.V} variables · ${a.C} clauses · ${1+4*od} literals</p>`+more('Actual encoding',a.encoding)),
+ box('The sharp size bound',`<p>Take the first ${r[0]} indices and close this set under translation as a family of sets. The highlighted set is one member. The distinct translates cover all ${N} models.</p>`+
+ table(['Trace size k','Distinct sets','Product'],a.trade.map(([k,L])=>[k,L,k*L]),os)+`<p>A family closed under all pair swaps that contains one nonempty trace of size at most k needs at least ⌈${N} / k⌉ members. At k = 1 every singleton is required.</p>`))+
+ note('Scope','This is an invariance condition on a proposed family. The original ordered CNF panel can distinguish variable names and literal positions. No such invariance is assumed by the framework.',true)
+}
+
+function paint(){
+const id=document.activeElement.id;
+document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+$('page').innerHTML=[models,cost,tags,colours,capacity,profile,swaps][section]();
+document.querySelectorAll('.matrix tr').forEach((tr,i)=>[...tr.children].forEach((td,j)=>{
+ if(i&&j&&td.textContent===(section===4?'2':'1'))td.classList.add('hot')
+}));
+if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>

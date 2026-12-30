@@ -43,12 +43,12 @@ Translate the indicator by XOR of two $d$-bit words. Its matrix is the identity 
 
 Zero exposed bits cannot distinguish two points. For $1\le w\le d$ expose the product of $d-w+1$ complemented signs and the remaining $w-1$ complemented signs. It takes $d-w$ products and a free conjunction at decoding. With $w\ge d$ the signs themselves suffice. This proves sharpness for that Boolean test, without purporting to build the entire verifier. With $m=2$ all nonzero sign words force the opposite output. Rejecting just Hamming weight one would be much weaker, since parity is affine.
 
-For a plain $F$ on $v$ variables with clause lengths $\ell_j$ and $C$ clauses define $q=1+\lceil\log_2(v+2)\rceil$, $g(t)=2\lfloor\log_2 t\rfloor+1$. The exact guarded bit count, with commitment flag $b=0,1$, is
+In the finite data a plain source is encoded with the variable and clause headers and literal lists below, omitting the prefix header since it has no designated prefix. For a plain $F$ on $v$ variables with clause lengths $\ell_j$ and $C$ clauses define $q=1+\lceil\log_2(v+2)\rceil$, $g(t)=2\lfloor\log_2 t\rfloor+1$. The exact guarded bit count, with commitment flag $b=0,1$, is
 $$
  H_b(F)=g(v+2)+g(1)+g(C+2+b)+(1+b)(g(2)+q)
        +\sum_j[g(\ell_j+2)+(\ell_j+1)q].
 $$
-For $M_a$ increase $v$ by one and append lengths $1,d$ **before** applying that formula. A framed list occupies $L_b=g(m)+H_b(G)+(m-1)H_b(M_a)$. No prefix flag encodes the status of a restriction. The switch convention is fixed. The occurrence count in the base list is $m(C+1)+2(m-1)$ clauses, with $m$ more when committed. Each variable-index width is recalculated. For $d=n$ and a dense source, $L_b=O(n\log(n+2))$ at fixed $m$, so the lower bound is at least of order $L_b/\log(L_b+2)$ along the selected lengths. It is compatible with polynomial time.
+For $M_a$ increase $v$ by one and append lengths $1,d$ **before** applying that formula. A framed list occupies $L_b=g(m)+H_b(G)+(m-1)H_b(M_a)$. No prefix flag encodes the status of a restriction. The switch convention is fixed. The clause count in the base list is $m(C+1)+2(m-1)$ clauses, with $m$ more when committed. Each variable-index width is recalculated. For $d=n$ and a dense source, $L_b=O(n\log(n+2))$ at fixed $m$, so the lower bound is at least of order $L_b/\log(L_b+2)$ along the selected lengths. It is compatible with polynomial time.
 
 If accepted certificates use at most $p(L)$ bits and checking takes $q_V(L+p(L))$ steps, the mark adds $d+\lceil\log_2(m+1)\rceil$ choice bits and deterministic construction time polynomial in $n+L$. Here $L$ can be the base size with fixes implicit, or both lists with explicit framing. Pad fields canonically when testing one fixed length. The exponent may depend on $m$, the chosen growth of $d$, and the verifier. There is no efficient way of identifying missed sources in this proof and no bound on gaps between them.
 

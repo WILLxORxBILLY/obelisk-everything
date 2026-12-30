@@ -88,4 +88,6 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 
 * [04 · Forced certificate sensitivity](after/sensitivity/FIBRE.md) · [Lean files and verification](after/sensitivity/README.md) · [Native signs and reversals](after/sensitivity/native/README.md).
 
-* [04.2–4 · Diagonal tags, capacity multiplicity and deterministic colour exclusion](after/sensitivity/README.md) · [44-module replay](after/sensitivity/rebuild.log) · [Literature](after/sensitivity/SOURCES.md).
+* [04.2–4 · Diagonal tags, capacity multiplicity and deterministic colour exclusion](after/sensitivity/README.md) · [45-module replay](after/sensitivity/rebuild.log) · [Literature](after/sensitivity/SOURCES.md).
+
+* [04 · Complete report](after/sensitivity/REPORT.md) · [Symmetry bound](after/sensitivity/SWAPS.md) · [Interactive atlas](after/sensitivity/atlas.html) · [Seven figures and replay](after/sensitivity/README.md#replaying-the-figures).
