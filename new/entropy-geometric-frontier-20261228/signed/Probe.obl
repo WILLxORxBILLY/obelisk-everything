@@ -1,0 +1,23 @@
+# Matched active sign and a selected visible parity. Enable the later overwrite separately.
+model Probe { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read enable = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read mask = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read before = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read want = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read skew = other(before,mask)
+read undo = other(skew,mask)
+read saved = change(enable,other(skew,want))
+read shown = other(skew,saved)
+read unshown = other(shown,saved)
+read clean = other(saved,change(enable,other(unshown,want)))
+read restored = other(unshown,mask)
+prove force(zero,0,other(before,undo),0)
+prove force(enable,1,other(shown,want),0)
+prove force(zero,0,other(before,restored),0)
+prove force(zero,0,clean,0)
+prove perp([enable,mask,shown,want,saved])
+refute covers([enable,shown,want,saved],before)
+refute covers([enable,mask,shown,want],before)
+prove derive([mask,shown,saved],before)

@@ -1,0 +1,84 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Triad.obl 93f66c062ea132e3f1d47f50b4e996bccbcf00a2ce606271bb40e35c9508fa7d
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 perp proved {'has_hidden_twins': False, 'least_twin': None}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 derive proved {'status': 'derived', 'tree_change_cost': 4}
+7 reuse proved {'status': 'reusable'}
+8 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 0f726971aaecae3218ecaa5b8da998e669f71b199b77fbc3519210ea9565a902
+'Cert_Triad.modelD_valid' depends on axioms: [propext]
+'Cert_Triad.j_0_force_checked' depends on axioms: [propext]
+'Cert_Triad.j_1_force_checked' depends on axioms: [propext]
+'Cert_Triad.j_2_force_checked' depends on axioms: [propext]
+'Cert_Triad.j_3_force_checked' depends on axioms: [propext]
+'Cert_Triad.j_4_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Triad.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Triad.j_6_derive_proved' depends on axioms: [propext]
+'Cert_Triad.j_7_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Triad.j_8_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 c3ff456d8a56b68185b7546112b940f192692395551fd8aa85f3ca81d51cc7c1
+Masks.obl 55043e8158ae769217496744d439909492465a0856c11124507c7b83b260e95c
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+7 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+8 force proved {'least_false': 0, 'least_true': 1, 'status': 'free'}
+9 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+10 perp proved {'has_hidden_twins': False, 'least_twin': None}
+11 covers refuted {'answers': [0, 1], 'collision': [0, 9], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+12 derive proved {'status': 'derived', 'tree_change_cost': 4}
+13 positive judgments and 13 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity a7734fdbfc55758fea61eac7c00c70730382abea359dcda43387f2f3aae6819a
+'Cert_Masks.j_0_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_1_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_2_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_3_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_4_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_5_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_6_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_7_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_8_force_checked' depends on axioms: [propext]
+'Cert_Masks.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Masks.j_10_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Masks.j_11_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Masks.j_12_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 53c4737e32ef76b7f2dbf03b350137b66282f777d73e877cc4fb67ddf0dce4fd
+Probe.obl 944470707fce682b4de87dca96ffe4468c2e3867af83d9dc5338a9d95570f766
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 8, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 perp proved {'has_hidden_twins': False, 'least_twin': None}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 6], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [8, 10], 'shared_record': 8, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 4}
+8 positive judgments and 8 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 2ebe58a6fddefb70264f5450ac7ce770315884f3267f8f487384c8037bedd385
+'Cert_Probe.j_0_force_checked' depends on axioms: [propext]
+'Cert_Probe.j_1_force_checked' depends on axioms: [propext]
+'Cert_Probe.j_2_force_checked' depends on axioms: [propext]
+'Cert_Probe.j_3_force_checked' depends on axioms: [propext]
+'Cert_Probe.j_4_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Probe.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Probe.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Probe.j_7_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 54c19a700e4d2410a5374e86ae0a8afb35362a3c9c11143094a4598cc0c04dcd
+Actual 4096 words: 16 cells of 256, 8 names of 512, bijective ranks and c0 reversal
+32768 signed masks, 32768 complementary hidden-triple probes and 131072 controlled reply paths passed
+Native signed mask orders [12, 9, 9, 6, 9, 6, 6, 3]
+Conditional means with denominator 21038 [-2318, -1124, -2482, -1288, -2498, -1304, -4330, -3136]
+Conditional means with denominator 21038 [-1124, -2318, -1288, -2482, -1304, -2498, -3136, -4330]
+528 conditional pair tables coincide under the two marked laws
+Witness: d 62894/73633 U 145408332/5421818689 t 55696/73633 F 0
+4096 products compared. Only difference at mask 4022 of order 9, gap 597/10519
+PASS

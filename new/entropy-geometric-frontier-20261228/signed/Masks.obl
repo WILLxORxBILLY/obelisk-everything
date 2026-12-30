@@ -1,0 +1,38 @@
+# Visible bits by increasing index and hidden parity. One means negative.
+model Masks { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read u = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read v = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read w = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read h = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read ans = other(h,other(u,other(v,w)))
+read mask0 = zero
+read signed0 = other(ans,mask0)
+read mask1 = u
+read signed1 = other(ans,mask1)
+read mask2 = v
+read signed2 = other(ans,mask2)
+read mask3 = other(u,v)
+read signed3 = other(ans,mask3)
+read mask4 = w
+read signed4 = other(ans,mask4)
+read mask5 = other(u,w)
+read signed5 = other(ans,mask5)
+read mask6 = other(v,w)
+read signed6 = other(ans,mask6)
+read mask7 = other(other(u,v),w)
+read signed7 = other(ans,mask7)
+prove force(zero,0,other(signed0,other(h,mask7)),0)
+prove force(zero,0,other(signed1,other(h,mask6)),0)
+prove force(zero,0,other(signed2,other(h,mask5)),0)
+prove force(zero,0,other(signed3,other(h,mask4)),0)
+prove force(zero,0,other(signed4,other(h,mask3)),0)
+prove force(zero,0,other(signed5,other(h,mask2)),0)
+prove force(zero,0,other(signed6,other(h,mask1)),0)
+prove force(zero,0,other(signed7,other(h,mask0)),0)
+prove force([u,v,w],0,ans,"free")
+refute covers([u,v,w],signed7)
+prove perp([signed0,signed1,signed2,signed4])
+refute covers([signed0,signed1,signed2],w)
+prove derive([signed1,signed2,signed4],signed7)
