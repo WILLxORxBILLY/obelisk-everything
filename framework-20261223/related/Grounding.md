@@ -645,6 +645,21 @@ Billy, Dec 30: "figure it out by following pure math and logic". Step 176.
 
 **Outcome.** Force: as soon as both are there. The bare frame has no chance, no choice, no schedule and no shared moment: the start fixes everything.
 
+### Run W. What does a start supply?
+
+Billy, Dec 30: "keep going". Step 180. After Run V the start is all that comes from outside.
+
+**Collision.** Two starts: x and y in one frame, u and v in another, u other to v. Different names, different meanings. Can anything tell their worlds apart?
+
+**Report.**
+1. *No.* Worlds with the same otherness among their start items are the same. [Lean: `same_graph_same_world`] So a start supplies who is other to whom, and nothing else.
+2. *Any two others start it all.* What can be made of them is a copy of the world of one x and one y. [Lean: `every_pair_starts_it_all`] So that world is inside every world where anything is made, and inside itself without end.
+3. *The least start is forced, up to names:* decision 1 asks for one comparison, so for two others.
+4. *What can not come from inside:* a second pair. [Lean: `can_not_grow`]
+5. *Sorts:* up to which world can be copied into which, there is one sort of start on one pair, two on two pairs, four on three pairs. [scan: `OneStartScan.py`]
+
+**Outcome.** Force for the least start. A larger one is supplied: a net, of one of a few sorts.
+
 ---
 
 ## Where each earlier result stands

@@ -1138,6 +1138,32 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *Known before.* A net with one more direction, where places up to 2ᵏ links apart are neighbours at level k, is a combinatorial horoball (D. Groves and J. Manning, 2008). That it is hyperbolic over every net, evenly, is their theorem, and the 2 log₂ d is theirs too; the word is M. Gromov's (1987). [works exist as named, checked against Crossref; not read here; the theorem as the other sessions give it] New here is only that the things of rounds, by descent alone, are such a space.
   - *Result.* Turned one by one, things on a net have a speed. Made all at once, they have a shape: an edge, a way in, and distances that grow only as the logarithm of the links. [Mine: the question and the argument; the doubling is the Ellis session's. The Lean and the counts are checked here. No `.obl`: the language has no word for depth or for ways]
 
+- **180. A start supplies one thing: who is other to whom among its items. The least start, one x and one y, is in every world in which anything is made, and it starts again at every two others.** Billy, Dec 30: "keep going". By step 176 nothing about the order is supplied. So the start is all that comes from outside. What is in it?
+  - *Admissible.* Things are how they were made (decision 2). The world of a start is everything that can be made of it (`From`, step 176). Two worlds are the same if their things match one to one, with making and otherness kept. A world holds a copy of another if the other goes into it in that way.
+  - *Forced: only the net of otherness counts.* If two starts have the same otherness among their items, in whatever frames, their worlds are the same (`same_graph_same_world`). *Why.* What two made things are to each other adds up from their start items (`alike_all`, no axioms). So neither names, nor meanings, nor a frame need be supplied. They come out.
+  - *Forced: and all of that net counts.* The world shows its start: the start items are the things that were not made (`start_seen`, no axioms).
+  - *Forced: no two others are special.* Take any two others in any world, start items or made late. What can be made of these two is a copy of the whole world of one x and one y (`every_pair_starts_it_all`). So that world is in every world in which anything is made. And it is in itself, once for each two others in either order, without end.
+  - *So the least start is forced, up to names.* Decision 1 says that a comparison was performed. That gives two others, and with them the world of one x and one y. Whatever holds in that world holds in a copy inside every other. More items are more supplied. [Mine]
+  - *What can not come from inside.* A world holds a copy of another just when the other's start items can be given kinds that are made in it, with the same otherness. [`holds_a_copy`: Lean, if things of one depth are at hand. That from some depth on every kind has as many things of just that depth as one likes is on paper: if m has one at depth d, each kind n other to m has more at d + 1, made of m and m + n; and m, n and m + n go round in threes. The scan sees it.] So from one x and one y come copies of every start on one pair, with any number of items. But never two pairs: there, being silent carries over among things that are other to something (`can_not_grow`). [all these: Lean, core: `checks/OneStart.lean`]
+  - *How many sorts are there?* Call two starts of one sort if each world holds a copy of the other. All 771 linked starts of two to five items (items told apart), and 836 drawn ones with six and seven: on one pair there is one sort, on two pairs two, on three pairs four. By the number of different kinds:
+
+    | pairs | sorts, by different kinds | held in |
+    |---|---|---|
+    | 1 | 3 | all |
+    | 2 | 10 | 15 and all on three pairs |
+    | 2 | 15 | all on three pairs |
+    | 3 | 21 | 28, 63 |
+    | 3 | 28 | 63 |
+    | 3 | 36 | 63 |
+    | 3 | 63 | itself |
+
+    3, 10, 15, 21 and 28 are the pairs of 3, 5, 6, 7 and 8 places: these are nets of places, as in step 156. [`checks/OneStartScan.py`; step 110 sorts starts more finely, after Brown and Humphries: there the number of items counts too]
+  - *With step 162.* One pair is the only sort in which the kinds do not become equally common, counted by depth. It is also the only one that is in all others.
+  - *Each premise removed.*
+    - *Things are not how they were made, but only what they mean.* Then the world of one x and one y is just x, y and x + y, and no copy of it is left inside.
+    - *Decision 1.* Then a start may have no two others, and nothing is made.
+    - *Silent items.* An item that is silent to all others is in the world but takes no part. The start shows it, no comparison does.
+  - *Result.* From outside comes a net: which items there are, and who is other to whom. The least that decision 1 asks is one link. What more is supplied is a choice of net, and only its sort can be told from what can be copied where. [Mine: the question, the reading, the proofs]
 - **182. The one order that things hold, a part before its whole, is a cone on a net. A part can come to be one link further on for each start item that is added, and no more.** Billy, Dec 30: "Push and keep going". The things hold one order only: "went into the making of" (step 176, and decision 3 as corrected). What does that order look like on a net?
   - *Admissible.* Any start net; links and places are those of the start. A thing made of u and v has the places of both, and its makers share a place. Each thing has two counts in itself: its size, how many start items it is made of, and its depth, how many steps of making are under it. *Supplied:* the net. No schedule is used, no shared moment, no chance, no turn. So this is about what the things hold, whatever goes when.
   - *Forced: a cone, on every net.* Let u be a part of v, however many steps down. Then no place of v is more than (size of v − size of u) links from the places of u (`cone_by_size`). Said by depth, not more than 2ᵗ − 2ˢ links, for u s deep and v t deep (`cone`).
