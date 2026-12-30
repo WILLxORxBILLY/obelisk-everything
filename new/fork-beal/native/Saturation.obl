@@ -1,0 +1,61 @@
+# All words xy.  Lexicographic order on xyzt.
+model Saturation { case [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read z = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read t = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+
+# A and B use the same intermediate product h.
+read h = change(y,z)
+read A = other(change(x,h),t)
+read B = other(change(x,other(h,t)),y)
+read C = other(change(z,other(change(x,y),t)),x)
+read D = other(change(other(one,x),change(z,t)),y)
+
+# Target indicators are probes of the witnesses, outside record formation.
+read is00 = change(other(one,x),other(one,y))
+read is01 = change(other(one,x),y)
+read is10 = change(x,other(one,y))
+read is11 = change(x,y)
+# Price witness. Each second step may reuse the first.
+prove build([x,y,z,t],[h],1)
+prove build([x,y,z,t,h],[A],1)
+prove build([x,y,z,t,h],[B],1)
+prove build([x,y,z,t],[is11],1)
+prove build([x,y,z,t,is11],[C],1)
+read zt = change(z,t)
+prove build([x,y,z,t],[zt],1)
+prove build([x,y,z,t,zt],[D],1)
+prove force(A,0,is00,"free")
+prove force(A,0,is01,"free")
+prove force(A,0,is10,"free")
+prove force(A,0,is11,"free")
+prove force(A,1,is00,"free")
+prove force(A,1,is01,"free")
+prove force(A,1,is10,"free")
+prove force(A,1,is11,"free")
+prove force(B,0,is00,"free")
+prove force(B,0,is01,0)
+prove force(B,0,is10,"free")
+prove force(B,0,is11,"free")
+prove force(B,1,is00,0)
+prove force(B,1,is01,"free")
+prove force(B,1,is10,"free")
+prove force(B,1,is11,"free")
+prove force(C,0,is00,"free")
+prove force(C,0,is01,"free")
+prove force(C,0,is10,"free")
+prove force(C,0,is11,"free")
+prove force(C,1,is00,"free")
+prove force(C,1,is01,"free")
+prove force(C,1,is10,"free")
+prove force(C,1,is11,"free")
+prove force(D,0,is00,"free")
+prove force(D,0,is01,"free")
+prove force(D,0,is10,"free")
+prove force(D,0,is11,0)
+prove force(D,1,is00,"free")
+prove force(D,1,is01,"free")
+prove force(D,1,is10,0)
+prove force(D,1,is11,"free")

@@ -23,3 +23,7 @@ done
 All three compiled with exit 0. The ANF coefficient convention in `Degree` is the parity on a coordinate face. The proof index separates these checks from the arguments by hand.
 
 * [T04](FORK-READING.md) · [Blocks.lean](Blocks.lean) · [Indexed.lean](Indexed.lean) · [Display.lean](Display.lean). [Nine](logs/Blocks.log), [thirteen](logs/Indexed.log) and [two](logs/Display.log) reports. [Std rebuild](BLOCKS.md#limits-and-replay) and [finite-set bridge](DISPLAY.md#rebuild) both passed. These complete the earlier hand argument in Lean.
+
+* [Algorithm.lean](Algorithm.lean) · [Eight reports](logs/Algorithm.log) · [Byte check and transfer](ALGORITHM.md). The pinned extract is from the later independent algorithm, with new proofs of equivalent program costs and a width gap.
+* [Fano.lean](Fano.lean) · [Eleven reports](logs/Fano.log) · [Matrix proof and full execution check](FANO.md). Compiled after Cube. Python checked all 16,384 inputs and the missing actor entry.
+* [Native replay](native/README.md) · [74 judgments and 74 reversals](native/replay.log) · [Size refinement](native/SIZE.md). The default replay and size comparisons both exited 0. Raw `certify` exited 2 on the unavailable `StandardComplexity` import. The recorded Lean exports omit that one unused import.

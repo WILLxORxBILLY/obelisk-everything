@@ -15,3 +15,7 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [December 21 source audit](PROVENANCE.md) · [Beal reading](BEAL-READING.md).
 
 [The finite-set minimum](DISPLAY.md) now has a [full row-by-row Lean proof](BLOCKS.md), including zero-length and one-bit blocks. [Fork reading](FORK-READING.md) traces the other side of the transfer and identifies the limits of the recovered claims.
+
+## Checking the actual rules
+
+[Program equivalence](ALGORITHM.md) connects the proof to the algorithm's `Build` at every paid count. [Native experiments](native/README.md) check force, construction, sharing and seven-row access. [Fano reconstruction](FANO.md) proves the seven-point obstruction from its matrix hypotheses. One test input forces the missing entry of the 21-turn actor table to be **64**. The endpoint works. A strictly earlier simultaneous snapshot does not.

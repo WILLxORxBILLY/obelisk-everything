@@ -1,0 +1,36 @@
+# Every abcd input. The record gates and the two target products are distinct.
+model Sharp { case [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read t = change(b,c)
+read td = change(t,d)
+read J = change(a,other(other(b,c),other(t,td)))
+read K = other(J,other(one,a))
+read u = change(a,b)
+read v = change(a,c)
+read is00 = change(other(one,u),other(one,v))
+read is01 = change(other(one,u),v)
+read is10 = change(u,other(one,v))
+read is11 = change(u,v)
+prove build([b,c],[t],1)
+prove build([t,d],[td],1)
+prove build([a,b,c,t,td],[J,K],1)
+prove force(J,1,is00,0)
+prove force(J,1,is01,"free")
+prove force(J,1,is10,"free")
+prove force(J,1,is11,"free")
+prove force(K,1,is00,"free")
+prove force(K,1,is01,"free")
+prove force(K,1,is10,"free")
+prove force(K,1,is11,"free")
+prove force(J,0,is00,"free")
+prove force(J,0,is01,0)
+prove force(J,0,is10,0)
+prove force(J,0,is11,"free")
+prove force(K,0,is00,"free")
+prove force(K,0,is01,0)
+prove force(K,0,is10,0)
+prove force(K,0,is11,"free")
