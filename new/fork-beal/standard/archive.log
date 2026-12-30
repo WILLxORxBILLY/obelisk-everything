@@ -1,0 +1,120 @@
+Archived witnesses at 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+Tracked files named PanelEntropy.lean []
+
+1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/StandardComplexity.lean
+SHA256 7b1b7806a58b39cd222d7d33cf8dc3445041cdd996af3e6da463e075636e87f4
+     1  import ObeliskV6.Analysis.Record.PanelCost
+     2  import Mathlib.Basic.Countable.Basic
+     3  import Mathlib.Data.Fintype.Pi
+     4  import Mathlib.Data.Fintype.Prod
+     5  import Mathlib.Data.Fintype.Option
+     6  import ForceDictionary
+   346  def ClassP : Set (Question BitString) :=
+   347    {L | ∃ (M : DTM) (c k : Nat), M.decidesInTime (polyBound c k) L}
+   348
+   349  /-- **`NP` (`ClassNP`, Cook 2000 §1 — Uniform Polynomial-Time Verifier Definition):**
+   350      `L ∈ NP` iff there exists a deterministic TM verifier `V` halting within polynomial time
+   351      `polyBound c_t k_t (|x| + |w|)` on all `(x, w)`, and a polynomial witness bound `polyBound c_w k_w`,
+   352      such that `x ∈ L ↔ ∃ w, |w| ≤ polyBound c_w k_w |x| ∧ V accepts (x, w)`. -/
+   353  def ClassNP : Set (Question BitString) :=
+   354    {L | ∃ (V : DTM) (ct kt cw kw : Nat),
+   355      (∀ x w : BitString,
+   356        w.length ≤ polyBound cw kw x.length →
+   357        V.isHalted x w (V.runSteps x w (polyBound ct kt (x.length + w.length))) = true) ∧
+   358      (∀ x : BitString,
+   359        L x = true ↔
+   360          ∃ w : BitString,
+   361            w.length ≤ polyBound cw kw x.length ∧
+   362            V.isAccept (V.runSteps x w (polyBound ct kt (x.length + w.length))).state = true)}
+  1278  def InFP (f : BitString → BitString) : Prop :=
+  1279    (∃ cf kf : Nat, ∀ x : BitString, (f x).length ≤ polyBound cf kf x.length) ∧
+  1280    (∀ B ∈ ClassP, (fun x => B (f x)) ∈ ClassP)
+  1281
+  1282  /-- Standard Karp polynomial-time many-one reduction `L₁ ≤ₘᵖ L₂`. -/
+  1283  def KarpReduces (L₁ L₂ : Question BitString) : Prop :=
+  1284    ∃ f : BitString → BitString, InFP f ∧ ∀ x : BitString, L₁ x = L₂ (f x)
+  1331  def NPHard (L : Question BitString) : Prop :=
+  1332    ∀ A ∈ ClassNP, KarpReduces A L
+  1333
+  1334  def NPComplete (L : Question BitString) : Prop :=
+  1335    L ∈ ClassNP ∧ NPHard L
+  1456  theorem ClassP_eq_ClassNP_iff_panel_entropy_zero
+  1457      {L₀ : Question BitString} (hNPC : NPComplete L₀)
+  1458      {panel : Nat → List ↥ClassP} (hExh : Asymptotic.Exhausts panel) :
+  1459      ClassP = ClassNP ↔ ∃ m : Nat, Asymptotic.E (panel m) L₀ = 0 := by
+  1460    rw [← np_complete_in_P_iff_P_eq_NP hNPC, Asymptotic.finite_iff_zero hExh L₀,
+  1461      ClassP_eq_double_annihilator]
+
+1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/StandardComplexity.log
+SHA256 800d7c190422a330efa19533ae045ce899fc7a8b9a0d9bbe1935c8360c0ab334
+    17  'ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_panel_entropy_zero' depends on axioms: [propext,
+    18   Classical.choice,
+    19   Quot.sound]
+
+4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/PanelCost.lean
+SHA256 37c17fafe0d8f14e6963315f356f0cca99962454ea16f1a088b248f4524aae6c
+     1  import Obelisk.Readings.OneOther
+     2  import ObeliskV6.Analysis.Record.PanelEntropy
+     3  import ObeliskV6.Analysis.Information.SignCircuitCut
+    44  theorem decoder (Q : Encoder n w) (f : Question (Input n)) :
+    45      Asymptotic.E (panel Q) f = 0 ↔ exactRead Q f := by
+    46    rw [Asymptotic.zero_iff,Obelisk.recovery_iff_constant_on_fibres]
+    47    have rows (x y : Input n) :
+    48        Asymptotic.row (panel Q) x = Asymptotic.row (panel Q) y ↔ read Q x = read Q y := by
+    49      rw [Asymptotic.row_eq]
+    84  theorem minimum (s : ℕ) (hw : 0 < w) (f : Question (Input n)) :
+    85      IsLeast (scores s w f) (if s < J w f then 1 else 0) := by
+    86    have bit (Q : Encoder n w) : Asymptotic.E (panel Q) f = 0 ∨
+    87        Asymptotic.E (panel Q) f = 1 := by unfold Asymptotic.E; split <;> simp
+
+4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/WALL.md
+SHA256 10afa12f79f00555c0b2d3a5031e760bc1170d60d0565c516fcbd619dfe1a803
+131684  ### ObeliskV6.Analysis.Record.PanelEntropy
+131685  `ObeliskV6/Analysis/Record/PanelEntropy.lean`
+131686  Definitions locked: `row`, `posterior`, `conditional`, `attainable`, `E`.
+131687  - `Asymptotic.row_eq` (axioms: propext, Quot.sound)
+131688
+131689    ```lean
+131690    Asymptotic.row_eq {X : Type} {S : Set (Perp.Question X)} (L : List (↑S : Type)) (x y : X) :
+131691      Asymptotic.row L x = Asymptotic.row L y ↔ ∀ q ∈ L, (↑q : Perp.Question X) x = (↑q : Perp.Question X) y
+131692    ```
+131693  - `Asymptotic.pair_bits` (axioms: propext, Classical.choice, Quot.sound)
+131694
+131695    ```lean
+131696    Asymptotic.pair_bits {X : Type} {S : Set (Perp.Question X)} (L : List (↑S : Type)) (b : Perp.Question X) {x y : X}
+131697      (h : b x ≠ b y) : Asymptotic.conditional L b x y = if Asymptotic.row L x = Asymptotic.row L y then 1 else 0
+131698    ```
+131699  - `Asymptotic.maximum` (axioms: propext, Classical.choice, Quot.sound)
+131700
+131701    ```lean
+131702    Asymptotic.maximum {X : Type} {S : Set (Perp.Question X)} (L : List (↑S : Type)) (b : Perp.Question X) :
+131703      IsGreatest (Asymptotic.attainable L b) (Asymptotic.E L b)
+131704    ```
+131705  - `Asymptotic.zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+131706
+131707    ```lean
+131708    Asymptotic.zero_iff {X : Type} {S : Set (Perp.Question X)} (L : List (↑S : Type)) (b : Perp.Question X) :
+131709      Asymptotic.E L b = 0 ↔
+131710        ∃ (decode : { y : List Bool // ∃ (x : X), Asymptotic.row L x = y } → Bool),
+131711          ∀ (x : X), decode ⟨Asymptotic.row L x, ⋯⟩ = b x
+131712    ```
+131713  - `Asymptotic.escapes_iff` (axioms: propext, Classical.choice, Quot.sound)
+131714
+131715    ```lean
+131716    Asymptotic.escapes_iff {X : Type} {S : Set (Perp.Question X)} {panel : ℕ → List (↑S : Type)}
+131717      (he : Asymptotic.Exhausts panel) (b : Perp.Question X) :
+131718      (∀ (n : ℕ), Asymptotic.E (panel n) b = 1) ↔ ∃ d ∈ Asymptotic.annihilator S, ∀ (n : ℕ), b (d n).1 ≠ b (d n).2
+131719    ```
+131720  - `Asymptotic.finite_iff_zero` (axioms: propext, Classical.choice, Quot.sound)
+131721
+131722    ```lean
+131723    Asymptotic.finite_iff_zero {X : Type} {S : Set (Perp.Question X)} {panel : ℕ → List (↑S : Type)}
+131724      (he : Asymptotic.Exhausts panel) (b : Perp.Question X) :
+131725      (∃ (n : ℕ), Asymptotic.E (panel n) b = 0) ↔ b ∈ Asymptotic.double S
+131726    ```
+
+3-studies/memory-and-records/earlier/minimum-recovery/asymptotic/Asymptotic.lean
+SHA256 45d690c5ebf637e4c870f89da6b837eec43059cd136bf2e50a310400d30d8eba
+    45  /-- A schedule lists finite panels, eventually including each given question forever. -/
+    46  def Exhausts (panel : ℕ → List S) :=
+    47    ∀ q : S, ∃ N, ∀ n ≥ N, q ∈ panel n

@@ -1,0 +1,90 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+source 5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d
+INDEPENDENT REPLAY. PanelCost import replaced by new PanelReplay.
+StandardComplexity.lean SHA256 7b1b7806a58b39cd222d7d33cf8dc3445041cdd996af3e6da463e075636e87f4
+Unchanged lines 2 to EOF SHA256 5a0d2c0ac82659a4882dbc92e51c2f11f812c990ffa34d12f006e7eec7fc6adb
+Original lines 1456-1461
+theorem ClassP_eq_ClassNP_iff_panel_entropy_zero
+    {L₀ : Question BitString} (hNPC : NPComplete L₀)
+    {panel : Nat → List ↥ClassP} (hExh : Asymptotic.Exhausts panel) :
+    ClassP = ClassNP ↔ ∃ m : Nat, Asymptotic.E (panel m) L₀ = 0 := by
+  rw [← np_complete_in_P_iff_P_eq_NP hNPC, Asymptotic.finite_iff_zero hExh L₀,
+    ClassP_eq_double_annihilator]
+lean -j2 -DwarningAsError=true Obelisk/Recovery.lean SHA256 7596cfaa27edf380c6372fd710030b8bda5627ea85ca3b1c3e47ca382ac57d41
+lean -j2 -DwarningAsError=true Cohen.lean SHA256 faa75a7a377ae4c992abc0015d502403b7ef4cdf66b990d8cf2b1c88809a0e0b
+lean -j2 -DwarningAsError=true Perp.lean SHA256 35f7c20309a356e51c0cf1dea2443d9de88f79350d8aac5097e053cf3cb19272
+lean -j2 -DwarningAsError=true ObeliskV6/Forms/HarmonicQuadruple.lean SHA256 45820183d51a6d95bcccd2d9af89064af271a84cec5086014c5ae5d52c7e6116
+lean -j2 -DwarningAsError=true ObeliskV6/Forms/BinaryForm.lean SHA256 196308eb6dcd73c4a6430d0c280f6e41774ba5e63fadee08ce359fffeb95e25e
+lean -j2 -DwarningAsError=true ObeliskV6/Forms/Traceless.lean SHA256 2fe1d3d1a3ae3145cca23fac8fc927ff92b2fdb9da3171f1965b0e6f9cb2de41
+lean -j2 -DwarningAsError=true ObeliskV6/Forms/SharedPort.lean SHA256 32633f421a0bec76f3e6ab0a47332f4cee55838d386f67acf290064369153d9e
+lean -j2 -DwarningAsError=true ObeliskV6/Forms/PortCrossRatio.lean SHA256 18c8aa349e6131a4d2ea6397e8b77a65f72d63928a718eaa80b64bbe8b4401b6
+lean -j2 -DwarningAsError=true Obelisk/Primitives.lean SHA256 7bcdaf759718b27d5813f75bc4fb4ccb9b5c6be0a9db620fd20ebb91d3c2959c
+lean -j2 -DwarningAsError=true Obelisk/ThreeOrders.lean SHA256 93323205ed72204ebbacd6ede0a31b08beb6334d30344841fb4d7c1ee93f6383
+lean -j2 -DwarningAsError=true Obelisk/Geometry.lean SHA256 fe573885f1ec377603b795cf775c4a7ce7bb89eba5576a15da3c1f4b93aff5f0
+lean -j2 -DwarningAsError=true Obelisk/SwapFields.lean SHA256 015c3c9150d79520bc2289ef0a0ae087f29889a3e96ea269e91eb349b848c3f9
+lean -j2 -DwarningAsError=true Obelisk/Readings/PermanentCone.lean SHA256 63fc4c66cae165b8470470fe6b32dd7a3ab405257385f124e343b60eaf51a89f
+lean -j2 -DwarningAsError=true Obelisk/Readings/MatrixChart.lean SHA256 0bff7eb4a039eb9343882103dfbbda9bcd72520c3a43966580a3bd777a926c96
+lean -j2 -DwarningAsError=true Obelisk/DomainBoundary.lean SHA256 0faa5f4fd7938b1e21a74682b952d460ee47549b93307a1223057115737b18d1
+lean -j2 -DwarningAsError=true Obelisk/Contraction.lean SHA256 00c692d21b957d52f29862e8a76125f44cff724d01b13182dd96d2ee11f7e662
+lean -j2 -DwarningAsError=true Obelisk/SlopeFamily.lean SHA256 114067f0af18ddbe522fee2a20dac7c8aae427e89c18ee4a83102195bf241141
+lean -j2 -DwarningAsError=true Obelisk/ScaleGauge.lean SHA256 3e494fb6ed1e0fa36e16ef9097a8235b7fbcb92d2e14a87af757ce04fd892ca5
+lean -j2 -DwarningAsError=true ObeliskV6/Bridges/FormBoundary.lean SHA256 c875acdfec8a832d374002d3484f24c84a3615b596c00548fbb012c5d03013a2
+lean -j2 -DwarningAsError=true Other.lean SHA256 9875ec5148e6ee72d5866435d08d28ee2b8269e081ac7a11231d18453d6c7215
+lean -j2 -DwarningAsError=true Calculus.lean SHA256 2d023854d73a61e02af0acef65179d64fa59e69513a6e1bac6f5c30b12e80bb5
+lean -j2 -DwarningAsError=true Asymptotic.lean SHA256 45d690c5ebf637e4c870f89da6b837eec43059cd136bf2e50a310400d30d8eba
+lean -j2 -DwarningAsError=true PanelReplay.lean SHA256 39fe6dc25c0eb705b70d570dd07157e56de7441c1ba10e33ab689abe39c5201d
+'Asymptotic.row_eq' depends on axioms: [propext, Quot.sound]
+'Asymptotic.one_iff_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymptotic.zero_iff_determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymptotic.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymptotic.unique_binary_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymptotic.finite_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymptotic.escapes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true Obelisk/ExteriorField.lean SHA256 e5ee80835b69104874055dedc3f30037750680bcf73a3fbafeb64b156ec55001
+lean -j2 -DwarningAsError=true Obelisk/Distinctions.lean SHA256 32fe03c5a719e87c19bfd5b8cf6641eaefb90f009125c95ae7435a6dcd343970
+lean -j2 -DwarningAsError=true Obelisk/SharedPorts.lean SHA256 de1fdf554789622e911b2124339ebba24c576ba75805265220f60de0a6061b5a
+lean -j2 -DwarningAsError=true Obelisk/Readings/Games/TwoPort.lean SHA256 1202bdb274dfa278bcf7f59d42227e8883ad776b9e2d25caed963375fe7ada55
+lean -j2 -DwarningAsError=true Obelisk/Readings/Games/PortGraph.lean SHA256 9f762b3cc4426308d0e56a666a24aa2e13eaba00bec00de5279b7db74840a9bb
+lean -j2 -DwarningAsError=true Obelisk/Pairs.lean SHA256 3639d16ef21ad3755b8e89b00b9760e734144033015d25d1882947a0b27611e5
+lean -j2 -DwarningAsError=true Obelisk/EndpointKernel.lean SHA256 ee181241ab9dad8235b3090b10cfdc0d6f11606cd05af891cf16298a9024bd41
+lean -j2 -DwarningAsError=true Obelisk/Readings/Games/Tables.lean SHA256 5a4677c1b882e117c98705ddceb40da1b2c1fbb0a6b1d1a204b26a7f631cbcc7
+lean -j2 -DwarningAsError=true Obelisk/Readings/Games/Split.lean SHA256 7064ab9a1bbd0142b1dee0f087738bd5bb143fc6bfa883ec17bb3f4c8b6739ed
+lean -j2 -DwarningAsError=true Obelisk/Readings/Games/Triangle.lean SHA256 edd020d03ca9b45a36b3f124dfdf9c334eaa2f9a295724cc8a8315901ad859ee
+lean -j2 -DwarningAsError=true Fundamental.lean SHA256 d924f31d8fcfead8f52fd8890735385abda03b9aa98ba73fa7931f3d200d9c3a
+lean -j2 -DwarningAsError=true UnifiedDots.lean SHA256 94522d3bd028829fd0fd6f3340303da1453037c798c52a545884c5825fcf0789
+lean -j2 -DwarningAsError=true ForceDictionary.lean SHA256 789d0f78088f1b7b0fca42e1c30d382419e8639b8db692d2bcb062f846b590ee
+lean -j2 -DwarningAsError=true StandardReplay.lean SHA256 1aec7cbb72ee3943cd6b2fc5a4dbe12357241589cc00e65ac7c24b880d935bc0
+'ObeliskStandardComplexity.DTIME_subset_DSPACE' depends on axioms: [propext, Quot.sound]
+'ObeliskStandardComplexity.ClassP_subset_ClassPSPACE' depends on axioms: [propext, Quot.sound]
+'ObeliskStandardComplexity.ClassP_subset_ClassPpoly' depends on axioms: [propext]
+'ObeliskStandardComplexity.ClassP_subset_ClassNP' depends on axioms: [propext]
+'ObeliskStandardComplexity.ClassP_subset_ClassCoNP' depends on axioms: [propext]
+'ObeliskStandardComplexity.derives_closed_ClassP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.karp_closed_ClassP' depends on axioms: [propext, Quot.sound]
+'ObeliskStandardComplexity.np_complete_in_P_iff_P_eq_NP' depends on axioms: [propext, Quot.sound]
+'ObeliskStandardComplexity.exists_exhausting_P_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.ClassP_eq_double_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_annihilators_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskStandardComplexity.ClassP_ne_ClassNP_iff_orthogonal_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskStandardComplexity.ClassP_eq_ClassNP_iff_panel_entropy_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskStandardComplexity.NonuniformZeroGate_subset_ClassPpoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskStandardComplexity.nonuniform_zero_gate_not_exhaustible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskStandardComplexity.ClassPpoly_not_exhaustible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.parityDTM_decides_evenOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.evenOnes_in_ClassP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObeliskStandardComplexity.evenOnes_orth_padEvenPairs' depends on axioms: [propext, Quot.sound]
+lean -j2 -DwarningAsError=true AllPanels.lean SHA256 21550c205148b9214f94912867c8a8555e3bc1d7e15a00e593bded239331d5fd
+'ForkBealReplay.not_in_P_iff_all_panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkBealReplay.separation_iff_opposite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0. 38 compiled modules and 0 trusted cached dependencies with matching sources.

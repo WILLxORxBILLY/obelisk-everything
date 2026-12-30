@@ -27,3 +27,7 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 ## One record already excludes the cheaper program
 
 [Translation rank](RANK.md) bounds all Boolean decodings of a shared panel. On eight inputs, [balanced panels](polar/README.md) match all four record sizes and indicator degrees. At record 11, the sixth-order parities form a matrix of rank eight for one panel, above the sharp one-change ceiling of six. The example needs precisely two changes.
+
+## What separates the selector theorem from the uniform claim
+
+[Selector and rigidity](SELECTOR.md) recovers the original hypotheses and extends the argument to unequal block sizes. [The gap](GAP.md) gives the exact finite-stage condition for one fixed record. In a sharp abstract counterexample every proper subset of words can be hidden together infinitely often, yet the whole cube fails. This isolates the need for a promise-specific argument. [Independent archive replay](standard/README.md) checks the one-bit characterization with a reconstructed binary score.
