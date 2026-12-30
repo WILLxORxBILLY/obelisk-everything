@@ -1,0 +1,97 @@
+<section class="r9" id="fibre9">
+<small>09.1 &nbsp; / &nbsp; Trace fibres · operational theorem</small>
+<h1>What survives when the history is erased?</h1>
+<p>Five histories in the binary plane take exactly the same input, 2, to exactly the same output, 1. All other starts fail. A terminal test of this effect sees one answer. An apparatus that computed it reversibly has to keep more.</p>
+<div class="run">
+<div><small>Possible spellings</small><strong>5 histories</strong><span>Four effective calls apiece</span></div>
+<div><small>Current effect and date</small><strong>1 label</strong><span>Every surrounding feasibility test agrees</span></div>
+<div><small>Reversible realization</small><strong>2 slots in this label</strong><span>One lost predecessor bit remains physical</span></div>
+</div>
+<div class="pair">
+<article class="card"><h3>Follow one history from input 2</h3><div id="trace9"></div>
+<label class="row">Selected history <select id="pick9"></select></label>
+<label class="row">Observer <select id="eye9"><option>Final effect</option><option selected>Predecessor at call 3</option><option>Complete spelling</option></select></label>
+<div class="readout" id="route9"></div></article>
+<article class="card"><h3>Which pairs must remain distinct?</h3><div id="conflict9"></div>
+<p>Each red line joins two histories whose earlier effects differ before a common final call. The two colors give a minimum slot assignment inside this label.</p>
+<div class="readout r9note" id="edge9"></div></article>
+</div>
+<article class="card r9strip"><div><h3>From a permitted question to a price</h3>
+<p>Choose a proof step. The diagram separates the actual controls from the statistics of a supplied experiment.</p>
+<label class="row">Step <select id="step9"><option>Legal words</option><option>Effect and date</option><option>Answer menu</option><option>Game value</option><option selected>Reversible slots</option><option>Signed cost</option></select></label>
+<div class="readout" id="rule9"></div></div><div id="logic9"></div></article>
+</section>
+<section class="r9" id="cost9"><small>09.2 &nbsp; / &nbsp; Exact enumeration · all feasible prefixes</small>
+<h2>How much should the register remember?</h2>
+<p>Choose an endpoint relation for a singleton origin. Compare a spelling index inside that one fibre with the persistent space needed to maintain all feasible effects. The latter covers every possible start and every permitted stop.</p>
+<div class="run">
+<div><small>Histories in the chosen fibre</small><strong id="mult9"></strong><span id="numTag9"></span></div>
+<div><small>Exact spelling index</small><strong id="bits9"></strong><span>Given the complete effect and date</span></div>
+<div><small>Private slots per displayed tag</small><strong id="peak9"></strong><span>Uniform maximum over all dates so far</span></div>
+</div>
+<div class="pair">
+<article class="card"><h3>Size by endpoint relation</h3><div id="ends9"></div>
+<label class="row">Profile rank <select id="rank9"><option>4</option><option>6</option></select></label>
+<label class="row">Calls <input id="t9" type="range" min="6" max="12" value="8"><output id="date9"></output></label>
+<label class="row">Endpoint <select id="kind9"><option value="silent">Other silent</option><option value="hit">Hit</option><option value="same">Return</option></select></label>
+<div class="readout" id="endmsg9"></div></article>
+<article class="card"><h3>Continual memory through each date</h3>
+<div id="trend9"></div><p>Vertical values are log₂ dimension. The two effect curves almost coincide. The archive uses one state per legal prefix.</p>
+<div class="readout" id="trendmsg9"></div>
+<details><summary>Exact sector sizes at this date</summary><pre id="byrank9"></pre></details></article>
+</div>
+</section>
+<section class="r9" id="game9"><small>09.3 &nbsp; / &nbsp; A matched primal and adversarial game</small>
+<h2>One binary question, chosen after encoding</h2>
+<p>The question can be any subset of the fibre. All cases share one encoder. The common seed selects a partition before either input arrives and both sites can use it. Its storage is excluded only in the shared-code experiment.</p>
+<label class="row">Exact game <select id="panel9"></select></label>
+<div class="pair">
+<article class="card"><h3>Error for the same message budget</h3><div id="prices9"></div>
+<div class="readout" id="score9"></div><p>The last two bars ask for the entire history. For that game, a quantum message matches the shared classical code without the shared flag.</p></article>
+<article class="card"><h3>Why larger groups cannot beat the code</h3><div id="lower9"></div>
+<p>Cost per merge against the certified adversary. The green columns touch the optimum. From size 15 upward, sampling a 15-member subblock proves the lower bound for all remaining sizes.</p>
+<div class="readout" id="odds9"></div></article>
+</div>
+<article class="card r9strip"><div><h3>Build a single code before play</h3><p>The device first chooses one of the integer partitions and permutes the names. Weights count each block of size b as b − 1 merges.</p>
+<label class="row">Partition <select id="shape9"></select></label><div class="readout" id="shapeMsg9"></div></div><div id="weights9"></div></article>
+<details><summary>Inspect the exact certificate and rational game weights</summary><pre id="rational9"></pre></details>
+</section>
+<section class="r9" id="toggle9"><small>09.4 &nbsp; / &nbsp; Reusable quantum and classical action</small>
+<h2>One working bit through any number of toggles</h2>
+<p>Each named call flips the bit only for its own history. The device releases one answer at the end. A pair of histories fits in one charged qubit summand with worst error (1 − 1/√2)/2. The Pauli operations may be repeated indefinitely.</p>
+<div class="pair">
+<article class="card"><h3>One block in the X–Z plane</h3><div id="sphere9"></div>
+<label class="row">Loaded history <select id="basis9"><option>First · X</option><option>Second · Z</option></select></label>
+<div class="row"><button id="first9">Toggle first</button><button id="second9">Toggle second</button><button id="clear9">Reset demo</button></div>
+<div class="readout" id="state9"></div></article>
+<article class="card"><h3>Dimension for independent toggles</h3>
+<div id="bands9"></div>
+<label class="row">Histories <input id="cases9" type="range" min="2" max="32" value="12"><output id="casesV9"></output></label>
+<label class="row">Allowed error <input id="err9" type="range" min="0" max="49" value="16"><output id="errV9"></output></label>
+<div class="readout" id="toggleMsg9"></div><p>The shaded area is unresolved by these bounds. The panels count the whole register, including the running bit.</p></article>
+</div></section>
+<section class="r9" id="fork9"><small>09.5 &nbsp; / &nbsp; Signed compression and entropy</small>
+<h2>From a missed sign to the price of observation</h2>
+<p>Take the common-suffix pair 1112 and 1222. The final map is identical. Only the first predecessor admits start 3. Choose the mass of that history, or compare a display that cannot see this distinction.</p>
+<div class="pair">
+<article class="card"><h3>Loss for one signed question</h3><div id="loss9"></div>
+<label class="row">First mass <input id="mass9" type="range" min="0" max="100" value="50"><output id="massV9"></output></label>
+<label class="row">Question <select id="ask9"><option>Predecessor survival</option><option>Final survival</option></select></label><div class="readout" id="residual9"></div></article>
+<article class="card"><h3>The same fixed sign, different temporal demands</h3>
+<div id="phase9"></div><label class="row">Phase <input id="lag9" type="range" min="0" max="511" value="0"><output id="lagV9"></output></label>
+<div class="readout" id="lagMsg9"></div>
+<p>The 512 signs are the actual Entropy 23 orbit. Its incidence shift span has binary dimension 265. Loading the prescribed chart costs 258 shared products under Entropy 24’s separate contract.</p></article>
+</div></section>
+<section class="r9" id="clock9"><small>09.6 &nbsp; / &nbsp; Growth inside one full effect</small>
+<h2>What changes when the exterior keeps a record?</h2>
+<p>The header takes only profile 1 back to 1. Each further data block preserves this very same partial action. Choosing which block to enact can leave a record outside that effect.</p>
+<div class="pair">
+<article class="card"><h3>Actual guarded letters in rank four</h3><div id="letters9"></div>
+<label class="row">Data bit <select id="data9"><option value="0">0</option><option value="1">1</option></select></label>
+<label class="row">Call <input id="pos9" type="range" min="0" max="12" value="8"><output id="posV9"></output></label>
+<div class="readout" id="actorMsg9"></div></article>
+<article class="card"><h3>Archive bits versus completed blocks</h3><div id="stages9"></div>
+<label class="row">Blocks <input id="block9" type="range" min="1" max="256" value="64"><output id="blocksV9"></output></label>
+<div class="readout" id="growth9"></div><p>The sparse schedule allows choices only at designated blocks. The separate fixed-graph theorem uses interior tolerance and promised stops. Its power curves use asymptotic orders.</p></article>
+</div><p style="margin-top:18px">Continue to <a href="#power8">all rational powers</a> · <a href="#bridge8">dictionary and strategic compiler</a> · <a href="#experiment">Bloch experiment</a> · <a href="#scale7">precision benchmark</a> · <a href="#limit8">released outcomes</a>.</p>
+</section>
