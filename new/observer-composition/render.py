@@ -39,9 +39,34 @@ with sync_playwright() as browser_api:
     for m in range(2,13):
         actual=page.evaluate("m=>{$('period').value=m;phase=0;clock();for(let i=0;i<m;i++)$('tick').click();return [phase,$('clock').children.length,$('law').rows[0].cells[1].textContent]}",m)
         assert actual==[0,m,str(m-2)]
+    for j in range(12):
+        page.locator('#clearD').click()
+        for _ in range(4):
+            if page.locator('#probe').is_disabled():break
+            page.locator('#probe').click()
+        assert page.locator('#answer').inner_text().startswith(f'Identified design {j+1} in ')
+        assert page.evaluate('remaining.length')==1
+        page.locator('#nextD').click()
+    print('12 designs decoded correctly')
     with page.expect_download() as pending:
         page.locator('#save').click()
-    assert json.loads(pending.value.path().read_bytes())==dict(data=json.loads(Path('evidence/data.json').read_bytes()),clocks=json.loads(Path('evidence/delays.json').read_bytes()))
+    assert json.loads(pending.value.path().read_bytes())==dict(shared=json.loads(Path("evidence/shared.json").read_bytes()),tri=json.loads(Path("evidence/triangles.json").read_bytes()),data=json.loads(Path('evidence/data.json').read_bytes()),clocks=json.loads(Path('evidence/delays.json').read_bytes()))
     assert not errors,errors
     print('24 scales, 11 clock cycles and download bytes parsed OK')
+    page.locator('#options button').nth(2).click()
+    for _ in range(4):
+        if page.locator('#probe').is_enabled():page.locator('#probe').click()
+    for mode in [1,2,0]:
+        page.locator('#prefixes button').nth(mode).click()
+        for n in range(1,10):
+            page.evaluate("n=>{$('budget').value=n;reuse()}",n)
+            assert page.locator('#triples .used').count()==n
+            assert page.locator('#dist').inner_text()==('16/375' if mode==0 and n==9 else '0')
+    assert page.locator('#families line').count()==60
+    print("Three reuse rules x nine budgets and twelve cycles OK")
+    for w in [1360,375]:
+        page.set_viewport_size({'width':w,'height':975})
+        for key,selector in [('triangles','#surface'),('shared','#shared')]:
+            page.locator(selector).screenshot(path=f'evidence/{key}-{w}.png')
+    assert not errors,errors
     br.close()

@@ -1,10 +1,16 @@
 # Five positions, one reader
 
-[Interactive explorer](index.html) · [Source map](MAP.md) · [Journal](JOURNAL.md) · [Verification](CHECKS.md)
+[Interactive explorer](index.html) · [Source map](MAP.md) · [Living journal](JOURNAL.md) · [Verification](CHECKS.md)
 
-Download the HTML and open it locally. Both data sets are embedded. Start at −1/4, then choose +1/4. The measured defect stays 15/16 while the possibility of a passive classical register changes.
+**Two complete tables can hide a distinction that nine individual signs reveal.** In the explorer go to Reuse. Drop from nine calls to eight, then change how the supplier reuses a turn. The same pair laws survive every change. The difference appears only in correlations across three independent preparations with a common hidden record. Download the HTML and open locally. The data and graphics are embedded.
 
-* [01 · The price of leaving the observer unchanged](REPORT-01.md) gives the exact classical orbit cost, the quantum interval and five-position dimension theorem, and a reversible writing control. The memory gap is a consequence of the access rules.
-* [02 · When the initial seed budget can be removed](REPORT-02.md) gives a finite test for arbitrary waiting in a strongly connected deterministic prelude followed by finite stochastic tests and optional deterministic tails. The general regular-guard problem is open here.
+* [01 · The price of leaving the observer unchanged](REPORT-01.md) derives exact passive orbit costs, a five-position quantum dimension bound and a reversible writing control. Change −1/4 to +1/4 in the explorer. Every scalar defect stays fixed while the existence of a passive realization changes.
+* [02 · When the initial seed budget can be removed](REPORT-02.md) gives a finite test for arbitrary recurrent deterministic waiting, followed by finite stochastic tests and optional deterministic tails. Section F contrasts the new Hidden Return impossibility theorem for the general case.
+* [03 · The surface encoded by a minimum preparation](REPORT-03.md) derives the twelve labeled triangulations of the real projective plane from the extreme five-position pair law and a ten-atom minimum. Try recovering one by adaptive triple expectations.
+* [04 · A forgotten turn becomes visible on the third preparation](REPORT-04.md) gives the sharp nine-call test. Its converse drops the geometry and minimum-size assumptions. Under conditional independent identical preparation of passive tables, exact data force the hidden mixture and predict all further uses.
 
-![Five positions, one reader. Static desktop view](evidence/view-1440.png)
+![Three preparations and a shared turn](evidence/shared-1360.png)
+
+![Triangles and the adaptive identification experiment](evidence/triangles-1360.png)
+
+[Full static view](evidence/view-1440.png) · [Mobile](evidence/view-375.png) · [Native probes](Five.obl) · [Lean](Five.lean)

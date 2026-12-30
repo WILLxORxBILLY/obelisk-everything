@@ -44,8 +44,18 @@ footer{border-top:1px solid var(--line);margin:30px 0;padding-top:18px}
 #clock{display:flex;gap:5px;margin:14px 0;flex-wrap:wrap}#clock span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:38px;height:38px}#clock .lit{background:var(--g);color:white}
 @media(max-width:910px){.layout{grid-template-columns:1fr}.hero{display:grid;grid-template-columns:1fr 1fr 1fr;padding:15px;gap:12px}.hero>div:first-child{grid-column:1/-1}.hero .metric{border:0;padding:0}.card{padding:18px}.intro p{font-size:16px}.hero .cap{font-size:10px}#network{height:auto;max-height:275px}}
 @media(max-width:520px){.hero .large{font-size:23px}.hero{padding:13px;gap:8px}.hero button{font-size:13px;padding:9px}.hero .row{gap:5px}.cap{font-size:11px}nav{gap:10px}.figure{grid-template-columns:1.1fr 1fr;gap:10px}.stat strong{font-size:23px}.stat{font-size:13px}h2{font-size:27px}.card{padding:13px}.keys button{min-width:38px;padding:9px}.eyebrow{font-size:11px}header{gap:6px}.panel{margin-top:17px}td,th{font-size:14px}}
+
+#triples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0}
+#triples div{text-align:center;display:flex;align-items:center;justify-content:space-around;gap:3px}
+#triples b{width:clamp(22px,6vw,38px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#edf0ec;color:#5a6763}
+#triples .used{background:#006f65;color:white}
+#prefixes{justify-content:start;gap:6px}
+#families{height:auto;width:100%;margin:7px 0}
+#means{margin-bottom:15px}
+#means td{font:600 20px Georgia,serif}
+@media(max-width:520px){#triples{gap:7px}#prefixes button{padding:8px}}
 </style>
-<header><div class="eyebrow">OBELISK &nbsp; / &nbsp; OBSERVER COMPOSITION &nbsp; 01–02</div><nav><a href="#scale">Scale</a><a href="#delay">Clock</a><a href="#" id="save">↓ Exact data</a></nav></header>
+<header><div class="eyebrow">OBELISK &nbsp; / &nbsp; OBSERVER COMPOSITION &nbsp; 01–04</div><nav><a href="#surface">Triangles</a><a href="#shared">Reuse</a><a href="#scale">Scale</a><a href="#delay">Clock</a><a href="#" id="save">↓ Exact data</a></nav></header>
 <main>
 <div class="intro"><h1>Five positions, one reader</h1>
 <p>Read a sign, move, then read again. Can a single table explain every pair of answers? Reverse the correlation to see what a measurement of the lost information misses.</p></div>
@@ -72,8 +82,48 @@ footer{border-top:1px solid var(--line);margin:30px 0;padding-top:18px}
 <p class="fine">Filled dots are exact endpoint costs. The blue line is quantum dimension. A reader that writes a reversible mark needs 10 to 14 classical states for r below 1/2.</p>
 </article>
 </section>
+<section id="surface" class="panel">
+<div class="kicker">03 &nbsp; / &nbsp; The minimum preparation at r = −1/5</div>
+<h2>Ten triangles hide a projective plane</h2>
+<div class="layout">
+<article class="card">
+<p>Each initial table has five signs. Add a sixth sign so their sum is zero. Each table now has three pluses. Draw a triangle through those three vertices.</p>
+<div class="row"><button id="prevD">← Previous</button><strong id="numberD"></strong><button id="nextD">Next →</button></div>
+<svg id="strip" viewBox="0 0 530 267" style="width:100%" role="img" aria-label="Five triangles forming a disk and five more forming an opened Möbius strip"></svg>
+<div class="fine">Join the two dotted ends by matching their numbers. The twist makes a Möbius band. Its boundary runs through the same five edges as the disk. Glue those edges to close the surface.</div>
+</article>
+<article class="card">
+<h3>Which preparation was used?</h3>
+<p>The twelve designs agree on every pair. A third passive read lets you ask for the mean product of three signs. Follow the measured sign at each step to identify a design.</p>
+<div class="row"><button id="probe">Ask first triple</button><button id="clearD">Start over</button></div>
+<table style="margin:13px 0"><thead><tr><th>Read positions</th><th>Mean</th><th>Left</th></tr></thead><tbody id="tree"></tbody></table>
+<div id="answer" class="hint" aria-live="polite"></div><p class="fine">These are exact averages, each requiring a law across preparations. Four adaptive questions suffice. Every fixed choice of four leaves a tie.</p>
+</article>
+</div>
+</section>
+<section class="panel" id="shared">
+<div class="kicker">04 &nbsp; / &nbsp; Three preparations under hidden turns</div>
+<h2>What survives a forgotten turn?</h2>
+<div class="layout">
+<article class="card">
+<h3>Two families of six</h3>
+<p>Each cycle marks the edges that form triangles with vertex 5. Even turns move between designs in the same row. Reversing all signs takes you to the other row.</p>
+<svg id="families" viewBox="0 0 528 221" role="img" aria-label="Six cycles from the pentagon family and their six complementary cycles on fixed vertex positions"></svg>
+<p class="fine">All twelve designs have identical pair data. For a shared uniform even turn, the two families even agree on the full distribution of two tables.</p>
+</article>
+<article class="card">
+<h3>Choose how the supplier turns</h3>
+<p>Compare starting with the pentagon or its complement. Draw each table independently, then apply the selected rule before reading.</p>
+<div class="row" id="prefixes"><button>Same even turn</button><button>Fresh even turns</button><button>Same, any parity</button></div>
+<div id="triples"></div>
+<label for="budget" class="row"><b>Individual sign reads</b><output id="spent"></output></label>
+<input type="range" min="1" max="9" step="1" id="budget" value="9">
+<table id="means"><thead><tr><th>Best success</th><th>Distance</th></tr></thead><tbody><tr><td id="pwin"></td><td id="dist"></td></tr></tbody></table>
+<div class="hint" id="signal" aria-live="polite"></div>
+<p class="fine">The two starts are equally likely. Each turn is uniform over the allowed permutations. Each group of three numbers refers to positions on a separate table. Distance measures total variation.</p>
+</article></div></section>
 <section class="layout panel" id="scale">
-<div><div class="kicker">03 &nbsp; / &nbsp; Odd numbers of positions</div><h2>How a small seed grows</h2>
+<div><div class="kicker">05 &nbsp; / &nbsp; Odd numbers of positions</div><h2>How a small seed grows</h2>
 <p>For odd <i>n</i> at correlation −1/<i>n</i>, every passive table must have one more sign of one kind than the other. Both majorities are needed. Even a table used only once brings all its rearrangements into the register.</p>
 <label class="row" for="size"><b>Number of positions</b><output id="n"></output></label>
 <input type="range" id="size" min="5" max="51" value="15" step="2">
@@ -84,20 +134,20 @@ footer{border-top:1px solid var(--line);margin:30px 0;padding-top:18px}
 <p class="fine">The first two rows count classical states. The last row counts complex Hilbert-space dimension. The general quantum construction uses two copies of an <i>n</i>-dimensional space. Five positions admit a smaller realization.</p>
 </article></section>
 <section class="layout" id="delay">
-<article class="card"><div class="kicker">04 &nbsp; / &nbsp; A delayed test</div><h2>One marked phase</h2>
+<article class="card"><div class="kicker">06 &nbsp; / &nbsp; A delayed test</div><h2>One marked phase</h2>
 <p>Wait for any number of ticks, read, undo, then wait less than a full cycle and read again. The green cursor indicates the phase. The mark cannot appear twice.</p>
 <label class="row" for="period"><b>Period</b><output id="m"></output></label>
 <input id="period" type="range" min="2" max="12" value="7">
 <div id="clock"></div>
 <div class="row"><button id="tick">Advance one tick</button><b id="phase"></b></div>
 </article>
-<div class="card"><div class="kicker">05 &nbsp; / &nbsp; Exact pair counts</div><h2>Why the seeds cost as much</h2>
+<div class="card"><div class="kicker">07 &nbsp; / &nbsp; Exact pair counts</div><h2>Why the seeds cost as much</h2>
 <table><thead><tr><th>First / second</th><th>0</th><th>1</th></tr></thead><tbody id="law"></tbody></table>
 <p id="echo"></p><p class="fine">Counts pool all initial phases. The same table holds at each allowed positive delay. No new randomness is added.</p></div></section>
-<footer class="fine">Written results under specified access rules. The classical reader leaves its state unchanged in the first model. The quantum model includes a projective update. These costs alone cannot identify a physical substrate. &nbsp; <a href="REPORT-01.md">Read 01</a> · <a href="REPORT-02.md">Read 02</a> · <a href="CHECKS.md">Verification</a></footer>
+<footer class="fine">Written results under specified access rules. The classical reader leaves its state unchanged in the first model. The quantum model includes a projective update. These costs alone cannot identify a physical substrate. &nbsp; <a href="REPORT-01.md">Read 01</a> · <a href="REPORT-02.md">Read 02</a> · <a href="REPORT-03.md">Read 03</a> · <a href="REPORT-04.md">Read 04</a> · <a href="CHECKS.md">Verification</a></footer>
 </main>
 <script>
-const data=/*DATA*/, clocks=/*CLOCK*/, $=id=>document.getElementById(id);
+const data=/*DATA*/, clocks=/*CLOCK*/, tri=/*TRI*/, shared=/*SHARED*/, $=id=>document.getElementById(id);
 const num=x=>{let [a,b=1]=String(x).split('/');return a/b};
 function frac(a,b=100){let g=(x,y)=>y?g(y,x%y):Math.abs(x),d=g(a,b);return (a<0?'−':'')+Math.abs(a/d)+(b==d?'':'/'+(b/d))}
 const fmt=n=>n<0?'−'+(-n):String(n);
@@ -151,6 +201,64 @@ function clock(){
  $('echo').textContent='Each of the '+m+' possible first dates needs a disjoint event of mass 1/'+m+'. Exactly '+m+' seeds and '+m+' states suffice.'
 }
 $('period').oninput=clock;$('size').oninput=scale;$('tick').onclick=()=>{phase++;clock()};
-$('save').onclick=e=>{e.preventDefault();let a=document.createElement('a');a.download='five-positions.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({data,clocks},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-net();change(-25);scale();clock()
+$('save').onclick=e=>{e.preventDefault();let a=document.createElement('a');a.download='five-positions.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({data,clocks,tri,shared},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+let d=0,node,remaining;
+function showDesign(){
+ let bits=tri.orientations[d],edges=tri.edges.filter((_,j)=>bits[j]),C=[0];
+ for(let i=0;i<4;i++)C.push(edges.flatMap(e=>e.includes(C[i])?e:[]).find(x=>!C.includes(x)));
+ const pts=C.map((_,i)=>[119+102*Math.sin(i*2*Math.PI/5),126-102*Math.cos(i*2*Math.PI/5)]);
+ let path=[0,3,1,4,2,0,3].map(i=>C[i]),sp=path.map((_,i)=>[259+41*i,i%2?184:70]);
+ const poly=(P,fill)=>'<polygon points="'+P.map(x=>x.join(',')).join(' ')+'" stroke="#fffefa" stroke-width="2.8" fill="'+fill+'"/>';
+ const dot=(p,n)=>'<g transform="translate('+p.join(',')+')"><circle r="13" fill="#173746"/><text y="5" fill="white" font-size="14" text-anchor="middle">'+n+'</text></g>';
+ let h='';
+ for(let i=0;i<5;i++){
+   h+=poly([pts[i],pts[(i+1)%5],[119,126]],['#159789','#78c5ae','#077068','#8fd2bb','#41ad93'][i]);
+   h+=poly(sp.slice(i,i+3),['#db754a','#f2be79','#c86238','#e89e55','#cd5936'][i]);
+ }
+ for(let i of [0,5]) h+='<line x1="'+sp[i][0]+'" x2="'+sp[i+1][0]+'" y1="'+sp[i][1]+'" y2="'+sp[i+1][1]+'" stroke="#142e3c" stroke-width="3" stroke-dasharray="4 4"/>';
+ h+=pts.map((p,i)=>dot(p,C[i])).join('')+dot([119,126],5)+sp.map((p,i)=>dot(p,path[i])).join('');
+ h+='<g font-size="15" fill="#142e3c" text-anchor="middle"><text x="119" y="252">Disk · includes 5</text><text x="383" y="252">Opened band · omits 5</text></g>';
+ $('strip').innerHTML=h;
+ $('numberD').textContent='Design '+(d+1)+' / 12';resetTree()
+}
+function resetTree(){node=tri.tree;remaining=tri.faces.map((_,i)=>i);$('tree').innerHTML='';$('answer').textContent='All 12 designs are possible. The first test reads positions '+node.triple.join(', ')+'.';$('probe').disabled=false;$('probe').textContent='Ask first triple'}
+function probe(){
+ if(typeof node==='number')return;
+ const T=node.triple;
+ const sign=i=>Math.sign(tri.faces[i].reduce((sum,F)=>sum+T.reduce((a,j)=>a*(F.includes(j)?1:-1),1),0));
+ const s=sign(d); remaining=remaining.filter(i=>sign(i)==s);
+ $('tree').innerHTML+='<tr><td>'+T.join(' · ')+'</td><td>'+(s>0?'+':'−')+'2/5</td><td>'+remaining.length+'</td></tr>';
+ node=node[s>0?'positive':'negative'];
+ let done=typeof node==='number';
+ $('answer').textContent=done?'Identified design '+(node+1)+' in '+$('tree').rows.length+' questions.':'Next, ask for positions '+node.triple.join(', ')+'.';
+ $('probe').textContent=done?'Identified':'Ask next triple';$('probe').disabled=done
+}
+$('nextD').onclick=()=>{d=(d+1)%12;showDesign()};$('prevD').onclick=()=>{d=(d+11)%12;showDesign()};$('probe').onclick=probe;$('clearD').onclick=resetTree;showDesign();
+let mode=0;
+function reuse(){
+ const b=+$('budget').value, hit=b===9 && mode===0;
+ Array.from($('prefixes').children).forEach((el,i)=>{el.className=i===mode?'on':'';el.setAttribute('aria-pressed',i===mode)});
+ $('spent').textContent=b+' / 9';
+ $('pwin').textContent=hit?'52.13%':'50%';
+ $('dist').textContent=hit?'16/375':'0';
+ $('signal').textContent=mode===1?'Every draw is uniform over twenty sign tables. No number of reads can distinguish the two families.':mode===2?'A single turn of unrestricted parity mixes both families. Even the joint law of many tables agrees.':!hit?'All transcripts have the same law under both starts. At least one table contributes no more than a pair.':'Multiply the nine signs. The pentagon gives mean −16/375 and its complement gives +16/375. A negative product favors the pentagon.';
+ $('triples').innerHTML=shared.triples.map((t,i)=>'<div>'+t.map((v,k)=>'<b class="'+(3*i+k<b?'used':'')+'">'+v+'</b>').join('')+'</div>').join('');
+}
+function drawFamilies(){
+ let h='',row=[shared.base,...shared.orbits[shared.base].filter(i=>i!==shared.base)];
+ for(let j=0;j<2;j++){
+  const y=63+110*j,color=j?'#b43e21':'#006f65';
+  h+='<text x="5" y="'+(16+110*j)+'" fill="'+color+'" font-size="16" font-weight="600">'+(j?'Complement':'Pentagon')+'</text>';
+  for(let k=0;k<6;k++){
+   let v=tri.orientations[row[k]],x=44+88*k;
+   let pts=v.slice(0,5).map((_,i)=>[x+34*Math.sin(i*2*Math.PI/5),y-34*Math.cos(i*2*Math.PI/5)]);
+   tri.edges.forEach(([a,b],i)=>{if(v[i]!==j)h+='<line x1="'+pts[a][0]+'" y1="'+pts[a][1]+'" x2="'+pts[b][0]+'" y2="'+pts[b][1]+'" stroke="'+color+'" stroke-width="3.5"/>'});
+   pts.forEach(([a,b])=>{h+='<circle cx="'+a+'" cy="'+b+'" r="4.5" fill="#142e3c"/>'});
+  }
+ }
+ $('families').innerHTML=h
+}
+Array.from($('prefixes').children).forEach((el,i)=>el.onclick=()=>{mode=i;reuse()});
+$('budget').oninput=reuse;
+drawFamilies();reuse();net();change(-25);scale();clock()
 </script></html>
