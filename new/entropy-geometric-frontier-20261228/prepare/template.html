@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>Preparing a fair cycle • Obelisk 24</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+.grid span{text-align:center;border-radius:4px;padding:7px 0;color:white;font-size:1.3em}
+code{font:600 .98em ui-monospace,monospace;letter-spacing:.03em}
+.kpi{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.kpi b{font:2em Georgia,serif;display:block;color:var(--teal)}
+.legend{display:inline-block;width:13px;height:13px;border-radius:4px;margin:0 6px 0 0}
+label.wide{width:min(100%,280px)}.wide input{width:100%}
+#live code{font-size:.86em}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink);font-size:15px}
+</style><body>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; / &nbsp; 24</small>
+<h1>Before the first turn</h1>
+<p>Every raw window identifies its phase. Loading that phase into the 265-dimensional cycle takes 258 shared Boolean products. Follow a word through the actual circuit and see why three extra products matter.</p></div></header>
+<nav><div><a href="#packet">01 &nbsp; Raw word</a><a href="#bank">02 &nbsp; Products</a><a href="#move">03 &nbsp; Placement</a><a href="#controller">04 &nbsp; Panel</a><a href="#orders">05 &nbsp; Orders</a><a href="#plates">06 &nbsp; Proof plates</a></div></nav>
+<main><section id="packet"><small>01 &nbsp; / &nbsp; Public input</small><h2>One word, two assignments</h2>
+<p>Keep the hub, twelve leaves, address and sign. Switch the assignment to see which future answers change. Select a raw bit to toggle it. The first bit is the sign bit.</p>
+<div class="controls"><label>Assignment<select id="mode"><option>Report 23 window</option><option>Same sign, reassigned</option></select></label><label>Address<select id="a"></select></label>
+<label class="wide">Raw code &nbsp; <b id="read"></b><input type="range" id="q" min="0" max="511" value="142"></label><button id="mate">Opposite phase</button><button id="next">Next word</button></div>
+<div class="pair"><div><h3>Public code &nbsp; / &nbsp; bit zero first</h3><div class="grid" id="buttons"></div><div id="raw"></div><div class="note">The address supplies three parity equations. The centre reads the total parity. These determine the remaining leaves.</div></div>
+<div><h3>Next nine signs &nbsp; / &nbsp; both assignments</h3><div id="paths"></div><div class="note">Each string is read at the same input. The chosen opposite is 256 block calls away.</div></div></div>
+<p class="result">The input belongs to one of eight active addresses, 512 words each. The 286 flat records stay inert. The counted mass is 150,528 with weight 512 per flat and one per active word. No address or phase draw is implicit.</p></section>
+<section id="bank"><small>02 &nbsp; / &nbsp; Shared Boolean products</small><h2>The first useful split</h2>
+<p>Linear combinations and reuse are free here. In the prescribed assignment, adding the readings on each opposite pair cancels all pair indicators. The first three products increase the rank of these sums. The fourth reveals even phase after a linear correction.</p>
+<div class="controls"><label class="wide">Product &nbsp; <b id="num"></b><input id="step" type="range" min="1" max="258" value="4"></label><button id="first">First</button><button id="four">Fourth</button><button id="last">Last</button></div>
+<div class="pair"><div><h3>Products through the selected gate</h3><div id="gates"></div><div class="note">Filled dots mark 1, pale dots mark 0. The outline locates the chosen gate. Grey dots are pending.</div></div><div><h3>Exact operands</h3><div id="gate"></div><div class="note">Hexadecimal masks select XOR inputs from bit zero for constant one, bits 1–9 for the raw code, then earlier products.</div></div></div>
+<div id="finish" class="result"></div><p class="note">In the prescribed chart the corrected columns must distinguish 256 pairs. With only two auxiliary products, every possible cubic first gain stalls immediately. The quartic cases leave at least 192 pairs trapped. Plate 03 gives the exclusion counts.</p></section>
+<section id="move"><small>03 &nbsp; / &nbsp; Fixed directions with external enables</small><h2>Installing the private state</h2>
+<p>Two public hits install the private constant t. An enabled slot j below 254 toggles both a leaf and h. The final slot corrects h. A slot may be held only if that control is supplied. This display replays those holds from the complete Boolean circuit above.</p>
+<div class="controls"><label class="wide">Scheduled positions &nbsp; <b id="npos"></b><input id="pos" type="range" min="0" max="257" value="257"></label><button id="zero">Blank</button><button id="plus">Step</button><button id="done">Prepare</button><button id="rev">Reverse one</button></div>
+<div class="pair"><div><h3>Actuator &nbsp; / &nbsp; read from left to right</h3><div id="turn"></div></div><div><h3>Current private leaves and pair</h3><div id="payload"></div></div></div>
+<div id="state" class="result"></div><p class="note">A fixed sequence alone cannot install all states. With input reuse the alternative expression x + Tᵤ(c) + Tᵤ₊ᵈ(c), where u = a + Tₓ(a), writes one product along d. Its controls must be silent against d.</p></section>
+<section id="controller"><small>04 &nbsp; / &nbsp; Affine questions</small><h2>Two words can share a program</h2>
+<p>This experiment always uses the prescribed assignment. Move the question budget to inspect one of the 256 actual two-word cells or the fully resolved word.</p>
+<label class="wide">Questions &nbsp; <b id="tests"></b><input id="limit" type="range" min="0" max="9" value="8"></label><div class="pair"><div id="panel"></div><div id="action"></div></div></section>
+<section id="orders"><small>05 &nbsp; / &nbsp; General law</small><h2>Price the next sign</h2>
+<label>Number of signs<select id="order"></select></label><div id="stats"></div>
+<p class="note">The red alternatives beyond nine are bounded by proof. The finite test for a given larger order is in Appendix C. If the cheaper start ever works, it works at every larger order. Physical counts use the one-pair target from a blank private state.</p></section>
+<section id="plates"><small>06 &nbsp; / &nbsp; Static evidence</small><h2>Eight proof plates</h2>
+<details><summary>01–02 &nbsp; Counted crossing and opposite sums</summary>@1@@2@</details>
+<details><summary>03–04 &nbsp; The lower certificate and fired turns</summary>@3@@4@</details>
+<details><summary>05–06 &nbsp; The controller and changed assignments</summary>@5@@6@</details>
+<details><summary>07–08 &nbsp; Product depth and order dependence</summary>@7@@8@</details></section>
+<details id="history"><summary>Open Report 23 &nbsp; / &nbsp; orbit geometry, all six executors and earlier atlases</summary><iframe title="Report 23" id="mount"></iframe></details>
+<footer>Local calculations use the serialized circuits and phase maps. Raw bits are least significant first. No network or external library is required.</footer></main>
+<script>
+'use strict';
+const D=@bank@, $=id=>document.getElementById(id), idx=id=>$(id).selectedIndex, val=id=>+$(id).value,
+range=n=>Array.from({length:n},(_,i)=>i), num=x=>String(x).split('/').map(Number).reduce((a,b)=>a/b),
+set=(id,s)=>$(id).innerHTML=s, opt=(id,list)=>set(id,list.map(x=>'<option>'+x+'</option>').join('')),
+on=(ids,f)=>ids.split(' ').forEach(id=>$(id).oninput=f), teal='#007468',red='#b84228',blue='#3968b0',ink='#112d40',light='#dce9e6',
+line=(x,y,X,Y,c=light,w=1)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}"/>`,
+dot=(x,y,c=teal,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+word=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,
+path=(p,c,w=2)=>`<polyline points="${p.join(' ')}" stroke="${c}" stroke-width="${w}" fill="none"/>`,
+svg=(s,h=255)=>`<svg viewBox="0 0 440 ${h}" aria-hidden="true">${s}</svg>`,
+chip=(s,l)=>`<span class="chip ${l?'live':''}">${s}</span>`, fmt=x=>x.toFixed(6), exp=x=>x===0?'0':x.toExponential(4),
+entropy=x=>Math.abs(x)>=1?0:1-((1+x)*Math.log2(1+x)+(1-x)*Math.log2(1-x))/2;
+const one=i=>1n<<BigInt(i),get=(x,i)=>Number((x>>BigInt(i))&1n),
+count=x=>x.toString(2).replaceAll('0','').length, bit=x=>count(x)%2,
+sequence=(x,n)=>x.toString(2).padStart(n,'0').split('').reverse().join(''),
+cur=()=>idx('mode')?D.d:D.i, here=()=>cur().phase.indexOf(val('q')),
+trace=i=>range(9).map(t=>D.i.phase[(t+i)%512]&1).join(''),
+bits=(x,n)=>range(n).map(j=>`<button data-bit="${j}" aria-label="Bit ${j}, value ${get(x,j)}" class="${get(x,j)?'on':''}">${get(x,j)}</button>`).join(''),
+labels=range(8).map(j=>sequence(j,3)),
+table=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+opt('order',range(15).map(i=>i+3));$('order').selectedIndex=6;opt('a',labels);
+function pub(q,a){
+ let x=((q>>1)&63)|((q>>7)<<10);
+ x|=((a^x^(x>>3))&7)<<6;
+ return x|(((q&1)^bit(x))<<9)
+}
+function calculate(d,q){
+ let literal=d===D.i,z=literal?D.z:d, reg=BigInt(1+2*q),items=[];
+ for(const [l,r,...extra] of z.gates){
+   let x=bit(reg&BigInt(l)),y=bit(reg&BigInt(r)),s=x&y;
+   reg|=BigInt(s)*one(10+items.length);
+   items.push({x,y,l,r,s,depth:extra.at(-1)})
+ }
+ let v=0n;
+ if(literal)z.private.forEach((a,i)=>v|=BigInt(bit(reg&BigInt(a)))*one(i));
+ else v=((reg&(one(d.omit)-1n))>>10n)|((reg>>BigInt(d.omit+1))*one(d.omit-10))|(BigInt(bit(reg&BigInt(d.g)))*one(254));
+ let i=d.phase.indexOf(q),even=get(reg,13)^get(reg,12)^bit(427&q);
+ if(v!==BigInt(d.private[i])||literal&&even!==1-i%2)throw Error('Gate mismatch');
+ return {items,v,even,mask:v^(BigInt(bit(v&(one(254)-1n)))*one(254))}
+}
+let result;
+function show(){
+ let d=cur(),q=val('q'),a=idx('a'),i=here(),j=(i+256)%512;
+ result=calculate(d,q);
+ set('read',q);set('buttons',bits(BigInt(q),9));
+ set('raw',`<p>Address ${labels[a]} &nbsp; · &nbsp; sign ${q&1?'−1':'+1'}<br>Leaves <code>${sequence(pub(q,a),12)}</code></p><p>Phase <b>${i}</b> &nbsp; ↔ &nbsp; ${j} at code ${d.phase[j]}</p>`);
+ set('paths',table([['Assignment','Phase','Signs'],...[D.i,D.d].map((p,t)=>[t?'Reassigned':'Prescribed',p.phase.indexOf(q),'<code>'+trace(p.phase.indexOf(q))+'</code>'])])+`<p>Opposite XOR in the selected assignment<br><code>${sequence(q^d.phase[j],9)}</code></p>`);
+ $('step').max=result.items.length;gate();place();panel()
+}
+function dots(n,at,check,c){
+ return svg(range(n).map(j=>{
+  let x=15+24*(j%18),y=12+18*Math.floor(j/18);
+  return dot(x,y,j>=at?'#d2d6d7':check(j)?c:light,j<at?7:4)+(j===at-1?`<circle cx="${x}" cy="${y}" r="9" stroke="${ink}" fill="none" stroke-width="2"/>`:'')
+ }).join(''),Math.ceil(n/18)*18+8)
+}
+function gate(){
+ let {items,v,even}=result,t=val('step'),c=items[t-1],l=cur()===D.i;
+ set('num',t+' / '+items.length);set('gates',dots(items.length,t,j=>items[j].s,teal));
+ set('gate',`<div class="big">${c.x} × ${c.y} = ${c.s}</div><p>Depth ${c.depth} &nbsp; · &nbsp; bank rank ${t+10}</p><p>Left mask<br><code>${c.l}</code></p><p>Right mask<br><code>${c.r}</code></p>`+
+ (l?`Opposite rank <b>${9+Math.min(3,t)}</b> &nbsp; · &nbsp; invariant rank <b>${1+Math.max(t-3,0)}</b><p>${t<4?'Even phase unavailable':'Corrected gate 4 gives even phase = '+even}</p>`:'All 255 products stay in the target span. The difference rank starts at two.'));
+ set('finish',`Complete circuit verified on this input &nbsp; · &nbsp; ${items.length} products &nbsp; · &nbsp; ${count(v)} of 255 payload bits set &nbsp; · &nbsp; ${l?3:0} auxiliary columns`)
+}
+function place(){
+ let s=val('pos'),{mask,v}=result,n=Math.max(s-2,0),w=mask&(one(n)-1n),h=bit(w),z=(w&(one(254)-1n))|BigInt(h)*one(254);
+ set('npos',s+' / 257');
+ let j=s-2,q=val('q'),actor=['leaf 9','leaf 9 + t'][s]??(s===257?'complete':s===256?'h':'h + private leaf '+j);
+ let action=s===257?'Ready for the 527-turn block':(j<0||get(mask,j)?'Hit':'Hold');
+ set('turn',svg(line(67,56,377,56,ink,2)+['Start','t','Leaves','h'].map((t,i)=>dot(62+104*i,56,s>=[0,2,256,257][i]?teal:light,12)+word(62+104*i,94,t)).join(''),114)+
+ `<p>${s===257?'Placement':'Next actor'} &nbsp; · &nbsp; <b>${actor}</b></p><p class="value">${action}</p>Public leaves <code>${sequence(pub(q,idx('a'))^(s===1?512:0),12)}</code><p>Private t = ${+(s>=2)} &nbsp; · &nbsp; h = ${h}</p>`);
+ set('payload',dots(255,n,j=>get(z,j),blue)+`<p>The final dot is h. Before its correction, h is the parity of the enabled leaf slots so far.</p>`);
+ set('state',`${Math.min(s,2)+count(w)} hits &nbsp; · &nbsp; ${n-count(w)} holds &nbsp; · &nbsp; ${count(v^z)} payload differences remaining. ${s===257&&v===z?'Loaded. Reverse the slots to restore this raw word.':''}`)
+}
+function panel(){
+ let b=D.i.branch,q=val('q'),lim=val('limit'),pattern=b.panel.map(m=>bit(q&m)),leaf=b.cells[pattern.reduce((s,x,i)=>s+(x<<i),0)];
+ set('tests',lim);set('panel','<h3>Prescribed input '+q+'</h3>'+table([['Mask','Result'],...b.panel.map((m,i)=>[m,i<lim?pattern[i]:'—']),['2',lim===9?bit(q&2):'—']]));
+ set('action','<h3>Worst case over all inputs</h3>'+(lim<8?`<div class="big bad">Impossible</div><p>${2**(9-lim)} inputs still share these answers. The first informative question must cut an opposite pair. On a final cell containing one endpoint the pair indicator has weight one. An affine indicator can do that only on a point or line.</p>`:
+ lim===8?`<div class="big">Four turns</div><p>Cell {${leaf[0]}, ${leaf[1]}} shares one word. Its two targets have the same h. A double turn writes one target on each half of this line.</p><details><summary>Four fixed actors in order</summary><code>${leaf[2].join('<br><br>')}</code></details>`:
+ `<div class="big">Two turns</div><p>Mask 2 resolves the line. Apply leaf 9 and then leaf 9 plus the required private displacement. A single turn cannot write a silent displacement.</p>`))
+}
+function family(){
+ let k=val('order'),m=2**(k-1);
+ set('stats',table([['Quantity','Exact value or certified alternatives'],['Orbit dimension',m+k],['Free assignment products',m-1],['Prescribed products',k<6?m-1:k<8?m+1:k<10?m+2:`<span class="bad">${m+1} or ${m+2}</span>`],['Fixed slots with enables',m+1],['Affine questions / turns',`${k-1} / 4 &nbsp; or &nbsp; ${k} / 2`]]))
+}
+on('mode a q',show);on('step',gate);on('pos',place);on('limit',panel);on('order',family);
+for(let [id,to] of Object.entries({mate:256,next:1}))$(id).onclick=()=>{$('q').value=cur().phase[(here()+to)%512];show()};
+$('buttons').onclick=e=>{if(e.target.dataset.bit!=null){$('q').value=val('q')^(1<<+e.target.dataset.bit);show()}};
+for(let [id,to] of Object.entries({first:1,four:4,last:258}))$(id).onclick=()=>{$('step').value=to;gate()};
+for(let [id,to] of Object.entries({zero:0,plus:1,done:257,rev:-1}))$(id).onclick=()=>{$('pos').value=Math.abs(to)===1?val('pos')+to:to;place()};
+show();family();
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></body></html>

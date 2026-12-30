@@ -46,6 +46,8 @@
 
 **23 · A fair cycle in 265 dimensions** · [Exact minimum and F18 costs](cycle/README.md) · [Report](cycle/Report.pdf) · [Offline atlas](cycle/atlas/Atlas.html) · [Eight plates](cycle/atlas/Plates.pdf) · [Replay](cycle/Replay.md)
 
+**24 · Preparing a fair cycle** · [Exact product, slot and controller costs](prepare/README.md) · [Report](prepare/Report.pdf) · [Offline atlas](prepare/atlas/Atlas.html) · [Eight plates](prepare/atlas/Plates.pdf) · [Replay](prepare/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
