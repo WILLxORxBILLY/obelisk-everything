@@ -360,3 +360,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 80 · Remove the largest-root computation
 
 [Two elementary bounds](finster/residual/analytic/README.md) and [Lean identities](finster/residual/analytic/Chord.lean) replace the quartic optimization by a determinant chord and a capped quadratic. The [exact singular witness](finster/residual/analytic/example.log) separates the bounds. This is a reduction of the remaining global comparison.
+
+## 81 · Isolate the exact residual domain
+
+[Domain and boundary proof](finster/residual/domain/README.md) with [Lean](finster/residual/domain/Maps.lean) reduces the initial closed intersection test to one exact witness. It leaves 734 shapes and 269,745 pairs, including two boxes meeting the shape domain at only one point each. [Interactive spectral explorer](finster/residual/domain/domain.html) and [starting frontier, ten words, competitors and Beal frames](finster/residual/atlas/README.md) distinguish analytic results from sampled measures. The visual atlas records the frontier known at the start of this continuation.
