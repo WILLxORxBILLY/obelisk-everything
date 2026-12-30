@@ -1,0 +1,35 @@
+# d is fixed probe. a and c=a+d are the two first actors possible at d.
+# Both a,d,c and c,d,a restore only d. For the visible actor sequence
+# and the evolving target sequence, d misses exactly the distinction a/c.
+model Acquisition {
+ port [a,d]
+ compare = [[0,1],[1,0]]
+}
+c = other(a,d)
+z = other(a,a)
+case words = [a,c]
+case start = [d,d]
+case first = [produce(a,d),produce(c,d)]
+case second = [produce(d,produce(a,d)),produce(d,produce(c,d))]
+case last = [produce(c,produce(d,produce(a,d))),produce(a,produce(d,produce(c,d)))]
+read left = compare(a,words)
+read missing = compare(d,words)
+read f = compare(d,first)
+read s = compare(d,second)
+read l = compare(d,last)
+read present = compare(a,first)
+refute covers(missing,left)
+refute covers([f,s,l],left)
+refute covers([f,s,l,compare(a,last)],left)
+prove covers(present,left)
+prove covers(left,present)
+prove force(missing,1,other(other(compare(a,start),present),left),0)
+prove force(missing,1,other(compare(a,last),compare(a,start)),0)
+case starts = [a,d,c,z]
+case viaa = [produce(c,produce(d,produce(a,a))),produce(c,produce(d,produce(a,d))),produce(c,produce(d,produce(a,c))),produce(c,produce(d,produce(a,z)))]
+case viac = [produce(a,produce(d,produce(c,a))),produce(a,produce(d,produce(c,d))),produce(a,produce(d,produce(c,c))),produce(a,produce(d,produce(c,z)))]
+read flat = other(compare(a,starts),compare(a,starts))
+prove force(flat,0,other(compare(a,viaa),compare(a,viac)),0)
+prove force(flat,0,other(compare(d,viaa),compare(d,viac)),0)
+prove force(flat,0,other(compare(a,viaa),change(compare(a,starts),other(compare(a,starts),compare(d,starts)))),0)
+prove force(flat,0,compare(d,viaa),0)
