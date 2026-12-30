@@ -1,0 +1,18 @@
+# The three primitive rows are given, with no product constructor.
+model Closed {
+ port [x,y,z]
+ compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+case probes = [x,y,z]
+read p = compare(x,probes)
+read q = compare(y,probes)
+read r = compare(z,probes)
+prove covers([p,q],r)
+prove covers([p,r],q)
+prove covers([q,r],p)
+refute covers(p,r)
+refute covers(q,r)
+refute covers(p,q)
+refute covers(q,p)
+refute covers(r,p)
+refute covers(r,q)

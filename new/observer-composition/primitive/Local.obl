@@ -1,0 +1,19 @@
+# A four-item table. Do not form the candidate with 'other'.
+# Each primitive reading is evaluated at all four probes.
+model Local {
+ port [x,y,z,a]
+ compare = [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]]
+}
+case probes = [x,y,z,a]
+read p = compare(x,probes)
+read q = compare(y,probes)
+read r = compare(z,probes)
+read s = compare(a,probes)
+prove covers([p,q],r)
+refute covers(p,r)
+refute covers(q,r)
+refute covers([p,r],q)
+refute covers([q,r],p)
+# z and a lack a joint result. p and q split their shared cells.
+refute covers([r,s],p)
+refute covers([r,s],q)

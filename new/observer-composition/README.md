@@ -36,3 +36,8 @@ The investigations below use the operations as defined. Historical decisions are
 ![Triangles and the adaptive identification experiment](evidence/triangles-1360.png)
 
 [Full static view](evidence/view-1440.png) · [Mobile](evidence/view-375.png) · [Native probes](Five.obl) · [Lean](Five.lean)
+
+## Before assuming XOR
+
+* [11 · What is there before fusion?](REPORT-11.md) derives divisions from probe equality, compares pairs, and classifies what their comparison forgets.
+* [12 · What forces recovery?](REPORT-12.md) tests a strictly joint question at every positive pair, with no prescribed operation. The result is a dichotomy with a sharp infinite counterexample.
