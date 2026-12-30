@@ -324,3 +324,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 71 · From the matched law to predictive memory
 
 [Length alternatives](beal/Memory.md). Both signs of the matched spectrum force at least 3m/4−O(log m) possible counts in every conditional match. Selection entropy remains bounded, but a bounded-depth fair-bit sampler is impossible from m=2. The [clock](beal/predictive/Clock.md) has 2m+1 predictive states for m≥5. [Minimum memory and stability](beal/predictive/README.md) reconstruct the deterministic quarter turn and sharpen the stationary entropy and prediction bounds. [Periodic competitors](beal/predictive/Cycles.md) give the moment ordering. [Lean](beal/predictive/Reversal.lean) · [Checks](beal/predictive/replay.log).
+
+## 72 · The 10:47 prime obstruction and a decoder at the parity bound
+
+[Ordinary moments](beal/prime/README.md). Reconstruct the triangular bound with p≥5, p ∤ m, 0<m<p(p−1)/2, and the additional-power argument at smaller odd primes. Preserve the different log condition for periodic competitors. The 7 versus 15 discrepancy is 48/7. A [moments-only decoder](beal/prime/Decoder.py) works at the parity exclusion itself, including even rivals, by centering and searching the binomial scale. [Lean](beal/prime/Moments.lean) checks the arithmetic implication and small sharp witnesses. [Checks](beal/prime/replay.log).
