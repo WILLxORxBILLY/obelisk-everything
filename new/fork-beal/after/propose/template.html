@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-degree proposals · Fork &amp; Beal 08</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006c62;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#172f44;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+.seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653308;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}@media(max-width:500px){.seed{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px;overflow-wrap:anywhere}td,th,.box{overflow-wrap:anywhere}}@media(min-width:791px) and (max-width:930px){.seed{grid-template-columns:repeat(4,1fr)}} .kg{display:grid;gap:6px;align-items:center;text-align:center;margin:16px 0}.kg .cell{font-size:25px;padding:12px 4px;border:2px solid transparent}.kg .z1{background:#067369;color:white}.kg .z0{background:#e4efec;color:#163449}.kg .cell[aria-pressed="true"]{border-color:#cc6b27;box-shadow:0 0 0 2px #dd9958}.badge{padding:3px;border-radius:4px}.ruler{background:#e3e8eb;height:16px;position:relative;margin-top:10px}.ruler div{background:#08766c;height:16px}.ruler i{position:absolute;top:-3px;height:22px;border-left:2px solid #c45c25}.leg{position:relative;height:26px}.leg span{position:absolute}.leg span:nth-child(2){left:32%}.leg span:nth-child(3){left:49%}.leg span:nth-child(4){right:0}td,.stat strong{overflow-wrap:anywhere}
+.wide{overflow-wrap:anywhere}.heat,.strip,.scores{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;text-align:center;align-items:center;margin:16px 0}.heat{grid-template-columns:19px repeat(var(--cols),minmax(0,1fr))}.heat button{padding:8px 0;min-height:43px;border:0;font-size:15px}.heat button[aria-pressed=true]{outline:3px solid #dc762d;outline-offset:-2px}.strip div{padding:16px 0;font-size:22px;font-weight:bold}.scores{font-size:12px}.track{height:117px;position:relative;background:#edf2f2;margin:6px 0}.track i{display:block;position:absolute;bottom:0;width:100%}.track:before{content:'';border-top:1px solid #78909e;top:50%;position:absolute;left:0;right:0;z-index:1}.scores small{font-size:11px;letter-spacing:0}.ruler{margin:12px 0}.box,td,.stat strong{overflow-wrap:anywhere}.box details{max-width:100%}.no,.ok{padding:1px 3px}.stat sup{font-size:.7em}
+@media(max-width:550px),(min-width:791px) and (max-width:1000px){.heat,.scores{gap:2px}.heat button{font-size:11px;min-height:33px}.heat small,.scores,.scores small{font-size:10px;letter-spacing:0}.heat sup{font-size:8px}.heat{grid-template-columns:12px repeat(var(--cols),minmax(0,1fr))}}.tile{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;text-align:center;font-size:14px}.tile span{padding:4px 0;border-radius:2px}.world{display:flex;align-items:center;gap:6px;margin:10px 0}.world small{min-width:62px}.world span{min-width:30px;text-align:center}h1{font-size:clamp(28px,4vw,40px)}.matrix th:first-child,.matrix td:first-child{width:16%}td{font-variant-numeric:tabular-nums}@media(max-width:460px){.world{gap:2px}.world span{font-size:13px}.tile span{font-size:12px}.bar select{max-width:96%}}
+</style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 08 &nbsp; · &nbsp; Low-degree proposals</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 4 Lean modules &nbsp; · &nbsp; 48 native judgments and 48 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function bin(i,d=3){return i.toString(2).padStart(d,'0')}
+const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
+
+const names=['span','density','degree','budget','shield','oracle','trace'];
+const tabs=['01  Blanks','02  Sampling','03  Degree','04  Encoding','05  Exclusion','06  Oracle lift','07  Witnesses'];
+let section=0,mask=7,deg=1,T=13,ci=4,item=1,dd=2,tt=3,hh=6,k=3,world=0,query=1,t=2,q=3;
+const green='#08786e',orange='#bc542b',navy='#173d54',line='#d7e5e3';
+const n=D.native, triple=n.rows.filter(v=>v.word==='11');
+const tag=(x,c)=>`<span style="display:inline-block;padding:5px 9px;background:${c};color:white;border-radius:4px">${x}</span>`;
+const compact=z=>z.length<=10?fmt(+z):z.slice(0,1)+'.'+z.slice(1,3)+'… × 10<sup>'+(z.length-1)+'</sup>';
+const pct=p=>(p*100).toFixed(2)+'%';
+const text=(x,y,z,c=navy,sz=14,anchor="middle")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="${anchor}">${z}</text>`;
+const seg=(x,y,a,b,c=line,w=1,d='')=>`<line x1="${x}" x2="${a}" y1="${y}" y2="${b}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const svg=(h,title,s)=>`<svg role="img" aria-label="${title}" viewBox="0 0 500 ${h}">${s}</svg>`;
+function span(){
+ const anchor=mask===7&&deg===1;
+ const terms=['1','a','b','c',...(deg===2?['ab','ac','bc']:[])];
+ const vec=s=>{let [a,b,c]=s.split('').map(Number);return [1,a,b,c,...(deg===2?[a*b,a*c,b*c]:[])]};
+ let sum=vec('100').map((_,i)=>triple.reduce((a,x,j)=>a^((mask>>j&1)*vec(x.tape)[i]),0));
+ const cell=z=>`<td class="${z?'hot':''}">${z}</td>`;
+ const mat=`<table class="matrix"><tr><th>Tape</th>${html(terms,a=>'<th>'+a+'</th>')}</tr>${html(triple,(x,i)=>`<tr style="opacity:${mask>>i&1?1:.35}"><td>${x.tape}</td>${html(vec(x.tape),cell)}</tr>`)}<tr><td>XOR</td>${html(sum,cell)}</tr><tr><td>100</td>${html(vec('100'),cell)}</tr></table>`;
+ return header('Native control  /  01','Can three observations fill a blank?','The source accepts the seeds 00 and 11. All four test tapes return blank. Toggle the three observations of 11 and compare their feature sum with the missing row at 100.')+
+ bar(sel('Tape features','deg',[[1,'Affine'],[2,'Quadratic']],deg,'deg=+this.value')+html(triple,(v,i)=>`<button aria-pressed="${!!(mask>>i&1)}" onclick="mask^=${1<<i};paint()">${v.tape}</button>`))+
+ stats([['Source',n.source.circuit.length+' bits'],['Tagged CNF',n.source.cnf.length+' bits'],['Verified models','2 of 8,192'],['Seed at 100',anchor?'11':'Unresolved']])+
+ row(box('Eight tapes, two observed words',table(['Tape','Test','Seen','Affine','Altered'],n.rows.map(x=>[x.tape,x.tested?'yes':'·',x.word?fl(x.word,true):'—',x.raw,x.altered===x.raw?x.raw:fl(x.altered,false)]),4)+
+ '<p class="slim">The altered proposal adds (1 + b)(1 + c) to the first bit. Every observed row stays unchanged.</p>'),
+ box('Interpolation over the binary field',mat+note(anchor?'In span':'Outside the span',anchor?'The XOR equals the target row. The constant column forces odd parity, so the inferred word is 11. It passes the original check.':deg===2?'Both extensions fit every observation. At 100 they disagree, and the altered seed 01 fails. No value is inferred.':'All three heavy rows are needed. The observation 011 cannot replace a missing row.',!anchor)+
+ more('Source circuit',n.source.circuit)+more('Tagged CNF · 24 clauses',n.source.cnf)+more('Two full witnesses',Object.entries(n.source.models).map(x=>x.join(' → ')).join('<br>'))))+
+ note('Verification','The native flag for a nonblank observation costs exactly one shared product. The raw affine map costs none. Both statements use the bank of tape bits and constant 1.')
+}
+function density(){
+ const z=n.triples[T-1],val=t=>+t.count/+t.den,X=i=>47+22*(i-1),Y=p=>245-215*p;
+ let draw=html([0,.25,.5,.75,1],p=>seg(47,Y(p),477,Y(p),p===.5?orange:line,p===.5?2:1)+text(40,Y(p)+4,p*100+'%',navy,12,'end'))+
+ html(n.triples,(a,i)=>`<rect x="${X(a.T)}" y="${Y(val(a))}" width="13" height="${245-Y(val(a))}" fill="${a.T===T?navy:(i<12?'#ebad80':green)}"/>`+((i%2===0||i===19)?text(X(a.T)+6,262,a.T):''))+
+ text(262,287,'Independent draws')+text(55,Y(.5)-7,'Legal at 50%',orange,13,'start');
+ return header('Exact census  /  02','From one possible seed to one legal word','At test point 100, an affine interpolation trial returns 11 exactly when the batch includes 101, 110 and 111. All other trials blank. Move the sample size through the half-density threshold.')+
+ bar(sel('Batch size','batch',ints(1,20),T,'T=+this.value')+buttons(['12 draws','13 draws','20 draws'],[12,13,20].indexOf(T),i=>'T='+[12,13,20][i]))+
+ stats([['Heavy word mass','3 / 8'],['Trial success',pct(val(z))],['First legal batch','13 draws'],['Exclusion query',T<13?'Too sparse':'Legal']])+
+ row(box('Probability of recovering 11',svg(302,'Success probability by number of independent draws',draw)),
+ box('One candidate, any multiplicity',`<p>Exact successful batches divided by all ordered batches</p>${bits(z.count+' / '+z.den)}<p>Count all batches, subtract those missing each of the three rows, then correct for the overlaps.</p>${bits('(8ᵀ − 3·7ᵀ + 3·6ᵀ − 5ᵀ) / 8ᵀ')}`+
+ note('At '+T+' draws',T<13?'The unique output condition holds but density fails. A reply on this query alone carries no guarantee.':'Every nonblank word is 11. A legal joint list contains that word. Verify every candidate on the source.',T<13)))+
+ note('General bound','For R tape features, K draws leave expected uncovered mass at most R / K. The exact threshold here uses the specific three required rows.')
+}
+function degree(){
+ let z=D.checks[ci],v=z.tests[item];
+ const ratio=(a,b)=>`<div class="ruler" style="height:25px"><div style="height:25px;width:${a/b*100}%"></div></div><p class="slim">${fmt(a)} independent columns out of ${fmt(b)} · ${b-a} missing</p>`;
+ return header('Sharp list threshold  /  03','How much degree separates the branches?','An anchor passes the full graph span test when its feature row is a linear combination of observations. For a fixed output, full column rank on that output’s tapes means every anchor passes for it.')+
+ bar(sel('Message bits · degree · branches','case',D.checks.map((v,i)=>[i,[v.h,v.d,v.t].join(' · ')]),ci,'ci=+this.value;item=1')+
+ sel('Message','msg',z.tests.map(x=>[x.x,bin(x.x,z.h)]),item,'item=+this.value'))+
+ stats([['Tape bits',z.N],['Tapes for message',fmt(v.count)],['Degree cutoff',z.D],['Below cutoff',fmt(z.tests.length)+' of '+fmt(z.tests.length)+' pass']])+
+ row(box('Rank on this message’s tapes',`<h3>Degree ${z.D-1} · below the bound</h3>${ratio(v.rank,v.columns)}<h3>Degree ${z.D} · at the bound</h3>${ratio(v.nextrank,v.nextcols)}`+
+ note('At the cutoff',v.nextrank===v.nextcols?'The constant affine branch can still admit zero everywhere. The theorem bounds the whole list.':'Some anchors can now be excluded for this message. The theorem bounds the entire list by using the joint features.')),
+ box('Six exhaustive rank checks',table(['Bits','Degree','Maps','Cutoff','Rank below'],D.checks.map(c=>[c.h,c.d,c.t,c.D,c.tests[0].rank+' / '+c.tests[0].columns]),ci)+
+ '<p class="slim">With a frequent verified word, t affine maps need tape degree t − 1. For degree d ≥ 2 the threshold is dt. The green bars show measured ranks, with the general theorem proved separately.</p>'))+
+ note('Scope','Arbitrary syntax and word dependence are allowed in the test. This obstruction applies to bounded tape degree in the span. The zero seed is easy to output directly on these sources.',true)
+}
+
+
+function budget(){
+ const a=D.scale.filter(z=>z.d===dd&&z.t===tt),v=a.find(z=>z.h===hh),data=D.sources[hh];
+ const lg=Math.log10,X=c=>48+424*(lg(c)-lg(24))/(lg(a.at(-1).clauses)-lg(24)),Y=b=>242-lg(b)*216/6;
+ const draw=html(range(7),i=>seg(48,Y(10**i),472,Y(10**i))+text(41,Y(10**i)+4,'10'+['⁰','¹','²','³','⁴','⁵','⁶'][i],navy,13,'end'))+
+ html([1,4,16,64,256,1024],h=>{let c=a.find(x=>x.h===h).clauses;return text(X(c),263,fmt(c),navy,12)})+
+ seg(X(v.clauses),24,X(v.clauses),244,orange,1.5,'4 4')+
+ html([['L',green],['H',navy],['cost',orange]],([key,col])=>`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${a.map(x=>X(x.clauses)+','+Y(x[key])).join(' ')}"/>`+
+ html(a,x=>`<circle cx="${X(x.clauses)}" cy="${Y(x[key])}" r="${x.h===hh?5:2}" fill="${col}"/>`))+text(255,292,'Actual clause count · both axes logarithmic');
+ return header('Encoding and budget  /  04','The cost of a disclosed example','The circuit accepts even parity and returns 1. Each h-bit message extends to one legal seed by appending its parity. Change the proposal’s branches separately from the source width.')+
+ bar(sel('Message bits','h',a.map(x=>[x.h,x.h]),hh,'hh=+this.value')+sel('Map degree','d',ints(1,4),dd,'dd=+this.value')+sel('Branches','t',ints(2,6),tt,'tt=+this.value'))+
+ stats([['Circuit bits',fmt(v.H)],['CNF bits',fmt(v.L)],['Clauses',fmt(v.clauses)],['Proposal products ≤',fmt(v.cost)]])+
+ row(box('Bit lengths and shared products',`<div class="legend"><span style="color:${green}">Tagged CNF</span><span style="color:${navy}">Circuit</span><span style="color:${orange}">Proposal bound</span></div>`+svg(304,'Lengths and paid products against clause count',draw)),
+ box('What changes with the sampler',table(['Quantity','Value'],[['Random tape bits',fmt(v.N)],['Tape degree needed',v.D],['Tape features',compact(v.features)],['Enabled seeds','2<sup>'+hh+'</sup>'],['Parity products','0']])+
+ (data?more('Actual circuit bits',data.raw)+more('Tagged clauses in binary',data.cnf)+more('All seed witnesses',data.cases.filter(r=>r.model).map(r=>r.seed+' → '+r.model).join('<br>')):'<p>Exact size formulas only for this width. Choose 1, 2, 3, 4 or 6 bits to inspect the serialized source and complete witnesses.</p>')+more('Exact feature count',v.features)))+
+ note('Separate resources','Product counts bound the explicit message computation and hidden selector. They exclude verification and Gaussian elimination. The XOR bank computes parity for free. Input lengths use the AND and NOT encoding.')
+}
+function shield(){
+ const v=D.worlds.find(z=>z.k===k&&z.j===world&&z.i===query);
+ let labels=['0','1',...range(k-1).map(i=>'R'+(i+1))];
+ let codes=[...v.counts,v.blank];
+ let colors=[navy,green,...range(k-1).map(()=>'#744782'),'#cbd8db'];
+ let lattice=`<div class="tile">${html(codes,(a,i)=>html(range(a),()=>`<span style="background:${colors[i]};color:${i===codes.length-1?navy:'white'}">${labels[i]||'–'}</span>`))}</div>`;
+ return header('Reduction under a search hypothesis  /  05','Which exclusion replies can be trusted?','Guess source colour 0. Give both the source and a binary question two attempts. A different source colour j uses the reserved symbol Rj, even when the auxiliary question never succeeds.')+
+ bar(sel('Source colours','k',ints(2,6),k,'k=+this.value;world=0')+sel('True colour','world',ints(0,k-1),world,'world=+this.value')+sel('Auxiliary','aux',D.worlds.slice(0,5).map(x=>[x.i,x.aux]),query,'query=+this.value'))+
+ stats([['Query colours',k+1],['Enabled',64-v.blank+' / 64'],['Promise',v.legal?'Legal':'Failed'],['Allowed replies',v.replies.length]])+
+ row(box('64 equiprobable trial combinations',lattice+`<p class="slim">Grouped by result. A dash marks a blank. The source starts at half density. The auxiliary has four possible seeds.</p>`),
+ box('Reply contract',table(['Symbol','Count','Reply','Use if returned'],labels.map((l,i)=>[l,v.counts[i],v.replies.includes(i)?fl('Allowed',true):fl('Forbidden',false),v.replies.includes(i)?(i>1?'Exclude '+(i-1):'Supply bit '+(1-i)):'—']))+
+ note(v.legal?'Legal branch':'Off promise',v.legal?(world?'A reserved symbol cannot exclude its actual source colour.':'In the guessed world the auxiliary bit is recovered from any binary reply.'):'Both bits remain possible replies. A failed question gives no evidence of the correct bit.',!v.legal)))+
+ note('Missing assumption','The descent needs a procedure that finds a seed on every dense input for every consistent completion of the binary promise solver. This has not been established.',true)
+}
+function oracle(){
+ let z=D.multipliers.find(s=>s.t===t&&s.q===q);
+ const grid=html(z.labels,(a,i)=>`<div class="world"><small>Index ${i}</small>${html(a,x=>tag(x,i%2?navy:green))}</div>`);
+ return header('Conditional theorem  /  06','How the minimum list bound can multiply','Assume a base oracle with least exclusion parameter t and no deterministic dense search. Adding one unresolved index among q possibilities at a time yields a new oracle with minimum exactly qt.')+
+ bar(sel('Base minimum','base',ints(1,5),t,'t=+this.value')+sel('Possible indices','copies',ints(2,6),q,'q=+this.value'))+
+ stats([['Base list',t],['New minimum',z.minimum],['First working alphabet',z.alphabet],['Assumed oracle','Conditional']])+
+ row(box('At most t candidates per index',grid+`<p>The disjoint illustration fills ${z.minimum} slots. The larger alphabet still leaves a spare colour. Overlap can only shorten this union.</p>`+note('Upper bound','One sparse public length can have an unresolved private index. Try each index and unite the lists.')),
+ box('Why the minimum is exact',`<h3>Lower bound at ${z.minimum} colours</h3><p>Simulate one clocked solver with every current mark blank. A live probe would reveal a seed. Choose a long input where the simulation misses and the proposed exclusion has the true base colour.</p><p>Choose the private index to match the simulated exclusion. The same transcript then excludes the actual colour.</p>`+
+ note(t===1?'Substantive premise':'Search consequence',t===1?'Here binary derandomization holds by assumption. Failure of deterministic dense search is an additional premise.':'At a minimum above one, deterministic dense search would contradict minimality. No such base oracle is supplied.',true)))+
+ note('Open on ordinary circuits','An implication valid relative to every oracle for any fixed m above one would settle Fortnow’s Promise-ZPP conjecture. The arithmetic illustration constructs no separating oracle.',true)
+}
+
+let ht=8,bt=4,et=1,st=1;
+function logInt(s){let a=s.slice(0,13);return Math.log2(+a)+(s.length-a.length)*Math.log2(10)}
+function trace(){
+ const ns=[2,4,8,16,32,64],bs=[1,2,4,8,16,32];
+ const grid=D.trace.limits.filter(a=>a.s===st&&a.editStep===et),f=(h,b)=>grid.find(a=>a.h===h&&a.b===b);
+ const a=f(ht,bt),gain=v=>Math.max(0,logInt(v.den)-logInt(v.num));
+ const map=`<div class="heat" style="--cols:6"><small>b</small>${html(bs,b=>'<small>'+b+'</small>')}${html(ns,h=>'<small>'+h+'</small>'+html(bs,b=>{
+    let v=f(h,b),z=gain(v);return `<button aria-label="h ${h} b ${b}" aria-pressed="${ht===h&&bt===b}" style="background:${z<.0001?'#f6e5d1':z<4?'#c5e8dc':z<16?green:navy};color:${z<4?navy:'white'}" onclick="ht=${h};bt=${b};paint()">${z<.0001?'—':z<10?z.toFixed(1):Math.floor(z)}</button>`}))}</div>`;
+ const t=D.trace.cases[1],p=D.trace.projection;
+ return header('Full assignments  /  07','How much of a sampled witness can survive?','Each of h blocks contains b pair products. A complete assignment must supply the correct intermediate wires on every unchanged block. Choose a cell to inspect the success bound for a single affine branch.')+
+ bar(sel('Blocks allowed to change','edits',range(5).map(i=>[i,'⌊'+25*i+'% of h⌋']),et,'et=+this.value')+sel('Error rank','err',[0,1,2,4].map(v=>[v,v]),st,'st=+this.value'))+
+ stats([['Blocks × pairs',ht+' × '+bt],['Unchanged blocks',ht-a.edits],['Independent checks',fmt(a.checks)],['Upper bound · approx',gain(a)<.0001?'1':gain(a)<9?pct(2**-gain(a)):'2<sup>−'+Math.floor(gain(a))+'</sup>']])+
+ row(box('Bits lost from the success bound','<p class="slim">Rows give h, columns give b. Cells show −log₂ of the capped upper bound, rounded below 10 and truncated above. Darker cells force lower success. A dash gives no loss.</p>'+map+`<p class="slim">${fmt(a.N)} raw seed bits · ${fmt(a.H)} circuit bits · ${fmt(a.L)} CNF bits · ${fmt(a.c)} clauses</p>`+more('Exact upper bound',a.num+' / '+a.den)),
+ box('Two products, all affine predictions','<p class="slim">Fixed projection onto both product wires. The table maximizes over 1,024 affine maps with no edits.</p>'+table(['Allowed error vectors','Rank','Optimum'],p.spaces.map((u,i)=>[u.map(z=>bin(z,2)).join(' '),Math.log2(u.length),p.best[i]+' / 16']))+
+ note('Complete model','With no errors or edits, 9 of 16 data starts attain a verified affine gate trace. The other entries measure just the two product wires.')+
+ more('Two-product circuit · '+t.H+' bits',t.raw)+more('Tagged formula · '+t.L+' bits',t.cnf)+more('16 complete models',t.cases.filter(v=>v.model).map(v=>v.seed+' → '+v.model).join('<br>'))))+
+ note('Proved under Dₘ','A low-degree cover of successful complete assignments makes inverse-polynomial total success sufficient. No single model needs frequent sampling. Unrestricted seed replacement is still open.',true)
+}
+
+
+function paint(){
+ const id=document.activeElement.id;
+ document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+ $('page').innerHTML=[span,density,degree,budget,shield,oracle,trace][section]();
+ if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>

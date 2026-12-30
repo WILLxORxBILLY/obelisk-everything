@@ -1,5 +1,7 @@
 # 08 · Low-degree proposals
 
+**[Numbered report](REPORT.md) · [Seven-view interactive atlas](atlas.html) · [Exact source data](atlas.json)**
+
 [Theorem and algorithm](SPAN.md) · [Rank and averaging](Learn.lean) · [Lean log](Learn.log) · [Native fixture, reversals and commands](native/README.md) · [Previous report](../replace/REPORT.md)
 
 Starting point `c6695e0bcc10e15bf286e930238f2a6644490bd6`. For a partial sampler a frequent verified word together with a low-degree cover on retained tapes suffices under fixed exclusion. The proof permits hidden low-rank errors. These are sufficient hypotheses. No general sampler or new language rule is assumed.
@@ -21,3 +23,17 @@ python3 -IB controls.py | diff -u controls.log -
 [Complete witnesses](TRACE.md) · [Character estimates](Character.lean) · [Wire tests](wires.py) · [Log](wires.log) · [Exact data](wires.json)
 
 The proof driver now includes Character with four further dependency reports. Run `python3 -IB wires.py | diff -u wires.log -` with pipefail to check the saved model traces, complete coordinate degrees, projected optima and 720 rational edit bounds. The underlying Fourier and complexity arguments are written proofs with the exact Lean coverage specified in §5.
+
+## Seven-view explorer
+
+[Interpolation](figures/span.png) · [Sampling](figures/density.png) · [Degree](figures/degree.png) · [Budgets](figures/budget.png) · [Shield](figures/shield.png) · [Oracle](figures/oracle.png) · [Witnesses](figures/trace.png)
+
+Use Python 3.12.14, Playwright 1.62.0, Chromium 156.0.8078.79 at `/usr/bin/chromium` and Liberation fonts. Run from this directory.
+
+```sh
+set -eo pipefail
+python3 -IB atlas.py | diff -u atlas.log -
+python3 -IB render.py | diff -u render.log -
+```
+
+[Source](template.html) · [Data build](atlas.py) · [Data log](atlas.log) · [Render driver](render.py) · [Render log](render.log). The file embeds all data and works offline. The browser exercised 1,209 states, then actual input changes, promise reversals and width checks down to 320 px. Default execution verifies bytes. Use `--write` with controls.py, wires.py, atlas.py and render.py in that order to regenerate their outputs. Renders depend on the stated environment. The plots use formulas at large sizes. No asymptotic conclusion rests on a screenshot or exhaustive finite check.
