@@ -20,8 +20,8 @@ def certify_psd(t):
     assert margin>0
     return str(margin)
 D=10**13
-def verify(count,n):
-    path=Path('certificates/dual%d.txt'%count)
+def verify(count,n,name="dual"):
+    path=Path(f"certificates/{name}{count}.txt")
     values=iter(map(int,path.read_text().split()))
     def read(*shape):
         return np.array([next(values) for _ in range(prod(shape))],dtype=object).reshape(shape)
@@ -112,5 +112,5 @@ def verify(count,n):
     return dict(count=count,degree=n-1,margin=margins,nats=str(v),floor12=int(lo*10**12))
 if __name__=='__main__':
     if not __debug__:raise RuntimeError("assertions required")
-    results=[verify(1,10),verify(4,11)]
+    results=[verify(1,10),verify(4,11),verify(1,10,"free")]
     Path('certificates/dual.json').write_text(json.dumps(results,indent=1)+'\n')

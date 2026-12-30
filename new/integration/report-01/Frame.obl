@@ -1,0 +1,27 @@
+model Frame {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read c = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read s = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read phase = [0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,1]
+read reversePhase = [0,0,0,0,0,0,0,1,0,0,1,0,0,0,1,1]
+read parity = other(a,c)
+read pivot = change(s,parity)
+read selected = other(c,pivot)
+read partner = other(selected,parity)
+read first = change(r,selected)
+read second = change(r,partner)
+prove force(r,0,other(first,phase),0)
+prove force(r,1,other(first,phase),0)
+prove force(r,0,other(second,reversePhase),0)
+prove force(r,1,other(second,reversePhase),0)
+prove covers([r,selected],phase)
+prove covers([r,partner],reversePhase)
+refute covers([a,c,r],phase)
+refute covers([s,r],phase)
+refute covers([phase],reversePhase)
+prove force(r,0,phase,0)
+prove force(r,1,phase,"free")
