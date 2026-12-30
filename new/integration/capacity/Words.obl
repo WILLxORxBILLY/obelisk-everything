@@ -1,0 +1,25 @@
+model Words {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read x0 = [0,0,0,0,0,0,1,1,1,1,1,0,1,0,1,0]
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1]
+read x2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1]
+read a0 = [0,1,0,1,0,1,1,0,1,0,1,0,0,0,0,0]
+read a1 = [0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,0]
+read a2 = [0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0]
+read y0 = [1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1]
+read y1 = [0,1,1,0,0,1,1,0,0,1,1,1,0,0,1,1]
+read y2 = [0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,0]
+read y3 = [0,0,0,0,0,0,0,1,1,1,1,0,1,1,1,1]
+prove covers([x0,x1,x2,a0,a1,a2],y0)
+prove covers([x0,x1,x2,a0,a1,a2],y1)
+prove covers([x0,x1,x2,a0,a1,a2],y2)
+prove covers([x0,x1,x2,a0,a1,a2],y3)
+prove covers([y0,y1,y2,y3,a0,a1,a2],x0)
+prove covers([y0,y1,y2,y3,a0,a1,a2],x1)
+prove covers([y0,y1,y2,y3,a0,a1,a2],x2)
+refute covers([y0,y1,y2,y3],x0)
+refute covers([y0,y1,y2,y3],a0)
+refute covers([x0,x1,x2],y0)
+refute covers([a0,a1,a2],y0)

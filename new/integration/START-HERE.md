@@ -18,7 +18,7 @@
 
 [Source graph, theorem ledger and priority corrections](capacity/Ledger.md) · [Source receipts](logs/capacity-sources.txt) · [Lean, native and numerical checks](logs/capacity.txt)
 
-These are written proofs under the stated contracts. The [original attempted converse](attempts/Conditional-chain.md) is preserved. [No finite dimension bound](capacity/Dimension.md) holds for all finite terminal menus. The particular two-qubit optimum remains open.
+These are written proofs under the stated contracts. The [original attempted converse](attempts/Conditional-chain.md) is preserved. [No finite dimension bound](capacity/Words.md) holds in general even for one quantum output. [Earlier menu example](capacity/Dimension.md). The particular two-qubit optimum remains open.
 
 ## Preserved work
 
