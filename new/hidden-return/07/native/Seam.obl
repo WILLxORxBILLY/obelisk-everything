@@ -1,0 +1,13 @@
+# Four incompatible upstream obligations, two identified return commands.
+model Seam { case 4 }
+read u = [0,0,1,1]
+read v = [0,1,0,1]
+read grp = u
+read idx = v
+read merged = other(u,u)
+refute covers(merged,u)
+refute covers(grp,v)
+refute covers(idx,u)
+prove covers([grp,idx],u)
+prove covers([grp,idx],v)
+refute covers(merged,other(u,v))

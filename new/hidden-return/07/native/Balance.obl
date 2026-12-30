@@ -1,0 +1,14 @@
+# A, B, C at a row. Alternating triples are absent.
+model Balance { case 6 }
+read a = [0,0,0,1,1,1]
+read b = [0,0,1,0,1,1]
+read c = [0,1,1,0,0,1]
+read l = other(a,b)
+read r = other(b,c)
+read one = [1,1,1,1,1,1]
+prove force(l,1,r,0)
+prove force(r,1,l,0)
+refute covers([a,b],c)
+refute covers([b,c],a)
+refute covers([a,c],b)
+prove covers([a,l,r],c)

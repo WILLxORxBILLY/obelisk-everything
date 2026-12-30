@@ -1,0 +1,12 @@
+# Joint boundary parity is absent from either local singleton.
+model Coupling { case 4 }
+read left = [0,0,1,1]
+read right = [0,1,0,1]
+read linkbit = other(left,right)
+read joined = other(left,linkbit)
+refute covers(left,linkbit)
+refute covers(right,linkbit)
+prove covers([left,right],linkbit)
+prove covers([left,linkbit],right)
+refute covers(left,joined)
+prove covers(joined,right)
