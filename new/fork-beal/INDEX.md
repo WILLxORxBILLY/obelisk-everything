@@ -73,3 +73,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [Trace](after/witness/Trace.lean) after Independent · [Six reports](after/witness/Trace.log) · [Total-language consequences](after/witness/TOTAL.md) · [Uniform family](after/witness/scale/fix.png) and [checks](after/witness/scale/scale.py).
 
 * [Omit](after/witness/Omit.lean) after Trace · [Eight reports](after/witness/Omit.log) · [Conditional hierarchy consequence](after/witness/OMIT.md).
+
+* [Tags](after/witness/Tags.lean) after PairFamily · [Six reports](after/witness/Tags.log) · [Sharp cost](after/witness/TAGS.md) · [Stops](after/witness/blueprint/Stops.lean) · [Eight reports](after/witness/blueprint/Stops.log) · [Blueprint comparison](after/witness/blueprint/README.md) · [Exact data](after/witness/controls.json).

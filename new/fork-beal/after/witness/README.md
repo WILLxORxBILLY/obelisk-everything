@@ -44,3 +44,7 @@ A finite cap $c>1$ would make every total language in NP and coNP $\lceil\log_2 
 ## 6–8. Certified omissions
 
 [The hierarchy obstruction](OMIT.md) shows that even a sound, total polynomial certificate excluding one possible threshold of survival on nested commitments would imply Boolean hierarchy collapse. The cap alone gives no such certificate.
+
+## 9–11. Rank, shared cost and weighted counts
+
+[Uniform tag comparison](TAGS.md) realizes a triangular rank of $2^p-1$ with $p+1$ paid products. Three panels sharing the comparison have worst ambiguity $2^m$, 2 and 1. [Independent Blueprint proof](blueprint/README.md) gives an exact permanent identity and separates weighted mass from unweighted count, parity and existence. [Exact controls](controls.json) · [Run log](uniform.log).
