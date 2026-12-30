@@ -19,3 +19,5 @@
 ## The sovereign boundary
 
 [06 · What can a shared port leave in the fusion?](REPORT-06.md) returns to F2–F8 directly. A positive result retains both comparison meanings at a fixed one-contact division. The end reading obeys a parity law when several sides join.
+
+[07 · Which line remembers the missing junction?](REPORT-07.md) tests actual rational directions. Two lines with known roles or three suitably constructed anonymous lines recover a direction they all omit.
