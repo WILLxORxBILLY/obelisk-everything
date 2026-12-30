@@ -1,0 +1,22 @@
+# On H_A the word A swaps B,C and AA fixes B,C.
+# Every hit on the last B retains a hit against B.
+model Two {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+case p = [a,b,c]
+read zero = other(compare(a,p),compare(a,p))
+case once = [produce(a,a),produce(a,b),produce(a,c)]
+case twice = [produce(a,produce(a,a)),produce(a,produce(a,b)),produce(a,produce(a,c))]
+read hit = compare(a,p)
+prove covers(hit,compare(a,once))
+prove covers(hit,compare(a,twice))
+refute covers(hit,compare(b,once))
+refute covers(hit,compare(b,twice))
+prove force(zero,0,compare(b,once),"free")
+prove force(zero,0,compare(b,twice),"free")
+case bab = [produce(b,produce(a,produce(b,a))),produce(b,produce(a,produce(b,b))),produce(b,produce(a,produce(b,c)))]
+case baab = [produce(b,produce(a,produce(a,produce(b,a)))),produce(b,produce(a,produce(a,produce(b,b)))),produce(b,produce(a,produce(a,produce(b,c))))]
+prove force(zero,0,compare(b,bab),0)
+prove force(zero,0,compare(b,baab),"free")

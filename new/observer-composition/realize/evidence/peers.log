@@ -1,3 +1,10 @@
+policy/Operational.lean: OK
+policy/Operational.obl: OK
+origin/Origin.lean: OK
+origin/Motion.lean: OK
+origin/Occurrence.lean: OK
+origin/Guard.lean: OK
+origin/Guard.obl: OK
 integration/Boundary.lean: OK
 integration/Boundary.obl: OK
 glue/Context.lean: OK
@@ -54,6 +61,45 @@ blueprint/Port
 'Port.Sharp.total' depends on axioms: [propext]
 'Port.Sharp.no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Port.Sharp.depth_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+policy/Operational
+'Operational.commonKey' does not depend on any axioms
+'Operational.obstruction' does not depend on any axioms
+'Operational.glue' does not depend on any axioms
+'Operational.earlyHide' does not depend on any axioms
+'Operational.xorGame' does not depend on any axioms
+'Operational.triple' depends on axioms: [propext, Quot.sound]
+'Operational.properPairs' depends on axioms: [propext, Quot.sound]
+'Operational.fairMixture' depends on axioms: [propext, Quot.sound]
+'Operational.nextF' depends on axioms: [propext, Quot.sound]
+'Operational.nextJ' depends on axioms: [propext, Quot.sound]
+'Operational.fraction' depends on axioms: [propext, Quot.sound]
+'Operational.interval' depends on axioms: [propext, Quot.sound]
+'Operational.reset' depends on axioms: [propext, Quot.sound]
+'Operational.phase5' depends on axioms: [propext, Quot.sound]
+'Operational.release' depends on axioms: [propext, Quot.sound]
+'Operational.twoCounters' depends on axioms: [propext, Quot.sound]
+'Operational.toggle' does not depend on any axioms
+'Operational.oddCycle' does not depend on any axioms
+origin/Origin
+'Origin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.open_of_meets' depends on axioms: [propext]
+origin/Motion
+'Motion.commutation' depends on axioms: [propext]
+'Motion.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+origin/Occurrence
+'Occurrence.return_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.no_current_witness' depends on axioms: [propext, Quot.sound]
+'Occurrence.two_readings' depends on axioms: [propext]
+'Occurrence.same_answer' depends on axioms: [propext]
+'Occurrence.no_escape' depends on axioms: [propext, Quot.sound]
+origin/Guard
+'Guard.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
 hidden/Cutoff
 'Cutoff.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cutoff.scale_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -113,3 +159,5 @@ Boundary.obl 8 judgments exit 0, each reversed alone exit 2 with only its own in
 Anchor.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Carry.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Drain.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Operational.obl 18 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Guard.obl 16 judgments exit 0, each reversed alone exit 2 with only its own index rejected

@@ -1,4 +1,20 @@
-# Where a boundary begins
+# When a question can run
+
+[Theorem atlas](ATLAS.md) · [Interactive lab](realize/index.html) · [Seven plates](realize/evidence/plates.pdf) · [Operational handoff](HANDOFF.md) · [Replay](CHECKS.md) · [Journal](JOURNAL.md)
+
+**Start with [17](REPORT-17.md)** for the necessary and sufficient test. A single relation must keep meanings and physical codes compatible through every command and combination. Some finite set of authorized reads must let the loader pick a permitted code in this same relation for every input. Without an actual executor even one available comparison can fail to run.
+
+Try **Two sides** in the lab. The words A and AA agree on the feasibility of every later sequence. Put B before and after each to see what substitution reveals.
+
+* [14 · Internal representation](REPORT-14.md) derives an exact finite test by deleting columns and an arbitrary-domain test by rank and order.
+* [15 · Completion and context](REPORT-15.md) shows why one probe on the path splits every meaning. It computes the optimal additional comparisons under full positive substitution.
+* [16 · Dictionary and execution](REPORT-16.md) separates free operations, paid formation and one real production word. It identifies the assumptions of every dictionary entry.
+* [17 · Realization](REPORT-17.md) gives the theorem, its failed converses and a sharp family of simultaneous obstructions.
+* [18 · Two-sided feasibility](REPORT-18.md) derives a complete family of two-letter tests and bounds the cost of learning the action.
+
+![Two words with the same future can still behave differently as factors](realize/evidence/plate-7.png)
+
+## Where a boundary begins
 
 [Try the four items](primitive/index.html) · [Mobile view](primitive/evidence/inspector-390-0.png) · [Journal](JOURNAL.md) · [Proofs and checks](CHECKS.md)
 

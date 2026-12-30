@@ -1,0 +1,37 @@
+model Context {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read unit = [1,1,1,1,1,1,1,1]
+read parity = other(x,y)
+read pay = change(x,y)
+read left = other(x,z)
+read right = other(y,z)
+read agree = other(unit,parity)
+read joint = other(left,right)
+refute covers([left,right],z)
+prove covers([left,x],z)
+prove covers([left,right],parity)
+refute covers([parity],pay)
+prove force(parity,1,pay,0)
+refute force(agree,1,pay,1)
+prove covers([parity,x],y)
+refute covers([x],y)
+refute covers([pay],joint)
+prove force(unit,1,other(joint,parity),0)
+read win = other(unit,other(joint,pay))
+refute covers([parity],win)
+prove covers([parity,pay],win)
+read A0 = other(unit,x)
+read A1 = y
+read test = other(A0,change(z,other(A0,A1)))
+prove force(z,0,other(test,A0),0)
+prove force(z,1,other(test,A1),0)
+refute covers([x,y],test)
+prove covers([x,y,z],test)
+read repair = other(test,pay)
+prove covers([repair,test],pay)
+refute covers([repair],pay)

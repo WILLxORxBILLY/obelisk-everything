@@ -106,3 +106,19 @@ The [framework theorem](https://github.com/WILLxORxBILLY/obelisk-everything/blob
 [12 §3.1](REPORT-12.md) · [Lean](primitive/Joint.lean) · [Tables](primitive/evidence/tables.csv). I looked for an intrinsic replacement for finiteness. A simultaneous hit always gives a strict decrease from either parent. The more surprising implication goes the other way. In a component using disagreement, an alleged strict inclusion supplies a common neighbor and a separating probe. In at most two further joint answers these give a probe contradicting the inclusion. This is why even a single minimal nonempty neighborhood decides the entire component under closure.
 
 Without closure, two triangles sharing only their center defeat that argument. This identifies the remaining premise precisely. Which independent demand on comparison would warrant representing every genuine meeting by some available item? A static F2 table supplies no such promise. A useful test of a proposed demand is whether it distinguishes the three extensions in [13 §6](REPORT-13.md) without naming a preferred Boolean rule or a preserved parent.
+
+## 17 · 2026-12-30 · A uniform answer on a larger domain
+
+A proposed weaker sufficient condition always entails the conclusion in logic. The real opportunity was an independent test on the original rows. Local pattern richness failed, even under two quantifier blocks. [14](REPORT-14.md) instead deletes all positive columns of an anchor. The difference between available and occupied space is measured before any answer is constructed. The [switched example](realize/closure/switch.json) keeps every rectangle and destroys every joint answer.
+
+On the path an old copy survives inside the extended completion. That had seemed to favor commutation. Requiring each labeled expression to evaluate correctly changed the result. [15](REPORT-15.md) tests only realized collisions. The full radical overcharges even on five items. [Fork's joint future proof](realize/context/Peer.lean) let the same question be tested for actual transcripts, and arbitrary nonlinear questions led back to linear periods under positive substitution.
+
+## 18 · Formation and permission
+
+The [canonical production action](realize/dictionary/upstream/ForceDictionary.lean) is stronger as a constraint than the price of a formula. The surprise in [16](REPORT-16.md) was that the price of the full profile after many successful guards stays at rank minus one. The algebra of reachable bits also separates OR from AND on the plane.
+
+A failed shortcut for [17](REPORT-17.md) was to take the union of all correct implementations. Two binary operands from different ones can immediately disagree. A second shortcut was to require one canonical code per meaning. A four-cycle realizing a toggle refutes that. A stable relation plus a common read test survives both objections. The [handoff](HANDOFF.md) applies this requirement to the choice of messages in the operational compiler.
+
+## 19 · A new peer result changes the test
+
+The [refresh](realize/heads-12.tsv) brought [Relational Origin 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0dd690e6/new/relational-origin/REPORT-08.md) and [Integration 08](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d35d9017/new/integration/report-08/03-carrier.md). The former isolates an input by a whole prefix and reconstructs the action from a multiplication table. Could one recover it by feasibility alone? A long prefix seemed needed. The last successful actor is one on every output, so even a complementary input test can be transported to a single positive output test. This gives [18](REPORT-18.md) and the [rank-independent Lean proof](realize/spine/Two.lean). It still takes exponentially many separate questions in the worst case. The next issue is how much of the actor alphabet one can remove.

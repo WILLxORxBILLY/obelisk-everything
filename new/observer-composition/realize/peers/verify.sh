@@ -10,10 +10,10 @@ import os,subprocess,tempfile
 from pathlib import Path
 with tempfile.TemporaryDirectory() as d:
     env=dict(os.environ,LEAN_PATH=d)
-    for f in ['integration/Boundary','glue/Context','blueprint/Port']+['hidden/'+key for key in ['Cutoff','OneWait','Flow','Drain','Simulation','Frequency','Order']]:
+    for f in ['integration/Boundary','glue/Context','blueprint/Port','policy/Operational','origin/Origin','origin/Motion','origin/Occurrence','origin/Guard']+['hidden/'+key for key in ['Cutoff','OneWait','Flow','Drain','Simulation','Frequency','Order']]:
         print(f,flush=True)
         subprocess.run(['lean','-j2','-o',d+'/'+Path(f).name+'.olean',f+'.lean'],env=env,check=True)
 PY
-for lane in integration glue entropy blueprint hidden; do
+for lane in integration glue entropy blueprint hidden policy origin; do
   (cd "$lane" && python3 ../../../boundary/native.py ./*.obl)
 done

@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk · When a question can run</title>
+<style>
+:root{--bg:#f6f4eb;--ink:#172e39;--muted:#405b64;--green:#006958;--warm:#9c351a;--border:#bec8c4;--paper:#fffef9;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 "DejaVu Sans",sans-serif}main{max-width:1240px;margin:0 auto;padding:24px 36px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 48px/1.08 "Bitstream Charter",Georgia,serif;letter-spacing:-1px}h1{margin:10px 0 19px}h2{font-size:35px;margin:8px 0 6px}h3{font-size:26px;letter-spacing:0}p{color:var(--muted);margin:7px 0 13px}small,.kicker{display:block;font:700 12px/1.48 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}.meta,.actions,nav,footer,.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.meta,footer{justify-content:space-between}nav{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border-block:1px solid var(--border);padding:6px 0}button,select{font-family:inherit;font-size:14px;font-weight:bold;line-height:1.35;border:1px solid var(--border);border-radius:6px;color:inherit;background:var(--paper);padding:9px 15px;min-height:42px;cursor:pointer}nav button{background:none;border:none}button.on,button[aria-pressed=true]{background:var(--ink);color:white;border-color:transparent}button:hover{box-shadow:inset 0 0 0 2px #d69246}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d46f2f;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.11fr 1fr;gap:16px;margin:17px 0}section,.card{border-radius:12px;background:var(--paper);border:1px solid var(--border);padding:22px 25px;min-width:0}section .actions{margin:14px 0}section:first-child{background:#edf2ee}section strong{color:var(--ink)}.hero{margin:20px 0 0}.hero p{font-size:17px;max-width:1050px}.note{padding:14px 18px;border-left:4px solid var(--green);background:#daeee7;color:#12453b;margin:16px 0 0}.note.fail{border-color:var(--warm);background:#fbe5d9;color:#832d16}.note b{display:block;font-size:18px;margin-bottom:4px}.stats{gap:22px;margin:16px 0}.num{font:38px/1.2 "Bitstream Charter",Georgia,serif;display:block}.legend,footer{font-size:13px;color:var(--muted);line-height:1.5}footer{padding:10px 0 0;border-top:1px solid var(--border)}svg{width:100%;max-height:295px;display:block;margin:6px auto}svg text{font:600 15px var(--mono);text-anchor:middle;dominant-baseline:middle}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--border)}th{font-size:13px;color:var(--muted)}td{font-family:var(--mono)}.hi{background:#fce2cd}.pass{background:#d1ede3}.big{font:24px/1.5 var(--mono);margin:14px 0}.words{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.words button{font-family:var(--mono);font-size:16px;min-height:47px}.words button[aria-pressed=true]{background:#205162}.words button[aria-pressed=false]{color:var(--green);background:#fafff7;border:2px dashed #138779}.dep{margin:18px 0;display:grid;gap:11px;grid-template-columns:1fr 1fr}.dep button{text-align:left;padding:15px 19px;background:var(--paper);font-weight:normal}.dep strong{font-size:20px;display:block;margin:5px 0}.dep p{font-size:15px;margin:0}.dep button:last-child{background:#173846;color:white}.dep button:last-child small,.dep button:last-child p{color:#bde4db}.rule{background:#e0e8e4;padding:14px;border-radius:6px;margin:12px 0;font-family:var(--mono);font-size:16px}.bar{font:15px var(--mono);letter-spacing:1px;overflow-wrap:anywhere}.range{width:100%;accent-color:var(--green);margin:14px 0}select{max-width:100%}td button{min-height:30px;padding:4px 13px}#plate{min-height:470px}details{margin:12px 0}summary{cursor:pointer} .fit{color:var(--green)}.bad{color:var(--warm)}
+@media(max-width:960px){main{padding:20px}nav{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}section{padding:16px}th,td{padding:7px 4px;font-size:13px}}
+@media(max-width:790px){.grid,.dep{grid-template-columns:1fr}main{padding:15px}h1{font-size:36px}h2{font-size:28px}nav{grid-template-columns:1fr 1fr}nav button{padding:7px;font-size:13px}body,.hero p{font-size:15px}.num{font-size:30px}small,.kicker{font-size:11px}.big{font-size:19px}.rule{font-size:13px}.stats{gap:14px}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{max-width:1220px}}
+select{padding:9px 11px;background:white;border:1px solid var(--green);font:700 15px var(--mono);border-radius:6px;color:var(--ink)}
+.answer{white-space:nowrap}.diff{background:#ffdcc4;color:#812911;outline:3px solid #ffdcc4;font-weight:700}
+@media(max-width:960px){nav button:last-child{grid-column:1/-1}}
+</style>
+<main><div class="meta"><small>OBELISK &nbsp; / &nbsp; 14–18</small><small id="count"></small></div>
+<h1>When a question can run</h1><nav id="nav" aria-label="Theorem experiments"></nav>
+<div id="plate"></div><footer><span id="source"></span><span>Exact finite examples &nbsp; · &nbsp; All data embedded</span></footer></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), titles=['Map','Availability','Context','Production','Selection','Reuse','Two sides'];
+let mode=0,sw=0,col=1,mask=8,fut=0,tail=0,n=5,requests=511;
+const bit=(m,i)=>m>>i&1;
+const button=(label,on,act,id='')=>'<button '+(id?'id="'+id+'"':'')+' aria-pressed="'+on+'" onclick="'+act+'">'+label+'</button>';
+function change(f){const id=document.activeElement.id; f();draw();if(id&&$(id))$(id).focus({preventScroll:true})}
+function go(i){mode=i;draw()}
+const hero=(k,t,p)=>'<div class="hero"><small>'+k+'</small><h2>'+t+'</h2><p>'+p+'</p></div>';
+const grid=(a,b)=>'<div class="grid"><section>'+a+'</section><section>'+b+'</section></div>';
+const info=(pass,t,p)=>'<div class="note '+(pass?'':'fail')+'" role="status"><b>'+t+'</b>'+p+'</div>';
+const num=(k,n)=>'<div><small>'+k+'</small><span class="num">'+n+'</span></div>';
+const table=(hs,rows)=>'<table><thead><tr>'+hs.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([cls,...cells])=>'<tr class="'+cls+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const svg=(w,h,title,s)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'">'+s+'</svg>';
+const line=(x,y,u,v,c='#68858a',dash='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+const node=(x,y,s,on)=>'<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+(on?'#006958':'#fffef9')+'" stroke="#205162" stroke-width="2"/><text x="'+x+'" y="'+y+'" fill="'+(on?'white':'#172e39')+'">'+s+'</text>';
+const panels=[
+['14 · F1–F3 plus equality tests','Is the answer already an item?','Delete the probes an anchor hits. Rank loss and surviving row counts decide finite closure.'],
+['15 · Positive completion plus real contexts','May two terms share a name?','Pull back the whole future question. A single added probe can split every old meaning.'],
+['16 · Specified dictionary operations','Can one production word answer it?','The support must fit an affine flat. Even a one-product formula can fail this test.'],
+['17 · Read permissions plus a fixed executor','Can the loader choose a code?','Remove impossible codes, then look for one read pattern approached by failures of every remaining choice.'],
+['17 · All constructors and continuations','Can the same choices survive reuse?','One closed relation must contain every chosen input. Many correct local choices can leave no compatible family.'],
+['18 · Guarded production','What does one actor on each side reveal?','All suffixes together can miss a swap. A short two-sided test detects every change of the action.']];
+function overview(){return hero('Dependency atlas','Which implication are you testing?','Each experiment states what it needs. Availability and formation give different ways to obtain an answer. Contextual equality, access and an actual executor are separate checks.')+
+'<div class="dep">'+panels.map(([a,b,c],i)=>'<button onclick="go('+(i+1)+')"><small>'+a+' ↗</small><strong>'+b+'</strong><p>'+c+'</p></button>').join('')+'</div><p class="legend">Use the tabs to change a premise. Successful implementation means correctness when invoked. No experiment assumes an event must occur.</p>'}
+function availability(){
+ const s=data.switches, a=sw?s.Switched:s.Original;
+ let cells='';
+ const hit=(i,j)=>bit(a.row_masks[i],j), cols=[1,3,14]
+ for(let i=0;i<28;i++)for(let j=0;j<28;j++){
+ const diff=bit(s.Original.row_masks[i],j)!==bit(s.Switched.row_masks[i],j)
+ cells+='<rect x="'+(11*j+5)+'" y="'+(11*i+5)+'" width="10" height="10" fill="'+(hit(i,j)?(sw&&diff?'#b74620':'#006958'):(sw&&diff?'#ffdbb8':'#d9e3dd'))+'"><title>'+s.names[i]+' × '+s.names[j]+' = '+hit(i,j)+'</title></rect>'}
+ const left='<h3>28 items, 168 hits between pairs</h3><div class="actions">'+button('Original',!sw,'change(()=>sw=0)','before')+button('Reverse the cut',!!sw,'change(()=>sw=1)','after')+'</div>'+svg(318,318,'28 by 28 comparison table',cells)+'<p class="legend">Dark cells give 1. Orange marks reversed entries. The cut isolates the four labels 01, 23, 45 and 67.</p>';
+ const right='<small>Test the edge 02, 04</small><div class="stats">'+num('joint pairs',a.joint_pairs)+num('rank loss',a.anchors[1].loss)+num('deficit',a.deficit)+'</div>'+table(['Probe','02','04','24'],[8,0].map(i=>[sw?'hi':'',s.names[i].slice(1),...cols.map(c=>hit(c,i))]))+info(!sw,sw?'Both inputs agree. The answer changes.':'Item 24 answers the joint question.',sw?'Probes 13 and 01 refute determination of 24. Checking all other candidates rules out every joint answer.':'Its reading is the disagreement of 02 and 04 on every probe. Each of the 168 positive pairs has one such row.')+'<p>Each anchor has 12 distinct neighboring rows. Deleting its positive probes leaves <b>'+a.anchors[1].restricted+'</b> distinct restrictions. Rank drops by one, so each restriction has room for two rows.</p><div class="rule">28 × (2 × '+a.anchors[1].restricted+' − 12) = '+a.deficit+'</div>';
+ return hero('14 · Internal representation','The same rectangles, different answers','Items are pairs of eight letters. Originally they hit when they overlap in one letter. Reversing a cut preserves every comparison of two pairs of items and all degree counts.')+grid(left,right)
+}
+function context(){
+ let figure=line(66,56,210,56)+line(210,56,354,56)
+ const m=[0,1,2].map(i=>bit(col,i))
+ for(let i=0;i<3;i++)figure+=m[i]?line(66+144*i,56,210,169,'#b74620','6 3'):''
+ figure+=node(210,169,'t',true)+m.map((v,i)=>node(66+144*i,56,'xyz'[i],v)).join('')
+ let left='<h3>The path x — y — z</h3>'+svg(420,205,'Probe t and its new edges',figure)+'<small>Which items does t hit?</small><div class="actions">'+m.map((v,i)=>button('xyz'[i]+' = '+v,!!v,'change(()=>col^='+(1<<i)+')','edge'+i)).join('')+'</div><p>Change any edge from t. Solid edges are old. Dashed edges reach the new probe. The original comparison table stays fixed.</p>'
+ const split=m[0]!==m[2], names=['','x','y','x+y','z','z+y','x+z','x+(z+y)']
+ const e=i=>m.reduce((v,a,j)=>v^(a*bit(i,j)),0)
+ const rows=[[1,4],[2,7],[3,6]].map(([i,j],k)=>[split?'hi':'pass',['010','101','111'][k],names[i]+' / '+names[j],e(i)+' / '+e(j)])
+ let right='<small>Evaluation of old terms</small><div class="stats">'+num('old meanings',3)+num('new lifts',split?6:3)+num('extra bits',+split)+'</div>'+table(['Old row','Two terms','Probe t'],rows)+info(!split,split?'The old quotient splits.':'The old quotient survives.',split?'The probe distinguishes the names x and z. Adding y to each transports this split to their products.':'The extra column gives x and z equal readings. Every pair of old terms with equal rows stays equal.')+'<div class="rule">c · (1,0,1) = '+(m[0]^m[2])+' &nbsp; mod 2</div><p class="legend">The displayed lifts count only terms formed from x, y and z. Additional expressions using t are a separate question.</p>'
+ return hero('15 · Contextual substitution','One new probe reaches every old meaning','Two different positive expressions share an old row. Their difference is always the mask 101. A new column must give that mask zero.')+grid(left,right)}
+const pair=(a,b)=>((a&1)&(b>>1))^((b&1)&(a>>1));
+function words(){
+ const queue=[{w:[],out:[0,1,2,3]}],seen=new Set()
+ const result=Array.from({length:16},()=>Array(4).fill(null))
+ for(let head=0;head<queue.length;head++){
+ const {w,out}=queue[head], k=out.join('')
+ if(seen.has(k))continue
+ seen.add(k)
+ for(let q=0;q<4;q++){
+ const f=out.reduce((z,x,i)=>z|(pair(q,x)<<i),0)
+ for(let j=0;j<4;j++){
+ const ok=out.every((x,i)=>out.every((y,h)=>x!==y||!((i^h)&j)))
+ if(ok&&result[f][j]===null)result[f][j]={w,q,out}
+ }}
+ for(let a=0;a<4;a++)queue.push({w:[...w,a],out:out.map(x=>pair(a,x)?a^x:0)})
+ }
+ return result
+}
+const pool=words()
+function production(){
+ const ans=pool[mask][fut], first=ans||pool[mask][0], labs=['0','A','B','A+B']
+ const left='<h3>Set the desired answer</h3><div class="actions">'+button('AND',mask===8,'change(()=>mask=8)','and')+button('OR',mask===14,'change(()=>mask=14)','or')+button('Other',mask===6,'change(()=>mask=6)','other')+'</div>'+table(['Input','p','q','Target','Live'],labs.map((x,i)=>['',x,i>>1,i&1,button(bit(mask,i),!!bit(mask,i),'change(()=>mask^='+(1<<i)+')','target'+i),first?labs[first.out[i]]:'–']))+'<p class="legend">Here p compares with A and q compares with B. Tap a target bit to try any question. Live shows the final profile for a shortest word, or the terminal-only solution when preservation fails.</p>'
+ const right='<small>Must the live output also determine</small><div class="actions">'+['Neither','q','p','Both'].map((x,i)=>button(x,fut===i,'change(()=>fut='+i+')','future'+i)).join('')+'</div><div class="stats">'+num('AND gates',mask.toString(2).replaceAll('0','').length%2)+num('minimum calls',ans?ans.w.length:'None')+'</div>'+info(!!ans,ans?'One word works.':first?'The terminal bit works in isolation.':'No word answers this question.',ans?'Use '+(ans.w.length?'actors '+ans.w.map(z=>labs[z]).join(' then '):'the empty word')+' and compare with '+labs[ans.q]+'.':first?'Every word giving the requested bit merges inputs that a required future question separates.':'A nonempty positive set must be an affine flat avoiding zero.')+'<p>One live profile. Fixed actors. Every miss gives zero. A final comparison is available. The future test allows a decoder on the remaining profile.</p><p class="legend">The program searches all 17 attainable transformations on the plane. The Boolean gate count allows arbitrary affine expressions and constants.</p>'
+ return hero('16 · Formation and physical production','Can a production word do the job?','Try AND, then require both original bits to survive. Try OR with no future obligation. A formula may be easy to form and impossible to execute in this interface.')+grid(left,right)}
+function limit(){
+ let odd=n%2?n:n+1,even=tail?0:odd+1
+ const left='<h3>Probe rule</h3><div class="actions">'+button('Singleton',!tail,'change(()=>tail=0)','pin')+button('Bounded odd',!!tail,'change(()=>tail=1)','tail')+'</div><p>'+(!tail?'Probe i hits exactly the presentation numbered i.':'Probe i hits every odd presentation numbered at most i.')+'</p><label for="depth">Inspect the first <strong id="depthval">'+n+'</strong> probes starting at 0</label><input id="depth" type="range" min="1" max="18" value="'+n+'" class="range" oninput="shift(+this.value)"><div id="limitTable"></div>'
+ let right='<small>Question · Is the index odd?</small><div class="stats">'+num('finite sample','Fits')+num('finite formula','No')+'</div>'+info(!tail,tail?'Even a terminating search fails.':'An unbounded search succeeds.',tail?'The all-zero pattern occurs at zero. Whenever a search stops there, a sufficiently late odd input gives the same answers.':'The all-zero pattern never occurs. Search until the unique hit appears and return the parity of that probe’s index.')+'<p>Every finite inspection admits two inputs with different answers. The difference is whether the limiting pattern of misses belongs to an actual input.</p>'
+ return hero('17 · Availability to the loader','A limit can defeat every finite question','The required row exists in the table but is unavailable as an input. Only the listed probes may be read. Increase the inspection depth to move the counterexample.')+grid(left,right)}
+function shift(v){n=v;$('depthval').textContent=n;const odd=n%2?n:n+1,even=tail?0:odd+1
+ $('limitTable').innerHTML=table(['Input','Hits','Parity'],[even,odd].map(t=>['hi',t,'<div class="bar">'+('0'.repeat(n).match(/.{1,6}/g).join('<br>'))+'</div>',t%2]))+'<p class="legend">The two inputs agree throughout the chosen prefix.</p>'}
+function reuse(){
+ const s=data.slots,alive=s.words.filter((w,k)=>!bit(requests,k)),w=alive[0]
+ const left='<h3>Which requests must be served?</h3><div class="words">'+s.words.map(([i,j],k)=>button((bit(requests,k)?'✓ ':'– ')+i+j,!!bit(requests,k),'change(()=>requests^='+(1<<k)+')','req'+k)).join('')+'</div><div class="actions"><button id="all" onclick="change(()=>requests=511)">All nine</button><button id="drop" onclick="change(()=>requests=495)">Omit 11</button></div><p>Request ij allows any left slot except i or any right slot except j. Each selected slot must represent zero. A high input and the two return codes are fixed.</p><div class="rule">'+s.solutions[requests].toLocaleString('en-US')+' valid assignments</div>'
+ let fig=''
+ for(let i=0;i<2;i++){
+ const m=i*205
+ fig+=line(42+m,123,102+m,36)+line(102+m,36,162+m,123)+line(42+m,123,162+m,123)
+ for(let j=0;j<3;j++)fig+=node(m+42+60*j,j===1?36:123,j,w&&w[i]===j)
+ fig+='<text x="'+(m+102)+'" y="171" fill="#405b64">'+['Left','Right'][i]+'</text>'}
+ let right='<small>Two triples of conflicting slots</small>'+svg(410,190,'Two complete triangles of incompatible low slots',fig)+info(!!w,w?'One compatible choice is '+w.join('')+'.':'Every choice is blocked.',w?'Use the selected green slot on a side where its digit differs from the request. All further comparisons work.':'Select at most one slot per triangle. The request bearing exactly those two digits excludes both. Drop any request to make the remaining set work.')+'<p class="legend">Within a triangle distinct slots compare positively, which would report a false distinction between zeros. Slots in different triangles are compatible.</p>'
+ return hero('17 · Common implementation','Eight codes, nine jointly impossible requests','Each proper subfamily works for arbitrarily deep expressions. Try removing just one request. The compatible choices must all be made before the results can be reused.')+grid(left,right)}
+let slot1=1,slot2=4;
+function monoid(){
+ const set=[{name:'id',v:[0,1,2,3]}],seen=new Set(['0123'])
+ for(let {name,v} of set)for(let a=1;a<4;a++){
+   const u=v.map(x=>pair(a,x)?a^x:0)
+   if(!seen.has(u.join(''))){set.push({name:(name==='id'?'':name)+'·ABC'[a],v:u});seen.add(u.join(''))}
+ }
+ return set
+}
+const bank=monoid(), letters=[1,2,3]
+function stamp(i){
+ return letters.map(a=>letters.map(b=>Number(letters.some(x=>pair(a,x)&&pair(bank[i].v[x],b)))))
+}
+function compareWords(){
+ const select=(id,i)=>'<select aria-label="Word '+id+'" id="select'+id+'" onchange="change(()=>slot'+id+'=Number(this.value))">'+bank.map(({name},j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+name+'</option>').join('')+'</select>'
+ const p=bank[slot1],q=bank[slot2],text=['miss','A','B','C'],u=stamp(slot1),v=stamp(slot2);
+ const left='<h3>Compare two words</h3><div class="actions">'+select(1,slot1)+select(2,slot2)+button('Swap vs fix',slot1===1&&slot2===4,'change(()=>{slot1=1;slot2=4})','swap')+'</div>'+table(['Input',p.name,q.name],letters.map(x=>[p.v[x]===q.v[x]?'':'hi',text[x],text[p.v[x]],text[q.v[x]]]))+'<p class="legend">Run letters left to right. C means A+B. An actor exchanges the other two profiles and fails on itself. Failure persists. The empty word is id.</p>'
+ const range=k=>Array.from(new Set(k.v)).sort().join('')
+ const yes=range(p)===range(q)
+ const rows=u.map((a,i)=>['',text[i+1],...a.map((r,j)=>'<span class="answer '+(r!==v[i][j]?'diff':'')+'">'+r+' / '+v[i][j]+'</span>')])
+ const witness=u.flat().findIndex((k,i)=>k!==v.flat()[i])
+ const right='<small>Before ↓ &nbsp; After →</small><h3>Can any input survive?</h3>'+table(['',...text.slice(1)],rows)+info(witness>=0,witness<0?'The two actions coincide.':'Try '+text[1+Math.floor(witness/3)]+' before and '+text[witness%3+1]+' after.',witness<0?'Every paired test agrees. The action on each possible input is the same.':'Each cell gives feasibility for the first and second word. Orange marks a distinction. A single separating test proves substitution unsafe.')+'<p class="legend">In this plane, future suffixes alone separate 8 classes. These nine paired tests separate all 17 actions.</p>'
+ return hero('18 · Two-sided observation','What can a yes or no answer reveal?','Pick two of the 17 possible actions. Test feasibility, the existence of at least one input that survives every letter.')+grid(left+info(!yes,yes?'All future suffixes agree.':'Some future suffix separates them.',yes?'The two ranges coincide. A later test of feasibility can see only the range.':'The ranges differ. A suffix can test for a point missing from one range.'),right)
+}
+
+function draw(){
+ $('count').textContent='Plate 0'+(mode+1)+' / 07'
+ $('nav').innerHTML=titles.map((s,i)=>button(s,mode===i,'go('+i+')','tab'+i)).join('')
+ $('plate').innerHTML=[overview,availability,context,production,limit,reuse,compareWords][mode]()
+ $('source').textContent=['Reports 14–18 · Assumptions and consequences','14 §3 · Triangular graph and switched table','15 §§1–4 · Positive expressions only','16 §§2–3 · One profile, one terminal comparison','17 §5 · Two infinite families with explicit witnesses','17 §6 · All 512 subsets verified','18 · The two-sided feasibility theorem'][mode]
+ if(mode===4)shift(n)
+}
+draw()
+</script></html>

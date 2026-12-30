@@ -82,3 +82,30 @@ Set B as above. Use the same Lean, Python, Playwright and Chromium installation 
 | Finite completion | [Ten probes](primitive/evidence/inspector-1260-1.png) | [Ten probes](primitive/evidence/inspector-390-1.png) |
 | Disjoint sets | [Fresh singleton](primitive/evidence/inspector-1260-2.png) | [Fresh singleton](primitive/evidence/inspector-390-2.png) |
 | No fixed answer | [Two new probes](primitive/evidence/inspector-1260-3.png) | [Two new probes](primitive/evidence/inspector-390-3.png) |
+
+## Reports 14–18 · joint replay
+
+[Full output](realize/evidence/replay.log) · [Component replay](realize/evidence/peers.log) · [Source objects and SHA-256](realize/peers/pins.tsv) · [Browser checks](realize/evidence/browser.log) · [Seven plates](realize/evidence/plates.pdf)
+
+From this directory in a repository with the listed peer objects, use a fresh absolute BUILD path for [build-native.sh](build-native.sh). On Linux these runs used Rust/Cargo 1.90.0, Lean 4.36.0, Python 3.12.14, Playwright 1.62.0, pypdf 6.21.4 and /usr/bin/chromium 156.0.8078.79. Set B to the interpreter from that build. Use a copy if keeping the output tree immutable, as the checks regenerate figures, data and logs.
+
+```bash
+sha256sum --check --quiet SHA256SUMS
+bash build-native.sh "$BUILD"
+export B="$BUILD/w/fundamental/rust/target/debug/obelisk-lang"
+CHECK_REFS=1 bash realize/verify.sh
+```
+
+[package.sh](realize/package.sh) exports the committed tree, pinned primary sources, selected peer texts, locked Rust dependencies and the repository replacement core into a fresh absolute ZIP path. Packaging requires the Git objects and access to locked crates or a populated Cargo cache. To execute from that ZIP, extract it including its hidden `.cargo` directory and run `bash REPLAY.sh` in the extracted root. It checks the manifest, builds with `cargo build --frozen` and works on a temporary copy. The archive needs the listed system tools. No remote source acquisition is part of that replay. The historical v8 dependency is absent from the foundations tree. The repository stand-in remains explicit in both builds.
+
+| Scope | Lean checks and written proofs | Native judgments |
+|---|---|---:|
+| [14](realize/closure/replay.log) | 16 printed dependencies, structural and switching criteria using the earlier Joint proof. Finite deficit, counting, logical lower bound and infinite models are written. | 56 |
+| [15](realize/context/replay.log) | 12 new dependencies, plus Context imported verbatim. Counts, optimal number of probes and projection application are written. | 20 |
+| [16](realize/dictionary/evidence/lean.log) | 7 new dependencies. The [bridge](realize/dictionary/verify.sh) uses Std, the saved Covers definition, unchanged ForceDictionary body and a prefix with lemma declarations spelled theorem. The costs and restoration bounds are written. | 22 and 8 upstream |
+| [17–18](realize/evidence/spine.log) | 28 new dependencies. Selector, online obstruction, stability and division, comparison examples and two-sided graph separation over the imported Origin interface. Query complexity, arbitrary index compactness, arbitrary finite arities and the graph bound are written extensions. | 14 |
+| [Peer extracts](realize/peers/verify.sh) | 15 unmodified Lean files, 115 printed dependencies. Includes the five requested commits, Integration 08 and Relational Origin 08. Replays component proofs. The full Hidden Return undecidability reduction and the upstream Mathlib projects are outside this replay. | 163 |
+
+The 63 new printed declarations use at most propext, Classical.choice and Quot.sound. The counts exclude repeated peer dependencies. All 283 native judgments passed. [The runner](boundary/native.py) checks the actual source digest, reverses each verdict alone, requires exit 2 and checks the unique failing index. These are instance tests. No native proof of a universal quantifier is inferred.
+
+[Offline renderer](realize/render.py) blocks page networking, checks both matrices, all eight path columns, all 64 plane settings against independent flat certificates, 36 finite inspections, all 512 loading families and all 289 ordered pairs of plane words. It exercises seven views at six widths from 320 through 1,240 pixels. [Mobile](realize/evidence/view-390-6.png) · [Desktop](realize/evidence/view-1240-6.png) · [Atlas](ATLAS.md). Rasterization depends on local Chromium and fonts. The script verifies answers and layout at replay time.

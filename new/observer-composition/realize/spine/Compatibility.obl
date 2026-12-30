@@ -1,0 +1,16 @@
+# Two triples of slots. S and H are the fixed returns for a miss and hit.
+model Choices {
+ port [s,h,a,b,c,d,e,f]
+ compare = [[0,1,0,0,0,0,0,0],[1,0,1,1,1,1,1,1],[0,1,0,1,1,0,0,0],[0,1,1,0,1,0,0,0],[0,1,1,1,0,0,0,0],[0,1,0,0,0,0,1,1],[0,1,0,0,0,1,0,1],[0,1,0,0,0,1,1,0]]
+}
+case probes = [s,h,a,b,c,d,e,f]
+read label = compare(s,probes)
+read first = compare(a,probes)
+read second = compare(d,probes)
+read ind = [1,1,1,0,0,1,0,0]
+refute covers(label,first)
+refute covers(label,second)
+prove force(ind,1,other(label,first),0)
+prove force(ind,1,other(label,second),0)
+refute force(ind,0,other(label,first),0)
+refute force(ind,0,other(label,second),0)
