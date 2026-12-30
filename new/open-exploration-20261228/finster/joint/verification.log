@@ -62,6 +62,13 @@ Pair averaging identity checked.
 Area and pairwise disjoint interiors certify closed rectangle coverage.
 Minimum endpoint slack by direct quadratic minimization: 1498228034443057/24000000000000000000
 Minimum residual margin above (A+3)/100000: 2365418760929171/72000000000000000000
+tube / check.py
+PASS 12 rational inequalities including strict shell premium; 93 integer coefficients
+PASS adjusted contradiction ratio -(5*l - 1)*(450000*l**7 - 72000*l**6 + 4441080*l**5 + 26989704*l**4 + 33468497*l**3 + 6663410*l**2 - 500691*l + 10400)/(12500000*(3*l + 1)**2)
+tube / replay.py
+PASS 12 independent rational identities on 33 unisolvent nodes, 93 nonnegative coefficients
+PASS example at 2/25 50/23 24214403/11140625 1754379375347151/48093991088867187500000
+PASS 81 rational slices of the continuous split bound
 dplus / check.py
 Five-dimensional skew matrix null vector and fourth trace checked.
 Cubic and fourth Pauli traces for the determinant checked.
@@ -90,4 +97,6 @@ lean -j1 rank/Rank.lean
 exit 0 and 10 axiom reports match
 lean -j1 mark/Marks.lean
 exit 0 and 8 axiom reports match
-PASS reports 20 through 24. Exact checks, native frame replay and Lean controls.
+lean -j1 tube/Tube.lean
+exit 0 and 4 axiom reports match
+PASS reports 20 through 25. Exact checks, native frame replay and Lean controls.
