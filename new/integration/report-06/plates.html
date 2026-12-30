@@ -1,0 +1,79 @@
+<section id="phase6">
+<small>01 &nbsp; / &nbsp; Closed memory &nbsp; · &nbsp; horizon and accuracy</small>
+<h1>How expensive is a smaller error?</h1>
+<p>One hidden side, two bank labels and a single terminal channel. For mixed classical memory the bit cost has order min(T, √(TL)), where L = log₂(1/ε). A coherent register beats this order when log T ≪ L ≪ T. The quantum crossover is still open.</p>
+<div class="pair">
+<article class="card">
+<h3>Where the weak probes save space</h3>
+<div id="heat6"></div>
+<div class="row gap5"><label for="time6">log₂ T</label><input class="grow" id="time6" type="range" min="8" max="40" step="4" value="32"><output id="t6"></output></div>
+<div class="row gap5"><label for="prec6">log₂ L</label><input class="grow" id="prec6" type="range" min="1" max="32" value="16"><output id="l6"></output></div>
+<div id="choice6" class="readout"></div>
+<p>Tap a cell or move the sliders. Color compares explicit upper budgets in bits, including clock and tape. Each square uses integer inequalities. The blank region has L &gt; T.</p>
+</article>
+<article class="card">
+<h3>One horizon, four certificates</h3>
+<div id="cost6"></div>
+<div class="keys6"><span class="key" style="--c:#bb4c25">Classical</span><span class="key">Quantum</span><span class="key" style="--c:#102c3d">Solid upper</span><span class="key" style="--c:#a8bcb9">Dashed lower</span></div>
+<div id="numbers6" class="readout"></div>
+<p>Each quantum upper uses the cheaper of the classical and coherent constructions. Lower lines show conservative whole-bit floors. Coincident curves are drawn with a wider classical stroke.</p>
+</article>
+</div>
+<article class="card feature6">
+<div><small>Exact integer witness &nbsp; · &nbsp; T = 2¹²⁰ &nbsp; · &nbsp; L = 2⁶⁰</small><h3>A strict separation on ten vertices</h3><p>This large finite example certifies a gap between the quantum upper and classical lower. Its size reflects slack in the proof constants.</p></div>
+<div id="strict6"></div>
+</article>
+<p class="foot"><a href="#mechanism6">Why phases matter</a> · <a href="#banks">Operate the legal graph</a> · <a href="#pairs6">Hidden Bloch commands</a> · <a href="#experiment">Encoder and decoder</a></p>
+</section>
+<section id="mechanism6">
+<small>02 &nbsp; / &nbsp; Two different sources of intermediate growth</small>
+<h2>Collect a phase or launch another bank</h2>
+<div class="pair">
+<article class="card">
+<h3>Route the last position into a collection</h3>
+<div id="probe6"></div>
+<div class="row gap5"><label for="count6">Legal gates</label><input class="grow" id="count6" type="range" min="1" max="16" value="3"><output id="k6"></output></div>
+<div class="readout" id="probeMsg6"></div>
+<p>The gate guard makes every collected position equal to the hidden side. With excitation probability 1/16, the two phase signs give identical basis probabilities. Their joint overlap falls below the target after three gates. Unselected positions occupy a separate counted tape.</p>
+</article>
+<article class="card">
+<h3>One shared question across nested launches</h3>
+<div id="nest6"></div>
+<div class="row gap5"><label for="level6">Graph Bₖ</label><input class="grow" id="level6" type="range" min="2" max="7" value="4"><output id="lev6"></output></div>
+<div id="nestMsg6" class="readout"></div>
+<p>Each launch keeps its parent side. An A demand survives only through left contexts and B through right contexts. The graph is fixed as T grows. Curves are the proved powers Tᵅ on log scales, without unknown constants.</p>
+</article>
+</div>
+<article class="card feature6">
+<div><small>Test the implementation &nbsp; / &nbsp; Theorem 7</small>
+<h3>How far can the tape be compressed?</h3>
+<p>These leading costs are achievable. They are necessary if both a weak position probe and an orthogonal bank log remain internally recoverable as specified in chapter 07. The experiment does not require either test.</p>
+<div class="row gap5"><label for="law6">Precision</label><select id="law6"><option>L = T¹ᐟ⁴</option><option>L = √T</option><option>L = T³ᐟ⁴</option><option selected>L = T</option><option>L = 0.1 T log₂ T</option></select></div>
+<div class="readout" id="lead6"></div></div>
+<div><h3>Which spectral shell still counts?</h3>
+<div id="shell6"></div>
+<div class="row gap5"><label for="shellK6">K</label><select id="shellK6"><option>4</option><option selected>8</option><option>16</option><option>32</option></select><label for="shellN6">N</label><select id="shellN6"><option>16</option><option>32</option><option selected>64</option></select></div>
+<p>For N fair resets and probe weight 1/(4K), each row shows a certified shell order j and a lower bound on log₂ rank beyond the K bank bits, rounded down and clipped at zero. Higher precision makes rarer shells relevant.</p></div>
+</article>
+</section>
+<section id="pairs6">
+<small>03 &nbsp; / &nbsp; Zero price &nbsp; · &nbsp; unrestricted encoder dimension</small>
+<h2>Can two commands use one origin test?</h2>
+<p>An individual command has orthogonal origin supports. Now hide which of two commands was used. Even allowing a flip of the labels on the second command, an optimal binary measurement must sometimes fail near the best known information cost.</p>
+<div class="pair">
+<article class="card">
+<h3>Select the two sign commands</h3>
+<div id="square6"></div>
+<div class="row gap5"><label for="pair6">Partner of ++</label><select id="pair6"><option value="edge">+− or −+</option><option value="diagonal">−−</option></select>
+<label for="swap6"><input id="swap6" type="checkbox"> Flip labels</label></div>
+<div id="pairMsg6" class="readout"></div>
+</article>
+<article class="card">
+<h3>Minimum error forced by the information loss</h3>
+<div id="ambiguity6"></div>
+<div id="priceMsg6" class="readout"></div>
+<p>Bars are strict lower bounds per million trials at cost ≤ 1.270541306944 bits. The log scale keeps all four cases visible. Values use certified binary entropies. A shared selector with zero error fails every case.</p>
+<p><a href="#selectors5">Pinching the mean</a> · <a href="#proof">Unrestricted interval</a> · <a href="#experiment">Physical channel</a></p>
+</article>
+</div>
+</section>
