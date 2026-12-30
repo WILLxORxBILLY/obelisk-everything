@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>The measure of a wait • Obelisk 18</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before{content:"Scroll horizontally to inspect the plate →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+.table{overflow:auto}.table table{min-width:410px}
+#orbitFig,#livechart{max-height:286px}
+#orbitFig text,#livechart text{font-family:system-ui}
+.controls input{max-width:100%}
+#expose td,#expose th{white-space:nowrap}
+@media(max-width:500px){.big{font-size:23px}.table{padding-bottom:6px;font-size:.8em}}
+</style>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; • &nbsp; Report 18</small>
+<h1>The measure of a wait</h1>
+<p>Names can spend equal time in service while receiving unequal traffic. Change when a clock ticks, what a receiver keeps or which trace is visible to see where that cancellation breaks.</p>
+</div></header>
+<nav><div><a href="#clocks">Clock laws</a><a href="#orbits">Live parser</a><a href="#cell">Geometry</a><a href="#section">Crossings</a><a href="#execution">Reversible paths</a><a href="#receipt">Memory</a><a href="#routing">Counters</a><a href="#phase">Private actuator</a></div></nav>
+<main>
+<section id="clocks"><small>01 &nbsp; / &nbsp; Arrivals and residence</small>
+<h2>Which population is being counted?</h2>
+<p>A block starts with a fresh receiver. Each later letter is a guest tick, through the first successful reply. In this two-name example guests are independent. Name 0 always succeeds on a hit. The supplied probability for name 1 is conditional on a hit.</p>
+<div class="controls">
+<label>Arrival share of 0<select id="arr"><option>1/5</option><option>1/2</option><option selected>2/3</option><option>4/5</option></select></label>
+<label>Success at 1<select id="serve"><option>1</option><option>3/4</option><option selected>1/2</option><option>1/4</option></select></label>
+<label>Time per attempt at 1<select id="dwell"><option>1/2</option><option selected>1</option><option>2</option><option>4</option></select></label>
+<button id="ideal">Full service</button><button id="repair">Compensate with time</button></div>
+<div class="pair"><div id="fractions"></div><div id="bars"></div></div>
+<details open><summary>Actual packet under the all-ready source</summary>@plate2@</details>
+</section>
+<section id="orbits"><small>02 &nbsp; / &nbsp; Physical transitions</small>
+<h2>Run the reversible receiver</h2>
+<p>Every letter a swaps Fresh and Hold a. A different held name stays in place. Pick an exact periodic input and step the actual states. Thicker lines trace the chosen initialization. All three paths use the same input.</p>
+<div class="controls"><label>Repeated word<select id="word"><option>001</option><option>01</option><option>0000101</option></select></label>
+<label>Initial slot<select id="slot"><option>Fresh</option><option>Hold 0</option><option>Hold 1</option></select></label>
+<label>Letters consumed <b id="num"></b><input type="range" id="time" min="0" max="42" value="6"></label>
+<button id="less">← Undo</button><button id="more">Read →</button></div>
+<div class="pair"><div><h3>Next transition and trajectory</h3><svg role="img" aria-label="Permuted paths" id="orbitFig" viewBox="0 0 424 230"></svg><div id="summary"></div></div><div id="orow"></div></div>
+<p class="note">The columns for a full cycle describe this trajectory. Pooling observations from all initial slots always gives held shares of 1/2 and 1/2. Input 001 splits into two classes even though its adjacent counts match a Markov process with a single class.</p>
+<details><summary>Inspect the two components on 001</summary>@plate4@</details>
+</section>
+<section id="cell"><small>03 &nbsp; / &nbsp; Coordinates</small>
+<h2>Two projections of the same law</h2>
+<p>For sign X and disclosed name R, put m = E[X | R]. Depth d = |EX|, height h = 1 − d, defect U = E[1 − m²] and radius r² = d² + U. Each point represents its azimuthal orbit. The cone maps to the axis and the cylinder to a hemisphere of the same area.</p>
+@plate1@
+<p class="note">The closed top disk has maximal axial entropy. Spectral entropy peaks at its centre. The blue circle balances U and Var(m) at d = 0. The red point is the counted service law. It has H(X | R) = 4/147 bits under the forced or fair split. Joint entropy also includes H(R).</p>
+<div class="controls"><label>Law on 294 names<select id="law"></select></label>
+<label>Index <b id="rid"></b><input id="record" type="range" min="0" max="293" value="286"></label>
+<button data-r="0">Aligned</button><button data-r="269">Mixed</button><button data-r="286">Active</button></div>
+<div class="pair"><div id="read"></div><div id="geo"></div></div>
+<p>Each flat name is a single raw word. Each active name has 256 words per sign. The active word probabilities are uniform within each sign for these preparations. For a repeat mark, a stay of the name chain gives the positive sign before independent sign noise. The full name stream is unchanged by this marking.</p>
+</section>
+<section id="section"><small>04 &nbsp; / &nbsp; Crossing rigidity</small>
+<h2>How two exact crossings can lose the crossing</h2>
+<p>Plus and minus clocks have the same depth and radius as the counted law. Each favours opposite signs on four of the eight varying names. Forget the clock label and pool their observations, or mark the name repeats with adjustable sign noise.</p>
+<div class="controls"><label>Experiment<select id="family"><option>Pool the two clocks</option><option>Mark the repeat</option></select></label>
+<label><span id="scale"></span> <b id="amount"></b><input type="range" min="0" max="100" value="50" id="blend"></label>
+<button id="left">Zero</button><button id="half">Half</button><button id="right">One</button></div>
+<div class="pair"><div><h3>Crossing residual • exact samples</h3><svg role="img" aria-label="Crossing residual against mixture" id="livechart" viewBox="0 0 420 220"></svg><output id="gap"></output></div><div id="point"></div></div>
+@plate10@
+<p>At uniform names the mean bias runs from approximately −0.1309836883 to zero along the crossing. At each interior value, a sphere of bias vectors gives the same coordinates. The literal hidden compression fails throughout. Only zero bias on all eight names gives the full local reflection of the counted law.</p>
+<details><summary>Compare mixing with the marked arrival process</summary>@plate6@</details>
+</section>
+<section id="execution"><small>05 &nbsp; / &nbsp; Closing and restarting</small><h2>Where does the old word go?</h2>
+<p>Hold an address i and use two fresh guests a and b per tick. On a hit, the temporary reply is uncomputed before the first guest address changes. The pad on a flat first guest is supplied. Invert the same gate by running the operation again on all three outputs.</p>
+<div class="controls"><label>Gate input<select id="ports"><option>Active hit → flat</option><option>Flat hit → active</option><option>Miss</option><option>Two active banks</option></select></label><button id="apply">Apply gate</button></div>
+<div id="wires" class="panel"></div>
+@plate7@
+<p>A closed 18-phase cycle can reproduce the stationary adjacent counts. Its single-name and adjacent-pair frequencies equal the stationary open process. Longer paths distinguish them. The alternating word 0101 has probability 4/729 in the open process and zero on the cycle.</p>
+<details open><summary>Stable open trajectory and the shortest matching calendar</summary>@plate8@</details>
+</section>
+<section id="receipt"><small>06 &nbsp; / &nbsp; Hidden-return</small><h2>Transmission can agree while entropy differs</h2>
+<p>Start with a fair sign at one varying name. Compare seeing only its final sign, adding all address flags, or adding the parity of actual moves. Conditional entropy refers to the original sign given that observation.</p>
+<div class="controls"><label>Hit probability<select id="prob"><option>1/294</option><option selected>1/2</option><option>1</option></select></label>
+<label>Ticks <b id="when"></b><input type="range" min="0" max="30" value="2" id="lag"></label></div>
+<div class="pair"><div id="erasure"></div><div id="phaseRow"></div></div>
+@plate9@
+<p class="note">The two-phase control conserves sign times phase polarity. Slowing one phase changes the stationary phase mixture and therefore the apparent long-time retention. Exact transport fractions come from the synchronized move-receipt controls.</p>
+</section>
+<section id="routing"><small>07 &nbsp; / &nbsp; Incidence</small><h2>What the first comparison fixes</h2>
+<p>A menu supplies the counters. Each positive incidence is equally likely within it. Select a counter to inspect its packet profiles. The two high multiplicities are distinct indexed packets.</p>
+<div class="controls"><label>Presented counters<select id="menu"><option>Slot 1</option><option>Slot 2</option><option>Slot 3</option><option>Slot 4</option><option>Best fixed</option><option>All 36</option></select></label>
+<label>Flexible mass to mixed histories<select id="share"><option>87/149</option><option>1/2</option></select></label></div>
+<div class="pair"><div><h3>36 counters • green is presented</h3><div class="grid" id="counters"></div><output id="inc"></output></div>
+<div id="route"></div></div>
+@plate3@
+<p class="note">The four slots have equal probability. Slots 2 and 3 repeat the same menu. The best fixed menu is optimized separately. The all-ready completion grants equal odds at every subsequent viable hit. The comparison experiment and its stopping rule are supplied.</p>
+</section>
+<section id="phase"><small>08 &nbsp; / &nbsp; A private actuator</small>
+<h2>What survives an adjacent crossing?</h2>
+<p>Fix one opposite pair. Colours 1 and 2 are the two possible starting signs. The independent private phase j is uniform on 0, 1, 2. Each digit acts on the left (0) or right (1) adjacent pair by (u, v) ↦ (2u − v, u) modulo three.</p>
+<div class="controls">
+<label>Target s<select id="sign"><option>1</option><option>2</option></select></label>
+<label>Phase j<select id="start"><option>0</option><option>1</option><option>2</option></select></label>
+<label>Operation<select id="op"><option>Three phases</option><option>Hold exactly</option></select></label>
+<label>Observer sees<select id="access"><option>Schedule only</option><option>Initial phase only</option><option>Final phase only</option><option>Both phases</option><option>Initial phase and schedule</option><option>Nothing private</option></select></label>
+</div>
+<div class="pair"><div><h3>Auditor • full path</h3>
+<svg id="diagram" viewBox="0 0 330 334" role="img" aria-label="Three slots under adjacent crossings"></svg>
+<div class="row"><button id="prev">← Back</button><button id="next">Advance →</button><button id="end">Finish</button></div><output id="step"></output></div>
+<div><h3>Observer • completed operation</h3><div id="visible" aria-live="polite"></div></div></div>
+<p class="note">Only the left panel has privileged access. The right panel conditions on the selected disclosure over all six equally likely starts, including for a partially highlighted path. Restoring the exact private product C in C T<sub>x</sub> = C′ T<sub>y</sub> forbids a pivot. Restoring its distribution conditional on a fixed pair permits the illustrated motion. This is a restricted sign privacy guarantee.</p>
+<details><summary>See all phases for target 1</summary>@plate5@</details>
+</section>
+<footer>Report 18 • Offline, self-contained atlas. Controls change the stated experiment only. Exact fractions are embedded in the file. Plot positions and entropy readouts are rounded. Long fractions are available in the data bundle.</footer></main>
+<script>
+"use strict";
+const D=@bank@;
+const $=id=>document.getElementById(id), names=['Aligned','Mixed','Active'], idx=id=>$(id).selectedIndex;
+const tbl=(h,lines,hl=-1)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+lines.map((r,i)=>'<tr class="'+(hl===i?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const value=(x,err=false)=>'<span class="'+(err?'bad':'value')+'">'+x+'</span>';
+let counter=0;
+function menu(){
+ const i=idx('menu'),a=idx('share'),m=i===5?{selected:D.counters.map((_,j)=>j),edges:[36,810,54,30],n:930}:D.menus[i];
+ $('share').disabled=i>3;
+ $('counters').innerHTML=D.counters.map((c,j)=>'<button class="'+(m.selected.includes(j)?'on ':'')+(j===counter?'active':'')+'" aria-pressed="'+(j===counter)+'">'+c+'</button>').join('');
+ [...$('counters').children].forEach((b,j)=>b.onclick=()=>{counter=j;menu();$('counters').children[j].focus()});
+ let line=D.incidence[counter],n=line.reduce((tot,v,j)=>tot+v*D.multiplicity[j],0);
+ $('inc').innerHTML='<b>'+D.counters[counter]+(m.selected.includes(counter)?' • presented':' • absent')+'</b><br>'+n+' indexed hits<br>'+line.map((v,j)=>v?D.profiles[j]+(D.multiplicity[j]>1?' × '+D.multiplicity[j]:''):'').filter(Boolean).join(' · ');
+ let l=D.sourceLaws[i>3?i===4?1:2:a?3:0];
+ $('route').innerHTML='<h3>'+m.n+' ready hits</h3>'+tbl(['First commitment','Incidences'],['Early','Aligned','Mixed','Flexible'].map((t,j)=>[t,m.edges[j]]))+
+ '<p>Mixed share of flexible hits &nbsp; '+value(i===4?'5/286':i===5?'1/16':$('share').value)+'</p>'+
+ '<b>'+(i>3?'This menu':'After all four slots')+'</b><br>U = '+l.U+' &nbsp; d = '+l.d+'<br>Worst service with full reversal &nbsp; '+value(l.minimum,l.key!=='opt')
+}
+$('menu').onchange=$('share').onchange=menu;menu();
+let tick=0;
+function phase(){
+ const idle=idx('op'),see=idx('access'),paths=idle?D.turns.map(t=>({...t,steps:[t.steps[0]],word:''})):D.turns,t=paths[idx('sign')*3+idx('start')];
+ const len=t.word.length,final=a=>a.steps.at(-1)[0],trace=a=>a.word||'empty';
+ tick=Math.min(len,Math.max(0,tick));
+ const view=a=>['Schedule '+trace(a),'Initial phase '+a.j,'Final phase '+final(a),'Phases '+a.j+' → '+final(a),'Start '+a.j+' • '+trace(a),'No disclosure'][see];
+ const live=paths.filter(a=>view(a)===view(t)),plus=live.filter(a=>a.s===1).length;
+ const odds=2*plus===live.length?'1/2':plus?'1':'0';
+ const x=j=>66+99*j,y=k=>57+k*61;
+ let s='<g font-family="system-ui" font-size="14" text-anchor="middle">';
+ ['Private','Private','Target'].forEach((name,j)=>s+='<text fill="#47637a" x="'+x(j)+'" y="20">'+name+'</text>');
+ for(let k=0;k<len;k++){
+    const c=+t.word[k],color=k<tick?'#007468':'#abbaC2';
+    s+='<text x="19" y="'+(y(k)+35)+'" fill="#007468">'+c+'</text>';
+    for(let j=0;j<3;j++){
+      const swapped=(j===c||j===c+1);
+      s+='<line stroke="'+(swapped?color:'#cdd9df')+'" stroke-width="'+(swapped?3:1.5)+'" x1="'+x(j)+'" x2="'+x(swapped?2*c+1-j:j)+'" y1="'+y(k)+'" y2="'+y(k+1)+'"/>';
+    }
+ }
+ t.steps.forEach((row,k)=>{
+    if(tick===k)s+='<rect x="35" y="'+(y(k)-25)+'" width="262" height="50" rx="20" fill="#007468" fill-opacity=".12"/>';
+    row.forEach((v,j)=>s+='<g opacity="'+(k>tick?.49:1)+'"><circle cx="'+x(j)+'" cy="'+y(k)+'" fill="'+(j===2?'#3968b0':'#112d40')+'" r="17"/><text x="'+x(j)+'" y="'+(y(k)+6)+'" fill="white" font-size="17">'+v+'</text></g>')
+ });
+ $('diagram').innerHTML=s+'</g>';
+ $('step').innerHTML='Step '+tick+' of '+len+' &nbsp; '+value('('+t.steps[tick].join(', ')+')')+'<br>'+(idle?'No crossing. Exact private state kept.':'Probes ('+t.probes.join(', ')+') give schedule '+t.word+'.');
+ $('prev').disabled=tick===0;$('next').disabled=$('end').disabled=tick===len;
+ $('visible').innerHTML='<p>'+value(view(t))+'</p>Compatible starts'+tbl(['Target s','Phase j','Final phase'],live.map(a=>[a.s,a.j,final(a)]))+
+ '<div class="result">Pr(s = 1 | disclosure) = <strong id="posterior">'+odds+'</strong><br>'+value(odds==='1/2'?'Sign remains fair':'Initial sign revealed',odds!=='1/2')+'</div>'+
+ '<span class="note">'+(idle?'The identity move cannot change the sign.':'Each endpoint alone hides s. Together their difference j′ − j gives s. Access to the full relative product is stronger still. Two probes recover the ordered words on a pivot.')+'</span>';
+}
+for(let id of ['sign','op','start'])$(id).onchange=()=>{tick=0;phase()};
+$('access').onchange=phase;
+$('prev').onclick=()=>{tick--;phase()};
+$('next').onclick=()=>{tick++;phase()};
+$('end').onclick=()=>{tick=4;phase()};phase();
+const num=q=>{let [a,b=1]=String(q).split('/');return +a/+b};
+const fmt=x=>Number(x).toFixed(6);
+const ink='#112d40',teal='#007468',red='#b84228',blue='#3968b0';
+const tones=[teal,red,blue];
+function showClock(){
+ let t=D.tests[idx('arr')*16+idx('serve')*4+idx('dwell')];
+ let v=[['Incoming',...t.arrival],['Mean attempts',...t.mean],['At attempts',...t.attempt],['Elapsed time',...t.elapsed],['Replies',...t.closing]];
+ $('fractions').innerHTML='<h3>Exact means and shares</h3>'+tbl(['Clock','Name 0','Name 1'],v,3);
+ $('bars').innerHTML='<h3>0 in teal &nbsp; / &nbsp; 1 in blue</h3>'+v.filter((_,i)=>i!==1).map(([name,y])=>'<div class="track"><span>'+name+'</span><div style="background:'+blue+'"><b style="background:'+teal+';width:'+(num(y)*100)+'%"></b></div></div>').join('')+
+ '<div class="result">'+(t.elapsed[0]==='1/2'?'Equal elapsed shares':'Unequal elapsed shares')+'</div><span class="note">Time per attempt at 0 is fixed at one. The closing law counts one reply per independent start.</span>'
+}
+for(let id of ['arr','serve','dwell'])$(id).onchange=showClock;
+$('ideal').onclick=()=>{$('serve').selectedIndex=0;$('dwell').selectedIndex=1;showClock()};
+$('repair').onclick=()=>{$('serve').selectedIndex=2;$('dwell').selectedIndex=0;showClock()};showClock();
+const line=(x,y,z,w,c,h=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+w+'" stroke="'+c+'" stroke-width="'+h+'"/>';
+const dot=(x,y,c,r=4)=>'<circle fill="'+c+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+const label=(v,x,y,c=ink,a='middle')=>'<text font-size="14" fill="'+c+'" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>';
+const slotname=x=>['Fresh','Hold 0','Hold 1'][x+1];
+function orbits(){
+ let n=+$('time').value,k=idx('slot'),C=D.cycles.slice(idx('word')*3,idx('word')*3+3),row=(j,t)=>C[j].rows[t%C[j].rows.length],r=row(k,n),v=C[k];
+ $('num').textContent=n;
+ let start=Math.max(0,n-5),X=i=>83+43*(i-start),Y=i=>110+61*i,s='';
+ for(let i=-1;i<2;i++)s+=label(slotname(i),5,Y(i)+5,ink,'start');
+ for(let i=start;i<start+7;i++)s+=label(row(k,i)[1],X(i)+21,19,i===n?red:ink);
+ s+=line(X(n),30,X(n),192,'#a1bdbc',2);
+ for(let j of [0,1,2].filter(j=>j!==k).concat(k)){
+    for(let i=start;i<=start+7;i++){
+      let [,a,q,t]=row(j,i);
+      if(i<start+7)s+=line(X(i),Y(q),X(i+1),Y(t),tones[j],k===j?4:1.3);
+      s+=dot(X(i),Y(q),tones[j],k===j?6:3);
+    }
+ }
+ $('orbitFig').innerHTML=s+label('Now',X(n),213);
+ $('summary').innerHTML='Next input '+value(r[1])+' &nbsp; '+slotname(r[2])+' → '+slotname(r[3])+'<br>'+value(r[2]<0?'Initialize':r[2]===r[1]?'Hit and clear':'Miss and stay');
+ let cnt=[0,0];
+ for(let i=0;i<n;i++){let q=row(k,i)[2];if(q>=0)cnt[q]++}
+ $('orow').innerHTML='<h3>One actual path</h3>'+tbl(['Measure','0','1'],[['Guest ticks so far',...cnt],['Starts in a cycle',...v.start],['Mean wait',...v.mean.map(t=>t||'—')],['Held shares',...v.share],['All slots pooled','1/2','1/2']],3)+'<p class="note">The chosen path repeats every '+v.rows.length+' letters including its input phase. The current state is measured before the next letter.</p>';
+ $('less').disabled=n===0;$('more').disabled=n===42
+}
+for(let id of ['slot','word'])$(id).onchange=orbits;
+$('time').oninput=orbits;$('more').onclick=()=>{$('time').stepUp();orbits()};$('less').onclick=()=>{$('time').stepDown();orbits()};orbits();
+function geometry(l){
+ let e=['Spectral','Axial','Conditional','Joint'];
+ return '<h3>Geometry and entropy</h3>d = '+l.mu+' &nbsp; U = '+l.U+'<p>r² = '+l.t+'<br>64U − 3r⁴ = '+value(l.F,l.F!=='0')+'</p>'+tbl(['Reading','Bits ≈'],e.map((x,j)=>[x,fmt(l.ent[j])]))
+}
+function law(){
+ let v=D.laws[idx('law')],r=+$('record').value,g=r<269?0:r<286?1:2,m=g===2?v.m[r-286]:g===1?'-1':'1';
+ $('rid').textContent=r;
+ $('read').innerHTML='<h3>'+names[g]+' • record '+r+'</h3><div class="big">'+v.mass[r]+'</div>Mass of this name<p>Conditional sign mean '+value(m)+'</p>Active share &nbsp; '+v.active+
+ '<p class="note">'+(g===2?'The reflection on this sign can be a binary reversal exactly when the conditional mean is zero.':'The conditional sign is forced at a flat.')+'</p>';
+ $('geo').innerHTML=geometry(v)
+}
+$('law').innerHTML=D.laws.map(l=>'<option>'+l.label+'</option>').join('');
+$('law').selectedIndex=11;
+$('law').onchange=$('record').oninput=law;
+for(let b of document.querySelectorAll('[data-r]'))b.onclick=()=>{$('record').value=b.dataset.r;law()};law();
+function mix(){
+ let k=idx('family')?'mark':'pool',i=+$('blend').value,l=D.series[i][k],y=D.series.map(z=>num(z[k].F)),max=Math.max(...y),min=Math.min(...y),Y=t=>180-151*(t-min)/(max-min),X=t=>25+t*3.7;
+ $('scale').textContent=idx('family')?'Sign noise':'Plus fraction';
+ $('amount').textContent=D.series[i].a;
+ let s=line(20,Y(0),400,Y(0),red,1);
+ for(let j=1;j<101;j++)s+=line(X(j-1),Y(y[j-1]),X(j),Y(y[j]),teal,3);
+ $('livechart').innerHTML=s+dot(X(i),Y(y[i]),red,6)+label('0',25,203)+label('1/2',210,203)+label('1',395,203)+label('64U − 3r⁴',210,16);
+ $('gap').innerHTML='First and last active means &nbsp; '+value(l.m[0])+' and '+value(l.m[7])+'<div class="result">'+(l.F==='0'?'On the shell':'Off the shell')+' • '+(l.m.every(t=>+t===0)?'All active signs balanced':'Some active signs biased')+'</div>';
+ $('point').innerHTML=geometry(l)
+}
+$('family').onchange=$('blend').oninput=mix;
+['left','half','right'].forEach((b,k)=>$(b).onclick=()=>{$('blend').value=50*k;mix()});mix();
+let backwards=false;
+function ports(){
+ let [i,x,a,u,b,y]=[[286,37,286,62,21,0],[12,0,12,450,287,199],[269,0,290,5,12,0],[291,5,291,4,289,21]][idx('ports')];
+ let start=[[i,x],[a,u],[b,y]],next=i===a?[[b,y],[b,u],[i,x]]:start;
+ if(backwards)[start,next]=[next,start];
+ const display=z=>z[0]+' / '+z[1];
+ $('wires').innerHTML='<h3>Address / rank &nbsp; • &nbsp; '+(i===a?'Match':'Miss')+'</h3>'+tbl(['Port','Input','Output'],['Held','Guest 1','Guest 2'].map((v,t)=>[v,display(start[t]),display(next[t])]))+'<p class="note">'+(i===a?'A second application restores all ranks, including any first-guest pad.':'All three ports keep their values.')+'</p>';
+ $('apply').textContent=backwards?'Restore inputs':'Apply gate'
+}
+$('ports').onchange=()=>{backwards=false;ports()};$('apply').onclick=()=>{backwards=!backwards;ports()};ports();
+function receipts(){
+ let i=+$('lag').value,r=D.transport.find(r=>r.p===$('prob').value&&+r.t===i),w=num(r.erased),h=x=>x>0?-x*Math.log2(x):0;
+ $('when').textContent=i;
+ $('erasure').innerHTML='<h3>Full pivots • approximate values</h3>'+tbl(['Receipt','TV','Defect','Bits'],[['Erased',w,1-w*w,h((1-w)/2)+h((1+w)/2)],['Flags',w,1-w,1-w],['Parity',1,0,0]].map(([a,...v])=>[a,...v.map(x=>x.toFixed(4))]))+'<p>Erased transmission &nbsp; '+value(r.erased)+'</p>';
+ $('phaseRow').innerHTML='<h3>Partial service • contrast</h3>'+tbl(['Phase law','Current ≈','Limit'],['iid_partial','phase','slow0','slow1'].map((v,k)=>[['Fresh coin','Two phases','Slow 0','Slow 1'][k],fmt(num(r[v])),['0','1/9','0','9/25'][k]]))+'<p class="note">Both two-phase clocks and the fresh coin use supplied transitions. The parent process and fresh coin agree at one tick.</p>';
+}
+$('prob').onchange=$('lag').oninput=receipts;receipts();
+</script></html>
