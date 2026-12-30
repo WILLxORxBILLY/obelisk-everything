@@ -1,0 +1,44 @@
+# Two closed all-hit triangles and a reversible record in a private pair h,t.
+model Plane {
+ port [e,f,h,t]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+o = other(e,e)
+g = other(e,f)
+x = turn(g,e)
+y = turn(f,e)
+case first = [x,y]
+case second = [turn(e,x),turn(e,y)]
+case third = [turn(f,turn(e,x)),turn(g,turn(e,y))]
+case pathF = [turn(f,x),turn(f,y)]
+a = other(g,t)
+b = other(other(f,t),h)
+r = turn(b,turn(a,x))
+s = turn(b,turn(a,y))
+case newcase = [r,s]
+case invcase = [turn(a,turn(b,r)),turn(a,turn(b,s))]
+read one = compare(e,first)
+read zero = other(one,one)
+read wit = compare(f,first)
+read step = compare(e,second)
+read endbit = compare(e,third)
+read endmark = compare(f,third)
+read future = compare(e,pathF)
+read same = compare(e,newcase)
+read restored = compare(f,newcase)
+read tag = compare(t,newcase)
+read base = compare(h,newcase)
+read inv = compare(f,invcase)
+prove force(zero,0,one,1)
+prove force(zero,0,step,1)
+prove force(zero,0,endbit,0)
+prove force(zero,0,endmark,1)
+refute covers([one,step,endbit,endmark],wit)
+refute covers([one],future)
+prove covers([wit],future)
+prove force(zero,0,other(wit,future),1)
+prove force(zero,0,same,0)
+prove force(zero,0,restored,1)
+prove force(zero,0,base,1)
+prove force(zero,0,other(tag,wit),0)
+prove force(zero,0,other(inv,wit),0)
