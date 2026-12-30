@@ -24,11 +24,12 @@ The three hidden-register models are supplied operational hypotheses. There are 
 python3 delays.py
 python3 triangles.py
 python3 shared.py
+python3 exchange.py
 python3 atlas.py
 python3 render.py
 ```
 
-All five commands exited 0. The first enumerates binary words of lengths 2 through 12, including all rotations of the single mark, and computes the writing register on all 3,600 prefix and segment pairs of the five-address group for five parameters. [Exact data](evidence/delays.json). The strong-connectivity argument and the cutoff in [02](REPORT-02.md) are written proofs. The finite controls do not implement a general linear solver. The writing lower bound in [01](REPORT-01.md) is also a written proof.
+All six commands exited 0. The first enumerates binary words of lengths 2 through 12, including all rotations of the single mark, and computes the writing register on all 3,600 prefix and segment pairs of the five-address group for five parameters. [Exact data](evidence/delays.json). The strong-connectivity argument and the cutoff in [02](REPORT-02.md) are written proofs. The finite controls do not implement a general linear solver. The writing lower bound in [01](REPORT-01.md) is also a written proof.
 
 The builder embeds all four datasets in [index.html](index.html). The browser test uses Python Playwright with Chromium, blocks outgoing requests and tests the full HTML from disk. It checks slider values, graph flips, resets, the exact JSON download, 24 scales against integer binomial coefficients, the clock at every period and seven widths. See [browser log](evidence/browser.log), [desktop](evidence/view-1440.png), [mobile](evidence/view-375.png). Browser assertions and render inspection check the presentation only.
 
@@ -39,3 +40,10 @@ The builder embeds all four datasets in [index.html](index.html). The browser te
 The browser also decoded all twelve designs and tested nine budgets under each of three reuse rules. Inspected desktop and mobile details are saved for [triangles](evidence/triangles-1360.png), [triangles on mobile](evidence/triangles-375.png), [reuse](evidence/shared-1360.png) and [reuse on mobile](evidence/shared-375.png). The single-call advantage requires many trials to estimate. No experimental data are claimed.
 
 [Source comparison](SOURCES.tsv) gives checkpoint and observed Git object IDs. The private upstream paths need repository access. Source reading was selective across the history. Only the isolated checks described here were replayed.
+
+
+## Exchangeable preparations
+
+[Report 05](REPORT-05.md) adds [Reuse.lean](Reuse.lean) to the same replay. All three declarations pass with no axioms. An initial list negation needed parentheses before the successful build. [exchange.py](exchange.py) exhausts the 32 rows, the twelve sets of 100 pairs and the binary parity laws of lengths 10 through 14. It also checks the two binomial variances through length 30. [Output](evidence/exchange.log). The full exchangeability proof is written mathematics. No formal link is asserted between the Lean and interpreter semantics.
+
+To check distributed file integrity before regenerating any renders, run `sha256sum --check SHA256SUMS` in this directory. A different browser or typeface can change the image bytes.

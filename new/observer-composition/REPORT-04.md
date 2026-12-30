@@ -90,3 +90,5 @@ In [Integration 03](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8f4
 ### An operational comparison with the reversal condition
 
 [Finster 21](https://github.com/WILLxORxBILLY/obelisk-everything/blob/379663d9/new/open-exploration-20261228/finster/joint/even/README.md) imposes a measure inequality $\mu≤19R\mu$ for reversal of an oriented plane at fixed radius. In this finite experiment define $R$ instead by complementing a design. Within §5 the same inequality on the latent design law is equivalent to $1/20≤\alpha≤19/20$. It is therefore equivalent to the single operational bound $|E[\text{nine-sign product}]|≤24/625$. The algebra is $0.9·16/375=24/625$. This shows how a two-sided mass hypothesis can be tested in a finite model. There is no identification of these designs with oriented variational planes or transfer of the variational bound.
+
+[Report 05](REPORT-05.md) shows how to obtain the conditional representation from a consistent exchangeable source and what breaks for a single finite batch.

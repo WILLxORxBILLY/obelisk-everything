@@ -8,6 +8,7 @@
 * [02 · When the initial seed budget can be removed](REPORT-02.md) gives a finite test for arbitrary recurrent deterministic waiting, followed by finite stochastic tests and optional deterministic tails. Section F contrasts the new Hidden Return impossibility theorem for the general case.
 * [03 · The surface encoded by a minimum preparation](REPORT-03.md) derives the twelve labeled triangulations of the real projective plane from the extreme five-position pair law and a ten-atom minimum. Try recovering one by adaptive triple expectations.
 * [04 · A forgotten turn becomes visible on the third preparation](REPORT-04.md) gives the sharp nine-call test. Its converse drops the geometry and minimum-size assumptions. Under conditional independent identical preparation of passive tables, exact data force the hidden mixture and predict all further uses.
+* [05 · When shared memory follows from repetition](REPORT-05.md) replaces the preparation mechanism with permutation symmetry across trials and consistent extension to every length. A finite parity example shows why the extension assumption matters.
 
 ![Three preparations and a shared turn](evidence/shared-1360.png)
 
