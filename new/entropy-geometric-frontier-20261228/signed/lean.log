@@ -1,0 +1,33 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+e3bd69e30a2ee8a5493b2a090a5bd12832f7cd535b1f1dc810dc6b3adc2cf767  Repair.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Repair.olean Repair.lean
+'Repair.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.divisibility' depends on axioms: [propext, Quot.sound]
+'Repair.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+633722eeb1f93aa8ff69610f1132256e0ffffa16f236375843c44cb867eb055a  Observe.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Observe.olean Observe.lean
+'Observe.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.noLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observe.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+2bf402690e9c7117d455e855151fac2cb7c8ee9963f9c0f280380fd0f2d7f5af  Rotation.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Rotation.olean Rotation.lean
+'Rotation.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.quarter' depends on axioms: [propext, Quot.sound]
+'Rotation.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotation.temporal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
