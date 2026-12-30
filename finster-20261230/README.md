@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-30. Start with `ELEVEN.md`, then `TWELVE.md`.
 
-**Result.** Two cells (ℂ⁴, spin dimension 2), average trace 1, Finster's size T ≤ 9/80. Then the least causal action is exactly 1/80. Only Obelisk's ten words reach it. Several steps are hand proofs, listed at the end of `ELEVEN.md`. Nobody else has checked this.
+**Result.** Two cells (ℂ⁴, spin dimension 2), average trace 1, Finster's size T ≤ 9/80. Then the least causal action is exactly 1/80. Only Obelisk's ten words reach it. Several steps are hand proofs, listed at the end of `ELEVEN.md`. A second Claude session reran the computer part and agrees. No person has checked this yet.
 
 **Which size bounds.** 9/80 is the only one at which the ten words win. Above it they always lose. See `TWELVE.md`.
 

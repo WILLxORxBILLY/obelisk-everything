@@ -112,6 +112,8 @@ So far the eigenvalues were fixed at 1 ± τ. Now let them vary, with the trace 
 - I also tested the condition for a minimum against every admissible 4×4 point, with free eigenvalues. It holds at κ = 0.03, 0.05, 0.08, 0.12 and 0.16.
 - It fails at κ = 0 and 0.01. At κ = 0.02 the search found 3.587, below the words' 3.776. So the window is about 0.03 < κ < 1/6.
 
+> **Correction, 2026-12-30.** The lower end is not 0.03. A set of sixteen points has less action for every κ below 7/172 ≈ 0.0407. My search missed it. See `TWELVE.md`. The same holds for the window in the table below.
+
 **Status.** This is a supported conjecture. Searches over all points at once got stuck, so they are weak evidence. The minimum repair is one supplied number: κ in that window.
 
 ---

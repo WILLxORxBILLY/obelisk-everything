@@ -54,6 +54,24 @@ I fixed them first. The final run uses the corrected checker.
 
 The checker also refused two earlier K of mine. Each was too large in one thin spot, by 0.00003 and by 0.0003. My random tests had missed both spots. One of them was about 2 in a million of the edge where it lies. So the sampled tests alone would have given a false "proof".
 
+## The shortcut in the checker, written out
+
+*Added on 2026-12-30. The first version used this argument without giving it.*
+
+In many boxes the checker tests only the smallest possible S, that is S = 4√D. This is allowed if the slack grows with S. The checker bounds the slope of the slack. But the slack uses the worst set of eigenvalue sizes, and that set changes with S. So one more thing is needed: the worst value must not jump.
+
+Take sizes l₁ ≥ l₂ ≥ l₃ ≥ l₄ ≥ 0 with sum S, product Z = T₁T₂ and l₁l₂ ≤ T₁. Here T₁ ≥ T₂ and ρ = √T₁. The penalty is P₂e₂ + P₃e₃. The checker makes sure that P₂ > 0, and that P₂ > |P₃|S when P₃ < 0. Write t = l₁l₂ and l₁ + l₂ = S/2 + x, so x ≥ 0. The Lean names are in `eleven/Worst.lean`.
+
+1. **P₃ ≤ 0.** At fixed x the penalty grows with t. [Lean: `grows_neg`] So raise t until l₁ = l₂ or t = T₁.
+2. **P₃ > 0.** At fixed t the penalty falls with x. [Lean: `falls_pos`] So take the least x that is allowed: 0, or 2√t − S/2 if that is more. In the second case l₁ = l₂. At x = 0 the penalty grows with t. [Lean: `grows_pos`] So again we end at l₁ = l₂ or at t = T₁.
+3. **Case a, l₁ = l₂ = r ≤ ρ.** The best r is min(root, ρ), where root is the largest solution of 3r + Z/r³ = S. [Lean: `case_a_up`, `case_a_down`]
+4. **Case b, t = T₁.** This needs S ≥ 2ρ. The best x is ζ/2 with ζ = −P₃(T₁ − T₂)/P₂, or 0 if P₃ > 0. [Lean: `free_x`] If S < 4ρ − ζ, that x is not allowed, and the end value is case a with r = ρ. [Lean: `free_x_end`] If S ≥ 4ρ − ζ, then S ≥ 3ρ + T₂/ρ, so root ≥ ρ. [Lean: `root_beyond`; it uses T₂ ≤ T₁]
+5. **No jump.** The root moves continuously with S. At S = 4ρ − ζ, case b has the same value as case a with r = ρ. At S = 4√D all four sizes are equal, and case a gives exactly that value. [paper]
+
+So the worst value is continuous, and between the joins its slope is the one that the checker bounds. If that slope is positive, the slack is least at S = 4√D. [paper; `eleven/worst.py` tests the whole statement on 4 million random cases: no violation]
+
+A second Claude session attacked the first draft of this argument. It found that step 2 was worded wrongly. The version above is the corrected one.
+
 ## The four questions
 
 - **Forced:** radius √2, offset 0, ten points, equal weights, the value 1/80.
@@ -74,13 +92,20 @@ The checker also refused two earlier K of mine. Each was too large in one thin s
 - The bounds inside the checker were tested against true values: 5,734 boxes for the general bound and 6,872 for the surface bound. No violation. [script]
 - The checker has one shortcut: where the slack grows with S, it checks only the surface S = 4√D. The slope is bounded on the same boxes. [paper + cells]
 - `7_constraint.obl`: S and T of the ten words from counting alone. 22 judgments, 20 `prove` and 2 `refute`. A false claim was rejected. [obl]
-- `AllPoints.lean` (5 theorems) and `Meas.lean` (2 theorems): exit 0, no `sorry`, standard axioms.
+- `AllPoints.lean` (5 theorems), `Meas.lean` (2 theorems) and `Worst.lean` (11 theorems): exit 0, no `sorry`, standard axioms.
 
 **Not machine-checked:**
 
 - The split into pieces of U(4), the pair inequality of `FOUR.md` and the same-sign lemma of `NINE.md`, as before.
 - The derivation of the curvature bounds in `bulk.c` and `local6.c`.
+- In the shortcut above: how the Lean pieces fit together, and step 5.
 - The rounding error. For the corner values in `bulk.c` the worst case is 6.5·10⁻¹⁰, and the threshold is 10⁻⁸. For the curvature part I only measured it. `local6.c` was not measured; its threshold is 10⁻⁵. (Corrected on 2026-12-30: the first version said 10⁻¹⁰ for all of it. That was too small.)
 - Steps 4 and 7 above, and the step that joins the parts.
 
-Nobody else has checked these. The repository is unchanged.
+**Checked by a second Claude session** (2026-12-30), on another machine:
+
+- The whole computer part again, from the same files: 320,400 of 320,400 pairs of boxes proved.
+- The Lean files and the `.obl` file.
+- By hand, four parts of `bulk.c`: the surface bound, the slopes, the multipliers and the sign correction. It found no error.
+
+No person has checked this yet.
