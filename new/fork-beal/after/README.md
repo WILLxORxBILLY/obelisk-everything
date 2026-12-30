@@ -47,3 +47,7 @@ The [finite native example](native/README.md#a-separate-finite-prefix-control) c
 ## One fixed panel across all list lengths
 
 [One-bit lists](LISTS.md) reduce the remaining question to unbounded ambiguity under joint tests of fixed arity. A finite cap would be attained at **every** positive list length by a single panel on tuples of that arity.
+
+## Full records after saturation
+
+[The width theorem](WIDTH.md) addresses the free decoder directly. A single fixed family of actual formulas can force the entire answer cube on some record against every shared program of cost up to order $2^{n/2}$, even at width $n-k$. One more bit always defeats it. Both the width and the cost order are sharp. The exponential fixed chart in these formulas limits the conclusion to the varying sign dimension.
