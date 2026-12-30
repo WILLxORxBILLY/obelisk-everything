@@ -384,3 +384,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 86 · A new neighboring phase and a limit on pair proofs
 
 [The 16-point competitor](finster/structure/probes/README.md) defeats the unrestricted lower candidate at $1/36$. The interval on all 26 rays with arbitrary radii is exactly $[7/172,1/6]$. [Harmonic obstruction](finster/structure/shell/README.md) and [infinitesimal rigidity](finster/structure/shell/Compact.md) separate the best pair proof on single shells from actual optima. [Transfer](finster/structure/bridge/README.md) increases the global guaranteed half-width to $2^{-39}$ with a linear exterior penalty. The unrestricted multiplier endpoints and the sharp general Beal selector support remain open.
+
+## 87 · The sharp three-plane theorem
+
+[Report 14](finster/support/triples/README.md) breaks the continuous PSD pair barrier down to $7/172$ for every common balanced radius, with equality only at W or D. The corrected transverse density and harmonic tail supersede Report 11's tail checks. [Report 15](finster/support/mixed/README.md) handles independent radii without bounds, conditional reversals on a stated range, and the unrestricted compact test. [Report 16](finster/support/codes/README.md) gives a simultaneous two-star reduction, three-star obstructions, a hyperplane exclusion and the sharp D insertion range.
+
+## 88 · Whole supports and observable records
+
+[Report 17](finster/support/split/README.md) proves collective local stability including split spectra. [Report 18](finster/support/mark/README.md) separates iid samples from shared F18 counts and the specified attempt clock. [Report 19](finster/support/rank/README.md) rules out index-ten improvements for balanced spectra or normalized determinant at most one. [Bundle 03](finster/support/README.md) · [Atlas](finster/support/atlas/Support.html) · [Replay](finster/support/Replay.md). The unrestricted lower switch and general sharp Beal support remain unresolved.
