@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`7f55d952…`), after `checks/ellis/computed/fix_empty.pl` (read first) was run here on `70c9150f…`; the result matches. It was written at Billy's "Force the empty cell". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`100bb6b8…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_empty_2.pl`) were run here on `7f55d952…`; the result matches. First version `70c9150f…`, corrected by `fix_empty.pl`; the result matches. It was written at Billy's "Force the empty cell". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisEmpty.lean` (the report's `Empty.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `rest_balance`, `speeds_up` and `from_the_start` take the law for fine cells, as the report says.
 - `.obl`: `checks/ellis/obl/fortyeighth/` holds `E1_cut_cell.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/hold.lean` (read first) was run here with 200 ticks per unit: growth turns from slowing to speeding at 1.145; with only content-keeping changes the number that comes out stays at 0.5016, 1.0016, 2.0015 (the report's 800-tick values are 0.5001, 1.0001, 2.0001; the difference fits the stated quarter per halving).
@@ -114,7 +114,7 @@ G. F. R. Ellis, H. van Elst, J. Murugan and J.-P. Uzan, "On the trace-free Einst
 
 One reading would put the number into the start with a ground, and might even give its size. In causal set theory the content of a region is a count of its elements. A count is only sharp to its square root. M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin (2002) get from this a number that goes up and down about zero, by one over the square root of the content. That is the right order of size for nature. (They must assume that the middle value is zero.) **But this pulls the other way from section 3.** There the number never changes. By a count it goes up and down with time, since the content is kept only up to its square root. So a count would not simply give a ground for "keep each content". And if the push in nature does change (section 6), that speaks for the count, and against the constant.
 
-In `CLOCK.md` time already is a count of acts. **So the question to force is: is the content of a cell a count of its acts?**
+In `CLOCK.md` time already is a count of acts. **So the question to force is: is the content of a cell a count of its acts?** (`CONTENT.md`: no. The law cannot read a count, a cut parts the two, and so does growth. The number stays free.)
 
 ## 10. How it was checked
 
