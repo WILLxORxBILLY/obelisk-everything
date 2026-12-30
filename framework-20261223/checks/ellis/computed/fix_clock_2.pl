@@ -1,0 +1,3 @@
+# Turns CLOCK.md (d4d5ccce) into the next one: perl -0pi fix_clock_2.pl CLOCK.md
+s{(so by itself it has no time\.) (\[Mine; that the count)}{$1 This is a time along a line, as on the world lines of Ellis, and not the time of a thing: a thing has many lines. $2};
+s{So by depth n no clock in the net can have counted more than that, and the clock of `SHIFT\.md` would need about 4ⁿ/2\. (\[Lean: `record_holds`, `no_such_clock`\])}{So by depth n no tally clock can have counted more than that. A tally clock is one that holds each thing it has counted as an act in its record. The clock of `SHIFT.md` would need about 4ⁿ/2. $1 A clock that writes its count in another way, as a number, is not covered.};

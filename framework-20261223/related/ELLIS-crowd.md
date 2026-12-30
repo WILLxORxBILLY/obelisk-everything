@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`e7e6c7fa…`), after `checks/ellis/computed/fix_crowd.pl` (read first) was run here on `a5174ad0…`; the result matches. It was written at Billy's "Force the crowd".
+- The report matches the sha256 the Ellis session gave (`edb0600f…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_crowd_2.pl`) were run here on `e7e6c7fa…`; the result matches. It was written at Billy's "Force the crowd".
 - Lean: `checks/EllisCrowd.lean` (the report's `Crowd.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortieth/` holds `K1_same_clock.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/two.lean` (read first) was run here; with 0 extra items it gave 0.93, 0.96, 10.8, 10.8 as reported (the other two sets were still running when this note was written).
@@ -7,7 +7,7 @@
 
 # What does a crowd do to a clock?
 
-Agent-written, Dec 30, 2026. Fortieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Fortieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 1 and 3.
 
 The question left by `CLOCK.md`: a program showed clocks that ran faster in crowded places. In nature clocks near a great mass run slower. General relativity is a theory of how matter changes the pace of clocks. So what does a crowd do to a clock here?
 
@@ -22,7 +22,7 @@ The **crowd** round a thing: the acts that are ready and in which it takes part.
 1. **To a clock that keeps to itself, a crowd does nothing.** Such a clock is a pair: its last thing fires with its own partner, again and again. The law looks at the two things that are compared, and at no third. Billy was asked "Should whether two things get compared depend only on those two things?" and said "Yes, only those two" (Dec 29, decision 3; reported by the Maldacena session). A crowd is a third. [Lean: `no_crowd_felt`; .obl: K1; Program]
 2. **An open line goes faster in a crowd.** It goes on with whoever comes, and so it ticks in proportion to the crowd round it. [Lean: `faster_in_a_crowd`; Program] This is what `CLOCK.md` had measured. There I said it of all clocks, and that was wrong.
 3. **Neither is like gravity.** Near a mass every clock slows, and all alike. Here no clock slows, and what happens depends on how the clock is built.
-4. **One act at a time, a clock that keeps to itself runs out.** The rest of the world grows so fast that its turn hardly ever comes. [Lean, if the ready acts grow like the square of the number of acts: `runs_out`; Program]
+4. **One act at a time, a clock that keeps to itself runs out.** The rest of the world grows so fast that its turn hardly ever comes. [Lean, in every finite frame: `clock_runs_out` of step 150; Program]
 5. **So for a crowd to slow a clock, the law must read a third thing.** Decision 3 shuts that out of the bare register. It would have to be supplied.
 
 ---
@@ -33,6 +33,8 @@ A line is a row of things, each made from the one before (`CLOCK.md`). At each a
 
 - **It keeps to itself.** The last thing h fires with its partner y, and with nobody else. Other acts of h do not count: h is kept, and it stays ready for y.
 - **It is open.** The first act in which h takes part takes the line further, with whoever it was.
+
+They are the two ends of one rule: the chance of a tick is (the acts that count as ticks)/R. For the first kind that is 2 acts, for the second it is the whole crowd. Any other rule about partners lies between them.
 
 **All at each depth.** If all ready acts are done at each depth, both kinds tick once at each depth. The crowd plays no part at all (`CLOCK.md`, `ticks`).
 
@@ -59,7 +61,7 @@ The first kind ticks alike at both places, crowd or not. The second kind ticks a
 
 Look at the small numbers of the first kind. It ticks less than once in a whole run, on the mean. After the world has 200 things, the two such clocks together tick only about 0.03 times more. In 251 to 597 of 2,000 runs neither of them ever ticked.
 
-*Why.* There are always two acts that take it further. But the number of all ready acts grows about like the square of the number of things. So its chances add up to a finite sum, however long the run goes on. [Lean: `runs_out`] For an open line they grow beyond every bound, about like a logarithm. [Lean: `goes_on`] That the ready acts grow in this way is known on the mean for one pair (step 132). Elsewhere I have it from the program only.
+*Why.* There are always two acts that take it further. But the number of all ready acts grows faster than the number of things. With N things at least about N√N are ready, in every finite frame and from every start (step 150, `ready_many`). So its chances add up to a finite sum, however long the run goes on. [Lean: `clock_runs_out` of step 150; for growth like the square also `runs_out`] For an open line they grow beyond every bound, about like a logarithm. [Lean: `goes_on`] That sum needs two things. The ready acts grow no faster than the square: that is always so, for there are no more pairs. And the crowd round the line keeps pace with the number of things: that I have from the program only.
 
 **So the two ways to order the acts do not agree on time.** All at each depth: a pair ticks for ever. One at a time, with even chances: it stops, and only open lines go on. In nature clocks that keep to themselves do go on. [Mine]
 

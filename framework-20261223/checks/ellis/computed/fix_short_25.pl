@@ -1,0 +1,5 @@
+# Turns SHORT.md (dbebe86f) into the next one: perl -0pi fix_short_25.pl SHORT.md
+s{And by the thirty-second to forty-second runs \((.*?)`FALL\.md`\)}{And by the thirty-second to forty-third runs ($1`FALL.md`, `NEWS.md`)};
+s{In three dimensions the net gives the inverse square \(42\)\.}{In three dimensions the net gives the inverse square (42). When matter moves, the news is a wave with one speed if each place waits for all its neighbours, and that order is supplied too. By chance alone it smears like heat. And a wave of one number is not the kind that nature has: the data rule it out. So one number at each place is too little (43).};
+s{\*\*The question to force now is: when matter moves, how does the news of it travel\?\*\* That is about line 6, and so about a formulation, and not about the bare register \(42\)\.}{**The question to force now is: what must each place carry, so that the news stretches one way and squeezes the other, as in nature?** That is about line 6, and so about a formulation, and not about the bare register (43).};
+s{\| \| \| 42 \| `FALL\.md` \|}{| | | 42 | `FALL.md` |\n| | | 43 | `NEWS.md` |};

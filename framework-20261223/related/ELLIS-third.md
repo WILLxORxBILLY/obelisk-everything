@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`154de7e3…`), after `checks/ellis/computed/fix_third.pl` (read first, from the forty-second run) was run here on the first version (`4ecac9b2…`); the result matches. It was written at Billy's "Force the third thing". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`c44a0112…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_third_2.pl`) were run here on `154de7e3…`; the result matches. It was written at Billy's "Force the third thing". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisThird.lean` (the report's `Third.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortyfirst/` holds `T1_not_touched.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/near.lean` (read first) is saved; it was not rerun here.
@@ -19,11 +19,13 @@ A **clock** here is one that keeps to itself: a pair h, y whose last thing fires
 
 ## The answer
 
-1. **The law must read how many things are near.** Near means: a few links away, by a way from thing to thing. That is the least I find that slows all clocks alike. [Mine, from 2 to 4]
+1. **The law must read how many things are near.** Near means: a few links away, by a way from thing to thing. At least two links: what is one link away is just what is other to the clock, and to read that is to compare. That is the least I find that slows all clocks alike. [Mine, from 2 to 4]
 2. **It cannot do it by comparing the crowd with the clock.** Whatever a third thing is, there is a clock right beside it that is silent to it. [Lean: `nothing_touches_all`; .obl: T1]
 3. **Near works, up to the edge.** What is near one clock is near its neighbours too. [Lean: `near_alike`; Program]
 4. **Then only one number is left, and a reach.** If two crowds slow a clock by the product of their factors, then n near things slow it by the n-th power of one number. [Lean: `one_number`]
 5. **Open lines can never be slowed alike with the rest.** [Lean: `open_lines_differ`] So "all clocks" must mean: all that keep to themselves. For nature that is a fair reading.
+
+Two premises are in this: that two crowds do not disturb each other (4), and that "all clocks" means all that keep to themselves (5).
 
 **What gravity costs, for clocks: a law that sees a neighbourhood, one number, and how far "near" reaches.** All of it goes against "only those two" (decision 3).
 
@@ -62,11 +64,12 @@ The test: a closed net of two directions, 17 around, and a crowd of 60 more item
 | Reading | Felt by a clock in the crowd, on the mean | Spread between clocks there | |
 |---|---|---|---|
 | By comparing: crowd items that touch it | 9.1 | 2.8 | 31 percent; from 0 to 23 |
+| Near, within 2 links: items more than far away | 31 | 5.7 | 18 percent |
 | Near, within 3 links: items more than far away | 62 | 6.4 | 10 percent |
 | Near, within 5 links | 81 | 6.3 | 8 percent |
 | Near, within 7 links | 91 | 8.6 | 9 percent |
 
-What spread is left comes from the edge: the clocks in the corner stand up to some steps apart, and the crowd is not the same in each step. Nature has that as well: clocks at different heights differ.
+Within 1 link the count is the same as in the first row, 9.0 with a spread of 2.8: that is comparing again. What spread is left comes from the edge: the clocks in the corner stand up to some steps apart, and the crowd is not the same in each step. Nature has that as well: clocks at different heights differ.
 
 ## 4. One number
 
@@ -96,7 +99,7 @@ The reach is the loose end. In the net every distance halves in each round (`LEA
 - Lean 4.15.0, Mathlib v4.15.0. `Third.lean`: 5 main theorems and their helping ones. No gaps, only standard axioms.
 - `nothing_touches_all` is about meanings, in any frame with two pairs that are silent to each other. That such a clock can also be made from the start is shown for one case, by T1.
 - One `.obl` file, 8 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
-- The program: 500 random crowds for 3 and for 5 links, and 300 for 7. "Far away" is the opposite corner. There each clock has the same number of near items: 32, 72 and 128. The table shows what a clock in the crowd has more than that.
+- The program: 500 random crowds for 3 and for 5 links, and 300 for 7. For 1 and 2 links, 40. "Far away" is the opposite corner. There each clock has the same number of near items: 32, 72 and 128. The table shows what a clock in the crowd has more than that.
 - That the pulls of masses add up, and that Newton's constant is measured, is common knowledge. I looked up no source for it.
 
 | File | Holds |

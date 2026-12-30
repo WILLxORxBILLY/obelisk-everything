@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`138748e6…`). It was written at Billy's "Force the fall-off". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`04f5d337…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_fall.pl` and `fix_fall_2.pl`) were run here on `138748e6…`; the result matches. It was written at Billy's "Force the fall-off". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisFall.lean` (the report's `Fall.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortysecond/` holds `F1_six_neighbours.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/solve.lean` (read first) was run here for 1 direction (step 0.500, power 0.00) and 2 directions (step × (d + ½) = 0.1593, power 1.000 from 16 to 32), as reported.
@@ -25,7 +25,7 @@ F is a number at each place. It says how slow the clocks are there: a clock at p
 2. **In three dimensions that is nature's law.** The pull falls with the square of the distance, and F as 1/d. [Program; the reason is Lean: `flow`] The three is the one that `SHAPE.md` reads off with a ball.
 3. **What is even all round does nothing.** [Lean: `even_round`] And in a closed net only what is more or less than the mean can pull. [Lean: `closed_net`]
 4. **A reach is ruled out.** "Near stops at L links" would read more than the neighbours, and a pull that dies out faster than a power would tell one distance from the others.
-5. **So gravity for clocks costs less than I said:** a number at each place, passed from neighbour to neighbour, and one strength. Before, it was a neighbourhood, a strength and a fall-off.
+5. **So gravity for clocks costs less than I said:** places, a number at each of them, passed from neighbour to neighbour, and one strength. Before, it was a neighbourhood, a strength and a fall-off.
 
 ---
 
@@ -36,7 +36,7 @@ What is asked of the law [Mine]:
 - **Crowds add up.** That was the premise of `one_number`.
 - **A place reads only what it is linked with.** In the net all else comes by way of links. In the net of three directions a place has six neighbours, silent to each other, and what lies two steps away is silent to it. [.obl: F1]
 - **No neighbour is favoured.**
-- **Only ratios are seen.** Two clocks can be compared. If all clocks everywhere go at half the pace, nobody can tell. So to add one number to F everywhere must change nothing.
+- **Only ratios are seen.** Two clocks can be compared. If all clocks everywhere go at half the pace, nobody can tell. The chances of steps 132 and 146 are ratios: slow every ready act by one factor, and no chance changes, and nothing that anyone can count. So to add one number to F everywhere must change nothing.
 
 From the first three: where there is no matter, F(p) is some number s times the sum of F over the neighbours. From the last: s is one over the number of neighbours. [Lean: `rule_forced`] So F(p) is their mean. Where there is matter, F(p) stands out from the mean, and by how much is the matter there, times the strength.
 
@@ -86,18 +86,19 @@ Two results that nature shares:
 | Strength | one number | one number |
 | New in the record | nothing | **a number F at each place** |
 
-- The number F is a new kind of thing. The bare register has meanings and derivations, and no numbers at places. So this is a real addition, and it goes against decision 3.
+- **First, places.** The register has items and made things. It has no places that stay and carry something.
+- Then the number F at each place. That is a new kind of thing as well: the register has meanings and derivations, and no numbers. So this is a real addition, and it goes against decision 3.
 - What counts as matter is still a choice. "More things here than on the mean" is the nearest one. [Mine]
 - How a made thing gets its F is not settled. The simplest: a clock has the F of the place that it was made from. [Mine]
 
 ## 7. The next reduction
 
-The rule says what F is, all at once, over the whole net. But in the net all things come by acts, one step at a time. In nature a change of matter is not felt at once either: the news goes at the speed of light. **So the question to force is: when matter moves, how does the news of it travel?**
+The rule says what F is, all at once, over the whole net. But in the net all things come by acts, one step at a time. In nature a change of matter is not felt at once either: the news goes at the speed of light. **So the question to force is: when matter moves, how does the news of it travel?** (`NEWS.md`: as a wave with one speed, if each place waits for its neighbours. But a wave of one number is not the kind that nature has. So the F of this report can only be a part of gravity.)
 
 ## 8. How it was checked
 
 - Lean 4.15.0, Mathlib v4.15.0. `Fall.lean`: 7 main theorems and their helping ones. No gaps, only standard axioms. `flow` holds for every net and every finite part of it. `only_one` and `even_round` ask that a way leads from each place of the part to its outside.
-- That the number of links through a shell grows as d to the power k − 1 is common knowledge for the plain net, and I did not prove it. `SHAPE.md` has the count of all places within a distance.
+- That F falls as 1/(4πd) far out, and equally in all directions, is known for the plain net of three directions: see formula 1.28 of E. Michta and G. Slade, "Asymptotic behaviour of the lattice Green function" (2021), arXiv:2101.04717, read in part. (Theirs is six times mine, since they divide the rule by the six neighbours.) I did not prove it in Lean. `SHAPE.md` has the count of all places within a distance.
 - One `.obl` file, 8 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program: boxes with 60, 150 and 48 steps from the middle to the edge, for 1, 2 and 3 directions, solved until nothing moved by more than 10⁻¹⁰. Farther out, at d = 32, the edge of the box is felt: there the power is 1.91 in three directions.
 - Papers: J. G. Lee and others, "New Test of the Gravitational 1/r² Law at Separations down to 52 µm" (2020), arXiv:2002.11761, read. G. F. R. Ellis, "Cosmology and Local Physics" (2001), arXiv:gr-qc/0102017, read in part.

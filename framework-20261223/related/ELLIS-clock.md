@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`d4d5ccce…`), after `checks/ellis/computed/fix_clock.pl` (read first, from the fortieth run) was run here on the first version (`f8c5f86d…`); the result matches. It was written at Billy's "Force the clock".
+- The report matches the sha256 the Ellis session gave (`4994c5d2…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_clock_2.pl`) were run here on `d4d5ccce…`; the result matches. It was written at Billy's "Force the clock".
 - Lean: `checks/EllisClock.lean` (the report's `Clock.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_clock.sh` (read first) from `checks/EllisGrowth.lean` and `checks/ellis/computed/part2_clock.lean`. The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyninth/` holds `C1_two_lines.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/chance.lean` (read first) was run here on the session's three argument sets: 1,400 runs, 228 stretched (210 with the slower sender), 821 squeezed, 80 equal, 271 cut off, as reported.
@@ -17,11 +17,11 @@ The question left by `SHIFT.md`: light in nature arrives stretched. Counted in r
 
 ## The answer
 
-1. **Time is the number of acts on a line.** A line is a row of things, each made from the one before. A thing that is kept does not change, so by itself it has no time. [Mine; that the count is fixed up to its unit is Lean: `time_is_a_count`]
+1. **Time is the number of acts on a line.** A line is a row of things, each made from the one before. A thing that is kept does not change, so by itself it has no time. This is a time along a line, as on the world lines of Ellis, and not the time of a thing: a thing has many lines. [Mine; that the count is fixed up to its unit is Lean: `time_is_a_count`]
 2. **Each line has its own time.** Two lines between the same two things can have different numbers of acts. [Lean: `twins`; .obl: C1]
 3. **The longest line has as many acts as the thing is deep.** That is what a round counts. So depth is a time of its own accord, and needs no schedule. [Lean: `longest_is_depth`, `line_depth`]
 4. **A clock is not supplied any more. Any pair is one,** and it never stops. [Lean: `ticks`; .obl: C1]
-5. **The way out of `SHIFT.md` is closed.** A thing of depth n holds at most 2ⁿ − 1 acts. So by depth n no clock in the net can have counted more than that, and the clock of `SHIFT.md` would need about 4ⁿ/2. [Lean: `record_holds`, `no_such_clock`]
+5. **The way out of `SHIFT.md` is closed.** A thing of depth n holds at most 2ⁿ − 1 acts. So by depth n no tally clock can have counted more than that. A tally clock is one that holds each thing it has counted as an act in its record. The clock of `SHIFT.md` would need about 4ⁿ/2. [Lean: `record_holds`, `no_such_clock`] A clock that writes its count in another way, as a number, is not covered.
 6. **So light need not arrive stretched on any clock of the net,** and the first signals that can arrive do not, as long as the sender's clock acts at every depth. [Lean, without rounds: `not_stretched`] A stretch needs a sender's clock that ran slow. [Lean: `only_if_slow`]
 
 **The clock is found, and the failure stays.** Nature shows the stretching from all far sources. Here nothing makes far clocks slow.
