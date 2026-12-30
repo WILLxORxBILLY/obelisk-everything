@@ -368,3 +368,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 82 · Independent true cost near equality
 
 [Exact equal-shape slices](finster/residual/atlas/slack/README.md) bound the actual normalized gap over all admissible w and splitting at d = 0 in three block orientations. The orders at contact are quadratic for aligned or opposed blocks and linear for transverse blocks. [Exact coefficient ledger](finster/residual/atlas/slack/bernstein.csv) and [interactive comparison](finster/residual/atlas/slack/index.html). [Lean interpolation lemmas](finster/residual/proof/Chords.lean) check the rational curvature step and chord maximum of the separate box verifier.
+
+## 83 · Close the global Finster comparison
+
+[Proof](finster/residual/proof/README.md) · [Ordered ledger](finster/residual/proof/ledger) · [Full replay](finster/residual/proof/check.log) · [Weakest-case arithmetic](finster/residual/independent/final.log). All 269,745 unordered base pairs passed. The normalized slack on computed leaves is at least $2^{-35}$. The remaining leaves are excluded or covered by the contact theorem. The independent partition of the largest case also passed. The chord note now explicitly distinguishes the slope condition from the chord itself, as the verifier does.

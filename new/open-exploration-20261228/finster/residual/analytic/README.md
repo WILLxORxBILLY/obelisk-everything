@@ -14,7 +14,7 @@ C_4=\frac{3Ps^2}8+\frac{gs^3}{16}.
 $$
 Indeed, choose a maximizer of $\Phi-LZ$ with as few positive entries as possible, using compactness. For two unequal positive entries $x,y$ with the other two entries fixed, the objective is a constant plus a multiple of $xy$ since $x+y$ is fixed. A positive coefficient would allow an improvement by averaging. Otherwise move to a pair containing zero. Both cases contradict the choice. Hence all nonzero entries are equal. Their four possible counts give the formula, also true when $s=0$.
 
-When $P\ge0$ and $2P+gs\ge0$ we have $C_3\ge Ps^2/4\ge0$ and $C_4\ge C_3$. For $s>0$ use $L=256(C_4-C_3)/s^4$. This gives
+When $P\ge0$ and $2P+gs\ge0$ we have $C_3\ge Ps^2/4\ge0$. The ordering $C_4\ge C_3$ needs the extra check $18P+11gs\ge0$ when $s>0$. For example, $P=s=1,g=-2$ gives a negative slope. The global verifier checks the stronger sign explicitly whenever using the equal-magnitudes bound. The chord itself allows either slope. For $s>0$ use $L=256(C_4-C_3)/s^4$. This gives
 $$
  \Phi\le (1-\lambda)C_3+\lambda C_4,\qquad \lambda=256 Z/s^4\in[0,1].
 $$
