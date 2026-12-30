@@ -35,3 +35,7 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 ## What separates the selector theorem from the uniform claim
 
 [Selector and rigidity](SELECTOR.md) recovers the original hypotheses and extends the argument to unequal block sizes. [The gap](GAP.md) gives the exact finite-stage condition for one fixed record. In a sharp abstract counterexample every proper subset of words can be hidden together infinitely often, yet the whole cube fails. This isolates the need for a promise-specific argument. [Independent archive replay](standard/README.md) checks the one-bit characterization with a reconstructed binary score.
+
+## Beyond the old ceiling
+
+[After saturation](after/README.md) bounds the number of independent high-order parity vectors that one program can emit. For example, producing all pairwise products requires exactly one paid change per pair, even when the paid count exceeds the input dimension.

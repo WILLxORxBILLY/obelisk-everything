@@ -1,0 +1,18 @@
+# All 16 cases in lexicographic order on abcd.
+model Pairwise { case [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15] }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read ab = change(a,b)
+prove build([a,b],[ab],1)
+read ac = change(a,c)
+prove build([a,c],[ac],1)
+read ad = change(a,d)
+prove build([a,d],[ad],1)
+read bc = change(b,c)
+prove build([b,c],[bc],1)
+read bd = change(b,d)
+prove build([b,d],[bd],1)
+read cd = change(c,d)
+prove build([c,d],[cd],1)

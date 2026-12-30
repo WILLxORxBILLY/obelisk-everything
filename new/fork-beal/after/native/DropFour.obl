@@ -1,0 +1,26 @@
+# All 16 cases in lexicographic order on abcd.
+model DropFour { case [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15] }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# One majority gate per pair. Pass the low bit as free XOR.
+read p = other(a,change(other(a,b),other(a,c)))
+prove build([a,b,c],[p],1)
+read low = other(a,other(b,c))
+prove build([a,b,c],[low],0)
+read q = change(p,d)
+prove build([p,d],[q],1)
+# Split the high layer by the free differences against the last core input.
+read g0 = change(q,other(a,c))
+prove build([q,a,c],[g0],1)
+read g1 = change(q,other(b,c))
+prove build([q,b,c],[g1],1)
+read y0 = other(other(other(q,g0),g1),g0)
+prove build([q,g0,g1],[y0],0)
+read y1 = other(other(other(q,g0),g1),g1)
+prove build([q,g0,g1],[y1],0)
+read y2 = other(other(q,g0),g1)
+prove build([q,g0,g1],[y2],0)
+read y3 = change(p,low)
+prove build([p,low],[y3],1)

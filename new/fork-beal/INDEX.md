@@ -37,3 +37,7 @@ All three compiled with exit 0. The ANF coefficient convention in `Degree` is th
 * [Combined verifier](verify.py) · [Log](logs/verify.log). Run `python3 -IB verify.py /path/to/mathlib4`. The 19 study modules compiled in a fresh directory with 111 dependency reports, then imported together. This also replays the program extract and finite controls. The separate native and archive commands above need the pinned sources and the specified binary or mathlib installation.
 
 * [Unedited CLI replay](standard/README.md#unedited-native-certificates) · [Seven raw hashes](standard/exports.log). With the independent dependency supplied, all seven original `certify` calls exited 0. The first replay still records the missing import. [Pin comparison and increments](RECEIPTS.md).
+
+## After saturation
+
+Run Lean with the environment above and the compiled earlier modules in the search path. From `after/`, [Flag.lean](after/Flag.lean) imports Last and passes with the same strict flags. [Five reports](after/logs/Flag.log) · [Proof and limitations](after/README.md) · [Construction, Lean evidence and 62 native checks](after/native/README.md).

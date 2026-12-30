@@ -1,0 +1,31 @@
+# After the translation-rank ceiling
+
+[Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
+
+The ceiling $2^{s+w}$ reaches the number of rows at $s+w=n$. A different obstruction still constrains the **simultaneous** production of output bits even at $s>n$. It uses the same [affine bank and shared products](../ALGORITHM.md).
+
+## Independent parities
+
+Fix any finite input set $X$ and initial bank $A$. Choose binary tests $g_j$ summing to zero against **all products of at most $t+1$ initial wires**, including the empty product. On a promise domain this condition cannot simply be assumed from the raw dimension.
+
+Form the matrix $M_{ji}=\sum_x g_j(x)Q_i(x)$ of signatures of the exposed bits. Then
+
+$$
+\operatorname{rank}_{\mathbb F_2} M\le\max(0,s-t).
+$$
+
+Positive rank $r$ forces at least $t+r$ paid changes. [Flag.lean](Flag.lean), `highRank` and `price`, prove this for the same `Can` as the [Build equivalence](../Algorithm.lean).
+
+The first $t$ gates can create no visible signature, by [the one-step silence law](../Gates.lean). Each later gate appends one vector to the span. Free affine combinations preserve this span because constant signatures vanish. Arbitrary reuse of the same gate contributes at most one new direction at its introduction. This proof works for mixed and nested products.
+
+On the raw cube let $d\ge2$ and use the coordinate faces $g_A=\prod_{j\notin A}(1+x_j)$ with $|A|\ge d$. Each face has zero pairing with all degrees below $d$. The signature is the ANF coefficient at $A$, by summation on that face. Thus the rank $r_d$ of the stacked degree-$\ge d$ output coefficients gives
+
+$$
+s\ \ge\ \max_{d:\ r_d>0,\ d\ge2}\big(d-2+r_d\big).
+$$
+
+These are joint parities of the complemented targets summed over records with $Q_i=1$. A selected record and arbitrary external decoding need separate treatment. One cannot charge a free decoder directly for forming its answers.
+
+## Sharpness
+
+For all $\binom n2$ pairwise products the degree-two matrix is the identity. For all $n$ products omitting one input at a time, the degree-$(n-1)$ matrix is the identity for $n\ge3$. This forces $2n-3$ gates. On five bits six changes leave only four possible independent signatures. Five are needed. [The construction and controls](native/README.md) attain the price by carrying one bit between pairs of inputs. General rank is machine checked. The face interpretation and assembly of the general upper bound are by hand.
