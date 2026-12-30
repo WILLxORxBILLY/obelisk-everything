@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`c457fce8…`). It was written at Billy's "Force the shape". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`977b9eb1…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_stretch.pl`) were run here on `c457fce8…`; the result matches. It was written at Billy's "Force the shape". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
 - Lean: `checks/EllisStretch.lean` (the report's `Stretch.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortyfourth/` holds `S1_three_pairs.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 15 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/signs.lean` (read first) was run here: 0, 2, 5 and 9 shapes for 2 to 5 directions, as reported. That is (k + 1)(k − 2)/2, the known count of the polarisations of a graviton with k directions of space.
@@ -7,7 +7,7 @@
 
 # What must be carried, so that the news stretches one way and squeezes the other?
 
-Agent-written, Dec 30, 2026. Forty-fourth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-fourth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review and by `RATIO.md`: sections 2, 3, 5, 6 and 8.
 
 The question left by `NEWS.md`: one number F at each place gives news with the right speed and the wrong kind. It only swells and shrinks. Nature's news stretches one way and squeezes the other. What must be carried to get that?
 
@@ -41,11 +41,11 @@ Nature shuts out the first two as well: by about 10²³ and 10²¹ to 1 (`NEWS.m
 
 ## 2. What is asked, and what is left
 
-- **To move the places changes nothing real.** If every place is shifted a little, all lengths between them change. But that is only another choice of places. This is like "only ratios are seen" in `FALL.md`. [Mine]
+- **To move the places changes nothing real.** If every place is shifted a little, all lengths between them change. But that is only another choice of places. This is like "only ratios are seen" in `FALL.md`. The ground: places are supplied, and are not in the register. So nothing that the register can read may depend on which places were taken. [Mine]
 - **No direction is favoured.** For long waves in the plain net that is a fair demand, as `NEWS.md` found. [Mine]
 - **Only neighbours are read:** at most two steps in the store.
 
-The most general store of a wave has then six free numbers. **All but one are fixed.** [Lean: `one_rule`] What is left is one strength. A reach is ruled out again.
+The most general store of a wave has then six free numbers. **All but one are fixed.** [Lean: `one_rule`] What is left is one strength. A reach is ruled out again. This is known: it is the store that M. Fierz and W. Pauli found in 1939. Here it comes from the cell.
 
 So of the six numbers of a wave:
 
@@ -64,11 +64,13 @@ The program finds the same by another way, for waves taken by chance [Program]:
 | 4 | 10 | 4 | 5 | 1 |
 | 5 | 15 | 5 | 9 | 1 |
 
-This does not force three directions. But with fewer there would be no such news.
+For k directions that is (k + 1)(k − 2)/2 shapes, the known number for waves of this kind. This does not force three directions. But with fewer there would be no such news.
 
 ## 3. Why the size cannot travel
 
 If the size could move by itself, its store could sink without end, and shapes could be made from nothing. So something must hold it. [Mine]
+
+Physics knows both halves of this. That the size has a store below nothing was described by G. W. Gibbons, S. W. Hawking and M. J. Perry (1978). And in Einstein's law too it is the pace of clocks that holds the size, by an equation without time.
 
 The least that can hold it is one number at each place, tied to what it can read. There is only one such thing: the sum of the three loops at the place, one for each two directions. [Lean: `one_reading`, `three_loops`] **That number is F, the pace of clocks.** [Mine] Where there is no matter, it holds the size at nothing. Then the shapes stretch one way just as much as they squeeze the other. [Lean: `stretch_squeeze`]
 
@@ -89,7 +91,7 @@ Put matter in. Let it hold a store that goes with its clock: M times (1 − F). 
 ## 5. Beside nature, and beside Ellis
 
 - **The two shapes** are the ones that the data ask for: "overwhelming evidence in favor of pure tensor polarization modes" (Abbott and others 2019).
-- **Lengths change where clocks do.** Nature does that. If clocks go slow by F, lengths stretch by γF, and γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Cassini, in Will 2014). So nature has γ = 1. **Here γ is free.** It is a second number beside the strength. (In the letters of `Stretch.lean` it is −c/(2a).)
+- **Lengths change where clocks do.** Nature does that. If clocks go slow by F, lengths stretch by γF, and γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Cassini, in Will 2014). So nature has γ = 1. **Here γ is free.** It is a second number beside the strength. (`RATIO.md`: it is 1, if the store in the lengths goes at the pace of the clocks.) (In the letters of `Stretch.lean` it is −c/(2a).)
 - **Ellis** and van Elst (1998) name what carries tides and waves: the "free gravitational field", with two parts E and H. Each is a table that is alike both ways and has no size (E_ab = E_(ab), E^a_a = 0). That is what a shape is here. And the part of E that comes from matter is held by an equation without time, "a vector analogue of the Newtonian Poisson equation". That is what F does here. **This is a close match in form, given the added rule.** [Mine]
 - **The three loops.** The short list calls the law with three loops the weakest of the likenesses. In this formulation it is forced: it is the only thing that the pace of clocks can read.
 
@@ -103,7 +105,7 @@ None of this is new to physics. The store is that of Einstein's law for weak pul
 | A length for each of the six edges | **supplied, new** |
 | F at each place | supplied. It now holds the size, and does not travel |
 | One strength | supplied (`FALL.md`) |
-| γ: how much lengths stretch where clocks go slow | **supplied, new** |
+| γ: how much lengths stretch where clocks go slow | ~~supplied, new~~ It follows (`RATIO.md`) |
 | What each new value is made of | supplied (`NEWS.md`) |
 | The sign of the pull, the store, the two shapes | follow |
 
@@ -116,7 +118,7 @@ None of this is new to physics. The store is that of Einstein's law for weak pul
 
 ## 8. The next reduction
 
-Nature has γ = 1: lengths stretch just as much as clocks go slow. Here both numbers are free. **So the question to force is: why does a pull change lengths and clocks by the same amount?**
+Nature has γ = 1: lengths stretch just as much as clocks go slow. Here both numbers are free. **So the question to force is: why does a pull change lengths and clocks by the same amount?** (`RATIO.md`: since all that is held at a place goes at one pace.)
 
 ## 9. How it was checked
 
