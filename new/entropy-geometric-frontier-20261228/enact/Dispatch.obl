@@ -1,0 +1,23 @@
+# Exact one-step choice. One encodes a negative answer.
+model Dispatch { case 16 }
+read same = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read before = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read moved = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read want = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read call = other(before,want)
+read pivot = other(before,moved)
+read miss = change(call,other(one,pivot))
+read after = other(before,change(call,pivot))
+read success = change(same,other(one,other(after,want)))
+read zero = other(one,one)
+prove force(zero,0,other(miss,other(after,want)),0)
+prove force(same,0,success,0)
+prove force([same,pivot],3,success,1)
+prove force([same,pivot],2,success,"free")
+prove covers([same,call,pivot],success)
+refute covers([same,call],success)
+refute covers([same,pivot],success)
+prove derive([same,miss],success)
+refute derive([call,pivot],success)
+prove perp([same,before,moved,want])

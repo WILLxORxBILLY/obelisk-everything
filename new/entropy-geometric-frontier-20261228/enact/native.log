@@ -1,0 +1,112 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Bypass.obl abe140725056403c760e4021c57ee8f5bb8e7cb3f3da5e8819ec9b419deed2c3
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 covers refuted {'answers': [0, 1], 'collision': [1, 5], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+6 derive refuted {'least_twin': [1, 5], 'status': 'collision'}
+7 perp refuted {'has_hidden_twins': True, 'least_twin': [1, 5]}
+8 perp proved {'has_hidden_twins': False, 'least_twin': None}
+9 reuse proved {'status': 'reusable'}
+10 compile proved {'expected_classes': 5, 'is_reversible': True, 'num_classes': 5}
+11 compile proved {'expected_classes': 9, 'is_reversible': True, 'num_classes': 9}
+12 compile proved {'expected_classes': 3, 'is_reversible': True, 'num_classes': 3}
+13 positive judgments and 13 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 70cafa77a3705d27498a305b6cf6b03b8f2ada59ec599a6a1b2ae3dca1b8e8c7
+'Cert_Bypass.modelD_valid' depends on axioms: [propext]
+'Cert_Bypass.j_0_force_checked' depends on axioms: [propext]
+'Cert_Bypass.j_1_force_checked' depends on axioms: [propext]
+'Cert_Bypass.j_2_force_checked' depends on axioms: [propext]
+'Cert_Bypass.j_3_force_checked' depends on axioms: [propext]
+'Cert_Bypass.j_4_force_checked' depends on axioms: [propext]
+'Cert_Bypass.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Bypass.j_6_derive_refuted' depends on axioms: [propext]
+'Cert_Bypass.j_7_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Bypass.j_8_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Bypass.j_9_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Bypass.j_10_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Bypass.j_11_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Bypass.j_12_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 f8c81600ca9eeb610ed56486505b25123a68125d66b8ff9a6e2441290305d5a8
+Dispatch.obl 8e71c818d986a47a175ebc177831287a5a86f6c12d13b883944771f4e9653781
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 10, 'status': 'forced', 'value': True}
+3 force proved {'least_false': 9, 'least_true': 8, 'status': 'free'}
+4 covers proved {'attained_classes': 8, 'status': 'determined'}
+5 covers refuted {'answers': [0, 1], 'collision': [9, 11], 'shared_record': 3, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [1, 0], 'collision': [8, 9], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 1}
+8 derive refuted {'least_twin': [0, 8], 'status': 'collision'}
+9 perp proved {'has_hidden_twins': False, 'least_twin': None}
+10 positive judgments and 10 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 6aa08f00bcf2851554e8a3d06bb8a1261c13b8bd950470e661ecec8f06b19fa5
+'Cert_Dispatch.j_0_force_checked' depends on axioms: [propext]
+'Cert_Dispatch.j_1_force_checked' depends on axioms: [propext]
+'Cert_Dispatch.j_2_force_checked' depends on axioms: [propext]
+'Cert_Dispatch.j_3_force_checked' depends on axioms: [propext]
+'Cert_Dispatch.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Dispatch.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Dispatch.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Dispatch.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Dispatch.j_8_derive_refuted' depends on axioms: [propext]
+'Cert_Dispatch.j_9_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 989506157fae74eb2a02332bac05731bf99b9bfe9d5364aaa4c9bdf16911b72e
+Passage.obl f32f12bd9d63bfa43a531ad9f751e2c7d7976a5471574b75a34d026d03e6a0c4
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_false': 0, 'least_true': 3, 'status': 'free'}
+6 force proved {'least_false': 1, 'least_true': 5, 'status': 'free'}
+7 force proved {'least_false': 2, 'least_true': 4, 'status': 'free'}
+8 covers refuted {'answers': [1, 0], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+9 derive refuted {'least_twin': [0, 5], 'status': 'collision'}
+10 derive refuted {'least_twin': [2, 4], 'status': 'collision'}
+11 derive proved {'status': 'derived', 'tree_change_cost': 1}
+12 positive judgments and 12 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 7b35e706f0b1ca46b5abf9cfcbf2c23623e4c92588b18d498a35290dbbfc6211
+'Cert_Passage.modelD_valid' depends on axioms: [propext]
+'Cert_Passage.alg_c_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp0_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq0_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm0_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn0_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp1_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq1_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm1_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn1_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp2_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq2_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm2_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn2_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp3_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq3_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm3_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn3_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp4_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq4_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm4_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn4_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regp5_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regq5_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regm5_verified' depends on axioms: [propext]
+'Cert_Passage.alg_regn5_verified' depends on axioms: [propext]
+'Cert_Passage.j_0_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_1_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_2_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_3_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_4_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_5_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_6_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_7_force_checked' depends on axioms: [propext]
+'Cert_Passage.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Passage.j_9_derive_refuted' depends on axioms: [propext]
+'Cert_Passage.j_10_derive_refuted' depends on axioms: [propext]
+'Cert_Passage.j_11_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 f17152b30545ea488caa20207d009bb879b00d2df933b6aea528d6f49410e3e4
+All six paths and all three final slots agree.

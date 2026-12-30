@@ -1,0 +1,31 @@
+# Two hidden packet signs on the live sector, one private pair h,z. h is silent to every public actor.
+model Bypass {
+ port [a,b,c,s,p,q,h,z]
+ compare = [[0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+case x = [a,other(s,z),turn(b,other(s,z)),turn(c,other(s,z)),turn(c,turn(b,other(s,z))),turn(h,other(s,z)),turn(h,turn(b,other(s,z))),turn(h,turn(c,other(s,z))),turn(h,turn(c,turn(b,other(s,z))))]
+case y = [turn(other(other(b,c),h),a),turn(other(other(b,c),h),other(s,z)),turn(other(other(b,c),h),turn(b,other(s,z))),turn(other(other(b,c),h),turn(c,other(s,z))),turn(other(other(b,c),h),turn(c,turn(b,other(s,z)))),turn(other(other(b,c),h),turn(h,other(s,z))),turn(other(other(b,c),h),turn(h,turn(b,other(s,z)))),turn(other(other(b,c),h),turn(h,turn(c,other(s,z)))),turn(other(other(b,c),h),turn(h,turn(c,turn(b,other(s,z)))))]
+read live = compare(a,x)
+read g = compare(p,x)
+read j = compare(q,x)
+read parity = other(g,j)
+read mark = compare(z,x)
+read oneStep = compare(other(other(b,c),h),x)
+read ng = compare(p,y)
+read nj = compare(q,y)
+read nm = compare(z,y)
+read np = other(ng,nj)
+read zero = other(live,live)
+prove force(zero,0,other(live,oneStep),0)
+prove force(zero,0,other(live,other(g,ng)),0)
+prove force(zero,0,other(live,other(j,nj)),0)
+prove force(zero,0,other(live,other(mark,nm)),0)
+prove force(zero,0,other(parity,np),0)
+refute covers([live,g,j,oneStep],mark)
+refute derive([live,g,j,oneStep],mark)
+refute perp([live,g,j,oneStep])
+prove perp([live,g,j,mark])
+prove reuse(x,[live,g,j,oneStep],[turn(b),turn(c),turn(other(other(b,c),h))])
+prove compile(x,[live,g,j,oneStep],[turn(b),turn(c),turn(other(other(b,c),h))],5)
+prove compile(x,[live,g,j,mark],[turn(b),turn(c),turn(other(other(b,c),h))],9)
+prove compile(x,[live,parity],[turn(b),turn(c),turn(other(other(b,c),h))],3)

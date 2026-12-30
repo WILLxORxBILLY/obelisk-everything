@@ -99,3 +99,15 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'Reciprocity.table' depends on axioms: [propext, Quot.sound]
 'Reciprocity.no_constant_schedule' depends on axioms: [propext, Quot.sound]
 exit 0
+14e7ce88687f7b7b068a18f4e157673084a7e9b1e8950ace5c662043d5cd2768  Snapshots.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Snapshots.olean Snapshots.lean
+'Snapshots.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Snapshots.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Snapshots.recovered_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+c36fc9048582bf81a9fa59035abd07021e8b881bc79c7fac3ba084acef1856f8  Criterion.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Criterion.olean Criterion.lean
+'Criterion.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

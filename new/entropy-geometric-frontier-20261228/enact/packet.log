@@ -1,0 +1,21 @@
+Passage.obl f32f12bd9d63bfa43a531ad9f751e2c7d7976a5471574b75a34d026d03e6a0c4
+Dispatch.obl 8e71c818d986a47a175ebc177831287a5a86f6c12d13b883944771f4e9653781
+Checked 1048576 oriented split pairs, two probes each
+Reproduction on a matched active name out of 512 [512, 256]
+Shortest forward schedules on each selected pair [((0, 1), 4096), ((1, 0), 4096), ((1, 1), 4096)]
+rank 1 guarantee 1/294 ratio 512 U 4/147 shell True
+rank 2 guarantee 1/302 ratio 256 U 8/151 shell False
+rank 3 guarantee 1/318 ratio 128 U 16/159 shell False
+rank 4 guarantee 1/350 ratio 64 U 32/175 shell False
+rank 5 guarantee 1/414 ratio 32 U 64/207 shell False
+rank 6 guarantee 1/542 ratio 16 U 128/271 shell False
+rank 7 guarantee 1/798 ratio 8 U 256/399 shell False
+rank 8 guarantee 1/1310 ratio 4 U 512/655 shell False
+rank 9 guarantee 1/2334 ratio 2 U 1024/1167 shell False
+bits 0 name floor 0 private miss lower bound 1
+bits 4 name floor 0 private miss lower bound 1/16
+bits 8 name floor 0 private miss lower bound 1/256
+bits 9 name floor 1/512 private miss lower bound 1/512
+bits 12 name floor 13/4096 private miss lower bound 1/4096
+bits 16 name floor 111/32768 private miss lower bound 1/65536
+PASS

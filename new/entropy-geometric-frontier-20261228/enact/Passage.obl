@@ -1,0 +1,58 @@
+# One charge plane of an opposite pair. Read rightmost slot as target.
+model Passage {
+ port [a,b]
+ case [ap,aq,ar,bp,bq,br]
+ compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+regp0 = [c,c,a]
+regq0 = braid(regp0,[1,1,0,0])
+regm0 = braid(regq0,[0,0,0,0,0])
+regn0 = braid(regq0,[1,1,1,1,1,0,0,0,0,0])
+regp1 = [a,b,a]
+regq1 = braid(regp1,[1,0])
+regm1 = braid(regq1,[0,0,0,0,0])
+regn1 = braid(regq1,[1,1,1,1,1,0,0,0,0,0])
+regp2 = [b,a,a]
+regq2 = braid(regp2,[0,1])
+regm2 = braid(regq2,[0,0,0,0,0])
+regn2 = braid(regq2,[1,1,1,1,1,0,0,0,0,0])
+regp3 = [c,c,b]
+regq3 = braid(regp3,[1,1,0,0])
+regm3 = braid(regq3,[0,0,0,0,0])
+regn3 = braid(regq3,[1,1,1,1,1,0,0,0,0,0])
+regp4 = [a,b,b]
+regq4 = braid(regp4,[0,1])
+regm4 = braid(regq4,[0,0,0,0,0])
+regn4 = braid(regq4,[1,1,1,1,1,0,0,0,0,0])
+regp5 = [b,a,b]
+regq5 = braid(regp5,[1,0])
+regm5 = braid(regq5,[0,0,0,0,0])
+regn5 = braid(regq5,[1,1,1,1,1,0,0,0,0,0])
+read probe0 = [compare(a,c),compare(a,a),compare(a,b),compare(b,c),compare(b,a),compare(b,b)]
+read probe1 = [compare(a,c),compare(a,b),compare(a,a),compare(b,c),compare(b,b),compare(b,a)]
+read q0 = [compare(a,regq0),compare(a,regq1),compare(a,regq2),compare(a,regq3),compare(a,regq4),compare(a,regq5)]
+read q1 = [compare(b,regq0),compare(b,regq1),compare(b,regq2),compare(b,regq3),compare(b,regq4),compare(b,regq5)]
+read m0 = [compare(a,regm0),compare(a,regm1),compare(a,regm2),compare(a,regm3),compare(a,regm4),compare(a,regm5)]
+read m1 = [compare(b,regm0),compare(b,regm1),compare(b,regm2),compare(b,regm3),compare(b,regm4),compare(b,regm5)]
+read n0 = [compare(a,regn0),compare(a,regn1),compare(a,regn2),compare(a,regn3),compare(a,regn4),compare(a,regn5)]
+read n1 = [compare(b,regn0),compare(b,regn1),compare(b,regn2),compare(b,regn3),compare(b,regn4),compare(b,regn5)]
+read before = [0,0,0,1,1,1]
+read one = [1,1,1,1,1,1]
+read zero = other(one,one)
+read both = change(probe0,probe1)
+read pickFirst = other(one,probe0)
+read pickSecond = other(one,probe1)
+read pivot = other(before,n0)
+prove force(zero,0,other(other(both,pickFirst),other(one,pickSecond)),0)
+prove force(zero,0,pivot,1)
+prove force(zero,0,other(n1,before),0)
+prove force(zero,0,other(q0,m1),0)
+prove force(zero,0,other(q1,m0),0)
+prove force(both,1,before,"free")
+prove force(pickFirst,1,before,"free")
+prove force(pickSecond,1,before,"free")
+refute covers([probe0,probe1],n0)
+refute derive([q0,q1],before)
+refute derive([q0,q1,probe0,probe1],before)
+prove derive([n0,one],before)
