@@ -42,7 +42,7 @@ if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok
 
 # 1d. the Lincoln session's Bit, Start, State (Lean 4.15.0 core, built in order)
 bash "$FW/checks/lincoln/state/build.sh" "$(command -v lean)"; rc=$?; report "checks/lincoln/state (10 files)" $rc "see build.sh"
-bash "$FW/checks/lincoln/past/build.sh" "$(command -v lean)"; rc=$?; report "checks/lincoln/past (Finite, Past, OneMark, OneRun, GoBack, Apart, News, Which, Ready, Seen, Whole, Blind)" $rc "see build.sh"
+bash "$FW/checks/lincoln/past/build.sh" "$(command -v lean)"; rc=$?; report "checks/lincoln/past (Finite, Past, OneMark, OneRun, GoBack, One, TwoForward, Apart, News, Which, Ready, Seen, Whole, Blind)" $rc "see build.sh"
 
 # 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
 if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi

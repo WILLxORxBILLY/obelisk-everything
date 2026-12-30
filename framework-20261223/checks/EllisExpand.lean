@@ -64,6 +64,19 @@ theorem no_rest (N M g l : ℝ) (hN : 0 < N) (hg : g ≠ 0) : ¬ ∀ d, N * (l +
   rcases mul_eq_zero.1 this with a | a
   · exact hN.ne' a
   · exact hg a
+/-- **4b. No closed net with matter can rest, whatever its shape.** E = the edges, P = the places, l = any lengths, c = the paces of the clocks at the places, m = the matter there. An edge counts at the mean pace of its two ends. The gaps do not change if all lengths are made longer by one factor (angles are ratios). If the store is at rest under one factor for all clocks and under one factor for all lengths, there is no matter. -/
+theorem no_rest_at_all {E P : Type*} [Fintype E] [Fintype P] (k : ℝ) (l : E → ℝ) (gaps : (E → ℝ) → E → ℝ) (ends : E → P × P) (c m : P → ℝ)
+    (ratios : ∀ s : ℝ, 0 < s → gaps (fun e => s * l e) = gaps l)
+    (V : (P → ℝ) → (E → ℝ) → ℝ) (hV : ∀ c l, V c l = -k * ∑ e, (c (ends e).1 + c (ends e).2) / 2 * l e * gaps l e + ∑ p, m p * c p)
+    (clocks : V (fun p => (1 + 1 / 2) * c p) l = V (fun p => (1 - 1 / 2) * c p) l) (lengths : V c (fun e => (1 + 1 / 2) * l e) = V c (fun e => (1 - 1 / 2) * l e)) : ∑ p, m p * c p = 0 := by
+  have a : ∀ s : ℝ, V (fun p => s * c p) l = s * (-k * ∑ e, (c (ends e).1 + c (ends e).2) / 2 * l e * gaps l e + ∑ p, m p * c p) := by
+    intro s; rw [hV, mul_add]; congr 1
+    · rw [mul_sum, mul_sum, mul_sum]; apply sum_congr rfl; intro e _; ring
+    · rw [mul_sum]; apply sum_congr rfl; intro p _; ring
+  have b : ∀ s : ℝ, 0 < s → V c (fun e => s * l e) = s * (-k * ∑ e, (c (ends e).1 + c (ends e).2) / 2 * l e * gaps l e) + ∑ p, m p * c p := by
+    intro s h; rw [hV, ratios s h]; congr 1
+    rw [mul_sum, mul_sum, mul_sum]; apply sum_congr rfl; intro e _; ring
+  rw [a, a] at clocks; rw [b _ (by norm_num), b _ (by norm_num)] at lengths; linarith
 /-- **5. Coarse cells cannot be small.** The rule for the ticks says N l g(u) = M √(1 + u/4). So l is never below M / (N (2π - n π/3)). -/
 theorem smallest (N M l u : ℝ) (n : ℕ) (hn : 0 < n) (hn5 : n ≤ 5) (hN : 0 < N) (hM : 0 < M) (hl : 0 < l) (hu : 0 ≤ u) (rule : N * l * gap n u = M * Real.sqrt (1 + u / 4)) : M / (N * (2 * Real.pi - n * (Real.pi / 3))) < l := by
   have s : 1 ≤ Real.sqrt (1 + u / 4) := by rw [Real.one_le_sqrt]; linarith
@@ -123,6 +136,7 @@ end Expand
 #print axioms Expand.closes
 #print axioms Expand.opens
 #print axioms Expand.no_rest
+#print axioms Expand.no_rest_at_all
 #print axioms Expand.smallest
 #print axioms Expand.growth_is_gap
 #print axioms Expand.friedmann

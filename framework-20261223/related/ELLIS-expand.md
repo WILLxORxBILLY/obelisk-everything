@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`ea9df0e3…`). It was written at Billy's "Force the expansion". It is about a formulation, against decision 3, as it says at its head.
-- Lean: `checks/EllisExpand.lean` (the report's `Expand.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `friedmann` takes the gap of a fine curved space as given, as the report says.
+- The report matches the sha256 the Ellis session gave (`a546d9bc…`), after `checks/ellis/computed/fix_expand.pl` (read first) was run here on `ea9df0e3…`; the result matches. It was written at Billy's "Force the expansion". It is about a formulation, against decision 3, as it says at its head.
+- Lean: `checks/EllisExpand.lean` (the report's `Expand.lean`; Mathlib v4.15.0, stands alone). It is the second version (`c081b89e…`), made here from `fe800dbd…` by `checks/ellis/computed/fix_expand_lean.pl` (read first); it adds `no_rest_at_all` (no closed net with matter rests, whatever its shape). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `friedmann` takes the gap of a fine curved space as given, as the report says.
 - `.obl`: `checks/ellis/obl/fortyseventh/` holds `G1_ring_of_four.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/blocks.lean` (read first) was run here with 100 ticks per length: the angle from the corners equals the formula; 600 cells with matter in the middle give 0.228, 0.333, 0.647 at sizes 0.95, 0.9, 0.7 (Friedmann 0.229, 0.333, 0.655); smallest sizes 0.68, 0.53, 0.18 (middle) and 1.0, 0.989, 0.274 (places) for 5, 16, 600 cells. These agree with the report's table to within the tick resolution; the 400-tick run was not repeated here.
 - Notes from the framework session: the closed spaces of 5, 16 and 600 cells and the Collins–Williams angle are known (the report says so); `no_rest` changes all edges together. Whether any of it enters the chain is Billy's decision.
 
 # Does a closed space of cells grow?
 
-Agent-written, Dec 30, 2026. Forty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 2, 3, 4, 8 and 10.
 
 The question left by `TICK.md`: there is now one rule for edges and ticks, area × gap. In run 13 (`MEET.md`) sixteen cells closed up like a sphere. Does such a space grow by this rule? And does that stretch the light from far away, as line 5 of the short list asks?
 
@@ -21,7 +21,7 @@ Here pulls need not be weak, and ticks count with the opposite sign, as `TICK.md
 
 ## The answer
 
-1. **A closed space with matter cannot stand still.** It grows, or it shrinks. [Lean: `no_rest`]
+1. **A closed space with matter cannot stand still.** It grows, or it shrinks. That holds for every closed net, and not only for equal cells. [Lean: `no_rest_at_all`]
 2. **In fine cells the rule is Friedmann's law,** the law of growing space on which Ellis's own models rest. Growth opens the gaps, just as the curving of space does. [Lean: `growth_is_gap`, `friedmann`; one step is Standard]
 3. **Run tick by tick from area × gap alone, 600 cells keep to that law** within 1 percent near the largest size, and 3 percent at half of it. [Program]
 4. **Light arrives stretched by just the factor by which space has grown.** [Lean: `stretched`] So line 5 follows from line 6, given a start.
@@ -40,13 +40,17 @@ So all angles round an edge get smaller, and **the gap opens.** It cannot open w
 
 - **Three, four or five equal cells round each edge close up. Six or more do not.** [Lean: `closes`, `opens`] The first three spaces have 5, 16 and 600 cells (known).
 - In run 13 there are four round each edge. [.obl: G1] So its space is the one of 16.
-- **No rest.** At rest the store is: number of edges × length × gap, less the matter. If all edges get longer by a little, it changes, for there is a gap. So no size is at rest. [Lean: `no_rest`] Einstein found in 1917 that his own law did not let a world with matter stand still, and he added a term for that. [From general knowledge]
+- **No rest.** At rest the store is: number of edges × length × gap, less the matter. If all edges get longer by a little, it changes, for there is a gap. So no size is at rest. [Lean: `no_rest`]
+
+That is for spaces in which all edges are alike. A review asked whether a space with unlike edges could rest. **It cannot, whatever its shape and whatever the paces of its clocks.** Make all lengths longer by one factor: the gaps stay, since angles are ratios. At rest that must cost nothing, so all edges together (pace × length × gap) add up to nothing. Now let all clocks go faster by one factor. At rest that too must cost nothing, so the same sum is equal to the matter. Both can hold only if there is no matter. [Lean, every closed net: `no_rest_at_all`]
+
+ Einstein found in 1917 that his own law did not let a world with matter stand still, and he added a term for that. [From general knowledge]
 
 The rule for the ticks says: number of edges × length × gap, times a factor for the speed, equals the matter. That fixes how fast the space changes at each size. The rule for the edges then holds as well. [Program: to about one part in a thousand or better in the runs of 16 cells and 600 cells with matter in the middle]
 
 ## 3. Fine cells: Friedmann's law
 
-When the edge changes slowly beside a tick, the gap opens by the square of the speed, divided by 12√2, for each cell round the edge. [Lean: `growth_is_gap`] And a space at rest that is curved like a sphere of radius a has the gap: length²/a², divided by the same 12√2, for each cell. [Standard. For 600 cells it is 0.126, and the true gap is 0.128]
+When the edge changes slowly beside a tick, the gap opens by the square of the speed, divided by 12√2, for each cell round the edge. [Lean: `growth_is_gap`] And a space at rest that is curved like a sphere of radius a has the gap: length²/a², divided by the same 12√2, for each cell. [Standard: it is the step by which Regge's rule goes over into Einstein's, a gap is curving times the content that belongs to the edge. For 600 cells it gives 0.126, and the true gap is 0.128]
 
 **So growing and curving count alike.** Put together: a (1 + a′²) is one number, fixed by the matter. [Lean: `friedmann`] With a′ the speed of the radius. That is the law of A. Friedmann for matter without pressure.
 
@@ -77,7 +81,7 @@ A net of few cells cannot be small. The gap cannot open without end, so there is
 
 - **In this formulation matter rests at the places** (`FALL.md`). So the sixteen cells of run 13 could change their size by little more than 1 percent. That is no growing universe.
 - Liu and Williams (2016) found why it matters where the matter sits: nets run off if it is farther from the middle of a cell than the middles of the edges are. They take it as a fault of coarse nets, and not of the world. In fine nets it makes no difference.
-- Nature needs growth by about 1,091 times since the light of the early sky set out. By my estimate that takes about a million equal cells or more. [Mine] How many places there are is in the start, and the register does not say.
+- Nature needs growth by about 1,091 times since the light of the early sky set out. By my estimate that takes about a million equal cells or more. [Mine] (By the formula for the smallest size, with 5.1 cells round an edge on the mean.) How many places there are is in the start, and the register does not say.
 
 ## 5. Light
 
@@ -107,7 +111,7 @@ This is what line 5 asks for. Two things are used. Ticks are counted by each clo
 
 - Cells that are not all alike, and matter that is spread unevenly.
 - That a ruler which holds together does not grow with space.
-- The rule that changes one edge by itself. I change all edges together, as Collins and Williams did.
+- The rule that changes one edge by itself, for a space that grows. I change all edges together, as Collins and Williams did. For a rule that treats all edges alike this is known to be enough in many cases (R. Palais 1979, not read). For rest it is not needed: `no_rest_at_all`.
 - Light with waves of its own on the growing net. `stretched` counts how far it goes.
 
 ## 9. The next reduction
@@ -116,7 +120,7 @@ In `RATIO.md` I asked that flat space holds nothing. That is why growth can only
 
 ## 10. How it was checked
 
-- Lean 4.15.0, Mathlib v4.15.0. `Expand.lean`: 12 theorems. No gaps in the proofs, only standard axioms. `friedmann` takes the gap of a fine curved space as given (section 3). `slows` and `stretched` hold for any growth that obeys the law named in them.
+- Lean 4.15.0, Mathlib v4.15.0. `Expand.lean`: 13 theorems. No gaps in the proofs, only standard axioms. `friedmann` takes the gap of a fine curved space as given (section 3). `slows` and `stretched` hold for any growth that obeys the law named in them.
 - One `.obl` file, 8 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program `blocks.lean`: 100 and 400 ticks for each length of the largest edge.
 - Papers, read in part: R. G. Liu and R. M. Williams, "Regge calculus models of closed lattice universes" (2016), arXiv:1502.03000, and "Cosmological modelling with Regge calculus" (2015), arXiv:1510.05771. A. De Felice and E. Fabri (2000), arXiv:gr-qc/0009093. Planck Collaboration, "Planck 2018 results. VI", arXiv:1807.06209. G. F. R. Ellis and H. van Elst (1998), arXiv:gr-qc/9812046, section 2.2.1. Collins and Williams (1973) and Brewin (1987) as these papers give them.
