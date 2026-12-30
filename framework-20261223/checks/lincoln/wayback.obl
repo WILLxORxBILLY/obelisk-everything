@@ -1,0 +1,18 @@
+# Written by wayback.py. a, u, v on two pairs, u other to v, z made of u and v: 1800 cases, of which one of each sort is kept (which of u and v is other to a; whether a means what z means): 5.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read u_other = [bit(0), bit(1), bit(1), bit(1), bit(0)]
+read v_other = [bit(1), bit(0), bit(1), bit(1), bit(0)]
+read z_other = [bit(1), bit(1), bit(0), bit(0), bit(0)]
+read just_one = [bit(1), bit(1), bit(0), bit(0), bit(0)]
+read a_is_z = [bit(0), bit(0), bit(1), bit(0), bit(0)]
+# z other to a: just one of its makers is. z silent to a: both or none
+prove force([z_other], 0, just_one, 1)
+prove force([z_other], 1, just_one, 0)
+# if a is what u and v make, both are other to a: so the way back never meets a
+prove force([a_is_z], 1, u_other, 1)
+prove force([a_is_z], 1, v_other, 1)
+# which of the two it is, z does not tell
+refute covers([z_other], u_other)
