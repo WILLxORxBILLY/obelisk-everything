@@ -250,4 +250,30 @@ theorem lift_lag (L P r s j : Nat) (hL : 0 < L) (hP : 0 < P)
 #print axioms code_box
 #print axioms padded_return
 #print axioms lift_lag
+-- Encode a ternary symbol by three fair binary tests and a common sign.
+def sign (z : Bool) : Rat := if z then 1 else -1
+
+theorem squared_balance (a b c g : Bool) :
+    let x := sign a
+    let y := sign b
+    let z := sign c
+    let h := sign g
+    (x+y+z-h)*(x+y+z-h) =
+    4 + 2*(x*y+x*z+y*z) - 2*(x*h+y*h+z*h) := by
+  cases a <;> cases b <;> cases c <;> cases g <;> simp [sign] <;> grind
+
+theorem one_hot (a b c g : Bool) :
+    sign a + sign b + sign c = sign g ↔
+    ((a ≠ g ∧ b = g ∧ c = g) ∨ (a = g ∧ b ≠ g ∧ c = g) ∨
+      (a = g ∧ b = g ∧ c ≠ g)) := by
+  cases a <;> cases b <;> cases c <;> cases g <;> simp [sign] <;> grind
+
+theorem cell (a b g : Bool) :
+    4 * (if a ≠ g ∧ b ≠ g then (1 : Rat) else 0) =
+    1 - sign a*sign g - sign b*sign g + sign a*sign b := by
+  cases a <;> cases b <;> cases g <;> simp [sign] <;> grind
+
+#print axioms squared_balance
+#print axioms one_hot
+#print axioms cell
 end OneWait

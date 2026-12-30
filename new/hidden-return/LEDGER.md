@@ -56,3 +56,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Fifth installment
 
 [Report 05](05/REPORT-05.md) and [proof appendix](05/BARRIER.md) settle the general preparation cutoff by a halting reduction with two released colors. One wait already gives sharp linear seed and quadratic physical prices in the rare-flag family. [Correction and evidence](05/LEDGER.md) · [Visual and replay index](05/README.md).
+
+## Edition 06 · The first positive delay
+
+[Report 06](06/REPORT-06.md) gives a decision threshold for two genuine undo-linked releases and one silent wait. Periodic positive-delay menus have a finite test even with time-dependent entrance requirements. An isolated one-step menu permits an effective halting reduction with fair binary answers. The one-wait construction needs a transient entrance and growing names. [Proof](06/ONE-WAIT.md) · [Ledger and limits](06/LEDGER.md) · [Interactive atlas](06/atlas/index.html) · [Verification](06/replay.sh). The audit keeps the two-direction fixed-interpreter result distinct and reconstructs the observer product and parity tests on their stated source assumptions.
