@@ -26,6 +26,8 @@
 
 **Which distinctions survive another turn?** · [The exact support theorem and equal-entropy obstruction](threshold/README.md) · [39-page proof](threshold/Threshold.pdf) · [Profile calculator](threshold/profile.py) · [Verification](threshold/Replay.md)
 
+**Back to the December 21 Fork** · [What the return actually measures](fork/README.md) · [Operator geometry and packet proof](fork/Fork.pdf) · [Source and verification ledger](fork/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
