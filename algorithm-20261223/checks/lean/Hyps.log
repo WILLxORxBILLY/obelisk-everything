@@ -142,6 +142,18 @@ Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y
 Comparison.zero_add' :: 
 Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
 Count7.count :: 
+Directional.U0_beyond :: k < n
+Directional.U0_count :: n ≤ k
+Directional.U0_survives_pow :: n ≤ k ;; e < 2 ^ k
+Directional.V0_count :: n ≤ k
+Directional.V0_inj :: 1 ≤ k ;; r < 2 ^ k ;; r' < 2 ^ k ;; ObeliskChain.Directional.V0 k q r = ObeliskChain.Directional.V0 k q' r'
+Directional.V0_maps :: 1 ≤ k ;; r < 2 ^ k
+Directional.V0_survives :: n ≤ k ;; r < 2 ^ k
+Directional.block :: 0 < P ;; (List.filter (fun r => decide (r % P = 0)) (List.range (P * Q))).length = Q ;; j ≤ P
+Directional.both_count :: n ≤ k
+Directional.mod_two_mul :: 
+Directional.multiples :: 0 < P
+Directional.restrict :: 
 FreeCompare.dotFm_ok :: 
 FreeCompare.free_affine :: φ.cost = 0
 FreeCompare.free_compositional :: ∀ (u : Nat → Bool), ∃ φ, φ.cost = 0 ∧ ∀ (v : Nat → Bool), f u v = ObeliskChain.FreeCompare.Fm.eval v φ ;; ∀ (u v : Nat → Bool), f u v = f v u ;; ∀ (u : Nat → Bool), f (fun x => false) u = false

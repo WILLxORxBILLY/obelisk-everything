@@ -11924,6 +11924,134 @@ theorem U0_sharp (N n : Nat) : cnt (U0 N) N n = N / 2 ^ n := by
   rw [count_below]; exact Nat.min_eq_left (Nat.div_le_self _ _)
 end ResetLifetime
 
+/-! ## 68. The Directional Preparation Theorem (same file, line 33): for N = 2^k the forward device (row 86's
+    construction) and its inverse, the backward device, each accept 2^(k−n) preparations for n ≤ k rounds, and exactly
+    2^max(k−2n, 0) preparations work in both directions. -/
+namespace Directional
+open ResetLifetime
+/-- The backward device: the inverse step. Input q enters at the top bit; the lowest bit leaves. -/
+def V0 (k : Nat) (q : Bool) (r : Nat) : Bool × Nat := (decide (r % 2 = 1), q.toNat * 2 ^ (k - 1) + r / 2)
+theorem mod_two_mul (r P : Nat) : r % (2 * P) = 0 ↔ r % 2 = 0 ∧ (r / 2) % P = 0 := by
+  have hr : r = 2 * (r / 2) + r % 2 := (Nat.div_add_mod r 2).symm
+  have ht : r % 2 < 2 := Nat.mod_lt _ (by decide)
+  constructor
+  · intro h
+    have h2 : r % 2 = 0 := by
+      have := Nat.mod_mod_of_dvd r (Nat.dvd_mul_right 2 P); rw [h, Nat.zero_mod] at this; exact this.symm
+    refine ⟨h2, ?_⟩
+    rw [hr, h2, Nat.add_zero, Nat.mul_mod_mul_left] at h; omega
+  · intro ⟨h2, h3⟩
+    rw [hr, h2, Nat.add_zero, Nat.mul_mod_mul_left, h3]
+/-- The backward device survives n ≤ k rounds from r < 2^k exactly when the n lowest bits of r are 0. -/
+theorem V0_survives (k : Nat) : ∀ n r, n ≤ k → r < 2 ^ k → (inS (V0 k) n r = true ↔ r % 2 ^ n = 0) := by
+  intro n
+  induction n with
+  | zero => intro r _ _; simp [inS, Nat.mod_one]
+  | succ n ih =>
+    intro r hn hr
+    have hk1 : 2 ^ n ∣ 2 ^ (k - 1) := Nat.pow_dvd_pow 2 (by omega)
+    have top : 2 ^ (k - 1) + r / 2 < 2 ^ k := by
+      have : 2 ^ k = 2 * 2 ^ (k - 1) := by rw [← Nat.pow_succ']; congr 1; omega
+      omega
+    have low : r / 2 < 2 ^ k := by omega
+    simp only [inS, V0, Bool.toNat_false, Bool.toNat_true, Nat.zero_mul, Nat.one_mul, Nat.zero_add,
+      Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not]
+    rw [ih _ (by omega) low, ih _ (by omega) top]
+    rw [show 2 ^ (n + 1) = 2 * 2 ^ n from by rw [Nat.pow_succ, Nat.mul_comm],
+      mod_two_mul r _]
+    have shift : (2 ^ (k - 1) + r / 2) % 2 ^ n = (r / 2) % 2 ^ n := by
+      rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd hk1, Nat.zero_add, Nat.mod_mod]
+    rw [shift]
+    constructor
+    · intro ⟨⟨h1, h2⟩, _⟩; exact ⟨by omega, h2⟩
+    · intro ⟨h1, h2⟩; exact ⟨⟨by omega, h2⟩, ⟨by omega, h2⟩⟩
+
+theorem V0_maps (k : Nat) (_hk : 1 ≤ k) (q : Bool) (r : Nat) (hr : r < 2 ^ k) : (V0 k q r).2 < 2 ^ k := by
+  have e : 2 ^ k = 2 * 2 ^ (k - 1) := by rw [← Nat.pow_succ']; congr 1; omega
+  show q.toNat * 2 ^ (k - 1) + r / 2 < 2 ^ k
+  cases q <;> simp <;> omega
+theorem V0_inj (k : Nat) (_hk : 1 ≤ k) (q : Bool) (r : Nat) (q' : Bool) (r' : Nat) (hr : r < 2 ^ k) (hr' : r' < 2 ^ k)
+    (h : V0 k q r = V0 k q' r') : q = q' ∧ r = r' := by
+  have e : 2 ^ k = 2 * 2 ^ (k - 1) := by rw [← Nat.pow_succ']; congr 1; omega
+  simp only [V0, Prod.mk.injEq, decide_eq_decide] at h
+  obtain ⟨h1, h2⟩ := h
+  have d1 := Nat.div_add_mod r 2; have d2 := Nat.div_add_mod r' 2
+  cases q <;> cases q' <;> simp at h2 <;> refine ⟨by first | rfl | omega, by omega⟩
+/-- The forward device survives n ≤ k rounds from e exactly when e < 2^(k − n): its n top bits are 0. -/
+theorem U0_survives_pow (k n e : Nat) (hn : n ≤ k) (he : e < 2 ^ k) :
+    inS (U0 (2 ^ k)) n e = true ↔ e < 2 ^ (k - n) := by
+  rw [U0_survives _ n e he]
+  have split : 2 ^ k = 2 ^ n * 2 ^ (k - n) := by rw [← Nat.pow_add]; congr 1; omega
+  rw [split]
+  have p := Nat.pos_pow_of_pos n (show 0 < 2 by decide)
+  constructor
+  · intro h; exact Nat.le_of_mul_le_mul_left h p
+  · intro h; exact Nat.mul_le_mul_left _ h
+theorem block (P Q : Nat) (hP : 0 < P) (hQ : ((List.range (P * Q)).filter (fun r => decide (r % P = 0))).length = Q) :
+    ∀ j, j ≤ P → ((List.range (P * Q + j)).filter (fun r => decide (r % P = 0))).length = Q + (if j = 0 then 0 else 1)
+  | 0, _ => by simpa using hQ
+  | j + 1, hj => by
+    rw [show P * Q + (j + 1) = (P * Q + j) + 1 by omega, List.range_succ, List.filter_append, List.length_append,
+      block P Q hP hQ j (by omega)]
+    have m : (P * Q + j) % P = j := by
+      rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
+    by_cases j0 : j = 0
+    · subst j0; simp [m]
+    · simp [m, j0]
+/-- Multiples of P below P·Q number Q. -/
+theorem multiples (P : Nat) (hP : 0 < P) : ∀ Q, ((List.range (P * Q)).filter (fun r => decide (r % P = 0))).length = Q
+  | 0 => by simp
+  | Q + 1 => by
+    have := block P Q hP (multiples P hP Q) P (Nat.le_refl P)
+    rw [show P * (Q + 1) = P * Q + P by rw [Nat.mul_succ]]
+    rw [this]; simp; omega
+theorem restrict (K : Nat) (p : Nat → Bool) : ∀ d,
+    ((List.range (K + d)).filter (fun e => decide (e < K) && p e)).length = ((List.range K).filter p).length
+  | 0 => by
+    rw [Nat.add_zero]; congr 1; apply List.filter_congr; intro e he
+    have := List.mem_range.mp he; simp [this]
+  | d + 1 => by
+    rw [show K + (d + 1) = (K + d) + 1 by omega, List.range_succ, List.filter_append, List.length_append, restrict K p d]
+    simp; intro h; omega
+/-- The backward device also accepts exactly 2^(k − n) preparations. -/
+theorem V0_count (k n : Nat) (hn : n ≤ k) : cnt (V0 k) (2 ^ k) n = 2 ^ (k - n) := by
+  unfold cnt
+  have split : 2 ^ k = 2 ^ n * 2 ^ (k - n) := by rw [← Nat.pow_add]; congr 1; omega
+  rw [List.filter_congr (q := fun r => decide (r % 2 ^ n = 0)) (fun r hr => by
+    apply Bool.eq_iff_iff.mpr; rw [V0_survives k n r hn (List.mem_range.mp hr), decide_eq_true_eq])]
+  rw [split]; exact multiples _ (Nat.pos_pow_of_pos n (by decide)) _
+/-- And the forward device: 2^(k − n). -/
+theorem U0_count (k n : Nat) (hn : n ≤ k) : cnt (U0 (2 ^ k)) (2 ^ k) n = 2 ^ (k - n) := by
+  rw [U0_sharp, Nat.pow_div hn (by decide)]
+/-- Exactly 2^max(k − 2n, 0) preparations work in both directions. -/
+theorem both_count (k n : Nat) (hn : n ≤ k) :
+    ((List.range (2 ^ k)).filter (fun e => inS (U0 (2 ^ k)) n e && inS (V0 k) n e)).length =
+      2 ^ (k - 2 * n) := by
+  have p := Nat.pos_pow_of_pos n (show 0 < 2 by decide)
+  have split : 2 ^ k = 2 ^ (k - n) + (2 ^ k - 2 ^ (k - n)) := by
+    have : 2 ^ (k - n) ≤ 2 ^ k := Nat.pow_le_pow_right (by decide) (by omega)
+    omega
+  rw [List.filter_congr (q := fun e => decide (e < 2 ^ (k - n)) && decide (e % 2 ^ n = 0)) (fun e he => by
+    have he' := List.mem_range.mp he
+    apply Bool.eq_iff_iff.mpr
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    rw [U0_survives_pow k n e hn he', V0_survives k n e hn he'])]
+  rw [split, restrict]
+  by_cases h2 : 2 * n ≤ k
+  · rw [show 2 ^ (k - n) = 2 ^ n * 2 ^ (k - 2 * n) by rw [← Nat.pow_add]; congr 1; omega]
+    exact multiples _ p _
+  · have small : 2 ^ (k - n) ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) (by omega)
+    have pos := Nat.pos_pow_of_pos (k - n) (show 0 < 2 by decide)
+    have := block (2 ^ n) 0 p (by simp) (2 ^ (k - n)) small
+    rw [Nat.mul_zero, Nat.zero_add] at this
+    rw [this, show k - 2 * n = 0 by omega]; simp; omega
+/-- Beyond k rounds the forward device keeps no preparation. -/
+theorem U0_beyond (k n : Nat) (hn : k < n) : cnt (U0 (2 ^ k)) (2 ^ k) n = 0 := by
+  rw [U0_sharp]; apply Nat.div_eq_of_lt
+  have h1 : 2 ^ k < 2 ^ (k + 1) := by rw [Nat.pow_succ]; have := Nat.pos_pow_of_pos k (show 0 < 2 by decide); omega
+  exact Nat.lt_of_lt_of_le h1 (Nat.pow_le_pow_right (by decide) hn)
+end Directional
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -12298,3 +12426,12 @@ end ObeliskChain
 #print axioms ObeliskChain.ResetLifetime.U0_inj
 #print axioms ObeliskChain.ResetLifetime.U0_survives
 #print axioms ObeliskChain.ResetLifetime.U0_sharp
+#print axioms ObeliskChain.Directional.V0_survives
+#print axioms ObeliskChain.Directional.V0_maps
+#print axioms ObeliskChain.Directional.V0_inj
+#print axioms ObeliskChain.Directional.U0_survives_pow
+#print axioms ObeliskChain.Directional.multiples
+#print axioms ObeliskChain.Directional.V0_count
+#print axioms ObeliskChain.Directional.U0_count
+#print axioms ObeliskChain.Directional.both_count
+#print axioms ObeliskChain.Directional.U0_beyond
