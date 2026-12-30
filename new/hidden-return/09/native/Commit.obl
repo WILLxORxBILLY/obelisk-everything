@@ -1,0 +1,20 @@
+# Lexicographic 000 through 111 for (selector,first,second)
+model Commit { case 8 }
+read gate = [0,0,0,0,1,1,1,1]
+read a = [0,0,1,1,0,0,1,1]
+read b = [0,1,0,1,0,1,0,1]
+read routed = [0,1,0,1,0,0,1,1]
+read side = [0,0,1,1,0,1,0,1]
+read unrouteA = [0,0,1,1,0,0,1,1]
+read unrouteB = [0,1,0,1,0,1,0,1]
+read w = other(gate,a)
+prove covers([gate,a,b],routed)
+refute covers([a,b],routed)
+refute covers([gate,routed],a)
+prove covers([gate,routed,side],a)
+prove covers([gate,routed,side],b)
+refute covers([routed,side],a)
+prove covers(a,unrouteA)
+prove covers(unrouteB,b)
+prove covers([w,gate],a)
+refute covers(w,a)

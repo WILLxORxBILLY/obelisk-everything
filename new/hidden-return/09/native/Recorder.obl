@@ -1,0 +1,22 @@
+# Permutation a=(0 1)(2 3 4), b=(0 2). Columns on each original point.
+model Recorder { case 5 }
+read start = [0,1,2,3,4]
+read a = [1,0,3,4,2]
+read inva = [1,0,4,2,3]
+read b = [2,1,0,3,4]
+read ab = [1,2,3,4,0]
+read ba = [3,0,1,4,2]
+read undo = [0,1,2,3,4]
+read sector = [0,0,1,1,1]
+read afterB = [1,0,0,1,1]
+read afterA = [0,0,1,1,1]
+prove covers(a,start)
+prove covers(inva,start)
+prove covers(b,start)
+prove covers(ab,start)
+prove covers(ba,start)
+prove covers(undo,start)
+prove covers(sector,afterA)
+refute covers(sector,afterB)
+refute covers([sector,afterB],a)
+prove covers([a,afterB],ab)
