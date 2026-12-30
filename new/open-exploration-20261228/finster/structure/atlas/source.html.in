@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Incidence and action</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#183345;font:15px/1.45 system-ui,sans-serif}
+header{background:#122f40;color:#fff;padding:17px max(3vw,16px) 13px}nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header .row{justify-content:space-between;margin-bottom:13px;font-size:12px;font-weight:700;letter-spacing:.14em}
+button,select,input{font:inherit;accent-color:#0b7167;max-width:100%}button,select{border-radius:7px;cursor:pointer;background:#fff;color:#163952;border:1px solid #aabcc1;padding:6px 10px;font-size:14px}button:hover{border-color:#129284}
+nav button{border:1px solid #476477;color:#eaf3fa;background:transparent}
+nav button[aria-pressed=true]{background:#ceefe2;border-color:#ceefe2;color:#12453e}main{max-width:1410px;margin:auto;padding:23px 3vw 29px}
+h1,h2,h3,p{margin:0 0 9px}h1{font:normal clamp(29px,3.4vw,48px)/1.16 Georgia,serif;letter-spacing:-.025em}
+h2{font-size:19px}h3{font-size:14px;color:#0c6a67;text-transform:uppercase;letter-spacing:.085em}
+p,small{color:#4c6070}.sub{margin-bottom:18px;max-width:1000px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}section{min-width:0;padding:20px 21px;background:white;border:1px solid #d8deda;border-radius:12px}
+section .row{margin:11px 0}svg{display:block;width:100%;font:14px system-ui;overflow:visible}
+.note{border-left:4px solid #0b7167;background:#ecf6f1;padding:11px 14px;margin-top:15px}
+.gold{border-color:#b16010;background:#fff3de}b,strong{font-weight:650}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid #e3e7ea;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+th{text-transform:uppercase;font-size:11px;letter-spacing:.07em;color:#526776}
+td:not(:first-child),th:not(:first-child){text-align:right}tr.mark{background:#e6f2ec;color:#076659}
+.num{font:normal 27px/1.35 Georgia;color:#0c6a67;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #d5e1e5;margin-top:12px;padding-top:12px}
+label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+.val{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}iframe{width:100%;height:calc(100dvh - 110px);border:none;background:#fff}footer{font-size:12px;padding-top:16px;color:#566b77}svg .act{cursor:pointer}
+@media(max-width:840px){.grid{grid-template-columns:1fr}header{padding:10px}nav{gap:5px}nav button{font-size:12px;padding:6px}header .row{font-size:10px;margin-bottom:7px}section{padding:13px}main{padding:15px 3.5vw}td,th{font-size:12px}input{max-width:125px}.num{font-size:22px}}
+</style></head><body><header><div class=row><span>OBELISK　/　FINSTER</span><span>02　·　STRUCTURAL ATLAS　 /　07 – 13</span></div><nav></nav></header>
+<main></main><iframe title="Replayed global audit" hidden></iframe>
+<script>
+const d=__DATA__,old=__OLD__,el=id=>document.getElementById(id),main=document.querySelector("main"),ifr=document.querySelector('iframe');
+const G='#087769',N='#18384d',B='#295fb0',A='#b25c09',V='#764b94',L='#cbd6d8',gray='#566b77';
+const num=x=>{let [a,b]=String(x).split('/');if(!b)return +a;let t=Math.min(a.length,b.length);if(t<220)return +a/+b;return +a.slice(0,18)/+b.slice(0,18)*10**(a.length-b.length)},fmt=(x,n=6)=>Number(x).toFixed(n),sum=xs=>xs.reduce((a,b)=>a+b,0);
+const opts=arr=>arr.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join(''),tx=(x,y,s,c=gray,a='middle',size=14)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+a+'">'+s+'</text>',
+line=(x,y,u,v,c=L,w=1,dd='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dd+'"/>',
+pt=(x,y,r=5,c=G,label='',extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.6" '+extra+'><title>'+label+'</title></circle>',
+svg=(h,s)=>'<svg viewBox="0 0 560 '+h+'">'+s+'</svg>',path=(p,c,w=2,dash='')=>'<polyline fill="none" points="'+p.map(v=>v.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',
+table=(heads,rows,highlight=-1)=>'<table><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr class="'+(i==highlight?'mark':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',
+stats=rows=>'<div class="stats">'+rows.map(([a,b])=>'<div><small>'+a+'</small><div class=num>'+b+'</div></div>').join('')+'</div>',
+note=(s,g=false)=>'<div class="note '+(g?'gold':'')+'">'+s+'</div>',
+range=n=>Array.from({length:n},(_,i)=>i),
+head=(k,title,sub)=>'<h3>'+k+'</h3><h1>'+title+'</h1><p class="sub">'+sub+'</p>',
+box=(a,b)=>'<div class=grid><section>'+a+'</section><section>'+b+'</section></div>',
+input=(id,max,v,step=1)=>'<input type=range min=0 max="'+max+'" step="'+step+'" id="'+id+'" value="'+v+'">',
+select=(id,arr)=>'<select id="'+id+'">'+opts(arr)+'</select>',
+wire=(ids,fun)=>{ids.split(' ').forEach(i=>el(i).oninput=fun);fun()};
+function geometry(){
+ main.innerHTML=head('07　/　COMPARISON ALGEBRA','One incidence rule, twelve extreme moments','Each edge is one unsigned Pauli axis. Two distinct axes anticommute exactly when their edges meet. Turn an edge to swap its endpoints, or select a vertex directly.')+
+ box('<h2>Six possible centers</h2><div class=row>'+select('kind',['Star · 5 axes','Complement · 10 axes'])+select('actor',['Identity',...d.axes.map(x=>x.binary_id+' · '+x.pauli)])+'<button id=apply>Apply turn</button></div><div id=net></div><div id=info></div>',
+ '<h2>Signed word geometry</h2><div class=row>'+select('set',['W · 10 words','D · 16 even signs'])+'<label>Rotate '+input('angle',359,0)+'</label></div><div id=proj></div><div id=rows></div><small>Click an atom. The diagram projects five coordinates into two. Colors show the exact full-space cosines to your selection.</small>');
+ let root=0,count=0,chosen=0;
+ function draw(){
+ let alt=+el('kind').value,coords=range(6).map(i=>[280+192*Math.cos((i-1.5)*Math.PI/3),219+189*Math.sin((i-1.5)*Math.PI/3)]),s='',acts=d.axes.filter(x=>(x.left==root||x.right==root)!=alt);
+ for(let row of [...d.axes.filter(x=>!acts.includes(x)),...acts]){
+  let [x,y]=coords[row.left],[u,v]=coords[row.right],h=acts.includes(row);
+  s+=line(x,y,u,v,h?alt?V:G:'#d7e0e3',h?4:1.4);
+  if(h){let t=.31; s+=tx(x*(1-t)+u*t,y*(1-t)+v*t-6,row.pauli,N,'middle',13).replace('<text ','<text style="stroke:white;stroke-width:4;paint-order:stroke" ')}
+ }
+ coords.forEach(([x,y],i)=>{s+=pt(x,y,21,i==root?A:N,'Center '+i,'class="act" data-vertex="'+i+'"')+'<g pointer-events="none">'+tx(x,y+5,i,'white','middle',16)+'</g>'});
+ el('net').innerHTML=svg(438,s);document.querySelectorAll('[data-vertex]').forEach(o=>o.onclick=()=>{root=+o.dataset.vertex;draw()});
+ let price=d.prices[alt?'J':'W'];
+ el('info').innerHTML=stats([['Turns',count],['Disjoint pairs',alt?'3/10':'0'],['S',price[0]],['T',price[1]]])+note('Centered Gram defect = 0 in both cases. '+(alt?'Disjoint pairs have a positive price. This moment fails equality.':'All five edges meet. Balanced signs and equal masses give the global optimum at T = 9/80.'),alt);
+ }
+ el('apply').onclick=()=>{root=d.actors[el('actor').value][root];count++;draw()};el('kind').oninput=draw;draw();
+ function plot(){
+ let k=+el('set').value?'D':'W',vs=d.coords[k],a=+el('angle').value*Math.PI/180;
+ const map=[[-26.28,-68.5],[58.35,-32.73],[-11.65,8.23],[22.99,20.1],[-38.98,6.58]];
+ let points=vs.map(r=>{let v=r.slice();v[0]=Math.cos(a)*r[0]-Math.sin(a)*r[2];v[2]=Math.sin(a)*r[0]+Math.cos(a)*r[2];return [0,1].map(j=>sum(v.map((w,i)=>w*map[i][j])))});
+ let scale=Math.max(1,...points.map(([x,y])=>Math.max(Math.abs(x)/218,Math.abs(y)/145)));
+ points=points.map(([x,y])=>[280+x/scale,169+y/scale]);
+ let i=chosen%vs.length,colors=k=='W'?{'-1':V,'0':B,'1':G}:{'-3/5':V,'1/5':B,'1':G},s='';
+ for(let [x,y] of points)s+=line(...points[i],x,y,L,1);
+ points.forEach(([x,y],j)=>{let c=sum(vs[j].map((v,r)=>v*vs[i][r]))/(k=='D'?5:4),clr=c==1?G:c<0?V:B;s+=pt(x,y,j==i?11:8,clr,'#'+j+'  ·  '+vs[j],'class="act" data-idx="'+j+'"')+tx(x+11,y-6,j,N,'start',12)});
+ el('proj').innerHTML=svg(340,s);
+ el('rows').innerHTML=table(['Cosine','Count','Pair S','Pair T'],d.geometry.filter(r=>r.law==k&&r.index==i).map(r=>['<b style="color:'+colors[r.cosine]+'">●　'+r.cosine+'</b>',r.multiplicity,r.pair_S,r.pair_T]))+stats([['S',d.prices[k][0]],['T',d.prices[k][1]],['Squared radius',k=='D'?'5/2':'2']]);
+ document.querySelectorAll('[data-idx]').forEach(o=>o.onclick=()=>{chosen=+o.dataset.idx;plot()});
+ }
+ wire('set angle',plot)
+}
+function phases(){
+ main.innerHTML=head('10 – 13　/　PHASE DIAGRAM','Where the ten words win','The demicube D defeats W below 7/172. The full 26-direction competition includes arbitrary radii. Unrestricted measures can also use other directions and split spectra.')+
+ box('<h2>Supporting multiplier κ</h2><div class=row>'+select('price',d.switch.map(r=>r.k.length>11?(num(r.k)<.125?'1/8 − 2⁻³⁹':'1/8 + 2⁻³⁹'):r.k))+'<label>κ '+input('slide',1300,125)+'</label></div><div id=phase></div><div id=priceTab></div>',
+ '<h2>Action under a size budget</h2><div class=row>'+select('zoom',['Focus · B ≤ 0.20','Wide · B ≤ 0.60'])+'<label>Budget '+input('budget',1000,352)+'</label><button id=wm>9/80</button></div><div id=front></div><div id=read></div>')+
+ note('Bars apply only to their named class. Green within the last three comparisons marks projections. The narrow D interval on 26 rays spans 5/124 to 7/172. In the budget plot green marks an analytic optimum, purple a certified global result and blue realized costs. Orange dashes give a lower bound.');
+ let k=.125,j=5;el('price').value=j;
+ const globalStart=(Math.sqrt(10072**2+4*44144*3841)-10072)/(2*44144);
+ function draw(){
+ let x=v=>30+v*500/.225,p='',r=d.switch[j],m=v=>Math.abs(v-k)<1e-15;
+ const bar=(y,t,spans)=>{p+=tx(30,y-18,t,N,'start',15)+line(30,y,530,y,'#e3e8e8',13);
+ for(let [l,h,c] of spans)p+=line(x(l),y,x(h),y,c,13)};
+ bar(50,'All spectra  ·  certified W and projection phase',[[.125,.125,V],[globalStart,.225,G]]);
+ bar(104,'One radius  ·  analytic W guarantee',[[1/16,1/6,G]]);
+ bar(158,'26 rays  ·  D then W then projections',[[5/124,7/172,A],[7/172,1/6,B],[1/6,.225,G]]);
+ bar(212,'52 atoms  ·  cube mixture, W, projections',[[0,1/36,A],[1/36,1/6,B],[1/6,.225,G]]);
+ bar(266,'60 Pauli atoms  ·  W then projections',[[0,1/6,B],[1/6,.225,G]]);
+ p+=pt(x(.125),50,8,V,'1/8 ± 2⁻³⁹');
+ if(k<=.225)p+=line(x(k),20,x(k),284,A,1.8,'4 3');
+ for(let [v,t,y] of [[0,'0',304],[7/172,'7/172',304],[1/16,'1/16',325],[.125,'1/8',304],[1/6,'1/6',304],[globalStart,'κ₁',304]])p+=line(x(v),280,x(v),y-14)+tx(x(v),y,t,N);
+ el('phase').innerHTML=svg(335,p);
+ let names=['W','D','P','H'],labels=['W · ten words','D · even signs','P · projections','H · all Pauli projections'];
+ let rows=names.map((n,i)=>[labels[i],...d.prices[n],r?r[n]:fmt(num(d.prices[n][0])+k*num(d.prices[n][1]),8)]);
+ let actual=Math.abs(k-.125)<=2**-39?'Certified globally · W':k>=1.25?'Global · H'+(m(1.25)?' and P tie':''):k>=globalStart?'Global · P':k<7/172-1e-14?'W excluded by D':k>1/6+1e-14?'W excluded by P':'Global winner open';
+ let q=k<5/124-1e-14?'open below 5/124':m(7/172)?'W and D tie':k<7/172?'D':m(1/6)?'W and P tie':k<1/6?'W':'P';
+ el('priceTab').innerHTML='<h3>κ = '+(r?el('price').selectedOptions[0].text:fmt(k,3))+'</h3>'+table(['Measure','S','T','S + κT'],rows)+note(actual+'. On 26 rays · '+q+'. The W certificate around 1/8 is narrower than one pixel. κ₁ ≈ 0.202186.',actual.includes('open'));
+ }
+ el('price').oninput=()=>{j=+el('price').value;k=num(d.switch[j].k);el('slide').value=1000*k;draw()};
+ el('slide').oninput=()=>{j=-1;el('price').selectedIndex=-1;k=+el('slide').value/1000;draw()};draw();
+ let budget=9/80;
+ function redraw(){
+ let hi=+el('zoom').value?.60:.20,lo=1/15,x=v=>70+465*(v-lo)/(hi-lo),y=v=>335-300*v/.032;
+ let p=tx(20,20,'S',N),grid=range(501).map(i=>lo+(hi-lo)*i/500);
+ for(let v of [0,.005,.01,.015,.02,.025,.03])p+=line(70,y(v),535,y(v),'#dee5e6')+tx(60,y(v)+5,fmt(v,3),gray,'end');
+ for(let v of [lo,9/80,23/128,hi])p+=tx(x(v),v==23/128?378:356,v==lo?'1/15':v==hi?fmt(v,2):v==9/80?'9/80':'23/128',N);
+ let lower=t=>Math.max(0,9/80-1.25*t,3/160-globalStart*(t-3/40),1/80+(.125+Math.sign(9/80-t)*2**-39)*(9/80-t));
+ p+=path(grid.filter(t=>t>=.075).map(t=>[x(t),y(lower(t))]),A,2,'6 4');
+ for(let [c,col] of [['WD','#95a9c1'],['WC',B],['PW',B],['HP',G]]){
+ let list=d.curves.filter(r=>r.curve==c&&num(r.T)<=hi);
+ p+=path(list.map(r=>[x(num(r.T)),y(num(r.S))]),col,c=='HP'?5:2.4);
+ }
+ p+=line(x(23/128),y(5/512),x(hi),y(5/512),B,1.8,'3 3')+line(x(budget),30,x(budget),335,N,1.4,'2 3');
+ for(let [n,col,dx,dy] of [['H',G,10,-7],['P',G,9,-9],['W',V,0,-17],['D',B,-1,-16]]){
+ let [s,t]=d.prices[n].map(num);p+=pt(x(t),y(s),7,col,n)+tx(x(t)+dx,y(s)+dy,n,col,'start',16)}
+ el('front').innerHTML=svg(391,p+tx(528,383,'B',N));
+ let u=Math.sqrt(Math.max(0,80*budget-5))-1,c=Math.min(16/41,(-1152+Math.sqrt(1152**2+4*5284*(1280*budget-144)))/(2*5284));
+ let top=budget<=.075?9/80-1.25*budget:budget<=9/80?Math.min(3/160,(24+8*u-16*u*u)/1280):Math.min((16-32*c+41*c*c)/1280,budget>=23/128?5/512:1);
+ let exact=budget<=.075||budget==9/80;
+ el('read').innerHTML=stats([['Budget B',fmt(budget)],['Lower bound',fmt(lower(budget))],['Feasible S',fmt(top)]])+note(exact?'Exact global value here. W itself minimizes at the single budget 9/80.':'A feasible upper bound and a global lower bound are shown. The gap is unresolved.',!exact)+'<p style="margin-top:14px">The blue P–W and W–cube paths are feasible mixtures. Pale blue shows W–D. D remains feasible at every budget from 23/128. The budget is an upper limit on T.</p>';
+ }
+ el('budget').oninput=()=>{budget=1/15+(+el('zoom').value?.60-1/15:.20-1/15)*el('budget').value/1000;redraw()};
+ function center(){budget=9/80;el('budget').value=1000*(budget-1/15)/((+el('zoom').value?.60:.20)-1/15);redraw()}
+ el('zoom').oninput=center;el('wm').onclick=center;center()
+}
+function transport(){
+ main.innerHTML=head('09 + 13　/　BEAL TRANSPORT','One law of counts, several ways to share it','Start from one frame. An F18 request uses one uniform actor, including the identity. The four selectors match the exact two-pair J law. Their frame biases differ.')+
+ box('<h2>How much randomness is shared?</h2><div class=row>'+select('sel',['Counts 0, 1, 3','Counts 0, 1, 4','Counts 0, 2, 3','Counts 0, 2, 4'])+select('radius',['Word radius','Projection radius'])+'</div><div id=coupling></div>',
+ '<h2>Match-inclusive attempt clock</h2><div class=row><label>Lag '+input('lag',24,4)+'</label>'+select('sign',['Refresh signs on every read','Hold signs through misses'])+'</div><div id=clock></div>');
+ el('sel').value=2;
+ function draw(){
+ let id=['013','014','023','024'][el('sel').value],a=+el('radius').value?'proj':'word',lag=+el('lag').value,hold=+el('sign').value;
+ let cs=d.correlations.filter(v=>v.counts==id),obs=d.clock.filter(v=>v.counts==id);
+ let names=['Shared frame','Same count','Same actor stream','Independent','Opposite quantiles'],p='';
+ cs.forEach((r,i)=>{let y=i*44+22,u=num(r.mismatch);p+=tx(158,y+4,names[i],N,'end')+line(175,y,445,y,'#e7eef0',13)+line(175,y,175+270*u,y,i==3?V:B,13)+pt(175+270*u,y,5,i==3?V:B)+tx(460,y+5,fmt(u,5),N,'start')});
+ let l=obs[lag],bias=l.lambda,b=num(bias),x=i=>48+19.8*i,y=z=>276-246*z;
+ el('coupling').innerHTML='<h3>Frame mismatch probability</h3>'+svg(222,p)+table(['Preparation','S','T'],cs.map((r,i)=>[names[i],fmt(num(r[a+'_S'])),fmt(num(r[a+'_T']))]),3)+stats([['Bias F₊',bias],['Start frame',fmt((1+5*b)/6,5)],['Each other frame',fmt((1-b)/6,5)]])+note('The independent row computes the action of the unconditional mixture. Sharing the frame computes the average action after common transport.');
+ let s='';
+ for(let v of [0,.25,.5,.75,1])s+=line(x(0),y(v),x(24),y(v))+tx(40,y(v)+5,fmt(v,2),gray,'end');
+ for(let i of [0,4,8,12,16,20,24])s+=tx(x(i),300,i);
+ s+=line(x(lag),27,x(lag),277,N,1,'4 3')+line(x(0),y(5/6),x(24),y(5/6),V,1.6,'4 3');
+ for(let [key,col,label] of [['mismatch',G,'Mismatch'],['no_hit',A,'No match yet']])s+=path(obs.map((r,i)=>[x(i),y(num(r[key]))]),col,3)+pt(x(lag),y(num(l[key])),6,col,label)+tx(col==G?112:292,16,label,col);
+ s+=tx(467,16,'Limit 5/6',V);
+ let k=a+(hold?'_hold':'');
+ el('clock').innerHTML=svg(312,s)+stats([['Attempts apart',lag],['Lagged S',fmt(num(l[k+'_S']))],['Lagged T',fmt(num(l[k+'_T']))]])+note('Start frequency × mean wait = 1 for each name. At a stationary attempt every frame has probability 1/6. '+(hold?'The sign persists until a hit, adding a cost proportional to the orange curve.':'Each read draws an independent sign even when the name persists.'))+'<small>Independent fresh frame names for each attempt. A hit also resets the name from the start law. The chart shows paired readouts, with fresh axes in both sign regimes.</small>';
+ }
+ wire('sel radius lag sign',draw)
+}
+function dimensions(){
+ main.innerHTML=head('08 + 09　/　HIGHER DIMENSION','Which conclusions survive more pairs?','The symmetric-square defect vanishes on a maximum binary frame only in dimensions two and four. A gap in that test alone cannot decide optimality.')+
+ box('<h2>Maximum frame in dimension 2ᵐ</h2><div class=row><label>Pairs '+input('dim',14,6)+'</label></div><div id=dimtab></div>',
+ '<h2>Two ways to improve on a frame</h2><div id=example></div>');
+ function draw(){
+ let i=+el('dim').value,m=i+2,r=d.gram[i],rows=d.selectors.filter(v=>v.m==m),x=j=>51+j*33,y=v=>264-v*217;
+ let t=tx(51,18,'K / (D + 1)',G,'start')+tx(505,18,'Axes as a share of the Gram target',N,'end',13);
+ for(let v of [0,.25,.5,.75,1])t+=line(x(0)-10,y(v),x(14)+10,y(v))+tx(34,y(v)+4,fmt(v,2),gray,'end',13);
+ d.gram.forEach((v,j)=>{let h=y(v.K/(1+Number(v.D)));t+=line(x(j),264,x(j),h,j==i?A:G,14)+pt(x(j),h,4,j==i?A:G)+tx(x(j),286,v.m,N)});
+ let sm=rows.map(v=>[v.criterion.replace('_',' '),fmt(num(v.EN),5),num(v.Fplus).toPrecision(7)]);
+ el('dimtab').innerHTML=stats([['Pairs m',m],['Dimension D',r.D],['Maximum K',r.K]])+svg(305,t)+table(['Certified selector','Mean N','F₊'],sm)+note('All four optima verified by exact primal and dual certificates. The squared centered Gram defect after selection is '+num(r.selected_defect).toPrecision(6)+' for every exact selector. '+(m<8?'The smallest bias also maximizes requests.':'The smallest bias and most requests require different selectors.'));
+ let q=d.endpoints[i],sv=rows[0].support,sv2=rows[3].support;
+ el('example').innerHTML='<h3>Same spectra · dimension 6</h3>'+table(['Law','216 S','36 T'],[['Three signed axes','4/3','7/3'],['Swap two copies','292/243','515/243']],1)+note('In every even dimension with an odd factor greater than one, a signed swap axis added with mass 1/(2K) improves both costs. This is an admissible matrix competitor.')+'<h3 style="margin-top:21px">Irreducible · selected dimension '+r.D+'</h3>'+table(['Balanced probe test','α = Dκ'],[['Lower limit',q.alpha_min],['Upper limit',q.alpha_max],['Projection tie',q.alpha_P]])+'<p style="margin-top:12px">At m = 13 a three-generator probe already wins at the projection tie. First variation tests single insertions and does not certify a global minimum.</p><h3 style="margin-top:22px">Exact J · count supports at m = '+m+'</h3><p>Smallest F₊　'+sv+'</p><p>Most requests　'+sv2+'</p>'+note('Every displayed extremizer has m + 1 positive masses. The minimum support over the whole exact fibre remains open.',true);
+ }
+ wire('dim',draw)
+}
+function priceLimit(){
+ main.innerHTML=head('11 – 13　/　STABILITY','The gap between pairs and measures','A rotationally invariant test can satisfy every positive-kernel constraint and still be impossible to realize by independent sampling. The geometric support argument rules it out.')+
+ box('<h2>One common shell near the word radius</h2><div class=row><label>ℓ × 10³ '+input('ell',1000,700)+'</label></div><div id=test></div>',
+ '<h2>Global reserve from the certificate</h2><div class=row><label>Weighted exterior O '+input('outside',100,35)+'</label></div><div id=reserve></div>');
+ function update(){
+ let l=+el('ell').value/1000000,x=v=>72+v*446000,y=v=>295-245*v/.001;
+ let a=2/(1-l),xx=(1-5*l*l)/(10*(1-l)*(1+3*l)),u=(1+l)/(1+5*l),z=4/(5*(1-l)*(1+2*l+5*l)),f=4*a*xx;
+ let p=tx(73,19,'4 × (1/16 − κ required)',A,'start')+tx(511,19,'ℓ',gray,'end');
+ let cost=v=>1/16-(3*v*v+1)/(16+60*v-12*v*v);
+ for(let v of [0,.00025,.0005,.00075,.001]){
+  p+=line(x(v),42,x(v),295)+tx(x(v),317,fmt(v*1000,2));
+  p+=line(72,y(v),518,y(v))+tx(63,y(v)+4,fmt(v,5),gray,'end',12)
+ }
+ p+=path(range(101).map(i=>[x(i/100000),y(cost(i/100000)*4)]),A,3);
+ p+=pt(x(l),y(cost(l)*4),7,V)+tx(290,345,'ℓ × 10³',N);
+ el('test').innerHTML=svg(353,p)+table(['Inner product','Pair test mass'],[['1',fmt(xx,9)],['−'+fmt(u,8),fmt(1-xx-z,9)],[fmt(l,8),fmt(z,9)]])+note('Equal atom counts would require '+fmt(1/xx,7)+' atoms. '+(l>0?'This cannot be a law of independent points.':'At ℓ = 0 the actual ten words realize these weights.'),true);
+ let o=+el('outside').value/100;
+ el('reserve').innerHTML='<p>For S + T/8 − 17/640 the strengthened lower bound adds three nonnegative terms.</p>'+table(['Observable','Coefficient'],[['|T − 9/80|','2⁻³⁹'],['Squared spectral moment','10⁻⁶ / 256'],['Weighted exterior O','2⁻⁴⁴']])+stats([['O · input only',fmt(o,2)],['Exterior term',(o*2**-44).toExponential(4)]])+note('The certified global interval extends 2⁻³⁹ on each side of 1/8. Under the contact or small-split hypotheses the half-width is 10⁻⁶.')+'<h3 style="margin-top:22px">A separate common-shell result</h3><p>On a single common radius, a proof by a continuous positive kernel needs κ ≥ 1/16 to cover every shell. The orange curve approaches that barrier. Actual minimizers stay at W on some interval below 1/16 by infinitesimal rigidity.</p>'+note('No numerical width follows from that compactness argument. Neither this curve nor the reserve slider plots a candidate law.',true)+'<p style="margin-top:12px">The Spectra, Ledger and Contact tabs reproduce the original comparison with full boundary coverage and its weakest certified cases.</p>';
+ }
+ wire('ell outside',update)
+}
+const labels=['Frames','Phases','Beal clocks','Higher spin','Stability','Spectra','Ledger','Contact'],nav=document.querySelector('nav');
+function openTab(i){
+ [...nav.children].forEach((e,j)=>e.setAttribute('aria-pressed',i==j));main.hidden=i>=5;ifr.hidden=i<5;
+ if(i>=5){ifr.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(old[i-5]),x=>x.charCodeAt(0)));return}
+ ;[geometry,phases,transport,dimensions,priceLimit][i]();
+ main.insertAdjacentHTML('beforeend','<footer>Obelisk research　 /　Reports 07–13　 ·　 Exact source tables accompany this file. Display decimals and coordinate projections are rounded.</footer>');
+}
+labels.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>openTab(i);nav.append(b)});openTab(0);
+</script></body></html>

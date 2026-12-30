@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Structural continuation and new exact competitor](structure/README.md) · [Interactive atlas](structure/atlas/Structure.html) · [Reproduction](structure/Replay.md)
+
 [Source snapshot][pin] · [Supporting claim][11] · [Beal checkpoint][beal]
 
 The target is $S+T/8\ge17/640$ on all spin-two admissible probability measures on $\mathbb C^4$ with mean trace one. [The unrestricted comparison is now certified](residual/README.md). The full verifier replay covers all 269,745 spectral box pairs. The unique minimizer at budget $9/80$ is the uniform ten-word law up to a common unitary. The proof is computer-assisted, with selected steps formalized in Lean.

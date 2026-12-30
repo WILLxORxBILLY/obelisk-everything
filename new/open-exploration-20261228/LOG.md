@@ -376,3 +376,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 84 · Arbitrary measures and the neighboring optima
 
 [Global conclusion](finster/residual/README.md) · [Offline atlas](finster/residual/results/Finster.html) · [Replay](finster/residual/Replay.md). The arbitrary-measure theorem follows from the certified comparison and spectral reserve, including uniqueness at budget $9/80$. The multiplier interval contains $1/8\pm2^{-45}$. The [joint 52-atom problem](finster/residual/results/Neighbors.md) has exact W interval $[1/36,1/6]$ and an additional budget transition at $29/320$. The [60-atom theorem](finster/residual/results/Six.md) uses the six Beal stars and separates pointwise resampling from a shared transport. The full unrestricted endpoints and general Beal support question remain open.
+
+## 85 · The incidence invariant and the higher-spin obstruction
+
+[Structural audit, bundle 02](finster/structure/README.md) · [Atlas](finster/structure/atlas/Structure.html). The angular Gram constraint is projection onto a six-vertex incidence space. Its diagonal polytope has twelve vertices. A vanishing exterior product selects the stars. In other even dimensions with a nontrivial odd factor, a same-spectrum swap improves both costs of a maximum frame. Exact Beal selection fixes the negative comparison mode of the entire Gram feature and leaves the positive mode adjustable.
+
+## 86 · A new neighboring phase and a limit on pair proofs
+
+[The 16-point competitor](finster/structure/probes/README.md) defeats the unrestricted lower candidate at $1/36$. The interval on all 26 rays with arbitrary radii is exactly $[7/172,1/6]$. [Harmonic obstruction](finster/structure/shell/README.md) and [infinitesimal rigidity](finster/structure/shell/Compact.md) separate the best pair proof on single shells from actual optima. [Transfer](finster/structure/bridge/README.md) increases the global guaranteed half-width to $2^{-39}$ with a linear exterior penalty. The unrestricted multiplier endpoints and the sharp general Beal selector support remain open.
