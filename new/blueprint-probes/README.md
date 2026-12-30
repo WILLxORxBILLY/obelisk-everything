@@ -52,3 +52,22 @@ judgments on emitted columns. They do not certify the compiler or generators.
 [Exact restricted probes and a counterexample for separate answers](PROBES.md)
 identifies when adjacent bins may merge, and when two individually
 indistinguishable records give opposite Force answers after conditioning.
+
+## Relationship to the December 21 results
+
+The [December 21 evidence](../blueprint-dec21/README.md) records 1,597
+four-letter support records and 452,954 event comparisons. The exact
+archived event list was unavailable for that reconstruction. The tests
+here have their own explicit inputs and totals. The
+[shared-stop example](../blueprint-dec21/GAPS.md) explains why a terminal
+answer can omit information that must survive a reuse.
+
+The earlier [full-cube and shared-product discussion](../../recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md)
+concerns which joint answers can occur and the cost of computing several
+outputs with shared operations. The four reachable two-site words here
+show a complete support table in this tiny example. Even here an even
+count can be positive. A count of parity cells measures neither product
+gates nor the cost of arbitrary shared outputs. These checks establish
+no general computational lower bound or separation of complexity classes.
+
+[Replay instructions and scope](REPLAY.md)

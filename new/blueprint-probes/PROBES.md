@@ -94,3 +94,15 @@ The single-origin threshold case works with separate totals because all
 its disagreement sets are nested. The crossing sets in this example lack
 that property. Giving only separate responses does not license the
 joint criterion. None of these tests adds a rule to the language.
+
+## Native block arithmetic
+
+[Blocks.obl](native/Blocks.obl) uses the same saved four-site data. Each
+case supplies a measured tail pair at each end of a block. The circuit
+subtracts each coordinate bit by bit. Two judgments check the absence of
+a final borrow and agreement with the independent triple census. A third
+checks that every zero-count block has mass zero. A fourth shows that the
+zero-mass cases split between reachable and unreachable. Of 320 block
+occurrences across all subsets, 76 have positive count and zero mass,
+and 172 have zero count. The same interval may occur in several subsets.
+[Generator](native/blocks.py) · [native log](evidence/blocks-native.txt).
