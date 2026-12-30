@@ -40,3 +40,19 @@ All exited zero. [Calibration](evidence/calibrated.txt) cross-checks two differe
 [UI checks](evidence/render.txt) ran offline with Python Playwright 1.62.0 and Chromium 156.0.8078.79 using the generated markup in memory. Tested all three tabs, nine reference settings, 51 slider values and seven count orders, including exact correspondence with both CSV lists at 1220 and 390 pixels. Six screenshots in evidence. Visually checked all three views at both widths and removed a missing arrow glyph. The generated HTML requires no installed libraries.
 
 The native binary used here had SHA-256 abcd4bbcfac7c0a34f50571b8d6260805a60a6204d6b29a49ac6987317629c1a. Absolute build paths can affect the bytes. The replay checks the pinned source trees and native source digests. The interpreter build requires the parent repository. The Lean, Python algebra checks and interactive viewer can be run from just this directory.
+
+## Occurrence · Report 06
+
+Use the same versions and native binary as above. The following commands exit zero.
+
+```sh
+out=$(mktemp -d)
+export LEAN_PATH="$out"
+lean -o "$out/Origin.olean" Origin.lean
+lean -o "$out/Motion.olean" Motion.lean
+lean -o "$out/Occurrence.olean" Occurrence.lean
+python3 occurrence.py
+python3 native.py Return.obl
+```
+
+[Lean](evidence/occurrence.txt) checks the return criterion, erasure of two effective turns for target-based views, transport of two probes and the state-preserving choice lemma with its explicit duality alternative. The finite dimension classifications are paper proofs. [Exhaustive search](evidence/residuals.txt) performs breadth-first enumeration from the unknown initial target, classifies every continuation signature of depth two and independently checks flat counts and all stable candidates against the shear construction. [All 240 proper rank-four states with shortest words](evidence/residuals.json) use positive integer bit labels with adjacent coordinate pairs. [Native replay](evidence/return.txt) verifies all 16 generator-pair judgments and individual negative controls, using F9 on readings to check the conjunction of two hits. It supplies all possible starting targets as cases.

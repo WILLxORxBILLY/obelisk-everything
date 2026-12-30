@@ -1,0 +1,107 @@
+# Three effective calls must all move one and the same evolving target.
+model Return {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case oncea = [turn(a,z),turn(a,a),turn(a,b),turn(a,ab),turn(a,c),turn(a,ac),turn(a,bc),turn(a,abc),turn(a,d),turn(a,ad),turn(a,bd),turn(a,abd),turn(a,cd),turn(a,acd),turn(a,bcd),turn(a,abcd)]
+read pa = compare(a,start)
+case onceb = [turn(b,z),turn(b,a),turn(b,b),turn(b,ab),turn(b,c),turn(b,ac),turn(b,bc),turn(b,abc),turn(b,d),turn(b,ad),turn(b,bd),turn(b,abd),turn(b,cd),turn(b,acd),turn(b,bcd),turn(b,abcd)]
+read pb = compare(b,start)
+case oncec = [turn(c,z),turn(c,a),turn(c,b),turn(c,ab),turn(c,c),turn(c,ac),turn(c,bc),turn(c,abc),turn(c,d),turn(c,ad),turn(c,bd),turn(c,abd),turn(c,cd),turn(c,acd),turn(c,bcd),turn(c,abcd)]
+read pc = compare(c,start)
+case onced = [turn(d,z),turn(d,a),turn(d,b),turn(d,ab),turn(d,c),turn(d,ac),turn(d,bc),turn(d,abc),turn(d,d),turn(d,ad),turn(d,bd),turn(d,abd),turn(d,cd),turn(d,acd),turn(d,bcd),turn(d,abcd)]
+read pd = compare(d,start)
+read zero = other(pa,pa)
+case twiceaa = [turn(a,turn(a,z)),turn(a,turn(a,a)),turn(a,turn(a,b)),turn(a,turn(a,ab)),turn(a,turn(a,c)),turn(a,turn(a,ac)),turn(a,turn(a,bc)),turn(a,turn(a,abc)),turn(a,turn(a,d)),turn(a,turn(a,ad)),turn(a,turn(a,bd)),turn(a,turn(a,abd)),turn(a,turn(a,cd)),turn(a,turn(a,acd)),turn(a,turn(a,bcd)),turn(a,turn(a,abcd))]
+read midaa = compare(a,oncea)
+read endaa = compare(a,twiceaa)
+read bothaa = change(pa,midaa)
+prove force(bothaa,1,endaa,1)
+case twiceab = [turn(b,turn(a,z)),turn(b,turn(a,a)),turn(b,turn(a,b)),turn(b,turn(a,ab)),turn(b,turn(a,c)),turn(b,turn(a,ac)),turn(b,turn(a,bc)),turn(b,turn(a,abc)),turn(b,turn(a,d)),turn(b,turn(a,ad)),turn(b,turn(a,bd)),turn(b,turn(a,abd)),turn(b,turn(a,cd)),turn(b,turn(a,acd)),turn(b,turn(a,bcd)),turn(b,turn(a,abcd))]
+read midab = compare(b,oncea)
+read endab = compare(a,twiceab)
+read bothab = change(pa,midab)
+prove force(bothab,1,endab,0)
+case twiceac = [turn(c,turn(a,z)),turn(c,turn(a,a)),turn(c,turn(a,b)),turn(c,turn(a,ab)),turn(c,turn(a,c)),turn(c,turn(a,ac)),turn(c,turn(a,bc)),turn(c,turn(a,abc)),turn(c,turn(a,d)),turn(c,turn(a,ad)),turn(c,turn(a,bd)),turn(c,turn(a,abd)),turn(c,turn(a,cd)),turn(c,turn(a,acd)),turn(c,turn(a,bcd)),turn(c,turn(a,abcd))]
+read midac = compare(c,oncea)
+read endac = compare(a,twiceac)
+read bothac = change(pa,midac)
+prove force(bothac,1,endac,1)
+case twicead = [turn(d,turn(a,z)),turn(d,turn(a,a)),turn(d,turn(a,b)),turn(d,turn(a,ab)),turn(d,turn(a,c)),turn(d,turn(a,ac)),turn(d,turn(a,bc)),turn(d,turn(a,abc)),turn(d,turn(a,d)),turn(d,turn(a,ad)),turn(d,turn(a,bd)),turn(d,turn(a,abd)),turn(d,turn(a,cd)),turn(d,turn(a,acd)),turn(d,turn(a,bcd)),turn(d,turn(a,abcd))]
+read midad = compare(d,oncea)
+read endad = compare(a,twicead)
+read bothad = change(pa,midad)
+prove force(bothad,1,endad,1)
+case twiceba = [turn(a,turn(b,z)),turn(a,turn(b,a)),turn(a,turn(b,b)),turn(a,turn(b,ab)),turn(a,turn(b,c)),turn(a,turn(b,ac)),turn(a,turn(b,bc)),turn(a,turn(b,abc)),turn(a,turn(b,d)),turn(a,turn(b,ad)),turn(a,turn(b,bd)),turn(a,turn(b,abd)),turn(a,turn(b,cd)),turn(a,turn(b,acd)),turn(a,turn(b,bcd)),turn(a,turn(b,abcd))]
+read midba = compare(a,onceb)
+read endba = compare(b,twiceba)
+read bothba = change(pb,midba)
+prove force(bothba,1,endba,0)
+case twicebb = [turn(b,turn(b,z)),turn(b,turn(b,a)),turn(b,turn(b,b)),turn(b,turn(b,ab)),turn(b,turn(b,c)),turn(b,turn(b,ac)),turn(b,turn(b,bc)),turn(b,turn(b,abc)),turn(b,turn(b,d)),turn(b,turn(b,ad)),turn(b,turn(b,bd)),turn(b,turn(b,abd)),turn(b,turn(b,cd)),turn(b,turn(b,acd)),turn(b,turn(b,bcd)),turn(b,turn(b,abcd))]
+read midbb = compare(b,onceb)
+read endbb = compare(b,twicebb)
+read bothbb = change(pb,midbb)
+prove force(bothbb,1,endbb,1)
+case twicebc = [turn(c,turn(b,z)),turn(c,turn(b,a)),turn(c,turn(b,b)),turn(c,turn(b,ab)),turn(c,turn(b,c)),turn(c,turn(b,ac)),turn(c,turn(b,bc)),turn(c,turn(b,abc)),turn(c,turn(b,d)),turn(c,turn(b,ad)),turn(c,turn(b,bd)),turn(c,turn(b,abd)),turn(c,turn(b,cd)),turn(c,turn(b,acd)),turn(c,turn(b,bcd)),turn(c,turn(b,abcd))]
+read midbc = compare(c,onceb)
+read endbc = compare(b,twicebc)
+read bothbc = change(pb,midbc)
+prove force(bothbc,1,endbc,1)
+case twicebd = [turn(d,turn(b,z)),turn(d,turn(b,a)),turn(d,turn(b,b)),turn(d,turn(b,ab)),turn(d,turn(b,c)),turn(d,turn(b,ac)),turn(d,turn(b,bc)),turn(d,turn(b,abc)),turn(d,turn(b,d)),turn(d,turn(b,ad)),turn(d,turn(b,bd)),turn(d,turn(b,abd)),turn(d,turn(b,cd)),turn(d,turn(b,acd)),turn(d,turn(b,bcd)),turn(d,turn(b,abcd))]
+read midbd = compare(d,onceb)
+read endbd = compare(b,twicebd)
+read bothbd = change(pb,midbd)
+prove force(bothbd,1,endbd,1)
+case twiceca = [turn(a,turn(c,z)),turn(a,turn(c,a)),turn(a,turn(c,b)),turn(a,turn(c,ab)),turn(a,turn(c,c)),turn(a,turn(c,ac)),turn(a,turn(c,bc)),turn(a,turn(c,abc)),turn(a,turn(c,d)),turn(a,turn(c,ad)),turn(a,turn(c,bd)),turn(a,turn(c,abd)),turn(a,turn(c,cd)),turn(a,turn(c,acd)),turn(a,turn(c,bcd)),turn(a,turn(c,abcd))]
+read midca = compare(a,oncec)
+read endca = compare(c,twiceca)
+read bothca = change(pc,midca)
+prove force(bothca,1,endca,1)
+case twicecb = [turn(b,turn(c,z)),turn(b,turn(c,a)),turn(b,turn(c,b)),turn(b,turn(c,ab)),turn(b,turn(c,c)),turn(b,turn(c,ac)),turn(b,turn(c,bc)),turn(b,turn(c,abc)),turn(b,turn(c,d)),turn(b,turn(c,ad)),turn(b,turn(c,bd)),turn(b,turn(c,abd)),turn(b,turn(c,cd)),turn(b,turn(c,acd)),turn(b,turn(c,bcd)),turn(b,turn(c,abcd))]
+read midcb = compare(b,oncec)
+read endcb = compare(c,twicecb)
+read bothcb = change(pc,midcb)
+prove force(bothcb,1,endcb,1)
+case twicecc = [turn(c,turn(c,z)),turn(c,turn(c,a)),turn(c,turn(c,b)),turn(c,turn(c,ab)),turn(c,turn(c,c)),turn(c,turn(c,ac)),turn(c,turn(c,bc)),turn(c,turn(c,abc)),turn(c,turn(c,d)),turn(c,turn(c,ad)),turn(c,turn(c,bd)),turn(c,turn(c,abd)),turn(c,turn(c,cd)),turn(c,turn(c,acd)),turn(c,turn(c,bcd)),turn(c,turn(c,abcd))]
+read midcc = compare(c,oncec)
+read endcc = compare(c,twicecc)
+read bothcc = change(pc,midcc)
+prove force(bothcc,1,endcc,1)
+case twicecd = [turn(d,turn(c,z)),turn(d,turn(c,a)),turn(d,turn(c,b)),turn(d,turn(c,ab)),turn(d,turn(c,c)),turn(d,turn(c,ac)),turn(d,turn(c,bc)),turn(d,turn(c,abc)),turn(d,turn(c,d)),turn(d,turn(c,ad)),turn(d,turn(c,bd)),turn(d,turn(c,abd)),turn(d,turn(c,cd)),turn(d,turn(c,acd)),turn(d,turn(c,bcd)),turn(d,turn(c,abcd))]
+read midcd = compare(d,oncec)
+read endcd = compare(c,twicecd)
+read bothcd = change(pc,midcd)
+prove force(bothcd,1,endcd,0)
+case twiceda = [turn(a,turn(d,z)),turn(a,turn(d,a)),turn(a,turn(d,b)),turn(a,turn(d,ab)),turn(a,turn(d,c)),turn(a,turn(d,ac)),turn(a,turn(d,bc)),turn(a,turn(d,abc)),turn(a,turn(d,d)),turn(a,turn(d,ad)),turn(a,turn(d,bd)),turn(a,turn(d,abd)),turn(a,turn(d,cd)),turn(a,turn(d,acd)),turn(a,turn(d,bcd)),turn(a,turn(d,abcd))]
+read midda = compare(a,onced)
+read endda = compare(d,twiceda)
+read bothda = change(pd,midda)
+prove force(bothda,1,endda,1)
+case twicedb = [turn(b,turn(d,z)),turn(b,turn(d,a)),turn(b,turn(d,b)),turn(b,turn(d,ab)),turn(b,turn(d,c)),turn(b,turn(d,ac)),turn(b,turn(d,bc)),turn(b,turn(d,abc)),turn(b,turn(d,d)),turn(b,turn(d,ad)),turn(b,turn(d,bd)),turn(b,turn(d,abd)),turn(b,turn(d,cd)),turn(b,turn(d,acd)),turn(b,turn(d,bcd)),turn(b,turn(d,abcd))]
+read middb = compare(b,onced)
+read enddb = compare(d,twicedb)
+read bothdb = change(pd,middb)
+prove force(bothdb,1,enddb,1)
+case twicedc = [turn(c,turn(d,z)),turn(c,turn(d,a)),turn(c,turn(d,b)),turn(c,turn(d,ab)),turn(c,turn(d,c)),turn(c,turn(d,ac)),turn(c,turn(d,bc)),turn(c,turn(d,abc)),turn(c,turn(d,d)),turn(c,turn(d,ad)),turn(c,turn(d,bd)),turn(c,turn(d,abd)),turn(c,turn(d,cd)),turn(c,turn(d,acd)),turn(c,turn(d,bcd)),turn(c,turn(d,abcd))]
+read middc = compare(c,onced)
+read enddc = compare(d,twicedc)
+read bothdc = change(pd,middc)
+prove force(bothdc,1,enddc,0)
+case twicedd = [turn(d,turn(d,z)),turn(d,turn(d,a)),turn(d,turn(d,b)),turn(d,turn(d,ab)),turn(d,turn(d,c)),turn(d,turn(d,ac)),turn(d,turn(d,bc)),turn(d,turn(d,abc)),turn(d,turn(d,d)),turn(d,turn(d,ad)),turn(d,turn(d,bd)),turn(d,turn(d,abd)),turn(d,turn(d,cd)),turn(d,turn(d,acd)),turn(d,turn(d,bcd)),turn(d,turn(d,abcd))]
+read middd = compare(d,onced)
+read enddd = compare(d,twicedd)
+read bothdd = change(pd,middd)
+prove force(bothdd,1,enddd,1)
