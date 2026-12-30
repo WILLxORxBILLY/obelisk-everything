@@ -332,3 +332,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 73 · Native replay and independent controls
 
 [Native checks](beal/Native.md). All 256 two-pair actor-input outcomes evaluated natively. The resulting 15-plane table gives the exact (3,0,24,64)/91 length certificate, checked in [Lean](beal/Count.lean). All 28 new native judgments passed and were individually reversed. Rechecked the separate pickup QuarterTurn and B16SevenAll sources. The archived B16-decoder Boolean derive mismatch is reproducible, and a lossless 18-bit recoding passes with bidirectional coverage. [Full replay](beal/replay.log) · [Study index](beal/README.md).
+
+## 74 · Rebuild the three contact inequalities
+
+[Independent contact proof](finster/cells/README.md). At af428fa8 the series tail uses a finite observed ratio. A weighted norm at 0.01002 and new directed chord checker give a rigorous $2^{-17}\rho^2$ bound on both lower strips and the positive upper strip. [Native replay](finster/frames/original.log) covers all 132 archived judgments and each reversal. The general bulk comparison remains separate.
