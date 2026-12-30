@@ -1,0 +1,102 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+    Finished `release` profile [optimized] target(s) in 0.07s
+    Finished `release` profile [optimized] target(s) in 0.18s
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-exterior/target/release/deps/exterior07-fa8429a719d92128)
+
+running 2 tests
+test gates::tests::star ... ok
+test gates::tests::all_patterns ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+     Running unittests src/bin/count.rs (/workspace/scratch/dec21-exterior/target/release/deps/count-3c1d20767407b668)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cross.rs (/workspace/scratch/dec21-exterior/target/release/deps/cross-9ad192934433b67c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/emit.rs (/workspace/scratch/dec21-exterior/target/release/deps/emit-3f0ef84952643042)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/factor.rs (/workspace/scratch/dec21-exterior/target/release/deps/factor-fd8c3153aaf7bf43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/product.rs (/workspace/scratch/dec21-exterior/target/release/deps/product-f5476fd08f909fd2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/stimuli.rs (/workspace/scratch/dec21-exterior/target/release/deps/stimuli-259581eb6c66bdd0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/wire.rs (/workspace/scratch/dec21-exterior/target/release/deps/wire-bd8b930c54f55526)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/full.rs (/workspace/scratch/dec21-exterior/target/release/deps/full-40e56656b3d9524a)
+
+running 1 test
+test complete_words ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s
+
+   Doc-tests exterior07
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+factor reproduced
+rank 2: 108 fibre counts agree, 15 different effects
+rank 4: 9870 fibre counts agree, 1365 different effects
+rank 6: 1966923 fibre counts agree, 289485 different effects
+rank 6 terminal: 528 predecessor effects, 528 blocks, 16862860541952 live histories
+product reproduced
+Report 06 price receipts checked
+Lean exterior proofs and 35 theorem receipts reproduced
+Plane  34 judgments incl. 4 refutations, raw missing import reproduced, 36 adjusted axiom checks
+RankFour  10 judgments incl. 3 refutations, raw missing import reproduced, 15 adjusted axiom checks
+Products  9 judgments incl. 1 refutations, raw missing import reproduced, 13 adjusted axiom checks
+Plane  4 deployment sections read only declared boundary and call inputs
+RankFour  4 deployment sections read only declared boundary and call inputs
+Plane  all eight effective histories from c, boundary codes 1/2/4/8, complete effects 1/2/4/5
+RankFour  60 start-word pairs, complete effects 2, packed codes 4
+Plane  clearing the incoming record defeats 21 native postconditions
+RankFour  clearing the incoming record defeats 4 native postconditions
+PASS
+64 pairs, 14 equal-effect pairs restored, 8 diagonal, 6 extra ordered pairs require the second tag
+Join native and adjusted certificate checked
+Pair native and adjusted certificate checked
+replay actual native steps reproduced
+six actual native steps reproduced
+Literal partial actions agree at every native cut, including the rank-six prefix samples
+All 8 pair alignments locally consistent at total 2, exactly 4 global populations and 4 obstructions
+All six products with the 36-bit fixture checked, including bound propagation
+append 113907 change 540757 other
+undo 128520 change 602542 other
+48800 complete packed words and 205464 block endpoints
+PASS · offline · 6 plates, 6 widths, 4 schedule rows, 14 joint codes, 432 conditioned ledgers, 8 cycles and 33 CSV rows
+PASS

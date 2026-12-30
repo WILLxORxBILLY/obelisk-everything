@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What keeps the order? · Obelisk 07</title>
+<style>
+:root{--bg:#f5f5ed;--ink:#183537;--green:#096956;--pale:#eaf6ed;--red:#a94018;--sand:#fce9d7;--muted:#496763;--grid:#cbdad2;--paper:#fffefa;--mono:'DejaVu Sans Mono',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--ink)}
+main,header,footer{width:min(1180px,92%);margin:0 auto}
+header,footer,.row,.flex,.tools,.brand,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer{justify-content:space-between;padding:24px 0}
+header{border-bottom:1px solid var(--grid)}
+footer{font-size:14px;color:var(--muted)}
+.brand{letter-spacing:-.4px;font-weight:700;font-size:21px}
+.brand span{font:14px var(--mono);margin:0 0 0 8px;color:var(--muted)}
+nav{gap:22px;font-size:15px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{text-decoration:none}a:hover{text-decoration:underline}
+.hero,.two,.twothirds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.twothirds{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+.hero{padding:52px 0 36px;align-items:center;gap:32px}
+.eyebrow{font:700 13px/1.45 var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(32px,4vw,53px)/1.09 var(--serif);letter-spacing:-1.5px;text-wrap:balance}
+h1{font-size:clamp(47px,6vw,78px);margin:16px 0 18px;color:var(--ink);letter-spacing:-2.6px}
+h2{margin:10px 0 15px}
+h3{font-size:19px;line-height:1.35;margin-bottom:12px;letter-spacing:-.25px}
+p+p{margin-top:12px}
+.lead{font-size:18px;line-height:1.52;max-width:870px;color:var(--muted);margin-bottom:21px}
+.note,figcaption,small{font-size:14px;color:var(--muted);line-height:1.5}
+section{padding:38px 0;border-bottom:1px solid var(--grid)}
+section:first-of-type{border-top:1px solid var(--grid)}
+figure{margin:0;align-self:center;min-width:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{padding:10px 0}
+.panel,.result,.plate{padding:22px 24px;border-radius:16px;background:var(--paper);border:1px solid var(--grid);min-width:0}
+.plate{padding:6px;overflow:hidden}
+.result{background:var(--ink);border-color:var(--ink);color:white}
+.result .eyebrow,.result .note,.result .row span{color:#b8dbcf}
+.result .row{border-color:#3c5956}
+.result strong{color:#abefce}
+.row{justify-content:space-between;gap:6px;padding:9px 0;border-bottom:1px solid var(--grid)}
+.row:last-child{border-bottom:none}
+.row span{color:var(--muted)}
+.gap{margin-top:16px}
+.callout{padding:16px 18px;border-radius:10px;background:var(--pale);color:#184c41}
+.callout.warn{background:var(--sand);color:#803817}
+.big{font:400 clamp(25px,3vw,39px)/1.3 var(--serif);margin:8px 0 12px;letter-spacing:-.4px}
+button,select,input{font:600 15px/1.25 Arial,Helvetica,sans-serif;min-height:42px;max-width:100%;min-width:0;border:1px solid #adc3b9;border-radius:7px;background:white;color:var(--ink);padding:9px 13px;cursor:pointer}
+select{padding-right:24px}
+label{font-size:14px;font-weight:600}
+.control{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button:disabled{opacity:.46;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:var(--green);background:var(--pale);color:var(--green)}
+button.primary,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+figure[role=button]{cursor:zoom-in}
+figure[role=button]:focus-visible{outline:3px solid #e89729}
+dialog{width:min(1080px,94%);background:var(--paper);border:1px solid var(--grid);border-radius:12px;padding:15px;color:var(--ink)}
+dialog::backdrop{background:rgba(15,39,40,.62)}
+#zoom{overflow:auto;max-height:75vh}#zoom svg{width:100%;display:block;min-width:680px}
+button[aria-pressed=true]:hover{background:#064c3e;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid #e89729;outline-offset:3px}
+input[type=number]{width:125px;font-family:var(--mono);cursor:text}
+input[type=range]{accent-color:var(--green);border:0;min-height:24px;width:220px;padding:0}
+.flex>*{max-width:100%}
+.tools{gap:12px 16px;justify-content:flex-start}
+code,.mono,strong,output,input[type=number]{font-family:var(--mono);font-size:.96em;overflow-wrap:anywhere}
+b{font-weight:700}
+#word{font:600 clamp(20px,2vw,30px)/1.48 var(--mono);color:#a4efd0;overflow-wrap:anywhere}
+#route{max-width:885px;margin:16px auto}
+#operation{margin-top:14px;min-height:56px}
+#actors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#actors button{padding:10px 4px;font:600 16px var(--mono)}
+#actors button:disabled{text-decoration:line-through;background:#eef0ea}
+#rangeLine{display:flex;align-items:center;gap:2px;min-height:26px}
+#rangeLine span{height:21px;min-width:1px;border-radius:2px;background:#a8cbbb}
+#rangeLine span:nth-child(odd){background:#6b968c}
+#rangeLine span.active{background:var(--red);height:29px}
+#map{display:grid;gap:5px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#map div{text-align:center;background:#f1f3ef;color:#5c6965;line-height:1.7;padding:3px;border-radius:5px;font-family:var(--mono)}
+#map div.ok{background:var(--pale);color:var(--green);font-weight:bold}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink)}
+.scroll{overflow:auto;max-height:226px;scrollbar-width:thin;border-radius:7px}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #d9e2d9;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);position:sticky;top:0;background:#eef3ed}
+tr.active td{background:var(--sand);color:#7b2c10;font-weight:700}
+tr.pass td{background:var(--pale);color:var(--green)}
+.mini{min-height:34px;padding:6px 9px;font-size:14px}
+.actionline{font-size:15px;min-height:50px;color:var(--green)}
+details{border-top:1px solid var(--grid);margin-top:15px;padding:12px 0 0}
+summary{cursor:pointer;font-weight:600;color:var(--green);font-size:15px}
+details p{margin-top:10px}
+label.miniField{display:grid;gap:6px;min-width:0}
+#pair-table input{width:60px;min-height:33px;padding:6px}
+#pair-table td,#pair-table th{padding:9px 7px}
+#pair-table td:nth-child(2){font-family:var(--mono)}
+#portControls button{flex-grow:1}
+#triangleOps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#triangleOps button[aria-pressed=true]{background:var(--sand);color:var(--red);border-color:var(--red)}
+#triangleOps button[aria-pressed=false]{background:var(--pale);color:var(--green)}
+#scope{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+#scope .flex{gap:18px}
+#scope output{color:var(--green);font-size:18px}
+#bars>div{display:grid;grid-template-columns:100px 1fr 36px;align-items:center;gap:8px;font-size:14px;margin:11px 0}
+#bars>div>div{border-radius:4px;height:14px;background:#e9f0e9;overflow:hidden}
+#bars i{height:100%;background:var(--green);display:block}
+#bars>div:nth-child(2) i{background:#45589c}
+#bars>div:nth-child(3) i{background:var(--red)}
+#numRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:12px 14px;border-radius:10px;background:var(--pale)}
+.tile strong{display:block;font-size:22px;color:var(--green)}
+.tile span{font-size:13px;color:var(--muted)}
+@media(max-width:930px){
+.hero,.two,.twothirds{grid-template-columns:1fr}
+header{padding:18px 0}
+nav{gap:16px}
+.hero{gap:8px;padding:35px 0}
+.hero figure{width:min(625px,100%);margin:auto}
+#actors{grid-template-columns:repeat(8,minmax(0,1fr))}
+#map{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:550px){
+header{gap:14px}
+nav{font-size:14px;gap:13px}
+section{padding:28px 0}
+.panel,.result{padding:16px 14px}
+#actors,#map{grid-template-columns:repeat(5,minmax(0,1fr))}
+#triangleOps{grid-template-columns:1fr}
+#pair-table td,#pair-table th{padding:7px 4px;font-size:13px}
+#pair-table input{width:51px}
+#numRow{grid-template-columns:1fr}
+.row{font-size:15px}
+.row strong{font-size:14px}
+.control select{width:100%;font-size:14px}
+.lead{font-size:17px}
+#rangeLine{gap:1px}
+h1{letter-spacing:-1.8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,button,footer{display:none}section{break-inside:auto}figure,.panel,.result{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><path d="m1 16 8-8 14 16 8-8-8-8L9 24Z" fill="none" stroke="#096956" stroke-width="2.8"/></svg>Obelisk <span>Blueprint / 07</span></div>
+  <nav><a href="#record">Live code</a><a href="#native">Native</a><a href="#joint">Ports</a><a href="#scale">Cost</a><a href="#receipts">Receipts</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">The exterior record</div>
+    <h1>What keeps<br>the order?</h1>
+    <p class="lead">Two triples of calls have the same duration and the same outcome on every possible start. A single extra bit distinguishes them. Follow that bit forward and undo the calls from the record alone.</p>
+    <a href="#record">Open the live register ↓</a></div>
+    <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 296" role="img" aria-label="Rank two. Two different triples agree on all starts. The added index bit restores their order."><title>Rank two. Two different triples agree on all starts. The added index bit restores their order.</title><rect x="0" y="0" width="536" height="296" rx="15" fill="#fffefa"/><text x="24" y="30" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">RANK 2     /     Start at 3</text><text x="473" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="700">Index</text><circle cx="52" cy="85" r="23" fill="#eaf6ed"/><text x="52" y="92" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#096956" font-weight="700">3</text><line x1="79" y1="85" x2="128" y2="85" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M121,80 L128,85 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><text x="104" y="73" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#096956" font-weight="700">1</text><circle cx="156" cy="85" r="23" fill="#eaf6ed"/><text x="156" y="92" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#096956" font-weight="700">2</text><line x1="183" y1="85" x2="232" y2="85" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M225,80 L232,85 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><text x="208" y="73" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#096956" font-weight="700">1</text><circle cx="260" cy="85" r="23" fill="#eaf6ed"/><text x="260" y="92" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#096956" font-weight="700">3</text><line x1="287" y1="85" x2="336" y2="85" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M329,80 L336,85 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><text x="312" y="73" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#096956" font-weight="700">2</text><circle cx="364" cy="85" r="23" fill="#eaf6ed"/><text x="364" y="92" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#096956" font-weight="700">1</text><line x1="402" y1="85" x2="431" y2="85" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><rect x="443" y="62" width="60" height="46" rx="8" fill="#096956"/><text x="473" y="92" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" fill="white" font-weight="700">0</text><circle cx="52" cy="180" r="23" fill="#fce9d7"/><text x="52" y="187" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#ae451b" font-weight="700">3</text><line x1="79" y1="180" x2="128" y2="180" stroke="#ae451b" stroke-width="2" stroke-linecap="round"/><path d="M121,175 L128,180 l-7,5" stroke="#ae451b" fill="none" stroke-width="2"/><text x="104" y="168" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#ae451b" font-weight="700">2</text><circle cx="156" cy="180" r="23" fill="#fce9d7"/><text x="156" y="187" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#ae451b" font-weight="700">1</text><line x1="183" y1="180" x2="232" y2="180" stroke="#ae451b" stroke-width="2" stroke-linecap="round"/><path d="M225,175 L232,180 l-7,5" stroke="#ae451b" fill="none" stroke-width="2"/><text x="208" y="168" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#ae451b" font-weight="700">3</text><circle cx="260" cy="180" r="23" fill="#fce9d7"/><text x="260" y="187" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#ae451b" font-weight="700">2</text><line x1="287" y1="180" x2="336" y2="180" stroke="#ae451b" stroke-width="2" stroke-linecap="round"/><path d="M329,175 L336,180 l-7,5" stroke="#ae451b" fill="none" stroke-width="2"/><text x="312" y="168" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#ae451b" font-weight="700">3</text><circle cx="364" cy="180" r="23" fill="#fce9d7"/><text x="364" y="187" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#ae451b" font-weight="700">1</text><line x1="402" y1="180" x2="431" y2="180" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><rect x="443" y="157" width="60" height="46" rx="8" fill="#ae451b"/><text x="473" y="187" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" fill="white" font-weight="700">1</text><line x1="24" y1="223" x2="512" y2="223" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="25" y="249" text-anchor="start" font-family="Arial,sans-serif" font-size="16" fill="#183537" font-weight="700">Starts 1 and 2 fail on both paths.</text><text x="25" y="274" text-anchor="start" font-family="Arial,sans-serif" font-size="15" fill="#516b68" font-weight="400">Both send 3 to 1. The incoming calls are the edge labels.</text></svg></figure>
+  </div>
+  <noscript>The static figures are available offline. Enable JavaScript to operate the registers.</noscript>
+  <section id="record">
+    <div class="eyebrow">01 / The live register</div>
+    <h2>Give the next call a real input</h2>
+    <p class="lead">An effective word must succeed on at least one nonzero start. Each call filters the surviving starts and moves every survivor by XOR with the supplied actor. A block of consecutive indices records which incoming edge was used.</p>
+    <figure id="route" class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" role="img" aria-label="Current data crosses each operation. The inverse locates a block and subtracts its offset."><title>Current data crosses each operation. The inverse locates a block and subtracts its offset.</title><rect x="0" y="0" width="880" height="198" rx="15" fill="#fffefa"/><text x="23" y="32" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">FORWARD</text><text x="23" y="161" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#ae451b" font-weight="700">INVERSE</text><rect x="26" y="49" width="173" height="70" rx="8" fill="#eaf6ed"/><text x="112.5" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Current code</text><text x="112.5" y="102" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">t, D, s, j</text><rect x="244" y="49" width="171" height="70" rx="8" fill="#f2f1e8"/><text x="329.5" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Effective call</text><text x="329.5" y="102" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">filter D · XOR s</text><line x1="206" y1="84" x2="236" y2="84" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M229,79 L236,84 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><rect x="459" y="49" width="173" height="70" rx="8" fill="#f2f1e8"/><text x="545.5" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Rank block</text><text x="545.5" y="102" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">offset + j</text><line x1="421" y1="84" x2="451" y2="84" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M444,79 L451,84 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><rect x="678" y="49" width="175" height="70" rx="8" fill="#eaf6ed"/><text x="765.5" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Next code</text><text x="765.5" y="102" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">t′, D′, s′, j′</text><line x1="640" y1="84" x2="670" y2="84" stroke="#096956" stroke-width="2" stroke-linecap="round"/><path d="M663,79 L670,84 l-7,5" stroke="#096956" fill="none" stroke-width="2"/><line x1="763" y1="126" x2="763" y2="155" stroke="#ae451b" stroke-width="2" stroke-linecap="round"/><line x1="763" y1="155" x2="146" y2="155" stroke="#ae451b" stroke-width="2" stroke-linecap="round"/><rect x="309" y="137" width="301" height="37" rx="8" fill="#fffefa"/><text x="459" y="159" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#ae451b" font-weight="700">Locate block · recover call and prior code</text><path d="M153,150 L146,155 l7,5" stroke="#ae451b" fill="none" stroke-width="2"/><text x="330" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="700">Supplied actor a</text><line x1="330" y1="34" x2="330" y2="45" stroke="#096956" stroke-width="2" stroke-linecap="round"/></svg></figure>
+    <div class="tools gap">
+      <label class="control">Rank <select id="rank"><option value="2">2</option><option value="4">4</option></select></label>
+      <label class="control">Example <select id="example"></select></label>
+      <button id="load">Load example</button>
+      <button id="reset">Empty register</button>
+    </div>
+    <div class="twothirds gap">
+      <div class="panel">
+        <h3>Supply one actor</h3>
+        <p class="note">Numbers encode bit vectors. Crossed-out calls fail on every remaining start or exceed the ten-call horizon.</p>
+        <div id="actors" class="gap"></div>
+        <div class="flex gap">
+          <button id="undo" class="primary">↶ Undo one call</button>
+          <button id="alternative">Next spelling</button>
+        </div>
+        <p class="actionline gap" id="action" role="status"></p>
+        <div id="numRow"></div>
+        <details>
+          <summary>Load a packed register directly</summary>
+          <p class="note">Supply just duration and an integer in the layer’s range. The selected rank fixes the machine. The output below comes entirely from this data.</p>
+          <div class="flex gap">
+            <label class="miniField">Duration<input id="directT" type="number" min="0" max="10" step="1"></label>
+            <label class="miniField">Packed code<input id="directZ" type="number" min="0" step="1"></label>
+            <button id="restore" class="gap">Load</button>
+          </div>
+          <p class="note" id="limit"></p>
+        </details>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="eyebrow">Recovered call order</div>
+        <div id="word" class="gap"></div>
+        <div class="row"><span>Duration t</span><strong id="t"></strong></div>
+        <div class="row"><span>Start set D</span><strong id="d"></strong></div>
+        <div class="row"><span>XOR shift s</span><strong id="s"></strong></div>
+        <div class="row"><span>Index j in this effect</span><strong id="j"></strong></div>
+        <div class="row"><span>Packed code at t</span><strong id="packed"></strong></div>
+        <p class="note gap">The live input is the packed code and duration. Decoding repeatedly removes the last edge on a temporary copy. No command list participates in the update.</p>
+      </div>
+    </div>
+    <div class="panel gap">
+      <h3>All starts, including failures</h3>
+      <div id="map"></div>
+      <p class="note gap">Read each tile from top to bottom. A dash means that starting input fails. The start set and shift together determine this entire partial map.</p>
+    </div>
+    <div class="panel gap">
+      <h3>Find the last call by interval</h3>
+      <p id="reason"></p>
+      <div id="rangeLine" class="gap" aria-hidden="true"></div>
+      <div class="scroll gap" tabindex="0" id="blockScroll">
+        <table><thead><tr><th>Last actor</th><th>Prior D</th><th>Prior s</th><th>First j</th><th>Last j</th><th>Size</th><th>Test</th></tr></thead><tbody id="blocks"></tbody></table>
+      </div>
+      <p class="note gap">Rows are sorted by last actor, prior domain mask and prior shift. Highlighted in orange is the actual incoming block. Widths in the strip show block sizes, with a one-pixel minimum. The table gives exact inclusive endpoints.</p>
+      <p class="note gap" id="obligation"></p>
+    </div>
+    <details><summary>Operating contract and bit charges</summary>
+      <p>All nonzero actors are permitted if some target survives. The binary pairing uses coordinate pairs (1, 2) and, in rank four, (4, 8). On a hit the current target x becomes x XOR a. On a miss that start drops out. No zero-domain history is allocated.</p>
+      <p>The index counts ordered actor words, once per word. If a separate unknown initial target must also be recovered, store its position in D or supply it independently. The browser implements the same ordered blocks as the rank-two and rank-four Rust machine. Its effect tables are read-only program data. They cost construction time and space. The register excludes scratch used to display the inverse.</p>
+    </details>
+  </section>
+  <section id="native">
+    <div class="eyebrow">02 / Native control</div>
+    <h2>Two bits at the fourth call</h2>
+    <p class="lead">Restrict rank four to the schedule in <code>RankFour.obl</code>. The first and third actors are supplied. The second and fourth are fixed. Four actual histories split into two complete effects and two indices per effect.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Supply two choices</h3>
+        <div class="flex">
+          <label class="control">First<select id="first"><option value="0">1</option><option value="1">3</option></select></label>
+          <label class="control">Third<select id="third"><option value="0">5</option><option value="1">7</option></select></label>
+          <button id="both">Flip both</button>
+        </div>
+        <div class="scroll gap" tabindex="0">
+          <table><thead><tr><th>Call</th><th>Actor</th><th>In</th><th>Out</th></tr></thead><tbody id="steps"></tbody></table>
+        </div>
+        <p class="note gap">The schedule supplies phase and the fixed actors 2 and 8. The step at actor 8 must read both preceding bits, even though one passes through unchanged.</p>
+      </div>
+      <div class="result">
+        <div class="eyebrow">Undo from g, h alone</div>
+        <div id="nativeWord" class="big"></div>
+        <div class="row"><span>Code g h</span><strong id="gh"></strong></div>
+        <div class="row"><span>Full surviving map</span><strong id="nmap"></strong></div>
+        <div class="row"><span>Other spelling with same g</span><strong id="same"></strong></div>
+        <p class="note gap">Here g records whether the two choices differ. The bit h separates spellings with the same g. Flipping both choices leaves g unchanged. Losing either field makes exact recovery impossible.</p>
+      </div>
+    </div>
+    <p class="callout gap">The browser replays the arithmetic for inspection. The native files evaluate finite circuits. They use supplied data and built-in comparisons and Boolean operations. The compiler unrolls the bounded schedule. A name for an earlier read cannot serve as a stored value on a later invocation.</p>
+  </section>
+  <section id="joint">
+    <div class="eyebrow">03 / The shared port</div>
+    <h2>Price the pairs that actually occur</h2>
+    <p class="lead">Both ends report the same complete effect of length three in rank two. At either end index 0 means 1 · 1 · 2 and index 1 means 2 · 3 · 3. Which joint histories must be recoverable?</p>
+    <div class="two">
+      <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 606 248" role="img" aria-label="Two identical local possibilities can give one bit or two at a joint port."><title>Two identical local possibilities can give one bit or two at a joint port.</title><rect x="0" y="0" width="606" height="248" rx="15" fill="#fffefa"/><text x="102" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Shared</text><text x="102" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#516b68" font-weight="400">Right index</text><text x="78" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">0</text><text x="43" y="110" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">0</text><rect x="56" y="82" width="44" height="44" rx="5" fill="#096956"/><text x="78" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">00</text><text x="126" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">1</text><rect x="104" y="82" width="44" height="44" rx="5" fill="#eef2ec"/><text x="126" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="#516b68" font-weight="700">·</text><text x="43" y="158" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">1</text><rect x="56" y="130" width="44" height="44" rx="5" fill="#eef2ec"/><text x="78" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="#516b68" font-weight="700">·</text><rect x="104" y="130" width="44" height="44" rx="5" fill="#096956"/><text x="126" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">11</text><text x="102" y="207" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#096956" font-weight="700">2 pairs  /  1 bit</text><text x="303" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Opposite</text><text x="303" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#516b68" font-weight="400">Right index</text><text x="279" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">0</text><text x="244" y="110" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">0</text><rect x="257" y="82" width="44" height="44" rx="5" fill="#eef2ec"/><text x="279" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="#516b68" font-weight="700">·</text><text x="327" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">1</text><rect x="305" y="82" width="44" height="44" rx="5" fill="#096956"/><text x="327" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">01</text><text x="244" y="158" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">1</text><rect x="257" y="130" width="44" height="44" rx="5" fill="#096956"/><text x="279" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">10</text><rect x="305" y="130" width="44" height="44" rx="5" fill="#eef2ec"/><text x="327" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="#516b68" font-weight="700">·</text><text x="303" y="207" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#096956" font-weight="700">2 pairs  /  1 bit</text><text x="504" y="31" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Independent</text><text x="504" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#516b68" font-weight="400">Right index</text><text x="480" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">0</text><text x="445" y="110" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">0</text><rect x="458" y="82" width="44" height="44" rx="5" fill="#096956"/><text x="480" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">00</text><text x="528" y="77" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="700">1</text><rect x="506" y="82" width="44" height="44" rx="5" fill="#096956"/><text x="528" y="109" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">01</text><text x="445" y="158" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#516b68" font-weight="700">1</text><rect x="458" y="130" width="44" height="44" rx="5" fill="#096956"/><text x="480" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">10</text><rect x="506" y="130" width="44" height="44" rx="5" fill="#096956"/><text x="528" y="157" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="white" font-weight="700">11</text><text x="504" y="207" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#096956" font-weight="700">4 pairs  /  2 bits</text><text x="303" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="400">Rows give the left index. Dark cells are admitted joint inputs.</text></svg></figure>
+      <div class="panel">
+        <h3>Declare the common domain</h3>
+        <div class="flex" id="portControls">
+          <button data-mode="0">Shared</button><button data-mode="1">Opposite</button><button data-mode="2">Independent</button>
+        </div>
+        <div class="row"><span>Separate local fields</span><strong>1 + 1 bits</strong></div>
+        <div class="row"><span>Joint field</span><strong id="jointCost"></strong></div>
+        <div class="row"><span>Recovered right bit</span><strong id="decodeR"></strong></div>
+        <p class="note gap" id="portDetail"></p>
+      </div>
+    </div>
+    <div class="two gap">
+      <div class="panel">
+        <h3>Condition the actual population</h3>
+        <div class="flex">
+          <label class="control">Left<select id="condL"><option value="*">Any</option><option>0</option><option>1</option></select></label>
+          <label class="control">Right<select id="condR"><option value="*">Any</option><option>0</option><option>1</option></select></label>
+          <button id="zero">Zero-mass test</button>
+        </div>
+        <div class="scroll gap" tabindex="0"><table id="pair-table"><thead><tr><th>L R</th><th>Code</th><th>Count</th><th>Mass</th><th>Kept</th></tr></thead><tbody id="pairs"></tbody></table></div>
+        <p class="note gap">Each admitted pair occurs once. Edit masses from 0 to 9. The product domain is independent in support. Arbitrary weights can introduce dependence. The highlighted rows survive the filters.</p>
+      </div>
+      <div class="result">
+        <div class="eyebrow">Is the right index forced?</div>
+        <div class="big" id="force"></div>
+        <div class="row"><span>Count</span><strong id="count"></strong></div>
+        <div class="row"><span>Mass</span><strong id="mass"></strong></div>
+        <div class="row"><span>Count parity</span><strong id="parity"></strong></div>
+        <div class="row"><span>Right support</span><strong id="support"></strong></div>
+        <p id="counter" class="note gap"></p>
+      </div>
+    </div>
+    <div class="panel gap">
+      <h3>Two live plane registers</h3>
+      <p>The native Pair program tried all 64 ordered pairs of three calls from 3. Fourteen agree on their entire effect. Only eight are the same history. Select a four-bit output to read the recovered actors from both native inverses.</p>
+      <label>Joined bits <select id="pairCode"></select></label>
+      <div class="row"><span>Left actors</span><strong id="pairLeft"></strong></div>
+      <div class="row"><span>Right actors</span><strong id="pairRight"></strong></div>
+      <p class="note" id="alignment"></p>
+    </div>
+    <p class="callout gap">If both indices disappear before the join, an identical pair of complete effects cannot restore even the two shared cases. If the shared or opposite relation is guaranteed, either surviving index suffices. If the relation changes between operations, its value or a way to recover it must cross the boundary too.</p>
+    <div class="two gap">
+      <div class="panel">
+        <h3>Can all three pairs be right?</h3>
+        <p>Each port has one occurrence of each bit. Each pair is either equal or opposite. Toggle any relation to change the requested coupling.</p>
+        <div id="triangleOps" class="gap"><button data-edge="0"></button><button data-edge="1"></button><button data-edge="2"></button></div>
+        <div class="row"><span>Cycle XOR</span><strong id="xor"></strong></div>
+        <div class="row"><span>Joint support A B C</span><strong id="triples"></strong></div>
+        <p class="callout gap" id="repair"></p>
+      </div>
+      <figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 614 265" role="img" aria-label="Three ports. Requiring three opposite pairs has no binary solution. One complement change repairs it."><title>Three ports. Requiring three opposite pairs has no binary solution. One complement change repairs it.</title><rect x="0" y="0" width="614" height="265" rx="15" fill="#fffefa"/><text x="151" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">Three opposites</text><line x1="151" y1="66" x2="74" y2="166" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><rect x="84.5" y="103.0" width="26" height="26" rx="4" fill="#fce9d7"/><text x="97.5" y="122.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#ae451b" font-weight="700">≠</text><line x1="151" y1="66" x2="228" y2="166" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><rect x="191.5" y="103.0" width="26" height="26" rx="4" fill="#fce9d7"/><text x="204.5" y="122.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#ae451b" font-weight="700">≠</text><line x1="74" y1="166" x2="228" y2="166" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><rect x="138.0" y="153.0" width="26" height="26" rx="4" fill="#fce9d7"/><text x="151.0" y="172.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#ae451b" font-weight="700">≠</text><circle cx="151" cy="66" r="20" fill="#183537"/><text x="151" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">A</text><circle cx="74" cy="166" r="20" fill="#183537"/><text x="74" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">B</text><circle cx="228" cy="166" r="20" fill="#183537"/><text x="228" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">C</text><text x="151" y="223" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#ae451b" font-weight="700">No shared assignment</text><text x="151" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="400">Every pair is feasible by itself</text><text x="461" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#183537" font-weight="700">One relation changed</text><line x1="461" y1="66" x2="384" y2="166" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><rect x="394.5" y="103.0" width="26" height="26" rx="4" fill="#fce9d7"/><text x="407.5" y="122.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#ae451b" font-weight="700">≠</text><line x1="461" y1="66" x2="538" y2="166" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><rect x="501.5" y="103.0" width="26" height="26" rx="4" fill="#fce9d7"/><text x="514.5" y="122.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#ae451b" font-weight="700">≠</text><line x1="384" y1="166" x2="538" y2="166" stroke="#096956" stroke-width="3" stroke-linecap="round"/><rect x="448.0" y="153.0" width="26" height="26" rx="4" fill="#eaf6ed"/><text x="461.0" y="172.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#096956" font-weight="700">=</text><circle cx="461" cy="66" r="20" fill="#183537"/><text x="461" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">A</text><circle cx="384" cy="166" r="20" fill="#183537"/><text x="384" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">B</text><circle cx="538" cy="166" r="20" fill="#183537"/><text x="538" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="white" font-weight="700">C</text><text x="461" y="223" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#096956" font-weight="700">011 and 100</text><text x="461" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="400">Two rows agree on every edge</text><line x1="307" y1="20" x2="307" y2="245" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/></svg></figure>
+    </div>
+    <p class="note gap">Changing an edge changes the requested relation. Extra memory alone cannot satisfy an inconsistent triangle. With two ports a supplied pair already gives the whole table. With one occurrence every singleton fixes its value.</p>
+  </section>
+  <section id="scale">
+    <div class="eyebrow">04 / Exact costs</div>
+    <h2>What does the boundary already disclose?</h2>
+    <p class="lead">A fibre is the set of all ordered words with one duration and one complete nonempty effect. If its size is C, the added field requires ⌈log₂ C⌉ bits. Consecutive incoming blocks attain the bound at each step when those boundary fields are accessible.</p>
+    <div class="two"><figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 384" role="img" aria-label="Extra record bits"><title>Extra record bits</title><rect x="0" y="0" width="600" height="384" rx="15" fill="#fffefa"/><text x="28" y="33" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#183537" font-weight="700">Extra record bits</text><text x="28" y="57" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="400">Maximum over effects at one length · duration and effect supplied</text><line x1="62" y1="311.0" x2="556.0" y2="311.0" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="315.0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">0</text><line x1="62" y1="270.8" x2="556.0" y2="270.8" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="274.8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">10</text><line x1="62" y1="230.6" x2="556.0" y2="230.6" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="234.6" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">20</text><line x1="62" y1="190.4" x2="556.0" y2="190.4" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="194.4" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">30</text><line x1="62" y1="150.2" x2="556.0" y2="150.2" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="154.2" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">40</text><line x1="62" y1="110.0" x2="556.0" y2="110.0" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="114.0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">50</text><text x="62.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">0</text><text x="111.4" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">1</text><text x="160.8" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">2</text><text x="210.2" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">3</text><text x="259.6" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">4</text><text x="309.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">5</text><text x="358.4" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">6</text><text x="407.8" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">7</text><text x="457.2" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">8</text><text x="506.6" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">9</text><text x="556.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">10</text><polyline points="62.0,311.0 111.4,311.0 160.8,311.0 210.2,306.98 259.6,298.94 309.0,294.92 358.4,290.9 407.8,286.88 457.2,282.86 506.6,278.84 556.0,274.82" fill="none" stroke="#45589c" stroke-width="3" stroke-linejoin="round"/><circle cx="62.0" cy="311.0" r="3.6" fill="#45589c"/><circle cx="111.4" cy="311.0" r="3.6" fill="#45589c"/><circle cx="160.8" cy="311.0" r="3.6" fill="#45589c"/><circle cx="210.2" cy="306.98" r="3.6" fill="#45589c"/><circle cx="259.6" cy="298.94" r="3.6" fill="#45589c"/><circle cx="309.0" cy="294.92" r="3.6" fill="#45589c"/><circle cx="358.4" cy="290.9" r="3.6" fill="#45589c"/><circle cx="407.8" cy="286.88" r="3.6" fill="#45589c"/><circle cx="457.2" cy="282.86" r="3.6" fill="#45589c"/><circle cx="506.6" cy="278.84" r="3.6" fill="#45589c"/><circle cx="556.0" cy="274.82" r="3.6" fill="#45589c"/><text x="568.0" y="279.82" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#45589c" font-weight="700">9</text><line x1="29" y1="80" x2="49" y2="80" stroke="#45589c" stroke-width="3" stroke-linecap="round"/><text x="57" y="85" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#45589c" font-weight="700">Rank 2</text><polyline points="62.0,311.0 111.4,311.0 160.8,306.98 210.2,298.94 259.6,282.86 309.0,266.78 358.4,254.72 407.8,242.66 457.2,226.58 506.6,214.52 556.0,202.46" fill="none" stroke="#096956" stroke-width="3" stroke-linejoin="round"/><circle cx="62.0" cy="311.0" r="3.6" fill="#096956"/><circle cx="111.4" cy="311.0" r="3.6" fill="#096956"/><circle cx="160.8" cy="306.98" r="3.6" fill="#096956"/><circle cx="210.2" cy="298.94" r="3.6" fill="#096956"/><circle cx="259.6" cy="282.86" r="3.6" fill="#096956"/><circle cx="309.0" cy="266.78" r="3.6" fill="#096956"/><circle cx="358.4" cy="254.72" r="3.6" fill="#096956"/><circle cx="407.8" cy="242.66" r="3.6" fill="#096956"/><circle cx="457.2" cy="226.58" r="3.6" fill="#096956"/><circle cx="506.6" cy="214.52" r="3.6" fill="#096956"/><circle cx="556.0" cy="202.46" r="3.6" fill="#096956"/><text x="568.0" y="207.46" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">27</text><line x1="209" y1="80" x2="229" y2="80" stroke="#096956" stroke-width="3" stroke-linecap="round"/><text x="237" y="85" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#096956" font-weight="700">Rank 4</text><polyline points="62.0,311.0 111.4,311.0 160.8,306.98 210.2,298.94 259.6,282.86 309.0,254.72 358.4,218.54 407.8,194.42 457.2,174.32 506.6,154.22 556.0,134.12" fill="none" stroke="#ae451b" stroke-width="3" stroke-linejoin="round"/><circle cx="62.0" cy="311.0" r="3.6" fill="#ae451b"/><circle cx="111.4" cy="311.0" r="3.6" fill="#ae451b"/><circle cx="160.8" cy="306.98" r="3.6" fill="#ae451b"/><circle cx="210.2" cy="298.94" r="3.6" fill="#ae451b"/><circle cx="259.6" cy="282.86" r="3.6" fill="#ae451b"/><circle cx="309.0" cy="254.72" r="3.6" fill="#ae451b"/><circle cx="358.4" cy="218.54" r="3.6" fill="#ae451b"/><circle cx="407.8" cy="194.42" r="3.6" fill="#ae451b"/><circle cx="457.2" cy="174.32" r="3.6" fill="#ae451b"/><circle cx="506.6" cy="154.22" r="3.6" fill="#ae451b"/><circle cx="556.0" cy="134.12" r="3.6" fill="#ae451b"/><text x="568.0" y="139.12" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#ae451b" font-weight="700">44</text><line x1="389" y1="80" x2="409" y2="80" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><text x="417" y="85" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#ae451b" font-weight="700">Rank 6</text><text x="310" y="364" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#516b68" font-weight="700">Effective calls</text></svg></figure><figure class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 384" role="img" aria-label="Rank six · all live fields"><title>Rank six · all live fields</title><rect x="0" y="0" width="600" height="384" rx="15" fill="#fffefa"/><text x="28" y="33" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#183537" font-weight="700">Rank six · all live fields</text><text x="28" y="57" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#516b68" font-weight="400">Bits at known duration · unused combinations cost space</text><line x1="62" y1="311.0" x2="556.0" y2="311.0" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="315.0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">0</text><line x1="62" y1="282.29" x2="556.0" y2="282.29" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="286.29" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">10</text><line x1="62" y1="253.57" x2="556.0" y2="253.57" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="257.57" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">20</text><line x1="62" y1="224.86" x2="556.0" y2="224.86" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="228.86" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">30</text><line x1="62" y1="196.14" x2="556.0" y2="196.14" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="200.14" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">40</text><line x1="62" y1="167.43" x2="556.0" y2="167.43" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="171.43" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">50</text><line x1="62" y1="138.71" x2="556.0" y2="138.71" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="142.71" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">60</text><line x1="62" y1="110.0" x2="556.0" y2="110.0" stroke="#cbdad2" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="114.0" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">70</text><text x="62.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">0</text><text x="111.4" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">1</text><text x="160.8" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">2</text><text x="210.2" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">3</text><text x="259.6" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">4</text><text x="309.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">5</text><text x="358.4" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">6</text><text x="407.8" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">7</text><text x="457.2" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">8</text><text x="506.6" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">9</text><text x="556.0" y="334" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#516b68" font-weight="400">10</text><polyline points="62.0,311.0 111.4,293.77 160.8,276.54 210.2,259.31 259.6,242.09 309.0,224.86 358.4,207.63 407.8,193.27 457.2,178.91 506.6,164.56 556.0,150.2" fill="none" stroke="#096956" stroke-width="3" stroke-linejoin="round"/><circle cx="62.0" cy="311.0" r="3.6" fill="#096956"/><circle cx="111.4" cy="293.77" r="3.6" fill="#096956"/><circle cx="160.8" cy="276.54" r="3.6" fill="#096956"/><circle cx="210.2" cy="259.31" r="3.6" fill="#096956"/><circle cx="259.6" cy="242.09" r="3.6" fill="#096956"/><circle cx="309.0" cy="224.86" r="3.6" fill="#096956"/><circle cx="358.4" cy="207.63" r="3.6" fill="#096956"/><circle cx="407.8" cy="193.27" r="3.6" fill="#096956"/><circle cx="457.2" cy="178.91" r="3.6" fill="#096956"/><circle cx="506.6" cy="164.56" r="3.6" fill="#096956"/><circle cx="556.0" cy="150.2" r="3.6" fill="#096956"/><text x="568.0" y="155.2" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#096956" font-weight="700">56</text><line x1="29" y1="80" x2="49" y2="80" stroke="#096956" stroke-width="3" stroke-linecap="round"/><text x="57" y="85" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#096956" font-weight="700">Packed words</text><polyline points="62.0,311.0 111.4,293.77 160.8,273.67 210.2,256.44 259.6,239.21 309.0,216.24 358.4,190.4 407.8,173.17 457.2,158.81 506.6,144.46 556.0,130.1" fill="none" stroke="#ae451b" stroke-width="3" stroke-linejoin="round"/><circle cx="62.0" cy="311.0" r="3.6" fill="#ae451b"/><circle cx="111.4" cy="293.77" r="3.6" fill="#ae451b"/><circle cx="160.8" cy="273.67" r="3.6" fill="#ae451b"/><circle cx="210.2" cy="256.44" r="3.6" fill="#ae451b"/><circle cx="259.6" cy="239.21" r="3.6" fill="#ae451b"/><circle cx="309.0" cy="216.24" r="3.6" fill="#ae451b"/><circle cx="358.4" cy="190.4" r="3.6" fill="#ae451b"/><circle cx="407.8" cy="173.17" r="3.6" fill="#ae451b"/><circle cx="457.2" cy="158.81" r="3.6" fill="#ae451b"/><circle cx="506.6" cy="144.46" r="3.6" fill="#ae451b"/><circle cx="556.0" cy="130.1" r="3.6" fill="#ae451b"/><text x="568.0" y="135.1" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#ae451b" font-weight="700">63</text><line x1="269" y1="80" x2="289" y2="80" stroke="#ae451b" stroke-width="3" stroke-linecap="round"/><text x="297" y="85" text-anchor="start" font-family="Arial,sans-serif" font-size="14" fill="#ae451b" font-weight="700">Effect + index</text><text x="310" y="364" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#516b68" font-weight="700">Effective calls</text></svg></figure></div>
+    <div class="panel gap">
+      <div id="scope">
+        <div class="flex">
+          <label class="control">Rank<select id="costRank"><option>2</option><option selected>4</option><option>6</option></select></label>
+          <label class="control">Calls<input type="range" min="0" max="10" id="length" value="8"><output id="len" for="length">8</output></label>
+        </div>
+        <div class="flex"><button id="four">4 × 8</button><button id="six">6 × 10</button></div>
+      </div>
+      <div class="two gap">
+        <div>
+          <div class="row"><span>Effective words</span><strong id="words"></strong></div>
+          <div class="row"><span>Complete effects</span><strong id="effects"></strong></div>
+          <div class="row"><span>Largest fibre</span><strong id="max_fibre"></strong></div>
+          <div class="row"><span>Peak index through this duration</span><strong id="peak"></strong></div>
+        </div>
+        <div>
+          <div id="bars"></div>
+          <p class="note">Bars use the same 0–64 bit scale. “Split” adds the effect address to the most expensive added field. “Packed” ranks all complete words together.</p>
+        </div>
+      </div>
+      <p id="difference" class="callout gap"></p>
+      <details><summary>Exact source data and accounting</summary>
+        <p>At a known layer the program already knows the duration. For variable lengths 0–10 a separate duration field takes four bits, or allocate a single disjoint range per layer. Reversal here recovers the supplied actor from the record. It needs no second actor log. A compiled inverse on the occupied image and a physically reversible implementation of every gate have different requirements.</p>
+        <p class="note">The rank-six counts come from the supplied enumeration. This explorer does not compile its transitions. The plots use exact bit lengths, with counts stored as decimal integers. The table shows the chosen rank.</p>
+        <div class="scroll gap" tabindex="0"><table><thead><tr><th>Calls</th><th>Effects</th><th>Words</th><th>Max fibre</th><th>Index</th><th>Packed</th><th>Split</th></tr></thead><tbody id="data"></tbody></table></div>
+        <button id="csv" class="gap">Download all 33 rows</button>
+      </details>
+    </div>
+  </section>
+  <section id="receipts">
+    <div class="eyebrow">05 / Measured native operations</div>
+    <h2>What crossed the wire?</h2>
+    <p class="lead">Step through actual evaluator receipts. These modules receive only the effect key, the ordinal and a fresh actor on a push. Pop has no actor input. The public phase chooses a preinstalled circuit. Each selector changes which recorded test you inspect.</p>
+    <div class="panel">
+      <div class="flex">
+        <label class="control">Run<select id="bankN"><option value="4">Rank 4 · full sequence</option><option value="6">Rank 6 · final step</option></select></label>
+        <label class="control">History<select id="sample"></select></label>
+        <label class="control">Direction<select id="direction"><option value="push">Append</option><option value="pop">Undo</option></select></label>
+        <label class="control">Call<input id="stage" type="range" min="1" max="8" value="8"><output id="stageNum" for="stage"></output></label>
+      </div>
+      <div class="two gap">
+        <div>
+          <div class="row"><span>Input key</span><strong id="rxKey"></strong></div>
+          <div class="row"><span>Input ordinal</span><strong id="rxJ"></strong></div>
+          <div class="row"><span id="rxActName">Actor</span><strong id="rxAct"></strong></div>
+          <div class="row"><span>Output key</span><strong id="txKey"></strong></div>
+          <div class="row"><span>Output ordinal</span><strong id="txJ"></strong></div>
+          <div class="row"><span>Surviving starts</span><strong id="survivors" style="max-width:62%;overflow-wrap:anywhere"></strong></div>
+          <div class="row"><span>XOR displacement</span><strong id="disp"></strong></div>
+        </div>
+        <div>
+          <p class="callout" id="wireComment"></p>
+          <div class="row"><span>Shared change gates</span><strong id="changes"></strong></div>
+          <div class="row"><span>Shared other gates</span><strong id="others"></strong></div>
+          <p class="note gap">Source SHA-256</p><code id="wireDigest" style="overflow-wrap:anywhere"></code>
+        </div>
+      </div>
+    </div>
+    <p class="note gap">Rank four runs all eight phases. At rank six the declared final map sends only 1 to 4. Its circuit covers all 528 admissible incoming blocks. These four replay samples are taken after selecting an ordinal and using the native inverse. The unrestricted ten-call rank-six controller runs in Rust.</p>
+    <h3>Keep the feedback controller live</h3>
+    <p class="note">One record is frozen while the controller acts. Two readers access either that common record or two independent records of the same effect. The exact minima include all 47,278,194,688 live feedback codes. Receipts and the known input remain separate.</p>
+    <div class="scroll gap"><table><thead><tr><th>Fibre</th><th>Ports</th><th>35 sweeps</th><th>Exact bits</th><th>Joint codes</th></tr></thead><tbody id="multiply"></tbody></table></div>
+  </section>
+</main>
+<footer>Obelisk · 07 · All demonstrations run offline <a href="#top">Back to top ↑</a></footer>
+<dialog id="large" aria-label="Expanded diagram"><div class="row"><span>Scroll to inspect the diagram</span><button id="close">Close ×</button></div><div id="zoom" tabindex="0"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(id,v)=>{$(id).textContent=v};
+const put=(id,v)=>{$(id).innerHTML=v};
+const on=(id,f,event='click')=>$(id).addEventListener(event,f);
+const value=id=>$(id).value;
+const number=v=>BigInt(v).toLocaleString('en-US');
+const calls=word=>word.join(' · ')||'Empty';
+const bits=n=>BigInt(n)===1n?0:(BigInt(n)-1n).toString(2).length;
+const cost=n=>n+' bit'+(n===1?'':'s');
+const bin=(n,k)=>n.toString(2).padStart(k,'0');
+const tableRow=(items,cls='')=>'<tr class="'+cls+'">'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const stats=[{"rank":2,"t":0,"effects":"1","words":"1","max_fibre":"1","bits":0,"flat_bits":0,"effect_bits":0,"split_bits":0,"exec_bits":0},{"rank":2,"t":1,"effects":"3","words":"3","max_fibre":"1","bits":0,"flat_bits":2,"effect_bits":2,"split_bits":2,"exec_bits":0},{"rank":2,"t":2,"effects":"9","words":"9","max_fibre":"1","bits":0,"flat_bits":4,"effect_bits":4,"split_bits":4,"exec_bits":0},{"rank":2,"t":3,"effects":"12","words":"21","max_fibre":"2","bits":1,"flat_bits":5,"effect_bits":4,"split_bits":5,"exec_bits":1},{"rank":2,"t":4,"effects":"12","words":"45","max_fibre":"5","bits":3,"flat_bits":6,"effect_bits":4,"split_bits":7,"exec_bits":3},{"rank":2,"t":5,"effects":"12","words":"93","max_fibre":"10","bits":4,"flat_bits":7,"effect_bits":4,"split_bits":8,"exec_bits":4},{"rank":2,"t":6,"effects":"12","words":"189","max_fibre":"21","bits":5,"flat_bits":8,"effect_bits":4,"split_bits":9,"exec_bits":5},{"rank":2,"t":7,"effects":"12","words":"381","max_fibre":"42","bits":6,"flat_bits":9,"effect_bits":4,"split_bits":10,"exec_bits":6},{"rank":2,"t":8,"effects":"12","words":"765","max_fibre":"85","bits":7,"flat_bits":10,"effect_bits":4,"split_bits":11,"exec_bits":7},{"rank":2,"t":9,"effects":"12","words":"1533","max_fibre":"170","bits":8,"flat_bits":11,"effect_bits":4,"split_bits":12,"exec_bits":8},{"rank":2,"t":10,"effects":"12","words":"3069","max_fibre":"341","bits":9,"flat_bits":12,"effect_bits":4,"split_bits":13,"exec_bits":9},{"rank":4,"t":0,"effects":"1","words":"1","max_fibre":"1","bits":0,"flat_bits":0,"effect_bits":0,"split_bits":0,"exec_bits":0},{"rank":4,"t":1,"effects":"15","words":"15","max_fibre":"1","bits":0,"flat_bits":4,"effect_bits":4,"split_bits":4,"exec_bits":0},{"rank":4,"t":2,"effects":"180","words":"225","max_fibre":"2","bits":1,"flat_bits":8,"effect_bits":8,"split_bits":9,"exec_bits":1},{"rank":4,"t":3,"effects":"870","words":"3165","max_fibre":"8","bits":3,"flat_bits":12,"effect_bits":10,"split_bits":13,"exec_bits":3},{"rank":4,"t":4,"effects":"1245","words":"39285","max_fibre":"128","bits":7,"flat_bits":16,"effect_bits":11,"split_bits":18,"exec_bits":7},{"rank":4,"t":5,"effects":"1260","words":"393765","max_fibre":"1536","bits":11,"flat_bits":19,"effect_bits":11,"split_bits":22,"exec_bits":11},{"rank":4,"t":6,"effects":"1260","words":"3521925","max_fibre":"14848","bits":14,"flat_bits":22,"effect_bits":11,"split_bits":25,"exec_bits":14},{"rank":4,"t":7,"effects":"1260","words":"29776965","max_fibre":"129024","bits":17,"flat_bits":25,"effect_bits":11,"split_bits":28,"exec_bits":17},{"rank":4,"t":8,"effects":"1260","words":"244857285","max_fibre":"1075200","bits":21,"flat_bits":28,"effect_bits":11,"split_bits":32,"exec_bits":21},{"rank":4,"t":9,"effects":"1260","words":"1985901765","max_fibre":"8773632","bits":24,"flat_bits":31,"effect_bits":11,"split_bits":35,"exec_bits":24},{"rank":4,"t":10,"effects":"1260","words":"15996349125","max_fibre":"70885376","bits":27,"flat_bits":34,"effect_bits":11,"split_bits":38,"exec_bits":27},{"rank":6,"t":0,"effects":"1","words":"1","max_fibre":"1","bits":0,"flat_bits":0,"effect_bits":0,"split_bits":0,"exec_bits":0},{"rank":6,"t":1,"effects":"63","words":"63","max_fibre":"1","bits":0,"flat_bits":6,"effect_bits":6,"split_bits":6,"exec_bits":0},{"rank":6,"t":2,"effects":"3024","words":"3969","max_fibre":"2","bits":1,"flat_bits":12,"effect_bits":12,"split_bits":13,"exec_bits":1},{"rank":6,"t":3,"effects":"57897","words":"246141","max_fibre":"8","bits":3,"flat_bits":18,"effect_bits":16,"split_bits":19,"exec_bits":3},{"rank":6,"t":4,"effects":"209412","words":"14792085","max_fibre":"128","bits":7,"flat_bits":24,"effect_bits":18,"split_bits":25,"exec_bits":7},{"rank":6,"t":5,"effects":"277830","words":"835083333","max_fibre":"12288","bits":14,"flat_bits":30,"effect_bits":19,"split_bits":33,"exec_bits":14},{"rank":6,"t":6,"effects":"283689","words":"41758151589","max_fibre":"5308416","bits":23,"flat_bits":36,"effect_bits":19,"split_bits":42,"exec_bits":23},{"rank":6,"t":7,"effects":"283752","words":"1698563484261","max_fibre":"327942144","bits":29,"flat_bits":41,"effect_bits":19,"split_bits":48,"exec_bits":29},{"rank":6,"t":8,"effects":"283752","words":"61359367698405","max_fibre":"13714587648","bits":34,"flat_bits":46,"effect_bits":19,"split_bits":53,"exec_bits":34},{"rank":6,"t":9,"effects":"283752","words":"2086284769678053","max_fibre":"496537436160","bits":39,"flat_bits":51,"effect_bits":19,"split_bits":58,"exec_bits":39},{"rank":6,"t":10,"effects":"283752","words":"68815588791879909","max_fibre":"16862860541952","bits":44,"flat_bits":56,"effect_bits":19,"split_bits":63,"exec_bits":44}];
+const row=(n,t)=>stats.find(r=>r.rank===n&&r.t===t);
+const H=10;
+function hit(x,a){
+ let b=a & (((x&5)<<1)|((x&10)>>1)),h=0;
+ for(;b;b&=b-1) h^=1;
+ return h;
+}
+function domain(d,n){
+ const out=[];
+ for(let i=1;i<(1<<n);i++)if((d>>i)&1)out.push(i);
+ return out;
+}
+function build(n){
+ const N=1<<n,key=(d,s)=>d*N+s,layers=[];
+ const node=(d,s)=>({d,s,count:0,base:0,out:[],incoming:[]});
+ let start=node(2**N-2,0); start.count=1;
+ let nodes=[start];
+ for(let t=0;t<=H;t++){
+   let size=0;
+   for(let e of nodes){e.base=size;size+=e.count}
+   layers.push({size,nodes});
+   if(t===H)break;
+   const next=new Map();
+   for(let a=1;a<N;a++)for(let e of nodes){
+     let d=0;
+     for(let x=1;x<N;x++)if((e.d>>x&1)&&hit(x^e.s,a))d|=1<<x;
+     if(d===0)continue;
+     const s=e.s^a,k=key(d,s);
+     if(!next.has(k))next.set(k,node(d,s));
+     const u=next.get(k),lo=u.count,hi=lo+e.count;
+     e.out[a]={u,lo};
+     u.incoming.push({lo,hi,e,a});
+     u.count=hi;
+   }
+   nodes=Array.from(next.values()).sort((x,y)=>key(x.d,x.s)-key(y.d,y.s));
+ }
+ return layers;
+}
+const machines={2:build(2),4:build(4)};
+function locate(arr,last,k){
+ let l=0,h=arr.length;
+ while(l<h){const m=(l+h)>>1;if(last(arr[m])<=k)l=m+1;else h=m}
+ return arr[l];
+}
+function unpack(x){
+ const layer=machines[x.n]?.[x.t];
+ if(!layer||!Number.isInteger(x.t)||!Number.isSafeInteger(x.z)||x.z<0||x.z>=layer.size)return null;
+ const e=locate(layer.nodes,u=>u.base+u.count,x.z);
+ return {e,j:x.z-e.base};
+}
+function append(x,a){
+ const u=unpack(x),entry=u?.e.out[a];
+ if(!Number.isInteger(a)||!entry)return null;
+ return {n:x.n,t:x.t+1,z:entry.u.base+entry.lo+u.j};
+}
+function undo(x){
+ const u=unpack(x);
+ if(!u||x.t===0)return null;
+ const b=locate(u.e.incoming,v=>v.hi,u.j);
+ return {a:b.a,x:{n:x.n,t:x.t-1,z:b.e.base+u.j-b.lo},b};
+}
+function decode(x){
+ const word=[];
+ while(x.t){const k=undo(x);word.push(k.a);x=k.x}
+ return word.reverse();
+}
+function loadWord(n,word){
+ return word.reduce(append,{n,t:0,z:0});
+}
+const choices={
+  2:[['Mixed triple · 112',[1,1,2]],['Same effect · 233',[2,3,3]],['Same middle · 123',[1,2,3]],['Constant · 111',[1,1,1]],['Largest fibre · 8 calls',null]],
+  4:[['Six spellings · 146',[1,4,6]],['Silent pair · 14',[1,4]],['Silent pair · 41',[4,1]],['Native schedule · 1258',[1,2,5,8]],['Largest fibre · 8 calls',null]]};
+let register;
+function load(){
+ const n=+value('rank'),word=choices[n][+value('example')][1];
+ if(word)register=loadWord(n,word);
+ else {
+    const e=machines[n][8].nodes.reduce((p,q)=>p.count>=q.count?p:q);
+    register={n,t:8,z:e.base+e.count-1};
+ }
+ show('The example loaded. Change the spelling, undo a call or supply another actor.');
+}
+function pickRank(){
+ put('example',choices[value('rank')].map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join(''));load();
+}
+
+function show(note){
+ const {n,t,z}=register,{e,j}=unpack(register),N=1<<n,layer=machines[n][t],b=undo(register)?.b;
+ const D=domain(e.d,n);
+ say('action',note);say('t',t);say('s',e.s);say('j',number(j)+' of 0…'+number(e.count-1));say('d','{'+D.join(', ')+'}');
+ say('packed',number(z));say('word',calls(decode(register)));
+ const tile=(n,title)=>'<div class="tile"><strong>'+n+'</strong><span>'+title+'</span></div>';
+ put('numRow',tile(number(e.count),'Spellings')+tile(bits(e.count),'Extra bits')+tile(bits(layer.size),'Packed bits'));
+ $('undo').disabled=!t;$('alternative').disabled=e.count<2;
+ $('directT').value=t;$('directZ').value=z;showLimit();
+ put('actors',Array.from({length:N-1},(_,i)=>'<button data-a="'+(i+1)+'" '+(e.out[i+1]?'':'disabled')+'>'+(i+1)+'</button>').join(''));
+ put('map',Array.from({length:N-1},(_,i)=>'<div class="'+(D.includes(i+1)?'ok':'')+'">'+(i+1)+'<br>'+(D.includes(i+1)?((i+1)^e.s):'–')+'</div>').join(''));
+ $('blockScroll').hidden=!t;
+ say('reason',!t?'The empty register has no incoming edge.':
+  'Index '+number(j)+' lies in actor '+b.a+'’s block. Subtract '+number(b.lo)+' to recover prior index '+number(j-b.lo)+'.');
+ put('rangeLine',e.incoming.map(v=>'<span class="'+(v===b?'active':'')+'" style="flex:'+v.e.count+' 1 0"></span>').join(''));
+ put('blocks',e.incoming.map((v,i)=>tableRow([v.a,'{'+domain(v.e.d,n).join(', ')+'}',v.e.s,number(v.lo),number(v.hi-1),number(v.e.count),
+ '<button class="mini" data-block="'+i+'">Load first</button>'],v===b?'active':'')).join(''));
+ const tr=$('blocks').querySelector('.active');
+ if(tr)$('blockScroll').scrollTop=tr.offsetTop-$('blocks').offsetTop-55;
+ say('obligation','At this duration, '+number(layer.size)+' words have '+number(layer.nodes.length)+' effects. The worst effect needs '+cost(row(n,t).bits)+' beyond the effect and duration. This effect needs '+cost(bits(e.count))+'.');
+}
+function showLimit(){
+ const t=$('directT').valueAsNumber,l=machines[register.n][t];
+ say('limit',l?'Admitted packed codes at that duration run from 0 to '+number(l.size-1)+'.':'Duration must be an integer from 0 through 10.');
+}
+on('directT',showLimit,'input');
+on('restore',()=>{
+ const x={n:register.n,t:$('directT').valueAsNumber,z:$('directZ').valueAsNumber};
+ if(!unpack(x)){say('action','Invalid duration or unused packed code. The register is unchanged.');return}
+ register=x;show('Loaded the register from its duration and packed value.');
+});
+on('load',load);on('rank',pickRank,'change');on('example',load,'change');
+on('reset',()=>{register={n:register.n,t:0,z:0};show('Start again. Every nonzero target is admitted.')});
+on('undo',()=>{const u=undo(register);if(!u)return;register=u.x;show('Removed actor '+u.a+'. The previous register came from the interval containing the old index.')});
+on('actors',ev=>{
+ const a=+ev.target.dataset.a;if(!a)return;
+ const x=append(register,a);if(!x)return;
+ const {j}=unpack(register),k=undo(x);
+ register=x;show('Appended '+a+'. New index = '+number(k.b.lo)+' + '+number(j)+' = '+number(unpack(x).j)+'.');
+});
+on('alternative',()=>{
+ const {e,j}=unpack(register);
+ register.z=e.base+(j+1)%e.count;
+ show('Another possible input with the same duration and complete effect. Only the index changed.');
+});
+on('blocks',ev=>{
+ const i=ev.target.dataset.block;if(i===undefined)return;
+ const {e}=unpack(register);register.z=e.base+e.incoming[+i].lo;
+ show('Loaded the first spelling in the chosen incoming block. This is a fresh input.');
+});
+pickRank();
+
+function nativeCode(u,v){
+ const r1=u,r2=1^r1,g=1^r2^v,r3=r2^g,h=1^r3;
+ return {r1,r2,g,r3,h};
+}
+function nativeBack(g,h){
+ const r3=h^1,r2=r3^g,r1=r2^1,third=g^r1;
+ return [1+2*r1,2,5+2*third,8];
+}
+function schedule(){
+ const u=+value('first'),v=+value('third'),{r1,r2,g,r3,h}=nativeCode(u,v);
+ const rec=nativeBack(g,h),{e}=unpack(loadWord(4,rec));
+ const states=['∅',String(r1),String(r2),''+g+r3,''+g+h];
+ put('steps',rec.map((a,i)=>tableRow([i+1,a,states[i],states[i+1]])).join(''));
+ say('nativeWord',calls(rec));say('gh',''+g+h);
+ say('nmap',domain(e.d,4).map(q=>q+'→'+(q^e.s)).join(', '));say('same',calls(nativeBack(g,h^1)));
+}
+on('first',schedule,'change');on('third',schedule,'change');
+on('both',()=>{for(let k of ['first','third'])$(k).value=1-Number(value(k));schedule()});schedule();
+
+const relations=[[0,3],[1,2],[0,1,2,3]];
+let mode=0,weights=[1,1,1,1];
+function updateLedger(){
+ const left=value('condL'),right=value('condR'),rows=relations[mode];
+ const kept=rows.filter(q=>(left==='*'||+left===(q>>1))&&(right==='*'||+right===(q&1)));
+ const mass=kept.reduce((a,q)=>a+weights[q],0),n=kept.length;
+ const support=Array.from(new Set(kept.map(q=>q&1))).sort();
+ say('count',n);say('mass',mass);say('parity',n%2);say('support','{'+support.join(', ')+'}');
+ say('force',!n?'Infeasible':support.length===1?'Forced to '+support[0]:'Both answers remain');
+ say('counter',!n?'This condition has no legal occurrence.':!mass?'The surviving rows have zero mass but remain possible.':support.length===2&&kept.some(q=>weights[q]===0)&&new Set(kept.filter(q=>weights[q]>0).map(q=>q&1)).size===1?'Only one answer has positive mass. The zero-weight witness still rules out Force.':support.length===2?'The retained left and right conditions still admit both answers.':'Every legal surviving row has the same right index.');
+ for(const q of rows){
+   $('pair'+q).classList.toggle('pass',kept.includes(q));
+   say('keep'+q,kept.includes(q)?'Yes':'No');
+ }
+}
+function renderPorts(){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ say('jointCost',cost(bits(relations[mode].length)));
+ say('decodeR',['R = L','R = 1 XOR L','Supply both'][mode]);
+ say('portDetail',['Only 00 and 11 occur. Store the left bit once. Both ends decode it unchanged.',
+    'Only 01 and 10 occur. Store the left bit once. Complement it to recover the right.',
+    'All four combinations are legal. Forgetting either bit merges two histories with different required answers.'][mode]);
+ const html=relations[mode].map((q,i)=>'<tr id="pair'+q+'"><td>'+bin(q,2)+'</td><td>'+bin(i,bits(relations[mode].length))+'</td><td>1</td><td><input type="number" aria-label="Mass of '+bin(q,2)+'" step="1" min="0" max="9" data-q="'+q+'" value="'+weights[q]+'"></td><td id="keep'+q+'"></td></tr>');
+ put('pairs',html.join(''));updateLedger();
+}
+on('portControls',ev=>{
+ if(ev.target.dataset.mode===undefined)return;
+ mode=+ev.target.dataset.mode;weights=[1,1,1,1];$('condL').value='*';$('condR').value='*';renderPorts();
+});
+on('zero',()=>{mode=2;weights=[4,0,1,1];$('condL').value='0';$('condR').value='*';renderPorts()});
+on('pairs',ev=>{
+ const node=ev.target,q=+node.dataset.q;
+ if(Number.isInteger(q)&&node.validity.valid&&node.value!==''){weights[q]=node.valueAsNumber;updateLedger()}
+},'input');
+on('pairs',ev=>{
+ const node=ev.target,q=+node.dataset.q;if(Number.isInteger(q))node.value=weights[q];
+},'change');
+for(const k of ['condL','condR'])on(k,updateLedger,'change');renderPorts();
+
+let edges=[1,1,1];
+function cycle(){
+ const labels=['AB','BC','CA'];
+ document.querySelectorAll('[data-edge]').forEach((b,i)=>{
+   b.setAttribute('aria-pressed',edges[i]===1);b.textContent=labels[i][0]+(edges[i]?' ≠ ':' = ')+labels[i][1];
+ });
+ const defect=edges.reduce((u,v)=>u^v),joint=[];
+ for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)
+   if((a^b)===edges[0]&&(b^c)===edges[1]&&(c^a)===edges[2])joint.push(''+a+b+c);
+ say('xor',defect);say('triples',joint.join(', ')||'∅');
+ $('repair').classList.toggle('warn',defect===1);
+ say('repair',defect?'No common carrier. The three equations would force 0 = 1. Changing any one edge is necessary and sufficient in this example.':
+   'A single shared bit suffices. Supply A, recover B using A B and then C using B C. The final relation agrees.');
+}
+on('triangleOps',ev=>{const i=ev.target.dataset.edge;if(i!==undefined){edges[+i]^=1;cycle()}});cycle();
+
+function scaling(){
+ const n=+value('costRank'),t=+value('length'),r=row(n,t);say('len',t);
+ for(const f of ['max_fibre','effects','words'])say(f,number(r[f]));
+ say('peak',cost(r.exec_bits));
+ put('bars',[['Index','bits'],['Effect','effect_bits'],['Split','split_bits'],['Packed','flat_bits']].map(([tag,k])=>
+ '<div><span>'+tag+'</span><div><i style="width:'+100*r[k]/64+'%"></i></div><strong>'+r[k]+'</strong></div>').join(''));
+ const all=stats.filter(u=>u.rank===n),total=all.filter(u=>u.t<=t).reduce((a,u)=>a+BigInt(u.words),0n);
+ say('difference','At duration '+t+', packing complete words saves '+cost(r.split_bits-r.flat_bits)+' over separate effect and index fields. Across all durations 0–'+t+', a single packed code for '+number(total)+' possible words takes '+cost(bits(total))+'.');
+ put('data',all.map(u=>tableRow([u.t,number(u.effects),number(u.words),number(u.max_fibre),u.bits,u.flat_bits,u.split_bits],u.t===t?'active':'')).join(''));
+}
+on('length',scaling,'input');on('costRank',scaling,'change');
+for(const [id,r,t] of [['four',4,8],['six',6,10]])on(id,()=>{$('costRank').value=r;$('length').value=t;scaling()});
+on('csv',()=>{
+ const keys=Object.keys(stats[0]),content=keys.join(',')+'\n'+stats.map(r=>keys.map(k=>r[k]).join(',')).join('\n')+'\n';
+ const url=URL.createObjectURL(new Blob([content],{type:'text/csv'})),a=document.createElement('a');
+ a.href=url;a.download='scaling.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+});
+scaling();
+for(const f of document.querySelectorAll('figure.plate')){
+ const svg=f.querySelector('svg');
+ f.setAttribute('role','button');
+ f.setAttribute('tabindex','0');
+ f.setAttribute('aria-label','Enlarge diagram. '+svg.getAttribute('aria-label'));
+ const enlarge=()=>{
+    $('zoom').replaceChildren(svg.cloneNode(true));$('large').showModal();$('zoom').scrollLeft=0;
+ };
+ f.addEventListener('click',enlarge);
+ f.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();enlarge()}});
+}
+on('close',()=>$('large').close());
+const bank={"wire":[{"phase":0,"op":"push","inputs":[[0,0,8],[0,0,1],[0,0,14],[0,0,1],[0,0,0]],"products":54,"xor":116,"bytes":5272,"body_sha":"c0d9dd3227ff0fa1e41138429880d953cb19add821f7ee1cab01bf37d50f59fd","receipt":"dcd4a3e54d6a99aca5ceefb791b217b3b3e6e0dd48bf78e9d4dae8bc3186e73d","rows":[[13,0,0,"61680",8,1],[12,0,0,"52428",1,1],[9,0,0,"42330",14,1],[12,0,0,"52428",1,1],[0,0,0,"4080",12,0]],"source":"07f0508855c9b43eaaf3ef6c6205a2fee553f9cb1fd9d9f3cb657367ecaddf94"},{"phase":1,"op":"push","inputs":[[13,0,6],[12,0,6],[9,0,11],[12,0,1],[0,0,0]],"products":711,"xor":1738,"bytes":75957,"body_sha":"4a560288728c4478e90feb430f330038532da2436f950191e4037cfceb8b6d33","receipt":"34288ba9201c4be89a6370a48d339dc7e7569ff2e3862c823853c66214ae4d1b","rows":[[160,0,0,"41040",14,1],[145,0,0,"34884",7,1],[137,0,0,"33810",5,1],[175,0,0,"52428",0,1],[0,0,0,"60",9,0]],"source":"16d00a75b1ec4d36f2b95e7c642fdcf3c2720d699c38eaee19f0c0916e51186d"},{"phase":2,"op":"push","inputs":[[160,0,3],[145,0,7],[137,0,6],[175,0,1],[0,0,0]],"products":5021,"xor":15979,"bytes":694095,"body_sha":"6a08bdc0b609fadfc2dee1ffa202e74944fc0c1fdd6fd24c62921b48e65de581","receipt":"085856e127d9c8779d7ad77544147830be1d43f720c879e9726d126d31e24d01","rows":[[733,0,0,"32784",13,1],[799,1,0,"34884",0,1],[729,2,0,"32784",3,1],[864,0,0,"52428",1,1],[0,0,0,"6",4,0]],"source":"4fe4b07e806b9dcf21b09998dc37d95579348fed8d9b97b6cde3f3037fe146b4"},{"phase":3,"op":"push","inputs":[[733,0,1],[799,1,7],[729,2,9],[864,0,1],[0,0,0]],"products":17070,"xor":68096,"bytes":2902577,"body_sha":"d08c240c1841aba937b7ca3844d8b616d88b0f9cfc715c4376197a46d559c65f","receipt":"895651d6a2ecf90337eabc5cbbd50cdcc244388ddcdd96a497af3c353aa275ff","rows":[[1062,0,0,"32768",12,1],[1171,4,0,"34884",7,1],[1060,78,0,"32768",10,1],[1239,0,0,"52428",0,1],[0,0,0,"2",2,0]],"source":"2c333c9db63d528111a106a1216f5268d584f5893fa4be25dd09a7a0f8a3bcdb"},{"phase":4,"op":"push","inputs":[[1062,0,1],[1171,4,7],[1060,78,8],[1239,0,1],[0,0,0]],"products":22513,"xor":99054,"bytes":4222386,"body_sha":"f1b9398c8f84351ad2109bebbb018857712b6481b8bdd6deaed1c0b52a7dc5cc","receipt":"3b18a71797a36a82aece4a0e8344ac26179f7c6d9ffc23c335e6a90fd255f80f","rows":[[1078,0,0,"32768",13,1],[1184,9,0,"34884",0,1],[1067,682,0,"32768",2,1],[1254,0,0,"52428",1,1],[0,0,0,"2",0,0]],"source":"d95d76b28379c150b0afd8a02f197d27b2142e8f82f869321e78587c884aa363"},{"phase":5,"op":"push","inputs":[[1078,0,1],[1184,9,7],[1067,682,14],[1254,0,1],[0,0,0]],"products":22798,"xor":110192,"bytes":4644616,"body_sha":"1159e6b3541aa3289fc2fab605b00054afc062bd75c258898cd45992ca560087","receipt":"894e1cfb1943d9bcb3b9b0db2a96414be7289b220bb8f9c35c8047e91819f2a5","rows":[[1077,0,0,"32768",12,1],[1186,20,0,"34884",7,1],[1077,13754,0,"32768",12,1],[1254,0,0,"52428",0,1],[0,0,0,"2",0,0]],"source":"a6ed6ac873ec494578c6a3c1e00776274b2b99aa42db9bd6d57f04490cc71786"},{"phase":6,"op":"push","inputs":[[1077,0,1],[1186,20,5],[1077,13754,14],[1254,0,1],[0,0,0]],"products":22857,"xor":119779,"bytes":5001727,"body_sha":"e10acae59422064c0c019c8c74005c382233531a553fda7cbdb14cbebf0d89e8","receipt":"25e718e936c1ff1a81ee5e45cf2b218acc39441d8b7c23c8bb00937ae37ff743","rows":[[1078,0,0,"32768",13,1],[1175,1931,0,"34816",2,1],[1067,106432,0,"32768",2,1],[1254,0,0,"52428",1,1],[0,0,0,"2",0,0]],"source":"6e176fca3e43fd7bc2006b2a037b72dce4a0761f06be58293ab56b56a9d658ac"},{"phase":7,"op":"push","inputs":[[1078,0,1],[1175,1931,14],[1067,106432,14],[1254,0,1],[0,0,0]],"products":22883,"xor":125803,"bytes":5232457,"body_sha":"2d6207e3c452e70f302e2d4fd6ffacf98c5fe6f69b4522aa4d175879f54104d6","receipt":"7a95bb3134cbf7a5aeb4815cd4562e3427190fe0e510304db61f889070ca8579","rows":[[1077,0,0,"32768",12,1],[1077,1075199,0,"32768",12,1],[1077,1048576,0,"32768",12,1],[1254,0,0,"52428",0,1],[0,0,0,"2",0,0]],"source":"86b41170047bec09cb575d8050bdbb0ef91dda1b265cff944117171ebedeecd5"},{"phase":7,"op":"pop","inputs":[[1077,0,0],[1077,1075199,0],[1077,1048576,0],[1254,0,0],[1077,1075200,0],[2047,0,0]],"products":30955,"xor":141267,"bytes":6153503,"body_sha":"75d7f434c97f4b25f6c6155eb66d66ba01eac42cd7beb35159d8cebaab4a9d54","receipt":"ce760a5bd2cc18668c5429be9456f2d29a9117a17e3998af29b303f8e3e348b7","rows":[[1078,0,1,"32768",13,1],[1175,1931,14,"34816",2,1],[1067,106432,14,"32768",2,1],[1254,0,1,"52428",1,1],[0,26624,0,"2",0,0],[0,0,0,"2",0,0]],"source":"afeb54e3bf825c6bf967b7d730c6bdb84ea685f9872e78283f8e5e94b30e2d66"},{"phase":6,"op":"pop","inputs":[[1078,0,0],[1175,1931,0],[1067,106432,0],[1254,0,0]],"products":27841,"xor":134660,"bytes":5785591,"body_sha":"322efab8d024fc18ff028d9d9f3bd59b116931cf6db3a5431ce7d54b1445a1ac","receipt":"4b99e0cd09203f325a0c3d19b784ff43299cb5456d38a2bc130f2cd55261e753","rows":[[1077,0,1,"32768",12,1],[1186,20,5,"34884",7,1],[1077,13754,14,"32768",12,1],[1254,0,1,"52428",0,1]],"source":"871d85adb37a44396c8ef1f8c85da08a534f7202a0fbb56f655672cd45b0c37c"},{"phase":5,"op":"pop","inputs":[[1077,0,0],[1186,20,0],[1077,13754,0],[1254,0,0]],"products":24851,"xor":126228,"bytes":5351585,"body_sha":"931ab99715a16c98fc55daee43ebf3a1bce56a8ec0f36d07fa1c33cad06ea156","receipt":"cb7e546a968f8ee6f53962cdbff6c1a7a57585629be68d76782a03efdba6463f","rows":[[1078,0,1,"32768",13,1],[1184,9,7,"34884",0,1],[1067,682,14,"32768",2,1],[1254,0,1,"52428",1,1]],"source":"afea3406436c08cfaed69e1484cee98666c75a51454b05c44f9b4432508f1c8a"},{"phase":4,"op":"pop","inputs":[[1078,0,0],[1184,9,0],[1067,682,0],[1254,0,0]],"products":22920,"xor":111955,"bytes":4742058,"body_sha":"024200a3aedf62482fcc15a0a173c6588d0d38395cb56a0a4da4adf9966d33f9","receipt":"c3514ceadc105f79e5b496b87c6d773ad087288f818371205e802aca760e2036","rows":[[1062,0,1,"32768",12,1],[1171,4,7,"34884",7,1],[1060,78,8,"32768",10,1],[1239,0,1,"52428",0,1]],"source":"f238f891a998890a1dab806211eb9ce3acb3f0fb68629b32b569ce06620c68a5"},{"phase":3,"op":"pop","inputs":[[1062,0,0],[1171,4,0],[1060,78,0],[1239,0,0]],"products":16377,"xor":72951,"bytes":3056633,"body_sha":"0ce72ec3b38bdfc7a0d7cebac0ad321dd51f73d5f0b1e65c35fe843e21d53889","receipt":"11783b86472e80c038f277a2e0b6eaef8746324c253269a0ecb39e712ea6d45b","rows":[[733,0,1,"32784",13,1],[799,1,7,"34884",0,1],[729,2,9,"32784",3,1],[864,0,1,"52428",1,1]],"source":"f47745b9ba8021dca775c78e2faffac0b0fa35a6df713527215d8b802e14f1d2"},{"phase":2,"op":"pop","inputs":[[733,0,0],[799,1,0],[729,2,0],[864,0,0]],"products":4865,"xor":14462,"bytes":633846,"body_sha":"e81d43ee5317bb2ec12539ea3167dd3385196355cd62c4cecda0b0ad5598b670","receipt":"8f4268059c9c9d5f5a59c25f6bdb6087018c146c80a39f0c9defeb7d9a8cbf99","rows":[[160,0,3,"41040",14,1],[145,0,7,"34884",7,1],[137,0,6,"33810",5,1],[175,0,1,"52428",0,1]],"source":"c0410187318a7766506e24ec36a6e2f5d3f759fe3baa14f6c1b8608e55084688"},{"phase":1,"op":"pop","inputs":[[160,0,0],[145,0,0],[137,0,0],[175,0,0]],"products":684,"xor":980,"bytes":50458,"body_sha":"08947837db5052568083036aa9d386f5d229f3be559b58343e861a928ae85cd2","receipt":"7ca7d4e00f5bdad4d839fde92b4ed34ca74f09e0c0432008338f02dbec59ed18","rows":[[13,0,6,"61680",8,1],[12,0,6,"52428",1,1],[9,0,11,"42330",14,1],[12,0,1,"52428",1,1]],"source":"c9cfccb90e30df6faa4fb896962bf3a0b1a1f77ccfbd944ba7c6d3b87b6cec74"},{"phase":0,"op":"pop","inputs":[[13,0,0],[12,0,0],[9,0,0],[12,0,0]],"products":27,"xor":39,"bytes":2295,"body_sha":"2c5c9554277d68396fe1abd1bb5f18d62a0f73acded453182b0aac04091da5b1","receipt":"8fd1ec8096a11fbe4bf1ef3a120c4ffdaac5fb5caf832db9c73d35e1ca55dca2","rows":[[0,0,8,"65534",0,1],[0,0,1,"65534",0,1],[0,0,14,"65534",0,1],[0,0,1,"65534",0,1]],"source":"a3e60d31e27d732ab77e5ed16617d4eb69927afc2769bf0ca588f664ab7ee44e"}],"six":[{"op":"pop","inputs":[[0,0,0],[0,8431430270976,0],[0,8796093022208,0],[0,16862860541951,0],[0,16862860541952,0],[0,17592186044415,0]],"products":16199,"xor":15777,"bytes":1094713,"receipt":"4fee4cad035f3d92c836c12d4ed24594efc1fa4e3e4f5645701231f30f3d5f9d","rows":[[5,0,8,"2",13,1],[288,1062706176,45,"17179869186",40,1],[7,347396243456,10,"2",15,1],[449,2019717503,63,"18014398509481986",58,1],[0,370186125312,0,"2",8,0],[0,549755813887,0,"2",8,0]],"source":"6ec4f0ad68d4e76c4aeb49b48ebb939a2ac5b57ec1041afaae6cef59f67f45c0"},{"op":"push","inputs":[[5,0,8],[288,1062706176,45],[7,347396243456,10],[449,2019717503,63],[5,0,0]],"products":2918,"xor":6096,"bytes":289147,"receipt":"c7882d18ff9b326b2bec68f08a0c7151578bda920b3b9f8b3993030e4270317a","rows":[[0,0,0,"2",5,1],[0,8431430270976,0,"2",5,1],[0,8796093022208,0,"2",5,1],[0,16862860541951,0,"2",5,1],[0,0,0,"2",5,0]],"source":"023bc179c3ecf24a4647e05dd3c839c55b59d953afdb5046fc84be9f16200957"}],"product":[{"after35":[37,38],"bits":37,"label":"plane","slots":"94556389376","strategy":"diagonal","trials":648},{"after35":[38,39],"bits":38,"label":"plane","slots":"189112778752","strategy":"independent","trials":648},{"after35":[56,57],"bits":56,"label":"four","slots":"50833514928537600","strategy":"diagonal","trials":648},{"after35":[76,77],"bits":76,"label":"four","slots":"54656195251163627520000","strategy":"independent","trials":648},{"after35":[79,81],"bits":80,"label":"six","slots":"797245603698999847550976","strategy":"diagonal","trials":648},{"after35":[123,125],"bits":124,"label":"six","slots":"13443841432860565985153816531306545152","strategy":"independent","trials":648}],"pair":[["1100",[2,3,1],[2,3,1],1],["1101",[2,3,1],[1,3,2],0],["1011",[2,3,3],[2,3,3],1],["1010",[2,3,3],[1,1,2],0],["0011",[2,2,2],[2,2,2],1],["0111",[2,2,1],[2,2,1],1],["0110",[2,2,1],[1,3,3],0],["1001",[1,1,2],[2,3,3],0],["1000",[1,1,2],[1,1,2],1],["0000",[1,1,1],[1,1,1],1],["0101",[1,3,3],[2,2,1],0],["0100",[1,3,3],[1,3,3],1],["1110",[1,3,2],[2,3,1],0],["1111",[1,3,2],[1,3,2],1]]};
+function samples(){
+ const big=value('bankN')==='6';
+ const a=big?['0','8,431,430,270,976','8,796,093,022,208','16,862,860,541,951']:['0','1,075,199','1,048,576','Repeat actor 1'];
+ put('sample',a.map((v,i)=>'<option value="'+i+'">'+(i===3&&!big?v:'Terminal '+v)+'</option>').join(''));
+ $('stage').disabled=big;
+ $('sample').value=big?'3':'1';showBank();
+}
+function showBank(){
+ const big=value('bankN')==='6',back=value('direction')==='pop',i=+value('sample'),t=big?10:+value('stage');
+ const z=big?bank.six[back?0:1]:bank.wire[back?16-t:t-1],u=z.inputs[i],v=z.rows[i];
+ say('stageNum',t);say('rxKey',u[0]);say('rxJ',number(u[1]));say('rxActName',back?'Recovered actor':'Supplied actor');say('rxAct',back?v[2]:u[2]);
+ say('txKey',v[0]);say('txJ',number(v[1]));say('survivors',Array.from({length:big?64:16},(_,x)=>x).filter(x=>BigInt(v[3])>>BigInt(x)&1n).join(', '));say('disp',v[4]);
+ say('wireComment',big?'The target effect is fixed by this socket. No target address bits are needed. The predecessor key names one of 528 possible effects.':'At call eight the first three histories have key 1077. Two ordinals lie above the 20-bit limit. The last actor comes back from the block containing the ordinal.');
+ say('changes',number(z.products));say('others',number(z.xor));say('wireDigest',z.source)
+}
+on('bankN',samples,'change');for(const id of ['sample','direction','stage'])on(id,showBank,'input');samples();
+put('multiply',bank.product.map(z=>tableRow([z.label,z.strategy,z.after35.join('–'),z.bits,number(z.slots)])).join(''));
+put('pairCode',bank.pair.map(([bits],i)=>'<option value="'+i+'">'+bits+'</option>').join(''));
+function decodePair(){
+ const [bits,l,r,d]=bank.pair[+value('pairCode')];
+ say('pairLeft',calls(l));say('pairRight',calls(r));say('alignment',d?'Diagonal pair. A guaranteed common history needs three bits.':'Different histories. Sharing the effect saves two bits, but both final tags are needed.');
+}
+on('pairCode',decodePair,'change');$('pairCode').value='1';decodePair();
+</script>
+</body>
+</html>
