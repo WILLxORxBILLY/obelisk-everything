@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`a5174ad0…`). It was written at Billy's "Force the crowd".
+- The report matches the sha256 the Ellis session gave (`e7e6c7fa…`), after `checks/ellis/computed/fix_crowd.pl` (read first) was run here on `a5174ad0…`; the result matches. It was written at Billy's "Force the crowd".
 - Lean: `checks/EllisCrowd.lean` (the report's `Crowd.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortieth/` holds `K1_same_clock.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/two.lean` (read first) was run here; with 0 extra items it gave 0.93, 0.96, 10.8, 10.8 as reported (the other two sets were still running when this note was written).
@@ -79,7 +79,7 @@ That a crowd is like a mass is a guess of mine. But no other likeness would help
 
 ## 5. What would have to be supplied
 
-A law that reads a third thing. The nearest one I see: not each *act* is as likely as any other, but each *thing*. First a thing is picked, all alike, and then one of its acts. In a crowd a thing then has many acts to choose from, and its own partner's turn comes less often. So a clock that keeps to itself would run slower there. That is the right way round. But an open line would hardly change, so not all clocks would slow alike. [Mine, by hand; not worked out]
+A law that reads a third thing. The nearest one I see: not each *act* is as likely as any other, but each *thing*. First a thing is picked, all alike, and then one of its acts. In a crowd a thing then has many acts to choose from, and its own partner's turn comes less often. So a clock that keeps to itself would run slower there. That is the right way round. But an open line would hardly change, so not all clocks would slow alike. [Mine, by hand; not worked out] (`THIRD.md`: this law reads by comparing, and so it cannot slow all clocks alike. The least I find is one that reads how many things are near.)
 
 This is outside the bare register. How likely two things are compared would then depend on how many others there are.
 
@@ -87,7 +87,7 @@ This is outside the bare register. How likely two things are compared would then
 
 ## 6. The next reduction
 
-**What is the least that a law must read of a third thing, so that every clock slows near a crowd, and all alike?** This is a question about a formulation, and not about the bare register. Its answer would say what gravity costs.
+**What is the least that a law must read of a third thing, so that every clock slows near a crowd, and all alike?** This is a question about a formulation, and not about the bare register. Its answer would say what gravity costs. It is answered in `THIRD.md`.
 
 ## 7. How it was checked
 
