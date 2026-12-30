@@ -2705,6 +2705,9 @@ at p = 5 and p = 7.
   - First 52 short lists: no partner (all proved partner-free by HiGHS).
 - The doubled and tripled known short lists (26d): 80 of 128 cases done, 72 proved partner-free,
   8 undecided, none found.
+- The 7-adic central test at precision 343 (`b16_local7c.py`, ranges tightened) cannot even settle
+  the proved-forced lengths 8 and 20: the solver ends undecided (`b16_local7c_K3_validate.out`). So
+  this tool is not usable at that precision, and no 7-adic claim rests on it.
 
 ## 29. A complete written proof that 27 is forced at p = 7 (`b16_m27.py`)
 
