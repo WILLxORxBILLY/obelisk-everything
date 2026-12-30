@@ -7,7 +7,7 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 root = Path(__file__).resolve().parent
 study = root.parent.parent
-samples = ('Quartet', 'Selector')
+samples = ('Quartet', 'Selector', 'Occupied')
 
 
 def bit(x):
@@ -124,13 +124,34 @@ def short_gate():
     print('16 first cuts, 256 local cut pairs, no affine first cut determines the displacement')
 
 
+def occupied(native):
+    cols={}
+    for j in range(8):
+        x=(j&1)*e^(j>>1&1)*f^(j>>2)*d^h
+        u=a^turn(x,a)
+        v=turn(u,c)^turn(u^d,c)
+        y=x^v
+        w=turn(c,u)^turn(c^d,u)
+        assert v==((j&3)==3)*d
+        if native is not None:
+            for label,data in zip("xuvyr",[x,u,v,y,w]):
+                assert native[label+str(j)]['coord']==data
+        for prefix,t in [('i',x),('o',y)]:
+            for name,r in zip('abcdez',[e,a,f,c,d,h]):
+                cols.setdefault(prefix+name,[]).append(B(r,t))
+        for name,t in [('zero',0),('changebit',int(j&3==3)),('failbit',B(f,w))]:
+            cols.setdefault(name,[]).append(t)
+    print("Occupied targets pass with reversed actor roles")
+    return cols
+
 def replay(native=None):
     tables = dict(Quartet=quartet(), Selector=local(None if native is None else native['Selector']))
+    tables['Occupied']=occupied(None if native is None else native['Occupied'])
     if native is not None:
         for name,cols in tables.items():
             for key,expected in cols.items():
                 assert native[name][key] == expected, (name,key)
-        print('Every native read and all 16 gate intermediates match')
+        print('Every native read and all 16 silent intermediates and 40 occupied cases or intermediates match')
     test_silence()
     short_gate()
     print('PASS')
