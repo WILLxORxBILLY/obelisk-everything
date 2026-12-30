@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>The signed carrier • Obelisk 20</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+
+.spark{background:#f6f8f5;border-radius:6px;margin:12px 0}
+.panel h3,.pair h3{margin-top:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.wide{width:100%}
+.wide input{width:100%}
+b{font-variant-numeric:tabular-nums}
+.led{display:inline-block;background:#dbece7;color:var(--teal);font-weight:650;border-radius:3px;padding:3px 8px;margin:3px}
+.graph{min-width:0;overflow-x:auto}
+.graph svg{min-width:645px}
+#chart{max-height:315px}
+#route{font-variant-numeric:tabular-nums}
+details[open] summary{margin-bottom:16px}
+label:has(select){max-width:100%}
+</style>
+<header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; • &nbsp; Report 20</small>
+<h1>Can the signed return run?</h1>
+<p>One point on the cone admits three different experiments. Follow the sign from the hidden plane to a reversible switch, then see what a measurement costs.</p></div></header>
+<nav><div><a href="#point">Geometry</a><a href="#carrier">Dimension</a><a href="#motion">Rotation</a><a href="#actor">Actuator</a><a href="#port">Receipts</a><a href="#phases">Waiting</a><a href="#prior">Earlier atlas</a></div></nav>
+<main>
+<section id="point"><small>01 &nbsp; / &nbsp; Observation</small><h2>One crossing, three observations</h2>
+<p>Keep all 4,382 raw words. Each early word has mass one and each flat has mass 512 before normalization. H counts independent uniform copies. The repairs regroup words. Select an observation to compare its actual hidden diagonal with the requested one.</p>
+<div class="controls"><label>Observation<select id="obs"><option value="original">Original counted names</option><option value="H1" selected>Repair · H = 1</option><option value="H13">Repair · H = 13</option></select></label><label>Compare measured lag <span id="lt"></span><input type="range" min="0" max="16" value="2" id="lag"></label></div>
+<div class="pair"><div><h3>Meridian &nbsp; • &nbsp; equal-area wall</h3><svg id="chart" viewBox="0 0 410 292" role="img" aria-label="Meridian of the sphere, cylinder, and counted crossing"></svg><div class="note">d = 6/7 &nbsp; · &nbsp; h = 1/7 &nbsp; · &nbsp; s = 2/√147<br>64U = 3t² &nbsp; · &nbsp; U = 4/147 &nbsp; · &nbsp; t = 16/21</div></div>
+<div><h3>The hidden plane</h3><div id="diagonal"></div><div class="note">C measures only at the end. F measures initially and every tick. G correlates the initial and last sign on that second schedule. The same name law is used in both.</div><div id="reads"></div></div></div>
+<div id="entropy" class="result"></div>
+<details><summary>View plate 1 · Geometry and defect weights</summary>@1@</details></section>
+
+<section id="carrier"><small>02 &nbsp; / &nbsp; The price of reuse</small><h2>How large must the carrier be?</h2>
+<p>The minimum below allows any deterministic partition with H uniform copies. It requires literal compression and closure under both reflections from the constant vector. The periodic approximation keeps the scalar crossing but drops the diagonal demand.</p>
+<div class="panel"><label class="wide">Copies H = <span id="hc"></span><input id="h" type="range" min="1" max="17" value="1"></label>
+<div id="dim"></div><div class="spark" id="stairs"></div><div id="recurrence"></div></div>
+<details><summary>View plate 2 · Arithmetic and recurrence</summary>@2@</details></section>
+
+<section id="motion"><small>03 &nbsp; / &nbsp; Unitary evolution</small><h2>Keep the phase or project again</h2>
+<p>Here the two orthogonal reflections and the Born measurement are supplied. Select an actual mixed row. The arrow starts on its normalized record indicator. The dashed axis is the positive sign eigenvector.</p>
+<div class="controls"><label>Mixed row<select id="block"><option>Original · 0</option><option>H = 1 · A · 15/17</option><option selected>H = 1 · B · 29/35</option><option>H = 13 · 6/7</option></select></label>
+<label>Tick <span id="tick"></span><input type="range" min="0" max="64" value="3" id="n"></label><button id="step">Next tick</button><button id="back">Reset</button></div>
+<div class="pair"><div><h3>Coherent state &nbsp; • &nbsp; Q = JT</h3><svg viewBox="0 0 400 322" id="wheel" role="img" aria-label="Rotation in record and hidden coordinates"></svg><div id="angle" class="note"></div></div>
+<div><h3>Terminal mean of the sign</h3><svg id="signals" viewBox="0 0 420 205" role="img" aria-label="Terminal and measured signed trajectories"></svg><div id="numbers"></div>
+<details><summary>Exact fractions</summary><div id="fractions" class="note"></div></details></div></div>
+<div class="result" id="pow"></div>
+<details><summary>View plate 3 · Separate repetition experiments</summary>@3@</details></section>
+
+<section id="actor"><small>04 &nbsp; / &nbsp; Raw intervention</small><h2>What can a leaf actually change?</h2>
+<p>Each step is a reversible permutation of raw atoms, preserving the new label. Change the allowed control and the public read. Prediction always concerns the original sign X. Pair counts use actual word weights.</p>
+<div class="controls"><label>Controller<select id="mode"></select></label><label>Extra public read<select id="read"><option>Nothing</option><option>Did it turn?</option><option>Next sign only</option><option>Second sign</option></select></label></div>
+<div class="panel"><div class="graph"><svg id="network" viewBox="0 0 900 245" role="img" aria-label="Raw register, access, pulse and observer with reversible path"></svg></div><div id="route"></div><div id="loss" class="result"></div>
+<div id="edges" class="note"></div></div>
+<label class="wide">H = 1 · maximum old-address changes allowed <span id="bc"></span><input type="range" id="budget" min="0" max="892" value="414"></label><output id="bound"></output>
+<div class="panel" id="raw"><h3>One word &nbsp; / &nbsp; two actual switches</h3>
+<p class="note">Select an early word by j and sign. The controls above determine the permutation. Displayed raw bits are private, printed here for inspection. The 286 flats always hold.</p>
+<div class="controls"><label>Index j = <span id="address"></span><input type="range" id="j" min="0" max="2047" value="578"></label><label>Sign<select id="neg"><option>Positive</option><option selected>Negative</option></select></label><label>Copy <span id="copyval"></span><input id="copy" type="range" min="0" max="12" value="6"></label></div>
+<div id="trace"></div><table><thead><tr><th>Tick</th><th>Name</th><th>Rank</th><th>Raw bits, high first</th></tr></thead><tbody id="steps"></tbody></table><p class="note" id="observed"></p></div>
+<div class="panel"><h3>Compare whole sign paths</h3>
+<p>Use the same repaired bin and initial distribution. Compare the reference measured at every tick to the maximal matched switch run with fresh δ-slots. The controller above selects which repair is compared here. The curve uses a maximal switch for that repair.</p>
+<label>Horizon <span id="length"></span><input id="ticks" type="range" min="1" max="9" value="1"></label><div id="pathloss"></div><div id="limits" class="note"></div></div>
+<details><summary>View plates 4 and 8 · The binary frontier and actual paths</summary>@4@@8@</details></section>
+
+<section id="port"><small>05 &nbsp; / &nbsp; Receipts</small><h2>Who keeps the random choice?</h2>
+<p>Start with a known sign in the selected mixed row. On each measured tick the conditional probability of flipping is δ. One construction uses a supplied independent slot. Another must realize every schedule from one uniform private seed.</p>
+<div class="panel"><div class="controls"><label>Mixed row<select id="bin"><option>H = 1 · A</option><option>H = 1 · B</option><option>H = 13</option></select></label><label>Share of maximal constant-command mass<input id="extra" type="range" min="0" max="100" value="0"></label><label>Horizon N<input id="horizon" type="range" min="1" max="24" value="4"></label></div>
+<div id="slots"></div><div id="radix" class="result"></div><div id="seed"></div></div>
+<details><summary>View plate 5 · Memory and open commands</summary>@5@</details></section>
+
+<section id="phases"><small>06 &nbsp; / &nbsp; Independent unmarked arrivals</small><h2>How fast can a finite source approach the optimum?</h2>
+<p>Return to the eight original active names. Fair starting signs may depend on future names. The source probabilities are supplied, p = 3/620 for each active name, and we count every private phase governing generation. The information gap is in bits per start.</p>
+<div class="pair"><div><h3>Single tilted name</h3>
+<label class="wide">Absolute bias <span id="bias"></span><input id="target" type="range" min="0" max="49" value="39"></label><svg id="slope" viewBox="0 0 400 177" role="img" aria-label="Leading coefficient against bias"></svg>
+<div id="lead"></div><p class="note">This single-name calculation does not enforce a global crossing. The full eight-name witness does.</p></div>
+<div><h3>One source for all eight tilts</h3><div id="shares"></div><div id="joint"></div></div></div>
+<div class="result">The limiting coefficient multiplies h² in −log₂(excess bits). The unknown remainder is O(h) at fixed tilts. These curves give no finite-h accuracy guarantee. Rounding uses report 19 slopes at L = 8192.</div>
+<details><summary>View plates 6 and 7 · Resource law and independent rational tests</summary>@6@@7@</details></section>
+<section id="prior"><small>07 &nbsp; / &nbsp; The original seven-sphere</small><h2>Trace the earlier experiments</h2>
+<p>Explore the full sphere, the cone and cylinder, record weights, arrival paths and waiting kernels in the embedded report. Its own earlier atlas contains the 36-counter routing and four menus. Everything runs offline.</p>
+<details id="history"><summary>Open report 19 in this file</summary><iframe id="mount" title="Report 19 with report 18 inside"></iframe></details></section>
+<footer>Report 20 &nbsp; • &nbsp; Reference assignments from 8ec9bc91. All coherent operations, measurement laws and sources are labelled hypotheses. Decimal readouts are rounded. The linked experiments do not share an implicit clock.</footer></main>
+<script>
+"use strict";
+const D=@bank@, $=id=>document.getElementById(id), html=(k,v)=>$(k).innerHTML=v,
+q=t=>{let [x,y=1]=String(t).split('/');return Number(x)/Number(y)},val=k=>Number($(k).value),f=x=>x.toFixed(6),
+teal='#007468',blue='#3968b0',red='#b84228',steel='#47637a',ink='#112d40',light='#c7d8d5',
+line=(x,y,u,v,c=light,w=1,opt='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" ${opt}/>`,
+dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+label=(x,y,t,c=steel,pos='middle',sz=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="'+pos+'">'+t+'</text>',
+path=(pts,c,w=2)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" points="'+pts.map(z=>z.join(',')).join(' ')+'"/>',
+seq=n=>Array.from({length:n},(_,i)=>i),good=t=>'<span class="value">'+t+'</span>',
+track=(t,v,c,b=1)=>'<div class="track"><span>'+t+'</span><b style="width:'+Math.max(0,100*v/b)+'%;background:'+c+'"></b></div>';
+function obs(){
+ const k=$('obs').value,row=D.data[k],c=D.cap[k],n=val('lag'),lit=k!=='original';
+ const Y=x=>251-225*x,X=x=>45+x*225,s=2/Math.sqrt(147),d=6/7;
+ const y=seq(201).map(i=>i/200),v=x=>2*x*x/(1+Math.sqrt(1-3*x*x/16));
+ html('chart',line(45,26,45,251)+line(45,251,270,251)+line(270,26,270,251,blue,2)+path(y.map(t=>[X(Math.sqrt(1-t*t)),Y(t)]),teal,2.8)+path(y.filter(t=>v(t)<=1).map(t=>[X(Math.sqrt(Math.max(0,v(t)-t*t))),Y(t)]),red,3)+line(X(s),Y(d),270,Y(d),steel,1,'stroke-dasharray="4 3"')+dot(X(s),Y(d),red,6)+label(55,16,'Depth d')+label(154,45,'Counted',red)+label(282,107,'Cylinder',blue,'start')+label(222,155,'Sphere',teal,'end')+label(153,214,'Crossing',red)+line(65,194,118,209,red)+dot(X(Math.sqrt(.5)),Y(0),teal)+label(215,277,'Equilibrium',teal)+label(305,255,'s')+label(28,Y(d)+5,'6/7'));
+ html('lt',n);html('diagonal','<div class="big">Actual '+(lit?'−6/7':'0')+' &nbsp;·&nbsp; target −6/7</div><p class="'+(lit?'value':'bad')+'">'+(lit?'Literal compression':'Scalar agreement only')+' &nbsp;·&nbsp; first TV '+row.TV+'</p>');
+ html('reads',['C','F','G'].map(t=>'<div class="tile"><b>'+t+'('+n+')</b> &nbsp; '+f(q(c[t][n]))+'<br><small style="text-transform:none;letter-spacing:0">'+c[t][n]+'</small></div>').join(''));
+ html('entropy','Reachable from the constant <b>'+row.pointed+'</b> &nbsp; · &nbsp; named <b>'+row.named+'</b><br>Conditional '+f(row.C)+' bits &nbsp; · &nbsp; joint '+f(row.joint)+' bits &nbsp; · &nbsp; spectral g(4/√21) &nbsp; · &nbsp; axial g(6/7)');
+}
+function carrier(){
+ const h=val('h'),a=D.costs[h-1],r=D.periodic[h-1];html('hc',h);
+ html('dim','<span class="big">'+a.minimum+' real dimensions</span> &nbsp; '+(a.minimum===4?'All mixed means 6/7.':a.minimum===5?'Witness means 1/7, 159/161 and −1.':'Four fails divisibility. Neither tilt passes the integer test.'));
+ const bins=seq(17).map(i=>{let x=26+38*i,y=18+32*(6-D.costs[i].minimum),c=i===h-1?red:teal;return line(x,y,x,99,c,2)+dot(x,y,c,i===h-1?8:4)+label(x,120,i+1,c)});
+ html('stairs','<svg viewBox="0 0 660 135" aria-label="Minimum dimension for 1 to 17 labels">'+bins.join('')+'</svg>');
+ html('recurrence','At this H the best periodic approximation has a = <b>'+r.a+'</b>, leaving diagonal error <b>'+r.gap+'</b>. Every finite-order turn with rational masses misses by at least 5/14 at these coordinates.');
+}
+
+function rotate(){
+ const b=D.blocks[$('block').selectedIndex],m=q(b.m),n=val('n'),t=b.turns[n],a=Math.acos(m),V=x=>[199+124*Math.cos(x),158-124*Math.sin(x)];
+ html('tick',n);let p=V(-a*n);
+ html('wheel','<circle cx="199" cy="158" r="124" fill="#f0f6f3" stroke="'+teal+'"/>'+line(42,158,355,158)+line(199,18,199,298)+line(...V(a/2),...V(a/2+Math.PI),red,2,'stroke-dasharray="5 5"')+path(seq(Math.min(n,12)+1).map(j=>V(-a*(n-j))),blue,1.2)+line(199,158,...p,teal,4)+dot(...p,teal,7)+label(333,183,'e',ink)+label(176,29,'f',ink)+label(196,316,'Last 12 steps at most',steel));
+ html('angle','Clockwise turn ≈ '+(a*180/Math.PI).toFixed(3)+'° · '+(m?'No finite period':'Exact quarter-turn')+'<br>Signed estimator price '+b.signed+' · binary MSE '+b.mse);
+ const X=j=>20+6*j,Y=v=>92-74*v;
+ html('signals',line(20,92,404,92)+line(X(n),12,X(n),176,steel,1)+['coherent','read'].map((k,i)=>path(b.turns.map((u,j)=>[X(j),Y(q(u[k]))]),[teal,blue][i],1.7)+dot(X(n),Y(q(t[k])),[teal,blue][i])).join('')+label(11,21,1)+label(10,171,'−1')+[0,16,32,48,64].map(j=>label(X(j),196,j)).join(''));
+ html('numbers','<b style="color:'+teal+'">End only &nbsp; '+f(q(t.coherent))+'</b><br><b style="color:'+blue+'">Every tick &nbsp; '+f(q(t.read))+'</b><p>Return amplitude '+f(q(t.returning))+'<br>Probability of the record ray '+f(q(t.prob))+'</p>');
+ html('fractions',['coherent','read','returning','prob'].map(k=>'<p>'+k+' &nbsp; '+t[k]+'</p>').join(''));
+ html('pow','Separate experiment on a repaired plane. B<sup>'+n+'</sup> = (16/21)<sup>'+Math.floor(n/2)+'</sup> '+(n%2?'B':'I')+'. Unitary dimension for all projected powers through tick '+n+' is '+good(2*(n+1))+'.');
+ $('step').disabled=n===64;
+}
+const modes=['Hold','Address only','c₀','c₁','c₂','c₂ or z₈','Relabelled c₀','No label access','c₀ with label','Address + sign','Independent next sign','Independent next sign'];
+D.routes.forEach((r,i)=>$('mode').add(new Option('H = '+r.H+' · '+modes[i],i)));$('mode').value=5;
+function act(){
+ let i=val('mode'),r=D.routes[i],j=$('read').selectedIndex,L=r.loss[j],ok=L==='0';
+ let commands=[...new Set(Object.values(r.mixed).flatMap(a=>Object.keys(a.pairs)))].join(' / ')||'hold';
+ function box(x,y,w,t,u,c){
+ return '<rect x="'+x+'" y="'+y+'" rx="9" width="'+w+'" height="65" fill="#f5f8f6" stroke="'+c+'" stroke-width="1.6"/>'+label(x+w/2,y+27,t,c,'middle',17)+label(x+w/2,y+50,u,steel,'middle',14)}
+ function arrow(x,y,x2,y2,c){return line(x,y,x2,y2,c,2)+path([[x2-7,y2-6],[x2,y2],[x2-7,y2+6]],c,2)}
+ html('network',box(5,31,160,'Raw word','X, address, label',ink)+arrow(165,64,202,64,steel)+box(202,31,205,'Control read',modes[i],teal)+arrow(407,64,446,64,steel)+box(446,31,147,'Pulse',commands,teal)+arrow(593,64,635,64,steel)+box(635,31,220,'Reversible output','next sign Y, same bin',ink)+line(747,96,747,124,steel,2)+path([[747,124],[88,124],[88,96]],steel,1.5)+label(329,149,'Apply the same switch again to recover X',steel)+line(747,124,747,163,steel,2)+box(635,163,220,'Published',j===0?'bin only':j===1?'bin + pivot':j===2?'bin + Y':'bin + X',ok?teal:red)+label(13,202,ok?'Crossing preserved':'Crossing lost',ok?teal:red,'start',20));
+ html('route','<b>'+r.pairs.toLocaleString('en-US')+' pairs</b> &nbsp;·&nbsp; pivot probability '+r.pivot+' &nbsp;·&nbsp; binary MSE '+r.mse+'<br>'+Object.entries(r.mixed).map(([k,a])=>'<span class="led">'+k+' &nbsp; '+a.weights.join(' + ')+' units &nbsp; '+(Object.entries(a.pairs).map(([c,t])=>c+' × '+t).join(' / ')||'all hold')+'</span>').join(''));
+ html('loss','Prediction loss K = '+good(L)+'<br>Residual 64U′ − 3t′² = '+r.residual[j]+(ok?' · preserved':' · changed'));
+ html('edges',(r.mode==='aligned'?'Changed partition. 956 negative labels moved. ':'')+'Raw words stay private in the switch. If only the bin survives, recovery needs '+r.max_fibre+' receipt values. If the bin and the next sign survive, it needs '+r.max_signed_fibre+'.');
+ const b=val('budget'),count=657+Math.floor(b/2);html('bc',b);html('bound','Maximum '+good(count)+' pairs at this budget. The sharp construction uses '+2*(count-657)+' address changes and permits both c₂ and z₈.');
+}
+function trace(){
+ const i=val('mode'),r=D.trace.traces[i],j=val('j'),n=$('neg').selectedIndex,a=(r.H===13?val('copy'):0);
+ $('copy').disabled=r.H===1;html('copyval',a);html('address',j);
+ const u=j*2+n,code=r.actions.charCodeAt(a*4096+u)-65,k=code%5,bin=D.trace.bins[Math.floor(code/5)],v=u^(D.trace.xor[k]*2+(k>0?1:0));
+ html('trace','Bin '+good(bin)+' &nbsp;·&nbsp; command '+good(D.trace.commands[k])+' &nbsp;·&nbsp; '+(k>0?'sign changes':'holds'));
+ html('steps',[u,v,u].map((w,t)=>'<tr><td>'+t+'</td><td>'+(286+(w>>9))+'</td><td>'+(w%512)+'</td><td><code>'+D.trace.raw[w].toString(2).padStart(12,'0')+'</code></td></tr>').join(''));
+ html('observed','Public output &nbsp; '+bin+' '+['only',k?'and turn':'and hold',(v&1)?'and negative':'and positive',n?'and negative':'and positive'][$('read').selectedIndex]);
+ const z=D.path['H'+r.H],t=val('ticks'),e=z.matched[t-1];html('length',t);
+ html('pathloss','Joint TV &nbsp; '+good(e)+' ≈ '+f(q(e)));
+ html('limits','Sharp worst-horizon TV with fresh slots '+z.open+'. Limiting TV with any fixed finite deterministic source on these mixed bins, holding pure signs, '+z.closed+'.');
+}
+function port(){
+ const i=$('bin').selectedIndex,m=q(D.blocks[i+1].m),d=1-m*m,b=val('extra')*Math.min(d,1-d)/100,n=val('horizon'),k=[17,35,7][i];
+ html('slots',['Identity','Flip','Constant +','Constant −'].map((z,j)=>{let v=[1-d-b,d-b,b,b][j];return track(z+' '+v.toFixed(3),v,[teal,blue,red,red][j])}).join(''));
+ html('radix','The inverse knows the slot. With zero-mass commands disabled, minimum local receipt radix = '+good(b?2:1)+'. Fair stationary input uncertainty given slot and output = '+f(2*b)+' bits.');
+ html('seed','Private uniform seed through '+n+' ticks for this bin alone<br><b>'+k+'<sup>'+(2*n)+'</sup> = '+BigInt(k)**BigInt(2*n)+'</b><br>Common seed across all mixed rows of this repair &nbsp; '+(i===2?49:354025)+'<sup>'+n+'</sup>');
+}
+function wait(){
+ const W=D.wait,I=val('target'),A=W.curves[I],X=i=>30+350*i/49,Y=z=>142+13500*z;
+ html('bias',A.m.toFixed(3));
+ html('slope',line(30,142,380,142)+path(W.curves.map((r,i)=>[X(i),Y(r.log2_gap_per_h2)]),teal,3)+dot(X(I),Y(A.log2_gap_per_h2),red,6)+label(36,166,'0.005')+label(371,166,'0.25')+label(40,22,'−log₂ gap / h²',steel,'start'));
+ html('lead','Leading coefficient '+good((-A.log2_gap_per_h2).toFixed(9)));
+ html('shares',W.joint.phase_shares.map((s,i)=>track(i+' · '+(s*100).toFixed(2)+'%',s,blue,.31)).join(''));
+ html('joint','Address 0–7 in the report 18 witness<br>Joint coefficient '+good(-W.joint.log2_gap_per_H2)+'<details><summary>Held biases</summary>'+D.tilts.join(' &nbsp; ')+'</details>');
+}
+for(const [fn,ids] of [[obs,['obs','lag']],[carrier,['h']],[rotate,['block','n']],[act,['mode','read','budget']],[trace,["mode","read","j","copy","neg","ticks"]],[port,['bin','extra','horizon']],[wait,['target']]]){
+ for(const i of ids)$(i).addEventListener("input",fn);fn();
+}
+$('step').onclick=()=>{$('n').stepUp();rotate()};
+$('back').onclick=()=>{$('n').value=0;rotate()};
+$('history').ontoggle=()=>{if($('history').open&&!$('mount').srcdoc)$('mount').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></html>

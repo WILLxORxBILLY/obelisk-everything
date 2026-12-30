@@ -123,7 +123,9 @@ def compose(out):
             return int(v[578] or not v[1024])
         return int(hidden)
 
+    traces=[]
     def process(H,mode):
+        packed=['?']*(4096*H)
         aligned=mode=='aligned'
         weighted,atoms,grouped,transfers=Counter(),Counter(),Counter(),Counter()
         observations=defaultdict(set)
@@ -149,6 +151,8 @@ def compose(out):
                 if s['visible'][u]:actor='z8'
                 if s['hidden'][u]:actor={'c1':'c1','both':'c2','c2':'c2'}.get(mode,'c0')
                 if H==1 and mode=='independent' and actor=='c0':actor='c2'
+                offset=['hold','c0','c1','c2','z8'].index(actor)
+                packed[4096*a+2*j+n]=chr(65+offset+5*['A','B','hidden-'].index(R))
                 y=cmd[x][actor]
                 k,m=active[y]
                 assert (s['nextSign'][u],s['nextHigh'][u])==(m,k>>10)
@@ -217,6 +221,8 @@ def compose(out):
         if mode=='independent':
             row.update(flag_loss=str(flag_loss),sign_loss=str(sign_loss),changed_addresses=changes)
             print('Public pivot loss',flag_loss,'public next-sign loss',sign_loss,'changed addresses',changes)
+        assert '?' not in packed
+        traces.append(dict(H=H,mode=mode,actions=''.join(packed)))
         return row
 
     rows=[process(H,mode) for H,modes in [(1,['none','name','c0','c1','c2','both','aligned']),(13,['none','c0'])] for mode in modes]
@@ -265,6 +271,13 @@ def compose(out):
         assert sum(v for (P,N),v in edges.items() if P!=N)=={1:1423,13:12288}[H]
     path=root/'native.json'
     data=json.dumps(dict(rows=rows,fixed_odd=scores,readout=readout),sort_keys=True,indent=2)+'\n'
+    if '--write' in sys.argv[2:]:path.write_text(data)
+    assert path.read_text()==data
+    path=root/'atlas/traces.json'
+    doc=dict(index='4096*copy + 2*j + signBit', encoding='ASCII A + 5*bin + command',
+             bins=['A','B','hidden-'],commands=['hold','c0','c1','c2','z8'],xor=[0,0,64,128,1024],
+             raw=[x for x in sorted(active,key=active.get)],traces=traces)
+    data=json.dumps(doc,indent=1)+'\n'
     if '--write' in sys.argv[2:]:path.write_text(data)
     assert path.read_text()==data
     print('PASS')

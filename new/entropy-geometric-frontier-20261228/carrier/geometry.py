@@ -115,6 +115,17 @@ assert add(mul(w,s),mul(z,r))==(d,0)
 mass1,mass2=mul((4*U,0),w),mul((4*U/3,0),z)
 assert U*4<1-d
 print('order 12 mixed masses in Q[sqrt(3)]',mass1,mass2)
+# Explicit sidebands for all periods N. Mixed equality only at phase order six.
+for n in range(3,10001):
+    k=1
+    if n%5==0:
+        m=n
+        while m%5==0:m//=5
+        k=next(1+j*m for j in range(5) if (1+j*m)%5==2)
+    assert all(gcd(v,n)==1 for v in (k,3+2*k,3-2*k))
+    assert ((3%n)*2%n==0)==(n in (3,6))
+assert 4*U*d-2*U==F(40,1029)
+print("unit sidebands verified n=3..10000; literal error budget",4*U*d-2*U)
 samples=[]
 for m in (F(0),F(15,17),F(29,35),d):
     p=(1+m)/2

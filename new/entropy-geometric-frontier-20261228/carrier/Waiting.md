@@ -28,7 +28,11 @@ Set $D_i=\prod_{k\ne i}(r^i-r^k)$ and $G_i=\prod_{k=0}^h(1+v r^{i+k})$. Directly
 $$
 (B^{-1})_{ij}=\frac{(-1)^h G_iG_j}{p u^{i+j}(1+v r^{i+j}) v^h D_iD_j}.
 $$
-Remove row and column scales. Interpolate the $j$th unit vector at $x=r^i$ by $G_j\prod_{k\ne j}(x-r^k)/(D_j\prod_k(1+v r^k x))$. Its partial fractions give the formula. Now $|D_i|=r^{hi-i(i+1)/2}R_iR_{h-i}\ge r^{h(h-1)/2}R_h^2$. Bound the norm by $h+1$ times the largest entry. Both products in the bound have finite positive limits.
+Remove row and column scales. Interpolate the $j$th unit vector at $x=r^i$ by $G_j\prod_{k\ne j}(x-r^k)/(D_j\prod_k(1+v r^k x))$. Its partial fractions give the formula. Now
+$$
+|D_i|=r^{hi-i(i+1)/2}R_iR_{h-i}\ge r^{h(h-1)/2}R_h^2.
+$$
+Bound the norm by $h+1$ times the largest entry. Both products in the bound have finite positive limits.
 
 ## An approximation with twice as many exact moments as modes
 
@@ -49,7 +53,11 @@ $$
 =\frac{d^K r^{K(K+1)/2}R_K}{H_K}
  \frac{\prod_{i=0}^{K-1}(z-r^i)}{\prod_{j=0}^K(1+d r^j z)}.
 $$
-Multiply through and evaluate at the $K+1$ poles. This gives $P_j=(-1)^{K-j}r^{(K-j)(K-j+1)/2}R_K H_j/(R_j R_{K-j}H_K)$, precisely the coefficient above by expanding $P_{\rm base}$ (or induction in $K$). At $z=r^i$, multiply by $d r^i$ to get $\Lambda(x^iP)=0$ for $0\le i<K$.
+Multiply through and evaluate at the $K+1$ poles. This gives
+$$
+P_j=(-1)^{K-j}r^{(K-j)(K-j+1)/2}R_K H_j/(R_j R_{K-j}H_K).
+$$
+This is precisely the coefficient above by expanding $P_{\rm base}$ (or induction in $K$). At $z=r^i$, multiply by $d r^i$ to get $\Lambda(x^iP)=0$ for $0\le i<K$.
 
 **Real roots uniformly in order.** Choose $\delta>0$ so $(1+\delta)r<\min(1-\delta,\sqrt r)$ and put $\tau=r/(1-\delta)<1$. At $x=r^j(1\pm\delta\tau^{K-j})$ the ratio $|P_{\rm base}(r^a x)/P_{\rm base}(x)|$ is uniformly bounded for every integer $a\ge1$. Indeed for factors $\ell<j$ bound each numerator by $r^\ell$, for $\ell>j$ by $\tau x$, and at $j$ by $(1+\delta)r^j$. The $K-j$ factors $\tau$ cancel the same power at $j$ in the denominator. The remaining denominator ratios cost at most the reciprocal of
 $\prod_{k\ge1}(1-(1+\delta)r^k)(1-r^k/(1-\delta))>0$.

@@ -64,3 +64,19 @@ theorem floor_bound (k l b H : ℕ) (e : 3*k + 3*l + 2*b = 4096*H) :
 #print axioms five
 #print axioms floor_bound
 end CarrierCost
+
+namespace CarrierCost
+theorem sideband (x y : ℝ) : 1-y-(x*y-x)=(1-y)*(1+x) := by ring
+
+theorem robust (d U a p c r s e f : ℝ)
+    (third : d-p=4*U*a) (pair : (r+s)/2-p ≤ 1-c)
+    (l : d-r ≤ e) (h : d-s ≤ e) (b : 1-2*U-c ≤ f) :
+    4*U*a ≤ 2*U+e+f := by linarith
+
+theorem obstruction (e f : ℝ)
+    (h : 4*(4/147:ℝ)*(6/7) ≤ 2*(4/147:ℝ)+e+f) :
+    40/1029 ≤ e+f := by linarith
+#print axioms sideband
+#print axioms robust
+#print axioms obstruction
+end CarrierCost

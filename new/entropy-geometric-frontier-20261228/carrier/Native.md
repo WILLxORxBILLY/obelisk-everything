@@ -2,7 +2,7 @@
 
 [Report](README.md) · [Native evidence](native.log) · [Independent checks](independent.log) · [Exact data](native.json) · [Composition](words.py)
 
-**In the actual unlabelled repair, 446 of the 1,103 available opposite-sign pairs require changing the original address.** Two existing leaves and a single additional Boolean distinction beyond the old address and sign attain the sharp binary optimum. The exact signed reflection still fails. Even the best binary dispatch has mean square error $45/896$.
+**In the repair without an auxiliary, 446 of the 1,103 available opposite-sign pairs require changing the original address.** Two existing leaves and a single additional Boolean distinction beyond the old address and sign attain the sharp binary optimum. The exact signed reflection still fails. Even the best binary dispatch has mean square error $45/896$.
 
 ## Experiment
 

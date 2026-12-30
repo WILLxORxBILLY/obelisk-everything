@@ -1,4 +1,4 @@
-# 20 · What an intermediate sign reading costs
+# What an intermediate sign reading costs
 
 The literal-plane condition has an operational witness in two different terminal experiments. It survives summing out the name. Keeping the intermediate signs changes the resource question again.
 
