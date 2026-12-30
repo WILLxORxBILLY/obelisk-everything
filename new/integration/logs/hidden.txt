@@ -1,0 +1,35 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+ade50661a391b0d97f03513e56cfab7b6d6c9fbb209c081820daea204ba9ef21  capacity/Hidden.lean
+6c34f415c49383bbddddb73639af49d321c24851a4368ad6eead5561b6255dda  capacity/Hidden.obl
+e702086999a9ef79cd5d3b03f5e16b772cbfe70616772264fefe55f0e723cfd2  capacity/hidden_check.py
+f38d0a313afc66373f7602a59ce55b9db95e64651c3c8cbfca28e3e6c6df6ccc  native.py
+'Hidden.read' depends on axioms: [propext, Quot.sound]
+'Hidden.keep' does not depend on any axioms
+'Hidden.same_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.cost' depends on axioms: [propext, Quot.sound]
+'Hidden.step' depends on axioms: [propext, Quot.sound]
+'Hidden.schedule' does not depend on any axioms
+'Hidden.collision' does not depend on any axioms
+'strict_binary_gap' does not depend on any axioms
+capacity/Hidden.obl 6c34f415c49383bbddddb73639af49d321c24851a4368ad6eead5561b6255dda 10 judgments exit 0
+reverse line 15 exit 2, sole rejection 0
+reverse line 16 exit 2, sole rejection 1
+reverse line 17 exit 2, sole rejection 2
+reverse line 18 exit 2, sole rejection 3
+reverse line 19 exit 2, sole rejection 4
+reverse line 20 exit 2, sole rejection 5
+reverse line 21 exit 2, sole rejection 6
+reverse line 22 exit 2, sole rejection 7
+reverse line 23 exit 2, sole rejection 8
+reverse line 24 exit 2, sole rejection 9
+65536 integer updates, inverse, no collisions per letter, output, rank bound
+299592 nonempty command words through depth 6 all 8 seeds, exact unbounded outputs
+pairwise schedule moments and tail bounds, every offset at 3,7,15 and controls to 1023
+p 0 hidden 1.5 edge 2.0
+p 1/10 hidden 1.2655022032 edge 1.5310044064
+p 1/4 hidden 1.0943609378 edge 1.1887218755
+p 1/2 hidden 1.0 edge 1.0
+q=m gap, exact first and second likelihood moments through 49
+18 rational coherent marginals, 9 isometries x 32 columns, cross-letter overlap
+all hidden-predecessor checks passed

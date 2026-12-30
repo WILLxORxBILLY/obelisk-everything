@@ -1,5 +1,7 @@
 # A stateful capacity formula for actual terminal menus
 
+**Hidden-origin update.** The edge-dependent rate can strictly decrease if only the destination is readable. See [the counterexample](Hidden.md) and [replacement formula](Transport.md). The stated results below retain their original hypotheses.
+
 The [edge theorem](Sectors.md) extends to arbitrary **local experiments** under the following hypotheses. The vertices, partial destination commands and independently selectable tuple coordinates are as there. At every nonempty stop one may request the current edge exactly, up to vanishing error. Alternatively, ask any locally promised question $b$ for the last edge $ij$ and symbol $x=z_i$, with required finite quantum output $\sigma^{ij}_{xb}$, including arbitrary classical laws. Requests may depend on the edge and symbol. A request for the edge alone suffices. No simultaneous read of edge and answer is assumed. The horizon, graph, alphabets and output systems have the same conventions as before.
 
 For each edge separately let

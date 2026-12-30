@@ -1,5 +1,7 @@
 # When a spectral radius really determines reversible capacity
 
+**Hidden-origin update.** The edge-dependent rate can strictly decrease if only the destination is readable. See [the counterexample](Hidden.md) and [replacement formula](Transport.md). The stated results below retain their original hypotheses.
+
 ## 1. A stateful theorem with unsharp outputs
 
 Let a fixed finite strongly connected directed graph with at least one edge have no parallel edges. Start at a known vertex $i_0$. From $i$ the controller may command a destination $j$ along an edge. A command is $(j,z)$ with a tuple of symbols $z_k$ for **all** predecessors $k$ of $j$, independently selectable. Only $z_i$ matters at that step. Return at any stop the perfectly readable current edge $(i,j)$ and the possibly mixed, noncommuting signal $\rho^{ij}_{z_i}$, in fixed finite dimensions. The next menu depends on $j$. This includes classical noisy outcome laws by diagonal embedding. A tuple allows the **same physical command** to merge different origins with arbitrary local choices. A label revealing the origin would change the problem.

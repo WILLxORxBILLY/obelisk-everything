@@ -1,5 +1,7 @@
 # A weighted independent-row theorem for reversible experiments
 
+**Hidden-origin update.** The edge-dependent rate can strictly decrease if only the destination is readable. See [the counterexample](Hidden.md) and [replacement formula](Transport.md). The stated results below retain their original hypotheses.
+
 This combines the two December 21 rate laws in one model. It permits a sharp dynamical algebra, nonprojective local questions and a controller unable to inspect the memory. The [positive-kernel principle](Principle.md) also covers processes outside these hypotheses.
 
 ## Contract and conclusion

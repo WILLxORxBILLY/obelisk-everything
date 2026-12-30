@@ -2,6 +2,10 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**Hidden predecessor resolved.** The proposed extension of the edge-weight rule is false. [Two vertices and a two-bit answer](capacity/Hidden.md) cost exactly **1.5 bits per update** with a hidden origin and **2** when it must be readable. The discrepancy persists for full-rank noncommuting signals and can be unbounded in larger classical examples. The destination remains readable.
+
+[Classical replacement formula and equality test](capacity/Transport.md) · [Quantum menu variational law](capacity/HiddenQuantum.md) · [Obelisk audit](capacity/Hidden-audit.md) · [Verification](logs/hidden.txt)
+
 1. [General theorem](capacity/Principle.md) gives the exact minimum dimension as the minimum rank of a positive history kernel. A second formula uses spectra of worst mixtures with polynomial overhead and vanishing extra error. This works for partial trees, unsharp tests and quantum inputs. It is a regularized optimization.
 2. [Weighted independent-row theorem](capacity/Weighted.md) combines stable sharp dynamics and unsharp terminal questions. The weight of a destination is two to the power of its optimized local information cost. Trivial local questions recover the sharp spectral radius. One sector with one state request recovers Holevo capacity.
 3. [Stateful menu theorem](capacity/Menus.md) gives a single spectral radius for a finite graph with readable last edge and independently selectable incoming symbols. Each edge weight is two to the power of its optimized one-step information cost. [Edge proof and sharp sectors](capacity/Sectors.md) explain the backward information argument and its limitations. [Latest commands](capacity/Commands.md) audits the simultaneous mixed-state upper bound.
@@ -10,7 +14,7 @@
 
 [Source graph, theorem ledger and priority corrections](capacity/Ledger.md) · [Source receipts](logs/capacity-sources.txt) · [Lean, native and numerical checks](logs/capacity.txt)
 
-These are written proofs under the stated contracts. The general optimization does not yet simplify for hidden incoming edges with incompatible noisy families. [An attempted converse](attempts/Conditional-chain.md) records the obstruction.
+These are written proofs under the stated contracts. The [original attempted converse](attempts/Conditional-chain.md) is preserved. The dimension needed in the new one-step quantum optimization remains open.
 
 ## Preserved work
 

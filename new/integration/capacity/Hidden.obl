@@ -1,0 +1,24 @@
+model Hidden {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read za = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zb = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read origin = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read tail = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read shared = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read ya = [0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,0,1,1,1,1,0,1,0,1,1,1,1,1,0,1,0,1]
+read yb = [1,0,1,0,0,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,1,0,1,1,1,1,1]
+read upperA = [0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1]
+read upperB = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+read atZero = [0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+refute covers([ya,yb,upperA,upperB],origin)
+prove force(atZero,1,origin,"free")
+refute covers([ya,yb,upperA,upperB,za],origin)
+refute covers([ya,yb,upperA,upperB,zb],origin)
+prove covers([ya,yb,upperA,upperB,za,zb],origin)
+prove covers([ya,yb,upperA,upperB,za,zb],shared)
+prove covers([ya,yb,upperA,upperB,za,zb],tail)
+refute covers([ya,yb,za,zb],origin)
+prove force(origin,0,other(ya,za),0)
+prove force(origin,1,other(yb,zb),0)

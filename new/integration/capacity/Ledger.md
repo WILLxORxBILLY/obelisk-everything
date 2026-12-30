@@ -19,6 +19,9 @@ graph TD
   C --> M[One-step menu]
   M --> G[Readable-edge stateful menu]
   P[Reverse path information] --> G
+  P --> H1[Hidden classical flow]
+  H1 --> H2[Counterexample to readable rate]
+  C --> H3[Hidden quantum menu]
   P --> S[Sharp sector growth]
   S --> R[Weighted independent rows]
   M --> R
@@ -44,6 +47,8 @@ The arrows to specializations include additional hypotheses given in the linked 
 | [Sectors](Sectors.md) | Written audit for all-input sharp pullbacks. New readable-edge noisy case and hidden delayed signal. The weaker [hidden-edge attempt](../attempts/Conditional-chain.md) fails. |
 | [Weighted](Weighted.md) | Written proof. Sharp sectors with local unsharp menus or partial deterministic control with readable vertices. The direct sum by counts avoids charging every path. |
 | [Menus](Menus.md) | Written proof. Finite graph, common merging commands with independently selectable coordinates, readable edge, local promises. Kakutani resolves interdependent priors. |
+| [Hidden predecessor](Hidden.md) | Readable-edge extrapolation refuted. Exact two-vertex rate, arbitrarily large gaps, full-rank noncommuting separation. [Obelisk audit and checks](Hidden-audit.md). |
+| [Replacement](Transport.md) | Classical stationary formula with a matching permutation code. [Quantum variant](HiddenQuantum.md) uses orthogonal supports within each letter and a vertex potential. Both are written proofs. |
 | [Group](Groups.md) | Written audit using qary.md plus group.md. Independent exact finite checks. Stateful corollary requires on-demand labels. |
 | [Cuts](Cuts.md) | Written qubit factorization and delayed-choice arguments. Finite signed checks. The specific physical resource claims remain historical reports. |
 
@@ -65,6 +70,6 @@ Run **bash capacity/replay.sh** from new/integration with Lean 4.36.0, Python 3.
 
 ## Priority questions
 
-1. Obtain a useful operational simplification for incompatible noisy incoming families with hidden predecessor. The exact kernel optimization still applies. A converse cannot condition on the origin for free.
+1. Bound the dimension needed by the hidden quantum optimization, or give a noncommuting equality test. The classical case is resolved in [Transport](Transport.md).
 2. Obtain the precise streamed effect, success rule and access protocols, and the delayed local construction. Check cuts and upper circuits on the very same normalized object.
 3. Characterize the best execution decomposition inside the intermittent group regime. Keep the separate six-history frontier in [its own index](../Six-index.md).
