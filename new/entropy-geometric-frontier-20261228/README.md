@@ -36,6 +36,8 @@
 
 **18 · Which clock measures participation?** · [Clock theorem and reversible execution](clocks/README.md) · [Reading copy](clocks/Report.pdf) · [Interactive atlas](clocks/atlas/Atlas.html) · [Eleven plates](clocks/atlas/Plates.pdf) · [Verification](clocks/Replay.md)
 
+**19 · Which signed return?** · [Operator tests and exact repair](signed/README.md) · [Reading copy](signed/Report.pdf) · [Interactive atlas](signed/atlas/Atlas.html) · [Seven plates](signed/atlas/Plates.pdf) · [Verification](signed/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
