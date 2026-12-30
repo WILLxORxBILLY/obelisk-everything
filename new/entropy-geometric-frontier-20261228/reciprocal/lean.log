@@ -99,3 +99,11 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o P
 'Probe.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Probe.seven' depends on axioms: [propext, Quot.sound]
 exit 0
+0877e46a12201bb6efc9bd29ef567fe3f7af2aaadd6b0da3e29a7f66f323b7dd  Redraw.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Redraw.olean Redraw.lean
+'Redraw.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redraw.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redraw.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redraw.iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redraw.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
