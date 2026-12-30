@@ -77,3 +77,16 @@ All exit zero. The three new Lean files have no admitted results or custom axiom
 [Actor search](evidence/forced.txt) exhausts all deletions and all reachable parity records through rank four, verifies triangle ranks, computes orbit-union deletions and checks the elliptic partitions at ranks six and eight. The high-rank tests do not enumerate all subsets of actors. [Scrambled table search](evidence/guard.txt) checks the reconstructed operations and every point-image pair. The code compares the entire equivalence relations induced by future nonfailure and by right ideals. The small multiplication table is saved [here](evidence/plane-monoid.json). [Native crossing](evidence/crossing.txt) and [native guarded return](evidence/guard-native.txt) check 15 and 16 judgments respectively, plus a one-by-one reversal of each. The former runs on all 16 targets and all nonzero actors and the latter uses all targets and all ordered pairs of the four generators.
 
 [Interactive replay](evidence/occurrence-ui.txt) used the same local, offline Chromium and Playwright versions as before. A second enumeration in JavaScript independently compared all 32,768 deletion sets for the pair 1,2. Both tabs and their controls were exercised and inspected at desktop and phone widths. [Actor graph](evidence/actors-1220.png) · [Return test](evidence/return-390.png).
+
+## Fixed-duration histories · Report 09
+
+Continue with the preceding build and LEAN_PATH.
+
+```sh
+lean -o "$LEAN_PATH/Guard.olean" Guard.lean
+lean Respelling.lean
+python3 spelling.py
+python3 native.py Respell.obl
+```
+
+All exit zero. [Lean log](evidence/respelling.txt) checks the mixed triple identity and substitution in every context, using only previously listed standard axioms. The constructive graph and infinite-tree arguments are mathematical proofs. [Exhaustive counts](evidence/spelling.txt) test all mixed triples through rank six, including impossible triples. The script aggregates by actual partial map through length 32 at ranks [two](evidence/spellings-2.json) and [four](evidence/spellings-4.json). For each rank in each length the JSON lists the number of nonzero effects, minimum, maximum and sum of multiplicities. Large integers are strings to avoid rounding. [Native](evidence/spelling-native.txt) tests seven mixed triples on all sixteen inputs by all four generator comparisons. All 28 controls individually reversed fail only at the reversed index.

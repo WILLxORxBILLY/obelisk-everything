@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[09 · Can a complete effect determine a history?](REPORT-09.md)
+
 [06 · Possible occurrence](REPORT-06.md) · [07 · What must have happened?](REPORT-07.md) · [08 · Reconstruction from composition](REPORT-08.md) · [Try the two experiments](occurrence.html)
 
 **Yes, on the full space of generated comparison profiles.** Start with every function preserving all comparisons. Keep the nontrivial ones whose sets of moved points are minimal by inclusion. Each names exactly one nonzero profile. Keeping just these actions on unlabelled points is enough to reconstruct both comparison and fusion. [Start with the reconstruction proof in 05](REPORT-05.md).

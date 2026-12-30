@@ -1,0 +1,60 @@
+model Respell {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read zero = other(compare(a,start),compare(a,start))
+case left0 = [produce(b,produce(a,produce(a,z))),produce(b,produce(a,produce(a,a))),produce(b,produce(a,produce(a,b))),produce(b,produce(a,produce(a,ab))),produce(b,produce(a,produce(a,c))),produce(b,produce(a,produce(a,ac))),produce(b,produce(a,produce(a,bc))),produce(b,produce(a,produce(a,abc))),produce(b,produce(a,produce(a,d))),produce(b,produce(a,produce(a,ad))),produce(b,produce(a,produce(a,bd))),produce(b,produce(a,produce(a,abd))),produce(b,produce(a,produce(a,cd))),produce(b,produce(a,produce(a,acd))),produce(b,produce(a,produce(a,bcd))),produce(b,produce(a,produce(a,abcd)))]
+case right0 = [produce(ab,produce(ab,produce(b,z))),produce(ab,produce(ab,produce(b,a))),produce(ab,produce(ab,produce(b,b))),produce(ab,produce(ab,produce(b,ab))),produce(ab,produce(ab,produce(b,c))),produce(ab,produce(ab,produce(b,ac))),produce(ab,produce(ab,produce(b,bc))),produce(ab,produce(ab,produce(b,abc))),produce(ab,produce(ab,produce(b,d))),produce(ab,produce(ab,produce(b,ad))),produce(ab,produce(ab,produce(b,bd))),produce(ab,produce(ab,produce(b,abd))),produce(ab,produce(ab,produce(b,cd))),produce(ab,produce(ab,produce(b,acd))),produce(ab,produce(ab,produce(b,bcd))),produce(ab,produce(ab,produce(b,abcd)))]
+prove force(zero,0,other(compare(a,left0),compare(a,right0)),0)
+prove force(zero,0,other(compare(b,left0),compare(b,right0)),0)
+prove force(zero,0,other(compare(c,left0),compare(c,right0)),0)
+prove force(zero,0,other(compare(d,left0),compare(d,right0)),0)
+case left1 = [produce(b,produce(b,produce(a,z))),produce(b,produce(b,produce(a,a))),produce(b,produce(b,produce(a,b))),produce(b,produce(b,produce(a,ab))),produce(b,produce(b,produce(a,c))),produce(b,produce(b,produce(a,ac))),produce(b,produce(b,produce(a,bc))),produce(b,produce(b,produce(a,abc))),produce(b,produce(b,produce(a,d))),produce(b,produce(b,produce(a,ad))),produce(b,produce(b,produce(a,bd))),produce(b,produce(b,produce(a,abd))),produce(b,produce(b,produce(a,cd))),produce(b,produce(b,produce(a,acd))),produce(b,produce(b,produce(a,bcd))),produce(b,produce(b,produce(a,abcd)))]
+case right1 = [produce(a,produce(ab,produce(ab,z))),produce(a,produce(ab,produce(ab,a))),produce(a,produce(ab,produce(ab,b))),produce(a,produce(ab,produce(ab,ab))),produce(a,produce(ab,produce(ab,c))),produce(a,produce(ab,produce(ab,ac))),produce(a,produce(ab,produce(ab,bc))),produce(a,produce(ab,produce(ab,abc))),produce(a,produce(ab,produce(ab,d))),produce(a,produce(ab,produce(ab,ad))),produce(a,produce(ab,produce(ab,bd))),produce(a,produce(ab,produce(ab,abd))),produce(a,produce(ab,produce(ab,cd))),produce(a,produce(ab,produce(ab,acd))),produce(a,produce(ab,produce(ab,bcd))),produce(a,produce(ab,produce(ab,abcd)))]
+prove force(zero,0,other(compare(a,left1),compare(a,right1)),0)
+prove force(zero,0,other(compare(b,left1),compare(b,right1)),0)
+prove force(zero,0,other(compare(c,left1),compare(c,right1)),0)
+prove force(zero,0,other(compare(d,left1),compare(d,right1)),0)
+case left2 = [produce(bc,produce(c,produce(a,z))),produce(bc,produce(c,produce(a,a))),produce(bc,produce(c,produce(a,b))),produce(bc,produce(c,produce(a,ab))),produce(bc,produce(c,produce(a,c))),produce(bc,produce(c,produce(a,ac))),produce(bc,produce(c,produce(a,bc))),produce(bc,produce(c,produce(a,abc))),produce(bc,produce(c,produce(a,d))),produce(bc,produce(c,produce(a,ad))),produce(bc,produce(c,produce(a,bd))),produce(bc,produce(c,produce(a,abd))),produce(bc,produce(c,produce(a,cd))),produce(bc,produce(c,produce(a,acd))),produce(bc,produce(c,produce(a,bcd))),produce(bc,produce(c,produce(a,abcd)))]
+case right2 = [produce(bc,produce(a,produce(c,z))),produce(bc,produce(a,produce(c,a))),produce(bc,produce(a,produce(c,b))),produce(bc,produce(a,produce(c,ab))),produce(bc,produce(a,produce(c,c))),produce(bc,produce(a,produce(c,ac))),produce(bc,produce(a,produce(c,bc))),produce(bc,produce(a,produce(c,abc))),produce(bc,produce(a,produce(c,d))),produce(bc,produce(a,produce(c,ad))),produce(bc,produce(a,produce(c,bd))),produce(bc,produce(a,produce(c,abd))),produce(bc,produce(a,produce(c,cd))),produce(bc,produce(a,produce(c,acd))),produce(bc,produce(a,produce(c,bcd))),produce(bc,produce(a,produce(c,abcd)))]
+prove force(zero,0,other(compare(a,left2),compare(a,right2)),0)
+prove force(zero,0,other(compare(b,left2),compare(b,right2)),0)
+prove force(zero,0,other(compare(c,left2),compare(c,right2)),0)
+prove force(zero,0,other(compare(d,left2),compare(d,right2)),0)
+case left3 = [produce(c,produce(a,produce(b,z))),produce(c,produce(a,produce(b,a))),produce(c,produce(a,produce(b,b))),produce(c,produce(a,produce(b,ab))),produce(c,produce(a,produce(b,c))),produce(c,produce(a,produce(b,ac))),produce(c,produce(a,produce(b,bc))),produce(c,produce(a,produce(b,abc))),produce(c,produce(a,produce(b,d))),produce(c,produce(a,produce(b,ad))),produce(c,produce(a,produce(b,bd))),produce(c,produce(a,produce(b,abd))),produce(c,produce(a,produce(b,cd))),produce(c,produce(a,produce(b,acd))),produce(c,produce(a,produce(b,bcd))),produce(c,produce(a,produce(b,abcd)))]
+case right3 = [produce(a,produce(c,produce(b,z))),produce(a,produce(c,produce(b,a))),produce(a,produce(c,produce(b,b))),produce(a,produce(c,produce(b,ab))),produce(a,produce(c,produce(b,c))),produce(a,produce(c,produce(b,ac))),produce(a,produce(c,produce(b,bc))),produce(a,produce(c,produce(b,abc))),produce(a,produce(c,produce(b,d))),produce(a,produce(c,produce(b,ad))),produce(a,produce(c,produce(b,bd))),produce(a,produce(c,produce(b,abd))),produce(a,produce(c,produce(b,cd))),produce(a,produce(c,produce(b,acd))),produce(a,produce(c,produce(b,bcd))),produce(a,produce(c,produce(b,abcd)))]
+prove force(zero,0,other(compare(a,left3),compare(a,right3)),0)
+prove force(zero,0,other(compare(b,left3),compare(b,right3)),0)
+prove force(zero,0,other(compare(c,left3),compare(c,right3)),0)
+prove force(zero,0,other(compare(d,left3),compare(d,right3)),0)
+case left4 = [produce(ac,produce(b,produce(a,z))),produce(ac,produce(b,produce(a,a))),produce(ac,produce(b,produce(a,b))),produce(ac,produce(b,produce(a,ab))),produce(ac,produce(b,produce(a,c))),produce(ac,produce(b,produce(a,ac))),produce(ac,produce(b,produce(a,bc))),produce(ac,produce(b,produce(a,abc))),produce(ac,produce(b,produce(a,d))),produce(ac,produce(b,produce(a,ad))),produce(ac,produce(b,produce(a,bd))),produce(ac,produce(b,produce(a,abd))),produce(ac,produce(b,produce(a,cd))),produce(ac,produce(b,produce(a,acd))),produce(ac,produce(b,produce(a,bcd))),produce(ac,produce(b,produce(a,abcd)))]
+case right4 = [produce(abc,produce(b,produce(ab,z))),produce(abc,produce(b,produce(ab,a))),produce(abc,produce(b,produce(ab,b))),produce(abc,produce(b,produce(ab,ab))),produce(abc,produce(b,produce(ab,c))),produce(abc,produce(b,produce(ab,ac))),produce(abc,produce(b,produce(ab,bc))),produce(abc,produce(b,produce(ab,abc))),produce(abc,produce(b,produce(ab,d))),produce(abc,produce(b,produce(ab,ad))),produce(abc,produce(b,produce(ab,bd))),produce(abc,produce(b,produce(ab,abd))),produce(abc,produce(b,produce(ab,cd))),produce(abc,produce(b,produce(ab,acd))),produce(abc,produce(b,produce(ab,bcd))),produce(abc,produce(b,produce(ab,abcd)))]
+prove force(zero,0,other(compare(a,left4),compare(a,right4)),0)
+prove force(zero,0,other(compare(b,left4),compare(b,right4)),0)
+prove force(zero,0,other(compare(c,left4),compare(c,right4)),0)
+prove force(zero,0,other(compare(d,left4),compare(d,right4)),0)
+case left5 = [produce(abc,produce(b,produce(a,z))),produce(abc,produce(b,produce(a,a))),produce(abc,produce(b,produce(a,b))),produce(abc,produce(b,produce(a,ab))),produce(abc,produce(b,produce(a,c))),produce(abc,produce(b,produce(a,ac))),produce(abc,produce(b,produce(a,bc))),produce(abc,produce(b,produce(a,abc))),produce(abc,produce(b,produce(a,d))),produce(abc,produce(b,produce(a,ad))),produce(abc,produce(b,produce(a,bd))),produce(abc,produce(b,produce(a,abd))),produce(abc,produce(b,produce(a,cd))),produce(abc,produce(b,produce(a,acd))),produce(abc,produce(b,produce(a,bcd))),produce(abc,produce(b,produce(a,abcd)))]
+case right5 = [produce(ac,produce(b,produce(ab,z))),produce(ac,produce(b,produce(ab,a))),produce(ac,produce(b,produce(ab,b))),produce(ac,produce(b,produce(ab,ab))),produce(ac,produce(b,produce(ab,c))),produce(ac,produce(b,produce(ab,ac))),produce(ac,produce(b,produce(ab,bc))),produce(ac,produce(b,produce(ab,abc))),produce(ac,produce(b,produce(ab,d))),produce(ac,produce(b,produce(ab,ad))),produce(ac,produce(b,produce(ab,bd))),produce(ac,produce(b,produce(ab,abd))),produce(ac,produce(b,produce(ab,cd))),produce(ac,produce(b,produce(ab,acd))),produce(ac,produce(b,produce(ab,bcd))),produce(ac,produce(b,produce(ab,abcd)))]
+prove force(zero,0,other(compare(a,left5),compare(a,right5)),0)
+prove force(zero,0,other(compare(b,left5),compare(b,right5)),0)
+prove force(zero,0,other(compare(c,left5),compare(c,right5)),0)
+prove force(zero,0,other(compare(d,left5),compare(d,right5)),0)
+case left6 = [produce(ab,produce(b,produce(a,z))),produce(ab,produce(b,produce(a,a))),produce(ab,produce(b,produce(a,b))),produce(ab,produce(b,produce(a,ab))),produce(ab,produce(b,produce(a,c))),produce(ab,produce(b,produce(a,ac))),produce(ab,produce(b,produce(a,bc))),produce(ab,produce(b,produce(a,abc))),produce(ab,produce(b,produce(a,d))),produce(ab,produce(b,produce(a,ad))),produce(ab,produce(b,produce(a,bd))),produce(ab,produce(b,produce(a,abd))),produce(ab,produce(b,produce(a,cd))),produce(ab,produce(b,produce(a,acd))),produce(ab,produce(b,produce(a,bcd))),produce(ab,produce(b,produce(a,abcd)))]
+case right6 = [produce(a,produce(b,produce(ab,z))),produce(a,produce(b,produce(ab,a))),produce(a,produce(b,produce(ab,b))),produce(a,produce(b,produce(ab,ab))),produce(a,produce(b,produce(ab,c))),produce(a,produce(b,produce(ab,ac))),produce(a,produce(b,produce(ab,bc))),produce(a,produce(b,produce(ab,abc))),produce(a,produce(b,produce(ab,d))),produce(a,produce(b,produce(ab,ad))),produce(a,produce(b,produce(ab,bd))),produce(a,produce(b,produce(ab,abd))),produce(a,produce(b,produce(ab,cd))),produce(a,produce(b,produce(ab,acd))),produce(a,produce(b,produce(ab,bcd))),produce(a,produce(b,produce(ab,abcd)))]
+prove force(zero,0,other(compare(a,left6),compare(a,right6)),0)
+prove force(zero,0,other(compare(b,left6),compare(b,right6)),0)
+prove force(zero,0,other(compare(c,left6),compare(c,right6)),0)
+prove force(zero,0,other(compare(d,left6),compare(d,right6)),0)
