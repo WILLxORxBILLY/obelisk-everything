@@ -1,0 +1,143 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Joined.obl 15b85405eccfb8b3b5a23999263a95c719862f29d22a4d3fc44b528a53c3483d
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 1}
+8 reuse proved {'status': 'reusable'}
+9 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+10 positive judgments and 10 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 49039d294c9f870683855215fd28a726966fea22c55e98a8f516b038fc51d1a2
+'Cert_Joined.modelD_valid' depends on axioms: [propext]
+'Cert_Joined.j_0_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_1_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_2_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_3_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_4_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_5_force_checked' depends on axioms: [propext]
+'Cert_Joined.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Joined.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Joined.j_8_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Joined.j_9_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 da875fb7da967e7098a50baecd338549f52a092a549f1b2c7497c52dae94f89e
+Apart.obl ca057919effde52772447316b2351281974318ea5da8e2cc10f6cfb63ccc082f
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_false': 0, 'least_true': 1, 'status': 'free'}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 derive refuted {'least_twin': [0, 1], 'status': 'collision'}
+8 reuse proved {'status': 'reusable'}
+9 compile refuted {'expected_classes': 2, 'is_reversible': True, 'num_classes': 4}
+10 compile proved {'expected_classes': 4, 'is_reversible': True, 'num_classes': 4}
+11 positive judgments and 11 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity f4b0c080d7b790521654c63488627a64468b24ebe1d1625260c05b8e09457173
+'Cert_Apart.modelD_valid' depends on axioms: [propext]
+'Cert_Apart.j_0_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_1_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_2_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_3_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_4_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_5_force_checked' depends on axioms: [propext]
+'Cert_Apart.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Apart.j_7_derive_refuted' depends on axioms: [propext]
+'Cert_Apart.j_8_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Apart.j_9_compile_checked' depends on axioms: [propext]
+'Cert_Apart.j_10_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 9368612df5bc128da215b3b816265e2ccc98e53b6ffda3f651a947a9485035a7
+Move.obl b9dc102d457a782404bdb90b250b4696cda6aa8a33303b2be08c7e37ff146c12
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+7 reuse proved {'status': 'reusable'}
+8 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+9 derive refuted {'least_twin': [0, 5], 'status': 'collision'}
+10 positive judgments and 10 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity e12ad74b59b429de638df980e9921e492f83621b23256c2d9e91eae17da76043
+'Cert_Move.modelD_valid' depends on axioms: [propext]
+'Cert_Move.j_0_force_checked' depends on axioms: [propext]
+'Cert_Move.j_1_force_checked' depends on axioms: [propext]
+'Cert_Move.j_2_force_checked' depends on axioms: [propext]
+'Cert_Move.j_3_force_checked' depends on axioms: [propext]
+'Cert_Move.j_4_force_checked' depends on axioms: [propext]
+'Cert_Move.j_5_force_checked' depends on axioms: [propext]
+'Cert_Move.j_6_force_checked' depends on axioms: [propext]
+'Cert_Move.j_7_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Move.j_8_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Move.j_9_derive_refuted' depends on axioms: [propext]
+Copy without unused import, exit 0 169f34dcaf014abb9eb1fa0d5b4b6cec1e079fb19dc1ef52ab788c5eb4de23dc
+Pair.obl c544058e06f97319408b135043a7753e08f0ae664b6c862ffb9d536404ff23ee
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers refuted {'answers': [0, 1], 'collision': [4, 5], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [1, 5], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [1, 0], 'collision': [1, 4], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+8 derive proved {'status': 'derived', 'tree_change_cost': 1}
+9 derive proved {'status': 'derived', 'tree_change_cost': 1}
+10 perp proved {'has_hidden_twins': False, 'least_twin': None}
+11 positive judgments and 11 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 4ebd5a221c31fcc12024e3d221b8e7a41128655975d02457645f9d84a02261a4
+'Cert_Pair.j_0_force_checked' depends on axioms: [propext]
+'Cert_Pair.j_1_force_checked' depends on axioms: [propext]
+'Cert_Pair.j_2_force_checked' depends on axioms: [propext]
+'Cert_Pair.j_3_force_checked' depends on axioms: [propext]
+'Cert_Pair.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Pair.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Pair.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Pair.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Pair.j_8_derive_proved' depends on axioms: [propext]
+'Cert_Pair.j_9_derive_proved' depends on axioms: [propext]
+'Cert_Pair.j_10_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 7ec470cb1a0fd6e2dbfe342cc7657bacde83cd3c489856f61282704e1facb863
+Shear.obl e2d9139ab08d694df7a3717962175625cb6ae8f4b3801e79a4fa05e032673c87
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [0, 6], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 1}
+8 perp proved {'has_hidden_twins': False, 'least_twin': None}
+9 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+10 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+11 positive judgments and 11 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 3382ed54ce90f9f96836cdf746acf47a7b5c24b120e16cc6d1643f3ca34f5e30
+'Cert_Shear.modelD_valid' depends on axioms: [propext]
+'Cert_Shear.j_0_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_1_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_2_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_3_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_4_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Shear.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Shear.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Shear.j_8_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Shear.j_9_force_checked' depends on axioms: [propext]
+'Cert_Shear.j_10_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 a8af723b38e4b98e5ab1eb3e472b076314294d81c94513246fd6994cda482b76
+Nine independent signs at each old active address. TV at ten is 1/2.
+Packet 1 4382 mass 150528 b69e3d999544d48bc18b202231842afa1ebbffd2150b0ee0c89b5ee078fea5bb
+H 1 A N 9826 active 1056 578 frozen 8192 pairs 544 ideal 2048/17 min overlap 542 one-leaf 542 W 14400/83521 attainable 4/4913 uncalibrated auxiliary 17 nearest first rate 2626/83521
+Bin B component optima [{'K': 729, 'leafSwaps': 3756, 'hash': 'faccf832246873df037005fec12aec98d870f1973fbbd21c323c344e38d7c3cf'}, {'K': 692, 'leafSwaps': 3925, 'hash': 'f3fdd3ac8bf4d3a3d2fdfafbc5e0cbe368e8e36605f967796baa9666025d76d0'}]
+H 1 B N 6125 active 992 525 frozen 4608 pairs 480 ideal 36864/245 min overlap 435 one-leaf 789 W 322944/1500625 attainable 36/1225 uncalibrated auxiliary 245 nearest first rate 95778/1500625
+H 1 overall W 4084/204085 best two pivots 47/37632 one leaf per move -307/37632 joint TV 2940757/313474560
+Packet 13 4382 mass 1956864 b31511e6408b1c9b9683607670367b896fbfaeae2c3dcdecb4b1965411758f74
+H 13 A N 200704 active 14336 14336 frozen 172032 pairs 13312 ideal 173056/49 min overlap 24576 one-leaf 24576 W 468/2401 attainable -11/49 uncalibrated auxiliary 49 nearest first rate 267/9604
+H 13 overall W 48/2401 best two pivots -44/1911 one leaf per move -44/1911 joint TV 2014/93639
+Fixed ambient F18 realization 57 additions 171 transvections, 8192 inputs
+PASS

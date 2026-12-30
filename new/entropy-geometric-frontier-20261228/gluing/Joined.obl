@@ -1,0 +1,27 @@
+# One common centre and two active leaves with their listeners.
+model Joined {
+ port [b,c,s,p,q]
+ compare = [[0,0,1,1,0],[0,0,1,0,1],[1,1,0,0,0],[1,0,0,0,0],[0,1,0,0,0]]
+}
+case x = [s,turn(b,s),turn(c,s),turn(c,turn(b,s))]
+case y = [turn(b,s),turn(b,turn(b,s)),turn(b,turn(c,s)),turn(b,turn(c,turn(b,s)))]
+read firstReady = compare(b,x)
+read secondReady = compare(c,x)
+read left = compare(s,x)
+read right = compare(s,x)
+read rightAfter = compare(s,y)
+read p0 = compare(p,x)
+read q0 = compare(q,x)
+read fusedReady = compare(other(b,c),x)
+read fused = other(left,right)
+read zero = other(p0,p0)
+prove force(zero,0,firstReady,1)
+prove force(zero,0,secondReady,1)
+prove force(zero,0,fusedReady,0)
+prove force(zero,0,other(rightAfter,right),1)
+prove force(zero,0,fused,0)
+prove force(zero,0,other(right,other(p0,q0)),0)
+refute covers([right],p0)
+prove derive([right,q0],p0)
+prove reuse(x,[right],[turn(b),turn(c)])
+prove compile(x,[left,right],[turn(b),turn(c)],2)

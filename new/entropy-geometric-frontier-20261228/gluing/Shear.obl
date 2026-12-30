@@ -1,0 +1,31 @@
+# One controlled addition as a fixed F18 word with a private comparison pair.
+model Shear {
+ port [b,c,s,p,q,h,t]
+ compare = [[0,0,1,1,0,0,0],[0,0,1,0,1,0,0],[1,1,0,0,0,0,0],[1,0,0,0,0,0,0],[0,1,0,0,0,0,0],[0,0,0,0,0,0,1],[0,0,0,0,0,1,0]]
+}
+case x = [other(s,t),other(other(s,t),h),other(other(s,t),c),other(other(other(s,t),c),h),other(other(s,t),b),other(other(other(s,t),b),h),other(other(other(s,t),b),c),other(other(other(other(s,t),b),c),h)]
+case y = [turn(other(other(b,h),q),turn(q,turn(other(b,h),other(s,t)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(s,t),h)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(s,t),c)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(other(s,t),c),h)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(s,t),b)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(other(s,t),b),h)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(other(s,t),b),c)))),turn(other(other(b,h),q),turn(q,turn(other(b,h),other(other(other(other(s,t),b),c),h))))]
+read a = compare(p,x)
+read b0 = compare(q,x)
+read g = compare(t,x)
+read nextA = compare(p,y)
+read nextB = compare(q,y)
+read nextG = compare(t,y)
+read live = compare(h,x)
+read nextLive = compare(h,y)
+read sign = compare(s,x)
+read nextSign = compare(s,y)
+read zero = other(a,a)
+prove force(zero,0,other(nextA,other(a,b0)),0)
+prove force(zero,0,other(nextB,b0),0)
+prove force(zero,0,other(nextG,other(g,b0)),0)
+prove force(zero,0,nextLive,1)
+prove force(zero,0,other(other(nextSign,sign),other(g,nextG)),0)
+refute covers([a,b0,nextA,nextB],nextG)
+refute covers([sign],nextSign)
+prove derive([sign,nextSign],b0)
+prove perp([a,b0,g])
+read firstBit = compare(b,y)
+read secondBit = compare(c,y)
+prove force(zero,0,firstBit,1)
+prove force(zero,0,secondBit,1)

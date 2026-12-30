@@ -1,0 +1,28 @@
+# Two separate centres, again with one listener per leaf.
+model Apart {
+ port [b,c,s,t,p,q]
+ compare = [[0,0,1,0,1,0],[0,0,0,1,0,1],[1,0,0,0,0,0],[0,1,0,0,0,0],[1,0,0,0,0,0],[0,1,0,0,0,0]]
+}
+case x = [other(s,t),turn(b,other(s,t)),turn(c,other(s,t)),turn(c,turn(b,other(s,t)))]
+case y = [turn(b,other(s,t)),turn(b,turn(b,other(s,t))),turn(b,turn(c,other(s,t))),turn(b,turn(c,turn(b,other(s,t))))]
+read firstReady = compare(b,x)
+read secondReady = compare(c,x)
+read left = compare(s,x)
+read right = compare(t,x)
+read rightAfter = compare(t,y)
+read p0 = compare(p,x)
+read q0 = compare(q,x)
+read fusedReady = compare(other(b,c),x)
+read fused = other(left,right)
+read zero = other(p0,p0)
+prove force(zero,0,firstReady,1)
+prove force(zero,0,secondReady,1)
+prove force(zero,0,fusedReady,0)
+prove force(zero,0,other(rightAfter,right),0)
+prove force(zero,0,fused,"free")
+prove force(zero,0,other(fused,other(p0,q0)),0)
+refute covers([right],p0)
+refute derive([right,q0],p0)
+prove reuse(x,[right],[turn(b),turn(c)])
+refute compile(x,[left,right],[turn(b),turn(c)],2)
+prove compile(x,[left,right],[turn(b),turn(c)],4)

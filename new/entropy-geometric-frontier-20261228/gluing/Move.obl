@@ -1,0 +1,28 @@
+# Three incident packet leaves. Joint odd actor versus even actor.
+model Move {
+ port [b,c,d,s,p,q,r]
+ compare = [[0,0,0,1,1,0,0],[0,0,0,1,0,1,0],[0,0,0,1,0,0,1],[1,1,1,0,0,0,0],[1,0,0,0,0,0,0],[0,1,0,0,0,0,0],[0,0,1,0,0,0,0]]
+}
+case x = [s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s)))]
+case y = [turn(other(b,other(c,d)),s),turn(other(b,other(c,d)),turn(b,s)),turn(other(b,other(c,d)),turn(c,s)),turn(other(b,other(c,d)),turn(c,turn(b,s))),turn(other(b,other(c,d)),turn(d,s)),turn(other(b,other(c,d)),turn(d,turn(b,s))),turn(other(b,other(c,d)),turn(d,turn(c,s))),turn(other(b,other(c,d)),turn(d,turn(c,turn(b,s))))]
+read u = compare(p,x)
+read v = compare(q,x)
+read w = compare(r,x)
+read nextU = compare(p,y)
+read nextV = compare(q,y)
+read nextW = compare(r,y)
+read sign = compare(s,x)
+read nextSign = compare(s,y)
+read odd = compare(other(b,other(c,d)),x)
+read even = compare(other(b,c),x)
+read zero = other(u,u)
+prove force(zero,0,odd,1)
+prove force(zero,0,even,0)
+prove force(zero,0,other(u,nextU),1)
+prove force(zero,0,other(v,nextV),1)
+prove force(zero,0,other(w,nextW),1)
+prove force(zero,0,other(sign,other(u,other(v,w))),0)
+prove force(zero,0,other(sign,nextSign),1)
+prove reuse(x,[sign],[turn(b),turn(c),turn(d),turn(other(b,other(c,d)))])
+prove compile(x,[sign],[turn(b),turn(c),turn(d),turn(other(b,other(c,d)))],2)
+refute derive([sign,v],u)
