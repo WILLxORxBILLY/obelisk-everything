@@ -4,6 +4,7 @@ use blueprint::{Answer, Reading, Total};
 use num_bigint::BigUint;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+mod checkpoint;
 mod sweep;
 pub use sweep::Stats;
 
@@ -11,13 +12,25 @@ pub use sweep::Stats;
 enum Profile {
     Unit,
     Weights(Vec<u64>),
+    Residual(Vec<(BigUint, BigUint)>),
 }
 
 impl Profile {
-    fn sum(&self, a: usize, b: usize) -> BigUint {
+    fn sum(&self, a: usize, b: usize) -> Total {
+        let count = BigUint::from(b - a);
         match self {
-            Self::Unit => (b - a).into(),
-            Self::Weights(w) => w[a..b].iter().copied().map(BigUint::from).sum(),
+            Self::Unit => Total {
+                mass: count.clone(),
+                count,
+            },
+            Self::Weights(w) => Total {
+                count,
+                mass: w[a..b].iter().copied().map(BigUint::from).sum(),
+            },
+            Self::Residual(v) => Total {
+                count: v[a..b].iter().map(|x| &x.0).sum(),
+                mass: v[a..b].iter().map(|x| &x.1).sum(),
+            },
         }
     }
 }
@@ -102,6 +115,9 @@ impl Wide {
     }
     pub fn keep(&mut self, q: &Reading) {
         assert!(q.iter().all(|&(x, _)| x < self.width));
+        if self.align(q) {
+            return;
+        }
         for &(x, value) in q {
             let row = self.required.len();
             self.required.push(value ^ self.translation.contains(&x));
@@ -153,6 +169,7 @@ impl Wide {
                 || c.n == usize::MAX
                 || c.origins.iter().any(|&l| l > s.width - s.length)
                 || matches!(&c.profile,Profile::Weights(w) if w.len()!=s.length+1)
+                || matches!(&c.profile,Profile::Residual(v) if v.len()!=s.length+1 || c.n!=1 || v.iter().any(|(n,w)|n.bits()==0 && w.bits()>0))
                 || c.incidence
                     .iter()
                     .any(|&(r, t)| r >= s.required.len() || t == 0 || t > s.length)

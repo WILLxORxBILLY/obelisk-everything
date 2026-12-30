@@ -34,10 +34,7 @@ fn merge(table: &mut Layer, key: State, v: Total) {
     z.mass += v.mass;
 }
 fn coefficients(w: &Profile, lo: usize, hi: usize, n: usize) -> Vec<Total> {
-    let gap = Total {
-        count: (hi - lo).into(),
-        mass: w.sum(lo, hi),
-    };
+    let gap = w.sum(lo, hi);
     let mut p = Vec::with_capacity(n + 1);
     p.push(one());
     for i in 1..=n {

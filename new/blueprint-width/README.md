@@ -40,3 +40,7 @@ The [native circuit](native/README.md) and its [24 concrete judgment receipts](e
 [Population.lean](lean/Population.lean) proves `first_gap` for ordered labelled samples and the Pascal coefficient. `joint_advance` and `sweep_exact` handle interleaved populations when thresholds within each population are nondecreasing. `answer_exact` proves equality of both count and mass with explicit labelled histories for a supplied test on those events. It proves the mathematical recurrence, not the complexity of Lean reduction or correctness of Rust's maps and parsing. [Axiom log](evidence/population-lean.txt). Run `lean -DwarningAsError=true lean/Population.lean` with Lean 4.36.0.
 
 The [independent oracle](tests/oracle.rs) retains each labelled history and tests both sides of a query. It compares the new receiver to direct words and the earlier Plan, including all 448 ordered wiring pairs at widths one through four. Run `cargo test --locked --release --test oracle -- --nocapture --test-threads=1`. [Output](evidence/oracle.txt).
+
+### Complete observations and reuse
+
+[Two stronger results](CHECKPOINT.md) cover arbitrary common overlapping origins, and replacing a fully observed record by the known word and the exact last-stop bins. Reuse followed by single-site disagreements recovers all the bins. The full reading need not select a unique stop.
