@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`39e9bf72…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_ratio.pl`) were run here on `942e8f19…`; the result matches. It was written at Billy's "Force the ratio". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`d304197d…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_ratio_2.pl`) were run here on `39e9bf72…`; the result matches. It was written at Billy's "Force the ratio". It is about a formulation, against decision 3, and for weak pulls only, as it says at its head.
 - Lean: `checks/EllisRatio.lean` (the report's `Ratio.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortyfifth/` holds `R1_cut.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/cells.lean` (read first) was run here with 1000: flat gaps 0, the gaps answer alike both ways, moved places open no gap, best ratios 1.000378, 0.500072 and 0, and the rule 12, −2 for the six neighbours, 0 for the other eight. As reported.
@@ -33,7 +33,7 @@ The **gap** at an edge: go round the edge through all the cells that meet there,
 
 `STRETCH.md` found the store of small changes, with one free strength. Here is the whole store, from the cells:
 
-- **Flat space holds nothing.** So an edge without a gap holds nothing. To lowest order the store goes with the gap. (Higher powers of the gap would read more than two steps, and `STRETCH.md` shut that out.)
+- **Flat space holds nothing.** So an edge without a gap holds nothing. (`EMPTY.md` takes this demand back. The silent cut alone strikes a store that goes with length. A store that goes with the content of a cell stays free.) To lowest order the store goes with the gap. (Higher powers of the gap would read more than two steps, and `STRETCH.md` shut that out.)
 - **A new place on an edge changes nothing real.** It cuts the edge into two, and both have the same gap. (It also makes new edges. They lie inside an old cell or an old face, and there the angles add up to a full turn. So they have no gap.) So the store of the whole is the sum of the two: w(x + y) = w(x) + w(y). Then w goes with the length, for all ratios of whole numbers. [Lean: `cut_ratio`]
 
 In the register a cut is just as silent: all places read the two halves together as they read the whole edge, and the new place does not see them. [.obl: R1]
@@ -98,7 +98,7 @@ None of this is new to physics. New is the road, and that the ratio needs one pa
 | One strength | supplied (`FALL.md`) |
 | What each new value is made of | supplied (`NEWS.md`) |
 | One pace for all | from the reading of time as acts (`CLOCK.md`). [Mine] It follows, if a tick is an edge (`TICK.md`) |
-| The store: length × gap | **follows** from the silent cut, given that flat space holds nothing |
+| The store: length × gap | **follows** from the silent cut. A store by content is left free (`EMPTY.md`) |
 | γ = 1 | **follows. It is off the list** |
 
 ## 7. What is not shown
