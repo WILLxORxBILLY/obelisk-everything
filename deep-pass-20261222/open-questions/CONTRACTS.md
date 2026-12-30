@@ -72,10 +72,11 @@ A contract fixes final counts, not weights. Weights need a counting convention:
 - **Proof.**
   - If start items i and j are adjacent, then T_{s_i}(s_j) = s_j + s_i, and T_{s_j}(s_i + s_j) = s_i. So two turns carry s_j to s_i, and a connected start links all its start meanings this way.
   - Each turn maps the closure onto itself (p + q with B(p, q) = 1 is T_q(p)). It keeps comparison and addition (F18: "Laws: `T_a² = I` and `B(T_a x, T_a y) = B(x, y)`"; the turn is linear, F18 l.8).
-  - So the closure is the G-orbit of the start meanings, and it is one orbit. ∎
+  - So G maps the start meanings into the closure. Conversely, for h in G and a meaning s, T_{h(s)} = h T_s h⁻¹, since h keeps comparison. So the turn of any orbit element is in G, and a product p + q = T_q(p) of two orbit elements is again in the orbit. So the closure is the G-orbit of the start meanings.
+  - With the first step, a connected start gives one orbit. ∎
 - **Consequence.**
   - Every element of G keeps the number of positive partners a meaning has in the closure. So every meaning of a connected closure has the same number, call it deg.
-  - p + q = m with B(p, q) = 1 holds exactly when q = p + m and B(p, m) = 1. So each meaning is produced by exactly deg / 2 positive pairs of the closure.
+  - p + q = m with B(p, q) = 1 holds exactly when q = p + m and B(p, m) = 1. Then q = T_m(p) is in the closure, since T_m is in G. Each such pair is counted once from p and once from q, so each meaning is produced by exactly deg / 2 positive pairs of the closure.
   - Under K4, each meaning therefore gets deg / 2 witnesses: 1 for one qubit, 3 for the path of 4, 4 for the path of 5. Its final count is its start count plus deg / 2.
 - **Check** (`closure_orbit_check.py`, every start up to 6 items with an edge, 202 starts):
   - the closure equals the set reached by the turns of the start meanings in 202 of 202;
