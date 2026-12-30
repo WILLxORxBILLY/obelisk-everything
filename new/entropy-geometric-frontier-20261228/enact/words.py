@@ -6,7 +6,8 @@ import runpy,sys
 if not __debug__: raise RuntimeError("Enable assertions")
 root=Path(__file__).resolve().parent
 bypass=runpy.run_path(str(root/'bypass.py'))
-examples=['Bypass','Dispatch','Passage']
+incidence=runpy.run_path(str(root/'incidence.py'))
+examples=['Bypass','Dispatch','Passage','Incidence']
 
 def col(key,row):return 'read '+key+' = ['+','.join(map(str,row))+']\n'
 def dispatch():
@@ -80,9 +81,10 @@ refute derive([q0,q1,probe0,probe1],before)
 prove derive([n0,one],before)
 '''
 def build(name):
-    return dict(Bypass=bypass['fixture'],Dispatch=dispatch,Passage=passage)[name]()
+    return dict(Bypass=bypass['fixture'],Dispatch=dispatch,Passage=passage,Incidence=incidence['fixture'])[name]()
 def verify(name,v):
     assert (root/(name+'.obl')).read_text()==build(name)
+    if name=='Incidence':incidence['verify'](name,v)
     if name=='Bypass':bypass['verify'](name,v)
     if name=='Dispatch':
         for i,(s,b,m,w) in enumerate(product([0,1],repeat=4)):

@@ -111,3 +111,12 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'Criterion.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Criterion.link' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+0665c6b933b78760ec5c62a94fb4deaa50239fb46f87ba2d282ec707131c27c6  Ready.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Ready.olean Ready.lean
+'Ready.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ready.cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ready.all_panels' depends on axioms: [propext]
+'Ready.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ready.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ready.certified' depends on axioms: [propext]
+exit 0

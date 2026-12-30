@@ -110,3 +110,21 @@ Raw certify exit 2 missing StandardComplexity 7b35e706f0b1ca46b5abf9cfcbf2c23623
 'Cert_Passage.j_11_derive_proved' depends on axioms: [propext]
 Copy without unused import, exit 0 f17152b30545ea488caa20207d009bb879b00d2df933b6aea528d6f49410e3e4
 All six paths and all three final slots agree.
+Incidence.obl ef66339aaea46af66d27d5f8e7c8c2e19b1c18ce6465093f6d53eb305f517c6f
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 covers proved {'attained_classes': 4, 'status': 'determined'}
+2 covers refuted {'answers': [0, 1], 'collision': [0, 23], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+3 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+4 derive proved {'status': 'derived', 'tree_change_cost': 1}
+5 perp proved {'has_hidden_twins': False, 'least_twin': None}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 1058097edf61a0c302cd2e78a15561e22436c3025be063088fe3104fab9ee32f
+'Cert_Incidence.modelD_valid' depends on axioms: [propext]
+'Cert_Incidence.j_0_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_1_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Incidence.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_4_derive_proved' depends on axioms: [propext]
+'Cert_Incidence.j_5_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 15fa01f2b8fbbc58cb043bd48150364d3eaada8d3b8f2df2344176f9ea592ef8
+All 26 packet profiles match the 36 actual counters and predict activity.
