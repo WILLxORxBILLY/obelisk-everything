@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–08
+# Hidden history · Obelisk 01–09
 
-**Latest · [Report 08](08/README.md)** · [PDF](08/Report-08.pdf) · [Offline atlas](08/atlas/index.html) · [Recurrent computation](08/REDUCTION.md) · [Evidence](08/LEDGER.md) · [Replay](08/replay.sh)
+**Latest · [Report 09](09/README.md)** · [PDF](09/Report-09.pdf) · [Offline atlas](09/atlas/index.html) · [One exceptional comparison](09/SINGLE.md) · [Counted compiler](09/COMPACT.md) · [Exterior recorder](09/EXTERIOR.md) · [Evidence](09/LEDGER.md) · [Replay](09/replay.sh)
+
+**[Report 08](08/README.md)** · [PDF](08/Report-08.pdf) · [Offline atlas](08/atlas/index.html) · [Recurrent computation](08/REDUCTION.md) · [Evidence](08/LEDGER.md) · [Replay](08/replay.sh)
 
 **[Report 07](07/README.md)** · [PDF](07/Report-07.pdf) · [Offline atlas](07/atlas/index.html) · [Recurrent obstruction](07/RECURRENCE.md) · [Evidence](07/LEDGER.md) · [Replay](07/replay.sh)
 

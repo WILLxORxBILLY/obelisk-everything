@@ -28,7 +28,7 @@ If there are involutions, split even and odd $k$ and absorb the offset into the 
 
 At a positive or zero collision no lawful recorder can distinguish the two histories. At a negative collision every pair of finite block permutations has a common positive order. Add enough copies of that order to the index. Two different admissible words at the new common length then act identically on every point. Only the two nonnegative words are executed.
 
-**Width two.** Take $a^{k+1}b$ and $ba^{k+1}$ at $k\ge0$, with one side label. They are distinct as free words. They coincide at $-1$. Every bounded horizon is easy by counting the position of $b$ modulo a sufficiently large modulus, recorded through an invertible update as described in §5. For involution letters use the block $xy$ in place of $a$ and a third distinct letter for $b$.
+**Width two.** Take $a^{k+1}b$ and $ba^{k+1}$ at $k\ge0$, with one side label. They are distinct as free words. They coincide at $-1$. Every bounded horizon is easy by counting the position of $b$ modulo a sufficiently large modulus, recorded through an invertible update as proved in Theorem 09.7. For involution letters use the block $xy$ in place of $a$ and a third distinct letter for $b$.
 
 <!-- page -->
 

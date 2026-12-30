@@ -68,3 +68,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 08 · Synchronized computation under full recurrence
 
 [Report 08](08/REPORT-08.md) resolves the remaining decision question of Edition 07. A private conditional entry and a verification loop on the machine's own trajectory give **recursively enumerable completeness with fixed names and fixed public guard**. No computable flat depth, seed, size or order bound exists in the full rational input. The first positive delay is the sharp class boundary. [Theorem 08.8](08/REPORT-08.md) gives exact wait order for the universal input family and separates it from seed count. The least hard probe count remains open. [Proof](08/REDUCTION.md) · [Ledger](08/LEDGER.md) · [Atlas](08/atlas/index.html) · [Exact replay](08/replay.sh).
+
+## Edition 09 · How few probes suffice?
+
+[Report 09](09/REPORT-09.md) proves **one exceptional directed comparison is sufficient and necessary** for RE-completeness with enough binary names. The least probe count is in [3,496] with arbitrary step tests, [4,540] with one. A single self test is decidable. All three-name menus with a deterministic step are decidable. A seed cap alone gives a period cutoff. A separate reversible recorder on regular histories has a constructive existence test with length and a finite regular label supplied at decoding. [Proofs](09/SINGLE.md) · [Compiler](09/COMPACT.md) · [Recorder](09/EXTERIOR.md) · [Ledger](09/LEDGER.md) · [Atlas](09/atlas/index.html) · [Replay](09/replay.sh).

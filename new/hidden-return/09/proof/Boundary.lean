@@ -34,10 +34,10 @@ theorem forceDown (u v l r s : Rat) (diff : u+v=l+r+s)
     (net : u-v=l+s-r) : v=r ∧ u=l+s := by grind
 
 -- x reads membership in a class; h reads membership in a union.
-theorem route {A : Type} (tag : A → Nat) (w : A → A) (h : A → Prop)
+theorem route {A : Type} (tag : A → Nat) (w : A → A) (h g : A → Prop)
     (frozen : ∀ x, tag (w x)=tag x)
-    (next : ∀ x, h x ↔ h (w x)) (x : A) (k : Nat) :
-    h x ∧ tag x=k ↔ h (w x) ∧ tag (w x)=k := by rw [frozen,← next]
+    (next : ∀ x, h x ↔ g (w x)) (x : A) (k : Nat) :
+    h x ∧ tag x=k ↔ g (w x) ∧ tag (w x)=k := by rw [frozen,← next]
 
 -- Each pair of permutations returns its particular initial point.
 def it {S : Type} (a : S → S) (x : S) : Nat → S
