@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-**[Report 07 · Seed replacement](after/replace/README.md)** · [Path threshold](after/replace/HOPS.md) · [Full syntax](after/replace/SYNTAX.md)
+**[Report 07 · Seed replacement](after/replace/REPORT.md)** · [Interactive atlas](after/replace/atlas.html) · [Proof index](after/replace/README.md) · [Path threshold](after/replace/HOPS.md) · [Full syntax](after/replace/SYNTAX.md)
 
 **[Report 06 · Joint answers](after/glue/REPORT.md) · [Seven-view explorer](after/glue/atlas.html) · [Proof and replay index](after/glue/README.md)**
 

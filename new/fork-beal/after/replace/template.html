@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed replacement · Fork &amp; Beal 07</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006c62;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#172f44;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+.seed{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.seed div{text-align:center;border-radius:4px;padding:6px}.seed .hot{background:var(--sea);color:white}mark{color:#653307;background:#ffcd88;font-weight:bold}summary{font-size:14px;color:var(--sea);cursor:pointer;font-weight:bold}details{padding:7px 0}details .bits{max-height:168px;overflow:auto}td select{padding:6px 4px;max-width:100%}th,td{overflow-wrap:anywhere}select{max-width:100%}.orbit{font-size:13px;margin:14px 0;max-height:230px;overflow-y:auto}.orbit .ok{background:#b5e4d7}.orbit .hot{background:#143441}@media(max-width:500px){.orbit div{font-size:11px;padding:5px 0}}@media(max-width:500px){.seed{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:19px;overflow-wrap:anywhere}td,th,.box{overflow-wrap:anywhere}}@media(min-width:791px) and (max-width:930px){.seed{grid-template-columns:repeat(4,1fr)}} .kg{display:grid;gap:6px;align-items:center;text-align:center;margin:16px 0}.kg .cell{font-size:25px;padding:12px 4px;border:2px solid transparent}.kg .z1{background:#067369;color:white}.kg .z0{background:#e4efec;color:#163449}.kg .cell[aria-pressed="true"]{border-color:#cc6b27;box-shadow:0 0 0 2px #dd9958}.badge{padding:3px;border-radius:4px}.ruler{background:#e3e8eb;height:16px;position:relative;margin-top:10px}.ruler div{background:#08766c;height:16px}.ruler i{position:absolute;top:-3px;height:22px;border-left:2px solid #c45c25}.leg{position:relative;height:26px}.leg span{position:absolute}.leg span:nth-child(2){left:32%}.leg span:nth-child(3){left:49%}.leg span:nth-child(4){right:0}td,.stat strong{overflow-wrap:anywhere}
+.wide{overflow-wrap:anywhere}.heat,.strip,.scores{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;text-align:center;align-items:center;margin:16px 0}.heat{grid-template-columns:19px repeat(var(--cols),minmax(0,1fr))}.heat button{padding:8px 0;min-height:43px;border:0;font-size:15px}.heat button[aria-pressed=true]{outline:3px solid #dc762d;outline-offset:-2px}.strip div{padding:16px 0;font-size:22px;font-weight:bold}.scores{font-size:12px}.track{height:117px;position:relative;background:#edf2f2;margin:6px 0}.track i{display:block;position:absolute;bottom:0;width:100%}.track:before{content:'';border-top:1px solid #78909e;top:50%;position:absolute;left:0;right:0;z-index:1}.scores small{font-size:11px;letter-spacing:0}.ruler{margin:12px 0}.box,td,.stat strong{overflow-wrap:anywhere}.box details{max-width:100%}.no,.ok{padding:1px 3px}.stat sup{font-size:.7em}
+@media(max-width:550px),(min-width:791px) and (max-width:1000px){.heat,.scores{gap:2px}.heat button{font-size:11px;min-height:33px}.heat small,.scores,.scores small{font-size:10px;letter-spacing:0}.heat sup{font-size:8px}.heat{grid-template-columns:12px repeat(var(--cols),minmax(0,1fr))}}</style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 07 &nbsp; · &nbsp; Seed replacement</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 4 Lean modules &nbsp; · &nbsp; 60 native judgments and 60 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function bin(i,d=3){return i.toString(2).padStart(d,'0')}
+const more=(name,s)=>`<details><summary>${name}</summary>${bits(s)}</details>`;
+
+const tabs=['Start cost','Replacement','Walsh paths','Hop scale','Syntax cost','Native controls'],names=['cost','proposal','paths','scale','syntax','native'];
+let section=0,b=3,s=2,w=2,ix=0,db=3,tail=6,wi=2,which=1,hop=1,scaleIdx=9,variant=4,level=5,mode=1,seed=7;
+const choose=(lab,id,xs,v,extra='')=>sel(lab,id,xs,v,id+'=+this.value;'+extra);
+const frac=(n,d)=>n===0?'0':n===d?'1':n===d/2?'½':(100*n/d).toFixed(2)+'%';
+const chips=(a,f)=>`<div class="strip" style="--cols:${a.length}">${html(a,f)}</div>`;
+const line=(pct,col='var(--sea)')=>`<div class="ruler"><div style="width:${pct}%;background:${col}"></div><i style="left:50%"></i></div>`;
+const len=v=>table(['AND','NOT','Circuit bits','CNF bits','Clauses'],[[v.A,v.T,fmt(v.H),fmt(v.L),fmt(v.c)]]);
+const numeral=z=>BigInt(z).toLocaleString('en-US');
+const viz=(data,X,Y,Xname,Yname,selected,xt,yt)=>{
+ const xmax=X(data.at(-1)),xmin=X(data[0]),ymax=yt.at(-1),x=r=>50+365*(X(r)-xmin)/(xmax-xmin),y=v=>178-149*v/ymax;
+ return `<svg viewBox="0 0 464 232" role="img" aria-label="${Yname} against ${Xname}">
+ <g font-size="13" fill="#355565"><text x="50" y="14">${Yname}</text>
+ ${html(yt,n=>`<text x="40" y="${4+y(n)}" text-anchor="end">${n}</text><path d="M50 ${y(n)}H415" stroke="#d5dfdd"/>`)}
+ <path d="M${x(data[selected])} 24V178" stroke="#a55c21" stroke-dasharray="4 4"/>
+ <polyline points="${html(data,z=>x(z)+','+y(Y(z))+' ')}" fill="none" stroke="#17566c" stroke-width="2"/>
+ ${html(data,(z,j)=>`<circle cx="${x(z)}" cy="${y(Y(z))}" r="${j===selected?6:3.3}" fill="${z.tested===false?'#b8592b':'#08766c'}"><title>${X(z)} · ${Y(z)}</title></circle>`)}
+ ${html(xt,i=>`<text x="${x(data[i])}" y="199" text-anchor="middle">${Math.round(X(data[i]))}</text>`)}
+ <text x="230" y="224" text-anchor="middle">${Xname}</text></g></svg>`
+};
+function cost(){
+ const a=D.family[b-1],total=a.cases.length,cap=(i,j)=>a.cap[i*(2*b+2)+j][2],n=cap(s,w),pair=a.cases[ix],bit=pair.seed,seen=Math.min(b,Math.max(s,w-1-b+2*s));
+ const win=!!n&&!!pair.enabled&&!bit.slice(seen,b).includes('1');
+ const heat=`<div class="heat" style="--cols:${2*b+2}"><small>s</small>${html(range(2*b+2),j=>'<small>'+j+'</small>')}${html(range(b+1),i=>'<small>'+i+'</small>'+html(range(2*b+2),j=>{
+ const c=cap(i,j);
+ return `<button aria-label="s ${i}, w ${j}, ${c} successes" aria-pressed="${i===s&&j===w}" style="background:${!c?'#e8edee':2*c===total?'#006c62':'#b4e4d7'};color:${2*c===total?'white':'#17394b'}" onclick="s=${i};w=${j};paint()">${!c?'–':2*c===total?'½':'2<sup>'+Math.log2(c/total)+'</sup>'}</button>`
+ }))}</div>`;
+ return header('01  /  Exact · uniform starting tape','What does a single replacement cost?',
+ 'Enable exactly when z equals the parity of the b pairwise products xᵢyᵢ. A sampler can always return the same zero seed. Its success flag must accept only enabled starts.')+
+ bar(choose('Pairs b','b',ints(1,5),b,'ix=0;s=b-1;w=2;')+choose('Products s','s',ints(0,b),s)+choose('Width w','w',ints(0,2*b+1),w)+choose('Start','ix',a.cases.map((z,i)=>[i,z.seed]),ix))+
+ stats([['Best success',frac(n,total)],['Starts accepted',fmt(n)+' / '+fmt(total)],['First possible s + w',b+1],['Full 2s + w',2*b+1]])+
+ row(box('Choose a budget',`<p>Rows count shared products s. Columns count exposed bits w supplied to the free decoder.</p>`+heat+`<div class="legend"><span class="mut">– Impossible</span><span style="color:#347667">Partial</span><span class="kicker">½ Full coverage</span></div>`+
+ note('Sharp bound','With w ≥ 1 and s + w ≥ b + 1 the best success fraction is min(½, 2<sup>2s+w−2b−2</sup>). Every positive cell has a construction.')),
+
+ box('An attaining procedure',table(['Left x','Right y','z','Enabled','Returned'],[[bit.slice(0,b),bit.slice(b,2*b),bit.at(-1),pair.enabled?'Yes':'No',win?'0'.repeat(2*b+1):'Blank']])+
+ `<p>${!n?'No legal success at this budget.':('Compute '+s+' products. Expose their parity combined with z, the remaining left bits and '+(seen-s)+' matching right bits. Demand zero on the '+(b-seen)+' left bits with missing partners.')}</p>`+
+ `<h3>Fully disclosed source</h3>`+len(a)+more('AND / NOT circuit',a.raw)+more('Tagged CNF',a.cnf)+more('Full prefix witness',pair.model||'No extension')))+
+ note('Scope','The charged input is the starting tape. An unrestricted program can ignore that tape and return zero directly on this family.',true)
+}
+function proposal(){
+ const f=D.family[db-1],N=2**db,n=2**tail,row0=f.dual;
+ return header('02  /  Conditional recovery · exact dual witnesses','One frequent proposal can be enough',
+ 'A verifier can check a raw proposal even where a sampler would blank. The useful tapes change when we expose that proposal. These two experiments separate high output multiplicity from the difficulty of hitting the original starts.')+
+ bar(choose('Proposal bits','tail',ints(2,18),tail)+choose('Product pairs','db',ints(1,5),db))+
+ stats([['Distinct proposals',fmt(n)],['Zero-word tapes',fmt(n+1)+' / '+fmt(2*n)],['Affine margin','1 / '+fmt(row0.den)],['Quadratic margin','½']])+
+ row(box('An exponentially large tail',`<p>On an always-enabled source propose t·x, with one control bit t and ${tail} free bits x. Every proposal verifies. The all-zero seed dominates.</p>
+ <h3>Share of all tapes giving the zero word</h3>`+line(50*(1+1/n))+
+ table(['Word','Multiplicity','Degree'],[['Zero word',fmt(n+1),'2'],['Each other',1,'2']])+
+ note('Proved','An inverse-polynomial mass on one valid proposal suffices if the raw proposal is evaluable with bounded-degree tape features and logarithmically many additional shared products. No bound on the tail is needed.')),
+ box('The cost of testing starts instead',`<p>On the inner-product graph from view 1, a signed combination of affine parities lies below the success indicator. Its absolute coefficient sum is at most one. The best possible mean drops fast.</p>`+
+ table(['Pairs','Best mean','Mass on failures'],D.family.map(o=>[o.b,'1 / '+o.dual.den,(o.dual.den-1)+' / '+o.dual.den]),db-1)+
+ `<p>At b = ${db}, the dual assigns total mass ${N}/${N+1} uniformly to disabled tapes. All ${fmt(row0.count)} nonzero Walsh coefficients of the graph sign have magnitude 1/${N}.</p>`))+
+ note('What Dₘ contributes','With an implicit single-word sampler, Dₘ supplies a bounded list on legal instances. The verified scan needs enough useful outer tapes. The general promise gives no such structural guarantee.',true)
+}
+
+function paths(){
+ const r=D.walsh[wi],m=r.M,n=r.total,G=r.scores[which],mx=Math.max(...G),win=G.indexOf(mx),gap=mx-G.slice().sort((a,b)=>b-a)[1],ok=gap>2;
+ const stepLabels=['Row 0','Edge A','Middle','Edge B','Row 1'];
+ return header('03  /  Exact census · enabled paths','A two-bit jump connects the winner classes',
+ 'Each seed has M scores. Enable only when one score beats every rival by more than two. A legal hop checks both endpoints. Select positions along the proposed crossing to see which can actually be used.')+
+ bar(buttons(['M = 4','M = 8','M = 16'],wi,i=>'wi='+i)+buttons(['One flip','Two flips'],hop-1,i=>'hop='+(i+1)))+
+ stats([['Enabled fraction',frac(r.live,n)],['Half promise',r.legal?'Legal':'Failed'],['Components',hop===1?m:1],['One output covers',frac(r.live/(hop===1?m:1),n)]])+
+ row(box('Inspect the crossing',bar(buttons(stepLabels,which,i=>'which='+i))+
+ bits(r.words[which])+
+ `<div class="scores" style="--cols:${m}">${html(G,(v,i)=>`<div><small>${i}</small><div class="track"><i style="height:${100*(v+2*m)/(4*m)}%;background:${v===mx?(ok?'#08766c':'#b14c2d'):'#b5cbd1'}"></i></div><strong>${v}</strong></div>`)}</div>
+ <p>Score gap ${gap}. ${ok?'Winner '+win+' is enabled.':'This tie is disabled. The path must skip it.'} Bars start at −${2*m}.</p>`+
+ note(hop===1?'Blocked':'Connected',hop===1?'Aligning one bit can keep its winner. An enabled path of one-bit hops cannot change winners.':'Hop from A to B directly. Their distance is two. The middle is never visited.',hop===1)),
+ box('Which sizes are promised?',table(['M','Enabled','Cube','Legal'],D.walsh.map(v=>[v.M,fmt(v.live),fmt(v.total),v.legal?'Yes':'No']),wi)+
+ line(100*r.live/n,r.legal?'var(--sea)':'var(--red)')+
+ `<p>Orange mark at ½. The exact census weights each repeated pair by 1, 2 or 1.</p><h3>Gate and input counts</h3>`+len(r.cost)+
+ `<p class="slim">${r.legal?'The bundle includes the full 32-bit source, tagged formula and five evaluated tapes.':'This is a failed promise control. Its graph is well defined. No exclusion guarantee applies.'}</p>`))+
+ note('What changes','The source stays fixed. Changing the allowed movement changes reachability. An unrestricted replacement can emit the zero seed immediately.',true)
+}
+function scale(){
+ const rows=D.scale,r=rows[scaleIdx],c=r.tested;
+ return header('04  /  Uniform families · asymptotic theorem','How far must an enabled path move?',
+ 'For any polynomial-time radius below the square-root scale by a vanishing factor, a uniform dense family defeats polynomially many local outputs. The chart shows the r = 1 schedule. Large circuits are counted symbolically.')+
+ bar(choose('Seed length','scaleIdx',rows.map((q,i)=>[i,'2^'+q.e]),scaleIdx))+
+ stats([['Blocks',r.b],['Rows per block','2<sup>'+r.q+'</sup>'],['Log₂ components',fmt(r.logCount)],['Sufficient tests',c?'Pass':'Uncertified']])+
+ row(box('Candidate Walsh circuits',viz(rows,r=>Math.log2(Number(r.L)),r=>r.logCount,'log₂ tagged CNF bits','log₂ winner tuples',scaleIdx,[0,5,10,15,20],[0,2500,5000,7500,10000])+
+ `<div class="legend"><span class="amber">Tests inconclusive</span><span class="kicker">Density certified</span></div>`+
+ note('Integer tests',c?'The displayed family passes the sufficient density and spacing checks.':'The proof uses a safe always-enabled fallback here. This row describes only the unconfirmed candidate.',!c)),
+ box('The threshold for coverage',table(['Hop radius','Component count'],[['o(√(n / log n))','Superpolynomial possible'],['Ω(√(n / log n))','Polynomial cover suffices¹']])+
+ `<p>¹ For all but any fixed positive fraction of cube mass. Harper’s theorem gives an existence bound. Finding representatives and routing paths remain separate.</p>
+ <h3>Exact symbolic dimensions</h3><small>Tagged bits</small>`+bits(numeral(r.L))+more('Circuit bits',numeral(r.H))+more('Clause count',numeral(r.c))))+
+ note('Limitation','Only the endpoints of each hop must succeed. If an algorithm chooses its own start, the coverage bound on uniformly drawn seeds no longer applies.',true)
+}
+function syntax(){
+ const d=D.syntax,f=d.variants[variant],origin=d.variants[0],z=d.scales[level];
+ return header('05  /  Arbitrary replacements · charged input syntax','Syntax alone can cost almost the entire input',
+ 'One seed bit must match the final conjunction F. Every variant below is a legal exact-half instance. Changing only gate addresses can redirect a path around a failed gate.')+
+ bar(buttons(d.variants.map(v=>v.name),variant,i=>'variant='+i)+choose('Symbolic address bits','level',d.scales.map((v,i)=>[i,v.u]),level))+
+ stats([['Raw bits',d.H],['Free address bits',d.face],['Minimum s + w','≥ '+d.bound],['Winning seed',f.F]])+
+ row(box('A disclosed circuit with four banks',table(['Bank',...range(8)],f.layers.map((a,i)=>[i,...a.split('').map((v,j)=>v!==origin.layers[i][j]?fl(v,false):v==='1'?fl(v,true):v)]))+
+ `<p>Green positions carry one. Orange positions lost a one relative to the origin. Fixed holes are 3, 5, 6 and 7. The last bank must have four ones for F = 1.</p>`+
+ note('Prefix and seed','In this example the payload equals F. Only seed '+f.F+' reaches prefix '+f.F+'.')+
+ more('Circuit bits',f.raw)+more('Tagged CNF · '+fmt(f.cnf.length)+' bits',f.cnf)+more('Complete satisfying word',f.model)),
+ box('Product plus width bound',viz(d.scales,v=>v.logH,v=>100*v.ratio,'log₂ circuit bits','Lower bound as % of circuit length',level,[0,3,5,7,8],[0,25,50,75,100])+
+ `<p>The bound reaches <b>${(100*z.ratio).toFixed(2)}%</b> at u = ${fmt(z.u)}. The plot counts full encodings, including padding. This family is constructed in time polynomial in the description length.</p>`+
+ more('Exact symbolic lower bound',z.bound)))+
+ note('Structural cost','Exposing every bit to a free decoder costs width H. Two direct seed evaluations solve these examples in polynomial time. The bound does not imply a time lower bound beyond polynomial.',true)
+}
+function native(){
+ const key=mode?'odd':'slack',r=D.native[key],rows=D.native.rows,t=rows[seed],v=t[key];
+ return header('06  /  Native Obelisk · 60 judgments and 60 reversals','Which moves preserve the promise?',
+ 'The two circuits use the same eight raw seeds. Switch the enable test and inspect a start. A blank is kept distinct from either answer bit.')+
+ bar(buttons(['XOR with slack','Odd parity'],mode,i=>'mode='+i)+choose('Seed','seed',rows.map((r,i)=>[i,r.seed]),seed))+
+ stats([['Directed 1-flips',r.directed_one_edges.length],['Greedy minima',r.minima.length],['Circuit bits',r.circuit.length],['CNF bits',r.cnf.length]])+
+ row(box('The two-step repair',table(['Start',mode?'After A':'Greedy','Repaired','Answer'],rows.map(t=>[t.seed,...(t[key]?[...t[key].slice(1),fl(1,true)]:['–','–','–'])]),seed)+
+ `<p>${mode?'Clear the first two bits in turn. Flip the last bit as well whenever a 1 is cleared.':'First clear the slack bit. If the first bit is 1, toggle both leading bits to reach 010.'}</p>`),
+ box('Witness at '+t.seed,(v?chips(v,(x,i)=>`<div class="${i===2?'ok':'slate'}">${x}</div>`)+note('Enabled','The start and both displayed results verify. Every successful run has answer 1.'):note('Infeasible','No extension exists at this fixed seed. No answer is inferred.',true))+
+ more('Complete witness at the start',r.models[t.seed]||'None')+more('Source bits',r.circuit)+more('Tagged formula',r.cnf)+
+ `<h3>A second proposal on the slack circuit</h3><p>On three successful tapes it outputs 010. On one it outputs 100. The two valid words agree on the answer, yet using them as a unique nonblank word would be illegal.</p>`))+
+ note('Proof boundary','The parity path theorem holds at arbitrary lengths in Lean. These native judgments check supplied finite columns, including paid-product and infeasible cases.')
+}
+function paint(){
+ const id=document.activeElement.id;
+ document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+ $('page').innerHTML=[cost,proposal,paths,scale,syntax,native][section]();
+ if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
