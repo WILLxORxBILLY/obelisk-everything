@@ -13,3 +13,5 @@ Lean 4.36.0 with the preceding study's Mathlib and compiled modules. From here r
 All three commands exited zero. [Native replay](native/README.md#3-what-the-replay-checks) includes positive proofs and reversal controls. Complexity statements are written arguments conditional on the stated hypotheses.
 
 [2. Descent with failed coordinates and simultaneous escape](OMISSION.md) · [3. Blueprint readings](READINGS.md). Compile [Tail](Tail.lean) after Pull, [Escape](Escape.lean) after Tail, and [Sides](Sides.lean) after the prior Stops module. [3](Tail.log) + [4](Escape.log) + [3](Sides.log) further reports, all with exit zero.
+
+[2.5 · Common certified omissions](OMISSION.md#25-an-exact-equivalence-for-one-extra-requirement) · [Common.lean](Common.lean) follows Escape and produced [three reports](Common.log) with exit zero.

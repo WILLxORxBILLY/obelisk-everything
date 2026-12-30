@@ -81,3 +81,5 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [03 · Promise separators](after/bridge/README.md) · [Counting, advice and proof limits](after/bridge/SEPARATOR.md) · [44 native judgments and reversals](after/bridge/native/README.md).
 
 * [03.2 · What certified omissions imply](after/bridge/OMISSION.md) · [03.3 · Labelled support, Force and weighted mass](after/bridge/READINGS.md) · [Proof logs](after/bridge/README.md).
+
+* [03.2.5 · Exact common-omission equivalence](after/bridge/OMISSION.md#25-an-exact-equivalence-for-one-extra-requirement) · [Formal implications](after/bridge/Common.lean) and [reports](after/bridge/Common.log).

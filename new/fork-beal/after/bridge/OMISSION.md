@@ -60,3 +60,16 @@ $$
 Here $g(x)=2\lfloor\log_2 x\rfloor+1$. The base omits one unit and changes the clause header to $g(C+2)$. The list adds $g(m)$ to the sum. In the selector construction each old formula is copied at most $m$ times. Size is polynomial in true source bit length at fixed $m$, including the variable-index changes. Declared but unused variables require no enumeration.
 
 [Lean reports for the tail](Tail.log) · [Lean reports for the simultaneous obstruction](Escape.log). Quantifier manipulation, descent and exclusion are formal. The NP instantiation, class consequences, layouts and finite-exceptions argument are written proofs.
+
+## 2.5 An exact equivalence for one extra requirement
+
+For any fixed $m\ge1$ the following are equivalent.
+
+1. $\mathrm{NP}=\mathrm{coNP}$.
+2. A verifier as in section 2.1 exists, with just this extra condition. For every unsatisfiable $G$, the $m$ equal-layout lists $T_{0,b}(G)$, $1\le b\le m$, have **some common certified omitted rank**. The certificates may differ by list. The rank may depend on $G$. No commonality is required on any other tuples.
+
+For 2 to 1, write $i$ for such a rank. It is positive, since all these lists actually have rank zero. In particular $T_{0,i}(G)$ admits omission $i$. For a satisfiable source this would be its true rank and is impossible for every $i$. The finite union of the corresponding polynomially bounded certificate predicates therefore equals UNSAT. Even finitely many exceptional negative sources can be accommodated by hardwiring. This argument also shows that the full verifier guarantee is stronger than is needed for this direction.
+
+For 1 to 2, an unsatisfiable first component now has an NP certificate, as does a satisfiable one. On nested lists omit 1 in the former case, 0 in the latter. The two checks are mutually exclusive, cover every tuple and are sound on the promise. Every all-failed list has the same certified answer 1. The argument never inspects a nonexistent prefix value.
+
+[Common.lean](Common.lean) checks the logical step to the one-sided union predicate in section 2.3 and the canonical rank choice. [Three reports](Common.log). The complexity equivalence is a written consequence. Under an intermediate cap this tiny commonality requirement is already too much. Under an arbitrary finite upper bound the lower premise $h(1)=2$ need not hold. Neither the verifier premise by itself nor commonality follows from a bound on legal prefix answers in this proof.
