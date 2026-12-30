@@ -35,3 +35,7 @@ For all $\binom n2$ pairwise products the degree-two matrix is the identity. For
 [Unique-prefix CNFs](PROMISE.md) show why failure of the full-cube condition has a strong consequence for every fixed layout. Turn any subset of $B$ disjoint blocks from tautologies into constraints fixing the same word. Some word must make the original record occur **only** at the all-off input. Thus one and the same record indicator has every ANF coefficient one on this restriction. A single unchanged activation for each word, even at different positions, would give the entire cube at the baseline record. Only the nonzero activations in this argument are promised formulas.
 
 The [finite native example](native/README.md#a-separate-finite-prefix-control) checks actual prefixes with multiple completions. Even a perfectly correct finite certificate of absence on a selected sample leaves open what happens outside the sample.
+
+## A reduction at all fixed prefix lengths
+
+[The cap and covering theorem](CAP.md) gives a sharp alternative for panels on ordered CNFs. Either every positive prefix length has the full-cube property or a single finite cap bounds the minimum worst remaining support at all lengths. The exact profile is `min(2^k,c)`. Thus **unbounded growth at any rate would suffice**. The argument preserves the actual promise, including every completion. The result leaves the cap undetermined.

@@ -43,3 +43,5 @@ All three compiled with exit 0. The ANF coefficient convention in `Degree` is th
 Run Lean with the environment above and the compiled earlier modules in the search path. From `after/`, [Flag.lean](after/Flag.lean) imports Last and passes with the same strict flags. [Five reports](after/logs/Flag.log) · [Proof and limitations](after/README.md) · [Construction, Lean evidence and 62 native checks](after/native/README.md).
 
 * [Promise](after/Promise.lean), [Probes](after/Probes.lean) and [Activation](after/Activation.lean), in order after Uniform. [Seven](after/logs/Promise.log), [twelve](after/logs/Probes.log) and [two](after/logs/Activation.log) reports. [Source, examples and reproduction](after/PROMISE.md).
+
+* [Wrap](after/Wrap.lean), [Cap](after/Cap.lean) and [Cover](after/Cover.lean), in order after Promise. [Six](after/logs/Wrap.log), [five](after/logs/Cap.log) and [six](after/logs/Cover.log) reports. [Proof, conditional closure and exact coverage](after/CAP.md).
