@@ -1,0 +1,43 @@
+# 05 · Which games are priced by the December defect?
+
+## Theorem 5 · One residual map, several different optimal experiments
+
+The [December blocks B34–36](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba4/recovery-20261228/reports/RECOVERED-THREADS.md.parts/0002.part#L6667-L7058) contain the signed compression and simultaneous rank argument. The screen text has OCR gaps. The following derivation fixes the operators explicitly. See also [Entropy 22 §§1–3](https://github.com/WILLxORxBILLY/obelisk-everything/blob/05c42853/new/entropy-geometric-frontier-20261228/gluing/README.md). None of its weights follow from incidence.
+
+Give every case positive probability. Let $P$ be orthogonal conditional expectation onto $K=L^2(R)$, $e=1$, $X$ a sign of a future answer, and $T$ multiplication by $X$. Here $T$ is an operator. Write $A=PTP$, $L=(I-P)TP$, $D=PT^2P-A^2=L^*L$, $m=E[X\mid R]$. On $K$, $A$ multiplies by $m$ and $D$ by $1-m^2$. A mixed bin contributes one normalized residual direction. All other bins are already forced. A missing bin has no vector. The residual is invisible under $P$ but affects subsequent actions.
+
+**A payoff family that measures the entire hierarchy.** Supply the actual law and allow a terminal squared-error forecast of $X f(m)$, where the adversary chooses and announces a real polynomial $f(z)=\sum_{i=0}^k u_i z^i$ before play. No restricted coefficients are inferred from the binary syntax. Given $R$, the optimal prediction is $m f(m)$. The loss relative to the informed player is exactly
+$$
+ u^\top B_k u,\qquad
+ (B_k)_{ij}=b_{i+j},\qquad
+ b_j=\langle Le,LA^j e\rangle=E[(1-m^2)m^j]=M_j-M_{j+2},\quad M_j=E m^j .
+$$
+This follows by Pythagoras in $L^2$ and multiplication on $K$. Taking sums and differences of announced monomials prices even **signed** entries by polarization. Negative entries need not themselves be losses. With $\|u\|_2\le1$, the worst optimal loss after retaining an extra $l$ real orthogonal directions for linear prediction is exactly $\lambda_{l+1}(B_k)$ in decreasing order, zero past rank. Indeed the residual synthesis matrix has columns $LA^i e$. Project onto its top $l$ left singular vectors. Every $l$-space misses some image from the first $l+1$ right singular vectors by a dimension argument. This is an exact minimax theorem with the added features chosen **before** the adversary. It charges real linear features with arbitrary linear coefficients. A free nonlinear decoder of an arbitrary real encoding would destroy this lower bound.
+
+For an arbitrary weighted menu of complete deterministic response indicators the identical argument gives the squared singular values of their centered synthesis matrix. If $C$ is a matrix of accessible linear readings of a probability law, including normalization, and $F$ a requested response matrix, the number of additional scalar readings to determine $F\mu$ throughout a full simplex is $\operatorname{rank}(F|_{\ker C})$. Necessity uses small signed perturbations at an interior point and sufficiency a basis modulo the span of $C$. On affine restrictions use the allowed tangent space. The two rank tests concern different variables: functions of a case and linear measurements of a law.
+
+### When ordinary record repair has a different price
+
+Permit an extra **classical symbol** $Z$ before an arbitrary decoder, and assume this repair can access the sign itself. For an announced $f$ the remaining Bayes squared loss is $E[f(m)^2\operatorname{Var}(X\mid R,Z)]$. One bit suffices for zero loss for **all** $k$, whereas $\operatorname{rank}B_k$ reaches the number of distinct mixed conditional means by the Vandermonde argument. The difference can diverge. The conditional log-loss cost before repair is $E h_2((1+m)/2)$. The worst-case sharp sign guess costs one additional bit on any mixed bin even at arbitrarily small nonzero mass. The rank of $D$ counts all mixed bins, including equal-mean copies.
+
+For a complete simultaneous response word, choose the parity characters of its bits. Include the record indicators multiplying the characters. In each occupied bin with $N_r$ distinct words the centered Gram has rank $N_r-1$, because Walsh inversion gives all indicators. The least **total extension** of the readable $K$ invariant under the sign multiplications adds $\sum_r(N_r-1)$ directions. Closure is the joint record partition algebra. The corresponding total number of sharp labels is $\sum_r N_r$. A separate fixed-width factor with arbitrary decoder given $R$ needs only $\max_r N_r$ symbols, and optimal conditional log-loss is the weighted entropy. With two fair bits the laws of $(B,B)$ and $(B,1-B)$ have equal separate signed prices but opposite forced parities. On three bits the even-parity law and the uniform law agree on all pairs and differ in joint rank by four. Always form the joint table **before** repair.
+
+### Toeplitz feasibility and the price of a physical clock
+
+On $K+TK$ the reflection product $Q=(2P-I)T$ is a rotation on each mixed plane, with cosine $m$, and a sign on pure lines. Put $c_t=\langle e,Q^t e\rangle=E\,T_t(m)$, where $T_t$ is the Chebyshev polynomial. In particular $c_4=1-8b_2$, so $16b_2=\|Q^4e-e\|^2$. The scalar sequence through $c_n$ determines the ordinary moments through order $n$ by the nonzero leading coefficients. Its real Toeplitz matrix $K_n=(c_{|i-j|})_{0\le i,j\le n}$ with $c_0=1$ is positive semidefinite iff there is a cyclic orthogonal realization of that **prefix**, of minimum real dimension $\operatorname{rank}K_n$. Necessity is the orbit Gram. For sufficiency map the first $n$ Gram vectors to the last $n$. Equal Grams make this an isometry, extendible to an orthogonal operator. Resolving its rotation planes and real eigenlines gives a bias law. It does not guarantee the original named bins or a specified period. If a literal model must retain the bins, check the original sign masses instead. An initial sign held fixed has every two-date product one, even with $m=0$ where this reflection has second return minus one.
+
+For the cyclic **operational** price add the constraints that the spectrum lies on $n$th roots and the required overlaps vanish. Equivalently complete a *circulant* positive Gram of diagonal one with zeros at the edge differences. The minimum rank is exactly Theorem 4 at zero error by finite Fourier diagonalization. If a prefix is also required, constrain those entries in the circulant problem for a stationary pure cyclic realization. An unrestricted prefix with $c_1=0$ needs just two dimensions. A period-five clock with the same zero needs three. This is a direct obstruction to treating Toeplitz prefix rank as a reusable resource law. Real cyclic realizations also require symmetric spectral weights. The displayed three-point optimum has this symmetry.
+
+### Original controls and entropy loci
+
+With the counted sign orientation use 269 positive and 17 negative flat labels of mass 512 each, and eight active parity labels containing 512 words each, split 256/256. Total mass 150,528. The original nine $z$ and three $c$ bits supply the three visible triple parities and the unobserved $c$ parity. These counts are a supplied law. The 294-bin record has
+$$
+ d=6/7,\quad U=b_0=4/147,\quad d^2+U=16/21,\quad b_j=0\ (j>0).
+$$
+Thus fourth return one hides a positive defect. The arbitrary repair symbol count is 2, the extension rank is 8, the total label count 302, the limiting Hankel rank 1, the cyclic scalar dimension 4, the fair-on-mixed conditional entropy $4/147$ bits and the Bayes sign error $2/147$. The all-zero-defect case also has fourth return one. The literal third condition $b_1=dU$ fails at counted. The fourth-return calculation uses no repeated preparation.
+
+Set $d=|E m|$, $U=E(1-m^2)$, $r=\sqrt{d^2+U}$, $g(t)=h_2((1-t)/2)$. The geometric state with Bloch length $r$ has spectral entropy $g(r)$, axial measurement entropy $g(d)$, while the conditional entropy is $E g(m)$. The spectral maximum is at the center $r=d=0$, where the sign is fully recovered. The axial maximum fills $d=0$. The conditional maximum is precisely its rim $U=1$. At fixed $d$, Jensen for the strictly concave function $t\mapsto g(\sqrt t)$ gives
+$$
+ g(r)+E g(m)\le 2g\left(\sqrt{(1+d^2)/2}\right)
+$$
+with equality exactly at constant $|m|$ and $U=(1-d^2)/2$. Concavity follows by expanding $g(\sqrt t)=1-\sum_{j\ge1}t^j/[2j(2j-1)\ln 2]$. The joint maximum at $d=0$ is the equilibrium circle $r^2=1/2$. A sign revealed half the time and otherwise fair has the same point as a balanced mixture of means $\pm1/\sqrt2$ and smaller conditional entropy. Optimizing the spectral or conditional scalar alone is not a strategy for preserving arbitrary joint futures.
