@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`70c9150f…`). It was written at Billy's "Force the empty cell". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`7f55d952…`), after `checks/ellis/computed/fix_empty.pl` (read first) was run here on `70c9150f…`; the result matches. It was written at Billy's "Force the empty cell". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisEmpty.lean` (the report's `Empty.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `rest_balance`, `speeds_up` and `from_the_start` take the law for fine cells, as the report says.
 - `.obl`: `checks/ellis/obl/fortyeighth/` holds `E1_cut_cell.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/hold.lean` (read first) was run here with 200 ticks per unit: growth turns from slowing to speeding at 1.145; with only content-keeping changes the number that comes out stays at 0.5016, 1.0016, 2.0015 (the report's 800-tick values are 0.5001, 1.0001, 2.0001; the difference fits the stated quarter per halving).
@@ -7,7 +7,7 @@
 
 # Does an empty cell hold something?
 
-Agent-written, Dec 30, 2026. Forty-eighth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-eighth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 1, 4 and 9.
 
 The question left by `EXPAND.md`: there, growing space could only slow down, and nature's speeds up. The reason was a demand of my own in `RATIO.md`, that flat space holds nothing. Must that be so?
 
@@ -35,6 +35,8 @@ Let an empty cell hold so much for each place, for each length, for each wall by
 
 - The four new contents add up to the old one, wherever the new place is. [Lean: `content_adds`]
 - The cut makes a new place, new lengths and new walls. These cost something, unless each of the three numbers is nothing. [Lean: `only_content`, for cells of every size]
+
+A review found a family that this leaves out: a store of length × any reading of the gap that is nothing without a gap, such as length × gap × gap. It passes the cut too, since the new edges have no gap. But where there is no gap it holds nothing, so it is no store of an empty flat cell. The first of the family, length × gap, is the rule we have. What strikes the others is not the cut: they read more than two steps (`STRETCH.md`).
 
 **So one number is left: how much is held for each unit of content.** The cut also strikes a store that goes with length alone. That is what I needed the demand for in `RATIO.md`. So "length × gap" stays, and the demand goes.
 
@@ -74,7 +76,7 @@ The program ran the 600 cells by that rule. Only the first step was given. The n
 | The number is in the law | one number |
 | Only changes that keep each content are compared | that demand. The number is then in the start |
 
-By the grounding rule each of the three is an added assumption. **I found no ground in the register for the third demand.** One reading would give it: if the content of a cell is a count of its acts, then two ways to see the same acts have the same content. But in this formulation it is no count: the places stay, and the cells between them grow. [Mine]
+By the grounding rule each of the three is an added assumption. None is cheaper than the others: each supplies one thing. **I found no ground in the register for the third demand.** One reading would give it: if the content of a cell is a count of its acts, then two ways to see the same acts have the same content. But in this formulation it is no count: the places stay, and the cells between them grow. [Mine]
 
 Growing space alone cannot tell the last two ways apart. Ellis and his co-writers say the same of the two laws.
 
@@ -110,7 +112,9 @@ G. F. R. Ellis, H. van Elst, J. Murugan and J.-P. Uzan, "On the trace-free Einst
 
 ## 9. The next reduction
 
-One reading would put the number into the start with a ground, and might even give its size. In causal set theory the content of a region is a count of its elements. A count is only sharp to its square root. M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin (2002) get from this a number that goes up and down about zero, by one over the square root of the content. That is the right order of size for nature. (They must assume that the middle value is zero.) In `CLOCK.md` time already is a count of acts. **So the question to force is: is the content of a cell a count of its acts?**
+One reading would put the number into the start with a ground, and might even give its size. In causal set theory the content of a region is a count of its elements. A count is only sharp to its square root. M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin (2002) get from this a number that goes up and down about zero, by one over the square root of the content. That is the right order of size for nature. (They must assume that the middle value is zero.) **But this pulls the other way from section 3.** There the number never changes. By a count it goes up and down with time, since the content is kept only up to its square root. So a count would not simply give a ground for "keep each content". And if the push in nature does change (section 6), that speaks for the count, and against the constant.
+
+In `CLOCK.md` time already is a count of acts. **So the question to force is: is the content of a cell a count of its acts?**
 
 ## 10. How it was checked
 

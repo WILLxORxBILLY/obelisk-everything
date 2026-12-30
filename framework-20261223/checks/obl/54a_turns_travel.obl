@@ -1,0 +1,43 @@
+# Step 170. A row of eight places 0 to 7. The start item p1 joins 0 and 1, p2 joins 1 and 2, and so on; neighbours are other. First beat: p1, p3, p5, p7 turn. Second beat: p2, p4, p6.
+model Row {
+  port [p1, p2, p3, p4, p5, p6, p7]
+  compare = [[0, 1, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 1, 0]]
+}
+zero_ = other(p1, p1)
+read zero = zero_
+# the thing from 0 to 2 travels as it is: after one beat it is the one from 1 to 3
+z1 = other(turn(p7, turn(p5, turn(p3, turn(p1, other(p1, p2))))), other(p2, p3))
+read r1 = z1
+prove force(zero, 0, r1, 0)
+# after two beats it is the one from 2 to 4
+z2 = other(turn(p6, turn(p4, turn(p2, turn(p7, turn(p5, turn(p3, turn(p1, other(p1, p2)))))))), other(p3, p4))
+read r2 = z2
+prove force(zero, 0, r2, 0)
+# after three from 3 to 5
+z3 = other(turn(p7, turn(p5, turn(p3, turn(p1, turn(p6, turn(p4, turn(p2, turn(p7, turn(p5, turn(p3, turn(p1, other(p1, p2)))))))))))), other(p4, p5))
+read r3 = z3
+prove force(zero, 0, r3, 0)
+# the thing from 4 to 6 goes to 5 to 7 at the first beat
+z4 = other(turn(p7, turn(p5, turn(p3, turn(p1, other(p5, p6))))), other(p6, p7))
+read r4 = z4
+prove force(zero, 0, r4, 0)
+# odd ends go the other way: from 5 to 7, after two beats, to 3 to 5
+z5 = other(turn(p6, turn(p4, turn(p2, turn(p7, turn(p5, turn(p3, turn(p1, other(p6, p7)))))))), other(p4, p5))
+read r5 = z5
+prove force(zero, 0, r5, 0)
+# an odd and an even end: from 3 to 4, after two beats, to 1 to 6: it grows by two at each beat
+z6 = other(turn(p6, turn(p4, turn(p2, turn(p7, turn(p5, turn(p3, turn(p1, p4))))))), other(other(other(other(p2, p3), p4), p5), p6))
+read r6 = z6
+prove force(zero, 0, r6, 0)
+# items of one beat are silent to each other, so their order does not matter
+z7 = other(turn(p5, turn(p1, turn(p3, turn(p7, other(other(other(other(p2, p3), p4), p5), p6))))), turn(p7, turn(p5, turn(p3, turn(p1, other(other(other(other(p2, p3), p4), p5), p6))))))
+read r7 = z7
+prove force(zero, 0, r7, 0)
+# two neighbours are other, so they can not turn at one beat: their order matters
+z8 = other(turn(p2, turn(p1, p1)), turn(p1, turn(p2, p1)))
+read r8 = z8
+refute force(zero, 0, r8, 0)
+# the same beat twice is nothing
+z9 = other(turn(p7, turn(p5, turn(p3, turn(p1, turn(p7, turn(p5, turn(p3, turn(p1, other(other(p1, p2), p3))))))))), other(other(p1, p2), p3))
+read r9 = z9
+prove force(zero, 0, r9, 0)
