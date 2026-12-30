@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Finster • pair ledger</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f8f5;color:#142d42;font:16px/1.4 system-ui;margin:auto;padding:3vw;max-width:1170px}main{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}h1{font:clamp(31px,4vw,54px)/1.1 Georgia;margin:18px 0}b{color:#047969;letter-spacing:1px;font-size:13px}h2{font-size:22px}section,aside{background:#fff;border:1px solid #d3dedb;padding:20px;border-radius:12px}canvas{width:100%;aspect-ratio:1;display:block;cursor:crosshair;margin:14px 0 5px;image-rendering:pixelated}button,input{font:inherit;padding:7px 10px;border:1px solid #aecbc3;border-radius:6px;background:white;color:#153047;margin-bottom:7px}button{cursor:pointer}button[aria-pressed=true]{background:#124056;color:white}button:hover{border-color:#005747}p{margin:10px 0 18px}small{font-size:14px}output{display:block;color:#057567;font-size:22px;font-weight:bold}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:6px 2px;border-bottom:1px solid #dedede}td:first-child,th:first-child{text-align:left}#label{font-size:14px;margin:4px auto}.line{height:10px;background:linear-gradient(90deg,#f7e583,#3aa486,#10265c)}@media(max-width:800px){main{grid-template-columns:1fr}body{padding:18px}button{font-size:14px}}
+</style><b>FINSTER　/　04　 •　 PAIR LEDGER</b>
+<h1>Which spectra needed the most work?</h1>
+<p id="head"></p><main><section><button id="start">First pass</button> <button id="end">Final coverage</button> <button id="slack">Lower bounds</button>
+<canvas width=734 height=734 id="plot" aria-label="Matrix of closed spectrum boxes with mirror symmetry. Select a pixel or enter both indices."></canvas><div id="label"></div><small>Shape index increases from left to right and bottom to top. Each verified pair covers both poles and the full spectral weight interval.</small></section>
+<aside><b>INSPECT A PAIR</b><h2 id="pair"></h2>
+<label>Left <input type=number min=0 max=733 id="x"></label> <label>Right <input type=number min=0 max=733 id="y"></label><br>
+<button id="weak">Weakest bound</button> <button id="dense">Most leaves</button>
+<table><thead><tr><th>×1024</th><th>Left</th><th>Right</th></tr></thead><tbody id="rows"></tbody></table>
+<p>All endpoints are exact multiples of 1/1024. Only admissible spectra within these boxes are compared.</p><output id="num"></output><p id="details"></p>
+<small>These rounded values are lower bounds before display rounding on the computed boxes. Smaller bounds can reflect how tightly a box just passed. A separate analytic estimate with validated remainders handles contact boxes, where true zero slack occurs.</small></aside></main>
+<script>
+const data=__DATA__, $=x=>document.getElementById(x), d=new DataView(Uint8Array.from(atob(data.bytes),v=>v.charCodeAt(0)).buffer),c=$('plot'),ctx=c.getContext('2d'),M=734;
+let a=data.lo[0],b=data.lo[1],mode='end',dense=[0,0],high=0,base;
+$('head').textContent=data.n.toLocaleString('en-US')+' verified pairs of closed boxes. '+(269745-data.n).toLocaleString()+' open. Select a pixel to read the underlying record.';
+function offset(x,y){if(x>y)[x,y]=[y,x];return 14*(734*x-x*(x+1)/2+y)}
+function draw(m){
+mode=m;for(let id of ['start','end','slack'])$(id).setAttribute('aria-pressed',m===id);
+base=ctx.createImageData(M,M);
+for(let y=0;y<M;y++)for(let x=0;x<M;x++){
+let p=offset(x,y),k=d.getUint8(p+13)&3,n=d.getUint32(p+8,true);if(n>high){high=n;dense=[x,y]}
+let rgb=[[212,90,34],[199,230,223],[3,121,105],[55,79,176]][k];
+if(m==='start'&&k>1)rgb=[212,90,34];
+if(k&&m==='slack'){let z=Math.max(0,Math.min(1,-Math.log2(d.getFloat64(p,true))/35)),pal=[[247,229,131],[58,164,134],[16,38,92]],i=z<.5?0:1;rgb=pal[i].map((q,j)=>q+(2*z-i)*(pal[i+1][j]-q))}
+base.data.set([...rgb,255],4*((M-1-y)*M+x))}
+$('label').innerHTML=m==='slack'?'<div class=line></div>1　→　smaller certified bound　→　2⁻³⁵':m==='start'?'Teal • '+data.first.toLocaleString()+' passed　 Orange • '+(269745-data.first).toLocaleString()+' pending':'Pale teal • first pass　 Deep teal • retry　 Blue • tighter retry　 Orange • open';
+select(a,b)}
+function select(x,y){a=x;b=y;$('x').value=a;$('y').value=b;ctx.putImageData(base,0,0);ctx.beginPath();ctx.arc(a,733-b,9,0,Math.PI*2);ctx.strokeStyle='#ac3014';ctx.lineWidth=3;ctx.stroke();
+let p=offset(a,b),f=d.getUint8(p+13),k=f&3,n=d.getUint32(p+8,true);$('pair').textContent='Pair '+(p/14);$('rows').innerHTML=['w','m','d'].map((q,i)=>'<tr><td>'+q+'</td>'+[a,b].map(v=>'<td>['+data.boxes[v].slice(i*2,i*2+2).join(', ')+']</td>').join('')+'</tr>').join('');
+let ok=k&&(mode!=='start'||k===1);
+$('num').textContent=ok?(n? '≈ '+(Math.floor(1e19*d.getFloat64(p,true))/1e19).toExponential(7):'Local estimate'):'Pending';
+$('details').textContent=ok?['','First pass','Retry','Tighter retry'][k]+' • '+n.toLocaleString()+' computed leaves • depth '+d.getUint8(p+12)+(f>3?' • includes local estimate.':'.'):'No complete certificate in this view.';}
+for(let id of ['slack','end','start'])$(id).onclick=()=>draw(id);
+c.onclick=e=>select(Math.floor(e.offsetX*734/c.clientWidth),733-Math.floor(e.offsetY*734/c.clientHeight));$('weak').onclick=()=>select(...data.lo);$('dense').onclick=()=>select(...dense);
+for(let q of ['x','y'])$(q).onchange=()=>{let f=id=>Math.max(0,Math.min(733,Math.round(+$(id).value)));select(f('x'),f('y'))};
+draw('end')
+</script></html>

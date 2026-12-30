@@ -71,14 +71,14 @@ hr{border:0;border-top:1px solid #d3dce1;margin:17px 0}
 <div class="foot"><b>Coordinates</b> &nbsp; The operator is (I + v · Γ) / 4. The first frame uses Pauli profiles 1, 2, 7, 11, 15. Axis numbers are low-bit-first profile integers. A planar projection cannot preserve every angle.</div>
 </section>
 <section id="front" hidden>
-<h1>Global bounds at the starting audit</h1>
+<h1>Where the ten words minimize action</h1>
 <p>The budget limits size to T ≤ B. Solid green traces the exact global minimum S on the low-budget segment.</p>
 <div class="split">
 <div class="card">
 <div class="row" style="justify-content:space-between"><h2>Action and size</h2><label><input id="fullSize" type="checkbox"> Full size range (log T)</label></div>
 <div class="key"><span><i style="color:#007568"></i>Global frontier</span><span><i style="color:#236aa0"></i>Feasible mixtures</span><span><i style="border-top-style:dashed;color:#52697e"></i>Lower bound</span><span><i class="sample"></i>Sampled weights</span></div>
 <svg id="budgetPlot" viewBox="0 0 720 368" aria-label="Physical action versus budget"></svg>
-<div class="caption">The blue curves plot actual measures at B = T. Each also works to its right. Shaded blue marks the gap between a lower bound and the best displayed feasible choices. Open circles sample 38 reweightings of W.</div>
+<div class="caption">The blue curves plot actual measures at B = T. Each also works to its right. The upper edge of the shading from P onward is the exact frontier on W ∪ P ∪ C. Interior budgets may admit other, better laws globally. Open circles sample 38 reweightings of W.</div>
 </div>
 <div class="card">
 <h2>Mix two measures</h2>
@@ -87,16 +87,16 @@ hr{border:0;border-top:1px solid #d3dce1;margin:17px 0}
 <div class="pair" id="mixStats"></div>
 <div id="formula" class="caption"></div>
 <hr><h3>Ten-word budget</h3>
-<p>Below 9/80, W is infeasible. At every higher budget, adding sufficiently little cube mass strictly lowers S. This leaves a single candidate budget.</p>
-<div class="note">◆ &nbsp; At B = 9/80 the ten words are certified optimal in the small-split class. This panel shows unrestricted bounds at audit 3259233.</div>
+<p>Below 9/80, W is infeasible. At every higher budget, adding sufficiently little cube mass strictly lowers S. Only B = 9/80 selects W.</p>
+<div class="note">◆ &nbsp; At B = 9/80 the ten words uniquely attain S = 1/80 up to unitary conjugation. The dashed lines are global lower bounds.</div>
 </div>
 </div>
 <div class="card kpanel">
 <div class="kline"><h2>Multiplier κ for S + κT</h2><input type="range" id="kappa" aria-label="Multiplier on a logarithmic scale" min="-1800" max="270" value="-903"><output id="kVal"></output></div>
-<svg id="regions" viewBox="0 0 1150 104" aria-label="Multiplier intervals, logarithmic scale"></svg>
+<svg id="regions" viewBox="0 0 1150 119" aria-label="Multiplier intervals, logarithmic scale"></svg>
 <div class="caption" id="whatK"></div>
 </div>
-<div class="foot"><b>Evidence</b> &nbsp; The W interval is necessary. The violet diamond represents a certified interval 1/8 ± 10⁻⁶ for the restricted spectral class only. P is globally optimal from the positive root of 1904κ² + 5272κ − 2401 through 5/4. H is globally optimal from 5/4 onward.</div>
+<div class="foot"><b>Evidence</b> &nbsp; For W, [1/36, 1/6] is necessary globally and exact on W ∪ P ∪ C. The diamond marks global certification at 1/8 ± 2⁻⁴⁵, narrower than a pixel. P is globally optimal from the positive root of 44144κ² + 10072κ − 3841 through 5/4. H is globally optimal from 5/4 onward.</div>
 </section>
 <section id="frames" hidden>
 <h1>One Beal output, four extreme selectors</h1>
@@ -202,7 +202,7 @@ function geometry(){
 }
 bind('data-law',k=>{law=k;pick=0;geometry()});$('angle').oninput=geometry;
 let mix='WC';
-const k0=(Math.sqrt(5272**2+4*1904*2401)-5272)/(2*1904);
+const k0=(Math.sqrt(10072**2+4*44144*3841)-10072)/(2*44144);
 function ST(k,u){return data.curves[k].map(row=>sum(row.map((a,i)=>q(a)*u**i)))}
 function frontier(){
  mark('data-mix',mix);
@@ -211,7 +211,7 @@ function frontier(){
  $('mixStats').innerHTML=stat('Action S',fmt(S,6))+stat('Size T',fmt(T,6));
  let all=$('fullSize').checked,X0=all?.052:.061,X1=all?6:.157,Y1=.032;
  const X=b=>66+625*(all?Math.log(b/X0)/Math.log(X1/X0):(b-X0)/(X1-X0)), Y=s=>309-278*s/Y1, point=([s,t])=>[X(t),Y(s)];
- function lower(b){return Math.max(0,9/80-5*b/4,3/160+k0*(3/40-b))}
+ function lower(b){return Math.max(0,9/80-5*b/4,3/160+k0*(3/40-b),17/640-b/8+2**(-45)*Math.abs(b-9/80))}
  function upper(b){
     if(b<=3/40)return 9/80-5*b/4;
     if(b<=9/80)return Math.min(3/160,ST('WP',2-Math.sqrt(80*b-5))[0]);
@@ -220,7 +220,7 @@ function frontier(){
  // T_WP(q) = 9/80 - q/20 + q²/80. The inverse has sqrt(80B - 5).
  let s='<defs><clipPath id="clip"><rect x="65" y="30" width="627" height="281"/></clipPath></defs>';
  s+=rect(X(X0),Y(Y1),X(1/15)-X(X0),278,'#f6e6df');
- let arr=times(501,i=>all?.075*(X1/.075)**(i/500):.075+(X1-.075)*i/500);
+ let arr=times(501,i=>all?.075*(X1/.075)**(i/500):.075+(X1-.075)*i/500);arr.push(.1125,29/320,17/80,(.075*k0-1/128)/(k0-.125));arr=arr.filter(b=>b<=X1+1e-10).sort((x,y)=>x-y);
  s+=path([...arr.map(b=>[X(b),Y(upper(b))]),...arr.slice().reverse().map(b=>[X(b),Y(lower(b))])],'none',0,'#e9f1f9');
  for(let b of (all?[1/15,.1125,.2,.5,1,2,5]:[1/15,.075,.09,.1125,.13,.15])){
   s+=line(X(b),Y(0),X(b),Y(Y1),grid)+text(X(b),332,b===1/15?'1/15':b===.075?'3/40':b===.1125?'9/80':fmt(b,2),muted,'middle',14);
@@ -241,8 +241,8 @@ function frontier(){
   let a=data.measures[k],x=X(q(a.T)),y=Y(q(a.S));
   s+=(k==='W'?diamond(x,y,9,purple):circle(x,y,6,k==='C'?blue:green,white,1.5))+text(x+(k==='P'?-4:10),y+(k==='H'?1:k==='P'?20:-14),k,k==='W'?purple:k==='C'?blue:green,k==='P'?'end':'start',17,700);
  }
- if(all)s+=text(X(.38),Y(.0128),'W → C',blue,'start',15,600)+text(X(.59),Y(.003),'Bound gap',muted,'middle',14)+text(X(.64),Y(.006),'Best on W ∪ C',muted,'middle',13);
- else s+=text(X(.083),Y(.022),'W → P',blue,'start',15,600)+text(X(.138),Y(.0092),'W → C',blue,'start',15,600)+text(X(.129),Y(.004),'Bound gap',muted,'middle',14)+text(X(.088),Y(.0085),'Bound from P',muted,'end',13);
+ if(all)s+=text(X(.38),Y(.0128),'W → C',blue,'start',15,600)+text(X(.59),Y(.003),'Bound gap',muted,'middle',14)+text(X(.64),Y(.006),'Best on W ∪ P ∪ C',muted,'middle',13);
+ else s+=text(X(.083),Y(.022),'W → P',blue,'start',15,600)+text(X(.138),Y(.0143),'W → C',blue,'start',15,600)+text(X(.137),Y(.006),'W bound',muted,'middle',14)+text(X(.089),Y(.011),'P bound',muted,'end',13);
  if(T<=X1&&S<=Y1)s+=circle(X(T),Y(S),11,'none',gold,2.5);
  $('budgetPlot').innerHTML=s;
  $('formula').innerHTML=({HP:'T = 1/15 + q²/120<br>S = 9/80 − 5T/4',WP:'1280 T = 144 − 64q + 16q²<br>1280 S = 16 + 24q − 16q²',WC:'1280 T = 144 + 1152q + 5284q²<br>1280 S = 16 − 32q + 41q²'})[mix]+'<br><span style="color:#a0480b">'+(T<=X1?'○ &nbsp; Selected mixture':'Outside the visible size window')+'</span>';
@@ -255,8 +255,8 @@ function regions(){
  let s='',v=[.125*10**((a+903)/1000),1/36,1/6,k0,1.25,.125*10**((b+903)/1000)];
  for(let i=0;i<5;i++){
   let x=X(v[i]),w=X(v[i+1])-x;
-  s+=rect(x,28,w,38,['#f8e5d3','#e6edf7','#e9edef','#cceae4','#a8ddd4'][i])+text(x+w/2,52,['Mix beats W¹','W possible','P beats W','P global','H global'][i],ink,'middle',14,600);
-  if(i>0)s+=line(x,23,x,71,muted,1.25)+text(x,89,['','1/36','1/6','0.398168…','5/4'][i],muted,'middle',14,600);
+  s+=rect(x,28,w,38,['#f8e5d3','#e6edf7','#e9edef','#cceae4','#a8ddd4'][i])+text(x+w/2,52,['Mix beats W¹','W possible','','P global','H global'][i],ink,'middle',14,600);
+  if(i>0)s+=line(x,23,x,71,muted,1.25)+text(x,i===3?106:89,['','1/36','1/6','0.202186…','5/4'][i],muted,'middle',14,600);
  }
  s+=diamond(X(.125),47,10,purple)+text(X(.125),89,'1/8',purple,'middle',14,600);
  s+=line(X(k),19,X(k),72,gold,2)+path([[X(k)-6,9],[X(k)+6,9],[X(k),19],[X(k)-6,9]],gold,1,gold);

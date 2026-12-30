@@ -1,5 +1,7 @@
 # An exact kernel audit and a short proof on the full word orbit
 
+> **Subsequent result.** The global comparison assumed or left open below has been [certified and replayed](../residual/README.md). This report preserves the argument at its original stage.
+
 [check.py](check.py) reads just the [pinned JSON][json]. It derives polynomial Gram matrices using the 16 tensor products of Pauli matrices, checks signs by integer characteristic polynomials, and checks contact with exact first derivatives. It imports no originating checker. Run with Python 3 and python-flint, using `python3 check.py` in this directory with the source commit available, or `python3 check.py /path/to/kernel_all.json`. The SHA-256 must match. See [audit.log](audit.log).
 
 The results separate two questions in [ELEVEN][eleven].

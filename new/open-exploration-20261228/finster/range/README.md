@@ -1,5 +1,7 @@
 # Which constraint selects the ten words?
 
+> **Subsequent result.** The global comparison assumed or left open below has been [certified and replayed](../residual/README.md). This report preserves the argument at its original stage.
+
 Use the normalization of [FOUR, setup and §2](https://github.com/WILLxORxBILLY/obelisk-everything/blob/af428fa80610b086ee44f6834c107fb2fcb6ddfc/finster-20261230/FOUR.md). Multiply physical operators by 4, so only **mean** trace 4 is required. For the four absolute eigenvalues of the product, counted with multiplicity, use
 \[
  t(x,y)=(\sum r_i)^2,\qquad s(x,y)=\sum r_i^2-t(x,y)/4.

@@ -1,4 +1,4 @@
-# Two bounds that remove the quartic root
+# 02 · Two bounds that remove the quartic root
 
 [Lean source](Chord.lean) · [Axioms](lean.log) · [Pairing theorem](../../geometry/README.md) · [Pole formulas](../../cells/README.md) · [Root issue](../../bulk/README.md)
 

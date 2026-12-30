@@ -372,3 +372,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 83 · Close the global Finster comparison
 
 [Proof](finster/residual/proof/README.md) · [Ordered ledger](finster/residual/proof/ledger) · [Full replay](finster/residual/proof/check.log) · [Weakest-case arithmetic](finster/residual/independent/final.log). All 269,745 unordered base pairs passed. The normalized slack on computed leaves is at least $2^{-35}$. The remaining leaves are excluded or covered by the contact theorem. The independent partition of the largest case also passed. The chord note now explicitly distinguishes the slope condition from the chord itself, as the verifier does.
+
+## 84 · Arbitrary measures and the neighboring optima
+
+[Global conclusion](finster/residual/README.md) · [Offline atlas](finster/residual/results/Finster.html) · [Replay](finster/residual/Replay.md). The arbitrary-measure theorem follows from the certified comparison and spectral reserve, including uniqueness at budget $9/80$. The multiplier interval contains $1/8\pm2^{-45}$. The [joint 52-atom problem](finster/residual/results/Neighbors.md) has exact W interval $[1/36,1/6]$ and an additional budget transition at $29/320$. The [60-atom theorem](finster/residual/results/Six.md) uses the six Beal stars and separates pointwise resampling from a shared transport. The full unrestricted endpoints and general Beal support question remain open.

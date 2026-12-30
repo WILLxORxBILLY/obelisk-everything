@@ -1,5 +1,7 @@
 # A two-sided family of supporting inequalities
 
+> **Subsequent result.** The global comparison assumed or left open below has been [certified and replayed](../residual/README.md). This report preserves the argument at its original stage.
+
 **Theorem within the spectral neighborhood.** Assume mean trace one, and for almost every positive-trace point $|w-1/\sqrt2|\le .01$ and $\xi\le .01$. Allow arbitrary orientations, weights and support. Then for every $|\kappa-1/8|\le10^{-6}$ the ten words uniquely minimize $S+\kappa T$ up to a unitary. More quantitatively,
 $$
  S+T/8-17/640\ \ge 10^{-6}|T-9/80|+

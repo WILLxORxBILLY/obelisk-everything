@@ -2,7 +2,10 @@
 
 [Source snapshot][pin] · [Supporting claim][11] · [Beal checkpoint][beal]
 
-The target is $S+T/8\ge17/640$ on all spin-two admissible probability measures on $\mathbb C^4$ with mean trace one. The unrestricted bound is **conditional** here. The remaining test is a uniform inequality on a compact seven-variable domain away from three contacts.
+The target is $S+T/8\ge17/640$ on all spin-two admissible probability measures on $\mathbb C^4$ with mean trace one. [The unrestricted comparison is now certified](residual/README.md). The full verifier replay covers all 269,745 spectral box pairs. The unique minimizer at budget $9/80$ is the uniform ten-word law up to a common unitary. The proof is computer-assisted, with selected steps formalized in Lean.
+
+* [Offline interactive atlas](residual/results/Finster.html) · [Coverage and minimum bounds](residual/results/coverage.png) · [Reproduction](residual/Replay.md)
+* [The exact 52-atom competition](residual/results/Neighbors.md) · [Both radii on all six frames](residual/results/Six.md)
 
 * [Near the contacts](cells/README.md) gives an independent replacement proof with a full tail estimate, directed rounding and a quantitative lower bound.
 * [Native replay](frames/original.log) covers all eight original language files and every individual reversal. With B set per [REPLAY](../REPLAY.md), run `python3 -B frames/native.py /path/to/finster-20261230`. The evaluator uses the documented stand-in for the unavailable v8 dependency.
@@ -17,7 +20,7 @@ The target is $S+T/8\ge17/640$ on all spin-two admissible probability measures o
 
 Two independent Pauli expansions and an exact reconstruction of all six radial blocks passed. A positive scalar remainder forces the spectrum in equality, even on noncompact probability spaces. Thus **a non-strict global pair comparison suffices**. With the spectrum fixed, the ten equally weighted words are the unique minimizer up to unitary equivalence, simultaneously for S and T. This last theorem has two proofs independent of the bulk tests.
 
-Every budget above 9/80 admits a strictly better competitor for S, and below 9/80 the ten words are infeasible. The proposed budget is therefore the only possible one. The unrestricted multiplier set is contained in [1/36,1/6]. There is an unconditional sharp minimum on the entire lower budget interval [1/15,3/40]. See the range proof for the competitors and qualifications.
+Every budget above 9/80 admits a strictly better competitor for S, and below 9/80 the ten words are infeasible. The unrestricted comparison establishes this budget as the unique one selecting the words. The unrestricted multiplier set is contained in [1/36,1/6]. There is an unconditional sharp minimum on the entire lower budget interval [1/15,3/40]. See the range proof for the competitors and qualifications.
 
 ## What failed, and what can be proved without it
 
@@ -46,7 +49,7 @@ At squared radius one this family gives global minimizers at their own budgets. 
 
 ## The multiplier can move
 
-[Two-sided perturbation](interval/README.md). Within the same .01 neighborhood, the unique minimizer survives throughout $[0.124999,0.125001]$. At the center the action gap controls $10^{-6}|T-9/80|$ in addition to the spectral penalty. The formula also shows why a single strict outer estimate at $1/8$ would certify a genuine interval on the full space.
+[Two-sided perturbation](interval/README.md). Within the same .01 neighborhood, the unique minimizer survives throughout $[0.124999,0.125001]$. At the center the action gap controls $10^{-6}|T-9/80|$ in addition to the spectral penalty. The outer estimate now gives a [global interval](residual/README.md) of half-width $2^{-45}$.
 
 ## Arbitrary radii
 

@@ -1,0 +1,61 @@
+Global audit verification
+g++ (Debian 14.2.0-19) 14.2.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3.12.14 flint 0.9.0 zstandard 0.25.0 sympy 1.14.0
+SHA-256 of pinned kernel
+3ae8b9b4d034a4c3d174c65d71a193d951b7bd9bf43351764cf707252391144d  -
+Repeated checks compared byte for byte with retained results
+kernel PASS
+contact PASS
+eight native files PASS (documented v8 stand-in)
+native frame bridge PASS
+frontier PASS
+band radii PASS
+7_constraint.obl 22 passed and individually reversed
+1_ten_words.obl 42 passed and individually reversed
+2_signs.obl 15 passed and individually reversed
+3_relations.obl 7 passed and individually reversed
+3b_cost.obl 2 passed and individually reversed
+4_collision.obl 15 passed and individually reversed
+5_poles.obl 12 passed and individually reversed
+6_touch.obl 17 passed and individually reversed
+Stars.obl 15 passed and individually reversed
+frames [(1, 2, 7, 11, 15), (1, 3, 6, 10, 14), (2, 3, 5, 9, 13), (4, 8, 13, 14, 15), (4, 9, 10, 11, 12), (5, 6, 7, 8, 12)]
+'ResidualDomain.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.ellipseRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.uniqueDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.rootBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualDomain.boxTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualChord.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualChord.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualChord.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualAudit.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualAudit.inverseChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full replay and alternate partition
+PASS 269745 pairs. Accepted 12081937, excluded 667516, delegated 34837. Slab calls at accepted leaves 241370330. Least 0x1.01c0ad1cp-35
+267467 667 667 1 5309263 118558934 490693 39 2320667 0x1.02107b7d00000p-35
+Exact scalar containment tests 49571
+verified 2704 ordered costs
+WP envelope and size, 165 c^2 reserve, switch 29/320
+cube cross term and positive discriminant reserve 30584/378225
+exact interval on the union [1/36,1/6]
+nonuniform saturator physical S, T 21/1280 129/1280
+global support half-width 1/35184372088832
+maximum cliques [(1, 2, 7, 11, 15), (1, 3, 6, 10, 14), (2, 3, 5, 9, 13), (4, 8, 13, 14, 15), (4, 9, 10, 11, 12), (5, 6, 7, 8, 12)]
+ordered pairs 3600 disjoint cost counts [((1, 1, 12, 16), 360), ((1, 2, 16, 32), 360), ((2, 1, 16, 32), 360), ((2, 2, 20, 64), 360)]
+physical excess at largest admissible bias 1377/54080
+0 One frame gives ten signed words
+1 Explore the pair comparison
+2 Which spectra needed the most work?
+3 How fast does the gap close near the ten words?
+PASS offline views, first pass, weakest, largest, mobile
+01-ten-words.png: OK
+01b-cube.png: OK
+01c-pauli.png: OK
+01d-projections.png: OK
+02-frontier.png: OK
+02b-wide.png: OK
+03-beal.png: OK
+04-actors.png: OK

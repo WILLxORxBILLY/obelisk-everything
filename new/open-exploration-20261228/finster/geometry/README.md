@@ -1,5 +1,7 @@
 # Analytic audit and a quantitative rigidity theorem
 
+> **Subsequent result.** The global comparison assumed or left open below has been [certified and replayed](../residual/README.md). This report preserves the argument at its original stage.
+
 I audit the argument at [ELEVEN §Proof][11] starting from its supporting inequality. The **only scalar comparison needed below** is the non-strict bound that the proposed normalized kernel is at most the normalized pair cost everywhere on the admissible domain. The proofs here do not certify that comparison. In particular, any remaining gap in the cell estimates leaves the unrestricted minimum conditional. The exact angular calculation, spectral lemmas and fixed-spectrum result below stand independently.
 
 [Rigidity.lean](Rigidity.lean) verifies the constructive inverse spectral test, the normalized spectral distance estimate, the fixed-spectrum gap identity, its sign and its equality alternatives over the reals. It leaves the matrix geometry and measure argument to the proofs below. Tested with Lean and Mathlib v4.36.0 using `lake env lean /absolute/path/to/geometry/Rigidity.lean` in a built Mathlib checkout. The printed axioms are `propext`, `Classical.choice` and `Quot.sound`.
