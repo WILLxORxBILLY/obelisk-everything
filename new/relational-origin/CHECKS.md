@@ -56,3 +56,24 @@ python3 native.py Return.obl
 ```
 
 [Lean](evidence/occurrence.txt) checks the return criterion, erasure of two effective turns for target-based views, transport of two probes and the state-preserving choice lemma with its explicit duality alternative. The finite dimension classifications are paper proofs. [Exhaustive search](evidence/residuals.txt) performs breadth-first enumeration from the unknown initial target, classifies every continuation signature of depth two and independently checks flat counts and all stable candidates against the shear construction. [All 240 proper rank-four states with shortest words](evidence/residuals.json) use positive integer bit labels with adjacent coordinate pairs. [Native replay](evidence/return.txt) verifies all 16 generator-pair judgments and individual negative controls, using F9 on readings to check the conjunction of two hits. It supplies all possible starting targets as cases.
+
+## Compulsory groups and composition · Reports 07 and 08
+
+After the commands for Report 06 with the same LEAN_PATH, run
+
+```sh
+lean Forced.lean
+lean Guard.lean
+python3 forced.py
+python3 guard.py
+python3 cut_native.py
+python3 sandwich_native.py
+python3 native.py Crossing.obl Guard.obl
+python3 render_occurrence.py
+```
+
+All exit zero. The three new Lean files have no admitted results or custom axioms. [Forced](evidence/forced-lean.txt) covers displacement, the order-independent comparison bit, weight telescoping and the local neighbor bound via conjugation. [Guard](evidence/guard-lean.txt) covers the threefold production identity and rigidity of words succeeding on a whole hit set. The spectral inequality, full parity classification, minimum characterization, ideal and observer reconstruction proofs are on paper.
+
+[Actor search](evidence/forced.txt) exhausts all deletions and all reachable parity records through rank four, verifies triangle ranks, computes orbit-union deletions and checks the elliptic partitions at ranks six and eight. The high-rank tests do not enumerate all subsets of actors. [Scrambled table search](evidence/guard.txt) checks the reconstructed operations and every point-image pair. The code compares the entire equivalence relations induced by future nonfailure and by right ideals. The small multiplication table is saved [here](evidence/plane-monoid.json). [Native crossing](evidence/crossing.txt) and [native guarded return](evidence/guard-native.txt) check 15 and 16 judgments respectively, plus a one-by-one reversal of each. The former runs on all 16 targets and all nonzero actors and the latter uses all targets and all ordered pairs of the four generators.
+
+[Interactive replay](evidence/occurrence-ui.txt) used the same local, offline Chromium and Playwright versions as before. A second enumeration in JavaScript independently compared all 32,768 deletion sets for the pair 1,2. Both tabs and their controls were exercised and inspected at desktop and phone widths. [Actor graph](evidence/actors-1220.png) · [Return test](evidence/return-390.png).

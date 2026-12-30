@@ -82,3 +82,5 @@ preserves comparison by expansion since $B(s,r)=0$. Its square is identity. It p
 ## 5 · A check against overclaiming
 
 At rank four the language has [242 states](evidence/residuals.txt) including the initial and rejecting states. Of the 240 proper feasible states, 75 admit a symmetry-respecting enabled choice. In all 75 the chosen transition returns to exactly that state. The first-call state has eight possible targets and only one guaranteed actor. At the other extreme a singleton identifies the actual target exactly and admits **no** such single choice. Knowing the target and choosing a direction are different requirements.
+
+[07 · Which groups of actors are unavoidable?](REPORT-07.md) · [08 · Reconstruction from composition alone](REPORT-08.md)

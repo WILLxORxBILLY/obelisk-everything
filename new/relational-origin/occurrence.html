@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · What must have happened?</title>
+<style>
+:root{--ink:#18353b;--paper:#f6f4ee;--sea:#086960;--light:#d9efe9;--brick:#a33a20;--sand:#fbe2d1;--line:#c8d5cf}
+*{box-sizing:border-box}body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.52 "Open Sans",sans-serif}
+main{max-width:1160px;margin:auto;padding:25px 34px}header,nav,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand,.cap{font:bold 12px/1.4 "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:1.6px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:28px}.cap,a{color:var(--sea)}
+nav{padding:4px;border-radius:40px;border:1px solid var(--line);gap:6px}
+button{font:600 14px/1.35 "Open Sans",sans-serif;color:var(--ink);cursor:pointer;border-radius:8px;background:#fffefb;border:1px solid var(--line);padding:9px 13px}
+button:hover{border-color:var(--sea);background:#e6f3f0}
+button:focus-visible{outline:3px solid #395db6;outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--ink);color:white;background:var(--ink)}
+nav button{border:0;border-radius:28px;background:transparent;padding:9px 18px}
+h1,h2,p{margin:0}h1{font:normal clamp(35px,4vw,53px)/1.05 Georgia,serif;letter-spacing:-1.45px;margin:10px 0 12px}
+h2{font:normal 26px/1.23 Georgia,serif;margin:8px 0 13px}p{color:#41595c;max-width:78ch}
+.intro{margin:25px 0 22px}.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:16px}
+article{background:#fffefb;border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0}
+.pads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.pads button{padding:10px 2px;border-radius:9px;font:600 18px "DejaVu Sans Mono",monospace}
+.pads button[aria-pressed=true],.blocked{background:var(--sand);color:var(--brick);border-color:#e19e85}
+.pads button.allow{background:var(--light);color:var(--sea);border-color:#95cabc}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.small{font-size:14px}
+.note{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.viz{display:block;margin:auto;max-width:100%;width:420px}
+.tile{background:#edf3ef;border-radius:10px;padding:11px 14px;font-size:14px}.tile.off{background:var(--sand);color:var(--brick)}
+.value{font:normal 21px "DejaVu Sans Mono",monospace}.result{font-size:15px;background:var(--ink);color:white;border-radius:12px;margin-top:16px;padding:17px 20px;display:flex;gap:20px;align-items:center}
+.result .cap{color:#a7e4d4;flex-shrink:0}.result p{color:white;max-width:none}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;color:#466065;font-size:13px}
+.rack{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;min-height:42px}
+#survive:empty{display:none}.token{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:9px;width:39px;height:39px;font:600 16px "DejaVu Sans Mono",monospace}
+.token.no{background:var(--brick)}.token.ghost{background:#e5eae7;color:#637472}
+.meter{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0}
+.track{height:18px;flex:1;border-radius:5px;background:#eef1ee;overflow:hidden}.fill{height:100%;background:#14857b}
+.meter b{width:65px;font-size:14px}.meter span{font:normal 17px "DejaVu Sans Mono",monospace;width:25px;text-align:right}
+[hidden]{display:none!important}
+@media(max-width:800px){main{padding:16px}header,.result{align-items:stretch;flex-direction:column;gap:11px}.brand{justify-content:center}nav button{flex:1;padding:8px 3px;font-size:13px}.intro{margin:18px 0}.grid{grid-template-columns:1fr;gap:12px}article{padding:17px}button{padding:8px 10px;font-size:13px}h2{font-size:24px}.value{font-size:18px}.result{padding:15px}.line{flex-wrap:wrap}.small{font-size:14px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#086960" d="M16 0L28 29L16 39L4 29Z"/><path fill="#173035" d="M16 0L16 39L4 29Z"/><path d="M1 20H31" stroke="#d87749" stroke-width="3"/></svg>Obelisk &nbsp; / &nbsp; Occurrence</div><nav aria-label="Experiments"><button id="first">06 &nbsp; Possible calls</button><button id="second">07 &nbsp; Forced actors</button></nav></header>
+<section id="calls" hidden>
+<div class="intro"><div class="cap">One evolving target &nbsp; / &nbsp; Rank four</div><h1>Can all three calls take effect?</h1><p>Try actor 1, then 2, then 1 again. No starting target can move at every step. Replace 2 with 4 and the same return becomes possible.</p></div>
+<div class="grid">
+<article><div class="cap">01 &nbsp; / &nbsp; Offered sequence</div><h2>Append an actor</h2>
+<div id="callPad" class="pads"></div>
+<p class="small">Green actors would move every remaining target. Other actors may split the possibilities or miss them all.</p>
+<div class="switch"><button id="bad">1 · 2 · 1</button><button id="good">1 · 4 · 1</button><button id="back">Undo</button><button id="clear">Clear</button></div>
+<div class="note small">The target is initially unknown. Keep a possibility only when the next call moves it, then update its value.</div>
+</article>
+<article><div class="cap">02 &nbsp; / &nbsp; Current target</div><div class="rack" id="letters"></div><div id="meters"></div>
+<div class="tile line"><b>Possible now</b><span class="value" id="remain"></span></div>
+<div class="rack" id="survive"></div>
+<p class="small" id="hint"></p></article></div>
+<div class="result"><div class="cap">Return test</div><p id="returnText" aria-live="polite"></p></div>
+</section>
+<section id="cuts" hidden>
+<div class="intro"><div class="cap">A confirmed change &nbsp; / &nbsp; Rank four</div><h1>What must have happened?</h1>
+<p>The target moved from 1 to 2. Each line is a possible move. Remove an actor to erase all the lines it can produce, then see whether the observed change still has an explanation.</p></div>
+<div class="grid">
+<article><div class="line"><div class="cap">01 &nbsp; / &nbsp; Remove actors</div><span class="value" id="count"></span></div>
+<div class="pads" id="cutPad"></div>
+<p class="small">Orange actors are excluded. Restore any one of the five in the first set to open a path.</p>
+<div class="switch"><button id="setA">First five</button><button id="setB">Other five</button><button id="union">Both sets</button><button id="none">Reset</button></div>
+<div id="route" class="tile" aria-live="polite"></div>
+<p class="small note">Every route uses members of each five-member set an odd number of times. Neither set identifies a single compulsory actor.</p>
+</article>
+<article><div class="cap">02 &nbsp; / &nbsp; Surviving moves</div>
+<svg class="viz" id="net" viewBox="0 0 400 318" role="img" aria-label="Graph of available moves between fifteen targets"></svg>
+<div class="line small"><b id="reach"></b><span id="edges"></span></div>
+<p class="small note">The double rings mark 1 and 2. Green points can be reached from 1. A dark line marks a shortest route to 2 when one exists.</p></article>
+</div>
+<div class="result"><div class="cap">Exact search</div><p>Of 32,768 possible deletions, none with four actors or fewer can separate the endpoints. Exactly two sets of five work for this pair. Their union is unchanged when we exchange the endpoints.</p></div>
+</section>
+<footer><span>Labels are binary profiles in decimal. Bits are paired 1 with 2 and 4 with 8.</span><a id="proof" href="REPORT-07.md">Read the proof</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=Array.from({length:16},(_,i)=>i),P=all.slice(1);
+function B(a,b){let z=(((a&5)<<1)|((a&10)>>1))&b;return (z^(z>>1)^(z>>2)^(z>>3))&1}
+const A=[1,3,6,10,14],C=[2,3,5,9,13];let removed=new Set(A),seq=[1,2,1];
+function pad(id,act){P.forEach(a=>{let b=document.createElement('button');b.id=id+a;b.textContent=a;b.onclick=()=>act(a);$(id).append(b)})}
+pad('cutPad',a=>{if(removed.has(a))removed.delete(a);else removed.add(a);draw()});
+pad('callPad',a=>{if(seq.length<8){seq.push(a);trace()}});
+function walk(omit){
+ let prev={1:0},queue=[1];
+ for(const x of queue)for(const y of P)if(B(x,y)&&!omit.has(x^y)&&!(y in prev)){prev[y]=x;queue.push(y)}
+ const path=[];if(prev[2])for(let y=2;y;y=prev[y])path.unshift(y);
+ return {path,prev}
+}
+function draw(){
+ const {path,prev}=walk(removed);
+ P.forEach(a=>$('cutPad'+a).setAttribute('aria-pressed',removed.has(a)));
+ $('count').textContent=removed.size+' / 15';
+ $('route').className='tile'+(path.length?'':' off');
+ $('route').innerHTML=path.length?'<b>Route &nbsp; '+path.join(' → ')+'</b><br>Actors in order &nbsp; '+path.slice(1).map((y,i)=>path[i]^y).join(', '):'<b>No route from 1 to 2</b><br>At least one excluded actor was necessary.';
+ let pts={};[A,P.filter(x=>!A.includes(x))].forEach((group,i)=>group.forEach((x,j)=>{let t=2*Math.PI*j/group.length-Math.PI/2;pts[x]=[(200+(i?134:63)*Math.cos(t)).toFixed(2),(159+(i?134:63)*Math.sin(t)).toFixed(2)]}));
+ if(!path.length){
+    const left=P.filter(x=>x in prev),right=P.filter(x=>!(x in prev)),sizes=[left.length,right.length];
+    const radii=sizes.map(k=>k===1?0:Math.max(27,k*6.6+15));
+    const middle=200+(radii[0]-radii[1])/2;
+    [left,right].forEach((group,i)=>group.forEach((x,j)=>{
+      let t=2*Math.PI*j/group.length-Math.PI/2,r=radii[i],cx=middle+(i?1:-1)*(r+28);
+      pts[x]=[(cx+r*Math.cos(t)).toFixed(2),(150+r*Math.sin(t)).toFixed(2)];
+    }));
+ }
+ let lines='',heavy='',nodes='',num=0;
+ for(const x of P){
+  const [u,v]=pts[x];
+  for(const y of P)if(y>x&&B(x,y)&&!removed.has(x^y)){
+    const [w,t]=pts[y];num++;const chosen=path.includes(x)&&path.includes(y)&&Math.abs(path.indexOf(x)-path.indexOf(y))===1;
+    let edge='<line x1="'+u+'" y1="'+v+'" x2="'+w+'" y2="'+t+'" stroke="'+(chosen?'#132e34':x in prev?'#73b3a4':'#dfb3a1')+'" stroke-width="'+(chosen?4:1.5)+'"><title>Actor '+(x^y)+'</title></line>';
+    if(chosen)heavy+=edge;else lines+=edge;
+  }
+  const fill=x in prev?'#086960':'#a33a20';
+  nodes+='<g transform="translate('+u+' '+v+')">'+(x<3?'<circle r="21" fill="white" stroke="'+fill+'" stroke-width="2"/>':'')+'<circle r="17" fill="'+fill+'"/><text y="5" text-anchor="middle" font-size="14" font-weight="bold" fill="white">'+x+'</text></g>'
+ }
+ $('net').innerHTML=lines+heavy+nodes;$('reach').textContent=Object.keys(prev).length+' of 15 reachable';$('edges').textContent=num+' lines';
+}
+function trace(){
+ let S=all,states=[S];
+ for(const a of seq){S=S.filter(x=>B(x,a)).map(x=>x^a).sort((a,b)=>a-b);states.push(S)}
+ P.forEach(a=>{const b=$('callPad'+a);b.className=S.length&&S.every(x=>B(x,a))?'allow':'';b.disabled=seq.length===8});
+ $('meters').innerHTML=states.map((s,i)=>'<div class="meter"><b>'+(i?'Step '+i:'Start')+'</b><div class="track"><div class="fill" style="width:'+100*s.length/16+'%"></div></div><span>'+s.length+'</span></div>').join('');
+ $('letters').innerHTML=seq.map((a,i)=>'<span class="token '+(states[i+1].length?'':'no')+'">'+a+'</span>').join('')||'Empty sequence';
+ $('remain').textContent=S.length+' / 16';
+ $('survive').innerHTML=S.map(x=>'<span class="token ghost">'+x+'</span>').join('');
+ $('hint').textContent=!S.length?'The sequence is impossible. Undo a call to return to an earlier state.':seq.length===8?'Eight calls displayed. Undo or clear to try another sequence.':'Numbers show possible current targets, after the indicated moves.';
+ $('returnText').textContent=seq.length===3&&seq[0]===seq[2]?'Actors '+seq[0]+' and '+seq[1]+' compare to '+B(seq[0],seq[1])+'. '+(S.length?'At least one starting point permits all three moves.':'The middle move cancels the answer needed for the third.'):'Every one-call and two-call sequence is possible. A return to the first actor tests whether the two actors compare positively.';
+}
+function tab(first){$('calls').hidden=!first;$('cuts').hidden=first;$('first').setAttribute('aria-pressed',first);$('second').setAttribute('aria-pressed',!first);$('proof').href=first?'REPORT-06.md':'REPORT-07.md'}
+$('first').onclick=()=>tab(true);$('second').onclick=()=>tab(false);
+for(const [id,v] of [['setA',A],['setB',C],['union',[...A,...C]],['none',[]]])$(id).onclick=()=>{removed=new Set(v);draw()};
+$('bad').onclick=()=>{seq=[1,2,1];trace()};$('good').onclick=()=>{seq=[1,4,1];trace()};$('back').onclick=()=>{seq.pop();trace()};$('clear').onclick=()=>{seq=[];trace()};
+tab(location.hash==='#6');draw();trace();
+</script>
+</html>

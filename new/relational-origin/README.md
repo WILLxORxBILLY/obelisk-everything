@@ -1,6 +1,6 @@
 # Can a relationship define an expression?
 
-[06 · Can occurrence itself be derived?](REPORT-06.md) · [Lean](Occurrence.lean) · [Native test](Return.obl)
+[06 · Possible occurrence](REPORT-06.md) · [07 · What must have happened?](REPORT-07.md) · [08 · Reconstruction from composition](REPORT-08.md) · [Try the two experiments](occurrence.html)
 
 **Yes, on the full space of generated comparison profiles.** Start with every function preserving all comparisons. Keep the nontrivial ones whose sets of moved points are minimal by inclusion. Each names exactly one nonzero profile. Keeping just these actions on unlabelled points is enough to reconstruct both comparison and fusion. [Start with the reconstruction proof in 05](REPORT-05.md).
 
@@ -9,6 +9,14 @@
 For a positive pair $a,b$ the questions where their answers agree determine a unique nonidentity change fixing those questions pointwise. Its name is $a+b$. It swaps the two sides. Thus identifying the port can leave the orientation undecided.
 
 ![Two bits in each individual row as the weights of the joint population change](evidence/view2-1220.png)
+
+## What does it mean for a change to occur?
+
+A turn can exist, be effective on a target, be possible in a sequence, or actually be enacted. [06](REPORT-06.md) proves how much the first three conditions determine. [07](REPORT-07.md) starts with evidence of a changed target and derives what every compatible history must contain. [08](REPORT-08.md) removes the point labels and even the names of the elementary changes. A multiplication table retaining failures suffices to reconstruct them.
+
+In [the occurrence explorer](occurrence.html) restore any orange actor to find an alternative route from 1 to 2. In the other tab compare 1 · 2 · 1 and 1 · 4 · 1. A failed return reveals the comparison between the two actors. The explorer uses decimal labels for the sixteen profiles in a four-dimensional example.
+
+![The five removed actors split the space of targets into two components](evidence/actors-1220.png)
 
 ## Route through the results
 
@@ -22,6 +30,6 @@ For a positive pair $a,b$ the questions where their answers agree determine a un
 
 Reports 01 and 05 use comparison and fusion on the full space of profiles. Report 01 additionally specifies what is retained and which assignments count as cases. The population results specify a counting experiment and a restricted class of cuts. No empirical frequency, time law, game, physical cone or relation between two independent universes is inferred from the primitives.
 
-To use the interactive examples, download this directory and open `index.html` in a browser. [Phone view](evidence/view1-390.png) · [Seven-presentation count](evidence/view3-1220.png). The viewer works offline. Its proof links point to the accompanying Markdown files.
+To use the interactive examples, download this directory and open `index.html` or `occurrence.html` in a browser. [Phone view](evidence/view1-390.png) · [Seven-presentation count](evidence/view3-1220.png). The viewer works offline. Its proof links point to the accompanying Markdown files.
 
 New work only under `new/relational-origin` on a separate research branch from [d92abba4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/d92abba426b55635cc47e15e88d22c280556e9bf).

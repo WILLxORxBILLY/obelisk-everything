@@ -1,0 +1,64 @@
+model Crossing {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+read before = other(other(change(compare(b,start),compare(a,start)),change(compare(d,start),compare(c,start))),other(compare(a,start),other(compare(d,start),compare(c,start))))
+read zero = other(before,before)
+case statea = [turn(a,z),turn(a,a),turn(a,b),turn(a,ab),turn(a,c),turn(a,ac),turn(a,bc),turn(a,abc),turn(a,d),turn(a,ad),turn(a,bd),turn(a,abd),turn(a,cd),turn(a,acd),turn(a,bcd),turn(a,abcd)]
+read aftera = other(other(change(compare(b,statea),compare(a,statea)),change(compare(d,statea),compare(c,statea))),other(compare(a,statea),other(compare(d,statea),compare(c,statea))))
+prove force(zero,0,other(other(before,aftera),compare(a,start)),0)
+case stateb = [turn(b,z),turn(b,a),turn(b,b),turn(b,ab),turn(b,c),turn(b,ac),turn(b,bc),turn(b,abc),turn(b,d),turn(b,ad),turn(b,bd),turn(b,abd),turn(b,cd),turn(b,acd),turn(b,bcd),turn(b,abcd)]
+read afterb = other(other(change(compare(b,stateb),compare(a,stateb)),change(compare(d,stateb),compare(c,stateb))),other(compare(a,stateb),other(compare(d,stateb),compare(c,stateb))))
+prove force(zero,0,other(other(before,afterb),zero),0)
+case stateab = [turn(ab,z),turn(ab,a),turn(ab,b),turn(ab,ab),turn(ab,c),turn(ab,ac),turn(ab,bc),turn(ab,abc),turn(ab,d),turn(ab,ad),turn(ab,bd),turn(ab,abd),turn(ab,cd),turn(ab,acd),turn(ab,bcd),turn(ab,abcd)]
+read afterab = other(other(change(compare(b,stateab),compare(a,stateab)),change(compare(d,stateab),compare(c,stateab))),other(compare(a,stateab),other(compare(d,stateab),compare(c,stateab))))
+prove force(zero,0,other(other(before,afterab),compare(ab,start)),0)
+case statec = [turn(c,z),turn(c,a),turn(c,b),turn(c,ab),turn(c,c),turn(c,ac),turn(c,bc),turn(c,abc),turn(c,d),turn(c,ad),turn(c,bd),turn(c,abd),turn(c,cd),turn(c,acd),turn(c,bcd),turn(c,abcd)]
+read afterc = other(other(change(compare(b,statec),compare(a,statec)),change(compare(d,statec),compare(c,statec))),other(compare(a,statec),other(compare(d,statec),compare(c,statec))))
+prove force(zero,0,other(other(before,afterc),zero),0)
+case stateac = [turn(ac,z),turn(ac,a),turn(ac,b),turn(ac,ab),turn(ac,c),turn(ac,ac),turn(ac,bc),turn(ac,abc),turn(ac,d),turn(ac,ad),turn(ac,bd),turn(ac,abd),turn(ac,cd),turn(ac,acd),turn(ac,bcd),turn(ac,abcd)]
+read afterac = other(other(change(compare(b,stateac),compare(a,stateac)),change(compare(d,stateac),compare(c,stateac))),other(compare(a,stateac),other(compare(d,stateac),compare(c,stateac))))
+prove force(zero,0,other(other(before,afterac),zero),0)
+case statebc = [turn(bc,z),turn(bc,a),turn(bc,b),turn(bc,ab),turn(bc,c),turn(bc,ac),turn(bc,bc),turn(bc,abc),turn(bc,d),turn(bc,ad),turn(bc,bd),turn(bc,abd),turn(bc,cd),turn(bc,acd),turn(bc,bcd),turn(bc,abcd)]
+read afterbc = other(other(change(compare(b,statebc),compare(a,statebc)),change(compare(d,statebc),compare(c,statebc))),other(compare(a,statebc),other(compare(d,statebc),compare(c,statebc))))
+prove force(zero,0,other(other(before,afterbc),compare(bc,start)),0)
+case stateabc = [turn(abc,z),turn(abc,a),turn(abc,b),turn(abc,ab),turn(abc,c),turn(abc,ac),turn(abc,bc),turn(abc,abc),turn(abc,d),turn(abc,ad),turn(abc,bd),turn(abc,abd),turn(abc,cd),turn(abc,acd),turn(abc,bcd),turn(abc,abcd)]
+read afterabc = other(other(change(compare(b,stateabc),compare(a,stateabc)),change(compare(d,stateabc),compare(c,stateabc))),other(compare(a,stateabc),other(compare(d,stateabc),compare(c,stateabc))))
+prove force(zero,0,other(other(before,afterabc),zero),0)
+case stated = [turn(d,z),turn(d,a),turn(d,b),turn(d,ab),turn(d,c),turn(d,ac),turn(d,bc),turn(d,abc),turn(d,d),turn(d,ad),turn(d,bd),turn(d,abd),turn(d,cd),turn(d,acd),turn(d,bcd),turn(d,abcd)]
+read afterd = other(other(change(compare(b,stated),compare(a,stated)),change(compare(d,stated),compare(c,stated))),other(compare(a,stated),other(compare(d,stated),compare(c,stated))))
+prove force(zero,0,other(other(before,afterd),zero),0)
+case statead = [turn(ad,z),turn(ad,a),turn(ad,b),turn(ad,ab),turn(ad,c),turn(ad,ac),turn(ad,bc),turn(ad,abc),turn(ad,d),turn(ad,ad),turn(ad,bd),turn(ad,abd),turn(ad,cd),turn(ad,acd),turn(ad,bcd),turn(ad,abcd)]
+read afterad = other(other(change(compare(b,statead),compare(a,statead)),change(compare(d,statead),compare(c,statead))),other(compare(a,statead),other(compare(d,statead),compare(c,statead))))
+prove force(zero,0,other(other(before,afterad),zero),0)
+case statebd = [turn(bd,z),turn(bd,a),turn(bd,b),turn(bd,ab),turn(bd,c),turn(bd,ac),turn(bd,bc),turn(bd,abc),turn(bd,d),turn(bd,ad),turn(bd,bd),turn(bd,abd),turn(bd,cd),turn(bd,acd),turn(bd,bcd),turn(bd,abcd)]
+read afterbd = other(other(change(compare(b,statebd),compare(a,statebd)),change(compare(d,statebd),compare(c,statebd))),other(compare(a,statebd),other(compare(d,statebd),compare(c,statebd))))
+prove force(zero,0,other(other(before,afterbd),compare(bd,start)),0)
+case stateabd = [turn(abd,z),turn(abd,a),turn(abd,b),turn(abd,ab),turn(abd,c),turn(abd,ac),turn(abd,bc),turn(abd,abc),turn(abd,d),turn(abd,ad),turn(abd,bd),turn(abd,abd),turn(abd,cd),turn(abd,acd),turn(abd,bcd),turn(abd,abcd)]
+read afterabd = other(other(change(compare(b,stateabd),compare(a,stateabd)),change(compare(d,stateabd),compare(c,stateabd))),other(compare(a,stateabd),other(compare(d,stateabd),compare(c,stateabd))))
+prove force(zero,0,other(other(before,afterabd),zero),0)
+case statecd = [turn(cd,z),turn(cd,a),turn(cd,b),turn(cd,ab),turn(cd,c),turn(cd,ac),turn(cd,bc),turn(cd,abc),turn(cd,d),turn(cd,ad),turn(cd,bd),turn(cd,abd),turn(cd,cd),turn(cd,acd),turn(cd,bcd),turn(cd,abcd)]
+read aftercd = other(other(change(compare(b,statecd),compare(a,statecd)),change(compare(d,statecd),compare(c,statecd))),other(compare(a,statecd),other(compare(d,statecd),compare(c,statecd))))
+prove force(zero,0,other(other(before,aftercd),zero),0)
+case stateacd = [turn(acd,z),turn(acd,a),turn(acd,b),turn(acd,ab),turn(acd,c),turn(acd,ac),turn(acd,bc),turn(acd,abc),turn(acd,d),turn(acd,ad),turn(acd,bd),turn(acd,abd),turn(acd,cd),turn(acd,acd),turn(acd,bcd),turn(acd,abcd)]
+read afteracd = other(other(change(compare(b,stateacd),compare(a,stateacd)),change(compare(d,stateacd),compare(c,stateacd))),other(compare(a,stateacd),other(compare(d,stateacd),compare(c,stateacd))))
+prove force(zero,0,other(other(before,afteracd),zero),0)
+case statebcd = [turn(bcd,z),turn(bcd,a),turn(bcd,b),turn(bcd,ab),turn(bcd,c),turn(bcd,ac),turn(bcd,bc),turn(bcd,abc),turn(bcd,d),turn(bcd,ad),turn(bcd,bd),turn(bcd,abd),turn(bcd,cd),turn(bcd,acd),turn(bcd,bcd),turn(bcd,abcd)]
+read afterbcd = other(other(change(compare(b,statebcd),compare(a,statebcd)),change(compare(d,statebcd),compare(c,statebcd))),other(compare(a,statebcd),other(compare(d,statebcd),compare(c,statebcd))))
+prove force(zero,0,other(other(before,afterbcd),compare(bcd,start)),0)
+case stateabcd = [turn(abcd,z),turn(abcd,a),turn(abcd,b),turn(abcd,ab),turn(abcd,c),turn(abcd,ac),turn(abcd,bc),turn(abcd,abc),turn(abcd,d),turn(abcd,ad),turn(abcd,bd),turn(abcd,abd),turn(abcd,cd),turn(abcd,acd),turn(abcd,bcd),turn(abcd,abcd)]
+read afterabcd = other(other(change(compare(b,stateabcd),compare(a,stateabcd)),change(compare(d,stateabcd),compare(c,stateabcd))),other(compare(a,stateabcd),other(compare(d,stateabcd),compare(c,stateabcd))))
+prove force(zero,0,other(other(before,afterabcd),zero),0)
