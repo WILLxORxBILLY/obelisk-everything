@@ -22,3 +22,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o D
 'Dispatch.div_pair' depends on axioms: [propext]
 'Dispatch.div_six' depends on axioms: [propext, Quot.sound]
 exit 0
+119c54d88eac044b6f1888855332e066337a961ba51148ae24709dabfe2901f7  Phases.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Phases.olean Phases.lean
+'Phases.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.two_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.split_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

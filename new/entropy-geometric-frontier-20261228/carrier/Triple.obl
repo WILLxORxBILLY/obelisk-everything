@@ -1,0 +1,25 @@
+# Three public leaves with listeners p q r. b is the controlled leaf.
+model Triple {
+ port [b,c,d,s,p,q,r]
+ compare = [[0,0,0,1,1,0,0],[0,0,0,1,0,1,0],[0,0,0,1,0,0,1],[1,1,1,0,0,0,0],[1,0,0,0,0,0,0],[0,1,0,0,0,0,0],[0,0,1,0,0,0,0]]
+}
+case x = [s,turn(b,s),turn(c,s),turn(c,turn(b,s)),turn(d,s),turn(d,turn(b,s)),turn(d,turn(c,s)),turn(d,turn(c,turn(b,s)))]
+case y = [turn(b,s),turn(b,turn(b,s)),turn(b,turn(c,s)),turn(b,turn(c,turn(b,s))),turn(b,turn(d,s)),turn(b,turn(d,turn(b,s))),turn(b,turn(d,turn(c,s))),turn(b,turn(d,turn(c,turn(b,s))))]
+read g0 = compare(p,x)
+read g1 = compare(q,x)
+read g2 = compare(r,x)
+read k0 = compare(p,y)
+read k1 = compare(q,y)
+read k2 = compare(r,y)
+read before = other(g0,other(g1,g2))
+read after = other(k0,other(k1,k2))
+read zero = other(g0,g0)
+prove force(zero,0,other(g0,k0),1)
+prove force(zero,0,other(g1,k1),0)
+prove force(zero,0,other(g2,k2),0)
+prove force(zero,0,other(before,after),1)
+prove perp([before,g1,g2])
+refute covers([before,g1],g0)
+prove derive([before,g1,g2],g0)
+prove reuse(x,[before],[turn(b),turn(c),turn(d)])
+prove compile(x,[before],[turn(b),turn(c),turn(d)],2)

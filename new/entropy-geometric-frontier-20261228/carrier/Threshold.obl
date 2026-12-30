@@ -1,0 +1,18 @@
+# One more significant bit of a strict threshold for record repair.
+model Threshold { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read x = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read lo = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read register = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read differ = other(x,y)
+read less = other(lo,change(differ,other(y,lo)))
+read report = other(register,less)
+read clean = other(report,less)
+prove force(zero,0,other(register,clean),0)
+prove force(differ,0,other(less,lo),0)
+prove force(differ,1,other(less,y),0)
+prove covers([x,y,lo,report],register)
+refute covers([x,y,report],register)
+refute covers([x,lo,report],register)

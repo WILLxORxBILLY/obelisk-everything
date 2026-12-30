@@ -1,0 +1,25 @@
+# Gate is a supplied bit, invariant on the dispatched transpositions.
+model Steer { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read gate = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read middle = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read high = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read sign = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read zero = other(sign,sign)
+read visible = change(other(gate,one),change(middle,other(sign,high)))
+read hidden = change(gate,other(one,change(middle,high)))
+read nextSign = other(sign,other(hidden,visible))
+read nextHigh = other(high,visible)
+read visibleAgain = change(other(gate,one),change(middle,other(nextSign,nextHigh)))
+read hiddenAgain = change(gate,other(one,change(middle,nextHigh)))
+read backSign = other(nextSign,other(hiddenAgain,visibleAgain))
+read backHigh = other(nextHigh,visibleAgain)
+prove force(zero,0,change(hidden,visible),0)
+prove force(zero,0,other(visibleAgain,visible),0)
+prove force(zero,0,other(hiddenAgain,hidden),0)
+prove force(zero,0,other(sign,backSign),0)
+prove force(zero,0,other(high,backHigh),0)
+refute covers([middle,high,sign],nextSign)
+refute covers([middle,high,sign],nextHigh)
+prove derive([nextSign,sign,visible],hidden)
+prove derive([nextHigh,high],visible)

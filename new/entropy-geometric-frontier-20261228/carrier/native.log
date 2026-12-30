@@ -1,0 +1,84 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Triple.obl 663d9c3f279b2fe53aca91deeaac10261d55f554fbd504bde17943003183db77
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 perp proved {'has_hidden_twins': False, 'least_twin': None}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 derive proved {'status': 'derived', 'tree_change_cost': 4}
+7 reuse proved {'status': 'reusable'}
+8 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity dc8f39c20378f595318331d28d72a68e3b460480d8999d3d9773017e826747ec
+'Cert_Triple.modelD_valid' depends on axioms: [propext]
+'Cert_Triple.j_0_force_checked' depends on axioms: [propext]
+'Cert_Triple.j_1_force_checked' depends on axioms: [propext]
+'Cert_Triple.j_2_force_checked' depends on axioms: [propext]
+'Cert_Triple.j_3_force_checked' depends on axioms: [propext]
+'Cert_Triple.j_4_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Triple.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Triple.j_6_derive_proved' depends on axioms: [propext]
+'Cert_Triple.j_7_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Triple.j_8_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 3c9730f0c0b1b8755e3e148be57505b1561c8e3eff1d80c783b90c06e0b4d68c
+Threshold.obl 2d2fb298e4622e43b08cd0f5fc5788a7aa7cb7367757e108c7e89951ecaa80f8
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 4, 'status': 'forced', 'value': False}
+3 covers proved {'attained_classes': 16, 'status': 'determined'}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 76c79ff84b7a8590a95d04e3fc9371ac06976700a7ea3042b860040f17079488
+'Cert_Threshold.j_0_force_checked' depends on axioms: [propext]
+'Cert_Threshold.j_1_force_checked' depends on axioms: [propext]
+'Cert_Threshold.j_2_force_checked' depends on axioms: [propext]
+'Cert_Threshold.j_3_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Threshold.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Threshold.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 b289f514bdcf2a34f90c991ab4c29a664037e2600694b0d3b24097004885f1b7
+Steer.obl 7206455251b95455267a9632994296ed0d7c5bc8ddcf3b6dd9a09e991afcd5e7
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 8], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [1, 0], 'collision': [5, 13], 'shared_record': 5, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 4}
+8 derive proved {'status': 'derived', 'tree_change_cost': 1}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity c790cde47d46d4daad395d2cdcb5d98be5cee745ff6130b1568e919c5510ef18
+'Cert_Steer.j_0_force_checked' depends on axioms: [propext]
+'Cert_Steer.j_1_force_checked' depends on axioms: [propext]
+'Cert_Steer.j_2_force_checked' depends on axioms: [propext]
+'Cert_Steer.j_3_force_checked' depends on axioms: [propext]
+'Cert_Steer.j_4_force_checked' depends on axioms: [propext]
+'Cert_Steer.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Steer.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Steer.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Steer.j_8_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 1b95ab2b3e22aeb8050be0e1f4d35634e263580451d51db0c2dbdea6341c2872
+H 1 none checked 4382 atoms, pairs 0 p 0 MSE 16/147 receipts 1650 1072
+H 1 name checked 4382 atoms, pairs 512 p 1/147 MSE 4/49 receipts 1650 1072
+H 1 c0 checked 4382 atoms, pairs 625 p 625/75264 MSE 1423/18816 receipts 1650 1072
+H 1 c1 checked 4382 atoms, pairs 642 p 107/12544 MSE 703/9408 receipts 1650 1072
+H 1 c2 checked 4382 atoms, pairs 657 p 219/25088 MSE 1391/18816 receipts 1650 1072
+H 1 both checked 4382 atoms, pairs 1103 p 1103/75264 MSE 45/896 receipts 1650 1072
+H 1 aligned checked 4382 atoms, pairs 1103 p 1103/75264 MSE 45/896 receipts 1650 1072
+H 13 none checked 56966 atoms, pairs 0 p 0 MSE 16/147 receipts 41272 26936
+H 13 c0 checked 56966 atoms, pairs 14336 p 4/273 MSE 32/637 receipts 41272 26936
+H 1 signed checked 4382 atoms, pairs 768 p 1/98 MSE 10/147 receipts 1650 1072
+H 1 independent checked 4382 atoms, pairs 1024 p 2/147 MSE 8/147 receipts 1650 1072
+Public pivot loss 149860/13008569 public next-sign loss 0 changed addresses 802
+H 13 independent checked 56966 atoms, pairs 13312 p 2/147 MSE 8/147 receipts 41272 26936
+Public pivot loss 48/4165 public next-sign loss 0 changed addresses 0
+All 1104 fixed-signed-count c0 capacities realized. Nearest optimum changes 956 labels.
+H 1 unconditional old-name pulse cells [0, 1] preserved-address capacity 657 whole negative origins [0, 1, 3]
+H 13 unconditional old-name pulse cells [] preserved-address capacity 14336 whole negative origins []
+2048 odd masks, allowed-pair histogram {414: 416, 418: 32, 478: 576, 625: 64, 642: 32, 657: 928}
+H 1 c0 labels {('A', 'A'): 578, ('A', 'B'): 478, ('B', 'B'): 47, ('B', 'hidden-'): 945}
+H 13 c0 labels {('A', 'A'): 14336, ('A', 'hidden-'): 12288}
+PASS
