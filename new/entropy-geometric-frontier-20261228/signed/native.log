@@ -73,9 +73,27 @@ Raw certify exit 2 missing StandardComplexity 2ebe58a6fddefb70264f5450ac7ce77031
 'Cert_Probe.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
 'Cert_Probe.j_7_derive_proved' depends on axioms: [propext]
 Copy without unused import, exit 0 54c19a700e4d2410a5374e86ae0a8afb35362a3c9c11143094a4598cc0c04dcd
+Bin.obl 9cdaf07300176f7f4dd4ac221c27542fb28cec7706a20e3467448fa41bd7a8e9
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 4, 'status': 'forced', 'value': False}
+3 covers proved {'attained_classes': 16, 'status': 'determined'}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 131b760a0a4a2c9866911375f705c13155e123620c90b4843fc75516b7f14a8f
+'Cert_Bin.j_0_force_checked' depends on axioms: [propext]
+'Cert_Bin.j_1_force_checked' depends on axioms: [propext]
+'Cert_Bin.j_2_force_checked' depends on axioms: [propext]
+'Cert_Bin.j_3_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Bin.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Bin.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 1b2c8b5ada0099a7f23e29049f7463c41600434fa594d4f26d8c19939e5f1d7e
 Actual 4096 words: 16 cells of 256, 8 names of 512, bijective ranks and c0 reversal
 32768 signed masks, 32768 complementary hidden-triple probes and 131072 controlled reply paths passed
 Native signed mask orders [12, 9, 9, 6, 9, 6, 6, 3]
+11-bit threshold composition checked every label against partition 1 mass 150528
+11-bit threshold composition checked every label against partition 13 mass 1956864
 Conditional means with denominator 21038 [-2318, -1124, -2482, -1288, -2498, -1304, -4330, -3136]
 Conditional means with denominator 21038 [-1124, -2318, -1288, -2482, -1304, -2498, -3136, -4330]
 528 conditional pair tables coincide under the two marked laws

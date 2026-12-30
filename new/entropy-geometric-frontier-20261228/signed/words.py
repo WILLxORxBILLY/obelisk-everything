@@ -8,7 +8,7 @@ import sys
 
 if not __debug__: raise RuntimeError("enable assertions")
 root=Path(__file__).resolve().parent
-examples=['Triad','Masks','Probe']
+examples=['Triad','Masks','Probe','Bin']
 def col(k,L):return f'read {k} = ['+','.join(map(str,L))+']\n'
 def table(name,desc,keys,rows):
     return f'# {desc}\nmodel {name} {{ case {len(rows)} }}\n'+col('one',[1]*len(rows))+'read zero = other(one,one)\n'+''.join(col(k,v) for k,v in zip(keys,zip(*rows)))
@@ -81,7 +81,52 @@ refute covers([enable,shown,want,saved],before)
 refute covers([enable,mask,shown,want],before)
 prove derive([mask,shown,saved],before)
 """
-def build(name):return dict(Triad=triad,Masks=masks,Probe=probe)[name]()
+def binword():
+    s=table("Bin","One more significant bit of a strict threshold for record repair.",
+        ['x','y','lo','register'],list(product(range(2),repeat=4)))
+    return s+"""read differ = other(x,y)
+read less = other(lo,change(differ,other(y,lo)))
+read report = other(register,less)
+read clean = other(report,less)
+prove force(zero,0,other(register,clean),0)
+prove force(differ,0,other(less,lo),0)
+prove force(differ,1,other(less,y),0)
+prove covers([x,y,lo,report],register)
+refute covers([x,y,report],register)
+refute covers([x,lo,report],register)
+"""
+
+def check_repairs(b,code):
+    import csv
+    abi={tuple(b[k][i] for k in ['x','y','lo','register']):i for i in range(16)}
+    assert len(abi)==16
+    def lt(x,y):
+        z=0
+        for j in range(11):
+            z=b['less'][abi[x>>j&1,y>>j&1,z,0]]
+        assert z==int(x<y)
+        return z
+    for H in [1,13]:
+        grouped=Counter()
+        with (root/'atlas'/f'partition{H}.csv').open() as f:
+            records=Counter({(int(i),int(x),name):int(count) for i,x,sign,count,name
+                             in list(csv.reader(f))[1:]})
+        for i in range(286):
+            name=('A' if lt(i,16 if H==1 else 24) else 'B') if lt(i,25 if H==1 else 24) else 'F'+str(i)
+            grouped[i,0,name]+=H*512
+        for r,k in code:
+            j=256*r+(k>>1)
+            for a in range(H):
+                if H==1:
+                    if not (k&1):name='A' if lt(j,1056) else 'B'
+                    else:name='A' if lt(j,578) else 'B' if lt(j,1103) else 'hidden-'
+                else:name='A' if not (k&1) or lt(a,7) else 'hidden-'
+                grouped[r+286,k,name]+=1
+        assert grouped==records and sum(grouped.values())==H*150528
+        print('11-bit threshold composition checked every label against partition',H,'mass',H*150528)
+
+
+def build(name):return dict(Bin=binword,Triad=triad,Masks=masks,Probe=probe)[name]()
 
 if __name__=='__main__':
     for k in examples:
@@ -138,7 +183,7 @@ def witness(address,sign):
     print('4096 products compared. Only difference at mask',Delta[0],'of order 9, gap',Q(1194,21038))
 
 def compose(out):
-    t,m,p=[out[k] for k in examples]
+    t,m,p,bins=[out[k] for k in examples]
     for k in examples:
         assert (root/(k+'.obl')).read_text()==build(k)
     rows={tuple(t['g'+str(a)][i] for a in range(3)):i for i in range(8)}
@@ -187,5 +232,6 @@ def compose(out):
     print('Actual 4096 words: 16 cells of 256, 8 names of 512, bijective ranks and c0 reversal')
     print('32768 signed masks, 32768 complementary hidden-triple probes and 131072 controlled reply paths passed')
     print('Native signed mask orders',[rawMask(j).bit_count() for j in range(8)])
+    check_repairs(bins,code)
     witness(address,sign)
     print('PASS')
