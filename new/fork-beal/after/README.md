@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 10](guard/README.md) investigates a single retained seed under disclosed guards.
+
 [Report 09](factor/REPORT.md) studies disclosed gate structure and recovery of actual witnesses.
 
 [Report 08](propose/REPORT.md) gives the partial interpolation theorem, sharp tape degrees and a separate result for complete CNF models. [Atlas](propose/atlas.html) · [Verification](propose/README.md).

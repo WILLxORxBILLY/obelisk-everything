@@ -1,0 +1,66 @@
+# Coordinates x1 x2 y1 y2 z. The right side of the cut holds z.
+model Route { case [u00000,u00001,u00010,u00011,u00100,u00101,u00110,u00111,u01000,u01001,u01010,u01011,u01100,u01101,u01110,u01111,u10000,u10001,u10010,u10011,u10100,u10101,u10110,u10111,u11000,u11001,u11010,u11011,u11100,u11101,u11110,u11111] }
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read y2 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p = change(x1,y1)
+read q = change(x2,y2)
+read dot = other(p,q)
+read enabled = other(dot,z)
+read answer = other(z,other(q,p))
+prove force(enabled,1,answer,1)
+prove force(enabled,1,z,"free")
+prove force(enabled,1,p,"free")
+prove force(enabled,1,q,"free")
+prove force(enabled,1,dot,"free")
+prove covers([p,q,z],enabled)
+prove covers([dot,z],enabled)
+prove covers([enabled,z],dot)
+refute covers([p,q],enabled)
+refute covers([enabled,z],p)
+refute covers([p,q,z],x1)
+refute covers([p,q,z],y2)
+
+# Three levels of selection. The smallest accepted guard fixes all five bits.
+read xzero = change(other(x1,one),other(x2,one))
+read yzero = change(other(y1,one),other(y2,one))
+read live = change(xzero,z)
+read chosen = change(live,yzero)
+read impossible = change(live,other(enabled,one))
+prove force(xzero,1,enabled,"free")
+prove force(live,1,enabled,1)
+prove force(live,1,x1,0)
+prove force(live,1,x2,0)
+prove force(live,1,y1,"free")
+prove force(live,1,y2,"free")
+prove force(live,1,z,1)
+prove force(chosen,1,enabled,1)
+prove force(chosen,1,x1,0)
+prove force(chosen,1,x2,0)
+prove force(chosen,1,y1,0)
+prove force(chosen,1,y2,0)
+prove force(chosen,1,z,1)
+prove force(impossible,1,answer,"infeasible")
+refute covers([live],chosen)
+prove covers([live,yzero],chosen)
+
+# Four exact row branches. Absence of a chosen row does not imply emptiness.
+read rowB = change(change(other(x1,one),x2),other(z,y2))
+read rowC = change(change(x1,other(x2,one)),other(z,y1))
+read rowD = change(change(x1,x2),other(z,other(y1,y2)))
+read union = other(other(live,rowB),other(rowC,rowD))
+read mismatch = other(union,enabled)
+read missed = change(enabled,other(live,one))
+prove force(one,1,mismatch,0)
+prove force(union,1,answer,1)
+prove force(enabled,1,union,1)
+prove force(enabled,0,union,0)
+prove force(rowB,1,enabled,1)
+prove force(rowC,1,enabled,1)
+prove force(rowD,1,enabled,1)
+prove force(missed,1,answer,1)
+prove force(missed,1,live,0)
+prove force(missed,1,z,"free")

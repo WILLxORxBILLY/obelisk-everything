@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+**[Report 10 · Guarded search](after/guard/README.md)** · [Joint lists](after/guard/LISTS.md) · [Sound route obstruction](after/guard/RESIDUE.md)
+
 **[Report 09 · Disclosed gates and witness recovery](after/factor/REPORT.md)** · [Interactive atlas](after/factor/atlas.html) · [Proof index](after/factor/README.md) · [Affine obstruction](after/factor/PARITY.md) · [History repair](after/factor/RESOURCES.md)
 
 **[Report 08 · Learning through blanks](after/propose/REPORT.md)** · [Interactive atlas](after/propose/atlas.html) · [Proof index](after/propose/README.md) · [Complete witnesses](after/propose/TRACE.md) · [Oracle consequence](after/propose/ORACLES.md)

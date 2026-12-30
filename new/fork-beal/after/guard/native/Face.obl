@@ -1,0 +1,17 @@
+# The z = 0 face suffices for the lower bound. Free XOR restores z.
+model Face { case [u0000,u0001,u0010,u0011,u0100,u0101,u0110,u0111,u1000,u1001,u1010,u1011,u1100,u1101,u1110,u1111] }
+read x1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read y1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read y2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p = change(x1,y1)
+read q = change(x2,y2)
+read dot = other(p,q)
+prove build([x1,y1,one],[p],1)
+refute build([x1,y1,one],[p],0)
+prove build([x2,y2,one],[q],1)
+refute build([x2,y2,one],[q],0)
+prove build([p,q,one],[dot],0)
+prove build([x1,x2,y1,y2,one],[dot],2)
+refute build([x1,x2,y1,y2,one],[dot],1)
