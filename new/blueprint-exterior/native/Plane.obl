@@ -1,0 +1,147 @@
+# All eight legal histories of length three from c = (1,1).
+# u,v,w are successive supplied call bits. 0 follows the cycle
+# a -> b -> c -> a, 1 uses its inverse. The actor is the edge difference.
+model Plane {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+ case [h0,h1,h2,h3,h4,h5,h6,h7]
+}
+c = other(a,b)
+read one = [1,1,1,1,1,1,1,1]
+read u = [0,0,0,0,1,1,1,1]
+read v = [0,0,1,1,0,0,1,1]
+read w = [0,1,0,1,0,1,0,1]
+read zero = other(one,one)
+
+# Start is prescribed. Actor at c is (u,1+u).
+read A = u
+read B = other(one,u)
+read hit1 = other(A,B)
+read firstX = change(hit1,other(one,A))
+read firstY = change(hit1,other(one,B))
+# First boundary keeps only r1, enough to recover firstX and firstY.
+read r1 = firstX
+
+# Second call reads only r1 and v. For a target (x,y), actor is
+# (x+y,x) for direction zero and (y,x+y) for direction one.
+read x1 = r1
+read y1 = other(one,r1)
+read p1 = other(x1,y1)
+read C = branch(v,y1,p1)
+read D = branch(v,p1,x1)
+read hit2 = other(change(x1,D),change(y1,C))
+read secondX = change(hit2,other(x1,C))
+read secondY = change(hit2,other(y1,D))
+read q2 = change(secondX,secondY)
+read r2 = other(r1,other(C,D))
+
+# Third call reads only q2,r2 and w. q2 means a repeated actor.
+read x2 = branch(q2,one,other(one,r2))
+read y2 = branch(q2,one,r2)
+read p2 = other(x2,y2)
+read E = branch(w,y2,p2)
+read F = branch(w,p2,x2)
+read hit3 = other(change(x2,F),change(y2,E))
+read thirdX = change(hit3,other(x2,E))
+read thirdY = change(hit3,other(y2,F))
+read q3 = change(q2,other(one,other(E,r2)))
+read r3 = other(r2,other(E,F))
+# Pack two image bits and residual. 00 reserves the two pure histories.
+read s = change(other(one,q3),thirdX)
+read t = change(other(one,q3),thirdY)
+
+# Inverse from s,t,r3 alone. No past control or actor is read.
+read pure = change(other(one,s),other(one,t))
+read X = branch(pure,r3,s)
+read Y = branch(pure,other(one,r3),t)
+read backU = other(r3,other(X,Y))
+read mixedTrip = other(s,t)
+read backW = other(backU,mixedTrip)
+read backV = branch(pure,other(one,backU),branch(mixedTrip,t,backU))
+read oldQ2 = other(backU,backV)
+read oldR2 = other(backU,other(one,oldQ2))
+read oldR1 = other(oldR2,oldQ2)
+
+# Recover the actual ordered actor coordinates as well.
+read backA = backU
+read backB = oldR1
+read backC = branch(backV,backU,one)
+read backD = branch(backV,one,oldR1)
+read backE = other(branch(oldQ2,one,other(one,oldR2)),X)
+read backF = other(branch(oldQ2,one,oldR2),Y)
+
+# Postconditions only. These lines can compare decoded and input data.
+prove force(one,1,change(change(hit1,hit2),hit3),1)
+prove force(one,1,other(x2,secondX),0)
+prove force(one,1,other(y2,secondY),0)
+prove force(one,1,other(X,thirdX),0)
+prove force(one,1,other(Y,thirdY),0)
+prove covers([s,t,r3],[u,v,w])
+refute covers([X,Y,pure],[u,v,w])
+refute covers([s,t],[u,v,w])
+refute covers([s,r3],[u,v,w])
+refute covers([t,r3],[u,v,w])
+prove force(one,1,other(backU,u),0)
+prove force(one,1,other(backV,v),0)
+prove force(one,1,other(backW,w),0)
+prove force(one,1,other(oldQ2,q2),0)
+prove force(one,1,other(oldR2,r2),0)
+prove force(one,1,other(oldR1,r1),0)
+
+prove force(one,1,other(backA,A),0)
+prove force(one,1,other(backB,B),0)
+prove force(one,1,other(backC,C),0)
+prove force(one,1,other(backD,D),0)
+prove force(one,1,other(backE,E),0)
+prove force(one,1,other(backF,F),0)
+
+# Audit against literal ordered calls, never read by the inverse.
+# For each control triple the corresponding actors come directly
+# from the chosen cycle direction at each step.
+case Left = [b,b,b,b,a,a,a,a]
+prove force(one,1,other(compare(a,Left),B),0)
+prove force(one,1,other(compare(b,Left),A),0)
+case Middle = [c,c,b,b,a,a,c,c]
+prove force(one,1,other(compare(a,Middle),D),0)
+prove force(one,1,other(compare(b,Middle),C),0)
+case Right = [a,c,b,a,b,a,c,b]
+prove force(one,1,other(compare(a,Right),F),0)
+prove force(one,1,other(compare(b,Right),E),0)
+case FromA = [
+ produce(a,produce(c,produce(b,a))),
+ produce(c,produce(c,produce(b,a))),
+ produce(b,produce(b,produce(b,a))),
+ produce(a,produce(b,produce(b,a))),
+ produce(b,produce(a,produce(a,a))),
+ produce(a,produce(a,produce(a,a))),
+ produce(c,produce(c,produce(a,a))),
+ produce(b,produce(c,produce(a,a)))]
+case FromB = [
+ produce(a,produce(c,produce(b,b))),
+ produce(c,produce(c,produce(b,b))),
+ produce(b,produce(b,produce(b,b))),
+ produce(a,produce(b,produce(b,b))),
+ produce(b,produce(a,produce(a,b))),
+ produce(a,produce(a,produce(a,b))),
+ produce(c,produce(c,produce(a,b))),
+ produce(b,produce(c,produce(a,b)))]
+case FromC = [
+ produce(a,produce(c,produce(b,c))),
+ produce(c,produce(c,produce(b,c))),
+ produce(b,produce(b,produce(b,c))),
+ produce(a,produce(b,produce(b,c))),
+ produce(b,produce(a,produce(a,c))),
+ produce(a,produce(a,produce(a,c))),
+ produce(c,produce(c,produce(a,c))),
+ produce(b,produce(c,produce(a,c)))]
+
+# A mixed spelling has only c in its domain. A pure spelling also
+# admits its non-c image and sends it to c.
+read survA = change(pure,X)
+read survB = change(pure,Y)
+prove force(one,1,other(compare(a,FromA),survA),0)
+prove force(one,1,other(compare(b,FromA),survA),0)
+prove force(one,1,other(compare(a,FromB),survB),0)
+prove force(one,1,other(compare(b,FromB),survB),0)
+prove force(one,1,other(compare(a,FromC),Y),0)
+prove force(one,1,other(compare(b,FromC),X),0)
