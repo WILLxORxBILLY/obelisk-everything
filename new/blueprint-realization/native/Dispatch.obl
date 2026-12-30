@@ -1,0 +1,42 @@
+# The six digits are U,V,K,pulse,match,B. Both B values on a miss are inert.
+model Dispatch { case [s000000,s000001,s000010,s000011,s000100,s000101,s000110,s000111,s001000,s001001,s001010,s001011,s001100,s001101,s001110,s001111,s010000,s010001,s010010,s010011,s010100,s010101,s010110,s010111,s011000,s011001,s011010,s011011,s011100,s011101,s011110,s011111,s100000,s100001,s100010,s100011,s100100,s100101,s100110,s100111,s101000,s101001,s101010,s101011,s101100,s101101,s101110,s101111,s110000,s110001,s110010,s110011,s110100,s110101,s110110,s110111,s111000,s111001,s111010,s111011,s111100,s111101,s111110,s111111] }
+read U = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read V = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read K = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read pulse = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read M = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read B = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read zero = other(U,U)
+read Y = other(zero,change(V,K))
+read restored = other(Y,change(V,K))
+read star = other(K,change(pulse,U))
+read Vnext = other(V,U)
+read Unext = other(U,Vnext)
+read D = change(M,other(star,B))
+read Knext = other(star,D)
+read nextY = other(restored,change(Vnext,Knext))
+prove force(zero,0,restored,0)
+prove force(M,0,D,0)
+prove force(M,0,other(Knext,star),0)
+prove force(M,1,other(Knext,B),0)
+prove force(M,1,D,"free")
+
+# Reverse service using its actual move, then undo actors a,b and the pulse.
+read backStar = other(Knext,D)
+read backU = other(Unext,Vnext)
+read backV = other(Vnext,backU)
+read backK = other(backStar,change(pulse,backU))
+prove force(zero,0,other(backU,U),0)
+prove force(zero,0,other(backV,V),0)
+prove force(zero,0,other(backK,K),0)
+prove covers([Unext,Vnext,Knext,pulse,D],[U,V,K])
+refute covers([Unext,Vnext,Knext,pulse,M,B,Y],K)
+refute covers([Unext,Vnext,Knext,pulse,M,B,Y],D)
+refute covers([Unext,Vnext,Knext,D,M,B],K)
+
+# Calling the service rule again always chooses idle, including after a move.
+read secondD = change(M,other(Knext,B))
+read retryK = other(other(Knext,secondD),change(pulse,backU))
+prove force(zero,0,secondD,0)
+prove force(D,1,other(retryK,K),1)
+prove force(D,0,other(retryK,K),0)

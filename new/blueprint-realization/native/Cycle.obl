@@ -1,0 +1,72 @@
+# Cases are (U,V,K) in binary order. The two registers use separate copies.
+model Cycle {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(a,b)
+case memory = [z,z,b,b,a,a,c,c]
+case target = [b,c,b,c,b,c,b,c]
+read U = compare(b,memory)
+read V = compare(a,memory)
+read K = compare(b,target)
+read unit = compare(a,target)
+read zero = other(unit,unit)
+read readV = other(zero,change(V,K))
+read restored = other(readV,change(V,K))
+read readU = other(restored,change(U,K))
+read cleared = other(readU,change(U,K))
+prove force(unit,1,restored,0)
+prove force(unit,1,cleared,0)
+
+# F18 by b and then a on ua+vb. Track three ticks without service or pulse.
+z1 = turn(a,turn(b,z))
+b1 = turn(a,turn(b,b))
+a1 = turn(a,turn(b,a))
+c1 = turn(a,turn(b,c))
+z2 = turn(a,turn(b,z1))
+b2 = turn(a,turn(b,b1))
+a2 = turn(a,turn(b,a1))
+c2 = turn(a,turn(b,c1))
+z3 = turn(a,turn(b,z2))
+b3 = turn(a,turn(b,b2))
+a3 = turn(a,turn(b,a2))
+c3 = turn(a,turn(b,c2))
+case first = [z1,z1,b1,b1,a1,a1,c1,c1]
+case second = [z2,z2,b2,b2,a2,a2,c2,c2]
+case third = [z3,z3,b3,b3,a3,a3,c3,c3]
+read U1 = compare(b,first)
+read V1 = compare(a,first)
+read U2 = compare(b,second)
+read V2 = compare(a,second)
+read U3 = compare(b,third)
+read V3 = compare(a,third)
+prove force(unit,1,other(U1,V),0)
+prove force(unit,1,other(V1,other(U,V)),0)
+prove force(unit,1,other(U3,U),0)
+prove force(unit,1,other(V3,V),0)
+prove covers([U1,V1,K],[U,V,K])
+refute covers([V,K],V1)
+prove covers([V,K,V1],[U,V,K])
+
+# Product observations over one cycle. All zero streams form one class.
+read Y1 = other(cleared,change(V1,K))
+read Y2 = change(V2,K)
+read Y3 = change(V3,K)
+prove covers([readV,Y1,Y2],[Y1,Y2,Y3])
+refute covers([readV,Y1,Y2],K)
+prove covers([readV,readU],Y1)
+# Joint products determine Y1. Each separate snapshot misses it.
+refute covers([U,K],Y1)
+refute covers([V,K],Y1)
+read parity = other(other(U,V),K)
+read evenOne = change(other(unit,parity),K)
+read oddOne = change(parity,K)
+prove force(evenOne,1,Y1,1)
+prove force(oddOne,1,Y1,0)
+
+# A separate run, no service, with pulses at ticks zero and one.
+read pulseOne = other(K,U)
+read pulseTwo = other(pulseOne,U1)
+refute covers([K,pulseOne],[U,V,K])
+prove covers([K,pulseOne,pulseTwo],[U,V,K])

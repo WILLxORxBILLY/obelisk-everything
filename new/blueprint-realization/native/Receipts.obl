@@ -1,0 +1,22 @@
+# Proposed reverse inputs (M,B,Knext,D), including impossible receipts.
+model Receipts { case [r0000,r0001,r0010,r0011,r0100,r0101,r0110,r0111,r1000,r1001,r1010,r1011,r1100,r1101,r1110,r1111] }
+read M = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read B = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read Knext = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read D = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read miss = other(unit,M)
+read illegalMiss = change(miss,D)
+read illegalMatch = change(M,other(B,Knext))
+read illegal = other(illegalMiss,illegalMatch)
+read legal = other(unit,illegal)
+read candidate = other(Knext,D)
+read replayD = change(M,other(candidate,B))
+read replayK = other(candidate,replayD)
+prove force(legal,1,other(replayD,D),0)
+prove force(legal,1,other(replayK,Knext),0)
+prove force(illegal,1,other(replayD,D),1)
+prove force(illegal,1,other(replayK,Knext),1)
+prove force(illegalMiss,1,M,0)
+prove force(illegalMatch,1,M,1)
+refute covers([legal,M,B,Knext],candidate)

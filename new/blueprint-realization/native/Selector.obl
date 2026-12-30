@@ -1,0 +1,17 @@
+# A silent self-loop requires one of two distinct private commands.
+model Selector { case [idleRequired,actRequired] }
+read unit = [1,1]
+read privateBit = [0,1]
+read display = other(unit,unit)
+read command = change(unit,privateBit)
+read idleAllowed = other(unit,privateBit)
+read actAllowed = privateBit
+read allowed = other(change(other(unit,command),idleAllowed),change(command,actAllowed))
+read nextDisplay = other(display,change(command,display))
+read nextPrivate = privateBit
+prove covers([display],[nextDisplay])
+prove force(unit,1,allowed,1)
+prove force(display,0,command,"free")
+refute covers([display],command)
+prove covers([privateBit],[command,nextPrivate])
+prove covers([nextPrivate],privateBit)

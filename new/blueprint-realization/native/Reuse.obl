@@ -1,0 +1,28 @@
+# One restored site. The supplied actor is zero or a, retained through reuse.
+model Reuse {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+idle = other(a,a)
+case actor = [idle,a]
+case start = [b,b]
+w0 = turn(idle,b)
+w1 = turn(a,b)
+r0 = turn(idle,w0)
+r1 = turn(a,w1)
+case write = [w0,w1]
+case undo = [r0,r1]
+case again = [turn(idle,r0),turn(a,r1)]
+read K = compare(b,actor)
+read initial = compare(b,start)
+read first = compare(b,write)
+read returned = compare(b,undo)
+read anchor = compare(a,undo)
+read reused = compare(b,again)
+prove force(initial,0,other(first,other(initial,K)),0)
+prove force(initial,0,returned,0)
+prove force(initial,0,anchor,1)
+prove force(initial,0,other(reused,other(returned,K)),0)
+prove force(returned,0,reused,"free")
+refute covers([returned,anchor],reused)
+prove covers([returned,anchor,K],reused)

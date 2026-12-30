@@ -30,7 +30,16 @@ impl Bin {
 
 pub type Factor = [Bin; 8];
 pub fn prior() -> Factor {
-    std::array::from_fn(|i: usize| Bin::of(1, if i.count_ones() % 2 == 0 { 3 } else { 1 }))
+    std::array::from_fn(|i: usize| {
+        Bin::of(
+            1,
+            if i.count_ones().is_multiple_of(2) {
+                3
+            } else {
+                1
+            },
+        )
+    })
 }
 pub fn k() -> [bool; 8] {
     std::array::from_fn(|i| i % 2 == 1)

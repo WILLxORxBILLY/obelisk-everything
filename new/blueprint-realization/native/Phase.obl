@@ -1,0 +1,31 @@
+# Only live rows have an edge. The same action toggles p and preserves h.
+model Phase { case [live0,live1,terminal0,terminal1] }
+read unit = [1,1,1,1]
+read p = [0,0,1,1]
+read h = [0,1,0,1]
+read enabled = other(unit,p)
+read visible = change(enabled,h)
+read forward = [p,visible]
+read kept = [p,h]
+
+# The enabled bit tags valid successors. Disabled rows have no successor.
+# Padding copies the terminal registers in those rows.
+read nextP = other(p,enabled)
+read nextH = h
+read nextEnabled = other(unit,nextP)
+read nextVisible = change(nextEnabled,nextH)
+read canRepeat = change(enabled,nextEnabled)
+prove covers(forward,[enabled,nextP,nextVisible])
+prove covers(kept,[enabled,nextP,nextH])
+prove force(enabled,1,nextP,1)
+prove force(enabled,0,p,1)
+prove force(canRepeat,1,h,"infeasible")
+prove force(p,1,h,"free")
+
+# Failure on two live rows, even when the validity tag is available.
+refute covers([enabled,nextP,nextVisible],forward)
+prove covers([enabled,nextP,nextH],kept)
+read backP = other(nextP,unit)
+read backVisible = change(other(unit,backP),nextH)
+prove force(enabled,1,other(backP,p),0)
+prove force(enabled,1,other(backVisible,visible),0)
