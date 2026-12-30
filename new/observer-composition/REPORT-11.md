@@ -1,6 +1,6 @@
 # 11 · What is there before fusion?
 
-[Lean](primitive/Cuts.lean) · [Dependencies](primitive/evidence/cuts.log) · [Journal](JOURNAL.md)
+[Try choosing a probe](primitive/index.html) · [Lean](primitive/Cuts.lean) · [Dependencies](primitive/evidence/cuts.log) · [Journal](JOURNAL.md)
 
 **One witnessed difference forces a family of genuine divisions. Nothing forces a preferred division into owners.** The first kind of division is the partition into cases that give the same answer to a question. We can derive a comparison between such divisions without admitting fusion, addition, an action or a new item. The gap between *being definable as a question* and *being represented by an available item* is essential.
 
@@ -75,4 +75,4 @@ Thus after the first construction, taking the same kind of differences again emb
 
 There is a question a probe answers about a pair, and there is a further question about two probes' agreement on that pair. These follow by restricting the given relation and looking at equality. A selected physical boundary, separate private states and the existence of an internal representative are all stronger statements.
 
-The next experiment does **not** ask for an item representing separation. That would give recovery by definition. It asks only for some internally available question determined jointly by the two answers that neither alone settles. Whether this forces the same question is the issue.
+Asking directly for an item representing separation would give recovery by definition. [The next experiment](REPORT-12.md) asks only for some internally available question determined jointly by the two answers that neither alone settles. Does this force the same question?

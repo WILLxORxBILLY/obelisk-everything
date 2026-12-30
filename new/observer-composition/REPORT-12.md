@@ -1,10 +1,10 @@
 # 12 · What forces recovery?
 
-[Boundary before fusion](REPORT-11.md) · [Lean classification](primitive/Joint.lean) · [All labeled tables through seven items](primitive/evidence/tables.csv) · [Native failure](primitive/Local.obl) · [Native success](primitive/Closed.obl)
+[Interactive example](primitive/index.html) · [Boundary before fusion](REPORT-11.md) · [Lean classification](primitive/Joint.lean) · [All labeled tables through seven items](primitive/evidence/tables.csv) · [Native failure](primitive/Local.obl) · [Native success](primitive/Closed.obl)
 
 **Drop XOR, recovery, a common rule for all pairs, novelty at the parents, ownership and execution. Ask only that every positive pair admit a genuine joint question among the items already there. Then each connected component has just two possibilities.** In the first, the question detects disagreement and both recoveries hold. In the second, it detects simultaneous hits and both recoveries fail. The second possibility forces arbitrarily large sets of pairwise positive items. It is realized by disjointness on the nonempty finite subsets of an infinite set.
 
-This makes recovery a theorem in *every finite table satisfying the joint question requirement*. It also holds in infinite tables with bounded sizes of pairwise positive families. A different, local condition suffices with no size bound. The answer need only hit one of its makers.
+**The exact test is inclusion.** Among the nonempty sets of probes giving positive answers in a component, does even one have no strictly smaller such set? Under the joint question requirement, this is equivalent to recovery throughout the component. See §3.1. This makes recovery a theorem in *every finite table satisfying the joint question requirement*. It also holds in infinite tables with bounded sizes of pairwise positive families. A different, local condition suffices with no size bound. The answer need only hit one of its makers.
 
 ## 1 · The premise that remains
 
@@ -66,7 +66,7 @@ So $i=0,d=1,c=\neg b$. The two possibilities are exactly the two projections. Bo
 
 For 1011 the proposed row is $Z=X\lor\neg Y$. It hits $y$ and never misses together with it. Thus $Y\oplus Z$ must be a row. Its table on $X,Y$ is 1110, already ruled out. Interchange the makers to exclude 1101.
 
-This proves [Joint.kinds](primitive/Joint.lean). Every joint answer is now either exactly-one or both. In the former case either parent answer and the result recover the other by the two-value argument of 11. In the latter case all four cells occur. At $00,01$ the first parent and the result agree while the second differs. At $00,10$ the other recovery fails.
+This proves the classification in [Joint.kinds](primitive/Joint.lean). Every joint answer is now either exactly-one or both. In the former case either parent answer and the result recover the other by the two-value argument of 11. In the latter case all four cells occur. At $00,01$ the first parent and the result agree while the second differs. At $00,10$ the other recovery fails.
 
 ## 3 · Why different rules cannot coexist locally
 
@@ -79,6 +79,32 @@ Evaluate their mutual comparison both ways. At $v$, $X(v)=1$ and $Y(v)=1\oplus Y
 It follows along every finite positive path that the type is uniform on each connected component. **No uniformity was put into the closure test.** The row of a joint answer is unique there, even if several items have it. Each such row belongs to the same component. In the simultaneous-hit case it has some hit by (J), and that hit connects it to both parents.
 
 There is now a local test under (C) with no finiteness requirement. A joint answer hits one parent if and only if it hits both, if and only if either recovery works, if and only if both work. In the alternative case neither parent can give a further positive comparison with the answer. Starting from that pair alone, the joint answer is isolated from the two makers.
+
+### 3.1 · An exact test on the original comparisons
+
+Write $N(x)=\{t:D(x,t)=1\}$. Call an item active if this set is nonempty. A minimal nonempty neighborhood means one that contains no strictly smaller **nonempty neighborhood of an item**. Subsets that occur nowhere as a neighborhood do not enter this test.
+
+**Theorem.** Assume (C). In each component with a positive pair, the following are equivalent.
+
+1. Both recoveries hold for one joint answer.
+2. Both recoveries hold for every joint answer.
+3. At least one active item has a minimal nonempty neighborhood.
+4. All active items have minimal nonempty neighborhoods.
+
+In particular, the exact criterion mentions neither products nor arithmetic. It can be applied without designating any result. Equal neighborhoods are allowed. This order concerns positive sets, which are oriented by self-silence. The unordered binary partitions alone cannot be strictly refined by other nontrivial binary partitions.
+
+**Failure rules out every minimal nonempty neighborhood.** By §§2–3, at each edge $xy$ there is an item $z$ with $N(z)=N(x)\cap N(y)$. This set is nonempty by (J). It omits $y$, which belongs to $N(x)$. Thus each active neighborhood has a strictly smaller active neighborhood. Continuing gives arbitrary strict descent.
+
+**Recovery excludes even one strict inclusion.** Suppose $\varnothing\ne N(v)\subsetneq N(x)$. Choose $a\in N(v)$ and $t\in N(x)\setminus N(v)$. Since $x$ misses itself, it misses $v$ as well. Now $a$ hits both $v$ and $x$. We can find an item $b$ hitting all three of $v,x,t$.
+
+* If $a$ hits $t$, take $b=a$.
+* Otherwise use the disagreement answer to $a,x$. At $v$ and $x$, only $a$ hits. At $t$, only $x$ hits.
+
+Finally the disagreement answer to $b,t$ hits $v$ and misses $x$. Reciprocity contradicts the inclusion. Every step used a positive pair in the same component. [Joint.recovery_iff](primitive/Joint.lean) proves the pointwise equivalence and [Joint.across](primitive/Joint.lean) propagates minimality across an edge.
+
+So **one finite nonempty neighborhood anywhere suffices**, even if the rest of the component is infinite. Select an inclusion-minimal active neighborhood inside it. In the other direction, the existence of an infinite increasing or decreasing sequence of arbitrary subsets of the probe space says nothing unless those sets actually occur as neighborhoods.
+
+**Why (C) still matters.** Take two triangles $xyz$ and $zab$ sharing just $z$. Every nonempty neighborhood is minimal. The center sees all four outer items and each outer item sees the center and its partner. Yet on the pair $x,y$ the center answers “all except both” and loses both recoveries. No joint answer exists on $x,z$. The probes $x,a,b$ have the same $X,Z$ readings, while each of $Y,A,B$ varies among them. Through four items the [audit](primitive/evidence/tables.csv) finds no such failure under minimality. On five it finds exactly 15 labeled tables, accounted for by the five choices of center and the three pairings of the remaining four items.
 
 ## 4 · Why losing recovery takes so much room
 
@@ -110,6 +136,8 @@ If the output is allowed to be a projection, returning the first argument always
 
 ## 6 · Proof and checks
 
-[Joint.lean](primitive/Joint.lean) verifies the table reduction, all exclusions, uniformity along adjacent edges, arbitrary growth, and the recovery theorem for a bound on pairwise-positive list length. Its premises are equality implications and their counterexamples. Only conclusions mention a sum or intersection law. The disjointness model, count of subset meanings and finite generation corollary are written arguments.
+[Joint.lean](primitive/Joint.lean) verifies the table reduction, all exclusions, uniformity along adjacent edges, arbitrary growth, and the recovery theorem for a bound on pairwise-positive list length. Its premises are equality implications and their counterexamples. Only conclusions mention a sum or intersection law. The same file checks the order criterion, propagation across an edge and the infinite disjointness model, including failure of recovery. The count of subset meanings and finite generation corollary are written arguments.
 
 [Independent enumeration](primitive/audit.cpp) uses only sets of separated probe pairs to test (J) and recovery. It visits all 2,131,012 labeled tables with witnessed positivity on two through seven items, including repeated and silent rows. Of these 2,417 pass (C). All 33,621 joint candidates in those tables recover both answers and equal disagreement. On 1,450,905 other tables some local candidate fails. [Exact counts](primitive/evidence/tables.csv) · [Lean dependencies](primitive/evidence/joint.log) · [Native reversals](primitive/evidence/native.log).
+
+[13 · Can the starting table decide?](REPORT-13.md) tests changing the probe universe while preserving every old comparison.

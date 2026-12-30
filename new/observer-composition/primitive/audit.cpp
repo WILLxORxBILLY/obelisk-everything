@@ -6,7 +6,7 @@
 #include <iostream>
 using namespace std;
 int main(){
- cout << "n,witnessed,closed,closed_distinct_rows,closed_edges,valid_triples_in_closed,local_failure_tables,at_least_one_agreement_cut\n";
+ cout << "n,witnessed,closed,closed_distinct_rows,closed_edges,valid_triples_in_closed,local_failure_tables,at_least_one_agreement_cut,antichain,antichain_with_local_failure\n";
  for(int n=2;n<=7;n++){
    int m=n*(n-1)/2;
    array<unsigned,128> sep{};
@@ -15,7 +15,7 @@ int main(){
      for(int i=0;i<n;++i) for(int j=i+1;j<n;++j,++k)
        if(((w>>i)&1)!=((w>>j)&1))sep[w]|=1u<<k;
    }
-   uint64_t closed=0, distinct=0, edges=0, triples=0, local=0, cut=0;
+   uint64_t closed=0, distinct=0, edges=0, triples=0, local=0, cut=0, antichain=0, both=0;
    for(int g=1; g<(1<<m); ++g){
      int k=0; array<int,7> row{};
      for(int i=0;i<n;++i) for(int j=i+1;j<n;++j,++k)
@@ -39,10 +39,16 @@ int main(){
        }
        allSum&=sumHere;ok&=has;
      }
+     bool minimal=true;
+     for(int i=0;i<n;++i)if(row[i])
+       for(int j=0;j<n;++j)
+         if(row[i]!=row[j] && !(row[i]&~row[j])) minimal=false;
+     antichain+=minimal; both+=(minimal && bad);
+     assert(!ok || minimal);
      assert(allSum==ok);
      if (ok){assert(!bad);++closed; distinct+=simple; edges+=hit; triples+=terms;}
      local+=bad; cut+=nonconstant;
    }
-   cout<<n<<','<<((1<<m)-1)<<','<<closed<<','<<distinct<<','<<edges<<','<<triples<<','<<local<<','<<cut<<'\n';
+   cout<<n<<','<<((1<<m)-1)<<','<<closed<<','<<distinct<<','<<edges<<','<<triples<<','<<local<<','<<cut<<','<<antichain<<','<<both<<'\n';
  }
 }

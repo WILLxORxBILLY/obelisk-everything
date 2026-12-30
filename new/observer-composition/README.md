@@ -1,4 +1,16 @@
-# What survives fusion?
+# Where a boundary begins
+
+[Try the four items](primitive/index.html) · [Mobile view](primitive/evidence/inspector-390-0.png) · [Journal](JOURNAL.md) · [Proofs and checks](CHECKS.md)
+
+One positive comparison forces a division into two classes. Whether a new item can express the division that one probe makes on a pair is a separate question. Keep the four items fixed in the explorer. Select **Finite completion** and try the old answers z and a before switching to the new answer p.
+
+* [11 · What is there before fusion?](REPORT-11.md) starts from the binary comparison alone. A family of divisions exists even when no preferred division exists. Comparing the divisions forgets precisely a reversal across a cut.
+* [12 · What forces recovery?](REPORT-12.md) asks for an answer determined jointly by each positive pair and by neither member alone. With that additional hypothesis, a single minimal nonempty neighborhood forces recovery throughout a component. The infinite counterexample shows how it can fail.
+* [13 · Can the starting table decide?](REPORT-13.md) derives the unique smallest finite completion, two incompatible infinite extensions, and the difference between a witness at every finite stage and one witness valid everywhere.
+
+![One answer recovers the original readings in the minimum completion](primitive/evidence/inspector-1260-1.png)
+
+## What survives fusion?
 
 [Interactive boundary explorer](boundary/index.html) · [Inspected desktop render](boundary/evidence/boundary-1280.png) · [Mobile](boundary/evidence/boundary-390.png) · [Journal](JOURNAL.md) · [Checks and limits](CHECKS.md)
 
@@ -36,8 +48,3 @@ The investigations below use the operations as defined. Historical decisions are
 ![Triangles and the adaptive identification experiment](evidence/triangles-1360.png)
 
 [Full static view](evidence/view-1440.png) · [Mobile](evidence/view-375.png) · [Native probes](Five.obl) · [Lean](Five.lean)
-
-## Before assuming XOR
-
-* [11 · What is there before fusion?](REPORT-11.md) derives divisions from probe equality, compares pairs, and classifies what their comparison forgets.
-* [12 · What forces recovery?](REPORT-12.md) tests a strictly joint question at every positive pair, with no prescribed operation. The result is a dichotomy with a sharp infinite counterexample.

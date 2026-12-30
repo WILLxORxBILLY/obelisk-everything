@@ -17,3 +17,9 @@ refute covers([q,r],p)
 # z and a lack a joint result. p and q split their shared cells.
 refute covers([r,s],p)
 refute covers([r,s],q)
+# The pendant itself answers both-positive, and also defeats recovery.
+prove covers([p,q],s)
+refute covers(p,s)
+refute covers(q,s)
+refute covers([p,s],q)
+refute covers([q,s],p)

@@ -1,0 +1,60 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+g++ (Debian 14.2.0-19) 14.2.0
+'Cuts.active' does not depend on any axioms
+'Cuts.recover' does not depend on any axioms
+'Cuts.rectSym' does not depend on any axioms
+'Cuts.rectAlt' does not depend on any axioms
+'Cuts.silent' depends on axioms: [propext]
+'Cuts.shared' depends on axioms: [propext]
+'Cuts.embedding' depends on axioms: [propext]
+'Cuts.oneCut' depends on axioms: [propext]
+'Cuts.positiveIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.switchIff' depends on axioms: [propext]
+'Joint.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.essential' does not depend on any axioms
+'Joint.diagonal' does not depend on any axioms
+'Joint.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.noNand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.noImp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.noCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.kinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.incompatible' depends on axioms: [propext]
+'Joint.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.internal' does not depend on any axioms
+'Joint.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disjoint.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disjoint.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disjoint.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disjoint.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disjoint.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.orderTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+n,witnessed,closed,closed_distinct_rows,closed_edges,valid_triples_in_closed,local_failure_tables,at_least_one_agreement_cut,antichain,antichain_with_local_failure
+2,1,0,0,0,0,0,0,1,0
+3,7,1,1,3,3,0,4,7,0
+4,63,10,4,42,48,12,56,39,0
+5,1023,65,0,370,480,405,1008,253,15
+6,32767,360,10,2685,3900,19107,32736,3157,357
+7,2097151,1981,70,18501,29190,1431381,2097088,124285,14322
+2 old items, number added -> number of tables {1: 1}
+3 old items, number added -> number of tables {0: 1, 1: 6}
+4 old items, number added -> number of tables {0: 10, 1: 25, 2: 3, 6: 25}
+5 old items, number added -> number of tables {0: 65, 1: 100, 2: 45, 5: 222, 6: 375, 10: 216}
+Edge 2 -> 3
+Triangle 3 -> 3
+Triangle and tail 4 -> 10
+Path 4 -> 10
+Cycle 5 -> 10
+Closed -> spoil -> closed -> spoil 3 7 22 45
+Local.obl 12 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Closed.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+156.0.8078.79 60 candidate screens, 24 anchor checks, 300 determinations, all marked collisions correct. 6 widths offline.

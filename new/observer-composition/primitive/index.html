@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same four items · Obelisk 11–13</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f3eb;--ink:#192f36;--paper:#fffefa;--teal:#026353;--pale:#def0e7;--rule:#cbd4d0;--grey:#4c6166;--rust:#933817;--warm:#fae8da}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:32px 24px}
+h1,h2,p{margin:0}h1,h2{font:normal 52px/1.12 Georgia,serif;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:31px}
+p{max-width:78ch;color:var(--grey)}.k{font:700 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--teal)}
+.panel{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--rule);margin-top:21px}
+#intro{display:grid;grid-template-columns:1fr 1.2fr;color:white;background:#14373e;border:none}
+.stand{padding:19px 26px}.stand p{color:#def0ee;font-size:15px}.stand .k{color:#9bd8c4}.stand b{color:#fff}
+#diagram{display:block;height:181px;width:100%;max-width:410px;margin:auto}
+#diagram text{fill:#12323a;text-anchor:middle;font:bold 19px monospace}
+#diagram .edge{stroke:#aad5c5;stroke-width:2.8}#diagram .part{stroke:#e7af78;stroke-width:2;stroke-dasharray:5 6}
+#example{border-left:1px solid #3f6065;align-content:center}
+button{border-radius:7px;padding:10px 15px;min-height:41px;font:600 15px/1.25 system-ui,sans-serif;border:1px solid #a4b9b2;color:var(--ink);background:var(--paper);cursor:pointer}
+button:hover{background:#edf6f0}button:focus-visible{outline:3px solid #ce7e55;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.stand button{border-color:#62918b;background:#21474c;color:white;padding:7px 13px}
+.stand button[aria-pressed=true]{background:#a4e2cf;color:#13393b;border-color:#a4e2cf}
+nav,.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+nav{margin:25px 0 0}.controls{margin:10px 0}
+#model button{flex:1 1 auto}.body{display:grid;grid-template-columns:1.06fr 1fr}
+.content{padding:21px 24px;min-width:0}.content+.content{border-left:1px solid var(--rule)}
+.label{font-size:14px;color:var(--grey);font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.4 monospace}
+th,td{border-bottom:1px solid #dce1dd;padding:6px 4px;text-align:center}
+th{font-size:14px;color:var(--grey);font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:8px}
+.old{background:#f4f2e9}.mark{box-shadow:inset 4px 0 #c45e33}td.on{color:var(--teal);font-weight:bold}
+#world{font-size:15px;min-height:66px}.hint{font-size:14px;color:var(--grey);padding-top:10px}
+#status{padding:15px;border-radius:10px;background:var(--pale);color:var(--teal);font-size:15px}
+#status.no{color:var(--rust);background:var(--warm)}#status strong{font-size:19px;display:block;margin-bottom:5px}
+.tests{margin:20px 0 14px}.line{border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:15px}.line b{color:var(--teal)}.line .no{color:var(--rust)}
+#why{font-size:15px;min-height:54px}.legend{margin:17px 0 0;font-size:14px;color:var(--grey)}
+.reading{color:#bcf1dc;font:600 16px/1.5 monospace;margin-top:8px;overflow-wrap:anywhere}
+#caption{font-size:14px;margin-top:-5px;text-align:center;color:#cbdfdb}
+footer{padding-top:20px;font-size:14px}
+@media(max-width:730px){main{padding:20px 14px}h1{font-size:38px}h2{font-size:27px}#intro,.body{grid-template-columns:1fr}.stand,.content{padding:17px}.content+.content,#example{border-left:none;border-top:1px solid var(--rule)}#example{border-color:#42646a}button{font-size:14px;padding:9px 11px}th{font-size:12px}td{font-size:14px}.line{font-size:14px}.stand p{font-size:14px}.panel{margin-top:15px}#model button{flex:1 1 42%}#diagram{height:154px}#world{min-height:0}.reading{font-size:15px}}
+</style>
+</head>
+<body><main>
+<div class="k">Obelisk &nbsp; / &nbsp; Reports 11–13</div>
+<h1>The same four items, three futures</h1>
+<p>Keep every old comparison. Change which other items can ask questions. A result that looks sufficient today can fail as soon as one new probe is available.</p>
+<section id="intro" class="panel">
+<div class="stand">
+<svg id="diagram" viewBox="0 0 360 185" aria-label="A triangle x y z with pendant a attached to z. Green items hit the selected anchor." role="img"></svg>
+<div id="caption">Edges give 1. Green items answer 1 at the chosen anchor.</div></div>
+<div class="stand" id="example"><div class="k">01 &nbsp; / &nbsp; Before any product</div>
+<h2>One probe makes a division</h2>
+<p>Pick an anchor. Its own answer is zero. Each neighbor answers one. The division depends on which question you ask.</p>
+<div id="anchors" class="controls"></div>
+<div class="reading" id="split" aria-live="polite"></div></div>
+</section>
+<nav id="model" aria-label="Comparison domain"><button>Original four</button><button>Finite completion</button><button>Disjoint sets</button><button>No fixed answer</button></nav>
+<section class="panel body" aria-live="polite">
+<div class="content">
+<div class="k">02 &nbsp; / &nbsp; Keep x and y fixed</div>
+<h2 id="title"></h2><p id="world"></p>
+<div id="answers" class="controls"></div>
+<table><thead><tr><th>Probe</th><th>X</th><th>Y</th><th id="Z">Z</th><th>X ≠ Y</th></tr></thead><tbody id="tbl"></tbody></table>
+<p class="hint">Cream rows are the four old probes. Orange marks two probes that disprove joint determination or recovery.</p>
+</div>
+<div class="content">
+<div class="k">03 &nbsp; / &nbsp; Compare the columns</div>
+<h2>Does recovery follow?</h2>
+<div id="status"></div><div class="tests" id="tests"></div>
+<p id="why"></p>
+<div class="legend"><b>How to read the test</b><br>One column determines another when equal entries in the first always give equal entries in the second. For two columns, compare their ordered pairs. A joint answer requires both inputs together, with neither sufficient alone.</div>
+<div class="legend" id="scope"></div>
+</div></section>
+<footer><p>The finite completion uses every probe. The two infinite examples show finite witnesses. Their general conclusions use the proofs in Reports 12 and 13. “Future” here means a larger set of probes. There is no time evolution in the model.</p></footer>
+</main>
+<script>
+'use strict'
+const by=id=>document.getElementById(id)
+const base=[6,5,11,4], rows=[438,725,235,996,867,349,574,783,697,474]
+const labels='xyzapqrstu'.split('')
+const hit=(x,i)=>(x>>i)&1
+let anchor=0,mode=0,choice=2
+function pick(name,i,b){b.setAttribute('aria-pressed',String(i===name))}
+function draw(){
+ const pos=[[47,37],[47,146],[178,91],[316,91]],at=i=>pos[i]
+ const answer=i=>hit(base[anchor],i)
+ by('diagram').innerHTML=[[0,1],[0,2],[1,2],[2,3]].map(([i,j])=>'<line class="edge" x1="'+at(i)[0]+'" y1="'+at(i)[1]+'" x2="'+at(j)[0]+'" y2="'+at(j)[1]+'"/>').join('')+pos.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="24" fill="'+(answer(i)?'#9ce3c1':'#fffcf4')+'"/>'+(i===anchor?'<circle r="31" class="part" fill="none"/>':'')+'<text y="6">'+labels[i]+'</text></g>').join('')
+ by('split').textContent=[0,1].map(k=>k+' → '+labels.slice(0,4).filter((v,i)=>answer(i)===k).join(' ')).join('   /   ')
+ Array.from(by('anchors').children).forEach((b,i)=>pick(anchor,i,b))
+}
+for(let i=0;i<4;i++){const b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>{anchor=i;draw()};by('anchors').append(b)}
+const titles=['Two joint answers','One joint answer','A union can lose information','A witness can expire']
+const text=[
+ 'The triangle’s third item z and the pendant a both depend on x and y. Neither lets you recover one parent from the other.',
+ 'Six more items close the table. Every positive pair now has a joint answer. For x and y the new item p gives the only joint row.',
+ 'Read x, y, z as {1}, {2}, {3} and a as {1,2}. Disjoint sets hit. Add the probe e = {4}. The union a hits exactly when both parents hit.',
+ 'Start from the ten-item completion. Add a probe + that hits only the chosen candidate among the ten, and a probe – that misses them all.'
+]
+const scope=[
+ 'The pair z,a has no joint answer. This is why the original table fails the closure hypothesis.',
+ 'All ten rows are displayed. These are the fewest items that can close this starting table.',
+ 'In the full world of nonempty finite subsets, a fresh singleton always exists. The four parent patterns already occur here.',
+ 'Close again and repeat for every candidate. Any finite list sits inside a later closed stage, but each proposed result eventually fails.'
+]
+function redraw(){
+ Array.from(by('model').children).forEach((b,i)=>pick(mode,i,b))
+ by('title').textContent=titles[mode];by('world').textContent=text[mode];by('scope').textContent=scope[mode]
+ const c=labels[choice].toUpperCase()
+ by('Z').textContent=c
+ by('answers').innerHTML='<span class="label">Try result</span>'
+ const opts=(mode===0||mode===2)?[2,3]:[2,3,4]
+ for(const i of opts){
+   const b=document.createElement('button');b.textContent=labels[i];pick(choice,i,b)
+   b.onclick=()=>{choice=i;redraw()};by('answers').append(b)
+ }
+ const d=mode===0?base:mode===2?[22,21,27,20,15]:rows
+ const names=labels.slice(0,d.length)
+ if(mode===2)names[4]='e'
+ const data=d.map(x=>[hit(x,0),hit(x,1),hit(x,choice)])
+ if(mode===3){names.push('+','–');data.push([0,0,1],[0,0,0])}
+ const tests=[[[0,1],2,'X and Y determine '+c],[[0],2,'X alone determines '+c],[[1],2,'Y alone determines '+c],[[0,2],1,'X and '+c+' recover Y'],[[1,2],0,'Y and '+c+' recover X']]
+ function fail([ix,k]){
+   for(let j=data.length-1;j>0;j--)for(let i=j-1;i>=0;i--)if(ix.every(v=>data[i][v]===data[j][v])&&data[i][k]!==data[j][k])return [i,j]
+   return null
+ }
+ const bad=tests.map(fail), joint=!bad[0]&&bad[1]&&bad[2],works=joint&&!bad[3]&&!bad[4]
+ const test=bad[0]?0:bad[3]?3:bad[4]?4:-1
+ const marks=test<0?[]:bad[test]
+ by('tests').innerHTML=tests.map((t,i)=>'<div class="line"><span>'+t[2]+'</span><b class="'+(bad[i]?'no':'')+'">'+(bad[i]?'No':'Yes')+'</b></div>').join('')
+ by('tbl').innerHTML=data.map(([a,b,r],i)=>'<tr class="'+(i<4?'old ':'')+(marks.includes(i)?'mark':'')+'"><td>'+names[i]+'</td>'+[a,b,r,Number(a!==b)].map(v=>'<td class="'+(v?'on':'')+'">'+v+'</td>').join('')+'</tr>').join('')
+ by('status').className=works?'':'no'
+ by('status').innerHTML=works?'<strong>Both recoveries hold</strong>The result tells exactly when the two answers differ.':joint?'<strong>Joint, yet recovery fails</strong>Both inputs are essential. The result still loses distinctions.':'<strong>No longer a joint answer</strong>Two probes agree at both parents and differ at the result.'
+ if(test<0)by('why').textContent='Knowing X and p gives Y. Knowing Y and p gives X. The rule here follows from the closed comparison table.'
+ else {
+   const [i,j]=marks,[ix,k]=tests[test],col=['X','Y',c]
+   by('why').textContent='Compare probes '+names[i]+' and '+names[j]+'. Both give '+ix.map(u=>col[u]+' = '+data[i][u]).join(' and ')+'. Yet '+col[k]+' changes from '+data[i][k]+' to '+data[j][k]+'.'
+ }
+}
+Array.from(by('model').children).forEach((b,i)=>b.onclick=()=>{mode=i;choice=[2,4,3,4][i];redraw()})
+draw();redraw()
+</script></body></html>

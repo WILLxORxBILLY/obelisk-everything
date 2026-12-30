@@ -237,3 +237,257 @@ end Joint
 #print axioms Joint.grow
 #print axioms Joint.forced
 #print axioms Joint.recover
+
+namespace Joint
+variable {X : Type} (M : World X)
+def part (P : X → Prop) : World (Subtype P) where
+  D x y := M.D x.val y.val
+  sym x y := M.sym x.val y.val
+  alt x := M.alt x.val
+
+-- A finite induced piece suffices. We use only a bound on the size
+-- of its cliques and closure inside the piece. Witnesses can differ.
+theorem localize (all : Closed M) {x y z : X} (edge : M.D x y = true)
+    (j : Jointly M x y z) (P : X → Prop) (hx : P x) (hy : P y) (hz : P z)
+    (c : Closed (part M P)) (b : Bounded (part M P)) :
+    Sum M x y z := by
+  rcases kinds all edge j with s|m
+  · exact s
+  let l : Subtype P := ⟨x,hx⟩
+  let r : Subtype P := ⟨y,hy⟩
+  let v : Subtype P := ⟨z,hz⟩
+  have h : (part M P).D l r = true := edge
+  obtain ⟨u,q⟩ := c l r h
+  have e : Meet (part M P) l r v := fun t => m t.val
+  exact False.elim (incompatible h h e (forced c b h q))
+
+-- Which triple certifies its own dependence on both of its parents?
+theorem internal {x y z : X} (e : M.D x y = true) (s : Sum M x y z) :
+    Jointly M x y z := by
+  have xz : M.D x z = true := by rw [M.sym,s,M.alt,M.sym y x,e]; rfl
+  have yz : M.D y z = true := by rw [M.sym,s,e,M.alt]; rfl
+  constructor
+  · intro a b p q; rw [s,s,p,q]
+  · refine ⟨y,z,e.trans xz.symm,?_⟩
+    rw [M.sym z y,yz,M.alt]; decide
+  · refine ⟨x,z,((M.sym y x).trans e).trans yz.symm,?_⟩
+    rw [M.sym z x,xz,M.alt]; decide
+
+-- A single postulated product on any one edge is not assumed to be a
+-- joint question for the whole world. A finite candidate pool suffices
+-- when some member answers every finite comparison challenge correctly.
+theorem pool {x y : X} (edge : M.D x y = true) (C : List X)
+    (h : ∀ L : List X, ∃ z ∈ C, ∀ t ∈ L, M.D z t = xor (M.D x t) (M.D y t)) :
+    ∃ z ∈ C, Jointly M x y z ∧ Sum M x y z := by
+  induction C with
+  | nil =>
+    obtain ⟨z,d,_⟩ := h []
+    simp at d
+  | cons z C ih =>
+    by_cases k : Sum M x y z
+    · exact ⟨z,by simp,internal M edge k,k⟩
+    obtain ⟨t,u⟩ : ∃ t, M.D z t ≠ xor (M.D x t) (M.D y t) := by
+      apply Classical.byContradiction
+      intro n
+      exact k (fun t => Classical.byContradiction (fun a => n ⟨t,a⟩))
+    have p (L : List X) : ∃ w ∈ C, ∀ v ∈ L, M.D w v = xor (M.D x v) (M.D y v) := by
+      obtain ⟨w,d,f⟩ := h (t::L)
+      rcases List.mem_cons.mp d with rfl|m
+      · exact False.elim (u (f t (by simp)))
+      exact ⟨w,m,fun v a => f v (List.mem_cons_of_mem _ a)⟩
+    obtain ⟨w,d,f⟩ := ih p
+    exact ⟨w,List.mem_cons_of_mem _ d,f⟩
+end Joint
+#print axioms Joint.localize
+#print axioms Joint.internal
+#print axioms Joint.pool
+
+-- A model whose individual items are bounded but whose universe is not.
+namespace Disjoint
+open Joint
+structure Item where
+  mem : Nat → Prop
+  some : ∃ i, mem i
+  bound : ∃ n, ∀ i, mem i → i < n
+
+def apart (x y : Item) := ∀ i, x.mem i → ¬ y.mem i
+
+noncomputable def model : World Item := by
+  classical
+  exact {
+    D := fun x y => decide (apart x y)
+    sym := by
+      intro x y
+      apply Bool.eq_iff_iff.mpr
+      simp only [decide_eq_true_eq]
+      exact ⟨fun h i a b => h i b a, fun h i a b => h i b a⟩
+    alt := by
+      intro x
+      obtain ⟨i,a⟩ := x.some
+      exact decide_eq_false (fun h => h i a a) }
+
+theorem iffApart (x y : Item) : model.D x y = true ↔ apart x y := by
+  classical
+  exact decide_eq_true_iff
+
+def singleton (n : Nat) : Item where
+  mem i := i = n
+  some := ⟨n,rfl⟩
+  bound := ⟨n+1,by intro i e; omega⟩
+
+def union (x y : Item) : Item where
+  mem i := x.mem i ∨ y.mem i
+  some := by obtain ⟨i,a⟩ := x.some; exact ⟨i,Or.inl a⟩
+  bound := by
+    obtain ⟨m,b⟩ := x.bound
+    obtain ⟨n,c⟩ := y.bound
+    refine ⟨m+n,?_⟩
+    intro i h
+    rcases h with a|a
+    · have := b i a; omega
+    · have := c i a; omega
+
+theorem fresh (x : Item) : ∃ t, model.D x t = true := by
+  obtain ⟨n,b⟩ := x.bound
+  refine ⟨singleton n,(iffApart _ _).mpr ?_⟩
+  intro i h e
+  change i = n at e
+  have := b i h
+  omega
+
+theorem meets (x y : Item) : Meet model x y (union x y) := by
+  intro t
+  apply Bool.eq_iff_iff.mpr
+  rw [Bool.and_eq_true,iffApart,iffApart,iffApart]
+  constructor
+  · intro g
+    exact ⟨fun i a => g i (Or.inl a),fun i a => g i (Or.inr a)⟩
+  · rintro ⟨p,q⟩ i (h|h)
+    · exact p i h
+    · exact q i h
+
+theorem closes : Closed model := by
+  intro x y e
+  obtain ⟨t,h⟩ := fresh (union x y)
+  have m := meets x y
+  have g := h
+  rw [m,Bool.and_eq_true] at g
+  refine ⟨union x y, ?_,?_,?_⟩
+  · intro u v a b; rw [m,m,a,b]
+  · refine ⟨y,t,e.trans g.1.symm,?_⟩
+    rw [h,m,model.alt]; simp
+  · refine ⟨x,t,((model.sym y x).trans e).trans g.2.symm,?_⟩
+    rw [h,m,model.alt]; simp
+
+theorem fails {x y : Item} (e : model.D x y = true) :
+    ∃ t, model.D x x = model.D x t ∧ model.D (union x y) x = model.D (union x y) t ∧
+      model.D y x ≠ model.D y t := by
+  have m := meets x y
+  refine ⟨union x y,?_,?_,?_⟩
+  · rw [model.sym x (union x y),m,model.alt]; rfl
+  · rw [model.alt,m,model.alt]; rfl
+  · rw [model.sym y x,e,model.sym y (union x y),m,model.alt]; simp
+
+theorem witnessed : ∃ x y, model.D x y = true := by
+  obtain ⟨t,h⟩ := fresh (singleton 0)
+  exact ⟨_,_,h⟩
+end Disjoint
+#print axioms Disjoint.fresh
+#print axioms Disjoint.meets
+#print axioms Disjoint.closes
+#print axioms Disjoint.fails
+#print axioms Disjoint.witnessed
+
+-- Intrinsic criterion using only the order on positive neighborhoods.
+namespace Joint
+variable {X : Type} (M : World X)
+def MinimalHits (x : X) : Prop :=
+  ∀ v : X, (∃ y, M.D v y = true) →
+    (∀ t, M.D v t = true → M.D x t = true) →
+    ∀ t, M.D x t = true → M.D v t = true
+
+variable {M} {x y z : X}
+theorem sumAt (all : Closed M) (light : ¬ Dark M x) (h : M.D x y = true) :
+    ∃ u, Sum M x y u := by
+  obtain ⟨u,j⟩ := all x y h
+  exact ⟨u,(kinds all h j).resolve_right (fun m => light ⟨y,u,h,m⟩)⟩
+
+theorem minimal_iff (all : Closed M) : MinimalHits M x ↔ ¬ Dark M x := by
+  constructor
+  · rintro low ⟨y,z,h,m⟩
+    obtain ⟨t,a,b⟩ := common all h
+    have g : M.D z t = true := by rw [m,a,b]; rfl
+    have k := low z ⟨t,g⟩ (fun i q => (Bool.and_eq_true _ _ |>.mp ((m i).symm.trans q)).1) y h
+    rw [m,M.alt] at k
+    simp at k
+  intro light v witness sub t xt
+  obtain ⟨a,va⟩ := witness
+  have xa := sub a va
+  have vx : M.D v x = false := by
+    cases h : M.D v x with
+    | false => rfl
+    | true => have l := sub x h; rw [M.alt] at l; contradiction
+  have av := (M.sym a v).trans va
+  have ax := (M.sym a x).trans xa
+  have la : ¬ Dark M a := fun d => light (spread all d ax).2
+  cases h : M.D v t with
+  | true => rfl
+  | false =>
+    -- Find a common neighbor of v and x that hits t.
+    have w : ∃ b, M.D v b = true ∧ M.D x b = true ∧ M.D b t = true := by
+      cases e : M.D a t with
+      | true => exact ⟨a,va,xa,e⟩
+      | false =>
+        obtain ⟨b,s⟩ := sumAt all la ax
+        refine ⟨b,?_,?_,?_⟩
+        · rw [M.sym,s,av,M.sym x v,vx]; rfl
+        · rw [M.sym,s,ax,M.alt]; rfl
+        · rw [s,e,xt]; rfl
+    obtain ⟨b,vb,xb,bt⟩ := w
+    have lb : ¬ Dark M b := fun d => light (spread all d ((M.sym b x).trans xb)).2
+    obtain ⟨u,s⟩ := sumAt all lb bt
+    have vu : M.D v u = true := by rw [M.sym,s,M.sym b v,vb,M.sym t v,h]; rfl
+    have xu := sub u vu
+    rw [M.sym,s,M.sym b x,xb,M.sym t x,xt] at xu
+    contradiction
+
+theorem orderTest (all : Closed M) (h : M.D x y = true) (j : Jointly M x y z) :
+    MinimalHits M x ↔ Sum M x y z := by
+  rw [minimal_iff all]
+  constructor
+  · exact fun p => (kinds all h j).resolve_right (fun m => p ⟨y,z,h,m⟩)
+  · rintro s ⟨u,v,k,m⟩
+    exact incompatible k h m s
+
+theorem across (all : Closed M) (h : M.D x y = true) :
+    MinimalHits M x ↔ MinimalHits M y := by
+  rw [minimal_iff all,minimal_iff all]
+  exact ⟨fun n d => n (spread all d ((M.sym y x).trans h)).2,
+         fun n d => n (spread all d h).2⟩
+end Joint
+#print axioms Joint.minimal_iff
+#print axioms Joint.orderTest
+#print axioms Joint.across
+
+namespace Joint
+variable {X : Type} {M : World X} {x y z : X}
+-- No operator or chosen output rule in this statement.
+theorem recovery_iff (all : Closed M) (h : M.D x y = true) (j : Jointly M x y z) :
+    (∀ s t, M.D z s = M.D z t → (M.D x s = M.D x t ↔ M.D y s = M.D y t)) ↔
+    MinimalHits M x := by
+  rw [orderTest all h j]
+  constructor
+  · intro q
+    rcases kinds all h j with s|m
+    · exact s
+    have a : M.D z x = false := by rw [m,M.alt]; rfl
+    have b : M.D z y = false := by rw [m,M.alt]; simp
+    have c := (q x z (a.trans (M.alt z).symm)).mp
+      ((M.alt x).trans ((M.sym x z).trans a).symm)
+    rw [M.sym y x,h,M.sym y z,b] at c
+    contradiction
+  · intro s u v e
+    rw [s,s] at e
+    exact (show ∀ i b c d : Bool, xor i b = xor c d → (i = c ↔ b = d) by decide) _ _ _ _ e
+end Joint
+#print axioms Joint.recovery_iff
