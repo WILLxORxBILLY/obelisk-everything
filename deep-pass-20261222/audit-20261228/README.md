@@ -93,3 +93,12 @@ The fix used a fact that is standard and already in the collection (audit N6-01)
 - **Low findings.** Unequal bases in the CURIE contrast, an over-general "what breaks the balance", a stars result stated as general, a misleading split count, a PASS part that could not fail, two dropped qualifiers, and a fixed-point claim joined across two processes.
 
 What N6 confirmed: the theorem and its proof, both inclusions (needing self-silence and bilinearity, not nondegeneracy); every number in the three logs; and the repeat-rounds fixed point.
+
+## Audit N7: the item reading with a finite record (Dec 30)
+`N7.jsonl` holds 15 findings: 4 high, 5 medium, 6 low. All are applied in `open-questions/ITEM-READING.md`, STATE and the Version 97 note.
+- **The turn's form.** The in-place turn is an act reading. F18 says nothing about what record a turn leaves.
+- **Termination.** The turn duties end only with items read as positions. Under identity by derivation (F13), the item-pair duty never ends.
+- **"Only".** The "only adding with meaning pairs" claim needs enlistment; without it, K2 is also order-free.
+- **Credit.** The collection's admissible-operations studies already have in-place exchanges under once-per rules, and their order dependence.
+- **Direction versus order.** Direction and order were joined. With the direction fixed, KT is order-free in some starts.
+- **Smaller points.** Unnamed ingredients, a PASS part true by construction, and a missing step in the closure proof.
