@@ -408,3 +408,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 92 · When the cap is empty
 
 [Report 30](finster/descent/interleaved/README.md) uses a symmetric-cube constraint on one common measure to exclude the entire interleaved region with a strict premium. [Report 31](finster/descent/flags/README.md) adds an ordered eigenvector count, the obstruction at opposite-sign resonance and a test after removing complete frames. A general cheaper law or global proof at the lower crossing remains open. [Atlas 05](finster/descent/atlas/Descent.html) · [Replay](finster/descent/Replay.md).
+
+## 93 · Joint ports at the boundary
+
+[Report 32](finster/boundary/ports/README.md) classifies which configurations split under a change from orthogonal to unitary equivalence. Six factors suffice and are necessary in general. A separate cycle sign realizes the predictive quarter turn. The unsigned five-spoke question separates frame retention, shared count and independent counts. The shared minimum has unique count support {0, 2, 43} in the uncapped two-pair experiment.
+
+## 94 · The entire balanced band and a split exclusion
+
+[Bundle 06](finster/boundary/README.md) proves the crossing for arbitrary dependence between radius and plane throughout the balanced band, a strict radial margin, and a quantitative transfer to split spectra. It also proves unrestricted probe bounds for both contacts, a common square and cube constraint on every residual, and an obstruction to extending the same rooted estimate by any continuous positive semidefinite correction. The unrestricted sign remains open. [Atlas](finster/boundary/atlas/Boundary.html) · [Replay](finster/boundary/Replay.md).

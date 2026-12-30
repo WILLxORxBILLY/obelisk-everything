@@ -1,6 +1,22 @@
 Python 3.12.14
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+lift / barrier
+D harmonic row sums through degree 9 16 0 0 0 96/125 1584/625 2816/3125 0 92976/78125 497952/390625 tail absolute bound 1744763/1953125
+contact 0 {C: -U/10 - 4*Z/7 + k - r, H: k} tangent 4*U/5 + 8*Z - 23*k/5 - 8*p + 8*r
+contact 1/5 {C: -3*U/50 + 3*k/7, H: U/32 + 25*k/32, Z: -7*U/32 + 25*k/32} tangent -U + 9*k/25
+mixed bounds 9216767/4000000000 54164839/8000000000 148698509524218675641/15552000000000000000000 PASS strict obstruction
+lift / barrier_replay
+PASS independent harmonic moments, contact derivatives and mixed cubic
+lift / seventh
+forced D solution {C: 1187*U/1050 - 150124*d/21875, H: 317*U/144 - 190333*d/15000, Z: 281*U/144 - 36047*d/3000, k: 25*U/9 - 1144*d/75}
+theta bound 3424479681993573272389224527/110144000000000000000000000000 d upper coefficient -271937926337743563879920361448172572953334044893336665163/27023363389440000000000000000000000000000000000000000000000
+PASS all degrees
+lift / seventh_replay
+PASS seventh harmonic, interpolated contacts and mixed coefficient
+margin / data
+PASS inverse, differential, clipping and perturbation constants
+PASS 101 exact radial bounds and two realized curves
 ports / check
 Ports.obl 5 passed and individually reversed
 PASS native 15 labels and star memberships, 20 triangles, frame sum and unsigned sequence 2 3 2 3
@@ -31,6 +47,16 @@ PASS D unrestricted 132 cones, realified Pauli polars, 264 positive characterist
 PASS W unrestricted 43 cones, realified Pauli polars, 86 positive characteristic polynomials and exact prefix coverage
 PASS D small-cap 113 cones, realified Pauli polars, 226 positive characteristic polynomials and exact prefix coverage
 PASS W small-cap 76 cones, realified Pauli polars, 152 positive characteristic polynomials and exact prefix coverage
+probe/plus / check
+PASS D small-cap 176 cones 3696 polars 0 contact zeros 3520 positive leading minors
+Minimum strict polar / matrix reserve 3180789961/10240000000000 1/10000
+PASS W small-cap 373 cones 7833 polars 0 contact zeros 7460 positive leading minors
+Minimum strict polar / matrix reserve 3613532413/9000000000000 1/10000
+PASS 401 exact radial plot points, analytic envelope and linear bound
+probe/plus / replay
+PASS D small-cap 176 cones, realified Pauli polars, 352 positive characteristic polynomials and exact prefix coverage
+PASS W small-cap 373 cones, realified Pauli polars, 746 positive characteristic polynomials and exact prefix coverage
+PASS independent angular replay, radial.csv
 coupling / check
 PASS 1774 closed boxes and 191592 polar inequalities, zero open
 minimum certified slack 7 444040404041431430431420462 471042783498053582798890880029350427891620770533064235372834132338849263359999393096677/74692686502506581682975132722178061204758706558909822519439552916518400000000000000000000000
@@ -40,12 +66,26 @@ PASS three tails by exact scalar bounds
 PASS complete prefix trees with consistent split dimensions
 PASS 1774 leaf minima and 191592 polar signs from quadratic interpolation
 minimum > 6306411/1000000000000
+lift / check
+PASS exact domain 5203 cells minimum in units 1e-13 8634 zero open
+lift / replay
+PASS fixed-point replay of 5203 boxes, 260 extra quarterings, exact cover
+margin / check
+PASS exact domain 5239 cells minimum in units 1e-13 360 zero open
+margin / replay
+PASS fixed-point replay of 5239 boxes, 262 extra quarterings, exact cover
 lean -j1 ports/Ports.lean
 exit 0 and 7 axiom reports match
 lean -j1 radial/Radial.lean
 exit 0 and 7 axiom reports match
 lean -j1 probe/Probe.lean
 exit 0 and 8 axiom reports match
+lean -j1 probe/plus/Plus.lean
+exit 0 and 10 axiom reports match
 lean -j1 coupling/Coupling.lean
 exit 0 and 7 axiom reports match
-PASS reports 32 through 35. Two readers, native judgments and Lean controls.
+lean -j1 lift/Spin.lean
+exit 0 and 12 axiom reports match
+lean -j1 margin/Gap.lean
+exit 0 and 6 axiom reports match
+PASS reports 32 through 37. Two readers, native judgments and Lean controls.

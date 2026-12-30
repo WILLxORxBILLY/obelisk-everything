@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 06 · signed ports, the balanced band and mixed spectra](boundary/README.md) · [Updated atlas](boundary/atlas/Boundary.html) · [Replay](boundary/Replay.md)
+
 [Bundle 05 · shared context and interleaved spectra](descent/README.md) · [Updated atlas](descent/atlas/Descent.html) · [Replay](descent/Replay.md)
 
 [Bundle 04 · one common law](joint/README.md) · [Updated atlas](joint/atlas/Joint.html) · [Replay](joint/Replay.md)
