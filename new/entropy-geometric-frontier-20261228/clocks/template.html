@@ -122,7 +122,17 @@ footer{padding:22px 0 44px}
 <div id="wires" class="panel"></div>
 @plate7@
 <p>A closed 18-phase cycle can reproduce the stationary adjacent counts. Its single-name and adjacent-pair frequencies equal the stationary open process. Longer paths distinguish them. The alternating word 0101 has probability 4/729 in the open process and zero on the cycle.</p>
+<h3>How much history must a calendar imitate?</h3>
+<p>Set a target length. The shortest repeating schedule matching every word probability through that length needs nine times as many phases for each extra letter. The first longer all-zero word must fail.</p>
+<div class="controls"><label>Letters to match <b id="letters"></b><input id="length" type="range" min="1" max="6" value="2"></label></div>
+<div id="bound" class="panel"></div>
 <details open><summary>Stable open trajectory and the shortest matching calendar</summary>@plate8@</details>
+<h3>The same question on the actual 294 names</h3>
+<p>Give the waiting kernel independent incoming names under one of the seven supplied laws and uniform raw ranks. Read the held state before an attempt. The two minimum periods count phases of a closed orbit with no incoming letters.</p>
+<div class="controls"><label>Source<select id="periodLaw"><option>Uniform names</option><option>Best fixed</option><option selected>All-ready</option><option>Half routing</option><option>Stuck source</option><option>Idle source</option><option>Uniform histories</option></select></label>
+<label>Consecutive observations <b id="span"></b><input id="spanK" type="range" min="1" max="12" value="2"></label></div>
+<div id="period" class="pair" style="overflow-wrap:anywhere"></div>
+<details><summary>Persistent memory against observation length</summary>@plate11@</details>
 </section>
 <section id="receipt"><small>06 &nbsp; / &nbsp; Hidden-return</small><h2>Transmission can agree while entropy differs</h2>
 <p>Start with a fair sign at one varying name. Compare seeing only its final sign, adding all address flags, or adding the parity of actual moves. Conditional entropy refers to the original sign given that observation.</p>
@@ -291,6 +301,26 @@ function ports(){
  $('apply').textContent=backwards?'Restore inputs':'Apply gate'
 }
 $('ports').onchange=()=>{backwards=false;ports()};$('apply').onclick=()=>{backwards=!backwards;ports()};ports();
+function calendar(){
+ const n=+$('length').value,t=D.tours[n-1],l=t.seq.length;
+ $('letters').textContent=n;
+ let a=Array.from({length:36},(_,i)=>+t.seq[i%l]);
+ let g='<svg viewBox="0 0 404 80" aria-label="First 36 letters of the periodic sequence">';
+ g+=label('1',10,19)+label('0',10,58);
+ a.forEach((x,i)=>{
+   let px=24+10.6*i,py=x?16:55;
+   if(i)g+='<path d="M'+(px-10.6)+' '+(a[i-1]?16:55)+' H'+px+' V'+py+'" fill="none" stroke="#8196a0" stroke-width="1.2"/>';
+   g+=dot(px,py,i%l===0?red:'#007468',3)
+ });
+ $('bound').innerHTML='<h3>Minimum period &nbsp; '+l+'</h3>'+g+'</svg><p class="note">First 36 letters • red marks the start of each period.</p>'+tbl(['Word','Open','Calendar'],[['0'.repeat(n+1),t.open,t.closed]],0)
+}
+$('length').oninput=calendar;calendar();
+function horizon(){
+ const n=+$('spanK').value, h=D.periods[12*idx('periodLaw')+n-1];
+ $('span').textContent=n;
+ $('period').innerHTML=['Names','Raw words'].map((v,i)=>'<div><h3>'+v+' • '+(i?h.raw_bits:h.name_bits)+' bits</h3>'+value(i?h.raw:h.names)+' phases</div>').join('')
+}
+$('spanK').oninput=$('periodLaw').onchange=horizon;horizon();
 function receipts(){
  let i=+$('lag').value,r=D.transport.find(r=>r.p===$('prob').value&&+r.t===i),w=num(r.erased),h=x=>x>0?-x*Math.log2(x):0;
  $('when').textContent=i;

@@ -22,7 +22,7 @@ with sync_playwright() as api:
             if 'PROOFS' in os.environ:
                 p.locator('#'+id).screenshot(path=Path(os.environ['PROOFS'])/f'{id}-{width}.png')
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==10
+        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==11
         fits()
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=false)")
         assert not errors,errors
@@ -52,6 +52,17 @@ with sync_playwright() as api:
             assert (v==txt('wires'))==(i==2)
             p.click('#apply')
             assert v==txt('wires')
+        import csv
+        for j,r in enumerate(list(csv.DictReader((root/'periods.csv').open()))[:84]):
+            if j%12==0:sel('periodLaw',j//12)
+            p.locator('#spanK').fill(r['length'])
+            assert r['raw'] in txt('period') and r['names'] in txt('period')
+            if j%12==11:fits()
+        for row in json.loads((root/'calendars.json').read_text()):
+            p.locator('#length').fill(str(row['k']))
+            s=txt('bound')
+            assert str(len(row['seq'])) in s and row['open'] in s and row['closed'] in s
+            fits()
         for i,k in enumerate(['pool','mark']):
             sel('family',i)
             for j in [0,25,44,50,73,100]:
@@ -91,6 +102,6 @@ with sync_playwright() as api:
                 fits()
         sel('sign',0);sel('start',0);sel('access',3)
         assert errors==[],errors
-        print(width,'offline • 10 plates, 12 laws, 64 clocks, 9 orbits, 4 ports, 2 crossing paths, 3 receipt rates, 6 menus, 36 counters, 12 paths × 6 disclosures, layout PASS')
+        print(width,'offline • 11 plates, 12 laws, 64 clocks, 9 orbits, 4 ports, 6 calendars, 84 packet lengths, 2 crossing paths, 3 receipt rates, 6 menus, 36 counters, 12 paths × 6 disclosures, layout PASS')
         p.close()
     b.close()

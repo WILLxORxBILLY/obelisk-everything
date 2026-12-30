@@ -238,4 +238,28 @@ for i,s in enumerate(['Mean     −1155 / 10519','Square mean     1593112 / 1106
     f.text(.56,.66-.065*i,s,fontsize=12,color=red if i==4 else ink,weight='bold' if i>=5 else 'normal')
 f.text(.556,.135,'Left endpoint ≈ −0.1309836883',color=steel,fontsize=11)
 done(f,'10-section','The dashed parabola is the variance floor. Only the right endpoint gives the signed quarter turn on every varying name.')
+
+import csv
+periods=list(csv.DictReader(Path("periods.csv").read_text().splitlines()))
+f=start('11','How long must a closed replay be?','One periodic orbit with uniform phase. Match every stationary word of the chosen length in the independent waiting process.')
+a=f.add_axes([.09,.265,.43,.45]);grid(a,'Minimum persistent bits on one cycle')
+for key,title,c in [('all','All-ready',teal),('opt','Uniform',blue)]:
+    h=[r for r in periods if r['law']==key]
+    for k,name,style in [('raw','words','-'),('name','names','--')]:
+        a.plot(range(1,13),[int(z[k+'_bits']) for z in h],style,marker='o',ms=4,lw=2,c=c,label=title+' '+name)
+a.set_xticks([1,2,4,6,8,10,12])
+a.set_xlabel('Consecutive observations')
+a.set_ylabel('Bits, rounded up')
+legend(a)
+f.text(.565,.72,'ALL-READY   /   TWO OBSERVATIONS',color=teal,weight='bold')
+for i,(txt,co) in enumerate([
+    ('Arrival denominator     11,341,040',steel),
+    ('37,814,041,354,790,400 phases',ink),
+    ('Names only     •     56 bits',steel),
+    ('619,545,253,556,885,913,600 phases',ink),
+    ('Complete words     •     70 bits',steel),
+    ('Every extra word multiplies the minimum',teal),
+    ('by 32 × 11,341,040² from here on.',teal)]):
+    f.text(.565,.649-i*.071,txt,fontsize=12.6,color=co,weight='bold' if co==ink else 'normal')
+done(f,'11-calendar','Each open process uses supplied fresh letters. These closed replay minima do not charge for fresh letters and cannot match every length at once.')
 pdf.close()
