@@ -316,3 +316,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 69 · Return to T03 and the 7:43 target
 
 [Independent F18 certificates](beal/Experiment.md). Rebuilt all 35 reported conditional matches plus 1, 2, 3, 4, 6. The recovered viewports lack the original weights. Through nine we re-solve the later pickup supports. From ten on we test a common family of columns with coupled positive odd lengths. [Solver](beal/Certificates.py) · [Results](beal/certificates.log).
+
+## 70 · Exact F18 attainment for all m, with a sharp cap
+
+[Proof](beal/Proof.md). Every conditional infinite reference law has a positive independent count mixture through 2m. Derived a Newton polynomial for the target and a scaled spectral system with a Gaussian bound on its entries. All 3,317 representative inverse rows pass exact residual inequalities including both infinite boundaries and omitted entries. The TV error is exactly the tail. [The minimum cap](beal/Budget.md) is 2m−1 through four, 2m thereafter even for domination alone. [Lean](beal/Bounds.lean) checks the final implications of the residual inequalities. [Cross-checks](beal/Cross.py) · [Output](beal/proof.log).
