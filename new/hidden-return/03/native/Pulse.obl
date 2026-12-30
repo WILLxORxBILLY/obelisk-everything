@@ -1,0 +1,18 @@
+# Read three signs, with supplied service moves e,f.
+model Pulse { case 32 }
+read u = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read v = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read k = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read e = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read f = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read j = other(other(k,u),e)
+read l = other(other(j,v),f)
+read first = other(other(k,j),e)
+read second = other(other(j,l),f)
+read zero = other(k,k)
+prove force(zero,0,other(first,u),0)
+prove force(zero,0,other(second,v),0)
+refute covers([k,j,l],u)
+prove covers([k,j,l,e,f],[u,v,k])
+refute covers([k,u],v)
+refute covers([k,v],u)

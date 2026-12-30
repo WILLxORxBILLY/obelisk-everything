@@ -1,0 +1,23 @@
+# x = 2*k + phase. On a call advance x by one modulo four.
+# Each row has a fixed visitor bit. Every name matches here.
+model Delayed { case 8 }
+read x = [0,0,1,1,2,2,3,3]
+read k = [0,0,0,0,1,1,1,1]
+read phase = [0,0,1,1,0,0,1,1]
+read visitor = [0,1,0,1,0,1,0,1]
+read cmd = other(k,visitor)
+read moved = change(cmd,phase)
+read afterK = other(k,moved)
+read afterJ = other(phase,cmd)
+read zero = other(k,k)
+read oracleK = [0,0,0,1,1,1,0,1]
+read oracleJ = [0,1,1,0,1,0,0,1]
+read fault = other(moved,cmd)
+prove force(zero,0,other(afterK,oracleK),0)
+prove force(zero,0,other(afterJ,oracleJ),0)
+prove force(cmd,1,fault,"free")
+prove force(zero,0,other(other(afterK,moved),k),0)
+refute covers([visitor,afterK,afterJ],x)
+refute covers([afterK,cmd],k)
+prove covers([afterK,moved],k)
+prove covers([visitor,afterK,afterJ,moved],x)

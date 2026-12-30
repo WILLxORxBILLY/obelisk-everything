@@ -1,0 +1,14 @@
+# Three physical inputs coalesce on one visitor. Two have the same old sign.
+model Triple { case 4 }
+read x = [0,1,2,3]
+read k = [0,0,1,1]
+read cmd = [1,1,0,0]
+read one = [1,1,1,1]
+read phase = [0,1,0,1]
+read lost = change(cmd,phase)
+read nextJ = other(lost,phase)
+read nextK = other(k,cmd)
+prove force(one,1,nextK,1)
+prove covers([nextK,cmd],k)
+refute covers([nextJ,nextK,cmd],x)
+prove covers([nextJ,nextK,cmd,lost],x)
