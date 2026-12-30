@@ -17,3 +17,15 @@ Both scripts exited 0. [Build](evidence/build.log) · [Replay](evidence/replay.l
 * **Precedent.** The primary texts linked in Report 01 §4 were inspected through alphaXiv on 2026-12-30, including equation 10 of the first and the Clifford construction around equation 27 of the second. The translation uses ±1 products of sequential answers. These sources support the overlap statements. The device cost results do not rely on a novelty search.
 
 The three hidden-register models are supplied operational hypotheses. There are no new claims about actual physical measurements or universal execution laws.
+
+## Recurrent launches and graphics
+
+```bash
+python3 delays.py
+python3 atlas.py
+python3 render.py
+```
+
+All three commands exited 0. The first enumerates binary words of lengths 2 through 12, including all rotations of the single mark, and computes the writing register on all 3,600 prefix and segment pairs of the five-address group for five parameters. [Exact data](evidence/delays.json). The strong-connectivity argument and the cutoff in [02](REPORT-02.md) are written proofs. The finite controls do not implement a general linear solver. The writing lower bound in [01](REPORT-01.md) is also a written proof.
+
+The builder embeds both datasets in [index.html](index.html). The browser test uses Python Playwright with Chromium, blocks outgoing requests and tests the full HTML from disk. It checks slider values, graph flips, resets, the exact JSON download, 24 scales against integer binomial coefficients, the clock at every period and seven widths. See [browser log](evidence/browser.log), [desktop](evidence/view-1440.png), [mobile](evidence/view-375.png). Browser assertions and render inspection check the presentation only.

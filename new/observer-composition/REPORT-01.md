@@ -100,16 +100,36 @@ $$Q_i=\sqrt{1-r}(Γ_i-C)+\sqrt{1+4r}\,C.$$
 
 They are traceless and $\{Q_i,Q_j\}/2=K(i,j)I$. The common part and the centered part are orthogonal in the coefficient space. Conjugation by $D_{ij}=(Γ_i-Γ_j)/\sqrt2$ sends every axis to the **negative** of its transposed axis. With two exchanges the signs cancel. Command $(0i)(0j)$ uses unitary $D_{0j}D_{0i}$, giving the stated order on pullback. Start maximally mixed and read $Q_0$. First dephasing preserves that mixture. This is a fixed apparatus. At the negative endpoint $\sum_iQ_i=0$.
 
-**Why even a noncovariant qutrit cannot do it.** Dimensions at most three can be padded to three. Replace the preparation by the state of least Hilbert–Schmidt norm in the closed convex hull of its silent translates. The hull is compact and convex and the minimizer is unique by strict convexity of squared norm. Each generator maps it into the hull with the same norm, so it fixes that state. Every test remains valid by prefix freedom, linearity and continuity. Denote the invariant state by $σ$. Fairness excludes a constant read. Choose the rank-one outcome $P$ of the qutrit and let $P_w$ be its pullback along a silent prefix.
+**Why even a noncovariant qutrit cannot do it.** Dimensions at most three can be padded to three. Fairness excludes a constant read. Choose the rank-one outcome $P$ of the qutrit and let $P_w$ be its pullback along a silent prefix.
 
 For a word $l$ fixing address 0, perfect repeated agreement implies
-$\operatorname{Tr}(P P_l)=1$. The first rank-one branch has probability $1/2$ and prepares $P$ itself. Hence $P_l=P$ as operators, even for singular $σ$. To see that **all** pullbacks depend only on address, take $w,w'$ with the same address. Pick a positive word $b$ with public permutation $g(w)^{-1}$. Both $bw,bw'$ fix 0. Pullback through $b$ is injective, hence $P_w=P_{w'}$. Write these projectors as $P_i$. Silent pullback by any $h$ sends $P_i$ to $P_{g(h)i}$, since it prepends $h$.
+$\operatorname{Tr}(P P_l)=1$. The first rank-one branch has probability $1/2$ and prepares $P$ itself. Hence $P_l=P$ as operators, even for a singular preparation. To see that **all** pullbacks depend only on address, take $w,w'$ with the same address. Pick a positive word $b$ with public permutation $g(w)^{-1}$. Both $bw,bw'$ fix 0. Pullback through $b$ is injective, hence $P_w=P_{w'}$. Write these projectors as $P_i$. Silent pullback by any $h$ sends $P_i$ to $P_{g(h)i}$, since it prepends $h$.
 
 The itinerary now yields $\operatorname{Tr}(P_iP_j)=(1+r)/2=:t$ for distinct addresses, again by conditioning on the rank-one outcome. Here $0<t<1$. Even permutations of five letters are transitive on ordered triples of distinct letters. Consequently $\operatorname{Tr}(P_iP_jP_k)$ has one common value, real because reversal conjugates it. Choose unit representatives of the lines with inner products to the first line equal to $\sqrt t$. The other mutual inner products are all the same real number $b=±\sqrt t$ by the triple identity. The four-by-four Gram submatrix has eigenvalue $1-b>0$ three times. On the first line and the normalized sum of the other four, the remaining two-by-two block has top entry 1 and thus rank at least one. Total rank is at least four, impossible in three dimensions. At $r=1$ one fair persistent bit works and dimension one fails.
 
 ## 4 · Which part of the conclusion belongs to the observer?
 
 **A reversible writing control for every $-1≤r≤1$.** With probability $(1+r)/2$ prepare a constant fair sign, held on two fixed states. Otherwise prepare one of two fair blank states $B_s$. There are also $2n$ marked states $(s,i)$. Silent letters hold blanks and constants and move the mark by the inverse permutation. Reading emits $s$ at a blank or mark 0 and $-s$ at any other mark. The read permutation exchanges $B_s$ and $(s,0)$, fixing other marks and constants. The second read therefore agrees on return and otherwise disagrees in the marked part. This proves the $2n+4$ bound even at $r=-1$. It uses no tape or fresh private coins. Its read is individually invertible and actually changes memory. Undoing that change before continuing would destroy the construction.
+
+### The writing cost is linear on both sides
+
+**Theorem 3.** If $r<(n-3)/(n-1)$, the reversible writing reader requires at least $2n$ states. In particular the sharp leading coefficient at the passive odd endpoint is two. At $r=-1$ the exact writing minimum is $2n+2$.
+
+For the lower bound, use the same group $D$ as in §2 on **silent** letters only. Denote by $X_s$ the random physical state immediately after the first read with result $s$, with no initial delay. For the same functions $z_i$ as before,
+
+$$
+ z_0(X_s)=s\ \text{almost surely},\qquad E[z_i(X_s)]=sr\quad(i\ne0).
+$$
+
+This follows by averaging the second read over all segments with the given address. There is no passive-read premise. Each sign must put positive mass on a nonconstant profile if $r<1$, since constant profiles with zeroth entry $s$ always return $s$.
+
+Suppose there are fewer than $2n$ points. The only nonconstant orbit of real-coordinate profiles that fits has one exceptional entry $a$ and $n-1$ equal entries $b$. Indeed any other multiplicity pattern with repetitions has at least $\binom n2$ rearrangements, all accessible since repeats correct parity. With distinct entries there are $n!/2$. The exceptional orbit has size $n$, leaving no room for a second nonconstant orbit. Both signs must occur at position zero of this one orbit, so $\{a,b\}=\{1,-1\}$. Condition on the sign $s=b$. Every such profile either stays constant or has at most one of the other $n-1$ entries opposite to $s$. Hence $r≥1-2/(n-1)$, a contradiction.
+
+At $r=-1$, after either sign every nonzero address has the opposite answer with certainty. Thus the two complementary one-exception orbits are required. If at most $2n+1$ states existed, each required profile would have exactly one representative. Equivariance forces equal fibre sizes on the orbit. For each sign there is just one allowed post-read state. The read permutation has unique preimages, so all pre-read states together, over every possible silent prefix, occupy at most two points. Neither large orbit can contain such a point because its full orbit would be reached. There must therefore be at least two more points, as both signs occur. Dropping the two constant points in the previous construction attains this bound.
+
+This argument uses the sign of the first response as a conditioning event in the proof. The controller sends no copy of that response back.
+
+### The sign that the defect lost
 
 **What a scalar misses.** In a two-read experiment take the sign product as the binary answer. On its probability space let $T$ multiply by that answer and project $P$ onto constants. Then $PTP=rP$ on a changed address, and $P-(PTP)^2=(1-r^2)P$. On a return the defect is zero. All words therefore have identical labeled defects for $r=±1/4$, and each changed-address pair has the same conditional entropy and nonzero defect rank. This comparison is on the individual pair laws. It never builds a fictitious joint probability space for the negative table.
 

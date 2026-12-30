@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five positions, one reader · Obelisk</title>
+<style>
+:root{--fg:#142e3c;--warm:#b43e21;--g:#006f65;--line:#c9d1cf;--paper:#f6f5ef;--light:#e4f0ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.52 system-ui,sans-serif}
+main,header{width:min(1200px,92vw);margin:auto}
+header,.row,.kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--fg)}
+.eyebrow,.cap,button,.kicker{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.07em}
+.cap,.kicker{text-transform:uppercase;color:var(--g)}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}a{font-size:14px;color:var(--g);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,.large{font:normal clamp(42px,5.8vw,82px)/1.07 Georgia,serif;letter-spacing:-.047em;margin:0}
+h2{font-size:clamp(28px,2.8vw,41px);margin:6px 0 14px}h3{font-size:26px}
+h1{text-wrap:balance}.intro{padding:26px 0 21px}.intro p{max-width:875px;font-size:18px;margin:12px 0 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fffefa;border:1px solid var(--line);padding:22px;border-radius:5px;min-width:0}
+button{background:transparent;border-radius:4px;color:var(--fg);border:1px solid #829397;cursor:pointer;padding:9px 13px;letter-spacing:.01em}
+button:hover,button.on{background:var(--fg);color:white}
+button:focus-visible, input:focus-visible{outline:3px solid #cf6b29;outline-offset:3px}
+p{margin:10px 0}.fine{font-size:14px;color:#455c66}
+.hero{border-radius:5px;background:#143a47;color:white;display:flex;align-items:center;padding:16px 24px;margin:0 0 19px;gap:18px}
+.hero button{color:#fff;border-color:#7da1a8;font-size:14px}
+.hero button:hover,.hero button.on{background:#d1f7dc;color:#143a47;border-color:#d1f7dc}
+.hero .cap{color:#b8e5d5}.hero .row{justify-content:flex-start;gap:7px}
+.hero>div:first-child{flex:1.7}.hero .metric{flex:1;border-left:1px solid #6b8790;padding-left:24px}
+.hero .large{font-size:clamp(25px,3vw,44px);margin:5px 0 0}
+#msg{background:#fbeae1;color:#903212;padding:12px 15px;margin-top:4px;border-radius:3px;font-size:15px}
+#msg.good{background:var(--light);color:var(--g)}
+#network{width:100%;height:260px;display:block}svg{font-family:system-ui,sans-serif;max-width:100%;overflow:visible}
+.figure{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+.stat{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.stat strong{font-family:Georgia,serif;font-weight:normal;font-size:30px;display:block;line-height:1.3}
+.keys{display:flex;gap:6px;flex-wrap:wrap}.keys button{min-width:48px}
+#chart{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--g);margin:8px 0}
+.panel{margin:30px 0 0;padding:26px 0;border-top:1px solid var(--fg)}
+.hint{background:var(--light);border-radius:3px;padding:12px 14px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+footer{border-top:1px solid var(--line);margin:30px 0;padding-top:18px}
+#clock{display:flex;gap:5px;margin:14px 0;flex-wrap:wrap}#clock span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:38px;height:38px}#clock .lit{background:var(--g);color:white}
+@media(max-width:910px){.layout{grid-template-columns:1fr}.hero{display:grid;grid-template-columns:1fr 1fr 1fr;padding:15px;gap:12px}.hero>div:first-child{grid-column:1/-1}.hero .metric{border:0;padding:0}.card{padding:18px}.intro p{font-size:16px}.hero .cap{font-size:10px}#network{height:auto;max-height:275px}}
+@media(max-width:520px){.hero .large{font-size:23px}.hero{padding:13px;gap:8px}.hero button{font-size:13px;padding:9px}.hero .row{gap:5px}.cap{font-size:11px}nav{gap:10px}.figure{grid-template-columns:1.1fr 1fr;gap:10px}.stat strong{font-size:23px}.stat{font-size:13px}h2{font-size:27px}.card{padding:13px}.keys button{min-width:38px;padding:9px}.eyebrow{font-size:11px}header{gap:6px}.panel{margin-top:17px}td,th{font-size:14px}}
+</style>
+<header><div class="eyebrow">OBELISK &nbsp; / &nbsp; OBSERVER COMPOSITION &nbsp; 01–02</div><nav><a href="#scale">Scale</a><a href="#delay">Clock</a><a href="#" id="save">↓ Exact data</a></nav></header>
+<main>
+<div class="intro"><h1>Five positions, one reader</h1>
+<p>Read a sign, move, then read again. Can a single table explain every pair of answers? Reverse the correlation to see what a measurement of the lost information misses.</p></div>
+<div class="hero" aria-live="polite">
+<div><div class="cap" style="margin-bottom:9px">Pair correlation · r</div><div id="options" class="row"></div></div>
+<div class="metric"><div class="cap">Defect · 1 − r²</div><div class="large" id="defect"></div></div>
+<div class="metric"><div class="cap">Passive states</div><div class="large" id="memory"></div></div>
+<div class="metric"><div class="cap">Quantum dim.</div><div class="large" id="quantum"></div></div>
+</div>
+<section class="layout">
+<article class="card">
+<div class="kicker">01 &nbsp; / &nbsp; A common witness</div><h2>Try assigning the five signs</h2>
+<div class="figure"><svg id="network" viewBox="0 0 282 264" role="img" aria-label="Signs at five vertices with all ten pair products"></svg>
+<div><div class="stat">This table’s pair sum<strong id="total"></strong></div><div class="stat">Least possible sum<strong>−2</strong></div><div class="stat">Requested mean sum<strong id="target"></strong></div></div></div>
+<div class="row"><div class="keys" id="flips"></div><button id="reset">Reset</button></div>
+<p class="fine">Flip any sign. Solid green edges agree, dashed red edges differ. A mixture can average the sums of its tables.</p><div id="msg" role="status"></div>
+</article>
+<article class="card">
+<div class="kicker">02 &nbsp; / &nbsp; All allowed moves</div><h2>What one register must hold</h2>
+<svg viewBox="0 0 537 263" id="chart" role="img" aria-label="Exact passive memory and quantum dimension over correlation"></svg>
+<label class="row" for="r"><b>Explore the full range</b><output id="val"></output></label>
+<input type="range" id="r" min="-25" max="100" step="1" value="-25">
+<div id="how" class="hint"></div>
+<p class="fine">Filled dots are exact endpoint costs. The blue line is quantum dimension. A reader that writes a reversible mark needs 10 to 14 classical states for r below 1/2.</p>
+</article>
+</section>
+<section class="layout panel" id="scale">
+<div><div class="kicker">03 &nbsp; / &nbsp; Odd numbers of positions</div><h2>How a small seed grows</h2>
+<p>For odd <i>n</i> at correlation −1/<i>n</i>, every passive table must have one more sign of one kind than the other. Both majorities are needed. Even a table used only once brings all its rearrangements into the register.</p>
+<label class="row" for="size"><b>Number of positions</b><output id="n"></output></label>
+<input type="range" id="size" min="5" max="51" value="15" step="2">
+<div class="hint" id="seed"></div>
+</div>
+<article class="card">
+<table><thead><tr><th>Observer</th><th>Size</th><th>Bound</th></tr></thead><tbody id="sizes"></tbody></table>
+<p class="fine">The first two rows count classical states. The last row counts complex Hilbert-space dimension. The general quantum construction uses two copies of an <i>n</i>-dimensional space. Five positions admit a smaller realization.</p>
+</article></section>
+<section class="layout" id="delay">
+<article class="card"><div class="kicker">04 &nbsp; / &nbsp; A delayed test</div><h2>One marked phase</h2>
+<p>Wait for any number of ticks, read, undo, then wait less than a full cycle and read again. The green cursor indicates the phase. The mark cannot appear twice.</p>
+<label class="row" for="period"><b>Period</b><output id="m"></output></label>
+<input id="period" type="range" min="2" max="12" value="7">
+<div id="clock"></div>
+<div class="row"><button id="tick">Advance one tick</button><b id="phase"></b></div>
+</article>
+<div class="card"><div class="kicker">05 &nbsp; / &nbsp; Exact pair counts</div><h2>Why the seeds cost as much</h2>
+<table><thead><tr><th>First / second</th><th>0</th><th>1</th></tr></thead><tbody id="law"></tbody></table>
+<p id="echo"></p><p class="fine">Counts pool all initial phases. The same table holds at each allowed positive delay. No new randomness is added.</p></div></section>
+<footer class="fine">Written results under specified access rules. The classical reader leaves its state unchanged in the first model. The quantum model includes a projective update. These costs alone cannot identify a physical substrate. &nbsp; <a href="REPORT-01.md">Read 01</a> · <a href="REPORT-02.md">Read 02</a> · <a href="CHECKS.md">Verification</a></footer>
+</main>
+<script>
+const data=/*DATA*/, clocks=/*CLOCK*/, $=id=>document.getElementById(id);
+const num=x=>{let [a,b=1]=String(x).split('/');return a/b};
+function frac(a,b=100){let g=(x,y)=>y?g(y,x%y):Math.abs(x),d=g(a,b);return (a<0?'−':'')+Math.abs(a/d)+(b==d?'':'/'+(b/d))}
+const fmt=n=>n<0?'−'+(-n):String(n);
+function plan(p){return data.plans.filter(d=>num(d.lo)<=p/100&&p/100<=num(d.hi)).sort((x,y)=>x.n-y.n)[0]}
+let signs=[1,-1,1,-1,1];
+function net(){
+ let pts=signs.map((s,i)=>[141+110*Math.sin(2*Math.PI*i/5),137-110*Math.cos(2*Math.PI*i/5)]),sum=0,h='';
+ pts.forEach(([x,y],i)=>pts.slice(i+1).forEach(([u,v],j)=>{let k=signs[i]*signs[i+j+1];sum+=k;h+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke-width="2.6" '+(k>0?'stroke="#007467"':'stroke="#bc4827" stroke-dasharray="6 4"')+'/>'}));
+ pts.forEach(([x,y],i)=>{let pos=signs[i]>0;h+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+(pos?'#006f65':'#aa3e24')+'"/><text x="'+x+'" y="'+(y+6)+'" fill="white" font-size="16" font-weight="600" text-anchor="middle">'+i+(pos?' +':' −')+'</text>'; $('flips').children[i].textContent=i+(pos?' +':' −')});
+ $('network').innerHTML=h;$('total').textContent=fmt(sum)
+}
+function plot(p){
+ const x=v=>48+(v+25)*3.74,y=v=>226-9.3*v;
+ let h='<rect x="48" y="20" width="18.7" height="206" fill="#fae5dd"/>';
+ for(let i of [0,4,8,12,16,20])h+='<path d="M48 '+y(i)+' H516" stroke="#dce2df"/><text x="34" y="'+(y(i)+5)+'" text-anchor="end" fill="#455c66" font-size="14">'+i+'</text>';
+ for(let v of [-25,-10,0,20,50,100])h+='<text x="'+x(v)+'" y="250" text-anchor="middle" fill="#455c66" font-size="13">'+frac(v)+'</text>';
+ h+='<path d="M48 '+y(4)+' H515" stroke="#365fb3" stroke-width="2.5"/><circle cx="515" cy="'+y(2)+'" r="5.5" fill="#365fb3"/>';
+ let P=data.prices;
+ P.forEach((d,i)=>{if(!d.point){let a=x(100*num(P[i-1].p)),b=x(100*num(P[i+1].p));h+='<path d="M'+a+' '+y(d.n)+' H'+b+'" stroke="#007467" stroke-width="4" />'}});
+ P.forEach(d=>{if(d.point)h+='<circle cx="'+x(100*num(d.p))+'" cy="'+y(d.n)+'" r="5" stroke="white" fill="#006f65"/>'});
+ let best=plan(p);
+ h+='<path d="M'+x(p)+' 14 V227" stroke="#ad4022" stroke-width="1.6" stroke-dasharray="4 3"/>';
+ if(best)h+='<circle cx="'+x(p)+'" cy="'+y(best.n)+'" fill="#fff" stroke="#b43e21" stroke-width="3" r="7"/>';
+ $('chart').innerHTML=h
+}
+function change(p){
+ $('r').value=p;$('val').textContent='r = '+frac(p);let b=plan(p);
+ $('defect').textContent=frac(10000-p*p,10000);$('memory').textContent=b?b.n:'No fit';$('quantum').textContent=p==100?2:4;
+ $('target').textContent=frac(p,10);
+ $('msg').textContent=b?'A common law exists. Here the average fraction of unlike pairs is '+frac(100-p,200)+'.':'No mixture reaches this sum. Every four-position restriction still has a classical explanation.';
+ $('msg').className=b?'good':'';
+ $('how').textContent=b?'One smallest register uses every table with these counts of plus signs — '+b.ks.join(', ')+'.':'The quantum test still passes. The classical threshold is −1/5. The nearest passive fit misses by '+frac(-20-p,200)+' in worst pair total variation.';
+ for(let btn of $('options').children){btn.className=+btn.value==p?'on':'';btn.setAttribute('aria-pressed',+btn.value==p)}
+ plot(p)
+}
+for(let p of [-25,25,-20,0]){let b=document.createElement('button');b.textContent=(p>0?'+':'')+frac(p);b.value=p;b.onclick=()=>change(p);$('options').append(b)}
+signs.forEach((s,i)=>{let b=document.createElement('button');b.setAttribute('aria-label','Flip sign '+i);b.onclick=()=>{signs[i]*=-1;net()};$('flips').append(b)});
+$('reset').onclick=()=>{signs=[1,-1,1,-1,1];net()};$('r').oninput=e=>change(+e.target.value);
+function scale(){
+ let n=+$('size').value, C=1n;for(let i=1;i<=(n-1)/2;i++)C=C*BigInt(n+1-i)/BigInt(i);
+ $('n').textContent=n;$('sizes').innerHTML=[['Passive',(2n*C).toLocaleString('en-US'),'exact'],['Writing',(2*n)+'–'+(2*n+4),'bounds'],['Quantum',n==5?4:2*n,n==5?'exact':'at most']].map(([a,b,c])=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>').join('');
+ $('seed').textContent='At most '+(1+n+n*(n-1)/2)+' initial seeds suffice for the passive model. The register must also hold every later position.'
+}
+let phase=0;
+function clock(){
+ let m=+$('period').value;phase%=m;$('m').textContent=m;
+ $('clock').innerHTML=Array.from({length:m},(_,i)=>'<span class="'+(phase==i?'lit':'')+'">'+(i==0?'1':'0')+'</span>').join('');
+ $('phase').textContent='Phase '+phase+' of 0–'+(m-1);
+ let [a,b,c,d]=clocks.clocks[m].counts[0];
+ $('law').innerHTML='<tr><th>0</th><td>'+a+'</td><td>'+b+'</td></tr><tr><th>1</th><td>'+c+'</td><td>'+d+'</td></tr>';
+ $('echo').textContent='Each of the '+m+' possible first dates needs a disjoint event of mass 1/'+m+'. Exactly '+m+' seeds and '+m+' states suffice.'
+}
+$('period').oninput=clock;$('size').oninput=scale;$('tick').onclick=()=>{phase++;clock()};
+$('save').onclick=e=>{e.preventDefault();let a=document.createElement('a');a.download='five-positions.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({data,clocks},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+net();change(-25);scale();clock()
+</script></html>
