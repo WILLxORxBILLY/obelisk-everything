@@ -161,3 +161,7 @@ Six.fails273 → common prefix ABCDGEHD → [Six.seed_failure](SeedBank.lean). T
 * f8884ba lineage/{Interface,Supply}.md gives a blocked-set test for unknown initial supply, 38e1f1d lineage/{Masks,Rigid}.md gives complete reversal of origin even for rigid endpoints. Identifying all the tokens in Directed also leaves a possible hidden difference. Its coordinates are F parities, not supply choices. The weaker timing case realizes reversal. The full timing case remains open.
 * b745827 threshold/README.md separates recovery under a record-dependent extra turn even at equal weights and equal conditional bias. Here the explicit repair using a directed leaf-pair sum is a fixed additional statistic. It grants no right to perform an extra turn or observe its output.
 * 8c8c844 algorithm-20261223/ALGORITHM.md row 72 concerns comparison over the binary field. The integer calculation is made on the reported events, leaving comparison unchanged. 1005104 checks/Pairing.lean treats fullness under an asking law on charges. The signed crossing counts use a different action. fd7c5a0 checks/{OneOpposite,TwoIsForced}.lean concerns readings lasting through production. 768e4a0 Swap_1_Rule.obl uses its stated stage and finite menu. None supplies a clock or an ordering of coincident reports.
+
+## December 21 portfolio
+
+[Stateful reversible capacity](capacity/Ledger.md) now leads the integration. The earlier results above remain independently indexed. Only their attained response library is used in the new noisy-menu example.

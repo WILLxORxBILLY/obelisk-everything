@@ -1,5 +1,7 @@
 # The stabilizer identity and the access boundary
 
+**Priority correction.** [Eriksson, Zenodo 25405040](https://doi.org/10.5281/zenodo.25405040), indexed December 17, 2026, explicitly claims the all-party identity for all prime local dimensions, including qubits. Compare [Akella, Gadde and Pandey](https://arxiv.org/abs/2601.16258), [Czech et al.](https://arxiv.org/abs/2610.26814) on finite-field Gauss sums and [Camargo, Iizuka and Nishida](https://arxiv.org/abs/2612.15680). This is a substantial overlap in the theorem statement. The index date alone does not settle version history. The proof below is independent, with no claim of priority.
+
 ## An all-party proof at replica index two
 
 For a pure qubit stabilizer state on $q\ge2$ parties (any grouping of the qubits), use $2^{q-1}$ copies. In the replica contraction translate the copies on each party $i<q$ by the corresponding binary coordinate and leave party $q$ alone. Then

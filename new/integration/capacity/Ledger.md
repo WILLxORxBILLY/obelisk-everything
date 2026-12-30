@@ -1,0 +1,70 @@
+# December 21 dependency and evidence ledger
+
+## Source chain
+
+The [receipt](../logs/capacity-sources.txt) binds the files below to b0de0b38fefa7b949dbc8d0e0cb9f165fcc64f47. It includes the individual and joined recovery hashes, exact chapter manifest, original parity sources and ZIP member hashes. [Source checker](sources.py) reads Git objects as data. All 14 entries of the original reduction manifest matched, including the PDF and both archived logs.
+
+* Join [the recovery parts](../../../recovery-20261228/reports/RECOVERED-THREADS.md.parts) in filename order without separator. T01 begins on line 5 with 137 blocks. T05 begins on line 29843 with 83. Capture order can run backwards. T05-B0006–7 states the missing general problem. B0014–22 recovers parts of the sharp, group, command and separation results. T01 S10-F0017 explicitly imports the reductions session according to the Atlas arc. T01-B0095–96 and B0113–20 locate the stabilizer, streaming, delayed and correction passages. OCR and separate unbridged blocks remain distinct.
+* [Original conversation](../../../4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Reductions.md#opportunity-b--the-general-stateful-capacity-theorem), session 01a295ee-338b-7250-9a31-c01c37232854, answer dated 2026-12-21 00:33:46.987 UTC. Entry 10 of the [passage archive](../../../5-conversations/20261223-drive-recovery-syntheses/Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip), after exterior whitespace trimming, occurs byte-for-byte at offset 3891. The source's lines 149, 277, 405, 547, 647 and 1073 separate generation, latest signal, group law, sharp sectors, late query and Opportunity B. The portfolio and the Atlas review are distinct sessions.
+* [Original proof directory](../../../4-outside-problems/20261222-repo-obelisk-research-20261220/obelisk-reductions-20261220) contains strategy.md, rate.md, menu.md, graph.md, sharp.md, qary.md, group.md, join.md and checks.md. The sorted rank register and the robust sector argument already appear there. Their proofs here are audits. The general compatible-kernel and weighted menu results are this integration's deductions. The static graph flag example in graph.md uses pure preparation and exact endpoint tests. Its two-step 13 versus 12 distinction cautions against dropping the common update constraint. The [original binary manuscript](../../../2-core-and-proofs/20261222-repo-obelisk-v7-ship/papers/parity-wyner/parity-wyner.tex) and [binary proofs](../../../2-core-and-proofs/20261222-repo-obelisk-palomar/parity-wyner) have narrower scope.
+* [Breakthrough reading map](../../../recovery-20261228/reports/BREAKTHROUGH-READING-MAP.md) §§2,4–7 distinguishes reversal with the actual word, retained records, chosen laws and physical access. A known suffix in a converse is side information inside a chain rule. A hidden execution word is never a free input to the actual decoder. [Atlas–Beal pass](../../../recovery-20261228/reports/Codex-Atlas-Beal-pass.md) supplies the G00060 bridge and corrections. The archive members Atlas-late-memory-breakthroughs, Atlas-arc, Portfolio-arc and the two reduction crosswalks identify which passages belong to a later review.
+
+## Mathematical dependencies
+
+~~~mermaid
+graph TD
+  H[Legal prefixes and terminal channels] --> A[Compatible positive kernels]
+  A --> B[Mixture spectra and reversible compression]
+  A --> C[All letters and latest state]
+  C --> M[One-step menu]
+  M --> G[Readable-edge stateful menu]
+  P[Reverse path information] --> G
+  P --> S[Sharp sector growth]
+  S --> R[Weighted independent rows]
+  M --> R
+  R --> G
+  D[Sharp compression and multiplicative domain] --> S
+  D --> J[Delayed-choice dimension]
+  F[Finite-group optimizer] --> E[Execution of supported labels]
+  C --> E
+  E --> G
+  K[Attainable linear tables] --> N[Noisy coordinate menu]
+  G --> N
+  Z[Stabilizer cut factors] --> Q[Pure sequential preparation]
+  J -. requires physical witness .-> I[Local energy fixture]
+  Q -. different task .-> W[Streamed measurement]
+~~~
+
+The arrows to specializations include additional hypotheses given in the linked proofs. A rank optimum alone does not imply an entropy formula.
+
+| Claim | Scope and status |
+|---|---|
+| [General theorem](Principle.md) | Written proof. Prefix-dependent legal menus, arbitrary finite terminal channels, whole memory charged. Exact rank and regularized spectral rate. |
+| [Commands](Commands.md) | Written audit. Full words, one state request, mixed noncommuting signals, vanishing or fixed positive error. Exact pure variant. |
+| [Sectors](Sectors.md) | Written audit for all-input sharp pullbacks. New readable-edge noisy case and hidden delayed signal. The weaker [hidden-edge attempt](../attempts/Conditional-chain.md) fails. |
+| [Weighted](Weighted.md) | Written proof. Sharp sectors with local unsharp menus or partial deterministic control with readable vertices. The direct sum by counts avoids charging every path. |
+| [Menus](Menus.md) | Written proof. Finite graph, common merging commands with independently selectable coordinates, readable edge, local promises. Kakutani resolves interdependent priors. |
+| [Group](Groups.md) | Written audit using qary.md plus group.md. Independent exact finite checks. Stateful corollary requires on-demand labels. |
+| [Cuts](Cuts.md) | Written qubit factorization and delayed-choice arguments. Finite signed checks. The specific physical resource claims remain historical reports. |
+
+## Corrections affecting publication
+
+The [Eriksson abstract](https://doi.org/10.5281/zenodo.25405040) makes the all-prime claim explicit. The December A81 assessment needs that overlap attached. The original [fermionic manuscript](../../../4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-03-fermionic-multi-entropy/main.tex) concerns a different setting. The G00060 review reports Majorana-ring signs negative in 8 and positive in 16 orders, Bell-pair products zero in 16 and positive in 8, and W positive throughout. Fixed occupation order matters. These are reported counts, separate from our graph-state checks. No independent replay of QuadripartiteQ4.lean is claimed.
+
+The G00949 half-volume conclusion follows from the prior transversal Singleton proof per the recovered correction. The unrestricted binary proposal $2^{2-t}$ is beaten by $t/2^t$ for $t\ge5$. Neither enters the capacity proof. G00949, G00969 and Beal G00334 have surviving evidence boundaries. A partial table or publication grade supplies no proof. The Atlas records the same-normalization 120-spin separation and the marker refinements. We did not locate the exact 120-spin effect and protocol or the binary/ternary local operator files in the checked sources. A different Ising-field recovery result is insufficient to certify them.
+
+## Verification and limits
+
+Run **bash capacity/replay.sh** from new/integration with Lean 4.36.0, Python 3.12 and B set to the absolute path of the obelisk-lang binary built as in [replay.sh](../replay.sh). Use the full Git history with the report-parity source pin. [Execution receipt](../logs/capacity.txt).
+
+* [Reverse.lean](Reverse.lean) checks cancellation for common legal suffixes, all-length orthogonality of distinct selected paths assuming sharp separation, classical separation, the natural-number address bound, and the support and cancellation steps of the triangular elimination. Orbit and Kernel were rebuilt from the same pins. Only standard Lean axioms occur. Entropy, operator theory, fixed points and asymptotic estimates remain written mathematics. No fresh Mathlib build of the historical parity development was made.
+* [Delay.obl](Delay.obl) checks the four two-letter histories in 00,01,10,11 order. The last bit fails to determine the first on the whole table and succeeds on the equality promise. [Matrix.obl](../Matrix.obl) checks the 16-item library. All 47 judgments passed and reversing each individually produced exit 2 with just that rejection. These are exact finite record checks.
+* [Independent arithmetic](check.py) checks the visit-count bounds through nine steps on all 81 two-state two-action partial automata with nine weight assignments and all four row selectors, all ten localization margins by rationals, four radii on each of two order-six groups, sorted register prefixes and 53,154 signed graph contractions for all labelled graphs on two through five qubits with every partition into two or more nonempty parties. The Gauss elimination has negative and zero controls. Three-bit rate values and tilted compression masses are floating checks. Historical scripts and their logs remain separate.
+
+[Branch snapshot](../pins/31.tsv) and [inventory](../pins/inventory-31.txt) follow [the preceding scan](../pins/30.tsv). The response-table construction is the concrete transfer from the earlier integration. No assumption of full attainability, a preferred law, or permission to repeat a command follows from the other lanes by default. Their proofs and interfaces remain in the [earlier ledger](../Ledger.md). For further work the shared-boundary lane can test which commands really merge, report-parity can certify restricted response libraries, entropy can bound optimizations under supplied laws, and open exploration can distinguish readable from assumed selectors. None is a dependency merely by analogy.
+
+## Priority questions
+
+1. Obtain a useful operational simplification for incompatible noisy incoming families with hidden predecessor. The exact kernel optimization still applies. A converse cannot condition on the origin for free.
+2. Obtain the precise streamed effect, success rule and access protocols, and the delayed local construction. Check cuts and upper circuits on the very same normalized object.
+3. Characterize the best execution decomposition inside the intermittent group regime. Keep the separate six-history frontier in [its own index](../Six-index.md).

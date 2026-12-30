@@ -1,0 +1,15 @@
+model Delay {
+  port [A,B]
+  compare = [[0,1],[1,0]]
+}
+read blank = [0,0,0,0]
+read first = [0,0,1,1]
+read last = [0,1,0,1]
+read legal00or11 = [0,1,1,0]
+prove force(blank,0,first,"free")
+refute covers(last,first)
+prove force(last,0,first,"free")
+prove force(last,1,first,"free")
+prove covers([last,legal00or11],first)
+prove force(legal00or11,0,other(first,last),0)
+refute covers(blank,first)
