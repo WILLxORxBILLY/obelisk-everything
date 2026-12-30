@@ -648,7 +648,9 @@ That is the whole law of the step: **ask a line, and partners change.** The fusi
 | The only order is each side's own | Changes. Two takes of the same port by two sides are other, so their order matters too |
 | Any two sides can ask Y | Falls. They need lines across, and those need a shared port |
 
-**What Y costs.** Y is on four ports, two of each side, all of one kind. Lines alone never force it: every partner is of the other kind, so those four ports never close among themselves. To ask it, two lines across are spent. Each side asks one question on four of its own ports: its two ports of Y, and its ends of the two lines. Each reply alone is an even bit. The two replies together give the answer to Y, with the right weights. (`port_checks.py`, exact, 10 random states.) So the group law of step 28 stands, at that price: two lines across and two messages for each meeting question. One thing is left over: a turn of one side stays tied to the spent ports. Clearing it is not done here.
+**What Y costs.** Y is on four ports, two of each side, all of one kind. Lines alone never force it: every partner is of the other kind, so those four ports never close among themselves. To ask it, two lines across are spent. Each side asks one question on four of its own ports: its two ports of Y, and its ends of the two lines. Each reply alone is an even bit. The two replies together give the answer to Y, with the right weights. (`port_checks.py`, exact, 10 random states.) So the group law of step 28 stands, at that price: two lines across and two messages for each meeting question. One thing is left over: a turn of one side stays tied to the spent ports.
+
+(Since Dec 30 this is exact, for any full state that forces both lines and leaves Y free, in `checks/SpentLines.lean`. The two questions force Y [`protocol_forces_Y`]. The state they leave is the state of asking Y directly, turned by one charge: side 1's question plus the first spent line [`protocol_is_turned`]. So the two states differ in one charge only: side 1's question is forced where the first line was. That is the tie. Asking one spent line again clears it: the state is then exactly that of asking Y directly [`clear_by_line`]. No turn on one side's ends alone clears it [`turn_needs`, `one_side_cannot`]. So clearing takes one more step across. On the example of 6 + 6 ends, the direct state has one more link across than the protocol's (`spent_checks.py`); that a side's own steps never add a link across is not proved here.)
 
 **Sovereign, from ports.** What is private to a side is what is on ports that no one else holds. What it shows is what it does at a shared port. No rule adds that. It is what "no shared port is silent" says.
 
@@ -910,7 +912,6 @@ In short:
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
 - The parts that have no .obl words yet (see `obl/README.md`).
 - When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
-- The turn that stays tied to the spent ports when Y is asked (step 29).
 - "Port" in step 22 means one answer on many wires. How that comes from the ports of step 29 is not shown.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
