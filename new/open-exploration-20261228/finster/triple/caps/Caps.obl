@@ -1,0 +1,42 @@
+model Cap {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x0 = other(a,a)
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x3 = other(other(other(a,a),a),b)
+x4 = other(other(a,a),c)
+x5 = other(other(other(a,a),a),c)
+x6 = other(other(other(a,a),b),c)
+x7 = other(other(other(other(a,a),a),b),c)
+x8 = other(other(a,a),d)
+x9 = other(other(other(a,a),a),d)
+x10 = other(other(other(a,a),b),d)
+x11 = other(other(other(other(a,a),a),b),d)
+x12 = other(other(other(a,a),c),d)
+x13 = other(other(other(other(a,a),a),c),d)
+x14 = other(other(other(other(a,a),b),c),d)
+x15 = other(other(other(other(other(a,a),a),b),c),d)
+case frame = [x1,x2,x7,x11,x15]
+read blank = [0,0,0,0,0]
+read r0 = compare(x1,frame)
+read w0 = [0, 1, 1, 1, 1]
+read e0 = other(r0,w0)
+prove force(blank,0,e0,0)
+read r1 = compare(x2,frame)
+read w1 = [1, 0, 1, 1, 1]
+read e1 = other(r1,w1)
+prove force(blank,0,e1,0)
+read r2 = compare(x7,frame)
+read w2 = [1, 1, 0, 1, 1]
+read e2 = other(r2,w2)
+prove force(blank,0,e2,0)
+read r3 = compare(x11,frame)
+read w3 = [1, 1, 1, 0, 1]
+read e3 = other(r3,w3)
+prove force(blank,0,e3,0)
+read r4 = compare(x15,frame)
+read w4 = [1, 1, 1, 1, 0]
+read e4 = other(r4,w4)
+prove force(blank,0,e4,0)

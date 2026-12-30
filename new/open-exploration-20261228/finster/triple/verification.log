@@ -1,0 +1,104 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+g++ (Debian 14.2.0-19) 14.2.0
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+radial / sign
+P (1136*z**2 + 2385*z + 1250)/(25000*z**2 + 50000*z + 25000)
+F (120204*z**3 + 365855*z**2 + 370650*z + 125000)/(56800*z**3 + 176050*z**2 + 181750*z + 62500)
+minus D/U - 1/250 (283808131216*z**7 + 2020709723940*z**6 + 6159227108600*z**5 + 10418457257125*z**4 + 10562484553750*z**3 + 6418305937500*z**2 + 2164453125000*z + 312500000000)/(17750000000000*z**7 + 126015625000000*z**6 + 383359375000000*z**5 + 647812500000000*z**4 + 656718750000000*z**3 + 399390625000000*z**2 + 134921875000000*z + 19531250000000)
+price - 3/50 (7864*z**2 + 15865*z + 8000)/(12500*z**2 + 25000*z + 12500)
+2 mark 1/5 D/U -1/50 J-G 7/10
+2 mark 11/50 D/U -22175508201/1109375000000 J-G 4307/6250
+minus D/U - 1/250 (18262728016*z**7 + 110106322740*z**6 + 276499715600*z**5 + 370191562125*z**4 + 278698753750*z**3 + 111866437500*z**2 + 18703125000*z)/(17750000000000*z**7 + 126015625000000*z**6 + 383359375000000*z**5 + 647812500000000*z**4 + 656718750000000*z**3 + 399390625000000*z**2 + 134921875000000*z + 19531250000000)
+price - 3/50 (64*z**2 + 65*z)/(12500*z**2 + 25000*z + 12500)
+10 mark 1/5 D/U -1/250 J-G 3/50
+10 mark 11/50 D/U -5578920501/1109375000000 J-G 407/6250
+split / constants
+PASS scalar checks
+hunt / controls
+real span 9, Clifford evaluation rank 5 for every unit spinor by anticommutators
+four split points A 869/400 mean splitting square 7/500000 g lower 1875937198695207/1600000000000000
+certified bound 121521945894138943833922993409943/128000000000000000000000000000000 above 47/50 by more than 9390 / 1000000
+direct spectral interval 377232367813704564701133457075229807/80000000000000000000000000000000000 75446473562740913564673754704970867/16000000000000000000000000000000000
+twirl, symmetric and alternating compression norms, radical and rank bounds verified
+five correlated spectra, 120 labeled assignments, exact lower price 166/125
+radial / check
+contact value and diagonal derivative exactly zero 0
+contact value and diagonal derivative exactly zero 1/5
+accepted 15832 cells; scale 10485760000000000
+weakest test {'path': '333033000303000000012', 'branches': '224', 'minimum_test': '5'}
+maximum depth 22
+radial / replay
+Arb replay 15832 ledger cells 28330 accepted after subdivision
+split / check
+PASS exact domain 3562 cells minimum in units 1e-13 116627 zero open
+split / replay
+PASS fixed-point replay of 3562 boxes, 354 extra quarterings, exact cover
+hunt / check
+boxes 1464 exact controls 351360
+depth counts [(4, 2), (5, 4), (6, 12), (7, 20), (8, 29), (9, 50), (10, 76), (11, 108), (12, 115), (13, 166), (14, 183), (15, 156), (16, 153), (17, 142), (18, 134), (19, 59), (20, 45), (21, 10)]
+hunt / replay
+exact cover 1464 boxes, 351360 homogeneous signs independently verified
+smallest lower bound after downward integer division 819502460978447/716837600844840960000 box 011001001011000111
+rooted / check
+Clearing scale 192000 degree 8 monomials 213 blocks after subdivision 84
+Nonnegative Bernstein coefficients 61236 including 32 zeros
+low disc 197/200 degree 6 min coefficient 1720914351093/9765625
+angle 197/200 degree 3 min coefficient 108/5
+angle 197/200 degree 3 min coefficient 22
+radius 197/200 degree 3 min coefficient 2749/64
+low disc 1 degree 6 min coefficient 217185505551/9765625
+angle 1 degree 3 min coefficient 13/25
+angle 1 degree 3 min coefficient 1
+radius 1 degree 3 min coefficient 1/64
+far degree 3 min coefficient 15251/800
+outside -2/25 degree 5 min coefficient 29950697/5120
+outside -2/25 degree 5 min coefficient 29950697/5120
+outside -2/25 degree 5 min coefficient 4099407/160
+outside -2/25 degree 5 min coefficient 324365011/5120
+outside 1/4 degree 5 min coefficient 71792/625
+outside 1/4 degree 5 min coefficient 399/10
+outside 1/4 degree 5 min coefficient 4588/625
+outside 1/4 degree 5 min coefficient 4588/625
+Charge cells 74 minimum scaled signs 1189629573 2595613 395401
+rooted / replay
+Rational interpolation: 729 nodes and six orderings per node; 213 nonzero monomials; clearing scale 192000
+Radial cover: 84 blocks, 84 leaves, 61236 controls, 32 zeros at contact vertices or their first neighbors
+Smallest positive scaled control: 37034801233920000000000000000000000000000000000000000000000000 on block 112 path ''
+discriminant b = 197/200 degree 6 min cleared Bernstein 191212705677/48828125000
+left angle b = 197/200 degree 3 min cleared Bernstein 74/5625
+right angle b = 197/200 degree 3 min cleared Bernstein 11/300
+radius b = 197/200 degree 3 min cleared Bernstein 2749/38400
+discriminant b = 1 degree 6 min cleared Bernstein 24131722839/6103515625
+left angle b = 1 degree 3 min cleared Bernstein 26/5625
+right angle b = 1 degree 3 min cleared Bernstein 2/75
+radius b = 1 degree 3 min cleared Bernstein 1/96
+Far minimum 15251/400
+Exterior minima at -2/25 9900757/50000000 29950697/80000000 4099407/2500000 324365011/80000000
+Exterior minima at 1/4 4487/2000 399/512 1147/8000 12867/160000
+Seven interval positivity and monotonicity checks passed
+Charge cover: 74 dyadic cells
+clip weakest 9035790064511385748309/7595465233563106250000 at 110 floor in billionths 1189629573
+linear weakest 306796901849244018848116035798388725104379308599/118198221816627872154140254876467200000000000000000 at 00000000000000001 floor in billionths 2595613
+wedge weakest 376010262325188959003/950958472261193906250000 at 001000 floor in billionths 395401
+caps / check
+Caps.obl 5 passed and individually reversed
+16 demicube caps, each with five native four-bit masks and ten contacts
+Diagonal split payment, simplex bracket and cap obstruction verified
+100,1/10,11/15,27/130,38475/191282,3132/478205,116/24375
+caps / replay
+10 Clifford anchors verified
+16 Clifford anchors verified
+201 exact moment and cap rows reconstructed
+216 tensor nodes prove diagonal polynomial by degree four
+lean -j1 radial/Root.lean
+exit 0 and 4 axiom reports match
+lean -j1 split/Split.lean
+exit 0 and 13 axiom reports match
+lean -j1 hunt/Spinor.lean
+exit 0 and 12 axiom reports match
+lean -j1 rooted/Roots.lean
+exit 0 and 8 axiom reports match
+lean -j1 caps/Caps.lean
+exit 0 and 7 axiom reports match
+PASS reports 38 through 42. Two readers, native judgments and Lean controls.
