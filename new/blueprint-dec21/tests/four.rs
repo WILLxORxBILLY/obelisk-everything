@@ -115,9 +115,23 @@ fn exchanges() -> (Graph, Vec<Action>, Vec<Vec<usize>>) {
     for x in 0..81 {
         for y in x + 1..81 {
             let v = nearest(word(x), word(y));
+            let link = blueprint::Exchange::between(&word(x), &word(y));
+            assert_eq!(link.is_some(), !v.is_empty());
             if v.is_empty() {
                 continue;
             }
+            let link = link.unwrap();
+            let mut choices: Vec<usize> = (0..link.choices())
+                .map(|k| {
+                    link.mask(k)
+                        .unwrap()
+                        .into_iter()
+                        .fold(0, |b, i| b ^ (1 << i))
+                })
+                .collect();
+            choices.sort_unstable();
+            assert_eq!(choices, v);
+            assert!(link.mask(v.len()).is_none());
             bins[v.len()] += 1;
             let action = Action::from_words(word(x), word(y));
             assert_eq!(v, action.displacements());

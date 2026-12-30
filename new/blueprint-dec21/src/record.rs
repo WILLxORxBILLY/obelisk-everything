@@ -272,6 +272,16 @@ impl Record {
         Self::compact(self.width, dest, &p.nodes)
     }
 
+    pub fn translate(&self, mask: &[usize]) -> Self {
+        self.step(
+            &self
+                .roots
+                .keys()
+                .map(|&m| Edge::new(m, m, mask.to_vec(), 1))
+                .collect::<Vec<_>>(),
+        )
+    }
+
     /// Independent renewal on each live mode. An explicit zero is still a stop.
     pub fn prefix(&self, lo: usize, weights: &[u64]) -> Self {
         assert!(!weights.is_empty() && lo <= self.width && weights.len() - 1 <= self.width - lo);

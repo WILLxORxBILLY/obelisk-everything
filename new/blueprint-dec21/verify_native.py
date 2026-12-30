@@ -25,7 +25,18 @@ for line in (HERE.parent/'shared-boundary/modules.txt').read_text().splitlines()
     subprocess.run(['lean','-o',dest.with_suffix('.olean'),dest.relative_to(obj)],
                    cwd=obj,check=True,stdout=subprocess.DEVNULL)
 
+# Two processes, no in-memory handoff. Compare both records and generated .obl.
+subprocess.run(['cargo','build','--locked','--release','--example','bridge'],
+               cwd=HERE,env=dict(os.environ,CARGO_TARGET_DIR=str(work/'target')),check=True)
+bridge=work/'target/release/examples/bridge'
+kept=subprocess.check_output([bridge,'prepare'])
+check(kept,(HERE/'evidence/kept.json').read_bytes())
+branches=subprocess.check_output([bridge,'resume'],input=kept)
+check(branches,(HERE/'evidence/branches.json').read_bytes())
+source=subprocess.check_output([sys.executable,HERE/'native/consumer.py'],input=branches)
+check(source,(HERE/'native/Bridge.obl').read_bytes())
 certs=HERE/'evidence/certificates'
+
 subprocess.run([sys.executable,HERE/'native/decoder.py','--check',binary],check=True)
 for f in sorted((HERE/'native').glob('*.obl')):
     n,digest=run(binary,f)

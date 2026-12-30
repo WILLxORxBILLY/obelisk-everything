@@ -1,4 +1,9 @@
 # December 21 · .obl Blueprint
+
+## Two-process demo on a four-letter link
+
+[Bridge instructions](BRIDGE.md) · [exchange adapter](src/exchange.rs) · [generated native consumer](native/Bridge.obl). The full replay now checks **63 native judgments in five programs**, including 19 on the return records produced by the Rust example.
+
 ## Running the extension
 
 [Independent gap algorithm](INDEPENDENT.md) · [four-letter reconstruction](FOUR.md) · [weighted continuation contract](RECORDS.md) · [native circuits](native/README.md) · [Lean semantics](lean/Joint.lean)
@@ -17,7 +22,7 @@ python3 -B verify_native.py /tmp/dec21-check
 ```
 
 * [Rust replay](evidence/four.txt) recovered the 1,597 supports and checked **10,477,917** projected events against independent integer counts. This covers every ternary partial reading on one reconstructed closed walk per support. The walk matters for parity. [Offset](evidence/offset.txt) and [continuation tests](evidence/continuation.txt) are separate.
-* [Lean](evidence/joint.txt) verifies the weighted continuation semantics. [Native replay](evidence/native.txt) checks 44 new judgments. The archived evaluator emits an unavailable StandardComplexity import. Raw certify exits 2 in this build. [Both versions and logs](evidence/certificates/) are retained. As in the repository replay, verify_native.py removes only that unused import and checks the resulting concrete judgments in Lean. Certificates concern evaluated columns. They do not verify the compiler or Rust implementation.
+* [Lean](evidence/joint.txt) verifies the weighted continuation semantics. [Native replay](evidence/native.txt) checks all 63 new judgments. The archived evaluator emits an unavailable StandardComplexity import. Raw certify exits 2 in this build. [Both versions and logs](evidence/certificates/) are retained. As in the repository replay, verify_native.py removes only that unused import and checks the resulting concrete judgments in Lean. Certificates concern evaluated columns. They do not verify the compiler or Rust implementation.
 * All new work is isolated here. The exact historical comparison list and original seven-witness input were unavailable. Details and replay boundaries follow.
 
 

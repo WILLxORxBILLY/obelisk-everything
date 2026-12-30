@@ -24,6 +24,9 @@ impl Independent {
         *n = (*n + 1).min(hi - lo);
         *odd ^= true;
     }
+    pub fn width(&self) -> usize {
+        self.shift.len()
+    }
     pub fn entries(&self) -> usize {
         self.bank.len()
     }
