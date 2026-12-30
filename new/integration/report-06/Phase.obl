@@ -1,0 +1,29 @@
+model Phase {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+read p = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read q = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read s = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read legal = other(one,other(p,q))
+read collected = change(r,q)
+read discarded = change(other(one,r),q)
+prove force(zero,0,other(other(collected,discarded),q),0)
+prove force(legal,1,other(p,q),0)
+refute covers([r,s],q)
+prove covers([collected,discarded],q)
+refute covers([discarded,r],q)
+read outer = other(one,other(p,s))
+read inner = other(one,other(q,s))
+read demand = change(outer,inner)
+prove force(demand,1,other(p,s),0)
+prove force(demand,1,other(q,s),0)
+refute covers([s,r],demand)
+prove covers([outer,inner],demand)
+read assignment = other(p,change(r,s))
+prove covers([p,r,s],assignment)
+prove covers([assignment,r,s],p)
+refute covers([assignment,s],p)
