@@ -617,7 +617,7 @@ Told that a chance below 1 lets some runs leave a thing out for ever, with chanc
 **Collision.** Two rules leave nothing out in any run and name nothing. One does all that is ready at each beat. The other holds back a thing that is the only one of its kind. What is made in the end is the same. When it is made is not.
 
 **Report.**
-1. *Forced:* with chance and even odds, a point comes again and again where all that is ready goes at once. [Lean: `a_sweep_comes`]
+1. *Forced:* with chance and even odds, from every record some run comes to a point where all that is ready must go at once. [Lean: `a_sweep_comes`] Not every run: chance may put things off, but never without a limit.
 2. *Forced, if the wait looks at the two only:* nothing may be put off. Every run is the run of rounds. [Lean: `none_may_wait`, `then_rounds`, `only_rounds`]
 3. *Then the beat is not supplied either.* The beat of a thing is its depth. [Lean: `when_is_depth`, Lincoln session]
 4. *Stripped:* the second rule above shows that "looks at the two only" is needed. [Lean: `without_two`]
