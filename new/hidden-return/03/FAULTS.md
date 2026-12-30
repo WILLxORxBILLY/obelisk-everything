@@ -110,3 +110,38 @@ $$\max(|x|,|y|,|z|,(|x|+|y|+|z|)/2)$$
 by the four-entry inversion in Report 02. Thus the expression is an upper bound. To attain it choose a separate optimizing signed phase mixture for each character, tensor with that past character, and add. Orthogonality removes every cross term and leaves zero marginal changes at all times. Each snapshot TV equals the corresponding absolute measurement. Rescale about a common positive mixture to obtain probabilities, using a small portion of the available mass and filling any prescribed positive sign and past margins. This also proves optimality if the coefficients are not known to the decoder beforehand. A single-machine restriction can only reduce this upper bound.
 
 At $D=2,q=1/4$, using the first three samples in each residue, the sharp constant is $16623/703$. [Exact interpolants](data/dictionary.csv) give the three coefficients per residue in this case and the corresponding lists through $D=5$. With the no-match receipt the same $U$ gate achieves 4 by lag two, and with actual parity it achieves $3/2$. For any other finite menu one may enumerate the finite actuator maps and binary sign labellings, stack their initial states into a single latent mixture table, and apply [the finite signed solver](../02/design.py). The linear constraints must include the known initial margins. The deterministic single-machine promise is a union of such component polytopes. For a fixed pair of components, intersect their product with the sign and largest-error cones. Test their vertices for the response inequality, including zero denominator. Maximizing over the finite pairs gives the exact finite-menu constant for that promise as well.
+
+<!-- page -->
+
+## A7. Unknown stochastic calls on a genuinely bounded device
+
+**Theorem 03.11 · A sharp spectral test.** Replace the call map by a column-stochastic matrix $S$ on at most $D$ states. A call uses this same kernel each time, with no further dependence on earlier history. $K$ remains a deterministic label of the state. Retain the independent dispatch clock, arbitrary dependence of initial phase on past, and separate unlogged snapshots. Compare any two such machines. For $0<q<1/2$ the least number of settings for a finite uniform recovery constant is two iff
+$$\exists\, S,\ x>0:\quad \det\big((1-q)I+qS-x(1+i\sqrt3)I\big)=0.$$
+Otherwise it is one. This is a finite real polynomial feasibility test by separating real and imaginary parts. Horizon $6D-1$ suffices. At $q=0$ one setting suffices, at $1/2$ three are required. For $D\ge12$ the two-setting range is exactly $[2\sqrt3-3,1/2)$.
+
+**Necessity.** At such an eigenvalue take a complex right eigenvector. Its entries sum to zero. Label a single nonzero coordinate positive and all others negative. Take a real combination of the two conjugate modes whose sign response is a nonzero multiple of $|\lambda|^t\sin((1-t)\pi/3)$. Tensor with the missing past row exactly as in A5. This defeats each candidate single setting. All eigenvalues lie in the closed disk of centre $1-q$ and radius $q$, excluding resonance below tangency. Above tangency a twelve-cycle $C$ realizes it using $S=(1-q_*/q)I+(q_*/q)C$ where $q_*=2\sqrt3-3$. At the endpoints use A4–A5.
+
+**Sufficiency with a uniform bound.** Stack two candidate dispatch matrices diagonally into $B$, size $m\le2D$. For each past character the difference of responses has form $u^TB^tv$ for the corresponding signed initial column and sign covector. We need an identity
+$$I=\sum_{j\in J}B^j p_j(B^3),\qquad \deg p_j<m.$$
+With one instrument use the available single residue for each character. With two instruments use $J=\{1,2\}$ for the only character missing at zero. The fitting coefficients may depend on the pair. A uniform bound suffices for the TV inequality for every pair.
+
+All eigenvalues have positive real part. If no matrix in the class reaches the positive ray at angle $\pi/3$, all eigenvalue arguments lie strictly between $\pm\pi/3$. Indeed complex conjugation and mixing $S$ with identity would otherwise hit that ray. Thus cubing is injective on the permitted sector. In the full right half-plane at most two different roots can share a cube.
+
+<!-- page -->
+
+## A8. Why compactness works, and when it fails
+
+Around the distinct eigenvalues of $B^3$ choose small disjoint disks avoiding zero. On each disk choose the analytic cube-root branches corresponding to the distinct eigenvalues of $B$ above its centre. For one available residue $j$ set $p_j(z)=\lambda(z)^{-j}$ on this disk. For two available residues and one root use the first alone. For two roots solve
+$$\lambda_i(z)p_1(z)+\lambda_i(z)^2p_2(z)=1,\qquad i=1,2.$$
+The determinant stays nonzero on sufficiently small disks. The identities hold on the corresponding open root neighborhoods, so they hold to every Jordan order. The same analytic functions work for all nearby candidate matrices, since their spectra remain in these neighborhoods.
+
+For clarity, turn each piecewise analytic function $p$ into a polynomial for each nearby matrix. With $h$ the characteristic polynomial of that matrix's cube, use
+$$\frac1{2\pi i}\int_{\Gamma}
+p(z)\,\frac{h(z)-h(X)}{(z-X)h(z)}\,dz,$$
+where $\Gamma$ consists of the positively oriented disk boundaries. This is polynomial in $X$ of degree below $m$. The Cauchy formula shows it agrees with $p$ through the required multiplicities at the roots of $h$ since the discarded term is divisible locally by $h(X)$. Coefficients stay bounded on a sufficiently small neighborhood because $h$ stays bounded away from zero on the contours. Real parts suffice in the real identity. A finite subcover of each compact space of matrix pairs, then the finite union of sizes, gives a uniform coefficient bound. A4's three character estimates yield stable recovery. This proves 03.11.
+
+**Obstruction 03.12 · Uncharged stochastic types.** Allow arbitrarily many persistent machine types, each with just two states. At every $q>0$ three independent instantaneous cuts are necessary and sufficient for stable unlogged recovery, even with the supremum over all dates. In contrast, one actual-move parity bit permits one moving pair by date two as before.
+
+**Proof.** Pick a zero-sum past row invisible to all installed initial cuts of rank below three modulo constants. Tensor it with the signed difference of the two sign states, separately for each type. A symmetric call flips with probability $p$, giving contrast $\lambda^t$ with $\lambda=1-2qp$. On any finite horizon $H$, Lagrange evaluation at zero on $H+1$ distinct nodes in $(1-2q,1)$ gives coefficients with initial sum one and all moments $1,\ldots,H$ zero. Perturb a positive baseline in these signed proportions. Both margins agree, the initial tables differ and all readings coincide. See [exact examples](data/types.csv).
+
+Even over all dates, finite combinations of these sequences approximate the unit impulse uniformly. Otherwise separation in $c_0$ gives a nonzero absolutely summable annihilator. Its power series vanishes on an open interval inside the unit disk, hence identically. Normalize the initial value to one. Perturbations may shrink to stay positive, but the TV ratio is unchanged. Three pair cuts at zero suffice. This obstruction charges the type selector explicitly. It does not apply to a single fixed bound on the entire state.

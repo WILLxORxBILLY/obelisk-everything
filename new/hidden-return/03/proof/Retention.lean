@@ -158,3 +158,37 @@ theorem hidden (s : Nat → Coeff) (h : fits s) (start : s 1 = (0,0)) (i : Nat) 
     simp [sub]
 #print axioms hidden
 end Resonance
+
+namespace Selector
+-- A finite family of deterministic transcripts, reset to the starting state
+-- after each question, isolates each distinct response type.
+variable {X A O : Type}
+def agrees [DecidableEq O] (ans : X → A → O) (x y : X) (qs : List A) :=
+  qs.all fun a => decide (ans x a = ans y a)
+
+theorem isolates [DecidableEq O] (ans : X → A → O) (x : X) (qs : List A)
+    (sep : ∀ y, y ≠ x → ∃ a ∈ qs, ans x a ≠ ans y a) (y : X) :
+    agrees ans x y qs = true ↔ y = x := by
+  simp only [agrees, List.all_eq_true, decide_eq_true_eq]
+  constructor
+  · intro same
+    by_cases h : y = x
+    · exact h
+    obtain ⟨a,ha,ne⟩ := sep y h
+    exact False.elim (ne (same a ha))
+  · intro h a _
+    rw [h]
+
+-- On a normalized extreme ray a branch selector acts by a scalar.
+-- Clearing its denominator, idempotence forces a Boolean answer.
+theorem boolean (n d : Nat) (eid : n*n = n*d) :
+    n = 0 ∨ n = d := by
+  by_cases h : n = 0
+  · exact Or.inl h
+  · have pos := Nat.pos_of_ne_zero h
+    have hn : n = d := Nat.eq_of_mul_eq_mul_left pos eid
+    exact Or.inr hn
+
+#print axioms isolates
+#print axioms boolean
+end Selector

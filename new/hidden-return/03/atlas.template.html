@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 03 · What can a record do?</title>
+<style>
+:root{--ink:#152f42;--teal:#00766c;--red:#b84421;--violet:#694797;--line:#d1dcd9;--muted:#475e6a}
+*{box-sizing:border-box}body{margin:0;background:#f0f3ef;color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header,main,nav>div{width:min(1140px,96%);margin:auto}header{padding:32px 8px 16px}
+h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal clamp(29px,4.4vw,52px)/1.12 Georgia,serif;letter-spacing:-.025em}h2{font-size:28px}
+h3,.tag,summary{font:700 12px/1.55 system-ui;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+header p,section p{color:var(--muted);max-width:85ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+section{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;margin:0 0 16px}
+nav{background:var(--ink);color:white;padding:12px 0;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #19334318;margin-bottom:17px}
+nav .row{gap:7px}#tick{width:160px;flex:1;accent-color:#f1be69}#stamp{color:#ffdc94;min-width:62px;font:bold 14px monospace}
+nav span{font-size:13px}button,select{background:white;color:var(--ink);border:1px solid #aabdbd;border-radius:6px;padding:7px 10px;font:600 14px system-ui;max-width:100%;cursor:pointer}
+button.on,button:hover{background:var(--teal);border-color:var(--teal);color:white}nav button{padding:6px 10px}#play{width:68px}
+label{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}.options{margin:0 0 12px;align-items:end}
+svg{width:100%;height:auto;display:block;overflow:visible;font:13px system-ui,sans-serif;color:var(--ink)}svg text{fill:currentColor}
+.key{font-size:13px;color:var(--muted);margin-top:10px}.t{color:var(--teal)}.r{color:var(--red)}.v{color:var(--violet)}.hot{background:#fbe9dd;color:#993715}
+.kpi{background:#e7f2ee;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.kpi b{font:600 16px ui-monospace,monospace}.n{font:600 14px ui-monospace,monospace}
+#cuts button{min-width:40px}#cuts{gap:6px}.presets{margin:12px 0}.presets button{font-size:13px}
+#geo{touch-action:none;cursor:grab}summary{cursor:pointer}details{margin-top:15px}.legend{font-size:13px;letter-spacing:.015em}
+footer{font-size:13px;color:var(--muted);padding:6px 0 28px}.track{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}section{padding:15px}nav .row{gap:5px}#tick{min-width:60px}nav span{font-size:12px}header{padding:22px 6px 10px}#live{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<header><div class="tag">OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; / &nbsp; 03</div>
+<h1>What can a record do?</h1>
+<p>Follow one history through a hidden machine. Test what can be predicted, how much can be recovered and what a reversible device must keep.</p>
+<div class="row options">
+<label>Experiment<select id="mode"><option value="delayed">Fault · two-phase delay</option><option value="once">Fault · armed once</option><option value="ideal">Perfect pivot</option><option value="idle">Idle on every call</option><option value="res">Twelve-phase cancellation</option><option value="cycle">Four pasts · conditional Force</option><option value="pulse">Eight states · pulse menu</option><option value="signed">Original signed return</option></select></label>
+<label id="qlabel">Call probability q<select id="rate"><option value="0">0 · no calls</option><option>1/588</option><option>1/8</option><option selected>1/4</option><option>1/3</option><option>1/2</option></select></label>
+<label id="alabel">First past UV<select id="past"><option value="0">00</option><option value="1">01</option><option value="2" selected>10</option><option value="3">11</option></select></label>
+<label id="glabel">Separate gates<select id="g"><option>U</option><option>UV</option><option>UVZ</option><option value="UVZabcd">All seven</option></select></label>
+<label id="rlabel">Extra receipt<select id="receipt"><option value="raw">Erased</option><option value="command">Call parity</option><option value="status">Any success</option><option value="miss">Any match</option><option value="move">Actual move parity</option></select></label>
+<label id="ulabel">Pulse policy<select id="act"><option value="1">Pulse every step</option><option value="0">Hold every step</option></select></label>
+<label id="aliaslabel">Twelve-phase call law<select id="speed"><option value="1">Deterministic at q*</option><option value="47/100">Stochastic at 47/100</option><option value="49/100">Stochastic at 49/100</option></select></label>
+<label id="tlabel">Transcript TV limit<select id="tolerance"><option>0</option><option>1/10</option><option>1/4</option></select></label>
+<label id="flabel">Third inquiry<select id="extra"><option value="0">Separate laws only</option><option value="1">Add the conditioned side</option></select></label>
+<label id="slabel">Test weight<select id="weight"><option>1</option><option>2</option><option>4</option></select></label>
+</div></header>
+<nav><div class="row"><button id="play">Play</button><button id="prev" aria-label="Previous tick">−</button><span id="stamp"></span><input id="tick" aria-label="Dispatch tick" type="range" min="0" max="6" value="2"><button id="next" aria-label="Next tick">+</button><button id="rev">Forward →</button><span id="live"></span></div></nav>
+<main><section><h3 id="contract">Experiment</h3><h2 id="headline"></h2><p id="hint"></p><div id="readout" class="kpi"></div></section>
+<div class="grid">
+<section><h3>01 &nbsp; / &nbsp; State and control</h3><h2 id="direction"></h2><p id="clock"></p><div id="graph"></div><div id="witness" class="kpi"></div><p class="key" id="graphkey"></p><div class="track"><h3>Observation and intervention</h3><div id="actions"></div><p id="akey" class="key"></p></div></section>
+<section><h3>02 &nbsp; / &nbsp; History and uncertainty</h3><h2>Which sign was held?</h2>
+<p id="evidence"></p>
+<div class="legend"><b class="t">● Forecast</b> &nbsp; <b class="v">● Smoothed</b> &nbsp; <b class="r">┈ Backward likelihood on path</b></div>
+<div id="plot"></div><div id="mass"></div><div id="posterior" class="kpi"></div></section>
+<section><h3>03 &nbsp; / &nbsp; Future observations</h3><h2>Where does a difference go?</h2><p id="explain"></p>
+<div id="signals"></div><div id="law" class="kpi"></div><div id="cyclemap"></div><p class="key" id="flow"></p></section>
+<section><h3>04 &nbsp; / &nbsp; Positive Gram defect</h3><h2>Which directions survive?</h2><p id="axes"></p><div id="gram"></div><div id="cost" class="kpi"></div>
+<p class="key">Eigenvalues use the declared test coordinates. Changing the common positive weight rescales them and preserves their kernel. The ratio uses unweighted TV.</p>
+<div class="track"><h3>Feedback and lost information</h3><div id="loss"></div><p class="key" id="losskey"></p></div></section>
+<section><h3>05 &nbsp; / &nbsp; Realization costs</h3><h2>Can the machine run backward?</h2><p id="machine"></p><div id="resources"></div><div id="answer" class="kpi"></div><p class="key" id="partition"></p><div id="types"></div><p class="key">Equal letters mark one predictive class. Gold follows the highlighted history.</p></section>
+<section><h3>06 &nbsp; / &nbsp; Signed comparison</h3><h2>Geometry of the same law</h2>
+<p id="measure"></p>
+<div class="row"><button id="cell" class="on">Cone and cylinder</button><button id="fold">Folded hemisphere</button></div>
+<div id="geo"></div><div class="row"><label>View angle<input type="range" id="angle" min="-180" max="180" value="30"></label><label>Elevation<input type="range" id="el" min="0" max="70" value="28"></label></div><div id="coords" class="kpi"></div>
+<p class="key">The plotted meridian is conventional. Points represent discrete measurements. Gold marks the current tick. Overlap is possible. This chart supplies no physical dynamics.</p></section></div>
+<footer>Offline instrument · Hidden return 03. Readings use supplied laws. All traffic in the calibration panel uses fresh preparations. The selected witness is a plausible path, never an extra input. U and V are the two memory bits. Z is their XOR.</footer></main>
+<script>
+const DATA=SOURCE_DATA;
+const $=s=>document.getElementById(s), Q=s=>{let [a,b=1]=String(s).split('/');return a/b},
+G='UVZabcd',masks=[12,10,6,1,2,4,8],bit=(i,a)=>(masks[i]>>a)&1,
+turn=a=>[0,3,1,2][a], seq=n=>Array.from({length:n},(_,i)=>i), ticks=seq(7), states=seq(8),cuts=seq(7),
+sum=a=>a.reduce((x,y)=>x+y,0), norm=a=>a.map(v=>v/sum(a)), dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),
+ink='#152f42',teal='#00766c',red='#b84421',purple='#694797',gold='#e4a02f',pale='#d1dcd9',
+tag=(x,y,s,color=ink,a='middle',sz=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+color+';font-size:'+sz+'px">'+s+'</text>',
+line=(x,y,u,v,c,w=1,more='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" '+more+'/>',
+circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>',
+rect=(x,y,w,h,c,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" '+attr+'/>',
+svg=(id,h,s)=>$(id).innerHTML='<svg viewBox="0 0 480 '+h+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>',
+fmt=x=>Math.abs(x)<1e-10?'0':(+x.toFixed(4)).toString(), name=x=>['00','01','10','11'][x>>1]+' · '+(x%2),
+probK=a=>sum(a.filter((_,i)=>i%2)), disp=(a,g)=>sum(a.filter((_,i)=>(i%2)*bit(g,i>>1))),
+entropy=q=>(q===1||!q)?0:-q*Math.log2(q)-(1-q)*Math.log2(1-q);
+function plot(id,series,cols,h=175,dash=[],max=1){
+ const X=i=>40+69*i,Y=q=>h-28-(h-45)*q/max;
+ let s=rect(X(t)-10,7,20,h-26,'#fff0d3');
+ for(let q of [0,max/2,max])s+=line(38,Y(q),463,Y(q),pale)+tag(32,Y(q)+4,fmt(q),ink,'end',12);
+ ticks.forEach(i=>s+=tag(X(i),h-6,i,i===t?red:ink));
+ series.forEach((a,j)=>a.forEach((q,i)=>{
+ if(q==null)return;
+ if(i&&a[i-1]!=null)s+=line(X(i-1),Y(a[i-1]),X(i),Y(q),cols[j],2.3,dash.includes(j)?'stroke-dasharray="5 4"':'');
+ s+=circ(X(i),Y(q),i===t?5:3.4,cols[j],'stroke="white" stroke-width="1"')
+ }));svg(id,h,s)
+}
+let mode,a,P,q,u,t,rate,flag,gates,fault,alias,cyc,signed,pulse,ds,route,fold=false,backwards=false,timer=0,points,raw;
+const set=(id,v)=>$(id).innerHTML=v, show=(id,v)=>$(id).style.display=v?'grid':'none',bin=a=>a.toString(2).padStart(2,'0'),chi=x=>x%2?-1:1,
+frac=x=>typeof x==='number'?fmt(x):x,logbits=n=>Math.ceil(Math.log2(n)),num=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(2):fmt(x),
+quad=s=>{let [a,b]=s.split(' ').map(Number);return a+b*Math.sqrt(3)};
+function numbers(v){return Array.isArray(v)?v.map(numbers):typeof v==='string'?Q(v):v}
+function resonance(){
+ let K=seq(12).map(i=>+(i!==0)),A=[a],f=[DATA.phase.map(r=>1/12+chi(a%2)*quad(r.three_v)/72)],b=[K],P=[],rev=[];
+ let v=seq(12);
+ for(let i=0;i<6;i++){
+ let m=v.map(x=>v.map(y=>+(x===y)*(1-q)+ +((x+1)%12===y)*q));
+ P.push(m);A.push(turn(A[i]));f.push(v.map(y=>sum(v.map(x=>m[x][y]*f[i][x]))));
+ rev.push(v.map(y=>v.map(x=>m[x][y]*f[i][x]/f[i+1][y])))
+ }
+ for(let i=5;i>=0;i--)b.unshift(P[i].map(z=>dot(z,b[0])));
+ return {A,K,P,rev,b,f,s:f.map((r,i)=>norm(r.map((x,k)=>x*b[i][k])))}
+}
+function parameters(){
+ mode=$('mode').value;t=+$('tick').value;a=+$('past').value;
+ fault=mode in DATA.devices;alias=mode==='res';cyc=mode==='cycle';signed=mode==='signed';pulse=mode==='pulse';
+ show('aliaslabel',alias);show('tlabel',pulse);show('qlabel',fault||pulse);show('glabel',fault||alias);show('alabel',!signed);show('rlabel',fault);show('ulabel',pulse);show('flabel',cyc);
+ $('rate').options[0].disabled=!pulse;if(!pulse&&$('rate').value==='0')$('rate').value='1/4';
+ rate=$('rate').value;q=alias?2*Math.sqrt(3)-3:Q(rate);u=pulse?+$('act').value:0;
+ gates=$('g').value;flag=$('receipt').value;
+ raw=alias?resonance():DATA.paths[[mode,rate,a,u].join('|')];
+ P=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,numbers(v)]));
+ let best=r=>r.indexOf(Math.max(...r));
+ route=[best(P.s[6])];for(let i=5;i>=0;i--)route.unshift(best(P.rev[i][route[0]]));
+ ds=ticks.map(i=>fault?DATA.signals[[mode,rate,i].join('|')]:null)
+}
+function caption(){
+ let speed=$('speed').value, x=route[t],y=P.K[x],desc=alias?'12-cycle':fault?'A live dispatch':pulse?'Controlled reads':cyc?'Conditional Force':'Two histories';
+ set('stamp','t = '+t+' / 6');set('live',(signed?'Y = '+(x>>1):'A = '+bin(P.A[t]))+' · K = '+y+' · '+(alias?'q = '+(speed==='1'?'2√3 − 3':speed):fault?'receipt '+flag:pulse?(u?'pulse':'hold'):desc));
+ set('contract',desc+' &nbsp; / &nbsp; '+(fault?'calibrated sign channel':alias?'unknown initial phase':'supplied experiment'));
+ set('headline',fault?'A command can fail to move the sign':alias?'The gate always opens at a zero':cyc?'A retained condition changes the answer':pulse?'Eight states can require hundreds of records':'Two uses restore the visible mark');
+ set('hint',fault?'The guest calls with probability q. An actual pivot flips K. A blocked call may still advance the phase. Choose a receipt to change what the gate can recover.':
+ alias?'The phase advances on a call with probability '+(speed==='1'?'1':'q* / ('+speed+')')+'. Every law gives the same advance probability q* = 2√3 − 3 per attempt. U sees zero contrast at every tick. Add V to reveal the two preparations.':
+ cyc?'The clock below schedules separate U,K and V,K snapshots at ticks 0 and 1. At tick 2 the optional third inquiry keeps K = 0 and U = 1 before reading V.':
+ pulse?'Read K before each dispatch. A pulse toggles it on U = 1 before service. The observer benchmark allows a new decision at every step.':
+ 'The stored actor bit K has weights 2 to 1 in favour of zero. Turn the mark Y by that same actor on each tick. At even ticks Y returns to zero.');
+ set('readout',fault?'Call map S on state indices &nbsp; <b>'+DATA.devices[mode].call.map((y,x)=>x+'→'+y).join(' &nbsp; ')+'</b>':
+ alias?'Initial table TV &nbsp; <b>1/12</b> &nbsp; · &nbsp; sign positive only at phase 0':
+ cyc?'Equal separate marginals &nbsp; · &nbsp; extreme conditioned answers <b>1 vs 0</b>':
+ pulse?'Selected updates &nbsp; <b>'+(u?'K ⊕ U':'K')+'</b> followed by a fresh sign error with probability '+rate:
+ 'Projection onto the returned display &nbsp; · &nbsp; <b>mean 1/3 &nbsp; D = 8/9</b>')
+}
+function graph(){
+ const L=seq(P.K.length),n=L.length,i=backwards?Math.max(0,t-1):Math.min(t,5),l=backwards?i+1:i,r=backwards?i:i+1;
+ const W=backwards?P.rev[i]:P.P[i],pitch=alias?27:Math.min(90,270/n),Y=x=>46+x*pitch,H=Y(n-1)+30;
+ let s=tag(65,18,'t '+l+(signed?'':'  ·  '+bin(P.A[l])))+tag(415,18,'t '+r+(signed?'':'  ·  '+bin(P.A[r])))+tag(240,18,backwards?'Posterior reverse →':'Forward step →',teal);
+ const hot=(x,y)=>x===route[l]&&y===route[r];
+ function edge(x,y){
+ let w=W[x][y];if(!w)return '';
+ let d='M119 '+Y(x)+' C217 '+Y(x)+' 264 '+Y(y)+' 361 '+Y(y);
+ let f='<path d="'+d+'" fill="none" stroke="'+(hot(x,y)?gold:backwards?purple:teal)+'" opacity="'+(hot(x,y)?1:.42)+'" stroke-width="'+(1+4*w)+'"/>';
+ if(timer&&hot(x,y))f+='<circle r="4" fill="'+ink+'"><animateMotion dur="1.05s" path="'+d+'" fill="freeze"/></circle>';
+ return f
+ }
+ for(let x of L)for(let y of L)if(!hot(x,y))s+=edge(x,y);
+ s+=edge(route[l],route[r]);
+ for(let [X,k] of [[6,l],[361,r]])for(let x of L){
+ let h=alias?21:32,sel=x===route[k],label=signed?'Y'+(x>>1):alias?'φ'+x:fault?'x'+x:'K';
+ s+=rect(X,Y(x)-h/2,113,h,sel?'#ffe4a3':P.s[k][x]?'#dbefe8':'#eef0ef',sel&&k===t?'stroke="'+red+'" stroke-width="2"':'');
+ s+=tag(X+32,Y(x)+5,label,ink,'middle',14)+tag(X+82,Y(x)+5,'K '+P.K[x],P.K[x]?purple:teal,'middle',14)
+ }
+ svg('graph',H,s);
+ set('direction',backwards?'Backward conditioning':'Forward transition');
+ set('clock',signed?'Each state specifies Y and its retained actor.':alias?'The twelve states carry the sign and its private phase.':fault?'x indexes the physical actuator. A rotates separately. Gold is one possible path.':'The selected past is known for these trajectories. Gold is one possible path.');
+ set('witness','State path &nbsp; '+route.map((v,j)=>'<b class="'+(j===t?'hot':'')+'">'+v+'</b>').join(' → ')+'<br>Highlighted edge probability '+num(W[route[l]][route[r]])+' · '+(signed?'reused actor':pulse?'chosen '+(u?'pulse':'hold'):cyc?'unchanged state':'observed move bit '+(P.K[route[l]]^P.K[route[r]])));
+ set('graphkey','Width gives '+(backwards?'the earlier-state conditional given the later state. Unattained inputs have no reverse edges.':'the transition probability. The reverse control conditions on the same law.')+' At a boundary the nearest edge stays visible.')
+}
+function posterior(){
+ let fp=P.f.map(r=>dot(r,P.K)),sp=P.s.map(r=>dot(r,P.K));
+ set('evidence','Forecast and smooth P(K = 1) given '+(signed?'the starting mark':('initial UV = '+bin(a)))+'. Only smoothing uses the final K₆ = 1. '+(signed||alias?'':'The path panel uses P(K₀ = Z) = 3/4.'));
+ plot('plot',[fp,sp,ticks.map(j=>P.b[j][route[j]])],[teal,purple,red],166,[2]);
+ let s=tag(0,14,'Posterior mass · pale 0 to violet 1',ink,'start');
+ let n=P.K.length,y=54+22*n;
+ for(let j of ticks){
+ let x=71+61*j;s+=tag(x,39,j,j===t?red:ink);
+ for(let i of seq(n)){
+ let v=P.s[j][i],z=54+22*i;if(!j)s+=tag(13,z+5,'x'+i);
+ s+=rect(x-27,z-9,54,19,'#edf0ee')+rect(x-27,z-9,54,19,purple,'opacity="'+v+'"');
+ if(v>.0001)s+=tag(x,z+5,v.toFixed(2),v>.62?'white':ink,'middle',12);
+ if(i===route[j])s+=rect(x-27,z-9,54,19,'none','stroke="'+(t===j?red:gold)+'" stroke-width="2"')
+ }
+ s+=rect(x-27,y,54,18,teal,'opacity="'+entropy(sp[j])+'"');s+=tag(x,y+13,entropy(sp[j]).toFixed(2),entropy(sp[j])>.63?'white':ink,'middle',12)
+ }
+ s+=tag(14,y+13,'H');svg('mass',y+24,s);
+ set('posterior','At tick '+t+' &nbsp; forecast <b>'+fmt(fp[t])+'</b> &nbsp; smoothed <b>'+fmt(sp[t])+'</b><br>H is smoothed binary entropy in bits.')
+}
+function bars(id,labels,values,cols,prec=fmt){
+ let k=Math.max(1,...values),s='';values.forEach((v,i)=>{
+ let y=22+i*37;s+=tag(1,y+4,labels[i],ink,'start',13)+rect(151,y-10,211,20,'#e8efef')+rect(151,y-10,211*v/k,20,cols[i%cols.length])+tag(477,y+4,prec(v),ink,'end')
+ });svg(id,values.length*37+10,s)
+}
+function tests(){
+ const w=+$('weight').value,R=1-2*q;
+ let z=ticks.map(i=>alias?(2-Math.sqrt(3))**i*[1,0,-1,-1,0,1][i%6]:fault?Q(ds[i].f):signed?1/3:pulse?R**i:1);
+ let val,labels,summary,ex,metric,observed,caption;
+ const extra=$('extra').value==='1';
+ if(fault){
+ let best=[0,0,0];val=[0,0,0];labels=['U direction','V direction','Z direction'];
+ let s=tag(4,16,'Cut',ink,'start');for(let j of ticks)s+=tag(72+61*j,16,j,j===t?red:ink);
+ for(let [i,gate] of [...'UVZ'].entries()){
+ s+=tag(16,46+32*i,gate);
+ for(let j of ticks){
+ let k=(i+j)%3,v=Q(ds[j][flag]),on=gates.includes(gate),x=72+61*j,y=41+32*i;
+ if(on&&j<=t){val[k]+=v*v;best[k]=Math.max(best[k],v)}
+ s+=rect(x-28,y-12,56,25,on?['#c8e7e1','#e2d6f2','#ffdfca'][k]:'#eef1f1',j===t&&on?'stroke="'+gold+'" stroke-width="2"':'');
+ s+=tag(x,y+5,on?'UVZ'[k]:'–')
+ }}
+ svg('signals',124,s);
+ let radius=best.map(v=>1/v),cost=Math.max(...radius,sum(radius)/2);
+ if(gates.length===7){cost=1;val=val.map(x=>2*x)}
+ summary='Sharp TV ratio <b id="ratio">'+(isFinite(cost)?num(cost):'∞')+'</b> · cumulative through tick '+t;
+ ex=(gates.length===7?'All four singleton cuts also measured. ':'')+'Each installed pair gate pulls back to an initial cut. Below the schedule, the signed 4 × 2 cell differences compare opposite extreme preparations before any receipt.';
+ metric='One optimal signed test per gate and tick. The receipt weights its column. Eigenvalues are sums of squared transmitted contrasts.';
+ caption='Raw signed contrast '+ds[t].f+'<br>Selected receipt multiplier <b>'+ds[t][flag]+'</b>';
+ }else if(alias){
+ let obs=z.map((v,j)=>[...gates].some(h=>(G.indexOf(h)+j)%3===1)?Math.abs(v)/12:0);
+ val=[sum(obs.slice(0,t+1).map(v=>(v*12)**2))];labels=['Witness'];
+ plot('signals',[z.map(v=>Math.abs(v)),obs.map(v=>12*v)],[red,teal]);
+ ex='Red shows remaining relative contrast. Teal shows the largest selected gate signal. U samples V precisely when that signal vanishes.';
+ metric='The one-dimensional witness has initial TV normalized to one. Each date contributes its best selected reading.';
+ summary=val[0]?'This witness is visible.':'No finite recovery ratio. The witness is invisible.';
+ caption='Largest observed TV &nbsp; <b>'+num(obs[t])+'</b> · current table TV '+num(Math.abs(z[t])/12)
+ }else if(pulse){
+ const v=u?1:0;
+ val=t<1?[0,0,0]:t===1?[v*R*R,0,0]:[v*R*R/2,v*R*R/2,v*R**4/2];labels=['U direction','V direction','Z direction'];
+ let sign=j=>j<1?0:j<2?v*R:v*R*R;
+ plot('signals',[ticks.map(i=>sign(i)),ticks.map(i=>R**i)],[teal,red]);
+ ex='Teal gives sensitivity to the last newly read character through two observed differences. Red gives the surviving sign contrast. The Gram panel uses the joint read word.';
+ metric='Outcome likelihoods for the first min(t + 1, 3) sign readings under the chosen policy. The word uses unscaled probability bins.';
+ summary='Whole switch menu reaches linear rank '+(R>0?8:2)+'. A fixed hold need not use that span.';
+ caption='Word length <b>'+Math.min(3,t+1)+'</b> · pulse '+(u?'enabled':'off')
+ }else if(cyc){
+ const test=t>=2&&extra;
+ val=test?[(19+Math.sqrt(297))/32,1,(19-Math.sqrt(297))/32]:[1,+(t>=1),0];
+ labels=['Eigenvalue 1','Eigenvalue 2','Eigenvalue 3'];
+ bars('signals',['U,K TV','V,K TV','Filtered side gap'],[0,0,test?.25:0],[teal,purple,red]);
+ ex='Extreme parity preparations agree on each separate law. The extra inquiry measures the mass of K = 0, U = 1, V = 1.';
+ metric='Unscaled bins of the separate U,K and V,K panels. The third row, when admitted, is the joint positive side of the keep.';
+ summary=test?'Conditioning exposes the checkerboard.':'The checkerboard remains hidden.';
+ caption='Current conditioned answer &nbsp; <b>'+(test?'1 vs 0':'unavailable')+'</b>'
+ }else{
+ val=[8/9];labels=['Lost sign'];
+ plot('signals',[ticks.map(i=>i%2/3),ticks.map(i=>(1-(1/3)**i)/2)],[teal,red]);
+ ex='Probability of a one on the mark under shared reuse (teal) or a fresh independent actor each step (red).';
+ metric='Original signed comparison on the returned record. The single hidden direction has squared visible response 8/9 in the supplied occurrence metric.';
+ summary='One linear dimension repairs the signed involution.';
+ caption='Genuine reuse P(Y = 1) &nbsp; <b>'+(t%2?'1/3':'0')+'</b>'
+ }
+ set('explain',ex);set('axes',metric);set('law',caption);
+ bars('gram',labels,val.map(x=>w*x),[teal,purple,red],num);
+ set('cost','Rank <b id="rank">'+val.filter(x=>x>0).length+'</b> of '+val.length+' · weight '+w+'<br>'+summary);
+ function past(j,k){for(let i=0;i<k;i++)j=turn(j);return j}
+ function m(j,k){
+ if(signed)return 1/3;
+ if(alias)return -5/6+chi(j%2)*z[k]/12;
+ let b=(j>>1)^(j%2);if(pulse&&u)for(let l=0;l<k;l++)b^=past(j,l)>>1;
+ return chi(b)*z[k]
+ }
+ let s=tag(65,20,signed?'K':'A₀ → Aₜ')+tag(207,20,signed?'Weight':'Kₜ = 0')+tag(371,20,signed?'Sign':'Kₜ = 1');
+ if(signed){for(let j of [0,1])s+=tag(60,56+30*j,j)+tag(207,56+30*j,j?'1/3':'2/3')+tag(371,56+30*j,chi(j));}
+ else for(let j of seq(4)){
+ let y=50+31*j;
+ s+=tag(65,y+5,bin(j)+' → '+bin(cyc?j:past(j,t)));
+ for(let k of [0,1]){
+ let x=207+164*k,v=chi(k)*(m(j,t)+(alias?5/6:0))/4;
+ s+=rect(x-76,y-12,152,25,v<0?red:teal,'opacity="'+(.05+Math.abs(v)*2.3)+'"')+tag(x,y+5,num(v));
+ if(j===a&&P.K[route[t]]===k)s+=rect(x-76,y-12,152,25,'none','stroke="'+gold+'" stroke-width="2"')
+ }}
+ svg('cyclemap',signed?105:164,s);
+ set('flow',signed?'The signed question multiplies by the actor sign.':'Cell changes for the paired laws. Teal adds mass, vermilion subtracts it. Gold locates the path in the table. Trajectories above use the selected conditional start.');
+ points=ticks.map(k=>{
+ let M=seq(4).map(j=>m(j,k)),d=Math.abs(sum(M)/4),U=Math.max(0,1-dot(M,M)/4);
+ return [d,U,d*d+U,sum(M.map(x=>entropy(Math.min(1,Math.max(0,(1+x)/2)))))/4]
+ });
+ plot('loss',[points.map(row=>row[3]),points.map(row=>row[1])],[purple,teal],145);
+ set('losskey','Violet · H(K | A) in bits. Teal · mean sign defect. Tick '+t+' entropy '+num(points[t][3])+'.');
+ set('measure',signed?'Question (−1)ᴷ on the constant restored record.':'Question (−1)ᴷ given UV on the full paired experiment, using the positive preparation. Here the table uses '+(alias?'the exact phase perturbation.':'K₀ = U₀ ⊕ V₀.'))
+}
+function resources(){
+ let text,info,more;
+ if(fault){
+ let c=DATA.copies[mode+'|'+t],d=DATA.devices[mode],k=P.K.length,n=+c.closed;
+ let need=Math.max(...d.letters.map(f=>Math.max(...seq(k).map(y=>f.filter(x=>x===y).length))));
+ bars('resources',['Physical states','Call tails','Receipt labels','Closed copies'],[k,+c.tail_types,need,n],[ink,purple,red,teal]);
+ text='Keep the entire actuator legible at every prefix. One shared permutation per visitor must handle every possible start. Each visitor letter includes its bit.';
+ info='Minimum <b id="closed">'+n+'</b> states · '+c.bits+' bits at horizon '+t+'<br>Copies per physical state &nbsp; '+c.copies;
+ more=(need>1?'Visitor selection merges inputs even if the call itself is invertible.':'These maps already permute the live states.')+' Receipt labels count one-step recovery with the visitor supplied. The external A register is excluded.'
+ }else if(pulse){
+ let r=1-2*q,N=t===0||r===0?1:r===1?[1,4,12,28,32,32,32][t]:0;
+ if(t>0&&r>0&&r<1)N=4*seq(3).reduce((s,j)=>s*(2*seq(t-1).filter(k=>k%3===j).length+1),1);
+ let nb=logbits(N);
+ bars('resources',['Physical','Rank','Positive states','Observer bits'],[8,r?8:2,r?8:2,nb],[ink,purple,teal,red]);
+ text='Whole switch menu, arbitrary choices of pulse or hold. The exact observer count uses the independent starting law and a supplied clock.';
+ info='After '+t+' dispatches <b id="records">'+N+'</b> records · '+nb+' bits';
+ let tol=$('tolerance').value,z=DATA.tapes[rate+'|'+tol+'|'+t];
+ info+='<br>Release K₀ through K'+t+' · all point starts<br>Closed device states <b id="tape">'+(z.lower===z.upper?z.lower:z.lower+' to '+z.upper)+'</b> · TV ≤ '+tol+'<br>'+z.M+' error strings cover the required mass. Bounds apply to the entire transcript.';
+ more=(r?'All eight point states are distinguishable.':'Only K is predictive on point states.')+(q?' Exact operation forever has no finite closed device.':' With zero noise each controlled update is reversible.')
+ }else if(cyc){
+ let rank=t<1?4:t>=2&&+$('extra').value?7:6;
+ bars('resources',['Linear rank','Positive states','Deterministic types'],[rank,t?8:4,t?8:4],[purple,teal,ink]);
+ text='Terminal inquiry only. Distinct deterministic answer lists require disjoint positive supports.';
+ info='Separate panels at tick 1 &nbsp; <b>6 linear / 8 positive</b>';
+ more='First panel partitions by U,K. Adding V,K splits every cell. The optional keep increases rank without splitting another point.'
+ }else if(alias){
+ bars('resources',['Phase states','Raw U rank','U,V witness rank'],[12,0,1],[ink,red,teal]);
+ text='The advance cycles twelve distinct sign tails. At the deterministic setting a visitor-controlled update merges distinct inputs.';
+ info='The stored actuator has <b>12</b> phases · the passive rotor is separate.';
+ more='U,V recover all initial cuts after sufficiently many observations. The witness rank here tests only the displayed direction.'
+ }else{
+ bars('resources',['Signed rank','Live states','Actor bits'],[2,3,1],[purple,teal,ink]);
+ text='Future mark streams from the restored start and its successors are 000…, 010… and 101….';
+ info='One fixed turn swaps the two K = 1 marks. <b>Reversible</b>';
+ more='The closure of the signed comparison has dimension two. Three reachable live states include the displayed mark.'
+ }
+ set('machine',text);set('answer',info);set('partition',more)
+}
+function geometry(){
+ let s='',theta=+$('angle').value*Math.PI/180,el=+$('el').value*Math.PI/180;
+ function point(r,z,b=0){let u=b+theta;return [240+145*r*Math.cos(u),157+145*((.5-z)*Math.cos(el)+r*Math.sin(u)*Math.sin(el))]}
+ function path(n,f,color,w=1){let points=seq(n+1).map(i=>f(i/n));s+='<polyline points="'+points.join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>'}
+ for(let j of seq(9)){
+ let z=j/8;
+ if(!fold)path(72,q=>point(1,z,q*Math.PI*2),'#cbd7da');
+ path(72,q=>point(fold?Math.sqrt(1-z*z):1-z,z,q*Math.PI*2),j?'#9dc9c0':teal)
+ }
+ for(let j of seq(16)){
+ let b=j*Math.PI/8;
+ if(!fold)path(1,h=>point(1,h,b),pale);
+ path(30,q=>point(fold?Math.cos(q*Math.PI/2):1-q,fold?Math.sin(q*Math.PI/2):q,b),'#a3c6c8')
+ }
+ let coords=points,dots=coords.map(([d,u,r])=>point(Math.sqrt(fold?u:r),fold?d:1-d));
+ s+=line(...point(0,0),...point(0,1),ink,1,'stroke-dasharray="4 4"');
+ dots.forEach((q,i)=>{if(i)s+=line(...dots[i-1],...q,red,2.6);s+=circ(...q,4.5,red)});
+ let [x,y]=dots[t];s+=circ(x,y,8,gold,'stroke="'+ink+'" stroke-width="1.5"')+tag(x+15,y-10,'t '+t,ink,'start',15);
+ svg('geo',316,s);
+ let [d,U,r]=points[t];set('coords','d = '+num(d)+' &nbsp; U = '+num(U)+' &nbsp; r² = '+num(r)+'<br>'+(fold?'Fold radius √U at height d':'Cell radius √(d² + U) at height 1 − d'))
+}
+function tracks(){
+ const K=route.map(x=>P.K[x]),action=ticks.map(i=>i===6?'–':+(route[i]!==route[i+1])),
+ move=ticks.map(i=>i===6?'–':K[i]^K[i+1]);
+ let rows=[['Tick',ticks],['Sign K',K]],note;
+ if(fault||alias){
+   let sent=0,seen=0;
+   let parity=K.map((k,i)=>k^K[0]);
+   rows.push(['Call C',action],['Sign flip',move],['Move parity',parity]);
+   if(fault&&flag!=='raw')rows.push(['Receipt',ticks.map(i=>{
+     if(i){sent^=action[i-1];seen|=+(move[i-1]||!action[i-1])}
+     return {move:parity[i],command:sent,miss:+(i>0),status:seen}[flag]
+   })]);
+   note='A possible sequence of matched guests. For each step a changed state uses a call and a fixed state uses agreement. The flag includes completed steps. No visitor evidence enters smoothing.';
+ }else if(pulse){
+   rows.push(['U',P.A.map(x=>x>>1)],['Pulse',ticks.map(i=>i===6?'–':u)],['Error',move.map((v,i)=>i===6?'–':v^(u*(P.A[i]>>1)))]);
+   note='Read K, apply the chosen action, then the error. The error row explains this path and is private to the device.';
+ }else if(cyc){
+   rows.push(['Read',ticks.map(i=>i===0?'U,K':i===1?'V,K':i===2&&+$('extra').value?'keep':'–')]);
+   note='Each inquiry uses fresh preparations. The path follows a fixed hidden type.';
+ }else{
+   rows.push(['Mark Y',route.map(x=>x>>1)],['Toggle',ticks.map(i=>i===6?'–':K[i])]);
+   note='The actor is held. Toggle updates the next mark.';
+ }
+ let s='';rows.forEach(([label,vs],i)=>{
+   let y=16+24*i;s+=tag(2,y+4,label,i===0?ink:teal,'start',13);
+   vs.forEach((v,j)=>{let x=126+54*j;s+=rect(x-24,y-10,48,21,j===t?'#ffecbf':i%2?'#e7f2ee':'#f1f3f4')+tag(x,y+5,v,j===t?red:ink)});
+ });svg('actions',rows.length*24+8,s);set('akey',note);
+}
+function types(){
+ let names,group,hot,title;
+ if(pulse||cyc){
+   names=states.map(x=>bin(x>>1)+(x%2));hot=2*a+P.K[route[0]];
+   group=states.map(x=>{
+     let k=x%2,b=x>>2,c=(x>>1)&1;
+     return cyc?(t?x:b*2+k):q===.5||!u||!t?k:t===1?b*2+k:x;
+   });
+   title='Initial UVK grouped by equal '+(pulse?'words through tick '+Math.min(t,2):'terminal answers');
+ }else if(signed){
+   names=['00','01','10','11'];hot=route[t];group=[0,1,null,2];title='Current YK by future marks · 10 is unreachable';
+ }else{
+   names=seq(P.K.length);hot=route[t];
+   group=names.map(x=>seq(names.length).map(()=>{let k=P.K[x];x=alias?(x+1)%12:DATA.devices[mode].call[x];return k}).join(''));
+   title='Current state by identical future call strings';
+ }
+ const ids=[...new Set(group.filter(x=>x!==null))];
+ let s=tag(0,18,title,ink,'start',13),n=names.length,step=476/n;
+ names.forEach((v,i)=>{
+   let j=ids.indexOf(group[i]),x=step*(i+.5);
+   s+=rect(x-step*.46,29,step*.92,44,j<0?'#eee':'hsl('+(175+j*47)%360+' 46% 89%)',hot===i?'stroke="'+gold+'" stroke-width="2.5"':'');
+   s+=tag(x,45,v,ink)+tag(x,64,j<0?'–':String.fromCharCode(65+j),teal);
+ });
+ svg('types',81,s);
+}
+function draw(){parameters();caption();graph();posterior();tests();resources();geometry();tracks();types()}
+function step(k){$('tick').value=(t+k+7)%7;draw()}
+document.querySelectorAll('select,input').forEach(e=>e.oninput=draw);
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('rev').onclick=()=>{backwards=!backwards;$('rev').textContent=backwards?'← Backward':'Forward →';draw()};
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0}else{timer=setInterval(()=>step(backwards?-1:1),1350)}
+$('play').textContent=timer?'Pause':'Play';draw()};
+for(let id of ['fold','cell'])$(id).onclick=()=>{fold=id==='fold';$('fold').classList.toggle('on',fold);$('cell').classList.toggle('on',!fold);geometry()};
+let drag;
+$('geo').onpointerdown=e=>{drag=[e.clientX,+$('angle').value];$('geo').setPointerCapture(e.pointerId)};
+$('geo').onpointermove=e=>{if(drag){$('angle').value=drag[1]+e.clientX-drag[0];geometry()}};
+$('geo').onpointerup=$('geo').onpointercancel=()=>drag=null;draw();
+</script></html>

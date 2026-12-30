@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–02
+# Hidden history · Obelisk 01–03
 
-**New in [Report 02](02/README.md)** · [PDF](02/Report-02.pdf) · [Interactive atlas](02/atlas/index.html) · [Proof of sharp gate counts](02/STABILITY.md) · [Replay](02/replay.sh). For the latest experiment start in the 02 directory.
+**Latest · [Report 03](03/README.md)** · [PDF](03/Report-03.pdf) · [Standalone atlas](03/atlas/index.html) · [Faults](03/FAULTS.md) · [Realization](03/REPORT-03.md) · [Replay](03/replay.sh)
+
+**[Report 02](02/README.md)** · [PDF](02/Report-02.pdf) · [Interactive atlas](02/atlas/index.html) · [Proof of sharp gate counts](02/STABILITY.md) · [Replay](02/replay.sh).
 
 ## Report 01
 
