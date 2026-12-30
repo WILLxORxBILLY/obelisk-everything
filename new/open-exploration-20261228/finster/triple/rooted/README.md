@@ -68,7 +68,11 @@ $$
  d_M=d_p,\qquad d_T=d_p-\overline W+\bar z/3,\qquad d_N=l d_p-d_T .
 $$
 
-The first product contributes a nonnegative remainder $\mathbb E_{x,i}\lambda_i(\mathbb E_j d_T)^2$. Split the M product by differences, using symmetry between j,k. In the last product take the difference of p with the **actual** N as coefficient. Reindex the term containing $P_{ij}\,d_N(i,k)$ by interchanging j and k. Thus
+The first product contributes a nonnegative remainder $\mathbb E_{x,i}\lambda_i(\mathbb E_j d_T)^2$. Split the M product by differences, using symmetry between j,k. In the last product take the difference of p with the **actual** N as coefficient. Reindex the term containing $P_{ij}\,d_N(i,k)$ by interchanging j and k, **then exchanging the root and the new j leaf in that term alone**. This second exchange is valid because before conditional expectation the difference is $n_{xy}^2-N^0_{ij}$, symmetric in the two complete draws. Explicitly
+$$
+ \mathbb E\lambda_k P_{ij}d_N(i,k)=\mathbb E\lambda_j P_{ik}d_N(i,j)=\mathbb E\lambda_i P_{jk}d_N(i,j).
+$$
+No symmetry of the conditional rows at a fixed root is asserted. Thus
 $$
  \mathbb E D\le\mathbb E[A_0 d_T+B_0 d_p],
 \quad A_0=\lambda_i(.4-2P_{ik}-P_{jk}),\quad
