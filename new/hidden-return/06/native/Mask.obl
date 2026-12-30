@@ -1,0 +1,19 @@
+# m selects the row. b is the spare bit and y is the tested event.
+model Mask { case 8 }
+read m = [0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1]
+read y = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read u = other(one,m)
+read a = other(m,change(u,b))
+read c = other(m,change(u,other(one,b)))
+read f = other(a,y)
+read g = other(c,y)
+prove force(m,1,a,1)
+prove force(m,1,c,1)
+prove force(u,1,other(f,g),1)
+prove force(m,1,other(f,g),0)
+refute covers(a,m)
+refute covers(c,m)
+prove covers([f,g],m)
+prove covers([f,g],change(m,y))

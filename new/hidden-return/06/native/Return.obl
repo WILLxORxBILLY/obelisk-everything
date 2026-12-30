@@ -1,0 +1,24 @@
+# Phase 0,1,2,3 of W and an independent answer bit k.
+model Return { case 8 }
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read k = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read a = other(x,y)
+read b = other(one,y)
+read c = other(a,b)
+read d = other(one,b)
+read e = other(c,d)
+read f = other(one,d)
+read g = other(e,f)
+read h = other(one,f)
+read press = other(k,x)
+read restore = other(press,x)
+read fake = other(press,a)
+prove force(one,1,other(g,x),0)
+prove force(one,1,other(h,y),0)
+prove force(one,1,other(k,restore),0)
+refute covers(k,fake)
+prove force(y,1,other(k,fake),1)
+refute covers(x,a)
+prove covers([a,b],x)

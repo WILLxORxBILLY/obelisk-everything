@@ -1,0 +1,13 @@
+# Product at one address of four tables, in XOR notation.
+model Parity { case 16 }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read t = other(other(a,b),other(c,d))
+refute covers([a,b,c],t)
+refute covers([a,b,d],t)
+refute covers([a,c,d],t)
+refute covers([b,c,d],t)
+prove covers([a,b,c,d],t)
+prove covers([a,b,c,t],d)
