@@ -203,6 +203,9 @@ ProducePrice.pigeon ::
 ProducePrice.produce_needs_register :: ∀ (x y x' y' : Bool × Bool), s x y = s x' y' → x = x' ∧ y = y'
 ProducePrice.pts_dist :: i ≠ j
 ProducePrice.pts_zero :: 
+SignedComm.comm_is_interaction :: 
+SignedComm.commute :: 
+SignedComm.f9_product :: 
 Types.app_inj :: ObeliskChain.Types.app l x = ObeliskChain.Types.app l y
 Types.bit_fusion_is_xor :: ∀ (x : Bool), op x false = x ;; ∀ (x y : Bool), op x (op x y) = y
 Types.pattern_is_invariant :: 
