@@ -49,3 +49,14 @@ Let Z be the runs with Σθ = ∞. By A1 nothing is left out there. So on Z ever
 **2 is sharp.** With the share 1/t at beat t the sum has no end, so nothing is left out (A1).
 
 Where I would push first: B4 for negative powers, and B6.
+
+---
+
+**Added by the framework session, Dec 30: the auditor's round 24 on A and B** (reported by the Lincoln session, verbatim). "The proofs A and B are audited (round 24): no error in the argument." The auditor agrees that B6's second part was a real gap in its own text, and that the repair is right. Five places said too little:
+- *A2:* "Let S be the runs in which the acts go on for ever and Σθ_t < ∞", and P(S, k_T < r) in place of P(k_T < r).
+- *Notation, K:* "The meanings of things that are other to something there. Items silent to all are not in K. They are finitely many, so x_l ≥ N/(2|K|) for the commonest l once N is at least twice their number."
+- *B4:* "For j > 0, (1 + Z)^j ≤ 1 + jZ + C_j(Z² + |Z|^{j+2}) for all Z ≥ −1. For j < 0 it holds for Z ≥ −½; on Z < −½ the number 1 + jZ is above 0, so without that part its mean is below 1."
+- *B7:* "C' is fixed first. Then take q with C'/q < δ/2. Then t₁ and R, which depend on q."
+- *"2 is sharp":* "Take m_t = k_t/t, rounded up. With p = 2 the condition says nothing, since N_{t+1} ≤ N_t + k_t ≤ N_t²."
+
+The auditor counted B4 for powers −16 to 16 with u up to 3,000 and x up to 30,000. The cited theorems (Lévy, Hoeffding, Paley and Zygmund) are used as known.
