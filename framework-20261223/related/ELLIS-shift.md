@@ -1,17 +1,17 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`cb26b9c1…`), after `checks/ellis/computed/fix_shift.pl` (read first) was run here on the first version (`c7f92f70…`); the result matches. It was written at Billy's "Force the redshift".
+- The report matches the sha256 the Ellis session gave (`9f781741…`), after `checks/ellis/computed/fix_shift.pl` and `fix_shift_2.pl` (read first) were run here on the first version (`c7f92f70…`); the result matches. It was written at Billy's "Force the redshift".
 - Lean: `checks/EllisSignal.lean` (the report's `Signal.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_signal.sh` (read first) from `checks/EllisGrowth.lean` and `checks/ellis/computed/part2.lean`. The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyseventh/` holds `W1_together.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/arrive.lean` (read first) was run here with `lean --run` on the session's five argument sets (7 100 1, 9 10 2, 7 2000 11, 8 200 12, 10 6 13): 2,316 nets, 65,800 arrivals, 0 against the law; 49,350 pairs one round apart, 0 stretched, 14,744 together, as reported.
-- Notes from the framework session: the signal is a supplied disclosure, and "it has reached b" is the front (something made from e is other to b), not a reading; `birth` takes every made thing to be there from its round on, which is P2 with all ready pairs acting each round, a schedule; section 4's clocks are by hand, and the 2^n(2^n + 1)/2 clock is one count chosen by the session, as it says. The firm part is `never_stretched`: counted in rounds, with things kept, a later signal does all that an earlier one could. Whether any of it enters the chain is Billy's decision.
+- The framework session's review (the front is a link, not a read message; rounds are a supplied schedule, step 90; `never_stretched` leads; things alone cannot say which count is time, and a count of acts needs a supplied order, such as step 132's even chance) is worked into this version. Section 4's clocks are by hand. Whether any of it enters the chain is Billy's decision.
 
 # Does a signal arrive stretched?
 
-Agent-written, Dec 29, 2026. Thirty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review of `GROWTH.md`: the note before the answer, and section 5.
+Agent-written, Dec 29, 2026. Thirty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's reviews: the note before the answer, points 1, 2 and 5, and sections 1, 4 and 5.
 
 The question left by `GROWTH.md`: nobody lays a ruler between galaxies. What is measured is light, and it arrives stretched. Two flashes that left a far galaxy one day apart arrive here more than one day apart. Does the net do that?
 
-**What is supplied from the outset:** the signal, and a clock at each end. The register has acts, and no rate. So "stretched" has a meaning only when somebody says what the clocks count. Here both clocks count the same thing.
+**What is supplied from the outset:** the signal, a clock at each end, and the rounds. In a round, all pairs that are ready fire at once. That is a schedule, and step 90 says: "A round is not in the register: F20's trace has one act after another." Which things can be made does not depend on it, but when they are made does. The register has acts, and no rate. So "stretched" has a meaning only when somebody says what the clocks count. Here both clocks count the same thing.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = counted by a compiled Lean program. **[Mine]** = my reading, or a proof by hand.
 
@@ -19,17 +19,17 @@ The question left by `GROWTH.md`: nobody lays a ruler between galaxies. What is 
 
 ## The answer
 
-1. **There is an exact law of arrival, for every start.** A signal that is sent in round t over d steps arrives in the first round n with **d + 2ᵗ ≤ 2ⁿ**. [Lean, every start: `arrival_law`]
-2. **Counted in rounds, no signal ever arrives stretched.** Two signals that were sent p rounds apart arrive p rounds apart, or less. [Lean, every start: `never_stretched`]
+1. **Counted in rounds, no signal ever arrives stretched.** Two signals that were sent p rounds apart arrive p rounds apart, or less. [Lean, every start: `never_stretched`] This is the firm part: it needs no picture of the net.
+2. **There is an exact law of arrival, for every start.** The front of a signal that is sent in round t over d steps arrives in the first round n with **d + 2ᵗ ≤ 2ⁿ**. The front is a link, and not yet a message that somebody has read (section 1). [Lean, every start: `arrival_law`]
 3. **Old signals arrive together.** All that was sent in the first rounds, while 2ᵗ ≤ d, arrives within two rounds that follow each other. That is the opposite of what nature shows. [Lean: `bunched`; .obl: W1]
 4. **A clock made of a ruler and a signal does not help,** if the source is two ruler lengths away or more. [Lean: `ticks_not_stretched`]
-5. **So the failure of `GROWTH.md` stands on two legs, if a round is a unit of time.** But that "if" is all of it. **Whether light is stretched depends on the clock, and on nothing else.** With a clock that counts faster than it doubles, far signals do arrive stretched, and the more so the farther they come.
+5. **So the failure of `GROWTH.md` stands on two legs, if a round is a unit of time.** But that "if" is all of it. A round is a supplied schedule, and a count. **Once things are made in rounds, only the clock decides whether light is stretched.** With a clock that counts faster than it doubles, far signals do arrive stretched, and the more so the farther they come.
 
 ---
 
 ## 1. What a signal is here
 
-In the bare register nothing is news: the start decides all that is made. So a signal must be supplied. The least one is a **disclosure** (step 59): a new item e that is linked with the place a and comes in round t. All other items are there from round 0.
+In the bare register nothing is news: the start decides all that is made. So a signal must be supplied. The least one is a **disclosure** (step 59): a new item e that is linked with the place a and comes in round t. All other items are there from round 0, and every thing is made as soon as its makers are there.
 
 The signal **has reached** b as soon as something that was made from e is other to b. This is the front: nothing from e can touch b earlier. Whether b can read it is another matter. By comparisons alone it cannot (`SPEED.md`, section 5). So a message comes at that moment at the earliest.
 
@@ -73,11 +73,11 @@ The last row is not far-fetched. Take a row, and count at each place the things 
 
 So it is stretched, and the stretching grows evenly with the distance, as Hubble found for near galaxies. No distance grows, and no atom shrinks. **I do not claim that this is the clock.** It is one count among many, and I chose it. It shows that the door is open. [Mine]
 
-*What the rounding does.* In whole rounds, signals arrive in bunches. For a smooth stretching one would need a finer order than rounds. That is open.
+*What the rounding does.* In whole rounds, signals arrive in bunches. For a smooth stretching one would need a finer order than rounds. That is open. The trace of F20 is such an order: one act after another. Step 132 looks at it with an even chance for each pair that is ready. That chance is supplied too. When a signal arrives there is another question, and I have not looked at it.
 
 ## 5. The next reduction
 
-`GROWTH.md` put a line back on the short list, with two supplies: something that tells matter from space, and something that shortens matter. Now there is a second way: a clock that counts faster than it doubles. It could be a count of what is made. A clock is supplied in any case, as said at the head. So this way needs less, if the register says which count is time. F20 has a trace: "Extending a trace by an action gives h′ = ha." There every action counts, and not every round. **So the question to force is: which count is time?**
+`GROWTH.md` put a line back on the short list, with two supplies: something that tells matter from space, and something that shortens matter. Now there is a second way: a clock that counts faster than it doubles. It could be a count of what is made. A clock is supplied in any case, as said at the head. So this way needs less, if the register says which count is time. F20 has a trace: "Extending a trace by an action gives h′ = ha." There every action counts, and not every round. Things alone cannot answer it: the start fixes things, and not events (step 90). A count of acts needs an order, and somebody has to supply it. **So the question to force is: which count is time?**
 
 ## 6. How it was checked
 
