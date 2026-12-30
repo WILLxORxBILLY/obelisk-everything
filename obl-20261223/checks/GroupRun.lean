@@ -12,7 +12,11 @@ it is proved for any number of sides and any run:
 - so along any run of such steps, from any start of groups that share no side, the full table is exactly the one the short
   record gives, with no rescaling (run_table).
 The amounts, the steps and the record are those of group_checks.py: the amount of a group is the first part of its number
-turned back by the hands of its yes members, (p, q, -p, -q); E of step 19 is minus the quarter turn J here, so E E = J J. -/
+turned back by the hands of its yes members, (p, q, -p, -q); E of step 19 is minus the quarter turn J here, so E E = J J. GroupsAll.lean uses the mirror convention (amount
+Re(Z E^k)): a group's number there is the conjugate of its number here. Two remarks: a group that a leaving leaves with no
+member stays in the record, with no side; its amount is the first part of its number, a common factor of the table (group_checks.py
+drops it and compares up to a common factor). And the run has meetings between groups only: a meeting inside a group is
+forced (inside_forced), so it is no step. -/
 set_option autoImplicit false
 namespace GroupRun
 /-! Numbers p + qE with E² = -1 (step 7), as in GroupsAll.lean -/

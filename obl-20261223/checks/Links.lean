@@ -1,6 +1,8 @@
-/- Agent-written, 2026-12-30. A side's own steps never add a link across (DERIVATION step 29, "What Y costs";
-SpentLines.lean). A state's local charges on side s are the charges it forces on side s's ends alone; a link across is a pair
-of side s's ends with no local charge for it, so links across never grow exactly when local charges never become fewer. For a
+/- Agent-written, 2026-12-30. A side's own steps never lower the local charges (DERIVATION step 29, "What Y costs";
+SpentLines.lean). A state's local charges on side s are the charges it forces on side s's ends alone. Counted in pairs of ends,
+side s's pairs with no independent local charge are its links across, counted from side s; so the links counted from either
+side never grow when the local charges never become fewer. (For states that force the fusion of all ends the count is the same
+from both sides; for others it can differ, which is why the theorems speak of local charges.) For a
 full state on ends with true otherness, and own steps on an even number of one side's ends:
 - a side's own question never lowers the local charges of its own side (ask_same_side): a forced local charge other to the
   question c is sent to itself with one fixed such charge and c, which is local and forced after asking, one to one;
@@ -985,8 +987,7 @@ inductive Own (s : E) (F : E → Prop) : (E → Prop) → Prop
   | turn {G : E → Prop} (t : E) : Own s F G → Cr t → par (2 * N) t = false →
       (on s t ∨ ∀ i, t i = true → s i = false) → Own s F (turned N G t)
 /-- **Own steps never lower the local charges** (own_steps_keep): along any run of own steps by either side, a full state
-stays full and keeps at least as many charges on side s alone. A link across is a pair of ends of side s with no local
-charge for it; so own steps never add a link across -/
+stays full and keeps at least as many charges on side s alone -/
 theorem own_steps_keep (s : E) (F : E → Prop) (hF : full W Cr F) {G : E → Prop} (h : Own N s F G) :
     full W Cr G ∧ (loc (2 * N) F s).length ≤ (loc (2 * N) G s).length := by
   induction h with

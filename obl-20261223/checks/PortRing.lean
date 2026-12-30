@@ -12,7 +12,10 @@ ports are ends: wire k has an exterior end (2k here) and an interior end (2k + 1
   port (port_from_ring).
 So step 22's port is a pairing of step 29's ends around a ring, seen after each wire's own quarter turn. The ring's last line,
 the last wire's interior end with the first wire's exterior end, is the fusion of the other lines and of all ends; it reads as
-X on the first and last wires with Z on every wire (ring_checks.py, with the port table). -/
+X on the first and last wires with Z on every wire (ring_checks.py). Port22 is written by hand as the charges silent to Z on each
+two neighbouring wires and to X on all wires; that these are exactly the charges Obl.lean's port table forces is checked by
+number for 2 to 5 wires (ring_checks.py), not proved here. A wire's quarter turn is own to the wire as a word; read on ends it
+is a turn by an odd charge on that wire's and the earlier wires' ends. -/
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false

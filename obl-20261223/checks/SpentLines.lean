@@ -7,8 +7,9 @@ forces both lines and leaves Y free:
   a + l1 (protocol_is_turned). So the two states differ in one charge: a is forced where l1 was. That is the tie: side 1's
   Y-ends are tied to its spent ends;
 - asking one spent line again clears it: the state is then exactly that of asking Y directly (clear_by_line);
-- any turn that clears it is silent to Y and to l1 + l2, and other to a (turn_needs), and so it cannot lie on one side's ends
-  alone (one_side_cannot): clearing takes a step across.
+- any single turn that clears it is silent to Y and to l1 + l2, and other to a (turn_needs), and so it cannot lie on one
+  side's ends alone (one_side_cannot). Runs of steps are in Links.lean: no run of own steps on even numbers of a side's ends
+  clears it (no_own_clearing), but three own turns on odd numbers of ends, which act across, do (odd_turns_clear).
 example_charges checks the hypotheses on 6 + 6 ends; spent_checks.py builds that full state and checks the same, with 290
 random starts. Pairing.lean is copied here whole, since checks are compiled one file at a time. -/
 set_option autoImplicit false

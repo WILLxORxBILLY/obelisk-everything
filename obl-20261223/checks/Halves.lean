@@ -12,6 +12,8 @@ fusion of all ends). A half of F is what an additive reading φ of F reads as 0,
   fixed by its values on them, every list of values gives one (halves_count), and exactly 2^(N-1) of the lists read the
   fusion of all ends as 1 (half_of_values).
 - Together (other_kind_count): the full states of questions of the other kind over F are one to one with those 2^(N-1) lists.
+- A full state of questions of the other kind lies only over a state of the pairing kind that is all questions
+  (over_questions).
 "Of questions" is needed: with all full states, each even half has two states of the other kind over it (N = 1: the states
 forcing end 0 and end 1 both have even half {0}), and over an F that is not all questions there are none of questions.
 Ports.lean is copied here whole, with four lemmas of Counts.lean (bior_symm, bior_read, sumM_append, span_append), and
@@ -1397,7 +1399,7 @@ theorem halves_count (N : Nat) (hN : 1 ≤ N) (F : E → Prop) (hF : full (endsT
     simp [allEnds, W, endsP] at this; omega
 /-- **Every state of the other kind comes from a reading** (other_kind_reading). A full state G that does not force the
 fusion of all ends is, over the state F = G asked the fusion of all ends (which is of the pairing kind), the extension of the
-reading x ↦ other(o, x), for any odd charge o of G: that reading is additive, reads the fusion of all ends as 1, and the even
+reading x ↦ other(o, x), for the odd charge o of G that two_kinds gives: that reading is additive, reads the fusion of all ends as 1, and the even
 charges of G are exactly the charges of F it reads as 0. With every_half_extends, other_kind_by_even and halves_count: the
 states of the other kind over F are one to one with the readings of F that read the fusion of all ends as 1 -/
 theorem other_kind_reading (N : Nat) (G : E → Prop) (hG : full (endsT (2 * N)) (supp (2 * N)) G) (nG : ¬ G (allEnds (2 * N))) :
@@ -1505,6 +1507,20 @@ theorem other_kind_count (N : Nat) (hN : 1 ≤ N) (F : E → Prop) (hF : full (e
     refine dot_ext N v v' hv hv' (fun m hm => ?_)
     have a := e m hm; have b := e' m hm
     revert a b; cases dot m v <;> cases dot m v' <;> simp
+/-- **Over a state that is not all questions there is none of questions** (over_questions): asking the fusion of all ends in a
+full state of questions gives a state of questions, so a full state of questions of the other kind lies only over a state of
+the pairing kind that is all questions -/
+theorem over_questions (N : Nat) (F G : E → Prop) (hG : Other N F G) : ∀ x, F x → own' N (2 * N) x = false := by
+  obtain ⟨-, qG, -, over⟩ := hG
+  intro x hx
+  obtain ⟨g, hg, hgP, e⟩ := ask_char (endsT (2 * N)) ((over x).2 hx)
+  have pg : par (2 * N) g = false := by
+    have : tB (2 * N) g (allEnds (2 * N)) = false := hgP
+    rwa [reads_all] at this
+  rcases e with e | e <;> rw [e]
+  · exact qG g hg
+  · show own' N (2 * N) (eAdd g (allEnds (2 * N))) = false
+    rw [own_add, qG g hg, allEnds_question, reads_all, pg]; rfl
 end Halves
 #print axioms Halves.nondegT
 #print axioms Halves.solve
@@ -1516,3 +1532,4 @@ end Halves
 #print axioms Halves.other_kind_reading
 #print axioms Halves.ask_back
 #print axioms Halves.other_kind_count
+#print axioms Halves.over_questions

@@ -10,7 +10,11 @@ proved:
 - Step 27, leaving one by one, for any number of sides (leave_one_by_one): from the state made of `change`, after any number
   of sides leave, at any places, each asking itself along any direction, "both together" is forced, to -1, on every two that
   remain (agreed_forced, leave_agreed); the weight is kept up to the size of each direction (leave_weight). Before, checked
-  for 3 to 7 sides (step_checks.py). -/
+  for 3 to 7 sides (step_checks.py). Each state stays nonzero as long as each direction is nonzero (leave_weight).
+- Step 25, three wires (five_axes_other): Obl.lean's five axes on three wires, used by its five_axes, are questions and every
+  two are other. Before, five_axes did not check this.
+two_of_port is stated for the first two wires; the port's amount depends only on whether all wires agree, so it is the same
+for any two (by its definition, not a separate theorem). -/
 set_option autoImplicit false
 namespace PortN
 /-- A free answer on a port of wires (step 22): amount 1 on the cases where every wire gives the same answer -/
@@ -225,6 +229,28 @@ theorem sphere4 (f : Case → Int) : size f * size f = (axes.map fun c => lean c
     Bool.not_true, Bool.not_false, sx, mz, bo, o, ite_true, ite_false, Bool.false_eq_true]
   grind
 end Sphere4
+namespace FiveAxes
+/-! Obl.lean's three-sided tables and its five axes on three wires (step 25), copied. -/
+abbrev Three := Bool → Bool → Bool → Int
+def E1' (f : Three) : Three := fun a b c => if a then f (!a) b c else -(f (!a) b c)
+def E2' (f : Three) : Three := fun a b c => if b then f a (!b) c else -(f a (!b) c)
+def E3' (f : Three) : Three := fun a b c => if c then f a b (!c) else -(f a b (!c))
+def A1 (f : Three) : Three := fun a b c => f (!a) b c
+def A2 (f : Three) : Three := fun a b c => if a then -(f a b c) else f a b c
+def A3 (f : Three) : Three := E1' (E3' f)
+def A4 (f : Three) : Three := E1' (E2' (fun a b c => f a b (!c)))
+def A5 (f : Three) : Three := E1' (E2' (fun a b c => if c then -(f a b c) else f a b c))
+def neg (f : Three) : Three := fun a b c => -(f a b c)
+/-- **The five axes are questions, and every two are other** (five_axes_other): each squares to the plain table, and each
+two anticommute -/
+theorem five_axes_other (f : Three) :
+    (A1 (A1 f) = f ∧ A2 (A2 f) = f ∧ A3 (A3 f) = f ∧ A4 (A4 f) = f ∧ A5 (A5 f) = f) ∧
+    (A1 (A2 f) = neg (A2 (A1 f)) ∧ A1 (A3 f) = neg (A3 (A1 f)) ∧ A1 (A4 f) = neg (A4 (A1 f)) ∧ A1 (A5 f) = neg (A5 (A1 f)) ∧
+     A2 (A3 f) = neg (A3 (A2 f)) ∧ A2 (A4 f) = neg (A4 (A2 f)) ∧ A2 (A5 f) = neg (A5 (A2 f)) ∧
+     A3 (A4 f) = neg (A4 (A3 f)) ∧ A3 (A5 f) = neg (A5 (A3 f)) ∧ A4 (A5 f) = neg (A5 (A4 f))) := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> funext a b c <;>
+    cases a <;> cases b <;> cases c <;> simp [A1, A2, A3, A4, A5, E1', E2', E3', neg]
+end FiveAxes
 #print axioms PortN.two_of_port
 #print axioms Steps.agreed_forced
 #print axioms Steps.leave_agreed
@@ -233,3 +259,4 @@ end Sphere4
 #print axioms Sphere4.axes_questions
 #print axioms Sphere4.axes_other
 #print axioms Sphere4.sphere4
+#print axioms FiveAxes.five_axes_other
