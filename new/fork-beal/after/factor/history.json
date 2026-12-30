@@ -1,0 +1,198 @@
+{
+  "examples": {
+    "empty": [
+      1,
+      0,
+      1,
+      0,
+      [
+        0
+      ],
+      0
+    ],
+    "one": [
+      2,
+      1,
+      1,
+      0,
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      1
+    ],
+    "parity": [
+      1,
+      0,
+      1,
+      0,
+      [
+        0,
+        1
+      ],
+      1
+    ],
+    "span": [
+      1,
+      0,
+      1,
+      0,
+      [
+        0
+      ],
+      1
+    ],
+    "three": [
+      3,
+      1,
+      4,
+      4,
+      [
+        0
+      ],
+      3
+    ],
+    "two adjacent": [
+      3,
+      1,
+      4,
+      4,
+      [
+        0,
+        1
+      ],
+      2
+    ],
+    "two silent": [
+      3,
+      1,
+      4,
+      1,
+      [
+        0,
+        4
+      ],
+      2
+    ],
+    "yes": [
+      1,
+      0,
+      1,
+      0,
+      [
+        0,
+        1
+      ],
+      0
+    ]
+  },
+  "results": [
+    {
+      "counts": {
+        "empty": 3,
+        "parity": 7,
+        "span": 1,
+        "yes": 9
+      },
+      "dimension": 1,
+      "pairingRank": 0,
+      "subspaces": 2
+    },
+    {
+      "counts": {
+        "empty": 57,
+        "parity": 132,
+        "span": 33,
+        "yes": 138
+      },
+      "dimension": 2,
+      "pairingRank": 0,
+      "subspaces": 5
+    },
+    {
+      "counts": {
+        "empty": 42,
+        "one": 3,
+        "span": 27,
+        "yes": 198
+      },
+      "dimension": 2,
+      "pairingRank": 2,
+      "subspaces": 5
+    },
+    {
+      "counts": {
+        "empty": 889,
+        "parity": 2289,
+        "span": 805,
+        "yes": 2289
+      },
+      "dimension": 3,
+      "pairingRank": 0,
+      "subspaces": 16
+    },
+    {
+      "counts": {
+        "empty": 793,
+        "one": 82,
+        "span": 727,
+        "three": 8,
+        "two adjacent": 56,
+        "two silent": 36,
+        "yes": 3898
+      },
+      "dimension": 3,
+      "pairingRank": 2,
+      "subspaces": 16
+    },
+    {
+      "counts": {
+        "empty": 16065,
+        "parity": 45990,
+        "span": 20685,
+        "yes": 45900
+      },
+      "dimension": 4,
+      "pairingRank": 0,
+      "subspaces": 67
+    },
+    {
+      "counts": {
+        "empty": 15261,
+        "one": 852,
+        "span": 19689,
+        "three": 72,
+        "two adjacent": 1056,
+        "two silent": 360,
+        "yes": 84918
+      },
+      "dimension": 4,
+      "pairingRank": 2,
+      "subspaces": 67
+    },
+    {
+      "counts": {
+        "empty": 15060,
+        "one": 825,
+        "span": 19440,
+        "two silent": 450,
+        "yes": 84825
+      },
+      "dimension": 4,
+      "pairingRank": 4,
+      "subspaces": 67
+    }
+  ],
+  "totals": {
+    "empty": 48170,
+    "one": 1762,
+    "parity": 48418,
+    "span": 61407,
+    "three": 80,
+    "two adjacent": 1112,
+    "two silent": 846,
+    "yes": 222175
+  }
+}
