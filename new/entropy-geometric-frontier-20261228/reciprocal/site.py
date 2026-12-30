@@ -33,9 +33,10 @@ for idle in (False,True):
 data['series']=put('clocks.json',dict(fields=['U','relative spread','upper bound'],
     description='Float display series. Array index = generation. Same recurrence as figures.py.',
     mismatch=series[0],failureIdle=series[1]))
+data['occupation']=json.loads((root/'occupation.json').read_text())
 titles=['Cone, wall, crossing and equilibrium','Name and raw service distribution',
         'Counter incidence and menu routing','How the two-tick witness works',
-        'Three private phases','Evolution under three clocks','Exact gaps to optimum']
+        'Three private phases','Evolution under three clocks','Exact gaps to optimum','First-return occupation clock']
 plates=sorted(root.glob('??-*.svg'))
 assert len(plates)==len(titles)
 out=Path('template.html').read_text()

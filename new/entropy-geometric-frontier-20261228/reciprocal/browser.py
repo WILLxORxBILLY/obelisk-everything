@@ -15,14 +15,14 @@ with sync_playwright() as api:
         p.set_content((root/"Atlas.html").read_text())
         def fits():
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            assert p.evaluate("Array.from(document.querySelectorAll('.panel,.pair>div,table')).every(x=>x.scrollWidth<=x.clientWidth+1)")
+            assert p.evaluate("Array.from(document.querySelectorAll('.panel:not(#bounds):not(#waitlist),.pair>div,table')).every(x=>x.scrollWidth<=x.clientWidth+1)")
         def sel(id,k):p.select_option('#'+id,index=k)
         def txt(id):return p.locator('#'+id).inner_text()
         def photo(id):
             if 'PROOFS' in os.environ:
                 p.locator('#'+id).screenshot(path=Path(os.environ['PROOFS'])/f'{id}-{width}.png')
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==7
+        assert p.evaluate("Array.from(document.images).filter(x=>x.complete&&x.naturalWidth>0).length")==8
         fits()
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=false)")
         for i,l in enumerate(data['laws']):
@@ -62,9 +62,12 @@ with sync_playwright() as api:
         for n in (0,1,294,1600):
             p.locator('#n').fill(str(n))
             assert txt('gen')==str(n)
+            p.locator('#ticks').fill(str(n))
+            assert txt('tn')==str(n)
             fits()
+        photo('waiting')
         photo('clock')
         assert errors==[],errors
-        print(width,'offline, 7 plates, 7 laws, 6 menu slots, 36 counters, 12 paths × 6 disclosures, 4 generations, layout PASS')
+        print(width,'offline, 8 plates, 7 laws, 6 menu slots, 36 counters, 12 paths × 6 disclosures, 4 generations, layout PASS')
         p.close()
     b.close()

@@ -36,6 +36,8 @@ button:disabled{opacity:.45}
 .result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
 .value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
 .bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--steel)}
@@ -59,7 +61,7 @@ footer{padding:22px 0 44px}
 <header><div><small>Obelisk &nbsp; / &nbsp; December 21 Fork &nbsp; • &nbsp; Report 17</small>
 <h1>Who gets a reply?</h1>
 <p>One past address bit detects both unequal chances and failed reversals. Requiring it to give no predictive advantage is an additional condition. The register permits both failures.</p></div></header>
-<nav><div><a href="#cell">01 Geometry</a><a href="#laws">02 Records</a><a href="#routing">03 Counters</a><a href="#feedback">04 Return</a><a href="#phase">05 Actuator</a><a href="#clock">06 Clocks</a><a href="#gaps">07 Bounds</a></div></nav>
+<nav><div><a href="#cell">01 Geometry</a><a href="#laws">02 Records</a><a href="#routing">03 Counters</a><a href="#feedback">04 Return</a><a href="#phase">05 Actuator</a><a href="#clock">06 Clocks</a><a href="#gaps">07 Bounds</a><a href="#waiting">08 Waiting</a></div></nav>
 <main>
 <section id="cell"><small>01 &nbsp; / &nbsp; Coordinates</small>
 <h2>Two projections of the same law</h2>
@@ -123,6 +125,14 @@ footer{padding:22px 0 44px}
 <p class="result">The all-success deficit at length ten is exactly 32/890¹¹. A single observed success streak cannot certify the law.</p>
 <p>The last two bounds grant uniform generated kinds on the retained incidence frame. Even an arbitrary partition of its kinds or positive ordered pairs, without additional randomness, falls short. This obstruction does not address readings of longer histories.</p>
 <details><summary>Exact service floors and gaps</summary><div class="panel" id="bounds"></div></details>
+</section>
+<section id="waiting"><small>08 &nbsp; / &nbsp; A single stream</small><h2>Whom do we see while waiting?</h2>
+<p>A fresh receiver starts each block. Count guest attempts through the first address hit. Under independent arrivals, name i starts with probability pᵢ and stays for 1/pᵢ attempts on average. Each name occupies the same proportion of guest ticks. Keeping the closing attempt in the count is essential.</p>
+@plate8@
+<div class="controls"><label>Attempt number <b id="tn"></b><input id="ticks" type="range" min="0" max="1600" value="294"></label></div>
+<div class="panel" id="occupancy"></div>
+<p>The source here is all-ready. Perfect reversal makes first reply and first address hit coincide. Idle service waits for agreement inside one of 302 name-sign cells. The table below compares first-hit probability times mean service duration with one. The difference vanishes exactly at optimal blind service.</p>
+<div id="waitlist" class="panel"></div>
 </section>
 <footer>Report 17 • Offline atlas. The diagrams are part of the file. Positions use floating point. Input laws, incidence, actuator paths and rational gaps are embedded from the study. No sampling, network request or live policy is used.</footer>
 </main>
@@ -210,4 +220,13 @@ function clock(){
  tbl(['Cohort','U ≈','Spread ≈','Bound ≈'],[['294 names',...r.map(x=>x.toPrecision(6))],['302 cells',...w.map(x=>x.toPrecision(6))]])+'<p class="note">Spread is max/min − 1. Bar scale ends at 2/35. Live U = 6/155 throughout.</p>';
 }
 $('n').oninput=clock;clock();
+function occupancy(){
+ let n=+$('ticks').value;
+ $('tn').textContent=n;
+ let c=D.occupation.curves;
+ $('occupancy').innerHTML=tbl(['Clock','Active share ≈','Limit','Worst factor'],
+  [c.hit,c.idleReply].map((v,i)=>[i?'Idle reply':'Address hit',v.activeFloat[n].toPrecision(7),v.limit,v.sharpFactor]));
+}
+$('ticks').oninput=occupancy;occupancy();
+$('waitlist').innerHTML=tbl(['Process','First hit','Mean wait','Product − 1'],D.occupation.blocks.map((v,i)=>[D.laws[i].label,v.startHit,v.serviceWait,v.gap]));
 </script></html>

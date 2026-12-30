@@ -107,3 +107,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'Redraw.iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Redraw.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+bfe4ade74816f8d5e3b5e7e3a24b0161ac13fe8e8a3fba46c25eed5394dc0e1e  Wait.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Wait.olean Wait.lean
+'Wait.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.throughput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wait.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
