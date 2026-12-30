@@ -235,6 +235,15 @@ RankCount.zeros_xorL' :: c.length = m
 Release.alphabet_iff :: 
 Release.legal_const :: ObeliskChain.Release.Legal S R Q L ;; ObeliskChain.Release.Forced S R Q x y
 Release.message_exists_iff :: 
+ResetLifetime.U0_inj :: e < N ;; e' < N ;; ObeliskChain.ResetLifetime.U0 N b e = ObeliskChain.ResetLifetime.U0 N b' e'
+ResetLifetime.U0_maps :: e < N
+ResetLifetime.U0_sharp :: 
+ResetLifetime.U0_survives :: e < N
+ResetLifetime.count_below :: 
+ResetLifetime.filter_true_len :: 
+ResetLifetime.halving :: ∀ (b : Bool) (e : Nat), e < N → (U b e).snd < N ;; ∀ (b : Bool) (e : Nat) (b' : Bool) (e' : Nat), e < N → e' < N → U b e = U b' e' → b = b' ∧ e = e'
+ResetLifetime.lifetime :: ∀ (b : Bool) (e : Nat), e < N → (U b e).snd < N ;; ∀ (b : Bool) (e : Nat) (b' : Bool) (e' : Nat), e < N → e' < N → U b e = U b' e' → b = b' ∧ e = e'
+ResetLifetime.nodup_map_on :: l.Nodup ;; ∀ (x : A), x ∈ l → ∀ (y : A), y ∈ l → f x = f y → x = y
 SignedComm.comm_is_interaction :: 
 SignedComm.commute :: 
 SignedComm.f9_product :: 
