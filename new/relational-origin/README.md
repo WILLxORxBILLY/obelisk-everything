@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[15 · What arithmetic and direction does a crossing force?](REPORT-15.md)
+
 [13 · Can exterior relations carry an occurrence?](REPORT-13.md) · [14 · Exact recovery counts and precision](REPORT-14.md)
 
 [Open the exterior explorer](outside.html) · [Two routes](evidence/plate-1.svg) · [Exact counts](evidence/plate-2.svg) · [Checks](CHECKS.md)

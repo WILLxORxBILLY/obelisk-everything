@@ -167,3 +167,15 @@ All exit zero. [Strict Lean](evidence/strict-lean.txt) proves factorization thro
 [Native circuit](evidence/links-circuit.txt) runs 24 simultaneous three-call cases on the plane. Incoming links start at 0 or 3. A forward crossing selects the indicated pivot and adds three times that value to both other entries. The inverse sees only the current three bytes, compares them by subtraction with carry, and subtracts three times the minimum from the other entries. Only postconditions compare against supplied actors, origins and expected final links. All 13 judgments and their individual reversals pass. The generated file unrolls the three steps at width eight. The maximum entry on these trajectories is 147. This tests finite arithmetic on the indicated cases. The general decoder does not require a supplied duration.
 
 [Browser test](evidence/outside-ui.txt) checks all feasible rank-four triples against Python, all exact eight-call summary rows, all 84 precision settings for each viewport, the forward controls and inverse display, invalid inputs and witness transfer. The integer tab uses BigInt. The other tabs embed the enumeration output from check.py and recompute pair equality modulo the selected power of two. Open [outside.html](outside.html) offline. The two plates are standalone [SVG 1](evidence/plate-1.svg) and [SVG 2](evidence/plate-2.svg) with corresponding PNG renders. Their text bounds and layouts are checked before publication.
+
+## Local arithmetic and reversal · Report 15
+
+Use the same Lean 4.36.0 and Python 3.12.14 with a writable directory on LEAN_PATH.
+
+```sh
+lean -o "$LEAN_PATH/Local.olean" direction/Local.lean
+lean direction/Direction.lean
+python3 direction/enumerate.py
+```
+
+All exit zero. [Scalar Lean proof](evidence/local-lean.txt) starts with the four-slot identity, zero axes and two-sided inverses, proves commutation, the three operator identities, and builds addition, its laws, and the associative distributive product on one orbit covering all values. [Direction](evidence/direction-lean.txt) checks the return argument on the two nonpivot link values. The model translation, disconnected cover, pair of complete-effect witnesses, and interpretation of the assumptions are written proofs. Only the standard dependencies printed in the logs are used. No admissions. [Enumeration](evidence/laws.txt) covers every parity-compatible reversible update on four labelled values with fixed zero axes. The two zero specializations have no choices. Each of the nine other input pairs has four available permutations. It also checks the disconnected order-six example. [Tables](evidence/laws.json) are indexed by row-major argument pairs. Entries give the images of 0, 1, 2 and 3 in that order.
