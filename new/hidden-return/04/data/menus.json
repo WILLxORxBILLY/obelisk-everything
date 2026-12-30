@@ -1,0 +1,433 @@
+{
+ "absent": {
+  "edges": [
+   [
+    "a",
+    0,
+    2
+   ],
+   [
+    "a",
+    1,
+    3
+   ]
+  ],
+  "equivalence": false,
+  "minimum": {
+   "code": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "n": 2,
+   "perms": {
+    "a": [
+     0,
+     1
+    ]
+   },
+   "tags": [
+    {
+     "mark": 0
+    },
+    {
+     "mark": 1
+    }
+   ]
+  },
+  "overlap": [
+   [
+    true,
+    false,
+    true,
+    true
+   ],
+   [
+    false,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "mark": 0
+   },
+   {
+    "mark": 1
+   },
+   {},
+   {}
+  ]
+ },
+ "erased": {
+  "edges": [
+   [
+    "a",
+    0,
+    2
+   ],
+   [
+    "a",
+    1,
+    3
+   ]
+  ],
+  "equivalence": true,
+  "minimum": {
+   "code": [
+    0,
+    1,
+    0,
+    2
+   ],
+   "n": 3,
+   "perms": {
+    "a": [
+     0,
+     2,
+     1
+    ]
+   },
+   "tags": [
+    {
+     "mark": 0
+    },
+    {
+     "mark": 1
+    },
+    {
+     "mark": 0
+    }
+   ]
+  },
+  "overlap": [
+   [
+    true,
+    false,
+    true,
+    true
+   ],
+   [
+    false,
+    true,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true,
+    true
+   ],
+   [
+    true,
+    false,
+    true,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "mark": 0
+   },
+   {
+    "mark": 1
+   },
+   {
+    "mark": 0
+   },
+   {
+    "mark": 0
+   }
+  ]
+ },
+ "overlap": {
+  "edges": [],
+  "equivalence": false,
+  "minimum": {
+   "code": [
+    0,
+    0,
+    1
+   ],
+   "n": 2,
+   "perms": {},
+   "tags": [
+    {
+     "p": 0,
+     "r": 1
+    },
+    {
+     "p": 1,
+     "r": 1
+    }
+   ]
+  },
+  "overlap": [
+   [
+    true,
+    true,
+    false
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    true,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "p": 0,
+    "r": 1
+   },
+   {
+    "r": 1
+   },
+   {
+    "p": 1,
+    "r": 1
+   }
+  ]
+ },
+ "phase": {
+  "edges": [
+   [
+    "a",
+    0,
+    2
+   ],
+   [
+    "a",
+    1,
+    3
+   ]
+  ],
+  "equivalence": true,
+  "minimum": {
+   "code": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "perms": {
+    "a": [
+     2,
+     3,
+     0,
+     1
+    ]
+   },
+   "tags": [
+    {
+     "mark": 0,
+     "phase": 0
+    },
+    {
+     "mark": 1,
+     "phase": 0
+    },
+    {
+     "mark": 0,
+     "phase": 1
+    },
+    {
+     "mark": 0,
+     "phase": 1
+    }
+   ]
+  },
+  "overlap": [
+   [
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    true,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "mark": 0,
+    "phase": 0
+   },
+   {
+    "mark": 1,
+    "phase": 0
+   },
+   {
+    "mark": 0,
+    "phase": 1
+   },
+   {
+    "mark": 0,
+    "phase": 1
+   }
+  ]
+ },
+ "public": {
+  "edges": [],
+  "equivalence": true,
+  "minimum": {
+   "code": [
+    0,
+    1,
+    2
+   ],
+   "n": 3,
+   "perms": {},
+   "tags": [
+    {
+     "p": 0,
+     "r": 1
+    },
+    {
+     "p": "disabled",
+     "r": 1
+    },
+    {
+     "p": 1,
+     "r": 1
+    }
+   ]
+  },
+  "overlap": [
+   [
+    true,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    false
+   ],
+   [
+    false,
+    false,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "p": 0,
+    "r": 1
+   },
+   {
+    "p": "disabled",
+    "r": 1
+   },
+   {
+    "p": 1,
+    "r": 1
+   }
+  ]
+ },
+ "refusal": {
+  "edges": [
+   [
+    "a",
+    0,
+    2
+   ],
+   [
+    "a",
+    1,
+    3
+   ],
+   [
+    "a",
+    2,
+    2
+   ],
+   [
+    "a",
+    3,
+    3
+   ]
+  ],
+  "equivalence": true,
+  "minimum": null,
+  "overlap": [
+   [
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    true,
+    true
+   ]
+  ],
+  "tags": [
+   {
+    "mark": 0,
+    "phase": 0
+   },
+   {
+    "mark": 1,
+    "phase": 0
+   },
+   {
+    "mark": 0,
+    "phase": 1
+   },
+   {
+    "mark": 0,
+    "phase": 1
+   }
+  ]
+ }
+}

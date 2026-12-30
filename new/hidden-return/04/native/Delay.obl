@@ -1,0 +1,22 @@
+# Three stored comparison bits. One silent step maps xyz to yz(x xor y).
+model Delay { case 8 }
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read w = other(x,y)
+read t = other(y,z)
+read u = other(z,w)
+read v = other(w,t)
+read j = other(t,u)
+read k = other(u,v)
+read l = other(v,j)
+read zero = other(x,x)
+prove force(zero,0,other(j,x),0)
+prove force(zero,0,other(k,y),0)
+prove force(zero,0,other(l,z),0)
+prove covers([y,z,w],[x,y,z])
+refute covers(x,v)
+refute covers(x,y)
+prove covers(x,j)
+# Conditioning on two marks need not identify the hidden register.
+refute covers([x,v],y)

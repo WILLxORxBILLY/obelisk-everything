@@ -1,0 +1,22 @@
+# Live bit h, public phase p. Only phase zero may advance.
+# A supplied turn toggles p. This displayed comparison is reversible.
+model Doors { case 4 }
+read h = [0,1,0,1]
+read p = [0,0,1,1]
+read one = [1,1,1,1]
+read live = other(p,one)
+read mark = change(live,h)
+read nextP = other(p,one)
+read nextY = change(other(nextP,one),h)
+read validY = change(live,nextY)
+read back = other(nextP,one)
+prove force(live,1,nextP,1)
+prove force(live,1,nextY,0)
+prove covers([p,mark],[live,validY])
+refute covers([live,validY],mark)
+prove covers([live,validY,h],mark)
+prove force(one,1,other(p,back),0)
+# Missing forward edge at a sink vs a public refusal with a fixed state.
+read refuseP = other(p,live)
+prove force(one,1,refuseP,1)
+refute covers([refuseP,h],p)

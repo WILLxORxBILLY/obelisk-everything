@@ -1,0 +1,21 @@
+# Three probes, each read from the same pre-action state after a true undo.
+model Triangle { case 8 }
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read a = other(x,y)
+read b = other(y,z)
+read c = other(z,x)
+read ab = change(a,b)
+read loop = other(other(a,b),c)
+read zero = other(x,x)
+prove force(zero,0,loop,0)
+prove force(ab,1,c,0)
+prove force(c,1,ab,0)
+refute covers(x,a)
+prove covers([a,b],c)
+# An independent return command may instead toggle the held sign.
+read one = [1,1,1,1,1,1,1,1]
+read toggle = other(x,one)
+prove force(zero,0,other(x,toggle),1)
+prove covers(toggle,x)
