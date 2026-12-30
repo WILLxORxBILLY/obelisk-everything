@@ -11,6 +11,8 @@ it is proved for any number of sides and any run:
 - two of one group meet: the reply is forced (inside_forced);
 - so along any run of such steps, from any start of groups that share no side, the full table is exactly the one the short
   record gives, with no rescaling (run_table).
+- from any table, once every side has asked itself one time, every side is a group of one: the table is the record of
+  groups of one, times a number no side's answer changes (all_asked).
 The amounts, the steps and the record are those of group_checks.py: the amount of a group is the first part of its number
 turned back by the hands of its yes members, (p, q, -p, -q); E of step 19 is minus the quarter turn J here, so E E = J J. GroupsAll.lean uses the mirror convention (amount
 Re(Z E^k)): a group's number there is the conjugate of its number here. Two remarks: a group that a leaving leaves with no
@@ -309,9 +311,55 @@ theorem run_table {R : List Grp} {f : Cs → Int} (hr : Run R f) : f = tab R ∧
     · rcases List.mem_cons.1 e with e | e
       · subst e; exact hh' G (by simp) p (List.mem_of_mem_erase hpK)
       · exact hh' K (by simp [e]) p hpK
+/-! Step 28: "once every side has asked itself one time, every side is a group of one". -/
+/-- Sides 0 .. m - 1 ask themselves, each along its own direction ws i, in turn -/
+def allAsk (ws : Nat → C) : Nat → (Cs → Int) → (Cs → Int)
+  | 0, f => f
+  | m + 1, f => ownT m (ws m) (allAsk ws m f)
+/-- What is left besides the sides' own amounts -/
+def rest (ws : Nat → C) : Nat → (Cs → Int) → Cs → Int
+  | 0, f, x => f x
+  | m + 1, f, x => (ws m).re * rest ws m f (upd x m false) + (ws m).im * rest ws m f (upd x m true)
+/-- The record of groups of one: side i alone, hand +, number ws i -/
+def singles (ws : Nat → C) : Nat → List Grp
+  | 0 => []
+  | m + 1 => ⟨[(m, 1)], ws m⟩ :: singles ws m
+theorem fac_single (i : Nat) (w : C) (x : Cs) : fac ⟨[(i, 1)], w⟩ x = if x i then w.im else w.re := by
+  simp only [fac, ph, amp]; cases x i <;> simp [bit, epow, mul]
+theorem upd_comm (x : Cs) (i j : Nat) (b c : Bool) (h : i ≠ j) : upd (upd x i b) j c = upd (upd x j c) i b := by
+  funext k; simp only [upd]; by_cases h1 : k = j <;> by_cases h2 : k = i <;> simp_all
+theorem singles_upd (ws : Nat → C) : ∀ m (x : Cs) (i : Nat) (b : Bool), m ≤ i → tab (singles ws m) (upd x i b) = tab (singles ws m) x
+  | 0, _, _, _, _ => rfl
+  | m + 1, x, i, b, h => by
+    simp only [singles, tab, List.map_cons, prodL, fac_single] at *
+    have := singles_upd ws m x i b (by omega)
+    simp only [tab] at this
+    rw [this, upd_other x i m b (by omega)]
+theorem rest_upd (ws : Nat → C) (f : Cs → Int) : ∀ m (x : Cs) (i : Nat) (b : Bool), i < m → rest ws m f (upd x i b) = rest ws m f x
+  | 0, _, _, _, h => absurd h (by omega)
+  | m + 1, x, i, b, h => by
+    simp only [rest]
+    by_cases e : i = m
+    · subst e; rw [upd_upd, upd_upd]
+    · rw [upd_comm x i m b false e, upd_comm x i m b true e, rest_upd ws f m _ i b (by omega), rest_upd ws f m _ i b (by omega)]
+/-- **Once every side has asked itself, every side is a group of one** (all_asked): from any table of n sides, after each side
+asks itself once along any direction, the table is the record of n groups of one, each with its direction as its number, times
+a number that no side's answer changes -/
+theorem all_asked (ws : Nat → C) (f : Cs → Int) : ∀ m (x : Cs),
+    allAsk ws m f x = tab (singles ws m) x * rest ws m f x ∧ ∀ i b, i < m → rest ws m f (upd x i b) = rest ws m f x
+  | 0, x => ⟨by simp [allAsk, singles, tab, prodL, rest], fun i b h => absurd h (by omega)⟩
+  | m + 1, x => by
+    refine ⟨?_, fun i b h => rest_upd ws f (m + 1) x i b h⟩
+    simp only [allAsk, ownT]
+    rw [(all_asked ws f m (upd x m false)).1, (all_asked ws f m (upd x m true)).1,
+      singles_upd ws m x m false (Nat.le_refl m), singles_upd ws m x m true (Nat.le_refl m)]
+    simp only [singles, tab, List.map_cons, prodL, fac_single, rest]
+    generalize prodL (List.map (fun G => fac G x) (singles ws m)) = T
+    grind
 end GroupRun
 #print axioms GroupRun.turn_group
 #print axioms GroupRun.meet_step
 #print axioms GroupRun.leave_step
 #print axioms GroupRun.inside_forced
 #print axioms GroupRun.run_table
+#print axioms GroupRun.all_asked

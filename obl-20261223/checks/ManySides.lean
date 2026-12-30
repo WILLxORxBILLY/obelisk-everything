@@ -13,6 +13,8 @@ proved:
   for 3 to 7 sides (step_checks.py). Each state stays nonzero as long as each direction is nonzero (leave_weight).
 - Step 25, three wires (five_axes_other): Obl.lean's five axes on three wires, used by its five_axes, are questions and every
   two are other. Before, five_axes did not check this.
+- Step 22, copying (copy_forced): a forced answer on one wire, copied by `other` onto each of any number of blank wires,
+  leaves every wire forced at it.
 two_of_port is stated for the first two wires; the port's amount depends only on whether all wires agree, so it is the same
 for any two (by its definition, not a separate theorem). -/
 set_option autoImplicit false
@@ -251,6 +253,53 @@ theorem five_axes_other (f : Three) :
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> funext a b c <;>
     cases a <;> cases b <;> cases c <;> simp [A1, A2, A3, A4, A5, E1', E2', E3', neg]
 end FiveAxes
+namespace Copy
+/-! Step 22: a forced answer is copied by `other` onto blank wires. A case is the answers of all wires (Nat → Bool). -/
+abbrev Cs := Nat → Bool
+def upd (x : Cs) (i : Nat) (b : Bool) : Cs := fun k => if k = i then b else x k
+/-- `other` from wire 0 onto wire k: wire k's answer becomes its own with wire 0's -/
+def otherOnto (k : Nat) (f : Cs → Int) (x : Cs) : Int := f (upd x k (xor (x k) (x 0)))
+open Classical in
+/-- Wire 0 forced at r with amount c, wires 1 .. m copies of it, wires m + 1 .. n blank (no) -/
+noncomputable def stage (c : Int) (r : Bool) (n m : Nat) (x : Cs) : Int :=
+  if x 0 = r ∧ (∀ k, 1 ≤ k → k ≤ m → x k = r) ∧ (∀ k, m < k → k ≤ n → x k = false) then c else 0
+/-- The copies, wire by wire -/
+def copies (n : Nat) : Nat → (Cs → Int) → (Cs → Int)
+  | 0, f => f
+  | m + 1, f => otherOnto (m + 1) (copies n m f)
+/-- **A forced answer is copied to any number of wires** (copy_forced): wire 0 forced at r, n blank wires; `other` from wire 0
+onto each in turn leaves every wire forced at r -/
+theorem copy_forced (c : Int) (r : Bool) (n : Nat) : ∀ m, m ≤ n → copies n m (stage c r n 0) = stage c r n m
+  | 0, _ => rfl
+  | m + 1, hm => by
+    funext x
+    simp only [copies]; rw [copy_forced c r n m (by omega)]
+    unfold otherOnto stage
+    generalize hy : upd x (m + 1) (xor (x (m + 1)) (x 0)) = y
+    have y0 : y 0 = x 0 := by rw [← hy]; simp [upd]
+    have yk : ∀ k, k ≠ m + 1 → y k = x k := fun k hk => by rw [← hy]; simp [upd, hk]
+    have ym : y (m + 1) = xor (x (m + 1)) (x 0) := by rw [← hy]; simp [upd]
+    have key : (y 0 = r ∧ (∀ k, 1 ≤ k → k ≤ m → y k = r) ∧ (∀ k, m < k → k ≤ n → y k = false)) ↔
+        (x 0 = r ∧ (∀ k, 1 ≤ k → k ≤ m + 1 → x k = r) ∧ (∀ k, m + 1 < k → k ≤ n → x k = false)) := by
+      rw [y0]
+      constructor
+      · intro ⟨h0, h1, h2⟩
+        refine ⟨h0, fun k hk1 hk2 => ?_, fun k hk1 hk2 => ?_⟩
+        · by_cases e : k = m + 1
+          · subst e; have := h2 (m + 1) (by omega) (by omega); rw [ym, h0] at this
+            revert this; cases x (m + 1) <;> cases r <;> simp
+          · have := h1 k hk1 (by omega); rwa [yk k e] at this
+        · have := h2 k (by omega) hk2; rwa [yk k (by omega)] at this
+      · intro ⟨h0, h1, h2⟩
+        refine ⟨h0, fun k hk1 hk2 => ?_, fun k hk1 hk2 => ?_⟩
+        · rw [yk k (by omega)]; exact h1 k hk1 (by omega)
+        · by_cases e : k = m + 1
+          · subst e; rw [ym, h0, h1 (m + 1) (by omega) (Nat.le_refl _)]; cases r <;> rfl
+          · rw [yk k e]; exact h2 k (by omega) hk2
+    by_cases hq : x 0 = r ∧ (∀ k, 1 ≤ k → k ≤ m + 1 → x k = r) ∧ (∀ k, m + 1 < k → k ≤ n → x k = false)
+    · rw [if_pos (key.2 hq), if_pos hq]
+    · rw [if_neg (fun h => hq (key.1 h)), if_neg hq]
+end Copy
 #print axioms PortN.two_of_port
 #print axioms Steps.agreed_forced
 #print axioms Steps.leave_agreed
@@ -260,3 +309,4 @@ end FiveAxes
 #print axioms Sphere4.axes_other
 #print axioms Sphere4.sphere4
 #print axioms FiveAxes.five_axes_other
+#print axioms Copy.copy_forced

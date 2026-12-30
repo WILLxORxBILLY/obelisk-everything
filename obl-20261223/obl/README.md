@@ -589,6 +589,14 @@ Step 12 assumed that the state fixes the next act ("`put` is a function of S"); 
 
 This moves the assumption; it does not remove it. That the act is a function of the trace at all is A2. What the register leaves to a formulation (F12) is the need that picks the act: "Which port next" above shows that the need, once given, picks the port.
 
+## The two fields, for any number of pairs
+
+Step 30 found the two fields for one pair: x X + z Z + e E squares to x² + z² − e², and its sign says the field. `../checks/Fields.lean` (5 theorems; `../checks/fields_checks.py`) does it for any number of pairs, from the sign rules of `word` alone.
+
+- **The square law** (`square_law`). A combination of charges, every two other, squares to a plain number: the sum of the squares of the amounts, with a minus for each turn.
+- **The three fields** (`fields`). Below zero, no direction is kept. At zero, every kept direction is sent to nothing. Above zero, with a root r, every table is a part turned by r plus a part turned by −r, and every kept direction is one of these. (With whole numbers, the root must be whole, as in step 30.)
+- **The ends are the two fields** (`ends_other`, `end_own`, `ends_square`). On real tables over n wires, the 2n ends, as words by `50-Pairing`'s dictionary, are every two other; an exterior end is a question and an interior end a turn. So a combination of the ends squares to the exterior amounts squared less the interior amounts squared.
+
 ## Step 22's port, from step 29's ends
 
 Step 22's port is one free answer on many wires: every two wires agree, and X on all wires is forced. Step 29's ports are ends. `../checks/PortRing.lean` (8 theorems, for any number of wires; `../checks/ring_checks.py`) shows how the one comes from the other.
@@ -609,7 +617,7 @@ Every result named in steps 19 to 28 of DERIVATION.md is a Lean theorem (`../che
 - **Which questions of side 3 unlink sides 1 and 2** (`../checks/Unlink.lean`, step 21), over any ordered field, so for real directions: with T above zero and a square root of T at hand, exactly two directions, not along each other (`two_unlink`; with whole-number directions this needs T to be a square); with T zero, exactly one, or all when the link's form is zero (`one_unlinks`, `all_unlink`); with T below zero, none (`none_unlinks`). Before, the count for T ≥ 0 was left as the algebra of one quadratic.
 - **Leaving one by one, for any number of sides** (`leave_one_by_one`, step 27). From the state made of `change`, any number of sides leave, at any places, each asking itself along any direction. On every two that remain, "both together" is still forced, to −1. The reason: the state stays the sign of `change` times a number fixed by the parity of the yes answers (`leave_agreed`), and on every such state "both together" is forced (`agreed_forced`). Before, checked for 3 to 7 sides. The state stays nonzero as long as each direction is nonzero (`leave_weight`).
 
-Left in steps 19 to 28, not proved: the readings (sovereign, private, no common clock; step 24 is read from steps 20 to 23); the search results of step 26 named above; that a forced answer can be copied to any number of wires (step 22; one wire at a time is `message`); and that once every side has asked itself one time every side is a group of one (step 28). Adjacent, named only to place it: this is known mathematics of real two-answer states. Twice the link, without its sign, is the concurrence; T is Cayley's hyperdeterminant (four times its size, over the square of the whole, is the three-tangle, which is never below zero); the sphere is Bloch's; step 23 is teleportation and entanglement swapping; `no_copy` is the case of no-cloning by `other` onto a blank wire; the four-wire sphere is the eight-square identity; and the stop at four wires matches Hurwitz's theorem.
+Left in steps 19 to 28, not proved: the readings (sovereign, private, no common clock; step 24 is read from steps 20 to 23); the search results of step 26 named above. (Also proved since the audit: a forced answer is copied to any number of wires, `copy_forced`; and once every side has asked itself one time, every side is a group of one, `all_asked`.) Adjacent, named only to place it: this is known mathematics of real two-answer states. Twice the link, without its sign, is the concurrence; T is Cayley's hyperdeterminant (four times its size, over the square of the whole, is the three-tangle, which is never below zero); the sphere is Bloch's; step 23 is teleportation and entanglement swapping; `no_copy` is the case of no-cloning by `other` onto a blank wire; the four-wire sphere is the eight-square identity; and the stop at four wires matches Hurwitz's theorem.
 
 ## What could not be written in .obl
 
