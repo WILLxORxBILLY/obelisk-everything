@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[December 21 Beal thread](beal/README.md)** [Exact F18 attainment](beal/Proof.md) · [Sharp count budget](beal/Budget.md) · [Certificates](beal/Experiment.md)
+**[December 21 Beal thread](beal/README.md)** [Exact F18 attainment](beal/Proof.md) · [Sharp count budget](beal/Budget.md) · [Certificates](beal/Experiment.md) · [Selection and memory](beal/Memory.md) · [Quarter turn](beal/predictive/README.md)
 
 **[Can inputs be distinguished from products?](lineage/README.md)** [Derivation, handoff and actual origin](lineage/Interface.md) · [Unavoidable supplies](lineage/Supply.md) · [Complete reversals and memory](lineage/Masks.md) · [Rigid endpoints](lineage/Rigid.md) · [Native case](lineage/Interface.obl) · [Lean](lineage/Interface.lean)
 
