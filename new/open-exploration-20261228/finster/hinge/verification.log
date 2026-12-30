@@ -1,0 +1,142 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+record / check
+90 laws, one-slot rank 24, two-slot rank 85, 5-dimensional nullspace
+Record.obl 5 passed and individually reversed
+256 native turns × 5 comparison probes
+Direct moments and retained-history decomposition passed
+Eight orbital probabilities on six eigenvalues and open-box signs passed
+16 selector duals, 8 simultaneous coefficient corners, strict price separation
+Both compression regimes attained through three calls. Convex mixing at 13/18 gives the third.
+Full map walk: 720 products, exact rank 9. Same map law and different empty probabilities and shared-count tests.
+Across the coefficient box, equal map law leaves a strict shared-count price difference.
+Original cutoff four: four selector vertices, sharp extrema at all eight corners. Extended mean request gap verified.
+record / replay
+8190 ternary assignments filtered. One, two and three slot ranks 24, 85, 90.
+All 90 trajectories to length 10, common six-root recurrence for all lengths.
+3 x 41,472 oriented spanning trees. Exact pair minima 66, 69, 64.
+Seven conditional histories verified from direct low-low and low-zero counts.
+All 16 duals substituted to 17 and tails bounded from 18. Price ranges disjoint.
+Independent conjugacy-class proof: recurrence degree 9, both selectors verified through the full map distribution.
+All eight signed differences checked by direct count summation.
+Four original selector laws and short-range order verified directly. Mean call gap verified.
+width / check
+minimum from [8, -18, 1] multiplicity 20
+W graph rank 120 nonzero eigenvalues > 2/5
+minimum from [16, -24, 1] multiplicity 3
+W single rank 15 nonzero eigenvalues > 3/5
+minimum from [144, -56, 1] multiplicity 3
+D graph rank 210 nonzero eigenvalues > 4/5
+minimum from [324, -84, 1] multiplicity 3
+D single rank 15 nonzero eigenvalues > 13/10
+contact stress, Taylor, cloud, outside and transport reserves checked
+projection through unbounded interval, contact probabilities and Clifford corrections checked
+40 deleted opposite pairs, cap cover powers, overlap and uncovered probability checked
+width / replay
+W graph 300 matched integral characteristic polynomial and identified least positive factor
+W single 30 matched integral characteristic polynomial and identified least positive factor
+D graph 480 matched integral characteristic polynomial and identified least positive factor
+D single 30 matched integral characteristic polynomial and identified least positive factor
+all 80 ordered deletions verified, exact conditional first and second moments and overlap
+diagonal concentration, coverage, local and transport integer reserves verified
+split / check
+16 commuting-split Walsh blocks, 96 exact positive leading minors, 48 directed low-low edges.
+Scalar enclosures for spectral ratios, block Schur loss, hinge weights and conditional errors passed.
+split / replay
+order 0 characteristic polynomial (3*t**2 - 56*t + 48)**3/27
+order 1 characteristic polynomial (15*t**2 - 392*t + 384)**3/3375
+order 2 characteristic polynomial (5*t**2 - 224*t + 432)*(5*t**2 - 112*t + 108)**2/125
+96 exterior-algebra minors match. Sharp spectral minimum exceeds 9/10. Contact error and averaging reserve passed.
+wide / check
+89 positive rectangular arrays, 44529 rational Bernstein signs. No open cells.
+Both orientations via symmetric sectors. Minimum positive coefficient >= 4828586 e-12.
+i 213920944729/1250135003645 a 1250135003645/518107029458
+i 285917056729/1250135003645 a 1250135003645/482108973458
+wide / fixture
+Modes.obl 16 passed and individually reversed
+B3/V 16/875 exact price gain 45 rho/32
+-3/5 -2 8
+-3/5 0 64
+-3/5 2 8
+1/5 -2 48
+1/5 0 64
+1/5 2 48
+1 -2 8
+1 2 8
+wide / replay
+endpoint -1 i = 213920944729/1250135003645 a = 1250135003645/518107029458
+endpoint 1 i = 285917056729/1250135003645 a = 1250135003645/482108973458
+hinge 1 arrays, floor scaled by 10^12 26808633
+one 1 arrays, floor scaled by 10^12 13957313
+slope 1 arrays, floor scaled by 10^12 1641266661423
+Hlo 1 arrays, floor scaled by 10^12 83619722640
+Hhi 1 arrays, floor scaled by 10^12 86362955231
+Zlo 1 arrays, floor scaled by 10^12 20081267743
+Zhi 1 arrays, floor scaled by 10^12 24546173681
+angle 1 arrays, floor scaled by 10^12 11292275316
+positive 1 arrays, floor scaled by 10^12 4452088630
+F1 1 arrays, floor scaled by 10^12 7788844819
+Fl 1 arrays, floor scaled by 10^12 102818732696
+Fneg 2 arrays, floor scaled by 10^12 84245723339
+cap 3 arrays, floor scaled by 10^12 44621400613
+far 4 arrays, floor scaled by 10^12 97506965057
+square-a 7 arrays, floor scaled by 10^12 3231949839
+square-b 7 arrays, floor scaled by 10^12 29160118
+curvature 5 arrays, floor scaled by 10^12 23579474685
+tangent-1 1 arrays, floor scaled by 10^12 4828586
+derivative-1 1 arrays, floor scaled by 10^12 641378287
+tangent1 1 arrays, floor scaled by 10^12 5269728
+derivative1 1 arrays, floor scaled by 10^12 329491186
+transition 4 arrays, floor scaled by 10^12 582604733
+base-470 4 arrays, floor scaled by 10^12 14909077758
+spread-470 4 arrays, floor scaled by 10^12 35397875115
+growth-470 3 arrays, floor scaled by 10^12 1393891686555
+base-300 4 arrays, floor scaled by 10^12 97648507867
+spread-300 4 arrays, floor scaled by 10^12 57132656068
+growth-300 3 arrays, floor scaled by 10^12 1275273314204
+base-150 4 arrays, floor scaled by 10^12 147568054155
+spread-150 4 arrays, floor scaled by 10^12 101793889113
+growth-150 3 arrays, floor scaled by 10^12 1261035255930
+base0 3 arrays, floor scaled by 10^12 6560467308
+spread0 3 arrays, floor scaled by 10^12 6560467308
+growth0 3 arrays, floor scaled by 10^12 1337228255774
+PASS ledger.csv 89 arrays, 44529 positive controls. All exact scaled lower floors match.
+PSD pivots, omitted moving endpoints, sector poles and double contact checked.
+orbit / check
+16 vertices, 80 edges, 40 other pairs. 10 octets, external incidences and ranks verified.
+16 slack numerator 42*y**2 + 705*y/2
+10 slack numerator 2254*y**2/5 + 1844*y
+A 3276829490739210368405/1310700339015673088162
+V 9895391891005474077832458978260484096/429504460455127710782118739826298232889761
+Pi -19790467122661926016560254178631483392/2147522302275638553910593699131491164448805
+tube margin -64318463994790470810387664469245722624/10737611511378192769552968495657455822244025
+price gain 17265726013385737753561472684618388480/429483844673950091233616554882133456134561
+orbit / replay
+possible exceptional sets by hub count [(0, 1), (1, 16), (2, 40)]
+two thresholds, exact boost countertest and conditional split reserves passed
+capacity / check
+rational ten points, relaxed comparison only. Upper 20349813258595807/21648643200000000 below 94001/100000
+same certificate rejected at the actual crossing
+nonsemisimple product at 3, relaxed comparison only. Upper 37040001/4000000 below 926001/100000
+inactive coordinate test 1628/607 [407/607, 200/607, 0]
+exact completed square for all sign amplitudes and all weights
+Jordan control also rejected at the crossing
+capacity / replay
+Clifford normal-metric and nilpotent budgets passed. True controlled minima 260477606939/277102632960 463/50
+81 lists, 1215 face tests and clipped quadratic agree
+Both boundary capacities equal 50/47
+sign law optimum across all masses at rho=1/40 8409223/8627650 minimizing scalar 1814337/8409223
+lean -j1 record/Record.lean
+exit 0 and 11 axiom reports match
+lean -j1 width/Width.lean
+exit 0 and 12 axiom reports match
+lean -j1 split/Split.lean
+exit 0 and 10 axiom reports match
+lean -j1 wide/Hinge.lean
+exit 0 and 4 axiom reports match
+lean -j1 orbit/Orbit.lean
+exit 0 and 6 axiom reports match
+lean -j1 capacity/Capacity.lean
+exit 0 and 5 axiom reports match
+PASS Reports 50–55, two readers of finite certificates, native comparisons, Lean scalar controls.
