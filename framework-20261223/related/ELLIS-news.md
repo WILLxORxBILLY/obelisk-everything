@@ -1,7 +1,8 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`b0f10840…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_news_2.pl`) were run here on `78c4f89e…`; the result matches. It was written at Billy's "Force the news". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`727c9bd4…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_news_row.pl`) were run here on `b0f10840…`; the result matches. It was written at Billy's "Force the news". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisNews.lean` (the report's `News.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/fortythird/` holds `N1_undo.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core. It is about the register's turn only.
+- Also saved: `checks/EllisRow.lean` (sha256 `fd94dfd8…`; Mathlib, standard axioms, compiles here), the session's own proof of two claims of step 170 of the Pusey session (`turn_is_swap`, `wave`) and of a limit (`one_mark`: swaps only carry marks).
 - Programs: `checks/ellis/computed/order.lean` and `travel.lean` (read first) are saved.
 - Notes from the framework session: "the same act twice leads back" is a demand taken over from the turn (F18), the session's choice; the waiting order is supplied, as the report says; `one_wave` needs a net of two colours. Whether any of it enters the chain is Billy's decision.
 
@@ -37,6 +38,8 @@ At a place p, let M be the mean of F over its neighbours (with the matter at p).
 - **Something is kept.** There is a store that sees F and that no act changes.
 
 Then the new F is 2M − F, and nothing else. [Lean: `kept_forces`; that such a store is there: `kept`] So the same act twice leads back. [Lean: `twice`] The register's own act does that too: turn y by x twice, and y is as before (F18). [.obl: N1] But it has another reason for it: there 1 + 1 = 0. So the turn is a likeness here, and not the ground. F is thrown over to the other side of the mean.
+
+**On a row the likeness is more than that** (found in the Pusey session, its step 170, and proved here again). Let the items be pairs of places. Then the turn by a pair swaps the two places in every meaning, and does nothing else. [Lean: `turn_is_swap` in `Row.lean`] Let neighbours on a row swap, beat by beat, first with the one side and then with the other. Then what stands at the places obeys: new F = the two neighbours less the old F. [Lean: `wave`] That is the act above, with the minus, from the bare register's own turn. What is supplied is which pairs turn at which beat. **It ends there:** the turn only carries things from place to place, and never spreads one mark over two. [Lean: `one_mark`] So in three directions it gives no wave that goes out evenly, and no pull that falls off.
 
 - It stands still just where the rule of `FALL.md` holds. [Lean: `still`] So the fall-off at rest is the same as there.
 - Acts at places that are not linked can change their order. [Lean: `swap`]

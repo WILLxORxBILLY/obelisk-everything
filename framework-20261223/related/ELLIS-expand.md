@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`a546d9bc…`), after `checks/ellis/computed/fix_expand.pl` (read first) was run here on `ea9df0e3…`; the result matches. It was written at Billy's "Force the expansion". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`2ca9e459…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_expand_2.pl`) were run here on `a546d9bc…`; the result matches. It was written at Billy's "Force the expansion". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisExpand.lean` (the report's `Expand.lean`; Mathlib v4.15.0, stands alone). It is the second version (`c081b89e…`), made here from `fe800dbd…` by `checks/ellis/computed/fix_expand_lean.pl` (read first); it adds `no_rest_at_all` (no closed net with matter rests, whatever its shape). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `friedmann` takes the gap of a fine curved space as given, as the report says.
 - `.obl`: `checks/ellis/obl/fortyseventh/` holds `G1_ring_of_four.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 8 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/blocks.lean` (read first) was run here with 100 ticks per length: the angle from the corners equals the formula; 600 cells with matter in the middle give 0.228, 0.333, 0.647 at sizes 0.95, 0.9, 0.7 (Friedmann 0.229, 0.333, 0.655); smallest sizes 0.68, 0.53, 0.18 (middle) and 1.0, 0.989, 0.274 (places) for 5, 16, 600 cells. These agree with the report's table to within the tick resolution; the 400-tick run was not repeated here.
@@ -26,7 +26,7 @@ Here pulls need not be weak, and ticks count with the opposite sign, as `TICK.md
 3. **Run tick by tick from area × gap alone, 600 cells keep to that law** within 1 percent near the largest size, and 3 percent at half of it. [Program]
 4. **Light arrives stretched by just the factor by which space has grown.** [Lean: `stretched`] So line 5 follows from line 6, given a start.
 5. **The sixteen cells of run 13 are too few.** They hardly can change their size. [Lean: `smallest`; Program]
-6. **Such growth always slows down.** [Lean: `slows`] **Nature's speeds up.** So something is missing.
+6. **Such growth always slows down.** [Lean: `slows`] **Nature's speeds up.** So something is missing. (`EMPTY.md`: what empty cells hold. Nothing forces that it is nothing.)
 
 ---
 
@@ -116,7 +116,7 @@ This is what line 5 asks for. Two things are used. Ticks are counted by each clo
 
 ## 9. The next reduction
 
-In `RATIO.md` I asked that flat space holds nothing. That is why growth can only slow down. But the silent cut does not ask for it: a store that goes with the content of each cell passes the cut as well. In nature empty space does hold something. **So the question to force is: does an empty cell hold something?**
+In `RATIO.md` I asked that flat space holds nothing. That is why growth can only slow down. But the silent cut does not ask for it: a store that goes with the content of each cell passes the cut as well. In nature empty space does hold something. **So the question to force is: does an empty cell hold something?** (`EMPTY.md`: it may, and only by its content. How much is not forced. Then space can rest, and growth can speed up.)
 
 ## 10. How it was checked
 
