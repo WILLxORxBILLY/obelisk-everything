@@ -7,7 +7,10 @@ reads as 0, where φ reads the fusion of all ends as 1.
   charge (nondegT).
 - So every half extends (every_half_extends): of the cutting charge o and o with the fusion of all ends, one is a question;
   asking it in F gives a full state of questions of the other kind whose even half is the half.
-With other_kind_by_even, the states of the other kind over F are one to one with its halves. Ports.lean and Pairing.lean
+- A full state on 2 N ends holds exactly N independent charges (full_count_ends), as on wires (Counts.lean).
+- So the halves are counted (halves_count): every additive reading of F is fixed by its values on those N charges, every list
+  of values gives one, and exactly 2^(N-1) of the lists read the fusion of all ends as 1 (half_of_values).
+With other_kind_by_even, the states of the other kind over F are one to one with its halves: exactly 2^(N-1) of them. Ports.lean and Pairing.lean
 are copied here whole, since checks are compiled one file at a time. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
@@ -385,6 +388,37 @@ theorem private_is {gA gB as bs rA rB : List V} (h : Run W gA gB as bs rA rB) (x
     have z := bior_zero W as bs m i3 hm (fun q hq => by
       have := hs q (i5 q hq); rw [W.B_add, i2 π hπ q (i5 q hq)] at this; simpa using this)
     rw [z, W.zero_add]; exact hπ
+theorem bior_symm : ∀ (P Q : List V), bior W P Q → bior W Q P
+  | [], [], _ => trivial
+  | a :: P, b :: Q, h => ⟨by rw [W.B_symm]; exact h.1, fun y hy => by rw [W.B_symm]; exact h.2.2.1 y hy,
+      fun x hx => by rw [W.B_symm]; exact h.2.1 x hx, bior_symm P Q h.2.2.2⟩
+  | [], _ :: _, h => absurd h (by simp [bior])
+  | _ :: _, [], h => absurd h (by simp [bior])
+/-- Two sums that every partner reads alike are the same sum -/
+theorem bior_read (P Q : List V) (h : bior W P Q) (m m' : List Bool) (hm : m.length = P.length) (hm' : m'.length = P.length)
+    (e : ∀ q, q ∈ Q → W.B (sumM W P m) q = W.B (sumM W P m') q) : m = m' := by
+  have hx := sumM_xor W P m m' hm hm'
+  have z := bior_zero W P Q (List.zipWith xor m m') h (by simp [hm, hm']) (fun q hq => by
+    rw [← hx, W.B_add, e q hq]; simp)
+  rw [← hx] at z
+  have : sumM W P m = sumM W P m' := by
+    have := congrArg (W.add (sumM W P m')) z
+    rwa [← W.assoc, W.comm (sumM W P m') (sumM W P m), W.assoc, W.add_self, add_zero, add_zero] at this
+  exact bior_inj W P Q m m' h hm hm' this
+theorem sumM_append : ∀ (L1 L2 : List V) (m1 m2 : List Bool), m1.length = L1.length →
+    sumM W (L1 ++ L2) (m1 ++ m2) = W.add (sumM W L1 m1) (sumM W L2 m2)
+  | [], L2, [], m2, _ => by simp [sumM, W.zero_add]
+  | a :: L1, L2, c :: m1, m2, h => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h
+    have ih := sumM_append L1 L2 m1 m2 h
+    cases c
+    · simp only [List.cons_append, sumM_f, ih]
+    · simp only [List.cons_append, sumM_t, ih, W.assoc]
+  | [], _, _ :: _, _, h => by simp at h
+  | _ :: _, _, [], _, h => by simp at h
+theorem span_append (L1 L2 : List V) {x y : V} (hx : span W L1 x) (hy : span W L2 y) : span W (L1 ++ L2) (W.add x y) := by
+  obtain ⟨m1, h1, rfl⟩ := hx; obtain ⟨m2, h2, rfl⟩ := hy
+  exact ⟨m1 ++ m2, by simp [h1, h2], (sumM_append W L1 L2 m1 m2 h1).symm⟩
 end Ports
 namespace Pairing
 /-! Step 31's law over any form: charges that add (fusion), with `other` (B) additive and symmetric. A state is a set of
@@ -1132,9 +1166,236 @@ theorem every_half_extends (N : Nat) (F : E → Prop) (hF : full (endsT (2 * N))
       rw [← e, hx, Fev a ha, po'] at k; exact absurd k (by decide)
   · left; refine ⟨h1, ?_⟩
     show tB _ x o' = false; rw [tB_symm, reads x hx, hoF x h1, h2]
+theorem allE_length : ∀ P, (allE P).length = 2 ^ P
+  | 0 => rfl
+  | P + 1 => by simp only [allE, List.length_append, List.length_map, allE_length P]; rw [Nat.pow_succ]; omega
+theorem allE_nodup : ∀ P, (allE P).Nodup
+  | 0 => by simp [allE]
+  | P + 1 => by
+    simp only [allE]
+    have hs : ∀ x, x ∈ allE P → x P = false := fun x hx => allE_supp P x hx P (Nat.le_refl P)
+    refine List.nodup_append.2 ⟨allE_nodup P, Ports.nodup_map_of_inj _ _ (allE_nodup P) (fun x hx y hy e => ?_), ?_⟩
+    · funext i
+      have := congrFun e i; simp only [setb] at this
+      by_cases h : i = P
+      · subst h; rw [hs x hx, hs y hy]
+      · rwa [if_neg h, if_neg h] at this
+    · intro x hx y hy e; subst e
+      obtain ⟨z, _, rfl⟩ := List.mem_map.1 hy
+      have := hs _ hx; simp [setb] at this
+/-- **A full state on 2 N ends holds exactly N independent charges** (full_count_ends) -/
+theorem full_count_ends (N : Nat) (F : E → Prop) (hF : full (endsT (2 * N)) (supp (2 * N)) F) :
+    ∃ as : List E, as.length = N ∧ (∀ x, F x ↔ Ports.span (endsP (2 * N)) as x) ∧
+      ∀ m m', m.length = N → m'.length = N → Ports.sumM (endsP (2 * N)) as m = Ports.sumM (endsP (2 * N)) as m' → m = m' := by
+  let W := endsP (2 * N)
+  have hFs : ∀ x, F x → supp (2 * N) x := hF.1
+  have hFF : ∀ x y, F x → F y → tB (2 * N) x y = false := fun x y hx hy => silent (endsT (2 * N)) _ hF hx hy
+  have hzero : F (fun _ => false) := full_zero (endsT (2 * N)) _ (supp_zero _) hF
+  have hFadd : ∀ x y, F x → F y → F (eAdd x y) := fun x y hx hy => full_add (W := endsT (2 * N)) (supp_add _) hF hx hy
+  have memF : ∀ x, x ∈ gl (2 * N) F ↔ (x ∈ allE (2 * N) ∧ F x) := fun x => by simp [gl]
+  have spanF : ∀ x, Ports.span W (gl (2 * N) F) x ↔ F x := by
+    intro x; constructor
+    · intro ⟨m, _, e⟩; subst e
+      have : ∀ (L : List E) (m : List Bool), (∀ y, y ∈ L → F y) → F (Ports.sumM W L m) := by
+        intro L; induction L with
+        | nil => intro m _; cases m <;> exact hzero
+        | cons a L ih =>
+          intro m hL; cases m with
+          | nil => exact hzero
+          | cons c m =>
+            have := ih m (fun y hy => hL y (List.mem_cons_of_mem a hy))
+            cases c
+            · exact this
+            · exact hFadd a _ (hL a List.mem_cons_self) this
+      exact this _ m (fun y hy => ((memF y).1 hy).2)
+    · intro hx; exact Ports.span_mem W _ x ((memF x).2 ⟨mem_allE _ x (hFs x hx), hx⟩)
+  have spanV : ∀ x, Ports.span W (allE (2 * N)) x ↔ supp (2 * N) x := fun x =>
+    ⟨span_suppE _ _ (fun y hy => allE_supp _ y hy) x, fun h => Ports.span_mem W _ x (mem_allE _ x h)⟩
+  obtain ⟨as, bs, rF, rV, h⟩ := Ports.run_exists W _ (gl (2 * N) F) (allE (2 * N)) rfl
+  obtain ⟨i1, i2, i3, i4, i5, i6, i7⟩ := Ports.run_inv W h
+  obtain ⟨j1, j2, -⟩ := Ports.run_inv W (Ports.run_symm W h)
+  have hk := Ports.bior_len W as bs i3
+  have rF0 : ∀ π, Ports.span W rF π → π = (fun _ => false) := fun π hπ =>
+    nondegT N π (span_suppE _ _ (fun y hy => hFs y ((spanF y).1 (i6 y hy))) π hπ) (fun y hy => i2 π hπ y ((spanV y).2 hy))
+  have Fas : ∀ x, F x ↔ Ports.span W as x := by
+    intro x; constructor
+    · intro hx; obtain ⟨α, π, hα, hπ, e⟩ := i1 x ((spanF x).2 hx)
+      rw [e, rF0 π hπ]; show Ports.span W as (eAdd α (fun _ => false))
+      rw [show eAdd α (fun _ => false) = α from funext fun i => by simp [eAdd]]; exact hα
+    · intro hx; exact (spanF x).1 (Ports.span_sub W as _ i4 x hx)
+  have rVF : ∀ π, Ports.span W rV π → F π := fun π hπ =>
+    (hF.2 π ((spanV π).1 ((Ports.private_is W (Ports.run_symm W h) π).1 hπ).1)).2 (fun y hy =>
+      ((Ports.private_is W (Ports.run_symm W h) π).1 hπ).2 y ((spanF y).2 hy))
+  have cover : ∀ v, supp (2 * N) v → Ports.span W (bs ++ as) v := by
+    intro v hv; obtain ⟨β, π, hβ, hπ, e⟩ := j1 v ((spanV v).2 hv)
+    rw [e]; exact Ports.span_append W bs as hβ ((Fas π).1 (rVF π hπ))
+  have inj : ∀ m m', m.length = bs.length + as.length → m'.length = bs.length + as.length →
+      Ports.sumM W (bs ++ as) m = Ports.sumM W (bs ++ as) m' → m = m' := by
+    intro m m' hm hm' e
+    rw [← List.take_append_drop bs.length m, ← List.take_append_drop bs.length m'] at e ⊢
+    have l1 : (m.take bs.length).length = bs.length := by simp; omega
+    have l1' : (m'.take bs.length).length = bs.length := by simp; omega
+    have l2 : (m.drop bs.length).length = as.length := by simp; omega
+    have l2' : (m'.drop bs.length).length = as.length := by simp; omega
+    rw [Ports.sumM_append W bs as _ _ l1, Ports.sumM_append W bs as _ _ l1'] at e
+    have readA : ∀ (m2 : List Bool) q, q ∈ as → W.B (Ports.sumM W as m2) q = false := fun m2 q hq =>
+      hFF _ _ ((Fas _).2 (Ports.span_sumM W as as (fun a ha => Ports.span_mem W as a ha) m2)) ((Fas q).2 (Ports.span_mem W as q hq))
+    have e1 := Ports.bior_read W bs as (Ports.bior_symm W as bs i3) _ _ l1 l1' (fun q hq => by
+      have := congrArg (fun z => W.B z q) e; simp only [W.B_add, readA _ q hq] at this; simpa using this)
+    rw [e1] at e ⊢
+    have e2 := Ports.cancel_left W _ _ _ e
+    rw [Ports.bior_inj W as bs _ _ i3 l2 l2' e2]
+  have sizeV := List.Nodup.length_le_of_subset (allE_nodup _)
+    (show allE (2 * N) ⊆ (Ports.allM (bs ++ as).length).map (Ports.sumM W (bs ++ as)) from fun v hv => by
+      obtain ⟨m, hm, e⟩ := cover v (allE_supp _ v hv)
+      exact List.mem_map.2 ⟨m, (Ports.mem_allM _ m).2 hm, e.symm⟩)
+  have sizeS := List.Nodup.length_le_of_subset
+    (Ports.nodup_map_of_inj _ _ (Ports.allM_nodup (bs ++ as).length) (fun x hx y hy e =>
+      inj x y (by have := (Ports.mem_allM _ x).1 hx; simpa using this) (by have := (Ports.mem_allM _ y).1 hy; simpa using this) e))
+    (show (Ports.allM (bs ++ as).length).map (Ports.sumM W (bs ++ as)) ⊆ allE (2 * N) from fun v hv => by
+      obtain ⟨m, hm, rfl⟩ := List.mem_map.1 hv
+      exact mem_allE _ _ (span_suppE _ _ (fun y hy => by
+        rcases List.mem_append.1 hy with hy | hy
+        · exact (spanV y).1 (i5 y hy)
+        · exact hFs y ((Fas y).2 (Ports.span_mem W as y hy))) _ ⟨m, (Ports.mem_allM _ m).1 hm, rfl⟩))
+  simp only [List.length_map, Ports.allM_length, allE_length, List.length_append] at sizeV sizeS
+  have hb := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).1 sizeV
+  have hc := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).1 sizeS
+  refine ⟨as, by omega, Fas, fun m m' hm hm' e => Ports.bior_inj W as bs m m' i3 (by omega) (by omega) e⟩
+/-- A reading from values on a list: m picks some of the list, v gives each its value -/
+def dot : List Bool → List Bool → Bool
+  | a :: m, b :: v => xor (a && b) (dot m v)
+  | _, _ => false
+theorem dot_xor : ∀ (m m' v : List Bool), m.length = v.length → m'.length = v.length →
+    dot (List.zipWith xor m m') v = xor (dot m v) (dot m' v)
+  | [], [], [], _, _ => rfl
+  | a :: m, a' :: m', b :: v, h, h' => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h h'
+    simp only [List.zipWith_cons_cons, dot, dot_xor m m' v h h']
+    generalize dot m v = p; generalize dot m' v = q; revert a a' b p q; decide
+  | [], _ :: _, _, h, h' => by simp at h h'; omega
+  | _ :: _, [], _, h, h' => by simp at h h'; omega
+  | [], [], _ :: _, h, _ => by simp at h
+  | _ :: _, _ :: _, [], h, _ => by simp at h
+theorem dot_false : ∀ (c v : List Bool), (∀ b, b ∈ c → b = false) → dot c v = false
+  | [], _, _ => rfl
+  | _ :: _, [], _ => rfl
+  | a :: c, b :: v, h => by simp only [dot, h a List.mem_cons_self, Bool.false_and, Bool.false_xor]; exact dot_false c v (fun x hx => h x (List.mem_cons_of_mem a hx))
+/-- **Half of all value lists read a given nonzero pick as 1** (half_of_values) -/
+theorem half_of_values : ∀ (N : Nat) (c : List Bool), c.length = N → true ∈ c →
+    (Ports.allM N).countP (fun v => dot c v) = 2 ^ (N - 1)
+  | 0, c, h, ht => by cases c <;> simp_all
+  | N + 1, c0 :: c, h, ht => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h
+    have e1 : (Ports.allM N).countP (fun v => dot (c0 :: c) (false :: v)) = (Ports.allM N).countP (fun v => dot c v) := by
+      congr 1; funext v; simp [dot]
+    have e2 : (Ports.allM N).countP (fun v => dot (c0 :: c) (true :: v)) = (Ports.allM N).countP (fun v => xor c0 (dot c v)) := by
+      congr 1; funext v; simp [dot]
+    have split : (Ports.allM (N + 1)).countP (fun v => dot (c0 :: c) v) =
+        (Ports.allM N).countP (fun v => dot (c0 :: c) (false :: v)) + (Ports.allM N).countP (fun v => dot (c0 :: c) (true :: v)) := by
+      simp only [Ports.allM, List.countP_append, List.countP_map]; rfl
+    rw [split, e1, e2]
+    have tot := List.length_eq_countP_add_countP (l := Ports.allM N) (fun v => dot c v)
+    rw [Ports.allM_length] at tot
+    have neg : (Ports.allM N).countP (fun v => !dot c v) = (Ports.allM N).countP (fun a => decide ¬ dot c a = true) := by
+      first | (congr 1; done) | (congr 1; funext v; cases dot c v <;> rfl)
+    by_cases hc : true ∈ c
+    · have ih := half_of_values N c h hc
+      have hN : 1 ≤ N := by
+        cases N with
+        | zero => cases c <;> simp_all
+        | succ k => omega
+      have p2 : 2 ^ N = 2 ^ (N - 1) * 2 := by rw [← Nat.pow_succ]; congr 1; omega
+      cases c0
+      · have : (Ports.allM N).countP (fun v => xor false (dot c v)) = (Ports.allM N).countP (fun v => dot c v) := by
+          congr 1; funext v; simp
+        rw [this, ih, Nat.add_sub_cancel]; omega
+      · have : (Ports.allM N).countP (fun v => xor true (dot c v)) = (Ports.allM N).countP (fun v => !dot c v) := by
+          congr 1; funext v; cases dot c v <;> rfl
+        rw [this, neg, ih, Nat.add_sub_cancel]; rw [ih] at tot; omega
+    · have c0t : c0 = true := by
+        simp only [List.mem_cons] at ht; rcases ht with h' | h'
+        · exact h'.symm
+        · exact absurd h' hc
+      have cf : ∀ b, b ∈ c → b = false := by
+        intro b hb; cases b
+        · rfl
+        · exact absurd hb hc
+      subst c0t
+      rw [List.countP_eq_zero.2 (fun v _ => by simp [dot_false c v cf])]
+      rw [List.countP_eq_length.2 (fun v _ => by simp [dot_false c v cf]), Ports.allM_length]; simp
+/-- **The halves are counted** (halves_count). A full state F on 2 N ends (N ≥ 1) that forces the fusion of all ends has N
+independent charges as; the fusion of all ends is the sum of the pick c of them. Every additive reading of F is fixed by its
+values on as, every list of values gives one, and of these lists exactly 2^(N-1) read the fusion of all ends as 1. With
+every_half_extends and other_kind_by_even: over F there are exactly 2^(N-1) full states of questions of the other kind -/
+theorem halves_count (N : Nat) (hN : 1 ≤ N) (F : E → Prop) (hF : full (endsT (2 * N)) (supp (2 * N)) F)
+    (hP : F (allEnds (2 * N))) :
+    ∃ (as : List E) (c : List Bool), as.length = N ∧ c.length = N ∧ (∀ x, F x ↔ Ports.span (endsP (2 * N)) as x) ∧
+      allEnds (2 * N) = Ports.sumM (endsP (2 * N)) as c ∧
+      (∀ φ : E → Bool, (∀ x y, F x → F y → φ (eAdd x y) = xor (φ x) (φ y)) →
+        ∀ m, m.length = N → φ (Ports.sumM (endsP (2 * N)) as m) = dot m (as.map φ)) ∧
+      (∀ v, v.length = N → ∃ φ : E → Bool, (∀ x y, F x → F y → φ (eAdd x y) = xor (φ x) (φ y)) ∧
+        ∀ m, m.length = N → φ (Ports.sumM (endsP (2 * N)) as m) = dot m v) ∧
+      (Ports.allM N).countP (fun v => dot c v) = 2 ^ (N - 1) := by
+  let W := endsP (2 * N)
+  obtain ⟨as, hl, Fas, inj⟩ := full_count_ends N F hF
+  obtain ⟨c, hc, hcP⟩ := (Fas _).1 hP
+  have F0 : F (fun _ => false) := full_zero (endsT (2 * N)) _ (supp_zero _) hF
+  have Fadd : ∀ a b, F a → F b → F (eAdd a b) := fun a b ha hb => full_add (W := endsT (2 * N)) (supp_add _) hF ha hb
+  refine ⟨as, c, hl, by omega, Fas, hcP, ?_, ?_, half_of_values N c (by omega) ?_⟩
+  · intro φ hφ
+    have φ0 : φ (fun _ => false) = false := by
+      have := hφ _ _ F0 F0
+      rw [show eAdd (fun _ => false) (fun _ => false) = (fun _ => false) from funext fun i => by simp [eAdd]] at this
+      revert this; cases φ (fun _ => false) <;> simp
+    have key : ∀ (L : List E) (m : List Bool), (∀ a, a ∈ L → F a) → m.length = L.length →
+        F (Ports.sumM W L m) ∧ φ (Ports.sumM W L m) = dot m (L.map φ) := by
+      intro L; induction L with
+      | nil => intro m _ hm; cases m with
+        | nil => exact ⟨F0, φ0⟩
+        | cons _ _ => simp at hm
+      | cons a L ih =>
+        intro m hL hm; cases m with
+        | nil => simp at hm
+        | cons b m =>
+          simp only [List.length_cons, Nat.add_right_cancel_iff] at hm
+          obtain ⟨f1, f2⟩ := ih m (fun y hy => hL y (List.mem_cons_of_mem a hy)) hm
+          have ha := hL a List.mem_cons_self
+          cases b
+          · simp only [Ports.sumM_f, List.map_cons, dot, Bool.false_and, Bool.false_xor]; exact ⟨f1, f2⟩
+          · simp only [Ports.sumM_t, List.map_cons, dot, Bool.true_and]
+            exact ⟨Fadd a _ ha f1, by show φ (eAdd a _) = _; rw [hφ a _ ha f1, f2]⟩
+    intro m hm
+    exact (key as m (fun a ha => (Fas a).2 (Ports.span_mem W as a ha)) (by omega)).2
+  · intro v hv
+    classical
+    let φ : E → Bool := fun x => if h : ∃ m, m.length = N ∧ x = Ports.sumM W as m then dot (Classical.choose h) v else false
+    have φs : ∀ m, m.length = N → φ (Ports.sumM W as m) = dot m v := by
+      intro m hm
+      have h : ∃ m', m'.length = N ∧ Ports.sumM W as m = Ports.sumM W as m' := ⟨m, hm, rfl⟩
+      simp only [φ, dif_pos h]
+      have := Classical.choose_spec h
+      rw [inj _ _ this.1 hm this.2.symm]
+    refine ⟨φ, fun x y hx hy => ?_, φs⟩
+    obtain ⟨m, hm, rfl⟩ := (Fas x).1 hx
+    obtain ⟨m', hm', rfl⟩ := (Fas y).1 hy
+    have e := Ports.sumM_xor W as m m' hm hm'
+    have : eAdd (Ports.sumM W as m) (Ports.sumM W as m') = Ports.sumM W as (List.zipWith xor m m') := e
+    rw [this, φs _ (by simp [hm, hm', hl]), φs m (by omega), φs m' (by omega), dot_xor m m' v (by omega) (by omega)]
+  · apply Classical.byContradiction; intro hn
+    have cf0 : ∀ b, b ∈ c → b = false := by
+      intro b hb; cases b
+      · rfl
+      · exact absurd hb hn
+    have cf : c = List.replicate c.length false := List.eq_replicate_iff.2 ⟨rfl, cf0⟩
+    have z : Ports.sumM W as c = W.zero := by rw [cf, hc]; exact Ports.sumM_zeros W as
+    have := congrFun (hcP.trans z) 0
+    simp [allEnds, W, endsP] at this; omega
 end Halves
-
 #print axioms Halves.nondegT
 #print axioms Halves.solve
 #print axioms Halves.cut_by_charge
 #print axioms Halves.every_half_extends
+#print axioms Halves.full_count_ends
+#print axioms Halves.half_of_values
+#print axioms Halves.halves_count
