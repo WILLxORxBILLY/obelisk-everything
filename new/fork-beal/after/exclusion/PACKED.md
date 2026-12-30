@@ -1,0 +1,30 @@
+# 4. A unique assignment still gives many optimal-width certificates
+
+Pinned independent study [Blueprint 04](https://github.com/WILLxORxBILLY/obelisk-everything/tree/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary) · [Hardness ``1–5](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/HARDNESS.md) · [Approximation ``2–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/ALLOCATION.md) · [Arithmetic Lean proof](Headroom.lean)
+
+## 4.1 Contract
+
+Both letters are actual commands. Every label can start. At radix two each label capacity is a positive integer. For each target and letter separately the incoming sum is at most twice its capacity. A $b$-bit threshold certificate needs only feasibility and total at most $2^b$. Compare the bit length of total minus one, as in [bits](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-binary/src/lib.rs#L12-L14). The [row tests](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76337dd1b31a31d4c0f6ebb9f28d14c1e2e40e8b/new/blueprint-cyclic/src/lib.rs#L87-L95) do not check coordinatewise minimality. For $l$ labels with known starts, a fixed example encoding of the partial transition table and bound takes $g(l)+2l\lceil\log_2(l+1)\rceil+g(b+1)$ bits including the disabled code. At the thresholds below, $lb$ bits suffice for the certificate via $c_i-1$ in $b$ bits. Accumulate in $b+\lceil\log_2 l\rceil+1$ bits with $2l$ source additions and $2l$ row comparisons plus the total test. This is a bit convention for the fixtures, independent of Rust JSON.
+
+The source proves NP-completeness of the threshold even when radix two is feasible and one is impossible. It obtains $c^*\le u\le\max(1,t(t+1))c^*$ for $t$ transient labels, an additive logarithmic bound on bits and a PTAS for bits. It rules out an FPTAS for bits and separately for copies unless P = NP. It leaves additive one bit and a PTAS for copies open. The bound does not return a unique threshold certificate. The following multiplicity proof is additional work.
+
+## 4.2 Slack on the published image
+
+Use **the source's parameters** $B=2^k>P$, $C=H-k-2$, $M$ and $Q>2NH$ powers of two, $N$ the auxiliary count before the delay chain. For every allowed $Y$ in $[B(H-2),B(H-1))$ take the equalities construction with hub $X=MY$. The chain of $k$ rounded splitters returns $L(Y)=\sum_{i=1}^k\lceil Y/2^i\rceil$. Iterated ceiling halves give these terms by Euclidean division. Keeping the geometric correction gives
+$$
+ B L(Y)+Y+B\le B(Y+k)+1,\qquad Y-L(Y)\ge C+1.
+$$
+Indeed each rounding adds at most $1-2^{-i}$ and the integer loss is at least $C+1-1/B>C$. [Packed.precise and margin](Headroom.lean) use induction on the actual rounded chain. Thus the final return **excluding** the hub loop is at most $X-1$.
+
+For each $j=0,\ldots,Q$ lower the first $j$ nodes in the sequence consisting of the hub and $Q-1$ delays by exactly one. Keep all other capacities unchanged. The hub covers the unchanged return, each delay covers its predecessor, and the only input to the unchanged tree weakly decreased. All capacities are positive. Apply the original symmetric lift for any legal source indexing. The total decreases by $2j$, and [many and valid](Headroom.lean) prove distinctness and the local inequalities of the sequence. Thus there are **at least $Q+1$** threshold witnesses for each such $Y$ considered separately. No disjointness across different $Y$ is required.
+
+They all use the minimum possible number of bits. The source gives the upper threshold $T=2QMBH$ and every symmetric solution satisfies $Y/B\ge C$, $X>M(Y-1)\ge M(BC-1)$. Since there is at least one three-variable clause, $C_0\ge6(k+2)$ and $H>7(k+2)$, so $C>H/2+1$. The hub and delays alone use more than $T/2$ codes on both layers together. Min-symmetrization never raises the total and extends this lower bound to nonsymmetric solutions. This proves multiplicity at the optimum bit width even for a uniquely satisfiable input. It does not contradict uniqueness of the least capacity vector, and it does not show hardness of computing a particular canonical witness.
+
+## 4.3 Two checks
+
+1. On $X,Y,Z$ take transitions in source order $(Y,Y,X)$ and $(X,Z,Y)$. The nonempty rows are $z\le2x$, $x+y\le2y$, $x\le2x$, $z\le2y$, $y\le2z$. Radix one is impossible. At the minimum two bits, 111, 112 and 121 pass, 211 fails. This tiny strongly connected example is a control in the contract, with no claim of being a reduction image.
+2. On three variables exclude every assignment except 100 by one three-literal clause per excluded word. This source uses 108 bits in the plain encoding (variable header, clause count plus one and seven 14-bit clauses). Primes 3, 5, 7 give $P=105$, $k=7$, $B=128$, $C_0=690444$, $H=1048576$, $C=1048567$, $M=8192$. The two allowed integers 134217475 and 134217580 in the prescribed window have losses 1048569 and 1048573. For the exact trees and separate unit wires, the size is
+$$N=M-1+k+C-C_0+(k+2)\sum_d[d(D_d-1)+d(d-1)/2+1],$$
+where the sum uses 3 once, 5 three times, 7 five times and 105 seven times, and $D_d$ rounds up to the next power of two. Thus $N=1555023$, the least allowed $Q=2^{42}$, the total label count is 8796096132254 and $T=2^{83}$. This calculation is symbolic. The huge controller was not built. At the source's specified wiring the divisor root takes no additional aggregation node since all return wires feed the hub.
+
+The verifier relation counts vectors. Positive support, the parity of their count, sum of weights and existence of one forced output are distinct. Three accepted vectors on the tiny controller give odd parity while the [guard control](native/README.md) has even positive counts. The prior [weighted full-word reduction](../bridge/READINGS.md) concerns a different observable. No bit-width approximation or threshold test supplies exclusive colours for the cap argument.
