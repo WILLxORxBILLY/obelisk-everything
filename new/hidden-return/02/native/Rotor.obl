@@ -1,0 +1,27 @@
+# Retained port pair. The same two actual turns are applied three times.
+model Rotor {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+c = other(a,b)
+rotB = turn(a,turn(b,b))
+rotA = turn(a,turn(b,a))
+rotC = turn(a,turn(b,c))
+case init = [z,b,a,c]
+case once = [z,rotB,rotA,rotC]
+case twice = [z,turn(a,turn(b,rotB)),turn(a,turn(b,rotA)),turn(a,turn(b,rotC))]
+case thrice = [z,turn(a,turn(b,turn(a,turn(b,rotB)))),turn(a,turn(b,turn(a,turn(b,rotA)))),turn(a,turn(b,turn(a,turn(b,rotC))))]
+read u = compare(b,init)
+read v = compare(a,init)
+read zero = other(u,u)
+read vNext = compare(a,once)
+read uNext = compare(b,once)
+prove force(zero,0,other(v,uNext),0)
+prove force(zero,0,other(other(u,v),vNext),0)
+prove force(zero,0,other(vNext,compare(b,twice)),0)
+prove force(zero,0,other(u,compare(a,twice)),0)
+prove force(zero,0,other(u,compare(b,thrice)),0)
+prove force(zero,0,other(v,compare(a,thrice)),0)
+refute covers(v,vNext)
+prove covers([v,vNext],u)

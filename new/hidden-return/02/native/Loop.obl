@@ -1,0 +1,20 @@
+# k, arrival, nameMatch. Fixed controls are algebraic. Selection is external.
+model Service {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+case held = [b,b,b,b,c,c,c,c]
+case served = [b,b,b,turn(a,b),c,turn(a,c),c,c]
+read k = compare(b,held)
+read visit = [0,0,1,1,0,0,1,1]
+read same = [0,1,0,1,0,1,0,1]
+read err = other(k,visit)
+read move = change(same,err)
+read result = compare(b,served)
+read zero = other(k,k)
+prove force(zero,0,other(result,other(k,move)),0)
+prove force(same,1,other(result,visit),0)
+prove force(same,0,other(result,k),0)
+prove covers([result,move],k)
+refute covers([result,visit,same],k)

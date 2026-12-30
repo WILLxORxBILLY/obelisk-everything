@@ -1,0 +1,24 @@
+# plus then minus in U,V order. Two independent panel queries can miss the sign.
+model Collision { case 8 }
+read u = [0,0,1,1,0,0,1,1]
+read v = [0,1,0,1,0,1,0,1]
+read k = [0,1,1,0,1,0,0,1]
+read pos = [1,1,1,1,0,0,0,0]
+read zero = other(k,k)
+read vNext = other(u,v)
+read play = change(v,k)
+read pulse = other(k,u)
+read filter = other(u,change(k,u))
+read filterPlus = change(filter,pos)
+read filterMinus = other(filter,filterPlus)
+prove force(filterPlus,1,v,1)
+prove force(filterMinus,1,v,0)
+prove force(filter,1,v,"free")
+prove force(pos,1,other(vNext,k),0)
+prove force(pos,0,other(vNext,k),1)
+prove force(pos,1,other(pulse,v),0)
+prove force(pos,0,other(pulse,v),1)
+refute covers([u,k],pos)
+refute covers([v,k],pos)
+prove covers([vNext,k],pos)
+prove covers([u,v,k],pos)
