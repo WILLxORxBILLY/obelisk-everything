@@ -114,3 +114,49 @@ On the unsplit packet every score under the matching contract is an integer mult
 ## 8. Scope and replay
 
 Run `python3 -I words.py` for the independent finite enumeration and `python3 -I native.py "$WORKDIR/verified"` in the prepared environment for native composition. [The driver](native.py) runs 53 local judgments across five programs, reverses each in isolation and verifies the failing index. The independent evaluator checks all 53, including four derived formulas. The archival `certify` import of `StandardComplexity` is still unavailable. The driver checks exit 2, then Lean checks scratch copies with only that unused import removed. The logs record hashes and axioms. The finite checker reproduces both signed partition CSVs and composes local tables on all words. Flow optimization, controller synthesis, probability assignments and general lower bounds are external to the local language judgments. No new gate or source law is postulated as part of the register.
+
+## 9. One cycle and the cost of an actual time reading
+
+There is a large gap between the stationary ensemble in section 2 and what one orbit sees. On each of the eight active addresses the rotation has period dividing nine. Even the fraction of negatives over one cycle cannot be $1/2$. Here are two sharp resource tests with **declared** path requirements. [Trajectory replay](trajectory.py) · [data](trajectory.json) · [log](trajectory.log).
+
+### 9.1 How much frozen mass must be released?
+
+Consider a bin of integer mass $M$ with sign probability $p=a/b$ of plus in lowest terms, $0<a<b$. In an explicitly **relaxed comparison experiment**, allow all integer mass units to be distinguished and each to have $R$ equiprobable copies. Allow an arbitrary permutation preserving the bin. Begin uniformly on the copies. There are $F$ units with forced constant plus signs, no forced negatives. Ask for the iid sign law through window length $k\ge2$.
+
+The necessary and sufficient conditions are
+$$
+ b^k\mid MR,\qquad F\le M p^k .
+$$
+If some frozen copies can be freed, the exact minimum freed mass is $(F-Mp^k)_+$ in original units whenever the divisibility holds. The least multiplier is $b^k/\gcd(M,b^k)$.
+
+Indeed, the all-plus probability alone gives both constraints, including divisibility by coprimality. To attain them use vertices indexed by strings of length $k-1$. Every $k$-string of weight $j$ in negatives gives an edge from its prefix to its suffix with multiplicity
+$$
+ \frac{MR}{b^k}\,a^{k-j}(b-a)^j.
+$$
+The incoming and outgoing sums agree by marginalization. Reserve as many all-plus loops as needed and available, each on its own fixed input. Every remaining non-loop edge has positive multiplicity. The graph stays strongly connected by appending any target string and skipping harmless self-loops. Run an Euler circuit through all residual edges. The first letters on these edges produce exactly the required windows together with the fixed inputs. Assign the existing movable copies by sign. This works in both time directions as a permutation. If an individual orbit itself must give the law, reserved inputs are forbidden on that orbit. With all inputs mobile the single circuit gives the exact frequencies on every starting phase. In this full-permutation model the shortest such period is $b^k$ if no other coverage is asked for.
+
+At four reads the checks give the following thresholds. Frozen counts include the immobile slice of H=13. The relaxation permits motion across copy labels and access to subdivisions of massive flat atoms. These permissions are absent in sections 4–6.
+
+| Bin | Positive rate | Least copies | Minimum mass to release |
+| --- | --- | --- | --- |
+| H=1 A | $16/17$ | 17 | $8192/17$ |
+| H=1 B | $32/35$ | 245 | $80384/245$ |
+| H=13 A | $13/14$ | 49 | $1117952/49$ |
+
+Even the all-plus event already fails on the retained support. The multipliers agree with those of the less demanding score in section 7 because the same denominators survive reduction in these three examples. This does not equate the score with the joint law. If the frozen constraint is kept, unlimited copies still fail here.
+
+### 9.2 Why time costs exponentially more for a fixed F18 word
+
+Now return to the original fair active fibres. Require exact frequencies of all $2^k$ sign windows on **one cycle**. Under a repeated fixed word of F18 actors let $s$ denote the binary dimension of the span of the full states on this orbit. Then
+$$
+ s\ge 2^{k-1}+1.
+$$
+This lower bound even allows a nonlinear readout on that state with no external clock. The state period $m$ is divisible by $2^k$, from the frequency of the constant window. The word is invertible linear. Write $m=2^h u$ with $u$ odd. On the orbit span its $u$th power is $I+N$ where $N^{2^h}=0$ by repeated squaring. If $s\le 2^{h-1}$, nilpotence gives $N^{2^{h-1}}=0$, contradicting minimality of the period. This proves the claim. It need not hold with endpoint choice depending on the current input.
+
+An exact converse for a **prescribed** cyclic binary trace of period $2^k$ uses its shift rank $r$ over the binary field. Require that each length-$k$ window occurs once. Read the binary sign by its original linear comparison. The matrix of all shifted sign lists factors through the state span by applying the linear readout at all future offsets. Thus $s\ge r$. This bound is attainable with the following extra private storage and access. For the nine-bit fibre use $k=9$.
+
+Take the first nine shifts as coordinates. They are independent since the windows exhaust the nine-bit cube. Complete them to a basis of the shift span. A phase now gives a column of $r$ coordinates on which the next phase acts by an invertible linear map. Read the first nine as `(n,w0,…,w5,w10,w11)`, invert the address chart and retain the remaining $r-9$ coordinates in private commuting leaves with listeners. The latter leaves have zero incidence with the public centre. Extend the map by the identity on the three address coordinates. After the linear chart change this is an invertible binary transformation on the twelve public bits and the added bits. Compile it by additions as in section 3. For a private target leaf use $a=e_i$ without $h$ since its comparison with the state is already zero. Keep the private pair for the public targets. Its varying coefficient is the difference of current and starting parity when initialized clean at one phase.
+
+The constant list belongs to the shift span. Indeed the shift minus identity is nilpotent on it, so its kernel contains a nonzero constant list. Thus on a fixed address every coordinate of the complete boundary trajectory, including the centre, address and pair, lies in that same shift span. This proves $s=r$ exactly. The additional leaves are initialized to the required phase and persist. This assertion concerns orbit span, not minimum ambient symplectic dimension or a clean lift on arbitrary inputs. The argument works for any affine fibre of nullity $k$ with visible parity variation.
+
+The checked 512-step circuit has **rank 507**. Each original active word occurs once per address. The proof gives a fixed linear implementation if the stated extra storage is granted. Alternatively with arbitrary endpoint selection the cycle alone uses no added leaves by section 2. Even the general lower bound 257 rules out single-cycle uniformity on the small fixed program's original ambient space. This yields matching exponential order in binary span versus linear storage for ensemble readings. None of the constructions supplies a choice of observation dates, or requires a device to execute a cycle.
