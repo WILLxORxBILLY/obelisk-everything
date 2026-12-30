@@ -1,0 +1,16 @@
+# Cross matrix of rank two for the partition ab | rst.
+model Two {
+ port [a,b,r,s,t]
+ compare = [[0,1,0,1,0],[1,0,1,0,0],[0,1,0,1,0],[1,0,1,0,1],[0,0,0,1,0]]
+}
+ab = produce(a,b)
+rs = produce(r,s)
+case lefts = [b,ab]
+case rights = [rs,s]
+case joined = [produce(b,rs),produce(ab,s)]
+read whole = [compare(a,joined),compare(b,joined),compare(r,joined),compare(s,joined),compare(t,joined)]
+refute covers(whole,compare(b,lefts))
+refute covers(whole,compare(s,rights))
+# The two right parents each hit t. Both left parents miss it.
+prove force(compare(t,joined),1,compare(t,rights),1)
+prove force(compare(t,joined),1,compare(t,lefts),0)

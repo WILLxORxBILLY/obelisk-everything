@@ -15,3 +15,7 @@
 ![Triangles and the adaptive identification experiment](evidence/triangles-1360.png)
 
 [Full static view](evidence/view-1440.png) · [Mobile](evidence/view-375.png) · [Native probes](Five.obl) · [Lean](Five.lean)
+
+## The sovereign boundary
+
+[06 · What can a shared port leave in the fusion?](REPORT-06.md) returns to F2–F8 directly. A positive result retains both comparison meanings at a fixed one-contact division. The end reading obeys a parity law when several sides join.

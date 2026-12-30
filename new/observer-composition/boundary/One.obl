@@ -1,0 +1,57 @@
+# Four spokes at a single end. The tested cut is ab | cd.
+model One {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+ab = produce(a,b)
+cd = produce(c,d)
+ac = produce(a,c)
+bc = produce(b,c)
+ad = produce(a,d)
+bd = produce(b,d)
+all = other(ab,cd)
+case x = [a,a,b,b]
+case y = [c,d,c,d]
+case fused = [ac,ad,bc,bd]
+read localA = compare(a,fused)
+read localB = compare(b,fused)
+read localC = compare(c,fused)
+read localD = compare(d,fused)
+read joint = [localA,localB,localC,localD]
+read zero = other(localA,localA)
+prove covers([localA,localB],compare(b,x))
+prove covers([localC,localD],compare(d,y))
+refute covers([localA,localB],compare(d,y))
+refute covers([localC,localD],compare(b,x))
+prove covers(joint,[compare(b,x),compare(d,y)])
+prove force(zero,0,other(localA,compare(a,x)),1)
+prove force(zero,0,other(localD,compare(d,y)),1)
+prove force(zero,0,compare(all,fused),0)
+case again = [produce(a,ac),produce(a,ad),produce(b,bc),produce(b,bd)]
+prove force(zero,0,other(compare(c,again),compare(c,y)),0)
+prove force(zero,0,other(compare(d,again),compare(d,y)),0)
+# Only abc inside. The fourth spoke d reads the exposed bit from outside.
+case twins = [ac,b]
+read ra = compare(a,twins)
+read rb = compare(b,twins)
+read rc = compare(c,twins)
+read outside = compare(d,twins)
+read closed = [ra,rb,rc]
+refute covers(closed,outside)
+prove force(rb,0,outside,"free")
+prove force(rb,1,outside,"infeasible")
+# Two internally invisible singles a | b recover their mark after joining.
+o = other(a,a)
+case small = [o,a,b,ab]
+read hit = compare(c,small)
+read pair = [compare(a,small),compare(b,small)]
+prove covers(pair,hit)
+prove force(other(hit,hit),0,other(hit,compare(ab,small)),0)
+case single = [o,a]
+refute covers(compare(a,single),compare(c,single))
+abc = other(ab,c)
+case cube = [o,a,b,c,ab,ac,bc,abc]
+read allInside = [compare(a,cube),compare(b,cube),compare(c,cube)]
+read aperture = compare(d,cube)
+prove compile(cube,allInside,[turn(a),turn(b),turn(c)],4)
+prove compile(cube,[compare(a,cube),compare(b,cube),compare(c,cube),aperture],[turn(a),turn(b),turn(c)],8)
