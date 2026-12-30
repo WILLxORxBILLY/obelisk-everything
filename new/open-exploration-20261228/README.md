@@ -1,6 +1,6 @@
 # What recoverability can force
 
-**[Ten-word proof audit](finster/README.md)** · [Contact proof](finster/cells/README.md)
+**[Ten-word proof audit](finster/README.md)** · [Contact proof](finster/cells/README.md) · [Exact root failure](finster/bulk/README.md) · [Budgets](finster/range/README.md) · [F18 and the six frames](finster/frames/README.md)
 
 **[December 21 Beal thread](beal/README.md)** [Exact F18 attainment](beal/Proof.md) · [Sharp count budget](beal/Budget.md) · [Certificates](beal/Experiment.md) · [Selection and memory](beal/Memory.md) · [Quarter turn](beal/predictive/README.md) · [Moment decoder](beal/prime/README.md) · [Native replay](beal/Native.md)
 

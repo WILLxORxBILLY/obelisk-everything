@@ -37,3 +37,9 @@ git archive "$pin:finster-20261230" | tar -x -C "$a"
 ```
 
 The tree is ebe5b9bf78bdc7cc93e3d3c4a57bc89f3f9db912. The manifest SHA-256 is fe6cb3cd791c622e69b3ec1c9055f85de9a38be2ce35de3597bd254c21875373. All 86 entries checked. The supplements describe earlier sources and their separate levels of verification. Exact checks for earlier/ run as documented there with [output](history/earlier.log) stripped of trailing spaces. For the two numerical diagnostics run `python3 allfloat.py kernel_all.json` and `python3 direct.py 1 0` inside eleven/. The zero skips downhill searches.
+
+## The Beal connection
+
+[Stars, selectors and predictive records](frames/README.md). The six maximal five-profile frames on two pairs are the stars of the complete graph on six vertices. Every F18 actor acts as an edge transposition or identity. The exact conditional Beal law fixes two nonconstant spectral moments. A third one controls the variational budget after randomization, and its **sharp range** under the original cap is $[50/203,4/13]$. The selector minimizing Shannon entropy, the one minimizing expected requests, and the one closest to a uniform frame are all different.
+
+At squared radius one this family gives global minimizers at their own budgets. At squared radius two every positive chance of a request worsens both action and size if a new frame is sampled per point. A common transport of the entire configuration preserves both. The uniform actor law, the decision to randomize, the causal action and the size bound are all additional inputs. The [general selector support problem](../beal/Memory.md) remains open.

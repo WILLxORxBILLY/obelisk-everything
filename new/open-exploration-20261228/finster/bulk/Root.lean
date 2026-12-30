@@ -16,7 +16,7 @@ theorem increasing {s z a b : ℝ} (hs : 0 ≤ s) (ha : s/4 ≤ a) (hab : a ≤ 
     _ = _ := by ring_nf
 
 theorem strictRootAbove {s z a : ℝ} (hs : 0 < s) (hz : 0 ≤ z)
-    (ha : s/4 ≤ a) (neg : poly s z a < 0) :
+    (neg : poly s z a < 0) :
     ∃ r : ℝ, a < r ∧ r ≤ s/3 ∧ poly s z r = 0 := by
   have top : 0 ≤ poly s z (s/3) := by unfold poly; linarith
   have le : a ≤ s/3 := by

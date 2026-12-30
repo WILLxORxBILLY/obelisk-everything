@@ -344,3 +344,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 76 · Isolate a false upper bound and close the entire local theorem
 
 [Exact Newton counterexample](finster/bulk/README.md). The one-step examples fail in both fast and strict builds on different inputs. [Lean](finster/bulk/Root.lean) verifies the returned rationals lie below real roots. This refutes the enclosure, not the variational claim. Corrected the sign in the free-vertex derivative in the first local audit and replayed all checks. A [cubic Bernstein argument](finster/cells/strip.py) now covers every remaining spectral weight in the .01 neighborhood. [Historical certificate audits](finster/history/earlier.md) · [NINE and TEN](finster/history/middle.md).
+
+## 77 · Recover the extra two-pair observable
+
+[The six frames](finster/frames/README.md). Native F18 gives the graph action and an extra 5/8 eigenvalue. Exact Beal selection leaves bias in a sharp interval for every cap. [Lean dual inequalities](finster/frames/Modes.lean) · [Counts and entropy optima](finster/frames/bridge.log). At squared radius one this yields a family of constrained minimizers with $T=1/15+\lambda^2/120$. At squared radius two resampling increases both S and T. A common transport changes neither. The arbitrary-m support problem is unchanged.
