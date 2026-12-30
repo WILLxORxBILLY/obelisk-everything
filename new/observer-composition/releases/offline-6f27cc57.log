@@ -1,0 +1,360 @@
+Archive manifest verified.
+Replaying in /tmp/tmp.m6iRGKWvbO
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.4
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling obelisk-core v0.1.0 (/tmp/tmp.LtkyWt2bUl/obelisk-realization/obelisk-v8/rust/crates/obelisk-core)
+   Compiling obelisk-fundamental v0.1.0 (/tmp/tmp.LtkyWt2bUl/obelisk-realization/w/fundamental/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.14s
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+policy/Operational.lean: OK
+policy/Operational.obl: OK
+origin/Origin.lean: OK
+origin/Motion.lean: OK
+origin/Occurrence.lean: OK
+origin/Guard.lean: OK
+origin/Guard.obl: OK
+integration/Boundary.lean: OK
+integration/Boundary.obl: OK
+glue/Context.lean: OK
+glue/Glue.obl: OK
+entropy/Pair.obl: OK
+blueprint/Port.lean: OK
+blueprint/Boundary.obl: OK
+hidden/Cutoff.lean: OK
+hidden/OneWait.lean: OK
+hidden/Flow.lean: OK
+hidden/Drain.lean: OK
+hidden/Simulation.lean: OK
+hidden/Frequency.lean: OK
+hidden/Order.lean: OK
+hidden/Drain.obl: OK
+hidden/Anchor.obl: OK
+hidden/Carry.obl: OK
+integration/Boundary
+'Junction.cropped' depends on axioms: [propext, Quot.sound]
+'Junction.allowance' depends on axioms: [propext, Quot.sound]
+'Junction.roundPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.commonSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.equalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.growth' depends on axioms: [propext, Quot.sound]
+'Junction.unionCost' depends on axioms: [propext, Quot.sound]
+'Junction.identify' does not depend on any axioms
+'Junction.hidden' does not depend on any axioms
+'Junction.partition' does not depend on any axioms
+'Junction.degree' depends on axioms: [propext, Quot.sound]
+'Junction.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.loss' depends on axioms: [propext, Quot.sound]
+glue/Context
+'Glue.Context.exact_hide' does not depend on any axioms
+'Glue.Context.reassoc' does not depend on any axioms
+'Glue.Context.transfer' does not depend on any axioms
+'Glue.Context.redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.pull_hit' does not depend on any axioms
+'Glue.Context.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+blueprint/Port
+'Port.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.extend_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.unique_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.law' depends on axioms: [propext, Quot.sound]
+'Port.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.whole_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.some_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.total' depends on axioms: [propext]
+'Port.Sharp.no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Sharp.depth_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+policy/Operational
+'Operational.commonKey' does not depend on any axioms
+'Operational.obstruction' does not depend on any axioms
+'Operational.glue' does not depend on any axioms
+'Operational.earlyHide' does not depend on any axioms
+'Operational.xorGame' does not depend on any axioms
+'Operational.triple' depends on axioms: [propext, Quot.sound]
+'Operational.properPairs' depends on axioms: [propext, Quot.sound]
+'Operational.fairMixture' depends on axioms: [propext, Quot.sound]
+'Operational.nextF' depends on axioms: [propext, Quot.sound]
+'Operational.nextJ' depends on axioms: [propext, Quot.sound]
+'Operational.fraction' depends on axioms: [propext, Quot.sound]
+'Operational.interval' depends on axioms: [propext, Quot.sound]
+'Operational.reset' depends on axioms: [propext, Quot.sound]
+'Operational.phase5' depends on axioms: [propext, Quot.sound]
+'Operational.release' depends on axioms: [propext, Quot.sound]
+'Operational.twoCounters' depends on axioms: [propext, Quot.sound]
+'Operational.toggle' does not depend on any axioms
+'Operational.oddCycle' does not depend on any axioms
+'Operational.threeMessages' does not depend on any axioms
+'Operational.quantumThree' depends on axioms: [propext, Quot.sound]
+'Operational.clockFour' depends on axioms: [propext, Quot.sound]
+'Operational.cyclicFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Operational.seven' depends on axioms: [propext, Quot.sound]
+origin/Origin
+'Origin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.open_of_meets' depends on axioms: [propext]
+origin/Motion
+'Motion.commutation' depends on axioms: [propext]
+'Motion.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+origin/Occurrence
+'Occurrence.return_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.no_current_witness' depends on axioms: [propext, Quot.sound]
+'Occurrence.two_readings' depends on axioms: [propext]
+'Occurrence.same_answer' depends on axioms: [propext]
+'Occurrence.no_escape' depends on axioms: [propext, Quot.sound]
+origin/Guard
+'Guard.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Cutoff
+'Cutoff.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.scale_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.no_false_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.no_false_decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.selector' depends on axioms: [propext, Quot.sound]
+hidden/OneWait
+'OneWait.maskedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.half_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.positive_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.periodic_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.code_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.padded_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.lift_lag' depends on axioms: [propext, Quot.sound]
+'OneWait.squared_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Flow
+'OneWait.Flow.gate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.reg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.edge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneWait.Flow.forced_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Drain
+'Drain.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Simulation
+'Simulation.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulation.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Frequency
+'Frequency.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+hidden/Order
+'Period.lower' depends on axioms: [propext, Quot.sound]
+'Period.first' depends on axioms: [propext, Quot.sound]
+'Period.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Period.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.obl 12 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Glue.obl 78 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Pair.obl 11 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Boundary.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Anchor.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Carry.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Drain.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Operational.obl 22 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Guard.obl 16 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Replayed Report 12 Joint.lean, all dependency lines match.
+'Criterion.exchange' does not depend on any axioms
+'Criterion.trianglePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.noSecondDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.duplicateOfLight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.makeSum' depends on axioms: [propext]
+'Criterion.orderOfDark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.makeMeet' depends on axioms: [propext]
+'Criterion.internalMeet' depends on axioms: [propext]
+'Criterion.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch.tripleLinear' does not depend on any axioms
+'Switch.orient' does not depend on any axioms
+'Switch.dual' depends on axioms: [Quot.sound]
+'Switch.transport' does not depend on any axioms
+'Switch.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch.sufficient' depends on axioms: [propext]
+'Switch.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original {'rank': 6, 'edges': 168, 'triples': 168, 'joint_pairs': 168, 'deficit': 0, 'missing': 0} {'neighbor_rows': 12, 'restricted': 6, 'loss': 1, 'deficit': 0, 'missing': 0}
+Switched {'rank': 8, 'edges': 168, 'triples': 0, 'joint_pairs': 0, 'deficit': 336, 'missing': 336} {'neighbor_rows': 12, 'restricted': 12, 'loss': 1, 'deficit': 12, 'missing': 12}
+142884 equal rectangles. Probe bit zero is the first name.
+2 {'tables': 1, 'positive_deficit': 1}
+3 {'tables': 7, 'positive_deficit': 6, 'closed': 1, 'switches': 4, 'closed_after': 1}
+4 {'tables': 63, 'positive_deficit': 53, 'closed': 10, 'switches': 80, 'closed_after': 22}
+5 {'tables': 1023, 'positive_deficit': 958, 'closed': 65, 'switches': 1040, 'closed_after': 185}
+6 {'tables': 32767, 'positive_deficit': 32407, 'closed': 360, 'switches': 11520, 'closed_after': 1230}
+Original.obl 28 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Switched.obl 28 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Peer.lean: OK
+'Glue.Context.exact_hide' does not depend on any axioms
+'Glue.Context.reassoc' does not depend on any axioms
+'Glue.Context.transfer' does not depend on any axioms
+'Glue.Context.redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.pull_hit' does not depend on any axioms
+'Glue.Context.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Glue.Context.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.step' depends on axioms: [propext, Quot.sound]
+'Descent.uniform' depends on axioms: [propext, Quot.sound]
+'Descent.affine' depends on axioms: [propext, Quot.sound]
+'Descent.zero' depends on axioms: [propext, Quot.sound]
+'Descent.closed' depends on axioms: [propext, Quot.sound]
+'Descent.equiv' depends on axioms: [propext, Quot.sound]
+'Descent.fixed' depends on axioms: [Quot.sound]
+'Descent.safe' depends on axioms: [propext, Quot.sound]
+'Descent.maximal' depends on axioms: [propext, Quot.sound]
+'Descent.presentation' does not depend on any axioms
+'Pull.envelopes' depends on axioms: [propext]
+'Pull.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+n, tables, columns, good, proper defect space in radical 2 1 4 4 0
+n, tables, columns, good, proper defect space in radical 3 7 56 40 3
+n, tables, columns, good, proper defect space in radical 4 63 1008 676 22
+n, tables, columns, good, proper defect space in radical 5 1023 32736 20664 471
+K1,3 all Boolean test subsets, stable multiplicity histogram {1: 8, 2: 168, 4: 3920}
+Support tests, stable, stable without union cover 1024 890 218
+PathLocal.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Path.obl 14 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Exit 0
+upstream/Bridge.prefix: OK
+upstream/Covers.def: OK
+upstream/ForceDictionary.lean: OK
+upstream/Guard.obl: OK
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ObeliskDictionary.branchBit_eq_ite' does not depend on any axioms
+'ObeliskDictionary.s_vs_bbs_return_count' does not depend on any axioms
+'ObeliskDictionary.mkLine_isSome_iff' depends on axioms: [propext]
+'ObeliskDictionary.ChargeVal.fourth_charge_forced' does not depend on any axioms
+'ObeliskDictionary.SignedWord.cell1_relations' depends on axioms: [propext]
+'ObeliskDictionary.Formula.normBranch_eval' depends on axioms: [propext]
+'ObeliskDictionary.evalForce_infeasible_iff' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.evalCovers_sound_complete' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.deriveFormula_sound_complete' depends on axioms: [propext, Quot.sound]
+'ObeliskDictionary.dict_exact_32_unique_tokens' does not depend on any axioms
+'Production.oneStep' depends on axioms: [propext, Quot.sound]
+'Production.charges' depends on axioms: [propext]
+'Production.transpose' depends on axioms: [propext, Quot.sound]
+'Production.back' depends on axioms: [propext, Quot.sound]
+'Production.unpack' depends on axioms: [propext, Quot.sound]
+'Production.pack' depends on axioms: [propext, Quot.sound]
+'Production.iff_checks' depends on axioms: [propext, Quot.sound]
+789d0f78088f1b7b0fca42e1c30d382419e8639b8db692d2bcb062f846b590ee ForceDictionary.lean
+9af6628e71a73e4f794e7ff15b047d4825f7811e06b80b2ab08e4450e1361198 Covers.def
+94ea05aad482c38cd87d77937212a8e96b13f1e72bb3b7efc9862b737b7aadbc Bridge.prefix
+62b2f17cb967af334da57f32fbc67b03533865e6d5a48281d851f48e564a9235 Guard.obl
+Native dictionary and Lean names agree, all 32 tokens. Intrinsic charge 1 for change, branch, compose.
+plane suffix obligations, all promised domains, binary target and future: 625
+r 2 maps 17 predicates 7 assignments 81 nonzero panels 39
+c, isotropic, restoring length -> count {(1, True, 2): 3, (2, False, 3): 3}
+menu rank, total cost -> menus {(0, 0): 1, (1, 1): 3, (2, 1): 4}
+r 4 maps 1367 predicates 241 assignments 65536 nonzero panels 18909
+c, isotropic, restoring length -> count {(1, True, 2): 15, (2, False, 3): 60, (2, True, 4): 45, (3, False, 4): 105, (4, False, 5): 15}
+menu rank, total cost -> menus {(0, 0): 1, (1, 3): 15, (2, 5): 140, (3, 6): 1380, (4, 6): 31232}
+Production.obl 22 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Guard.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+'Origin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Origin.open_of_meets' depends on axioms: [propext]
+'Motion.commutation' depends on axioms: [propext]
+'Motion.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.return_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.otherness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.no_current_witness' depends on axioms: [propext, Quot.sound]
+'Occurrence.two_readings' depends on axioms: [propext]
+'Occurrence.same_answer' depends on axioms: [propext]
+'Occurrence.no_escape' depends on axioms: [propext, Quot.sound]
+'Guard.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.finiteUse' depends on axioms: [propext, Quot.sound]
+'Launch.fork' depends on axioms: [propext]
+'Launch.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.obstruction_of_no_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.finite_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.fits_every_cut' depends on axioms: [propext]
+'Launch.no_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.pin_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.pin_not_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Launch.tail_not_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.preserved' does not depend on any axioms
+'Lift.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.single' does not depend on any axioms
+'Lift.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compatibility.iff_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compatibility.self' depends on axioms: [propext]
+'Compatibility.sym' depends on axioms: [propext]
+'Compatibility.witness' depends on axioms: [propext]
+'Compatibility.usable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compatibility.initial' depends on axioms: [propext]
+'Compatibility.conflict' depends on axioms: [propext]
+'Two.guard' depends on axioms: [propext]
+'Two.complement' depends on axioms: [propext]
+'Two.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.exact_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.outside' depends on axioms: [propext, Quot.sound]
+Extremal counts on every graph through six slots: {1: 1, 2: 2, 3: 3, 4: 4, 5: 6, 6: 9}
+Simultaneous recursive evaluations: 511 proper families work, all nine fail.
+All symmetric binary code operations with fixed two-label loading: {'first failure 1': 1242, 'first failure 2': 138, 'works': 78}
+r 2 maps 17 length 0 2
+length <=1 left, right, either 5 5 11
+length <=2 left only, right only, either unmixed, one each, LL or LR, unrestricted 8 8 14 17 17 17
+exactly LR alone 17 exactly LL or LR 17
+unbounded left, right 8 8
+recovered from exactly LR 17 maps
+same through one letter () (1,)
+distinguishing left, right letters 2 2 [True, False]
+r 4 maps 1367 length 0 2
+length <=1 left, right, either 67 67 667
+length <=2 left only, right only, either unmixed, one each, LL or LR, unrestricted 242 242 842 1367 1367 1367
+exactly LR alone 1367 exactly LL or LR 1367
+unbounded left, right 242 242
+recovered from exactly LR 1367 maps
+same through one letter () (1,)
+distinguishing left, right letters 2 2 [True, False]
+Adaptive reconstruction 2 maps 17 queries min/max 3 7
+Adaptive reconstruction 4 maps 1367 queries min/max 15 49
+Compatibility.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Two.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+All 289 pairs checked against direct action on every initial profile.
+156.0.8078.79 offline. Two matrices, 8 probe vectors, 64 production settings, 36 finite inspections and 512 request families verified.
+Controls and widths 320, 390, 790, 810, 970, 1240 passed. Seven static plates and one seven-page PDF.
+Reports 14–18 and pinned component replays passed.
+Replayed results and regenerated figures in /tmp/tmp.m6iRGKWvbO
