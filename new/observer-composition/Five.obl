@@ -1,0 +1,122 @@
+# Every exchange of two members of the five-axis frame.
+model Five {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p = other(a,b)
+u = other(p,c)
+v = other(p,d)
+w = other(u,d)
+case frame = [a,b,u,v,w]
+read zero = [0,0,0,0,0]
+tab = other(a,b)
+case outab = [turn(tab,a),turn(tab,b),turn(tab,u),turn(tab,v),turn(tab,w)]
+case aimab = [b,a,u,v,w]
+read erraba = other(compare(a,outab),compare(a,aimab))
+prove force(zero,0,erraba,0)
+read errabb = other(compare(b,outab),compare(b,aimab))
+prove force(zero,0,errabb,0)
+read errabc = other(compare(c,outab),compare(c,aimab))
+prove force(zero,0,errabc,0)
+read errabd = other(compare(d,outab),compare(d,aimab))
+prove force(zero,0,errabd,0)
+tau = other(a,u)
+case outau = [turn(tau,a),turn(tau,b),turn(tau,u),turn(tau,v),turn(tau,w)]
+case aimau = [u,b,a,v,w]
+read erraua = other(compare(a,outau),compare(a,aimau))
+prove force(zero,0,erraua,0)
+read erraub = other(compare(b,outau),compare(b,aimau))
+prove force(zero,0,erraub,0)
+read errauc = other(compare(c,outau),compare(c,aimau))
+prove force(zero,0,errauc,0)
+read erraud = other(compare(d,outau),compare(d,aimau))
+prove force(zero,0,erraud,0)
+tav = other(a,v)
+case outav = [turn(tav,a),turn(tav,b),turn(tav,u),turn(tav,v),turn(tav,w)]
+case aimav = [v,b,u,a,w]
+read errava = other(compare(a,outav),compare(a,aimav))
+prove force(zero,0,errava,0)
+read erravb = other(compare(b,outav),compare(b,aimav))
+prove force(zero,0,erravb,0)
+read erravc = other(compare(c,outav),compare(c,aimav))
+prove force(zero,0,erravc,0)
+read erravd = other(compare(d,outav),compare(d,aimav))
+prove force(zero,0,erravd,0)
+taw = other(a,w)
+case outaw = [turn(taw,a),turn(taw,b),turn(taw,u),turn(taw,v),turn(taw,w)]
+case aimaw = [w,b,u,v,a]
+read errawa = other(compare(a,outaw),compare(a,aimaw))
+prove force(zero,0,errawa,0)
+read errawb = other(compare(b,outaw),compare(b,aimaw))
+prove force(zero,0,errawb,0)
+read errawc = other(compare(c,outaw),compare(c,aimaw))
+prove force(zero,0,errawc,0)
+read errawd = other(compare(d,outaw),compare(d,aimaw))
+prove force(zero,0,errawd,0)
+tbu = other(b,u)
+case outbu = [turn(tbu,a),turn(tbu,b),turn(tbu,u),turn(tbu,v),turn(tbu,w)]
+case aimbu = [a,u,b,v,w]
+read errbua = other(compare(a,outbu),compare(a,aimbu))
+prove force(zero,0,errbua,0)
+read errbub = other(compare(b,outbu),compare(b,aimbu))
+prove force(zero,0,errbub,0)
+read errbuc = other(compare(c,outbu),compare(c,aimbu))
+prove force(zero,0,errbuc,0)
+read errbud = other(compare(d,outbu),compare(d,aimbu))
+prove force(zero,0,errbud,0)
+tbv = other(b,v)
+case outbv = [turn(tbv,a),turn(tbv,b),turn(tbv,u),turn(tbv,v),turn(tbv,w)]
+case aimbv = [a,v,u,b,w]
+read errbva = other(compare(a,outbv),compare(a,aimbv))
+prove force(zero,0,errbva,0)
+read errbvb = other(compare(b,outbv),compare(b,aimbv))
+prove force(zero,0,errbvb,0)
+read errbvc = other(compare(c,outbv),compare(c,aimbv))
+prove force(zero,0,errbvc,0)
+read errbvd = other(compare(d,outbv),compare(d,aimbv))
+prove force(zero,0,errbvd,0)
+tbw = other(b,w)
+case outbw = [turn(tbw,a),turn(tbw,b),turn(tbw,u),turn(tbw,v),turn(tbw,w)]
+case aimbw = [a,w,u,v,b]
+read errbwa = other(compare(a,outbw),compare(a,aimbw))
+prove force(zero,0,errbwa,0)
+read errbwb = other(compare(b,outbw),compare(b,aimbw))
+prove force(zero,0,errbwb,0)
+read errbwc = other(compare(c,outbw),compare(c,aimbw))
+prove force(zero,0,errbwc,0)
+read errbwd = other(compare(d,outbw),compare(d,aimbw))
+prove force(zero,0,errbwd,0)
+tuv = other(u,v)
+case outuv = [turn(tuv,a),turn(tuv,b),turn(tuv,u),turn(tuv,v),turn(tuv,w)]
+case aimuv = [a,b,v,u,w]
+read erruva = other(compare(a,outuv),compare(a,aimuv))
+prove force(zero,0,erruva,0)
+read erruvb = other(compare(b,outuv),compare(b,aimuv))
+prove force(zero,0,erruvb,0)
+read erruvc = other(compare(c,outuv),compare(c,aimuv))
+prove force(zero,0,erruvc,0)
+read erruvd = other(compare(d,outuv),compare(d,aimuv))
+prove force(zero,0,erruvd,0)
+tuw = other(u,w)
+case outuw = [turn(tuw,a),turn(tuw,b),turn(tuw,u),turn(tuw,v),turn(tuw,w)]
+case aimuw = [a,b,w,v,u]
+read erruwa = other(compare(a,outuw),compare(a,aimuw))
+prove force(zero,0,erruwa,0)
+read erruwb = other(compare(b,outuw),compare(b,aimuw))
+prove force(zero,0,erruwb,0)
+read erruwc = other(compare(c,outuw),compare(c,aimuw))
+prove force(zero,0,erruwc,0)
+read erruwd = other(compare(d,outuw),compare(d,aimuw))
+prove force(zero,0,erruwd,0)
+tvw = other(v,w)
+case outvw = [turn(tvw,a),turn(tvw,b),turn(tvw,u),turn(tvw,v),turn(tvw,w)]
+case aimvw = [a,b,u,w,v]
+read errvwa = other(compare(a,outvw),compare(a,aimvw))
+prove force(zero,0,errvwa,0)
+read errvwb = other(compare(b,outvw),compare(b,aimvw))
+prove force(zero,0,errvwb,0)
+read errvwc = other(compare(c,outvw),compare(c,aimvw))
+prove force(zero,0,errvwc,0)
+read errvwd = other(compare(d,outvw),compare(d,aimvw))
+prove force(zero,0,errvwd,0)
+refute covers(compare(a,frame),compare(b,frame))

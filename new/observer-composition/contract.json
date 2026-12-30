@@ -1,0 +1,14 @@
+{
+ "claim_id":"OBSERVER-01",
+ "mathematics":{
+   "assertion_tested":"The 12 commands act as A5, all 63 orbit menus have the recorded feasibility and lower envelope, five deletions and the positive eleven-state witness have the specified pair laws, and the matrices satisfy the tested sequential cells.",
+   "coefficient_domain":"Integers, rational numbers and exact complex radicals",
+   "conventions":"Indices 0..4, Heisenberg product appends on right, signs +/-1, unconditioned pair law",
+   "inputs":["Five binary profiles, all sign strings, Pauli matrices constructed in compute.py"],
+   "bounds":{"states":32,"commands":12,"subsets":63,"correlations":["-1/4","-1/5","0","1/4","1"]},
+   "non_claims":["No exhaustive search of quantum devices or unbounded histories. Those require the written proofs."]
+ },
+ "execution_artifacts":["compute.py"],
+ "software":[{"name":"Python","version":"3.12.14"},{"name":"SymPy","version":"1.14.0"}],
+ "randomness":{"used":false,"generator":"","seed":null}
+}
