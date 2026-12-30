@@ -45,7 +45,7 @@ $$
 $$
 It lies between $\Delta/2$ and $\Delta$ by $(1+v)/2$. Recentering around each ideal mean can exceed this box. The equality in item 3 uses **row oscillation** at most one, including the recentered scores. The zero-loss equivalence holds for either convention. A strict example appears below.
 
-Thus **all games preserve value iff one compiler matches every full response table**, for this rich class and the stated information about the recommendation. Neither decision nor compiler is obtained from an incidence diagram without the declared data. For one fixed full-support prior and unrestricted row scores the corresponding loss uses weighted mean TV inside the minimum. The zero test is identical.
+Thus **all games preserve value iff one compiler matches every full response table**, for this rich class and the stated information about the recommendation. Neither decision nor compiler is obtained from an incidence diagram without the declared data. For one fixed full-support prior and arbitrary row scores of oscillation at most one the corresponding loss uses weighted mean TV inside the minimum. The zero test is identical.
 
 ### What is actually observable
 

@@ -7,7 +7,7 @@ $$
  \log_2 D_Q(T,e),\quad\log_2 D_C(T,e)=\Theta_{a,e,A,B}(T^a)
  \qquad (0<e<D_{\rm tr}(A,B)/2).
 $$
-Here the statement applies to each logarithm separately. One initial preparation, all coordinates charged, fixed unitary or permutation per letter, no intermediate answer, and worst trace error of the actual state at every required stop. Absent letters and requests are promises. A definite classical start still costs linear bits, as does zero error in either model for the original two pure rays. At the midpoint one point suffices.
+Here the statement applies to each logarithm separately. The classical upper bound permits a mixed initial point and a terminal channel preparing the required state. One initial preparation, all coordinates charged, fixed unitary or permutation per letter, no intermediate answer, and worst trace error of the actual state at every required stop. Absent letters and requests are promises. A definite classical start still costs linear bits, as does zero error in either model for the original two pure rays. At the midpoint one point suffices.
 
 The graphs below use no calendar promise. In particular the powers $1/3,2/5,3/5$ already escape the depth list in [07 §04](../report-07/04-geometry.md). This is an existence theorem. It does not classify an arbitrary input graph or decide the possibility of irrational powers.
 

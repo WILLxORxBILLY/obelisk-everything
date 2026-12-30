@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 2dd8b45924e80d2c19d11a40de1c633fb0db254801383507e2e66bb7794beb3d  /workspace/scratch/w/fundamental/rust/target/debug/obelisk-lang
-a327459b2fa109dd41c732f6654a39aa1283d636ea1652cb6efc0fc033199750  Operational.lean
-4000a4f0889259845ccf333ca222a1c8b7c7f0d82a473160245de99406e10b9a  Operational.obl
+663f2a9b87878c213b2d982907c20841f68870ffb5dabf5df8c63ee561f819ca  Operational.lean
+d5b32d73fe7775005cc40de5a16bff54b9f6536c377697f70a214373d0bfa6a0  Operational.obl
 'Operational.commonKey' does not depend on any axioms
 'Operational.obstruction' does not depend on any axioms
 'Operational.glue' does not depend on any axioms
@@ -20,7 +20,12 @@ a327459b2fa109dd41c732f6654a39aa1283d636ea1652cb6efc0fc033199750  Operational.le
 'Operational.twoCounters' depends on axioms: [propext, Quot.sound]
 'Operational.toggle' does not depend on any axioms
 'Operational.oddCycle' does not depend on any axioms
-Operational.obl 4000a4f0889259845ccf333ca222a1c8b7c7f0d82a473160245de99406e10b9a 18 judgments exit 0
+'Operational.threeMessages' does not depend on any axioms
+'Operational.quantumThree' depends on axioms: [propext, Quot.sound]
+'Operational.clockFour' depends on axioms: [propext, Quot.sound]
+'Operational.cyclicFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Operational.seven' depends on axioms: [propext, Quot.sound]
+Operational.obl d5b32d73fe7775005cc40de5a16bff54b9f6536c377697f70a214373d0bfa6a0 22 judgments exit 0
 reverse line 15 exit 2, sole rejection 0
 reverse line 16 exit 2, sole rejection 1
 reverse line 17 exit 2, sole rejection 2
@@ -39,3 +44,7 @@ reverse line 33 exit 2, sole rejection 14
 reverse line 34 exit 2, sole rejection 15
 reverse line 36 exit 2, sole rejection 16
 reverse line 37 exit 2, sole rejection 17
+reverse line 41 exit 2, sole rejection 18
+reverse line 42 exit 2, sole rejection 19
+reverse line 43 exit 2, sole rejection 20
+reverse line 44 exit 2, sole rejection 21
