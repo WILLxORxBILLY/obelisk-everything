@@ -19,7 +19,7 @@ impl Independent {
         self.shift[i] ^= true;
     }
     pub fn prefix(&mut self, lo: usize, hi: usize) {
-        assert!(lo < hi && hi <= self.shift.len() && (hi - lo) % 2 == 0);
+        assert!(lo < hi && hi <= self.shift.len() && (hi - lo).is_multiple_of(2));
         let (n, odd) = self.bank.entry((lo, hi)).or_default();
         *n = (*n + 1).min(hi - lo);
         *odd ^= true;

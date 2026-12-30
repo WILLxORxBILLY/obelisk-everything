@@ -1,0 +1,47 @@
+# Case labels give two prefix lengths A,B from 0,1,2.
+# Starting from 00, A changes the first and possibly the second site.
+model Persistent { case [p00,p01,p02,p10,p11,p12,p20,p21,p22] }
+read unit = [1,1,1,1,1,1,1,1,1]
+read aL = [0,0,0,1,1,1,1,1,1]
+read aR = [0,0,0,0,0,0,1,1,1]
+read bL = [0,1,1,0,1,1,0,1,1]
+read bR = [0,0,1,0,0,1,0,0,1]
+
+# Persist the intermediate observation. It rules out A=0 but does
+# not decide whether A=1 or A=2.
+read seen = aL
+read impossible = change(other(unit,aL),aR)
+prove force(seen,1,aR,"free")
+prove force(seen,0,aR,0)
+prove force(impossible,1,aL,"infeasible")
+
+# Reuse the original realization, or draw a fresh B.
+read sameL = other(aL,aL)
+read sameR = other(aR,aR)
+read sameHome = change(other(unit,sameL),other(unit,sameR))
+read freshL = other(aL,bL)
+read freshR = other(aR,bR)
+read freshHome = change(other(unit,freshL),other(unit,freshR))
+prove force(seen,1,sameHome,1)
+prove force(seen,1,freshHome,"free")
+
+# Now reapply A, asking for the first site rather than the whole word.
+# Without the observation this is free, even after the same return to 00.
+read againL = other(sameL,aL)
+read againR = other(sameR,aR)
+prove force(unit,1,againL,"free")
+prove force(seen,1,againL,1)
+prove force(seen,1,againR,"free")
+
+# A returning word and the observation still lose a distinction.
+# Masking the question makes every excluded case answer zero.
+read onSeenR = change(seen,againR)
+refute covers([sameL,sameR,seen],onSeenR)
+prove covers([sameL,sameR,seen,aR],onSeenR)
+
+# A further observation after the fresh draw constrains the retained A.
+read seenAndChangedRight = change(seen,freshR)
+read bothChanged = change(seenAndChangedRight,freshL)
+prove force(seenAndChangedRight,1,aR,"free")
+prove force(bothChanged,1,aR,1)
+prove force(bothChanged,1,bL,0)

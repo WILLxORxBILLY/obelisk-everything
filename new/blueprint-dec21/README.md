@@ -1,4 +1,25 @@
 # December 21 · .obl Blueprint
+## Running the extension
+
+[Independent gap algorithm](INDEPENDENT.md) · [four-letter reconstruction](FOUR.md) · [weighted continuation contract](RECORDS.md) · [native circuits](native/README.md) · [Lean semantics](lean/Joint.lean)
+
+After keeping a first-site 1 from weighted stops (2,0,3), reuse forces return to 00 on both surviving paths. A fresh draw gives two returns among six paths with mass 9 out of 15. A path of zero mass can still refute a Force assertion. The caller enacts a choice only by supplying its index.
+
+From this directory with Rust 1.90 and Lean 4.36, run the following. Use a fresh destination for replay.py. The evaluator build and Lean dependency rebuild use scratch only.
+
+```sh
+export CARGO_TARGET_DIR="$(mktemp -d)"
+cargo test --release --locked -- --nocapture --test-threads=1
+lean -DwarningAsError=true lean/Joint.lean
+python3 -B replay.py /tmp/dec21-check > /tmp/check.tsv
+diff -u evidence/archive.tsv /tmp/check.tsv
+python3 -B verify_native.py /tmp/dec21-check
+```
+
+* [Rust replay](evidence/four.txt) recovered the 1,597 supports and checked **10,477,917** projected events against independent integer counts. This covers every ternary partial reading on one reconstructed closed walk per support. The walk matters for parity. [Offset](evidence/offset.txt) and [continuation tests](evidence/continuation.txt) are separate.
+* [Lean](evidence/joint.txt) verifies the weighted continuation semantics. [Native replay](evidence/native.txt) checks 44 new judgments. The archived evaluator emits an unavailable StandardComplexity import. Raw certify exits 2 in this build. [Both versions and logs](evidence/certificates/) are retained. As in the repository replay, verify_native.py removes only that unused import and checks the resulting concrete judgments in Lean. Certificates concern evaluated columns. They do not verify the compiler or Rust implementation.
+* All new work is isolated here. The exact historical comparison list and original seven-witness input were unavailable. Details and replay boundaries follow.
+
 
 ## Source and replay checkpoint
 

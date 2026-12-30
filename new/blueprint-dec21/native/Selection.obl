@@ -1,0 +1,33 @@
+# A candidate prefix length (0,1,2) and an independent supplied command
+# (0,1). The two weight bits encode integer weights (1,2,0).
+model Selection { case [p00,p01,p10,p11,p20,p21] }
+read unit = [1,1,1,1,1,1]
+read leftBit = [0,0,1,1,1,1]
+read rightBit = [0,0,0,0,1,1]
+read low = [1,1,0,0,0,0]
+read high = [0,0,1,1,0,0]
+read command = [0,1,0,1,0,1]
+
+# Structural support includes 11. Its mass is zero.
+read zeroMass = change(other(unit,low),other(unit,high))
+read positive = other(unit,zeroMass)
+read atEleven = change(leftBit,rightBit)
+prove force(unit,1,atEleven,"free")
+prove force(atEleven,1,zeroMass,1)
+prove force(positive,1,atEleven,0)
+prove force(change(positive,atEleven),1,leftBit,"infeasible")
+prove force(positive,1,leftBit,"free")
+
+# Explicit policy: admit the positive-mass candidate whose left bit
+# matches command. Neither support nor weights supply this command.
+read agrees = other(unit,other(leftBit,command))
+read selected = change(positive,agrees)
+read first = change(selected,other(unit,command))
+read second = change(selected,command)
+prove force(selected,1,leftBit,"free")
+prove force(first,1,leftBit,0)
+prove force(second,1,leftBit,1)
+prove force(selected,1,rightBit,0)
+refute covers([leftBit,rightBit,low,high],selected)
+prove covers([leftBit,rightBit,low,high,command],selected)
+prove covers([selected,command],[change(selected,leftBit),change(selected,rightBit)])

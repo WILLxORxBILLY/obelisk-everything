@@ -1,0 +1,29 @@
+# Persistent weighted continuations
+
+## Contract
+
+The [Rust record](src/record.rs) represents a function D(m,x) on mode and hidden word. Its value is a pair of arbitrary-precision natural numbers, witness count and mass. At the origin only (mode zero, all bits zero) has (1,1). The user supplies a finite menu of distinct alternatives. An edge e specifies a source mode, target mode, mask and weight w. For each compatible source and edge the update is
+
+    D′(target(e), x XOR mask(e)) += (count(m,x), w(e) × mass(m,x)).
+
+A missing edge rules out the transition. Two identical menu entries still give two witnesses. A zero weight leaves support intact. Indices are zero-based in site order. Prefix length k flips the first k sites of the given interval. Correlated tuples use one edge for the entire joint outcome. Reuse stores the relevant choice in the mode, then uses a unit-weight edge. Fresh draws charge a new factor. The caller specifies the sector wiring and whether the choices are fresh. Mode-dependent menus can represent finite memory and common causes.
+
+`keep(C)` zeros both components outside the **current** observation. On a future update this restriction travels with the surviving paths even if every observed site has changed. Immutable records allow multiple different continuations. `ask(Q)` sums on Q and subtracts from the present total to get the complementary side. Support uses count > 0. Parity uses count mod 2. A ratio is the exact mass numerator and total denominator, unreduced. If the denominator vanishes it is undefined. These are supplied path weights. A probability interpretation needs an appropriate weighting model. Integer tables can encode rational factors by clearing a common denominator per step across **all** modes. Clearing different denominators independently changes relative weights.
+
+`Actual::enact` takes an explicit index and checks the source mode and mask. Its result is one successor. This separate execution API never picks from a count, a positive mass or a Force answer. An externally supplied candidate can be checked against a record with `at`. A compressed record alone cannot authenticate the provenance of a particular past trace.
+
+## Why the record is sufficient
+
+For each state, all later options, weights and observations in this interface depend solely on its current key. Thus contributions of histories with equal keys factor through their sums by distributivity. Filtering, updating, projecting and composing preserve that equality. [Joint.lean](lean/Joint.lean) proves the list semantics against explicit labelled histories, including `xor_checkpoint` and the four Force cases. `compatible_iff` gives the condition for projection to commute with a step. Under the richer family that can isolate any mode and then test a word, `joint_iff_visible` shows that equality of every bin is also necessary for all future count/mass answers. A smaller family may permit more compression. Lean checks this semantic model separately from the Rust implementation.
+
+For example a retained choice can first restore 00. Two records that both currently show 00 can still react differently when that choice is replayed. Equal word histograms lose this distinction. This is the shared-boundary issue that matters here. Preserve the dependency that a permitted continuation can use.
+
+## Storage and costs
+
+A reduced ordered algebraic decision diagram shares identical suffix functions, including across mode roots. At a site, interchange the two children to apply an XOR flip. Scale just the mass at leaves and add aligned functions pointwise for edges with the same target mode. Eliminate a bit only when both children agree. A skipped bit means **both** choices share the same value. Totals multiply by two per skipped bit and conditioning may reintroduce it. Canonical postorder rebuilding removes unreachable nodes and makes the bytes independent of menu ordering. Loading checks the supplied interface name, node order, reductions, roots, nonnegative leaves, version and canonical encoding. The schema name is a caller contract, not authentication. Save the interface and future menu definitions with a checkpoint. A record carries no history log.
+
+For D nodes, E explicit edges and n sites, each edge transforms at most D nodes and initializes an n-bit mask. An addition visits at most the product of its operand sizes using memoized pairs. The sum of those costs depends on intermediate sizes. A k-site filter visits at most D(k+1) node/suffix pairs. Totals take one pass over nodes and roots. These are expected hash-table and arithmetic operation counts. Big integer costs grow with precision. Node counts and the explicit menu can grow exponentially. The recursive record implementation caps width at 512. The independent interval algorithm has no such explicit cap. Invalid indices and widths are programming errors. The byte loader returns None for invalid records.
+
+There is a concrete polynomial family. A product of b disjoint fresh two-site uniform prefix choices has 3^b live words. Each factor needs two internal nodes testing that the second bit implies the first. Their ordered conjunction shares all suffixes, giving exactly 2b+2 nodes including the two leaves. Per-site restrictions preserve this form up to simpler factors. [The test](tests/continuation.rs) builds b=80, keeps forty readings and checks the exact residual count. Equal small diagram size is not guaranteed for mixed weights or crossing dependencies.
+
+**Choose the backend before information is discarded.** Two and four draws of a two-site prefix have the same saturated support and parity. Their ordered witness counts are 9 and 81. No conversion of those summaries can reconstruct previous weights or conditioning. Feed the exact backend the original steps when these will matter.

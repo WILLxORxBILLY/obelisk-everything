@@ -31,3 +31,5 @@ fn normalize(width: usize, query: &Reading) -> Option<Vec<(usize, bool)>> {
         Some(v)
     }
 }
+mod record;
+pub use record::{Actual, Answer, Edge, Mode, Record, Total, MAX_SITES};
