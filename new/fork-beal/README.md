@@ -51,3 +51,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [One-bit formula lists](after/LISTS.md) give an equivalent unboundedness problem for a single repeated tuple panel, with a sharp uniform conclusion under failure.
 
 [Full records at the last possible width](after/WIDTH.md) are forced on a single family of real CNFs for every panel up to order $2^{n/2}$ changes on $n$ varying signs. One more bit defeats every table for free. The formulas have an exponentially large fixed part.
+
+[Finite-cap atlas](after/atlas/README.md) includes an explicit anchoring counterexample on ordered promised formulas and a size-calibrated width plot.

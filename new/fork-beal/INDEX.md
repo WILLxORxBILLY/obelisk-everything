@@ -53,3 +53,7 @@ Run Lean with the environment above and the compiled earlier modules in the sear
 * [Full records and width](after/WIDTH.md) · [Count](after/Count.lean) after Cap and Protected, then [Avoid](after/Avoid.lean), [Signs](after/Signs.lean), [Occupancy](after/Occupancy.lean), [Wide](after/Wide.lean) and [Edge](after/Edge.lean). [Four](after/logs/Count.log), [three](after/logs/Avoid.log), [five](after/logs/Signs.log), [five](after/logs/Occupancy.log), [three](after/logs/Wide.log) and [two](after/logs/Edge.log) reports. [Widest.obl](after/native/width/Widest.obl) · [28 judgments and reversals](after/native/width/verify.log) · [Unedited export receipt](after/native/width/exports.log).
 
 * [Combined continuation build](after/verify.py) · [Log](after/logs/verify.log) · [Native replay](after/native/check_all.py) · [Six raw hashes](after/native/all.log) · [Pins and receipts](after/RECEIPTS.md). The Lean build includes 16 new modules with 76 dependency reports, nine earlier dependencies with 50 reports and a joint import. Native checks cover 103 judgments with individual reversals and the corresponding unedited exports against the independent dependency.
+
+## Finite-cap atlas
+
+* [PairFamily.lean](after/atlas/native/PairFamily.lean) after Local · [Eight reports](after/atlas/native/PairFamily.log) · [PairControl.obl](after/atlas/native/PairControl.obl) · [54 judgments, reversals and export checks](after/atlas/native/verify.log) · [Matrices](after/atlas/native/matrices.json) · [Width and bit-count data](after/atlas/scale/README.md).
