@@ -242,3 +242,12 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o B
 'Buckets.labels_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Buckets.labels_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+bad8ee6da8ec062fd0edf73b7bc79116dd47f258eeaf6b6a26117eb2f7969388  ReturnRead.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o ReturnRead.olean ReturnRead.lean
+'ReturnRead.wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnRead.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnRead.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnRead.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnRead.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnRead.observed_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

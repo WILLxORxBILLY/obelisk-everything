@@ -61,6 +61,6 @@ print('Python',sys.version.split()[0], 'evaluator', digest(binary))
 print(subprocess.check_output(['lean','--version'],text=True).strip())
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     import runpy
-    tools = runpy.run_path(str(root/"words.py"))
+    tools = runpy.run_path(str(root/("return_test.py" if sys.argv[2:]==["--return"] else "words.py")))
     for name in tools["examples"]:
         tools["verify"](name,check(name,Path(tmp)))

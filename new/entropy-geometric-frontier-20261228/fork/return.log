@@ -1,0 +1,43 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ReturnRead.obl fb70f4a6afcf27c5f222c73b73fa30aaa19dceb864119b8080add4823f16f87a
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 20, 'status': 'forced', 'value': False}
+2 force proved {'least_false': 15, 'least_true': 12, 'status': 'free'}
+3 covers refuted {'answers': [0, 1], 'collision': [0, 12], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+4 covers proved {'attained_classes': 6, 'status': 'determined'}
+5 derive proved {'status': 'derived', 'tree_change_cost': 3}
+6 derive refuted {'least_twin': [0, 12], 'status': 'collision'}
+7 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+8 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+9 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+10 force proved {'least_witness': 20, 'status': 'forced', 'value': False}
+11 covers refuted {'answers': [0, 1], 'collision': [0, 20], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+12 derive refuted {'least_twin': [12, 20], 'status': 'collision'}
+13 derive proved {'status': 'derived', 'tree_change_cost': 1}
+14 covers refuted {'answers': [0, 1], 'collision': [0, 16], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+15 force proved {'least_false': 0, 'least_true': 16, 'status': 'free'}
+16 positive judgments and 16 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 9d9cc6e1be6f49d4200f743a2c68a310de4532079fd6116c62a943db6131359b
+'Cert_Return.j_0_force_checked' depends on axioms: [propext]
+'Cert_Return.j_1_force_checked' depends on axioms: [propext]
+'Cert_Return.j_2_force_checked' depends on axioms: [propext]
+'Cert_Return.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Return.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Return.j_5_derive_proved' depends on axioms: [propext]
+'Cert_Return.j_6_derive_refuted' depends on axioms: [propext]
+'Cert_Return.j_7_force_checked' depends on axioms: [propext]
+'Cert_Return.j_8_force_checked' depends on axioms: [propext]
+'Cert_Return.j_9_force_checked' depends on axioms: [propext]
+'Cert_Return.j_10_force_checked' depends on axioms: [propext]
+'Cert_Return.j_11_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Return.j_12_derive_refuted' depends on axioms: [propext]
+'Cert_Return.j_13_derive_proved' depends on axioms: [propext]
+'Cert_Return.j_14_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Return.j_15_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 6a0e3a0447254df4c6dbc450b45c28584173a442f1566b2bc81b27fe55b2a9d2
+Endpoint laws from the actual answer column
+packet M Z 8/21 4/21609 shell residual 0
+midnight M Z 3/8 1/16 shell residual 261415/4096
+upper M Z 25/98 144/2401 shell residual 5661154071/92236816
+cone M Z 0 0 shell residual 0
