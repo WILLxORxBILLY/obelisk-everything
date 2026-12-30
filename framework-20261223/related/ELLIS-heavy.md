@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`beb22876…`), after `checks/ellis/computed/fix_heavy.pl` (read first) was run here on `711e3315…`; the result matches. It was written at Billy's "Force the weight". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`50fb38c0…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_heavy_2.pl`) were run here on `beb22876…`; the result matches. First version `711e3315…`, corrected by `fix_heavy.pl`. It was written at Billy's "Force the weight". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisHeavy.lean` (the report's `Heavy.lean`; Mathlib v4.15.0, stands alone). It is the session's `Heavy.lean` after `fix_heavy_lean.pl` (read first; `18623d62…` to `cdeaaa74…`, matched), with 12 theorems, and compiles (exit 0, no `sorry`, standard axioms only). `body`, `falls_alike` and `both_ways` are one line each, as the report says.
 - `.obl`: `checks/ellis/obl/fiftyfirst/` holds `W1_all_alike.obl` and its generator `gen_w1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/kept.lean` (read first) was run here with 20,000 tries: 5,954 turns; lines 8 all along; start items in the meanings between 9 and 45; acts 5,954. As the report says.
@@ -23,7 +23,7 @@ The question left by `PRICE.md`: in the added formulation a thing counts by the 
 2. **So a body weighs the count of its lines.** [Lean: `body`] Matter is no free number for each thing. Only the count is in the start.
 3. **A place must be silent to all things.** If a place were other to a thing, nothing would weigh anything. [Lean: `place_no_thing`] So no comparing says where a thing is. [Lean: `no_where`] **Where each thing is must be supplied.** `PRICE.md` had that hidden. The price is five things, and not four.
 4. **All bodies fall alike,** and what one does to another, the other does to it. [Lean: `falls_alike`, `both_ways`]
-5. **In nature a count of lines is not enough.** A bound body weighs a little less than its parts. A count cannot do that, if each line acts as often as when it is free.
+5. **In nature a count of lines is not enough.** A bound body weighs a little less than its parts. A count cannot do that, if each line acts as often as when it is free. (`BOUND.md`: it does not. Near other lines a line is shorter. So a body that the pull binds does weigh less.)
 
 ---
 
@@ -79,7 +79,7 @@ One number stands for three things: how much a body pulls, how much it is pulled
 - **All fall alike:** fits. Titanium and platinum fall alike to about 3 parts in 10¹⁵ (MICROSCOPE, 2022).
 - **Pulling and being pulled:** fits. Aluminium and iron show no difference to 4 parts in 10¹⁴ (V. V. Singh and others, by laser to the moon, 2022).
 - **Things that weigh differently:** no test. A proton weighs 1,836.15 times as much as an electron. By a count both would be bodies of many lines.
-- **A bound body: does not fit.** A proton and a neutron, bound to each other, weigh 0.12 percent less than apart. The core of helium weighs 0.75 percent less than its parts. A count of lines gives no difference at all. [Numbers from general knowledge]
+- **A bound body:** ~~does not fit.~~ (Too harsh, see `BOUND.md`: lines can be shorter, and lines can leave. What is missing here is the force that binds a core.) A proton and a neutron, bound to each other, weigh 0.12 percent less than apart. The core of helium weighs 0.75 percent less than its parts. A count of lines gives no difference at all. [Numbers from general knowledge]
 
 ## 6. Beside Ellis
 
@@ -103,7 +103,7 @@ In the law that Ellis and others argue for (2011, see `EMPTY.md`), what stands i
 
 ## 9. The next reduction
 
-By line 4 of the price a thing counts by its acts. But things that are other to each other cannot act at the same beat (step 170 of the chain, `one_item_each`: which of the two is first would have to be supplied; not checked here). So in a body whose parts are other to each other, the parts must take turns. **So the question to force is: does a bound body act less often than its parts would, and so weigh less?** That is where section 5 fails.
+By line 4 of the price a thing counts by its acts. But things that are other to each other cannot act at the same beat (step 170 of the chain, `one_item_each`: which of the two is first would have to be supplied; not checked here). So in a body whose parts are other to each other, the parts must take turns. **So the question to force is: does a bound body act less often than its parts would, and so weigh less?** (`BOUND.md`: yes, but not by taking turns. Its lines are shorter.) That is where section 5 fails.
 
 ## 10. How it was checked
 
