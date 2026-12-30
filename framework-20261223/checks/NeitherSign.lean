@@ -297,8 +297,18 @@ theorem neither_ahead (h : IsStart R) (m : V) : Tendsto (fun n => Ex F (fun R' =
     rw [Ex_div, div_le_div_iff₀ (by positivity) (by linarith)]
     have := square_le (F := F) h m n
     nlinarith [mul_le_mul_of_nonneg_right this (by linarith : (0 : ℝ) ≤ n), mul_nonneg c0 (by linarith : (0 : ℝ) ≤ n)]
+/-- **5. Lots** (CHAIN step 148). Let several ready comparisons go together, by any chance ch on the lots, so that each ready one has the same chance c to be in the lot. Then on the mean the
+difference from the start shrinks by the part c. All together is c = 1: nothing is left. One at a time is c = 1 / (how many are ready). -/
+theorem lots (g : Good F N s R) (m : V) (Ls : Finset (Finset (Item V × Item V))) (ch : Finset (Item V × Item V) → ℝ) (c : ℝ)
+    (fair : ∀ p ∈ ready F R, ∑ L ∈ Ls, (if p ∈ L then ch L else 0) = c) (one : ∑ L ∈ Ls, ch L = 1) :
+    ∑ L ∈ Ls, ch L * (net F R m - N m + ∑ p ∈ readyAt F R m, if p ∈ L then val F (mk p) else 0) = (1 - c) * (net F R m - N m) := by
+  have e : ∑ L ∈ Ls, ch L * ∑ p ∈ readyAt F R m, (if p ∈ L then val F (mk p) else 0) = c * ∑ p ∈ readyAt F R m, val F (mk p) := by
+    simp only [mul_sum]; rw [sum_comm]; refine sum_congr rfl fun p hp => ?_
+    rw [← fair p (mem_filter.1 hp).1, sum_mul]; refine sum_congr rfl fun L _ => ?_; split_ifs <;> ring
+  simp only [mul_add, sum_add_distrib]; rw [← sum_mul, one, e]; have := ledger g m; linear_combination c * this
 end NeitherSign
 #print axioms NeitherSign.ledger
 #print axioms NeitherSign.mean_net
 #print axioms NeitherSign.mean_square
 #print axioms NeitherSign.neither_ahead
+#print axioms NeitherSign.lots
