@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[16 · Why 0, 2 and 3?](REPORT-16.md)
+
 [15 · What arithmetic and direction does a crossing force?](REPORT-15.md)
 
 [13 · Can exterior relations carry an occurrence?](REPORT-13.md) · [14 · Exact recovery counts and precision](REPORT-14.md)

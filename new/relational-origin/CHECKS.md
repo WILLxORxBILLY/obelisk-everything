@@ -179,3 +179,22 @@ python3 direction/enumerate.py
 ```
 
 All exit zero. [Scalar Lean proof](evidence/local-lean.txt) starts with the four-slot identity, zero axes and two-sided inverses, proves commutation, the three operator identities, and builds addition, its laws, and the associative distributive product on one orbit covering all values. [Direction](evidence/direction-lean.txt) checks the return argument on the two nonpivot link values. The model translation, disconnected cover, pair of complete-effect witnesses, and interpretation of the assumptions are written proofs. Only the standard dependencies printed in the logs are used. No admissions. [Enumeration](evidence/laws.txt) covers every parity-compatible reversible update on four labelled values with fixed zero axes. The two zero specializations have no choices. Each of the nine other input pairs has four available permutations. It also checks the disconnected order-six example. [Tables](evidence/laws.json) are indexed by row-major argument pairs. Entries give the images of 0, 1, 2 and 3 in that order.
+
+## Report 16
+
+Run from this directory with the native interpreter in B, as above.
+
+```sh
+D=$(mktemp -d)
+export LEAN_PATH="$D"
+lean -o "$D/Origin.olean" Origin.lean
+lean direction/Orbit.lean
+python3 direction/pairs.py
+(cd direction && python3 ../native.py Orbit.obl)
+g++ -std=c++17 -O3 -Wall -Wextra direction/unit.cpp -o "$D/unit"
+"$D/unit" > "$D/output"
+diff evidence/unit.txt "$D/output"
+python3 direction/verify.py
+```
+
+[Lean output](evidence/orbit-lean.txt) records the three support cardinalities for arbitrary separated rows. [Native](evidence/orbit-native.txt) checks the first component of the turn against the predicted next position on all 225 ordered inputs by four separating comparisons. The second component is the old first by definition. Each of the four accepted judgments fails alone when reversed. [Independent replay](evidence/pair-tests.txt) includes all positive first-hit swaps at two loadings, distinguished silent swaps with the link suppressed, 6,750 ordered triples for the braid, 5,460 three-slot growth tests, and the six last modular collisions.
