@@ -203,6 +203,30 @@ ProducePrice.pigeon ::
 ProducePrice.produce_needs_register :: ∀ (x y x' y' : Bool × Bool), s x y = s x' y' → x = x' ∧ y = y'
 ProducePrice.pts_dist :: i ≠ j
 ProducePrice.pts_zero :: 
+RankCount.apply_length :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.apply_xor :: ∀ (c : List Bool), c ∈ cs → c.length = m ;; v.length = cs.length ;; v'.length = cs.length
+RankCount.cnt_congr :: ∀ (v : List Bool), v.length = n → P v = Q v
+RankCount.cnt_or :: ∀ (v : List Bool), v.length = n → (P v && Q v) = false
+RankCount.cnt_pos :: 0 < ObeliskChain.RankCount.cnt n P
+RankCount.cnt_pos_of :: v.length = n ;; P v = true
+RankCount.cnt_single :: u.length = m
+RankCount.cnt_translate :: u.length = n
+RankCount.cnt_zero :: ∀ (v : List Bool), v.length = n → P v = false
+RankCount.inIm_iff :: 
+RankCount.index_formula :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.rank_count :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.sel_xor :: c.length = m
+RankCount.xorL_assoc :: u.length = v.length ;; v.length = w.length
+RankCount.xorL_cancel :: c.length = w.length
+RankCount.xorL_comm :: 
+RankCount.xorL_eq_iff :: u.length = v.length ;; v.length = w.length
+RankCount.xorL_length :: u.length = v.length
+RankCount.xorL_self :: 
+RankCount.xorL_swap4 :: a.length = b.length ;; b.length = c.length ;; c.length = d.length
+RankCount.xorL_zeros :: 
+RankCount.xorL_zeros' :: c.length = m
+RankCount.zeros_xorL :: 
+RankCount.zeros_xorL' :: c.length = m
 SignedComm.comm_is_interaction :: 
 SignedComm.commute :: 
 SignedComm.f9_product :: 
