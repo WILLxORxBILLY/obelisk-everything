@@ -1,0 +1,27 @@
+# c is adjacent to a,b,d. The extra probes u,v distinguish a and b.
+model Twice {
+ port [c,a,b,d,u,v]
+ compare = [[0,1,1,1,0,0],[1,0,0,0,1,0],[1,0,0,0,0,1],[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,1,0,0,0]]
+}
+ca = produce(c,a)
+cab = produce(ca,b)
+cabd = produce(cab,d)
+t = produce(cabd,c)
+free = other(other(a,b),d)
+case choices = [t,free]
+read observed = [compare(c,choices),compare(a,choices),compare(b,choices),compare(d,choices),compare(u,choices),compare(v,choices)]
+read zero = other(compare(d,choices),compare(d,choices))
+prove covers(zero,observed)
+prove force(zero,0,compare(c,choices),1)
+prove force(zero,0,compare(a,choices),0)
+prove force(zero,0,compare(b,choices),0)
+prove force(zero,0,compare(d,choices),0)
+prove force(zero,0,compare(u,choices),1)
+prove force(zero,0,compare(v,choices),1)
+# Exhaust the positive outputs without c. The two nontrivial components
+# each give their two generators and their sum. The isolated d stays d.
+case without = [a,u,produce(a,u),b,v,produce(b,v),d]
+read leftHit = compare(u,without)
+read rightHit = compare(v,without)
+prove force(leftHit,1,rightHit,0)
+prove force(rightHit,1,leftHit,0)
