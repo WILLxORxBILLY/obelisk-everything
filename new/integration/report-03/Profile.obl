@@ -1,0 +1,42 @@
+model Profile {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+ab = other(a,b)
+case src = [z,b,a,ab]
+read old = compare(b,src)
+read slot = compare(a,src)
+read one = [1,1,1,1]
+read image = other(old,one)
+read restored = other(image,one)
+read before = change(image,slot)
+read after = change(old,slot)
+prove force(old,0,after,0)
+refute covers([old,after],slot)
+prove covers([image,slot],old)
+prove covers([image,slot],before)
+prove force(old,0,restored,0)
+prove force(old,1,restored,1)
+read j = [0,0,0,0,1,1,1,1]
+read x = [0,0,1,1,0,0,1,1]
+read y = [0,1,0,1,0,1,0,1]
+read sum = other(x,y)
+read picked = other(x,change(j,sum))
+read tag = other(j,sum)
+prove covers([x,y,tag],j)
+refute covers(tag,j)
+refute covers([picked,j],tag)
+prove covers([tag,picked,j],x)
+prove covers([tag,picked,j],y)
+read h = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read k = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read v = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read w = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read vert = other(h,v)
+read nothoriz = other(k,w)
+read agree = other(vert,nothoriz)
+prove covers([h,v],vert)
+prove covers([k,w],nothoriz)
+refute covers([h,k],vert)
+prove force(agree,0,other(vert,nothoriz),0)
