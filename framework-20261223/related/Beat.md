@@ -53,6 +53,7 @@ As a doubles each time, these parts add up to a finite sum. That is what `any_be
 
 ## What it does not say
 
+- That nothing is left out in *every* run. For c below 1 it is so with probability 1. For c = 1 it is so in every run.
 - One pair and its copies: there the mix goes on swinging in drawn runs, and the size of the swing depends on c. [scan: `checks/BeatScan.py`] Not proved for c below 1.
 - Comparisons that sway each other in a beat. If all go or none, it is rounds with pauses, and step 162 covers it. In between: not examined.
 - A start with no end.
