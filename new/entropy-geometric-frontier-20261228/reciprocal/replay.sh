@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/reciprocal.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in ../fork/ReturnRead ../selection/Regroup ../selection/Match ../selection/Coincidence ../enact/Service ../enact/Criterion Feedback Drift; do
+for file in ../fork/ReturnRead ../selection/Regroup ../selection/Match ../selection/Coincidence ../enact/Service ../enact/Criterion Feedback Drift Probe; do
   m=${file##*/}
   cp "$here/$file.lean" .
   sha256sum "$m.lean"

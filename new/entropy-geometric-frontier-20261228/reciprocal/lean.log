@@ -88,3 +88,14 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o D
 'Drift.fixed_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Drift.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+95c3d37a909d6d59aacdcf0e4018bf58b09c0b091b68a69c35d6afd9eb33c4a4  Probe.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Probe.olean Probe.lean
+'Probe.wire' does not depend on any axioms
+'Probe.nonlinear' does not depend on any axioms
+'Probe.unique' does not depend on any axioms
+'Probe.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.explained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.seven' depends on axioms: [propext, Quot.sound]
+exit 0

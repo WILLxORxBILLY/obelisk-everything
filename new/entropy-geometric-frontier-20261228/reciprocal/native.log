@@ -1,0 +1,84 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Feedback.obl 2ceaaca81afc5d8db972bc196e6099c641545a5a67851f18e8f27ee1df47ce50
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 16, 'status': 'forced', 'value': False}
+5 force proved {'least_false': 9, 'least_true': 25, 'status': 'free'}
+6 covers proved {'attained_classes': 6, 'status': 'determined'}
+7 covers refuted {'answers': [0, 1], 'collision': [9, 25], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+8 covers refuted {'answers': [0, 1], 'collision': [16, 25], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+9 covers refuted {'answers': [1, 0], 'collision': [8, 9], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+10 derive proved {'status': 'derived', 'tree_change_cost': 4}
+11 derive refuted {'least_twin': [0, 8], 'status': 'collision'}
+12 derive refuted {'least_twin': [8, 24], 'status': 'collision'}
+13 derive proved {'status': 'derived', 'tree_change_cost': 1}
+14 positive judgments and 14 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity cafa2ea460cf7afca913108c82da97811be009b7bd98695c8e4d371724056d3f
+'Cert_Feedback.j_0_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_1_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_2_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_3_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_4_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_5_force_checked' depends on axioms: [propext]
+'Cert_Feedback.j_6_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Feedback.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Feedback.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Feedback.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Feedback.j_10_derive_proved' depends on axioms: [propext]
+'Cert_Feedback.j_11_derive_refuted' depends on axioms: [propext]
+'Cert_Feedback.j_12_derive_refuted' depends on axioms: [propext]
+'Cert_Feedback.j_13_derive_proved' depends on axioms: [propext]
+Copy without unused import, exit 0 bcce07fda3886e990b81c0f54c8eb4c67537b8ded83fb1d47367d04fe909af60
+All 32 diagonal return inputs and flags agree.
+Witness.obl 63c7e57f74f958af3b09d5c2fbbf09a11216a9b05598f1cf10745544f7a12452
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+2 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+3 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+4 covers proved {'attained_classes': 6, 'status': 'determined'}
+5 derive proved {'status': 'derived', 'tree_change_cost': 16}
+6 perp proved {'has_hidden_twins': False, 'least_twin': None}
+7 perp refuted {'has_hidden_twins': True, 'least_twin': [0, 3]}
+8 force proved {'least_false': 2, 'least_true': 4, 'status': 'free'}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity d44bb317eed1be5ada088abea938d90a424b0ebfbe8024f8747617ef52d9ab3d
+'Cert_Witness.modelD_valid' depends on axioms: [propext]
+'Cert_Witness.alg_c_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp0_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq0_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm0_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn0_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp1_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq1_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm1_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn1_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp2_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq2_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm2_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn2_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp3_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq3_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm3_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn3_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp4_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq4_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm4_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn4_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regp5_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regq5_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regm5_verified' depends on axioms: [propext]
+'Cert_Witness.alg_regn5_verified' depends on axioms: [propext]
+'Cert_Witness.j_0_force_checked' depends on axioms: [propext]
+'Cert_Witness.j_1_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Witness.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Witness.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Witness.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Witness.j_5_derive_proved' depends on axioms: [propext]
+'Cert_Witness.j_6_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Witness.j_7_perp_checked' depends on axioms: [propext, Classical.choice]
+'Cert_Witness.j_8_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 ef77d61ce2c72da98aa26d99873a229fbedced9f62ac30312ae1d0d44025768c
+Both private phases checked on all six actual paths.

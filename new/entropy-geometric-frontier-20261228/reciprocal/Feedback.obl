@@ -1,0 +1,47 @@
+# Two live ticks. First address only. Diagonal Return on the second reply.
+model Feedback { case 32 }
+read past = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read same = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read before = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read moved = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read want = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read call = other(before,want)
+read pivot = other(before,moved)
+read miss = change(call,other(one,pivot))
+read after = other(before,change(call,pivot))
+read success = change(same,other(one,other(after,want)))
+read zero = other(one,one)
+read a = other(after,zero)
+read b = other(want,zero)
+read c = other(after,zero)
+read d = other(want,zero)
+read u = other(one,zero)
+read v = other(one,zero)
+read ab = other(a,b)
+read cd = other(c,d)
+read bothSplit = change(ab,cd)
+read neitherSplit = change(other(one,ab),other(one,cd))
+read flipped = change(neitherSplit,other(a,c))
+read rare = change(u,v)
+read answer = other(change(other(one,bothSplit),rare),flipped)
+read served = change(same,answer)
+read blocked = other(same,served)
+read stop = other(served,change(past,blocked))
+read overlap = change(past,stop)
+read returned = other(other(zero,stop),stop)
+read again = other(returned,stop)
+prove force(zero,0,other(served,success),0)
+prove force(zero,0,other(overlap,change(past,same)),0)
+prove force(zero,0,returned,0)
+prove force(past,0,other(stop,success),0)
+prove force(past,1,other(stop,same),0)
+prove force(blocked,1,stop,"free")
+prove covers([past,same,success],again)
+refute covers([same,success],again)
+refute covers([past,success],again)
+refute covers([past,same],again)
+prove derive([past,blocked,served],stop)
+refute derive([returned],again)
+refute derive([stop],overlap)
+prove derive([past,stop],overlap)
