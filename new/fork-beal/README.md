@@ -13,3 +13,5 @@ This study returns to the December 21 Fork and Beal transfer. It starts from [th
 [Exact parity criterion](PARITY.md) · [Sharp obstruction](SHARP.md). Even for two fixed targets and one exposed bit, two panels of full degree can share the identical paid gates and agree in all joint parity tests weighted through raw degree $n-2$. One has all four answers at one record. The other never does. Degree $n-1$ always suffices for the algebraic test. This degree counts a diagnostic weight in the proof, separate from the cost of producing the panel.
 
 [December 21 source audit](PROVENANCE.md) · [Beal reading](BEAL-READING.md).
+
+[The finite-set minimum](DISPLAY.md) now has a [full row-by-row Lean proof](BLOCKS.md), including zero-length and one-bit blocks. [Fork reading](FORK-READING.md) traces the other side of the transfer and identifies the limits of the recovered claims.

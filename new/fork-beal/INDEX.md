@@ -21,3 +21,5 @@ done
 ```
 
 All three compiled with exit 0. The ANF coefficient convention in `Degree` is the parity on a coordinate face. The proof index separates these checks from the arguments by hand.
+
+* [T04](FORK-READING.md) · [Blocks.lean](Blocks.lean) · [Indexed.lean](Indexed.lean) · [Display.lean](Display.lean). [Nine](logs/Blocks.log), [thirteen](logs/Indexed.log) and [two](logs/Display.log) reports. [Std rebuild](BLOCKS.md#limits-and-replay) and [finite-set bridge](DISPLAY.md#rebuild) both passed. These complete the earlier hand argument in Lean.
