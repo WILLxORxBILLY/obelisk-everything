@@ -2692,6 +2692,20 @@ at p = 5 and p = 7.
 - All three theorems depend on no axioms (pure kernel computation, about 5 minutes).
 - The same predicates, run independently in Python, also find no counterexample.
 
+## 28. Higher precision and non-symmetric searches at p = 11 (running)
+
+- Higher precision on the open lengths at p = 7:
+  - the 3-adic central test at 3^5 does not exclude 24 or 30 (`b16_local3c_K5.out`); 33 pending;
+  - the 2-adic test at 2^7 for 24 and 40 is still running (`b16_local2c_K7.out`).
+- Non-symmetric short lists at p = 11 (`b16_p11_sample.py`):
+  - 11 entries 11u, at least 6 distinct values, entries up to 154;
+  - kept only if they pass the parity and cube-root conditions of the law of 2e for n = 11;
+  - lengths 109 to 300, which the parity test leaves open (non-symmetric pairs face the lower
+    barrier).
+  - First 52 short lists: no partner (all proved partner-free by HiGHS).
+- The doubled and tripled known short lists (26d): 80 of 128 cases done, 72 proved partner-free,
+  8 undecided, none found.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
