@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`5dbc202c…`). It was written at Billy's "Force the tick". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`ebbb1b94…`), after `checks/ellis/computed/fix_tick.pl` (read first) was run here on `5dbc202c…`; the result matches. It was written at Billy's "Force the tick". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisTick.lean` (the report's `Tick.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). Also saved: `checks/EllisPlus.lean` (sha256 `f647f2cf…`), the session's attack on step 160 of the Pusey session: a count of lines keeps less of every pattern than of the even one, so no count gives the sign of a time (`less`); it compiles, standard axioms.
-- `.obl`: `checks/ellis/obl/fortysixth/` holds `K1_tick.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
+- `.obl`: `checks/ellis/obl/fortysixth/` holds `K1_tick.obl` and its generator, as changed by `checks/ellis/computed/fix_gen.pl` (read first; the result matches `7f0a0ada…`); the generator (text only) rewrites the file byte for byte (`fe72d463…`). `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/strips.lean` (read first) was run here with 1000: −47.233643 against −47.232402, −127.090446 against −127.089186, −180.632037 against −180.630795, as reported.
 - Notes from the framework session: the minus sign rests on the demand that news never carries less than nothing, supplied in STRETCH.md; the program counts squares of ticks with a plus, as the report says; "nothing seen outruns the news" is the session's step from `each_alone` and `front`. Whether any of it enters the chain is Billy's decision.
 
 # Is a tick just one more edge?
 
-Agent-written, Dec 30, 2026. Forty-sixth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Forty-sixth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 1, 4, 6 and 11.
 
 The question left by `RATIO.md`: lengths belong to edges, and F, the pace of clocks, belongs to places. That all that is held at a place goes at one pace had to be read in. But a pace says how long a tick is, and a tick joins two things, as an edge does. Is it one more edge?
 
@@ -32,7 +32,7 @@ The question left by `RATIO.md`: lengths belong to edges, and F, the pace of clo
 
 A clock is a thing h with its partner y (`CLOCK.md`). A tick makes the next thing h′ from the two. A made thing is other to both of its makers. So h′ is other to h. The comparison of h′ with h gives the same as that of two neighbours. [.obl: K1]
 
-**So by comparing, nobody can tell a tick from an edge.** What tells them apart is the record: of h and h′ the one was made from the other. And so the opposite sign of point 3 cannot be read off in the register. It comes from what is asked of the news.
+**So one comparison cannot tell a tick from an edge.** What tells them apart is the record: of h and h′ the one was made from the other. ~~By comparing, nobody can tell a tick from an edge.~~ That said too much. A run of ticks does not read as a run of edges: two ticks on, a clock that keeps to itself reads as at first, and two edges on, a place reads otherwise. [.obl: K1] But no reading gives the opposite sign of point 3. It comes from what is asked of the news.
 
 ## 2. The strip
 
@@ -68,6 +68,8 @@ The rule of `STRETCH.md` can be written for four directions, with a number for e
 
 From the last line: what a shape p keeps, when it changes at the rate v, is w²p² − σv², times the strength. [Lean: `is_kept`] That is never below nothing just when σ is not above 0. [Lean: `sign_forced`] And σ = 0 would mean that ticks do not count, so nothing could travel. **So σ is below 0.**
 
+The demand in full: something is kept, and for all that travels it is above nothing. It is asked only of what travels. The size does not travel, and its store may be below nothing (`STRETCH.md`). In other words: what travels goes to and fro, and does not run away.
+
 This is the third thing that this one demand gives. Before it gave that the size is held, and that matter slows clocks (`STRETCH.md`).
 
 *Counting would not give it.* A count of lines is never below nothing. So in each step each pattern keeps less than the even one, and it fades like heat. That is the sign of an edge. (A step of the Pusey session found that sign for depth.) Keeping gives the other sign.
@@ -86,7 +88,7 @@ So links and ticks are measured by one ruler. What that ruler is in metres is no
 
 In `STRETCH.md` F held the size all at once over the whole net. Does something go faster than the news then? No:
 
-- Since things can be moved without any change, they can be placed so that one simple condition holds. (The moves that do it obey the rule of the news themselves, so they can be found from tick to tick. [Standard])
+- Since things can be moved without any change, they can be placed so that one simple condition holds. (The moves that do it obey the rule of the news themselves, so they can be found from tick to tick. [Standard]) In physics this is the choice of de Donder, or harmonic coordinates.
 - Then each of the ten numbers travels by itself, by the act of `NEWS.md`, with its own part of the matter. [Lean: `each_alone`]
 - By that act nobody at distance f can tell anything before tick f + 2. [Lean: `front` of `News.lean`]
 - What can be seen are gaps, and a gap is read from numbers close by. [Mine]
@@ -129,7 +131,7 @@ Now there is one rule for lengths and ticks, and it is not only for weak pulls. 
 ## 11. How it was checked
 
 - Lean 4.15.0, Mathlib v4.15.0. `Tick.lean`: 11 theorems. No gaps, only standard axioms. `at_rest`, `news` and `second_ticks` are for a wave along one direction of the net. No direction of space is favoured, so that is enough. [Mine]
-- One `.obl` file, 6 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- One `.obl` file, 7 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - The program: F at most 1/10, 1/100 and 1/1000.
 - Papers, read in part: G. F. R. Ellis, "Physics in the Real Universe: Time and Spacetime" (2006), arXiv:gr-qc/0605049, section 3.3. M. Tegmark (1997), arXiv:gr-qc/9704009, section IV B 2.
 
