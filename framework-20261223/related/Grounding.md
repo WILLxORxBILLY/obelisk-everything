@@ -631,7 +631,7 @@ Billy, Dec 30: "figure it out by following pure math and logic". Step 176.
 
 **Collision.** Two ready comparisons. One goes now, the other waits.
 
-**What could tell them apart?** What the two mean: no, by decision 3. How they were made or how long they have waited: no, by decision 4. What else is there: no, by P2. A coin or a clock: no, it is not one of the two; the register admits chance "only as an explicit seed in the record", and P2 does not look at it.
+**What could tell them apart?** What the two mean: no, by decision 3. How they were made or how long they have waited: no, by decision 4. What else is there: no, by P2. A coin or a clock: no, by P2, for it is not one of the two. (The register does not forbid chance by itself: it admits it "only as an explicit seed in the record". Such a seed is a third thing, and P2 does not look at it.)
 
 **Report.**
 1. *Forced:* nothing tells them apart, so all go or none does. One was performed (decision 1). So all go. [Lean: `performed_now`, no axioms; `so_rounds`]
