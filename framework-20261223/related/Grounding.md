@@ -593,6 +593,23 @@ Step 148 (the Pusey session's) proved for rounds, near even, that every frame se
 
 **Outcome.** Force, given the beat. Complete.
 
+### Run T. Does everything that can be compared get compared?
+
+The Lincoln session read "get compared" in the answer of Dec 29 (Run M) as *done*. I had used it as *allowed*. The question had been loose, and it was mine.
+
+**Collision.** Two runs from one x and one y allow the same comparisons. In one, `[y, x]` is made. In the other it never is. "Allowed" does not tell them apart.
+
+**Billy, Dec 30.** Asked "Must everything that can be compared get compared sooner or later?", the answer was "Yes, all of it".
+
+**Report.**
+1. *Forced:* from one x and one y, comparisons do not go one at a time. A rule that picks the first one uses names. Chance with even odds leaves things out. Chance with uneven odds goes against the answer on the odds (Run R). [step 168; `Late.lean`, Lincoln session; part on paper]
+2. *The least that is left:* a beat, in which each ready one goes with one and the same chance c. Rounds are c = 1.
+3. *c changes little.* Everything is made for every c. In every frame except one pair and its copies the mix ends even for every c. [Lean: `any_beat`; the part with chance on paper: `related/Beat.md`]
+4. *Runs O, P and Q* are now about an added order, not the bare frame's. Run S is about rounds, which keep to the answer.
+5. *Limits:* the beat, c, and that comparisons in one beat do not sway each other are supplied. *When* a thing gets compared has not been asked. Uneven starts, where a rule might pick without names, are open.
+
+**Outcome.** Force, for "not one at a time" from one x and one y. The beat is the least repair.
+
 ---
 
 ## Where each earlier result stands

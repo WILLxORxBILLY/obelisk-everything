@@ -6,7 +6,7 @@ Agent-written, Dec 30, 2026 (Maldacena session). For step 140. The algebra is ch
 
 Start with finitely many things, of which some two are other and all hang together: from any one to any other there is a chain of others. At each act, every ready comparison is as likely as any other. A comparison is an ordered pair (u, v) of things that are other, with `[u, v]` not yet made. Let K be all the kinds that can be made. Then, with probability 1, the share of each kind in K goes to 1/|K|.
 
-*Supplied:* that chance picks at all, and one at a time. That all ready comparisons are equally likely follows from Billy's answer of Dec 30 (steps 132 and 146). The start must be finite: with endlessly many ready comparisons no chance is the same for all of them (step 146 and what follows it).
+*Supplied:* that chance picks at all, and one at a time. (An added order. Since Billy's "Yes, all of it", Dec 30, the bare frame no longer has it, at least from one x and one y: step 168. For a beat see `related/Beat.md`.) That all ready comparisons are equally likely follows from Billy's answer of Dec 30 (steps 132 and 146). The start must be finite: with endlessly many ready comparisons no chance is the same for all of them (step 146 and what follows it).
 
 ## Words
 
