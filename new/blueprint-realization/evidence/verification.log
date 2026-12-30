@@ -1,0 +1,72 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Reuse       2 rows   7 judgments  1 refutations
+Selector    2 rows   6 judgments  1 refutations
+Phase       4 rows  10 judgments  1 refutations
+Cycle       8 rows  18 judgments  5 refutations
+Dispatch   64 rows  15 judgments  3 refutations
+Receipts   16 rows   7 judgments  1 refutations
+Parity snapshots checked. Forward image equals the 8 legal receipts out of 16.
+1 squares: rank 3, incompatible cells 4, positive coordinates 4
+2 squares: rank 6, incompatible cells 8, positive coordinates 8
+3 squares: rank 9, incompatible cells 12, positive coordinates 12
+4 squares: rank 12, incompatible cells 16, positive coordinates 16
+8 squares: rank 24, incompatible cells 32, positive coordinates 32
+16 squares: rank 48, incompatible cells 64, positive coordinates 64
+Flip/swap group closed. Same-trial keep raises rank to 4.
+Signed return: 64 matched rows, M=1/2, Z=1/4, three auxiliary functions, nine translates.
+Integration plus response: coarse variance 21/25, fine 17/25, difference 4/25, two independent splits 441/2500.
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-realization/target/release/deps/blueprint_realization-65de0b4a54e6c369)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lift.rs (/workspace/scratch/dec21-realization/target/release/deps/lift-2d4ca61af3fdf9c2)
+
+running 2 tests
+test exhaustive_two_state ... ok
+test expansion_and_round_budget ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/receiver.rs (/workspace/scratch/dec21-realization/target/release/deps/receiver-5d49e176cd5bb62e)
+
+running 4 tests
+test phase_and_legality ... ok
+test private_commands_and_slots ... ok
+test reused_stop ... ok
+test separate_readouts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schedule.rs (/workspace/scratch/dec21-realization/target/release/deps/schedule-57076a6af2f139a9)
+
+running 1 test
+test hidden_commands ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests blueprint_realization
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Rust compilers, lift, 35 pulse cases, signed return, schedules and products reproduced. Timings remeasured.
+Reversible 13 Lean axiom reports reproduced
+Positive 2 Lean axiom reports reproduced
+Interval 5 Lean axiom reports reproduced
+Cycle 18 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Dispatch 15 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Phase 10 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Receipts 7 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Reuse 7 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Selector 6 raw judgments reproduced, missing import confirmed, adjusted proof checked
+Return 7 raw judgments reproduced, missing import confirmed, adjusted proof checked
+11 SVGs and self-contained HTML reproduced
+PASS · offline · 6 widths, 27 tables, 6 filtered ledgers, 15 menus × 7 interfaces, 64 dispatches and inverses, 64 native returns, 42 schedules, 36 interval lifts, 81 product laws, 7 benchmarks
+PASS

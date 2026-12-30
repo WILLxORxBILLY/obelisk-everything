@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which records can act again? · Obelisk</title>
+<style>
+:root{--ink:#132f34;--muted:#4b6264;--teal:#00685d;--rust:#a43817;--line:#d3dfd9;--bg:#f6f7f2;--tint:#e4f4ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+header,nav,footer,.brand,.flex,.row,.controls,.group,.binary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding-block:21px;font-size:14px}
+.brand{font-weight:750;gap:10px}
+.brand svg{width:28px}
+.brand span{font-weight:500;color:var(--muted)}
+nav{gap:19px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+section,.hero,footer{border-top:1px solid #c9d4ce}
+section,.hero{padding-block:38px}
+.hero,.two,.three,.balance,.plots,.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:42px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.machine{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+.balance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font:500 clamp(42px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.044em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.032em}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h4{font-size:15px;font-weight:650}
+p{max-width:78ch}
+.hero p{margin-top:15px;font-size:17px}
+.eyebrow,.tag{display:block;font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:10px}.tag i{font-style:normal;text-transform:none;font-size:14px}
+.lead{margin:12px 0 22px}
+.note,small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption,.note{margin-top:9px}
+svg{display:block;width:100%;height:auto}
+.panel,.result,.callout{padding:clamp(15px,2vw,23px);border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.gap{margin-top:17px}
+.callout{border:0;background:var(--tint);border-radius:9px;padding:15px 18px}
+.result{background:var(--ink);color:white;border:0}
+.result .note,.result .tag{color:#c6e3db}
+.result h3,.result strong{color:#a4efcd}
+.result .row{border-bottom:1px solid #476264;padding:8px 0;font-size:15px}
+.result .row:last-child{border-bottom:0}
+.result .big{font:500 32px/1.18 Georgia,serif;margin:7px 0 12px;color:#a4efcd}
+.controls{align-items:flex-end;gap:16px 26px;margin-bottom:18px}
+.group,.binary{gap:5px}
+.group{margin-top:5px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:42px;min-width:42px;padding:9px 13px;background:white;border:1px solid #b4c6be;border-radius:7px;color:var(--ink)}
+button:hover,select:hover{background:#eff7f3;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #dc6c2f;outline-offset:3px}
+input{accent-color:var(--teal);margin:0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;height:30px}
+.control-line{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:13px;font-weight:600;font-size:15px;margin:10px 0}
+.control-line output{text-align:right}
+.binary{gap:9px}
+.binary button{font:600 15px/1.3 var(--mono);display:flex;align-items:center;gap:10px;padding:8px 12px}
+.binary b{background:#edf3ef;color:var(--ink);border-radius:4px;padding:2px 6px}
+.binary button[aria-pressed=true] b{background:#c9f7e5}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600}
+table{width:100%;font:500 15px/1.4 var(--mono);border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.4 system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+.matrix{margin-top:5px}
+.matrix th,.matrix td{text-align:center;padding:6px 4px}
+.matrix td{font-size:15px}
+.matrix button{width:100%;padding:6px 3px;min-height:37px;border-color:transparent;font:600 15px var(--mono)}
+.pos{background:var(--tint);color:var(--teal);font-weight:700}
+.zero{color:#687c7d}
+.matrix button:hover{border-color:var(--teal)}
+.matrix tr:nth-child(3) th,.matrix tr:nth-child(3) td{border-top:2px solid #b2c9bf}
+.matrix.raw tr:nth-child(3) th,.matrix.raw tr:nth-child(3) td{border-top:0}
+.result .track{height:9px;margin:7px 0 14px;border-radius:3px;background:#446266}
+.track span{display:block;height:100%;border-radius:3px;background:#99e8c6}
+.track.alt span{background:#ffc298}
+.live,output{color:var(--teal)}
+.rust{color:var(--rust)}
+code,output,.mono{font:600 .97em/1.4 var(--mono)}
+details{margin-top:18px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+details figure{max-width:810px;margin-inline:auto}
+.trace{padding:0;margin:0;list-style:none;counter-reset:step}
+.trace li{counter-increment:step;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(step);display:grid;place-items:center;color:var(--teal);background:var(--tint);font:600 13px var(--mono);height:24px;border-radius:50%}
+.trace code{font-size:17px}
+.trace small{display:block;font-size:13px}
+#graph{align-self:center}
+#classes{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin-top:14px}
+.cluster{background:#eef3ef;border-radius:8px;padding:10px 9px}
+.cluster.selected{background:#d2f2e2}
+.cluster small{display:block;font:600 13px/1.5 var(--mono);margin-bottom:6px}
+.cluster div{display:flex;flex-wrap:wrap;gap:5px}
+.cluster button{font:600 15px var(--mono);padding:7px}
+#square{max-width:370px;margin:auto}
+#signed .three{gap:12px}
+.tile{background:#edf3ef;border-radius:9px;padding:14px}
+.tile strong{display:block;margin-top:8px;font:600 21px var(--mono);color:var(--teal)}
+.plots{margin-top:15px}
+#cost details figure{width:100%}
+#schedule{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:14px}
+#schedule div{padding:11px 3px;border-radius:7px;background:#edf3ef;text-align:center}
+#schedule b,#schedule small{display:block}
+#schedule b{font:600 19px var(--mono);margin:5px 0}
+@media(max-width:780px){#schedule{grid-template-columns:repeat(3,1fr)}}
+.plots svg,details figure svg{border-radius:13px;border:1px solid var(--line)}
+.scroll{max-width:100%;overflow-x:auto}
+#cost td:first-child{font:500 14px system-ui;white-space:normal}
+#cost td:nth-child(2){color:var(--rust)}
+#cost td:last-child{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.hero{gap:25px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .result{grid-column:1/-1}
+.machine,.balance{grid-template-columns:minmax(0,1fr)}
+#graph{max-width:580px;margin:auto;width:100%}
+header{gap:15px}nav{font-size:13px;gap:13px}
+}
+@media(max-width:700px){
+.hero,.two,.three,.plots{grid-template-columns:minmax(0,1fr)}
+.hero figure{max-width:490px}
+.hero,section{padding-block:27px}
+header{padding-block:14px}
+.controls{gap:14px}
+.tag,.eyebrow{font-size:11px}
+#signed .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{padding:10px 8px}
+.tile .tag{font-size:10px;letter-spacing:.01em}
+.binary{gap:6px}
+button,select{padding:9px 11px;max-width:100%}
+.binary button{padding:7px 10px;gap:7px}
+th,td{padding:9px 5px;font-size:13px}
+#cost td:first-child{font-size:13px}
+#cost td{font-size:12px}
+}
+@media print{
+body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,footer,summary{display:none}
+section,.hero{padding-block:16px}
+.panel,figure,.result,.callout,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path fill="#00685d" d="M14 0 24 8 14 32 4 8Z"/><path fill="#132f34" d="M14 0v32L4 8Z"/><path fill="#94dfc2" d="m14 0 10 8-10 5Z"/></svg>Obelisk <span>Realization atlas</span></div>
+<nav aria-label="Sections"><a href="#laws">Margins</a><a href="#move">Dispatch</a><a href="#quotient">Classes</a><a href="#positive">Dimension</a><a href="#signed">Return</a><a href="#cost">Costs</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<span class="eyebrow">Observable memory &nbsp; / &nbsp; Finite realizations</span>
+<h1>Which records can act again?</h1>
+<p>Take a phase bit <i>p</i> and a hidden bit <i>h</i>. Read the pair (p, (1 − p)h). Only phase zero permits a move. It sets the phase to one and leaves <i>h</i> alone.</p>
+<p>The two terminal states predict the same future. To undo the move, the machine must remember which one it reached.</p>
+</div>
+<figure>@@phase@@<figcaption>Each label lists <i>p</i> then <i>h</i>. The dot hides <i>h</i>. Three labels suffice for prediction and four for a reversible record with no external log. Both fit in two fixed-width bits.</figcaption></figure>
+</div>
+<noscript><p class="callout">Enable JavaScript to change the examples and inspect their exact values. All calculations run offline.</p></noscript>
+
+<section id="laws">
+<span class="eyebrow">01 &nbsp; / &nbsp; Raw histories</span>
+<h2>One turn exposes a hidden difference</h2>
+<p class="lead">Choose a preparation of three bits. Each starting history has mass (1 + c (−1)<sup>U+V+K</sup>) / 8. Read U or V alongside K on separate samples. Both initial readings stay uniform as c changes. Rotate (U,V) to (V,U ⊕ V), then keep K with probability ρ and otherwise replace it by a fair bit.</p>
+<div class="controls">
+<div><span class="tag">Preparation <i>c</i></span><div class="group" data-control="c" role="group" aria-label="Preparation"><button data-value="-1">−1</button><button data-value="0">0</button><button data-value="1">+1</button></div></div>
+<div><span class="tag">Retention <i>ρ</i></span><div class="group" data-control="rho" role="group" aria-label="Retention"><button data-value="0">0</button><button data-value="0.75">3/4</button><button data-value="1">1</button></div></div>
+<div><span class="tag">Inspect a stage</span><div class="group" data-control="stage" role="group" aria-label="Stage"><button data-value="0">Start</button><button data-value="1">Rotate</button><button data-value="2">Serve</button></div></div>
+</div>
+<div class="three">
+<div class="panel"><h3>Full table <span class="live" id="when"></span></h3>
+<table class="matrix raw" aria-label="Joint mass by memory pair and stop"><thead><tr><th>UV</th><th>K = 0</th><th>K = 1</th></tr></thead><tbody id="raw"></tbody></table>
+<p id="hint" class="note"></p></div>
+<div class="panel"><h3>Two separate readings</h3>
+<table class="matrix" aria-label="U with K and V with K"><thead><tr><th>Bit</th><th>K = 0</th><th>K = 1</th></tr></thead><tbody id="margins"></tbody></table>
+<p class="note" id="margin-note"></p></div>
+<div class="result" aria-live="polite">
+<span class="tag">Display &nbsp;·&nbsp; P(VK = 1)</span>
+<div class="big" id="contrast"></div>
+<div class="row"><span>Initially</span><code id="pre"></code></div>
+<div class="track"><span style="width:25%"></span></div>
+<div class="row"><span>After service</span><code id="post"></code></div>
+<div class="track"><span id="post-bar"></span></div>
+<div class="row"><span>After service at −c</span><code id="opp"></code></div>
+<div class="track alt"><span id="opp-bar"></span></div>
+<p class="note" id="tv"></p>
+</div>
+</div>
+<div class="balance gap">
+<figure>@@cycle@@<figcaption>Rows 00 and 01 form one alternating rectangle. Rows 10 and 11 form the other. Both stop margins and each UV row stay fixed. Reading one joint cell distinguishes this one-dimensional family. Arbitrary fixed-margin tables allow three independent cycles.</figcaption></figure>
+<div class="panel">
+<h3>Reuse the same initial history</h3>
+<p>Keep K = 0 and then U = 1. Ask for V. Switch which initial cases exist. All masses below are prior probabilities before renormalization.</p>
+<label><input type="checkbox" id="admit" checked> Admit all eight occurrences</label>
+<table class="matrix"><thead><tr><th>Answer</th><th>Count</th><th>Mass</th><th>Odd</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="forced" class="callout gap" aria-live="polite"></p>
+<p class="note">With the box cleared only positive cells are admitted, as in the probability example. Selecting a later stage above leaves this initial filter unchanged.</p>
+</div></div>
+<details><summary>Compare both extremes at ρ = 3/4</summary><figure>@@margins@@<figcaption>The rotor turns U ⊕ V into the next V. Service multiplies its correlation with K by ρ, so the next display probability is (1 + cρ) / 4.</figcaption></figure></details>
+</section>
+<section id="move">
+<span class="eyebrow">02 &nbsp; / &nbsp; Factor graph and legal updates</span>
+<h2>Follow one history through a dispatch</h2>
+<p class="lead">Toggle an input bit. The graph shows one update, including an optional pulse after the read. Match M has probability 1 − ρ. On a match the visitor supplies a fair B. A miss ignores B. The tables above always use the passive rule with the pulse off.</p>
+<div class="controls">
+<div><span class="tag">Start &nbsp;·&nbsp; UVK</span><div class="binary group" id="point"></div></div>
+<div><span class="tag">Command</span><div class="binary group" id="action"></div></div>
+<div><span class="tag">Visitor</span><div class="binary group" id="visitor"></div></div>
+</div>
+<div class="machine">
+<figure class="panel" id="graph">@@graph@@<figcaption>Every square connects the variables used in one equation. The graph conditions on the chosen inputs. A crossing without a node has no connection.</figcaption></figure>
+<div>
+<div class="panel">
+<h3>Forward evaluation</h3>
+<ol class="trace">
+<li><div>Read and restore<small>V × K</small></div><code id="seen"></code></li>
+<li><div>Pulse or hold<small>K* = K ⊕ (pulse × U)</small></div><code id="star"></code></li>
+<li><div>Turn the two controls<small>U′V′ = (V, U ⊕ V)</small></div><code id="rot"></code></li>
+<li><div>Return the move<small>D = M × (K* ⊕ B)</small></div><code id="movebit"></code></li>
+<li><div>Apply the move<small>K′ = K* ⊕ D &nbsp;·&nbsp; show U′V′K′</small></div><code id="next"></code></li>
+</ol>
+<p class="note" id="path"></p>
+</div>
+<div class="result gap" aria-live="polite">
+<label class="check"><input type="checkbox" id="save" checked> Retain the move D</label>
+<div class="big" id="back"></div>
+<p id="inverse"></p>
+<p class="note" id="nosave"></p>
+</div>
+</div>
+</div>
+<div id="lift" class="panel gap">
+<h3>When every input can reset every display</h3>
+<p>Each of m letters sets the next display to its own number. Undo knows the letter. All m previous labels could have sent it. Give each new display enough copies to distinguish every old label and copy, using up to R receipt values.</p>
+<div class="controls gap">
+<div><label for="reset" class="tag">Displays and receipt values</label><select class="group" id="reset"><option value="2,1">m = 2, R = 1</option><option value="2,2">m = 2, R = 2</option><option value="3,2">m = 3, R = 2</option><option value="4,2">m = 4, R = 2</option></select></div>
+<div><label for="depth" class="tag">Moves T</label><select class="group" id="depth"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option><option>128</option><option selected>256</option></select></div></div>
+<div class="balance">
+<div style="min-width:0"><h4>Required copies per final display</h4>
+<p class="mono" style="font-size:18px;overflow-wrap:anywhere" id="needed"></p>
+<p class="note" id="recurrent"></p>
+<table class="matrix" aria-label="Live and reversal costs"><tbody id="lift-cost"></tbody></table>
+<p class="note">One release run, in nanoseconds. Build starts with the live quotient. Path times include checks. Index storage adds bit lengths of capacities and interval boundaries, excluding keys and allocation.</p></div>
+<figure>@@lift@@<figcaption>For binary resets without saved receipts, the index gains one bit per turn. Saving the erased bit in a receipt keeps the live index at zero bits.</figcaption></figure>
+</div>
+<h4>Reverse the last move</h4>
+<p>Start with the last display and keep supplying the last letter. Pack the old display and copy into one integer k. Divide by R to get the next copy and receipt. The inverse rebuilds k and locates the previous interval.</p>
+<div class="callout mono" style="overflow-wrap:anywhere" id="pack"></div>
+</div>
+<details><summary>How much memory can a receipt save over eight moves?</summary>
+<div class="panel">
+<h3>When all future displays agree</h3>
+<p class="note">Start with n distinct labels. After one move, every display is zero and all remaining commands agree. The phase is public. Undo must restore the preceding code using only the new code and a receipt with R possible values. Each new code can then cover at most R old ones. Grouping them in batches of R attains the limit at every step.</p>
+<div class="controls gap">
+<div><label class="tag" for="origins">Starting labels <i>n</i></label><select class="group" id="origins"><option>2</option><option>3</option><option>5</option><option>8</option><option>17</option><option>64</option><option selected>257</option></select></div>
+<div><label class="tag" for="receipts">Receipt values R</label><select class="group" id="receipts"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option><option>257</option></select></div>
+</div>
+<h4>Minimum live labels at phase t &nbsp;·&nbsp; ⌈n / R<sup>t</sup>⌉</h4>
+<div id="schedule"></div>
+<p class="callout gap" id="receipt-cost"></p>
+</div>
+</details>
+</section>
+
+<section id="quotient">
+<span class="eyebrow">03 &nbsp; / &nbsp; Observable quotient</span>
+<h2>Which starts can share a label?</h2>
+<p class="lead">Assume any of the eight states can start. At each tick the reader gets one observation before service. Compare all future observation words under the selected menu. A pulse is legal only in the last menu, where the reader can also hold.</p>
+<div class="panel">
+<div class="controls">
+<div><label class="tag" for="menu">Menu for every tick</label><select id="menu" class="group"><option value="blind">No reading</option><option value="sign">Read K</option><option value="product" selected>Read the product VK</option><option value="pair">Read the pair (V, K)</option><option value="switch">Read K, choose hold or pulse</option></select></div>
+<div><span class="tag">Shared retention <i>ρ</i></span><div class="group" data-control="rho" role="group" aria-label="Retention for menu"><button data-value="0">0</button><button data-value="0.75">3/4</button><button data-value="1">1</button></div></div>
+</div>
+<div class="row" aria-live="polite"><h3 id="class-count"></h3><span class="mono" id="refine"></span></div>
+<div id="classes"></div>
+<p class="note">Each group shows its starting mass at the selected c. The fixed-width bit count applies to a single state label. Choose a state to trace it in the <a href="#move">dispatch</a>. The class count includes zero-mass starts.</p>
+<p id="class-note" class="callout gap"></p>
+</div>
+<div class="balance panel gap">
+<div><h3>What the receiver must keep</h3>
+<p class="note">Same menu and retention as above. Each enabled action admits a miss and two types of match, including occurrences of mass zero. The live machine issues the pulse and service commands for the actual input.</p>
+<table class="matrix"><thead><tr><th>Interface</th><th>Classes</th><th>Bits</th></tr></thead><tbody id="profiles"></tbody></table></div>
+<div><h3>Live codes for UVK</h3>
+<div class="callout gap" id="livecodes"></div>
+<p class="note">Each line is one live class. A match can collapse two predecessor codes. If the action and input slot are known, one saved bit suffices for undo. The occurrence ledger counts a miss once. The dispatch circuit checks both inert B values on a miss.</p>
+</div></div>
+<details><summary>How the grouping is computed</summary><p>Split first by the current observation. Then, for each allowed action, split again when two states send different amounts of probability to any group. Repeat until stable. These groups form a Markov quotient. For these menus the rank of the future test columns reaches the same count, certifying predictive minimality. Equality of the two counts need not hold for other machines.</p></details>
+</section>
+
+<section id="positive">
+<span class="eyebrow">04 &nbsp; / &nbsp; Nonnegative states</span>
+<h2>Three coordinates, four corners</h2>
+<p class="lead">Prepare independent binary X and Y. Choose one bit, read it once, then stop. No conjunction or second read is available. Slide the two probabilities to explore the full square of answers.</p>
+<div class="balance panel">
+<div>
+<h3>Raw product law</h3>
+<label class="control-line">P(X = 1)<input type="range" id="px" min="0" max="8" value="2"><output id="xprob" for="px"></output></label>
+<label class="control-line">P(Y = 1)<input type="range" id="py" min="0" max="8" value="6"><output id="yprob" for="py"></output></label>
+<table class="matrix" aria-label="Independent probabilities"><thead><tr><th>Mass</th><th>Y = 0</th><th>Y = 1</th></tr></thead><tbody id="xy"></tbody></table>
+<div class="callout gap">
+<h4>Linear record including the constant</h4>
+<code id="linear"></code>
+</div>
+</div>
+<figure id="square">@@square@@<figcaption>The point gives the two yes probabilities. The four vertices are the deterministic pairs XY.</figcaption></figure>
+</div>
+<div class="two gap">
+<div><h3>Linear dimension 3</h3><p class="note">The allowed columns 1, X and Y are independent on the four starts. Their span also gives both no answers, 1 − X and 1 − Y. Two coordinates remain free after normalization.</p></div>
+<div><h3>Nonnegative state count 4</h3><p class="note">Each normalized state answers in the square. A mixture can reach a corner only if every state in its support gives that exact corner. Four distinct corners require four states. The four raw pairs attain the bound.</p></div>
+</div>
+</section>
+
+<section id="signed">
+<span class="eyebrow">05 &nbsp; / &nbsp; Signed return</span>
+<h2>Read two means from one sign</h2>
+<p class="lead">A separate experiment gives equal weight to all 64 six-bit histories. The first four bits form two pairs. The last two control the sign. Toggle any bit to see how one history contributes to the full mean M and to the mean Z restricted to v = 1.</p>
+<div class="two">
+<div class="panel">
+<div class="binary" id="signbits"></div>
+<div class="three gap">
+<div class="tile"><span class="tag">Splits <i>s,t</i></span><strong id="splits"></strong></div>
+<div class="tile"><span class="tag">Double</span><strong id="both"></strong></div>
+<div class="tile"><span class="tag">Flipped</span><strong id="flipped"></strong></div>
+</div>
+<p class="note">s = a ⊕ b and t = c ⊕ d. Both pairs split when st = 1. The flip f = (1 − s)(1 − t)(a ⊕ c) detects two unanimous pairs with opposite values.</p>
+<h3 class="gap">Output bit and sign</h3><p class="note">y = ((1 − st) × u × v) ⊕ f &nbsp; and &nbsp; Y = (−1)<sup>y</sup></p>
+<div class="callout gap" aria-live="polite"><h3 id="return"></h3><p id="contribution" class="note"></p></div>
+</div>
+<div class="result">
+<span class="tag">Exact enumeration</span>
+<div class="big" id="means"></div>
+<div id="counts"></div>
+<p class="note">Hold v = 1 and average over u. Unless both pairs split, the two signs cancel. A double split always returns +1 and occurs in one quarter of the retained rows.</p>
+<p class="note">This law supplies independent fair bits. Tying the two members of each pair together would remove every double split and give Z = 0.</p>
+</div>
+</div>
+</section>
+<section id="cost">
+<span class="eyebrow">06 &nbsp; / &nbsp; Runtime, memory and bits</span>
+<h2>Store each independent register once</h2>
+<p class="lead">Use b independent copies of (U,V,K). Each local row has count one and mass three for even parity or one for odd parity. Multiply across registers. The explicit table stores 8<sup>b</sup> rows. The factored table stores 8b and can still answer queries about any register.</p>
+<div class="machine">
+<div class="panel">
+<label class="control-line">Registers b<input id="blocks" type="range" min="1" max="7" value="7"><output for="blocks" id="block-count"></output></label>
+<div class="scroll"><table aria-label="Exact benchmark values"><thead><tr><th>Metric</th><th class="rust">Explicit</th><th class="live">Factored</th></tr></thead><tbody id="costs"></tbody></table></div>
+</div>
+<div class="result">
+<span class="tag">Same query &nbsp;·&nbsp; first K = 1</span>
+<div class="big" id="answer"></div>
+<p id="total"></p>
+<p class="note">Toggle K by U in the first register. Repeating that word restores the starting state. Both the initial and updated queries keep half of the count and half of the mass.</p>
+<p class="note" id="difference"></p>
+</div>
+</div>
+<div class="plots">@@bytes@@@@bits@@</div>
+<div class="plots">@@query@@@@update@@</div>
+<details><summary>Build times and measurement scope</summary>
+<div class="balance"><figure>@@build@@</figure>
+<div><p>Each timing is a median of five release-mode trials. Inputs were built on demand. Compilation is excluded. Times describe one run on the benchmark machine and can vary between systems.</p>
+<p class="note">JSON bytes measure the serialized snapshot. Coefficient bits sum the binary lengths of stored counts and masses. Neither includes allocator overhead. The independent representation here depends on the product prior and local operations. A cross-register constraint can destroy that independence.</p></div></div>
+</details>
+</section>
+</main>
+<footer><span>Obelisk &nbsp; / &nbsp; Finite realizations &nbsp; · &nbsp; Offline edition</span><a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const write=(id,s)=>{el(id).textContent=s};
+const all=selector=>[...document.querySelectorAll(selector)];
+const bits=(n,width=3)=>n.toString(2).padStart(width,'0');
+const num=n=>n.toLocaleString('en-US');
+// Every interactive probability is dyadic. Reduce the fraction before display.
+function frac(q){
+  let n=q,d=1;
+  while(!Number.isInteger(n)){n*=2;d*=2}
+  return d===1?String(n):n+'/'+d;
+}
+const config={c:1,rho:.75,stage:0};
+const rawStates=Array.from({length:8},(_,i)=>i);
+const trial={u:1,v:0,k:1,pulse:1,m:1,b:1};
+const sign={a:0,b:1,c:1,d:0,u:1,v:1};
+const chosen=()=>4*trial.u+2*trial.v+trial.k;
+function prior(i){
+  const [u,v,k]=bits(i).split('').map(Number);
+  return (1+config.c*(-1)**(u+v+k))/8;
+}
+function transition(i,pulse,rho){
+  const [u,v,k]=bits(i).split('').map(Number);
+  const j=4*v+2*(u^v)+(k^(pulse&u));
+  return [[j,(1+rho)/2],[j^1,(1-rho)/2]];
+}
+function law(rho){
+  const table=Array(8).fill(0);
+  rawStates.forEach(i=>transition(i,0,rho).forEach(([j,p])=>{table[j]+=prior(i)*p}));
+  return table;
+}
+function tableRows(names,values,control=false){
+  return names.map((name,i)=>{
+    const fields=[0,1].map(j=>{
+      const n=i*2+j, q=values[n], tint=q?'pos':'zero';
+      if(!control)return '<td class="'+tint+'">'+frac(q)+'</td>';
+      return '<td><button data-state="'+n+'" class="'+tint+'" aria-pressed="'+(n===chosen())+'" aria-label="UVK '+bits(n)+', mass '+frac(q)+'">'+frac(q)+'</button></td>';
+    });
+    return '<tr><th scope="row">'+name+'</th>'+fields.join('')+'</tr>';
+  }).join('');
+}
+const compiled=@@compiled@@;
+function ledger(){
+  const admitted=el('admit').checked;
+  const rows=[4,6].map(i=>{const m=prior(i);return [+!!(admitted||m),m]});
+  el('ledger').innerHTML=rows.map(([n,m],i)=>'<tr><th>V = '+i+'</th><td>'+n+'</td><td>'+frac(m)+'</td><td>'+n+'</td></tr>').join('');
+  write('forced','Force · '+(rows[0][0]&&rows[1][0]?'both values remain possible':(rows[0][0]?'V = 0':'V = 1'))+'   ·   P(V = 1 | kept) = '+frac(rows[1][1]*4));
+}
+el('admit').addEventListener('change',ledger);
+function renderTable(){
+  ledger();
+  const {c,rho,stage}=config;
+  const tables=[rawStates.map(prior),law(1),law(rho)];
+  const view=tables[stage];
+  const totals=[0,0,0,0,0,0,0,0];
+  view.forEach((q,i)=>{
+    totals[((i>>2)*2)+(i&1)]+=q;
+    totals[4+(i&3)]+=q;
+  });
+  el('raw').innerHTML=tableRows(['00','01','10','11'],view,stage===0);
+  el('margins').innerHTML=tableRows(['U = 0','U = 1','V = 0','V = 1'],totals);
+  write('when',['· initial','· rotated','· served'][stage]);
+  write('hint',[
+    'Selected UVK = '+bits(chosen())+'. Choose a cell to change the dispatch below.',
+    'Only UV has changed. The turn permutes four rows without mixing them.',
+    'Each row now mixes retained mass with a fresh fair split.'
+  ][stage]);
+  write('margin-note',totals.every(q=>q===.25)?'Each of the four answers per reading has probability 1/4.':'The U reading stays uniform. V now reveals a dependence on K.');
+  const [pre,,post]=tables.map(t=>t[3]+t[7]);
+  const opp=.5-post;
+  write('pre',frac(pre));write('post',frac(post));write('opp',frac(opp));
+  write('contrast',post===opp?'Equal displays':'Gap of '+frac(Math.abs(post-opp)));
+  el('post-bar').style.width=post*100+'%';
+  el('opp-bar').style.width=opp*100+'%';
+  write('tv','For c and −c the total variation distance between the next (V, K) laws is |c|ρ = '+frac(Math.abs(c)*rho)+'.');
+}
+function renderTrial(){
+  const {u,v,k,pulse,m,b}=trial;
+  const read=v&k, star=k^(pulse&u), rot=String(v)+(u^v), d=m&(star^b), next=star^d;
+  const values={...trial,read,star,rot,d,next,A:String(u)+v};
+  all('#graph [data-key]').forEach(n=>{n.textContent=values[n.dataset.key]});
+  el('graph').querySelector('svg').setAttribute('aria-label','Dispatch from '+bits(chosen())+' with move '+d+' to '+rot+next);
+  write('seen',read);write('star',star);write('rot',rot);write('movebit',d);write('next',rot+next);
+  const support=prior(chosen())*(m?(1-config.rho)/2:config.rho);
+  write('path','Path mass at c = '+config.c+', ρ = '+frac(config.rho)+' is '+frac(support)+'. '+(!support?'This input falls outside the selected law. The equations still apply.':m?'A match sets K′ to B.':'A miss leaves K* intact for either B.'));
+  const keep=el('save').checked;
+  const oldU=(+rot[0])^(+rot[1]), oldV=+rot[0];
+  const oldK=next^(keep?d:0)^(pulse&oldU);
+  const uv=String(oldU)+oldV;
+  write('back',!keep&&m?'Either '+uv+'0 or '+uv+'1':'Recovered '+uv+oldK);
+  write('inverse',keep?'Undo D to get K* = '+(next^d)+'. Invert the turn to get (U′ ⊕ V′, U′) = '+uv+', then undo the pulse.':m?'Even knowing M, B and the pulse, either old K gives K′ = B. Recomputing the move here returns zero.':'A miss forces D = 0. Invert the turn, then undo the pulse.');
+  write('nosave','The inverse uses all eight possible starts and no saved display. '+(m?'On a match, dropping D merges both old signs.':'On a miss, no extra bit is needed.'));
+}
+function splitBy(items,key){
+  const groups=new Map();
+  items.forEach(i=>{
+    const name=key(i);
+    if(!groups.has(name))groups.set(name,[]);
+    groups.get(name).push(i);
+  });
+  return [...groups.values()];
+}
+// Close the constant column under every observation/action operator.
+// Multiply the transition by 8 for integral entries and eliminate over Q.
+function futureRank(obs,kernels){
+  const gcd=(a,b)=>b===0n?(a<0n?-a:a):gcd(b,a%b);
+  const basis=[];
+  function add(v){
+    for(const {col,p} of basis){
+      if(v[p]!==0n)v=v.map((a,i)=>a*col[p]-v[p]*col[i]);
+    }
+    const p=v.findIndex(x=>x!==0n);
+    if(p<0)return;
+    const g=v.reduce(gcd,0n);
+    basis.push({col:v.map(x=>x/g),p});
+  }
+  add(Array(8).fill(1n));
+  for(let j=0;j<basis.length;j++){
+    for(const tr of kernels)for(const output of new Set(obs)){
+      add(rawStates.map(i=>obs[i]!==output?0n:tr[i].reduce((sum,[t,q])=>sum+BigInt(8*q)*basis[j].col[t],0n)));
+    }
+  }
+  return basis.length;
+}
+const liftData=@@liftData@@;
+function renderLift(){
+ const [m,r]=el('reset').value.split(',').map(BigInt),t=+el('depth').value;
+ const row=liftData.find(x=>x.letters==m && x.radix==r && x.depth==t);
+ let c=1n,i=0n,k,old;
+ for(let j=0;j<t;j++){
+    old=c;k=(m-1n)*c+i;i=k/r;c=(m*c+r-1n)/r;
+ }
+ const digit=k%r,back=r*i+digit;
+ if(String(c)!==row.final_per_block)throw Error('copy mismatch');
+ write('needed',String(c));
+ write('recurrent',m>r?'In a cycle with no final step, these resets cannot be undone in finite live space with this receipt budget.':'On a cycle, each step can save the old display in one receipt. One copy per display suffices.');
+ const labels=['Copy index · bits','Saved receipts · bits','Stored indices · bits','Lift build · ns','Forward path · ns','Undo path · ns'];
+ el('lift-cost').innerHTML=['copy_bits','receipt_bits','offset_bits','build_ns','dispatch_ns','undo_ns'].map((key,i)=>'<tr><th>'+labels[i]+'</th><td>'+num(+row[key])+'</td></tr>').join('');
+ el('pack').innerHTML='k = '+k+'<br>Next copy = '+i+' &nbsp; · &nbsp; receipt = '+digit+'<br>Recovered display = '+(back/old)+' &nbsp; · &nbsp; old copy = '+(back%old);
+}
+for(const id of ['reset','depth'])el(id).addEventListener('change',renderLift);
+renderLift();
+function renderGroups(){
+  const menu=el('menu').value, rho=config.rho;
+  const mode=({product:'VK',sign:'K'})[menu]||menu;
+  const stored=compiled.find(x=>x.menu===mode&&x.rho===(rho===.75?'3/4':String(rho)));
+  el('profiles').innerHTML=['mass','count','parity','support','force','exact','live'].map(k=>'<tr><th>'+({exact:'Count + mass',live:'Live control'}[k]||k[0].toUpperCase()+k.slice(1))+'</th><td>'+stored[k]+'</td><td>'+Math.ceil(Math.log2(+stored[k]))+'</td></tr>').join('');
+  el('livecodes').innerHTML=stored.live_partition.split(' ').map((xs,i)=>'<div class="mono">'+String.fromCharCode(i+65)+' · '+[...xs].map(x=>bits(+x)).join(' , ')+'</div>').join('');
+  const obs=rawStates.map(i=>({blind:0,sign:i&1,product:((i>>1)&i&1),pair:i&3,switch:i&1})[menu]);
+  const kernels=(menu==='switch'?[0,1]:[0]).map(p=>rawStates.map(i=>transition(i,p,rho)));
+  let groups=splitBy(rawStates,i=>obs[i]);
+  const sizes=[groups.length];
+  while(true){
+    const signature=i=>kernels.flatMap(tr=>groups.map(g=>tr[i].reduce((t,[j,q])=>t+(g.includes(j)?q:0),0))).join(',');
+    const next=groups.flatMap(g=>splitBy(g,signature));
+    if(next.length===groups.length)break;
+    groups=next;sizes.push(next.length);
+  }
+  groups.sort((a,b)=>a[0]-b[0]);
+  const n=groups.length, width=Math.ceil(Math.log2(n)), rank=futureRank(obs,kernels);
+  write('class-count',n+(n===1?' label':' labels')+' · '+width+(width===1?' bit':' bits')+' · rank '+rank);
+  write('refine','Group counts   '+sizes.join(' → '));
+  el('classes').innerHTML=groups.map((g,j)=>{
+    const buttons=g.map(i=>'<button data-state="'+i+'" aria-pressed="'+(i===chosen())+'">'+bits(i)+'</button>').join('');
+    const mass=g.reduce((sum,i)=>sum+prior(i),0);
+    return '<div class="cluster '+(g.includes(chosen())?'selected':'')+'"><small>'+String.fromCharCode(65+j)+' · '+frac(mass)+'</small><div>'+buttons+'</div></div>';
+  }).join('');
+  write('class-note',{
+    blind:'No observation can separate any pair of starts.',
+    sign:'The first sign separates K = 0 from K = 1. The passive sign dynamics ignore both memory bits.',
+    product:rho===1?'Without refresh, K = 0 always keeps the display dark. Memory 00 also keeps it dark for either sign.':
+      rho===0?'A full refresh erases the starting sign. Only an open gate V = 1 reveals it before that happens.':
+      'At partial retention, only 000 and 001 merge. Memory 00 never opens the product gate.',
+    pair:'The first two V readings recover the starting memory because V′ = U ⊕ V. The first K reading gives the old sign even when service always refreshes.',
+    switch:rho===0?'A fresh sign after each pulse erases all evidence of the two memory bits.':'Pulsing twice turns successive sign differences into noisy readings of U and V. Positive retention keeps the eight future laws distinct.'
+  }[menu]);
+}
+function renderXY(){
+  const x=+el('px').value/8, y=+el('py').value/8;
+  write('xprob',frac(x));write('yprob',frac(y));
+  el('xy').innerHTML=tableRows(['X = 0','X = 1'],[(1-x)*(1-y),(1-x)*y,x*(1-y),x*y]);
+  el('dot').setAttribute('transform','translate('+(80+x*192)+' '+(247-y*192)+')');
+  write('linear','(1, E[X], E[Y]) = (1, '+frac(x)+', '+frac(y)+')');
+}
+function evaluateReturn({a,b,c,d,u,v}){
+  const s=a^b,t=c^d,f=(1-s)*(1-t)*(a^c),y=((1-s*t)*u*v)^f;
+  return {s,t,f,y,Y:1-2*y};
+}
+function renderReturn(){
+  const {s,t,f,y,Y}=evaluateReturn(sign);
+  write('splits',s+', '+t);write('both',s*t);write('flipped',f);
+  write('return','y = '+y+'   ·   Y = '+(Y>0?'+1':'−1'));
+  const symbol=Y>0?'+':'−';
+  write('contribution','This row adds '+symbol+'1/64 to M'+(sign.v?' and '+symbol+'1/32 to Z.':'. It is excluded from Z.'));
+}
+function means(){
+  const rows=Array.from({length:64},(_,i)=>{
+    const input=Object.fromEntries([...bits(i,6)].map((v,j)=>['abcduv'[j],+v]));
+    return {...input,...evaluateReturn(input)};
+  });
+  const groups=[rows,rows.filter(r=>r.v)];
+  const avg=g=>frac(g.reduce((t,r)=>t+r.Y,0)/g.length);
+  write('means','M = '+avg(groups[0])+'   ·   Z = '+avg(groups[1]));
+  el('counts').innerHTML=groups.map((g,i)=>{
+    const pos=g.filter(r=>r.Y===1).length;
+    return '<div class="row"><span>'+(i?'v = 1':'All 64')+'</span><code>'+pos+' positive · '+(g.length-pos)+' negative</code></div><div class="track"><span style="width:'+(100*pos/g.length)+'%"></span></div>';
+  }).join('');
+}
+const benchmark=@@rows@@;
+function renderCost(){
+  const b=+el('blocks').value,r=benchmark[b-1];
+  write('block-count',b);
+  all('#cost .cursor').forEach(mark=>{
+    mark.setAttribute('x',61+(b-1)*64);
+    mark.setAttribute('visibility','visible');
+  });
+  const rows=[
+    ['Rows',r.states,8*b],['JSON bytes',r.explicit_bytes,r.factored_bytes],
+    ['Coefficient bits',r.explicit_bits,r.factored_bits],['Build (ns)',r.build_explicit_ns,r.build_factored_ns],
+    ['Query (ns)',r.query_explicit_ns,r.query_factored_ns],['Update (ns)',r.update_explicit_ns,r.update_factored_ns]];
+  el('costs').innerHTML=rows.map(([name,a,f])=>'<tr><td>'+name+'</td><td>'+num(a)+'</td><td>'+num(f)+'</td></tr>').join('');
+  write('answer',num(r.states/2)+' histories');
+  write('total','Selected mass '+num(16**b/2)+' from '+num(16**b)+' total. There are '+num(r.states)+' starting histories.');
+  write('difference',b===1?'With one register both methods store eight rows. The outer JSON array costs two extra bytes.':'At '+b+' registers the factored snapshot uses '+num(r.explicit_bytes-r.factored_bytes)+' fewer JSON bytes.');
+}
+function schedule(){
+  let n=+el('origins').value, r=+el('receipts').value;
+  const wordWidth=x=>Math.ceil(Math.log2(x));
+  el('schedule').innerHTML=Array.from({length:9},(_,t)=>{
+    const width=wordWidth(n);
+    const cell='<div><small>t = '+t+'</small><b>'+n+'</b><small>'+width+(width===1?' bit':' bits')+'</small></div>';
+    if(t<8)n=Math.ceil(n/r);
+    return cell;
+  }).join('');
+  write('receipt-cost','At t = 8 the live index needs '+wordWidth(n)+' fixed-width bit'+(wordWidth(n)===1?'':'s')+'. Eight packed receipts cost '+(8*wordWidth(r))+' bits. These totals exclude the public phase and program storage.');
+}
+function binary(id,source,names,onchange){
+  for(const [key,name] of Object.entries(names)){
+    const button=document.createElement('button');
+    button.innerHTML=name+' <b></b>';
+    button.dataset.bit=key;
+    button.setAttribute('aria-label',name);
+    button.addEventListener('click',()=>{source[key]^=1;onchange()});
+    el(id).append(button);
+  }
+}
+function updateBits(where,source){
+  all(where+' [data-bit]').forEach(button=>{
+    const v=source[button.dataset.bit];
+    button.querySelector('b').textContent=v;
+    button.setAttribute('aria-pressed',!!v);
+  });
+}
+function render(){
+  all('[data-control] button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.value===config[b.parentElement.dataset.control]));
+  updateBits('#move',trial);
+  renderTable();renderTrial();renderGroups();
+}
+binary('point',trial,{u:'U',v:'V',k:'K'},render);
+binary('action',trial,{pulse:'Pulse'},render);
+binary('visitor',trial,{m:'Match',b:'B'},render);
+const returnView=()=>{updateBits('#signed',sign);renderReturn()};
+binary('signbits',sign,Object.fromEntries(Object.keys(sign).map(k=>[k,k])),returnView);
+all('[data-control] button').forEach(b=>b.addEventListener('click',()=>{
+  config[b.parentElement.dataset.control]=+b.dataset.value;
+  render();
+}));
+for(const id of ['raw','classes']){
+  el(id).addEventListener('click',event=>{
+    const button=event.target.closest('[data-state]');
+    if(!button)return;
+    const i=+button.dataset.state;
+    trial.u=i>>2;trial.v=(i>>1)&1;trial.k=i&1;
+    if(id==='classes')config.stage=0;
+    render();
+    el(id).querySelector('[data-state="'+i+'"]').focus({preventScroll:true});
+  });
+}
+el('save').addEventListener('change',renderTrial);
+el('menu').addEventListener('change',renderGroups);
+for(const id of ['px','py'])el(id).addEventListener('input',renderXY);
+el('blocks').addEventListener('input',renderCost);
+for(const id of ['origins','receipts'])el(id).addEventListener('change',schedule);
+render();renderXY();returnView();means();renderCost();schedule();
+</script>
+</body>
+</html>

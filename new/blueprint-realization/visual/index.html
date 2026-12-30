@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which records can act again? · Obelisk</title>
+<style>
+:root{--ink:#132f34;--muted:#4b6264;--teal:#00685d;--rust:#a43817;--line:#d3dfd9;--bg:#f6f7f2;--tint:#e4f4ed;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+header,nav,footer,.brand,.flex,.row,.controls,.group,.binary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding-block:21px;font-size:14px}
+.brand{font-weight:750;gap:10px}
+.brand svg{width:28px}
+.brand span{font-weight:500;color:var(--muted)}
+nav{gap:19px}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a:hover,footer a:hover{text-decoration:underline}
+section,.hero,footer{border-top:1px solid #c9d4ce}
+section,.hero{padding-block:38px}
+.hero,.two,.three,.balance,.plots,.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:42px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.machine{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+.balance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font:500 clamp(42px,5.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.044em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.032em}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h4{font-size:15px;font-weight:650}
+p{max-width:78ch}
+.hero p{margin-top:15px;font-size:17px}
+.eyebrow,.tag{display:block;font:700 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:10px}.tag i{font-style:normal;text-transform:none;font-size:14px}
+.lead{margin:12px 0 22px}
+.note,small,figcaption,footer{color:var(--muted);font-size:14px}
+figcaption,.note{margin-top:9px}
+svg{display:block;width:100%;height:auto}
+.panel,.result,.callout{padding:clamp(15px,2vw,23px);border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.gap{margin-top:17px}
+.callout{border:0;background:var(--tint);border-radius:9px;padding:15px 18px}
+.result{background:var(--ink);color:white;border:0}
+.result .note,.result .tag{color:#c6e3db}
+.result h3,.result strong{color:#a4efcd}
+.result .row{border-bottom:1px solid #476264;padding:8px 0;font-size:15px}
+.result .row:last-child{border-bottom:0}
+.result .big{font:500 32px/1.18 Georgia,serif;margin:7px 0 12px;color:#a4efcd}
+.controls{align-items:flex-end;gap:16px 26px;margin-bottom:18px}
+.group,.binary{gap:5px}
+.group{margin-top:5px}
+button,select{font:600 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:42px;min-width:42px;padding:9px 13px;background:white;border:1px solid #b4c6be;border-radius:7px;color:var(--ink)}
+button:hover,select:hover{background:#eff7f3;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #dc6c2f;outline-offset:3px}
+input{accent-color:var(--teal);margin:0;cursor:pointer;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;height:30px}
+.control-line{display:grid;grid-template-columns:auto 1fr 54px;align-items:center;gap:13px;font-weight:600;font-size:15px;margin:10px 0}
+.control-line output{text-align:right}
+.binary{gap:9px}
+.binary button{font:600 15px/1.3 var(--mono);display:flex;align-items:center;gap:10px;padding:8px 12px}
+.binary b{background:#edf3ef;color:var(--ink);border-radius:4px;padding:2px 6px}
+.binary button[aria-pressed=true] b{background:#c9f7e5}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600}
+table{width:100%;font:500 15px/1.4 var(--mono);border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.4 system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+.matrix{margin-top:5px}
+.matrix th,.matrix td{text-align:center;padding:6px 4px}
+.matrix td{font-size:15px}
+.matrix button{width:100%;padding:6px 3px;min-height:37px;border-color:transparent;font:600 15px var(--mono)}
+.pos{background:var(--tint);color:var(--teal);font-weight:700}
+.zero{color:#687c7d}
+.matrix button:hover{border-color:var(--teal)}
+.matrix tr:nth-child(3) th,.matrix tr:nth-child(3) td{border-top:2px solid #b2c9bf}
+.matrix.raw tr:nth-child(3) th,.matrix.raw tr:nth-child(3) td{border-top:0}
+.result .track{height:9px;margin:7px 0 14px;border-radius:3px;background:#446266}
+.track span{display:block;height:100%;border-radius:3px;background:#99e8c6}
+.track.alt span{background:#ffc298}
+.live,output{color:var(--teal)}
+.rust{color:var(--rust)}
+code,output,.mono{font:600 .97em/1.4 var(--mono)}
+details{margin-top:18px}
+summary{color:var(--teal);font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+details figure{max-width:810px;margin-inline:auto}
+.trace{padding:0;margin:0;list-style:none;counter-reset:step}
+.trace li{counter-increment:step;display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line)}
+.trace li::before{content:counter(step);display:grid;place-items:center;color:var(--teal);background:var(--tint);font:600 13px var(--mono);height:24px;border-radius:50%}
+.trace code{font-size:17px}
+.trace small{display:block;font-size:13px}
+#graph{align-self:center}
+#classes{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;margin-top:14px}
+.cluster{background:#eef3ef;border-radius:8px;padding:10px 9px}
+.cluster.selected{background:#d2f2e2}
+.cluster small{display:block;font:600 13px/1.5 var(--mono);margin-bottom:6px}
+.cluster div{display:flex;flex-wrap:wrap;gap:5px}
+.cluster button{font:600 15px var(--mono);padding:7px}
+#square{max-width:370px;margin:auto}
+#signed .three{gap:12px}
+.tile{background:#edf3ef;border-radius:9px;padding:14px}
+.tile strong{display:block;margin-top:8px;font:600 21px var(--mono);color:var(--teal)}
+.plots{margin-top:15px}
+#cost details figure{width:100%}
+#schedule{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:14px}
+#schedule div{padding:11px 3px;border-radius:7px;background:#edf3ef;text-align:center}
+#schedule b,#schedule small{display:block}
+#schedule b{font:600 19px var(--mono);margin:5px 0}
+@media(max-width:780px){#schedule{grid-template-columns:repeat(3,1fr)}}
+.plots svg,details figure svg{border-radius:13px;border:1px solid var(--line)}
+.scroll{max-width:100%;overflow-x:auto}
+#cost td:first-child{font:500 14px system-ui;white-space:normal}
+#cost td:nth-child(2){color:var(--rust)}
+#cost td:last-child{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.hero{gap:25px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .result{grid-column:1/-1}
+.machine,.balance{grid-template-columns:minmax(0,1fr)}
+#graph{max-width:580px;margin:auto;width:100%}
+header{gap:15px}nav{font-size:13px;gap:13px}
+}
+@media(max-width:700px){
+.hero,.two,.three,.plots{grid-template-columns:minmax(0,1fr)}
+.hero figure{max-width:490px}
+.hero,section{padding-block:27px}
+header{padding-block:14px}
+.controls{gap:14px}
+.tag,.eyebrow{font-size:11px}
+#signed .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{padding:10px 8px}
+.tile .tag{font-size:10px;letter-spacing:.01em}
+.binary{gap:6px}
+button,select{padding:9px 11px;max-width:100%}
+.binary button{padding:7px 10px;gap:7px}
+th,td{padding:9px 5px;font-size:13px}
+#cost td:first-child{font-size:13px}
+#cost td{font-size:12px}
+}
+@media print{
+body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,footer,summary{display:none}
+section,.hero{padding-block:16px}
+.panel,figure,.result,.callout,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path fill="#00685d" d="M14 0 24 8 14 32 4 8Z"/><path fill="#132f34" d="M14 0v32L4 8Z"/><path fill="#94dfc2" d="m14 0 10 8-10 5Z"/></svg>Obelisk <span>Realization atlas</span></div>
+<nav aria-label="Sections"><a href="#laws">Margins</a><a href="#move">Dispatch</a><a href="#quotient">Classes</a><a href="#positive">Dimension</a><a href="#signed">Return</a><a href="#cost">Costs</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<span class="eyebrow">Observable memory &nbsp; / &nbsp; Finite realizations</span>
+<h1>Which records can act again?</h1>
+<p>Take a phase bit <i>p</i> and a hidden bit <i>h</i>. Read the pair (p, (1 − p)h). Only phase zero permits a move. It sets the phase to one and leaves <i>h</i> alone.</p>
+<p>The two terminal states predict the same future. To undo the move, the machine must remember which one it reached.</p>
+</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 229" role="img" aria-label="Set phase p to 1, keep h. Merging the two terminal states loses the inverse." font-family="Arial,sans-serif"><title>Set phase p to 1, keep h. Merging the two terminal states loses the inverse.</title><rect width="480" height="229" fill="#132f34" rx="13"/><text x="120" y="34" font-size="20" text-anchor="middle" fill="white" font-weight="700">Prediction</text><text x="120" y="56" font-size="15" text-anchor="middle" fill="#c0ded7" font-weight="400">3 labels</text><line x1="97" y1="97" x2="142" y2="129.5" stroke="#96efd1" stroke-width="2.2"/><rect x="29" y="77" width="68" height="40" rx="7" fill="#96efd1"/><text x="63" y="103" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">0 0</text><rect x="142" y="109.5" width="68" height="40" rx="7" fill="#e4f0ed"/><text x="176" y="135.5" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">1 ·</text><line x1="97" y1="162" x2="142" y2="129.5" stroke="#ffc197" stroke-width="2.2" stroke-dasharray="5 3"/><rect x="29" y="142" width="68" height="40" rx="7" fill="#ffc197"/><text x="63" y="168" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">0 1</text><text x="63" y="207" font-size="14" text-anchor="middle" fill="#c0ded7" font-weight="400">p = 0</text><text x="176" y="207" font-size="14" text-anchor="middle" fill="#c0ded7" font-weight="400">p = 1</text><text x="360" y="34" font-size="20" text-anchor="middle" fill="white" font-weight="700">Reversal</text><text x="360" y="56" font-size="15" text-anchor="middle" fill="#c0ded7" font-weight="400">4 labels</text><line x1="337" y1="97" x2="382" y2="97" stroke="#96efd1" stroke-width="2.2"/><rect x="269" y="77" width="68" height="40" rx="7" fill="#96efd1"/><text x="303" y="103" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">0 0</text><rect x="382" y="77" width="68" height="40" rx="7" fill="#96efd1"/><text x="416" y="103" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">1 0</text><line x1="337" y1="162" x2="382" y2="162" stroke="#ffc197" stroke-width="2.2" stroke-dasharray="5 3"/><rect x="269" y="142" width="68" height="40" rx="7" fill="#ffc197"/><text x="303" y="168" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">0 1</text><rect x="382" y="142" width="68" height="40" rx="7" fill="#ffc197"/><text x="416" y="168" font-size="18" text-anchor="middle" fill="#132f34" font-weight="700">1 1</text><text x="303" y="207" font-size="14" text-anchor="middle" fill="#c0ded7" font-weight="400">p = 0</text><text x="416" y="207" font-size="14" text-anchor="middle" fill="#c0ded7" font-weight="400">p = 1</text><line x1="240" y1="22" x2="240" y2="208" stroke="#486364" stroke-width="1.5"/></svg><figcaption>Each label lists <i>p</i> then <i>h</i>. The dot hides <i>h</i>. Three labels suffice for prediction and four for a reversible record with no external log. Both fit in two fixed-width bits.</figcaption></figure>
+</div>
+<noscript><p class="callout">Enable JavaScript to change the examples and inspect their exact values. All calculations run offline.</p></noscript>
+
+<section id="laws">
+<span class="eyebrow">01 &nbsp; / &nbsp; Raw histories</span>
+<h2>One turn exposes a hidden difference</h2>
+<p class="lead">Choose a preparation of three bits. Each starting history has mass (1 + c (−1)<sup>U+V+K</sup>) / 8. Read U or V alongside K on separate samples. Both initial readings stay uniform as c changes. Rotate (U,V) to (V,U ⊕ V), then keep K with probability ρ and otherwise replace it by a fair bit.</p>
+<div class="controls">
+<div><span class="tag">Preparation <i>c</i></span><div class="group" data-control="c" role="group" aria-label="Preparation"><button data-value="-1">−1</button><button data-value="0">0</button><button data-value="1">+1</button></div></div>
+<div><span class="tag">Retention <i>ρ</i></span><div class="group" data-control="rho" role="group" aria-label="Retention"><button data-value="0">0</button><button data-value="0.75">3/4</button><button data-value="1">1</button></div></div>
+<div><span class="tag">Inspect a stage</span><div class="group" data-control="stage" role="group" aria-label="Stage"><button data-value="0">Start</button><button data-value="1">Rotate</button><button data-value="2">Serve</button></div></div>
+</div>
+<div class="three">
+<div class="panel"><h3>Full table <span class="live" id="when"></span></h3>
+<table class="matrix raw" aria-label="Joint mass by memory pair and stop"><thead><tr><th>UV</th><th>K = 0</th><th>K = 1</th></tr></thead><tbody id="raw"></tbody></table>
+<p id="hint" class="note"></p></div>
+<div class="panel"><h3>Two separate readings</h3>
+<table class="matrix" aria-label="U with K and V with K"><thead><tr><th>Bit</th><th>K = 0</th><th>K = 1</th></tr></thead><tbody id="margins"></tbody></table>
+<p class="note" id="margin-note"></p></div>
+<div class="result" aria-live="polite">
+<span class="tag">Display &nbsp;·&nbsp; P(VK = 1)</span>
+<div class="big" id="contrast"></div>
+<div class="row"><span>Initially</span><code id="pre"></code></div>
+<div class="track"><span style="width:25%"></span></div>
+<div class="row"><span>After service</span><code id="post"></code></div>
+<div class="track"><span id="post-bar"></span></div>
+<div class="row"><span>After service at −c</span><code id="opp"></code></div>
+<div class="track alt"><span id="opp-bar"></span></div>
+<p class="note" id="tv"></p>
+</div>
+</div>
+<div class="balance gap">
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 425" role="img" aria-label="Two-by-four support graph and a joint repair" font-family="Arial,sans-serif"><title>Two-by-four support graph and a joint repair</title><rect width="460" height="425" fill="white" rx="13"/><text x="24" y="31" font-size="19" text-anchor="start" fill="#132f34" font-weight="700">A hidden circulation</text><text x="24" y="55" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Change from the uniform table at c = 1</text><text x="97" y="85" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">Memory UV</text><text x="364" y="85" font-size="14" text-anchor="middle" fill="#132f34" font-weight="700">Stop K</text><line x1="131" y1="117" x2="330" y2="142" stroke="#00685d" stroke-width="2.8"/><line x1="131" y1="117" x2="330" y2="250" stroke="#a43817" stroke-width="2.8" stroke-dasharray="7 4"/><line x1="131" y1="170" x2="330" y2="142" stroke="#a43817" stroke-width="2.8" stroke-dasharray="7 4"/><line x1="131" y1="170" x2="330" y2="250" stroke="#00685d" stroke-width="2.8"/><line x1="131" y1="223" x2="330" y2="142" stroke="#a43817" stroke-width="2.8" stroke-dasharray="7 4"/><line x1="131" y1="223" x2="330" y2="250" stroke="#00685d" stroke-width="2.8"/><line x1="131" y1="276" x2="330" y2="142" stroke="#00685d" stroke-width="2.8"/><line x1="131" y1="276" x2="330" y2="250" stroke="#a43817" stroke-width="2.8" stroke-dasharray="7 4"/><rect x="63" y="99" width="68" height="36" rx="7" fill="#edf3ef"/><text x="97" y="123" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">00</text><rect x="63" y="152" width="68" height="36" rx="7" fill="#edf3ef"/><text x="97" y="176" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">01</text><rect x="63" y="205" width="68" height="36" rx="7" fill="#edf3ef"/><text x="97" y="229" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">10</text><rect x="63" y="258" width="68" height="36" rx="7" fill="#edf3ef"/><text x="97" y="282" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">11</text><rect x="330" y="123" width="68" height="38" rx="7" fill="#edf3ef"/><text x="364" y="148" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">0</text><rect x="330" y="231" width="68" height="38" rx="7" fill="#edf3ef"/><text x="364" y="256" font-size="17" text-anchor="middle" fill="#132f34" font-weight="700">1</text><line x1="84" y1="324" x2="124" y2="324" stroke="#00685d" stroke-width="3"/><text x="134" y="329" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">+1/8</text><line x1="262" y1="324" x2="302" y2="324" stroke="#a43817" stroke-width="3" stroke-dasharray="7 4"/><text x="312" y="329" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">−1/8</text><rect x="32" y="353" width="394" height="53" rx="7" fill="#cdf3de"/><text x="229" y="375" font-size="15" text-anchor="middle" fill="#00685d" font-weight="700">One joint cell repairs this family</text><text x="229" y="395" font-size="14" text-anchor="middle" fill="#00685d" font-weight="400">P(110) = (1 + c) / 8</text></svg><figcaption>Rows 00 and 01 form one alternating rectangle. Rows 10 and 11 form the other. Both stop margins and each UV row stay fixed. Reading one joint cell distinguishes this one-dimensional family. Arbitrary fixed-margin tables allow three independent cycles.</figcaption></figure>
+<div class="panel">
+<h3>Reuse the same initial history</h3>
+<p>Keep K = 0 and then U = 1. Ask for V. Switch which initial cases exist. All masses below are prior probabilities before renormalization.</p>
+<label><input type="checkbox" id="admit" checked> Admit all eight occurrences</label>
+<table class="matrix"><thead><tr><th>Answer</th><th>Count</th><th>Mass</th><th>Odd</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="forced" class="callout gap" aria-live="polite"></p>
+<p class="note">With the box cleared only positive cells are admitted, as in the probability example. Selecting a later stage above leaves this initial filter unchanged.</p>
+</div></div>
+<details><summary>Compare both extremes at ρ = 3/4</summary><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 438" role="img" aria-label="At ρ = 3/4, both initial margins coincide. Next product probabilities are 7/16 and 1/16." font-family="Arial,sans-serif"><title>At ρ = 3/4, both initial margins coincide. Next product probabilities are 7/16 and 1/16.</title><rect width="686" height="438" fill="white" rx="13"/><text x="24" y="34" font-size="21" text-anchor="start" fill="#132f34" font-weight="700">Two preparations behind the same readings</text><text x="24" y="60" font-size="16" text-anchor="start" fill="#4b6264" font-weight="400">Each row shows mass in sixteenths. The passive rotor acts before service at ρ = 3/4.</text><text x="25" y="101" font-size="17" text-anchor="start" fill="#132f34" font-weight="700">Raw (U,V) × K</text><text x="25" y="193" font-size="18" text-anchor="start" fill="#00685d" font-weight="700">+1</text><text x="25" y="167" font-size="16" text-anchor="start" fill="#4b6264" font-weight="400">c</text><rect x="105" y="141" width="46" height="26" rx="3" fill="#cdf3de"/><text x="128" y="160" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">4</text><text x="128" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=0</text><text x="97" y="159" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">00</text><rect x="154" y="141" width="46" height="26" rx="3" fill="#edf3ef"/><text x="177" y="160" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="177" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=1</text><rect x="105" y="170" width="46" height="26" rx="3" fill="#edf3ef"/><text x="128" y="189" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="97" y="188" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">01</text><rect x="154" y="170" width="46" height="26" rx="3" fill="#cdf3de"/><text x="177" y="189" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">4</text><rect x="105" y="199" width="46" height="26" rx="3" fill="#edf3ef"/><text x="128" y="218" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="97" y="217" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">10</text><rect x="154" y="199" width="46" height="26" rx="3" fill="#cdf3de"/><text x="177" y="218" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">4</text><rect x="105" y="228" width="46" height="26" rx="3" fill="#cdf3de"/><text x="128" y="247" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">4</text><text x="97" y="246" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">11</text><rect x="154" y="228" width="46" height="26" rx="3" fill="#edf3ef"/><text x="177" y="247" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="226" y="202" font-size="24" text-anchor="middle" fill="#00685d" font-weight="400">→</text><text x="25" y="356" font-size="18" text-anchor="start" fill="#a43817" font-weight="700">−1</text><text x="25" y="330" font-size="16" text-anchor="start" fill="#4b6264" font-weight="400">c</text><rect x="105" y="304" width="46" height="26" rx="3" fill="#edf3ef"/><text x="128" y="323" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="128" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=0</text><text x="97" y="322" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">00</text><rect x="154" y="304" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="177" y="323" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">4</text><text x="177" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=1</text><rect x="105" y="333" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="128" y="352" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">4</text><text x="97" y="351" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">01</text><rect x="154" y="333" width="46" height="26" rx="3" fill="#edf3ef"/><text x="177" y="352" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><rect x="105" y="362" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="128" y="381" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">4</text><text x="97" y="380" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">10</text><rect x="154" y="362" width="46" height="26" rx="3" fill="#edf3ef"/><text x="177" y="381" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><rect x="105" y="391" width="46" height="26" rx="3" fill="#edf3ef"/><text x="128" y="410" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">0</text><text x="97" y="409" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">11</text><rect x="154" y="391" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="177" y="410" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">4</text><text x="226" y="365" font-size="24" text-anchor="middle" fill="#a43817" font-weight="400">→</text><text x="238" y="101" font-size="17" text-anchor="start" fill="#132f34" font-weight="700">Separate readings</text><rect x="300" y="141" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="160" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="323" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=0</text><text x="292" y="159" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">U=0</text><rect x="349" y="141" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="160" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="372" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=1</text><rect x="300" y="170" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="189" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="188" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">U=1</text><rect x="349" y="170" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="189" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><rect x="300" y="199" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="218" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="217" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V=0</text><rect x="349" y="199" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="218" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><rect x="300" y="228" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="247" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="246" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V=1</text><rect x="349" y="228" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="247" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="439" y="202" font-size="24" text-anchor="middle" fill="#00685d" font-weight="400">→</text><rect x="300" y="304" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="323" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="323" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=0</text><text x="292" y="322" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">U=0</text><rect x="349" y="304" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="323" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="372" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K=1</text><rect x="300" y="333" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="352" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="351" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">U=1</text><rect x="349" y="333" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="352" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><rect x="300" y="362" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="381" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="380" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V=0</text><rect x="349" y="362" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="381" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><rect x="300" y="391" width="46" height="26" rx="3" fill="#edf3ef"/><text x="323" y="410" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="292" y="409" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V=1</text><rect x="349" y="391" width="46" height="26" rx="3" fill="#edf3ef"/><text x="372" y="410" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">4</text><text x="439" y="365" font-size="24" text-anchor="middle" fill="#a43817" font-weight="400">→</text><text x="476" y="101" font-size="17" text-anchor="start" fill="#132f34" font-weight="700">Next (V′, K′)</text><rect x="538" y="141" width="46" height="26" rx="3" fill="#cdf3de"/><text x="561" y="160" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">7</text><text x="561" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K′=0</text><text x="530" y="159" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V′=0</text><rect x="587" y="141" width="46" height="26" rx="3" fill="#edf3ef"/><text x="610" y="160" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">1</text><text x="610" y="134" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K′=1</text><rect x="538" y="170" width="46" height="26" rx="3" fill="#edf3ef"/><text x="561" y="189" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">1</text><text x="530" y="188" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V′=1</text><rect x="587" y="170" width="46" height="26" rx="3" fill="#cdf3de"/><text x="610" y="189" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">7</text><text x="564" y="235" font-size="16" text-anchor="middle" fill="#00685d" font-weight="700">P(V′K′ = 1) = 7/16</text><rect x="538" y="304" width="46" height="26" rx="3" fill="#edf3ef"/><text x="561" y="323" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">1</text><text x="561" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K′=0</text><text x="530" y="322" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V′=0</text><rect x="587" y="304" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="610" y="323" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">7</text><text x="610" y="297" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">K′=1</text><rect x="538" y="333" width="46" height="26" rx="3" fill="#ffe3cf"/><text x="561" y="352" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">7</text><text x="530" y="351" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">V′=1</text><rect x="587" y="333" width="46" height="26" rx="3" fill="#edf3ef"/><text x="610" y="352" font-size="16" text-anchor="middle" fill="#4b6264" font-weight="700">1</text><text x="564" y="398" font-size="16" text-anchor="middle" fill="#a43817" font-weight="700">P(V′K′ = 1) = 1/16</text></svg><figcaption>The rotor turns U ⊕ V into the next V. Service multiplies its correlation with K by ρ, so the next display probability is (1 + cρ) / 4.</figcaption></figure></details>
+</section>
+<section id="move">
+<span class="eyebrow">02 &nbsp; / &nbsp; Factor graph and legal updates</span>
+<h2>Follow one history through a dispatch</h2>
+<p class="lead">Toggle an input bit. The graph shows one update, including an optional pulse after the read. Match M has probability 1 − ρ. On a match the visitor supplies a fair B. A miss ignores B. The tables above always use the passive rule with the pulse off.</p>
+<div class="controls">
+<div><span class="tag">Start &nbsp;·&nbsp; UVK</span><div class="binary group" id="point"></div></div>
+<div><span class="tag">Command</span><div class="binary group" id="action"></div></div>
+<div><span class="tag">Visitor</span><div class="binary group" id="visitor"></div></div>
+</div>
+<div class="machine">
+<figure class="panel" id="graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 381" role="img" aria-label="One dispatch. Read VK, pulse K by U if requested, rotate UV, test the visitor, then flip by D." font-family="Arial,sans-serif"><title>One dispatch. Read VK, pulse K by U if requested, rotate UV, test the visitor, then flip by D.</title><rect width="527" height="381" fill="white" rx="13"/><line x1="122" y1="138" x2="46" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="122" y1="138" x2="199" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="122" y1="138" x2="122" y2="54" stroke="#4b6264" stroke-width="1.8"/><path d="M46 138L84 180H276V138" stroke="#4b6264" fill="none" stroke-width="1.8"/><line x1="276" y1="138" x2="199" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="276" y1="138" x2="353" y2="54" stroke="#4b6264" stroke-width="1.8"/><line x1="276" y1="138" x2="353" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="46" y1="250" x2="46" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="46" y1="250" x2="46" y2="333" stroke="#4b6264" stroke-width="1.8"/><line x1="478" y1="138" x2="353" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="478" y1="138" x2="478" y2="54" stroke="#4b6264" stroke-width="1.8"/><line x1="478" y1="138" x2="478" y2="250" stroke="#4b6264" stroke-width="1.8"/><line x1="478" y1="138" x2="353" y2="250" stroke="#4b6264" stroke-width="1.8"/><line x1="198" y1="250" x2="353" y2="138" stroke="#4b6264" stroke-width="1.8"/><line x1="198" y1="250" x2="353" y2="250" stroke="#4b6264" stroke-width="1.8"/><line x1="198" y1="250" x2="198" y2="333" stroke="#4b6264" stroke-width="1.8"/><rect x="91" y="122" width="62" height="32" rx="5" fill="#132f34"/><text x="122" y="143" font-size="15" text-anchor="middle" fill="white" font-weight="700">Read</text><rect x="245" y="122" width="62" height="32" rx="5" fill="#132f34"/><text x="276" y="143" font-size="15" text-anchor="middle" fill="white" font-weight="700">Pulse</text><rect x="15" y="234" width="62" height="32" rx="5" fill="#132f34"/><text x="46" y="255" font-size="15" text-anchor="middle" fill="white" font-weight="700">Rotor</text><rect x="447" y="122" width="62" height="32" rx="5" fill="#132f34"/><text x="478" y="143" font-size="15" text-anchor="middle" fill="white" font-weight="700">Test</text><rect x="167" y="234" width="62" height="32" rx="5" fill="#132f34"/><text x="198" y="255" font-size="15" text-anchor="middle" fill="white" font-weight="700">Flip</text><circle cx="46" cy="138" r="30" fill="#cdf3de"/><text x="46" y="133" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">UV</text><text x="46" y="154" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="A">10</text><circle cx="199" cy="138" r="30" fill="#cdf3de"/><text x="199" y="133" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">K</text><text x="199" y="154" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="k">1</text><circle cx="353" cy="54" r="30" fill="#cdf3de"/><text x="353" y="49" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">Pulse</text><text x="353" y="70" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="pulse">1</text><circle cx="122" cy="54" r="30" fill="#cdf3de"/><text x="122" y="49" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">VK</text><text x="122" y="70" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="read">0</text><circle cx="46" cy="333" r="30" fill="#cdf3de"/><text x="46" y="328" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">U′V′</text><text x="46" y="349" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="rot">01</text><circle cx="353" cy="138" r="30" fill="#cdf3de"/><text x="353" y="133" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">K*</text><text x="353" y="154" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="star">0</text><circle cx="478" cy="54" r="30" fill="#ffe3cf"/><text x="478" y="49" font-size="14" text-anchor="middle" fill="#a43817" font-weight="700">Match</text><text x="478" y="70" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="m">1</text><circle cx="478" cy="250" r="30" fill="#ffe3cf"/><text x="478" y="245" font-size="14" text-anchor="middle" fill="#a43817" font-weight="700">B</text><text x="478" y="266" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="b">1</text><circle cx="353" cy="250" r="30" fill="#ffe3cf"/><text x="353" y="245" font-size="14" text-anchor="middle" fill="#a43817" font-weight="700">D</text><text x="353" y="266" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="d">1</text><circle cx="198" cy="333" r="30" fill="#cdf3de"/><text x="198" y="328" font-size="14" text-anchor="middle" fill="#00685d" font-weight="700">K′</text><text x="198" y="349" font-size="19" text-anchor="middle" fill="#132f34" font-weight="700" data-key="next">1</text><text x="290" y="322" font-size="15" text-anchor="start" fill="#132f34" font-weight="700">■   local constraint</text><text x="290" y="349" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">●   variable with value</text></svg><figcaption>Every square connects the variables used in one equation. The graph conditions on the chosen inputs. A crossing without a node has no connection.</figcaption></figure>
+<div>
+<div class="panel">
+<h3>Forward evaluation</h3>
+<ol class="trace">
+<li><div>Read and restore<small>V × K</small></div><code id="seen"></code></li>
+<li><div>Pulse or hold<small>K* = K ⊕ (pulse × U)</small></div><code id="star"></code></li>
+<li><div>Turn the two controls<small>U′V′ = (V, U ⊕ V)</small></div><code id="rot"></code></li>
+<li><div>Return the move<small>D = M × (K* ⊕ B)</small></div><code id="movebit"></code></li>
+<li><div>Apply the move<small>K′ = K* ⊕ D &nbsp;·&nbsp; show U′V′K′</small></div><code id="next"></code></li>
+</ol>
+<p class="note" id="path"></p>
+</div>
+<div class="result gap" aria-live="polite">
+<label class="check"><input type="checkbox" id="save" checked> Retain the move D</label>
+<div class="big" id="back"></div>
+<p id="inverse"></p>
+<p class="note" id="nosave"></p>
+</div>
+</div>
+</div>
+<div id="lift" class="panel gap">
+<h3>When every input can reset every display</h3>
+<p>Each of m letters sets the next display to its own number. Undo knows the letter. All m previous labels could have sent it. Give each new display enough copies to distinguish every old label and copy, using up to R receipt values.</p>
+<div class="controls gap">
+<div><label for="reset" class="tag">Displays and receipt values</label><select class="group" id="reset"><option value="2,1">m = 2, R = 1</option><option value="2,2">m = 2, R = 2</option><option value="3,2">m = 3, R = 2</option><option value="4,2">m = 4, R = 2</option></select></div>
+<div><label for="depth" class="tag">Moves T</label><select class="group" id="depth"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option><option>128</option><option selected>256</option></select></div></div>
+<div class="balance">
+<div style="min-width:0"><h4>Required copies per final display</h4>
+<p class="mono" style="font-size:18px;overflow-wrap:anywhere" id="needed"></p>
+<p class="note" id="recurrent"></p>
+<table class="matrix" aria-label="Live and reversal costs"><tbody id="lift-cost"></tbody></table>
+<p class="note">One release run, in nanoseconds. Build starts with the live quotient. Path times include checks. Index storage adds bit lengths of capacities and interval boundaries, excluding keys and allocation.</p></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 444" role="img" aria-label="Same bit growth in two different stores" font-family="Arial,sans-serif"><title>Same bit growth in two different stores</title><rect width="460" height="444" fill="white" rx="13"/><text x="18" y="28" font-size="19" text-anchor="start" fill="#132f34" font-weight="700">Where the erased bits go</text><text x="18" y="52" font-size="14" text-anchor="start" fill="#4b6264" font-weight="400">Binary resets · bits per history</text><line x1="50" y1="283" x2="412" y2="283" stroke="#cfddd7" stroke-width="1.5"/><text x="41" y="287" font-size="12" text-anchor="end" fill="#4b6264" font-weight="400">0</text><text x="50" y="304" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">0</text><line x1="50" y1="235" x2="412" y2="235" stroke="#cfddd7" stroke-width="1.5"/><text x="41" y="239" font-size="12" text-anchor="end" fill="#4b6264" font-weight="400">64</text><text x="140" y="304" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">64</text><line x1="50" y1="187" x2="412" y2="187" stroke="#cfddd7" stroke-width="1.5"/><text x="41" y="191" font-size="12" text-anchor="end" fill="#4b6264" font-weight="400">128</text><text x="230" y="304" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">128</text><line x1="50" y1="139" x2="412" y2="139" stroke="#cfddd7" stroke-width="1.5"/><text x="41" y="143" font-size="12" text-anchor="end" fill="#4b6264" font-weight="400">192</text><text x="320" y="304" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">192</text><line x1="50" y1="91" x2="412" y2="91" stroke="#cfddd7" stroke-width="1.5"/><text x="41" y="95" font-size="12" text-anchor="end" fill="#4b6264" font-weight="400">256</text><text x="410" y="304" font-size="12" text-anchor="middle" fill="#4b6264" font-weight="400">256</text><line x1="50" y1="283" x2="51.40625" y2="282.25" stroke="#00685d" stroke-width="5"/><line x1="51.40625" y1="282.25" x2="52.8125" y2="281.5" stroke="#00685d" stroke-width="5"/><line x1="52.8125" y1="281.5" x2="55.625" y2="280.0" stroke="#00685d" stroke-width="5"/><line x1="55.625" y1="280.0" x2="61.25" y2="277.0" stroke="#00685d" stroke-width="5"/><line x1="61.25" y1="277.0" x2="72.5" y2="271.0" stroke="#00685d" stroke-width="5"/><line x1="72.5" y1="271.0" x2="95.0" y2="259.0" stroke="#00685d" stroke-width="5"/><line x1="95.0" y1="259.0" x2="140.0" y2="235.0" stroke="#00685d" stroke-width="5"/><line x1="140.0" y1="235.0" x2="230.0" y2="187.0" stroke="#00685d" stroke-width="5"/><line x1="230.0" y1="187.0" x2="410.0" y2="91.0" stroke="#00685d" stroke-width="5"/><line x1="50" y1="283" x2="51.40625" y2="282.25" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="51.40625" y1="282.25" x2="52.8125" y2="281.5" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="52.8125" y1="281.5" x2="55.625" y2="280.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="55.625" y1="280.0" x2="61.25" y2="277.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="61.25" y1="277.0" x2="72.5" y2="271.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="72.5" y1="271.0" x2="95.0" y2="259.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="95.0" y1="259.0" x2="140.0" y2="235.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="140.0" y1="235.0" x2="230.0" y2="187.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="230.0" y1="187.0" x2="410.0" y2="91.0" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><text x="230" y="328" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">Moves T</text><line x1="46" y1="362" x2="85" y2="362" stroke="#00685d" stroke-width="5"/><text x="102" y="367" font-size="14" text-anchor="start" fill="#00685d" font-weight="700">Live copy index for R = 1</text><line x1="46" y1="387" x2="85" y2="387" stroke="#a43817" stroke-width="2.5" stroke-dasharray="5 4"/><text x="102" y="392" font-size="14" text-anchor="start" fill="#a43817" font-weight="700">Receipt log for R = 2</text><text x="230" y="423" font-size="14" text-anchor="middle" fill="#132f34" font-weight="400">Both curves equal T. The other cost is zero.</text></svg><figcaption>For binary resets without saved receipts, the index gains one bit per turn. Saving the erased bit in a receipt keeps the live index at zero bits.</figcaption></figure>
+</div>
+<h4>Reverse the last move</h4>
+<p>Start with the last display and keep supplying the last letter. Pack the old display and copy into one integer k. Divide by R to get the next copy and receipt. The inverse rebuilds k and locates the previous interval.</p>
+<div class="callout mono" style="overflow-wrap:anywhere" id="pack"></div>
+</div>
+<details><summary>How much memory can a receipt save over eight moves?</summary>
+<div class="panel">
+<h3>When all future displays agree</h3>
+<p class="note">Start with n distinct labels. After one move, every display is zero and all remaining commands agree. The phase is public. Undo must restore the preceding code using only the new code and a receipt with R possible values. Each new code can then cover at most R old ones. Grouping them in batches of R attains the limit at every step.</p>
+<div class="controls gap">
+<div><label class="tag" for="origins">Starting labels <i>n</i></label><select class="group" id="origins"><option>2</option><option>3</option><option>5</option><option>8</option><option>17</option><option>64</option><option selected>257</option></select></div>
+<div><label class="tag" for="receipts">Receipt values R</label><select class="group" id="receipts"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option><option>257</option></select></div>
+</div>
+<h4>Minimum live labels at phase t &nbsp;·&nbsp; ⌈n / R<sup>t</sup>⌉</h4>
+<div id="schedule"></div>
+<p class="callout gap" id="receipt-cost"></p>
+</div>
+</details>
+</section>
+
+<section id="quotient">
+<span class="eyebrow">03 &nbsp; / &nbsp; Observable quotient</span>
+<h2>Which starts can share a label?</h2>
+<p class="lead">Assume any of the eight states can start. At each tick the reader gets one observation before service. Compare all future observation words under the selected menu. A pulse is legal only in the last menu, where the reader can also hold.</p>
+<div class="panel">
+<div class="controls">
+<div><label class="tag" for="menu">Menu for every tick</label><select id="menu" class="group"><option value="blind">No reading</option><option value="sign">Read K</option><option value="product" selected>Read the product VK</option><option value="pair">Read the pair (V, K)</option><option value="switch">Read K, choose hold or pulse</option></select></div>
+<div><span class="tag">Shared retention <i>ρ</i></span><div class="group" data-control="rho" role="group" aria-label="Retention for menu"><button data-value="0">0</button><button data-value="0.75">3/4</button><button data-value="1">1</button></div></div>
+</div>
+<div class="row" aria-live="polite"><h3 id="class-count"></h3><span class="mono" id="refine"></span></div>
+<div id="classes"></div>
+<p class="note">Each group shows its starting mass at the selected c. The fixed-width bit count applies to a single state label. Choose a state to trace it in the <a href="#move">dispatch</a>. The class count includes zero-mass starts.</p>
+<p id="class-note" class="callout gap"></p>
+</div>
+<div class="balance panel gap">
+<div><h3>What the receiver must keep</h3>
+<p class="note">Same menu and retention as above. Each enabled action admits a miss and two types of match, including occurrences of mass zero. The live machine issues the pulse and service commands for the actual input.</p>
+<table class="matrix"><thead><tr><th>Interface</th><th>Classes</th><th>Bits</th></tr></thead><tbody id="profiles"></tbody></table></div>
+<div><h3>Live codes for UVK</h3>
+<div class="callout gap" id="livecodes"></div>
+<p class="note">Each line is one live class. A match can collapse two predecessor codes. If the action and input slot are known, one saved bit suffices for undo. The occurrence ledger counts a miss once. The dispatch circuit checks both inert B values on a miss.</p>
+</div></div>
+<details><summary>How the grouping is computed</summary><p>Split first by the current observation. Then, for each allowed action, split again when two states send different amounts of probability to any group. Repeat until stable. These groups form a Markov quotient. For these menus the rank of the future test columns reaches the same count, certifying predictive minimality. Equality of the two counts need not hold for other machines.</p></details>
+</section>
+
+<section id="positive">
+<span class="eyebrow">04 &nbsp; / &nbsp; Nonnegative states</span>
+<h2>Three coordinates, four corners</h2>
+<p class="lead">Prepare independent binary X and Y. Choose one bit, read it once, then stop. No conjunction or second read is available. Slide the two probabilities to explore the full square of answers.</p>
+<div class="balance panel">
+<div>
+<h3>Raw product law</h3>
+<label class="control-line">P(X = 1)<input type="range" id="px" min="0" max="8" value="2"><output id="xprob" for="px"></output></label>
+<label class="control-line">P(Y = 1)<input type="range" id="py" min="0" max="8" value="6"><output id="yprob" for="py"></output></label>
+<table class="matrix" aria-label="Independent probabilities"><thead><tr><th>Mass</th><th>Y = 0</th><th>Y = 1</th></tr></thead><tbody id="xy"></tbody></table>
+<div class="callout gap">
+<h4>Linear record including the constant</h4>
+<code id="linear"></code>
+</div>
+</div>
+<figure id="square"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 302" role="img" aria-label="The two yes probabilities span a square. Its four corners require four positive states." font-family="Arial,sans-serif"><title>The two yes probabilities span a square. Its four corners require four positive states.</title><rect width="352" height="302" fill="white" rx="13"/><line x1="80" y1="55" x2="80" y2="247" stroke="#4b6264" stroke-width="1.5"/><line x1="80" y1="55" x2="272" y2="55" stroke="#4b6264" stroke-width="1.5"/><line x1="128" y1="55" x2="128" y2="247" stroke="#cfddd7" stroke-width="1.5"/><line x1="80" y1="103" x2="272" y2="103" stroke="#cfddd7" stroke-width="1.5"/><line x1="176" y1="55" x2="176" y2="247" stroke="#cfddd7" stroke-width="1.5"/><line x1="80" y1="151" x2="272" y2="151" stroke="#cfddd7" stroke-width="1.5"/><line x1="224" y1="55" x2="224" y2="247" stroke="#cfddd7" stroke-width="1.5"/><line x1="80" y1="199" x2="272" y2="199" stroke="#cfddd7" stroke-width="1.5"/><line x1="272" y1="55" x2="272" y2="247" stroke="#4b6264" stroke-width="1.5"/><line x1="80" y1="247" x2="272" y2="247" stroke="#4b6264" stroke-width="1.5"/><text x="176" y="24" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">P(Y = 1) = 1</text><text x="176" y="285" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">P(Y = 1) = 0</text><rect x="8" y="231" width="46" height="32" rx="5" fill="#132f34"/><text x="31" y="253" font-size="16" text-anchor="middle" fill="white" font-weight="700">00</text><rect x="8" y="39" width="46" height="32" rx="5" fill="#132f34"/><text x="31" y="61" font-size="16" text-anchor="middle" fill="white" font-weight="700">01</text><rect x="298" y="231" width="46" height="32" rx="5" fill="#132f34"/><text x="321" y="253" font-size="16" text-anchor="middle" fill="white" font-weight="700">10</text><rect x="298" y="39" width="46" height="32" rx="5" fill="#132f34"/><text x="321" y="61" font-size="16" text-anchor="middle" fill="white" font-weight="700">11</text><text x="32" y="156" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">P(X=1)</text><text x="32" y="174" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">= 0</text><text x="320" y="156" font-size="13" text-anchor="middle" fill="#4b6264" font-weight="400">P(X=1)</text><text x="320" y="174" font-size="14" text-anchor="middle" fill="#4b6264" font-weight="400">= 1</text><g id="dot" transform="translate(128 103)"><circle r="11" fill="white" stroke="#a43817" stroke-width="2"/><circle r="6" fill="#a43817"/></g></svg><figcaption>The point gives the two yes probabilities. The four vertices are the deterministic pairs XY.</figcaption></figure>
+</div>
+<div class="two gap">
+<div><h3>Linear dimension 3</h3><p class="note">The allowed columns 1, X and Y are independent on the four starts. Their span also gives both no answers, 1 − X and 1 − Y. Two coordinates remain free after normalization.</p></div>
+<div><h3>Nonnegative state count 4</h3><p class="note">Each normalized state answers in the square. A mixture can reach a corner only if every state in its support gives that exact corner. Four distinct corners require four states. The four raw pairs attain the bound.</p></div>
+</div>
+</section>
+
+<section id="signed">
+<span class="eyebrow">05 &nbsp; / &nbsp; Signed return</span>
+<h2>Read two means from one sign</h2>
+<p class="lead">A separate experiment gives equal weight to all 64 six-bit histories. The first four bits form two pairs. The last two control the sign. Toggle any bit to see how one history contributes to the full mean M and to the mean Z restricted to v = 1.</p>
+<div class="two">
+<div class="panel">
+<div class="binary" id="signbits"></div>
+<div class="three gap">
+<div class="tile"><span class="tag">Splits <i>s,t</i></span><strong id="splits"></strong></div>
+<div class="tile"><span class="tag">Double</span><strong id="both"></strong></div>
+<div class="tile"><span class="tag">Flipped</span><strong id="flipped"></strong></div>
+</div>
+<p class="note">s = a ⊕ b and t = c ⊕ d. Both pairs split when st = 1. The flip f = (1 − s)(1 − t)(a ⊕ c) detects two unanimous pairs with opposite values.</p>
+<h3 class="gap">Output bit and sign</h3><p class="note">y = ((1 − st) × u × v) ⊕ f &nbsp; and &nbsp; Y = (−1)<sup>y</sup></p>
+<div class="callout gap" aria-live="polite"><h3 id="return"></h3><p id="contribution" class="note"></p></div>
+</div>
+<div class="result">
+<span class="tag">Exact enumeration</span>
+<div class="big" id="means"></div>
+<div id="counts"></div>
+<p class="note">Hold v = 1 and average over u. Unless both pairs split, the two signs cancel. A double split always returns +1 and occurs in one quarter of the retained rows.</p>
+<p class="note">This law supplies independent fair bits. Tying the two members of each pair together would remove every double split and give Z = 0.</p>
+</div>
+</div>
+</section>
+<section id="cost">
+<span class="eyebrow">06 &nbsp; / &nbsp; Runtime, memory and bits</span>
+<h2>Store each independent register once</h2>
+<p class="lead">Use b independent copies of (U,V,K). Each local row has count one and mass three for even parity or one for odd parity. Multiply across registers. The explicit table stores 8<sup>b</sup> rows. The factored table stores 8b and can still answer queries about any register.</p>
+<div class="machine">
+<div class="panel">
+<label class="control-line">Registers b<input id="blocks" type="range" min="1" max="7" value="7"><output for="blocks" id="block-count"></output></label>
+<div class="scroll"><table aria-label="Exact benchmark values"><thead><tr><th>Metric</th><th class="rust">Explicit</th><th class="live">Factored</th></tr></thead><tbody id="costs"></tbody></table></div>
+</div>
+<div class="result">
+<span class="tag">Same query &nbsp;·&nbsp; first K = 1</span>
+<div class="big" id="answer"></div>
+<p id="total"></p>
+<p class="note">Toggle K by U in the first register. Repeating that word restores the starting state. Both the initial and updated queries keep half of the count and half of the mass.</p>
+<p class="note" id="difference"></p>
+</div>
+</div>
+<div class="plots"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" role="img" aria-label="Snapshot size. JSON bytes by number of registers, log base two vertical scale." font-family="Arial,sans-serif"><title>Snapshot size. JSON bytes by number of registers, log base two vertical scale.</title><rect width="490" height="364" fill="white" rx="13"/><text x="21" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Snapshot size</text><text x="21" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">JSON bytes  ·  vertical axis log₂</text><rect class="cursor" x="0" y="105" width="24" height="221" rx="4" fill="#e5f1ec" visibility="hidden"/><line x1="73" y1="294.0" x2="457" y2="294.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="299.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="73" y1="264.0" x2="457" y2="264.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="269.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="73" y1="234.0" x2="457" y2="234.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="239.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="73" y1="204.0" x2="457" y2="204.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="209.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="73" y1="174.0" x2="457" y2="174.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="179.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="73" y1="144.0" x2="457" y2="144.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="149.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^24</text><line x1="73" y1="114.0" x2="457" y2="114.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="119.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^28</text><text x="73" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="137" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="201" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">3</text><text x="265" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="329" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">5</text><text x="393" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="457" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">7</text><text x="265" y="345" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Independent registers</text><line x1="21" y1="82" x2="50" y2="82" stroke="#a43817" stroke-width="2.5"/><text x="59" y="87" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Explicit</text><line x1="73" y1="276.45" x2="137" y2="254.07" stroke="#a43817" stroke-width="2.5"/><line x1="137" y1="254.07" x2="201" y2="231.45" stroke="#a43817" stroke-width="2.5"/><line x1="201" y1="231.45" x2="265" y2="208.75" stroke="#a43817" stroke-width="2.5"/><line x1="265" y1="208.75" x2="329" y2="186.03" stroke="#a43817" stroke-width="2.5"/><line x1="329" y1="186.03" x2="393" y2="163.29" stroke="#a43817" stroke-width="2.5"/><line x1="393" y1="163.29" x2="457" y2="140.55" stroke="#a43817" stroke-width="2.5"/><g><circle cx="36" cy="82" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 1 registers · 81 JSON bytes</title><circle cx="73" cy="276.45" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 2 registers · 641 JSON bytes</title><circle cx="137" cy="254.07" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 3 registers · 5,185 JSON bytes</title><circle cx="201" cy="231.45" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 4 registers · 42,241 JSON bytes</title><circle cx="265" cy="208.75" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 5 registers · 345,089 JSON bytes</title><circle cx="329" cy="186.03" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 6 registers · 2,822,145 JSON bytes</title><circle cx="393" cy="163.29" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 7 registers · 23,085,057 JSON bytes</title><circle cx="457" cy="140.55" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><line x1="170" y1="82" x2="199" y2="82" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><text x="208" y="87" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">Factored</text><line x1="73" y1="276.19" x2="137" y2="268.75" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="137" y1="268.75" x2="201" y2="264.39" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="201" y1="264.39" x2="265" y2="261.29" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="265" y1="261.29" x2="329" y2="258.88" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="329" y1="258.88" x2="393" y2="256.91" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="393" y1="256.91" x2="457" y2="255.24" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><g><rect x="181" y="78" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 1 registers · 83 JSON bytes</title><rect x="69" y="272.19" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 2 registers · 165 JSON bytes</title><rect x="133" y="264.75" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 3 registers · 247 JSON bytes</title><rect x="197" y="260.39" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 4 registers · 329 JSON bytes</title><rect x="261" y="257.29" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 5 registers · 411 JSON bytes</title><rect x="325" y="254.88" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 6 registers · 493 JSON bytes</title><rect x="389" y="252.91000000000003" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 7 registers · 575 JSON bytes</title><rect x="453" y="251.24" width="8" height="8" rx="0" fill="#00685d"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" role="img" aria-label="Count and mass. Coefficient bits by number of registers, log base two vertical scale." font-family="Arial,sans-serif"><title>Count and mass. Coefficient bits by number of registers, log base two vertical scale.</title><rect width="490" height="364" fill="white" rx="13"/><text x="21" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Count and mass</text><text x="21" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Coefficient bits  ·  vertical axis log₂</text><rect class="cursor" x="0" y="105" width="24" height="221" rx="4" fill="#e5f1ec" visibility="hidden"/><line x1="73" y1="294.0" x2="457" y2="294.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="299.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="73" y1="258.0" x2="457" y2="258.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="263.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="73" y1="222.0" x2="457" y2="222.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="227.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="73" y1="186.0" x2="457" y2="186.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="191.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="73" y1="150.0" x2="457" y2="150.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="155.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="73" y1="114.0" x2="457" y2="114.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="119.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^24</text><text x="73" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="137" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="201" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">3</text><text x="265" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="329" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">5</text><text x="393" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="457" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">7</text><text x="265" y="345" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Independent registers</text><line x1="21" y1="82" x2="50" y2="82" stroke="#a43817" stroke-width="2.5"/><text x="59" y="87" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Explicit</text><line x1="73" y1="291.1" x2="137" y2="260.7" stroke="#a43817" stroke-width="2.5"/><line x1="137" y1="260.7" x2="201" y2="231.0" stroke="#a43817" stroke-width="2.5"/><line x1="201" y1="231.0" x2="265" y2="201.77" stroke="#a43817" stroke-width="2.5"/><line x1="265" y1="201.77" x2="329" y2="172.87" stroke="#a43817" stroke-width="2.5"/><line x1="329" y1="172.87" x2="393" y2="144.21" stroke="#a43817" stroke-width="2.5"/><line x1="393" y1="144.21" x2="457" y2="115.72" stroke="#a43817" stroke-width="2.5"/><g><circle cx="36" cy="82" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 1 registers · 20 Coefficient bits</title><circle cx="73" cy="291.1" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 2 registers · 208 Coefficient bits</title><circle cx="137" cy="260.7" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 3 registers · 2,048 Coefficient bits</title><circle cx="201" cy="231.0" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 4 registers · 19,456 Coefficient bits</title><circle cx="265" cy="201.77" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 5 registers · 180,224 Coefficient bits</title><circle cx="329" cy="172.87" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 6 registers · 1,638,400 Coefficient bits</title><circle cx="393" cy="144.21" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 7 registers · 14,696,448 Coefficient bits</title><circle cx="457" cy="115.72" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><line x1="170" y1="82" x2="199" y2="82" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><text x="208" y="87" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">Factored</text><line x1="73" y1="291.1" x2="137" y2="282.1" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="137" y1="282.1" x2="201" y2="276.84" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="201" y1="276.84" x2="265" y2="273.1" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="265" y1="273.1" x2="329" y2="270.21" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="329" y1="270.21" x2="393" y2="267.84" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="393" y1="267.84" x2="457" y2="265.84" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><g><rect x="181" y="78" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 1 registers · 20 Coefficient bits</title><rect x="69" y="287.1" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 2 registers · 40 Coefficient bits</title><rect x="133" y="278.1" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 3 registers · 60 Coefficient bits</title><rect x="197" y="272.84" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 4 registers · 80 Coefficient bits</title><rect x="261" y="269.1" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 5 registers · 100 Coefficient bits</title><rect x="325" y="266.21" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 6 registers · 120 Coefficient bits</title><rect x="389" y="263.84" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 7 registers · 140 Coefficient bits</title><rect x="453" y="261.84" width="8" height="8" rx="0" fill="#00685d"/></g></svg></div>
+<div class="plots"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" role="img" aria-label="Query. Median nanoseconds by number of registers, log base two vertical scale." font-family="Arial,sans-serif"><title>Query. Median nanoseconds by number of registers, log base two vertical scale.</title><rect width="490" height="364" fill="white" rx="13"/><text x="21" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Query</text><text x="21" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Median nanoseconds  ·  vertical axis log₂</text><rect class="cursor" x="0" y="105" width="24" height="221" rx="4" fill="#e5f1ec" visibility="hidden"/><line x1="73" y1="294.0" x2="457" y2="294.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="299.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="73" y1="264.0" x2="457" y2="264.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="269.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="73" y1="234.0" x2="457" y2="234.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="239.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="73" y1="204.0" x2="457" y2="204.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="209.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="73" y1="174.0" x2="457" y2="174.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="179.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="73" y1="144.0" x2="457" y2="144.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="149.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^24</text><line x1="73" y1="114.0" x2="457" y2="114.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="119.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^28</text><text x="73" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="137" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="201" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">3</text><text x="265" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="329" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">5</text><text x="393" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="457" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">7</text><text x="265" y="345" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Independent registers</text><line x1="21" y1="82" x2="50" y2="82" stroke="#a43817" stroke-width="2.5"/><text x="59" y="87" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Explicit</text><line x1="73" y1="264.65" x2="137" y2="249.63" stroke="#a43817" stroke-width="2.5"/><line x1="137" y1="249.63" x2="201" y2="230.43" stroke="#a43817" stroke-width="2.5"/><line x1="201" y1="230.43" x2="265" y2="208.14" stroke="#a43817" stroke-width="2.5"/><line x1="265" y1="208.14" x2="329" y2="184.12" stroke="#a43817" stroke-width="2.5"/><line x1="329" y1="184.12" x2="393" y2="156.58" stroke="#a43817" stroke-width="2.5"/><line x1="393" y1="156.58" x2="457" y2="133.01" stroke="#a43817" stroke-width="2.5"/><g><circle cx="36" cy="82" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 1 registers · 241 Median nanoseconds</title><circle cx="73" cy="264.65" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 2 registers · 966 Median nanoseconds</title><circle cx="137" cy="249.63" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 3 registers · 5,699 Median nanoseconds</title><circle cx="201" cy="230.43" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 4 registers · 44,717 Median nanoseconds</title><circle cx="265" cy="208.14" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 5 registers · 411,647 Median nanoseconds</title><circle cx="329" cy="184.12" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 6 registers · 5,247,349 Median nanoseconds</title><circle cx="393" cy="156.58" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 7 registers · 46,338,177 Median nanoseconds</title><circle cx="457" cy="133.01" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><line x1="170" y1="82" x2="199" y2="82" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><text x="208" y="87" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">Factored</text><line x1="73" y1="264.43" x2="137" y2="256.44" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="137" y1="256.44" x2="201" y2="256.04" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="201" y1="256.04" x2="265" y2="253.07" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="265" y1="253.07" x2="329" y2="242.09" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="329" y1="242.09" x2="393" y2="235.96" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="393" y1="235.96" x2="457" y2="232.01" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><g><rect x="181" y="78" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 1 registers · 246 Median nanoseconds</title><rect x="69" y="260.43" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 2 registers · 515 Median nanoseconds</title><rect x="133" y="252.44" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 3 registers · 534 Median nanoseconds</title><rect x="197" y="252.04000000000002" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 4 registers · 703 Median nanoseconds</title><rect x="261" y="249.07" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 5 registers · 1,939 Median nanoseconds</title><rect x="325" y="238.09" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 6 registers · 3,416 Median nanoseconds</title><rect x="389" y="231.96" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 7 registers · 4,922 Median nanoseconds</title><rect x="453" y="228.01" width="8" height="8" rx="0" fill="#00685d"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" role="img" aria-label="Update. Median nanoseconds by number of registers, log base two vertical scale." font-family="Arial,sans-serif"><title>Update. Median nanoseconds by number of registers, log base two vertical scale.</title><rect width="490" height="364" fill="white" rx="13"/><text x="21" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Update</text><text x="21" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Median nanoseconds  ·  vertical axis log₂</text><rect class="cursor" x="0" y="105" width="24" height="221" rx="4" fill="#e5f1ec" visibility="hidden"/><line x1="73" y1="294.0" x2="457" y2="294.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="299.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^4</text><line x1="73" y1="264.0" x2="457" y2="264.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="269.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^8</text><line x1="73" y1="234.0" x2="457" y2="234.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="239.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^12</text><line x1="73" y1="204.0" x2="457" y2="204.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="209.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^16</text><line x1="73" y1="174.0" x2="457" y2="174.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="179.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="73" y1="144.0" x2="457" y2="144.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="149.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^24</text><line x1="73" y1="114.0" x2="457" y2="114.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="119.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^28</text><text x="73" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="137" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="201" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">3</text><text x="265" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="329" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">5</text><text x="393" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="457" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">7</text><text x="265" y="345" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Independent registers</text><line x1="21" y1="82" x2="50" y2="82" stroke="#a43817" stroke-width="2.5"/><text x="59" y="87" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Explicit</text><line x1="73" y1="287.2" x2="137" y2="278.67" stroke="#a43817" stroke-width="2.5"/><line x1="137" y1="278.67" x2="201" y2="263.07" stroke="#a43817" stroke-width="2.5"/><line x1="201" y1="263.07" x2="265" y2="239.6" stroke="#a43817" stroke-width="2.5"/><line x1="265" y1="239.6" x2="329" y2="212.91" stroke="#a43817" stroke-width="2.5"/><line x1="329" y1="212.91" x2="393" y2="169.98" stroke="#a43817" stroke-width="2.5"/><line x1="393" y1="169.98" x2="457" y2="141.49" stroke="#a43817" stroke-width="2.5"/><g><circle cx="36" cy="82" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 1 registers · 30 Median nanoseconds</title><circle cx="73" cy="287.2" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 2 registers · 66 Median nanoseconds</title><circle cx="137" cy="278.67" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 3 registers · 279 Median nanoseconds</title><circle cx="201" cy="263.07" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 4 registers · 2,442 Median nanoseconds</title><circle cx="265" cy="239.6" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 5 registers · 28,757 Median nanoseconds</title><circle cx="329" cy="212.91" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 6 registers · 1,520,918 Median nanoseconds</title><circle cx="393" cy="169.98" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 7 registers · 21,160,197 Median nanoseconds</title><circle cx="457" cy="141.49" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><line x1="170" y1="82" x2="199" y2="82" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><text x="208" y="87" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">Factored</text><line x1="73" y1="286.84" x2="137" y2="286.84" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="137" y1="286.84" x2="201" y2="287.94" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="201" y1="287.94" x2="265" y2="278.34" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="265" y1="278.34" x2="329" y2="275.55" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="329" y1="275.55" x2="393" y2="255.13" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="393" y1="255.13" x2="457" y2="245.37" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><g><rect x="181" y="78" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 1 registers · 31 Median nanoseconds</title><rect x="69" y="282.84" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 2 registers · 31 Median nanoseconds</title><rect x="133" y="282.84" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 3 registers · 28 Median nanoseconds</title><rect x="197" y="283.94" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 4 registers · 68 Median nanoseconds</title><rect x="261" y="274.34" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 5 registers · 88 Median nanoseconds</title><rect x="325" y="271.55" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 6 registers · 581 Median nanoseconds</title><rect x="389" y="251.13" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 7 registers · 1,432 Median nanoseconds</title><rect x="453" y="241.37" width="8" height="8" rx="0" fill="#00685d"/></g></svg></div>
+<details><summary>Build times and measurement scope</summary>
+<div class="balance"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 364" role="img" aria-label="Build. Median nanoseconds by number of registers, log base two vertical scale." font-family="Arial,sans-serif"><title>Build. Median nanoseconds by number of registers, log base two vertical scale.</title><rect width="490" height="364" fill="white" rx="13"/><text x="21" y="32" font-size="20" text-anchor="start" fill="#132f34" font-weight="700">Build</text><text x="21" y="57" font-size="15" text-anchor="start" fill="#4b6264" font-weight="400">Median nanoseconds  ·  vertical axis log₂</text><rect class="cursor" x="0" y="105" width="24" height="221" rx="4" fill="#e5f1ec" visibility="hidden"/><line x1="73" y1="294.0" x2="457" y2="294.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="299.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^5</text><line x1="73" y1="258.0" x2="457" y2="258.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="263.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^10</text><line x1="73" y1="222.0" x2="457" y2="222.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="227.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^15</text><line x1="73" y1="186.0" x2="457" y2="186.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="191.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^20</text><line x1="73" y1="150.0" x2="457" y2="150.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="155.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^25</text><line x1="73" y1="114.0" x2="457" y2="114.0" stroke="#cfddd7" stroke-width="1.5"/><text x="61" y="119.0" font-size="14" text-anchor="end" fill="#4b6264" font-weight="400">2^30</text><text x="73" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">1</text><text x="137" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">2</text><text x="201" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">3</text><text x="265" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">4</text><text x="329" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">5</text><text x="393" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">6</text><text x="457" y="318" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">7</text><text x="265" y="345" font-size="15" text-anchor="middle" fill="#4b6264" font-weight="400">Independent registers</text><line x1="21" y1="82" x2="50" y2="82" stroke="#a43817" stroke-width="2.5"/><text x="59" y="87" font-size="15" text-anchor="start" fill="#a43817" font-weight="700">Explicit</text><line x1="73" y1="269.0" x2="137" y2="249.91" stroke="#a43817" stroke-width="2.5"/><line x1="137" y1="249.91" x2="201" y2="229.61" stroke="#a43817" stroke-width="2.5"/><line x1="201" y1="229.61" x2="265" y2="205.55" stroke="#a43817" stroke-width="2.5"/><line x1="265" y1="205.55" x2="329" y2="175.35" stroke="#a43817" stroke-width="2.5"/><line x1="329" y1="175.35" x2="393" y2="158.61" stroke="#a43817" stroke-width="2.5"/><line x1="393" y1="158.61" x2="457" y2="132.74" stroke="#a43817" stroke-width="2.5"/><g><circle cx="36" cy="82" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 1 registers · 355 Median nanoseconds</title><circle cx="73" cy="269.0" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 2 registers · 2,232 Median nanoseconds</title><circle cx="137" cy="249.91" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 3 registers · 15,747 Median nanoseconds</title><circle cx="201" cy="229.61" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 4 registers · 159,593 Median nanoseconds</title><circle cx="265" cy="205.55" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 5 registers · 2,923,669 Median nanoseconds</title><circle cx="329" cy="175.35" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 6 registers · 14,642,058 Median nanoseconds</title><circle cx="393" cy="158.61" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><g><title>Explicit · 7 registers · 176,706,409 Median nanoseconds</title><circle cx="457" cy="132.74" r="6" fill="white" stroke="#a43817" stroke-width="2.5"/></g><line x1="170" y1="82" x2="199" y2="82" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><text x="208" y="87" font-size="15" text-anchor="start" fill="#00685d" font-weight="700">Factored</text><line x1="73" y1="284.61" x2="137" y2="281.36" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="137" y1="281.36" x2="201" y2="274.51" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="201" y1="274.51" x2="265" y2="268.46" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="265" y1="268.46" x2="329" y2="259.28" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="329" y1="259.28" x2="393" y2="251.96" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="393" y1="251.96" x2="457" y2="247.41" stroke="#00685d" stroke-width="2.5" stroke-dasharray="6 4"/><g><rect x="181" y="78" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 1 registers · 79 Median nanoseconds</title><rect x="69" y="280.61" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 2 registers · 108 Median nanoseconds</title><rect x="133" y="277.36" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 3 registers · 209 Median nanoseconds</title><rect x="197" y="270.51" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 4 registers · 374 Median nanoseconds</title><rect x="261" y="264.46" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 5 registers · 905 Median nanoseconds</title><rect x="325" y="255.27999999999997" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 6 registers · 1,831 Median nanoseconds</title><rect x="389" y="247.96" width="8" height="8" rx="0" fill="#00685d"/></g><g><title>Factored · 7 registers · 2,839 Median nanoseconds</title><rect x="453" y="243.41" width="8" height="8" rx="0" fill="#00685d"/></g></svg></figure>
+<div><p>Each timing is a median of five release-mode trials. Inputs were built on demand. Compilation is excluded. Times describe one run on the benchmark machine and can vary between systems.</p>
+<p class="note">JSON bytes measure the serialized snapshot. Coefficient bits sum the binary lengths of stored counts and masses. Neither includes allocator overhead. The independent representation here depends on the product prior and local operations. A cross-register constraint can destroy that independence.</p></div></div>
+</details>
+</section>
+</main>
+<footer><span>Obelisk &nbsp; / &nbsp; Finite realizations &nbsp; · &nbsp; Offline edition</span><a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const write=(id,s)=>{el(id).textContent=s};
+const all=selector=>[...document.querySelectorAll(selector)];
+const bits=(n,width=3)=>n.toString(2).padStart(width,'0');
+const num=n=>n.toLocaleString('en-US');
+// Every interactive probability is dyadic. Reduce the fraction before display.
+function frac(q){
+  let n=q,d=1;
+  while(!Number.isInteger(n)){n*=2;d*=2}
+  return d===1?String(n):n+'/'+d;
+}
+const config={c:1,rho:.75,stage:0};
+const rawStates=Array.from({length:8},(_,i)=>i);
+const trial={u:1,v:0,k:1,pulse:1,m:1,b:1};
+const sign={a:0,b:1,c:1,d:0,u:1,v:1};
+const chosen=()=>4*trial.u+2*trial.v+trial.k;
+function prior(i){
+  const [u,v,k]=bits(i).split('').map(Number);
+  return (1+config.c*(-1)**(u+v+k))/8;
+}
+function transition(i,pulse,rho){
+  const [u,v,k]=bits(i).split('').map(Number);
+  const j=4*v+2*(u^v)+(k^(pulse&u));
+  return [[j,(1+rho)/2],[j^1,(1-rho)/2]];
+}
+function law(rho){
+  const table=Array(8).fill(0);
+  rawStates.forEach(i=>transition(i,0,rho).forEach(([j,p])=>{table[j]+=prior(i)*p}));
+  return table;
+}
+function tableRows(names,values,control=false){
+  return names.map((name,i)=>{
+    const fields=[0,1].map(j=>{
+      const n=i*2+j, q=values[n], tint=q?'pos':'zero';
+      if(!control)return '<td class="'+tint+'">'+frac(q)+'</td>';
+      return '<td><button data-state="'+n+'" class="'+tint+'" aria-pressed="'+(n===chosen())+'" aria-label="UVK '+bits(n)+', mass '+frac(q)+'">'+frac(q)+'</button></td>';
+    });
+    return '<tr><th scope="row">'+name+'</th>'+fields.join('')+'</tr>';
+  }).join('');
+}
+const compiled=[{"rho":"1","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"1","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"1","menu":"VK","mass":"4","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01246 3 5 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"293/294","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"293/294","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"293/294","menu":"VK","mass":"7","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"293/294","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"293/294","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"3/4","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"3/4","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"3/4","menu":"VK","mass":"7","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"3/4","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"3/4","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"2/3","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"2/3","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"2/3","menu":"VK","mass":"7","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"2/3","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"2/3","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/2","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"1/2","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"1/2","menu":"VK","mass":"7","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/2","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/2","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/4","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"1/4","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"1/4","menu":"VK","mass":"7","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/4","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"1/4","menu":"switch","mass":"8","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"0","menu":"blind","mass":"1","count":"1","parity":"1","support":"1","force":"1","exact":"1","live":"2","receipts":"2","mass_partition":"01234567","live_partition":"0246 1357"},{"rho":"0","menu":"K","mass":"2","count":"2","parity":"2","support":"2","force":"2","exact":"2","live":"2","receipts":"2","mass_partition":"0246 1357","live_partition":"0246 1357"},{"rho":"0","menu":"VK","mass":"6","count":"7","parity":"7","support":"6","force":"6","exact":"7","live":"8","receipts":"2","mass_partition":"01 2 3 45 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"0","menu":"pair","mass":"8","count":"8","parity":"8","support":"8","force":"8","exact":"8","live":"8","receipts":"2","mass_partition":"0 1 2 3 4 5 6 7","live_partition":"0 1 2 3 4 5 6 7"},{"rho":"0","menu":"switch","mass":"2","count":"8","parity":"8","support":"2","force":"2","exact":"8","live":"8","receipts":"2","mass_partition":"0246 1357","live_partition":"0 1 2 3 4 5 6 7"}];
+function ledger(){
+  const admitted=el('admit').checked;
+  const rows=[4,6].map(i=>{const m=prior(i);return [+!!(admitted||m),m]});
+  el('ledger').innerHTML=rows.map(([n,m],i)=>'<tr><th>V = '+i+'</th><td>'+n+'</td><td>'+frac(m)+'</td><td>'+n+'</td></tr>').join('');
+  write('forced','Force · '+(rows[0][0]&&rows[1][0]?'both values remain possible':(rows[0][0]?'V = 0':'V = 1'))+'   ·   P(V = 1 | kept) = '+frac(rows[1][1]*4));
+}
+el('admit').addEventListener('change',ledger);
+function renderTable(){
+  ledger();
+  const {c,rho,stage}=config;
+  const tables=[rawStates.map(prior),law(1),law(rho)];
+  const view=tables[stage];
+  const totals=[0,0,0,0,0,0,0,0];
+  view.forEach((q,i)=>{
+    totals[((i>>2)*2)+(i&1)]+=q;
+    totals[4+(i&3)]+=q;
+  });
+  el('raw').innerHTML=tableRows(['00','01','10','11'],view,stage===0);
+  el('margins').innerHTML=tableRows(['U = 0','U = 1','V = 0','V = 1'],totals);
+  write('when',['· initial','· rotated','· served'][stage]);
+  write('hint',[
+    'Selected UVK = '+bits(chosen())+'. Choose a cell to change the dispatch below.',
+    'Only UV has changed. The turn permutes four rows without mixing them.',
+    'Each row now mixes retained mass with a fresh fair split.'
+  ][stage]);
+  write('margin-note',totals.every(q=>q===.25)?'Each of the four answers per reading has probability 1/4.':'The U reading stays uniform. V now reveals a dependence on K.');
+  const [pre,,post]=tables.map(t=>t[3]+t[7]);
+  const opp=.5-post;
+  write('pre',frac(pre));write('post',frac(post));write('opp',frac(opp));
+  write('contrast',post===opp?'Equal displays':'Gap of '+frac(Math.abs(post-opp)));
+  el('post-bar').style.width=post*100+'%';
+  el('opp-bar').style.width=opp*100+'%';
+  write('tv','For c and −c the total variation distance between the next (V, K) laws is |c|ρ = '+frac(Math.abs(c)*rho)+'.');
+}
+function renderTrial(){
+  const {u,v,k,pulse,m,b}=trial;
+  const read=v&k, star=k^(pulse&u), rot=String(v)+(u^v), d=m&(star^b), next=star^d;
+  const values={...trial,read,star,rot,d,next,A:String(u)+v};
+  all('#graph [data-key]').forEach(n=>{n.textContent=values[n.dataset.key]});
+  el('graph').querySelector('svg').setAttribute('aria-label','Dispatch from '+bits(chosen())+' with move '+d+' to '+rot+next);
+  write('seen',read);write('star',star);write('rot',rot);write('movebit',d);write('next',rot+next);
+  const support=prior(chosen())*(m?(1-config.rho)/2:config.rho);
+  write('path','Path mass at c = '+config.c+', ρ = '+frac(config.rho)+' is '+frac(support)+'. '+(!support?'This input falls outside the selected law. The equations still apply.':m?'A match sets K′ to B.':'A miss leaves K* intact for either B.'));
+  const keep=el('save').checked;
+  const oldU=(+rot[0])^(+rot[1]), oldV=+rot[0];
+  const oldK=next^(keep?d:0)^(pulse&oldU);
+  const uv=String(oldU)+oldV;
+  write('back',!keep&&m?'Either '+uv+'0 or '+uv+'1':'Recovered '+uv+oldK);
+  write('inverse',keep?'Undo D to get K* = '+(next^d)+'. Invert the turn to get (U′ ⊕ V′, U′) = '+uv+', then undo the pulse.':m?'Even knowing M, B and the pulse, either old K gives K′ = B. Recomputing the move here returns zero.':'A miss forces D = 0. Invert the turn, then undo the pulse.');
+  write('nosave','The inverse uses all eight possible starts and no saved display. '+(m?'On a match, dropping D merges both old signs.':'On a miss, no extra bit is needed.'));
+}
+function splitBy(items,key){
+  const groups=new Map();
+  items.forEach(i=>{
+    const name=key(i);
+    if(!groups.has(name))groups.set(name,[]);
+    groups.get(name).push(i);
+  });
+  return [...groups.values()];
+}
+// Close the constant column under every observation/action operator.
+// Multiply the transition by 8 for integral entries and eliminate over Q.
+function futureRank(obs,kernels){
+  const gcd=(a,b)=>b===0n?(a<0n?-a:a):gcd(b,a%b);
+  const basis=[];
+  function add(v){
+    for(const {col,p} of basis){
+      if(v[p]!==0n)v=v.map((a,i)=>a*col[p]-v[p]*col[i]);
+    }
+    const p=v.findIndex(x=>x!==0n);
+    if(p<0)return;
+    const g=v.reduce(gcd,0n);
+    basis.push({col:v.map(x=>x/g),p});
+  }
+  add(Array(8).fill(1n));
+  for(let j=0;j<basis.length;j++){
+    for(const tr of kernels)for(const output of new Set(obs)){
+      add(rawStates.map(i=>obs[i]!==output?0n:tr[i].reduce((sum,[t,q])=>sum+BigInt(8*q)*basis[j].col[t],0n)));
+    }
+  }
+  return basis.length;
+}
+const liftData=[{"letters":"2","radix":"1","depth":"1","live_blocks":"4","final_per_block":"2","total_copies":"6","copy_bits":"1","receipt_bits":"0","offset_bits":"14","rounds":"2","build_ns":"1662","dispatch_ns":"1062","undo_ns":"841"},{"letters":"2","radix":"1","depth":"2","live_blocks":"6","final_per_block":"4","total_copies":"14","copy_bits":"2","receipt_bits":"0","offset_bits":"34","rounds":"3","build_ns":"2454","dispatch_ns":"460","undo_ns":"489"},{"letters":"2","radix":"1","depth":"4","live_blocks":"10","final_per_block":"16","total_copies":"62","copy_bits":"4","receipt_bits":"0","offset_bits":"98","rounds":"5","build_ns":"5261","dispatch_ns":"798","undo_ns":"701"},{"letters":"2","radix":"1","depth":"8","live_blocks":"18","final_per_block":"256","total_copies":"1022","copy_bits":"8","receipt_bits":"0","offset_bits":"322","rounds":"9","build_ns":"16443","dispatch_ns":"1300","undo_ns":"1124"},{"letters":"2","radix":"1","depth":"16","live_blocks":"34","final_per_block":"65536","total_copies":"262142","copy_bits":"16","receipt_bits":"0","offset_bits":"1154","rounds":"17","build_ns":"46071","dispatch_ns":"4853","undo_ns":"2092"},{"letters":"2","radix":"1","depth":"32","live_blocks":"66","final_per_block":"4294967296","total_copies":"17179869182","copy_bits":"32","receipt_bits":"0","offset_bits":"4354","rounds":"33","build_ns":"154191","dispatch_ns":"3862","undo_ns":"4081"},{"letters":"2","radix":"1","depth":"64","live_blocks":"130","final_per_block":"18446744073709551616","total_copies":"73786976294838206462","copy_bits":"64","receipt_bits":"0","offset_bits":"16898","rounds":"65","build_ns":"555557","dispatch_ns":"10056","undo_ns":"8371"},{"letters":"2","radix":"1","depth":"128","live_blocks":"258","final_per_block":"340282366920938463463374607431768211456","total_copies":"1361129467683753853853498429727072845822","copy_bits":"128","receipt_bits":"0","offset_bits":"66562","rounds":"129","build_ns":"4976311","dispatch_ns":"46480","undo_ns":"18638"},{"letters":"2","radix":"1","depth":"256","live_blocks":"514","final_per_block":"115792089237316195423570985008687907853269984665640564039457584007913129639936","total_copies":"463168356949264781694283940034751631413079938662562256157830336031652518559742","copy_bits":"256","receipt_bits":"0","offset_bits":"264194","rounds":"257","build_ns":"22135581","dispatch_ns":"141630","undo_ns":"38358"},{"letters":"2","radix":"2","depth":"1","live_blocks":"4","final_per_block":"1","total_copies":"4","copy_bits":"0","receipt_bits":"1","offset_bits":"12","rounds":"1","build_ns":"3181","dispatch_ns":"562","undo_ns":"548"},{"letters":"2","radix":"2","depth":"2","live_blocks":"6","final_per_block":"1","total_copies":"6","copy_bits":"0","receipt_bits":"2","offset_bits":"22","rounds":"1","build_ns":"1579","dispatch_ns":"376","undo_ns":"481"},{"letters":"2","radix":"2","depth":"4","live_blocks":"10","final_per_block":"1","total_copies":"10","copy_bits":"0","receipt_bits":"4","offset_bits":"42","rounds":"1","build_ns":"2827","dispatch_ns":"609","undo_ns":"816"},{"letters":"2","radix":"2","depth":"8","live_blocks":"18","final_per_block":"1","total_copies":"18","copy_bits":"0","receipt_bits":"8","offset_bits":"82","rounds":"1","build_ns":"11778","dispatch_ns":"1690","undo_ns":"2267"},{"letters":"2","radix":"2","depth":"16","live_blocks":"34","final_per_block":"1","total_copies":"34","copy_bits":"0","receipt_bits":"16","offset_bits":"162","rounds":"1","build_ns":"17542","dispatch_ns":"9019","undo_ns":"4976"},{"letters":"2","radix":"2","depth":"32","live_blocks":"66","final_per_block":"1","total_copies":"66","copy_bits":"0","receipt_bits":"32","offset_bits":"322","rounds":"1","build_ns":"529915","dispatch_ns":"6302","undo_ns":"7475"},{"letters":"2","radix":"2","depth":"64","live_blocks":"130","final_per_block":"1","total_copies":"130","copy_bits":"0","receipt_bits":"64","offset_bits":"642","rounds":"1","build_ns":"56107","dispatch_ns":"7533","undo_ns":"14213"},{"letters":"2","radix":"2","depth":"128","live_blocks":"258","final_per_block":"1","total_copies":"258","copy_bits":"0","receipt_bits":"128","offset_bits":"1282","rounds":"1","build_ns":"114461","dispatch_ns":"14707","undo_ns":"28092"},{"letters":"2","radix":"2","depth":"256","live_blocks":"514","final_per_block":"1","total_copies":"514","copy_bits":"0","receipt_bits":"256","offset_bits":"2562","rounds":"1","build_ns":"289034","dispatch_ns":"28344","undo_ns":"58854"},{"letters":"3","radix":"2","depth":"1","live_blocks":"6","final_per_block":"2","total_copies":"9","copy_bits":"1","receipt_bits":"1","offset_bits":"33","rounds":"2","build_ns":"2477","dispatch_ns":"410","undo_ns":"500"},{"letters":"3","radix":"2","depth":"2","live_blocks":"9","final_per_block":"3","total_copies":"18","copy_bits":"2","receipt_bits":"2","offset_bits":"78","rounds":"3","build_ns":"4096","dispatch_ns":"499","undo_ns":"773"},{"letters":"3","radix":"2","depth":"4","live_blocks":"15","final_per_block":"8","total_copies":"57","copy_bits":"3","receipt_bits":"4","offset_bits":"195","rounds":"5","build_ns":"9585","dispatch_ns":"715","undo_ns":"856"},{"letters":"3","radix":"2","depth":"8","live_blocks":"27","final_per_block":"41","total_copies":"351","copy_bits":"6","receipt_bits":"8","offset_bits":"567","rounds":"9","build_ns":"25926","dispatch_ns":"1412","undo_ns":"1417"},{"letters":"3","radix":"2","depth":"16","live_blocks":"51","final_per_block":"1065","total_copies":"9555","copy_bits":"11","receipt_bits":"16","offset_bits":"1803","rounds":"17","build_ns":"80000","dispatch_ns":"2511","undo_ns":"2477"},{"letters":"3","radix":"2","depth":"32","live_blocks":"99","final_per_block":"699912","total_copies":"6299157","copy_bits":"20","receipt_bits":"32","offset_bits":"6303","rounds":"33","build_ns":"542684","dispatch_ns":"5864","undo_ns":"4857"},{"letters":"3","radix":"2","depth":"64","live_blocks":"195","final_per_block":"301970036318","total_copies":"2717730326766","copy_bits":"39","receipt_bits":"64","offset_bits":"23409","rounds":"65","build_ns":"1018921","dispatch_ns":"8290","undo_ns":"13534"},{"letters":"3","radix":"2","depth":"128","live_blocks":"387","final_per_block":"56208815158724209189677","total_copies":"505879336428517882706889","copy_bits":"76","receipt_bits":"128","offset_bits":"89943","rounds":"129","build_ns":"7348739","dispatch_ns":"41963","undo_ns":"21739"},{"letters":"3","radix":"2","depth":"256","live_blocks":"771","final_per_block":"1947536428684017252251066552283359308078612098","total_copies":"17527827858156155270259598970550233772707508492","copy_bits":"151","receipt_bits":"256","offset_bits":"352401","rounds":"257","build_ns":"35792635","dispatch_ns":"179948","undo_ns":"50229"},{"letters":"4","radix":"2","depth":"1","live_blocks":"8","final_per_block":"2","total_copies":"12","copy_bits":"1","receipt_bits":"1","offset_bits":"64","rounds":"2","build_ns":"5626","dispatch_ns":"766","undo_ns":"616"},{"letters":"4","radix":"2","depth":"2","live_blocks":"12","final_per_block":"4","total_copies":"28","copy_bits":"2","receipt_bits":"2","offset_bits":"156","rounds":"3","build_ns":"6676","dispatch_ns":"613","undo_ns":"711"},{"letters":"4","radix":"2","depth":"4","live_blocks":"20","final_per_block":"16","total_copies":"124","copy_bits":"4","receipt_bits":"4","offset_bits":"436","rounds":"5","build_ns":"15045","dispatch_ns":"688","undo_ns":"825"},{"letters":"4","radix":"2","depth":"8","live_blocks":"36","final_per_block":"256","total_copies":"2044","copy_bits":"8","receipt_bits":"8","offset_bits":"1380","rounds":"9","build_ns":"40271","dispatch_ns":"31893","undo_ns":"1634"},{"letters":"4","radix":"2","depth":"16","live_blocks":"68","final_per_block":"65536","total_copies":"524284","copy_bits":"16","receipt_bits":"16","offset_bits":"4804","rounds":"17","build_ns":"124429","dispatch_ns":"2700","undo_ns":"2394"},{"letters":"4","radix":"2","depth":"32","live_blocks":"132","final_per_block":"4294967296","total_copies":"34359738364","copy_bits":"32","receipt_bits":"32","offset_bits":"17796","rounds":"33","build_ns":"767015","dispatch_ns":"5562","undo_ns":"5013"},{"letters":"4","radix":"2","depth":"64","live_blocks":"260","final_per_block":"18446744073709551616","total_copies":"147573952589676412924","copy_bits":"64","receipt_bits":"64","offset_bits":"68356","rounds":"65","build_ns":"1719295","dispatch_ns":"10854","undo_ns":"10095"},{"letters":"4","radix":"2","depth":"128","live_blocks":"516","final_per_block":"340282366920938463463374607431768211456","total_copies":"2722258935367507707706996859454145691644","copy_bits":"128","receipt_bits":"128","offset_bits":"267780","rounds":"129","build_ns":"13152982","dispatch_ns":"89058","undo_ns":"23580"},{"letters":"4","radix":"2","depth":"256","live_blocks":"1028","final_per_block":"115792089237316195423570985008687907853269984665640564039457584007913129639936","total_copies":"926336713898529563388567880069503262826159877325124512315660672063305037119484","copy_bits":"256","receipt_bits":"256","offset_bits":"1059844","rounds":"257","build_ns":"57047344","dispatch_ns":"183396","undo_ns":"56725"}];
+function renderLift(){
+ const [m,r]=el('reset').value.split(',').map(BigInt),t=+el('depth').value;
+ const row=liftData.find(x=>x.letters==m && x.radix==r && x.depth==t);
+ let c=1n,i=0n,k,old;
+ for(let j=0;j<t;j++){
+    old=c;k=(m-1n)*c+i;i=k/r;c=(m*c+r-1n)/r;
+ }
+ const digit=k%r,back=r*i+digit;
+ if(String(c)!==row.final_per_block)throw Error('copy mismatch');
+ write('needed',String(c));
+ write('recurrent',m>r?'In a cycle with no final step, these resets cannot be undone in finite live space with this receipt budget.':'On a cycle, each step can save the old display in one receipt. One copy per display suffices.');
+ const labels=['Copy index · bits','Saved receipts · bits','Stored indices · bits','Lift build · ns','Forward path · ns','Undo path · ns'];
+ el('lift-cost').innerHTML=['copy_bits','receipt_bits','offset_bits','build_ns','dispatch_ns','undo_ns'].map((key,i)=>'<tr><th>'+labels[i]+'</th><td>'+num(+row[key])+'</td></tr>').join('');
+ el('pack').innerHTML='k = '+k+'<br>Next copy = '+i+' &nbsp; · &nbsp; receipt = '+digit+'<br>Recovered display = '+(back/old)+' &nbsp; · &nbsp; old copy = '+(back%old);
+}
+for(const id of ['reset','depth'])el(id).addEventListener('change',renderLift);
+renderLift();
+function renderGroups(){
+  const menu=el('menu').value, rho=config.rho;
+  const mode=({product:'VK',sign:'K'})[menu]||menu;
+  const stored=compiled.find(x=>x.menu===mode&&x.rho===(rho===.75?'3/4':String(rho)));
+  el('profiles').innerHTML=['mass','count','parity','support','force','exact','live'].map(k=>'<tr><th>'+({exact:'Count + mass',live:'Live control'}[k]||k[0].toUpperCase()+k.slice(1))+'</th><td>'+stored[k]+'</td><td>'+Math.ceil(Math.log2(+stored[k]))+'</td></tr>').join('');
+  el('livecodes').innerHTML=stored.live_partition.split(' ').map((xs,i)=>'<div class="mono">'+String.fromCharCode(i+65)+' · '+[...xs].map(x=>bits(+x)).join(' , ')+'</div>').join('');
+  const obs=rawStates.map(i=>({blind:0,sign:i&1,product:((i>>1)&i&1),pair:i&3,switch:i&1})[menu]);
+  const kernels=(menu==='switch'?[0,1]:[0]).map(p=>rawStates.map(i=>transition(i,p,rho)));
+  let groups=splitBy(rawStates,i=>obs[i]);
+  const sizes=[groups.length];
+  while(true){
+    const signature=i=>kernels.flatMap(tr=>groups.map(g=>tr[i].reduce((t,[j,q])=>t+(g.includes(j)?q:0),0))).join(',');
+    const next=groups.flatMap(g=>splitBy(g,signature));
+    if(next.length===groups.length)break;
+    groups=next;sizes.push(next.length);
+  }
+  groups.sort((a,b)=>a[0]-b[0]);
+  const n=groups.length, width=Math.ceil(Math.log2(n)), rank=futureRank(obs,kernels);
+  write('class-count',n+(n===1?' label':' labels')+' · '+width+(width===1?' bit':' bits')+' · rank '+rank);
+  write('refine','Group counts   '+sizes.join(' → '));
+  el('classes').innerHTML=groups.map((g,j)=>{
+    const buttons=g.map(i=>'<button data-state="'+i+'" aria-pressed="'+(i===chosen())+'">'+bits(i)+'</button>').join('');
+    const mass=g.reduce((sum,i)=>sum+prior(i),0);
+    return '<div class="cluster '+(g.includes(chosen())?'selected':'')+'"><small>'+String.fromCharCode(65+j)+' · '+frac(mass)+'</small><div>'+buttons+'</div></div>';
+  }).join('');
+  write('class-note',{
+    blind:'No observation can separate any pair of starts.',
+    sign:'The first sign separates K = 0 from K = 1. The passive sign dynamics ignore both memory bits.',
+    product:rho===1?'Without refresh, K = 0 always keeps the display dark. Memory 00 also keeps it dark for either sign.':
+      rho===0?'A full refresh erases the starting sign. Only an open gate V = 1 reveals it before that happens.':
+      'At partial retention, only 000 and 001 merge. Memory 00 never opens the product gate.',
+    pair:'The first two V readings recover the starting memory because V′ = U ⊕ V. The first K reading gives the old sign even when service always refreshes.',
+    switch:rho===0?'A fresh sign after each pulse erases all evidence of the two memory bits.':'Pulsing twice turns successive sign differences into noisy readings of U and V. Positive retention keeps the eight future laws distinct.'
+  }[menu]);
+}
+function renderXY(){
+  const x=+el('px').value/8, y=+el('py').value/8;
+  write('xprob',frac(x));write('yprob',frac(y));
+  el('xy').innerHTML=tableRows(['X = 0','X = 1'],[(1-x)*(1-y),(1-x)*y,x*(1-y),x*y]);
+  el('dot').setAttribute('transform','translate('+(80+x*192)+' '+(247-y*192)+')');
+  write('linear','(1, E[X], E[Y]) = (1, '+frac(x)+', '+frac(y)+')');
+}
+function evaluateReturn({a,b,c,d,u,v}){
+  const s=a^b,t=c^d,f=(1-s)*(1-t)*(a^c),y=((1-s*t)*u*v)^f;
+  return {s,t,f,y,Y:1-2*y};
+}
+function renderReturn(){
+  const {s,t,f,y,Y}=evaluateReturn(sign);
+  write('splits',s+', '+t);write('both',s*t);write('flipped',f);
+  write('return','y = '+y+'   ·   Y = '+(Y>0?'+1':'−1'));
+  const symbol=Y>0?'+':'−';
+  write('contribution','This row adds '+symbol+'1/64 to M'+(sign.v?' and '+symbol+'1/32 to Z.':'. It is excluded from Z.'));
+}
+function means(){
+  const rows=Array.from({length:64},(_,i)=>{
+    const input=Object.fromEntries([...bits(i,6)].map((v,j)=>['abcduv'[j],+v]));
+    return {...input,...evaluateReturn(input)};
+  });
+  const groups=[rows,rows.filter(r=>r.v)];
+  const avg=g=>frac(g.reduce((t,r)=>t+r.Y,0)/g.length);
+  write('means','M = '+avg(groups[0])+'   ·   Z = '+avg(groups[1]));
+  el('counts').innerHTML=groups.map((g,i)=>{
+    const pos=g.filter(r=>r.Y===1).length;
+    return '<div class="row"><span>'+(i?'v = 1':'All 64')+'</span><code>'+pos+' positive · '+(g.length-pos)+' negative</code></div><div class="track"><span style="width:'+(100*pos/g.length)+'%"></span></div>';
+  }).join('');
+}
+const benchmark=[{"blocks":1,"states":8,"explicit_bytes":81,"factored_bytes":83,"explicit_bits":20,"factored_bits":20,"build_explicit_ns":355,"build_factored_ns":79,"query_explicit_ns":241,"query_factored_ns":246,"update_explicit_ns":30,"update_factored_ns":31},{"blocks":2,"states":64,"explicit_bytes":641,"factored_bytes":165,"explicit_bits":208,"factored_bits":40,"build_explicit_ns":2232,"build_factored_ns":108,"query_explicit_ns":966,"query_factored_ns":515,"update_explicit_ns":66,"update_factored_ns":31},{"blocks":3,"states":512,"explicit_bytes":5185,"factored_bytes":247,"explicit_bits":2048,"factored_bits":60,"build_explicit_ns":15747,"build_factored_ns":209,"query_explicit_ns":5699,"query_factored_ns":534,"update_explicit_ns":279,"update_factored_ns":28},{"blocks":4,"states":4096,"explicit_bytes":42241,"factored_bytes":329,"explicit_bits":19456,"factored_bits":80,"build_explicit_ns":159593,"build_factored_ns":374,"query_explicit_ns":44717,"query_factored_ns":703,"update_explicit_ns":2442,"update_factored_ns":68},{"blocks":5,"states":32768,"explicit_bytes":345089,"factored_bytes":411,"explicit_bits":180224,"factored_bits":100,"build_explicit_ns":2923669,"build_factored_ns":905,"query_explicit_ns":411647,"query_factored_ns":1939,"update_explicit_ns":28757,"update_factored_ns":88},{"blocks":6,"states":262144,"explicit_bytes":2822145,"factored_bytes":493,"explicit_bits":1638400,"factored_bits":120,"build_explicit_ns":14642058,"build_factored_ns":1831,"query_explicit_ns":5247349,"query_factored_ns":3416,"update_explicit_ns":1520918,"update_factored_ns":581},{"blocks":7,"states":2097152,"explicit_bytes":23085057,"factored_bytes":575,"explicit_bits":14696448,"factored_bits":140,"build_explicit_ns":176706409,"build_factored_ns":2839,"query_explicit_ns":46338177,"query_factored_ns":4922,"update_explicit_ns":21160197,"update_factored_ns":1432}];
+function renderCost(){
+  const b=+el('blocks').value,r=benchmark[b-1];
+  write('block-count',b);
+  all('#cost .cursor').forEach(mark=>{
+    mark.setAttribute('x',61+(b-1)*64);
+    mark.setAttribute('visibility','visible');
+  });
+  const rows=[
+    ['Rows',r.states,8*b],['JSON bytes',r.explicit_bytes,r.factored_bytes],
+    ['Coefficient bits',r.explicit_bits,r.factored_bits],['Build (ns)',r.build_explicit_ns,r.build_factored_ns],
+    ['Query (ns)',r.query_explicit_ns,r.query_factored_ns],['Update (ns)',r.update_explicit_ns,r.update_factored_ns]];
+  el('costs').innerHTML=rows.map(([name,a,f])=>'<tr><td>'+name+'</td><td>'+num(a)+'</td><td>'+num(f)+'</td></tr>').join('');
+  write('answer',num(r.states/2)+' histories');
+  write('total','Selected mass '+num(16**b/2)+' from '+num(16**b)+' total. There are '+num(r.states)+' starting histories.');
+  write('difference',b===1?'With one register both methods store eight rows. The outer JSON array costs two extra bytes.':'At '+b+' registers the factored snapshot uses '+num(r.explicit_bytes-r.factored_bytes)+' fewer JSON bytes.');
+}
+function schedule(){
+  let n=+el('origins').value, r=+el('receipts').value;
+  const wordWidth=x=>Math.ceil(Math.log2(x));
+  el('schedule').innerHTML=Array.from({length:9},(_,t)=>{
+    const width=wordWidth(n);
+    const cell='<div><small>t = '+t+'</small><b>'+n+'</b><small>'+width+(width===1?' bit':' bits')+'</small></div>';
+    if(t<8)n=Math.ceil(n/r);
+    return cell;
+  }).join('');
+  write('receipt-cost','At t = 8 the live index needs '+wordWidth(n)+' fixed-width bit'+(wordWidth(n)===1?'':'s')+'. Eight packed receipts cost '+(8*wordWidth(r))+' bits. These totals exclude the public phase and program storage.');
+}
+function binary(id,source,names,onchange){
+  for(const [key,name] of Object.entries(names)){
+    const button=document.createElement('button');
+    button.innerHTML=name+' <b></b>';
+    button.dataset.bit=key;
+    button.setAttribute('aria-label',name);
+    button.addEventListener('click',()=>{source[key]^=1;onchange()});
+    el(id).append(button);
+  }
+}
+function updateBits(where,source){
+  all(where+' [data-bit]').forEach(button=>{
+    const v=source[button.dataset.bit];
+    button.querySelector('b').textContent=v;
+    button.setAttribute('aria-pressed',!!v);
+  });
+}
+function render(){
+  all('[data-control] button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.value===config[b.parentElement.dataset.control]));
+  updateBits('#move',trial);
+  renderTable();renderTrial();renderGroups();
+}
+binary('point',trial,{u:'U',v:'V',k:'K'},render);
+binary('action',trial,{pulse:'Pulse'},render);
+binary('visitor',trial,{m:'Match',b:'B'},render);
+const returnView=()=>{updateBits('#signed',sign);renderReturn()};
+binary('signbits',sign,Object.fromEntries(Object.keys(sign).map(k=>[k,k])),returnView);
+all('[data-control] button').forEach(b=>b.addEventListener('click',()=>{
+  config[b.parentElement.dataset.control]=+b.dataset.value;
+  render();
+}));
+for(const id of ['raw','classes']){
+  el(id).addEventListener('click',event=>{
+    const button=event.target.closest('[data-state]');
+    if(!button)return;
+    const i=+button.dataset.state;
+    trial.u=i>>2;trial.v=(i>>1)&1;trial.k=i&1;
+    if(id==='classes')config.stage=0;
+    render();
+    el(id).querySelector('[data-state="'+i+'"]').focus({preventScroll:true});
+  });
+}
+el('save').addEventListener('change',renderTrial);
+el('menu').addEventListener('change',renderGroups);
+for(const id of ['px','py'])el(id).addEventListener('input',renderXY);
+el('blocks').addEventListener('input',renderCost);
+for(const id of ['origins','receipts'])el(id).addEventListener('change',schedule);
+render();renderXY();returnView();means();renderCost();schedule();
+</script>
+</body>
+</html>
