@@ -77,6 +77,11 @@ control 1 weights [82080/781693, 1871/11481, 77250000/116885747, 2429750/3415907
 mean scalar lower bound 2560432213/2732725680 fourth excess 1915677/4000000 B second excess 0
 control 2 weights [300805/3292289, 1565765/3660371, 820305/3083633, 470108/2188043] B [0, 253/50, 17/10, 20923853753/541921698080]
 mean scalar lower bound 23683531669099/25222884486800 fourth excess -28699563/10000000 B second excess 1580049340286288688059/527876279893502176000
+cutoff / check.py
+PASS pencil determinant, equal-orientation gap and uniform ratio bounds
+PASS exact cap cutoffs 79099391 6064
+cutoff / replay.py
+PASS 18 outward-enclosed integer cutoffs, both floors checked on both sides
 mark / check.py
 PASS native axis and intersection transitions, 240 turns, 6 stars, 15 silent planes
 inverse6.csv 6 rows
@@ -99,4 +104,6 @@ lean -j1 mark/Marks.lean
 exit 0 and 8 axiom reports match
 lean -j1 tube/Tube.lean
 exit 0 and 4 axiom reports match
-PASS reports 20 through 25. Exact checks, native frame replay and Lean controls.
+lean -j1 cutoff/Cap.lean
+exit 0 and 4 axiom reports match
+PASS reports 20 through 26. Exact checks, native frame replay and Lean controls.

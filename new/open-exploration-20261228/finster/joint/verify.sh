@@ -28,8 +28,10 @@ check split growth crosscheck.py --growth
 check tube check check.py
 check tube replay replay.py
 check dplus check check.py
+check cutoff check check.py
+check cutoff replay replay.py
 check mark check check.py
-for file in conditional/Rows.lean even/Blur.lean split/Probe.lean rank/Rank.lean mark/Marks.lean tube/Tube.lean
+for file in conditional/Rows.lean even/Blur.lean split/Probe.lean rank/Rank.lean mark/Marks.lean tube/Tube.lean cutoff/Cap.lean
 do
  echo "lean -j1 $file"
  (cd "${file%/*}" && lean -j1 "${file#*/}") >"$tmp/lean"
@@ -37,4 +39,4 @@ do
  if grep -Ei 'sorry|^axiom |admit|warning:|error:' "$tmp/lean" "$file";then exit 1;fi
  echo "exit 0 and $(grep -c 'depends on axioms' "$tmp/lean") axiom reports match"
 done
-echo 'PASS reports 20 through 25. Exact checks, native frame replay and Lean controls.'
+echo 'PASS reports 20 through 26. Exact checks, native frame replay and Lean controls.'
