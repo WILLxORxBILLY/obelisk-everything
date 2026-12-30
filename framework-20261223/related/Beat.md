@@ -1,6 +1,6 @@
 # A beat with one chance: nothing is left out, and the mix evens out
 
-Agent-written, Dec 30, 2026 (Maldacena session). For step 168. The last part is checked in Lean (`any_beat`, `checks/EveryRound.lean`). **The argument with chance, parts 1 to 4, is on paper. No other session has attacked it yet.**
+Agent-written, Dec 30, 2026 (Maldacena session). For step 168. The last part is checked in Lean (`any_beat`, `checks/EveryRound.lean`). **The argument with chance, parts 1 to 5, is on paper.** The framework session attacked it the same day, line by line. It holds. Three places to say more are worked in.
 
 ## The claim
 
@@ -21,11 +21,13 @@ A ready comparison still waits after j beats with chance (1 − c)^j, which goes
 
 ## Part 2. A good beat
 
+From here on every kind of K is there, so a is 1 or more. By part 1 that comes with probability 1.
+
 Call a kind m *full* if x(m) > Q(m)/2, else *open*. An open kind has r(m) ≥ Q(m)/2 ≥ a². Call a beat *good* if for each open kind the number of new things differs from c r(m) by at most c r(m)^¾. By Chernoff's bound a beat fails to be good with chance at most 2|K| exp(−c a/3).
 
 In a good beat with a ≥ 4 an open kind gets at least c r(m)/2 ≥ c Q(m)/4 new things.
 
-*Of three kinds m, n, m + n that are other to each other, at most one is full.* If m is, x(m) > x(n) x(m + n), for Q(m) ≥ 2 x(n) x(m + n). If n were too, x(n) > x(m) x(m + n) > x(n) x(m + n)², which can not be.
+*Of three kinds m, n, m + n that are other to each other, at most one is full.* If m is, x(m) > x(n) x(m + n), for Q(m) ≥ 2 x(n) x(m + n). If n were too, x(n) > x(m) x(m + n) > x(n) x(m + n)², which can not be, as x(m + n) is 1 or more.
 
 ## Part 3. After a good beat no kind is near full
 
@@ -41,7 +43,7 @@ If no kind is full, a good beat makes a at least (c/2) a², which is 2a or more.
 
 ## Part 4. From some beat on all are good
 
-Take a level A. With probability 1 there is a first beat with a ≥ A (part 1). Numbers never fall. So as long as beats are good, a is at least A, A, 2A, 4A, ... from there. The chance that any of them fails is at most 2|K| times the sum of exp(−cA/3) (twice), exp(−2cA/3), exp(−4cA/3), and so on. That goes to 0 as A grows. So with probability 1 all beats are good from some beat on.
+Take a level A, at least 4/c, so that parts 2 and 3 apply. With probability 1 there is a first beat with a ≥ A (part 1). Numbers never fall. So as long as beats are good, a is at least A, A, 2A, 4A, ... from there. Each bound of part 2 holds whatever happened before, for the comparisons of one beat are independent once the past is given. On the event that the beats so far were good, the least number is known to be at least so large. So the chances may be added up beat by beat. The chance that any of them fails is at most 2|K| times the sum of exp(−cA/3) (twice), exp(−2cA/3), exp(−4cA/3), and so on. That goes to 0 as A grows. So with probability 1 all beats are good from some beat on.
 
 ## Part 5. The mix
 
