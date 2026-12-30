@@ -1,0 +1,9 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+78953557adbae9c7b27c7d444b181566a593a92a2aecd920b488f256f474e8b2  Grid.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Grid.olean Grid.lean
+'Grid.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.square_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
