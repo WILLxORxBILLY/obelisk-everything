@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 29. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`bbc689ca…`), after `checks/ellis/computed/fix_shape.pl` and `fix_shape_2.pl` (read first) were run here on `44468b56…`; the result matches. It was written at Billy's third "Force the start net".
+- The report matches the sha256 the Ellis session gave (`3a1fa72a…`), after `checks/ellis/computed/fix_shape.pl`, `fix_shape_2.pl` and `fix_shape_3.pl` (read first) were run here on `44468b56…`; the result matches. It was written at Billy's third "Force the start net".
 - Lean: `checks/EllisShape.lean` (the report's `Shape.lean`; Mathlib v4.15.0). It matches the session's sha256 and compiles here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyfourth/` holds `S1_plane.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/grow.lean` (read first) was run here with `lean --run` on rows of 25 (1 and 2 rounds), planes of 9 (1 round) and 7 (2 rounds) and a cube of 5 (1 round): nothing outside the bounds, as reported.
@@ -67,7 +67,7 @@ After ten rounds this covers everything smaller than 1,024 steps.
 |---|---|---|
 | It hangs together | Nature: laboratories agree on i (`REAL.md`, `ONE.md`) | No |
 | It branches | Nature: the test on three sides (`BRANCH.md`) | No |
-| ~~It has no end, or is very large~~ It is larger than anybody has looked (Dec 30, `LARGE.md`) | N links across last about log₂ N rounds (`LEAST.md`). That there is no end can never be seen | No |
+| ~~It has no end, or is very large~~ It is larger than anybody has looked (Dec 30, `LARGE.md`) | N links across last about log₂ N rounds (`LEAST.md`). That there is no end can never be seen. It must be supplied only if space is to last through a run that has no last depth | No |
 | Three dimensions in the large | Nature: the ball, if a ruler counts links | No |
 | Everything smaller than 2ⁿ steps | Fades from the distances | It cannot be read from them |
 

@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`5fff1e0e…`). It was written at Billy's fifth "Force the start net".
+- The report matches the sha256 the Ellis session gave (`ac8f721d…`), after `checks/ellis/computed/fix_large.pl` (read first) was run here on `5fff1e0e…`; the result matches. It was written at Billy's fifth "Force the start net".
 - Lean: `checks/EllisLarge.lean` (the report's `Large.lean`; Mathlib v4.15.0) was rebuilt here by `checks/ellis/computed/build_large.sh` (read first) from `checks/EllisGrowth.lean` and `checks/ellis/computed/part2_large.lean` (the report's `part2.lean`). The result matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/thirtyeighth/` holds `E1_closed_or_not.obl` and its generator, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and a planted false judgment was rejected as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/ring.lean` (read first) was run here with `lean --run` on the session's six argument sets: 16 cases, 0 against the bound, as reported.
-- Notes from the framework session: `endless_is_never_seen` is "for each reader and depth there is a closed start that is large enough", not "one closed start serves every reader and depth": for a fixed finite start, readers at a late enough depth see that it closes (`closed_shows`). So if the run goes on through every depth, "larger than anybody has looked" at every depth is "no end" again; the removal from the supplied list holds for readers up to some depth. D7 allows an uncheckable model assumption if it is stated; it asks for justification, it does not forbid. Section 4 (bent) is by hand except `reads_growth`. Whether any of it enters the chain is Billy's decision.
+- The framework session's review (the closed start is chosen after the reader, and by `closed_shows` no single one serves every depth; so "no end" is not forced, needed by no reader at a given depth, and supplied only if space is to last through a run with no last depth, itself open by step 90; D7 allows a stated assumption) is worked into this version. Section 4 (bent) is by hand except `reads_growth`. Whether any of it enters the chain is Billy's decision.
 
 # The start net in the large: closed, endless, bent?
 
-Agent-written, Dec 30, 2026. Thirty-eighth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 30, 2026. Thirty-eighth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day after the framework session's review: points 2 and 4 of the answer, and sections 2, 3 and 6. I had mixed up the order: the closed start is chosen after the reader, and no single one serves all.
 
 Billy asked for the start net once more. What was still open about it stands in `SHAPE.md`: its shape in the large. Does the net close on itself, or does it run on for ever? Is it bent? And can anybody find out?
 
@@ -20,12 +20,12 @@ A **reader** here looks as far as L links, at depth n. L is any number, as large
 ## The answer
 
 1. **A reader has only a finite piece of the start:** the items within (L + 1) · 2ⁿ steps. If two starts agree there, everything within reach is the same in both: the things, their comparisons, the distances, and how each thing was made. [Lean, every start: `same_within_reach`, `same_comparisons`]
-2. **That space has no end can never be seen.** A closed net that is large enough looks the same, whoever looks, and at whatever depth. [Lean, every number of dimensions: `endless_is_never_seen`; .obl: E1]
+2. **That space has no end can never be seen.** For each reader, at each depth, there is a closed net that looks the same to them. The later the reader, the larger it must be, and no single closed net does it for all. [Lean, every number of dimensions: `endless_is_never_seen`; .obl: E1]
 3. **That space is closed can be seen, if one waits.** In each round a reader sees twice as much of the start. In the end all start items are within three links of each other. [Lean: `closed_shows`]
-4. **So "it has no end" comes off the list of what is supplied.** All that is needed is: the start is larger than anybody has looked.
+4. **So "it has no end" is not forced, and no reader at any given depth needs it.** For them it is enough that the start is larger than anybody has looked. It must be supplied only if the run has no last depth and space is to last through all of it. Whether a run has a last depth is open too (step 90).
 5. **Whether it is bent** is a matter of the same kind. It can be seen within reach, and never beyond. Nature sees no bend so far.
 
-**This is the last thing about the start net that was open, and it closes with a "cannot be known", and not with a choice.**
+**This is the last thing about the start net that was open. It closes with a "cannot be known".**
 
 ---
 
@@ -54,13 +54,18 @@ nobody within reach can tell the two apart. [Lean: `endless_is_never_seen`] The 
 
 **The two are not alike.** Let a reader wait. If the net is closed, and they can look four links far or more, there comes a round in which they see it: nothing of the start lies farther than three links. If it has no end, there never comes a round in which they can say so. A "yes, it is closed" can be found, and a "no" cannot. [Mine, from 2 and 3]
 
-## 3. So nothing is supplied here
+**Mind the order.** First comes the reader, with a depth and a reach, and then a closed net that is large enough for them. It does not go the other way round. Take one closed net and keep it: a reader who comes late enough sees it close. [Lean: `closed_shows`]
+
+## 3. What need not be supplied
 
 `LEAST.md` said that a lasting space needs "a start without an end". `SHAPE.md` had "no end, or very large". Now the grounding rule (D7): whatever is added "must justify its existence through construction, a specific operational requirement, or an additional model assumption".
 
 - *Construction.* The register builds no endless start. "Finite rank" is "not implied by F1–F2" (F7), and neither is its opposite.
-- *A requirement.* There is none that anybody could check. For every reader and every depth, a closed start that is large enough does the same.
-- So "no end" would be a bare assumption, with nothing to show for it. **It goes. "It is closed" is not put in its place.** What stays is: larger than anybody has looked. [Mine]
+- *A requirement.* For a reader up to some depth there is none: a closed start that is large enough for them does the same. And every reader is a reader up to some depth.
+- *If the run goes on through every depth,* it is different. "Larger than anybody has looked, at every depth" is "no end" again. **So no end of space is needed only if there is no end of depth and space is to last through all of it.** Otherwise a closed start will do, and in a late round it closes. The register does not say how far a run goes: step 90 lists "how far the run goes" among the things that the law leaves open. Neither is forced. [Mine, from `closed_shows` and `endless_is_never_seen`]
+- *An assumption.* D7 allows one, if it is stated. So "no end" may be supplied, as a stated assumption that nobody can check.
+
+**So it is not forced, and it is not forbidden. "It is closed" is not put in its place.** What stays for every reader is: larger than anybody has looked. [Mine]
 
 What `LEAST.md` found about halving stands, and so does all that was proved for endless starts.
 
@@ -94,7 +99,7 @@ He argues from what observers can do. Here it is a theorem about nets. **This is
 | It branches | Nature (`BRANCH.md`) |
 | It grows with the third power, as far as anybody has looked | Nature, if a ruler reads a ratio of links (`SHAPE.md`, `RULER.md`) |
 | It is larger than anybody has looked | Nature: no sign of closing |
-| ~~It has no end~~ | **Off the list.** Cannot be seen, and nothing needs it |
+| It has no end | **Not forced.** It cannot be seen, and no reader at a given depth needs it. Supplied only if space is to last through a run that has no last depth |
 | Its small details | Fade from the distances (`SHAPE.md`) |
 | All that lies beyond reach | Cannot be known, and nothing depends on it |
 

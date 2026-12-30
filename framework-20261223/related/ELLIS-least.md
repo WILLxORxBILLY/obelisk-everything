@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 the session gave (`324c9126…`), built here from the first version (`9ad56fe4…`) by `checks/ellis/computed/fix_least.pl`, then `fix_least_2.pl` (Dec 29) and `fix_least_3.pl` (Dec 30, after the thirty-eighth run) (read first; text substitutions only) after the framework session's attack. It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
+- The report matches the sha256 the session gave (`f5214b25…`), built here from the first version (`9ad56fe4…`) by `checks/ellis/computed/fix_least.pl`, then `fix_least_2.pl` (Dec 29) `fix_least_3.pl` and `fix_least_4.pl` (Dec 30, after the thirty-eighth run) (read first; text substitutions only) after the framework session's attack. It was written after Billy's "all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
 - Lean: `checks/EllisScale.lean` (Mathlib v4.15.0, every start). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventeenth/` holds H1 and its generator. `gen.sh` (read before running, text only) rewrites H1 byte for byte. `obelisk-lang run` decides all 14 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Section 1's reading of decision 4 was checked here at its source (`beal-pickup-20261223/NEW-RESULTS.md`, 14m line 1457 and 14o lines 1518–1520, branch `claude/charming-lamport-jwhw0a`); CHAIN step 95 now rests on it.
@@ -21,7 +21,7 @@ Two items are **linked** when they are other to each other. The **distance** at 
 
 1. **No limit on size in the bare register.** This was settled already. It is decision 4 and not decision 3, and I should not have asked Billy again.
 2. **No limit is needed.** The bare law does not destroy a space that has no end. At each depth it **halves every distance, everywhere, by the same factor.** The shape stays.
-3. **So the least that a lasting space needs is a start without an end.** Nothing else. (Dec 30, `LARGE.md`: less is enough. For every reader and every depth, a closed start that is large enough does the same. That there is no end can never be seen.)
+3. **So the least that a lasting space needs is a start without an end.** Nothing else. (Dec 30, `LARGE.md`: up to any given depth less is enough, a closed start that is large enough for that depth. If space is to last through all depths, this point stands. That there is no end can never be seen.)
 4. **Limits do keep distances fixed, but they stop everything new.** The least of them is one bit: no made item fires.
 5. **The number of dimensions comes from the start.** No law here makes it or changes it.
 

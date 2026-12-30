@@ -1,0 +1,3 @@
+# Turns SHORT.md (bfc219cc) into the next one: perl -0pi fix_short_20.pl SHORT.md
+s{It need not be without an end: that can never be seen, and a closed net that is larger than anybody has looked does the same\.}{That it has no end is not forced and can never be seen. A reader at a given depth does not need it: for each of them a closed net that is large enough does the same. It must be supplied only if the run has no last depth, and that is open too (step 90).};
+s{It must be supplied only if the run has no last depth, and that is open too \(step 90\)\.}{It must be supplied only if space is to last through a run that has no last depth, and whether a run has one is open too (step 90).};
