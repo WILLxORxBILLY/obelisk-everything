@@ -1,0 +1,41 @@
+model Lift {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+ab = other(a,b)
+rb = turn(a,turn(b,b))
+ra = turn(a,turn(b,a))
+rc = turn(a,turn(b,ab))
+case start = [z,z,b,b,a,a,ab,ab]
+case next = [z,z,rb,rb,ra,ra,rc,rc]
+read u = compare(b,start)
+read v = compare(a,start)
+read k = [0,1,0,1,0,1,0,1]
+read zero = other(k,k)
+read gateU = change(u,k)
+read gateV = change(v,k)
+read parity = compare(a,next)
+read gateR = change(parity,k)
+read pulse = other(k,u)
+read both = other(pulse,compare(b,next))
+read restore = other(other(zero,k),k)
+prove force(zero,0,other(parity,other(u,v)),0)
+prove force(zero,0,other(both,other(k,parity)),0)
+prove force(zero,0,restore,0)
+refute covers(restore,k)
+prove covers([restore,k],other(restore,k))
+refute covers([gateU,gateV],k)
+prove covers([gateU,gateV],gateR)
+refute covers([k,pulse],v)
+prove covers([k,pulse,both],v)
+prove covers([k,pulse,both],u)
+read first = [0,0,0,0,1,1,1,1]
+read second = [0,0,1,1,0,0,1,1]
+read origin = k
+read choice = change(origin,other(first,second))
+read picked = other(first,choice)
+read expected = [0,0,0,1,1,0,1,1]
+prove force(zero,0,other(picked,expected),0)
+refute covers([first,second],picked)
+refute covers([first,second,picked],origin)
