@@ -55,3 +55,6 @@ for parity in ('even','any'):
             drops+=loc(S2)<loc(S); S=S2
         reached+=S==D
     print(f'2000 random runs of own steps on {parity} numbers of ends: local charges dropped {drops} times; reached the direct state {reached} times')
+u,v=ch(0,1,3),ch(8)
+print('odd own turns: u on side 1, v on side 2, u + v = A + L1:',u^v==A^L1,'| both turns:',own(u)==own(v)==1,
+      '| turn by u, v, u from the protocol gives the direct state:',turnS(u,turnS(v,turnS(u,X)))==D)

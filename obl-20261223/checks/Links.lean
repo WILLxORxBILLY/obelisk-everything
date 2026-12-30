@@ -9,8 +9,11 @@ full state on ends with true otherness, and own steps on an even number of one s
 - so along any run of own steps, by either side, the local charges never become fewer (own_steps_keep).
 For step 29: the protocol's state has more local charges on side 1 than the state of asking Y directly (protocol_more_local:
 every local charge of the direct state stays, and side 1's question is a new one). So no run of own steps by the two sides
-leads from the protocol's state to the direct one (no_own_clearing): clearing the tie takes a step across. Own steps on an odd
-number of ends are not covered: there the local charges can become fewer (spent_checks.py). SpentLines.lean is copied here
+leads from the protocol's state to the direct one (no_own_clearing): clearing the tie takes a step across.
+The odd case goes the other way. Two charges on odd numbers of ends of different sides are other, so a step on an odd number of
+one side's ends acts across. The turn across, a + l1, is u + v with u odd on side 1 and v odd on side 2; turning by u, then v,
+then u is turning by u + v (turn_three); so three own turns on odd numbers of ends clear the tie (odd_turns_clear). In the
+example u is ends 0, 1, 3 and v is end 8, both turns (example_odd). SpentLines.lean is copied here
 whole (with Pairing.lean), and allE from Halves.lean, since checks are compiled one file at a time. -/
 set_option autoImplicit false
 set_option linter.deprecated false
@@ -1048,6 +1051,62 @@ theorem no_own_clearing {S : E → Prop} {a b y l1 l2 : E} (h : Setup W Cr S a b
   rw [loc_ext _ G (D W S y) s e] at k
   have := protocol_more_local N h s ha py pl1 pl2 pa
   omega
+/-- Turning by u, then v, then u is turning by u + v, when u and v are other (Spent.turn, over any form) -/
+theorem turn_three {V : Type} (W' : Bil V) (u v x : V) (huu : W'.B u u = false) (hvv : W'.B v v = false)
+    (huv : W'.B u v = true) : Spent.turn W' u (Spent.turn W' v (Spent.turn W' u x)) = Spent.turn W' (W'.add u v) x := by
+  have hvu : W'.B v u = true := by rw [W'.B_symm]; exact huv
+  have t1 : ∀ t z, W'.B t z = true → Spent.turn W' t z = W'.add z t := fun t z h => by unfold Spent.turn; rw [if_pos h]
+  have t0 : ∀ t z, W'.B t z = false → Spent.turn W' t z = z := fun t z h => by unfold Spent.turn; rw [h]; rfl
+  cases ha : W'.B u x <;> cases hb : W'.B v x
+  · have r : W'.B (W'.add u v) x = false := by rw [W'.B_add, ha, hb]; rfl
+    rw [t0 u x ha, t0 v x hb, t0 u x ha, t0 _ x r]
+  · have r : W'.B (W'.add u v) x = true := by rw [W'.B_add, ha, hb]; rfl
+    have r2 : W'.B u (W'.add x v) = true := by rw [B_add_r', ha, huv]; rfl
+    rw [t0 u x ha, t1 v x hb, t1 u _ r2, t1 _ x r, W'.assoc, W'.comm v u]
+  · have r : W'.B (W'.add u v) x = true := by rw [W'.B_add, ha, hb]; rfl
+    have r2 : W'.B v (W'.add x u) = true := by rw [B_add_r', hb, hvu]; rfl
+    have r3 : W'.B u (W'.add (W'.add x u) v) = false := by rw [B_add_r', B_add_r', ha, huu, huv]; rfl
+    rw [t1 u x ha, t1 v _ r2, t0 u _ r3, t1 _ x r, W'.assoc]
+  · have r : W'.B (W'.add u v) x = false := by rw [W'.B_add, ha, hb]; rfl
+    have r2 : W'.B v (W'.add x u) = false := by rw [B_add_r', hb, hvu]; rfl
+    have r3 : W'.B u (W'.add x u) = true := by rw [B_add_r', ha, huu]; rfl
+    rw [t1 u x ha, t0 v _ r2, t1 u _ r3, t0 _ x r, W'.assoc, W'.add_self, W'.comm, W'.zero_add]
+/-- A run of own steps on any number of a side's ends, odd included -/
+inductive OwnAny (s : E) (F : E → Prop) : (E → Prop) → Prop
+  | refl : OwnAny s F F
+  | ask {G : E → Prop} (c : E) : OwnAny s F G → Cr c → (on s c ∨ ∀ i, c i = true → s i = false) → OwnAny s F (ask W G c)
+  | turn {G : E → Prop} (t : E) : OwnAny s F G → Cr t → (on s t ∨ ∀ i, t i = true → s i = false) →
+      OwnAny s F (turned N G t)
+/-- **Odd own steps can clear the tie** (odd_turns_clear). The turn across, a + l1, is u + v with u on side 1's ends and v on
+the other side's, both on an odd number of ends, so other to each other. Then side 1 turns by u, side 2 by v, side 1 by u
+again, and the state is exactly that of asking Y directly. Odd charges on different sides are other: a step on an odd number
+of one side's ends acts across, so these steps are not local, and Links' own_steps_keep rightly leaves them out -/
+theorem odd_turns_clear {S : E → Prop} {a b y l1 l2 : E} (h : Setup W Cr S a b y l1 l2) (s u v : E)
+    (cu : Cr u) (cv : Cr v) (hu : on s u) (hv : ∀ i, v i = true → s i = false)
+    (huv : eAdd u v = eAdd a l1) (pu : par (2 * N) u = true) (pv : par (2 * N) v = true) :
+    ∃ G : E → Prop, OwnAny N s (X W S a b) G ∧ ∀ z, Cr z → (G z ↔ D W S y z) := by
+  have other_uv : tB (2 * N) u v = true := by
+    simp only [tB, pu, pv, eB]
+    have : ∀ i, i < 2 * N → (u i && v i) = false := fun i _ => by
+      cases e : u i
+      · rfl
+      · cases f : v i
+        · rfl
+        · have := hv i f; rw [hu i e] at this; exact absurd this (by decide)
+    rw [par_congr _ _ (fun _ => false) this, par_false]; rfl
+  refine ⟨turned N (turned N (turned N (X W S a b) u) v) u, ?_, fun z cz => ?_⟩
+  · exact OwnAny.turn u (OwnAny.turn v (OwnAny.turn u OwnAny.refl cu (Or.inl hu)) cv (Or.inr hv)) cu (Or.inl hu)
+  · show X W S a b (Spent.turn W u (Spent.turn W v (Spent.turn W u z))) ↔ D W S y z
+    rw [turn_three (endsT (2 * N)) u v z (tB_self _ u) (tB_self _ v) other_uv]
+    have e : (endsT (2 * N)).add u v = (endsT (2 * N)).add a l1 := huv
+    have ct : supp (2 * N) ((endsT (2 * N)).add a l1) := supp_add _ _ _ h.ca h.cl1
+    rw [e, protocol_is_turned h (Spent.turn (endsT (2 * N)) ((endsT (2 * N)).add a l1) z) (turn_supp N _ z ct cz),
+      turn_turn (endsT (2 * N)) _ z (tB_self _ _)]
+/-- The example of step 29: u = ends 0, 1, 3 (side 1), v = end 8 (side 2); both are turns (own change 1), odd, and u + v is
+side 1's question with the first line -/
+theorem example_odd :
+    own' 6 12 (ch [0, 1, 3]) = true ∧ own' 6 12 (ch [8]) = true ∧ par 12 (ch [0, 1, 3]) = true ∧ par 12 (ch [8]) = true ∧
+    (∀ i, i < 12 → eAdd (ch [0, 1, 3]) (ch [8]) i = eAdd eA eL1 i) := by decide
 end Links
 #print axioms Spent.protocol_is_turned
 #print axioms Spent.clear_by_line
@@ -1058,3 +1117,6 @@ end Links
 #print axioms Links.own_steps_keep
 #print axioms Links.protocol_more_local
 #print axioms Links.no_own_clearing
+#print axioms Links.turn_three
+#print axioms Links.odd_turns_clear
+#print axioms Links.example_odd
