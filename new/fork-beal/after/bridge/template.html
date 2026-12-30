@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal anchors and failed fixes · Fork &amp; Beal 03</title>
+<style>
+:root{--ink:#162f3b;--mut:#516672;--line:#ccdad9;--sea:#006f68;--mint:#d3efe6;--red:#ad492c;--sand:#fae9d6;--paper:#f4f5ef;--white:#fff;--blu:#27578e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 'Liberation Sans',Arial,sans-serif}
+header{background:#143441;color:white;border-bottom:4px solid #56cbb4}header>div,main,footer{max-width:1180px;padding:0 32px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;min-height:55px;gap:10px}
+.kicker,header,.num,label,th,small{font:bold 12px/1.35 'Liberation Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}header span{color:#94ebd2}nav,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+button,select{line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);border:1px solid #b8ccc8;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #cc762b}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'Liberation Serif',Georgia,serif;line-height:1.1;letter-spacing:-.02em}h1{font-size:40px;margin:5px 0 10px}h2{font-size:24px;margin-bottom:10px}h3{font-size:16px;margin:10px 0 6px}p{color:var(--mut);margin:7px 0}b{color:var(--ink)}.intro{padding:20px 0 10px}.intro p{max-width:960px;font-size:17px}.bar{margin:0 0 14px}.bar label{margin:0 5px 0 9px}.bar label:first-child{margin-left:0}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat,.box{background:white;border:1px solid var(--line);border-radius:8px;padding:17px;min-width:0}.stat{padding:12px 16px}.stat strong{display:block;font-size:26px;line-height:1.22;font-variant-numeric:tabular-nums}.num,small{color:var(--mut);letter-spacing:.8px}.num{display:block;margin-bottom:5px}.box>p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:9px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;letter-spacing:.5px}td:first-child,th:first-child{text-align:left}.ok,.hot{background:var(--mint);color:#065950;font-weight:bold}.no{background:var(--sand);color:#863619}.marked{outline:2px solid var(--sea);outline-offset:-2px}.mut{color:var(--mut)}.kicker{color:var(--sea)}.amber{color:var(--red)}.blue{color:var(--blu)}
+code,.bits{font:14px/1.5 'Liberation Mono',monospace;overflow-wrap:anywhere;word-break:break-all}code{background:#eef2f2;padding:2px 4px}.bits{display:block;background:#eff5f4;padding:10px;border-radius:4px;margin:8px 0}.note{padding:13px 16px;background:#e2eeeb;border-left:4px solid var(--sea);border-radius:3px;margin:10px 0}.open{background:#f8ece0;border-color:#c06a3c}.note b{display:inline-block;margin-right:5px}
+.matrix td,.matrix th{text-align:center;padding:4px 0;font:13px/1.4 'Liberation Mono',monospace;border:2px solid white;background:#f1f3f2}.matrix .hot{background:#08786e;color:white}.matrix td:first-child,.matrix th{font-weight:bold;color:var(--ink);background:#e3ece9}.matrix td.sel,.matrix th.sel{background:#d58a45;color:#162f3b}.matrix .hot.sel{background:#123c4b;color:white}.histo{display:flex;gap:9px;margin:12px 0;align-items:center}.histo span{min-width:40px;font-size:14px}.histo div{background:#e8efee;flex:1;height:14px}.histo i{background:var(--sea);display:block;height:100%}.histo b{width:28px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:bold;margin:9px 0}.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}.slim{font-size:14px}.wrap{overflow-x:auto}svg{display:block;width:100%;height:auto}.stack{margin:12px 0 0}footer{color:var(--mut);font-size:13px;padding-bottom:24px}footer div{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}a{color:var(--sea)}.block{display:flex;gap:6px;margin:15px 0;align-items:center}.block div{border-radius:5px;text-align:center;flex:1;min-width:0;padding:10px 0}.slate{background:#e8eeef}
+@media(max-width:790px){header>div,main,footer{padding-left:15px;padding-right:15px}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:22px}.stat,.box{padding:12px}h1{font-size:32px}h2{font-size:22px}.intro p,body{font-size:15px}.bar label{margin-left:0}nav button,button,select{font-size:13px;padding:8px}header{font-size:10px}.num{font-size:10px}.kicker{font-size:11px}th{font-size:10px}td{font-size:13px}code,.bits{font-size:12px}.matrix td,.matrix th{font-size:11px}.box table{table-layout:fixed}th,td{overflow-wrap:anywhere}.stack{margin-top:8px}}
+</style></head><body>
+<header><div><span>Obelisk &nbsp; / &nbsp; Fork + Beal</span><div>Proof atlas &nbsp; 03 &nbsp; · &nbsp; CNF promises</div></div></header>
+<main><nav aria-label="Views"></nav><section id="page"></section></main>
+<footer><div>Offline edition &nbsp; · &nbsp; 34 Lean modules &nbsp; · &nbsp; 44 native judgments and 44 reversed controls &nbsp; · &nbsp; All displayed tables are embedded. The report and exact data are supplied alongside this file.</div></footer>
+<script>
+'use strict';
+const D=@@DATA@@, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), range=n=>Array.from({length:n},(_,i)=>i), html=(a,f)=>a.map(f).join('');
+const tabs=['Guarded fixes','Rank escape','Legal anchors','Tail advice','Scale & cost','Full word'],names=['guards','escape','anchors','tails','scale','word'];
+let section=0,t=1,stage=2,live=0,m=2,pair=0,fam=2,anchor=0,x=2,label=1,jlen=5,level=1,p=4,cap=3,chart=16,caseId=1,filter=1;
+const header=(k,title,desc)=>`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
+const stats=a=>`<div class="stats">${html(a,([k,v])=>`<div class="stat"><span class="num">${k}</span><strong>${v}</strong></div>`)}</div>`;
+const box=(title,body)=>`<article class="box"><h2>${title}</h2>${body}</article>`,row=(a,b)=>`<div class="row">${a}${b}</div>`,bar=s=>`<div class="bar">${s}</div>`;
+const note=(k,s,o=false)=>`<div class="note ${o?'open':''}"><b>${k}</b> ${s}</div>`;
+const table=(keys,rows,selected=-1,cl='')=>`<table class="${cl}"><thead><tr>${html(keys,k=>'<th>'+k+'</th>')}</tr></thead><tbody>${html(rows,(r,i)=>`<tr class="${selected===i?'marked':''}">${html(r,c=>'<td>'+c+'</td>')}</tr>`)}</tbody></table>`;
+const buttons=(titles,state,change)=>html(titles,(a,i)=>`<button aria-pressed="${i===state}" onclick="${change(i)};paint()">${a}</button>`);
+const sel=(title,id,items,state,code)=>`<label for="${id}">${title}</label><select id="${id}" onchange="${code};paint()">${html(items,([v,s])=>`<option value="${v}" ${v===state?'selected':''}>${s}</option>`)}</select>`;
+const ints=(a,b)=>range(b-a+1).map(i=>[a+i,a+i]),bits=s=>'<span class="bits">'+s+'</span>';
+const fl=(n,v)=>'<span class="'+(v?'ok':'no')+'">'+n+'</span>';
+function guards(){
+const g=D.native,a=g.pairs[t],arr=[...a.base_tags].map(i=>g.guard[i][stage]),ok=arr.map(r=>r.models.length);
+return header('01 / Native .obl · finite control','One prefix record hides three survival patterns','Each base forces x = 1. Pinning the switch s to 1 tests whether the remaining clauses have a witness. A failed fix has no prefix answer. The two copies use independent variables.')+
+bar('<label>True rank</label>'+buttons(['0 · 00','1 · 10','2 · 11'],t,i=>'t='+i)+'<label>Inspect</label>'+buttons(['Base','s = 0','s = 1'],stage,i=>'stage='+i))+
+stats([['Guaranteed bases','11'],['Selected labels',ok.map(q=>q?'1':'–').join(' ')],['Witness pairs',ok[0]*ok[1]],['Framed pair',3+arr[0].bits.length*2+' bits']])+
+row(box('All three nested cases',table(['Rank','Base','Fixed','Pairs¹','Can omit'],g.pairs.map(r=>[r.rank,r.old_labels,r.fixed_labels.map(v=>v??'–').join(' '),r.independent_before+' → '+r.independent_after,r.sound_omissions.join(' or ')]),t)+
+'<p class="slim">¹ Independent witness counts from the base to s = 1. A dash marks an infeasible formula.</p><h3>Omission matrix</h3>'+table(['True rank','Omit 0','Omit 1','Omit 2'],g.pairs.map(r=>[r.rank,...range(3).map(i=>fl(i===r.rank?'×':'✓',i!==r.rank))]),t)+
+'<p>No column is sound on every row. Filling every failure with 1 also gives just one record, 11.</p>'),
+box('Actual input and witnesses',`<p><b>B<sub>a</sub> = x ∧ (¬s ∨ u) ∧ (¬s ∨ [u = a])</b></p><p>Variable order x, s, u. Each encoding starts with the variable, prefix and clause headers.</p>`+html(arr,(r,i)=>`<h3>Copy ${i+1} · a = ${a.base_tags[i]} · ${r.size} bits</h3>${bits(r.bits)}<p>Witnesses &nbsp; <b>${r.models.join(' &nbsp; ')||'none'}</b></p>`)+`<p class="slim stack">For the s = 1 question, one visible literal sign gives a valid finite omission of rank <b>${a.binary_omission}</b>. Its affine output costs zero shared products.</p>`))+
+note('Boundary','The prefix record alone fails. The visible sign rule works on these two base formulas. Its correctness does not extend by this argument to arbitrary CNFs.',true)
+}
+function escapeView(){
+const d=D.cuts[live],all=d.rows.filter(o=>o.m===m),q=all[pair],b=d.components[1][1];
+return header('02 / Conditional theorem · paired layouts','What a certified omission must avoid','Place b − a copies of G between a always-satisfiable components and m − b impossible ones. Each component is guarded. The true rank is a when G fails and b when it succeeds.')+
+bar(sel('Fixes','fixCount',ints(1,6),m,'m=+this.value;pair=0')+sel('Ranks (a, b)','pair',all.map((r,i)=>[i,r.a+' → '+r.b]),pair,'pair=+this.value')+buttons(['G fails','G succeeds'],live,i=>'live='+i))+
+stats([['True rank',q.rank],['Survival','1'.repeat(q.rank)+'0'.repeat(m-q.rank)],['One fixed CNF',d.H[1]+' bits'],['Framed fixed list',q.size[1]+' bits']])+
+row(box('Finite layout · signs only',`<p><b>G = w ∧ ${live?'w':'¬w'}</b>. Each component has the same clause lengths and variable order x, s, u, z, w.</p>`+
+table(['Position','Component','Base count','Fixed count'],q.ids.map((v,i)=>[i+1,['Always','G','Never'][v],d.components[v][0].models.length,q.models[i]]))+
+'<h3>Committed live component</h3>'+bits(b.bits)+`<p>Witnesses &nbsp; <b>${b.models.join(', ')||'none'}</b></p><p class="slim">The list includes a gamma header. Its uncommitted encoding takes ${q.size[0]} bits.</p>`),
+box('Conditional · missed negative',`<p>If NP ≠ coNP and a verifier exists, some arbitrarily long negative sources simultaneously force the following exclusions. The table marks what would be left.</p>`+
+table(['Ranks','Truth','Also barred','Left'],all.map(r=>[r.a+' → '+r.b,r.a,r.b,fl(r.outside.join(', ')||'none',!!r.outside.length)]),pair)+
+`<p class="slim">The selected case excludes both ${q.a} and ${q.b} on such a source. ${m===2?'Every certificate must choose the remaining rank.':m===1?'No rank remains.':'The condition can leave several choices.'}</p>`))+
+note('Exact boundary','The small G checks only the construction. A sound, total verifier with even one common certified omission across all a = 0 layouts for each failing G exists exactly if NP = coNP.',true)
+}
+function anchors(){
+const f=D.families[fam],n=f.n,F=f.inputs[2*x+label],test=f.tests[(2*x+label)*n+anchor],covered=f.cover.filter(r=>r[anchor]).length;
+return header('03 / Conditional separator · finite stress test','Some block covers at least half the positives','On legal tuples, a list of c words has room for at most c − 1 single flips alongside all ones. Swapping the tested point into every slot gives a one-sided test. Positive anchors are advice.')+
+bar(sel('Tags','tags',D.families.map((r,i)=>[i,r.n]),fam,'fam=+this.value;anchor=0;x=1')+sel('Anchor','anchor',ints(0,n-1),anchor,'anchor=+this.value')+sel('Test tag','test',ints(0,n-1),x,'x=+this.value')+buttons(['Label 0','Label 1'],label,i=>'label='+i))+
+stats([['Per formula',F.bits.length+' bits'],['One block',covered+' / '+n],['Negatives passing','0 / '+n],['Selected test',test[2]?'Pass':'No hit']])+
+row(box('Cyclic comparison · c = 2','<p class="slim">Rows are positive test tags. Columns are positive anchors. Each 1 marks a hit. The outline tracks the selected tag.</p>'+
+table(['i / a',...range(n)],f.cover.map((r,i)=>[i,...r]),label?x:-1,'matrix')+`<p>Distinct tags reveal the winning label. Tag i wins if (a − i) mod ${n} lies in 1…${(n-1)/2}. Ties reveal XOR. Both labels exist for each tag.</p>`+
+`<p><b>${covered}/${n} = (n + 1)/(2n)</b> approaches half as odd n grows. This makes the half bound asymptotically sharp for this test.</p>`),
+box('Why the selected test '+(test[2]?'passes':'does not pass'),`<p>Insert a test CNF with tag ${x} and bit ${label} next to the positive anchor ${anchor}. Missing either indicated flip suffices.</p>`+table(['Order','Menu','Flip','Absent?'],[[ 'Test first',test[0].join(' · '),'01',test[0].includes('01')?'No':'Yes'],['Test last',test[1].join(' · '),'10',test[1].includes('10')?'No':'Yes']])+
+`<h3>Actual tag formula · ${f.p+1} clauses</h3>${bits(F.bits)}<p>Models &nbsp; <b>${F.models.join(' · ')}</b></p><h3>One complete cover</h3>`+table(['Block','Anchor','Before','Uncovered'],f.blocks.map((r,i)=>[i+1,r.anchor,r.before.length,r.after.length]))))+
+note('Proved bound','At c > 1 and length n bits, (n + 1)(1 + (2c − 3)n) advice bits suffice. This restricted family also admits direct reading of the final unit. It supplies no lower bound for all panels.')
+}
+function tails(){
+const r=D.tails.find(r=>r.m===jlen&&r.t===level),l=jlen-level;
+return header('04 / Witness composition · finite control','Failed coordinates as length advice','Rank is the greatest successful index, or zero if all fail. At stage j, omission j can only occur when the tested coordinate fails, provided all higher coordinates have been fixed to failures.')+
+bar(sel('Arity m','arity',ints(1,8),jlen,'jlen=+this.value;level=1')+sel('Omission at zero','zero',ints(1,jlen),level,'level=+this.value'))+
+stats([['Fixed failures',l],['Final stage',level],['Free fillers',level-1],['Verified tables¹',D.multivalued]])+
+row(box('Descent on the finite truth table','<p>In this control omit 0 on any positive rank. When all fail, omit '+level+'. Higher stages with no hit are discarded.</p>'+
+table(['Stage j','Fixed','Rows left','Omit j'],r.levels.map(s=>[s.j,s.tail,s.words,fl(s.hits,s.hits>0)]),l)+
+'<p class="slim">¹ Separate exhaustive check of all sound nonempty output sets on ordered pairs from a two-point domain, across all four predicates.</p>'),
+box('One tail serves the whole slice',`<p>Positions are shown highest first. The selected example reaches j = ${level}.</p><div class="block">${html(range(jlen),i=>`<div class="${i<l?'no':i===l?'ok':'slate'}">${i<l?'0':i===l?'x':'?'}</div>`)}</div>`+
+'<div class="legend"><span class="amber">Fixed failure</span><span class="kicker">Test</span><span class="mut">Filler</span></div>'+
+`<h3>At the last stage</h3><p>For x = 0, all-zero fillers certify omission ${level}. For x = 1 the rank would be ${level}, which forbids this omission.</p><p>On actual inputs the advice consists of <b>${l} negative strings</b> in a slice with this tail length. Any filler strings are existential witnesses.</p>`+
+'<p class="slim">The control uses known truth values. A different verifier may require fewer fixed coordinates. No minimal advice bound is inferred.</p>'))+
+note('Open step','A certificate for choosing reliable tails would supply extra power. Under an intermediate cap it cannot exist with both soundness and coverage on an NP-complete language.',true)
+}
+function boundary(){
+const X=i=>46+29*i,Y=v=>170-15*Math.log2(v+1),series=[['budget4','#00766d'],['budget_wide','#bd542c']];
+return `<svg viewBox="0 0 535 218" role="img" aria-label="Shared-product budgets by clause count. Paid budget axis scaled by log of budget plus one.">${html([0,3,15,63,255,1023],v=>`<path stroke="#d8e3e1" d="M46 ${Y(v)}H510"/><text x="37" y="${Y(v)+4}" font-size="12" text-anchor="end">${v}</text>`)}<path stroke="#87a099" stroke-dasharray="4 3" d="M${X(chart)} 12V175"/>${html(series,([k,c])=>`<polyline stroke="${c}" fill="none" stroke-width="2.5" points="${D.width.map((r,i)=>r[k]==null?'':X(i)+','+Y(r[k])).join(' ')}"/>${html(D.width,(r,i)=>r[k]==null?'':`<circle cx="${X(i)}" cy="${Y(r[k])}" r="${i===chart?5:3}" fill="${c}"/>`)}`)}${html([0,4,8,12,16],i=>`<text font-size="12" text-anchor="${i===16?'end':'middle'}" x="${X(i)}" y="191">${fmt(D.width[i].clauses)}</text>`)}<text x="260" y="213" font-size="13" text-anchor="middle">Actual clauses · ordered by address length</text></svg>`
+}
+function scaleView(){
+const s=D.scale.find(r=>r.p===p),n=Math.min(s.rank,7),w=D.width[chart],c=[1,2,3,5,Infinity][cap];
+return header('05 / Proved bounds · different input families','Large rank can coexist with easy labels','Left, the tagged unit family has a uniform comparator D = b[i < j]. Right, a fixed chart forces four labels on one record under the indicated finite budgets. The inputs have different sizes.')+
+bar(sel('Tag bits','tagp',D.scale.map(r=>[r.p,r.p]),p,'p=+this.value')+sel('Address bits','address',D.width.map((r,i)=>[i,r.n]),chart,'chart=+this.value')+sel('Hypothetical cap','cap',[[0,1],[1,2],[2,3],[3,5],[4,'∞']],cap,'cap=+this.value'))+
+stats([['One tag CNF',s.bits+' bits'],['Triangular rank',fmt(s.rank)],['Chart clauses',fmt(w.clauses)],['One chart CNF',fmt(w.encoded_bits)+' bits']])+
+row(box('Actual comparator · leading minor',table(['i / j+1',...range(n).map(i=>i+1)],range(n).map(i=>[i,...range(n).map(j=>+(i<=j))]),-1,'matrix')+
+`<p>Each tagged CNF uses ${s.clauses} clauses. The full rank is 2<sup>${p}</sup> − 1. Three panels have the same paid pair cost, including reuse.</p>`+
+table(['Panel','Products','Free width¹','List max'],[['D',s.products,s.D_width,'2ᵐ'],['+ XOR',s.products,s.pair_width,2],['+ bit',s.products,s.pair_width,1]])+
+'<p class="slim">¹ Least affine width with zero paid products and free decoding, on fixed layouts. The final unit exposes the answer.</p>'),
+box('Finite chart · sufficient paid budgets','<div class="legend"><span style="color:#00766d">Width 4</span><span style="color:#bd542c">Width n − 2</span></div>'+boundary()+
+`<p class="slim">Log₂(budget + 1) by address bits n. Missing points are inconclusive. At n = ${w.n}, bounds are <b>${w.budget4??'—'}</b> and <b>${w.budget_wide??'—'}</b>. Width ${w.free_width} has a free projection leaving at most two addresses per record.</p>`+
+`<h3>Conditional profile · h(k) = min(2ᵏ, ${c===Infinity?'∞':c})</h3>`+html(range(6),i=>{const h=Math.min(2**(i+1),c);return `<div class="histo" style="margin:4px 0"><span>k = ${i+1}</span><div><i style="width:${100*h/Math.min(64,c)}%"></i></div><b>${h}</b></div>`})))+
+note('Selected hypothesis',c===Infinity?'Every fixed prefix width leaves a full cube. This profile would follow from NP ≠ RP. No strict class separation is assumed here.':c===1?'A unary panel recovers the promise bit. This implies NP = RP by the published zero-versus-one theorem and the bounded enumeration argument.':'An intermediate minimum implies NP = RP and NP ≠ coNP. It would rule out a verifier guaranteeing a common omitted rank for every negative source in view 02.')+
+note('Unresolved','The finite charts include every clause. Neither this budget plot nor a large triangular rank determines the actual cap for a fixed polynomial-time panel across all lengths.',true)
+}
+function word(){
+const r=D.stops[caseId],v=r.views[filter],n=r.A.length;
+return header('06 / Blueprint · exact full-word event','Zero mass can still give Force Is','Each labelled draw chooses a stop from 0 through n. The entire parity word selects permutations of the positive stops. Keep or remove whole sides of the record to see the different readings.')+
+bar(sel('Weight table','matrix',D.stops.map((r,i)=>[i,['All ones · 2','Missing column','Identity','Weights 1 to 4','Cycle · 3','All ones · 3'][i]]),caseId,'caseId=+this.value')+buttons(['Both sides','Hits only','Misses only','Empty'],filter,i=>'filter='+i))+
+stats([['Target word',r.word],['Unfiltered hits',r.count+' / '+r.total_count],['Force',v.force],['Mass ratio',v.ratio?v.ratio.join(' / '):'Undefined']])+
+row(box('Stop weights and full hits',table(['Draw','0',...range(n).map(i=>i+1)],r.A.map((a,i)=>[i+1,1,...a]))+
+'<p>Positive columns form the permanent matrix. Column zero contributes only to misses.</p>'+table(['Hit stops','Product'],r.hits.map(([t,w])=>[t.join(' · '),w]))+
+`<p><b>Permanent = ${r.mass}.</b> Unfiltered total mass is ${r.total_mass}.</p>`),
+box('Retained record',table(['Reading','Yes','No'],[['Possible',...v.sides.map(a=>a[0]?'Yes':'No')],...['Count','Count mod 2','Mass','Mass mod 2','Positive weight¹'].map((k,i)=>[k,...v.sides.map(a=>a[i])])])+
+'<p class="slim">¹ Number of assignments with strictly positive weight. Zero-weight assignments still contribute to count.</p><h3>How the language reads this record</h3><p>Force uses the two existence flags. Oddness reads count modulo two. A ratio needs positive retained mass.</p>'))+
+note('Separate questions','On the explicit natural-weight family, exact mass has a permanent reduction. Positive mass asks for a matching. Count parity cannot certify that a restriction failed.')
+}
+function paint(){
+const id=document.activeElement.id;
+document.querySelector('nav').innerHTML=buttons(tabs,section,i=>'go('+i+')');
+$('page').innerHTML=[guards,escapeView,anchors,tails,scaleView,word][section]();
+document.querySelectorAll('.matrix tr').forEach((tr,i)=>[...tr.children].forEach((td,j)=>{
+ if(i&&j&&td.textContent==='1')td.classList.add('hot');
+ if(section===2&&j===anchor+1)td.classList.add('sel')
+}));
+if(id&&$(id))$(id).focus({preventScroll:true});
+}
+function go(i){section=i;location.hash=names[i]}
+function route(){section=Math.max(0,names.indexOf(location.hash.slice(1)));paint()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>

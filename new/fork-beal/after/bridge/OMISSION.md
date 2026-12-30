@@ -14,7 +14,7 @@ An omission verifier has polynomially bounded certificates and deterministic pol
 
 ## 2.2 A small amount of unverified advice suffices
 
-**Theorem.** Such an $E$ implies $\mathrm{coNP}\subseteq\mathrm{NP}/\mathrm{poly}$. For length-$n$ negative membership in any fixed NP language, at most $m-1$ length-$n$ negative strings and their number suffice as advice. With the finite cap, [the separator theorem](SEPARATOR.md) therefore gives $\mathrm{NP}\subseteq\mathrm P/\mathrm{poly}$ as well. Both are nonuniform conclusions. The latter also follows from the cap whenever an independent reason puts NP in RP.
+**Theorem.** Such an $E$ implies $\mathrm{coNP}\subseteq\mathrm{NP}/\mathrm{poly}$. For length-$n$ negative membership in any fixed NP language, at most $m-1$ length-$n$ negative strings and their number suffice as advice. With the finite cap, [the separator theorem](SEPARATOR.md) therefore gives $\mathrm{NP}\subseteq\mathrm P/\mathrm{poly}$ as well. Both are nonuniform conclusions. In fact [section 1.5](SEPARATOR.md#15-what-follows-from-the-existing-enumeration-facts) gives the latter circuit inclusion from the cap alone by the usual union bound for RP. The contribution of the omission premise here is the explicit tail of negative examples and its existential certificate interpretation.
 
 Let $A$ be the NP language. Given arbitrary $x_1,\ldots,x_m$ in the length slice, take $G_i$ representing $\bigvee_{j\ge i} A(x_j)$. These predicates are nested in the required order, including when all fail. Their rank is the greatest true index or zero. Consequently the verifier induces a total relation missing this index. Write the tuple **highest index first** in [Tail.lean](Tail.lean). Start with no fixed coordinates.
 

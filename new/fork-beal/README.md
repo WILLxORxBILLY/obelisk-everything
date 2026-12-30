@@ -1,5 +1,9 @@
 # What survives a shared product?
 
+**[Report 03](after/bridge/REPORT.md) · [Six-view explorer](after/bridge/bridge.html) · [Replay index](after/bridge/README.md)**
+
+A finite cap would imply NP = RP. A sound total verifier guaranteeing one common rank exclusion on the specified failed layouts exists exactly if NP = coNP. The actual cap and unrestricted omissions remain open.
+
 This study returns to the December 21 Fork and Beal transfer. It starts from [the consolidated collection](https://github.com/WILLxORxBILLY/obelisk-everything/commit/5d1b7f059cfdf9a834c082bda4a2f759b63b3e6d). The Lean work here consists of new proofs, a marked source extract, and generated certificates. The [historical excerpt](../../recovery-20261228/reports/Codex-verbatim-load-bearing-excerpts.md#L546-L699) preserves a theorem header and mathematical argument. It does not supply the original Lean implementation.
 
 **Start with [the single-record obstruction](RANK.md) and [the eight-input test](polar/README.md).** The answer at one attained record can exclude a cheaper program even after the degree test has stopped distinguishing the panels. At full raw degree, [two panels can agree on every unweighted joint parity and disagree on whether a word occurs](SHARP.md).
