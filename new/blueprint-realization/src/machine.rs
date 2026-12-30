@@ -331,3 +331,138 @@ impl Record<'_> {
         Ok(())
     }
 }
+
+/// A state of the reversible history implementation. Different histories
+/// reaching one live block can carry different copies of that same block.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cursor {
+    pub block: usize,
+    pub copy: BigUint,
+}
+type Index = (usize, usize, usize);
+pub struct Lift<'a> {
+    machine: &'a Machine,
+    copies: Vec<BigUint>,
+    radix: BigUint,
+    offsets: BTreeMap<Index, BigUint>,
+    ends: BTreeMap<Index, Vec<(BigUint, usize)>>,
+    pub rounds: usize,
+}
+#[derive(Debug, PartialEq, Eq)]
+pub enum Failure {
+    NoController,
+    ZeroAlphabet,
+    Impossible,
+    RoundBudget,
+}
+pub struct Move {
+    pub command: usize,
+    pub out: usize,
+    pub weight: u64,
+    pub next: Cursor,
+    pub receipt: u64,
+}
+impl Machine {
+    /// Compile the least finite history-dependent lift. Inverse is partial
+    /// on the implemented transition image. Global proof cap n! R^n, see report.
+    /// RoundBudget is inconclusive. This method never expands the copies.
+    pub fn lift(&self, alphabet: u64, budget: usize) -> Result<Lift<'_>, Failure> {
+        if self.mode != Mode::Live {
+            return Err(Failure::NoController);
+        }
+        if alphabet == 0 {
+            return Err(Failure::ZeroAlphabet);
+        }
+        let n = self.size();
+        let one = BigUint::from(1u8);
+        let radix = BigUint::from(alphabet);
+        let mut copies = vec![one.clone(); n];
+        let cap = (1..=n).fold(one.clone(), |b, i| b * i * &radix);
+        for round in 1..=budget {
+            let mut next = copies.clone();
+            for (&(_, _, t), sources) in &self.back {
+                let sum: BigUint = sources.iter().map(|&s| &copies[s]).sum();
+                let required = (sum + (&radix - &one)) / &radix;
+                if required > cap {
+                    return Err(Failure::Impossible);
+                }
+                if required > next[t] {
+                    next[t] = required
+                }
+            }
+            if copies == next {
+                let mut offsets = BTreeMap::new();
+                let mut ends = BTreeMap::new();
+                for (&(a, slot, t), sources) in &self.back {
+                    let mut at = BigUint::default();
+                    let mut intervals = vec![];
+                    for &s in sources {
+                        offsets.insert((a, slot, s), at.clone());
+                        at += &copies[s];
+                        intervals.push((at.clone(), s));
+                    }
+                    ends.insert((a, slot, t), intervals);
+                }
+                return Ok(Lift {
+                    machine: self,
+                    copies,
+                    radix,
+                    offsets,
+                    ends,
+                    rounds: round,
+                });
+            }
+            copies = next
+        }
+        Err(Failure::RoundBudget)
+    }
+}
+impl Lift<'_> {
+    pub fn copies(&self) -> &[BigUint] {
+        &self.copies
+    }
+    pub fn start(&self, raw: usize) -> Option<Cursor> {
+        Some(Cursor {
+            block: *self.machine.codes().get(raw)?,
+            copy: BigUint::default(),
+        })
+    }
+    pub fn offset_bits(&self) -> u64 {
+        self.offsets.values().map(BigUint::bits).sum::<u64>()
+            + self
+                .ends
+                .values()
+                .flatten()
+                .map(|(n, _)| n.bits())
+                .sum::<u64>()
+            + self.copies.iter().map(BigUint::bits).sum::<u64>()
+    }
+    pub fn dispatch(&self, s: &Cursor, a: usize, slot: usize) -> Option<Move> {
+        if &s.copy >= self.copies.get(s.block)? {
+            return None;
+        }
+        let w = self.machine.dispatch(s.block, a, slot)?;
+        let k = self.offsets.get(&(a, slot, s.block))? + &s.copy;
+        Some(Move {
+            command: w.command,
+            out: w.out,
+            weight: w.weight,
+            next: Cursor {
+                block: w.target,
+                copy: &k / &self.radix,
+            },
+            receipt: (k % &self.radix).try_into().ok()?,
+        })
+    }
+    pub fn undo(&self, t: &Cursor, a: usize, slot: usize, d: u64) -> Option<Cursor> {
+        if &t.copy >= self.copies.get(t.block)? || BigUint::from(d) >= self.radix {
+            return None;
+        }
+        let k = &t.copy * &self.radix + d;
+        let group = self.ends.get(&(a, slot, t.block))?;
+        let j = group.partition_point(|(end, _)| *end <= k);
+        let block = group.get(j)?.1;
+        let copy = k - self.offsets.get(&(a, slot, block))?;
+        Some(Cursor { block, copy })
+    }
+}

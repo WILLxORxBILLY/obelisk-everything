@@ -2,6 +2,15 @@ use blueprint::Force;
 use blueprint_realization::{machine::*, product::*};
 
 fn rows(menu: &str, p: u64, q: u64) -> Vec<Row> {
+    // Compile directly from the evaluated .obl columns. Slot zero is
+    // the unique miss. Both miss rows agree on every effective wire.
+    let receipt: serde_json::Value =
+        serde_json::from_str(include_str!("../evidence/dispatch.json")).unwrap();
+    let read = |name: &str, j: usize| {
+        receipt["payload"]["result"]["values"][name][j]
+            .as_u64()
+            .unwrap() as usize
+    };
     (0..8)
         .map(|i| {
             let (u, v, k) = (i / 4, i / 2 % 2, i % 2);
@@ -21,11 +30,24 @@ fn rows(menu: &str, p: u64, q: u64) -> Vec<Row> {
                             .enumerate()
                             .map(|(slot, weight)| {
                                 let d = if slot == 0 { 0 } else { star ^ (slot - 1) };
+                                let j = 8 * i + 4 * a + [0, 2, 3][slot];
+                                let cmd = |j| 2 * (read("K", j) ^ read("star", j)) + read("D", j);
+                                let tgt = |j| {
+                                    4 * read("Unext", j) + 2 * read("Vnext", j) + read("Knext", j)
+                                };
+                                if slot == 0 {
+                                    assert_eq!((cmd(j), tgt(j)), (cmd(j + 1), tgt(j + 1)))
+                                }
+                                assert_eq!(4 * read("U", j) + 2 * read("V", j) + read("K", j), i);
+                                assert_eq!(
+                                    (cmd(j), tgt(j)),
+                                    (2 * (a & u) + d, 4 * v + 2 * (u ^ v) + (star ^ d))
+                                );
                                 Edge {
                                     slot,
                                     out: visible,
-                                    command: (a & u) * 2 + d,
-                                    target: 4 * v + 2 * (u ^ v) + (star ^ d),
+                                    command: cmd(j),
+                                    target: tgt(j),
                                     weight,
                                 }
                             })
