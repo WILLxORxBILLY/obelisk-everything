@@ -1,0 +1,85 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Orbit.obl 092ed4da95fe6d895da8ce7121b77aabb910c408bd9ceebff28bc04c7a1515a7
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 perp proved {'has_hidden_twins': False, 'least_twin': None}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 derive proved {'status': 'derived', 'tree_change_cost': 4}
+7 reuse proved {'status': 'reusable'}
+8 compile proved {'expected_classes': 2, 'is_reversible': True, 'num_classes': 2}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 30880e4179e030ffb7f807e955ec7aeb344779e6a0ccae2f9b0c7d5fb43c47ea
+'Cert_Orbit.modelD_valid' depends on axioms: [propext]
+'Cert_Orbit.j_0_force_checked' depends on axioms: [propext]
+'Cert_Orbit.j_1_force_checked' depends on axioms: [propext]
+'Cert_Orbit.j_2_force_checked' depends on axioms: [propext]
+'Cert_Orbit.j_3_force_checked' depends on axioms: [propext]
+'Cert_Orbit.j_4_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Orbit.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Orbit.j_6_derive_proved' depends on axioms: [propext]
+'Cert_Orbit.j_7_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Orbit.j_8_compile_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 4ef39ab860fb6e46b65987aff41609ab30241163b61787842ab5338c523f3d4d
+Cut.obl 5d5b9ac93a56609c0be264a46acb0d31e6c8def5245b0da5c22547bf47a62c63
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 4, 'status': 'forced', 'value': False}
+3 covers proved {'attained_classes': 16, 'status': 'determined'}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 5], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 870adac18f8be6f61925a2bcc39a96b384b0a341f4c8b380793596b84ff3c77d
+'Cert_Cut.j_0_force_checked' depends on axioms: [propext]
+'Cert_Cut.j_1_force_checked' depends on axioms: [propext]
+'Cert_Cut.j_2_force_checked' depends on axioms: [propext]
+'Cert_Cut.j_3_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Cut.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Cut.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 6e57fbecd5d271750c65730acf3a06682c02c74febe5593ab2a137747b856d87
+Gate.obl 87989aec1dc2d97e6837b727c2e9e4d76972b2197e682321335afcd1eca45370
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers refuted {'answers': [0, 1], 'collision': [10, 14], 'shared_record': 5, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [7, 14], 'shared_record': 3, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [8, 10], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+7 derive proved {'status': 'derived', 'tree_change_cost': 3}
+8 derive proved {'status': 'derived', 'tree_change_cost': 1}
+9 perp proved {'has_hidden_twins': False, 'least_twin': None}
+10 positive judgments and 10 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 708d084a6da45734a586160c75921d9581d37d63470a5d2bf3b3f1180eaf3389
+'Cert_Gate.j_0_force_checked' depends on axioms: [propext]
+'Cert_Gate.j_1_force_checked' depends on axioms: [propext]
+'Cert_Gate.j_2_force_checked' depends on axioms: [propext]
+'Cert_Gate.j_3_force_checked' depends on axioms: [propext]
+'Cert_Gate.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Gate.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Gate.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Gate.j_7_derive_proved' depends on axioms: [propext]
+'Cert_Gate.j_8_derive_proved' depends on axioms: [propext]
+'Cert_Gate.j_9_perp_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copy without unused import, exit 0 1c89cd5e2bfac29795e3375b5cd1cf3a8f3a1f1a2cbcc116aa5465becba43a89
+Copies 1 raw atoms 4382 mass 150528 matching b69e3d999544d48bc18b202231842afa1ebbffd2150b0ee0c89b5ee078fea5bb
+Averaged lag-two disagreement versus independent draw 2/147 given one-step independence
+Copies 13 raw atoms 56966 mass 1956864 matching b31511e6408b1c9b9683607670367b896fbfaeae2c3dcdecb4b1965411758f74
+Averaged lag-two disagreement versus independent draw 2/147 given one-step independence
+Copies 1 bin A point classes [2, 10, 15, 17]
+restored [1, 7, 10] 4 6 (0, 1, 2, 3, 4, 7)
+running [1, 7, 12, 17] 6 8 (0, 2, 7, 3, 4, 2, 7, 3)
+Copies 1 bin B point classes [2, 14, 18, 19]
+restored [1, 8, 14] 4 6 (0, 2, 3, 4, 6, 7)
+running [1, 8, 18, 19] 5 9 (0, 2, 3, 2, 6, 7, 2, 3, 2)
+Copies 13 bin A point classes [2, 5]
+restored [1, 4, 5] 3 3 (0, 1, 2)
+running [1, 4, 5] 3 3 (0, 1, 2)
+Bridge words length 1 checked 5 P-sensitive [] largest L1 0
+Bridge words length 2 checked 25 P-sensitive [] largest L1 0
+Bridge words length 3 checked 125 P-sensitive [] largest L1 0
+Bridge words length 4 checked 625 P-sensitive ['4124', '4214'] largest L1 8
+Two independent words, same gate law. Paired probe TV 1/2832334848
+Two independent words, fresh gate law. Probe TV 0
+PASS

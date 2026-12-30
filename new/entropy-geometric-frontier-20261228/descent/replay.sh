@@ -9,7 +9,7 @@ lean --version
 build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/descent.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-for file in Grid; do
+for file in Grid Shared Signs; do
   m=${file##*/}
   cp "$here/$file.lean" .
   sha256sum "$m.lean"

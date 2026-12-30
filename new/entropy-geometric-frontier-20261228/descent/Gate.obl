@@ -1,0 +1,25 @@
+# First gate g, remote gate h, remote reach t, initial sign bit n.
+model Gate { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read g = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read h = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read t = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read n = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read zero = other(one,one)
+read start = other(n,g)
+read remote = change(start,t)
+read remoteMove = change(remote,h)
+read endBit = other(remote,remoteMove)
+read reached = change(other(n,one),remote)
+read both = change(other(n,one),remoteMove)
+read again = other(start,g)
+prove force(zero,0,other(again,n),0)
+prove force(zero,0,other(reached,change(other(n,one),change(g,t))),0)
+prove force(zero,0,other(both,change(reached,h)),0)
+prove force(t,0,both,0)
+refute covers([n,start,remote],both)
+refute covers([start,remote,endBit],both)
+refute covers([n,start],reached)
+prove derive([n,remote,endBit],both)
+prove derive([n,start],g)
+prove perp([n,start,t,h])

@@ -7,3 +7,21 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o G
 'Grid.pell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Grid.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+658abf0a056b17c243b25d8abaec7d8b788d009bf7010a1ae0dcfb48c5d96790  Shared.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Shared.olean Shared.lean
+'Shared.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.stepUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+2f8483230ec45d5c3657c04cfea27ef2c44f8b669df6149a28134949b772d97c  Signs.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Signs.olean Signs.lean
+'Signs.latent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.first_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signs.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
