@@ -674,6 +674,8 @@ Billy, Dec 30: "keep going". Step 184.
 3. *Nothing about adding was asked.* That things add by twos comes out.
 4. *Stripped:* without "new" a made thing is nothing, or repeats a maker. Without "nothing is other to itself", "either" would do. Without "what a is to b, b is to a", "unless both are" would do.
 
+5. *The one reading it rests on:* what `[u, v]` is to w looks at nothing but what u and v are to w. That is "only those", for three things.
+
 **Outcome.** Force. D2 and F8 of the register are not choices, given F2 and decisions 2 to 4.
 
 ---
