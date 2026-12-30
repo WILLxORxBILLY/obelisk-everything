@@ -10,7 +10,8 @@ where S is the start. D is the group of the steps d: whole numbers for a row, pa
 1. `reach`: the exact law for the reach in two directions f and g, that is, the sum of A d · f d · g d.
 2. `same_shape`: at every depth that reach is one number times the start's, the same number for all directions.
 3. `round`: on the net of k dimensions made of straight steps the reach is alike in every direction, slanting ones too: it depends on the length of the direction only, by the rule of Pythagoras.
-4. `doubles`: the mean square of the reach at least doubles from one beat to the next. -/
+4. `doubles`: the mean square of the reach at least doubles from one beat to the next.
+5 to 7. `gap`, `same_wave`, `square_law`: what waves over the net see of the counts (step 158). -/
 open AddMonoidAlgebra Finsupp
 namespace RoundByCounting
 set_option linter.unusedSectionVars false
@@ -120,8 +121,37 @@ theorem cube_reach (u v : Fin k → ℝ) : mom (fun d => along u d * along v d) 
 theorem round (n : ℕ) : ∃ c : ℝ, ∀ u : Fin k → ℝ, mom (fun d => along u d * along u d) (upTo (cube k) n) = c * ∑ i, u i ^ 2 := by
   obtain ⟨c, hc⟩ := same_shape (S := cube k) cube_turn n
   exact ⟨2 * c, fun u => by rw [hc, cube_reach, show ∑ i, u i * u i = ∑ i, u i ^ 2 from Finset.sum_congr rfl fun i _ => (sq _).symm]; ring⟩
+/-! ## Waves (CHAIN step 158)
+A wave w over the net turns each count into one number and turns "one walk after another" into times: it is a ring map. The longest wave just adds up all counts. -/
+section Waves
+variable {R : Type*} [CommRing R] [Algebra ℝ R]
+/-- one depth more, seen by a wave: the start, and twice the square, less twice what came back to its own place -/
+theorem wave_next (w : AddMonoidAlgebra ℝ D →ₐ[ℝ] R) (S A : AddMonoidAlgebra ℝ D) : w (next S A) = w S + 2 * w A ^ 2 - 2 * algebraMap ℝ R ((A * A) 0) := by
+  have h : pt (0 : D) ((A * A) 0) = algebraMap ℝ (AddMonoidAlgebra ℝ D) ((A * A) 0) := by
+    rw [AddMonoidAlgebra.coe_algebraMap]; rfl
+  unfold next; rw [map_add, map_smul, map_sub, map_mul, h, AlgHom.commutes, two_smul]; ring
+/-- **5. Between two waves what came back drops out:** the gap grows by a law of its own -/
+theorem gap (v w : AddMonoidAlgebra ℝ D →ₐ[ℝ] R) (S A : AddMonoidAlgebra ℝ D) : v (next S A) - w (next S A) = (v S - w S) + 2 * (v A - w A) * (v A + w A) := by
+  rw [wave_next, wave_next]; ring
+/-- **6. A wave is told only by what it makes of the start.** Two waves that agree on the start agree on all that is made, at every depth. -/
+theorem same_wave (v w : AddMonoidAlgebra ℝ D →ₐ[ℝ] R) {S : AddMonoidAlgebra ℝ D} (h : v S = w S) : ∀ n, v (upTo S n) = w (upTo S n)
+  | 0 => h
+  | n + 1 => by show v (next S _) = w (next S _); rw [wave_next, wave_next, h, same_wave v w h n]
+end Waves
+/-- **7. The square law.** Count everything that can be made, a start item with weight t and a thing with the product of the weights of its start items (step 130). The counts P obey
+P = t S + 2 P · P, but for what comes back to its own place, C. Let B be any algebra in which such counts can be added up and put one after another, and v, w two waves on it. With e = 1 − 4 P:
+the square of e for v is that for w, and 8 t times the difference of the start. -/
+theorem square_law {B R : Type*} [CommRing B] [Algebra ℝ B] [CommRing R] [Algebra ℝ R] (P S : B) (t C : ℝ) (h : P = t • S + (2 : ℝ) • (P * P - algebraMap ℝ B C)) (v w : B →ₐ[ℝ] R) :
+    (1 - 4 * v P) ^ 2 = (1 - 4 * w P) ^ 2 + 8 * algebraMap ℝ R t * (w S - v S) := by
+  have k : ∀ u : B →ₐ[ℝ] R, u P = algebraMap ℝ R t * u S + 2 * (u P * u P - algebraMap ℝ R C) := fun u => by
+    conv_lhs => rw [h]
+    rw [map_add, map_smul, map_smul, map_sub, map_mul, AlgHom.commutes, Algebra.smul_def, two_smul]; ring
+  linear_combination (-8) * k v + 8 * k w
 end RoundByCounting
 #print axioms RoundByCounting.reach
 #print axioms RoundByCounting.same_shape
 #print axioms RoundByCounting.round
 #print axioms RoundByCounting.doubles
+#print axioms RoundByCounting.gap
+#print axioms RoundByCounting.same_wave
+#print axioms RoundByCounting.square_law
