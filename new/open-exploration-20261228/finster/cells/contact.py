@@ -56,6 +56,7 @@ class Jet:
         res.rem+=abs(b)*u**(K+1)/(1-u)
         return res*root
 def jet(x): return x if isinstance(x,Jet) else Jet(x)
+def shift(fn):return B(json.loads(Path(fn).read_text()).get("shift","0"))
 def read(fn):
     from math import comb
     for n,(fs,coef) in json.loads(Path(fn).read_text())['K'].items():
@@ -77,6 +78,7 @@ def truncate(d):
                sum(abs(v)*H**sum(i) for i,v in d.items() if sum(i)>K))
 def build(fn):
     coeff=dict(read(fn))
+    eps=shift(fn)
     A,Bb,C,D,E,F,G,R=[truncate(coeff[n]) for n in 'ABCDEFGR']
     y=[Jet({j:B(1)}) for j in unit]
     def side(a,x,d):
@@ -89,7 +91,7 @@ def build(fn):
     r=q.root(B(1)/64,.25,W/2)*z.root(B(1)/64,.25,W/2)
     # Poles of the all-equal absolute spectrum
     def low(s):
-        return r*r*(2-10*D-6*E)-s*4*r*r*r*(5*A+5*Bb+C)-F*(4*s*r-w*v)-G
+        return r*r*(2+16*eps-10*D-6*E)-s*4*r*r*r*(5*A+5*Bb+C)-F*(4*s*r-w*v)-G
     u=(1+w*w)*(1+v*v)
     S=u.root(B(9)/4,.5,B(3)/2)
     T=m*b+n*c
@@ -101,7 +103,7 @@ def build(fn):
     print('P2 >',float(den))
     g=A-Bb+C
     t=g*(m*b-n*c)
-    high=(.875-D)*u-A*u*S-F*(S-w*v)-G-P*(u*.25+T)-g*T*S*.5-t*t*(1/(4*den))
+    high=(.875+eps-D)*u-A*u*S-F*(S-w*v)-G-P*(u*.25+T)-g*T*S*.5-t*t*(1/(4*den))
     assert R.c[ZERO]>sum(R.l[1:])+R.rem
     print('R lower',R.c[ZERO]-sum(R.l[1:])-R.rem)
     for name,f in [('same',high),('other',low(1)),('opp',low(-1))]:

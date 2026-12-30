@@ -348,3 +348,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 77 · Recover the extra two-pair observable
 
 [The six frames](finster/frames/README.md). Native F18 gives the graph action and an extra 5/8 eigenvalue. Exact Beal selection leaves bias in a sharp interval for every cap. [Lean dual inequalities](finster/frames/Modes.lean) · [Counts and entropy optima](finster/frames/bridge.log). At squared radius one this yields a family of constrained minimizers with $T=1/15+\lambda^2/120$. At squared radius two resampling increases both S and T. A common transport changes neither. The arbitrary-m support problem is unchanged.
+
+## 78 · Move the supporting multiplier
+
+[A new kernel perturbation](finster/interval/README.md) fixes both null spaces, matches all three values and first derivatives, and passes both exact and directed tests at $1/8\pm10^{-6}$ within the .01 neighborhood. This gives a quantitative penalty for size deviation and a conditional transfer theorem for any strict exterior margin. [Checks](finster/interval/replay.log) · [Lean scalar implication](finster/interval/Stability.lean).

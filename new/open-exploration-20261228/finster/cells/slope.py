@@ -5,6 +5,7 @@ def cover(a,b,n):
     for i in range(n):
         yield (a+(b-a)*i/n).union(a+(b-a)*(i+1)/n)
 def prove(fn):
+    eps=shift(fn)
     coeff=[truncate(p) for n,p in sorted(read(fn))]
     for splits in [1,2,3,4,6]:
         grid=list(product(cover(-H,H,splits),cover(B(0),H,splits),cover(-H,H,splits)))
@@ -38,7 +39,7 @@ def prove(fn):
                         and P>abs(g)*S and 4*rho+abs(g)*top/P<B('1.35')):
                     return 1
                 def free(t):
-                    return ((B('1.75')-2*D-h/2)*t+(M*3/4-3*s*A)*t*t
+                    return ((B('1.75')+2*eps-2*D-h/2)*t+(M*3/4-3*s*A)*t*t
                           -s*F+(M-g/2)*T-M*(g*(top-bot)/(2*(h-M*t)))**2)
                 if s>0:
                     for t in cover(B('1.35'),B('1.52'),12):
@@ -46,7 +47,7 @@ def prove(fn):
                 for t in cover(4*lower.lower(),B('.65'),24):
                     if not free(t)>0:return 3
                     e=2*r*t-3*r*r+z/(r*r)
-                    grad=(B('1.75')-2*D)*t-3*s*A*t*t-s*F+M*e-2*r*(h-M*t)-g*r*r
+                    grad=(B('1.75')+2*eps-2*D)*t-3*s*A*t*t-s*F+M*e-2*r*(h-M*t)-g*r*r
                     if not grad>0:return 4
         for i,u in enumerate(grid):
             bad=next((k for v in grid[i:] if (k:=check(u,v))),0)

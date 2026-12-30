@@ -43,3 +43,7 @@ The tree is ebe5b9bf78bdc7cc93e3d3c4a57bc89f3f9db912. The manifest SHA-256 is fe
 [Stars, selectors and predictive records](frames/README.md). The six maximal five-profile frames on two pairs are the stars of the complete graph on six vertices. Every F18 actor acts as an edge transposition or identity. The exact conditional Beal law fixes two nonconstant spectral moments. A third one controls the variational budget after randomization, and its **sharp range** under the original cap is $[50/203,4/13]$. The selector minimizing Shannon entropy, the one minimizing expected requests, and the one closest to a uniform frame are all different.
 
 At squared radius one this family gives global minimizers at their own budgets. At squared radius two every positive chance of a request worsens both action and size if a new frame is sampled per point. A common transport of the entire configuration preserves both. The uniform actor law, the decision to randomize, the causal action and the size bound are all additional inputs. The [general selector support problem](../beal/Memory.md) remains open.
+
+## The multiplier can move
+
+[Two-sided perturbation](interval/README.md). Within the same .01 neighborhood, the unique minimizer survives throughout $[0.124999,0.125001]$. At the center the action gap controls $10^{-6}|T-9/80|$ in addition to the spectral penalty. The formula also shows why a single strict outer estimate at $1/8$ would certify a genuine interval on the full space.

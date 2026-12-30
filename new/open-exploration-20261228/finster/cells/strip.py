@@ -28,7 +28,7 @@ def check(fn):
         assert lo(2*A-Y)>0
         penalty=norm(g*(m*b-n*c))**2/(4*pmin)+2*H*H*norm(R)
         u3=M*.25-s*A
-        u2=.875-D-h*.25
+        u2=.875+shift(fn)-D-h*.25
         u1=(M-g*.5)*T-s*F
         u0=F*w*v-G-h*T
         def L(a):return ((u3*a+u2)*a+u1)*a+u0

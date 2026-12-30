@@ -386,7 +386,7 @@ class Jet:
     __rmul__ = __mul__
 
 
-def contact(tables, axis):
+def contact(tables, axis, shift=Q(0)):
     # The right side is fixed at a word. Exchange symmetry gives the
     # three remaining derivatives. R vanishes on this whole slice.
     w, xi, d = [Jet(x, ONE if axis == i else ZERO) for i, x in enumerate([W, ZERO, ZERO])]
@@ -409,9 +409,9 @@ def contact(tables, axis):
     ]:
         inv = dict(A=sign*(S**3-2*S*p2+p3), B=sign*(S*p2-p3), C=sign*p3,
                    D=S**2-p2, E=p2, F=sign*S-w*W, G=1)
-        L = Q(7, 8)*S**2 - 2*p2
+        L = (Q(7, 8)+shift)*S**2 - 2*p2
         K = sum(c[k]*v for k, v in inv.items())
-        assert K == L and L.x*64 == Radical(target)
+        assert K == L and L.x*64 == Radical(target+shift*(144 if name=="same" else 16))
 
 
 def word_pairs(tables, short=False):
