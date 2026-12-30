@@ -146,6 +146,26 @@ FreeCompare.swap02 ::
 FreeCompare.swap_zero :: 
 FreeCompare.wire21 :: 
 FusionTie.tie_lets_and_survive :: 
+Inevitability.allL_nodup :: 
+Inevitability.count_all :: 
+Inevitability.count_classes :: 
+Inevitability.count_false :: 
+Inevitability.count_rg1 :: 
+Inevitability.count_step :: 
+Inevitability.exists_rg :: 
+Inevitability.lab_inj :: a ≠ b ;; ObeliskChain.Inevitability.lab a b x = ObeliskChain.Inevitability.lab a b y
+Inevitability.map_replicate_eq :: 
+Inevitability.mem_allL :: 
+Inevitability.one_per_class :: 
+Inevitability.rg1_allzero :: ∀ (x : Fin 3), x ∈ t → x = 0
+Inevitability.rg1_zeros :: ObeliskChain.Inevitability.rg 1 l = true
+Inevitability.rg1_zeros_inv :: ObeliskChain.Inevitability.rg 1 (List.replicate j 0 ++ l) = true
+Inevitability.rg_big :: 2 ≤ m
+Inevitability.shorter_eq :: 
+Inevitability.split :: 
+Inevitability.tail_mem :: a :: l ∈ L.flatMap fun l => [0 :: l, 1 :: l, 2 :: l]
+Inevitability.ten_inputs :: 
+Inevitability.unique_rg :: ∀ (x y : Fin 3), σ x = σ y → x = y ;; ObeliskChain.Inevitability.rg 0 l = true ;; ObeliskChain.Inevitability.rg 0 (List.map σ l) = true
 Interaction.free_is_silent :: φ.cost = 0
 Interaction.inter_additive :: ObeliskChain.Interaction.D1 φ
 Interaction.inter_empty :: 
