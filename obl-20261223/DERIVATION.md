@@ -16,7 +16,7 @@ Not all of this text has the same root. This table says which part has what.
 | 7, 9, 13 to 18 | The signed records of Dec 12 and the balanced turn of Dec 21; the cone, the cell and the point A of `Primitives.lean`. Since Dec 28: distance between states inside the cone (up to scale) is a theorem of the cone's form, kept by turns and evidence that are not forced, with the triangle inequality (`checks/Distance.lean`); the region of a record of any size (same file); a state is other to its own copy exactly when it is not forced (Obl.lean's `gap_is_self_otherness` with `forced_iff`; two cases in .obl, `obl/54-Copy`); step 9 through a record of any size (`checks/RecordTurn.lean`); step 16's count of arrangements (`checks/Arrangements.lean`) | |
 | 10, 11 | F21 and F22; sovereignty as in the Dec 8 Lean core | |
 | 12 | F16, F20 to F22. If the next act is a function of the trace, the state of F22 fixes it, and the states of F22 are the least machine that does it (Obl.lean's `present_is_enough`, `least_state`; `checks/Next.lean` builds that machine) | That the next act is a function of the trace at all: the register's A2. And the need that picks the act (F12; `obl/README.md`, "Which port next") |
-| 19 to 28 | Only `word`, on more than one site. Since Dec 26 these are theorems about counts or charges: the amounts of one pair of inputs, and the cone (`obl/43-Amounts`, `checks/Amounts.lean`); what each of two sides sees alone, and the one shared i that makes the rest knowable (`obl/44-TwoSides`); the link, both gaps, the sphere and the third axis of steps 19, 20, 21 and 25 (`obl/45-Meeting`, `checks/Meeting.lean`); the three-way number, the floor, the triangle and the agreed unit of steps 21 and 25 (`obl/46-Three`, `checks/Three.lean`); the port, links composing and crossing of steps 22 and 23, and the group law of step 28 for any number of sides (`obl/47-Compose`, `checks/Port.lean`, `checks/Groups.lean`, `checks/GroupsAll.lean`); the axis counts of steps 25 and 26 for charges, from `change` and the Arf invariant (`obl/48-Axes`, `checks/Axes.lean`, `checks/AxisCount.lean` for every number of wires, `checks/axes_checks.py`). The mixed half of step 26 is proved in Lean, without Hurwitz's theorem (`checks/MixedFrames.lean`, `checks/mixed_checks.py`). The one i of `word` is a theorem inside every group of i-wires. For all sites it is one supplied group, which one launch keeps but does not make, and which two launches join by one meeting, as N − 1 sign bits of wiring or junction state once N launches are joined (`obl/49-SharedI`, `checks/GroupsAll.lean`, `checks/shared_i_checks.py`, `checks/launch_checks.py`, `checks/two_launches_checks.py`, `checks/record_meeting_checks.py`). Since Dec 28 also: the true pair share is the square of the least link side 3 can leave (`checks/LeastLink.lean`) | **Most of it.** The table of amounts for two sides at once, the meeting question, the sphere, the frames, the groups. This is known mathematics of quantum states, worked out again here. The names are mine |
+| 19 to 28 | Only `word`, on more than one site. Since Dec 26 these are theorems about counts or charges: the amounts of one pair of inputs, and the cone (`obl/43-Amounts`, `checks/Amounts.lean`); what each of two sides sees alone, and the one shared i that makes the rest knowable (`obl/44-TwoSides`); the link, both gaps, the sphere and the third axis of steps 19, 20, 21 and 25 (`obl/45-Meeting`, `checks/Meeting.lean`); the three-way number, the floor, the triangle and the agreed unit of steps 21 and 25 (`obl/46-Three`, `checks/Three.lean`); the port, links composing and crossing of steps 22 and 23, and the group law of step 28 for any number of sides (`obl/47-Compose`, `checks/Port.lean`, `checks/Groups.lean`, `checks/GroupsAll.lean`); the axis counts of steps 25 and 26 for charges, from `change` and the Arf invariant (`obl/48-Axes`, `checks/Axes.lean`, `checks/AxisCount.lean` for every number of wires, `checks/axes_checks.py`). The mixed half of step 26 is proved in Lean, without Hurwitz's theorem (`checks/MixedFrames.lean`, `checks/mixed_checks.py`). The one i of `word` is a theorem inside every group of i-wires. For all sites it is one supplied group, which one launch keeps but does not make, and which two launches join by one meeting, as N − 1 sign bits of wiring or junction state once N launches are joined (`obl/49-SharedI`, `checks/GroupsAll.lean`, `checks/shared_i_checks.py`, `checks/launch_checks.py`, `checks/two_launches_checks.py`, `checks/record_meeting_checks.py`). Since Dec 28 also: the true pair share is the square of the least link side 3 can leave (`checks/LeastLink.lean`) | Audited Dec 30 (`checks/ManySides.lean`): every result named in steps 19 to 28 is a Lean theorem, for any amounts, and for any number of sides or wires where the text says so. Three were checked only by number and are now proved: the port of any number of wires (step 22), the sphere on four wires (step 25), leaving one by one (step 27). Left: the readings (sovereign, private, no common clock; step 24 is read from steps 20 to 23, not proved); the names (link, three-way number, unit, hand, group); the count of unlinking directions when `T ≥ 0` (one quadratic, step 21); that the short record and the full table agree along a run of steps (each step is proved, the run is walked, step 28); and the frames found by search (step 26). Adjacent, named only to place it: this is known mathematics of real two-answer states. The link is the concurrence, T is Cayley's hyperdeterminant (the three-tangle), the sphere is Bloch's, step 23 is teleportation and entanglement swapping, `no_copy` is no-cloning, the four-wire sphere is the eight-square identity, and the stop at four wires matches Hurwitz's theorem |
 | 29 | "Two meet through a shared port"; `line`, `compose`. Since Dec 28, when the state is a pairing, from step 31's law, for the states that force the fusion of all ends (`obl/50-Pairing`, `checks/Pairing.lean`) | How the other full states, with half their charges on an odd number of ends, read as ports. Proved: each is one question (the fusion of all ends) away from the pairing kind; a full state of questions of the other kind is fixed by its even half; and over each full state of questions of the pairing kind there are exactly 2^(N−1) full states of questions of the other kind, one for each half [`checks/Pairing.lean`: `two_kinds`, `ask_allEnds`, `pairing_kind`, `other_kind_by_even`; `checks/Halves.lean`: `every_half_extends`, `other_kind_reading`, `other_kind_count`] |
 | 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`). Since Dec 28 the law itself is derived: it is what asking does to a table of amounts, from the sign rules of `word` (`checks/Law.lean`) | |
@@ -350,6 +350,8 @@ T is `m² - 4·link₀·link₁`, which tells how many directions make this zero
 - `T = 0`: one direction does, or all do.
 - `T < 0`: none does. [`cannot_unlink`] This is for the two axes X and Z only. Step 25 adds the third axis, and then one always does.
 
+(The count for `T ≥ 0` is the algebra of one quadratic, and is not written in Lean. That a real question reaches the least link when `T ≥ 0` is [`reach_real`], step 25.)
+
 **The triangle.** `gap₃ ≤ gap₁ + gap₂`. [`two_plus_two`] So the three gaps are the squared sides of a triangle with no angle past a right angle. The angle at side 3 is a right angle exactly when sides 1 and 2 are left unlinked, whatever side 3 asks. [`right_angle_iff`] **Right angle means nothing between them, here too.**
 
 **A state made of `change`.** T can be below zero. Then the pair parts add up to more than the gap: they overlap. Step 25 settles this. Take equal amounts, and let the sign be the `change` of every pair:
@@ -365,7 +367,7 @@ A port holds one answer. Put a free answer on it.
 - One more wire joins by one more `other`. [`wire_joins`]
 - One wire asks X: the rest are still one port. For one of the two replies, it has a mark on one wire. [`ask_X_keeps_port`, `ask_X_other_reply`]
 - One wire asks Z: the port ends, and every other wire is forced to the same answer. [`ask_Z_ends_port`]
-- With three wires or more, any two of them always agree, and still hold no link. (Counted for 3 to 8 wires.)
+- With three wires or more, any two of them always agree, and still hold no link. With two, they are the shared state of step 19, linked. [`two_of_port`, for any number of wires]
 
 So a port gives plain agreement to any two, and holds the rest in all of them together. **What a wire asks decides if the port lives.**
 
@@ -465,7 +467,7 @@ The shares add up to the gap in both rows, and none is below zero. [`shared_out`
 | 3 | 5 | 3 squares |
 | 4 | 9 | 7 squares |
 
-Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires, and the counts: `third_axis_checks.py`, exact.) So "the third axis" is what one partner wire gives. More partners give more axes, and up to four wires the gap is their squares added up. Step 26 shows that this stops there.
+Each time, the squares of the leans add up exactly to t². (Two wires: `sphere`. Three wires: [`five_axes`]. Four wires: [`sphere4`], the nine axes from their charges. The counts, for every number of wires: [`axis_count`].) So "the third axis" is what one partner wire gives. More partners give more axes, and up to four wires the gap is their squares added up. Step 26 shows that this stops there.
 
 ## 26. Where the sphere stops
 
@@ -485,7 +487,7 @@ Suppose the swaps of the added axes cancel. Then only marks are left, and marks 
 - More partner wires still have those five patterns.
 - With one, two or three partner wires, the sets of patterns that cancel have 3, 4 or 7 members. With X that is 4, 5 or 8 questions: 6, 10 or 28 pairs. All are even, so nothing stops it, and step 25 has the frames.
 
-So the full frame ends at exactly four wires. (`stop_checks.py` solves the conditions for 1 to 8 wires and agrees.)
+So the full frame ends at exactly four wires. (Proved for every number of wires: four wires have one [`sphere4`], and from five wires on there is none, for charges and mixed axes alike [`no_full_frame`]. `stop_checks.py` solves the conditions for 1 to 8 wires and agrees.)
 
 **Mixed axes do not help.** The proof above is for axes that are charges. An axis can also be a mix of charges with amounts. Let `N = 2ⁿ⁻¹` be the number of cases of the partners. A full frame then gives `N - 1` quarter turns on the partners, all other to each other. Multiply them in every way. Half of the products, `2ᴺ⁻²`, must be independent of each other, and there is room for only `N²`.
 
@@ -498,7 +500,7 @@ So the full frame ends at exactly four wires. (`stop_checks.py` solves the condi
 
 **What stops, and what does not.**
 
-- The number of axes does not stop. The most found for 5, 6, 7 and 8 wires is 10, 11, 13 and 17. A full frame would need 17, 33, 65 and 129.
+- The number of axes does not stop. The most there can be for 5, 6, 7 and 8 wires is 10, 11, 13 and 17 [`axis_count`], and sets that large, X and Z among them, are found. A full frame would need 17, 33, 65 and 129.
 - Links do not stop. One side can be linked with any number of others, and its gap is still the sum of its squared links (step 21).
 - For any one state, one third axis is always enough, with any number of others. [`one_axis_per_state`] Two answers can use up only one quarter turn's worth of partner.
 - What stops is **one frame for all states**. From five wires on, whatever frame is held, some state has an open part that the frame misses. If the axes are charges, some state is not seen by the frame at all. With five wires and the ten axes found, seven patterns are unseen.
@@ -541,7 +543,7 @@ This corrects a stronger claim at the end of step 26. The state does not always 
 
 **A third joins.** Sides 1 and 3 have a full link. Side 2 stands alone. Sides 1 and 2 ask the meeting question. Now no two have a pair link of their own, and everything is three-way: one unit, agreed by all. [`a_third_joins`]
 
-**One leaves.** In that state, side 3 asks itself, along any direction. The other two are left with a full link, whatever the direction. [`one_leaves`] With more sides, they can leave one by one, and every two that remain still agree fully. (Checked by exact count for 3 to 7 sides, in `step_checks.py`.)
+**One leaves.** In that state, side 3 asks itself, along any direction. The other two are left with a full link, whatever the direction. [`one_leaves`] With more sides, they can leave one by one, and every two that remain still agree fully. [`leave_one_by_one`, for any number of sides, leaving at any places, each along any direction]
 
 So the agreed unit is a group that others can join and leave by their own questions. The plain port of step 22 is not like that: one wire that asks Z ends it for all.
 
@@ -586,7 +588,7 @@ Now there is any number of sides. Each step is one of the two kinds of step 27: 
 
 **How a group moves with no one directing it.** Each side makes its own steps, in its own order. Each step reads only the numbers of the groups it touches. Everything else stands still. The whole state is one number for each group and one hand for each side. The full table for n sides has `2ⁿ` amounts, and it is not needed.
 
-That is the Markovian state of the whole, written short. (`group_checks.py` walks 840 random steps with 2 to 6 sides, and keeps the full table beside the short record. They agree after every step.)
+That is the Markovian state of the whole, written short. (Each line of the law is proved for groups of any size, in `checks/GroupsAll.lean`. That the short record and the full table agree along a whole run of steps is checked, not proved: `group_checks.py` walks 840 random steps with 2 to 6 sides, and keeps the full table beside the short record. They agree after every step.)
 
 **How far this goes.** The law covers the two kinds of question of step 27. From any start, once every side has asked itself one time, every side is a group of one, and the law holds from then on. Other joint questions, such as `X₁X₂` alone, and the port of step 22, can lead outside it. Step 31 has the law for those too.
 
@@ -903,19 +905,16 @@ In short:
 
 ## Not done here
 
-- Step 31 in Lean for the full table of amounts itself. The law for charges, and the algebra for mixes, are in Lean. That the table follows them is checked by exact count.
 - The two fields for more than one pair at once.
 - The fusion 2-category that the record aims at.
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.
 - The parts that have no .obl words yet (see `obl/README.md`).
 - When a step touches one thing and when it touches all. The `turn` of .obl acts on one target. `obl/7-Pass.obl` has both cases.
-- The count of ports in step 32 is proved for one port at a time. That the total never depends on the order is checked by count.
 - The turn that stays tied to the spent ports when Y is asked (step 29).
-- A proof that 10, 11, 13 and 17 axes are the most for 5 to 8 wires. They are the most found.
-- The mixed-axes part of step 26, in Lean.
-- The proof that the true pair share is the least that side 3 can leave.
 - "Port" in step 22 means one answer on many wires. How that comes from the ports of step 29 is not shown.
 - Whether the amounts in the table of step 23 are the least that will do.
 - A full sharing law for four or more sides. Step 21 gives the total for any number, and the exact split for three.
+- That the short record of step 28 and the full table agree along a whole run of steps. Each step is proved for groups of any size; the run is walked (`group_checks.py`).
+- The count of directions of side 3 that unlink the other two when T ≥ 0 (step 21): one quadratic, not written in Lean.
 - More than one pair of charges on one side, except where a theorem says any size (steps 6 and 12).
 - The general count of steps 13 to 18 for many questions at once.

@@ -585,6 +585,16 @@ Step 12 assumed that the state fixes the next act ("`put` is a function of S"); 
 
 This moves the assumption; it does not remove it. That the act is a function of the trace at all is A2. What the register leaves to a formulation (F12) is the need that picks the act: "Which port next" above shows that the need, once given, picks the port.
 
+## Steps 19 to 28, audited
+
+Every result named in steps 19 to 28 of DERIVATION.md is a Lean theorem (`../checks/Obl.lean`, and the files the table lists). They hold for any amounts, and for any number of sides or wires where the text says so. Three claims there were checked only by number. Now they are proved (`../checks/ManySides.lean`, 8 theorems):
+
+- **A port of any number of wires** (`two_of_port`, step 22). With three wires or more, two wires always agree and hold no link: their joint numbers, the rest summed out, are 1 for 00 against 00 and for 11 against 11, and 0 for all else. With two wires they are the shared state, linked. Before, counted for 3 to 8 wires.
+- **The sphere on four wires** (`sphere4`, step 25). The nine questions on four wires that are all other to each other, X and Z among them, are a full frame: the squares of the nine leans add up to the square of the whole, for every state. The nine are given as charges, and Lean checks that they are questions and other to each other (`axes_questions`, `axes_other`). Before, checked on 300 random states. With `axis_count` and `no_full_frame`, step 26 is now proved for every number of wires: a full frame on one to four wires, none from five on, and at most 10, 11, 13 and 17 axes on 5 to 8 wires.
+- **Leaving one by one, for any number of sides** (`leave_one_by_one`, step 27). From the state made of `change`, any number of sides leave, at any places, each asking itself along any direction. On every two that remain, "both together" is still forced, to −1. The reason: the state stays the sign of `change` times a number fixed by the parity of the yes answers (`leave_agreed`), and on every such state "both together" is forced (`agreed_forced`). Before, checked for 3 to 7 sides.
+
+Left in steps 19 to 28, not proved: the readings (sovereign, private, no common clock; step 24 is read from steps 20 to 23); the count of directions that unlink two sides when T ≥ 0 (one quadratic); and that the short record of step 28 and the full table agree along a whole run (each step is proved for any size; the run is walked by `group_checks.py`). Adjacent, named only to place it: this is known mathematics of real two-answer states. The link is the concurrence, T is Cayley's hyperdeterminant, the sphere is Bloch's, step 23 is teleportation and entanglement swapping, `no_copy` is no-cloning, the four-wire sphere is the eight-square identity, and the stop at four wires matches Hurwitz's theorem.
+
 ## What could not be written in .obl
 
 - Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.
