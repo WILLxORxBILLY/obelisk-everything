@@ -70,6 +70,7 @@ The checker also refused two earlier K of mine. Each was too large in one thin s
 - `python3 direct.py 1` does not use K. With Finster's own formulas the ten words give S = 1/80 and T = 9/80 to 12 digits. Eight downhill searches from random universes stopped at 1.06 to 1.18 times the bound, never below it. They did not find the ten words by themselves. [script]
 - A second build with strict arithmetic proved another sample: 5,340 of 5,340 pairs.
 - Step 1 rejects a K in which one number is changed by 10⁻⁹.
+- `python3 rounding.py kernel_all.json` measures the rounding error in `bulk.c` (1 minute). It compares the same cells in double and in 80-bit arithmetic: 18,493 cells, largest difference 6·10⁻¹³. The threshold is 10⁻⁸. The proof loop itself, in 80-bit arithmetic, closed 100 of 100 spread pairs of boxes. [script]
 - The bounds inside the checker were tested against true values: 5,734 boxes for the general bound and 6,872 for the surface bound. No violation. [script]
 - The checker has one shortcut: where the slack grows with S, it checks only the surface S = 4√D. The slope is bounded on the same boxes. [paper + cells]
 - `7_constraint.obl`: S and T of the ten words from counting alone. 22 judgments, 20 `prove` and 2 `refute`. A false claim was rejected. [obl]
@@ -78,7 +79,8 @@ The checker also refused two earlier K of mine. Each was too large in one thin s
 **Not machine-checked:**
 
 - The split into pieces of U(4), the pair inequality of `FOUR.md` and the same-sign lemma of `NINE.md`, as before.
-- The derivation of the curvature bounds in `bulk.c` and `local6.c`, and the rounding error (I estimate 10⁻¹⁰; the threshold is 10⁻⁸).
+- The derivation of the curvature bounds in `bulk.c` and `local6.c`.
+- The rounding error. For the corner values in `bulk.c` the worst case is 6.5·10⁻¹⁰, and the threshold is 10⁻⁸. For the curvature part I only measured it. `local6.c` was not measured; its threshold is 10⁻⁵. (Corrected on 2026-12-30: the first version said 10⁻¹⁰ for all of it. That was too small.)
 - Steps 4 and 7 above, and the step that joins the parts.
 
 Nobody else has checked these. The repository is unchanged.

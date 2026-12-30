@@ -27,6 +27,7 @@ Needs Python 3 with numpy, scipy and mpmath, and gcc. Inside `eleven/`:
 - `python3 allpoints.py kernel_all.json quick`: steps 1 and 2, about 15 seconds.
 - `python3 allpoints.py kernel_all.json`: the whole proof, about 90 minutes on 4 cores. `run_log.txt` is the output of my run.
 - `python3 allfloat.py kernel_all.json` and `python3 direct.py 1`: separate numerical tests.
+- `python3 rounding.py kernel_all.json`: how large the rounding error in the checker is, about 1 minute.
 
 The `.lean` files need Mathlib. The `.obl` files need the Obelisk language program.
 
