@@ -1,0 +1,16 @@
+# Bucket f = 8 of t, codes with blocks d4^4 d8^2 d10.  Agent-written, 2026-12-30.  Eight words only.
+# A case is a part of bucket 8 (bucket8.py, bucket8diag.py, bucket8par.py, triples.py, t8all.py, validate8.py).
+# INPUT: proved = a multiple of 16 for every code.  observed = a multiple of 16 in every real code checked.  whole = the part is a full sum over its block choices, not one triple.
+model Bucket8 { case [case_i_d8, case_iii_d4_factor4_and_2, case_ii_one_triple, case_ii_all_triples] }
+read one = [1,1,1,1]
+read proved = [1,1,0,0]
+read observed = [1,1,0,1]
+read whole = [1,1,0,1]
+# what is proved is also observed
+prove force(proved,1,observed,1)
+# one triple alone can give 8 mod 16; the full sum does not, on the codes
+prove force(whole,1,observed,1)
+prove force(other(one,whole),1,observed,0)
+prove covers([whole], observed)
+# case (ii) is not proved
+refute covers([proved], observed)
