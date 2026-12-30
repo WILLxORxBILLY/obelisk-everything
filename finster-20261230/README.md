@@ -1,8 +1,10 @@
 # Finster's causal action and the ten words
 
-Agent-written, 2026-12-30. Start with `ELEVEN.md`.
+Agent-written, 2026-12-30. Start with `ELEVEN.md`, then `TWELVE.md`.
 
 **Result.** Two cells (ℂ⁴, spin dimension 2), average trace 1, Finster's size T ≤ 9/80. Then the least causal action is exactly 1/80. Only Obelisk's ten words reach it. Several steps are hand proofs, listed at the end of `ELEVEN.md`. Nobody else has checked this.
+
+**Which size bounds.** 9/80 is the only one at which the ten words win. Above it they always lose. See `TWELVE.md`.
 
 ## Reports, in order
 
@@ -15,6 +17,7 @@ Agent-written, 2026-12-30. Start with `ELEVEN.md`.
 | `NINE.md` | 93% for all points; the same-sign lemma | `nine/` |
 | `TEN.md` | 100% for side-by-side points | `ten/` |
 | `ELEVEN.md` | 100% for all points | `eleven/` |
+| `TWELVE.md` | the ten words win at exactly one size bound | `twelve/` |
 
 `ELEVEN.md` still uses three things from the earlier reports: the pair inequality of `FOUR.md`, the same-sign lemma of `NINE.md` and the uniqueness result of `FORCED.md`.
 
@@ -28,6 +31,8 @@ Needs Python 3 with numpy, scipy and mpmath, and gcc. Inside `eleven/`:
 - `python3 allpoints.py kernel_all.json`: the whole proof, about 90 minutes on 4 cores. `run_log.txt` is the output of my run.
 - `python3 allfloat.py kernel_all.json` and `python3 direct.py 1`: separate numerical tests.
 - `python3 rounding.py kernel_all.json`: how large the rounding error in the checker is, about 1 minute.
+
+Inside `twelve/`: `python3 eleventh.py` and `python3 sixteen.py` check the new point and the sixteen points in exact arithmetic (needs sympy).
 
 The `.lean` files need Mathlib. The `.obl` files need the Obelisk language program.
 
