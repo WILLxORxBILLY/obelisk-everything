@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witness atlas · Obelisk</title><style>
+%%CSS%%
+table{border-collapse:separate;border-spacing:3px;width:100%;text-align:center;table-layout:fixed}td,th{padding:5px 1px;font:15px var(--mono);background:#e4e7de}
+th{background:none;font:bold 13px var(--mono);color:var(--muted)}
+td.hot,.hot{background:var(--teal);color:white}td.sel{box-shadow:inset 0 0 0 2px #df733a}
+td.ghost{background:#f7e6db;color:var(--rust)}button.slim{padding:4px 9px}button{touch-action:manipulation}
+.box{margin:12px 0;border:1px solid var(--rule);padding:12px}.small{line-height:1.6}
+.rail{height:20px;background:#e3e5db;margin:5px 0 11px}.rail i{display:block;background:var(--teal);height:100%}
+.rail.orange i{background:#cc6539} .wide{overflow:auto}.wide.zoom img{min-width:1360px}
+#grid{margin-top:10px}.bars{margin:12px 0}.readout{word-break:break-word}#chart{width:100%}
+.full{margin-top:16px} .stats{gap:9px}.stats strong{font-size:32px}.stats div{min-width:65px}
+em{font-style:normal;color:var(--rust);font-weight:bold}.end{margin:18px 0 0}
+@media(max-width:780px){nav button{width:33.33%}nav .num{display:none}td,th{font-size:12px}.stats strong{font-size:26px}
+.stats{gap:5px}.stats span{font-size:12px}.stats div{min-width:66px}.line input{width:120px} .strip label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tri small{font-size:10px}.tri button{font-size:11px}}
+</style></head><body><main><header>%%LOGO%%</header><h1>The witness atlas</h1>
+<nav id="nav" aria-label="Chapters"></nav><section id="page"></section>
+<footer><div class="row">Obelisk · Ordered formulas · Explicit binary lengths<a href="https://github.com/WILLxORxBILLY/obelisk-everything/tree/codex/fork-beal-saturation-24d3d68/new/fork-beal/after/witness">Proofs and verification</a></div></footer></main>
+<script type="application/json" id="src">%%DATA%%</script>
+<script>
+const el=id=>document.getElementById(id), D=JSON.parse(el('src').textContent),F=D.native.fixtures, keys=D.native.cost.all.columns
+const chapters=['Witnesses','Fixings','Rank','Omissions','Mass','Boundary']
+const head=(title,tag,body,warn=false)=>`<div class="row lead"><h2>${title}</h2><span class="badge ${warn?'rust':''}">${tag}</span></div><p class="dek">${body}</p>`
+const stats=o=>'<div class="stats">'+Object.entries(o).map(([x,y])=>`<div><strong>${y}</strong><span>${x}</span></div>`).join('')+'</div>'
+const tb=(hh,cells)=>`<table><thead><tr>${hh.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${cells.map(rr=>'<tr>'+rr.map(c=>Array.isArray(c)?`<td class="${c[1]}">${c[0]}</td>`:`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table>`
+const bar=(name,v,max,orange=false)=>`<div class="row"><span>${name}</span><b class="mono">${v}</b></div><div class="rail ${orange?'orange':''}"><i style="width:${v*100/max}%"></i></div>`
+const choose=(list,k,fn)=>list.map((x,i)=>`<button aria-pressed="${i===k}" onclick="${fn}(${i})">${x}</button>`).join('')
+const seq=n=>Array.from({length:n},(_,i)=>i), fmt=n=>n.toLocaleString('en-US')
+function go(i){location.hash=chapters[i].toLowerCase();render()}
+function render(){
+ let i=Math.max(0,chapters.map(x=>x.toLowerCase()).indexOf(location.hash.slice(1)))
+ el('nav').innerHTML=choose(chapters.map((x,i)=>'<span class="num">0'+(i+1)+'</span>'+x),i,'go')
+ ;[witness,fix,rank,omit,mass,boundary][i]()
+}
+window.onhashchange=render
+el('save').onclick=()=>{let a=document.createElement('a');a.download='witness.json';a.href=URL.createObjectURL(new Blob([el('src').textContent],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+let f=1
+function witness(i=f){
+ f=i;const k=keys[f],a=F[k],z=Math.floor(f/2)
+ el('page').innerHTML=head('Which assignments survive?','Finite · Lean + .obl','The prefix bit x is fixed. Two clauses require z and t to agree. Select a column to see what happens when unit clauses commit one or both suffix bits.')+
+ `<div class="choice strip">${choose(keys,f,'witness')}</div><div class="split"><div>
+ <div class="k">Membership · one column per formula</div>
+ ${tb(['xzt',...keys],D.native.assignments.map((x,j)=>[x.join(''),...keys.map((k,r)=>[F[k].truth[j],(F[k].truth[j]?'hot ':'')+(r==f?'sel':'')])]))}
+ <p class="note">Teal cells are satisfying assignments. F has no extra units. Z fixes z = 0, T fixes t = 1 and D fixes both. The number in each name gives b.</p>
+ <div class="rule"><div class="k">Shared cost on assignment wires</div>
+ ${tb(['Outputs','Products','Width*'],[['F0, F1',1,2],['All eight',3,3]])}
+ <p class="note">Exact products to emit the indicators. *Minimum width for a free decoder at zero products.</p></div></div>
+ <div><div class="k">Selected formula · ${k}</div>
+ <h3>(x = ${i%2}) ∧ (¬z ∨ t) ∧ (z ∨ ¬t)${['',' ∧ ¬z',' ∧ t',' ∧ ¬z ∧ t'][z]}</h3>
+ ${stats({'count':a.count,'parity':a.parity,'mass (+)':a.positive_mass,'signed mass':a.signed_mass})}
+ <div class="plate"><div class="k">${a.encoded_bits} bits · ${a.clauses.length} clauses</div><div class="readout">${a.bits}</div></div>
+ <p>Witnesses &nbsp; <b id="sol" class="mono">${a.solutions.map(s=>s.join('')).join(' / ')||'none'}</b></p>
+ <p class="note">Gamma headers encode variable count, prefix width, clause count plus one, and clause lengths plus one. Each literal uses two index bits and a sign.</p>
+ <div class="rule k">Weights by suffix bit z</div>${tb(['z','Positive','Signed'],[[0,2,1],[1,3,'−1']])}
+ <div class="callout"><b>${a.exists?'Promised.':'Outside the promise.'}</b> ${a.exists?'Every witness has x = '+i%2+'. Both single fixes work separately.':'Each unit alone preserves a witness. No witness meets both.'} F and D both have zero parity and signed mass, yet only F has witnesses.</div>
+ </div></div>`
+}
+let mask=5
+function fix(s=mask){
+ mask=s;const a=D.masks.controls.find(o=>o.d===4&&parseInt(o.mask,2)===s)
+ el('page').innerHTML=head('Where does compatibility fail?','Proved for every d','A unit requires x = 1 and a clause requires at least one of d suffix bits to be 1. Toggle the positions forced to zero in the four-bit example.')+
+ `<div class="strip row"><div class="choice">${seq(4).map(i=>`<button aria-pressed="${!!(s&(8>>i))}" onclick="fix(${s^(8>>i)})">z${i} = 0</button>`).join('')}</div><button onclick="fix(15)">Fix all four</button></div>
+ <div class="split"><div><div class="k">Suffix cube · ${a.completions} witnesses</div>
+ <div class="grid" style="grid-template-columns:repeat(4,1fr)">${seq(16).map(j=>{const b=j.toString(2).padStart(4,'0');return `<button disabled class="${a.suffixes.includes(b)?'in':''}">${b}</button>`}).join('')}</div>
+ <p class="note">The all-zero suffix always fails. Teal marks compatible witnesses. Every proper set of commitments leaves at least one.</p></div>
+ <div>${stats({'fixed':a.distinct,clauses:a.clauses,bits:a.encoded_bits,parity:a.parity})}
+ <div class="plate"><div class="k">Exact input · mask ${a.mask}</div><div class="readout">${a.encoded}</div></div>
+ <p>The exact count for t distinct fixes is 2<sup>d−t</sup> − 1. At d = 4 the last fix changes the count from one to zero.</p>
+ <div class="callout"><b>Open.</b> This rules out inferring joint compatibility from bounded subsets. It leaves the uniform CNF cap open.</div></div></div>
+ <div class="rule row"><h3>Uniform family and encoded sizes</h3><button onclick="el('zoom').classList.toggle('zoom')">Toggle full size</button></div>
+ <div id="zoom" class="wide"><img class="fig" alt="Sizes and complete four-bit fixing matrix" src="data:image/svg+xml;base64,%%UNITS%%"></div>`
+}
+let p=3
+function rank(){
+ el('page').innerHTML=head('The same rank, three different supports','Uniform control · proved','The formulas carry p ordered tautologies encoding an integer i and a final unit fixing x = b. On a pair with indices i, j, the comparison returns b if i < j and zero otherwise.')+
+ `<div class="strip row"><label><b id="n"></b> &nbsp; <input aria-label="Tag bits" type="range" min="1" max="24" value="${p}" oninput="p=+this.value;plot()"></label><div class="small">D = b [i &lt; j] · p + 1 clauses</div></div><div id="plot"></div>`
+ plot()
+}
+function plot(){
+ const a=D.tags.scale[p-1],n=Math.min(10,a.rank)
+ el('n').textContent=p+' tag bits'
+ el('plot').innerHTML=`<div class="split"><div><div class="k">Change in D when b flips · first ${n} × ${n}</div>
+ ${tb(['i / j',...seq(n).map(i=>i+1)],seq(n).map(i=>[i,...seq(n).map(j=>i<=j?[1,'hot']:0)]))}
+ <p class="note">Rows start at tag 0, columns at tag 1. The full triangular matrix has rank 2<sup>p</sup> − 1 over every field.</p>
+ <div class="rule"><div class="k">Exact costs · one ordered pair</div>
+ ${tb(['Outputs','Products','Free width'],[['D',p+1,2*p+1],['D, XOR',p+1,2*p+2],['D, XOR, b',p+1,2*p+2]])}
+ <p class="note">Width is minimal when no products are paid and the decoder is free. XOR compares the two final signs.</p></div></div>
+ <div>${stats({'bits per CNF':a.bits,'rank':fmt(a.rank),'products':a.products})}
+ <div class="k rule">Worst support · four independent entries</div><div class="bars">${bar('D alone · full cube',16,16)+bar('D and relative XOR · complements',2,16,true)+bar('Also expose b · unique',1,16)}</div>
+ <p>Equal tags make every comparison zero. Relative signs leave a global flip. Each panel includes the same comparison.</p>
+ <div class="k rule">Encoding example · p = 3, i = 2, b = 1</div><div class="plate readout">${D.tags.example[5].bits}</div>
+ <p class="note">Each tag bit costs seven bits of syntax. The witness suffix is free. This family uses no exponentially large chart.</p></div></div>
+ <div class="callout"><b>Limit of the inference.</b> Even rank exponential in p coexists with a linear product budget. The conditional order theorem supplies no length bound for its own witnesses.</div>`
+}
+let t=2,h=3
+function omit(){
+ el('page').innerHTML=head('One missing threshold would matter','Conditional implication','Five guarded bases have known witnesses. Each still forces x = 1. A second question asks whether setting its switch to 1 leaves any witness. Consider nested outcomes with exactly t initial successes.',true)+
+ `<div class="strip row"><label>True rank <b id="tt"></b> <input aria-label="True rank" type="range" min="0" max="5" value="${t}" oninput="t=+this.value;stairs()"></label><label>Omitted rank <b id="hh"></b> <input aria-label="Omitted rank" type="range" min="0" max="5" value="${h}" oninput="h=+this.value;stairs()"></label></div><div id="stairs"></div>`
+ stairs()
+}
+function stairs(){
+ el('tt').textContent=t;el('hh').textContent=h
+ let u=t+(h>t?1:-1)
+ el('stairs').innerHTML=`<div class="split"><div><div class="k">Six possible survival words</div>
+ ${tb(['Rank',1,2,3,4,5],seq(6).map(i=>[[i,i==t?'hot':i==h?'ghost':''],...seq(5).map(j=>[+(j<i),i===h?'ghost':j<i?'hot':''])]))}
+ <p class="note">The teal rank marks the true outcome. Peach marks a proposed omission. The guaranteed old prefix labels are 11111 in all six cases.</p>
+ <div class="plate"><div class="k">Exact switch fixtures · x, s, u</div><p>B = x ∧ (¬s ∨ u) ∧ (¬s ∨ [u = a])</p>
+ <p class="note">At s = 1 only a = 1 survives. Both bases admit 100.</p></div>
+ ${tb(['a','Base bits','Fixed bits','Models'],[0,1].map(i=>[i,D.guard[i][0].size,D.guard[i][2].size,D.guard[i][2].models.join()||'none']))}</div>
+ <div><div class="k">Shift the rank · single omission</div>
+ ${stats({'true t':t,'excluded':h,'new rank':h==t?'—':u})}
+ <div class="callout" id="valid">${h==t?'<b>Unsound.</b> This list excludes the actual word.':`<b>Valid for this example.</b> The shifted rank is ${h>t?'t + 1':'t − 1'}. Its parity is ${u%2}, opposite to the true rank parity ${t%2}.`}</div>
+ <div class="rule k">A theorem about total certificates</div>
+ <p>If every nested instance admits a polynomially certified omission and every accepted omission is sound, the Boolean hierarchy closes under complement at this level.</p>
+ <p>The verifier can admit several different omissions. Only the existence of an omitted value above each cutoff is used.</p><div class="rule k">Open bridge</div>
+ <p>The finite cap governs promised outputs. It provides no certificate that a fixing discarded the last witness.</p></div></div>`
+}
+let mi=1
+function mass(i=mi){
+ mi=i;let a=D.stops[i],n=a.A.length
+ el('page').innerHTML=head('Count, parity and weight answer different questions','Independent Lean proof','Each labelled draw flips a prefix of the selected length. The target word forces every positive stop to occur exactly once. A zero weight keeps a labelled history in the unweighted count.')+
+ `<div class="strip choice">${choose(['All ones','No matching','Identity','Unequal weights','Two matchings','All ones · 3'],mi,'mass')}</div>
+ <div class="split"><div><div class="k">Weights at stops 1 through n · A</div>
+ ${tb(['Draw',...seq(n).map(j=>'Stop '+(j+1))],a.A.map((r,i)=>[i+1,...r.map(x=>[x,x?'hot':''])]))}
+ <p class="note">Stop zero has weight one on each draw. It never contributes to a hit. The unweighted population has ${a.total_count} histories.</p>
+ <div class="rule k">All hits · word ${a.word}</div>
+ ${tb(['Stops','Factors','Weight'],a.hits.map(([r,z])=>[r.join(' · '),r.map((k,i)=>a.A[i][k-1]).join(' × '),[z,z?'hot':'ghost']]))}
+ </div><div>${stats({'count':a.count,'count parity':a.count%2,'mass':a.mass,'mass parity':a.mass%2})}
+ <div class="plate"><div class="k">Weighted fraction</div><div class="readout">${a.mass} / ${a.total_mass}</div></div>
+ <p id="support">Count support <b>yes</b> &nbsp; · &nbsp; Positive mass <b>${a.mass?'yes':'no'}</b></p>
+ <div class="rule k">Full-word classification</div>
+ <p>Exact mass equals the permanent of A. With independent binary weight rows this is #P-complete under polynomial-time Turing reductions.</p>
+ <p>Positive mass for natural weights asks for a perfect matching. Mass parity is a determinant modulo two. The count is always n! for this word.</p>
+ <div class="callout"><b>Separate question.</b> No CNF witness or complexity separation follows from the weighted classification.</div></div></div>`
+}
+let cap=3
+function boundary(){
+ el('page').innerHTML=head('Where the proof stops','Open · actual CNF cap','The profile theorem leaves either a finite cap c or full support at every fixed prefix width. Explore hypothetical values. No value is inferred from the finite fixtures.',true)+
+ `<div class="strip row"><div class="choice">${choose(['1','2','3','5','8','∞'],[1,2,3,5,8,Infinity].indexOf(cap),'setCap')}</div><span class="small">Hypothetical c</span></div>
+ <div class="split"><div><div class="k">h(k) = min(2ᵏ, c) · linear scale</div>${seq(6).map(i=>{let v=Math.min(cap,2**(i+1));return bar('k = '+(i+1)+' · '+(v===2**(i+1)?'full':'capped'),v,Math.pow(2,6),v<2**(i+1))}).join('')}</div>
+ <div><div class="k">Proved from the finite cap</div>
+ <p>Every total language in both NP and coNP has polynomial-size circuits. Under the cited self-reduction conditions it is in P.</p><div class="rule k">If the minimum satisfies 1 &lt; c &lt; ∞</div><p>Then NP and coNP must differ. Otherwise SAT would satisfy that theorem and the minimum cap would equal one. This is a conditional implication.</p>
+ <div class="rule k">Finite controls</div><p>Sharp width at 18 varying signs concerns a family with ${fmt(+D.width[14].clauses)} clauses, or ${fmt(+D.width[14].encoded_bits)} bits per formula. The chart can be read in time polynomial in this length.</p>
+ <div class="callout"><b>Open.</b> Neither the tagged formulas nor a chart chosen at one size rules out intermediate finite ambiguity on the full promise. P versus NP remains unresolved.</div></div></div>
+ <div class="rule row"><h3>Budget against actual clause count</h3><button onclick="el('zoom').classList.toggle('zoom')">Toggle full size</button></div>
+ <div id="zoom" class="wide"><img class="fig" alt="Prior atlas finite width plot" src="data:image/svg+xml;base64,%%WIDTH%%"></div>`
+}
+function setCap(i){cap=[1,2,3,5,8,Infinity][i];boundary()}
+render()
+</script></body></html>

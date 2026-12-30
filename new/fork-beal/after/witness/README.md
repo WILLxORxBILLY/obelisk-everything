@@ -1,5 +1,9 @@
 # What witness verification adds to the finite cap
 
+**[Numbered proof report](REPORT.md) · [Interactive witness atlas](witness.html) · [Structured data](witness.json) · [Static figures](figures)**
+
+If the minimum cap is finite and strictly greater than one, NP and coNP differ. Under that very assumption a uniform bounded list of promised labels cannot in general give an equally bounded deterministic list of independent survival verdicts. [Conditional argument and published theorem](TOTAL.md#12-excluding-total-validity-histories-under-an-intermediate-minimum).
+
 [December 21 evidence](../../PROVENANCE.md) · [CNF promise](../Promise.lean) · [Finite cap](../CAP.md) · [Independent lists](../atlas/ORDER.md) · [Prior atlas](../atlas/README.md)
 
 This is new work from `181ae2f6f4c5568341ea431d14fc28d2ac8b4510`. The original rules and archived files are unchanged.
@@ -48,3 +52,29 @@ A finite cap $c>1$ would make every total language in NP and coNP $\lceil\log_2 
 ## 9–11. Rank, shared cost and weighted counts
 
 [Uniform tag comparison](TAGS.md) realizes a triangular rank of $2^p-1$ with $p+1$ paid products. Three panels sharing the comparison have worst ambiguity $2^m$, 2 and 1. [Independent Blueprint proof](blueprint/README.md) gives an exact permanent identity and separates weighted mass from unweighted count, parity and existence. [Exact controls](controls.json) · [Run log](uniform.log).
+
+## 12. Bundle replay
+
+The [conditional corollary](TOTAL.md#12-excluding-total-validity-histories-under-an-intermediate-minimum) uses the minimum endpoint and the published SAT result. The complexity instantiations, cost lower bounds for tags, and encoding calculations are written arguments. The standalone Lean modules prove the declarations in the [dependency index](../../INDEX.md), including the guarded equivalence, trace uniqueness, local menu bound, nested rank shift and full-word identity. The independent [Blueprint source comparison](blueprint/README.md) was rechecked at `70145bab2b38f8f81928b52d42b2f3d96e82a658` with unchanged source files.
+
+Save [witness.html](witness.html) and open it locally. The figures and data are embedded. Use the source data button to export [witness.json](witness.json). Static captures cover [witnesses](figures/witnesses.png), [fixings](figures/fixings.png), [rank](figures/rank.png), [omissions](figures/omissions.png), [mass](figures/mass.png), [open cases and the earlier width chart](figures/boundary.png) and [mobile](figures/mobile.png).
+
+From `new/fork-beal/after/witness` with Python 3.12.14, the Lean and built mathlib pins in [rebuild.log](rebuild.log), Playwright 1.62.0 and Chromium 156.0.8078.79 at `/usr/bin/chromium`, use
+
+```sh
+set -eo pipefail
+python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
+python3 -B uniform.py | diff -u uniform.log -
+(cd scale && python3 -IB scale.py --render)
+python3 -IB build.py
+python3 -IB render.py | diff -u render.log -
+```
+
+The [rebuild](verify.py) uses a fresh directory for all 27 modules, checks against each source log and imports all modules together. The 49 new dependency reports contain only standard or empty dependencies. The [browser checks](render.py) require matching fonts and browser for byte comparisons. All runs exited zero. There were no unexpected warnings or placeholders. Use [the separate replay](native/README.md#4-reproduction) for .obl with its pinned interpreter, dictionary and independent replacement dependency. The isolated dictionary alone has the documented missing-import failure. All 41 reversals are negative controls.
+
+| Increment | Commit |
+|---|---|
+| Fixing, guarded inputs and native judgments | `d0ea5022fcbbd00703c234db64142784a7a63211` |
+| Verified histories, total languages and uniform sizes | `dc533c7372c92ef5ab91dcd1c3b51e7b57fcbf3c` |
+| Certified omissions and the Boolean hierarchy | `458b43258695a543a4ef7a539e93ecdc57775a68` |
+| Uniform order controls and Blueprint | `5105d4ad01452d602e291e955835d4b6739d88c9` |

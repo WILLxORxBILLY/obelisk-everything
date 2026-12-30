@@ -43,3 +43,20 @@ For a verifier circuit specialized to its input, with $a$ binary AND gates, $b'$
 With $m$ queries and total explicit query length $S$, sparse certificates use at most $S$ bits before framing. Boundaries and indices can be recovered by replay. A list of $m$ formulas of at most $H_*$ bits each uses at most $g(m)+mH_*$ bits. The recoded panel emits $m^c w2^{k2^c}$ bits at fixed prefix $k$ and panel width $w$. [Packing costs](../atlas/ORDER.md#5-sizes-and-uniformity) include fresh variables and changed literal widths. These are polynomial for fixed $c,k,w$. A transcript table for growing $m$ cannot be declared a fixed program. The argument never unrolls all adaptive runs.
 
 The cap on the actual CNFs remains open. The [order theorem](../atlas/SWITCH.md) has no size bound on its realization lengths.
+
+## 12. Excluding total validity histories under an intermediate minimum
+
+Here $c$ denotes the **minimum endpoint in the profile**, so $1<c<\infty$ includes the lower premise $h(1)=2$. This distinction is essential.
+
+**Conditional consequence.** If $1<c<\infty$, then $\mathrm{NP}\ne\mathrm{coNP}$. Indeed, if NP were closed under complement then SAT would be among the total languages covered in section 3. It would be cheatable. [Amir, Beigel and Gasarch, Corollary 3.24(i)](https://www.cs.umd.edu/~gasarch/papers/nonuniform.pdf#page=19) would then imply P = NP. But existence of a satisfying assignment with a specified first bit is an NP predicate on all well-formed formulas, using a sparse certificate. Under P = NP this gives a polynomial-time bit on the whole promise, contradicting $h(1)=2$.
+
+Consequently, under NP = coNP the cap has only two possibilities. Under P = NP it is 1. Under P different from NP together with NP = coNP it is infinite. This argument does **not** establish any of these premises. The lower premise alone rules out P = NP. The quantitative finite upper premise is what also rules out NP = coNP in the intermediate case.
+
+Two concrete obstructions follow under $1<c<\infty$.
+
+1. A total sound and complete polynomial certificate of the exact guarded survival bit in both directions cannot exist. In particular there is no polynomially bounded causal history of promised queries with such a total readout. The rejecting trace would give a polynomial verifier for unsatisfiability by section 4. This obstruction applies even with many verifying histories if all accepted readouts are correct.
+2. Fix $t=2^{\lceil\log_2 c\rceil}$. No deterministic polynomial-time list of at most $c$ words can be guaranteed to contain the true **survival** vector for every $t$-tuple of independent guarded fixes. Otherwise SAT would be cheatable by the very same enumeration criterion applied to the $t$ arbitrary source formulas. Yet the finite cap gives this list bound for the **prefix labels** of every $t$-tuple of promised formulas. The guard construction makes the change of question explicit. This rules out a uniform conversion with those guarantees, even when the sizes of every queried formula and of every witness are polynomial.
+
+The second obstruction concerns deterministic enumeration on arbitrary independent inputs. The [hierarchy result](OMIT.md) handles a different condition, existential certificates for possibly different lists on nested inputs. At the same arity, deterministic lists on all inputs suffice for the nested certificate condition. The reverse implication has not been shown.
+
+The exact published definitions and corollaries were checked against the long version of *Some Connections between Bounded Query Classes and Non-Uniform Complexity*, SHA-256 `812f30856e283a479985968dc6049f119d9f473e589b142b0b270c5656aa63f0`. These are applications of that work and the Lean-checked reductions. The external complexity theorems have not been re-formalized here.
