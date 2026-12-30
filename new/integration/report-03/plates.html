@@ -1,0 +1,103 @@
+<section id="split">
+<small>01 &nbsp; / &nbsp; Exact operating region</small>
+<h1>How much of the unused sign survives?</h1>
+<p>A reversible device can save memory by keeping information that no future test asks for. Each point counts the whole device under uniform inputs. Accuracy is required on every legal word.</p>
+<div class="pair">
+<article class="card">
+<div class="row"><h3>Information cost vs. hidden splitting</h3><div><button id="near" aria-pressed="true">Detail</button> <button id="far" aria-pressed="false">Full</button></div></div>
+<div id="frontPlot"></div>
+<div class="row"><span class="key">Quantum witnesses</span><span class="key" style="--c:#bb4c25">Classical minima</span><span class="key" style="--c:#355eb0">48D coupling</span></div>
+<p style="margin-top:10px">The blue guide locates the open interval. See the magnified scale in section 06. Segments join achievable mixtures. The unknown quantum minimum at each split may be lower.</p>
+</article>
+<article class="card">
+<small>Exact local channel &nbsp; / &nbsp; six orthogonal flags</small>
+<h3>One decoder drops the flag</h3>
+<div class="row smallrow"><label for="design">Design</label><input id="design" class="grow" type="range" min="0" max="9" value="2"><output id="designNum"></output></div>
+<div class="readout" id="costBox"></div>
+<div id="flagSpectrum"></div>
+<div class="row"><span class="key">Input</span><span class="key" style="--c:#355eb0">Row mean</span><span class="key" style="--c:#bb4c25">Full mean</span></div>
+<p style="margin-top:10px">Six output blocks use 24 ambient dimensions. Restricting to the joint support uses at most 16. The sequential register also pays for the execution history.</p>
+</article>
+</div>
+<div class="pair">
+<article class="card">
+<small>Classical equality &nbsp; / &nbsp; all 16 rules</small>
+<h3>Which origin can a single label carry?</h3>
+<div id="rulesPlot"></div>
+<div class="row smallrow"><label for="rule">Rule in ++, +−, −+, −− order</label><select id="rule"></select></div>
+<div class="readout" id="ruleBox"></div>
+<p style="margin-top:8px">Each label assigns one origin per sign pair. Meeting all four output equations requires average contrast √(2/3). At the minimum classical cost the split lies between 0.305391 and 0.460443 bit.</p>
+</article>
+<article class="card">
+<small>Physical diagnostic &nbsp; / &nbsp; exact tape control</small>
+<h3>Where does the information go?</h3>
+<div class="row smallrow"><label for="tape">Retain the unused sign</label><select id="tape"><option value="00101">Steps 3 and 5</option><option value="00000">Never</option><option value="11111">Always</option></select></div>
+<div id="tapePlot"></div>
+<div class="readout" id="tapeBox"></div>
+<p style="margin-top:8px">Bars show the growth of entropy conditioned on the destination. Each step adds its local information. The first source is known, so averaging starts at step two.</p>
+</article>
+</div>
+</section>
+<section id="each">
+<small>02 &nbsp; / &nbsp; A converse for every row</small>
+<h2>Can the encoder leave one row unsplit?</h2>
+<p>No near-optimal device can do this routinely. A single tied row forces the uniform local cost above 1.331 bits. The argument works even if the least split row changes at every step.</p>
+<div class="pair">
+<article class="card">
+<h3>Cost forced by the least split row</h3>
+<div id="eachPlot"></div>
+<div class="row smallrow"><label for="least">Minimum split</label><input id="least" class="grow" type="range" min="0" max="12000" value="3500"><output id="leastVal"></output></div>
+<div class="readout" id="eachText"></div>
+<p style="margin-top:9px">The orange line is the certified achievable rate. The blue line is the independent polynomial lower bound. The two nearly coincide at this scale. The teal curve is a lower bound, without an equality claim.</p>
+</article>
+<article class="card">
+<h3>How frequently could a row be tied?</h3>
+<div id="fractionPlot"></div>
+<div class="readout" id="fracText"></div>
+<p style="margin-top:9px">For rates at most 1.270541306944, this bounds the fraction of times and destinations with any row below the chosen split. At zero it excludes ties on more than 0.1968% of pairs. No command side information is released.</p>
+</article></div>
+</section>
+<section id="partial">
+<small>03 &nbsp; / &nbsp; Partial controls and conditioning</small>
+<h2>When can a reversible register stay finite?</h2>
+<p>Check loops against the actual future questions. Then test whether every command can move compatible sets of obligations by a permutation.</p>
+<div class="pair">
+<article class="card">
+<small>Legal control graph</small><h3>Can the histories share a register?</h3>
+<div class="row smallrow"><label for="scenario">Experiment</label><select id="scenario"><option value="merge">Two origins merge</option><option value="absorbing">Irreversible hold</option><option value="differentNames">Different questions</option><option value="oneKeep">Single keep</option><option value="return">Restored stop</option><option value="separate">Two independent letters</option><option value="inverse">Required inverse</option></select></div>
+<div id="promiseGraph"></div><div class="readout" id="minimum"></div>
+<p style="margin-top:9px" id="reason"></p></article>
+<article class="card">
+<small>Conditioned reuse &nbsp; / &nbsp; explicit filter variant</small><h3>Repeated evidence changes the answer</h3>
+<div id="filterPlot"></div>
+<div class="row smallrow"><label for="filterN">Keeps</label><input id="filterN" type="range" class="grow" min="0" max="16" value="4"><output id="nKeep"></output></div>
+<div id="posterior" class="readout"></div>
+<p style="margin-top:9px">The keep likelihoods are 1 and ½. A constant conditional display needs one state. Requiring either exposure or the posterior on an unlimited loop forces growing closed memory.</p>
+</article>
+<article class="card">
+<small>Signed December return &nbsp; / &nbsp; access test</small>
+<h3>Choose the authorized XOR flips</h3>
+<div class="row smallrow" id="toggles"></div>
+<div id="maskPlot"></div>
+<div id="maskText" class="readout"></div>
+<p style="margin-top:9px">Each square is a six-bit start in binary order. Its number is the first start with identical legal future signs. With all flips allowed, complementing a,b,c,d together is invisible.</p>
+</article>
+<article class="card">
+<small>Finite comparison &nbsp; / &nbsp; 435 map and menu pairs</small>
+<h3>Exact transport vs. permutation search</h3>
+<div id="enumPlot"></div>
+<div class="row"><span class="key">Finite lift</span><span class="key" style="--c:#bb4c25">Impossible</span></div>
+<p style="margin-top:12px">The first group has two states and two letters. The second has three states and one letter. Shared means distinct answers to one question. Private gives each state its own question. Omitted leaves the first state untested.</p>
+</article></div>
+<article class="card" style="margin-top:14px">
+<small>Sharp records &nbsp; / &nbsp; exact growth</small>
+<h3>When a loop meets another incoming history</h3>
+<div class="pair">
+<div id="sharpPlot"></div>
+<div><p>In an immediately readable graph the same-letter incoming dimensions add. Two internal sources force exponential growth. One internal source plus an external one raises the polynomial degree along that path.</p>
+<div class="row smallrow"><label for="planG">Control</label><select id="planG"><option value="0011">0011 sign cycle</option><option value="reset">Two resets</option><option value="1">One reset</option><option value="2">Two stages</option><option value="3">Three stages</option><option value="4">Four stages</option><option value="5">Five stages</option></select></div>
+<div class="row smallrow"><label for="depthG">Depth</label><input id="depthG" class="grow" type="range" min="0" max="32" value="6"></div>
+<div class="readout" id="countG"></div>
+<p style="margin-top:8px">Of 81 two-state two-letter partial graphs, 49 are bounded, 22 linear and 10 exponential. The chart compares the selected control with the two-reset reference.</p></div>
+</div></article>
+</section>
