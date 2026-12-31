@@ -1,0 +1,31 @@
+# Two worlds: x - y and z - t. `produce` is the language's own making: nothing if the two are silent.
+model TwoWorlds {
+  port [x, y, z, t]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+# who is asked: x, y and [x, y]. Whom they are asked about: the things of the other world, and nothing
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+xy = produce(x, y)
+zt = produce(z, t)
+# a thing of each world with one of the other makes nothing
+x_z = produce(x, z)
+xy_zt = produce(xy, zt)
+read made_x_z = x_z
+read made_xy_zt = xy_zt
+prove force([nothing], 0, made_x_z, 0)
+prove force([nothing], 0, made_xy_zt, 0)
+# where one is: 0 for x and y, 1 for z and t. Things of the first world are silent on the second, and the other way round
+read second = [bit(0), bit(0), bit(1), bit(1)]
+read see_x = x
+read see_xy = xy
+read see_z = z
+read see_zt = zt
+prove force([second], 1, see_x, 0)
+prove force([second], 1, see_xy, 0)
+prove force([second], 0, see_z, 0)
+prove force([second], 0, see_zt, 0)
+# what the silent y and t would make: other to x and to z. It would join the two
+y_t = other(y, t)
+read see_yt = y_t
+read x_or_z = [bit(1), bit(0), bit(1), bit(0)]
+prove force([x_or_z], 0, see_yt, 1)
