@@ -1,0 +1,9 @@
+# Second deep-pass review and link-evidence bank
+
+All 259 selected paths, 9,002,532 original bytes, from owner's private `WILLxORxBILLY/obelisk-everything` pinned commit `a05821e6f8f8ae3a91f13b50fdab879ec0693452`. Git blob SHA-1 independently verified from decoded bytes; `SOURCE-INDEX.csv` gives exact path, commit, size and SHA-256. These are separate agent-produced documents, not the original native session transcript, and no repository changes were made.
+
+Includes all known 117 `review/drive-fold-v5` paths, 78 `review/thread-evidence` paths, 33 `review/link-cards`, 13 `review/named-topics` and 18 `drive-live-*` paths located through the commit reports. The 77 thread-evidence JSONLs parse to exactly 3,034 unique evidence IDs, with no duplicate IDs or malformed lines. `THREAD-CITATION-CROSSWALK.csv` matches 1,921 of the 3,376 rows in `THE-THREAD-SOURCES.md` and 774 of the 2,325 rows in `PROGRAMS-SOURCES.md` by exact ID. These are source-address joins, not independent confirmation of every quoted passage. Remaining source-table IDs are not assumed missing; many live in the study/program evidence families.
+
+The historical Drive snapshots include the raw-session index-only map, prior source crosswalk claims, member hashes and v11 master component inventory. The snapshot is earlier than the final 12,353 declared-copy closure; do not roll back status from historical records. These archives do not establish a missing native conversation body where only an index or quotation exists. 121 recorded continuity boundaries remain separate.
+
+Branch inventory is not exhaustive: two large individual commits return the 300-file connector boundary. `BRANCH-INVENTORY.json` records all 29 commit receipts, 1,417 discovered paths as a lower bound, cumulative prior acquisitions and the paths still to retrieve. The current 259 selected files are verified, including original quotes and review corrections. More studies, reviews and tools remain.

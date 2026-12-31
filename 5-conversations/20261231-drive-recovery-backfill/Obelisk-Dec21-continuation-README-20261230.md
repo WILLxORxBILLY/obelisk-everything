@@ -1,0 +1,13 @@
+# Obelisk — December 21 research continuation (December 30 checkpoint)
+
+This is the verified **delta** from the December 29 emergency custody and original-publication archives. It contains 91 distinct commits on 12 advancing branches, 720 distinct Git blobs (17,773,504 exact payload bytes), and 1,307 version/path receipts, including 545 final branch/path versions. All six Claudes and all five Codex research lanes are represented; report-parity checkpoint remains distinct from the new Fork/Beal saturation branch. Four other repository refs were unchanged. The snapshot is of the observed refs, not an assertion that subsequent pushes are included.
+
+- `RESEARCH-SYNTHESIS.md`: what progressed, source pins, and what remains unproved.
+- `BRANCH-BASELINES.json`, `ALL-REMOTE-REFS.json`: exact before/after and read-only ref inventory.
+- `COMMIT-METADATA.json`, `REMOTE-COMPARISONS.json`: commit history and changed-file metadata; raw patch strings omitted because actual resulting bytes are present.
+- `VERSION-RECEIPTS.csv/json` and `OBJECT-MANIFEST.json`: Git SHA-1, SHA-256, byte count, source path, revision and receipt kind. `objects/<Git SHA-1>` holds each exact file version once. 666 were reconstructed from GitHub patches and four from previous exact bytes, accepted only after matching Git SHA-1; 50 directly retrieved at immutable commits and verified. No deleted/renamed preimages in this pass.
+- `visible-turn-1..5.md/json`: 83 exact accessible user/assistant messages from the five named December 21 continuation tasks, including the completed hidden-predecessor follow-up. All visible text fragments read back; this is not raw agent telemetry, native historical session data, or an entirety claim for workspaces.
+- `independent_controls.py/log`: fresh arithmetic checks of the hidden-predecessor fixture, two eight-input panels, and Beal's sharp m=5 lower bound. These are not a fresh Lean replay or complete proofs.
+- `restore-final.py`: restore final changed-file deltas to a new empty directory, verifying each blob. Run with Python 3 using a new destination.
+
+Previous archived baselines are the Dec 29 ten-branch emergency archive and original Shared Boundary publication through 40b85a. The new saturation branch starts from 5d1b7f0, not report-parity. The original publication's two large auxiliary ZIPs remain published remotely and were not independently downloaded. All original nine recordings are separately mirrored; 121 visual continuity boundaries and 44 historical index-only references remain unchanged. No new original Mini bytes recovered; Mini remains offline/out of play until Jan 3. Drive sign-in still expired; Library copy preserves this delta. No changes to repositories, main, or CI.
