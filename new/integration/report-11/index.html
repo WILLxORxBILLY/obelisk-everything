@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nine-toggle step · Obelisk 11</title>
+<style>
+:root{--ink:#102c3d;--sub:#456271;--teal:#086f67;--hot:#b64019;--ln:#c7d6d5;--bg:#eef3f1;--blue:#3658ae;--gold:#ffdc92}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}header,.hero{background:var(--ink);color:#fff}
+nav,main{max-width:1190px;margin:auto}nav{display:flex;align-items:center;gap:20px;padding:17px 25px;flex-wrap:wrap;font-size:14px}a{color:inherit;text-underline-offset:5px}nav b{margin-right:auto;letter-spacing:2px;font-size:13px}
+section{padding:34px 25px;border-bottom:1px solid var(--ln)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,4.5vw,52px)/1.1 Georgia,serif;letter-spacing:-1.3px;margin:10px 0}
+h2{font-size:clamp(31px,3.6vw,44px)}h3{font-size:17px}small{color:var(--teal);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:760}p{max-width:930px;color:var(--sub);margin:9px 0 14px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);border-radius:11px;margin:18px 0 16px;padding:19px 0}.hero div{padding:0 22px}.hero div+div{border-left:1px solid #57737d}.hero small{color:#b6e1d9}.hero strong{display:block;font:normal 31px Georgia,serif;margin:8px 0}.hero div:nth-child(2) strong{color:var(--gold)}.hero span{font-size:14px;color:#dfedf0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--ln);background:white;border-radius:12px;padding:20px;min-width:0;box-shadow:0 5px 12px #162a3004}.card p,label,button,select,input,summary,.note,.fine{font-size:14px}label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0}input,select,button{accent-color:var(--teal);font-family:inherit;color:var(--ink);background:#fff;border:1px solid #a4b7bf;padding:8px 11px;border-radius:6px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd9d00;outline-offset:2px}
+input[type=range]{padding:0;flex:1}input[type=number]{width:100px}svg{width:100%;display:block;max-width:570px;margin:9px auto}svg text{font-family:system-ui,sans-serif}
+.flex{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.note{border-left:3px solid var(--teal);background:#edf5f2;padding:12px 14px;border-radius:5px;margin-top:12px;overflow-wrap:anywhere}
+.hot{background:#fcf0eb;border-color:var(--hot)}
+summary{color:var(--teal);margin:12px 0}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.wide{margin-top:16px}footer{padding:20px;color:var(--sub)}#calls button{flex:1 0 40px}#bit{font-size:23px;color:var(--teal);font-weight:650}
+@media(max-width:830px){.duo{grid-template-columns:1fr}.card{padding:16px}section{padding:25px 15px}nav{gap:12px}nav b{width:100%}.hero{grid-template-columns:1fr;gap:10px;padding:14px}.hero div{padding:0}.hero div+div{border:0;border-top:1px solid #476372;padding:9px 0 0}.hero strong{display:inline-block;font-size:23px;margin:0 0 2px 14px}.hero span{display:block;font-size:13px}small{font-size:11px}.card h3{font-size:16px}svg{margin:10px auto}label{gap:9px}}
+</style></head><body>
+<header><nav><b>OBELISK &nbsp; / &nbsp; 11</b><a href="#stair">Price</a><a href="#device">Run a word</a><a href="#banks">Larger hubs</a><a href="#signature">Polynomial signs</a><a href="#residue">Steps by saving</a><a id="export" download="report11.json">Save data</a></nav></header>
+<main>
+<section id="stair">
+<small>11.1 &nbsp; / &nbsp; Four linked centers</small>
+<h1>When does the fifteenth dimension become necessary?</h1>
+<p>Every finite toggle sequence is legal. The case is hidden after loading, and one final measurement must answer for all nine cases. Choose a squared bias p = (1 − 2e)², where e is the largest allowed probability of error.</p>
+<div class="hero">
+<div><small>Squared bias</small><strong id="pv"></strong><span id="err"></span></div>
+<div><small>Quantum</small><strong id="dv"></strong><span>All summands charged</span></div>
+<div><small>Classical</small><strong>18 points</strong><span>Every positive bias</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>Exact minimum for nine cases</h3>
+<div id="steps"></div>
+<label>Squared bias<input id="p" type="range" min="5000" max="10000" value="6414"></label>
+<div class="flex" id="marks"></div>
+<p>Closed dots include equality. The star reaches 5/8. The four-center path reaches the new algebraic boundary B².</p>
+</article>
+<article class="card"><h3>One step, magnified by 10²⁴</h3>
+<div id="loup"></div>
+<div class="flex"><button id="below">Last grid point below</button><button id="at">At B²</button><button id="above">First above</button></div>
+<div class="note" id="precise" aria-live="polite"></div>
+<details><summary>Why this step has no radical expression</summary><p>The bias B is a root of the irreducible polynomial below. Reductions modulo 47, 67 and 19 force Galois group S₂₀. B and B² both fall outside expressions in rational numbers and radicals.</p><pre id="poly"></pre></details>
+</article></div>
+</section>
+<section id="device">
+<small>11.2 &nbsp; / &nbsp; Implementing the equality case</small>
+<h2>One observable for every word</h2>
+<p>Each edge is one possible case. Each vertex is a subspace of the device. An edge command flips all signs beyond that edge. Only the relative sign of the loaded endpoints matters. The display exposes internal state for inspection.</p>
+<div class="duo">
+<article class="card"><h3>The four-center path at B²</h3><div id="tree"></div>
+<label>Loaded case<select id="edge"></select></label>
+<label>Initial bit<select id="bit"><option>0</option><option>1</option></select></label>
+<div class="flex" id="calls"></div><button id="reset">Clear word</button> <span id="count" class="fine"></span>
+</article>
+<article class="card"><h3>The same seven-by-seven block K</h3><div id="K"></div>
+<p>The highlighted block supplies the loaded edge’s singular directions. The common observable has K and its transpose in the off-diagonal blocks. All fourteen dimensions belong to the device.</p>
+<div class="note" id="state" aria-live="polite"></div>
+<details><summary>Current amplitudes, rounded for display</summary><pre id="statevec"></pre></details>
+</article></div>
+</section>
+<section id="banks">
+<small>11.3 &nbsp; / &nbsp; A fixed-size test at every degree</small>
+<h2>What changes with larger hubs?</h2>
+<p>Four hubs of degree r can save four dimensions on 4r − 3 cases up to a sharp crossing. The horizontal coordinate is logarithmic. Vertical values are the normalized offset v = 1/(1 − p) − (r − 1). The chart magnifies the difference from the limiting cubic.</p>
+<div class="duo">
+<article class="card"><h3>Certified crossings of the path</h3>
+<div id="trend"></div>
+<label>Hub degree<select id="degree"></select></label><p>Each displayed crossing is enclosed between adjacent billionths. Connecting segments guide the eye. The proof of convergence is independent of these samples.</p>
+</article>
+<article class="card"><h3>Count the admissible roots</h3>
+<div class="flex"><button id="lower">Lower endpoint</button><button id="upper">Upper endpoint</button></div>
+<div id="sigs"></div>
+<div class="note" id="admit" aria-live="polite"></div>
+<p>A positive sum proves a root exists in the required interval. The signs use exact arithmetic in the coefficient field. A separate Sturm count checks every endpoint.</p>
+<details><summary>Sturm sign lists in descending degree</summary><pre id="sturm"></pre></details>
+</article></div>
+</section>
+<section id="signature">
+<small>11.4 &nbsp; / &nbsp; The all-size formula</small>
+<h2>From polynomial signs to a dimension</h2>
+<p>For a proposed size d, the formula uses a sum of squared residuals P. Two matrix signatures decide whether P can vanish. The minimum is 2n minus the number of feasible sizes below 2n. The direct expression is finite and grows quickly.</p>
+<div class="duo">
+<article class="card"><h3>Inspect a reduced toggle test</h3>
+<label>Slack equation<select id="variables"><option>X² = 2 − 3p</option><option>X² + Y² = 2 − 3p</option></select></label>
+<label>Squared bias<select id="target"><option>63/100</option><option selected>2/3</option><option>7/10</option></select></label>
+<div id="signs"></div><div class="note" id="answer"></div>
+<p>The signs come from the first nonzero coefficient in each characteristic term. Zeros are skipped in the variation count. The same test includes a circle and a repeated root.</p>
+</article>
+<article class="card"><h3>Why compress the test first?</h3>
+<label>Cases n<input type="range" id="n" min="2" max="100" value="9"><output id="nv"></output></label>
+<label>Trial dimensions d<input type="range" id="d" min="1" max="17" value="14"><output id="dd"></output></label>
+<div id="sizes"></div><div class="note" id="size"></div>
+<p>Matrix orders here describe the arithmetic needed by a formula. They are never added to the physical memory. For four linked centers the separate root test uses order ten for every degree.</p>
+</article></div></section>
+<section id="residue">
+<small>11.5 &nbsp; / &nbsp; The geometry of a saving</small>
+<h2>Which steps reach the end of their band?</h2>
+<p>For a saving of k dimensions, write n = (r − 1)k + j with 1 ≤ j ≤ k. The threshold reaches the upper end precisely when 2j ≥ k. The same divide persists in the limit of large r.</p>
+<div class="duo">
+<article class="card"><h3>Every residue, grouped by saving</h3>
+<div id="grid"></div>
+<label>Saving k<input id="save" type="range" min="1" max="12" value="4"><output id="saveout"></output></label>
+<label>Residue j<input id="rem" type="range" min="1" max="4" value="1"><output id="remout"></output></label>
+<div class="note" id="bandanswer"></div>
+<p>The diagram tests saturation only. Below saturation the sign formula decides each input. Compression reduces each test to at most 3k − 2 combined rows and columns.</p>
+</article>
+<article class="card"><h3>When the bank spaces intersect</h3>
+<div id="plane"></div>
+<div class="flex"><button id="lim">Limiting vectors</button><button id="lift">Finite construction</button></div>
+<div id="facts" class="note"></div>
+<p>The two arrows are the rescaled differences of edge directions in the limiting plane. The end banks are the axes. The middle bank is their diagonal. The finite construction separates the spaces in an auxiliary Gram calculation.</p>
+</article></div></section>
+<footer>Integration Report 11 · Offline edition. The displayed expectation uses the stored matrix rounded to machine precision. The exact decisions use certified intervals, algebraic endpoints and integer counts.</footer>
+</main><script>const data={"bands":{"templates":[[1,1,1],[2,1,2],[2,2,6],[3,1,5],[3,2,21],[3,3,54],[4,1,16],[4,2,88],[4,3,280],[4,4,680],[5,1,65],[5,2,442],[5,3,1680],[5,4,4750],[5,5,11165],[6,1,326],[6,2,2626],[6,3,11586],[6,4,37366],[6,5,98756],[6,6,227052]],"comparisonCount":3772,"threeHubLift":{"r":100000001,"n":300000001,"loss":"4/400000003","v":"3/4","tau":"1/10000","gamma":"81/10000","bankOverQ":["99180081/125000000","892620729/500000000","99180081/125000000"],"biasLower":"12307692338959999751719294371541260969/12307692400000000000000000000000000000","dimension":599999999}},"breaks":{"scale":1000000000,"points":[{"r":3,"n":9,"lo":788928545,"hi":788928546,"sides":[{"p":"357785709/557785709","v":788928545,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,1,-1,-1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":14},{"p":"894464273/1394464273","v":788928546,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,1,-1,-1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":15}]},{"r":4,"n":13,"lo":785407070,"hi":785407071,"sides":[{"p":"278540707/378540707","v":785407070,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,-1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":22},{"p":"2785407071/3785407071","v":785407071,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,-1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":23}]},{"r":5,"n":17,"lo":783685227,"hi":783685228,"sides":[{"p":"3783685227/4783685227","v":783685227,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,-1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":30},{"p":"945921307/1195921307","v":783685228,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,-1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":31}]},{"r":6,"n":21,"lo":782666004,"hi":782666005,"sides":[{"p":"1195666501/1445666501","v":782666004,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":38},{"p":"956533201/1156533201","v":782666005,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":39}]},{"r":7,"n":25,"lo":781992717,"hi":781992718,"sides":[{"p":"5781992717/6781992717","v":781992717,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":46},{"p":"2890996359/3390996359","v":781992718,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":47}]},{"r":8,"n":29,"lo":781514980,"hi":781514981,"sides":[{"p":"339075749/389075749","v":781514980,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":54},{"p":"6781514981/7781514981","v":781514981,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":55}]},{"r":9,"n":33,"lo":781158478,"hi":781158479,"sides":[{"p":"3890579239/4390579239","v":781158478,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":62},{"p":"7781158479/8781158479","v":781158479,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":63}]},{"r":10,"n":37,"lo":780882295,"hi":780882296,"sides":[{"p":"1756176459/1956176459","v":780882295,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,1,-1,1,1,1],"signature":[6,-2,2,2],"dim":70},{"p":"1097610287/1222610287","v":780882296,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,1,-1,1,1,-1],"signature":[4,-4,0,0],"dim":71}]},{"r":11,"n":41,"lo":780662054,"hi":780662055,"sides":[{"p":"4890331027/5390331027","v":780662054,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":78},{"p":"1956132411/2156132411","v":780662055,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":79}]},{"r":12,"n":45,"lo":780482332,"hi":780482333,"sides":[{"p":"2695120583/2945120583","v":780482332,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":86},{"p":"10780482333/11780482333","v":780482333,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":87}]},{"r":16,"n":61,"lo":780005205,"hi":780005206,"sides":[{"p":"2956001041/3156001041","v":780005205,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":118},{"p":"7390002603/7890002603","v":780005206,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":119}]},{"r":24,"n":93,"lo":779551816,"hi":779551817,"sides":[{"p":"2847443977/2972443977","v":779551816,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,-1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":182},{"p":"22779551817/23779551817","v":779551817,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,-1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":183}]},{"r":50,"n":197,"lo":779103754,"hi":779103755,"sides":[{"p":"24389551877/24889551877","v":779103754,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":390},{"p":"9755820751/9955820751","v":779103755,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":391}]},{"r":100,"n":397,"lo":778904574,"hi":778904575,"sides":[{"p":"49389452287/49889452287","v":778904574,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":790},{"p":"3951156183/3991156183","v":778904575,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":791}]},{"r":1000,"n":3997,"lo":778729248,"hi":778729249,"sides":[{"p":"31211835289/31243085289","v":778729248,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,1],"right":[1,1,1,-1,1,1,-1,1,1,1,1],"signature":[6,-2,2,2],"dim":7990},{"p":"998778729249/999778729249","v":778729249,"left":[1,-1,-1,-1,1,-1,-1,1,-1,-1,-1],"right":[1,1,1,-1,1,1,-1,1,1,1,-1],"signature":[4,-4,0,0],"dim":7991}]}]},"coords":{"G":["796","15068","3038","-91900","-303460","-1063448","4928321","16897272","-46016314","-90749684","252476488","214715012","-800618444","-109144480","1418220237","-479871360","-1245603378","910256784","311754644","-488809408","133299128"],"x":["16598888139652119949793804021583121671121968530623618427106509799323583862403/63188779002573672775159261521419933729559393628860446148954416097756302478336","782367910012071026592116794608900269956238245550399484680240810853386366730451/31594389501286836387579630760709966864779696814430223074477208048878151239168","4421770269800661549309710616565979174943440455255571063555674426227364996549015/126377558005147345550318523042839867459118787257720892297908832195512604956672","-142943248142212374934744027275804990635347713665218661234265488026128836376305/4076695419520882114526403969123866692229638298636157816061575232113309837312","-49340956080311234307989288401518267065870727705804924593271476187127536051499577/126377558005147345550318523042839867459118787257720892297908832195512604956672","-1468126140612329000247464972095845767063572655485430095455598651497187697556931/452966157724542457169600441013762965803293144292906424006841692457034426368","491887031749544376841579433527744487362794000875142030776952518131269648452042299/252755116010294691100637046085679734918237574515441784595817664391025209913344","9550326249231527802185951818644023278471798290539590896246561735417121841501336963/252755116010294691100637046085679734918237574515441784595817664391025209913344","-3346145564957490533535341388463012976908671901209590065376746370475730232614355407/252755116010294691100637046085679734918237574515441784595817664391025209913344","-5763886127908098285991587257474443987392481966573302503840843797770250230168318635/28083901778921632344515227342853303879804174946160198288424184932336134434816","24542421155250541875733163896091956555646926929841789188108286690117478521673509781/252755116010294691100637046085679734918237574515441784595817664391025209913344","156832948673255318170755942378681717603646543899293118605350041161744291525679784889/252755116010294691100637046085679734918237574515441784595817664391025209913344","-1124438035461497000820954277758158179025445629637052317882641999073430179179647535/2717796946347254743017602646082577794819758865757438544041050154742206558208","-263339327262784084970252770377402843198327582616028354303854724332018193949696603875/252755116010294691100637046085679734918237574515441784595817664391025209913344","118524137316475764386030452071704983639164123368711718750410303735803809065828127511/126377558005147345550318523042839867459118787257720892297908832195512604956672","106161045174188580238431273755598906999649976445869219146316236126478809627583299655/126377558005147345550318523042839867459118787257720892297908832195512604956672","-67667831871166912897263062846860280290841126366756989010861784323012480166313434883/63188779002573672775159261521419933729559393628860446148954416097756302478336","-7508352232730277079019097952475280564267287436549404806461551341992733238055339647/63188779002573672775159261521419933729559393628860446148954416097756302478336","5121698298021991344643161748519228802946704212339091320378776801677825279371006327/10531463167095612129193210253569988954926565604810074358159069349626050413056","-4892385035516816411942569778421848990998112082024963206584863107274298383236038051/31594389501286836387579630760709966864779696814430223074477208048878151239168"],"k":["-42055180690468214541552721420525774193826171844041668021380761662676758536802471/5458808408277892286965147314767110941636936505159888542312450946222836130767360","-1291672112048049724082789241362400194241756096379913200248556380567311110917458083/8188212612416838430447720972150666412455404757739832813468676419334254196151040","-3730579371284669097855284494118362976998784532663979927498642106837415255162404627/10917616816555784573930294629534221883273873010319777084624901892445672261534720","537236140657701040475278911602435625086308768196489283305212988388138454886421131/1056543562892495281348093028664602117736181259063204233995958247656032799503360","4810436755367014570173874243264288981478551476464314768138239489092029866957266717/1213068535172864952658921625503802431474874778924419676069433543605074695726080","17597875664367233196476615763042007698808205660509271367364144467048874768831049129/1056543562892495281348093028664602117736181259063204233995958247656032799503360","-241656333632258920601305512017532667801174807923397408917668547118852807297170145337/13101140179866941488716353555441066259928647612383732501549882270934806713841664","-1594308707642383593917149613691532502864753572059701365002722519123687900353047519721/7278411211037189715953529753022814588849248673546518056416601261630448174356480","5234403546686711947912428639060387885389513689876269609201374329595052218522916599977/65505700899334707443581767777205331299643238061918662507749411354674033569208320","9401051103847715713726417758494261789178347148944177077499246181156814381552353240089/7278411211037189715953529753022814588849248673546518056416601261630448174356480","-12052969755806928721118720142839872741302681716182616496181706832266839524560886725729/21835233633111569147860589259068443766547746020639554169249803784891344523069440","-275355655994578124942940116670689088796844936195422000318973377775087930858840121724067/65505700899334707443581767777205331299643238061918662507749411354674033569208320","372423190052769052536609772409322349945929624844360970502090024283668880937113161269/140872475052332704179745737155280282364824167875093897866127766354137706600448","10945063897004632195301428032516160322552599305013640281691983928627490889103416527925/1455682242207437943190705950604562917769849734709303611283320252326089634871296","-215678710180636340915343992994139087628045856225999668105778385100505150771243214168577/32752850449667353721790883888602665649821619030959331253874705677337016784604160","-209689783860812914819006035073264310815247447680714847292515070217690678053158646399293/32752850449667353721790883888602665649821619030959331253874705677337016784604160","4859309220716380570637788564444572610892231455421658301342103892992138755665137095679/606534267586432476329460812751901215737437389462209838034716771802537347863040","3276275143849987003948401880136424391359192064069226645856915182404241091293399929409/3275285044966735372179088388860266564982161903095933125387470567733701678460416","-31075841637481561012460512354997160130528936435735397049931595007655000805461437830371/8188212612416838430447720972150666412455404757739832813468676419334254196151040","9972467436202732437969084320436888984333497950957306675834326293831653481352653345233/8188212612416838430447720972150666412455404757739832813468676419334254196151040"]},"path":{"cycles":{"47":[20],"67":[1,19],"19":[1,1,2,5,11]},"positiveTrillionths":[["D/(x-X)^2",8,4,229683633832],["A-3/8",1,8,99092860985],["C-2/5",0,8,211692286042],["a4-9/50",2,8,71498068949],["a2+1/10",3,8,366997353540],["-a2",3,8,2389601961]],"boxes":{"b":["800899095705891966480198","800899095705891966480199",24],"p":["641439361502515499741806","641439361502515499741807",24],"X":["167294888936503196063219","167294888936503196063220",24],"k":["4719834035077852618170898","4719834035077852618170899",24],"w":["47694335628176561303465","47694335628176561303466",24],"z2":["83003002093744104712754","83003002093744104712755",24],"h2":["227863300775563834241973","227863300775563834241974",24],"XZdetSquareSlack":["48303499060257050411","48303499060257050412",24]}},"signs":[{"p":"63/100","m":1,"signs":[[3,[1,-1,-1,1,-1,1]],[1,[1,1,-1,-1,1,-1]]],"passes":true},{"p":"63/100","m":2,"signs":[[9,[1,-1,-1,-1,1,-1,1,1,1,-1,-1,1,1,-1,-1,1,1,-1,1,-1,1,-1,1,-1,1,-1]],[7,[1,1,-1,1,1,1,1,-1,1,1,-1,-1,1,1,-1,-1,1,1,-1,1,-1,1,-1,1,-1,1]]],"passes":true},{"p":"2/3","m":1,"signs":[[1,[1,-1,-1,1,0,0]],[1,[1,1,-1,1,0,0]]],"passes":true},{"p":"2/3","m":2,"signs":[[1,[1,-1,-1,-1,1,-1,1,1,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[1,[1,1,-1,1,1,1,1,-1,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]],"passes":true},{"p":"7/10","m":1,"signs":[[1,[1,-1,-1,1,1,-1]],[-1,[1,1,-1,-1,-1,1]]],"passes":false},{"p":"7/10","m":2,"signs":[[1,[1,-1,-1,-1,1,-1,1,1,1,1,1,-1,-1,1,1,-1,1,-1,-1,-1,1,-1,1,1,1,-1]],[-1,[1,1,-1,1,1,1,1,-1,1,-1,1,1,-1,-1,1,1,1,1,1,1,-1,1,-1,-1,-1,1]]],"passes":false}],"witness":{"edges":[{"key":"LR","x":[0,1],"y":[0,1],"psi":[0.4857317197068857,0.5138722569574966,0.0,0.0,0.0,0.0,0.0,0.4857317197068857,0.5138722569574966,0.0,0.0,0.0,0.0,0.0]},{"key":"LA","x":[0,1],"y":[3,5],"psi":[0.677237314767155,-0.2033460584495639,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.0]},{"key":"RD","x":[3,6],"y":[0,1],"psi":[0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.677237314767155,-0.2033460584495639,0.0,0.0,0.0,0.0,0.0]},{"key":"L₀","x":[0,1],"y":[4],"psi":[-0.2033460584495639,0.677237314767155,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0]},{"key":"R₀","x":[4],"y":[0,1],"psi":[0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,-0.2033460584495639,0.677237314767155,0.0,0.0,0.0,0.0,0.0]},{"key":"A₀","x":[2],"y":[3,5],"psi":[0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3320414811282964,0.0,0.6242983700203991,0.0]},{"key":"A₁","x":[5],"y":[3,5],"psi":[0.0,0.0,0.0,0.0,0.0,-0.7071067811865476,0.0,0.0,0.0,0.0,-0.3320414811282964,0.0,0.6242983700203991,0.0]},{"key":"D₀","x":[3,6],"y":[2],"psi":[0.0,0.0,0.0,0.3320414811282964,0.0,0.0,0.6242983700203991,0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.0]},{"key":"D₁","x":[3,6],"y":[6],"psi":[0.0,0.0,0.0,0.3320414811282964,0.0,0.0,-0.6242983700203991,0.0,0.0,0.0,0.0,0.0,0.0,0.7071067811865476]}],"masks":[0,0,34,5,17,66,5,1,1,133,2,8,2,261],"read":[[0.3838886795083881,0.3941742015701997,-0.1670581022567989,0.7670676726719248,-0.23031836019777593,0.0,-0.1670581022567989],[0.3941742015701997,0.4283105579895661,-0.09934133889938931,-0.23031836019777593,0.7670676726719248,0.0,-0.09934133889938931],[-0.1670581022567989,-0.09934133889938931,0.32159903370947507,0.3760842478787373,0.33753762810652965,0.7071067811865476,0.32159903370947507],[0.7670676726719248,-0.23031836019777593,0.3760842478787373,-0.16729488893650318,-0.21839032860494662,0.0,0.3760842478787373],[-0.23031836019777593,0.7670676726719248,0.33753762810652965,-0.21839032860494662,-0.28810241598040115,0.0,0.33753762810652965],[-0.1670581022567989,-0.09934133889938931,0.32159903370947507,0.3760842478787373,0.33753762810652965,-0.7071067811865476,0.32159903370947507],[0.0,0.0,0.7071067811865476,0.0,0.0,0.0,-0.7071067811865476]],"p":0.6414393615025155,"b":0.800899095705892,"center":[0.011300141792062205,0.800899095705892]}};</script><script>"use strict";
+const $=id=>document.getElementById(id), wr=(id,s)=>$(id).textContent=s;
+const I='#102c3d',S='#456271',G='#08776d',B='#355eb0',R='#b0401c',L='#c8d7d6',P='#edf3f1',W='#fff',Y='#ffdc92';
+const line=(x,y,u,v,c=L,k=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>';
+const txt=(x,y,s,c=I,size=15,w=475,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+a+'">'+s+'</text>';
+const rect=(x,y,w,h,c=P,r=5)=>'<rect x="'+x+'" y="'+y+'" rx="'+r+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const pt=(x,y,c=G,r=5,s=W)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.6"/>';
+const draw=(id,h,s)=>$(id).innerHTML='<svg role="img" aria-label="'+$(id).closest('article').querySelector('h3').textContent+'" viewBox="0 0 500 '+h+'">'+s+'</svg>';
+const curve=(a,c,k=3)=>'<polyline stroke-width="'+k+'" stroke="'+c+'" fill="none" points="'+a.map(x=>x.join(',')).join(' ')+'"/>';
+$('export').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+const src=data.witness, p0=src.p, bb=data.path.boxes.p, big=BigInt(bb[0]),frac=z=>'0.'+z;
+const pressed=(e,b)=>e.setAttribute('aria-pressed',!!b);
+function stairs(p,mode=2,key=''){
+ const d=mode===0||mode===-1?14:mode===1?15:p<=.5?10:p<=p0?14:p<=2/3?15:p<=.8?16:p<=8/9?17:18;
+ wr('pv',mode===0?'B²':mode===-1?'Below B²':mode===1?'Above B²':key||p.toFixed(4));wr('err',(50*(1-Math.sqrt(p))).toFixed(6)+'% maximum error');wr('dv',d+' dimensions');
+ let x=t=>40+862*(t-.5),y=n=>247-(n-10)*25,s=txt(7,19,'Dimension',S,14,600,'start');
+ for(let j of [10,12,14,15,16,17,18])s+=line(40,y(j),471,y(j))+txt(24,y(j)+5,j);
+ for(let j of [.5,.6,.7,.8,.9,1])s+=txt(x(j),270,j.toFixed(1),S,14);
+ s+=line(x(p),32,x(p),250,B,1.7,'4 5');
+ for(let [a,b,n] of [[.5,p0,14],[p0,2/3,15],[2/3,.8,16],[.8,8/9,17],[8/9,1,18]])s+=line(x(a),y(n),x(b),y(n),G,3)+pt(x(a),y(n),W,4,G)+pt(x(b),y(n));
+ s+=pt(x(.5),y(10))+pt(x(p),y(d),R,7)+txt(x(p0),172,'B²',R,15,700)+txt(252,293,'Squared bias p',S,15);
+ draw('steps',303,s);
+ let h=txt(6,19,'Last 24-digit grid point below B²',S,14,580,'start')+txt(6,48,frac(big),I,21,650,'start');
+ h+=rect(210,78,80,148,'#fff2d7')+line(50,188,210,188,G,4)+line(290,110,450,110,B,4);
+ h+=txt(24,193,'14',G,16,660)+txt(24,115,'15',B,16,660)+txt(250,67,'B² lies inside',R,14,640);
+ for(let j=-2;j<=3;j++){
+   const u=210+j*80;
+   h+=line(u,212,u,218,S)+txt(u,238,(big+BigInt(j)).toString().slice(-3),S,15);
+   h+=pt(u,j<=0?188:110,j<=0?G:B,4.5)
+ }
+ h+=line(50,212,450,212,S)+txt(250,263,'Last three digits · one unit is 10⁻²⁴',S,14);
+ if(mode!==2)h+=pt(mode===0?250:mode<0?210:290,mode<=0?188:110,R,7);
+ h+=txt(250,294,'Equality belongs to dimension 14',G,15,640);draw('loup',303,h);
+ wr('precise',mode===0?'At the algebraic root B, the fourteen-dimensional reflection attains equality.':mode!==2?'p = '+frac(mode<0?big:big+1n)+' gives '+d+' dimensions.':'The lower chart controls select the two certified endpoints or the exact crossing.');
+ for(let i=0;i<3;i++)pressed($(['below','at','above'][i]),mode===i-1);
+ for(let e of $('marks').children)pressed(e,mode===2&&e.textContent===key);
+}
+for(let [a,b] of [[1,2],[5,8],[16,25],[2,3],[4,5],[8,9],[1,1]]){
+ const e=document.createElement('button');e.textContent=b===1?'1':a+'/'+b;e.onclick=()=>{$('p').value=Math.round(10000*a/b);stairs(a/b,2,e.textContent)};$('marks').append(e)
+}
+for(let [i,key] of ['below','at','above'].entries())$(key).onclick=()=>{$('p').value=6414;stairs(p0,i-1)};
+wr('poly','G(b) = '+data.coords.G.map((n,i)=>n+' b^'+i).reverse().join(' + ').replaceAll('+ -','− '));
+$('p').oninput=()=>stairs(+$('p').value/10000);stairs(p0,0);
+let word=0,count=0;
+function device(){
+ const i=$('edge').selectedIndex,bit=$('bit').selectedIndex,E=src.edges[i],sign=j=>((word&src.masks[j]).toString(2).split('1').length-1)%2?-1:1;
+ const psi=E.psi.map((v,j)=>v*sign(j)*(bit&&j>6?-1:1));
+ let expect=0;
+ for(let u=0;u<7;u++)for(let v=0;v<7;v++)expect+=2*psi[u]*psi[7+v]*src.read[u][v];
+ const points=[[182,166,0,'L'],[318,166,7,'R'],[52,166,10,'A'],[448,166,3,'D'],[182,48,11,'L₀'],[318,48,4,'R₀'],[52,48,2,'A₀'],[52,284,5,'A₁'],[448,48,9,'D₀'],[448,284,13,'D₁']];
+ const pairs=[[0,1],[0,2],[1,3],[0,4],[1,5],[2,6],[2,7],[3,8],[3,9]];
+ let t='';
+ pairs.forEach(([a,b],j)=>{
+   const [x,y]=points[a],[u,v]=points[b];let cx=(x+u)/2,cy=(y+v)/2;
+   t+=line(x,y,u,v,j===i?R:L,j===i?6:3)+rect(cx-19,cy-13,38,26,j===i?Y:P)+txt(cx,cy+5,src.edges[j].key,I,14,650);
+   pressed($('calls').children[j],word&(1<<j))
+ });
+ points.forEach(([x,y,j,str],idx)=>{
+   if(pairs[i].includes(idx))t+=pt(x,y,Y,37);
+   t+=pt(x,y,sign(j)===1?I:R,30)+txt(x,y-2,str+(sign(j)===1?' +':' −'),W,16,650)+txt(x,y+16,idx<4?'2D':'1D',P,13)
+ });
+ t+=txt(252,289,'4 × 2D   +   6 × 1D',G,18,650)+txt(252,313,'Total dimension 14',S,14);
+ draw('tree',337,t);wr('count',count+' calls');
+ let s='';['R.a','R.b','D₀','A.a','L₀','A.b','D₁'].forEach((u,j)=>s+=txt(79+63*j,19,u));
+ ['L.a','L.b','A₀','D.a','R₀','A₁','D.b'].forEach((u,j)=>{
+    s+=txt(22,57+42*j,u);
+    src.read[j].forEach((v,k)=>{
+       const x=79+63*k,y=52+42*j;
+       if(E.x.includes(j)&&E.y.includes(k))s+=rect(x-31,y-21,62,42,'#d59100');
+       s+=rect(x-28,y-18,56,36,Math.abs(v)<.00001?P:v>0?G:R)+txt(x,y+5,Math.abs(v)<.00001?'0':v.toFixed(2),Math.abs(v)<.00001?S:W,14,620)
+    })
+ });
+ draw('K',333,s);
+ wr('state','Answer '+(expect<0?1:0)+' · Expectation '+expect.toFixed(7)+' · Correct '+(50*(1+Math.abs(expect))).toFixed(5)+'%');
+ wr('statevec',psi.map(x=>x.toFixed(6)).join(', '));
+}
+function reset(){count=word=0;device()}
+src.edges.forEach(({key},j)=>{const btn=document.createElement('button');btn.textContent=key;btn.onclick=()=>{word^=1<<j;count++;device()};$('calls').append(btn);$('edge').add(new Option(key))});
+$('edge').onchange=reset;$('bit').onchange=reset;$('reset').onclick=reset;reset();
+const points=data.breaks.points;
+let side=0;
+function hubs(){
+ let chosen=$('degree').selectedIndex,cur=points[chosen],z=cur.sides[side];
+ const X=r=>76+393*Math.log(r/3)/Math.log(1000/3),Y=u=>251-(u-.778)*18000;
+ let t=txt(10,18,'Offset at crossing',S,14,600,'start');
+ for(let j of [.778,.78,.782,.784,.786,.788,.79])t+=line(76,Y(j),469,Y(j))+txt(42,Y(j)+5,j.toFixed(3),S,14);
+ for(let j of [3,5,10,24,50,100,1000])t+=txt(X(j),273,j,S,14);
+ t+=line(76,Y(.7787099934),469,Y(.7787099934),R,1.5,'5 4')+txt(415,224,'Cubic limit',R,14,640);
+ t+=curve(points.map(d=>[X(d.r),Y(d.lo/1e9)]),G,2);
+ points.forEach((d,i)=>t+=pt(X(d.r),Y(d.lo/1e9),i===chosen?R:G,i===chosen?7:4.3));
+ draw('trend',303,t+txt(260,298,'Hub degree r',S,14));
+ let s=txt(14,20,'Trace-form signatures',S,14,580,'start')+line(250,33,250,182,I);
+ const total=z.signature.reduce((a,b)=>a+b,0);
+ z.signature.forEach((v,i)=>{
+   let y=50+i*36;
+   s+=txt(12,y+5,['1','x','1 − v − x²','x(1 − v − x²)'][i],S,14,520,'start')+rect(250+Math.min(0,21*v),y-10,Math.abs(21*v),20,v>=0?G:R)+txt(447,y+5,v,I,16,600);
+ });
+ draw('sigs',215,s+txt(250,207,'Sum = '+total,total>0?G:R,17,640));pressed($('lower'),!side);pressed($('upper'),side);
+ $('admit').className='note'+(side?' hot':'');wr('admit','v = '+(z.v/1e9).toFixed(9)+' · p = '+z.p+' · '+cur.n+' cases need '+z.dim+' dimensions.');
+ wr('sturm',z.left.join('  ')+'\n'+z.right.join('  '));
+}
+points.forEach(d=>$('degree').add(new Option(d.r)));$('degree').onchange=hubs;$('lower').onclick=()=>{side=0;hubs()};$('upper').onclick=()=>{side=1;hubs()};hubs();
+function signs(){
+ const m=data.signs[2*$('target').selectedIndex+$('variables').selectedIndex];let t='';
+ m.signs.forEach(([sig,seq],i)=>{
+   let y=21+i*84;
+   t+=txt(8,y,'H'+(i?'₁':'₀')+'    signature '+sig,S,15,660,'start');
+   seq.forEach((v,j)=>{
+    let x=10+j*480/seq.length;
+    t+=rect(x,y+14,480/seq.length-2,32,v===1?G:v===-1?R:P,3)+txt(x+240/seq.length-1,y+36,v===1?'+':v===-1?'−':'0',v?W:S,15,650)
+   })
+ });draw('signs',165,t);wr('answer','Signature sum '+(m.signs[0][0]+m.signs[1][0])+' · '+(m.passes?'Feasible':'Impossible')+' for the compressed star.');
+ $('answer').className='note'+(m.passes?'':' hot');
+}
+function sizes(){
+ let n=+$('n').value;$('d').max=2*n-1;
+ let d=+$('d').value,m=2*d*d+(7*n+1)*d+n*n+2*n;wr('nv',n);wr('dd',d);
+ let s='';['n cases and d charged dimensions','Quadratic equations in '+m+' coordinates','Two trace matrices of order 5^'+m,'First nonzero signs → feasibility'].forEach((l,i)=>{
+  if(i)s+=line(250,i*51-16,250,i*51+4,G,2);
+  s+=rect(19,3+i*51,462,36,i===3?I:P)+txt(250,26+i*51,l,i===3?W:I,16,610)
+ });
+ draw('sizes',200,s);wr('size','Each unreduced matrix order has '+(1+Math.floor(m*Math.log10(5))).toLocaleString('en-US')+' decimal digits. The four-center test needs order 10.');
+}
+$('variables').onchange=signs;$('target').onchange=signs;$('n').oninput=sizes;$('d').oninput=sizes;signs();sizes();
+function grid(){
+ const k=+$('save').value;
+ $('rem').max=k;
+ const j=+$('rem').value;
+ wr('saveout',k);wr('remout',j);
+ let t=txt(35,16,'k',S,14,600);
+ for(let i=1;i<=12;i++){
+    const y=14+22*i;
+    t+=txt(35,y+5,i,S,14);
+    for(let l=1;l<=i;l++){
+       const x=36+35*l;
+       if(i===k&&l===j)t+=rect(x-17,y-11,34,22,I,5);
+       t+=rect(x-14,y-8,28,16,2*l>=i?G:'#ffe4b4',4)+txt(x,y+4,l,2*l>=i?W:I,12,600);
+    }
+ }
+ t+=txt(255,59,'Each tile gives j',S,14,600,'start')+rect(255,75,24,15,G,4)+txt(290,88,'Reaches saturation',I,14,520,'start');
+ t+=rect(255,102,24,15,'#ffe4b4',4)+txt(290,115,'Strictly below',I,14,520,'start');
+ draw('grid',299,t);
+ const result=2*j>=k?'V = 1 for every degree.':'V < 1 for every degree and in the limit.';
+ wr('bandanswer','k = '+k+' and j = '+j+' · '+result+' Test size at most '+(3*k-2)+'.');
+}
+$('save').oninput=grid;$('rem').oninput=grid;grid();
+function planes(lift){
+ const info=data.bands.threeHubLift,vals=lift?info.bankOverQ.map(x=>{let [a,b]=x.split('/');return a/b}):[.8,1.8,.8],v=lift?.75:.8;
+ let t=line(42,197,230,197,I,2)+line(42,197,42,15,I,2)+line(42,197,213,26,'#c28023',2,'5 4');
+ for(let i of [0,1]){
+   let x=42+(2-i)*76,y=197-(1+i)*76;
+   t+=line(42,197,x,y,i?B:G,3)+pt(x,y,i?B:G,6)+txt(x+11,y-8,i?'z₂':'z₁',i?B:G,15,650)
+ }
+ t+=txt(43,213,'0',S,13)+txt(145,227,'Limiting plane',S,14,600);
+ t+=txt(263,25,lift?'Finite weight / q':'Limiting weight',I,15,600,'start');
+ vals.forEach((z,i)=>{
+   let y=54+i*62;
+   t+=txt(263,y,['Left','Middle','Right'][i],S,14,600,'start')+txt(463,y,z.toFixed(5),I,14,620,'end');
+   t+=rect(263,y+9,200,13,P)+rect(263,y+9,100*z,13,G)+line(263+100*(v+(i===1)),y+5,263+100*(v+(i===1)),y+26,R,2.5);
+ });
+ draw('plane',266,t+txt(250,255,'Red ticks show the required weights at v = '+v,R,14,550));
+ wr('facts',lift?info.n.toLocaleString('en-US')+' cases · '+info.dimension.toLocaleString('en-US')+' dimensions. All three weights exceed their demands.':'Three hubs at the limit v = 4/5. All three projection requirements hold at equality.');
+ pressed($('lim'),!lift);pressed($('lift'),lift);
+}
+$('lim').onclick=()=>planes(false);$('lift').onclick=()=>planes(true);planes(false);
+</script></body></html>

@@ -1,0 +1,95 @@
+<header><nav><b>OBELISK &nbsp; / &nbsp; 11</b><a href="#stair">Price</a><a href="#device">Run a word</a><a href="#banks">Larger hubs</a><a href="#signature">Polynomial signs</a><a href="#residue">Steps by saving</a><a id="export" download="report11.json">Save data</a></nav></header>
+<main>
+<section id="stair">
+<small>11.1 &nbsp; / &nbsp; Four linked centers</small>
+<h1>When does the fifteenth dimension become necessary?</h1>
+<p>Every finite toggle sequence is legal. The case is hidden after loading, and one final measurement must answer for all nine cases. Choose a squared bias p = (1 − 2e)², where e is the largest allowed probability of error.</p>
+<div class="hero">
+<div><small>Squared bias</small><strong id="pv"></strong><span id="err"></span></div>
+<div><small>Quantum</small><strong id="dv"></strong><span>All summands charged</span></div>
+<div><small>Classical</small><strong>18 points</strong><span>Every positive bias</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>Exact minimum for nine cases</h3>
+<div id="steps"></div>
+<label>Squared bias<input id="p" type="range" min="5000" max="10000" value="6414"></label>
+<div class="flex" id="marks"></div>
+<p>Closed dots include equality. The star reaches 5/8. The four-center path reaches the new algebraic boundary B².</p>
+</article>
+<article class="card"><h3>One step, magnified by 10²⁴</h3>
+<div id="loup"></div>
+<div class="flex"><button id="below">Last grid point below</button><button id="at">At B²</button><button id="above">First above</button></div>
+<div class="note" id="precise" aria-live="polite"></div>
+<details><summary>Why this step has no radical expression</summary><p>The bias B is a root of the irreducible polynomial below. Reductions modulo 47, 67 and 19 force Galois group S₂₀. B and B² both fall outside expressions in rational numbers and radicals.</p><pre id="poly"></pre></details>
+</article></div>
+</section>
+<section id="device">
+<small>11.2 &nbsp; / &nbsp; Implementing the equality case</small>
+<h2>One observable for every word</h2>
+<p>Each edge is one possible case. Each vertex is a subspace of the device. An edge command flips all signs beyond that edge. Only the relative sign of the loaded endpoints matters. The display exposes internal state for inspection.</p>
+<div class="duo">
+<article class="card"><h3>The four-center path at B²</h3><div id="tree"></div>
+<label>Loaded case<select id="edge"></select></label>
+<label>Initial bit<select id="bit"><option>0</option><option>1</option></select></label>
+<div class="flex" id="calls"></div><button id="reset">Clear word</button> <span id="count" class="fine"></span>
+</article>
+<article class="card"><h3>The same seven-by-seven block K</h3><div id="K"></div>
+<p>The highlighted block supplies the loaded edge’s singular directions. The common observable has K and its transpose in the off-diagonal blocks. All fourteen dimensions belong to the device.</p>
+<div class="note" id="state" aria-live="polite"></div>
+<details><summary>Current amplitudes, rounded for display</summary><pre id="statevec"></pre></details>
+</article></div>
+</section>
+<section id="banks">
+<small>11.3 &nbsp; / &nbsp; A fixed-size test at every degree</small>
+<h2>What changes with larger hubs?</h2>
+<p>Four hubs of degree r can save four dimensions on 4r − 3 cases up to a sharp crossing. The horizontal coordinate is logarithmic. Vertical values are the normalized offset v = 1/(1 − p) − (r − 1). The chart magnifies the difference from the limiting cubic.</p>
+<div class="duo">
+<article class="card"><h3>Certified crossings of the path</h3>
+<div id="trend"></div>
+<label>Hub degree<select id="degree"></select></label><p>Each displayed crossing is enclosed between adjacent billionths. Connecting segments guide the eye. The proof of convergence is independent of these samples.</p>
+</article>
+<article class="card"><h3>Count the admissible roots</h3>
+<div class="flex"><button id="lower">Lower endpoint</button><button id="upper">Upper endpoint</button></div>
+<div id="sigs"></div>
+<div class="note" id="admit" aria-live="polite"></div>
+<p>A positive sum proves a root exists in the required interval. The signs use exact arithmetic in the coefficient field. A separate Sturm count checks every endpoint.</p>
+<details><summary>Sturm sign lists in descending degree</summary><pre id="sturm"></pre></details>
+</article></div>
+</section>
+<section id="signature">
+<small>11.4 &nbsp; / &nbsp; The all-size formula</small>
+<h2>From polynomial signs to a dimension</h2>
+<p>For a proposed size d, the formula uses a sum of squared residuals P. Two matrix signatures decide whether P can vanish. The minimum is 2n minus the number of feasible sizes below 2n. The direct expression is finite and grows quickly.</p>
+<div class="duo">
+<article class="card"><h3>Inspect a reduced toggle test</h3>
+<label>Slack equation<select id="variables"><option>X² = 2 − 3p</option><option>X² + Y² = 2 − 3p</option></select></label>
+<label>Squared bias<select id="target"><option>63/100</option><option selected>2/3</option><option>7/10</option></select></label>
+<div id="signs"></div><div class="note" id="answer"></div>
+<p>The signs come from the first nonzero coefficient in each characteristic term. Zeros are skipped in the variation count. The same test includes a circle and a repeated root.</p>
+</article>
+<article class="card"><h3>Why compress the test first?</h3>
+<label>Cases n<input type="range" id="n" min="2" max="100" value="9"><output id="nv"></output></label>
+<label>Trial dimensions d<input type="range" id="d" min="1" max="17" value="14"><output id="dd"></output></label>
+<div id="sizes"></div><div class="note" id="size"></div>
+<p>Matrix orders here describe the arithmetic needed by a formula. They are never added to the physical memory. For four linked centers the separate root test uses order ten for every degree.</p>
+</article></div></section>
+<section id="residue">
+<small>11.5 &nbsp; / &nbsp; The geometry of a saving</small>
+<h2>Which steps reach the end of their band?</h2>
+<p>For a saving of k dimensions, write n = (r − 1)k + j with 1 ≤ j ≤ k. The threshold reaches the upper end precisely when 2j ≥ k. The same divide persists in the limit of large r.</p>
+<div class="duo">
+<article class="card"><h3>Every residue, grouped by saving</h3>
+<div id="grid"></div>
+<label>Saving k<input id="save" type="range" min="1" max="12" value="4"><output id="saveout"></output></label>
+<label>Residue j<input id="rem" type="range" min="1" max="4" value="1"><output id="remout"></output></label>
+<div class="note" id="bandanswer"></div>
+<p>The diagram tests saturation only. Below saturation the sign formula decides each input. Compression reduces each test to at most 3k − 2 combined rows and columns.</p>
+</article>
+<article class="card"><h3>When the bank spaces intersect</h3>
+<div id="plane"></div>
+<div class="flex"><button id="lim">Limiting vectors</button><button id="lift">Finite construction</button></div>
+<div id="facts" class="note"></div>
+<p>The two arrows are the rescaled differences of edge directions in the limiting plane. The end banks are the axes. The middle bank is their diagonal. The finite construction separates the spaces in an auxiliary Gram calculation.</p>
+</article></div></section>
+<footer>Integration Report 11 · Offline edition. The displayed expectation uses the stored matrix rounded to machine precision. The exact decisions use certified intervals, algebraic endpoints and integer counts.</footer>
+</main><script>const data=__PAYLOAD__;</script><script>__SCRIPT__</script></body></html>
