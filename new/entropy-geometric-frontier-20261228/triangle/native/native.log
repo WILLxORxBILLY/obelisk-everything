@@ -1,0 +1,106 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+RankFour.obl 89a3d46b9e04132b626d76b688998113a33972983812fee52031ab6252439ba3
+0 reuse proved {'status': 'reusable'}
+1 reversible proved {'status': 'bijective_two_sided_congruence'}
+2 covers refuted {'answers': [0, 1], 'collision': [0, 7], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+3 reversible refuted {'action_index': None, 'colliding_cases': [0, 7], 'reason': 'view_collision'}
+4 reversible proved {'status': 'bijective_two_sided_congruence'}
+5 reuse refuted {'actions': [0, 0], 'colliding_states': [0, 3], 'reason': 'successor_divergence'}
+6 reversible proved {'status': 'bijective_two_sided_congruence'}
+7 reuse refuted {'actions': [1, 1], 'colliding_states': [0, 8], 'reason': 'successor_divergence'}
+8 reversible proved {'status': 'bijective_two_sided_congruence'}
+9 reuse refuted {'actions': [2, 2], 'colliding_states': [0, 4], 'reason': 'successor_divergence'}
+10 reversible proved {'status': 'bijective_two_sided_congruence'}
+11 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+12 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+13 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+14 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+15 positive judgments and 15 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 5aa0241fc376c28ad03f7b006b1f702611ad56c7bccb101864b7aa66a381b290
+'Cert_RankFour.modelD_valid' depends on axioms: [propext]
+'Cert_RankFour.alg_g_verified' depends on axioms: [propext]
+'Cert_RankFour.alg_p_verified' depends on axioms: [propext]
+'Cert_RankFour.alg_s_verified' depends on axioms: [propext]
+'Cert_RankFour.alg_r_verified' depends on axioms: [propext]
+'Cert_RankFour.alg_v_verified' depends on axioms: [propext]
+'Cert_RankFour.alg_w_verified' depends on axioms: [propext]
+'Cert_RankFour.j_0_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_RankFour.j_1_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_RankFour.j_3_reversible_refuted' depends on axioms: [propext]
+'Cert_RankFour.j_4_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_5_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_RankFour.j_6_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_7_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_RankFour.j_8_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_9_reuse_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_RankFour.j_10_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_11_force_checked' depends on axioms: [propext]
+'Cert_RankFour.j_12_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_RankFour.j_13_force_checked' depends on axioms: [propext]
+'Cert_RankFour.j_14_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 e5cb026cec38599a02a01fe99120388b862ad2dc6d9a4710af114a2e515cec07
+Packet.obl f6b32b390833b5d685d58f2bc4d0f78de381c82bb250ab68266434aad258ef56
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+7 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+8 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+9 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+10 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+11 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+12 covers proved {'attained_classes': 4, 'status': 'determined'}
+13 covers proved {'attained_classes': 4, 'status': 'determined'}
+14 covers proved {'attained_classes': 4, 'status': 'determined'}
+15 covers proved {'attained_classes': 4, 'status': 'determined'}
+16 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+17 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+18 covers proved {'attained_classes': 8, 'status': 'determined'}
+19 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+20 positive judgments and 20 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 4d8083de9606cbf4177d93a58d9809dd75c7f7bce2726e56dd31ee3495cb2af1
+'Cert_Packet.modelD_valid' depends on axioms: [propext]
+'Cert_Packet.alg_p_verified' depends on axioms: [propext]
+'Cert_Packet.alg_q_verified' depends on axioms: [propext]
+'Cert_Packet.alg_r_verified' depends on axioms: [propext]
+'Cert_Packet.alg_w_verified' depends on axioms: [propext]
+'Cert_Packet.alg_x_verified' depends on axioms: [propext]
+'Cert_Packet.alg_y_verified' depends on axioms: [propext]
+'Cert_Packet.alg_z_verified' depends on axioms: [propext]
+'Cert_Packet.alg_u_verified' depends on axioms: [propext]
+'Cert_Packet.alg_cc_verified' depends on axioms: [propext]
+'Cert_Packet.alg_ll_verified' depends on axioms: [propext]
+'Cert_Packet.alg_uu_verified' depends on axioms: [propext]
+'Cert_Packet.j_0_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_1_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_2_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_3_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_4_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_5_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_6_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_7_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_8_force_checked' depends on axioms: [propext]
+'Cert_Packet.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Packet.j_10_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Packet.j_11_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Packet.j_12_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Packet.j_13_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Packet.j_14_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Packet.j_15_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Packet.j_16_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Packet.j_17_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Packet.j_18_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Packet.j_19_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 35836a9aa5a9b82df34cc573a02b06f67c5ce71f00a3deea1177ac4a1d9e0fe5
+Every native read and named profile agrees with independent bit arithmetic
+67 spans x 15 actors, exact total and guarded checks {(0, 'guard only'): 15, (1, 'guard only'): 90, (1, 'unstable'): 120, (2, 'guard only'): 60, (2, 'unstable'): 360, (3, 'unstable'): 120}
+Rank four closure sizes [2, 4, 8, 16] guarded 11,44,14 [2, 3, 6, 7, 10, 11, 14, 15] [8, 9, 10, 11, 12, 13, 14, 15] [10, 11, 14, 15]
+4382 words | 286 flats fixed | 3 x 511 commands | 6279168 active executions
+All 1024 private offsets silent on both steps of every command
+Packet sign, raw bit seven and XOR actions checked on the embedded eight-word section
+PASS

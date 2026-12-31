@@ -1,0 +1,40 @@
+# Coordinates 1,2,4,8 in order. The cases are exactly the nonzero profiles.
+model RankFour {
+ port [e,f,h,t]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+g = other(e,h)
+p = other(e,f)
+s = other(f,h)
+r = other(e,t)
+v = other(f,t)
+w = other(h,t)
+case live = [e,f,p,h,g,s,other(p,h),t,r,v,other(p,t),w,other(e,w),other(f,w),other(p,w)]
+read x = compare(e,live)
+read y = compare(f,live)
+read z = compare(h,live)
+read k = compare(t,live)
+read ghit = compare(g,live)
+prove reuse(live,x,[turn(h)])
+prove reversible(live,[x],x,[turn(h)])
+refute covers([x],z)
+refute reversible(live,[x],z,[turn(h)])
+prove reversible(live,[x,z],z,[turn(h)])
+refute reuse(live,x,[turn(f)])
+prove reversible(live,[x,y],x,[turn(f)])
+refute reuse(live,[x,y],[turn(f),turn(g)])
+prove reversible(live,[x,y,z],x,[turn(f),turn(g)])
+refute reuse(live,[x,y,z],[turn(f),turn(g),turn(t)])
+prove reversible(live,[x,y,z,k],x,[turn(f),turn(g),turn(t)])
+case test = [e,t]
+case once = [turn(h,e),turn(h,t)]
+case again = [turn(h,turn(h,e)),turn(h,turn(h,t))]
+read initial = compare(e,test)
+read checkhit = compare(h,test)
+read after = compare(e,once)
+read first = compare(t,once)
+read second = compare(t,again)
+prove force(initial,0,after,0)
+refute covers([initial,after],checkhit)
+prove force(initial,0,other(first,checkhit),0)
+prove force(initial,0,second,0)
