@@ -22,3 +22,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o M
 'PacketMasks.relabel' depends on axioms: [propext, Quot.sound]
 'PacketMasks.partition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+b509b9821955a933ef4f5dfa21ed722648f36d13642381addd54b569dd540406  Merge.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Merge.olean Merge.lean
+'ClosedMerge.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedMerge.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedMerge.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedMerge.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

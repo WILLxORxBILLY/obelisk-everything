@@ -10,7 +10,7 @@ build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/gauge.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
 trap 'rm -rf -- "$build"' EXIT
-for m in Gauge Masks; do
+for m in Gauge Masks Merge; do
   src="$here/$m.lean"
   cp "$src" .
   sha256sum "$m.lean"
