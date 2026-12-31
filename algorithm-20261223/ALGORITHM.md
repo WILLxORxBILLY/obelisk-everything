@@ -1256,6 +1256,8 @@ Templates in this folder:
 
 **Step 2c. One answer or a set of permitted answers?** If any permitted action will do, the record needs a cover, not a partition (`drive:WITNESS-TO-AUTONOMY §2`). Test that every record class shares a permitted action, and that this survives each step.
 
+**Step 2d. Forced or supplied? (Dec 31, from section 1.20.)** Before supplying an algebra word, check it against the forcing chain. `other`, `change`, `compare`, `turn`, `braid` and `produce` are each the only object meeting a criterion the record states (1.20). Supply only what 1.20 lists as still supplied: that the comparison separates, one bit as the unit of a reading, the per-anchor reading of `compare`'s price (`SEMANTICS.md`, choice 9), and that no tie between fused parts is declared. A model's tables, dynamics, menus, charts and weights are still supplied (section 1.18, layer 3); name each one in the report's second section.
+
 **Step 3. Test (`covers`).** Run `covers(S, T)`. One of two things comes back:
 - `Determined`: no two cases with one record and two answers. The answer is forced.
 - `Collision(i₀, j₀)`: the least such pair under the fixed order. The answer is not forced on that pair.
@@ -1284,7 +1286,9 @@ Templates in this folder:
 
 **Checking new work against what is already here** (Dec 25).
 - A new `.obl` program can be checked against the dictionary's semantics by running `python3 -I algorithm-20261223/checks/obl_eval2.py path/to/folder` from the repo root. Each judgment prints as holding, not holding or skipped. The 38,066 judgments already evaluated serve as a conformance suite for any future implementation of the language.
-- `python3 -I algorithm-20261223/checks/run_all.py` reruns every check in this folder and reports any change from its saved log.
+- `python3 -I algorithm-20261223/checks/run_all.py` reruns every check in this folder and reports any change from its saved log. It takes about 30 minutes; give it a timeout of an hour.
+- A new general claim can be added to `checks/lean/Chain.lean` (Lean 4.15 core, no Mathlib) with a `#print axioms` line; the compile must show no `sorryAx`. `checks/row_map.py` then says whether it rests on the comparison axioms.
+- `python3 -I algorithm-20261223/checks/quote_check.py` finds every quote of this document in the collection; `--full` also opens the split Drive zips.
 
 ## 4.2 Choices the record leaves open (declare them)
 
