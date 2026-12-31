@@ -604,6 +604,14 @@ Beal F18 frame are one process: the random F18 process with a fixed actor law, r
 through "which site". The cylinder's dissipation is the hidden actor. Keep the actor and
 the tick becomes a single mirror (an F18 turn) with no loss.
 
+**Correction (section 37, Dec 31).**
+- "One process" is too strong. The match is for one tick, from a case drawn evenly inside its
+  site. The partitions are not lumpable: on construction (a), two ticks without a fresh draw
+  inside the site differ from two cylinder ticks in 12 of 16 entries. From A the return is 1/2,
+  not 5/24 (`cylinder_two_tick_check.py`).
+- The cylinder's chain is realized only with that fresh draw at every tick.
+- n = 8 is no longer open at one tick (section 37).
+
 ## 8. B14's open premise with a native cost
 
 **The record's question (B14, 10:02 AM).** A binary reading with persistence (each value
@@ -2983,6 +2991,47 @@ the Drive synthesis `Obelisk-Dec21-continuation-SYNTHESIS-20261230.md`, section 
 Together with section 35, both B05 questions of section 6 (items 5 and 6) now have proofs for
 every m.
 
+## 37. The cylinder for every power of two, one tick (open item 8; from the Drive backfill)
+
+Source: `Codex-sharp-full-uniform-one-turn-cylinder-20261226.md` and its zip, in
+`5-conversations/20261231-drive-recovery-backfill/`. It is a construction by the recovery effort,
+26 Dec, which answered section 7g's open case. Separately, `Codex-Beal-Fork-successor-cylinder-qualification-20261225.md`
+qualified 7g.
+
+**What it claims.**
+- The bound is one actor turn per tick, with every case equally likely and any partition of the
+  cases into sites (cosets or not). One turn moves half the cases, which gives the sharp tick:
+  - n/(8(n-1)) for the cylinder (1/7 at n = 8);
+  - n/(4(n-1)) for the n-step path (2/7 at n = 8).
+- A counting construction attains these sharp ticks:
+  - two commuting actors (turns about e0 and e2);
+  - cases grouped by which actors move them: singletons, A-pairs, B-pairs, squares;
+  - each moving group assigned to one edge of the site graph.
+- Results:
+  - the n = 8 path on GF(2)^6 at tick 1/4, and on GF(2)^8 at the sharp tick 2/7;
+  - the n = 8 cylinder on GF(2)^16 at 1/7;
+  - every power of two n >= 8 at n/(8(n-1)), by a rounding argument, in a large enough space.
+  None of the blocks are cosets.
+- Being a power of two is necessary: site (0,0) has mass 1/n^3, which must have a denominator
+  dividing 4^m.
+- **Limits it keeps.**
+  - The host's own tick, 1/4, is beyond one elementary turn per tick for n >= 3.
+  - Two ticks without a reset cannot match. The two actors commute and are involutions, so the
+    block containing 0 keeps a positive two-tick excess. For n = 8: return 1409/1568 actual
+    against 55/147 for the square.
+
+**Checked here.**
+- `cylinder_path8_check.py` (own code, built only from the counts the report publishes): the
+  n = 8 path on GF(2)^8 at tick 2/7 is exact in every one-tick entry, and none of the 8 blocks is
+  a coset.
+- `cylinder_two_tick_check.py`: the two-tick mismatch on 7g's own n = 2 construction (above).
+- Not run here: the report's own script (`verify_sharp.py`), and the n = 8 cylinder on GF(2)^16
+  (65,536 cases). The rounding proof for all powers of two was read, not re-derived line by line.
+
+**So item 8 is answered for one tick**, for every power of two, with sites that need not be
+cosets. A single process over many ticks, with no fresh draw inside the site, is impossible for
+these commuting two-actor mixtures. That is the honest form of 7g's reading.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
@@ -3000,8 +3049,9 @@ every m.
 7. Same-length rational minimum with equal products (B15): still 9 <= N(8) <= 12. Size 9 needs two
    monic degree-9 polynomials with positive rational roots that differ only by c·x. Without the
    product condition the minimum is k + 1 for k <= 9 and k = 11 (section 34, Lean).
-8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
-   that are not cosets, and any n = 2^k >= 8.
+8. Cylinder and F18: one tick done for every power of two (n = 2, 4 in 7g; n >= 8 by the
+   recovery effort's construction, path case rechecked here; section 37). Many ticks without a
+   fresh draw inside the site: impossible for these mixtures (section 37).
 9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
    algorithm's step 5, once step 5 is declared as least turns and least window (14c); the
    answer side only, not permission (14d). The readings step holds for every binary reading
