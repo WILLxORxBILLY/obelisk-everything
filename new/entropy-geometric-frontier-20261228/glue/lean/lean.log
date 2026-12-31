@@ -1,0 +1,24 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fca829789b113f0aed29a02031c04ecb4e9daf3774981a48f0e5f5baab85dd4a  Gauge.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Gauge.olean Gauge.lean
+'PacketGauge.balanced_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.component_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.zero_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketGauge.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+eec99fcfc5845df73c328fbdd12605dd6a83eb3dcaf1f2292e69ee0af929970b  Masks.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Masks.olean Masks.lean
+'PacketMasks.necessary' does not depend on any axioms
+'PacketMasks.join' depends on axioms: [Quot.sound]
+'PacketMasks.build_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketMasks.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketMasks.relabel' depends on axioms: [propext, Quot.sound]
+'PacketMasks.partition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
