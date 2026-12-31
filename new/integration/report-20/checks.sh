@@ -10,4 +10,4 @@ sha256sum -c inputs/pins.txt
 if grep -nE '^[[:space:]]*(private |protected )?axiom |\b(sorry|admit|native_decide)\b' Joint.lean; then exit 1; fi
 lean -j2 -DwarningAsError=true Joint.lean
 for f in audit frontier thresholds witness native20;do python3 -B "$f.py";done
-echo 'PASS · 11 supporting Lean theorems, five mathematical replays and 9 native judgments with individual reversals'
+echo 'PASS · 12 supporting Lean theorems, five mathematical replays and 9 native judgments with individual reversals'

@@ -74,6 +74,25 @@ def words : Nat → List (List Nat)
   | 0 => [[]]
   | n+1 => [] :: (words n).flatMap fun w => [0::w,1::w,2::w]
 theorem monitor : (words 3).length = 40 ∧ (words 3).all (fun w => ok w == check w) = true := by decide
+/-- Clearing the denominator of the extra-monitor bound. -/
+theorem monitored (m q n d : Nat) (mpos : 0 < m) (qpos : 1 < q)
+    (npos : 0 < n) (fiber : n ≤ q*d) : m*n < n+(m*q-1)*d := by
+  have u := Nat.mul_le_mul_left m fiber
+  rw [← Nat.mul_assoc] at u
+  have t := Nat.mul_pos mpos (show 0 < q by omega)
+  obtain ⟨z,hz⟩ := Nat.exists_eq_add_of_le t
+  rw [hz,Nat.add_mul,Nat.one_mul] at u
+  rw [hz]
+  simp only [Nat.add_sub_cancel_left]
+  by_cases a : d < n
+  · omega
+  · have v : m < m*q := by
+      simpa using Nat.mul_lt_mul_of_pos_left qpos mpos
+    have w := Nat.mul_le_mul_right n (show m ≤ z by omega)
+    have y := Nat.mul_le_mul_left z (show n ≤ d by omega)
+    omega
+
+#print axioms monitored
 #print axioms periodic_collision
 #print axioms crossing
 #print axioms closed_lower
