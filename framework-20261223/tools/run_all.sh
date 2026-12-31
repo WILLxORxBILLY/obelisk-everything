@@ -73,9 +73,9 @@ report "checks/NoneToSpare.lean, WhatComesOut.lean, PaidStep.lean (each imports 
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/OwnWays.olean" OwnWays.lean 2>&1 && lean -o "$WORK/olean37/Worlds.olean" Worlds.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit42.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Worlds.lean, Audit42.lean (imports Worlds, OwnWays)" $rc "see output"
-out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Worlds.olean" Worlds.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Past.olean" Past.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit43.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Flight.lean 2>&1); rc=$?
+out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Worlds.olean" Worlds.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Past.olean" Past.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit43.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Flight.olean" Flight.lean 2>&1 && lean -o "$WORK/olean37/Count.olean" Count.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit44.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
-report "checks/Past.lean (imports Worlds), Audit43.lean, Flight.lean (import Past)" $rc "see output"
+report "checks/Past.lean (imports Worlds), Audit43.lean, Flight.lean (import Past), Audit44.lean (imports Flight, Count)" $rc "see output"
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Many.olean" Many.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit41.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Many.lean, Audit41.lean (imports Many)" $rc "see output"
