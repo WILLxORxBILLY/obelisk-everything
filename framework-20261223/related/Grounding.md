@@ -743,6 +743,7 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 200.
 3. *Silent to both:* one pair does not settle it. What is made next does: not other.
 4. *So every pair has the same rule,* and nobody asked for it. [Lean: `own_rule`, any number of things]
 5. *Stripped:* from one side only it fails, but not before six things. [Lean: `one_side`]
+6. *A short road,* with the Lincoln session's "a silent maker changes nothing". [Lean: `short_road`]
 
 **Outcome.** Force for "one rule". Supplied: two that are other to each other; "brings in nothing of its own"; "new to both".
 
