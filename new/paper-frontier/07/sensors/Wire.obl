@@ -1,0 +1,21 @@
+model Wire {
+  port [lo, hi]
+  compare = [[0,1],[1,0]]
+}
+read a = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0]
+read b = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0]
+read d = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read target = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+read u = other(a,b)
+read v = other(c,d)
+read cycle = other(u,v)
+prove covers([a,b,c,d],target)
+prove covers([u,v],target)
+prove covers(cycle,target)
+prove covers(target,cycle)
+refute covers(cycle,u)
+refute covers([a,b,c],target)
+refute covers([a,b,d],target)
+refute covers([a,c,d],target)
+refute covers([b,c,d],target)

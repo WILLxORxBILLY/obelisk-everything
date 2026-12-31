@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Access on four edges and six bins</title>
+<style>
+body{max-width:990px;margin:32px auto;padding:0 15px;color:#142f40;font:16px/1.45 system-ui,sans-serif}
+h1{font:700 clamp(28px,4vw,44px) Georgia,serif;margin:8px 0}small{color:#036862;font-weight:700;letter-spacing:.1em}
+section{display:flex;gap:20px;flex-wrap:wrap;background:#f3f6f7;padding:18px;align-items:center}
+input{display:block;accent-color:#01695f}button,select{font:inherit;border:1px solid #abc;border-radius:3px;padding:5px;background:white;color:inherit}button{cursor:pointer}
+svg{display:block;width:100%;min-width:680px}article{overflow:auto}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 07 &nbsp; / &nbsp; SENSOR ACCESS</small>
+<h1>What does a loop reveal?</h1>
+<p>Two equally likely signs change the four-edge Wilson parity. Any three edges look identical. A joint read reaches the accessible information. A diagonal read followed by the sealed walk retains just the selected tap.</p>
+<section><label>Spin separation z = <output id=zv></output><input type=range min=0 max=100 id=z value=80></label>
+<label>Initial radius r = <output id=rv></output><input type=range min=0 max=100 id=r value=60></label>
+<label>PairFold square <select id=cell></select></label><button id=pure>Perfect parity</button><button id=save>Save SVG</button></section>
+<article id=plate></article>
+<p id=readout></p>
+<p>Drag either spin control to adjust the state. The other radius decreases if the pair leaves the unit disk. The right grid lists conditional click probabilities for aligned atoms when crossed atoms cannot fire. An open circle marks an installed tap with no exclusive click. White spaces are absent taps. A fresh start means an independent preparation with the same hidden sign.</p>
+<script>
+const $=s=>document.getElementById(s), ink='#142f40',teal='#006d66',rust='#ad4320',gray='#dbe6e9';
+for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)$('cell').add(new Option(a+' · '+b,''+a+b));
+$('cell').value='04';
+function choose(n,k){if(k<0||k>n)return 0;let w=1;for(let i=1;i<=k;i++)w=w*(n+1-i)/i;return w}
+function h(x){return x>0&&x<1?-(x*Math.log2(x)+(1-x)*Math.log2(1-x)):0}
+const g=x=>h((1+x)/2)
+function draw(changed){
+let alt=changed==='r'?'z':'r';if(Number($('r').value)**2+Number($('z').value)**2>1e4)$(alt).value=Math.floor(Math.sqrt(1e4-Number($(changed).value)**2));
+const z=Number($('z').value)/100,r=Number($('r').value)/100; $('zv').value=z.toFixed(2);$('rv').value=r.toFixed(2)
+const [a,b]=[...$('cell').value].map(Number)
+let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-label="Four edge gauge cycle, six bin click grid and information costs"><rect width="960" height="510" fill="white"/><g font-family="Liberation Sans,Arial,sans-serif" font-size="16" fill="'+ink+'">'
+const text=(x,y,t,c=ink,size=16,w=400,align='start')=>s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+align+'">'+t+'</text>'
+const rect=(x,y,w,h,c)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const dot=(x,y,c)=>s+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>'
+text(12,40,'A   Four-edge Wilson parity',ink,21,700)
+text(481,40,'B   PairFold one-sided detector',ink,21,700)
+text(12,68,'W = Z₁ Z₂ Z₃ Z₄     ·     mean X₁ = '+r.toFixed(2),teal)
+text(481,68,'Six bins    ·    square ('+a+', '+b+')    ·    step 1/4',teal)
+rect(48,110,140,5,rust);rect(48,110,5,116,teal);rect(48,223,140,5,teal);rect(186,110,5,116,teal)
+for(let x of [50,188])for(let y of [112,225])dot(x,y,ink)
+text(101,101,'u ⊕ h',rust,15);text(199,172,'h');text(98,248,'v ⊕ j');text(29,172,'j')
+text(245,120,'Loop bit = u ⊕ v',ink,18,700)
+text(245,152,'Mean W = ±'+z.toFixed(2))
+text(245,182,'Hidden by any lost edge')
+text(245,211,'h, j are fair masks')
+text(245,240,'X₁ flips the loop sign',rust)
+let p=0,T=0,I=0
+for(let i=0;i<3;i++)text(613+i*127,100,'Cut '+i,ink,15,700,'middle')
+for(let t=1;t<=4;t++){
+ let y=110+38*(t-1);text(481,y+22,'Tick '+t)
+ for(let i=0;i<3;i++){
+ if(i===2&&t%2===0)continue
+ let x=553+i*127,n=t+2*i===a+b?choose(t,a-i):0,d=2*4**t
+ if(n/d>p){p=n/d;T=t;I=i}
+ while(n>0&&n%2===0){n/=2;d/=2}
+ rect(x,y,120,32,n?rust:'#f1f5f6')
+ text(x+60,y+22,n?n+'/'+d:'○',n?'white':ink,16,500,'middle')
+ }}
+text(12,306,'C   Information per preparation',ink,21,700)
+let q=p/2,X=g(r)-g(Math.hypot(z,r)),Y=1-g(z),Z=h(q)-(h(q*(1+z))+h(q*(1-z)))/2,V=z*z*p/(2-p)
+let k=0
+for(let [name,val,c] of [['Holevo quantity',X,teal],['Optimal single-copy read',Y,ink],['Best exclusive tap',Z,rust]]){
+ let y=334+41*k++;text(12,y+16,name);rect(245,y,535,20,gray);rect(245,y,535*Math.max(0,val),20,c);text(938,y+16,Math.max(0,val).toFixed(7)+' bits',c,16,700,'end')
+}
+text(12,480,'At tick '+T+', cut '+I+'    ·    P(click) = '+q.toFixed(7)+'    ·    posterior sweep / π = '+V.toFixed(7),ink,16)
+$('plate').innerHTML=s+'</g></svg>'
+$('readout').textContent='The joint read loses '+Math.max(0,X-Y).toFixed(7)+' bits against the Holevo quantity. The tap exceeds the binary area floor by '+Math.max(0,Z-1+g(Math.sqrt(V))).toFixed(7)+' bits.'+(z===1?' To reach at most 1% error using only this tap takes '+Math.ceil(Math.log(.02)/Math.log1p(-p))+' fresh starts.':'')
+return [X,Y,Z,V,p]
+}
+for(let s of ['z','r','cell'])$(s).oninput=()=>draw(s)
+$('pure').onclick=()=>{$('z').value=100;draw('z')}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('plate').innerHTML],{type:'image/svg+xml'}));a.download='access.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+draw('z')
+</script></html>

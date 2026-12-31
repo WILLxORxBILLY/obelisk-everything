@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin • Six equally likely physical states</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f6f5ef;color:#132f40;margin:0}main{max-width:1000px;margin:auto;padding:2vw}h1{font: bold clamp(27px,4vw,42px) Georgia,serif;margin:.5em 0}small{color:#046c67;letter-spacing:2px}section{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0}label{display:grid;flex:1;min-width:205px}input{width:100%;accent-color:#006e69}button{color:white;background:#006e69;border:none;padding:12px;cursor:pointer;border-radius:4px}svg{width:100%;display:block}#plate{overflow:auto}p{max-width:85ch}@media(max-width:680px){svg{min-width:670px}}output{font-variant-numeric:tabular-nums}
+</style>
+<main><small>OBELISK  /  Q3  ·  THREE OF FIVE AXES</small>
+<h1>Same information, different channel price</h1>
+<p>Six equally likely labels give spin vectors ±r along three perpendicular axes. Their common spectator assigns weight p to the positive chirality. Both chiralities have dimension four, so the canonical target assigns each weight ½.</p>
+<section>
+<label>Spin radius r <output id="rval"></output><input type="range" id="r" min="0" max="100" value="85"></label>
+<label>Sector weight p <output id="pval"></output><input type="range" id="p" min="0" max="100" value="100"></label>
+<button id="real">Balanced</button><button id="sing">Pure sector</button><button id="export">Save SVG</button>
+</section>
+<div id="plate"></div><p id="desc" aria-live="polite"></p>
+<p>The optimal operation keeps every matched portion. A mixture of three reflections sends the excess to the other sector, preserving one third of its spin. The lower bound follows by testing all six signed axes. At r = 0 the state is label-independent and replacement is free.</p>
+</main>
+<script>
+const $=s=>document.getElementById(s), ink='#183447', sea='#006d67', rust='#b44222', muted='#496478', grey='#cbd5d8', f=x=>x.toFixed(4)
+function h(p){return p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+function draw(){
+ const r=$('r').value/100,p=$('p').value/100,d=Math.abs(p-.5),C=1-h((1-r)/2),loss=d*r/3;
+ $('rval').value=r.toFixed(2);$('pval').value=p.toFixed(2)
+ let a='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 421" role="img" aria-label="Holevo and accessible information versus radius, and exact channel error versus input sector weight"><rect width="960" height="421" fill="#fff"/><g font-family="Arial,sans-serif">'
+ function txt(x,y,t,c=ink,n=15,w=400,z='start'){a+='<text x="'+x+'" y="'+y+'" text-anchor="'+z+'" font-size="'+n+'" font-weight="'+w+'" fill="'+c+'">'+t+'</text>'}
+ function path(s,c=grey,w=1){a+='<path d="'+s+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>'}
+ function point(x,y,c){a+='<circle cx="'+x+'" cy="'+y+'" r="5.3" fill="'+c+'" stroke="white" stroke-width="1.5"/>'}
+ txt(24,32,'Information per preparation',ink,20,700);txt(505,32,'Minimum channel error',ink,20,700)
+ txt(24,57,'Bits   /   radius r = '+r.toFixed(2),muted);txt(505,57,'Trace distance   /   sector weight p = '+p.toFixed(2),muted)
+ for(const left of [76,558]){
+   for(let i=0;i<=4;i++){let y=285-48*i;path('M'+left+' '+y+'h367');txt(left-10,y+5,(i/(left==76?4:24)).toFixed(left==76?2:3),muted,13,400,'end')}
+   for(const u of [0,.25,.5,.75,1])txt(left+367*u,307,u.toFixed(2),muted,13,400,'middle')
+   txt(left+183,332,left==76?'Spin radius r':'Input weight p',muted,15,400,'middle')
+ }
+ function curve(x,g,c){path(Array.from({length:401},(_,i)=>(i?'L':'M')+(x+367*i/400).toFixed(2)+' '+(285-192*g(i/400)).toFixed(3)).join(' '),c,3)}
+ for(let i of [1,3]){
+   let c=i==1?sea:rust
+   curve(76,x=>(1-h((1-x)/2))/i,c)
+   point(76+367*r,285-192*C/i,c)
+ }
+ curve(558,x=>2*r*Math.abs(x-.5),sea)
+ point(558+367*p,285-1152*loss,sea)
+ txt(26,365,'Holevo   '+f(C),sea,17,700);txt(220,365,'Accessible   '+f(C/3),rust,17,700)
+ txt(505,365,'Optimal loss   '+f(loss),sea,17,700)
+ txt(26,395,'Input entropy   '+f(1+h(p)+h((1-r)/2))+' bits',muted)
+ txt(505,395,'Excess sector weight   '+f(d),muted)
+ $('plate').innerHTML=a+'</g></svg>'
+ $('desc').textContent='The label costs '+f(C)+' Holevo bits. The best measurement extracts '+f(C/3)+' bits. Preparing the target costs '+f(loss)+' trace distance.'
+ return [C,C/3,loss]
+}
+for(const id of ['r','p'])$(id).oninput=draw
+$('real').onclick=()=>{$('p').value=50;draw()}
+$('sing').onclick=()=>{$('p').value=100;draw()}
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('plate').innerHTML],{type:'image/svg+xml'}));a.download='spin.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+draw()
+</script></html>

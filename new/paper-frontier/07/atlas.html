@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · 07 · The price of a comparison</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3vw;color:#193548;background:#f6f5f0;font:17px/1.5 system-ui}h1,h2{font:normal clamp(35px,6vw,66px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:32px}small{font:bold 13px system-ui;letter-spacing:2px;color:#006f68}p{max-width:78ch}section{border-top:1px solid #81919b;margin:34px 0;padding:20px 0}label{font-weight:600}input{vertical-align:middle;accent-color:#006f68;max-width:45vw}div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:15px 0}button{background:#193548;color:white;border:0;padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums;color:#005952;font-weight:600}svg{display:block;width:100%;min-width:680px}figure{margin:15px 0;overflow:auto}
+</style>
+<style>iframe{width:100%;border:0}label{font-size:15px}input{display:block}nav{display:flex;gap:14px;flex-wrap:wrap}a{color:#00665f}section{margin:24px 0}</style>
+<small>OBELISK &nbsp; / &nbsp; 07 &nbsp; / &nbsp; MATHEMATICAL ATLAS</small><h1>The price of a comparison</h1>
+<p>Choose a row, a support or a family of states. Every plate computes from its controls. The diagrams scroll horizontally on narrow screens. Save each as a vector figure with the selected parameters.</p>
+<nav></nav><main></main>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
+function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
+function txt(x,y,t,s=18,fill=ink,a='start',w=400){return tag('text',{x,y,'font-size':s,fill,'text-anchor':a,'font-weight':w},t)}
+function box(x,y,width,height,fill){return tag('rect',{x,y,width,height,fill})}
+function line(x1,y1,x2,y2,stroke=muted,w=1){return tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function dot(cx,cy,r,fill){return tag('circle',{cx,cy,r,fill})}
+function plate(id,title,settings,body,foot){$(id).innerHTML=tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 960 446',role:'img','aria-label':title,'font-family':'Liberation Sans,Arial,sans-serif'},box(0,0,960,446,white)+txt(32,42,title,25,ink,'start',700)+txt(928,42,settings,18,teal,'end',700)+line(32,64,928,64,pale,2)+body+line(32,391,928,391,pale,2)+txt(32,424,foot,18,muted))}
+const sum=a=>a.reduce((x,y)=>x+y,0), info=(x,y,label,v,t=ink)=>txt(x,y,label,17,muted)+txt(x,y+33,v,25,t,'start',700);
+let draw={},f=(x,d=4)=>x.toFixed(d)
+function panel(id,title,desc,fields,paint,pres=[]){
+document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#'+id+'">'+id+'</a>')
+document.querySelector('main').insertAdjacentHTML('beforeend','<section><small>'+id.toUpperCase()+'</small><h2>'+title+'</h2><p>'+desc+'</p><div>'+fields.map(([k,name,min,max,x])=>'<label>'+name+' &nbsp;<span id="'+k+'o"></span><input type=range id="'+k+'" min='+min+' max='+max+' value='+x+'></label>').join('')+pres.map((x,i)=>'<button id="'+id+i+'">'+x[0]+'</button>').join('')+'<button id="'+id+'save">Save SVG</button></div><figure id="'+id+'"></figure></section>')
+draw[id]=()=>paint(...fields.map(([k])=>{let v=val(k);$(k+'o').textContent=v;return v}))
+fields.forEach(([k])=>$(k).oninput=draw[id]);pres.forEach(([name,...values],i)=>$(id+i).onclick=()=>{fields.forEach(([k],j)=>$(k).value=values[j]);draw[id]()})
+$(id+'save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+draw[id]()}
+function curve(x,y,w,h,fn,c,n=140){let points=seq(n+1).map(i=>[x+w*i/n,y-h*fn(i/n)].join(',')).join(' ');return tag('polyline',{points,fill:'none',stroke:c,'stroke-width':3})}
+function grid(x,y,w,h,xmax,ymax){return seq(5).map(i=>line(x,y-h*i/4,x+w,y-h*i/4,pale)+txt(x-9,y-h*i/4+5,f(ymax*i/4,2),14,muted,'end')+txt(x+w*i/4,y+21,f(xmax*i/4,2),14,muted,'middle')).join('')+line(x,y,x,y-h)}
+function matrix(x,y,W,c){let n=W.length,q=196/n;return W.map((row,i)=>row.map((v,j)=>box(x+j*q,y+i*q,q-3,q-3,v?c:pale)+txt(x+(j+.5)*q-2,y+(i+.5)*q+5,v,20,v?white:muted,'middle',600)).join('')).join('')}
+function prices(a,b,c){let L=a**3+b**3+c**3+3*a*b*c,M=L+(b-c)**2*(a-b-c);return [(a*a+b*b+c*c)**3,L*L,M*M]}
+const winner=w=>w.indexOf(Math.max(...w)),colors=[ink,teal,rust]
+let region=''
+for(let b=0;b<=100;b++){
+let start=0,last=winner(prices(100,b,0));for(let c=1;c<=b+1;c++){let j=winner(prices(100,b,c));if(j!=last||c>b){region+=box(66+b*3.15,321-(c-1)*2.15,3.35,(c-start)*2.15+.1,colors[last]);start=c;last=j}}}
+panel('triple','Which small matrix sets the price?','Inputs are sorted into a ≥ b ≥ c. Each color on the triangular grid names an attaining square. The gold marker gives the selected row. Pointwise minima need not work together on mixed matrices.',[['a','Weight',1,40,5],['b','Weight',0,40,2],['c','Weight',0,40,1]],(...W)=>{
+let [a,b,c]=W.sort((a,b)=>b-a),p=prices(a,b,c),i=winner(p),s=region+txt(66,99,'Third weight  c/a',16,muted)+txt(216,372,'Second weight  b/a',16,muted,'middle')
+s+=dot(67+315*b/a,322-215*c/a,7,white)+dot(67+315*b/a,322-215*c/a,5,'#ebb52b')
+for(let j=0;j<=2;j++)s+=txt(54,326-j*107.5,j/2,14,muted,'end')+txt(67+j*157.5,346,j/2,14,muted,'middle')
+s+=txt(420,99,'Candidate prices',19,ink,'start',700)
+p.forEach((v,j)=>{s+=txt(420,147+60*j,['Euclidean · 4 rows','Latin · 3 rows','Second · 3 rows'][j],16,colors[j],'start',600)+txt(655,147+60*j,f(v**(1/6),6),16,colors[j],'end',600)+box(420,158+j*60,233*(v/p[i])**(1/6),6,colors[j])})
+s+=info(420,326,'Minimum at this row',f(p[i]**(1/6),7))+txt(715,99,'Attaining square',19,ink,'start',700)+matrix(715,114,[[[0,a,b,c],[a,0,c,b],[b,c,0,a],[c,b,a,0]],[[a,b,c],[c,a,b],[b,c,a]],[[a,b,c],[c,b,a],[c,a,b]]][i],colors[i])+info(715,326,'Permanent',i?Math.sqrt(p[i]):(a*a+b*b+c*c)**2)
+plate('triple','Exact pointwise minimum','Sorted row  ·  '+[a,b,c].join(' / '),s,'The three candidate sixth powers are S³, L² and M². A tie shows the first attaining witness.')
+return [i,p[i]]},[['Latin',2,2,1],['Second',5,2,1],['Four rows',11,2,1]])
+const phi=x=>((1+x)*Math.log1p(x)+(1-x)*Math.log1p(-x))/2
+function opt(u){let l=0,h=u;for(let n=0;n<55;n++){let m=(l+h)/2;if(Math.atanh(m)<u/(1+u*m))l=m;else h=m}return l}
+const cost=(u,v)=>phi(u)+phi(v)-Math.log1p(u*v)
+panel('stability','Why two tilts beat one','Fix the first diagonal at (1+u)/2. Choose the second tilt v as a fraction of u. The marker moves along the exact log deficit for one lost block. The limiting construction spreads these blocks sparsely.',[['u','u × 100',1,65,42],['v','v / u (%)',0,125,100]],(U,V)=>{
+let u=U/100,v=u*V/100,m=opt(u),G=cost(u,m),ymax=Math.max(cost(u,0),cost(u,1.25*u)),s=grid(98,325,427,204,1.25,1)
+s+=curve(98,325,427,204,x=>cost(u,x*u*1.25)/ymax,ink)+dot(98+427*m/u/1.25,325-204*G/ymax,7,teal)+dot(98+427*v/u/1.25,325-204*cost(u,v)/ymax,5,rust)+txt(98,99,'Deficit relative to plot maximum',17,muted)+txt(308,372,'Second tilt  v / u',16,muted,'middle')
+s+=info(578,106,'Optimal v',f(m,6),teal)+info(767,106,'Chosen v',f(v,6),rust)+info(578,191,'Minimum G(u)',G.toExponential(4),teal)+info(767,191,'Chosen cost',cost(u,v).toExponential(4),rust)+info(578,291,'G(u) / u⁴',f(G/u**4,7))+info(767,291,'Limit at zero','2 / 3')
+plate('stability','One failed block','u = '+f(u,2)+'   ·   t = '+f(u/2,3),s,'For small t the exact critical deficit per row is t G(2t). The plotted block optimization holds for all u shown.')
+return [m,G,cost(u,v)]})
+const g=r=>{let p=(1-Math.min(1,r))/2;return p===0?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+panel('area','Where does the next unit of area go?','Four equally probable records start at distinct squared radii. The least Holevo cost fills the smaller ones up to a common level. Select a record to see its actual folded annulus. Areas are reported in units of π.',[['fill','Available area used (%)',0,100,39],['bias','Fourth radius (%)',0,100,91],['cell','Record',1,4,2]],(p,r,j)=>{
+let b=[0,.09,.36,r*r/1e4],v=p/100*(1-sum(b)/4),l=0,h=1
+for(let i=0;i<60;i++){let m=(l+h)/2;if(sum(b.map(q=>Math.max(0,m-q)))/4<v)l=m;else h=m}
+let a=b.map(q=>Math.max(l,q)),C=sum(b.map((q,i)=>g(Math.sqrt(q))-g(Math.sqrt(a[i]))))/4
+let s=txt(48,101,'Squared radii before and after',17,muted)
+b.forEach((q,i)=>{let x=60+i*73;s+=box(x,133,45,177,pale)+box(x,310-177*a[i],45,177*a[i],rust)+box(x,310-177*q,45,177*q,teal)+txt(x+22,335,i+1,16,i+1==j?rust:ink,'middle',700)})
+s+=line(42,310-177*l,333,310-177*l,ink,2)+txt(46,366,'Threshold  '+f(l),16,ink)
+s+=txt(508,101,'Record '+j+'  ·  folded section',17,muted,'middle')+dot(508,225,108,pale)+dot(508,225,108*Math.sqrt(a[j-1]),rust)+dot(508,225,108*Math.sqrt(b[j-1]),teal)+txt(508,366,'Sweep  '+f(a[j-1]-b[j-1]),16,ink,'middle')
+s+=info(672,117,'Mean sweep  v',f(v,6))+info(672,207,'Sharp profile cost · bits',f(C,6),rust)+info(672,297,'Radius-free floor · bits',f(1-g(Math.sqrt(v)),6),teal)
+plate('area','Optimal allocation','Four equal records   ·   '+p+'% of free area',s,'Teal is the initial area. Rust is the gain. Each target can be reached by two opposite transverse displacements.')
+return [C,v,1-g(Math.sqrt(v)),sum(a)/4-sum(b)/4]})
+const loss=(x,y,t)=>(1-x+Math.max(1-x,2*t*Math.abs(y)))/4
+panel('channel','How much distortion is unavoidable?','The source promise mixes a density with its complex conjugate. λ = 0 means real inputs. λ = 1 permits all complex inputs. Choose a spin gain x and the number of repeated uses. The plotted channel uses the smallest feasible nonnegative bivector gain y.',[['lam','λ × 100',0,100,100],['gain','x × 100',0,100,50],['n','Passes',1,16,3]],(L,X,n)=>{
+let t=L/100,x=X/100,y=Math.max(0,(3*x-1)/2),opt=t<1/3?1:(1+t)/(1+3*t),p=Math.min(t/2,t/(1+3*t))
+let s=grid(85,321,357,195,1,.5)+txt(82,100,'Worst trace distance at one pass',17,muted)
+s+=curve(85,321,357,390,z=>loss(z,Math.max(0,(3*z-1)/2),t),ink)+dot(85+357*opt,321-390*p,8,teal)+dot(85+357*x,321-390*loss(x,y,t),5,rust)+txt(258,367,'Spin gain  x',16,muted,'middle')
+s+=info(495,106,'One-pass minimum',f(p,5),teal)+info(715,106,'Reusable minimum',f(t/2,5))+info(495,181,'Chosen (x, y)',f(x,3)+' / '+f(y,3),rust)+info(715,181,'After '+n+' passes',f(loss(x**n,y**n,t),6),rust)
+for(let i=1;i<=16;i++)s+=box(495+26*i-26,337-170*loss(x**i,y**i,t),21,170*loss(x**i,y**i,t),i==n?rust:pale)
+s+=txt(495,367,'Chosen channel  ·  passes 1 to 16',16,muted)
+plate('channel','Five-axis implementation','λ = '+f(t,2)+'   ·   spin gain = '+f(x,2),s,'Teal marks the best single pass. Reusing one CPTP map indefinitely has optimum λ/2. No reference system is used.')
+return [x,y,p,loss(x,y,t),loss(x**n,y**n,t)]},[['Real',0,100,1],['Complex',100,50,1],['Reuse',100,100,16]])
+</script>
+<iframe id="chirality" title="chirality" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Spin • Six equally likely physical states&lt;/title&gt;
+&lt;style&gt;
+body{font:16px/1.5 system-ui,sans-serif;background:#f6f5ef;color:#132f40;margin:0}main{max-width:1000px;margin:auto;padding:2vw}h1{font: bold clamp(27px,4vw,42px) Georgia,serif;margin:.5em 0}small{color:#046c67;letter-spacing:2px}section{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0}label{display:grid;flex:1;min-width:205px}input{width:100%;accent-color:#006e69}button{color:white;background:#006e69;border:none;padding:12px;cursor:pointer;border-radius:4px}svg{width:100%;display:block}#plate{overflow:auto}p{max-width:85ch}@media(max-width:680px){svg{min-width:670px}}output{font-variant-numeric:tabular-nums}
+&lt;/style&gt;
+&lt;main&gt;&lt;small&gt;OBELISK  /  Q3  ·  THREE OF FIVE AXES&lt;/small&gt;
+&lt;h1&gt;Same information, different channel price&lt;/h1&gt;
+&lt;p&gt;Six equally likely labels give spin vectors ±r along three perpendicular axes. Their common spectator assigns weight p to the positive chirality. Both chiralities have dimension four, so the canonical target assigns each weight ½.&lt;/p&gt;
+&lt;section&gt;
+&lt;label&gt;Spin radius r &lt;output id=&quot;rval&quot;&gt;&lt;/output&gt;&lt;input type=&quot;range&quot; id=&quot;r&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;85&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Sector weight p &lt;output id=&quot;pval&quot;&gt;&lt;/output&gt;&lt;input type=&quot;range&quot; id=&quot;p&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;&lt;/label&gt;
+&lt;button id=&quot;real&quot;&gt;Balanced&lt;/button&gt;&lt;button id=&quot;sing&quot;&gt;Pure sector&lt;/button&gt;&lt;button id=&quot;export&quot;&gt;Save SVG&lt;/button&gt;
+&lt;/section&gt;
+&lt;div id=&quot;plate&quot;&gt;&lt;/div&gt;&lt;p id=&quot;desc&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;p&gt;The optimal operation keeps every matched portion. A mixture of three reflections sends the excess to the other sector, preserving one third of its spin. The lower bound follows by testing all six signed axes. At r = 0 the state is label-independent and replacement is free.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s), ink=&#x27;#183447&#x27;, sea=&#x27;#006d67&#x27;, rust=&#x27;#b44222&#x27;, muted=&#x27;#496478&#x27;, grey=&#x27;#cbd5d8&#x27;, f=x=&gt;x.toFixed(4)
+function h(p){return p&lt;=0||p&gt;=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+function draw(){
+ const r=$(&#x27;r&#x27;).value/100,p=$(&#x27;p&#x27;).value/100,d=Math.abs(p-.5),C=1-h((1-r)/2),loss=d*r/3;
+ $(&#x27;rval&#x27;).value=r.toFixed(2);$(&#x27;pval&#x27;).value=p.toFixed(2)
+ let a=&#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 960 421&quot; role=&quot;img&quot; aria-label=&quot;Holevo and accessible information versus radius, and exact channel error versus input sector weight&quot;&gt;&lt;rect width=&quot;960&quot; height=&quot;421&quot; fill=&quot;#fff&quot;/&gt;&lt;g font-family=&quot;Arial,sans-serif&quot;&gt;&#x27;
+ function txt(x,y,t,c=ink,n=15,w=400,z=&#x27;start&#x27;){a+=&#x27;&lt;text x=&quot;&#x27;+x+&#x27;&quot; y=&quot;&#x27;+y+&#x27;&quot; text-anchor=&quot;&#x27;+z+&#x27;&quot; font-size=&quot;&#x27;+n+&#x27;&quot; font-weight=&quot;&#x27;+w+&#x27;&quot; fill=&quot;&#x27;+c+&#x27;&quot;&gt;&#x27;+t+&#x27;&lt;/text&gt;&#x27;}
+ function path(s,c=grey,w=1){a+=&#x27;&lt;path d=&quot;&#x27;+s+&#x27;&quot; stroke=&quot;&#x27;+c+&#x27;&quot; stroke-width=&quot;&#x27;+w+&#x27;&quot; fill=&quot;none&quot;/&gt;&#x27;}
+ function point(x,y,c){a+=&#x27;&lt;circle cx=&quot;&#x27;+x+&#x27;&quot; cy=&quot;&#x27;+y+&#x27;&quot; r=&quot;5.3&quot; fill=&quot;&#x27;+c+&#x27;&quot; stroke=&quot;white&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;}
+ txt(24,32,&#x27;Information per preparation&#x27;,ink,20,700);txt(505,32,&#x27;Minimum channel error&#x27;,ink,20,700)
+ txt(24,57,&#x27;Bits   /   radius r = &#x27;+r.toFixed(2),muted);txt(505,57,&#x27;Trace distance   /   sector weight p = &#x27;+p.toFixed(2),muted)
+ for(const left of [76,558]){
+   for(let i=0;i&lt;=4;i++){let y=285-48*i;path(&#x27;M&#x27;+left+&#x27; &#x27;+y+&#x27;h367&#x27;);txt(left-10,y+5,(i/(left==76?4:24)).toFixed(left==76?2:3),muted,13,400,&#x27;end&#x27;)}
+   for(const u of [0,.25,.5,.75,1])txt(left+367*u,307,u.toFixed(2),muted,13,400,&#x27;middle&#x27;)
+   txt(left+183,332,left==76?&#x27;Spin radius r&#x27;:&#x27;Input weight p&#x27;,muted,15,400,&#x27;middle&#x27;)
+ }
+ function curve(x,g,c){path(Array.from({length:401},(_,i)=&gt;(i?&#x27;L&#x27;:&#x27;M&#x27;)+(x+367*i/400).toFixed(2)+&#x27; &#x27;+(285-192*g(i/400)).toFixed(3)).join(&#x27; &#x27;),c,3)}
+ for(let i of [1,3]){
+   let c=i==1?sea:rust
+   curve(76,x=&gt;(1-h((1-x)/2))/i,c)
+   point(76+367*r,285-192*C/i,c)
+ }
+ curve(558,x=&gt;2*r*Math.abs(x-.5),sea)
+ point(558+367*p,285-1152*loss,sea)
+ txt(26,365,&#x27;Holevo   &#x27;+f(C),sea,17,700);txt(220,365,&#x27;Accessible   &#x27;+f(C/3),rust,17,700)
+ txt(505,365,&#x27;Optimal loss   &#x27;+f(loss),sea,17,700)
+ txt(26,395,&#x27;Input entropy   &#x27;+f(1+h(p)+h((1-r)/2))+&#x27; bits&#x27;,muted)
+ txt(505,395,&#x27;Excess sector weight   &#x27;+f(d),muted)
+ $(&#x27;plate&#x27;).innerHTML=a+&#x27;&lt;/g&gt;&lt;/svg&gt;&#x27;
+ $(&#x27;desc&#x27;).textContent=&#x27;The label costs &#x27;+f(C)+&#x27; Holevo bits. The best measurement extracts &#x27;+f(C/3)+&#x27; bits. Preparing the target costs &#x27;+f(loss)+&#x27; trace distance.&#x27;
+ return [C,C/3,loss]
+}
+for(const id of [&#x27;r&#x27;,&#x27;p&#x27;])$(id).oninput=draw
+$(&#x27;real&#x27;).onclick=()=&gt;{$(&#x27;p&#x27;).value=50;draw()}
+$(&#x27;sing&#x27;).onclick=()=&gt;{$(&#x27;p&#x27;).value=100;draw()}
+$(&#x27;export&#x27;).onclick=()=&gt;{const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([$(&#x27;plate&#x27;).innerHTML],{type:&#x27;image/svg+xml&#x27;}));a.download=&#x27;spin.svg&#x27;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1500)}
+draw()
+&lt;/script&gt;&lt;/html&gt;
+" style="height:980px"></iframe><iframe id="loop" title="loop" srcdoc="&lt;!doctype html&gt;&lt;html lang=en&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Access on four edges and six bins&lt;/title&gt;
+&lt;style&gt;
+body{max-width:990px;margin:32px auto;padding:0 15px;color:#142f40;font:16px/1.45 system-ui,sans-serif}
+h1{font:700 clamp(28px,4vw,44px) Georgia,serif;margin:8px 0}small{color:#036862;font-weight:700;letter-spacing:.1em}
+section{display:flex;gap:20px;flex-wrap:wrap;background:#f3f6f7;padding:18px;align-items:center}
+input{display:block;accent-color:#01695f}button,select{font:inherit;border:1px solid #abc;border-radius:3px;padding:5px;background:white;color:inherit}button{cursor:pointer}
+svg{display:block;width:100%;min-width:680px}article{overflow:auto}output{font-variant-numeric:tabular-nums}
+&lt;/style&gt;
+&lt;small&gt;OBELISK &amp;nbsp; / &amp;nbsp; 07 &amp;nbsp; / &amp;nbsp; SENSOR ACCESS&lt;/small&gt;
+&lt;h1&gt;What does a loop reveal?&lt;/h1&gt;
+&lt;p&gt;Two equally likely signs change the four-edge Wilson parity. Any three edges look identical. A joint read reaches the accessible information. A diagonal read followed by the sealed walk retains just the selected tap.&lt;/p&gt;
+&lt;section&gt;&lt;label&gt;Spin separation z = &lt;output id=zv&gt;&lt;/output&gt;&lt;input type=range min=0 max=100 id=z value=80&gt;&lt;/label&gt;
+&lt;label&gt;Initial radius r = &lt;output id=rv&gt;&lt;/output&gt;&lt;input type=range min=0 max=100 id=r value=60&gt;&lt;/label&gt;
+&lt;label&gt;PairFold square &lt;select id=cell&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=pure&gt;Perfect parity&lt;/button&gt;&lt;button id=save&gt;Save SVG&lt;/button&gt;&lt;/section&gt;
+&lt;article id=plate&gt;&lt;/article&gt;
+&lt;p id=readout&gt;&lt;/p&gt;
+&lt;p&gt;Drag either spin control to adjust the state. The other radius decreases if the pair leaves the unit disk. The right grid lists conditional click probabilities for aligned atoms when crossed atoms cannot fire. An open circle marks an installed tap with no exclusive click. White spaces are absent taps. A fresh start means an independent preparation with the same hidden sign.&lt;/p&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s), ink=&#x27;#142f40&#x27;,teal=&#x27;#006d66&#x27;,rust=&#x27;#ad4320&#x27;,gray=&#x27;#dbe6e9&#x27;;
+for(let a=0;a&lt;5;a++)for(let b=a+1;b&lt;5;b++)$(&#x27;cell&#x27;).add(new Option(a+&#x27; · &#x27;+b,&#x27;&#x27;+a+b));
+$(&#x27;cell&#x27;).value=&#x27;04&#x27;;
+function choose(n,k){if(k&lt;0||k&gt;n)return 0;let w=1;for(let i=1;i&lt;=k;i++)w=w*(n+1-i)/i;return w}
+function h(x){return x&gt;0&amp;&amp;x&lt;1?-(x*Math.log2(x)+(1-x)*Math.log2(1-x)):0}
+const g=x=&gt;h((1+x)/2)
+function draw(changed){
+let alt=changed===&#x27;r&#x27;?&#x27;z&#x27;:&#x27;r&#x27;;if(Number($(&#x27;r&#x27;).value)**2+Number($(&#x27;z&#x27;).value)**2&gt;1e4)$(alt).value=Math.floor(Math.sqrt(1e4-Number($(changed).value)**2));
+const z=Number($(&#x27;z&#x27;).value)/100,r=Number($(&#x27;r&#x27;).value)/100; $(&#x27;zv&#x27;).value=z.toFixed(2);$(&#x27;rv&#x27;).value=r.toFixed(2)
+const [a,b]=[...$(&#x27;cell&#x27;).value].map(Number)
+let s=&#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 960 510&quot; role=&quot;img&quot; aria-label=&quot;Four edge gauge cycle, six bin click grid and information costs&quot;&gt;&lt;rect width=&quot;960&quot; height=&quot;510&quot; fill=&quot;white&quot;/&gt;&lt;g font-family=&quot;Liberation Sans,Arial,sans-serif&quot; font-size=&quot;16&quot; fill=&quot;&#x27;+ink+&#x27;&quot;&gt;&#x27;
+const text=(x,y,t,c=ink,size=16,w=400,align=&#x27;start&#x27;)=&gt;s+=&#x27;&lt;text x=&quot;&#x27;+x+&#x27;&quot; y=&quot;&#x27;+y+&#x27;&quot; fill=&quot;&#x27;+c+&#x27;&quot; font-size=&quot;&#x27;+size+&#x27;&quot; font-weight=&quot;&#x27;+w+&#x27;&quot; text-anchor=&quot;&#x27;+align+&#x27;&quot;&gt;&#x27;+t+&#x27;&lt;/text&gt;&#x27;
+const rect=(x,y,w,h,c)=&gt;s+=&#x27;&lt;rect x=&quot;&#x27;+x+&#x27;&quot; y=&quot;&#x27;+y+&#x27;&quot; width=&quot;&#x27;+w+&#x27;&quot; height=&quot;&#x27;+h+&#x27;&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&#x27;
+const dot=(x,y,c)=&gt;s+=&#x27;&lt;circle cx=&quot;&#x27;+x+&#x27;&quot; cy=&quot;&#x27;+y+&#x27;&quot; r=&quot;6&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&#x27;
+text(12,40,&#x27;A   Four-edge Wilson parity&#x27;,ink,21,700)
+text(481,40,&#x27;B   PairFold one-sided detector&#x27;,ink,21,700)
+text(12,68,&#x27;W = Z₁ Z₂ Z₃ Z₄     ·     mean X₁ = &#x27;+r.toFixed(2),teal)
+text(481,68,&#x27;Six bins    ·    square (&#x27;+a+&#x27;, &#x27;+b+&#x27;)    ·    step 1/4&#x27;,teal)
+rect(48,110,140,5,rust);rect(48,110,5,116,teal);rect(48,223,140,5,teal);rect(186,110,5,116,teal)
+for(let x of [50,188])for(let y of [112,225])dot(x,y,ink)
+text(101,101,&#x27;u ⊕ h&#x27;,rust,15);text(199,172,&#x27;h&#x27;);text(98,248,&#x27;v ⊕ j&#x27;);text(29,172,&#x27;j&#x27;)
+text(245,120,&#x27;Loop bit = u ⊕ v&#x27;,ink,18,700)
+text(245,152,&#x27;Mean W = ±&#x27;+z.toFixed(2))
+text(245,182,&#x27;Hidden by any lost edge&#x27;)
+text(245,211,&#x27;h, j are fair masks&#x27;)
+text(245,240,&#x27;X₁ flips the loop sign&#x27;,rust)
+let p=0,T=0,I=0
+for(let i=0;i&lt;3;i++)text(613+i*127,100,&#x27;Cut &#x27;+i,ink,15,700,&#x27;middle&#x27;)
+for(let t=1;t&lt;=4;t++){
+ let y=110+38*(t-1);text(481,y+22,&#x27;Tick &#x27;+t)
+ for(let i=0;i&lt;3;i++){
+ if(i===2&amp;&amp;t%2===0)continue
+ let x=553+i*127,n=t+2*i===a+b?choose(t,a-i):0,d=2*4**t
+ if(n/d&gt;p){p=n/d;T=t;I=i}
+ while(n&gt;0&amp;&amp;n%2===0){n/=2;d/=2}
+ rect(x,y,120,32,n?rust:&#x27;#f1f5f6&#x27;)
+ text(x+60,y+22,n?n+&#x27;/&#x27;+d:&#x27;○&#x27;,n?&#x27;white&#x27;:ink,16,500,&#x27;middle&#x27;)
+ }}
+text(12,306,&#x27;C   Information per preparation&#x27;,ink,21,700)
+let q=p/2,X=g(r)-g(Math.hypot(z,r)),Y=1-g(z),Z=h(q)-(h(q*(1+z))+h(q*(1-z)))/2,V=z*z*p/(2-p)
+let k=0
+for(let [name,val,c] of [[&#x27;Holevo quantity&#x27;,X,teal],[&#x27;Optimal single-copy read&#x27;,Y,ink],[&#x27;Best exclusive tap&#x27;,Z,rust]]){
+ let y=334+41*k++;text(12,y+16,name);rect(245,y,535,20,gray);rect(245,y,535*Math.max(0,val),20,c);text(938,y+16,Math.max(0,val).toFixed(7)+&#x27; bits&#x27;,c,16,700,&#x27;end&#x27;)
+}
+text(12,480,&#x27;At tick &#x27;+T+&#x27;, cut &#x27;+I+&#x27;    ·    P(click) = &#x27;+q.toFixed(7)+&#x27;    ·    posterior sweep / π = &#x27;+V.toFixed(7),ink,16)
+$(&#x27;plate&#x27;).innerHTML=s+&#x27;&lt;/g&gt;&lt;/svg&gt;&#x27;
+$(&#x27;readout&#x27;).textContent=&#x27;The joint read loses &#x27;+Math.max(0,X-Y).toFixed(7)+&#x27; bits against the Holevo quantity. The tap exceeds the binary area floor by &#x27;+Math.max(0,Z-1+g(Math.sqrt(V))).toFixed(7)+&#x27; bits.&#x27;+(z===1?&#x27; To reach at most 1% error using only this tap takes &#x27;+Math.ceil(Math.log(.02)/Math.log1p(-p))+&#x27; fresh starts.&#x27;:&#x27;&#x27;)
+return [X,Y,Z,V,p]
+}
+for(let s of [&#x27;z&#x27;,&#x27;r&#x27;,&#x27;cell&#x27;])$(s).oninput=()=&gt;draw(s)
+$(&#x27;pure&#x27;).onclick=()=&gt;{$(&#x27;z&#x27;).value=100;draw(&#x27;z&#x27;)}
+$(&#x27;save&#x27;).onclick=()=&gt;{let a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([$(&#x27;plate&#x27;).innerHTML],{type:&#x27;image/svg+xml&#x27;}));a.download=&#x27;access.svg&#x27;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000)}
+draw(&#x27;z&#x27;)
+&lt;/script&gt;&lt;/html&gt;
+" style="height:980px"></iframe><script>
+for(let e of document.querySelectorAll("iframe")){
+ document.querySelector("nav").insertAdjacentHTML("beforeend",'<a href="#'+e.id+'">'+e.id+'</a>')
+ function size(){e.style.height=(e.contentDocument.body.offsetHeight+125)+'px'}
+ e.addEventListener('load',()=>{size();new ResizeObserver(size).observe(e.contentDocument.body)})
+}
+</script>
+<footer>All controls are local. Analytic bounds assume the specified preparations and tests. Information is in bits, permanent deficits in nats.</footer></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · 07 · The price of a comparison</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3vw;color:#193548;background:#f6f5f0;font:17px/1.5 system-ui}h1,h2{font:normal clamp(35px,6vw,66px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:32px}small{font:bold 13px system-ui;letter-spacing:2px;color:#006f68}p{max-width:78ch}section{border-top:1px solid #81919b;margin:34px 0;padding:20px 0}label{font-weight:600}input{vertical-align:middle;accent-color:#006f68;max-width:45vw}div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:15px 0}button{background:#193548;color:white;border:0;padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums;color:#005952;font-weight:600}svg{display:block;width:100%;min-width:680px}figure{margin:15px 0;overflow:auto}
+</style>
+<style>iframe{width:100%;border:0}label{font-size:15px}input{display:block}nav{display:flex;gap:14px;flex-wrap:wrap}a{color:#00665f}section{margin:24px 0}</style>
+<small>OBELISK &nbsp; / &nbsp; 07 &nbsp; / &nbsp; MATHEMATICAL ATLAS</small><h1>The price of a comparison</h1>
+<p>Choose a row, a support or a family of states. Every plate computes from its controls. The diagrams scroll horizontally on narrow screens. Save each as a vector figure with the selected parameters.</p>
+<nav></nav><main></main>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
+function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
+function txt(x,y,t,s=18,fill=ink,a='start',w=400){return tag('text',{x,y,'font-size':s,fill,'text-anchor':a,'font-weight':w},t)}
+function box(x,y,width,height,fill){return tag('rect',{x,y,width,height,fill})}
+function line(x1,y1,x2,y2,stroke=muted,w=1){return tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function dot(cx,cy,r,fill){return tag('circle',{cx,cy,r,fill})}
+function plate(id,title,settings,body,foot){$(id).innerHTML=tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 960 446',role:'img','aria-label':title,'font-family':'Liberation Sans,Arial,sans-serif'},box(0,0,960,446,white)+txt(32,42,title,25,ink,'start',700)+txt(928,42,settings,18,teal,'end',700)+line(32,64,928,64,pale,2)+body+line(32,391,928,391,pale,2)+txt(32,424,foot,18,muted))}
+const sum=a=>a.reduce((x,y)=>x+y,0), info=(x,y,label,v,t=ink)=>txt(x,y,label,17,muted)+txt(x,y+33,v,25,t,'start',700);
+let draw={},f=(x,d=4)=>x.toFixed(d)
+function panel(id,title,desc,fields,paint,pres=[]){
+document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#'+id+'">'+id+'</a>')
+document.querySelector('main').insertAdjacentHTML('beforeend','<section><small>'+id.toUpperCase()+'</small><h2>'+title+'</h2><p>'+desc+'</p><div>'+fields.map(([k,name,min,max,x])=>'<label>'+name+' &nbsp;<span id="'+k+'o"></span><input type=range id="'+k+'" min='+min+' max='+max+' value='+x+'></label>').join('')+pres.map((x,i)=>'<button id="'+id+i+'">'+x[0]+'</button>').join('')+'<button id="'+id+'save">Save SVG</button></div><figure id="'+id+'"></figure></section>')
+draw[id]=()=>paint(...fields.map(([k])=>{let v=val(k);$(k+'o').textContent=v;return v}))
+fields.forEach(([k])=>$(k).oninput=draw[id]);pres.forEach(([name,...values],i)=>$(id+i).onclick=()=>{fields.forEach(([k],j)=>$(k).value=values[j]);draw[id]()})
+$(id+'save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+draw[id]()}
+function curve(x,y,w,h,fn,c,n=140){let points=seq(n+1).map(i=>[x+w*i/n,y-h*fn(i/n)].join(',')).join(' ');return tag('polyline',{points,fill:'none',stroke:c,'stroke-width':3})}
+function grid(x,y,w,h,xmax,ymax){return seq(5).map(i=>line(x,y-h*i/4,x+w,y-h*i/4,pale)+txt(x-9,y-h*i/4+5,f(ymax*i/4,2),14,muted,'end')+txt(x+w*i/4,y+21,f(xmax*i/4,2),14,muted,'middle')).join('')+line(x,y,x,y-h)}
+function matrix(x,y,W,c){let n=W.length,q=196/n;return W.map((row,i)=>row.map((v,j)=>box(x+j*q,y+i*q,q-3,q-3,v?c:pale)+txt(x+(j+.5)*q-2,y+(i+.5)*q+5,v,20,v?white:muted,'middle',600)).join('')).join('')}
+function prices(a,b,c){let L=a**3+b**3+c**3+3*a*b*c,M=L+(b-c)**2*(a-b-c);return [(a*a+b*b+c*c)**3,L*L,M*M]}
+const winner=w=>w.indexOf(Math.max(...w)),colors=[ink,teal,rust]
+let region=''
+for(let b=0;b<=100;b++){
+let start=0,last=winner(prices(100,b,0));for(let c=1;c<=b+1;c++){let j=winner(prices(100,b,c));if(j!=last||c>b){region+=box(66+b*3.15,321-(c-1)*2.15,3.35,(c-start)*2.15+.1,colors[last]);start=c;last=j}}}
+panel('triple','Which small matrix sets the price?','Inputs are sorted into a ≥ b ≥ c. Each color on the triangular grid names an attaining square. The gold marker gives the selected row. Pointwise minima need not work together on mixed matrices.',[['a','Weight',1,40,5],['b','Weight',0,40,2],['c','Weight',0,40,1]],(...W)=>{
+let [a,b,c]=W.sort((a,b)=>b-a),p=prices(a,b,c),i=winner(p),s=region+txt(66,99,'Third weight  c/a',16,muted)+txt(216,372,'Second weight  b/a',16,muted,'middle')
+s+=dot(67+315*b/a,322-215*c/a,7,white)+dot(67+315*b/a,322-215*c/a,5,'#ebb52b')
+for(let j=0;j<=2;j++)s+=txt(54,326-j*107.5,j/2,14,muted,'end')+txt(67+j*157.5,346,j/2,14,muted,'middle')
+s+=txt(420,99,'Candidate prices',19,ink,'start',700)
+p.forEach((v,j)=>{s+=txt(420,147+60*j,['Euclidean · 4 rows','Latin · 3 rows','Second · 3 rows'][j],16,colors[j],'start',600)+txt(655,147+60*j,f(v**(1/6),6),16,colors[j],'end',600)+box(420,158+j*60,233*(v/p[i])**(1/6),6,colors[j])})
+s+=info(420,326,'Minimum at this row',f(p[i]**(1/6),7))+txt(715,99,'Attaining square',19,ink,'start',700)+matrix(715,114,[[[0,a,b,c],[a,0,c,b],[b,c,0,a],[c,b,a,0]],[[a,b,c],[c,a,b],[b,c,a]],[[a,b,c],[c,b,a],[c,a,b]]][i],colors[i])+info(715,326,'Permanent',i?Math.sqrt(p[i]):(a*a+b*b+c*c)**2)
+plate('triple','Exact pointwise minimum','Sorted row  ·  '+[a,b,c].join(' / '),s,'The three candidate sixth powers are S³, L² and M². A tie shows the first attaining witness.')
+return [i,p[i]]},[['Latin',2,2,1],['Second',5,2,1],['Four rows',11,2,1]])
+const phi=x=>((1+x)*Math.log1p(x)+(1-x)*Math.log1p(-x))/2
+function opt(u){let l=0,h=u;for(let n=0;n<55;n++){let m=(l+h)/2;if(Math.atanh(m)<u/(1+u*m))l=m;else h=m}return l}
+const cost=(u,v)=>phi(u)+phi(v)-Math.log1p(u*v)
+panel('stability','Why two tilts beat one','Fix the first diagonal at (1+u)/2. Choose the second tilt v as a fraction of u. The marker moves along the exact log deficit for one lost block. The limiting construction spreads these blocks sparsely.',[['u','u × 100',1,65,42],['v','v / u (%)',0,125,100]],(U,V)=>{
+let u=U/100,v=u*V/100,m=opt(u),G=cost(u,m),ymax=Math.max(cost(u,0),cost(u,1.25*u)),s=grid(98,325,427,204,1.25,1)
+s+=curve(98,325,427,204,x=>cost(u,x*u*1.25)/ymax,ink)+dot(98+427*m/u/1.25,325-204*G/ymax,7,teal)+dot(98+427*v/u/1.25,325-204*cost(u,v)/ymax,5,rust)+txt(98,99,'Deficit relative to plot maximum',17,muted)+txt(308,372,'Second tilt  v / u',16,muted,'middle')
+s+=info(578,106,'Optimal v',f(m,6),teal)+info(767,106,'Chosen v',f(v,6),rust)+info(578,191,'Minimum G(u)',G.toExponential(4),teal)+info(767,191,'Chosen cost',cost(u,v).toExponential(4),rust)+info(578,291,'G(u) / u⁴',f(G/u**4,7))+info(767,291,'Limit at zero','2 / 3')
+plate('stability','One failed block','u = '+f(u,2)+'   ·   t = '+f(u/2,3),s,'For small t the exact critical deficit per row is t G(2t). The plotted block optimization holds for all u shown.')
+return [m,G,cost(u,v)]})
+const g=r=>{let p=(1-Math.min(1,r))/2;return p===0?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+panel('area','Where does the next unit of area go?','Four equally probable records start at distinct squared radii. The least Holevo cost fills the smaller ones up to a common level. Select a record to see its actual folded annulus. Areas are reported in units of π.',[['fill','Available area used (%)',0,100,39],['bias','Fourth radius (%)',0,100,91],['cell','Record',1,4,2]],(p,r,j)=>{
+let b=[0,.09,.36,r*r/1e4],v=p/100*(1-sum(b)/4),l=0,h=1
+for(let i=0;i<60;i++){let m=(l+h)/2;if(sum(b.map(q=>Math.max(0,m-q)))/4<v)l=m;else h=m}
+let a=b.map(q=>Math.max(l,q)),C=sum(b.map((q,i)=>g(Math.sqrt(q))-g(Math.sqrt(a[i]))))/4
+let s=txt(48,101,'Squared radii before and after',17,muted)
+b.forEach((q,i)=>{let x=60+i*73;s+=box(x,133,45,177,pale)+box(x,310-177*a[i],45,177*a[i],rust)+box(x,310-177*q,45,177*q,teal)+txt(x+22,335,i+1,16,i+1==j?rust:ink,'middle',700)})
+s+=line(42,310-177*l,333,310-177*l,ink,2)+txt(46,366,'Threshold  '+f(l),16,ink)
+s+=txt(508,101,'Record '+j+'  ·  folded section',17,muted,'middle')+dot(508,225,108,pale)+dot(508,225,108*Math.sqrt(a[j-1]),rust)+dot(508,225,108*Math.sqrt(b[j-1]),teal)+txt(508,366,'Sweep  '+f(a[j-1]-b[j-1]),16,ink,'middle')
+s+=info(672,117,'Mean sweep  v',f(v,6))+info(672,207,'Sharp profile cost · bits',f(C,6),rust)+info(672,297,'Radius-free floor · bits',f(1-g(Math.sqrt(v)),6),teal)
+plate('area','Optimal allocation','Four equal records   ·   '+p+'% of free area',s,'Teal is the initial area. Rust is the gain. Each target can be reached by two opposite transverse displacements.')
+return [C,v,1-g(Math.sqrt(v)),sum(a)/4-sum(b)/4]})
+const loss=(x,y,t)=>(1-x+Math.max(1-x,2*t*Math.abs(y)))/4
+panel('channel','How much distortion is unavoidable?','The source promise mixes a density with its complex conjugate. λ = 0 means real inputs. λ = 1 permits all complex inputs. Choose a spin gain x and the number of repeated uses. The plotted channel uses the smallest feasible nonnegative bivector gain y.',[['lam','λ × 100',0,100,100],['gain','x × 100',0,100,50],['n','Passes',1,16,3]],(L,X,n)=>{
+let t=L/100,x=X/100,y=Math.max(0,(3*x-1)/2),opt=t<1/3?1:(1+t)/(1+3*t),p=Math.min(t/2,t/(1+3*t))
+let s=grid(85,321,357,195,1,.5)+txt(82,100,'Worst trace distance at one pass',17,muted)
+s+=curve(85,321,357,390,z=>loss(z,Math.max(0,(3*z-1)/2),t),ink)+dot(85+357*opt,321-390*p,8,teal)+dot(85+357*x,321-390*loss(x,y,t),5,rust)+txt(258,367,'Spin gain  x',16,muted,'middle')
+s+=info(495,106,'One-pass minimum',f(p,5),teal)+info(715,106,'Reusable minimum',f(t/2,5))+info(495,181,'Chosen (x, y)',f(x,3)+' / '+f(y,3),rust)+info(715,181,'After '+n+' passes',f(loss(x**n,y**n,t),6),rust)
+for(let i=1;i<=16;i++)s+=box(495+26*i-26,337-170*loss(x**i,y**i,t),21,170*loss(x**i,y**i,t),i==n?rust:pale)
+s+=txt(495,367,'Chosen channel  ·  passes 1 to 16',16,muted)
+plate('channel','Five-axis implementation','λ = '+f(t,2)+'   ·   spin gain = '+f(x,2),s,'Teal marks the best single pass. Reusing one CPTP map indefinitely has optimum λ/2. No reference system is used.')
+return [x,y,p,loss(x,y,t),loss(x**n,y**n,t)]},[['Real',0,100,1],['Complex',100,50,1],['Reuse',100,100,16]])
+</script>
+<!--EXTRAS-->
+<footer>All controls are local. Analytic bounds assume the specified preparations and tests. Information is in bits, permanent deficits in nats.</footer></html>

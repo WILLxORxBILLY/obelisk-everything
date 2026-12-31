@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [06, six full papers](06/README.md)** · [18-page PDF](06/Notes.pdf) · [Sharp stability](06/Stability.md) · [Capped constant](06/Cap.md) · [Improved universal row factor](06/Row.md) · [Swept area](06/Area.md) · [Lab](06/lab.html)
+**Latest · [07, sharp prices and physical implementation](07/README.md)** · [Atlas](07/atlas.html) · [Triple](07/Triple.md) · [Audit](07/Audit.md) · [Spin equality](07/quantum/Equality.md) · [Channels](07/channels/Price.md) · [Sensors](07/sensors/README.md)
+
+**[06, six full papers](06/README.md)** · [18-page PDF](06/Notes.pdf) · [Sharp stability](06/Stability.md) · [Capped constant](06/Cap.md) · [Improved universal row factor](06/Row.md) · [Swept area](06/Area.md) · [Lab](06/lab.html)
 
 **[05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
 

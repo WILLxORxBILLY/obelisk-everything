@@ -1,0 +1,19 @@
+model Price {
+  port [lo, hi]
+  compare = [[0,1],[1,0]]
+}
+read latin = [1,0,1,0,0,1]
+read second = [1,0,1,1,0,0]
+read larger = [0,0,1,1,1,0]
+read small = [1,0,1,1,0,1]
+read useSecond = [0,0,1,1,0,0]
+read useLatin = other(small,useSecond)
+prove covers([latin,second],small)
+refute covers(latin,small)
+refute covers(second,small)
+prove covers([second,larger],useSecond)
+refute covers([latin,second],useSecond)
+refute covers(larger,useSecond)
+prove covers([latin,larger],useLatin)
+refute covers([latin,second],useLatin)
+refute covers([second,larger],useLatin)
