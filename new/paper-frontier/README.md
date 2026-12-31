@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [09, five-unit rigidity](09/README.md)** · [Proof](09/Five.md) · [General bound](09/General.md) · [Commutators](09/Construction.md) · [Joint design](09/Experiment.md) · [Lab](09/lab.html)
+**Latest · [09, five-unit rigidity](09/README.md)** · [PDF](09/Notes.pdf) · [Proof](09/Five.md) · [General bound](09/General.md) · [Commutators](09/Construction.md) · [Joint design](09/Experiment.md) · [Lab](09/lab.html)
 
 **[08, when pairings cancel](08/README.md)** · [13-page PDF](08/Notes.pdf) · [Wall order](08/Orders.md) · [Converse](08/Lower.md) · [Deadlines](08/Design.md) · [Exact designs](08/Finite.md) · [Lab](08/lab.html)
 

@@ -1,6 +1,6 @@
 # 09 · Five-unit wall rigidity
 
-[Proof](Five.md) · [Integer checks](rigidity.py) · [Five patterns](rigidity.log) · [Lean](Contract.lean) · [Heads](heads.txt) · [Previous checkpoint](../08/README.md)
+[Illustrated report · 11 pages](Notes.pdf) · [Print source](print.py) · [Proof](Five.md) · [Integer checks](rigidity.py) · [Five patterns](rigidity.log) · [Lean](Contract.lean) · [Heads](heads.txt) · [Previous checkpoint](../08/README.md)
 
 **K(5) = 8.** This closes the first open order in 08. The 2-adic proof covers unbounded offsets. The additive certificate uses 16 polynomials per pattern. It only needs four valuations and a Newton tail bound. Lean 4.36 checks the valuation contradiction and the interpolation parity lemma. See [axioms](lean.log). The ideal checks and analysis are separate. No priority claim.
 
@@ -22,3 +22,5 @@ Run **bash verify.sh** in this directory in the full checkout. Set LEAN36 to Lea
 1. Decide whether six units can reach twelve. The same alternative remains for seven. At six the product proof can miss the fifth elementary coefficient. The [new lower witness](wedges.json) rules out eight.
 2. Find a computable offset bound for all masses or sharpen the Prouhet–Tarry–Escott reduction. Neither the staircase nor the finite certificate for five resolves the general growth exponent.
 3. Tighten finite sample constants beyond the information objective. The memory equality prescribes transcript replay and a supplied clock. Weaker semantic reuse, unbound selectors and different placement require separate tests.
+
+Full verification exited zero. The audit resolved 198 pinned links, 138 unique heads and three archive anchors across the research index. The PDF links to proof commit 58ff98b0. To regenerate it run `python3 -I print.py Notes.pdf` with Inkscape, Pandoc, XeLaTeX, Liberation fonts and DejaVu Sans Mono.
