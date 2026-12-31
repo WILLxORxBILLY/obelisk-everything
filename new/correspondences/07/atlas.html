@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Who actually contributed? · Obelisk 07</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee9;color:#132e42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header,footer,.tools,nav,label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between;border-top:3px solid #173349;padding-top:13px;font:13px ui-monospace,monospace;letter-spacing:.09em}
+h1,h2{font:normal clamp(32px,5vw,61px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:22px 0 15px}h2{font-size:30px}p{max-width:88ch;margin:10px 0 18px}
+button,select{color:inherit;border:1px solid #9aafba;background:#fffefa;border-radius:5px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button:hover,select:hover{background:#d7ebe4}
+button[aria-pressed=true],.go{background:#15344b;color:white}nav{border-bottom:1px solid #b8c3c6;padding-bottom:18px}
+figure{margin:16px 0;border:1px solid #ccd4d1;overflow-x:auto}svg{display:block;width:100%;min-width:680px}
+input{accent-color:#008173;max-width:170px}label{font-size:14px;font-weight:600}output{display:block;color:#075d55;font-weight:650}
+details{margin:16px 0 30px;max-width:86ch}summary{cursor:pointer}footer{border-top:1px solid #bdc8c9}a{color:#006c65}
+@media(max-width:680px){main{padding:14px}nav{gap:5px}button{padding:9px}}
+</style>
+<main><header><span>OBELISK / CORRESPONDENCES 07</span><span>PAPERS · PHYSICAL BOUNDARY</span></header>
+<h1>Who actually contributed?</h1>
+<p>Identical numerical products can come from different populations. Explore the missing observation, then test what an independent root sensor can certify. All three experiments run locally.</p>
+<nav><button>01 · Hidden population</button><button>02 · Root monitor</button><button>03 · Physical cost</button></nav>
+<section><h2>How far can the same answers go?</h2><div class="tools"><label>Change <select id="model"><option>Replace five axes</option><option>Keep all originals</option></select></label><label>Coordinate product order <input id="degree" type="range" min="1" max="5" value="3"></label><button onclick="setOrder(4)">Reveal order four</button></div>
+<figure></figure><output></output><details><summary>Reading the difference</summary><p>Each row corresponds to one of the sixteen distinct profiles that change membership. An orange row has a one on every selected coordinate. Count these rows modulo two to obtain the response change. In addition mode, two more coordinates of each inserted word are fixed at one. The slider tests successive coordinates of the five varying bits. All cubic coefficients agree, including mixed and repeated arguments.</p></details></section>
+<section hidden><h2>Test a visit history</h2><div class="tools"><label>Delivery <select id="history"><option>Extra visits to root 0</option><option>Swap roots 0 and 1</option><option>Divert 0 to a copy</option><option>Move every reader with its root</option></select></label><label>Extra visits <input id="extra" type="range" min="0" max="8" value="4"></label><label>Headroom h <input id="h" type="range" min="0" max="8" value="3"></label></div>
+<figure></figure><output></output><details><summary>Two kinds of trust</summary><p>The reversible receipt stores eight role parities and the count modulo h+1. The irreversible version permanently rejects an unqualified or repeated visit. Both need a complete sequence of events and a genuine end. Moving every monitor together with its root defeats both, because the external identity test loses its independent reference.</p></details></section>
+<section hidden><h2>Charge the contacts</h2><div class="tools"><label>Rank <select id="rank"><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></label><label>Scalar decisions per capture <select id="batch"><option>1</option><option>8</option><option selected>64</option><option>128</option></select></label></div>
+<figure></figure><output></output><details><summary>What the plot counts</summary><p>The paired family carries k = (r/2)(r/2−1)/2 independent bits. One fresh all-role capture costs r root visits. The plot prices the capture floor max(r, r·k/b) on a uniform input, excluding arithmetic and any unused capacity in the last batch. Opening the root words uses one capture of r roles and exposes r² data bits. The quadratic construction pays for those bits and their processing separately.</p></details></section>
+<footer><button onclick="save()" class="go">Export current SVG</button><span>LOCAL · NO EXTERNAL REQUESTS</span></footer></main><script>
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),seq=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0);
+const ink='#14344b',green='#00786b',cold='#d7eee6',hot='#b44220',pale='#f8dfd1',grey='#526876',mist='#e6ecee',paper='#fffefa';
+const txt=(x,y,t,n=16,c=ink,a='start',f='Arial,sans-serif')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'" font-family="'+f+'">'+t+'</text>';
+const box=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,X,Y,c=mist,w=2)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const stat=(x,y,t,u)=>txt(x,y,t,30,ink,'start','Georgia,serif')+txt(x,y+24,u,15,grey);
+let active=0;const panels=all('section'),names=['moments','roots','cost'];
+function show(k){active=k;panels.forEach((s,i)=>{s.hidden=i!==k;all('nav button')[i].setAttribute('aria-pressed',i===k)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+function paint(i,title,body,note,answer){
+ panels[i].querySelector('figure').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 980 510"><title>'+title+'</title>'+box(0,0,980,510,paper,0)+txt(30,32,'OBELISK   /   07.0'+(i+1),14,green)+txt(950,32,['INVISIBLE TERMS','TERMINAL MEMORY','CAPTURE FLOOR'][i],14,grey,'end')+txt(30,78,title,31,ink,'start','Georgia,serif')+body+line(30,457,950,457)+txt(30,488,note,16,grey)+'</svg>';
+ panels[i].querySelector('output').textContent=answer;
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([panels[active].querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[active]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function setOrder(q){$('degree').value=q;moments()}
+const bits=x=>seq(5).map(i=>x>>i&1),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+function moments(){
+ let a=$('model').selectedIndex,k=+$('degree').value,rows=seq(32).filter(x=>sum(bits(x))%2),hits=0;
+ let s=txt(32,124,'Profile',15,grey)+txt(142,124,'Five varying bits',15,grey)+txt(300,124,'Change',15,grey)+line(433,112,433,438);
+ rows.forEach((v,i)=>{
+ let y=135+19*i,hit=bits(v).slice(0,k).every(Boolean),removed=!a&&sum(bits(v))===1;
+ hits+=+hit;
+ s+=txt(34,y+13,a?v*4+3:v,14,hit?hot:ink)+txt(300,y+13,removed?'removed':'added',14,removed?hot:green);
+ bits(v).forEach((q,j)=>s+=box(138+j*27,y,23,15,q?(hit?hot:j<k?ink:green):mist,2));
+ if(hit)s+=dot(100,y+7,5,hot)
+ });
+ s+=stat(480,162,a?'14 → 30':'10 → 16','actual terms')+stat(738,162,'Order '+k,'tested monomial');
+ s+=txt(480,239,'Hit count',17);
+ seq(16).forEach(i=>s+=box(480+27*i,260,22,34,i<hits?hot:mist,3));
+ s+=stat(480,356,hits+' mod 2 = '+(hits%2),hits%2?'The response bit changes.':'The response bit is identical.');
+ s+=txt(480,424,'Selected coordinates  '+seq(k).map(i=>'x'+(i+1+a*2)).join(' · '),17,grey);
+ paint(0,a?'Sixteen hidden additions, every original retained':'Six extra terms, the same cubic',s,'Orange dots mark profiles hit by this monomial. The remaining coordinates are unchanged or fixed.',k<4?'Every comparison through this order agrees. A complete cubic still cannot count contributors.':'The pooled cubic cannot produce this new same-contributor observation.');return hits
+}
+function roots(){
+ const h=+$('h').value,mode=$('history').selectedIndex,extra=mode?0:+$('extra').value;
+ $('extra').disabled=!!mode;
+ let a=seq(8).map(i=>[i,i]),n=8+extra;
+ if(mode===1){a[0][1]=1;a[1][1]=0}if(mode===2)a[0][1]=-1;
+ for(let i=0;i<extra;i++)a.push([0,0]);
+ let s=txt(30,128,'Tick',15,grey)+txt(30,205,'Ask',15,grey)+txt(30,276,'Hit',15,grey),counts=seq(8).map(()=>0);
+ a.forEach(([q,d],i)=>{
+ let u=112+i*51,ok=q===d,fresh=ok&&!counts[q],c=fresh?green:hot;
+ if(ok)counts[q]++;
+ s+=txt(u,128,i+1,16,grey,'middle')+line(u,214,u,250,c,2)+box(u-19,171,38,44,c)+txt(u,200,q,20,paper,'middle')+box(u-19,247,38,44,fresh?cold:pale)+txt(u,276,d<0?'–':d,20,c,'middle');
+ });
+ let good=counts.every(q=>q===1)&&n===8,wrap=counts.every(q=>q%2)&&extra%(h+1)===0;
+ const status=(x,y,v,l)=>box(x,y,206,80,v?cold:pale)+txt(x+15,y+28,l,15,grey)+txt(x+15,y+60,v?'PASS':'REFUSE',21,v?green:hot);
+ s+=line(30,319,949,319)+status(30,347,wrap,'Reversible')+status(249,347,good,'Sticky')+stat(500,379,num(256*(h+1)),'minimum states')+stat(743,379,n+' / '+(8+h),'events / deadline');
+ paint(1,mode===3?'Relocated observer   /   unchanged testimony':'Original roots   /   count modulo '+(h+1),s,mode===3?'The external roots were untouched. Every sensor moved with the replacement.':'Green indicates a first valid hit. Orange indicates a mismatch, diversion or repeat.',mode===3?'Both accept the substitute. An independent original reference is indispensable.':wrap&&!good?'A repeated visit wrapped the counter outside its certified horizon.':n>8+h?'The deadline is exceeded. A bounded guarantee is unavailable.':good?'Every requested original role was observed once.':'Both monitors detect this history.');return [wrap,good]
+}
+function cost(){
+ let r=+$('rank').value,b=+$('batch').value,k=r*(r-2)/8;
+ const prices=[r*k,Math.max(r,r*k/b),r];
+ let s=stat(31,148,num(k),'independent frame bits')+stat(374,148,num(r*r),'bits in one open chart')+stat(743,148,b,'scalars per batch');
+ const lab=['Fresh scalar','Batched scalar','Open chart'],x=t=>231+598*Math.log2(t)/22;
+ for(let i=0;i<=20;i+=4){let u=x(2**i);s+=line(u,211,u,400)+txt(u,426,num(2**i),14,grey,'middle')}
+ prices.forEach((v,i)=>{let y=223+62*i;s+=txt(31,y+25,lab[i],18)+box(231,y,x(v)-231,37,[hot,ink,green][i])+txt(x(v)+12,y+25,num(v),17)});
+ paint(2,'Rank '+r+'   /   root visits on a logarithmic scale',s,'Expected contact lower bounds on the uniform paired family. Computation and data transfer are separate.', 'Constant batch size leaves cubic contact cost. The open chart uses a stronger observation and quadratic bit work.');return prices
+}
+for(let id of ['model','degree'])$(id).oninput=moments;
+for(let id of ['history','extra','h'])$(id).oninput=roots;
+for(let id of ['rank','batch'])$(id).oninput=cost;
+moments();roots();cost();show(0)
+</script></html>
