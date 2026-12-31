@@ -107,4 +107,63 @@ for mm in range(1 << len(Ed)):
 report("F04: over all 4,096 directed graphs on four ports there are 355 composition-closed families (the labelled preorders on 4 points), and 1,646 graphs whose starting operands lose distinctions when an observation records the composed line",
        len(fams) == 355 and lose == 1646)
 print("  (the example's 3, 4, 4, 7 holds when observations record definedness, the count 1,646 when they record the composed line; I found no one reading giving both)")
+# F07 / 06-sprint30b/Fork-0527-to-0547-reconstruction.md, lines 475 to 556: the rational threshold 52 and the two pairings
+from math import gcd, isqrt
+prim = []
+for c in range(1, 2001):
+    for a in range(0, c + 1):
+        b2 = c * c - a * a; b = isqrt(b2)
+        if b * b == b2 and gcd(gcd(a, b), c) == 1: prim.append((a, b, c))
+lemma = all(c % 2 == 1 and (a % 2) + (b % 2) == 1 for a, b, c in prim)
+small = sorted({(sa * a, sb * b, c) for a, b, c in prim if c <= 25 for sa in (1, -1) for sb in (1, -1)} |
+               {(sb * b, sa * a, c) for a, b, c in prim if c <= 25 for sa in (1, -1) for sb in (1, -1)})
+vec = [(Fr(x, c), Fr(y, c)) for x, y, c in small]
+no3 = not any(u[0] + v[0] + w[0] == 0 and u[1] + v[1] + w[1] == 0 for u, v, w in itertools.combinations_with_replacement(vec, 3))
+report(f"Fork 5:47 AM, line 484: every reduced rational unit vector with denominator up to 2,000 ({len(prim)} in the first quadrant) has an odd denominator and exactly one odd numerator, so a zero-sum population is even; no 3 of the {len(vec)} rational unit vectors with denominators up to 25 sum to zero",
+       lemma and no3)
+joint = {(x, (x + 1) % 52): 1 / 104 for x in range(52)}
+joint.update({(x, (x + 2) % 52): 1 / 104 for x in range(52)})   # successor and second successor, equal weight
+py = {}
+for (x, y), q in joint.items(): py[y] = py.get(y, 0) + q
+HY = -sum(q * math.log2(q) for q in py.values())
+HXY = -sum(q * math.log2(q) for q in joint.values())
+HYX = HXY - math.log2(52)
+report("Fork 5:47 AM, lines 505 to 556: 96 - 50 = 46 locally possible interactions become impossible at n = 50; the two pairings at n = 52 use 2 x 52 = 104; with equal weight H(Y|X) = 1 and I(X;Y) = log2 52 - 1",
+       96 - 50 == 46 and 2 * 52 == 104 and abs(HYX - 1) < 1e-12 and abs((HY - HYX) - (math.log2(52) - 1)) < 1e-12)
+# midnight G00727/G00726 (02-current/Midnight-foundation-excerpts-sprint30.md, lines 459 to 554)
+# (a) F(x,z,y,w) = x + y + zw: left knows x, z; right knows y, w
+best = 0
+for a in range(16):           # left reply as a function of (x, z)
+    for b in range(16):       # right reply as a function of (y, w)
+        win = sum(((a >> (2 * x + z)) & 1) ^ ((b >> (2 * y + w)) & 1) == (x ^ y ^ (z & w)) for x in (0, 1) for z in (0, 1) for y in (0, 1) for w in (0, 1))
+        best = max(best, win)
+# quantum: on a maximally entangled pair with real-plane measurements at angles alpha_z (left) and beta_w (right),
+# P(same reply) = cos^2(alpha_z - beta_w); the replies must differ only when z = w = 1. Grid search with alpha_0 = 0.
+g = np.linspace(-np.pi / 2, np.pi / 2, 145)   # step pi/144, so the grid contains pi/8
+A1, B0, B1 = np.meshgrid(g, g, g, indexing='ij')
+win_q = (np.cos(-B0)**2 + np.cos(-B1)**2 + np.cos(A1 - B0)**2 + np.sin(A1 - B1)**2) / 4
+qbest = float(win_q.max())
+one_bit = all((x) ^ (y ^ (z & w)) == x ^ y ^ (z & w) for x in (0, 1) for z in (0, 1) for y in (0, 1) for w in (0, 1))   # left sends z, replies x; right replies y + zw
+report("midnight G00726: for F = x + y + zw, deterministic local replies win at most 75%, the best quantum strategy cos^2(pi/8) = 85.3553% (also found by a grid search over angles), and one bit (z) gives 100%",
+       best == 12 and abs(math.cos(math.pi / 8)**2 - 0.853553) < 1e-6 and f"{qbest * 100:.4f}" == "85.3553" and one_bit)
+# (b) three Boolean decisions with pairwise constraints
+pairs = [(0, 1), (0, 2), (1, 2)]
+cells = [(u, v) for u in (0, 1) for v in (0, 1)]
+unique = 0; pc_exact = True
+for R in itertools.product(range(16), repeat=3):
+    rel = {p: {cells[i] for i in range(4) if R[k] >> i & 1} for k, p in enumerate(pairs)}
+    sols = [s for s in itertools.product((0, 1), repeat=3) if all((s[i], s[j]) in rel[(i, j)] for i, j in pairs)]
+    unique += len(sols) == 1
+    # path consistency: R_ij <- R_ij n (R_ik o R_kj), with R_ji the converse, to a fixed point
+    def get(i, j): return rel[(i, j)] if (i, j) in rel else {(v, u) for (u, v) in rel[(j, i)]}
+    changed = True
+    while changed:
+        changed = False
+        for i, j in pairs:
+            k = 3 - i - j
+            new = {(u, v) for (u, v) in rel[(i, j)] if any((u, t) in get(i, k) and (t, v) in get(k, j) for t in (0, 1))}
+            if new != rel[(i, j)]: rel[(i, j)] = new; changed = True
+    pc_exact &= all(rel[(i, j)] == {(s[i], s[j]) for s in sols} for i, j in pairs)
+report("midnight G00727: of the 16^3 = 4,096 systems of three Boolean decisions with pairwise constraints, 1,296 have exactly one solution, and repeating R_ij <- R_ij n (R_ik o R_kj) leaves exactly the globally possible pairs in every system",
+       unique == 1296 and pc_exact)
 print("PASS" if ok_all else "FAIL")
