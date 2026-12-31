@@ -1,0 +1,19 @@
+model Prepared {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+case result = [turn(p5,turn(p8,turn(p3,turn(p1,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p1,turn(p3,p1))))))))))))),turn(p5,turn(p8,turn(p3,turn(p2,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p1,turn(p3,p1))))))))))))),turn(p5,turn(p8,turn(p3,turn(p1,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p2,turn(p3,p1))))))))))))),turn(p5,turn(p8,turn(p3,turn(p2,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p2,turn(p3,p1)))))))))))))]
+case undo = [turn(p3,turn(p1,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p1,turn(p3,turn(p8,turn(p5,turn(p5,turn(p8,turn(p3,turn(p1,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p1,turn(p3,p1)))))))))))))))))))))))))),turn(p3,turn(p1,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p2,turn(p3,turn(p8,turn(p5,turn(p5,turn(p8,turn(p3,turn(p2,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p1,turn(p3,p1)))))))))))))))))))))))))),turn(p3,turn(p2,turn(p5,turn(p1,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p1,turn(p3,turn(p8,turn(p5,turn(p5,turn(p8,turn(p3,turn(p1,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p1,turn(p5,turn(p2,turn(p3,p1)))))))))))))))))))))))))),turn(p3,turn(p2,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p2,turn(p3,turn(p8,turn(p5,turn(p5,turn(p8,turn(p3,turn(p2,turn(p5,turn(p2,turn(p5,turn(p8,turn(p5,turn(p2,turn(p5,turn(p2,turn(p3,p1))))))))))))))))))))))))))]
+case expect = [p1,p1,p1,p2]
+case blank = [p1,p1,p1,p1]
+read nil = [0,0,0,0]
+prove force(nil,0,other(compare(p1,result),compare(p1,expect)),0)
+prove force(nil,0,other(compare(p1,undo),compare(p1,blank)),0)
+prove force(nil,0,other(compare(p2,result),compare(p2,expect)),0)
+prove force(nil,0,other(compare(p2,undo),compare(p2,blank)),0)
+prove force(nil,0,other(compare(p4,result),compare(p4,expect)),0)
+prove force(nil,0,other(compare(p4,undo),compare(p4,blank)),0)
+prove force(nil,0,other(compare(p8,result),compare(p8,expect)),0)
+prove force(nil,0,other(compare(p8,undo),compare(p8,blank)),0)

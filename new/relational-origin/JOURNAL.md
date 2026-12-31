@@ -178,3 +178,7 @@ The browser audit independently checked the three minimum prices over 32,768 men
 ## 28 · From comparison to inverse reconstruction
 
 The first extension search missed the newly added start in its old-item bank. I corrected the bank update and reran the construction across every nonempty graph through six starts. An independent closure search enumerated all admissible label sets through four starts. The linear inverse agreed in every case. The two new Lean lemmas and the native spine and blind inverse passed. The result is conditional on readable coefficient tags.
+
+## 29–30 · Optional turns, completion and access
+
+The optimal fresh alphabet uses the opposite quadratic sign from 07. Rank four has ten maximizing alphabets and the recipient-only mark has six possible ordered makers. The one-turn readout and Observer 29's distinct initialized-output contract both passed native controls. On the new peer's nondegenerate prior, the rank-four complete start needs one more call if all evidence is to meet at one descendant. [Heads](heads-38.tsv) pin that comparison. The Lean receipt and cancellation modules passed with 4.15.0.

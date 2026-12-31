@@ -1,0 +1,48 @@
+model Receipt {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,b)
+case first = [a,a,b,b]
+case second = [a,b,a,b]
+case acted = [turn(a,a),turn(a,b),turn(b,a),turn(b,b)]
+case undo = [turn(a,turn(a,a)),turn(a,turn(a,b)),turn(b,turn(b,a)),turn(b,turn(b,b))]
+read one = [1,1,1,1]
+read nil = [0,0,0,0]
+read u = compare(a,first)
+read v = compare(a,second)
+read diff = other(u,v)
+read joint = change(u,v)
+read hit = other(one,compare(z,acted))
+read product = other(one,compare(b,acted))
+prove force(nil,0,other(diff,hit),0)
+prove force(nil,0,other(joint,product),0)
+prove force(diff,1,joint,0)
+prove force(diff,0,joint,"free")
+refute covers(diff,joint)
+prove covers([compare(a,acted),compare(b,acted)],joint)
+prove force(nil,0,other(compare(a,undo),compare(a,second)),0)
+prove force(nil,0,other(compare(b,undo),compare(b,second)),0)
+case possible = [a,a,a,a,b,b,b,b]
+case initial = [a,a,b,b,a,a,b,b]
+case receiver = [a,turn(a,a),b,turn(a,b),a,turn(b,a),b,turn(b,b)]
+read called = [0,1,0,1,0,1,0,1]
+read unit = [1,1,1,1,1,1,1,1]
+read zero = [0,0,0,0,0,0,0,0]
+read eligible = other(compare(a,possible),compare(a,initial))
+read seen = other(unit,compare(z,receiver))
+prove force(zero,0,other(seen,change(called,eligible)),0)
+prove force(seen,1,eligible,1)
+prove force(seen,1,called,1)
+prove force(seen,0,eligible,"free")
+prove force(seen,0,called,"free")
+refute covers([compare(a,receiver),compare(b,receiver)],eligible)
+refute covers([compare(a,receiver),compare(b,receiver)],change(compare(a,possible),compare(a,initial)))
+case orbit = [a,b,z]
+read rail = compare(z,orbit)
+prove reuse(orbit,rail,[turn(z)])
+refute reuse(orbit,rail,[turn(a)])
+refute reuse(orbit,rail,[turn(b)])
+case twice = [b,turn(a,turn(a,b))]
+read ever = [0,1]
+refute covers([compare(a,twice),compare(b,twice),compare(c,twice),compare(d,twice)],ever)

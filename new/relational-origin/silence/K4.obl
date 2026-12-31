@@ -1,0 +1,16 @@
+model Four {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+ab = produce(a,b)
+ac = produce(a,c)
+bd = produce(b,d)
+bc = produce(ab,ac)
+cd = produce(bd,bc)
+case actual = [ab,ac,bd,bc,cd]
+case expect = [other(a,b),other(a,c),other(b,d),other(b,c),other(c,d)]
+read nil = [0,0,0,0,0]
+prove force(nil,0,other(compare(a,actual),compare(a,expect)),0)
+prove force(nil,0,other(compare(b,actual),compare(b,expect)),0)
+prove force(nil,0,other(compare(c,actual),compare(c,expect)),0)
+prove force(nil,0,other(compare(d,actual),compare(d,expect)),0)
