@@ -601,6 +601,17 @@ Step 23 crosses a forced answer with one message, and a free question whole, or 
 - **The links are the least too.** Measure a link by how much of a state's weight one product direction, a direction of side 1 times one of side 2, can catch: a full link, at most half. With more pairs of wires, links that are not full can together meet this, so it means "at least as linked as one full link". If every branch after side 1's own steps is at most half caught, so was the state before (`link_monotone`; with Cauchy–Schwarz summed, `cs_sum`). So side 1's own steps cannot make every branch at least as linked as one full link from a state that is not. A full link times any shared state is at most half caught (`branch_half_any`). So if the acting side starts with its part of the shared state and a state of its own, and every branch is a full link across times any leftover, the shared state is at least as linked as one full link (`link_needed_local`). Carrying a free question whole needs this (`link_needed`). No link fails it (`no_link_fails`), and so does one link that is not full (`partial_fails`).
 - **A link to a third side needs both links** (`swap_links`). Across A | B C, the acting side holds the B–C link as its own state; across A B | C, it holds the A–B link. So `link_needed_local`, on each cut, asks each link to be at least as linked as one full link, with neither assumed full.
 
+## Steps 13, 14 and 17, for many questions at once
+
+Steps 13 to 18 were proved for one question. `../checks/ManyQuestions.lean` (6 theorems, over any ordered ring; `../checks/many_checks.py`) proves three of them for any number of questions every two other, on any number of cases. A state is any mix of tables; a question is symmetric, done twice is the plain table, and two questions are other when they anticommute.
+
+- **The cone becomes a ball** (`cone_many`). The leans of any state along such questions add up, squared, to at most the whole squared. The reason: a combination of the questions, done twice, is the sum of the squared amounts times the plain table (`comb_size`), and Cauchy–Schwarz does the rest.
+- **Right angles** (`forced_balanced`). A state forced on one of the questions is balanced on every other one.
+- **Forgetting** (`forget_parts`, `forget_many`). Mix the state with one question c of it. The lean on c stays, the leans on the others are dropped, and the gap grows by their squares.
+- **Five axes** (`five_axes_ball`). On three wires, step 25's five axes give a five-way ball.
+
+That every point of the ball is a state is not shown.
+
 ## The two fields, for any number of pairs
 
 Step 30 found the two fields for one pair: x X + z Z + e E squares to x² + z² − e², and its sign says the field. `../checks/Fields.lean` (11 theorems; `../checks/fields_checks.py`) does it for combinations of charges every two other, on any number of pairs, from the sign rules of `word` alone. Other combinations are not covered: X on two wires squares to no plain number.
