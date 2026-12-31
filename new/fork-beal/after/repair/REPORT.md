@@ -1,6 +1,6 @@
 # Report 12 · Can exclusion choose its own repair?
 
-[Verification and sources](README.md) · [Report 11 criterion](../pure/LEAKAGE.md) · [Starting commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/ff4b1b757e892e8b05d029b78821357d6f95a962)
+[Verification and sources](README.md) · [Interactive atlas](atlas.html) · [Figures and exact inputs](README.md#visual-atlas) · [Report 11 criterion](../pure/LEAKAGE.md) · [Starting commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/ff4b1b757e892e8b05d029b78821357d6f95a962)
 
 **The general implication remains open.** Under $D_m$, repairing even one specified program on a family where the prevailing colour is printed into the construction already has the full strength of deterministic dense search. Conversely, if one implementation meets Report 11's uniform criterion on all the required sources, then **every** implementation can be repaired by an efficiently invertible change of prefix coordinates. A single affine equation suffices after the change, with no exceptions at large arities.
 

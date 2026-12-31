@@ -2,7 +2,7 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
-[Report 12](repair/REPORT.md) compares repairing one implementation with repairing every implementation.
+[Report 12](repair/REPORT.md) compares repairing one implementation with repairing every implementation. [Atlas](repair/atlas.html) · [Sharp two-level bound](repair/NESTED.md) · [Precision barrier](repair/PRECISION.md)
 
 [Report 11](pure/REPORT.md) studies when a disclosed almost-unanimous circuit can be made zero-error. [Atlas](pure/atlas.html) · [Implementation criterion](pure/LEAKAGE.md)
 
