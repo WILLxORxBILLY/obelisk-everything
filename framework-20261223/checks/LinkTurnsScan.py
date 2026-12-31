@@ -24,13 +24,13 @@ bits=((np.arange(4096)[:,None]>>np.arange(12))&1)
 def J(j,d=.5):
     s=np.array([sg(i,j) for i in range(6)]*2); on=bits@s==0; new=bits.copy(); P=[T[j][i] for i in range(6)]; P=P+[6+z for z in P]; new[:,P]=bits; ch=np.where(on[:,None],new-bits,0); n=bits.sum(1); p=d**n*(1-d)**(12-n)
     return (ch*p[:,None]).T@((bits-d)/(d*(1-d)))
-def beat(k,Js,order=(0,1,2),place=None):
+def beat(k,Js,order=(0,1,2),place=None,F=(0,0,0)):
     """one beat in the mean, each seat by itself, cell of 2 x 2 places; k as a wave in the plane"""
     ix=lambda x,y,i:(x%2)*12+(y%2)*6+i; U=np.eye(24,dtype=complex)
     if place is not None: U=np.kron(np.eye(4),np.eye(6)+place)@U
     for j in order:
         w=np.exp(1j*(C[j]@k))
-        for par in (0,1):
+        for par in (F[j],1-F[j]):
             M=np.eye(24,dtype=complex); c=1 if j==2 else 0
             for x in (0,1):
                 for y in (0,1):
@@ -165,6 +165,10 @@ if __name__=='__main__':
     print('5. order of the three rows of links turning round from beat to beat, 3 beats:')
     for deg in (0,15,30,45,60,90):
         k=.02*np.array([np.cos(np.radians(deg)),np.sin(np.radians(deg))]); U=beat(k,JL,(2,0,1))@beat(k,JL,(1,2,0))@beat(k,JL,(0,1,2)); z=1j*np.log(np.linalg.eigvals(U))/3; z=z[np.argsort(abs(z))][:4]; print('  %3d:'%deg,' | '.join('speed %+.4f lowered %.4f'%(a.real/.02,-a.imag/.02**2) for a in sorted(z,key=lambda a:a.real)))
+    R=[]
+    for deg in (0,10,20,30,60,90):
+        k=.02*np.array([np.cos(np.radians(deg)),np.sin(np.radians(deg))]); U=sum(beat(k,JL,o,None,F) for o in itertools.permutations((0,1,2)) for F in itertools.product((0,1),repeat=3))/48; z=1j*np.log(np.linalg.eigvals(U)); z=z[np.argsort(abs(z))][:4]; R.append((max(-a.imag for a in z if a.real/.02>.5)/.02**2,min(-a.imag for a in z if abs(a.real/.02)<.1)/.02**2))
+    print('5. the order of the rows, and which links of a row go first, by chance at each beat, 6 directions: sound lowered %.4f to %.4f, stream %.4f to %.4f'%(min(a for a,b in R),max(a for a,b in R),min(b for a,b in R),max(b for a,b in R)))
     rng=np.random.default_rng(1); x=rng.integers(0,64,(1,12,12)).astype(np.uint8); st={(a,b,i) for a in range(12) for b in range(12) for i in range(6) if x[0,a,b]>>i&1}
     same=True
     for t in range(30): x=step(x,'links',(0,1,2)); st=ringbeat(st,12); same&={(a,b,i) for a in range(12) for b in range(12) for i in range(6) if x[0,a,b]>>i&1}==st
