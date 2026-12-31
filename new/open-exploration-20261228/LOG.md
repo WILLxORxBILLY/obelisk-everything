@@ -480,3 +480,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 110 · The actual split payment
 
 [Report 87](finster/survivors/interface/README.md) recovers the positive hinge from conditional second moments and bounds mass outside two mixed regions. [Report 88](finster/survivors/fourier/README.md) combines the exact self price with the adjacent contribution. It proves stability for arbitrary weights and both splits up to 1/64 at fixed D. Two-coordinate signs are the weakest modes of the lower quadratic form. The unrestricted crossing remains open.
+
+## 111 · Recovering the price on a common population
+
+[Reports 89–92](finster/population/README.md) give finite arity for signed product realization, a diagonal budget with 350 rational cells, a cut test for every first failing multiset and a convergent joint remainder with a uniform relative error. Depth six excludes every weighting of the split demicube fixture. The Beal assignment example prices two incompatible prefix optima on the same comparison geometry.
+
+## 112 · An exact alternative at the lower crossing
+
+[Report 93](finster/population/door/README.md) separates the known optimizers from a residual spectral probe and compresses the regular component without error. [Report 94](finster/population/scalar/README.md) uses the isolation proof to obtain a single sequence of finite tests with one probe. A finite strict lower certificate exists exactly if the two models alone minimize. No order giving that certificate or a cheaper iid law has been found.
