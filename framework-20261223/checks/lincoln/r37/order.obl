@@ -1,0 +1,30 @@
+# A row of four: a - b - c - d, each other to the next only. The language does the turns itself. Does it matter in which order two turns are done?
+model Row {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+# a and b are other. Done to a in both orders: what is left over is not nothing
+left_ab = other(turn(a, turn(b, a)), turn(b, turn(a, a)))
+read ab = left_ab
+prove force([nothing], 0, ab, "free")
+# a and c are silent. Done to each of the four in both orders: nothing is left over
+ac_a = other(turn(a, turn(c, a)), turn(c, turn(a, a)))
+ac_b = other(turn(a, turn(c, b)), turn(c, turn(a, b)))
+ac_c = other(turn(a, turn(c, c)), turn(c, turn(a, c)))
+ac_d = other(turn(a, turn(c, d)), turn(c, turn(a, d)))
+read on_a = ac_a
+read on_b = ac_b
+read on_c = ac_c
+read on_d = ac_d
+prove force([nothing], 0, on_a, 0)
+prove force([nothing], 0, on_b, 0)
+prove force([nothing], 0, on_c, 0)
+prove force([nothing], 0, on_d, 0)
+# and a changes b, and leaves c as it is
+b_changed = other(turn(a, b), b)
+c_changed = other(turn(a, c), c)
+read changed_b = b_changed
+read changed_c = c_changed
+prove force([nothing], 0, changed_b, "free")
+prove force([nothing], 0, changed_c, 0)
