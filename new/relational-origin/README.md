@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[24 · Shared-junction preservation](REPORT-24.md)
+
 [23 · Does native composition require midpoint recovery?](REPORT-23.md)
 
 [**Start here · Repetition, otherness and the midpoint test**](PERSISTENCE.md) · [Interactive trials](boundary.html) · [Return test](evidence/plate-5.svg) · [Restore a join](evidence/plate-6.svg)

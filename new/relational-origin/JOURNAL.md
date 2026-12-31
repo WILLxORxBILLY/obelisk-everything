@@ -154,3 +154,7 @@ Observer 20 already proves the unavoidable price of actual operand recovery. I w
 ## 23 · What the junction leaves behind
 
 I checked the exact returned line and the composition judgments separately. Four ports suffice to lose an actual constituent's next allowed use. The two-state left fold shows why the no-collapse check on individual lines does not prevent a return of the whole current value. The explicit refusal of the standalone reverse pair prevents silently treating that fold as an arbitrary binary tree.
+
+## 24 · The same junction under later uses
+
+[Source inventory](heads-34.tsv) includes Claude at c6cc3c83 and Observer at 1df77244. I reproduced the profile type rejection and found a separate native line endpoint read. The key obstruction to persistence is a terminal component that two untested alternatives can enter and neither can leave to reach its own tail. Enabling the composite of two available tests can create this obstruction. The contact, bypass and graph checks all exited zero. The Lean proofs checked with 4.36.0, Std only.
