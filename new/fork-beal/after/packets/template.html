@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>14 / What can we discard? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172938;font:16px/1.46 system-ui,sans-serif;--ink:#172938;--sea:#125c69;--gold:#b84724;--mist:#d6e6e3;--sand:#f6e4d7}
+main{width:min(1140px,94%);margin:auto;padding:22px 0}header,.flex,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #bfc7c7}header b,.tag,.ey,small,.mono{font:600 12px/1.5 ui-monospace,'Liberation Mono',monospace;letter-spacing:.06em}header b,.ey,.tag{color:var(--sea);text-transform:uppercase}.tag{background:#dfefe9;display:inline-block;padding:4px 9px;border-radius:4px}.amber{background:var(--sand);color:#843100}.gray{background:#eee;color:#394659}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 8px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 9px}p{color:#455566}p+p{margin-top:10px}button,select{font:600 14px system-ui;color:var(--ink);border:1px solid #bccacc;border-radius:6px;background:white;padding:8px 12px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible{outline:3px solid #d88b40}nav{gap:5px;margin:13px 0 18px}nav button{font-size:13px;padding:7px 11px;background:transparent;border-color:transparent}button.on{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;margin:16px 0}.box{background:white;border:1px solid #d7dddc;border-radius:11px;padding:20px;min-width:0;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 0;gap:10px}.stat{border-top:2px solid #85aba4;background:#fbfbf8;padding:10px 13px;overflow-wrap:anywhere}.stat strong{font:600 26px/1.2 ui-monospace,monospace;display:block}.stat span,small,.caption,label{display:block;font-size:13px;color:#516270}.caption{margin:9px 0 0}label select{display:block;margin-top:4px}.row{align-items:end;margin:12px 0}.ey{margin:13px 0 5px}.note{background:#e4efeb;border-left:4px solid var(--sea);padding:11px 14px;border-radius:1px 7px 7px 1px;margin:14px 0;color:#11483f}.warn{background:#fff2e6;border-color:var(--gold);color:#80350e}.word{font:500 14px/1.55 ui-monospace,monospace;word-break:break-all;background:#f0f3f4;padding:8px 11px;max-height:145px;overflow:auto;border-radius:5px}.bits{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:16px 0}.bits button{padding:8px 0;font:700 18px monospace}.bits small{font-weight:400;font-size:11px;color:inherit}.bit{background:var(--sea);color:white}.bit:hover{color:white;background:#00514d}
+svg{display:block;width:100%;height:auto;margin:10px auto}svg text{font:13px system-ui;fill:var(--ink)}.mini{max-width:400px}.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 3px;background:var(--sea)}.key.o{background:var(--gold)}.key.w{background:#dce5e8}.matrix{display:grid;gap:3px;margin:10px auto}.cell{background:#e9eeee;text-align:center;padding:8px 0;border-radius:4px;min-width:0;font:600 15px/1.2 monospace}.cell.teal{background:#056d64;color:white}.cell.red{background:var(--gold);color:#fff}.cell.sel{box-shadow:inset 0 0 0 3px #eeac34}
+table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #e3e7e7}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#546470}details{margin:12px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:14px}footer{color:#485e68;padding:12px 0;font-size:13px;border-top:1px solid #bbc8c7}.rule{display:flex;gap:13px;align-items:start;padding:12px 0;border-bottom:1px solid #ddd}.rule b{font-size:15px}.rule p{font-size:14px}.rule .tag{min-width:67px;text-align:center}.trace{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:10px 0}.dot{aspect-ratio:1.15;padding:0;border:0;background:#e3eaeb;border-radius:2px}.dot.pos{background:var(--sea)}.dot.now{outline:3px solid #f79545;z-index:1}.dot:hover{background:#ec9656}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:6px;font-size:12px}.stat strong{font-size:21px}.box{padding:14px}.stat{padding:8px}.rule{display:block}.rule .tag{margin-bottom:6px}table{font-size:12px}th,td{padding:5px 2px}header{gap:3px}.cell{font-size:12px}}@media(max-width:450px){.bits{gap:2px}.cell{font-size:11px}.matrix{gap:2px}.tag{font-size:11px}.word{font-size:12px}.bits button{font-size:15px}main{width:94%}}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}.tile{background:#125c69;color:white;padding:8px 0;min-width:0}.tile.bad{background:#b84724}.tile.chosen{box-shadow:inset 0 0 0 3px #ffcc64}.tile:hover{color:white}.rule .tag{min-width:83px}mark{background:#ffce85}.stat strong{font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}.word{white-space:pre-wrap}@media(max-width:500px){.tile{padding:6px 0}.box{padding:12px}.stat strong{font-size:17px}.word{font-size:11px}.matrix .cell{font-size:10px}}
+.timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:20px}.rankstep{min-width:0;color:white;background:#125c69;padding:8px 0}.rankstep.leak{background:#b84724}.rankstep.chosen{box-shadow:inset 0 0 0 3px #ffcc64}.rankstep:hover{color:white}@media(max-width:500px){.timeline{grid-template-columns:repeat(8,1fr)}}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.twins svg{margin-top:5px}.cell{border:none}.cell.red:hover,.cell.teal:hover{color:white}.cell.sel{outline:2px solid black}.panel{display:flex;gap:4px;align-items:center;margin:6px 0 9px}.panel b{flex:1}.panel span{flex:1;border-radius:2px;min-width:0;text-align:center;font:500 13px monospace;padding:9px 0;background:var(--mist)}.panel .hi{background:var(--sea);color:white}.panel .bad{background:var(--gold);color:white}.panel .abs{background:var(--sand)}.grid p{font-size:15px}.grid .caption{font-size:13px} @media(max-width:450px){.twins{gap:7px}.ey{letter-spacing:0}.grid p{font-size:14px}.box .caption{font-size:12px}.panel{gap:2px}.panel span{font-size:11px}}
+.box,.note,small,td,.stat{overflow-wrap:anywhere;min-width:0}.panel b{flex:1}label{max-width:100%;min-width:0}select{width:auto}.tiny{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.rule .tag{min-width:max-content;white-space:nowrap}
+</style>
+<main><header><b>Obelisk &nbsp; / &nbsp; Fork · Beal &nbsp; / &nbsp; 14</b><small>Prefix budgets · Shared products · Selected sites</small></header>
+<nav aria-label="Explore"></nav><section id=page></section>
+<footer>Report 14 · Offline data · See the numbered report for proofs and assumptions. The implication from Dₘ to prBPP = prZPP is open.</footer></main>
+<script>
+'use strict';
+const D=@@DATA@@,S=D.native, $=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),bits=(j,k)=>j.toString(2).padStart(k,'0'),f=x=>typeof x==='number'?x.toLocaleString('en-US'):x,join=a=>a.join(''),tag=(s,c='')=>`<span class="tag ${c}">${s}</span>`,
+head=(a,b,c='Finite control',d='amber')=>tag(c,d)+`<h1>${a}</h1><p>${b}</p>`,
+stats=(...a)=>`<div class=stats>${join(a.map(([u,v])=>`<div class=stat><strong>${f(u)}</strong><span>${v}</span></div>`))}</div>`,
+box=(t,s)=>`<article class=box><h2>${t}</h2>${s}</article>`,grid=(x,y)=>`<div class=grid>${x}${y}</div>`,msg=(s,w=false)=>`<div class="note ${w?'warn':''}">${s}</div>`,
+sel=(id,t,vs,h)=>`<label>${t}<select id="${id}" onchange="pick('${id}',this.value)">${join(vs.map((v,i)=>`<option value="${i}" ${h===i?'selected':''}>${v}</option>`))}</select></label>`,
+row=(...s)=>`<div class=row>${s.join('')}</div>`,cap=s=>`<p class=caption>${s}</p>`,ey=s=>`<div class=ey>${s}</div>`,word=s=>`<div class=word>${s}</div>`,
+matrix=(M,t=x=>x?'teal':'')=>`<div class=matrix style="grid-template-columns:repeat(${M[0].length},1fr)">${join(M.flatMap((r,i)=>r.map((x,j)=>`<span class="cell ${t(x,i,j)}">${x}</span>`)))}</div>`,
+table=(heads,rows)=>`<table><thead><tr>${join(heads.map(h=>`<th>${h}</th>`))}</tr></thead><tbody>${join(rows.map(r=>`<tr>${join(r.map(x=>`<td>${f(x)}</td>`))}</tr>`))}</tbody></table>`,
+svg=(h,s,t)=>`<svg viewBox="0 0 500 ${h}" role="img" aria-label="${t}">${s}</svg>`,line=(x,y,a,b,c='#cadae0')=>`<path d="M${x} ${y}L${a} ${b}" stroke="${c}" stroke-width="1.5"/>`,
+text=(x,y,s,col='#233644',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col}">${s}</text>`,
+sea='#125c69',rust='#b84724',
+plot=(series,labs,desc)=>{let high=Math.max(1,...series.flat()),n=labs.length,X=i=>44+433*i/(n-1),Y=v=>182-153*v/high;
+return svg(218,join([0,.25,.5,.75,1].map(p=>line(42,Y(p*high),481,Y(p*high))+text(34,Y(p*high)+5,Math.round(p*high*10)/10,'#637686','end')))+join(labs.map((s,i)=>text(X(i),204,s)))+join(series.map((v,j)=>`<polyline fill="none" stroke="${[sea,rust,'#5448ad'][j]}" stroke-width="3" points="${v.map((y,i)=>[X(i),Y(y)].join(',')).join(' ')}"/>`+join(v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${j?3:5}" fill="${[sea,rust,'#5448ad'][j]}"/>`)))),desc)};
+
+const st={round:2,walk:1,run:0,step:0,charge:0,sub:1,quad:0,node:1,poly:0,rank:0,sample:15,packet:0,rails:15,site:14,mode:1,stream:3,cube:2,topic:0};
+let section=0;
+function pick(k,v){st[k]=+v;if(k==="run"){st.step=0;st.charge=0}draw()}
+const press=(k,v,l,a=false)=>`<button class="${a?'on':''}" onclick="pick('${k}',${v})">${l}</button>`;
+const detail=(t,v)=>`<details><summary>${t}</summary>${word(v)}</details>`;
+
+const F=D.forest.cases,Q=D.quadratic,P=D.matching,L=D.dual,Y=D.site;
+const togg=(key,choices)=>row(...choices.map((x,i)=>press(key,i,x,st[key]===i)));
+const fill=(x,y,w,h,c,r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const soft='#deebec',plum='#5e4b99',muted='#596c79',sand='#f6e4d7',light='#f2f5f4';
+const chart=(data,labels,desc)=> {
+ let k=Math.max(...data.flat(),1),lo=Math.min(...data.flat(),0),y=v=>185-158*(v-lo)/(k-lo),x=i=>50+423*i/(labels.length-1);
+ return svg(223,join(arr(5).map(i=>{let a=lo+(k-lo)*i/4;return line(47,y(a),481,y(a))+text(39,y(a)+4,+a.toFixed(1),muted,'end')}))+line(47,y(0),481,y(0),'#81979f')+
+ join(labels.map((l,i)=>text(x(i),209,l)))+join(data.map((d,j)=>{let c=[sea,rust,plum][j];return `<polyline fill="none" stroke="${c}" stroke-width="2.8" points="${d.map((v,i)=>[x(i),y(v)].join(',')).join(' ')}"/>`+join(d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${c}"/>`))})),desc)
+};
+const legend=(a,b)=>cap(`<i class=key></i>${a} &nbsp; <i class="key o"></i>${b}`);
+const card=(x,y,w,h,a,b,c=soft)=>fill(x,y,w,h,c)+text(x+w/2,y+21,a)+text(x+w/2,y+42,b,muted);
+
+
+
+const bar=(title,frac,shade=sea)=>`<div class=panel><b>${title}</b><small>${(frac*100).toFixed(2)}%</small></div><div style="overflow:hidden;background:#e6ecec;border-radius:4px;margin-bottom:14px"><div style="height:13px;width:${100*frac}%;background:${shade}"></div></div>`;
+const pct=(a,b)=>{let v=100*Number(a)/Number(b);return (v===0?'0':v<.01?v.toExponential(2):v.toFixed(3))+'% reserved'};
+const ratio=(a,b)=>Number(BigInt(a)*10000000n/BigInt(b))/1e7;
+const rule=(t,u,v)=>`<div class=rule>${tag(t)}<div><b>${u}</b>${cap(v)}</div></div>`;
+const split=(a,b,c,d,e,f,g)=>svg(163, line(250,52,119,99)+line(250,52,381,99)+card(130,0,240,56,a,b)+card(2,99,234,56,c,d,g===0?soft:sand)+card(264,99,234,56,e,f,g===1?soft:sand),'Parent load and child charges');
+function budget(){
+ let z=F[st.run],p=z.compiled,t=st.charge===0?p:st.charge===1?z.thin:z.plain, v=z.path[st.step],m=2n**BigInt(z.h),ch=v.prefix.length,choice=z.chosen[ch];
+ return head('How much of the cube must we reserve?','One printed source, a rare set of failed exclusions and a hard limit of one quarter. Unfinished work is charged in full.','F1–F2   /   Actual compiled examples')+
+ row(sel('run','G1 source',F.map(e=>e.n+' input bits'),st.run),sel('charge','Inspection',['Merged + quadratic','One expansion per level',...(st.run?[]:['Merged only'])],st.charge))+
+ stats([z.G1.H,'source bits'],[z.clean.c,'clean CNF clauses'],[t.visits,'state visits'],[BigInt(t.U)<=BigInt(z.budget)?'Fits':'Over','root test'])+
+ grid(box('Actual work by depth',plot([['states','expanded'].map(key=>t.levels.map(e=>e[key]))].flat(),t.levels.map((e,i)=>i%Math.ceil(z.h/8)===0?i:''),'Residual state count and expansion count by read depth')+legend('Distinct residual states','Expanded')+bar('Reserved space',ratio(t.U,m),BigInt(t.U)<=m/4n?sea:rust)+bar('Budget',.25,plum)+detail('Exact slots / true leaks',t.U+' / '+z.actual)),
+ box('Walk generated by the combined compiler',sel('step','Prefix depth',z.path.map((_,i)=>i),ch)+
+ split('Depth '+ch, pct(v.U,v.m),'Append 0',pct(v.left,BigInt(v.m)/2n),'Append 1',pct(v.right,BigInt(v.m)/2n),+choice)+
+ msg('Choose '+choice+'. The two integer charges sum to at most their parent. The selected child has a free slot.')+ey('Checked clean seed')+word(z.chosen)+detail('Exact parent and child charges',[v.U,v.left,v.right].join('  ·  '))+(z.model?detail('Independent tagged CNF witness',z.model[0].model):cap('The exact larger witness is regenerated from the recorded seed.'))));
+}
+function prices(){
+ const z=L.fraction, i=st.sub, x=L.local.cases[i], w=[15,20,64][st.poly%3];
+ return head('Which readings can pay for a deletion?','The price of a local observation depends on what it rules out on every tape. Try two completely disclosed circuits.','D1–D3   /   Exact bound and counterexample')+
+ grid(box('Majority of three · 52 prefix bits',togg('poly',['Half each','Two whole','All slots'])+
+ bar('Proposed charge',w/64,w>16?rust:sea)+bar('Budget',.25,plum)+
+ table(['Pattern','Possible mass','Test','Price in halves'],z.target.map((u,j)=>[bits(j,3),z.primal[j],u,[bits(j,3).split('1').length-1,2*(bits(j,3).slice(0,2).split('1').length-1),2][st.poly%3]]))+
+ msg(w===15?'Half each is optimal at 15/64. The possible masses on the left attain this bound.':'This price covers the event but misses the 16/64 budget.',w!==15)+cap('Each feature has mean 5/32. The distribution in the table is an LP witness, not a record of actual firings.')),
+ box('A rare set with uniform local readings',togg('sub',['52 bits','190 bits'])+
+ stats([x.d,'local bits'],[x.rank,'image dimension'],[x.H,'G1 bits'],[2,'parity tests'])+
+ bar('Every local linear majorant',1,rust)+bar('Two printed parity checks',.25)+
+ ey('Parity masks in input order')+join(x.checks.map(s=>word(BigInt(s).toString(2).padStart(x.h,'0').split('').reverse().join(''))))+
+ msg('Any '+x.d+' raw bits have the same joint distribution on the rare set and on the entire cube. Two long parities escape that restriction.')+detail('Verified free word',x.seed)));
+}
+
+
+function hashes(){
+ let t=Q.trees[0],z=t.tree[st.node],c=t.tree.filter(e=>e.prefix.slice(0,-1)===z.prefix&&e.prefix.length===z.prefix.length+1),sx=t.tree.slice(255),b=Q.graphs;
+ let pane=`<div style="display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:12px 0">${join(sx.map((v,i)=>`<button style="padding:0;aspect-ratio:1;border:0;border-radius:2px;background:${v.true?rust:v.prefix.startsWith(z.prefix)?sea:'#e2e9eb'};${v.prefix.startsWith(z.prefix)?'outline:1px solid #132e3b':''}" title="${v.prefix}" aria-label="Inspect ${v.prefix}" onclick="pick('node',${i+255})"></button>`))}</div>`;
+ return head('A root count for every prefix','Each tape earns one unit if all equations vanish. Other tapes earn only a fraction. Floor once per subtree.','Q1–Q6   /   Quadratic elimination')+
+ stats([t.equations,'simultaneous equations'],[t.Q,'field size'],[t.characters,'distinct signs'],[t.tree.length,'audited nodes'])+
+ grid(box('Pick any of 256 tapes',pane+legend('Inside prefix','True mark')+cap('Rows give the first four bits. Columns give the last four. Outlines mark the selected prefix.')),
+ box('Inspect a subtree',row(press('node',Math.max(0,Math.floor((st.node-1)/2)),'Parent'),press('node',0,'Root'),...c.map((y,i)=>press('node',2*st.node+1+i,'Child '+i)))+
+ word(z.prefix||'empty prefix')+table(['Prefix','Load × Q','Slots','True','Size'],[z,...c].map(y=>[y.prefix||'root',y.load,y.U,y.true,y.m]))+
+ msg(c.length?'Children use '+(c[0].U+c[1].U)+' of '+z.U+' slots. The capacity remains conservative.':z.true?'A genuine simultaneous zero fills this slot.':'Its fractional weight rounds down to zero.',!c.length&&z.true)+
+ rule('Limit','A single system can fail','On the radius-two ball in four bits all 32,768 triangular permutations retain full evaluation rank 11.')+
+ detail('Literal marker bits',t.encoding.raw)));
+}
+function graphs(){
+ const a=Q.graphs, c=F[0], d=Q.trees[1],g=a.at(-1);
+ return head('An expensive exact representation can be optional','Track the same syntax through an affine cover, quadratic equations and merged prefix states. Each bound has its own scope.','Structural comparisons','')+
+ grid(box('High-degree graphs',chart([a.map(x=>Math.log2(x.peakFloor)),a.map(x=>Math.log2(x.H))],a.map(x=>x.r),'Bits of class count lower bound and input size')+legend('log₂ peak-two class floor','log₂ marker bits')+table(['r','Degree','CNF bits','Classes ≥'],a.map(x=>[x.r,x.degree,x.L,x.peakFloor]))+cap('A triangular change leaves a single quadratic. It counts exactly for every r.')),
+ box('Selector plus a hard branch',svg(219,line(250,57,120,106)+line(250,57,380,106)+card(142,0,216,57,'Read 5 selector bits','weight ≤ 2 ?')+card(0,103,242,56,'Yes · 47-bit ball','merge equal budgets')+card(257,103,242,56,'No · two dot products','keep the tag equations',sand)+text(121,187,'1,129 suffixes')+text(377,187,'2⁴⁵ charged suffixes'),'Two equal halves of the actual marker')+
+ bar('Charge with quadratic stop',ratio(c.compiled.U,2n**52n))+bar('Charge with exact states until overflow',ratio(c.plain.U,2n**52n),rust)+
+ msg('An exact graph needs at least 1,024 distinct states at the x cut. The combined procedure uses 197 state visits across all depths.')+cap('The printed order and exact-state requirement matter. Another relaxation may work too.')));
+}
+function packets(){
+ let t=P.costs,x=t[st.rank],a=P.rows[st.sample],p=P.printed[st.packet];
+ return head('When does a second sample help?','The tag shear aligns failure counts on every tape. A four-position sweep avoids forming the dot product entirely.','M1–M4   /   Sharp price')+
+ grid(box('Products needed for the points',sel('rank','Rank parameter r',t.map(e=>e.r),st.rank)+chart([t.map(e=>e.two),t.map(e=>e.four)],t.map(e=>e.r),'Exact matching prices')+legend('Two positions','Four positions')+
+ stats([x.two,'two-point price'],[x.four,'four-point price'],[x.source.H,'source bits'],[x.delta,'gap allowance'])+
+ msg('At lower cost an opposing win has probability at least '+x.wrongGTorEQ+'. The flag can hide at most one quarter of '+x.delta+'.')),
+ box('Two-position truth table',sel('sample','a′, b, u, v, guard',P.rows.map((_,i)=>bits(i,5)),st.sample)+
+ `<div class=twins><div>${ey('X tags')+matrix(a.X)}</div><div>${ey('Y parities')+matrix(a.Y)}</div></div>`+
+ msg('Row zero accepts '+a.sx+' of two. Row one accepts '+a.sy+' after the guard. '+(a.sy>a.sx?'A strict win.':'A tie.'))+
+ cap('a′ is the unshifted first parity. The guard is on only 1/16 of tapes.')+ey('Printed comparison at r = 6')+
+ togg('packet',['Two samples','Four samples'])+table(['Win','Trials','Coins','AND','Bits'],[[p.win,p.R,p.N,p.A,p.H]])+cap('Complete costs include the comparison gates. The two-sample table above stays fixed when switching prices.')));
+}
+
+
+function contact(){
+ let x=S[st.rails],a=D['native/lanes'][st.rails],cases=Y.cases.filter(t=>t.site===st.site+1&&t.private===1&&t.lane===0),y=cases[st.mode];
+ return head('Which gate actually made contact?','Requests, restored profiles and a returned tag can agree across different histories. Compare each observation with the protected tap.','S1–S2   /   Positive turns')+
+ grid(box('Fixed body · site 15',row(...a.rails.map((u,i)=>press('rails',st.rails^(8>>i),['Ask A','Enable A','Ask B','Enable B'][i]+'  '+u,u)))+
+ svg(182,join([x.first,x.second].map((v,i)=>{let y=8+93*i;return line(97,y+26,406,y+26)+card(0,y,112,53,'Before','79')+card(177,y,146,53,'Turn '+(i?'B':'A'),v?'78 · contact':'79 · idle',v?sand:light)+card(388,y,112,53,'Restored','79')+text(251,y+74,'Protected tap  '+v,v?rust:sea)})),'Native intermediate and restored slots')+
+ table(['A','B','XOR','Both','Any','End bit'],[[x.first,x.second,x.odd,x.both,x.anyHit,x.privateBit]])+msg('With XOR zero both 00 and 11 remain feasible. Detecting any contact from both taps costs exactly one product.')+detail('Nine comparison reads at site',a.atSite.join(' '))),
+ box('Control the reported contact',sel('site','Site',arr(63).map(i=>i+1),st.site)+togg('mode',['Live','Bypass','Substitute'])+
+ table(['Mode','End','Tap','Claim','Receipt'],cases.map(e=>[(e===y?'● ':'')+e.mode,e.end,e.tap,e.claim,e.receipt]))+
+ msg(['A protected change supports the live receipt.','Bypass leaves the same terminal and no protected change.','A replacement claim matches the live receipt. The actual tap is zero.'][st.mode],st.mode!==0)+
+ rule('Cut','Same end, different past','The modes compare a restricted observation. Reliable installed code and guaranteed execution would provide extra information.')+
+ rule('Scope','253 protected outcomes','63 sites × two private bits × two lanes plus idle. A standalone outcome needs eight bits.')));
+}
+const mini=(n,v)=>'<div class=tiny style="grid-template-columns:repeat('+Math.min(n,8)+',minmax(0,1fr))">'+join(arr(2*n).map(i=>'<span class="cell '+((i<n)===!!v?'teal':'')+'" style="font-size:11px;padding:2px 0">'+Number((i<n)===!!v)+'</span>'))+'</div>';
+function sparse(){
+ let z=Y.sparse[st.stream], a=z.projected, k=st.cube,b=Y.boundary[k];
+ return head('A sharp limit for sparse receipts','An odd support of size at most t can be recovered at address degree min(d, ⌈log₂(t + 1)⌉). Repeating a label twice erases it.','S3–S4   /   Full-cube mechanism','')+
+ row(sel('stream','Actual labels',Y.sparse.map(z=>z.stream.join(', ')),st.stream))+
+ stats([z.d,'address bits'],[z.r,'required degree'],[z.taps,'receipt bits'],[z.paid_per_slot,'panel products / slot'])+
+ grid(box('Which projection keeps the labels?',bar('First map · surviving labels',a[0].length/z.t,rust)+bar('Chosen map · surviving labels',a[z.chosen].length/z.t)+
+ table(['Map','Projected odd set'],[...new Set([0,z.chosen])].map(i=>[i,a[i].join(' · ')||'empty']))+ey('Recovered odd support')+word(z.odd_support.join(' · ')||'empty')+msg(z.odd_support.length?'Append one original coordinate at a time to lift the best projection.':'All occurrences cancel. There is no additive measurement that distinguishes this stream from idle.',!z.odd_support.length)+cap('The charge applies at every opportunity. It excludes producing the actual tap.')),
+ box('Two incompatible records with equal low moments',sel('cube','Degree visible',Y.boundary.map(t=>t.r),k)+
+ `<div class=twins><div>${ey('First history')+mini(b.first.length,1)}</div><div>${ey('Second history')+mini(b.first.length,0)}</div></div>`+
+ table(['Moment','First','Second'],[['All below top','equal','equal'],['Full product',b.left.at(-1),b.right.at(-1)]])+
+ msg('The two halves fill a '+(k+1)+'-cube. Every proper moment agrees. The missing product distinguishes the halves.')+
+ cap('Each history has '+b.first.length+' labels. Degree '+(k+1)+' is necessary. Rows run in address order. This lower bound allows adaptive additive questions.')));
+}
+function readout(){
+ let n=st.topic;
+ let tests=Y.boundary[2],m=tests.left.map((a,i)=>[bits(i,3),bits(i,3).split('1').length-1,a,tests.right[i]]);
+ return head('The first odd product forces all words','Choose a degree cutoff and read the two halves of a three-dimensional address cube. The eight cells below are the disagreement record.','December 21   /   Finite control')+
+ togg('topic',['Constant','Degree 1','Degree 2','Degree 3'])+
+ grid(box('A word per vertex',svg(265,join(arr(8).map(i=>{let X=i=>65+(i&1)*218+((i>>2)&1)*140,Y=i=>97+((i>>1)&1)*129-((i>>2)&1)*70;return join([1,2,4].filter(b=>!(i&b)).map(b=>line(X(i),Y(i),X(i+b),Y(i+b),'#91abb1')))}))+join(arr(8).map(i=>{let x=65+(i&1)*218+((i>>2)&1)*140,y=97+((i>>1)&1)*129-((i>>2)&1)*70;return fill(x-27,y-16,54,32,i<4?sea:rust)+text(x,y+5,bits(i,3),'white')})),'Two parallel faces of the cube')+legend('First history','Second history')+cap('Both have four distinct occurrences. Each disagreement cell has odd population.')),
+ box('Address masks and parity',table(['Mask','Degree','First','Second'],m.map(([a,d,x,y])=>[a,d,d>n?'—':x,d>n?'—':y]))+msg(n===3?'The 111 mask separates the two records.':'Both histories are feasible under all the visible answers.',n!==3)+cap('A general full-support record need not have odd multiplicity. Hidden cells are unobserved.')));
+}
+
+
+function scope(){
+ const msgs=[
+ ['What the solver actually supplies','A wrong colour on dense single-colour inputs. On mixed blocks any normalized answer may occur.','Less than 2ᵏ leaks','This bound on the whole reply map does not locate its exceptions.'],
+ ['A root small enough to walk','Verified upper weights sum consistently at every prefix. Follow a child with a free slot.','Conditional result','One usable omission on the original almost-unanimous instance. General search requires a uniform producer on all the relevant inputs.'],
+ ['Two samples with flags','Before the solver, qualifying only under all comparisons gives a zero-error sampler on separated tuples.','Exact universal strength','Generating such comparisons for every dense input and tuple is equivalent to prBPP = prZPP.'],
+ ['What an authentic tap supplies','A paid record of the event at one opportunity. If the decoder gets every required moment it can lift sparse odd labels.','Different objective','Contact at a chosen gate says nothing about the number of successful continuations of a different input.']][st.topic];
+ return head('What is still missing?','A valid certificate, a clocked policy and an actual history are three different guarantees.','Open implication','amber')+
+ togg('topic',['Dₘ alone','With capacities','With comparisons','With receipt taps'])+
+ grid(box(msgs[0],msg(msgs[1])+rule('Scope',msgs[2],msgs[3])+svg(201,card(130,2,240,54,'Disclosed syntax','+ fixed Dₘ clock')+line(250,56,250,97)+text(269,80,'general case open',rust,'start')+card(130,95,240,54,'Conservative tree','root fraction ≤ 1/q',sand)+line(250,149,250,176)+text(250,195,'Free prefix and checked output',sea),'Missing construction and sufficient budget')),
+ box('Proof ledger',rule('Proved','Charged combination','Exact linear prices for fixed observations, quadratic elimination and merging of remaining gates.')+rule('Bound','A restricted failure','Statistics on small raw groups can be exactly uniform on a rare linear image.')+rule('Replay','25 handwritten Lean reports','14 native judgments and individual reversals, 16 rail settings and six Blueprint runs.')+msg('Universal Dₘ ⇒ D₁ is open here. No class equality or separation is inferred.',true)));
+}
+
+function boost(){
+ const z=D.boost[st.walk],M=2n**BigInt(z.h),s=z.steps,i=st.round,x=s[i],p=ratio(x.P,x.N),pct=v=>(ratio(v,M)*100).toFixed(2)+'%',map=x=>10+480*ratio(x,M);
+ let fig=svg(262,join(s.map((r,j)=>{let y=25+40*j;return text(10,y-6,'After '+(j+1),j===i?rust:sea,'start')+text(485,y-6,pct(r.after),j===i?rust:sea,'end')+fill(10,y,480,15,sand,0)+join(r.kept.map(([l,u])=>fill(map(l),y,map(u)-map(l),15,j===i?rust:sea,0)))})),'Each row marks surviving intervals in original raw order');
+ return head('Can one small gain buy the whole budget?','Remove one certified empty rank block per round. Preserve the untouched tail and count the survivors in their original order.','B1–B3   /   Weak-to-strong reduction','')+
+ row(sel('walk','Printed marker',D.boost.map(e=>e.h+' prefix bits'),st.walk),sel('round','Inspect cut',s.map((_,j)=>j+1),i))+
+ stats([z.H,'source bits'],[z.h,'raw bits'],[x.kept.length,'intervals kept'],[pct(x.after),'remaining'])+
+ grid(box('Survivors in raw order',fig+cap('Solid colour marks retained space. Pale intervals have been discharged by literal constant propagation.')+detail('Exact half-open endpoints',x.kept.map(e=>'['+e.join(', ')+')').join(' · '))),
+ box('The next cut in rank order',svg(100,fill(10,35,480,34,'#e6e9ee',0)+join(arr(4).map(j=>fill(10+j*120*p,35,120*p-1,34,j===x.cut?rust:sea,0)+text(10+(j+.5)*120*p,57,j===x.cut?'Cut':j+1,'white')))+text(10,22,'First power-of-two block',sea,'start')+(p<1?text(490,88,'Keep tail',muted,'end'):''),'Inspected first four quarters of a dyadic prefix')+
+ bar('Reserved after this round',ratio(x.after,M))+bar('Target',.25,plum)+
+ msg('No duplicate indices. A label that occurs fewer than K times still occurs fewer than K times on the ranked restriction.')+
+ rule('Clock','Extra condition','The general iteration needs a fixed fractional gain and a compiler valid on the restricted maps. These interval controls keep a short list even after many cuts.')+detail('Checked free word after six rounds',z.word)));
+}
+const names=['Budget','Prices','Weights','Graphs','Matching','Contact','Sparse taps','Cube','Limits','Rank cuts'],pages=[budget,prices,hashes,graphs,packets,contact,sparse,readout,scope,boost];
+function draw(){ $('page').innerHTML=pages[section]();document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',section===i);b.setAttribute('aria-pressed',section===i)}) }
+function tab(i){section=i;draw()}
+document.querySelector('nav').innerHTML=join(names.map((n,i)=>`<button onclick="tab(${i})">${String(i+1).padStart(2,'0')} &nbsp; ${n}</button>`));draw()
+</script></html>

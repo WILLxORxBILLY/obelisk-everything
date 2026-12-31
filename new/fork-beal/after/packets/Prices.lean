@@ -50,3 +50,27 @@ theorem Plan.upper (p : Plan) (h : p.safe) : p.weight false ≤ p.weight true :=
 #print axioms policy
 #print axioms Plan.upper
 end Prices
+
+namespace Prices
+
+-- Fill a hereditary upper bound up to any larger quota that fits.
+theorem completeSplit {a b l r z : ℕ} (ha : a ≤ l) (hb : b ≤ r)
+    (hz : a+b ≤ z) (fit : z ≤ l+r) :
+    let x := min l (z-b)
+    a ≤ x ∧ x ≤ l ∧ b ≤ z-x ∧ z-x ≤ r ∧ x+(z-x)=z := by
+  dsimp
+  omega
+
+-- A cut of a dyadic initial segment pays at least half its fractional rate.
+theorem rankGain {n p s t : ℕ} (h : n < 2*p)
+    (rate : p ≤ t*(p-s)) :
+    n < 2*t*(p-s) := by
+  linarith
+
+theorem telescope {lo mid hi : ℕ} (a : lo ≤ mid) (b : mid ≤ hi) :
+    mid-lo + (hi-mid) = hi-lo := by omega
+
+#print axioms completeSplit
+#print axioms rankGain
+#print axioms telescope
+end Prices

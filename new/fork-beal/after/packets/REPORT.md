@@ -1,8 +1,16 @@
 # Report 14 · Which prefixes can we discard?
 
-[Reproduction index](README.md) · [Report 13](../issue/REPORT.md) · [Exact starting commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/c5900c29e52a78b36d80fa18fdc62e277834609b)
+[Interactive atlas](atlas.html) · [Ten static plates](README.md#ten-views) · [Reproduction index](README.md) · [Report 13](../issue/REPORT.md) · [Exact starting commit](https://github.com/WILLxORxBILLY/obelisk-everything/commit/c5900c29e52a78b36d80fa18fdc62e277834609b)
 
 We assume a fixed polynomial-clocked $D_m$ when invoking exclusion. On a disclosed circuit enabled on at least half its tapes, with exactly one nonblank colour among $m+1$, it returns any different colour. On every failed promise its normalized answer is arbitrary. $m\ge1$ is fixed. The results below leave the universal implication to deterministic dense witness search open.
+
+## 0. A smaller target for general syntax
+
+[Weak-to-strong theorem and exact converse](BOOST.md) · [Six executed cuts](boost.json)
+
+A uniform compiler can free a fixed fraction of each new problem and still reach the full C2 budget. First complete each upper tree into an exactly countable superset. Retain the first power-of-two block of survivors for inspection and carry the uninspected tail forward. Use survivor ranks to form the next disclosed circuit. This works if the weak guarantee holds on those restricted maps at the **same absolute rarity cutoff**. The arity changes by at most $b$ bits. For fixed fractional gain and fixed $q$ the number of circuit recompilations is constant. For a general inverse-polynomial gain the clock bound breaks. A separate compiler for intervals keeps the total cost polynomial even then.
+
+This reduces how much a successful single step must certify. Supplying that step uniformly remains equivalent to general dense search under $D_m$. The examples below show how to do it on explicit classes and why relying exclusively on small local readings fails.
 
 ## 1. Two positions do not remove the product cost
 
