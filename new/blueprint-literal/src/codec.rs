@@ -272,6 +272,8 @@ fn read(g: &Net, h: &Table, s: Scheme, w: &[Bit]) -> View {
         r: sub(g, r, offset),
     }
 }
+// Keep the six fields of the physical view explicit at both encoders.
+#[allow(clippy::too_many_arguments)]
 fn write(g: &Net, h: &Table, s: Scheme, f: Flags, x: V, z: V, t: Bit, r: W) -> Vec<Bit> {
     if s == Dense {
         let a = mac(

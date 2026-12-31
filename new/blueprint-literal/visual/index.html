@@ -1,0 +1,413 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 11 · Restoring the junction</title>
+<style>
+:root{--ink:#142937;--green:#006e61;--light:#e1f0e9;--blue:#3356a6;--orange:#aa4522;--rule:#cfdbdc;--muted:#466375;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:#f3f6f5;color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}
+header{background:#142937;color:#fff;padding:2.3rem 0 2rem}
+main,header>div{width:min(1030px,94vw);margin:auto}
+header p{font-size:19px;color:#d3e8e7;margin-bottom:0}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font:normal clamp(35px,6vw,69px)/1.08 Georgia,serif;margin:.28em 0}
+h2{font:normal clamp(27px,4vw,39px)/1.13 Georgia,serif;margin:.23em 0 .5em}
+h3{font-size:18px}
+p{max-width:79ch}
+a{color:inherit}
+.eyebrow{font:600 13px/1.45 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+header .eyebrow{color:#83dfcb}
+nav{background:#fff;border-bottom:1px solid var(--rule);padding:13px max(3vw,calc((100vw - 1030px)/2));display:flex;align-items:center;gap:.7rem 1.6rem;flex-wrap:wrap;font-size:15px;font-weight:650;color:var(--green)}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+section{margin:35px 0 44px;scroll-margin-top:1rem}
+.panel,.plate{border:1px solid var(--rule);background:white;border-radius:10px;margin-bottom:1rem}
+.panel{padding:clamp(12px,2.3vw,24px)}
+.plate, .scroll{overflow:auto}
+.plate svg{display:block;width:100%;min-width:800px;height:auto}
+.row{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.grid>*{min-width:0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row+.row,.mt,form+form{margin-top:13px}
+.top{align-items:start}
+.col{min-width:0;display:grid;gap:5px}
+.grow{flex:1;min-width:min(100%,225px)}
+button,select,input{font:600 15px/1.45 system-ui,sans-serif;color:var(--ink);padding:.55em .8em;border:1px solid #9dafb7;border-radius:6px;background:#fff;max-width:100%}
+input{font:15px/1.5 var(--mono);min-width:0}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:var(--light);color:var(--green)}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button.main:hover{background:#064a41}
+button:disabled{opacity:.55;cursor:default}
+label,small,.note{font-size:15px;color:var(--muted)}
+label{font-weight:600}
+code,.num,.node,#path{font-family:var(--mono);overflow-wrap:anywhere}
+#path{font-size:16px}
+#codebits{display:flex;flex-wrap:wrap;gap:4px;margin:1rem 0}
+#codebits span{font:600 15px var(--mono);background:var(--ink);color:white;display:block;padding:5px;border-radius:4px}
+#codebits span:nth-child(even){background:var(--green)}
+#winner,#choice{margin-top:12px}.result{padding:.9rem;background:#eaf6f0;border-left:4px solid var(--green);border-radius:4px;overflow-wrap:anywhere}
+.result strong{color:var(--green)}
+.bad{background:#fff0ed;border-color:var(--orange);color:#912e08}
+.node{border-left:3px solid var(--blue);padding:.7rem 1rem;background:#f0f4fb;border-radius:4px}
+.node.right{border-color:var(--orange);background:#fdf3ef}
+.node button{margin-top:.6rem}
+table{border-collapse:collapse;min-width:100%;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:.5rem .65rem;font-variant-numeric:tabular-nums}
+th{color:var(--muted);background:#f5f8f8}
+th:first-child,td:first-child{text-align:left}
+details{margin:1rem 0}
+summary{overflow-wrap:anywhere;cursor:pointer;color:var(--green);font-weight:600}
+#player{flex:1;min-width:120px;accent-color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(15,minmax(25px,1fr));gap:4px;min-width:480px}
+#steps button{font:16px var(--mono);padding:.5em .25em}
+#steps button.on{background:var(--ink);color:white}
+#range{display:flex;gap:5px;align-items:center;margin:.9em auto;flex-wrap:wrap}
+#range b{background:var(--green);color:white;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;font:600 18px var(--mono)}
+#junctions button{font:15px var(--mono)}
+footer{border-top:1px solid var(--rule);padding:1rem 0 2rem;font-size:15px;color:var(--muted)}
+:focus-visible{outline:3px solid #3980d0;outline-offset:3px}
+@media(max-width:735px){.grid{grid-template-columns:1fr}.plate::before{content:'Scroll horizontally for the full plate →';display:block;padding:7px 12px;font-size:13px;color:var(--green);background:var(--light)}header{padding:1.5rem 0}body{font-size:16px}nav{gap:.6rem 1rem}}
+@media print{header{background:white;color:var(--ink)}header p{color:var(--ink)}.plate svg{min-width:0}.plate,.panel{break-inside:avoid}nav,.plate::before{display:none!important}.scroll{overflow:visible}table{font-size:11px}td,th{padding:3px}}
+</style></head><body>
+<header><div><div class="eyebrow">Obelisk &nbsp; / &nbsp; Blueprint 11 &nbsp; / &nbsp; Literal composition</div>
+<h1>Restoring the junction</h1>
+<p>Two lines join at a port. Their exterior forgets which one. Explore the 68-bit record that can give both operands back, then follow a live turn one slot at a time.</p></div></header>
+<nav><a href="#contact">01 · Contact</a><a href="#packet">02 · Packet</a><a href="#rank">03 · Count</a><a href="#rails">04 · Turns</a><a href="#cost">05 · Machine</a><a href="#frontier">06 · Routes</a></nav>
+<main>
+<section id="contact"><div class="eyebrow">01 / Actual geometry</div><h2>Which contact survives?</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 530" width="980" height="530" role="img"><title>Two junctions, one visible line</title><desc>All 63 names are installed. Both two-step paths have the same guarded action and duration.</desc><rect x="0" y="0" width="980" height="530" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Two junctions, one visible line</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">All 63 names are installed. Both two-step paths have the same guarded action and duration.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  11.1</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><path d="M81 241 L255 148" stroke="#006e61" stroke-width="3" fill="none"/><path d="M255 148 L429 241" stroke="#006e61" stroke-width="3" fill="none"/><text x="173" y="164" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="middle">a = 1</text><text x="337" y="164" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="middle">a = 4</text><rect x="530" y="105" width="420" height="86" rx="8" fill="#edf7f2"/><text x="548" y="139" fill="#006e61" font-size="18" font-weight="600" font-family="monospace" text-anchor="start">Join(356, 390)</text><text x="930" y="139" fill="#006e61" font-size="22" font-weight="700" font-family="monospace" text-anchor="end">11089</text><text x="548" y="168" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Split returns both lines through p11.</text><path d="M81 241 L255 334" stroke="#aa4522" stroke-width="3" fill="none"/><path d="M255 334 L429 241" stroke="#aa4522" stroke-width="3" fill="none"/><text x="173" y="327" fill="#aa4522" font-size="16" font-weight="600" font-family="monospace" text-anchor="middle">a = 4</text><text x="337" y="327" fill="#aa4522" font-size="16" font-weight="600" font-family="monospace" text-anchor="middle">a = 1</text><rect x="530" y="291" width="420" height="86" rx="8" fill="#fff2ec"/><text x="548" y="325" fill="#aa4522" font-size="18" font-weight="600" font-family="monospace" text-anchor="start">Join(358, 486)</text><text x="930" y="325" fill="#aa4522" font-size="22" font-weight="700" font-family="monospace" text-anchor="end">11090</text><text x="548" y="354" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Split returns both lines through p14.</text><path d="M81 241 H429" stroke="#466375" stroke-width="2" stroke-dasharray="6 5"/><text x="255" y="230" fill="#466375" font-size="15" font-weight="500" font-family="Arial, sans-serif" text-anchor="middle">same exterior</text><text x="255" y="267" fill="#142937" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">10 → 15</text><circle cx="81" cy="241" r="29" fill="#142937"/><text x="81" y="248" fill="#ffffff" font-size="21" font-weight="700" font-family="monospace" text-anchor="middle">10</text><circle cx="255" cy="148" r="29" fill="#006e61"/><text x="255" y="155" fill="#ffffff" font-size="21" font-weight="700" font-family="monospace" text-anchor="middle">11</text><circle cx="255" cy="334" r="29" fill="#aa4522"/><text x="255" y="341" fill="#ffffff" font-size="21" font-weight="700" font-family="monospace" text-anchor="middle">14</text><circle cx="429" cy="241" r="29" fill="#142937"/><text x="429" y="248" fill="#ffffff" font-size="21" font-weight="700" font-family="monospace" text-anchor="middle">15</text><text x="530" y="235" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Only the left arm ending at p11 accepts</text><text x="530" y="257" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">the same test line p11 → p15.</text><path d="M30 401 L950 401" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="431" fill="#142937" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">All two-leaf junctions for 10 → 15</text><text x="950" y="431" fill="#466375" font-size="15" font-weight="500" font-family="Arial, sans-serif" text-anchor="end">four free coordinates  /  16 choices</text><rect x="30" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="55" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">1</text><text x="55" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0000</text><rect x="88" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="113" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">4</text><text x="113" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0001</text><rect x="146" y="446" width="50" height="40" rx="5" fill="#006e61"/><text x="171" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">11</text><text x="171" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0010</text><rect x="204" y="446" width="50" height="40" rx="5" fill="#aa4522"/><text x="229" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">14</text><text x="229" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0011</text><rect x="262" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="287" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">17</text><text x="287" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0100</text><rect x="320" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="345" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">20</text><text x="345" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0101</text><rect x="378" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="403" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">27</text><text x="403" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0110</text><rect x="436" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="461" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">30</text><text x="461" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">0111</text><rect x="494" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="519" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">33</text><text x="519" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1000</text><rect x="552" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="577" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">36</text><text x="577" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1001</text><rect x="610" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="635" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">43</text><text x="635" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1010</text><rect x="668" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="693" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">46</text><text x="693" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1011</text><rect x="726" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="751" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">49</text><text x="751" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1100</text><rect x="784" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="809" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">52</text><text x="809" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1101</text><rect x="842" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="867" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">59</text><text x="867" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1110</text><rect x="900" y="446" width="50" height="40" rx="5" fill="#142937"/><text x="925" y="472" fill="#ffffff" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">62</text><text x="925" y="508" fill="#466375" font-size="14" font-weight="400" font-family="monospace" text-anchor="middle">1111</text></svg>
+</div>
+<div class="panel"><h3>Change the middle port</h3>
+<p class="note">For two leaves between p10 and p15, both adjacent comparisons must hit. Select one of the 16 possible contacts in free-coordinate order.</p>
+<div id="junctions" class="row"></div><div id="choice" class="mt result"></div>
+<button id="inspect" class="main mt">Inspect this packet ↓</button>
+<details><summary>What do four separating bits measure?</summary>
+<p>The 16 junctions have equal weight in this experiment. Reveal the first k bits of the digit under each port. Compare the count of surviving contacts with the dimension of the available measurement panel.</p>
+<label class="row">Visible leading bits <input id="shown" type="range" min="0" max="4" value="2"><output id="revealed">2</output></label>
+<div class="result mt" id="posterior" role="status"></div>
+<p class="note mt">For cells determined by k visible bits, one plus the covariance trace equals 1 + k on the raw centered bits. On the panel containing every cell indicator it equals 2ᵏ. Full separation at k = 4 therefore gives 5 on the raw panel and 16 on the expanded one. The extra indicators cost additional access. The uniform law and the digit are declared here for illustration.</p></details>
+<details><summary>Try a shared-junction bypass</summary>
+<p>Hide the tail of an incident arm carrying one of p11, p4 or p14 to p15. Give only right commands 15 → 11 and 11 → 4. The first refusal singles out p11, the second singles out p4, and only p14 can pass both. Now also offer the composite 15 → 4. It succeeds for p11 and p14. At that cut all three commands refuse for both. An endpoint test on the hidden tail could still distinguish them.</p>
+<p class="note">The arm and its test menu are extra access. The two-step path and its shortcut illustrate Origin 24. Only the right command menu is available in this example. They supply no actor selected by a generated profile.</p></details>
+</div></section>
+<section id="packet"><div class="eyebrow">02 / Dense address simulator</div><h2>Build a tree or open a packet</h2>
+<p>Each number in the expression is an actor. Parentheses denote one binary join. A leaf needs a hit, and every join must match at the middle with distinct outer ends. A lone 0 denotes an empty start. Here A means actor 1.</p>
+<div class="panel">
+<div id="sample" class="row"></div>
+<form id="builder" class="row mt"><label class="col">Start<input id="start" type="number" value="10" min="1" max="63" required></label>
+<label class="col grow">Actor tree<input id="form" required maxlength="160" spellcheck="false"></label><button class="main">Build tree</button></form>
+<form id="decoder" class="row"><label class="col grow">One decimal packet<input id="addr" inputmode="numeric" required maxlength="26"></label><button>Open</button><button type="button" id="padding">Try padding</button></form>
+<form id="joiner" class="row"><label class="col grow">Left packet<input required id="lc" inputmode="numeric" maxlength="26"></label><label class="col grow">Right packet<input required id="rc" inputmode="numeric" maxlength="26"></label><button>Join</button></form>
+<p class="note mt">Build uses the installed names associated with these numbers. Open and recursive Split read only the decimal packet. Join consumes the two decimal inputs. No field supplies a hidden split point.</p>
+<div id="alert" role="status" class="result"></div>
+<div id="detail"><div id="codebits"></div><div id="path"></div>
+<div id="children" class="mt"></div><button id="back" class="mt" hidden>↰ Return to parent view</button>
+</div>
+<p class="note mt">The 17 groups show the 68-bit packet, high bit first. Alternating colors guide reading. The return button uses browser navigation state only. Every child view is reconstructed anew.</p>
+</div>
+</section>
+<section id="rank"><div class="eyebrow">03 / Exact population</div><h2>Why the record fits</h2>
+<p>At fixed outer ends, one bit says whether their comparison hits. Each endpoint type has its own count. Two independent middle equations leave 16 candidates before removing forbidden names. Removing the diagonal at every node excludes collapsed subtrees.</p>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 654" width="980" height="654" role="img"><title>Capacity across legal trees</title><desc>First two counts are per distinct endpoint pair. The cumulative column includes all 63 empty starts.</desc><rect x="0" y="0" width="980" height="654" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Capacity across legal trees</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">First two counts are per distinct endpoint pair. The cumulative column includes all 63 empty starts.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  11.2</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="53" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">n</text><text x="301" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">non-hit</text><text x="538" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">hit</text><text x="818" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">total through n</text><text x="938" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">bits</text><rect x="30" y="134" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="158" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">0</text><text x="301" y="158" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">0</text><text x="538" y="158" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">0</text><text x="818" y="158" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">63</text><text x="938" y="158" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">6</text><text x="53" y="194" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">1</text><text x="301" y="194" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">0</text><text x="538" y="194" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">1</text><text x="818" y="194" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">2,079</text><text x="938" y="194" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">12</text><rect x="30" y="206" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="230" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">2</text><text x="301" y="230" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">16</text><text x="538" y="230" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">16</text><text x="818" y="230" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">64,575</text><text x="938" y="230" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">16</text><text x="53" y="266" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">3</text><text x="301" y="266" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">1,024</text><text x="538" y="266" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">992</text><text x="818" y="266" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">3,999,807</text><text x="938" y="266" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">22</text><rect x="30" y="278" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="302" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">4</text><text x="301" y="302" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">80,128</text><text x="538" y="302" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">78,080</text><text x="818" y="302" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">312,851,007</text><text x="938" y="302" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">29</text><text x="53" y="338" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">5</text><text x="301" y="338" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">7,028,736</text><text x="538" y="338" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">6,869,504</text><text x="818" y="338" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">27,446,082,111</text><text x="938" y="338" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">35</text><rect x="30" y="350" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="374" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">6</text><text x="301" y="374" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">660,938,752</text><text x="538" y="374" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">647,012,352</text><text x="818" y="374" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">2,580,997,225,023</text><text x="938" y="374" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">42</text><text x="53" y="410" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">7</text><text x="301" y="410" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">65,125,482,496</text><text x="538" y="410" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">63,818,022,912</text><text x="818" y="410" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">254,325,293,333,055</text><text x="938" y="410" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">48</text><rect x="30" y="422" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="446" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">8</text><text x="301" y="446" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">6,636,717,539,328</text><text x="538" y="446" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">6,508,016,369,664</text><text x="818" y="446" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">25,917,882,443,905,599</text><text x="938" y="446" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">55</text><text x="53" y="482" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">9</text><text x="301" y="482" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">693,718,139,011,072</text><text x="538" y="482" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">680,611,671,572,480</text><text x="818" y="482" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">2,709,158,295,064,951,359</text><text x="938" y="482" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">62</text><rect x="30" y="494" width="920" height="33" rx="0" fill="#eff5f4"/><text x="53" y="518" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">10</text><text x="301" y="518" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">73,966,225,148,870,656</text><text x="538" y="518" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">72,596,930,410,053,632</text><text x="818" y="518" fill="#142937" font-size="16" font-weight="400" font-family="monospace" text-anchor="end">288,860,735,533,098,613,311</text><text x="938" y="518" fill="#006e61" font-size="16" font-weight="600" font-family="monospace" text-anchor="end">68</text><rect x="30" y="549" width="920" height="15" rx="0" fill="#f5d6cb"/><rect x="30" y="549" width="900.4023814058954" height="15" rx="0" fill="#006e61"/><path d="M490 541 L490 569" stroke="#142937" stroke-width="2" fill="none"/><text x="30" y="593" fill="#466375" font-size="15" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">0</text><text x="490" y="593" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">2⁶⁷</text><text x="950" y="593" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="end">2⁶⁸</text><text x="30" y="631" fill="#006e61" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">97.870% occupied</text><text x="950" y="631" fill="#aa4522" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="end">6,287,169,646,254,212,545 unused addresses</text></svg>
+</div>
+<p>The lower bound follows from recursive recovery. Two different trees sharing one packet would have to return identical terminals and identical pairs of children at every split. The dense codec meets that bound by putting every valid tree in a distinct position.</p>
+</section>
+<section id="rails"><div class="eyebrow">04 / Physical access</div><h2>Step through a live F18 word</h2>
+<p>Rank-four profiles 1 and 2 carry bits 0 and 1. Fixed actors 3, 5 and 8 act alongside live x and y rails. Each hit XORs the actor into the recipient. Move through the forward word and its exact reverse to see every possible profile at a single slot.</p>
+<div class="panel">
+<div class="row"><label class="col">Word<select id="op"></select></label>
+<button id="prev" aria-label="Previous turn">−</button><input id="player" aria-label="Turn number" type="range" min="0"><button id="next" aria-label="Next turn">+</button>
+<button id="image">Forward end</button><button id="reset">After inverse</button></div>
+<div class="scroll mt"><div id="steps"></div></div>
+<div id="range"></div>
+<div class="grid top"><div id="trace" class="scroll"></div><div><h3 id="turn"></h3><p id="explanation"></p><p class="note">Each row starts at profile 1 except Toggle, which starts at the profile carrying y. The inverse runs on the resulting image with unchanged controls.</p></div></div>
+</div>
+<details><summary>Why two values fail on the actual support</summary>
+<p>A fixed single-recipient program at peak two preserves the bitwise XOR relation among any four rows of even sum. With a fixed selector, its partial action is injective and extends to a permutation of two symbols. In stage-specific bit labels each update is therefore affine, even if some input pairs never occur.</p>
+<div id="rectangle" class="scroll"></div>
+<p class="mt">Each input appears twice. Every Join succeeds at p11. The four dense parents XOR to 1536, with bits 9 and 10 set. Thus at least three values are needed for this encoding and fixed routing. The physical construction supplies them.</p></details>
+</section>
+<section id="cost"><div class="eyebrow">05 / Measured resources</div><h2>What a clean execution costs</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 589" width="980" height="589" role="img"><title>A clean Join on three layouts</title><desc>The same literal population in all three layouts. Turn counts include operand erasure and workspace restoration.</desc><rect x="0" y="0" width="980" height="589" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">A clean Join on three layouts</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">The same literal population in all three layouts. Turn counts include operand erasure and workspace restoration.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  11.3</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="125" fill="#142937" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Direct turns</text><text x="30" y="162" fill="#006e61" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Dense · 68b</text><rect x="128" y="149" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="149" width="207.0" height="14" rx="2" fill="#006e61"/><text x="468" y="162" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,152,646</text><text x="30" y="209" fill="#3356a6" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Stride · 68b</text><rect x="128" y="196" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="196" width="116.217" height="14" rx="2" fill="#3356a6"/><text x="468" y="209" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,208,572</text><text x="30" y="256" fill="#aa4522" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Wide · 69b</text><rect x="128" y="243" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="243" width="93.041" height="14" rx="2" fill="#aa4522"/><text x="468" y="256" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">967,554</text><text x="501" y="125" fill="#142937" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Installed slots</text><text x="501" y="162" fill="#006e61" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Dense · 68b</text><rect x="599" y="149" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="149" width="207.0" height="14" rx="2" fill="#006e61"/><text x="939" y="162" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">41,832</text><text x="501" y="209" fill="#3356a6" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Stride · 68b</text><rect x="599" y="196" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="196" width="118.444" height="14" rx="2" fill="#3356a6"/><text x="939" y="209" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">23,936</text><text x="501" y="256" fill="#aa4522" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Wide · 69b</text><rect x="599" y="243" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="243" width="101.194" height="14" rx="2" fill="#aa4522"/><text x="939" y="256" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">20,450</text><text x="30" y="334" fill="#142937" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Live actor uses</text><text x="30" y="371" fill="#006e61" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Dense · 68b</text><rect x="128" y="358" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="358" width="207.0" height="14" rx="2" fill="#006e61"/><text x="468" y="371" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">865,993</text><text x="30" y="418" fill="#3356a6" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Stride · 68b</text><rect x="128" y="405" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="405" width="117.045" height="14" rx="2" fill="#3356a6"/><text x="468" y="418" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">489,661</text><text x="30" y="465" fill="#aa4522" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Wide · 69b</text><rect x="128" y="452" width="207" height="14" rx="2" fill="#e7efee"/><rect x="128" y="452" width="93.945" height="14" rx="2" fill="#aa4522"/><text x="468" y="465" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">393,024</text><text x="501" y="334" fill="#142937" font-size="18" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Flat program bits</text><text x="501" y="371" fill="#006e61" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Dense · 68b</text><rect x="599" y="358" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="358" width="207.0" height="14" rx="2" fill="#006e61"/><text x="939" y="371" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">68,884,672</text><text x="501" y="418" fill="#3356a6" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Stride · 68b</text><rect x="599" y="405" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="405" width="108.954" height="14" rx="2" fill="#3356a6"/><text x="939" y="418" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">36,257,160</text><text x="501" y="465" fill="#aa4522" font-size="15" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Wide · 69b</text><rect x="599" y="452" width="207" height="14" rx="2" fill="#e7efee"/><rect x="599" y="452" width="87.226" height="14" rx="2" fill="#aa4522"/><text x="939" y="465" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">29,026,620</text><path d="M30 498 L950 498" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="531" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Each panel starts at zero. The longest bar sets its own scale.</text><text x="30" y="561" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Wide codes the same legal trees using explicit endpoint fields. All three require prepared work and addressed access.</text></svg>
+</div>
+<div class="panel"><label>Operation <select id="mode"><option>Join</option><option>Split</option><option>Load</option><option>Open</option></select></label>
+<div class="grid top mt"><div><h3>Addressed machine</h3><div id="machineData" class="scroll"></div></div>
+<div><h3>Source gates</h3><div id="raw" class="scroll"></div><p class="note mt">The source column set covers the single named circuit. A clean Join or Split also runs its opposite to erase inputs. Addressable slots, program storage and scheduler position are additional resources.</p>
+<p class="note">Line swaps apply to the specified route. Fixed access and the ability to issue a turn are external. A port name requires an installation.</p></div></div>
+</div></section>
+<section id="frontier"><div class="eyebrow">06 / Recompute or retain</div><h2>Choose a route within a slot budget</h2>
+<p>Reversing expendable work inside a block frees slots sooner. The second pass may need to reproduce that work. A shorter distance between controls can then outweigh extra computation on a line.</p>
+<div class="panel">
+<div class="row">
+<label class="col">Installed slot ceiling<input type="number" min="1" max="1000000" value="5000" id="budget"></label>
+<label class="col">Packet limit<select id="cap"><option value="68">68 bits</option><option value="69">69 bits</option></select></label>
+<label class="col">Access<select id="route"><option value="0">Direct addressing</option><option value="42">Adjacent line</option></select></label>
+</div><div class="result mt" id="winner" role="status"></div>
+<p class="note mt">This selects the fewest turns among fifteen measured schedules. Slot counts include both input packets, one parent, a status slot and clean scratch. Preparation, selector hardware, fixed actors and instruction storage remain separate.</p>
+</div>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 804" width="980" height="804" role="img"><title>Smaller workspaces change the route</title><desc>Each row executes the same Join specification. “All” retains the entire forward pass until readout.</desc><rect x="0" y="0" width="980" height="804" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Smaller workspaces change the route</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Each row executes the same Join specification. “All” retains the entire forward pass until readout.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  11.4</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="120" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Layout</text><text x="170" y="120" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">Block</text><text x="200" y="120" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Clean scratch</text><text x="430" y="120" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Direct turns</text><text x="672" y="120" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Turns with line routing</text><path d="M30 133 L950 133" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="158" fill="#006e61" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Dense</text><text x="170" y="158" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">all</text><rect x="200" y="146" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="146" width="116.0" height="12" rx="0" fill="#006e61"/><text x="389" y="158" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">41,627</text><rect x="430" y="146" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="146" width="59.641" height="12" rx="0" fill="#006e61"/><text x="640" y="158" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,152,646</text><rect x="672" y="146" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="146" width="121.155" height="12" rx="0" fill="#006e61"/><text x="950" y="158" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">21,763,429,022</text><text x="170" y="194" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">512</text><rect x="200" y="182" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="182" width="20.011" height="12" rx="0" fill="#006e61"/><text x="389" y="194" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">7,181</text><rect x="430" y="182" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="182" width="108.576" height="12" rx="0" fill="#006e61"/><text x="640" y="194" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">3,918,844</text><rect x="672" y="182" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="182" width="122.0" height="12" rx="0" fill="#006e61"/><text x="950" y="194" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">21,915,236,104</text><text x="170" y="230" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,048</text><rect x="200" y="218" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="218" width="13.29" height="12" rx="0" fill="#006e61"/><text x="389" y="230" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,769</text><rect x="430" y="218" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="218" width="114.271" height="12" rx="0" fill="#006e61"/><text x="640" y="230" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,124,394</text><rect x="672" y="218" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="218" width="104.801" height="12" rx="0" fill="#006e61"/><text x="950" y="230" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">18,825,707,538</text><text x="170" y="266" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,096</text><rect x="200" y="254" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="254" width="15.814" height="12" rx="0" fill="#006e61"/><text x="389" y="266" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">5,675</text><rect x="430" y="254" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="254" width="116.0" height="12" rx="0" fill="#006e61"/><text x="640" y="266" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,186,814</text><rect x="672" y="254" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="254" width="101.063" height="12" rx="0" fill="#006e61"/><text x="950" y="266" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">18,154,333,934</text><text x="170" y="302" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">opt</text><rect x="200" y="290" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="290" width="8.926" height="12" rx="0" fill="#006e61"/><text x="389" y="302" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">3,203</text><rect x="430" y="290" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="290" width="114.63" height="12" rx="0" fill="#006e61"/><text x="640" y="302" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,137,376</text><rect x="672" y="290" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="290" width="84.743" height="12" rx="0" fill="#006e61"/><text x="950" y="302" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">15,222,701,212</text><path d="M30 328 L950 328" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="353" fill="#3356a6" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Stride</text><text x="170" y="353" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">all</text><rect x="200" y="341" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="341" width="66.13" height="12" rx="0" fill="#3356a6"/><text x="389" y="353" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">23,731</text><rect x="430" y="341" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="341" width="33.485" height="12" rx="0" fill="#3356a6"/><text x="640" y="353" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,208,572</text><rect x="672" y="341" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="341" width="48.236" height="12" rx="0" fill="#3356a6"/><text x="950" y="353" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">8,664,758,404</text><text x="170" y="389" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">512</text><rect x="200" y="377" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="377" width="11.645" height="12" rx="0" fill="#3356a6"/><text x="389" y="389" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,179</text><rect x="430" y="377" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="377" width="61.36" height="12" rx="0" fill="#3356a6"/><text x="640" y="389" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,214,672</text><rect x="672" y="377" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="377" width="40.576" height="12" rx="0" fill="#3356a6"/><text x="950" y="389" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">7,288,743,516</text><text x="170" y="425" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,048</text><rect x="200" y="413" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="413" width="10.38" height="12" rx="0" fill="#3356a6"/><text x="389" y="425" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">3,725</text><rect x="430" y="413" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="413" width="63.125" height="12" rx="0" fill="#3356a6"/><text x="640" y="425" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,278,378</text><rect x="672" y="413" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="413" width="46.455" height="12" rx="0" fill="#3356a6"/><text x="950" y="425" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">8,344,886,890</text><text x="170" y="461" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,096</text><rect x="200" y="449" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="449" width="13.953" height="12" rx="0" fill="#3356a6"/><text x="389" y="461" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">5,007</text><rect x="430" y="449" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="449" width="62.826" height="12" rx="0" fill="#3356a6"/><text x="640" y="461" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,267,582</text><rect x="672" y="449" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="449" width="57.018" height="12" rx="0" fill="#3356a6"/><text x="950" y="461" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">10,242,297,158</text><text x="170" y="497" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">opt</text><rect x="200" y="485" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="485" width="6.643" height="12" rx="0" fill="#3356a6"/><text x="389" y="497" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,384</text><rect x="430" y="485" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="485" width="63.439" height="12" rx="0" fill="#3356a6"/><text x="640" y="497" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,289,710</text><rect x="672" y="485" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="485" width="44.669" height="12" rx="0" fill="#3356a6"/><text x="950" y="497" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">8,024,064,002</text><path d="M30 523 L950 523" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="548" fill="#aa4522" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Wide</text><text x="170" y="548" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">all</text><rect x="200" y="536" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="536" width="56.407" height="12" rx="0" fill="#aa4522"/><text x="389" y="548" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">20,242</text><rect x="430" y="536" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="536" width="26.807" height="12" rx="0" fill="#aa4522"/><text x="640" y="548" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">967,554</text><rect x="672" y="536" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="536" width="42.52" height="12" rx="0" fill="#aa4522"/><text x="950" y="548" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">7,638,013,698</text><text x="170" y="584" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">512</text><rect x="200" y="572" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="572" width="11.002" height="12" rx="0" fill="#aa4522"/><text x="389" y="584" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">3,948</text><rect x="430" y="572" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="572" width="48.502" height="12" rx="0" fill="#aa4522"/><text x="640" y="584" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,750,602</text><rect x="672" y="572" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="572" width="33.976" height="12" rx="0" fill="#aa4522"/><text x="950" y="584" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">6,103,224,750</text><text x="170" y="620" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,048</text><rect x="200" y="608" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="608" width="10.18" height="12" rx="0" fill="#aa4522"/><text x="389" y="620" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">3,653</text><rect x="430" y="608" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="608" width="49.146" height="12" rx="0" fill="#aa4522"/><text x="640" y="620" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,773,832</text><rect x="672" y="608" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="608" width="40.341" height="12" rx="0" fill="#aa4522"/><text x="950" y="620" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">7,246,537,708</text><text x="170" y="656" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">4,096</text><rect x="200" y="644" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="644" width="14.427" height="12" rx="0" fill="#aa4522"/><text x="389" y="656" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">5,177</text><rect x="430" y="644" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="644" width="46.79" height="12" rx="0" fill="#aa4522"/><text x="640" y="656" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,688,786</text><rect x="672" y="644" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="644" width="49.697" height="12" rx="0" fill="#aa4522"/><text x="950" y="656" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">8,927,168,174</text><text x="170" y="692" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">opt</text><rect x="200" y="680" width="116" height="12" rx="0" fill="#e7efee"/><rect x="200" y="680" width="6.468" height="12" rx="0" fill="#aa4522"/><text x="389" y="692" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">2,321</text><rect x="430" y="680" width="116" height="12" rx="0" fill="#e7efee"/><rect x="430" y="680" width="50.212" height="12" rx="0" fill="#aa4522"/><text x="640" y="692" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">1,812,320</text><rect x="672" y="680" width="122" height="12" rx="0" fill="#e7efee"/><rect x="672" y="680" width="38.704" height="12" rx="0" fill="#aa4522"/><text x="950" y="692" fill="#142937" font-size="15" font-weight="500" font-family="monospace" text-anchor="end">6,952,483,880</text><path d="M30 720 L950 720" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="751" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Opt minimizes scratch over ordered interval cuts. Each column scales to its own maximum.</text><text x="30" y="779" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Routing adds 42 turns per adjacent swap including the swaps that restore the original order.</text></svg>
+</div>
+</section>
+<footer>Offline model · Exact BigInt arithmetic from Observer 27 · F18 words from Observer 29 · Access distinctions from Origin 24–26 · Source and physical ledgers from Blueprint 11. The browser simulates the construction. The native replay lives in the accompanying bundle.</footer></main>
+<script>
+const DATA={"ledger":[{"scheme":"Dense","operation":"Load","bits":68,"pins":12,"outputs":69,"slots":303,"scratch":222,"turns":5748,"fixed":3539,"live":2209,"swaps":68714,"rom":103464,"pc":13},{"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":41832,"scratch":41627,"turns":2152646,"fixed":1286653,"live":865993,"swaps":518125628,"rom":68884672,"pc":22},{"scheme":"Dense","operation":"Split","bits":68,"pins":68,"outputs":137,"slots":41832,"scratch":41627,"turns":2152646,"fixed":1286653,"live":865993,"swaps":518109648,"rom":68884672,"pc":22},{"scheme":"Dense","operation":"Open","bits":68,"pins":68,"outputs":23,"slots":7780,"scratch":7689,"turns":206514,"fixed":123595,"live":82919,"swaps":14625532,"rom":5369364,"pc":18},{"scheme":"Stride","operation":"Load","bits":68,"pins":12,"outputs":69,"slots":500,"scratch":419,"turns":11206,"fixed":6817,"live":4389,"swaps":174800,"rom":201708,"pc":14},{"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":23936,"scratch":23731,"turns":1208572,"fixed":718911,"live":489661,"swaps":206274996,"rom":36257160,"pc":21},{"scheme":"Stride","operation":"Split","bits":68,"pins":68,"outputs":137,"slots":23936,"scratch":23731,"turns":1208572,"fixed":718911,"live":489661,"swaps":206266598,"rom":36257160,"pc":21},{"scheme":"Stride","operation":"Open","bits":68,"pins":68,"outputs":23,"slots":3836,"scratch":3745,"turns":99224,"fixed":59325,"live":39899,"swaps":6808126,"rom":2381376,"pc":17},{"scheme":"Wide","operation":"Load","bits":69,"pins":12,"outputs":70,"slots":129,"scratch":47,"turns":1354,"fixed":857,"live":497,"swaps":13140,"rom":21664,"pc":11},{"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":20450,"scratch":20242,"turns":967554,"fixed":574530,"live":393024,"swaps":181834432,"rom":29026620,"pc":20},{"scheme":"Wide","operation":"Split","bits":69,"pins":69,"outputs":139,"slots":20450,"scratch":20242,"turns":967554,"fixed":574530,"live":393024,"swaps":181831324,"rom":29026620,"pc":20},{"scheme":"Wide","operation":"Open","bits":69,"pins":69,"outputs":23,"slots":1134,"scratch":1042,"turns":28904,"fixed":17213,"live":11691,"swaps":2229956,"rom":635888,"pc":15}],"cost":[{"module":"Load","pins":12,"taps":69,"products":91,"xors":142,"peak":26,"bytes":8253},{"module":"Join","pins":136,"taps":69,"products":10896,"xors":28574,"peak":851,"bytes":1365044},{"module":"Split","pins":68,"taps":137,"products":9037,"xors":33637,"peak":903,"bytes":1473401},{"module":"Open","pins":68,"taps":23,"products":2383,"xors":6353,"peak":215,"bytes":282395},{"module":"StrideLoad","pins":12,"taps":69,"products":140,"xors":291,"peak":42,"bytes":14009},{"module":"StrideJoin","pins":136,"taps":69,"products":7207,"xors":17906,"peak":851,"bytes":856469},{"module":"StrideSplit","pins":68,"taps":137,"products":5307,"xors":20539,"peak":945,"bytes":879066},{"module":"StrideOpen","pins":68,"taps":23,"products":1950,"xors":3910,"peak":87,"bytes":188537},{"module":"WideLoad","pins":12,"taps":70,"products":30,"xors":29,"peak":13,"bytes":3228},{"module":"WideJoin","pins":138,"taps":70,"products":5123,"xors":12975,"peak":830,"bytes":614754},{"module":"WideSplit","pins":69,"taps":139,"products":4106,"xors":17619,"peak":925,"bytes":735725},{"module":"WideOpen","pins":69,"taps":23,"products":953,"xors":1574,"peak":30,"bytes":82925}],"schedules":[{"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":41832,"scratch":41627,"turns":2152646,"fixed":1286653,"live":865993,"swaps":518125628,"rom":68884672,"pc":22},{"block":512,"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":7386,"scratch":7181,"turns":3918844,"fixed":2346729,"live":1572115,"swaps":521698030,"rom":101889944,"pc":22,"module":"Join","blocks":288095,"sha256":"8f0c946b5a457fe9cc3f4d27704b6901a9b0f1c7bdb29968e6d0743719eff4a4","uses3":570801,"uses5":1210926,"uses8":565002,"usesx":1007523,"usesy":564592,"N":5594,"X":206296,"A":69734,"O":6266,"C":205,"I":0,"K":0},{"block":2048,"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":4974,"scratch":4769,"turns":4124394,"fixed":2465877,"live":1658517,"swaps":448132932,"rom":107234244,"pc":22,"module":"Join","blocks":302893,"sha256":"764661c13de85236cf8eb1e5f5034ace6b9e88bb724b1adbeafb4a18448c99a8","uses3":600331,"uses5":1271080,"uses8":594466,"usesx":1064461,"usesy":594056,"N":5660,"X":219902,"A":70828,"O":6298,"C":205,"I":0,"K":0},{"block":4096,"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":5880,"scratch":5675,"turns":4186814,"fixed":2501853,"live":1684961,"swaps":432146360,"rom":108857164,"pc":22,"module":"Join","blocks":307583,"sha256":"c5de819ea7a2a84f1bb30f564f11ecf7fc6ce1de01e27849588013a7f40d832b","uses3":609343,"uses5":1289400,"uses8":603110,"usesx":1082261,"usesy":602700,"N":6028,"X":223928,"A":71124,"O":6298,"C":205,"I":0,"K":0},{"scheme":"Dense","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":3408,"scratch":3203,"turns":4137376,"fixed":2474657,"live":1662719,"swaps":362346758,"rom":99297024,"pc":22,"block":-1},{"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":23936,"scratch":23731,"turns":1208572,"fixed":718911,"live":489661,"swaps":206274996,"rom":36257160,"pc":21},{"block":512,"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":4384,"scratch":4179,"turns":2214672,"fixed":1317073,"live":897599,"swaps":173488782,"rom":57581472,"pc":22,"module":"StrideJoin","blocks":164031,"sha256":"4f3fd3fb22002f59587084167a6557606bd92146a7d1fe7c3d07156841103953","uses3":322333,"uses5":678546,"uses8":316194,"usesx":581815,"usesy":315784,"N":5934,"X":110858,"A":34290,"O":12744,"C":205,"I":0,"K":0},{"block":2048,"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":3930,"scratch":3725,"turns":2278378,"fixed":1354417,"live":923961,"swaps":198633536,"rom":54681072,"pc":22,"module":"StrideJoin","blocks":168649,"sha256":"294adffe97ab14a2c7cf2822a48445ff665a9e2abbe5a0d11d776e928f985fd4","uses3":331527,"uses5":697544,"uses8":325346,"usesx":599025,"usesy":324936,"N":5976,"X":114800,"A":34900,"O":12768,"C":205,"I":0,"K":0},{"block":4096,"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":5212,"scratch":5007,"turns":2267582,"fixed":1348059,"live":919523,"swaps":243810228,"rom":58957132,"pc":22,"module":"StrideJoin","blocks":167835,"sha256":"8f87576c0aa38e1f0d6d445d10266eeca0267426ba362680154681e80f2cf7e7","uses3":329957,"uses5":694268,"uses8":323834,"usesx":596099,"usesy":323424,"N":5918,"X":114180,"A":34764,"O":12768,"C":205,"I":0,"K":0},{"scheme":"Stride","operation":"Join","bits":68,"pins":136,"outputs":69,"slots":2589,"scratch":2384,"turns":2289710,"fixed":1361871,"live":927839,"swaps":190994626,"rom":54953040,"pc":22,"block":-1},{"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":20450,"scratch":20242,"turns":967554,"fixed":574530,"live":393024,"swaps":181834432,"rom":29026620,"pc":20},{"block":512,"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":4156,"scratch":3948,"turns":1750602,"fixed":1038476,"live":712126,"swaps":145273194,"rom":45515652,"pc":21,"module":"WideJoin","blocks":128378,"sha256":"a52eb5f2bd57e70001c1ce930f715c667487e0af9be1d8f549d595c42ab63ab1","uses3":254230,"uses5":532942,"uses8":251304,"usesx":461222,"usesy":250904,"N":2726,"X":91600,"A":24882,"O":8970,"C":200,"I":0,"K":0},{"block":2048,"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":3861,"scratch":3653,"turns":1773832,"fixed":1052144,"live":721688,"swaps":172494378,"rom":42571968,"pc":21,"module":"WideJoin","blocks":130054,"sha256":"09d00504b09e0fb52abd6651ffbaf551f755ef9d7dc9211ebd8cfd6a9b7bf383","uses3":257584,"uses5":539900,"uses8":254660,"usesx":467428,"usesy":254260,"N":2724,"X":93016,"A":25132,"O":8982,"C":200,"I":0,"K":0},{"block":4096,"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":5385,"scratch":5177,"turns":1688786,"fixed":1000588,"live":688198,"swaps":212511414,"rom":43908436,"pc":21,"module":"WideJoin","blocks":123898,"sha256":"3f13b4f7adeea24d747392296150f6ee557fd1f662e3eb0b03637e05b2ba0c1f","uses3":245182,"uses5":513238,"uses8":242168,"usesx":446430,"usesy":241768,"N":2814,"X":88622,"A":23274,"O":8988,"C":200,"I":0,"K":0},{"scheme":"Wide","operation":"Join","bits":69,"pins":138,"outputs":70,"slots":2529,"scratch":2321,"turns":1812320,"fixed":1075870,"live":736450,"swaps":165492180,"rom":43495680,"pc":21,"block":-1}]};
+// Independent, exact-number teaching model. Small linear fibres sorted by
+// the same free coordinates as Observer. This browser does no native I/O.
+'use strict';
+const check = (ok,msg)=>{if(!ok)throw Error(msg)};
+const ports=Array.from({length:63},(_,i)=>i+1), types=[0,1];
+const pair=x=>((x&21)<<1)|((x&42)>>1);
+function parity(a){let b=0;for(;a;a>>=1)b^=a&1;return b}
+const hit=(a,b)=>parity(pair(a)&b);
+const cells=(t,u,v)=>BigInt(16-(!u&&!v)-(!u&&v===t)-(u===t&&!v));
+const counts=[[0n,0n],[0n,1n]],base=[0n,63n],part=[[],[]];
+const stride=n=>30n*counts[n][0]+32n*counts[n][1];
+for(let n=2;n<=10;n++){
+  counts.push(types.map(t=>{
+    let sum=0n;const row=part[t][n]=[];
+    for(let i=1;i<n;i++)for(const u of types)for(const v of types){
+      const R=counts[n-i][v],step=counts[i][u]*R;
+      if(step>0n){
+        const lo=sum;
+        sum+=cells(t,u,v)*step;
+        row.push({i,u,v,lo,hi:sum,R,step})
+      }
+    }
+    return sum;
+  }))
+}
+for(let i=1;i<=10;i++)base.push(base[i]+63n*stride(i));
+const limit=base[11];
+function fibre(x,u,z=0,v=0){
+  const row=pair(x),p=row&-row;
+  const row2=pair(z)^((pair(z)&p)?row:0),q=row2&-row2;
+  return ports.filter(y=>y!==x&&y!==z&&hit(x,y)===u&&hit(y,z)===v)
+    .sort((a,b)=>(a&~(p|q))-(b&~(p|q)));
+}
+function pack(n,x,z,r){
+  if(!n)return BigInt(x-1);
+  const t=hit(x,z),d=fibre(x,t).indexOf(z);
+  check(d>=0&&r>=0n&&r<counts[n][t],'No such tree in this fibre.');
+  return base[n]+BigInt(x-1)*stride(n)+BigInt(t)*30n*counts[n][0]+BigInt(d)*counts[n][t]+r;
+}
+function openCode(c){
+  check(c>=0n&&c<(1n<<68n),'Address exceeds 68 bits.');
+  check(c<limit,'Padding lies outside the literal population.');
+  const n=base.findIndex(k=>c<k)-1;
+  if(n===0)return {c,n,x:Number(c)+1,z:Number(c)+1,t:0,r:0n,a:0};
+  const x=1+Number((c-base[n])/stride(n)),rem=(c-base[n])%stride(n);
+  const h=30n*counts[n][0],t=Number(rem>=h),b=rem-BigInt(t)*h;
+  const z=fibre(x,t)[Number(b/counts[n][t])];
+  return {c,n,x,z,t,r:b%counts[n][t],a:n===1?x^z:0};
+}
+function load(x,a){
+  check(ports.includes(x),'The start must name an installed port from 1 to 63.');
+  check(Number.isInteger(a)&&a>=0&&a<64,'Actor outside 0…63.');
+  check(!a||hit(x,a),`No hit at p${x} with actor ${a}.`);
+  return pack(+!!a,x,x^a,0n)
+}
+function join(l,r){
+  const L=openCode(l),R=openCode(r);
+  check(L.n&&R.n,'An empty start cannot join.');
+  check(L.z===R.x,`The junction does not match. p${L.z} ≠ p${R.x}.`);
+  check(L.x!==R.z,`Internal collapse p${L.x} → p${L.z} → p${R.z}. This node cannot be built.`);
+  const n=L.n+R.n;
+  check(n<=10,'The join would exceed ten leaves.');
+  const t=hit(L.x,R.z),b=part[t][n].find(w=>w.i===L.n&&w.u===L.t&&w.v===R.t);
+  const d=fibre(L.x,L.t,R.z,R.t).indexOf(L.z);
+  check(d>=0,'Unreachable contact.');
+  return pack(n,L.x,R.z,b.lo+BigInt(d)*b.step+L.r*b.R+R.r);
+}
+function split(c){
+  const P=openCode(c);
+  check(P.n>=2,'Only pairs can split.');
+  const b=part[P.t][P.n].find(w=>P.r<w.hi);
+  const d=Number((P.r-b.lo)/b.step),v=(P.r-b.lo)%b.step;
+  const y=fibre(P.x,b.u,P.z,b.v)[d];
+  return {l:pack(b.i,P.x,y,v/b.R),r:pack(P.n-b.i,y,P.z,v%b.R),d,y,b};
+}
+function decode(c){
+  const p=openCode(c);
+  if(p.n<2)return {...p,word:String(p.a),route:p.n?[p.x,p.z]:[p.x]};
+  const s=split(c),l=decode(s.l),r=decode(s.r);
+  check(join(l.c,r.c)===c,'Failed to rejoin.');
+  return {...p,l,r,s,word:`(${l.word} ${r.word})`,route:l.route.concat(r.route.slice(1))};
+}
+// Terminals are actor names. Parentheses are binary joins. p is the live
+// head for the next subexpression, derived here by Open after every step.
+function compose(p,form){
+  const tokens=form.match(/[0-9]+|[^\s]/g)||[];
+  check(tokens.length<=60,'Use at most ten leaves.');
+  let i=0;
+  function parse(x){
+    const a=tokens[i++];
+    if(a==='('){
+      const left=parse(x),right=parse(openCode(left).z);
+      check(tokens[i++]===')','A pair needs two terms and a closing parenthesis.');
+      return join(left,right)
+    }
+    check(/^\d+$/.test(a||''),'Use a single actor or two parenthesized terms.');
+    return load(x,Number(a))
+  }
+  const c=parse(p);check(i===tokens.length,'Group every pair with parentheses.');
+  return c;
+}
+const word10=(a,b)=>'('.repeat(8)+`(${a} ${b})`+' 4)'.repeat(8);
+const samples=[['Via 11','(1 4)'],['Via 14','(4 1)'],['Ten via 11',word10(1,4)],['Ten via 14',word10(4,1)],
+ ['(1 4) 1','((1 4) 1)'],['1 (4 1)','(1 (4 1))'],['(AA)A','((1 1) 1)'],['A(AA)','(1 (1 1))'],['Empty','0']];
+const library={AND:'3x5y585x5y385',XOR:'35x85yx5x85yx3',OR:'xyx5x385x5y385',NOT:'x35x5x',Copy:'x35x5x3',Toggle:'x358x5x5x853x3'};
+function trace(op,x,y){
+  let v=op==='Toggle'?y+1:1;
+  const actors=[...library[op]].map(a=>a==='x'?x+1:a==='y'?y+1:Number(a));
+  const values=[v];
+  for(const a of actors.concat(actors.slice().reverse())){
+    if(hit(v,a))v^=a;
+    values.push(v)
+  }
+  return values;
+}
+// Local ordinals put the shorter child in the multiplying position.
+function swapped(p){
+  if(!p.s)return 0n;
+  let a=p.l,b=p.r;
+  if(a.n>b.n)[a,b]=[b,a];
+  return p.s.b.lo+BigInt(p.s.d)*p.s.b.step+swapped(a)*counts[b.n][b.t]+swapped(b);
+}
+function alternatives(p){
+  let local=swapped(p);
+  for(let j=1;j<p.n;j++)local+=counts[j][p.t];
+  const D=67n<<50n, x=BigInt(p.x), z=BigInt(p.z), j=(x-1n)*62n+(z===63n?x:z)-1n;
+  return [p.n?j*D+local:3906n*D+x-1n,(x<<63n)+(z<<57n)+local];
+}
+
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>`<th>${v}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+function button(where,name,fn){
+  const e=document.createElement('button');
+  e.textContent=name;e.onclick=fn;$(where).append(e);
+  return e;
+}
+function middle(y){
+  const l=load(10,10^y),r=load(y,y^15),c=join(l,r);
+  $('choice').innerHTML=`<strong>p10 → p${y} → p15</strong> · actor order ${10^y}, ${15^y}<br>Join(${l}, ${r}) gives packet <b>${c}</b>. The fixed right line p11 → p15 ${y===11?'accepts this left arm.':'fails with this left arm.'}`;
+  for(const b of $('junctions').children)b.setAttribute('aria-pressed',Number(b.textContent)===y);
+  $('shown').oninput=()=>{
+    const k=Number($('shown').value),names=fibre(10,1,15,1),cell=names.indexOf(y)>>(4-k);
+    const visible=names.filter((_,i)=>i>>(4-k)===cell);
+    const verdict=visible.includes(11)?(visible.length===1?'yes':'undetermined'):'no';
+    $('revealed').value=String(k);
+    $('posterior').textContent=visible.length+' possible contacts · '+visible.join(', ')+
+      '. Is the junction p11? '+verdict+'. Trace plus one on raw bits = '+(1+k)+
+      ', on centered cell indicators = '+2**k+'.';
+  };
+  $('shown').oninput();
+  $('inspect').onclick=()=>{request(()=>c);$('packet').scrollIntoView()}
+}
+for(const y of fibre(10,1,15,1))button('junctions',y,()=>middle(y));
+middle(11);
+for(const [title,form] of samples)button('sample',title,()=>{
+  $('form').value=form;$('start').value=10;request(()=>compose(10,form))
+});
+let trail=[];
+function request(fn,inside=false){
+  if(!inside)trail=[];
+  try{
+    const c=fn(),p=decode(c);
+    $('addr').value=String(c);$('form').value=p.word;$('start').value=p.x;
+    $('detail').hidden=false;$('alert').className='result';
+    $('alert').innerHTML=`<strong>${p.n>1?'Pair':p.n?'Leaf':'Empty start'} · ${p.c}</strong> &nbsp; p${p.x} → p${p.z} &nbsp; · &nbsp; ${p.n} ${p.n===1?'leaf':'leaves'} · B = ${p.t}`;
+    $('codebits').innerHTML=c.toString(2).padStart(68,'0').match(/.{4}/g).map(a=>`<span>${a}</span>`).join('');
+    $('path').innerHTML=`${p.word}<br>${p.route.join(' → ')}`;
+    $('back').hidden=trail.length===0;$('back').onclick=()=>request(()=>trail.pop(),true);
+    const node=(q,name)=>`<div class="node ${name}">${name} · ${q.c}<br>p${q.x} → p${q.z} · ${q.n} ${q.n===1?'leaf':'leaves'}<br>${q.word}<br><button id="go${name}">Open ${name}</button></div>`;
+    if(p.s){
+      const {y,d,b}=p.s;
+      $('lc').value=String(p.l.c);$('rc').value=String(p.r.c);
+      $('children').innerHTML=`<h3>Split · actual root junction p${y}</h3><div class="grid">${node(p.l,'left')}${node(p.r,'right')}</div>
+        <details><summary>How the packet determines the cut</summary>
+        <p>At this length and these endpoints the local rank is ${fmt(openCode(c).r)}. It lies in the block [${fmt(b.lo)}, ${fmt(b.hi)}) with left length ${b.i} and comparison bits ${b.u}, ${b.v}.</p>
+        <p>Subtract the block start and divide by ${fmt(b.step)}. The quotient ${d} selects p${y} in this block. Divide the remainder by ${fmt(b.R)} to recover child ranks ${fmt(openCode(p.l.c).r)} and ${fmt(openCode(p.r.c).r)}. Rejoining yields ${c}.</p></details>`;
+      for(const [name,q] of [['left',p.l],['right',p.r]])$('go'+name).onclick=()=>{trail.push(c);request(()=>q.c,true)};
+    }else{
+      $('lc').value='';$('rc').value='';
+      $('children').textContent=p.n?`Actor ${p.a} loaded at p${p.x}. Split refuses a leaf.`:'This empty start cannot join or split.';
+    }
+    const [stride,wide]=alternatives(p);
+    $('children').insertAdjacentHTML('beforeend',`<details><summary>Same tree on the other layouts</summary><div class="num">Stride · 68 bits · ${stride}<br>Wide &nbsp; · 69 bits · ${wide}</div><p>These layouts place the shorter child first in the local product, with left first on ties. The decimal input above accepts Dense packets only.</p></details>`)
+  }catch(e){
+    $('detail').hidden=true;$('alert').className='result bad';$('alert').textContent='Refused · '+e.message+' No new packet was produced.';
+  }
+}
+function read(id){
+  const s=$(id).value.trim();check(/^\d+$/.test(s),'Enter an unsigned decimal packet.');
+  return BigInt(s);
+}
+$('builder').onsubmit=e=>{e.preventDefault();request(()=>compose(Number($('start').value),$('form').value))};
+$('decoder').onsubmit=e=>{e.preventDefault();request(()=>read('addr'))};
+$('joiner').onsubmit=e=>{e.preventDefault();request(()=>join(read('lc'),read('rc')))};
+$('padding').onclick=()=>{$('addr').value=String(limit);request(()=>limit)};
+request(()=>compose(10,word10(1,4)));
+const square=[];
+for(const x of [10,2])for(const z of [15,9]){
+  const l=load(x,x^11),r=load(11,11^z);
+  square.push([`${x} → 11 → ${z}`,l,r,join(l,r)])
+}
+$('rectangle').innerHTML=table(['Actual path','Left','Right','Parent'],square);
+$('op').innerHTML=Object.keys(library).map(k=>`<option>${k}</option>`).join('');
+function step(k){
+  const op=$('op').value,w=library[op],len=w.length,seq=w+w.split('').reverse().join('');
+  const player=$('player');
+  player.max=2*len;player.value=k; k=Number(player.value);
+  const rows=[];
+  for(const x of types)for(const y of types){
+    const v=trace(op,x,y);
+    rows.push([x,y,v[0],v[k],v[len],v[2*len]])
+  }
+  const widths=Array.from({length:2*len+1},(_,i)=>new Set([0,1,2,3].map(j=>trace(op,j>>1,j&1)[i])).size);
+  const set=[...new Set(rows.map(r=>r[3]))].sort((x,y)=>x-y);
+  $('range').innerHTML='Current profiles '+set.map(a=>`<b>${a}</b>`).join('')+` &nbsp;·&nbsp; peak ${Math.max(...widths)} across this word`;
+  $('trace').innerHTML=table(['x','y','Start','Now','Result','Restored'],rows);
+  $('turn').textContent=`${k<=len?'Forward':'Inverse'} · step ${k} of ${2*len}`;
+  $('explanation').textContent=(k?`Last actor ${seq[k-1]}. `:'Prepared target. ')+`The first ${len} turns write the result. The next ${len} restore the initial target.`;
+  $('prev').disabled=!k;$('next').disabled=k===2*len;
+  $('steps').innerHTML='';
+  for(let i=0;i<=2*len;i++){
+    const el=button('steps',i?seq[i-1]:'•',()=>step(i));
+    el.setAttribute('aria-label',`Step ${i}, ${i?'actor '+seq[i-1]:'start'}`);
+    el.className=i===k?'on':'';el.setAttribute('aria-pressed',i===k)
+  }
+}
+$('player').oninput=e=>step(e.target.value);
+$('next').onclick=()=>step(+$('player').value+1);
+$('prev').onclick=()=>step(+$('player').value-1);
+$('image').onclick=()=>step(library[$('op').value].length);
+$('reset').onclick=()=>step(2*library[$('op').value].length);
+$('op').onchange=()=>step(0);
+step(5);
+function update(){
+  const mode=$('mode').value,names=['Dense','Stride','Wide'];
+  const machine=names.map(s=>DATA.ledger.find(v=>v.scheme===s&&v.operation===mode));
+  const raw=names.map(s=>DATA.cost.find(v=>v.module===(s==='Dense'?'':s)+mode));
+  const show=(cols,defs)=>table(['Measure',...names],Object.entries(defs).map(([k,v])=>[v,...cols.map(col=>fmt(col[k]))]));
+  $('machineData').innerHTML=show(machine,{bits:'Record bits',pins:'Input pins',outputs:'Output pins',slots:'Slots',scratch:'Scratch',turns:'Direct turns',fixed:'Fixed uses',live:'Live uses',swaps:'Line swaps',rom:'Program bits',pc:'Counter bits'});
+  $('raw').innerHTML=show(raw,{products:'Products',xors:'XORs',pins:'Inputs',taps:'Taps',peak:'Peak live',bytes:'Source bytes'});
+}
+$('mode').onchange=update;update();
+function choose(){
+  const top=Number($('budget').value),width=Number($('cap').value),price=Number($('route').value);
+  const options=DATA.schedules.filter(v=>v.bits<=width&&v.slots<=top);
+  const total=v=>v.turns+v.swaps*price;
+  const panel=$('winner');
+  if(!Number.isInteger(top)||top<1||top>1000000){
+    panel.className='result bad';panel.textContent='Enter a whole number between 1 and 1,000,000.';return
+  }
+  if(!options.length){
+    panel.className='result bad';panel.textContent='None of these measured Join schedules fits this budget.';return
+  }
+  const w=options.sort((a,b)=>total(a)-total(b)||a.slots-b.slots)[0];
+  panel.className='result';
+  panel.innerHTML=`<strong>${w.scheme} · ${w.bits} bits · ${w.block===-1?'minimum interval scratch':w.block?'blocks of '+fmt(w.block):'full pass'}</strong><br>${fmt(w.slots)} installed slots · ${fmt(w.scratch)} clean scratch · ${fmt(total(w))} turns<br>${fmt(w.turns)} direct turns${price?' + 42 × '+fmt(w.swaps)+' adjacent swaps':''} · ${options.length} feasible schedules`;
+}
+for(const id of ['budget','cap','route'])$(id).oninput=choose;
+choose();
+
+</script></body></html>

@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 11 · Restoring the junction</title>
+<style>
+:root{--ink:#142937;--green:#006e61;--light:#e1f0e9;--blue:#3356a6;--orange:#aa4522;--rule:#cfdbdc;--muted:#466375;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:#f3f6f5;color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}
+header{background:#142937;color:#fff;padding:2.3rem 0 2rem}
+main,header>div{width:min(1030px,94vw);margin:auto}
+header p{font-size:19px;color:#d3e8e7;margin-bottom:0}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font:normal clamp(35px,6vw,69px)/1.08 Georgia,serif;margin:.28em 0}
+h2{font:normal clamp(27px,4vw,39px)/1.13 Georgia,serif;margin:.23em 0 .5em}
+h3{font-size:18px}
+p{max-width:79ch}
+a{color:inherit}
+.eyebrow{font:600 13px/1.45 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+header .eyebrow{color:#83dfcb}
+nav{background:#fff;border-bottom:1px solid var(--rule);padding:13px max(3vw,calc((100vw - 1030px)/2));display:flex;align-items:center;gap:.7rem 1.6rem;flex-wrap:wrap;font-size:15px;font-weight:650;color:var(--green)}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+section{margin:35px 0 44px;scroll-margin-top:1rem}
+.panel,.plate{border:1px solid var(--rule);background:white;border-radius:10px;margin-bottom:1rem}
+.panel{padding:clamp(12px,2.3vw,24px)}
+.plate, .scroll{overflow:auto}
+.plate svg{display:block;width:100%;min-width:800px;height:auto}
+.row{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.grid>*{min-width:0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row+.row,.mt,form+form{margin-top:13px}
+.top{align-items:start}
+.col{min-width:0;display:grid;gap:5px}
+.grow{flex:1;min-width:min(100%,225px)}
+button,select,input{font:600 15px/1.45 system-ui,sans-serif;color:var(--ink);padding:.55em .8em;border:1px solid #9dafb7;border-radius:6px;background:#fff;max-width:100%}
+input{font:15px/1.5 var(--mono);min-width:0}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:var(--light);color:var(--green)}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button.main:hover{background:#064a41}
+button:disabled{opacity:.55;cursor:default}
+label,small,.note{font-size:15px;color:var(--muted)}
+label{font-weight:600}
+code,.num,.node,#path{font-family:var(--mono);overflow-wrap:anywhere}
+#path{font-size:16px}
+#codebits{display:flex;flex-wrap:wrap;gap:4px;margin:1rem 0}
+#codebits span{font:600 15px var(--mono);background:var(--ink);color:white;display:block;padding:5px;border-radius:4px}
+#codebits span:nth-child(even){background:var(--green)}
+#winner,#choice{margin-top:12px}.result{padding:.9rem;background:#eaf6f0;border-left:4px solid var(--green);border-radius:4px;overflow-wrap:anywhere}
+.result strong{color:var(--green)}
+.bad{background:#fff0ed;border-color:var(--orange);color:#912e08}
+.node{border-left:3px solid var(--blue);padding:.7rem 1rem;background:#f0f4fb;border-radius:4px}
+.node.right{border-color:var(--orange);background:#fdf3ef}
+.node button{margin-top:.6rem}
+table{border-collapse:collapse;min-width:100%;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:.5rem .65rem;font-variant-numeric:tabular-nums}
+th{color:var(--muted);background:#f5f8f8}
+th:first-child,td:first-child{text-align:left}
+details{margin:1rem 0}
+summary{overflow-wrap:anywhere;cursor:pointer;color:var(--green);font-weight:600}
+#player{flex:1;min-width:120px;accent-color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(15,minmax(25px,1fr));gap:4px;min-width:480px}
+#steps button{font:16px var(--mono);padding:.5em .25em}
+#steps button.on{background:var(--ink);color:white}
+#range{display:flex;gap:5px;align-items:center;margin:.9em auto;flex-wrap:wrap}
+#range b{background:var(--green);color:white;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;font:600 18px var(--mono)}
+#junctions button{font:15px var(--mono)}
+footer{border-top:1px solid var(--rule);padding:1rem 0 2rem;font-size:15px;color:var(--muted)}
+:focus-visible{outline:3px solid #3980d0;outline-offset:3px}
+@media(max-width:735px){.grid{grid-template-columns:1fr}.plate::before{content:'Scroll horizontally for the full plate →';display:block;padding:7px 12px;font-size:13px;color:var(--green);background:var(--light)}header{padding:1.5rem 0}body{font-size:16px}nav{gap:.6rem 1rem}}
+@media print{header{background:white;color:var(--ink)}header p{color:var(--ink)}.plate svg{min-width:0}.plate,.panel{break-inside:avoid}nav,.plate::before{display:none!important}.scroll{overflow:visible}table{font-size:11px}td,th{padding:3px}}
+</style></head><body>
+<header><div><div class="eyebrow">Obelisk &nbsp; / &nbsp; Blueprint 11 &nbsp; / &nbsp; Literal composition</div>
+<h1>Restoring the junction</h1>
+<p>Two lines join at a port. Their exterior forgets which one. Explore the 68-bit record that can give both operands back, then follow a live turn one slot at a time.</p></div></header>
+<nav><a href="#contact">01 · Contact</a><a href="#packet">02 · Packet</a><a href="#rank">03 · Count</a><a href="#rails">04 · Turns</a><a href="#cost">05 · Machine</a><a href="#frontier">06 · Routes</a></nav>
+<main>
+<section id="contact"><div class="eyebrow">01 / Actual geometry</div><h2>Which contact survives?</h2>
+<div class="plate">@@geometry@@</div>
+<div class="panel"><h3>Change the middle port</h3>
+<p class="note">For two leaves between p10 and p15, both adjacent comparisons must hit. Select one of the 16 possible contacts in free-coordinate order.</p>
+<div id="junctions" class="row"></div><div id="choice" class="mt result"></div>
+<button id="inspect" class="main mt">Inspect this packet ↓</button>
+<details><summary>What do four separating bits measure?</summary>
+<p>The 16 junctions have equal weight in this experiment. Reveal the first k bits of the digit under each port. Compare the count of surviving contacts with the dimension of the available measurement panel.</p>
+<label class="row">Visible leading bits <input id="shown" type="range" min="0" max="4" value="2"><output id="revealed">2</output></label>
+<div class="result mt" id="posterior" role="status"></div>
+<p class="note mt">For cells determined by k visible bits, one plus the covariance trace equals 1 + k on the raw centered bits. On the panel containing every cell indicator it equals 2ᵏ. Full separation at k = 4 therefore gives 5 on the raw panel and 16 on the expanded one. The extra indicators cost additional access. The uniform law and the digit are declared here for illustration.</p></details>
+<details><summary>Try a shared-junction bypass</summary>
+<p>Hide the tail of an incident arm carrying one of p11, p4 or p14 to p15. Give only right commands 15 → 11 and 11 → 4. The first refusal singles out p11, the second singles out p4, and only p14 can pass both. Now also offer the composite 15 → 4. It succeeds for p11 and p14. At that cut all three commands refuse for both. An endpoint test on the hidden tail could still distinguish them.</p>
+<p class="note">The arm and its test menu are extra access. The two-step path and its shortcut illustrate Origin 24. Only the right command menu is available in this example. They supply no actor selected by a generated profile.</p></details>
+</div></section>
+<section id="packet"><div class="eyebrow">02 / Dense address simulator</div><h2>Build a tree or open a packet</h2>
+<p>Each number in the expression is an actor. Parentheses denote one binary join. A leaf needs a hit, and every join must match at the middle with distinct outer ends. A lone 0 denotes an empty start. Here A means actor 1.</p>
+<div class="panel">
+<div id="sample" class="row"></div>
+<form id="builder" class="row mt"><label class="col">Start<input id="start" type="number" value="10" min="1" max="63" required></label>
+<label class="col grow">Actor tree<input id="form" required maxlength="160" spellcheck="false"></label><button class="main">Build tree</button></form>
+<form id="decoder" class="row"><label class="col grow">One decimal packet<input id="addr" inputmode="numeric" required maxlength="26"></label><button>Open</button><button type="button" id="padding">Try padding</button></form>
+<form id="joiner" class="row"><label class="col grow">Left packet<input required id="lc" inputmode="numeric" maxlength="26"></label><label class="col grow">Right packet<input required id="rc" inputmode="numeric" maxlength="26"></label><button>Join</button></form>
+<p class="note mt">Build uses the installed names associated with these numbers. Open and recursive Split read only the decimal packet. Join consumes the two decimal inputs. No field supplies a hidden split point.</p>
+<div id="alert" role="status" class="result"></div>
+<div id="detail"><div id="codebits"></div><div id="path"></div>
+<div id="children" class="mt"></div><button id="back" class="mt" hidden>↰ Return to parent view</button>
+</div>
+<p class="note mt">The 17 groups show the 68-bit packet, high bit first. Alternating colors guide reading. The return button uses browser navigation state only. Every child view is reconstructed anew.</p>
+</div>
+</section>
+<section id="rank"><div class="eyebrow">03 / Exact population</div><h2>Why the record fits</h2>
+<p>At fixed outer ends, one bit says whether their comparison hits. Each endpoint type has its own count. Two independent middle equations leave 16 candidates before removing forbidden names. Removing the diagonal at every node excludes collapsed subtrees.</p>
+<div class="plate">@@growth@@</div>
+<p>The lower bound follows from recursive recovery. Two different trees sharing one packet would have to return identical terminals and identical pairs of children at every split. The dense codec meets that bound by putting every valid tree in a distinct position.</p>
+</section>
+<section id="rails"><div class="eyebrow">04 / Physical access</div><h2>Step through a live F18 word</h2>
+<p>Rank-four profiles 1 and 2 carry bits 0 and 1. Fixed actors 3, 5 and 8 act alongside live x and y rails. Each hit XORs the actor into the recipient. Move through the forward word and its exact reverse to see every possible profile at a single slot.</p>
+<div class="panel">
+<div class="row"><label class="col">Word<select id="op"></select></label>
+<button id="prev" aria-label="Previous turn">−</button><input id="player" aria-label="Turn number" type="range" min="0"><button id="next" aria-label="Next turn">+</button>
+<button id="image">Forward end</button><button id="reset">After inverse</button></div>
+<div class="scroll mt"><div id="steps"></div></div>
+<div id="range"></div>
+<div class="grid top"><div id="trace" class="scroll"></div><div><h3 id="turn"></h3><p id="explanation"></p><p class="note">Each row starts at profile 1 except Toggle, which starts at the profile carrying y. The inverse runs on the resulting image with unchanged controls.</p></div></div>
+</div>
+<details><summary>Why two values fail on the actual support</summary>
+<p>A fixed single-recipient program at peak two preserves the bitwise XOR relation among any four rows of even sum. With a fixed selector, its partial action is injective and extends to a permutation of two symbols. In stage-specific bit labels each update is therefore affine, even if some input pairs never occur.</p>
+<div id="rectangle" class="scroll"></div>
+<p class="mt">Each input appears twice. Every Join succeeds at p11. The four dense parents XOR to 1536, with bits 9 and 10 set. Thus at least three values are needed for this encoding and fixed routing. The physical construction supplies them.</p></details>
+</section>
+<section id="cost"><div class="eyebrow">05 / Measured resources</div><h2>What a clean execution costs</h2>
+<div class="plate">@@machine@@</div>
+<div class="panel"><label>Operation <select id="mode"><option>Join</option><option>Split</option><option>Load</option><option>Open</option></select></label>
+<div class="grid top mt"><div><h3>Addressed machine</h3><div id="machineData" class="scroll"></div></div>
+<div><h3>Source gates</h3><div id="raw" class="scroll"></div><p class="note mt">The source column set covers the single named circuit. A clean Join or Split also runs its opposite to erase inputs. Addressable slots, program storage and scheduler position are additional resources.</p>
+<p class="note">Line swaps apply to the specified route. Fixed access and the ability to issue a turn are external. A port name requires an installation.</p></div></div>
+</div></section>
+<section id="frontier"><div class="eyebrow">06 / Recompute or retain</div><h2>Choose a route within a slot budget</h2>
+<p>Reversing expendable work inside a block frees slots sooner. The second pass may need to reproduce that work. A shorter distance between controls can then outweigh extra computation on a line.</p>
+<div class="panel">
+<div class="row">
+<label class="col">Installed slot ceiling<input type="number" min="1" max="1000000" value="5000" id="budget"></label>
+<label class="col">Packet limit<select id="cap"><option value="68">68 bits</option><option value="69">69 bits</option></select></label>
+<label class="col">Access<select id="route"><option value="0">Direct addressing</option><option value="42">Adjacent line</option></select></label>
+</div><div class="result mt" id="winner" role="status"></div>
+<p class="note mt">This selects the fewest turns among fifteen measured schedules. Slot counts include both input packets, one parent, a status slot and clean scratch. Preparation, selector hardware, fixed actors and instruction storage remain separate.</p>
+</div>
+<div class="plate">@@frontier@@</div>
+</section>
+<footer>Offline model · Exact BigInt arithmetic from Observer 27 · F18 words from Observer 29 · Access distinctions from Origin 24–26 · Source and physical ledgers from Blueprint 11. The browser simulates the construction. The native replay lives in the accompanying bundle.</footer></main>
+<script>
+const DATA=@@data@@;
+@@code@@
+@@view@@
+</script></body></html>
