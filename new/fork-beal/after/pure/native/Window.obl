@@ -1,0 +1,69 @@
+# Coordinates a b c d.  Two wrong tapes lie over abc = 111.
+model Window { case [u0000,u0001,u0010,u0011,u0100,u0101,u0110,u0111,u1000,u1001,u1010,u1011,u1100,u1101,u1110,u1111] }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ab = change(a,b)
+read abc = change(ab,c)
+read answer = other(one,abc)
+read clean = answer
+read leak = other(clean,change(abc,d))
+read falseHit = change(leak,abc)
+read cleanHit = change(clean,abc)
+prove force(one,1,answer,"free")
+prove force(clean,1,answer,1)
+prove force(clean,0,answer,0)
+prove force(cleanHit,1,answer,"infeasible")
+prove force(leak,1,answer,"free")
+prove force(leak,0,answer,0)
+prove force(falseHit,1,answer,0)
+prove force(falseHit,1,d,1)
+prove covers([a,b,c],answer)
+prove covers([clean],answer)
+refute covers([leak],answer)
+refute covers([a,b],answer)
+refute covers([answer],leak)
+prove covers([d,answer],leak)
+
+# Distinct shifts on the disclosed abc projection.
+read nextC = other(one,change(ab,other(c,one)))
+read nextB = other(one,change(change(a,other(b,one)),c))
+read majority = other(answer,change(other(answer,nextC),other(answer,nextB)))
+read pairAC = other(answer,nextC)
+read pairAB = other(answer,nextB)
+prove force(one,1,majority,1)
+prove force(abc,1,nextC,1)
+prove force(abc,1,nextB,1)
+prove force(abc,1,majority,1)
+prove force(nextC,0,nextB,1)
+prove force(one,1,pairAC,"free")
+prove force(one,1,pairAB,"free")
+prove covers([ab],majority)
+refute covers([majority],answer)
+refute covers([majority],abc)
+prove covers([pairAC,pairAB],answer)
+
+# Rotate the error line to the c axis but keep both shifts.
+read rotated = other(one,change(ab,d))
+read rotC = rotated
+read rotB = other(one,change(change(a,other(b,one)),d))
+read rev = other(rotated,change(other(rotated,rotC),other(rotated,rotB)))
+read correctedD = other(one,change(ab,other(d,one)))
+read repaired = other(rotated,change(other(rotated,correctedD),other(rotated,rotB)))
+prove force(one,1,rev,"free")
+prove force(rotated,0,rev,0)
+prove force(rotated,1,rev,1)
+prove force(rotated,0,rotC,0)
+prove force(rotated,0,correctedD,1)
+prove force(one,1,repaired,1)
+prove covers([rotated],rev)
+refute covers([rev],answer)
+refute covers([repaired],rev)
+prove build([a,b,one],[ab],1)
+refute build([a,b,one],[ab],0)
+prove build([a,b,c,one],[answer],2)
+refute build([a,b,c,one],[answer],1)
+prove build([rotated],[rev],0)
+prove build([answer,nextC,nextB,one],[pairAC],0)

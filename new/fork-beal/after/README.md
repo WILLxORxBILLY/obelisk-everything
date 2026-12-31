@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 11](pure/REPORT.md) studies when a disclosed almost-unanimous circuit can be made zero-error.
+
 [Report 10](guard/REPORT.md) investigates a single retained seed under disclosed guards.
 
 [Report 09](factor/REPORT.md) studies disclosed gate structure and recovery of actual witnesses.

@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+**[Report 11 · Almost-unanimous circuits](after/pure/REPORT.md)** · [Verification](after/pure/README.md) · [Local conditions](after/pure/FLATS.md) · [Rank and cost](after/pure/BIAS.md)
+
 **[Report 10 · Guarded search](after/guard/REPORT.md)** · [Interactive atlas](after/guard/atlas.html) · [Verification](after/guard/README.md) · [One-witness equivalence](after/guard/ONE.md) · [Joint lists](after/guard/LISTS.md) · [Sound route obstruction](after/guard/RESIDUE.md)
 
 **[Report 09 · Disclosed gates and witness recovery](after/factor/REPORT.md)** · [Interactive atlas](after/factor/atlas.html) · [Proof index](after/factor/README.md) · [Affine obstruction](after/factor/PARITY.md) · [History repair](after/factor/RESOURCES.md)
