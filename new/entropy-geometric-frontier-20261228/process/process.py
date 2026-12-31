@@ -113,3 +113,12 @@ cut=u*(1-Q(25,4096))
 assert 3*(depth**2+cut)**2>64*cut
 print('Parity gap in U',u-cut,'new U',cut,'crossing residual',3*(depth**2+cut)**2-64*cut)
 Path('audit.json').write_text(json.dumps(dict(laws=laws,lag=lag,ranks=ranks,records=A),separators=(',',':'))+'\n')
+assert all(h(i)==bit(3,i^D[i])for i in R)
+witness=[]
+for flag in [0,1]:
+    for j,x in enumerate(X):
+        if h(x)!=flag:continue
+        if rank([e for t,e in witness]+[x^D[x]])>len(witness):witness.append((j,x^D[x]))
+    assert len(witness)==4+flag
+print('Minimal difference-span test, phase and increment',witness)
+print('First 4 positive, last negative. Mask 3 of increment discloses mask 51 on every input.')

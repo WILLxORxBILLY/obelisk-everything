@@ -72,6 +72,8 @@
 
 **36 · Which contacts carry the crossing?** · [Marked transport, conserved sign and exact reusable records](marked/README.md) · [Report](marked/Report.pdf) · [Interactive atlas](marked/atlas/Atlas.html) · [Eleven plates](marked/atlas/Plates.pdf) · [Replay](marked/Replay.md)
 
+**37 · Which count survives?** · [Global convergence, height certificate, phase visits and fusion rigidity](process/README.md) · [Report](process/Report.pdf) · [Interactive atlas](process/atlas/Atlas.html) · [Eleven plates](process/atlas/Plates.pdf) · [Replay](process/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
