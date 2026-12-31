@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk | Three measurements</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1120px;background:#faf8f3;color:#162d3c;font:16px/1.55 system-ui}h1,h2{font:normal clamp(30px,5vw,55px)/1.14 Georgia,serif;margin:.5em 0}h2{font-size:30px}small,nav{font:bold 13px system-ui;letter-spacing:1.7px;color:#006d68}section{margin:40px 0;border-top:2px solid #172f3e}p{max-width:78ch}a{color:#006863}div,label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input{accent-color:#006d68;font:inherit;max-width:100%}button,select{border:1px solid #9caead;border-radius:5px;padding:6px 10px;background:white;color:inherit}button{cursor:pointer}output{color:#006863;font-weight:600}figure{margin:16px 0;overflow:auto}svg{background:white;display:block;width:100%;min-width:675px}footer{font-size:14px}button:hover{background:#e1f1ec}
+</style>
+<small>OBELISK &nbsp; / &nbsp; FRONTIER 02</small>
+<h1>What can a measurement recover?</h1>
+<nav><a href="#k">01 &nbsp; ENTROPY</a> &emsp; <a href="#b">02 &nbsp; BRAIDS</a> &emsp; <a href="#m">03 &nbsp; GAUGING</a></nav>
+<section id=k><h2>01 &nbsp; Ambiguity at the cut</h2>
+<p>Compare upper bounds on the gap from the Shannon expression to the circular infimum. Lower is stronger. The green curve takes the best of conditioning, one cut and the outer-density estimate. The paper’s half-period split applies only at equal entropies.</p>
+<div><label>Difference r <input id=r type=range min=0 max=3 step=.05 value=.5><output id=rv></output></label>
+<label>Deficit m <input id=u type=range min=0 max=30 step=.25 value=20><output id=uv></output></label>
+<button onclick="r.value=0;draw()">Equal inputs</button></div><figure id=entropy></figure><output id=ke aria-live=polite></output></section>
+<section id=b><h2>02 &nbsp; Return without erasure</h2>
+<p>Each crossing sends (x,y) to (Tₓy,x). The paths track strand identity. The letters are current register values. Read a one for a head different from the chosen anchor at prefixes 0, 1, 2 and 4.</p>
+<div><label>Initial state <select id=init></select></label><label>Anchor <select id=anchor><option>a</option><option>b</option><option>c</option></select></label><label>Prefix <input id=n type=range min=0 max=12 value=6><output id=nv></output></label>
+<button onclick="n.value=12;draw()">Restore</button></div><figure id=braid></figure><output id=be aria-live=polite></output></section>
+<section id=m><h2>03 &nbsp; Three lines in the signed meridian</h2>
+<p>Each row gauges a different order-two subgroup of the Klein group. Count simples in the other coset. The diagonal gives a redundant parity check. These are separate hypothetical gaugings.</p>
+<div><label><input id=p type=checkbox checked> xy³ / 2</label><label><input id=q type=checkbox> x³y / 2</label>
+<button onclick="p.checked=q.checked=true;draw()">Symmetric lift</button></div><figure id=gauge></figure><output id=ge aria-live=polite></output></section>
+<footer>Calculations run locally. Curves use floating point in nats. Swipe wide figures on small screens.</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),ink='#162d3c',green='#006e69',rust='#b04329',blue='#4455a2',fog='#e3e9e9',colors=[green,rust,blue]
+let svg
+function put(tag,attrs,t=''){
+ let x=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(let k in attrs)x.setAttribute(k,attrs[k])
+ x.textContent=t;svg.appendChild(x)
+}
+const txt=(x,y,t,z=17,c=ink,a='start',w=400)=>put('text',{x,y,'font-size':z,fill:c,'text-anchor':a,'font-weight':w},t)
+const line=(x1,y1,x2,y2,stroke=fog,width=1)=>put('line',{x1,y1,x2,y2,stroke,'stroke-width':width})
+const box=(x,y,width,height,fill)=>put('rect',{x,y,width,height,fill})
+const dot=(cx,cy,fill,r=5)=>put('circle',{cx,cy,r,fill})
+function plate(id,title,sub,h){
+ $(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="DejaVu Sans, sans-serif" viewBox="0 0 960 '+h+'"></svg>'
+ svg=$(id).firstChild;put('title',{},title);box(0,0,960,h,'white');txt(28,40,title,24,ink,'start',700);txt(28,71,sub,16);line(28,h-54,932,h-54)
+}
+function foot(id,s){txt(28,svg.viewBox.baseVal.height-22,s,15);$(id).value=s}
+const {log,log1p,exp,expm1,min,max}=Math
+function hb(t){return t<=0||t>=1?0:-t*log(t)-(1-t)*log1p(-t)}
+function calc(m,r){
+ let l=1/(1+exp(-2*r)),v=1-l,c=hb(v)/2,g=-log(l)/2
+ let b=exp(c-l*m),K=min(g,b*log(2)+v*log1p(b),m>=2?(log(2)+v)*exp(l*log(8)+v*log(2)+2*c-m):g)
+ function chord(x,w){return x===0?1:1+w*expm1(-x)/x}
+ let lo=0,hi=g
+ for(let i=0;i<60;i++){let y=(lo+hi)/2,w=m-g+y
+ if(y<hb(chord(m,w)*chord(m+r,w)/4))lo=y;else hi=y}
+ return [K,hi,min(g,log1p(4*exp(-m)))]
+}
+function entropyPlot(){
+ let r=+$('r').value,m=+$('u').value,N=r===0?3:2
+ $('rv').value=r.toFixed(2);$('uv').value=m.toFixed(2)
+ let A=calc(m,r),X=x=>105+26.4*x,Y=y=>128-24*Math.log10(y)
+ plate('entropy','Upper bounds on S − FΔ','Logarithmic scale in nats     /     r = '+r.toFixed(2)+'     /     Independent densities on a circle',591)
+ for(let i=0;i<=14;i+=2){line(105,128+24*i,897,128+24*i);txt(91,134+24*i,i?'1e−'+i:'1',15,ink,'end')}
+ for(let i=0;i<=30;i+=5)txt(X(i),490,i,16,ink,'middle')
+ txt(500,516,'Smaller deficit m  (nats)',16,ink,'middle');line(X(m),128,X(m),464,ink)
+ let vals=Array.from({length:601},(_,i)=>calc(i/20,r))
+ for(let j=N-1;j>=0;j--){
+ let d=vals.map((v,i)=>(i?' L':'M')+X(i/20)+','+Y(v[j])).join('')
+ put('path',{d,fill:'none',stroke:colors[j],'stroke-width':3,'stroke-dasharray':j===1?'7 4':'none'})
+ dot(X(m),Y(A[j]),colors[j])
+ let x=102+282*j
+ line(x,103,x+28,103,colors[j],4);txt(x+38,109,['Combined K1 + K1b','Carry (30)','Equal split (37)'][j],17,colors[j])
+ }
+ foot('ke','At m = '+m+'    ·    K1 + K1b  '+A[0].toExponential(4)+'    ·    carry  '+A[1].toExponential(4)+(N===3?'    ·    (37)  '+A[2].toExponential(4):''))
+}
+const states=['aab','aca','baa','abc','cba','cac','ccb','bcc'],word='001001001001',Q=[0,1,2,4]
+states.forEach(t=>$('init').add(new Option(t,t)))
+function path(t){
+ let reg=t.split(''),order=[0,1,2],seq=[]
+ for(let j=0;j<=12;j++){
+ seq.push([reg.join(''),order.slice()])
+ let i=+word[j];if(j===12)break
+ let [a,b]=reg.slice(i,i+2)
+ reg.splice(i,2,a===b?a:'abc'.replace(a,'').replace(b,''),a)
+ order.splice(i,2,order[i+1],order[i])
+ }return seq
+}
+function braidPlot(){
+ let t=$('init').value,a=$('anchor').value,n=+$('n').value,seq=path(t),X=i=>85+i*67,Y=j=>142+54*j
+ $('nv').value=n
+ plate('braid','Four head probes on a pure return','Positive word 001001 001001     /     Anchor '+a+'     /     Highlighted prefix '+n+'     /     Rows are live slots',612)
+ box(X(n)-23,91,46,193,'#edf2ff')
+ for(let i=0;i<=12;i++){
+ txt(X(i),112,i,16,Q.includes(i)?rust:ink,'middle',Q.includes(i)?700:400)
+ for(let j=0;j<3;j++){
+ let id=seq[i][1][j],c=i<=n?colors[id]:'#96a1aa'
+ if(i>0)line(X(i-1)+14,Y(seq[i-1][1].indexOf(id)),X(i)-14,Y(j),c,3)
+ txt(X(i),Y(j)+7,seq[i][0][j],22,c,'middle',700)
+ }}
+ txt(46,319,'Start',16);txt(221,319,'Head comparisons at 0, 1, 2, 4',16);txt(621,319,'Current',16);txt(779,319,'Compatible',16)
+ let key=x=>Q.filter(i=>i<=n).map(i=>+(path(x)[i][0][0]!==a)).join(''),count=0
+ states.forEach((x,j)=>{
+ let same=key(x)===key(t),y=346+j*26;if(same)count++
+ if(same)box(31,y-19,894,25,x===t?'#d3ebe6':'#f1f7f5')
+ txt(47,y,x);txt(630,y,path(x)[n][0]);txt(818,y,same?'yes':'–',16,same?green:ink)
+ Q.forEach((u,h)=>txt(244+75*h,y,u<=n?key(x)[h]:'·',17,ink,'middle',600))
+ })
+ foot('be',t+' → '+seq[n][0]+'     /     strand order '+seq[n][1].map(x=>x+1).join(' ')+'     /     '+count+' compatible start'+(count===1?'':'s'))
+}
+function gaugePlot(){
+ let a=+$('p').checked,b=+$('q').checked,ans=[b,a,a^b]
+ plate('gauge','Line gauges of a Klein four-group','F = '+a+' · xy³ + '+b+' · x³y     /     Phase F / 2     /     One sector per experiment',463)
+ txt(61,118,'Gauge H');txt(254,118,'Other coset');txt(479,118,'Twist bit');txt(675,118,'Simple objects')
+ ans.forEach((v,i)=>{
+ let y=180+i*93,c=v?rust:green
+ line(32,y-40,928,y-40);txt(61,y+6,['⟨x⟩','⟨y⟩','⟨x + y⟩'][i],21);txt(255,y+6,['y, x + y','x, x + y','x, y'][i],20)
+ dot(513,y,c,21);txt(513,y+7,v,20,'white','middle',700)
+ for(let j=0;j<2-v;j++)dot(710+j*65,y,c,13)
+ txt(836,y+6,2-v,19,c,'middle',700)
+ })
+ foot('ge','Response '+ans.join('  ')+'    /    The first two bits recover both coefficients. The third is their sum modulo two.')
+}
+function draw(){entropyPlot();braidPlot();gaugePlot()}
+document.addEventListener('input',draw);draw()
+</script></html>

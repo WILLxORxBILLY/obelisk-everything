@@ -1,0 +1,66 @@
+# M · A prime loop category and a detector for meridian anomalies
+
+[Report index](README.md) · [Plate](gauge.svg) · [Primary paper](https://arxiv.org/abs/2612.46733v1)
+
+## M1 · Transfer theorem, with a change of exceptional case
+
+Let $\mathcal C$ be a complex fusion 2-category in the finite semisimple sense of the references below. Assume **ordinary global dimension** of the braided fusion 1-category $B=\operatorname{End}_{\mathcal C}(\mathbf1)$ is a prime integer $p$. Then
+
+$$
+ \text{every simple object of }\mathcal C\text{ is invertible}
+ \quad\Longleftrightarrow\quad
+ B\not\simeq_{\rm br}\operatorname{Rep}(C_p).
+$$
+
+This is a written consequence of the cited classification results. Object invertibility alone says nothing about all simple 1-morphisms being invertible. No assumption of prime dimension for the entire 2-category occurs here.
+
+**Reduction.** [Meng–Schopieray–Yu, Main Theorem](https://arxiv.org/pdf/2612.46733v1#page=1) leaves a pointed category on $C_p$ or the exceptional $\mathrm{Fib}\boxtimes\mathrm{Fib}^\sigma$. In the pointed case the radical of the double braiding is trivial or everything. In the latter case the self-braiding quadratic form is a character valued in $\{\pm1\}$, hence gives ordinary representations, or super vector spaces when $p=2$. This uses the pointed braided classification in [Davydov–Nikshych, §2](https://arxiv.org/pdf/1202.0061v1). In the exceptional case no nonunit simple can be transparent. Each would generate at least one Fibonacci factor (square the mixed simple), which cannot be symmetric since symmetric complex fusion categories have integral Frobenius–Perron dimensions.
+
+* For ordinary representations, [Décoppet–Yu (DY), Theorem 3.1.3, Prop. 3.3.1](https://arxiv.org/pdf/2306.08117v2#page=15) gives a group-theoretical presentation with $H\simeq C_p$. The simple free bimodule $R=V_{[e]}$ satisfies $R^2=pR$ in direct-sum notation. An invertible object would preserve simplicity under tensoring. This argument works for any nontrivial Tannakian loop group.
+* For super vector spaces this is exactly [Johnson-Freyd–Yu, Theorem B](https://arxiv.org/pdf/2010.07950v1#page=2).
+* For nondegenerate $B$, use [Décoppet et al., Cor. 4.3 and following paragraph, printed p.41](https://arxiv.org/pdf/2411.05907v1#page=41) and Ex. 1.6. The category is $\mathrm{Mod}(B)\boxtimes 2\mathrm{Vect}_G^\pi$. It suffices to handle indecomposable finite semisimple $B$-modules. For pointed $B$, [Davydov–Nikshych, Cor. 5.2, Remark 5.3 and Prop. 5.5](https://arxiv.org/pdf/1202.0061v1#page=23) parametrizes them by subgroups with a bicharacter $\beta$ whose diagonal realizes the quadratic form. Invertibility means $\beta$ is nondegenerate. The subgroup is trivial or the whole group. In the second case $\beta\beta^t$ is nondegenerate and on a cyclic group $\beta=\beta^t$, so this suffices.
+
+**Exceptional module calculation.** On the simple objects of a module take the matrices $X,Y$ of the two self-dual generators. They are commuting symmetric nonnegative integer matrices with $X^2=I+X$ and likewise for $Y$. For diagonal entry $d$, the squared off-diagonal row norm is $1+d-d^2$. Thus $d=0,1$ and each matrix is a perfect matching plus a loop at one end of each edge by its off-diagonal equation. Indecomposability means that their union is connected.
+
+If they share an edge there are just two vertices, and commutation forces identical loops. Restricted to the first factor the module is regular. Indeed the loop-free simple has internal end unit there, so acting on it is fully faithful by rigidity and essentially surjective by the matrix. The second action then gives a tensor functor from the conjugate factor to the reverse of the first, taking its generator to the generator by the matrix. This would be an equivalence since it bijects simples. The global dimensions $(5\pm\sqrt5)/2$ disagree.
+
+Otherwise each alternating two-edge path is completed by the other order by commutation (its ends have distance two). Hence the graph is a square. At the ends of a $Y$-edge the $X$-loop values agree by the same matrix entry of $XY=YX$, and conversely. A vertex with both loops absent exists. The mixed diagonal is zero there too. Its internal end is the tensor unit, and its four translates are the four simples. Thus this module is regular. This proves M1 and shows why the exceptional *one*-category does not supply exceptional noninvertible objects here. A unitary hypothesis would already discard the exceptional category.
+
+## M2 · Resolve the actual gauging
+
+The [signed meridian](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/TwoCategoryDatum.lean#L9-L36) fixes $K=\langle s_x,s_y\rangle$, $H=\langle s_y\rangle$, $\pi=xy^3/2$, zero trivialization. The two components there count double cosets. The ungauged pointed category has loop category Vect of dimension one. After gauging it has $\operatorname{Rep}(C_2)$ and falls exactly on the negative side of M1. The [mirror](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/MirrorTwoCategory.lean#L13-L51) instead needs $\pi_s=(xy^3+x^3y)/2$ extended to $D_8$, gauging the other axis. The [nappe boundary](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/2-core-and-proofs/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/BoundaryTwoCategory.lean#L10-L25) is a third datum. Neither that group nor [Fibonacci cable overlap](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/2-core-and-proofs/20261222-repo-obelisk-v6/research/categorical-overlap/fibonacci.md#L1-L16) determines the loop category here.
+
+[DY Prop. 3.2.1, (4), pp.17–18](https://arxiv.org/pdf/2306.08117v2#page=18) gives modules over the twisted stabilizer. In the identity sector there are two simples $I,R$, from singleton and regular transitive sets. In the other Klein sector the twist is nontrivial by M3 below, so only the regular $M=V_{[g]}$ survives. This also applies to the even part of the mirror. The odd stabilizer for the mirror is trivial, leaving just $D$. By [DY Prop. 3.3.1, p.22](https://arxiv.org/pdf/2306.08117v2#page=22), $V_{[f]}V_{[g]}=\bigoplus_{k\in fHg} V_{[k]}$. Hence omitting units and writing both orders together,
+
+$$
+ R^2=2R,\quad RM=MR=2M,\quad M^2=2R,\qquad
+ RD=DR=MD=DM=2D,\quad D^2=R+M.
+$$
+
+Only the mirror uses $D$. In its square the two elements of $dHd^{-1}$ land in different even cosets. In particular the [existing wall formula](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/2-core-and-proofs/20261222-repo-obelisk-v6/THEORY.md#L2109-L2135) has $V_{[e]}\ne I$. Compare DY Ex. 4.3.4 for related prior art. These are classes of objects. The cited Lean modules encode data and hypotheses, with no formal construction of the 2-category.
+
+## M3 · Reverse direction, recover the class by counting simples
+
+**Experiment.** On $V=\mathbb F_2^n$ separately gauge each requested line $H=\langle h\rangle$. In the named component $g+H$ record 1 for **one** simple and 0 for two. Then the answers classify $H^4(BV,U(1))$ in the fixed basis. The optimal worst-case number of binary answers, allowing adaptive choice, is
+$$
+ n(n-1)+2\binom n3+\binom n4.
+$$
+
+**Cohomology.** By split integral Künneth on products of real infinite projective spaces, positive integral homology, and hence positive integral cohomology by universal coefficients, has exponent at most two. The real coefficient sequence identifies the group in question with integral degree five. Thus the integral Bockstein from mod-two degree four is onto and reduction in degree five injects. Equivalently use quartics $F$ in the polynomial cohomology ring, representing the phase $F/2$. Their kernel consists of reductions of integral degree four, precisely the image of $\mathrm{Sq}^1$ from degree three by the same argument. This kills $x_i^4,x_i^2x_j^2$ and the sum of the three choices $x_i^2x_jx_k$ on each triple. These exhaust the relations by applying the derivation $\mathrm{Sq}^1 x_i=x_i^2$ to each cubic. No Boolean simplification before differentiation.
+
+**Probe.** Restriction to a line is trivial in degree four with $U(1)$ coefficients, so gauging exists. On the triple $(h,h,h)$ compare DY (4) with its identity-sector value. Trivialization factors cancel since conjugation is trivial, and the identity sector has trivial class (the unit supplies a singleton). For a cup monomial, the four $\pi$ factors insert $g$ or $g+h$ in the four slots, inverse signs immaterial. Taking the ratio removes the constant contributions. The sign exponent is precisely
+$$
+ b(g,h)=\partial_g F(h).
+$$
+This is independent of $g\bmod H$ by Euler's degree-four formula. A normalized 3-cocycle on $C_2$ is classified by that sign. The regular transitive module always exists. A singleton exists exactly for trivial twist, uniquely since $H^2(C_2,U(1))=0$. This proves the operational reading of the derivative, independently of the trivialization. It assumes separately accessible gaugings with named components. One fixed gauging cannot supply the experiment.
+
+**Decoder.** As a function of $h$ reduce squared bits only now. A directed monomial $x_i^3x_j$ gives $g_j h_i+g_i h_i h_j$. Read it at $(g,h)=(e_j,e_i)$. Subtract these terms. On a triple, a squared index $i$ gives $h_i(g_j h_k+g_k h_j)$. The three readings with $g$ one index and $h$ the sum of the other two are the three pair sums of coefficients. Any two determine them modulo the common flip. Subtract. One analogous reading on each quartet now gives its square-free coefficient. This triangular decoder costs exactly the displayed dimension, necessary by counting transcripts. In particular along $x,y,x+y$ the meridian answers are $0,1,1$, the symmetric lift gives $1,1,0$. The first two alone suffice.
+
+Compare [J1](../01/Jia.md) and [the refinement obstruction](../01/Detector.md). This is a different readout and cohomological degree. Here the kernel is exactly coboundaries after passing to phases. It would be wrong to identify a chosen refinement or a physical gauging circuit from these counts. The insertion mechanism is classical slant product mathematics, related to dimensional reduction and loop braiding. No priority claim.
+
+## Independent reconstruction of the prime theorem
+
+* [§§1–2](https://arxiv.org/pdf/2612.46733v1#page=2). Ordinary dimension sums squared norms. Sphericalizing doubles it to $2p$ and produces opposite real integral-algebraic lifts $\pm q_X$. The center is modular. Its sign $z$ has dimension and twist $-1$. Doubled formal codegrees and induction yield twist-one $A_E$ of dimensions $p/f_E$ with multiplicities $\dim E$ on the positive monodromy side. In particular $W$ from the Perron character has $\varepsilon=p/\mathrm{FPdim}(\mathcal C)\le1$ totally positive algebraic integral and no zero S-row entries. Rationality would give 1 and pointedness by the prime FP theorem.
+* [§3](https://arxiv.org/pdf/2612.46733v1#page=3). For the field of the lifts, the matrix of conjugate rows satisfies $AA^t=pI$. Norm AM–GM gives rank $r<p$ in the nonpointed case. The modular conductor has primes 2 and $p$. Inertia at 2 would identify distinct orthogonal rows modulo a prime above 2, impossible for odd $p$. Degree $k\le r<p$ excludes wild $p$-part. Thus the field lies in the real $p$th cyclotomic field, forcing $p\ge5$. In a degree-$h$ period basis Parseval gives centered sum of squares $(p/h)\sum_{i<j}(c_i-c_j)^2$, at least $p(h-1)/h$ for irrational elements. Centering the rows bounds irrational columns by $k$, and the constant projection bounds rational columns by $(p-1)/k$. Thus $r\le(p+3)/2$.
+* [§§4–5](https://arxiv.org/pdf/2612.46733v1#page=4). On positive sign-orbit sums the normalized modular representation is integral at 2. In the 2-part the twist reduces to identity. The relations force the same for $s_2$ and make $(s_2t_2)^2$ a cube root reducing to 1, hence 1 by factoring the cubic. Thus $t_2=s_2$ commutes with $s$. The nonvanishing $W$ row forces trivial 2-twists. Higher Gauss sums leave squared mass $p^2$ and twist moments $p$ for exponents prime to $p$. Averaging over units leaves only order one and order $p$ with coefficients $1,-1/(p-1)$, bounding twist-one mass by $2p-1$. Subtracting induction multiplicities in squared norm gives $\operatorname{Tr}((\varepsilon-1)^2)\le r-1$. Period variance forces degree two, then $(t-2)^2+p(c_1-c_2)^2\le p+1$ implies $p=t^2-4N(\varepsilon)\le5$.
+* [pp.6–8](https://arxiv.org/pdf/2612.46733v1#page=6). Equality gives rank four and $\varepsilon=(3-\sqrt5)/2$. The reciprocal codegrees already sum to $3/5$, ruling out a repeated pair from a larger field. The cited rank-four calculation gives the two Fibonacci relations. Choosing lifts closing under their squares, with commuting mixed product by equal nonzero dimensions, gives a spherical section and the stated classification. The wider finiteness and norm questions of §6 are separate. M1 uses the classification as input, without re-proving its external modular or rank-four theorems.
