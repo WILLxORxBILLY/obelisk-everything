@@ -110,3 +110,14 @@ What N6 confirmed: the theorem and its proof, both inclusions (needing self-sile
 - **The theorem comparison** is an analogy (audit E-09). Only its conclusion is used, as a yardstick.
 - **Strict positivity.** No finite-rank law of readings is strictly positive on words of every length. The missing zero does not make the theorem's premise fail.
 - **Smaller points.** Unnamed ingredients, a witness at F2's minimal pair that does not apply, distances printed from a formula rather than computed, isolated items with the zero meaning, small-rank coincidences of families, the classification's status, and one letter used for two things.
+
+## Audit N9: the sweep of Open items (Dec 31)
+`N9.jsonl` holds 19 findings: 1 high, 5 medium, 13 low. All are applied in `open-questions/OPEN-SWEEP.md` and STATE.
+- **The central question.** The sweep had closed it by mistake. Whether the frame forces its own law of enactment (O22.1, the Settlement's intrinsic-origin "research program") stays open.
+- **Open parts hidden.** Open parts of items 1 and 6 were not shown.
+- **Scope.** The Redrawing Theorem's scope was overstated: it covers the full family only.
+- **The Born-rule link** is answered Free in the collection, not simply open.
+- **BRIDGE** is the deep pass's own file.
+- **Smaller points.** A note paraphrasing Billy's chat was used as a requirement, quotes were cut or used for another point, and two summaries in STATE were stale.
+
+What N9 confirmed: the quotes, the failure of the redrawing proof's key step for the adding process, the rank-4 computation (correct, standard and labelled as consistency), and no answer in the collection to the open questions. It also found that the redrawing map is the adding map plus one term (an item kept when its partner is silent).
