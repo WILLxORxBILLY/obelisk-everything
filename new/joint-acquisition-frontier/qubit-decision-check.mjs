@@ -1,0 +1,10 @@
+const rho=21/64,P=(1-1/128)*(1-2/128)*(1-4/128),weights=[(1-rho)**2,rho*(1-rho),rho*(1-rho),rho**2],s=Math.hypot(...weights.slice(1)),alpha=weights.slice(1).map(w=>w/s);
+const parity=x=>((x&1)^((x>>1)&1)),states=Array.from({length:4},(_,p)=>alpha.map((a,i)=>a*(parity((i+1)&p)?-1:1)));
+const dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0);
+for(const v of states)if(Math.abs(dot(v,v)-1)>1e-12)throw Error("not pure");
+const U=Array.from({length:4},(_,b)=>[0,1,2].map(i=>states.reduce((a,v,p)=>a+(parity(b&p)?-1:1)*v[i]/4,0)));
+for(let b=0;b<4;b++)for(let i=0;i<3;i++)if(Math.abs(U[b][i]-(b===i+1?alpha[i]:0))>1e-12)throw Error("Fourier coefficient");
+const h=m=>{let t=(1+m)/2;return t===0||t===1?0:-t*Math.log2(t)-(1-t)*Math.log2(1-t)},w=1-weights[0];
+const metrics={linear:{error:rho/(2*P),entropy:rho/P,variance:rho/P},classicalOptimal:{error:w/(4*P),entropy:.75*h(1/3)*w/P,variance:2*w/(3*P)},qubitOptimal:{error:(w-s)/(2*P),entropy:weights.slice(1).reduce((a,z,i)=>a+z*h(alpha[i]),0)/P,variance:weights.slice(1).reduce((a,z,i)=>a+z*(1-alpha[i]**2),0)/P}};
+if(!(metrics.qubitOptimal.error<metrics.classicalOptimal.error&&metrics.classicalOptimal.error<metrics.linear.error&&metrics.linear.entropy<metrics.classicalOptimal.entropy&&metrics.classicalOptimal.entropy<metrics.qubitOptimal.entropy&&metrics.linear.variance<metrics.qubitOptimal.variance))throw Error("separation");
+console.log(JSON.stringify({rho,weights,P,s,alpha,states,Fourier:U,metrics},null,2));
