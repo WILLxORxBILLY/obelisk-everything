@@ -1,3 +1,28 @@
+# Reports 23–24 · Operational closure
+
+[Download the tested ZIP](obelisk-operational-2cf9513c.zip) · [Main offline replay](offline-2cf9513c.log) · [Midpoint addendum](MIDPOINT.md) · [Addendum replay](midpoint-81e9bb42.log) · [Checksums](SHA256SUMS) · [Atlas](../operational/ATLAS.md) · [Plates](../operational/evidence/plates.pdf)
+
+[First checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f472b401b23a4d215fee4782226a3150909f0ac2) · [Frozen source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/2cf9513c127d22413fea3e0cc26b56e9357110b2) · [Scope and prerequisites](../CHECKS.md). The source package has a second, independently checked folder for the [midpoint peer update](https://github.com/WILLxORxBILLY/obelisk-everything/blob/81e9bb429b5c5b5c2dc09a4c27d2414f3c1b7487/new/relational-origin/REPORT-22.md) received after source freeze. It contains the pinned peer inputs, the new affine-width proof, replay script and its own manifest. No Git checkout is needed for either replay.
+
+```bash
+set -eo pipefail
+echo "9cdecb52277d33d76af1c3d6cddb7218df66cc05d3b4180d40c3d1e93e4c1eaa  obelisk-operational-2cf9513c.zip" | sha256sum -c -
+unzip -q obelisk-operational-2cf9513c.zip
+cd obelisk-operational
+log=$(mktemp)
+bash REPLAY.sh 2>&1 | tee "$log"
+work=$(awk '/Replaying in/ {print $3; exit}' "$log")
+bash midpoint/check.sh "$work/target/debug/obelisk-lang"
+```
+
+Open `new/observer-composition/operational/index.html` for the offline explorer. The six mathematical plates are at `new/observer-composition/operational/evidence/plates.pdf`.
+
+The saved main log trims a trailing space on line 295. The main package was extracted outside Git with a new Cargo home and frozen vendored inputs. Its original manifest verified both before and after replay. The final ZIP was extracted again, both manifests verified and the entire main tree compared byte for byte to that tested package. The extra midpoint replay used the interpreter built during the clean run. The interpreter includes the repository stand-in core since the original v8 core was absent.
+
+* The main run checked 210 printed Lean dependencies including 40 new, 399 native judgments in 31 files and every individual verdict reversal. The midpoint addendum checked two additional peer dependencies and 20 reversed native judgments. The printed dependencies count selected statements, not lines of proof. The period bound and other results identified in the atlas are written proofs.
+* All regenerated files under `operational` matched the source byte for byte except `evidence/plate-1.png`. Eight pixels at the left border of the first selection control varied by one channel level in the clean browser replay. The six-page PDF, other PNGs, self-contained HTML, code, generated tables and mathematical results matched exactly. The PDF SHA-256 is `40fc4650500c2c914cd556f19cc53edbd0adecca789a1fe766b148c16fef10de`.
+* The [source ledger](../operational/pins.tsv) and [peer heads](../operational/heads-final.tsv) define the main replay boundary. Midpoint is a separate receipt. No claim about unrelated later commits is required for these checks.
+
 # Reports 19–22 · History, exterior and actual composition
 
 [Download the tested ZIP](obelisk-history-08bf697f.zip) · [Offline replay log](offline-08bf697f.log) · [Checksums](SHA256SUMS) · [Theorem atlas](../history/ATLAS.md) · [Verification details](../CHECKS.md)
