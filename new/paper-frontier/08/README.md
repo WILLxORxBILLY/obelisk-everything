@@ -1,6 +1,6 @@
 # 08 · Mixed permanent prices under the global ceiling
 
-[Offline atlas](atlas.html) · [Full replay](verify.sh) · [32 upstream heads](upstream.txt) · [Previous result](../07/Triple.md) · [Paper index](../README.md)
+[Illustrated report](Notes.pdf) · [Print source](print.py) · [Offline atlas](atlas.html) · [Full replay](verify.sh) · [32 upstream heads](upstream.txt) · [Previous result](../07/Triple.md) · [Paper index](../README.md)
 
 Base [943a0296](https://github.com/WILLxORxBILLY/obelisk-everything/blob/943a02963d19045d702232a3f12d0c1f1533a149/new/paper-frontier/07/README.md). This checkpoint isolates the additional condition $N\le R$ from the original [Nguyen v1 §11 Q5, p.19](https://arxiv.org/pdf/2612.40351v1#page=19). The manuscript defines R in (1.4) on p.2. The [archived hashes](../06/sha256.txt) identify the exact v1 PDF and TeX archive. The recovered TeX lines 83–96 give the functional, 226–253 give its decomposition and reveal argument, and 934 states Q5. The [source analysis](../06/Nguyen.md) and [prior audit](../07/Audit.md) remain unchanged. A targeted alphaXiv search on permanent row factors and Nguyen found the source among related work. No priority claim.
 
@@ -28,3 +28,5 @@ In this directory run **bash verify.sh** with the Git objects at the recorded pi
 1. Determine a finite cutoff or a quantitative tail bound for the series. For the fixture the first remaining dimension is five. A single mark with arbitrarily many fully supported ordinary rows still survives the reduction.
 2. Determine whether every triple is priced by a three-row or a four-row test. Search only supports surviving the two reductions, retaining the one-ordinary-row exception.
 3. Classify simultaneous attainment under the ceiling. The countable compatibility tests apply to any prescribed list. The uncapped incompatibility example alone does not settle the capped case.
+
+The complete 08 replay returned exit status zero, including the vertex export and Lean grid check. With Pandoc, XeLaTeX, Liberation fonts and Inkscape installed, regenerate the illustrated edition from this directory with **python3 -I print.py /tmp/Frontier08.pdf**. PDF links use research commit cf16d237fab630ff44011073c04a4ecd760169f7.
