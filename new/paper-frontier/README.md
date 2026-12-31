@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [07, PairFold acquisition](07-walk/README.md)** · [Stationary theorem](07-walk/Acquisition.md) · [Two-atom optimum](07-walk/Delay.md) · [All fixed lattices](07-walk/Sparse.md) · [Lab](07-walk/lab.html) · [Six-bin exchange](07-walk/PEERS.md)
+**Latest · [07, PairFold acquisition](07-walk/README.md)** · [13-page PDF](07-walk/Notes.pdf) · [Stationary theorem](07-walk/Acquisition.md) · [Two-atom optimum](07-walk/Delay.md) · [All fixed lattices](07-walk/Sparse.md) · [Lab](07-walk/lab.html) · [Six-bin exchange](07-walk/PEERS.md)
 
 **[06, endpoint transfer and continuation](06/README.md)** · [13-page PDF](06/Notes.pdf) · [Joint second moment](06/Transfer.md) · [Slot filter](06/Slots.md) · [Sealed walk](06/Walk.md) · [Wilson estimator](06/Wilson.md) · [Window certificates](06/Precision.md) · [Lab](06/lab.html)
 
