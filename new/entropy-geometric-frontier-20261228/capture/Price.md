@@ -72,7 +72,7 @@ Zero at this sign and zero after all words are different demands. Even $b=0$ can
 
 ## 4. Irrational equilibrium has a different memory obstruction
 
-The same two-slot apparatus realizes the continuous optimum in distribution by an extra private setting. Put
+The same two-site apparatus realizes the continuous optimum in distribution by an extra private setting. Put
 $$
  \eta=\tfrac12(1-\sqrt{112/151}),\quad j_*=256\eta.
 $$

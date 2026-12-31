@@ -58,6 +58,8 @@
 
 **29 · The price of a receipt** · [Conditional loss and the finite equilibrium](receipt/README.md) · [Report](receipt/Report.pdf) · [Offline atlas](receipt/atlas/Atlas.html) · [Eight plates](receipt/atlas/Plates.pdf) · [Verification](receipt/Replay.md)
 
+**30 · Can the optimum act again?** · [Physical receipts, half-turn closure and signed recurrence](capture/README.md) · [Report](capture/Report.pdf) · [Offline atlas](capture/atlas/Atlas.html) · [Eight plates](capture/atlas/Plates.pdf) · [Verification](capture/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
