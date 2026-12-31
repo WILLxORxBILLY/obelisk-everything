@@ -1,4 +1,4 @@
-874 theorems
+880 theorems
 A_mod4 <- [code_facts, hb_lt]
 Bd_alternating <- [xs_xor]
 Bd_eval <- []
@@ -320,6 +320,12 @@ ResetLifetime.nodup_map_on <- []
 SignedComm.comm_is_interaction <- [sdot_comm, sdot_xor_left, sdot_xor_right, xs_zero]
 SignedComm.commute <- []
 SignedComm.f9_product <- []
+SmallRules.conflict_false <- []
+SmallRules.facts4 <- []
+SmallRules.facts5 <- []
+SmallRules.no_merge_of <- []
+SmallRules.no_merge_refuted <- [SmallRules.conflict_false]
+SmallRules.no_merge_small <- [SmallRules.facts4, SmallRules.facts5, SmallRules.no_merge_refuted]
 Types.app_inj <- [Types.swapN_inj]
 Types.bit_fusion_is_xor <- []
 Types.pattern_is_invariant <- [Types.swapN_inj]
