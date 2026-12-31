@@ -2735,6 +2735,22 @@ Section 22b proved one case by hand and the other by the exact solver. Both are 
 - So all three forced lengths that sections 21 and 22 found at p = 7 beyond 2a's (27, 32, 64)
   now have written proofs. Those of 32 and 64 have their exhaustive part in Lean.
 
+## 30. p = 5: the collision side of the classification in Lean (`lean/B16FiveFinal.lean`)
+
+- Section 2b classified p = 5: four means force the length exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11
+  and 16.
+- Collision side, now a Lean theorem (`collision`): every other length that 5 does not divide has
+  a collision. The proof uses:
+  - the four base pairs of 2b (lengths 12, 13, 14, 21, one per class mod 5), each kernel-checked;
+  - the join lemma, with copies of the short list.
+- Forced side:
+  - lengths below 10: written proof (section 1);
+  - 11: written proof (the parity theorem, 2a);
+  - 16: two independent computer proofs, the exact 2-adic test at level 7 (2b) and the central
+    2-adic test (21d).
+- So p = 5 is complete, with its collision half kernel-checked. p = 7 has the same structure,
+  except for its 8 open lengths.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
