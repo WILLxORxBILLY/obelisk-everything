@@ -70,6 +70,9 @@ report "checks/Quiet.lean, Audit39.lean (imports Quiet, SameAndOther, Turn), Lin
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/OwnWays.olean" OwnWays.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean NoneToSpare.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/NoneToSpare.lean (imports OwnWays)" $rc "see output"
+out=$(cd "$FW/checks" && lean -o "$WORK/olean37/OwnWays.olean" OwnWays.lean 2>&1 && lean -o "$WORK/olean37/Worlds.olean" Worlds.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit42.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/Worlds.lean, Audit42.lean (imports Worlds, OwnWays)" $rc "see output"
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Many.olean" Many.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit41.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Many.lean, Audit41.lean (imports Many)" $rc "see output"
