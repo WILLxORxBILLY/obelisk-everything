@@ -39,15 +39,16 @@ function txt(x,y,z,c=ink,a='middle',sz=15){return '<text x="'+x+'" y="'+y+'" fon
 function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
 function chart(rows,idx,mx){return svg(rows.length*34+8,rows.map(([l,x],i)=>txt(8,23+34*i,l,ink,'start')+line(120,18+34*i,461,18+34*i,'#e4ebea',12)+line(120,18+34*i,120+341*x/mx,18+34*i,i===idx?rust:teal,12)+txt(532,23+34*i,x,ink,'end')).join(''))}
 function setup(j){
- stop();tab=j;el('nav').innerHTML=['01  Return','02  Aperture','03  Echo','04  Reuse','05  Reference','06  Collision'].map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="setup('+i+')">'+s+'</button>').join('')
+ stop();tab=j;el('nav').innerHTML=['01  Return','02  Aperture','03  Echo','04  Reuse','05  Reference','06  Collision','07  Boundary'].map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="setup('+i+')">'+s+'</button>').join('')
  el('ct').innerHTML='<div class="bar">'+[
  options('k','Reads',R(6).map(i=>1+i),3)+options('m','Borrow',R(4),2)+options('w','Word',R(16).map(i=>bin(i,4)),10)+options('err','Return port',['Stable','Flip first reread']),
  options('h','Original',D.cohort.map(x=>(x.frame?'U':'E')+x.mask),2)+options('q','Forward',['W then V','Z directly'])+options('s','After call one',['Same resident',...D.cohort.map(x=>(x.frame?'U':'E')+x.mask)]),
  options('u','Actual bank',['E','U'],1)+options('copy','Served by',['Original','Equal copy','Other bank']),
  options('d','Candidate',D.panel.rows.map(x=>x[0]),D.panel.rows.findIndex(x=>x[0]===42))+options('p','Panel',['Frame or reject','Adaptive identity','Fixed identity','Pinned five + four']),
  '<label>Worst error ε <input type="range" min="0" max="40" value="0" id="err"></label>'+options('g','Exact example',['Deterministic log','Two dimensions','Three dimensions'],2),
- options('c','Rows',[4,6,8])+options('b','First question mask',R(8),1)
- ][j]+'</div>'+([0,1,2,3].includes(j)?slider([4,1,3,5][j]):'')
+ options('c','Rows',[4,6,8])+options('b','First question mask',R(8),1),
+ options('choice','Candidate',D.panel.rows.map(x=>x[0]),D.panel.rows.findIndex(x=>x[0]===42))+options('wire','Delivery',['Separate','Local XOR'])
+ ][j]+'</div>'+([0,1,2,3,6].includes(j)?slider([4,1,3,5,0,0,5][j]):'')
  el('ct').oninput=e=>{
  stop()
  if(e.target.id==='k'){let k=n('k')+1;el('m').innerHTML=R(k).map(v=>'<option>'+v+'</option>').join('');el('w').innerHTML=R(1<<k).map(v=>'<option value="'+v+'">'+bin(v,k)+'</option>').join('');el('t').value=k}
@@ -55,7 +56,7 @@ function setup(j){
  draw()}
  draw()
 }
-function draw(){el('body').innerHTML=[memory,cut,echo,reuse,fid,collision][tab]()}
+function draw(){el('body').innerHTML=[memory,cut,echo,reuse,fid,collision,boundary][tab]()}
 function memory(){
  let k=n('k')+1,m=n('m'),s=D.service.find(r=>r.k===k&&r.m===m),w=s.paths[n('w')],t=tick(2*k),i=Math.min(t,2*k-t),u=w.forward[Math.min(t,k)],bad=false,flag=0,a='',reads=0,charge=''
  for(let j=0;j<t-k;j++){
@@ -171,6 +172,28 @@ function collision(){
  '<p>The exterior vectors XOR to zero, while the target column has odd parity. Removing any one row restores one affine read.</p>'+
  '<p><b>Two-read policy</b> · Ask mask 1. A zero ends the search. For a one ask mask 2. Only row 0 gives (1,0).</p>'+
  '<p>Actual resident access and parity wiring are assumptions. The formal inverse labels used to settle the collision supply no reverse command.</p>')
+}
+function boundary(){
+ let d=D.panel.rows[n('choice')][0],joined=n('wire'),plans=D.seam.panels
+ function route(plan){
+   let a=[''],w=''
+   while('ask' in plan.nodes[w]){
+    w+=par(plan.nodes[w].ask&d);a.push(w)
+   }
+   return a
+ }
+ let p=plans[joined],a=route(p),k=a.length-1,t=tick(2*k),j=Math.min(t,2*k-t),w=a[j],z=p.nodes[w],u=p.order.indexOf(w),ok=D.seam.valid.includes(d)
+ let A=title('07 / '+(t>k?'undo':'forward')+' · '+d,'Which bit crossed?')+
+ table(['Age','Point','Normalized mask','Reply','Left'],a.map((name,i)=>[i,p.order.indexOf(name),i?(p.nodes[a[i-1]].ask===63?'1 ⊕ 62':p.nodes[a[i-1]].ask):'·',i?name.at(-1):'·',p.nodes[name].rows.length]),(i,h)=>i===j?'hot':'')+
+ note((t>k?'Reversed to ':'At ')+'point <b id="addr">'+u+'</b> · '+(z.ask?'ask '+z.ask:'stop · '+z.stop)+'. '+(j?'Previous reply '+w.at(-1)+' selects the inverse.':'No undo due.'))+
+ '<p>Path preview from the checked permutations. Each mask denotes the linear part of a scalar cubic read. The combined mask 63 needs two source evaluations and a clean local XOR before delivery.</p>'
+ let B=title('Who still fits?','Receiver fibre')+chips(z.rows,i=>z.rows[i]===d?'mark':D.seam.false.includes(z.rows[i])?'lit':'')+
+ '<p>Dark marks the selected candidate. Other false candidates are red. Follow 42 and switch the boundary at age five.</p>'+
+ stats([p.order.length,'total points'],[p.score,'log score'])+
+ '<p>Uniform matched reference on the 52 labels. Squared overlap counts everything in the chronological log. Any extra unreversed work can reduce this score.</p>'
+ return grid(A,B)+grid(...plans.map((r,h)=>title(h?'XOR before delivery':'Two separate deliveries',h?'One rejection leaf':'Two rejection leaves')+
+ chart(Object.entries(r.nodes).filter(([w,e])=>e.stop==='reject').map(([w,e])=>[w,e.rows.length]),h===joined&&!ok?Object.keys(r.nodes).filter(w=>r.nodes[w].stop==='reject').indexOf(a.at(-1)):-1,20)+
+ '<p>Bar lengths count false candidates with each terminal word.</p>'))
 }
 setup(0)
 </script></html>

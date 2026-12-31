@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     p.set_content(s)
     for width in [1120,390]:
         p.set_viewport_size(dict(width=width,height=930))
-        for j in range(6):
+        for j in range(7):
             p.evaluate('setup('+str(j)+')')
             p.screenshot(path=str(Path(sys.argv[1],f'v{width}-{j}.png')),full_page=True)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -55,7 +55,16 @@ with sync_playwright() as pw:
             if(el('body').textContent.includes('and -1'))return false
           }
         }
+        setup(6)
+        for(let i=0;i<52;i++)for(let j=0;j<2;j++){
+          el('choice').value=i;el('wire').value=j;draw()
+          let end=+el('t').max
+          for(let t=0;t<=end;t++){
+            el('t').value=t;draw()
+            if(!el('addr')||t===end&&+el('addr').textContent!==0)return false
+          }
+        }
         return true}""")
     assert not errors,errors
-    print('Offline atlas checked on desktop and phone. Six experiments, every panel route, every illustrated frontier, 41 errors and all 168 parity masks.')
+    print('Offline atlas checked on desktop and phone. Seven experiments, 104 chronological boundary paths, every panel route, every illustrated frontier, 41 errors and all 168 parity masks.')
     b.close()

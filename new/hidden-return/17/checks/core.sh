@@ -8,7 +8,7 @@ cmp "$1/reuse.json" source/reuse-checks.json
 lean -j1 -DwarningAsError=true source/Joint.lean >checks/peer.log
 echo 'Pinned packet outputs byte-identical and Joint checked'
 for m in Borrow Policy;do lean -j1 -DwarningAsError=true proof/$m.lean >proof/$m.log;done
-test "$(cat proof/*.log |grep -c axioms)" = 15
+test "$(cat proof/Borrow.log proof/Policy.log |grep -c axioms)" = 15
 echo 'Lean checked 15 new lemmas'
 for f in closure budget turns service panel native_controls checks/audit;do python3 "$f.py";done
 rustc -D warnings -C overflow-checks=yes -O checks/audit.rs -o "$1/rust17"
