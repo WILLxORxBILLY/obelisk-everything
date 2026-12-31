@@ -139,6 +139,9 @@ report "checks/lincoln/past/one_mark.py" $rc "$(echo "$out" | tail -1)"
 out=$(python3 -I "$FW/checks/lincoln/whole.py" 2>&1); rc=$?
 [ $rc = 0 ] && [ "$out" != "$(cat "$FW/checks/lincoln/whole.log")" ] && rc=1
 report "checks/lincoln/whole.py" $rc "$(echo "$out" | tail -1)"
+out=$(python3 -I "$FW/checks/lincoln/dry.py" 2>&1); rc=$?
+[ "$out" = "$(cat "$FW/checks/lincoln/dry.log")" ] || rc=1
+report "checks/lincoln/dry.py (round 46: own step, one act left out, stops after 3, 49 or 77 acts)" $rc "$(echo "$out" | tail -1)"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
