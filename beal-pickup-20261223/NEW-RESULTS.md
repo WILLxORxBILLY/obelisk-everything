@@ -3125,8 +3125,8 @@ s >= k^2 + k = 42; read exactly this pass). Scaling A by t makes the targets lar
   - 7·(0,2,2,4,5,5,6) (the length-31 short list): INFEASIBLE mod 2^7;
   - 7·(0,0,1,1,2,3,4) and 7·(0,1,1,2,3,3,4): pass mod 2^7, undecided mod 3^4;
   - five more short lists of known collisions: undecided at 2^7 or 3^4 within the time given.
-  - The binomial-basis search for 7·(0,0,1,1,2,3,4) was undecided mod 3^4, 3^5, 3^7 and 2^9
-    (240 s each).
+  - The binomial-basis search for 7·(0,0,1,1,2,3,4) was undecided mod 3^4, 3^5, 3^7, 2^9, 2^12
+    and 2^15 (240 s each).
   - So local solubility at 2 and 3 depends strongly on A. Section 26b's "all 120 pass" was tested
     only mod 2^6 and 3^3.
 - **The p-adic join** (an integer partner of length m1 plus a p-adic piece of length 47 - m1) found
