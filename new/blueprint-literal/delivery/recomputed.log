@@ -1,0 +1,29 @@
+cargo 1.90.0 (840b83a10 2025-07-30)
+rustc 1.90.0 (1159e78c4 2025-09-14)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running `/workspace/scratch/dec21-literal/target/release/literal11 /tmp/tmpnev_znu8`
+Rust charts, 1,140,671 circuit comparisons, 19 physical schedules, twelve source files passed
+Kernel proofs and dependency reports matched
+native/Load.obl 39 lanes, 91 products, 142 XORs, 69 taps
+native/Join.obl 34 lanes, 10896 products, 28574 XORs, 69 taps
+native/Split.obl 59 lanes, 9037 products, 33637 XORs, 137 taps
+native/Open.obl 59 lanes, 2383 products, 6353 XORs, 23 taps
+native/StrideLoad.obl 1 lanes, 140 products, 291 XORs, 69 taps
+native/StrideJoin.obl 1 lanes, 7207 products, 17906 XORs, 69 taps
+native/StrideSplit.obl 1 lanes, 5307 products, 20539 XORs, 137 taps
+native/StrideOpen.obl 1 lanes, 1950 products, 3910 XORs, 23 taps
+native/WideLoad.obl 1 lanes, 30 products, 29 XORs, 70 taps
+native/WideJoin.obl 1 lanes, 5123 products, 12975 XORs, 70 taps
+native/WideSplit.obl 1 lanes, 4106 products, 17619 XORs, 139 taps
+native/WideOpen.obl 1 lanes, 953 products, 1574 XORs, 23 taps
+calls 25 lanes 199 restored 24 edges across eight roots, corrupted tap rejected
+All named matrix cells through ten and the 111, 114, 141, rectangle and two-junction controls passed
+Atlas and four embedded SVG plates reproduce exactly.
+Browser passed 1844 packet comparisons, 4096 loads, six F18 words, control checks and 8 viewport widths.
+Route and cost ledgers reproduced, including all six interval optima
+All twelve single files regenerated and compared
+201 native chunk receipts independently matched, including full rail images
+PASS receipt replay without interpreter and recomputed schedules
