@@ -3159,6 +3159,26 @@ s >= k^2 + k = 42; read exactly this pass). Scaling A by t makes the targets lar
   like X^26·J·S/47!, which reaches 1 only around X = 150 to 300. The complete searches stopped
   at entries of 49, which would explain why they found nothing.
 
+**39f. A p-adic solver for the certificate: built, not yet strong enough** (`b16_padic_z3.py`,
+`b16_padic_lattice.py`, `b16_padic_solver.py`; tested this pass).
+- **Bit-level (z3).** The whole system (47 entries, six power sums mod 2^E) as bit-vectors. It
+  found a solution for 7·(0,0,1,1,2,3,4) mod 2^7 in 12 s, and timed out at 2^10 (300 s). Plain bit
+  arithmetic does not scale to the 2^25 Hensel needs.
+- **Lattice plus CP-SAT on value counts.** Lattice reduction gives a particular solution and a
+  short kernel. It fails even on the case z3 solved: a count vector with 41 entries spread over
+  about 100 values is not short in the lattice sense.
+- **Residue tree** (`b16_padic_solver.py`).
+  - Split by residue mod p. Each class's moments solve an exact linear system over Z/p^N (its
+    Smith-form solver passed 300 random tests), with every solvable count vector enumerated.
+  - It solves random solvable instances at low precision (3 of 6 at p = 3 mod 3^4), not above.
+  - The reason, found by instrumenting it: after the parent's solve, each child's targets must
+    themselves satisfy Fermat-type congruences (at p = 2 all the sums of powers must share one
+    parity), and random kernel choices break these about 31 times in 32. So the tree must be
+    solved several levels at once: an integer program over the counts of the residue tree, not
+    level by level.
+- **Next step:** that joint formulation, then the certificate (mod 2^25 and 3^11, or 2^15 and 3^7
+  with the binomial lemma) for a short list that passes the low-precision screens.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
