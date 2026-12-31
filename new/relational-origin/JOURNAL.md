@@ -280,3 +280,7 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 50–51 · Binding a call with a changing route
 
 [Report 50](REPORT-50.md) replaces a silent product pulse by an always-effective root change that supplies the operand. It prices full differences, hit-only checks and exact stale windows. [Report 51](REPORT-51.md) proves the sharp conditional risk of a committed substitution and a one-dimension route saving. [Prices](evidence/pu-prices.txt) · [Lean](pulse/Pulse.lean).
+
+## 52 · Same captured operand, three distinct questions
+
+[Native audit](REPORT-52.md) connects the two root changes to 218 actual twin scalar requests, all 1,731 Blueprint logged values, Observer's changing route control and the exact rank-six OBL rejection histogram. [Native outcomes](evidence/pu-calls.txt) · [Independent counts](evidence/pu-cross.txt).
