@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Reverse the actual order · Obelisk 16</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1050px;padding:4vw 3vw;background:#f8f6ef;color:#152e42;font:16px/1.45 system-ui}h1{font:clamp(31px,5vw,54px)/1.1 Georgia;margin:14px 0}h2{font:24px Georgia;margin:0 0 14px}small,b{font:700 13px/1.4 monospace;color:#006a64}small{letter-spacing:1.4px}header{max-width:760px}nav,section{border-radius:14px;padding:20px;background:#fff;margin:16px 0 0}nav,.r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{background:#152e42;color:white}input{min-width:90px;flex:auto;accent-color:#ffc970}button,select{font:inherit;border:none;padding:9px;border-radius:6px;background:#f8f6ef;color:#152e42;cursor:pointer}button{background:#ffc970}main{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.r>*{flex:1;text-align:center;border:1px solid #d6e1e5;padding:12px 4px;border-radius:8px}strong{display:block;font:600 26px/1.48 Georgia}svg{width:100%;display:block}#row{display:flex;gap:3px}#row span{padding:9px 0;flex:auto;text-align:center;border-radius:6px;background:#ebeff1}#row .past{background:#b2e0d3}#row .last{background:#ffcc73}p{margin:12px 0}footer{font-size:14px;color:#476172;margin:14px 0}@media(max-width:700px){main{display:block}nav,section{padding:14px}.r{gap:6px}body{font-size:15px}strong{font-size:21px}}
+</style>
+<header><small>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; / &nbsp; 16</small><h1>Reverse the actual order</h1>
+<p>Change the history while keeping the same endpoint. A set of paid sites suffices for completion. To replay the last action first, the receiver needs another distinction.</p></header>
+<nav><select id=m aria-label="Installation"><option value=star>Cube · active star</option><option value=edge>Twin · active edge</option><option value=taps>PairFold · four batches</option></select>
+<label>History <select id=k></select></label><button id=go>Undo</button><button id=play>Play</button><input type=range min=0 step=1 id=t aria-label="Step"><output id=pos></output></nav>
+<section><h2>Actual commitments</h2><div id=row></div><p id=story></p></section>
+<main><section><small>01 &nbsp; LIVE PLANT</small><h2 id=banks></h2><svg id=graph viewBox="0 0 410 212" role=img aria-label="Committed and unpaid actors"></svg>
+<p id=hint></p></section>
+<section><small>02 &nbsp; PRIVATE ORDER RECORD</small><h2>What the endpoint leaves open</h2>
+<div class=r><div>Same set<strong id=num></strong></div><div>Log point<strong id=tag></strong></div><div>Undo first<strong id=undo></strong></div></div>
+<p>Possible orders of this set</p><svg id=chart viewBox="0 0 410 113" role=img aria-label="Ambiguity count over time"></svg>
+<p id=price></p></section></main>
+<footer>Green marks delivered sites. Gold marks the last one. Labels identify actors for this audit and supply no priority. The log starts symmetrically. A trusted actor and the live subset control its gate. The display counter and history picker select tests outside the receiver.</footer>
+<script>
+const data=DATA16,el=x=>document.getElementById(x),write=(k,s)=>el(k).textContent=s,mode=()=>el('m').value,obj=()=>data[mode()];
+const path=()=>obj().paths[+el('k').value];let timer;
+function init(){el('k').innerHTML=obj().paths.map((_,i)=>'<option value="'+i+'">'+(i+1)+'</option>').join('');el('t').value=el('t').max=obj().actors.length;draw()}
+function match(w,i){return w.slice(0,i).sort((x,y)=>x-y).join('/')}
+function draw(){
+ const [w,v]=path(),n=w.length,i=+el('t').value,done=w.slice(0,i),a=done.at(-1),tab=mode()==='taps',u=mode()==='star';
+ const count=v.map((_,j)=>new Set(obj().paths.filter(([b])=>match(w,j)===match(b,j)).map(([b])=>b.slice(0,j).join('/'))).size);
+ write('pos',i+' / '+n);el('row').innerHTML=w.map((x,j)=>'<span class="'+(j===i-1?'last':j<i?'past':'')+'">'+x+'</span>').join('');
+ write('story',(i?'Last commit '+a+'. ':'Empty receipt. ')+(i===n?'The same endpoint holds on all '+obj().paths.length+' histories.':(n-i)+' still due. Choose Undo to move back one committed site.'));
+ write('banks',tab?'Paid taps by fold':'Remaining '+v[i][1]+'   ·   delivered '+v[i][2]);
+ let g='',q='';
+ const pts=tab?[[121,25],[207,25],[293,25],[121,78],[207,78],[121,131],[207,131],[293,131],[121,184],[207,184]]:u?[[205,105],[58,105],[352,105],[205,28]]:[[97,95],[313,95]];
+ if(!tab)for(const [x,y] of pts.slice(1))g+='<path d="M'+pts[0].join(' ')+' L'+x+' '+y+'" stroke="#9eb5bf" stroke-width="3"/>';
+ else for(let j=0;j<4;j++)g+='<text x="7" y="'+(30+53*j)+'">Fold '+(j+1)+'</text>';
+ pts.forEach(([x,y],j)=>{let z=obj().actors[j];g+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+(a===z?'#ffcc73':done.includes(z)?'#b2e0d3':'#e9eff2')+'"/><text text-anchor="middle" x="'+x+'" y="'+(y+6)+'">'+z+'</text>'});
+ el('graph').innerHTML=g;
+ count.forEach((h,j)=>{let x=(j+.5)*410/count.length,y=85-57*Math.log2(h+1)/Math.log2(count[n]+1);q+='<rect x="'+(x-14)+'" y="'+y+'" width="28" height="'+(85-y)+'" fill="'+(j===i?'#b84625':'#006d67')+'"/><text text-anchor="middle" x="'+x+'" y="'+(y-6)+'">'+h+'</text><text fill="#536678" text-anchor="middle" x="'+x+'" y="106">'+j+'</text>'});
+ el('chart').innerHTML=q;
+ write('hint',tab?'Fold timing and occupied tap cells are visible to this log. Undo here removes a tap entry. The kernel needs a separate restoration contract.':'Both launch at 23. A committed actor toggles its mask in both banks. The drawn edges give actual comparisons of active actors.');
+ write('num',count[i]);write('tag',v[i][0]);write('undo',a??'—');
+ write('price','Bar height uses log₂(1 + orders). With a symmetric blank, exactly '+obj().n+' log points suffice across all cuts. With an external ordering convention, '+obj().paths.length+' suffice.');
+ write('go',i?'Undo':'Restart');
+}
+function step(){el('t').value=+el('t').value?+el('t').value-1:obj().actors.length;draw()}
+el('go').onclick=step;el('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(step,1100);write('play',timer?'Pause':'Play')};
+el('k').oninput=el('t').oninput=draw;el('m').oninput=init;init()
+</script></html>
