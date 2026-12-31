@@ -117,21 +117,21 @@ theorem gap_least (v f : ℝ) (hv : 0 ≤ v) : 2 * π - v * (π / 3) ≤ gap v f
     have h : (1 : ℝ) / 2 ≤ cosh f ^ 2 / 2 + sinh f ^ 2 := by rw [cosh_sq]; nlinarith [sq_nonneg (sinh f)]
     unfold arccos; linarith [monotone_arcsin h]
   unfold gap; nlinarith
-/-- **10. A net of any steps has an end.** At each shell i the demand for a is: half of (ticks × gap) before and after = v × l × (how much more the walls lean after). While the lines of the places are ticks, the lean g stays below F. So the ticks of all blocks together stay below v L F / (least gap), however many blocks there are. No step needs to be small. -/
-theorem ends (v L F m : ℝ) (hv : 0 < v) (hm : 0 < m) (d G g l : ℕ → ℝ) (hd : ∀ i, 0 < d i) (hG : ∀ i, m ≤ G i) (l0 : ∀ i, 0 < l i) (hL : ∀ i, l i ≤ L) (g0 : 0 ≤ g 0) (hF : ∀ i, g i ≤ F)
-    (demand : ∀ i, (d i * G i + d (i + 1) * G (i + 1)) / 2 = v * l i * (g (i + 1) - g i)) (n : ℕ) : ∑ i ∈ Finset.range n, (d i + d (i + 1)) / 2 ≤ v * L * F / m := by
-  have one : ∀ i, m * ((d i + d (i + 1)) / 2) ≤ v * L * (g (i + 1) - g i) := by
-    intro i
-    have a := mul_le_mul_of_nonneg_left (hG i) (hd i).le
-    have b := mul_le_mul_of_nonneg_left (hG (i + 1)) (hd (i + 1)).le
-    have p : 0 < v * l i * (g (i + 1) - g i) := by rw [← demand i]; nlinarith [mul_pos (hd i) hm, mul_pos (hd (i + 1)) hm]
-    have q : 0 < g (i + 1) - g i := (pos_iff_pos_of_mul_pos p).1 (mul_pos hv (l0 i))
-    have r : v * l i * (g (i + 1) - g i) ≤ v * L * (g (i + 1) - g i) := by have := hL i; gcongr
-    linarith [demand i]
+/-- **10. A net of any steps has an end.** Take blocks 0 to n, and the n shells between them. At each shell i the demand for a is: half of (ticks × gap) before and after = v × l × (how much more the walls lean after). While the lines of the places are ticks, the lean g stays below F. So the ticks of all blocks together stay below v L F / (least gap), and that bound does not know n. No step needs to be small. -/
+theorem ends (v L F m : ℝ) (hv : 0 < v) (hm : 0 < m) (LL : 0 < L) (d G g l : ℕ → ℝ) (n : ℕ) (hd : ∀ i ≤ n, 0 < d i) (hG : ∀ i ≤ n, m ≤ G i) (l0 : ∀ i < n, 0 < l i) (hL : ∀ i < n, l i ≤ L) (g0 : 0 ≤ g 0) (hF : g n ≤ F)
+    (demand : ∀ i < n, (d i * G i + d (i + 1) * G (i + 1)) / 2 = v * l i * (g (i + 1) - g i)) : ∑ i ∈ Finset.range n, (d i + d (i + 1)) / 2 ≤ v * L * F / m := by
+  have one : ∀ i < n, m * ((d i + d (i + 1)) / 2) ≤ v * L * (g (i + 1) - g i) := by
+    intro i hi
+    have d0 := hd i hi.le; have d1 := hd (i + 1) hi
+    have a := mul_le_mul_of_nonneg_left (hG i hi.le) d0.le
+    have b := mul_le_mul_of_nonneg_left (hG (i + 1) hi) d1.le
+    have p : 0 < v * l i * (g (i + 1) - g i) := by rw [← demand i hi]; nlinarith [mul_pos d0 hm, mul_pos d1 hm]
+    have q : 0 < g (i + 1) - g i := (pos_iff_pos_of_mul_pos p).1 (mul_pos hv (l0 i hi))
+    have r : v * l i * (g (i + 1) - g i) ≤ v * L * (g (i + 1) - g i) := by have := hL i hi; gcongr
+    linarith [demand i hi]
   have all : m * ∑ i ∈ Finset.range n, (d i + d (i + 1)) / 2 ≤ v * L * (g n - g 0) := by
-    rw [Finset.mul_sum, ← Finset.sum_range_sub, Finset.mul_sum]; exact Finset.sum_le_sum fun i _ => one i
-  have LL : 0 < L := (l0 0).trans_le (hL 0)
-  rw [le_div_iff₀ hm]; have : v * L * (g n - g 0) ≤ v * L * F := by have := hF n; gcongr; linarith
+    rw [Finset.mul_sum, ← Finset.sum_range_sub, Finset.mul_sum]; exact Finset.sum_le_sum fun i hi => one i (Finset.mem_range.1 hi)
+  rw [le_div_iff₀ hm]; have : v * L * (g n - g 0) ≤ v * L * F := by gcongr; linarith
   linarith
 /-- **11. Where there is no next shell.** If the block before has used up what is left of the lean, no next block meets the demand, whatever its size and its ticks. -/
 theorem no_next (v l F d G g d2 G2 g2 : ℝ) (hvl : 0 < v * l) (used : v * l * (F - g) ≤ d * G / 2) (h : 0 < d2 * G2) (hF : g2 ≤ F) : (d * G + d2 * G2) / 2 ≠ v * l * (g2 - g) := by
