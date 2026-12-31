@@ -11,3 +11,5 @@ python3 pairs.py
 python3 predict.py
 python3 calibrate.py
 python3 support.py
+python3 mixed.py
+python3 four.py

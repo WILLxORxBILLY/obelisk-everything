@@ -1,0 +1,28 @@
+# Signs A and B use two target slots. Both comparisons are toggled under the same actor.
+model Contact {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+w = other(u,v)
+case start = [v,v,v,v,w,w,w,w]
+case inside = [turn(u,v),turn(u,v),turn(u,v),turn(u,v),turn(u,w),turn(u,w),turn(u,w),turn(u,w)]
+case done = [turn(u,turn(u,v)),turn(u,turn(u,v)),turn(u,turn(u,v)),turn(u,turn(u,v)),turn(u,turn(u,w)),turn(u,turn(u,w)),turn(u,turn(u,w)),turn(u,turn(u,w))]
+read a = compare(v,start)
+read mid = compare(v,inside)
+read endbit = compare(v,done)
+read c = [0,0,1,1,0,0,1,1]
+read b = [0,1,0,1,0,1,0,1]
+read zero = other(a,a)
+read one = other(mid,a)
+read second = other(b,one)
+read parity = other(a,other(c,b))
+read live = other(mid,other(c,second))
+prove force(zero,0,one,1)
+prove force(zero,0,other(a,endbit),0)
+prove force(zero,0,other(parity,live),0)
+prove force(zero,0,other(b,other(second,one)),0)
+refute covers([a,c],parity)
+refute covers([a,b],parity)
+refute covers([b,c],parity)
+prove covers([a,b,c],parity)
+prove covers([a,other(b,c)],parity)
