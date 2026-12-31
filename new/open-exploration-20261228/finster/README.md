@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 17 · One population, joint constraints and exact price](matching/README.md) · [Atlas](matching/atlas/Matching.html) · [Replay](matching/Replay.md)
+
 [Bundle 16 · Reuse and one common population](assembly/README.md) · [Atlas](assembly/atlas/Assembly.html) · [Replay](assembly/Replay.md)
 
 [Bundle 15 · joint price, support and a one-probe criterion](population/README.md) · [Atlas](population/atlas/Population.html) · [Replay](population/Replay.md)

@@ -496,3 +496,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 114 · One panel for every supported price
 
 [Report 97](finster/assembly/dual/README.md) proves a stationary completion dual and the minimal five-sector failure of scalar tests with polygon closure. [Report 99](finster/assembly/global/README.md) preserves exact supported rows in a sparse law and obstructs the old test through four times ten to the power 514. [Report 100](finster/assembly/panel/README.md) extends the compression to all cross cells with a sharp general Gram selection bound. Neither sign at the lower crossing has been certified.
+
+## 115 · Joint constraints on actual comparisons
+
+[Reports 101–103](finster/matching/README.md) combine checkpoint 10 of Review Symmetry and Entropy Papers with the demicube encoding. One compulsory bridge changes the constrained price by 5/8. Thirty simultaneous real prices separate compact shapes up to a harmless sign. The unrestricted sign has an equivalent linear test on every finite actual list. A minimal defeat would carry an inverse coupling realizable by random perfect matchings. Its independent price must still use the product of the margins.
+
+## 116 · Cost of the joint correction
+
+[Reports 104–106](finster/matching/README.md) prove a sharp graph ceiling and recover the full mixed price on the common W and D table by one additional mass. An exact price dual extends to compact laws by approximation. Even one rotating word spectrum forces unbounded negative squared radius for uniform two-sided Gram approximation at vanishing error. One-sided lower bounds and the unrestricted crossing remain open.
