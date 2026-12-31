@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • From a cell to a run</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1030px;padding:3vw 16px 60px;color:#112d40;background:#f1f3f0;font:16px/1.5 system-ui}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:12px 0}h1{font-size:clamp(30px,5vw,54px)}h2{font-size:31px}
+header>small{font:bold 12px monospace;letter-spacing:2px;color:#126f69}
+section{border-top:2px solid #17364b;margin-top:34px;padding-top:12px}p{max-width:78ch}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 0}
+label{display:grid;grid-template-columns:auto auto;column-gap:14px;font-size:14px;font-weight:600}
+input{grid-column:span 2;accent-color:#09685f;width:145px;margin:6px 0}button{padding:9px 14px;border:1px solid #08675e;border-radius:4px;background:white;color:#085d55;font:600 14px system-ui;cursor:pointer}button:hover{background:#d9efe8}
+figure{margin:0;overflow:auto}svg{display:block;width:100%;min-width:650px;background:white}
+output{color:#09685f}aside{font-size:15px;padding:12px 0}a{color:#09685f}
+</style>
+<header><small>OBELISK &nbsp; / &nbsp; RESEARCH FRONTIER &nbsp; 00</small>
+<h1>From a cell to a run</h1>
+<p>Which distinctions survive a finer record, and how much does a sequence of turns reveal? These experiments use different populations. Each control changes a stated mathematical input.</p></header>
+<section><h2>01 &nbsp; Two setpoints and the fold</h2>
+<p>Start with 269 positive, 17 negative and 8 balanced contexts of equal mass. Reveal the hidden sign in selected balanced contexts. The mean stays fixed. Each revelation removes 1/294 from the unresolved variance.</p>
+<div class="controls">
+<label>Contexts split <output id="nval"></output><input id="split" type="range" min="0" max="8" value="0"></label>
+<button id="count">Counted crossing</button><button id="port">Rational port test</button><button id="sample">Sample cell</button>
+</div>
+<div class="controls"><label>Depth d <output id="dval"></output><input type="range" id="depth" min="0" max="100" value="50"></label>
+<label>Radius r <output id="rval"></output><input type="range" id="radius" min="0" max="100" value="75"></label>
+<button onclick="save('geo')">Save vector plate</button></div>
+<figure id="geo"></figure><aside id="geometryText" aria-live="polite"></aside></section>
+<section><h2>02 &nbsp; Learning without a reset</h2>
+<p>Each start is a combination of q, a, b and c. Only adjacent vertices compare positively. Read q before and after each turn. Adjust the positive prices and stop the run at any prefix to see which starts the sensor still merges.</p>
+<div class="controls" id="prices"></div><div class="controls"><label>Turns completed <output id="kval"></output><input id="step" type="range" min="0" max="6" value="5"></label>
+<button id="units">Unit prices</button><button id="weighted">Prices 2, 3, 5</button><button onclick="save('run')">Save vector plate</button></div>
+<figure id="run"></figure><aside id="runText" aria-live="polite"></aside></section>
+<script>
+const $=id=>document.getElementById(id),ink='#13334b',teal='#097469',rust='#b34321',line='#bfd0d1',f=x=>x.toFixed(4),label=(x,y,str,size=16,color=ink,anchor='start',weight=400)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+str+'</text>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',
+ln=(x,y,X,Y,c=ink,w=1,dash='')=>'<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+plate=(id,h,title,content)=>{$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 960 '+h+'" font-family="Arial, sans-serif">'+rect(0,0,960,h,'white')+label(36,40,title,23,ink,'start',700)+ln(36,60,924,60,line)+content+'</svg>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+let mode='count'
+function geo(){
+ let n=+$('split').value,d=+$('depth').value/100,r=+$('radius').value/100
+ if(mode==='count'){d=6/7;r=Math.sqrt(d*d+(8-n)/294);$('depth').value=Math.round(d*100);$('radius').value=Math.round(r*100)}
+ const u=mode==='count'?(8-n)/294:r*r-d*d,s=Math.sqrt(u),h=1-d,delta=64*u-3*r**4
+ $('nval').value=mode==='count'?n+' / 8':'off';$('dval').value=f(d);$('rval').value=f(r)
+ let a=label(70,94,'A    Meridian of the original cell',19,teal,'start',700)+label(540,94,'B    Folded half-ball section',19,teal,'start',700)
+ const w=306,y=436,X=83,Y=550
+ a+='<path d="M83 130 H389 V436 Z" fill="#e2f2ed"/><path d="M550 436 V130 A306 306 0 0 1 856 436 Z" fill="#e2f2ed"/>'
+ for(let x of [X,Y]){
+ for(let j=0;j<=4;j++){let l=w*j/4,t=['0','¼','½','¾','1'][j];a+=ln(x+l,y,x+l,y-w,line,.8)+ln(x,y-l,x+w,y-l,line,.8)+label(x+l,y+23,t,15,ink,'middle')+label(x-11,y-l+5,t,15,ink,'end')}
+ a+=ln(x,y,x+w+10,y)+ln(x,y,x,y-w-6)
+ }
+ a+=ln(X,y-w,X+w,y,teal,2)+label(130,349,'Interior',16)+label(270,174,'Exterior',16)+label(417,441,'r',18)+label(62,117,'h',18)
+ a+='<path d="M550 130 A306 306 0 0 1 856 436" fill="none" stroke="'+teal+'" stroke-width="2"/>'
+ a+=label(883,441,'s',18)+label(531,117,'d',18)
+ const x=X+w*r,b=y-w*h,j=X+w*d,z=y-w*(1-r),l=Y+w*s,m=y-w*d
+ a+=ln(j,b,x,b,rust,3)+ln(x,b,x,z,rust,3)+dot(j,b,mode==='count'?2.3:5,teal)+dot(x,z,mode==='count'?2.3:5,teal)+dot(x,b,mode==='count'?2.2:3,rust)
+ a+=ln(Y,y,l,m,ink,2)+ln(Y,m,l,m,rust,3)+ln(l,m,l,y,ink,1,'4 5')+dot(l,m,5,rust)
+ a+=label(82,499,'Feet   (d, 1 − d)   and   (r, 1 − r)',17)+label(550,499,'s² = r² − d² = '+f(u),17)
+ a+=rect(36,526,888,80,'#f0f5f5')
+ ;[['DEPTH   d',f(d)],['RADIUS   r',f(r)],['ARM   r − d',f(r-d)],['64 U − 3 r⁴',Math.abs(delta)<1e-9?'0':f(delta)]].forEach(([k,v],i)=>a+=label(58+222*i,552,k,14,ink)+label(58+222*i,584,v,24,teal,'start',700))
+ a+=label(36,638,mode==='count'?'294 contexts   /   '+n+' balanced contexts split   /   U = '+(8-n)+'/294':'Geometric inputs only   /   No law on observations assumed',16)
+ plate('geo',662,'01     Setpoints, variance and the counted crossing',a)
+ $('geometryText').textContent=(mode==='count'?(n===0?'Exact crossing at d = 6/7 and r² = 16/21.':'The crossing is lost. Each split preserves the global mean but changes its conditional means.'):d===0?'The top is a limiting slice. Only its center is A.':r===d?'The feet coincide on Γ₀.':r===1&&d===.5?'Take (x,z) = (1,0). The remainder has determinant −3/16. Two real ports exist, but 3/16 has no rational square root.':'The teal feet lie on Γ₀. The orange point is the cell.')+' The section on the right keeps a single meridian.'
+}
+$('split').oninput=()=>{mode='count';geo()}
+$('count').onclick=()=>{$('split').value=0;mode='count';geo()}
+function manual(d,r){mode='cell';$('depth').value=d;$('radius').value=r;geo()}
+$('depth').oninput=()=>manual(+$('depth').value,Math.max(+$('depth').value,+$('radius').value))
+$('radius').oninput=()=>manual(Math.min(+$('depth').value,+$('radius').value),+$('radius').value)
+$('port').onclick=()=>manual(50,100);$('sample').onclick=()=>manual(50,75)
+const word=[1,2,1,3,2,1],names='qabc'
+for(let i=1;i<4;i++) $('prices').innerHTML+='<label>Price of '+names[i]+' <output id="v'+i+'"></output><input type="range" id="p'+i+'" min="1" max="9" value="'+[0,2,3,5][i]+'"></label>'
+function run(){
+ const k=+$('step').value,c=[0,...[1,2,3].map(i=>+$('p'+i).value)],d=c.map((_,i)=>c.slice(0,i+1).reduce((s,v)=>s+v,0)),cost=word.slice(0,k).reduce((s,i)=>s+c[i],0)
+ $('kval').value=k+' / 6';for(let i=1;i<=3;i++)$('v'+i).value=c[i]
+ const rows=Array.from({length:16},(_,x)=>{let s=x>>1&1;let row=''+s
+ for(let i of word){if(((x>>(i-1))^(x>>(i+1)))&1)x^=1<<i;row+=x>>1&1}return row})
+ const prefixes=rows.map(r=>r.slice(0,k+1)), classes=[...new Set(prefixes)]
+ let a=label(42,103,'A    Incidence and route prices',18,teal,'start',700)+label(454,103,'B    Sensor readings by initial profile',18,teal,'start',700)
+ for(let i=0;i<4;i++){
+ let x=72+96*i;if(i<3)a+=ln(x,167,x+96,167,ink,2)
+ a+=dot(x,167,21,i?ink:teal)+label(x,173,names[i],20,'white','middle',700)+label(x,216,'d = '+d[i],15,ink,'middle')}
+ a+=label(42,262,'Chronological word',17,ink,'start',700)
+ word.forEach((p,i)=>a+=rect(42+56*i,282,49,46,i<k?teal:'#e2e9eb')+label(66+56*i,312,names[p],21,i<k?'white':ink,'middle'))
+ a+=label(42,375,'Cost so far',16)+label(375,375,cost+' / '+d.reduce((s,v)=>s+v),21,ink,'end',700)
+ a+=label(42,418,'Attained transcripts',16)+label(375,418,classes.length+' / 16',21,ink,'end',700)
+ a+=ln(42,442,375,442,line)+label(42,485,'Minimum complete cost',17)+label(42,528,'3 × '+c[1]+' + 2 × '+c[2]+' + '+c[3]+' = '+d.reduce((s,v)=>s+v),25,teal,'start',700)
+ a+=label(42,572,'A row is one uninterrupted run.',15)+label(42,597,'The display reads B(q, x) after each turn.',15)
+ a+=label(465,144,'Start',15)+label(887,144,'Class',15)
+ for(let j=0;j<7;j++)a+=label(551+j*47,144,j?names[word[j-1]]:'∅',17,j<=k?ink:'#667c88','middle')
+ rows.forEach((r,i)=>{
+ let y=154+i*29,name=[...names].filter((_,j)=>i>>j&1).join('+')||'0'
+ let idx=classes.indexOf(prefixes[i])
+ a+=label(450,y+19,name,14,ink)+label(904,y+19,idx+1,15,prefixes[i]===prefixes[0]?rust:ink,'middle',700)
+ for(let j=0;j<7;j++)a+=rect(530+47*j,y,42,25,j>k?'#f1f3f3':r[j]==='1'?teal:'#dbece7')+label(551+47*j,y+18,r[j],15,j>k?'#72808a':r[j]==='1'?'white':ink,'middle')
+ })
+ a+=ln(575+k*47,151,575+k*47,618,rust,2)+label(42,653,'Gray columns are future readings. Class numbers use only the completed prefix.',16)
+ plate('run',682,'02     A single target under priced F18 turns',a)
+ $('runText').textContent=k===6?'All 16 inputs are distinguishable. Read columns 0, 1, 3 and 6, then take consecutive differences to decode the other three comparisons.':'Inputs still tied with zero include q + b. The vertical rule marks the last available reading.'
+ return rows
+}
+$('prices').oninput=run;$('step').oninput=run
+function setPrices(p){p.forEach((v,i)=>$('p'+(i+1)).value=v);run()}
+$('units').onclick=()=>setPrices([1,1,1]);$('weighted').onclick=()=>setPrices([2,3,5])
+geo();run()
+</script></html>
