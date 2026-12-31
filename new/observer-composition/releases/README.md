@@ -1,3 +1,30 @@
+# Reports 27–29 · One junction through native execution
+
+[Download the checked ZIP](obelisk-junction-1edffc4a.zip) · [Clean replay](offline-1edffc4a.log) · [Checksums](SHA256SUMS) · [Proof and program guide](../junction/ATLAS.md) · [Explorer](../junction/index.html) · [Static plates](../junction/evidence/plates.pdf)
+
+[First native pop and proof](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d7f8450c42002bd95e392bfccb9df32a08dd70ba) · [Explorer checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d72a020520fabbb8f72c62eb91411af0194d2c06) · [Frozen source including the sharp three-value executor](https://github.com/WILLxORxBILLY/obelisk-everything/commit/1edffc4abe72ca59a029131a7ca15bc56249b799) · [Versions](../CHECKS.md) · [Peer inputs](../junction/pins.tsv)
+
+```bash
+set -eo pipefail
+echo "55b2f9d7bf099b1d767de47658f1b0807c1b97fa7ffa3339dc297d3a532a737a  obelisk-junction-1edffc4a.zip" | sha256sum -c -
+unzip -q obelisk-junction-1edffc4a.zip
+cd obelisk-junction
+bash REPLAY.sh
+sha256sum --check --quiet MANIFEST.sha256
+```
+
+The ZIP contains 1,908 manifest entries. In a fresh directory without a repository, the clean rebuild used an empty Cargo cache, vendored dependencies, the pinned Rust evaluator and the repository replacement core. The test runs all 158 Lean dependency checks, all 181 separately reversed native judgments and the two complete scheduled pops. They return 4 and 1 respectively. The host reads the four-probe rail signatures between interpreter files. The charged schedules have 4,664,022 and 2,399,462 issued turns. The test harness adds 42 and 25 fixture setup turns. These runs measure the declared model. The design must still provide installed inputs and blanks, a command interface, a route and a source of ordered calls.
+
+## Independent check of the frozen deliverable
+
+This [additional symbolic auditor](audit-1edffc4a.py) is a release receipt alongside the frozen ZIP. It uses only Python's standard library and the unzipped files. Run `python3 -B audit-1edffc4a.py obelisk-junction` from the directory holding both. [Recorded output](audit-1edffc4a.log).
+
+The auditor decodes all 182,965 instructions of the three-value exchange from the exported HTML. It independently checks each template against the literal turn formula, evaluates the archived source on symbolic inputs and checks the two oracle passes and the transfer separately. All fresh assignments start on blank rails and all inverse assignments start on their exact required images. The first pass preserves its inputs and XORs validity into a symbolic old status. The second toggles an independent arbitrary prior bank. Only the final transfer assumes that the first bank has cleared. A control redirected to the wrong live source fails the check. This verifies the compiled program through the two-bank identity of [28 §2](../REPORT-28.md). The meaning of the input network, including the inverse law needed for destructive reuse, still requires [the peer recurrence and codec proof](../collapse/peer/scan/PROOF.md).
+
+[Latest check of Claude's comparison contract](https://github.com/WILLxORxBILLY/obelisk-everything/blob/68739ba95f79e0ea0c135c5d6e74499ff10b2d11/deep-pass-20261222/open-questions/CONTRACTS.md) matched the [pinned bytes](../junction/peer/Contracts.md). [Blueprint's delivery](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a93647c078e4406953ddc13e5c281759edb23423/new/blueprint-tree/delivery) adds an independent cold-join audit. The gate files are unchanged. The 69-bit pointed join and the 68-bit literal restriction have different permitted operations. The latter has an arithmetic codec and controls, with no whole native lowering claimed here.
+
+The immutable export passed its full manifest before and after replay. All 135 files under `junction/` matched the fresh working copy byte for byte, including both native run receipts, all ledgers, the HTML, the PDF and every plate raster.
+
 # Reports 25–26 · When closure builds a register
 
 [Download ZIP](obelisk-closure-0b402741.zip) · [Clean replay](offline-0b402741.log) · [Checksums](SHA256SUMS) · [Compiler guide](../collapse/ATLAS.md) · [Explorer](../collapse/index.html) · [Plates](../collapse/evidence/plates.pdf)
