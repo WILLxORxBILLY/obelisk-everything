@@ -7,7 +7,7 @@ trap 'rm -rf "$d"' EXIT
 python3 --version
 lean --version
 python3 -B -c 'import sympy,numpy,flint;assert __debug__;print("SymPy",sympy.__version__,"NumPy",numpy.__version__,"python-flint",flint.__version__)'
-for f in lift/Anchor.lean compression/Threshold.lean correspondence/Prefix.lean adversary/Graeffe.lean; do
+for f in lift/Anchor.lean compression/Threshold.lean correspondence/Prefix.lean adversary/Graeffe.lean door/Door.lean; do
  t=$(dirname "$f")
  programs="check replay"
  for p in $programs; do
