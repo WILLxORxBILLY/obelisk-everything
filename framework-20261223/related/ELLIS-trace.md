@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`b96db8f5…`), after `checks/ellis/computed/fix_trace.pl` (read first) was run here on `e2ad9911…`; the result matches. It was written at Billy's "Force the trace" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_49.pl` (SHORT, to `29a80a84…`), `fix_price_18.pl` (PRICE, to `71a7767a…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`6a801fc7…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_trace_2.pl`) were run here on `e2ad9911…`; the result matches. It was written at Billy's "Force the trace" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_49.pl` (SHORT, to `29a80a84…`), `fix_price_18.pl` (PRICE, to `71a7767a…`); each result matches.
 - Lean: `checks/EllisTrace.lean` (the report's `Trace.lean`; Mathlib v4.15.0, stands alone). It is the second version (`5e0ea28f…`), made here from `ea834bde…` by `checks/ellis/computed/fix_trace_lean.pl` (read first), which adds `over_the_sky` and `only_corners` (the lag along a way, 0 to 1/18, nothing only from corner to corner). It matches the session's sha256 and compiles (exit 0, no `sorry`, 9 theorems with the helpers `behind` and `above`, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixtyfifth/` holds `O1_things_and_net.obl` and its generator `gen_trace.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/trace.lean` (read first), compiled here with `leanc -O3`, gives the report's numbers in a second: the speed table (0.9973 / 0.9993 / 1 / 0.9989 for 20 links down to 0.679 / 0.905 / 1 / 0.866 for 2); C = 0.287 and 0.279; b below 1.9 × 10⁻²⁷ m and 0.14 m; 2.6 × 10⁻³⁴ m = 16.4 Planck lengths (921 by parts); rays end at 4.9 and 2.6 × 10²⁰ eV; the lower end 2.4 / 3.4 / 4.8 × 10⁻¹¹ m for C = 0.14 / 0.28 / 0.56.
@@ -80,6 +80,8 @@ How short the shed waves can be is set by the smaller of two limits:
 | 2 | 24 |
 | 5 | 17 |
 | 28 | 11 |
+
+  (That array sees the northern sky and a strip of the southern. That does not matter: a way and its opposite have the same lag, so an evenly seen half of the sky holds each lag just as often as the whole. Rays that are not evenly seen would move the numbers a little.)
 
   For links laid unevenly by pairs (`SEAM.md`) the way through the net changes all the time, and the mean holds for each ray. For long links the way matters little: the number 0.28 lies between 0.20 along a link and 0.45 from corner to corner.
 - **At rest with what?** I take the net to be at rest with the light left over from the start. We move against that at about 1/800 of the speed of light. That changes the energies by a part in a thousand, which does not matter here.
