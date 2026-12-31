@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · What the record keeps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f0;color:#102e39;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:25px 4% 55px}header{border-bottom:1px solid #aac2bd;padding:22px 0}
+h1,h2,p{margin:0 0 12px}h1,h2{font:normal clamp(28px,4.5vw,52px) Georgia,serif;letter-spacing:-.035em}
+h2{font-size:30px}small,a,button{color:#096962;font-weight:650}small{letter-spacing:.13em;font-size:12px}
+section{margin:32px 0 50px}p{max-width:79ch}article,details{background:white;border:1px solid #ccd9d6;padding:18px;border-radius:9px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:10px 0}
+label{flex:1 1 175px;font-size:14px;font-weight:600}input,select{width:100%;display:block;accent-color:#00766e;min-height:25px}
+select,button{border-radius:5px;padding:7px;background:white;border:1px solid #b2c6c4;font:inherit}button,summary{cursor:pointer}
+button:hover{background:#e6f4ee}svg{width:100%;height:auto;display:block}output{font-variant-numeric:tabular-nums;color:#08665d}
+footer{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}footer p{flex:1 1 260px;font-size:14px}
+summary{font-weight:650}details{margin-top:10px}details p{margin:10px 0 0}a{margin-right:14px}
+@media print{header,.controls,footer,details,section>p,h2,small{display:none}section{break-after:page;margin:0}article{border:0}body{background:white}}
+</style>
+<main>
+<header><small>OBELISK &nbsp; / &nbsp; CORRESPONDENCES &nbsp; 00</small>
+<h1>What the record keeps</h1>
+<p>Two ways to lose a distinction. An observation can arrive too early, or an average can discard which alternatives were still possible.</p>
+<a href="Proofs.md">Proofs</a><a href="Sources.md">Sources</a><a href="README.md">Frontier</a></header>
+<section><small>01 &nbsp; / &nbsp; ACQUISITION</small><h2>When can the pairing be seen?</h2>
+<p>Two equal-mass pairs begin with the same endpoint totals. One attempted move per pair per tick changes the cumulative mass seen at each cut. Select a hidden square and a fixed bank of readers.</p>
+<article><div class="controls">
+<label>Square (a,b)<select id="cell"></select></label>
+<label>Reader schedule<select id="bank"><option>Peer · 3 / 2 / 3 / 2</option><option>Three · precision</option><option>Two · precision</option><option>One · edge</option></select></label>
+<label>Tick <output id="tickval"></output><input id="tick" type="range" min="0" max="4" value="4"></label>
+</div><div id="walk"></div><footer><p id="gap"></p><button onclick="save('walk')">Save vector plate</button></footer></article>
+<details><summary>Which actual alternatives?</summary><p>Aligned atoms occupy (a,b) and (a+1,b+1). Crossed atoms occupy (a,b+1) and (a+1,b). Each has weight ½. Blocked moves hold. After moving, sort the coordinates. A cut i sums mass with larger endpoint at most i. The grid displays signed gaps for all cuts. Outlines indicate the installed readings. Rank counts independent equations for an arbitrary signed difference at the selected time or earlier.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; INFORMATION</small><h2>Which radius did the report retain?</h2>
+<p>Compare two sharp lower bounds on conditional Holevo information. One experiment fixes the same initial squared radius in every group. The other retains only its mean U. Both spend V on the increase in squared radius.</p>
+<article><div class="controls">
+<label>Mean U &nbsp; <output id="uv"></output><input id="u" type="range" min="0" max="100" value="50"></label>
+<label>Fraction V / (1 − U) &nbsp; <output id="rv"></output><input id="r" type="range" min="0" max="100" value="100"></label>
+<button id="dec">December coordinates</button></div><div id="spin"></div>
+<footer><p id="delta"></p><button onclick="save('spin')">Save vector plate</button></footer></article>
+<details><summary>What needs to be supplied?</summary><p>A common classical preparation law and a fixed family of pairwise anticommuting involutions. The December preset copies the two numbers 36/49 and 4/147 into a new experiment. The packet does not supply a coupling to these quantum states. The curves are floating-point illustrations. The proofs and rational checks are separate.</p></details></section>
+</main>
+<script>
+const el=id=>document.getElementById(id),ink='#113440',sea='#00796e',rust='#b84922',pale='#e5eceb'
+function txt(x,y,v,size=16,c=ink,anchor='start',font='sans-serif'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-family="'+font+'">'+v+'</text>'}
+function rect(x,y,w,h,c,stroke='none'){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" stroke="'+stroke+'" stroke-width="2.4"/>'}
+function line(x,y,a,b,c=pale){return '<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" fill="none"/>'}
+function plate(id,h,title,inner,source){el(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 '+h+'" role="img" aria-label="'+title+'">'+rect(0,0,800,h,'#fff')+txt(20,32,title,25,ink,'start','Georgia')+inner+line(20,h-38,780,h-38)+txt(20,h-14,source,14,'#44646b')+'</svg>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+let cells=[]
+for(let a=0;a<5;a++)for(let b=a+1;b<5;b++){cells.push([a,b]);el('cell').add(new Option(a+' , '+b))}
+el('cell').selectedIndex=3
+let rows=[],p=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>cells.map(([a,b])=>Number(a===Math.min(i,j)&&b===Math.max(i,j)))))
+for(let t=0;t<=11;t++){
+ rows.push(p.map((z,i)=>z[i].map(x=>x/2)))
+ p=p.map((z,i)=>z.map((v,j)=>v.map((_,k)=>(p[i-1]?.[j][k]||0)+(p[i+1]?.[j][k]||0)+(p[i][j-1]?.[k]||0)+(p[i][j+1]?.[k]||0))))
+}
+function rank(A){
+ let a=A.map(v=>v.map(BigInt)),r=0
+ for(let j=0;j<10;j++){
+ let l=a.findIndex((v,k)=>k>=r&&v[j]!==0n);if(l<0)continue
+ ;[a[l],a[r]]=[a[r],a[l]]
+ for(let k=r+1;k<a.length;k++)if(a[k][j])a[k]=a[k].map((x,m)=>x*a[r][j]-a[r][m]*a[k][j])
+ r++
+ }return r
+}
+function frac(x,d){if(!x)return '0';while(!(x%2)&&!(d%2)){x/=2;d/=2}return x+'/'+d}
+function draw(){
+ let k=el('cell').selectedIndex,mode=el('bank').selectedIndex,T=[4,4,5,11][mode]
+ el('tick').max=T
+ let t=+el('tick').value,on=(s,i)=>s>0&&[i<(s%2?3:2),s===4?i===2:[0,2,3].includes(i),i===0||i===3,i===0&&s!==10][mode]
+ let s=txt(20,65,'Tick',16),seen=[],gap=[],h=193+34*(T+1)
+ for(let i=0;i<5;i++)s+=txt(123+96*i,65,'Cut '+i,16,ink,'middle')
+ for(let j=0;j<=T;j++){
+ let y=74+34*j;s+=txt(36,y+21,j,17,j===t?rust:ink,'middle')
+ for(let i=0;i<5;i++){
+ let a=rows[j][i][k],f=frac(a,2*4**j),x=80+i*96,active=on(j,i)
+ if(active&&j<=t)seen.push(rows[j][i])
+ if(active&&j===t)gap.push(f)
+ let c=j>t?'#f7f8f8':a?sea:pale
+ s+=rect(x,y,86,28,c,active?rust:'none')+txt(x+43,y+19,j>t?'·':f,f.length>9?11:14,a&&j<=t?'white':ink,'middle')
+ }}
+ let n=rank(seen)
+ s+=txt(588,92,'Square '+cells[k].join(' , '),20)+txt(588,128,'Rank through tick '+t,15)+txt(588,170,n+' / 10',39,sea)
+ s+=txt(588,202,seen.length+' reads',16)+txt(588,229,(10-n)+' directions hidden',16)
+ s+=rect(24,h-78,20,17,sea)+txt(55,h-64,'Positive gap',16)+rect(225,h-78,20,17,'white',rust)+txt(256,h-64,'Scheduled read',16)+txt(487,h-64,'·   Future tick',16)
+ plate('walk',h,'01    PairFold   /   aligned minus crossed mass',s,'Obelisk   ·   Walk, Plan, Precision   /   n = 6, step ¼, cuts numbered from zero')
+ el('gap').textContent='Installed gaps at tick '+t+' — '+(gap.join(', ')||'no read')+'. '+n+' of 10 directions identified.'
+ el('tickval').textContent=t
+}
+function F(x){let p=(1-Math.sqrt(Math.max(0,Math.min(1,x))))/2;return p===0?1:1+p*Math.log2(p)+(1-p)*Math.log2(1-p)}
+let preset=false
+function info(){
+ let u=preset?36/49:+el('u').value/100,r=preset?4/39:+el('r').value/100,b=1-u
+ let f=x=>F(u+b*x)-F(u),g=x=>b*F(x),ymax=f(1)||1,Y=y=>328-234*y/ymax,X=x=>86+442*x
+ let s=txt(23,67,'Bits',16)+txt(566,83,'U = '+u.toFixed(4)+'    V = '+(b*r).toFixed(4),17)
+ for(let j=0;j<5;j++){let x=j/4;s+=line(86,Y(ymax*x),528,Y(ymax*x))+txt(76,Y(ymax*x)+5,(ymax*x).toFixed(3),14,ink,'end')+txt(X(x),351,x,14,ink,'middle')}
+ s+=txt(307,381,'Fraction of remaining squared radius',16,ink,'middle')+line(X(r),90,X(r),328,'#899ea0')
+ for(let [fn,color,label,y] of [[f,rust,'Common radius',140],[g,sea,'Mean only',240]]){
+ let pts=Array.from({length:501},(_,i)=>X(i/500)+','+Y(fn(i/500))).join(' ')
+ s+='<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="3"/><circle cx="'+X(r)+'" cy="'+Y(fn(r))+'" r="5" fill="'+color+'"/>'
+ s+=txt(566,y,label,17,color)+txt(566,y+39,fn(r).toFixed(6),30,color)
+ }
+ plate('spin',445,'02    Information   /   the cost of a refinement',s,'Obelisk   ·   Bank and Proofs §2   /   displayed numbers rounded, logarithms base two')
+ el('uv').textContent=preset?'36/49':u.toFixed(2);el('rv').textContent=b?(preset?'4/39':r.toFixed(2)):'undefined'
+ el('delta').textContent='The common-radius assumption raises the minimum by '+Math.max(0,f(r)-g(r)).toFixed(6)+' bits. V = '+(b*r).toFixed(6)+'.'
+}
+for(let id of ['cell','tick','bank'])el(id).oninput=draw
+for(let id of ['u','r'])el(id).oninput=()=>{preset=false;info()}
+el('dec').onclick=()=>{preset=true;el('u').value=73;el('r').value=10;info()}
+draw();info()
+</script></html>
