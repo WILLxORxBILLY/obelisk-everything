@@ -1,13 +1,14 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`b2cc12a1…`). It was written at Billy's "Force the seam", by his button of that name (as the Ellis session reports). Sections 1 to 3 are about the register's own acts on a chosen net; sections 4 and 5 belong to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_way_2.pl` (WAY, to `02515926…`; it corrects WAY's "the least way that keeps space healthy"), `fix_short_47.pl` (SHORT, to `e0c37e8d…`), `fix_price_16.pl` (PRICE, to `c794d6fc…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`033930d2…`), after `checks/ellis/computed/fix_seam.pl` (read first) was run here on `b2cc12a1…`; the result matches. It was written at Billy's "Force the seam", by his button of that name (as the Ellis session reports). Sections 1 to 3 are about the register's own acts on a chosen net; sections 4 and 5 belong to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_way_2.pl` (WAY, to `02515926…`; it corrects WAY's "the least way that keeps space healthy"), `fix_short_47.pl` (SHORT, to `e0c37e8d…`), `fix_price_16.pl` (PRICE, to `c794d6fc…`); each result matches.
 - Lean: `checks/EllisSeam.lean` (the report's `Seam.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`6d018faf…`) and compiles (exit 0, no `sorry`, 4 theorems with the helper `two`, standard axioms only). `closed_sheet` takes the three kinds of link as premises; that a sheet round any set of cells gives just these is by hand, as the report says.
 - `.obl`: `checks/ellis/obl/sixtythird/` holds `Q1_round_one_cell.obl`, `Q2_no_rim.obl` and their generator `gen_seam.sh` (the report's `gen.sh`), which (read first, text only) writes them byte for byte. `obelisk-lang run` decides all 10 and 2 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). They ran on the stand-in core.
-- Programs: `checks/ellis/computed/part.lean` and `shell.lean` (read first), compiled here with `leanc -O3`, give the report's numbers: 38 of 38 inside and 14 of 74 across the face; and all eight lines of section 4 and 5 (pairs 1,505 / 1,707 / 2,529 places, worst 0.106 / 0.060 / 0.036, 0 wrong; one alone 1,084 / 1,211 / 1,629, worst 0.186 / 0.106 / 0.055, 164 / 44 / 11 wrong; sheets 4,931, worst 0.015, 0 wrong; four round sheets, worst −0.001, 0 wrong). In the first pairs line the longest link ended at 0.99, above the 0.95 asked, as the note under the table allows; the 0.25 lines stopped at the cap of 900 cuts.
-- Note from the framework session: section 1's 14 of 74 holds for `part.lean`'s rule, which links a whole neighbour to every new place that would be next to it in the fine net. Any rule that links each whole neighbour to an odd number of new places would read right. But such a rule is no longer the fine net's own geometry. The count by twos asks for oddness, and geometry asks for the fine net. Pairs and closed sheets give both. So "a part cannot simply be halved" means "not with the fine net's own links".
+- Programs: `checks/ellis/computed/part.lean` and `shell.lean` (read first; `shell.lean` is the second version, `06a803a6…`, made here from `f02dd749…` by `fix_shell.pl`, which adds the count of cells "inside" and a choice of how often near places move), compiled here with `leanc -O3`, give the report's numbers: 38 of 38 inside and 14 of 74 across the face; and all eight lines of section 4 and 5 (pairs 1,505 / 1,707 / 2,529 places, worst 0.106 / 0.060 / 0.036, 0 wrong; one alone 1,084 / 1,211 / 1,629, worst 0.186 / 0.106 / 0.055, 164 / 44 / 11 wrong; sheets 4,931, worst 0.015, 0 wrong; four round sheets, worst −0.001, 0 wrong). In the first pairs line the longest link ended at 0.99, above the 0.95 asked, as the note under the table allows; the 0.25 lines stopped at the cap of 900 cuts.
+- The second `shell.lean` gives the new table of section 4 as well (rerun here, all seven lines): inside 1,131 / 593 / 1,147 / 1,472 cells for pairs, worst 0.11 / 0.08 / 0.07 / 0.05, mean 0.17 / 0.16 / 0.15 / 0.14; one alone 476 and 616 cells, worst 0.20 and 0.08, mean 0.28 and 0.19; with no moving the worst cell is 0.002.
+- Note from the framework session (taken in by `fix_seam.pl`): section 1's 14 of 74 holds for `part.lean`'s rule, which links a whole neighbour to every new place that would be next to it in the fine net. Any rule that links each whole neighbour to an odd number of new places would read right. But such a rule is no longer the fine net's own geometry. The count by twos asks for oddness, and geometry asks for the fine net. Pairs and closed sheets give both. So "a part cannot simply be halved" means "not with the fine net's own links".
 
 # How do a fine part and a coarse part of space join?
 
-Agent-written, Dec 31, 2026. Sixty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 31, 2026. Sixty-third run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: the answer and sections 1, 4, 5 and 8.
 
 The question left by `WAY.md`: all of space can halve its links together. But space is not alike everywhere, so some parts must get finer sooner than others. How do they join?
 
@@ -19,16 +20,18 @@ Sections 1 to 3 are about the register's own acts, on a net that was chosen. Len
 
 ## The answer
 
-1. **To halve a part and leave the rest does not work.** Across the face only 14 of 74 links still read right. [Program]
+1. **A part cannot be halved with the links that the fine net itself has.** Across the face only 14 of 74 links still read right. [Program]
 2. **A sheet of new places cannot have a rim.** But it can close on itself, and then it can go in anywhere. The least one goes round a single cell: four new places, by four acts. [Lean: `no_rim`, `closed_sheet`, `one_act`; .obl: Q1, Q2]
 3. **The least way is still the linked pair of `WAY.md`.** Pairs go in where links are too long, and nowhere else. All old places then read right, on both sides and across. [Program] So there is no seam to mend. It is only the place where pairs stopped going in.
-4. **The cells stay fairly healthy if the places may move,** through the first halvings. They get slowly thinner with each one. If that comes to an end is not shown. [Program]
+4. **The cells stay fairly healthy if the places may move,** through the first halvings. They get thinner all the same, and it is the pairs that do it, not the seam. The loss gets smaller with each halving. If it ends is not shown. [Program]
 
 ---
 
 ## 1. Why a part cannot simply be halved
 
 The program took the plain net of 6 × 6 × 6 places and made the inner 2 × 2 × 2 places into blocks of eight. Inside, all 38 links read right. Across the face only 14 of 74 do. [Program: `part.lean`]
+
+This holds for one rule: each whole neighbour is linked to every new place that would be next to it, had all been halved. The count by twos alone does not forbid a halved part. If each whole neighbour had an odd number of links, all would read right. But then the fine net would not have its own links. Pairs and closed sheets (sections 2 and 3) give both.
 
 The reason is short. Let the old place a become two new ones, and let its neighbour c stay whole. If c is next to both, a no longer reads c: twice is nothing. [Lean: `no_rim`; .obl: Q2] An old place that stays whole at the face sees four new ones, or two, and that is even. Only at the corners it sees one.
 
@@ -60,8 +63,8 @@ The start is a box of 729 places. In a ball round the middle no link may be long
 
 | New places | Longest link asked for in the middle | Places in the end | Worst shape | Mean shape | Old pairs that read wrong (the start has 4,184 links) |
 |---|---|---|---|---|---|
-| **Pairs** | 0.95 | 1,505 | 0.11 | 0.21 | **0** |
-| **Pairs** | 0.5 | 1,707 | 0.06 | 0.19 | **0** |
+| **Pairs** | 0.95 (reached 0.99) | 1,505 | 0.11 | 0.21 | **0** |
+| **Pairs** | 0.5 (reached 0.56) | 1,707 | 0.06 | 0.19 | **0** |
 | **Pairs** | 0.25 (reached 0.29) | 2,529 | 0.04 | 0.16 | **0** |
 | One alone | 0.95 (reached 1.02) | 1,084 | 0.19 | 0.26 | 164 |
 | One alone | 0.5 (reached 0.65) | 1,211 | 0.11 | 0.24 | 44 |
@@ -72,16 +75,30 @@ The start is a box of 729 places. In a ball round the middle no link may be long
 
 - **Pairs and closed sheets read right in every case here. One alone does in none.** That is `WAY.md` and section 2 at work.
 - With places that move, pairs do much better than before: the worst cell in the box was 0.010 there, and is 0.11 here.
-- **But each halving makes the cells a little thinner.** I let the places move six to ten times as long, and that did not stop it. One place alone shows the same. So a part of it may come from the sharp change between fine and coarse, and not from the pairs. I cannot tell the two apart here.
+- **But each halving makes the cells thinner.** I let the places move six to ten times as long, and that did not stop it.
+- **It is the pairs, and not the seam.** A review asked for this test. Count only the cells in the inner half of the fine ball, far from the change between fine and coarse:
+
+| New places | Limit | Cells counted | Worst shape | Mean shape |
+|---|---|---|---|---|
+| (the start) | | | 0.27 | 0.27 |
+| Pairs | 0.95, larger ball | 1,131 | 0.11 | 0.17 |
+| Pairs | 0.5 | 593 | 0.08 | 0.16 |
+| Pairs | 0.25 | 1,147 | 0.07 | 0.15 |
+| Pairs | 0.14 (stopped at 0.24) | 1,472 | 0.05 | 0.14 |
+| One alone | 0.95, larger ball | 476 | 0.20 | 0.28 |
+| One alone | 0.25 | 616 | 0.08 | 0.19 |
+
+  At the first step one alone keeps the cells as they were, and pairs do not. After that the mean falls by less each time: 0.10, 0.02, 0.01, 0.01. So it may come to rest near 0.14. That is not shown.
+- Without any moving the worst cell is 0.002 at the first step already. So the moving is needed.
 - Small sheets make many places and thin cells. They are not the way.
 
 ## 5. What a closed sheet is good for: a heavy body
 
 Round a heavy body only the way outward is longer than flat space says. The ways along each shell are not (`SHELLS.md`, 54). A closed sheet round the body does just that: one more layer outward, and nothing new along the shell. [Mine]
 
-From the edge of the sun to us the way is about 8 km longer than flat space says. [By hand: half of 2.95 km, times the logarithm of 215] So there are as many shells more as links go into 8 km.
+From the edge of the sun to us the way is about 8 km longer than flat space says. [By hand: half of 2.95 km, times the logarithm of 215] So there are as many shells more as links go into 8 km. If a link is as short as Planck's length, that is about 5 times 10 to the power 38.
 
-The program put four closed sheets round the middle of the box, one in the other. All 4,184 links read right. But the box is flat and has no room for them, so the cells there were crushed. With the lengths of a heavy body there is room. That I did not run.
+The program put four closed sheets round the middle of the box, one in the other. All 4,184 links read right. But the box is flat and has no room for them, so the cells there were crushed, one of them inside out. So that run shows that the net reads right, and not that it is a real cutting-up of space. With the lengths of a heavy body there is room. That I did not run.
 
 ## 6. What this corrects
 
@@ -95,7 +112,7 @@ The program put four closed sheets round the middle of the box, one in the other
 
 ## 8. What is not shown
 
-- If the cells stay healthy through many halvings. Space as we see it would need about 205 of them.
+- If the cells stay healthy through many halvings, or if the mean comes to rest. Space as we see it would need about 205 of them.
 - That the law of the store moves the places in a way that helps.
 - What a pair leaves behind when it is born. `UNFOLD.md` has it for one place in a row.
 - That there is a spare pair with the right links wherever one is needed. As before the start must hold it.

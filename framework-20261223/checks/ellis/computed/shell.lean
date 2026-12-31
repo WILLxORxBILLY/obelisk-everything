@@ -1,8 +1,8 @@
 import Std.Data.HashMap
-/- A net that is fine in the middle and coarse outside. Start: a box of 8 × 8 × 8 cubes, each cut into six cells, edge 1. In a ball round the middle no link may be longer than a limit (arguments: way, most cuts, radius, limit, in hundredths; and how often all places move in the end, 10 if not given). Three ways to cut the longest link that is too long:
+/- A net that is fine in the middle and coarse outside. Start: a box of 8 × 8 × 8 cubes, each cut into six cells, edge 1. In a ball round the middle no link may be longer than a limit (arguments: way, most cuts, radius, limit, in hundredths; how often all places move in the end, 10 if not given; and how often the near ones move after each cut, 2 if not given). Three ways to cut the longest link that is too long:
    sheet: a closed sheet round all cells that hold the link (every place on it becomes two);  pair: two new places on the link;  one: one new place in its middle.
    A fourth way, round: large closed sheets round the middle, the first at the radius given, each next one 0.4 further in.
-   Then the places near it are moved a little, each time so that the worst cell round it gets better. The outside of the box is held. Shape of a cell: 6 √2 × volume / (longest edge)³, 1 for the regular cell, below 0 if it is turned inside out. At the end: do all old places, as regions of new ones, read as in the start? -/
+   Then the places near it are moved a little, each time so that the worst cell round it gets better. The outside of the box is held. Shape of a cell: 6 √2 × volume / (longest edge)³, 1 for the regular cell, below 0 if it is turned inside out. At the end: do all old places, as regions of new ones, read as in the start? "Inside" counts only the cells in the inner half of the ball, far from the change between fine and coarse. -/
 open Std
 abbrev P := Float × Float × Float
 def sub (a b : P) : P := (a.1 - b.1, a.2.1 - b.2.1, a.2.2 - b.2.2)
@@ -105,11 +105,11 @@ def main (args : List String) : IO Unit := do
     let (s', near) := if way == "sheet" || way == "round" then sheet s R else onLink s b c R (way == "pair")
     s := s'; n := n + 1; let mut wide := near
     for v in near do for t in around s v do for u in s.cells[t]! do if !wide.contains u then wide := wide.push u
-    for k in [0:if way == "round" then 12 else 2] do for v in wide do s := better s v (n * 10 + k)
+    for k in [0:if way == "round" then 12 else (args[5]?.bind (·.toNat?)).getD 2] do for v in wide do s := better s v (n * 10 + k)
     cut := n
   for k in [0:((args[4]?.bind (·.toNat?)).getD 10)] do for v in [0:s.pos.size] do s := better s v k
-  let mut worst := 9.0; let mut sum := 0.0; let mut m := 0; let mut thin := 0
-  for t in [0:s.cells.size] do if s.live[t]! then let q := shapeOf s.pos s.cells[t]!; worst := min worst q; sum := sum + q; m := m + 1; if q < 0.05 then thin := thin + 1
+  let mut worst := 9.0; let mut sum := 0.0; let mut m := 0; let mut thin := 0; let mut inWorst := 9.0; let mut inSum := 0.0; let mut inM := 0
+  for t in [0:s.cells.size] do if s.live[t]! then let q := shapeOf s.pos s.cells[t]!; worst := min worst q; sum := sum + q; m := m + 1; let deep := decide (sq (sub (s.cells[t]!.foldl (fun m u => add m (mul 0.25 s.pos[u]!)) (0,0,0)) mid) < rad * rad / 4); inWorst := (if deep then min inWorst q else inWorst); inSum := (if deep then inSum + q else inSum); inM := (if deep then inM + 1 else inM); if q < 0.05 then thin := thin + 1
   let mut long := 0.0; let ls := links s
   for (k, _) in ls do let x := k / 1000000; let y := k % 1000000; if sq (sub (mul 0.5 (add s.pos[x]! s.pos[y]!)) mid) < rad * rad then long := max long (sq (sub s.pos[x]! s.pos[y]!))
   let was := links s0; let mut odd : HashMap Nat Bool := {}
@@ -117,4 +117,4 @@ def main (args : List String) : IO Unit := do
   let mut wrong := 0
   for (k, _) in was do if !(odd.getD k false) then wrong := wrong + 1
   for (k, o) in odd do if o && !was.contains k then wrong := wrong + 1
-  IO.println s!"{args}: {cut} cuts, {s0.pos.size} places become {s.pos.size}, cells {m}; longest link in the middle {Float.sqrt long}; shape worst {worst}, mean {sum / m.toFloat}, below 0.05: {thin}; old pairs that read wrong: {wrong} of {was.size} links"
+  IO.println s!"{args}: {cut} cuts, {s0.pos.size} places become {s.pos.size}, cells {m}; longest link in the middle {Float.sqrt long}; shape worst {worst}, mean {sum / m.toFloat}, below 0.05: {thin}; inside {inM} cells, worst {inWorst}, mean {inSum / inM.toFloat}; old pairs that read wrong: {wrong} of {was.size} links"
