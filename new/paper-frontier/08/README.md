@@ -1,6 +1,6 @@
 # 08 · When pairings cancel
 
-[Parent index](../README.md) · [07 stationary acquisition](../07-walk/README.md) · [Offline laboratory](lab.html) · [Fetched heads](heads.txt)
+[Illustrated report · 13 pages](Notes.pdf) · [Print source](print.py) · [Parent index](../README.md) · [07 stationary acquisition](../07-walk/README.md) · [Offline laboratory](lab.html) · [Fetched heads](heads.txt)
 
 **Three atoms cost twelve powers of the bin count in independent binary trials. Four cost sixteen.** With the original installed left cuts and the exact continuous read count, waiting to order $n^2$ changes the early exponential price to a polynomial. For a common design at fixed $Q$, the sharp gap and start exponents are $K(Q)$ and $2K(Q)$. The exponent is exactly the maximum order of simultaneous smooth and alternating cancellation on one integer wall. Its explicit evaluation here stops at four. No claim of literature priority or physical enactment.
 
@@ -31,3 +31,5 @@ Run **bash verify.sh** here in the full checkout with LEAN36 pointing to the Lea
 1. Evaluate $K(5)$ and obtain a general arithmetic formula or a proved bound on the offsets needed in A. The present exact variational characterization uses unbounded integer labels.
 2. Determine leading constants and exact optimal schedules beyond E. Neither a single extremal finite pair for all sizes nor a smallest number of separating probes is asserted.
 3. Determine which exponents survive simultaneous trajectory measurements, unknown initial margins or relocation of the installed sensors. The right-wall obstruction depends on the prescribed installation.
+
+To regenerate the PDF run `python3 -I print.py Notes.pdf` with Pandoc, Inkscape, XeLaTeX and Liberation fonts. It links to proof commit 0718de0b.
