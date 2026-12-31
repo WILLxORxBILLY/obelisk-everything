@@ -15,7 +15,7 @@ svg{display:block;width:100%;margin:12px 0}p{margin:10px 0}table{width:100%;bord
 <h1>What brings a bit back?</h1>
 <p>Track what stays inside the receiver, what the exterior must still supply and what survives a return.</p>
 <nav id="nav"></nav><div id="ct"></div><div id="body"></div>
-<footer>Exact finite data · simulated ports · no claim of physical attachment. Time here scrubs the demonstration. The receiver sees only its point and declared replies. Diagrams show state and incidence, with no assumed spatial dynamics.</footer></main>
+<footer>Exact finite data · simulated ports · no claim of physical attachment. Time here scrubs the demonstration. The receiver sees only its point and declared replies. No 3D embedding is proved for these states. Edges show incidence, with no assumed spatial dynamics.</footer></main>
 <script>
 const D=INLINE17
 const el=id=>document.getElementById(id),val=id=>el(id).value,n=id=>+val(id),R=n=>Array.from({length:n},(_,i)=>i),bin=(j,k)=>j.toString(2).padStart(k,0),par=x=>x.toString(2).split('1').length%2^1
@@ -99,6 +99,7 @@ function memory(){
 }
 function cut(){
  const H=D.cohort,h=n('h'),x=H[h],s=n('s'),y=s?H[s-1]:x,q=n('q'),t=tick(q?2:4),j=Math.min(t,(q?2:4)-t)
+ let infer=D.infer[q][s][h]
  let tag=q?x.z:x.x^y.y,point=q?[0,1+x.z,0][t]:[0,1+x.x,3+tag,1+(tag^y.y),0][t],wrong=tag!==x.tag
  let live=H.map(v=>!j||(q?v.z===tag:j===1?v.x===x.x:v.z===tag)),name=a=>(a.frame?'U':'E')+a.mask
  let d=H.filter((v,i)=>live[i]),p=d.filter(v=>v.tag).length/d.length
@@ -110,6 +111,10 @@ function cut(){
  '<p>Uniform prior on eight rows. Under stability '+d.length+' rows remain and P(tag = 1) = '+p+'.</p>'+
  note(t===0?'No call yet':s&&s-1!==h?'Replaced port. Identity fails even if the tag matches.':'Same resident on the declared path.',!s||s-1===h)+
  (t>=1+(!q)?note('Delivered '+tag+' · true tag '+x.tag+(q&&t===2&&x.z!==y.z?'. Inverse unavailable with this reread. The stored Z still works.':''),!wrong):''))+
+ '<div class="box">'+title('Uniform original cohort · '+(s?'fixed replacement after call one':'stable resident'),'Probability the original tag was one')+
+ table(['Information',...R(infer.filter.length)],[
+ ['Point',...infer.point],['Filter',...infer.filter],['Smooth',...infer.smooth],['Trace',...infer.trace.map(v=>v||'∅')],['Address',...infer.addresses]],(i,j)=>j===t+1?'mark':!j||i>2?'':i<3&&[infer.point,infer.filter,infer.smooth][i][j-1]==='1/2'?'':'hot')+
+ '<p class="small">Selected time in dark ink. Green means a sharp posterior. Point conditions on the current address. Filter uses a separate observer with the reply trace so far. Smooth uses that observer’s full trace. Replacement fixes the chosen later line independently of the hidden launch. The local receiver has no such trace or replacement label.</p></div><br>'+
  '<div class="box"><b>Local contract</b> · W and V followed by one paid reread use five points. Z alone uses three and drops the two individual calls. A switch can restore the receiver while making its verdict false. Counters and colors here are for inspection.</div>'
 }
 function echo(){

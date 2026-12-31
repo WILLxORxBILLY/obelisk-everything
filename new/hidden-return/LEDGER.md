@@ -118,3 +118,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 16 · Can a prediction return?
 
 [Evidence and scope](16/LEDGER.md) · [29-page article](16/Report-16.pdf) · [Experiments](16/atlas/index.html) · [Selective reversal](16/atlas/orders.html). On prime-indexed rational boxes the minimum C rank and W order are exactly 2p−1 and 2p. Pairwise completions can coexist with joint impossibility. The residual difference gives the exact squared phase loss at equality. The general rational cutoff is open. Regular fixed-policy acquisition with specified inverse and blank obligations admits a terminating reversible receiver test. First stopping and chronological reversal have separate sharp costs under explicit delivery and symmetry contracts.
+
+## Report 17 · What brings a bit back?
+
+[Evidence](17/LEDGER.md) · [Article](17/Report-17.pdf) · [Seven experiments](17/atlas/index.html) · [Reproduction](17/README.md). Simultaneous forced collisions decide recovery after a regular entrance. An entire family of inverse programs trades persistent space for genuine rereads. At the shared cut, one later question gives three different sharp reference scores for a partition log, two dimensions and unrestricted memory. On the rank-six mathematical corpus the timing of scalar delivery changes the minimum chronological receiver from 67 points to 65. Authentication and the cost of the actual combining port remain separate obligations.

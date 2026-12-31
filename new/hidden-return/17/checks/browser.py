@@ -36,6 +36,14 @@ with sync_playwright() as pw:
         setup(1)
         el('h').value=0;el('s').value=3;el('t').value=4;draw()
         if(!el('body').textContent.includes('Delivered 1 · true tag 0'))return false
+        for(let q=0;q<2;q++)for(let s=0;s<=8;s++)for(let h=0;h<8;h++){
+          el('q').value=q;el('s').value=s;el('h').value=h
+          draw()
+          D.infer[q][s][h].addresses.forEach((x,i)=>{
+            el('t').value=i;draw()
+            if(!el('body').innerText.includes('POINT '+x))throw Error('Address mismatch')
+          })
+        }
         setup(2)
         for(let i=0;i<3;i++){el('copy').value=i;for(let t=0;t<7;t++){el('t').value=t;draw()}}
         setup(3)
@@ -66,5 +74,5 @@ with sync_playwright() as pw:
         }
         return true}""")
     assert not errors,errors
-    print('Offline atlas checked on desktop and phone. Seven experiments, 104 chronological boundary paths, every panel route, every illustrated frontier, 41 errors and all 168 parity masks.')
+    print('Offline atlas checked on desktop and phone. Seven experiments, 144 posterior paths, 104 chronological boundary paths, every panel route, every illustrated frontier, 41 errors and all 168 parity masks.')
     b.close()
