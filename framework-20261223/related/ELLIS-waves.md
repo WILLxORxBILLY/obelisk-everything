@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`e2f706e1…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_waves_2.pl`) were run here on `d544195d…`; the result matches. **The first text was corrected the same day: its exact rule holds for boxes with right angles only.** It was written at Billy's "Force the short waves" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_trace_3.pl` (TRACE, to `f534c1c4…`), `fix_short_51.pl` (SHORT, to `3c36933e…`), `fix_price_19.pl` (PRICE, to `91facd2a…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`3d029ca1…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_waves_3.pl`) were run here on `d544195d…`; the result matches. **The first text was corrected the same day: its exact rule holds for boxes with right angles only.** It was written at Billy's "Force the short waves" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_trace_3.pl` (TRACE, to `f534c1c4…`), `fix_short_51.pl` (SHORT, to `3c36933e…`), `fix_price_19.pl` (PRICE, to `91facd2a…`); each result matches.
 - Lean: `checks/EllisWaves.lean` (the report's `Waves.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`92389cba…`) and compiles (exit 0, no `sorry`, 8 theorems with helpers, standard axioms only). It proves facts about the rule; that the rule comes from area × gap is from the programs.
 - `.obl`: `checks/ellis/obl/sixtysixth/` holds `B1_longest_link.obl` and its generator `gen_waves.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Programs: `checks/ellis/computed/waves.lean` and `exact_2.lean` (the report's `exact.lean`, renamed because `computed/exact.lean` holds an earlier run), read first and compiled here with `leanc -O3`. `exact_2.lean` gives 7 waves on the rule and 5 off it in all 200 tries, and the longest link's row all nothing. `waves.lean` with 3, 4 and 100 gives mirror, moves and longest link off by 0, and the lags along a link 0.02780 / 0.03127 / 0.04123 and across a face 0.00695 / 0.01043 / 0.02041 at k = 0.2.
@@ -89,9 +89,9 @@ It carries no news. But it is a gap and not a mere oddity: at each place one len
 
 ## 4b. If the boxes lean
 
-A net of leaning boxes is flat too, if all 15 links fit. So it costs nothing, and the law is content with it. To lean a box is only to put the places elsewhere in the same flat space. **So the law does not say how the boxes stand.** Straight boxes are one more thing in the start. I had not seen that.
+A net of leaning boxes is flat too, if all 15 links fit. So it costs nothing, and the law is content with it. To lean a box is only to put the places elsewhere in the same flat space. **So the law does not say how the boxes stand.** (The grounding rule does: right angles. See `BOX.md`, 67.) Straight boxes are one more thing in the start. I had not seen that.
 
-**Straight is not the most even choice either.** (Seen in a review.) Let all four edges of a box be alike, and let there be one direction of time. Then the box must lean: with four equal edges at right angles there is no time, or nothing but time. Time then runs along the longest link, and no edge is singled out as the tick. That is the family of boxes in the paper named below. Straight boxes need one edge that is not like the others. [By hand] If the all-alike box would make line 3 of `PRICE.md` cheaper, is not worked out.
+**Straight is not the most even choice either.** (Seen in a review.) Let all four edges of a box be alike, and let there be one direction of time. Then the box must lean: with four equal edges at right angles there is no time, or nothing but time. Time then runs along the longest link, and no edge is singled out as the tick. That is the family of boxes in the paper named below. Straight boxes need one edge that is not like the others. [By hand] The next run worked this out (`BOX.md`, 67): the all-alike box has ten waves too many, and the straight box needs no mark for its tick after all.
 
 And it matters for short news. Two links lean toward each other, the tick stays upright, and 0 means a right angle:
 
@@ -103,7 +103,7 @@ And it matters for short news. Two links lean toward each other, the tick stays 
 | from corner to corner, one of the ways | 0 | 0.0005 and **−0.0025** | 0.0017 and **−0.0129** |
 | along the upright link | 0.0278 | 0.0278, both | 0.0278, both |
 
-(The lag beside k², k = 0.2. Below 0 it is faster than the long waves. [Program: `leaning.lean`])
+(The lag beside k², k = 0.2. Below 0 it is faster than the long waves. [Program: `leaning.lean`] The tick is 1/√3 of a link. For these two leaning boxes that is too long: some of the shortest waves run away. With a tick of half a link they run. Then at lean 0.05 none of the ways tried has a faster shape, and at 0.2 there still is one. [Program: `box.lean` of run 67])
 
 So `never_faster` is a theorem on the rule, and the rule is only for straight boxes.
 

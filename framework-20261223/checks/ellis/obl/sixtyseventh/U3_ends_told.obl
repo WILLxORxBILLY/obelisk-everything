@@ -1,0 +1,55 @@
+# U3. The diagonals of a cube join two places that are silent to each other, and so the comparison of the two ends reads 0, as for a tick. But some third place tells the two ends apart: it is other to the one and silent to the other. Nothing does that for a place and itself.
+model Cube {
+  port [p000, p100, p010, p110, p001, p101, p011, p111]
+  compare = [[0,1,1,0,1,0,0,0], [1,0,0,1,0,1,0,0], [1,0,0,1,0,0,1,0], [0,1,1,0,0,0,0,1], [1,0,0,0,0,1,1,0], [0,1,0,0,1,0,0,1], [0,0,1,0,1,0,0,1], [0,0,0,1,0,1,1,0]]
+}
+read want = [1, 0]
+read none = [0, 0]
+case d1 = [p000, p110]
+read r1 = other(compare(p001, d1), want)
+prove force(none, 0, r1, 0)
+case d2 = [p000, p101]
+read r2 = other(compare(p010, d2), want)
+prove force(none, 0, r2, 0)
+case d3 = [p000, p011]
+read r3 = other(compare(p100, d3), want)
+prove force(none, 0, r3, 0)
+case d4 = [p000, p111]
+read r4 = other(compare(p100, d4), want)
+prove force(none, 0, r4, 0)
+case d5 = [p100, p010]
+read r5 = other(compare(p101, d5), want)
+prove force(none, 0, r5, 0)
+case d6 = [p100, p001]
+read r6 = other(compare(p110, d6), want)
+prove force(none, 0, r6, 0)
+case d7 = [p100, p111]
+read r7 = other(compare(p000, d7), want)
+prove force(none, 0, r7, 0)
+case d8 = [p100, p011]
+read r8 = other(compare(p000, d8), want)
+prove force(none, 0, r8, 0)
+case d9 = [p010, p111]
+read r9 = other(compare(p000, d9), want)
+prove force(none, 0, r9, 0)
+case d10 = [p010, p001]
+read r10 = other(compare(p110, d10), want)
+prove force(none, 0, r10, 0)
+case d11 = [p010, p101]
+read r11 = other(compare(p110, d11), want)
+prove force(none, 0, r11, 0)
+case d12 = [p110, p011]
+read r12 = other(compare(p100, d12), want)
+prove force(none, 0, r12, 0)
+case d13 = [p110, p101]
+read r13 = other(compare(p010, d13), want)
+prove force(none, 0, r13, 0)
+case d14 = [p110, p001]
+read r14 = other(compare(p010, d14), want)
+prove force(none, 0, r14, 0)
+case d15 = [p001, p111]
+read r15 = other(compare(p000, d15), want)
+prove force(none, 0, r15, 0)
+case d16 = [p101, p011]
+read r16 = other(compare(p100, d16), want)
+prove force(none, 0, r16, 0)
