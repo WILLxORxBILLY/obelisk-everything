@@ -1,0 +1,32 @@
+# A row of four: a - b - c - d, each other to the next only. a and c are silent to each other.
+model Row {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+read zero = q0
+# the language's own word for making, produce, gives of others their sum
+z_ab = other(produce(a, b), other(a, b))
+read r_ab = z_ab
+prove force(zero, 0, r_ab, 0)
+# of silent ones it gives neither
+z_ac = other(produce(a, c), q0)
+read r_ac = z_ac
+prove force(zero, 0, r_ac, 0)
+# though the sum of a and c, written down, is not neither
+s_ac = other(a, c)
+read r_s = s_ac
+refute force(zero, 0, r_s, 0)
+# The four laws "make or not, by the outcome". Two cases: the two are silent, the two are other. Does what is there tell which?
+read outcome = [bit(0), bit(1)]
+read only_others = [bit(0), bit(1)]
+read all_make = [bit(1), bit(1)]
+read only_silent = [bit(1), bit(0)]
+read none_make = [bit(0), bit(0)]
+prove covers([only_others], outcome)
+refute covers([all_make], outcome)
+prove covers([only_silent], outcome)
+refute covers([none_make], outcome)
+# and of the two that tell, one makes something of others
+prove force([outcome], 1, only_others, 1)
+prove force([outcome], 1, only_silent, 0)
