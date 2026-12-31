@@ -41,7 +41,7 @@
 | 05/H1–2 | [Hu v1](05/Hu.md) | Rank-nine exception decided. Joint intercept recovers real Schmidt purity. | [Native](05/Mirror.obl) |
 | 05/T1–3 | [Tomar, prices](05/Prices.md) | Binary realizations, odd-clique stability, cubic resistance factor improved | [Proof](05/Profiles.md) |
 | 05/B1–3 | [Bai](05/Bai.md) | Reversal kernel, partial complex extension, simplex POT and sharp degree transition | [Gaussian norm](05/Simplex.md) · [Transition](05/Transition.md) |
-| 05/U1–3 | [Tomar, Wilson](05/Wilson.md) | Finite-charge cap and replicated permanent with first correction | [Bigons](05/Bigons.md) · [Correction](05/Correction.md) |
+| 05/U1–4 | [Tomar, Wilson](05/Wilson.md) | Finite-charge cap and replicated permanent with first correction | [Bigons](05/Bigons.md) · [Correction](05/Correction.md) · [Triangle](05/Triangle.md) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -100,6 +100,7 @@ flowchart TD
   B02 -->|leading coefficient| U02["05/U2 bigon complex"]
   U01["05/U1 charge asymptotics"] --> U02
   U02 -->|positive scaling| U03["05/U3 first reversed face"]
+  U02 -->|ordered support| U04["05/U4 dominant cycle"]
   L -->|rectangle after centering| G01["05/G1 torus residue"]
   A -->|label quotient| H02["05/H2 mirror readout"]
   R -->|supplied cuts| T01["05/T1 disagreement"]

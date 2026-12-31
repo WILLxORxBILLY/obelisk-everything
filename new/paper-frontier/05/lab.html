@@ -20,6 +20,10 @@
 <section><small>U2 &nbsp; / &nbsp; BIGON</small><h2>Wilson coefficients by filling</h2><p>Use the two by two face array with diagonal 1 and off-diagonal −a. A minimum filling has equal diagonals j and equal off-diagonals k−j. Bar heights give each contribution divided by their sum. At a = 1 the array has zero margins.</p>
 <div><label>Charge k <input id="charge" type="range" min="1" max="30" value="9"></label><label>100 × a <input id="off" type="range" min="0" max="200" value="100"></label><label>Diagonal j <input id="diag" type="range" min="0" max="9" value="4"></label><button data-id="bigon">Save SVG</button></div>
 <figure id="bigon"></figure><output id="bigono"></output></section>
+<section><small>U4 &nbsp; / &nbsp; TRIANGULAR SUPPORT</small><h2>The first growing reverse current</h2>
+<p>All six allowed cells have unit weight. The conservation law forces the two short forward edges and the reversed shortcut to carry one signed current m. Its distribution is computed from the modified Bessel series. Move the charge to see the peak shift on the cube-root scale.</p>
+<div><label>Charge k <input id="triK" type="range" min="1" max="4096" value="512"></label><label>Current m <input id="triM" type="range" min="-5" max="35" value="8"></label><button data-id="triangle">Save SVG</button></div>
+<figure id="triangle"></figure><output id="triangleo"></output></section>
 <script>
 const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
 function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
@@ -116,6 +120,29 @@ function bigon(){
  plate('bigon','U2    Leading moment at order '+2*k,'k = '+k+'     •     a = '+a.toFixed(2)+'     •     j = '+j,b,'Leading coefficient   '+t.toPrecision(6)+'     /     selected share   '+(100*v[j]/t).toFixed(3)+' %     /     each margin   '+k);
  $('bigono').value='Cloned permanent '+(t*f[k]**4).toPrecision(6)+'   •   divide by (k!)⁴ for the coefficient.';return t
 }
-function draw(){stairs();joint();mass();bigon()}draw();color();document.querySelectorAll('input').forEach(x=>x.oninput=draw);
+function triangle(){
+ let k=val('triK'),m=val('triM'),q=Math.cbrt(k),w=490/41,b='';
+ function series(r){let a=1,t=1;for(let i=1;i<=20;i++){t/=i*(r+i);a+=t}return a}
+ // Log products become necessary outside the plotted range.
+ function logw(j){let r=Math.abs(k-j),t=Math.log(series(r))+3*Math.log(series(Math.abs(j)));
+ for(let i=1;i<=Math.abs(j);i++)t-=3*Math.log(i);
+ for(let i=r+1;i<=k;i++)t+=Math.log(i);
+ for(let i=k+1;i<=r;i++)t-=Math.log(i);
+ return Math.exp(t)}
+ let t=sum(seq(321).map(i=>logw(i-160))),p=seq(41).map(i=>logw(i-5)/t);
+ let a=[[k,m,-m],[0,k-m,m],[0,0,k]];
+ for(let i=0;i<3;i++)for(let j=i;j<3;j++){
+ let x=42+81*j,y=126+81*i;
+ b+=box(x,y,78,78,i===j?ink:a[i][j]<0?rust:teal)+txt(x+39,y+45,a[i][j],18,white,'middle',700)}
+ b+=txt(42,105,'Signed counts',18,ink,'start',700)+txt(385,105,'Probability of net current m',18,ink,'start',700);
+ let top=Math.ceil(10*Math.max(...p))/10;
+ for(let z of [0,.5,1])b+=line(385,334-z*202,875,334-z*202,pale)+txt(377,339-z*202,(z*top).toFixed(2),15,muted,'end');
+ p.forEach((z,i)=>{let h=z/top*202;b+=box(385+i*w,334-h,w*.9,h,i===m+5?rust:teal);if(i%5===0)b+=txt(385+(i+.45)*w,358,i-5,14,ink,'middle')});
+ b+=line(385+(q+5.45)*w,126,385+(q+5.45)*w,335,ink,2);
+ let r=series(k)**2*t*2*Math.PI*Math.sqrt(3)*q/Math.exp(3*q);
+ plate('triangle','U4    Three ordered levels','k = '+k+'     •     m = '+m,b,'Dark line = cube root of k      /      selected mass   '+p[m+5].toPrecision(4)+'      /      series ÷ leading estimate   '+r.toFixed(4));
+ $('triangleo').value='Displayed from −5 to 35. Normalization uses currents −160 through 160. Row and column sums all equal '+k+'.';return r
+}
+function draw(){triangle();stairs();joint();mass();bigon()}draw();color();document.querySelectorAll('input').forEach(x=>x.oninput=draw);
 document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{let a=document.createElement('a');a.download=b.dataset.id+'.svg';a.href=URL.createObjectURL(new Blob([$(b.dataset.id).innerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)})
 </script></html>

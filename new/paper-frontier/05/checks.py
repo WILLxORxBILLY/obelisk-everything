@@ -184,7 +184,25 @@ def reverse():
         out[k]=float(k*(R-1))
     return out
 
+def triangle():
+    # Exact rational partial sums, round only to compare with the asymptotic.
+    # |m| > 160 contributes at most 162 sum k^m/(m!)^3 for positive m>160.
+    # Each Bessel series divided by its first term loses <2/(21!)^2.
+    from functools import lru_cache
+    @lru_cache(None)
+    def factor(r):
+        return sum(F(1,fac(h)*math.perm(r+h,h)) for h in range(21))
+    out={}
+    for k in (8,64,512,4096):
+        T=sum(factor(abs(k-m))*factor(abs(m))**3*
+              F(fac(k),fac(abs(k-m))*fac(abs(m))**3)
+              for m in range(-160,161))*factor(k)**2
+        assert F(324*k**161,fac(161)**3)<F(1,10**100)
+        q=round(k**(1/3))
+        out[k]=float(T)*2*math.pi*math.sqrt(3)*q/math.exp(3*q)
+    return out
+
 assert __debug__
 print(json.dumps(dict(bai=gauges(),retained={n:simplex(n) for n in range(2,7)},
                       replicated=bigon(),joint=joint(),hu=hu(sys.argv[1]),
-                      stairs=stairs(),conflicts=profiles(),relative=transition(),reverse=reverse()),indent=2))
+                      stairs=stairs(),conflicts=profiles(),relative=transition(),reverse=reverse(),triangle=triangle()),indent=2))

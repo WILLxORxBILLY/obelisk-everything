@@ -14,7 +14,7 @@ with sync_playwright() as p:
           const b=x.getBBox();return b.x>=0 && b.y>=0 && b.x+b.width<=960 && b.y+b.height<=x.ownerSVGElement.viewBox.baseVal.height
         })""")
     fits()
-    for name in ['stairs','joint','color','mass','bigon']:
+    for name in ['stairs','joint','color','mass','bigon','triangle']:
         svg=page.locator('#'+name).inner_html()
         ET.fromstring(svg)
         assert 'NaN' not in svg
@@ -41,6 +41,9 @@ with sync_playwright() as p:
         for c,V in zip((1500,1750),vals):
             a,_=page.evaluate("([n,c])=>{$('size').value=n;$('amp').value=c;return mass()}",[n,c])
             assert abs(a-math.log(V))<1e-10
+    for k,expected in json.loads(Path('exact.json').read_text())['triangle'].items():
+        r=page.evaluate("k=>{$('triK').value=k;return triangle()}",k)
+        assert abs(r-expected)<1e-10
     for k in range(1,31):
         c=page.evaluate("k=>{$('charge').value=k;return bigon()}",k)
         assert abs(c*math.factorial(k)**2/math.comb(2*k,k)-1)<1e-12
@@ -49,4 +52,4 @@ with sync_playwright() as p:
     assert page.evaluate("document.body.scrollWidth<=360")
     assert not errors,errors
     browser.close()
-    print('153 powers, 357 states, 15 edits, 6 degree laws, 30 moment checks and 5 exports passed')
+    print('153 powers, 357 states, 15 edits, 6 degree laws, 30 moment checks, 4 triangle sums and 6 exports passed')
