@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 19 · Can the record carry its own future?](after/joint/REPORT.md) · [Verification](after/joint/README.md)
+
 [Report 18 · Which distinctions survive a future program?](after/normal/REPORT.md) · [Verification](after/normal/README.md) · [Compiler](after/normal/normal.py) · [Contexts](after/normal/CONTEXT.md) · [One product](after/normal/PACKED.md) · [Confidence](after/normal/HOLDOUT.md) · [Atlas](after/normal/atlas.html)
 
 [Report 17 · Faithful reuse](after/reuse/REPORT.md) · [Verification](after/reuse/README.md) · [Scalar acquisition](after/reuse/ACQUIRE.md) · [Fourth moments](after/reuse/FOUR.md) · [Native routes](after/reuse/native/README.md) · [Hardness](after/reuse/hard/README.md) · [Atlas](after/reuse/atlas.html) · [Sharp audit](after/reuse/SHARP.md) · [Exact receiver](after/reuse/STRUCTURE.md)
