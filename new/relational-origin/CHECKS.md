@@ -274,3 +274,13 @@ python3 persistence/midpoint.py
 ```
 
 All exit zero. [Lean](evidence/half-lean.txt) proves midpoint injectivity and the lower divisibility bound with propext and Quot.sound. [Finite trials](evidence/midpoint.txt) cover each unary orbit by a transient length and cycle period. The stride rows are periodic after the transient with period dividing twice the cycle period, so the finite comparisons suffice for those orbit types. [Native](evidence/midpoint-native.txt) verifies five judgments on actual rank-four probe changes and fifteen on the finite bit promises. Each reversed judgment alone exits 2 with the corresponding index rejected. For each depth the native control includes the promise flag, and the masked answer outside its promise is zero.
+
+## Whole replay for 18–22
+
+From this directory with the pinned interpreter in B, Lean 4.36.0 (611c117), CPython 3.12.14, Rust and Cargo 1.90.0, Chromium 156.0.8078.79 and Playwright 1.62.0.
+
+```sh
+bash persistence/replay.sh --visual
+```
+
+Omit --visual to run just the proofs, arithmetic and native controls. The commands regenerate native programs, visual captures and plates in place from source. [Browser results](evidence/boundary-js.txt) cover the entire 4,334-tree set of Report 21 with independent JavaScript and Python arithmetic, eight midpoint depths, six examples, invalid inputs, 16 leaves and the inverse controls at three widths. [Desktop](evidence/boundary-1120.png) · [Mobile](evidence/boundary-390.png) · [Return plate](evidence/plate-5.svg) · [Join plate](evidence/plate-6.svg). The browser reconstructs both child columns from the uniquely recovered tree. The direct matrix algorithm in join.py restores both operands without reconstructing the word or tree. The archive command in the previous bundle section now includes this continuation and its replay instructions.

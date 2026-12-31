@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Start here · Repetition, otherness and the midpoint test**](PERSISTENCE.md) · [Interactive trials](boundary.html) · [Return test](evidence/plate-5.svg) · [Restore a join](evidence/plate-6.svg)
+
 [22 · Recover one midpoint](REPORT-22.md)
 
 [21 · One relation that restores both operands](REPORT-21.md)

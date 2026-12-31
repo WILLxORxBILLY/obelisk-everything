@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · What survives a hit?</title>
+<style>
+:root{--ink:#142f3c;--teal:#00685c;--muted:#49616a;--line:#c5d2ce;--paper:#fffefa;--bg:#f4f2eb;--red:#9d3d24;--mint:#dff0e8;--peach:#fae5d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 Arial,sans-serif;color:var(--ink)}main{max-width:1160px;margin:auto;padding:20px 28px 48px}
+header,footer,.row,.split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.split{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.cap,header,.badge{font:700 12px/1.45 "DejaVu Sans Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 48px/1.12 Georgia,"DejaVu Serif",serif;letter-spacing:-1px}
+h1{font-size:clamp(39px,5vw,62px);margin:29px 0 9px}h2{font-size:30px;margin:5px 0 12px}h3{font-size:24px}
+p{max-width:82ch;color:var(--muted)}.lead{font-size:18px}.small,footer{font-size:14px;color:var(--muted)}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--teal);text-underline-offset:3px}
+section{margin-top:30px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:14px 0}
+button,input,select{font:inherit;color:var(--ink);background:white;border:1px solid #98ada8;border-radius:7px;padding:8px 11px;max-width:100%;min-height:42px}
+button,select,summary{cursor:pointer}button[aria-pressed=true],.dark{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover{box-shadow:inset 0 0 0 1px var(--teal)}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #1665ab;outline-offset:3px}
+input{font:16px "DejaVu Sans Mono",monospace}input[type=text]{width:100%;margin:8px 0}
+label{font-weight:600}.a{color:var(--teal)}.b{color:var(--red)}
+.menu{margin:23px 0 12px}.menu button{font-size:15px}
+#settings{background:#e5ebe6;border-radius:8px;padding:10px 14px}#settings label{font-size:14px}#settings select{font-weight:normal;margin-left:5px}
+.diagram{overflow:auto;max-height:260px}.diagram svg{display:block;margin:auto}.small{overflow-wrap:anywhere}.route{font:15px/1.6 "DejaVu Sans Mono",monospace;overflow-wrap:anywhere;text-align:center;margin-top:6px}
+.error{color:#8b321b;background:var(--peach);padding:10px;border-radius:6px}.note{padding:12px 14px;border-left:3px solid var(--teal);background:#e7f2ec;margin:14px 0;color:var(--ink);overflow-wrap:anywhere}
+table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px;overflow-wrap:anywhere}
+td{font:14px/1.55 "DejaVu Sans Mono",monospace}th{font-size:15px}td:first-child{font:600 15px/1.45 Arial,sans-serif}
+th:first-child{width:24%}th:last-child{width:15%}
+.badge{padding:4px 6px;font-size:11px;display:inline-block;border-radius:4px;background:var(--mint);letter-spacing:.2px}
+.badge.diff{color:var(--red);background:var(--peach)}
+summary{color:var(--teal);font-size:14px;margin:10px 0}details p{font-size:15px}details p+p{margin-top:8px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:15px}#probe{min-width:66px}#scan{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+#scan button{min-width:38px;padding:5px 9px}.value{font:16px/1.6 "DejaVu Sans Mono",monospace;overflow-wrap:anywhere;margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:710px){main{padding:14px 12px 42px}.card{padding:13px}.grid{display:block}.grid>.card+.card{margin-top:12px}
+.row{gap:7px}button,select,.menu button{font-size:14px;padding:7px 9px}h2{font-size:26px}.lead{font-size:16px}td,th,td:first-child{font-size:13px;padding:9px 4px}
+.badge{font-size:10px}#readTable,#readTable tbody{display:block}#readTable thead{display:none}
+#readTable tr{display:grid;grid-template-columns:1fr 1fr;column-gap:9px;border-bottom:1px solid var(--line);padding:9px 0}
+#readTable td{border:0;min-width:0;padding:3px 0}#readTable td:first-child{grid-row:1;grid-column:1/3;padding-right:64px;font-size:14px}
+#readTable td:last-child{grid-row:1;grid-column:2;text-align:right}#readTable td:nth-child(2)::before{content:'A   ';font-weight:bold;color:var(--teal)}
+#readTable td:nth-child(3)::before{content:'B   ';font-weight:bold;color:var(--red)}}
+</style></head><body>
+<main><header><span>Obelisk &nbsp; / &nbsp; 18–22</span><nav><a href="#halves">Midpoint</a><a href="#readings">Readings</a><a href="#reuse">Retest</a><a href="#restore">Split</a></nav></header>
+<h1>What survives a hit?</h1>
+<p class="lead">Compare two runs at one boundary. Keep just the current comparisons, add a persistent direction, recover the actor order, or restore the operands that actually met.</p>
+<noscript>Enable JavaScript to calculate the relational tables. Reports 18–22 give the proofs and examples.</noscript>
+<div class="row menu" id="presets"></div>
+<div class="row" id="settings"><label>Geometry<select id="rank"><option value="2">Plane</option><option value="4">Rank four</option></select></label><label>Start<select id="start"></select></label><span class="small" id="basis"></span></div>
+<div class="grid" id="entries"></div>
+<p class="small">Write one hexadecimal digit per actor. Plain sequences join from the left. Use pairs such as ((11)1) or (1(11)) to specify the tree. A blank input means idle. Up to 16 leaves per run.</p>
+<div id="warning" role="alert" class="error" hidden></div>
+<div id="results">
+<section id="readings" class="card">
+<div class="cap">01 &nbsp; / &nbsp; Same preparation</div>
+<h2>Which readings separate the runs?</h2>
+<div class="note" id="answer" aria-live="polite"></div>
+<div class="split"><p class="small" id="visible"></p><label class="small"><input type="checkbox" id="all" style="vertical-align:middle;min-height:18px"> All slots</label></div>
+<table id="readTable" aria-label="Comparison of retained readings"><thead><tr><th>Question</th><th class="a">Run A</th><th class="b">Run B</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>How the layers are computed</summary>
+<p>At a hit the target changes by XOR with the actor. The moving support K is 0 on equal names, 2 on different silent names and 3 on a hit. The quadratic column adds K(i,a) K(a,x) with x the original target. Its reverse is the negative. The least link in the integer column identifies the latest actor.</p>
+<p>For the compositional column each leaf uses weight 3 and each actual join uses weight 18 through its own output profile. Both columns start at K(i,x). The join preserves parity. Report 21 derives these readings by evaluating one polynomial relation. Comparing all successful starts is a separate experiment.</p>
+</details></section>
+<section id="reuse">
+<div class="cap">02 &nbsp; / &nbsp; One comparison port</div>
+<h2>Try reversing one candidate</h2>
+<p>Start from a probe z, travel to the shared start, run either candidate, then apply the same inverse of the prefixed A. A returns exactly. A different response for B witnesses a distinction. This experiment requires permission to invert a different history at a matching endpoint.</p>
+<div class="card" style="margin-top:14px">
+<div id="scan" aria-label="Choose reference profile"></div>
+<div id="test" class="note" aria-live="polite"></div><p class="small" id="scope"></p>
+</div></section>
+<section id="restore">
+<div class="cap">03 &nbsp; / &nbsp; Anonymous undo</div>
+<h2>Recover the actual operands</h2>
+<p>The inverse receives only the final compositional column and the geometry. The unique minimum identifies the last pivot. An odd minimum marks a leaf and an even one marks a join. The decoder reconstructs the tree from the outside in.</p>
+<div class="grid" id="inverse"></div></section>
+</div>
+<section class="card" id="halves">
+<div class="cap">04 &nbsp; / &nbsp; The midpoint theorem</div>
+<h2>How much can one repeated edge force?</h2>
+<p>From profile 2, actor 1 takes the target to 3 and back. The original comparison alternates. At depth h, a terminal test can ask for the old bit after the first of 2ʰ identical blocks, on the promise of exact division.</p>
+<div class="row" style="margin:15px 0">
+<label for="scale">Depth h &nbsp;<output id="hDepth">0</output></label>
+<input type="range" id="scale" min="0" max="7" value="0" style="accent-color:var(--teal);padding:0">
+<button id="halve" class="dark">Take one half</button><button id="again">Restart</button>
+</div>
+<p id="width" class="value"></p>
+<table aria-label="Halving two runs with identical retained residues">
+<thead><tr><th>Halvings</th><th class="a">A · hits</th><th class="b">B · hits</th><th>Bits</th></tr></thead><tbody id="halftable"></tbody>
+</table>
+<div id="why" class="note" aria-live="polite"></div>
+<p class="small">The row counts explain the trial. The midpoint operation receives only the retained residue. Increasing the terminal depth by one doubles the necessary number of states. Asking for a midpoint that can be used again allows the same question at every depth.</p>
+</section>
+<footer><span>Exact integers · Works offline · Split coordinates</span><nav><a href="REPORT-20.md">Return theorem</a><a href="REPORT-21.md">Join theorem</a><a href="REPORT-22.md">Midpoint theorem</a></nav></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,hex=x=>x.toString(16).toUpperCase(),ids=['A','B'];
+let d=2,start=2,probe=1,chosen=0,results=[],bank=[];
+const presets=[['Two joins',2,2,'((11)1)','(1(11))',2],['Idle or two hits',2,2,'','11',2],['A hidden return',2,1,'2','211',2],['Silent swap',4,1,'46','64',1],['Mixed triple',2,3,'112','233',3],['Triangle',2,2,'123','321',2]];
+function B(i,j){let s=d/2,a=((i>>s)&j)^((j>>s)&i);return (a^(a>>1))&1}
+const K=(i,j)=>i===j?0:2+B(i,j);
+const indices=()=>Array.from({length:(1<<d)-1},(_,j)=>j+1);
+function init(){bank=indices().map(i=>indices().map(j=>K(i,j)))}
+function parse(source){
+ let t=source.toUpperCase().replace(/\s+/g,''),i=0,n=0;
+ if(!t)return null;
+ function item(level){
+  if(level>16)throw Error('Nesting is too deep.');
+  const x=t[i++];
+  if(x==='('){let l=item(level+1),r=item(level+1);if(t[i++]!==')')throw Error('Each pair needs exactly two operands and a closing parenthesis.');return [l,r]}
+  if(!x||!/^[1-9A-F]$/.test(x)||parseInt(x,16)>=(1<<d))throw Error('Use a nonzero profile in this geometry and balanced pairs.');
+  if(++n>16)throw Error('Use at most 16 leaves.');
+  return parseInt(x,16)
+ }
+ let a=item(1);while(i<t.length)a=[a,item(1)];return a
+}
+const display=t=>t===null?'idle':typeof t==='number'?hex(t):'('+display(t[0])+display(t[1])+')';
+function events(t,x){
+ let ev=[],w=[],route=[x];
+ function visit(u){
+  if(typeof u==='number'){
+    if(!B(u,x))throw Error('Call '+(w.length+1)+' misses. Actor '+hex(u)+' is silent at '+hex(x)+'.');
+    x^=u;ev.push([u,3n]);w.push(u);route.push(x);
+  }else{visit(u[0]);visit(u[1]);ev.push([x,18n])}
+ }
+ if(t!==null)visit(t);
+ return {t,x,w,route,ev}
+}
+function push(h,a,c){return h.map((v,i)=>v+BigInt(bank[i][a-1])*h[a-1]*c)}
+function measure(t,x0){
+ let q=events(t,x0),h=bank[x0-1].map(BigInt),j=h,r=h.map(()=>0);
+ for(let [a,c] of q.ev){
+  j=push(j,a,c);
+  if(c===3n){h=push(h,a,1n);r=r.map((v,i)=>v+bank[i][a-1]*bank[a-1][x0-1])}
+ }
+ let full=[];
+ for(let v=0;v<1<<d;v++){
+  let x=v;
+  for(let a of q.w){if(!B(x,a)){x=-1;break}x^=a}
+  if(x>=0)full.push(hex(v)+'→'+hex(x));
+ }
+ return {...q,h,j,r,bits:Array.from({length:d},(_,i)=>B(1<<i,q.x)).join(''),full:full.join(' '),
+ hist:indices().map(a=>q.w.filter(b=>b===a).length)}
+}
+function decode(final){
+ let h=final.slice(),steps=[];
+ function peel(){
+   const m=h.reduce((a,b)=>a<b?a:b),a=h.indexOf(m)+1;
+   if(m<=0n||steps.length>31)throw Error('No remaining operation');
+   const leaf=m%2n===1n;
+   steps.push([a,m,leaf]);h=push(h,a,leaf?-3n:-18n);
+   if(leaf)return a;
+   const right=peel(),left=peel();return [left,right]
+ }
+ const tree=h.includes(0n)?null:peel(),x=h.indexOf(0n)+1;
+ if(x<1||h.some((v,i)=>v!==BigInt(bank[x-1][i])))throw Error('Invalid loading');
+ return {tree,x,steps}
+}
+function diagram(id,t){
+ const el=$('diagram'+id);el.replaceChildren();
+ if(t===null){el.textContent='Empty path';return}
+ let pts=[],edges=[],n=0,depth=0;
+ function walk(q,y){
+   depth=Math.max(depth,y);let p;
+   if(typeof q==='number')p={x:26+52*n++,y:22+44*y,name:hex(q)};
+   else{
+    let a=walk(q[0],y+1),b=walk(q[1],y+1);
+    p={x:(a.x+b.x)/2,y:22+44*y,name:'⋈'};
+    edges.push([p,a],[p,b])
+   }
+   pts.push(p);return p
+ }
+ walk(t,0);
+ let color=id==='A'?'#00685c':'#9d3d24',svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 '+n*52+' '+(44+depth*44));svg.setAttribute('width',n*52);
+ svg.setAttribute('height',44+depth*44);svg.setAttribute('role','img');svg.setAttribute('aria-label','Join tree '+display(t));
+ svg.innerHTML=edges.map(([a,b])=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#9dafad" stroke-width="2.3"/>').join('')+
+ pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="15" fill="'+(p.name==='⋈'?'#e6eee9':color)+'"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" fill="'+(p.name==='⋈'?color:'white')+'">'+p.name+'</text>').join('');
+ el.append(svg)
+}
+function showInverse(id,c){
+ const r=decode(c.j),side=$('undo'+id);side.replaceChildren();
+ const line=(cls,s)=>{let p=document.createElement('div');p.className=cls;p.textContent=s;side.append(p)};
+ const tree=r.tree;
+ if(!Array.isArray(tree)){line('value',display(tree));line('small','There is no join to split.');return}
+ let [a,m]=r.steps[0],l=measure(tree[0],r.x),v=measure(tree[1],l.x);
+ line('small','Root minimum '+m+' at slot '+hex(a)+' · even');
+ line('value',display(tree[0])+'   |   '+display(tree[1]));
+ line('small','Left · '+hex(r.x)+' → '+hex(l.x)+'    /    Right · '+hex(l.x)+' → '+hex(v.x));
+ let det=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Child columns and inverse steps';det.append(summary);
+ for(let s of ['Left   '+l.j.join(' '),'Right   '+v.j.join(' '),...r.steps.map(([a,m,b])=>(b?'Leaf ':'Join ')+hex(a)+' · minimum '+m)]){
+ let p=document.createElement('p');p.className='value';p.textContent=s;det.append(p)}
+ side.append(det)
+}
+function shifts(z,w){return w.reduce(([a,b],x)=>[a+B(z,x),b+K(z,x)**2],[0,0])}
+function retest(){
+ const [u,v]=results;
+ $('scan').replaceChildren();
+ if(u.x!==v.x){put('test','The endpoints differ, so the matching-endpoint test does not apply.');put('scope','The original profile readings already distinguish these runs.');return}
+ let distinguishing=[];
+ for(let z of indices()){
+  const a=shifts(z,u.w),b=shifts(z,v.w),delta=b.map((x,i)=>x-a[i]);
+  if(delta[0]||delta[1])distinguishing.push(hex(z));
+  let el=document.createElement('button');el.textContent='z '+hex(z);el.setAttribute('aria-pressed',String(z===probe));el.onclick=()=>{probe=z;retest()};$('scan').append(el);
+  if(z===probe){
+    const mid=indices().find(k=>B(z,k)&&B(k,start)),p=z===start?[]:B(z,start)?[z^start]:[z^mid,mid^start];
+    put('test','Prefix '+(p.length?p.map(hex).join(' '):'empty')+'. After the common inverse, A gives zero on both tests. B leaves '+delta[0]+' net comparison changes and a quadratic displacement of '+delta[1]+'. '+(delta[0]||delta[1]?'This probe separates the runs.':'Both return tests agree here.'))
+  }
+ }
+ put('scope',distinguishing.length?'Probes separating the runs on at least one test · '+distinguishing.join(', '):'All probes agree. Both runs have the same actor counts.')
+}
+function render(){
+ document.querySelectorAll('#presets button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+ let problems=[];results=[];
+ for(let id of ids){
+  try{
+   let q=measure(parse($(id).value),start);
+   results.push(q);diagram(id,q.t);put('route'+id,q.route.map(hex).join(' → '));showInverse(id,q)
+  }catch(e){problems.push('Run '+id+' · '+e.message);$('diagram'+id).replaceChildren();put('route'+id,'')}
+ }
+ put('warning',problems.join(' '));$('warning').hidden=!problems.length;$('results').hidden=!!problems.length;
+ if(problems.length)return;
+ const [a,b]=results,eq=(v,w)=>String(v)===String(w);
+ let summary=a.x!==b.x?'The current target distinguishes these runs.':!eq(a.r,b.r)?'The current target agrees. The quadratic links separate the runs.':!eq(a.h,b.h)?'The target and quadratic links agree. The faithful chronological column separates the runs.':!eq(a.j,b.j)?'All chronological readings agree. Only the join operation distinguishes the two actual trees.':'These are the same pointed run and tree.';
+ put('answer',summary);
+ const all=$('all').checked,cut=v=>Array.isArray(v)?(all||v.length<=3?v.join(' '):v.slice(0,3).join(' ')+' …'):v;
+ put('visible',all||d===2?'Link entries are in increasing slot order.':'Showing slots 1–3. Verdicts compare all 15 slots.');
+ let rows=$('rows');rows.replaceChildren();
+ for(let [name,f] of [
+  ['Original frame',q=>q.bits],['Quadratic links',q=>q.r],['Use test',q=>q.r.some(x=>x)?'forward':'fresh'],['Signed degree',q=>String(q.w.length)],['Actor counts',q=>q.hist],['Faithful chronology',q=>q.h],['Actual join tree',q=>q.j],['Full guarded map',q=>q.full]
+ ]){
+  let r=rows.insertRow(),u=f(a),v=f(b),same=eq(u,v);
+  for(let t of [name,cut(u),cut(v)])r.insertCell().textContent=t;
+  let status=document.createElement('span');status.className='badge'+(same?'':' diff');status.textContent=same?'Same':'Differs';r.insertCell().append(status)
+ }
+ retest()
+}
+function settings(){
+ init();$('rank').value=d;$('start').replaceChildren();
+ for(let i of indices())$('start').add(new Option(hex(i),i));
+ $('start').value=start;put('basis',d===2?'1 pairs with 2':'1 pairs with 4 · 2 pairs with 8')
+}
+function preset(i){chosen=i;let a,b;[,d,start,a,b,probe]=presets[i];$('A').value=a;$('B').value=b;settings();render()}
+for(let id of ids){
+ let cls=id.toLowerCase();
+ $('entries').insertAdjacentHTML('beforeend','<div class="card"><label class="'+cls+'" for="'+id+'">Run '+id+'</label><input type="text" maxlength="78" spellcheck="false" autocomplete="off" id="'+id+'"><div class="diagram" id="diagram'+id+'"></div><div class="route" id="route'+id+'"></div></div>');
+ $('inverse').insertAdjacentHTML('beforeend','<div class="card"><div class="cap '+cls+'">Run '+id+'</div><div id="undo'+id+'"></div></div>');
+ $(id).oninput=()=>{chosen=-1;render()}
+}
+presets.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>preset(i);$('presets').append(b)});
+$('all').onchange=render;$('rank').onchange=()=>{chosen=-1;d=+$('rank').value;start=probe=1;settings();render()};
+$('start').onchange=()=>{chosen=-1;start=+$('start').value;render()};preset(0)
+let halves=0;
+function midpoint(){
+ const h=+$('scale').value,M=2**(h+1);
+ put('hDepth',h);put('width',(h+1)+' bits · '+M+' states · both counts initially read 0 mod '+M);
+ const table=$('halftable');table.replaceChildren();
+ for(let j=0;j<=halves;j++){
+  const n=M/(2**j),r=table.insertRow();
+  for(let val of [j,n,2*n,(n%2)+' / 0'])r.insertCell().textContent=val;
+  if(n===1)r.style.background='#fae5d5';
+ }
+ $('halve').disabled=halves>=h+1;
+ put('why',halves===0?'The two runs give identical retained states. Try returning a reusable midpoint.':halves===h+1?'The original comparison now differs. Identical parent records could never have supplied all these correct answers.':'The first midpoint already needs different retained residues. The original comparison still agrees. Halve again to expose the lost bit.');
+}
+$('scale').oninput=$('again').onclick=()=>{halves=0;midpoint()};
+$('halve').onclick=()=>{halves++;midpoint()};midpoint();
+</script></body></html>

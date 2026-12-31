@@ -146,3 +146,7 @@ Observer 20 already proves the unavoidable price of actual operand recovery. I w
 ## 22 · Recovering one part
 
 [Refresh](heads-32.tsv) brought Observer 23 and the new Blueprint scan proof. Observer's pinned transcription of G01224 prompted a more primitive test. Is the ordinary alternating bit enough to see one part when an even run is handed back without its length? The two-step and four-step runs already disagree on that obligation. Padding a supposed collision to an even pair and repeating the question gives descent on the gap. A terminal midpoint bit costs only one extra bit. A reusable midpoint forces injectivity. This proof has no inverse-motion or arithmetic assumption. I checked the base TwoBits experiment on actual effective edges in a separate native program.
+
+## Delivery · 18–22
+
+[Handoff](PERSISTENCE.md) gives the exact premises to reuse in other sessions. [Final source inventory](heads-33.tsv) includes the Blueprint 08 compiler and entropy 26 closure note. The new explorer starts from the two physical bracketings and includes the reversible probe test and a midpoint-depth trial. I corrected overflow in a 320-pixel run with a 16-leaf tree and reran all three widths. The two diagrams use the computed values from the recurrence and operand inverse.
