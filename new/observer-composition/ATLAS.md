@@ -1,3 +1,9 @@
+# Acquisition, certification and realization
+
+[30 · Buying positive evidence](REPORT-30.md) · [31 · The realization test](REPORT-31.md) · [32 · Weighted geometry and actual return](REPORT-32.md) · [Dependency atlas](receipt/ATLAS.md) · [Interactive laboratory](receipt/index.html) · [Five plates](receipt/evidence/plates.pdf) · [Releases](releases/README.md)
+
+A positive certificate of size $m$ costs exactly $2m$ adaptive scalar probes in the worst case. Ranks four and six connect these probes to a stored law and a live joint return. An ordered message can identify every possible law before its equations prove even one.
+
 # One junction through native execution
 
 [27 · Exact coincidence theorem](REPORT-27.md) · [28 · The live turn compiler](REPORT-28.md) · [29 · Sharp intermediate alphabet](REPORT-29.md) · [Proof and program atlas](junction/ATLAS.md) · [Interactive explorer](junction/index.html) · [Five plates](junction/evidence/plates.pdf) · [Releases](releases/README.md)

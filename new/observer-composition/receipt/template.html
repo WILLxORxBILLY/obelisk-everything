@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · A receipt in motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f36;background:#f6f4ed;font:16px/1.45 'Liberation Sans',Arial,sans-serif;--ink:#162f36;--sea:#007364;--rust:#a43f1e;--rule:#c6cfca;--blue:#3d57a1}
+main{max-width:1220px;padding:30px 40px;margin:auto}header,footer,.line,.tools,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:12px;letter-spacing:1.6px;font-weight:bold}header{border-top:4px solid;padding:14px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.1vw,51px)/1.1 Georgia,'Liberation Serif',serif;letter-spacing:-1px;margin:16px 0 10px}
+h2{font-size:17px;margin-bottom:12px}h3,.tag,label,.mono,code,th,.score strong,button,select,input,.key{font-family:'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+h3,.tag,label,th,.key{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+small,.soft,footer,.tag,.key,label{color:#486068}nav{border-block:1px solid #8a9a95;padding:8px 0;gap:6px}
+button,select,input{background:#fffefa;font-size:14px;color:var(--ink);border:1px solid #a5b4ad;border-radius:4px;padding:7px;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#006b5e;background:#d8eee6}button.on,.on{background:var(--ink);color:white}button:disabled{opacity:.5;cursor:initial}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da772f}
+label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input[type=range]{padding:0;flex:1;accent-color:var(--sea);min-width:60px}input[type=number]{width:85px}nav button{border:none;background:none;padding:9px 14px}nav button:last-child{margin-left:auto}
+.tools{margin:20px 0 0}.line{margin:14px 0}.row{gap:7px}.line b{font-size:14px}.lead{max-width:940px;color:#33505a;font-size:17px}
+.scores,.split{display:grid;gap:16px;margin:18px 0}.scores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.score{border-top:2px solid var(--ink);padding:10px 0 0}
+.score strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-1.5px}.score small{font-size:14px}.split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+article,aside{background:#fffef9;border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}aside{background:#edf2ec}article p,aside p{font-size:15px}p+p{margin-top:9px}
+.note{border-left:4px solid var(--sea);padding:10px 15px;background:#e2efe9;font-size:16px}footer{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;letter-spacing:.8px}
+.teal{color:var(--sea)}.rust{color:var(--rust)}.blue{color:var(--blue)}.matrix,.grid{display:grid;gap:5px}.matrix{max-width:247px;margin:14px auto}.matrix b,.tile{background:#edf0ec;border-radius:4px;text-align:center;padding:6px 2px;font: bold 15px 'Liberation Mono',monospace}
+.matrix b{padding:4px 0}.matrix b.one,.tile.good{background:#007364;color:white}.tile{font-size:14px;line-height:1.6}.tile.live{outline:3px solid #182e36;outline-offset:1px}.tile.cold{color:#768581;background:#f7f7f4;border:1px dashed #c6cfca}.tile.bad{color:#8d351c;background:#fae1d2}.tile.read{background:#e0e8fb;color:#243f8b}.tile small{display:block;font-size:12px;color:inherit;font-weight:400}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.key{margin-top:14px}.key span{display:inline-block;margin-right:14px}
+code{font-size:14px;overflow-wrap:anywhere}.formula{font:italic 21px Georgia,serif;margin:12px 0}.ruled{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccd5ce;padding:7px 3px}td:last-child,th:last-child{text-align:right}
+svg{display:block;width:100%;height:auto}svg text{font-family:'Liberation Mono',monospace;font-size:14px;fill:var(--ink)}.join{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:18px;margin:12px 0}
+.join b{background:#edf0ec;padding:9px;border-radius:5px;font: bold 22px 'Liberation Mono',monospace}.join b.hit{background:var(--sea);color:white}
+@media(max-width:850px){.split{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}main{padding:18px}.lead{font-size:16px}.grid{gap:7px}nav button{padding:8px}.join{gap:5px}.join b{padding:7px}}
+@media(max-width:550px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:12px}article,aside{padding:13px}nav button,button{font-size:13px}.tools,.line{gap:8px}.tile{font-size:13px}.key{font-size:11px}.score strong{font-size:23px}.join b{font-size:17px}.line b{width:100%}svg text{font-size:23px}.tag,th,td{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.go,.line input{display:none}button,select,input{appearance:none}main{padding:25px 35px}}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; EXPERIMENTS 30–32</span><span id="fig"></span></header><nav id="tabs" aria-label="Experiment"></nav>
+<h1 id="title"></h1><p id="lead" class="lead"></p><div id="ctrl"></div><div id="out" aria-live="polite"></div>
+<footer><span>OBSERVER COMPOSITION &nbsp; / &nbsp; EXACT FINITE TRIALS</span><span id="source"></span></footer>
+</main>
+<script>
+'use strict';
+const D=__DATA__, $=id=>document.getElementById(id),fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):v,
+names=['Acquisition','Certification','Restoration','Live turns','Junction'],
+titles=['How many calls buy a proof?','A unique message can leave rivals','Return the same specimen','Watch a live actor write a rail','What survives the join?'],
+leads=['Each tile is one scalar comparison. The controller knows only the earlier answers. The specimen below is visible to the analyst. Step through a search, then inspect which successes can be delivered.',
+'Fix a call number across every possible law. Compare what an observer can decode from the issuing policy with what a verifier can prove from positive equations alone.',
+'Here the comparison law is known. Only the starting target is hidden. The sensor is 1 and the controller can turn a single target. A silent command has the full listed price.',
+'After acquisition, a common circuit uses the padded law address. Scrub through the actual F18 letters, including temporary values and reversed work. The original specimen is disconnected.',
+'Two actual orders of the same actors reach 15. The two input banks are released there. Try recovering the last actor using only the installed standard law and the surviving target.'],
+sources=['30 · MODEL.PY / PATHS','32 · COUNT.PY / GEOMETRY','32 · PRICED / CONTROLLERS','31 · RAILS / REUSE','31 · RAILS / JOINT'];
+const init={tab:0,n:6,idx:-1,step:18,kind:'path',mode:'adaptive',restore:1,x:4,a:1,y:10,tick:9,mark:1,j:2};
+let s={...init};
+function parity(x){x^=x>>8;x^=x>>4;return 27030>>(x&15)&1}
+function row(n,u,v){let z=0,k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)z|=(((u>>i&v>>j)^(u>>j&v>>i))&1)<<k++;return z}
+function B(n,h,u,v){return parity(h&row(n,u,v))}
+const laws={};
+for(let n of [4,6]){
+ let v=new DataView(Uint8Array.from(atob(D[n].bin),c=>c.charCodeAt(0)).buffer),r=5+3*n*(n-2);
+ laws[n]=Array.from({length:v.byteLength/r},(_,i)=>{let o=r*i;return {h:v.getUint16(o,true),code:v.getUint16(o+2,true),k:v.getUint8(o+4),qs:Array.from({length:n*(n-2)},(_,j)=>Array.from([5,6,7],a=>v.getUint8(o+3*j+a)))}})
+}
+function pick(t){s.idx=laws[s.n].findIndex(v=>v.h===D[s.n].samples[t].h)}
+function sel(id,label,opts,val){return '<label>'+label+'<select id="'+id+'">'+opts.map(([k,v])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function btn(name,what,on=false){return '<button class="'+(on?'on':'')+'" data-do="'+what+'">'+name+'</button>'}
+function slide(k,label,hi){return '<div class="line"><b id="now">'+label+' '+fmt(s[k])+' / '+fmt(hi)+'</b>'+btn('−','prev')+'<input aria-label="'+label+'" type="range" id="'+k+'" min="0" max="'+hi+'" value="'+s[k]+'">'+btn('+','next')+btn('End','end')+'</div>'}
+function stats(...a){return '<div class="scores">'+a.map(([v,k,l,c])=>'<div class="score"><div class="tag">'+k+'</div><strong class="'+(c||'')+'">'+fmt(v)+'</strong><small>'+l+'</small></div>').join('')+'</div>'}
+function parts(l,r,foot){return '<div class="split"><article>'+l+'</article><aside>'+r+'</aside></div><div class="note">'+foot+'</div>'}
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function tools(){
+ let n=s.n,t=s.tab,r=sel('n','Rank',[[4,4],[6,6]],n),bar='',a='';
+ if(t===0||t===3)a='<label>Law # <input aria-label="Law index" id="idx" type="number" min="1" max="'+laws[n].length+'" value="'+(s.idx+1)+'"></label>'+['standard','hard','complete'].map((v,i)=>btn(['Standard','Most misses','All hits'][i],v,D[n].samples[v].h===laws[n][s.idx].h)).join('');
+ if(t<2)bar=slide('step','Call',n*(n-2));
+ if(t===2){
+ let q=D.prices[s.kind];r=sel('kind','Starts',[['path','Full 4'],['six','Full 6'],['sparse','Sparse 4']],s.kind);
+ if(!q.rows.some(z=>z.x===s.x))s.x=q.rows[0].x;
+ a=sel('mode','Policy',[['adaptive','Adaptive'],['fixed','Fixed']],s.mode)+sel('restore','Goal',[[1,'Return'],[0,'Identify']],s.restore)+sel('x','Input',q.rows.map(z=>[z.x,z.x]),s.x)
+ }
+ if(t===3){let opts=Array.from({length:2**n},(_,i)=>[i,i]);a+=sel('a','Actor',opts,s.a)+sel('y','Target',opts,s.y);bar=slide('tick','Turn',D[n].turns)}
+ if(t===4){a=sel('mark','Before release',[[1,'Capture one bit'],[0,'Discard the middle']],s.mark);bar=slide('j','Stage',s.mark?5:2)}
+ $('ctrl').innerHTML='<div class="tools">'+r+a+'</div>'+bar
+}
+function inquiry(f,n){
+ let I=laws[n],E=I,hit=0,delivery=0,grid='',seen=[];
+ for(let [i,[u,v,z]] of f.qs.entries()){
+ let b=z&1,q=row(n,u,v),old=i<s.step;
+ if(old){I=I.filter(l=>parity(l.h&q)===b);hit+=b;if(z&2){E=E.filter(l=>parity(l.h&q));delivery++;seen.push('('+u+', '+v+')')}}
+ grid+='<button data-step="'+(i+1)+'" class="tile '+(!old?'cold':z&2?'good':b?'read':'bad')+(i+1===s.step?' live':'')+'"><small>'+String(i+1).padStart(2,'0')+' · '+(!old?'?':z&2?'send':b?'hit':'miss')+'</small>'+(!old?'···':u+' × '+v)+'</button>'
+ }
+ let mat=Array.from({length:n*n},(_,k)=>{let b=B(n,f.h,1<<Math.floor(k/n),1<<(k%n));return '<b class="'+(b?'one':'')+'">'+b+'</b>'}).join('');
+ return stats([I.length,'Private rivals','including true law','blue'],[E.length,'Evidence rivals','including true law','teal'],[delivery+' / '+f.qs.length/2,'Delivered',hit+' total successes'],[s.step-hit,'Misses',6*s.step+Math.max(0,s.step-f.k)+' turns before setup','rust'])+
+ parts('<h2>Interrogation order</h2><div class="grid">'+grid+'</div><div class="key"><span class="teal">Send · positive proof</span><span class="blue">Hit · private</span><span class="rust">Miss · charged</span></div><p class="ruled"><b>Delivered pairs</b> &nbsp; <code>'+(seen.join(' ')||'None yet')+'</code></p>',
+ '<h2>Specimen '+f.h+' · rank '+n+'</h2><div class="matrix" style="grid-template-columns:repeat('+n+',1fr)">'+mat+'</div><p>Both addresses use the original coordinates. The first axis is the low bit.</p><p class="ruled">Installed address &nbsp; <b>'+(s.step>=f.k?f.code:'pending')+'</b></p>',
+ I.length>1?'The private answers leave competing forms. Every delivered pair also constrains the verifier.':E.length>1?'The controller can answer every comparison now. '+fmt(E.length-1)+' other laws still satisfy all delivered equations.':'<b>Certified.</b> The positive equations alone exclude every other promised law. They say nothing about an unobserved encounter.')
+}
+
+function chart(n){
+ let data=D.geom[n],last=data.length-1,M=laws[n].length,g=data[s.step],cx=i=>52+555*i/last,cy=v=>220-188*Math.log2(v)/Math.log2(M),svg='';
+ for(let j of (n===6?[1,16,256,4096,13888]:[1,2,4,8,16,28])){let y=cy(j);svg+='<path d="M52 '+y+'h555" stroke="#d4dcd8"/><text x="45" text-anchor="end" y="'+(y+5)+'">'+j+'</text>'}
+ for(let i=0;i<=last;i+=last/4)svg+='<text x="'+cx(i)+'" y="248" text-anchor="middle">'+i+'</text>';
+ for(let [k,c] of [['private','#3d57a1'],['messages','#007364']]){
+ let pts=data.map((v,i)=>cx(i)+','+cy(v[k].classes));
+ svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="4" '+(k==='messages'?'stroke-dasharray="8 4"':'')+'/>';
+ for(let [i,v] of data.entries())svg+='<circle cx="'+cx(i)+'" cy="'+cy(v[k].classes)+'" r="'+(s.step===i?6:3)+'" fill="'+c+'"/>'
+ }
+ svg+='<path stroke="#a43f1e" stroke-width="2" d="M'+cx(s.step)+' 10V225"/>';
+ return stats([g.private.classes,'Answer classes','private replies','blue'],[g.messages.classes,'Message classes','order and labels','teal'],[g.forced,'Laws certified','equations alone','rust'],[g.messages.bits,'Message width','binary class address'])+
+ parts('<h2>Classes by call · logarithmic vertical scale</h2><svg viewBox="-26 0 655 265" role="img" aria-label="The number of answer and positive message classes by call">'+svg+'</svg><div class="key"><span class="blue">— Private answers</span><span class="teal">┄ Ordered positives</span><span class="rust">│ Current call</span></div>',
+ '<h2>Calibrated area</h2><div class="formula">A = 1 + Σ Vᵢ / pᵢ</div><p>Use equal mass on all '+fmt(M)+' laws and one indicator per law. Vᵢ is the variance of its posterior probability.</p>'+table([['Disclosure','Σ Vᵢ / pᵢ'],['Answers',fmt(g.private.areaPiUnits)],['Messages',fmt(g.messages.areaPiUnits)]])+'<p class="ruled">The covariance trace agrees with this sum. The constant adds one occupied class.</p>',
+ '<b>Call '+(n===6?18:7)+'.</b> The label sequence already identifies every law to someone who trusts this policy. A recipient checking only the equations can certify its first law at call '+last+'.')
+}
+function restoration(){
+ const q=D.prices[s.kind],v=s.restore?q:q.open,r=v[s.mode==='fixed'?'fixedRows':'rows'].find(z=>z.x===s.x),words=[...r.word],k=q.prices;
+ let bill=0,tiles=r.states.map((x,i)=>{let p=i?k[words[i-1].charCodeAt()-97]:0;bill+=p;let use=r.samples.includes(i),silent=i&&r.states[i-1]===x;
+ return '<div class="tile '+(silent?'bad':use?'good':'')+'"><small>'+(i?words[i-1]+' · +'+p:'input')+'</small>'+x+'<small>'+(use?'read '+r.readings[i]:'—')+'</small></div>'}).join('');
+ if(bill!==r.price)throw Error('price');
+ return stats([bill,'This bill',words.length+' turns'],[r.misses,'Silent','charged in full','rust'],[v.fixed,'Fixed optimum','worst case'],[v.adaptive,'Adaptive optimum','worst case','teal'])+
+ parts('<h2>Actual recipient at every turn</h2><div class="grid">'+tiles+'</div><div class="key"><span class="rust">Peach · unchanged</span><span>Read · sampled sensor</span></div>',
+ '<h2>Actor tariff</h2>'+table([['Letter','Actor','Price'],...q.actors.map((a,i)=>['abcde'[i],a,k[i]])])+'<p class="ruled">Returned bits &nbsp; <code>'+r.samples.map(i=>r.readings[i]).join('')+'</code></p><p>Initial '+r.x+' &nbsp; → &nbsp; final '+r.states.at(-1)+'</p>',
+ s.kind==='sparse'?'The admissible starts are 0, 1, 5 and 13. Flipping an unseen bit can leave this set, so the adaptive controller can save a turn during diagnosis.':'A scan costs '+q.open.fixed+' with either policy. To return the target, the fixed word must restore every permutation position. An adaptive policy can exploit equal values. Read and routing tariffs are separate.')
+}
+function run(f,n,tick,a,y){
+ let d=n*(n-1)/2-1,R=new Uint8Array(D[n].slots).fill(1),i=0,bill=0,active=0,trail=[],facts=[],who=0,op=0;
+ for(let [p,r,m] of [[0,f.code,d],[d,a,n],[d+n,y,n]])for(let k=0;k<m;k++)R[p+k]+=r>>k&1;
+ for(let [t,x,z,w] of D[n].ops){
+  let orig=R[t];op++;trail=[orig];facts=[];who=t;
+  for(let l of w){
+    let act=l==='x'?R[x]:l==='y'?R[z]:Number(l),v=R[t],b=((v>>1&act)^(act>>1&v)^(v>>3&(act>>2))^(act>>3&(v>>2)))&1;
+    R[t]^=act*b;active+=b;trail.push(R[t]);facts.push([l,act,b]);if(++i===tick)break
+  }
+  if(i===tick)break
+ }
+ function value(p,m){let r=0;for(let k=0;k<m;k++){let v=R[p+k];if(v>2||v<1)return 'busy';r|=(v-1)<<k}return r}
+ return {op,who,facts,trail,active,y:value(d+n,n),r:value(d+2*n,1),a:value(d,n),code:value(0,d),clear:R.subarray(d+2*n+1).every(x=>x===1)}
+}
+function live(f,n){
+ const v=s.tick?run(f,n,s.tick,s.a,s.y):{op:0,who:'—',facts:[],trail:[1],active:0,y:s.y,r:0,a:s.a,code:f.code,clear:true},b=B(n,f.h,s.a,s.y);
+ const tiles=v.facts.map(([l,a,z],i)=>'<div class="tile '+(z?'good':'bad')+'"><small>'+l+' · '+a+'</small>'+v.trail[i]+' → '+v.trail[i+1]+'</div>').join('');
+ return stats([fmt(v.op)+' / '+fmt(D[n].ops.length),'Block','literal word'],[v.who,'Recipient','slot number'],[v.active,'Effective','target changes','teal'],[s.tick-v.active,'Silent','issued turns','rust'])+
+ parts('<h2>Current word · each tile shows actor and recipient change</h2><div class="grid">'+(tiles||'Before the first turn')+'</div><div class="key">x, y · live source &nbsp; / &nbsp; 3, 5, 8 · fixed source</div><p class="ruled">One addressed update &nbsp; <code>z ← z + B(actor, z) actor</code></p>',
+ '<h2>Installed command</h2>'+table([['Rail','Now','Goal'],['Law code',v.code,f.code],['Actor',v.a,s.a],['Target',v.y,s.y^(s.a*b)],['Status',v.r,b],['Work slots',v.clear?'clean':'live','clean']])+'<p class="ruled">'+fmt(D[n].slots)+' rail slots plus fixed actors. A temporary value can block binary decoding.</p>',
+ 'The controller powers the schedule. Each command visits all '+fmt(D[n].turns)+' turns. The peak of three possible recipient values at a fixed instant applies to these initialized rails and excludes the mixed acquisition buses.')
+}
+function junction(n){
+ const rows=D.joint.filter(a=>a.n===n),v=rows[0],i=s.j;
+ const paths=rows.map((r,k)=>{let vals=[10,...r.snapshots.map(z=>z[1]),10];return '<h3>Order '+r.order.join(' then ')+'</h3><div class="join">'+vals.map((z,j)=>'<b class="'+(i===j?'hit':'')+'">'+(j<=i?z:'·')+'</b>').join(' → ')+'</div><p>Mark &nbsp; <code>'+(s.mark&&i>0&&i<5?r.snapshots[0][2]:'—')+'</code> &nbsp; Returned actors &nbsp; <code>'+(i>2?r.returned.slice(0,i-2).join(', '):'—')+'</code></p>'}).join('<div class="ruled"></div>');
+ return stats([v.address,'Law address','standard pairing'],[s.mark?1:0,'Extra bits','history cut'],[s.mark?'4 / 1':'?','First undo','two requests','teal'],[s.mark?fmt(v.costs.turns+v.setup+v.acquire):'Blocked','Total turns','complete experiment',s.mark?'':'rust'])+
+ parts('<h2>'+['Ready','Live middle','Release both inputs','First undo','Second undo','Clear the mark'][i]+'</h2>'+paths,
+ '<h2>Successful schedule</h2>'+table([['Resource','Count'],['Setup additions',v.setupOther],['Setup turn',v.setup],['Sensing turns',v.acquire],['Service turns',fmt(v.costs.turns)],['Service slots',fmt(v.costs.slots)]])+'<p class="ruled">Capturing and clearing the low bit each cost seven turns. Reconstructing both actors costs 26.</p>',
+ s.mark?'The low bit of 11 differs from that of 14. A common decoder regenerates the two actors in reverse order using only that bit. It can clear the bit from the last returned actor.':'<b>Refusal.</b> Both surviving targets are 15. A shared decoder has one input and two different required answers. No later comparison of the same data can repair the loss.')
+}
+function redraw(){
+ let n=s.n,t=s.tab,f=laws[n][s.idx];
+ $('out').innerHTML=[inquiry,(_,n)=>chart(n),restoration,live,(_,n)=>junction(n)][t](f,n);
+ let r=document.querySelector('input[type=range]');if(r){$('now').textContent=r.getAttribute('aria-label')+' '+fmt(+r.value)+' / '+fmt(+r.max);for(let b of document.querySelectorAll('.line button'))b.disabled=+r.value===(b.dataset.do==='prev'?0:+r.max)}
+}
+function draw(){
+ if(s.idx===-1)pick('standard');
+ let t=s.tab;$('fig').textContent='0'+(t+1)+' / 05';$('tabs').innerHTML=names.map((k,i)=>btn((i+1)+' '+k,'tab'+i,i===t)).join('')+btn('Reset','reset');
+ $('title').textContent=titles[t];$('lead').textContent=leads[t];$('source').textContent=sources[t];tools();redraw()
+}
+function move(delta){let r=document.querySelector('input[type=range]');if(!r)return;r.value=+r.value+delta;s[r.id]=+r.value;redraw()}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;let a=b.dataset.do;
+ if(b.dataset.step){s.step=+b.dataset.step;draw();return}
+ if(a==='prev'||a==='next'||a==='end')return move(a==='prev'?-1:a==='next'?1:1e8);
+ if(a.startsWith('tab'))s.tab=+a[3];else if(a==='reset')s={...init};else pick(a);draw()
+});
+document.addEventListener('input',e=>{let r=e.target;if(r.type==='range'){s[r.id]=+r.value;redraw()}});
+document.addEventListener('change',e=>{
+ let r=e.target,k=r.id;if(r.type==='range')return;
+ if(k==='idx')s.idx=Math.max(0,Math.min(laws[s.n].length-1,Math.floor(+r.value)-1));
+ else s[k]=['kind','mode'].includes(k)?r.value:+r.value;
+ if(k==='n'){pick('standard');s.step=s.n===4?7:18;s.tick=9;s.a=1;s.y=10}
+ if(k==='mark')s.j=2;
+ draw()
+});
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+draw()
+</script></html>

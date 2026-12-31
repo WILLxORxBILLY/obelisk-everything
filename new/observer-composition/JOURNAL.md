@@ -148,3 +148,9 @@ The union of individually permissible mergers need not be permissible. [25](REPO
 The two crossing histories occupy the same outer line and have exactly the same guarded action. Put the two words through the seven-byte codec. Their first undo requests demand different actors. Use the entire pop transcript as a geometry panel and as the operational separation proof. [Report 27](REPORT-27.md) gives the joint criterion, the balanced crossing obstruction and the 56, 57, 68 and 69-bit boundaries. [Report 28](REPORT-28.md) gives a compositional compiler, a tighter restricted workspace schedule, a pointed alternative and an actual two-child reversible join. [Explore](junction/index.html) or [replay](junction/ATLAS.md).
 
 [29 · Actual peak](REPORT-29.md) exploits a paid initialization promise. A prepared assignment can take three intermediate values on the reachable inputs. An even four-row relation rules out two. The resulting program reuses an original gate slot and the other junction ran through the complete schedule.
+
+## 31 December 2026 · From the positive proof to a live rail
+
+Continued from bc16d7c3. A worst branch can force every positive answer from the previous misses. The negative equations must then isolate the law by themselves. A shifted second pivot pays for each sampled partner in the positive proof as well, giving exact worst-case delivery at twice certificate size. [30](REPORT-30.md).
+
+First checkpoint 6a28edef includes the independent all-rank Lean arguments, adaptive and fixed controls, priced return and initial sensing and reuse programs. Linked the sensed law through both actual undo paths, measured simultaneous routed alphabets and integrated Origin's new reference calibration. [31](REPORT-31.md) · [32](REPORT-32.md). The weighted geometry integral needs the entire route filtration. At call 18 of the rank-six experiment a fully discriminating message partition still leaves all 13,888 equation checks unresolved.

@@ -53,10 +53,17 @@ def model(n,h,UV):
     # External port installation. All available for each episode, accessed by name.
     names={'p1':1,'p3':3,'p5':5,'p8':8}
     names.update({'d'+str(i):1<<(4+i) for i in range(n)})
-    names.update({'a'+str(u):(u<<4)^2 for u,v in UV})
-    names.update({'r'+str(v):v<<4 for u,v in UV})
     matrix=[[B(x,y) for y in names.values()] for x in names.values()]
-    return 'model Issue {\n port ['+','.join(names)+']\n compare = '+json.dumps(matrix,separators=(',',':'))+'\n}\n'
+    s='model Issue {\n port ['+','.join(names)+']\n compare = '+json.dumps(matrix,separators=(',',':'))+'\n}\n'
+    # Law-independent bank construction. These are profiles, never coerced to line endpoints.
+    s+='tagtwo = turn(p3,p1)\n'
+    for u in range(1,1<<n):
+        if u&(u-1):
+            s+=f'r{u} = other(r{u&-u},r{u&(u-1)})\n'
+        else:
+            s+=f'r{u} = d{u.bit_length()-1}\n'
+        s+=f'a{u} = other(r{u},tagtwo)\n'
+    return s
 def script(n,h,UV,retain):
     s=model(n,h,UV);out=[];rest=[];slots=[]
     for i,(u,v) in enumerate(UV):
@@ -123,7 +130,7 @@ def study(n):
                 (here/f'Sense{n}.obl').write_text(s)
             traces.append(dict(tag=tag,h=h,code=c,pc=pc,out=out,rows=rows))
     return dict(turns=hist,paidCalls=2*m,feedback=2*m,retained=len(coords(n))-1,
-        pairedHooks=2**n-1,pureRecipients=2**n-1,railSlots=2*m,fixedNames=3,
+        setupTurns=1,setupOther=2*((1<<n)-1)-n,pairedHooks=2**n-1,pureRecipients=2**n-1,railSlots=2*m,fixedNames=3,
         eventBits=m*(2*n+1),outcomes=traces)
 if __name__=='__main__':
     obj={n:study(n) for n in (4,6)}

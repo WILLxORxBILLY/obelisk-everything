@@ -157,3 +157,12 @@ Run `CHECK_REFS=1 bash junction/verify.sh` here with the absolute historical eva
 * Chromium replays both paths from the embedded schedules and exercises all eleven cuts. [Visual log](junction/evidence/visual.log). Screens and PDF may depend on browser and font versions.
 
 The initial full log covers Reports 27–28. Report 29 adds five Lean dependency checks, nine individually reversed native judgments, a second streamed evaluator run on the opposite junction and three new schedules. The full archive log includes all three reports. The Lean audit of entire instruction lists applies to the original three streams. The newer schedules use Lean-checked assignment words, written induction and literal replay.
+
+## Reports 30–32 · Acquisition through joint return
+
+Run `CHECK_REFS=1 bash receipt/verify.sh` with the absolute evaluator path in `B`, or `bash REPLAY.sh` at the release root. This adds Node.js 24.22.3 and g++ 14.2.0 with C++20 to the tools listed for 27–29. [Proof coverage and source map](receipt/ATLAS.md) · [Log](receipt/evidence/replay.log).
+
+* 27 pinned inputs. 78 Lean dependency reports. The lower bound and positive existence theorem are formalized for all ranks. The complete adaptive algorithm has a written general proof with Lean lemmas and exhaustive tests in dimensions four and six.
+* 191 native judgments in 20 sources reversed individually. The historical evaluator also supplies actual feedback to the host policy, runs ten direct reuse tests and four complete junction graphs. The latter connect one measured standard branch directly to both continuations at each rank.
+* Both scalar decision tables replayed over every promised law. Bit-parallel execution of 7,168 rank-four and 263,872 rank-six cases. The rank-six suite includes all coefficient probes and a smaller set of further commands per law. The fixed rank-four cost uses a finite C++ exhaustion with an independently checked witness.
+* Browser audit of the archived replies for 13,916 laws and codes, 162 complete live calls, navigation, erasure, price rows and six viewport widths. The five plates are generated from the embedded data and schedules. Exact PDF bytes may vary by platform.
