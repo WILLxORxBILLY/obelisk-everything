@@ -1,6 +1,6 @@
 # A single crossing test for the conditional phase law
 
-[Report 26](README.md) · [Exact program](width.py) · [Data](width.json) · [Checks](width.log) · [Observer 24](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a93293dc/new/observer-composition/REPORT-24.md)
+[Report 26](README.md) · [Exact program](width.py) · [Data](width.json) · [Checks](width.log) · [Lean squares](lean/Crossing.lean) · [Observer 24](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a93293dc/new/observer-composition/REPORT-24.md)
 
 ## 1. Returning to the original scalar equation
 

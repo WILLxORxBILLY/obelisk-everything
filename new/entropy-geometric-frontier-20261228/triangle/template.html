@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' data:">
+<title>Entropy and action • Obelisk 26</title>
+<style>
+:root{--ink:#112d40;--steel:#47637a;--teal:#007468;--red:#b84228;--paper:#fffefa;--blue:#3968b0;--line:#cfdddd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header div,nav div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:var(--ink);color:white;padding:34px 0 30px;background-image:radial-gradient(at top right,#14534f,transparent 57%)}
+header p{color:#d7eaea;max-width:780px;font-size:1.17em;margin-bottom:0}
+header small{color:#a5e7d8}
+small,h3{color:var(--teal);font-size:.77em;font-weight:760;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em;margin:12px 0 18px}
+h1{font-size:clamp(44px,6vw,77px)}
+h2{font-size:clamp(30px,4.2vw,51px)}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav div,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;padding-block:14px}
+nav a{color:var(--teal);text-decoration:none;font-size:15px;font-weight:650}
+nav a:hover{text-decoration:underline}
+section{padding:38px 0 28px;border-bottom:1px solid #c4d2cf}
+p{max-width:840px}
+figure{background:var(--paper);border:1px solid var(--line);margin:22px 0 8px;overflow:auto}
+img{min-width:780px;width:100%;display:block}
+details{padding:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:680}
+.controls{align-items:flex-end}
+label{display:block;font-size:.86em;color:var(--steel);font-weight:630}
+button,select{cursor:pointer;border:1px solid #8fa5b2;font:600 16px system-ui;padding:9px 12px;border-radius:5px;background:var(--paper);color:var(--ink);max-width:100%}
+select,input{display:block;margin-top:5px;accent-color:var(--teal)}
+button:hover,button.active{background:var(--ink);color:white}
+button:disabled{opacity:.45}
+.panel,.pair>div{background:var(--paper);padding:22px;border:1px solid var(--line);border-radius:6px;margin-top:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note,footer{color:var(--steel);font-size:.92em}
+.result{border-left:4px solid var(--teal);padding:7px 16px;margin:14px 0;background:#e1efea}
+.value,.bad{font-weight:680;color:var(--teal);font-variant-numeric:tabular-nums}
+.bad{color:var(--red)}
+#waitlist,#bounds{overflow-x:auto}
+#waitlist td,#bounds td{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+tr.focus{background:#e1efea}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:7px 0}
+.grid button{font-weight:500;padding:6px 1px;font-size:14px}
+.grid button.on{background:#c6ebe2;color:var(--ink);border-color:#479187}
+.grid button.active{color:white;background:var(--ink)}
+svg{width:100%;display:block}
+#diagram{max-height:355px}
+.track{display:grid;grid-template-columns:114px 1fr;align-items:center;color:var(--steel);font-size:.87em;margin:7px 0}
+.track b{display:block;height:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+output{display:block;margin:12px 0}
+input[type=range]{width:min(100%,445px)}
+footer{padding:22px 0 44px}
+@media(max-width:710px){body{font-size:16px}.pair{grid-template-columns:1fr;gap:0}.panel,.pair>div{padding:14px}main,header div,nav div{padding-inline:14px}td,th{padding:7px 3px;font-size:12px}nav div{gap:8px 14px}.controls{gap:8px}label{max-width:100%}figure:before,.graph:before{content:"Scroll to see the full diagram →";padding:9px;display:block;font-size:.8em;color:var(--steel)}}
+@media print{nav,button{display:none}img{min-width:0}section,figure,.pair{break-inside:avoid}figure{overflow:visible}}
+.big{font-family:Georgia,serif;font-size:29px;line-height:1.3}
+.tile{font-variant-numeric:tabular-nums;line-height:1.55;margin-top:9px}
+
+#angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#angles input{width:100%}.gauge{height:12px;display:block;background:#08746a}
+#disk{touch-action:none;cursor:crosshair}
+#mount{width:100%;height:83vh;background:white;border:1px solid var(--line)}
+.grid span{text-align:center;border-radius:4px;padding:7px 0;color:white;font-size:1.3em}
+code{font:600 .98em ui-monospace,monospace;letter-spacing:.03em}
+.kpi{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.kpi b{font:2em Georgia,serif;display:block;color:var(--teal)}
+.legend{display:inline-block;width:13px;height:13px;border-radius:4px;margin:0 6px 0 0}
+label.wide{width:min(100%,280px)}.wide input{width:100%}
+#live code{font-size:.86em}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink);font-size:15px}
+html{scroll-padding-top:60px}
+nav{position:sticky;top:0;z-index:5}nav div{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+b{color:var(--teal)}#space1,#space2{cursor:grab;touch-action:none;background:#f9faf6}
+#space1:active,#space2:active{cursor:grabbing}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stats>div{padding:10px 14px;border-top:1.5px solid var(--teal);color:var(--steel);font-size:14px}
+.stats b{font:400 29px Georgia;display:block;overflow-wrap:anywhere}
+label{flex:1 1 160px}iframe{width:100%;height:80vh;border:0;margin-top:14px}
+#grid{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;padding:9px 0}
+#grid button{min-width:0;aspect-ratio:1/1.28;padding:0;border:0;border-radius:1px}
+#grid button:hover,#grid button:focus-visible,.here{outline:2px solid var(--red);z-index:1}#grid button.here{background:#bd4027!important}
+@media(max-width:710px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:24px}#grid{gap:1px}label{flex-basis:143px}.stats>div{padding:8px 4px}summary{font-size:16px}}
+</style><body><header><div><small>Obelisk &nbsp; / &nbsp; December 21 return &nbsp; / &nbsp; 26</small>
+<h1>Which distinctions survive?</h1>
+<p>Two preparations can agree on every sign history at a uniform starting phase and still respond differently to the same control. Explore what a reversible action reveals, from a single move to a whole orbit.</p></div></header>
+<nav><div><a href="#root">01 &nbsp; Fold</a><a href="#move">02 &nbsp; Transfer</a><a href="#names">03 &nbsp; Address</a><a href="#pulse">04 &nbsp; Order</a><a href="#fibre">05 &nbsp; Memory</a><a href="#inverse">06 &nbsp; Recovery</a><a href="#plates">Plates &amp; sources</a></div></nav>
+<main>
+<section id="root"><small>01 &nbsp; / &nbsp; Original geometry</small><h2>From an annulus to a disk</h2>
+<p>At depth d the radius r runs from d to 1. The shaded area is πU in both views. Drag either drawing to orbit the two surfaces. The colored ring marks the selected radius.</p>
+<div class="controls"><button id="pole">Counted crossing</button><button id="eq">Equilibrium</button><button id="cone">Cone</button><button id="rim">Rim</button><button id="apex">Apex</button><button id="reset">Reset camera</button></div>
+<div class="controls"><label>Depth <b id="depthVal"></b><input id="depth" type="range" min="0" max="1000"></label><label>Variance share <b id="shareVal"></b><input id="share" type="range" min="0" max="1000"></label><label>Azimuth <b id="azVal"></b><input id="az" type="range" min="0" max="360" value="32"></label></div>
+<div class="pair"><div><h3>Cone and cylinder</h3><div id="space1"></div><div class="note">Blue cone · teal wall · red radius at height 1 − d</div></div><div><h3>Folded positive branch</h3><div id="space2"></div><div class="note">The cone folds to the axis. Gold marks the equilibrium circle.</div></div></div>
+<div class="stats" id="stats"></div><div id="coords" class="result"></div>
+<div class="pair"><div><h3>Two feet on the meridian</h3><div id="mer"></div></div><div><h3>Which entropy is maximal?</h3><div id="ent"></div><p id="entropyNote" class="note"></p></div></div>
+</section>
+<section id="move"><small>02 &nbsp; / &nbsp; The two operators</small><h2>One reversible exchange</h2>
+<p>Exchange t units each way between labels of masses u and v. The move sign is negative on transferred units. This adjustable mass table is a separate experiment from the actual packet.</p>
+<div class="controls"><button id="fair">Half exchange</button><button id="puncture">Punctured plane</button><button id="asym">Unequal pair</button><button id="full">Full swap</button></div>
+<div class="controls"><label>u &nbsp; <b id="un"></b><input id="u" type="range" min="1" max="20"></label><label>v &nbsp; <b id="vn"></b><input id="v" type="range" min="1" max="20"></label><label>t &nbsp; <b id="tn"></b><input id="t" type="range" min="0"></label></div>
+<div class="pair"><div><h3>Flow and compressed action</h3><div id="flow"></div><div id="actionTable"></div></div>
+<div><h3>The exact region of single pairs</h3><div id="region"></div><div id="spectrum"></div></div></div>
+<div class="result" id="energy"></div>
+<div class="panel"><h3>Same signed maximum, different response spectrum</h3><p class="note">Continuous equilibrium at d = 0. Both conditional means ±1/√2 have mass one half throughout. Vary the mass on unequal pairs with zero action contrast.</p>
+<label>Mass on unequal pairs <b id="wn"></b><input id="wm" type="range" min="0" max="1000" value="710"></label>
+<div id="eqStats" class="stats"></div><div id="eqBar"></div></div>
+</section>
+<section id="names"><small>03 &nbsp; / &nbsp; Original packet</small><h2>Change a name in two turns</h2>
+<p>Keep all 4,382 words. Each of the 286 inactive flats has weight 512. Each of the eight addresses has 512 unit-weight words. Choose a parity mask. The command toggles address bit zero if that parity is one. Two fixed turns restore the code and private state.</p>
+<div class="controls"><label>Phase assignment<select id="chart"></select></label><label>Raw code <b id="qn"></b><input id="code" type="range" min="0" max="511" value="13"></label><label>Address <b id="an"></b><input id="addr" type="range" min="0" max="7" value="0"></label></div>
+<div class="controls"><label>Raw comparison <b id="mn"></b><input id="mask" type="range" min="1" max="511" value="128"></label><button id="sign">Sign</button><button id="four">Mask 4</button><button id="msb">Mask 128</button><button id="slide">Apply slide</button><button id="advance">Advance</button></div>
+<div id="active" class="result"></div>
+<div class="pair"><div><h3>Eight addresses, two outcomes each</h3><div id="address"></div><div class="note">Four direction differences have loss one. Four symmetric readings and all 286 flats have zero loss.</div></div>
+<div><h3>With advance available</h3><div id="period"></div><div id="command"></div></div></div>
+<div class="panel"><h3>One common origin, two possible banks</h3><div class="controls"><button id="tripleA">Masks 2, 4, 6</button><button id="tripleB">Masks 2, 4, 7</button></div><p class="note">Here the phase stays fixed. Every one- and two-command law including the original sign agrees across the banks. Compare all three jointly.</p><div id="trip"></div></div>
+</section>
+<section id="pulse"><small>04 &nbsp; / &nbsp; Fixed linear reuse</small><h2>Can the pulses select an advance?</h2>
+<p>Every colored position marks an advance reachable by a supported odd pulse. Pick a phase to inspect its actual word and successor. Pulse reuse here requires a fixed word on the prepared state.</p>
+<div class="controls"><label>Pair of advances<select id="duo"><option value="old">Report 24 optimum · 224 vs 222</option><option value="joint">Joint optimum · 128 vs 128</option></select></label><label>Phase <b id="pn"></b><input id="phase" type="range" min="0" max="511" value="7"></label><button id="diff">Changed pair</button><button id="mate">Opposite</button></div>
+<div class="pair"><div><h3>Every step in chronological order</h3><div id="grid"></div><div class="note">32 steps per row · teal reachable · pale unavailable · gold changed edge · red selection</div></div><div><h3>Same initial phase</h3><div id="step"></div><div id="symmetry" class="note"></div></div></div>
+<div id="trade" class="panel"></div></section>
+<section id="fibre"><small>05 &nbsp; / &nbsp; Conditional response</small><h2>Which uncertainty was removed?</h2>
+<p>Choose a residue display or a chronological sign prefix on the 265-dimensional preparation. Each dot is one phase. The selected cell determines the remaining sign bias, affine hull and common effective actors on the full rank-534 comparison bank.</p>
+<div class="controls"><label>Retained display<select id="mode"><option value="res">Phase residue</option><option value="seq">First signs</option></select></label><label>Retained bits <b id="bn"></b><input id="nb" type="range" min="0" max="9" value="5"></label><label>Label <b id="ln"></b><input id="label" type="range" min="0" max="31" value="0"></label></div>
+<div id="bank" class="stats"></div>
+<div class="pair"><div><h3>Selected fibre</h3><div id="dots"></div><p class="note">Blue plus · rust minus · pale outside the selected label</p></div><div><h3>Information and common choice</h3><div id="growth"></div><p id="budget" class="note"></p></div></div>
+<div id="fibres" class="result"></div>
+<div class="panel"><h3>Count the states from the swept areas</h3>
+<p>At one counted address, add the area swept by every nonempty product of the nine chronological signs. Divide by π and add one for the original cell. Change the display above to compare two ways of retaining five bits.</p><div id="bill" class="stats"></div>
+<div class="pair"><div><h3>Area ÷ π by product length</h3><div id="degrees"></div><div class="note">Gold sums the nine single comparisons. Teal sums joint comparisons.</div></div>
+<div><h3>One product on the folded disk</h3><div id="oneArea"></div><label>Slot mask <b id="pm"></b><input id="product" type="range" min="1" max="511" value="3"></label><p id="slides" class="note"></p></div></div></div></section>
+<section id="plates"><small>Mathematical plates</small><h2>Evidence and previous experiments</h2><p>Ten vector plates. Scroll across on a small screen. The arithmetic uses exact packet data. Sliders and spatial projection use floating-point display values.</p>
+@plates@
+<details id="prev"><summary>Open the embedded Report 25 atlas</summary><iframe id="old" title="Report 25"></iframe></details></section>
+<footer>Obelisk · Report 26 · Reproducible from the triangle directory. Source inputs come from Reports 23–25 and the published 294-name partition. Controls select experiments only. No probability on actors, redraw or clock is assumed.</footer></main>
+<script>
+const D=@data@, $=id=>document.getElementById(id),val=id=>+$(id).value,set=(id,v)=>$(id).innerHTML=v,
+each=(ids,f)=>ids.split(' ').forEach(x=>$(x).oninput=f),click=(id,f)=>$(id).onclick=f,range=n=>Array.from({length:n},(_,i)=>i),
+ink='#0e323a',teal='#00766a',blue='#366db2',red='#ba4828',gold='#ba7e0e',light='#d8e4e0',steel='#628387',
+svg=(s,h=300)=>`<svg viewBox="0 0 460 ${h}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`,
+line=([x,y],[u,v],c=ink,w=1,o=1)=>`<path d="M${x},${y}L${u},${v}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`,
+dot=([x,y],r=4,c=red)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+txt=([x,y],t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,
+path=(points,c,w=1,o=1,b='none')=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="${w}" fill="${b}" opacity="${o}"/>`,
+seq=(f,n=80)=>range(n+1).map(i=>f(i/n)),fmt=x=>Math.abs(x)<5e-8?'0':x.toFixed(6),
+table=rows=>'<table>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',
+stats=rows=>rows.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join(''),
+g=x=>Math.abs(x)>=1?0:1-((1+x)*Math.log2(1+x)+(1-x)*Math.log2(1-x))/2,
+par=x=>x.toString(2).replaceAll('0','').length%2, tau=2*Math.PI, frac=(n,d)=>{let a=Math.abs(n),b=d;while(b)[a,b]=[b,a%b];return d===a?n/a:n/a+'/'+d/a},
+bars=rows=>svg(rows.map(([k,v,c],i)=>txt([6,21+35*i],k,'start')+line([178,16+35*i],[364,16+35*i],light,10)+line([178,16+35*i],[178+186*v,16+35*i],c,10)+txt([454,21+35*i],fmt(v),'end')).join(''),rows.length*35);
+let yaw=-.8,tilt=.43,depth,share;
+function scene(){
+ const d=depth,u=share*(1-d*d),s=Math.sqrt(u),r=Math.sqrt(d*d+u),az=val('az')*tau/360,cross=d==6/7&&share==4/39;
+ set('depthVal',fmt(d));set('shareVal',d==1?'undefined':fmt(share));set('azVal',val('az')+'°');
+ for(let k=0;k<=1;k++){
+ const pt=(t,v,z)=>[230+158*v*Math.cos(t+yaw),185-158*((z-.5)*Math.cos(tilt)-v*Math.sin(t+yaw)*Math.sin(tilt))],
+ ring=(v,z,c=teal,w=1,o=.24)=>path(seq(t=>pt(t*tau,v,z)),c,w,o),
+ outer=z=>k?Math.sqrt(1-z*z):1;
+ let a='',h=k?d:1-d,rad=k?s:r,lo=k?0:d;
+ for(let j=0;j<=10;j++){let z=j/10;a+=ring(outer(z),z);if(!k)a+=ring(1-z,z,blue,1,.35)}
+ for(let j=0;j<16;j++){
+ let t=j*tau/16;
+ a+=path(seq(x=>pt(t,k?Math.cos(x*Math.PI/2):1,k?Math.sin(x*Math.PI/2):x),36),teal,1,.35);
+ if(!k)a+=line(pt(t,1,0),pt(t,0,1),blue,1,.4)
+ }
+ a+=ring(1,0,teal,2,1)+line(pt(0,0,0),pt(0,0,1),ink,1.5)+ring(k?Math.SQRT1_2:1,k?0:1,k?gold:teal,2,1);
+ a+=path([...seq(t=>pt(t*tau,rad,h)),...seq(t=>pt((1-t)*tau,lo,h))],'none',0,.28,red)+ring(rad,h,red,2,1)+ring(lo,h,blue,1.7,.9);
+ a+=line(pt(az,0,h),pt(az,1,h),ink,1.35)+line(pt(az,lo,h),pt(az,rad,h),red,4)+dot(pt(az,rad,h),7,ink)+dot(pt(az,rad,h),4,'white');
+ a+=txt([230,372],(k?'s = ':'r = ')+fmt(rad)+'    ·    '+(k?'d = ':'h = ')+fmt(h));
+ set('space'+(1+k),svg(a,388))
+ }
+ set('stats',stats([['Depth d',cross?'6/7':fmt(d)],['Radius squared',cross?'16/21':fmt(r*r)],['Unresolved U',cross?'4/147':fmt(u)],['Resolved V',cross?'5/21':fmt(1-r*r)]]));
+ set('coords',(cross?'294 names · 4,382 words · original C = 4/147 bit. ':'')+'Shell residual 64U − 3r⁴ = '+fmt(64*u-3*r**4)+' &nbsp; · &nbsp; '+(Math.abs(u-1+r*r)<1e-9?'Equal variance. S + C is maximal at this depth only with constant |m|.':'Equal variance requires U = '+fmt((1-d*d)/2)));
+ const p=(x,y)=>[85+235*x,26+235*y];
+ set('mer',svg(path([p(0,0),p(1,0),p(1,1),p(0,0)],blue,1.8,1,'#edf3f6')+path(seq(z=>p(z,z*Math.sqrt(1-3*z*z/64))),red,2)+path(seq(z=>p(Math.sqrt((1+z*z)/2),z)),gold,2)+line(p(d,d),p(r,d),ink,2)+line(p(r,d),p(r,r),ink,2)+dot(p(d,d),5,blue)+dot(p(r,r),5,blue)+dot(p(r,d),5,red)+txt([86,17],'Apex','start')+txt([332,246],'Pole','start')+txt([42,166],'Height')+txt([215,281],'Radius →')));
+ set('ent',bars([['Axial H',g(d),ink],['Spectral S',g(r),blue],['C minimum',u,teal],['C maximum',g(Math.sqrt(1-u)),teal],['H − S',g(d)-g(r),red]]));
+ set('entropyNote','Gold is equal variance, red the first shell. Blue feet (d, h) and (r, 1 − r) lie on the cone. The envelopes allow arbitrary conditional laws. At d = 0 the axial maximum fills the disk, S peaks at its center and C at its rim. '+(d===0&&share===.5?'At equilibrium S = C maximum = 0.600876 bit.':''))
+}
+function choose(d,x){depth=d;share=x;$('depth').value=d*1000;$('share').value=x*1000;scene()}
+for(let [id,ar] of Object.entries({pole:[6/7,4/39],eq:[0,.5],cone:[.65,0],rim:[0,1],apex:[0,0]}))click(id,()=>choose(...ar));
+click('reset',()=>{yaw=-.8;tilt=.43;scene()});each('depth',()=>{depth=val('depth')/1000;scene()});each('share',()=>{share=val('share')/1000;scene()});each('az',scene);
+for(let id of ['space1','space2']){
+ let last=null,o=$(id);o.onpointerdown=e=>{o.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ o.onlostpointercapture=()=>last=null;
+ o.onpointermove=e=>{if(last){yaw+=(e.clientX-last[0])*.014;tilt=Math.max(.03,Math.min(1.49,tilt+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY];scene()}}
+}
+choose(6/7,4/39);
+function pair(){
+ let u=val('u'),v=val('v');$('t').max=Math.min(u,v);let t=val('t'),n=u+v,d=1-4*t/n,l=1-t/u-t/v,x=1-2*t/u,y=1-2*t/v,U=1-(u*x*x+v*y*y)/n;
+ for(let k of ['u','v','t'])set(k+'n',val(k));
+ let f='';
+ for(const [j,a] of [u,v].entries()){
+ let x=95+270*j;
+ f+=dot([x,74],44,light)+txt([x,79],(j?'v = ':'u = ')+a)+txt([x,145],'Fixed '+(a-t));
+ for(let i=0;i<a;i++)f+=dot([x-54+12*(i%10),171+13*Math.floor(i/10)],5,i<t?red:teal);
+ }
+ let w=1+8*t/Math.max(u,v);
+ f+=line([142,63],[318,63],red,w)+line([142,86],[318,86],red,w)+txt([230,47],t+' →')+txt([230,114],'← '+t);
+ set('flow',svg(f,210));
+ set('actionTable',table([['From / to','u','v'],['u',frac(u-t,u),frac(t,u)],['v',frac(t,v),frac(v-t,v)],['Means',frac(u-2*t,u),frac(v-2*t,v)],['Signed losses',frac(4*t*(u-t),u*u),frac(4*t*(v-t),v*v)]]));
+ let p=(a,b)=>[225+192*a,224-b*195],lo=a=>2*(1-a*a)/(3+a);
+ set('region',svg(path([...seq(a=>p(a*2-1,1-(a*2-1)**2)),...seq(a=>p(1-a*2,lo(1-a*2)))],teal,1.5,1,'#cce8de')+line(p(-1,0),p(1,0))+line(p(0,0),p(0,1),steel)+path(seq(a=>p(a*2-1,(1-(a*2-1)**2)/2)),gold,2)+dot(p(6/7,4/147),4,blue)+dot(p(d,U),6,red)+txt([225,18],'U')+txt([33,246],'−1')+txt([225,246],'signed d')+txt([417,246],'+1')+txt([228,277],'Red pair · gold equal variance · blue counted')));
+ let z=u*v-t*n;
+ set('spectrum',table([['Signed d',frac(n-4*t,n)],['U',fmt(U)],['Contrast λ',frac(z,u*v)],['Action losses','0, '+frac((u*v)**2-z*z,(u*v)**2)]]));
+ set('energy','Third moment difference b₁ − b₁ᴳ = '+frac(4*t**3*(u-v)**2,n*u*u*v*v)+' &nbsp; · &nbsp; '+(u==v||!t?'The two entire return laws agree on the displayed contrast sign.':'The meridian agrees. The higher returns differ because a move connects distinct conditional means.'))
+}
+for(let [k,a] of Object.entries({fair:[8,8,4],puncture:[1,2,1],asym:[10,5,3],full:[4,4,4]}))click(k,()=>{$('u').value=a[0];$('v').value=a[1];$('t').max=Math.min(a[0],a[1]);$('t').value=a[2];pair()});
+each('u v t',pair);$('asym').click();
+function mix(){
+ let a=Math.SQRT1_2,w=val('wm')/1000/(1+a),c=g(a),sum=(1-w)*c+.5*w;
+ set('wn',fmt(w));set('eqStats',stats([['Spectral S',fmt(c)],['Conditional C',fmt(c)],['Action average',fmt(sum)],['Loss in bits',fmt(c-sum)]]));
+ set('eqBar',bars([['Eigenvalue +1/√2',(1-w-w*a)/2,teal],['Eigenvalue −1/√2',(1-w+w*a)/2,blue],['Eigenvalue 1',w/2,red],['Eigenvalue 0',w/2,gold]]))
+}
+each('wm',mix);mix();
+const names={literal:'Prescribed',old:'Optimized',near:'Exchange 7 ↔ 263',three:'Rank three',joint:'Joint optimum',swap:'Exchange 0 ↔ 256'},charts=D.charts;
+set('chart',Object.entries(names).map(([key,s])=>`<option value="${key}">${s}</option>`).join(''));$('chart').value='joint';
+function read(){
+ let k=$('chart').value,q=val('code'),a=val('addr'),v=val('mask'),m=charts[k],i=m.phase.indexOf(q),b=par(q&v),p=m.period[v],ph=m.stable.find(z=>z>=p),z=D.levels[Math.log2(p)],X=q&1?'−':'+';
+ set('qn',q);set('an',a);set('mn',v);
+ let raw=(q>>1&63)|(q>>7<<10);raw|=((a^raw^(raw>>3))&7)<<6;raw|=((q^par(raw))&1)<<9;
+ set('active',`Name ${286+a} · phase ${i} · sign ${X} · leaves 0–11 &nbsp; <b>${raw.toString(2).padStart(12,'0').split('').reverse().join('')}</b><br>Mask ${v} reads ${b} · next address ${a^b} · raw code remains ${q}`);
+ let t='';
+ for(let j=0;j<4;j++){
+ const y=34+69*j;
+ t+=line([84,y],[374,y],light,5)+txt([230,y-12],'256 each way');
+ for(let w of [0,1]){
+ let j0=2*j+w,x=62+335*w;
+ t+=dot([x,y],21,j0==a?'#fac1a8':light)+txt([x,y+5],286+j0);
+ }
+ }
+ t+=line([62+335*(a%2),34+69*(a>>1)+24],[62+335*((a^b)%2),34+69*(a>>1)+24],red,3)+dot([62+335*((a^b)%2),34+69*(a>>1)+24],5,red);
+ set('address',svg(t,285)+'<div class="note">256 stay at each name. Orange is the start, red the output.</div>');
+ set('period',table([['Least period',p],['Added bits',Math.log2(p)],['Total labels',286+8*p],['U on the packet',z.U],['r²',z.t],['Crossing',p<=32?'preserved':'lost'],['Period with all supported pulses',ph],['Common count at this residue','2^'+z.cells[i%p].q]]));
+ set('command','<p class="note">Every delay is tested on the same possible origin. With this assignment '+m.period.slice(1).filter(t=>t<=32).length+' nonzero raw masks preserve the crossing when individually combined with advance.</p>')
+}
+each('chart code addr mask',read);
+for(let [id,m] of Object.entries({sign:1,four:4,msb:128}))click(id,()=>{$('mask').value=m;read()});
+click('slide',()=>{$('addr').value=val('addr')^par(val('code')&val('mask'));read()});
+click('advance',()=>{let A=charts[$('chart').value].phase;$('code').value=A[(A.indexOf(val('code'))+1)%512];read()});
+function triple(v){
+ let c=range(8).map(()=>[0,0]);
+ for(let q=0;q<512;q++)c[par(q&2)+2*par(q&4)+4*par(q&v)][q&1]++;
+ set('trip',table([['Triple','Positive','Negative','Bias'],...c.map(([u,w],i)=>[i.toString(2).padStart(3,'0').split('').reverse().join(''),u,w,u+w?frac(u-w,u+w):'empty'])])+`<div class="result">${v===6?'XOR = 0 · two bits · crossing preserved':'XOR = sign · three bits · crossing lost'}</div>`)
+}
+click('tripleA',()=>triple(6));click('tripleB',()=>triple(7));triple(6);read();
+function steps(){
+ let old=$('duo').value=='old',A=old?charts.old:charts.joint,B=old?charts.near:charts.swap,i=val('phase'),j=(i+1)%512;
+ set('pn',i);
+ for(let k=0;k<512;k++){
+ const el=$('grid').children[k];el.className=i===k?'here':'';
+ el.style.background=A.edge[k]!==B.edge[k]?gold:A.edge[k]?teal:light
+ }
+ let row=(k,f)=>[k,f(A),f(B)];
+ set('step',table([['Phase '+i,'First','Second'],row('Code',z=>z.phase[i]),row('Next code',z=>z.phase[j]),row('Next sign',z=>z.phase[j]&1?'−':'+'),row('Matching pulse',z=>z.edge[i]||'none'),row('Matches in cycle',z=>z.edge.filter(Boolean).length),row('Liftable pulses',z=>z.mask.length),row('Compatible masks',z=>z.period.slice(1).filter(p=>p<=32).length)]));
+ set('symmetry',old?'A two-position change alters the number of edges in the pulse graph, even allowing reversal. Try codes 13 and 15 in the address experiment.':'Exchanging positions 0 and 256 leaves even this edge count unchanged. The transposition conjugates pulse 1 to a map with displacement 5 at a moved endpoint and 1 on an untouched edge.')
+}
+set('grid',range(512).map(i=>`<button title="Phase ${i}" aria-label="Phase ${i}"></button>`).join(''));
+[...$('grid').children].forEach((o,i)=>o.onclick=()=>{$('phase').value=i;steps()});
+click('diff',()=>{$('phase').value=$('duo').value=='old'?7:0;steps()});click('mate',()=>{$('phase').value=val('phase')^256;steps()});
+each('phase',steps);each('duo',()=>$('diff').click());steps();
+set('trade','<h3>Verified placements</h3>'+table([['Assignment','Pulses','Raw masks¹','Stable bits²'],...Object.entries(names).map(([k,s])=>[s,charts[k].mask.length,charts[k].period.slice(1).filter(p=>p<=32).length,Math.log2(Math.max(...charts[k].stable.filter(p=>p<=32)))])])+'<p class="note">¹ Nonzero raw masks preserving the crossing with advance. ² Maximum invisible phase bits under advance and all supported pulses. The specific leaf-9 pulse needs binary span 511 on the prescribed chart and 265 on the optimized chart.</p>');
+function price(){
+ let b=val('nb'),p=2**b,m=$('mode').value=='res';$('label').max=p-1;
+ let y=val('label'),L=D.levels[b],C=m?L.cells:D.windows[b],c=C[y],n=512/p;
+ areaPrice(b,m);set('bn',b);set('ln',y);
+ let code=charts.literal.phase,a=range(512).filter(i=>(m?i:code[i])%p===y),s=new Set(a);
+ set('bank',stats([['Cell size',n],['Sign mean',frac(c.s,n)],['Affine dimension',c.k],['Common actors','2<sup>'+c.q+'</sup>']]));
+ set('dots',svg(range(512).map(i=>dot([13+14*(i%32),20+15*(i>>5)],s.has(i)?5.5:3.5,s.has(i)?(code[i]&1?red:blue):light)).join('')+txt([230,278],'Average fourth return   '+c.w)));
+ let curve=range(10).map(i=>{let r=m?D.levels[i].cells:D.windows[i];return r.reduce((z,k)=>z+k.q-269,0)/r.length}),pt=(x,y)=>[45+43*x,214-y*.695];
+ set('growth',svg([0,65,132,200,264].map(y=>line(pt(0,y),pt(9,y),light)+txt([34,pt(0,y)[1]+5],y,'end')).join('')+path(curve.map((y,i)=>pt(i,y)),teal,3)+line(pt(0,0),pt(9,9),blue,3)+range(10).map(i=>dot(pt(i,curve[i]),4,teal)+txt([pt(i,0)[0],241],i)).join('')+dot(pt(b,curve[b]),6,red)+txt([226,270],'Origin bits disclosed'),284));
+ set('budget','Teal · mean log₂ growth of common choice. Blue · disclosed bits. At this cut the mean gain is '+curve[b]+' bits. Selection of an actor is unspecified.');
+ set('fibres',(m?`Packet U = ${L.U} · r² = ${L.t} · shell residual ${L.res}. ${b<=5?'The sign remains fair in every cell. A chosen bank of '+(9-b)+' linear signs including this sign can be jointly uniform.':'Some residue now predicts the sign better than chance.'}`:`A prefix of ${b} signs discloses ${b} bits here. ${b?'The original sign is already known.':'The initial crossing survives.'} A prefix is a static record. Updating all its values under advance needs the full phase whenever it includes the sign.`))
+}
+@areaCode@
+each('nb mode label product',price);price();
+$('prev').ontoggle=()=>{if($('prev').open&&!$('old').srcdoc)$('old').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@prior@'),c=>c.charCodeAt(0)))};
+</script></body></html>

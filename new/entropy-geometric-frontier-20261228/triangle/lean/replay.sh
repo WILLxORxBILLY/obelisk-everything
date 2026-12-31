@@ -10,7 +10,7 @@ build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/triangle.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
 trap 'rm -rf -- "$build"' EXIT
-for m in Action Bridge Area; do
+for m in Action Bridge Area Crossing; do
   src="$here/$m.lean"
   if [[ $m == Action ]]; then src="$here/../../action/lean/Action.lean";fi
   cp "$src" .

@@ -50,6 +50,8 @@
 
 **25 · Entropy and reusable action** · [What the geometry forces](action/README.md) · [Report](action/Report.pdf) · [Offline atlas](action/atlas/Atlas.html) · [Eight plates](action/atlas/Plates.pdf) · [Replay](action/Replay.md)
 
+**26 · Geometry of reusable action** · [Closing the comparison record](triangle/README.md) · [Report](triangle/Report.pdf) · [Offline atlas](triangle/atlas/Atlas.html) · [Ten plates](triangle/atlas/Plates.pdf) · [Replay](triangle/Replay.md) · [Peer handoff](triangle/Peers.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

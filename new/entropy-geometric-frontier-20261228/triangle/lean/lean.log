@@ -72,3 +72,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o A
 'ActionTriangle.Area.child' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ActionTriangle.Area.price' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+a1f2692db9417bada6064f5e4783ee709e4aaed1f5e42a0cb7ce960e5bd7569a  Crossing.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Crossing.olean Crossing.lean
+'ActionTriangle.Crossing.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionTriangle.Crossing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionTriangle.Crossing.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionTriangle.Crossing.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
