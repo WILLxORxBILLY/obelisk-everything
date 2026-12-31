@@ -2,14 +2,16 @@
 - The report matches the sha256 the Ellis session gave (`db9434c3…`). It was written at Billy's "Force the open numbers". The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_moment_2.pl` (MOMENT, to `fa38d891…`), `fix_price_26.pl` (PRICE, to `6de84571…`), `fix_short_59.pl` (SHORT, to `b4f1e5a9…`), `fix_time_72.pl` (TIME, to `1a21d419…`); each result matches.
 - Lean: `checks/EllisSettle.lean` (the report's `Settle.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`fbf97a06…`) and compiles (exit 0, no `sorry`, 7 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventysecond/` holds `S1_cut_back.obl` and its generator `gen_settle.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 4 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
-- Program: `checks/ellis/computed/settle.lean` was sent as six blocks put between lines of run 71's `tick.lean`. It was rebuilt here, and `a1622964…` matches after the usual transport change of angle brackets. It was read first and compiled with `leanc -O3`. All runs the session listed were rerun here, and the table of section 4 comes out as printed:
+- Program: `checks/ellis/computed/settle.lean` was sent as six blocks put between lines of run 71's `tick.lean`. It was rebuilt here, and `a1622964…` matches after the usual transport change of angle brackets. After the review it was changed by `checks/ellis/computed/fix_settle_lean_1.pl` (read first; one unit for all 224 numbers); the saved file is the result (`91495e69…`), which matches. It was read first and compiled with `leanc -O3`. All runs the session listed were rerun here, and the table of section 4 comes out as printed:
   - Taking back: 0.058 to 0.22 at 10 links, down to 0.0004 to 0.0020 at 100.
   - Taken back, the old news is within 0.00084 at 50 links and 0.00011 at 100.
   - 224 conditions on 224 numbers everywhere but along (1, 1, 1), where the law is not met (0.02), as the page says.
   - The tool moved: up to 145 times (link / wave)². A shorter tick: up to 29.
-- Notes from the framework session, on its own rerun:
-  - With the taking back, the smallest conditions are 10^-1.4 to 10^-1.0, against about 10^1.3 for the cut alone. They are more than 40 times the cutoff, as the page says, but about 300 times weaker than the rest. So a few conditions of the taking back are nearly dependent on the others, and the answer leans hard on them. That fits the strong pull of the tool (20 against 145) and the large values at short waves.
-  - The "not met" grows to 1.7 × 10⁻⁵ at 100 links with the taking back.
+- Later changed by `checks/ellis/computed/fix_settle_1.pl` (read first), run here on `db9434c3…`; the page below is the result (`09cc64fb…`), which matches. It answers the framework session's review. That review had found the taking-back conditions about 300 times weaker than the rest (10^-1.4 to 10^-1.0 against about 10^1.3). The session found that six of those eight were a mistake of units: the coarse waves after the taking back had not been made to carry one. Rerun here with the changed program:
+  - The six smallest are now 10^0.05, 10^0.21, then 10^1.22 and up at 20.3 links. The energies are as before, to five figures at 20 links and within 1% at 100.
+  - With the tool's points moved, the weakest is 10^-0.19.
+  - That the two weak ones left come from the tool, being weaker still with no cut, is the session's finding, not rerun here.
+  - The page now also quotes the neighbour in Dittrich and Steinhaus, pages 17 and 25, as read by the session.
 
 # What settles the two open numbers of a new place?
 
@@ -72,7 +74,15 @@ The law of lengths knows nothing of that. After a cut most news has no way back 
 | The taking back | 112 | the same, and 8 for the coarse news after it |
 | **Both** | **224** | **224** |
 
-All 224 stand by themselves. So there is one answer for each wave that comes. The program found that for waves from 2.4 to 100 links, in eight directions, with the points of the tool moved, and with a shorter tick. The least condition is always at least 40 times greater than the cutoff.
+All 224 stand by themselves. So there is one answer for each wave that comes. The program found that for waves from 2.4 to 100 links, in eight directions, with the points of the tool moved, and with a shorter tick. 
+
+**Are some of them too weak to trust?** A review saw that a few conditions were about 300 times weaker than the rest. The program was asked where they live. [Program]
+
+- **Six of the eight weak ones were a mistake of units.** The eight numbers for the coarse news after the taking back had not the same unit as the others. Now they have, and the six are gone. The energies did not change by more than one part in a hundred.
+- **Two are left,** about 10 to 30 times weaker than the next ones. For more than 97 parts in a hundred they too lie in the coarse news after the taking back. **They are there with no cut at all, and then they are weaker still.** So they come from the tool and not from the rule.
+- With the points of the tool moved, the weakest takes in new waves as well, for a fifth. That is why the numbers then grow (below).
+
+So that there is one answer stands. How large it is hangs in part on the tool.
 
 Energy in new short waves, beside that of the wave that came, for the mix of shapes that loses least and most: [Program: `settle.lean`]
 
@@ -88,7 +98,7 @@ Energy in new short waves, beside that of the wave that came, for the mix of sha
 - **All three fall with the square of link / wave.** So for long news it does not matter what settles the open numbers. That is good, since it means that the choice of `MOMENT.md` did no harm.
 - **What runs on less what runs back stays one,** to 3 in a million or better.
 - **Taken back, the old news is there again.** At 50 links each shape is within 0.0008 of what two plain ticks would have made of it, and at 100 links within 0.0001. This falls about with the third power.
-- **The numbers hang on the tool.** With its points moved, the most is up to 140 times (link / wave)², and not 20. With a shorter tick it is up to 29. The square stays.
+- **The numbers hang on the tool.** With its points moved, the most is up to 145 times (link / wave)², and not 20. With a shorter tick it is up to 29. The square stays.
 
 **In nature:** waves of 1,000 km lose about one part in 10⁸⁰ at a cut, if links are near Planck's length.
 
@@ -110,7 +120,7 @@ The two sets of conditions are like where a thing is and how fast it goes. With 
 ## 7. Beside others
 
 - **B. Dittrich and P. Höhn (2013, arXiv:1303.4294)** have the same count in a small case: two places become three and then two again. There both sets of conditions together "fix the a priori and a posteriori parameter". [Read] So it is known that a cut with a way back settles the numbers. That one may ask it of each cut, since a turn takes itself back, is from here.
-- **B. Dittrich and S. Steinhaus (2013, arXiv:1311.7565)** want the new numbers in a state of least energy, or in one that a first state with no places would give. [Read] The taking back is neither.
+- **B. Dittrich and S. Steinhaus (2013, arXiv:1311.7565)** want the new numbers in a state of least energy, or in one that a first state with no places would give. [Read] The taking back is neither. But it has a neighbour there. For theories in which no waves run they show that to refine and then to coarsen "is just the identity" (page 25). And they say of each state that is to be coarsened that it "has to be equivalent to a refining of a coarser state" (page 17). [Read] So where nothing runs, the taking back is given. Here waves run, and the law does not give it. It has to be asked.
 - I made no new search for this run.
 
 ## 8. What is not shown
@@ -133,7 +143,7 @@ The two sets of conditions are like where a thing is and how fast it goes. With 
 
 - `Settle.lean`: 7 theorems, Lean 4.15.0 with Mathlib. No gaps, only the standard axioms.
 - One `.obl` file, 4 judgments, all satisfied. A planted false copy was rejected. It ran on the stand-in core.
-- `settle.lean` gives for "least energy" the same numbers as `tick.lean` of run 71.
+- `settle.lean` gives for "least energy" the same numbers as `tick.lean` of run 71. After the review it has one unit for all numbers.
 
 | File | Holds |
 |---|---|

@@ -316,7 +316,16 @@ def moment (way : String) (cutN : Nat) (mvT : Int) (T : Float) (k : Array Float)
   for h in [0:2] do
     let q := k.map fun x => x + pi/18*h.toFloat; let w := beat q 18
     for sg in [-1.0, 1.0] do let (L, vs) := plainWaves g1 18 q (sg*w); L3 := L; for v in vs do cw := cw.push (q, sg*w, v)
-  let coarseAt := fun (l : Array Int) => cw.map fun (q, th, v) => val L3 18 q th 4 v l
+  -- the coarse waves after the taking back are made to carry one too, so that all 224 numbers have one unit
+  let raw := fun (l : Array Int) => cw.map fun (q, th, v) => val L3 18 q th 4 v l
+  let mut J3 : Array Float := Array.mkArray cw.size 0
+  for c in (base.flatMap fun o => fiveCells o 3).flatMap (slab · 4) do
+    let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+    for a in [0:10] do let (la, pa) := id[a]!; if la[3]! == 4 && la[7]! == 0 then for b in [0:10] do let (lb, pb) := id[b]!; if !(lb[3]! == 4 && lb[7]! == 0) then
+      let z := cm (cc pa) pb; let z : C := (K[a*10+b]! * z.1, K[a*10+b]! * z.2); let ua := raw la; let ub := raw lb
+      for m in [0:cw.size] do J3 := J3.modify m (· + 2 * (cm (cc ua[m]!) (cm z ub[m]!)).2)
+  let unit := J3.map fun x => 1 / Float.sqrt x.abs
+  let coarseAt := fun (l : Array Int) => ((raw l).zip unit).map fun (z, u) => ((u*z.1, u*z.2) : C)
   let kind2 := fun (l : Array Int) => let t := l[3]!; let u := t + l[7]!; if t ≤ 2 && u ≤ 2 then 1 else if t ≥ 4 && u ≥ 4 then 2 else 0
   let (n2, rows2) := if way == "undo" then build (fine.flatMap (slab · 0) ++ back ++ ((base.flatMap fun o => fiveCells o 3).flatMap (slab · 4))) kind2 (fun l => kind2 l == 0 || spatial l 2 || spatial l 4) fineAt coarseAt (fun _ => ((0,0),(0,0))) cw.size else (0, #[])
   let nt := nm + 8; let wt := (Array.range nt).map fun m => if m < nm && way == "energy" then 1 / Float.sqrt (md[m]!).2.1.abs else 1
@@ -335,7 +344,7 @@ def moment (way : String) (cutN : Nat) (mvT : Int) (T : Float) (k : Array Float)
   let goes := ev fun m => if m < 4 && same m == flip then 1 else 0; let turned := ev fun m => if m < 4 && same m != flip then 1 else 0
   let kept := ev fun m => if same m == flip then 1 else -1; let new := ev fun m => if m ≥ 4 then w m else 0; let all := ev w
   -- after the taking back: the coarse news beside what two plain ticks would have made of it. gone = how far each shape is from that; other = all that is in other coarse waves
-  let ph := ex (-2 * (-w0)); let cb := fun (n m : Nat) => am n (nm + m)
+  let ph := ex (-2 * (-w0)); let cb := fun (n m : Nat) => let z := am n (nm + m); ((unit[m]! * z.1, unit[m]! * z.2) : C)
   let e := (List.range 2).map fun n => (List.range 2).map fun m => let z := cm ph (cb n m); let z := cs z (if m == n then 1 else 0, 0); Float.sqrt (z.1*z.1 + z.2*z.2)
   let o := (List.range 2).map fun n => (List.range 6).map fun m => let z := cb n (m+2); Float.sqrt (z.1*z.1 + z.2*z.2)
   let took := if way == "undo" then s!"\n   taken back: off by {e}; in other coarse waves {o}" else ""
