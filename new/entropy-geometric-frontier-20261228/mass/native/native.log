@@ -1,6 +1,6 @@
 Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Contract.obl 6552190fc7f67832ccb8c221fffad19600b03c763003f63de8f7d23874a13acf
+Contract.obl 53279d6c1cf23ac9cb96cefac29c532d6a85c3a1bc23e27eb9df12afe394b721
 0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
 1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
 2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
@@ -33,8 +33,20 @@ Contract.obl 6552190fc7f67832ccb8c221fffad19600b03c763003f63de8f7d23874a13acf
 29 build refuted {'cancellation_subset': [0, 1, 2, 3], 'reason': 'cancellation_obstruction'}
 30 build proved {'budget': 1, 'gates_used': 1, 'status': 'synthesized'}
 31 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
-32 positive judgments and 32 isolated reversal controls
-Raw certify exit 2 missing StandardComplexity 163baea34f1b235442d6e1b263b04588d0b29c3064ae8c56da769a5884082c55
+32 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+33 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+34 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+35 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+36 covers proved {'attained_classes': 6, 'status': 'determined'}
+37 covers proved {'attained_classes': 6, 'status': 'determined'}
+38 covers refuted {'answers': [0, 1], 'collision': [4, 5], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+39 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+40 covers refuted {'answers': [0, 1], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+41 covers refuted {'answers': [0, 1], 'collision': [0, 4], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+42 build refuted {'budget': 1, 'reason': 'shared_budget_insufficient'}
+43 build proved {'budget': 2, 'gates_used': 2, 'status': 'synthesized'}
+44 positive judgments and 44 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 7d689f5b73fcf46d765e0931c3c7bf073ccfb0f7c2babdf10b60d772c45b45e4
 'Cert_Contract.modelD_valid' depends on axioms: [propext]
 'Cert_Contract.alg_z_verified' depends on axioms: [propext]
 'Cert_Contract.alg_p_verified' depends on axioms: [propext]
@@ -80,7 +92,20 @@ Raw certify exit 2 missing StandardComplexity 163baea34f1b235442d6e1b263b04588d0
 'Cert_Contract.j_29_build0_refuted' depends on axioms: [propext]
 'Cert_Contract.j_30_build_target_0' depends on axioms: [propext, Quot.sound]
 'Cert_Contract.j_31_force_checked' depends on axioms: [propext]
-Copy without unused import, exit 0 76729ebb15f1505d0e647f06ef0c23c66ec0ed1cd882a4a588ded050288ce36e
+'Cert_Contract.j_32_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_33_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_34_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_35_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_36_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_37_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_38_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_39_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_40_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_41_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_42_build1_refuted' depends on axioms: [propext]
+'Cert_Contract.j_43_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Contract.j_43_build_target_1' depends on axioms: [propext, Quot.sound]
+Copy without unused import, exit 0 330f9cfebf84fa416990b7e70b0677fc51a75a5a830c0d1ad808b8fdf837838a
 All native values agree with embedded comparisons
 Raw cancellation on phases [249, 247, 233, 422] | dropping listener 13 misses 96 phases per address
 4,382 rows checked | all 4,096 active advances, four-slide products and inverses | 286 inert

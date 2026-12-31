@@ -27,7 +27,7 @@ Let $T_0=b^2+a$, $F=3T_0^2-64a$ and $R_j=3t_j^2-64U_j$. Here $T_0$ is a scalar r
 $$
  [R]=F+3[(t-T_0)^2]+6T_0a^2[u^2]+a(64-6T_0)[v].
 $$
-Therefore $[R]=0$ requires $F\le0$. At $F=0$ it forces each $p_A$ uniform. At $F<0$ an error of at least $58a[v]$ above the baseline can be hidden. The [countermodels](Ambiguity.md) work even with each $R_j=0$ separately. A stronger claim that every negative baseline is attainable would need additional hypotheses.
+Therefore $[R]=0$ requires $F\le0$. At $F=0$ it forces each $p_A$ uniform. At $F<0$ an error of at least $58a[v]$ above the baseline can be hidden. The [countermodels](Ambiguity.md) work even with each $R_j=0$ separately. Appendix B proves attainability for the mean test throughout the feasible interior. Its individual-delay examples do not assert the same for the whole interior.
 
 A useful independent test is the fourth return $W_j=aE_w[(1-m_{Aj}^2)m_{Aj}^2]$. On the stated positive support $|m_{Aj}|<1$, so $[W]=0$ is equivalent to all conditional phases uniform, without knowing either mass. In that case $U=a$. This fourth return concerns conditional answer reuse. The four slides themselves yield just **one** binary answer. They are different tests. The signed entropy of the answer given the names is $aE_w g(m_{Aj})$, with $g(x)=h_2((1-x)/2)$. Axial and spectral entropies are $g(d_j)$ and $g(\sqrt{t_j})$. Joint entropy adds the name entropy to the conditional one. The equilibrium circle at depth zero has radius $1/\sqrt2$ and concerns a distinct sum maximum. None of these distinctions is removed by the crossing.
 

@@ -108,3 +108,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o M
 'FreeMass.keeps_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FreeMass.equal_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
+0979867d1f1348e81d38c5c3bef98ea2db3223e98ea6fbdf8c314e3ca5e7df52  Three.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Three.olean Three.lean
+'Three.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

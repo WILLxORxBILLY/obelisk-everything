@@ -77,3 +77,25 @@ refute cancel([onebit,twobit,tenbit],[0,1,2,3])
 refute build([onebit,twobit],[tenbit],0)
 prove build([onebit,twobit],[tenbit],1)
 prove force(nonebit,0,other(change(onebit,twobit),tenbit),0)
+# Postprocessing the retained name and the same answer. Two rows per kind, plus then minus.
+# Kind 0 is an outside name, kind 1 a selected flat, kind 2 an address of a selected edge.
+read chosenflat = [0,0,1,1,0,0]
+read chosenedge = [0,0,0,0,1,1]
+read minusanswer = [0,1,0,1,0,1]
+read mixedcell = [0,0,1,1,0,1]
+read outsideminus = [0,1,0,0,0,0]
+read nullsix = other(minusanswer,minusanswer)
+read edgeanswer = change(chosenedge,minusanswer)
+read flatanswer = change(chosenflat,minusanswer)
+prove force(nullsix,0,change(chosenflat,chosenedge),0)
+prove force(nullsix,0,other(mixedcell,other(chosenflat,edgeanswer)),0)
+prove force(nullsix,0,other(outsideminus,other(minusanswer,other(flatanswer,edgeanswer))),0)
+prove force(nullsix,0,change(mixedcell,outsideminus),0)
+prove covers([chosenflat,chosenedge,minusanswer],mixedcell)
+prove covers([chosenflat,chosenedge,minusanswer],outsideminus)
+refute covers([chosenflat,chosenedge],mixedcell)
+refute covers([minusanswer],mixedcell)
+refute covers([mixedcell,outsideminus],minusanswer)
+refute covers([mixedcell,outsideminus],chosenedge)
+refute build([chosenflat,chosenedge,minusanswer],[mixedcell,outsideminus],1)
+prove build([chosenflat,chosenedge,minusanswer],[mixedcell,outsideminus],2)

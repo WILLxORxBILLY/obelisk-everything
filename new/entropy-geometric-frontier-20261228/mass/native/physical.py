@@ -46,6 +46,11 @@ def columns(native):
         data[key+'old']=col(hub,out)
         data[key+'bit']=col(f,out)
     data.update(onebit=[0,1,0,1],twobit=[0,0,1,1],tenbit=[0,0,0,1],nonebit=[0]*4)
+    pairs=[(kind,sign)for kind in range(3)for sign in range(2)]
+    for name,values in zip(('chosenflat','chosenedge','minusanswer','mixedcell','outsideminus','nullsix','edgeanswer','flatanswer'),
+        zip(*[(a==1,a==2,b,a==1 or (a==2 and b),a==0 and b,0,a==2 and b,a==1 and b)for a,b in pairs])):
+        data[name]=list(map(int,values))
+    assert set(zip(data['mixedcell'],data['outsideminus']))=={(0,0),(1,0),(0,1)}
     if native is not None:
         vals=native['Contract']
         assert {k:v for k,v in vals.items()if isinstance(v,list)}==data

@@ -10,10 +10,10 @@ build=$(mktemp -d "${WORKDIR:-${TMPDIR:-/tmp}}/mass.XXXXXXXX")
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
 trap 'rm -rf -- "$build"' EXIT
-for m in Action Bridge Crossing Mass; do
+for m in Action Bridge Crossing Mass Three; do
   src="$here/../../triangle/lean/$m.lean"
   if [[ $m == Action ]]; then src="$here/../../action/lean/Action.lean";fi
-  if [[ $m == Mass ]]; then src="$here/Mass.lean";fi
+  if [[ $m == Mass || $m == Three ]]; then src="$here/$m.lean";fi
   cp "$src" .
   sha256sum "$m.lean"
   echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $m.olean $m.lean"
