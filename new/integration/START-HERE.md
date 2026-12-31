@@ -2,6 +2,8 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**The first forced branch.** [Report 13](report-13/README.md) · [Interactive atlas](report-13/index.html). [The second residue](report-13/01-two.md) forces three arms at six and seven savings. [Exact certificates](report-13/02-contacts.md) price the contacts. [The uniform law](report-13/03-limit.md) gives the offset above $2/\pi$ to order $1/r+(j/k)^2$ for all residues. [Finite selection](report-13/04-geometry.md) controls perturbations at every exceptional hub.
+
 **The extremal path.** [Report 12](report-12/README.md) · [Interactive atlas](report-12/index.html). [Five savings](report-12/02-five.md) give exact contacts at eleven and twelve cases. [A path is forced](report-12/03-path.md) at the minimum case count for every saving and degree. [Extra cases](report-12/05-all.md) have a joint test with at most one exceptional hub per extra case.
 
 **The quantum toggle staircase.** [Report 11](report-11/README.md) · [Interactive atlas](report-11/index.html). [Nine cases](report-11/01-path.md) give an exact degree-20 crossing with no radical expression. [Polynomial signs](report-11/02-staircase.md) give a closed dimension formula. [Four savings](report-11/03-use.md) use four matrices of order ten. [One band per saving](report-11/04-bands.md) and the [limiting geometry](report-11/05-limit.md) identify the high-precision steps even for arbitrarily many cases.

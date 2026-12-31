@@ -147,3 +147,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## Extremal geometry of the quantum toggle
 
 [Report 12](../report-12/README.md) continues from 7e3da905. [Simultaneous relations](../report-12/01-cones.md) give the exact [fifth steps](../report-12/02-five.md) and a single semidefinite test at minimum case count for every saving. [Uniform path construction](../report-12/03-path.md) and [strict matrix certificates](../report-12/04-certificates.md) force the optimal reduced geometry there. [Residue bounds](../report-12/05-all.md) confine the remaining continuous choices to exceptional vertices. All restored dimensions count. The general residue test retains topology and relation choices.
+
+## The first forced branch and the limiting offset
+
+[Report 13](../report-13/README.md) continues from f79135d7. The [second projection price](../report-13/01-two.md) and [uniform certificates](../report-13/02-contacts.md) force three arms at the second residue for six and seven savings. A [weighted path estimate and a finite cycle construction](../report-13/03-limit.md) give matching orders at arbitrary residues. [Small meshes](../report-13/04-geometry.md) determine all winning shapes with a separate algebraic tie rule. No selector survives compilation. Exact separation may still be expensive.

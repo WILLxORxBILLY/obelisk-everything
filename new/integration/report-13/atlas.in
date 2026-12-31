@@ -1,0 +1,61 @@
+<header><nav><b>OBELISK &nbsp; / &nbsp; 13</b><a href="#price">Contacts</a><a href="#device">Run a word</a><a href="#shape">Geometry</a><a href="#limits">Limit law</a><a id="export" download="report13.json">Save data</a></nav></header>
+<main>
+<section id="price">
+<small>13.1 &nbsp; / &nbsp; The second residue</small>
+<h1>Where the path has to branch</h1>
+<p>One hidden case and one bit are loaded once. Any word is legal. The same final readout must work after every word. The squared bias p = (1 − 2e)² sets the maximum error e.</p>
+<div class="flex"><button id="n14">14 cases</button><button id="n16">16 cases</button></div>
+<div class="hero">
+<div><small>Squared bias</small><strong id="pv"></strong><span id="error"></span></div>
+<div><small>Quantum</small><strong id="dim"></strong><span id="saving"></span></div>
+<div><small>Classical</small><strong id="class"></strong><span>Every positive advantage</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>The degree-three band</h3><div id="steps"></div>
+<label>Squared bias<input id="p" type="range" min="5000" max="6666"></label>
+<div class="flex" id="marks"></div><p>Filled dots include equality. Below and at one half, these even case counts cost n dimensions for positive bias.</p></article>
+<article class="card"><h3>Contact at a scale of 10⁻³²</h3><div id="zoom"></div>
+<div class="flex"><button id="lo">Below</button><button id="at">At equality</button><button id="hi">Above</button></div>
+<div id="box" class="note" aria-live="polite"></div><p>The shaded interval encloses the algebraic threshold. Its center marks equality schematically. The neighboring grid values use exact decimal strings.</p>
+</article></div></section>
+<section id="device">
+<small>13.2 &nbsp; / &nbsp; The attaining device</small>
+<h2>One readout, every word</h2>
+<p id="status"></p>
+<div class="duo">
+<article class="card"><h3>Relative sign of the loaded edge</h3><div id="chain"></div>
+<label>Hidden case<select id="edge"></select></label>
+<label>Initial bit<select id="bit"><option>0</option><option>1</option></select></label>
+<div class="flex" id="calls"></div><button id="reset">Clear word</button> <span id="count" class="fine"></span>
+<div id="answer" class="note" aria-live="polite"></div>
+</article>
+<article class="card"><h3>Common rectangular block K</h3><div id="matrix"></div>
+<p>Teal entries are positive and rust entries negative. The gold border locates the occupied block. The observable uses K and its transpose in the off-diagonal blocks.</p><details><summary>Amplitudes used for this word</summary><pre id="amplitudes"></pre></details>
+</article></div></section>
+<section id="shape">
+<small>13.3 &nbsp; / &nbsp; Which shape survives?</small>
+<h2>One extra case changes the optimizer</h2>
+<p>Compare the same saving k at the first two residues. Colored circles are internal hubs. Each saves one dimension. Small dots are the private leaves required to reach the total degree.</p>
+<div class="duo"><article class="card"><h3>First residue · the forced path</h3>
+<label>Saving k<select id="ks"><option>5</option><option>6</option><option selected>7</option></select></label>
+<div id="plain"></div><div class="note" id="one"></div><p>Every hub has total degree r. Cut the private edges for the calculation and restore them before counting the physical dimensions.</p></article>
+<article class="card"><h3>Second residue · the forced winner</h3>
+<label>Degree r<select id="degree"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<div id="branch"></div><div class="note" id="two"></div><p>The rust hub has total degree r + 1. Its extra leaf changes the joint projection budget. Above offset 4/5, this residue cannot save eight.</p></article></div>
+</section>
+<section id="limits">
+<small>13.4 &nbsp; / &nbsp; Every residue</small>
+<h2>Two scales control the distance from 2/π</h2>
+<p>Write V for the best offset 1/(1 − p) − (r − 1). Its excess over 2/π is of order 1/r + (j/k)². Vary the inputs below to compare the scales and see the bounds used in the proof.</p>
+<div class="duo"><article class="card"><h3>Scale comparison · logarithmic axes</h3>
+<label>Degree r<select id="degree2"></select></label>
+<label>Residue j<input id="res" min="1" max="32" value="2" type="range"><output id="resv"></output></label>
+<label>Saving ratio k / j<input id="ratio" min="0" max="16" value="9" type="range"><output id="rat"></output></label>
+<div id="scales"></div><div class="note" id="terms"></div>
+<p>The two curves show the terms in the order estimate. The dotted line marks the chosen ratio. The crossover is at k/j = √r.</p></article>
+<article class="card"><h3>Finite cycles and the path converse</h3>
+<div id="polar"></div><div class="note" id="range"></div>
+<p>Teal measures the neighboring overlaps from the polar factor of a signed cycle. Blue measures the weighted path trace divided by twice the weight sum. These diagnostics approach 2/π from opposite sides.</p>
+<p>Both use computed matrix data. The displayed bounds on V follow from the proof with conservative constants. Neither curve is the finite device threshold.</p></article></div>
+</section><footer>Integration 13 · One terminal readout. All dimensions count. Exact algebraic contacts and supporting checks are in the replay archive.</footer>
+</main><script>const data=__PAYLOAD__;</script><script>__SCRIPT__</script></body></html>
