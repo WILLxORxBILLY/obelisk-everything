@@ -1,0 +1,83 @@
+'Blueprint19.Form.undo' depends on axioms: [propext, Quot.sound]
+'Blueprint19.Form.isometry' depends on axioms: [propext, Quot.sound]
+'Blueprint19.displacement' depends on axioms: [propext, Quot.sound]
+'Blueprint19.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.lengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.form6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form6._native.bv_decide.ax_1_10,
+ form6._native.bv_decide.ax_1_15,
+ form6._native.bv_decide.ax_1_5]
+'Blueprint19.form8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form8._native.bv_decide.ax_1_10,
+ form8._native.bv_decide.ax_1_15,
+ form8._native.bv_decide.ax_1_5]
+'Blueprint19.form10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5]
+'Blueprint19.inverse6' depends on axioms: [propext, Classical.choice, Quot.sound, inverse6._native.bv_decide.ax_1_5]
+'Blueprint19.inverse8' depends on axioms: [propext, Classical.choice, Quot.sound, inverse8._native.bv_decide.ax_1_5]
+'Blueprint19.graphParts' depends on axioms: [propext, Classical.choice, Quot.sound, graphParts._native.bv_decide.ax_1_5]
+'Blueprint19.defect' depends on axioms: [propext, Classical.choice, Quot.sound, defect._native.bv_decide.ax_1_5]
+'Blueprint19.best7_ok' depends on axioms: [propext, Classical.choice, Quot.sound, best7_ok._native.bv_decide.ax_1_6]
+'Blueprint19.optimizedUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ best7_ok._native.bv_decide.ax_1_6,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5]
+'Blueprint19.silent8' depends on axioms: [propext, Quot.sound]
+'Blueprint19.silent5' depends on axioms: [propext, Quot.sound]
+'Blueprint19.offGraph' depends on axioms: [propext, Quot.sound]
+'Blueprint19.packedClean' depends on axioms: [propext, Quot.sound]
+'Blueprint19.cubeA_ok' depends on axioms: [propext, Classical.choice, Quot.sound, cubeA_ok._native.bv_decide.ax_1_6]
+'Blueprint19.cubeB_ok' depends on axioms: [propext, Classical.choice, Quot.sound, cubeB_ok._native.bv_decide.ax_1_6]
+'Blueprint19.five_ok' depends on axioms: [propext, Classical.choice, Quot.sound, five_ok._native.bv_decide.ax_1_6]
+'Blueprint19.seven_ok' depends on axioms: [propext, Classical.choice, Quot.sound, seven_ok._native.bv_decide.ax_1_6]
+'Blueprint19.packet_ok' depends on axioms: [propext, Classical.choice, Quot.sound, packet_ok._native.bv_decide.ax_1_6]
+'Blueprint19.restore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ five_ok._native.bv_decide.ax_1_6,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ graphParts._native.bv_decide.ax_1_5,
+ packet_ok._native.bv_decide.ax_1_6,
+ seven_ok._native.bv_decide.ax_1_6]
+'Blueprint19.cubeUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cubeA_ok._native.bv_decide.ax_1_6,
+ cubeB_ok._native.bv_decide.ax_1_6,
+ form8._native.bv_decide.ax_1_10,
+ form8._native.bv_decide.ax_1_15,
+ form8._native.bv_decide.ax_1_5]
+'Blueprint19.fullUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ packet_ok._native.bv_decide.ax_1_6,
+ seven_ok._native.bv_decide.ax_1_6]
+'Boundary.fibre' does not depend on any axioms
+'Boundary.duplicate' does not depend on any axioms
+'Boundary.excess' depends on axioms: [propext, Quot.sound]
+'Boundary.triangular' depends on axioms: [propext]
+'Boundary.cancelPad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.noWrap' depends on axioms: [propext, Quot.sound]
+'Installed.fixed' depends on axioms: [propext, Quot.sound]
+'Installed.fixedSensor' depends on axioms: [propext, Quot.sound]
+'Installed.unit' depends on axioms: [propext, Quot.sound]
+'Installed.fifth' depends on axioms: [propext, Quot.sound]
+'Installed.closed' depends on axioms: [propext, Quot.sound]
+'Installed.lift' depends on axioms: [propext, Quot.sound]
