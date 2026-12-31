@@ -1,3 +1,7 @@
+# One experiment, from the actual arrivals to the last inverse
+
+[42 · Common realization](REPORT-42.md) · [Interactive atlas](common/index.html) · [Seven plates](common/evidence/plates.pdf) · [Proof map](common/ATLAS.md) · [Releases](releases/README.md)
+
 # Can the receiver certify the geometry it discovers?
 
 [41 · Certification under bounded excess](REPORT-41.md) · [Interactive atlas](certified/index.html) · [Seven plates](certified/evidence/plates.pdf) · [Proof map](certified/ATLAS.md) · [Releases](releases/README.md)

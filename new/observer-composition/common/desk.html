@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer 42 · Common realization</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#142f3a;font:16px/1.48 system-ui,sans-serif;--deep:#102f3b;--teal:#006959;--red:#aa3923;--faint:#dae1dd}
+main{padding:22px clamp(10px,3vw,40px);max-width:1280px;margin:auto}
+header,footer,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+header,footer{justify-content:space-between}
+header,.cap,footer,small{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.075em}
+header{border-bottom:2px solid;padding-bottom:9px}footer{border-top:1px solid #b0bcb8;padding-top:14px;margin-top:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.06}h1{font-size:clamp(32px,4vw,52px);margin:19px 0 8px}h2{font-size:28px;margin:0 0 13px}
+nav,.line,p{margin:12px 0}
+button,select,input{font:inherit;max-width:100%;color:inherit}
+button,select{cursor:pointer;border:1px solid #b0bbb8;border-radius:4px;background:#fffefa;padding:8px 11px;font-size:14px;line-height:1.3}
+button:hover{border-color:var(--teal)}button.on{background:#184456;border-color:#184456;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc911d}
+.grid,.bars{display:grid;gap:14px;grid-template-columns:1.2fr 1fr;margin:15px 0}
+.grid>*,.bars>*{min-width:0}
+.bars{grid-template-columns:repeat(4,1fr);background:var(--deep);color:white;gap:1px}
+.bars>div{padding:15px;border-right:1px solid #4e6870}
+.bars b{display:block;font:500 clamp(20px,2.25vw,31px) monospace;color:#9be8ce;overflow-wrap:anywhere}.bars b.hot{color:#ffb699}
+.card{border:1px solid #c5cec9;background:#fffefa;padding:19px;border-radius:6px}
+.muted{font-size:14px;color:#47616b}.cap{color:#4f6570;margin:10px 0}
+.note{padding:12px 16px;border-left:5px solid var(--teal);background:#dfede4;margin:10px 0 0}.warn{border-color:var(--red);background:#f8e6dc}
+svg{display:block;width:100%;height:auto}svg text{font:15px system-ui;fill:var(--deep);text-anchor:middle;dominant-baseline:central}
+.nums,.matrix,.pills,.minis{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.matrix{grid-template-columns:repeat(6,1fr)}.pills{grid-template-columns:repeat(2,1fr)}.minis{grid-template-columns:repeat(4,1fr)}
+.nums>*{text-align:center;padding:8px 1px;min-width:0;background:#e5ebe5;font:15px monospace}
+.nums .changed,b.r,.r{color:var(--red)}.matrix>*{padding:7px 2px;min-width:0;text-align:center;font:15px/1.45 monospace}.matrix .used,.active{background:#cbe5dc}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--faint);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.meter{background:#e2e9e4;height:13px;margin:7px 0 12px}.meter i{display:block;height:100%;background:var(--teal)}
+kbd{font:14px monospace}input[type=range]{width:100%;accent-color:var(--teal)}
+@media(max-width:805px){.grid{display:block}.card{margin:10px 0;padding:13px}.bars{grid-template-columns:1fr 1fr}.bars>div{padding:9px}.bars small,.cap,footer{font-size:11px}nav button{flex:auto}button,select{padding:7px;font-size:13px}td,th{font-size:13px}.nums>*{font-size:12px}.minis button{font-size:12px}}
+.swatch{display:inline-block;width:12px;height:12px;margin-right:5px}.orange{color:#934024}.rows{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}.rows button{padding:6px 1px;font:13px monospace}button.fail{background:#f5d7ca;color:#802c16}button.on{background:#153648!important;color:white!important}button,select{font-size:14px}small{overflow-wrap:anywhere}@media(max-width:1160px){.rows{grid-template-columns:repeat(7,1fr)}.bars b{font-size:18px}}</style><main>
+<header><span>OBELISK &nbsp; / &nbsp; Observer 42</span><span id="folio"></span></header>
+<nav id="nav"></nav><div id="page"></div>
+<footer><span>Source-bound comparison &nbsp; / &nbsp; low bit first</span><span>Direct computation · offline</span></footer></main>
+<script>
+const D=__DATA__, tabs=['Aperture','Geometry','Tape','Order','Packet','Rivals','Dependencies'],$=x=>document.getElementById(x),init={tab:0,bank:1,route:0,site:0,phase:0,pc:1199,rank:0,mask:15,fault:0,bad:0,node:5,flip:4,lock:1},s={...init}
+const L=n=>Array.from({length:n},(_,i)=>i),par=x=>x?1^par(x&(x-1)):0, dual=(t,x)=>x^(t&&par(x&15)?15:0),arr=(n,f)=>L(n).map(f).join(''),pad=(n,w=2)=>String(n).padStart(w,0)
+const titleBar=(name,intro,items)=>'<h1>'+name+'</h1><p>'+intro+'</p><div class=bars>'+items.map(([a,b,c])=>'<div><small>'+a+'</small><b class="'+(c?'hot':'')+'">'+b+'</b></div>').join('')+'</div>'
+const note=(x,w)=>'<div class="note '+(w?'warn':'')+'">'+x+'</div>',cap=x=>'<div class=cap>'+x+'</div>',grid=(a,b)=>'<div class=grid>'+a+b+'</div>', card=(h,b)=>'<section class=card><h2>'+h+'</h2>'+b+'</section>', cols=(v,other=[])=>'<div class=nums style="grid-template-columns:repeat('+v.length+',1fr)">'+v.map((x,i)=>'<span class="'+(other.length&&other[i]!=x?'changed':'')+'">'+x+'</span>').join('')+'</div>'
+const btn=(k,i,v,c='')=>'<button data-k="'+k+'" data-v="'+i+'" aria-pressed="'+(s[k]===i)+'" class="'+c+(s[k]===i?' on':'')+'">'+v+'</button>',opt=(k,V,c='line')=>'<div class='+c+'>'+V.map((x,i)=>btn(k,i,x)).join('')+'</div>'
+const svg=(w,h,b)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img">'+b+'</svg>',txt=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c,w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',G='#007568',R='#b54d27',mint='#cde8dc',rose='#ffd4bc',light='#e1e6e1'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const pickList=(k,I)=>'<select aria-label="'+k+'" id="'+k+'">'+I.map(z=>'<option value="'+z+'"'+(s[k]==z?' selected':'')+'>'+z+'</option>').join('')+'</select>',seq=(k,lo,hi)=>'<input aria-label="'+k+'" type="range" id="'+k+'" min="'+lo+'" max="'+hi+'" value="'+s[k]+'">',bar=(v,c=G)=>'<div class=meter><i style="width:'+100*v+'%;background:'+c+'"></i></div>'
+const B=[36,20,11,4,2,1,128,64,512,256],E=[1,2,4,8,16,32],U=[14,13,11,7,16,32],beta=(x,y)=>par(y&B.reduce((a,b,i)=>a^((x>>i&1)*b),0)),turn=(x,y)=>y^x*beta(x,y)
+const bits=v=>v.map(t=>t/32),bank=()=>opt('bank',['E · axes','U · switched']),routes=['Genuine','Missing','Collision','Rotate','Seven','Cancel pair','Clone','Reverse loads'], circ=(x,y,l,c)=>dot(x,y,17,c)+txt(x,y,l)
+function run(variant=s.fault){
+ const D0=variant?D.damage:D.clean,F=(s.bank?U:E).slice(),raw=D.raw[s.site][s.phase],extra=[4,5].includes(s.route)
+ if(s.route==1)F[5]=0
+ if(s.route==3)F.forEach((x,i)=>F[i]=turn(4,x))
+ if(s.route==7)F.reverse()
+ let boot=[0,7,32,extra?32:0,4,10,18,38,62,64,128,256,512,...L(12).map(i=>32*(raw>>i&1)),...L(36).map(k=>{let i=k%6,j=~~(k/6);return i==(s.route==2&&j==5?4:j)?F[j]:0})]
+ let v=boot.concat(Array(D0.width-boot.length).fill(0)),log=[],t={},events={},counts=[0,0,0],live=0
+ for(let [k,[p,a]] of Object.entries(D0.taps))(events[p]??=[]).push([k,a])
+ for(let [g,d,u,a,b] of D0.ops){
+  let old=v[d],q=v[u],r=g=='X'?q:g=='T'?q*beta(q,old):beta(q,v[a])*v[b]
+  v[d]^=r;live+=+!!v[d]-!!old;counts['XTC'.indexOf(g)]++
+  log.push([d,old,v[d],live,...counts])
+  for(let [k,p] of events[log.length]||[])t[k]=p.map(i=>v[i])
+ }
+ return {F,raw,log,t,p:D0,ok:t.status[0]==32,rest:v.every((x,i)=>x==(boot[i]||0))}
+}
+const controls=()=>bank()+opt('route',routes)
+const arch=()=>{let {F,t,ok}=run(0),bad=s.route==6
+return titleBar('Who actually entered?','Move the same six roots through a mandatory arrival boundary. Each deposit has at most one destination. A separate passage latches the seventh.',[['Held change','7 → 39'],['Overflow',t.overflow[0]?'yes':'no',t.overflow[0]],['Tape',ok?'pass':'refuse',!ok],['Origin',bad?'unknown':'anchored',bad]])+controls()+
+grid(card('Arrival → resident',svg(462,210,arr(6,i=>{let x=35+i*77,y=s.route==2&&i==5?x-77:x;return path('M'+x+' 47 L'+y+' 154',F[i]?G:light,3)+circ(x,30,F[i]||'–',bad?rose:light)+circ(x,171,t.residents[i],t.residents[i]?mint:rose)+txt(x,202,'r'+i)}))+note(['No issuer labels are read. Occupancy follows from the returned values and the observed threshold.','One root stays empty. Six independent profiles cannot be recovered.','The last two deposits share r4. Addition there leaves r5 blank.','Apply T₄ to every resident. All relative tests pass. The reference panel detects the rotation.','A seventh arrival must trip the threshold, whatever its value.','A repeated pair adds zero to every moment. The seventh passage still records excess.','Equal profiles on a shadow rig reproduce this entire run. A fixed origin is an independent premise.','Reordering the arrivals preserves the unordered service. Chronological deposit order would need extra evidence.'][s.route],bad||!ok)),
+card('Width has a separate witness',cap('Count states before END')+cols(['0','1','2','3','4','5','6','≥7'])+
+'<p>Any smaller count can be extended to six, separating it from every larger count. An eight-state unary monitor suffices, provided overflow cannot disappear.</p>'+table(['Adversary','Visible change'],[['Two equal extras','None in moments'],['Positive complement','6 ↔ 30 roots'],['Matched clone','None in values']])+note('The loaded roots are the operands throughout. A switch after the last test breaks this inference.')))
+}
+function geometry(){
+ let {t}=run(0),c=bits(t.gram),r=bits(t.cross)
+ return titleBar('From a difference to a chart','The first displacement acts again on the same lane. S and C separate the twins. A second mixed return excludes other lists.',[['Reduced sets','75,611,761'],['Gram words','22,437'],['Relative',t.relative[0]?'yes':'no',!t.relative[0]],['Fixed chart',t.verified[0]?'yes':'no',!t.verified[0]]])+controls()+
+ grid(card('Anonymous returns',cap('x   y   S   C   L   H   T   Y')+cols(t.signals,D.bound.targets[s.bank])+table(['Pair','E','U','Now'],D.bound.probes.map((x,i)=>[x,...D.bound.codes.map(w=>w[i]),'<b class="'+(c[i]!=D.bound.codes[s.bank][i]?'r':'')+'">'+c[i]+'</b>']))),
+ card('Fixing 720 orientations',cap('Six generated axes')+cols(t.axes,E)+cap('Six outside comparisons')+cols(r,[0,0,0,1,0,0])+cap('Compiled operands • provisional until admitted')+cols(t.compiled,s.bank?U:E)+'<p>The marked plane leaves a symplectic four-space. All 720 orientations agree on internal questions. Six cross tests isolate the prescribed chart.</p>'+note('Fixed minimum 19 in the declared menu. Each of the 23 rival witnesses for the internal lower bound can be oriented to pass every external test.')+note('Compare Rotate and Genuine. Then try Clone. Orientation cannot locate a physical source.',true)))
+}
+function tape(){
+ let {t,p,log,ok,rest,raw}=run(),n=Math.min(s.pc,p.ops.length),[d,b,a,l,x,y,c]=log[n-1],ops=p.ops,ph=Object.entries(p.phases)
+ return titleBar('One reversible word','The live display executes the emitted register instructions. The summary at right follows the same input through the end.',[['Step',n+' / '+ops.length],['Live work',l],['Release',ok?'pass':'refuse',!ok],['Final state',rest?'restored':'changed',!rest]])+
+ '<div class=line>'+bank()+opt('fault',['Full return','Drop high'])+'<span>Route</span>'+pickRoutes()+' <span>Site '+(286+s.site)+' · phase</span>'+pickList('phase',L(512))+'</div>'+
+ seq('pc',1,p.ops.length)+bar(n/p.ops.length)+'<div class=line>'+btn('pc',Math.max(1,n-1),'−1')+btn('pc',Math.min(ops.length,n+1),'+1')+ph.map(([k,i])=>btn('pc',i,k)).join('')+'</div>'+
+ grid(card('Update '+n+' · '+({T:'turn',C:'compare and add',X:'add'})[ops[n-1][0]],cap('Target register '+d+' • inputs '+ops[n-1].slice(2).join(' / '))+svg(420,90,circ(70,45,b,light)+path('M95 45 H320 l-8 -8 M320 45 l-8 8',G)+circ(351,45,a,mint)+txt(204,24,'Δ = '+(a^b)))+table(['Through step','Count'],[['Add',x],['Turn',y],['Conditional add',c]])+note('Silent calls are charged. Each update leaves its sources unchanged. The second half reads the same instructions in reverse.')),
+ card('Run summary',table(['Boundary','Profile'],[['Leaves',raw],['Challenge',t.nonunit.join(' · ')],['Local guards',bits(t.local).join(' · ')],['Prepared X',t.rawX],['Full lift',t.liftX],['Product / reuse',t.product+' / '+t.second],['Return',t.restored],['Four high bits',bits(t.tag).join('')]])+cap('Retained • status, h, k, bank, tag')+cols(bits(t.release))+cap('Reader • six outputs, then slide')+cols([...bits(t.decoded),...bits(t.slide)])))
+}
+const pickRoutes=()=>'<select id="route" aria-label="Route">'+routes.map((x,i)=>'<option value="'+i+'" '+(s.route==i?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+function order(){
+ let W=D.order.words,a=W[s.rank],g=W[0],pass=w=>w.read.every((x,i)=>x||!(s.mask>>i&1)),m=W.filter(pass),alt=W.findIndex((w,i)=>i&&pass(w))
+ return titleBar('Which undo really ran?','Every ordered shortest word below implements the same full transport, including all four auxiliary coordinates. Select a rival and remove readings.',[['Ordered words',720],['Survivors',m.length,m.length>1],['Transfer','equal'],['Readings',pass(a)?'agree':'reject',!pass(a)]])+
+ grid(card('One position per test',cap('Slot • launch • probe → observed bit')+arr(4,i=>'<div class=line>'+btn('mask',s.mask^(1<<i),(s.mask>>i&1?'Keep ':'Omit ')+(i+1))+' <kbd>'+D.order.tests[i].join(' • ')+' → '+a.read[i]+'</kbd></div>')+bar(m.length/720)+note('Four ones select 140, 538, 553, 708, 884. Three tests leave two unobserved positions. Swapping them preserves every tested displacement.')+note('The inverse has four separate readings at mirrored positions. This tests stable shortest lists. A skipped silent turn needs event evidence.',true)),
+ card('Alternative '+(s.rank+1)+' of 720',seq('rank',0,719)+'<div class=line>'+btn('rank',0,'Prescribed')+btn('rank',W.findIndex(w=>w.word[0]==538&&w.word[1]==140&&w.word[2]==553),'Swap first two')+(alt>=0?btn('rank',alt,'Passing rival'):'')+'</div>'+cols(a.word,g.word)+cap('Launch 11 · before and after each turn')+svg(444,210,[g,a].map((w,i)=>path(w.path.map((v,j)=>(j?'L':'M')+(26+78*j)+' '+(186-155*v/1024)).join(' '),i?R:G,i?2:5)+w.path.map((v,j)=>dot(26+78*j,186-155*v/1024,i?4:7,i?R:G)).join('')).join(''))+cap('Prescribed • green')+cols(g.path)+cap('Candidate • rust')+cols(a.path,g.path)))
+}
+function packet(){
+ let r=D.packet.rates[s.fault?'damaged':'clean'].public,x=D.packet.phase[s.phase],z=D.packet[s.fault?'damaged':'clean'][x],v=run()
+ return titleBar('What can the receiver keep?','One active name has 512 weighted starts. The panel uses the genuine E/U service. Its sign is the parity against 51, written as + or −.',[['Active defect',r.activeU],['Total defect',r.packetU],['X / tag',x+' / '+z[1]],['Slide',par(51&x)?'−':'+']])+opt('fault',['Full return','Drop high'])+
+ grid(card('Public response by sign',cap('Positive · green    /    Negative · rust')+r.cells.map(([[a,b,h],u,v])=>'<div class=line><b>'+(h?'Pass '+a+b:'Refuse')+'</b> &nbsp; '+u+' / '+v+'</div><div class=meter><i style="width:'+u/484*100+'%;display:inline-block"></i><i style="width:'+v/484*100+'%;display:inline-block;background:'+R+'"></i></div>').join('')+note('The flats carry 286 × 512 units of weight. Eight active names contribute 4/147 of total mass. A refusal remains observable.',s.fault)),
+ card('Select an actual input',cap('Name '+(286+s.site)+' • phase '+s.phase+' • raw '+v.raw)+opt('site',L(8).map(i=>i+286))+seq('phase',0,511)+cap('All 64 X weights • 1 to 15 starts')+'<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px">'+D.packet.weights.map((w,i)=>'<button title="X = '+i+'" style="padding:5px 0;background:'+(x==i?'#142f3a;color:white':'rgba(0,113,96,'+(w/25)+')')+'" data-k="phase" data-v="'+D.packet.phase.indexOf(i)+'">'+w+'</button>').join('')+'</div>'+cap('This X • status, h, k, private tag')+cols([z[4],z[2],z[3],z[1]])+note('Given h,k, sixteen inputs survive on success. A future nonunit reader doubles that to 32 alternatives. The bank bit and four high bits attain it.')))+note('Use the Tape panel for the same phase, name and return. Select Genuine there for this distribution.')
+}
+const twins=[
+['Bank switch','Read on E, act on U','Read and act on E','Split can pass','A frozen call binds the local discriminator to its own actual contraction. Reopening the route between these two operations defeats the test.'],
+['Missed contribution','Five nonempty roots','Six required','Fails relative tests','A sixth independent value needs a sixth effective deposit.'],
+['Excess','E plus a seventh','E alone','Trip overflow','Even seven positive profiles can spoof the relative panel.'],
+['Cancellation','E with 9,9 extra','E alone','Trip overflow','Every moment and every feedback computation agrees after the pair cancels.'],
+['Substitution','Clone at every contact','Original','Values agree','Every local state admits a matched copy. Only a fixed external distinction can rule this out.'],
+['Split return','First list E','Second list U','S unchanged','Two independent pooled linear returns lose the association. Local feedback must use the same actor.'],
+['Future denial','Read refused','Read allowed','Release agrees','The very same eight wires can precede each reply. Test that request or carry an actual right.'],
+['Order swap','Undo 0 and 1 swapped','Mirrored undo','Restoration agrees','Four position tests separate fixed shortest lists. A protected event word is stronger.'],
+['Private policy','Commands 0,1 or 1,2','Or 0,2','Pairwise possible','Each pair shares a legal command. No command is legal across all three histories.'],
+['No activation','No service','Enabled service','Prior agrees','With no progress or terminal evidence, a wait and a later response agree for any finite prefix.']]
+function rivals(){
+ let [h,a,b,c,d]=twins[s.bad]
+ if(!s.bad){
+   let f='EU'[s.bank],survive=D.drift.accepted[f][1-s.lock],yes=survive.includes(s.flip)
+   return titleBar('When can the bank change?','Select any of the four original-bank calls to switch to the other frame. Every switch is mirrored during outer undo.',[['Frame',f],['Switches',s.flip.toString(2).padStart(4,'0')],['Survive',survive.length+' / 16',survive.length>1],['Decision',yes?'pass':'refuse',yes&&s.flip]])+bank()+opt('lock',['Split sensor','Same epoch'])+
+   grid(card('Four real calls',cap('Change an epoch • low bit first')+arr(4,i=>'<div class=line>'+btn('flip',s.flip^(1<<i),['Challenge','Challenge again','Packet','Packet again'][i])+' → '+('EU'[s.bank^(s.flip>>i&1)])+'</div>')+note(d,!s.lock)),
+   card('Surviving switch masks','<div class=matrix style="grid-template-columns:repeat(4,1fr)">'+arr(16,i=>'<span style="background:'+(survive.includes(i)?mint:light)+';border:2px solid '+(i==s.flip?R:'transparent')+'">'+i.toString(2).padStart(4,'0')+'</span>')+'</div><p>Both installations agree on X ⋆ 63 and X ⋆ X. A switch on either call leaves the response unchanged. On E the first challenge also returns zero, so its reuse cannot see a switch.</p>'+note('Three local readings suffice on E and two on U. The common program spends three on either.')))+opt('bad',twins.map(x=>x[0]))
+ }
+ return titleBar('Two histories in one view','Ask whether one observation class has one required answer and at least one common legal implementation for every permitted continuation.',[['Obstruction',pad(s.bad+1)],['Histories',s.bad==8?3:2],['Future','joint'],['Proof','conditional']])+opt('bad',twins.map(x=>x[0]))+grid(card(h,svg(430,220,path('M215 43 L105 103 V150 L215 190 L325 150 V103 Z',G)+circ(215,43,'ρ',light)+circ(105,120,'A',mint)+circ(325,120,'B',rose)+circ(215,190,'?',light))+table(['Case','Requirement'],[['A',a],['B',b]])+note(c,true)),card('The decision test','<p>'+d+'</p>'+cap('At the end')+'<p>Each observer class must be constant on the demanded claim. Equality of the numerical answer alone only settles that answer.</p>'+cap('At each earlier request')+'<p>Intersect the winning command sets for all histories sharing this record. Keep commands whose every successor observation again has a winning continuation.</p>'+note('Use a single initialized relation. Inverse, refusal and correlated operands are requests in the same tree.')))
+}
+const nodes=[['Source','Fixed roots and references, mandatory arrivals and truthful END. An independent anchor excludes matched shadows.'],['Mark','A genuine contact supplies 7 → 39. The displacement becomes the bit carrier. Each second application uses the first local displacement.'],['Geometry','The thirteen internal and six external tests identify the exact unordered frame. The threshold then proves the six original deposits.'],['Leaves','Twelve raw leaves, nine parity values and a fixed 211-term polynomial give the input. No phase label enters the tape.'],['Transport','Four additional coordinates, five generated actors and full returns supply a live comparison against the right dual.'],['Product','Echo each lane, reverse it and apply the correction. Reapply the actual result. Check the nonunit challenge and inverse.'],['Release','Copy eight wires and uncompute. Four private tag bits and the bank bit distinguish 32 alternatives at fixed public output.'],['Undo','Retract the reader, then invert the whole first program. Exact order requires event evidence or a restricted, stable command class.']]
+function dependencies(){
+ let coords=[[215,30],[110,118],[110,207],[320,118],[320,207],[215,290],[110,371],[320,371]],edges=[[0,1],[0,3],[1,2],[2,4],[2,5],[3,4],[4,5],[5,6],[6,7],[5,7]]
+ let on=new Set([s.node]);for(let i=7;i>=0;i--)if(on.has(i))for(let [j,k] of edges)if(k==i)on.add(j)
+ return titleBar('Where the proof ends','Select a node. Green edges show the assumptions and constructions on which that claim depends. The outside boundary is a physical premise.',[['Physical','supplied'],['Inputs',60],['Work slots',715],['Updates','6,776']])+opt('node',nodes.map(n=>n[0]))+
+ grid(card('Dependency graph',svg(430,412,edges.map(([i,j])=>path('M'+coords[i].join(' ')+' L'+coords[j].join(' '),on.has(j)?G:light,3)).join('')+coords.map(([x,y],i)=>'<rect x="'+(x-64)+'" y="'+(y-19)+'" width="128" height="38" fill="'+(i==s.node?rose:on.has(i)?mint:light)+'"/>'+txt(x,y,(i+1)+' '+nodes[i][0])).join(''))),
+ card(nodes[s.node][0],note(nodes[s.node][1])+cap('One clean arithmetic body')+table(['Native spelling','Calls'],Object.entries(D.clean.emitted))+note('An exact-word monitor for 6,776 arbitrary command events needs 6,778 states including refusal. It must receive the actual executed operations.',true)))}
+const renderers=[arch,geometry,tape,order,packet,rivals,dependencies]
+function show(){
+ $('folio').textContent='0'+(s.tab+1)+' / 07'
+ $('nav').innerHTML=tabs.map((a,i)=>btn('tab',i,(i+1)+' · '+a)).join('')
+ $('page').innerHTML=renderers[s.tab]()
+}
+document.onclick=e=>{let a=e.target.closest('button');if(!a)return;let k=a.dataset.k,v=+a.dataset.v;s[k]=v;show();if(k!='tab')document.querySelector('button[data-k="'+k+'"][data-v="'+v+'"]')?.focus({preventScroll:true})}
+document.onchange=e=>{if(e.target.id){s[e.target.id]=+e.target.value;show();$(e.target.id)?.focus({preventScroll:true})}}
+document.onkeydown=e=>{if(!e.target.closest("input,select")&&/^[1-7]$/.test(e.key)){s.tab=+e.key-1;show()}}
+show()
+</script></html>
