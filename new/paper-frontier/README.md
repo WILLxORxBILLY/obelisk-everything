@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [11, one frame, many demands](11/README.md)** · [Extension](11/Glue.md) · [Assembly](11/Assembly.md) · [Joint audit](11/Audit.md) · [Receipt](11/Receipt.md) · [Atlas](11/atlas.html)
+**Latest · [11, one frame, many demands](11/README.md)** · [15-page report](11/Notes.pdf) · [Extension](11/Glue.md) · [Assembly](11/Assembly.md) · [Joint audit](11/Audit.md) · [Receipt](11/Receipt.md) · [Atlas](11/atlas.html)
 
 **[10, the cost of common reuse](10/README.md)** · [13-page report](10/Notes.pdf) · [Routing](10/Routing.md) · [Panel](10/Panel.md) · [Network](10/Network.md) · [Receipt](10/Receipt.md) · [Atlas](10/atlas.html)
 

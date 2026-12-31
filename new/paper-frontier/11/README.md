@@ -1,6 +1,6 @@
 # 11 · One frame, many demands
 
-[Interactive atlas](atlas.html) · [Dependency diagram](map.svg) · [Lean](Law.lean) · [Native assembly](Joint.obl) · [Native charts](chart/Charts.obl) · [Full replay](verify.sh) · [Research map](../MAP.md)
+[15-page illustrated report](Notes.pdf) · [Print source](print.py) · [Interactive atlas](atlas.html) · [Dependency diagram](map.svg) · [Lean](Law.lean) · [Native assembly](Joint.obl) · [Native charts](chart/Charts.obl) · [Full replay](verify.sh) · [Research map](../MAP.md)
 
 Follow-up to [10](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a2818a12e0a5b9ebb993f1898b7a674d18d72cc6/new/paper-frontier/10/README.md), [current head snapshot](upstream.txt), [shared contact frontier](https://github.com/WILLxORxBILLY/obelisk-everything/blob/78c142446eff78d9dbae595878936bb827e4300d/new/joint-acquisition-frontier/CONTACT-FRONTIER.md#L3-L22). The question is whether one product survives all required continuations and what one retained apparatus can answer about that product.
 
@@ -36,3 +36,5 @@ From this directory in a clone with the pinned commits, set LEAN36 to the absolu
 1. Give an intrinsic way to enforce a common source and stable response without trusting a submitted width declaration. A value-only clone still passes.
 2. Determine the complexity of minimizing the parity-support price for many overlapping charts. The NP-completeness result here concerns the different positive wire model.
 3. Find closed forms across all error budgets for the two reduced measurement programs, including where the optimal simultaneous output orbits change. The certified one-fifth inequalities are strict. The finite programs hold for every stated budget.
+
+**Replay record.** The full **bash verify.sh** command exited zero. Both native programs, all 52 separate negative controls, the two restricted certificate files and axiom logs, standalone Lean checks, exact numerical enclosures and the interactive plate replay passed. No sorryAx occurred. The [link audit](../audit.py) resolved 163 pinned commits, 241 source links and three archives. Rebuild the portable edition with **python3 -I print.py /tmp/Frontier11.pdf** using Pandoc, Inkscape, XeLaTeX and Liberation fonts. Its research links use commit 53b6c2f29ca1c6780596f07c4ef885004e13d3e8.
