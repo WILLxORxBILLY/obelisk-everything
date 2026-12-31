@@ -56,21 +56,21 @@ The checker also refused two earlier K of mine. Each was too large in one thin s
 
 ## The shortcut in the checker, written out
 
-*Added on 2026-12-30. The first version used this argument without giving it.*
+*Added on 2026-12-30, corrected later the same day. The first text of this section was wrong: it used the pair inequality for the two largest sizes. The pair inequality in `FOUR.md` is about the products r₁r₄ and r₂r₃. The checker always used the right form. So the two full runs and the theorem do not change. Only this written argument, `worst.py` and `Worst.lean` changed.*
 
 In many boxes the checker tests only the smallest possible S, that is S = 4√D. This is allowed if the slack grows with S. The checker bounds the slope of the slack. But the slack uses the worst set of eigenvalue sizes, and that set changes with S. So one more thing is needed: the worst value must not jump.
 
-Take sizes l₁ ≥ l₂ ≥ l₃ ≥ l₄ ≥ 0 with sum S, product Z = T₁T₂ and l₁l₂ ≤ T₁. Here T₁ ≥ T₂ and ρ = √T₁. The penalty is P₂e₂ + P₃e₃. The checker makes sure that P₂ > 0, and that P₂ > |P₃|S when P₃ < 0. Write t = l₁l₂ and l₁ + l₂ = S/2 + x, so x ≥ 0. The Lean names are in `eleven/Worst.lean`.
+Take sizes r₁ ≥ r₂ ≥ r₃ ≥ r₄ ≥ 0 with sum S. The products r₁r₄ and r₂r₃ both lie between T₂ and T₁, and they multiply to Z = T₁T₂. Write ρ = √T₁. The penalty is P₂e₂ + P₃e₃. The checker makes sure that P₂ > 0, and that P₂ > |P₃|S when P₃ < 0.
 
-1. **P₃ ≤ 0.** At fixed x the penalty grows with t. [Lean: `grows_neg`] So raise t until l₁ = l₂ or t = T₁.
-2. **P₃ > 0.** At fixed t the penalty falls with x. [Lean: `falls_pos`] So take the least x that is allowed: 0, or 2√t − S/2 if that is more. In the second case l₁ = l₂. At x = 0 the penalty grows with t. [Lean: `grows_pos`] So again we end at l₁ = l₂ or at t = T₁.
-3. **Case a, l₁ = l₂ = r ≤ ρ.** The best r is min(root, ρ), where root is the largest solution of 3r + Z/r³ = S. [Lean: `case_a_up`, `case_a_down`]
-4. **Case b, t = T₁.** This needs S ≥ 2ρ. The best x is ζ/2 with ζ = −P₃(T₁ − T₂)/P₂, or 0 if P₃ > 0. [Lean: `free_x`] If S < 4ρ − ζ, that x is not allowed, and the end value is case a with r = ρ. [Lean: `free_x_end`] If S ≥ 4ρ − ζ, then S ≥ 3ρ + T₂/ρ, so root ≥ ρ. [Lean: `root_beyond`; it uses T₂ ≤ T₁]
+Let t be the larger of the two products and u the smaller one. Let S/2 + x be the sum of the pair with product t. **x can have either sign.** Then e₂ = t + u + S²/4 − x² and e₃ = (t + u)S/2 − x(t − u). The Lean names are in `eleven/Worst.lean`.
+
+1. **P₃ ≤ 0.** We can take x ≥ 0. [Lean: `swap_neg`] At fixed x the penalty grows with t. [Lean: `grows_neg`] So raise t until the pair is equal or t = T₁.
+2. **P₃ > 0.** If x > 0, lower x to 0, or until the pair is equal. [Lean: `falls_pos`] For x ≤ 0 the penalty grows with t. [Lean: `grows_pos`] So again we end at an equal pair or at t = T₁.
+3. **Case a, an equal pair r, r with r ≤ ρ.** The best r is min(root, ρ), where root is the largest solution of 3r + Z/r³ = S. [Lean: `case_a_up`, `case_a_down`]
+4. **Case b, t = T₁.** The best x is ζ/2 with ζ = −P₃(T₁ − T₂)/P₂, of either sign. [Lean: `free_x`] So the penalty keeps the term P₃²(T₁ − T₂)²/(4P₂) for both signs of P₃. If S < 4ρ − ζ, that x is not allowed, and the end value is case a with r = ρ. [Lean: `free_x_end`] If S ≥ 4ρ − ζ, then root ≥ ρ. [Lean: `root_beyond`]
 5. **No jump.** The root moves continuously with S. At S = 4ρ − ζ, case b has the same value as case a with r = ρ. At S = 4√D all four sizes are equal, and case a gives exactly that value. [paper]
 
-So the worst value is continuous, and between the joins its slope is the one that the checker bounds. If that slope is positive, the slack is least at S = 4√D. [paper; `eleven/worst.py` tests the whole statement on 4 million random cases: no violation]
-
-A second Claude session attacked the first draft of this argument. It found that step 2 was worded wrongly. The version above is the corrected one.
+So the worst value is continuous, and between the joins its slope is the one that the checker bounds. If that slope is positive, the slack is least at S = 4√D. [paper; `eleven/worst.py` tests the form above and the form in `bulk.c` on 4 million random sets of sizes: no violation. The first text of this section fails in 112,194 of them.]
 
 ## The four questions
 
@@ -92,7 +92,7 @@ A second Claude session attacked the first draft of this argument. It found that
 - The bounds inside the checker were tested against true values: 5,734 boxes for the general bound and 6,872 for the surface bound. No violation. [script]
 - The checker has one shortcut: where the slack grows with S, it checks only the surface S = 4√D. The slope is bounded on the same boxes. [paper + cells]
 - `7_constraint.obl`: S and T of the ten words from counting alone. 22 judgments, 20 `prove` and 2 `refute`. A false claim was rejected. [obl]
-- `AllPoints.lean` (5 theorems), `Meas.lean` (2 theorems) and `Worst.lean` (11 theorems): exit 0, no `sorry`, standard axioms.
+- `AllPoints.lean` (5 theorems), `Meas.lean` (2 theorems) and `Worst.lean` (13 theorems): exit 0, no `sorry`, standard axioms.
 
 **Not machine-checked:**
 

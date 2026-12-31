@@ -32,8 +32,8 @@ Finster also uses S + κT: no bound, but a price κ on size. There the ten words
 | κ | Who wins | Status |
 |---|---|---|
 | above 1/6 | not the words: the same ten directions at radius 1 have less | [exact + Lean] |
-| 1/8 | the ten words | proved in `ELEVEN.md` |
-| 7/172 to 1/6 | the ten words | conjecture [script] |
+| 1/8 to 7/50 | the ten words | proved in `ELEVEN.md` and `THIRTEEN.md` |
+| the rest of 7/172 to 1/6 | the ten words | conjecture [script] |
 | below 7/172 ≈ 0.0407 | not the words: a set of sixteen points has less | [exact + Lean] |
 
 **The sixteen points** are 1 + (±Γ₁ ± Γ₂ ± Γ₃ ± Γ₄ ± Γ₅)/√2 with an even number of minus signs. In his units they have S = 5/512 and T = 23/128. The words have 1/80 and 9/80.
@@ -75,13 +75,13 @@ The change at 29/320 is where the shrunk words and radius 1 have the same S. [Le
 - **Forced:** if the ten words are the answer, then the bound is 9/80. No other bound gives them.
 - **Supplied:** Finster's action, two cells, the trace. Also the wish that the words win. The principle itself does not choose C.
 - **Minimum repair:** one number, C = 9/80 (or one price in the interval).
-- **Next irreducible step:** prove the price interval for all points.
+- **Next irreducible step:** prove the price interval for all points. (`THIRTEEN.md` does a part of it.)
 
 **Be careful with the meaning.** This does not derive 9/80. It says that 9/80 and the ten words belong together: each one fixes the other.
 
 ## Limits
 
-- The whole price interval is not proved for all points. Only κ = 1/8 is.
+- The whole price interval is not proved for all points. This report had only κ = 1/8. `THIRTEEN.md` now has 1/8 to 7/50.
 - My proof method does not reach the lower part. At κ = 0.09, on a list of 20 kinds of points, it cannot give more than 99.2% of the words' value, whatever functions I use. [script; not in the package] So a new idea is needed there. This says nothing against the claim itself.
 - Direct searches over all points are weak evidence. Without help they fall into the radius-1 sets. I first pull the eigenvalues towards random targets and then let them go. With the right targets, this finds both known winners again and again.
 

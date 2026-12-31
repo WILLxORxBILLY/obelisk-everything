@@ -1,10 +1,12 @@
 # Finster's causal action and the ten words
 
-Agent-written, 2026-12-30. Start with `ELEVEN.md`, then `TWELVE.md`.
+Agent-written, 2026-12-30. Start with `ELEVEN.md`, then `TWELVE.md` and `THIRTEEN.md`.
 
 **Result.** Two cells (ℂ⁴, spin dimension 2), average trace 1, Finster's size T ≤ 9/80. Then the least causal action is exactly 1/80. Only Obelisk's ten words reach it. Several steps are hand proofs, listed at the end of `ELEVEN.md`. A second Claude session reran the computer part and agrees. No person has checked this yet.
 
 **Which size bounds.** 9/80 is the only one at which the ten words win. Above it they always lose. See `TWELVE.md`.
+
+**Which prices.** With a price κ on size in place of a bound, the ten words win for every κ from 1/8 to 7/50, for all points. The full window is conjectured to be 7/172 to 1/6. See `THIRTEEN.md`.
 
 ## Reports, in order
 
@@ -18,6 +20,7 @@ Agent-written, 2026-12-30. Start with `ELEVEN.md`, then `TWELVE.md`.
 | `TEN.md` | 100% for side-by-side points | `ten/` |
 | `ELEVEN.md` | 100% for all points | `eleven/` |
 | `TWELVE.md` | the ten words win at exactly one size bound | `twelve/` |
+| `THIRTEEN.md` | the ten words win for every price from 1/8 to 7/50 | `thirteen/` |
 
 `ELEVEN.md` still uses three things from the earlier reports: the pair inequality of `FOUR.md`, the same-sign lemma of `NINE.md` and the uniqueness result of `FORCED.md`.
 
@@ -33,6 +36,8 @@ Needs Python 3 with numpy, scipy and mpmath, and gcc. Inside `eleven/`:
 - `python3 rounding.py kernel_all.json`: how large the rounding error in the checker is, about 1 minute.
 
 Inside `twelve/`: `python3 eleventh.py` and `python3 sixteen.py` check the new point and the sixteen points in exact arithmetic (needs sympy).
+
+Inside `thirteen/`: `python3 allpoints.py kernel_7_50.json quick` (15 seconds) or without `quick` (about 100 minutes on 4 cores). `run_7_50.txt` is the output of my run.
 
 The `.lean` files need Mathlib. The `.obl` files need the Obelisk language program.
 
