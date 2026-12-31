@@ -1,0 +1,27 @@
+(1) the pairing lemma (y -> y + a, a = w + z) for every positive edge:
+    edges5   10 meanings,    60 positive edges, failures 0
+    edges6   15 meanings,   120 positive edges, failures 0
+    edges7   21 meanings,   210 positive edges, failures 0
+    full4    15 meanings,   120 positive edges, failures 0
+    hyp4      6 meanings,    12 positive edges, failures 0
+    ell4     10 meanings,    60 positive edges, failures 0
+    full6    63 meanings,  2016 positive edges, failures 0
+    hyp6     28 meanings,   336 positive edges, failures 0
+    ell6     36 meanings,   720 positive edges, failures 0
+    census reaches (start graphs up to 6 items, reach connected): 185 families, 34386 positive edges, failures 0
+(2) random positive integer vectors, exact:
+    edges5  connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    edges6  connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    edges7  connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    full4   connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    hyp4    NOT CONNECTED        K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 3000
+    ell4    connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    full6   connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    hyp6    connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    ell6    connected, separated K(Q(x)) > K(x): 0 of 3000; K(Q(Q(x))) not below K(x) > 1: 0
+    families outside the proofs' hypothesis (not connected): hyp4 (no two-step drop in 3000 of 3000); hyp4 is two separate triangles, each of 3 meanings
+    triangle (3 meanings): K(Q(Q(x))) not below K(x) > 1 in 3000 of 3000 (the two-step drop needs more than 3 meanings)
+(3) the deep pass's two processes on every census start whose reach hangs together and has more than 3 meanings, 12 rounds:
+    round process: 149 starts; K rose beyond the start-term bound in 0; largest rise seen 3.333e-01; K at round 12 below its first value (or already 1): 149; largest K - 1 at round 12: 4.030e-02
+    repeat rounds (connected start graph): 126 starts; K rose in 0; K at round 12 below its first value (or already 1): 126; largest K - 1 at round 12: 2.487e-02
+PASS the pairing lemma holds on every family checked; the comparison ratio never rises under the share map and drops over two steps on every connected, separated family above 3 meanings (hyp4, two separate triangles, is outside that); on the deep pass's processes it never rises (repeat rounds) or rises only within the start term (round process), and falls over the run

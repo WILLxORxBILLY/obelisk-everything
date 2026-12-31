@@ -62,7 +62,7 @@ Two parts:
 | path of 6 | 21 | 0.6000 | equal weight; measured 0.6000 |
 
 - **Census**, over every start up to 6 items, up to isomorphism (202 starts), 50 rounds:
-  - every connected start with more than 3 meanings reaches equal weight (126 of 126; proved for all 126 on Dec 31, `CONVERGENCE.md` §6);
+  - every connected start with more than 3 meanings reaches equal weight (126 of 126; proved for all 126 on Dec 31, `CONVERGENCE.md` §6; for every such start of any size by the restricted-ratio argument, `../BACKFILL-20261231.md` §8);
   - of the 16 connected 3-meaning starts, 6 reach exactly 1/3, because their counts become equal, and 10 swing;
   - the 60 starts with more than 3 meanings and a split start graph were not examined.
   (corrected, audits N1-17, N1-18)

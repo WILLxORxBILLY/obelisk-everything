@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 102, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N13). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 103, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N13; audit N14 running). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,13 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 103.** Billy: "Fold in new commits" (the night round; `BACKFILL-20261231.md` §8, `ratio_potential_check.py`; audit N14 running).
+- **What arrived:** new commits on 19 branches (13 Codex, 6 Claude; 3,500 file versions) and a Theorem Register on the Drive (157 members hashed; 89 already in the collection; its README and synthesis wait for the MacBook).
+- **Convergence from every start is answered, on stated terms, and the answer is older than this deep pass's work on it.** The framework lane's `Settle.lean` (Dec 27, Lean, on the Codex base, written for this deep pass's own question), `EveryRound.lean` (Dec 30) and the entropy lane's Report 37 (Dec 31) show that the largest share ratio between positively compared meanings never rises and falls to 1. Given the processes' ingredients, both processes reach equal weight from every start whose reach is connected, told apart by comparison and has more than 3 meanings. Checked here on the deep pass's own processes. The deep pass had searched five global quantities and missed this one, and it never searched the Codex base's framework folder.
+- **O22.1:** framework step 274 gives Free a theorem form: no evidence forces a next act, "none, and none can"; what must be put in is that it goes on, plus one of four incomparable progress rules. Still open.
+- **Billy's recorded answers:** the framework lane records five more (Dec 29 to 30), second-hand, and says three of its questions were loose or wrong. He was asked the Dec 29 question; he did not ask it (corrected). The produce-cost ruling's source is in this clone.
+- **Corrected:** `Settle.lean` is in this clone (§3.4 and CONVERGENCE said it was not); the pick-up's line numbers; STATE's Open list and the convergence lines.
 
 **Version 102.** The Dec 31 evening wave, folded in under Billy's "KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE" (`BACKFILL-20261231.md` §7; corrected after audit N13).
 - **What arrived:** three Drive files (an evening README and synthesis, and a 586 MB archive of 12 Codex sessions, read on the MacBook only for its 90 user messages) and new commits on 16 Codex branches (2,942 file versions), read by four readers.

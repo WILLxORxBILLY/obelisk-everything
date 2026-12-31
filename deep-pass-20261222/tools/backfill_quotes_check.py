@@ -5,6 +5,7 @@ took by script) has `claim` (an exact quote) and `source`:
   "<ref>:<path>:<line>"  a file on a branch of this repository, read at the commit pinned for that branch in
                          backfill-20261231/PINNED-COMMITS.tsv ("HEAD" for a collected file, which never changes);
   "drive:<title>:<line>" a file of Billy's Drive folder, read from DRIVE_DIR;
+  "<ref>:<file>.pdf:p.<page> (pdftotext -layout line <line>)"  one page of a PDF, read with pdftotext -layout;
   "drive:<zip>/<member>:<line>"  a member of a Drive zip, read from the zip in DRIVE_DIR or, for the six session
                          archives over 10 MB, from the copies read on the MacBook, kept in the sibling folder
                          `transcripts/<zip name>/`.
@@ -75,7 +76,23 @@ def text(src):
         r = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (ref, path)], capture_output=True)
         if r.returncode == 0: t = r.stdout.decode('utf8', 'replace')
     cache[src] = t; return t
+def pdf_page(src, page):
+    """one page of a PDF on a branch or in the collection, as `pdftotext -layout` gives it (None if pdftotext is missing)"""
+    import shutil, tempfile
+    if not shutil.which('pdftotext'): return None
+    ref, path = src.split(':', 1); ref = pins.get(ref.replace('origin/', ''), ref)
+    r = subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (ref, path)], capture_output=True)
+    if r.returncode: return None
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, 'x.pdf'); open(f, 'wb').write(r.stdout)
+        o = subprocess.run(['pdftotext', '-layout', '-f', str(page), '-l', str(page), f, '-'], capture_output=True)
+    return o.stdout.decode('utf8', 'replace') if o.returncode == 0 else None
 def split_source(s):
+    m = re.match(r'^(.+\.pdf):p\.(\d+) \(pdftotext -layout line (\d+)\)$', s.strip())
+    if m:
+        k = 'pdf|%s|%s' % (m.group(1), m.group(2))
+        if k not in cache: cache[k] = pdf_page(m.group(1), int(m.group(2)))
+        return k, (int(m.group(3)), int(m.group(3)))
     m = re.match(r'^(drive:.+|[^:]+:.+):(\d+)(?:-(\d+))?$', s.strip())
     return (m.group(1), (int(m.group(2)), int(m.group(3) or m.group(2)))) if m else (s.strip(), None)
 def chain_from(pieces, hay, i0, gap):
@@ -139,7 +156,8 @@ pool_own = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
         sorted(glob.glob(os.path.join(root, 'open-questions', '*.md'))) + [os.path.join(repo, 'CLAUDE.md'),
         os.path.join(B, 'bigzip-guides.txt'), os.path.join(B, 'dec11-archive-listing.txt')] if os.path.exists(x)]
 pool_drive = [norm(open(x, encoding='utf8', errors='replace').read()) for x in (sorted(glob.glob(os.path.join(drive, '*.md'))) if drive else [])]
-exceptions = {'there are no adopted laws': "Billy's words of Dec 28, kept in STATE.md; a Codex audit quotes them too (R11-15)"}
+exceptions = {'there are no adopted laws': "Billy's words of Dec 28, kept in STATE.md; a Codex audit quotes them too (R11-15)",
+              'selection reads the present state': "STATE.md's own words (the P1 line); a pick-up file quotes them too (R15-06)"}
 typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next'}
 n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'in the reviewed exception list': 0, 'in no record; in the deep pass, CLAUDE.md or the saved listings': 0, 'in no record; in a Drive note, on a line citing no record': 0}
 listed = []; bad2 = []
