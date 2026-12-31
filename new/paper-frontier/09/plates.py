@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.set_content(doc)
     assert not errors,errors
-    for name in ['price','graph','table','outside','gap']:
+    for name in ['price','graph','table','outside','gap','repair']:
         svg=pg.locator('#'+name).inner_html()
         ET.fromstring(svg)
         with pg.expect_download() as dl:pg.evaluate('save("'+name+'")')
@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     pg.set_viewport_size({'width':360,'height':730})
     assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
     print(pg.evaluate("""()=>{
-      let counts=[0,0,0,0,0]
+      let counts=[0,0,0,0,0,0]
       function ck(v){if(!v)throw Error('failed '+counts)}
       function fit(){ck([...document.querySelectorAll('svg text')].every(t=>{let q=t.getBBox();return q.x>=0&&q.y>=0&&q.x+q.width<=940&&q.y+q.height<=432}))}
       fit()
@@ -38,6 +38,10 @@ with sync_playwright() as pw:
       for(let i=0;i<3;i++)for(let j=1;j<=6;j++)for(let w=0;w<=8;w+=.5){
         $('profile').selectedIndex=i;$('ex').value=j;$('weight').value=w;ck(outside().every(x=>x>=-1e-9));counts[3]++}
       for(let t=-40;t<=40;t++){$('tau').value=t/10;ck((closure()>0)==(t!=0));counts[4]++}
+      for(let l=0;l<4;l++)for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++){
+        $('link').selectedIndex=l;$('amode').selectedIndex=a;$('bmode').selectedIndex=b;$('cmode').selectedIndex=c
+        let [d,r,u]=repair(),packs=Math.max(+(!a)+(!c),b?0:1+(!a&&!(l&1))+(!c&&!(l&2)))
+        ck(d==6-2*packs&&r>=0&&r<=u+1e-12&&((Math.abs(r-1)<1e-10)==(d==0)));counts[5]++}
       fit();return counts
     }"""))
     assert not errors,errors

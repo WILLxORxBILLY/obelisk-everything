@@ -6,7 +6,7 @@
 <small>OBELISK &nbsp; / &nbsp; MATHEMATICS &nbsp; / &nbsp; 09</small>
 <h1>The three-column cutoff</h1>
 <p>A single aligned pair sets the global permanent price for (3,3,1). To pass to every dimension, two replacement columns must serve every possible pair of other rows at once.</p>
-<nav><a href="#sec1">Sharp price</a><a href="#sec2">Hypergraph</a><a href="#sec3">Transfer</a><a href="#sec4">Exterior entropy</a><a href="#sec5">Closure</a></nav>
+<nav><a href="#sec1">Sharp price</a><a href="#sec2">Hypergraph</a><a href="#sec3">Transfer</a><a href="#sec4">Exterior entropy</a><a href="#sec5">Closure</a><a href="#sec6">Repair</a></nav>
 <section id=sec1><h2>01 &nbsp; The optimal completion</h2>
 <div class=tools><label>Row near (3,3,1) <select id=triple><option>Center</option><option>Unequal large entries</option><option>Smaller third entry</option></select></label>
 <label>Second mark <select id=align><option>Exchange large entries</option><option>Keep orientation</option><option>Move small slot</option></select></label><button onclick="save('price')">SVG</button></div>
@@ -33,6 +33,12 @@
 <div class=tools><label>Log tilt τ <input id=tau type=range min=-4 max=4 value=1.5 step=.1></label><button onclick="$('tau').value=0;closure()">Edge law</button><button onclick="save('gap')">SVG</button></div>
 <div class=frame id=gap></div>
 <p>In the 4 × 4 signed coefficient experiment, boost precisely those permutations whose first two images use a whole color class. Every frozen cubic passes. The four displayed completions have a nonzero log square for any nonzero tilt. The rank argument gives only a lower bound on border size.</p></section>
+<section id=sec6><h2>06 &nbsp; Repairing a mixed configuration</h2>
+<div class=tools><label>Overlap <select id=link><option>None</option><option selected>A + B</option><option>B + C</option><option>Chain</option></select></label>
+<label>A <select id=amode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label><label>B <select id=bmode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label><label>C <select id=cmode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label>
+<button onclick="save('repair')">SVG</button></div>
+<div class=frame id=repair></div>
+<p>Move 1 relocates the small entry of a second mark. Split moves a large entry onto another triple. A maximum packing keeps disjoint triples carrying two marks in the same orientation. The permanent uses every row before deletion, with the three original polar completions at full precision. The uniform bound applies even after optimizing the completions.</p></section>
 <footer>All figures run offline. Scroll horizontally on narrow screens. SVG downloads embed the current values.</footer>
 <script>
 const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=__DATA__,seq=n=>Array.from({length:n},(_,i)=>i)
@@ -144,6 +150,46 @@ function closure(){
  for(let j of [0,1])for(let i of [0,1]){rect(514+109*i,119+59*j,105,55,i==j?'#fae9dd':'#e6edf2');txt(566+109*i,154+59*j,fmt(i==j?t:0,1),i==j?o:ink,19,600,'middle')}
  txt(769,154,'Swap (1 3)',s,15,600);txt(769,212,'Swap (2 4)',s,15,600)
  item(283,'Mixed difference',fmt(2*t,2),o);item(335,'KL cost',fmt(C(t),7),g);item(391,'Border size',t?'At least 5':'Exactly 4',ink);show('gap');return C(t)}
+function repair(){
+ let [D,w]=dual([6,6,18]),rows=[],edges=[],packs=[],a=[0,sel('link')%2,sel('link')>>1]
+ for(let i=0;i<3;i++){
+  let m=sel('abc'[i]+'mode'),k=3*i,q=[a[i]?k-2:k,k+1,k+2]
+  edges.push(q)
+  rows.push(q.map((j,h)=>[j,[3,3,1][h]]),q.map((j,h)=>[m==2&&h==0?(k+4)%9:j,(m==1?[3,1,3]:[3,3,1])[h]]))
+  if(!m)packs.push(i)
+ }
+ for(let i=0;i<3;i++) rows.push(w.map((v,h)=>[3*i+h,v]))
+ let best=[]
+ for(let mask=0;mask<8;mask++){
+   let chosen=packs.filter(i=>mask>>i&1),slots=chosen.flatMap(i=>edges[i])
+   if(chosen.length>best.length&&new Set(slots).size==slots.length)best=chosen
+ }
+ let dp=[1,...Array(511).fill(0)]
+ for(let row of rows){
+   let nx=Array(512).fill(0)
+   for(let k=0;k<512;k++)if(dp[k])for(let [j,v] of row)if(!(k>>j&1))nx[k|(1<<j)]+=dp[k]*v
+   dp=nx
+ }
+ let r=dp[511]/D**3,d=6-2*best.length,b=(4.41/(4.418*.9995**2))**(d/2560)
+ openFig('Distance to disjoint aligned pairs','Order nine   /   Six marks')
+ let X=j=>83+43*j,Y=i=>111+34*i
+ for(let j=0;j<9;j++)txt(X(j),82,j+1,s,14,700,'middle')
+ rows.forEach((row,i)=>{
+    let col=i>=6?s:best.includes(i>>1)?g:o
+    txt(24,Y(i)+5,i>=6?'Y'+(i-5):'ABC'[i>>1]+(1+i%2),col,15,600)
+    for(let j=0;j<9;j++)rect(X(j)-20,Y(i)-16,40,31,'#f1f5f8')
+    for(let [j,v] of row){rect(X(j)-20,Y(i)-16,40,31,col);txt(X(j),Y(i)+5,i>=6?fmt(v,2):v,'white',14,600,'middle')}
+ })
+ item(103,'Disjoint pairs kept',best.length)
+ item(154,'Minimum deletions',d,o)
+ item(205,'Permanent / budget',fmt(r,9),ink)
+ item(256,'Upper bound',fmt(b,9),g)
+ line(503,287,910,287,pale)
+ txt(503,324,'Green marks a maximum packing.',g,16,600)
+ txt(503,357,'Rust marks the rows to erase.',o,16,600)
+ txt(503,390,'Gray completions stay fixed.',s,16,600)
+ show('repair');return [d,r,b]}
+
 paint()
-for(let [fn,ids] of [[price,'triple align'],[graph,'i j blend'],[table,'a b'],[outside,'profile ex weight'],[closure,'tau']]){for(let key of ids.split(' '))$(key).oninput=fn;fn()}
+for(let [fn,ids] of [[price,'triple align'],[graph,'i j blend'],[table,'a b'],[outside,'profile ex weight'],[closure,'tau'],[repair,'link amode bmode cmode']]){for(let key of ids.split(' '))$(key).oninput=fn;fn()}
 </script></html>

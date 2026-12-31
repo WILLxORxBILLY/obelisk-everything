@@ -6,7 +6,7 @@
 <small>OBELISK &nbsp; / &nbsp; MATHEMATICS &nbsp; / &nbsp; 09</small>
 <h1>The three-column cutoff</h1>
 <p>A single aligned pair sets the global permanent price for (3,3,1). To pass to every dimension, two replacement columns must serve every possible pair of other rows at once.</p>
-<nav><a href="#sec1">Sharp price</a><a href="#sec2">Hypergraph</a><a href="#sec3">Transfer</a><a href="#sec4">Exterior entropy</a><a href="#sec5">Closure</a></nav>
+<nav><a href="#sec1">Sharp price</a><a href="#sec2">Hypergraph</a><a href="#sec3">Transfer</a><a href="#sec4">Exterior entropy</a><a href="#sec5">Closure</a><a href="#sec6">Repair</a></nav>
 <section id=sec1><h2>01 &nbsp; The optimal completion</h2>
 <div class=tools><label>Row near (3,3,1) <select id=triple><option>Center</option><option>Unequal large entries</option><option>Smaller third entry</option></select></label>
 <label>Second mark <select id=align><option>Exchange large entries</option><option>Keep orientation</option><option>Move small slot</option></select></label><button onclick="save('price')">SVG</button></div>
@@ -33,6 +33,12 @@
 <div class=tools><label>Log tilt τ <input id=tau type=range min=-4 max=4 value=1.5 step=.1></label><button onclick="$('tau').value=0;closure()">Edge law</button><button onclick="save('gap')">SVG</button></div>
 <div class=frame id=gap></div>
 <p>In the 4 × 4 signed coefficient experiment, boost precisely those permutations whose first two images use a whole color class. Every frozen cubic passes. The four displayed completions have a nonzero log square for any nonzero tilt. The rank argument gives only a lower bound on border size.</p></section>
+<section id=sec6><h2>06 &nbsp; Repairing a mixed configuration</h2>
+<div class=tools><label>Overlap <select id=link><option>None</option><option selected>A + B</option><option>B + C</option><option>Chain</option></select></label>
+<label>A <select id=amode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label><label>B <select id=bmode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label><label>C <select id=cmode><option>Aligned</option><option>Move 1</option><option>Split</option></select></label>
+<button onclick="save('repair')">SVG</button></div>
+<div class=frame id=repair></div>
+<p>Move 1 relocates the small entry of a second mark. Split moves a large entry onto another triple. A maximum packing keeps disjoint triples carrying two marks in the same orientation. The permanent uses every row before deletion, with the three original polar completions at full precision. The uniform bound applies even after optimizing the completions.</p></section>
 <footer>All figures run offline. Scroll horizontally on narrow screens. SVG downloads embed the current values.</footer>
 <script>
 const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=[[0.0, 0.0, 1.0, 0.0, 1.0], [0.0165921, 0.0, 1.0, 0.0132278, 0.9867721], [0.0166023, 0.0, 0.9999998, 0.0132441, 0.987388], [0.0374956, 0.0122857, 0.9993062, 0.0399072, 0.9966429], [0.0497999, 0.0, 0.9988977, 0.0400406, 0.999198], [0.0497999, 0.0097429, 0.9988977, 0.0477494, 0.9980884], [0.075023, 0.0246217, 0.9972194, 0.079115, 0.9926258], [0.0997947, 0.0, 0.9955712, 0.0796967, 0.9968191], [0.0997947, 0.0194748, 0.9955712, 0.0947743, 0.9948073], [0.1503021, 0.0496524, 0.9887947, 0.1559774, 0.9820989], [0.1677822, 0.1677822, 0.9656965, 0.2580331, 0.966136], [0.2011817, 0.0, 0.9819683, 0.1588008, 0.9873106], [0.2011817, 0.0388507, 0.9819683, 0.1873892, 0.9822857], [0.2191395, 0.1119474, 0.9664591, 0.2547991, 0.966994], [0.2263375, 0.0546946, 0.9749849, 0.2181106, 0.975924], [0.2355705, 0.2355705, 0.9300441, 0.35559, 0.934642], [0.2916194, 0.1837591, 0.9285124, 0.3586517, 0.9334714], [0.3302725, 0.3302725, 0.8615811, 0.4852998, 0.8743478], [0.3827181, 0.3827181, 0.8087011, 0.5558007, 0.8313155], [0.3932853, 0.1675974, 0.8976056, 0.4189903, 0.9079906], [0.4103647, 0.0, 0.9238978, 0.319014, 0.9477499], [0.4172544, 0.0, 0.9215941, 0.3241757, 0.9459968], [0.4733853, 0.0930676, 0.885055, 0.4265676, 0.9044556], [0.5075687, 0.3270154, 0.7624651, 0.6040777, 0.7969253], [0.5119542, 0.4853438, 0.6536657, 0.7069161, 0.7072973], [0.5239133, 0.1026682, 0.852163, 0.4714896, 0.8818715], [0.531368, 0.3425891, 0.7361382, 0.6304472, 0.7762321], [0.5978159, 0.5978159, 0.4553319, 0.8340269, 0.5517237], [0.6299706, 0.6299706, 0.3648665, 0.8766314, 0.4811625], [0.6867066, 0.6867066, 0.1556248, 0.9492749, 0.3144472], [0.6914599, 0.4489349, 0.510569, 0.8022703, 0.5969609], [0.6975455, 0.6975455, 0.0958354, 0.9639173, 0.2662015], [0.7016209, 0.4395992, 0.507602, 0.8036573, 0.5950922], [0.7071236, 0.7071236, 0.0, 0.982179, 0.1879478], [0.7071236, 0.7071236, 0.0222039, 0.9785074, 0.2062115], [0.7197978, 0.6486486, 0.1664203, 0.9463401, 0.3231723], [0.7334042, 0.6642845, 0.0858506, 0.9661091, 0.2581339], [0.7480662, 0.5852928, 0.2426863, 0.9232745, 0.3841406], [0.7577652, 0.0235297, 0.699934, 0.6104884, 0.7920251], [0.7584641, 0.5694757, 0.2517048, 0.92021, 0.3914248], [0.7647674, 0.2158554, 0.6060985, 0.72097, 0.6881037], [0.7650175, 0.5614689, 0.2524005, 0.9199103, 0.3921287], [0.7663325, 0.0, 0.6943569, 0.6067822, 0.7948681], [0.7745886, 0.5431848, 0.262077, 0.9163634, 0.4003474], [0.7777102, 0.6355589, 0.0259633, 0.9778519, 0.2092978], [0.7777757, 0.2557467, 0.56572, 0.7531997, 0.6531178], [0.7848754, 0.6282944, 0.0, 0.982179, 0.1879478], [0.7848754, 0.6282944, 0.0229365, 0.9783779, 0.2068249], [0.7973093, 0.6089629, 0.0347818, 0.976255, 0.2166241], [0.8842055, 0.4050589, 0.209513, 0.9310283, 0.3649468], [0.9051464, 0.2506224, 0.3373469, 0.8572804, 0.4729658], [0.9085819, 0.435963, 0.0565793, 0.9716528, 0.2364122], [0.9265526, 0.0, 0.4043655, 0.7529519, 0.5497658], [0.9339388, 0.3965396, 0.0, 0.982179, 0.1879478], [0.9502723, 0.1323349, 0.3055884, 0.8193657, 0.4423267], [0.9560606, 0.1290581, 0.2844768, 0.824566, 0.4246636], [0.9751943, 0.2681252, 0.0, 0.982179, 0.1879478], [0.9796318, 0.2307402, 0.0337617, 0.9629949, 0.217439], [0.9910747, 0.1343357, 0.0454036, 0.9059084, 0.2184738], [0.991855, 0.0, 0.1630792, 0.8026909, 0.3165361], [0.9933241, 0.0, 0.1532511, 0.8023289, 0.306352], [0.9967218, 0.0867591, 0.0, 0.9045366, 0.1730903], [0.9967218, 0.0867591, 0.0143187, 0.8923165, 0.1853104], [0.9977748, 0.0, 0.0896809, 0.8173468, 0.247102], [0.998069, 0.0625145, 0.0203399, 0.8725544, 0.1876294], [1.0, 0.0, 0.0, 0.8393782, 0.1606217], [1.0, 0.0, 0.0280539, 0.8156656, 0.1843343], [1.0, 0.0277609, 0.0, 0.8393782, 0.1606217], [1.0, 0.0277609, 0.0008795, 0.8386345, 0.1613654], [3.0, 3.0, 0.0, 4.17, 0.8], [3.0, 1.0, 0.0, 3.0, 1.0], [3.0, 0.0, 3.0, 3.0, 3.0], [3.0, 0.0, 1.0, 2.9, 1.1], [1.0, 0.0, 3.0, 1.0, 3.0], [1.0, 0.0, 0.0, 0.835, 0.165], [0.0, 0.0, 1.0, 0.0, 1.0]],seq=n=>Array.from({length:n},(_,i)=>i)
@@ -144,6 +150,46 @@ function closure(){
  for(let j of [0,1])for(let i of [0,1]){rect(514+109*i,119+59*j,105,55,i==j?'#fae9dd':'#e6edf2');txt(566+109*i,154+59*j,fmt(i==j?t:0,1),i==j?o:ink,19,600,'middle')}
  txt(769,154,'Swap (1 3)',s,15,600);txt(769,212,'Swap (2 4)',s,15,600)
  item(283,'Mixed difference',fmt(2*t,2),o);item(335,'KL cost',fmt(C(t),7),g);item(391,'Border size',t?'At least 5':'Exactly 4',ink);show('gap');return C(t)}
+function repair(){
+ let [D,w]=dual([6,6,18]),rows=[],edges=[],packs=[],a=[0,sel('link')%2,sel('link')>>1]
+ for(let i=0;i<3;i++){
+  let m=sel('abc'[i]+'mode'),k=3*i,q=[a[i]?k-2:k,k+1,k+2]
+  edges.push(q)
+  rows.push(q.map((j,h)=>[j,[3,3,1][h]]),q.map((j,h)=>[m==2&&h==0?(k+4)%9:j,(m==1?[3,1,3]:[3,3,1])[h]]))
+  if(!m)packs.push(i)
+ }
+ for(let i=0;i<3;i++) rows.push(w.map((v,h)=>[3*i+h,v]))
+ let best=[]
+ for(let mask=0;mask<8;mask++){
+   let chosen=packs.filter(i=>mask>>i&1),slots=chosen.flatMap(i=>edges[i])
+   if(chosen.length>best.length&&new Set(slots).size==slots.length)best=chosen
+ }
+ let dp=[1,...Array(511).fill(0)]
+ for(let row of rows){
+   let nx=Array(512).fill(0)
+   for(let k=0;k<512;k++)if(dp[k])for(let [j,v] of row)if(!(k>>j&1))nx[k|(1<<j)]+=dp[k]*v
+   dp=nx
+ }
+ let r=dp[511]/D**3,d=6-2*best.length,b=(4.41/(4.418*.9995**2))**(d/2560)
+ openFig('Distance to disjoint aligned pairs','Order nine   /   Six marks')
+ let X=j=>83+43*j,Y=i=>111+34*i
+ for(let j=0;j<9;j++)txt(X(j),82,j+1,s,14,700,'middle')
+ rows.forEach((row,i)=>{
+    let col=i>=6?s:best.includes(i>>1)?g:o
+    txt(24,Y(i)+5,i>=6?'Y'+(i-5):'ABC'[i>>1]+(1+i%2),col,15,600)
+    for(let j=0;j<9;j++)rect(X(j)-20,Y(i)-16,40,31,'#f1f5f8')
+    for(let [j,v] of row){rect(X(j)-20,Y(i)-16,40,31,col);txt(X(j),Y(i)+5,i>=6?fmt(v,2):v,'white',14,600,'middle')}
+ })
+ item(103,'Disjoint pairs kept',best.length)
+ item(154,'Minimum deletions',d,o)
+ item(205,'Permanent / budget',fmt(r,9),ink)
+ item(256,'Upper bound',fmt(b,9),g)
+ line(503,287,910,287,pale)
+ txt(503,324,'Green marks a maximum packing.',g,16,600)
+ txt(503,357,'Rust marks the rows to erase.',o,16,600)
+ txt(503,390,'Gray completions stay fixed.',s,16,600)
+ show('repair');return [d,r,b]}
+
 paint()
-for(let [fn,ids] of [[price,'triple align'],[graph,'i j blend'],[table,'a b'],[outside,'profile ex weight'],[closure,'tau']]){for(let key of ids.split(' '))$(key).oninput=fn;fn()}
+for(let [fn,ids] of [[price,'triple align'],[graph,'i j blend'],[table,'a b'],[outside,'profile ex weight'],[closure,'tau'],[repair,'link amode bmode cmode']]){for(let key of ids.split(' '))$(key).oninput=fn;fn()}
 </script></html>
