@@ -25,7 +25,7 @@
 | A1–3 | [Apruzzi et al. v1](01/Apruzzi.md) | Measure-class test, Gaussian construction, smooth-support obstruction and finite parity no-go | [Plot](01/weyl.svg) · [checks](01/check.py) |
 | J1–4 | [Jia et al. v1](01/Jia.md) | Optimal response probes. C28 survival iff hyperbolic pair. Exact charge register price. | [Detector](01/Detector.md) · [Lean](01/Small.lean) · [native](01/Sign.obl) |
 | M1–3 | [Meng, Schopieray and Yu](02/Meng.md) | Prime loop-category dichotomy, gauged meridian and line-probe decoder | [Plate](02/gauge.svg) |
-| B1–3 | [Bustillo Vazquez, focused reading](02/Pasting.md) | Descent through permutations. Sharp odd-register price and three-slot restoration. Monograph reading incomplete. | [Native](02/Orbit.obl) · [proof index](02/proofs.tsv) |
+| B1–4 | [Bustillo Vazquez, focused reading](02/Pasting.md) | Descent through permutations. Sharp odd-register price and three-slot restoration. Monograph reading incomplete. | [Native](02/Orbit.obl) · [proof index](02/proofs.tsv) |
 | K1–3 | [Kesal](02/Kesal.md) | Exponential uniform gap, stronger fixed-difference rate, discrete correction and exact signed-disk equality condition | [Proof](02/Tail.md) · [checks](02/checks.log) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
@@ -95,7 +95,7 @@ flowchart TD
 **After batch 02**
 
 1. **Circular infimum.** Determine the sharp gap for entropy-matched near-extremizers. K1c improves the fixed-difference guarantee. Its absorption loses uniformity when the smaller weight tends to zero.
-2. **Cost of restored reads.** B2 settles the binary read count on odd charge tuples and B3 settles short fixed positive words at three slots. General positive word length and even arity remain open here.
+2. **Cost of restored reads.** B2 settles the binary read count on odd charge tuples and B3 settles short fixed positive words at three slots. [B4](02/Even.md) settles even arity with the required anchors. General positive word length remains open here.
 3. **Anomaly access.** M3 needs many independently gauged lines. Determine what a single installed boundary can reveal with actual defect insertions.
 4. **Full proof audit.** Complete the remaining direct reading of the pasting monograph. Keep the [indexed proof locations](02/proofs.tsv) distinct from verified proofs.
 

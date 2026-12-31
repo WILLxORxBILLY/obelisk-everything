@@ -14,6 +14,8 @@ At equal entropies we also obtain $[1+1024m(1+m)]e^{-2m}$ as an upper bound. [Pr
 
 **The prime theorem changes exception at the next categorical level.** For prime global dimension of the unit's endomorphism category, Tannakian symmetry is exactly the obstruction to invertible simple objects under the cited classification. This resolves the signed meridian into three simples in two components. Independently, across separate line gaugings, the simple counts give an optimal binary decoder for all degree-four phases on an elementary binary group. [Proof and hypotheses](Meng.md).
 
+For [even registers](Even.md), the same price holds with a single anchor when the alternating sum is nonzero. At zero sum the reflection obstruction persists with one anchor. With two anchors and at least four slots the price is still $2(k-1)$ even after deleting all constants.
+
 ## Primary sources, coverage and ledger
 
 Acquisition on 31 December 2026. The three arXiv submission histories showed v1 only. Times below are UTC. Checked title, author list, version and source against the records and PDF title pages. No journal status assumed. The downloaded bytes, including the TeX archives, are identified by [SHA-256](sha256.txt).
@@ -31,7 +33,8 @@ Acquisition on 31 December 2026. The three arXiv submission histories showed v1 
 | M3 | $[F/2]\mapsto\partial_gF(h)$ via the singleton obstruction. Binary query count equals dimension. | Written proof, exact ranks through 8 variables, Lean Klein calculation |
 | B1 | Native crossing gives an extra local system. The component-color string is its maximal quotient through permutations. | Written proof, complete small orbit checks |
 | B2–3 | Three nonzero binary profiles become Fox colors. Homogeneous tests lose the antipode. | Written proof, positive-word minima, interpreter and restricted certificate |
-| K1, K1b, K1c | Bound the ambiguous residue strip by a tail density controlled by the hypothetical negative gap. | Written estimates and numerical checks. Outside the author's formal claims |
+| B4 | On an even register the constant direction is radical on the fixed-sum difference space. At nonzero sum its transvection supplies the missing translation. | Written proof, known second-weight exclusion, [four-slot adaptive minimax and pure orbits to eight slots](even.log) |
+| K1, K1b, K1c | Bound the ambiguous residue strip by a tail density controlled by the hypothetical negative gap. | Written estimates, [conditional Lean scalar implication](Scalar.lean) and numerical checks. Outside the author's formal claims |
 | K2–3 | Unit-cell smoothing adds a Jensen–Shannon correction. Strict entropy gain is equivalent to strict averaged disk gain for the installed sign and an independent hidden delay. | Subgroup counterexample, written proof and exact installed-word calculations |
 
 The papers' results remain attributed to their authors. The extensions are derivations in this session. The pointed-module criterion, slant products, configuration topology, Fox action, polynomial minimum-weight bound and entropy-mixture inequalities are prior techniques. The literature checks do not establish priority for the combinations. No novelty claim.
@@ -44,6 +47,7 @@ Run in this folder in a clone retaining the [pinned objects](upstream.txt). For 
 set -eu
 python3 -I sources.py "$PRIMARY" | diff -u sources.log -
 python3 -I checks.py | diff -u checks.log -
+python3 -I even.py | diff -u even.log -
 lean -DwarningAsError=true Small.lean | diff -u lean.log -
 python3 -I plates.py
 git diff --exit-code -- '*.svg' Orbit.obl
@@ -56,3 +60,8 @@ python3 -I audit.py
 * [Core Lean 4.15.0](Small.lean) and [axioms](lean.log) verify seven lemmas covering the plane relation, square, cube, ternary encoding, two-bit line decoder, prime squeeze and a finite degree comparison. [Native program](Orbit.obl), [receipt](native.json), [restricted certificate](Orbit.cert.lean) and [axiom log](cert.log). [Replay script](../replay.py) built the original Rust tool with Cargo 1.88.0 and the same documented [walkthrough stand-in and import restriction](../README.md#reproduction-and-proof-scope). Five positive/negative judgments passed and each individual inversion failed. Unmodified certificate generation encounters the missing unconditional `StandardComplexity` import. Only that unused import is removed. All 15 emitted statements passed with 20 compiled modules on Lean 4.36.0. Both Lean checks use at most `propext`, `Classical.choice` and `Quot.sound`, with no `sorryAx`. This does not verify compiler correctness, general analytic estimates or a physical machine.
 * [Primary audit](sources.py) and [log](sources.log) verify all six digests, the supplied hashes of 82 Kesal modules, a source trust scan and matching author axiom reports for 618 names. See `anc/Circular.lean` L89, `IntervalPower.lean` L52, `UniformLimit.lean` L64, `CirclePower.lean` L38, `Improved.lean` L83–94 and L120–128, `Split.lean` L147 onward, `Audit.txt` L99, L188 and `audit/Readback.lean`. Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The official binary cache returned HTTP 403. The independent dependency build from source was still running at this checkpoint. No local proof replay of those 618 statements claimed at this stage.
 * The first group of replay commands completed successfully, with the expected negative controls and raw import failure handled by the replay. The source and page scan is separate from checking proofs. No primary paper is republished in this directory.
+
+
+## Independent formal supplement
+
+[Scalar.lean](Scalar.lean) L61–69 gives the precise implication formalized in Lean 4.33.1 with the paper's pinned Mathlib. Its variable $G$ is the **loss** $S-h(W)$, the negative of the signed gain in [K1b](Tail.md). Inputs are conditioning, the double-mixture inequality with the nonnegative terms dropped, and the one-sided mixture estimate for every log width $x$ with $e^x\le1/4$. The last uses the actual clipped mass $p$ instead of its upper bound. The proof establishes the dual entropy inequality, uses its slopes $A-1$ and $B$ to get $p\le4e^{-A}$, picks the admissible cut and obtains $G\le12e^{-m}$. This alternate derivation avoids the numerical root estimate for $p$. The [axiom printout](scalar.log) uses only the standard three. The measure-theoretic steps to the two mixture bounds and the further K1c estimates remain written proofs. Reproduce from the configured ancillary project with `lake env lean -DwarningAsError=true /absolute/path/to/Scalar.lean`.
