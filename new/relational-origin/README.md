@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[25 · Three blocks and six blocks](REPORT-25.md)
+
 [24 · Shared-junction preservation](REPORT-24.md)
 
 [23 · Does native composition require midpoint recovery?](REPORT-23.md)

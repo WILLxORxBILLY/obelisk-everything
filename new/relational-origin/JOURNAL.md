@@ -158,3 +158,7 @@ I checked the exact returned line and the composition judgments separately. Four
 ## 24 · The same junction under later uses
 
 [Source inventory](heads-34.tsv) includes Claude at c6cc3c83 and Observer at 1df77244. I reproduced the profile type rejection and found a separate native line endpoint read. The key obstruction to persistence is a terminal component that two untested alternatives can enter and neither can leave to reach its own tail. Enabling the composite of two available tests can create this obstruction. The contact, bypass and graph checks all exited zero. The Lean proofs checked with 4.36.0, Std only.
+
+## 25 · A split can ask two different questions
+
+I used the same collision gap in both tests. Aligning and chaining it generates the exact gcd divisor. Returning a reusable child then gives a smaller gap whenever the old period shares a factor with the arity. Lean, all finite orbit checks, the native 24-turn file and all seven isolated reversals passed.
