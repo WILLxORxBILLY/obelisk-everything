@@ -36,3 +36,8 @@ Every earlier choice of Billy's is a hypothesis here (see the banner in `README.
 - **One law that gives the measure,** not a chosen distribution (point 3). Finster takes this from the action, Ellis from the lengths.
 
 When each line has given its answer, the table above should collapse to one row. Until then, a result proved in one row is not a result of another.
+
+## First results, as reported (not yet on the branch, not yet rechecked here)
+
+- **Point 1, from the acts (Pusey session, `Happened`, Lean).** For a law that can be undone on finitely many states, no reading of the state can tell that an act has happened (`tells_nothing`, `undone_tells_nothing`). It can be told only against a start that is not itself an after (`tells_iff`, a precise form of the known "past hypothesis"). Counting acts needs room (`room`). Where what is made stays, the act is its own record (`kept_counts`). My reading: the two halves of the chain sit on opposite sides of this. The crowds of steps 230 to 266 act on a fixed set of places, so there "it has happened" must be supplied. The bare register keeps what is made (step 56), so there the evidence of an act is the new thing, and what is open is only what forces the next one.
+- **Point 2, from the language (Turok session, `Common_1_Source.obl`, one model, one bill).** Its 16 chosen two-act histories leave only 9 traces of what happened. Memory and cost fit on the 9, but recovery needs the chosen act. One end state is reached at bill 1 and at bill 2, so the bill belongs to the path. Pushed only on Billy's word to that session.
