@@ -2,11 +2,11 @@
 
 ## One object, three independently obtained characterizations
 
-On the actual six-bit tap vector (x=(x_0,ldots,x_5)) (binary), define
-[
+On the actual six-bit tap vector $x=(x_0,\ldots,x_5)$ (binary), define
+$
 Q(x)=51\cdot x+x_0x_4+x_1x_5+x_2x_3.
-]
-Here the mask 51 denotes (x_0+x_1+x_4+x_5). All additions are XOR.
+$
+Here the mask 51 denotes $x_0+x_1+x_4+x_5$. All additions are XOR.
 
 * [Review Symmetry and Entropy Papers, Checkpoint 12](https://github.com/WILLxORxBILLY/obelisk-everything/blob/087f97e09f5e6d818fccd2baf853c656a5950077/new/paper-frontier/12/Roles.md): among the 17 nonconstant balanced descending records, this is the **unique** surviving base-only record (up to renaming) for all words of tight quotient lifts with at least one directed unit demand, exogenous controls, and the stated shared auxiliary completion model. Three-call cutoff sharp; two types, six auxiliary dimensions before marks. Unit-feasibility within this record contract becomes bipartiteness; no claim for arbitrary wider lifts or all-right operand edges.
 * [obl research's paid-products table](https://github.com/WILLxORxBILLY/obelisk-everything/blob/codex/fork-beal-saturation-24d3d68/new/fork-beal/after/joint/paid/README.md) (observed blob `5f944f073252a461f1249377cfa7811ffdf27879`): row 17 is the same polynomial and the least possible number of paid products for *any* nonconstant fair descending record is three. The static compilation tariff supplies all six ingress bits and ordinary XOR, constant and fanout. No free acquisition, turn, permission, or nonlinear scratch.
@@ -25,7 +25,7 @@ Direct recomputation from the same captured packet (address 286; all eight activ
 | Q(x_i), Q(x_{i+1}) (actual phase advance) | 78:68 | 60:70 | 60:70 | 58:48 | 9955/1609504 |
 | Q(x_i), parity(x_i) (shortest initialized graph moved-count parity) | 55:65 | 83:73 | 65:55 | 53:63 | 1195/193024 |
 
-Entries are positive:negative for the four-slide sign. Loss is (sum_c(n_{c,+}-n_{c,-})^2/(512(n_{c,+}+n_{c,-}))). Both are strictly positive. With the original flat bank unchanged, multiply each active loss by 4/147. A label that is preserved by fresh projected D and by the certified tight-lift service is not a label that preserves that same entropy upon disclosure of real chronological succession or actual cost. These are separate observation cuts, no physical authentication or enactment authority follows.
+Entries are positive:negative for the four-slide sign. Loss is $\sum_c(n_{c,+}-n_{c,-})^2/(512(n_{c,+}+n_{c,-}))$. Both are strictly positive. With the original flat bank unchanged, multiply each active loss by 4/147. A label that is preserved by fresh projected D and by the certified tight-lift service is not a label that preserves that same entropy upon disclosure of real chronological succession or actual cost. These are separate observation cuts, no physical authentication or enactment authority follows.
 
 ## Minimal replay
 
