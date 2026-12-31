@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [11, paid acquisition](11/README.md)** · [PDF](11/Notes.pdf) · [Contact](11/Contact.md) · [Frames](11/Frames.md) · [Minimax](11/Paid.md) · [Cuts](11/Cuts.md) · [Storage](11/Storage.md) · [Lab](11/lab.html)
+**Latest · [12, one paid service](12/README.md)** · [Joint law](12/Joint.md) · [Weighted source](12/Source.md) · [Geometry](12/Bridge.md) · [Bill](12/Plant.md) · [Lab](12/lab.html)
+
+**[11, paid acquisition](11/README.md)** · [PDF](11/Notes.pdf) · [Contact](11/Contact.md) · [Frames](11/Frames.md) · [Minimax](11/Paid.md) · [Cuts](11/Cuts.md) · [Storage](11/Storage.md) · [Lab](11/lab.html)
 
 **[10, checking a return](10/README.md)** · [PDF](10/Notes.pdf) · [Routing](10/Routing.md) · [Borrowed memory](10/Borrow.md) · [Wedge and cubic](10/Windows.md) · [Ages](10/Ages.md) · [Lab](10/lab.html)
 

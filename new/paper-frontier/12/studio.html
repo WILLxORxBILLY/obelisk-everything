@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairFold · Joint service</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ec;color:#102e40;margin:0 auto;padding:22px 3%;max-width:1080px;font:17px/1.5 system-ui}h1{font:600 clamp(32px,5vw,56px) Georgia;margin:8px 0}h2{font:600 26px Georgia;margin:0 0 12px}small{letter-spacing:.14em;font-weight:700;color:#006960}section{background:white;margin:30px 0;border-top:3px solid #19394b;padding:18px}button,select{font:inherit;border:1px solid #98aaa9;background:#f9fcfb;color:#12384a;border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#cef2ec}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{margin-left:auto}svg{display:block;width:100%;height:auto}p{max-width:80ch}output{color:#006960;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.chart{overflow-x:auto}svg{min-width:700px}section{padding:10px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; EXPERIMENT 12</small>
+<h1>What should the next unit buy?</h1>
+<p>Two mounted banks, one historical start and an interrupted receiver. Each figure is computed from the pinned records. The equipment, admission and payment rules are conditional models. Scroll plots horizontally on small screens.</p>
+<section><h2>01 &nbsp; Buy the whole service</h2>
+<nav><label>Duty <select id="duty"></select></label><label>Budget <input id="budget" type="range" aria-label="Reservation price"></label><button data-id="price">Save SVG</button></nav>
+<div class="chart" id="price"></div><output id="meter"></output>
+<p>256 labels, ages 2 and 3, exact readout. Costs include the issuer and inverse slots under the tariff in Plant. The leftmost climb costs one tap. Horizontal spacing is linear in price. Compressed changes at draws 15 and 16 are resolved in the exact ledger.</p></section>
+<section><h2>02 &nbsp; Restore a source before guessing</h2>
+<nav><label>Profile <select id="rank"></select></label><label>Last tap <select id="tap"></select></label><label>Labels <input id="cap" type="range" min="1" max="780" value="256"></label><button data-id="pack">Save SVG</button></nav>
+<div class="chart" id="pack"></div><output id="decode"></output>
+<p>Initial 14-site pass. Blackout to the left of the first feasible label means exact profile return is impossible. The step line grants the same guarantee at every profile. The two curves maximize the weighted guarantee on all 512 starts. Both pay refused episodes. Ages 2 and 3 with 16 draws.</p></section>
+<section><h2>03 &nbsp; Which verdicts can share a label?</h2>
+<nav><label>Ages <select id="age"></select></label><label>Precision <select id="precision"></select></label><label>Draws <select id="draw"></select></label><label>Late vote <select id="vote"></select></label><button data-id="game">Save SVG</button></nav>
+<div class="chart" id="game"></div><output id="merge"></output>
+<p>One restored profile. Includes late admission for ambiguous classes, before the initial common admission. The black mark is the separate commissioning and recovery optimum at three labels. Probabilities use the least favorable conditional read drift.</p></section>
+<section><h2>04 &nbsp; Inspect the measured contributions</h2>
+<nav><label>Bank <select id="bank"></select></label><label>Phase <input type="range" id="phase" min="0" max="511" value="2"></label><button data-id="pools">Save SVG</button></nav>
+<div class="chart" id="pools"></div><output id="poolnote"></output>
+<p>Columns follow physical roles in axis order, with 32 requested first. Zero contributions also issue a compulsory tick. The bottom row traces the same phase through the six-tap ingress and its two additional taps. The orange cells enter the historical sign.</p></section>
+<script>
+const [S,A,L]=DATA_HERE;
+const $=id=>document.getElementById(id),ink='#13344a',teal='#00766f',red='#bf4b29',muted='#496479',pale='#e2e9e9'
+function txt(x,y,t,size=16,c=ink,anchor='start',w=400){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function put(id,h,body){$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+id+'">'+rect(0,0,960,h,'white')+body+'</svg>'}
+function opts(id,l,i){$(id).innerHTML=l.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('');$(id).value=i}
+const range=n=>Array.from({length:n},(_,i)=>i),ix=range(8),val=id=>+$(id).value
+const mid=(x,y,t,c=ink,s=17)=>txt(x,y,t,s,c,'middle',600)
+const line=(x,y,u,v,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const fmt=x=>x.toLocaleString('en-US'), title=t=>txt(24,38,t,23,ink,'start',700)
+const pct=x=>(100*x).toFixed(3)+'%',dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+const path=(P,c,w=3)=>'<polyline points="'+P.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
+const tagline=t=>txt(932,38,t,16,teal,'end',700)
+const K=['live','lift','sealed','value'],a0=[2,4,6,8,10],b0=[0,8,12],n0=[0,1,4,16,64],pass=(63/64)**14
+function price(restart=false){
+ let z=L[K[val('duty')]],b=$('budget'),lo=z[0].price,hi=z.at(-1).price
+ b.min=lo;b.max=hi;if(restart)b.value=z.at(-4).price
+ let a=val('budget'),v=z.filter(d=>d.price<=a).at(-1),x=p=>94+790*(p-lo)/(hi-lo),y=t=>336-510*(t-.20)
+ let g=title('Optimal success by total reservation')+tagline('256 LABELS   /   '+v.controllers)
+ for(let t of [.2,.3,.4,.5,.6,.7])g+=line(83,y(t),904,y(t),pale,1)+txt(72,y(t)+5,Math.round(100*t)+'%',15,muted,'end')
+ let P=[];z.forEach((d,i)=>{if(i)P.push([x(d.price),y(z[i-1].prob)]);P.push([x(d.price),y(d.prob)])})
+ g+=path(P,ink,3)+line(x(a),76,x(a),338,red,1.5)+dot(x(a),y(v.prob),red)
+ for(let j of [1,17,18,21]){
+  let h=z[j],u=x(h.price)
+  g+=mid(u,358,fmt(h.price),ink,14)+dot(u,y(h.prob),teal)
+ }
+ g+=mid(265,155,'Tap at start + up to 16 draws',muted,16)+mid(555,120,'Revisit opposite bank',muted,16)+mid(823,75,'Reach lag 1',muted,16)
+ g+=rect(48,382,868,85,'#edf5f3')
+ ;[[fmt(a),'Available'],[pct(v.prob),'Both duties'],[v.sites,'Max sites'],[v.n,'Draws'],[fmt(v.turns),'Turns']].forEach(([n,t],i)=>g+=mid(134+174*i,417,n,teal,21)+mid(134+174*i,445,t,ink,15))
+ put('price',486,g)
+ $('meter').textContent='Reserve '+fmt(v.price)+' · '+v.issues+' issue slots · '+v.inverse+' inverse slots · '+v.tags+' tag tests · '+v.tape+' tape bits · '+v.liveAux+' live auxiliary bits · '+(v.t<0?'no source tap':'last tap '+v.t)
+}
+function pack(){
+ let r=val('rank'),j=val('tap'),D=A.W.map(w=>w[r][j]),m=D[0].m,b=$('cap')
+ b.max=4*m
+ let a=val('cap'),x=v=>82+810*v/(4*m),y=t=>345-370*t,V=A.Z.find(v=>v[0]==2&&v[1]==0&&v[2]==16&&!v[3])[4]
+ let g=title('Restoration and frame recovery')+tagline('RANK '+(6+2*r)+'   /   '+(j?'LAG '+S.T[j]:'NO TAP'))
+ g+=rect(82,80,x(m)-82,265,'#f4eee8')+mid(180,203,'Infeasible',muted)
+ for(let i=0;i<=7;i++)g+=line(82,y(i/10),893,y(i/10),pale,1)+txt(69,y(i/10)+5,10*i+'%',15,muted,'end')
+ for(let i=1;i<5;i++)g+=mid(x(m*i),370,m*i,ink,16)
+ let P=[]
+ for(let i=1;i<5;i++){if(i>1)P.push([x(m*i),y(pass*V[i-1])]);P.push([x(m*i),y(pass*V[i])])}
+ g+=path(P,'#8999a2',2)
+ D.forEach((d,i)=>{let c=i?teal:ink;g+=path(d.curve.map((u,k)=>[x(m+k),y(u*pass)]),c)})
+ g+=line(x(a),80,x(a),345,red,1.5)
+ if(a>=m)D.forEach(d=>g+=dot(x(a),y(pass*d.curve[a-m]),red))
+ ;['Uniform floor','Weighted','Weighted + late vote'].forEach((t,i)=>g+=rect(80+284*i,397,31,4,['#8999a2',ink,teal][i])+txt(120+284*i,404,t,16))
+ g+=mid(482,451,'Labels available   '+a+'     /     Largest fibre   '+m+'     /     Full retention   '+(4*m),red,18)
+ put('pack',477,g)
+ $('decode').textContent=a<m?'The largest fibre needs '+m+' labels before any frame information.':('Without late vote '+pct(pass*D[0].curve[a-m])+' · with late vote '+pct(pass*D[1].curve[a-m])+' · added phase turns '+1054*Math.max(0,S.T[j]))
+}
+function game(){
+ let a=a0[val('age')],b=b0[val('precision')],n=n0[val('draw')],v=val('vote'),w=A.Z.find(d=>d[0]==a&&d[1]==b&&d[2]==n&&d[3]==v),V=w[4]
+ let g=title('The price of a shared label')+tagline('AGES '+a+' / '+(a+1)+'    ·    '+n+' DRAWS')
+ for(let i=0;i<6;i++){let u=170+i*142;g+=line(u,88,u,321,pale,1)+mid(u,77,20*i+'%',muted,14)}
+ for(let i=1;i<=4;i++){
+  let u=710*V[i],y=101+(i-1)*55
+  g+=txt(150,y+22,i+(i==1?' label':' labels'),17,ink,'end',600)+rect(170,y,u,32,i==3?teal:'#345770')+txt(182+u,y+22,pct(V[i]),16)
+  if(i==3)g+=line(170+710*V[2],y-6,170+710*V[2],y+37,'#111',3)
+ }
+ g+=rect(50,343,862,78,'#edf5f3')
+ ;[['Merged pair',w[5]?'01 + 10':'00 + 11'],['First recovery',pct(w[6][0])],['Second recovery',pct(w[6][1])],['Gain vs separate','+'+((V[3]-V[2])*100).toFixed(3)+' pp']].forEach(([l,h],i)=>g+=mid(157+215*i,370,l,ink,15)+mid(157+215*i,401,h,teal,22))
+ put('game',444,g)
+ $('merge').textContent=(b?'Drift ≤ 2^−'+b:'Ideal readout')+' · cut '+(a==2?3:2)+' · '+(v?'opposite bank required on ambiguous labels':'no late bank visit')
+}
+function pools(){
+ let r=6+val('bank')*2,j=val('phase'),B=S.banks[r].geometry,X=S.phases[j]%(2**r),h=0
+ let g=title('Which events change the pools?')+tagline('RANK '+r+'    /    PHASE '+j),dx=576/r
+ range(r).forEach(i=>g+=mid(150+(i+.5)*dx,79,(1<<i)==32?'32 *':1<<i,muted,15))
+ g+=txt(30,79,'Role',15,muted)+mid(782,79,'Pool',muted,15)+mid(882,79,'Flag',muted,15)
+ B.pools.forEach((p,i)=>{
+  ;[p.d,p.c].forEach((q,a)=>{
+    let y=92+104*i+44*a
+    g+=txt(32,y+26,(i?'U':'E')+'    /    '+(a?'C':'S'),18,ink,'start',600)
+    q.forEach((v,k)=>g+=rect(150+dx*k,y,dx-4,39,v?i?'#d9eae8':'#dbe5ec':'#f4f5f5')+mid(148+dx*(k+.5),y+26,v,v?ink:'#82959e'))
+    g+=mid(782,y+26,a?p.C:p.S,teal,19)
+  })
+  g+=mid(882,142+i*104,p.bit,red,27)
+ })
+ g+=line(30,292,927,292,pale)+txt(32,326,'Lag',16,muted)+txt(32,368,'Value',16,ink)
+ range(r).forEach(k=>{let y=(X>>k)&1,c=(51>>k)&1;h^=y*c;g+=mid(148+(k+.5)*dx,326,[0,4,2,8,6,10,1,3][k],muted,15)+rect(150+k*dx,341,dx-4,40,c?'#ffdfcd':'#edf2f2')+mid(148+(k+.5)*dx,368,y,c?red:ink,19)})
+ g+=mid(820,326,'51 · X',muted)+mid(820,369,h,red,24)+mid(475,425,'X = '+X+'     /     Unit result identical on E and U     /     * First issued role',ink,17)
+ put('pools',449,g)
+ $('poolnote').textContent=B.states+' terminal states with partial diagnostics · '+B.dirty.length+' possible corrected errors with dirty auxiliary · historical answer '+h
+}
+opts('duty',['Live','Live lifts','Archive','Value only'],0);opts('rank',[6,8],1);opts('tap',S.T.map(x=>x<0?'None':x),0);opts('bank',[6,8],0)
+opts('age',a0.map(i=>i+' / '+(i+1)),0);opts('precision',['Ideal','8 bits','12 bits'],0);opts('draw',n0,3);opts('vote',['No','Yes'],0)
+for(let [id,fn]of Object.entries({duty:()=>price(true),budget:()=>price(),rank:pack,tap:pack,cap:pack,age:game,precision:game,draw:game,vote:game,bank:pools,phase:pools}))$(id).oninput=fn
+
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{let id=b.dataset.id,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+price(true);pack();game();pools()</script></html>
