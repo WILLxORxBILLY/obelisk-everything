@@ -7,7 +7,7 @@ Agent-written, Dec 31, 2026 (Maldacena session). Step 212. The list: something i
    `one_meaning`, `order_free`   whatever u and v make, and in whichever order, answers everyone alike.       `undone`   [[u, v], v] answers as u (F13).
    `three_replies`   u, v and [u, v] are the replies 01, 10, 11 (F5).       `built`   F7 and F8: two built things compare by the sum over all pairs of what went into them.
    `turn`: w becomes [u, w] if u is other to w, else it stays (F18).  `turn_is`, `turn_keeps` (it changes no comparison), `turn_twice`, `turn_own`.       `crossing`, `braid`   F19.
-3. What can not come out, in any world: `no_constant` (nothing is other to everything: D5's constant 1) and `no_product` (nothing is other to just what both u and v are other to: D5's and F9's paid step). `no_either`: nor "one or both".
+3. What can not come out, in any world: `no_constant` (nothing is other to everything: D5's constant 1) and `no_product` (nothing is other to just what both u and v are other to: D5's and F9's paid step), `no_product_silent` (the same for two that are silent to each other). `no_either`: nor "one or both". `only_locally`: a yes on the two makers alone is there, F5's "both".
 All alike means: the same answers from everyone. Two things with the same answers may still be made in different ways.
 -/
 import NoneToSpare
@@ -111,6 +111,31 @@ theorem no_product (F : Frame E) {u v : U} (uv : E u v = true) : ¬ ∃ d, ∀ w
   obtain ⟨_, _, cu, cv⟩ := three_replies F uv m
   have a := h c; rw [F.sym u c, F.sym v c, cu, cv, F.sym d c, m d, F.sym u d, F.sym v d, h u, h v, F.self u, F.self v] at a
   cases k : E u v <;> rw [k] at a <;> cases a
+/-- **Nor for two that are silent to each other,** if something is other to both of them, and something to only one. (Else "both" is nothing, or it is u itself.) -/
+theorem no_product_silent (F : Frame E) {u v w a : U} (uv : E u v = false) (uw : E u w = true) (vw : E v w = true) (ua : E u a ≠ E v a) : ¬ ∃ d, ∀ x, E d x = (E u x && E v x) := fun ⟨d, h⟩ => by
+  -- the case that a is other to the first of the two only
+  have key : ∀ u v a, E u v = false → E u w = true → E v w = true → E u a = true → E v a = false → (∀ x, E d x = (E u x && E v x)) → False := by
+    intro u v a uv uw vw ua va h
+    have dw : E d w = true := by rw [h w, uw, vw]; rfl
+    -- some b is other to u and to w, and silent to v
+    have ⟨b, ub, vb, bw⟩ : ∃ b, E u b = true ∧ E v b = false ∧ E b w = true := by
+      cases k : E a w with
+      | true => exact ⟨a, ua, va, k⟩
+      | false =>
+        obtain ⟨b, m⟩ := F.makes u a ua
+        exact ⟨b, by rw [F.sym u b, m u, F.self u, F.sym a u, ua]; rfl, by rw [F.sym v b, m v, uv, F.sym a v, va]; rfl, by rw [m w, uw, k]; rfl⟩
+    obtain ⟨c, m⟩ := F.makes b w bw
+    have e := h c
+    rw [F.sym d c, m d, F.sym b d, F.sym w d, h b, dw, ub, vb, F.sym u c, m u, F.sym b u, F.sym w u, ub, uw] at e
+    cases e
+  cases p : E u a <;> cases q : E v a
+  · exact ua (p.trans q.symm)
+  · exact key v u a ((F.sym v u).trans uv) vw uw q p fun x => by rw [h x]; cases E u x <;> cases E v x <;> rfl
+  · exact key u v a uv uw vw p q h
+  · exact ua (p.trans q.symm)
+/-- the constant only on the two makers: what u and v make is other to both, and not to itself (F5's "both", F9) -/
+theorem only_locally (F : Frame E) {u v c : U} (uv : E u v = true) (h : Sum E u v c) : E c u = true ∧ E c v = true ∧ E c c = false :=
+  ⟨(three_replies F uv h).2.2.1, (three_replies F uv h).2.2.2, F.self c⟩
 theorem no_either (F : Frame E) {u v : U} (uv : E u v = true) : ¬ ∃ d, ∀ w, E d w = (E u w || E v w) := fun ⟨d, h⟩ => by
   have du : E d u = true := by rw [h u, F.self u, F.sym v u, uv]; rfl
   have a := h d; rw [F.self d, F.sym u d, du] at a; cases a
@@ -122,4 +147,6 @@ theorem no_either (F : Frame E) {u v : U} (uv : E u v = true) : ¬ ∃ d, ∀ w,
 #print axioms braid
 #print axioms no_constant
 #print axioms no_product
+#print axioms no_product_silent
+#print axioms only_locally
 end WhatComesOut
