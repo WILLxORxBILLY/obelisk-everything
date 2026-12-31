@@ -1,0 +1,63 @@
+"""Archive the committed strand, F sources and both exact native trees."""
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+root = Path(__file__).resolve().parents[3]
+path = Path(sys.argv[1]).resolve()
+
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=root)
+
+def txt(*args):
+    return git(*args).decode().strip()
+
+tip = txt('rev-parse','HEAD')
+base = 'd92abba426b55635cc47e15e88d22c280556e9bf'
+src = '1-obl-language/20261222-repo-obelisk-obl-foundations'
+stand = 'obl-20261223/obl/obelisk-core-stand-in'
+rust = src+'/fundamental-9d56c052/rust'
+assert txt('rev-parse',base+':'+rust)=='fb4005dcd47245e9395014c049f1dfdba70d6698'
+assert txt('rev-parse',base+':'+stand)=='d3fa6b7f50383c662c439463be8903eea9ac8aa5'
+files = {}
+def collect(tree,pre='',paths=()):
+    for row in git('ls-tree','-r',tree,'--',*paths).decode().splitlines():
+        meta,name = row.split('\t',1)
+        mode,kind,oid = meta.split()
+        assert kind=='blob' and mode in ('100644','100755')
+        data = git('cat-file','blob',oid)
+        assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==oid
+        if tree==tip:
+            assert (root/name).read_bytes()==data
+        files[pre+name] = data
+
+collect(tip,paths=('new/relational-origin',src+'/sources/spec'))
+collect(base+':'+rust,'native/w/fundamental/rust/')
+collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
+files['START.md'] = f"""# Obelisk · Exterior relationships
+
+[Explore offline](new/relational-origin/arrow.html) · [Report 15](new/relational-origin/REPORT-15.md) · [Report 16](new/relational-origin/REPORT-16.md) · [Report 17](new/relational-origin/REPORT-17.md)
+
+Extract the archive first. Open `new/relational-origin/arrow.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
+
+Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collected Rust interpreter and the core stand-in are from `{base}`. The two trees have been laid out for their relative Cargo dependency. To build the native interpreter without Git, start in the extracted folder with Rust and Cargo 1.90 and run
+
+```sh
+(cd native/w/fundamental/rust && cargo build --locked)
+export B="$PWD/native/w/fundamental/rust/target/debug/obelisk-lang"
+cd new/relational-origin
+```
+
+Cargo needs the locked crates locally or network access on first build. Follow [CHECKS](new/relational-origin/CHECKS.md) from there, skipping the Git-only native build and bundle commands. The interactive file itself needs no build. The visual tests require Chromium and Python Playwright.
+""".encode()
+with ZipFile(path,'x') as z:
+    for name,data in sorted(files.items()):
+        zi = ZipInfo(name)
+        zi.external_attr = 0o100644 << 16
+        z.writestr(zi,data,compress_type=ZIP_DEFLATED,compresslevel=9)
+with ZipFile(path) as z:
+    assert z.testzip() is None and set(z.namelist())==set(files)
+    for name,data in files.items():
+        assert z.read(name)==data
+print(tip,len(files),'files',path.stat().st_size,'bytes',hashlib.sha256(path.read_bytes()).hexdigest())

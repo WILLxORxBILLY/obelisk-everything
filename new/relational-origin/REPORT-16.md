@@ -1,6 +1,6 @@
 # 16 · Where 0, 2 and 3 come from
 
-[15 · Arithmetic from the braid](REPORT-15.md) · [13 · Exterior laws](REPORT-13.md) · [Lean proof](direction/Orbit.lean) · [Native instance](direction/Orbit.obl) · [Replay](CHECKS.md)
+[Explorer](arrow.html#pair) · [15 · Arithmetic from the braid](REPORT-15.md) · [13 · Exterior laws](REPORT-13.md) · [Lean proof](direction/Orbit.lean) · [Native instance](direction/Orbit.obl) · [Replay](CHECKS.md)
 
 There is an intrinsic finite count in the crossing law. It is exactly the loading table of 13. There are two independent ways to single out that table, one by counting moving positions and another by asking a single incoming column to recover both the original target and all the actors. **Only the first count exists before we ask for a record.** Neither a requirement to store the count nor a requirement to recover the past follows from F19.
 

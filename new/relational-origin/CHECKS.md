@@ -207,3 +207,15 @@ python3 direction/depth.py
 ```
 
 [Lean output](evidence/arrow-lean.txt) covers the abstract disjointness and reversal conditions and the obstruction from two distinguishable first letters on returning loops. [Exact output](evidence/depth.txt) checks Gaussian and quotient-ring collisions, all shorter fixed-start histories at the indicated cutoffs, the rank-four product control, all 37,448 nonempty paths from 1 through length five for its integer component, and the polynomial differences in section 3. Finite checks supplement the proofs. They do not prove claims at arbitrary horizons.
+
+## Explorer, plates and bundle
+
+```sh
+python3 direction/browser.py
+python3 direction/plates.py
+python3 direction/bundle.py /tmp/Obelisk-direction.zip
+```
+
+The [offline explorer](arrow.html) uses JavaScript BigInt. [Browser tests](evidence/arrow-js.txt) use Python Playwright and Chromium on PATH. Each of three widths checks all 127 plane paths from 1 through length six under five laws against independent Python calculations. The test also covers 294 crossing settings, alternate examples, error recovery, a long input and viewport width. [Desktop](evidence/arrow-1100.png) and [mobile](evidence/arrow-390.png) captures show the default comparison. The [count plate](evidence/plate-3.svg) and [direction plate](evidence/plate-4.svg) also have PNG copies.
+
+The last command needs a Git checkout and a fresh destination filename. It reads HEAD and the two pinned source trees named in build-native.sh. The resulting archive contains the report strand, F specifications, native interpreter and stand-in sources. It checks every Git blob identity before adding it and rereads every ZIP entry. START.md contains the no-Git build instructions.

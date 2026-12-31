@@ -1,6 +1,6 @@
 # 17 · The weakest arrow, and how much precision it costs
 
-[15 · Triangle law](REPORT-15.md) · [16 · Orbit count](REPORT-16.md) · [Lean](direction/Arrow.lean) · [Exact checks](evidence/depth.txt)
+[Explorer](arrow.html#triangle) · [15 · Triangle law](REPORT-15.md) · [16 · Orbit count](REPORT-16.md) · [Lean](direction/Arrow.lean) · [Exact checks](evidence/depth.txt)
 
 A record can tell which way one went without telling which route one took. There is an exact condition for that distinction to be visible. **No nonempty positive path may go from a fresh loading to a fresh loading.** This condition follows from exact recovery with fixed duration and fixed complete partial action in the symmetric setting below. It is strictly weaker. It forces unbounded precision already along one repeated actor.
 

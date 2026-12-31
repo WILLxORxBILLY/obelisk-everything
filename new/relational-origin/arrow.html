@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · An arrow without a route</title>
+<style>
+:root{--ink:#153746;--sea:#00645c;--brick:#9e422b;--line:#c9d5ce;--muted:#445f66;--bg:#f5f3ed;--light:#d8eee4;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:20px 28px 48px}
+.cap,header,.tag{font: bold 12px/1.45 'DejaVu Sans Mono',monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--sea)}
+header,footer,.row,.line,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+a{color:var(--sea);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 48px/1.12 Georgia,'DejaVu Serif',serif;letter-spacing:-1.35px}
+h1{font-size:clamp(38px,5.5vw,63px);margin:29px 0 10px}
+h2{font-size:clamp(26px,3vw,35px);margin:4px 0 8px}
+p{max-width:78ch;color:var(--muted)}.lead{font-size:18px}
+section{margin-top:36px}.box{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:13px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid>*{min-width:0}.aside{border-left:1px solid var(--line);padding-left:20px}
+button,select,input{font:inherit;color:var(--ink);accent-color:var(--sea);max-width:100%}
+button,select,input[type=text]{padding:8px 12px;border-radius:7px;background:white;border:1px solid #99ada8;min-height:42px}
+button,select{cursor:pointer}button[aria-pressed=true],button.dark{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover:not(:disabled){border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #236baf;outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+.tag{padding:5px 9px;background:var(--light);border-radius:5px;letter-spacing:.5px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;text-align:center}
+.metrics span{color:var(--muted);border:1px solid var(--line);padding:7px;border-radius:7px;font-size:14px}
+.metrics b{display:block;font-size:27px;color:var(--ink);font-family:Georgia,serif}
+.small,footer,summary{font-size:14px;color:var(--muted)}
+.bar{background:#eef3f0;border-radius:8px;padding:11px 12px;margin-top:14px}
+.bar input{flex:auto;min-width:85px;width:24%}
+output{font: bold 15px 'DejaVu Sans Mono',monospace;color:var(--sea)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-size:14px}td{font:15px/1.5 'DejaVu Sans Mono',monospace}
+td:first-child,th:first-child{width:25%;font:600 14px/1.4 Arial,sans-serif}
+.m{color:var(--brick)}.g{color:var(--sea)}
+.notice{border-left:3px solid var(--sea);padding:10px 13px;background:#edf6f2;margin-top:14px;overflow-wrap:anywhere}
+.route{display:flex;align-items:center;gap:8px;justify-content:space-around;margin-top:10px}
+.route>svg{width:46%;max-width:180px}
+.route label{display:block;min-width:0;width:49%;font-weight:bold}
+input[type=text]{width:100%;margin-top:7px;font:16px 'DejaVu Sans Mono',monospace;letter-spacing:1px}
+.law{margin:15px 0 7px}summary{cursor:pointer;padding-top:10px;color:var(--sea)}
+details p{margin-top:8px;font-size:15px}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:15px}
+[hidden]{display:none!important}#err{color:#913318;background:#ffede5;padding:12px;margin-top:14px}
+@media(max-width:760px){main{padding:15px 14px 35px}.grid{grid-template-columns:1fr}.aside{border-left:0;padding:15px 0 0;border-top:1px solid var(--line)}.box{padding:13px}.bar{gap:6px}.row{gap:6px}button,select{font-size:14px;padding:7px 9px}.bar label{flex-basis:100%}td{font-size:13px}.route>svg{width:48%}.route{gap:3px}.tag{font-size:11px}}
+</style></head>
+<body><main>
+<header><span>Obelisk &nbsp; / &nbsp; 15–17</span><nav class="row"><a href="#pair">Pair</a> <a href="#triangle">Triangle</a></nav></header>
+<h1>An arrow without a route</h1>
+<p class="lead">Count what the crossing moves. Then see how two opposite trips around a triangle can leave the same trace of forward motion.</p>
+<noscript>This explorer needs JavaScript. Reports 16 and 17 contain the proofs and numerical examples.</noscript>
+<section id="pair"><div class="cap">01 &nbsp;·&nbsp; The binary law</div><h2>Where do 0, 2 and 3 come from?</h2>
+<p>One crossing sends (a, b) to (Tₐ b, a). Count the positions that change on its orbit. This count is defined even if no crossing is performed.</p>
+<div class="box"><div class="grid"><div>
+<div class="row" aria-label="Pair type"><button data-case="0">Equal</button><button data-case="1">Distinct silent</button><button data-case="2">Positive</button></div>
+<svg id="cycle" viewBox="0 0 400 206" role="img"></svg>
+<div class="metrics"><span>Period<b id="period"></b></span><span>Moved<b id="moved"></b></span><span>Bit<b id="bit"></b></span></div>
+<p id="note" class="small"></p></div>
+<div class="aside">
+<div class="cap">Extra assumption &nbsp;·&nbsp; Integer shear</div>
+<div class="law"><label for="weight">Load links by </label><select id="weight"><option value="3">moving support · 0, 2, 3</option><option value="1">unit hit · 0, 2, 1</option></select></div>
+<p id="spectator"></p>
+<table aria-label="Links to a third slot"><thead><tr><th>Direction</th><th>First slot</th><th>Second slot</th></tr></thead><tbody>
+<tr><td class="g">From z</td><td id="u"></td><td id="v"></td></tr>
+<tr><td class="m">To z</td><td id="r"></td><td id="s"></td></tr></tbody></table>
+<p id="formula" class="small"></p>
+<div id="return" class="notice" aria-live="polite"></div>
+</div></div>
+<div class="bar"><label for="steps">Net crossings &nbsp;<output id="position"></output></label>
+<button id="down" aria-label="Inverse crossing">−</button><input type="range" min="-24" max="24" value="3" id="steps"><button id="up" aria-label="Forward crossing">+</button><button id="zero">Reset</button><button id="lap" class="dark">One period</button></div>
+<details><summary>Why use a third slot?</summary><p>The strands exchange places but the two links between them both stay at k. An unchanged third strand can register the transformation through its own pair of links. These are algebraic crossings. A silent pair is allowed here even though a silent call would fail the hit test. Negative counts apply the inverse map. The slider is an experiment control, and supplies no input to the update rule.</p></details>
+</div></section>
+<section id="triangle"><div class="cap">02 &nbsp;·&nbsp; Fixed actors on a moving target</div><h2>Can we tell which way the triangle went?</h2>
+<p>Start at 1. Read each word from left to right. An actor different from the current target takes it to the third profile. Each step updates the six links. Compare the final tables under several laws.</p>
+<div class="box">
+<div class="line"><label>Link arithmetic &nbsp;<select id="law"><option value="cut">t⁵ = −t³</option><option value="int">Integer · p = 3</option><option value="unit">Integer · p = 1</option><option value="gauss">Gaussian · p = i</option><option value="bit">Binary · p = 1</option></select></label>
+<div class="row"><button id="original">Six calls</button><button id="four">Four calls</button><button id="triple">Mixed triple</button></div></div>
+<div class="grid">
+<div class="route"><svg viewBox="0 0 160 148" role="img" id="pathA"></svg><label class="g">Route A<input type="text" maxlength="32" spellcheck="false" id="A" value="213213"><span class="small" id="endA"></span></label></div>
+<div class="route"><svg viewBox="0 0 160 148" role="img" id="pathB"></svg><label class="m">Route B<input type="text" maxlength="32" spellcheck="false" id="B" value="312312"><span class="small" id="endB"></span></label></div>
+</div>
+<div class="bar"><label for="prefix">Prefix &nbsp;<output id="prefixN"></output></label><button id="back" aria-label="Previous prefix">−</button><input type="range" min="0" max="6" value="6" id="prefix"><button id="next" aria-label="Next prefix">+</button><button id="finish">End</button></div>
+<div id="err" role="alert" hidden></div>
+<div id="result">
+<div class="notice" id="conclusion" aria-live="polite"></div>
+<table aria-label="Complete directed target links"><thead><tr><th>Link</th><th class="g">Route A</th><th class="m">Route B</th></tr></thead><tbody id="links"></tbody></table>
+<p class="small" id="effect"></p>
+</div>
+<details><summary>Read the coefficients and the arrow</summary>
+<p>The actor block stays fixed. Each step preserves the pivot links and adds p times the incoming pivot to the other incoming links. It subtracts p times the outgoing pivot from the other outgoing links. For the polynomial example p = t, and t⁵ reduces to −t³. Parity is evaluation at t = 1 modulo two.</p>
+<p>With this polynomial law the quadratic coefficient records a persistent difference between the two directions. A positive path always leaves some incoming and outgoing links unequal. That guarantee fails for the Gaussian and binary laws. In all cases an asymmetry describes the prepared table. The algebra does not require any call to happen.</p>
+</details>
+</div></section>
+<footer><span>Exact integer arithmetic · No network required</span><div class="row"><a href="REPORT-16.md">16 · Counts</a><a href="REPORT-17.md">17 · Arrow</a><a href="outside.html">Earlier explorer</a></div></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t;
+const teal='#00645c',ink='#153746',rust='#9e422b',line='#a7bdb6',paper='#fffefa';
+const label=(x,y,s,col=ink,size=16)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-family="Arial,sans-serif" font-size="'+size+'" text-anchor="middle" dominant-baseline="central">'+s+'</text>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const marker=(key,col)=>'<defs><marker id="'+key+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="'+col+'"/></marker></defs>';
+const edge=(x,y,u,v,margin,key,color,curve=0)=>{
+ let l=Math.hypot(u-x,v-y),a=(u-x)/l,b=(v-y)/l;
+ return '<path d="M'+(x+a*margin)+' '+(y+b*margin)+' Q'+((x+u)/2-b*curve)+' '+((y+v)/2+a*curve)+' '+(u-a*margin)+' '+(v-b*margin)+'" stroke="'+color+'" fill="none" stroke-width="2.5" marker-end="url(#'+key+')"/>';
+};
+function B(a,b){let n=(((a&5)<<1)|((a&10)>>1))&b;return (n^(n>>1)^(n>>2)^(n>>3))&1}
+let type=2,period=3;
+function pair(){
+ const [a,b,z]=[[1,1,2],[1,4,10],[1,2,3]][type], K=(i,j)=>i===j?0n:B(i,j)?BigInt($('weight').value):2n;
+ let orbit=[],x=a,y=b;
+ do{orbit.push([x,y]);[x,y]=[B(x,y)?x^y:y,x]}while(x!==a||y!==b);
+ period=orbit.length;
+ const n=+$('steps').value,k=K(a,b),at=((n%period)+period)%period;
+ document.querySelectorAll('[data-case]').forEach(q=>q.setAttribute('aria-pressed',String(+q.dataset.case===type)));
+ const pts=[[],[[200,102]],[[102,102],[298,102]],[[200,41],[314,157],[86,157]]][period];
+ let svg=marker('arc',teal);
+ if(period>1)pts.forEach(([x,y],i)=>{svg+=edge(x,y,...pts[(i+1)%period],42,'arc',teal,period===2?-65:0)});
+ pts.forEach(([x,y],i)=>{svg+=circle(x,y,37,i===at?teal:'#e5efea')+label(x,y,'('+orbit[i].join(', ')+')',i===at?'white':ink,19)});
+ $('cycle').innerHTML=svg;$('cycle').setAttribute('aria-label','Crossing orbit '+orbit.map(q=>q.join(', ')).join(' then ')+'. At '+orbit[at].join(', '));
+ put('period',period);put('moved',period===1?0:period);put('bit',B(a,b));
+ put('note',['The single position is fixed, so no position moves.','The two names exchange places, although neither hits the other.','Each crossing replaces the second name by the sum and puts that sum first.'][type]);
+ let u=K(z,a),v=K(z,b),r=u,s=v;
+ for(let i=0;i<Math.abs(n);i++){
+  [u,v]=n>0?[k*u+v,u]:[v,u-k*v];
+  [r,s]=n>0?[s-k*r,r]:[s,r+k*s];
+ }
+ put('u',u);put('v',v);put('r',r);put('s',s);
+ put('spectator','Slot z = '+z+' stays fixed. The two mutual links of the pair stay at k = '+k+'.');
+ put('formula','One crossing sends (u, v) to ('+k+'u + v, u) from z. To z, replace +k by −k.');
+ const changed=u!==K(z,a)||v!==K(z,b)||r!==K(z,a)||s!==K(z,b);
+ put('return',(n===0?'Loaded pair. ':at===0?'Binary pair restored. ':'Binary pair changed. ')+(changed?'The links to z differ from their loading.':'The links to z match their loading.'));
+ put('position',n);$('down').disabled=n===-24;$('up').disabled=n===24;
+}
+function setStep(n){$('steps').value=n;pair()}
+document.querySelectorAll('[data-case]').forEach(q=>q.onclick=()=>{type=+q.dataset.case;setStep(type+1)});
+$('weight').onchange=pair;$('steps').oninput=pair;$('down').onclick=()=>setStep(+$('steps').value-1);$('up').onclick=()=>setStep(+$('steps').value+1);$('zero').onclick=()=>setStep(0);$('lap').onclick=()=>setStep(period);
+const add=(x,y,sign,law)=>x.map((c,i)=>law==='bit'?(c+sign*y[i])&1n:c+sign*y[i]);
+function timesP(f,l){
+ const [a,b,c,d,e]=f;
+ if(l==='cut')return [0n,a,b,c-e,d];
+ if(l==='gauss')return [-b,a,0n,0n,0n];
+ return f.map(x=>x*(l==='int'?3n:1n))
+}
+function fmt(f,l){
+ let out='';
+ f.forEach((x,i)=>{if(!x)return;
+ const y=x<0n?-x:x;
+ out+=(out?(x<0n?' − ':' + '):x<0n?'−':'')+(y===1n&&i?'':String(y))+(l==='gauss'&&i?'i':['','t','t²','t³','t⁴'][i])
+ });return out||'0'
+}
+function calc(w,l){
+ if(!/^[123]*$/.test(w))return {error:"Invalid actor."};
+ let x=1,pts=[x],p=timesP([1n,0n,0n,0n,0n],l),h=[p.map(()=>0n),p,p],g=h;
+ for(const ch of w){
+  const a=+ch;
+  if(a===x)return {error:'Actor '+a+' cannot hit target '+x+' at call '+pts.length+'.'};
+  const step=(v,sign)=>v.map((f,j)=>j===a-1?f:add(f,timesP(v[a-1],l),sign,l));
+  h=step(h,1n);g=step(g,-1n);x^=a;pts.push(x)
+ }
+ let effect=[];
+ for(let y of [1,2,3]){let z=y;for(let a of w){if(z===+a){z=0;break}z^=+a}if(z)effect.push(y+'→'+z)}
+ const links=h.concat(g).map(f=>fmt(f,l));
+ return {pts,x,links,effect:effect.join(', '),symmetric:links.slice(0,3).join('|')===links.slice(3).join('|')}
+}
+function path(id,t,col){
+ const points=[[],[80,25],[24,120],[136,120]],key='tip'+id;
+ let s=marker(key,col)+'<path d="M80 25L24 120H136Z" stroke="'+line+'" stroke-width="2" fill="none"/>';
+ for(let i=Math.max(1,t.pts.length-3);i<t.pts.length;i++){
+  let a=t.pts[i-1],b=t.pts[i];
+  s+=edge(...points[a],...points[b],22,key,col,-7);
+ }
+ for(const n of [1,2,3])s+=circle(...points[n],18,n===t.x?col:'#e6eeeb')+label(...points[n],n,n===t.x?'white':ink,17);
+ $(id).innerHTML=s;$(id).setAttribute('aria-label','Last three steps of '+t.pts.join(' to '));
+}
+function solve(end=false){
+ const a=$('A').value.trim(),b=$('B').value.trim(),l=$('law').value;
+ let hi=Math.max(a.length,b.length);$('prefix').max=hi;if(end)$('prefix').value=hi;
+ let n=+$('prefix').value;put('prefixN',n+' / '+hi);$('back').disabled=!n;$('next').disabled=n===hi;
+ let A=calc(a.slice(0,n),l),B=calc(b.slice(0,n),l);
+ let error=!/^[123]*$/.test(a+b)?'Use only actor names 1, 2 and 3.':A.error?'A · '+A.error:B.error?'B · '+B.error:'';
+ $('err').hidden=!error;$('result').hidden=!!error;put('err',error);
+ if(error){for(const i of ['A','B']){put('end'+i,'');$('path'+i).replaceChildren();$('path'+i).setAttribute('aria-label','Invalid route')}return}
+ path('pathA',A,teal);path('pathB',B,rust);
+ for(let [id,t] of [['A',A],['B',B]])put('end'+id,(t.pts.length-1)+' calls · '+(t.symmetric?'reciprocal':'asymmetric'));
+ const table=$('links');table.replaceChildren();
+ A.links.forEach((v,i)=>{
+  const row=table.insertRow();row.insertCell().textContent=i<3?(i+1)+' → target':'target → '+(i-2);
+  row.insertCell().textContent=v;row.insertCell().textContent=B.links[i];
+  if(v!==B.links[i])row.style.background='#f9eee2'
+ });
+ const equal=A.links.join('|')===B.links.join('|'),same=a.slice(0,n)===b.slice(0,n),match=A.effect===B.effect&&A.pts.length===B.pts.length;
+ let msg=same?'Same word so far.':!match?'The complete effect or duration differs.':equal?'Collision. Different words, same duration, complete effect and table.':'The exterior distinguishes these words at the same effect and duration.';
+ if(!same&&match&&equal&&!A.symmetric)msg+=' The table still distinguishes its transpose.';
+ put('conclusion',msg);put('effect','Complete action A · '+A.effect+'     /     B · '+B.effect+'. Unlisted inputs fail. Edges show up to three recent steps. Shorter words stop at their end.');
+}
+function demo(a,b,l){$('A').value=a;$('B').value=b;$('law').value=l;solve(true)}
+$('original').onclick=()=>demo('213213','312312','cut');$('four').onclick=()=>demo('2112','3113','gauss');$('triple').onclick=()=>demo('223','311','int');
+for(const i of ['A','B'])$(i).oninput=()=>solve(true);
+$('prefix').oninput=$('law').onchange=()=>solve();
+$('back').onclick=()=>{$('prefix').value=+$('prefix').value-1;solve()};
+$('next').onclick=()=>{$('prefix').value=+$('prefix').value+1;solve()};
+$('finish').onclick=()=>solve(true);
+pair();solve(true);
+</script>
+</body></html>
