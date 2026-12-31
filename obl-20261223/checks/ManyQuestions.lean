@@ -29,13 +29,14 @@ plain table, and two questions are other when they anticommute.
   squared, exactly when every lean along the set is zero (gap_max_balanced).
 - step 16, the copy: put a state and an independent copy side by side (tens). A question asked of each, doubled (dbl), is a
   question on the pair: symmetric, done twice the plain table (dbl_symm, dbl_sq); and the doubles of questions every two
-  other commute (dbl_commute), so they can all be asked of the two copies at once. Leans multiply (wear): the pair's lean on
-  i of the first and j of the second is the product of the leans; its whole is the product of the wholes (whole_copy). So the
-  gap is the whole of the two copies less their leans on the doubled questions (copy_gap): how far the state falls short of
-  agreeing with its copy on all of them.
+  other commute in pairs (dbl_commute). Leans multiply (wear, for two states, as Obl.lean's leaning_multiplies): the pair's
+  lean on i of the first and j of the second is the product of the leans; its whole is the product of the wholes
+  (whole_copy). So the gap is the whole of the two copies less their leans on the doubled questions (copy_gap). For one
+  question c this is step 16's count, twice the pairs that differ on c (algebra, not written here); with two or more it is
+  not a count of pairs that differ (one wire, table (1, 0): gap zero, yet it differs from its copy on X in half the pairs).
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-count of arrangements, step 15's distance lines, and step 18, for many questions. many_checks.py also
-checks pushes, turns and the gap's two ends.
+count of arrangements, wear over many steps, step 15's distance lines, and step 18, for many questions. many_checks.py also
+checks pushes, turns, the gap's two ends, and the copy.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
@@ -805,7 +806,7 @@ theorem dbl_sq (i : ι) (hi : i ∈ Is) (F : δ × δ → R) (x y : δ) (hx : x 
     rw [← dl_pick L hL y hy (fun y'' => F (x'', y''))]; rw [S_mul_r_aux])]
   exact dl_pick L hL x hx (fun x'' => F (x'', y))
 /-- **The doubled questions commute** (dbl_commute): the originals are every two other, so their doubles, the same question
-asked of a state and of its copy, commute, and can all be asked of the two copies at once -/
+asked of a state and of its copy, commute in pairs -/
 theorem dbl_commute (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) (F : δ × δ → R) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
     dbl L Q i i (dbl L Q j j F) (x, y) = dbl L Q j j (dbl L Q i i F) (x, y) := by
   by_cases e : i = j
@@ -837,10 +838,10 @@ theorem whole_copy (L : List δ) {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 →
 section Mat2
 variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
 include hL hQ
-/-- **The gap is how far a state is other to its copy** (copy_gap, step 16): put the state and an independent copy side by
-side. The gap is the whole of the two less their leans on the doubled questions, which commute (dbl_commute) and so can all be
-asked of the two copies at once. For one question c the whole less the lean on c c is step 16's count of pairs that
-differ, doubled (that reading is not written out here) -/
+/-- **The gap, read on the state and its copy** (copy_gap, step 16): put the state and an independent copy side by side. The
+gap is the whole of the two less their leans on the doubled questions (a corollary of wear and whole_copy). For one question
+c the whole less the lean on c c is step 16's count of pairs that differ, doubled (not written out here); with two or more
+questions it is not a count of pairs that differ -/
 theorem copy_gap {σ : Type} (ss : List σ) (f : σ → δ → R) :
     form L Q Is ss f ss f = whole (prodL L L) (prodL ss ss) (fun p => tens (f p.1) (f p.2)) -
       S Is (fun i => lean (prodL L L) (fun ij : ι × ι => dbl L Q ij.1 ij.2) (prodL ss ss) (fun p => tens (f p.1) (f p.2)) (i, i)) := by

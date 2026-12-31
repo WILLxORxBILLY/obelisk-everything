@@ -109,3 +109,17 @@ for _ in range(30):
     selfpair=[[f[C3[a//8]]*g[C3[a%8]] for a in range(64)] for f in m1 for g in m1]
     okw&=form(m1,m1)==sum(ipv(u,u) for u in selfpair)-sum(sum(ipv(u,app(D[k],u)) for u in selfpair) for k in range(5))
 print('step 16, the copy: the doubled axes are questions that commute; leans multiply; the gap is the pair\'s whole less its leans on the doubled axes:',okd and okw)
+# For one question the pair's whole less its lean on the doubled question is twice the pairs that differ; with two it is not
+# a count of pairs that differ: one wire, table (1, 0), questions X and Z.
+f0={0:1,1:0}; X=lambda f:{0:f[1],1:f[0]}; Z=lambda f:{0:f[0],1:-f[1]}
+pr=[(a,b,f0[a]*f0[b]) for a in (0,1) for b in (0,1)]
+w=sum(v*v for _,_,v in pr)
+def dlean(Op):
+    T={(a,b):f0[a]*f0[b] for a in (0,1) for b in (0,1)}
+    # (Op ⊗ Op) T, computed on the basis
+    M=[[Op({0:int(c==0),1:int(c==1)})[r] for c in (0,1)] for r in (0,1)]
+    return sum(T[(a,b)]*sum(M[a][c]*M[b][d]*T[(c,d)] for c in (0,1) for d in (0,1)) for a in (0,1) for b in (0,1))
+lx,lz=sum(f0[k]*X(f0)[k] for k in f0),sum(f0[k]*Z(f0)[k] for k in f0)
+gap=1*1-lx*lx-lz*lz
+print('the table (1, 0): gap zero, while the pair\'s whole less its lean on X⊗X is', w-dlean(X), '(half the pairs differ on X), on Z⊗Z', w-dlean(Z), ':',
+      gap==0 and w-dlean(X)==1 and w-dlean(Z)==0)
