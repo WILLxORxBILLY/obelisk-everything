@@ -678,6 +678,23 @@ Billy, Dec 30: "keep going". Step 184.
 
 **Outcome.** Force. D2 and F8 of the register are not choices, given F2 and decisions 2 to 4.
 
+### Run Y. Why two answers?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 188.
+
+**Collision.** Two comparisons. One knows "other" and "not other". The other knows two ways of being other. Take u other to v in the one way, and v other to w in the other way. What is [u, v] to w?
+
+**What could the answer be?** The ways have no names. So: none, or the one way left if there is just one.
+
+**Report.**
+1. *None* does not work: open [u, v] against [v, w] from the left and from the right, and the answers differ.
+2. *So there are three ways, or one.* [Lean: `one_or_three`, any number of ways]
+3. *Three ways are two comparisons with two answers, side by side.* [Lean: `side_by_side`]
+4. *From one x and one y only two answers ever occur.* [Lean: `two_answers`]
+5. *Stripped:* without "what a is to b, b is to a" there is a second world: paper, scissors, stone. [Lean: `round`] So that demand is a real one.
+
+**Outcome.** Force for "two answers". F2's "the same both ways" is supplied: it chooses the world without a direction.
+
 ---
 
 ## Where each earlier result stands
