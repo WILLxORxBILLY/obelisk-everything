@@ -1,0 +1,37 @@
+model LiveTap {
+ port [p=[15,-8],q=[255,32],r=[15,8],s=[255,-32]]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+line A = line(p,q)
+line B = line(q,r)
+line S = line(q,s)
+line T = line(p,r)
+prove witness(S,A,B)
+refute witness(T,A,B)
+one = other(p,r)
+case arms = [S,S,T,T]
+case actors = [q,q,p,p]
+case inputs = [r,one,r,one]
+case outputs = [turn(q,r),turn(q,one),turn(p,r),turn(p,one)]
+read choice = compare(p,arms)
+read active = compare(r,actors)
+read initial = compare(r,inputs)
+read after = compare(r,outputs)
+read expected = other(choice,initial)
+prove force(active,0,choice,0)
+prove force(active,1,choice,1)
+prove force(expected,0,after,0)
+prove force(expected,1,after,1)
+refute covers(initial,after)
+refute covers(choice,after)
+prove covers([initial,after],choice)
+case reversed = [turn(s,r),turn(s,one),turn(r,r),turn(r,one)]
+read wrong = compare(r,reversed)
+refute covers([initial,wrong],choice)
+case suppressed = [produce(p,q),produce(p,q),produce(p,p),produce(p,p)]
+read ca = compare(p,suppressed)
+read cb = compare(q,suppressed)
+read cc = compare(r,suppressed)
+read cd = compare(s,suppressed)
+refute covers([ca,cb,cc,cd,initial],choice)
+prove force(cc,0,choice,"free")

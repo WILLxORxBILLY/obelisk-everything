@@ -1,0 +1,37 @@
+model Four {
+ port [p=[15,-8],q=[255,32],r=[15,8],s=[255,-32]]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line A = line(p,q)
+line B = line(q,r)
+line S = line(q,s)
+line T = line(p,r)
+line rq = line(r,q)
+line rp = line(r,p)
+line outer = compose(A,B)
+prove witness(S,A,B)
+refute witness(T,A,B)
+prove witness(A,B,S)
+refute witness(A,B,T)
+prove witness(B,S,A)
+refute witness(B,T,A)
+prove compose(A,B)
+refute compose(outer,rp)
+case arms = [S,T]
+case projected = [outer,outer]
+read exposed = compare(p,projected)
+read exchanged = compare(p,arms)
+read shared = compare(q,arms)
+read third = compare(s,arms)
+refute covers(exposed,exchanged)
+prove force(exposed,1,exchanged,"free")
+prove force(shared,0,exchanged,1)
+prove force(shared,1,exchanged,0)
+prove covers(third,exchanged)
+refute compose(S,rq)
+prove compose(T,rq)
+case trial = [S,T,A]
+read tap = compare(q,trial)
+read same = other(tap,tap)
+refute reuse(trial,same,[compose(rq)])
+prove reuse(trial,tap,[compose(rq)])

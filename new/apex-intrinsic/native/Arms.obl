@@ -1,0 +1,36 @@
+model Arms {
+ port [p=[15,-8],q=[255,32],r=[15,8],s=[255,-32]]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+line ps = line(p,s)
+line sr = line(s,r)
+line sq = line(s,q)
+line qs = line(q,s)
+line pq = line(p,q)
+line qr = line(q,r)
+line pr = line(p,r)
+line viaS = compose(ps,sr)
+line viaQ = compose(pq,qr)
+refute witness(pr,ps,sr)
+refute witness(pq,ps,sq)
+refute witness(qr,qs,sr)
+prove witness(qs,pq,qr)
+case west = [ps,ps,qs,pq]
+case east = [sr,sq,sr,qr]
+case outer = [viaS,viaQ]
+case omitted = [pr,qs]
+read u = compare(q,west)
+read v = compare(q,east)
+read d = other(u,v)
+read j = change(u,v)
+read h = compare(p,outer)
+read exchange = compare(p,omitted)
+refute covers(h,exchange)
+prove force(h,1,exchange,"free")
+refute covers(u,j)
+refute covers(v,j)
+refute covers(d,j)
+prove force(d,0,j,"free")
+prove force(d,1,j,0)
+prove derive([u,v],j)
+prove covers([u,v],j)

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two returns at one apex · Obelisk</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f4ee;--card:#fffefa;--ink:#172f38;--hint:#52656a;--edge:#cbd4cf;--a:#006f69;--b:#9f4a16;--c:#6c45a6;--ice:#e6efec;--ring:#0d679c}
+@media(prefers-color-scheme:dark){:root{--paper:#101a1e;--card:#19262b;--ink:#ebf3eb;--hint:#afc5c5;--edge:#42575c;--a:#68d1c0;--b:#f8b580;--c:#c3a5ff;--ice:#263e42;--ring:#9fd8ff}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1140px;margin:auto;padding:26px clamp(12px,3vw,38px) 54px}
+header,footer{border-top:1px solid var(--ink);padding-top:14px}header div,footer,.eyebrow{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--hint)}
+h1,h2,p{margin:0 0 .68em}h1{font:normal clamp(31px,5.1vw,62px)/1.02 Georgia,serif;letter-spacing:-.03em;margin:19px 0 13px}h2{font:normal 26px/1.18 Georgia,serif}
+header p{max-width:72ch;color:var(--hint)}nav{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 16px}
+button,select,input{font:inherit;accent-color:var(--a);min-height:44px;min-width:0;max-width:100%}
+button,select{background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:7px;padding:7px 12px}
+button[aria-pressed=true]{color:var(--card);background:var(--ink);border-color:var(--ink)}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.board{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);border:1px solid var(--edge);border-radius:13px;background:var(--card)}
+article,aside{padding:clamp(13px,2.4vw,28px);min-width:0}aside{border-left:1px solid var(--edge)}
+label{font-size:14px;font-weight:600;display:block}select,input[type=range]{width:100%;display:block;margin:4px 0 15px}
+output{display:block;font-variant-numeric:tabular-nums}legend{font-weight:600}svg{display:block;width:100%;overflow:visible}svg text{font:13px system-ui,sans-serif;fill:var(--ink)}svg .minor{font-size:12px;fill:var(--hint)}
+.note,details{font-size:14px;color:var(--hint);margin:12px 0 0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:5px 18px}.legend span:before{content:"";display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:3px solid var(--a)}
+.legend span:nth-child(2):before{border-top:3px dashed var(--b)}.legend span:nth-child(3):before{border-top:3px dotted var(--c)}
+.key{font:600 clamp(25px,3.5vw,40px)/1.1 ui-monospace,monospace;letter-spacing:-.05em;margin:5px 0}
+.box{background:var(--ice);padding:14px;border-radius:9px;margin-top:16px}.sm{font-size:14px}.ruler{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+table{width:100%;font-size:14px;text-align:center;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid var(--edge)}
+.tone{background:var(--ice)}summary{cursor:pointer;color:var(--ink);min-height:44px}footer{margin-top:26px}b{font-variant-numeric:tabular-nums}a{color:var(--a)}
+@media(max-width:770px){.board{display:block}aside{border-left:0;border-top:1px solid var(--edge)}nav button{flex:1;font-size:14px}main{padding-top:12px}aside,article{padding:16px}}
+@media(max-width:430px){nav{gap:4px}nav button{padding:5px 6px}article,aside{padding:12px}.sm,td,th{font-size:13px}}
+</style></head><body>
+<main><header><div>Obelisk &nbsp; / &nbsp; Intrinsic collapse</div>
+<h1>Two returns at one apex</h1>
+<p>A star keeps both answers. A triangle exchanges them. Follow the geometric gap, test what a continuation can read, and count the states that the response requires.</p></header>
+<nav aria-label="Experiments"><button aria-pressed="true" data-tab="gap">01 &nbsp;Precision</button><button aria-pressed="false" data-tab="seam">02 &nbsp;Passage</button><button aria-pressed="false" data-tab="arms">03 &nbsp;Closure</button></nav>
+<section id="gap"><div class="board"><article>
+<h2>How small is the distinguishing gap?</h2>
+<div class="legend"><span>Finite order</span><span>Same path, retimed</span><span>Flat in depth</span></div>
+<svg id="curve" role="img" aria-label="Log-scale precision threshold for three approaches"></svg>
+<p class="note" id="axisnote"></p>
+<div class="ruler"><label for="level">Comparison level</label><b id="lvl"></b></div>
+<input aria-label="Comparison level" id="level" type="range" min="0" max="8" step="1" value="5">
+<table aria-label="Exact precision requirements"><thead><tr><th>Path</th><th>Depth d</th><th>Min. bits</th></tr></thead><tbody id="levels"></tbody></table>
+</article><aside>
+<label for="axis">Compare at equal</label><select id="axis"><option value="depth">Geometric depth</option><option value="label">Parameter label</option></select>
+<label for="pick">Inspect a path</label><select id="pick"><option>Finite order</option><option>Same path, retimed</option><option selected>Flat in depth</option></select>
+<div class="ruler"><label for="bits">Fractional bits</label><b id="bitnum"></b></div>
+<input type="range" min="0" max="1540" value="20" id="bits">
+<div class="row"><button id="less">One below</button><button id="fit">At minimum</button></div>
+<output id="verdict" class="box" aria-live="polite"></output>
+<details><summary>Exact error model and axes</summary>Level h runs from 0 to 8. At equal depth, d = 2<sup>−(2+h)</sup>. At equal parameter, |t| = 2<sup>−h/2</sup>. The retimed path then uses d = 2<sup>−2/t²</sup>. Both ordinary and retimed paths use u = d. The third uses u = 2<sup>−1/(2d)</sup>. The plot shows −log₂ Δ on a log scale. Δ is the gap between the two possible radii of C. Each reading can err by 2<sup>−p−1</sup> inclusive. The two values and calibration are supplied. The table uses exact integer comparisons. No finite p works at zero.</details>
+</aside></div></section>
+<section id="seam" hidden><div class="board"><article>
+<h2>Which branch can the output depend on?</h2>
+<svg id="links" role="img" aria-label="Two input diagrams joining a cut and reopening"></svg>
+<p class="note">Each line joining port dots is one question. The double stroke marks C. The two cut labels, when present, occupy the same geometric coordinates.</p>
+<table><thead><tr><th>Input</th><th>Output</th><th>Probe result</th></tr></thead><tbody id="laws"></tbody></table>
+</article><aside>
+<label for="law">Declared continuation</label><select id="law">
+<option value="00">Always star</option><option value="01" selected>Keep the shape</option><option value="10">Swap the shapes</option><option value="11">Always triangle</option></select>
+<label for="access">Accessible cut</label><select id="access"><option value="0">Bare vertex</option><option value="1">One separating bit</option></select>
+<label for="probe">Fresh input</label><select id="probe"><option>0</option><option>1</option></select>
+<output id="lawinfo" class="box" aria-live="polite"></output>
+<p class="note">The dashed routes show requests that conflict on a common input. Extra state is supplied only when selected. This test asks whether an unrestricted deterministic response table exists. It does not schedule a crossing.</p>
+</aside></div></section>
+<section id="arms" hidden><div class="board"><article>
+<h2>One missing distinction</h2>
+<p class="sm">Read membership of q on each arm as u and v. The shared junction is q exactly when both readings equal one. Then the geometry is a star.</p>
+<table><thead><tr><th>u v</th><th>Arms</th><th>C</th><th>Shape</th><th>Cell</th></tr></thead><tbody id="cases"></tbody></table>
+<svg id="area" role="img" aria-label="Area divided by pi for three character tests"></svg>
+<p class="note">Area swept from a single cell, divided by π. The three tests are the two individual signs and their product on the uniform four-row population. One plus the total equals the number of attained cells.</p>
+</article><aside>
+<label for="view">What survives?</label><select id="view">
+<option>One common output</option><option selected>Disagreement only</option><option>Disagreement and shape</option><option>Both raw readings</option></select>
+<output class="box" id="armout" aria-live="polite"></output>
+<p class="note">Forcing a single response on a mixed cell is impossible. Keeping both raw inputs is sufficient. With disagreement already retained, only the 00 versus 11 split needs repair.</p>
+</aside></div></section>
+<footer>Exact dyadic tests &nbsp; / &nbsp; No sampling or external data</footer>
+<noscript>Enable JavaScript for the three experiments. The static plates and written proof cover the same cases.</noscript>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colors=['var(--a)','var(--b)','var(--c)'], cap=['Star','Triangle'];
+const text=(x,y,t,anchor='middle',cl='')=>`<text x="${x}" y="${y}" class="${cl}" text-anchor="${anchor}">${t}</text>`;
+const line=(x,y,X,Y,c='var(--edge)',w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d||'none'}"/>`;
+const dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function exps(i,h){const D=2+h,F=2*2**h;return i===2?[D,F]:i===1&&$('axis').value==='label'?[F,F]:[D,D]}
+// R(2^-k)= (n^2+1)^2 / (n^4-6n^2+1), n=2^k.
+function minimum(D,K){
+ const R=k=>{let z=1n<<BigInt(2*k);return [(z+1n)**2n,z*z-6n*z+1n]};
+ const [a,b]=R(K),[c,e]=R(2*K),N=a*e-c*b,M=(b*e)<<BigInt(D);
+ let p=Math.max(0,M.toString(2).length-N.toString(2).length);
+ if((N<<BigInt(p))<=M)p++;
+ return p
+}
+function threshold(D,K){
+ const z=2**(-2*K), den=v=>1-6*v+v*v;
+ return D+2*K-3-Math.log2(1/den(z)-z/den(z*z))
+}
+function start(id,h){
+ const el=$(id),w=el.getBoundingClientRect().width;
+ el.setAttribute('height',h);el.setAttribute('viewBox',`0 0 ${w} ${h}`);return [el,w]
+}
+function drawGap(){
+ const h=+$('level').value,i=$('pick').selectedIndex,p=+$('bits').value,eq=$('axis').value==='depth';
+ const [el,w]=start('curve',272),X=x=>47+x*(w-60)/8,Y=y=>230-205*Math.log2(Math.max(1,y))/11;
+ let s=text(1,14,'−log₂ Δ  ·  bits','start','minor');
+ for(const v of [1,4,16,64,256,1024]) s+=line(47,Y(v),w-12,Y(v))+text(39,Y(v)+4,v,'end','minor');
+ for(let n=0;n<=8;n+=(w<350?2:1))s+=text(X(n),249,n,'middle','minor');
+ s+=text((w+35)/2,268,'Comparison level h','middle','minor')+line(X(h),20,X(h),230,'var(--hint)',1,'4 4');
+ for(const j of [0,1,2]){
+  let a=[];for(let n=0;n<=200;n++){let u=n/25;a.push(X(u)+','+Y(threshold(...exps(j,u))))}
+  s+=`<polyline fill="none" stroke="${colors[j]}" stroke-width="${j===0?3.5:2.5}" stroke-dasharray="${['none','8 5','2 4'][j]}" points="${a.join(' ')}"/>`;
+ }
+ s+=dot(X(h),Y(threshold(...exps(i,h))),'var(--card)',7)+dot(X(h),Y(threshold(...exps(i,h))),colors[i],5);
+ el.innerHTML=s;
+ $('axisnote').textContent=eq?'Solid and dashed curves coincide at every depth. Flattening a parameter leaves the readout cost unchanged there.':'The same physical path now looks much flatter. The parameter labels no longer select equal depths.';
+ $('lvl').textContent='h = '+h;$('bitnum').textContent=p;
+ $('levels').innerHTML=['Finite','Retimed','Intrinsic flat'].map((n,j)=>{let [D,K]=exps(j,h);return `<tr class="${j===i?'tone':''}"><td>${n}</td><td>2<sup>−${D}</sup></td><td>${minimum(D,K)}</td></tr>`}).join('');
+ const k=minimum(...exps(i,h));
+ $('verdict').innerHTML=`<div class="eyebrow">Minimum precision</div><div class="key">${k} bits</div><b>${p>=k?'Separated':'Ambiguous'}</b><div class="sm">${p>=k?'A midpoint test is guaranteed to work.':'The error intervals overlap. A common reading can occur.'}</div>`;
+}
+function glyph(x,y,b){
+ let pts=[[-29,15],[0,-21],[29,15],[0,25]].map(([a,c])=>[x+a,y+c]);
+ const arms=[[0,1],[1,2],b?[0,2]:[1,3]];
+ const c=colors[b]; let s='';
+ for(let j=0;j<3;j++){let [u,v]=arms[j];s+=line(...pts[u],...pts[v],c,j==2?5:2);if(j==2)s+=line(...pts[u],...pts[v],'var(--card)',1)}
+ for(let j=0;j<(b?3:4);j++)s+=dot(...pts[j],c,4);
+ return s+text(x,y+47,cap[b])
+}
+function drawSeam(){
+ let law=Array.from($('law').value,Number),access=+$('access').value,x=+$('probe').value;
+ let need=+(law[0]!==law[1]),ok=access>=need;
+ let [el,w]=start('links',270),a=40,c=w/2,d=w-40;
+ let s=text(a,16,'Incoming','middle','minor')+text(c,16,'Cut','middle','minor')+text(d,16,'Outgoing','middle','minor');
+ for(let j=0;j<2;j++){
+  let y=61+127*j,v=access?y:124;
+  s+=glyph(a,y,j);
+  s+=line(a+34,y,c-10,v,colors[j],2)+line(c+10,v,d-34,61+127*law[j],colors[j],2,ok?'':'5 4');
+ }
+ for(let j of new Set(law))s+=glyph(d,61+127*j,j);
+ for(let j=0;j<=access;j++){let y=access?61+j*127:124;s+=dot(c,y,'var(--ink)',7)+text(c,y+26,access?'b = '+j:'0')}
+ el.innerHTML=s;
+ $('laws').innerHTML=law.map((v,j)=>`<tr><td>${cap[j]}</td><td>${cap[v]}</td><td>${v^x}</td></tr>`).join('');
+ $('lawinfo').innerHTML=`<div class="eyebrow">Minimum at the cut</div><div class="key">${1+need} state${need?'s':''}</div><b>${ok?'Feasible':'Inconsistent'}</b><div class="sm">${ok?(need?'The bit separates the required responses.':'A constant rule needs no incoming bit.'):'The same accessible input would require two different answers.'}</div>`;
+}
+function drawArms(){
+ let y=[[0,0,0,0],[0,1,1,0],[0,1,1,2],[0,1,2,3]][$('view').selectedIndex];
+ const r=[['ps · sr','pr'],['ps · sq','pq'],['qs · sr','qr'],['pq · qr','qs']];
+ $('cases').innerHTML=y.map((v,i)=>`<tr class="${v===y[3]?'tone':''}"><td>${['00','01','10','11'][i]}</td><td>${r[i][0]}</td><td>${r[i][1]}</td><td>${i===3?'Star':'Triangle'}</td><td>${'ABCD'[v]}</td></tr>`).join('');
+ let cells=[...new Set(y)].map(v=>y.map((a,i)=>a===v?i:-1).filter(i=>i>=0));
+ const F=t=>cells.reduce((a,S)=>a+S.reduce((v,j)=>v+t[j],0)**2/(4*S.length),0);
+ let vals=[[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]].map(F);
+ let [el,w]=start('area',172),s=text(1,24,'Swept area / π','start','minor');
+ vals.forEach((v,j)=>{let h=53+41*j;s+=text(1,h+4,['u','v','u ⊕ v'][j],'start')+line(54,h,w-47,h,'var(--ice)',12)+line(54,h,54+(w-101)*v,h,colors[j],12)+text(w-4,h+4,v,'end')});
+ el.innerHTML=s;
+ const rank=+cells.some(c=>c.includes(3)&&c.length>1);
+ $('armout').innerHTML=`<div class="eyebrow">Attained cells</div><div class="key">${cells.length} → ${cells.length+rank}</div><b>Defect rank ${rank}</b><p>Unresolved variance ${1-F([-1,-1,-1,1])}</p><div class="sm">${rank?'The highlighted cell must split to release the shape.':'Every cell already determines its shape.'}</div>`;
+}
+let tab='gap';const draw=()=>({gap:drawGap,seam:drawSeam,arms:drawArms})[tab]();
+for(const n of document.querySelectorAll('nav button'))n.onclick=()=>{tab=n.dataset.tab;document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==tab);document.querySelectorAll('nav button').forEach(e=>e.setAttribute('aria-pressed',e===n?'true':'false'));draw()};
+for(let t of document.querySelectorAll('select,input'))t.addEventListener('input',draw);
+for(let k of ['less','fit'])$(k).onclick=()=>{$('bits').value=minimum(...exps($('pick').selectedIndex,+$('level').value))-(k==='less'?1:0);draw()};
+new ResizeObserver(draw).observe(document.querySelector('main'));draw();
+</script></body></html>

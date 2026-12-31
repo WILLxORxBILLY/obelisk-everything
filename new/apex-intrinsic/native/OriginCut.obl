@@ -1,0 +1,37 @@
+model Junction {
+ port [p=[15,-8],q=[255,32],r=[15,8],s=[255,-32]]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line pq = line(p,q)
+line qr = line(q,r)
+line ps = line(p,s)
+line sr = line(s,r)
+line qs = line(q,s)
+line sq = line(s,q)
+line pr = line(p,r)
+line qp = line(q,p)
+line jp = compose(pq,qr)
+line js = compose(ps,sr)
+prove witness(qs,pq,qr)
+refute witness(pr,ps,sr)
+case left = [pq,ps]
+case end = [jp,js]
+case reverse = [qs,sq]
+read star = compare(q,left)
+read d = compare(p,end)
+read e = compare(q,end)
+read f = compare(r,end)
+read g = compare(s,end)
+read a = compare(p,reverse)
+read b = compare(q,reverse)
+read c = compare(r,reverse)
+read otherTip = compare(s,reverse)
+refute covers([d,e,f,g],star)
+prove force(d,1,star,"free")
+refute covers([a,b,c,otherTip],star)
+refute compose(qs,qs)
+refute compose(qs,sq)
+refute compose(sq,qs)
+refute compose(sq,sq)
+refute compose(qs,qp)
+prove compose(sq,qp)

@@ -1,0 +1,18 @@
+model Erase {
+ port [x,y,z,w]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+zero = other(x,x)
+case actors = [x,y,zero]
+case spent = [produce(z,x),produce(z,y),produce(z,zero)]
+read b = compare(x,actors)
+read first = compare(y,actors)
+read a = compare(x,spent)
+read c = compare(y,spent)
+read e = compare(z,spent)
+read f = compare(w,spent)
+refute covers([a,c,e,f],b)
+prove force(a,0,b,"free")
+prove reuse(actors,[a,c,e,f],[produce(z)])
+refute reversible(actors,[first,b],b,[produce(z)])
+prove compile(actors,a,[produce(z)],1)

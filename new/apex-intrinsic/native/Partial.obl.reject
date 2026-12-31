@@ -1,0 +1,12 @@
+model Partial {
+ port [p,q,r,s]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line S = line(q,s)
+line T = line(p,r)
+line A = line(p,q)
+line rq = line(r,q)
+case trial = [S,T,A]
+read tap = compare(q,trial)
+read same = other(tap,tap)
+prove compile(trial,same,[compose(rq)],2)
