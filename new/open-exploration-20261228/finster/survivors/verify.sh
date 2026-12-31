@@ -7,7 +7,7 @@ trap 'rm -rf "$d"' EXIT
 python3 --version
 lean --version
 python3 -B -c 'import sympy,numpy,flint;assert __debug__;print("SymPy",sympy.__version__,"NumPy",numpy.__version__,"python-flint",flint.__version__)'
-for f in union/Joint.lean adaptive/Resolution.lean observer/Static.lean spectral/Hinge.lean tangent/Debt.lean interface/Row.lean; do
+for f in union/Joint.lean adaptive/Resolution.lean observer/Static.lean spectral/Hinge.lean tangent/Debt.lean interface/Row.lean fourier/Bill.lean; do
  t=$(dirname "$f")
  programs="check replay"; if test "$t" = union; then programs="check local replay"; fi
  for p in $programs; do
