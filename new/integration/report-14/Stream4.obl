@@ -1,0 +1,125 @@
+model Stream4 {
+ port [p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15]
+ compare = [[0,1,1,0,0,1,1,0,0,1,1,0,0,1,1],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],[1,1,0,0,1,1,0,0,1,1,0,0,1,1,0],[0,0,0,0,0,0,0,1,1,1,1,1,1,1,1],[0,1,1,0,0,1,1,1,1,0,0,1,1,0,0],[1,0,1,0,1,0,1,1,0,1,0,1,0,1,0],[1,1,0,0,1,1,0,1,0,0,1,1,0,0,1],[0,0,0,1,1,1,1,0,0,0,0,1,1,1,1],[0,1,1,1,1,0,0,0,0,1,1,1,1,0,0],[1,0,1,1,0,1,0,0,1,0,1,1,0,1,0],[1,1,0,1,0,0,1,0,1,1,0,1,0,0,1],[0,0,0,1,1,1,1,1,1,1,1,0,0,0,0],[0,1,1,1,1,0,0,1,1,0,0,0,0,1,1],[1,0,1,1,0,1,0,1,0,1,0,0,1,0,1],[1,1,0,1,0,0,1,1,0,0,1,0,1,1,0]]
+}
+case first = [p3,p3,p10,p10,p10,p3,p14,p14,p15,p14,p14,p3,p15,p10]
+case second = [p1,p7,p7,p1,p4,p11,p4,p1,p4,p11,p7,p9,p1,p9]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read q0 = change(compare(p1,first),compare(p1,second))
+read c0 = [0,1,1,0,0,1,0,0,0,1,1,0,0,0]
+prove force(zero,0,other(c0,q0),0)
+read q1 = change(compare(p1,first),compare(p2,second))
+read c1 = [1,1,1,1,0,1,0,1,0,1,1,1,1,1]
+prove force(zero,0,other(c1,q1),0)
+read q2 = change(compare(p1,first),compare(p4,second))
+read c2 = [0,0,0,0,0,1,0,0,0,1,0,1,0,1]
+prove force(zero,0,other(c2,q2),0)
+read q3 = change(compare(p1,first),compare(p8,second))
+read c3 = [0,1,1,0,1,0,1,0,1,0,1,0,0,0]
+prove force(zero,0,other(c3,q3),0)
+read q4 = change(compare(p2,first),compare(p1,second))
+read c4 = [0,1,0,0,0,1,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(c4,q4),0)
+read q5 = change(compare(p2,first),compare(p2,second))
+read c5 = [1,1,0,0,0,1,0,0,0,0,0,1,1,0]
+prove force(zero,0,other(c5,q5),0)
+read q6 = change(compare(p2,first),compare(p4,second))
+read c6 = [0,0,0,0,0,1,0,0,0,0,0,1,0,0]
+prove force(zero,0,other(c6,q6),0)
+read q7 = change(compare(p2,first),compare(p8,second))
+read c7 = [0,1,0,0,0,0,0,0,1,0,0,0,0,0]
+prove force(zero,0,other(c7,q7),0)
+read q8 = change(compare(p4,first),compare(p1,second))
+read c8 = [0,0,1,0,0,0,0,0,0,1,1,0,0,0]
+prove force(zero,0,other(c8,q8),0)
+read q9 = change(compare(p4,first),compare(p2,second))
+read c9 = [0,0,1,1,0,0,0,1,0,1,1,0,1,1]
+prove force(zero,0,other(c9,q9),0)
+read q10 = change(compare(p4,first),compare(p4,second))
+read c10 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1]
+prove force(zero,0,other(c10,q10),0)
+read q11 = change(compare(p4,first),compare(p8,second))
+read c11 = [0,0,1,0,1,0,1,0,1,0,1,0,0,0]
+prove force(zero,0,other(c11,q11),0)
+read q12 = change(compare(p8,first),compare(p1,second))
+read c12 = [0,0,0,0,0,0,0,0,0,1,1,0,0,0]
+prove force(zero,0,other(c12,q12),0)
+read q13 = change(compare(p8,first),compare(p2,second))
+read c13 = [0,0,0,0,0,0,0,1,0,1,1,0,1,0]
+prove force(zero,0,other(c13,q13),0)
+read q14 = change(compare(p8,first),compare(p4,second))
+read c14 = [0,0,0,0,0,0,0,0,0,1,0,0,0,0]
+prove force(zero,0,other(c14,q14),0)
+read q15 = change(compare(p8,first),compare(p8,second))
+read c15 = [0,0,0,0,0,0,1,0,1,0,1,0,0,0]
+prove force(zero,0,other(c15,q15),0)
+read s0 = other(other(other(other(other(zero,q1),q3),q6),q9),q11)
+read t0 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s0,t0),0)
+refute covers([zero],s0)
+prove force(zero,0,other(other(s0,q0),other(q0,t0)),0)
+read s1 = other(other(zero,q3),q11)
+read t1 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s1,t1),0)
+refute covers([zero],s1)
+prove force(zero,0,other(other(s1,q0),other(q0,t1)),0)
+read s2 = other(other(other(zero,q0),q4),q12)
+read t2 = [0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s2,t2),0)
+refute covers([zero],s2)
+prove force(zero,0,other(other(s2,q0),other(q0,t2)),0)
+read s3 = other(other(other(other(other(other(other(other(zero,q0),q2),q4),q6),q9),q12),q13),q14)
+read t3 = [0,0,0,1,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s3,t3),0)
+refute covers([zero],s3)
+prove force(zero,0,other(other(s3,q0),other(q0,t3)),0)
+read s4 = other(other(other(other(other(zero,q0),q4),q11),q12),q15)
+read t4 = [0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s4,t4),0)
+refute covers([zero],s4)
+prove force(zero,0,other(other(s4,q0),other(q0,t4)),0)
+read s5 = other(other(other(zero,q3),q4),q11)
+read t5 = [0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(s5,t5),0)
+refute covers([zero],s5)
+prove force(zero,0,other(other(s5,q0),other(q0,t5)),0)
+read s6 = other(other(other(other(other(other(zero,q3),q7),q11),q12),q14),q15)
+read t6 = [0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+prove force(zero,0,other(s6,t6),0)
+refute covers([zero],s6)
+prove force(zero,0,other(other(s6,q0),other(q0,t6)),0)
+read s7 = other(other(other(other(other(zero,q1),q5),q9),q12),q13)
+read t7 = [0,0,0,0,0,0,0,1,0,0,0,0,0,0]
+prove force(zero,0,other(s7,t7),0)
+refute covers([zero],s7)
+prove force(zero,0,other(other(s7,q0),other(q0,t7)),0)
+read s8 = other(other(other(zero,q3),q7),q11)
+read t8 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0]
+prove force(zero,0,other(s8,t8),0)
+refute covers([zero],s8)
+prove force(zero,0,other(other(s8,q0),other(q0,t8)),0)
+read s9 = other(zero,q14)
+read t9 = [0,0,0,0,0,0,0,0,0,1,0,0,0,0]
+prove force(zero,0,other(s9,t9),0)
+refute covers([zero],s9)
+prove force(zero,0,other(other(s9,q0),other(q0,t9)),0)
+read s10 = other(other(zero,q12),q14)
+read t10 = [0,0,0,0,0,0,0,0,0,0,1,0,0,0]
+prove force(zero,0,other(s10,t10),0)
+refute covers([zero],s10)
+prove force(zero,0,other(other(s10,q0),other(q0,t10)),0)
+read s11 = other(other(other(other(zero,q3),q4),q6),q11)
+read t11 = [0,0,0,0,0,0,0,0,0,0,0,1,0,0]
+prove force(zero,0,other(s11,t11),0)
+refute covers([zero],s11)
+prove force(zero,0,other(other(s11,q0),other(q0,t11)),0)
+read s12 = other(other(other(zero,q1),q5),q9)
+read t12 = [0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+prove force(zero,0,other(s12,t12),0)
+refute covers([zero],s12)
+prove force(zero,0,other(other(s12,q0),other(q0,t12)),0)
+read s13 = other(other(other(zero,q2),q6),q14)
+read t13 = [0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+prove force(zero,0,other(s13,t13),0)
+refute covers([zero],s13)
+prove force(zero,0,other(other(s13,q0),other(q0,t13)),0)
