@@ -268,3 +268,11 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 47 · The two-contribution gap
 
 [Report](REPORT-47.md) characterizes failure of reuse by the overlap of complementary deliveries. [Exhaustion](evidence/res-slack.txt) classifies the 20 false forms. The positive bank admits two with eight actual profiles. [Repeated native echo](resident/Reuse.obl) and [Lean](resident/Excess.lean).
+
+## 48 · Four echoes
+
+[Route theorem](REPORT-48.md) and [checks](evidence/res-pole.txt). A single alternating plane for two or three possible instances per value, with four sharp active unit probes for each peer pair. A public orientation of the contact is unnecessary. Its physical incidence is supplied.
+
+## 49 · The receipt is part of the computation
+
+[Joint contact theorem](REPORT-49.md) and [controls](evidence/res-clean.txt). A blank receiver tests the same operand that acts. Every accepted active assignment is genuine exactly when positive alternatives contain no reassignment cycle or equal-instance replacement. A stale preload and a split shared return exhibit the two distinct hazards.
