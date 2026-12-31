@@ -1,0 +1,33 @@
+# Report 17 · Verification index
+
+[Numbered proofs](REPORT.md) · [Study](../../README.md) · [Peer pins](pins.tsv) · [Source checks](source.log)
+
+The [assignment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/729095596ed18bb4ae225567925f6ae917db65e1/new/joint-acquisition-frontier/FOCUS.md) is **obl research**, identified by [NEXT](https://github.com/WILLxORxBILLY/obelisk-everything/blob/729095596ed18bb4ae225567925f6ae917db65e1/new/joint-acquisition-frontier/NEXT.md) pointing to 76df8f5e. Pins include nine Claude branches. The source replay compares the original scripts' outputs byte for byte. The four-frame theorem, adaptive splitting, fixed-record reduction and routing results are new arguments in this study. No claim of literature priority. No foundation or interpreter changes.
+
+| Component | Proof status and evidence |
+|---|---|
+| [Scalar acquisition](ACQUIRE.md) | [Implementation](acquire.py), [data](acquire.json), [run](acquire.log), [Lean scope](SPLIT.md). General cost and transcript induction are written. |
+| [Fourth moments](FOUR.md) | [General Lean identity](Four.lean), [log](Four.log). Structural decomposition and compiler consequences are written. |
+| [Complexity threshold](hard/README.md) | Gate and switch in Lean. Dilation and complexity proofs written. Exact CNF, basis and wire controls. |
+| [Source and return](native/README.md) | [Proof](native/ROUTING.md), native programs, [Lean criterion](native/Route.lean), single-judgment reversals and independent bit arithmetic. No hardware attestation. |
+| [Fresh rebuild](verify.py) | [Log](rebuild.log) counts dependency reports, with only standard Lean axioms or none. Joint import of all listed modules. |
+
+## Replay
+
+Use the [Report 15 environment](../lift/README.md) and [previous native instructions](../closure/aperture/README.md) with Python 3.12, Node, Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. M is the built mathlib checkout. REPO is a Git repository containing the peer commits (fetch their printed SHAs if absent). BIN is the pinned obelisk-lang, KERNEL the built original object directory. Include StandardReplay and its dependencies on LEAN_PATH. Work here with Bash.
+
+~~~sh
+set -eo pipefail
+python3 -IB source.py "$REPO" | diff -u source.log -
+python3 -IB verify.py "$M" | diff -u rebuild.log -
+python3 -IB acquire.py | diff -u acquire.log -
+(cd hard && python3 -IB switch.py | diff -u switch.log -)
+(
+ cd native
+ python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -
+ python3 -IB run.py "$BIN" | diff -u route.log -
+ python3 -IB scalar.py "$BIN" | diff -u scalar.log -
+)
+~~~
+
+Run without write flags for verification. Native model headers describe fixture internals. The policy interface is restricted separately and only the released bits feed the learner.

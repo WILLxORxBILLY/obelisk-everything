@@ -1,0 +1,56 @@
+# A loaded identity channel. The value-only return uses the same last
+# actor as the corresponding line check for the first two histories.
+model Gate {
+ port [a,p,shadow]
+ compare = [[0,1,0],[1,0,1],[0,1,0]]
+}
+line left = line(a,p)
+line right = line(shadow,p)
+line both = line(a,shadow)
+case labels = [left,right,both]
+z = compare(a,a)
+o = compare(a,p)
+actual = read([a,shadow],z)
+decoy = read([a,shadow],o)
+read rowA = compare(actual,labels)
+read rowD = compare(decoy,labels)
+matchA = covers([0,0,0],other(rowA,[1,0,1]))
+matchD = covers([0,0,0],other(rowD,[1,0,1]))
+first = braid(a,a)
+middle = braid(p,first)
+lastA = braid(actual,middle)
+lastD = braid(decoy,middle)
+valueA = compare(a,lastA)
+valueD = compare(a,lastD)
+wroteA = compare(p,lastA)
+wroteD = compare(p,lastD)
+effectiveA = other(compare(p,middle),wroteA)
+effectiveD = other(compare(p,middle),wroteD)
+payA = change(matchA,effectiveA)
+payD = change(matchD,effectiveD)
+nextA = read([p,a],payA)
+nextD = read([p,a],payD)
+goA = braid(nextA,p)
+goD = braid(nextD,p)
+read onward = [compare(p,goA),compare(p,goD)]
+undoA = braid(a,braid(p,braid(actual,lastA)))
+undoD = braid(a,braid(p,braid(decoy,lastD)))
+read back = [compare(p,undoA),compare(p,undoD)]
+# Two calls, then split monitor, then whole plant moved. Target is audit-only.
+read value = [valueA,valueD,valueD,valueA]
+read paid = [payA,payD,change(matchA,effectiveD),payA]
+read target = [1,0,0,0]
+read coupled = [payA,payD]
+read truth = [1,0]
+prove force(value,1,target,"free")
+refute covers(value,target)
+prove force(paid,1,target,"free")
+prove force(paid,0,target,0)
+refute covers([value,paid],target)
+prove force(coupled,1,truth,1)
+prove force(coupled,0,truth,0)
+prove covers(coupled,truth)
+prove force(onward,1,truth,1)
+prove force(onward,0,truth,0)
+prove force(back,0,truth,"infeasible")
+prove force(back,1,truth,"free")

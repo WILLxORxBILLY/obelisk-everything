@@ -1,0 +1,22 @@
+{'r': 1, 'frames': 1, 'lo': 0, 'hi': 0, 'budget': 0}
+{'r': 2, 'frames': 1, 'lo': 0, 'hi': 0, 'budget': 0}
+{'r': 3, 'frames': 1, 'lo': 0, 'hi': 0, 'budget': 0}
+{'r': 4, 'frames': 2, 'lo': 1, 'hi': 1, 'budget': 1}
+{'r': 5, 'frames': 6, 'lo': 3, 'hi': 4, 'budget': 4}
+{'r': 6, 'frames': 32, 'lo': 7, 'hi': 7, 'budget': 7}
+{'r': 7, 'frames': 288, 'lo': 11, 'hi': 13, 'budget': 13}
+{'r': 8, 'frames': 4608, 'lo': 17, 'hi': 18, 'budget': 18}
+9 24 <= 26 lower 17
+12 51 <= 53 lower 37
+16 102 <= 105 lower 76
+24 256 <= 260 lower 197
+32 473 <= 480 lower 378
+48 1105 <= 1119 lower 925
+64 2003 <= 2015 lower 1720
+96 4570 <= 4590 lower 4062
+128 8167 <= 8190 lower 7412
+Same replies, reuse fails {'r': 6, 'atoms': [1, 2, 4, 8, 16, 32], 'rank': 7, 'total': 10, 'hidden': 72, 'trace': [[2, 1, 6, 0, 1], [2, 62, 16, 0, 4], [2, 62, 32, 0, 7], [4, 60, 16, 0, 144], [4, 60, 32, 0, 216], [8, 3, 24, 0, 288], [8, 4, 24, 0, 512]], 'x': 4, 'y': 1, 'once': 40, 'twice': 0}
+rank 4 unique transcripts (inputs counted) 2 actual frames 2
+rank 5 unique transcripts (inputs counted) 16 actual frames 6
+rank 6 unique transcripts (inputs counted) 432 actual frames 32
+PASS scalar-only acquisition, exact replay, independent completion and counterfeit checks
