@@ -2578,7 +2578,9 @@ The last three came from the larger window K = 6 and 7.
   search in the proof. All seven new collisions are kernel-checked in `lean/Collision23.lean`.
 - HiGHS reports no collision at any of the 8 for every window up to K = 7 (A inside 7·{0..7}, B
   inside [-16, 65]). HiGHS works in floating point, so these "none" reports are strong evidence,
-  not proofs. Larger windows are running (`b16_highs_par.out`).
+  not proofs. (Audit, section 30: for the most lopsided short lists in that grid the moment bound
+  lets B reach about [-20, 69], a little beyond the window, so the "none" is for the window, not
+  for every short list with entries up to 49.) Larger windows are running (`b16_highs_par.out`).
 
 ## 24. Toward p = 11 (`b16_joint_p.py`, `b16_joint_sym.py`)
 

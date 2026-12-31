@@ -47,8 +47,10 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
   - The base collisions are each Lean-checked: `Collision7`, `Collision37`, `Collision23`, and
     the lists in `B16SevenAll` / `B16SevenFinal`.
 - **Open (8):** 23, 24, 26, 30, 33, 34, 40, 47.
-  - search: no collision with short-list entries up to 49 (joint search, HiGHS, windows up to
-    K = 7; also 8 for 24, 26, 33). HiGHS uses floating point, so "none" is evidence.
+  - search: no collision in the joint windows up to K = 7 (A inside 7·{0..7}, B inside [-16, 65];
+    also K = 8 for 24, 26, 33), by HiGHS. The B window is a little narrower than the moment bound
+    for the most lopsided short lists (about [-20, 69]), so even within K = 7 this is not fully
+    exhaustive. HiGHS uses floating point; its "none" agreed with the exact solver in every test.
   - No obstruction found by the 2-adic, 3-adic or 7-adic tests.
   - reading: Wooley's principle (m >= 42) predicts a collision at 47 with a larger short list.
     Its local half (solutions at every prime) is not checked; short lists at 47 pass the local
