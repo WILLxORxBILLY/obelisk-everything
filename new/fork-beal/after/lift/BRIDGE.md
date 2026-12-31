@@ -1,0 +1,41 @@
+# From a protected reading to a promised formula
+
+[Report 15](REPORT.md) · [Forward compiler](bridge.py) · [Switch family](blocks.py) · [X9 contract](PAIR.md) · [December 21 scope](../../PROVENANCE.md#what-the-transfer-actually-says)
+
+## F1. A literal Force test
+
+Take the public schedule and packet of P1, with positive known consistent margins and total at most 4,095. Use the first 252 variables for the 21 unknown 12-bit cells, row-major in the upper triangle and low bit first. For every observed equality $A_i x=b_i$ in P2 form a list of summands by decomposing the **known** nonnegative coefficients into powers of two. Place the corresponding unknown cell bits in their shifted columns. Reduce two or three bits to a sum and carry. For each input tuple, use two implicational clauses demanding its two output bits. Repeated occurrences of the same variable are legal. Fix the final column bits to the reading, requiring equality even in high columns. A required one at a missing column emits an empty clause. The encoder uses the forward matrix only.
+
+This construction terminates because a full adder reduces total summand count and a half adder clears the last pair in a column. The column count is at most one plus the bit length of the larger of the target and the all-ones total. Each partial representation has the same numeric sum for every input. A column starting with j tokens sends exactly floor(j/2) tokens to the next column, by the triple-first rule. Their numbers are therefore bounded by ordinary carrying on the all-ones total. No structural overflow slot is missing. There are at most as many full adders as initial bit summands, plus at most one half adder per column. Thus the circuit and the literal clauses cost polynomial time in the printed linear system and bit precision. Here the system is fixed and obtained by applying five scaled ticks to each unit vector. With larger precision increase cell bit count and charge the resulting carries. The fixed native batches of P4 have their stated finite width.
+
+Every assignment of population bits extends **uniquely** to adder values, and satisfies all output constraints exactly for a feasible table. For each of the four invertible schedules, a complete packet therefore has a unique extendible prefix iff the rational reconstruction is nonnegative, integral, in range and agrees with all data. The omitted twelfth margin follows from the matching totals. This both supplies a model and tests nonemptiness. A universally true bit equation on an empty fibre is insufficient for Force. The checker parses the literal formula, constructs all adder bits and verifies the clauses, including a reversal of the last adder bit. The decoder does not get an arbitrary SAT oracle.
+
+Use the [ordered coding](../exclusion/PROMISES.md#32-uniform-circuits-and-serialization). With $g$ the binary gamma length, $V$ variables, prefix $k$, $c$ clauses and clause lengths $l_i$, the exact bit cost is
+$$g(V)+g(k)+g(c+1)+\sum_i[g(l_i+1)+l_i(1+\lceil\log_2 V\rceil)].$$
+Files below decompress to ASCII digits, one character per logical bit. [Exact data](bridge.json) include the full models, hashes and right sides. [Log](bridge.log).
+
+| Record | Variables | Clauses | Bits | Distinct prefixes |
+|---|---:|---:|---:|---:|
+| [Native cuts 5,4](acquired.cnf.gz) | 15,660 | 122,697 | 7,943,997 | 1 |
+| [Cuts 1,2 centre](centre.cnf.gz) | 5,844 | 44,365 | 2,681,364 | 1 |
+| [First scalar absent](missing.cnf.gz) | 5,820 | 44,175 | 2,670,614 | 2 |
+| [Replace 0 by 25](substitute.cnf.gz) | 5,844 | 44,365 | 2,681,364 | 1 different |
+| [Replace 0 by 1](empty.cnf.gz) | 5,844 | 44,365 | 2,681,364 | 0 |
+
+The first row reuses the [first native run](native/runs.json), its ten confirmed payloads and the supplied initial margins. For the other rows take the [first centre](STAR.md) of mass 564. The two feasible tables differ by the primitive integer vector $v$ changing just the first reading by 25. It is primitive by the computed gcd. Since the full matrix is invertible, omitting that row gives exactly the line $x+\lambda v$, and integrality requires integer $\lambda$. The cells $(0,1),(0,2)$ are $25\lambda,25-25\lambda$. Nonnegativity leaves exactly 0 and 1, both realized. Thus changing the first reading to 1 is impossible. The last three cases test three different failure modes. Only the complete feasible cases are promised. Truthful acquisition is a separate condition even there.
+
+## F2. Exact shared cost on an affine family of real encodings
+
+Use the centre and replacement encodings above. Exactly three unit signs differ (variables 12, 856, 858). This reflects the binary expansion of the measured 25. Remove those units and tie those three bits to a new bit $g$ by six binary clauses. For $m\ge1$ add fresh variables $u_i$ pinned by $m$ unit signs and encode $g=\bigwedge_i u_i$ by $m$ binary clauses and one clause of length $m+1$. Repeat on $k$ disjoint copies, potentially with different $m_j$. Move bit 49 of each population to the initial $k$ positions by fixed renumbering. It is the second bit of cell $(0,4)$ whose two values are 4 and 54. There is no pin on this prefix bit. All switches are independent. These clauses specify **a mathematical record**, with no assertion that a physical gate took those readings.
+
+For every sign assignment the complete packet of each copy selects exactly one of the two tables, and its prefix bit is precisely $g$. Each printed formula thus has a unique complete model, in particular one extendible prefix. With common $m$, variables and clauses per block are $5845+m$ and $44369+2m$ respectively. The bit length is $O(k(m+1)\log(k(m+1)+2))$ with the explicit constants above. [Measured lengths](blocks.json) and [test](blocks.log) include $k=m=2$ with 88,746 clauses, 5,714,691 bits and four varying sign positions. All 16 models pass, with answer multiplicities $9,3,3,1$.
+
+All other input bits are constant. Free XOR and constants transfer a program on the **entire printed input** to a program on the switches with no extra products, and the reverse restriction reads the signs for free. Therefore by [the shared product theorem](../../BLOCKS.md) and [algorithm equivalence](../../ALGORITHM.md), producing arbitrary specified simultaneous XORs of the recovered prefix has **exact** cost
+$$\sum_{j\ \mathrm{used}}(m_j-1)$$
+against unrestricted intermediate sharing. Even the full model for all copies costs exactly $\sum_j(m_j-1)$ on this family. Beyond the prefix computation, every model bit is either a switch or a function of a single $g_j$ (one of two fixed complete adder extensions), hence free affine. This uses just two fixed local templates for all arities. Printing addresses, clauses and the chosen extensions still costs polynomial time. Dropping requested bits from an output and asking only for free decoding changes the task.
+
+## F3. Which cube does this actually force?
+
+The constant panel attains the full cube with odd multiplicity at every word. More generally with $n=\sum_j m_j$, any panel of width $w$ after $s$ shared products has each record indicator of binary degree at most $s+w$ by [reverse elimination](../../SHARP.md). If $s+w<\min_j m_j$, every proper joint moment vanishes on every record. Indeed a proper product skips an entire block and the indicator cannot supply all its variables. A Boolean polynomial missing the full monomial has even weight. On the record attained by the all-ones signs the full product contributes exactly once. By [wordCube](../../Cube.lean) every answer is odd there. The first failure of this **universal** guarantee is sharp for positive width. When $s+w\ge\min m_j$ expose the shortest block conjunction in up to $w$ pieces by partitioning the block into $\min(w,\min m_j)$ groups and multiplying within each. Their free joint decoder knows that answer bit on every record. Width zero has only one record at any budget.
+
+This is a polynomial-length positive control with a matching threshold on these formulas. Increasing the switch length also increases the disclosed input length. A polynomial-time question may compute a conjunction directly. The original unrestricted quantifier over panels, the production of a general conservative capacity with $D_m$, and the reconstruction of an unrecorded actual history do not follow.

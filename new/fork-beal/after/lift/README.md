@@ -28,3 +28,11 @@ for name in pair star order; do python3 -IB "$name.py" | diff -u "$name.log" -; 
 ~~~
 
 * [S1–4 · Higher degrees and grid barrier](SWITCH.md) · [Code](switch.py) · [Cases](switch.json) · [Log](switch.log) · [Lean](Grid.lean) · [Dependencies](Grid.log)
+
+* [F1–3 · Literal Force bridge](BRIDGE.md) · [CNF compiler](bridge.py) · [Models](bridge.json) · [Log](bridge.log) · [Switches](blocks.py) · [Lengths](blocks.json) · [Log](blocks.log) · [Lean](Packet.lean) · [Dependencies](Packet.log)
+
+Run both Python checks from this directory.
+
+~~~sh
+for name in bridge blocks; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+~~~
