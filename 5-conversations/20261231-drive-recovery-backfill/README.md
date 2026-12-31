@@ -19,7 +19,8 @@ until Jan 3.
 **Checks done when copying.**
 - All 179 copied files match the manifest's SHA-256 and byte count. The manifest is copied too.
 - All 65 zips pass a full zip test.
-- None of the 199 files was already in this repo by SHA-256 (checked against every `.sha256` file).
+- None of the 199 files was already in this repo: each was compared by size and SHA-256 with every
+  file tracked on this branch.
 - Checksums: `../20261231-drive-recovery-backfill.sha256`.
 - No script inside the zips was run.
 
