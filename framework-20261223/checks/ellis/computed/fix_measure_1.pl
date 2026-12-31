@@ -1,0 +1,2 @@
+# Turns MEASURE.md (f0ad063a) into the next one: perl -0pi fix_measure_1.pl MEASURE.md
+s{- The weights of the kinds of bodies\. They are read off the start\.\n}{- The weights of the kinds of bodies. They are read off the start.\n- **Kinds of bodies where only some things turn.** The table of section 2 lets everything turn. If only what is there may turn, two bodies with the same table may not be joined, and there can be more kinds. Not tested.\n};
