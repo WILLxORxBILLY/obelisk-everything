@@ -1,18 +1,20 @@
-/- Agent-written, 2026-12-30. The two fields for more than one pair at once (DERIVATION step 30; "Not done here"). Step 30
-found the two fields for one pair: x X + z Z + e E squares to x² + z² - e², and its sign says the field: a question with two
-ports (exterior), a forced answer (the boundary), a turn with no port (interior). Here, for any number of pairs, from the sign
-rules of `word` alone (Law.lean's Words, copied whole below):
+/- Agent-written, 2026-12-30. The two fields for more than one pair at once, for combinations of charges every two other
+(DERIVATION step 30). Step 30 found the two fields for one pair: x X + z Z + e E squares to x² + z² - e², and its sign tells
+a question (two ports), a forced answer (one port) and a turn (no port). Here, for any number of pairs, from the sign rules of
+`word` alone (Law.lean's Words, copied whole below; that the word of no charge does nothing follows, act_zero_id):
 - the square law (square_law): a combination of charges, every two other, squares to a plain number, the sum of the squares
   of the amounts, with a minus for each turn;
-- the three fields (fields): below zero no direction is kept; at zero every kept direction is sent to nothing, and the
-  combination sends every table to such a direction or to nothing; above zero, with a root r, every table is the sum of a
-  part turned by r and a part turned by -r, and every kept direction is turned by r or -r. Over whole numbers the root must
-  be whole for kept directions to exist, as in Obl.lean's step 30;
+- what its sign says (fields, port_square): below zero, no direction is kept; at zero, every kept direction is sent to
+  nothing, and the combination sends every table to such a direction or to nothing; above zero, with a root r, every kept
+  direction is turned by r or by -r, and 2 r times any table is a part turned by r plus a part turned by -r. A kept direction
+  turned by mu / nu needs mu² = nu² times the square, so with whole numbers it needs the square to be a square of a fraction.
+  For one pair these are step 30's two ports, one and none. For more pairs the kept directions come in larger families (an
+  end on n pairs has 2^(n-1) independent ones of each sign), and T = 0, the point A, falls in the zero case;
 - on real tables over n wires (Law.lean's words): the 2 n ends, as words by obl/50-Pairing's dictionary, are every two
   other (ends_other); an exterior end is a question and an interior end a turn (end_own); so a combination of the ends squares
-  to the squares of the exterior amounts less the squares of the interior amounts (ends_square). The exterior and interior
-  ends are the two fields, for any number of pairs.
-fields_checks.py checks ends_square on random tables over 1 to 4 wires. -/
+  to the squares of the exterior amounts less the squares of the interior amounts (ends_square).
+Not covered: combinations of charges that are not every two other; X on two wires, which are silent, squares to 2 + 2 X X, no
+plain number. fields_checks.py checks ends_square on random tables over 1 to 4 wires. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.deprecated false
@@ -386,18 +388,25 @@ theorem act_comb (c : V) (cs : List (V × Int)) (h : ∀ p, p ∈ cs → W.bil.B
     have e : comb X (p :: cs) f = fun i => p.2 * X.act p.1 f i + comb X cs f i := rfl
     rw [e, act_lin, ih (fun q hq => h q (List.mem_cons_of_mem p hq)) k, X.cm c p.1 f k, h p List.mem_cons_self]
     simp only [comb, sgn]; grind
+/-- The word of no charge does nothing: it follows from the sign rules -/
+theorem act_zero_id (f : K → Int) (k : K) : X.act W.zero f k = f k := by
+  have β0 : W.β W.zero W.zero = false := by
+    have := W.βl W.zero W.zero W.zero; rw [W.zero_add] at this; revert this; cases W.β W.zero W.zero <;> simp
+  have sq := X.sq W.zero f β0
+  have pr := X.pr W.zero W.zero f k
+  rw [W.zero_add, β0, sq] at pr; simpa [sgn] using pr
 /-- A charge's word done twice: the plain table for a question, minus it for a turn -/
-theorem act_twice (hz : ∀ (f : K → Int) k, X.act W.zero f k = f k) (c : V) (f : K → Int) (k : K) :
+theorem act_twice (c : V) (f : K → Int) (k : K) :
     X.act c (X.act c f) k = sgn (W.own c) * f k := by
   cases ho : W.own c
   · rw [X.sq c f ho]; simp [sgn]
   · have := X.pr c c f k
-    rw [W.add_self, hz] at this
+    rw [W.add_self, act_zero_id] at this
     have o : W.β c c = true := ho
     rw [o] at this; simp only [sgn] at this ⊢; grind
 /-- **The square law** (square_law): a combination of charges, every two other, squares to a plain number: the sum of the
 squares of the amounts, with a minus for each turn -/
-theorem square_law (hz : ∀ (f : K → Int) k, X.act W.zero f k = f k) (cs : List (V × Int))
+theorem square_law (cs : List (V × Int))
     (hp : cs.Pairwise (fun p q => W.bil.B p.1 q.1 = true)) (f : K → Int) (k : K) :
     comb X cs (comb X cs f) k = (cs.map (fun p => p.2 * p.2 * sgn (W.own p.1))).sum * f k := by
   induction cs generalizing k with
@@ -405,18 +414,33 @@ theorem square_law (hz : ∀ (f : K → Int) k, X.act W.zero f k = f k) (cs : Li
   | cons p cs ih =>
     have hc := List.pairwise_cons.1 hp
     have e : comb X (p :: cs) f = fun i => p.2 * X.act p.1 f i + comb X cs f i := rfl
-    simp only [comb]; rw [act_lin, comb_lin, act_comb X p.1 cs hc.1 f k, ih hc.2 k, act_twice X hz]
+    simp only [comb]; rw [act_lin, comb_lin, act_comb X p.1 cs hc.1 f k, ih hc.2 k, act_twice X]
     simp only [List.map_cons, List.sum_cons]; grind
 /-- A port of T: a table, not all zero, whose direction T keeps -/
 def IsPort (T : (K → Int) → K → Int) (f : K → Int) : Prop :=
   (∃ k, f k ≠ 0) ∧ ∃ μ ν : Int, ν ≠ 0 ∧ ∀ k, ν * T f k = μ * f k
 /-- The square of a combination -/
 def lam (cs : List (V × Int)) : Int := (cs.map (fun p => p.2 * p.2 * sgn (W.own p.1))).sum
+/-- **A kept direction needs a root of the square** (port_square): if T keeps the direction of a table, turning it by μ / ν,
+then μ² = ν² · T². So with whole numbers a kept direction exists only when T² is the square of a fraction -/
+theorem port_square (cs : List (V × Int)) (hp : cs.Pairwise (fun p q => W.bil.B p.1 q.1 = true))
+    (f : K → Int) (μ ν : Int) (hf : ∃ k, f k ≠ 0) (h : ∀ k, ν * comb X cs f k = μ * f k) : μ * μ = ν * ν * lam (W := W) cs := by
+  obtain ⟨k, hk⟩ := hf
+  have e : (fun j => ν * comb X cs f j) = (fun j => μ * f j) := funext h
+  have h2 : ν * comb X cs (comb X cs f) k = μ * comb X cs f k := by rw [← comb_smul, e, comb_smul]
+  rw [square_law X cs hp] at h2
+  have b := h k
+  have : (μ * μ - ν * ν * lam (W := W) cs) * f k = 0 := by
+    have : ν * (ν * comb X cs f k) = ν * (μ * f k) := by rw [b]
+    simp only [lam] at *; grind
+  rcases Int.mul_eq_zero.1 this with e | e
+  · omega
+  · exact absurd e hk
 /-- **The three fields** (fields): with lam the square of a combination T of charges every two other: below zero, T keeps no
 direction; zero, every direction T keeps it sends to nothing, and T sends every table to such a direction or to nothing;
 above zero with a root r, every table is the sum of a part T turns by r and a part T turns by -r, and every kept direction is
 turned by r or by -r -/
-theorem fields (hz : ∀ (f : K → Int) k, X.act W.zero f k = f k) (cs : List (V × Int))
+theorem fields (cs : List (V × Int))
     (hp : cs.Pairwise (fun p q => W.bil.B p.1 q.1 = true)) :
     (lam (W := W) cs < 0 → ∀ f, ¬ IsPort (comb X cs) f) ∧
     (lam (W := W) cs = 0 → (∀ f μ ν, (∃ k, f k ≠ 0) → ν ≠ 0 → (∀ k, ν * comb X cs f k = μ * f k) → μ = 0) ∧
@@ -425,7 +449,7 @@ theorem fields (hz : ∀ (f : K → Int) k, X.act W.zero f k = f k) (cs : List (
       ∀ f k, comb X cs (fun i => r * f i + comb X cs f i) k = r * (r * f k + comb X cs f k) ∧
         comb X cs (fun i => r * f i - comb X cs f i) k = -r * (r * f k - comb X cs f k) ∧
         (r * f k + comb X cs f k) + (r * f k - comb X cs f k) = 2 * r * f k) := by
-  have sq : ∀ f k, comb X cs (comb X cs f) k = lam (W := W) cs * f k := fun f k => square_law X hz cs hp f k
+  have sq : ∀ f k, comb X cs (comb X cs f) k = lam (W := W) cs * f k := fun f k => square_law X cs hp f k
   have kept : ∀ f μ ν, (∃ k, f k ≠ 0) → (∀ k, ν * comb X cs f k = μ * f k) → μ * μ = ν * ν * lam (W := W) cs := by
     intro f μ ν ⟨k, hk⟩ h
     have e : (fun j => ν * comb X cs f j) = (fun j => μ * f j) := funext h
@@ -525,8 +549,8 @@ theorem words_zero (n : Nat) (f : Bits → Int) (k : Bits) : (words n).act (char
   rw [e1, e2]; simp [sgn]
 /-- **The two fields for any number of pairs** (ends_square): on real tables over n wires, a combination of the 2 n ends
 with amounts a squares to a plain number: the squares of the exterior amounts, less the squares of the interior amounts.
-With `fields`, its sign says the field: above zero a question with two kinds of kept direction, zero the boundary, below
-zero a turn that keeps none -/
+With `fields`, its sign says what is kept: above zero, directions turned by the root or minus it; zero, directions sent to
+nothing; below zero, none -/
 theorem ends_square (n : Nat) (a : Nat → Int) (f : Bits → Int) (k : Bits) :
     let cs := (List.range (2 * n)).map (fun i => (endC i, a i))
     comb (words n) cs (comb (words n) cs f) k =
@@ -537,7 +561,7 @@ theorem ends_square (n : Nat) (a : Nat → Int) (f : Bits → Int) (k : Bits) :
     refine List.Pairwise.imp_of_mem ?_ List.pairwise_lt_range
     intro i j hi hj hij
     exact ends_other n i j hij (List.mem_range.1 hj)
-  rw [square_law (words n) (words_zero n) cs hp f k]
+  rw [square_law (words n) cs hp f k]
   congr 1
   simp only [cs, List.map_map]
   congr 1
@@ -547,7 +571,9 @@ theorem ends_square (n : Nat) (a : Nat → Int) (f : Bits → Int) (k : Bits) :
   rw [end_own n i (List.mem_range.1 hi)]
   by_cases h : i % 2 = 1 <;> simp [h, sgn]
 end Fields
+#print axioms Fields.act_zero_id
 #print axioms Fields.square_law
+#print axioms Fields.port_square
 #print axioms Fields.fields
 #print axioms Fields.ends_other
 #print axioms Fields.end_own

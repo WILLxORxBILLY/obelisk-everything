@@ -1,26 +1,28 @@
-/- Agent-written, 2026-12-30. Whether the amounts of step 23's table are the least (DERIVATION step 23; "Not done here").
-Step 23: a forced answer crosses with one message; a free question, whole, with one full link and two message bits; a link to
-a third side with two links and two message bits. Here the message bits are shown to be the least, whatever links are spent,
-over any ordered field, on the table model: a shared state is any table on side 1's cases × side 2's cases (so it holds any
-links and extra ends); side 1's steps for its input are any maps on its own cases, one per message, that together keep the
-weight; side 2's reading given the message is any set of directions that takes at most a fixed multiple of the weight.
-- messages_count: if side 2's right answer always carries all the weight, there are at least as many messages as inputs.
-  The reason is sovereignty: summed over the messages, side 1's steps change nothing side 2 can read. So k bits tell at most
-  2^k values: a forced answer (two values) needs one bit.
-- carry_count: if side 1's steps leave side 2 holding a table placed on its own cases with right angles and sizes kept, then
-  carrying apart states every two at right angles takes as many messages as states (bessel: Bessel's inequality).
-- free_needs_two_bits: side 1 puts one of the four charges of step 20 on its wire, shared with a wire R of side 2; the four,
-  as tables, are every two at right angles (bell_orth). A protocol that carries side 1's wire whole leaves side 2 holding the
-  charge, so it needs four messages: two bits. With side 2 taken as the two sides that end up linked, the same holds for a link
-  to a third side.
+/- Agent-written, 2026-12-30; widened 2026-12-31 after review. Whether the amounts of step 23's table are the least (DERIVATION
+step 23). Step 23: a forced answer crosses with one message; a free question, whole, with one full link and two message bits; a
+link to a third side with two links and two message bits. Over any ordered field, on the table model: a shared state is any
+table on side 1's cases × side 2's cases (so it holds any links and extra ends); side 1's steps are any maps on its own cases,
+one per message, that together keep the weight; side 2's reading given the message is any set of directions that takes at most
+a fixed multiple of the weight. One round, one way, no errors.
+- The messages. messages_count: if side 2's right answer always carries all the weight, there are at least as many messages as
+  inputs (summed over the messages, side 1's steps change nothing side 2 can read). So a forced answer needs one bit.
+  carry_count_any: a protocol that leaves side 2, after a fix-up that keeps sizes, holding a table placed on its own cases,
+  beside any leftover shared with side 1 (spare links included), takes as many messages as the states it carries apart
+  (bessel: Bessel's inequality). free_needs_two_bits: the four charges of step 20 are every two at right angles (bell_orth), so
+  carrying side 1's wire whole needs four messages, two bits. With side 2 taken as the two sides that end up linked, the same
+  holds for a link to a third side.
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
-  side 2) can catch: a full link, at most half. Side 1's own steps never let a product direction catch more (link_monotone,
-  with Cauchy–Schwarz summed, cs_sum, and inner products kept, bil_keep). A full link times anything is at most half caught
-  (branch_half). So carrying a free question whole (side 1's wire starting fully linked with a reference side 1 keeps) needs a
-  shared state that no product direction catches more than half of: at least one full link (link_needed). No link fails this
-  (no_link_fails), and so does one link that is not full (partial_fails). For a link to a third side, the same theorem across
-  each of the two cuts asks both links to be full.
-least_checks.py checks that the usual way, one full link and four messages, meets these hypotheses, so both bounds are met. -/
+  side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
+  that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
+  the state before (with Cauchy–Schwarz summed, cs_sum, and inner products kept, bil_keep); side 1 alone can make a branch more
+  caught, never every branch less. branch_half_any: a full link times any shared state is at most half caught.
+  link_needed_local: if the acting side starts with its part of the shared state f and a state of its own, and every branch is a
+  full link across times any shared leftover, then f is at least as linked as one full link. link_needed: carrying a free
+  question whole (side 1's wire starting fully linked with a reference side 1 keeps) needs this. swap_links: a link from A to C
+  made from links A–B and B–C needs both: across A | B C the acting side holds the B–C link as its own state, across A B | C the
+  A–B link; neither is assumed full. no_link_fails and partial_fails: no link, and one link not full, fail the measure.
+A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added. least_checks.py checks that the
+usual ways (one full link and four messages; with a spare link; swapping) meet these hypotheses, so the bounds are met. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -110,7 +112,7 @@ def Lf (aL : List α) (L : ι → μ → α → α → F) (f : α → β → F) 
 def d (aL : List α) (bL : List β) (L : ι → μ → α → α → F) (f : α → β → F) (V : μ → ι → List (β → F))
     (x : ι) (m' : μ) (m : μ) (y : ι) : F :=
   S (V m' y) (fun v => S aL (fun a => S bL (fun b => v b * Lf aL L f x m a b) * S bL (fun b => v b * Lf aL L f x m a b)))
-/-- **Messages count** (messages_count). Side 1 has an input x, from a list without repeats. Whatever the shared state (any
+/-- **Messages count** (messages_count). Side 1 has an input x, from a list. Whatever the shared state (any
 links), whatever side 1 does on its own cases, and however side 2 reads given the message (a reading that takes, over its
 answers, at most ρ times the weight of what it reads): if side 2's right answer always carries ρ times all the weight, there
 are at least as many messages as inputs. So k message bits tell at most 2^k values. -/
@@ -210,45 +212,6 @@ theorem bessel {γ : Type} (bL : List β) (ys : List γ) [DecidableEq γ] (hy : 
   rw [ex, AB, BB] at nn
   have : ρ * S ys (fun y => c y * c y) ≤ ρ * (ρ * S bL (fun b => h b * h b)) := by grind
   exact cancel_pos _ _ _ hρ this
-/-- **Carrying whole takes as many messages as the states it carries apart** (carry_count). Side 1's steps for input x, with
-message m, leave side 2 holding the table g x of side 1's wire and a wire R of side 2, placed on its own cases by E m, which
-keeps the right angles and sizes of the g x (and any weight c on side 1's cases). If the g x are every two at right angles,
-each of size ρ, there are at least as many messages as inputs -/
-theorem carry_count {γ : Type} [DecidableEq ι] (aL : List α) (bL : List β) (gL : List γ) (xs : List ι) (hxs : xs.Nodup)
-    (ms : List μ) (f : α → β → F) (hN : 0 < S aL (fun a => S bL (fun b => f a b * f a b)))
-    (L : ι → μ → α → α → F) (κ : F) (hκ : 0 < κ)
-    (hA : ∀ x, x ∈ xs → ∀ g : α → F,
-      S ms (fun m => S aL (fun a => S aL (fun a' => L x m a a' * g a') * S aL (fun a' => L x m a a' * g a'))) =
-        κ * S aL (fun a => g a * g a))
-    (g : ι → γ → F) (ρ : F) (hρ : 0 < ρ)
-    (orth : ∀ x y, x ∈ xs → y ∈ xs → S gL (fun k => g x k * g y k) = if x = y then ρ else 0)
-    (E : μ → (γ → F) → (β → F))
-    (hE : ∀ m, m ∈ ms → ∀ x y, x ∈ xs → y ∈ xs → S bL (fun b => E m (g x) b * E m (g y) b) = S gL (fun k => g x k * g y k))
-    (c : ι → μ → α → F)
-    (carry : ∀ x, x ∈ xs → ∀ m, m ∈ ms → ∀ a b, Lf aL L f x m a b = c x m a * E m (g x) b) :
-    xs.length ≤ ms.length := by
-  let V : μ → ι → List (β → F) := fun m y => [E m (g y)]
-  have one : ∀ {δ : Type} (u : δ → F) (v : δ), S [v] u = u v := fun u v => by show u v + 0 = u v; grind
-  have total : ∀ x, x ∈ xs → S ms (fun m => S aL (fun a => S bL (fun b => Lf aL L f x m a b * Lf aL L f x m a b))) =
-      κ * S aL (fun a => S bL (fun b => f a b * f a b)) := by
-    intro x hx
-    rw [S_congr ms _ (fun m => S bL (fun b => S aL (fun a => Lf aL L f x m a b * Lf aL L f x m a b))) (fun m _ => S_comm _ _ _), S_comm]
-    rw [S_comm aL bL, ← S_mul]
-    apply S_congr; intro b _; simp only [Lf]; exact hA x hx (fun a' => f a' b)
-  refine messages_count aL bL xs ms f hN L κ hκ hA V ρ hρ (fun m hm h => ?_) (fun x hx => ?_)
-  · simp only [V, one]
-    exact bessel bL xs hxs (fun y => E m (g y)) ρ hρ (fun y y' hy hy' => by rw [hE m hm y y' hy hy', orth y y' hy hy']) h
-  · simp only [d, V, one]
-    rw [← total x hx, ← S_mul]
-    apply S_congr; intro m hm
-    rw [← S_mul]; apply S_congr; intro a _
-    have rd : S bL (fun b => E m (g x) b * Lf aL L f x m a b) = c x m a * ρ := by
-      rw [S_congr bL _ (fun b => c x m a * (E m (g x) b * E m (g x) b)) (fun b _ => by rw [carry x hx m hm a b]; grind), S_mul,
-        hE m hm x x hx hx, orth x x hx hx]; simp
-    have wt : S bL (fun b => Lf aL L f x m a b * Lf aL L f x m a b) = c x m a * c x m a * ρ := by
-      rw [S_congr bL _ (fun b => c x m a * c x m a * (E m (g x) b * E m (g x) b)) (fun b _ => by rw [carry x hx m hm a b]; grind),
-        S_mul, hE m hm x x hx hx, orth x x hx hx]; simp
-    rw [rd, wt]; grind
 /-! The four charges of step 20's shared state, as tables on two wires: every two at right angles, each of size 2. -/
 def bell (x : Fin 4) (k : Bool × Bool) : F :=
   match x, k with
@@ -262,25 +225,6 @@ theorem bell_orth (x y : Fin 4) : S cells (fun k => bell (F := F) x k * bell y k
   have four : ∀ x : Fin 4, x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 := by decide
   rcases four x with rfl | rfl | rfl | rfl <;> rcases four y with rfl | rfl | rfl | rfl <;>
     simp [S, cells, bell] <;> grind
-/-- **A free question carried whole needs two message bits** (free_needs_two_bits). Side 1 puts one of the four charges on its
-wire, which a wire R of side 2 shares with it (step 20); any protocol that then carries side 1's wire whole leaves side 2
-holding that charge on its new wire and R. So, whatever links are spent, it needs at least four messages. The same holds for a
-link to a third side, with side 2 taken as the two sides that end up linked -/
-theorem free_needs_two_bits (aL : List α) (bL : List β) (ms : List μ) (f : α → β → F)
-    (hN : 0 < S aL (fun a => S bL (fun b => f a b * f a b)))
-    (L : Fin 4 → μ → α → α → F) (κ : F) (hκ : 0 < κ)
-    (hA : ∀ x, x ∈ [0, 1, 2, 3] → ∀ g : α → F,
-      S ms (fun m => S aL (fun a => S aL (fun a' => L x m a a' * g a') * S aL (fun a' => L x m a a' * g a'))) =
-        κ * S aL (fun a => g a * g a))
-    (E : μ → (Bool × Bool → F) → (β → F))
-    (hE : ∀ m, m ∈ ms → ∀ x y : Fin 4, S bL (fun b => E m (bell x) b * E m (bell y) b) = S cells (fun k => bell x k * bell y k))
-    (c : Fin 4 → μ → α → F)
-    (carry : ∀ x : Fin 4, ∀ m, m ∈ ms → ∀ a b, Lf aL L f x m a b = c x m a * E m (bell x) b) :
-    4 ≤ ms.length := by
-  have two : (0 : F) < 2 := by have := OrderedRing.zero_lt_one (R := F); grind
-  have := carry_count aL bL cells [0, 1, 2, 3] (by decide) ms f hN L κ hκ hA bell 2 two
-    (fun x y _ _ => bell_orth x y) E (fun m hm x y _ _ => hE m hm x y) c (fun x _ m hm a b => carry x m hm a b)
-  simpa using this
 /-! The links: how much of a state's weight one product direction can catch. -/
 theorem sq_pos (x : F) (h : x ≠ 0) : 0 < x * x := by
   have t : x < 0 ∨ 0 < x := by
@@ -377,7 +321,7 @@ theorem bil_keep (aL : List α) (ms : List μ) (K : μ → α → α → F) (κ 
   have le1 : A ≤ κ * S aL (fun a => g a * h a) := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   have le2 : κ * S aL (fun a => g a * h a) ≤ A := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   exact Std.le_antisymm le1 le2
-/-- **Side 1's own steps do not let a product direction catch more** (link_monotone). If in every branch no product direction
+/-- **Side 1's own steps cannot make every branch more linked** (link_monotone). If in every branch no product direction
 catches more than half the weight, the same holds for the state before -/
 theorem link_monotone (aL : List α) (bL : List β) (ms : List μ) (K : μ → α → α → F) (κ : F) (hκ : 0 < κ)
     (hA : ∀ g : α → F, S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a'))) =
@@ -421,132 +365,10 @@ theorem link_monotone (aL : List α) (bL : List β) (ms : List μ) (K : μ → �
   rw [e1] at cs
   have : κ * κ * (2 * (ov aL bL u v Fs * ov aL bL u v Fs)) ≤ κ * κ * (nrm aL u * nrm bL v * nrm2 aL bL Fs) := by grind
   exact cancel_pos _ _ _ (OrderedRing.mul_pos hκ hκ) this
-/-- **A full link, times anything, is at most half caught** (branch_half): a table that is the sum over two values j of P j on
-side 1 times Q j on side 2, with the Q every two at right angles and of size 1, and the P every two at right angles and of
-one size ρ, catches at most half its weight in any product direction -/
-theorem branch_half (aL : List α) (bL : List β) (P : Bool → α → F) (Q : Bool → β → F) (ρ : F) (hρ : 0 < ρ)
-    (hP : ∀ j j', S aL (fun a => P j a * P j' a) = if j = j' then ρ else 0)
-    (hQ : ∀ j j', S bL (fun b => Q j b * Q j' b) = if j = j' then 1 else 0) (u : α → F) (v : β → F) :
-    let G : α → β → F := fun a b => S [false, true] (fun j => P j a * Q j b)
-    2 * (ov aL bL u v G * ov aL bL u v G) ≤ nrm aL u * nrm bL v * nrm2 aL bL G := by
-  intro G
-  let js : List Bool := [false, true]
-  let pu : Bool → F := fun j => S aL (fun a => P j a * u a)
-  let qv : Bool → F := fun j => S bL (fun b => Q j b * v b)
-  have hov : ov aL bL u v G = S js (fun j => pu j * qv j) := by
-    simp only [ov, G, pu, qv]
-    rw [S_congr aL _ (fun a => S js (fun j => S bL (fun b => u a * P j a * (v b * Q j b))))
-      (fun a _ => by
-        rw [S_congr bL _ (fun b => S js (fun j => u a * P j a * (v b * Q j b))) (fun b _ => by rw [← S_mul]; apply S_congr; intro j _; grind)]
-        exact S_comm _ _ _)]
-    rw [S_comm]; apply S_congr; intro j _
-    rw [S_prod]; apply S_congr; intro a _; apply S_congr; intro b _; grind
-  have hG : nrm2 aL bL G = ρ + ρ := by
-    simp only [nrm2, G]
-    have e : ∀ a b, S js (fun j => P j a * Q j b) * S js (fun j => P j a * Q j b) =
-        S js (fun j => S js (fun j' => P j a * P j' a * (Q j b * Q j' b))) := by
-      intro a b; rw [S_prod]; apply S_congr; intro j _; apply S_congr; intro j' _; grind
-    rw [S_congr aL _ (fun a => S bL (fun b => S js (fun j => S js (fun j' => P j a * P j' a * (Q j b * Q j' b)))))
-      (fun a _ => S_congr bL _ _ (fun b _ => e a b))]
-    rw [S_congr aL _ (fun a => S js (fun j => S js (fun j' => S bL (fun b => P j a * P j' a * (Q j b * Q j' b)))))
-      (fun a _ => by rw [S_comm]; apply S_congr; intro j _; rw [S_comm])]
-    rw [S_comm]
-    rw [S_congr js _ (fun j => S js (fun j' => (if j = j' then ρ else 0) * (if j = j' then 1 else 0)))
-      (fun j _ => by
-        rw [S_comm]; apply S_congr; intro j' _
-        rw [S_congr aL _ (fun a => P j a * P j' a * S bL (fun b => Q j b * Q j' b)) (fun a _ => by rw [S_mul]),
-          S_congr aL _ (fun a => S bL (fun b => Q j b * Q j' b) * (P j a * P j' a)) (fun a _ => by grind), S_mul, hQ, hP]; grind)]
-    simp [js, S]; grind
-  have bu := bessel aL js (by decide) P ρ hρ (fun j j' _ _ => hP j j') u
-  have bv := bessel bL js (by decide) Q 1 (OrderedRing.zero_lt_one) (fun j j' _ _ => hQ j j') v
-  have cs := cs_sum js (fun j => pu j * qv j) (fun j => pu j * pu j) (fun j => qv j * qv j)
-    (fun j _ => sq_nn _) (fun j _ => sq_nn _) (fun j _ => by grind)
-  simp only [pu, qv] at cs bu bv
-  rw [hov, hG]
-  have : S js (fun j => pu j * qv j) * S js (fun j => pu j * qv j) ≤ (ρ * nrm aL u) * nrm bL v := by
-    have h1 : S js (fun j => pu j * pu j) ≤ ρ * nrm aL u := by
-      simp only [pu, nrm]; rw [S_congr js _ (fun j => S aL (fun a => P j a * u a) * S aL (fun a => P j a * u a)) (fun j _ => rfl)]; exact bu
-    have h2 : S js (fun j => qv j * qv j) ≤ 1 * nrm bL v := by
-      simp only [qv, nrm]; exact bv
-    have n1 : 0 ≤ S js (fun j => pu j * pu j) := S_nonneg _ _ (fun j _ => sq_nn _)
-    have n2 : 0 ≤ S js (fun j => qv j * qv j) := S_nonneg _ _ (fun j _ => sq_nn _)
-    have c2 : S js (fun j => pu j * pu j) * S js (fun j => qv j * qv j) ≤ (ρ * nrm aL u) * (1 * nrm bL v) := by
-      have := OrderedRing.mul_le_mul_of_nonneg_right h1 n2
-      have := OrderedRing.mul_le_mul_of_nonneg_left h2 (show 0 ≤ ρ * nrm aL u by
-        have := S_nonneg aL (fun a => u a * u a) (fun a _ => sq_nn _); simp only [nrm]; exact OrderedRing.mul_nonneg (Std.le_of_lt hρ) this)
-      grind
-    grind
-  grind
 @[simp] theorem S_zero {ι : Type} (l : List ι) : S l (fun _ => (0 : F)) = 0 := by
   induction l with
   | nil => rfl
   | cons i l ih => simp only [S, ih]; grind
-/-- Side 1's cases: its wire q and its reference R' (a cell), with its part α of the shared state -/
-def cellsA (aL : List α) : List ((Bool × Bool) × α) := cells.flatMap (fun qr => aL.map (fun a => (qr, a)))
-theorem S_cellsA (aL : List α) (g : (Bool × Bool) × α → F) : S (cellsA aL) g = S cells (fun qr => S aL (fun a => g (qr, a))) := by
-  have : ∀ (cl : List (Bool × Bool)), S (cl.flatMap (fun qr => aL.map (fun a => (qr, a)))) g = S cl (fun qr => S aL (fun a => g (qr, a))) := by
-    intro cl; induction cl with
-    | nil => rfl
-    | cons qr cl ih =>
-      simp only [List.flatMap_cons]
-      have app : ∀ (l1 l2 : List ((Bool × Bool) × α)), S (l1 ++ l2) g = S l1 g + S l2 g := by
-        intro l1 l2; induction l1 with
-        | nil => show S l2 g = 0 + S l2 g; grind
-        | cons x l1 ih2 => simp only [List.cons_append, S]; rw [ih2]; grind
-      have mp : ∀ (l : List α), S (l.map (fun a => (qr, a))) g = S l (fun a => g (qr, a)) := by
-        intro l; induction l with
-        | nil => rfl
-        | cons a l ih3 => simp only [List.map_cons, S]; rw [ih3]
-      rw [app, mp, ih]; rfl
-  exact this cells
-/-- **Carrying a free question whole needs a full link** (link_needed). Side 1's wire q starts fully linked with a reference
-R' that side 1 keeps; the rest is the shared state f. If side 1's steps (maps on its cases, keeping the weight together)
-leave, in every branch, a full link between side 1 and side 2 times anything (as carrying q whole to side 2 does), then no
-product direction catches more than half the weight of f: f is at least as linked as one full link -/
-theorem link_needed (aL : List α) (bL : List β) (ms : List μ) (f : α → β → F)
-    (K : μ → (Bool × Bool) × α → (Bool × Bool) × α → F) (κ : F) (hκ : 0 < κ)
-    (hA : ∀ g : (Bool × Bool) × α → F, S ms (fun m => S (cellsA aL) (fun a => S (cellsA aL) (fun a' => K m a a' * g a') *
-      S (cellsA aL) (fun a' => K m a a' * g a'))) = κ * S (cellsA aL) (fun a => g a * g a))
-    (P : μ → Bool → (Bool × Bool) × α → F) (Q : μ → Bool → β → F) (ρ : μ → F) (hρ : ∀ m, 0 < ρ m)
-    (hP : ∀ m j j', S (cellsA aL) (fun a => P m j a * P m j' a) = if j = j' then ρ m else 0)
-    (hQ : ∀ m j j', S bL (fun b => Q m j b * Q m j' b) = if j = j' then 1 else 0)
-    (carry : ∀ m, m ∈ ms → ∀ a b, S (cellsA aL) (fun a' => K m a a' * ((if a'.1.1 = a'.1.2 then 1 else 0) * f a'.2 b)) =
-      S [false, true] (fun j => P m j a * Q m j b))
-    (u : α → F) (v : β → F) :
-    2 * (ov aL bL u v f * ov aL bL u v f) ≤ nrm aL u * nrm bL v * nrm2 aL bL f := by
-  let Fs : (Bool × Bool) × α → β → F := fun a b => (if a.1.1 = a.1.2 then 1 else 0) * f a.2 b
-  let U : (Bool × Bool) × α → F := fun a => (if a.1.1 = a.1.2 then 1 else 0) * u a.2
-  have mono := link_monotone (cellsA aL) bL ms K κ hκ hA Fs (fun m hm u' v' => by
-    have := branch_half (cellsA aL) bL (P m) (Q m) (ρ m) (hρ m) (hP m) (hQ m) u' v'
-    simp only at this
-    have e : (fun a b => S (cellsA aL) (fun a' => K m a a' * Fs a' b)) = (fun a b => S [false, true] (fun j => P m j a * Q m j b)) := by
-      funext a b; exact carry m hm a b
-    rw [e]; exact this) U v
-  have cnt : ∀ X : F, S cells (fun qr : Bool × Bool => if qr.1 = qr.2 then X else 0) = 2 * X := by
-    intro X; simp [S, cells]; grind
-  have o : ov (cellsA aL) bL U v Fs = 2 * ov aL bL u v f := by
-    simp only [ov]; rw [S_cellsA, ← cnt]
-    apply S_congr; intro qr _
-    by_cases h : qr.1 = qr.2
-    · rw [if_pos h]; apply S_congr; intro a _; apply S_congr; intro b _; simp only [U, Fs, h, ite_true]; grind
-    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by
-        rw [S_congr bL _ (fun _ => 0) (fun b _ => by simp only [U, Fs, h, ite_false]; grind)]; exact S_zero bL)]; exact S_zero aL
-  have nu : nrm (cellsA aL) U = 2 * nrm aL u := by
-    simp only [nrm]; rw [S_cellsA, ← cnt]
-    apply S_congr; intro qr _
-    by_cases h : qr.1 = qr.2
-    · rw [if_pos h]; apply S_congr; intro a _; simp only [U, h, ite_true]; grind
-    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by simp only [U, h, ite_false]; grind)]; exact S_zero aL
-  have nf : nrm2 (cellsA aL) bL Fs = 2 * nrm2 aL bL f := by
-    simp only [nrm2]; rw [S_cellsA, ← cnt]
-    apply S_congr; intro qr _
-    by_cases h : qr.1 = qr.2
-    · rw [if_pos h]; apply S_congr; intro a _; apply S_congr; intro b _; simp only [Fs, h, ite_true]; grind
-    · rw [if_neg h]; rw [S_congr aL _ (fun _ => 0) (fun a _ => by
-        rw [S_congr bL _ (fun _ => 0) (fun b _ => by simp only [Fs, h, ite_false]; grind)]; exact S_zero bL)]; exact S_zero aL
-  rw [o, nu, nf] at mono
-  have : (4 : F) * (2 * (ov aL bL u v f * ov aL bL u v f)) ≤ 4 * (nrm aL u * nrm bL v * nrm2 aL bL f) := by grind
-  exact cancel_pos _ _ _ (by have := two_pos (F := F); grind) this
 /-- **No link is not enough** (no_link_fails): a state with no link, u0 on side 1 times v0 on side 2, is wholly caught by the
 product direction u0 ⊗ v0, so it breaks the bound of link_needed -/
 theorem no_link_fails (aL : List α) (bL : List β) (u0 : α → F) (v0 : β → F) (hu : 0 < nrm aL u0) (hv : 0 < nrm bL v0) :
@@ -569,16 +391,299 @@ theorem partial_fails (p q : F) (h : q * q < p * p) :
       nrm [false, true] e0 * nrm [false, true] e0 * nrm2 [false, true] [false, true] f) := by
   intro f e0
   simp only [ov, nrm, nrm2, f, e0, S]; simp; grind
+theorem S_mul_r_aux {ι : Type} {l : List ι} {g : ι → F} {c : F} : S l g * c = S l (fun i => g i * c) := by
+  induction l with
+  | nil => show (0 : F) * c = 0; grind
+  | cons i l ih => simp only [S]; rw [← ih]; grind
+/-! General leftovers: the sides may keep spare links, or any shared leftover. -/
+theorem S_map {ι κ : Type} (l : List ι) (f : ι → κ) (g : κ → F) : S (l.map f) g = S l (fun i => g (f i)) := by
+  induction l with
+  | nil => rfl
+  | cons i l ih => simp only [List.map_cons, S, ih]
+theorem S_append {ι : Type} (l1 l2 : List ι) (g : ι → F) : S (l1 ++ l2) g = S l1 g + S l2 g := by
+  induction l1 with
+  | nil => show S l2 g = 0 + S l2 g; grind
+  | cons i l ih => simp only [List.cons_append, S, ih]; grind
+theorem S_pairs {ι κ : Type} (l1 : List ι) (l2 : List κ) (g : ι × κ → F) :
+    S (l1.flatMap (fun i => l2.map (fun k => (i, k)))) g = S l1 (fun i => S l2 (fun k => g (i, k))) := by
+  induction l1 with
+  | nil => rfl
+  | cons i l ih => simp only [List.flatMap_cons, S_append, S_map, ih, S]
+theorem map_pair_nodup {ι κ : Type} (i : ι) : ∀ (l2 : List κ), l2.Nodup → (l2.map (fun k => (i, k))).Nodup
+  | [], _ => by simp
+  | k :: l, h => by
+    simp only [List.map_cons]
+    have h' := List.nodup_cons.1 h
+    refine List.nodup_cons.2 ⟨fun m => ?_, map_pair_nodup i l h'.2⟩
+    simp only [List.mem_map, Prod.mk.injEq] at m; obtain ⟨k', hk', -, e⟩ := m; exact h'.1 (e ▸ hk')
+theorem pairs_nodup {ι κ : Type} (l1 : List ι) (l2 : List κ) (h1 : l1.Nodup) (h2 : l2.Nodup) :
+    (l1.flatMap (fun i => l2.map (fun k => (i, k)))).Nodup := by
+  induction l1 with
+  | nil => simp
+  | cons i l ih =>
+    simp only [List.flatMap_cons]
+    have h1' := List.nodup_cons.1 h1
+    refine List.nodup_append.2 ⟨map_pair_nodup i l2 h2, ih h1'.2, ?_⟩
+    intro x hx y hy hxy
+    simp only [List.mem_map] at hx; obtain ⟨k, _, rfl⟩ := hx
+    simp only [List.mem_flatMap, List.mem_map] at hy; obtain ⟨i', hi', k', _, rfl⟩ := hy
+    simp only [Prod.mk.injEq] at hxy; rw [hxy.1] at h1'; exact h1'.1 hi'
+/-- **Carrying whole, with any shared leftover, takes as many messages as the states it carries apart** (carry_count_any).
+Side 1's steps for input x, with message m, leave a sum over leftovers k of a weight c on side 1's cases times side 2 holding
+g x placed by E m k; the placed tables, over all k and all inputs, are every two at right angles and of one size ρ. This is
+any protocol in which side 2, after a fix-up that keeps sizes, holds g x: its spare links and any leftover shared with side 1
+are the sum over k -/
+theorem carry_count_any {κ' γ : Type} [DecidableEq ι] [DecidableEq κ'] (aL : List α) (bL : List β) (xs : List ι)
+    (hxs : xs.Nodup) (ms : List μ) (ks : List κ') (hks : ks.Nodup) (f : α → β → F)
+    (hN : 0 < S aL (fun a => S bL (fun b => f a b * f a b)))
+    (L : ι → μ → α → α → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ x, x ∈ xs → ∀ g : α → F,
+      S ms (fun m => S aL (fun a => S aL (fun a' => L x m a a' * g a') * S aL (fun a' => L x m a a' * g a'))) =
+        κ * S aL (fun a => g a * g a))
+    (g : ι → γ → F) (E : μ → κ' → (γ → F) → (β → F)) (ρ : F) (hρ : 0 < ρ)
+    (fam : ∀ m, m ∈ ms → ∀ x y k k', x ∈ xs → y ∈ xs → k ∈ ks → k' ∈ ks →
+      S bL (fun b => E m k (g x) b * E m k' (g y) b) = if (x, k) = (y, k') then ρ else 0)
+    (c : ι → μ → κ' → α → F)
+    (carry : ∀ x, x ∈ xs → ∀ m, m ∈ ms → ∀ a b, Lf aL L f x m a b = S ks (fun k => c x m k a * E m k (g x) b)) :
+    xs.length ≤ ms.length := by
+  let V : μ → ι → List (β → F) := fun m y => ks.map (fun k => E m k (g y))
+  have total : ∀ x, x ∈ xs → S ms (fun m => S aL (fun a => S bL (fun b => Lf aL L f x m a b * Lf aL L f x m a b))) =
+      κ * S aL (fun a => S bL (fun b => f a b * f a b)) := by
+    intro x hx
+    rw [S_congr ms _ (fun m => S bL (fun b => S aL (fun a => Lf aL L f x m a b * Lf aL L f x m a b))) (fun m _ => S_comm _ _ _), S_comm]
+    rw [S_comm aL bL, ← S_mul]
+    apply S_congr; intro b _; simp only [Lf]; exact hA x hx (fun a' => f a' b)
+  -- reading one placed table against the branch
+  have rd : ∀ x, x ∈ xs → ∀ m, m ∈ ms → ∀ k, k ∈ ks → ∀ a, S bL (fun b => E m k (g x) b * Lf aL L f x m a b) = c x m k a * ρ := by
+    intro x hx m hm k hk a
+    rw [S_congr bL _ (fun b => S ks (fun k' => c x m k' a * (E m k (g x) b * E m k' (g x) b)))
+      (fun b _ => by rw [carry x hx m hm a b, ← S_mul]; apply S_congr; intro k' _; grind), S_comm]
+    rw [S_congr ks _ (fun k' => c x m k' a * (if (x, k) = (x, k') then ρ else 0)) (fun k' hk' => by rw [S_mul, fam m hm x x k k' hx hx hk hk'])]
+    rw [S_only ks hks _ k hk (fun k' _ hne => by rw [if_neg (fun e => hne (by simp at e; exact e.symm))]; grind)]
+    simp
+  have wt : ∀ x, x ∈ xs → ∀ m, m ∈ ms → ∀ a, S bL (fun b => Lf aL L f x m a b * Lf aL L f x m a b) = S ks (fun k => c x m k a * c x m k a) * ρ := by
+    intro x hx m hm a
+    rw [S_congr bL _ (fun b => S ks (fun k => c x m k a * E m k (g x) b) * Lf aL L f x m a b) (fun b _ => by rw [carry x hx m hm a b])]
+    rw [S_congr bL _ (fun b => S ks (fun k => c x m k a * (E m k (g x) b * Lf aL L f x m a b))) (fun b _ => by rw [S_mul_r_aux]; apply S_congr; intro k _; grind)]
+    rw [S_comm, S_congr ks _ (fun k => c x m k a * (c x m k a * ρ)) (fun k hk => by rw [S_mul, rd x hx m hm k hk a])]
+    rw [S_congr ks _ (fun k => ρ * (c x m k a * c x m k a)) (fun k _ => by grind), S_mul]; grind
+  refine messages_count aL bL xs ms f hN L κ hκ hA V ρ hρ (fun m hm h => ?_) (fun x hx => ?_)
+  · simp only [V, S_map]
+    have := bessel bL (xs.flatMap (fun y => ks.map (fun k => (y, k)))) (pairs_nodup xs ks hxs hks) (fun p => E m p.2 (g p.1)) ρ hρ
+      (fun p p' hp hp' => by
+        simp only [List.mem_flatMap, List.mem_map] at hp hp'
+        obtain ⟨y, hy, k, hk, rfl⟩ := hp; obtain ⟨y', hy', k', hk', rfl⟩ := hp'
+        rw [fam m hm y y' k k' hy hy' hk hk']) h
+    rw [S_pairs] at this; exact this
+  · simp only [d, V, S_map]
+    rw [← total x hx, ← S_mul]
+    apply S_congr; intro m hm
+    rw [S_congr ks _ (fun k => S aL (fun a => (c x m k a * ρ) * (c x m k a * ρ))) (fun k hk => by
+      apply S_congr; intro a _; rw [rd x hx m hm k hk a])]
+    rw [S_comm, ← S_mul]; apply S_congr; intro a _
+    rw [wt x hx m hm a]
+    rw [S_congr ks _ (fun k => (ρ * ρ) * (c x m k a * c x m k a)) (fun k _ => by grind), S_mul]; grind
+/-! A full link times any shared state. -/
+/-- The pairs (j, k): j picks the end of the full link, k a piece of the shared leftover -/
+def jk {κ' : Type} (ks : List κ') : List (Bool × κ') := [false, true].flatMap (fun j => ks.map (fun k => (j, k)))
+theorem mem_jk {κ' : Type} (ks : List κ') (j : Bool) (k : κ') (hk : k ∈ ks) : (j, k) ∈ jk ks := by
+  simp only [jk, List.mem_flatMap, List.mem_map]; exact ⟨j, by cases j <;> simp, k, hk, rfl⟩
+theorem S_jk {κ' : Type} (ks : List κ') (g : Bool × κ' → F) : S (jk ks) g = S ks (fun k => g (false, k)) + S ks (fun k => g (true, k)) := by
+  simp only [jk]; rw [S_pairs]; simp [S]; grind
+/-- **A full link times any shared state is at most half caught** (branch_half_any). The branch is the sum over (j, k) of
+s k times p (j, k) on side 1 times Q (j, k) on side 2, with the p every two at right angles and of size 1, and the Q too:
+a full link (the two values of j, with equal weight) times a shared state with weights s k -/
+theorem branch_half_any {κ' : Type} [DecidableEq κ'] (aL : List α) (bL : List β) (ks : List κ') (hks : ks.Nodup)
+    (s : κ' → F) (p : Bool × κ' → α → F) (Q : Bool × κ' → β → F)
+    (hp : ∀ x y, x ∈ jk ks → y ∈ jk ks → S aL (fun a => p x a * p y a) = if x = y then 1 else 0)
+    (hQ : ∀ x y, x ∈ jk ks → y ∈ jk ks → S bL (fun b => Q x b * Q y b) = if x = y then 1 else 0) (u : α → F) (v : β → F) :
+    let G : α → β → F := fun a b => S (jk ks) (fun x => s x.2 * p x a * Q x b)
+    2 * (ov aL bL u v G * ov aL bL u v G) ≤ nrm aL u * nrm bL v * nrm2 aL bL G := by
+  intro G
+  have nd : (jk ks).Nodup := pairs_nodup [false, true] ks (by decide) hks
+  let pu : Bool × κ' → F := fun x => S aL (fun a => p x a * u a)
+  let qv : Bool × κ' → F := fun x => S bL (fun b => Q x b * v b)
+  let T : F := S ks (fun k => s k * s k)
+  have hov : ov aL bL u v G = S (jk ks) (fun x => s x.2 * pu x * qv x) := by
+    simp only [ov, G, pu, qv]
+    rw [S_congr aL _ (fun a => S (jk ks) (fun x => S bL (fun b => s x.2 * (u a * p x a) * (v b * Q x b))))
+      (fun a _ => by
+        rw [S_congr bL _ (fun b => S (jk ks) (fun x => s x.2 * (u a * p x a) * (v b * Q x b))) (fun b _ => by rw [← S_mul]; apply S_congr; intro x _; grind)]
+        exact S_comm _ _ _)]
+    rw [S_comm]; apply S_congr; intro x _
+    symm
+    rw [Semiring.mul_assoc, S_prod, ← S_mul]; apply S_congr; intro a _; rw [← S_mul]; apply S_congr; intro b _; grind
+  have hG : nrm2 aL bL G = T + T := by
+    simp only [nrm2, G]
+    rw [S_congr aL _ (fun a => S bL (fun b => S (jk ks) (fun x => S (jk ks) (fun y => s x.2 * s y.2 * (p x a * p y a) * (Q x b * Q y b)))))
+      (fun a _ => S_congr bL _ _ (fun b _ => by rw [S_prod]; apply S_congr; intro x _; apply S_congr; intro y _; grind))]
+    rw [S_congr aL _ (fun a => S (jk ks) (fun x => S (jk ks) (fun y => S bL (fun b => s x.2 * s y.2 * (p x a * p y a) * (Q x b * Q y b)))))
+      (fun a _ => by rw [S_comm]; apply S_congr; intro x _; rw [S_comm])]
+    rw [S_comm]
+    rw [S_congr (jk ks) _ (fun x => s x.2 * s x.2) (fun x hx => by
+      rw [S_comm]
+      rw [S_congr (jk ks) _ (fun y => s x.2 * s y.2 * (if x = y then 1 else 0) * (if x = y then 1 else 0)) (fun y hy => by
+        rw [S_congr aL _ (fun a => (s x.2 * s y.2 * (p x a * p y a)) * S bL (fun b => Q x b * Q y b)) (fun a _ => by rw [S_mul]),
+          S_congr aL _ (fun a => (s x.2 * s y.2 * S bL (fun b => Q x b * Q y b)) * (p x a * p y a)) (fun a _ => by grind), S_mul,
+          hQ x y hx hy, hp x y hx hy]; try grind)]
+      rw [S_only (jk ks) nd _ x hx (fun y _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp only [ite_true]; grind)]
+    rw [S_jk]
+  have cs := cs_sum (jk ks) (fun x => s x.2 * pu x * qv x) (fun x => pu x * pu x) (fun x => s x.2 * s x.2 * (qv x * qv x))
+    (fun x _ => sq_nn _) (fun x _ => OrderedRing.mul_nonneg (sq_nn _) (sq_nn _)) (fun x _ => by grind)
+  have bu : S (jk ks) (fun x => pu x * pu x) ≤ 1 * nrm aL u := bessel aL (jk ks) nd p 1 OrderedRing.zero_lt_one hp u
+  have bv : S (jk ks) (fun x => s x.2 * s x.2 * (qv x * qv x)) ≤ T * nrm bL v := by
+    rw [S_jk]
+    have e : S ks (fun k => s (false, k).2 * s (false, k).2 * (qv (false, k) * qv (false, k))) +
+        S ks (fun k => s (true, k).2 * s (true, k).2 * (qv (true, k) * qv (true, k))) =
+        S ks (fun k => s k * s k * (qv (false, k) * qv (false, k) + qv (true, k) * qv (true, k))) := by
+      rw [← S_add]; apply S_congr; intro k _; grind
+    rw [e]
+    simp only [T]; rw [S_mul_r_aux]; apply S_le; intro k hk
+    have b2 := bessel bL [false, true] (by decide) (fun j => Q (j, k)) 1 OrderedRing.zero_lt_one
+      (fun j j' _ _ => by rw [hQ (j, k) (j', k) (mem_jk ks j k hk) (mem_jk ks j' k hk)]; simp) v
+    have : qv (false, k) * qv (false, k) + qv (true, k) * qv (true, k) ≤ nrm bL v := by
+      simp only [S, qv, nrm] at b2 ⊢; grind
+    have := OrderedRing.mul_le_mul_of_nonneg_left this (sq_nn (s k))
+    grind
+  rw [hov, hG]
+  have n2 := S_nonneg (jk ks) (fun x => s x.2 * s x.2 * (qv x * qv x)) (fun x _ => OrderedRing.mul_nonneg (sq_nn _) (sq_nn _))
+  have nu : 0 ≤ nrm aL u := S_nonneg aL (fun a => u a * u a) (fun a _ => sq_nn _)
+  have c2 := OrderedRing.mul_le_mul_of_nonneg_right bu n2
+  have c3 := OrderedRing.mul_le_mul_of_nonneg_left bv (show 0 ≤ 1 * nrm aL u by grind)
+  grind
+/-- The cases of a side that holds two parts -/
+def prodL {α1 α2 : Type} (l1 : List α1) (l2 : List α2) : List (α1 × α2) := l1.flatMap (fun a => l2.map (fun b => (a, b)))
+/-- **A full link is needed, from any start the acting side holds on its own** (link_needed_local). The acting side holds its
+part of the shared state f and a state w of its own; it does its steps (maps keeping the weight together, one per message),
+and each branch is a full link across times any shared leftover (before any fix-up of the other side, which keeps sizes).
+Then no product direction catches more than half the weight of f: f is at least as linked as one full link -/
+theorem link_needed_local {κ' α2 : Type} [DecidableEq κ'] (aL : List α) (aL2 : List α2) (bL : List β) (ms : List μ)
+    (f : α → β → F) (w : α2 → F) (hw : 0 < nrm aL2 w)
+    (K : μ → α × α2 → α × α2 → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : α × α2 → F, S ms (fun m => S (prodL aL aL2) (fun a => S (prodL aL aL2) (fun a' => K m a a' * g a') *
+      S (prodL aL aL2) (fun a' => K m a a' * g a'))) = κ * S (prodL aL aL2) (fun a => g a * g a))
+    (ks : μ → List κ') (hks : ∀ m, (ks m).Nodup) (s : μ → κ' → F) (p : μ → Bool × κ' → α × α2 → F) (Q : μ → Bool × κ' → β → F)
+    (hp : ∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S (prodL aL aL2) (fun a => p m x a * p m y a) = if x = y then 1 else 0)
+    (hQ : ∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S bL (fun b => Q m x b * Q m y b) = if x = y then 1 else 0)
+    (carry : ∀ m, m ∈ ms → ∀ a b, S (prodL aL aL2) (fun a' => K m a a' * (f a'.1 b * w a'.2)) =
+      S (jk (ks m)) (fun x => s m x.2 * p m x a * Q m x b))
+    (u : α → F) (v : β → F) :
+    2 * (ov aL bL u v f * ov aL bL u v f) ≤ nrm aL u * nrm bL v * nrm2 aL bL f := by
+  let Fs : α × α2 → β → F := fun a b => f a.1 b * w a.2
+  let U : α × α2 → F := fun a => u a.1 * w a.2
+  have mono := link_monotone (prodL aL aL2) bL ms K κ hκ hA Fs (fun m hm u' v' => by
+    have := branch_half_any (prodL aL aL2) bL (ks m) (hks m) (s m) (p m) (Q m) (hp m) (hQ m) u' v'
+    simp only at this
+    have e : (fun a b => S (prodL aL aL2) (fun a' => K m a a' * Fs a' b)) = (fun a b => S (jk (ks m)) (fun x => s m x.2 * p m x a * Q m x b)) := by
+      funext a b; exact carry m hm a b
+    rw [e]; exact this) U v
+  have o : ov (prodL aL aL2) bL U v Fs = ov aL bL u v f * nrm aL2 w := by
+    simp only [ov, U, Fs, prodL, nrm]; rw [S_pairs, S_mul_r_aux]; apply S_congr; intro a _
+    rw [S_prod, S_comm]; apply S_congr; intro b _; apply S_congr; intro a2 _; grind
+  have nu : nrm (prodL aL aL2) U = nrm aL u * nrm aL2 w := by
+    simp only [nrm, U, prodL]; rw [S_pairs, S_mul_r_aux]; apply S_congr; intro a _
+    rw [← S_mul]; apply S_congr; intro a2 _; grind
+  have nf : nrm2 (prodL aL aL2) bL Fs = nrm2 aL bL f * nrm aL2 w := by
+    simp only [nrm2, Fs, prodL, nrm]; rw [S_pairs, S_mul_r_aux]; apply S_congr; intro a _
+    rw [S_comm, S_mul_r_aux]; apply S_congr; intro b _
+    rw [← S_mul]; apply S_congr; intro a2 _; grind
+  rw [o, nu, nf] at mono
+  have W2 := OrderedRing.mul_pos hw hw
+  have : (nrm aL2 w * nrm aL2 w) * (2 * (ov aL bL u v f * ov aL bL u v f)) ≤ (nrm aL2 w * nrm aL2 w) * (nrm aL u * nrm bL v * nrm2 aL bL f) := by grind
+  exact cancel_pos _ _ _ W2 this
+/-- **A free question carried whole needs two message bits** (free_needs_two_bits). Side 1 puts one of the four charges on its
+wire, which a wire R of side 2 shares with it (step 20); a protocol that then carries side 1's wire whole leaves side 2, after a
+fix-up that keeps sizes, holding that charge on its new wire and R, beside any leftover shared with side 1 (spare links
+included). So, whatever links are spent, it needs at least four messages -/
+theorem free_needs_two_bits {κ' : Type} [DecidableEq κ'] (aL : List α) (bL : List β) (ms : List μ) (ks : List κ') (hks : ks.Nodup)
+    (f : α → β → F) (hN : 0 < S aL (fun a => S bL (fun b => f a b * f a b)))
+    (L : Fin 4 → μ → α → α → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ x, x ∈ [0, 1, 2, 3] → ∀ g : α → F,
+      S ms (fun m => S aL (fun a => S aL (fun a' => L x m a a' * g a') * S aL (fun a' => L x m a a' * g a'))) =
+        κ * S aL (fun a => g a * g a))
+    (E : μ → κ' → (Bool × Bool → F) → (β → F))
+    (fam : ∀ m, m ∈ ms → ∀ (x y : Fin 4) k k', k ∈ ks → k' ∈ ks →
+      S bL (fun b => E m k (bell x) b * E m k' (bell y) b) = if (x, k) = (y, k') then 2 else 0)
+    (c : Fin 4 → μ → κ' → α → F)
+    (carry : ∀ x : Fin 4, ∀ m, m ∈ ms → ∀ a b, Lf aL L f x m a b = S ks (fun k => c x m k a * E m k (bell x) b)) :
+    4 ≤ ms.length := by
+  have two : (0 : F) < 2 := two_pos
+  have := carry_count_any aL bL [0, 1, 2, 3] (by decide) ms ks hks f hN L κ hκ hA bell E 2 two
+    (fun m hm x y k k' _ _ hk hk' => fam m hm x y k k' hk hk') c (fun x _ m hm a b => carry x m hm a b)
+  simpa using this
+/-- **Carrying a free question whole needs a full link** (link_needed): side 1's wire q starts fully linked with a reference R'
+that side 1 keeps; carrying q whole leaves, in every branch, a full link across times any shared leftover. So no product
+direction catches more than half of the shared state f. This is link_needed_local with side 1's own state the full link of q
+and R' -/
+theorem link_needed {κ' : Type} [DecidableEq κ'] (aL : List α) (bL : List β) (ms : List μ) (f : α → β → F)
+    (K : μ → α × (Bool × Bool) → α × (Bool × Bool) → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : α × (Bool × Bool) → F, S ms (fun m => S (prodL aL cells) (fun a => S (prodL aL cells) (fun a' => K m a a' * g a') *
+      S (prodL aL cells) (fun a' => K m a a' * g a'))) = κ * S (prodL aL cells) (fun a => g a * g a))
+    (ks : μ → List κ') (hks : ∀ m, (ks m).Nodup) (s : μ → κ' → F) (p : μ → Bool × κ' → α × (Bool × Bool) → F) (Q : μ → Bool × κ' → β → F)
+    (hp : ∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S (prodL aL cells) (fun a => p m x a * p m y a) = if x = y then 1 else 0)
+    (hQ : ∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S bL (fun b => Q m x b * Q m y b) = if x = y then 1 else 0)
+    (carry : ∀ m, m ∈ ms → ∀ a b, S (prodL aL cells) (fun a' => K m a a' * (f a'.1 b * (if a'.2.1 = a'.2.2 then 1 else 0))) =
+      S (jk (ks m)) (fun x => s m x.2 * p m x a * Q m x b))
+    (u : α → F) (v : β → F) :
+    2 * (ov aL bL u v f * ov aL bL u v f) ≤ nrm aL u * nrm bL v * nrm2 aL bL f :=
+  link_needed_local aL cells bL ms f (fun qr => if qr.1 = qr.2 then 1 else 0)
+    (by simp [nrm, S, cells]; have := two_pos (F := F); grind) K κ hκ hA ks hks s p Q hp hQ carry u v
+/-- What `link_needed_local` asks of a protocol, bundled: the acting side (cases α × α2) holds its part of the shared state f and a
+state w of its own; its steps, one map per message, keep the weight together; and every branch is a full link across times any
+shared leftover, before any fix-up of the other side -/
+def Carries {α α2 β : Type} (μ κ' : Type) [DecidableEq κ'] (aL : List α) (aL2 : List α2) (bL : List β) (ms : List μ)
+    (f : α → β → F) (w : α2 → F) : Prop :=
+  ∃ (K : μ → α × α2 → α × α2 → F) (κ : F) (ks : μ → List κ') (s : μ → κ' → F) (p : μ → Bool × κ' → α × α2 → F)
+    (Q : μ → Bool × κ' → β → F), 0 < κ ∧
+    (∀ g : α × α2 → F, S ms (fun m => S (prodL aL aL2) (fun a => S (prodL aL aL2) (fun a' => K m a a' * g a') *
+      S (prodL aL aL2) (fun a' => K m a a' * g a'))) = κ * S (prodL aL aL2) (fun a => g a * g a)) ∧
+    (∀ m, (ks m).Nodup) ∧
+    (∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S (prodL aL aL2) (fun a => p m x a * p m y a) = if x = y then 1 else 0) ∧
+    (∀ m x y, x ∈ jk (ks m) → y ∈ jk (ks m) → S bL (fun b => Q m x b * Q m y b) = if x = y then 1 else 0) ∧
+    (∀ m, m ∈ ms → ∀ a b, S (prodL aL aL2) (fun a' => K m a a' * (f a'.1 b * w a'.2)) =
+      S (jk (ks m)) (fun x => s m x.2 * p m x a * Q m x b))
+theorem ov_swap (aL : List α) (bL : List β) (u : α → F) (v : β → F) (f : α → β → F) :
+    ov aL bL u v f = ov bL aL v u (fun b a => f a b) := by
+  simp only [ov]; rw [S_comm]; apply S_congr; intro b _; apply S_congr; intro a _; grind
+theorem nrm2_swap (aL : List α) (bL : List β) (f : α → β → F) : nrm2 aL bL f = nrm2 bL aL (fun b a => f a b) := by
+  simp only [nrm2]; rw [S_comm]
+theorem nrm_pairs {α2 : Type} (aL : List α) (aL2 : List α2) (f : α → α2 → F) :
+    nrm (prodL aL aL2) (fun x => f x.1 x.2) = nrm2 aL aL2 f := by
+  simp only [nrm, nrm2, prodL]; rw [S_pairs]
+/-- **A link to a third side needs both links** (swap_links). Side A shares a link f1 with side B, and side B's other part
+shares a link f2 with side C. A protocol makes a full link between A and C: B acts and messages, and a side fixes up. Across the
+cut A | B C, the acting side B C holds f2 as its own state; across A B | C, the acting side A B holds f1 as its own. If the
+protocol carries a full link across each cut, then each of f1 and f2 is at least as linked as one full link. Neither link is
+assumed full: each is the acting side's own state on the other cut -/
+theorem swap_links {αA β1 β2 γ μ1 μ2 κ1 κ2 : Type} [DecidableEq κ1] [DecidableEq κ2]
+    (aA : List αA) (b1 : List β1) (b2 : List β2) (cC : List γ) (ms1 : List μ1) (ms2 : List μ2)
+    (f1 : αA → β1 → F) (f2 : β2 → γ → F) (h1 : 0 < nrm2 aA b1 f1) (h2 : 0 < nrm2 b2 cC f2)
+    (cutA : Carries μ1 κ1 b1 (prodL b2 cC) aA ms1 (fun b a => f1 a b) (fun bc => f2 bc.1 bc.2))
+    (cutC : Carries μ2 κ2 b2 (prodL aA b1) cC ms2 f2 (fun ab => f1 ab.1 ab.2)) :
+    (∀ u v, 2 * (ov aA b1 u v f1 * ov aA b1 u v f1) ≤ nrm aA u * nrm b1 v * nrm2 aA b1 f1) ∧
+    (∀ u v, 2 * (ov b2 cC u v f2 * ov b2 cC u v f2) ≤ nrm b2 u * nrm cC v * nrm2 b2 cC f2) := by
+  constructor
+  · intro u v
+    obtain ⟨K, κ, ks, s, p, Q, hκ, hA, hks, hp, hQ, carry⟩ := cutA
+    have := link_needed_local b1 (prodL b2 cC) aA ms1 (fun b a => f1 a b) (fun bc => f2 bc.1 bc.2)
+      (by rw [nrm_pairs]; exact h2) K κ hκ hA ks hks s p Q hp hQ carry v u
+    rw [ov_swap, nrm2_swap aA b1]; grind
+  · intro u v
+    obtain ⟨K, κ, ks, s, p, Q, hκ, hA, hks, hp, hQ, carry⟩ := cutC
+    exact link_needed_local b2 (prodL aA b1) cC ms2 f2 (fun ab => f1 ab.1 ab.2)
+      (by rw [nrm_pairs]; exact h1) K κ hκ hA ks hks s p Q hp hQ carry u v
 end Least
 #print axioms Least.messages_count
 #print axioms Least.bessel
-#print axioms Least.carry_count
 #print axioms Least.bell_orth
+#print axioms Least.carry_count_any
 #print axioms Least.free_needs_two_bits
 #print axioms Least.cs_sum
 #print axioms Least.bil_keep
 #print axioms Least.link_monotone
-#print axioms Least.branch_half
+#print axioms Least.branch_half_any
+#print axioms Least.link_needed_local
 #print axioms Least.link_needed
+#print axioms Least.swap_links
 #print axioms Least.no_link_fails
 #print axioms Least.partial_fails

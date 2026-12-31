@@ -1,52 +1,69 @@
-# Agent-written, 2026-12-30. Checks for Least.lean: the standard way to carry a free question whole, with one full link and
-# four messages, meets every hypothesis of free_needs_two_bits, so the bound of four messages is met exactly. Own code.
+# Agent-written, 2026-12-30, redone 2026-12-31 after review. Checks for Least.lean, exact, in whole numbers and fractions:
+# the standard ways meet the hypotheses of free_needs_two_bits / carry_count_any, link_needed and swap_links. Own code.
 from fractions import Fraction as Fr
 import itertools
-B=(0,1)
+B=(0,1); P=lambda n: list(itertools.product(*[B]*n))
+cells=list(itertools.product(B,B))
 bell={0:{(0,0):1,(1,1):1},1:{(0,0):1,(1,1):-1},2:{(0,1):1,(1,0):1},3:{(0,1):1,(1,0):-1}}
 bv=lambda x,k:bell[x].get(k,0)
-# side 1: its wire q and its end a of the link; side 2: its end b of the link and the wire R it shares with q
-A=list(itertools.product(B,B)); Bc=list(itertools.product(B,B))
-link={(a,b):int(a==b) for a in B for b in B}
-def start(x):   # side 1 puts charge x on q: (q,R) in Bell state x, link (a,b) in Bell state 0
-    return {(q,a,b,R):bv(x,(q,R))*link[(a,b)] for q in B for a in B for b in B for R in B}
-# side 1 reads (q,a) in the Bell basis: message m; the map L m on side 1's cases (projection, halved), kappa = 1/2... use exact
-def L(m,a1,a2): return Fr(bv(m,a1)*bv(m,a2),2)
-ok=True
-for x in range(4):
-    f=start(x)
-    for m in range(4):
-        Lf={(al,bl):sum(L(m,al,a2)*f[a2+bl] for a2 in A) for al in A for bl in Bc}
-        # side 2 then holds Bell state x on (b,R), changed by a fixed charge that depends on m only
-        # find the table on (b,R) for this m and the weight on side 1's cases
-        vec={bl:sum(Lf[(al,bl)] for al in A if bv(m,al)!=0) for bl in Bc}
-        # carry: Lf(al,bl) = c(al) * E_m(bell x)(bl) with E_m a fixed signed relabelling of (b,R) by m's charge on b
-        def Em(h):
-            sx,sz={0:(0,0),1:(0,1),2:(1,0),3:(1,1)}[m]
-            return {(b,R):(-1 if (sz and (b^sx)) else 1)*h.get((b^sx,R),0) for (b,R) in Bc}
-        tgt=Em(bell[x])
-        c={al:None for al in A}; good=True
-        for al in A:
-            ratios={Lf[(al,bl)]/tgt[bl] for bl in Bc if tgt[bl]!=0}
-            zeros=all(Lf[(al,bl)]==0 for bl in Bc if tgt[bl]==0)
-            good&=len(ratios)<=1 and zeros
-        ok&=good
-# side 1's maps keep the weight: sum over m of |L m g|^2 = kappa |g|^2 for any g (kappa = 1/2... checked numerically)
-import random
-kap=set()
-for _ in range(50):
-    g={a:Fr(random.randint(-5,5)) for a in A}
-    if all(v==0 for v in g.values()): continue
-    lhs=sum(sum(L(m,a,a2)*g[a2] for a2 in A)**2 for m in range(4) for a in A); kap.add(lhs/sum(v*v for v in g.values()))
-print('four messages carry a free question whole, in the form free_needs_two_bits assumes:',ok,'| side 1 keeps the weight, kappa =',kap)
-# The link bound (link_needed): side 1's wire q starts fully linked with a reference R' that side 1 keeps; one full link (a,b)
-# is shared. After side 1 reads (q,a) in the four-charge basis, every branch is a full link between side 1 and side 2 times
-# anything: as a table from side 1's cases (q,R',a) to side 2's case b, its two columns are at right angles with one size.
-ok2=True
+def Lm(m,a1,a2): return Fr(bv(m,a1)*bv(m,a2),2)          # side 1 reads two wires in the four-charge basis
+def fix(m,h):                                              # side 2's fix-up for message m on (b,R): a signed relabelling
+    sx,sz={0:(0,0),1:(0,1),2:(1,0),3:(1,1)}[m]
+    return {(b,R):(-1 if (sz and (b^sx)) else 1)*h.get((b^sx,R),0) for (b,R) in cells}
+dot=lambda u,v:sum(u[k]*v[k] for k in u)
+def keeps(maps,cases):                                     # sum over m of (L m)^T (L m) = kappa * identity, exactly
+    G={(i,j):sum(maps[m](a,i)*maps[m](a,j) for m in range(len(maps)) for a in cases) for i in cases for j in cases}
+    k=G[(cases[0],cases[0])]
+    return k>0 and all(G[(i,j)]==(k if i==j else 0) for i in cases for j in cases), k
+ok,k=keeps([lambda a1,a2,m=m:Lm(m,a1,a2) for m in range(4)],cells)
+print('hA: side 1\'s four readings keep the weight exactly, kappa =',k,':',ok)
+# fam: the placed tables E m (bell x) are every two at right angles, size 2, for every m
+print('fam: placed charges every two at right angles, size 2:',all(dot(fix(m,bell[x]),fix(m,bell[y]))==(2 if x==y else 0)
+      for m in range(4) for x in range(4) for y in range(4)))
+# carry, with a spare link of amounts 3 and 1 kept by both sides: side 1 (q,a,s1), side 2 (b,R,s2)
+sp={0:3,1:1}
+def check_carry(spare):
+    good=True
+    for x in range(4):
+        f={(q,a,s1,b,R,s2):bv(x,(q,R))*int(a==b)*(sp[s1]*int(s1==s2) if spare else int(s1==0 and s2==0))
+           for q in B for a in B for s1 in B for b in B for R in B for s2 in B}
+        for m in range(4):
+            Lf={(al,bl):sum(Lm(m,al[:2],a2)*f[a2+(al[2],)+bl] for a2 in cells) for al in P(3) for bl in P(3)}
+            E={k:{(b,R,s2):fix(m,bell[x])[(b,R)]*int(s2==k) for b in B for R in B for s2 in B} for k in B}
+            # read c off: c_k(al) = <E_k, Lf(al,.)>/2
+            c={k:{al:sum(E[k][bl]*Lf[(al,bl)] for bl in P(3))/2 for al in P(3)} for k in B}
+            good&=all(Lf[(al,bl)]==sum(c[k][al]*E[k][bl] for k in B) for al in P(3) for bl in P(3))
+            good&=all(dot(E[k],{bl:fix(m,bell[y])[bl[:2]]*int(bl[2]==k2) for bl in P(3)})==(2 if (x,k)==(y,k2) else 0)
+                      for k in B for y in range(4) for k2 in B)
+            good&=any(c[k][al]!=0 for k in B for al in P(3))
+    return good
+print('carry_count_any\'s form holds with no spare link, and with a spare link of amounts 3 and 1:',check_carry(False),check_carry(True))
+# columns test: a table to a side with two cases is a full link times something on the other side alone exactly when its two
+# columns are at right angles and of one size (then branch_half_any applies with one leftover piece)
+def full_cols(cols): u,v=cols; s=sum(t*t for t in u); return s>0 and s==sum(t*t for t in v) and sum(p*q for p,q in zip(u,v))==0
+# link_needed: q fully linked with R' (side 1), one full link (a,b); after side 1's reading every branch, as a table from side
+# 1's cases (q,R',a) to b, has its two columns at right angles and of one size
+okl=True
 for m in range(4):
-    F0={(q,r,a,b):int(q==r)*link[(a,b)] for q in B for r in B for a in B for b in B}
-    G={(q,r,a,b):sum(L(m,(q,a),(q2,a2))*F0[(q2,r,a2,b)] for q2 in B for a2 in B) for q in B for r in B for a in B for b in B}
-    col=lambda b:[G[(q,r,a,b)] for q in B for r in B for a in B]
-    c0,c1=col(0),col(1)
-    ok2&=sum(x*y for x,y in zip(c0,c1))==0 and sum(x*x for x in c0)==sum(x*x for x in c1)!=0
-print('one full link and four messages leave a full link times anything in every branch:',ok2)
+    G={(q,r,a,b):sum(Lm(m,(q,a),(q2,a2))*int(q2==r)*int(a2==b) for q2 in B for a2 in B) for q in B for r in B for a in B for b in B}
+    okl&=full_cols([[G[(q,r,a,b)] for q in B for r in B for a in B] for b in B])
+print('link_needed: one full link leaves a full link across in every branch:',okl)
+# swap_links: A-B1 link and B2-C link, both full; B reads (B1,B2); C fixes up. Cut A | B C: the acting side B C does B's reading
+# then C's fix-up (together they keep the weight); every branch, as a table from (b1,b2,c) to a, has full columns.
+# Cut A B | C: the acting side A B does B's reading; every branch, before C's fix-up, as a table from (a,b1,b2) to c, too.
+f0={(a,b1,b2,c):int(a==b1)*int(b2==c) for a in B for b1 in B for b2 in B for c in B}
+def fixC(m,c,c2):                                          # C's fix-up as a map on c: signed relabelling, as fix
+    sx,sz={0:(0,0),1:(0,1),2:(1,0),3:(1,1)}[m]
+    return int(c2==c^sx)*(-1 if (sz and c) else 1)
+ok1,k1=keeps([lambda x,y,m=m:sum(fixC(m,x[2],z)*Lm(m,x[:2],y[:2])*int(z==y[2]) for z in B) for m in range(4)],P(3))
+okA=True; okC=True
+for m in range(4):
+    GA={(x,a):sum(sum(fixC(m,x[2],z)*int(z==y[2]) for z in B)*Lm(m,x[:2],y[:2])*f0[(a,)+y] for y in P(3)) for x in P(3) for a in B}
+    okA&=full_cols([[GA[(x,a)] for x in P(3)] for a in B])
+    GC={(x,c):sum(Lm(m,x[1:],y)*f0[(x[0],)+y+(c,)] for y in cells) for x in P(3) for c in B}
+    okC&=full_cols([[GC[(x,c)] for x in P(3)] for c in B])
+print('swap_links: cut A|BC, reading and fix-up keep the weight (kappa =',k1,'):',ok1,'| full link across in every branch, cut A|BC:',okA,'cut AB|C:',okC)
+# negative control: with one link partial (amounts 3 and 1), the swap does not leave a full link across cut A|BC
+fp={(a,b1,b2,c):(3 if a==0 else 1)*int(a==b1)*int(b2==c) for a in B for b1 in B for b2 in B for c in B}
+bad=all(full_cols([[sum(sum(fixC(m,x[2],z)*int(z==y[2]) for z in B)*Lm(m,x[:2],y[:2])*fp[(a,)+y] for y in P(3)) for x in P(3)] for a in B]) for m in range(4))
+print('negative control, a partial link fails to give a full link across:',not bad)
