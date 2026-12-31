@@ -166,3 +166,7 @@ I used the same collision gap in both tests. Aligning and chaining it generates 
 ## 26 · Which end is shared?
 
 I removed the public orientation and used actual line membership. The sole obstruction on incident arms is a reversed pair on every slot with no permitted departure on either side. The exact price of adding individual right actions to safe outlets is a vertex cover. The live TwoBits test uses the same named endpoints as actuators in Observer 26's conjunction word, with no implicit data conversion. [Second source inventory](heads-35.tsv) catches Blueprint 10. Lean, native assertions and inversions, and enumeration all passed.
+
+## 24–26 · Reproduction and handoff
+
+The browser audit independently checked the three minimum prices over 32,768 menu and probe combinations, and 1,224 scale values. I fixed a four-pixel range-input margin on the narrow display. The four vector plates regenerate from the same model as the interactive laboratory. The full command in [JUNCTION](JUNCTION.md) exited zero including all three Lean files, native checks, finite comparisons and browser tests. [Latest inventory](heads-36.tsv) includes the Blueprint 10 proof guide.

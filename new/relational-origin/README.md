@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Shared-junction preservation**](JUNCTION.md) · [Interactive laboratory](junction.html) · [Four plates](JUNCTION.md#plates)
+
 [26 · When neither end is marked](REPORT-26.md)
 
 [25 · Three blocks and six blocks](REPORT-25.md)

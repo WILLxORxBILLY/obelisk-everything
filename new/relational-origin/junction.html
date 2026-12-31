@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing junction · Obelisk 24–26</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162f3c;--good:#006a62;--bad:#ab421e;--line:#c2d0cc;--bg:#f6f5ef;color:var(--ink);margin:0;background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:0 clamp(14px,4vw,48px)}header{padding:44px 0 24px;border-top:7px solid var(--ink)}.mark,small,h3,nav a{font:700 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.mark{color:var(--good)}h1,h2{font:normal clamp(39px,6vw,76px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:16px 0}h2{font-size:clamp(29px,4vw,46px);margin:9px 0 14px}p{margin:.6em 0;max-width:76ch}header p{font-size:19px}
+nav,.bar,.prices,footer{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{padding:16px 0;border-block:1px solid var(--ink);gap:24px}a{color:var(--good);text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}section{padding:40px 0;border-bottom:1px solid var(--ink)}.grid{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(280px,1fr);gap:26px;align-items:start;margin-top:24px}
+.card{background:#fffefa;border:1px solid var(--line);border-radius:5px;padding:clamp(10px,2vw,22px);min-width:0}button,select{cursor:pointer;font:600 14px system-ui,sans-serif;background:#fffefa;border:1px solid #97aba8;border-radius:4px;padding:9px 12px;color:inherit}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf610c;outline-offset:3px}
+svg{width:100%;height:auto;display:block}button:disabled{cursor:default;opacity:.38}h3{margin:14px 0 8px}aside h3:first-child{margin-top:0}aside p,.note,details{font-size:14px}table{width:100%;text-align:center;border-collapse:collapse;font-size:15px}th,td{padding:6px 2px;border-bottom:1px solid var(--line)}.matrix button{min-width:40px;padding:6px}.matrix td{padding:3px}.matrix button[aria-pressed=true]{background:var(--good)}
+.prices{margin-top:12px;gap:0}.prices div{flex:1;min-width:116px;padding:8px 12px;border-left:2px solid var(--line)}.prices b{display:block;font-size:19px}.yes{color:var(--good)}.no{color:var(--bad)}.result{background:#eaf1ee;padding:12px 16px;border-left:3px solid var(--good);margin-top:14px}.fail{background:#f8ece4;border-color:var(--bad)}.mono,output{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+input[type=range]{margin:0;width:100%;accent-color:var(--good);height:26px}select{min-width:62px}summary{cursor:pointer;color:var(--good)}.formula{font:normal 23px/1.3 Georgia,serif;overflow-wrap:anywhere}details{margin-top:14px}footer{padding:28px 0 60px}label{display:inline-flex;align-items:center;gap:6px}#turns span{font:600 14px/2 monospace;display:inline-block;text-align:center;min-width:5.8%}#turns .on{background:var(--good);color:white}.highlight{background:#deeee9}#ledger{font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}nav{gap:14px}section{padding:29px 0}.prices div{min-width:100px;padding:6px 8px}.prices b{font-size:16px}header{padding:24px 0 14px}.bar{gap:6px}.card{padding:10px}button{padding:8px 10px}h3,small{font-size:11px}}
+@media print{body{background:white}nav,footer{display:none}section{break-inside:avoid}.grid{grid-template-columns:60% 37%;gap:3%}*{print-color-adjust:exact}}
+</style></head>
+<body><main><header><div class="mark">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 24—26</div>
+<h1>The missing junction</h1><p>Two lines meet at <i>j</i>. The returned line has only the outer ends <i>p</i> and <i>r</i>. Which uses of the remaining boundary still force <i>j</i>?</p></header>
+<nav><a href="#routes">01 &nbsp; Continuations</a><a href="#reverse">02 &nbsp; Orientation</a><a href="#live">03 &nbsp; Live arms</a><a href="#arity">04 &nbsp; Equal blocks</a></nav>
+<noscript>Enable JavaScript for the interactive calculations. The accompanying SVG plates and numbered reports work without it.</noscript>
+<section id="routes"><div class="mark">01 &nbsp; / &nbsp; Public head · Report 24</div>
+<h2>A shortcut can erase a distinction</h2>
+<p>The remaining line runs from a hidden <i>a</i>, <i>b</i> or <i>c</i> to the public head <i>t</i>. Append a command from that head. Returning to the hidden end is refused. All other matched calls move the head.</p>
+<div class="grid"><div class="card"><div class="bar" id="presets"></div><div id="map"></div>
+<div id="prices" class="prices"></div><div aria-live="polite" id="witness" class="result"></div>
+<p class="note">The prices count extra permanent single-port probes. “Later” includes every reachable cut, even after different command sequences. No path is retained.</p>
+</div><aside><h3>Change the command menu</h3>
+<table id="edges" class="matrix" aria-label="Commands from row to column"></table>
+<h3>Permanent endpoint probes</h3><div class="bar" id="probes"></div>
+<h3>Every reachable terminal component</h3><div id="sinks"></div>
+<details><summary>How to read the tests</summary><p>Local compares possible futures. One run must work without a reset. Later asks for local separation again at every reachable head. For each terminal component count possible unprobed tails outside it whose routes can enter without touching that tail. Two such names defeat persistence.</p></details>
+</aside></div></section>
+<section id="reverse"><div class="mark">02 &nbsp; / &nbsp; Hidden orientation · Report 26</div>
+<h2>The same two ends</h2><p>Only unordered endpoint membership and command permissions are visible. Both directions have the same endpoint readings. Reveal what happens when one additional right line becomes available.</p>
+<div class="grid"><div class="card"><div id="swap"></div><div id="swapAnswer" class="result" aria-live="polite"></div></div>
+<aside><h3>Right commands</h3><div class="bar" id="outlets"><button data-out="0">Pair only</button><button data-out="1">Add q → p</button><button data-out="2">Add s → p</button></div>
+<p>The pair menu contains q → s and s → q. In both worlds, one source mismatches and the other would collapse the line. The arrows show the two candidate worlds to the reader.</p>
+<p>The exact repair price across many such pairs is the smallest set of ports meeting every trapped pair, given a safe outlet.</p></aside></div></section>
+<section id="live"><div class="mark">03 &nbsp; / &nbsp; TwoBits · Observer executor</div>
+<h2>Two arms force the common end</h2><p>Read membership of q on each arm. The other ends are distinct, so the product of the two answers is exactly the question “Is the junction q?” Try both rows with zero disagreement.</p>
+<div class="grid"><div class="card"><div id="arms"></div>
+<table id="ledger"><thead><tr><th>Arms</th><th>u</th><th>v</th><th>XOR</th><th>uv</th><th>j</th></tr></thead><tbody></tbody></table>
+<p class="note">Each row is a possible simultaneous arrangement. The actual ports q and s have equal profiles, as do a and b.</p></div>
+<aside><h3>Recipient input</h3><div class="bar" id="rails"><button data-z="1">Rail 1</button><button data-z="2">Rail 2</button></div>
+<h3>Issued turns · <output id="step"></output></h3><div id="turns"></div>
+<input type="range" min="0" max="34" value="17" id="pos" aria-label="Number of issued turns">
+<div class="bar"><button data-pos="0">Input</button><button data-pos="17">Forward</button><button data-pos="34">Undo</button></div>
+<div id="execution" class="result" aria-live="polite"></div>
+<p>The first endpoint on each arm also acts as a control, x or y. Each letter applies one turn to the recipient. A value outside the two rails is legal mid-word. Issuing the reverse word restores the input.</p></aside></div></section>
+<section id="arity"><div class="mark">04 &nbsp; / &nbsp; Promised splits · Report 25</div>
+<h2>Which part must remain usable?</h2><p>Let a count be visible modulo q. A promised k-way split can ask for the original phase of one block, or return a child that must support the same operations again.</p>
+<div class="grid"><div class="card"><div class="bar"><button data-k="3">Three blocks</button><button data-k="6">Six blocks</button><button data-k="10">q = 6, k = 10</button></div>
+<div id="scales"></div><div id="depthAnswer" class="result" aria-live="polite"></div></div>
+<aside><h3>Original cycle and arity</h3><div class="bar"><label>q <select id="q"></select></label><label>k <select id="k"></select></label><label>d <select id="d"></select></label></div>
+<h3>One terminal read at period d</h3><div id="terminal"></div>
+<h3>Reuse the same d-state child</h3><div id="repeat"></div>
+<p>A depth h query asks about one block among k<sup>h</sup>. The chart shows minimum state counts. Its bars scale in bits. The d test concerns one split on a pure cycle.</p>
+</aside></div></section>
+<footer><small>Proofs in the archive</small> <a href="REPORT-24.md">24 · Continuations</a> <a href="REPORT-25.md">25 · Arity</a> <a href="REPORT-26.md">26 · Incidence</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),V=[0,1,2,3],J=[1,2,3],N="tabc",ink="#162f3c",teal="#006a62",red="#ab421e",muted="#546c74";
+const each=(s,fn)=>document.querySelectorAll(s).forEach(fn), flag=(e,on)=>e.setAttribute("aria-pressed",String(on)), bit=i=>1<<i, names=a=>a.map(i=>N[i]).join(", "),count=n=>J.filter(i=>n&bit(i)).length;
+const text=(x,y,s,size=17,c=ink,anchor="middle",f="sans-serif",w=500)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${c}" text-anchor="${anchor}" font-family="${f}" font-weight="${w}">${s}</text>`;
+const svg=(h,label,s)=>`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 560 ${h}"><title>${label}</title>${s}</svg>`;
+function node(x,y,s,fill=ink,r=23){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`+text(x,y+7,s,23,"white","middle","serif",600)}
+function arrow(x,y,u,v,c=teal,bend=0){
+ let l=Math.hypot(u-x,v-y),dx=(u-x)/l,dy=(v-y)/l;
+ const pos=(a,b)=>[x+dx*a-dy*b,y+dy*a+dx*b].join(",");
+ return `<path d="M${pos(27,bend)} L${pos(l-38,bend)}" stroke="${c}" stroke-width="3.5" fill="none"/><path d="M${pos(l-24,bend)} L${pos(l-39,bend-6)} L${pos(l-39,bend+6)} Z" fill="${c}"/>`
+}
+const presets={"Chain":["ta","ab"],"Bypass":["ta","ab","tb"],"Fork":["ta","tb"],"Safe sink":["ta","tb","ab","ba"]};
+const arcs=V.flatMap(i=>V.filter(j=>j!==i).map(j=>N[i]+N[j]));
+let G=new Set(presets.Bypass),P=0;
+function adj(i,g=G){return V.filter(j=>g.has(N[i]+N[j]))}
+function paths(x,banned=-1,g=G){
+ let d=[]; d[x]=[x];let queue=[x];for(const i of queue)for(const j of adj(i,g))if(j!==banned&&!d[j]){d[j]=d[i].concat(j);queue.push(j)}return d
+}
+function analyse(g,p){
+ const R=V.map(i=>paths(i,-1,g)),U=J.filter(i=>!(p&bit(i))),A=U.reduce((v,i)=>v|bit(i),0);
+ let seen=new Set(),queue=[[0,0,[0]]],best=[0,[0]];
+ for(const [v,s,t] of queue){
+   if(seen.has(16*v+s))continue;seen.add(16*v+s);
+   if(count(s)>best[0])best=[count(s),t];
+   for(let x of adj(v,g))queue.push([x,s|(A&bit(x)),t.concat(x)])
+ }
+ let S=[];
+ for(let x of V)if(R[0][x]){
+   const C=V.filter(y=>R[x][y]);
+   if(C.every(y=>R[y][x])&&C[0]===x){
+     const loss=U.filter(j=>!C.includes(j)&&paths(0,j,g)[x]);
+     S.push({C,loss})
+   }
+ }
+ const choices=Array.from({length:8},(_,i)=>2*i).filter(b=>!(b&p)&&S.every(o=>o.loss.filter(i=>!(b&bit(i))).length<=1)).sort((a,b)=>count(a)-count(b));
+ return {S,prices:[Math.max(0,U.filter(j=>!R[0][j]).length-1),Math.max(0,U.length-1-best[0]),count(choices[0])],fix:J.filter(i=>choices[0]&bit(i)),best}
+}
+function network(g,p){
+ const pts=[[85,60],[475,60],[475,212],[85,212]];
+ let s="";
+ for(let i of V)for(let j of adj(i,g))s+=arrow(...pts[i],...pts[j],i===0&&j===2?red:teal,adj(j,g).includes(i)?8:0);
+ for(let i of V){
+   const [x,y]=pts[i];s+=node(x,y,N[i],p&bit(i)?teal:ink);
+   s+=text(x,y+(i<2?-34:46),i===0?"start":p&bit(i)?"probed":"candidate",16,muted)
+ }
+ return s
+}
+function draw(){
+ const o=analyse(G,P);
+ $("map").innerHTML=svg(280,"Available right commands on t, a, b, c",network(G,P));
+ each("[data-edge]",e=>{flag(e,G.has(e.dataset.edge));e.textContent=G.has(e.dataset.edge)?"✓":"·"});
+ each("[data-probe]",e=>flag(e,P&bit(+e.dataset.probe)?true:false));
+ each("[data-graph]",e=>{let a=presets[e.dataset.graph];flag(e,a.length===G.size&&a.every(s=>G.has(s)))});
+ $("prices").innerHTML=o.prices.map((c,i)=>`<div><small>${["Local","One run","Later"][i]}</small><b class="${c?"no":"yes"}">${c?"Needs "+c:"Forced"}</b></div>`).join("");
+ $("sinks").innerHTML=o.S.map(o=>`<p><b>{${names(o.C)}}</b> · outside alternatives &nbsp; ${names(o.loss)||"none"}</p>`).join("");
+ let fail=o.S.find(o=>o.loss.length>1),w=$("witness");w.classList.toggle("fail",!!fail);
+ if(fail){
+   let x=fail.C[0],a=fail.loss.slice(0,2);
+   w.innerHTML=`<b>At ${N[x]}, ${a.map(j=>N[j]).join(" and ")} cannot be separated.</b><br>`+a.map(i=>`Hidden ${N[i]} &nbsp; · &nbsp; ${paths(0,i)[x].map(v=>N[v]).join(" → ")}`).join("<br>")+`<br>Minimum repair &nbsp; · &nbsp; probe ${names(o.fix)}.`
+ }else w.innerHTML="<b>All later cuts separate the alternatives.</b><br>Every reachable terminal component leaves at most one unprobed outside candidate."
+}
+$("edges").innerHTML="<thead><tr><th>to →</th>"+V.map(i=>"<th>"+N[i]+"</th>").join("")+"</tr></thead><tbody>"+V.map(i=>`<tr><th>${N[i]}</th>`+V.map(j=>"<td>"+(i===j?"—":`<button aria-label="${N[i]} to ${N[j]}" data-edge="${N[i]+N[j]}"></button>`)+"</td>").join("")+"</tr>").join("")+"</tbody>";
+$("presets").innerHTML=Object.keys(presets).map(n=>`<button data-graph="${n}">${n}</button>`).join("");
+$("probes").innerHTML=J.map(i=>`<button data-probe="${i}">${N[i]}</button>`).join("");
+each("[data-edge]",e=>e.onclick=()=>{let a=e.dataset.edge;G.has(a)?G.delete(a):G.add(a);draw()});
+each("[data-probe]",e=>e.onclick=()=>{P^=bit(+e.dataset.probe);draw()});
+each("[data-graph]",e=>e.onclick=()=>{G=new Set(presets[e.dataset.graph]);P=0;draw()});
+function swapped(a){
+ let s="";
+ for(let i of [0,1]){
+  let y=55+100*i,j=i?"s":"q",v=i?"q":"s",ok=a===2-i;
+  s+=text(22,y+6,"j = "+j,20,ink,"start","serif")+arrow(142,y,298,y)+node(142,y,j)+node(298,y,v);
+  s+=text(425,y+6,ok?"accept":"refuse",22,ok?teal:red);
+ }
+ return s
+}
+function swap(a){
+ each("[data-out]",e=>flag(e,+e.dataset.out===a));$("swap").innerHTML=svg(210,"Reversed alternatives and permission",swapped(a));
+ $("swapAnswer").classList.toggle("fail",!a);
+ $("swapAnswer").textContent=a?"One call separates the orientations. The new command succeeds only for j = "+(a===1?"s":"q")+".":"Both choices are dead. Longer words cannot separate them."
+}
+each("[data-out]",e=>e.onclick=()=>swap(+e.dataset.out));
+const rows=[["as","bs"],["as","qs"],["qs","bs"],["qa","qb"]],word="x58x3y5x3y5y3x85x",program=word+[...word].reverse().join("");
+let row=0,z=1;
+function info(i){
+ const [a,b]=rows[i],u=+a.includes("q"),v=+b.includes("q"),j=[...a].find(x=>b.includes(x));return {a,b,u,v,j}
+}
+function armPlot(i){
+ const {a,b,u,v,j}=info(i);let s="";
+ for(let t of [0,1]){
+  const arm=t?b:a,y=t?144:52;
+  s+=text(15,y+5,t?"East":"West",18,ink,"start")+arrow(140,y,313,y);
+  for(let l of [0,1])s+=node(l?313:140,y,arm[l],arm[l]===j?teal:ink);
+  s+=text(450,y+6,(t?"v = ":"u = ")+(t?v:u),22)
+ }
+ return s+text(280,208,"Common end   "+j,20,teal,"middle","serif",600)
+}
+function turn(a,t){let b=(((a&5)<<1)|((a&10)>>1))&t;b^=b>>2;b^=b>>1;return b&1?a^t:t}
+function trace(i,r){
+ let {a,b}=info(i),f={a:1,b:1,q:2,s:2},ops={x:f[a[0]],y:f[b[0]],3:3,5:5,8:8},path=[r];
+ for(let c of program)path.push(turn(ops[c],path.at(-1)));
+ return path
+}
+$("ledger").querySelector("tbody").innerHTML=rows.map(([a,b],i)=>{let {u,v,j}=info(i);return `<tr><td><button data-row="${i}">${a} · ${b}</button></td><td>${u}</td><td>${v}</td><td>${u^v}</td><td>${u*v}</td><td>${j}</td></tr>`}).join("");
+function live(){
+ const n=+$("pos").value,o=info(row),path=trace(row,z);$("arms").innerHTML=svg(230,"Two actual arms meeting at "+o.j,armPlot(row));
+ each("[data-row]",e=>{flag(e,+e.dataset.row===row);e.closest("tr").classList.toggle("highlight",+e.dataset.row===row)});
+ each("[data-z]",e=>flag(e,+e.dataset.z===z));each("[data-pos]",e=>flag(e,+e.dataset.pos===n));
+ $("step").value=n+" / 34";
+ $("turns").innerHTML=[0,17].map(k=>[...program.slice(k,k+17)].map((c,l)=>`<span class="${k+l<n?"on":""}">${c}</span>`).join("")).join("<br>");
+ $("execution").innerHTML=`<b>Recipient &nbsp; ${z} → ${path[n]}</b><br>x = ${1+o.u} &nbsp; y = ${1+o.v} &nbsp; j = ${o.j}<br>${n===34?"Restored":n===17?(path[n]===z?"Unchanged":"Toggled"):n>17?"Undo in progress":n?"Forward in progress":"Ready"}`
+}
+each("[data-row]",e=>e.onclick=()=>{row=+e.dataset.row;live()});
+each("[data-z]",e=>e.onclick=()=>{z=+e.dataset.z;live()});
+each("[data-pos]",e=>e.onclick=()=>{$("pos").value=e.dataset.pos;live()});
+$("pos").oninput=live;
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function minimum(q,k,h){let a=k;while(gcd(q,a)>1)a/=gcd(q,a);return q*(k/a)**h}
+function bars(q,k){
+ let s="",max=Math.max(1,Math.log2(minimum(q,k,5)));
+ for(let i=0;i<=5;i++){
+  const v=minimum(q,k,i),y=52+36*i;
+  s+=text(16,y,"h "+i,16,muted,"start")+`<rect x="66" y="${y-14}" width="${310*Math.log2(v)/max}" height="16" rx="2" fill="${i===0?ink:teal}"/>`+text(544,y,v.toLocaleString("en-US"),17,ink,"end","monospace")
+ }
+ return s+text(65,19,"log₂ states",15,muted,"start")+text(544,19,"minimum states",15,muted,"end")
+}
+function scale(){
+ let q=+$("q").value,k=+$("k").value,d=+$("d").value,g=gcd(d,k),t=d/g,yes=!(t%q),ok=!(d%q)&&g===1,full=gcd(k,q)>1;
+ $("scales").innerHTML=svg(249,"Minimum periods for depths zero through five",bars(q,k));
+ $("depthAnswer").innerHTML="<b>Unlimited reusable splits</b><br>"+(full?"All counts must be distinct. A common factor of "+gcd(q,k)+" forces descent.":"Exactly "+q+" phase"+(q===1?"":"s")+" suffice. Multiplication by "+k+" permutes the phases.");
+ $("terminal").innerHTML=`<div class="formula">${d} / gcd(${d}, ${k}) = ${t}</div><b class="${yes?"yes":"no"}">${yes?"Pass":"Fail"}</b> · ${q} ${yes?"divides":"does not divide"} ${t}.`;
+ $("repeat").innerHTML=`<b class="${ok?"yes":"no"}">${ok?"Pass":"Fail"}</b> · `+(d%q?"The original phase is already lost.":g===1?"Multiplication is invertible modulo "+d+".":`Child counts 1 and ${1+t} give equal parents modulo ${d}, yet different child states.`);
+ each("[data-k]",e=>flag(e,k===+e.dataset.k&&q===(k===10?6:2)))
+}
+for(let [name,l,h,v] of [["q",1,12,2],["k",2,18,6],["d",1,72,4]]){
+ for(let i=l;i<=h;i++)$(name).add(new Option(i,i));$(name).value=v;$(name).onchange=scale
+}
+each("[data-k]",e=>e.onclick=()=>{let k=+e.dataset.k;$("k").value=k;$("q").value=k===10?6:2;$("d").value=k===3?2:k===6?4:12;scale()});
+draw();swap(0);live();scale();
+</script></body></html>
