@@ -790,7 +790,20 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 212.
 3. *The constant can not either.* It would be other to itself. [Lean: `no_constant`]
 4. *When and which next* the list does not speak of. Order leaves no mark. [Lean: `order_free`]
 
-**Outcome.** Force for comparing and turning. Supplied beside the list: computing (the paid step, R1) and doing (what is next).
+**Outcome.** Force for comparing and turning. Supplied beside the list: doing (what is next). (First written here: computing too. Run AF takes it back.)
+
+### Run AF. Where does the paid step come from?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 216.
+
+**Collision.** No thing is the paid step (Run AE). Yet the register computes with it. F9 puts it in as R1.
+
+**Report.**
+1. *It is an act.* x turns a. a's answer to b has changed just when both are other to x. [Lean: `PaidStep.paid`]
+2. *Used once, x gives plain questions only,* whatever is done to it. [Lean: `once`, `once_sum`, `once_const`]
+3. *Used twice, x gives every function of its answers,* in every world, with nothing added. The constant too. [Lean: `every`]
+
+**Outcome.** Force. R1 and the constant are not further premises, once the thing asked about may turn others. Supplied: that it is done, and the order.
 
 ---
 
