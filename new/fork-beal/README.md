@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 18 · Which distinctions survive a future program?](after/normal/REPORT.md) · [Verification](after/normal/README.md) · [Compiler](after/normal/normal.py)
+
 [Report 17 · Faithful reuse](after/reuse/REPORT.md) · [Verification](after/reuse/README.md) · [Scalar acquisition](after/reuse/ACQUIRE.md) · [Fourth moments](after/reuse/FOUR.md) · [Native routes](after/reuse/native/README.md) · [Hardness](after/reuse/hard/README.md) · [Atlas](after/reuse/atlas.html) · [Sharp audit](after/reuse/SHARP.md) · [Exact receiver](after/reuse/STRUCTURE.md)
 
 [Report 16 · Constructive Force](after/closure/REPORT.md) · [Verification](after/closure/README.md) · [Signed descent](after/closure/CLOSURE.md) · [Simultaneous sample](after/closure/COMMON.md) · [Graph](after/closure/graph/README.md) · [Selective aperture](after/closure/aperture/README.md) · [Atlas](after/closure/atlas.html)
