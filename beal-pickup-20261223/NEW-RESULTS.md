@@ -2935,6 +2935,36 @@ the positive parts of
 **5. m <= 10 (exact).** Exact distances for every count up to 6m + 40. Every later count is excluded
 by the stationary distance minus the spectral rest. Result: 2m - 1 for m = 1..8, and 2m for m = 9, 10.
 
+## 36. Exact attainment for every m: proved in a parallel lane, replayed here (open item 5)
+
+Source: commit 001d6062b96e65a5a903e5438b6f6a3e9ea1a902 of this repository (another branch, 29 Dec),
+folder `new/open-exploration-20261228/beal` (`Proof.md`, `Windows.py`, `Bounds.lean`). Found through
+the Drive synthesis `Obelisk-Dec21-continuation-SYNTHESIS-20261230.md`, section 3.
+
+- **Its claim.** For every m, an independent rational law on the counts 0..2m gives exactly pi
+  conditioned on J <= m. So the optimal distance is d(m) = pi(J > m), and
+  -log2 d(m) = (m+1)(m+2)/2 + log2(P_inf/C) + O(2^-m). It is a computer-assisted proof:
+  - written spectral and clipping arguments;
+  - 3,317 integer inequalities, each standing for a range of sizes;
+  - the last implication (trivial kernel, positive solution) in Lean.
+- **Its method.** It matches all m + 1 spectral values at once, with powers spaced by four and
+  neighbouring odd powers. That is the route section 6 item 5 pointed to (block structure); the
+  square choice m..2m fails, as noted there.
+- **Agreement with section 35.** Its eigenvalues lambda_r = 2^-r - 2^(r-m-1) + 2^-(m+1) and its
+  one-step transform of z^j are the same as section 35's Lambda_k and mu, nu. The two lanes found
+  the same exact spectrum independently.
+- **Replayed here** (scratch copy, python-flint, Lean 4.37.1):
+  - `Bounds.lean` checks with no custom axiom;
+  - `Budget.py`: the shorter-budget obstructions for m = 2..5;
+  - `Cross.py`: all spectral targets agree for sizes 1..40;
+  - `Windows.py`: 3,317 rows, bound 7, least margin 0.0446 > 0.044, as its log says.
+  The written §1 to §4 of its `Proof.md` were read here but not re-derived line by line.
+- **Its open point:** the least number of counts in the support lies between 3m/4 - O(log m) and
+  m + 1.
+
+Together with section 35, both B05 questions of section 6 (items 5 and 6) now have proofs for
+every m.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
@@ -2944,17 +2974,8 @@ by the stationary distance minus the spectral rest. Result: 2m - 1 for m = 1..8,
 3. The parity decoder with the least number of means: for odd lengths the extra mean is removed
    (section 33, proved and tested); for an even length it is still open.
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
-5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
-   Reduced by section 35's exact solution: a mixture with weights w_t acts on mode k as
-   W(Lambda_k) = sum of w_t Lambda_k^t. So exact attainment for m means a polynomial W with
-   nonnegative coefficients, degree <= 2m and W(1) = 1, that takes the values v_k (the target's
-   mode weights, all positive) at the m + 1 points Lambda_k. Facts found here:
-   - the square choice of counts m..2m gives weights of both signs from m = 2 on;
-   - the slack allowed, pi(J > m), is about 2^(-m^2/2), so the match must be exact, not
-     approximate;
-   - the exact LP supports (section 3) come in blocks of three consecutive counts, one block per
-     pair of modes +-2^-l (offsets 2m - t = 0, 1, 2; 7, 8, 9; 12, 13, 14; ...).
-   A nested construction along those blocks is the likely route. Not done.
+5. Exact attainment for all m: proved in a parallel lane (commit 001d606, computer-assisted) and
+   replayed here (section 36). Open there: the least support, between 3m/4 - O(log m) and m + 1.
 6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
    explicit error bounds).
 7. Same-length rational minimum: N(8) = 9, and n_Q(k) = k+1 for k <= 9 and k = 11 (section 34,
