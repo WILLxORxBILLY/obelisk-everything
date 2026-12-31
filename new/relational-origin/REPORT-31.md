@@ -20,7 +20,7 @@ $$e=[u]+[v]+[u+v].$$
 
 No choice of quadratic form is needed to name this direction. Every transvection permutes the generators by $[z]\mapsto[T_a z]$ and fixes $e$. Moreover this map is the turn with actor $[a]$ for the pulled-back pairing $B(\pi-,\pi-)$, by the positive relation itself.
 
-*Proof.* The dual of $L$ consists of the weights additive on positive pairs. [07 `1](REPORT-07.md) proves that they are exactly the linear weights and those weights plus $1+Q_0$, for any quadratic refinement $Q_0$ of $B$. The extra function is independent since its sum on an independent silent triple is one, while every linear weight sums to zero. Thus $\dim L=r+1$. Each displayed triple projects to zero and is detected by that extra weight. The one-dimensional kernel has a unique nonzero member. Equivalently a concrete isomorphism is
+*Proof.* The dual of $L$ consists of the weights additive on positive pairs. [07, section 1](REPORT-07.md) proves that they are exactly the linear weights and those weights plus $1+Q_0$, for any quadratic refinement $Q_0$ of $B$. The extra function is independent since its sum on an independent silent triple is one, while every linear weight sums to zero. Thus $\dim L=r+1$. Each displayed triple projects to zero and is detected by that extra weight. The one-dimensional kernel has a unique nonzero member. Equivalently a concrete isomorphism is
 
 $$[x]\longmapsto \hat x=x+(1+Q_0(x))e\ \in V\oplus\mathbb F_2e.$$
 

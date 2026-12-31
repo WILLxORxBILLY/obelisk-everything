@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[33 · The price of splitting a mark](REPORT-33.md)
+
 [32 · Makers, erasers and the uniformity test](REPORT-32.md)
 
 [31 · Transporting the occurrence partition](REPORT-31.md)

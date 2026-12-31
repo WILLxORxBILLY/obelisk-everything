@@ -194,3 +194,7 @@ The full replay with Lean 4.15.0, six native suites and the offline explorer exi
 ## 32 · Uniform marks hide preparation bias
 
 [Counts and calibration](REPORT-32.md). The incidence calculation uncovered a large kernel for erasure probes. Adding the hit rate gives an exact collision-entropy identity under common independent preparation. The rank-four marked-turn orbit check split the 36 hits into two triangles of 18 ordered pairs each. The Lean count and finite audit both passed.
+
+## 33 · Executing the inverse
+
+[Packet proof](REPORT-33.md). A simple length bound left room between necessity and execution. Taking differences across all compatible roots and putting the child slots alternately on the parent closes it. In rank four the two marked components initially seemed to block this argument. Summing differences within components and using connected fresh inputs restores it. The exact initialized peak-two transfer ran on a ten-leaf fixture. The dense inverse passed exhaustive two-cherry rank-six trials.
