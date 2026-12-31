@@ -2805,14 +2805,58 @@ parity, shift and halve, which keeps the means equal and ends because the lists 
 
 The machine proofs agree: the exact 2-adic test at level 7 (2b), and the central test (21d).
 
+## 33. The parity decoder with no extra mean (open item 3; `b16_decoder_J.py`)
+
+**Theorem (odd lengths).** Let the candidate lengths be odd and pairwise without common factor,
+with L·L' < 2^J for every pair: exactly the range where the parity theorem (2a) says J means
+force the length. Then this decoder, reading only the J means, returns the length of every
+nonconstant rational list of a candidate length.
+1. From the means, compute the central moments up to J.
+2. Scale: k is the largest kappa for which E[C(z/2^kappa, j)] has an odd denominator for every
+   j = 1..J. Here z is an entry minus the mean, and each expectation is a fixed combination of
+   central moments.
+3. g = the sum over j = 0..J of (-2)^j · E[C(z/2^k, j)].
+4. Answer the candidate L for which g·L, reduced to the range (-2^J, 2^J], is odd and smaller than
+   L in size.
+
+**Proof.**
+- Write the list as c + 2^k·v, with k the largest exponent that makes every v a 2-adic integer;
+  then the v do not all have one parity. Let o be the number of odd v.
+- The mean of v has odd denominator L, so it is a 2-adic integer, and w = v - mean(v) is a 2-adic
+  integer for every entry.
+- Step 2 finds k:
+  - at kappa = k every w is a 2-adic integer, so the test passes;
+  - passing at kappa implies passing at kappa - 1 (2d's argument);
+  - at kappa = k + 1, write E[(1+t)^(w/2)] = A(t) + (1+t)^(1/2)·B(t), with A and B 2-integral and
+    B(0) the share of entries whose w is odd, c/L with 1 <= c <= L - 1;
+  - 2d's descent then makes 2^J divide c, impossible since c < L < 2^J.
+- Step 3: the sum over all j of (-2)^j·C(w, j) is (1 - 2)^w = (-1)^w. The terms past J are
+  divisible by 2^(J+1), so g = E[(-1)^w] = +-E/L modulo 2^(J+1), where E = L - 2o is odd and
+  smaller than L in size. So the true L passes.
+- Step 4: if another candidate L' also passed with an odd F', then +-E·L' = F'·L modulo 2^(J+1).
+  The two sides differ by less than 2·L·L' < 2^(J+1), so they are equal. Then L divides E, which is
+  impossible.
+- Why the extra mean goes: 2d measures each entry against another entry, to remove the unknown
+  shift, and that squares the balance E/L. Measuring against the mean keeps it linear, because the
+  mean of an odd-length list is a 2-adic integer.
+
+**Checks** (`b16_decoder_J.out`):
+- 6,000 random rational lists, with a hidden scale and shift, for ten pairs of odd lengths, each at
+  the smallest J with L·L' < 2^J (for example 7·9 = 63 < 64 and 11·23 = 253 < 256): no wrong answer.
+- One mean below the range, no collision was found in small boxes for (3, 5), (3, 7), (5, 7) and
+  (3, 11). So whether J is the true minimum is not shown.
+
+**Still open:** an even candidate length. Its mean can have a power of 2 in the denominator, so the
+deviations are not 2-adic integers; 2d's version uses h extra means there.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
    (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
    64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40, 47.
 2. p = 7 collisions: found (the first at 31 in class 3; section 23).
-3. The parity decoder with the least number of means: can the extra means (one, or h
-   for an even length) be removed? (2d)
+3. The parity decoder with the least number of means: for odd lengths the extra mean is removed
+   (section 33, proved and tested); for an even length it is still open.
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
 6. Crossover at nine for all m, as a proof (section 4; same measure).
