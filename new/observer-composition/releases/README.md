@@ -1,3 +1,23 @@
+# Report 36 · Proof-carrying causal execution
+
+[Full replay ZIP](obelisk-causal-30e03cde.zip) · [Offline replay log](offline-30e03cde.log) · [Independent chart audit](audit-30e03cde.py) · [Audit output](audit-30e03cde.log) · [Report](../REPORT-36.md) · [Dependency atlas](../causal/ATLAS.md) · [Offline explorer](../causal/index.html) · [Six plates](../causal/evidence/plates.pdf) · [Release digests](SHA256SUMS)
+
+[Source checkpoint 30e03cde03e874d68f02bd61d42689030fd928ef](https://github.com/WILLxORxBILLY/obelisk-everything/commit/30e03cde03e874d68f02bd61d42689030fd928ef) descends directly from [910784a0](https://github.com/WILLxORxBILLY/obelisk-everything/commit/910784a0b4295e16e9ff8af03d473c9ba7bada44). The target is `research/observer-composition-d92abba-86cfa9`. Use a fresh directory and extract hidden files too.
+
+```bash
+set -eo pipefail
+echo 'd55356d3d98167cf4bebcc486d568cc2879a843774269b101d80b1f7deff25a6  obelisk-causal-30e03cde.zip' | sha256sum -c -
+unzip -q obelisk-causal-30e03cde.zip
+(cd obelisk-causal && bash REPLAY.sh && sha256sum --check --quiet MANIFEST.sha256)
+python3 -B audit-30e03cde.py obelisk-causal
+```
+
+The ZIP contains the primary checks, including a separate audit of both acquisition trees. The last command above adds a post-export review. It solves affine interpolation on the remaining chart sets to exclude smaller adaptive panels, directly tests smaller fixed panels where the two prices differ, evaluates the simplified physical chart test on all 36 charts and checks the exact conditional losses. It takes the 52 normalized classes and multiplicities from the primary enumeration.
+
+The primary archive has 2,251 manifest entries, including pinned sources and the vendored Rust evaluator dependencies. The logged extraction built with a fresh Cargo home in offline mode and no enclosing Git repository. Replay regenerates the artifacts in a temporary copy. The source check also compared 24 pinned files against their original Git objects. The run includes 107 printed Lean dependency reports, mixed acquisition on 499,968 inputs, all 424 and 16 opening-compatible laws, both native handoffs and 59 individually reversed native judgments. The complete finite game lower bound uses a checked C++ certificate and a written adversary argument alongside Lean. The unrestricted positive joint price remains 26–28.
+
+The subsequent [Blueprint 13 publication](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4612506b8e35fbcd73c82e186bb8be203c27221f/new/blueprint-reference/REPORT-13.md) retains all three replayed consumer programs unchanged from 0e00cf89. Its 253-case response record distinguishes ingress, site and private reply under actual, exclusive, fresh taps. This is the event contract of §5 with a specified physical observer. The bypass replay demonstrates precisely why those additional conditions matter.
+
 # Reports 33–35 · Live selection and the moving reader
 
 [Replay ZIP](obelisk-joint-b635dadc.zip) · [Primary replay](offline-b635dadc.log) · [Release checks](review-b635dadc.log) · [Five labels and 424 laws](Leakage.md) · [Atlas](../internal/ATLAS.md) · [Offline explorer](../internal/index.html) · [Six plates](../internal/evidence/plates.pdf) · [Digests](SHA256SUMS)
