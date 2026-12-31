@@ -91,4 +91,13 @@ fn periods() {
         assert_eq!(lower(&g,p),0);
     }
     println!("Exact integer dual minima zero at lengths 8 through 16");
+    for p in 8..=17 {
+        let s=std::fs::read_to_string(format!("{}/f{}",dir,p)).unwrap();
+        let g:Vec<i32>=s.split_whitespace().map(|x|x.parse().unwrap()).collect();
+        assert_eq!(g.len(),p+10);
+        assert!(g.iter().all(|x|x.abs()<100000));
+        assert_eq!((g[6],g[8]),(0,0));
+        assert_eq!(lower(&g,p),0);
+    }
+    println!("Five steps: exact integer dual minima zero from 8 to 17");
 }

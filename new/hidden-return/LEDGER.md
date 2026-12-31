@@ -72,3 +72,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 09 · How few probes suffice?
 
 [Report 09](09/REPORT-09.md) proves **one exceptional directed comparison is sufficient and necessary** for RE-completeness with enough binary names. The least probe count is in [3,496] with arbitrary step tests, [4,540] with one. A single self test is decidable. All three-name menus with a deterministic step are decidable. A seed cap alone gives a period cutoff. A separate reversible recorder on regular histories has a constructive existence test with length and a finite regular label supplied at decoding. [Proofs](09/SINGLE.md) · [Compiler](09/COMPACT.md) · [Recorder](09/EXTERIOR.md) · [Ledger](09/LEDGER.md) · [Atlas](09/atlas/index.html) · [Replay](09/replay.sh).
+
+## Edition 10 · Three probes and one clock
+
+[Report 10](10/REPORT-10.md) proves a **sharp common period of twelve through four step comparisons** under one cross tail. Five steps can require **exactly eighteen** on an open box. Four is the smallest step count for failure of all fixed balanced lag windows. The full menu has sharp universal cube radius 1/5 and exact thresholds in 1,008 of 1,024 equal-magnitude directions. A joint margin gives a computable cutoff. Arbitrary three-name inputs beyond the covered menus remain open. [Cutoff](10/CUTOFF.md) · [Sharpness](10/SHARP.md) · [Five-step witness](10/FULL.md) · [Ledger](10/LEDGER.md) · [Atlas](10/atlas/index.html) · [Replay](10/replay.sh).

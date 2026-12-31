@@ -26,7 +26,7 @@ def solve(c):
                 if y<0 and (not best or y<best['value']):
                     best=dict(status='no',code=code,cut=[f[0]]+g,value=y)
     if best:return best
-    if not opts:return radial(x) or dict(status='outside templates')
+    if not opts:return radial(x) or box(x) or dict(status='outside templates')
     code,s=opts[0]
     C=books[code];T=C['tests']
     exp={}
@@ -87,6 +87,29 @@ def radial(x):
     assert all(all(z==mixture(w)[0] for z in mixture(w)[10:]) for p,w in mix)
     return dict(status='yes',code='ray',plans=mix,order=lcm(*(len(w[0][1]) for p,w in mix)),
                 points=sum(2*len(a) for p,w in mix for q,a,c,b in w))
+
+def box(x):
+    # C5 and its projections. Require all entries used by the lower proof.
+    if any(x[j] is None for j in [0,1,2,3,4,6,8,9]):return
+    w=read('five')['w']
+    r=mixture(w)
+    if all(z is None or z==r[j] for j,z in enumerate(x)):
+        plans=[[F(1),w]]
+    else:
+        y=[F(0) if z is None else 2000*z-1999*r[j] for j,z in enumerate(x)]
+        if max(map(abs,y))>F(1,30):return
+        axes=read('axes')
+        plans=[[F(1999,2000),w]]
+        for j,z in enumerate(y):
+            if z:plans.append([3*abs(z)/2000,axes[str(j)+('+' if z>0 else '-')]])
+        missing=1-sum(p for p,_ in plans)
+        assert missing>=0
+        if missing:plans.extend([[missing/2,axes[k]] for k in ['0+','0-']])
+    values=[(p,mixture(row)) for p,row in plans]
+    assert sum(p for p,_ in plans)==1 and all(z==v[0] for p,v in values for z in v[10:])
+    assert all(z is None or sum(p*v[i] for p,v in values)==z for i,z in enumerate(x))
+    return dict(status='yes',code='box',plans=plans,order=18,minimum=18,
+                points=sum(2*len(a) for p,row in plans for q,a,c,b in row))
 
 if __name__=='__main__':
     import sys

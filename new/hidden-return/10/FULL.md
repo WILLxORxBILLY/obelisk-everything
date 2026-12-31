@@ -68,3 +68,23 @@ Every smaller length below eight divides a length between eight and fifteen. The
 To verify the form, hold the entire $A$ word fixed with first letter negative by global sign. At each date use four states $s=(C_i,B_i)$. The edge $s\to t$ carries the local and step terms plus the constant, charging the extra lag $j$ as $A_{i-j}C_i$ by cyclic reindexing. For each possible start state propagate the least cost at each endpoint by taking the minimum over predecessors. Induction gives the minimum path sum. Close on the start and minimize over starts and $A$. [Rust](checks/verify.rs) obtains zero for all nine lengths. All coefficients have magnitude below 100,000, so finite path sums have absolute value below 42 million. The 100 million sentinel cannot interfere with a true minimum.
 
 Hence all words and mixtures obey the inequalities. [Python](radial.py) verifies every matching plan exactly. Period feasibility is not monotone in the integer period. A longer word can even lower the best possible magnitude when the old length does not divide the new one.
+
+<!-- page -->
+
+## C5 · The exact failure threshold for twelve
+
+**Theorem 10.11.** Five is the fewest step positions for which a feasible target can force order greater than twelve. In fact **order eighteen is necessary and sufficient** on an open set of strictly noisy inputs on 34689. It is also necessary and sufficient on an open set in the full menu.
+
+Take this vector, omitting the two entries in parentheses for the smaller test
+$$
+ x=\frac1{993}(-110,15,128,290,-480,(114),-308,(39),425,-575).
+$$
+The [certificate](data/five.json) has 17 weighted triples of length eighteen. [Exact checking](five.py) gives all ten products and all eighteen cyclic $AC$ moments. Use a uniform phase and fair global sign as before. Deleting any one of the five requested steps leaves a mixture of order dividing twelve by A1. The [actual deletion plans](data/deletions.json) have orders $12,12,4,4,12$ respectively, with no minimality asserted for those five plans.
+
+The same file gives a form $g_p$ for each $8\le p\le17$, with zero coefficients on $CC'$ and $CB'$. Verify its minimum of zero on cyclic words by the C4 recurrence. At $x$, including the $p-1$ repeated $k$ entries, the values multiplied by 993 are respectively
+$$
+ -88,-579,-22,-1589,-279,-737,-763,-198,-616,-13883.
+$$
+Every length below eight divides one tested length. Thus none below eighteen can work. This defeats both a fixed common length and the option to choose any smaller order after seeing the input.
+
+**Stability.** Divide each form by its positive constant term. Its value at $x$ is at most $-1/800$ and its nonconstant coefficient norm in $\ell^1$ is at most five. The [twenty signed axis plans](data/axes.json) realize $\pm e_j/3$ at length three, so every $y$ with $\|y\|_\infty\le1/30$ fits length three. Mix $1999/2000$ of $x$ and $1/2000$ of $y$. Three divides eighteen. Each normalized form remains strictly negative since $-(1999/2000)/800+2/2000<0$. The resulting closed box of radius $1/60000$ about $1999x/2000$ projects to a box for 34689. Its interior gives the claim.

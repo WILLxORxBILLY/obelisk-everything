@@ -12,5 +12,6 @@ cat checks/hull.log
 python3 sharp.py >checks/sharp.log
 cat checks/sharp.log
 python3 radial.py "$1"
+python3 five.py "$1"
 rustc -D warnings -C overflow-checks=yes -O checks/verify.rs -o "$1/check10"
 "$1/check10" "$1"
