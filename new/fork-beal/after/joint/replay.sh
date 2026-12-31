@@ -16,6 +16,7 @@ run_joint_check paid/check paid/check & paid_pid=$!
 audit_peers() {
   run_joint_check common/peer common/peer "$REPO" "$BIN"
   run_joint_check common/bill common/bill
+  run_joint_check common/clock common/clock "$REPO"
 }
 audit_peers & peers_pid=$!
 result=0

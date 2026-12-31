@@ -20,7 +20,7 @@ python3 -IB verify.py "$M" | diff -u rebuild.log -
 ## Execution and pricing
 
 * [Installed expression](Seam.obl) · [lowering](emit.py) · [section ledger](cost.json) · [emission](emit.log). [Independent replay](native.py) checks native binding costs, every named transport stage, labels, service and counterfactuals. [Log](native.log) · [exact results](native.json).
-* [Kernel transcription](kernel.py) · [closed proofs](Seam.lean) · [log](Seam.log). A packed Nat has one bit per phase. A cell is its bitset. `split` intersects with a question and its complement and discards empty cells. `covers` checks every target on each remaining cell. `force` classifies exactly the selected slice. The generator specializes the physical formulas and parses Boolean reads and terminal claims. Lean decides these calculations by kernel reduction, including the 512-bit tape, 17 label tables and both physical returns. The transcription and its correspondence with native syntax are outside the proof. The other four Lean files prove general laws.
+* [Kernel transcription](kernel.py) · [closed proofs](Seam.lean) · [log](Seam.log). A packed Nat has one bit per phase. A cell is its bitset. `split` intersects with a question and its complement and discards empty cells. `covers` checks every target on each remaining cell. `force` classifies exactly the selected slice. The generator specializes the physical formulas and parses Boolean reads and terminal claims. Lean decides these calculations by kernel reduction, including the 512-bit tape, 17 label tables and both physical returns. The transcription and its correspondence with native syntax are outside the proof. The other five Lean files prove general laws.
 * [Common-model audit](common/README.md) includes 109 historical native judgments and individual reversals, the shifted word proof, all 720 shortest schedules and the visibility of actual cost. [Product proof](paid/README.md) gives the 17 prices and scope of the finite C++17 exclusions.
 
 From this directory also run
@@ -51,8 +51,12 @@ Open [atlas.html](atlas.html) locally. All [source data](atlas.json) are embedde
 
 From `new/fork-beal/after/joint` run `bash replay.sh`. The [script](replay.sh) rebuilds and compares all checks, with no write flags. Use Python 3.12, g++ with C++17, Playwright with `/usr/bin/chromium` (version in the render receipt), Lean 4.36.0, and the following absolute paths.
 
-* `REPO` points to an Obelisk repository containing all commits in [source objects](objects.json) and the [historical log](common/peer.log). Remote archival ZIP files alone do not carry Git history.
+* `REPO` points to an Obelisk repository containing all commits in [source objects](objects.json), the [historical log](common/peer.log) and the [clock log](common/clock.log). Remote archival ZIP files alone do not carry Git history.
 * `M` points to a built mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with dependencies. The verifier sets its own temporary Lean search path.
 * `BIN` points to the original [native CLI](../../native/README.md) with the digest in [native.log](native.log). This is a replay of the installed implementation. No extension to its vocabulary or interpreter is required.
 
 For a different local binary or renderer, distinguish version and image-byte differences from failed mathematical assertions. The exact comparison deliberately includes the binary digest, Chromium version and PNG bytes. To regenerate the atlas in a separate copy run `python3 -IB atlas.py --write` and `python3 -IB render.py --write`. Source pins, software dependencies and hardware assumptions lie outside the Lean derivations.
+
+## Final common-model update
+
+[Order without a clock](figures/order.png) · [Lean](common/Return.lean) · [dependencies](common/Return.log) · [exhaustive replay](common/clock.py) · [data](common/clock.json) · [log](common/clock.log). The last two peer updates to the framework and language in the clock log supplement the starting pins. The script runs the pinned many-question checks, reconstructs the clock distinction from the published Common_1 and tests the two return contracts. It exercises a private alternative controller on the retained list, with no change to the single published native expression. See section 11 of the report.

@@ -1,0 +1,25 @@
+4213c766338d5a9e14a47b7abbe84c59995be0d9 d423f4dc465a4594e1649879c7bd81b34926ce151cf543f5792f9ca684b1e0ee framework-20261223/SHARED.md
+4213c766338d5a9e14a47b7abbe84c59995be0d9 1978ec2f00043d28cf1b1a1c7928b6bd83192a98d8b8e8fd459ad722de47ee53 framework-20261223/checks/turok/obl/Common_1_Source.obl
+4d772de29baea65a637f0432278551658c2b4906 84378e4d9928511676b97f607358d9934fc1758e9b06a2dd19e54c0cd4a5befe obl-20261223/checks/ManyQuestions.lean
+4d772de29baea65a637f0432278551658c2b4906 0c0869a69904b41e52c6475b3c6918cc50c13aa48682587d767c679c7fbe537e obl-20261223/checks/many_checks.py
+the five axes are symmetric, square to the plain table, and every two anticommute: True
+300 random mixes: the leans on the five axes lie in the ball, and forgetting along one axis drops the other four: True
+a table kept by one axis has its lean equal to the whole and is balanced on the other four: True
+200 points of the five-way ball, 10 of them on its edge: the filling state has whole 16 t · t and leans 16 t · l: True
+step 15: 100 random pairs of mixes: a push along an axis keeps the form up to (a²-b²)², a turn in the plane of two axes up to (p²+q²)²: True
+step 16: a table forced on 3/5 of one axis plus 4/5 of another has gap zero; the even mix of all cases is balanced, gap the whole squared: True
+whole numbers: the table (2, 1) has whole 5, leans 4 and 3, gap zero, and no whole-number unit combination gives lean 5: True
+step 16, the copy: the doubled axes are questions that commute; leans multiply; the gap is the pair's whole less its leans on the doubled axes: True
+the table (1, 0): gap zero, while the pair's whole less its lean on X⊗X is 1 (half the pairs differ on X), on Z⊗Z 0 : True
+step 18: 100 random records: lean squared + told + hidden = 1, told and hidden at least zero; a forcing record hides nothing, a record of alike branches tells nothing: True
+edges with mixes: forced mixes have gap zero and random mixes do not; forced branches hide nothing and random ones hide something; 1 at 000 and 111 lies inside the X, Z ball of one wire: True
+Independent Common_1 audit: 16 histories, 9 slot traces, 7 ordered effective traces, up to 2 intermediate paths
+{'k': 0, 'slots': 1, 'room': 0, 'sets': 6, 'words': 720, 'reverse': 0}
+{'k': 1, 'slots': 5, 'room': 3, 'sets': 2, 'words': 240, 'reverse': 1}
+{'k': 2, 'slots': 10, 'room': 4, 'sets': 1, 'words': 60, 'reverse': 2}
+{'k': 3, 'slots': 10, 'room': 4, 'sets': 1, 'words': 20, 'reverse': 1}
+{'k': 4, 'slots': 5, 'room': 3, 'sets': 1, 'words': 5, 'reverse': 2}
+{'k': 5, 'slots': 1, 'room': 0, 'sets': 1, 'words': 1, 'reverse': 1}
+Four-product return router: two issued slots on every packed movement record including the blank
+Reversal on 512 phases: unclocked actor words, hit bitstrings, clocked actor words [430, 384, 480]
+PASS 46080 orders on distinct inputs, every shortened and condensed inverse and displacement

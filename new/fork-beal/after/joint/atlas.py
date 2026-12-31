@@ -3,7 +3,7 @@ import json,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
 D={k.split("/")[-1]:json.loads((root/(k+".json")).read_text())
-   for k in ("census","origin","native","feedback","common/bill","paid/bounds","paid/circuits","cost")}
+   for k in ("census","origin","native","feedback","common/bill","common/clock","paid/bounds","paid/circuits","cost")}
 
 def safe(x):
     if isinstance(x,dict):return {k:safe(v) for k,v in x.items()}

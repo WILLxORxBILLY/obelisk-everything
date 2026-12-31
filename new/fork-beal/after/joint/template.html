@@ -205,7 +205,28 @@ function edges(){
  cap('This test permits arbitrary loading cost. Altering a rule tests a different service. The issued .obl expression stays fixed.')))
 }
 
-const names=['Transport','Products','Joint record','Feedback','Chronology','Cost leak','Force','Path test'],pages=[transport,paid,menus,feedback,chronology,price,checks,edges];
+
+function ordered(){
+ let x=P[st.phase],y=walk(x),slots=A.map((a,i)=>y[i+1]^y[i]),r=slots.filter(Boolean),delta=r.reduce((a,b)=>a^b,0),k=r.length,rs=D.clock.rows[k],
+ b=k?(k%2?[delta]:[r[0],delta^r[0]]):[],u=walk(y[5],b),
+ route=svg(168,join(arr(5).map(j=>{
+ let xx=10+j*98,a=slots[j],yy=r.indexOf(a),z=10+yy*98;
+ return fill(xx,15,86,41,a?sea:soft)+text(xx+43,41,a||'–',a?'white':muted)+
+ (a?line(xx+43,56,z+43,108)+fill(z,108,86,41,plum)+text(z+43,134,a,'white'):'')
+ })),'Remove the silent slots without moving the remaining actors out of order')
+ return head('An inverse without a clock','The chronological list of effective actor profiles reverses the register. Empty slots are unnecessary for that task. Marking the original slot of each hit demands additional information if the schedule is unknown.','09 · Retained movement','')+
+ stats([k,'effective profiles'],[rs.room,'extra bits for slot positions'],[rs.words,'possible issued schedules'],[b.length,'turns to restore value¹'])+
+ grid(box('Clocked slots → effective profiles',ph()+route+ey('An alternative private return')+
+ word('XOR of movements = '+delta+'     Sign bit = '+dot(576,delta)+'\nReturn actors = '+(b.join(', ')||'none'))+join(u.map((s,j)=>path(j?'Step '+j:'Lift',s)))+
+ msg('The same endpoint returns. The auxiliary bits of the movement sum expose mask 51. This receipt cannot be made public.')),
+ box('What the clock would add',table(['Hits','Placements','Bits','Schedules','Turns¹'],D.clock.rows.map(r=>[r.k,r.slots,r.room,r.words,r.reverse]))+
+ cap('These widths allow any permutation of any of the six shortest actor sets. The printed fixed list needs no clock once the effective profiles are known.')+
+ ey('Reverse the original five · unequal rows of 512')+
+ table(['Observation','Changes'],['Effective actors in order','Hit bits in five slots','Actors with slots'].map((v,i)=>[v,D.clock.changes[i]]))+
+ cap('¹ Given the packed list, its length and permission to issue formed actors. Sum each odd block with XOR. The fixed source still runs all five inverse turns.')))
+}
+
+const names=['Transport','Products','Joint record','Feedback','Chronology','Cost leak','Force','Path test','No clock'],pages=[transport,paid,menus,feedback,chronology,price,checks,edges,ordered];
 
 function draw(){ $('page').innerHTML=pages[section]();document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',section===i);b.setAttribute('aria-pressed',section===i)}) }
 function tab(i){section=i;draw()}

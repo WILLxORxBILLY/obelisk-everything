@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     page.set_content((root/'atlas.html').read_text())
     page.evaluate('document.fonts.ready')
     check()
-    for i,name in enumerate(["transport","paid","join","feedback","phase","leak","force","cycles"]):
+    for i,name in enumerate(["transport","paid","join","feedback","phase","leak","force","cycles","order"]):
         tab(i)
         assert page.evaluate("() => [...document.querySelectorAll('select')].every(x=>Number(x.value)===st[x.id])")
         page.evaluate('document.activeElement.blur();scrollTo(0,0)')
@@ -43,6 +43,9 @@ with sync_playwright() as pw:
       for(let i=0;i<512;i++){
         let x=P[i],y=walk(x),r=walk(y[5],[...A].reverse())
         check(y[5]===S.d[x]+64*T[x]&&r[5]===x&&h(x)===N.mask[i],"transport")
+        let r0=y.slice(1).map((v,j)=>v^y[j]).filter(Boolean),k=r0.length,delta=r0.reduce((a,b)=>a^b,0);
+        let pack=k?(k%2?[delta]:[r0[0],delta^r0[0]]):[];
+        check(walk(y[5],pack).at(-1)===x&&dot(delta,576)===h(x)&&pack.length===D.clock.rows[k].reverse,"untimed inverse")
         check(y.slice(0,5).reduce((v,z,j)=>v+((z!==y[j+1])<<j),0)===N.trace[i],"hits")
         check(+(walk(S.d[x])[5]===x)===N.accepted[i],"erasure")
         const [t,q]=privateStep(T[x],N.key[i],N.reply[i])
@@ -101,8 +104,10 @@ with sync_playwright() as pw:
     tab(7)
     for i in range(16):select('edge',i)
     for j in range(4):select('flip',j)
+    tab(8)
+    for j in range(6):page.evaluate("v=>pick('phase',N.trace.findIndex(x=>pop(x)===v))",j);check()
     for width in [390,320,850]:
         page.set_viewport_size(dict(width=width,height=780))
-        for i in range(8):tab(i)
+        for i in range(9):tab(i)
     print('PASS browser actions, offline layout at 1200, 390, 320 and 850 px')
     browser.close()
