@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 14 · joint gaps, conditional rows and split demicube modes](survivors/README.md) · [Atlas](survivors/atlas/Survivors.html) · [Replay](survivors/Replay.md)
+
 [Bundle 13 · lower crossing, conditional orientation and finite tests](realization/README.md) · [Updated atlas](realization/atlas/Realization.html) · [Replay](realization/Replay.md)
 
 [Bundle 12 · common populations and the completed upper proof](consistency/README.md) · [Updated atlas](consistency/atlas/Consistency.html) · [Replay](consistency/Replay.md)

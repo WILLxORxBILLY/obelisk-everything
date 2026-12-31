@@ -472,3 +472,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 108 · Two all-radius certificates
 
 [Reports 78, 79 and 81](finster/realization/README.md) bound split packets and certify two different balanced classes with unrestricted radial dependence. The conditional sign theorem allows all angles. The sector theorem allows any sign bias. The unrestricted lower crossing remains open.
+
+## 109 · Independent populations at the lower crossing
+
+[Reports 82–86](finster/survivors/README.md) quantify joint angular polarization, the split correction and adaptive finite resolution. The moving demicube forces first-order losses in every continuous positive kernel in the stated class. Its true price rises only quadratically. The Beal observation result separates a static optimum certificate from price acquisition under the same recorded preparation.
+
+## 110 · The actual split payment
+
+[Report 87](finster/survivors/interface/README.md) recovers the positive hinge from conditional second moments and bounds mass outside two mixed regions. [Report 88](finster/survivors/fourier/README.md) combines the exact self price with the adjacent contribution. It proves stability for arbitrary weights and both splits up to 1/64 at fixed D. Two-coordinate signs are the weakest modes of the lower quadratic form. The unrestricted crossing remains open.
