@@ -1,3 +1,26 @@
+# Report 39 · Can a turn ground its own source?
+
+[Replay ZIP](obelisk-ground-3c7a503b.zip) · [Offline replay](offline-3c7a503b.log) · [Independent audit](audit-3c7a503b.py) · [Audit output](audit-3c7a503b.log) · [Report](../REPORT-39.md) · [Proof map](../ground/ATLAS.md) · [Interactive atlas](../ground/index.html) · [Seven plates](../ground/evidence/plates.pdf)
+
+[Source 3c7a503bef65b9a27a510f90385fe4b09a697816](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3c7a503bef65b9a27a510f90385fe4b09a697816) directly extends [the Report 38 release](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d505bd48c469712a4d82ab3dae94cb89f7db7517) on `research/observer-composition-d92abba-86cfa9`. Both identity checks passed and the remote parent and new tip were compared by full object ID.
+
+~~~bash
+set -eo pipefail
+echo 'ef3f15fc16547dd433d642ddf0a54cb6f1ad6e23b28339c4efdd0b783b51a113  obelisk-ground-3c7a503b.zip' | sha256sum -c -
+unzip -q obelisk-ground-3c7a503b.zip
+(cd obelisk-ground && bash REPLAY.sh && sha256sum --check --quiet MANIFEST.sha256)
+python3 -B audit-3c7a503b.py obelisk-ground
+lean -DwarningAsError=true Trap-3c7a503b.lean
+~~~
+
+The 40,161,120-byte export has 2,539 manifest entries. See its README.txt for the toolchain and SOURCE.txt for the source, foundations and replacement core. The release test uses a fresh extraction, an empty Cargo home, frozen local dependencies and a separate rebuild directory. The audit beside the ZIP uses only the Python standard library. It reconstructs the rank-22 comparison law, compares all 4,096 header entries, parses the nested native expressions against all 225,214 register calls, verifies midpoint and final references, rejects two mutations and runs the binary tape on two raw launches. An independent doubled ordered walk verifies all marked scalars. The first four recipient cells from the second launch plus the remaining 36 from the first coincide with the second launch's entire release. Both trials restore all 9,822 slots. The second trial is a tape simulation with the alternate initial array. The shipped native header specifies the first.
+
+The numerical tests use installed raw masses and an external issuer. The contact controls use an explicit physical incidence model. Their conjunction is conditional on that model being realized. No run of the evaluator proves which real device supplied a value.
+
+Every file in the rebuilt `ground` directory matched the shipped version byte for byte, including the binary word, screenshots and PDF. The post-export audit also solves the full rational inverse on both original and both spliced releases using the same margins.
+
+**Release supplement.** [The three-price obstruction](Proof-3c7a503b.md) gives a short proof for the moving anonymous contact law `777b` independently of the census. [Seven additional Lean checks](Trap-3c7a503b.lean) include the arbitrary adaptive tree obstruction, the two-call lower bound with initial service and both optimal policies. [Dependency output](trap-3c7a503b.log) is included. These files and the post-export audit live beside the frozen source ZIP. Download them together to run the two extra commands above.
+
 # Report 38 · Which cut did the reader acquire?
 
 [Replay ZIP](obelisk-witness-783c5602.zip) · [Clean offline replay](offline-783c5602.log) · [Independent tape audit](audit-783c5602.py) · [Audit output](audit-783c5602.log) · [Theorem](../REPORT-38.md) · [Dependency map](../witness/ATLAS.md) · [Interactive atlas](../witness/index.html) · [Plates](../witness/evidence/plates.pdf)
