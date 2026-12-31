@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 11 · One frame, many demands</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 11</small>
+<h1>One frame, many demands</h1>
+<p>Inspect the actual binary products, try repairs, then price what a single apparatus can say about a hidden choice. All calculations run locally. A successful model test supplies no physical attestation.</p>
+<nav id=nav></nav><main id=pages></main>
+<footer>Scroll inside a figure on narrow screens. SVG exports preserve the current parameters.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=__DATA__,seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const center=(x,y,t,c=ink,f=16,w=500)=>txt(x,y,t,c,f,w,'middle')
+const stat=(y,t,v,c=g)=>{txt(524,y,t,ink,17);txt(910,y,v,c,18,700,'end')}
+const bit=(x,j)=>(x>>j)&1, dot2=(a,b)=>{let v=0;for(;a;a>>=1,b>>=1)v^=a&b&1;return v}
+function block(id,short,title,controls,legend){
+ $('nav').innerHTML+='<a href="#p'+id+'">'+short+'</a>'
+ $('pages').insertAdjacentHTML('beforeend','<section id="p'+id+'"><h2>'+title+'</h2><div class="tools">'+controls+'<button onclick="save(\''+id+'\')">Export SVG</button></div><div class="frame" id="'+id+'"></div><p>'+legend+'</p></section>')
+}
+function choice(id,label,options,selected=0){return '<label>'+label+' <select id="'+id+'">'+options.map((v,i)=>'<option '+(i==selected?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function slider(id,label,l,h,v){return '<label>'+label+' <input type="range" id="'+id+'" min="'+l+'" max="'+h+'" value="'+v+'"></label>'}
+block('map','Dependencies','01 · What each inference requires',choice('focus','Trace',['All','Extension','Assembly','Receipts']),'Arrows show proof inputs. A frame reconstructed from a stable scalar oracle is a candidate for the constraints. Obtaining a persistent, authenticated response is an additional premise.')
+block('charts','Charts','02 · Try to extend three local products',choice('wanted','Required',['A','B','A + B','C','A + C','B + C','All three'],6)+choice('view','Inspect frame',seq(6),0),'Filled cells are successful chart extensions. Numbers at right are products of the first two chart atoms, in mask notation. A nonzero product refutes extension. The smallest ambient space admitting a pairwise obstruction has rank five.')
+block('overlap','Coordinates','03 · Count the coordinates that a pair needs',choice('second','Second chart',['B','C','Dense'],2)+slider('pad','Extra dimensions',0,6,0),'Each unit entry of the cross Gram matrix requires an odd number of coordinates in the corresponding intersection. In these examples the ones already have the required incidence rank. Extra dimensions are supplied in pairs.')
+block('ring','Repairs','04 · Inspect a three-ended wire',slider('n','Sites',7,21,9)+choice('repair','Choose',['Lowest price','Exact wires','Full reuse'])+slider('b','Triple price',1,12,4)+slider('c','Wire price',1,20,8),'Row i uses columns i, i+1 and i+3 modulo n. Teal selects a wire, pale gray leaves it off. Rust highlights an inconsistent incidence, and a blue row number marks a triple. All choices come from the exact dynamic program.')
+block('front','Frontier','05 · Which combinations actually occur?',choice('size','Sites',[7,8,9],2)+slider('bt','Triple price',1,12,4)+slider('ct','Wire price',1,20,8),'Dot area increases with the log of the number of assignments. The rust line is the sharp lower bound. The blue segment joins the nondominated points. Gold marks all optimal configurations in count space.')
+block('audit','Detection','06 · Which defects can a reuse trial see?',slider('tr','Triple sites',0,9,0)+slider('br','Broken three-ended wires',0,9,2)+slider('steps','Trials',1,8,1),'The augmented test appends a virtual block for each unequal pair of endpoint readings, plus good blocks on the other pairs. Exponents count independent bad blocks. Parameters here are detector inputs, without a feasibility restriction to a single ring.')
+block('table','Questions','07 · The same history across questions',choice('source','Experiment',['Matching','Chart'])+choice('history','History',seq(6)),'Each column is one possible hidden history. Each row is a real question. In the matching table the label ij asks whether left site i selects right site j. The chart table uses the three local extension tests in plate 02.')
+block('survive','Receipt','08 · How much matched weight survives?',choice('experiment','Experiment',['Matching','Chart'])+choice('metric','Display',['Survival','Leakage']),'The three upper bars compare the same worst-input, per-question error of 1/5. The last adds accuracy conditional on each preceding outcome. Only it uses the product of affinities, averaged over pairs of true histories. Values are rounded from certified bounds.')
+function dependency(){
+ let h=sel('focus');openFig('Dependencies of the joint results','Chapter 11')
+ const nodes=[['Calibrated oracle','rigidity and 27 / 64'],['Stable source','binding assumed'],['Bounded channels','exact identification'],['Fixed local atoms','one common unit'],['Positive menus','one shared bit'],['Question table','one matched cell'],['Gram parity + rank','extension price'],['Exact cover','wire repair price'],['One common Gram','receipt frontier']]
+ let pos=i=>[26+(i%3)*302,75+Math.floor(i/3)*124]
+ for(let [i,j] of [[1,2],[0,3],[0,4],[2,5],[3,6],[4,7],[5,8],[4,5]]){
+
+  let [x,y]=pos(i),[X,Y]=pos(j),a=x+135,d=y+77,u=X+135,v=Y
+  if(y==Y){a=x+268;u=X;v=d=y+39}
+  line(a,d,u,v,s,2)
+  if(y==Y)path([[u-8,v-4],[u,v],[u-8,v+4]],s)
+  else path([[u-7,v-7],[u,v],[u+1,v-10]],s)
+ }
+ line(328,114,294,114,s,2);path([[302,110],[294,114],[302,118]],s)
+ // The charts supply a second experiment directly.
+ path([[26,237],[10,237],[10,421],[922,421],[922,237],[898,237]],bcol,'none',1.5)
+ path([[905,233],[898,237],[905,241]],bcol)
+ nodes.forEach(([title,sub],i)=>{
+   let [x,y]=pos(i),on=!h||i<2||h==3||i%3==h-1&&i>2
+   rect(x,y,268,77,on?(i<3?'#ecf1f5':'#e2f1ed'):'#f4f5f5')
+   center(x+134,y+30,title,on?ink:s,18,700);center(x+134,y+56,sub,on?g:s,15)
+ })
+ show('map')
+}
+function charts(){
+ let w=sel('wanted')+1,h=sel('view'),n=T.charts.truth.filter(x=>(x&w)==w).length
+ openFig('Every pair extends in rank five','Required · '+$('wanted').value)
+ for(let j=0;j<3;j++)center(142+j*112,92,'ABC'[j],bit(w,j)?g:s,18,700)
+ T.charts.truth.forEach((z,i)=>{
+  let y=110+i*48
+  if(i==h)rect(16,y-3,420,46,'#f7e7da')
+  txt(30,y+26,'F'+i,ink,16,700)
+  for(let j=0;j<3;j++){
+   let v=bit(z,j);rect(90+j*112,y,105,40,v?g:pale)
+   center(142+j*112,y+26,v?'YES':'—',v?'white':s,15,600)
+  }
+  if((z&w)==w)point(452,y+20,g,6)
+ })
+ stat(94,'Common frames',n,n?g:o)
+ txt(524,142,'Atoms of F'+h,ink,16,700);txt(524,173,T.charts.F[h].join('   ·   '),s,18)
+ for(let j=0;j<3;j++)stat(232+j*53,'ABC'[j]+'   ('+T.charts.charts[j].join(', ')+')',T.charts.products[h][j],bit(T.charts.truth[h],j)?g:o)
+ show('charts');return n
+}
+function overlap(){
+ let a=T.charts.charts[0],b=[T.charts.charts[1],T.charts.charts[2],T.charts.second][sel('second')],m=0,n=5+2*Math.floor(N('pad')/2)
+ openFig('Cross Gram matrix over the binary field','Ambient rank '+n)
+ for(let j=0;j<3;j++){
+  center(156+j*102,97,b[j],ink,17,600);center(66,163+j*94,a[j],ink,17,600)
+  for(let i=0;i<3;i++){let v=dot2(a[j],b[i]);m+=v;rect(108+i*102,116+j*94,96,87,v?g:pale);center(156+i*102,167+j*94,v,v?'white':s,22,600)}
+ }
+ stat(125,'Odd intersections',m);stat(184,'Extra coordinates needed',m-5);stat(244,'Supplied in pairs',n-5)
+ txt(524,310,n>=m?'A common frame exists':'Insufficient dimension',n>=m?g:o,21,700)
+ for(let k=0;k<11;k++)rect(524+k*34,348,26,29,k<m?k<n?g:o:k<n?bcol:pale)
+ show('overlap');return m
+}
+function ring(){
+ let n=N('n'),k=sel('repair'),b=N('b'),c=N('c'),L=T.ring.front[n],cost=([m,t])=>m*c+t*b
+ let [m,t,w]=k==1?L[0]:k==2?L.at(-1):L.reduce((a,x)=>cost(a)<=cost(x)?a:x)
+ openFig('Cyclic incidence matrix · '+n+' sites','Triple '+b+'   /   Wire '+c)
+ let size=306/n,miss=0,used=0
+ for(let i=0;i<n;i++){
+   let d=[0,1,3].map(j=>+w[(i+j)%n]),triple=d.every(Boolean)&&used<t
+   if(triple)used++
+   let pick=Math.max(0,d.indexOf(1))
+   center(60,95+(i+.7)*size,i,triple?bcol:ink,Math.min(14,size*.82),700)
+   center(82+(i+.5)*size,83,i,s,Math.min(14,size*.82))
+   for(let j=0;j<n;j++){
+    let h=[0,1,3].indexOf((j-i+n)%n),v=triple||h==pick,bad=h>=0&&v!=d[h]
+    if(bad)miss++
+    rect(82+j*size,95+i*size,size-2,size-2,h<0?'#f6f7f8':bad?o:v?g:pale)
+   }
+ }
+ stat(108,'Broken wires M',m,o);stat(154,'Triples T',t,bcol);stat(200,'Positive residents',6*n+4*t)
+ stat(246,'Independent width',6*n+2*t);stat(292,'Excess price',cost([m,t]));stat(338,'5M + 7T',5*m+7*t)
+ txt(524,393,'Wire word   '+w,s,16,600);show('ring');return [miss==m&&used==t,cost([m,t])]
+}
+function front(){
+ let n=N('size'),d=T.ring.hist[n],v=T.ring.front[n],b=N('bt'),c=N('ct'),p=([m,t])=>b*t+c*m
+ let z=Math.min(...d.map(p)),X=m=>65+m*39,Y=t=>370-t*30
+ openFig('Repair costs over all '+(4**n).toLocaleString('en-US')+' assignments','n = '+n+' · b = '+b+' · c = '+c)
+ for(let i=0;i<=n;i++){
+  line(X(0),Y(i),X(n),Y(i),pale);center(X(i),393,i,s,14);center(39,Y(i)+5,i,s,14)
+ }
+ txt(42,78,'Triples',s,14);center(229,419,'Broken wires',s,15,600)
+ line(X(0),Y(n/7),X(n/5),Y(0),o,3)
+ path(v.map(([m,t])=>[X(m),Y(t)]),bcol)
+ for(let [m,t,a] of d)point(X(m),Y(t),p([m,t])==z?'#c48918':g,3+Math.log(a)/2)
+ stat(114,'Minimum price',z);stat(170,'Optimal assignments',sum(d.filter(i=>p(i)==z).map(i=>i[2])))
+ txt(524,230,'Nondominated counts (M, T)',s,16,600)
+ v.forEach(([m,t],i)=>stat(272+i*43,'('+m+', '+t+')',p([m,t]),p([m,t])==z?o:s))
+ show('front');return z
+}
+function audit(){
+ let t=N('tr'),m=N('br'),k=N('steps'),u=t+2*m
+ openFig('Independent uniform vector trials',t+' triple sites  /  '+m+' broken wires')
+ let X=i=>46+55*i,Y=x=>358-246*x
+ for(let p of [0,.5,1]){line(46,Y(p),431,Y(p),pale);center(24,Y(p)+5,p,s,14)}
+ for(let [h,c] of [[t,bcol],[u,g]]){
+   let f=i=>1-(37/64)**(h*i)
+   path(seq(8).map(i=>[X(i),Y(f(i+1))]),c)
+   point(X(k-1),Y(f(k)),c,6)
+ }
+ for(let i=0;i<8;i++)center(X(i),381,i+1,s,14)
+ txt(46,84,'Rejection probability',s,15,600);center(237,412,'Trials',s)
+ const miss=h=>((37/64)**(k*h)).toExponential(4)
+ stat(114,'Trials',k);stat(179,'Reuse alone · miss',miss(t),bcol);stat(242,'Joint test · miss',miss(u))
+ stat(305,'Joint bad blocks',u);stat(366,'Original width overhead',2*t)
+ show('audit');return u
+}
+function table(){
+ let s0=sel('source'),h=sel('history')
+ let M=s0?T.charts.truth.map(w=>seq(3).map(i=>bit(w,i))):T.bounds.table
+ let n=M[0].length
+ openFig(s0?'Three extension verdicts':'Nine edge questions',s0?'Rank five':'Three by three matching')
+ for(let j=0;j<6;j++){
+  let x=94+j*58
+  center(x+25,87,(s0?'F':'M')+j,j==h?o:ink,16,600)
+  if(j==h)rect(x-3,96,56,311,'#ffdebd')
+  for(let i=0;i<n;i++){
+    let v=M[j][i],y=100+i*305/n
+    if(!j)center(56,y+154/n+4,s0?'ABC'[i]:''+Math.floor(i/3)+i%3,s,14)
+    rect(x,y,50,305/n-4,v?g:pale);center(x+25,y+154/n+3,v,v?'white':s,14)
+  }
+ }
+ let ds=M.map(row=>row.filter((x,i)=>x!=M[h][i]).length)
+ txt(524,110,'Selected history',ink,16,600);txt(524,152,M[h].join('  '),g,20,700)
+ txt(524,220,'Hamming distances from this history',ink,16,600)
+ ds.forEach((d,i)=>{rect(524+i*62,324-12*d,49,12*d,pale);center(548+i*62,347,d,i==h?o:s,16,600)})
+ stat(394,'Mean affinity at error 1/5',fmt(sum(ds.map(d=>.8**d))/6,6))
+ show('table');return ds.sort().join('')
+}
+function survive(){
+ let h=sel('experiment'),d=sel('metric'),B=T.bounds
+ let L=(h?B.charts:[B.delayed,B.arbitrary,B.legal]).map(([x,y])=>(x+y)/2/B.scale)
+ L.push(h?.732:.458848)
+ openFig('One preparation · '+(h?'three chart verdicts':'nine matching edges'),'Worst error 1 / 5')
+ for(let i=0;i<=4;i++){
+  line(305+125*i,110,305+125*i,365,pale)
+  center(305+125*i,92,i/4,s,15)
+ }
+ L.forEach((x,i)=>{
+  let y=125+65*i,v=d?1-x:x,c=[g,bcol,o,s][i]
+  txt(27,y+21,['One chosen later','Any simultaneous string','One legal history','Sequential with prefix bound'][i],ink,16,600)
+  rect(305,y,500*v,28,c);txt(917,y+21,fmt(v,7),c,17,700,'end')
+ })
+ txt(305,398,(d?'Leakage':'Survival')+'   ·   delayed advantage over any string   '+fmt(L[0]-L[1],7),ink,16,600)
+ show('survive');return L
+}
+block('instrument','Apparatus','09 · Test two chart measurements',choice('q','Question',['A','B','C'])+choice('p','Compare with',['A','B','C'],1)+slider('tilt','Slope offset × 0.001',-200,200,0)+'<button onclick="$(\'tilt\').value=0;instrument()">Optimal slope</button>','The matrix shows the signed observable of the first measurement on the six-dimensional apparatus. Teal indicates positive entries, rust negative. The preparation stays fixed as you rotate the measurement. Bias is tested separately on minority and majority inputs. This is the numerical pure construction before a negligible rounding correction.')
+function instrument(){
+ const a=.8755937448447856,b=.21350781343940757,c=.20722673252310931,d=.38053526632469084
+ const t=.63782991356724475+N('tilt')/1000,x=(1-t*t)/(1+t*t),y=2*t/(1+t*t)
+ const mat=(n,f)=>seq(n).map(i=>seq(n).map(j=>f(i,j)))
+ const dir=j=>[Math.cos(2*Math.PI*j/3),Math.sin(2*Math.PI*j/3)]
+ function O(j){
+   let v=dir(j)
+   let R=mat(3,(l,h)=>!l&&!h?-x:!l?y*v[h-1]:!h?y*v[l-1]:(1+x)*v[l-1]*v[h-1]-(l==h))
+   return mat(6,(l,h)=>(l<3)==(h<3)?0:R[l%3][h%3])
+ }
+ let j=sel('q'),k=sel('p'),A=O(j),B=O(k)
+ let comm=Math.sqrt(sum(mat(6,(i,r)=>(dot(A[i],B[r])-dot(B[i],A[r]))**2).flat()))
+ let err=seq(6).map(i=>{
+   let w=T.charts.truth[i],s=[1,2,4].includes(w)?1:-1,name=s==1?w:7-w
+   let v=dir(Math.log2(name)),z=[a,b*v[0],b*v[1],s*c,s*d*v[0],s*d*v[1]]
+   return (1-(bit(w,j)?1:-1)*dot(z,A.map(row=>dot(row,z))))/2
+ })
+ openFig('A common preparation for all six frames','Questions '+'ABC'[j]+' and '+'ABC'[k])
+ A.forEach((row,i)=>row.forEach((v,l)=>{
+   let X=52+l*54,Y=84+i*54
+   rect(X,Y,51,51,Math.abs(v)<.001?pale:v>0?g:o)
+   center(X+25,Y+31,Math.abs(v)<.001?'0':fmt(v,2),Math.abs(v)<.001?s:'white',15,600)
+ }))
+ stat(106,'Slope parameter',fmt(t));stat(166,'Minority error',fmt(err[T.charts.truth.indexOf(1<<j)],6))
+ stat(226,'Majority error',fmt(err[T.charts.truth.indexOf(1<<((j+1)%3))],6))
+ stat(286,'Commutator norm (Frobenius)',fmt(comm),comm>1e-10?o:g)
+ txt(524,365,Math.max(...err)<=.200000000001?'Within error budget':'Worst error exceeds 1 / 5',Math.max(...err)<=.200000000001?g:o,20,600)
+ show('instrument')
+ return [Math.max(...err),comm,Math.max(...mat(6,(i,h)=>Math.abs(dot(A[i],A[h])-(i==h))).flat())]
+}
+$('pad').step=2
+for(let [f,ids] of [[instrument,'q p tilt'],[dependency,'focus'],[charts,'wanted view'],[overlap,'second pad'],[ring,'n repair b c'],[front,'size bt ct'],[audit,'tr br steps'],[table,'source history'],[survive,'experiment metric']]){
+ for(let k of ids.split(' '))$(k).oninput=f
+ f()
+}
+</script></html>
