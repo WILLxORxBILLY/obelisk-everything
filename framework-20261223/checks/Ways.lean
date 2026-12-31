@@ -10,6 +10,7 @@ Results.
 3. `one_or_three`: if two different ways meet at one thing (u to v in one way, v to w in another), there are just three ways, and both makers other to w in two of them gives the third.
 4. `side_by_side`: and then the comparison is two comparisons with two answers each, side by side.
 5. `round`: F2's "what a is to b, b is to a" is a demand of its own. Paper, scissors, stone meets all the others: x beats y, y beats [x, y], [x, y] beats x, and so on without end.
+6. `other_to_someone_is_not_enough`: "not nothing" has to be read as x and y see it. If [x, y] need only be other to something, one-way and two-way differences can stand in one world (against `OneFact.never_mixed`, which asks the first).
 -/
 namespace Ways
 inductive Thing (I : Type) | item (i : I) | made (u v : Thing I)
@@ -241,6 +242,16 @@ theorem round : let G : Bool → Bool → Bool := fun p q => !(p || q)
   have k2 : ∀ i j l : Fin 3, (j == i + 1) = true → (l == (0 - (i + j)) + 1) = (!((l == i + 1) || (l == j + 1))) ∧ ((0 - (i + j)) == l + 1) = (!((i == l + 1) || (j == l + 1))) := by decide
   have k3 : ∀ i j : Fin 3, (j == i + 1) = true → (i == j + 1) = false := by decide
   exact ⟨fun c => k1 _, fun u v w h => k2 _ _ _ h, by decide, by decide, fun c d h => k3 _ _ h⟩
+/-! ## What "not nothing" has to say -/
+/-- three items 0, 1, 2: 0 and 1 are other to each other, both are other to 2, and 2 is not other to them -/
+def start (i j : Nat) : Bool := (i, j) == (0, 1) || (i, j) == (1, 0) || (i, j) == (0, 2) || (i, j) == (1, 2)
+/-- things are groups of items, written as numbers 1 to 7; a is other to b if every item of a is other to every item of b -/
+def apart (a b : Fin 7) : Bool := (List.range 3).all fun i => (List.range 3).all fun j => !((a.1 + 1).testBit i && (b.1 + 1).testBit j) || start i j
+/-- **Other to someone is not enough.** The rule "if both are". Nothing is other to itself; two others always make a thing, by one table on both sides that prefers no maker; what 0 and 1 make is other to 2. Yet 0 and 1 are other both ways, and 0 and 2 one way. But 0 and 1 themselves see nothing in what they make. -/
+theorem other_to_someone_is_not_enough : (∀ a, apart a a = false) ∧ (∀ u v, apart u v = true → ∃ c, ∀ w, apart c w = (apart u w && apart v w) ∧ apart w c = (apart w u && apart w v)) ∧
+    (apart 0 1 = true ∧ apart 1 0 = true) ∧ (apart 0 3 = true ∧ apart 3 0 = false) ∧ (∀ w, apart 2 w = (apart 0 w && apart 1 w)) ∧ apart 2 3 = true ∧ (apart 2 0 = false ∧ apart 2 1 = false) := by
+  have h : ∀ u v, apart u v = true → ∀ w, apart ⟨((u.1 + 1) ||| (v.1 + 1)) - 1, by have : (u.1 + 1) ||| (v.1 + 1) < 2 ^ 3 := Nat.or_lt_two_pow (by omega) (by omega); omega⟩ w = (apart u w && apart v w) ∧ apart w ⟨((u.1 + 1) ||| (v.1 + 1)) - 1, by have : (u.1 + 1) ||| (v.1 + 1) < 2 ^ 3 := Nat.or_lt_two_pow (by omega) (by omega); omega⟩ = (apart w u && apart w v) := by decide
+  exact ⟨by decide, fun u v k => ⟨_, h u v k⟩, by decide, by decide, by decide, by decide, by decide⟩
 #print axioms few
 #print axioms first_way
 #print axioms none_from_none
@@ -248,4 +259,5 @@ theorem round : let G : Bool → Bool → Bool := fun p q => !(p || q)
 #print axioms one_or_three
 #print axioms side_by_side
 #print axioms round
+#print axioms other_to_someone_is_not_enough
 end Ways
