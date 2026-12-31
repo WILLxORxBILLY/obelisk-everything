@@ -404,6 +404,7 @@ SwitchSAT.tri_core ::
 SwitchSAT.tri_ok :: 
 SwitchSAT.two_valued :: p0 ≠ p1 ;; p1 ≠ p2 ;; p0 ≠ p2 ;; x ≠ p2
 SwitchSAT.var_mem :: j < k
+TurnGraph.turn_comm :: i < n ;; j < n ;; i ≠ j ;; ∀ (a b : Nat), G a b = G b a ;; ∀ (a : Nat), G a a = false
 Types.app_inj :: ObeliskChain.Types.app l x = ObeliskChain.Types.app l y
 Types.bit_fusion_is_xor :: ∀ (x : Bool), op x false = x ;; ∀ (x y : Bool), op x (op x y) = y
 Types.pattern_is_invariant :: 

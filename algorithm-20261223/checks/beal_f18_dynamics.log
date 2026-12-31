@@ -1,0 +1,14 @@
+lines 13 to 17: the stated transition law holds for every maximal silent space and every turn, m = 1 to 4 (2448 spaces: [3, 15, 135, 2295]): True
+lines 21 to 31: the m = 8 table from the law (rows 8, 7, 4, 1, 0): True
+lines 33 to 35: F_m's coefficients are stationary for the law, m = 1 to 16 (exact): True
+lines 41 to 43: the m + 1 distinct numbers 2^-i - (2^i - 1)/2^(m+1) are exactly the eigenvalues, m = 1 to 10: True
+lines 45 to 53: E[2^J'] = (1 - 2^-m)/2 * 2^J + 1 and E[(-2)^J'] = (-1/2 + 3/2^(m+1)) (-2)^J, every j, m = 1 to 16: True
+fill-ins lines 38 to 52: the best fixed request count and its error times 2^m, exactly, for m = 1 to 10 and 16: True
+line 57 and fill-ins line 54: the best fixed count is 2m - 1 for m <= 8 and 2m from m = 9 (checked to m = 24 and at 32): True
+lines 63 to 69: the mixture 1/6, 1/2, 1/3 of lengths 2m-2, 2m-1, 2m stays below m 4^-m for m = 2 to 24 and 32, and beats the best single length except at m = 3: True
+  (at m = 3 the mixture gives 2.4716e-02 against 2.4059e-02 for the best single length; the record claims only the order)
+line 39: C = prod 1/(1 + 2^-r) = 0.4194224417951076..., and pi_j -> C / prod_{r<=j} (2^r - 1) (m = 60, j <= 5): True
+line 126: M_(i+1)/M_i = 16^i (1 + 2^-i) for i = 0 to 20: True
+line 142: 1 + log2 3 = 2.585 bits: True
+line 175: the six-pair table, remaining 64, 32, ..., 1 and supplement 1, 2, ..., 64: True
+PASS
