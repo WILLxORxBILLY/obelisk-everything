@@ -1,3 +1,24 @@
+# Reports 33–35 · Live selection and the moving reader
+
+[Replay ZIP](obelisk-joint-b635dadc.zip) · [Primary replay](offline-b635dadc.log) · [Release checks](review-b635dadc.log) · [Five labels and 424 laws](Leakage.md) · [Atlas](../internal/ATLAS.md) · [Offline explorer](../internal/index.html) · [Six plates](../internal/evidence/plates.pdf) · [Digests](SHA256SUMS)
+
+[Controller](https://github.com/WILLxORxBILLY/obelisk-everything/commit/4d929967f7bf448257ff1e8e9d5ab151cf44767b) · [First joint theorem](https://github.com/WILLxORxBILLY/obelisk-everything/commit/721c305e69cec5359beda53565ae7204b16372e2) · [Mixed pivot and frozen source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b635dadcb3f8c01fc94bf51470f96c5d4d28f895) · [27 pinned inputs](../internal/pins.tsv) · [Tools](../CHECKS.md)
+
+```bash
+set -eo pipefail
+echo '7780b8d24d36100b29613a6be9cbdcd7190c735e70c99442581545c86920bcc4  obelisk-joint-b635dadc.zip' | sha256sum -c -
+unzip -q obelisk-joint-b635dadc.zip
+cd obelisk-internal
+bash REPLAY.sh
+bash REVIEW.sh
+```
+
+The primary export at b635dadc had 2,168 manifest entries. It was extracted with an empty Cargo cache, built offline using the repository replacement core and locked dependencies, and replayed without a Git checkout. The first comparison matched all computations, the HTML, the six-page PDF and every file except plate-1.png. The largest per-channel raster difference was two levels out of 255. [Repeating the renderer](rerender-b635dadc.log) in the regenerated directory gave a byte-for-byte match of the entire internal folder. The distribution above adds the two independent release audits, a Lean proof, review notes, expected outputs and the review driver. The 2,176-entry distribution has the identical primary replay tree and launcher. We checked that only the added review directory, its launcher, the root instructions and the manifest differ. We verified the distribution manifest, ran the separate review from its fresh extraction and compared both audit outputs and the Lean output byte for byte.
+
+The primary checks include 105 Lean declaration dependencies, 138 individually reversed native judgments, graph runs with two different live histories, four acquisition streams, the policy trees, symbolic service verification and regenerated browser plates. The archive includes the actual generated table data and native source generators. The extra [Lean check](Leakage.lean) covers the bilinear uniqueness step and final arithmetic in the release note. The [first independent auditor](audit-721c305e.py) verifies the earlier 29-call policy and all individual deletions in original coordinates. The [second](audit-b635dadc.py) probes what the 28-call policy discloses when different sublists are shown.
+
+The sharp 20-call answer at rank six is for joint signed evidence. A separate positive polar proof takes exactly 28 given the stated opening and exactly 29 if both pivot roles must be asked directly. The unrestricted separate-proof interval is 24–28. The 28-call result is an addressed scalar procedure. The rank-six integrated turn networks use 20 signed contacts or 30 staged contacts. The browser and the code files show the difference.
+
 # Reports 30–32 · Acquisition, certification and realization
 
 [Replay ZIP](obelisk-receipt-f437e4ae.zip) · [Offline log](offline-f437e4ae.log) · [Independent symbolic auditor](audit-f437e4ae.py) · [Audit receipt](audit-f437e4ae.log) · [SHA-256](SHA256SUMS) · [Explorer](../receipt/index.html) · [Five plates](../receipt/evidence/plates.pdf)
