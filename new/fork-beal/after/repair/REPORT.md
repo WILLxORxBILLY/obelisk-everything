@@ -48,4 +48,10 @@ The lower bound preserves a possible nonblank parent computation while controlli
 
 This strengthens [Report 11 A5](../pure/ACCESS.md#a5-an-unconditional-limit-for-one-level-of-oracle-calls). The bound concerns the sum of embedded gates, not nesting depth or ordinary computation time. A fixed solution for the preceding level need not solve the problem over the full combined oracle. Neither a relativized counterexample to [Fortnow's implication](https://doi.org/10.1145/3710795.3710799) nor a separation for disclosed Boolean circuits follows. [Li, Pyne and Tell, Theorem 1.15](https://eccc.weizmann.ac.il/report/2024/139/download/) characterize the target equality by certified derandomization. Their extra certification hypothesis is not supplied by mere validity of an exclusion function.
 
+## 6. How tightly should the program pack?
+
+[Proof and assumptions](PRECISION.md) · [Lean](Precision.lean) · [Two printed circuits](tight.json)
+
+The ample space in §2 matters. Let $n=k^2$, $K=2^{k-1}$. Even for the public-answer family of §2, suppose a polynomial compiler works whenever there are at most $K$ leaks. Require an injection into the prefix space sending all but polynomially many leaks into a fixed target of size at most $K+\lfloor K 2^{-\lceil k^\alpha\rceil}\rfloor$, for any fixed rational $0<\alpha\le1$. Allow a polynomial list with one good entry and no guarantee above $K$. **This would imply $\mathrm{PP}=\mathrm{NP}=\mathrm{coNP}$.** The reduction puts both sides of a majority comparison inside the original strict error promise. Above the threshold each candidate has a short, verifiable failure. A tight numerical upper estimate on every instance would even give exact witness counts in FP. Neither guarantee is needed for the one-slice construction.
+
 **Open step.** Can a specific polynomial program for $D_m$ supply usable one-sided capacities on its own wrong replies without already implementing general deterministic approximate counting? The raw grid, fixed translation and limited nested-query lower bounds leave this possibility open.
