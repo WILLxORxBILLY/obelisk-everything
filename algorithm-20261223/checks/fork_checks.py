@@ -185,4 +185,131 @@ def kw_ok(n):
     return ok
 report("F01 (S13 G01191): with H(y,x) = (-1)^(sum y_i (x_i + x_(i+1))) and D = 2^(-n/2) H on a ring, D^T D = D D^T = I + G, DG = GD = D, D^2 = T(I + G), X_i D = D Z_i Z_(i+1) and D X_i = Z_(i-1) Z_i D, exactly for n = 2 to 6",
        all(kw_ok(n) for n in range(2, 7)))
+# Fork 3:46 AM, model Split (06-sprint30b/Native-rate-Fork-geometry-and-pivot.md, lines 160 to 200;
+# 06-sprint30b/Fork-0130-to-0527-reconstruction.md, lines 44 to 66): ports A, B, C, D, positive pairs A-B and C-D
+SP = [(0, 1), (2, 3)]
+def Bs(x, y): return sum(((x >> i & 1) & (y >> j & 1)) ^ ((x >> j & 1) & (y >> i & 1)) for i, j in SP) % 2
+def Ts(a, x): return x ^ a if Bs(a, x) else x
+pA, pB, pC, pD = 1, 2, 4, 8
+def fstates(actors, obs):
+    cls = {x: obs(x) for x in range(16)}
+    while True:
+        new = {x: (cls[x],) + tuple(cls[Ts(a, x)] for a in actors) for x in range(16)}
+        ids = {v: i for i, v in enumerate(sorted(set(new.values()), key=str))}
+        new = {x: ids[new[x]] for x in range(16)}
+        if len(set(new.values())) == len(set(cls.values())): return len(set(new.values()))
+        cls = new
+inside = {0, pA, pB, pC, pD, pA | pB, pC | pD}
+res = {M: fstates([pA, pB, pC, pD, M], lambda x: Bs(pA, x)) for M in range(16)}
+report("Fork 3:46 AM: with turns by the four ports plus one added actor and an observation inside the A-B region, the observable-future states number 4 for 0, A, B, C, D, A+B, C+D and 16 for each of the nine mixed actors, as in the record's table (the observation is my reading)",
+       all(res[M] == (4 if M in inside else 16) for M in range(16)))
+rd = lambda x: tuple(Bs(p, x) for p in (pA, pB, pC, pD))
+M = pB | pC
+upd = all((lambda r, s: s == ((r[0] + r[1] + r[2]) % 2, r[1], r[2], (r[3] + r[1] + r[2]) % 2))(rd(x), rd(Ts(M, x))) for x in range(16))
+report("Fork 3:46 AM: B+C compares [1,0,0,1] with A, B, C, D, and its turn updates the readings as a' = a+b+c, b' = b, c' = c, d' = d+b+c (so a'+d' = a+d)",
+       list(rd(M)) == [1, 0, 0, 1] and upd)
+# Fork geometry (06-sprint30b/Native-rate-Fork-geometry-and-pivot.md, lines 337 to 415): port separation forces height
+import random as _r
+_r.seed(5)
+lag = all((lambda p, q: (p[0] * q[0] + p[1] * q[1])**2 + (p[0] * q[1] - p[1] * q[0])**2 == (p[0]**2 + p[1]**2) * (q[0]**2 + q[1]**2))(
+          (Fr(_r.randint(-9, 9), _r.randint(1, 9)), Fr(_r.randint(-9, 9), _r.randint(1, 9))), (Fr(_r.randint(-9, 9), _r.randint(1, 9)), Fr(_r.randint(-9, 9), _r.randint(1, 9))))
+          for _ in range(2000))
+heights = {15: "0.0341", 30: "0.1340", 45: "0.2929", 60: "0.5000", 75: "0.7412"}
+report("Fork geometry, lines 357 to 415: from 2(1-h) = p.q and 2r = |p||q|, the identity (p.q)^2 + [p,q]^2 = |p|^2|q|^2 gives 4(r^2 - (1-h)^2) = [p,q]^2 (2,000 exact rational cases), and h >= 1 - |cos theta| gives 0.0341, 0.1340, 0.2929, 0.5000, 0.7412 at 15 to 75 degrees",
+       lag and all(f"{1 - abs(math.cos(math.radians(a))):.4f}" == v for a, v in heights.items()))
+report("Fork geometry, line 584: the sharp return bound 1 - sqrt(63)/8 = 0.00784326 equals 1 - cos(alpha/2) for the same cap alpha = 2 arcsin(1/8)",
+       f"{1 - math.sqrt(63) / 8:.8f}" == "0.00784326" and abs((1 - math.sqrt(63) / 8) - (1 - math.cos(math.asin(1 / 8)))) < 1e-15)
+# Fork midnight report (09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md, lines 9 to 60)
+# (a) acquisition on a network: each expression 0, 1 or free; a free expression next to a resolved one may take its value
+def terminals(n, adj, start):
+    seen = {start}; stack = [start]; term = set()
+    while stack:
+        s = stack.pop(); moved = False
+        for v in range(n):
+            if s[v] != 2: continue
+            for u in adj[v]:
+                if s[u] != 2:
+                    t = s[:v] + (s[u],) + s[v + 1:]; moved = True
+                    if t not in seen: seen.add(t); stack.append(t)
+        if not moved: term.add(s)
+    return term
+def criterion(n, adj, s):
+    # unique terminal result iff no connected region of free expressions is exposed to both 0 and 1
+    free = [v for v in range(n) if s[v] == 2]; seen = set()
+    for v in free:
+        if v in seen: continue
+        comp = {v}; st = [v]
+        while st:
+            x = st.pop()
+            for y in adj[x]:
+                if s[y] == 2 and y not in comp: comp.add(y); st.append(y)
+        seen |= comp
+        exposed = {s[y] for x in comp for y in adj[x] if s[y] != 2}
+        if exposed == {0, 1}: return False
+    return True
+net_rows = {}; net_agree = True
+for n in range(1, 6):
+    E = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    conf = uniq = 0
+    for gm in range(1 << len(E)):
+        adj = [[] for _ in range(n)]
+        for k, (i, j) in enumerate(E):
+            if gm >> k & 1: adj[i].append(j); adj[j].append(i)
+        for s in itertools.product((0, 1, 2), repeat=n):
+            conf += 1
+            u = len(terminals(n, adj, s)) == 1
+            uniq += u; net_agree &= (u == criterion(n, adj, s))
+    net_rows[n] = (conf, uniq)
+report("Fork midnight G01202: configurations 3, 18, 216, 5,184, 248,832 (3^n graphs-and-states) with 3, 18, 204, 4,224, 158,832 unique terminal results (totals 254,253 and 163,281), by simulating every acquisition order; the boundary criterion agrees in every case",
+       [net_rows[n] for n in range(1, 6)] == [(3, 3), (18, 18), (216, 204), (5184, 4224), (248832, 158832)] and net_agree)
+# (b) signed incidence H(y,x) = (-1)^(y.Mx) over all 64 labelled four-site graphs
+def f2rank_rows(rows):
+    basis = []
+    for v in rows:
+        for b in basis: v = min(v, v ^ b)
+        if v: basis.append(v)
+    return len(basis)
+sig_ok = True
+E4 = [(i, j) for i in range(4) for j in range(i + 1, 4)]
+for gm in range(64):
+    edges = [E4[k] for k in range(6) if gm >> k & 1]
+    rows = [(1 << i) | (1 << j) for i, j in edges]            # M: one row per edge, incidence over F2
+    r = f2rank_rows(rows)
+    Mx = lambda x: tuple(bin(row & x).count('1') % 2 for row in rows)
+    H = np.array([[(-1) ** sum(a * b for a, b in zip(y, Mx(x))) for x in range(16)] for y in itertools.product((0, 1), repeat=len(rows))], dtype=float)
+    sv = np.linalg.svd(H, compute_uv=False); nz = sv[sv > 1e-9]
+    classes = len({Mx(x) for x in range(16)})
+    p = nz**2 / np.sum(nz**2); ent = float(-np.sum(p * np.log2(p)))
+    sig_ok &= len(nz) == 2**r and np.allclose(nz, nz[0]) and classes == 2**r and abs(ent - r) < 1e-9
+report("Fork midnight G01199: for all 64 labelled graphs on four sites, with rank r of the incidence matrix over F2, the signed matrix has real rank 2^r with equal singular values (entanglement entropy r bits) and the observations fall in 2^r classes",
+       sig_ok)
+# Fork midnight report, binary fusion (09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md, lines 245 to 360)
+def ess(f, n=3): return {i for i in range(n) if any((f >> x & 1) != (f >> (x ^ (1 << i)) & 1) for x in range(1 << n))}
+def productive(f, g, n=3):
+    S = ess(f, n) & ess(g, n)
+    for k in range(16):
+        val = lambda x: (k >> ((f >> x & 1) * 2 + (g >> x & 1))) & 1
+        if len({val(x) for x in range(1 << n)}) < 2: continue      # informative: both answers actually occur
+        if all(val(x) == val(x ^ y) for x in range(1 << n) for y in range(1 << n) if all(not (y >> i & 1) or i in S for i in range(n))):
+            return True
+    return False
+share = sum(1 for f in range(256) for g in range(256) if ess(f) & ess(g))
+prod = sum(1 for f in range(256) for g in range(256) if ess(f) & ess(g) and productive(f, g))
+report("Fork midnight G01183: of 65,536 ordered pairs of 3-input Boolean functions, 64,372 share an essential coordinate and 312 = 3(64) + 3(5)(8) fuse productively (some decoder that takes both values on the occurring inputs is unchanged when the shared coordinates vary), and 65,536 x 256 = 16,777,216 pair-and-target tests",
+       share == 64372 and prod == 312 == 3 * 64 + 3 * 5 * 8 and 65536 * 256 == 16777216)
+# the nonlinear example: f = 1 + a + bc, g = bc + d share (b, c); with OR in g only constant decoders survive
+def survivors(fx, gx):
+    out = []
+    for k in range(16):
+        ok = all(((k >> (fx(a, b, c) * 2 + gx(b, c, d))) & 1) == ((k >> (fx(a, b2, c2) * 2 + gx(b2, c2, d))) & 1)
+                 for a in (0, 1) for d in (0, 1) for b in (0, 1) for c in (0, 1) for b2 in (0, 1) for c2 in (0, 1))
+        if ok: out.append(k)
+    return out
+fA = lambda a, b, c: 1 ^ a ^ (b & c)
+gAND = lambda b, c, d: (b & c) ^ d
+gOR = lambda b, c, d: (b | c) ^ d
+s1 = survivors(fA, gAND); s2 = survivors(fA, gOR)
+xor_k = sum(((x >> 1) ^ (x & 1)) << x for x in range(4)); xnor_k = 15 ^ xor_k
+report("Fork midnight G01183: for f = 1 + a + bc and g = bc + d exactly XOR and XNOR survive besides constants (the exterior a + d), and with g = (b or c) + d only the constant decoders survive",
+       sorted(s1) == sorted([0, 15, xor_k, xnor_k]) and sorted(s2) == [0, 15])
 print("PASS" if ok_all else "FAIL")
