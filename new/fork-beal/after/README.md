@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 15 · Lifted observations and certified selection](lift/REPORT.md) · [Verification](lift/README.md) · [Compiler](lift/LIFT.md) · [Separation](lift/BARRIER.md)
+
 [Report 14 · Safe prefixes and actual selection](packets/REPORT.md) · [Verification](packets/README.md) · [Two-point theorem](packets/MATCHING.md) · [Rank reduction](packets/BOOST.md) · [Interactive atlas](packets/atlas.html)
 
 [Report 13 · Witness issuance and uniformity](issue/REPORT.md) · [Verification](issue/README.md) · [Comparison](issue/WINDOWS.md) · [Observer](issue/OBSERVER.md) · [Port theorem](issue/PORTS.md) · [Interactive atlas](issue/atlas.html) · [Nine views](issue/render.log)

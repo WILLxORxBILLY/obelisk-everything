@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 15 · Lifted observations and certified selection](after/lift/REPORT.md) · [Verification](after/lift/README.md) · [Compiler](after/lift/LIFT.md) · [Separation](after/lift/BARRIER.md)
+
 [Report 14 · Safe prefixes and actual selection](after/packets/REPORT.md) · [Verification](after/packets/README.md) · [Two-point theorem](after/packets/MATCHING.md) · [Rank reduction](after/packets/BOOST.md) · [Interactive atlas](after/packets/atlas.html)
 
 [Report 13 · Witness issuance and uniformity](after/issue/REPORT.md) · [Verification](after/issue/README.md) · [Comparison](after/issue/WINDOWS.md) · [Observer](after/issue/OBSERVER.md) · [Port theorem](after/issue/PORTS.md) · [Interactive atlas](after/issue/atlas.html) · [Nine views](after/issue/render.log)
