@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Which comparisons survive? · Obelisk 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee9;color:#132e42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header,footer,.tools,nav,label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between;border-top:3px solid #173349;padding-top:13px;font:13px ui-monospace,monospace;letter-spacing:.09em}
+h1,h2{font:normal clamp(32px,5vw,61px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:22px 0 15px}h2{font-size:30px}p{max-width:88ch;margin:10px 0 18px}
+button,select{color:inherit;border:1px solid #9aafba;background:#fffefa;border-radius:5px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button:hover,select:hover{background:#d7ebe4}
+button[aria-pressed=true],.go{background:#15344b;color:white}nav{border-bottom:1px solid #b8c3c6;padding-bottom:18px}
+figure{margin:16px 0;border:1px solid #ccd4d1;overflow-x:auto}svg{display:block;width:100%;min-width:680px}
+input{accent-color:#008173;max-width:170px}label{font-size:14px;font-weight:600}output{display:block;color:#075d55;font-weight:650}
+details{margin:16px 0 30px;max-width:86ch}summary{cursor:pointer}footer{border-top:1px solid #bdc8c9}a{color:#006c65}
+@media(max-width:680px){main{padding:14px}nav{gap:5px}button{padding:9px}}
+</style>
+<main><header><span>OBELISK / CORRESPONDENCES 03</span><span>CLIFFORD INTERACTIONS</span></header>
+<h1>Which comparisons survive?</h1>
+<p>Change the observer’s access, then test whether the recorded geometry still determines a future answer. Export any configuration as a standalone vector plate.</p>
+<nav><button>01 · Select edges</button><button>02 · Hide the operands</button><button>03 · Continue a state</button><button>04 · Fold by exchange</button></nav>
+<section><h2>Can a sampled graph recover the missing area?</h2>
+<p>Keep the first vector u. On active vertices a wedge reads a weighted difference of ratios. A zero coordinate of u needs its own link to an active vertex. Toggle edges to test a custom aperture.</p>
+<div class="tools"><label>Support <select id="support"><option>Anchor only</option><option>Full support</option><option>Three live coordinates</option></select></label><button onclick="loadGraph(0)">Roll 1</button><button onclick="loadGraph(1)">Two triples</button><button class="go" onclick="loadGraph(2)">Pivot star</button><button onclick="loadGraph(3)">Clear</button></div>
+<figure></figure><div class="tools" id="edgebar"></div><output></output>
+<details open><summary>Read the certificate</summary>Rank five is necessary and sufficient for the whole wedge and its squared norm over unrestricted contexts. The right panel shows one actual context. A perfect energy match on that example alone would not certify every context. <a href="Acquisition.md">Proof A</a></details></section>
+<section hidden><h2>Two stars recover fifteen signed areas</h2>
+<p>Neither vector is retained. Probe a first row of the skew matrix and choose a second row at the largest absolute pivot. Disable the first channel to see why a live starting row matters.</p>
+<div class="tools"><label>First row <select id="start"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label><input type="checkbox" id="zero">Remove channel 0</label><label><input type="checkbox" id="second" checked>Second star</label></div>
+<figure></figure><output></output><details open><summary>Why it works</summary>Each inferred entry is a two-by-two minor of the recorded rows divided by their common pivot. Grey question marks indicate that the displayed rule has no answer. The full matrix on the right is an independent reference. <a href="Hidden.md">Proof W</a></details></section>
+<section hidden><h2>One observation and five future calls</h2>
+<p>Each dot below is a possible six-sign input. The highlighted set shares the selected record with the current input. The duty reads the scalar and one arm at every stop. Step through the rotation or its inverse.</p>
+<div class="tools"><label>Operator <select id="op"><option>CAN · roll 1</option><option>Grouped · k = 3</option><option>Selected star</option><option>CAN · repeat</option></select></label><button onclick="step(-1)">Undo</button><button class="go" onclick="step(1)">Next arm</button><button onclick="tick=0;states()">Reset</button></div>
+<div id="bits" class="tools"></div>
+<figure></figure><output></output><details open><summary>Cost and interpretation</summary>All four deterministic modules use 150 parameter slots and 144 projection MACs. The record is acquired at time zero. A later call must be answered from it without reading the source again. Repeat uses a fixed learned-map setting specialized to this anchor. <a href="Experiment.md">CPU experiment</a></details></section>
+<section hidden><h2>One sign beyond the unordered fold</h2>
+<p>The ordered mass is a product of two nonnegative integer vectors. Exchange the factors. The folded masses stay put while the orientation reverses. Reveal a sign to reconstruct the entire ordered table.</p>
+<div class="tools"><button class="go" onclick="swap=!swap;fold()">Exchange factors</button><label><input type="checkbox" id="reveal">Release pivot sign</label><label>Last weight <input type="range" min="1" max="7" value="4" id="weight"></label></div>
+<figure></figure><output></output><details open><summary>Which fold?</summary>This plate shows the exchange fold of PairFold. The diagonal is stored once. Reconstruction uses twice that diagonal in the symmetric matrix. The other fold, involution averaging, gives the defect in the first plate. <a href="Bridge.md">Correspondence</a></details></section>
+<footer><span>OFFLINE · EXACT FINITE EXAMPLES</span><button onclick="save()">Export current SVG</button></footer></main>
+<script>
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),seq=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0);
+const ink='#14344b',green='#00786b',cold='#d7eee6',hot='#b44220',pale='#f8dfd1',grey='#526876',mist='#e6ecee',paper='#fffefa';
+const txt=(x,y,t,n=16,c=ink,a='start',f='Arial,sans-serif')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'" font-family="'+f+'">'+t+'</text>';
+const box=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,X,Y,c=mist,w=2)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const stat=(x,y,t,u)=>txt(x,y,t,30,ink,'start','Georgia,serif')+txt(x,y+24,u,15,grey);
+let active=0;const panels=all('section'),names=['aperture','pivot','states','exchange'];
+function show(k){active=k;panels.forEach((s,i)=>{s.hidden=i!==k;all('nav button')[i].setAttribute('aria-pressed',i===k)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+function paint(i,title,body,note,answer){
+ panels[i].querySelector('figure').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 980 510"><title>'+title+'</title>'+box(0,0,980,510,paper,0)+txt(30,32,'OBELISK   /   03.0'+(i+1),14,green)+txt(950,32,['RETAINED ANCHOR','RANK TWO','CONTINUATION','PAIRFOLD'][i],14,grey,'end')+txt(30,78,title,31,ink,'start','Georgia,serif')+body+line(30,457,950,457)+txt(30,488,note,16,grey)+'</svg>';
+ panels[i].querySelector('output').textContent=answer;
+}
+let E=new Set();const edges=seq(6).flatMap(i=>seq(6).filter(j=>j>i).map(j=>[i,j])),key=(i,j)=>i*6+j;
+function loadGraph(m){E=new Set(edges.filter(([i,j])=>[j-i===1||j-i===5,(i<3)===(j<3),i===0,false][m]).map(e=>key(...e)));graph()}
+function graph(){
+ let u=[[1,0,0,0,0,0],[1,2,1,2,1,2],[1,0,2,0,1,0]][$('support').selectedIndex],v=[2,-2,1,3,-1,1],p=seq(6).map(i=>[225+149*Math.cos(i*Math.PI/3),274+149*Math.sin(i*Math.PI/3)]),cc=seq(6),touched=new Set(),s='',total=0,seen=0;
+ $('edgebar').innerHTML='';
+ edges.forEach(([i,j])=>{let k=key(i,j),has=E.has(k),b=document.createElement('button');b.textContent=i+'·'+j;b.setAttribute('aria-pressed',has);b.onclick=()=>{has?E.delete(k):E.add(k);graph()};$('edgebar').appendChild(b);
+ let w=(u[i]*v[j]-u[j]*v[i])**2;total+=w;if(!has)return;seen+=w;
+ if(u[i]&&u[j]){let a=cc[j];cc=cc.map(z=>z===a?cc[i]:z)}else if(u[i]||u[j])touched.add(u[i]?j:i);
+ s+=line(...p[i],...p[j],(u[i]||u[j])?green:'#b8c5ca',4)});
+ let comps=new Set(cc.filter((_,i)=>u[i])).size,missing=u.filter((z,i)=>!z&&!touched.has(i)).length,rank=6-comps-missing;
+ p.forEach(([x,y],i)=>s+=dot(x,y,23,u[i]?ink:touched.has(i)?green:hot)+txt(x,y+6,i,17,'white','middle'));
+ s+=line(440,112,440,426)+txt(480,134,'u   =   ('+u.join(',  ')+')',18)+txt(480,165,'v   =   ('+v.join(',  ')+')',18)+stat(480,229,rank+' / 5','independent wedges')+stat(725,229,E.size,'paid comparisons')+txt(480,304,'Measured area²    '+seen+'  /  '+total,19)+box(480,324,421,22,pale)+box(480,324,421*seen/total,22,green)+txt(480,410,rank===5?'Complete for every context':'Unresolved modes    '+(5-rank),23,rank===5?green:hot);
+ paint(0,'Which edges determine the whole wedge?',s,'Navy denotes active u.   Green denotes reached zero coordinates.   Orange marks an unseen coordinate.','Active components: '+comps+'. Unreached zero coordinates: '+missing+'. Kernel dimension in v: '+(6-rank)+'.')
+}
+function matrix(x,y,A,style,d=44){let s='';A.forEach((r,i)=>r.forEach((v,j)=>{let [c,t]=style(i,j,v);s+=box(x+j*d,y+i*d,d-3,d-3,c)+txt(x+j*d+d/2-1,y+i*d+d/2+4,v,16,t,'middle')}));return s}
+function pivot(){
+ let a=+$('start').value,u=[2,1,3,-1,2,1],v=[1,-2,1,2,3,0];if($('zero').checked)u[0]=v[0]=0;
+ let W=u.map((x,i)=>v.map((y,j)=>x*y-u[j]*v[i])),b=seq(6).reduce((x,y)=>Math.abs(W[a][y])>Math.abs(W[a][x])?y:x),p=W[a][b],ok=p!==0&&$('second').checked,read=(i,j)=>i===a||j===a||(ok&&(i===b||j===b));
+ let R=W.map((r,i)=>r.map((w,j)=>i===j||read(i,j)?w:ok?(W[a][i]*W[b][j]-W[a][j]*W[b][i])/p:'?'));
+ let s=txt(34,124,'Record and reconstruction',18)+txt(667,124,'Actual wedge',18)+matrix(34,145,R,(i,j,t)=>i===j?[mist,grey]:read(i,j)?[green,'white']:t==='?'?[pale,hot]:[cold,green])+matrix(667,145,W,(i,j,w)=>[i===j?mist:paper,ink]);
+ s+=stat(368,184,ok?'9 / 15':'5 / 15','paid entries')+stat(368,276,p?'w'+a+b+' = '+p:'Zero row','selected pivot')+txt(368,365,ok?'Exact recovery':p?'Second row pending':'No live witness',21,ok?green:hot);
+ paint(1,'Recovering an oriented plane from two rows',s,'Dark teal entries are observed.   Light teal entries are inferred.   Reversed entries use antisymmetry.',ok?'All 15 entries match the reference.':p?'Release the second star to complete the table.':'Row 0 vanished. Choose another starting row to restore access.')
+}
+let tick=0,mask=37;
+function step(t){tick=(tick+t+5)%5;states()}
+function states(){
+ let k=$('op').selectedIndex,ids=[[1,5],[0,1,2],seq(6),seq(6)][k],query=1+tick,valid=ids.includes(query),m=sum(ids.map(i=>1<<i)),s='';
+ $('bits').innerHTML='';seq(6).forEach(i=>{let b=document.createElement('button');b.textContent=(i?'Arm '+i:'Dot')+((mask>>i)&1?'  +':'  −');b.onclick=()=>{mask^=1<<i;states()};$('bits').appendChild(b)});
+ let target=t=>t>>query&1;
+ for(let i of seq(64)){let same=(i&m)===(mask&m),x=54+43*(i%8),y=129+42*(i>>3);
+ if(i===mask)s+=dot(x,y,17,ink);s+=dot(x,y,12,same?(target(i)===target(mask)?green:hot):mist);if(i===mask)s+=dot(x,y,4,paper)}
+ s+=txt(442,131,'Observed coordinates',16,grey)+txt(442,166,ids.map(i=>i?'A'+i:'Dot').join('    ·    '),21)+stat(442,234,2**ids.length+' / 64','distinct records')+stat(722,234,64/(2**ids.length),'worlds per record')+txt(442,312,'Future arm sequence',16,grey);
+ for(let i of seq(5)){let j=i+1;s+=box(442+i*96,331,82,46,j===query?ink:ids.includes(j)?cold:pale)+txt(483+i*96,360,'A'+j,17,j===query?'white':ink,'middle')}
+ s+=txt(442,425,'Arm '+query+(valid?' is forced':' is hidden'),23,valid?green:hot);
+ paint(2,$('op').value+'    /    '+tick+' forward calls',s,'White point marks the input.   Teal agrees on the requested arm.   Orange shares the record but disagrees.',valid?'The requested arm can be decoded from the original observation.':'A pair with the same record gives opposite answers at this stop.')
+}
+let swap=false;
+function fold(){
+ let a=[1,2,1,3],b=[2,1,3,+$('weight').value];if(swap)[a,b]=[b,a];
+ let A=a.map(x=>b.map(y=>x*y)),S=A.map((r,i)=>r.map((v,j)=>v+A[j][i])),W=A.map((r,i)=>r.map((v,j)=>v-A[j][i])),sg=$('reveal').checked,p=W[0][1],X=S.map((r,i)=>r.map((v,j)=>sg?(v+(S[0][j]*S[1][i]-S[0][i]*S[1][j])/p)/2:i===j?v/2:'?'));
+ let s=txt(36,128,'Ordered mass',19)+txt(367,128,'Folded mass',19)+txt(696,128,'Recovered mass',19)+matrix(36,153,A,(i,j)=>[i===0&&j===1?green:mist,i===0&&j===1?'white':ink],60)+matrix(367,153,S.map((r,i)=>r.map((v,j)=>i>j?'':i===j?v/2:v)),(i,j)=>[i>j?paper:cold,green],60)+matrix(696,153,X,(i,j,t)=>t==='?'?[pale,hot]:[cold,green],60);
+ s+=txt(36,423,'w01 = '+p,18)+txt(367,423,'Known magnitude = 3',18)+txt(696,423,sg?'Sign released':'Sign hidden',18,sg?green:hot);
+ paint(3,'Recovering the order of a product table',s,'The two factors may exchange roles without disturbing the middle table.   One sign selects the order.',sg?'One pivot sign recovers all 16 entries.':'Two ordered tables remain compatible with the fold.')
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([panels[active].querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[active]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('support').onchange=graph;['start','zero','second'].forEach(i=>$(i).onchange=pivot);$('op').onchange=states;$('weight').oninput=fold;$('reveal').onchange=fold;
+loadGraph(0);pivot();states();fold();show(0)
+</script></html>
