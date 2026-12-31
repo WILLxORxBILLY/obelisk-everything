@@ -805,6 +805,20 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 216.
 
 **Outcome.** Force. R1 and the constant are not further premises, once the thing asked about may turn others. Supplied: that it is done, and the order.
 
+### Run AG. What does computing cost?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 220.
+
+**Collision.** The register charges 1 for each product (F9, F11). Step 216 made the product an act. Do acts and products count alike?
+
+**Report.**
+1. *One comparing reads the sum of m products.* x against x turned by m pairs, all free turns. [Lean: `ManyProducts.inner`]
+2. *The register needs m products for that sum.* For m = 2 in Lean (`two_products`, no axioms); for every m by a short proof in the step.
+3. *Without copying x, two acts do it.* [Lean: `in_place`]
+4. *Each product is at most one act.* [Lean: `PaidStep.paid`]
+
+**Outcome.** Force: the two counts are not within any bound of each other. Which is Obelisk's cost stays a choice (D5: "No cost model has been written down yet").
+
 ---
 
 ## Where each earlier result stands
