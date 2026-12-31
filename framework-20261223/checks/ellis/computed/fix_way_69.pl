@@ -1,0 +1,2 @@
+# Turns WAY.md (02515926) into the next one: perl -0pi fix_way_69.pl WAY.md
+s{Corrected after the sixty-third run \(`SEAM\.md`\): sections 3, 4, 5 and 7\.}{Corrected after the sixty-third run (`SEAM.md`): sections 3, 4, 5 and 7. **Sections 1 to 4 are for nets in which the diagonals are links too.** In the cube net, where only the edges are links, there is no ring: any link can take in a pair, cubes are cut in thirds, and the cells do not get thinner (`THIRDS.md`, 69).};
