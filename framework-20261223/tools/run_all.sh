@@ -154,6 +154,9 @@ report "checks/ellis/computed/push_count.sh (strings that pass beads: the number
 out=$(awk -f "$FW/checks/ellis/computed/ends.awk" "$FW/checks/ellis/computed/families12" 2>&1); rc=$?
 [ "$out" = "$(cat "$FW/checks/ellis/computed/families12.ends.log")" ] || rc=1
 report "checks/ellis/computed/ends.awk on families12 (run 74: where the news goes)" $rc "$(echo "$out" | head -1)"
+out=$(awk -f "$FW/checks/ellis/computed/supply.awk" "$FW/checks/ellis/computed/long20" "$FW/checks/ellis/computed/families12" 2>&1); rc=$?
+[ "$out" = "$(cat "$FW/checks/ellis/computed/supply.log")" ] || rc=1
+report "checks/ellis/computed/supply.awk (run 74: the shape with long news supplied)" $rc "$(echo "$out" | sed -n 5p)"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)

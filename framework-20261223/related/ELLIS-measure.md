@@ -9,6 +9,7 @@
   - Not rerun: the slid cells (`families12_slid`, not sent), `long6` and `long20`.
 - My notes. `even_if_alike` gives "enough", not "needed", as the page says; it is the same as the Pusey session's step 278 (`even_iff`) and Ellis's own `all_alike`, seen from the law's end. "The process goes there by itself" (section 2) rests on step 162, which is in rounds and under "all of it"; read it under those hypotheses. (The session mended both in `fix_measure_2.pl`.)
 - Then `checks/ellis/computed/fix_measure_2.pl` (read first) was run here on `fcbb5a57…`; the page below is the result (`af59fad9…`), which matches.
+- Then `checks/ellis/computed/fix_measure_3.pl` (read first) was run here on `af59fad9…`; the page below is the result (`587571ac…`), which matches. It answers the Pusey session's find: `even_if_alike` asked for one end among all functions, and for a law that only moves weight that end is zero. Now it is asked within a set of measures the moves keep (total 1). `checks/EllisMeasure.lean` was replaced by the session's new version (`202c10d4…`, rebuilt here from the block it sent, which matches) and compiles: exit 0, 13 named theorems (`even_share`, `without_total`, `can_be_had`, `undone_never_forgets` added), standard axioms only. `supply.awk` adds new acts from long news. `long20` was rebuilt here with `source.lean` (seeds 3 and 4, 30 waves each, 20 links), and the output (`supply.log`) is as the session gave: out of place 0.485, 0.075, 0.013, 0.002, 0.001 after 1 to 5 cuts, and the amount falls by 0.511 at each cut.
 
 # What gives the measure?
 
@@ -24,7 +25,7 @@ Sections 1 and 2 are about the bare register. Sections 3 to 5 are about the adde
 
 ## The answer
 
-1. **The even measure is forced when two things hold:** the law has one end for all starts, and it can not tell the things apart. [Lean: `even_if_alike`] If one of the two fails, nothing forces it, and to take it is a choice.
+1. **The even measure is forced when two things hold:** for a given total, only one measure stays in place under the law, and the law can not tell the things apart. [Lean: `even_if_alike`, `even_share`] If one of the two fails, nothing forces it, and to take it is a choice.
 2. **Things in the register: every measure that turns keep counts them alike.** And both hold if the acts go in rounds and all that can meet does meet, which is a hypothesis. Then the process goes there by itself, but for one pair and its copies. [Chain: 162]
 3. **Bodies: there are kinds, and the kind is the table** of who is other to whom among the parts. [Program; Lean: `table_kept`, `pairs_alike`] Within a kind all count alike. How much one kind counts beside another, no turn says.
 4. **Space: only the content passes through a cut.** [Lean: `content_only`] The plain count of places does not.
@@ -35,13 +36,17 @@ Sections 1 and 2 are about the bare register. Sections 3 to 5 are about the adde
 
 ## 1. One statement for all
 
-Let a law take each measure to a new one, step by step. Say that only one measure stays in place. And say the law can not tell the things apart: any of them can be moved to any other, and the law does not see it. **Then the measure that stays is even.** [Lean: `even_if_alike`]
+Let a law take each measure to a new one with the same total, step by step. Say that only one measure with that total stays in place. And say the law can not tell the things apart: any of them can be moved to any other, and the law does not see it. **Then the measure that stays is even.** [Lean: `even_if_alike`] With total 1 on n things each counts 1 / n. [Lean: `even_share`] And there are laws like that. [Lean: `can_be_had`]
+
+(**Corrected.** The total was not named at first. The Pusey session found the hole: a law that only moves weight takes nothing to nothing. So if one asks for one end among all measures, that end is nothing at all, and the theorem says only that zero is even. [Lean: `without_total`])
 
 Why: move the names. The law has the same one end. So the end is the same after the move, and each thing counts like each other.
 
 So "even" needs no belief in even chances. It needs a law with one end, and things that are alike to it. Where they are not alike, one end is still possible, but it is not even. That is what happens with the news.
 
 If the law shrinks differences, there can be only one end, and each start is forgotten: after n steps two starts differ by rⁿ at most. [Lean: `forgets`]
+
+**And acts that can be undone never forget.** If one such act is done again and again on finitely many states, and the weights come ever nearer to some measure, they were that measure from the start. [Lean: `undone_never_forgets`; the Pusey session's result, proved again here] So where all can be undone, an even weight is there from the start or never. To get there, something must be made, or lost, or left out of sight. (To pick the act by chance and not to look which one it was is to leave something out of sight.) In section 2 things are made. In section 4 all can be undone, and nothing is forgotten. In section 5 places are made.
 
 ## 2. The register: things and bodies
 
@@ -79,13 +84,15 @@ Between two cuts each wave keeps its acts. So every function of the acts of each
 
 ## 5. News: cuts do
 
-At a cut waves make new waves. With the least gap each short wave makes half as many new ones in its life (`SHORTS.md`). So the law shrinks, and by section 1 there is one end. Does it get there, and what is it? I took the family table of run 73, with 480 waves in twelve classes from long to short. [Program: `ends.awk`]
+At a cut waves make new waves. With the least gap each short wave makes half as many new ones in its life (`SHORTS.md`). So the amount goes down by half at each cut, and its end is nothing. What can have an end is the **shape**: which part of all acts sits in which class, with total 1. Does it have one, and what is it? I took the family table of run 73, with 480 waves in twelve classes from long to short. [Program: `ends.awk`]
 
 **Each start goes to the same spread.** I put all acts into one class at first, six times, each time another class:
 
 | | After 1 cut | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Part that is out of place, at most | 0.49 | 0.12 | 0.03 | 0.006 | 0.002 |
+
+That is without new acts from the long news. With them it is the same: long news gives 27 times less at each cut, since it is three times as long. So the short news soon lives by itself. From long news alone, 20 links long at first, the shape is out of place by 0.49, 0.08, 0.01 and 0.002 after 1 to 4 cuts. [Program: `supply.awk`]
 
 **And that spread is none of the convenient ones.**
 
@@ -134,7 +141,7 @@ Nothing new. **What is bought:** two measures that need no choice (things and co
 
 ## 11. How it was checked
 
-- `Measure.lean`: 9 theorems, Lean 4.15.0 with Mathlib. No gaps, only the standard axioms.
+- `Measure.lean`: 13 theorems, Lean 4.15.0 with Mathlib. No gaps, only the standard axioms.
 - One `.obl` file, 4 judgments, all satisfied. A planted false copy was rejected. It ran on the stand-in core.
 - `kinds.lean`: all bodies in the table, one by one.
 - `ends.awk` on four files of run 73 (`families12` is its `fine`; `acts1`, `undo1`, `gap10`), and on new waves with other cells (`families12_slid`). The growths are those of run 73: 0.51, 2.98, 5.57, 0.50.
@@ -145,6 +152,7 @@ Nothing new. **What is bought:** two measures that need no choice (things and co
 | `K1_kind.obl` | A body turned as one keeps its table, and turned in a part it does not |
 | `kinds.lean` | Classes of bodies beside their tables |
 | `ends.awk` | Where the starts go, beside even and heat |
+| `supply.awk` | The same with new acts from the long news |
 | `source.lean` | `steps.lean` of run 73, with waves of a given length |
 | `families12`, `families12_slid`, `long6`, `long20` | The runs |
 | `gen.sh` | Writes K1 |
