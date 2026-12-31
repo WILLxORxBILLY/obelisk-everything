@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who supplied the product? | Obelisk</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f6f1;--card:#fff;--ink:#142e46;--dim:#506574;--rule:#d4e0e2;--accent:#00695b;--hot:#ae422a;--tint:#e2efea;--blue:#215aae}
+@media(prefers-color-scheme:dark){:root{--paper:#101e2b;--card:#192b3b;--ink:#f3f3ed;--dim:#bbced8;--rule:#394e62;--accent:#76debd;--hot:#ff9e86;--tint:#173f40;--blue:#94bdfa}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);max-width:1120px;margin:auto;padding:24px;font:15px/1.48 system-ui,sans-serif}h1,h2{font:normal clamp(31px,4.6vw,54px)/1.14 Georgia,serif;margin:24px 0 12px}h2{font-size:25px;margin:0 0 12px}header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}header,footer{justify-content:space-between;border-bottom:1px solid var(--rule);padding:10px 0}header,b,.tag,a{color:var(--accent)}header,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px}small,footer,p{color:var(--dim)}nav,.grid,.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}nav{grid-template-columns:repeat(4,1fr);margin:24px 0 16px}section{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px;min-width:0}button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:9px 12px;max-width:100%;cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}nav button[aria-pressed=true],button.on{background:var(--ink);color:var(--card)}input{accent-color:var(--accent);max-width:100%}input[type=range]{min-width:0;flex:1}svg{width:100%;display:block}strong{font-weight:650}.number{font:bold 26px/1.4 ui-monospace,monospace;display:block}.note{background:var(--tint);padding:14px;border-radius:8px;margin:15px 0}.hot{color:var(--hot)}.tag{margin-bottom:8px}.rail{height:9px;margin:4px 0 12px;background:var(--rule);border-radius:4px}.rail div{height:100%;background:var(--accent);border-radius:4px}.line{padding:7px 0;display:flex;justify-content:space-between;gap:8px}.bits{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:300px;margin:14px auto}.bits i{aspect-ratio:1;background:var(--rule);border-radius:2px}.bits i.err{background:var(--hot)}.mono{font-family:monospace;overflow-wrap:anywhere}footer{border-top:1px solid var(--rule);border-bottom:none;margin-top:24px;font-size:13px}label{font-weight:600}.grid>section{align-self:stretch}.stage{margin:5px 0;display:flex;gap:6px;flex-wrap:wrap}.stage button{font-size:13px}.cell{padding:7px 10px;background:var(--tint);border:1px solid var(--accent);text-align:center;border-radius:4px}button,select{font-size:14px}.wrap{grid-column:1/-1}.example{padding:12px;margin-top:16px;border-left:3px solid var(--blue);background:var(--paper)}
+@media(max-width:720px){nav{grid-template-columns:1fr 1fr;gap:7px}.grid{grid-template-columns:1fr}body{padding:12px}section{padding:14px}nav button{padding:9px 2px}.row{gap:9px}.twocol{gap:8px}}
+</style>
+<header><span>OBELISK &nbsp; / &nbsp; ACQUISITION</span><span>OFFLINE RESEARCH ATLAS</span></header>
+<h1>Who supplied the product?</h1>
+<p>Explore how a product can be recovered under noise and still leave its physical source undecided.</p>
+<nav aria-label="Experiments"></nav><main id="view"></main>
+<footer><span>Exact binary arithmetic · Geometry illustrates the public chart</span><a href="README.md">Proof and replay</a></footer>
+<script>
+const D=@@DATA@@, el=id=>document.getElementById(id), v=el('view'),range=n=>Array.from({length:n},(_,i)=>i),axes=range(8).map(i=>1<<i)
+function dot(x,y){let t=x&y,p=0;while(t){t&=t-1;p^=1}return p}
+function product(F,x,y){return F.reduce((s,a)=>s^((dot(a,x)&dot(a,y))?a:0),0)}
+function chart(F,x,y){
+const V=range(8).map(i=>[38+(i&1)*116+(i>>2)*65,91+((i>>1)&1)*103-(i>>2)*60])
+const B=a=>axes.reduce((p,b,i)=>p^((a&b)?(1<<(i^1))^(1<<(i^2))^(1<<(i^4)):0),0)
+let paths='',nodes='',e=0
+V.forEach(([a,b],i)=>{V.slice(i+1).forEach(([c,d],j)=>{if(dot(B(F[i]),F[i+j+1])){e++;paths+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="var(--dim)" opacity=".64" stroke-width="1.45"/>'}})
+let on=dot(F[i],x)&dot(F[i],y)
+nodes+='<circle cx="'+a+'" cy="'+b+'" r="17" fill="var(--'+(on?'accent':'card')+')" stroke="var(--accent)" stroke-width="1.5"/><text text-anchor="middle" x="'+a+'" y="'+(b+4)+'" font-size="12" fill="var(--'+(on?'card':'ink')+')">'+F[i]+'</text>'})
+return '<svg viewBox="0 0 265 220" aria-label="Contact diagram">'+paths+nodes+'</svg><small>'+e+' contacts · value '+product(F,x,y)+'</small>'}
+const title=(n,t)=>'<div class="tag">'+n+'</div><h2>'+t+'</h2>'
+const line=(s,t)=>'<div class="line"><span>'+s+'</span><b>'+t+'</b></div>'
+const slider=(id,name,n,max,min=0)=>'<div class="row"><label for="'+id+'">'+name+'</label><input type="range" id="'+id+'" value="'+n+'" min="'+min+'" max="'+max+'"><b id="'+id+'V">'+n+'</b></div>'
+function motion(){
+v.innerHTML='<div class="grid"><section>'+title('01   /   COMMITMENT','Choose the operands')+slider('x','Selector x',44,255)+slider('y','Input y',22,255)+'<div class="row"><button id="w">Next essential pair</button><button id="single">Whole slice test</button></div><div id="res"></div></section><section>'+title('CURRENT SHOT','Same output, different frame')+'<div class="twocol"><div id="cube"></div><div id="rival"></div></div><p>Filled circles are the contributing profiles. Edges are physical comparison values in the declared bank. Positions only help compare graphs.</p><div id="leg"></div></section></div>'
+let k=0
+function update(){let x=+el('x').value,y=+el('y').value,z=x&y
+el('xV').textContent=x;el('yV').textContent=y
+let H=D.drift.frames.map((f,i)=>product(f,x,y)==z?i:-1).filter(i=>i>=0)
+let a=Math.min(x,x^255),b=Math.min(y,y^255);if(a<b)[a,b]=[b,a]
+let n=a==b?175:D.drift.counts[a*(a-1)/2+b],m=D.drift.early[x]
+el('res').innerHTML='<div class="note">Reference product <span class="number">'+z+'</span></div>'+line('Rivals matching this pair',n+' of 175')+line('Rivals matching all y',m+' of 175')+line('Available in the minimum menu',H.length+' of 40')+'<div class="example">'+(m?'A different frame can also reproduce the entire slice.':'All 175 alternatives can be excluded if the frame commits before y and one can test the entire slice.')+'</div>'
+el('cube').innerHTML='<b>Reference</b>'+chart(axes,x,y)
+el('rival').innerHTML='<b>Rival '+(H[0]+1)+'</b>'+chart(D.drift.frames[H[0]],x,y)
+el('leg').innerHTML='The 37 individually forced frames leave 54 pairs. Each remaining frame covers at most 18. Three suffice.'
+return [H,n,m]}
+el('x').oninput=el('y').oninput=update
+el('w').onclick=()=>{k=(k+1)%40;[el('x').value,el('y').value]=D.drift.tests[k];update()}
+el('single').onclick=()=>{el('x').value=60;el('y').value=1;update()}
+window.showPair=update;update()}
+function noise(){
+let trial=D.native[0],H=trial.batches[1].flips
+v.innerHTML='<div class="grid"><section>'+title('02   /   INTERPRETER TRACE','A corrupted but valid split')+'<p>40 of 144 replies were replaced by the answers of the public axes. The resulting word decodes cleanly to a wrong partition.</p><div class="bits">'+range(144).map(i=>'<i class="'+(H.includes(i)?'err':'')+'" title="Position '+i+'"></i>').join('')+'</div><small>Red marks a changed read. One more bit changed at receipt.</small></section><section>'+title('ADAPTIVE WALK','Follow the checks')+'<div id="st" class="stage"></div><div id="show"></div></section></div>'
+function show(i){let a=trial.trace[i];el('st').innerHTML=trial.trace.map((t,j)=>'<button class="'+(j==i?'on':'')+'" data-step="'+j+'">'+(j+1)+'</button>').join('')
+el('show').innerHTML='<p>Cell dimensions on entry</p><div class="row">'+a.cells.map(c=>'<div class="cell" style="flex:'+c+'">'+c+'</div>').join('')+'</div><div class="note"><b>'+['Wrong partition accepted locally','Rollback','Fresh selector','Refine','Refine','Check without splitting','Frame certified'][i]+'</b><br>'+['A 3 + 3 split enters the stack.','The fresh projection check rejects the corrupted prefix.','The first clean split has dimensions 1 and 5.','Subsequent questions depend on the observed cells.','The largest cell now falls below the terminal cap.','The weight grows before final decoding.','Both encoded grids match the candidate within the global budget.'][i]+'</div>'+line('Cumulative weight',a.clock)+line('Total scalar reads',27660)+line('Total native turns',6000)+'<div class="mono">'+(i==6?'Output   7  11  13  14  16  32':'No installation yet')+'</div>'
+el('st').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.step))}
+show(1)}
+function excess(){
+v.innerHTML='<div class="grid"><section>'+title('03   /   SIX-SITE BANK','Cap the excess channels')+slider('ex','Extra pairs',1,4)+'<div id="law"></div></section><section>'+title('ACTIVE RECEIPTS','Inspect a current call')+'<select id="call" aria-label="Current call">'+['Code 800, four missing','Two redundant copies delivered','Both redundant copies missing','Product omitted after contacts','Honest frame change'].map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')+'</select><div id="live"></div></section></div>'
+function price(){let i=+el('ex').value,p=D.excess.cost[i];el('exV').textContent=i+' = '+i*2+' channels'
+el('law').innerHTML=line('Possible products',p.n)+line('Decide validity',p.trees.valid[0])+line('Frame or refusal',p.trees.identify[0])+line('Identify the tensor',p.trees.know[0])+line('Residual verdicts',p.residual[2].length)+'<div class="example">Fixed physical triples for validity<br><b>'+ (p.panel.map(t=>'('+t.join(', ')+')').join(' · ')||'None required')+'</b></div><p>All direct costs count positive scalar replies. No prior basis checks are supplied.</p>'}
+function live(){let i=+el('call').value,o=D.active.runs[32+i];el('live').innerHTML='<div class="note mono">Profiles &nbsp; '+o.W.join(' · ')+'</div>'+line('Unit result',o.unit+' / 63')+line('Arrival tags',o.tag.toString(2).padStart(o.W.length,'0'))+line('Effective use on delivered data',o.used?'Pass':'Fail')+'<div class="example">'+['Loss in the two-dimensional kernel hides from the unit read.','Both copies arrived. Their cubic terms cancel.','Every numerical product is unchanged. The two missing tags still identify a loss.','A correct receipt does not establish that the later product was delivered.','The fresh contacts pass. The installation has changed since the earlier reference.'][i]+'</div>'}
+el('ex').oninput=price;el('call').onchange=live;price();live()}
+function costs(){
+v.innerHTML='<div class="grid"><section>'+title('04   /   EXACT RECURRENCES','Noiseless scalar cost')+slider('r','Rank',40,64,4)+'<div id="num"></div></section><section>'+title('VERSION CHECK','What the promise buys')+'<div id="claim"></div><p>A recovered frame needs a separate source check. A stable calibrated tensor without the frame promise has many more degrees of freedom.</p></section></div>'
+function update(){let r=+el('r').value,m=D.decoder.points[r-4];el('rV').textContent=r
+el('num').innerHTML=['Information floor','Two-image mean','OBL deterministic cap','Pinned mean'].map((a,i)=>{let b=m[['floor','fast','a2','peer'][i]];return line(a,b.toFixed(2))+'<div class="rail"><div style="width:'+100*b/m.peer+'%;background:var(--'+['dim','accent','blue','hot'][i]+')"></div></div>'}).join('')
+el('claim').innerHTML='<div class="note">Exact scalar price of identification with refusal on the full calibrated class<span class="number">'+(r-1)*(r-2)*(r-3)/6+'</span></div>'+line('Two-image worst-case cap',r*(r-1)*(r-2)/6)+line('Terminal grid side',2**Math.ceil(Math.log2(r)/2))+'<small>Expected counts are over selector choices for each fixed promised frame.</small>'}
+el('r').oninput=update;update()}
+function go(i){document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));[motion,noise,excess,costs][i]()}
+document.querySelector('nav').innerHTML=['01  Moving frame','02  Global noise','03  Excess & tags','04  Query prices'].map((s,i)=>'<button onclick="go('+i+')">'+s+'</button>').join('');go(0)
+</script></html>
