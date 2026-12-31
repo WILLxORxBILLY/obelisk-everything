@@ -1,7 +1,7 @@
 """Two scalar comparisons with the minimum worst-case effective contacts."""
 from device import *
-def small(u,k,j):
-    order=masks(k);s=order[j]
+def small(u,k,j,ordered=False):
+    order=masks(k);s=order[j if j<len(order) else 0]
     n=Native(cells(u)+[('job',j)]);n.identity()
     b=[n.tap(f'p{i}','job') for i in range((len(order)-1).bit_length())]
     req=[n.pick(b,['a'+str(a[i]) for a in order+[order[0]]*((1<<len(b))-len(order))]) for i in range(k)]
@@ -15,6 +15,7 @@ def small(u,k,j):
         valid=n.mul(valid,n.do('covers','[0,0,0,0]',n.xor(expected,actual)))
     n.cut('binding')
     lo=n.xor('p0','p1');allpins=n.xor(lo,'p2','p3')
+    if k==2:allpins=n.mux(valid,"nilp",allpins)
     backs=[];hits=[]
     def act(port,x):
         mid=n.do('braid',port,x)
@@ -24,12 +25,26 @@ def small(u,k,j):
         backs.append(n.xor(n.do('read',back,'0'),x))
         hits.append(hit)
         return d
-    agg=n.xor(*(act(a,allpins) for a in req))
+    changes=[act(a,allpins) for a in req]
+    if ordered:
+        assert k>=2
+        # One dedicated lead from the least numbered selected socket.
+        frame=n.tap('p3',csv([changes[0]]))
+        for h in hits:valid=n.mul(valid,h)
+        n.new(csv([frame,valid]+hits),'read sealed')
+        n.cut('delivered')
+        # Counterfactual test lead after delivery, from the last instead.
+        swapped=n.tap('p3',csv([changes[-1]]))
+        n.audit([frame,valid,*hits,swapped],[u,1,*([1]*k),u^int(3 in s)])
+        for w in backs:
+            n.audit([n.tap(f'{q}{i}',csv([w])) for q in 'ap' for i in range(4)],[0]*8)
+        return n
+    agg=n.xor(*changes)
     first=n.tap(lo,csv([agg]))
     n.cut('first')
     if k==2:
         fresh=n.mux(first,n.xor('p0','p2'),lo)
-        diff=act(req[0],fresh)
+        diff=act(req[0],n.mux(valid,"nilp",fresh))
         out=n.tap(csv([n.mux(first,'p1','p2')]),csv([diff]))
     else:
         out=n.tap(csv([n.mux(first,'p0','p2')]),csv([agg]))
@@ -37,7 +52,8 @@ def small(u,k,j):
     for h in hits:valid=n.mul(valid,h)
     n.new(csv([first,out,frame,valid]+hits),'read sealed')
     n.cut('delivered')
-    n.audit([first,out,frame,valid]+hits,[sum(i<2 for i in s)%2,u^int(k==3),u,1]+[1]*len(hits))
+    if j>=len(order):n.audit([first,out,frame,valid]+hits,[0]*(4+len(hits)))
+    else:n.audit([first,out,frame,valid]+hits,[sum(i<2 for i in s)%2,u^int(k==3),u,int(j<len(order))]+[1]*len(hits))
     for w in backs:
         n.audit([n.tap(f'{q}{i}',csv([w])) for q in 'ap' for i in range(4)],[0]*8)
     return n

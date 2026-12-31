@@ -53,7 +53,7 @@ def cost(row,cut):
         assert key not in typ
         typ[key]=signature(z);total+=typ[key][1]
         assign.append(key)
-    saved=['sealed'] if row['name'].startswith('Min') else ['packet','changed','advance','accepted']
+    saved=['sealed'] if row['name'].startswith(('Min','Wire')) else ['packet','changed','advance','accepted']
     # Include installed inputs separately. No extra snapshots after a release.
     for s in saved:last[s]=n
     drops=Counter()
@@ -66,7 +66,7 @@ def cost(row,cut):
     print(row['name'],cut,'binding count',n,'sum of result bits',total,'peak bits',high,'kept',live,'model bits',ns*ns,'assignment bytes',len('\n'.join(lines))+1)
 def main():
     allrows={}
-    for ix in ['minimal','native','feedback','controls','rack']:
+    for ix in ['minimal','native','feedback','controls','rack','ordered']:
         for s in (root/'evidence'/(ix+'.jsonl')).read_text().splitlines():
             row=json.loads(s);key=row['name']
             assert key not in allrows
@@ -81,6 +81,11 @@ def main():
             section=[r for a,r in allrows.items() if re.fullmatch(prefix+'[EU][1234]{'+str(k)+'}',a)]
             assert len({r['body'] for r in section})==1
         cost(allrows['MinE'+'123'[:k]],'delivered')
+    for k in [2,3]:
+        wires=[r for a,r in allrows.items() if re.fullmatch('Wire[EU][1234]{'+str(k)+'}',a)]
+        assert len({r['body'] for r in wires})==1
+        cost(wires[0],'delivered')
+    assert {v['body'] for a,v in allrows.items() if a.startswith('Pad')}=={allrows['MinE12']['body']}
     assert len({allrows[key]['body'] for key in ['Go','Quiet','Reply','OtherFrame','Opposite','Refused','Far']})==1
     assert allrows['Halt']['body']==allrows['Stop']['cuts']['return'][2]==allrows['Go']['cuts']['return'][2]
     for cut in ['delivered','discharge']:cost(allrows['Go'],cut)

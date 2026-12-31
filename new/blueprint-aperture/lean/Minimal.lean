@@ -41,4 +41,9 @@ theorem carry : ∀ a b c : Bool,
 #print axioms transmit
 #print axioms returned
 #print axioms carry
+
+theorem ordered_lead : ∀ m : Mask, 2 ≤ size m →
+    B 128 (delta (firstSite E m) 240) = false ∧
+    B 128 (delta (firstSite U m) 240) = true := by decide +kernel
+#print axioms ordered_lead
 end Aperture

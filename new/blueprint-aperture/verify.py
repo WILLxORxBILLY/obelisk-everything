@@ -41,7 +41,7 @@ def main(d,args):
         check(out,'evidence/'+name+'.log')
         print(out.decode().strip())
     check(call('bash','lean/verify.sh'),'lean/axioms.txt')
-    print('All six Lean modules and 34 theorem dependency lines matched.')
+    print('All six Lean modules and 35 theorem dependency lines matched.')
     out=py('audit/verify.py',exe)
     if exe!='-':check(out,'audit/checks.log')
     print(out.decode().strip().splitlines()[-1])
@@ -49,12 +49,12 @@ def main(d,args):
     check(out,'evidence/ledger.log')
     print(out.decode().strip())
     print(py('visual/check.py',*(['--browser'] if args.browser else [])).decode().strip())
-    for program,log in [('device','native'),('minimal','minimal'),('feedback','feedback'),('controls','controls'),('monitor','rack')]:
+    for program,log in [('device','native'),('minimal','minimal'),('feedback','feedback'),('controls','controls'),('monitor','rack'),('ordered','ordered')]:
         result=py(program+'.py',exe)
         check(result,'evidence/'+log+'.jsonl')
         print(program,len(result.splitlines()),'records matched')
     if exe=='-':print('Regenerated sources and expected records. Historical interpreter omitted.')
-    else:print('Archived interpreter passed. 82 runs with 263 separate judgment inversions plus five refusals.')
+    else:print('Archived interpreter passed. 106 runs with 287 separate judgment inversions plus five refusals.')
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()

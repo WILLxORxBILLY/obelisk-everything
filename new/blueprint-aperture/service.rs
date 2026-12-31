@@ -132,6 +132,12 @@ fn frames() {
                 assert_eq!(frame, u);
                 assert_eq!(cost, if k == 2 { 3 } else { k });
                 let first = b(48, delta(u, m, 240)) as usize;
+                if k >= 2 {
+                    let low = m.trailing_zeros() as usize;
+                    let high = 7 - m.leading_zeros() as usize;
+                    assert_eq!(b(128, unit.fire(low, 240).delta), u);
+                    assert_eq!(b(128, unit.fire(high, 240).delta), u ^ u8::from(high == 3));
+                }
                 if k == 2 {
                     let launch = [80, 48][first];
                     assert_eq!(delta(u, m, launch), actor(u, m.trailing_zeros() as usize));

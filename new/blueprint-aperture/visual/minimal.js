@@ -58,5 +58,7 @@ function liveMin(){
     metrics([['Frame bit',second?a.u:'—',second],['Full audit',a.native.scored+' / '+a.native.scored]])+'</article>';
  }).join(''));
  note('minOutcome',!second?'The first bit is identical on both frames. Inspect the second reading to see which frame acted.':k===2?'Both first returns are '+e.d+'. The extra turn yields the contribution of site '+left+'. The second reading now distinguishes E from U.':'Two readings, one launch per site. Every site moves on 240. Its in-flight comparison survives restoration.',second?'good':'');
+ put('wireCost',k===1?'A lone site can be anywhere. The lead gives no positional promise.':
+  table(['Lead','Site','E at 128','U at 128','Hits','Releases'],[left,ids(S).at(-1)].map((i,j)=>[j?'Last instead':'Least selected',i,...['E','U'].map(f=>read(f,1<<(i-1),240,128)),k,i===4?'Inverted':'Frame']),0));
  put('minProof',table(['Hit cap','Possible first tests','Legal adaptive trees'],frontier.map(({first,allTrees},i)=>[i+2,first+' of 256',allTrees]),1));
 }
