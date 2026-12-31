@@ -35,3 +35,10 @@ for _ in range(100000):
     if a[0]<=b[0] and a[1]<=b[1] and c[0]<=d[0] and c[1]<=d[1]: assert (all(c[l]<=a[l] and b[l]<=d[l] for l in (0,1)))==(before(c,a) and before(b,d)); same+=1
 print('two directions, drawn pairs of straight things:',same,'; "lies in" by the net and by the light of one space and one time never differ')
 print('three directions: of all directions the corner of the net takes %.4f; the round cone through its edges %.4f, the round one inside it %.4f'%(1/8,(1-1/sqrt(3))/2,(1-sqrt(2/3))/2))
+# a reader who only counts (the Ellis session): of all pairs of meanings that can stand between two, how many are in order, one in the other? Two directions give four gaps. Nature's space-time has four numbers too.
+def share(draw,order,n=200000): c=0; return sum(order(*q) or order(q[1],q[0]) for q in ((draw(),draw()) for _ in range(n)))/n
+def diamond():      # evenly in the causal diamond of two moments, one time and three directions of space
+    while True:
+        t,x,y,z=[random.uniform(-1,1) for _ in range(4)]
+        if (x*x+y*y+z*z)**.5<=1-abs(t): return t,x,y,z
+print('share of pairs in order: four gaps %.3f (1/8 = 0.125); one time and three directions of space %.3f (1/10)'%(share(lambda:[random.random() for _ in range(4)],lambda a,b:all(u<=v for u,v in zip(a,b))),share(diamond,lambda a,b:b[0]-a[0]>=sum((u-v)**2 for u,v in zip(a[1:],b[1:]))**.5)))
