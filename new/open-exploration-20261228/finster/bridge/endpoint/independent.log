@@ -1,0 +1,136 @@
+Pinned upper kernel and 89/100 directed endpoints checked.
+pinned JSON 3ae8b9b4d034a4c3d174c65d71a193d951b7bd9bf43351764cf707252391144d
+UU PSD rank 84
+WW PSD rank 20
+UV joint PSD rank 84
+YY PSD rank 300
+ZZ PSD rank 265
+word spectra improved slack: 58 Bernstein coefficients > 1/36, 6 contact zeros
+short rational bound: 58 Bernstein coefficients >= 1/2, 6 contact zeros
+three exact values times 64 = 50, 2, 2 and first-order contact
+scalar reserve 1/1000000
+level   0 dimension  65 rank  64 endpoint PD x 2
+level  15 dimension 100 rank 100 endpoint PD x 2
+level  20 dimension  28 rank  27 endpoint PD x 2
+level  84 dimension  50 rank  50 endpoint PD x 2
+level 265 dimension  22 rank  22 endpoint PD x 2
+level 300 dimension  22 rank  22 endpoint PD x 2
+P2 > 0.9951171875
+R lower [0.075963504993491423887135001686701432297625009586396236108 +/- 7.59e-58]
+same tail [6.52441350312649067767903131476374405700437244431266165e-5 +/- 6.74e-59] l1 [16.97760927955010313429727303522931334650530427993138 +/- 3.55e-51]
+other tail [8.972058585820692661405459209948022554240357373528552e-5 +/- 6.11e-57] l1 [0.805986198172351389279480869267594041211456506549117 +/- 7.34e-52]
+opp tail [0.00010369811476073944600401500718211111100395304111459842 +/- 5.25e-57] l1 [3.06511205662875046245448656668535296410544453308358 +/- 2.59e-51]
+both slope strips and sign conditions passed 1 boxes
+1 [0.01671986173039139, 0.04465993154858529, 0.06259174850813647, 0.02614326778224204]
+-1 [0.0431898601551691, 0.15227741081912194, 0.36131026290457896, 0.7533797721703596]
+same cells 29155 accepted 14442 worst upper -0x1.00fe9bf2038p-17
+opp cells 60905 accepted 24695 worst upper -0x1.056f3e498bcp-17
+other cells 19775 accepted 7615 worst upper -0x1.06aa04c16358p-17
+pinned JSON 2f2ff5fe7f961cac7a8eb1fc236d6699f74022caa52633c01ecab0a3c79e7f28
+UU PSD rank 84
+WW PSD rank 20
+UV joint PSD rank 84
+YY PSD rank 300
+ZZ PSD rank 265
+word spectra slack: 58 Bernstein coefficients > 1/1000000, 6 contact zeros
+short rational bound: 58 Bernstein coefficients >= 1/2, 6 contact zeros
+three exact values times 64 = 1304/25, 56/25, 56/25 and first-order contact
+scalar reserve 1/1000000
+level   0 dimension  65 rank  64 endpoint PD x 2
+level  15 dimension 100 rank 100 endpoint PD x 2
+level  20 dimension  28 rank  27 endpoint PD x 2
+level  84 dimension  50 rank  50 endpoint PD x 2
+level 265 dimension  22 rank  22 endpoint PD x 2
+level 300 dimension  22 rank  22 endpoint PD x 2
+P2 > 1.0361328125
+R lower [0.07240942098418479066675432454285506796234647381608024370 +/- 1.77e-57]
+same tail [6.78139301144818524336183797292794664961660794548200233e-5 +/- 2.83e-59] l1 [15.390145722606985791033775030479023430152664106708908 +/- 9.69e-52]
+other tail [8.985922041297597855734553821295002903529407747090227e-5 +/- 4.35e-57] l1 [1.122580655605043435430026236228094329600308455961046 +/- 6.09e-52]
+opp tail [0.00010103850635223589093276265918764586308053983516377684 +/- 4.63e-57] l1 [2.321266597062658193733995331851487610249755149449641 +/- 5.68e-52]
+refine 1 4
+both slope strips and sign conditions passed 36 boxes
+1 [0.01569342129306659, 0.041945299939010354, 0.05864821715682211, 0.024627182912757378]
+-1 [0.040628297959062414, 0.14270332748618172, 0.33839780620411697, 0.7059480282722893]
+same cells 21613 accepted 10684 worst upper -0x1.14c59b2a4p-17
+opp cells 16501 accepted 6658 worst upper -0x1.2672559d8bep-17
+other cells 11643 accepted 4923 worst upper -0x1.1b733a91fe8p-17
+initial boxes 800 pairs 320400
+s 31/32 Z 7932984984338431/2305843009213693952 r 4362862144919033/18014398509481984 quartic -41691156332670386534148123881252406771377609693/105312291668557186697918027683670432318895095400549111254310977536
+bracket 7368219147599501714843635186367/30423614405477505635920876929024 1228036524599916952473939197733/5070602400912917605986812821504
+s 1/2 Z 9007199254740987/36893488147419103232 r 2251799834110723/18014398509481984 quartic -1579743962041286041550479229785067831240004365/105312291668557186697918027683670432318895095400549111254310977536
+bracket 79228163276332946991918529883/633825300114114700748351602688 118842244914499420487877794825/950737950171172051122527404032
+grid identical ['-fno-fast-math', '-ffp-contract=off']
+root 31/32 estimate 4362862144919033/18014398509481984 sign -1
+root 1/2 estimate 2251799834110723/18014398509481984 sign -1
+fewest ulps, then least denominator (1, Fraction(31, 32), Fraction(4362862144919033, 18014398509481984), Fraction(7932984984338431, 2305843009213693952))
+coarsest s then fewest ulps (5, Fraction(1, 2), Fraction(2251799834110723, 18014398509481984), Fraction(9007199254740987, 36893488147419103232))
+failing upper enclosures with estimate strictly above s/4 527 of 4080
+7_constraint.obl 22 passed and individually reversed
+8_sixteen.obl 15 passed and individually reversed
+9_prices.obl 6 passed and individually reversed
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+eleven/Worst
+Test.lean:19:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Test.lean:71:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Test.lean:137:68: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FinsterWorst.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.swap_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.grows_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.falls_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.grows_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.free_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.free_x_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.root_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.slice_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.case_a_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.case_a_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterWorst.case_a_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+thirteen/Limit
+'FinsterLimit.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterLimit.one_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterLimit.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterLimit.rule_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterLimit.two_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterLimit.away'' depends on axioms: [propext, Classical.choice, Quot.sound]
+thirteen/Slab
+'FinsterSlab.slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterSlab.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+thirteen/Big
+Test.lean:31:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'FinsterBig.best_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBig.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBig.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+twelve/Bound
+'FinsterBound.eleventh_against_plus' depends on axioms: [propext, Quot.sound]
+'FinsterBound.eleventh_against_minus' depends on axioms: [propext]
+'FinsterBound.eleventh_itself' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBound.shrunk_beats_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBound.words_lose_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBound.sixteen_win_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBound.prices_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinsterBound.price_to_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS independent Gram, contact, tube and footprint tests, native controls and selected source Lean. Bulk is separate.
