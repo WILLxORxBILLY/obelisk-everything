@@ -35,3 +35,9 @@ The compiler uses a uniform subspace of shifts, giving a conservative bound by a
 On an affine history space with acquired bits $Bx+b$ and attained nonconstant obligation $Ax=t$, the exact guard criterion is $\ker B\subseteq\ker A$, positive width $w$ and $s+w\ge\mathrm{rank}(A)$ for paid-product budget $s$. This allows arbitrary shared intermediates, free decoding and adaptive queries in the declared model. An inaccessible history difference defeats any budget.
 
 The shared four-tick fixture uses cuts 012 / 01 / 012 / 01. The native body computes the selected integer sums from a held table and obtains each payload from the same recipient difference as its pilot and address. Monitoring successive deltas catches a triple hit that passes an endpoint check. Joint redirection to an equal copy or an untruthful initial table cannot be detected by the same bytes. The fixed installation, version handoff, custody, host evolution and final inverse are explicit assumptions and costs.
+
+## 5. Only two fixed readings are needed for the positive test
+
+[Exact mass profile and witness files](MASS.md)
+
+For two atoms with known margins exactly slots 8 and 10 suffice among the ten channels. They are the unique minimal fixed plan. If the issuer may see the margins before selecting a channel, one reading suffices in the worst case. Ten fixed readings first become necessary for integer mass 19. These results are about recovering the population. They do not license skipping prescribed events in a physical audit. Actual aligned and crossed records produce one, one and two extendible prefixes respectively for the ten-, two- and one-reading CNFs on square 24.

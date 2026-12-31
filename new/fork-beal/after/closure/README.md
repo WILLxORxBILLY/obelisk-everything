@@ -32,3 +32,9 @@ python3 -IB norm.py | diff -u norm.log -
 ~~~sh
 python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
 ~~~
+
+* [Mass profile](MASS.md) · [Lattice census](lattice.py) · [Data](lattice.json) · [Log](lattice.log)
+
+~~~sh
+python3 -IB lattice.py | diff -u lattice.log -
+~~~
