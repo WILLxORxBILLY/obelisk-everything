@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 16 · Constructive Force](after/closure/REPORT.md) · [Verification](after/closure/README.md) · [Signed descent](after/closure/CLOSURE.md) · [Simultaneous sample](after/closure/COMMON.md)
+
 [Report 15 · Lifted observations and certified selection](after/lift/REPORT.md) · [Verification](after/lift/README.md) · [Compiler](after/lift/LIFT.md) · [Separation](after/lift/BARRIER.md) · [Higher degrees](after/lift/SWITCH.md) · [Literal CNFs](after/lift/BRIDGE.md) · [Interactive atlas](after/lift/atlas.html)
 
 [Report 14 · Safe prefixes and actual selection](after/packets/REPORT.md) · [Verification](after/packets/README.md) · [Two-point theorem](after/packets/MATCHING.md) · [Rank reduction](after/packets/BOOST.md) · [Interactive atlas](after/packets/atlas.html)

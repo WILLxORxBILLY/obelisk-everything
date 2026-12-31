@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 16 · Constructive Force](closure/REPORT.md) · [Verification](closure/README.md) · [Signed descent](closure/CLOSURE.md) · [Simultaneous sample](closure/COMMON.md)
+
 [Report 15 · Lifted observations and certified selection](lift/REPORT.md) · [Verification](lift/README.md) · [Compiler](lift/LIFT.md) · [Separation](lift/BARRIER.md) · [Higher degrees](lift/SWITCH.md) · [Literal CNFs](lift/BRIDGE.md) · [Interactive atlas](lift/atlas.html)
 
 [Report 14 · Safe prefixes and actual selection](packets/REPORT.md) · [Verification](packets/README.md) · [Two-point theorem](packets/MATCHING.md) · [Rank reduction](packets/BOOST.md) · [Interactive atlas](packets/atlas.html)
