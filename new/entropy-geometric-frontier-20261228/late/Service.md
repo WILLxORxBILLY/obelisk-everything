@@ -34,11 +34,15 @@ Represent the 256 columns of one half in 256 dimensions. Split them into two spa
 
 In choosing that rotation preserve the simultaneous lift swap. The swap preserves each half Gram and acts by an orthogonal involution with plus and minus eigenspaces of dimension 128. Both bit-$j$ spans are invariant, each with dimension 64 in each eigenspace by independence. Rotate separately there. Thus the two bit-8 lists are isometric in the common layer. After bit 8, take the two 128-spaces grouped by bit $j$ in the first list and encode the second list by another common rotation to their complements. Each final-bit class is now orthonormal. This proves attainability with two 256-dimensional intermediate layers.
 
+The same construction works for any support with exactly two valuations. Replace bit 7 by the larger valuation and take the smaller for the final bit. Translation by the larger power of two carries one first-bit class onto the other without changing the final bit. Internal edges all cross the final bit, and both classes and lift eigenspaces have the same dimensions used above.
+
 ## 4. Which maximum survives?
 
 At fixed optimal $F$ the sharpest late error is $E=(1-\sqrt{1-R^2})/2$. The [exact test](unread/Unread.md) permits total gap-128 overlap at most $R/2+E<R$. The two-bit condition makes 128 an isolated option. It cannot mix with another gap. At risk $E$ it must therefore disappear. Even arbitrarily many terminal symbols cannot change this.
 
 On the real optimum every balanced-start fraction increases $S+C$ strictly by [the signed derivative](../reuse/Geometry.md). The largest remaining count is 198 at **96**. The smallest is 186 at **80**. At the rational optimum $C=U$ and the derivative is strictly negative, so **80** wins and **96** loses. These are unique undirected choices on every occupied nonsingleton type. The reversal survives minimum joint width and strongest attainable late accuracy in each class. For any common ceiling between the real best error and its pure-128 threshold, excluding the latter, the real winner stays 96 and rational winner 80. At a ceiling allowing pure 128 the real winner returns to 128, still at $1281b$.
+
+For the same two-reply feasible set the spectral maximum is **80 in both models**. The conditional maximum is **96 in both**. Indeed increasing any active balanced fraction strictly increases $U$ and $C$, and $S$ strictly decreases with $U$. It is the ranking of the sum that reverses. Equivalently, on these mixtures an added unit of $U$ removes more than one spectral bit per unit. In the rational case it buys exactly one conditional bit per unit, while the two real angles buy strictly more than the spectral loss.
 
 At $1537b$ and sharpest late accuracy the best real mixture with 1,024 terminal labels is $(96,128)$ in order of angles 75, 76. With 1,536 labels the continuous optimum uses both gaps at angle 76. Both use the explicit three-bit construction. For arbitrary support and dimension caps use the [finite Gram test](Region.md).
 

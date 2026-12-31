@@ -68,6 +68,8 @@
 
 **34 · The price of a reusable answer** · [Source identity, exact signed recurrence and entropy reversal](reuse/README.md) · [Report](reuse/Report.pdf) · [Offline atlas](reuse/atlas/Atlas.html) · [Ten plates](reuse/atlas/Plates.pdf) · [Replay](reuse/Replay.md)
 
+**35 · Which answers survive reuse?** · [Delayed choice, recurring entropy and sharp closed dimensions](late/README.md) · [Report](late/Report.pdf) · [Interactive atlas](late/atlas/Atlas.html) · [Ten plates](late/atlas/Plates.pdf) · [Replay](late/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

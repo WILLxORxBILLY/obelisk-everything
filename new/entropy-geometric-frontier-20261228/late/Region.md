@@ -6,8 +6,10 @@
 
 Keep the 286 flat raw words with 512 counting units each and 4,096 active words with one each, forming eight 512-phase addresses. This is a supplied calibration of 4,382 words at 294 names. Neither incidence nor the firing algorithm sets it. At active phase $i$ the four-slide bit is the XOR of installed bits at $i,i+4,i+6,i+10$ modulo 512. Denote its sign by $X$. At a record $Y$ let $P$ condition on $Y$, $T$ multiply by $X$, $L=(I-P)TP$. With $m_y=E[X\mid Y=y]$,
 $$
- D=PT(I-P)TP=L^*L,\quad D_y=1-m_y^2,\quad
- U=E D_y,\quad r^2=d^2+U,\quad d=6/7,\quad h=1/7.
+ D=PT(I-P)TP=L^*L,\quad D_y=1-m_y^2,\quad U=E D_y.
+$$
+$$
+ r^2=d^2+U,\quad d=6/7,\quad h=1/7.
 $$
 On each occupied record the signed mixed rotation has cosine $m_y$. Thus exact order dividing 512 means $m_y=\cos(2\pi j/512)$, including endpoints. Impose this also on the other installed linear signs whenever stated. The *operator* $D$ has a separate value on every cell. Only its mean fixes the fold radius.
 
