@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What brings a bit back? · Obelisk 17</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#112e40;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1160px;margin:auto;padding:25px 4% 42px}
+header{display:flex;align-items:center;justify-content:space-between;font:bold 12px monospace;letter-spacing:.1em;color:#046761}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:.45em 0}h1{font-size:clamp(34px,5vw,60px)}h2{font-size:29px}
+nav,.bar,.step{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{margin:24px 0 16px;border-bottom:1px solid #a6bdbb;padding-bottom:14px}button,select{font:600 14px system-ui;padding:9px 13px;border:1px solid #aabdbb;border-radius:8px;color:#112e40;background:#fff;cursor:pointer;max-width:100%}
+button.on,button:hover{color:white;background:#143b4a}button:focus-visible,select:focus-visible{outline:3px solid #b44520}input{accent-color:#006961;cursor:pointer}input[type=range]{width:150px;flex:1;min-width:85px}label,.small,footer{font-size:14px;color:#445969}label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}
+article,aside,.box{background:#fffefa;border:1px solid #d6dfdb;border-radius:14px;padding:20px;min-width:0}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:16px 0}.stat{display:flex;gap:10px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}.stat div{border-left:3px solid #068578;padding-left:12px;flex:1;font-size:14px;color:#475e69}.stat b{display:block;font-size:25px;color:#103449;font-variant-numeric:tabular-nums}
+.big{font:bold 26px monospace;letter-spacing:.03em}.k{font:bold 12px monospace;letter-spacing:.09em;color:#006961;text-transform:uppercase}
+svg{display:block;width:100%;margin:12px 0}p{margin:10px 0}table{width:100%;border-collapse:collapse;font:15px/1.7 monospace;text-align:center}td,th{padding:4px;border-bottom:1px solid #d7e2e1}th{font-size:13px;color:#465767}.hot,.ok{background:#d2ede6;color:#00524d}.bad{background:#fde5d7;color:#9f3517}.ok,.bad{padding:10px 13px;border-radius:8px;margin:12px 0}code{font:15px monospace}.fade{color:#75818b}.mark{background:#143b4a!important;color:white}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.chips span{min-width:32px;padding:4px 6px;text-align:center;border-radius:6px;background:#e8edec;font:14px/1.5 monospace}.chips .lit{background:#bd4930;color:white}.step{margin:12px 0}.step button:first-child{min-width:72px}footer{margin-top:20px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:820px){.grid{grid-template-columns:1fr}article,aside,.box{padding:14px}table{font-size:13px}nav button{padding:8px}header{font-size:10px}th{font-size:11px}.stat b{font-size:21px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN</span><span>17 &nbsp; · &nbsp; OFFLINE ATLAS</span></header>
+<h1>What brings a bit back?</h1>
+<p>Track what stays inside the receiver, what the exterior must still supply and what survives a return.</p>
+<nav id="nav"></nav><div id="ct"></div><div id="body"></div>
+<footer>Exact finite data · simulated ports · no claim of physical attachment. Time here scrubs the demonstration. The receiver sees only its point and declared replies. Diagrams show state and incidence, with no assumed spatial dynamics.</footer></main>
+<script>
+const D=INLINE17
+const el=id=>document.getElementById(id),val=id=>el(id).value,n=id=>+val(id),R=n=>Array.from({length:n},(_,i)=>i),bin=(j,k)=>j.toString(2).padStart(k,0),par=x=>x.toString(2).split('1').length%2^1
+const teal='#006961',rust='#b04321',gray='#ccdbdb',ink='#153449',purple='#694792'
+let tab=0,timer
+function options(id,label,vals,d=0){return '<label>'+label+'<select id="'+id+'">'+vals.map((x,i)=>'<option value="'+i+'" '+(i===d?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function slider(t){return '<div class="step"><button onclick="play()" id="play">Play</button><button aria-label="Back one step" onclick="move(-1)">−</button><input aria-label="Time" id="t" type="range" value="'+t+'" min="0" max="10"><button aria-label="Next step" onclick="move(1)">+</button><code id="time"></code></div>'}
+function stop(){clearInterval(timer);timer=null;if(el('play'))el('play').textContent='Play'}
+function move(d){let x=el('t');x.value=Math.max(0,Math.min(+x.max,+x.value+d));draw();if(x.value===x.max)stop()}
+function play(){if(timer)return stop();let x=el('t');if(x.value===x.max)x.value=0;draw();el('play').textContent='Pause';timer=setInterval(()=>move(1),750)}
+function tick(end){el('t').max=end;el('time').textContent=n('t')+' / '+end;return n('t')}
+function stats(...p){return '<div class="stat">'+p.map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('')+'</div>'}
+function table(head,rows,c=()=>'',r=()=>false){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((v,i)=>'<tr class="'+(r(i)?'mark':'')+'">'+v.map((z,j)=>'<td class="'+c(i,j,z)+'">'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function grid(a,b){return '<div class="grid"><article>'+a+'</article><aside>'+b+'</aside></div>'}
+function title(a,b){return '<div class="k">'+a+'</div><h2>'+b+'</h2>'}
+function note(msg,ok=true){return '<div class="'+(ok?'ok':'bad')+'">'+msg+'</div>'}
+function chips(a,c){return '<div class="chips">'+a.map((z,i)=>'<span class="'+c(i)+'">'+z+'</span>').join('')+'</div>'}
+function svg(h,s){return '<svg role="img" viewBox="0 0 540 '+h+'">'+s+'</svg>'}
+function line(x,y,u,v,c=gray,w=2){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,z,c=ink,a='middle',sz=15){return '<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+sz+'" fill="'+c+'" text-anchor="'+a+'">'+z+'</text>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function chart(rows,idx,mx){return svg(rows.length*34+8,rows.map(([l,x],i)=>txt(8,23+34*i,l,ink,'start')+line(120,18+34*i,461,18+34*i,'#e4ebea',12)+line(120,18+34*i,120+341*x/mx,18+34*i,i===idx?rust:teal,12)+txt(532,23+34*i,x,ink,'end')).join(''))}
+function setup(j){
+ stop();tab=j;el('nav').innerHTML=['01  Return','02  Aperture','03  Echo','04  Reuse','05  Reference','06  Collision'].map((s,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="setup('+i+')">'+s+'</button>').join('')
+ el('ct').innerHTML='<div class="bar">'+[
+ options('k','Reads',R(6).map(i=>1+i),3)+options('m','Borrow',R(4),2)+options('w','Word',R(16).map(i=>bin(i,4)),10)+options('err','Return port',['Stable','Flip first reread']),
+ options('h','Original',D.cohort.map(x=>(x.frame?'U':'E')+x.mask),2)+options('q','Forward',['W then V','Z directly'])+options('s','After call one',['Same resident',...D.cohort.map(x=>(x.frame?'U':'E')+x.mask)]),
+ options('u','Actual bank',['E','U'],1)+options('copy','Served by',['Original','Equal copy','Other bank']),
+ options('d','Candidate',D.panel.rows.map(x=>x[0]),D.panel.rows.findIndex(x=>x[0]===42))+options('p','Panel',['Frame or reject','Adaptive identity','Fixed identity','Pinned five + four']),
+ '<label>Worst error ε <input type="range" min="0" max="40" value="0" id="err"></label>'+options('g','Exact example',['Deterministic log','Two dimensions','Three dimensions'],2),
+ options('c','Rows',[4,6,8])+options('b','First question mask',R(8),1)
+ ][j]+'</div>'+([0,1,2,3].includes(j)?slider([4,1,3,5][j]):'')
+ el('ct').oninput=e=>{
+ stop()
+ if(e.target.id==='k'){let k=n('k')+1;el('m').innerHTML=R(k).map(v=>'<option>'+v+'</option>').join('');el('w').innerHTML=R(1<<k).map(v=>'<option value="'+v+'">'+bin(v,k)+'</option>').join('');el('t').value=k}
+ if(e.target.id==='c')el('b').innerHTML=R(1<<(3+2*n('c'))).map(v=>'<option>'+v+'</option>').join('')
+ draw()}
+ draw()
+}
+function draw(){el('body').innerHTML=[memory,cut,echo,reuse,fid,collision][tab]()}
+function memory(){
+ let k=n('k')+1,m=n('m'),s=D.service.find(r=>r.k===k&&r.m===m),w=s.paths[n('w')],t=tick(2*k),i=Math.min(t,2*k-t),u=w.forward[Math.min(t,k)],bad=false,flag=0,a='',reads=0,charge=''
+ for(let j=0;j<t-k;j++){
+  let [h,z,f]=w.inverse[j];flag=f
+  a=f?(+w.side[h-2]^(reads===0&&n('err')?1:0)):+s.states[u][1].slice(-1)
+  reads+=f
+  if(z!==a)bad=true
+  u=s.gates[a].indexOf(u)
+  charge=(f?'Read exterior ':'Decode locally ')+a+' · undo '+h
+ }
+ let v=s.states[u][1],trueU=w.forward[i],r=D.service.filter(x=>x.k===k),x=j=>32+j*476/k,y=(j,q)=>60+240*((q+.5)/s.levels[j]),level=(j,c)=>s.levels.slice(0,j).reduce((a,b)=>a+b,0)+c
+ let paths='',nodes=''
+ for(let j=0;j<=k;j++){
+ let on=i===j
+ nodes+=txt(x(j),19,'t'+j,on?rust:ink)+txt(x(j),42,s.levels[j],teal)
+ let h=s.levels[j]
+ for(let l=0;l<h;l++){
+  let id=level(j,l)
+  if(j<k)for(let gate of s.gates){
+   let c=gate[id],yy=y(j+1,c-level(j+1,0)),hot=w.forward[j]===id&&w.forward[j+1]===c
+   paths+=line(x(j),y(j,l),x(j+1),yy,hot?teal:gray,hot?3:1)
+  }
+  let rad=Math.min(13,110/h)
+  nodes+=dot(x(j),y(j,l),id===u?Math.max(6,rad):rad,id===u?rust:id===w.forward[j]?teal:'#abc1c5')
+  if(h<=8)nodes+=txt(x(j),y(j,l)+5,id,id===u||id===w.forward[j]?'white':ink,'middle',13)
+ }}
+ let label=t===0?'Ready':t<k?'Read '+w.w[t-1]+' at site '+t:t===k?'Deliver parity '+par(n('w')):charge
+ return stats([s.points,'internal points'],[2**m,'return classes'],[s.cells,'product capacity'],[s.steps,'total reads'])+
+ grid(title('01 / '+(t>k?'reverse':'forward'),label)+svg(310,paths+nodes)+
+ '<p class="small">Teal follows the original path. Orange is the current point. Column headings give age and width. Node numbers are hidden receiver addresses.</p>'+
+ note('Point <b id="point">'+u+'</b> · code '+(v||'blank')+' · '+reads+' of '+m+' rereads'+(bad?'. Wrong inverse delivered. Expected point '+trueU+'.':i===0&&t>0?'. Restored.':''),!bad),
+ title('Information at age '+i,'What went missing?')+
+ '<p>Retained code uses parity through site '+(m+1)+', then the later bits. Return access '+(m?'covers sites 2 through '+(m+1)+' ('+w.side+')':'is disabled')+'.</p>'+
+ chips(w.w.split(''),j=>j>=i?'':j>0&&j<=m?'lit':'mark')+
+ '<p class="small">Prefix at this age. Red sites are callable on return. The viewer sees the original word throughout.</p>'+
+ stats([2**i/s.levels[i],'prefixes per point'],[s.hidden[i],'lost signs'])+
+ '<p>Uniform original prefixes. Each square is a Walsh mask in decimal. Red means unit conditional defect, grey means zero. This panel follows the intended schedule.</p>'+
+ chips(R(2**i),z=>{let l=Math.min(i,m+1),q=z>>(i-l);return q&&q!==2**l-1?'lit':''}))+
+ grid(title('Frontier','Internal points per payload state')+chart(r.map(x=>[x.m+' rereads',x.points]),m,r[0].points),title('Joint budget','Pay for every callable slot')+chart(r.map(x=>[x.m+' sites',x.cells]),m,r.at(-1).cells)+'<p>Product of internal points and exposed return classes. The initial source still has '+(1<<k)+' possible words.</p>')
+}
+function cut(){
+ const H=D.cohort,h=n('h'),x=H[h],s=n('s'),y=s?H[s-1]:x,q=n('q'),t=tick(q?2:4),j=Math.min(t,(q?2:4)-t)
+ let tag=q?x.z:x.x^y.y,point=q?[0,1+x.z,0][t]:[0,1+x.x,3+tag,1+(tag^y.y),0][t],wrong=tag!==x.tag
+ let live=H.map(v=>!j||(q?v.z===tag:j===1?v.x===x.x:v.z===tag)),name=a=>(a.frame?'U':'E')+a.mask
+ let d=H.filter((v,i)=>live[i]),p=d.filter(v=>v.tag).length/d.length
+ return grid(title('02 / Integration · critical cohort','The missing tag')+
+ table(['Bank','Mask','Tag','W','V','Z','Peer trail'],H.map(v=>[name(v)[0],v.mask,v.tag,v.x,v.y,v.z,v.seq]),(i,k)=>live[i]&&i!==h?'hot':'',i=>i===h)+
+ '<p class="small">Dark row is the launch. Green rows share the current receiver point under a stable law. The peer trail is the original five-call certificate, separate from this local program.</p>',
+ title('Receiver · point '+point,(q?['Ready','Read Z','Reverse Z']:['Ready','Read W','Read V · deliver XOR','Reread V · undo V','Decode W · undo W'])[t])+
+ stats([name(x),'launch'],[name(y),'later port'],[4*p*(1-p),'tag defect'])+
+ '<p>Uniform prior on eight rows. Under stability '+d.length+' rows remain and P(tag = 1) = '+p+'.</p>'+
+ note(t===0?'No call yet':s&&s-1!==h?'Replaced port. Identity fails even if the tag matches.':'Same resident on the declared path.',!s||s-1===h)+
+ (t>=1+(!q)?note('Delivered '+tag+' · true tag '+x.tag+(q&&t===2&&x.z!==y.z?'. Inverse unavailable with this reread. The stored Z still works.':''),!wrong):''))+
+ '<div class="box"><b>Local contract</b> · W and V followed by one paid reread use five points. Z alone uses three and drops the two individual calls. A switch can restore the receiver while making its verdict false. Counters and colors here are for inspection.</div>'
+}
+function echo(){
+ let t=tick(6),j=Math.min(t,6-t),u=n('u'),copy=n('copy'),d=D.signals[u^(copy===2?1:0)]
+ return grid(title('03 / rank eight · '+['launch','resident','pin','resident','undo resident','undo pin','undo resident'][t],'The three-turn echo')+
+ table(['Actor','Start','Tᵥ','T₁₆','Tᵥ','Δ'],d.lanes.map((v,i)=>[d.frame[i],...v]),(i,l)=>l===j+1?'hot':'')+
+ '<p class="small">Integers encode eight binary cube sites. The final difference column previews start XOR end. Reverse follows the same actors in opposite order.</p>',
+ title('Declared origin · '+(u?'U':'E'),'Who answered?')+
+ stats([d.total,'full XOR'],[d.bit,'B(64, XOR)'],[t*8,'lane turns'])+
+ note(copy===0?'Bound by hypothesis':copy===1?'An equal copy passes every value comparison. The original need never have acted.':'The other frame reverses its own turns and gives the opposite bit.',copy===0)+
+ '<p>Eight lanes of signal 32, one each per listed actor. Comparison, accumulation and delivery need their own wiring. A local inverse alone supplies no source receipt.</p>'+
+ '<p>Current words</p>'+chips(d.lanes.map(z=>z[j]),()=>t===6?'mark':''))
+}
+function reuse(){
+ let p=n('p'),r=D.panel,d=r.rows[n('d')][0],v=r.rows[n('d')],a=D.reuse.false.find(x=>x[0]===d),tests=[],T=r.tree
+ const wedge=([a,b,c])=>{
+ let z=0,l=0
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++){
+ let m=(1<<i)|(1<<j)|(1<<k),w=0
+ for(let x of [i,j,k])for(let y of [i,j,k])if(x!==y)w^=(a>>x&1)&(b>>y&1)&+!!(c&(m^(1<<x)^(1<<y)))
+ z|=w<<l++}
+ return z}
+ let ans=(d,q)=>par(d&wedge(q))^par(q[0]&q[1]&q[2])
+ if(p===1){while(typeof T!=='number'){tests.push(T[0]);T=T[1+par(d&wedge(T[0]))]}}
+ else tests=p===2?r.tests:r.initial.concat(p===3?r.recover:[r.extra])
+ let t=tick(tests.length),rows=r.rows.filter(([e])=>tests.slice(0,t).every(q=>ans(e,q)===ans(d,q))),g=rows.filter(x=>x[3]).length
+ return grid(title('04 / rank six · cubic '+d,'Calibrated scalar replies')+
+ table(['Call','x','y','z','Raw','XOR ref.'],tests.map((q,i)=>[i+1,...q,...(i<t?[ans(d,q),par(d&wedge(q))]:['·','·'])]),(i,j)=>i===t-1?'hot':'')+
+ '<p class="small">Each mask uses bits 0 through 4. The adaptive path is previewed for the selected candidate. Branch choices use the normalized bit.</p>'+
+ (a?note('Fails reuse. With x = '+a[1][0][0]+', y = '+a[1][0][1]+', xy = '+a[1][0][2]+' but x(xy) = '+a[1][0][3]+'.',false):note('Passes every pair-sum reuse check.')),
+ title('Fibre after '+t+' calls','Compatible tensors')+stats([rows.length,'remaining'],[g,'frames'],[rows.length-g,'false'])+
+ chips(rows.map(x=>x[0]),i=>rows[i][0]===d?'mark':rows[i][3]?'':'lit')+
+ '<p>Dark is the chosen tensor, red marks other false candidates.</p>'+
+ note(!g?'Reject every survivor.':rows.length===1?'Unique valid frame.':'Validity or identity unresolved.',!g||rows.length===1)+
+ '<p>All 52 already pass basis checks. They form an algebraic adversary class. Physical installation is a separate question.</p>')
+}
+function fid(){
+ let e=n('err')/100,f=x=>x>=1/3?1:(Math.sqrt(2*(1-x))+Math.sqrt(x))**2/3,g=D.fidelity[n('g')],x=j=>49+1100*j,y=z=>296-480*(z-.5),s=''
+ for(let j=0;j<=5;j++)s+=line(49,y(.5+.1*j),489,y(.5+.1*j))+txt(41,y(.5+.1*j)+5,(.5+.1*j).toFixed(1),ink,'end')
+ for(let j=0;j<=4;j++)s+=txt(x(j*.1),320,(j/10).toFixed(1))
+ for(let j=0;j<400;j++)s+=line(x(j/1000),y(f(j/1000)),x((j+1)/1000),y(f((j+1)/1000)),teal,3)
+ s+=line(x(e),296,x(e),y(f(e)),rust)+dot(x(e),y(f(e)),6,rust)+txt(269,349,'Worst allowed error')+txt(49,23,'Squared reference overlap',teal,'start')
+ let h=Math.min(e,1/3)
+ return grid(title('05 / One later question','Ordered pair recovery')+svg(365,s)+stats([e.toFixed(2),'error budget'],[f(e).toFixed(4),'best fidelity'])+
+ '<p>Equal weights on E8, U11 and U3. After the cut, choose W or V once. The retained state can direct that choice. The curve optimizes the pre-query fidelity over unrestricted finite apparatus.</p>',
+ title('Optimal three-column write','Which pair to try?')+
+ table(['Row','omit 00','omit 01','omit 10'],['00','01','10'].map((a,i)=>[a,...R(3).map(j=>(i===j?h:(1-h)/2).toFixed(3))]),(i,j)=>j===i+1?'':'hot')+
+ '<p>Entries are probabilities. Coherent amplitudes use their positive square roots. Each column chooses a separating read on its two green rows.</p>'+
+ '<hr><p><b>Selected exact control at ε = 0</b></p>'+
+ table(['Gram','00','01','10'],g.G.map((v,i)=>[['00','01','10'][i],...v.map(x=>x.replace('sqrt(2)','√2'))]))+
+ '<p>Rank '+g.rank+' · fidelity '+g.score.replace('sqrt(2)','√2')+'. Protecting a separate payload is weaker than protecting these three reference branches.</p>')
+}
+function collision(){
+ let m=4+2*n('c'),b=n('b'),S=R(m).map(i=>i===m-1?(1<<m-1)-1:1<<i),z=S.map(v=>par(v&b)),o=z[0],conf=z.findIndex((v,i)=>i&&v===o)
+ return grid(title('06 / Positive loop languages','Forced joint collision')+
+ table(['Row','Loop','Exterior','Target','Read'],S.map((v,i)=>[i,'a'+'b'.repeat(i)+'c',bin(v,m-1),+(i===0),z[i]]),(i,j)=>i===conf?'hot':'',i=>!i)+
+ '<p class="small">A positive power of each loop fixes the blank on every finite reversible prelude. Each row admits all positive powers of its own loop.</p>',
+ title('Mask '+bin(b,m-1),'One read fails')+
+ note('Rows 0 and '+conf+' return '+o+' but need different verdicts.',false)+
+ '<p>The exterior vectors XOR to zero, while the target column has odd parity. Removing any one row restores one affine read.</p>'+
+ '<p><b>Two-read policy</b> · Ask mask 1. A zero ends the search. For a one ask mask 2. Only row 0 gives (1,0).</p>'+
+ '<p>Actual resident access and parity wiring are assumptions. The formal inverse labels used to settle the collision supply no reverse command.</p>')
+}
+setup(0)
+</script></html>
