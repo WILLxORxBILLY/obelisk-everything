@@ -1,0 +1,14 @@
+model Parity6 {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read u = [0,0,0,0,1,1,1,1]
+read v = [0,0,1,1,0,0,1,1]
+read w = [0,1,0,1,0,1,0,1]
+read s = [0,1,1,0,1,0,0,1]
+read pair = other(u,v)
+prove covers([u,v,w],s)
+prove covers([pair,w],s)
+refute covers([u,v],s)
+refute covers([u,w],s)
+refute covers([v,w],s)

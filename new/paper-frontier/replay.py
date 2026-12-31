@@ -46,6 +46,7 @@ def run(work, trial="Path", count=9):
     if trial=='Orbit': os.chdir(here/'02')
     if trial=='Parity': os.chdir(here/'03')
     if trial=="Mirror": os.chdir(here/"05")
+    if trial=="Parity6": os.chdir(here/"06")
     if trial=="Fibre": os.chdir(here/"04")
     assert sp.check_output([tool,'run',trial+'.obl'])==Path('native.json').read_bytes()
     src=Path(trial+'.obl').read_text()
@@ -81,6 +82,6 @@ def run(work, trial="Path", count=9):
     print(len(modules),'imports and',checked.count('theorem '),'certificate statements checked.')
 if __name__=='__main__':
     import sys
-    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"])
+    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Parity6"])
     with tempfile.TemporaryDirectory(dir=os.getenv('TMPDIR',here)) as t:
         run(Path(t).resolve(),*((sys.argv[1],5) if sys.argv[1:] else ()))

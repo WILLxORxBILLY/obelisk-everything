@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
+**Latest · [06, six full papers](06/README.md)** · [Sharp stability](06/Stability.md) · [Capped constant](06/Cap.md) · [Improved universal row factor](06/Row.md) · [Swept area](06/Area.md) · [Lab](06/lab.html)
+
+**[05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
 
 **[04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
 
@@ -42,6 +44,12 @@
 | 05/T1–3 | [Tomar, prices](05/Prices.md) | Binary realizations, odd-clique stability, cubic resistance factor improved | [Proof](05/Profiles.md) |
 | 05/B1–3 | [Bai](05/Bai.md) | Reversal kernel, partial complex extension, simplex POT and sharp degree transition | [Gaussian norm](05/Simplex.md) · [Transition](05/Transition.md) |
 | 05/U1–4 | [Tomar, Wilson](05/Wilson.md) | Finite-charge cap and replicated permanent with first correction | [Bigons](05/Bigons.md) · [Correction](05/Correction.md) · [Triangle](05/Triangle.md) |
+| 06/A | [Akasaka](06/Dagger.md) | Sharp filtered threshold and bounded truncation repair | [Turn comparison](02/Pasting.md) |
+| 06/LZ | [Li and Zou](06/Gauge.md) | Exponentially small joint sharpness in the explicit Gaussian | [Native](06/Parity6.obl) |
+| 06/Z | [Cheng et al.](06/Cheng.md) | Ordered entropy optimizer and sharp binary mixture area law | [Envelope](06/Area.md) |
+| 06/D | [Diez and Wirth](06/Ricci.md) | Dimension-free sharp derivative and size of sharp classical records | [Checks](06/Small.lean) |
+| 06/N | [Nguyen](06/Nguyen.md) | Written solutions to §11 questions 4 and 5. Clone loss exponent. | [Rate](06/Stability.md) · [Cap](06/Cap.md) · [Correction](06/Row.md) · [Clones](06/Clones.md) |
+| 06/O | [Ohta](06/Boundary.md) | Local boundary uniqueness test and finite validity obstruction | [Lean](06/Small.lean) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -104,6 +112,14 @@ flowchart TD
   L -->|rectangle after centering| G01["05/G1 torus residue"]
   A -->|label quotient| H02["05/H2 mirror readout"]
   R -->|supplied cuts| T01["05/T1 disagreement"]
+  X6 --> N06["06/N1 binary row"]
+  N06 --> N26["06/N2 sparse tilt stability"]
+  N06 --> N46["06/N4 third-column penalty"]
+  U03 --> N36["06/N3 clone loss"]
+  N06 --> N36
+  X6 --> Z06["06/Z ordered matching cost"]
+  U --> Z26["06/Z2 swept area cost"]
+  Z26 -->|compatible conditioning| LZ06["06/LZ parity ceiling"]
   T01 -->|laminar or Gaussian| T02["05/T2 clique stability"]
 ```
 
@@ -123,9 +139,11 @@ flowchart TD
 | Quartic sign | Sector counts | Each separately gauged binary line supplies a directional derivative. |
 | Modular delay | Disk growth | Averaging after hiding the independent delay adds the variance of its conditional sign means. |
 
-[Five-paper correspondences](05/README.md#exact-correspondences-and-dependencies), [amplitude follow-up](04/README.md), [third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
+[Six-paper correspondences](06/README.md#correspondences-and-dependencies), [five-paper correspondences](05/README.md#exact-correspondences-and-dependencies), [amplitude follow-up](04/README.md), [third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
 
 ### Ranked unresolved opportunities
+
+**After batch 06** · [Ranked details](06/README.md#ranked-open-questions) · Optimal three-entry row factors, disappearing support, conditional-copy area and regularity.
 
 **After batch 05** · [Ranked details](05/README.md#ranked-remaining-questions) · B3 independently reproduces X4. Unrestricted circuits, the complex correction and costs of nonminimal words remain open here.
 

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · Near equality</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3vw;color:#193548;background:#f6f5f0;font:17px/1.5 system-ui}h1,h2{font:normal clamp(35px,6vw,66px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:32px}small{font:bold 13px system-ui;letter-spacing:2px;color:#006f68}p{max-width:78ch}section{border-top:1px solid #81919b;margin:34px 0;padding:20px 0}label{font-weight:600}input{vertical-align:middle;accent-color:#006f68;max-width:45vw}div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:15px 0}button{background:#193548;color:white;border:0;padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums;color:#005952;font-weight:600}svg{display:block;width:100%;min-width:680px}figure{margin:15px 0;overflow:auto}
+</style>
+
+<small>OBELISK &nbsp; / &nbsp; FRONTIER 06 &nbsp; • &nbsp; OFFLINE LAB</small><h1>What does near equality force?</h1>
+<p>Change a law, a support or a lattice size. Each plate uses the current settings. Scroll across on narrow screens, or save the diagram at full vector resolution.</p>
+<section><small>N2 &nbsp; / &nbsp; STABILITY</small><h2>How to spend the deficit</h2>
+<p>Forty rows form twenty independent two-by-two blocks. Orange blocks have diagonal ½ + h and off-diagonal ½ − h. Each costs B(2h). A common tolerance can either accept these entries or allow all the orange blocks to be missing.</p>
+<div><label>100 × h <input id="tilt" type="range" min="1" max="40" value="15"></label><label>Tilted blocks <input id="cnt" type="range" min="1" max="20" value="6"></label><button data-id="stable">Save SVG</button></div>
+<figure id="stable"></figure><output id="stableo"></output></section>
+<section><small>N4 &nbsp; / &nbsp; THREE COLUMNS</small><h2>A strict improvement from the same optimizer</h2>
+<p>Set p = (u, v, w) / (u + v + w). The input row is constructed to make p the exact optimizer in Nguyen’s formula and to give R = 1. Zero entries are removed before constructing the row. The six bars give the score for each ordering of the columns. The best one gives the certified log saving b² / 5248. The saving is tiny and proves strictness.</p>
+<div><label>u <input id="uu" type="range" min="1" max="15" value="3"></label><label>v <input id="vv" type="range" min="0" max="15" value="2"></label><label>w <input id="ww" type="range" min="0" max="15" value="1"></label><button data-id="triple">Save SVG</button></div>
+<figure id="triple"></figure><output id="tripleo"></output></section>
+<section><small>Z2 &nbsp; / &nbsp; DISK</small><h2>Entropy paid for a smaller disk</h2>
+<p>A binary signal has two possible posterior biases a and b. The first occurs with probability p. The input C identifies which posterior applies. D and all outputs are fixed. This makes the mixture slack exactly the gain in information. Opposite biases with equal weights attain the envelope.</p>
+<div><label>100 × a <input id="aa" type="range" min="-100" max="100" value="95"></label><label>100 × b <input id="bb" type="range" min="-100" max="100" value="-45"></label><label>p % <input id="pp" type="range" min="0" max="100" value="50"></label><button id="sharp">Attain bound</button><button data-id="disk">Save SVG</button></div>
+<figure id="disk"></figure><output id="disko"></output></section>
+<section><small>Z &nbsp; / &nbsp; TRANSPORT</small><h2>Matching through the meridian</h2>
+<p>Use twelve labelled copies at four levels. Vary the margins by moving row copies toward the first level and column copies toward the last. The table gives expected counts conditional on legality. Column j draws uniformly among eligible copies. A column exhausting its pool prevents every crossing of that cut.</p>
+<div><label>Move rows <input id="ra" type="range" min="0" max="3" value="2"></label><label>Move columns <input id="cb" type="range" min="0" max="3" value="1"></label><button data-id="pool">Save SVG</button></div>
+<figure id="pool"></figure><output id="poolo"></output></section>
+<section><small>LZ &nbsp; / &nbsp; PARITY</small><h2>A joint reading on the periodic honeycomb</h2>
+<p>A brick-wall drawing shows the honeycomb with periodic boundary edges cut at the frame. Each selected site excludes every vertex within two steps, including across the cuts. The selected sites have disjoint closed stars. The plot uses the resulting packing size, which can exceed the guaranteed count.</p>
+<div><label>Cells per side <input id="side" type="range" min="4" max="16" step="2" value="8"></label><label>Stride <input id="step" type="range" min="1" max="11" value="5"></label><button data-id="pack">Save SVG</button></div>
+<figure id="pack"></figure><output id="packo"></output></section>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
+function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
+function txt(x,y,t,s=18,fill=ink,a='start',w=400){return tag('text',{x,y,'font-size':s,fill,'text-anchor':a,'font-weight':w},t)}
+function box(x,y,width,height,fill){return tag('rect',{x,y,width,height,fill})}
+function line(x1,y1,x2,y2,stroke=muted,w=1){return tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function dot(cx,cy,r,fill){return tag('circle',{cx,cy,r,fill})}
+function plate(id,title,settings,body,foot){$(id).innerHTML=tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 960 446',role:'img','aria-label':title,'font-family':'Liberation Sans,Arial,sans-serif'},box(0,0,960,446,white)+txt(32,42,title,25,ink,'start',700)+txt(928,42,settings,18,teal,'end',700)+line(32,64,928,64,pale,2)+body+line(32,391,928,391,pale,2)+txt(32,424,foot,18,muted))}
+const sum=a=>a.reduce((x,y)=>x+y,0), info=(x,y,label,v,t=ink)=>txt(x,y,label,17,muted)+txt(x,y+33,v,25,t,'start',700);
+
+function curve(points,color,width=3){return tag('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':width})}
+function axes(x,y,w,h,lab,yl,max){
+ let b=txt(x,y-h-14,yl,17,ink,'start',700);
+ for(let i=0;i<=4;i++){
+ let yy=y-h*i/4,xx=x+w*i/4;
+ b+=line(x,yy,x+w,yy,pale)+txt(x-9,yy+5,(max*i/4).toFixed(2),15,muted,'end')+txt(xx,y+22,(i/4).toFixed(2),15,muted,'middle')}
+ return b+line(x,y-h,x,y)+line(x,y,x+w,y)+txt(x+w/2,y+49,lab,17,ink,'middle')
+}
+function stable(){
+ let h=val('tilt')/100,c=val('cnt'),q=c/40,z=2*h,B=(1+z)*Math.log1p(z)+(1-z)*Math.log1p(-z)-Math.log1p(z*z),e=B*q,t=Math.min(h,q),est=(3*e/32)**.2;
+ let b=info(40,113,'Deficit per row',e.toExponential(4))+info(40,193,'Least common tolerance',t.toFixed(4),rust)+info(40,273,'Fifth-root estimate',est.toFixed(4),teal)
+ for(let i=0;i<20;i++)for(let u=0;u<2;u++)for(let v=0;v<2;v++){
+ let x=316+121*(i%5)+49*u,y=85+74*Math.floor(i/5)+31*v
+ b+=box(x,y,47,29,i<c?(u==v?rust:'#f1d1bb'):pale)+txt(x+23,y+20,(.5+(i<c?(u==v?h:-h):0)).toFixed(2),16,i<c&&u==v?white:ink,'middle')}
+ plate('stable','Sparse tilts in flat blocks','h = '+h.toFixed(2)+'    •    '+c+' of 20',b,'Each tile is a diagonal block. All entries between different tiles vanish.')
+ $('stableo').value='Entry threshold '+h.toFixed(3)+' or missing blocks per row '+q.toFixed(3)+'. The obstruction is strongest when these coincide.'
+ return [e,t]
+}
+const H=a=>-sum([(1+a)/2,(1-a)/2].map(x=>x?x*Math.log(x):0)),bound=v=>Math.log(2)-H(Math.sqrt(v));
+function disk(){
+ let a=val('aa')/100,b=val('bb')/100,p=val('pp')/100,m=p*a+(1-p)*b,v=Math.min(1,p*(1-p)*(a-b)**2),g=H(m)-p*H(a)-(1-p)*H(b),u=1-m*m;
+ let f=dot(196,226,128,'#f0f2f2')+dot(196,226,128*Math.sqrt(u),rust)+dot(196,226,128*Math.sqrt(Math.max(0,u-v)),teal)
+ f+=axes(470,321,430,207,'Area lost / π','Entropy gain in nats',.72)+curve(seq(401).map(i=>[470+430*i/400,321-207*bound(i/400)/.72]),teal)
+ let x=470+430*v
+ f+=line(x,321-207*bound(v)/.72,x,321-207*g/.72,rust,3)+dot(x,321-207*g/.72,6,rust)
+ plate('disk','Folded area and its price','a = '+a+'    b = '+b+'    p = '+p,f,'Teal disk remains after disclosure. Rust area = '+v.toFixed(4)+'π.    Gain '+g.toFixed(5)+'    •    Lower bound '+bound(v).toFixed(5))
+ $('disko').value='Parent bias '+m.toFixed(3)+'. Residual squared radius '+Math.max(0,u-v).toFixed(4)+'. Excess '+Math.max(0,g-bound(v)).toFixed(6)+' nats.'
+ return [v,g,bound(v)]
+}
+$('sharp').onclick=()=>{$('bb').value=-val('aa');$('pp').value=50;disk()}
+function pool(){
+ let a=val('ra'),b=val('cb'),r=[3+a,3,3,3-a],c=[3-b,3,3,3+b],rem=r.slice(),f='',P=1,I=0;
+ for(let j=0;j<4;j++){
+ let s=sum(r.slice(0,j+1))-sum(c.slice(0,j)),x=68+85*j,y=105+j*65,d=c[j]
+ f+=txt(x+40,94,d,18,teal,'middle',700)+txt(44,y+35,r[j],18,teal,'middle',700)
+ for(let k=0;k<d;k++)P*=s-k
+ f+=txt(478,y+29,'j = '+(j+1),17)+box(529,y+6,s*29,32,pale)+box(529,y+6,d*29,32,s==d?rust:teal)+txt(885,y+29,d+' / '+s,17,ink,'middle')
+ for(let i=0;i<4;i++){
+ let val=i>j?0:rem[i]*d/s;rem[i]-=val
+ if(val>0)I+=val/12*Math.log(val*12/(r[i]*d))
+ let z=106+i*65
+ f+=box(x,z,81,60,i>j?'#f3f3f0':val>1.3?teal:pale)+txt(x+40,z+36,i>j?'×':val.toFixed(2),19,val>1.3?white:i>j?muted:ink,'middle')}}
+ plate('pool','Expected legal table','Selected / eligible copies',f,'Legal matchings   '+P.toLocaleString('en-US')+' of 479,001,600      •      Minimum information   '+I.toFixed(5)+' nats')
+ $('poolo').value='Row totals '+r.join(', ')+'. Column totals '+c.join(', ')+'. Rust marks exhaustion. The × cells lie outside the domain.'
+ return [P,I]
+}
+function pack(){
+ let n=val('side'),k=val('step'),m=2*n*n,G=seq(m).map(()=>[]),taken=new Set(),skip=new Set(),f='',w=405/(2*n),h=244/(n-1),pt=i=>[55+w*(i%(2*n)),112+h*Math.floor(i/(2*n))]
+ for(let i=0;i<m;i++){
+ let row=Math.floor(i/(2*n)),col=i%(2*n),x=[row*2*n+(col+1)%(2*n)]
+ if((row+col)%2==0)x.push(((row+1)%n)*2*n+col)
+ for(let j of x){G[i].push(j);G[j].push(i);if(j>i)f+=line(...pt(i),...pt(j),'#aec4c8',1.8)}}
+ let order=seq(m).sort((a,b)=>(a*k)%m-(b*k)%m)
+ for(let i of order)if(!skip.has(i)){taken.add(i);skip.add(i);for(let j of G[i]){skip.add(j);for(let t of G[j])skip.add(t)}}
+ let s=taken.size,z=.5+Math.SQRT2/3
+ for(let i=0;i<m;i++)f+=dot(...pt(i),Math.min(8,.39*w)*(taken.has(i)?1:.65),taken.has(i)?rust:ink)
+ f+=axes(547,321,353,207,'Fraction of packing used','Probability ceiling',1)+curve(seq(s+1).map(i=>[547+353*i/s,321-207*z**i]),teal)+dot(900,321-207*z**s,5,rust)
+ plate('pack','Disjoint parity probes',m+' sites    •    '+s+' selected    •    stride '+k,f,'Rust sites give ceiling '+(z**s).toFixed(5)+' for any prescribed full string.    Greedy guarantee   '+Math.ceil(m/10)+' sites.')
+ $('packo').value='Bound using only the guaranteed count '+(z**Math.ceil(m/10)).toFixed(5)+'. The curve joins integer probe counts.'
+ return [s,[...taken].every(i=>G[i].length==3&&G[i].every(j=>!taken.has(j)&&G[j].every(t=>t==i||!taken.has(t))))]
+}
+function triple(){
+ let w=['uu','vv','ww'].map(val),p=w.map(x=>x/sum(w)),a=p.map((x,i)=>{
+ if(!x)return 0
+ let y=p[(i+1)%3],z=p[(i+2)%3]
+ return x*Math.exp(-Math.log(x)/3-(Math.log(x+y)+Math.log(x+z))/6)})
+ let orders=['123','132','213','231','312','321'],scores=orders.map(order=>{
+ let [x,y,z]=order.split('').map(i=>p[i-1]);return x*x*y*y*z*(1-x)*Math.abs(x-y)})
+ let top=Math.max(...scores),loss=top*top/5248,s=txt(48,108,'Optimizer',18,muted)+txt(210,108,'Input row',18,muted)
+ for(let i=0;i<3;i++)s+=txt(48,152+50*i,p[i].toFixed(5),24,teal)+txt(210,152+50*i,a[i].toFixed(5),24)
+ s+=info(48,312,'Certified log saving',loss.toExponential(5),rust)
+ for(let i=0;i<6;i++){let y=112+46*i;s+=txt(414,y,orders[i],18,ink)+box(462,y-17,305,18,pale)+box(462,y-17,top?305*scores[i]/top:0,18,scores[i]===top?rust:teal)+txt(918,y,scores[i].toExponential(3),18,muted,'end')}
+ let per=sum(a.map(x=>x**3))+3*a[0]*a[1]*a[2]
+ plate('triple','The third-column test','Weights   '+w.join('  /  '),s,'Ordering scores relative to the largest.    Permanent of the circulant example   '+per.toFixed(7)+'    •    Old bound   1')
+ $('tripleo').value=loss?'The product bound for three rotated rows drops to exp(−'+(3*loss).toExponential(5)+').':'Zero correction. The row is uniform on its support or uses fewer than three entries.'
+ return [loss,per]
+}
+function draw(){triple();stable();disk();pool();pack()}draw();document.querySelectorAll('input').forEach(x=>x.oninput=draw);
+document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{let a=document.createElement('a');a.download=b.dataset.id+'.svg';a.href=URL.createObjectURL(new Blob([$(b.dataset.id).innerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)})
+</script></html>
