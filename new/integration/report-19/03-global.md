@@ -1,12 +1,12 @@
 # 03 · Global time-domain damage without a per-stage allowance
 
-**Theorem 19.2.** Suppose the scalar service of §01 stays on one promised frame. At most $T$ answers are flipped anywhere on the time line, including repeated questions. For each fixed frame there is a randomized, adaptive, polynomial-work-per-attempt decoder with the following properties.
+**Theorem 19.2.** Suppose the scalar service of §01 stays on one promised frame. At most $T$ answers are flipped anywhere on the time line, including repeated questions. There is a single randomized, adaptive, polynomial-work-per-attempt decoder with the following properties.
 
 1. Each attempt has a hard $O(r^2+T)$ scalar cap and uses $O(r^2+T)$ random bits. It returns either the correct frame or an inconclusive result. There are **no wrong acceptances**, for any tape or placement of the flips.
-2. With probability at least $1/2$ over a uniform tape the attempt succeeds **for all such patterns at once**. Even seeing the tape in advance does not defeat this guarantee. The installation is fixed before the tape is chosen.
+2. With probability at least $1/2$ over a uniform tape the attempt succeeds **for all such patterns at once**. Even seeing the tape in advance does not defeat this guarantee. The unknown frame is fixed before the tape is chosen. The probability bound holds for every such frame.
 3. With independent attempts until success, expected cost is $O(r^2+T)$ and expected computation is polynomial in $r+T$. Equivalently a deadline of $k$ attempts gives failure probability at most $2^{-k}$. A bounded experiment can sample all $k$ tapes before it starts. Unbounded retries require an explicit resource convention as discussed in §04.
 
-The global price is optimal in order for the unrestricted frame orbit $r\ge4$. Counting gives $\Omega(r^2)$ even when clean. Two fixed distinct realities can be held to the same transcript for $2T$ comparisons by balancing disagreements, giving $\Omega(T)$ for guaranteed correction. For expected time against an adversary allowed to see the tape, take the same strategy on the two realities. No zero-error stopping path can terminate while both remain possible. Since the cap is at most $C(r^2+T)$ for an absolute $C$, an installation with fixed padding can tolerate a positive constant fraction of errors in time. Constants below are deliberately conservative. There is no near-capacity claim.
+The global price is optimal in order for the unrestricted frame orbit $r\ge4$. Counting gives $\Omega(r^2)$ even when clean. Two fixed distinct realities can be held to the same transcript for $2T$ comparisons by balancing disagreements, giving $\Omega(T)$ for guaranteed correction. For expected time against an adversary allowed to see the tape, take the same strategy on the two realities. No zero-error stopping path can terminate while both remain possible. Since the cap is at most $C(r^2+T)$ for an absolute $C$, a fixed-length padded attempt can tolerate a positive constant fraction of errors in time. Constants below are deliberately conservative. There is no near-capacity claim.
 
 ## 1. Fixed ideal path, unknown splits
 

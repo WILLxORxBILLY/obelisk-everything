@@ -15,7 +15,8 @@ node ../report-18/packet/quadratic-check.mjs >"$work/peer"
 cmp "$work/peer" ../report-18/packet/quadratic-checks.json
 cmp "$work/peer" certificates/pinned.json
 echo 'Pinned Node output byte-identical'
-if grep -nE '^[[:space:]]*(private |protected )?axiom |\b(sorry|admit|native_decide)\b' Acquisition.lean; then exit 1; fi
+if grep -nE '^[[:space:]]*(private |protected )?axiom |\b(sorry|admit|native_decide)\b' Acquisition.lean Pairs.lean; then exit 1; fi
 lean -j2 -DwarningAsError=true Acquisition.lean
-for f in audit seal verify6 fixed small walk;do python3 -B "$f.py";done
-echo "PASS · mathematical controls, 18 Lean statements and six exact replays"
+lean -j2 -DwarningAsError=true Pairs.lean
+for f in audit seal verify6 fixed small walk pairs;do python3 -B "$f.py";done
+echo "PASS · mathematical controls, 26 Lean statements and seven exact replays"

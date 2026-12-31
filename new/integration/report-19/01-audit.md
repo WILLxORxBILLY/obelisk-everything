@@ -12,7 +12,7 @@ The characteristic vector $c$ is intrinsic by nondegeneracy. In any such chart i
 
 **A smaller exact slice, also used by [Blueprint 18](https://github.com/WILLxORxBILLY/obelisk-everything/blob/02842cd1628581b524b43c5e41eeb333a73cd187/new/blueprint-quadratic/WALK.md).** With $x$ already fixed, two calibrated candidate slices differ by an alternating bilinear form with *both* $x$ and $c$ in its radical. This follows from $C(x,x,y)=g(x,y)$ and $C(x,c,y)=g(x,y)$. Subtract the known cubic of the reference chart. Extend $x,c$ to a basis, query only pairs among the remaining directions and add the known slice back. Thus $\binom{s-2}2$ comparisons suffice. This is sharp for that slice in the larger class of all calibrated tensors since every such quotient 2-form extends by wedging with a linear form dual to $x$ on the quotient by $c$. It is not claimed optimal on the frame orbit. [Exact arithmetic](audit.py) computes both recurrences and exhausts the rank-six frame orbit and selectors.
 
-**Counting.** In odd dimension the orthogonal group fixes the unit characteristic vector and acts freely as the symplectic group on its alternating complement. In even dimension it acts transitively on the $2^{r-1}$ odd vectors, since each has a nonalternating odd-dimensional orthogonal complement. The stabilizer is the previous odd group. Counting hyperbolic pairs recursively and dividing by $r!$ gives
+**Counting.** In odd dimension the orthogonal group fixes the unit characteristic vector and acts as the full symplectic group on its alternating complement. In even dimension it acts transitively on the $2^{r-1}$ odd vectors, since each has a nonalternating odd-dimensional orthogonal complement. The stabilizer is the previous odd group. Counting hyperbolic pairs recursively and dividing by $r!$ gives
 $$
  M_r=\frac{2^{r(r-1)/2}}{r!}\prod_{j=1}^{\lfloor(r-1)/2\rfloor}(1-4^{-j}).
 $$
@@ -24,4 +24,4 @@ Different frames have different cubics. Indeed the common eigenspaces of all mul
 $$
             2^d \sum_{j=0}^T\binom qj \le 2^q.
 $$
-For each source and fixed seed, different flip sets give different transcripts at their first divergence. This proves the inequality even adaptively. The same counting argument uses $M_r$ for exact frame learning on the promise. The product code on an $r$ by $r$ by $r$ box with sufficient repetition gives a polynomial upper bound $O(r^3+T)$ for the larger learning task. No such cubic bill is needed for the frame promise in §04.
+For each source and fixed seed, different flip sets give different transcripts at their first divergence. This proves the inequality even adaptively. The same counting argument uses $M_r$ for exact frame learning on the promise. The product code on an $r$ by $r$ by $r$ box with sufficient repetition gives a polynomial upper bound $O(r^3+T)$ for the larger learning task. The frame promise reduces the order to quadratic in §03.

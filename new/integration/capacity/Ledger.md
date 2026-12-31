@@ -171,3 +171,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## Borrowed exterior memory
 
 [Report 18](../report-18/README.md) · [Offline atlas](../report-18/index.html). A [two-way suffix test](../report-18/02-borrow.md) decides when a later reply can replace a receipt. [Repeated sign](../report-18/03-price.md) with two historical commands, payload three and error 1/3 costs 27 classical points or 23 quantum dimensions for one later call. [Best matched return](../report-18/05-eight.md) raises the quantum price to 24. [Anonymous calibration](../report-18/01-binding.md) certifies profiles. [Writable roots](../report-18/06-root.md) certify parity and one of two frames in exactly $n^2$ adaptive scalar calls.
+
+## Noisy binary trilinear forms
+
+[Report 19](../report-19/README.md) · [Offline atlas](../report-19/index.html). A stable orthonormal frame under $T$ substitutions costs $\Theta(r^2+T)$ scalar queries for [zero-error acquisition in expectation](../report-19/03-global.md) and for [deterministic verification](../report-19/02-certificate.md). [Paired frames](../report-19/07-pairs.md) force the quadratic verification lower bound even with feedback. [Rank six, two flips](../report-19/06-twelve.md) costs 12 adaptive, 13 fixed or 9 to verify a particular proposal with a fixed list.
