@@ -21,7 +21,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
 - `f18_best_count_proof.py` (and `.out`): the crossover at nine for every m (section 35).
-- `lean/IdealPTE.lean`: equal-size pairs of size k + 1 sharing k power sums, k <= 9 and 11 (section 34).
+- `lean/IdealPTE.lean`: equal-size pairs of size k + 1 sharing k power sums, k <= 9 and 11; the product-free version of B15 (section 34).
 - `b16_decoder_J.py` (and `.out`): the parity decoder with no extra mean (section 33).
 - `b16_p5_m16.py` (and `.out`): checks of the short proof for p = 5, length 16 (section 32).
 - `lean/B16FiveFinal.lean`: the p = 5 collision side, kernel-checked (section 30).

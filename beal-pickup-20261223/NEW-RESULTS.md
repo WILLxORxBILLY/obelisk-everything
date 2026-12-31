@@ -2846,13 +2846,23 @@ nonconstant rational list of a candidate length.
 - One mean below the range, no collision was found in small boxes for (3, 5), (3, 7), (5, 7) and
   (3, 11). So whether J is the true minimum is not shown.
 
-**Still open:** an even candidate length. Its mean can have a power of 2 in the denominator, so the
-deviations are not 2-adic integers; 2d's version uses h extra means there.
+**Even alternative lengths:** done in the parallel lane (commit 001d606, `prime/README.md`). It tests
+one odd length n against alternatives m, with condition (*): no even a, 0 < a < n, and b with
+m·a = n·b mod 2^J. It uses the same centering on the mean and needs no extra mean. That covers 2d's
+even case (for example (11, 56) with J = 10).
 
-## 34. The same-length rational minimum: N(8) = 9 (open item 7; `lean/IdealPTE.lean`)
+## 34. Same-length lists sharing k power means: size k + 1 (`lean/IdealPTE.lean`); B15's N(8) itself stays open
 
-**Question (B15, ledger entry 57).** n_Q(k) is the least size of two different lists of rationals,
-of equal size, with the same first k power means. The record gave k + 1 <= n_Q(k) <= k(k - 1) and
+**Correction (made in the same pass, after section 36's source was read).** B15's N(8) is about the
+equal-product problem: positive lists with equal geometric means (the log tie), equal power means
+1..k-1, and a first difference at power k. The ledger's entries 55 and 56 show this: the
+equal-product transform, and the real minimum Prod(t - i) + small·t, which keeps the product fixed.
+The parallel lane reads it the same way ("9 through 12 per side"). The result below drops the
+product condition, so it does not settle N(8). It stays as a true result about the product-free
+version.
+
+**Question answered here (the product-free version).** n(k) is the least size of two different lists
+of rationals, of equal size, with the same first k power means. The record gave k + 1 <= n_Q(k) <= k(k - 1) and
 9 <= N(8) <= 12. Scaling makes the question one about integers, so it is the Prouhet-Tarry-Escott
 problem, and size k + 1 is its "ideal" case.
 
@@ -2864,13 +2874,21 @@ the same polynomial (t - a_1)...(t - a_n), and they are the same list. So n_Q(k)
 of different lists of size k + 1 with equal power sums 1..k for each of these k. For k = 8 it is
 Letac's 1942 pair:
   {0, 24, 30, 83, 86, 133, 157, 181, 197} and {1, 17, 41, 65, 112, 115, 168, 174, 198}.
-So **N(8) = 9**, and n_Q(k) = k + 1 for k <= 9 and k = 11.
+So, without the product condition, the least size is 9 for 8 means, and k + 1 for k <= 9 and k = 11.
 
 **k = 10 and k >= 12: open.** This is the open ideal Prouhet-Tarry-Escott problem. No pair of size
 11 is known, and none of size 13 or more. The published searches (Borwein, Lisonek and Percival,
 Math. Comp. 2003; "Ideal solutions in the Prouhet-Tarry-Escott problem", Math. Comp. 2024) found
 none in their ranges. So the record's claim "n_Q(k) = k + 1 in general" is a famous open problem,
 not something to settle here.
+
+**B15's question (with equal products): still 9 <= N(8) <= 12.**
+- Lower bound: the product and the power sums 1..7 fix e_1..e_7 and e_n. At n = 8 that is every
+  e_i, so n >= 9.
+- At n = 9 a collision means two monic degree-9 polynomials with 9 positive rational roots each
+  that differ only by c·x: f(x) - g(x) = c·x. This is a "linear-term" variant of the ideal
+  Prouhet-Tarry-Escott problem.
+- Whether such a pair exists is not settled here.
 
 **In the algorithm's terms:**
 - The record is the first k power means, at a fixed length.
@@ -2971,15 +2989,17 @@ every m.
    (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
    64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40, 47.
 2. p = 7 collisions: found (the first at 31 in class 3; section 23).
-3. The parity decoder with the least number of means: for odd lengths the extra mean is removed
-   (section 33, proved and tested); for an even length it is still open.
+3. The parity decoder with the least number of means: answered. Odd candidate lengths: section 33.
+   An odd length tested against alternatives of any parity, including 2d's even length: the
+   parallel lane (commit 001d606, `prime/README.md`), by the same centering on the mean (section 36).
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m: proved in a parallel lane (commit 001d606, computer-assisted) and
    replayed here (section 36). Open there: the least support, between 3m/4 - O(log m) and m + 1.
 6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
    explicit error bounds).
-7. Same-length rational minimum: N(8) = 9, and n_Q(k) = k+1 for k <= 9 and k = 11 (section 34,
-   Lean). Open for k = 10 and k >= 12: the ideal Prouhet-Tarry-Escott problem.
+7. Same-length rational minimum with equal products (B15): still 9 <= N(8) <= 12. Size 9 needs two
+   monic degree-9 polynomials with positive rational roots that differ only by c·x. Without the
+   product condition the minimum is k + 1 for k <= 9 and k = 11 (section 34, Lean).
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
 9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
