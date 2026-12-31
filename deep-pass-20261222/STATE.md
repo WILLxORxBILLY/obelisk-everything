@@ -75,6 +75,7 @@ Why equal weight is a fixed point (`killing_check.py`): the number of family mem
   - K3 is OBL-TIEBREAK's ONCE law. The weights need a counting convention.
   - No contract is forced by the frame.
   - The six steps run as an executor (`open-questions/ALGORITHM-AS-EXECUTOR.md`, Dec 29): refuted by audit N5. The least-first order was supplied, and what holds is K4 and K3 run in particular orders.
+  - Whether K4 is compositional under .obl's `compose` does not apply as asked (Dec 31). `compose` joins lines between boundary ports, and .obl refuses to treat generated profiles as ports (`CONTRACTS.md`, Limits).
 - **The item reading with a bounded record** (`open-questions/ITEM-READING.md`, `item_reading_check.py`, Dec 30; corrected after audit N7).
   - With F18's turn read as changing an item in place (F18 says nothing about "what record they leave") and items read as positions, three once-per-distinction duties (item pairs, ordered item pairs, meaning pairs) always end and keep the closure. Their final multiset of meanings depends on the execution (who acts and in what order) in 47 of 47 starts up to 5 items.
   - With identity by derivation (F13), the turn duty with item pairs never ends.
