@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`fdc830ba…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_12.pl`) were run here on `6dd8e3e5…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl` to `fix_price_3.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
+- The report matches the sha256 the Ellis session gave (`57f9182d…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_price_13.pl`) were run here on `fdc830ba…`; the result matches. First version `70f8074d…`, corrected by `fix_price.pl` to `fix_price_3.pl`. The list is five things, not four; the fifth is where each thing is (fifty-first run). It was written at Billy's "Force the full price". It is about a formulation, against decisions 3 and 4, as it says, and it advises keeping that formulation beside the bare register and not in the chain.
 - Lean: `checks/EllisPrice.lean` (the report's `Price.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `no_clock_shows`, `strength_is_unit`, `one_number_no_bend` and `plus_no_news` are short: what they say lies in their premises, as the report says of the first.
 - `.obl`: `checks/ellis/obl/fiftieth/` holds `P1_tick_or_link.obl` and its generator `gen_p1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Notes from the framework session: P1 shows on a strip of two places and two ticks that a turn of the ring takes links to ticks. [Mine] The same holds on every square or hypercubic net, which has a symmetry swapping a space direction with time, so no comparison on such a net tells ticks from links. Lovelock's theorem (four dimensions, a store of lengths only, at most second differences, a law that keeps its own sums) gives Einstein's law with one free number, as the report says; that a conformal factor alone bends no light is the known fault of Nordström's law. Line 4 is the coupling of matter to lengths (a clock reads the length of its own line); it is apart from lines 1 and 2, and it is the same statement as "matter's store is M times the length of its line". The papers were not read here.
@@ -19,7 +19,7 @@ Runs 41 to 49 built one added formulation, with a pull, news, and a space that g
 | | What must be added | Goes against | Without it |
 |---|---|---|---|
 | **0** | **Where each thing is, once.** Each thing is at a place (51). Only the start must say where, and how fast it goes. From there on it follows (`MOVE.md`, 53) | Decision 3 | No comparing can say it. A place that is other to a thing would take away all weight [Lean: `place_no_thing`, `no_where` in `Heavy.lean`] |
-| **1** | **Lengths.** A number for each link between places, ticks among them | Decision 3 | Nothing in the bare register slows all clocks near a crowd (41), and nothing grows (35, 36) |
+| **1** | **Lengths.** A number for each link between places, ticks among them. So they also say which things are places, and which are next to each other (`CHOICE.md`, 61) | Decision 3 | Nothing in the bare register slows all clocks near a crowd (41), and nothing grows (35, 36) |
 | **2** | **One store.** All lengths together have a store, and as they really run, a small change of any one of them costs nothing | Decision 3 | Lengths do as they like. By chance alone, news smears like heat (43). That rule comes from no store [Lean: `smear_no_store`] |
 | **3** | **News never carries less than nothing.** | Decision 4 | A tick may count like a link. Then there are no waves [Lean: `plus_no_news`] |
 | **4** | **Things go by the lengths.** A thing acts as often as its line is long | Decision 3 | No clock shows any of it [Lean: `no_clock_shows`] |
@@ -43,7 +43,7 @@ Why the third goes against decision 4: the law must know which edge is a tick an
 ## What the start must give
 
 - Two parts that are silent to each other: places, and things.
-- A net of three directions. With two there is no such news (44).
+- Room for a net of three directions. With two there is no such news (44). Which net it is, the lengths say: the same things can be a cube and a row with a branch (61).
 - How much matter, and how fast space grows at some size.
 - Many cells: about a million or more (47), and about 60,000 places round the sun at Mercury's distance (54).
 - For nature also one number: what an empty cell holds. It may stand in the law or in the start (48).

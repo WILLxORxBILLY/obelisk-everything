@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`3564f4d9…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_44.pl`) were run here on `ef804fa5…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`4e4bb750…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_45.pl`) were run here on `3564f4d9…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to sixtieth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`, `EDGE.md`, `LOSS.md`, `SHINE.md`, `VOID.md`, `PLACES.md`, `UNFOLD.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to sixty-first runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`, `EDGE.md`, `LOSS.md`, `SHINE.md`, `VOID.md`, `PLACES.md`, `UNFOLD.md`, `CHOICE.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -97,7 +97,7 @@ Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the
 | | |
 |---|---|
 | **The same shape** | The cells with a length on each edge are a formulation that he has used himself, with R. M. Williams in 1981 and 1984 (45). Time belongs to lines, and not to surfaces, and two lines that meet again can differ (39). That space has no end can never be proved, and that it is closed might be seen (38; the closest match). Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this was the weakest of the likenesses; in the formulation of run 44 it is the only thing that the pace of clocks can read). A closed space with everything spread evenly. One factor for all distances, but only on paper: no ruler sees it grow (35). No direction of time at a higher level, if the law below can be undone (1) |
-| **Not given** | Three dimensions (they are put in with the start). Any length. A duration, but for the number of acts on a line (39). How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
+| **Not given** | Three dimensions (they are put in with the lengths. A start only has room for them: the same things are a cube and a row with a branch, 61). Any length. A duration, but for the number of acts on a line (39). How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
 | **Against him** | For him matter sets the pace of clocks. Here a crowd does nothing to a clock that keeps to itself, since the law reads the two and no third (40). His future is open. Here the start decides what is made. His space expands. Here distances in links shrink, and no ruler that is kept, or made again in the same way, sees them grow (35), in any start (36). (In the formulation of line 6 space does expand, and by his own law: in fine cells it is Friedmann's (47). It can speed up, as nature's does, if empty cells hold something. How much is in the start, as in the law that he argues for (48).) Rulers that are alike can differ by their age, and nature's do not. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
 
 The same shape is not the same thing. Each match is between a pattern of comparisons and a pattern in an equation, and the names on the Obelisk side are mine.
@@ -115,6 +115,7 @@ The same shape is not the same thing. Each match is between a pattern of compari
 - That without the sign no lasting reading shows a step (24).
 - That the sign is not supplied (25).
 - That the common factor of all distances is like the scale factor of the universe in more than form (17, taken back in 35).
+- That three dimensions are put in with the start (61).
 
 ## 7. The next reduction
 
@@ -122,7 +123,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: which of all made things are places?** The register never makes a plain net with more places than its start has items (59), and it makes all of them in the first beats. In space they show only where there is room (60). But most made things are next to about half of all, and those cannot be places.
+**The question to force now is: how does a new place go in where there are three directions?** No thing is a place by itself. A place is a thing that has lengths (61). In a row a new place goes in by one act. In space a link is shared by a ring of cells, and all of them must make way.
 
 ## 8. How it was checked
 
@@ -170,3 +171,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 58 | `VOID.md` |
 | | | 59 | `PLACES.md` |
 | | | 60 | `UNFOLD.md` |
+| | | 61 | `CHOICE.md` |
