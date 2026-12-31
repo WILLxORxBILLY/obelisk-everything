@@ -1,0 +1,752 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 12 · A contact that answers</title>
+<style>
+:root{--ink:#142937;--green:#006e61;--light:#e1f0e9;--blue:#3356a6;--orange:#aa4522;--rule:#cfdbdc;--muted:#466375;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:#f3f6f5;color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}
+header{background:#142937;color:#fff;padding:2.3rem 0 2rem}
+main,header>div{width:min(1030px,94vw);margin:auto}
+header p{font-size:19px;color:#d3e8e7;margin-bottom:0}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font:normal clamp(35px,6vw,69px)/1.08 Georgia,serif;margin:.28em 0}
+h2{font:normal clamp(27px,4vw,39px)/1.13 Georgia,serif;margin:.23em 0 .5em}
+h3{font-size:18px}
+p{max-width:79ch}
+a{color:inherit}
+.eyebrow{font:600 13px/1.45 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+header .eyebrow{color:#83dfcb}
+nav{background:#fff;border-bottom:1px solid var(--rule);padding:13px max(3vw,calc((100vw - 1030px)/2));display:flex;align-items:center;gap:.7rem 1.6rem;flex-wrap:wrap;font-size:15px;font-weight:650;color:var(--green)}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+section{margin:35px 0 44px;scroll-margin-top:1rem}
+.panel,.plate{border:1px solid var(--rule);background:white;border-radius:10px;margin-bottom:1rem}
+.panel{padding:clamp(12px,2.3vw,24px)}
+.plate, .scroll{overflow:auto}
+.plate svg{display:block;width:100%;min-width:800px;height:auto}
+.row{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.grid>*{min-width:0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row+.row,.mt,form+form{margin-top:13px}
+.top{align-items:start}
+.col{min-width:0;display:grid;gap:5px}
+.grow{flex:1;min-width:min(100%,225px)}
+button,select,input{font:600 15px/1.45 system-ui,sans-serif;color:var(--ink);padding:.55em .8em;border:1px solid #9dafb7;border-radius:6px;background:#fff;max-width:100%}
+input{font:15px/1.5 var(--mono);min-width:0}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:var(--light);color:var(--green)}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button.main:hover{background:#064a41}
+button:disabled{opacity:.55;cursor:default}
+label,small,.note{font-size:15px;color:var(--muted)}
+label{font-weight:600}
+code,.num,.node,#path{font-family:var(--mono);overflow-wrap:anywhere}
+#path{font-size:16px}
+#codebits{display:flex;flex-wrap:wrap;gap:4px;margin:1rem 0}
+#codebits span{font:600 15px var(--mono);background:var(--ink);color:white;display:block;padding:5px;border-radius:4px}
+#codebits span:nth-child(even){background:var(--green)}
+#winner,#choice{margin-top:12px}.result{padding:.9rem;background:#eaf6f0;border-left:4px solid var(--green);border-radius:4px;overflow-wrap:anywhere}
+.result strong{color:var(--green)}
+.bad{background:#fff0ed;border-color:var(--orange);color:#912e08}
+.node{border-left:3px solid var(--blue);padding:.7rem 1rem;background:#f0f4fb;border-radius:4px}
+.node.right{border-color:var(--orange);background:#fdf3ef}
+.node button{margin-top:.6rem}
+table{border-collapse:collapse;min-width:100%;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:.5rem .65rem;font-variant-numeric:tabular-nums}
+th{color:var(--muted);background:#f5f8f8}
+th:first-child,td:first-child{text-align:left}
+details{margin:1rem 0}
+summary{overflow-wrap:anywhere;cursor:pointer;color:var(--green);font-weight:600}
+#player{flex:1;min-width:120px;accent-color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(15,minmax(25px,1fr));gap:4px;min-width:480px}
+#steps button{font:16px var(--mono);padding:.5em .25em}
+#steps button.on{background:var(--ink);color:white}
+#range{display:flex;gap:5px;align-items:center;margin:.9em auto;flex-wrap:wrap}
+#range b{background:var(--green);color:white;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;font:600 18px var(--mono)}
+#junctions button{font:15px var(--mono)}
+footer{border-top:1px solid var(--rule);padding:1rem 0 2rem;font-size:15px;color:var(--muted)}
+:focus-visible{outline:3px solid #3980d0;outline-offset:3px}
+@media(max-width:735px){.grid{grid-template-columns:1fr}.plate::before{content:'Scroll horizontally for the full plate →';display:block;padding:7px 12px;font-size:13px;color:var(--green);background:var(--light)}header{padding:1.5rem 0}body{font-size:16px}nav{gap:.6rem 1rem}}
+@media print{header{background:white;color:var(--ink)}header p{color:var(--ink)}.plate svg{min-width:0}.plate,.panel{break-inside:avoid}nav,.plate::before{display:none!important}.scroll{overflow:visible}table{font-size:11px}td,th{padding:3px}}
+:root{--red:#bb4623}
+.panel h3{margin:.2rem 0 .6rem}.panel+.panel{margin-top:16px}.grid+p{margin-top:12px}
+#controls{justify-content:space-between}
+#matrix button,#roles button,#bank button{font:600 15px var(--mono);padding:.43em .1em}
+#matrix button,#roles button{width:100%;min-width:36px}
+#matrix{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;gap:4px;font:16px var(--mono)}
+#roles{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;align-items:center;gap:4px}
+#roles button[aria-pressed=true],.activeflag{background:#fff1ed;color:var(--orange);border-color:var(--orange)}
+#matrix button[aria-pressed=true],#bank button[aria-pressed=true]{background:var(--green);color:white}
+#bank button[aria-pressed=true].changed{background:var(--orange);color:white;border-color:var(--orange)}
+#bank{display:grid;grid-template-columns:repeat(9,minmax(22px,1fr));gap:4px}
+#bank button{padding:9px 2px}#weave{display:grid;grid-template-columns:repeat(16,minmax(28px,1fr));gap:4px;min-width:520px}
+.slot{text-align:center;padding:7px 2px;border-radius:4px;background:#edf2f4;color:var(--muted);font:14px var(--mono)}
+.slot b{display:block;color:var(--ink);font-size:18px;margin-top:6px}
+.slot.filled{background:var(--blue);color:white}.slot.odd{background:var(--orange)}.slot.filled b{color:white}
+tr.focus td{background:#e1f0e9;color:#004b40;font-weight:650}
+#bus{width:100%;accent-color:var(--green)}
+#treeview svg{display:block;margin:auto;max-width:980px;min-width:560px;width:100%;height:auto}
+#treeview svg line{stroke-width:2}
+#treeview svg text{font:600 14px var(--mono)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:.4em 0}
+.pills span{font:15px var(--mono);color:var(--blue);background:#eef2fb;border-radius:4px;padding:4px 9px}
+#treeerror:empty,#bankerror:empty{display:none}
+#bridge{border-left-color:var(--blue);background:#eef3fc}
+#bankout{min-height:98px}
+div+details{margin-top:18px}
+@media (max-width:400px){#matrix{font-size:13px;gap:2px}#matrix button,#roles button{min-width:26px;padding:.45em 0}}
+</style></head><body>
+<header><div><div class="eyebrow">Obelisk &nbsp;/&nbsp; Blueprint 12 &nbsp; · &nbsp; Physical access</div>
+<h1>A contact that answers</h1>
+<p>Acquire a comparison law and a reader. Recover both branches of a marked tree. Then watch one named recipient respond on a fixed schedule.</p></div></header>
+<nav><a href="#learn">01 &nbsp;Acquire</a><a href="#move">02 &nbsp;Transport</a><a href="#trees">03 &nbsp;Split</a><a href="#response">04 &nbsp;Respond</a><a href="#price">05 &nbsp;Measure</a></nav>
+<main>
+<section id="learn"><div class="eyebrow">01 / A common installation</div><h2>What can the bank tell us?</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 385" width="980" height="385" role="img"><title>From incident names to a reversible response</title><desc>The upper path uses typed positive production. The lower path keeps actual literal endpoints.</desc><rect x="0" y="0" width="980" height="385" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">From incident names to a reversible response</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">The upper path uses typed positive production. The lower path keeps actual literal endpoints.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.1</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><rect x="30" y="106" width="212" height="136" rx="7" fill="#e6f4ef"/><text x="45" y="132" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="start">01   PREPARE</text><text x="45" y="166" fill="#142937" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">64 names</text><text x="45" y="197" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">63 literal tags</text><text x="45" y="221" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">1 shared reader</text><path d="M244 172 L264 172" stroke="#466375" stroke-width="2" fill="none"/><path d="M257 167 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="266" y="106" width="212" height="136" rx="7" fill="#e6f4ef"/><text x="281" y="132" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="start">02   ACQUIRE</text><text x="281" y="166" fill="#142937" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">21 answers</text><text x="281" y="197" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">15 comparisons</text><text x="281" y="221" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">6 axis roles</text><path d="M480 172 L500 172" stroke="#466375" stroke-width="2" fill="none"/><path d="M493 167 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="502" y="106" width="212" height="136" rx="7" fill="#eef3ff"/><text x="517" y="132" fill="#3356a6" font-size="14" font-weight="700" font-family="monospace" text-anchor="start">03   EXECUTE</text><text x="517" y="166" fill="#142937" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">45-bit packet</text><text x="517" y="197" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Join and Split</text><text x="517" y="221" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Two live branches</text><path d="M716 172 L736 172" stroke="#466375" stroke-width="2" fill="none"/><path d="M729 167 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="738" y="106" width="212" height="136" rx="7" fill="#fff1e8"/><text x="753" y="132" fill="#aa4522" font-size="14" font-weight="700" font-family="monospace" text-anchor="start">04   RESPOND</text><text x="753" y="166" fill="#142937" font-size="21" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">6-bit request</text><text x="753" y="197" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">63 wired sites</text><text x="753" y="221" fill="#142937" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">One response</text><path d="M845 242 L845 286" stroke="#aa4522" stroke-width="2" fill="none"/><path d="M700 286 L845 286" stroke="#aa4522" stroke-width="2" fill="none"/><path d="M840 252 l5 -8 5 8" stroke="#aa4522" fill="none" stroke-width="2"/><rect x="30" y="261" width="670" height="50" rx="7" fill="#eff3f5"/><text x="46" y="292" fill="#142937" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Parallel source</text><text x="204" y="292" fill="#466375" font-size="17" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">68-bit literal tree → Open → installed end address</text><path d="M30 333 L950 333" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="361" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Two tree languages can request the same name. A common address does not identify their histories.</text></svg>
+</div>
+<div class="panel">
+<h3>Choose the installed specimen</h3>
+<p class="note">Each nonzero six-bit name i has a representative i + (1 + Q(i))e. The 64th name f reads its role. XORing representatives 1 through 7 recovers e. The controller can now compare their roles and their mutual actions.</p>
+<div class="row"><button id="std">Adjacent pairs</button><button id="shift">Same law, new chart</button><button id="shear">New law and chart</button><button id="bad">Degenerate trial</button></div>
+<div class="grid top mt">
+<div><h3>15 comparisons · B</h3><div id="matrix"></div>
+<p class="note mt">Edit the upper triangle. The opposite entries follow by symmetry. Every diagonal entry is zero.</p></div>
+<div><h3>6 axis roles · Q</h3><div id="roles"></div>
+<p class="note mt">A zero labels a fresh value. A one labels a mark. The comparisons by themselves leave 36 possible plus charts.</p>
+<div class="row"><button class="main" id="apply">Acquire these answers</button><button id="reset">Revert edits</button></div>
+<div id="acquired" class="result mt" role="status"></div></div></div>
+<form id="contextForm" class="row"><label class="col grow">19-bit context address · 0 through 499,967<input required id="ctx" inputmode="numeric" maxlength="7"></label><button>Expand and install</button></form>
+<p id="ctxmsg" class="note mt" role="status"></p>
+<details><summary>How a comparison becomes a bit</summary>
+<p class="note mt">For tags u and v, turning v by u and by u + e produces two answers. Their XOR is B(u,v)e because e is silent to every tag. The chart bit is 1 ⊕ B(f,u). The explorer reconstructs both fields from these probes. It refuses singular or minus specimens in the editor. The native processor assumes a sound installation.</p>
+<p class="note">A fixed panel uses 21 answers. An adaptive strategy needs exactly 20 in the worst case. The 499,968 possible contexts fit in 19 bits. That makes 64 bits together with one typed packet. A positive-only certificate is a separate delivery task. No question is issued automatically by the comparison law.</p>
+</details>
+<details><summary>Try authenticated makers as evidence instead</summary>
+<p class="note mt">A complete star lists ten distinct unordered pairs of fresh inputs producing the same mark. Two distinct complete stars identify law and chart together. Bare hits lack the role information this test needs.</p>
+<div class="row"><label class="col">First output<select id="starA"></select></label><label class="col">Additional output<select id="starB"></select></label><button id="repeat">Repeat the first</button></div>
+<div id="makers" class="pills"></div><div class="result" id="residual"></div>
+</details></div></section>
+<section id="move"><div class="eyebrow">02 / Paired action</div><h2>Carry the reading through a turn</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 414" width="980" height="414" role="img"><title>The same actor reaches two recipients</title><desc>Adjacent pairs, chart zero. Acting by the lifted tag of 1 on the marked value 3 can erase the reading mid-call.</desc><rect x="0" y="0" width="980" height="414" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">The same actor reaches two recipients</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Adjacent pairs, chart zero. Acting by the lifted tag of 1 on the marked value 3 can erase the reading mid-call.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.2</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="126" fill="#142937" font-size="15" font-weight="700" font-family="monospace" text-anchor="start">STEP</text><text x="30" y="194" fill="#006e61" font-size="15" font-weight="700" font-family="monospace" text-anchor="start">PAYLOAD</text><text x="30" y="265" fill="#3356a6" font-size="15" font-weight="700" font-family="monospace" text-anchor="start">READER</text><text x="30" y="327" fill="#466375" font-size="15" font-weight="700" font-family="monospace" text-anchor="start">ROLE</text><text x="212" y="126" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">Start</text><circle cx="212" cy="187" r="27" fill="#006e61"/><text x="212" y="193" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">3</text><path d="M246 187 L342 187" stroke="#466375" stroke-width="2" fill="none"/><path d="M335 182 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><circle cx="212" cy="258" r="27" fill="#3356a6"/><text x="212" y="264" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">128</text><path d="M246 258 L342 258" stroke="#466375" stroke-width="2" fill="none"/><path d="M335 253 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="158" y="299" width="108" height="42" rx="6" fill="#e6f4ef"/><text x="212" y="326" fill="#006e61" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Marked</text><text x="375" y="126" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">Turn tag</text><circle cx="375" cy="187" r="27" fill="#006e61"/><text x="375" y="193" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">66</text><path d="M409 187 L505 187" stroke="#466375" stroke-width="2" fill="none"/><path d="M498 182 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><circle cx="375" cy="258" r="27" fill="#3356a6"/><text x="375" y="264" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">128</text><path d="M409 258 L505 258" stroke="#466375" stroke-width="2" fill="none"/><path d="M498 253 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="321" y="299" width="108" height="42" rx="6" fill="#fff1e8"/><text x="375" y="326" fill="#aa4522" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Fresh</text><text x="538" y="126" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">Turn reader¹</text><circle cx="538" cy="187" r="27" fill="#006e61"/><text x="538" y="193" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">66</text><path d="M572 187 L668 187" stroke="#466375" stroke-width="2" fill="none"/><path d="M661 182 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><circle cx="538" cy="258" r="27" fill="#3356a6"/><text x="538" y="264" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">193</text><path d="M572 258 L668 258" stroke="#466375" stroke-width="2" fill="none"/><path d="M661 253 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="484" y="299" width="108" height="42" rx="6" fill="#e6f4ef"/><text x="538" y="326" fill="#006e61" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Marked</text><text x="701" y="126" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">Undo reader</text><circle cx="701" cy="187" r="27" fill="#006e61"/><text x="701" y="193" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">66</text><path d="M735 187 L831 187" stroke="#466375" stroke-width="2" fill="none"/><path d="M824 182 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><circle cx="701" cy="258" r="27" fill="#3356a6"/><text x="701" y="264" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">128</text><path d="M735 258 L831 258" stroke="#466375" stroke-width="2" fill="none"/><path d="M824 253 l7 5 -7 5" stroke="#466375" fill="none" stroke-width="2"/><rect x="647" y="299" width="108" height="42" rx="6" fill="#fff1e8"/><text x="701" y="326" fill="#aa4522" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Fresh</text><text x="864" y="126" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="middle">Undo tag</text><circle cx="864" cy="187" r="27" fill="#006e61"/><text x="864" y="193" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">3</text><circle cx="864" cy="258" r="27" fill="#3356a6"/><text x="864" y="264" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">128</text><rect x="810" y="299" width="108" height="42" rx="6" fill="#e6f4ef"/><text x="864" y="326" fill="#006e61" font-size="17" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">Marked</text><path d="M30 360 L950 360" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="389" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">¹ Only the reader moves at the second step. The completed pair of turns preserves the old reading.</text></svg>
+</div>
+<div class="panel">
+<div class="row"><label class="col">Payload name<select id="payload"></select></label>
+<label class="col">Actor name<select id="actor"></select></label>
+<button id="carry" class="main">Next turn</button><button id="rewind">Restart</button><button id="eraser">Find an erasing hit</button></div>
+<div class="scroll mt" id="timeline"></div>
+<div class="result mt" id="readout"></div>
+<p class="note mt">The physical reader is f + d + t·e. With e = 64 and f = 128, its tag comparisons determine d but leave t unresolved. There are 36 operational charts and 72 actual reader values in this realization. Apply both turns in reverse order to restore the exact recipients.</p>
+</div></section>
+<section id="trees"><div class="eyebrow">03 / Typed positive composition</div><h2>Two ways to restore both children</h2>
+<div class="panel"><h3>Build a tree or enter a 45-bit packet</h3>
+<p class="note">A leaf names a fresh value. Each pair must hit and have two children of the same role. The arithmetic decoder uses the installed law and chart. Any change of installation reloads a new valid example.</p>
+<div class="row" id="samples"><button id="first">First maker</button><button id="second">Same mark, new pair</button><button id="four">Four leaves</button><button id="ten">Ten leaves</button><button id="mixed">Mixed hit</button><button id="padding">Padding</button></div>
+<div class="result mt">Packet 7,908,731,708,539 has root 27 under (16897, 0) and 24 under (17474, 12). <button id="same">Switch context and open these bits</button></div>
+<form id="treeform"  class="row"><label class="col grow">Fully grouped names<input required id="tree" autocomplete="off" maxlength="90"></label><button class="main">Build</button></form>
+<form id="packetform" class="row"><label class="col grow">Parent address<input required id="addr" inputmode="numeric" autocomplete="off" maxlength="24"></label><button>Open and split</button></form>
+<form id="pairform" class="row"><label class="col grow">Left address<input required id="left" inputmode="numeric" maxlength="24"></label><label class="col grow">Right address<input required id="right" inputmode="numeric" maxlength="24"></label><button>Join</button></form>
+<div class="result bad mt" id="treeerror" role="alert"></div>
+<div class="result mt" id="packet"></div><div id="codebits"></div>
+<div id="treeview" class="scroll"></div>
+<div class="grid" id="children"></div>
+<div class="row mt"><button id="emit" class="main">Request this root ↓</button><button id="link">Check for a literal path</button><button id="trap">No path · reset to standard</button></div>
+<div id="bridge" class="result mt"></div>
+<details open><summary>Interleave the same tree in 32 six-bit slots</summary>
+<p class="note mt">Even slots hold the left child and odd slots hold the right. The slot index appears above its value. A dash means absence. Each child occupies at most the low half before interleaving. Click either child above to deinterleave and continue.</p>
+<div class="scroll"><div id="weave"></div></div>
+<p class="note mt" id="wideResult"></p>
+</details>
+<details><summary>What changes when a refusal must be reported?</summary>
+<p class="note mt">With the adjacent-pair law and chart zero, vary fresh inputs 1 or 2 on the left against 2 or 4 on the right. Only the first row succeeds. The four input rows have even XOR in each independently encoded slot. A direct success flag has odd XOR. Every peak-two step preserves the even relation on this rectangle, so no extra width suffices for this flag.</p>
+<div class="scroll"><table><tr><th>Left</th><th>Right</th><th>Hit</th><th>Decision</th></tr><tr><td>1</td><td>2</td><td>1</td><td>Accept</td></tr><tr><td>1</td><td>4</td><td>0</td><td>Refuse</td></tr><tr><td>2</td><td>2</td><td>0</td><td>Refuse</td></tr><tr><td>2</td><td>4</td><td>0</td><td>Refuse</td></tr></table></div></details>
+</div>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 452" width="980" height="452" role="img"><title>Two different memory prices for typed trees</title><desc>A slot may take at most two or three distinct values at a single program step across all allowed inputs.</desc><rect x="0" y="0" width="980" height="452" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Two different memory prices for typed trees</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">A slot may take at most two or three distinct values at a single program step across all allowed inputs.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.3</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Fresh leaves</text><text x="176" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Packet values¹</text><text x="414" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Peak three · bits</text><text x="675" y="122" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Peak two · bits</text><text x="72" y="166" fill="#142937" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">2</text><text x="357" y="166" fill="#142937" font-size="17" font-weight="500" font-family="monospace" text-anchor="end">596</text><rect x="414" y="152" width="184" height="14" rx="4" fill="#e7edee"/><rect x="414" y="152" width="9.583333333333334" height="14" rx="3" fill="#006e61"/><text x="647" y="166" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">10</text><rect x="675" y="152" width="184" height="14" rx="4" fill="#e7edee"/><rect x="675" y="152" width="11.5" height="14" rx="3" fill="#3356a6"/><text x="908" y="166" fill="#3356a6" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">12</text><text x="72" y="209" fill="#142937" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">4</text><text x="357" y="209" fill="#142937" font-size="17" font-weight="500" font-family="monospace" text-anchor="end">134,996</text><rect x="414" y="195" width="184" height="14" rx="4" fill="#e7edee"/><rect x="414" y="195" width="17.25" height="14" rx="3" fill="#006e61"/><text x="647" y="209" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">18</text><rect x="675" y="195" width="184" height="14" rx="4" fill="#e7edee"/><rect x="675" y="195" width="23.0" height="14" rx="3" fill="#3356a6"/><text x="908" y="209" fill="#3356a6" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">24</text><text x="72" y="252" fill="#142937" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">6</text><text x="357" y="252" fill="#142937" font-size="17" font-weight="500" font-family="monospace" text-anchor="end">64,646,996</text><rect x="414" y="238" width="184" height="14" rx="4" fill="#e7edee"/><rect x="414" y="238" width="24.916666666666668" height="14" rx="3" fill="#006e61"/><text x="647" y="252" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">26</text><rect x="675" y="238" width="184" height="14" rx="4" fill="#e7edee"/><rect x="675" y="238" width="46.0" height="14" rx="3" fill="#3356a6"/><text x="908" y="252" fill="#3356a6" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">48</text><text x="72" y="295" fill="#142937" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">8</text><text x="357" y="295" fill="#142937" font-size="17" font-weight="500" font-family="monospace" text-anchor="end">38,771,846,996</text><rect x="414" y="281" width="184" height="14" rx="4" fill="#e7edee"/><rect x="414" y="281" width="34.5" height="14" rx="3" fill="#006e61"/><text x="647" y="295" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">36</text><rect x="675" y="281" width="184" height="14" rx="4" fill="#e7edee"/><rect x="675" y="281" width="92.0" height="14" rx="3" fill="#3356a6"/><text x="908" y="295" fill="#3356a6" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">96</text><text x="72" y="338" fill="#142937" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">10</text><text x="357" y="338" fill="#142937" font-size="17" font-weight="500" font-family="monospace" text-anchor="end">26,050,010,246,996</text><rect x="414" y="324" width="184" height="14" rx="4" fill="#e7edee"/><rect x="414" y="324" width="43.125" height="14" rx="3" fill="#006e61"/><text x="647" y="338" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">45</text><rect x="675" y="324" width="184" height="14" rx="4" fill="#e7edee"/><rect x="675" y="324" width="184.0" height="14" rx="3" fill="#3356a6"/><text x="908" y="338" fill="#3356a6" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">192</text><path d="M30 364 L950 364" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="395" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">¹ Includes every smaller positive size, 35 fresh values and a blank. Both bars use the same 192-bit scale.</text><text x="30" y="426" fill="#142937" font-size="16" font-weight="600" font-family="Arial, sans-serif" text-anchor="start">Peak two is sharp for successful splits. Adding a direct success flag makes that peak impossible.</text></svg>
+</div><div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" width="980" height="448" role="img"><title>Which typed trees can run as literal paths?</title><desc>One fixed bracketing and one ordered actor sequence must survive every intermediate junction.</desc><rect x="0" y="0" width="980" height="448" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Which typed trees can run as literal paths?</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">One fixed bracketing and one ordered actor sequence must survive every intermediate junction.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.6</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="115" fill="#466375" font-size="15" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Leaves</text><text x="140" y="115" fill="#466375" font-size="15" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Fraction with a start</text><text x="935" y="115" fill="#466375" font-size="15" font-weight="700" font-family="Arial, sans-serif" text-anchor="end">Trees admitted</text><text x="55" y="156" fill="#142937" font-size="18" font-weight="650" font-family="Arial, sans-serif" text-anchor="middle">2</text><rect x="140" y="140" width="390" height="20" rx="0" fill="#eef3ff"/><rect x="140" y="140" width="390.0" height="20" rx="0" fill="#006e61"/><text x="635" y="156" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">100.00%</text><text x="935" y="156" fill="#142937" font-size="18" font-weight="600" font-family="monospace" text-anchor="end">560</text><text x="55" y="206" fill="#142937" font-size="18" font-weight="650" font-family="Arial, sans-serif" text-anchor="middle">4</text><rect x="140" y="190" width="390" height="20" rx="0" fill="#eef3ff"/><rect x="140" y="190" width="370.5" height="20" rx="0" fill="#006e61"/><text x="635" y="206" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">95.00%</text><text x="935" y="206" fill="#142937" font-size="18" font-weight="600" font-family="monospace" text-anchor="end">127,680</text><text x="55" y="256" fill="#142937" font-size="18" font-weight="650" font-family="Arial, sans-serif" text-anchor="middle">6</text><rect x="140" y="240" width="390" height="20" rx="0" fill="#eef3ff"/><rect x="140" y="240" width="261.21875" height="20" rx="0" fill="#006e61"/><text x="635" y="256" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">66.98%</text><text x="935" y="256" fill="#142937" font-size="18" font-weight="600" font-family="monospace" text-anchor="end">43,209,600</text><text x="55" y="306" fill="#142937" font-size="18" font-weight="650" font-family="Arial, sans-serif" text-anchor="middle">8</text><rect x="140" y="290" width="390" height="20" rx="0" fill="#eef3ff"/><rect x="140" y="290" width="88.81403645833333" height="20" rx="0" fill="#006e61"/><text x="635" y="306" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">22.77%</text><text x="935" y="306" fill="#142937" font-size="18" font-weight="600" font-family="monospace" text-anchor="end">8,814,724,800</text><text x="55" y="356" fill="#142937" font-size="18" font-weight="650" font-family="Arial, sans-serif" text-anchor="middle">10</text><rect x="140" y="340" width="390" height="20" rx="0" fill="#eef3ff"/><rect x="140" y="340" width="23.83522775607639" height="20" rx="0" fill="#006e61"/><text x="635" y="356" fill="#006e61" font-size="17" font-weight="700" font-family="monospace" text-anchor="end">6.11%</text><text x="935" y="356" fill="#142937" font-size="18" font-weight="600" font-family="monospace" text-anchor="end">1,589,702,029,440</text><path d="M30 385 L950 385" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="419" fill="#466375" font-size="17" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Each bar starts at zero and ends at 100%. A tree with several starts counts once.</text></svg>
+</div>
+</section>
+<section id="response"><div class="eyebrow">04 / Physical destination</div><h2>One recipient changes</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 453" width="980" height="453" role="img"><title>Both histories engage the same endpoint</title><desc>Adjacent pairs, chart zero. The literal name stays installed while its writable profile changes and returns.</desc><rect x="0" y="0" width="980" height="453" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Both histories engage the same endpoint</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Adjacent pairs, chart zero. The literal name stays installed while its writable profile changes and returns.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.4</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="126" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Literal path</text><text x="326" y="126" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Dense parent</text><text x="550" y="126" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">End request</text><text x="769" y="126" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Recipient profile</text><path d="M82 191 L141 191" stroke="#006e61" stroke-width="2" fill="none"/><path d="M134 186 l7 5 -7 5" stroke="#006e61" fill="none" stroke-width="2"/><path d="M188 191 L245 191" stroke="#006e61" stroke-width="2" fill="none"/><path d="M238 186 l7 5 -7 5" stroke="#006e61" fill="none" stroke-width="2"/><path d="M293 191 L329 191" stroke="#006e61" stroke-width="2" fill="none"/><path d="M322 186 l7 5 -7 5" stroke="#006e61" fill="none" stroke-width="2"/><circle cx="59" cy="191" r="22" fill="#006e61"/><text x="59" y="197" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">10</text><circle cx="165" cy="191" r="22" fill="#006e61"/><text x="165" y="197" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">11</text><circle cx="269" cy="191" r="22" fill="#006e61"/><text x="269" y="197" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">15</text><rect x="334" y="167" width="112" height="48" rx="6" fill="#e6f4ef"/><text x="390" y="197" fill="#006e61" font-size="20" font-weight="700" font-family="monospace" text-anchor="middle">11,089</text><path d="M446 191 L572 237" stroke="#006e61" stroke-width="2" fill="none"/><path d="M82 283 L141 283" stroke="#3356a6" stroke-width="2" fill="none"/><path d="M134 278 l7 5 -7 5" stroke="#3356a6" fill="none" stroke-width="2"/><path d="M188 283 L245 283" stroke="#3356a6" stroke-width="2" fill="none"/><path d="M238 278 l7 5 -7 5" stroke="#3356a6" fill="none" stroke-width="2"/><path d="M293 283 L329 283" stroke="#3356a6" stroke-width="2" fill="none"/><path d="M322 278 l7 5 -7 5" stroke="#3356a6" fill="none" stroke-width="2"/><circle cx="59" cy="283" r="22" fill="#3356a6"/><text x="59" y="289" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">10</text><circle cx="165" cy="283" r="22" fill="#3356a6"/><text x="165" y="289" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">14</text><circle cx="269" cy="283" r="22" fill="#3356a6"/><text x="269" y="289" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">15</text><rect x="334" y="259" width="112" height="48" rx="6" fill="#eef3ff"/><text x="390" y="289" fill="#3356a6" font-size="20" font-weight="700" font-family="monospace" text-anchor="middle">11,090</text><path d="M446 283 L572 237" stroke="#3356a6" stroke-width="2" fill="none"/><circle cx="606" cy="237" r="34" fill="#aa4522"/><text x="606" y="243" fill="#ffffff" font-size="17" font-weight="700" font-family="monospace" text-anchor="middle">15</text><path d="M644 237 L751 237" stroke="#aa4522" stroke-width="2" fill="none"/><path d="M744 232 l7 5 -7 5" stroke="#aa4522" fill="none" stroke-width="2"/><text x="697" y="218" fill="#aa4522" font-size="15" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">axis 8</text><rect x="764" y="192" width="181" height="91" rx="8" fill="#fff1e8"/><text x="854" y="226" fill="#aa4522" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">79 → 71 → 79</text><text x="854" y="257" fill="#142937" font-size="16" font-weight="500" font-family="Arial, sans-serif" text-anchor="middle">Act and undo</text><text x="30" y="355" fill="#142937" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Requests to all 63 sites</text><rect x="30.0" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="44.58" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="59.16" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="73.74000000000001" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="88.32" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="102.9" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="117.48" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="132.06" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="146.64" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="161.22" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="175.8" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="190.38" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="204.96" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="219.54" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="234.12" y="372" width="12" height="24" rx="2" fill="#aa4522"/><rect x="248.7" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="263.28" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="277.86" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="292.44" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="307.02" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="321.6" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="336.18" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="350.76" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="365.34" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="379.92" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="394.5" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="409.08" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="423.66" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="438.24" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="452.82" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="467.4" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="481.98" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="496.56" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="511.14" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="525.72" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="540.3" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="554.88" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="569.46" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="584.04" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="598.62" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="613.2" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="627.78" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="642.36" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="656.94" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="671.52" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="686.1" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="700.68" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="715.26" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="729.84" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="744.42" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="759.0" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="773.58" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="788.16" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="802.74" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="817.32" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="831.9" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="846.48" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="861.0600000000001" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="875.64" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="890.22" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="904.8" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="919.38" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><rect x="933.96" y="372" width="12" height="24" rx="2" fill="#dce6e7"/><text x="30" y="426" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">The fixed wiring sends a nonzero actor only to name 15. Its original tag can test the changed recipient.</text></svg>
+</div>
+<div class="panel"><h3>Route an address to the common bank</h3>
+<p class="note">An actual responding device needs a writable recipient at each supplied name and a common trigger. The same sequence reaches all 63 sites. The chosen site sees a hitting actor. Every other site receives zero.</p>
+<div class="row"><button id="takeTyped">Typed root</button><button id="takeLiteral">Literal end · 11,089</button><button id="otherLiteral">Literal end · 11,090</button><button id="cancel">All off</button></div>
+<form class="row" id="literalform"><label class="col grow">68-bit Dense literal packet, adjacent-pair law<input type="text" id="literal" inputmode="numeric" required value="11089" maxlength="26"></label><button>Request the end</button></form>
+<div id="bankerror" class="result bad mt" role="alert"></div>
+<div id="origin" class="result mt"></div>
+<div class="grid mt top">
+<div><h3>63 fixed names · click to issue a test</h3><div id="bank"></div><p class="note mt">Green marks the addressed name at rest. Rust orange marks its changed recipient. Acknowledgment is a comparison to the original representative.</p></div>
+<div><label class="col">Stage<input type="range" id="bus" min="0" max="3" value="2"></label>
+<div class="row"><button id="go">Act</button><button id="ack">Acknowledge</button><button id="undo">Undo</button></div>
+<div id="bankout" class="result mt"></div>
+<div id="carryback" class="note mt"></div>
+<div id="stimulus" class="scroll mt"></div>
+<p class="note mt">The selected actor is the highest numbered pure axis y that hits the named tag. The current address changes only its applied value. No expression converts a generated profile into a new Port.</p>
+</div></div></div>
+</section>
+<section id="echoBox"><div class="eyebrow">04b / Private return</div><h2>Six turns at the same named site</h2>
+<div class="panel"><p>This second circuit follows the request above. Each site also supplies an independent bit. Change that bit and watch the answer change while the pulse stays the same.</p>
+<button id="flipEcho">Toggle reply</button><div id="echoInfo" class="result mt"></div><div id="echoState" class="scroll mt"></div><p id="echoMiss" class="note mt"></p>
+<p>After setup the bank uses 378 turns for 63 encounters. Preparing and clearing the request takes 3,030 turns. Reading the 63 local bits and restoring work takes 2,520 more.</p></div></section>
+<section id="price"><div class="eyebrow">05 / Resource ledger</div><h2>What the implementation pays</h2>
+<div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 463" width="980" height="463" role="img"><title>A wider packet can take fewer turns</title><desc>Both scales begin at zero. Costs cover each issued service with direct addressing, before external traffic.</desc><rect x="0" y="0" width="980" height="463" rx="0" fill="#ffffff"/><text x="30" y="37" fill="#142937" font-size="24" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">A wider packet can take fewer turns</text><text x="30" y="64" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">Both scales begin at zero. Costs cover each issued service with direct addressing, before external traffic.</text><text x="950" y="35" fill="#006e61" font-size="14" font-weight="700" font-family="monospace" text-anchor="end">OBL  /  12.5</text><path d="M30 84 L950 84" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="124" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Operation</text><text x="186" y="124" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Packet</text><text x="310" y="124" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Issued turns</text><text x="663" y="124" fill="#466375" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Installed slots</text><text x="30" y="170" fill="#006e61" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Load</text><text x="239" y="170" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">45</text><rect x="310" y="156" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="156" width="7.568370781324994" height="15" rx="1" fill="#006e61"/><text x="584" y="170" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">28,366</text><rect x="663" y="156" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="156" width="14.884054802506924" height="15" rx="1" fill="#006e61"/><text x="937" y="170" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">1,141</text><text x="30" y="211" fill="#006e61" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Join</text><text x="239" y="211" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">45</text><rect x="310" y="197" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="197" width="179.0" height="15" rx="1" fill="#006e61"/><text x="584" y="211" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">670,886</text><rect x="663" y="197" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="197" width="179.0" height="15" rx="1" fill="#006e61"/><text x="937" y="211" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">13,722</text><text x="30" y="252" fill="#006e61" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Split</text><text x="239" y="252" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">45</text><rect x="310" y="238" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="238" width="179.0" height="15" rx="1" fill="#006e61"/><text x="584" y="252" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">670,886</text><rect x="663" y="238" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="238" width="179.0" height="15" rx="1" fill="#006e61"/><text x="937" y="252" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">13,722</text><text x="30" y="293" fill="#006e61" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Open</text><text x="239" y="293" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">45</text><rect x="310" y="279" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="279" width="22.485793413486046" height="15" rx="1" fill="#006e61"/><text x="584" y="293" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">84,276</text><rect x="663" y="279" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="279" width="42.56500510129719" height="15" rx="1" fill="#006e61"/><text x="937" y="293" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">3,263</text><text x="30" y="334" fill="#3356a6" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Zip</text><text x="239" y="334" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">192</text><rect x="310" y="320" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="320" width="0.7171889113798767" height="15" rx="1" fill="#3356a6"/><text x="584" y="334" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">2,688</text><rect x="663" y="320" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="320" width="7.513773502404897" height="15" rx="1" fill="#3356a6"/><text x="937" y="334" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">576</text><text x="30" y="375" fill="#3356a6" font-size="16" font-weight="700" font-family="Arial, sans-serif" text-anchor="start">Unzip</text><text x="239" y="375" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">192</text><rect x="310" y="361" width="179" height="15" rx="4" fill="#e4edef"/><rect x="310" y="361" width="0.7171889113798767" height="15" rx="1" fill="#3356a6"/><text x="584" y="375" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">2,688</text><rect x="663" y="361" width="179" height="15" rx="4" fill="#e4edef"/><rect x="663" y="361" width="7.513773502404897" height="15" rx="1" fill="#3356a6"/><text x="937" y="375" fill="#142937" font-size="17" font-weight="600" font-family="monospace" text-anchor="end">576</text><path d="M30 405 L950 405" stroke="#cbdad9" stroke-width="1" fill="none"/><text x="30" y="437" fill="#466375" font-size="16" font-weight="450" font-family="Arial, sans-serif" text-anchor="start">The 192-bit moves assume a legal pair. The 45-bit circuit also checks legality and preserves refused inputs.</text></svg>
+</div>
+<div class="panel"><div id="billing" class="scroll"></div>
+<p class="note mt">The 45-bit processor accepts the 21 acquisition rails. The 192-bit exchange assumes a valid submission. Peak means the most distinct simultaneous values on one slot at one step. Slots, inputs, outputs, program bits and turn counts measure separate resources.</p>
+<p>The compact schedule pays 1,277,186 turns to fit both commands in 1,347 slots. This is the minimum for the fixed source order when earlier checkpoints are kept through readout.</p><h3>One complete contact and return</h3>
+<p class="note">OpenUndo and OpenUndoAlt use the same schedule on the ten-leaf packet in two contexts. These native counts include contact and restoration. The source uses lanes for intermediate profile expressions. Its resource model differs from the reversible Boolean service ledger above.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Issued turns</th><th>Profile additions</th></tr></thead><tbody><tr><td>Acquire</td><td>73</td><td>76</td></tr><tr><td>Open</td><td>84,276</td><td>0</td></tr><tr><td>Drive 63 strobes</td><td>1,515</td><td>0</td></tr><tr><td>Contact and return</td><td>1,185</td><td>2,951</td></tr><tr><td>Two recipients and undo</td><td>4</td><td>0</td></tr><tr><td>Undo strobes</td><td>1,515</td><td>0</td></tr><tr><td>Undo Open</td><td>84,276</td><td>0</td></tr><tr><th>Total</th><th>172,844</th><th>3,027</th></tr></tbody></table></div>
+<details><summary>Inspect the Boolean source circuits</summary><div class="scroll mt" id="costs"></div></details>
+</div></section>
+<footer>Offline arithmetic and access simulator · Blueprint 12. The native executions and proof components live in the replay bundle. This page evaluates the displayed algebra locally. Origin 31–34 and Observer 30–32 supply the acquired-chart and successful-transfer contracts.</footer>
+</main><script>
+// Independent finite model. Comparison and role labels are separate inputs.
+'use strict';
+const ensure=(p,m)=>{if(!p)throw Error(m)};
+const names=Array.from({length:63},(_,i)=>i+1),axes=[1,2,4,8,16,32];
+const pairs=axes.flatMap((x,i)=>axes.slice(i+1).map(y=>[x,y]));
+const canonical=pairs.map(([x,y])=>+(y===x*2&&!!(x&21))).reduce((v,k,i)=>v|(k<<i),0);
+function parity(x){let r=0;for(;x;x>>=1)r^=x&1;return r}
+const guard=x=>ensure(Number.isInteger(x)&&x>0&&x<=63,'Use a named value in 1…63.');
+function buildLaw(law,chart){
+ ensure(Number.isInteger(law)&&law>=0&&law<32768&&Number.isInteger(chart)&&chart>=0&&chart<64,'Expected 15 comparison bits and six role bits.');
+ const rows=[0],roles=[0];
+ for(const x of names){
+  let row=0,q=parity(x&chart);
+  for(let i=0;i<15;i++)if((law>>i)&1){
+   const [a,b]=pairs[i];
+   if(x&a)row^=b;
+   if(x&b)row^=a;
+   if((x&a)&&(x&b))q^=1;
+  }
+  rows.push(row);roles.push(q);
+ }
+ ensure(new Set(rows).size===64,'This law has a nonzero radical. Retain the previous installation.');
+ const X=names.filter(x=>!roles[x]),Y=names.filter(x=>roles[x]);
+ ensure(X.length===35,'This law is nondegenerate but the chart has the minus sign. A plus chart needs 35 fresh names.');
+ const B=(x,y)=>parity(rows[x]&y),Q=x=>roles[x];
+ const maker=(z,role)=>(role?Y:X).filter(x=>B(x,z));
+ return {law,chart,rows,X,Y,B,Q,maker}
+}
+function scalarChart(word){
+ const B=(x,y)=>parity((((x&21)<<1)|((x&42)>>1))&y);
+ const Q=x=>parity((x&(x>>1))&21);
+ return [pairs.reduce((v,[x,y],i)=>v|(B(word(x),word(y))<<i),0),
+         axes.reduce((v,x,i)=>v|(Q(word(x))<<i),0)]
+}
+// Enumerate the shear orbit left by one authenticated complete star.
+function stars(A,z,w){
+ const Q=A.Q,B=A.B;
+ ensure(Q(z)&&Q(w),'A star needs a marked output.');
+ const extensions=new Map(),test=A.maker(w,0);
+ for(let h=0;h<64;h++){
+  if(parity(h&z))continue;
+  const q=x=>Q(x)^((1^B(z,x))&parity(h&x));
+  const chart=axes.reduce((s,x,i)=>s|(q(x)<<i),0);
+  const law=pairs.reduce((s,[x,y],i)=>s|((q(x)^q(y)^q(x^y))<<i),0);
+  extensions.set(law,{law,chart,ok:q(w)===1&&test.every(x=>q(x)===0)})
+ }
+ return [...extensions.values()];
+}
+const C=[0n,20n],prefix=[0n,0n];
+for(let n=2;n<=5;n++){
+ let v=0n;for(let i=1;i<n;i++)v+=12n*C[i]*C[n-i];
+ C.push(v)
+}
+for(let i=1;i<=5;i++)prefix.push(prefix[i]+C[i]);
+const per=prefix[6],total=36n+28n*per;
+function unpack(A,c){
+ ensure(c>=0n&&c<1n<<45n,'Outside a 45-bit rail bank.');
+ ensure(c<total,'Padding is outside the typed population.');
+ ensure(c!==0n,'Zero is the reserved blank. Open and Split refuse it.');
+ if(c<=35n)return {c,n:0,z:A.X[Number(c)-1],r:0n};
+ const v=c-36n,d=v%per,z=A.Y[Number(v/per)];
+ let n=1;while(d>=prefix[n+1])n++;
+ return {c,n,z,r:d-prefix[n]};
+}
+function pack(A,z,n,r){
+ if(!n){
+  guard(z);ensure(!A.Q(z),'A marked name cannot be loaded as a fresh leaf.');
+  return BigInt(A.X.indexOf(z)+1)
+ }
+ ensure(A.Q(z)&&r>=0n&&r<C[n],'Marked digit is out of range.');
+ return 36n+BigInt(A.Y.indexOf(z))*per+prefix[n]+r;
+}
+function join(A,c,d){
+ const a=unpack(A,c),b=unpack(A,d);
+ ensure(!!a.n===!!b.n,'Fresh and marked children cannot be mixed.');
+ ensure(A.B(a.z,b.z),'The supplied roots are silent. No positive production.');
+ const z=a.z^b.z,n=a.n+b.n||1;
+ ensure(n<=5,'More than five sibling pairs.');
+ const j=BigInt(A.maker(z,a.n).indexOf(a.z));
+ if(n===1)return pack(A,z,1,j);
+ let d0=0n;for(let i=1;i<a.n;i++)d0+=12n*C[i]*C[n-i];
+ return pack(A,z,n,d0+(j*C[a.n]+a.r)*C[b.n]+b.r)
+}
+function split(A,c){
+ const {n,z,r}=unpack(A,c);
+ ensure(n,'A leaf has no children.');
+ if(n===1){
+  const x=A.maker(z,0)[Number(r)];
+  return [pack(A,x,0,0n),pack(A,z^x,0,0n)]
+ }
+ let i=1,k=r;
+ while(k>=12n*C[i]*C[n-i]){k-=12n*C[i]*C[n-i];i++}
+ const x=A.maker(z,1)[Number(k/(C[i]*C[n-i]))];
+ return [pack(A,x,i,(k/C[n-i])%C[i]),pack(A,z^x,n-i,k%C[n-i])]
+}
+function unzip192(w){
+ return [0,1].map(j=>Array.from({length:32},(_,i)=>i<16?w[2*i+j]:0))
+}
+function zip192(l,r){
+ ensure(l.slice(16).every(x=>!x)&&r.slice(16).every(x=>!x),'Child exceeds the low half.');
+ return Array.from({length:32},(_,i)=>(i%2?r:l)[i>>1])
+}
+function recover(A,c){
+ const p=unpack(A,c);
+ if(!p.n)return {...p,word:String(p.z),wide:[p.z,...Array(31).fill(0)]};
+ const [x,y]=split(A,c),l=recover(A,x),r=recover(A,y),wide=zip192(l.wide,r.wide);
+ ensure(join(A,x,y)===c,'Rejoin failed.');
+ const [u,v]=unzip192(wide);
+ ensure(String(u)===String(l.wide)&&String(v)===String(r.wide),'Interleaving inversion failed.');
+ return {...p,l,b:r,word:'('+l.word+' '+r.word+')',wide}
+}
+function parseTree(A,s){
+ const seq=s.match(/\d+|[^\s]/g)||[];
+ ensure(seq.length<=32,'Use up to ten fresh leaves.');
+ let pos=0;
+ function parse(){
+  const t=seq[pos++];
+  if(t==='('){
+   const a=parse(),b=parse();
+   ensure(seq[pos++]===')','Parentheses must enclose exactly two children.');
+   return join(A,a,b)
+  }
+  ensure(/^\d+$/.test(t||''),'Use a name or a parenthesized pair.');
+  return pack(A,Number(t),0,0n)
+ }
+ const p=parse();ensure(pos===seq.length,'Enclose every branch in parentheses.');return p
+}
+// Extend the specimen by e=64 and f=128. Make the supplied Q the base chart.
+function move(A,z,a){
+ guard(z);guard(a);
+ const lift=x=>x|((1^A.Q(x))<<6);
+ const hit=(x,y)=>A.B(x&63,y&63)^(((x>>6)&1)&(y>>7))^((x>>7)&((y>>6)&1));
+ const actor=lift(a),step=x=>hit(actor,x)?x^actor:x;
+ let p=lift(z),reader=128;
+ function record(label){return {label,p,reader,z:p&63,d:reader&63,t:(reader>>6)&1,q:1^hit(p,reader)}}
+ const rows=[record('Prepared')];
+ p=step(p);rows.push(record('Turn payload'));
+ reader=step(reader);rows.push(record('Turn reader'));
+ reader=step(reader);rows.push(record('Undo reader'));
+ p=step(p);rows.push(record('Undo payload'));
+ ensure(p===lift(z)&&reader===128&&rows[0].q===rows[2].q,'Failed to restore the two recipients.');
+ return rows
+}
+// One common installation. 1…63 are literal names with tag vectors.
+// e,f denote bit values 64,128. The coordinate plane is orthogonal to both.
+function install(A){
+ const tag=x=>x|((1^A.Q(x))<<6);
+ const e=names.slice(0,7).reduce((v,x)=>v^tag(x),0),f=128;
+ const hit=(x,y)=>A.B(x&63,y&63)^(((x>>6)&1)&(y>>7))^((x>>7)&((y>>6)&1));
+ const turn=(a,b)=>hit(a,b)?a^b:b;
+ ensure(e===64,'The common tag bank failed to produce e.');
+ const law=pairs.reduce((v,[x,y],i)=>{
+   const slot=turn(tag(x),tag(y))^turn(tag(x)^e,tag(y));
+   ensure(slot===0||slot===e,'The specimen failed to cancel.');
+   return v|((slot/e)<<i)
+ },0);
+ const chart=axes.reduce((v,x,i)=>v|((1^hit(f,tag(x)))<<i),0);
+ ensure(law===A.law&&chart===A.chart,'Acquisition failed.');
+ return {law,chart,tag,turn,hit,e,f}
+}
+function respond(A,q,phase){
+ ensure(Number.isInteger(q)&&q>=0&&q<64,'Request outside 0…63.');
+ const {tag,turn,hit}=install(A);
+ return names.map(x=>{
+   const y=axes.filter(u=>A.B(u,x)).at(-1),s=Number(x===q),a=s*y;
+   let v=tag(x);
+   const start=v;
+   if(phase>=1)v=turn(a,v);
+   const ack=phase>=1&&phase<=2?hit(start,v):0;
+   if(phase>=3)v=turn(a,v);
+   const reply=phase===2?turn(start,a)^a:0;
+   return {x,start,y,s,a,v,ack,reply,changed:v!==start}
+ })
+}
+function route(A,p,x){
+ const path=[x];
+ function traverse(n){
+   if(n.n){traverse(n.l);traverse(n.b)}
+   else{const y=path.at(-1);ensure(A.B(n.z,y),'Silent literal edge.');path.push(y^n.z)}
+ }
+ traverse(p);return path
+}
+function starts(A,p){
+ const starts=[];
+ for(const x of names){
+   try{const word=route(A,p,x);starts.push(word)}
+   catch(e){if(e.message!=='Silent literal edge.')throw e}
+ }
+ return starts
+}
+// The old Dense exterior contract uses the adjacent comparison pairs only.
+function lineCode(p,x){
+ if(!p.n)return literal.load(x,p.z);
+ const l=lineCode(p.l,x),r=lineCode(p.b,x^p.l.z);
+ return literal.join(l,r);
+}
+
+
+// Context codec uses full vectors during elimination. The native implementation
+// instead updates the table in place. Positions within each residual basis
+// preserve the original axis order.
+const plusPatterns=Array.from({length:64},(_,i)=>i).filter(q=>!parity(q&(q>>1)&21));
+function encodeContext(U){
+ let basis=axes.slice(),v=0;
+ const R=[],D=[];
+ for(let k=0;k<6;k+=2){
+   const a=basis.shift();
+   R.push(basis.reduce((r,x,i)=>r|(U.B(a,x)<<i),0));
+   const j=basis.findIndex(x=>U.B(a,x)),b=basis.splice(j,1)[0];
+   v|=U.Q(a)<<k|U.Q(b)<<(k+1);
+   D.push(basis.reduce((r,x,i)=>r|(U.B(b,x)<<i),0));
+   basis=basis.map(x=>x^(U.B(a,x)?b:0)^(U.B(b,x)?a:0));
+ }
+ const d=plusPatterns.indexOf(v);
+ ensure(d>=0,'Unexpected chart sign.');
+ return 64*(36*(7*(R[0]-1)+R[1]-1)+d)+4*D[0]+D[1];
+}
+function decodeContext(address){
+ ensure(Number.isInteger(address)&&address>=0&&address<499968,'Padded context. Use 0…499967.');
+ const h=address>>6,L=Math.floor(h/36),v=plusPatterns[h%36];
+ const R=[1+Math.floor(L/7),1+L%7],D=[(address>>2)&15,address&3];
+ let basis=[16,32];
+ for(let i=1;i>=0;i--){
+   const a=1<<(2*i),b=a<<1,r=R[i],j=Math.log2(r&-r);
+   basis=basis.map((x,k)=>x^(((r>>(k+(k>=j)))&1)?b:0)^(((D[i]>>k)&1)?a:0));
+   basis.splice(j,0,b);basis.unshift(a)
+ }
+ const transform=x=>basis.reduce((s,y,i)=>s^(((x>>i)&1)?y:0),0);
+ const [law,q]=scalarChart(transform);
+ return [law,q^basis.reduce((s,y,i)=>s|(parity(y&v)<<i),0)]
+}
+
+function echo(A,q,privateBits){
+ const {turn,tag,f,e,hit}=install(A);
+ return names.map(x=>{
+   const y=axes.filter(a=>A.B(x,a)).at(-1);
+   const s=+(x===q),h=f+s*e,t=tag(x),v=f^A.Q(x)*y,k=t^v;
+   const g=turn(k,h),active=turn(g,t),site=turn(g,active),back=turn(site,g);
+   const ack=turn(v,turn(k,back)),bypass=turn(v,turn(k,g));
+   ensure(hit(g,t)===s&&site===t&&ack===h&&hit(bypass,h)===s,'Echo invariant');
+   return {x,s,h,t,v,k,g,active,site,back,ack,bypass,local:privateBits[x],out:(ack===192?privateBits[x]:0)}
+ });
+}
+
+// Blueprint 11 Dense order, adapted from its browser evaluator.
+const literal=(()=>{
+// Independent, exact-number teaching model. Small linear fibres sorted by
+// the same free coordinates as Observer. This browser does no native I/O.
+'use strict';
+const check = (ok,msg)=>{if(!ok)throw Error(msg)};
+const ports=Array.from({length:63},(_,i)=>i+1), types=[0,1];
+const pair=x=>((x&21)<<1)|((x&42)>>1);
+function parity(a){let b=0;for(;a;a>>=1)b^=a&1;return b}
+const hit=(a,b)=>parity(pair(a)&b);
+const cells=(t,u,v)=>BigInt(16-(!u&&!v)-(!u&&v===t)-(u===t&&!v));
+const counts=[[0n,0n],[0n,1n]],base=[0n,63n],part=[[],[]];
+const stride=n=>30n*counts[n][0]+32n*counts[n][1];
+for(let n=2;n<=10;n++){
+  counts.push(types.map(t=>{
+    let sum=0n;const row=part[t][n]=[];
+    for(let i=1;i<n;i++)for(const u of types)for(const v of types){
+      const R=counts[n-i][v],step=counts[i][u]*R;
+      if(step>0n){
+        const lo=sum;
+        sum+=cells(t,u,v)*step;
+        row.push({i,u,v,lo,hi:sum,R,step})
+      }
+    }
+    return sum;
+  }))
+}
+for(let i=1;i<=10;i++)base.push(base[i]+63n*stride(i));
+const limit=base[11];
+function fibre(x,u,z=0,v=0){
+  const row=pair(x),p=row&-row;
+  const row2=pair(z)^((pair(z)&p)?row:0),q=row2&-row2;
+  return ports.filter(y=>y!==x&&y!==z&&hit(x,y)===u&&hit(y,z)===v)
+    .sort((a,b)=>(a&~(p|q))-(b&~(p|q)));
+}
+function pack(n,x,z,r){
+  if(!n)return BigInt(x-1);
+  const t=hit(x,z),d=fibre(x,t).indexOf(z);
+  check(d>=0&&r>=0n&&r<counts[n][t],'No such tree in this fibre.');
+  return base[n]+BigInt(x-1)*stride(n)+BigInt(t)*30n*counts[n][0]+BigInt(d)*counts[n][t]+r;
+}
+function openCode(c){
+  check(c>=0n&&c<(1n<<68n),'Address exceeds 68 bits.');
+  check(c<limit,'Padding lies outside the literal population.');
+  const n=base.findIndex(k=>c<k)-1;
+  if(n===0)return {c,n,x:Number(c)+1,z:Number(c)+1,t:0,r:0n,a:0};
+  const x=1+Number((c-base[n])/stride(n)),rem=(c-base[n])%stride(n);
+  const h=30n*counts[n][0],t=Number(rem>=h),b=rem-BigInt(t)*h;
+  const z=fibre(x,t)[Number(b/counts[n][t])];
+  return {c,n,x,z,t,r:b%counts[n][t],a:n===1?x^z:0};
+}
+function load(x,a){
+  check(ports.includes(x),'The start must name an installed port from 1 to 63.');
+  check(Number.isInteger(a)&&a>=0&&a<64,'Actor outside 0…63.');
+  check(!a||hit(x,a),`No hit at p${x} with actor ${a}.`);
+  return pack(+!!a,x,x^a,0n)
+}
+function join(l,r){
+  const L=openCode(l),R=openCode(r);
+  check(L.n&&R.n,'An empty start cannot join.');
+  check(L.z===R.x,`The junction does not match. p${L.z} ≠ p${R.x}.`);
+  check(L.x!==R.z,`Internal collapse p${L.x} → p${L.z} → p${R.z}. This node cannot be built.`);
+  const n=L.n+R.n;
+  check(n<=10,'The join would exceed ten leaves.');
+  const t=hit(L.x,R.z),b=part[t][n].find(w=>w.i===L.n&&w.u===L.t&&w.v===R.t);
+  const d=fibre(L.x,L.t,R.z,R.t).indexOf(L.z);
+  check(d>=0,'Unreachable contact.');
+  return pack(n,L.x,R.z,b.lo+BigInt(d)*b.step+L.r*b.R+R.r);
+}
+function split(c){
+  const P=openCode(c);
+  check(P.n>=2,'Only pairs can split.');
+  const b=part[P.t][P.n].find(w=>P.r<w.hi);
+  const d=Number((P.r-b.lo)/b.step),v=(P.r-b.lo)%b.step;
+  const y=fibre(P.x,b.u,P.z,b.v)[d];
+  return {l:pack(b.i,P.x,y,v/b.R),r:pack(P.n-b.i,y,P.z,v%b.R),d,y,b};
+}
+return {openCode,split,limit,load,join}})();
+
+const DATA={"ledger":[{"operation":"Load","bits":45,"pins":27,"outputs":46,"slots":1141,"scratch":1068,"turns":28366,"fixed":17146,"live":11220,"swaps":704416,"rom":624052,"pc":15},{"operation":"Join","bits":45,"pins":111,"outputs":46,"slots":13722,"scratch":13565,"turns":670886,"fixed":404596,"live":266290,"swaps":64305286,"rom":18784808,"pc":20},{"operation":"Split","bits":45,"pins":66,"outputs":91,"slots":13722,"scratch":13565,"turns":670886,"fixed":404596,"live":266290,"swaps":64298172,"rom":18784808,"pc":20},{"operation":"Open","bits":45,"pins":66,"outputs":10,"slots":3263,"scratch":3187,"turns":84276,"fixed":50436,"live":33840,"swaps":3511736,"rom":2022624,"pc":17},{"operation":"Zip","bits":192,"pins":384,"outputs":192,"slots":576,"scratch":0,"turns":2688,"fixed":1536,"live":1152,"swaps":257280,"rom":53760,"pc":12},{"operation":"Unzip","bits":192,"pins":192,"outputs":384,"slots":576,"scratch":0,"turns":2688,"fixed":1536,"live":1152,"swaps":257280,"rom":53760,"pc":12}],"compact":[{"operation":"Join","bits":45,"pins":111,"outputs":46,"slots":1347,"scratch":1190,"turns":1277186,"fixed":770934,"live":506252,"swaps":45590984,"rom":28098092,"pc":21,"blocks":96274,"sha256":"9136be5b62efb7b2f5dda53402b4bd32e3175f0b93a036589c21ff9b2f8f9bdd","uses3":187296,"uses5":401866,"uses8":181772,"usesx":324752,"usesy":181500,"N":5388,"X":58850,"A":27546,"O":4354,"C":136,"I":0,"K":0},{"operation":"Split","bits":45,"pins":66,"outputs":91,"slots":1347,"scratch":1190,"turns":1277186,"fixed":770934,"live":506252,"swaps":45591052,"rom":28098092,"pc":21,"blocks":96274,"sha256":"50b5b301c62b21e98d068e2ba8b8c6e9e49ac44d0e654f0802ebaaf7a66dfdbf","uses3":187296,"uses5":401866,"uses8":181772,"usesx":324752,"usesy":181500,"N":5388,"X":58850,"A":27546,"O":4354,"C":136,"I":0,"K":0}],"context":[{"operation":"Pack","bits":19,"pins":21,"outputs":20,"slots":630,"scratch":589,"turns":15964,"fixed":9788,"live":6176,"swaps":197104,"rom":319280,"pc":14},{"operation":"Expand","bits":19,"pins":19,"outputs":22,"slots":1139,"scratch":1098,"turns":28856,"fixed":17466,"live":11390,"swaps":600280,"rom":634832,"pc":15}],"costs":[{"module":"Load","pins":27,"taps":46,"products":313,"xors":812,"peak":125,"bytes":34832},{"module":"Join","pins":111,"taps":46,"products":3657,"xors":8993,"peak":315,"bytes":416310},{"module":"Split","pins":66,"taps":91,"products":4277,"xors":10185,"peak":233,"bytes":479730},{"module":"Open","pins":66,"taps":10,"products":1011,"xors":2637,"peak":159,"bytes":116497},{"module":"Pack","pins":21,"taps":20,"products":218,"xors":381,"peak":35,"bytes":18178},{"module":"Expand","pins":19,"taps":22,"products":433,"xors":876,"peak":37,"bytes":39993}],"alt":[17474,12],"ten":"7908731708539"};
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).innerHTML=s};
+const fmt=n=>n.toLocaleString('en-US');
+const parseAddress=id=>{
+ const s=$(id).value.trim();
+ ensure(/^\d{1,26}$/.test(s),'Enter an unsigned decimal address.');
+ return BigInt(s)
+};
+const choose=(id,opts,value)=>{
+ put(id,opts.map(i=>'<option value="'+i+'">'+i+'</option>').join(''));
+ $(id).value=String(value)
+};
+function table(labels,rows,active=-1){
+ return '<table><thead><tr>'+labels.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===active?'focus':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+let A,draftLaw,draftChart,phase=0,tree,request,bankLaw;
+function drawDraft(){
+ const headings=['·',...axes].map(v=>'<span>'+v+'</span>');
+ const bit=(id,v,k,l)=>'<button aria-pressed="'+!!(v>>k&1)+'" aria-label="'+l+'" data-'+id+'="'+k+'">'+(v>>k&1)+'</button>';
+ for(const x of axes){
+  headings.push('<b>'+x+'</b>');
+  for(const y of axes){
+   const k=pairs.findIndex(([a,b])=>Math.min(x,y)===a&&Math.max(x,y)===b);
+   headings.push(y>x?bit('law',draftLaw,k,'B of '+x+' and '+y):'<span>'+(x===y?'0':(draftLaw>>k&1))+'</span>')
+  }
+ }
+ put('matrix',headings.join(''));
+ put('roles',axes.map((x,i)=>'<div>'+x+'<br>'+bit('role',draftChart,i,'Q of '+x)+'</div>').join(''));
+ const warn=()=>{drawDraft();$('acquired').className='result mt';put('acquired','Trial edits pending. The previously acquired answers remain in use.')};
+ for(const e of document.querySelectorAll('[data-law]'))e.onclick=()=>{draftLaw^=1<<Number(e.dataset.law);warn()};
+ for(const e of document.querySelectorAll('[data-role]'))e.onclick=()=>{draftChart^=1<<Number(e.dataset.role);warn()};
+}
+function starView(){
+ const z=+$('starA').value,w=+$('starB').value,candidates=stars(A,z,w);
+ const maker=A.maker(z,0).filter(x=>x<(x^z));
+ put('makers',maker.map(x=>'<span>'+x+' ⊕ '+(x^z)+'</span>').join(''));
+ put('residual','First star at '+z+' → <strong>'+candidates.length+' compatible laws with charts</strong>. After the star at '+w+' → <strong>'+candidates.filter(k=>k.ok).length+' remaining</strong>. '+(z===w?'Repeating evidence adds no constraint.':'The second output is distinct.'));
+}
+$('starA').onchange=$('starB').onchange=starView;
+$('repeat').onclick=()=>{$('starB').value=$('starA').value;starView()};
+function moveView(){
+ const z=+$('payload').value,a=+$('actor').value,rows=move(A,z,a);
+ put('timeline',table(['Stage','Payload tag','Reader','z','d','t','Role'],rows.map(r=>[r.label,r.p,r.reader,r.z,r.d,r.t,r.q?'Marked':'Fresh']),phase));
+ const changed=rows[1].q!==rows[0].q;
+ const facts=['Actor '+a+' on payload '+z+'. '+(changed?'The first turn alone changes the reading.':'This choice leaves the reading unchanged at the intermediate step.'),changed?'Reading between the two calls would give a different role.':'The intermediate role happens to agree in this trial.','Both recipients have moved or taken a silent step. The initial role is preserved.','The reader is restored. One inverse turn remains.','Both exact recipients are back at their initial values.'];
+ put('readout',facts[phase]);$('carry').disabled=phase===4;
+}
+function eraser(){
+ const z=A.Y[0],a=A.maker(z,0)[0];
+ choose('payload',names,z);choose('actor',names,a);phase=0;moveView()
+}
+$('carry').onclick=()=>{phase=Math.min(4,phase+1);moveView()};
+$('rewind').onclick=$('actor').onchange=$('payload').onchange=()=>{phase=0;moveView()};
+$('eraser').onclick=eraser;
+
+function treeSvg(p){
+ const n=Math.max(1,2*p.n);
+ let i=0,maxY=0,lines='',nodes='';
+ function locate(z,d){
+  const y=d*55+26;maxY=Math.max(y,maxY);
+  let x;
+  if(z.n){
+   const a=locate(z.l,d+1),b=locate(z.b,d+1);
+   x=(a+b)/2;
+   for(const u of [a,b])lines+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+(y+55)+'" stroke="#90a6b0"/>';
+  }else x=(++i-.5)*840/n;
+  nodes+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(z.n?'#006e61':'#142937')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="white">'+z.z+'</text>';
+  return x
+ }
+ locate(p,0);
+ return '<svg role="img" aria-label="Fresh leaves in navy, marked branches in green" viewBox="0 0 840 '+(maxY+30)+'">'+lines+nodes+'</svg>'
+}
+function bridge(){
+ const support=starts(A,tree);
+ let msg='<strong>'+support.length+' of 63 possible starts</strong> admit every literal hit under the installed law. ';
+ if(support.length){
+  const r=support[0];
+  msg+='First path <span class="num">'+r.join(' → ')+'</span>. ';
+  if(A.law===canonical){
+   const c=lineCode(tree,r[0]);
+   msg+='Dense line packet <span class="num">'+c+'</span>. <button id="lineout">Request its end ↓</button>'
+  }else msg+='The historical Dense line codec uses the adjacent-pair law, so this path is shown as a witness only.';
+ }else msg+='The typed tree still has a well-defined root and may request it directly.';
+ put('bridge',msg);
+ if($('lineout'))$('lineout').onclick=()=>{literalRequest(lineCode(tree,support[0][0]));$('response').scrollIntoView()};
+}
+function showTree(c){
+ tree=recover(A,c);
+ const p=tree;
+ $('addr').value=c.toString();$('tree').value=p.word;
+ $('treeerror').textContent='';
+ put('packet','<strong>'+(p.n?'Mark ':'Fresh ')+p.z+'</strong> · '+Math.max(1,2*p.n)+' leaves · address <span class="num">'+p.c+'</span>. '+(p.n?'Both children were decoded and rejoined using this packet and the installed answers.':'Only a leaf name is present.'));
+ put('codebits',c.toString(2).padStart(45,'0').match(/.{5}/g).map(v=>'<span>'+v+'</span>').join(''));
+ put('treeview',treeSvg(p));
+ $('left').value=p.l?p.l.c.toString():'';$('right').value=p.b?p.b.c.toString():'';
+ if(p.n){
+  const half=(u,left)=>'<div class="node '+(left?'':'right')+'"><strong>'+(left?'Left':'Right')+' · '+u.c+'</strong><br>'+u.word+'<br><button id="'+(left?'useL':'useR')+'">Open this child</button></div>';
+  put('children',half(p.l,true)+half(p.b,false));
+  $('useL').onclick=()=>showTree(p.l.c);$('useR').onclick=()=>showTree(p.b.c)
+ }else put('children','');
+ const woven=p.wide.map((v,i)=>'<div class="slot '+(v?(i%2?'filled odd':'filled'):'')+'">'+i+'<b>'+(v||'–')+'</b></div>').join('');
+ put('weave',woven);
+ const k=p.wide.filter(Boolean).length;
+ put('wideResult',k+' occupied and '+(32-k)+' empty slots. '+(p.n?'Splitting even and odd slots restored both exact child banks.':'A fresh value occupies only slot zero.'));
+ bridge()
+}
+function attempt(fn){
+ try{showTree(fn())}catch(e){$('treeerror').textContent='Refused. '+e.message+' The last accepted packet is shown below.'}
+}
+$('treeform').onsubmit=e=>{e.preventDefault();attempt(()=>parseTree(A,$('tree').value))};
+$('pairform').onsubmit=e=>{e.preventDefault();attempt(()=>join(A,parseAddress('left'),parseAddress('right')))};
+$('packetform').onsubmit=e=>{e.preventDefault();attempt(()=>parseAddress('addr'))};
+$('first').onclick=()=>showTree(36n);$('second').onclick=()=>showTree(38n);
+$('four').onclick=()=>showTree((A.law===canonical&&A.chart===0)?parseTree(A,'((1 2) (4 9))'):pack(A,A.Y[0],2,0n));
+$('ten').onclick=()=>showTree(BigInt(DATA.ten));
+$('same').onclick=()=>{
+ if(A.law===canonical&&A.chart===0)acquire(...DATA.alt);
+ else acquire(canonical,0);
+ $('ten').click();fromTree()
+};
+$('mixed').onclick=()=>{
+ const x=A.maker(A.Y[0],0)[0];$('left').value=String(pack(A,x,0,0n));$('right').value='36';$('pairform').requestSubmit()
+};
+$('padding').onclick=()=>{$('addr').value=String(total);$('packetform').requestSubmit()};
+$('link').onclick=()=>{$('bridge').scrollIntoView({block:'center'})};
+$('trap').onclick=()=>{acquire(canonical,0);showTree(parseTree(A,'((1 2) (1 15))'));$('bridge').scrollIntoView({block:'center'})};
+
+const privateBits=[0,...names.map(x=>Number(0x17586a59b3a9n>>BigInt(x-1)&1n))];
+function bankView(){
+ renderEcho();
+ const i=+$('bus').value,run=respond(bankLaw,request,i);
+ const labels=['Prepared','Act','Acknowledge','Undo'];
+ put('bank',run.map(u=>'<button title="Name '+u.x+', recipient '+u.v+'" class="'+(u.changed?'changed':'')+'" aria-pressed="'+!!u.s+'" data-address="'+u.x+'">'+u.x+'</button>').join(''));
+ for(const e of document.querySelectorAll('[data-address]')){
+  e.onclick=()=>{const x=+e.dataset.address;issue(bankLaw,x,'Direct named request '+x+' under comparison mask '+bankLaw.law+'.')}
+ }
+ const one=run[request-1];
+ const details=!request?'No actor is enabled.':i===0?'Site '+request+' is requested.':i===1?'Only site '+request+' changed.':i===2?'The original tag reads '+one.ack+' against its new value at site '+request+'.':'All recipients restored. The request is retained for reversal.';
+ put('bankout','<strong>'+labels[i]+' · '+run.filter(u=>u.changed).length+' changed</strong><br>'+details);
+ let note='';
+ if(i===2&&request){
+   const reply=run.reduce((a,b)=>a^b.reply,0);
+   ensure(reply===one.start,'Reply failed to recover the tag.');
+   const r=move(bankLaw,1,request);
+   note='The reverse orientation returns tag <strong>'+reply+'</strong> by XORing the 63 differences T(tᵢ, gᵢ) ⊕ gᵢ. It acts on the tag of 1 and the reader. Their values change as follows.<br><span class="num">('+r[0].p+', 128) → ('+r[2].p+', '+r[2].reader+') → ('+r[4].p+', 128)</span>.'
+ }
+ put('carryback',note);
+ const start=Math.max(0,Math.min(60,request-2));
+ put('stimulus',table(['Site','Axis','Actor','Before','Now','Ack'],run.slice(start,start+3).map(u=>[u.x,u.y,u.a,u.start,u.v,i===2?u.ack:'–']),request-1-start))
+}
+function issue(law,x,description){
+ request=x;bankLaw=law;
+ $('bankerror').textContent='';put('origin',description);$('bus').value='2';bankView()
+}
+function fromTree(){
+ issue(A,tree.z,'<strong>Typed root '+tree.z+'</strong> from 45-bit address <span class="num">'+tree.c+'</span> under comparison mask '+A.law+' and chart mask '+A.chart+'.')
+}
+function literalRequest(c){
+ const q=literal.openCode(c);
+ $('literal').value=String(c);
+ let s='<strong>Literal end '+q.z+'</strong> · 68-bit Dense packet <span class="num">'+c+'</span> · adjacent pairs and chart zero. ';
+ if(q.n>1)s+='The actual junction is '+literal.split(c).y+'. ';
+ s+='Only the end address is requested.';
+ issue(buildLaw(canonical,0),q.z,s)
+}
+$('takeTyped').onclick=fromTree;
+$('takeLiteral').onclick=()=>literalRequest(11089n);
+$('otherLiteral').onclick=()=>literalRequest(11090n);
+$('literalform').onsubmit=e=>{
+ e.preventDefault();
+ try{literalRequest(parseAddress('literal'))}catch(error){
+  issue(buildLaw(canonical,0),0,'Unauthenticated address. All responders idle.');$('bankerror').textContent=error.message
+ }
+};
+$('cancel').onclick=()=>issue(bankLaw,0,'Request bus cleared. No address selected.');
+$('emit').onclick=()=>{fromTree();$('response').scrollIntoView()};
+$('bus').oninput=bankView;
+for(const [id,v] of [['go',1],['ack',2],['undo',3]])$(id).onclick=()=>{$('bus').value=String(v);bankView()};
+
+function acquire(law,chart){
+ draftLaw=law;draftChart=chart;drawDraft();
+ let a;
+ try{
+   const obs=install(buildLaw(law,chart));
+   a=buildLaw(obs.law,obs.chart)
+ }catch(e){$('acquired').className='result bad mt';$('acquired').textContent=e.message;return}
+ A=a;
+ const h=encodeContext(A);
+ ensure(String(decodeContext(h))===String([law,chart]),'Context mismatch');
+ $('ctx').value=String(h);
+ put('ctxmsg','Packed context <span class="num">'+h.toString(2).padStart(19,'0')+'</span>. Expanding the 19 bits restores the 21 answers.');
+ $('acquired').className='result mt';
+ put('acquired','<strong>Installed · rank 6 · plus chart</strong><br>Law mask '+A.law+' · chart mask '+A.chart+'<br>35 fresh · 28 marked · 1 extra reader');
+ choose('starA',A.Y,A.Y[0]);choose('starB',A.Y,A.Y[1]);starView();eraser();
+ $('four').click();fromTree()
+}
+$('contextForm').onsubmit=e=>{
+ e.preventDefault();
+ try{acquire(...decodeContext(Number(parseAddress('ctx'))))}
+ catch(e){$('ctxmsg').textContent=e.message}
+};
+$('apply').onclick=()=>acquire(draftLaw,draftChart);
+$('reset').onclick=()=>{draftLaw=A.law;draftChart=A.chart;drawDraft();$('acquired').className='result mt';put('acquired','Current law mask '+A.law+' and chart mask '+A.chart+' restored in editor.')};
+$('std').onclick=()=>acquire(canonical,0);
+$('shift').onclick=()=>acquire(canonical,2);
+$('shear').onclick=()=>acquire(...DATA.alt);
+$('bad').onclick=()=>acquire(0,0);
+acquire(canonical,0);literalRequest(11089n);
+function price(id,data,keys,labels){
+ put(id,table(labels,data.map(row=>keys.map(k=>fmt(row[k])))))
+}
+price('billing',DATA.ledger.concat(DATA.context,DATA.compact.map(r=>({...r,operation:'Compact '+r.operation}))),['operation','bits','pins','outputs','slots','scratch','turns','fixed','live','swaps','rom','pc'],['Service','Bits','Input','Output','Slots','Scratch','Turns','Fixed','Live','Swaps','ROM bits','PC bits']);
+price('costs',DATA.costs,['module','pins','taps','products','xors','peak','bytes'],['Circuit','Input','Output','Products','XOR','Peak wires','Bytes']);
+
+function renderEcho(){
+ const issued=echo(bankLaw,request,privateBits);
+ const row=issued[(request||15)-1];
+ const answer=issued.reduce((a,r)=>a^r.out,0);
+ $('flipEcho').disabled=!request;
+ $('flipEcho').textContent=request?'Toggle site '+request+' reply':'Select a site above';
+ put('echoInfo','<strong>Reply '+answer+'</strong> · '+(request?'Site '+request+' stores '+row.local+'.':'All off. Showing site 15.')+' Addresses and prepared keys stay fixed. Changed sites · '+issued.filter(r=>r.t!==r.active).length+'. All 63 are restored.');
+ put('echoState',table(['Step','Actor','Recipient','After'],[
+ ['1 · Prepare pulse',row.k,row.h,row.g],['2 · Deliver',row.g,row.t,row.active],['3 · Restore',row.g,row.active,row.site],['4 · Receive',row.site,row.g,row.back],['5 · Return',row.k,row.back,install(bankLaw).turn(row.k,row.back)],['6 · Decode',row.v,install(bankLaw).turn(row.k,row.back),row.ack]]));
+ put('echoMiss','With step 4 omitted, the returned signal would be '+row.bypass+' instead of '+row.ack+'. '+(request?'The difference is detectable at this site.':'The inactive site is indifferent.'));
+}
+$('flipEcho').onclick=()=>{if(request)privateBits[request]^=1;renderEcho()};
+renderEcho();
+
+</script></body></html>

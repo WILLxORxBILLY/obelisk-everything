@@ -440,7 +440,11 @@ fn full_turns() {
             assert_eq!(cost2.peak, cost.peak);
             assert_eq!(transferred, before);
         }
-        let ledger = if matches!(op, "Pack" | "Expand") {
+        let ledger = if matches!(op, "Join" | "Split")
+            && env::var("CONTACT_COMPACT").as_deref() == Ok("1")
+        {
+            "compact"
+        } else if matches!(op, "Pack" | "Expand") {
             "context"
         } else {
             "ledger"

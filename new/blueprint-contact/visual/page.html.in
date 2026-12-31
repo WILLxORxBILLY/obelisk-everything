@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 12 · A contact that answers</title>
+<style>
+:root{--ink:#142937;--green:#006e61;--light:#e1f0e9;--blue:#3356a6;--orange:#aa4522;--rule:#cfdbdc;--muted:#466375;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:#f3f6f5;color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}
+header{background:#142937;color:#fff;padding:2.3rem 0 2rem}
+main,header>div{width:min(1030px,94vw);margin:auto}
+header p{font-size:19px;color:#d3e8e7;margin-bottom:0}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font:normal clamp(35px,6vw,69px)/1.08 Georgia,serif;margin:.28em 0}
+h2{font:normal clamp(27px,4vw,39px)/1.13 Georgia,serif;margin:.23em 0 .5em}
+h3{font-size:18px}
+p{max-width:79ch}
+a{color:inherit}
+.eyebrow{font:600 13px/1.45 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+header .eyebrow{color:#83dfcb}
+nav{background:#fff;border-bottom:1px solid var(--rule);padding:13px max(3vw,calc((100vw - 1030px)/2));display:flex;align-items:center;gap:.7rem 1.6rem;flex-wrap:wrap;font-size:15px;font-weight:650;color:var(--green)}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+section{margin:35px 0 44px;scroll-margin-top:1rem}
+.panel,.plate{border:1px solid var(--rule);background:white;border-radius:10px;margin-bottom:1rem}
+.panel{padding:clamp(12px,2.3vw,24px)}
+.plate, .scroll{overflow:auto}
+.plate svg{display:block;width:100%;min-width:800px;height:auto}
+.row{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.grid>*{min-width:0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row+.row,.mt,form+form{margin-top:13px}
+.top{align-items:start}
+.col{min-width:0;display:grid;gap:5px}
+.grow{flex:1;min-width:min(100%,225px)}
+button,select,input{font:600 15px/1.45 system-ui,sans-serif;color:var(--ink);padding:.55em .8em;border:1px solid #9dafb7;border-radius:6px;background:#fff;max-width:100%}
+input{font:15px/1.5 var(--mono);min-width:0}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:var(--light);color:var(--green)}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button.main:hover{background:#064a41}
+button:disabled{opacity:.55;cursor:default}
+label,small,.note{font-size:15px;color:var(--muted)}
+label{font-weight:600}
+code,.num,.node,#path{font-family:var(--mono);overflow-wrap:anywhere}
+#path{font-size:16px}
+#codebits{display:flex;flex-wrap:wrap;gap:4px;margin:1rem 0}
+#codebits span{font:600 15px var(--mono);background:var(--ink);color:white;display:block;padding:5px;border-radius:4px}
+#codebits span:nth-child(even){background:var(--green)}
+#winner,#choice{margin-top:12px}.result{padding:.9rem;background:#eaf6f0;border-left:4px solid var(--green);border-radius:4px;overflow-wrap:anywhere}
+.result strong{color:var(--green)}
+.bad{background:#fff0ed;border-color:var(--orange);color:#912e08}
+.node{border-left:3px solid var(--blue);padding:.7rem 1rem;background:#f0f4fb;border-radius:4px}
+.node.right{border-color:var(--orange);background:#fdf3ef}
+.node button{margin-top:.6rem}
+table{border-collapse:collapse;min-width:100%;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:.5rem .65rem;font-variant-numeric:tabular-nums}
+th{color:var(--muted);background:#f5f8f8}
+th:first-child,td:first-child{text-align:left}
+details{margin:1rem 0}
+summary{overflow-wrap:anywhere;cursor:pointer;color:var(--green);font-weight:600}
+#player{flex:1;min-width:120px;accent-color:var(--green)}
+#steps{display:grid;grid-template-columns:repeat(15,minmax(25px,1fr));gap:4px;min-width:480px}
+#steps button{font:16px var(--mono);padding:.5em .25em}
+#steps button.on{background:var(--ink);color:white}
+#range{display:flex;gap:5px;align-items:center;margin:.9em auto;flex-wrap:wrap}
+#range b{background:var(--green);color:white;border-radius:50%;display:grid;place-items:center;width:36px;height:36px;font:600 18px var(--mono)}
+#junctions button{font:15px var(--mono)}
+footer{border-top:1px solid var(--rule);padding:1rem 0 2rem;font-size:15px;color:var(--muted)}
+:focus-visible{outline:3px solid #3980d0;outline-offset:3px}
+@media(max-width:735px){.grid{grid-template-columns:1fr}.plate::before{content:'Scroll horizontally for the full plate →';display:block;padding:7px 12px;font-size:13px;color:var(--green);background:var(--light)}header{padding:1.5rem 0}body{font-size:16px}nav{gap:.6rem 1rem}}
+@media print{header{background:white;color:var(--ink)}header p{color:var(--ink)}.plate svg{min-width:0}.plate,.panel{break-inside:avoid}nav,.plate::before{display:none!important}.scroll{overflow:visible}table{font-size:11px}td,th{padding:3px}}
+:root{--red:#bb4623}
+.panel h3{margin:.2rem 0 .6rem}.panel+.panel{margin-top:16px}.grid+p{margin-top:12px}
+#controls{justify-content:space-between}
+#matrix button,#roles button,#bank button{font:600 15px var(--mono);padding:.43em .1em}
+#matrix button,#roles button{width:100%;min-width:36px}
+#matrix{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;gap:4px;font:16px var(--mono)}
+#roles{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;align-items:center;gap:4px}
+#roles button[aria-pressed=true],.activeflag{background:#fff1ed;color:var(--orange);border-color:var(--orange)}
+#matrix button[aria-pressed=true],#bank button[aria-pressed=true]{background:var(--green);color:white}
+#bank button[aria-pressed=true].changed{background:var(--orange);color:white;border-color:var(--orange)}
+#bank{display:grid;grid-template-columns:repeat(9,minmax(22px,1fr));gap:4px}
+#bank button{padding:9px 2px}#weave{display:grid;grid-template-columns:repeat(16,minmax(28px,1fr));gap:4px;min-width:520px}
+.slot{text-align:center;padding:7px 2px;border-radius:4px;background:#edf2f4;color:var(--muted);font:14px var(--mono)}
+.slot b{display:block;color:var(--ink);font-size:18px;margin-top:6px}
+.slot.filled{background:var(--blue);color:white}.slot.odd{background:var(--orange)}.slot.filled b{color:white}
+tr.focus td{background:#e1f0e9;color:#004b40;font-weight:650}
+#bus{width:100%;accent-color:var(--green)}
+#treeview svg{display:block;margin:auto;max-width:980px;min-width:560px;width:100%;height:auto}
+#treeview svg line{stroke-width:2}
+#treeview svg text{font:600 14px var(--mono)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:.4em 0}
+.pills span{font:15px var(--mono);color:var(--blue);background:#eef2fb;border-radius:4px;padding:4px 9px}
+#treeerror:empty,#bankerror:empty{display:none}
+#bridge{border-left-color:var(--blue);background:#eef3fc}
+#bankout{min-height:98px}
+div+details{margin-top:18px}
+@media (max-width:400px){#matrix{font-size:13px;gap:2px}#matrix button,#roles button{min-width:26px;padding:.45em 0}}
+</style></head><body>
+<header><div><div class="eyebrow">Obelisk &nbsp;/&nbsp; Blueprint 12 &nbsp; · &nbsp; Physical access</div>
+<h1>A contact that answers</h1>
+<p>Acquire a comparison law and a reader. Recover both branches of a marked tree. Then watch one named recipient respond on a fixed schedule.</p></div></header>
+<nav><a href="#learn">01 &nbsp;Acquire</a><a href="#move">02 &nbsp;Transport</a><a href="#trees">03 &nbsp;Split</a><a href="#response">04 &nbsp;Respond</a><a href="#price">05 &nbsp;Measure</a></nav>
+<main>
+<section id="learn"><div class="eyebrow">01 / A common installation</div><h2>What can the bank tell us?</h2>
+<div class="plate">@@pipeline@@</div>
+<div class="panel">
+<h3>Choose the installed specimen</h3>
+<p class="note">Each nonzero six-bit name i has a representative i + (1 + Q(i))e. The 64th name f reads its role. XORing representatives 1 through 7 recovers e. The controller can now compare their roles and their mutual actions.</p>
+<div class="row"><button id="std">Adjacent pairs</button><button id="shift">Same law, new chart</button><button id="shear">New law and chart</button><button id="bad">Degenerate trial</button></div>
+<div class="grid top mt">
+<div><h3>15 comparisons · B</h3><div id="matrix"></div>
+<p class="note mt">Edit the upper triangle. The opposite entries follow by symmetry. Every diagonal entry is zero.</p></div>
+<div><h3>6 axis roles · Q</h3><div id="roles"></div>
+<p class="note mt">A zero labels a fresh value. A one labels a mark. The comparisons by themselves leave 36 possible plus charts.</p>
+<div class="row"><button class="main" id="apply">Acquire these answers</button><button id="reset">Revert edits</button></div>
+<div id="acquired" class="result mt" role="status"></div></div></div>
+<form id="contextForm" class="row"><label class="col grow">19-bit context address · 0 through 499,967<input required id="ctx" inputmode="numeric" maxlength="7"></label><button>Expand and install</button></form>
+<p id="ctxmsg" class="note mt" role="status"></p>
+<details><summary>How a comparison becomes a bit</summary>
+<p class="note mt">For tags u and v, turning v by u and by u + e produces two answers. Their XOR is B(u,v)e because e is silent to every tag. The chart bit is 1 ⊕ B(f,u). The explorer reconstructs both fields from these probes. It refuses singular or minus specimens in the editor. The native processor assumes a sound installation.</p>
+<p class="note">A fixed panel uses 21 answers. An adaptive strategy needs exactly 20 in the worst case. The 499,968 possible contexts fit in 19 bits. That makes 64 bits together with one typed packet. A positive-only certificate is a separate delivery task. No question is issued automatically by the comparison law.</p>
+</details>
+<details><summary>Try authenticated makers as evidence instead</summary>
+<p class="note mt">A complete star lists ten distinct unordered pairs of fresh inputs producing the same mark. Two distinct complete stars identify law and chart together. Bare hits lack the role information this test needs.</p>
+<div class="row"><label class="col">First output<select id="starA"></select></label><label class="col">Additional output<select id="starB"></select></label><button id="repeat">Repeat the first</button></div>
+<div id="makers" class="pills"></div><div class="result" id="residual"></div>
+</details></div></section>
+<section id="move"><div class="eyebrow">02 / Paired action</div><h2>Carry the reading through a turn</h2>
+<div class="plate">@@transport@@</div>
+<div class="panel">
+<div class="row"><label class="col">Payload name<select id="payload"></select></label>
+<label class="col">Actor name<select id="actor"></select></label>
+<button id="carry" class="main">Next turn</button><button id="rewind">Restart</button><button id="eraser">Find an erasing hit</button></div>
+<div class="scroll mt" id="timeline"></div>
+<div class="result mt" id="readout"></div>
+<p class="note mt">The physical reader is f + d + t·e. With e = 64 and f = 128, its tag comparisons determine d but leave t unresolved. There are 36 operational charts and 72 actual reader values in this realization. Apply both turns in reverse order to restore the exact recipients.</p>
+</div></section>
+<section id="trees"><div class="eyebrow">03 / Typed positive composition</div><h2>Two ways to restore both children</h2>
+<div class="panel"><h3>Build a tree or enter a 45-bit packet</h3>
+<p class="note">A leaf names a fresh value. Each pair must hit and have two children of the same role. The arithmetic decoder uses the installed law and chart. Any change of installation reloads a new valid example.</p>
+<div class="row" id="samples"><button id="first">First maker</button><button id="second">Same mark, new pair</button><button id="four">Four leaves</button><button id="ten">Ten leaves</button><button id="mixed">Mixed hit</button><button id="padding">Padding</button></div>
+<div class="result mt">Packet 7,908,731,708,539 has root 27 under (16897, 0) and 24 under (17474, 12). <button id="same">Switch context and open these bits</button></div>
+<form id="treeform"  class="row"><label class="col grow">Fully grouped names<input required id="tree" autocomplete="off" maxlength="90"></label><button class="main">Build</button></form>
+<form id="packetform" class="row"><label class="col grow">Parent address<input required id="addr" inputmode="numeric" autocomplete="off" maxlength="24"></label><button>Open and split</button></form>
+<form id="pairform" class="row"><label class="col grow">Left address<input required id="left" inputmode="numeric" maxlength="24"></label><label class="col grow">Right address<input required id="right" inputmode="numeric" maxlength="24"></label><button>Join</button></form>
+<div class="result bad mt" id="treeerror" role="alert"></div>
+<div class="result mt" id="packet"></div><div id="codebits"></div>
+<div id="treeview" class="scroll"></div>
+<div class="grid" id="children"></div>
+<div class="row mt"><button id="emit" class="main">Request this root ↓</button><button id="link">Check for a literal path</button><button id="trap">No path · reset to standard</button></div>
+<div id="bridge" class="result mt"></div>
+<details open><summary>Interleave the same tree in 32 six-bit slots</summary>
+<p class="note mt">Even slots hold the left child and odd slots hold the right. The slot index appears above its value. A dash means absence. Each child occupies at most the low half before interleaving. Click either child above to deinterleave and continue.</p>
+<div class="scroll"><div id="weave"></div></div>
+<p class="note mt" id="wideResult"></p>
+</details>
+<details><summary>What changes when a refusal must be reported?</summary>
+<p class="note mt">With the adjacent-pair law and chart zero, vary fresh inputs 1 or 2 on the left against 2 or 4 on the right. Only the first row succeeds. The four input rows have even XOR in each independently encoded slot. A direct success flag has odd XOR. Every peak-two step preserves the even relation on this rectangle, so no extra width suffices for this flag.</p>
+<div class="scroll"><table><tr><th>Left</th><th>Right</th><th>Hit</th><th>Decision</th></tr><tr><td>1</td><td>2</td><td>1</td><td>Accept</td></tr><tr><td>1</td><td>4</td><td>0</td><td>Refuse</td></tr><tr><td>2</td><td>2</td><td>0</td><td>Refuse</td></tr><tr><td>2</td><td>4</td><td>0</td><td>Refuse</td></tr></table></div></details>
+</div>
+<div class="plate">@@memory@@</div><div class="plate">@@bridge@@</div>
+</section>
+<section id="response"><div class="eyebrow">04 / Physical destination</div><h2>One recipient changes</h2>
+<div class="plate">@@contact@@</div>
+<div class="panel"><h3>Route an address to the common bank</h3>
+<p class="note">An actual responding device needs a writable recipient at each supplied name and a common trigger. The same sequence reaches all 63 sites. The chosen site sees a hitting actor. Every other site receives zero.</p>
+<div class="row"><button id="takeTyped">Typed root</button><button id="takeLiteral">Literal end · 11,089</button><button id="otherLiteral">Literal end · 11,090</button><button id="cancel">All off</button></div>
+<form class="row" id="literalform"><label class="col grow">68-bit Dense literal packet, adjacent-pair law<input type="text" id="literal" inputmode="numeric" required value="11089" maxlength="26"></label><button>Request the end</button></form>
+<div id="bankerror" class="result bad mt" role="alert"></div>
+<div id="origin" class="result mt"></div>
+<div class="grid mt top">
+<div><h3>63 fixed names · click to issue a test</h3><div id="bank"></div><p class="note mt">Green marks the addressed name at rest. Rust orange marks its changed recipient. Acknowledgment is a comparison to the original representative.</p></div>
+<div><label class="col">Stage<input type="range" id="bus" min="0" max="3" value="2"></label>
+<div class="row"><button id="go">Act</button><button id="ack">Acknowledge</button><button id="undo">Undo</button></div>
+<div id="bankout" class="result mt"></div>
+<div id="carryback" class="note mt"></div>
+<div id="stimulus" class="scroll mt"></div>
+<p class="note mt">The selected actor is the highest numbered pure axis y that hits the named tag. The current address changes only its applied value. No expression converts a generated profile into a new Port.</p>
+</div></div></div>
+</section>
+<section id="echoBox"><div class="eyebrow">04b / Private return</div><h2>Six turns at the same named site</h2>
+<div class="panel"><p>This second circuit follows the request above. Each site also supplies an independent bit. Change that bit and watch the answer change while the pulse stays the same.</p>
+<button id="flipEcho">Toggle reply</button><div id="echoInfo" class="result mt"></div><div id="echoState" class="scroll mt"></div><p id="echoMiss" class="note mt"></p>
+<p>After setup the bank uses 378 turns for 63 encounters. Preparing and clearing the request takes 3,030 turns. Reading the 63 local bits and restoring work takes 2,520 more.</p></div></section>
+<section id="price"><div class="eyebrow">05 / Resource ledger</div><h2>What the implementation pays</h2>
+<div class="plate">@@cost@@</div>
+<div class="panel"><div id="billing" class="scroll"></div>
+<p class="note mt">The 45-bit processor accepts the 21 acquisition rails. The 192-bit exchange assumes a valid submission. Peak means the most distinct simultaneous values on one slot at one step. Slots, inputs, outputs, program bits and turn counts measure separate resources.</p>
+<p>The compact schedule pays 1,277,186 turns to fit both commands in 1,347 slots. This is the minimum for the fixed source order when earlier checkpoints are kept through readout.</p><h3>One complete contact and return</h3>
+<p class="note">OpenUndo and OpenUndoAlt use the same schedule on the ten-leaf packet in two contexts. These native counts include contact and restoration. The source uses lanes for intermediate profile expressions. Its resource model differs from the reversible Boolean service ledger above.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Issued turns</th><th>Profile additions</th></tr></thead><tbody><tr><td>Acquire</td><td>73</td><td>76</td></tr><tr><td>Open</td><td>84,276</td><td>0</td></tr><tr><td>Drive 63 strobes</td><td>1,515</td><td>0</td></tr><tr><td>Contact and return</td><td>1,185</td><td>2,951</td></tr><tr><td>Two recipients and undo</td><td>4</td><td>0</td></tr><tr><td>Undo strobes</td><td>1,515</td><td>0</td></tr><tr><td>Undo Open</td><td>84,276</td><td>0</td></tr><tr><th>Total</th><th>172,844</th><th>3,027</th></tr></tbody></table></div>
+<details><summary>Inspect the Boolean source circuits</summary><div class="scroll mt" id="costs"></div></details>
+</div></section>
+<footer>Offline arithmetic and access simulator · Blueprint 12. The native executions and proof components live in the replay bundle. This page evaluates the displayed algebra locally. Origin 31–34 and Observer 30–32 supply the acquired-chart and successful-transfer contracts.</footer>
+</main><script>
+@@model@@
+@@literal@@
+const DATA=@@data@@;
+@@view@@
+</script></body></html>
