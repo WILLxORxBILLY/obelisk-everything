@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from census import G,A,D,P,V,changebit,tag,lin,dot,d,plus,save
 
+from feedback import Q,designs
 N=512
 SLOTS=(0,4,2,8,6,10)
 U=[14,13,11,7,16,32]
@@ -36,7 +37,7 @@ def decoder():
     # Synthesize on attained private/public words. Use the relation to eliminate
     # dependent monomials. Back-substitute only the two missing input coordinates.
     from itertools import combinations
-    tags=[tag[x]|(P['records'][8]['labels'][x]<<4)|(changebit(x)<<6)for x in V]
+    tags=[tag[x]|(P['records'][8]['labels'][x]<<4)|(Q[x]<<6)for x in V]
     assert len(set(tags))==64
     piv={}
     def reduce(v,u=0):
@@ -177,10 +178,12 @@ def emit(frame=U,trace=P['trace']):
     def label(j,inputs,prefix):return circuit(programs[str(j)],inputs,prefix+str(j),read)
     L=label(9,X,'at')
     mark('Supplement')
-    def keybit(tag,X,F):
-        term=read(tag+'slope',add(*F,mul(F[0],add(F[1],F[2]))))
-        return read(tag,add(X[4],mul(X[0],term)))
-    r=keybit('key',X,Y[6:])
+    def keybit(name,X,prefix):
+        w=X+['one']+[prefix+'9g'+str(j)for j in range(7)]
+        def at(m):return add(*[v for i,v in enumerate(w)if m>>i&1])
+        a,b,c,m,n=map(at,designs[1][0])
+        return read(name,add(n,mul(a,add(m,mul(b,c)))))
+    r=keybit('key',X,'at')
     private=Y[6:]+[r]
     covers(array(L+Y[6:]),array(X),False)
     covers(array(L+private),array(X))
@@ -190,14 +193,14 @@ def emit(frame=U,trace=P['trace']):
     read('served',mul(ok,validLabel))
     read('reply',mul('served',L[1]))
     read('refused',add('served','one'))
-    read('transitionA',add(L[1],'zero'))
-    read('transitionB',add(L[0],'zero'))
+    read('transitionA',add('reply','zero'))
+    read('transitionB',add('served','reply'))
     covers(array(['served','reply']),array(L))
     covers(array(L),'served')
     out.extend(['prove force(served,0,mask,"free")','prove force(served,1,mask,"free")',
                 'prove force(served,0,reply,0)','prove force(verified,0,reply,"infeasible")'])
     mark('PrivateDecode')
-    inputs=Y[6:]+L+[r]
+    inputs=Y[6:]+[add('served','reply'),'reply',r]
     cache={0:'one',**{1<<j:z for j,z in enumerate(inputs)}}
     def mono(m):
         if m not in cache:cache[m]=read('decode'+str(m),mul(mono(m&(m-1)),mono(m&-m)))
@@ -209,15 +212,18 @@ def emit(frame=U,trace=P['trace']):
         eq(rebuilt[j],X[j])
     # Fresh private step uses the compressed state only.
     nextX=[read('nextX'+str(j),add(*[v for k,v in enumerate(rebuilt)if m>>k&1]))for j,m in enumerate(D)]
-    nextT=[read('nextTag'+str(j),add(*[v for k,v in enumerate(nextX)if m>>k&1]))for j,m in enumerate([3,4,8,48])]
-    for j in range(4):eq(nextT[j],Y2[6+j])
     mark('Feedback')
-    nextR=keybit('nextKey',nextX,nextT)
+    u,v,w,z=Y[6:]
+    nextT=[read('nextTag'+str(j),add(k,'zero'))for j,k in enumerate([z,w,add(v,z),u])]
+    g=read('hintGate',mul(add(v,w,z),'reply'))
+    nextR=read('nextKey',add(r,v,mul(add(z,'reply'),add(w,g))))
     covers(array(private),nextR,False)
-    covers(array(L+private),nextR)
+    covers(array(private+['served']),nextR,False)
+    covers(array(private+['reply']),array(nextT+[nextR]))
+    covers(array(['transitionA','transitionB']+nextT+[nextR]),array(Z[:6]))
 
     mark('WitnessChecks')
-    eq(nextR,keybit('liveKey',Z,Y2[6:]))
+    for j in range(4):eq(nextT[j],Y2[6+j])
     for j,v in enumerate(nextX):eq(v,Z[j])
     covers(array(hits),array(L),False)
     labels={9:L}
@@ -230,6 +236,7 @@ def emit(frame=U,trace=P['trace']):
         for x,y in zip(expected,nxt):eq(x,y)
         covers(array(labels[j]),array(nxt))
         covers(array(labels[j]),h,False)
+    eq(nextR,keybit('liveKey',Z[:6],'then'))
     covers(array([v for j in (1,9,13,16) for v in labels[j]]),h)
     # Shift the physical order, retaining the same ingress declarations.
     nxt=case('nextPhase',['x'+str((i+1)%N)for i in range(N)])

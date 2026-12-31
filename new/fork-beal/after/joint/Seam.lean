@@ -358,8 +358,7 @@ def w_at9g5 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ (w_xbit4 ^^^ w_xbi
 def w_at9g6 : Nat := ((((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ (w_xbit3 ^^^ w_xbit4))) ^^^ ((w_one ^^^ w_at9g0) ^^^ (w_at9g1 ^^^ (w_at9g2 ^^^ w_at9g3)))) &&& (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit3 ^^^ w_xbit5)) ^^^ ((w_at9g0 ^^^ w_at9g2) ^^^ (w_at9g4 ^^^ w_at9g5))))
 def w_at9b0 : Nat := ((w_xbit0 ^^^ (w_xbit4 ^^^ w_one)) ^^^ ((w_at9g1 ^^^ w_at9g2) ^^^ (w_at9g4 ^^^ w_at9g6)))
 def w_at9b1 : Nat := ((w_xbit0 ^^^ (w_xbit4 ^^^ w_at9g2)) ^^^ (w_at9g3 ^^^ (w_at9g4 ^^^ w_at9g6)))
-def w_keyslope : Nat := ((w_lift6 ^^^ w_lift7) ^^^ (w_lift8 ^^^ (w_lift9 ^^^ (w_lift6 &&& (w_lift7 ^^^ w_lift8)))))
-def w_key : Nat := (w_xbit4 ^^^ (w_xbit0 &&& w_keyslope))
+def w_key : Nat := (((w_xbit0 ^^^ (w_xbit2 ^^^ w_at9g0)) ^^^ ((w_at9g2 ^^^ w_at9g4) ^^^ (w_at9g5 ^^^ w_at9g6))) ^^^ (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_xbit3)) &&& (((w_xbit1 ^^^ (w_xbit4 ^^^ w_xbit5)) ^^^ ((w_at9g0 ^^^ w_at9g2) ^^^ (w_at9g3 ^^^ w_at9g5))) ^^^ (w_xbit2 &&& ((w_xbit0 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ (w_at9g1 ^^^ w_at9g2)))))))
 theorem claim30 : covers [w_at9b0, w_at9b1, w_lift6, w_lift7, w_lift8, w_lift9] [w_xbit0, w_xbit1, w_xbit2, w_xbit3, w_xbit4, w_xbit5] = false := by decide +kernel
 #print axioms claim30
 theorem claim31 : covers [w_at9b0, w_at9b1, w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_xbit0, w_xbit1, w_xbit2, w_xbit3, w_xbit4, w_xbit5] = true := by decide +kernel
@@ -370,8 +369,8 @@ def w_occupied : Nat := (w_at9b0 ^^^ w_at9b1)
 def w_served : Nat := (w_verified &&& w_occupied)
 def w_reply : Nat := (w_served &&& w_at9b1)
 def w_refused : Nat := (w_served ^^^ w_one)
-def w_transitionA : Nat := (w_at9b1 ^^^ w_zero)
-def w_transitionB : Nat := (w_at9b0 ^^^ w_zero)
+def w_transitionA : Nat := (w_reply ^^^ w_zero)
+def w_transitionB : Nat := (w_served ^^^ w_reply)
 theorem claim33 : covers [w_served, w_reply] [w_at9b0, w_at9b1] = true := by decide +kernel
 #print axioms claim33
 theorem claim34 : covers [w_at9b0, w_at9b1] [w_served] = true := by decide +kernel
@@ -384,15 +383,22 @@ theorem claim37 : force w_served 0 w_reply = 0 := by decide +kernel
 #print axioms claim37
 theorem claim38 : force w_verified 0 w_reply = 3 := by decide +kernel
 #print axioms claim38
-def w_decode3 : Nat := (w_lift7 &&& w_lift6)
+def w_decode5 : Nat := (w_lift8 &&& w_lift6)
 def w_decode6 : Nat := (w_lift8 &&& w_lift7)
-def w_decode9 : Nat := (w_lift9 &&& w_lift6)
+def w_decode7 : Nat := (w_decode6 &&& w_lift6)
+def w_decode10 : Nat := (w_lift9 &&& w_lift7)
 def w_decode12 : Nat := (w_lift9 &&& w_lift8)
-def w_decode13 : Nat := (w_decode12 &&& w_lift6)
-def w_decode20 : Nat := (w_at9b0 &&& w_lift8)
-def w_decode21 : Nat := (w_decode20 &&& w_lift6)
-def w_decode36 : Nat := (w_at9b1 &&& w_lift8)
+def w_decode18 : Nat := ((w_served ^^^ w_reply) &&& w_lift7)
+def w_decode19 : Nat := (w_decode18 &&& w_lift6)
+def w_decode20 : Nat := ((w_served ^^^ w_reply) &&& w_lift8)
+def w_decode24 : Nat := ((w_served ^^^ w_reply) &&& w_lift9)
+def w_decode26 : Nat := (w_decode24 &&& w_lift7)
+def w_decode28 : Nat := (w_decode24 &&& w_lift8)
+def w_decode34 : Nat := (w_reply &&& w_lift7)
+def w_decode36 : Nat := (w_reply &&& w_lift8)
 def w_decode37 : Nat := (w_decode36 &&& w_lift6)
+def w_decode38 : Nat := (w_decode36 &&& w_lift7)
+def w_decode40 : Nat := (w_reply &&& w_lift9)
 def w_decode65 : Nat := (w_key &&& w_lift6)
 def w_decode66 : Nat := (w_key &&& w_lift7)
 def w_decode68 : Nat := (w_key &&& w_lift8)
@@ -401,32 +407,24 @@ def w_decode70 : Nat := (w_decode68 &&& w_lift7)
 def w_decode72 : Nat := (w_key &&& w_lift9)
 def w_decode76 : Nat := (w_decode72 &&& w_lift8)
 def w_decode77 : Nat := (w_decode76 &&& w_lift6)
-def w_decode80 : Nat := (w_key &&& w_at9b0)
+def w_decode80 : Nat := (w_key &&& (w_served ^^^ w_reply))
 def w_decode82 : Nat := (w_decode80 &&& w_lift7)
 def w_decode84 : Nat := (w_decode80 &&& w_lift8)
 def w_decode86 : Nat := (w_decode84 &&& w_lift7)
-def w_decode96 : Nat := (w_key &&& w_at9b1)
+def w_decode96 : Nat := (w_key &&& w_reply)
 def w_decode98 : Nat := (w_decode96 &&& w_lift7)
 def w_decode100 : Nat := (w_decode96 &&& w_lift8)
 def w_decode102 : Nat := (w_decode100 &&& w_lift7)
-def w_missing0 : Nat := ((((w_lift6 ^^^ (w_decode3 ^^^ w_decode6)) ^^^ (w_decode9 ^^^ (w_decode13 ^^^ w_at9b0))) ^^^ ((w_decode20 ^^^ (w_decode21 ^^^ w_decode36)) ^^^ (w_decode37 ^^^ (w_key ^^^ w_decode65)))) ^^^ (((w_decode66 ^^^ (w_decode69 ^^^ w_decode70)) ^^^ (w_decode76 ^^^ (w_decode77 ^^^ w_decode80))) ^^^ ((w_decode82 ^^^ (w_decode84 ^^^ w_decode86)) ^^^ ((w_decode96 ^^^ w_decode98) ^^^ (w_decode100 ^^^ w_decode102)))))
-def w_decode5 : Nat := (w_lift8 &&& w_lift6)
-def w_decode10 : Nat := (w_lift9 &&& w_lift7)
+def w_missing0 : Nat := ((((w_lift6 ^^^ (w_decode5 ^^^ w_decode7)) ^^^ ((w_lift9 ^^^ w_decode10) ^^^ (w_decode12 ^^^ (w_served ^^^ w_reply)))) ^^^ (((w_decode19 ^^^ w_decode20) ^^^ (w_decode24 ^^^ w_decode26)) ^^^ ((w_decode28 ^^^ w_decode34) ^^^ (w_decode37 ^^^ w_decode38)))) ^^^ ((((w_decode40 ^^^ w_key) ^^^ (w_decode65 ^^^ w_decode66)) ^^^ ((w_decode69 ^^^ w_decode70) ^^^ (w_decode76 ^^^ w_decode77))) ^^^ (((w_decode80 ^^^ w_decode82) ^^^ (w_decode84 ^^^ w_decode86)) ^^^ ((w_decode96 ^^^ w_decode98) ^^^ (w_decode100 ^^^ w_decode102)))))
+def w_decode3 : Nat := (w_lift7 &&& w_lift6)
 def w_decode11 : Nat := (w_decode10 &&& w_lift6)
 def w_decode14 : Nat := (w_decode12 &&& w_lift7)
-def w_decode17 : Nat := (w_at9b0 &&& w_lift6)
-def w_decode18 : Nat := (w_at9b0 &&& w_lift7)
-def w_decode19 : Nat := (w_decode18 &&& w_lift6)
-def w_decode22 : Nat := (w_decode20 &&& w_lift7)
-def w_decode24 : Nat := (w_at9b0 &&& w_lift9)
+def w_decode21 : Nat := (w_decode20 &&& w_lift6)
 def w_decode25 : Nat := (w_decode24 &&& w_lift6)
-def w_decode33 : Nat := (w_at9b1 &&& w_lift6)
-def w_decode38 : Nat := (w_decode36 &&& w_lift7)
-def w_decode40 : Nat := (w_at9b1 &&& w_lift9)
 def w_decode67 : Nat := (w_decode66 &&& w_lift6)
 def w_decode74 : Nat := (w_decode72 &&& w_lift7)
 def w_decode75 : Nat := (w_decode74 &&& w_lift6)
-def w_missing1 : Nat := (((((w_lift6 ^^^ w_decode3) ^^^ (w_decode5 ^^^ w_decode11)) ^^^ ((w_decode14 ^^^ w_decode17) ^^^ (w_decode18 ^^^ w_decode19))) ^^^ (((w_decode21 ^^^ w_decode22) ^^^ (w_decode24 ^^^ w_decode25)) ^^^ ((w_at9b1 ^^^ w_decode33) ^^^ (w_decode37 ^^^ w_decode38)))) ^^^ ((((w_decode40 ^^^ w_key) ^^^ (w_decode67 ^^^ w_decode68)) ^^^ ((w_decode70 ^^^ w_decode72) ^^^ (w_decode74 ^^^ w_decode75))) ^^^ (((w_decode80 ^^^ w_decode82) ^^^ (w_decode84 ^^^ w_decode86)) ^^^ ((w_decode96 ^^^ w_decode98) ^^^ (w_decode100 ^^^ w_decode102)))))
+def w_missing1 : Nat := ((((w_lift7 ^^^ (w_decode3 ^^^ w_decode6)) ^^^ ((w_lift9 ^^^ w_decode11) ^^^ (w_decode14 ^^^ w_decode19))) ^^^ (((w_decode20 ^^^ w_decode21) ^^^ (w_decode24 ^^^ w_decode25)) ^^^ ((w_decode28 ^^^ w_reply) ^^^ (w_decode38 ^^^ w_decode40)))) ^^^ (((w_key ^^^ (w_decode67 ^^^ w_decode68)) ^^^ ((w_decode70 ^^^ w_decode72) ^^^ (w_decode74 ^^^ w_decode75))) ^^^ (((w_decode80 ^^^ w_decode82) ^^^ (w_decode84 ^^^ w_decode86)) ^^^ ((w_decode96 ^^^ w_decode98) ^^^ (w_decode100 ^^^ w_decode102)))))
 def w_recovered0 : Nat := (w_missing0 ^^^ w_zero)
 theorem claim39 : force w_one 1 (w_recovered0 ^^^ w_xbit0) = 0 := by decide +kernel
 #print axioms claim39
@@ -451,42 +449,42 @@ def w_nextX2 : Nat := w_recovered3
 def w_nextX3 : Nat := (w_recovered2 ^^^ (w_recovered4 ^^^ w_recovered5))
 def w_nextX4 : Nat := (w_recovered1 ^^^ w_recovered3)
 def w_nextX5 : Nat := (w_recovered0 ^^^ w_recovered3)
-def w_nextTag0 : Nat := (w_nextX0 ^^^ w_nextX1)
-def w_nextTag1 : Nat := w_nextX2
-def w_nextTag2 : Nat := w_nextX3
-def w_nextTag3 : Nat := (w_nextX4 ^^^ w_nextX5)
-theorem claim45 : force w_one 1 (w_nextTag0 ^^^ w_deep6) = 0 := by decide +kernel
+def w_nextTag0 : Nat := (w_lift9 ^^^ w_zero)
+def w_nextTag1 : Nat := (w_lift8 ^^^ w_zero)
+def w_nextTag2 : Nat := ((w_lift7 ^^^ w_lift9) ^^^ w_zero)
+def w_nextTag3 : Nat := (w_lift6 ^^^ w_zero)
+def w_hintGate : Nat := ((w_lift7 ^^^ (w_lift8 ^^^ w_lift9)) &&& w_reply)
+def w_nextKey : Nat := (w_key ^^^ (w_lift7 ^^^ ((w_lift9 ^^^ w_reply) &&& (w_lift8 ^^^ w_hintGate))))
+theorem claim45 : covers [w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_nextKey] = false := by decide +kernel
 #print axioms claim45
-theorem claim46 : force w_one 1 (w_nextTag1 ^^^ w_deep7) = 0 := by decide +kernel
+theorem claim46 : covers [w_lift6, w_lift7, w_lift8, w_lift9, w_key, w_served] [w_nextKey] = false := by decide +kernel
 #print axioms claim46
-theorem claim47 : force w_one 1 (w_nextTag2 ^^^ w_deep8) = 0 := by decide +kernel
+theorem claim47 : covers [w_lift6, w_lift7, w_lift8, w_lift9, w_key, w_reply] [w_nextTag0, w_nextTag1, w_nextTag2, w_nextTag3, w_nextKey] = true := by decide +kernel
 #print axioms claim47
-theorem claim48 : force w_one 1 (w_nextTag3 ^^^ w_deep9) = 0 := by decide +kernel
+theorem claim48 : covers [w_transitionA, w_transitionB, w_nextTag0, w_nextTag1, w_nextTag2, w_nextTag3, w_nextKey] [w_projected0, w_projected1, w_projected2, w_projected3, w_projected4, w_projected5] = true := by decide +kernel
 #print axioms claim48
-def w_nextKeyslope : Nat := ((w_nextTag0 ^^^ w_nextTag1) ^^^ (w_nextTag2 ^^^ (w_nextTag3 ^^^ (w_nextTag0 &&& (w_nextTag1 ^^^ w_nextTag2)))))
-def w_nextKey : Nat := (w_nextX4 ^^^ (w_nextX0 &&& w_nextKeyslope))
-theorem claim49 : covers [w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_nextKey] = false := by decide +kernel
+theorem claim49 : force w_one 1 (w_nextTag0 ^^^ w_deep6) = 0 := by decide +kernel
 #print axioms claim49
-theorem claim50 : covers [w_at9b0, w_at9b1, w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_nextKey] = true := by decide +kernel
+theorem claim50 : force w_one 1 (w_nextTag1 ^^^ w_deep7) = 0 := by decide +kernel
 #print axioms claim50
-def w_liveKeyslope : Nat := ((w_deep6 ^^^ w_deep7) ^^^ (w_deep8 ^^^ (w_deep9 ^^^ (w_deep6 &&& (w_deep7 ^^^ w_deep8)))))
-def w_liveKey : Nat := (w_projected4 ^^^ (w_projected0 &&& w_liveKeyslope))
-theorem claim51 : force w_one 1 (w_nextKey ^^^ w_liveKey) = 0 := by decide +kernel
+theorem claim51 : force w_one 1 (w_nextTag2 ^^^ w_deep8) = 0 := by decide +kernel
 #print axioms claim51
-theorem claim52 : force w_one 1 (w_nextX0 ^^^ w_projected0) = 0 := by decide +kernel
+theorem claim52 : force w_one 1 (w_nextTag3 ^^^ w_deep9) = 0 := by decide +kernel
 #print axioms claim52
-theorem claim53 : force w_one 1 (w_nextX1 ^^^ w_projected1) = 0 := by decide +kernel
+theorem claim53 : force w_one 1 (w_nextX0 ^^^ w_projected0) = 0 := by decide +kernel
 #print axioms claim53
-theorem claim54 : force w_one 1 (w_nextX2 ^^^ w_projected2) = 0 := by decide +kernel
+theorem claim54 : force w_one 1 (w_nextX1 ^^^ w_projected1) = 0 := by decide +kernel
 #print axioms claim54
-theorem claim55 : force w_one 1 (w_nextX3 ^^^ w_projected3) = 0 := by decide +kernel
+theorem claim55 : force w_one 1 (w_nextX2 ^^^ w_projected2) = 0 := by decide +kernel
 #print axioms claim55
-theorem claim56 : force w_one 1 (w_nextX4 ^^^ w_projected4) = 0 := by decide +kernel
+theorem claim56 : force w_one 1 (w_nextX3 ^^^ w_projected3) = 0 := by decide +kernel
 #print axioms claim56
-theorem claim57 : force w_one 1 (w_nextX5 ^^^ w_projected5) = 0 := by decide +kernel
+theorem claim57 : force w_one 1 (w_nextX4 ^^^ w_projected4) = 0 := by decide +kernel
 #print axioms claim57
-theorem claim58 : covers [w_hit0, w_hit1, w_hit2, w_hit3, w_hit4] [w_at9b0, w_at9b1] = false := by decide +kernel
+theorem claim58 : force w_one 1 (w_nextX5 ^^^ w_projected5) = 0 := by decide +kernel
 #print axioms claim58
+theorem claim59 : covers [w_hit0, w_hit1, w_hit2, w_hit3, w_hit4] [w_at9b0, w_at9b1] = false := by decide +kernel
+#print axioms claim59
 def w_at1g0 : Nat := ((w_xbit0 ^^^ w_xbit1) &&& (w_xbit2 ^^^ w_xbit5))
 def w_at1g1 : Nat := ((w_xbit1 ^^^ (w_xbit2 ^^^ w_xbit3)) &&& (w_xbit4 ^^^ w_xbit5))
 def w_at1g2 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_xbit3)) &&& (w_xbit2 ^^^ (w_xbit4 ^^^ w_xbit5)))
@@ -503,14 +501,14 @@ def w_then1g4 : Nat := ((((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ 
 def w_then1g5 : Nat := ((((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_one) ^^^ (w_then1g0 ^^^ (w_then1g1 ^^^ w_then1g2)))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) ^^^ (w_then1g1 ^^^ (w_then1g3 ^^^ w_then1g4))))
 def w_then1b0 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_then1g0) ^^^ (w_then1g1 ^^^ w_then1g2)))
 def w_then1b1 : Nat := w_then1g5
-theorem claim59 : force w_one 1 (w_at1b0 ^^^ w_then1b0) = 0 := by decide +kernel
-#print axioms claim59
-theorem claim60 : force w_one 1 (w_at1b1 ^^^ w_then1b1) = 0 := by decide +kernel
+theorem claim60 : force w_one 1 (w_at1b0 ^^^ w_then1b0) = 0 := by decide +kernel
 #print axioms claim60
-theorem claim61 : covers [w_at1b0, w_at1b1] [w_then1b0, w_then1b1] = true := by decide +kernel
+theorem claim61 : force w_one 1 (w_at1b1 ^^^ w_then1b1) = 0 := by decide +kernel
 #print axioms claim61
-theorem claim62 : covers [w_at1b0, w_at1b1] [w_mask] = false := by decide +kernel
+theorem claim62 : covers [w_at1b0, w_at1b1] [w_then1b0, w_then1b1] = true := by decide +kernel
 #print axioms claim62
+theorem claim63 : covers [w_at1b0, w_at1b1] [w_mask] = false := by decide +kernel
+#print axioms claim63
 def w_at2g0 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_xbit5)) &&& ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ ((w_xbit3 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ w_one))))
 def w_at2g1 : Nat := (((w_xbit0 ^^^ w_xbit2) ^^^ (w_xbit4 ^^^ w_at2g0)) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit3 ^^^ w_one)))
 def w_at2g2 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_at2g0 ^^^ w_at2g1)) &&& (w_xbit0 ^^^ w_xbit1))
@@ -523,12 +521,12 @@ def w_then2g2 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_then2g0 ^^^ w_th
 def w_then2g3 : Nat := ((((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_projected3)) ^^^ ((w_projected4 ^^^ w_then2g0) ^^^ (w_then2g1 ^^^ w_then2g2))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) ^^^ ((w_projected4 ^^^ w_one) ^^^ (w_then2g1 ^^^ w_then2g2))))
 def w_then2g4 : Nat := ((((w_projected1 ^^^ w_projected3) ^^^ (w_projected5 ^^^ w_one)) ^^^ ((w_then2g0 ^^^ w_then2g1) ^^^ (w_then2g2 ^^^ w_then2g3))) &&& ((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ (w_projected4 ^^^ w_projected5))))
 def w_then2b0 : Nat := ((w_projected0 ^^^ (w_projected3 ^^^ w_projected5)) ^^^ ((w_then2g0 ^^^ w_then2g1) ^^^ (w_then2g3 ^^^ w_then2g4)))
-theorem claim63 : force w_one 1 (w_at2b0 ^^^ w_then2b0) = 0 := by decide +kernel
-#print axioms claim63
-theorem claim64 : covers [w_at2b0] [w_then2b0] = true := by decide +kernel
+theorem claim64 : force w_one 1 (w_at2b0 ^^^ w_then2b0) = 0 := by decide +kernel
 #print axioms claim64
-theorem claim65 : covers [w_at2b0] [w_mask] = false := by decide +kernel
+theorem claim65 : covers [w_at2b0] [w_then2b0] = true := by decide +kernel
 #print axioms claim65
+theorem claim66 : covers [w_at2b0] [w_mask] = false := by decide +kernel
+#print axioms claim66
 def w_at3g0 : Nat := ((w_xbit1 ^^^ (w_xbit5 ^^^ w_one)) &&& ((w_xbit0 ^^^ w_xbit2) ^^^ (w_xbit3 ^^^ w_xbit5)))
 def w_at3g1 : Nat := (((w_xbit0 ^^^ w_xbit3) ^^^ (w_xbit4 ^^^ (w_one ^^^ w_at3g0))) &&& ((w_xbit1 ^^^ w_xbit3) ^^^ (w_xbit5 ^^^ w_at3g0)))
 def w_at3g2 : Nat := (((w_xbit1 ^^^ (w_xbit2 ^^^ w_xbit3)) ^^^ ((w_xbit4 ^^^ w_xbit5) ^^^ (w_one ^^^ w_at3g1))) &&& ((w_xbit1 ^^^ w_xbit2) ^^^ (w_xbit3 ^^^ (w_one ^^^ w_at3g1))))
@@ -541,12 +539,12 @@ def w_then3g2 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected3)) ^^^ 
 def w_then3g3 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected3)) ^^^ ((w_projected5 ^^^ w_one) ^^^ (w_then3g0 ^^^ w_then3g2))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^ ((w_projected4 ^^^ w_projected5) ^^^ (w_then3g0 ^^^ w_then3g1))))
 def w_then3g4 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected4)) ^^^ (w_then3g1 ^^^ (w_then3g2 ^^^ w_then3g3))) &&& ((w_projected2 ^^^ (w_one ^^^ w_then3g0)) ^^^ (w_then3g1 ^^^ (w_then3g2 ^^^ w_then3g3))))
 def w_then3b0 : Nat := ((w_projected0 ^^^ (w_projected3 ^^^ w_projected4)) ^^^ ((w_one ^^^ w_then3g2) ^^^ (w_then3g3 ^^^ w_then3g4)))
-theorem claim66 : force w_one 1 (w_at3b0 ^^^ w_then3b0) = 0 := by decide +kernel
-#print axioms claim66
-theorem claim67 : covers [w_at3b0] [w_then3b0] = true := by decide +kernel
+theorem claim67 : force w_one 1 (w_at3b0 ^^^ w_then3b0) = 0 := by decide +kernel
 #print axioms claim67
-theorem claim68 : covers [w_at3b0] [w_mask] = false := by decide +kernel
+theorem claim68 : covers [w_at3b0] [w_then3b0] = true := by decide +kernel
 #print axioms claim68
+theorem claim69 : covers [w_at3b0] [w_mask] = false := by decide +kernel
+#print axioms claim69
 def w_at4g0 : Nat := ((w_xbit0 ^^^ w_xbit1) &&& ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ (w_xbit3 ^^^ (w_xbit5 ^^^ w_one))))
 def w_at4g1 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ (w_xbit4 ^^^ (w_one ^^^ w_at4g0))) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_one)))
 def w_at4g2 : Nat := (((w_xbit1 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ w_at4g1)) &&& (w_xbit1 ^^^ (w_one ^^^ w_at4g1)))
@@ -559,12 +557,12 @@ def w_then4g2 : Nat := (((w_projected1 ^^^ w_projected4) ^^^ (w_projected5 ^^^ w
 def w_then4g3 : Nat := ((w_projected1 ^^^ (w_one ^^^ w_then4g2)) &&& ((w_projected0 ^^^ (w_projected2 ^^^ w_projected3)) ^^^ (w_one ^^^ (w_then4g1 ^^^ w_then4g2))))
 def w_then4g4 : Nat := (((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^ (w_projected4 ^^^ (w_projected5 ^^^ w_then4g3))) &&& (((w_projected0 ^^^ w_projected2) ^^^ (w_projected3 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_then4g1) ^^^ (w_then4g2 ^^^ w_then4g3))))
 def w_then4b0 : Nat := ((w_projected0 ^^^ w_projected2) ^^^ (w_projected3 ^^^ (w_then4g0 ^^^ w_then4g4)))
-theorem claim69 : force w_one 1 (w_at4b0 ^^^ w_then4b0) = 0 := by decide +kernel
-#print axioms claim69
-theorem claim70 : covers [w_at4b0] [w_then4b0] = true := by decide +kernel
+theorem claim70 : force w_one 1 (w_at4b0 ^^^ w_then4b0) = 0 := by decide +kernel
 #print axioms claim70
-theorem claim71 : covers [w_at4b0] [w_mask] = false := by decide +kernel
+theorem claim71 : covers [w_at4b0] [w_then4b0] = true := by decide +kernel
 #print axioms claim71
+theorem claim72 : covers [w_at4b0] [w_mask] = false := by decide +kernel
+#print axioms claim72
 def w_at5g0 : Nat := ((w_xbit4 ^^^ (w_xbit5 ^^^ w_one)) &&& (w_xbit2 ^^^ (w_xbit5 ^^^ w_one)))
 def w_at5g1 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit5 ^^^ (w_one ^^^ w_at5g0))) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_at5g0))))
 def w_at5g2 : Nat := (((w_xbit1 ^^^ w_xbit4) ^^^ (w_one ^^^ (w_at5g0 ^^^ w_at5g1))) &&& ((w_xbit1 ^^^ w_xbit3) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_at5g0))))
@@ -577,12 +575,12 @@ def w_then5g2 : Nat := (((w_projected1 ^^^ w_projected4) ^^^ (w_one ^^^ (w_then5
 def w_then5g3 : Nat := (((w_projected4 ^^^ w_one) ^^^ (w_then5g0 ^^^ w_then5g2)) &&& ((w_projected4 ^^^ (w_projected5 ^^^ w_one)) ^^^ (w_then5g0 ^^^ (w_then5g1 ^^^ w_then5g2))))
 def w_then5g4 : Nat := (((w_projected3 ^^^ (w_projected4 ^^^ w_projected5)) ^^^ (w_then5g1 ^^^ (w_then5g2 ^^^ w_then5g3))) &&& (((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_one) ^^^ (w_then5g1 ^^^ (w_then5g2 ^^^ w_then5g3)))))
 def w_then5b0 : Nat := ((w_projected3 ^^^ (w_projected4 ^^^ w_projected5)) ^^^ (w_then5g2 ^^^ (w_then5g3 ^^^ w_then5g4)))
-theorem claim72 : force w_one 1 (w_at5b0 ^^^ w_then5b0) = 0 := by decide +kernel
-#print axioms claim72
-theorem claim73 : covers [w_at5b0] [w_then5b0] = true := by decide +kernel
+theorem claim73 : force w_one 1 (w_at5b0 ^^^ w_then5b0) = 0 := by decide +kernel
 #print axioms claim73
-theorem claim74 : covers [w_at5b0] [w_mask] = false := by decide +kernel
+theorem claim74 : covers [w_at5b0] [w_then5b0] = true := by decide +kernel
 #print axioms claim74
+theorem claim75 : covers [w_at5b0] [w_mask] = false := by decide +kernel
+#print axioms claim75
 def w_at6g0 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ (w_xbit3 ^^^ (w_xbit4 ^^^ w_one))) &&& ((w_xbit2 ^^^ w_xbit3) ^^^ (w_xbit4 ^^^ w_one)))
 def w_at6g1 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_at6g0)) &&& ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ ((w_xbit4 ^^^ w_xbit5) ^^^ (w_one ^^^ w_at6g0))))
 def w_at6g2 : Nat := (((w_xbit0 ^^^ (w_xbit3 ^^^ w_xbit4)) ^^^ (w_xbit5 ^^^ (w_at6g0 ^^^ w_at6g1))) &&& ((w_xbit2 ^^^ w_xbit3) ^^^ (w_one ^^^ (w_at6g0 ^^^ w_at6g1))))
@@ -595,12 +593,12 @@ def w_then6g2 : Nat := (((w_projected0 ^^^ (w_projected3 ^^^ w_projected4)) ^^^ 
 def w_then6g3 : Nat := (((w_projected3 ^^^ w_projected4) ^^^ (w_projected5 ^^^ w_then6g2)) &&& ((w_projected0 ^^^ (w_projected2 ^^^ w_projected4)) ^^^ (w_projected5 ^^^ (w_one ^^^ w_then6g2))))
 def w_then6g4 : Nat := (((w_projected2 ^^^ w_projected3) ^^^ (w_projected4 ^^^ (w_projected5 ^^^ w_then6g3))) &&& ((w_projected2 ^^^ (w_projected3 ^^^ w_projected4)) ^^^ (w_projected5 ^^^ (w_then6g0 ^^^ w_then6g1))))
 def w_then6b0 : Nat := ((w_projected1 ^^^ (w_projected2 ^^^ w_projected4)) ^^^ (w_then6g1 ^^^ (w_then6g2 ^^^ w_then6g4)))
-theorem claim75 : force w_one 1 (w_at6b0 ^^^ w_then6b0) = 0 := by decide +kernel
-#print axioms claim75
-theorem claim76 : covers [w_at6b0] [w_then6b0] = true := by decide +kernel
+theorem claim76 : force w_one 1 (w_at6b0 ^^^ w_then6b0) = 0 := by decide +kernel
 #print axioms claim76
-theorem claim77 : covers [w_at6b0] [w_mask] = false := by decide +kernel
+theorem claim77 : covers [w_at6b0] [w_then6b0] = true := by decide +kernel
 #print axioms claim77
+theorem claim78 : covers [w_at6b0] [w_mask] = false := by decide +kernel
+#print axioms claim78
 def w_at7g0 : Nat := (((w_xbit2 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ w_one)) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_one)))
 def w_at7g1 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ (w_xbit3 ^^^ w_at7g0))) &&& ((w_xbit0 ^^^ w_xbit3) ^^^ (w_xbit5 ^^^ w_at7g0)))
 def w_at7g2 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit3)) ^^^ (w_xbit5 ^^^ (w_one ^^^ w_at7g1))) &&& w_at7g1)
@@ -613,12 +611,12 @@ def w_then7g2 : Nat := (((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^ 
 def w_then7g3 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected4)) ^^^ ((w_one ^^^ w_then7g0) ^^^ (w_then7g1 ^^^ w_then7g2))) &&& ((w_projected1 ^^^ w_projected2) ^^^ (w_projected5 ^^^ w_then7g0)))
 def w_then7g4 : Nat := (((w_projected1 ^^^ w_projected3) ^^^ (w_projected4 ^^^ w_then7g3)) &&& (((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_projected3)) ^^^ ((w_projected4 ^^^ w_projected5) ^^^ (w_one ^^^ (w_then7g0 ^^^ w_then7g3)))))
 def w_then7b0 : Nat := ((w_projected1 ^^^ (w_projected4 ^^^ w_one)) ^^^ (w_then7g0 ^^^ (w_then7g1 ^^^ w_then7g4)))
-theorem claim78 : force w_one 1 (w_at7b0 ^^^ w_then7b0) = 0 := by decide +kernel
-#print axioms claim78
-theorem claim79 : covers [w_at7b0] [w_then7b0] = true := by decide +kernel
+theorem claim79 : force w_one 1 (w_at7b0 ^^^ w_then7b0) = 0 := by decide +kernel
 #print axioms claim79
-theorem claim80 : covers [w_at7b0] [w_mask] = false := by decide +kernel
+theorem claim80 : covers [w_at7b0] [w_then7b0] = true := by decide +kernel
 #print axioms claim80
+theorem claim81 : covers [w_at7b0] [w_mask] = false := by decide +kernel
+#print axioms claim81
 def w_at8g0 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_one)) &&& ((w_xbit3 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ w_one)))
 def w_at8g1 : Nat := ((w_xbit0 ^^^ (w_xbit2 ^^^ w_xbit3)) &&& w_at8g0)
 def w_at8g2 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_one)) &&& (w_xbit4 ^^^ (w_xbit5 ^^^ w_one)))
@@ -629,12 +627,12 @@ def w_then8g1 : Nat := ((w_projected0 ^^^ (w_projected2 ^^^ w_projected3)) &&& w
 def w_then8g2 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_one)) &&& (w_projected4 ^^^ (w_projected5 ^^^ w_one)))
 def w_then8g3 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ (w_projected4 ^^^ w_then8g0))) &&& w_then8g2)
 def w_then8b0 : Nat := (w_one ^^^ (w_then8g1 ^^^ w_then8g3))
-theorem claim81 : force w_one 1 (w_at8b0 ^^^ w_then8b0) = 0 := by decide +kernel
-#print axioms claim81
-theorem claim82 : covers [w_at8b0] [w_then8b0] = true := by decide +kernel
+theorem claim82 : force w_one 1 (w_at8b0 ^^^ w_then8b0) = 0 := by decide +kernel
 #print axioms claim82
-theorem claim83 : covers [w_at8b0] [w_mask] = false := by decide +kernel
+theorem claim83 : covers [w_at8b0] [w_then8b0] = true := by decide +kernel
 #print axioms claim83
+theorem claim84 : covers [w_at8b0] [w_mask] = false := by decide +kernel
+#print axioms claim84
 def w_then9g0 : Nat := ((w_projected0 ^^^ (w_projected1 ^^^ w_one)) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^ (w_projected4 ^^^ (w_projected5 ^^^ w_one))))
 def w_then9g1 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected3)) ^^^ (w_projected4 ^^^ (w_projected5 ^^^ w_one))) &&& ((w_projected4 ^^^ w_projected5) ^^^ (w_one ^^^ w_then9g0)))
 def w_then9g2 : Nat := ((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) &&& ((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ (w_projected5 ^^^ w_then9g0))))
@@ -644,14 +642,14 @@ def w_then9g5 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ (
 def w_then9g6 : Nat := ((((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ (w_projected3 ^^^ w_projected4))) ^^^ ((w_one ^^^ w_then9g0) ^^^ (w_then9g1 ^^^ (w_then9g2 ^^^ w_then9g3)))) &&& (((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ w_projected5)) ^^^ ((w_then9g0 ^^^ w_then9g2) ^^^ (w_then9g4 ^^^ w_then9g5))))
 def w_then9b0 : Nat := ((w_projected0 ^^^ (w_projected4 ^^^ w_one)) ^^^ ((w_then9g1 ^^^ w_then9g2) ^^^ (w_then9g4 ^^^ w_then9g6)))
 def w_then9b1 : Nat := ((w_projected0 ^^^ (w_projected4 ^^^ w_then9g2)) ^^^ (w_then9g3 ^^^ (w_then9g4 ^^^ w_then9g6)))
-theorem claim84 : force w_one 1 (w_at9b1 ^^^ w_then9b0) = 0 := by decide +kernel
-#print axioms claim84
-theorem claim85 : force w_one 1 (w_at9b0 ^^^ w_then9b1) = 0 := by decide +kernel
+theorem claim85 : force w_one 1 (w_at9b1 ^^^ w_then9b0) = 0 := by decide +kernel
 #print axioms claim85
-theorem claim86 : covers [w_at9b0, w_at9b1] [w_then9b0, w_then9b1] = true := by decide +kernel
+theorem claim86 : force w_one 1 (w_at9b0 ^^^ w_then9b1) = 0 := by decide +kernel
 #print axioms claim86
-theorem claim87 : covers [w_at9b0, w_at9b1] [w_mask] = false := by decide +kernel
+theorem claim87 : covers [w_at9b0, w_at9b1] [w_then9b0, w_then9b1] = true := by decide +kernel
 #print axioms claim87
+theorem claim88 : covers [w_at9b0, w_at9b1] [w_mask] = false := by decide +kernel
+#print axioms claim88
 def w_at10g0 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit2 ^^^ w_one)) &&& ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_one))))
 def w_at10g1 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit3 ^^^ w_xbit5)) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_one ^^^ w_at10g0)))
 def w_at10g2 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit3)) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_one))) &&& ((w_xbit0 ^^^ w_xbit2) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_at10g0))))
@@ -668,14 +666,14 @@ def w_then10g4 : Nat := (((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^
 def w_then10g5 : Nat := (((w_projected0 ^^^ (w_projected1 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_one) ^^^ (w_then10g1 ^^^ w_then10g3))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected4)) ^^^ (w_then10g1 ^^^ (w_then10g2 ^^^ w_then10g4))))
 def w_then10b0 : Nat := ((w_projected4 ^^^ (w_projected5 ^^^ w_one)) ^^^ (w_then10g1 ^^^ (w_then10g3 ^^^ w_then10g5)))
 def w_then10b1 : Nat := (w_projected4 ^^^ (w_projected5 ^^^ w_then10g5))
-theorem claim88 : force w_one 1 (w_at10b1 ^^^ w_then10b0) = 0 := by decide +kernel
-#print axioms claim88
-theorem claim89 : force w_one 1 (w_at10b0 ^^^ w_then10b1) = 0 := by decide +kernel
+theorem claim89 : force w_one 1 (w_at10b1 ^^^ w_then10b0) = 0 := by decide +kernel
 #print axioms claim89
-theorem claim90 : covers [w_at10b0, w_at10b1] [w_then10b0, w_then10b1] = true := by decide +kernel
+theorem claim90 : force w_one 1 (w_at10b0 ^^^ w_then10b1) = 0 := by decide +kernel
 #print axioms claim90
-theorem claim91 : covers [w_at10b0, w_at10b1] [w_mask] = false := by decide +kernel
+theorem claim91 : covers [w_at10b0, w_at10b1] [w_then10b0, w_then10b1] = true := by decide +kernel
 #print axioms claim91
+theorem claim92 : covers [w_at10b0, w_at10b1] [w_mask] = false := by decide +kernel
+#print axioms claim92
 def w_at11g0 : Nat := (((w_xbit1 ^^^ (w_xbit2 ^^^ w_xbit3)) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_one))) &&& (w_xbit0 ^^^ (w_xbit2 ^^^ w_xbit3)))
 def w_at11g1 : Nat := (((w_xbit3 ^^^ w_xbit4) ^^^ (w_xbit5 ^^^ w_at11g0)) &&& (w_xbit0 ^^^ (w_xbit1 ^^^ w_one)))
 def w_at11g2 : Nat := (((w_xbit1 ^^^ (w_xbit2 ^^^ w_xbit3)) ^^^ (w_xbit4 ^^^ (w_one ^^^ w_at11g1))) &&& ((w_xbit2 ^^^ w_xbit4) ^^^ (w_one ^^^ (w_at11g0 ^^^ w_at11g1))))
@@ -688,12 +686,12 @@ def w_then11g2 : Nat := (((w_projected1 ^^^ (w_projected2 ^^^ w_projected3)) ^^^
 def w_then11g3 : Nat := (((w_projected1 ^^^ (w_projected3 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_then11g0) ^^^ (w_then11g1 ^^^ w_then11g2))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) ^^^ (w_projected4 ^^^ (w_then11g0 ^^^ w_then11g2))))
 def w_then11g4 : Nat := ((w_then11g0 ^^^ (w_then11g1 ^^^ w_then11g3)) &&& ((w_projected2 ^^^ (w_projected4 ^^^ w_projected5)) ^^^ (w_one ^^^ (w_then11g0 ^^^ w_then11g3))))
 def w_then11b0 : Nat := ((w_one ^^^ w_then11g0) ^^^ (w_then11g1 ^^^ (w_then11g3 ^^^ w_then11g4)))
-theorem claim92 : force w_one 1 (w_at11b0 ^^^ w_then11b0) = 0 := by decide +kernel
-#print axioms claim92
-theorem claim93 : covers [w_at11b0] [w_then11b0] = true := by decide +kernel
+theorem claim93 : force w_one 1 (w_at11b0 ^^^ w_then11b0) = 0 := by decide +kernel
 #print axioms claim93
-theorem claim94 : covers [w_at11b0] [w_mask] = false := by decide +kernel
+theorem claim94 : covers [w_at11b0] [w_then11b0] = true := by decide +kernel
 #print axioms claim94
+theorem claim95 : covers [w_at11b0] [w_mask] = false := by decide +kernel
+#print axioms claim95
 def w_at12g0 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) &&& (w_xbit2 ^^^ (w_xbit4 ^^^ w_xbit5)))
 def w_at12g1 : Nat := ((w_xbit4 ^^^ (w_xbit5 ^^^ w_at12g0)) &&& ((w_xbit1 ^^^ w_xbit3) ^^^ (w_xbit5 ^^^ w_at12g0)))
 def w_at12g2 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ ((w_xbit3 ^^^ w_xbit4) ^^^ (w_one ^^^ w_at12g1))) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit4 ^^^ w_xbit5)))
@@ -712,14 +710,14 @@ def w_then12g5 : Nat := ((w_projected4 ^^^ w_then12g1) &&& ((w_projected0 ^^^ (w
 def w_then12g6 : Nat := ((w_projected4 ^^^ (w_projected5 ^^^ w_one)) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) ^^^ (w_then12g0 ^^^ (w_then12g2 ^^^ w_then12g5))))
 def w_then12b0 : Nat := ((w_projected0 ^^^ (w_projected1 ^^^ w_then12g2)) ^^^ (w_then12g3 ^^^ (w_then12g4 ^^^ w_then12g6)))
 def w_then12b1 : Nat := ((w_projected0 ^^^ w_projected1) ^^^ (w_projected3 ^^^ (w_then12g0 ^^^ w_then12g6)))
-theorem claim95 : force w_one 1 (w_at12b1 ^^^ w_then12b0) = 0 := by decide +kernel
-#print axioms claim95
-theorem claim96 : force w_one 1 (w_at12b0 ^^^ w_then12b1) = 0 := by decide +kernel
+theorem claim96 : force w_one 1 (w_at12b1 ^^^ w_then12b0) = 0 := by decide +kernel
 #print axioms claim96
-theorem claim97 : covers [w_at12b0, w_at12b1] [w_then12b0, w_then12b1] = true := by decide +kernel
+theorem claim97 : force w_one 1 (w_at12b0 ^^^ w_then12b1) = 0 := by decide +kernel
 #print axioms claim97
-theorem claim98 : covers [w_at12b0, w_at12b1] [w_mask] = false := by decide +kernel
+theorem claim98 : covers [w_at12b0, w_at12b1] [w_then12b0, w_then12b1] = true := by decide +kernel
 #print axioms claim98
+theorem claim99 : covers [w_at12b0, w_at12b1] [w_mask] = false := by decide +kernel
+#print axioms claim99
 def w_at13g0 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) &&& (w_xbit2 ^^^ (w_xbit4 ^^^ w_xbit5)))
 def w_at13g1 : Nat := ((w_xbit4 ^^^ (w_xbit5 ^^^ w_at13g0)) &&& ((w_xbit1 ^^^ w_xbit2) ^^^ (w_xbit3 ^^^ (w_xbit5 ^^^ w_at13g0))))
 def w_at13g2 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit3)) ^^^ (w_xbit4 ^^^ (w_one ^^^ w_at13g1))) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit4 ^^^ w_xbit5)))
@@ -738,14 +736,14 @@ def w_then13g5 : Nat := (((w_projected0 ^^^ (w_projected1 ^^^ w_projected2)) ^^^
 def w_then13g6 : Nat := (((w_projected2 ^^^ w_projected4) ^^^ (w_projected5 ^^^ (w_one ^^^ w_then13g4))) &&& ((w_projected0 ^^^ (w_projected1 ^^^ w_projected3)) ^^^ (w_then13g2 ^^^ (w_then13g3 ^^^ w_then13g5))))
 def w_then13b0 : Nat := ((w_projected2 ^^^ w_then13g0) ^^^ (w_then13g2 ^^^ (w_then13g4 ^^^ w_then13g6)))
 def w_then13b1 : Nat := ((w_projected2 ^^^ w_projected3) ^^^ (w_then13g3 ^^^ w_then13g6))
-theorem claim99 : force w_one 1 (w_at13b1 ^^^ w_then13b0) = 0 := by decide +kernel
-#print axioms claim99
-theorem claim100 : force w_one 1 (w_at13b0 ^^^ w_then13b1) = 0 := by decide +kernel
+theorem claim100 : force w_one 1 (w_at13b1 ^^^ w_then13b0) = 0 := by decide +kernel
 #print axioms claim100
-theorem claim101 : covers [w_at13b0, w_at13b1] [w_then13b0, w_then13b1] = true := by decide +kernel
+theorem claim101 : force w_one 1 (w_at13b0 ^^^ w_then13b1) = 0 := by decide +kernel
 #print axioms claim101
-theorem claim102 : covers [w_at13b0, w_at13b1] [w_mask] = false := by decide +kernel
+theorem claim102 : covers [w_at13b0, w_at13b1] [w_then13b0, w_then13b1] = true := by decide +kernel
 #print axioms claim102
+theorem claim103 : covers [w_at13b0, w_at13b1] [w_mask] = false := by decide +kernel
+#print axioms claim103
 def w_at14g0 : Nat := (((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit3 ^^^ (w_xbit5 ^^^ w_one))) &&& (w_xbit3 ^^^ w_xbit4))
 def w_at14g1 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ (w_xbit4 ^^^ (w_xbit5 ^^^ w_at14g0))) &&& (w_xbit4 ^^^ (w_xbit5 ^^^ w_one)))
 def w_at14g2 : Nat := (((w_xbit1 ^^^ w_xbit3) ^^^ (w_xbit5 ^^^ (w_one ^^^ w_at14g1))) &&& ((w_xbit1 ^^^ w_xbit3) ^^^ (w_one ^^^ (w_at14g0 ^^^ w_at14g1))))
@@ -764,14 +762,14 @@ def w_then14g5 : Nat := ((w_projected0 ^^^ w_projected1) &&& ((w_projected0 ^^^ 
 def w_then14g6 : Nat := ((((w_projected0 ^^^ w_projected1) ^^^ (w_projected4 ^^^ w_projected5)) ^^^ ((w_one ^^^ w_then14g0) ^^^ (w_then14g1 ^^^ (w_then14g3 ^^^ w_then14g4)))) &&& ((w_projected0 ^^^ w_projected3) ^^^ (w_then14g0 ^^^ (w_then14g3 ^^^ w_then14g5))))
 def w_then14b0 : Nat := (w_projected4 ^^^ (w_projected5 ^^^ w_then14g6))
 def w_then14b1 : Nat := (((w_projected4 ^^^ w_projected5) ^^^ (w_one ^^^ w_then14g0)) ^^^ ((w_then14g1 ^^^ w_then14g3) ^^^ (w_then14g4 ^^^ w_then14g6)))
-theorem claim103 : force w_one 1 (w_at14b1 ^^^ w_then14b0) = 0 := by decide +kernel
-#print axioms claim103
-theorem claim104 : force w_one 1 (w_at14b0 ^^^ w_then14b1) = 0 := by decide +kernel
+theorem claim104 : force w_one 1 (w_at14b1 ^^^ w_then14b0) = 0 := by decide +kernel
 #print axioms claim104
-theorem claim105 : covers [w_at14b0, w_at14b1] [w_then14b0, w_then14b1] = true := by decide +kernel
+theorem claim105 : force w_one 1 (w_at14b0 ^^^ w_then14b1) = 0 := by decide +kernel
 #print axioms claim105
-theorem claim106 : covers [w_at14b0, w_at14b1] [w_mask] = false := by decide +kernel
+theorem claim106 : covers [w_at14b0, w_at14b1] [w_then14b0, w_then14b1] = true := by decide +kernel
 #print axioms claim106
+theorem claim107 : covers [w_at14b0, w_at14b1] [w_mask] = false := by decide +kernel
+#print axioms claim107
 def w_at15g0 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) &&& (w_xbit2 ^^^ (w_xbit4 ^^^ w_xbit5)))
 def w_at15g1 : Nat := ((w_xbit4 ^^^ (w_xbit5 ^^^ w_at15g0)) &&& ((w_xbit1 ^^^ w_xbit3) ^^^ (w_xbit5 ^^^ w_at15g0)))
 def w_at15g2 : Nat := (((w_xbit0 ^^^ (w_xbit1 ^^^ w_xbit2)) ^^^ ((w_xbit3 ^^^ w_xbit4) ^^^ (w_one ^^^ w_at15g1))) &&& ((w_xbit0 ^^^ w_xbit1) ^^^ (w_xbit4 ^^^ w_xbit5)))
@@ -790,14 +788,14 @@ def w_then15g5 : Nat := (((w_projected0 ^^^ w_projected1) ^^^ (w_projected4 ^^^ 
 def w_then15g6 : Nat := ((w_projected3 ^^^ w_one) &&& ((w_projected4 ^^^ (w_projected5 ^^^ w_then15g0)) ^^^ (w_then15g3 ^^^ (w_then15g4 ^^^ w_then15g5))))
 def w_then15b0 : Nat := ((w_projected3 ^^^ w_then15g0) ^^^ (w_then15g2 ^^^ w_then15g6))
 def w_then15b1 : Nat := (w_then15g3 ^^^ (w_then15g4 ^^^ w_then15g6))
-theorem claim107 : force w_one 1 (w_at15b1 ^^^ w_then15b0) = 0 := by decide +kernel
-#print axioms claim107
-theorem claim108 : force w_one 1 (w_at15b0 ^^^ w_then15b1) = 0 := by decide +kernel
+theorem claim108 : force w_one 1 (w_at15b1 ^^^ w_then15b0) = 0 := by decide +kernel
 #print axioms claim108
-theorem claim109 : covers [w_at15b0, w_at15b1] [w_then15b0, w_then15b1] = true := by decide +kernel
+theorem claim109 : force w_one 1 (w_at15b0 ^^^ w_then15b1) = 0 := by decide +kernel
 #print axioms claim109
-theorem claim110 : covers [w_at15b0, w_at15b1] [w_mask] = false := by decide +kernel
+theorem claim110 : covers [w_at15b0, w_at15b1] [w_then15b0, w_then15b1] = true := by decide +kernel
 #print axioms claim110
+theorem claim111 : covers [w_at15b0, w_at15b1] [w_mask] = false := by decide +kernel
+#print axioms claim111
 def w_at16g0 : Nat := ((w_xbit0 ^^^ (w_xbit1 ^^^ w_one)) &&& (w_xbit3 ^^^ w_one))
 def w_at16g1 : Nat := (w_xbit0 &&& w_at16g0)
 def w_at16g2 : Nat := ((w_xbit2 ^^^ w_one) &&& (w_xbit4 ^^^ w_at16g0))
@@ -808,12 +806,12 @@ def w_then16g1 : Nat := (w_projected0 &&& w_then16g0)
 def w_then16g2 : Nat := ((w_projected2 ^^^ w_one) &&& (w_projected4 ^^^ w_then16g0))
 def w_then16g3 : Nat := ((w_projected4 ^^^ (w_projected5 ^^^ w_one)) &&& ((w_projected0 ^^^ w_projected1) ^^^ (w_one ^^^ w_then16g2)))
 def w_then16b0 : Nat := (w_then16g1 ^^^ w_then16g3)
-theorem claim111 : force w_one 1 (w_at16b0 ^^^ w_then16b0) = 0 := by decide +kernel
-#print axioms claim111
-theorem claim112 : covers [w_at16b0] [w_then16b0] = true := by decide +kernel
+theorem claim112 : force w_one 1 (w_at16b0 ^^^ w_then16b0) = 0 := by decide +kernel
 #print axioms claim112
-theorem claim113 : covers [w_at16b0] [w_mask] = false := by decide +kernel
+theorem claim113 : covers [w_at16b0] [w_then16b0] = true := by decide +kernel
 #print axioms claim113
+theorem claim114 : covers [w_at16b0] [w_mask] = false := by decide +kernel
+#print axioms claim114
 def w_at17g0 : Nat := (w_xbit2 &&& w_xbit3)
 def w_at17g1 : Nat := (w_xbit0 &&& w_xbit4)
 def w_at17g2 : Nat := (w_xbit1 &&& w_xbit5)
@@ -822,14 +820,17 @@ def w_then17g0 : Nat := (w_projected2 &&& w_projected3)
 def w_then17g1 : Nat := (w_projected0 &&& w_projected4)
 def w_then17g2 : Nat := (w_projected1 &&& w_projected5)
 def w_then17b0 : Nat := ((w_projected0 ^^^ (w_projected1 ^^^ w_projected4)) ^^^ ((w_projected5 ^^^ w_then17g0) ^^^ (w_then17g1 ^^^ w_then17g2)))
-theorem claim114 : force w_one 1 (w_at17b0 ^^^ w_then17b0) = 0 := by decide +kernel
-#print axioms claim114
-theorem claim115 : covers [w_at17b0] [w_then17b0] = true := by decide +kernel
+theorem claim115 : force w_one 1 (w_at17b0 ^^^ w_then17b0) = 0 := by decide +kernel
 #print axioms claim115
-theorem claim116 : covers [w_at17b0] [w_mask] = false := by decide +kernel
+theorem claim116 : covers [w_at17b0] [w_then17b0] = true := by decide +kernel
 #print axioms claim116
-theorem claim117 : covers [w_at1b0, w_at1b1, w_at9b0, w_at9b1, w_at13b0, w_at13b1, w_at16b0] [w_mask] = true := by decide +kernel
+theorem claim117 : covers [w_at17b0] [w_mask] = false := by decide +kernel
 #print axioms claim117
+def w_liveKey : Nat := (((w_projected0 ^^^ (w_projected2 ^^^ w_then9g0)) ^^^ ((w_then9g2 ^^^ w_then9g4) ^^^ (w_then9g5 ^^^ w_then9g6))) ^^^ (((w_projected0 ^^^ w_projected1) ^^^ (w_projected2 ^^^ w_projected3)) &&& (((w_projected1 ^^^ (w_projected4 ^^^ w_projected5)) ^^^ ((w_then9g0 ^^^ w_then9g2) ^^^ (w_then9g3 ^^^ w_then9g5))) ^^^ (w_projected2 &&& ((w_projected0 ^^^ w_projected4) ^^^ (w_projected5 ^^^ (w_then9g1 ^^^ w_then9g2)))))))
+theorem claim118 : force w_one 1 (w_nextKey ^^^ w_liveKey) = 0 := by decide +kernel
+#print axioms claim118
+theorem claim119 : covers [w_at1b0, w_at1b1, w_at9b0, w_at9b1, w_at13b0, w_at13b1, w_at16b0] [w_mask] = true := by decide +kernel
+#print axioms claim119
 def w_lag0 : Nat := ((spin tap0 1))
 def w_lag1 : Nat := ((spin tap1 1))
 def w_lag2 : Nat := ((spin tap2 1))
@@ -845,10 +846,10 @@ def w_phase9g5 : Nat := (((w_lag0 ^^^ w_lag1) ^^^ (w_lag2 ^^^ (w_lag4 ^^^ w_lag5
 def w_phase9g6 : Nat := ((((w_lag0 ^^^ w_lag1) ^^^ (w_lag2 ^^^ (w_lag3 ^^^ w_lag4))) ^^^ ((w_one ^^^ w_phase9g0) ^^^ (w_phase9g1 ^^^ (w_phase9g2 ^^^ w_phase9g3)))) &&& (((w_lag0 ^^^ w_lag1) ^^^ (w_lag3 ^^^ w_lag5)) ^^^ ((w_phase9g0 ^^^ w_phase9g2) ^^^ (w_phase9g4 ^^^ w_phase9g5))))
 def w_phase9b0 : Nat := ((w_lag0 ^^^ (w_lag4 ^^^ w_one)) ^^^ ((w_phase9g1 ^^^ w_phase9g2) ^^^ (w_phase9g4 ^^^ w_phase9g6)))
 def w_phase9b1 : Nat := ((w_lag0 ^^^ (w_lag4 ^^^ w_phase9g2)) ^^^ (w_phase9g3 ^^^ (w_phase9g4 ^^^ w_phase9g6)))
-theorem claim118 : covers [w_at9b0, w_at9b1] [w_phase9b0, w_phase9b1] = false := by decide +kernel
-#print axioms claim118
-theorem claim119 : covers [w_at9b0, w_at9b1, w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_phase9b0, w_phase9b1] = false := by decide +kernel
-#print axioms claim119
+theorem claim120 : covers [w_at9b0, w_at9b1] [w_phase9b0, w_phase9b1] = false := by decide +kernel
+#print axioms claim120
+theorem claim121 : covers [w_at9b0, w_at9b1, w_lift6, w_lift7, w_lift8, w_lift9, w_key] [w_phase9b0, w_phase9b1] = false := by decide +kernel
+#print axioms claim121
 theorem label1 : [w_at1b0, w_at1b1] = [0xb4963c3630f65c325871d77d01040404772104040454e9110cbab84bbbacb0b178410ceba88e9a9a9b5aebac95dd91d9e1949c859db021c36c7270a5d7687775, 0xa2802088300a380a28a28021efaeaeb889efaeaeb821044124104b044124104841452145051410104a4145248220822144822182200ca281308824a28130882] := by decide +kernel
 #print axioms label1
 theorem label2 : [w_at2b0] = [0xbebe3e3eb3f6ffb2fafbff7f1ffeeeefffbffeeeefd6f9551efbbcfbffbef1b5fc555efff8dfdb9b9ffefffeddff99fbf5dcbe9dbfb0ebeb7f7af2efff7b7ff7] := by decide +kernel

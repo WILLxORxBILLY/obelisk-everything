@@ -3,7 +3,7 @@ import sys,json,tempfile,subprocess,hashlib,re
 from pathlib import Path
 from collections import Counter
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from emit import emit,U,axes,N
+from emit import emit,U,axes,N,Q
 from census import G,A,D,F,P,X,turn,walk,lin,dot,tag,d,plus,changebit,loss,save
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def check_values(v,frame,order):
@@ -50,7 +50,7 @@ def check_values(v,frame,order):
         assert bits('projected',i,10)==bits('nextX',i,6)==d[x]
         assert bits('recovered',i,6)==bits('xbit',i,6)==x
         assert bits('nextTag',i,4)==tag[d[x]]
-        assert read('key',i)==changebit(x) and read('nextKey',i)==changebit(d[x])
+        assert read('key',i)==Q[x] and read('nextKey',i)==Q[d[x]]
         a=labels[x]
         assert read('served',i)==(a!=0) and read('refused',i)==(a==0) and read('reply',i)==(a==2)
         assert read('transitionA',i)+2*read('transitionB',i)==labels[d[x]]

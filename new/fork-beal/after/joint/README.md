@@ -20,7 +20,7 @@ python3 -IB verify.py "$M" | diff -u rebuild.log -
 ## Execution and pricing
 
 * [Installed expression](Seam.obl) · [lowering](emit.py) · [section ledger](cost.json) · [emission](emit.log). [Independent replay](native.py) checks native binding costs, every named transport stage, labels, service and counterfactuals. [Log](native.log) · [exact results](native.json).
-* [Kernel transcription](kernel.py) · [closed proofs](Seam.lean) · [log](Seam.log). A packed Nat has one bit per phase. A cell is its bitset. `split` intersects with a question and its complement and discards empty cells. `covers` checks every target on each remaining cell. `force` classifies exactly the selected slice. The generator specializes the physical formulas and parses Boolean reads and terminal claims. Lean decides these calculations by kernel reduction, including the 512-bit tape, 17 label tables and both physical returns. The transcription and its correspondence with native syntax are outside the proof. The other three Lean files prove general laws.
+* [Kernel transcription](kernel.py) · [closed proofs](Seam.lean) · [log](Seam.log). A packed Nat has one bit per phase. A cell is its bitset. `split` intersects with a question and its complement and discards empty cells. `covers` checks every target on each remaining cell. `force` classifies exactly the selected slice. The generator specializes the physical formulas and parses Boolean reads and terminal claims. Lean decides these calculations by kernel reduction, including the 512-bit tape, 17 label tables and both physical returns. The transcription and its correspondence with native syntax are outside the proof. The other four Lean files prove general laws.
 * [Common-model audit](common/README.md) includes 109 historical native judgments and individual reversals, the shifted word proof, all 720 shortest schedules and the visibility of actual cost. [Product proof](paid/README.md) gives the 17 prices and scope of the finite C++17 exclusions.
 
 From this directory also run
@@ -33,3 +33,5 @@ python3 -IB common/peer.py "$REPO" "$BIN" | diff -u common/peer.log -
 python3 -IB common/bill.py | diff -u common/bill.log -
 python3 -IB paid/check.py | diff -u paid/check.log -
 ~~~
+
+[One-bit feedback](feedback.py) · [data](feedback.json) · [replay](feedback.log) · [cycle criterion](Edges.lean) · [dependencies](Edges.log). Run `python3 -IB feedback.py | diff -u feedback.log -`. Section 6 of the proof analyzes an encoder after a reset. The final expression uses the two-product encoder from section 9 on the live public scratch, and reuses just the emitted reply bit in its private update.
