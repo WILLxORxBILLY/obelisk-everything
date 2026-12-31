@@ -9,3 +9,5 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen5.py | Common_3_Both.obl | 7ba |
 | gen6.py | Common_4_Repair.obl | 7bb |
 | gen7.py | Common_5_Next.obl | 7bc |
+| gen8.py | Common_6_Shared.obl | 7bd |
+| gen9.py | Common_7_Order.obl (reads no file; rebuilds Common_1's 16 cases itself) | 7be |
