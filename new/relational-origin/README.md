@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[32 · Makers, erasers and the uniformity test](REPORT-32.md)
+
 [31 · Transporting the occurrence partition](REPORT-31.md)
 
 [**What one occurrence can certify**](SILENCE.md) · [Interactive experiment](silence.html) · [Four vector figures](SILENCE.md#four-vector-figures)

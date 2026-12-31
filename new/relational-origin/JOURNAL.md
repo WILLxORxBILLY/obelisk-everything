@@ -190,3 +190,7 @@ The full replay with Lean 4.15.0, six native suites and the offline explorer exi
 ## 31 · Positive triples and the moving reader
 
 [Heads](heads-40.tsv) include the exact FAIR-LAW note, Blueprint 11 and Observer 29. I used the earlier classification of positive-additive weights to compute the universal extension and verified two-receiver transport in Lean 4.15 and on native profiles. The first rank-four candidate for calibrating with two hits left a singular direction. The corrected example uses (1,2) and (1,15), with perpendicular 12. The exhaustive actor-bank check and all 41 isolated native reversals passed.
+
+## 32 · Uniform marks hide preparation bias
+
+[Counts and calibration](REPORT-32.md). The incidence calculation uncovered a large kernel for erasure probes. Adding the hit rate gives an exact collision-entropy identity under common independent preparation. The rank-four marked-turn orbit check split the 36 hits into two triangles of 18 ordered pairs each. The Lean count and finite audit both passed.
