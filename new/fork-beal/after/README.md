@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 14 · Safe prefixes and actual selection](packets/REPORT.md) · [Verification](packets/README.md) · [Two-point theorem](packets/MATCHING.md)
+
 [Report 13 · Witness issuance and uniformity](issue/REPORT.md) · [Verification](issue/README.md) · [Comparison](issue/WINDOWS.md) · [Observer](issue/OBSERVER.md) · [Port theorem](issue/PORTS.md) · [Interactive atlas](issue/atlas.html) · [Nine views](issue/render.log)
 
 [Report 12](repair/REPORT.md) compares repairing one implementation with repairing every implementation. [Atlas](repair/atlas.html) · [Sharp two-level bound](repair/NESTED.md) · [Precision barrier](repair/PRECISION.md)

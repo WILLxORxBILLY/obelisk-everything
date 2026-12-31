@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 14 · Safe prefixes and actual selection](after/packets/REPORT.md) · [Verification](after/packets/README.md) · [Two-point theorem](after/packets/MATCHING.md)
+
 [Report 13 · Witness issuance and uniformity](after/issue/REPORT.md) · [Verification](after/issue/README.md) · [Comparison](after/issue/WINDOWS.md) · [Observer](after/issue/OBSERVER.md) · [Port theorem](after/issue/PORTS.md) · [Interactive atlas](after/issue/atlas.html) · [Nine views](after/issue/render.log)
 
 * [12 · Uniform repair of exclusion](after/repair/REPORT.md) · [Index](after/repair/README.md) · [Lean](after/repair/rebuild.log) · [Obelisk](after/repair/native/verify.log) · [Capacity tests](after/repair/route.log) · [Nested controls](after/repair/obstruction.log) · [Packing](after/repair/tight.log) · [Eight views](after/repair/render.log).
