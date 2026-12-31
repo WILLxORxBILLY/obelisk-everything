@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`f534c1c4…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_trace_3.pl`) were run here on `e2ad9911…`; the result matches. It was written at Billy's "Force the trace" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_49.pl` (SHORT, to `29a80a84…`), `fix_price_18.pl` (PRICE, to `71a7767a…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`8648fd54…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_trace_4.pl`) were run here on `e2ad9911…`; the result matches. It was written at Billy's "Force the trace" (as the Ellis session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_49.pl` (SHORT, to `29a80a84…`), `fix_price_18.pl` (PRICE, to `71a7767a…`); each result matches.
 - Lean: `checks/EllisTrace.lean` (the report's `Trace.lean`; Mathlib v4.15.0, stands alone). It is the second version (`5e0ea28f…`), made here from `ea834bde…` by `checks/ellis/computed/fix_trace_lean.pl` (read first), which adds `over_the_sky` and `only_corners` (the lag along a way, 0 to 1/18, nothing only from corner to corner). It matches the session's sha256 and compiles (exit 0, no `sorry`, 9 theorems with the helpers `behind` and `above`, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixtyfifth/` holds `O1_things_and_net.obl` and its generator `gen_trace.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 5 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/trace.lean` (read first), compiled here with `leanc -O3`, gives the report's numbers in a second: the speed table (0.9973 / 0.9993 / 1 / 0.9989 for 20 links down to 0.679 / 0.905 / 1 / 0.866 for 2); C = 0.287 and 0.279; b below 1.9 × 10⁻²⁷ m and 0.14 m; 2.6 × 10⁻³⁴ m = 16.4 Planck lengths (921 by parts); rays end at 4.9 and 2.6 × 10²⁰ eV; the lower end 2.4 / 3.4 / 4.8 × 10⁻¹¹ m for C = 0.14 / 0.28 / 0.56.
@@ -104,7 +104,7 @@ The two highest rays on record had 3.2 × 10²⁰ (1991) and 2.4 × 10²⁰ elec
 
 It does not work the other way round. That no higher rays are seen proves nothing: another cause also stops them (light left over from the start), and perhaps nothing makes them.
 
-**This is the first place where the added formulation says something that Einstein's law does not, and that can be looked at.** Others have said the like of other nets. New here is only that it follows from the act of run 43 and the size of a link.
+**This is the first place where the added formulation says something that Einstein's law does not, and that can be looked at.** Others have said the like of other nets, and J. Washburn and E. Allahyarov (arXiv 2612.04408, Dec 2026) of this one with leaning boxes. New here is only that it follows from the act of run 43 and the size of a link.
 
 ## 5. The hardest attack
 
@@ -120,7 +120,7 @@ G. Ellis and J. Silk wrote in 2014 to "defend the integrity of physics": a theor
 
 ## 7. What is not shown
 
-- ~~That area × gap itself gives this lag.~~ It does, exactly, on the plain net, for both shapes and for a tick of any length (`WAVES.md`, 66). I had written:
+- ~~That area × gap itself gives this lag.~~ It does, exactly, on the plain net with right angles, for both shapes and for a tick of any length (`WAVES.md`, 66). On leaning boxes the two shapes part, and one can be faster than the long waves. So all numbers here are for boxes with right angles, and the law does not say that they have them. I had written:
 - **That area × gap itself gives this lag.** I took the act of `NEWS.md`, which was forced for one number at each place. `STRETCH.md` has the same act for the two shapes, for long waves.
 - A net that is not plain. Pairs make it uneven (`SEAM.md`). I took the mean over all directions for that. An uneven net may also scatter short news, and that is not worked out.
 - That the net is at rest with the light left over from the start. I took it so.
