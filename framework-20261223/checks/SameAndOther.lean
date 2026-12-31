@@ -14,7 +14,7 @@ Results, for any number of answers, also without end.
 3. `both_ways`                 D a b = D b a for all a and b of the world.
    `other`                     1 to 3 together, with "silent" for the answer that x gives itself.
 4. `two`                       with two answers, 1 needs no table at all. (And 3 then is `OneFact.all_two_way`, with the table on one side only.)
-Each premise removed: `without_new` (the rule "or"), `without_one` (if a thing with itself need not make), `without_change` (paper, scissors, stone), `without_nameless` (the answers are counts).
+Each premise removed: `without_new` (the rule "or"), `someone_is_not_enough` (if someone else, and not the makers, may notice that it is new), `without_one` (if a thing with itself need not make), `without_change` (paper, scissors, stone), `without_nameless` (the answers are counts).
 -/
 namespace SameAndOther
 variable {U A : Type}
@@ -194,6 +194,11 @@ def loneD (a b : Fin 4) : Bool := if a == 3 || b == 3 then a == b else !(a == b)
 /-- **If a thing with itself need not make.** All else is met, and 3 is other to itself. -/
 theorem without_one : (loneD 0 0 = loneD 1 1 ∧ loneD 0 1 = loneD 1 0 ∧ loneD 0 1 ≠ loneD 0 0) ∧ (∀ u v, u ≠ v → loneD u v = true → ∃ c, (∀ w, loneD c w = xor (loneD u w) (loneD v w)) ∧ (∀ w, loneD w c = xor (loneD w u) (loneD w v)) ∧
     ¬ (loneD c u = false ∧ loneD c v = false) ∧ ¬ (loneD c u = loneD u u ∧ loneD c v = loneD u v) ∧ ¬ (loneD c u = loneD v u ∧ loneD c v = loneD v v)) ∧ loneD 3 3 = true := by decide
+/-- five things, 0 and 1 the start, by the rule "neither" -/
+def fiveD (a b : Fin 5) : Bool := (([10, 9, 20, 11, 4] : List Nat).getD a.1 0).testBit b.1
+/-- **If someone else may be the one who notices.** All else is met, also for a thing with itself, and each made thing can be told from nothing, from u and from v by someone who is there and is not the made thing itself. Yet a thing is other to itself. -/
+theorem someone_is_not_enough : (fiveD 0 0 = fiveD 1 1 ∧ fiveD 0 1 = fiveD 1 0 ∧ fiveD 0 1 ≠ fiveD 0 0) ∧ (∀ u v, fiveD u v = true → ∃ c, (∀ w, fiveD c w = !(fiveD u w || fiveD v w)) ∧ (∀ w, fiveD w c = !(fiveD w u || fiveD w v)) ∧
+    (∃ w, w ≠ c ∧ fiveD c w ≠ false) ∧ (∃ w, w ≠ c ∧ fiveD c w ≠ fiveD u w) ∧ (∃ w, w ≠ c ∧ fiveD c w ≠ fiveD v w)) ∧ ∃ a, fiveD a a = true := by decide
 /-- each beats the next -/
 def ringD (a b : Fin 3) : Bool := b == a + 1
 /-- **If the two can not change places.** Paper, scissors, stone (step 188): all else is met, also for a thing with itself; and otherness goes one way. -/
@@ -214,6 +219,7 @@ theorem without_nameless : let D : Nat → Nat → Nat := fun a b => (a + 1) * (
 #print axioms other
 #print axioms two
 #print axioms without_new
+#print axioms someone_is_not_enough
 #print axioms without_one
 #print axioms without_change
 #print axioms without_nameless
