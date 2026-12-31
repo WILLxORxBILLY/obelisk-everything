@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [03, three full papers](03/README.md)** · [16-page PDF](03/Notes.pdf) · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
+**Latest · [04, amplitude in the endpoint kernel](04/README.md)** · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
+
+**[03, three full papers](03/README.md)** · [16-page PDF](03/Notes.pdf) · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
 
 **[02, two full papers and a focused monograph investigation](02/README.md)** · [14-page PDF](02/Notes.pdf) · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
 
@@ -32,6 +34,7 @@
 | S1–3 | [Schäfer-Nameki et al. v2](03/Sym.md) | Sharp local commutator gap, three-site group positivity test and support grading | [Proof](03/Seam.md) · [loops](03/Loops.md) |
 | L1–3 | [Liu and Chen v2](03/Liu.md) | Uniform separation, stable XOR rectangle and exact canonical capacity envelope | [Matching](03/Matching.md) · [native](03/Parity.obl) |
 | X1–3 | [Xu v1](03/Xu.md) | Sharp transfer norm, conditional expander improvement and singular Gaussian restriction | [Field proof](03/Cells.md) · [checks](03/check.py) |
+| X4–6 | [X3 follow-up](04/README.md) | Sharp endpoint and low-degree thresholds. Conditional circuit result with a spectral restriction. Fixed-mass envelope and positive fibre obstruction. | [Proofs](04/Spectrum.md) · [checks](04/check.py) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -78,6 +81,8 @@ flowchart TD
   L2 -->|closing difference| S1["S1 duality gap"]
   L2 -->|order two| K3
   X1["X1 transfer contraction"] --> X2["X2 expander exponent"]
+  X3 --> X4["X4 spectrum"] --> X5["X5 restricted transfer"]
+  X3 --> X6["X6 positive fibre tests"]
   X2 -->|conditional improvement| X3["X3 invisible permanent"]
   P -->|paired bins and an added law| X3
   U -->|independent hidden delay| K3["K3 phase gain"]

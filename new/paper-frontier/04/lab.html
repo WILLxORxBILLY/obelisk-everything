@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 04 · Endpoint kernel</title>
+<style>
+body{margin:0 auto;padding:3vw;max-width:1000px;background:#f4f2ec;color:#182e3c;font:17px/1.5 system-ui}h1{font:clamp(32px,5vw,54px)/1.1 Georgia;margin:12px 0}h2{font:30px Georgia;margin:12px 0}section{margin-top:26px;padding:2.4%;background:white;border-top:4px solid #006d68}small,b{color:#006d68;font-weight:bold}svg{display:block;width:100%;height:auto}label,button,select,input{font:inherit;color:inherit}button,select{border:1px solid #b7c9ca;background:white;padding:6px 10px;border-radius:5px;cursor:pointer}button:hover{background:#dbefec}input{max-width:90%;accent-color:#006d68;vertical-align:middle}.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}output{display:block;font-variant-numeric:tabular-nums;margin:10px 0}p{max-width:84ch}button:focus-visible,input:focus-visible{outline:3px solid #cb5635}</style>
+<small>OBELISK　/　FRONTIER 04</small><h1>Two scales on one invisible rectangle</h1>
+<p>The perturbation has zero row and column totals on every draw. A change in amplitude moves its permanent’s squared Gaussian norm from small matchings to matchings of linear size. The curves measure projections. An unrestricted circuit bound would need another argument.</p>
+<section><h2>Where the norm goes</h2><div class="ctrl"><label>Block size <select id="n"><option>64</option><option>256</option><option>1024</option><option selected>4096</option><option>16384</option></select></label>
+<label>Window t <input type="range" id="t" min="-9" max="9" step=".05" value="0"></label><button id="zero">At transition</button></div>
+<output id="stats"></output><div id="mass"></div>
+<button data-id="mass">Save plate 1 · SVG</button><p>Each bar combines a 1% interval of j/N. The right panel shows the best possible absolute cosine from totals alone, and from polynomials of degree less than 0.30N. Dashed curves give the limiting window. Finite curves use a positive integer recurrence evaluated in log scale. Here c = |τ|/√N and t = N log(c/c★).</p></section>
+<section><h2>One physical fibre</h2><label>Fraction of preparation II <input id="x" type="range" min="0" max="100" value="25"></label>
+<output id="geoStats"></output><div id="fibre"></div><button data-id="fibre">Save plate 2 · SVG</button>
+<p>Each cell contains its preparation mass. The shaded diagonal marks coincident endpoints. Reflect x to 1 − x. The permanent is unchanged, but the departure second moment distinguishes the two cases except at the midpoint. Mixing each with preparation I halves its x coordinate.</p></section>
+<script>
+const $=id=>document.getElementById(id),ink='#182e3c',sea='#006d68',rust='#b44726',gray='#536974',C=1.6043010903164956,U=.36390159075358243,L=1.306349502919582,B=.7056387218419701
+const txt=(x,y,t,size=16,c=ink,a='start',w=400)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+a+'" font-weight="'+w+'">'+t+'</text>'
+const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const line=(a,b,c,d,col='#cdd9da')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'"/>'
+const curve=(points,c,dash=false)=>'<polyline points="'+points.map(x=>x.map(y=>y.toFixed(3)).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(dash?1.7:3)+'" '+(dash?'stroke-dasharray="5 4"':'')+'/>'
+function begin(title){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" font-family="Liberation Sans,Arial,sans-serif"><title>'+title+'</title>'+box(0,0,960,430,'#ffffff')+txt(24,32,title,21,ink,'start',700)}
+function logs(n){
+const a=[0,-Infinity],log=Math.log
+let b0=0,b1=-Infinity,r=log(C*Math.sqrt(n)/2)
+for(let j=1;j<n;j++){
+ const x=b1+log(2*j/n),y=b0+log(j*(n-j+1)/n**2),m=Math.max(x,y)
+ b0=b1;b1=m+Math.log1p(Math.exp(Math.min(x,y)-m))
+ r+=log(C*Math.sqrt(n)*(n-j)/((2*n-j)*Math.sqrt(j+1)))
+ a.push(2*(b1+r))
+}return a}
+function mass(){
+let n=+$('n').value,t=+$('t').value,arr=logs(n),bins=Array(100).fill(0)
+function at(t,bins){
+ let low=0,high=0
+ for(let j=0;j<=n;j++){let v=Math.exp(arr[j]+2*t*j/n);if(bins)bins[Math.min(99,Math.floor(100*j/n))]+=v
+ if(10*j<3*n)low+=v;else high+=v}
+ return [1/Math.sqrt(low+high),Math.sqrt(low/(low+high)),low+high]}
+let [e,p,total]=at(t,bins)
+$('stats').textContent='N = '+n+'　 t = '+t.toFixed(2)+'　 c = '+(C*Math.exp(t/n)).toFixed(7)+'　 Totals '+e.toFixed(5)+'　 Low degree '+p.toFixed(5)
+let s=begin('01    Gaussian spectrum     /     N = '+n+'     t = '+t.toFixed(2))
+s+=txt(57,77,'Fraction of squared norm',18,ink,'start',700)+txt(536,77,'Optimal cosine',18,ink,'start',700)
+for(let i=0;i<=4;i++){let y=344-i*59;for(let x of [56,535])s+=line(x,y,x+390,y)+txt(x-9,y+5,(i/4).toFixed(2),14,gray,'end')}
+for(let i=0;i<100;i++){let h=bins[i]*236/total;s+=box(56+i*3.9,344-h,3.7,h,i<30?sea:rust)}
+for(let i=0;i<=5;i++)s+=txt(56+78*i,367,(i/5).toFixed(1),14,gray,'middle')
+s+=line(56+390*U,108,56+390*U,344,rust)+txt(66+390*U,128,'u★ ≈ 0.364',15,rust)
+s+=txt(57,403,'Degree j / N',16)+txt(535,403,'Window t',16)
+for(let i=-9;i<=9;i+=3)s+=txt(730+195*i/9,367,i,14,gray,'middle')
+let points=[[],[],[],[]]
+for(let i=0;i<=180;i++){let v=i/10-9,a=at(v),z=L+B*Math.exp(2*U*v)
+ ;[a[0],a[1],1/Math.sqrt(z),Math.sqrt(L/z)].forEach((q,j)=>points[j].push([535+i*390/180,344-236*q]))}
+points.forEach((a,i)=>s+=curve(a,i%2?sea:rust,i>=2))
+let x=730+195*t/9;s+=line(x,108,x,344,ink)
+;[e,p].forEach((v,i)=>s+='<circle cx="'+x+'" cy="'+(344-236*v)+'" r="5" fill="'+(i?sea:rust)+'"/>')
+$('mass').innerHTML=s+txt(722,403,'Totals',16,rust,'start',700)+txt(808,403,'Low degree',16,sea,'start',700)+'</svg>'
+return [e,p]}
+function fibre(){
+let v=+$('x').value/100,F=x=>1.25+((1-x)**2+x*x)/48,R=x=>(1+x)/16
+$('geoStats').textContent='x = '+v.toFixed(2)+'　 Permanent / 24 = '+F(v).toFixed(6)+'　 Departure second moment = '+R(v).toFixed(6)
+let s=begin('02    Equal endpoint totals     /     x = '+v.toFixed(2))
+s+=txt(38,75,'Radial rows and vertical columns',18,ink,'start',700)
+for(let i=0;i<4;i++){
+ s+=txt(105+65*i,110,(i+1)+'/4',15,gray,'middle')+txt(57,156+i*65,(i+1)+'/4',15,gray,'end')
+ for(let j=i;j<4;j++){
+ let a=i>=1&&i<=2&&j>=2?(j===i+1?1-v:v)/2:0
+ s+=box(74+65*j,120+65*i,62,62,i===j?'#ecd8cc':'#e3eeef')
+ if(a)s+=box(74+65*j,120+65*i+62-124*a,62,124*a,'#6fc9bc')
+ s+=txt(105+65*j,156+65*i,a?a.toFixed(3):'0',15,ink,'middle',a?700:400)
+ }}
+s+=txt(74,407,'Common depth scale',16,gray)
+for(let i=0;i<2;i++){
+ let y=110+i*162,c=i?sea:rust,f=i?R:F,lo=f(i?0:.5),hi=f(1)
+ s+=txt(438,y-32,i?'Mean squared departure':'Permanent / 24',18,c,'start',700)
+ let yy=x=>y+96*(hi-f(x))/(hi-lo)
+ for(let h of [lo,hi])s+=txt(520,h===lo?y+101:y+5,h.toFixed(5),14,gray,'end')+line(534,h===lo?y+96:y,914,h===lo?y+96:y)
+ s+=curve(Array.from({length:101},(_,i)=>[534+3.8*i,yy(i/100)]),c)
+ for(let u of [1-v,v])s+='<circle cx="'+(534+380*u)+'" cy="'+yy(u)+'" r="6" stroke="'+c+'" stroke-width="2" fill="'+(u===v?c:'white')+'"/>'
+} $('fibre').innerHTML=s+txt(534,400,'I',15)+txt(724,400,'Equal mixture',15,gray,'middle')+txt(914,400,'II',15,ink,'end')+'</svg>'}
+$('n').onchange=$('t').oninput=mass;$('zero').onclick=()=>{$('t').value=0;mass()};$('x').oninput=fibre
+for(const b of document.querySelectorAll('button[data-id]'))b.onclick=()=>{
+ let id=b.dataset.id,a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+mass();fibre()
+</script></html>

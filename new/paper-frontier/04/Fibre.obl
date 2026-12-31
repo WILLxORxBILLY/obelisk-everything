@@ -1,0 +1,13 @@
+model Fibre {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read totals = [0,0,0]
+read first = [0,1,1]
+read last = [0,0,1]
+read permanent = [1,0,1]
+refute covers(totals,permanent)
+refute covers(permanent,first)
+prove covers([first,last],permanent)
+prove covers([first,permanent],last)
+prove covers(permanent,totals)
