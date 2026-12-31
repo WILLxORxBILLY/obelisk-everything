@@ -58,4 +58,12 @@ theorem selector6 :
       w.foldl (fun r j => r ^^^ columns6[j]!) 0 == 2^i) = true := by decide
 theorem contact6 : matchTest actors6 [(0, 1), (1, 2), (0, 3), (3, 4), (0, 5), (5, 6), (0, 7), (1, 8), (2, 9), (2, 10), (3, 11), (4, 12), (4, 13), (5, 14), (6, 15), (6, 16)] = true := by decide
 theorem high6 : matchTest actors6 [(6, 9), (0, 1), (6, 7), (7, 11), (7, 10), (12, 15), (0, 3), (12, 14), (13, 17), (13, 16), (1, 5), (12, 13), (6, 8), (0, 2), (18, 19), (1, 4)] = true := by decide
+theorem returnOverlap :
+    ([(0,1),(0,3),(1,0),(1,3),(3,0),(3,1)] : List (Nat × Nat)).map
+       (fun (x,y) => (x+7-y)%7) = [6,4,1,5,3,2] := by decide
+theorem balancedRead : 11 - 9 = 2 ∧ 9*2 = 2*9 ∧ 2*4 ≤ 11 := by decide
+theorem paidPhases : 6*3 = 18 ∧ 6*7 = 42 := by decide
+theorem cover10 : (List.range 11).all (fun i => (List.range 11).all fun j =>
+  (List.range 11).all fun k => decide (0 < i ∧ i < j ∧ j < k ∧ i+j+k ≤ 10 →
+    i*j ≤ 10)) = true := by decide
 end Price14

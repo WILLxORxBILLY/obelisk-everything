@@ -57,6 +57,15 @@ theorem selector{m} :
 """
     for k in ['contact','high']:
         out+=f"theorem {k}{m} : matchTest actors{m} {pp(load[k])} = true := by decide\n"
+out+='''theorem returnOverlap :
+    ([(0,1),(0,3),(1,0),(1,3),(3,0),(3,1)] : List (Nat × Nat)).map
+       (fun (x,y) => (x+7-y)%7) = [6,4,1,5,3,2] := by decide
+theorem balancedRead : 11 - 9 = 2 ∧ 9*2 = 2*9 ∧ 2*4 ≤ 11 := by decide
+theorem paidPhases : 6*3 = 18 ∧ 6*7 = 42 := by decide
+theorem cover10 : (List.range 11).all (fun i => (List.range 11).all fun j =>
+  (List.range 11).all fun k => decide (0 < i ∧ i < j ∧ j < k ∧ i+j+k ≤ 10 →
+    i*j ≤ 10)) = true := by decide
+'''
 out+='end Price14\n'
 path=Path('Price.lean')
 if '--write' in sys.argv:path.write_text(out)
