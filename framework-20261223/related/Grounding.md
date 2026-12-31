@@ -699,7 +699,7 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 188.
 
 ### Run Z. Does the choice of start decide whether whole-number turns come back?
 
-Step 192. The question is the Pusey session's.
+Step 192. The question is the Pusey session's. The Ellis session found the answer for the cube on its own, and reported it first.
 
 **Collision.** Two starts that make the same 120 things by twos: a row with a branch, and the corners of a cube. In whole numbers, with minus on every link, the first makes 240 and stops. The second never stops.
 
