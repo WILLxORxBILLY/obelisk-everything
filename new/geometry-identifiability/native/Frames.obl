@@ -1,0 +1,165 @@
+model Frames {
+ port [a=[40,1],b=[40,2],c=[40,3],d=[40,4],e=[40,5],f=[40,6],g=[40,7],h=[40,8]]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+v3 = produce(b,a)
+v5 = produce(c,a)
+v10 = produce(d,b)
+v17 = produce(e,a)
+v34 = produce(f,b)
+v68 = produce(g,c)
+v80 = produce(g,e)
+v136 = produce(h,d)
+v160 = produce(h,f)
+v192 = produce(h,g)
+v7 = produce(v3,c)
+v11 = produce(v3,d)
+v13 = produce(v5,d)
+v69 = produce(v5,g)
+v14 = produce(v10,c)
+v49 = produce(v17,f)
+v27 = produce(v17,v10)
+v50 = produce(v34,e)
+v84 = produce(v68,e)
+v168 = produce(v136,f)
+v22 = produce(v7,v17)
+v41 = produce(v11,v34)
+v73 = produce(v13,v68)
+v134 = produce(v14,v136)
+v97 = produce(v49,v80)
+v146 = produce(v50,v160)
+v119 = produce(v50,v69)
+v148 = produce(v84,v192)
+v104 = produce(v168,v192)
+read blank = [0,0,0,0,0,0,0,0]
+case frame0 = [a,b,c,d,e,f,g,h]
+read truth0x0 = [0,1,1,0,1,0,0,0]
+read diff0x0 = other(compare(a,frame0),truth0x0)
+prove force(blank,0,diff0x0,0)
+read truth0x1 = [1,0,0,1,0,1,0,0]
+read diff0x1 = other(compare(b,frame0),truth0x1)
+prove force(blank,0,diff0x1,0)
+read truth0x2 = [1,0,0,1,0,0,1,0]
+read diff0x2 = other(compare(c,frame0),truth0x2)
+prove force(blank,0,diff0x2,0)
+read truth0x3 = [0,1,1,0,0,0,0,1]
+read diff0x3 = other(compare(d,frame0),truth0x3)
+prove force(blank,0,diff0x3,0)
+read truth0x4 = [1,0,0,0,0,1,1,0]
+read diff0x4 = other(compare(e,frame0),truth0x4)
+prove force(blank,0,diff0x4,0)
+read truth0x5 = [0,1,0,0,1,0,0,1]
+read diff0x5 = other(compare(f,frame0),truth0x5)
+prove force(blank,0,diff0x5,0)
+read truth0x6 = [0,0,1,0,1,0,0,1]
+read diff0x6 = other(compare(g,frame0),truth0x6)
+prove force(blank,0,diff0x6,0)
+read truth0x7 = [0,0,0,1,0,1,1,0]
+read diff0x7 = other(compare(h,frame0),truth0x7)
+prove force(blank,0,diff0x7,0)
+case frame1 = [b,f,a,e,c,g,v73,v148]
+read truth1x0 = [0,1,1,0,0,0,0,0]
+read diff1x0 = other(compare(b,frame1),truth1x0)
+prove force(blank,0,diff1x0,0)
+read truth1x1 = [1,0,0,1,0,0,0,0]
+read diff1x1 = other(compare(f,frame1),truth1x1)
+prove force(blank,0,diff1x1,0)
+read truth1x2 = [1,0,0,1,1,0,0,0]
+read diff1x2 = other(compare(a,frame1),truth1x2)
+prove force(blank,0,diff1x2,0)
+read truth1x3 = [0,1,1,0,0,1,0,0]
+read diff1x3 = other(compare(e,frame1),truth1x3)
+prove force(blank,0,diff1x3,0)
+read truth1x4 = [0,0,1,0,0,1,1,0]
+read diff1x4 = other(compare(c,frame1),truth1x4)
+prove force(blank,0,diff1x4,0)
+read truth1x5 = [0,0,0,1,1,0,0,1]
+read diff1x5 = other(compare(g,frame1),truth1x5)
+prove force(blank,0,diff1x5,0)
+read truth1x6 = [0,0,0,0,1,0,0,1]
+read diff1x6 = other(compare(v73,frame1),truth1x6)
+prove force(blank,0,diff1x6,0)
+read truth1x7 = [0,0,0,0,0,1,1,0]
+read diff1x7 = other(compare(v148,frame1),truth1x7)
+prove force(blank,0,diff1x7,0)
+case frame2 = [f,b,a,c,g,v27,v134,v119]
+read truth2x0 = [0,1,0,0,0,0,0,0]
+read diff2x0 = other(compare(f,frame2),truth2x0)
+prove force(blank,0,diff2x0,0)
+read truth2x1 = [1,0,1,0,0,0,0,0]
+read diff2x1 = other(compare(b,frame2),truth2x1)
+prove force(blank,0,diff2x1,0)
+read truth2x2 = [0,1,0,1,0,0,0,1]
+read diff2x2 = other(compare(a,frame2),truth2x2)
+prove force(blank,0,diff2x2,0)
+read truth2x3 = [0,0,1,0,1,0,0,0]
+read diff2x3 = other(compare(c,frame2),truth2x3)
+prove force(blank,0,diff2x3,0)
+read truth2x4 = [0,0,0,1,0,1,0,0]
+read diff2x4 = other(compare(g,frame2),truth2x4)
+prove force(blank,0,diff2x4,0)
+read truth2x5 = [0,0,0,0,1,0,1,0]
+read diff2x5 = other(compare(v27,frame2),truth2x5)
+prove force(blank,0,diff2x5,0)
+read truth2x6 = [0,0,0,0,0,1,0,0]
+read diff2x6 = other(compare(v134,frame2),truth2x6)
+prove force(blank,0,diff2x6,0)
+read truth2x7 = [0,0,1,0,0,0,0,0]
+read diff2x7 = other(compare(v119,frame2),truth2x7)
+prove force(blank,0,diff2x7,0)
+case frame3 = [a,b,d,h,g,v148,v97,v134]
+read truth3x0 = [0,1,0,0,0,0,0,0]
+read diff3x0 = other(compare(a,frame3),truth3x0)
+prove force(blank,0,diff3x0,0)
+read truth3x1 = [1,0,1,0,0,0,0,0]
+read diff3x1 = other(compare(b,frame3),truth3x1)
+prove force(blank,0,diff3x1,0)
+read truth3x2 = [0,1,0,1,0,0,0,1]
+read diff3x2 = other(compare(d,frame3),truth3x2)
+prove force(blank,0,diff3x2,0)
+read truth3x3 = [0,0,1,0,1,0,0,0]
+read diff3x3 = other(compare(h,frame3),truth3x3)
+prove force(blank,0,diff3x3,0)
+read truth3x4 = [0,0,0,1,0,1,0,0]
+read diff3x4 = other(compare(g,frame3),truth3x4)
+prove force(blank,0,diff3x4,0)
+read truth3x5 = [0,0,0,0,1,0,1,0]
+read diff3x5 = other(compare(v148,frame3),truth3x5)
+prove force(blank,0,diff3x5,0)
+read truth3x6 = [0,0,0,0,0,1,0,0]
+read diff3x6 = other(compare(v97,frame3),truth3x6)
+prove force(blank,0,diff3x6,0)
+read truth3x7 = [0,0,1,0,0,0,0,0]
+read diff3x7 = other(compare(v134,frame3),truth3x7)
+prove force(blank,0,diff3x7,0)
+case frame4 = [v22,v41,v73,v134,v97,v146,v148,v104]
+read truth4x0 = [0,1,1,0,1,0,0,0]
+read diff4x0 = other(compare(v22,frame4),truth4x0)
+prove force(blank,0,diff4x0,0)
+read truth4x1 = [1,0,0,1,0,1,0,0]
+read diff4x1 = other(compare(v41,frame4),truth4x1)
+prove force(blank,0,diff4x1,0)
+read truth4x2 = [1,0,0,1,0,0,1,0]
+read diff4x2 = other(compare(v73,frame4),truth4x2)
+prove force(blank,0,diff4x2,0)
+read truth4x3 = [0,1,1,0,0,0,0,1]
+read diff4x3 = other(compare(v134,frame4),truth4x3)
+prove force(blank,0,diff4x3,0)
+read truth4x4 = [1,0,0,0,0,1,1,0]
+read diff4x4 = other(compare(v97,frame4),truth4x4)
+prove force(blank,0,diff4x4,0)
+read truth4x5 = [0,1,0,0,1,0,0,1]
+read diff4x5 = other(compare(v146,frame4),truth4x5)
+prove force(blank,0,diff4x5,0)
+read truth4x6 = [0,0,1,0,1,0,0,1]
+read diff4x6 = other(compare(v148,frame4),truth4x6)
+prove force(blank,0,diff4x6,0)
+read truth4x7 = [0,0,0,1,0,1,1,0]
+read diff4x7 = other(compare(v104,frame4),truth4x7)
+prove force(blank,0,diff4x7,0)
+pi = other(other(f,a),g)
+read same = other(compare(pi,frame0),compare(v97,frame0))
+prove force(blank,0,same,0)
+read unit = [0,0,0,0,1,0,0,0]
+prove force(blank,0,other(compare(pi,frame0),unit),0)
+refute force(blank,0,compare(pi,frame0),0)

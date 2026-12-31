@@ -1,0 +1,27 @@
+model Orbit {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+base0 = [a, a, b]
+base1 = [a, c, a]
+base2 = [b, a, a]
+base3 = [a, b, c]
+base4 = [c, b, a]
+base5 = [c, a, c]
+base6 = [c, c, b]
+base7 = [b, c, c]
+read t0 = [compare(a, base0), compare(a, base1), compare(a, base2), compare(a, base3), compare(a, base4), compare(a, base5), compare(a, base6), compare(a, base7)]
+read t1 = [compare(a, braid(base0, [0])), compare(a, braid(base1, [0])), compare(a, braid(base2, [0])), compare(a, braid(base3, [0])), compare(a, braid(base4, [0])), compare(a, braid(base5, [0])), compare(a, braid(base6, [0])), compare(a, braid(base7, [0]))]
+read t2 = [compare(a, braid(base0, [0, 0])), compare(a, braid(base1, [0, 0])), compare(a, braid(base2, [0, 0])), compare(a, braid(base3, [0, 0])), compare(a, braid(base4, [0, 0])), compare(a, braid(base5, [0, 0])), compare(a, braid(base6, [0, 0])), compare(a, braid(base7, [0, 0]))]
+read t3 = [compare(a, braid(base0, [0, 0, 1, 0])), compare(a, braid(base1, [0, 0, 1, 0])), compare(a, braid(base2, [0, 0, 1, 0])), compare(a, braid(base3, [0, 0, 1, 0])), compare(a, braid(base4, [0, 0, 1, 0])), compare(a, braid(base5, [0, 0, 1, 0])), compare(a, braid(base6, [0, 0, 1, 0])), compare(a, braid(base7, [0, 0, 1, 0]))]
+read center = [compare(a, braid(base0, [0, 0, 1, 0, 0, 1])), compare(a, braid(base1, [0, 0, 1, 0, 0, 1])), compare(a, braid(base2, [0, 0, 1, 0, 0, 1])), compare(a, braid(base3, [0, 0, 1, 0, 0, 1])), compare(a, braid(base4, [0, 0, 1, 0, 0, 1])), compare(a, braid(base5, [0, 0, 1, 0, 0, 1])), compare(a, braid(base6, [0, 0, 1, 0, 0, 1])), compare(a, braid(base7, [0, 0, 1, 0, 0, 1]))]
+read restored = [compare(a, braid(base0, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base1, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base2, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base3, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base4, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base5, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base6, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1])), compare(a, braid(base7, [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]))]
+read bit0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read bit1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read bit2 = [0, 0, 0, 0, 1, 1, 1, 1]
+prove covers([t0,t1,t2,t3], [bit0,bit1,bit2])
+refute covers([t0,t1,t2], [bit0,bit1,bit2])
+refute covers([t0], center)
+prove covers(restored,t0)
+prove covers(t0,restored)

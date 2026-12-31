@@ -1,0 +1,59 @@
+model EvenRow {
+ port [a=[40,1],b=[40,2],c=[40,3],d=[40,4],e=[40,5],f=[40,6],g=[40,7],h=[40,8]]
+ compare = [[0, 1, 1, 1, 1, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0], [1, 0, 0, 0, 0, 0, 1, 0], [1, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0]]
+}
+out1 = produce(a,b)
+out2 = produce(out1,c)
+out3 = produce(out2,d)
+out4 = produce(out3,a)
+out5 = produce(out4,g)
+out6 = produce(out5,c)
+out7 = produce(out6,h)
+out8 = produce(out7,d)
+back1 = produce(a,c)
+back2 = produce(back1,d)
+back3 = produce(back2,out8)
+back4 = produce(back3,g)
+back5 = produce(back4,c)
+back6 = produce(back5,h)
+back7 = produce(back6,d)
+back8 = produce(back7,a)
+read blank = [0,0,0,0,0,0,0,0]
+case core = [a,b,c,d,e,f,g,h]
+read unchanged = other(compare(b,core),compare(back8,core))
+prove force(blank,0,unchanged,0)
+refute force(blank,0,other(compare(b,core),compare(out8,core)),0)
+case basis0 = [a,out8,c,d,e,f,g,h]
+read r0x0 = [0,1,1,1,1,0,0,0]
+prove force(blank,0,other(compare(a,basis0),r0x0),0)
+read r0x1 = [1,0,1,1,0,1,0,0]
+prove force(blank,0,other(compare(out8,basis0),r0x1),0)
+read r0x2 = [1,1,0,0,0,0,1,0]
+prove force(blank,0,other(compare(c,basis0),r0x2),0)
+read r0x3 = [1,1,0,0,0,0,0,1]
+prove force(blank,0,other(compare(d,basis0),r0x3),0)
+read r0x4 = [1,0,0,0,0,0,0,0]
+prove force(blank,0,other(compare(e,basis0),r0x4),0)
+read r0x5 = [0,1,0,0,0,0,0,0]
+prove force(blank,0,other(compare(f,basis0),r0x5),0)
+read r0x6 = [0,0,1,0,0,0,0,0]
+prove force(blank,0,other(compare(g,basis0),r0x6),0)
+read r0x7 = [0,0,0,1,0,0,0,0]
+prove force(blank,0,other(compare(h,basis0),r0x7),0)
+case basis1 = [a,back8,c,d,e,f,g,h]
+read r1x0 = [0,1,1,1,1,0,0,0]
+prove force(blank,0,other(compare(a,basis1),r1x0),0)
+read r1x1 = [1,0,0,0,0,1,0,0]
+prove force(blank,0,other(compare(back8,basis1),r1x1),0)
+read r1x2 = [1,0,0,0,0,0,1,0]
+prove force(blank,0,other(compare(c,basis1),r1x2),0)
+read r1x3 = [1,0,0,0,0,0,0,1]
+prove force(blank,0,other(compare(d,basis1),r1x3),0)
+read r1x4 = [1,0,0,0,0,0,0,0]
+prove force(blank,0,other(compare(e,basis1),r1x4),0)
+read r1x5 = [0,1,0,0,0,0,0,0]
+prove force(blank,0,other(compare(f,basis1),r1x5),0)
+read r1x6 = [0,0,1,0,0,0,0,0]
+prove force(blank,0,other(compare(g,basis1),r1x6),0)
+read r1x7 = [0,0,0,1,0,0,0,0]
+prove force(blank,0,other(compare(h,basis1),r1x7),0)

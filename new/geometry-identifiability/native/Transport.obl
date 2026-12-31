@@ -1,0 +1,49 @@
+model Transport {
+ port [a=[40,1],b=[40,2],c=[40,3],d=[40,4],e=[40,5],f=[40,6],g=[40,7],h=[40,8],rad=[40,9],lens=[40,10]]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 0, 1], [1, 0, 0, 1, 0, 1, 0, 0, 0, 1], [1, 0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 1, 1, 0, 0, 0, 0, 1, 0, 0], [1, 0, 0, 0, 0, 1, 1, 0, 0, 0], [0, 1, 0, 0, 1, 0, 0, 1, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 1, 1, 0, 0, 1, 1, 1, 1, 0]]
+}
+line ab = line(a,b)
+line bf = line(b,f)
+line ac = line(a,c)
+line cg = line(c,g)
+line af = compose(ab,bf)
+line ag = compose(ac,cg)
+line ba = line(b,a)
+line fb = line(f,b)
+line fa = line(f,a)
+prove compose(ab,bf)
+prove compose(ac,cg)
+refute compose(ab,ba)
+prove compose(af,fb)
+refute compose(af,fa)
+refute witness(af,ab,bf)
+prove witness(ag,ab,ac)
+abx = produce(a,b)
+case original = [b,abx]
+case moved = [turn(a,b),turn(a,abx)]
+newlens = turn(a,lens)
+case back = [turn(a,turn(a,b)),turn(a,turn(a,abx))]
+read old = compare(lens,original)
+read released = compare(newlens,moved)
+read unpaid = compare(lens,moved)
+read reset = compare(turn(a,newlens),back)
+read zero = other(old,old)
+prove force(old,1,released,1)
+prove force(old,0,released,0)
+prove force(zero,0,other(old,reset),0)
+refute force(zero,0,other(old,unpaid),0)
+refute covers(zero,released)
+prove covers(old,released)
+case tag = [a,b,abx]
+read bits = compare(lens,tag)
+read target = [1,1,0]
+read tied = [0,0,0]
+prove force(tied,0,other(bits,target),0)
+base = [a,b]
+read head = [compare(a,base)]
+read loop = [compare(a,braid(base,[0,0]))]
+read again = [compare(a,braid(base,[0,0,0,0,0,0]))]
+read fixed = [0]
+prove force(fixed,0,head,0)
+prove force(fixed,0,loop,1)
+prove force(fixed,0,again,0)

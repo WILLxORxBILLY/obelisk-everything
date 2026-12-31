@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Which geometry?</title>
+<style>
+:root{color-scheme:light dark;--ink:#142e39;--muted:#495f6c;--bg:#f7f7f1;--sheet:#fffffd;--border:#ccd9d5;--sea:#006d66;--rust:#9c3815;--sel:#d9eee8;--off:#b0c3c4;--peach:#fbe6d6}
+@media(prefers-color-scheme:dark){:root{--ink:#e9f3f4;--bg:#10212a;--sheet:#172e37;--muted:#c2d0d6;--border:#3c5661;--off:#607981;--sea:#93e2cf;--sel:#12483f;--rust:#ffb58f;--peach:#4a302a}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1160px;padding:34px;margin:auto}h1,h2,p{margin:0}h1,h2,.num{font:normal clamp(36px,5vw,58px)/1.14 Georgia,serif;letter-spacing:-.028em}h2{font-size:26px;margin-bottom:12px}h1{margin:12px 0}
+p{max-width:78ch}.sub,small,footer{color:var(--muted);font-size:14px}footer{margin:20px 0}.row,nav,.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row{justify-content:space-between}.eyebrow{font:600 12px/1.5 monospace;color:var(--sea);letter-spacing:.1em;text-transform:uppercase}
+nav{margin:22px 0 18px;gap:25px;border-bottom:1px solid var(--border)}button,select{font:600 14px system-ui;background:var(--sheet);color:var(--ink);cursor:pointer;min-height:42px;border:1px solid var(--border);border-radius:7px;padding:9px 13px}button:hover{border-color:var(--sea)}:focus-visible{outline:3px solid var(--rust);outline-offset:2px}button[aria-pressed=true]{border-color:var(--sea);background:var(--sel);color:var(--sea)}
+nav button,nav button[aria-pressed=true]{padding:10px 1px;border:0;border-bottom:3px solid transparent;background:none;border-radius:0}nav button[aria-pressed=true]{border-color:var(--sea)}
+button:disabled{opacity:.52;cursor:default}button.primary{color:var(--sheet);background:var(--sea);border-color:var(--sea)}
+.cards,.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+article{padding:21px;min-width:0;background:var(--sheet);border:1px solid var(--border);border-radius:12px}
+svg{display:block;width:100%;max-height:265px;margin:12px auto}svg text{text-anchor:middle;dominant-baseline:middle;fill:var(--ink);font:600 13px monospace}
+.call{margin-top:14px;background:var(--sel);color:var(--sea);font-size:15px;padding:12px 14px;border-radius:8px}
+strong,.num{color:var(--sea)}.num{font-size:36px;display:block}
+.line{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}input{accent-color:var(--sea);width:100%;margin:12px 0}
+.actions{margin:12px 0;gap:7px}.actions button{min-width:45px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.grid div{border:1px solid var(--border);text-align:center;padding:9px 2px;background:var(--sel);border-radius:6px;font:600 14px/1.7 monospace}
+.grid .out{opacity:.5;background:var(--bg);text-decoration:line-through}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--border);text-align:left;padding:8px 4px}th{font-weight:550;color:var(--muted)}tr.active{background:var(--sel)}
+.mono{font:600 14px/1.6 monospace}.cost{color:var(--rust);font-weight:600}.wide{width:100%}
+[hidden]{display:none!important}
+@media(max-width:800px){.two,.cards{grid-template-columns:1fr}main{padding:17px 14px}article{padding:16px}nav{gap:13px;justify-content:space-between}nav button{font-size:13px}svg{max-width:360px}}
+@media(max-width:380px){main{padding:14px 10px}article{padding:12px}nav{gap:4px}nav button{font-size:12px}.actions button{min-width:34px;padding:7px 9px}th,td{font-size:13px}}
+</style>
+<main>
+<div class="row"><span class="eyebrow">Obelisk &nbsp; / &nbsp; Geometry laboratory</span><button id="reset">Reset</button></div>
+<h1>Which geometry fits?</h1>
+<p>Three eight-place frames generate the same 120 profiles. Follow their common path, test a locality promise, or identify a hidden shape one pair at a time.</p>
+<nav aria-label="Experiment"><button data-panel="shapes">Shared sites</button><button data-panel="local">Local turns</button><button data-panel="blind">Blind trial</button><button data-panel="price">Prices</button></nav>
+<section id="shapes">
+<div class="cards" id="diagrams"></div>
+<div class="two">
+<article><h2>Compare two shared sites</h2><p class="sub">The teal links form the same path. Choose two known sites. Orange outlines mark the endpoints of the distance query.</p>
+<div class="actions"><label>From <select id="from"></select></label><label>To <select id="to"></select></label></div>
+<div class="call" id="ans" aria-live="polite"></div></article>
+<article><h2>What the numbers mean</h2>
+<p class="sub">Each number identifies a real comparison profile, encoded in one common verification basis. Lines are unit links. Diagram positions have no measurement value. The tree and grid use several profiles that the cube also generates as sums.</p>
+<p class="sub line">These three are examples from the full catalogue of <strong>1,242</strong> unlabelled shapes. A tie here concerns these displayed frames only.</p></article>
+</div>
+<div class="two" style="margin-top:16px">
+<article><h2>What do five sites buy?</h2>
+<p class="sub">Keep the path fixed. Among the three allowed shapes, 15 arrangements remain up to renaming the other sites. Choose a hidden arrangement, then disclose evidence one observation at a time.</p>
+<label>Trial <select id="pinTrial"></select></label>
+<div class="actions" id="choices"><button data-pin="1">End distance</button><button data-pin="2">Turn 97</button><button data-pin="3">Boundary count</button></div>
+<p class="sub" id="results" aria-live="polite"></p>
+<table><thead><tr><th>Shape</th><th>Arrangements</th><th>Site sets</th></tr></thead><tbody id="pinTable"></tbody></table>
+<div class="call" id="pinAnswer" aria-live="polite"></div>
+</article>
+<article><h2>Three different instruments</h2>
+<p class="sub"><strong>End distance</strong> includes every shortcut from 32 to 64. No other path pair varies. Some ladders have distance four, others two.</p>
+<p class="sub line"><strong>Turn 97</strong> tests one-hop locality of the turn about 32 ⊕ 1 ⊕ 64. The algebra lets us build this sum. A physical test still has to authenticate which inputs can affect which outputs.</p>
+<p class="sub line"><strong>Boundary count</strong> measures every link leaving the five sites. This one total separates all three shapes. It costs a complete boundary audit unless a device supplies that total directly.</p>
+<p class="sub line">Outside this three-shape experiment, the path admits <strong>7,632</strong> arrangements. In that larger population a local turn about 97 also occurs on <strong>6,108</strong> noncube site sets.</p>
+</article></div></section>
+<section id="local" hidden><div class="two">
+<article><span class="eyebrow">The full local library</span><h2>Which cube frame?</h2><p class="sub">The detector certifies exactly 16 axes whose turns are local within one hop. All eight remaining frames are cubes. Authenticate site links on this reference cube to narrow the roster.</p>
+<svg id="cube" role="img" aria-label="Reference cube with selected physical links" viewBox="0 0 300 220"></svg>
+<div class="actions" id="edges"></div><div class="actions"><button id="isolate">Use two links</button><button id="clear">Clear</button></div></article>
+<article><span class="eyebrow">Surviving profile sets</span><h2 id="count" aria-live="polite"></h2>
+<p class="sub">Read down any column within a tile to see its eight profile numbers. Crossed-out tiles violate a selected link.</p>
+<div id="frames" class="grid"></div>
+<p class="sub">The displayed frames differ when profile identities are fixed externally. If the entire bank may be renamed while preserving its library, they form one orbit.</p>
+<div class="call">Observing some local operations is weaker than having the complete list. A branched frame can supply eight independent turns that are all local on the cube.</div>
+</article></div></section>
+<section id="blind" hidden><div class="two">
+<article><span class="eyebrow">An unknown permutation</span><h2 id="question">Next query</h2>
+<div class="actions"><label>Probe <select id="mode"><option value="distance">Unit distance</option><option value="contact">Contact</option></select></label><button id="shuffle">New trial</button></div>
+<p class="sub" id="promise"></p><svg viewBox="0 0 340 240" id="ring" role="img" aria-label="Anonymous site tokens and queried pairs"></svg>
+<div class="actions"><button class="primary" id="advance">Ask next pair</button><button id="end">Finish trial</button><button id="undo">Back</button></div>
+<p class="sub">A solid line shows the next pair. Dotted lines mark earlier questions. When identified, the drawing reveals the trial’s hidden links for inspection.</p>
+</article>
+<article><span class="eyebrow">Consistent numbered layouts</span><h2 id="remaining" aria-live="polite"></h2>
+<div class="row" id="totals"></div><div class="call" id="answer"></div>
+<table><thead><tr><th>Read</th><th>Pair</th><th>Answer</th><th>Remaining</th></tr></thead><tbody id="trace"></tbody></table>
+<p class="sub line">The search pays for eight stable tokens. The reader receives no profile map and sees only each queried answer. It stops when one shape remains, even if the numbering is ambiguous.</p>
+</article></div></section>
+<section id="price" hidden><div class="two">
+<article><span class="eyebrow">Fixed panels</span><h2>Buy the least costly panel</h2>
+<label>Identify <select id="goal"><option value="0">Shape only</option><option value="1">Numbered layout</option></select></label>
+<p class="sub line">One contact costs 1. Set the price of one exact distance in hundredths of that unit.</p>
+<label for="ratio">Distance price <span class="cost" id="cost"></span></label><input id="ratio" type="range" min="100" max="160" value="110">
+<table><thead><tr><th>Contacts</th><th>Lengths</th><th>Pairs</th><th>Cost</th></tr></thead><tbody id="alternatives"></tbody></table>
+<div class="call" id="minimum" aria-live="polite"></div>
+</article><article><span class="eyebrow">A verified optimal panel</span><h2>Where to measure</h2><p class="sub">Tokens 0 through 7. A distance supplies contact too. Omitted pairs require no measurement.</p><div id="panel"></div>
+<p class="sub line">This price assumes an unrevealed permutation of one of the three templates. With all 1,242 shapes admitted, a fixed panel may need all 28 pairs even for shape alone.</p></article></div></section>
+<footer>Exact finite trials · The decision rules and frame data are stored in this file. No network connection or physical spatial model is used.</footer>
+</main>
+<script>
+"use strict";
+const B=/*BANK*/null;
+const $=s=>document.getElementById(s), put=(id,s)=>$(id).innerHTML=s,txt=(id,s)=>$(id).textContent=s,seq=n=>Array.from({length:n},(_,i)=>i),names=['Cube','Ladder','Branch'], common=[32,2,1,4,64], num=n=>n.toLocaleString('en-US');
+const line=([x,y],[u,v],co,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="var(--'+co+')" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const node=([x,y],s,c,active=false)=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="var(--'+(c?'sel':'sheet')+')" stroke="var(--'+(active?'rust':c?'sea':'off')+')" stroke-width="'+(active?3:1.6)+'"/><text x="'+x+'" y="'+(y+1)+'">'+s+'</text>';
+const D=B.edges.map(E=>{let a=seq(8).map(i=>seq(8).map(j=>i===j?0:99));for(let [i,j] of E)a[i][j]=a[j][i]=1;for(let k=0;k<8;k++)for(let i=0;i<8;i++)for(let j=0;j<8;j++)a[i][j]=Math.min(a[i][j],a[i][k]+a[k][j]);return a});
+function show(id){for(let el of document.querySelectorAll('nav button')){let on=id===el.dataset.panel;el.setAttribute('aria-pressed',on);$(el.dataset.panel).hidden=!on}if(id==='blind'&&!worlds.length)prepare()}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.panel);
+let chosen=new Set();
+function draw(j,pins=[]){
+ let f=B.frames[j],p=B.points[j],parts=[];
+ B.edges[j].forEach(([a,b],k)=>{let hot=pins===null?chosen.has(k):[a,b].every(v=>common.includes(f[v]));parts.push(line(p[a],p[b],hot?'sea':'off',hot?3.8:2))});
+ f.forEach((s,i)=>parts.push(node(p[i],s,pins===null?[...chosen].some(k=>B.edges[0][k].includes(i)):common.includes(s),pins&&pins.includes(s))));
+ return parts.join('')}
+let observations=new Set();
+put('pinTrial',B.path.map((r,i)=>'<option value="'+i+'">'+(i+1)+' of 15</option>').join(''));
+function pins(){
+ const x=B.path[+$('pinTrial').value],rows=B.path.filter(r=>[...observations].every(k=>r[k]===x[k]));
+ const a=['','End distance '+x[1],x[2]?'Turn 97 is local':'Turn 97 is nonlocal','Boundary count '+x[3]];
+ txt('results',[...observations].map(k=>a[k]).join(' · ')||'Only the shared path is known.');
+ put('pinTable',names.map((n,i)=>{let t=rows.filter(r=>r[0]===i).length;return '<tr><td>'+n+'</td><td>'+t+'</td><td>'+12*t+'</td></tr>'}).join(''));
+ const left=[...new Set(rows.map(r=>r[0]))];
+ txt('pinAnswer',left.length===1?names[left[0]]+' is forced. '+12*rows.length+' site sets still fit.':left.length+' shapes still fit.');
+ for(const el of document.querySelectorAll('[data-pin]'))el.setAttribute('aria-pressed',observations.has(+el.dataset.pin));
+}
+$('pinTrial').onchange=pins;
+for(const el of document.querySelectorAll('[data-pin]'))el.onclick=()=>{let i=+el.dataset.pin;if(!observations.delete(i))observations.add(i);pins()};
+function refresh(){
+ let a=+$('from').value,b=+$('to').value,dist=[];
+ put('diagrams',names.map((s,j)=>{let f=B.frames[j],d=D[j][f.indexOf(a)][f.indexOf(b)];dist.push(d);
+ return '<article><div class="row"><h2>'+s+'</h2><span class="eyebrow">'+B.edges[j].length+' links</span></div><svg viewBox="0 0 300 220" role="img" aria-label="'+s+' and the four common links">'+draw(j,[a,b])+'</svg><div class="row line"><small>Shortest distance</small><span class="num">'+d+'</span></div></article>'}).join(''));
+ txt('ans',a===b?'Same site in every frame.':new Set(dist).size===1?'All three give the same answer.':'The branch separates from the cube and ladder. The remaining two still agree.')}
+for(let id of ['from','to']){put(id,common.map(i=>'<option>'+i+'</option>').join(''));$(id).onchange=refresh}
+function reveal(){
+ put('cube',draw(0,null));let count=0;
+ for(let b of $('edges').children)b.setAttribute('aria-pressed',chosen.has(+b.dataset.i));
+ put('frames',B.complete.map(f=>{let live=[...chosen].every(k=>B.edges[0][k].every(i=>f.includes(1<<i)));count+=+live;
+ return '<div class="'+(live?'':'out')+'">'+f.join('<br>')+'</div>'}).join(''));
+ txt('count',count+(count===1?' frame remains':' frames remain'))}
+B.edges[0].forEach(([a,b],i)=>{let el=document.createElement('button');el.textContent=(1<<a)+'–'+(1<<b);el.dataset.i=i;el.onclick=()=>{if(!chosen.delete(i))chosen.add(i);reveal()};$('edges').append(el)});
+$('clear').onclick=()=>{chosen.clear();reveal()};$('isolate').onclick=()=>{chosen=new Set(B.edges[0].map((e,i)=>['0,1','2,6'].includes(e.join())?i:-1).filter(i=>i>=0));reveal()};
+let worlds=[],target=0,log=[],tree;
+function prepare(){
+ let seen=new Set();
+ function add(p,rest){if(rest.length){for(let i of rest)add(p.concat(i),rest.filter(x=>i!==x));return}
+ D.forEach((a,j)=>{let row=B.pairs.map(([i,k])=>a[p[i]][p[k]]),s=row.join('');if(!seen.has(s)){seen.add(s);worlds.push({j,row})}})}
+ add([],seq(8));if(worlds.length!==51240)throw Error('support mismatch');fresh(0)}
+function fresh(i){target=i;log=[];render()}
+function render(){
+ const mode=$('mode').value,contact=mode==='contact',read=(w,k)=>contact?Number(w.row[k]===1):w.row[k];
+ tree=B[mode];let left=worlds,history='',t=0;
+ for(let _ of log){let k=tree[0],v=read(worlds[target],k);tree=tree[1][v];left=left.filter(w=>read(w,k)===v);
+ history+='<tr><td>'+(++t)+'</td><td>'+B.pairs[k].join('–')+'</td><td>'+(contact?(v?'Yes':'No'):v)+'</td><td>'+num(left.length)+'</td></tr>'}
+ let done=typeof tree==='number',tot=[0,0,0];for(let w of left)tot[w.j]++;
+ txt('remaining',num(left.length)+' candidates');
+ put('totals',tot.map((n,i)=>'<div><small>'+names[i]+'</small><div class="mono">'+num(n)+'</div></div>').join(''));put('trace',history);
+ txt('promise',contact?'A yes or no contact answer. At most 15 queries.':'An exact unit-link distance. At most 9 queries.');
+ txt('question',done?'Identified · '+names[tree]:'Ask about '+B.pairs[tree[0]].join(' and '));
+ txt('answer',done?'Shape forced after '+t+' queries. The layout shown is the prepared example.':'Only the recorded answers constrain the population. '+tot.filter(x=>x).length+' shapes remain.');
+ for(let s of ['advance','end'])$(s).disabled=done;$('undo').disabled=!t;
+ let p=seq(8).map(i=>[170+137*Math.cos(i*Math.PI/4),119+96*Math.sin(i*Math.PI/4)]),s='',q=B[mode];
+ if(done){B.pairs.forEach(([a,b],k)=>{if(worlds[target].row[k]===1)s+=line(p[a],p[b],'sea',2.5)})}
+ else {for(let _ of log){let [a,b]=B.pairs[q[0]];s+=line(p[a],p[b],'off',2,'5 4');q=q[1][read(worlds[target],q[0])]}
+ let [a,b]=B.pairs[tree[0]];s+=line(p[a],p[b],'rust',3)}
+ put('ring',s+p.map((z,i)=>node(z,i,done,!done&&B.pairs[tree[0]].includes(i))).join(''))}
+$('mode').onchange=()=>fresh(target);$('shuffle').onclick=()=>fresh(Math.floor(Math.random()*worlds.length));
+$('advance').onclick=()=>{log.push(1);render()};$('undo').onclick=()=>{log.pop();render()};$('end').onclick=()=>{while(typeof tree!=='number'&&log.length<16){log.push(1);render()}};
+function price(){
+ let cost=+$('ratio').value;txt('cost',(cost/100).toFixed(2));
+ let A=B.panels.filter(r=>r[0]===+$('goal').value).map(([g,t,l,q,m])=>[t-l,l,t,(t-l)*100+l*cost,q,m]),best=Math.min(...A.map(a=>a[3]));
+ put('alternatives',A.map(([c,l,t,v])=>'<tr class="'+(v===best?'active':'')+'"><td>'+c+'</td><td>'+l+'</td><td>'+t+'</td><td>'+(v/100).toFixed(2)+'</td></tr>').join(''));
+ let [,l,t,v,q,m]=A.find(r=>r[3]===best);
+ txt('minimum','Minimum cost '+(best/100).toFixed(2)+' units. The displayed panel uses '+t+' pairs.');
+ put('panel',['Contact','Distance','Omitted'].map((s,j)=>'<div class="line"><strong>'+s+'</strong><div class="mono">'+(B.pairs.filter((p,i)=>((m>>i)&1?2:(q>>i)&1)===j).map(p=>p.join('–')).join('  ')||'None')+'</div></div>').join(''))}
+$('goal').onchange=price;$('ratio').oninput=price;
+function reset(){observations.clear();$('pinTrial').value=0;pins();$('from').value=32;$('to').value=64;chosen.clear();$('mode').value='distance';$('goal').value='0';$('ratio').value=110;refresh();reveal();price();if(worlds.length)fresh(0)}
+$('reset').onclick=reset;reset();show('shapes');
+</script></html>
