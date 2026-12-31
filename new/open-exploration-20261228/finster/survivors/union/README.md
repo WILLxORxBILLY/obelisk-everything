@@ -6,7 +6,7 @@
 $$
  q\le 5/8\ \text{if } .2<a<.9,\qquad q\ge3/8\ \text{if } .6<a<1 .
 $$
-The tests are almost sure. In §2 the quantitative version applies without any test, including arbitrary splitting. It charges excess polarization only **on the incident angular gaps**, retains a positive radial and Gram remainder and gives the exact signed split correction. This is one simultaneous comparison. The broader $[1/4,3/4]$ test from 81 remains available separately, with its own kernel. Do not combine the two certificates by switching kernels pair by pair.
+The tests are almost sure. In §2 the quantitative version applies without any test, including arbitrary splitting. It charges excess polarization only **on the incident angular gaps**, retains a positive radial and Gram remainder and gives the exact signed split correction. This is one simultaneous comparison. The $[1/4,3/4]$ single-plane test from 81 implies these conditions by conditional independence. Its separate pushforward test uses a different kernel. Do not combine the two certificates by switching kernels pair by pair.
 
 ## 1. The comparison
 
