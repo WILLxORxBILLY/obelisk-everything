@@ -250,3 +250,17 @@ python3 persistence/histogram.py
 ```
 
 Both exit zero. [Axiom list](evidence/echo-lean.txt) and [integer checks](evidence/histogram.txt) show the proof scope and exact counts. The Python test constructs the matching prefixes and runs both signed continuations on common-end pairs.
+
+## Report 21
+
+```sh
+D=$(mktemp -d)
+export LEAN_PATH="$D"
+lean -o "$D/Links.olean" exterior/Links.lean
+lean persistence/Join.lean
+python3 persistence/join.py
+python3 persistence/branch.py
+(cd persistence && python3 ../native.py Anonymous.obl)
+```
+
+All exit zero. [Lean](evidence/join-lean.txt) records uniqueness for the format and its assumptions. [Exact arithmetic](evidence/join.txt) checks 3,238 pointed plane trees and 1,096 rank-four trees, including every interior split. It separately evaluates the full polynomials through four and two leaves respectively. [Native](evidence/anonymous-native.txt) checks all 48 pointed plane triples with both bracketings, 23 bits per incoming value, exact removal of the root change and recovery of the split. Four judgments pass and each isolated reversal exits 2 with only that judgment rejected. The independent full operand restoration is in Python and the written proof.
