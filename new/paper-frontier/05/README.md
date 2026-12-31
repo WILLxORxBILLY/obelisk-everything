@@ -1,6 +1,6 @@
 # 05 · What can a reading detect?
 
-**31 December 2026** · [Cumulative map](../README.md) · [Six interactive plates](lab.html) · [Source hashes](sha256.txt) · [25 starting heads](upstream.txt) · [Refreshed heads](latest.txt)
+**31 December 2026** · [23-page report](Notes.pdf) · [Print source](print.py) · [Cumulative map](../README.md) · [Six interactive plates](lab.html) · [Source hashes](sha256.txt) · [25 starting heads](upstream.txt) · [Refreshed heads](latest.txt)
 
 The strongest joint finding is a finite construction. The signed boundary on a complex of bigons is exactly the two Obelisk endpoint totals up to a sign. At uniform prescribed boundary, minimum positive fillings compute a replicated permanent. A local central limit argument gives the first reverse-face correction even at fixed coupling. On the original triangle [U4](Triangle.md) gives a different leading correction of order $k^{1-2/n}$ in the logarithm, with a growing net current along a unique longest cycle. Separately, the permanent uniquely maximizes the Gaussian norm left by centering among full matching polynomials. On the actual background in X3, an explicit transition separates low-degree and linear-degree behavior.
 
@@ -54,6 +54,8 @@ curl -fLsS https://arxiv.org/e-print/2612.39805 -o /tmp/Hu.tar
 python3 -I checks.py /tmp/Hu.tar | diff -u exact.json -
 lean -DwarningAsError=true Small.lean | diff -u lean.log -
 python3 -I plates.py
+# Optional with Pandoc, XeLaTeX, Inkscape and Liberation fonts
+python3 -I print.py /tmp/Frontier05.pdf
 git diff --exit-code -- '*.svg'
 ```
 

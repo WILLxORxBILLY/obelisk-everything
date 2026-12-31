@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [05, five full papers](05/README.md)** · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
+**Latest · [05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
 
 **[04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
 
