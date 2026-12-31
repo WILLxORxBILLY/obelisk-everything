@@ -38,7 +38,7 @@ A related exact distinction: if the retained effect already includes every coord
 
 ## Consequences and checked examples
 
-| Holonomy subgroup | |H| | |H_ab| | exact label-effect fibre | extra fixed bits |
+| Holonomy subgroup | Order H | Order H_ab | exact label-effect fibre | extra fixed bits |
 |---|---:|---:|---:|---:|
 | C₂ | 2 | 2 | 2^(m−1) | m−1 |
 | C₃ | 3 | 3 | 3^(m−1) | ceil((m−1)log₂3) |
