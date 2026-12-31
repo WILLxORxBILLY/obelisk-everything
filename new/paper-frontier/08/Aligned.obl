@@ -1,0 +1,22 @@
+model Aligned {
+  port [equal, different]
+  compare = [[0,1],[1,0]]
+}
+read ax = [0,0,0,1,1,1,0,0,0]
+read ay = [0,0,0,0,0,0,1,1,1]
+read bx = [0,1,0,0,1,0,0,1,0]
+read bySlot = [0,0,1,0,0,1,0,0,1]
+read conflict = [1,0,0,0,1,0,0,0,1]
+read dx = other(ax,bx)
+read dy = other(ay,bySlot)
+read paritySum = other(dx,dy)
+prove covers([dx,dy],conflict)
+prove covers([paritySum,dy],conflict)
+prove covers([paritySum,dx],conflict)
+refute covers(paritySum,conflict)
+refute covers(dx,conflict)
+refute covers(dy,conflict)
+refute covers([ax,ay,bx],conflict)
+refute covers([ax,ay,bySlot],conflict)
+refute covers([ax,bx,bySlot],conflict)
+refute covers([ay,bx,bySlot],conflict)

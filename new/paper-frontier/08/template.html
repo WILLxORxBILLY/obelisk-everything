@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 08 · Mixed rows</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#086969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#08746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#08746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; MATHEMATICS &nbsp; / &nbsp; 08</small>
+<h1>How much can one row save?</h1>
+<p>The triple may receive its own price. Every other row must keep its price at or below Nguyen’s R. The aligned pair tests that promise in every dimension. The full problem also allows different overlapping placements.</p>
+<nav><a href="#mix">Mixed witnesses</a><a href="#ball">Rational cuts</a><a href="#words">Coefficient counts</a></nav>
+<section id="mix"><h2>01 &nbsp; Two rows leave one vacancy</h2>
+<div class="tools"><label>a <input type=range min=1 max=20 value=3 id=a></label><label>b <input type=range min=1 max=20 value=3 id=b></label><label>c <input type=range min=0 max=20 value=1 id=c></label>
+<label>Rotation <select id=rot></select></label><button onclick="preset(3,3,1)">3,3,1</button><button onclick="preset(11,2,1)">11,2,1</button><button onclick="save('pair')">SVG</button></div>
+<div class=frame id=pair></div>
+<p>Rows are sorted before rotation. The dashed cursor moves with the smallest entry. The green curve maximizes over all six placements and the unrestricted minimum. It is a lower bound on the global price. The chosen rotation controls the table independently.</p>
+<details><summary>Reading the calculation</summary>For cofactor h, maximize h·u with R(u) ≤ 1. The third row in the table achieves this. Its optimal marginal q solves qᵢ²/(1 − qᵢ) = C hᵢ⁶. The graph uses floating arithmetic. A tiny apparent gap can be rounding error.</details></section>
+<section id=ball><h2>02 &nbsp; The certified three-column section</h2>
+<div class=tools><label>Small entries <select id=align><option>aligned</option><option>distinct</option></select></label>
+<label>Cut planes <input id=cuts type=range min=0 max=26 value=26><output id=nc></output></label><button onclick="save('slice')">SVG</button></div>
+<div class=frame id=slice></div>
+<p>In coordinates u = (s,s,t) the optimizer stays in this section by symmetry. The blue polygon contains the R unit ball in the section. The orange line is the cofactor test at Euclidean squared price 19. The green boundary is parametrized by face probabilities. The integer proof checks all vertices in the full space.</p></section>
+<section id=words><h2>03 &nbsp; The cost of optimizing each term separately</h2>
+<div class=tools><label>Size <select id=n><option>3</option><option selected>4</option><option>5</option></select></label><label>Marks <input id=k type=range min=1 max=4 value=2></label>
+<label>Copies <select id=r></select></label><button onclick="save('count')">SVG</button></div>
+<div class=frame id=count></div>
+<p>The left diagram is one surviving word assignment. Each colored copy uses every column exactly once. The right panel uses all assignments and outward-rounded weights for (3,3,1). Its factor D raised to 1/(kr) bounds the overestimate for a fixed size and number of marks. It gives no bound on larger sizes.</p></section>
+<footer>Offline · Scroll figures horizontally on small screens. SVG exports retain the selected controls.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),turns=[[0,1,2],[1,0,2],[2,0,1],[1,2,0],[0,2,1],[2,1,0]],primes=__PLANES__,receipt=__CASES__
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function unit(q){return q.map((v,i)=>v==0?0:(v**4/((v+q[(i+1)%3])*(v+q[(i+2)%3])))**(1/6))}
+function price(x){let q=x.map(t=>t/sum(x));for(let i=0;i<70;i++){let u=unit(q),d=x.map((a,j)=>a?q[j]*a/u[j]:0),m=sum(d);q=d.map(v=>v/m)}return x[0]/unit(q)[0]}
+function dual(h){
+ let m=Math.max(...h);if(!m)return [0,[0,0,0]]
+ if(h.includes(0)){let l=Math.hypot(...h);return [l,h.map(v=>v/l)]}
+ let f=t=>h.map(v=>2/(1+Math.sqrt(1+4*t/(v/m)**6))),l=0,u=6
+ for(let i=0;i<80;i++){let t=(l+u)/2;if(sum(f(t))>1)l=t;else u=t}
+ let a=unit(f(u));return [dot(a,h),a]}
+function mix(x,i){let y=turns[i].map(j=>x[j]),h=x.map((_,j)=>x[(j+1)%3]*y[(j+2)%3]+x[(j+2)%3]*y[(j+1)%3]),[v,u]=dual(h);return [Math.sqrt(v),y,h,u]}
+function values(x){let [a,b,c]=x,L=a**3+b**3+c**3+3*a*b*c,P=Math.max(Math.hypot(...x),Math.cbrt(L+Math.max(0,(b-c)**2*(a-b-c))));return [P,Math.max(P,...turns.map((_,i)=>mix(x,i)[0])),price(x)]}
+function pair(){
+ let x=['a','b','c'].map(N).sort((a,b)=>b-a),[a,b,c]=x,[v,y,h,u]=mix(x,N('rot')),vals=values(x)
+ openFig('One marked pair and its maximizing completion','Sorted row   '+x.join('  /  '))
+ let F=[s,g,o],series=Array.from({length:111},(_,i)=>values([a,b,i*b/110])),lo=series[0][0]*.99,hi=series[110][2]*1.008,X=i=>65+i*425/110,Y=v=>337-(v-lo)*230/(hi-lo)
+ for(let i=0;i<=4;i++){let t=lo+i*(hi-lo)/4;line(65,Y(t),490,Y(t),pale);txt(57,Y(t)+5,fmt(t,2),s,14,400,'end');txt(X(i*27.5),362,fmt(i*b/4,2),s,14,400,'middle')}
+ txt(276,400,'Smallest entry',s,16,600,'middle');txt(65,83,'Unrestricted',s,15,700);txt(203,83,'Mixed lower',g,15,700);txt(375,83,'Ceiling R',o,15,700)
+ line(X(110*c/b),99,X(110*c/b),337,ink,1.3,'4 4')
+ for(let j of [2,1,0]){path(series.map((q,i)=>[X(i),Y(q[j])]),F[j],'none',j==1?4:2);point(X(110*c/b),Y(vals[j]),F[j])}
+ ;[x,y,h,u].forEach((row,i)=>{txt(535,95+i*42,['First','Second','Cofactor','Unit row'][i],s,15);row.forEach((a,j)=>txt(706+101*j,95+i*42,i<3?a:fmt(a),i==3?g:ink,17,600,'end'))})
+ line(535,246,910,246,pale);[v,...vals].forEach((a,i)=>{txt(535,280+i*39,['Selected pair','Unrestricted','Best lower bound here','Ceiling R'][i],ink,16);txt(910,280+i*39,fmt(a,7),[ink,...F][i],19,700,'end')})
+ show('pair');return vals}
+function preset(a,b,c){$('a').value=a;$('b').value=b;$('c').value=c;$('rot').value=0;pair()}
+function slice(){
+ let i=$('align').selectedIndex,[u,v]=i?[12,10]:[6,18],m=N('cuts'),[D,w]=dual([u,u,v]);$('nc').value=m
+ openFig('Outer polygon and the true support point',i?'Different small slots':'Aligned small slots')
+ let X=x=>68+382*x,Y=y=>376-288*y
+ for(let i=0;i<=4;i++){let t=i/4;line(X(t),Y(0),X(t),Y(1),pale);line(X(0),Y(t),X(1),Y(t),pale);txt(53,Y(t)+5,fmt(t,2),s,14,400,'end');txt(X(t),400,fmt(t,2),s,14,400,'middle')}
+ txt(475,400,'s',ink,18);txt(46,74,'t',ink,18)
+ let poly=[[0,0],[1,0],[1,1],[0,1]]
+ for(let p of primes.slice(0,m)){
+ let q=i?[p[1]+p[2],p[0]]:[p[0]+p[1],p[2]],next=[]
+ for(let j=0;j<poly.length;j++){let a=poly[j],b=poly[(j+1)%poly.length],z=dot(q,a)-1,t=dot(q,b)-1
+ if(z<=0)next.push(a);if((z>0)!=(t>0))next.push(a.map((e,l)=>e+(b[l]-e)*z/(z-t)))}
+ poly=next}
+ path([...poly,poly[0]].map(([x,y])=>[X(x),Y(y)]),bcol,'#e4edf9',2)
+ path(Array.from({length:241},(_,j)=>{let a=unit([j/480,j/480,1-j/240]);return [X(a[0]),Y(a[2])]}),g)
+ let l=Math.max(0,(19-v)/(2*u)),h=Math.min(1,19/(2*u));line(X(l),Y((19-2*u*l)/v),X(h),Y((19-2*u*h)/v),o,2.5,'6 4')
+ point(X(w[0]),Y(w[2]),g,6)
+ let upper=Math.max(...poly.map(z=>dot([2*u,v],z)))
+ let items=[['Cofactor objective',2*u+'s + '+v+'t'],['Outer bound',fmt(upper,6)],['Euclidean test',19],['Exact dual value',fmt(D,6)],['Forced row price',fmt(Math.sqrt(D),8)]]
+ items.forEach(([a,t],j)=>{txt(523,109+51*j,a,[ink,bcol,o,g,g][j],17,600);txt(907,109+51*j,t,ink,18,600,'end')})
+ line(523,338,907,338,pale);txt(523,382,D>19?'The pair defeats Euclidean pricing.':'This pair passes the Euclidean test.',D>19?o:g,18,700)
+ show('slice');return [upper,D]}
+function size(){let n=N('n');$('k').max=n;$('r').innerHTML=({3:[4,8],4:[3,4],5:[3]})[n].map(i=>'<option>'+i+'</option>').join('');count()}
+function count(){
+ let n=N('n'),k=N('k'),r=N('r'),m=receipt['('+[n,k,r].join(', ')+')'],c=[g,o,bcol,'#896496','#ab8424','#486336','#4d8fa6','#964a79']
+ openFig('One term of the squarefree coefficient',n+' rows   /   '+k+' marked   /   '+r+' copies')
+ for(let i=0;i<n;i++){
+ let y=121+i*57
+ txt(30,y+6,i<k?'Mark '+(i+1):'Row '+(i+1),i<k?o:s,15,600)
+ for(let j=0;j<r;j++){
+ if(i==0)txt(122+j*42,79,'#'+(j+1),c[j],14,700,'middle')
+ let val
+ // Start from a cyclic shift by j mod 3 for every row.
+ val=(i+j%3)%n
+ point(122+j*42,y,c[j],16);txt(122+j*42,y+5,1+val,'white',15,700,'middle')}}
+ txt(30,403,'Each cell gives the assigned column.',s,16)
+ let [a,z]=m.interval6.map(t=>t/1e6)
+ ;[['Count bound D',m.loss],['Ratio bound',fmt(m.loss**(1/(k*r)),5)],['Lower bound',fmt(a,6)],['Upper bound',fmt(z,6)]].forEach(([x,y],i)=>{txt(512,112+52*i,x,ink,17);txt(907,112+52*i,y,i<2?s:g,20,700,'end')})
+ line(512,300,907,300,pale);txt(512,340,'Bounds apply to this size and mark count.',ink,16,600);txt(512,379,'The global limit also increases the size.',s,16)
+ show('count');return [a,z]}
+$('rot').innerHTML=turns.map((p,i)=>'<option value="'+i+'">'+p.map(j=>j+1).join(' · ')+'</option>').join('')
+for(let k of ['a','b','c','rot'])$(k).oninput=pair
+for(let k of ['cuts','align'])$(k).oninput=slice
+$('n').oninput=size;$('k').oninput=count;$('r').oninput=count;pair();slice();size()
+</script></html>
