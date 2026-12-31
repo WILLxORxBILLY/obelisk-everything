@@ -51,6 +51,7 @@ Comparison.add_self ::
 Comparison.add_three :: 
 Comparison.add_zero :: 
 Comparison.braid_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y (C.T a v) = C.T a (C.T x v)
+Comparison.braid_square :: C.B a b = true
 Comparison.braid_works :: 
 Comparison.coeff_unique :: C.Ind2 u v ;; C.add (C.sm p u) (C.sm q v) = C.add (C.sm p' u) (C.sm q' v)
 Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
@@ -58,6 +59,8 @@ Comparison.commutation_covers_iff ::
 Comparison.compose_gates :: C.B d b = false
 Comparison.conj :: 
 Comparison.crossing :: 
+Comparison.detect_fails :: ∀ (e : V), e ∈ M → C.B e a = false ;; ∀ (e : V), e ∈ M → C.B e b = false
+Comparison.detect_works :: ∀ (e : V), e ∈ M → ∀ (e' : V), e' ∈ M → C.B e e' = false ;; ∀ (a b : V), (∀ (e : V), e ∈ M → C.B e a = false) → (∀ (e : V), e ∈ M → C.B e b = false) → C.B a b = false ;; C.B a b = true
 Comparison.edges :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero
 Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
 Comparison.fibres_are_radical_cosets :: 
@@ -201,6 +204,34 @@ JBlocks.ent_self :: self.mem C x ;; self.mem C z ;; z ≠ x
 JBlocks.meet :: C ≠ C' ;; self.mem C a ;; self.mem C' a ;; self.mem C b ;; self.mem C' b
 JBlocks.nbr :: self.mem C a ;; self.mem C z ;; z ≠ a
 JBlocks.tok_mem :: z ≠ x
+OneBit.cnt_mono :: ∀ (z : List Bool), z.length = n → p z = true → q z = true
+OneBit.cnt_or_le :: 
+OneBit.cnt_split :: 
+OneBit.cnt_true :: 
+OneBit.inP_shift :: ∀ (w : List Bool), w ∈ M → w.length = 2 * m ;; q.length = 2 * m ;; z.length = 2 * m ;; ObeliskChain.OneBit.inP M q = true
+OneBit.lower_bound :: ∀ (a b : ObeliskChain.OneBit.Vec (2 * m)),   (∀ (e : ObeliskChain.OneBit.Vec (2 * m)), e ∈ D → (ObeliskChain.OneBit.space m).B e a = false) →     (∀ (e : ObeliskChain.OneBit.Vec (2 * m)), e ∈ D → (ObeliskChain.OneBit.space m).B e b = false) →       (ObeliskChain.OneBit.space m).B a b = false
+OneBit.nil_of :: l.length = 2 * 0
+OneBit.one_bit_witness :: 
+OneBit.perp_count :: ∀ (w : List Bool), w ∈ M → w.length = 2 * m
+OneBit.sp_nondeg :: r.length = 2 * m ;; ∀ (z : List Bool), z.length = 2 * m → ObeliskChain.OneBit.sp r z = false
+OneBit.sp_self :: x.length = 2 * m
+OneBit.sp_symm :: x.length = 2 * m ;; y.length = 2 * m
+OneBit.sp_xor_right :: x.length = 2 * m ;; y.length = 2 * m ;; z.length = 2 * m
+OneBit.sp_zeros :: x.length = 2 * m
+OneBit.sp_zeros_left :: x.length = 2 * m
+OneBit.space_nondeg :: v ≠ (ObeliskChain.OneBit.space m).zero
+OneBit.spanB_add :: ∀ (w : List Bool), w ∈ M → w.length = n ;; x.length = n ;; y.length = n ;; ObeliskChain.OneBit.spanB n M x = true ;; ObeliskChain.OneBit.spanB n M y = true
+OneBit.spanB_mem :: ∀ (w : List Bool), w ∈ M → w.length = n ;; w ∈ M
+OneBit.spanB_sum :: ∀ (w : List Bool), w ∈ M → w.length = n ;; ∀ (s : List Bool), s ∈ l → s ∈ M
+OneBit.spanB_zero :: 
+OneBit.span_count :: ∀ (w : List Bool), w ∈ M → w.length = n
+OneBit.sumL_length :: ∀ (s : List Bool), s ∈ l → s.length = n
+OneBit.sumList_val :: 
+OneBit.two_cons :: l.length = 2 * (m + 1)
+OneBit.xmarks_count :: 
+OneBit.xmarks_lag :: a.length = 2 * m ;; b.length = 2 * m ;; ∀ (e : List Bool), e ∈ ObeliskChain.OneBit.xmarks m → ObeliskChain.OneBit.sp e a = false ;; ∀ (e : List Bool), e ∈ ObeliskChain.OneBit.xmarks m → ObeliskChain.OneBit.sp e b = false
+OneBit.xmarks_len :: e ∈ ObeliskChain.OneBit.xmarks m
+OneBit.xmarks_silent :: e ∈ ObeliskChain.OneBit.xmarks m ;; e' ∈ ObeliskChain.OneBit.xmarks m
 P_xor :: 
 P_zero :: 
 PriceCheck.braid_in_place :: (C.T a x, a) = (C.T a' x', a')

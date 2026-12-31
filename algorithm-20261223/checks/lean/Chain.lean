@@ -12052,6 +12052,399 @@ theorem U0_beyond (k n : Nat) (hn : k < n) : cnt (U0 (2 ^ k)) (2 ^ k) n = 0 := b
   exact Nat.lt_of_lt_of_le h1 (Nat.pow_le_pow_right (by decide) hn)
 end Directional
 
+/-! ## 69. The One Bit Witness Theorem, abstract part (`3-studies/exchange-and-witnesses/transport-cost/README.md`,
+    lines 21 to 27). A detector reads 1 exactly on a list M of marked states. A positive pair a, b is detected when some
+    preparation x gives different readings after T_a T_b and after T_b T_a. -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+/-- With B(a, b) = 1, the two orders are inverse up to one more product: T_b T_a T_b T_a = T_a T_b. -/
+theorem braid_square (a b y : V) (hab : C.B a b = true) :
+    C.T b (C.T a (C.T b (C.T a y))) = C.T a (C.T b y) := by
+  have tab : C.T a b = C.add b a := by unfold T; rw [hab]; rfl
+  have tba : C.T b a = C.add a b := by unfold T; rw [C.B_symm, hab]; rfl
+  rw [C.conj b a (C.T a y), tba]
+  conv => rhs; rw [← C.T_invol a y]
+  rw [C.conj a b (C.T a y), tab, C.add_comm]
+/-- Marks perpendicular to a positive pair hide it: both orders fix every mark. -/
+theorem detect_fails (M : List V) (a b : V) (ha : ∀ e ∈ M, C.B e a = false) (hb : ∀ e ∈ M, C.B e b = false) (x : V) :
+    (C.T a (C.T b x) ∈ M ↔ C.T b (C.T a x) ∈ M) := by
+  have fa : ∀ e ∈ M, C.T a e = e := fun e he => C.turn_keeps a e (by rw [C.B_symm]; exact ha e he)
+  have fb : ∀ e ∈ M, C.T b e = e := fun e he => C.turn_keeps b e (by rw [C.B_symm]; exact hb e he)
+  constructor
+  · intro h
+    have hx : x = C.T a (C.T b x) := by
+      calc x = C.T b (C.T a (C.T a (C.T b x))) := by rw [C.T_invol, C.T_invol]
+        _ = C.T b (C.T a (C.T b x)) := by rw [fa _ h]
+        _ = C.T a (C.T b x) := fb _ h
+    have hxM : x ∈ M := hx ▸ h
+    rw [fa x hxM, fb x hxM]; exact hxM
+  · intro h
+    have hx : x = C.T b (C.T a x) := by
+      calc x = C.T a (C.T b (C.T b (C.T a x))) := by rw [C.T_invol, C.T_invol]
+        _ = C.T a (C.T b (C.T a x)) := by rw [fb _ h]
+        _ = C.T b (C.T a x) := fa _ h
+    have hxM : x ∈ M := hx ▸ h
+    rw [fb x hxM, fa x hxM]; exact hxM
+/-- Pairwise silent marks whose perpendicular holds no positive pair detect every positive pair, with the
+    preparation T_b T_a e for any mark e active with a or b. -/
+theorem detect_works (M : List V) (silent : ∀ e ∈ M, ∀ e' ∈ M, C.B e e' = false)
+    (lag : ∀ a b, (∀ e ∈ M, C.B e a = false) → (∀ e ∈ M, C.B e b = false) → C.B a b = false)
+    (a b : V) (hab : C.B a b = true) : ∃ x, ¬ (C.T a (C.T b x) ∈ M ↔ C.T b (C.T a x) ∈ M) := by
+  obtain ⟨e, he, hact⟩ : ∃ e ∈ M, C.B e a = true ∨ C.B e b = true := by
+    apply Classical.byContradiction; intro hno
+    have ha : ∀ e ∈ M, C.B e a = false := fun e h => by
+      cases q : C.B e a
+      · rfl
+      · exact absurd ⟨e, h, Or.inl q⟩ hno
+    have hb : ∀ e ∈ M, C.B e b = false := fun e h => by
+      cases q : C.B e b
+      · rfl
+      · exact absurd ⟨e, h, Or.inr q⟩ hno
+    rw [lag a b ha hb] at hab; cases hab
+  refine ⟨C.T b (C.T a e), fun iff => ?_⟩
+  have out1 : C.T a (C.T b (C.T b (C.T a e))) = e := by rw [C.T_invol, C.T_invol]
+  rw [out1, C.braid_square a b e hab] at iff
+  have hs := iff.mp he
+  -- T_a T_b e is active with e, so it is not a mark
+  have act : C.B (C.T a (C.T b e)) e = true := by
+    rw [C.B_T_left, C.B_T_left, C.B_self, C.B_T, hab, C.B_symm a e, C.B_symm b e]
+    revert hact; cases C.B e a <;> cases C.B e b <;> simp
+  rw [silent _ hs e he] at act; cases act
+end Comparison
+
+/-! ## 70. The One Bit Witness Theorem, concrete part: the standard symplectic space on 2m cells, as bit lists. -/
+namespace OneBit
+open RankCount
+/-- The symplectic pairing on consecutive pairs (x₀, z₀, x₁, z₁, ...). -/
+def sp : List Bool → List Bool → Bool
+  | a :: b :: l, c :: d :: l' => xor (xor (a && d) (b && c)) (sp l l')
+  | _, _ => false
+theorem two_cons (l : List Bool) (m : Nat) (h : l.length = 2 * (m + 1)) :
+    ∃ a b l', l = a :: b :: l' ∧ l'.length = 2 * m := by
+  match l, h with
+  | a :: b :: l', h => exact ⟨a, b, l', rfl, by simp at h; omega⟩
+  | [], h => simp only [List.length_nil] at h; omega
+  | [_], h => simp only [List.length_singleton] at h; omega
+theorem nil_of (l : List Bool) (h : l.length = 2 * 0) : l = [] := List.eq_nil_of_length_eq_zero (by simpa using h)
+theorem sp_xor_right : ∀ m (x y z : List Bool), x.length = 2 * m → y.length = 2 * m → z.length = 2 * m →
+    sp x (xorL y z) = xor (sp x y) (sp x z)
+  | 0, x, y, z, hx, hy, hz => by rw [nil_of x hx, nil_of y hy, nil_of z hz]; rfl
+  | m + 1, x, y, z, hx, hy, hz => by
+    obtain ⟨a, b, x', rfl, hx'⟩ := two_cons x m hx
+    obtain ⟨c, d, y', rfl, hy'⟩ := two_cons y m hy
+    obtain ⟨e, f, z', rfl, hz'⟩ := two_cons z m hz
+    simp only [xorL, sp]
+    rw [sp_xor_right m x' y' z' hx' hy' hz']
+    cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> simp
+theorem sp_symm : ∀ m (x y : List Bool), x.length = 2 * m → y.length = 2 * m → sp x y = sp y x
+  | 0, x, y, hx, hy => by rw [nil_of x hx, nil_of y hy]
+  | m + 1, x, y, hx, hy => by
+    obtain ⟨a, b, x', rfl, hx'⟩ := two_cons x m hx
+    obtain ⟨c, d, y', rfl, hy'⟩ := two_cons y m hy
+    simp only [sp]; rw [sp_symm m x' y' hx' hy']
+    cases a <;> cases b <;> cases c <;> cases d <;> rfl
+theorem sp_self : ∀ m (x : List Bool), x.length = 2 * m → sp x x = false
+  | 0, x, hx => by rw [nil_of x hx]; rfl
+  | m + 1, x, hx => by
+    obtain ⟨a, b, x', rfl, hx'⟩ := two_cons x m hx
+    simp only [sp]; rw [sp_self m x' hx']
+    cases a <;> cases b <;> rfl
+theorem sp_zeros : ∀ m (x : List Bool), x.length = 2 * m → sp x (zeros (2 * m)) = false
+  | 0, x, hx => by rw [nil_of x hx]; rfl
+  | m + 1, x, hx => by
+    obtain ⟨a, b, x', rfl, hx'⟩ := two_cons x m hx
+    show sp (a :: b :: x') (false :: false :: zeros (2 * m)) = false
+    simp only [sp]; rw [sp_zeros m x' hx']; cases a <;> cases b <;> rfl
+/-- Nondegenerate: only the zero vector is silent with every vector. -/
+theorem sp_nondeg : ∀ m (r : List Bool), r.length = 2 * m →
+    (∀ z, z.length = 2 * m → sp r z = false) → r = zeros (2 * m)
+  | 0, r, hr, _ => by rw [nil_of r hr]; rfl
+  | m + 1, r, hr, h => by
+    obtain ⟨a, b, r', rfl, hr'⟩ := two_cons r m hr
+    have zl : (zeros (2 * m)).length = 2 * m := by simp [zeros]
+    have ha := h (false :: true :: zeros (2 * m)) (by simp [zl]; omega)
+    have hb := h (true :: false :: zeros (2 * m)) (by simp [zl]; omega)
+    simp only [sp, sp_zeros m r' hr'] at ha hb
+    have a0 : a = false := by revert ha; cases a <;> cases b <;> simp
+    have b0 : b = false := by revert hb; cases a <;> cases b <;> simp
+    subst a0; subst b0
+    have rest := sp_nondeg m r' hr' fun z hz => by
+      have := h (false :: false :: z) (by simp [hz]; omega); simpa [sp] using this
+    rw [rest]; rfl
+/-- Vectors of length n, with componentwise XOR. -/
+abbrev Vec (n : Nat) := {l : List Bool // l.length = n}
+/-- The comparison space on 2m cells. -/
+def space (m : Nat) : Comparison (Vec (2 * m)) where
+  add x y := ⟨xorL x.1 y.1, by rw [xorL_length _ _ (by rw [x.2, y.2]), x.2]⟩
+  zero := ⟨zeros (2 * m), by simp [zeros]⟩
+  add_comm x y := Subtype.ext (xorL_comm x.1 y.1)
+  add_assoc x y z := Subtype.ext (xorL_assoc x.1 y.1 z.1 (by rw [x.2, y.2]) (by rw [y.2, z.2]))
+  add_zero x := Subtype.ext (xorL_zeros' x.1 _ x.2)
+  add_self x := Subtype.ext (by show xorL x.1 x.1 = zeros (2 * m); rw [xorL_self, x.2])
+  B x y := sp x.1 y.1
+  B_add_left x y z := by
+    show sp (xorL x.1 y.1) z.1 = xor (sp x.1 z.1) (sp y.1 z.1)
+    have lxy : (xorL x.1 y.1).length = 2 * m := by rw [xorL_length _ _ (by rw [x.2, y.2]), x.2]
+    rw [sp_symm m _ _ lxy z.2, sp_xor_right m z.1 x.1 y.1 z.2 x.2 y.2, sp_symm m z.1 x.1 z.2 x.2,
+      sp_symm m z.1 y.1 z.2 y.2]
+  B_symm x y := sp_symm m x.1 y.1 x.2 y.2
+  B_self x := sp_self m x.1 x.2
+theorem space_nondeg (m : Nat) : ∀ v : Vec (2 * m), v ≠ (space m).zero → ∃ y, (space m).B y v = true := by
+  intro v hv
+  apply Classical.byContradiction; intro hno
+  apply hv; apply Subtype.ext
+  show v.1 = zeros (2 * m)
+  apply sp_nondeg m v.1 v.2; intro z hz
+  cases e : sp v.1 z
+  · rfl
+  · exfalso; apply hno; refine ⟨⟨z, hz⟩, ?_⟩
+    show sp z v.1 = true; rw [sp_symm m z v.1 hz v.2]; exact e
+end OneBit
+
+namespace OneBit
+open RankCount
+theorem cnt_split (n : Nat) (p q : List Bool → Bool) :
+    cnt n p = cnt n (fun z => p z && !q z) + cnt n (fun z => p z && q z) := by
+  rw [← cnt_or n (fun z => p z && !q z) (fun z => p z && q z) (fun v _ => by
+    show (p v && !q v && (p v && q v)) = false; cases p v <;> cases q v <;> rfl)]
+  apply cnt_congr; intro v _; cases p v <;> cases q v <;> rfl
+theorem cnt_or_le : ∀ (n : Nat) (p q : List Bool → Bool), cnt n (fun z => p z || q z) ≤ cnt n p + cnt n q
+  | 0, p, q => by simp only [cnt]; by_cases hp : p [] = true <;> by_cases hq : q [] = true <;> simp_all
+  | n + 1, p, q => by
+    simp only [cnt]
+    have h1 := cnt_or_le n (fun v => p (false :: v)) (fun v => q (false :: v))
+    have h2 := cnt_or_le n (fun v => p (true :: v)) (fun v => q (true :: v))
+    omega
+theorem cnt_mono : ∀ (n : Nat) (p q : List Bool → Bool), (∀ z, z.length = n → p z = true → q z = true) →
+    cnt n p ≤ cnt n q
+  | 0, p, q, h => by
+    simp only [cnt]
+    by_cases hp : p [] = true <;> by_cases hq : q [] = true <;> simp_all
+  | n + 1, p, q, h => by
+    simp only [cnt]
+    have h1 := cnt_mono n (fun v => p (false :: v)) (fun v => q (false :: v)) (fun z hz => h _ (by simp [hz]))
+    have h2 := cnt_mono n (fun v => p (true :: v)) (fun v => q (true :: v)) (fun z hz => h _ (by simp [hz]))
+    omega
+theorem cnt_true : ∀ n, cnt n (fun _ => true) = 2 ^ n
+  | 0 => rfl
+  | n + 1 => by simp only [cnt]; rw [cnt_true n, Nat.pow_succ]; omega
+/-- Silent with every mark. -/
+def inP (M : List (List Bool)) (z : List Bool) : Bool := M.all fun w => !sp w z
+theorem inP_shift (m : Nat) : ∀ (M : List (List Bool)), (∀ w ∈ M, w.length = 2 * m) → ∀ q z, q.length = 2 * m →
+    z.length = 2 * m → inP M q = true → inP M (xorL q z) = inP M z
+  | [], _, _, _, _, _, _ => rfl
+  | w :: M, hM, q, z, hq, hz, h => by
+    have hw := hM w (List.mem_cons_self w M)
+    simp only [inP, List.all_cons, Bool.and_eq_true, Bool.not_eq_true'] at h ⊢
+    have ih := inP_shift m M (fun w' h' => hM w' (List.mem_cons_of_mem w h')) q z hq hz h.2
+    simp only [inP] at ih
+    rw [ih, sp_xor_right m w q z hw hq hz, h.1, Bool.false_xor]
+/-- Each mark at most halves the perpendicular: 2^(2m) ≤ 2^k · |P|. -/
+theorem perp_count (m : Nat) : ∀ (M : List (List Bool)), (∀ w ∈ M, w.length = 2 * m) →
+    2 ^ (2 * m) ≤ 2 ^ M.length * cnt (2 * m) (inP M)
+  | [], _ => by
+    show 2 ^ (2 * m) ≤ 1 * cnt (2 * m) (fun z => ([] : List (List Bool)).all fun w => !sp w z)
+    rw [show (fun z => ([] : List (List Bool)).all fun w => !sp w z) = fun _ => true from rfl, cnt_true]; omega
+  | w :: M, hM => by
+    have hw := hM w (List.mem_cons_self w M)
+    have hM' : ∀ w' ∈ M, w'.length = 2 * m := fun w' h' => hM w' (List.mem_cons_of_mem w h')
+    have ih := perp_count m M hM'
+    have eq' : cnt (2 * m) (inP (w :: M)) = cnt (2 * m) (fun z => inP M z && !sp w z) :=
+      cnt_congr _ _ _ fun z _ => by simp only [inP, List.all_cons]; cases sp w z <;> cases M.all (fun w => !sp w z) <;> rfl
+    have half : cnt (2 * m) (inP M) ≤ 2 * cnt (2 * m) (inP (w :: M)) := by
+      rw [cnt_split _ (inP M) (sp w), eq']
+      by_cases hq : ∃ q, q.length = 2 * m ∧ inP M q = true ∧ sp w q = true
+      · obtain ⟨q, hql, hqP, hqw⟩ := hq
+        have t := cnt_translate (2 * m) q (fun z => inP M z && sp w z) hql
+        simp only at t
+        rw [← t, cnt_congr _ (fun z => inP M (xorL q z) && sp w (xorL q z)) (fun z => inP M z && !sp w z) fun z hz => by
+          show (inP M (xorL q z) && sp w (xorL q z)) = (inP M z && !sp w z)
+          rw [inP_shift m M hM' q z hql hz hqP, sp_xor_right m w q z hw hql hz, hqw]; cases sp w z <;> rfl]
+        omega
+      · rw [cnt_zero _ (fun z => inP M z && sp w z) fun z hz => by
+          show (inP M z && sp w z) = false
+          cases h1 : inP M z <;> cases h2 : sp w z <;> simp
+          exact hq ⟨z, hz, h1, h2⟩]
+        omega
+    show 2 ^ (2 * m) ≤ 2 ^ (M.length + 1) * _
+    rw [Nat.pow_succ]
+    calc 2 ^ (2 * m) ≤ 2 ^ M.length * cnt (2 * m) (inP M) := ih
+      _ ≤ 2 ^ M.length * (2 * cnt (2 * m) (inP (w :: M))) := Nat.mul_le_mul_left _ half
+      _ = 2 ^ M.length * 2 * cnt (2 * m) (inP (w :: M)) := by rw [Nat.mul_assoc]
+/-- Membership in the span of a list. -/
+def spanB (n : Nat) : List (List Bool) → List Bool → Bool
+  | [], z => z == zeros n
+  | w :: M, z => spanB n M z || spanB n M (xorL w z)
+theorem span_count (n : Nat) : ∀ (M : List (List Bool)), (∀ w ∈ M, w.length = n) → cnt n (spanB n M) ≤ 2 ^ M.length
+  | [], _ => by rw [show spanB n [] = fun z => z == zeros n from rfl, cnt_single n _ (by simp [zeros])]; simp
+  | w :: M, hM => by
+    have hw := hM w (List.mem_cons_self w M)
+    have ih := span_count n M (fun w' h' => hM w' (List.mem_cons_of_mem w h'))
+    show cnt n (fun z => spanB n M z || spanB n M (xorL w z)) ≤ 2 ^ (M.length + 1)
+    have t := cnt_translate n w (spanB n M) hw
+    have le := cnt_or_le n (spanB n M) (fun z => spanB n M (xorL w z))
+    rw [t] at le; rw [Nat.pow_succ]; omega
+theorem spanB_zero (n : Nat) : ∀ M, spanB n M (zeros n) = true
+  | [] => by simp [spanB]
+  | w :: M => by simp only [spanB, spanB_zero n M, Bool.true_or]
+theorem spanB_add (n : Nat) : ∀ (M : List (List Bool)), (∀ w ∈ M, w.length = n) → ∀ x y, x.length = n → y.length = n →
+    spanB n M x = true → spanB n M y = true → spanB n M (xorL x y) = true
+  | [], _, x, y, hx, hy, h1, h2 => by
+    simp only [spanB, beq_iff_eq] at h1 h2 ⊢; rw [h1, h2]
+    have := xorL_self (zeros n); simp [zeros] at this ⊢; exact this
+  | w :: M, hM, x, y, hx, hy, h1, h2 => by
+    have hw := hM w (List.mem_cons_self w M)
+    have hM' : ∀ w' ∈ M, w'.length = n := fun w' h' => hM w' (List.mem_cons_of_mem w h')
+    have ih := spanB_add n M hM'
+    have lw : ∀ u, u.length = n → (xorL w u).length = n := fun u hu => by rw [xorL_length w u (by rw [hw, hu]), hw]
+    simp only [spanB, Bool.or_eq_true] at h1 h2 ⊢
+    rcases h1 with a | a <;> rcases h2 with b | b
+    · exact Or.inl (ih x y hx hy a b)
+    · right; have := ih x _ hx (lw y hy) a b
+      rwa [← xorL_assoc x w y (by rw [hx, hw]) (by rw [hw, hy]), xorL_comm x w,
+        xorL_assoc w x y (by rw [hw, hx]) (by rw [hx, hy])] at this
+    · right; have := ih _ y (lw x hx) hy a b
+      rwa [xorL_assoc w x y (by rw [hw, hx]) (by rw [hx, hy])] at this
+    · left; have := ih _ _ (lw x hx) (lw y hy) a b
+      rwa [xorL_swap4 w x w y (by rw [hw, hx]) (by rw [hx, hw]) (by rw [hw, hy]), xorL_self, hw,
+        zeros_xorL' _ n (by rw [xorL_length x y (by rw [hx, hy]), hx])] at this
+theorem spanB_mem (n : Nat) : ∀ (M : List (List Bool)), (∀ w ∈ M, w.length = n) → ∀ w ∈ M, spanB n M w = true
+  | [], _, w, h => by cases h
+  | w' :: M, hM, w, h => by
+    have hw' := hM w' (List.mem_cons_self w' M)
+    simp only [spanB, Bool.or_eq_true]
+    rcases List.mem_cons.mp h with e | e
+    · subst e; right; rw [xorL_self, hw']; exact spanB_zero n M
+    · left; exact spanB_mem n M (fun u hu => hM u (List.mem_cons_of_mem w' hu)) w e
+def sumL (n : Nat) : List (List Bool) → List Bool
+  | [] => zeros n
+  | s :: l => xorL s (sumL n l)
+theorem sumL_length (n : Nat) : ∀ (l : List (List Bool)), (∀ s ∈ l, s.length = n) → (sumL n l).length = n
+  | [], _ => by simp [sumL, zeros]
+  | s :: l, h => by
+    simp only [sumL]
+    have hs := h s (List.mem_cons_self s l)
+    rw [xorL_length _ _ (by rw [hs, sumL_length n l (fun u hu => h u (List.mem_cons_of_mem s hu))]), hs]
+theorem spanB_sum (n : Nat) (M : List (List Bool)) (hM : ∀ w ∈ M, w.length = n) :
+    ∀ l : List (List Bool), (∀ s ∈ l, s ∈ M) → spanB n M (sumL n l) = true
+  | [], _ => spanB_zero n M
+  | s :: l, h => by
+    have hs : s ∈ M := h s (List.mem_cons_self s l)
+    have hl : ∀ u ∈ l, u ∈ M := fun u hu => h u (List.mem_cons_of_mem s hu)
+    exact spanB_add n M hM s _ (hM s hs) (sumL_length n l fun u hu => hM u (hl u hu))
+      (spanB_mem n M hM s hs) (spanB_sum n M hM l hl)
+end OneBit
+
+namespace OneBit
+open RankCount
+theorem sumList_val (m : Nat) : ∀ l : List (Vec (2 * m)), ((space m).sumList l).1 = sumL (2 * m) (l.map Subtype.val)
+  | [] => rfl
+  | a :: l => by
+    show xorL a.1 ((space m).sumList l).1 = xorL a.1 (sumL (2 * m) (l.map Subtype.val))
+    rw [sumList_val m l]
+/-- The lower bound: if no positive pair is silent with every mark, there are at least m marks. -/
+theorem lower_bound (m : Nat) (D : List (Vec (2 * m)))
+    (lag : ∀ a b : Vec (2 * m), (∀ e ∈ D, (space m).B e a = false) → (∀ e ∈ D, (space m).B e b = false) →
+      (space m).B a b = false) : m ≤ D.length := by
+  let M := D.map Subtype.val
+  have hM : ∀ w ∈ M, w.length = 2 * m := fun w hw => by obtain ⟨v, _, rfl⟩ := List.mem_map.mp hw; exact v.2
+  have sub : ∀ z, z.length = 2 * m → inP M z = true → spanB (2 * m) M z = true := by
+    intro z hz hP
+    let v : Vec (2 * m) := ⟨z, hz⟩
+    have vperp : ∀ e ∈ D, (space m).B e v = false := fun e he => by
+      show sp e.1 z = false
+      have := List.all_eq_true.mp hP e.1 (List.mem_map.mpr ⟨e, he, rfl⟩)
+      simpa using this
+    obtain ⟨l', hl', hrad⟩ := (space m).perp_perp_span D v (fun y hy => lag v y vperp hy)
+    have h0 : (space m).add ((space m).sumList l') v = (space m).zero :=
+      (space m).zero_of_perp (space_nondeg m) _ fun x => by rw [(space m).B_symm]; exact hrad x
+    have e := (space m).eq_of_add_zero _ _ h0
+    have hz' : z = sumL (2 * m) (l'.map Subtype.val) := by
+      have := congrArg Subtype.val e; rw [sumList_val] at this; exact this.symm
+    rw [hz']
+    exact spanB_sum (2 * m) M hM _ fun s hs => by
+      obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hs; exact List.mem_map.mpr ⟨u, hl' u hu, rfl⟩
+  have c1 := perp_count m M hM
+  have c2 := cnt_mono (2 * m) (inP M) (spanB (2 * m) M) sub
+  have c3 := span_count (2 * m) M hM
+  have len : M.length = D.length := List.length_map _ _
+  rw [len] at c1 c3
+  have key : 2 ^ (2 * m) ≤ 2 ^ (2 * D.length) := by
+    calc 2 ^ (2 * m) ≤ 2 ^ D.length * cnt (2 * m) (inP M) := c1
+      _ ≤ 2 ^ D.length * 2 ^ D.length := Nat.mul_le_mul_left _ (Nat.le_trans c2 c3)
+      _ = 2 ^ (2 * D.length) := by rw [← Nat.pow_add]; congr 1; omega
+  apply Classical.byContradiction; intro hlt
+  have big : 2 ^ (2 * D.length + 1) ≤ 2 ^ (2 * m) := Nat.pow_le_pow_right (by decide) (by omega)
+  rw [Nat.pow_succ] at big
+  have p := Nat.pos_pow_of_pos (2 * D.length) (show 0 < 2 by decide)
+  omega
+/-- The record's marks: one X position from each coordinate pair. -/
+def xmarks : Nat → List (List Bool)
+  | 0 => []
+  | m + 1 => (true :: false :: zeros (2 * m)) :: (xmarks m).map (fun l => false :: false :: l)
+theorem xmarks_len : ∀ m, ∀ e ∈ xmarks m, e.length = 2 * m
+  | 0, e, h => by cases h
+  | m + 1, e, h => by
+    rcases List.mem_cons.mp h with h | h
+    · rw [h]; simp [zeros]; omega
+    · obtain ⟨l, hl, rfl⟩ := List.mem_map.mp h; simp [xmarks_len m l hl]; omega
+theorem xmarks_count : ∀ m, (xmarks m).length = m
+  | 0 => rfl
+  | m + 1 => by simp [xmarks, xmarks_count m]
+theorem sp_zeros_left (m : Nat) (x : List Bool) (hx : x.length = 2 * m) : sp (zeros (2 * m)) x = false := by
+  rw [sp_symm m _ _ (by simp [zeros]) hx, sp_zeros m x hx]
+theorem xmarks_silent : ∀ m, ∀ e ∈ xmarks m, ∀ e' ∈ xmarks m, sp e e' = false
+  | 0, e, h, _, _ => by cases h
+  | m + 1, e, h, e', h' => by
+    have f0l : (true :: false :: zeros (2 * m)).length = 2 * (m + 1) := by simp [zeros]; omega
+    rcases List.mem_cons.mp h with h | h <;> rcases List.mem_cons.mp h' with h' | h'
+    · subst h; subst h'; exact sp_self (m + 1) _ f0l
+    · subst h; obtain ⟨l, hl, rfl⟩ := List.mem_map.mp h'
+      simp only [sp]; rw [sp_zeros_left m l (xmarks_len m l hl)]; rfl
+    · subst h'; obtain ⟨l, hl, rfl⟩ := List.mem_map.mp h
+      simp only [sp]; rw [sp_zeros m l (xmarks_len m l hl)]; rfl
+    · obtain ⟨l, hl, rfl⟩ := List.mem_map.mp h; obtain ⟨l', hl', rfl⟩ := List.mem_map.mp h'
+      simp only [sp]; rw [xmarks_silent m l hl l' hl']; rfl
+theorem xmarks_lag : ∀ m (a b : List Bool), a.length = 2 * m → b.length = 2 * m →
+    (∀ e ∈ xmarks m, sp e a = false) → (∀ e ∈ xmarks m, sp e b = false) → sp a b = false
+  | 0, a, b, ha, hb, _, _ => by rw [nil_of a ha, nil_of b hb]; rfl
+  | m + 1, a, b, ha, hb, h1, h2 => by
+    obtain ⟨a0, a1, a', rfl, ha'⟩ := two_cons a m ha
+    obtain ⟨b0, b1, b', rfl, hb'⟩ := two_cons b m hb
+    have f0a := h1 _ (List.mem_cons_self _ _)
+    have f0b := h2 _ (List.mem_cons_self _ _)
+    simp only [sp, sp_zeros_left m a' ha', sp_zeros_left m b' hb'] at f0a f0b
+    have ra : ∀ e ∈ xmarks m, sp e a' = false := fun e he => by
+      have := h1 (false :: false :: e) (List.mem_cons_of_mem _ (List.mem_map.mpr ⟨e, he, rfl⟩)); simpa [sp] using this
+    have rb : ∀ e ∈ xmarks m, sp e b' = false := fun e he => by
+      have := h2 (false :: false :: e) (List.mem_cons_of_mem _ (List.mem_map.mpr ⟨e, he, rfl⟩)); simpa [sp] using this
+    simp only [sp]; rw [xmarks_lag m a' b' ha' hb' ra rb]
+    revert f0a f0b; cases a0 <;> cases a1 <;> cases b0 <;> cases b1 <;> simp
+def xmarksV (m : Nat) : List (Vec (2 * m)) := (xmarks m).pmap (fun l h => ⟨l, h⟩) (xmarks_len m)
+/-- The One Bit Witness Theorem. In the 2m-cell space, the m marks detect the order of every positive pair, and every
+    detector that does has at least m marks. -/
+theorem one_bit_witness (m : Nat) :
+    (xmarksV m).length = m ∧
+    (∀ a b : Vec (2 * m), (space m).B a b = true → ∃ x,
+      ¬ ((space m).T a ((space m).T b x) ∈ xmarksV m ↔ (space m).T b ((space m).T a x) ∈ xmarksV m)) ∧
+    (∀ D : List (Vec (2 * m)), (∀ a b, (space m).B a b = true → ∃ x,
+      ¬ ((space m).T a ((space m).T b x) ∈ D ↔ (space m).T b ((space m).T a x) ∈ D)) → m ≤ D.length) := by
+  have memV : ∀ e ∈ xmarksV m, e.1 ∈ xmarks m := fun e he => by
+    obtain ⟨l, hl, rfl⟩ := List.mem_pmap.mp he; exact hl
+  refine ⟨by simp [xmarksV, xmarks_count], fun a b hab => ?_, fun D hD => ?_⟩
+  · apply (space m).detect_works (xmarksV m) (fun e he e' he' => xmarks_silent m _ (memV e he) _ (memV e' he'))
+      (fun a b ha hb => ?_) a b hab
+    apply xmarks_lag m a.1 b.1 a.2 b.2
+    · intro e he; exact ha ⟨e, xmarks_len m e he⟩ (List.mem_pmap.mpr ⟨e, he, rfl⟩)
+    · intro e he; exact hb ⟨e, xmarks_len m e he⟩ (List.mem_pmap.mpr ⟨e, he, rfl⟩)
+  · apply lower_bound m D
+    intro a b ha hb
+    cases hab : (space m).B a b
+    · rfl
+    · obtain ⟨x, hx⟩ := hD a b hab
+      exact absurd ((space m).detect_fails D a b ha hb x) hx
+end OneBit
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -12435,3 +12828,14 @@ end ObeliskChain
 #print axioms ObeliskChain.Directional.U0_count
 #print axioms ObeliskChain.Directional.both_count
 #print axioms ObeliskChain.Directional.U0_beyond
+#print axioms ObeliskChain.Comparison.braid_square
+#print axioms ObeliskChain.Comparison.detect_fails
+#print axioms ObeliskChain.Comparison.detect_works
+#print axioms ObeliskChain.OneBit.sp_nondeg
+#print axioms ObeliskChain.OneBit.space_nondeg
+#print axioms ObeliskChain.OneBit.perp_count
+#print axioms ObeliskChain.OneBit.span_count
+#print axioms ObeliskChain.OneBit.lower_bound
+#print axioms ObeliskChain.OneBit.xmarks_silent
+#print axioms ObeliskChain.OneBit.xmarks_lag
+#print axioms ObeliskChain.OneBit.one_bit_witness
