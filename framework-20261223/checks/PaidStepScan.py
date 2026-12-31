@@ -51,4 +51,10 @@ for n, ed in starts:
 print(len(starts), "starts;", paid, "pairs a, b: 'both' is not what x's turn of a shows,", wrong, "times")
 print(pairs, "pairs of others: 'both' is a sum of readings that use x once", sums, "times; with a constant", sums1, "times, of these in a world of three kinds", small)
 print("readings that use x more than once miss some function of the answers in", short, "starts (up to", most, "sets of answers, so 2 to the", most, "functions)")
-print("as proved" if wrong == sums == short == 0 and sums1 == small else "NOT as proved")
+X = list(itertools.product((0, 1), repeat=3)); bit = lambda f: sum(f(x) << i for i, x in enumerate(X)); lin = [bit(lambda x: 1)] + [bit(lambda x, i=i: x[i]) for i in range(3)]
+sums_of = {0}
+for v in lin: sums_of |= {s ^ v for s in sums_of}
+pq = bit(lambda x: x[0] & x[1]); pr = bit(lambda x: x[0] & x[2])
+one = any(reduce(R, pq) == reduce(R, pr) == 0 for a in sums_of for b in sums_of for R in [basis(lin + [a & b])])
+print("cost: 'p and q' together with 'p and r', by one product and sums:", "possible" if one else "not possible", "(one turn by x shows both)")
+print("as proved" if not one and wrong == sums == short == 0 and sums1 == small else "NOT as proved")
