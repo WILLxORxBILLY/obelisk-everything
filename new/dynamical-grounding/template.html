@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose coordinates move? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f1f1eb;--paper:#fff;--fg:#112f39;--muted:#49616a;--line:#c3d2d0;--light:#d8f1e8;--key:#00665b;--hot:#bc4119;--lit:#ffe1cb;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui;margin:0}main{width:min(1140px,95%);margin:auto;padding:25px 0}header,.row,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{font:600 12px monospace;color:var(--key);letter-spacing:.11em}h1,h2,h3,p{margin:0}h1{font:clamp(30px,5vw,51px) Georgia,serif;letter-spacing:-.03em;margin:18px 0 5px}h2{font:26px Georgia,serif;margin:4px 0}h3{font-size:17px}p,.foot{font-size:15px;color:var(--muted)}.foot{margin:24px 0 15px;padding:16px 0;border-top:1px solid var(--line);font-size:13px}
+button,select{cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--fg);line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;min-height:38px;padding:8px 13px}button:hover,select:hover{border-color:var(--key)}button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid var(--hot)}[aria-pressed=true]{background:var(--key);color:var(--paper);border-color:var(--key)}nav{justify-content:flex-start;margin:22px 0 16px;padding-top:16px;border-top:1px solid var(--line)}nav button{padding:11px 19px}
+[hidden]{display:none!important}article,.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.controls{gap:14px;justify-content:flex-start;align-items:end}.controls label{flex:1;min-width:150px;display:grid;gap:4px}label,small,.stat span{font:600 12px/1.55 monospace;letter-spacing:.03em;color:var(--muted);text-transform:uppercase}select{width:100%;min-width:0}small{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px auto}article svg{display:block;max-width:100%;width:100%;height:clamp(228px,25vw,308px);touch-action:none;cursor:grab}svg text{font:600 15px monospace;fill:var(--fg);pointer-events:none}svg line,svg circle{pointer-events:none}svg:active{cursor:grabbing}.tag{border-radius:9px;background:var(--light);color:var(--key);padding:5px 9px;font:600 13px monospace}.stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:12px 0 0;border-top:1px solid var(--line)}.stat b{display:block;font:600 22px/1.5 monospace}.stat span{display:block;letter-spacing:0}.accent{color:var(--hot)}.callout{padding:13px 16px;border-radius:10px;background:var(--light);color:var(--key);margin:10px auto 0;font-size:15px}.tiny{font-size:13px}#masks{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}#masks button{padding:7px 10px;flex:1;min-width:36px}#legend{margin:8px 0 1px}#ports{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:17px}#ports button{padding:2px;min-width:0;font:600 14px monospace}#ports button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}strong{color:var(--fg)}.code{font:600 clamp(24px,4.6vw,40px) monospace;letter-spacing:.1em;margin:20px 0}.ribbon{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.ribbon button{flex-grow:1}#facts{display:grid;grid-template-columns:repeat(3,1fr);margin:13px 0;gap:8px}#facts button{min-width:0;padding:15px 3px}#facts b{display:block;margin:8px 0;font:600 20px monospace}#readout{margin:18px 0}#sample{margin-top:14px}#residual .controls{align-items:center}#rotation{accent-color:var(--key);max-width:33vw}#other svg{height:240px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.controls{gap:7px}.controls label{min-width:175px}.box,article{padding:12px}button,select,nav button{padding:7px 8px;font-size:13px}.stat b{font-size:18px}.stat span{font-size:11px}.stats{gap:6px}#facts{grid-template-columns:1fr}#facts b{display:inline;margin-left:11px}#facts button{padding:9px 3px}nav{gap:5px}main{padding-top:17px}.tag{font-size:11px}#ports{gap:3px}}
+@media(prefers-color-scheme:dark){body{--bg:#0c2229;--paper:#16333b;--fg:#f3f5ea;--muted:#bad1d4;--light:#17453f;--key:#82e7cf;--line:#48646a;--lit:#603720;--hot:#ffad79}}
+#launch{min-width:0;max-width:100%}#trace{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px 0}.bin{padding:9px 2px;text-align:center;font:600 13px/1.8 monospace;border-radius:8px;background:var(--light)}.bin.break{color:var(--hot);background:var(--lit)}.readouts{display:grid;grid-template-columns:auto 1fr;gap:6px}.readouts b{font-family:monospace}#choices{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}#choices b{font:600 14px monospace;padding:9px;background:var(--bg);border-radius:8px;text-align:center}#choices b.on{color:var(--key);background:var(--light);outline:1px solid var(--key)}#explain{margin-top:15px}article svg.flat{height:130px;cursor:auto}.timeline{background:var(--bg);padding:9px;font:600 16px/1.7 monospace;border-radius:9px;overflow-wrap:anywhere;margin-top:13px}.timeline b{color:var(--hot)}.key{color:var(--key)}#models .stat b{font-size:19px}#leanLab article{overflow:hidden}#fog{display:block;margin:8px 0}.tag{max-width:100%}
+@media(max-width:750px){#choices{grid-template-columns:repeat(5,1fr)}#trace{grid-template-columns:repeat(4,1fr)}.bin{font-size:11px}.controls label{min-width:min(100%,190px)}}
+</style>
+<main>
+<header><div>OBELISK &nbsp; / &nbsp; RESPONSE ATLAS</div><div>01 – 04 &nbsp; · &nbsp; INVERSE PROBLEM</div></header>
+<h1>Whose coordinates move?</h1><p>A repeated reading can identify a state while leaving the instrument’s location undecided.</p>
+<nav aria-label="Experiments"><button data-tab="fold">01 &nbsp; PairFold</button><button data-tab="path">02 &nbsp; Locate a path</button><button data-tab="net">03 &nbsp; Site law</button><button data-tab="metric">04 &nbsp; Ellis boxes</button></nav>
+<section id="fold">
+<div class="box"><div class="row controls"><label>Replayed preparation<select id="launch"></select></label><label>Acquisition<select id="extend"><option value="0">Ten scheduled differences</option><option value="1">Add six readings at ticks 5 and 6</option></select></label><button id="extra">Take one more reading</button></div>
+<div class="grid" id="install"></div>
+<div id="trace"></div><p class="tiny">Each cell shows tick and tap, then both exact differences per unit input. Amber marks a disagreement. The displayed launch is one of ten calibration runs.</p>
+<div class="callout" id="verdict" aria-live="polite"></div></div>
+<div class="box" id="explain"><small>Experiment design</small><h2 id="remaining"></h2>
+<p>The 32 triples below admit invertible calibration. Try a previously unmeasured cut. Each triple locates the three fixed taps A, B and C.</p><div id="choices"></div>
+<p id="strategy"></p></div>
+</section>
+<section id="path" hidden><div class="box"><h2>What can one rooted sensor recover?</h2><p>Ten inputs are now known elementary pairs. Flip only the far ends of the path and see when the response changes.</p>
+<div class="row controls" style="margin-top:12px"><label>Stationary tap<select id="root"></select></label><label>Unit square<select id="address"></select></label></div></div><div id="chains" class="grid"></div><div id="gauge" class="callout" aria-live="polite"></div>
+<div class="box" style="margin-top:14px"><small>Grounded endpoint &nbsp; · &nbsp; growing paths</small><h2>Ticks versus preparations</h2><label>Cut vertices<select id="m"></select></label><div id="prices" class="stats"></div><p>Fixed panels determine every path labelling with the root already known. Long records let a single first arrival identify the unordered distances to two different inputs.</p></div></section>
+<section id="net" hidden><div class="box"><div class="row controls"><label>Realizations<select id="pair"><option>12 vs 10 · five pins</option><option>12 vs 20 · four shared</option></select></label><label>Law<select id="rule"><option>Sum at the actual sites</option><option>Common machine wires</option></select></label><label>Input mask<select id="probe"></select></label><label>Tick<select id="tick"></select></label></div></div><div id="models" class="grid"></div>
+<div class="row"><p>Drag either view or use arrow keys. Orange marks the state’s nonzero coefficients in that frame.</p><button id="reset">Reset view</button></div>
+<div class="callout" id="why" aria-live="polite"></div><div class="box" style="margin-top:14px"><small>The two-pulse certificate</small><h2>Pin 0 and pin 3 in the declared site law</h2><div class="stats" id="counts"></div><p>These counts start with five actual pins. A single input still has at least 32 survivors even after all future ticks. The four-site comparison above uses the same five value probes but only four shared elementary sites.</p></div>
+</section>
+<section id="metric" hidden><div class="box"><small>Area × gap &nbsp; / &nbsp; corrected run 66</small><h2>What holds a box straight?</h2><p>Compare one flat right-angled net and a flat net whose first two spatial directions lean. Points below are coordinate drawings of the supplied metric.</p><div class="row controls" style="margin-top:10px"><label>Lean<select id="slant"><option>0.05</option><option selected>0.20</option></select></label><label>Wave direction<select id="wave"><option>Along z</option><option>Along x</option><option selected>Across x + y</option><option>Across x − y</option><option>Corner x + y + z</option><option>Corner x − y + z</option></select></label></div></div><div class="grid" id="leanLab"></div><p>Drag to rotate. The signed lag is the negative of the program’s speed offset coefficient. A negative lag indicates faster propagation than the long-wave reference for this sample. Equal branches display once.</p><div class="callout">The box law admits lean. The right-angle dispersion formula is conditional. The numerical mode tests use K = 0.2 and the upright squared tick length −1/3.</div></section>
+<div class="foot">All numbers are replayed locally. PairFold uses rational masses. The site update uses binary sums. The wave calculation is numerical.</div></main>
+<script>
+const data=__DATA__, $=k=>document.getElementById(k),all=k=>[...document.querySelectorAll(k)];
+const stat=(a,b,l=false)=>'<div class="stat"><span>'+a+'</span><b class="'+(l?'accent':'')+'">'+b+'</b></div>';
+function select(id,n,f,v){$(id).innerHTML=Array.from({length:n},(_,i)=>'<option value="'+i+'">'+f(i)+'</option>').join('');$(id).value=v}
+let follow=false,yaw=.62,tilt=.41;
+const pairNames=['01','02','03','04','12','13','14','23','24','34'];
+function card(name,tag,details,flat=false){return '<article><div class="row"><h3>'+name+'</h3><span class="tag">'+tag+'</span></div><svg '+(flat?'class="flat" viewBox="0 0 410 110"':'viewBox="0 0 380 300" tabindex="0"')+' role="img" aria-label="'+name+'"></svg>'+details+'</article>'}
+function line(a,b,k,w=3){return '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="var(--'+k+')" stroke-width="'+w+'"/>'}
+function node(x,y,n,on,lit=false){return '<g transform="translate('+x+','+y+')"><circle r="19" fill="var(--'+(lit?'lit':on?'light':'paper')+')" stroke="var(--'+(lit?'hot':on?'key':'muted')+')" stroke-width="2.2"/><text text-anchor="middle" y="5">'+n+'</text></g>'}
+function chain(s,order,taps,lit=[]){let a='';for(let k=0;k<4;k++)a+=line({x:41+82*k,y:48},{x:123+82*k,y:48},'line',4);order.forEach((u,i)=>{let j=taps.indexOf(u),x=41+82*i;a+=node(x,48,u,j>=0,lit.includes(u));if(j>=0)a+='<text text-anchor="middle" y="94" x="'+x+'">'+('ABC'[j])+'</text>'});s.innerHTML=a}
+function calibration(){
+ let j=+$('launch').value, n=+$('extend').value?16:10,p=data.six.positive[j],labels=data.six.P.concat([[5,0],[5,1],[5,2],[6,0],[6,1],[6,2]]);
+ let col=data.six.mix.map((r,i)=>r[j]==='0'?'':r[j]+' × '+pairNames[i]).filter(Boolean).join(' + ').replaceAll('+ -','− ');
+ $('install').innerHTML=card('Reference','012','<p>Input &nbsp; '+pairNames[j]+'</p>',true)+card('Alternative','013','<p>Input &nbsp; '+col+'</p>',true);
+ all('#install svg').forEach((s,i)=>chain(s,[0,1,2,3,4],[0,1,2+i]));
+ $('trace').innerHTML=labels.slice(0,n).map(([t,i],k)=>'<div class="bin '+(p[0][k]!==p[1][k]?'break':'')+'">'+t+' · '+'ABC'[i]+'<br>'+p[0][k]+'<br>'+p[1][k]+'</div>').join('');
+ $('verdict').textContent=n===10?'The ten scheduled answers agree on every calibration input. A different third tap and a mixed preparation conceal one another.':p[0].slice(10).some((v,k)=>v!==p[1][k+10])?'The new observations separate these two installations on this launch.':'This launch stays tied through tick six. Try input 01.';
+ $('extra').textContent=follow?'Remove extra reading':'Take one more reading';
+ $('remaining').textContent=(follow?2:32)+' viable placements from the calibration study';
+ $('choices').innerHTML=data.placements.map(([m,y])=>'<b title="Predicted gap '+y+'" class="'+(!follow||y==='15/256'?'on':'')+'">'+m+'</b>').join('');
+ $('strategy').textContent=follow?'On preparation 02 at tick 4, tap C gives 15/256. Only 012 and its reflection 432 survive. The alternative 013 gives 1/64.':'This study uses the original ten readings on each of ten preparations, independently of the timeline above. The button adds one scalar from preparation 02 at tick 4 on tap C.';
+}
+function path(){
+ let c=+$('root').value,j=+$('address').value;
+ let r=data.inverse.roots.map(g=>g[c].map(v=>v[j])),a=[...pairNames[j]].map(Number);
+ $('chains').innerHTML=r.map((v,i)=>card(i?'Far ends swapped':'Reference path','Tap at '+c,'<small>Ticks 1 – 7 &nbsp; / &nbsp; scaled by 4ᵗ</small><div class="timeline">'+v.map((x,k)=>x!==r[1-i][k]?'<b>'+x+'</b>':x).join(' · ')+'</div>',true)).join('');
+ all('#chains svg').forEach((s,i)=>chain(s,i?[4,1,2,3,0]:[0,1,2,3,4],[c],a));
+ $('gauge').textContent=c===2?'The center sees identical data for all ten pairs forever. Each outer shell can be flipped independently.':r[0].join()===r[1].join()?'No difference on this selected pair through tick seven. A full pair panel distinguishes the paths.':'The selected pair separates the paths. The earliest difference occurs at tick '+(1+r[0].findIndex((x,k)=>x!==r[1][k]))+'.';
+ let P=data.inverse.panels[+$('m').value];$('prices').innerHTML=P.map(([t,L])=>stat(t+' ticks',L.length+' probes')+'').join('');
+}
+__ROTATE__
+const vert=[0,1,2,3,4,5,6,7],edgeList=data.graph.worlds[2].edges;
+function solid(s,order,f,edges,active,lean=0){
+ const p=order.map((u,j)=>{let x=u&1?1:-1,z=u&2?1:-1,y=u&4?1:-1;x+=lean*z;z*=Math.sqrt(1-lean*lean);
+ let a=x*Math.cos(yaw)+z*Math.sin(yaw),b=z*Math.cos(yaw)-x*Math.sin(yaw),d=b*Math.cos(tilt)+y*Math.sin(tilt),k=65/(1-d*.05);
+ return {x:190+k*a,y:150+k*(y*Math.cos(tilt)-b*Math.sin(tilt)),z:d,i:j}});
+ let out=edges.map(([a,b])=>line(p[a],p[b],(order[a]^order[b])===1&&lean>0?'hot':'muted',2.6)).join('');
+ for(let h of [...p].sort((a,b)=>a.z-b.z))out+=node(h.x,h.y,f[h.i],true,!!(active>>h.i&1));s.innerHTML=out;
+}
+function coord(g,x){for(let a=0;a<256;a++)if(g.f.reduce((u,c,j)=>u^((a>>j&1)?c:0),0)===x)return a}
+function network(){
+ const b=2*$('pair').selectedIndex,m=$('rule').selectedIndex,t=+$('tick').value,k=+$('probe').value;
+ const g=data.graph.worlds.slice(b,b+2),r=g.map((_,j)=>g[m?0:j].paths[k][t]);
+ $('models').innerHTML=g.map((v,i)=>card(i?'Alternative':'Cube',v.edges.length+' edges','<div class="stats">'+stat('Bank value',r[i][0])+stat('Fixed reads',r[i][1].toString(2).padStart(5,'0'),true)+'</div>')).join('');
+ const redraw=()=>all('#models svg').forEach((s,i)=>solid(s,b?vert:[5,1,0,2,6,3,7,4],g[i].f,g[i].edges,coord(g[i],r[i][0])));
+ all('#models svg').forEach(s=>rotate(s,redraw));redraw();
+ $('why').textContent=m?'The same physical input wires drive both updates. Changing only the elementary assignment leaves every value equal.':b?'Each update uses its own eight selected factors. Both global maps agree on all states for all time.':r[0][1]!==r[1][1]?'At this tick the fixed pin readings separate the two frames.':'The current pin readings agree. Pulse 8 separates the two at tick one.';
+ $('counts').innerHTML=stat('Initially',7632)+stat('After tick 1',8)+stat('After tick 2',1,true);
+}
+function wave(){
+ const i=$('slant').selectedIndex+1,k=$('wave').selectedIndex,v=[0,i],sl=[0,.05,.2];
+ $('leanLab').innerHTML=v.map(j=>card(j?'Leaning':'Right angles','Lean '+sl[j],'<small>Lag coefficients</small><div class="timeline">'+data.waves[j*6+k].map(a=>(-a).toFixed(6)).join(' &nbsp; ')+'</div>')).join('');
+ const redraw=()=>all('#leanLab svg').forEach((s,h)=>solid(s,vert,vert,edgeList,0,sl[v[h]]));all('#leanLab svg').forEach(s=>rotate(s,redraw));redraw();
+}
+select('launch',10,i=>'Input '+pairNames[i],0);select('address',10,i=>pairNames[i],0);select('root',5,i=>i+(i===2?' · center':''),2);select('m',4,i=>i+3,2);select('tick',5,i=>i,1);select('probe',31,i=>i+1,7);
+$('extra').onclick=()=>{follow=!follow;calibration()};
+const pages={fold:calibration,path,net:network,metric:wave};
+all('nav button').forEach(e=>e.onclick=()=>{all('section').forEach(s=>s.hidden=s.id!==e.dataset.tab);all('nav button').forEach(t=>t.setAttribute('aria-pressed',t===e));pages[e.dataset.tab]()});
+all('select').forEach(e=>e.onchange=()=>pages[e.closest('section').id]());
+$('reset').onclick=()=>{yaw=.62;tilt=.41;network()};all('nav button')[0].click();
+</script></html>

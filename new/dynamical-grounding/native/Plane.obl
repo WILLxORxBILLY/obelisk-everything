@@ -1,0 +1,12 @@
+model Test {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = produce(a,b)
+case inputsX = [a,b,c]
+case firstF = [other(other(turn(a,a),a),other(turn(b,a),a)),other(other(turn(a,b),b),other(turn(b,b),b)),other(other(turn(a,c),c),other(turn(b,c),c))]
+case secondG = [other(other(turn(c,a),a),other(turn(b,a),a)),other(other(turn(c,b),b),other(turn(b,b),b)),other(other(turn(c,c),c),other(turn(b,c),c))]
+read f = compare(a,firstF)
+read g = compare(a,secondG)
+prove force([0,0,0],0,other(f,[1,0,1]),0)
+prove force([0,0,0],0,other(g,[0,1,1]),0)

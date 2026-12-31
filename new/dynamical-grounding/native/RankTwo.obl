@@ -1,0 +1,20 @@
+# Toggle the independent a channel in either frame. The generated member g can replace a.
+model Smallest {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+g = produce(a,b)
+u = produce(g,b)
+case bank = [a,b,g,u]
+read aLine = compare(a,bank)
+read bLine = compare(b,bank)
+read gLine = compare(g,bank)
+prove force([0,0,0,0],0,other(aLine,[0,1,1,0]),0)
+prove force([0,0,0,0],0,other(bLine,[1,0,1,1]),0)
+prove force([0,0,0,0],0,other(gLine,[1,1,0,1]),0)
+case before = [other(a,a),a,b,g]
+case after = [a,other(a,a),g,b]
+read jump = other(compare(b,before),compare(b,after))
+read same = other(compare(a,before),compare(a,after))
+prove force([0,0,0,0],0,other(jump,[1,1,1,1]),0)
+prove force([0,0,0,0],0,same,0)

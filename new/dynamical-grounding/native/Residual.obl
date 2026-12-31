@@ -1,0 +1,60 @@
+model Test {
+ port [p0,p1,p2,p3,p4,u0,u1,u2,u3,v0,v1,v2,v3,w0,w1,w2,w3]
+ compare = [[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,0,0,1,1,1,1,1,1,1,1,0,0,0,0],[0,1,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1],[0,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0],[0,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0],[0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0],[0,1,1,0,0,1,1,0,0,1,1,1,1,0,0,1,1],[0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1],[0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1],[0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1],[0,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1],[0,0,0,0,1,0,0,0,1,1,1,1,1,0,1,0,0],[0,0,0,0,1,0,0,0,1,1,1,1,1,0,1,0,0]]
+}
+case ext0 = [u0,v0,w0]
+read boundary0p0 = compare(p0,ext0)
+read boundary0p1 = compare(p1,ext0)
+read boundary0p2 = compare(p2,ext0)
+read boundary0p3 = compare(p3,ext0)
+read boundary0p4 = compare(p4,ext0)
+case two0 = [v0,w0]
+read links0 = compare(u0,two0)
+case ext1 = [u1,v1,w1]
+read boundary1p0 = compare(p0,ext1)
+read boundary1p1 = compare(p1,ext1)
+read boundary1p2 = compare(p2,ext1)
+read boundary1p3 = compare(p3,ext1)
+read boundary1p4 = compare(p4,ext1)
+case two1 = [v1,w1]
+read links1 = compare(u1,two1)
+case ext2 = [u2,v2,w2]
+read boundary2p0 = compare(p0,ext2)
+read boundary2p1 = compare(p1,ext2)
+read boundary2p2 = compare(p2,ext2)
+read boundary2p3 = compare(p3,ext2)
+read boundary2p4 = compare(p4,ext2)
+case two2 = [v2,w2]
+read links2 = compare(u2,two2)
+case ext3 = [u3,v3,w3]
+read boundary3p0 = compare(p0,ext3)
+read boundary3p1 = compare(p1,ext3)
+read boundary3p2 = compare(p2,ext3)
+read boundary3p3 = compare(p3,ext3)
+read boundary3p4 = compare(p4,ext3)
+case two3 = [v3,w3]
+read links3 = compare(u3,two3)
+prove force([0,0,0],0,other(boundary0p0,[0,0,0]),0)
+prove force([0,0,0],0,other(boundary0p1,[1,1,0]),0)
+prove force([0,0,0],0,other(boundary0p2,[1,0,0]),0)
+prove force([0,0,0],0,other(boundary0p3,[0,1,0]),0)
+prove force([0,0,0],0,other(boundary0p4,[0,0,1]),0)
+prove force([0,0],0,other(links0,[0,0]),0)
+prove force([0,0,0],0,other(boundary1p0,[0,0,0]),0)
+prove force([0,0,0],0,other(boundary1p1,[1,1,0]),0)
+prove force([0,0,0],0,other(boundary1p2,[1,0,0]),0)
+prove force([0,0,0],0,other(boundary1p3,[0,1,0]),0)
+prove force([0,0,0],0,other(boundary1p4,[0,0,1]),0)
+prove force([0,0],0,other(links1,[0,1]),0)
+prove force([0,0,0],0,other(boundary2p0,[0,0,0]),0)
+prove force([0,0,0],0,other(boundary2p1,[1,1,0]),0)
+prove force([0,0,0],0,other(boundary2p2,[1,0,0]),0)
+prove force([0,0,0],0,other(boundary2p3,[0,1,0]),0)
+prove force([0,0,0],0,other(boundary2p4,[0,0,1]),0)
+prove force([0,0],0,other(links2,[1,0]),0)
+prove force([0,0,0],0,other(boundary3p0,[0,0,0]),0)
+prove force([0,0,0],0,other(boundary3p1,[1,1,0]),0)
+prove force([0,0,0],0,other(boundary3p2,[1,0,0]),0)
+prove force([0,0,0],0,other(boundary3p3,[0,1,0]),0)
+prove force([0,0,0],0,other(boundary3p4,[0,0,1]),0)
+prove force([0,0],0,other(links3,[1,1]),0)
