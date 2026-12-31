@@ -57,10 +57,29 @@ Raw certify exit 2 missing StandardComplexity bed856d62c4b85333f520aa956f3f74ac0
 'Cert_Mix.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
 'Cert_Mix.j_10_covers_refuted' depends on axioms: [propext, Classical.choice]
 Copy without unused import, exit 0 b6ff93b33a804ac817b3b36d11b4bea4f2ccd5ed27cacb3ad4cab1d0447abb15
+Erase.obl e1d4109547d41ba9a4272c700e066755ba781e57fc8b28c25a873b7e3e4c88b4
+0 covers proved {'attained_classes': 4, 'status': 'determined'}
+1 covers proved {'attained_classes': 8, 'status': 'determined'}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 1, 'status': 'forced', 'value': False}
+4 covers refuted {'answers': [0, 1], 'collision': [6, 7], 'shared_record': 3, 'status': 'collision', 'supplement_labels': 2}
+5 covers refuted {'answers': [0, 1], 'collision': [1, 7], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+6 positive judgments and 6 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 02c14c3a20a50623705003829c00a4a0d858876009b96d701615b695b39a1fa0
+'Cert_Erase.j_0_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Erase.j_1_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Erase.j_2_force_checked' depends on axioms: [propext]
+'Cert_Erase.j_3_force_checked' depends on axioms: [propext]
+'Cert_Erase.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Erase.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 bc7623ba4d23ac9eb2f7d012254f3fb6cef89cd7705ed1f643a9e91f3c1a236e
 Exchange 7 columns agree
 Mix 9 columns agree
+Erase 7 columns agree
 Two-slot squared differences, all tag bases and both relative signs passed
 Verified 4382 raw rows, phase assignment, 4096 advances and signed comparisons.
+512 rebuilt Lucas profiles, 255 monomial erasures with both replies, 256 schedule budgets
+No correction on j=3 gives acceptance 5/8 on the old ray
 Affine rank 264, difference order 265, all 8 translates and 4096 reversible G writes passed
 Any 126736 offsets for 130816 unordered pairs [(1, 122880), (2, 3840), (16, 16)]
 Opposite F 63476 offsets for 65536 unordered pairs [(1, 61528), (2, 1940), (16, 8)]

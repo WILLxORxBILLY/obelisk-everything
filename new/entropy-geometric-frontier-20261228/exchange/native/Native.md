@@ -60,6 +60,32 @@ Positivity forces each contributing accepted row to restrict to a constant on al
 
 For the matched orbit $n=512,r=264$, the best scale is **$2^{-255}$**. This prices a single terminal test under a fixed Clifford contract. Separate signed readings can reconstruct the score. With coherent access to the nonlinear reverse installation of Report 24 on both copies, one can instead unload, clear the duplicate window by XOR, and test all plus on nine bits at scale one. Nine single-wire Hadamards are necessary even with arbitrary intervening permutations by the same support bound on the pulled-back accepted row. The inverse installation needs its enables and clean workspace. Its coherent availability does not follow from the profile calculation. The scale theorem makes no claim for adaptive non-Clifford controls.
 
+## 6. The exact adaptive price on the actual orbit
+
+Allow finite sequences of Clifford gates, fresh stabilizer ancillas, destructive Pauli readouts and classical control. Count how many **complete schedules** the replies can select. A schedule specifies the gates and measurements along the entire run. Arbitrary terminal acceptance rules on the transcript are free here. For an integer $B\ge0$, at most $2^B$ schedules, and an effect required to be exactly proportional to the old-ray projection **on the entire prepared span**, the sharp scale is
+
+$$
+ \boxed{\eta_{\max}(B)=\min(1,2^{B-255}).}
+$$
+
+**Necessity.** Freeze a schedule. Defer each fixed Pauli readout by Clifford conjugation and a computational copy into a fresh record wire, undoing the conjugation for a nondestructive readout. Model discarded wires by keeping them untouched and resets by swapping with blanks. At the terminal measurement accept exactly the records which would select this schedule and pass the test. This fixed circuit gives precisely that positive summand of the original effect. Each summand restricts to a multiple of the target ray by positivity. Section 5 bounds each multiple by $2^{-255}$. Summing proves the claim. Independent external randomization cannot increase the bound, by conditioning on the seed and using the same positivity argument.
+
+**Construction.** The matched diagonal can be straightened by binary affine coordinates. Write $U$ for the verified cycle step and $N=U+I$. The 265 vectors $N^j x_0$ for $0\le j\le264$ are independent by the nilpotence order. In this basis $x_i=(I+N)^i x_0$ has coordinates
+
+$$
+ a_j(i)=\binom ij\bmod2=\prod_{b:\,j_b=1}i_b,
+$$
+
+since $(1+z)^i=\prod_{b:i_b=1}(1+z^{2^b})$ in characteristic two. The zero index is constant. The nine powers of two give the phase bits. Each of the other 255 indices factors as $a_j=a_l a_{j-l}$ for its least set bit $l$. This basis comes from the orbit, independently of whether the raw chronological window directly computes the installation.
+
+Work downwards in $j$, skipping the powers of two. Measure wire $j$ in X. Outcome $t\in\{0,1\}$ multiplies every slot by $2^{-1/2}(-1)^{t a_j}$. The still-live factors give a Clifford correction, CZ on $l,j-l$ exactly when $t=1$. It cancels the sign on every slot. The remaining nine phase bits keep distinct inputs orthogonal throughout, so every corrected outcome is fair for **all** amplitudes, including external tags. With $b=\min(B,255)$ adapt the first $b$ erasures. For the remaining erasures accept only plus and use no correction. Finally require plus on all nine phase bits. Each surviving erasure record contributes exactly $2^{-255}|\Omega\rangle\langle\Omega|$ and there are $2^b$ such records. The spectator tag is unrestricted. These contractions implement the test effect. They do not return the input intact.
+
+**Any binary linear cycle of length $2^k$, $k\ge1$.** For a single orbit of linear rank $r+1$, $N^{2^k}x_0=0$ and $N^{2^{k-1}}x_0\ne0$ by exact period. Its cyclic basis runs from zero through $r$, with $2^{k-1}\le r<2^k$. The constant coordinate leaves affine dimension $r$. All $k$ power-of-two indices occur. The same deletion order therefore proves $\eta_{\max}(B)=\min(1,2^{B-(r-k)})$ with $r-k$ correction bits at scale one. This includes 501 bits for a rank-511 orbit at period 512.
+
+**Information and control.** At scale one the old input passes with certainty. Each schedule then has probability at most $2^{-255}$, hence both transcript and schedule have at least 255 bits of Shannon entropy, conditional on any independent seed up to null events. The construction attains it. One rolling reply bit suffices for correction with a supplied program and free disposal. Closed replay retaining all realized schedule distinctions needs at least $2^{255}$ distinguishable records on this input. A coherent simulation replacing readout by coherent control of CZ would use a non-Clifford gate and falls outside this pricing. The bound does not price private memory at one instant or decree a clock or a reset.
+
+[Erase.obl](Erase.obl) checks the supplied sign-correction table. The exact replay rebuilds every loaded profile and checks both replies on every erasure. Omitting only the correction at $j=3$ gives acceptance $5/8$ on the old ray. The minus arm then has residual sign $(-1)^{i_0i_1}$ of mean $1/2$, hence conditional success $1/4$. Neither the X measurement probabilities nor classical feedback access is conferred by this check.
+
 ## Replay
 
-Run `bash verify.sh` for exact packet checks and `bash verify.sh --full` with the study's prepared native WORKDIR and Lean on PATH. Twenty judgments pass the primary and independent evaluators, with twenty single-judgment reversals rejected by the primary. Raw certification encounters the historical missing StandardComplexity module. The script removes that unused import from temporary copies, checks Lean and audits dependencies. The general proofs above are mathematical arguments. The certificates cover the finite .obl judgments.
+Run `bash verify.sh` for exact packet checks and `bash verify.sh --full` with the study's prepared native WORKDIR and Lean on PATH. Twenty-six judgments pass the primary and independent evaluators, with twenty-six single-judgment reversals rejected by the primary. Raw certification encounters the historical missing StandardComplexity module. The script removes that unused import from temporary copies, checks Lean and audits dependencies. The general proofs above are mathematical arguments. The certificates cover the finite .obl judgments.

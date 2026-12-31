@@ -12,7 +12,7 @@ assert hashlib.sha256(src.read_bytes()).hexdigest()=='4077049ee26c4ab6518b54cbb8
 p=runpy.run_path(str(src))
 B,act,R,d,e,f,g=[p[k] for k in ('B','act','R')]+[p['D'][0],p['E'][0],p['f'],p['g']]
 C=p['past']['m0']
-samples=('Exchange','Mix')
+samples=('Exchange','Mix','Erase')
 
 def projected(native):
     tabs={name:{} for name in samples}
@@ -37,6 +37,11 @@ def projected(native):
             assert outputs==[2+2*contrast,2-2*contrast]
         write('Mix',lefttag=a,righttag=b,shift=a^b,phase=s,plain=classify(plain),
               paired=classify(paired),tagplus=classify(plus),tagminus=classify(minus),forgotten=classify(lost))
+    for a,b,t in product(range(2),repeat=3):
+        bit=a*b
+        kick=int((-1)**(t*bit)<0)
+        correction=t*int(a==b==1)
+        write('Erase',lo=a,rest=b,factor=bit,reply=t,kick=kick,correction=correction,final=kick^correction)
     if native:
         for name,cols in tabs.items():
             assert cols=={k:v for k,v in native[name].items()if isinstance(v,list)}
@@ -53,6 +58,31 @@ def rank(words):
     return len(bank)
 
 def diag(x):return x^(x<<R)
+
+def adaptive(H,columns):
+    # Basis of N^j x0 in the supplied physical coordinates, including the constant.
+    assert len(columns)==rank(columns)==265
+    powers=[1<<j for j in range(9)]
+    order=[j for j in range(264,0,-1) if j not in powers]
+    assert len(order)==255
+    for i,x in enumerate(H):
+        # Lucas coordinates. Rebuild each original profile by forward expansion.
+        a=[int(i&j==j) for j in range(265)]
+        assert p['past']['sum2'](v for t,v in zip(a,columns)if t)==x
+        assert sum(t*a[t]for t in powers)==i
+        for j in order:
+            low=j&-j
+            assert 0<low<j and 0<j-low<j
+            for answer in (0,1):
+                assert answer*a[j] == answer*a[low]*a[j-low]
+    # Erasing j=3 with the correction missing incurs an exact false rejection.
+    overlap=Q(sum((-1)**int(i&3==3) for i in range(512)),512)
+    assert overlap==Q(1,2) and (1+overlap**2)/2==Q(5,8)
+    for b in range(256):
+        assert 2**b*Q(512,2**264)==Q(1,2**(255-b))
+    print('512 rebuilt Lucas profiles, 255 monomial erasures with both replies, 256 schedule budgets')
+    print('No correction on j=3 gives acceptance 5/8 on the old ray')
+
 def replay(native=None):
     projected(native)
     X,F,W=p['past']['loadraw']()
@@ -68,11 +98,13 @@ def replay(native=None):
             r=p['receipt']([g])
             assert act(r,s)==s^G[i]*d and act(r[::-1],s^G[i]*d)==s
     assert rank(H)==265 and rank(x^H[0]for x in H)==264
-    chain=H[:]
+    chain=H[:];columns=[]
     for k in range(265):
         assert any(chain)
+        columns.append(chain[0])
         chain=[x^y for x,y in zip(chain,chain[1:]+chain[:1])]
     assert not any(chain)
+    adaptive(H,columns)
     print('Affine rank 264, difference order 265, all 8 translates and 4096 reversible G writes passed')
     # Decompose the signed probe into offset contractions, including diagonal terms.
     allh=Counter()

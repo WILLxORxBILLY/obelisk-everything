@@ -1,0 +1,15 @@
+# Supplied X reply bit and CZ sign table. The phase kick is their product.
+model Erase { case 8 }
+read lo = [0,0,0,0,1,1,1,1]
+read rest = [0,0,1,1,0,0,1,1]
+read factor = [0,0,0,0,0,0,1,1]
+read reply = [0,1,0,1,0,1,0,1]
+read kick = [0,0,0,0,0,0,0,1]
+read correction = [0,0,0,0,0,0,0,1]
+read final = other(kick,correction)
+prove covers([lo,rest],factor)
+prove covers([lo,rest,reply],correction)
+prove force(reply,0,final,0)
+prove force(reply,1,final,0)
+refute covers([lo,rest],kick)
+refute covers(reply,kick)
