@@ -80,3 +80,11 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 11 · Five steps and an unbounded clock
 
 [Report 11](11/REPORT-11.md) proves **five is the sharp step count for unbounded minimum orders**. The exact odd-order family lies in a decidable sector whose infinitely many corners rule out fixed real polynomial tests on eleven residual menus. Every requested pair cell can stay at least one sixth while required orders grow. All nineteen residual menus have a period-twelve decision on bounded magnitudes, and a forced zero budget restores a sharp twelve even at arbitrary amplitudes. General decision remains open. [Counting](11/COUNTING.md) · [Cutoffs](11/CUTOFF.md) · [Exact memory](11/SEEDS.md) · [Ledger](11/LEDGER.md) · [Atlas](11/atlas/index.html) · [Replay](11/replay.sh).
+
+## Report 12 · The arithmetic of three probes
+
+[Report and replay](12/README.md) · [Evidence](12/LEDGER.md) · [Interactive index](12/atlas/index.html) · [Print plates](12/atlas/Atlas-12.pdf)
+
+The [period theorem](12/SECTOR.md) decides a full-dimensional region on 35678 by 82 affine tests. The smallest common period is 24. [The window argument](12/RECIPROCAL.md) gives a different decision on the entire $0<z<1/4$, $\delta=2z^2$ boundary of 34678. A reciprocal rate, an even-window skew bound, the forced moment identities and a sharp repeat interval are jointly sufficient. The [constructor](12/boundary.py) attains the minimum order. Two overlapping defect counts cancel the cost of repeated slots.
+
+Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789, 46789, 56789 and 456789 and unrestricted rational decidability remain unresolved in this study.

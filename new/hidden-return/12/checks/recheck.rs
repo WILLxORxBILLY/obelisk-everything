@@ -12,6 +12,11 @@ fn windows(){
                 for i in 0..p {
                     x[i]+=a(i+n-1);
                     y[i]+=(a(i+n-1)+a(i+n)+b(i+n)-b(i+n-1))/2;
+                    if n%2==0 {
+                        let left=x[i]-1;
+                        let right=left+a(i+n)-a(i);
+                        assert!(2*(y[i]-1)*right>=a(i)*b(i)+a(i+n)*b(i+n));
+                    }
                     cost+=(y[i]-1)*(x[i]+a(i+n)-1);
                 }
                 assert!(cost>=0);count+=1;
