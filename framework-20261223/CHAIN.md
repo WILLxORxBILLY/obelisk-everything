@@ -1532,6 +1532,34 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *Known before.* That a walk with free steps spreads as heat, and is round from afar, is old. New here is that the things of a given size are such walks, that their mean square is round at every size with the silent ones left out, and the list of what goes with what.
   - *Result.* Step 182 asks for a round cone. The register has round, and it has a cone, and not together. [Mine: the question and the argument. The Lean and the counts are checked here. No `.obl`: the language does not count]
 
+- **212. The list of step 208 gives the register's comparing and turning, whole. The paid step and the constant can not come out of it, in any world.** Billy, Dec 31: "keep going, forcibly answer the next open question". Steps 184 to 208 made the list of what is put in as short as I could. Is it enough to get the register back?
+  - *What comes out,* for any number of things, four ways allowed. "Alike" is: the same answers from everyone.
+
+    | Register | What it says | Here |
+    |---|---|---|
+    | F2 | nothing is other to itself; the same both ways | `frame`. (Its third line, that something is other to something, is on the list) |
+    | D1 | an answer is yes or no | step 204, `two_answers` |
+    | F4 | what two others make is other to w when exactly one of them is | `frame` |
+    | F5 | from one pair the replies is, isn't, both | `three_replies` |
+    | F7, F8 | two built things compare by the sum over all pairs of what went into them | `built` |
+    | F13 | `[[a, b], b]` has the answers of `a`; it was made in another way | `undone` |
+    | F18 | the turn: it changes no comparison; done twice it does nothing; it leaves its own item | `turn_is`, `turn_keeps`, `turn_twice`, `turn_own` |
+    | F19 | the crossing and the braid | `crossing`, `braid` |
+
+    And whatever two things make, in whichever order, answers everyone alike (`one_meaning`, `order_free`). [Lean, core: `checks/WhatComesOut.lean`]
+  - *What can not come out.*
+    - *The constant 1* (D5). Nothing is other to everything, since nothing is other to itself (`no_constant`).
+    - *The paid step* (D5, F9: `change(p, q)(x) = p(x)·q(x)`). Let u and v be other. No thing is other to just what both of them are other to. It would be silent to u and silent to v, and so silent to what they make; but both are other to that (`no_product`, no axioms). Nor is there a thing for "one or both" (`no_either`).
+    - So the register is right to say of the paid step that it is "a controlled operation, not a consequence of F1–F8" (R1). Here it is more: it is not only not a consequence, no world has it among its things.
+  - *What the list does not speak of.* It speaks of who is other to whom, and not of when or by whom.
+    - Order: who was first leaves no mark in the answers (`order_free`). The sign has to be read from the record (step 100).
+    - That something is done, and which one is next (D7's A1 and A2). For this: "all of it" (decision, Dec 30) and step 176.
+    - Records, traces and states (F12, F14 to F17, F20 to F22) are words for what one keeps of it. They claim nothing about the things.
+    - *One difference.* The register's grammar lets any two questions be put together, also silent ones, and also a question with itself ("neither", `[A, A]`). A *question* may be put together so. A *thing* is made by others only. So all sums are questions, and not all are things (step 49, shut sets of kinds).
+  - *Second road.* 371 starts of two to six items, everything made that others make. The turn and the crossing never fail. For 20,815 pairs of others there is never a thing for "both", nor for "one or both", and never one that is other to everything. Of two that are silent to each other there was none either, but where nothing or the one itself is meant. [`checks/WhatComesOutScan.py`; `.obl`, all eight rows of answers on one pair: `checks/obl/64a_what_comes_out.obl`, 4 judgments]
+  - *Each premise removed.* If a thing may be other to itself, "one or both" is there (`SameAndOther.without_new`). If nothing is other to anything, all of it is empty.
+  - *Known before.* That F18 and F19 follow from F2 and F8 is the register's own remark, and has been checked here more than once. That F2 and the sum follow from less is steps 184 to 208. New here is all of it in one line from the list, and that the paid step is in no world.
+  - *Result.* Comparing and turning are one thing, and it comes from three things put in. Computing (the paid step) and doing (what is next) are two more, and have to be put in beside it. [Mine: the question, the proof that the paid step is never made]
 - **214. No net that is alike in every place, with finitely many kinds of links, has a round cone, if space has more than one direction. A round one asks for endlessly many kinds of links at each place.** Billy, Dec 31: "Push and keep going". Step 206 finds that the net of straight steps matches light exactly for one space and one time, and has a corner in place of a round cone from three directions on. Would another net do better?
   - *Admissible.* Any net that is alike in every place, with finitely many kinds of links at each. It is put into a world with one time t and two directions of space x and y, in any way at all: each kind of link is some step (t, x, y). No step is faster than light: x² + y² is not more than t², and t not below 0. *Supplied:* the net, and how it is put there.
   - *What is further on.* From a place one gets to those places that are a sum of such steps. If the net is to have the order of light, that must be all places in the future: every ray of light, too, and every one inside.

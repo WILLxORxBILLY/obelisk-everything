@@ -778,6 +778,20 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 208.
 
 **Outcome.** The list is exact, and no clause of it can go. One was larger than it had to be. Other lists for the same worlds are possible.
 
+### Run AE. Is the list enough to get the register back?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 212.
+
+**Collision.** The register has more in it than comparing: a turn, a crossing, a paid step, a constant. Which of them come out of the list?
+
+**Report.**
+1. *Comparing and turning come out whole:* F2, F4, F5, F7, F8, F13, F18, F19. [Lean: `WhatComesOut.lean`]
+2. *The paid step does not, and can not.* Let d be other to just what both u and v are other to. d is silent to u and to v. So it is silent to what they make. But both are other to that, so d should be. [Lean: `no_product`, no axioms]
+3. *The constant can not either.* It would be other to itself. [Lean: `no_constant`]
+4. *When and which next* the list does not speak of. Order leaves no mark. [Lean: `order_free`]
+
+**Outcome.** Force for comparing and turning. Supplied beside the list: computing (the paid step, R1) and doing (what is next).
+
 ---
 
 ## Where each earlier result stands
