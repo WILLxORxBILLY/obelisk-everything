@@ -1,3 +1,22 @@
+# Report 38 · Which cut did the reader acquire?
+
+[Replay ZIP](obelisk-witness-783c5602.zip) · [Clean offline replay](offline-783c5602.log) · [Independent tape audit](audit-783c5602.py) · [Audit output](audit-783c5602.log) · [Theorem](../REPORT-38.md) · [Dependency map](../witness/ATLAS.md) · [Interactive atlas](../witness/index.html) · [Plates](../witness/evidence/plates.pdf)
+
+[Source 783c5602989bd9da56bedb968f11ae08fc54050b](https://github.com/WILLxORxBILLY/obelisk-everything/commit/783c5602989bd9da56bedb968f11ae08fc54050b) directly extends [Observer 37 release e7a58667](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e7a586671e8b169f9df62ab42c286c8183b8a60e) on `research/observer-composition-d92abba-86cfa9`. Identity and exact remote parent were checked before publication.
+
+~~~bash
+set -eo pipefail
+echo 'd7c49a35f97eb570fd47107e097938792833e66b873802537447d8c0021a633d  obelisk-witness-783c5602.zip' | sha256sum -c -
+unzip -q obelisk-witness-783c5602.zip
+(cd obelisk-witness && bash REPLAY.sh && sha256sum --check --quiet MANIFEST.sha256)
+python3 -B audit-783c5602.py obelisk-witness
+~~~
+
+The 34,716,130-byte archive includes 2,428 manifest entries. The extraction used an empty Cargo home, locked offline dependencies and no enclosing Git repository. The independent post-export audit beside the archive uses only the Python standard library. It recomputes the launch and pilot panel, checks the native header and all nested calls against the exported tape, rejects two mutations and replays both the genuine and split-source acceptances through exact restoration. The physical attachment and command supply remain explicit hypotheses. See §5 for the separation between the compiled reader and external loading and interchange.
+
+
+The fresh run passed all checks. A recursive comparison of the rebuilt witness folder found only Chromium edge antialiasing in plate-1.png, 19 pixels differing by at most one level per channel. All mathematical outputs, source, binary tape, interactive page, other screenshots and six-page PDF matched byte for byte. Archive checksums refer to the shipped files.
+
 # Report 37 · What forces a turn, and what proves it?
 
 [Replay ZIP](obelisk-service-0c0e2000.zip) · [Clean offline replay](offline-0c0e2000.log) · [Independent tape audit](audit-0c0e2000.py) · [Audit output](audit-0c0e2000.log) · [Theorems](../REPORT-37.md) · [Dependency map](../service/ATLAS.md) · [Six live experiments](../service/index.html) · [Six plates](../service/evidence/plates.pdf) · [Release digests](SHA256SUMS)
