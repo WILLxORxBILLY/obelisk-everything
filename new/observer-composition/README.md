@@ -1,3 +1,9 @@
+# Can the record run? · Operational closure
+
+[23 · The joint defect theorem](REPORT-23.md) · [24 · Physical minimum widths](REPORT-24.md) · [Dependency atlas](operational/ATLAS.md) · [Interactive explorer](operational/index.html) · [Six plates](operational/evidence/plates.pdf) · [Word-by-word ledger](operational/force/FORCE.md) · [Releases](releases/README.md)
+
+An operational register must retain the joint future responses while respecting all identifications forced by loading, composition and actual undo. On finite trials the next forced merger is the kernel of a recomputed defect. For free tables this yields an exact realization test. A separate synthesis test prices the physical wires. On the original packet nine ordinary bits, ten writable reversible wires and 510 affine bits can describe the same 512 necessary meanings under different constraints.
+
 # Which history survived?
 
 [Theorem atlas](history/ATLAS.md) · [Offline lab](history/index.html) · [Six plates](history/evidence/plates.pdf) · [Checks](history/evidence/replay.log) · [Source releases](releases/README.md)

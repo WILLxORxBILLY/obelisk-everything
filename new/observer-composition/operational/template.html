@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Can the record run? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#122f38;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1250px;margin:auto;padding:28px 44px}header,footer,.line,nav,.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header,footer,.line{justify-content:space-between}header,footer,label,.small,h3{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header{border-bottom:2px solid;padding-bottom:11px}header b{color:#a14123}button,select,input{border-radius:4px;padding:8px 10px;border:1px solid #a4b7b4;background:#fffefa;color:#193b40;font:500 15px system-ui;cursor:pointer;min-height:38px;max-width:100%}button[aria-pressed=true],button.go{background:#163d44;color:white;border-color:#163d44}button:hover,select:hover{border-color:#b94a27;box-shadow:inset 0 -2px #ce5e38}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb552a;outline-offset:2px}nav{margin:16px 0}h1{font:500 clamp(32px,4vw,51px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:23px 0 6px}p{margin:5px 0 12px}#dek{font-size:17px;max-width:1000px}.controls{gap:15px;margin:18px 0;align-items:end}.controls select,.controls input{display:block;margin-top:3px}.controls label{color:#456363}.controls input{width:110px}article{background:#10333d;color:white;border-radius:7px;overflow:hidden}svg{width:100%;display:block}svg text{font:17px monospace;fill:#d5e4e2}svg .hi{fill:#ffb486;font-weight:bold}svg .ink{fill:#10333d;font-weight:bold}.frame{overflow:auto}.line{padding:12px 18px;border-bottom:1px solid #34545d;color:#b8dfd9}.line b{color:#ffb486}#math{border-top:1px solid #34545d;padding:12px 18px;font:16px/1.5 ui-monospace,monospace;color:#e4f6ee}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}section{border-top:3px solid #247567;background:#fffefa;padding:15px 17px}section:nth-child(even){border-color:#bb532b}h3{color:#2a665e;margin:0 0 6px}section:nth-child(even) h3{color:#9b4123}h2{font:500 26px/1.14 Georgia,serif;letter-spacing:-.02em;margin:5px 0 10px}section p{font-size:15px;margin:0}.note{padding:0 0 0 14px;border-left:3px solid #bf5228;max-width:1070px;margin:20px 0}footer{margin-top:20px;padding-top:10px;border-top:1px solid #9daea7;color:#456363}#panel{overflow-wrap:anywhere}small{display:none}a{color:inherit}
+@media(max-width:920px){main{padding:20px}.cards{grid-template-columns:1fr 1fr}.frame svg{min-width:885px}small{display:block;color:#bcd3ce;padding:3px 12px}nav button{flex:1 0 25%}}
+@media(max-width:540px){main{padding:15px}.cards{grid-template-columns:1fr}nav button{flex-basis:42%;font-size:14px}.controls{gap:9px}.line{padding:10px}h2{font-size:23px}}
+@media print{nav,.go,#reset{display:none}*{-webkit-print-color-adjust:exact}}
+</style><main>
+<header><span>Obelisk &nbsp; / &nbsp; Operational closure</span><b id="num"></b></header>
+<nav aria-label="Experiments"></nav><h1></h1><p id="dek"></p><div class="controls"></div>
+<div id="panel" aria-live="polite"><article><div class="line small"></div><small>Scroll the diagram horizontally for all values.</small><div class="frame" tabindex="0"><svg viewBox="0 0 1080 215" role="img"></svg></div><div id="math"></div></article>
+<div class="cards"></div><p class="note"></p></div>
+<footer><span id="ref"></span><span>One initialization &nbsp; / &nbsp; One decoder</span></footer>
+</main>
+<script>
+const D=__DATA__, $=q=>document.querySelector(q), range=n=>Array.from({length:n},(_,i)=>i), count=x=>new Set(x).size, fmt=i=>i.toLocaleString('en-US'),bits=(q,n)=>q.toString(2).padStart(n,'0')
+const titles=['01  Guard','02  Mergers','03  Five cases','04  History','05  Packet','06  Transport']
+const init={page:0,bank:0,a:0,x:5,g:1,load:1,round:1,model:0,h:3,edge:3,w:0,k:0,point:0,side:0,i:0,t:4,chart:0,menu:1,step:5,mode:2,dec:0}
+let s={...init},c='',v='',act={}
+const mint='#7cdbc5',amber='#ffaf7e',dim='#305760',white='#eaf6f3',grey='#9ebfbb'
+function txt(x,y,t,k='',al='start'){v+=`<text x="${x}" y="${y}" class="${k}" text-anchor="${al}">${t}</text>`}
+function rect(x,y,w,h,color,r=4){v+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`}
+function path(x,y,xx,yy,color=grey){v+=`<path d="M${x} ${y} L${xx} ${yy}" stroke="${color}" stroke-width="2" fill="none"/>`}
+function chip(x,y,w,t,color){rect(x,y,w,36,color);txt(x+w/2,y+24,t,color===dim?'':'ink','middle')}
+function sel(id,label,opts){c+=`<label>${label}<select id="${id}">${opts.map((o,i)=>`<option value="${i}" ${s[id]===i?'selected':''}>${o}</option>`).join('')}</select></label>`}
+function phase(){c+=`<label>Phase<input id="i" type="number" min="0" max="511" value="${s.i}"></label>`}
+function go(id,label,fn){c+=`<button class="go" id="${id}">${label}</button>`;act[id]=fn}
+function show(title,dek,name,val,math,panels,note,ref){
+ $('h1').textContent=title;$('#dek').textContent=dek;$('.line').innerHTML=`<span>${name}</span><b>${val}</b>`;$('#math').textContent=math
+ $('svg').innerHTML=v;$('svg').setAttribute('aria-label',name+' · '+val+' · '+math)
+ $('.cards').innerHTML=panels.map(([t,p],i)=>`<section><h3>0${i+1} / ${['Observation','Forced ties','Carrier','Transport'][i]}</h3><h2>${t}</h2><p>${p}</p></section>`).join('')
+ $('.note').textContent=note;$('#ref').textContent=ref
+}
+function guard(){
+ const banks=D.bank.cases,B=banks[s.bank],R=B[s.g?'guarded':'total'],u=B.actors[s.a],C=R.commands[s.a],x=s.x,y=R.syndrome[x],hit=x=>((x&1)*(u>>1&1)^(x>>1&1)*(u&1)^(x>>2&1)*(u>>3&1)^(x>>3&1)*(u>>2&1)),z=x^(hit(x)?u:0),view=x=>x>>1&1
+ sel('bank','Actors',banks.map(b=>b.actors.length===15?'All 15':b.actors.join(' · ')));sel('g','Observation',['Total turn','Visible guard']);sel('load','Load',['Probe 1 only','Closed panel']);sel('x','Profile',range(16));sel('a','Call',B.actors);go('turn','Apply turn',()=>s.x=z)
+ const alt=[x^4,...range(16)].find(i=>view(i)===view(x)&&R.syndrome[i]!==y),fail=!s.load&&alt!==undefined
+ ;['profile','probe 1','hit '+u,'code'].forEach((l,i)=>txt(22,40+i*48,l))
+ range(16).forEach(i=>{let j=146+i*57;[i,view(i),hit(i),R.syndrome[i]].forEach((t,r)=>chip(j,16+48*r,50,t,i===x?amber:i===alt?white:r===3&&t===y?mint:dim))})
+ show('Where the missing bit goes','The upper rows show the actual input and comparison. The bottom row gives the minimum reusable code. A white column marks a rival with the same initial probe, when one exists.',
+ 'Rank 4   /   probe 1   /   actor '+u, 'profile '+x+' → '+z+'   ·   '+(s.g?(hit(x)?'hit':'refused'):'total'),
+ 'W = span {'+R.basis.join(', ')+'}     ·     syndrome '+bits(y,R.width)+' → '+bits(R.syndrome[z],R.width)+'     ·     turn twice restores '+x,
+ [[R.classes+' classes','Probe '+view(x)+(s.g?' and legality '+hit(x):' with no refusal signal')+'. Close under every offered name.'],
+ [fail?'Conflict':'Compatible',fail?'Loading the probe alone ties '+x+' to '+alt+'. Their required codes differ.':'The loader separates every demanded future. The same code serves the reverse call.'],
+ [fail?'No realization':R.width+' stored bits','The least sufficient panel needs '+R.width+' independent comparison'+(R.width===1?'':'s')+'. Perfect quantum dimension '+R.classes+' with the same total tests.'],
+ ['0 products','Dedicated command block on the closed code. Selecting a command among '+R.command_count+' distinct maps would need '+R.command_bits+' binary control bits.']],
+ 'Actor 8 leaves probe 1 invariant. Profiles 1 and 5 both read zero. Only 5 hits. A guard can cost storage even when no stored value changes during a successful call. The diagram shows all test information, including any unsupplied rows.',
+ '23 §1  ·  Bank theorem  ·  Bank/data.json')
+}
+function mergers(){
+ const M=D.closure.examples[s.model],r=Math.min(s.round,M.steps.length-1),cur=M.steps[r],last=M.steps.at(-1),rank=count(cur)-count(M.steps[r+1]||cur)
+ sel('model','Trials',['Promised f and g','One swap','Two swaps']);sel('round','Defect round',M.steps.map((a,i)=>i));go('next','Next round',()=>s.round=(r+1)%M.steps.length)
+ ;['Seed','After 1','After 2','Raw words'].forEach((l,j)=>{
+ let x=24+j*266,ar=j===3?M.words:M.steps[j]||last;txt(x,32,l+(j===r?'   ◀':''),j===r?'hi':'')
+ ar.forEach((u,i)=>{chip(x+i*57,55,50,i,[mint,amber,white][u]);txt(x+i*57+25,118,'C'+u,'','middle')});txt(x,155,count(ar)+' classes')
+ })
+ txt(24,194,'f   '+M.rows[0].map((x,i)=>i+'→'+(x??'·')).join('   '));txt(562,194,'g   '+M.rows[1].map((x,i)=>i+'→'+(x??'·')).join('   '))
+ show('Equal inputs can appear late','Group each operation by its actual input codes, merge the targets of tied rows, then group again. Equal colors denote the same class within a stage. A dot is an absent trial.',
+ 'Joint closure   /   round '+r,'rank D = '+rank+'  ·  '+count(cur)+' → '+(count(cur)-rank)+' classes',
+ 'V(next) = V(current) ∩ ker D(current)     ·     D = L*L     ·     L = (I − Q) A P',
+ [['Is it 3?','One terminal decoder must accept state 3 and reject the other states. A missing trial is a promise.'],
+ ['0 equals 1','The two starting readings agree. At this round there are '+count(cur)+' codes, before optional compression.'],
+ [count(last)===1?'Impossible':'2 codes suffice',count(last)===1?'At saturation, 3 shares a code with 0. No extra width repairs this loader.':'The sets {0,1,2} and {3} support both operations and the answer.'],
+ [count(last)===count(M.words)?'Words agree':'Words miss a tie',s.model===0?'After f, 0 equals 2. Now g compares their targets 0 and 3. The original tied pair had no common g.':'These operations are total. The two-sided context test is exact.']],
+ 'The rank counts compulsory class loss at this step. It does not count the extra bits needed to make an observation reusable. The promised example is minimal for failure of the direct common-word test. It uses four nodes.',
+ '23 §3  ·  Joint-trial theorem  ·  Closure.json')
+}
+
+function five(){
+ const F=D.force,alphabet=[...'abcde'],es=['ab','bc','cd','de'],A=s.w?F.labels4:F.labels3,h=s.h,f=F.transitions[s.edge],z=f[h],m=3+s.w
+ sel('h','Profile',alphabet);sel('edge','Named swap',es);sel('w','Installation',['3 bits','4 bits · extra product','4 bits · extra probe']);go('swap','Apply swap',()=>s.h=z)
+ range(5).forEach(i=>path(139+198*i,67,139+198*f[i],146,i===h?amber:grey))
+ range(5).forEach(i=>{let j=60+198*i,l=alphabet[i]+'   '+bits(A[i],m>3?4:3);chip(j,30,158,l,i===h?amber:dim);chip(j,146,158,l,i===z?amber:dim);txt(j+79,201,'z = '+F.view[i],'','middle')})
+ show('Five cases force a paid update','A turn by the sum of two names swaps them on these five profiles. Trace the orange code into the next row. The common decoder reads the same bit after every command.',
+ 'Rank 4   /   adjacent turns',alphabet[h]+' → '+alphabet[z]+'    ·    answer '+F.view[h]+' → '+F.view[z],
+ s.w?'u = x y   on installed codes     ·     fourth column separates the four-point cancellation':'de uses t = (x ⊕ z)(y ⊕ z)    ·    (x,y,z) ↦ (x ⊕ t,y ⊕ t,z ⊕ t)    ·    code order z y x',
+ [['2 → 3 → 4 → 5','Refine the singleton e test by one more step each time. Every singleton is a future query.'],
+ ['Five singletons','No two profiles can share a code. The installed labeling and the undo labeling agree.'],
+ [s.w?'4 bits':'3 bits',s.w?'The fourth coordinate marks d. Every named swap is now affine.':'Every affine update covering five classes permutes all eight words. No common affine coding works.'],
+ [(s.w===1?1:0)+' load · '+(!s.w&&s.edge===3?1:0)+' step','Products for this circuit with '+(s.w===2?4:3)+' initial probes. Commands have dedicated blocks. A selector is extra.']],
+ 'Three bits attain the minimum with one product in the worst case. Four bits attain zero update products. Every permutation menu on four or fewer classes fits affinely at ordinary minimum width with unrestricted loading and readout.',
+ '23 §4  ·  Five-case theorem  ·  Force/data.json')
+}
+function hist(){
+ const pack=s.point?D.pointed:D.archive,R=pack[s.k],q=R.aaa[s.side],rev=s.side?'(aa, a)':'(a, aa)'
+ sel('point','Decoder',['Word','Word + actual start']);sel('k','Receipt alphabet',range(7).map(i=>i+1));sel('side','Actual join',['a (aa)','(aa) a']);go('flip','Other split',()=>s.side^=1)
+ ;['a (aa)','(aa) a'].forEach((t,i)=>{let y=24+i*61,k=i===s.side?amber:dim
+ chip(20,y,147,t,k);txt(181,y+24,'→');chip(216,y,153,'word aaa',dim);txt(387,y+24,'→');chip(419,y,202,'code '+R.aaa[i][0],k);chip(630,y,177,'receipt '+R.aaa[i][1],k);txt(823,y+24,'→');chip(856,y,199,i?'(aa, a)':'(a, aa)',k)})
+ txt(22,177,'Alphabet size');txt(22,201,'Stored bits')
+ pack.forEach((a,i)=>{let x=208+i*130;txt(x,177,i+1,i===s.k?'hi':'');txt(x,201,a.bits,i===s.k?'hi':'');rect(x+35,203-(a.bits-26)*5,59,(a.bits-26)*5,i===s.k?amber:mint)})
+ show('What the inverse must know','Restore both original child codes in order. The word, duration and complete guarded effect coincide. The two actual undo requests differ.',
+ s.point?'Rank 4   /   start 4   /   actor 1':'Rank 4   /   all feasible words through 8','undo ('+q.join(', ')+') → '+rev,
+ 'tₙ = max over receipts u of Σᵢ tᵢ tₙ₋ᵢ   for cuts with τₙ(i) = u     ·     t₈ = '+R.t,
+ [['One spelling','The word decoder returns aaa on both orders of joining. A single enabled actor a suffices.'],
+ [s.k?'Split by receipt':'Split by code',s.k?'The two undo keys differ. A shared stored value is lawful.':'A shared output would force the same ordered pair, identifying a and aa.'],
+ [R.bits+' bits',fmt(R.states)+' charged labels, including blank. The decoder gets neither a length nor an action wire.'],
+ [Math.ceil(Math.log2(s.k+1))+' receipt bits','Fixed-width cost per undo. Deeper undos require their own receipts. No stack is included.']],
+ s.point?'With six receipt symbols, retaining the initial profile crosses the 29-bit limit. There are 15 nonzero starts and eight legal calls per step. Here the comparison pairs bits 0 and 2, and 1 and 3.':'The bars compare stored widths across all receipt alphabets. The minimum counts proper joins, with a public receipt function of size and cut. A demand to detect false provenance changes the contract.',
+ '24 §3  ·  Actual child restoration  ·  Archive.json')
+}
+const P=D.packet,T=P.trace,Q=range(512).map(j=>range(9).reduce((a,k)=>a+(+T[(j+k)%512]<<k),0)),pulse=P.pulsePrescribed
+function packet(){
+ const i=s.i,t=s.t,A=P.stages[t],idx=['one','optimized','both'][s.chart],m=P.menus[idx][s.menu?'pulse':'advance'],same=Q.map(q=>!((q^Q[i])&((1<<t)-1))),num=same.filter(Boolean).length
+ sel('t','Window',range(10));phase();sel('chart','Chart available at load',['Prescribed','Optimized','Both · chart bit']);sel('menu','Commands',['Advance','Also pulse']);go('back','−1',()=>s.i=(i+511)%512);go('adv','+1',()=>s.i=(i+1)%512)
+ if(s.menu&&s.chart!==2)go('pulse','Pulse',()=>s.i=(s.chart?P.pulseOptimized:pulse)[i])
+ range(512).forEach(j=>{let x=20+12*(j%64),y=26+21*Math.floor(j/64);rect(x,y,10,18,i===j?amber:same[j]?mint:T[j]==='1'?'#6b8d92':dim,2)})
+ txt(818,45,'● phase '+i,'hi');txt(818,79,num+' matching');txt(818,108,'in 512 phases');txt(818,144,'next nine signs');txt(818,174,bits(Q[i],9).split('').reverse().join(' '),'hi')
+ show('A sign can be settled too early','Each square is one phase in chronological order. Dark and light gray encode the sign bit, mint marks the phases matching the observed window and orange marks the selected phase. The window tests the advance independently of the menu.',
+ '512 phases  /  '+t+' chronological bits','signed defect '+A.signed+'    ·    advance rank '+A.rank,
+ 'Future classes through 0…8 commands     '+m.join(' → '),
+ [[A.classes+' cells','At phase '+i+' the sign bit is '+T[i]+'. The window still leaves '+num+' possible phases per active address.'],
+ [t===9?'Phase resolved':'Window tie',t===9?'Advance no longer loses a distinction. A chart may still matter for pulse.':'Using this window as the whole loader ties distinct phases. A later sign separates them.'],
+ [m.at(-1)+' classes',Math.log2(m.at(-1))+' bits at unrestricted table width. '+(s.chart===2?'A supplied chart can be consumed at loading.':'All phases of one active name are admissible.')],
+ ['10 writable','One prescribed chart with advance needs a borrowed bit for the reversible gate library. The 1,397-gate circuit restores it.']],
+ 'Ranks refer to the single active name and uniform phases. A pulse changes the panel needed if two charts remain possible. The terminal sign decoder is common to both. A hidden chart cannot be used to choose the advance.',
+ 'Packet §§1–4  ·  Signed vs action defect  ·  Packet/data.json')
+}
+function movement(){
+ const N=D.affine,a=s.mode===2?N.runs:[1],b=s.mode===2,km=b?s.step:1,W=b?510:s.dec?264:256
+ sel('mode','Affine commands',['Advance','Optimized pulse + advance','Prescribed pulse + advance']);phase();sel('dec','Readout',['Any Boolean','Affine']);if(b)sel('step','Word prefix',range(6))
+ let seq=[s.i];a.forEach(n=>{const z=(seq.at(-1)+n)%512;seq.push(b?pulse[z]:z)})
+ go('apply','Run prefix',()=>s.i=seq[km]);go('undo','Reverse',()=>a.slice(0,km).reverse().forEach(n=>s.i=((b?pulse[s.i]:s.i)+512-n)%512))
+ seq.forEach((p,j)=>{let x=20+j*177;txt(x,35,j?(b?'a^'+a[j-1]+' b':'a'):'initial',j===km?'hi':'');chip(x,51,152,'phase '+p,j===km?amber:dim);txt(x,113,(s.mode===1?'sign '+T[p]:'raw '+bits(Q[p],9)),j===km?'hi':'')})
+ if(b){rect(20,147,279,45,mint);rect(303,147,748,45,amber);txt(39,176,'139 → degree 138','ink');txt(325,176,'373 → degree 372     ·     138 + 372 = 510','ink')}
+ else{txt(430,57,'512-cycle ⇒ unipotent block ≥ 257','hi');txt(430,96,'s = lower terms ⊕ P₂₅₆ P₈');chip(20,147,1031,'256 stored Pascal columns     +     8 more for affine readout',mint)}
+ const q=seq[km]
+ show('A command word proves the width','Follow one phase through the short certificate. Each column gives the state after the indicated segment. The lower bar refers to the full witness word on all 512 phases.',
+ 'Affine transport  /  phase '+s.i+' → '+q,'sign bit '+T[s.i]+' → '+T[q]+'    ·    '+W+' stored bits',
+ b?'ord₁₃₉(2) = 138    ·    ord₃₇₃(2) = 372    ·    common factor degree ≥ lcm = 8,556':'Pₖ(i) = binom(i,k) mod 2     ·     Pₖ(i+1) = Pₖ(i) ⊕ Pₖ₋₁(i)     ·     k > 0',
+ [['9 raw bits','Nine possible terminal tests separate every phase. Ordinary tables can stay at nine bits.'],
+ ['No phase ties','One reachable code cannot serve two phases. Redundant codes for one phase are allowed.'],
+ [W+' bits',b?'Two prime cycles require 510 dimensions beyond the homogeneous constant.':s.dec?'All delayed signs span 265 dimensions including the constant.':'The repeated advance needs a block larger than 256. One product reads the sign.'],
+ [b?'501 products':'≤ 502 products',b?'For the displayed installation with affine decoder. Each dedicated update is affine.':'Full raw monomial bank at installation. Phase is computed from the actual chart.']],
+ b?'Store [q=i] ⊕ [q=511] for 0 ≤ i < 510. Permuting raw codes updates those differences affinely. The 501 installation minimum requires affine readout. The width bound survives arbitrary decoding.':'Both charts support the 256-bit shift register for advance. The optimized pulse preserves the same span. In this panel the one-step witness is advance alone.',
+ '24 §§1–2  ·  Period obstruction  ·  Network/affine.json')
+}
+function draw(focus=''){
+ c='';v='';act={}
+ $('nav').innerHTML=titles.map((t,i)=>`<button id="tab${i}" aria-pressed="${s.page===i}">${t}</button>`).join('')
+ $('#num').textContent='Plate 0'+(s.page+1)+'   /   06'
+ ;[guard,mergers,five,hist,packet,movement][s.page]()
+ $('.controls').innerHTML=c+'<button id="reset">Reset</button>'
+ document.querySelectorAll('select,input').forEach(e=>e.onchange=()=>{s[e.id]=Math.min(511,Math.max(0,Math.round(+e.value)||0));if(e.id==='bank')s.a=0;if(e.id==='model')s.round=0;draw(e.id)})
+ Object.entries(act).forEach(([id,fn])=>$('#'+id).onclick=()=>{fn();draw(id)})
+ $('#reset').onclick=()=>{s={...init,page:s.page};draw('reset')}
+ titles.forEach((t,i)=>$('#tab'+i).onclick=()=>{s.page=i;draw('tab'+i)})
+ if(focus)$('#'+focus)?.focus({preventScroll:true})
+}
+draw()
+</script></html>

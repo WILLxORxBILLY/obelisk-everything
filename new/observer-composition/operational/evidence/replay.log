@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Python 3.12.14
-Source files verified 48
+Source files verified 63
 All source files matched the requested Git objects.
 ../realize/spine/Selector.lean
 'Launch.finiteUse' depends on axioms: [propext, Quot.sound]
@@ -67,11 +67,95 @@ peer/origin/Orbit.lean
 'Moving.fixed' depends on axioms: [propext]
 'Moving.silent' depends on axioms: [propext]
 'Moving.positive' depends on axioms: [propext]
+peer/join/Links.lean
+'Links.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.reverse' depends on axioms: [propext, Quot.sound]
+'Links.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.braidColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.braidRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.strictSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Links.lostSlide' does not depend on any axioms
+peer/join/Echo.lean
+'Echo.pullback' depends on axioms: [propext, Quot.sound]
+'Echo.incidence' depends on axioms: [propext, Quot.sound]
+'Echo.square' depends on axioms: [propext, Quot.sound]
+'Echo.orbit' does not depend on any axioms
+peer/join/Join.lean
+'Joined.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joined.completePrefix' depends on axioms: [propext]
+'Joined.trees' depends on axioms: [propext, Classical.choice, Quot.sound]
 peer/cut/Cut.lean
 'Boundary.exact' does not depend on any axioms
 'Boundary.forced' does not depend on any axioms
 'Boundary.noLeast' does not depend on any axioms
 'Boundary.oneCut' does not depend on any axioms
+peer/degree/Degree.lean
+'Degree.Names.common' does not depend on any axioms
+'Degree.Law.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Degree.Law.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+peer/scan/Scan.lean
+'Scan08.Scan.length' depends on axioms: [propext]
+'Scan08.Scan.merge_total' does not depend on any axioms
+'Scan08.Scan.merge_legal' depends on axioms: [propext]
+'Scan08.Bank.cache_get' depends on axioms: [propext]
+'Scan08.Scan.cell_count' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.tabulated' depends on axioms: [propext]
+'Scan08.Scan.push_step' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.pop_step' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.push_pop' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.pop_push' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.padding' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.reject' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.inverse' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.merge_push' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.merge_pop' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.fit' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.full' does not depend on any axioms
+'Scan08.Arithmetic.size' depends on axioms: [propext]
+'Scan08.Arithmetic.bounded' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.num_bounded' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.ripple_exact' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.add_exact' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.sum_ok' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.invert' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.sub_exact' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.compare' depends on axioms: [propext, Quot.sound]
+'Scan08.Arithmetic.sub_ok' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.combine' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.reduce' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.sink' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.forced' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.free' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.symbolic_ok' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.symbolic_bank' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.data_push' depends on axioms: [propext, Quot.sound]
+'Scan08.Mixed.data_pop' depends on axioms: [propext, Quot.sound]
+'Scan08.Msg.add_ok' depends on axioms: [propext]
+'Scan08.Msg.unordered_key' depends on axioms: [propext]
+'Scan08.Msg.zero_node' depends on axioms: [propext]
+'Scan08.Msg.doubled' depends on axioms: [propext, Quot.sound]
+'Scan08.Program.combine_ok' depends on axioms: [propext]
+'Scan08.Program.message_ok' depends on axioms: [propext]
+'Scan08.Program.compile_ok' depends on axioms: [propext, Quot.sound]
+'Scan08.Program.rank_decision' depends on axioms: [propext, Quot.sound]
+'Scan08.Program.select_decision' depends on axioms: [propext, Quot.sound]
+'Scan08.Program.incompatible' does not depend on any axioms
+'Scan08.Arithmetic.switch' does not depend on any axioms
+'Scan08.Arithmetic.disjunction' does not depend on any axioms
+'Scan08.Arithmetic.data_choice' does not depend on any axioms
+'Scan08.Scan.check_leaf' depends on axioms: [propext]
+'Scan08.Scan.accum_shift' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.top_down' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.no_wrap' depends on axioms: [propext, Quot.sound]
+'Scan08.Scan.forward_safe' depends on axioms: [propext, Quot.sound]
+'Scan08.RankSix.collision' depends on axioms: [propext]
+'Scan08.RankSix.forty_four' depends on axioms: [propext]
+'Scan08.RankSix.symbol' depends on axioms: [propext]
+'Scan08.Wave.scatter' depends on axioms: [propext]
+'Scan08.Wave.unique_path' depends on axioms: [propext]
+'Scan08.Wave.silent' depends on axioms: [propext]
+'Scan08.Wave.readout' depends on axioms: [propext]
+'Scan08.Wave.same_dest' does not depend on any axioms
 peer/integration/Toggle.lean
 'Toggle.accSign' does not depend on any axioms
 'Toggle.edgeWord' does not depend on any axioms
@@ -138,9 +222,21 @@ RankFour.obl 10 judgments exit 0, each reversed alone exit 2 with only its own i
 DegreeTwo.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Idle.obl 4 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Split.obl 4 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Packet.obl 20 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+RankFour.obl 15 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Anonymous.obl 4 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Defect collision {'n': 8, 'pop': (2, 2, 4), 'E': [0, 0, 1, 1, 2, 2, 2, 2], 'images': [[0, 2, 1, 3, 4, 5, 6, 7], [4, 5, 6, 7, 0, 1, 2, 3]], 'C': [[2, 2, 0, 2, 2, 0, 0, 0, 4], [0, 0, 4, 0, 0, 4, 2, 2, 0]], 'scale': 4, 'C2': (8, 8, 0, 8, 8, 0, 0, 0, 16), 'counts': [5, 4], 'tables': 2737}
 Affine minimum spaces [[0, 1, 6, 7, 8, 9, 14, 15], [0, 2, 5, 7, 8, 10, 13, 15]] operators 1085 joint 98577
 Packed variable-length archives [(1, 37), (2, 33), (3, 31), (4, 30), (5, 30), (6, 29), (7, 29)] 410895 restore and rejoin checks.
+Pointed archive [(112286101575, 37), (5907710535, 33), (1900286535, 31), (826315335, 30), (570724935, 30), (539267655, 30), (287609415, 29)] 26460 label tests. Shear to packed and back 1096 rank-four trees from 1 and two depth-eight extremes.
+rank 2 bank dimension 3 matrix rank 3 section denominator 6
+all hit trees from 1, joins inverted at every node [2, 4, 16, 80, 448, 2688]
+rank 4 bank dimension 15 matrix rank 10 section denominator 12
+all hit trees from 1, joins inverted at every node [8, 64, 1024]
+((1, 1), 1) h (1582095, 1605501, 29244) children [(2919, 54, 2973), (3, 27, 30)]
+(1, (1, 1)) h (9075, 9153, 84) children [(3, 27, 30), (2919, 2973, 54)]
+rank 4 (4, 6) endpoint 3 h (8064, 7994, 218, 11901, 11991, 11793, 11991, 11981, 11927, 11981, 11927, 8058, 8004, 8058, 8004)
+rank 4 (6, 4) endpoint 3 h (8064, 7994, 218, 11793, 11991, 11901, 11991, 11927, 11981, 11927, 11981, 8004, 8058, 8004, 8058)
 All six pulled observations in both systems give the same joint pair Gram. Context counts 8 and 4.
 Cube.obl 13 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 'Bank.column' depends on axioms: [propext]
@@ -195,4 +291,12 @@ Packet verification passed.
 Order witness and affine register {'runs': [81, 280, 154, 6, 381], 'lengths': [139, 373], 'orders': [138, 372], 'lcm': 8556, 'code': 510, 'gateCount': 501, 'wireDefinitions': 7903, 'signHeight': 265, 'pulseHeight': 511, 'maxFreeHeight': 257}
 7906 columns × 512 assignments matched, including the loader, both updates and joint feedback.
 Store.obl 4 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Explorer checks 832 rank-four trials with undo, 60 swaps, 28 split inputs, all 60 menu windows and 36 affine prefix controls.
+Plate 1 height 919
+Plate 2 height 897
+Plate 3 height 897
+Plate 4 height 897
+Plate 5 height 897
+Plate 6 height 876
+Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Six plates and one PDF.
 Operational closure verification passed.

@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as d:
               *sorted(Path('proof').glob('*.lean')),
               Path('../realize/peers/origin/Origin.lean'),
               *[Path('peer/origin')/f'{k}.lean' for k in ['Local','Direction','Arrow','Orbit']],
-              Path('peer/cut/Cut.lean'), Path('peer/integration/Toggle.lean'), Path('peer/blueprint/Exterior.lean')]:
+              *[Path('peer/join')/f'{k}.lean' for k in ['Links','Echo','Join']], Path('peer/cut/Cut.lean'), Path('peer/degree/Degree.lean'), Path('peer/scan/Scan.lean'), Path('peer/integration/Toggle.lean'), Path('peer/blueprint/Exterior.lean')]:
         print(f,flush=True)
         run=subprocess.run(['lean','-j2','-DwarningAsError=true','-o',str(Path(d)/f.with_suffix('.olean').name),f.name],
             cwd=f.parent,env={**os.environ,'LEAN_PATH':d},text=True,stdout=-1)
@@ -24,15 +24,19 @@ with tempfile.TemporaryDirectory() as d:
         run.check_returncode()
         assert 'sorryAx' not in run.stdout
 PY
-for dir in origin integration entropy blueprint cut; do
+for dir in origin integration entropy blueprint cut joint join echo; do
     (cd "peer/$dir" && python3 -B ../../../boundary/native.py *.obl)
 done
 python3 -B closure.py
 python3 -B archive.py
+python3 -B pointed.py
+(cd peer/join && python3 -B join.py)
 python3 -B cube.py
+python3 -B echo.py
 (cd proof && python3 -B ../../boundary/native.py Cube.obl)
 bash bank/verify.sh
 bash force/verify.sh
 bash packet/verify.sh
 (cd network && python3 -B affine.py && python3 -B ../../boundary/native.py Store.obl)
+python3 -B render.py
 echo 'Operational closure verification passed.'

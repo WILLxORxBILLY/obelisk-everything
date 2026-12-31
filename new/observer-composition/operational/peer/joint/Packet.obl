@@ -1,0 +1,55 @@
+# Sign c, code bit seven l, address bit zero k on this section.
+# a = leaf 9, b = leaf 9 + leaf 10, d = leaf 9 + leaf 6.
+model Packet {
+ port [c,a,b,l,d,k]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+p = other(c,a)
+q = other(c,b)
+r = other(p,b)
+w = other(c,d)
+x = other(p,d)
+y = other(q,d)
+z = other(r,d)
+u = other(c,l)
+cc = other(c,d)
+ll = other(l,d)
+uu = other(u,d)
+case live = [c,p,q,r,w,x,y,z]
+case signstep = [turn(cc,turn(c,c)),turn(cc,turn(c,p)),turn(cc,turn(c,q)),turn(cc,turn(c,r)),turn(cc,turn(c,w)),turn(cc,turn(c,x)),turn(cc,turn(c,y)),turn(cc,turn(c,z))]
+case bitstep = [turn(ll,turn(l,c)),turn(ll,turn(l,p)),turn(ll,turn(l,q)),turn(ll,turn(l,r)),turn(ll,turn(l,w)),turn(ll,turn(l,x)),turn(ll,turn(l,y)),turn(ll,turn(l,z))]
+case joint = [turn(uu,turn(u,c)),turn(uu,turn(u,p)),turn(uu,turn(u,q)),turn(uu,turn(u,r)),turn(uu,turn(u,w)),turn(uu,turn(u,x)),turn(uu,turn(u,y)),turn(uu,turn(u,z))]
+read addr = compare(k,live)
+read sbit = compare(c,live)
+read bbit = compare(l,live)
+read jbit = compare(u,live)
+read zs = compare(k,signstep)
+read zb = compare(k,bitstep)
+read zj = compare(k,joint)
+read ys = compare(c,signstep)
+read yb = compare(c,bitstep)
+read yj = compare(c,joint)
+read xs = compare(l,signstep)
+read xb = compare(l,bitstep)
+read xj = compare(l,joint)
+read zero = other(sbit,sbit)
+prove force(zero,0,other(zs,other(addr,sbit)),0)
+prove force(zero,0,other(zb,other(addr,bbit)),0)
+prove force(zero,0,other(zj,other(addr,jbit)),0)
+prove force(zero,0,other(ys,sbit),0)
+prove force(zero,0,other(yb,sbit),0)
+prove force(zero,0,other(yj,sbit),0)
+prove force(zero,0,other(xs,bbit),0)
+prove force(zero,0,other(xb,bbit),0)
+prove force(zero,0,other(xj,bbit),0)
+refute covers([addr],zs)
+refute covers([addr],zb)
+refute covers([addr],zj)
+prove covers([addr,sbit],zs)
+prove covers([addr,bbit],zb)
+prove covers([addr,jbit],zj)
+prove covers([addr,zs],sbit)
+refute covers([addr,zb],sbit)
+refute covers([addr,zj],sbit)
+prove covers([addr,zb,zj],sbit)
+prove force(zero,0,other(sbit,other(zb,zj)),0)

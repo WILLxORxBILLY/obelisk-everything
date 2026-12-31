@@ -25,6 +25,12 @@ pins('blueprint','7a650b1dd9ef88da0cd58b28cefba864d8514d73','new/blueprint-exter
      'REPORT-07.md FACTOR.md INDEX.md PORTS.md NATIVE.md lean/Exterior.lean native/Plane.obl native/RankFour.obl native/Products.obl circuits/Join.obl circuits/Pair.obl')
 pins('cut','fbc4b881932d40d26307a1499eeb9fbb1ac14144','new/relational-origin','REPORT-18.md persistence/Cut.lean persistence/DegreeTwo.obl persistence/Idle.obl persistence/Split.obl')
 pins('triangle','f3787f8d29bc47dfc12c0d1dd4b415a5db00d1ed','new/entropy-geometric-frontier-20261228/triangle','Meridian.md pulse/Pulse.md')
+pins('degree','059b91cb886d942d57efc267251c3b84bb495491','new/relational-origin','REPORT-19.md persistence/Degree.lean')
+pins('scan','71b2f4498d796ef9c953e08d77555dae9cd1ceec','new/blueprint-scan','lean/README.md lean/Scan.lean')
+pins('joint','f0fadb4e624d78769c1133a78305e45a3351b874','new/entropy-geometric-frontier-20261228/triangle','Packet.md native/Packet.obl native/RankFour.obl')
+pins('join','ba6ed421e69fc883e488592bad55894e981bba55','new/relational-origin','REPORT-20.md REPORT-21.md persistence/control.py persistence/join.py exterior/Links.lean persistence/Echo.lean persistence/Join.lean persistence/Anonymous.obl')
+pins('scan','955d643f2fb0a939497ce750f03a17fbd5e96e8e','new/blueprint-scan','REPORT-08.md PROOF.md')
+pins('echo','d2b4a76509706cfbfdd8bc8a89b3d16a9c33a744','new/entropy-geometric-frontier-20261228/triangle','Closure.md Reading.md native/RankFour.obl echo.log')
 f=Path('pins.tsv')
 if os.environ.get('CHECK_REFS')=='1' and not f.exists():f.write_text('\n'.join(h)+'\n')
 assert f.read_text().splitlines()==h
