@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairFold · Paid acquisition</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ec;color:#102e40;margin:0 auto;padding:22px 3%;max-width:1080px;font:17px/1.5 system-ui}h1{font:600 clamp(32px,5vw,56px) Georgia;margin:8px 0}h2{font:600 26px Georgia;margin:0 0 12px}small{letter-spacing:.14em;font-weight:700;color:#006960}section{background:white;margin:30px 0;border-top:3px solid #19394b;padding:18px}button,select{font:inherit;border:1px solid #98aaa9;background:#f9fcfb;color:#12384a;border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#cef2ec}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{margin-left:auto}svg{display:block;width:100%;height:auto}p{max-width:80ch}output{color:#006960;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.chart{overflow-x:auto}svg{min-width:700px}section{padding:10px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; EXPERIMENT 11</small>
+<h1>What does a returned bit cost?</h1>
+<p>Inspect the trade between paid contacts and aged observations. The first two views use independent E/U installations of ranks six and eight. The third admits every orthonormal frame. Each chart exports as vector artwork. Scroll the figures sideways on small screens.</p>
+<section><h2>01 &nbsp; Minimum fresh draws</h2>
+<nav><label>Commission cap <select id="cap"></select></label><label>Rejections per bank <select id="retry"></select></label><button data-id="frontier">Save SVG</button></nav>
+<div class="chart" id="frontier"></div><output id="price"></output>
+<p>Six bins, ages 8–13, 12 calibration bits and one retained XOR beside a protected payload. Commissioning flips have conditional probability at most 10%. Both stages must be right with probability at least ⅔. Rejected attempts have separate reserves. The dark bars begin at zero.</p></section>
+<section><h2>02 &nbsp; What survives the delay?</h2>
+<nav><label>Age window <select id="age"></select></label><label>Precision <select id="bits"></select></label><label>Draws <select id="draw"></select></label><button data-id="ages">Save SVG</button></nav>
+<div class="chart" id="ages"></div><output id="quote"></output>
+<p>Each cell is a separate optimized experiment. The plotted value is one half minus the conditional minimax error. A cross marks exact blindness under the specified calibration drift. The comparison below the heat map uses three rank-six and five rank-eight commissioning calls. Age windows include six consecutive ticks.</p></section>
+<section><h2>03 &nbsp; Follow the coded calls</h2>
+<nav><label>Rank <select id="rank"></select></label><label>Frame <select id="frame"></select></label><label>Flip cap <select id="lies"></select></label><label>Error locations <select id="pattern"></select></label><button data-id="paths">Save SVG</button></nav>
+<div class="chart" id="paths"></div><output id="pathnote"></output>
+<p>Each column is one accepted scalar request. The three inputs are binary masks written in decimal. A red column flips the captured data bit. Subsequent queries are taken from the certified tree using the reported bits. Receipts check physical contact separately. Early leaves stop charging calls.</p></section>
+<script>
+const [J,M,P,L]=DATA_HERE;
+const $=id=>document.getElementById(id),ink='#13344a',teal='#00766f',red='#bf4b29',muted='#496479',pale='#e2e9e9'
+function txt(x,y,t,size=16,c=ink,anchor='start',w=400){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function put(id,h,body){$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+id+'">'+rect(0,0,960,h,'white')+body+'</svg>'}
+function opts(id,l,i){$(id).innerHTML=l.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('');$(id).value=i}
+const range=n=>Array.from({length:n},(_,i)=>i),ix=range(8),val=id=>+$(id).value
+const mid=(x,y,t,c=ink,s=17)=>txt(x,y,t,s,c,'middle',600)
+const line=(x,y,u,v,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const fmt=x=>x.toLocaleString('en-US'), title=t=>txt(24,38,t,23,ink,'start',700)
+function frontier(){
+ let k=val('cap'),z=J[k],r=val('retry')
+ let g=title('Fresh draws for joint success ≥ ⅔')+txt(930,37,'12 BITS   /   6 BINS',16,teal,'end',700)
+ for(let i=0;i<=5;i++){let x=200+i*110;g+=line(x,83,x,302,pale,1)+mid(x,73,i+' M',muted,14)}
+ J.forEach((d,i)=>{
+   let y=118+i*53,c=k==i?teal:ink
+   g+=txt(25,y,d.slots+' slots   /   '+d.calls+' calls',17,c,'start',600)+rect(200,y-21,d.N*.00011,28,c)+txt(919,y,fmt(d.N),19,c,'end',700)
+ })
+ g+=rect(22,329,916,96,'#eff5f2')
+ let a=[['Turn slots',z.slots+84*r],['Receipt bits',2*(z.calls+2*r)],['Tick / cut','9 / 2'],['Count threshold',fmt(z.high)]]
+ a.forEach(([s,v],i)=>{g+=mid(140+225*i,359,s,muted,16)+mid(140+225*i,400,v,ink,26)})
+ g+=txt(24,466,'Upper bound at N − 1     '+z.upperPrevious.toFixed(10),17,red,'start',600)+txt(525,466,'Attained at N     '+z.lower.toFixed(10),17,teal,'start',600)
+ put('frontier',490,g)
+ $('price').textContent=fmt(z.N)+' copies   ·   '+(z.calls+2*r)+' attempts reserved   ·   '+fmt(J[0].N-z.N)+' draws saved relative to the first row'
+}
+const A=Object.keys(M),B=Object.keys(M[A[0]])
+function ages(){
+ let i=val('age'),j=val('bits'),n=val('draw'),R=M[A[i]][B[j]]
+ let g=title('Advantage over guessing   /   '+(n+1)+' fresh draw'+(n?'s':''))+txt(925,37,'Six bins   •   darker is better',16,muted,'end',600)
+ for(let p=0;p<2;p++){
+  let x=93+435*p
+  g+=mid(x+189,81,p?'Odd ages   /   rank eight':'Even ages   /   rank six',p?red:teal,19)
+  A.forEach((age,b)=>g+=mid(x+34*b+16,112,age,i==b?ink:muted,i==b?17:14))
+  B.forEach((bits,t)=>{
+   let y=120+24*t
+   g+=txt(x-9,y+16,bits==0?'ideal':bits,t==j?16:14,t==j?ink:muted,'end',t==j?700:400)
+   A.forEach((age,b)=>{
+    let u=.5-M[age][bits][p][n][0],m=Math.max(0,Math.min(1,1+(Math.log10(u)+1)/7))
+    let rgb=(p?[175,57,24]:[0,109,102]).map(v=>Math.round(246*(1-m)+v*m))
+    let xx=x+34*b
+    if(i==b&&j==t)g+=rect(xx-2,y-2,36,26,ink)+rect(xx,y,32,22,'white')
+    g+=rect(xx+1,y+1,30,20,u?'rgb('+rgb.join(',')+')':'#eeefef')
+    if(!u)g+=mid(xx+16,y+16,'×',muted,15)
+   })
+  })
+  let adv=.5-R[p][n][0]
+  g+=mid(x+186,423,adv?'Gain   '+adv.toExponential(5):'Blind at this precision',p?red:teal,19)
+ }
+ g+=mid(490,383,'Opening age A   /   rows give calibration bits',muted,15)
+ let prob=3011499/3125000*(1-Math.max(...R.map(a=>a[n][0])))
+ g+=txt(24,468,'Ages '+A[i]+' – '+(+A[i]+5)+'     •     '+(B[j]==0?'Ideal calibration':B[j]+' bits')+'     •     Paid joint success   '+prob.toFixed(9),19,ink,'start',600)
+ put('ages',491,g);$('quote').textContent='Optimal future error    even '+R[0][n][0].toFixed(9)+'    /    odd '+R[1][n][0].toFixed(9)
+}
+function paths(){
+ let r=val('rank'),t=val('lies'),f=val('frame'),a=val('pattern'),z=P[3*r+t]
+ let [id,F,tree]=L[r][t][f],seq=[]
+ while(Array.isArray(tree)){
+  let [x,y,v,h,U,W]=tree,i=seq.length,err=t>0&&a>0&&(i==[0,0,2,1][a]||t==2&&i==[0,1,4,6][a])
+  seq.push([x,y,v,h,h^err]);tree=err?W:U
+ }
+ if(tree!==id)throw Error('incorrect terminal')
+ let g=title('Rank '+z.r+'   /   Frame '+id+'    •    '+F.join('   '))+txt(928,37,t+' FLIPS ALLOWED',15,teal,'end',700)
+ let dx=820/seq.length,x=i=>100+(i+.5)*dx
+ ;['Call','x','y','z','True','Heard'].forEach((w,i)=>g+=txt(25,91+40*i,w,16,muted,'start',600))
+ seq.forEach((row,i)=>{
+  let bad=row[3]!=row[4]
+  g+=rect(x(i)-dx/2+1,109,dx-2,194,bad?'#ffe5d9':i%2?'#eef4f4':'#e2eeeb')+mid(x(i),91,i+1,bad?red:muted,15)
+  row.forEach((w,j)=>g+=mid(x(i),131+40*j,w,bad&&j==4?red:ink,j>=3?19:16))
+ })
+ g+=line(23,261,928,261,'white')+txt(24,346,'Recovered frame '+tree+'    /    '+seq.length+' of '+z.calls+' calls',22,teal,'start',700)
+ let nums=[[6*z.r*seq.length,'Turn slots'],[(z.r-2)*seq.length,'Checks'],[fmt(z.padded),'Required paths'],[fmt(2**z.calls),'Binary capacity']]
+ nums.forEach(([n,s],i)=>g+=mid(130+i*225,406,n,ink,24)+mid(130+i*225,436,s,muted,16))
+ put('paths',465,g)
+ $('pathnote').textContent='Errors on calls   '+(seq.map((v,i)=>v[3]!==v[4]?i+1:'').filter(Boolean).join(', ')||'none')+'    ·    '+fmt(z.nodes)+' total question nodes in the full code'
+}
+opts('cap',J.map(d=>d.slots+' slots'),3);opts('retry',[0,1,2,3],0)
+opts('age',A.map(a=>a+' – '+(+a+5)),3);opts('draw',[1,2,3,4,5],4);opts('bits',B.map(b=>b==0?'Ideal':b+' bits'),3)
+opts('rank',[6,8],1);opts('frame',['E','U','Middle','Last'],1);opts('lies',[0,1,2],2);opts('pattern',['Clean','First calls','Calls 3, 5','Calls 2, 7'],3)
+for(let [id,fn] of Object.entries({cap:frontier,retry:frontier,age:ages,draw:ages,bits:ages,rank:paths,frame:paths,lies:paths,pattern:paths}))$(id).onchange=fn
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{let id=b.dataset.id,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+frontier();ages();paths()
+</script></html>

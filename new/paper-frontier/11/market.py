@@ -79,7 +79,7 @@ def checkpolicy(tree,T,D):
 if __name__=='__main__':
     M=numerators(6,37)
     A=[2,4,6,8,10,12,16,20,24,28,32]
-    B=[0,10,12,14,16,20,24,28,32]
+    B=[0,10,11,12,14,16,20,24,28,32]
     atlas={a:{b:[solve(M,a,b,p)for p in [0,1]] for b in B}for a in A}
     audits=[solve(M,8,b,p,audit=True)for p in [0,1] for b in [0,14]]
     for j,V in enumerate(json.loads((Path(__file__).resolve().parent.parent/'10'/'risk.json').read_text())):

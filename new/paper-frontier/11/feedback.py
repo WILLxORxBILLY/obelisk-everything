@@ -62,4 +62,19 @@ P=[(0,1),(1,0)]
 for h in range(n):P=extend(P,E,{(2,3):taps[2,3]},E**h)
 easy=risk(P,E**n)
 assert easy<g<f and n==44
-print(json.dumps(dict(n=n,even=float(easy),adaptive=str(g),open_loop=str(f),errors=[float(g),float(f)],nodes=nodes,roots=ids,first=str(mix)),indent=1))
+# Even quota counterexample. Favor bit zero slightly at the second bank.
+p=F(3,100)
+front=majority(3,p)
+d=F(3,1000)
+bias=(1-p)*d/(2*p*(1-p))
+assert 0<bias<F(1,2)
+# inverse-weight mixture equalizes the two paid successes
+a,b=(1-z for z in replay(ids[0]))
+c,h=(1-z for z in replay(ids[1]))
+m=((1-d)*h-(1+d)*c)/((1+d)*(a-c)-(1-d)*(b-h))
+assert 0<m<1
+value=(1+d)*(m*a+(1-m)*c)
+assert value==(1-d)*(m*b+(1-m)*h)
+assert (1-d)*(1-easy)>value>1-risk(H,D**n)
+example=dict(p=float(p),tie=float(F(1,2)+bias),weight=float(m),separate=float(front*(1-p)*(1-risk(H,D**n))),joint=float(front*(1-p)*value))
+print(json.dumps(dict(n=n,tieTest=example,even=float(easy),adaptive=str(g),open_loop=str(f),errors=[float(g),float(f)],nodes=nodes,roots=ids,first=str(mix)),indent=1))
