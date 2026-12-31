@@ -142,6 +142,9 @@ report "checks/lincoln/whole.py" $rc "$(echo "$out" | tail -1)"
 out=$(python3 -I "$FW/checks/lincoln/dry.py" 2>&1); rc=$?
 [ "$out" = "$(cat "$FW/checks/lincoln/dry.log")" ] || rc=1
 report "checks/lincoln/dry.py (round 46: own step, one act left out, stops after 3, 49 or 77 acts)" $rc "$(echo "$out" | tail -1)"
+out=$(bash "$FW/checks/ellis/computed/push_count.sh" 2>&1 | grep -v ": 0 totals"); rc=$?
+[ "$out" = "$(cat "$FW/checks/ellis/computed/push_count.log")" ] && rc=0 || rc=1
+report "checks/ellis/computed/push_count.sh (strings that pass beads: the numbers allow a push)" $rc "$(echo "$out" | sed -n 3p)"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
