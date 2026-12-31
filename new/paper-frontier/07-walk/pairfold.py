@@ -29,7 +29,7 @@ def rows(m,schedule):
         for t in range(1,max(ticks)+1):
             x=advance(x)
             if t in ticks:r[t,i]=[x[a][b] for a,b in cells(m)]
-    return [r[q] for q in schedule]
+    return [r[t,i] for t,i in schedule]
 
 def physical(m,schedule):
     return [[F(v,4**t) for v in row] for row,(t,i) in zip(rows(m,schedule),schedule)]

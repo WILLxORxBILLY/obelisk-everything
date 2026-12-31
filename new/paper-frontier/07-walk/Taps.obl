@@ -1,0 +1,21 @@
+model Taps {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read cut10 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read cut11 = [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read cut12 = [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+read cut20 = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read cut21 = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+read cut30 = [0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+read cut31 = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0]
+read cut32 = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1]
+read cut40 = [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0]
+read cut41 = [0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+read corner = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read square = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+refute covers([cut10,cut11,cut12,cut20,cut21,cut30,cut31,cut32],corner)
+refute covers([cut40,cut41],corner)
+prove covers([cut10,cut11,cut12,cut20,cut21,cut30,cut31,cut32,cut40,cut41],corner)
+prove covers([cut10,cut11,cut12,cut20,cut21,cut30,cut31,cut32,cut40,cut41],square)
+prove covers([square],[cut10,cut11,cut12,cut20,cut21,cut30,cut31,cut32,cut40,cut41])
