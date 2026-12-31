@@ -1,0 +1,96 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Incidence.obl 4ea2b079d756544462d531b00f3f9ae0b85c2d1b12c382edd18ae37952513872
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 covers proved {'attained_classes': 4, 'status': 'determined'}
+5 covers refuted {'answers': [0, 1], 'collision': [2, 3], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+6 covers refuted {'answers': [0, 1], 'collision': [1, 3], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+8 cancel proved {'in_cancellation_dual': True, 'subset': [0, 1, 2, 3]}
+9 cancel refuted {'in_cancellation_dual': False, 'subset': [0, 1, 2, 3]}
+10 build refuted {'cancellation_subset': [0, 1, 2, 3], 'reason': 'cancellation_obstruction'}
+11 build proved {'budget': 1, 'gates_used': 1, 'status': 'synthesized'}
+12 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+13 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+14 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+15 covers proved {'attained_classes': 6, 'status': 'determined'}
+16 covers proved {'attained_classes': 6, 'status': 'determined'}
+17 covers refuted {'answers': [1, 0], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+18 covers refuted {'answers': [1, 0], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+19 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+20 covers refuted {'answers': [1, 0], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+21 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+22 build refuted {'budget': 1, 'reason': 'shared_budget_insufficient'}
+23 build proved {'budget': 2, 'gates_used': 2, 'status': 'synthesized'}
+24 build refuted {'cancellation_subset': [0, 1, 2, 3], 'reason': 'cancellation_obstruction'}
+25 build proved {'budget': 1, 'gates_used': 1, 'status': 'synthesized'}
+26 build proved {'budget': 0, 'gates_used': 0, 'status': 'synthesized'}
+27 build refuted {'cancellation_subset': [2, 3, 4, 5], 'reason': 'cancellation_obstruction'}
+28 build proved {'budget': 1, 'gates_used': 1, 'status': 'synthesized'}
+29 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+30 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+31 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+32 build refuted {'budget': 1, 'reason': 'shared_budget_insufficient'}
+33 build proved {'budget': 2, 'gates_used': 2, 'status': 'synthesized'}
+34 covers refuted {'answers': [0, 1], 'collision': [2, 3], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+35 covers refuted {'answers': [0, 1], 'collision': [1, 3], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+36 covers refuted {'answers': [0, 1], 'collision': [0, 4], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+37 positive judgments and 37 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 06251d662052240c6662190a8cf39e98cb08d8e5488a998c7f57474665b99320
+'Cert_Incidence.modelD_valid' depends on axioms: [propext]
+'Cert_Incidence.alg_z_verified' depends on axioms: [propext]
+'Cert_Incidence.j_0_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_1_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_2_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_3_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Incidence.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_8_cancel_checked' depends on axioms: [propext]
+'Cert_Incidence.j_9_cancel_checked' depends on axioms: [propext]
+'Cert_Incidence.j_10_build0_refuted' depends on axioms: [propext]
+'Cert_Incidence.j_11_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_12_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_13_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_14_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_15_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Incidence.j_16_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Incidence.j_17_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_18_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_19_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_20_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_21_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_22_build1_refuted' depends on axioms: [propext]
+'Cert_Incidence.j_23_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_23_build_target_1' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_24_build0_refuted' depends on axioms: [propext]
+'Cert_Incidence.j_25_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_25_build_target_1' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_26_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_26_build_target_1' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_27_build0_refuted' depends on axioms: [propext]
+'Cert_Incidence.j_28_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_28_build_target_1' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_29_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_30_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_31_force_checked' depends on axioms: [propext]
+'Cert_Incidence.j_32_build1_refuted' depends on axioms: [propext]
+'Cert_Incidence.j_33_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_33_build_target_1' depends on axioms: [propext, Quot.sound]
+'Cert_Incidence.j_34_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_35_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Incidence.j_36_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 1b06e117994ec928482ed1741145d8419395d691b3c3a70fd2c3a96ac78c4235
+Label-code rank with unit 10 | plus one sign 11 | plus full delay bank 269
+302 joint atoms | 277 positive, 25 negative | 6925 opposite pairs | products [(0, 4573), (1, 2296), (2, 56)]
+One delay 295 -> 302. All delays 552 -> 2358. Full atom bank 552 -> 805 -> 4382
+Simultaneous shared products above the respective input banks: 7 | 1806 | 3830
+Active selector pairs by quotient dimension [(0, 4), (1, 1524), (2, 64008)]
+Checkerboard at phases 5 0 raw codes 101 164 area / pi 1/294 171/50176
+Native columns matched 33
+Rank-two turn, original active rows [387, 450, 899, 962, 1411, 1474] and mixed flat/active table passed
+PASS
