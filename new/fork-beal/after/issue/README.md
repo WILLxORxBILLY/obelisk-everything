@@ -2,6 +2,7 @@
 
 [Numbered report](REPORT.md) · [Study](../../README.md) · [Starting pins](pins.tsv) · [Original source ledger](../../PROVENANCE.md)
 
+* [Sharp prices](BARRIERS.md) · [Matcher audit](align.py) · [Gates](align.json) · [Results](align.log) · [Executable issuer](compare.py) · [Receipts](compare.json) · [Run](compare.log)
 * [Information and policies](POLICY.md) · [Uniform comparison and capacity theorem](WINDOWS.md) · [Supporting Lean](Issue.lean) · [Log](Issue.log)
 * [Observer and actual histories](OBSERVER.md) · [Independent calculation](observer.py) · [Exact data](observer.json) · [Output](observer.log)
 * [Executable ports](PORTS.md) · [Inspection](ports.py) · [Cases](ports.json) · [Output](ports.log) · [Lean](Ports.lean) · [Log](Ports.log)
@@ -19,7 +20,7 @@ Run in this directory with Python 3.12, Lean 4.36.0 and Mathlib fc4f59e577feb1a4
 ~~~sh
 set -eo pipefail
 python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
-for name in observer ports; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+for name in observer ports align compare; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 (cd native && python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/kernel | diff -u verify.log -)
 ~~~
 

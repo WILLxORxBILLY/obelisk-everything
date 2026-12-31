@@ -35,3 +35,13 @@ The [dictionary and enactment check](OBSERVER.md#o5-the-32-words-force-and-actua
 Consider fixed schedules on affine inputs, using binary sums, actual F18 turns and affine requirements on the recorded profiles and hits. Measure the number of values of one slot at a fixed time over a subset of accepted seeds. Suppose polynomially many unknown subsets cover the successes and each slot at each cut takes at most two values per subset. An affine splitting algorithm estimates the acceptance fraction to inverse polynomial accuracy on **any** prefix with polynomial total work. Hence C3 yields actual conservative capacities for sufficiently rare marked predicates in this representation. One subset of inverse-polynomial mass already suffices for witness search. No such subset is handed to the algorithm.
 
 For three possible values, even one required hit and fixed instructions with cleanup can express general dense search. Furthermore, preserving all accepted tapes of the binary inner-product graph under any such recompilation demands exponentially many two-value subsets. This is an obstruction to a particular universal compiler. The same graph has an easy single witness.
+
+## 5. How much matching is necessary?
+
+[Sharp construction and restrictions](BARRIERS.md) · [Actual issued calls](compare.json) · [Compiler](compare.py)
+
+There is a linear-size family where a single-point comparison needs exactly $r$ shared products to match two uniform suffixes without a false win. Every cheaper matching leaves at least one false win per sixteen tapes, even with extra initialization coins and a compiler that sees the whole disclosure. Two samples per packet remove the obstruction with zero matching products. Requiring the more general menu at exponentially fine gaps in polynomial time would place PP in NP. W2 uses only inverse polynomial gaps.
+
+The executable control takes an 82-bit source. The full ternary controller prints 9,463,284 bits of queries. A short two-attempt binary test is also legal on that particular fixture. Removing one alignment makes it mixed. These costs illustrate why an existential comparison plan cannot be priced as a single paid change.
+
+**What remains.** The port obstruction permits a generous overcover of the leaks. Can one uniformly compile such an overcover, without preserving their full support or obtaining deterministic density estimates first? A positive general answer with the C2 guarantees would already yield dense search by W4.
