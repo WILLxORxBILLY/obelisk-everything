@@ -1,0 +1,21 @@
+# Persistent corruption of the cubic table
+
+## Exact threshold
+
+Suppose the source service is stable and already bound. The response to every ordered triple in $V^3$ has a fixed binary value. An arbitrary set of entries of uniform density $\rho$ may be wrong. The function need not be trilinear. The target belongs to the calibrated frame family. For any fixed $\rho<21/128$, the noisy acquisition result in [Theorem P5](Theorem.md) holds with a gap-dependent constant. The same statement holds on the quotient table after reference subtraction, if that is the actual specified domain. We do not infer a density bound on a chosen slice from one on the whole domain.
+
+The central device is a local correction procedure that gives *fresh conditional* reliability even for a persistently corrupted question. Its cost is independent of ambient rank for fixed gap. The proof constant is large and the general construction is not a benchmark recommendation.
+
+Subtract the known reference frame cubic on every issued question. The correct difference D is alternating. A nonzero alternating trilinear form has support at least $21/64$ on uniform triples. Indeed its radical has codimension at least three since it descends to that quotient. After contracting one argument outside the radical, the remaining alternating matrix has rank at least two. The final nonzero linear functional is one on half of its inputs. Multiply $7/8,3/4,1/2$. This applies on every auxiliary dimension.
+
+Fix any requested triple $(x,y,z)$, including one selected using previous replies. Let $U=\mathbb F_2^{3+m}$ and choose a random linear map P sending its first three axes to x,y,z, and the last m axes to fresh independent uniform ambient vectors. For all triples in U ask the corresponding image triples, subtracting the reference there. Decode to the closest alternating form on U and return its first coordinate. The pullback of D is in this code even when P is singular. It is uniquely closest if the fraction Z of corrupted restriction entries is below $21/128$.
+
+To prove the bound, pick an independent uniform auxiliary triple. Its last-m-coordinate parts are independent as vectors except with probability at most $7\cdot2^{-m}$ by the union bound over nonzero dependencies. For fixed auxiliary inputs of full tail rank their three images are independent uniform ambient vectors. For *two* independently chosen triples the same reasoning excludes six-vector dependencies except with probability at most $63\cdot2^{-m}$. Consequently
+$$|\mathbb E Z-\rho|\le7\cdot2^{-m},\qquad
+|\mathbb E Z^2-\rho^2|\le63\cdot2^{-m},\qquad
+\mathbb E (Z-\rho)^2\le77\cdot2^{-m}.$$
+Write $\Delta=21/128-\rho$. Choose $2^m\ge308/\Delta^2$. Markov on the squared deviation makes the probability of a wrong local answer at most 1/4. This bound holds conditionally on every earlier history with fresh P. Apply the stochastic part of P5. Each local call uses $2^{3(3+m)}$ questions and a search over $2^{\binom{3+m}{3}}$ small forms. These are constants only at fixed gap. [static.py](static.py) implements the inner procedure and small controls. We did not run the asymptotic proof-sized dictionaries.
+
+**Sharpness.** In dimension at least four change the first four axes by $I+\mathbf1\mathbf1^t$ on those coordinates. Its columns are orthonormal. The two cubics differ on distinct triples in that block, vanish in difference on repeats and involve no outside directions. The nonzero alternating difference descends through the four-block unit to a three-dimensional determinant. Hence the relative distance is exactly $21/64$. Split the differing entries in half. The resulting table is at distance $21/128$ from either frame, so even full access cannot disambiguate the two. On three quotient bits [checks.py](checks.py) verifies 168 differing ordered triples among 512, correction of a targeted 83 flips and the 84-flip ambiguity.
+
+For small corruption a much cheaper variant expands $D(x,y,z)$ by replacing each input with the sum of a uniform vector and its translate by that input. The XOR of eight readings is correct unless some reading was corrupted. Each triple is marginally uniform so failure is at most $8\rho$. This suffices directly below 1/16. Neither table result applies to an adversary that concentrates flips **in time** according to the evolving query history.

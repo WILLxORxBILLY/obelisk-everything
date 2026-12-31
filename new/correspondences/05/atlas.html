@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Can a noisy comparison be reused? · Obelisk 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee9;color:#132e42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header,footer,.tools,nav,label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between;border-top:3px solid #173349;padding-top:13px;font:13px ui-monospace,monospace;letter-spacing:.09em}
+h1,h2{font:normal clamp(32px,5vw,61px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:22px 0 15px}h2{font-size:30px}p{max-width:88ch;margin:10px 0 18px}
+button,select{color:inherit;border:1px solid #9aafba;background:#fffefa;border-radius:5px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button:hover,select:hover{background:#d7ebe4}
+button[aria-pressed=true],.go{background:#15344b;color:white}nav{border-bottom:1px solid #b8c3c6;padding-bottom:18px}
+figure{margin:16px 0;border:1px solid #ccd4d1;overflow-x:auto}svg{display:block;width:100%;min-width:680px}
+input{accent-color:#008173;max-width:170px}label{font-size:14px;font-weight:600}output{display:block;color:#075d55;font-weight:650}
+details{margin:16px 0 30px;max-width:86ch}summary{cursor:pointer}footer{border-top:1px solid #bdc8c9}a{color:#006c65}
+@media(max-width:680px){main{padding:14px}nav{gap:5px}button{padding:9px}}
+</style>
+<main><header><span>OBELISK / CORRESPONDENCES 05</span><span>PAPERS · ATTACK C</span></header>
+<h1>Can a noisy comparison be reused?</h1>
+<p>Trace a return through six residents, check the error budget of each acquisition batch, then run the trained interaction on the recovered frame. The first view models wiring. It cannot attest the physical identity of a resident.</p>
+<nav><button>01 · Bind the return</button><button>02 · Recover the frame</button><button>03 · Use the product</button></nav>
+<section><h2>Test the continuing signal</h2><div class="tools"><label>Last gate <select id="route"><option>One bypass</option><option>Same actor</option><option>Cyclic swap</option><option>Equal-profile copy</option></select></label><label>Lane <select id="lane"></select></label><label>Launch column <select id="col"></select></label></div>
+<figure></figure><output></output><details><summary>Read the paired pilot</summary><p>Each lane first encounters the displayed atom. Its last effective column is the returning profile multiplied by its hit on the common selector. XOR the last effective and first columns and change coordinates by the inverse frame to get the discrepancy matrix D. Its entries can be read by paired echoes without seeing these lane labels. The diagram exposes the simulated fixture for inspection.</p></details></section>
+<section hidden><h2>Count coded replies</h2><div class="tools"><label>Experiment <select id="rank"></select></label><label>Damage <select id="model"><option value="burst">Targeted burst</option><option value="bsc">Seeded 1% flips</option></select></label><label>Extra flips per batch <input id="more" type="range" min="0" max="65" value="0"></label></div>
+<figure></figure><output></output><details><summary>What the guarantees cover</summary><p>The archived burst uses exactly one fewer flip than each strict decoding threshold. The 1% experiment is an empirical stress test without extra amplification. Moving the slider tests only the count guarantee. It does not rerun the decoder. A red count leaves the proof radius and can still decode. Two raw echoes contribute to one pilot bit.</p></details></section>
+<section hidden><h2>Operate on the recovered atoms</h2><div class="tools"><label>p <select id="p"></select></label><label>q <select id="q"></select></label><label>Keep output <select id="keep"><option>0</option><option>1</option></select></label><label>Noise <input id="amp" type="range" min="-50" max="50" value="24"></label><label><input type="checkbox" id="wrong">Use reference frame</label></div>
+<figure></figure><output></output><details><summary>What is learned?</summary><p>Each atom receives two signs. A shared two-channel CAN layer computes two wedges and two directed activations. Its archived trained weights encode the four possible pairs. The closest level recovers the bits. Only label 3 contributes to the product. Profile numbers are binary masks displayed in decimal.</p></details></section>
+<footer><button onclick="save()" class="go">Export current SVG</button><span>LOCAL · NO EXTERNAL REQUESTS</span></footer></main><script>
+const runs=[{"r": 8, "mode": "burst", "echoes": 2720, "batches": [[400, 4, 3], [400, 4, 3], [240, 2, 1], [1280, 8, 7]]}, {"r": 8, "mode": "bsc", "echoes": 2720, "batches": [[400, 4, 3], [400, 4, 3], [240, 2, 2], [1280, 8, 8]]}, {"r": 16, "mode": "burst", "echoes": 18592, "batches": [[3136, 16, 15], [3136, 16, 15], [1120, 8, 7], [8064, 4, 3]]}, {"r": 16, "mode": "bsc", "echoes": 18592, "batches": [[3136, 16, 24], [3136, 16, 26], [1120, 8, 14], [8064, 4, 75]]}, {"r": 24, "mode": "burst", "echoes": 42592, "batches": [[7744, 36, 35], [7744, 36, 35], [4928, 24, 23], [1760, 12, 11], [12672, 6, 5]]}, {"r": 24, "mode": "bsc", "echoes": 42592, "batches": [[7744, 36, 77], [7744, 36, 75], [4928, 24, 52], [1760, 12, 18], [12672, 6, 138]]}, {"r": 32, "mode": "burst", "echoes": 103200, "batches": [[14400, 64, 63], [14400, 64, 63], [8640, 48, 47], [3360, 16, 15], [48000, 32, 31]]}, {"r": 32, "mode": "bsc", "echoes": 103200, "batches": [[14400, 64, 161], [14400, 64, 138], [8640, 48, 92], [3360, 16, 29], [48000, 32, 463]]}];
+const weights=[[[1.0013845891193227, 0.0004234773057089034], [1.4611687109347924e-05, 1.0026206489270288]], [[-2.0013112677322766, -0.0004218825926966677], [1.0377603775899368e-05, 1.0013846758286897]], [[0.31658853202587484, -0.00658853202587498, 0.0012810504577315976, -0.0016463672931881909], [0.31611810020249725, -0.006118100202497321, 0.001198621273676713, -0.0015277204693411681]], [[0.0006876071609741433], [0.0006236294720819268]]];
+const atoms=[7, 11, 13, 14, 16, 32];
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),seq=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0);
+const ink='#14344b',green='#00786b',cold='#d7eee6',hot='#b44220',pale='#f8dfd1',grey='#526876',mist='#e6ecee',paper='#fffefa';
+const txt=(x,y,t,n=16,c=ink,a='start',f='Arial,sans-serif')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'" font-family="'+f+'">'+t+'</text>';
+const box=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,X,Y,c=mist,w=2)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const stat=(x,y,t,u)=>txt(x,y,t,30,ink,'start','Georgia,serif')+txt(x,y+24,u,15,grey);
+let active=0;const panels=all('section'),names=['binding','batches','tile'];
+function show(k){active=k;panels.forEach((s,i)=>{s.hidden=i!==k;all('nav button')[i].setAttribute('aria-pressed',i===k)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+function paint(i,title,body,note,answer){
+ panels[i].querySelector('figure').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 980 510"><title>'+title+'</title>'+box(0,0,980,510,paper,0)+txt(30,32,'OBELISK   /   05.0'+(i+1),14,green)+txt(950,32,['PAIRED PILOT','CODED BATCHES','TRAINED SITE'][i],14,grey,'end')+txt(30,78,title,31,ink,'start','Georgia,serif')+body+line(30,457,950,457)+txt(30,488,note,16,grey)+'</svg>';
+ panels[i].querySelector('output').textContent=answer;
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([panels[active].querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[active]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const val=s=>+$(s).value,opt=(s,arr)=>arr.forEach(t=>$(s).add(new Option(t,t))),mask=i=>1<<i,bits=seq(6).map(mask),xor=xs=>xs.reduce((a,b)=>a^b,0),hit=(x,y)=>sum(bits.map(t=>+!!(t&x&y)))%2;
+for(let t of ['lane','col'])opt(t,seq(6));for(let t of ['p','q'])opt(t,seq(64));opt('rank',[8,16,24,32]);$('rank').value=32;$('p').value=1;$('q').value=2;
+const mid=(x,y,t,n=17,c=ink)=>txt(x,y,t,n,c,'middle');
+function binding(){
+ let r=$('route').selectedIndex,i=val('lane'),col=val('col'),A=atoms.map((u,j)=>!r&&i===j?0:r===2?atoms[(j+1)%6]:u),D=bits.map(x=>xor(atoms.map((v,j)=>hit(x,v)?A[j]^v:0))),bad=D.some(Boolean),s='';
+ ;['Lane','First','Middle','Return'].forEach((t,j)=>s+=mid([54,140,260,382][j],122,t,15,grey))
+ atoms.forEach((v,j)=>{let y=158+j*45,c=v===A[j]?green:hot;
+ s+=mid(54,y+6,j)+line(140,y,382,y,c,3)+dot(140,y,18,ink)+mid(140,y+5,v,15,paper)+box(222,y-15,76,30,mist)+mid(260,y+5,'t / 0',15)+dot(382,y,18,c)+mid(382,y+5,A[j]||'–',15,paper)})
+ s+=line(466,106,466,424)+mid(705,122,'Corrected discrepancy D',18);
+ D.forEach((w,j)=>{let x=589+43*j;s+=mid(x,153,j,15,j===col?hot:grey);bits.forEach((b,k)=>{let c=!!(w&b),y=178+39*k;s+=box(x-18,y-16,36,34,c?hot:j===col?cold:mist)+mid(x,y+7,+c,17,c?paper:ink)})})
+ s+=mid(705,435,'Column '+col+'  →  mask '+D[col],17,bad?hot:green);
+ paint(0,bad?'The return disagrees with its first profile':r===3?'A copy with the same profile passes':'The full discrepancy matrix vanishes',s,'Rank six   /   Profile masks shown for explanation. The acquisition routine receives scalar returns only.',bad?'Reject · nonzero discrepancy.':r===3?'Numerical pass · token identity remains unresolved.':'Pass within the fixed profile model.')
+ return D
+}
+function batches(){
+ let run=runs.find(r=>r.r===val('rank')&&r.mode===$('model').value),list=run.batches,s='',extra=val('more'),ok=true,n=sum(list.map(a=>a[0]));
+ ;['Question box','Coded responses','Flips','Safe through'].forEach((t,j)=>s+=txt([32,228,699,814][j],125,t,15,grey))
+ list.forEach(([cnt,h,b],i)=>{let y=160+i*43,k=b+extra,safe=k<h;ok=ok&&safe;
+ s+=txt(32,y+6,!i?'Paired pilot':i===list.length-1?'Final box':'Selector '+i,17)+box(228,y-13,340,24,mist)+box(228,y-13,340*cnt/Math.max(...list.map(a=>a[0])),24,i?green:ink)+txt(593,y+5,cnt,16)+box(693,y-14,70,27,safe?cold:pale)+mid(728,y+5,k,17,safe?green:hot)+mid(853,y+5,h-1)})
+ s+=line(32,362,950,362)+stat(32,403,n,'Coded bits')+stat(320,403,run.echoes,'Raw echoes')+stat(645,403,3*run.r*run.echoes,'Lane turns')
+ paint(1,'Rank '+run.r+'   /   '+(extra?'Stress the correction limit':'Measured acquisition cost'),s,'Each box uses fresh scalar comparisons. The pilot costs two echoes per bit. Counts exclude restoration.',(ok?'Inside every guaranteed radius.':'Outside at least one guaranteed radius.')+(extra?' Added '+extra+' flips per box for accounting only.':' The archived decoder recovered the frame.'))
+ return ok
+}
+const mv=(A,x)=>A.map(r=>sum(r.map((t,i)=>t*x[i]))),f=t=>t/(1+Math.exp(-t))
+function tile(){
+ let p=val('p'),q=val('q'),h=$('wrong').checked?bits:atoms,k=$('keep').selectedIndex,s='',amp=val('amp')/100,[A,B,W,b]=weights,expected=xor(atoms.filter(t=>hit(p,t)&&hit(q,t))),actual=0,ok=true;
+ ;['Atom','Bits','Wedge','Kept output + noise','Label','AND'].forEach((t,i)=>s+=mid([76,202,351,546,755,893][i],128,t,16,grey))
+ h.forEach((t,i)=>{let a=hit(p,t),d=hit(q,t),[u,v]=mv(A,[2*a-1,1]),[w,z]=mv(B,[2*d-1,1]),l=u*z-v*w,y=mv(W,[l,-l,f(u*z),f(v*w)])[k]+b[k][0]+amp,j=Math.min(3,Math.max(0,Math.round((y+1)*1.5))),good=j===a+2*d;
+ if(j===3)actual^=t;ok=ok&&good;let Y=163+i*39;
+ s+=box(34,Y-19,904,34,i%2?paper:mist)+mid(76,Y+4,t)+mid(202,Y+4,a+'   '+d)+mid(351,Y+4,l.toFixed(3))+mid(546,Y+4,y.toFixed(4))+mid(755,Y+4,j,17,good?green:hot)+dot(893,Y-2,14,j===3?green:ink)+mid(893,Y+3,+(j===3),15,paper)})
+ s+=txt(35,425,'p = '+p+'     q = '+q,21)+txt(310,425,'True product   '+expected,21)+txt(659,425,'Decoded   '+actual,21,actual===expected?green:hot)
+ paint(2,'Reuse a single learned interaction at all six sites',s,'Retained channel '+k+'   /   Added noise '+amp.toFixed(2)+'   /   '+(Math.abs(amp)<.25?'Inside the uniform letter guarantee.':'Check the observed letters individually.'),(ok?'All local letters recovered.':'One or more letters changed.')+(h===bits?' The reference frame may give the wrong product.':' Using the native acquisition.'))
+ return ok&&actual===expected
+}
+all('input,select').forEach(e=>e.oninput=()=>[binding,batches,tile][active]());binding();batches();tile();show(0)
+</script></html>
