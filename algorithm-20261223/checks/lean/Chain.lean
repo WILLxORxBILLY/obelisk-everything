@@ -13860,6 +13860,19 @@ theorem relation_ref {I : Type} (r : I) (s : I → Bool) : relation r s r = fals
   simp [relation]
 end RecordBits
 
+
+namespace Comparison
+namespace Restore
+variable {V : Type} (C : Comparison V)
+/-- One restoring turn (Beal transcript, lines 250 to 252): if B(x, z) = 1 and D = x + z, the turn by D sends z to x. -/
+theorem restore_turn (x z : V) (h : C.B x z = true) : C.T (C.add x z) z = x := by
+  unfold T
+  rw [C.B_add_left, h, C.B_self]
+  simp only [Bool.xor_false, if_true]
+  rw [C.add_comm x z, ← C.add_assoc, C.add_self, C.add_comm, C.add_zero]
+end Restore
+end Comparison
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -14298,3 +14311,4 @@ end ObeliskChain
 #print axioms ObeliskChain.RecordBits.relative_iff
 #print axioms ObeliskChain.RecordBits.pattern_occurs
 #print axioms ObeliskChain.RecordBits.relation_ref
+#print axioms ObeliskChain.Comparison.Restore.restore_turn

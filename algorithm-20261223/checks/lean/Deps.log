@@ -1,4 +1,4 @@
-955 theorems
+956 theorems
 A_mod4 <- [code_facts, hb_lt]
 Bd_alternating <- [xs_xor]
 Bd_eval <- []
@@ -34,6 +34,7 @@ Comparison.L_cx <- [Comparison.add_assoc, Comparison.add_comm, Comparison.sm_xor
 Comparison.L_cz <- [Comparison.add_zero]
 Comparison.L_ex <- [Comparison.add_zero]
 Comparison.L_inj <- [Comparison.L_cx, Comparison.add_self, ProdCo.cx_eq]
+Comparison.Restore.restore_turn <- [Comparison.B_add_left, Comparison.B_self, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero]
 Comparison.T_by_zero <- [Comparison.B_zero_left]
 Comparison.T_eq_iff <- [Comparison.T_invol]
 Comparison.T_eq_zero_iff <- [Comparison.T_ne_zero, Comparison.T_zero]
