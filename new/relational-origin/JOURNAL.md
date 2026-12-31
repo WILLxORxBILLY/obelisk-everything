@@ -186,3 +186,7 @@ The optimal fresh alphabet uses the opposite quadratic sign from 07. Rank four h
 ## 27–30 · Verified replay
 
 The full replay with Lean 4.15.0, six native suites and the offline explorer exited zero. I checked all six original files against the Git blobs at 455a8bb6 and the later framework branch. Both sets agree. The explorer cross-checks every initial rank-four alphabet and every later menu on a maximal preparation. [Handoff and precise scopes](SILENCE.md).
+
+## 31 · Positive triples and the moving reader
+
+[Heads](heads-40.tsv) include the exact FAIR-LAW note, Blueprint 11 and Observer 29. I used the earlier classification of positive-additive weights to compute the universal extension and verified two-receiver transport in Lean 4.15 and on native profiles. The first rank-four candidate for calibrating with two hits left a singular direction. The corrected example uses (1,2) and (1,15), with perpendicular 12. The exhaustive actor-bank check and all 41 isolated native reversals passed.

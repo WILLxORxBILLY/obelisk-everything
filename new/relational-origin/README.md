@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[31 · Transporting the occurrence partition](REPORT-31.md)
+
 [**What one occurrence can certify**](SILENCE.md) · [Interactive experiment](silence.html) · [Four vector figures](SILENCE.md#four-vector-figures)
 
 [29 · Intrinsic marks](REPORT-29.md) · [30 · Completion and common descendants](REPORT-30.md)
