@@ -1,5 +1,9 @@
 # Can a relationship define an expression?
 
+[**Where did the change happen?**](APERTURE.md) · [Animated trajectories](aperture.html) · [Replay](APERTURE.md#replay)
+
+[46 · A common first hit can exhaust all common choices](REPORT-46.md)
+
 [45 · Can the aperture choose its own actor?](REPORT-45.md) · [Premise ledger](APERTURE-LEDGER.md) · [Native exchange](aperture/README.md)
 
 [44 · When does a transfer force its own receipt?](REPORT-44.md)

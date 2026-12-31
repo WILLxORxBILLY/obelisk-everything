@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The aperture · Obelisk 44 and 45</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f1ec;color:#192e42;font:16px/1.55 system-ui,sans-serif}main{width:min(1160px,96%);margin:auto;padding:30px 0 52px}header,section,footer{padding:clamp(14px,3vw,36px)}header{background:#122c41;color:#fafbf5;border-radius:18px;margin-bottom:18px;background-image:radial-gradient(ellipse at top right,#19595f,transparent 67%)}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.03em;margin:12px 0}h1{font-size:clamp(36px,5vw,66px)}h2{font-size:clamp(27px,3vw,42px)}
+p{max-width:84ch;margin:10px 0 18px}header p{color:#d5e6eb}.cap{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#08645c}header .cap{color:#9cdcca}section{background:white;border-radius:18px;margin-bottom:18px;box-shadow:0 1px 4px #16384d0a}a{color:#08645c}header a{color:white;text-underline-offset:5px}nav,.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{gap:18px;font-size:14px}.bar{margin:14px 0}button,select{font:inherit;font-weight:600;font-size:14px;color:inherit;cursor:pointer;border:1px solid #aec1bf;border-radius:7px;background:#fff;padding:10px 14px;max-width:100%;min-height:42px}button:focus-visible,select:focus-visible{outline:3px solid #c54e22;outline-offset:2px}button:hover{background:#e4f2ec}button.active,button[aria-pressed=true]{background:#076959;color:white;border-color:#076959}button:disabled{opacity:.53;cursor:default}label{font-size:14px;font-weight:650;max-width:100%}select{margin-left:4px}figure{margin:0;min-width:0;background:#f7f8f4;border-radius:12px;border:1px solid #e2e8e1;overflow:hidden}svg{display:block;width:100%;height:auto}.pair,.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.layout{grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);align-items:start}.note{color:#455f70;font-size:14px}.card{padding:16px 18px;background:#e8f4ef;border-radius:10px;line-height:1.5;margin:12px 0}.warn{background:#faeee5}.inset{padding:6px 0;min-width:0}input{accent-color:#076959;max-width:100%}#clock{flex:1;min-width:90px}.key{display:inline-block;font-weight:700;padding:1px 8px;border-radius:5px}.mono{font-variant-numeric:tabular-nums}.slide{overflow-wrap:anywhere;min-height:52px}.small{font-size:13px}#omits button{padding:7px 11px}.bar>label{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+@media(max-width:780px){.pair,.layout{grid-template-columns:1fr}.bar{gap:6px}button,select{padding:9px 10px}main{padding:8px 0}nav{gap:9px}#clock{flex-basis:100%}header,section{border-radius:12px}p{font-size:15px}}@media print{header{color:#142e43;background:white}header p{color:#142e43}nav,.bar{display:none}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="cap">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; / &nbsp; 44–45</div>
+<h1>Where did the change happen?</h1>
+<p>Two different networks produce the same answer to every external input. Inspect a single transfer, withhold a gate and follow the choices that can keep a destination waiting forever.</p>
+<nav><a href="#actors">01 Actors</a><a href="#test">02 Omission</a><a href="#avoid">03 Permissions</a><a href="#repeat">04 Recurrence</a></nav></header>
+<section id="actors">
+<div class="cap">01 &nbsp; / &nbsp; Symmetry and choice</div><h2>Same output, different actors</h2>
+<p>The input is stationary. A local rule enables ready sites with two or more ready neighbors and those with no such neighbor among their contacts. Each enabled turn moves one contribution from the left bank to the right.</p>
+<div class="bar"><label>Input <select id="launch"></select></label><button id="reboot">Reset</button><button id="play" class="active">Play</button><button id="step">Next batch</button><input type="range" min="0" max="2" value="0" id="clock" aria-label="Number of committed batches"></div>
+<div class="pair"><figure id="cube"></figure><figure id="dense"></figure></div>
+<p class="note"><span class="key" style="background:#ffe2bc">Enabled</span> <span class="key" style="background:#e0e6f8">Waiting</span> <span class="key" style="background:#097166;color:white">Delivered</span> Gray sites are silent. Numbers are profiles for inspection. The selector reads relationships. The ring locates the next enabled set.</p>
+<div class="card" id="explain" aria-live="polite"></div>
+</section>
+<section id="test"><div class="cap">02 &nbsp; / &nbsp; A counterfactual test</div><h2>Omit one turn</h2>
+<p>All three circuits return the same intact transfer. A reciprocal circuit gives the same comparison when you exchange probe and input. Each colored square below is one actual binary result of a native run.</p>
+<div class="bar"><label>Wiring <select id="wiring"><option value="split">Split control</option><option value="cube">Cube</option><option value="dense">Twenty edges</option></select></label><button id="sweep" class="active">Scan omissions</button></div>
+<div class="layout"><figure id="matrix"></figure><div class="inset"><strong>Gate to withhold</strong><div class="bar" id="omits"></div><div class="card" id="defect"></div><p class="note">Dark squares are ones. Pale squares are zeros. Orange borders mark disagreements across the diagonal. A single disagreement refutes the paired-change claim.</p><p class="note">With eight fixed turns transmitting rank eight on the paired bank, reciprocity of the full transfer and any seven distinct omissions forces all eight local actors to have equal legs.</p></div></div>
+</section>
+<section id="avoid"><div class="cap">03 &nbsp; / &nbsp; Actual continuation</div><h2>Which exits permit avoidance?</h2>
+<p>Input 23 on the twenty-edge frame has two live contributions. A node shows the actual residual and delivered profiles. The route may take one enabled site at a time. The goal concerns the intended bank.</p>
+<div class="bar"><label>Obligation <select id="goal"><option value="all">Both contributions</option><option value="some">Either contribution</option></select></label>
+<label>Permissions <select id="rule"><option value="open">Allow an inverse</option><option value="guard">Only forward</option><option value="priority">Fixed priority 7</option><option value="shadow">Allow a shadow</option></select></label></div>
+<div class="layout"><figure id="diamond"></figure><div class="inset"><div class="bar"><button id="resetPath">Reset</button><button class="active" id="go">Play route</button><button id="one">Step</button></div><div id="result" class="card"></div><div id="actions" class="bar"></div><div id="trail" class="slide note mono" aria-live="polite"></div><p class="note">An orange edge gives an avoiding continuation. The displayed route favors it when available. With a shadow the untrusted reader can see 7 while the intended bank stays at 0. A fresh retry can repeat that failure.</p></div></div>
+</section>
+<section id="repeat"><div class="cap">04 &nbsp; / &nbsp; Recurrent service</div><h2>The cost of keeping an orientation</h2>
+<p>Here the public plant returns after every single service. All eight actors must recur. The selector has to work under every symmetry of the graph. Choose a controller orbit to see which retained states do the work.</p>
+<div class="bar"><label>Graph <select id="graph"><option value="0">Cube</option><option value="1">Twenty edges</option></select></label><label>Orbit <select id="lap"></select></label><button id="rotate" class="active">Play cycle</button><button id="tick">Advance</button></div>
+<figure id="rotor"></figure><div class="card" id="cost"></div><p class="note">These are the smallest recurrent controllers with single-site outputs at a constant public state. The preceding irreversible stop and two-bank delivery use a different interface. Each pulse here is conditional on applying the controller again.</p></section>
+<footer class="small"><a href="APERTURE.md">Reader guide</a> &nbsp; • &nbsp; <a href="REPORT-44.md">Proof of coupling</a> &nbsp; • &nbsp; <a href="REPORT-45.md">Selection theorem</a> &nbsp; • &nbsp; <a href="aperture/README.md">Native packet</a></footer>
+</main>
+<script>
+'use strict';
+const T=@@twins@@,J=@@joint@@;
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i);
+const ink='#172f43',grey='#526b79',green='#097166',orange='#b7491c',gold='#ffe2bc',blue='#e0e6f8',dim='#dce4e4',paper='#f7f8f4';
+const txt=(x,y,t,n=15,c=ink,a='start',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${n}" text-anchor="${a}" font-weight="${bold}">${t}</text>`;
+const circle=(x,y,r,c,s='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`;
+const line=(x,y,a,b,c,w=2)=>`<path d="M ${x} ${y} L ${a} ${b}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const box=(x,y,w,h,c,s='none',t=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="${s}" stroke-width="${t}"/>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function show(id,w,h,title,s){$(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}" viewBox="0 0 ${w} ${h}" font-family="Arial, sans-serif"><title>${title}</title>${box(0,0,w,h,paper)}${s}</svg>`}
+function pulse(x,y,r){return reduce.matches?'':`<circle cx="${x}" cy="${y}" r="${r}" stroke="${orange}" stroke-width="2" fill="none"><animate attributeName="r" values="${r};${r+6}" dur="1.45s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.45s" repeatCount="indefinite"/></circle>`}
+function note(id,s,bad=false){$(id).textContent=s;$(id).className='card'+(bad?' warn':'')}
+function options(id,items){$(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)))}
+let timer,owner;
+function stop(){clearInterval(timer);if(owner)$(owner).textContent=$(owner).dataset.title;owner=null}
+function play(id,step,ms=1050){const on=owner===id;stop();if(on)return;owner=id;$(id).dataset.title=$(id).textContent;$(id).textContent='Pause';timer=setInterval(()=>{if(!step())stop()},ms)}
+function manual(f){return ()=>{stop();f()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+const xor=a=>a.reduce((s,x)=>s^x,0);
+function dot(x,y){let n=x&y,k=0;while(n){k^=1;n&=n-1}return k}
+const b=(x,y)=>dot(T.L[x],y);
+function trace(F,x){
+ const A=F.launches[x].active,S=[];let R=A,s=0;
+ for(let j=0;j<=2;j++){
+  let H=R.filter(v=>R.filter(w=>b(v,w)).length>=2);
+  let G=R.filter(v=>H.includes(v)||!H.some(w=>b(v,w)));
+  S.push({before:[x^s,s],ready:R,hubs:H,commits:G,after:[x^s^xor(G),s^xor(G)]});
+  if(!G.length)return S;
+  s^=xor(G);R=R.filter(v=>!G.includes(v))
+ }
+ throw Error('more than two batches')
+}
+const cubePos=[[81,99],[340,99],[81,320],[340,320],[152,170],[269,149],[165,253],[266,241]];
+let launch=23,time=0,paths,limit;
+const densePos=[[158,99],[340,165],[81,257],[262,319],[340,257],[262,99],[158,319],[81,165]];
+function drawBank(F,r,id,prev){
+ const coords=id==='cube'?cubePos:densePos;
+ const A=F.launches[launch].active;
+ let s=txt(18,29,F.edges+' edges',22,ink,'start',700)+txt(402,28,F.autos.length+' symmetries',15,grey,'end',600);
+ let edges=[];
+ F.sites.forEach((v,i)=>F.sites.forEach((u,j)=>{
+   if(j>i&&b(u,v)){const on=r.ready.includes(u)&&r.ready.includes(v);edges.push([on,line(...coords[i],...coords[j],on?'#ab6440':'#b7c7c9',on?3:1.8)])}
+ }));
+ s+=edges.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join('');
+ F.sites.forEach((v,i)=>{
+   let [x,y]=coords[i],rdy=r.ready.includes(v),hot=r.commits.includes(v),done=A.includes(v)&&!rdy;
+   s+=circle(x,y,23,hot?gold:done?green:rdy?blue:dim,hot?orange:paper,2);
+   s+=txt(x,y+6,v,17,done?'white':ink,'middle',700);
+   if(hot)s+=pulse(x,y,24)
+ });
+ s+=txt(210,59,r.commits.length?'Next  '+r.commits.join(' · '):'No pending site',15,r.commits.length?orange:green,'middle',650);
+ s+=box(17,360,186,62,'#e5eced')+box(217,360,186,62,'#deeee9');
+ s+=txt(30,382,'Residual',14,grey)+txt(230,382,'Delivered',14,green)+txt(30,411,r.before[0],25,ink,'start',700)+txt(230,411,r.before[1],25,green,'start',700);
+ s+=txt(210,449,'Active '+A.length+'    /    Transferred '+(A.length-r.ready.length)+'    /    Ready '+r.ready.length,15,ink,'middle');
+ if(prev&&!reduce.matches)for(const v of prev.commits){
+  const [x,y]=coords[F.sites.indexOf(v)];
+  s+='<circle r="6" fill="#076959" stroke="white" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1;1;0" dur=".8s"/><animateMotion dur=".8s" path="M '+x+' '+y+' Q 384 341 318 389"/></circle>'
+ }
+ show(id,420,465,'Paired banks with '+F.edges+' edges',s)
+}
+function banks(moving=false){
+ $('clock').value=time;$('step').disabled=time>=limit;$('play').disabled=!limit;
+ T.frames.forEach((F,i)=>drawBank(F,paths[i][Math.min(time,paths[i].length-1)],i?'dense':'cube',moving?paths[i][time-1]:null));
+ const names=T.frames.map(F=>F.launches[launch].fixed.join(', ')||'none');
+ note('explain',`After ${time} of ${limit} batch advances. Individually fixed hits at launch are ${names[0]} on the cube and ${names[1]} on the other frame. `+(launch==23?'The cube can single out 1. The other frame can only select the pair together without a further distinction.':launch===0?'The empty input enables no contribution.':'The fixed hits use the full graph and input stabilizer. An invariant batch may contain several sites.'))
+}
+function init(){launch=+$('launch').value;time=0;paths=T.frames.map(F=>trace(F,launch));limit=Math.max(...paths.map(p=>p.length))-1;$('clock').max=Math.max(1,limit);$('clock').disabled=!limit;banks()}
+function next(){time=Math.min(time+1,limit);banks(true);return time<limit}
+options('launch',[23,255,113,0,...T.fixed.filter(x=>![23,255,113,0].includes(x))].map(x=>[x,String(x)+(J.runs.cube.launches[x]?' · native':'')]));
+$('launch').onchange=manual(init);$('clock').oninput=manual(()=>{time=+$('clock').value;banks()});
+$('reboot').onclick=manual(init);$('play').onclick=()=>{if(time===limit)init();play('play',next,1350)};$('step').onclick=manual(next);init();
+let omit=0;
+function matrix(){
+ const name=$('wiring').value,ctrl=J.matrices[name],columns=omit===8?ctrl.full:ctrl.omissions[omit];
+ const M=seq(8).map(i=>columns.map(z=>b(1<<i,z[1]))),faults=[];
+ let s=txt(22,32,omit===8?'All gates':'Withhold gate '+(omit+1),21,ink,'start',700);
+ s+=txt(450,32,'Probe ↓   Input →',15,grey,'end');
+ for(let i=0;i<8;i++){
+  s+=txt(90+45*i,69,i+1,16,ink,'middle',600)+txt(40,102+45*i,i+1,16,ink,'middle',600);
+  for(let j=0;j<8;j++){
+   const v=M[i][j],bad=M[j][i]!==v;
+   if(bad&&i<j)faults.push([i+1,j+1]);
+   s+=box(70+45*j,76+45*i,40,40,v?green:'#e0e7e5',bad?orange:'none',bad?3:1)+txt(90+45*j,102+45*i,v,16,v?'white':grey,'middle',600)
+  }
+ }
+ s+=txt(244,463,faults.length?faults.length+' asymmetric probe pairs':'All probe pairs agree',18,faults.length?orange:green,'middle',700);
+ show('matrix',478,487,'Binary reciprocity matrix',s);
+ [...$('omits').children].forEach(e=>e.setAttribute('aria-pressed',+e.value===omit));
+ const bad=ctrl.failed;
+ note('defect',(omit===8?'Full transfer. ':'Actor legs '+ctrl.actors[omit].join(' and ')+'. ')+(faults.length?'Compare indices '+faults[0].join(' and ')+'. ':'This map is reciprocal. ')+(bad.length?'The complete scan fails at gates '+bad.map(x=>x+1).join(', ')+'.':'All eight omission tests pass.'),!!faults.length);
+ return faults.length
+}
+for(const k of [8,...seq(8)]){let e=document.createElement('button');e.value=k;e.textContent=k===8?'All':k+1;e.onclick=manual(()=>{omit=k;matrix()});$('omits').append(e)}
+$('wiring').onchange=manual(matrix);$('sweep').onclick=()=>{if(owner!=='sweep'){omit=8;matrix()}play('sweep',()=>{omit=(omit+1)%9;matrix();return omit!==7},800)};matrix();
+const vertices=[[80,202],[253,86],[253,319],[440,202]],value=[0,7,16,23];
+let at=0,path=[],kinds,dist;
+function solve(){
+ const goal=$('goal').value,rule=$('rule').value;
+ kinds=[[[1,'+7'],[2,'+16']],[[3,'+16']],[[3,'+7']],[]];
+ if(rule==='priority')kinds[0].pop();
+ if(rule==='open')kinds[1].push([0,'−7']);
+ if(rule==='shadow')kinds[0].push([0,'Copy']);
+ if(goal==='some')kinds[1]=kinds[2]=[];
+ dist=seq(4).map(i=>goal==='some'?i?0:null:i===3?0:null);
+ for(let k=0;k<4;k++)kinds.forEach((edges,i)=>{
+  if(dist[i]===null&&edges.length&&edges.every(([j])=>dist[j]!==null))dist[i]=1+Math.max(...edges.map(([j])=>dist[j]))
+ });
+}
+function diamond(){
+ const rule=$('rule').value;
+ let s=txt(22,31,'Input 23',20,ink,'start',700)+txt(500,30,$('goal').value==='some'?'Either site':'Both sites',15,grey,'end',600);
+ s+=`<defs>${[grey,orange,green].map((c,i)=>`<marker id="arr${i}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${c}"/></marker>`).join('')}</defs>`;
+ kinds.forEach((edges,i)=>edges.forEach(([j,z])=>{
+  const bad=dist[j]===null,mode=bad?1:2,col=bad?orange:green;
+  let [x,y]=vertices[i],[a,c]=vertices[j],k=Math.hypot(x-a,y-c);
+  let D,lx,ly;
+  if(i===j){D='M 53 173 C -23 34 165 39 102 169';lx=76;ly=72}
+  else{
+    const dx=(a-x)/k,dy=(c-y)/k,off=rule==='open'&&i+j===1&&kinds[1].length?18:0;
+    const h=x+dx*45-dy*off,t=y+dy*45+dx*off,r=a-dx*46-dy*off,u=c-dy*46+dx*off;
+    D=`M ${h} ${t} L ${r} ${u}`;lx=(h+r)/2;ly=(t+u)/2
+  }
+  s+=`<path d="${D}" fill="none" stroke="${col}" stroke-width="2.5" marker-end="url(#arr${mode})"/>`;
+  s+=box(lx-21,ly-12,42,24,paper)+txt(lx,ly+5,z,15,col,'middle',700)
+ }));
+ vertices.forEach(([x,y],i)=>{
+  const dimmed=i===3&&$('goal').value==='some';
+  s+=circle(x,y,40,dimmed?dim:at===i?ink:'white',dist[i]===null?orange:green,at===i?4:2);
+  if(at===i)s+=pulse(x,y,43);
+  const col=at===i?'white':ink;
+  s+=txt(x,y-2,(23^value[i])+' | '+value[i],16,col,'middle',700)+txt(x,y+18,dimmed?'—':dist[i]===null?'∞':dist[i]===0?'paid':'≤ '+dist[i],14,col,'middle',600)
+ });
+ s+=txt(260,394,'Residual | Delivered    •    Worst remaining steps',15,grey,'middle');
+ show('diamond',520,417,'Permitted steps and guaranteed completion',s);
+ note('result',dist[at]===null?'A continuing route can avoid payment forever.':dist[at]===0?'The selected obligation has been met.':'Every continuing route pays within '+dist[at]+' more step'+(dist[at]===1?'':'s')+'.',dist[at]===null);
+ $('actions').replaceChildren();
+ kinds[at].forEach(([j,z])=>{let el=document.createElement('button');el.textContent=z==='Copy'?'Shadow 7':z;el.onclick=manual(()=>visit(j,z));$('actions').append(el)});
+ $('trail').textContent=path.length?path.length+' steps   '+(path.length>10?'…  ':'')+path.slice(-10).join(' → '):'Choose a permitted step, or play the preferred route.';
+ $('one').disabled=!kinds[at].length
+}
+function visit(j,z){at=j;path.push(z);diamond();return !!kinds[at].length}
+function auto(){const a=kinds[at];if(!a.length)return false;return visit(...(a.find(([j,z])=>z==='Copy'||z==='−7')||a[0]))}
+function resetPath(){at=0;path=[];solve();diamond()}
+$('rule').onchange=$('goal').onchange=manual(resetPath);
+$('one').onclick=manual(auto);$('resetPath').onclick=manual(resetPath);$('go').onclick=()=>{if(!kinds[at].length)resetPath();play('go',auto,900)};resetPath();
+let index=0;
+function rotor(){
+ const F=T.frames[+$('graph').value],K=F.control,lap=K.tours[+$('lap').value];
+ let s=txt(24,35,F.edges+' edges',21,ink,'start',700)+txt(686,34,'Controller states  '+K.size,18,green,'end',650);
+ const w=seq(8).map(i=>[65+i*83,120]);
+ for(let i=0;i<7;i++)s+=line(w[i][0],120,w[i+1][0],120,'#91a6ae',3);
+ s+=`<path d="M646 141 V185 Q646 203 627 203 H84 Q65 203 65 184 V153" stroke="#91a6ae" stroke-width="3" fill="none"/><path d="M57 162 L65 150 L73 162" fill="#91a6ae"/>`;
+ w.forEach(([x,y],i)=>{
+  s+=txt(x,75,i+1,15,grey,'middle')+circle(x,y,27,index===i?green:dim)+txt(x,y+7,lap[i],19,index===i?'white':ink,'middle',700);
+  if(i===index)s+=pulse(x,y,29)
+ });
+ s+=txt(355,245,'Current actor '+lap[index]+'    /    '+K.tours.length+' orbits    /    8 services per orbit',18,ink,'middle',600);
+ show('rotor',710,270,'Recurring controller with paid orientation',s);
+ note('cost',F.autos.length+' orientations × '+K.section.length+' retained position'+(K.section.length===1?'':'s')+' = '+K.size+' states. The highlighted orbit visits every actor once per lap.')
+}
+function setup(){const K=T.frames[+$('graph').value].control;options('lap',K.tours.map((_,i)=>[i,i+1]));index=0;rotor()}
+function tick(){index=(index+1)%8;rotor();return true}
+$('graph').onchange=manual(setup);$('lap').onchange=manual(()=>{index=0;rotor()});$('tick').onclick=manual(tick);$('rotate').onclick=()=>play('rotate',tick,720);setup();
+</script></body></html>

@@ -108,6 +108,8 @@ def main():
         R=[h for h in maps if h[x]==x]
         print('Launch',x,'| ambient stabilizer',len(R),'| universally active sites',
               sorted(set.intersection(*(set(hits(F,x)) for F in law))))
+    from common import check
+    check(law,maps)
     out={'format':'Obelisk-Aperture-1','L':L,'fixed':fixed,'ambient':len(H),'frames':[]}
     for F in C,T:
         I=list(iso(F,F));K=controller(F)

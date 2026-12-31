@@ -260,3 +260,7 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 45 · Intrinsic selection and its limit
 
 [Report](REPORT-45.md) and [ledger](APERTURE-LEDGER.md) separate an equivariant first choice, an interchangeable batch and obligatory service. [Native exchange](aperture/README.md) shares the same actual frames with Dynamics and provides the Blueprint coordinate map. [Control audit](evidence/ap-guard.txt) tests every ready set. [Guard.lean](aperture/Guard.lean) proves clearance in two batches.
+
+## 46 · Hidden supports and the first hit
+
+[Report](REPORT-46.md) prices initial information at the actual hidden frames. At 23 the four common sites permit a unique hit. Then the sets of remaining actors are disjoint. [Price check](aperture/common.py) · [Animated trajectories](aperture.html) · [Replay guide](APERTURE.md).

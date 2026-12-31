@@ -35,7 +35,9 @@ def collect(tree,pre='',paths=()):
 collect(tip,paths=('new/relational-origin',src+'/sources/spec'))
 collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
-files['START.md'] = f"""# Obelisk · Which services become compulsory?
+files['START.md'] = f"""# Obelisk · Where did the change happen?
+
+[Reports 44–46 and checks](new/relational-origin/APERTURE.md) · [Animated trajectories](new/relational-origin/aperture.html) · [Shared native fixture](new/relational-origin/aperture/README.md)
 
 [Reports 42–43 and checks](new/relational-origin/SERVICE.md) · [Interactive trajectories](new/relational-origin/service.html)
 
@@ -55,7 +57,7 @@ files['START.md'] = f"""# Obelisk · Which services become compulsory?
 
 [Earlier explorer](new/relational-origin/arrow.html) · [Report 15](new/relational-origin/REPORT-15.md) · [Report 16](new/relational-origin/REPORT-16.md) · [Report 17](new/relational-origin/REPORT-17.md)
 
-Extract the archive first. Open `new/relational-origin/service.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
+Extract the archive first. Open `new/relational-origin/aperture.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
 
 Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collected Rust interpreter and the core stand-in are from `{base}`. The two trees have been laid out for their relative Cargo dependency. To build the native interpreter without Git, start in the extracted folder with Rust and Cargo 1.90, Python 3.12 and **Lean 4.15.0** for the Lincoln imports. Set `LEAN415` to its absolute executable path if needed. Run
 
@@ -63,7 +65,8 @@ Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collec
 (cd native/w/fundamental/rust && cargo build --locked)
 export B="$PWD/native/w/fundamental/rust/target/debug/obelisk-lang"
 cd new/relational-origin
-bash obligation/replay.sh --visual
+bash aperture/replay.sh --visual
+# For service and PairFold feedback run bash obligation/replay.sh --visual
 # For the preceding topological work run bash topology/replay.sh --visual
 # For the preceding causal reports run bash causal/replay.sh --visual
 # For the preceding enactment reports run bash enact/replay.sh --visual
