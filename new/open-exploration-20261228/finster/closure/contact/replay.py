@@ -72,3 +72,11 @@ assert min(a)>q(24,10) and max(a)<q(26,10)
 avg=16/sum(1/x for x in a)
 assert q(14,100)*(avg-1)**2+avg/4-q(47,50)>q(15,1000)*q(3,2)*v**2
 print('closed boost fixture has a positive variance payment')
+
+# Lower quadratic bound on the two-dimensional zero-sum test if both
+# largest deltas exceed 27 eta. Separately at eta=0 it is positive by strictness.
+W=Matrix([[-q(1,2),-q(1,2)],[-q(1,2),-q(1,2)],[1,0],[0,1]])
+assert W.T*ones(4,1)==zeros(2,1)
+R=W.T*(diag(-6,-6,q(27,2),q(27,2))-q(351,100)*eye(4))*W
+assert min(R.eigenvals())==q(12,25)
+print("Octet restriction spare eigenvalue 12/25 verified")

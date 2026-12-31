@@ -128,7 +128,7 @@ Indeed $b_Y\le.129$, $h_2(r)=2Q+8m^2\le10Q$ for mean square Q and mean modulus m
 $$
  .123(8+M_X/2)-e M_X
 $$
-by Cauchy, $\|\operatorname{Sym}^2 X\|\le M_X$ and the quadratic block of J. Thus $e<.058$ gives $M_X<2200$, including rank defects or resonant absolute eigenvalues. This is a uniform estimate in a determinant range. At larger G the tensor defect may be too large to yield such a norm bound. The independent obligation in [55](../../hinge/capacity/README.md) to handle arbitrary geometric lists remains open.
+by Cauchy, $\|\operatorname{Sym}^2 X\|\le M_X$ and the quadratic block of J. Thus $e^2\le.00332954<.0578^2$ gives $M_X<2200$, including rank defects or resonant absolute eigenvalues. This is a uniform estimate in a determinant range. At larger G the tensor defect may be too large to yield such a norm bound. The independent obligation in [55](../../hinge/capacity/README.md) to handle arbitrary geometric lists remains open.
 
 **Replay.** From this directory run the following with Python, python-flint, SymPy, Lean 4.36.0 and matching Mathlib on LEAN_PATH.
 

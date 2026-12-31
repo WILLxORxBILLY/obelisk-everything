@@ -73,11 +73,19 @@ That Gram has at most one positive eigenvalue. By interlacing for the negative r
 $$
  \delta_{\min}\ge2\left(1-\frac{(1+\eta)^2}{1-3.51\eta}\right)\ge-12\eta .
 $$
-Every opposite belongs to exactly one of ten octets, so at most ten opposite pairs can have $|\delta|>12\eta$.
+It remains to control the **third** smallest entry. Interlacing alone above gave only two. Order the four coordinates by increasing $\delta$ and restrict to
+$$
+ t=(-(u+v)/2,-(u+v)/2,u,v).
+$$
+Here $\|t\|^2\le2(u^2+v^2)$ and the rank-one term vanishes. The actual Schur complement on this two-space is bounded below by
+$$
+ \big(\delta_3/2-6\eta-2\cdot3.51\eta\big)(u^2+v^2).
+$$
+It cannot be positive definite. Thus $\delta_3\le26.04\eta$. Every opposite belongs to exactly one of ten octets, so at most ten opposite pairs can have $|\delta|>27\eta$.
 
 ### A maximum has twelve possible companions
 
-Let $D=\max\delta>12\eta$ and choose an attaining opposite pair $v,B$. Choose an opposite A of v other than B. Then A and B are adjacent and belong to a clique $C$ of the five opposites of a label o. Relabel o as the all-positive row, and label the members of C by the unique coordinate at which they agree with o. Write A and B as a and b. Then v has minus signs at $a,b$, since it is a common opposite of A and B other than o. For each $c\ne a,b$, the row w with minus signs at $a,c$ is adjacent to v and opposite to A. These give at least twelve distinct pairs $(w,A)$, three for each of the four choices of A. There are no reversals since w is adjacent to v and A is opposite. Choose one such pair with $|\delta_{w,A}|\le12\eta$.
+Let $D=\max\delta>12\eta$ and choose an attaining opposite pair $v,B$. Choose an opposite A of v other than B. Then A and B are adjacent and belong to a clique $C$ of the five opposites of a label o. Relabel o as the all-positive row, and label the members of C by the unique coordinate at which they agree with o. Write A and B as a and b. Then v has minus signs at $a,b$, since it is a common opposite of A and B other than o. For each $c\ne a,b$, the row w with minus signs at $a,c$ is adjacent to v and opposite to A. These give at least twelve distinct pairs $(w,A)$, three for each of the four choices of A. There are no reversals since w is adjacent to v and A is opposite. Choose one such pair with $|\delta_{w,A}|\le27\eta$.
 
 Put $\alpha=\delta_{v,A}$, $\gamma=\delta_{w,A}$, $\theta=\delta_{w,C_c}$. The projected Gram on C differs by at most $5\eta$ in operator norm from $K=2I-\mathbf1\mathbf1^\top$. Its signature is $(4,1)$. The remaining dimension in the projected space is positive. Project v and w onto the orthogonal line to the span of C in that space, obtaining signed scalars r and s. The unperturbed cross columns to use in this computation are
 $$
@@ -93,9 +101,15 @@ $$
 $$
 For the error bound, each cross column has error at most $\sqrt5\eta$. The squared norm of $K^{-1}x$ is $3-(\alpha+D)+(\alpha^2+D^2)/4-(\alpha+D)^2/36$, and similarly for y. Both norms are below 1.74. Changing the columns costs at most $(2\sqrt5\,1.74+2.5\eta)\eta$ in each product with $K^{-1}$. Changing the inverse costs at most $5\eta(1.74+\sqrt5\eta/2)^2/(1-2.5\eta)$. Together with the direct entry error this is at most $24\eta$.
 
-Over $[-12\eta,D]^2$, Q is bounded above by $Q_0=(D^2+12\eta D+144\eta^2)/3$. Thus $r^2,s^2\ge4-Q_0-24\eta\ge1.9$. If rs were negative, the right side of (5) would exceed 5, since $|\alpha\gamma|\le30\eta$ and $(\alpha+D)(\gamma+\theta)\ge-120\eta$. This contradicts $D+\theta\le5$. Hence $rs\ge4-Q_0-24\eta$. Also $\alpha+D>0$, so the product of the two sums is at most $2D(\theta_++12\eta)$. Substitution gives
+Over $[-12\eta,D]^2$, Q is bounded above by $Q_0=(D^2+12\eta D+144\eta^2)/3$. Thus $r^2,s^2\ge4-Q_0-24\eta\ge1.9$. If rs were negative, the right side of (5) would exceed 5, since $|\alpha\gamma|\le67.5\eta$ and $(\alpha+D)(\gamma+\theta)\ge-120\eta$. This contradicts $D+\theta\le5$. Hence $rs\ge4-Q_0-24\eta$. Keep the two mixed contributions together. Since $\alpha+D>0$, they satisfy
 $$
- D\le D^2/3+(4D+48+6D+4D+12+48\eta)\eta
+ -\alpha\gamma/2+(\alpha+D)(\gamma+\theta)/6
+ =[(D-2\alpha)\gamma+(\alpha+D)\theta]/6
+ \le 4.5(D+24\eta)\eta+D\theta_+/3 .
+$$
+Substitution gives
+$$
+ D\le D^2/3+(4D+48+4.5D+12+156\eta)\eta
  \le D^2/3+96\eta,
 $$
 using $-\theta+D\theta_+/3\le12\eta$. First $D\le576\eta$ by $D\le2.5$, then $D\le101\eta$ by substitution. This proves (2), including $\eta=0$.

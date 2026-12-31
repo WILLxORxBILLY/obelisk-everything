@@ -50,3 +50,13 @@ end Closure
 #print axioms Closure.covariance
 #print axioms Closure.signedHinge
 #print axioms Closure.within
+
+theorem Closure.octet (u v : ℝ) :
+    27/2*(u^2+v^2)-6*(u+v)^2/2-351/100*(u^2+v^2+(u+v)^2/2) ≥
+    12/25*(u^2+v^2) := by
+  nlinarith [sq_nonneg (u-v)]
+
+theorem Closure.combine (a d g t : ℝ) :
+    -a*g/2+(a+d)*(g+t)/6 = ((d-2*a)*g+(a+d)*t)/6 := by ring
+#print axioms Closure.octet
+#print axioms Closure.combine

@@ -35,8 +35,9 @@ assert 3+24*n+R(2,4)*(12*n)**2<Q(1.74)**2
 assert Q(2.237)**2>5
 assert 1+2*Q(2.237)*Q(1.74)+Q(2.5)*n+5*(Q(1.74)+Q(2.237)*n/2)**2/(1-Q(2.5)*n)<24
 assert 4-(Q(2.5)**2+30*n+144*n*n)/3-24*n>Q(1.9)
-assert 4+Q(1.9)-15*n-20*n-24*n>5
-assert 48+35+12+48*n<96
+assert 4+Q(1.9)-Q(33.75)*n-20*n-24*n>5
+assert 2*(6+2*Q(3.51))<27
+assert 60+Q(8.5)*Q(2.5)+156*n<96
 assert 96/(1-576*n/3)<101
 u,v,t,y,D=s.symbols('u v t y D')
 one=s.ones(5,1)
@@ -45,6 +46,7 @@ A,B,C=[s.eye(5)[:,j] for j in range(3)]
 x=-one-2*(A+B)+u*A+D*B
 z=-one-2*(A+C)+y*A+t*C
 def eq(a,b):assert not s.expand(a-b)
+eq(-u*y/2+(u+D)*(y+t)/6,((D-2*u)*y+(u+D)*t)/6)
 eq((K.inv()*x).dot(K.inv()*x),3-u-D+(u*u+D*D)/4-(u+D)**2/36)
 eq(1-x.dot(K.inv()*x),4-(u*u+D*D-u*D)/3)
 eq(-1-x.dot(K.inv()*z),4-D-t-u*y/2+(u+D)*(y+t)/6)
