@@ -1,0 +1,18 @@
+# X1. The upper face of a seam cube. Its four links have taken in pairs: a - p1 - p2 - b - q1 - q2 - c - r1 - r2 - d - s1 - s2 - a.
+# From below, the coarse part reads the four old places. Each is a new end turned by its pair: b turned by p2 and p1, and so round. They still read as the old square: other to the next, silent across.
+model Face {
+  port [a, p1, p2, b, q1, q2, c, r1, r2, d, s1, s2]
+  compare = [[0,1,0,0,0,0,0,0,0,0,0,1], [1,0,1,0,0,0,0,0,0,0,0,0], [0,1,0,1,0,0,0,0,0,0,0,0], [0,0,1,0,1,0,0,0,0,0,0,0], [0,0,0,1,0,1,0,0,0,0,0,0], [0,0,0,0,1,0,1,0,0,0,0,0], [0,0,0,0,0,1,0,1,0,0,0,0], [0,0,0,0,0,0,1,0,1,0,0,0], [0,0,0,0,0,0,0,1,0,1,0,0], [0,0,0,0,0,0,0,0,1,0,1,0], [0,0,0,0,0,0,0,0,0,1,0,1], [1,0,0,0,0,0,0,0,0,0,1,0]]
+}
+case old = [turn(s1, turn(s2, a)), turn(p1, turn(p2, b)), turn(q1, turn(q2, c)), turn(r1, turn(r2, d))]
+read none = [0, 0, 0, 0]
+read even = [0, 1, 0, 1]
+read odd = [1, 0, 1, 0]
+read d1 = other(compare(turn(s1, turn(s2, a)), old), even)
+prove force(none, 0, d1, 0)
+read d2 = other(compare(turn(p1, turn(p2, b)), old), odd)
+prove force(none, 0, d2, 0)
+read d3 = other(compare(turn(q1, turn(q2, c)), old), even)
+prove force(none, 0, d3, 0)
+read d4 = other(compare(turn(r1, turn(r2, d)), old), odd)
+prove force(none, 0, d4, 0)

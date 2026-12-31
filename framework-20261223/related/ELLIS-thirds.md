@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`955058c2…`). It was written at Billy's "Force the new places". Sections 1 to 3 are about the register's own acts on a chosen net; lengths and cells (sections 4 to 6) belong to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_way_69.pl` (WAY, to `3dad4475…`), `fix_seam_69.pl` (SEAM, to `705f2279…`), `fix_loose_1.pl` (LOOSE, to `b32aac0d…`), `fix_price_23.pl` (PRICE, to `53d121b8…`), `fix_short_56.pl` (SHORT, to `29c36d4c…`); each result matches. **It corrects runs 62 and 63 for the cube net: there "one alone cannot go in", "a part cannot be halved" and "pairs make cells thinner" came from taking diagonals for links and handing cells down.**
+- The report matches the sha256 the Ellis session gave (`955058c2…`). It was later changed by `checks/ellis/computed/fix_thirds_1.pl` (read first), run here; the page below is the result (`71654afa…`), which matches. It was written at Billy's "Force the new places". Sections 1 to 3 are about the register's own acts on a chosen net; lengths and cells (sections 4 to 6) belong to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_way_69.pl` (WAY, to `3dad4475…`), `fix_seam_69.pl` (SEAM, to `705f2279…`), `fix_loose_1.pl` (LOOSE, to `b32aac0d…`), `fix_price_23.pl` (PRICE, to `53d121b8…`), `fix_short_56.pl` (SHORT, to `29c36d4c…`); each result matches. **It corrects runs 62 and 63 for the cube net: there "one alone cannot go in", "a part cannot be halved" and "pairs make cells thinner" came from taking diagonals for links and handing cells down.**
 - Lean: `checks/EllisNew.lean` (the report's `New.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`fdb403ed…`) and compiles (exit 0, no `sorry`, 9 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixtyninth/` holds `W1_pair_on_a_cube.obl` and its generator `gen_thirds.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Programs, read first and compiled with `leanc -O3`. They are renamed because those names hold earlier runs' files: `checks/ellis/computed/read_2.lean` (the report's `read.lean`), `shapes.lean`, and `grow_3.lean` (the report's `grow.lean`, sent as two lines, lines 3 to 55 of `shapes.lean` and a rest; rebuilt here, `b8d90950…` matches). Rerun here, all as on the page:
@@ -60,7 +60,7 @@ So for the reading one alone would do. But the two sets are needed twice: they t
 
 The pair is spare, and in the start already. z is other to both ends of the link b - c, x only to z. Then c is turned by z and by x. Now there is the row b - z - x - c'. The six other places of the cube read c' as they read c. [.obl: W1]
 
-If all links are cut, each old place becomes 27: itself, two on each of its three links, four in each of its three faces, and eight in its cube. That takes six acts. The other twenty need no act. They are in the start with the right links, and wait until there is room for them. [Mine]
+If all links are cut, each old place becomes 27: itself, two on each of its three links, four in each of its three faces, and eight in its cube. That takes six acts. The other twenty need no act. They are in the start with the right links, and wait until there is room for them. [Mine] Till then they must be silent to all old places. So the start must hold for each link a nested stock, wired beforehand for all later rounds. That is within the count below, and not on top of it. But it is a heavy fact about the start.
 
 The count of `WAY.md` stays: about 10 to the power 185 spare items, if links are as short as Planck's length. It takes about 130 rounds of thirds in the place of 205 halvings. [By hand]
 
@@ -69,7 +69,7 @@ The count of `WAY.md` stays: about 10 to the power 185 spare items, if links are
 - A link longer than b takes in a pair.
 - A face whose four links all have pairs is filled with four places.
 - A cube whose twelve links all have pairs is filled with eight. It is now 27 small cubes, each cut into five cells.
-- **A cube with some pairs and not all is a seam cube.** It takes one place in its middle, and all its skin is joined to that.
+- **A cube with some pairs and not all is a seam cube.** It takes one point in its middle, and all its skin is joined to that. The point is a tool and no item (section 8).
 
 The program tried all 4,094 kinds of seam cube. In each the cells fill the cube, and the worst cell of all has the shape 0.121. [Program: `shapes.lean`] ("Shape" is 1 for the regular cell and 0 for a flat one. Cubes in six cells have 0.27, in five 0.5 and 1.)
 
@@ -107,14 +107,14 @@ A link grows until it is b long. Then it is cut to b / 3. So the links of today 
 
 ## 8. What is not shown
 
-- **What the news does at a seam.** The cells there are uneven, and the links on its two sides differ by three times.
-- **The place in the middle of a seam cube** loses its lengths when the cube is filled. Things are kept, and what is a place is said by the lengths (`CHOICE.md`), so that is allowed. But if a place can go as gently as it came is not worked out. One can do without: take one of the eight inner places of the full cube as the middle. Then nothing ever goes, but the worst shape is 0.052.
+- ~~What the news does at a seam.~~ The next run shows it (`BOUNCE.md`, 70): long news goes through, and only waves of a few links are thrown back.
+- **The point in the middle of a seam cube** goes when the cube is filled. It is no item and has no link in the register. It is a point of the tool, like a cell. So its coming and going is no act, and nothing that is kept is lost. (A review asked for this to be said.) What the refit does to the lengths there is not worked out. One can do without: take one of the eight inner places of the full cube as the middle. Then nothing ever goes, but the worst shape is 0.052.
 - That a new place comes slowly. `PLACES.md` asks for that, or much is left behind. Here all is about where, and not about how fast.
 - That the law of the store itself puts the pair at the thirds. For a full cube all 27 small ones are then alike. For a seam it is my choice.
 
 ## 9. Beside others
 
-Those who cut space into cells for computing know this way: cut whole cubes evenly, mend the seams, and throw the mending away before the next cut. R. Bank, A. Sherman and A. Weiser had it in 1983 for flat nets, with halves. [From memory. The index that I asked has no record of it, so check it before use.] New here is only the reason for thirds, the two sets.
+Those who cut space into cells for computing know this way: cut whole cubes evenly, mend the seams, and throw the mending away before the next cut. R. Bank, A. Sherman and A. Weiser had it in 1983 for flat nets, with halves. (In "Scientific Computing", ed. R. Stepleman, pp. 3 to 17. Found by the framework session in the lists of later papers. Not read.) New here is only the reason for thirds, the two sets.
 
 ## 10. The next reduction
 
