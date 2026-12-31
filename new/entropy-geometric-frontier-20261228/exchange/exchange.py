@@ -130,3 +130,21 @@ src=Path('exchange.json')
 if '--build' in sys.argv:src.write_text(json.dumps(data,indent=1)+'\n')
 assert json.loads(json.dumps(data))==json.loads(src.read_text())
 print("Independent conditional matrices all 129 sites",pack[18])
+
+# Sharp receipt, fixed reference. Rational returned components with basis
+# loss and sign reversals. Distinct answer sectors are orthogonal.
+for ns in ((1,1,1,1),(238,18,18,238),(2,1,1,0)):
+    w=[Q(v,sum(ns)) for v in ns]
+    for Y in product((0,1),repeat=4):
+        a=[sum(v for v,i in zip(w,Y)if i==j)for j in (0,1)]
+        low=1-sum(v*v for v in a)
+        assert low==(1-(a[0]-a[1])**2)/2
+        for e in ((1,1,1,1),(1,-1,1,-1),(Q(3,5),Q(4,5),0,-1)):
+            loss=1-sum(sum(v*t for v,i,t in zip(w,Y,e)if i==j)**2 for j in (0,1))
+            basis=sum(a[y]*v*(1-t*t) for v,y,t in zip(w,Y,e))
+            extra=sum(w[h]*w[k]*(e[h]-e[k])**2 for h,k in combinations(range(4),2) if Y[h]==Y[k])
+            assert loss==low+basis+extra>=low
+            if e==(1,1,1,1):assert loss==low
+assert Q(8,294)*Q(1,2)==Q(2,147)
+assert Q(8,294)*Q(1071,8192)==Q(51,14336)
+print('144 sharp receipt decompositions and both counted operator minima passed.')

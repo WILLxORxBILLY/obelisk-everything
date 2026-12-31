@@ -64,6 +64,8 @@
 
 **32 · The cost of a joint return** · [Reference drift, the signed table theorem and a reversible flag](purify/README.md) · [Report](purify/Report.pdf) · [Offline atlas](purify/atlas/Atlas.html) · [Seven plates](purify/atlas/Plates.pdf) · [Replay](purify/Replay.md)
 
+**33 · What a private turn forces** · [One mark, 511 directions and the 255-bit feedback theorem](exchange/README.md) · [Report](exchange/Report.pdf) · [Offline atlas](exchange/atlas/Atlas.html) · [Eight plates](exchange/atlas/Plates.pdf) · [Replay](exchange/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
