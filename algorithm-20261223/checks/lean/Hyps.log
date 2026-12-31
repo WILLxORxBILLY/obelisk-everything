@@ -304,6 +304,29 @@ RankCount.xorL_zeros ::
 RankCount.xorL_zeros' :: c.length = m
 RankCount.zeros_xorL :: 
 RankCount.zeros_xorL' :: c.length = m
+Realize.bitOf_fb :: 
+Realize.block_colour :: 1 ≤ n ;; n + 3 ≤ β ;; ∀ (i : Nat), i < n → c i = w.getD i 0 ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ∀ (v : Nat), β ≤ v → v < β + 11 * n → c v = ObeliskChain.Realize.blockCol n w f β v ;; ∃ i, i < n ∧ w.getD i 0 ≠ f.getD i 0
+Realize.block_forced :: 1 ≤ n ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.blockEdges n f β) c
+Realize.blocks_colour :: 1 ≤ n ;; ∀ (i : Nat), i < n → c i = w.getD i 0 ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; n + 3 ≤ β ;; ∀ (v : Nat), β ≤ v → c v = ObeliskChain.Realize.blocksCol n w fs β v ;; ∀ (f : List (Fin 3)), f ∈ fs → ∃ i, i < n ∧ w.getD i 0 ≠ f.getD i 0
+Realize.blocks_forced :: 1 ≤ n ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.blocks n β fs) c ;; f ∈ fs
+Realize.bool_of :: x ≠ 2
+Realize.chainB_iff :: ls ≠ []
+Realize.chain_colour :: c p0 = 0 ;; c p2 = 2 ;; lits.length = vals.length ;; c e = ObeliskChain.SwitchSAT.fb ev ;; ∀ (i : Nat), i < lits.length → c (lits.getD i 0) = ObeliskChain.SwitchSAT.fb (vals.getD i false) ;; ∀ (v : Nat), pos ≤ v → v < pos + 5 * lits.length → c v = ObeliskChain.Realize.chainCol ev vals pos v ;; ∀ (l : Nat), l ∈ lits → l < pos ;; e < pos ;; p0 < pos ;; p2 < pos ;; vals ≠ [] ;; ObeliskChain.Realize.chainB ev vals
+Realize.chain_forced :: c p0 = 0 ;; c p2 = 2 ;; lits ≠ [] ;; c e ≠ 2 ;; ∀ (l : Nat), l ∈ lits → c l ≠ 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.chainEdges p0 p2 e lits pos) c
+Realize.corners_ok :: ¬(a = b ∧ b = c)
+Realize.getD_range_map :: i < n
+Realize.mem_pats :: w.length = n
+Realize.okE_congr :: ∀ (e : Nat × Nat), e ∈ E → e.fst ≤ 9 ∧ e.snd ≤ 9 ;; ∀ (v : Nat), v ≤ 9 → f v = g v
+Realize.only_invariant :: ∀ (x y : Fin 3), σ x = σ y → x = y ;; ∃ c, ObeliskChain.SwitchSAT.Proper E c ∧ ∀ (i : Nat), i < n → c i = w.getD i 0 ;; w.length = n
+Realize.pat_ext :: w.length = f.length ;; ∀ (i : Nat), i < w.length → w.getD i 0 = f.getD i 0
+Realize.pats_len :: w ∈ ObeliskChain.Realize.pats n
+Realize.realize :: 1 ≤ n ;; ∀ (σ : Fin 3 → Fin 3), (∀ (x y : Fin 3), σ x = σ y → x = y) → ∀ (w : List (Fin 3)), R (List.map σ w) = R w ;; w.length = n
+Realize.relab_inj :: a ≠ b ;; b ≠ d ;; a ≠ d ;; ObeliskChain.Realize.relab a b x = ObeliskChain.Realize.relab a b y
+Realize.relab_vals :: a ≠ b ;; b ≠ d ;; a ≠ d
+Realize.test_forced :: c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper   (List.map (fun e => (ObeliskChain.Realize.embT n β i e.fst, ObeliskChain.Realize.embT n β i e.snd))     (ObeliskChain.Realize.testEdges a))   c
+Realize.test_ok :: 
+Realize.test_small :: e ∈ ObeliskChain.Realize.testEdges a
+Realize.tsearch_ok :: 
 Release.alphabet_iff :: 
 Release.legal_const :: ObeliskChain.Release.Legal S R Q L ;; ObeliskChain.Release.Forced S R Q x y
 Release.message_exists_iff :: 
