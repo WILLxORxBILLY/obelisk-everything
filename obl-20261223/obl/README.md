@@ -603,14 +603,14 @@ Step 23 crosses a forced answer with one message, and a free question whole, or 
 
 ## Steps 13, 14 and 17, for many questions at once
 
-Steps 13 to 18 were proved for one question. `../checks/ManyQuestions.lean` (6 theorems, over any ordered ring; `../checks/many_checks.py`) proves three of them for any number of questions every two other, on any number of cases. A state is any mix of tables; a question is symmetric, done twice is the plain table, and two questions are other when they anticommute.
+Steps 13 to 18 were proved for one question. `../checks/ManyQuestions.lean` (11 theorems, over any ordered ring; `../checks/many_checks.py`) proves three of them for any number of questions every two other, on any number of cases. A state is any mix of tables; a question is symmetric, done twice is the plain table, and two questions are other when they anticommute.
 
 - **The cone becomes a ball** (`cone_many`). The leans of any state along such questions add up, squared, to at most the whole squared. The reason: a combination of the questions, done twice, is the sum of the squared amounts times the plain table (`comb_size`), and Cauchy–Schwarz does the rest.
 - **Right angles** (`forced_balanced`). A state forced on one of the questions is balanced on every other one.
 - **Forgetting** (`forget_parts`, `forget_many`). Mix the state with one question c of it. The lean on c stays, the leans on the others are dropped, and the gap grows by their squares.
 - **Five axes** (`five_axes_ball`). On three wires, step 25's five axes give a five-way ball.
 
-That every point of the ball is a state is not shown.
+- **The ball is full** (`ball_full`, `five_axes_full`). With at least two questions, every point whose squares fall short of the whole squared by a sum of squares (one square over the real numbers, four over the fractions) is a state, up to a positive factor: the columns of t plus the combination of the questions, and plain tables of those weights. On the way, each question is traceless (`tr_zero`), and a combination done twice is the sum of the squared amounts times the plain table (`pair_sum`). With one question that is the plain table the ball is not full (`one_plain_not_full`), so two are needed.
 
 ## The two fields, for any number of pairs
 

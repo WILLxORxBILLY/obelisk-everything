@@ -1,4 +1,4 @@
-/- Agent-written, 2026-12-31. Steps 13, 14 and 17 for many questions at once (DERIVATION steps 13 to 18; "Not done here").
+/- Agent-written, 2026-12-31. Steps 13, 14 and 17 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
 Steps 13 to 18 are proved for one question: a state of one pair has a whole t and leans x, z, and no direction gets a negative
 weight exactly when x² + z² ≤ t² (the cone); a state forced on Z is balanced on X (right angles); dropping the lean on X
 raises the gap t² - x² - z² by x² (forgetting). Here the same for any number of questions every two other, on any cases,
@@ -11,9 +11,13 @@ plain table, and two questions are other when they anticommute.
   having twice the whole).
 - five_axes_ball: the five axes of three wires (step 25, every two other, ManySides.lean) give a five-way ball for any
   state on three wires.
-It is shown that every state lies in the ball, not that every point of the ball is a state. many_checks.py checks that the
-five axes are questions every two other, the ball and the forgetting on random mixes of whole-number tables on three wires,
-and the edge of the ball. -/
+- ball_full: the ball is full. With at least two questions every two other, every point (t, l) whose squares fall short of
+  t² by a sum of squares (one square over the real numbers; four over the fractions, by Lagrange) is a state, up to a positive
+  factor: the columns of t + Σ l i Q i, and plain tables of those weights. On the way: each question is traceless (tr_zero),
+  and a combination done twice is the sum of the squared amounts times the plain table (pair_sum). five_axes_full: so on
+  three wires. one_plain_not_full: with one question that is the plain table the ball is not full, so two are needed.
+many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
+whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -339,6 +343,207 @@ axes add up, squared, to at most the whole squared -/
 theorem five_axes_ball (ss : List σ) (f : σ → C3 → R) :
     S [0, 1, 2, 3, 4] (fun i => lean cases3 axis ss f i * lean cases3 axis ss f i) ≤ whole cases3 ss f * whole cases3 ss f :=
   cone_many cases3 [0, 1, 2, 3, 4] (by decide) axis axes_questions ss f
+/-! Every point of the ball is a state. Questions as tables of numbers: mat Q i x y is Q i of the plain table at x, read at y. -/
+def dl [DecidableEq δ] (y : δ) : δ → R := fun x => if x = y then 1 else 0
+def mat [DecidableEq δ] (Q : ι → (δ → R) → (δ → R)) (i : ι) (x y : δ) : R := Q i (dl x) y
+theorem ip_dl [DecidableEq δ] (L : List δ) (hL : L.Nodup) (x : δ) (hx : x ∈ L) (h : δ → R) : ip L (dl x) h = h x := by
+  unfold ip; rw [S_only L hL _ x hx (fun y _ hne => by simp [dl, hne]; grind)]; simp [dl]; grind
+theorem two_cancel (U V : R) (h : 2 * U = 2 * V) : U = V := by
+  have h2 : (0 : R) < 2 := by have := OrderedRing.zero_lt_one (R := R); grind
+  exact Std.le_antisymm (cancel_pos _ _ 2 h2 (Std.le_of_eq h)) (cancel_pos _ _ 2 h2 (Std.le_of_eq h.symm))
+theorem dl_pick [DecidableEq δ] (L : List δ) (hL : L.Nodup) (x : δ) (hx : x ∈ L) (g : δ → R) : S L (fun z => g z * dl x z) = g x := by
+  rw [S_only L hL _ x hx (fun z _ hne => by simp [dl, hne]; grind)]; simp [dl]; grind
+theorem S3_perm {α1 : Type} (l : List α1) (g : α1 → α1 → α1 → R) :
+    S l (fun x => S l (fun y => S l (fun z => g x y z))) = S l (fun z => S l (fun y => S l (fun x => g x y z))) := by
+  rw [S_congr l _ (fun x => S l (fun z => S l (fun y => g x y z))) (fun x _ => S_comm _ _ _), S_comm]
+  apply S_congr; intro z _; exact S_comm _ _ _
+theorem S_map {α1 β1 : Type} (l : List α1) (f : α1 → β1) (g : β1 → R) : S (l.map f) g = S l (fun i => g (f i)) := by
+  induction l with
+  | nil => rfl
+  | cons i l ih => simp only [List.map_cons, S, ih]
+theorem S_append {α1 : Type} (l1 l2 : List α1) (g : α1 → R) : S (l1 ++ l2) g = S l1 g + S l2 g := by
+  induction l1 with
+  | nil => show S l2 g = 0 + S l2 g; grind
+  | cons i l ih => simp only [List.cons_append, S, ih]; grind
+theorem S_flat {α1 β1 : Type} (gs : List α1) (L : List β1) (g : Option α1 × β1 → R) :
+    S (gs.flatMap (fun γ => L.map (fun d => (some γ, d)))) g = S gs (fun γ => S L (fun d => g (some γ, d))) := by
+  induction gs with
+  | nil => rfl
+  | cons γ gs ih => simp only [List.flatMap_cons, S_append, S_map, ih, S]
+/-- The whole of a mix, from its tables of pairs -/
+theorem density_whole (L : List δ) {κ : Type} (K : List κ) (c : κ → δ → R) :
+    whole L K c = S L (fun x => S K (fun k => c k x * c k x)) := by unfold whole ip; rw [S_comm]
+/-- The state that fills the ball at (t, l): the columns of t times the plain table plus the combination of the questions,
+and plain tables of weights whose squares add up to t² less the squared leans -/
+def col [DecidableEq δ] (Q : ι → (δ → R) → (δ → R)) (Is : List ι) (t : R) (l : ι → R) (d : δ) : δ → R :=
+  fun x => t * dl d x + S Is (fun i => l i * mat Q i x d)
+def mixT [DecidableEq δ] (Q : ι → (δ → R) → (δ → R)) (Is : List ι) (t : R) (l : ι → R) : Option R × δ → δ → R
+  | (none, d) => col Q Is t l d
+  | (some γ, d) => fun x => γ * dl d x
+def mixL (L : List δ) (gs : List R) : List (Option R × δ) := L.map (fun d => (none, d)) ++ gs.flatMap (fun γ => L.map (fun d => (some γ, d)))
+theorem dl_dl [DecidableEq δ] (L : List δ) (hL : L.Nodup) (x y : δ) (hx : x ∈ L) (_hy : y ∈ L) : S L (fun d => (dl d x : R) * dl d y) = dl y x := by
+  rw [S_only L hL _ x hx (fun d _ hne => by simp [dl, Ne.symm hne] <;> grind)]; by_cases h : x = y <;> simp [dl, h] <;> grind
+section Mat
+variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
+include hL hQ
+theorem m_symm (i : ι) (hi : i ∈ Is) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) : mat Q i x y = mat Q i y x := by
+  simp only [mat]
+  rw [← ip_dl L hL y hy (Q i (dl x)), ← hQ.symm i hi, ip_comm, ip_dl L hL x hx]
+theorem m_apply (i : ι) (hi : i ∈ Is) (g : δ → R) (x : δ) (hx : x ∈ L) : Q i g x = S L (fun y => mat Q i x y * g y) := by
+  rw [← ip_dl L hL x hx (Q i g), ← hQ.symm i hi]; rfl
+theorem m_sq (i : ι) (hi : i ∈ Is) (x z : δ) (hx : x ∈ L) (hz : z ∈ L) :
+    S L (fun y => mat Q i x y * mat Q i y z) = dl z x := by
+  have := m_apply L hL Is Q hQ i hi (Q i (dl z)) x hx
+  rw [hQ.sq i hi _ x hx] at this
+  rw [this]; apply S_congr; intro y hy; rw [show Q i (dl z) y = mat Q i z y from rfl, m_symm L hL Is Q hQ i hi z y hz hy]
+theorem m_other (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) (hne : i ≠ j) (x z : δ) (hx : x ∈ L) (hz : z ∈ L) :
+    S L (fun y => mat Q i x y * mat Q j y z) = - S L (fun y => mat Q j x y * mat Q i y z) := by
+  have a := m_apply L hL Is Q hQ i hi (Q j (dl z)) x hx
+  have b := m_apply L hL Is Q hQ j hj (Q i (dl z)) x hx
+  have o := hQ.other i j hi hj hne (dl z) x hx
+  rw [a, b] at o
+  rw [S_congr L (fun y => mat Q i x y * mat Q j y z) (fun y => mat Q i x y * Q j (dl z) y) (fun y hy => by
+      rw [show Q j (dl z) y = mat Q j z y from rfl, m_symm L hL Is Q hQ j hj y z hy hz]), o]
+  congr 1; apply S_congr; intro y hy; rw [show Q i (dl z) y = mat Q i z y from rfl, m_symm L hL Is Q hQ i hi y z hy hz]
+/-- Two different questions read against each other give nothing; a question against itself gives the number of cases -/
+theorem tr_pair [DecidableEq ι] (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) :
+    S L (fun x => S L (fun y => mat Q i x y * mat Q j x y)) = if i = j then S L (fun _ => (1 : R)) else 0 := by
+  rw [S_congr L _ (fun x => S L (fun y => mat Q i x y * mat Q j y x)) (fun x hx => by
+    apply S_congr; intro y hy; rw [m_symm L hL Is Q hQ j hj x y hx hy])]
+  by_cases e : i = j
+  · subst e; simp only [ite_true]; apply S_congr; intro x hx; rw [m_sq L hL Is Q hQ i hi x x hx hx]; simp [dl]
+  · simp only [e, ite_false]
+    apply two_cancel; rw [show (2 : R) * 0 = 0 by grind]
+    have h1 : S L (fun x => S L (fun y => mat Q i x y * mat Q j y x)) = - S L (fun x => S L (fun y => mat Q j x y * mat Q i y x)) := by
+      rw [show (- S L (fun x => S L (fun y => mat Q j x y * mat Q i y x))) = S L (fun x => (-1) * S L (fun y => mat Q j x y * mat Q i y x)) by rw [S_mul]; grind]
+      apply S_congr; intro x hx; rw [m_other L hL Is Q hQ i j hi hj e x x hx hx]; grind
+    have h2 : S L (fun x => S L (fun y => mat Q j x y * mat Q i y x)) = S L (fun x => S L (fun y => mat Q i x y * mat Q j y x)) := by
+      rw [S_comm]; apply S_congr; intro x _; apply S_congr; intro y _; grind
+    rw [h2] at h1; grind
+/-- **Each question is traceless when it has a partner** (tr_zero) -/
+theorem tr_zero (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) (hne : i ≠ j) : S L (fun x => mat Q i x x) = 0 := by
+  let V := S L (fun x => S L (fun y => S L (fun z => mat Q j x z * mat Q i z y * mat Q j y x)))
+  have e1 : S L (fun x => mat Q i x x) = S L (fun x => S L (fun y => S L (fun z => mat Q i x z * mat Q j z y) * mat Q j y x)) := by
+    apply S_congr; intro x hx
+    rw [← dl_pick L hL x hx (fun z => mat Q i x z)]
+    rw [S_congr L _ (fun z => mat Q i x z * S L (fun y => mat Q j z y * mat Q j y x)) (fun z hz => by rw [m_sq L hL Is Q hQ j hj z x hz hx])]
+    rw [S_congr L _ (fun z => S L (fun y => mat Q i x z * mat Q j z y * mat Q j y x)) (fun z _ => by rw [← S_mul]; apply S_congr; intro y _; grind), S_comm]
+    apply S_congr; intro y _; rw [S_mul_r_aux]
+  have e2 : S L (fun x => S L (fun y => S L (fun z => mat Q i x z * mat Q j z y) * mat Q j y x)) + V = 0 := by
+    simp only [V]; rw [← S_add]
+    rw [S_congr L _ (fun _ => 0) (fun x hx => by
+      rw [← S_add, S_congr L _ (fun _ => 0) (fun y hy => by
+        rw [← S_mul_r_aux, m_other L hL Is Q hQ i j hi hj hne x y hx hy]; grind), S_zero L])]
+    exact S_zero L
+  have e3 : V = S L (fun x => mat Q i x x) := by
+    simp only [V]; rw [S3_perm]; apply S_congr; intro z hz
+    rw [S_congr L _ (fun y => mat Q i z y * dl z y) (fun y hy => by
+      rw [show (S L fun x => mat Q j x z * mat Q i z y * mat Q j y x) = mat Q i z y * S L (fun x => mat Q j y x * mat Q j x z) by
+        rw [← S_mul]; apply S_congr; intro x _; grind, m_sq L hL Is Q hQ j hj y z hy hz])]
+    exact dl_pick L hL z hz (fun y => mat Q i z y)
+  rw [← e1, e3] at e2; apply two_cancel; grind
+/-- **Pairing** (pair_sum): a combination of questions every two other, done twice, is the sum of the squared amounts times the
+plain table, as tables of numbers -/
+theorem pair_sum [DecidableEq ι] (hIs : Is.Nodup) (l : ι → R) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
+    S Is (fun i => S Is (fun j => l i * l j * S L (fun d => mat Q i x d * mat Q j d y))) = S Is (fun i => l i * l i) * dl y x := by
+  let M : ι → ι → R := fun i j => S L (fun d => mat Q i x d * mat Q j d y)
+  have Mii : ∀ i, i ∈ Is → M i i = dl y x := fun i hi => m_sq L hL Is Q hQ i hi x y hx hy
+  have Mij : ∀ i j, i ∈ Is → j ∈ Is → i ≠ j → M i j + M j i = 0 := by
+    intro i j hi hj hne; simp only [M]; rw [m_other L hL Is Q hQ i j hi hj hne x y hx hy]; grind
+  show S Is (fun i => S Is (fun j => l i * l j * M i j)) = _
+  apply two_cancel
+  have sw : S Is (fun i => S Is (fun j => l i * l j * M i j)) = S Is (fun i => S Is (fun j => l i * l j * M j i)) := by
+    rw [S_comm]; apply S_congr; intro i _; apply S_congr; intro j _; grind
+  rw [show (2 : R) * S Is (fun i => S Is (fun j => l i * l j * M i j)) =
+    S Is (fun i => S Is (fun j => l i * l j * M i j)) + S Is (fun i => S Is (fun j => l i * l j * M j i)) by rw [sw]; grind, ← S_add]
+  rw [S_congr Is _ (fun i => 2 * (l i * l i * dl y x)) (fun i hi => by
+    rw [← S_add, S_only Is hIs _ i hi (fun j hj hne => by have := Mij i j hi hj (Ne.symm hne); grind), Mii i hi]; grind)]
+  rw [S_mul, ← S_mul_r_aux]
+/-- The lean of a mix, from its tables of pairs -/
+theorem density_lean (i : ι) (hi : i ∈ Is) {κ : Type} (K : List κ) (c : κ → δ → R) :
+    lean L Q K c i = S L (fun x => S L (fun y => mat Q i x y * S K (fun k => c k x * c k y))) := by
+  unfold lean ip
+  rw [S_congr K _ (fun k => S L (fun x => S L (fun y => mat Q i x y * (c k x * c k y)))) (fun k _ => by
+    apply S_congr; intro x hx; rw [m_apply L hL Is Q hQ i hi (c k) x hx, ← S_mul]; apply S_congr; intro y _; grind), S_comm]
+  apply S_congr; intro x _; rw [S_comm]; apply S_congr; intro y _; rw [S_mul]
+/-- The tables of pairs of the filling state: twice t² times the plain table plus 2 t times the combination -/
+theorem dens_eq [DecidableEq ι] (hIs : Is.Nodup) (t : R) (l : ι → R) (gs : List R)
+    (hg : S gs (fun γ => γ * γ) = t * t - S Is (fun i => l i * l i)) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
+    S (mixL L gs) (fun k => mixT Q Is t l k x * mixT Q Is t l k y) = 2 * (t * t) * dl y x + 2 * t * S Is (fun i => l i * mat Q i x y) := by
+  simp only [mixL]; rw [S_append, S_map, S_flat]
+  have p2 : S gs (fun γ => S L (fun d => mixT Q Is t l (some γ, d) x * mixT Q Is t l (some γ, d) y)) = (t * t - S Is (fun i => l i * l i)) * dl y x := by
+    rw [← hg, S_mul_r_aux]; apply S_congr; intro γ _
+    simp only [mixT]; rw [← dl_dl L hL x y hx hy, ← S_mul]; apply S_congr; intro d _; grind
+  have p1 : S L (fun d => mixT Q Is t l (none, d) x * mixT Q Is t l (none, d) y) =
+      t * t * dl y x + 2 * t * S Is (fun i => l i * mat Q i x y) + S Is (fun i => l i * l i) * dl y x := by
+    simp only [mixT, col]
+    have a1 : S L (fun d => (t * dl d x) * (t * dl d y)) = t * t * dl y x := by
+      rw [← dl_dl L hL x y hx hy, ← S_mul]; apply S_congr; intro d _; grind
+    have a2 : S L (fun d => (t * dl d x) * S Is (fun j => l j * mat Q j y d)) = t * S Is (fun i => l i * mat Q i x y) := by
+      rw [S_congr L _ (fun d => (t * S Is (fun j => l j * mat Q j y d)) * dl x d) (fun d _ => by simp only [dl]; by_cases h : x = d <;> simp [h] <;> grind)]
+      rw [dl_pick L hL x hx (fun d => t * S Is (fun j => l j * mat Q j y d))]; congr 1
+      apply S_congr; intro j hj; rw [m_symm L hL Is Q hQ j hj y x hy hx]
+    have a3 : S L (fun d => S Is (fun i => l i * mat Q i x d) * (t * dl d y)) = t * S Is (fun i => l i * mat Q i x y) := by
+      rw [S_congr L _ (fun d => (t * S Is (fun i => l i * mat Q i x d)) * dl y d) (fun d _ => by simp only [dl]; by_cases h : y = d <;> simp [h] <;> grind)]
+      rw [dl_pick L hL y hy (fun d => t * S Is (fun i => l i * mat Q i x d))]
+    have a4 : S L (fun d => S Is (fun i => l i * mat Q i x d) * S Is (fun j => l j * mat Q j y d)) = S Is (fun i => l i * l i) * dl y x := by
+      rw [← pair_sum L hL Is Q hQ hIs l x y hx hy]
+      rw [S_congr L _ (fun d => S Is (fun i => S Is (fun j => l i * l j * (mat Q i x d * mat Q j d y)))) (fun d hd => by
+        rw [S_prod]; apply S_congr; intro i _; apply S_congr; intro j hj; rw [m_symm L hL Is Q hQ j hj y d hy hd]; grind), S_comm]
+      apply S_congr; intro i _; rw [S_comm]; apply S_congr; intro j _; rw [S_mul]
+    rw [S_congr L _ (fun d => ((t * dl d x) * (t * dl d y) + (t * dl d x) * S Is (fun j => l j * mat Q j y d)) +
+        (S Is (fun i => l i * mat Q i x d) * (t * dl d y) + S Is (fun i => l i * mat Q i x d) * S Is (fun j => l j * mat Q j y d))) (fun d _ => by grind)]
+    rw [S_add, S_add, S_add, a1, a2, a3, a4]; grind
+  rw [p1, p2]; grind
+/-- **Every point of the ball is a state** (ball_full). With at least two questions every two other, for any whole t and leans
+l whose squares fall short of t² by a sum of squares (one square over the real numbers, four over the fractions), the state
+made of the columns of t + Σ l i Q i and of plain tables of those weights has whole 2 t N · t and leans 2 t N · l i, where N
+is the number of cases: up to that factor, it is the point (t, l) -/
+theorem ball_full [DecidableEq ι] (hIs : Is.Nodup) (two : ∃ a b, a ∈ Is ∧ b ∈ Is ∧ a ≠ b) (t : R) (l : ι → R) (gs : List R)
+    (hg : S gs (fun γ => γ * γ) = t * t - S Is (fun i => l i * l i)) :
+    whole L (mixL L gs) (mixT Q Is t l) = (2 * t * S L (fun _ => (1 : R))) * t ∧
+    ∀ k, k ∈ Is → lean L Q (mixL L gs) (mixT Q Is t l) k = (2 * t * S L (fun _ => (1 : R))) * l k := by
+  obtain ⟨a, b, ha, hb, hab⟩ := two
+  have trz : ∀ i, i ∈ Is → S L (fun x => mat Q i x x) = 0 := by
+    intro i hi
+    by_cases e : i = a
+    · exact tr_zero L hL Is Q hQ i b hi hb (by rw [e]; exact hab)
+    · exact tr_zero L hL Is Q hQ i a hi ha e
+  constructor
+  · rw [density_whole, S_congr L _ _ (fun x hx => dens_eq L hL Is Q hQ hIs t l gs hg x x hx hx)]
+    rw [S_add, S_mul, S_mul]
+    rw [S_congr L (fun x => dl x x) (fun _ => (1 : R)) (fun x _ => by simp [dl])]
+    rw [S_comm L Is (fun x i => l i * mat Q i x x)]
+    rw [S_congr Is _ (fun _ => 0) (fun i hi => by rw [S_mul, trz i hi]; grind), S_zero]; grind
+  · intro k hk
+    rw [density_lean L hL Is Q hQ k hk]
+    rw [S_congr L _ (fun x => S L (fun y => mat Q k x y * (2 * (t * t) * dl y x + 2 * t * S Is (fun i => l i * mat Q i x y)))) (fun x hx => by
+      apply S_congr; intro y hy; rw [dens_eq L hL Is Q hQ hIs t l gs hg x y hx hy])]
+    rw [S_congr L _ (fun x => 2 * (t * t) * S L (fun y => mat Q k x y * dl y x) + 2 * t * S Is (fun i => l i * S L (fun y => mat Q k x y * mat Q i x y))) (fun x _ => by
+      rw [S_congr L _ (fun y => 2 * (t * t) * (mat Q k x y * dl y x) + 2 * t * S Is (fun i => l i * (mat Q k x y * mat Q i x y))) (fun y _ => by
+        have hs : S Is (fun i => l i * (mat Q k x y * mat Q i x y)) = mat Q k x y * S Is (fun i => l i * mat Q i x y) := by
+          rw [← S_mul]; apply S_congr; intro i _; grind
+        rw [hs]; grind)]
+      rw [S_add, S_mul, S_mul, S_comm L Is]; congr 2; apply S_congr; intro i _; rw [S_mul])]
+    rw [S_add, S_mul, S_mul]
+    rw [S_congr L (fun x => S L (fun y => mat Q k x y * dl y x)) (fun x => mat Q k x x) (fun x hx => by
+      rw [S_congr L _ (fun y => mat Q k x y * dl x y) (fun y _ => by simp only [dl]; by_cases h : y = x <;> simp [h] <;> grind)]
+      exact dl_pick L hL x hx (fun y => mat Q k x y)), trz k hk]
+    rw [S_comm L Is (fun x i => l i * S L (fun y => mat Q k x y * mat Q i x y))]
+    rw [S_congr Is _ (fun i => l i * (if k = i then S L (fun _ => (1 : R)) else 0)) (fun i hi => by rw [S_mul, tr_pair L hL Is Q hQ k i hk hi] <;> grind)]
+    rw [S_only Is hIs _ k hk (fun i _ hne => by simp [Ne.symm hne] <;> grind)]; simp; grind
+end Mat
+/-- **On three wires the five-way ball is full** (five_axes_full): every point of it whose squares fall short of t² by a sum of
+squares is a state, up to the factor 16 t -/
+theorem five_axes_full (t : R) (l : Fin 5 → R) (gs : List R)
+    (hg : S gs (fun γ => γ * γ) = t * t - S [0, 1, 2, 3, 4] (fun i => l i * l i)) :
+    whole cases3 (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) = (2 * t * S cases3 (fun _ => (1 : R))) * t ∧
+    ∀ k, k ∈ [0, 1, 2, 3, 4] → lean cases3 axis (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) k = (2 * t * S cases3 (fun _ => (1 : R))) * l k :=
+  ball_full cases3 (by decide) [0, 1, 2, 3, 4] axis axes_questions (by decide) ⟨0, 1, by decide, by decide, by decide⟩ t l gs hg
+/-- **With one question that is the plain table, the ball is not full** (one_plain_not_full): every state's lean on it is its
+whole, so the point (t, -t) with t > 0 is no state. This is why ball_full asks for two questions -/
+theorem one_plain_not_full (L : List δ) (ss : List σ) (f : σ → δ → R) :
+    lean L (fun (_ : Unit) (g : δ → R) => g) ss f () = whole L ss f := rfl
 end ManyQ
 #print axioms ManyQ.cone_many
 #print axioms ManyQ.forced_balanced
@@ -346,3 +551,8 @@ end ManyQ
 #print axioms ManyQ.forget_many
 #print axioms ManyQ.axes_questions
 #print axioms ManyQ.five_axes_ball
+#print axioms ManyQ.tr_zero
+#print axioms ManyQ.pair_sum
+#print axioms ManyQ.ball_full
+#print axioms ManyQ.five_axes_full
+#print axioms ManyQ.one_plain_not_full

@@ -38,3 +38,20 @@ for c in range(5):
         t=ip(f,f); L=[ip(f,A(f)) for A in ax]
         edge&=L[c]==t and all(L[i]==0 for i in range(5) if i!=c)
 print('a table kept by one axis has its lean equal to the whole and is balanced on the other four:',edge)
+# ball_full: for random whole-number points (t, l) with t² - Σ l² a sum of four squares, the mix of the columns of
+# t + Σ l_i A_i and the plain tables g δ_d (g over the four squares' roots) has whole 16 t · t and leans 16 t · l_i (N = 8).
+def four(D):
+    for a in range(int(D**0.5)+1):
+        for b in range(a,int((D-a*a)**0.5)+1):
+            for c in range(b,int((D-a*a-b*b)**0.5)+1):
+                r=D-a*a-b*b-c*c; d=int(round(r**0.5))
+                if d*d==r and d>=c: return [a,b,c,d]
+okf=True
+for _ in range(200):
+    l=[random.randint(-3,3) for _ in range(5)]; A=sum(v*v for v in l)
+    t=random.randint(int(A**0.5)+1,int(A**0.5)+5); gs=four(t*t-A)
+    cols=[{x:t*int(x==d)+sum(l[i]*ax[i](basis[C3.index(d)])[x] for i in range(5)) for x in C3} for d in C3]
+    mix=cols+[{x:g*int(x==d) for x in C3} for g in gs for d in C3]
+    W=sum(ip(f,f) for f in mix); Ls=[sum(ip(f,A_(f)) for f in mix) for A_ in ax]
+    okf&=W==16*t*t and all(Ls[i]==16*t*l[i] for i in range(5))
+print('200 random points of the five-way ball: the filling state has whole 16 t · t and leans 16 t · l:',okf)
