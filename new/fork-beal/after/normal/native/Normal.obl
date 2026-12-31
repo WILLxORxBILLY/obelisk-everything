@@ -1,0 +1,35 @@
+# Acquisition columns are the actual low bits of K from the four Turn.obl runs.
+# The three supplied answer columns are audited against those runs in run.py.
+model Normal { case [h00,h01,h10,h11] }
+read one = [1,1,1,1]
+read p = [0,0,1,1]
+read q = [0,1,0,1]
+read r = [0,1,1,0]
+read outcome = [0,0,0,1]
+read zero = other(p,p)
+read inferred = other(p,q)
+read crossed = change(p,q)
+read adaptive = other(q,change(p,other(q,r)))
+read atZero = change(other(one,p),other(one,q))
+read impossible = change(atZero,r)
+prove covers([p,q],r)
+prove covers([p,r],q)
+prove covers([q,r],p)
+refute covers(p,r)
+refute covers(q,r)
+refute covers(r,p)
+prove force(zero,0,other(r,inferred),0)
+prove force(zero,0,other(outcome,crossed),0)
+prove force(zero,0,other(adaptive,r),0)
+prove force(impossible,1,outcome,"infeasible")
+prove force(atZero,1,r,0)
+prove force(p,0,outcome,0)
+prove force(p,1,outcome,"free")
+prove force(r,1,outcome,0)
+prove force(r,0,outcome,"free")
+prove force(r,0,other(outcome,p),0)
+prove force(outcome,0,p,"free")
+prove force(outcome,1,q,1)
+prove force(p,1,other(outcome,q),0)
+refute covers([p,outcome],q)
+prove covers([p,q],outcome)

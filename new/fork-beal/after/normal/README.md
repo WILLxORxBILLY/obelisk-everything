@@ -17,3 +17,9 @@ python3 -IB normal.py "$BIN" | diff -u normal.log -
 ~~~
 
 The general proofs in the report are written mathematics. The Lean proofs support the specified subclaims. The Python code, lowering, native process and operating environment are outside the Lean proofs.
+
+### Extensions and exact controls
+
+* [Formal incidence scope](INCIDENCE-SCOPE.md). [Context theorem](CONTEXT.md) with [executable explorer](paths.py), [output](paths.json) and [checks](paths.log). [Point.lean](Point.lean) proves both directions of pointed agreement and Force for the unary gate language under an explicit coordinate interface, including singleton selection, filtering and the essential-input support law. Section 5 derives these hypotheses for actual frames by products of literals and flipping input bits. [Log](Point.log). The higher-arity extension, degree equality, width and sharp tree constructions are written proofs.
+* [Native study](native/README.md) includes the full tree-cost proof, Lean degree bound, tuple and gate restrictions, complete generated Force exports, independent finite solver, actual turn bodies and resource ledgers. Run its four Python checks and compare to its versioned logs. [Degree.lean](native/Degree.lean) is also in the joint build.
+* [Confidence proofs](HOLDOUT.md), [pinned peer replay](source.py), [source hashes](source.log), [direct determinant and panel checks](bill.py), [data](bill.json), [run](bill.log) and [Parity.obl](Parity.obl). From this directory run `python3 -IB source.py "$REPO"` with the original repository containing `b75db6c6541121c9947ecf9f57b0ab9d321d5cfa`, `python3 -IB paths.py` and `python3 -IB bill.py "$BIN"`, comparing to the respective logs.
