@@ -1,0 +1,173 @@
+{
+  "pin": "4612506b8e35fbcd73c82e186bb8be203c27221f",
+  "cli": "b22ccb27b1bec7737ba31a36884b184b3ae9c62c18ac21b091aa79e704750606",
+  "runs": {
+    "Live": {
+      "source": "60244d3079e610f685ee64544c9c9a5b003ed9a32243553b8c56f542827c8295",
+      "output": "dc1e511dd415dfd23d75c82489e0aa8732b67aa1c6cf7c6a8079a793a4a5f7fb",
+      "bytes": 9364
+    },
+    "Suppress": {
+      "source": "48dbb918a2580d7a75986a86d41046108d255ca3bee7512f61c7f1c3bb7ddb1c",
+      "output": "73fba56f10f9764c5e6927b5e727e01f653bb7c909a7f8f0cb074f796a0b92cf",
+      "bytes": 9340
+    },
+    "Substitute": {
+      "source": "72908c54cf53557a3dd3ee93e6c00be6c89b38c4b8d1ed33c72a89b7d4541353",
+      "output": "1eddfd057601fa318f9d9c2b3165eac41fc1d2fffe79be95c58a9532ad91c858",
+      "bytes": 9342
+    },
+    "Sample1": {
+      "source": "251cafe00aa8e589f3254337ca6d00c780402f9fbd1ecb76a8c0b316fe207e54",
+      "output": "b51719a10b25e75a1cfb1d36590948dcdbe898ba9d1936426d8e654282f72bff",
+      "bytes": 45512
+    },
+    "Bypass": {
+      "source": "46e0d2997d0264d74567a2e13156052e820659ab2b7d878f4a5a5c5add76e2d7",
+      "output": "affdb1b2ccf5989fd11f47ea5670793102ca93402dc46070be36bc43ce1ad483",
+      "bytes": 45505
+    },
+    "NoReturn": {
+      "source": "232c36d3e183e1b150f3af303b0aab6e9b40946670da6c71e7cc9fb8d08e2700",
+      "output": "983d6717bb498b40c88c035c1f7dd552f91769b33dbdea77aea96f5e0aefae0f",
+      "bytes": 45497
+    }
+  },
+  "consumer": [
+    {
+      "name": "Sample1",
+      "active": 1,
+      "reply": 1,
+      "changed": []
+    },
+    {
+      "name": "Bypass",
+      "active": 0,
+      "reply": 1,
+      "changed": [
+        "cbActive15",
+        "traceProbe3"
+      ]
+    },
+    {
+      "name": "NoReturn",
+      "active": 1,
+      "reply": 0,
+      "changed": [
+        "cbNext",
+        "cbReply",
+        "cbReturn15",
+        "cbTag",
+        "traceProbe0",
+        "traceProbe2",
+        "traceProbe3",
+        "traceProbe4",
+        "traceProbe5"
+      ]
+    }
+  ],
+  "issuer": [
+    {
+      "name": "Live",
+      "active": 1,
+      "private": 1,
+      "probes": {
+        "byF": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "byY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "bySlot": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Suppress",
+      "active": 0,
+      "private": 0,
+      "probes": {
+        "byF": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "byY": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "bySlot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Substitute",
+      "active": 0,
+      "private": 1,
+      "probes": {
+        "byF": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "byY": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "bySlot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+model Lane {
+ port [y,t,u,v,a,b,c,d]
+ compare = [[0,1,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0],[0,1,1,0,1,1,1,1],[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,0]]
+}
+# All 16 installations execute this body. Input rails are 0 or u.
+ef = other(u,v)
+yf = other(y,v)
+askA = other(turn(yf,a),other(a,turn(ef,a)))
+driveA = other(turn(other(askA,v),b),other(b,turn(ef,b)))
+midA = turn(driveA,t)
+endA = turn(driveA,midA)
+tapA = other(turn(midA,endA),turn(other(midA,u),endA))
+echoA = other(turn(endA,askA),askA)
+askB = other(turn(yf,c),other(c,turn(ef,c)))
+driveB = other(turn(other(askB,v),d),other(d,turn(ef,d)))
+midB = turn(driveB,endA)
+endB = turn(driveB,midB)
+tapB = other(turn(midB,endB),turn(other(midB,u),endB))
+echoB = other(turn(endB,askB),askB)
+parity = other(tapA,tapB)
+case slots = [midA,endA,midB,endB,tapA,tapB,parity,echoA,echoB]
+read atSite = compare(t,slots)
+read atF = compare(v,slots)

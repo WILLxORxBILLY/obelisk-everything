@@ -1,0 +1,39 @@
+# Site 15 at 79. Pilot 1 hits. u,v are 64,128.
+model Receipt {
+ port [pilot,site,u,v]
+ compare = [[0,1,0,0],[1,0,0,1],[0,0,0,1],[0,1,1,0]]
+}
+on = turn(pilot,site)
+back = turn(pilot,on)
+bypass = other(site,other(pilot,pilot))
+case midA = [site,site,site,site,site,site,site,site,bypass,bypass,bypass,bypass,on,on,on,on]
+case midB = [site,site,bypass,on,site,site,bypass,on,site,site,bypass,on,site,site,bypass,on]
+case ends = [site,site,site,site,site,site,site,site,bypass,bypass,bypass,bypass,back,back,back,back]
+case endsB = [site,site,bypass,back,site,site,bypass,back,site,site,bypass,back,site,site,bypass,back]
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read first = compare(site,midA)
+read second = compare(site,midB)
+read privateBit = compare(v,ends)
+read terminalB = compare(v,endsB)
+read odd = other(first,second)
+read both = change(first,second)
+read anyHit = other(odd,both)
+read residual = other(first,change(a,b))
+read residualB = other(second,change(c,d))
+prove force(privateBit,1,terminalB,1)
+prove force(privateBit,1,residual,0)
+prove force(privateBit,1,residualB,0)
+prove force(privateBit,1,first,"free")
+prove force(privateBit,0,first,"infeasible")
+prove force(odd,0,anyHit,"free")
+prove force(both,1,anyHit,1)
+prove covers([odd,second],first)
+prove covers([first,second],anyHit)
+refute covers([odd],first)
+refute covers([odd],anyHit)
+refute covers([a,c,privateBit],first)
+prove build([first,second,privateBit],[anyHit],1)
+refute build([first,second,privateBit],[anyHit],0)
