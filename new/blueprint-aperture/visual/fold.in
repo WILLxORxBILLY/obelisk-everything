@@ -1,0 +1,29 @@
+<section id="feedback" hidden>
+<span class="label">04　 /　 Scheduled continuation</span>
+<h2>A returned bit controls an issued suffix</h2>
+<p>This independent simulation uses a size-two aperture and the six-bin PairFold experiment. It evaluates both a stopped prefix and the longer program from the same beginning. Choose who responds and whether the extra opportunities are supplied.</p>
+<div class="flex inputs"><label for="prep">Pairing</label><select id="prep"><option>I</option><option>II</option></select><label for="machine">Frame</label><select id="machine"><option>E</option><option>U</option></select><label for="priv">Private bit</label><select id="priv"><option>0</option><option>1</option></select><label for="hold">Fixed sites</label><select id="hold"></select></div>
+<div class="flex"><label for="service">Admission</label><select id="service"><option value="live">Genuine</option><option value="clone">Equal clone</option><option value="wrong">Wrong sites</option><option value="omit">Omission</option><option value="restored">Restored</option><option value="late">Late capture</option><option value="split">Split ID route</option></select><label for="issue">Program</label><select id="issue"><option value="stop">Prefix stops</option><option value="run">Suffix issued</option></select><button id="swap" class="next">Issue suffix</button></div>
+<div id="flags"></div><div id="activation" class="note" aria-live="polite"></div>
+<div class="panel">
+<h3>Tap schedule</h3><p>The active sequence takes 3, 2, 3 and 2 scalar readings. Select a scheduled cut to inspect its pulse train. A delivered zero has effective pulses. A suppressed or unissued turn gives no datum.</p>
+<div id="schedule"></div>
+<div id="mathInfo" class="note"></div>
+</div>
+<div class="pair">
+<div class="panel"><h3 id="massHead"></h3><p>Shading covers the cells included in this vertical prefix. Counts move one coordinate at a time and reflect at the outer walls.</p><div id="mass"></div><p id="amount"></p></div>
+<div class="panel"><h3 id="pulseHead"></h3><p>Least significant bit goes first. Actor 12 transmits zero, 3 transmits one, and 0 suppresses the turn. Pin 16 reads the change before restoration.</p><div id="pulses"></div></div>
+</div>
+<div class="panel">
+<h3>Shared cut, distinct obligations</h3>
+<div id="counter"></div>
+<p>The command equals admission AND (nonzero first reading at cut 2 XOR frame U XOR private bit). The same command is present at the stopping cut and in the longer program. A value alone cannot issue a further operation.</p>
+</div>
+<div class="panel">
+<h3>Check the actual words</h3>
+<p>This separate player uses the fixed instruction sequences extracted from eight native programs. It evaluates the used profile coordinates and name comparisons, then checks every scored bit against the source assertion. It runs independently of the controls above. The historical interpreter is a separate replay.</p>
+<div class="flex"><label for="case">Native fixture</label><select id="case"></select><button id="rerun">Check again</button></div>
+<div id="runStats"></div><div class="note" id="runVerdict"></div>
+<p>Go and Stop share the first 1,758 assignments. Compare their go bits and the number of delivered pulses. Refused uses the equal clone. Far uses a different positive preparation where tick 3, cut 3 alone reveals the change.</p>
+</div>
+</section>

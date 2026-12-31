@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which site acted? · Obelisk / Blueprint 16</title>
+<style>@@STYLE@@</style></head><body>
+<div id="live">
+<header><div class="wrap">
+<div class="flex spread"><span class="label">OBELISK　 /　 BLUEPRINT 16　 /　 EXECUTION ATLAS</span><button id="paper">Print four plates</button></div>
+<h1>Which site acted?</h1>
+<p>Two banks agree on every whole-bank response. Open an aperture, then follow the evidence for what it actually touched.</p>
+</div></header>
+<main class="wrap">
+<nav id="panels" aria-label="Experiments">
+<button data-view="twins">01　Twins</button><button data-view="aperture">02　Aperture</button><button data-view="capture">03　Capture</button><button data-view="feedback">04　PairFold</button>
+</nav>
+<div id="controls" class="flex spread">
+<div class="flex"><span class="label">Installed aperture</span><div class="flex" id="sites"></div><button id="cycle">Next set</button></div>
+<div class="flex"><span id="set" aria-live="polite"></span><button id="reset">Reset</button></div>
+</div>
+<section id="twins">
+<div class="heading"><div><span class="label">01　 /　 Cube adjacency</span><h2>Different contacts, equal dynamics</h2></div><div class="pill">256 of 256 launches agree</div></div>
+<p>The top four sites differ. The bottom pins are common. Edges record comparisons equal to one. Each selected top site has a copper ring. Try another launch or aperture to change the partial sums.</p>
+<div class="flex inputs"><label for="input">Launch x</label><input type="range" min="0" max="255" step="1" value="16" id="input"><strong id="int"></strong><div id="pins" class="flex"></div></div>
+<div class="pair" id="graphs"></div>
+<div class="panel">
+<div class="flex spread"><h3>Contributions to the two sums</h3><strong id="launchBits"></strong></div>
+<p>Every factor v acts on a fresh copy of x. Its change Tᵥ(x) ⊕ x equals v if B(v,x) = 1 and zero otherwise. XOR combines the changes. The aperture includes only the highlighted rows.</p>
+<div id="contrib"></div>
+<div id="why" class="note"></div>
+</div>
+<button class="next" data-go="aperture">Find the smallest live experiment →</button>
+</section>
+<section id="aperture" hidden>
+<div class="heading"><span class="label">02　 /　 Minimum live service</span><span class="pill">1, 3, 3 forward hits for sizes 1, 2, 3</span></div>
+<h2>When can a second reading reuse the return?</h2>
+<p>Every selected site must move. The reader knows the size and receives two aggregate bits. The installer knows the locations. Choose a subset above or try one of these cases.</p>
+<div class="flex inputs"><button data-pick="2">One site</button><button data-pick="3">Pair · r = 0</button><button data-pick="5">Pair · r = 1</button><button data-pick="11">Three sites</button><label for="minStep">Inspect</label><select id="minStep"><option value="1">First read</option><option value="2" selected>Both reads</option></select></div>
+<div id="minCost"></div><div class="note" id="minRule"></div>
+<div class="pair" id="minRuns"></div>
+<div id="minOutcome" class="note" aria-live="polite"></div>
+<p>Each mid value is the turned recipient. Read its hit before undo. The cost row and audit cover the complete issued word even when only its first read is displayed. The browser rechecks the values used by both native programs, including restoration.</p>
+<details><summary>Why do two sites need a third hit?</summary>
+<p>At odd sizes the service requirement alone gives the lower bound. At size two, each first comparison splits twelve cases across two branches. The atlas tests all 256 launch and reader mask pairs, then counts the second choices on each branch that separate E and U, cover both sites and obey the cap. Multiplying the branch counts counts the ordered policies for that first comparison.</p>
+<div id="minProof"></div>
+<p>Each comparison measures the XOR over the held subset. The second pair can depend on the first bit alone. Zero terms can be skipped. Direct inspection of individual values or hidden membership would change this lower bound.</p></details>
+<hr><span class="label">02b　 /　 Fixed pin comparisons</span>
+<h2>Two readings under a promise</h2>
+<p>Choose the actual subset above. The reader knows the declared size regime and sees only the pass bits. Each row below uses the same aperture with a fresh launch. These probes need only distinguish the frames. They can leave a selected site untouched. The full profiles and membership are shown for inspection.</p>
+<div class="flex inputs"><label for="known">Information available</label><select id="known"><option value="yes">Known size</option><option value="no">Any size 1–3</option></select><label for="reads">Readings kept</label><select id="reads"></select></div>
+<div class="pair" id="queries"></div>
+<div class="panel">
+<h3>Which frames remain possible?</h3><p>Each row lists one legal installation. The highlighted row is selected. Equal columns for different subsets are a tie for a reader who never sees the membership.</p>
+<div id="overlap" class="note" aria-live="polite"></div>
+<div id="possibles"></div></div>
+<div class="panel">
+<div class="flex spread"><h3>Can one comparison work?</h3><div class="pill">All binary launches and readers</div></div>
+<p>The four low bits of B(·, x) range over all 16 masks as x varies. The reader gives another 16. In U a mask with odd weight flips all four positions. The atlas checks every pair of these masks against every allowed installation.</p>
+<div id="one"></div><div class="note amber" id="drift"></div>
+</div>
+<button class="next" data-go="capture">Check which recipients were touched →</button>
+</section>
+<section id="capture" hidden>
+<span class="label">03　 /　 Trusted association</span>
+<h2>A zero value can be genuine</h2>
+<p>The checker holds the requested names. Each delivered actor must supply its own label and turn a recipient in the same lane. Here both probes run across the full set. They ensure every requested contribution changes that lane at least once. The installation must bind actor, label and contribution.</p>
+<div class="flex inputs"><label for="basis">Frame</label><select id="basis"><option>E</option><option>U</option></select><label for="route">Actual acquisition</label><select id="route"><option value="live">Genuine sites</option><option value="clone">Equal copy</option><option value="wrong">Wrong set</option><option value="omit">Omitted</option><option value="restored">Restored after capture</option><option value="late">Captured too late</option><option value="split">Split ID route</option></select><button id="hard">Equal-value test</button></div>
+<div class="panel">
+<div class="flex spread"><h3>Requested and delivered names</h3><span class="label">Changed positions on two launches</span></div>
+<p>Odd sizes use launches 48 and 192 with readers 64 and 16. Size two uses 240 with 48, then 16 with a reader chosen by the first bit. Read each turn before returning the recipient to its launch state.</p>
+<div id="probes"></div>
+<div id="stages" class="steps"></div><div id="lanes"></div>
+<div id="trace"></div><div id="verdict" class="note" aria-live="polite"></div>
+<div class="flex spread foot"><button id="back">← Previous step</button><button id="advance" class="next">Next step →</button></div>
+</div>
+<div class="panel">
+<h3>Same reference, different routes</h3><p>A label records endpoint incidence on four lines joining sites 1–2, 1–3, 3–4 and pins 16–32. Lane numbers count delivered actors in order. Marked lanes had a measured hit on at least one probe. The native fixture uses sites 1 and 2. Its eighth arm skips the first lane entirely and leaves a blank. This gives the same observations as the omitted route shown here, which uses a zero launch. Other sets illustrate the same model.</p>
+<div id="attacks"></div><div class="note amber">Use the intended label and an equal copy as the actor and every measured value can agree. A site receipt becomes evidence of origin only under trusted placement.</div>
+</div>
+<details><summary>Compare three-site monitoring and the rank-22 observer</summary>
+<p>Blueprint 15 uses a separate fixed monitor for three sites. Its tagged displacement can identify a successful pulse and phase. A silent elementary summand here can have zero displacement even during genuine participation.</p>
+<p>Observer 38 uses a rank-eight payload and a 14-dimensional complement for 63 locations. This different chart preserves charge and arbitrary same-site continuations. Set the site and the nonzero high nibble of an effective actor to compute its co-written tag.</p>
+<div class="flex"><label for="address">Site</label><input id="address" type="range" min="1" max="63" value="26"><label for="high">Nibble</label><input id="high" type="range" min="1" max="15" value="1"></div>
+<div id="tag"></div><p>The product uses GF(64) with t⁶ + t + 1. The full tag is (y, iy, c, c) with c = Tr(iy²). Its charge cancels. A second identical turn clears this displacement. Rank 22 counts ambient dimensions. It supplies no clock, elementary-site assignment or exclusive route.</p>
+</details>
+<button class="next" data-go="feedback">Follow the next issued operation →</button>
+</section>
+@@FEEDBACK@@
+<footer>OBELISK　 /　 BLUEPRINT 16　 ·　 Offline geometry and execution study</footer>
+</main></div>
+<div id="plates">@@PLATES@@</div>
+<script>@@SCRIPT@@</script></body></html>

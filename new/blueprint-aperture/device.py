@@ -87,6 +87,10 @@ class Native:
             if j and k==2 and style=='cover':y=csv([self.mux(bits[0],'p2','p1')])
             ds=[]
             for idx,a in enumerate(delivered):
+                if mode=='missing' and idx==0:
+                    # An empty slot at a preinstalled close, with no call or undo.
+                    ds.append('nilp');hit.append('zeroB');back.append('nilp')
+                    continue
                 initial='nilp' if mode=='omit' and idx==0 else x
                 mid=self.do('braid',a,initial)
                 if mode!='late':hit.append(self.tap(initial,mid))
@@ -107,14 +111,14 @@ class Native:
     def check_access(self,res,u,s,mode='live',style='cover'):
         ok,f,bs,hits,vs,back=res;k=len(s)
         r,h,d=fixture(u,s,style)
-        if mode=='omit':
+        if mode in ('omit','missing'):
             assert k==2
             d[0]^=actors(u)[s[0]];h[0]=0;h[k]=0
             d[1]=actors(u)[s[1]]*h[k+1]
             r=[B(48,d[0]),0];r[1]=B(32 if r[0] else 64,d[1])
         if mode=='late':h=[0]*len(h)
         determined=r[1] if style=='cover' and k==2 else int(any(r))
-        if mode!='omit':assert determined==u
+        if mode not in ('omit','missing'):assert determined==u
         legal=int(mode in ('live','split','restored'))
         self.audit([ok,f]+bs+hits,[legal,determined]+r+h)
         for v,x in zip(vs+back,d+[0]*len(back)):
@@ -134,7 +138,7 @@ def panel(u,k,j):
 def race(u):
     n=Native(cells(u)+[('copyA',actors(u)[0])]);n.identity()
     cases=[];req=['a0','a1']
-    for m in ['live','clone','wrong','omit','restored','late','split']:
+    for m in ['live','clone','wrong','omit','restored','late','split','missing']:
         got=['copyA','a1'] if m in ['clone','split'] else ['a2','a3'] if m=='wrong' else req
         res=n.access(req,got,2,m)
         n.new(csv(res[2]+res[3]+[res[0],res[1]]),'read '+m+'Trace')
