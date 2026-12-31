@@ -1,6 +1,6 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (100 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (101 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
 
 ## Readings and premises (Billy's earlier typed answers are history)
 
@@ -10,6 +10,8 @@ Billy, Dec 28: "what fucking law. what?? force everything with math and logic th
 2. **Reading I** (was "decision 2"): a performed act leaves a new item, a derivation with an old meaning, compared through its profile, and that item may act later ("enlistment"). History: Billy typed "Adopt reading I". Source: branch `claude/charming-lamport-jwhw0a`, `beal-pickup-20261223/NEW-RESULTS.md`, section 11.
 3. **Premise P2: no priority in the bare frame.** It was never a standing decision: Billy's answer was conditional, and the condition was not met (corrected Dec 26, adherence audit). Billy's words: "As long as it's grounded in obelisk framework and .obl. Like follow the math and logic". The second audit showed the argument given does not meet that condition: limiting a law to the pair's own anchors is the premise itself (`audit-20261225/E.jsonl`). Billy then said (2026-12-25): "Idk, just follow the math and logic and all the theorems and proofs that have existed before you". Every earlier policy theorem assumes anonymity, so P2 stands as their working premise. Source: `open-questions/SYMMETRY-PREMISE.md`, last section. So P2 is a premise sessions use.
 4. **P1** (was "decision 4"): selection reads only the profiles of the present state. History: Billy typed "Present state only" (2026-12-26, in the other session). Earlier work uses both kinds (Echo and Seventh Participant: present state; the fork study: history), and the sources do not pick between them. F22 defines the state as the histories with the same futures, so "selection reads the present state" restricts nothing. "Profiles only" (P1) is a premise wherever a result uses it. Source: `beal-pickup-20261223/NEW-RESULTS.md` 14o, branch `claude/charming-lamport-jwhw0a`; memory note. (corrected Dec 28, audit M3-03)
+
+5. **Answers recorded after Dec 28** (found in the Dec 31 backfill, `BACKFILL-20261231.md` §3.7). Agent-written Codex files record two typed answers of Dec 29: "Yes, only those two" (to "Should whether two things get compared depend only on those two things?", the pair-locality premise) and "Yes, all of it" (every two others make a thing). Under his rule "no rules unless i say there is a rule explicitly" they are history too, not grounds. In a Dec 31 Codex session he typed: "okay don't consider any "decision" of mine as binding, follow the pure math and logic. i am fallible, alas" (`BACKFILL-20261231.md` §5).
 
 None of W, I, P1 or P2 is forced, and none is an adopted law. Each is an ingredient, and a result that uses one names it. Version 91 said the sources force W, I and present-state selection; that is withdrawn (see "Open", first item). (corrected Dec 28, audit M3-03)
 
@@ -73,10 +75,10 @@ Why equal weight is a fixed point (`killing_check.py`): the number of family mem
 - **A recorded tension, not a question:** D7's tie-break against P2.
 - **Answered Free in the collection:** whether comparisons and symmetries force the Born-rule link ("The unconditional reconstruction fails.").
 - **Open in the collection as well:**
-  - O22.1, whether the frame forces its own law of enactment (the Settlement's "research program"). New on Dec 31, not yet folded in beyond this line: the Codex branch `research/relational-origin-d92abba-d0e2bb` (commit 3eda758f10c4; `new/relational-origin/ENACTMENT.md` l.29, its REPORT-35 to 37, with Lean checks) says "There is **no autonomous progress theorem** for the passive radical or the transported reader. The choice of a positive target can be intrinsic while taking the step is an extra requirement.";
-  - convergence from every start for the adding process (the collection proves it for the turn version on the full family; on edges families the adding map's only interior fixed point is equal weight, `open-questions/CONVERGENCE.md`; proved for every census start whose reach hangs together and has more than 3 meanings, and for 600 starts with twins, `open-questions/CONVERGENCE.md` §6);
-  - the identification of the two quarter-turn routes;
-  - the overnight record's open boundaries, which the Mac mini may partly close.
+  - O22.1, whether the frame forces its own law of enactment (the Settlement's "research program"). Folded in on Dec 31 (`BACKFILL-20261231.md` §3.1): five Codex studies of Dec 28 to 31 show, with Lean countermodels, that no mechanism of the kinds they test forces enactment (passive records, symmetric selectors, rules that read only meanings, the finite .obl grammar, reversible systems). relational-origin gives the exact smallest addition, a local response rule plus connected actual encounters (`new/relational-origin/REPORT-35.md`), and `ENACTMENT.md` l.29 says "There is **no autonomous progress theorem** for the passive radical or the transported reader. The choice of a positive target can be intrinsic while taking the step is an extra requirement." The strong half fails for every class tested; the item stays open as a research program, since no study covers every possible mechanism (my reading);
+  - convergence from every start for the adding process (the collection proves it for the turn version on the full family; on edges families the adding map's only interior fixed point is equal weight, `open-questions/CONVERGENCE.md`; proved for every census start whose reach hangs together and has more than 3 meanings, and for 600 starts with twins, `open-questions/CONVERGENCE.md` §6; for a different, random process (a uniform choice of ready pairs, one act at a time) report-parity proves convergence from every connected start by hand, `BACKFILL-20261231.md` §3.4);
+  - the identification of the two quarter-turn routes (narrowed, not closed, by the Dec 31 backfill: under a declared lift the lifted F18 turn on two signed readings gives Beal's step, while the three transformations keep different domains; `BACKFILL-20261231.md` §3.5);
+  - the overnight record's open boundaries, which the Mac mini may partly close (the Dec 24 recovery bundles in the backfill keep the queue at "Beal 70, Fork 29, Atlas 13, Blueprint 9"; the Dec 31 README says "native Mini remains out of play until January 3"; `BACKFILL-20261231.md` §4).
 
 - **Contracts as obligations, and the closure as one orbit** (`open-questions/CONTRACTS.md`, `contract_check.py`, `closure_orbit_check.py`, Dec 29 and 30; corrected after audits N4 and N6). Declared obligations force what the bare frame leaves Free, as the collection already says.
   - K4 (each pair of meanings once) ends with forced final counts.
@@ -168,5 +170,6 @@ Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.t
 ## Branches
 
 - `claude/modest-ramanujan-xt1cwm`: this folder.
+- The 22 Codex branches `research/*` and `codex/*` (Dec 28 to 31, built on `codex/consolidated-20261228`): folded in on Dec 31 at the commits listed in `BACKFILL-20261231.md` (live branches; later commits not read).
 - `claude/charming-lamport-jwhw0a`: `beal-pickup-20261223/` (Beal pick-up, reading I, the Dec 23 Drive corrections).
 - `claude/obl-language-walkthrough`: the .obl walkthrough.

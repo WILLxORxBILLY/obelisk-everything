@@ -9,7 +9,7 @@ The write-up says "`other` is free and `change` is paid" and stops. The record s
 ## 1. Free and paid is the standard gate count, and the record knows it
 
 - XOR free, AND paid is multiplicative complexity. The Dec 18 transcript: "At width one, this equals multiplicative complexity" (023). The HC4 paper defines it and names Schnorr, Mirwald-Schnorr and Boyar-Peralta (032, 033).
-- Beal's overnight result (Dec 21, UI 8:27 AM) is the same count: the sum over used blocks of (block size minus one), with any sharing and reuse (007, 008). That is the plain AND count of a conjunction (my reading). Status: reported Lean-checked. The Dec 22 23:06 synthesis says the Lean source "remains a source recovery obligation" (002). Reported, not re-found.
+- Beal's overnight result (Dec 21, UI 8:27 AM) is the same count: the sum over used blocks of (block size minus one), with any sharing and reuse (007, 008). That is the plain AND count of a conjunction (my reading). Status: reported Lean-checked. The Dec 22 23:06 synthesis says the Lean source "remains a source recovery obligation" (002). Reported, not re-found. (Dec 31: the Dec 21 source is still absent; a Codex study gives a new Lean proof of the count, "No equality to the unavailable historical implementation is claimed.", `../BACKFILL-20261231.md` §3.8.)
 - Small exact counts: a full binary adder needs one paid change (022). The seven-state witness needs one, with an unpriced extra observation (015, 006).
 
 ## 2. P versus NP through Force
@@ -18,7 +18,7 @@ The write-up says "`other` is free and `change` is paid" and stops. The record s
 2. So deciding "is the switch forced" on every formula decides SAT (040). With 3-SAT NP-complete (standard), this is exact.
 3. Compact does not mean easy. The overnight blueprint gets polynomial Force only on a stated interval family, "not a universal polynomial-time theorem for arbitrary mathematical predicates" (009, 003). Both "Force is polynomial" and "Force decides SAT" are true, of different inputs.
 4. Dec 13: two compiled procedures need at least 2^m steps on one family (041). "The cost is the issue" (042). That bounds those programs, not all algorithms. Open.
-5. Two routes to a separation, neither closed. Uniform: P = NP iff some panel stage has zero worst-pair uncertainty (written; Lean for the abstract part; 053, 054, 044). Circuit: a super-polynomial AND count for one NP language would put it outside P/poly (035); the converse fails, because zero-gate advice defeats the nonuniform class (037).
+5. Two routes to a separation, neither closed. Uniform: P = NP iff some panel stage has zero worst-pair uncertainty (written; Lean for the abstract part; 053, 054, 044; Dec 31: a Codex study reports that `StandardComplexity.lean` does not build as tracked, "The original import chain failed.", `../BACKFILL-20261231.md` §3.8). Circuit: a super-polynomial AND count for one NP language would put it outside P/poly (035); the converse fails, because zero-gate advice defeats the nonuniform class (037).
 6. Search-prefix criterion: one polynomial record rule would decide SAT. Written equivalence, no rule built (038).
 
 ## 3. The finite counts: 31-AND and HC4

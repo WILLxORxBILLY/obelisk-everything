@@ -53,6 +53,9 @@ So the Open item was stale. This file restates the answer with its conditions, a
 - From a connected start, the round process never holds the zero meaning: it performs only positive comparisons (S0), and then p + q is never zero. .obl's `produce` itself returns the zero profile for a silent pair.
 - An isolated start item has the zero meaning from the start, in 47 of the 202 tables up to 6 items. Its share falls to 0.
 
+## Added Dec 31: the fairest law without zero
+report-parity (Codex, Dec 28 to 29; Lean) proves that without the zero report, under any law on the nonzero reports, even with signed weights, some parity is odd with probability at least 2^(d−1)/(2^d−1), with equality exactly when every nonzero report has the same mass. So equal weight is the unique fairest law possible without the zero meaning. It is a static fact and says nothing about a process reaching it (`../BACKFILL-20261231.md` §3.4).
+
 ## Verdict
 Given the analogy, the weights above, and total variation as the measure:
 - At each fixed word length, the full family and the quadratic sets tend to the uniform law, and the edges families read by pair probes do not.

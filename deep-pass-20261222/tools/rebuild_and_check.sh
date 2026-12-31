@@ -17,6 +17,9 @@ echo "== 3. quote index"; python3 -I "$D/tools/build_labels.py" "$R" "$S" ${DRV:
 echo "== 4. quotes, word for word"
 rm -rf "$S/claims"; mkdir -p "$S/claims"; cp "$D/claims/WRITE-UP.jsonl" "$S/claims/"; cat "$D"/open-questions/q*.jsonl > "$S/claims/open-questions.jsonl"
 python3 -I "$D/tools/verify_quotes.py" "$S/labels.tsv" "$S/claims" "$S/quotes.csv" | tail -3
+echo "== 4b. the Codex branch commits read by the Dec 31 fold-in (BACKFILL-20261231.md)"
+(cd "$R" && git fetch -q --depth=1 origin $(grep -v "^#" "$D/backfill-20261231/PINNED-COMMITS.tsv" | cut -f2) 2>/dev/null && echo ok || echo "fetch failed: backfill_quotes_check will report unreadable sources")
+export BACKFILL_SCAN_DIR="$S/scan" BACKFILL_DRIVE_DIR="${DRV:+$DRV/backfill-20261231}"
 echo "== 5. every check script, compared with its stored log"
 fail=0
 for py in "$D"/tools/*_check.py; do

@@ -37,6 +37,7 @@ Two parts:
 - **Check (b):** over every run of up to 3 acts from every labelled start of 2 to 4 items, 160 configurations in 25 of 71 starts have the same multiset of present profiles but different "each pair once" menus.
 - **Example:** the path 3–0–1–2, with present profiles 1, 2, 5, 10, 10, 11, 15. After acts (0,1), (0,3), (1,4) the menu still holds the meaning pair (1, 11). After acts (0,1), (0,3), (3,5) it holds (5, 15) instead.
 - "Every positive pair" depends only on the present profiles, since comparison depends only on profiles. That is a fact, not a test.
+- **Sharpened (Dec 31):** in the retained model the F22 state is exactly the set of acts already performed, so "each pair once" can be read off the present state but not off profiles alone; the conflict is with P1's "profiles only" (`../BACKFILL-20261231.md` §3.2).
 - **So the session's round process** (ledger S1, "every positive pair not yet performed", and S4, "each pair of items is performed once") uses history, against P1, which the same results also use. In the Permission Theorem's terms (l.314), disabling a performed pair needs a permission record that changes, which is history. No earlier note marked this tension. (corrected: S4, not S3, audit N1-09; N1-11)
 
 ## 5. New: "every positive pair, every round"

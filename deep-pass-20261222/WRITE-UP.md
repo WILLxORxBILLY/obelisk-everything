@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 100, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N11). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 101, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N11; audit N12 running). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -327,7 +327,7 @@ Billy asked for three more passes, each in its own session: the formal framework
 - **The `.obl` language** (`obl-20261223/OBL.md`, branch `claude/obl-language-walkthrough`, about 18,700 words at commit 9176cd59). Core logic, definitions, ontology, Force logic, combinatorics, research and every `.obl` lineage, with 60 tests of its own. Its one-line reading: ".obl is one comparison, applied to its own results, and one test, applied to its own consequences." It lists 15 disagreements. By its count, 82 percent of the 3,271 `.obl` files stay inside the trusted eight words plus `model`.
 - **The algorithm** (`algorithm-20261223/ALGORITHM.md`, branch `claude/obelisk-algorithm-walkthrough`). Every part of the test, how it has been invoked (spoken orders, written procedures, Core's `finite`, the `.obl` words, the outside-problem dossiers), what it did, and how to run it again: a protocol, the choices the record leaves open, the known ways it fails, and a worked example (`TEMPLATE-internal.md`, `WORKED-EXAMPLE.md`). Its reading of the orders from Dec 20 on: a verb such as prove, reduce, unify, derive or attack; the word "forcibly"; the algorithm by name; and a grounding rule, with Billy's "NO NEW NATIVE RULES." (`gap-billy-016`).
 
-- **The Beal pick-up** (folder `beal-pickup-20261223`, branch `claude/charming-lamport-jwhw0a`, agent-written, not Lean-checked). The overnight Beal record ends as the session begins a step (the recording is cut off; "The last frame is not the server's last state"): "Then agent begins turning existence proof into an algorithm operating on moments alone" (Q227); the record marks it open. The pick-up session finished that step: a decoder that reads only the power means of a list and tells "length p" from the other allowed lengths, with a written proof and exact checks, plus a ledger of 62 Beal results (31 replayed or proved there, 28 not). By its own account it follows the record's method (collide, then find the least added distinction); its decoder proof is a valuation argument of its own.
+- **The Beal pick-up** (folder `beal-pickup-20261223`, branch `claude/charming-lamport-jwhw0a`, agent-written, not Lean-checked; Dec 31: a Codex study reports that its `QuarterTurn.lean` and `B16SevenAll.lean` compile, not rerun here, `BACKFILL-20261231.md` §3.8). The overnight Beal record ends as the session begins a step (the recording is cut off; "The last frame is not the server's last state"): "Then agent begins turning existence proof into an algorithm operating on moments alone" (Q227); the record marks it open. The pick-up session finished that step: a decoder that reads only the power means of a list and tells "length p" from the other allowed lengths, with a written proof and exact checks, plus a ledger of 62 Beal results (31 replayed or proved there, 28 not). By its own account it follows the record's method (collide, then find the least added distinction); its decoder proof is a valuation argument of its own.
 
 **Three disagreements that this write-up did not have.** Checked here against the files:
 
@@ -688,6 +688,26 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 101.** Billy: "Fold in the backfill" (`BACKFILL-20261231.md`, `backfill_inventory_check.py`, `backfill_quotes_check.py`; audit N12 running).
+- **What arrived on Dec 31:**
+  - 203 files on the Drive folder: 182 copied and checked against the backfill's manifest; the 21 over 10 MB were read on the MacBook's copy;
+  - 22 Codex branches of Dec 28 to 31 in this repository.
+
+  Of the 11,711 members of the large recovery bundles, all but 407 are already in the collection.
+- **O22.1:** sharpened, not answered. Five studies give Lean countermodels for every kind of mechanism they test; relational-origin gives the exact smallest addition, a local response rule plus connected actual encounters.
+- **P1, the witness, weights:**
+  - in the retained model the F22 state is the set of performed acts, so the conflict is with "profiles only";
+  - "One bit is enough" holds for a protected bit at a known, once-used position;
+  - equal weight is the unique fairest law without zero (Lean);
+  - report-parity proves convergence from every connected start for a different, random process (prior art for CONVERGENCE).
+- **Quarter-turn routes:** narrowed, not closed.
+- **Corrected here:**
+  - MEASURE's six stale P1 labels;
+  - the Dec 24 audit's counts;
+  - conditions added to "One bit is enough" and to the fair-execution line of CONTRACTS;
+  - notes on the pick-up's reported Lean status and on two lines of `prior-tests/r3-cost.md`.
+- **Not copied into the collection** (Billy decides where things go): new historical sources in the bundles, among them an archive called "the original December 11 complete archive" and a verbatim transcript "Generalizing Obelisk Theory".
 
 **Version 100.** Billy: "Try the 5-mark proof" (`open-questions/CONVERGENCE.md` §5 and §6, `basin_check.py`; corrected after audit N11).
 - **An explicit basin, proved.** On every connected family with ratio ρ below 1 and N positive pairs per meaning (pairs as in §5), one step of the share map shrinks the centred log-shares e by |e′| ≤ ρ|e| + √(N/2)|e|² (Hoeffding's lemma). So every share vector with |e| < √2(1 − ρ)/√N tends to equal weight; on 5 marks the radius is 0.272.

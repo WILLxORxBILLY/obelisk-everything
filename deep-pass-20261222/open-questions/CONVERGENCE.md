@@ -20,6 +20,8 @@ Agent-written, 2026-12-31 (UTC). Billy: "Force convergence next". This takes the
   - `two_step_log_check.log` shows it for the sum of logs on both rank-4 families, also over two steps.
   - The two-step sum of logs falls from a ratio of 44 on edges with 9 marks (`region_counterexample_check.py`).
 
+**Nearest prior art, found in the Dec 31 backfill** (`../BACKFILL-20261231.md` §3.4): report-parity (Codex, Dec 28 to 29, `new/report-parity/operation/UNIFORM.md`) proves by hand that under an external uniform choice of ready ordered pairs of individual trees, one act at a time, every parity's share tends to 1/K almost surely from every connected start. It is a different, random process; it does not cover the round process or repeat rounds, and it "does not infer the sampling distribution from symmetry". My earlier searches missed it because it says "approaches the same population share".
+
 ## 1. Edges families: the map is "square the matrix, delete the diagonal"
 - **The matrix form.** Edges on n marks have the pairs of marks as meanings, with the parity of their overlap as the comparison. Write the shares as a symmetric n × n matrix X: the share of {i, j} goes in places (i, j) and (j, i), with zeros on the diagonal.
   - The pairs producing {i, j} are {i, k} and {k, j}, for every other mark k. So the new share of {i, j} is proportional to the (i, j) entry of X squared.

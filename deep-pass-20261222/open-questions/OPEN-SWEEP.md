@@ -12,7 +12,7 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
 - **Open, in the collection as well as here:**
   - **O22.1**, the intrinsic-origin question: whether the frame forces its own law of enactment. The Settlement keeps it open in the same paragraph as the line quoted above: "Keep the intrinsic-origin question as a research program." (l.113). F22 records it: "unless the law is itself derivable. Recorded as **O22.1**." (l.17).
   - **Convergence from every start, for the adding process** (items 13 and 10). Since the sweep, proved for every census start whose reach hangs together and has more than 3 meanings, and for 600 starts with twins (`CONVERGENCE.md` §6); open for every start.
-  - **The identification of the two quarter-turn routes** (item 17).
+  - **The identification of the two quarter-turn routes** (item 17). Narrowed, not closed, by the Dec 31 backfill (`../BACKFILL-20261231.md` §3.5).
   - **The overnight record's open boundaries** (item 11). The Mac mini's rollouts may partly close them, since some work ran as Codex Cloud tasks.
   - **Smaller open parts** of items 1, 6, 14 and 15, listed in the table.
 

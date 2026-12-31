@@ -1,6 +1,6 @@
 # Audit of my own Dec 23 to 24 additions (Dec 24)
 
-Agent-written, 2026-12-24. Billy asked me to read everything back and find what else I had wrong. Three independent checkers read the sections I added on Dec 23 and 24 against their sources, without my conclusions (`BRIEF.md`). They found 77 problems: 27 high, 32 medium, 18 low.
+Agent-written, 2026-12-24. Billy asked me to read everything back and find what else I had wrong. Three independent checkers read the sections I added on Dec 23 and 24 against their sources, without my conclusions (`BRIEF.md`). They found 77 problems: 24 high, 33 medium, 20 low (counts corrected Dec 31 from the files' own labels; it said 27, 32 and 18).
 
 - `A.jsonl`: "Following the math" (26).
 - `B.jsonl`: "One premise", the searched items, and `open-questions/` (27).
