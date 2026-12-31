@@ -1,5 +1,7 @@
 # 12 · One paid service
 
+[Illustrated report · 13 pages](Notes.pdf) · [Print source](print.py)
+
 [Joint minimax proof](Joint.md) · [Weighted source](Source.md) · [Geometry and monitor](Bridge.md) · [Plant and costs](Plant.md) · [Interactive lab](lab.html) · [Replay](verify.sh) · [Prior checkpoint](../11/README.md) · [Pinned heads](heads.txt)
 
 **Result.** At a fixed deterministic seal the separate optima compose exactly when the two correct-probability regions share a supporting distribution. With three labels for four frame pairs that condition fails on the actual six-bin channel. Reallocating commissioning errors raises the conditional guarantee from 42.7375% to 44.8589% at 16 draws. An integer allocation over the original phase weights gives the full conditional frontier. One paid tap of the original starting bit changes which work is worth purchasing.
@@ -29,3 +31,5 @@ The script extracts Entropy and Blueprint evidence from the indicated commits, r
 [Rank-eight native trial](eight/Twin.obl) · [reply](eight/native.json) · [certificate](eight/Twin.cert.lean) · [log](eight/cert.log). This second chart uses all four published actors on the first three actual tapped profiles in each frame. Both scalar readings and full first-input reversal pass. The two readings still fail to identify the frame.
 
 [Generator](native.py) · [Joint.obl](Joint.obl) · [interpreter reply](native.json) · [checked certificate](Joint.cert.lean) · [kernel log](cert.log) · [rebuild](../replay.py). The raw certifier references an unavailable unused StandardComplexity import. The parent verifier removes exactly that import from regenerated text, compares bytes, and checks the remaining statements. The five judgments per rank concern the actual listed finite cases. Kernel checks do not cover the whole minimax theorem or create the physical interface. The stand-in core and restriction are inherited from 11.
+
+Replay verified both native trials, ten inversions, 219 and 161 generated certificate statements and the three claims in Cuts.lean. The artwork checks exercise 1,024 phase views, 150 channel settings, 90 memory views and four budgets. Regenerate the reading edition with `python3 -I print.py Notes.pdf` using Pandoc, Inkscape, XeLaTeX, Liberation and DejaVu fonts. Internal proof links use dc4ada0ed.
