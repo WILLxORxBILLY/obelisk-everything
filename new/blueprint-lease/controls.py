@@ -15,7 +15,7 @@ def events():
         for u in [0,1]:
             f=frame(n,u)
             base='EU'[u]+str(n)
-            for name,s,k in policies():
+            for name,s,k in list(policies())+[('Strict','stagger','data')]:
                 yield base+name+s+k,Bank(n,f).emit(name,s,k),[1,u],True
             yield base+'Origin',Bank(n,f).emit('Origin'),[1,1-u],True
             for z in [1,15,51,60]:

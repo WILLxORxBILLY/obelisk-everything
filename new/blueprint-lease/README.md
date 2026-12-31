@@ -1,5 +1,7 @@
 # Blueprint 20 · One capture, many requests
 
+[Report 20](REPORT-20.md) · [Complete ledger](COST.md) · [Run a bank](REPLAY.md) · [Interactive atlas](visual/index.html) · [Mathematical plates](visual/plates.pdf)
+
 This study extends [Blueprint 19](../blueprint-transport/REPORT-19.md) on the installed rank-six and rank-eight banks.
 
 - [Compiler](bank.py), [native sources](native), [register scheduler](host.rs), [original decoder driver](run.py) and [negative controls](controls.py)

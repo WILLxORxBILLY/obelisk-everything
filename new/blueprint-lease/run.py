@@ -35,11 +35,12 @@ def session(exe,sources,quota,opening='OPEN 1'):
                 p.kill();raise
 def protocol(name):
     return next(k for k in ['clean','coded','stochastic','walk','paired'] if name.startswith(k if k!='paired' else 'pair'))
-def matched(exe,t,mode,sched):
+from contextlib import nullcontext
+def matched(exe,t,mode,sched,shared=None):
     n=t['n'];f=t['frame'];name=t['session'];p=protocol(name)
     source,meta=Bank(n,f).emit(mode,sched)
     trace=[];rng=random.Random(257)
-    with session(exe,[source],len(t['records'])) as issue:
+    with (session(exe,[source],len(t['records'])) if shared is None else nullcontext(shared)) as issue:
         with sp.Popen([sys.executable,'-B',DECODER,str(n),p],stdin=sp.PIPE,stdout=sp.PIPE,text=True) as child:
             try:
                 for line in child.stdout:
@@ -58,13 +59,14 @@ def matched(exe,t,mode,sched):
                 assert child.wait()==0
             except BaseException:
                 child.kill();raise
-        assert issue(0,1,0,0,0)==issue(0,1,1,1,1)=='REFUSED'
+        if shared is None:assert issue(0,1,0,0,0)==issue(0,1,1,1,1)=='REFUSED'
     assert trace==[r[1:6] for r in t['records']] and answer==sorted(f)
     assert all(ref(f,x,y,z)==b for x,y,z,b,c in trace)
     return dict(session=name,n=n,answer=answer,mode=mode,schedule=sched,source=meta['source'],trace=trace,flips=sum(b!=c for *_,b,c in trace))
 
 def workload(exe):
     plans=[('Sealed',s) for s in ('dual','serial','stagger','parallel')]+[('Fresh','dual')]+[('Live',s) for s in ('stagger','serial','parallel')]
+    plans.append(('Strict','stagger'))
     allrows=[]
     with ThreadPoolExecutor(3) as pool:
         for mode,s in plans:

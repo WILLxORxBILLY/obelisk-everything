@@ -31,7 +31,7 @@ fn digits(v: &Val) -> String {
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     let initial: u64 = args[1].parse().unwrap();
-    assert!(initial < 4096);
+
     let sources: Vec<_> = args[2..]
         .iter()
         .map(|p| std::fs::read_to_string(p).unwrap())
@@ -56,7 +56,18 @@ fn main() {
         step(&mut rt, d);
     }
     let mut live = bit(&rt.vals["sealed"]);
-    let mut left: Vec<Val> = (0..12).map(|i| Val::Bit((initial >> i) & 1)).collect();
+    let size = ds.iter().filter(|d| d.name.starts_with("left")).count();
+    assert!(size > 0 && size < 63 && initial < (1u64 << size));
+    for (p, _) in &progs {
+        assert_eq!(
+            p.declarations
+                .iter()
+                .filter(|d| d.name.starts_with("left"))
+                .count(),
+            size
+        );
+    }
+    let mut left: Vec<Val> = (0..size).map(|i| Val::Bit((initial >> i) & 1)).collect();
     let mut closed = live == 0;
     println!("OPEN {live}");
     io::stdout().flush().unwrap();
@@ -91,7 +102,7 @@ fn main() {
                 let body = &progs[q[0]].0.declarations;
                 let mut run = true;
                 // Drop all previous scratch bindings. Only prefix values and
-                // explicit budget/acceptance state participate in the next job.
+                // explicit returned roots and budget/acceptance state participate in the next job.
                 for d in &body[start..body.len() - 2] {
                     let k = d.name.as_str();
                     let supplied = if k == "alive" {
@@ -100,6 +111,10 @@ fn main() {
                         Some(Val::Bit(q[1] as u64))
                     } else if let Some(idx) = k.strip_prefix("left") {
                         Some(left[idx.parse::<usize>().unwrap()].clone())
+                    } else if k.get(1..5) == Some("feed") {
+                        let i: usize = k[5..].parse().unwrap();
+                        let j = "xyz".find(&k[..1]).unwrap();
+                        Some(Val::Bit(((q[j + 2] >> i) & 1) as u64))
                     } else if k.get(1..5) == Some("rail") {
                         let i: usize = k[5..].parse().unwrap();
                         let j = "xyz".find(&k[..1]).unwrap();
@@ -127,7 +142,13 @@ fn main() {
                     closed = true;
                     println!("REFUSED");
                 } else {
-                    left = (0..12)
+                    if rt.vals.contains_key("nextroot0") {
+                        for i in 0..n {
+                            let successor = rt.vals.remove(&format!("nextroot{i}")).unwrap();
+                            rt.vals.insert(format!("boundroot{i}"), successor);
+                        }
+                    }
+                    left = (0..size)
                         .map(|i| rt.vals[&format!("debit{i}")].clone())
                         .collect();
                     let out = digits(&rt.vals["packet"]);

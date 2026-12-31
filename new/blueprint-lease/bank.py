@@ -27,8 +27,9 @@ def route(n,fault):
     return events
 
 class Bank:
-    def __init__(self,n,F=None):
-        self.n=n;self.F=F or frame(n)
+    def __init__(self,n,F=None,quota_bits=BITS):
+        self.bits=quota_bits
+        self.n=n;self.F=F or frame(n);self.block=0
         self.kind='five' if n==6 else 'eight'
         self.w=10 if n==6 else 8
         self.dim=self.w+2*n
@@ -91,7 +92,10 @@ class Bank:
         self.contacts=self.lifts=self.high=0;self.begin=len(self.lines)
         assert self.active==0
     def mount(self,fault='',events=None,end=True):
-        n=self.n;here=self.f.copy();shadow=['double']+self.f[1:]
+        n=self.n
+        continuing=hasattr(self,'roots')
+        here=self.roots.copy() if continuing else self.f.copy()
+        shadow=['double']+self.f[1:]
         if fault=='move':here[0]='double'
         start=here.copy();seen=['0']*n;checks=[];log=[];sticky='1'
         for request,j in (route(n,fault) if events is None else events):
@@ -108,7 +112,15 @@ class Bank:
             seen[request]=self.add(seen[request],ok)
         checks.extend([sticky,*seen,str(int(end))])
         bank=[self.xor(t,u,e) for t,u,e in zip(start,here,self.e)]
-        for reg,k in reversed(log):reg[k]=self.turn(self.a[k],reg[k])
+        # Last inverse on each actually delivered line supplies its next state.
+        remaining=Counter(k for reg,k in log if reg is here)
+        for reg,k in reversed(log):
+            if reg is here:remaining[k]-=1
+            if reg is here and not remaining[k]:
+                name=('nextroot' if continuing else 'boundroot')+str(k)
+                reg[k]=self.put('turn('+self.a[k]+','+reg[k]+')',self.dim,name)
+            else:reg[k]=self.turn(self.a[k],reg[k])
+        self.roots=here.copy()
         checks.extend(self.eq(s,v,self.base) for s,v in zip(start,here))
         if any(r is shadow for r,_ in log):checks.append(self.eq(shadow[0],'double',self.base))
         return bank,checks
@@ -151,9 +163,9 @@ class Bank:
         for i,v in enumerate(self.seal):
             lifted=self.lift(v)
             self.dual.append(lifted)
-            for j,t in enumerate([] if paired else self.seal[:i+1]):
+            for j,t in enumerate([] if (paired or self.block) else self.seal[:i+1]):
                 b=self.bit(lifted,t);self.checks.append(b if i==j else self.inv(b))
-            if paired:coords.append([self.bit(lifted,p) for p in self.pi[:self.n]])
+            if paired or self.block:coords.append([self.bit(lifted,p) for p in self.pi[:self.n]])
             self.undo(v,lifted)
         if paired:
             self.edges=[]
@@ -165,20 +177,35 @@ class Bank:
                     self.checks.append(self.inv(self.add(coords[i][j],want)))
             for i in range(0,self.n,2):
                 for j in range(i+2,self.n,2):self.edges.append(coords[i][j])
+        if self.block:
+            # Demand the compiled sparsity pattern from the actual measurements.
+            self.vars=[]
+            for j,row in enumerate(coords):
+                support=[i for i in range(self.n) if i//self.block==j//self.block]
+                self.vars.append([(i,row[i]) for i in support])
+                self.checks.extend(self.inv(row[i]) for i in range(self.n) if i not in support)
+                for k in support:
+                    if k<=j:
+                        gram=self.add(*(self.mul(row[i],coords[k][i]) for i in support))
+                        self.checks.append(gram if j==k else self.inv(gram))
         if not paired:self.pilots(fault)
         self.valid=self.put(self.mul(*self.checks),1,'sealed')
         self.mark('setup')
     def policy(self,q):
         self.put('sealed',1,'alive')
         self.put('1',1,'attached')
-        for i in range(BITS):self.put(str(int(i==0)),1,'left'+str(i))
+        for i in range(self.bits):self.put(str(int(i==0)),1,'left'+str(i))
         debt='1'
-        for i in range(BITS):
+        for i in range(self.bits):
             c='left'+str(i)
             self.put(self.add(c,debt),1,'debit'+str(i))
             debt=self.mul(self.inv(c),debt)
         self.allow=self.put(self.mul('alive','attached',self.inv(debt)),1,'permit')
         self.mark('authorize')
+        if self.block:
+            self.bits3=[[self.put(str((v>>i)&1),1,label+'feed'+str(i)) for i in range(self.n)] for label,v in zip('xyz',q)]
+            self.mark('load')
+            return
         self.inputs=[]
         for mask,value in zip('xyz',q):
             pins=[self.put(p if value>>i&1 else self.zero,self.dim,mask+'rail'+str(i))
@@ -234,15 +261,33 @@ class Bank:
         self.undo(Z,z)
         return answer
     def emit(self,mode='Sealed',sched='dual',job='data',q=(21,4,8),fault='',setup='',events=None,end=True,diagnostic=False):
+        if mode=='Block':self.block=6 if self.n==6 else 4
         self.setup(setup,events,end,mode=='Panel')
         self.policy(q)
         self.trace=[];self.checks=[self.allow];self.diagnostic=diagnostic
         V=self.seal
-        if mode in ('Fresh','Live'):
+        if mode in ('Fresh','Live','Strict'):
             V,checks=self.mount(fault)
             self.checks.extend(checks)
             self.checks.extend(self.eq(a,b,self.base) for a,b in zip(V,self.seal))
-        if mode=='Panel':
+        if mode=='Strict':
+            checked=[]
+            pulses=[self.const(v) for v in ([15] if self.n==6 else [3,252])]
+            for item in V:
+                a=item
+                for p in pulses:a=self.turn(p,a)
+                self.checks.append(self.bit(item,a))
+                for p in pulses[::-1]:a=self.turn(p,a)
+                self.checks.append(self.eq(item,a))
+                checked.append(a)
+            V=checked
+        if mode=='Block':
+            terms=[]
+            for support in self.vars:
+                parts=[self.add(*(self.mul(row[i],w) for i,w in support)) for row in self.bits3]
+                terms.append(self.mul(*parts))
+            result=[self.add(*terms)]
+        elif mode=='Panel':
             result=self.edges
         elif mode=='Origin':
             x=self.const(7);y=self.turn(V[5],x)
@@ -253,7 +298,7 @@ class Bank:
                 self.checks.extend([self.eq(self.turn(d,h),y),self.eq(self.turn(v,t),x)])
             self.checks.append(self.eq(self.turn(V[5],y),x))
             result=[self.bit(self.xor(*ds),self.xor(*cs))]
-        elif mode=='Live' or job in ('reuse','echo'):
+        elif mode in ('Live','Strict') or job in ('reuse','echo'):
             result=[self.echo(V,sched,job=='reuse',fault=='damage')]
         else:
             result=[self.scalar(V,'serial' if mode=='Fresh' else sched,fault=='damage')]
