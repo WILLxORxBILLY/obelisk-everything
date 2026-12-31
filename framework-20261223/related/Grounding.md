@@ -712,6 +712,23 @@ Step 192. The question is the Pusey session's. The Ellis session found the answe
 
 **Outcome.** Force, given whole numbers and "it comes back". Both are supplied.
 
+### Run AA. What does the word "other" need?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 196.
+
+**Collision.** Let z be other to itself. Two that are other make something new. So z and z make c.
+
+**What could c be to z?** Silent: then it is nothing. The same as z is to z: then it is z. With two answers there is nothing else.
+
+**Report.**
+1. *Nothing is other to itself.* It need not be said. [Lean: `two`, `nothing_other_to_itself`]
+2. *With more answers* c can be other to z in another way. Then z and c make nothing. So it holds for any number of answers.
+3. *What a is to b, b is to a:* one pair that can change places gives it for all. [Lean: `both_ways`]
+4. *No answer has to be called "silent".* It is the answer that a thing gives itself.
+5. *Stripped:* if what is made need only be "not nothing", a made thing can be other to itself. [Lean: `without_new`]
+
+**Outcome.** Force for F2, given a start of two that can change places and are told apart, one table, and "new to each maker". Supplied: these three.
+
 ---
 
 ## Where each earlier result stands
