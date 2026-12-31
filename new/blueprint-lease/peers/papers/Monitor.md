@@ -1,0 +1,43 @@
+# The original endpoint and the price of a live count
+
+## Two independent impossibility proofs
+
+Call an event a committed contribution, including a term whose current numerical value is zero. A transcript includes every officially accessible read, completion signal, error, timing observation and saved value. Identity means the event reached the originally commissioned physical root and used its attached actuator, not merely a profile of the right type. Say which boundary owns that word “original” before testing it.
+
+**Movable reference.** If the allowed worlds include a copy of the installation with every accessible root, signal, sensor, clock, reader, history and reference moved in concert, the original and copy have the same observable histories. Carry initial data through the isomorphism. Each query has the same available actions, transition and reply. Induction on interactions with the same random tape gives identical stopping and release distributions. The demanded identity differs. If honest acceptance is at least $1-\alpha$, the false acceptance for that substitution is at least $1-\alpha$. Equal-prior minimax error is exactly 1/2, attained by guessing. With perfect completeness, false acceptance is one. This is an information obstruction at *every* budget, independent of arithmetic and noise. The same conclusion holds for the two indistinguishable count worlds of [Moments](Moments.md) under their specific observation cut.
+
+**Incomplete boundary.** Conversely leave all original sensors fixed. If additional contributors need not cross any trusted cut, the insertion example preserves the originals and every pooled cubic. This defeats a bound on the number of contributing roles even when the original identities really are correct. A trusted seal on a port can establish a fact about that port alone. Excluding an unobserved bypass requires evidence about the boundary. In both examples the Dec 21 projection onto the two-world constant line loses the opposite demanded sign completely. For equal weights, sign multiplication T gives $PT(I-P)TP=P$.
+
+These two tests distinguish origin from completeness of observation. Neither follows from the other.
+
+## A conditional repair that does not assume the count
+
+Commission n required roles, with $r\le n\le r+t$. The **demand** is a roster, not a bound on what arrives. Admit arbitrary numbers of extra, missing, misdirected, or repeated events. The monitor needs the following physical interface.
+
+1. A mandatory serialized contribution boundary. Exactly one tick for every whole term actually entering the operation, including wrong, extra or bypass terms. There is no uncounted contributor or later independent writer. Authenticated end closes that episode. Silence is never acceptance. A tick may be the passage through a compulsory local combining device. Numerical zero alone cannot serve as this tick.
+2. A fixed requested one-hot address and independent pre-/during-write observation at each **original** writable root. Exactly one destination or a miss per tick. A valid write there comes only from that root's attached actuator. The captured change supplies the actual operand. No forged version, active replay, alternative equal actuator writing there, or movable anchor. If origin of a remote launcher is also demanded, one must separately bind it to the request. No interior path is certified by a terminal change.
+3. The monitor state, actuator attachments and read paths stay intact through the cut. To use the snapshot later, seal the measured operands and require exclusive synthesis from them, or pay for a fresh check. A request for future contact with live roots is different from a request to compute on that sealed record.
+
+Each tick is classified as a letter i when requested role i actually changed at the associated original root, or as the bad letter # otherwise. Acceptance means **exactly the n good letters, each once, in any order**. This proves n actual contributions and all demanded endpoints on that episode. Smaller accepted counts can be supported by declaring a different roster before an episode. This exact-roster contract is stronger than merely testing an inequality. It is necessary to specify which slots are optional. A role that never contributes can remain invisible, so this does not count dormant equipment anywhere in the lab.
+
+## Theorem 3. Exact reversible terminal memory
+
+Fix deadline $L=n+h$ with $h\ge0$. All words up to L over the n good letters and # are possible. Start in one fixed state, use a fixed reversible transition per letter, and read the decision only at END. No external step index, preserved input tape, side records, intermediate reject, or free length. The least number of distinguishable classical states is
+
+$$\boxed{2^n(h+1)}.$$
+
+The same minimum holds for Hilbert dimension with unitary letter updates and exact terminal decision. Preserving an arbitrary independent b-state payload multiplies the price by b (a b-dimensional quantum payload, including its reference correlations).
+
+**Upper bound.** Keep the parity of each good letter, ignoring # in this part. Increment a counter modulo h+1 on **every** event. Accept exactly if all parities are one and the counter equals n modulo h+1. Odd coverage forces length at least n, so the deadline forces exactly n. This leaves no room for any bad or repeated event. All letter actions permute states. Tensor with the unchanged payload. A clean inverse needs the actual letters in reverse order or equivalent control, separately charged.
+
+**Lower bound.** For each subset S list its members once in canonical order, then pad with # to length $n+i$, $0\le i\le h$. These are $2^n(h+1)$ prefixes. Consider two such prefixes for $(S,i),(T,j)$. Without loss let the first have at least as much padding. Cancel their common trailing bad letters. Equal states would remain equal by reversibility, and nonorthogonal supports remain nonorthogonal under inverse unitaries. Append the complement of T in canonical order to both. The second word is valid, length n. The first has length $n+i-j\le n+h$ and is valid only if its remaining padding is empty and $S=T$, forcing $i=j$. Distinct prefixes therefore need distinct states or orthogonal subspaces. The exact decision separates even quantum states because probability one and probability zero for a common effect require orthogonal supports. Within each prefix an arbitrary payload requires b distinguishable states. This proves the claimed product. The argument cancels only a common suffix. It never assumes that the updates commute.
+
+For unbounded extras no fixed finite reversible terminal monitor suffices, including in a quantum implementation with exact readout. With n=8 and h=3 the sharp price is 1,024 states or ten bits. Appending four extra occurrences of one good letter evades this particular modular counter immediately beyond its deadline. That is a witness for this construction. The dimension argument applies to *every* monitor in the model.
+
+**Irreversible version.** With no supplied horizon, an online monitor can instead retain a visited subset and reject permanently on the first bad or repeated letter. Accept at END only on the full subset. Exactly $2^n+1$ states suffice and are necessary for total deterministic transitions. Distinguish two different subsets by completing one, and the dead state from each by its completion. A halting rejection can use the halt as the dead state. On valid words there are n updates. With enforceable early refusal at most n+1 presented events are needed on any completed or rejected stream. Refusing or discarding the past has physical cost. Retaining every old state and reading every event on an unbounded invalid stream does not have bounded total work. Without termination authority an adversary can stall, including after presenting n good events.
+
+### Count alone
+
+If only the predicate length at most n is required, over a single letter and with $L>n$, the finite reversible price is exactly $L+1$. Two equal prefix states at $i<j$ cancel to lengths zero and $d=j-i$. If $d>n$, decisions already differ. Otherwise extend to lengths $n+1-d,n+1$ to separate. The cyclic length counter attains the bound. At $L=n$ the predicate is constant. Requiring identity by role changes the task substantially.
+
+[Lean](Boundary.lean) proves the reversible prefix injection given the completion law, plus the no-wrap arithmetic. [Integer controls](tests.txt) exhaust words at five deadlines. [Native](Native.md) implements both monitors on the same history. The quantum statement is a dimension argument for the stated terminal model. It supplies no physical reversibility for an interpreter trace.

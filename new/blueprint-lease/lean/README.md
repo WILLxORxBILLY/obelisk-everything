@@ -1,0 +1,11 @@
+# Blueprint 20 formal checks
+
+Run `bash verify.sh` with Lean 4.36.0. No external packages. The script compiles all files, checks for admissions and compares the printed dependencies with [axioms.txt](axioms.txt).
+
+* [Capture](Capture.lean) proves recovery of the tagged actuator from a real before and after pair, untagging by XOR, a fixed-root miss, an orthogonal off-site capture and the indistinguishability of an equal-profile substitute. A turn word has an exact inverse. Reading the frame product equals the streamed XOR of three-way ANDs, with no change from orthogonal auxiliary components. Extra duplicate terms can be invisible.
+* [Boundary](Boundary.lean) checks a sticky monitor on arbitrary finite arrival lists. A tick supplies its independently monitored matching role or a bad symbol. At authenticated END the monitor succeeds exactly on a permutation of the required roster. The width is then forced. Distinct pending multisets and death have different completion languages. The last theorem combines an accepted permutation with the scalar compiler.
+* [Lease](Lease.lean) checks an externally issued decrement, explicit expiry and permanent refusal. A quota K on B distinct scalar functions requires at least KB+1 predictive states without side information. The proof injects one dead state and every function paired with each positive quota. Storing those pairs and a single dead state attains the bound if erasure is allowed.
+* [Chart](Chart.lean) moves the transport to the captured operands. The inverse dual works for arbitrary words, and the forward dual works for involutions. For the paired family, two coordinates of one pair and the first coordinate of another recover one off-diagonal bit. This holds for every zero-diagonal matrix and gives the upper triangle for symmetric matrices.
+* [Work](Work.lean) checks the worst-case binary tree lower bound on actual admissible inputs, the fresh-site tariff, a separate ceiling bound on capture episodes given a reuse limit and the strict break-even of dual versus ingress round trips.
+
+The forms and calibrated maps satisfy the listed conditions. Specific finite executions are separate numerical tests. Physical attachment, obligatory ticks, authentic completion, release authority and stable storage remain declared resources.

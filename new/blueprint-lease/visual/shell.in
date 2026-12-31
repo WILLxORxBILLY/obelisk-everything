@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible transport | Blueprint 20</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f6;color:#112b40;font:16px/1.48 Arial,sans-serif}
+header{background:#112b40;color:#e3f5f3}
+header div,main{margin:auto;width:min(1140px,94%)}
+header div,.bar,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header div{padding:15px 0;justify-content:space-between;text-transform:uppercase;font:700 13px/1.4 Arial,sans-serif;letter-spacing:2px}
+header span{color:#9cd8d1;font-size:12px}
+h1,h2{font:normal 44px Georgia,serif;letter-spacing:-.025em;margin:22px 0 7px}
+h2{font-size:32px;margin:18px 0 5px}
+p{margin:0;max-width:95ch}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid #c4d2da;margin:17px 0}
+button,select{display:inline-block;font:600 15px Arial,sans-serif;min-height:38px;border:1px solid #a7bdc7;border-radius:6px;color:inherit;background:white;padding:0 12px;cursor:pointer}
+button:hover,select:hover{background:#e5f1ef}
+button[disabled]{opacity:.55;cursor:default}
+nav button{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;padding:10px 4px;border-radius:0;background:none;border:0;border-bottom:4px solid transparent;font-size:16px;white-space:nowrap}
+nav button span{font:500 14px monospace}
+nav [aria-pressed=true]{color:#006855;background:#dbf1ea;border-color:#006855}
+.bar{background:#e4ecf1;border-radius:8px;padding:12px 14px;margin:15px 0}
+label{display:flex;align-items:center;gap:8px;font:600 15px Arial,sans-serif}
+input[type=range]{accent-color:#006855;width:min(340px,54vw)}
+figure{margin:0;overflow:auto;border:1px solid #c7d7de;border-radius:10px;background:white}
+svg{display:block;width:100%;min-width:890px}
+#readout{background:#112b40;border-radius:6px;padding:12px 16px;color:white;font:600 15px/1.6 monospace;overflow-wrap:anywhere;margin:12px 0}
+#notes{margin:15px 0 25px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;color:#395567}
+#notes b{color:#112b40}
+details{border-top:1px solid #bcccd4;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;min-width:700px;font-size:15px}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid #c7d7de}
+footer{font-size:14px;color:#486277;border-top:1px solid #c7d7de;padding:17px 0 30px}
+#flips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+#flips button{min-width:35px;padding:0 8px;font:15px monospace}
+#flips [aria-pressed=true]{background:#aa4118;color:#fff;border-color:#aa4118}
+#hint{display:none}small{color:#486277}
+[hidden]{display:none!important}
+@media(max-width:1050px){#hint{display:block;margin:8px 0}#notes{grid-template-columns:1fr;gap:12px}h1{font-size:34px}h2{font-size:27px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:7px 6px;font-size:15px;gap:4px}.bar{gap:8px}}
+@media(max-width:480px){nav button span{display:none}h1{font-size:31px}.bar{padding:9px}label{flex-wrap:wrap}}
+input[type=number]{font:600 16px monospace;padding:9px 4px;width:76px;border:1px solid #a7bdc7;border-radius:6px}input[type=checkbox]{accent-color:#006855;width:18px;height:18px} input[type=range]{width:min(265px,52vw)} @media(max-width:400px){nav button{font-size:14px}.bar,label{gap:5px}select{max-width:217px}}@media print{nav,.bar,#hint{display:none}figure{border:0}figure svg{min-width:0}}
+button:focus-visible,select:focus-visible,input:focus-visible,figure:focus-visible{outline:3px solid #cb6129;outline-offset:2px} nav button{white-space:normal}nav button span{font-size:13px} #flips button[aria-pressed=true]{background:#704093} p a{color:#06735e} .bar input[type=range]{width:min(200px,45vw)} @media(max-width:380px){nav button{font-size:13px}}
+</style></head>
+<body><header><div>Obelisk &nbsp;/&nbsp; Blueprint 20 <span>Execution atlas</span></div></header><main>
+<h1>Capture once, compare again</h1>
+<p>Follow one order through the original roots, a sealed bank and a terminal refusal.</p>
+<nav id="nav" aria-label="Views"></nav>
+<h2 id="heading"></h2><p id="sub"></p>
+<div class="bar" id="controls"></div><div id="flips"></div>
+<small id="hint">Scroll the plate sideways to inspect every column.</small>
+<figure tabindex="0" id="fig"></figure><div role="status" id="readout"></div>
+<div id="notes"><p id="explain"></p><p id="extra"></p></div>
+<section id="scaling" hidden><h2>How does the capture tariff grow?</h2>
+<p>For the paired family let Q be the number of independent chart bits, (r / 2)(r / 2 − 1) / 2. Count compulsory visits for a path with Q scalar queries, or just the one capture that opens the chart. The open route changes the access contract.</p>
+<div class="bar"><label>Maximum calls per capture <input id="block" type="range" value="16" min="1" max="512"></label><b id="blockCount"></b></div>
+<div style="overflow:auto"><table id="scalebill"></table></div>
+<p style="margin:12px 0 20px">Each whole-bank acquisition consumes r visits. The chart itself requires Q bits. Arithmetic, storage and site restoration add work beyond this event count. Large ranks illustrate the theorem beyond the native fixture limits.</p>
+</section>
+<details><summary>Inspect matched acquisition costs</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>All arithmetic uses binary profiles. This offline atlas recomputes declared examples. The rack needs stable, exclusive connections and an external issuer. These traces cannot establish physical ownership or spontaneous activation.</footer>
+</main><script>@@</script></body></html>
