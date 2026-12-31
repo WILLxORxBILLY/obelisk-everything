@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can otherness make an encounter obligatory?**](CAUSAL.md) · [Interactive causal atlas](causal.html) · [Plates](CAUSAL.md#other-plates)
+
 [39 · What must a return authenticate?](REPORT-39.md)
 
 [38 · Can persistent otherness force the return?](REPORT-38.md)

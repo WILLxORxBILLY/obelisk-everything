@@ -226,3 +226,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 39 · Binding, occurrence and completion
 
 [Report](REPORT-39.md) · [Second source check](heads-45.tsv). The same missing direction appears with a silent displacement at the Blueprint junction, in the Observer square and on two arms of the common geometry path. [Shift](causal/Shift.lean) and [Permanent](causal/Permanent.lean) prove the projection and age arguments. The finite audit checks every nonempty local table on every labelled tree through five vertices. Explicitly separated probe access, transition evidence and the space required for an unannounced completion read.
+
+## 38–39 · Replayed causal atlas and dictionary
+
+[Guide](CAUSAL.md) · [Experiments](causal.html). The atlas compares two and three links, changes local junctions, tests the displaced return and prices completion. After correcting an incomplete operand readout in the two avoiding controls, checked all displayed transitions against their actual changed slot. All 2,112 shift and probe combinations, 230 prices and all three widths pass. The [replay](causal/replay.sh) also checks the ordered 32-word inventory, the five Lean modules, finite computations, native judgments and refusal controls.
