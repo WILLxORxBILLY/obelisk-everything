@@ -70,3 +70,17 @@ print('swap_links: cut A|BC, reading and fix-up keep the weight (kappa =',k1,'):
 fp={(a,b1,b2,c):(3 if a==0 else 1)*int(a==b1)*int(b2==c) for a in B for b1 in B for b2 in B for c in B}
 bad=all(full_cols([[sum(sum(fixC(m,x[2],z)*int(z==y[2]) for z in B)*Lm(m,x[:2],y[:2])*fp[(a,)+y] for y in P(3)) for x in P(3)] for a in B]) for m in range(4))
 print('negative control, a partial link fails to give a full link across:',not bad)
+# third_side_bits: side 1 = B with b1 and rest b2; side 2 = A's wire a and rest c. Start: full link (b1,a) times f2 on (b2,c).
+# Standard swapping: B reads (b1,b2) in the four-charge basis (maps Lm, kappa = 1). Each branch must be, before C's fix-up,
+# sum over k of c(b) * W k (a, s) with W k (a', .) every two at right angles over (a', k), size 1. Here one k: c = bell_m(b)/2,
+# W(a', c) = bell_m(a', c).
+def tsb(f2):
+    good=True
+    for m in range(4):
+        G={(b,a,cc):sum(Lm(m,b,(b1,b2))*int(b1==a)*f2[(b2,cc)] for b1 in B for b2 in B) for b in cells for a in B for cc in B}
+        W={(a,cc):bv(m,(a,cc)) for a in B for cc in B}
+        good&=all(sum(W[(a1,cc)]*W[(a2,cc)] for cc in B)==int(a1==a2) for a1 in B for a2 in B)
+        good&=all(G[(b,a,cc)]==Fr(bv(m,b),2)*W[(a,cc)] for b in cells for a in B for cc in B)
+    return good
+print('third_side_bits: standard swapping meets its form exactly:',tsb({(x,y):int(x==y) for x in B for y in B}),
+      '| negative control, a partial B-C link does not:',not tsb({(x,y):(3 if x==0 else 1)*int(x==y) for x in B for y in B}))

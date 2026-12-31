@@ -9,8 +9,11 @@ a fixed multiple of the weight. One round, one way, no errors.
   carry_count_any: a protocol that leaves side 2, after a fix-up that keeps sizes, holding a table placed on its own cases,
   beside any leftover shared with side 1 (spare links included), takes as many messages as the states it carries apart
   (bessel: Bessel's inequality). free_needs_two_bits: the four charges of step 20 are every two at right angles (bell_orth), so
-  carrying side 1's wire whole needs four messages, two bits. With side 2 taken as the two sides that end up linked, the same
-  holds for a link to a third side when the protocol carries B's end of the A–B link whole to C, as swapping does; that every protocol making that link carries it whole is not proved here.
+  carrying side 1's wire whole needs four messages, two bits. third_side_bits: a link to a third side
+  needs two bits too, whatever the protocol: with B as side 1 and A and C together as side 2, B can put one of the four charges
+  on its end of the A–B link first, which on a full link is the same as putting it on A's end, so any protocol that makes a
+  full A–C link leaves side 2 holding one of four charges at right angles. (Its form: the A end of the new link is A's wire,
+  which side 2's fix-up leaves alone; C's end and any leftover are anywhere in side 2.)
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
@@ -24,7 +27,8 @@ a fixed multiple of the weight. One round, one way, no errors.
 A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added (a blank wire changes neither
 the weight nor the measure; that line is not written out). The form of a branch in link_needed_local (weights times unit
 families at right angles) always exists over the real numbers; over a smaller field it is an assumption. least_checks.py checks that the
-usual ways (one full link and four messages; with a spare link; swapping) meet these hypotheses, so the bounds are met. -/
+usual ways (one full link and four messages; with a spare link; swapping, for swap_links and third_side_bits) meet these
+hypotheses, so the bounds are met. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -674,12 +678,109 @@ theorem swap_links {αA β1 β2 γ μ1 μ2 κ1 κ2 : Type} [DecidableEq κ1] [De
     obtain ⟨K, κ, ks, s, p, Q, hκ, hA, hks, hp, hQ, carry⟩ := cutC
     exact link_needed_local b2 (prodL aA b1) cC ms2 f2 (fun ab => f1 ab.1 ab.2)
       (by rw [nrm_pairs]; exact h1) K κ hκ hA ks hks s p Q hp hQ carry u v
+/-! A link to a third side, whatever the protocol. -/
+/-- Side 1 puts charge x on its wire: the charge as a map on (wire, rest) -/
+def Px {ρ : Type} (x : Fin 4) (g : Bool × ρ → F) : Bool × ρ → F := fun b => S [false, true] (fun b1 => bell x (b.1, b1) * g (b1, b.2))
+theorem Px_keep {ρ : Type} (rL : List ρ) (x : Fin 4) (g : Bool × ρ → F) :
+    S (prodL [false, true] rL) (fun b => Px x g b * Px x g b) = S (prodL [false, true] rL) (fun b => g b * g b) := by
+  simp only [prodL]; rw [S_pairs, S_pairs, S_comm, S_comm [false, true] rL]
+  apply S_congr; intro r _
+  match x with
+  | 0 => simp [S, Px, bell]; grind
+  | 1 => simp [S, Px, bell]; grind
+  | 2 => simp [S, Px, bell]; grind
+  | 3 => simp [S, Px, bell]; grind
+theorem bell_split (x : Fin 4) (j a : Bool) : bell (F := F) x (j, a) = S [false, true] (fun a' => (if j = a' then 1 else 0) * bell x (a', a)) := by
+  cases j <;> simp [S] <;> grind
+theorem bell_orth2 (x y : Fin 4) : S [false, true] (fun a => S [false, true] (fun a' => bell (F := F) x (a', a) * bell y (a', a))) =
+    if x = y then 2 else 0 := by
+  have := bell_orth (F := F) x y
+  simp only [S, cells] at this ⊢; grind
+/-- **A link to a third side needs two message bits, whatever the protocol** (third_side_bits). Side 1 (B) has a wire b1 and
+the rest of its cases; side 2 (A and C together) has A's wire a and the rest of its cases. The start: a full link between b1
+and a, times any shared state f2 between the rests (the B–C link, and anything else). Side 1 does any steps, one map per
+message, that together keep the weight. The protocol makes a full link between a and C: every branch, before side 2's fix-up
+(which keeps sizes and leaves a alone), is a sum over leftovers k of a weight c on side 1's cases times W m k, where W m k c'
+puts C's end of the link, in case c', into side 2's rest, every two (c', k) at right angles and of size 1. Then there are at
+least four messages: two bits. No other assumption about the protocol is made: side 1 can put one of the four charges on b1
+first, which on the full link is the same as putting it on a, so side 2 ends up holding one of four charges at right angles -/
+theorem third_side_bits {ρ σ κ' : Type} [DecidableEq κ'] (rL : List ρ) (sL : List σ) (ms : List μ) (ks : List κ')
+    (hks : ks.Nodup) (f2 : ρ → σ → F) (hN : 0 < nrm2 rL sL f2)
+    (K : μ → Bool × ρ → Bool × ρ → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : Bool × ρ → F, S ms (fun m => S (prodL [false, true] rL) (fun b =>
+      S (prodL [false, true] rL) (fun b' => K m b b' * g b') * S (prodL [false, true] rL) (fun b' => K m b b' * g b'))) =
+        κ * S (prodL [false, true] rL) (fun b => g b * g b))
+    (c : μ → κ' → Bool × ρ → F) (W : μ → κ' → Bool → σ → F)
+    (hW : ∀ m, m ∈ ms → ∀ k k' c1 c2, k ∈ ks → k' ∈ ks →
+      S sL (fun s => W m k c1 s * W m k' c2 s) = if (c1, k) = (c2, k') then 1 else 0)
+    (carry : ∀ m, m ∈ ms → ∀ b a s, S (prodL [false, true] rL) (fun b' => K m b b' * ((if b'.1 = a then 1 else 0) * f2 b'.2 s)) =
+      S ks (fun k => c m k b * W m k a s)) :
+    4 ≤ ms.length := by
+  let aL := prodL [false, true] rL
+  let bL := prodL [false, true] sL
+  let f0 : Bool × ρ → Bool × σ → F := fun b as => (if b.1 = as.1 then 1 else 0) * f2 b.2 as.2
+  let L : Fin 4 → μ → Bool × ρ → Bool × ρ → F := fun x m b b' => S [false, true] (fun j => K m b (j, b'.2) * bell x (j, b'.1))
+  let E : μ → κ' → (Bool × Bool → F) → (Bool × σ → F) := fun m k h as => S [false, true] (fun a' => W m k a' as.2 * h (a', as.1))
+  have Lap : ∀ x m b (g : Bool × ρ → F), S aL (fun b' => L x m b b' * g b') = S aL (fun b'' => K m b b'' * Px x g b'') := by
+    intro x m b g
+    simp only [aL, prodL, L, Px]; rw [S_pairs, S_pairs]
+    rw [S_congr [false, true] _ (fun b1 => S rL (fun r => S [false, true] (fun j => K m b (j, r) * (bell x (j, b1) * g (b1, r)))))
+      (fun b1 _ => S_congr rL _ _ (fun r _ => by rw [S_mul_r_aux]; apply S_congr; intro j _; grind))]
+    rw [S_comm, S_congr rL _ _ (fun r _ => S_comm _ _ _), S_comm]
+    apply S_congr; intro j _; apply S_congr; intro r _; rw [← S_mul]
+  refine free_needs_two_bits aL bL ms ks hks f0 ?_ L κ hκ ?_ E ?_ (fun _ => c) ?_
+  · -- the start has weight 2 |f2|²
+    have e : S aL (fun b => S bL (fun as => f0 b as * f0 b as)) = 2 * nrm2 rL sL f2 := by
+      simp only [aL, bL, prodL, f0, nrm2]; rw [S_pairs]
+      rw [S_congr [false, true] _ (fun _ => S rL (fun r => S sL (fun s => f2 r s * f2 r s))) (fun b1 _ => by
+        apply S_congr; intro r _; rw [S_pairs, S_comm]; apply S_congr; intro s _
+        cases b1 <;> simp [S] <;> grind)]
+      simp [S]; grind
+    rw [e]; have := two_pos (F := F); exact OrderedRing.mul_pos this hN
+  · intro x _ g
+    rw [S_congr ms _ (fun m => S aL (fun b => S aL (fun b'' => K m b b'' * Px x g b'') * S aL (fun b'' => K m b b'' * Px x g b'')))
+      (fun m _ => S_congr aL _ _ (fun b _ => by rw [Lap]))]
+    rw [hA, Px_keep]
+  · intro m hm x y k k' hk hk'
+    simp only [bL, prodL, E]; rw [S_pairs]
+    rw [S_congr [false, true] _ (fun a => S [false, true] (fun a' => S [false, true] (fun a'' =>
+        bell x (a', a) * bell y (a'', a) * S sL (fun s => W m k a' s * W m k' a'' s)))) (fun a _ => by
+      rw [S_congr sL _ (fun s => S [false, true] (fun a' => S [false, true] (fun a'' => bell x (a', a) * bell y (a'', a) * (W m k a' s * W m k' a'' s))))
+        (fun s _ => by rw [S_prod]; apply S_congr; intro a' _; apply S_congr; intro a'' _; grind)]
+      rw [S_comm]; apply S_congr; intro a' _; rw [S_comm]; apply S_congr; intro a'' _; rw [S_mul])]
+    rw [S_congr [false, true] _ (fun a => S [false, true] (fun a' => S [false, true] (fun a'' =>
+        bell x (a', a) * bell y (a'', a) * (if (a', k) = (a'', k') then 1 else 0)))) (fun a _ => by
+      apply S_congr; intro a' _; apply S_congr; intro a'' _; rw [hW m hm k k' a' a'' hk hk'])]
+    by_cases hkk : k = k'
+    · subst hkk
+      rw [S_congr [false, true] _ (fun a => S [false, true] (fun a' => bell x (a', a) * bell y (a', a))) (fun a _ => by
+        apply S_congr; intro a' _; cases a' <;> simp [S] <;> grind)]
+      rw [bell_orth2]; by_cases hxy : x = y <;> simp [hxy]
+    · rw [S_congr [false, true] _ (fun _ => 0) (fun a _ => by
+        rw [S_congr [false, true] _ (fun _ => 0) (fun a' _ => by
+          rw [S_congr [false, true] _ (fun _ => 0) (fun a'' _ => by simp [hkk]; grind)]; exact S_zero _)]; exact S_zero _)]
+      simp [hkk]
+  · intro x m hm b as
+    obtain ⟨a, s⟩ := as
+    simp only [Lf]; rw [Lap]
+    have px : ∀ b'' : Bool × ρ, Px x (fun b' => f0 b' (a, s)) b'' = bell x (b''.1, a) * f2 b''.2 s := by
+      intro b''; simp only [Px, f0]; cases a <;> simp [S] <;> grind
+    rw [S_congr aL _ (fun b'' => S [false, true] (fun a' => bell x (a', a) * (K m b b'' * ((if b''.1 = a' then 1 else 0) * f2 b''.2 s))))
+      (fun b'' _ => by rw [px, bell_split, S_mul_r_aux, ← S_mul]; apply S_congr; intro a' _; grind)]
+    rw [S_comm]
+    rw [S_congr [false, true] _ (fun a' => bell x (a', a) * S ks (fun k => c m k b * W m k a' s)) (fun a' _ => by
+      rw [S_mul, carry m hm b a' s])]
+    simp only [E]
+    rw [S_congr [false, true] _ (fun a' => S ks (fun k => c m k b * (W m k a' s * bell x (a', a)))) (fun a' _ => by
+      rw [← S_mul]; apply S_congr; intro k _; grind), S_comm]
+    apply S_congr; intro k _; rw [S_mul]
 end Least
 #print axioms Least.messages_count
 #print axioms Least.bessel
 #print axioms Least.bell_orth
 #print axioms Least.carry_count_any
 #print axioms Least.free_needs_two_bits
+#print axioms Least.third_side_bits
 #print axioms Least.cs_sum
 #print axioms Least.bil_keep
 #print axioms Least.link_monotone
