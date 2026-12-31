@@ -1,0 +1,25 @@
+model Relay { case 5 }
+read start = [0, 1, 2, 3, 4]
+read w = [1, 2, 3, 4, 0]
+read back = [4, 0, 1, 2, 3]
+read c = [1, 0, 1, 0, 1]
+read a0 = [0, 1, 1, 0, 0]
+read b0 = [0, 0, 1, 0, 1]
+read end0 = [0, 1, 0, 0, 0]
+read a1 = [0, 0, 0, 1, 1]
+read b1 = [0, 1, 0, 0, 1]
+read end1 = [0, 0, 0, 1, 0]
+read a2 = [1, 0, 0, 0, 0]
+read b2 = [0, 1, 0, 1, 0]
+read end2 = [1, 0, 0, 0, 0]
+prove covers(w,start)
+prove covers(back,start)
+refute covers(c,w)
+prove covers([a0,c],end0)
+refute covers(a0,end0)
+refute covers(b0,w)
+prove covers([a1,c],end1)
+refute covers(a1,end1)
+refute covers(b1,w)
+prove covers(a2,end2)
+refute covers(b2,w)

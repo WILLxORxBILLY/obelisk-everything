@@ -1,0 +1,31 @@
+model Tally { case 7 }
+read start = [0, 1, 2, 3, 4, 5, 6]
+read w = [1, 2, 3, 4, 5, 6, 0]
+read back = [6, 0, 1, 2, 3, 4, 5]
+read c = [1, 0, 1, 0, 1, 0, 1]
+read a0 = [0, 1, 1, 0, 0, 0, 0]
+read b0 = [0, 0, 1, 0, 1, 0, 1]
+read end0 = [0, 1, 0, 0, 0, 0, 0]
+read a1 = [0, 0, 0, 1, 1, 0, 0]
+read b1 = [0, 1, 0, 0, 1, 0, 1]
+read end1 = [0, 0, 0, 1, 0, 0, 0]
+read a2 = [0, 0, 0, 0, 0, 1, 1]
+read b2 = [0, 1, 0, 1, 0, 0, 1]
+read end2 = [0, 0, 0, 0, 0, 1, 0]
+read a3 = [1, 0, 0, 0, 0, 0, 0]
+read b3 = [0, 1, 0, 1, 0, 1, 0]
+read end3 = [1, 0, 0, 0, 0, 0, 0]
+prove covers(w,start)
+prove covers(back,start)
+refute covers(c,w)
+prove covers([a0,c],end0)
+refute covers(a0,end0)
+refute covers(b0,w)
+prove covers([a1,c],end1)
+refute covers(a1,end1)
+refute covers(b1,w)
+prove covers([a2,c],end2)
+refute covers(a2,end2)
+refute covers(b2,w)
+prove covers(a3,end3)
+refute covers(b3,w)
