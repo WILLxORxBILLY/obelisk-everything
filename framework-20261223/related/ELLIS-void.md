@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`3a36271a…`). It was written at Billy's "Force the empty weight". Sections 1 to 4 are about the added formulation with the size of one act added; section 5 is about the bare register, as it says at its head. Fixes that came with it were run here: `fix_shine.pl` (SHINE, to `c57fb682…`, with `fix_shine_lean.pl` for `Shine.lean`), `fix_empty_6.pl` (EMPTY, to `d874f5a6…`), `fix_price_10.pl` (PRICE, to `d2dcaa03…`), `fix_short_42.pl` (SHORT, to `80accc3a…`), and `fix_content_9.pl` (CONTENT, to `2409193f…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`962d8f4b…`), after `checks/ellis/computed/fix_void.pl` (read first) was run here on `3a36271a…`; the result matches. It was written at Billy's "Force the empty weight". Sections 1 to 4 are about the added formulation with the size of one act added; section 5 is about the bare register, as it says at its head. Fixes that came with it were run here: `fix_shine.pl` (SHINE, to `c57fb682…`, with `fix_shine_lean.pl` for `Shine.lean`), `fix_empty_6.pl` (EMPTY, to `d874f5a6…`), `fix_price_10.pl` (PRICE, to `d2dcaa03…`), `fix_short_42.pl` (SHORT, to `80accc3a…`), and `fix_content_9.pl` (CONTENT, to `2409193f…`); each result matches.
 - Lean: `checks/EllisVoid.lean` (the report's `Void.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, 7 theorems, standard axioms only). `like_light` takes the share e / a as given, and `like_content` takes the number of places V / b³ as given.
 - `.obl`: `checks/ellis/obl/fiftyeighth/` holds `Y1_new_place.obl` and its generator `gen_y1.sh` (the report's `gen.sh`), which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/void.lean` (read first), compiled here with `leanc -O3`, gives the report's numbers: mean pace 2.387602 on grids of 20, 40 and 80; energy × link 1.000020, 1.000019, 1.000020 at links 2, 3, 4; the row's remainder −0.130954, −0.130900, −0.130900 against −π/24 = −0.130900; a link of at least 0.001909 m.
@@ -69,22 +69,22 @@ So two walls pull each other, and the pull is the same for each net, however fin
 
 `HEAVY.md` took places as items of the start: other to their neighbours, silent to all things. But by decision 3, two that are other are ready, and what is ready fires. So neighbouring places act on each other. What do they make?
 
-- **A place.** It is silent to all that both are silent to, so to all things. It is other to both. [Lean: `place_again`; .obl: Y1] So new places cost nothing that is not there already, and in the bare register they cannot be avoided. That places stay the same in number was put in by me. [Mine]
+- **A place.** It is silent to all that both are silent to, so to all things. It is other to both. [Lean: `place_again`; .obl: Y1] So turns make places all the time, and in the bare register that cannot be avoided. (I first wrote that they "cost nothing that is not there already". But they never make a plain net larger: see `PLACES.md`.) That places stay the same in number was put in by me. [Mine]
 - **But a short cut.** In a row a, b, c the place made of a and b is next to c as well. [Lean: `short_cut`; .obl: Y1] So one gets from a to c in two links as before, and longer ways get shorter (35). It does not fill the link between a and b.
 - **And too many.** If each link makes a place at each beat, places more than double each time. Nature needs one new place for each one in about 10⁶⁰ ticks, if a link is 10⁻³⁵ m. [By hand]
 
-So the register gives places, but not yet these.
+So the register gives places, but not yet these. (`PLACES.md`: the right ones must be in the start, each as an item of its own. From there they can unfold.)
 
 ## 6. What is not shown
 
-- That space with new places keeps the law of the store. I take it as given that each new place comes with its least share, and that this costs what the push gives back.
+- That space with new places keeps the law of the store. I took it as given that each new place comes with its least share, and that this costs what the push gives back. (`PLACES.md`: that holds if a place is born slowly. At one stroke it leaves about two units of energy. B. Foster and T. Jacobson found that in 2004.)
 - Swings of matter. Some kinds count with a minus [Standard], and could take away a part.
 - The swings of the lengths themselves.
 - Which place is made where, and when.
 
 ## 7. The next reduction
 
-Three things now ask for new places: the shine, the empty weight, and the count that keeps up with content (`CONTENT.md`). The register makes places, but they are short cuts, and too many. **So the question to force is: which new places does growing space need, and can the register make them?**
+Three things now ask for new places: the shine, the empty weight, and the count that keeps up with content (`CONTENT.md`). The register makes places, but they are short cuts, and too many. **So the question to force is: which new places does growing space need, and can the register make them?** (`PLACES.md`: independent ones, and no. It can only unfold them from the start.)
 
 ## 8. How it was checked
 

@@ -1,0 +1,4 @@
+# Turns SHORT.md (80accc3a) into the next one: perl -0pi fix_short_43.pl SHORT.md
+s{And by the thirty-second to fifty-eighth runs \((.*?)`VOID\.md`\)}{And by the thirty-second to fifty-ninth runs ($1`VOID.md`, `PLACES.md`)};
+s{\*\*The question to force now is: which new places does growing space need, and can the register make them\?\*\* If empty cells are not still, nature lets the net stand only if new places are made \(58\)\. The shine of a black hole asks for the same \(57\)\. The register makes places, but they are short cuts\.}{**The question to force now is: what lets places unfold one after another?** The register never makes a plain net with more places than its start has items (59). But a start without any size can hold them all, and unfold. By decision 3 it would do so at once. Space grows slowly.};
+s{\| \| \| 58 \| `VOID\.md` \|}{| | | 58 | `VOID.md` |\n| | | 59 | `PLACES.md` |};
