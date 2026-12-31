@@ -1,7 +1,8 @@
 # Agent-written, 2026-12-31. Checks for ManyQuestions.lean: on three wires, step 25's five axes are questions every two other;
 # for random mixes of whole-number tables their leans lie in the ball (squares add to at most the whole squared); a table kept
 # by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans; the state of
-# ball_full fills random points and points on the edge (the axes themselves are checked on the first line). Own code.
+# ball_full fills random points and points on the edge (the axes themselves are checked on the first line); pushes and turns
+# keep the form (step 15); forced on a unit combination closes the gap, and the even mix is balanced (step 16). Own code.
 import itertools, random
 random.seed(31)
 C3=list(itertools.product((0,1),repeat=3))
@@ -80,3 +81,9 @@ for c,d in [(0,1),(2,4),(1,3)]:
         w,L=stats([f]); ok16&=Fr(3,5)*L[c]+Fr(4,5)*L[d]==w and form([f],[f])==0
 mixall=[b_ for b_ in basis]; w,L=stats(mixall); ok16&=all(v==0 for v in L) and form(mixall,mixall)==w*w
 print('step 16: a table forced on 3/5 of one axis plus 4/5 of another has gap zero; the even mix of all cases is balanced, gap the whole squared:',ok16)
+# Over the whole numbers a closed gap need not be forced on a question of the span: one wire, questions X and Z, table (2, 1).
+f1={0:2,1:1}; X=lambda f:{0:f[1],1:f[0]}; Z=lambda f:{0:f[0],1:-f[1]}
+w1=sum(v*v for v in f1.values()); lx=sum(f1[k]*X(f1)[k] for k in f1); lz=sum(f1[k]*Z(f1)[k] for k in f1)
+units=[(a,b) for a in range(-1,2) for b in range(-1,2) if a*a+b*b==1]
+print('whole numbers: the table (2, 1) has whole 5, leans 4 and 3, gap zero, and no whole-number unit combination gives lean 5:',
+      (w1,lx,lz)==(5,4,3) and w1*w1-lx*lx-lz*lz==0 and all(abs(a*lx+b*lz)!=w1 for a,b in units))

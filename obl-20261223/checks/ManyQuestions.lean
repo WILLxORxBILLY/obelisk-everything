@@ -20,13 +20,16 @@ plain table, and two questions are other when they anticommute.
 - step 15, the geometry: a push along c (evidence, the step a + b c) mixes the whole with the lean on c and multiplies the
   other leans by a² - b² (push_parts); a turn in the plane of c and d (the step p + q c d) turns the leans on c and d and
   multiplies the whole and the other leans by p² + q² (turn_parts). So both keep the form of any two states, whole times
-  whole less leans times leans, up to the factor (a² - b²)² or (p² + q²)² (push_form, turn_form): they keep the gap up to that
-  factor, and the distance between states, which is read from the form.
+  whole less leans times leans, up to the factor (a² - b²)² or (p² + q²)² (push_form, turn_form), and so the gap. The push is
+  Obl.lean's push along Z by weights a² and b², up to 2 (evidence whose counts are squares); a distance for many questions
+  is not defined here, and with a = ± b, or p = q = 0, the factor is zero.
 - step 16, the gap: it is zero when the state is forced on a question of the span (a combination with amounts whose squares
-  add to one; forced_closes), and if it is zero the state is forced on the combination of its own leans divided by the whole
-  (gap_zero_forced); it is greatest, the whole squared, exactly when every lean along the set is zero (gap_max_balanced).
+  add to one; forced_closes); over a field, if it is zero and the whole is above zero, the state is forced on the
+  combination with amounts lean / whole (gap_zero_forced; over the whole numbers this can fail); it is greatest, the whole
+  squared, exactly when every lean along the set is zero (gap_max_balanced).
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-copy and count of arrangements, and step 18, for many questions.
+copy, wear and count of arrangements, step 15's distance lines, and step 18, for many questions. many_checks.py also
+checks pushes, turns and the gap's two ends.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
@@ -407,8 +410,6 @@ theorem ip_lin (L : List δ) (a b c d : R) (u v w z : δ → R) :
   rw [S_add, S_add, S_add, S_mul, S_mul, S_mul, S_mul]; grind
 /-- A push along c: the step a + b c (evidence on c) -/
 def pushQ (Q : ι → (δ → R) → (δ → R)) (c : ι) (a b : R) (g : δ → R) : δ → R := fun x => a * g x + b * Q c g x
-theorem ip_congr1 (L : List δ) (g g' h : δ → R) (e : ∀ y, y ∈ L → g y = g' y) : ip L g h = ip L g' h := by
-  unfold ip; apply S_congr; intro y hy; rw [e y hy]
 /-- A turn in the plane of c and d: the step p + q c d -/
 def turnQ (Q : ι → (δ → R) → (δ → R)) (c d : ι) (p q : R) (g : δ → R) : δ → R := fun x => p * g x + q * Q c (Q d g) x
 /-- The form of two states (step 15): whole times whole, less the leans times the leans, along the set. Of a state with
@@ -751,7 +752,8 @@ theorem turn_form [DecidableEq ι] (hIs : Is.Nodup) (c d : ι) (hc : c ∈ Is) (
 end Mat
 /-! Step 16 for many questions: the gap is zero exactly when forced on one question of the span, greatest when balanced. -/
 /-- **Forced on a question of the span closes the gap** (forced_closes): if a state is forced on the combination of the set
-with amounts a, a sum of squares one (so a question), the gap is zero -/
+with amounts a, a sum of squares one (its table then squares to the plain table, pair_sum), the gap is zero; forced on the
+other answer (lean = - whole) is the same with - a -/
 theorem forced_closes [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
     {σ : Type} (ss : List σ) (f : σ → δ → R) (a : ι → R) (ha : S Is (fun i => a i * a i) = 1)
     (hf : S Is (fun i => a i * lean L Q ss f i) = whole L ss f) :
@@ -762,13 +764,6 @@ theorem forced_closes [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.No
     (fun i _ => sq_nn _) (fun i _ => sq_nn _) (fun i _ => by grind)
   rw [hf, ha] at cs
   grind
-/-- **The gap closes only on a question of the span** (gap_zero_forced): if the gap is zero, the state's lean on the
-combination with amounts its own leans is the whole squared, and that combination squares to the whole squared times the plain
-table: so the state is forced on the combination divided by the whole -/
-theorem gap_zero_forced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (ss : List σ) (f : σ → δ → R)
-    (h : form L Q Is ss f ss f = 0) :
-    S Is (fun i => lean L Q ss f i * lean L Q ss f i) = whole L ss f * whole L ss f := by
-  unfold form at h; grind
 /-- **The gap is greatest exactly when balanced** (gap_max_balanced): the gap is the whole squared exactly when every lean
 along the set is zero -/
 theorem gap_max_balanced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (ss : List σ) (f : σ → δ → R) :
@@ -804,6 +799,24 @@ theorem one_plain_not_full (L : List δ) (ss : List σ) (f : σ → δ → R) (t
 /-- The whole of a state is never below zero, so the ball of cone_many is the part with t ≥ 0 -/
 theorem whole_nonneg (L : List δ) (ss : List σ) (f : σ → δ → R) : 0 ≤ whole L ss f :=
   S_nonneg _ _ (fun _ _ => S_nonneg _ _ (fun _ _ => sq_nn _))
+section Fld
+variable {F : Type} [Field F] [LE F] [LT F] [Std.LawfulOrderLT F] [Std.IsLinearOrder F] [OrderedRing F]
+/-- **Over a field, a closed gap means forced on a question of the span** (gap_zero_forced): if the gap is zero and the whole
+is above zero, the amounts lean i / whole have squares adding to one, and the state's lean on that combination is its whole.
+Over the whole numbers this can fail: on one wire the table (2, 1) has whole 5, leans 4 and 3, gap zero, and no whole-number
+combination with squares adding to one gives lean 5 -/
+theorem gap_zero_forced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → F) → (δ → F)) (ss : List σ) (f : σ → δ → F)
+    (h : form L Q Is ss f ss f = 0) (ht : 0 < whole L ss f) :
+    S Is (fun i => (lean L Q ss f i * (whole L ss f)⁻¹) * (lean L Q ss f i * (whole L ss f)⁻¹)) = 1 ∧
+    S Is (fun i => (lean L Q ss f i * (whole L ss f)⁻¹) * lean L Q ss f i) = whole L ss f := by
+  unfold form at h
+  have hw : whole L ss f ≠ 0 := fun e => by rw [e] at ht; exact Std.lt_irrefl ht
+  have inv := Field.mul_inv_cancel hw
+  have A : S Is (fun i => lean L Q ss f i * lean L Q ss f i) = whole L ss f * whole L ss f := by grind
+  constructor
+  · rw [S_congr Is _ (fun i => ((whole L ss f)⁻¹ * (whole L ss f)⁻¹) * (lean L Q ss f i * lean L Q ss f i)) (fun i _ => by grind), S_mul, A]; grind
+  · rw [S_congr Is _ (fun i => (whole L ss f)⁻¹ * (lean L Q ss f i * lean L Q ss f i)) (fun i _ => by grind), S_mul, A]; grind
+end Fld
 end ManyQ
 #print axioms ManyQ.whole_nonneg
 #print axioms ManyQ.cone_many
