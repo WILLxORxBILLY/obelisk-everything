@@ -832,6 +832,19 @@ Billy, Dec 31: "keep going, all sessions on the three hard problems"; in this se
 
 **Outcome.** Force, under H-require and H-two. The source decides the cost; a start that links its pairs carries steps 212 to 220 together.
 
+### Run AI. What does one comparing read, if every turn is counted?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 228, point 2.
+
+**Collision.** Step 220: one comparing reads m products, so acts and products are within no bound. But it counted turns by fixed things as free.
+
+**Report.**
+1. *k fixed turns, one comparing: a sum of k products.* [Lean: `OneComparing.k_products`, `one_comparing`]
+2. *At most k/2, by a rank argument.* [On paper; all 720 maps on four answers]
+3. *Every function of degree two is one comparing* (four answers exhaustive, six by sampling). [scan]
+
+**Outcome.** Force for 1; computed for 2 and 3. Counting every act, the two bills agree within a factor of two for one comparing. With turns by things that carry x, open.
+
 ---
 
 ## Where each earlier result stands
