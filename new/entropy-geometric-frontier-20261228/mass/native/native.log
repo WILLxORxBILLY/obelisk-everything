@@ -1,0 +1,91 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Contract.obl 6552190fc7f67832ccb8c221fffad19600b03c763003f63de8f7d23874a13acf
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+7 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+8 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+9 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+10 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+11 covers refuted {'answers': [0, 1], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+12 covers proved {'attained_classes': 3, 'status': 'determined'}
+13 covers proved {'attained_classes': 4, 'status': 'determined'}
+14 covers proved {'attained_classes': 4, 'status': 'determined'}
+15 covers refuted {'answers': [0, 1], 'collision': [1, 2], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+16 covers refuted {'answers': [0, 1], 'collision': [1, 2], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+17 covers refuted {'answers': [1, 0], 'collision': [1, 2], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+18 covers proved {'attained_classes': 3, 'status': 'determined'}
+19 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+20 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+21 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+22 covers refuted {'answers': [0, 1], 'collision': [1, 2], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+23 covers refuted {'answers': [0, 1], 'collision': [1, 5], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+24 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+25 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+26 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+27 cancel proved {'in_cancellation_dual': True, 'subset': [0, 1, 2, 3]}
+28 cancel refuted {'in_cancellation_dual': False, 'subset': [0, 1, 2, 3]}
+29 build refuted {'cancellation_subset': [0, 1, 2, 3], 'reason': 'cancellation_obstruction'}
+30 build proved {'budget': 1, 'gates_used': 1, 'status': 'synthesized'}
+31 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+32 positive judgments and 32 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 163baea34f1b235442d6e1b263b04588d0b29c3064ae8c56da769a5884082c55
+'Cert_Contract.modelD_valid' depends on axioms: [propext]
+'Cert_Contract.alg_z_verified' depends on axioms: [propext]
+'Cert_Contract.alg_p_verified' depends on axioms: [propext]
+'Cert_Contract.alg_r_verified' depends on axioms: [propext]
+'Cert_Contract.alg_s_verified' depends on axioms: [propext]
+'Cert_Contract.alg_u_verified' depends on axioms: [propext]
+'Cert_Contract.alg_v_verified' depends on axioms: [propext]
+'Cert_Contract.alg_t_verified' depends on axioms: [propext]
+'Cert_Contract.alg_h_verified' depends on axioms: [propext]
+'Cert_Contract.alg_g_verified' depends on axioms: [propext]
+'Cert_Contract.alg_ff_verified' depends on axioms: [propext]
+'Cert_Contract.alg_gg_verified' depends on axioms: [propext]
+'Cert_Contract.alg_dd_verified' depends on axioms: [propext]
+'Cert_Contract.j_0_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_1_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_2_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_3_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_4_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_5_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_6_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_7_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_8_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_9_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_10_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_11_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_12_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_13_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_14_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_15_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_16_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_17_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_18_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Contract.j_19_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_20_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_21_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_22_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_23_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Contract.j_24_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_25_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_26_force_checked' depends on axioms: [propext]
+'Cert_Contract.j_27_cancel_checked' depends on axioms: [propext]
+'Cert_Contract.j_28_cancel_checked' depends on axioms: [propext]
+'Cert_Contract.j_29_build0_refuted' depends on axioms: [propext]
+'Cert_Contract.j_30_build_target_0' depends on axioms: [propext, Quot.sound]
+'Cert_Contract.j_31_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 76729ebb15f1505d0e647f06ef0c23c66ec0ed1cd882a4a588ded050288ce36e
+All native values agree with embedded comparisons
+Raw cancellation on phases [249, 247, 233, 422] | dropping listener 13 misses 96 phases per address
+4,382 rows checked | all 4,096 active advances, four-slide products and inverses | 286 inert
+Projected multiplicities [(0, 286), (8, 512), (10, 512), (12, 512), (14, 512), (24, 512), (26, 512), (28, 512), (30, 512)]
+Raw and prescribed prepared packets | eight simultaneous address translations | marker separates
+Invariant on active permutations | active 4/147 flat contribution 6/7 residual 0 | masses 1/294 1/294 1/150528
+Invariant on active permutations | active 12/961 flat contribution 22/31 residual 0 | masses 1631/517018 267/32674 3/984064
+PASS

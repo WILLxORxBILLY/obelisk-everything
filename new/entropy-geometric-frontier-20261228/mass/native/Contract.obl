@@ -1,0 +1,79 @@
+# Active projections on the actual probes f, m and k.
+# f reads delayed parity, m detects active, k reads address bit zero.
+# d changes that address. z is the inert summand's projected value.
+model Contract {
+ port [f,b,m,c,d,k]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+z = other(c,c)
+p = other(c,b)
+r = other(c,d)
+s = other(p,d)
+u = other(c,m)
+v = other(p,m)
+t = other(r,m)
+h = other(s,m)
+g = other(f,m)
+ff = other(f,d)
+gg = other(g,d)
+dd = other(m,d)
+case live = [z,c,p,r,s,u,v,t,h]
+case go = [turn(ff,turn(f,z)),turn(ff,turn(f,c)),turn(ff,turn(f,p)),turn(ff,turn(f,r)),turn(ff,turn(f,s)),turn(ff,turn(f,u)),turn(ff,turn(f,v)),turn(ff,turn(f,t)),turn(ff,turn(f,h))]
+case alt = [turn(gg,turn(g,z)),turn(gg,turn(g,c)),turn(gg,turn(g,p)),turn(gg,turn(g,r)),turn(gg,turn(g,s)),turn(gg,turn(g,u)),turn(gg,turn(g,v)),turn(gg,turn(g,t)),turn(gg,turn(g,h))]
+case flip = [turn(dd,turn(m,z)),turn(dd,turn(m,c)),turn(dd,turn(m,p)),turn(dd,turn(m,r)),turn(dd,turn(m,s)),turn(dd,turn(m,u)),turn(dd,turn(m,v)),turn(dd,turn(m,t)),turn(dd,turn(m,h))]
+read active = compare(m,live)
+read addr = compare(k,live)
+read parity = compare(f,live)
+read opposite = compare(g,live)
+read x = compare(k,go)
+read y = compare(k,alt)
+read w = compare(k,flip)
+read xcost = compare(m,go)
+read ycost = compare(m,alt)
+read wcost = compare(m,flip)
+read xbit = compare(f,go)
+read ybit = compare(f,alt)
+read wbit = compare(f,flip)
+read old = compare(c,live)
+read xold = compare(c,go)
+read yold = compare(c,alt)
+read wold = compare(c,flip)
+read zero = other(addr,addr)
+prove force(zero,0,other(x,other(addr,parity)),0)
+prove force(zero,0,other(y,other(addr,opposite)),0)
+prove force(zero,0,other(w,other(addr,active)),0)
+prove force(zero,0,other(xcost,active),0)
+prove force(zero,0,other(ycost,active),0)
+prove force(zero,0,other(wcost,active),0)
+prove force(zero,0,other(xbit,parity),0)
+prove force(zero,0,other(ybit,parity),0)
+prove force(zero,0,other(wbit,parity),0)
+prove force(zero,0,other(active,other(x,y)),0)
+refute covers([addr,x],active)
+refute covers([addr,y],active)
+prove covers([x,y],active)
+prove covers([addr,x],parity)
+prove covers([addr,y],opposite)
+refute covers([addr,active],parity)
+refute covers([addr,active],x)
+refute covers([addr,active],y)
+prove covers([addr,active],w)
+prove force(active,0,x,0)
+prove force(active,0,y,0)
+prove force(active,0,w,0)
+refute covers([old,addr,active],parity)
+refute covers([parity,addr,active],old)
+prove force(zero,0,other(xold,old),0)
+prove force(zero,0,other(yold,old),0)
+prove force(zero,0,other(wold,old),0)
+# Same trace, before installation. On codes 0,2,4,6 only bits 1 and 2 vary.
+# The offset-ten value is a required answer column checked from the trace.
+read onebit = [0,1,0,1]
+read twobit = [0,0,1,1]
+read tenbit = [0,0,0,1]
+read nonebit = other(onebit,onebit)
+prove cancel([onebit,twobit],[0,1,2,3])
+refute cancel([onebit,twobit,tenbit],[0,1,2,3])
+refute build([onebit,twobit],[tenbit],0)
+prove build([onebit,twobit],[tenbit],1)
+prove force(nonebit,0,other(change(onebit,twobit),tenbit),0)
