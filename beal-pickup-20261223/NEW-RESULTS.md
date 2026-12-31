@@ -2945,6 +2945,16 @@ by the stationary distance minus the spectral rest. Result: 2m - 1 for m = 1..8,
    (section 33, proved and tested); for an even length it is still open.
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
+   Reduced by section 35's exact solution: a mixture with weights w_t acts on mode k as
+   W(Lambda_k) = sum of w_t Lambda_k^t. So exact attainment for m means a polynomial W with
+   nonnegative coefficients, degree <= 2m and W(1) = 1, that takes the values v_k (the target's
+   mode weights, all positive) at the m + 1 points Lambda_k. Facts found here:
+   - the square choice of counts m..2m gives weights of both signs from m = 2 on;
+   - the slack allowed, pi(J > m), is about 2^(-m^2/2), so the match must be exact, not
+     approximate;
+   - the exact LP supports (section 3) come in blocks of three consecutive counts, one block per
+     pair of modes +-2^-l (offsets 2m - t = 0, 1, 2; 7, 8, 9; 12, 13, 14; ...).
+   A nested construction along those blocks is the likely route. Not done.
 6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
    explicit error bounds).
 7. Same-length rational minimum: N(8) = 9, and n_Q(k) = k+1 for k <= 9 and k = 11 (section 34,
