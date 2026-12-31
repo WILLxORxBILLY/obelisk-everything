@@ -1,3 +1,9 @@
+# What forces a turn, and what proves it?
+
+[37 · The causal witness theorem](REPORT-37.md) · [Dependency map](service/ATLAS.md) · [Six live experiments](service/index.html) · [Print plates](service/evidence/plates.pdf) · [Replays](releases/README.md)
+
+A display reads 789. One real interaction at site 26, a redirected tap and 427 different pairs of changes can yield it. Explore which additional restrictions justify the claim, then run the two-call native tape through service and undo.
+
 # Proof-carrying causal execution
 
 [36 · Theorem and exact prices](REPORT-36.md) · [Dependency atlas](causal/ATLAS.md) · [Interactive turn bench](causal/index.html) · [Six plates](causal/evidence/plates.pdf) · [Replay releases](releases/README.md)

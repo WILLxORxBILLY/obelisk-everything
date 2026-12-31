@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Causal witness atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102947;background:#f0f3f5;font:16px/1.45 'Liberation Sans',Arial,sans-serif;--ink:#102947;--sea:#007767;--rust:#a43f1e;--rule:#c6cfca;--blue:#3d57a1}
+main{max-width:1220px;padding:30px 40px;margin:auto}header,footer,.line,.tools,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:12px;letter-spacing:1.6px;font-weight:bold}header{border-top:4px solid;padding:14px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.1vw,51px)/1.1 Georgia,'Liberation Serif',serif;letter-spacing:-1px;margin:16px 0 10px}
+h2{font-size:17px;margin-bottom:12px}h3,.tag,label,.mono,code,th,.score strong,button,select,input,.key{font-family:'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+h3,.tag,label,th,.key{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+small,.soft,footer,.tag,.key,label{color:#486068}nav{border-block:1px solid #8a9a95;padding:8px 0;gap:6px}
+button,select,input{background:#fffefa;font-size:14px;color:var(--ink);border:1px solid #a5b4ad;border-radius:4px;padding:7px;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#006b5e;background:#d8eee6}button.on,.on{background:var(--ink);color:white}button:disabled{opacity:.5;cursor:initial}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da772f}
+label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input[type=range]{padding:0;flex:1;accent-color:var(--sea);min-width:60px}input[type=number]{width:85px}nav button{border:none;background:none;padding:9px 14px}nav button:last-child{margin-left:auto}
+.tools{margin:20px 0 0}.line{margin:14px 0}.row{gap:7px}.line b{font-size:14px}.lead{max-width:940px;color:#33505a;font-size:17px}
+.scores,.split{display:grid;gap:16px;margin:18px 0}.scores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.score{border-top:2px solid var(--ink);padding:10px 0 0}
+.score strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-1.5px}.score small{font-size:14px}.split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+article,aside{background:#ffffff;border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}aside{background:#e1ecf2}article p,aside p{font-size:15px}p+p{margin-top:9px}
+.note{border-left:4px solid var(--sea);padding:10px 15px;background:#e2efe9;font-size:16px}footer{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;letter-spacing:.8px}
+.teal{color:var(--sea)}.rust{color:var(--rust)}.blue{color:var(--blue)}.matrix,.grid{display:grid;gap:5px}.matrix{max-width:247px;margin:14px auto}.matrix b,.tile{background:#edf0ec;border-radius:4px;text-align:center;padding:6px 2px;font: bold 15px 'Liberation Mono',monospace}
+.matrix b{padding:4px 0}.matrix b.one,.tile.good{background:#007767;color:white}.tile{font-size:14px;line-height:1.6}.tile.live{outline:3px solid #182e36;outline-offset:1px}.tile.cold{color:#768581;background:#f7f7f4;border:1px dashed #c6cfca}.tile.bad{color:#8d351c;background:#fae1d2}.tile.read{background:#e0e8fb;color:#243f8b}.tile small{display:block;font-size:12px;color:inherit;font-weight:400}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.key{margin-top:14px}.key span{display:inline-block;margin-right:14px}
+code{font-size:14px;overflow-wrap:anywhere}.formula{font:italic 21px Georgia,serif;margin:12px 0}.ruled{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccd5ce;padding:7px 3px}td:last-child,th:last-child{text-align:right}
+svg{display:block;width:100%;height:auto}svg text{font-family:'Liberation Mono',monospace;font-size:14px;fill:var(--ink)}.join{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:18px;margin:12px 0}
+.join b{background:#edf0ec;padding:9px;border-radius:5px;font: bold 22px 'Liberation Mono',monospace}.join b.hit{background:var(--sea);color:white}
+@media(max-width:850px){.split{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}main{padding:18px}.lead{font-size:16px}.grid{gap:7px}nav button{padding:8px}.join{gap:5px}.join b{padding:7px}}
+@media(max-width:550px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:12px}article,aside{padding:13px}nav button,button{font-size:13px}.tools,.line{gap:8px}.tile{font-size:13px}.key{font-size:11px}.score strong{font-size:23px}.join b{font-size:17px}.line b{width:100%}svg text{font-size:23px}.tag,th,td{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.go,.line input{display:none}button,select,input{appearance:none}main{padding:25px 35px}}
+.tile.role{background:#305b9f;color:white}.tile{overflow-wrap:anywhere}body{overflow-wrap:break-word}.row{flex-wrap:wrap}button:focus-visible{outline:2px solid #ae4220;outline-offset:2px} @media(max-width:550px){.grid{gap:3px}.tile{font-size:11px}.score strong{font-size:21px}}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; CAUSAL WITNESS ATLAS   ·   37</span><span id="fig"></span></header><nav id="tabs" aria-label="Experiment"></nav>
+<h1 id="title"></h1><p id="lead" class="lead"></p><div id="ctrl"></div><div id="out" aria-live="polite"></div>
+<footer><span>OBSERVER COMPOSITION &nbsp; / &nbsp; EXACT FINITE TRIALS</span><span id="source"></span></footer>
+</main>
+<script>
+'use strict';
+const D=__DATA__, $=id=>document.getElementById(id),fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
+function parity(x){x^=x>>8;x^=x>>4;return 27030>>(x&15)&1}
+function row(n,u,v){let z=0,k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)z|=(((u>>i&v>>j)^(u>>j&v>>i))&1)<<k++;return z}
+function B(n,h,u,v){return parity(h&row(n,u,v))}
+function btn(name,what,on=false){return '<button class="'+(on?'on':'')+'" data-do="'+what+'">'+name+'</button>'}
+function slide(k,label,hi){return '<div class="line"><b id="now">'+label+' '+fmt(s[k])+' / '+fmt(hi)+'</b>'+btn('−','prev')+'<input aria-label="'+label+'" type="range" id="'+k+'" min="0" max="'+hi+'" value="'+s[k]+'">'+btn('+','next')+btn('End','end')+'</div>'}
+function stats(...a){return '<div class="scores">'+a.map(([v,k,l,c])=>'<div class="score"><div class="tag">'+k+'</div><strong class="'+(c||'')+'">'+fmt(v)+'</strong><small>'+l+'</small></div>').join('')+'</div>'}
+function parts(l,r,foot){return '<div class="split"><article>'+l+'</article><aside>'+r+'</aside></div><div class="note">'+foot+'</div>'}
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function sel(id,label,opts,val){return '<label>'+label+'<select id="'+id+'">'+opts.map(([k,v])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+
+const tabs=['Evidence','Geometry','Faults','Native turns','Enabling','Reversal'],
+titles=['Which event does 789 prove?','A site survives the quotient','When a valid code points to the wrong site','Run the common witness circuit','An enabled contact can wait forever','Which evidence survives reversal?'],
+leads=['Keep the receiver fixed and change the cause of the receipt. The comparison table below uses actual occurrences from the selected history. A shadow is an equal-valued replacement outside the named bank.',
+'The eight-bit actor is x + 16y. Its charge is the parity of x AND y. At a hit the payload difference is that actor. The ten-bit observation forgets three remaining degrees of freedom.',
+'Choose one released rail to corrupt, then compare a delivery error with a change to the source. Extra parity checks only separate histories that reach the protected cut differently.',
+'These are the actual ordered slot instructions of Group.obl. Choose a trial, jump to a contact, or move backwards through the issued list. Both private responses use the same instructions.',
+'Each of 63 sites has two private preparations. One common local guard distinguishes armed from spent. Change what the system may do while a specified service is pending.',
+'All rows use the same public operation. A reversible implementation needs distinct possible destinations for every distinct source. Compare a finite service record with permanent evidence of completion.'],
+init={tab:0,trial:5,binding:0,site:26,y:5,x:3,flip:5,which:0,secret:1,j:26,a:83,tick:1450,run:1,left:8,who:1,bit:0,goal:0,copies:1}
+let s={...init},key='',limit=0
+const count=n=>Array.from({length:n},(_,i)=>i),nums=(k,l,X)=>sel(k,l,X.map(a=>[a,a]),s[k]),
+ctrl=(top,low='')=>{$('ctrl').innerHTML='<div class="tools">'+top+'</div>'+low},
+bar=(k,l,u)=>{key=k;limit=u;return slide(k,l,u)},
+fill=h=>$('out').innerHTML=h,
+note=(a,b)=>'<h2>'+a+'</h2><p>'+b+'</p>',
+bitrow=(x,n=10,bad=0)=>'<div class="grid" style="grid-template-columns:repeat('+n+',1fr);gap:3px">'+count(n).map(j=>'<span class="tile '+(j+1===bad?'bad live':(x>>j&1)?'good':'')+'">'+(x>>j&1)+'</span>').join('')+'</div>',
+small=(k,t)=>'<div class="ruled"><h3>'+k+'</h3><p>'+t+'</p></div>',
+tag=(a,b,c='')=>'<div class="tile '+c+'">'+a+'<small>'+b+'</small></div>'
+function mul(a,b){let h=0;for(let i=0;i<6;i++){if(b>>i&1)h^=a;a=a*2^(a&32?67:0)}return h}
+function code(i,y){return y+16*mul(i,y)}
+const decode=Array(1024).fill(-1);decode[0]=0
+for(let i=1;i<64;i++)for(let y=1;y<16;y++)decode[code(i,y)]=i
+const see=v=>decode[v]===0?'Idle':decode[v]<0?'Invalid':'Site '+decode[v]
+function evidence(){
+ let c=D.cases[s.trial],ref=D.cases[0],q=c.acts
+ ctrl(sel('trial','Actual history',D.cases.map((e,j)=>[j,e.label]),s.trial)+sel('binding','Recipient sees',[[0,'Ten bits'],[1,'Bound sparse window'],[2,'Actual event sequence']],s.binding))
+ let allowed=x=>!x.wire&&!x.stale&&x.acts.every(v=>v[5])&&x.acts.filter(v=>v[0]<64&&v[6]).length<=1
+ let T=D.cases.filter(x=>x.code===c.code&&(s.binding===0||(s.binding===1?allowed(x):JSON.stringify(x.acts)===JSON.stringify(q))))
+ let verdict=f=>T.length?(new Set(T.map(f))).size>1?'<b class="rust">Free</b>':f(T[0])?'Yes':'No':'Excluded'
+ let check=[['Question at this cut','Forced?'],['A real hit at 26',verdict(x=>x.hit>0)],['Exactly one hit at 26',verdict(x=>x.hit===1)],['Original instance 1 acted at 26',verdict(x=>x.acts.some(t=>t[0]===26&&t[2]===1))],['Private value was 1',verdict(x=>x.reply===1)],['Active charge rule held',verdict(x=>x.acts.every(t=>!t[6]||t[5]))]]
+ fill(stats([c.code,'Received',see(c.code),'blue'],[c.hit,'Hits at 26','actual named site',c.hit===1?'teal':'rust'],[c.post,'Final value','at the intended site'],[T.length,'Compatible rows','of 16 witness histories'])+
+ parts('<h2>Delivery in low-bit-first order</h2>'+bitrow(c.code)+table([['Site','Actor','From','To','Q','Hit'],...(q.length?q.map(([i,a,r,u,v,b,h])=>[i===64?'Shadow':i,a+' #'+r,u,v,b,h]):[['—','—','—','—','—','—']])])+small('Why it matters',c.stale?'A preloaded 789 reaches the observer without an act.':c.wire?'The tap for 26 reads the shadow. The intended slot remains untouched.':c.code===789?'This record agrees with a requested hit. Compare a different actor or a replayed proof.':'Endpoint difference forgets the path. A restoration can cancel a real earlier hit.'),'<h2>Force on this finite panel</h2>'+table(check)+small('Domain','Bound means faithful placement and fresh delivery, at most one effective bank change and charged actors. The complete sequence reveals actual parents.'),
+ 'The counts use the displayed countermodels. A free result gives a witness against a universal claim. Unanimity on a sample alone cannot establish a universal rule.'))
+}
+function geometry(){
+ let {y,site:i}=s,L=count(16).filter(x=>parity(x&y));if(!L.includes(s.x))s.x=L[0]
+ let a=16*y+s.x,u=code(i,y),c=count(4).reduce((v,j)=>v|((mul(i,1<<j)>>5)<<j),0),xp=s.x^(c&y),h=(u&511)|(xp<<9)
+ ctrl(nums('site','Site',count(63).map(i=>i+1))+nums('y','y',count(15).map(i=>i+1))+nums('x','x',L))
+ fill(stats([a,'Chosen actor','charge one'],[u,'Ten-bit code',see(u),'teal'],[8,'Possible actors','single active site'],[h,'Thirteen-bit code','identifies the actor','blue'])+
+ parts('<h2>Each square is a possible low nibble x</h2><div class="grid" style="grid-template-columns:repeat(4,1fr)">'+count(16).map(j=>tag(16*y+j,'x = '+j,j===s.x?'role live':L.includes(j)?'good':'cold')).join('')+'</div><p>Green actors give the same ten bits as the selected blue one. Gray actors violate the charge rule.</p>'+bitrow(u)+small('Recover the missing bit','Shear x by c AND y with c = '+c+'. The transmitted low part becomes '+xp+'. Recover product bit 5 as 1 XOR parity(x′ AND y) = '+(1^parity(xp&y))+'.'),
+ '<h2>Worst binary readings</h2>'+table([['Objective','Fixed','Adaptive'],['Detect','4','4'],['Actor at one site','8','7'],['Which site','10','9'],['Site and actor','13','13']])+small('Hypotheses','Arbitrary unknown initial payloads. Idle is included. A known nonzero payload offers a one-test detector. Without a charge restriction a fixed detector needs eight bits.'),
+ 'Keeping the full ten-bit format and appending fixed linear checks costs four more bits. Redesigning the encoder saves one by using the charge equation.'))
+}
+function faults(){
+ let a=789,h=a^(s.flip?1<<(s.flip-1):0),syn=t=>D.check.reduce((v,c,j)=>v^(t>>j&1?c:0),t>>10),w=a|(syn(a)<<10),g=w^(a^h)
+ ctrl(sel('flip','Flip released bit',count(11).map(x=>[x,x||'None']),s.flip))
+ fill(stats([a,'True record',see(a)],[h,'After flip',see(h),'rust'],[syn(g),'Parity syndrome','locates a bad rail'],[427,'Double explanations','per nonzero receipt'])+
+ parts('<h2>Independent exposure to one bad bit</h2><h3>Unprotected release</h3>'+bitrow(h,10,s.flip)+'<h3>Four separate parity checks</h3>'+bitrow(g,14,s.flip)+note('A different cause of the same record','Two changes can also produce an intact 789. Site 1 contributes 17 and site 12 contributes '+code(12,4)+'. Their XOR passes every check applied only after compression.'),
+ note('Sharp widths for linear site recovery','Each faulty scalar can be adversarial. Count idle as a separate class.')+table([['Fault contract','Bits'],['No fault','10'],['Reject single-bit change','11'],['Correct one bad bit','14']])+small('Limit','If a common source is changed before encoding, its new codeword has zero syndrome. Independent fault locations are a physical premise.'),
+ 'Among 439,425 two-site patterns of nonzero quotient values, 403,515 decode to a third site. Only 35,910 produce an invalid string.'))
+}
+
+const bytes=Uint8Array.from(atob(D.program),x=>x.charCodeAt(0)),L=bytes.length/5
+function simulate(bit,a,j,t){
+ let X=new Uint8Array(D.bench.width),turns=0,changes=0,last=null,hits=[]
+ for(let i=1;i<=8;i++)X[i]=1<<(i-1)
+ for(let i=1;i<=63;i++)X[8+i]=i<=8?1<<(i-1):i===26?1+2*bit:i===27?1:(37*i)&255
+ X[72]=a;X[73]=j
+ let start=X.slice()
+ for(let i=0;i<t;i++){
+    let z=i*5,v=bytes[z]+256*bytes[z+1],r=bytes[z+2]+256*bytes[z+3],g=bytes[z+4],p=X[v],u=X[r]
+    if(!g||parity((p>>4&u)^(u>>4&p)))X[v]^=u
+    turns+=g;changes+=+(p!==X[v])
+    if(v>=9&&v<72&&p!==X[v])hits.push([i+1,v-8,u,p,X[v]])
+    if(i+1===t)last=[v,r,g,p,u,X[v]]
+ }
+ const read=k=>count(10).reduce((x,i)=>x+(X[k+i]<<i),0)
+ return {X,start,turns,changes,hits,last,first:read(74),second:read(87)}
+}
+function bench(){
+ const {tick:t,secret:b,a,j}=s,{X,turns,changes,hits,last,first,second}=simulate(b,a,j,t),c=D.bench.cuts
+ const head=last?'<h2>Slot '+last[1]+' acts on '+last[0]+' · '+(last[2]?'turn':'other')+'</h2><div class="join"><b>'+last[4]+'</b>on<b>'+last[3]+'</b>→<b class="'+(last[3]!==last[5]?'hit':'')+'">'+last[5]+'</b></div>':'<h2>Installed inputs</h2>'
+ ctrl(nums('secret','Private', [0,1])+nums('j','Address',count(64))+nums('a','Actor',count(256))+['Start','First hit','Receipt','Reply','Follow','Undo'].map((l,i)=>btn(l,'jump'+i)).join(''),bar('tick','Instructions',L))
+ fill(stats([turns,'Turns',fmt(t-turns)+' additions'],[changes,'Effective',fmt(t-changes)+' silent'],[X[34],'Site 26','live payload','blue'],[hits.length,'Physical changes','at installed sites','teal'])+
+ parts(head+table([['Step','Site','Actor','From','To'],...(hits.length?hits.slice(-5):[['—','—','—','—','—']])])+small('First and second receipts','Rails read '+first+' and '+second+' at this cut. These values are complete only at the respective handoffs. Restored payloads retain no trace of these visits.'),
+ note('Current consumer slots','Destination '+X[84]+' · reply '+X[85]+' · successor '+X[86]+'. A blank and an encoded zero coincide.')+table([['Complete traverse','Turns','Slots'],['Blueprint 14','18,236','1,836'],['Grouped','8,532','1,849'],['Compact','11,052','1,836']])+small('Interpretation','Changing an input reruns the same tape. The chart and physical installation are fixed. Each inverse operation on a site is another real opportunity.'),
+ 'The program processes a private response and a second window. The full inverse clears both records. Preserving a proof after that boundary requires an additional retained output.'))
+}
+function enabling(){
+ let i=s.who,[x,a,z]=D.panel[i-1][s.bit],m=s.run,l=s.left
+ let yes=m===1||(m===2&&l===0)
+ ctrl(nums('who','Pending site',count(63).map(x=>x+1))+nums('bit','Private',[0,1])+sel('run','Allowed histories',[[0,'May stop now'],[1,'Maximal forward'],[2,'Unpaid moves can reverse']],m),bar('left','Other armed sites',62))
+ fill(stats([yes?'Forced':'Free','Eventually served',yes?'all admitted paths':'an avoidance is possible',yes?'teal':'rust'],[a,'Local actor','from seven values'],[code(i,a>>4),'Receipt','if the move occurs'],[yes?l+1:'None','Bound in acts','including service'])+
+ parts('<h2>Local guarded service</h2><div class="join"><b>'+x+'</b>turn by<b>'+a+'</b>→<b class="hit">'+z+'</b></div><h3>Armed sites in this preparation</h3><div class="grid" style="grid-template-columns:repeat(9,1fr);gap:4px">'+count(63).map(j=>tag(j+1,'',j+1===i?'role live':(j+1-i+63)%63<=l?'good':'cold')).join('')+'</div><p>Blue marks the target. Green marks other possible services. A spent cell cannot take a forward step.</p>',note('Which assumption decides?',m===0?'Stopping at the initial cut is allowed. No contact is required.':yes?'Every unpaid step consumes one of the remaining alternatives. The system may stop only when none are armed.':'An alternative can move and immediately return. Repeating this pair forever avoids the outstanding service.')+small('Placement','The two replies have different actors here. This correlation is deliberately installed. A free private reply has no such association.'),
+ 'No clock or prescribed ordering enters the finite descent proof. Forbidding early termination and unpaid cycling is additional structure.'))
+}
+function reversal(){
+ let done=s.goal===1,f=s.copies===2,ok=!done&&f
+ ctrl(sel('goal','Obligation',[[0,'Two causes, one effect'],[1,'Permanent ever-served flag']],s.goal)+sel('copies','Copies of terminal state',[[1,'One'],[2,'Two']],s.copies))
+ let rows=done?[['Unpaid','Paid'],['Paid 1','Paid'],...(f?[['Paid 2','Paid']]:[])]:[['Before A','Done 1'],['Before B',f?'Done 2':'Done 1'],['Done 1','Any'],...(f?[['Done 2','Any']]:[])]
+ fill(stats([ok?'Feasible':'Blocked','Reversible update','one permutation',ok?'teal':'rust'],[done?s.copies+1:2,'Restricted sources','must enter terminal class'],[s.copies,'Destinations','available terminal slots'],[done?'Unbounded':4,'Minimum','distinct physical states'])+
+ parts('<h2>Test the common command</h2>'+table([['Existing record','Permitted successor'],...rows])+small('Counting obstruction',done?'Every paid record stays paid. One additional unpaid record must also enter that class. No finite number of copies can satisfy both requirements.':ok?'Pair A with Done 1 and B with Done 2. Reverse the same two exchanges to recover the old data.':'Two different starting records compete for one destination. A common inverse cannot restore both.'),note('What was lost?',done?'A single paid bit answers the forward query. Every finite permutation eventually revisits the unpaid initial state.':'Both causes have the same public answer. The consumer must still be able to return each input intact.')+small('General test','Count copies of each compatible set of histories. Match all source and destination copies at once. Hidden actions must preserve the current witness.'),
+ 'A proof of the present effect may be released reversibly. If later readers also require the actual occurrence, that fact must survive every required inverse.'))
+}
+function render(){
+ key='';let i=s.tab
+ $('tabs').innerHTML=tabs.map((x,j)=>btn(x,'tab'+j,i===j)).join('')+btn('Reset','reset')
+ $('title').textContent=titles[i];$('lead').textContent=leads[i];$('fig').textContent='0'+(i+1)+' / 06'
+ $('source').textContent=['FORCE • PAIRED HISTORIES','SINGLE CHANGE • QUADRATIC CHARGE','TRACE • DELIVERY FAULTS','ACTUAL WORD • TWO WINDOWS','DEBT • UNORDERED SERVICE','FLOW • INVERSE DEMANDS'][i]
+ ;[evidence,geometry,faults,bench,enabling,reversal][i]()
+}
+document.addEventListener('click',e=>{
+ let w=e.target.dataset.do;if(!w)return
+ if(w.startsWith('tab'))s.tab=+w.slice(3)
+ else if(w==='reset')s={...init}
+ else if(w.startsWith('jump')){
+   let c=D.bench.cuts,first=simulate(s.secret,s.a,s.j,c.capture).hits[0]
+   s.tick=[0,first?first[0]:c.capture,c.capture,c.respond,c.follow,c.undo][+w.slice(4)]
+ }else if(key)s[key]=w==='end'?limit:Math.max(0,Math.min(limit,s[key]+(w==='next'?1:-1)))
+ render();document.querySelector('[data-do="'+w+'"]')?.focus({preventScroll:true})
+})
+document.addEventListener('change',e=>{let k=e.target.id;if(!k)return;s[k]=+e.target.value;render();$(k)?.focus({preventScroll:true})})
+document.addEventListener('input',e=>{if(e.target.type==='range'){s[key]=+e.target.value;$('now').textContent=fmt(s[key])+' / '+fmt(limit)
+ let old=$('ctrl');old.id='drag';let t=document.createElement('div');t.id='ctrl';old.after(t);[,,,bench,enabling][s.tab]();t.remove();old.id='ctrl'}})
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(/^[1-6]$/.test(e.key)){s.tab=+e.key-1;render()}})
+render()
+</script></html>
