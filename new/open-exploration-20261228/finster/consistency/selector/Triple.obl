@@ -1,0 +1,38 @@
+model Triple {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x0 = other(a,a)
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x3 = other(other(other(a,a),a),b)
+x4 = other(other(a,a),c)
+x5 = other(other(other(a,a),a),c)
+x6 = other(other(other(a,a),b),c)
+x7 = other(other(other(other(a,a),a),b),c)
+x8 = other(other(a,a),d)
+x9 = other(other(other(a,a),a),d)
+x10 = other(other(other(a,a),b),d)
+x11 = other(other(other(other(a,a),a),b),d)
+x12 = other(other(other(a,a),c),d)
+x13 = other(other(other(other(a,a),a),c),d)
+x14 = other(other(other(other(a,a),b),c),d)
+x15 = other(other(other(other(other(a,a),a),b),c),d)
+case sums = [other(other(x1,x2),x7),other(other(x1,x2),x11),other(other(x1,x2),x15),other(other(x1,x2),x3),other(other(x1,x7),x11),other(other(x1,x7),x15),other(other(x1,x7),x6),other(other(x1,x11),x15),other(other(x1,x11),x10),other(other(x1,x15),x14),other(other(x1,x3),x6),other(other(x1,x3),x10),other(other(x1,x3),x14),other(other(x1,x6),x10),other(other(x1,x6),x14),other(other(x1,x10),x14),other(other(x2,x7),x11),other(other(x2,x7),x15),other(other(x2,x7),x5),other(other(x2,x11),x15),other(other(x2,x11),x9),other(other(x2,x15),x13),other(other(x2,x3),x5),other(other(x2,x3),x9),other(other(x2,x3),x13),other(other(x2,x5),x9),other(other(x2,x5),x13),other(other(x2,x9),x13),other(other(x7,x11),x15),other(other(x7,x11),x12),other(other(x7,x15),x8),other(other(x7,x6),x5),other(other(x7,x6),x12),other(other(x7,x6),x8),other(other(x7,x5),x12),other(other(x7,x5),x8),other(other(x7,x12),x8),other(other(x11,x15),x4),other(other(x11,x10),x9),other(other(x11,x10),x12),other(other(x11,x10),x4),other(other(x11,x9),x12),other(other(x11,x9),x4),other(other(x11,x12),x4),other(other(x15,x14),x13),other(other(x15,x14),x8),other(other(x15,x14),x4),other(other(x15,x13),x8),other(other(x15,x13),x4),other(other(x15,x8),x4),other(other(x3,x6),x10),other(other(x3,x6),x14),other(other(x3,x6),x5),other(other(x3,x10),x14),other(other(x3,x10),x9),other(other(x3,x14),x13),other(other(x3,x5),x9),other(other(x3,x5),x13),other(other(x3,x9),x13),other(other(x6,x10),x14),other(other(x6,x10),x12),other(other(x6,x14),x8),other(other(x6,x5),x12),other(other(x6,x5),x8),other(other(x6,x12),x8),other(other(x10,x14),x4),other(other(x10,x9),x12),other(other(x10,x9),x4),other(other(x10,x12),x4),other(other(x14,x13),x8),other(other(x14,x13),x4),other(other(x14,x8),x4),other(other(x5,x9),x13),other(other(x5,x9),x12),other(other(x5,x13),x8),other(other(x5,x12),x8),other(other(x9,x13),x4),other(other(x9,x12),x4),other(other(x13,x8),x4),other(other(x12,x8),x4)]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read probe1 = compare(x1,sums)
+read want1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read err1 = other(probe1,want1)
+prove force(zero,0,err1,0)
+read probe2 = compare(x2,sums)
+read want2 = [0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0]
+read err2 = other(probe2,want2)
+prove force(zero,0,err2,0)
+read probe4 = compare(x4,sums)
+read want4 = [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read err4 = other(probe4,want4)
+prove force(zero,0,err4,0)
+read probe8 = compare(x8,sums)
+read want8 = [1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read err8 = other(probe8,want8)
+prove force(zero,0,err8,0)
