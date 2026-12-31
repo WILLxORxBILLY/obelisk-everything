@@ -1,0 +1,14 @@
+model Aliases {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]]
+}
+line ab = line(a,b)
+line bd = line(b,d)
+line cd = line(c,d)
+prove compose(ab,bd)
+refute compose(ab,cd)
+case nominal = [bd,cd]
+case op = [b,c]
+read sep = compare(b,nominal)
+read common = compare(a,op)
+refute covers(common,sep)
