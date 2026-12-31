@@ -69,3 +69,20 @@ bash panel.sh
 ~~~
 
 The two native models supply actual named actors for the example cases. Each tests both probe orders, genuine inverse restoration, a swapped return, omitted return and one copy with the original comparison row. The data are native algebraic evaluations. The source identity labels used in the negative judgments are external targets, never calibration inputs.
+## Theorem 18.1b · All three gates with terminal aggregates alone
+
+A second route applies to the newer [Blueprint 17 pilots](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2cc7c45f/new/blueprint-resident/PILOTS.md). Their **two** launches use pathwise intermediate differences, local comparisons and a conjunction. Keep their fault menu, but withhold every pathwise and intermediate reader. Both end slots may now independently use any actual resident or nothing, with repeats allowed. Each middle slot either serves the requested actor or is absent. Exactly $r$ paths are traversed once in order. All choices are fixed throughout. Here $F$ means the physical bank determining $L$, even if the paths fail to address it. An identity control $x=0$ and turn by the computed $t$ are assumed routable. A positive-only middle menu may need the peer's alternative.
+
+**Test:** on a basis of signals $y$, require $R(0,y)=0$ and $R(t,y)$ equal to its predicted value in Theorem 18.1. This takes $2r$ raw aggregate vectors. It is necessary and sufficient for every resident to be used exactly once at the first end, all middle gates present, and every third gate returning to its own first resident. In the two published twins the paired difference alone suffices.
+
+Indeed write the actual end profiles $v,w$, allowing zero. The contribution to $R(t,y)+R(0,y)$ on an intact middle path is
+$$
+                     (t+w)B(t+v,y)
+$$
+because every nonzero allowed endpoint hits $t$. Missing middles give zero. Put $G=F+t\mathbf1^t$ and $\alpha=F^{-1}t$. The weight of $\alpha$ is positive and even since $\mathbf1^t\alpha=B(t,t)=0$. Thus $G=F(I+\alpha\mathbf1^t)$ is invertible and $G\alpha=t$. The honest difference is $GG^t B$, of rank $r$. Equality forces all middle gates present. In $G$ coordinates the first and last column lists $Q,P$ consist only of axes or $\alpha$ for absence, with
+$$
+                            P Q^t=I .
+$$
+Both are bases. Up to common path reordering, either $Q$ is the identity, forcing $P=I$, or it substitutes $\alpha$ for some $e_j$ with $\alpha_j=1$. The corresponding dual column of $P$ is $e_j$. The remaining columns must be $e_k+\alpha_k e_j$. At least one is a doubleton. Such a column is allowed only when $\alpha=e_j+e_k$. In that case the two exceptional paths are $(0,f_j)$ and $(f_k,0)$. At middle zero their aggregate difference is $f_j B(f_j,y)+f_k B(f_k,y)$, nonzero for $y=t$. This rules out the only ambiguity using the already acquired zero controls. Even testing that one extra value suffices when only paired differences were saved. The other paths match and contribute zero there.
+
+The ambiguity is genuine already on two complementary binary axes paired by the standard alternating matrix. At $t=3$, honest and substituted paths have identical paired differences for every launch, and $R(0,t)$ is respectively 0 and 3. In the rank-six and rank-eight fixtures the weights are 4 and 8, so it never occurs. [pilots.py](pilots.py) enumerates the endpoint bases after rank exclusion through rank ten and checks the raw formulas, including that minimal counterexample. This gives a terminal-only substitute for the stronger pilot readers, without claiming optimal launch count for this restricted fault class. The earlier sharp panel with $r(r-1)$ comparisons assumes an intact first frame and middle gates, and allows more general last profiles.
