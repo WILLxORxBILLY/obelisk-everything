@@ -53,13 +53,15 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
     re-checked in `b16_m47_wooley_recheck.out`), the Weil count for p >= 79, and a positive real solution.
   - Rests on Wooley's theorem as read and the Weil count (a written argument). No explicit partner.
 - **Open (7):** 23, 24, 26, 30, 33, 34, 40 (and 47 has no explicit partner).
+  - No local obstruction (section 41): for each, one explicit short list has non-singular solutions
+    over the positive reals and every Q_p (`b16_open_local.py`, re-checked in
+    `b16_open_local_recheck.out`). Forcing one of them needs a global argument.
   - search: no collision in the joint windows up to K = 7 (A inside 7·{0..7}, B inside [-16, 65];
     also K = 8 for 24, 26, 33), by HiGHS. The B window is a little narrower than the moment bound
     for lopsided short lists: with at least 4 distinct values in that grid, B can range over about
     [-44, 93]. So even within K = 7 this covers much less than every short list.
   - search, complete windows (section 31): no collision for any short list with entries up to 49
     (K = 7) at any of the 8, by HiGHS. HiGHS uses floating point; its "none" agreed with the exact solver in every test.
-  - No obstruction found by the 2-adic, 3-adic or 7-adic tests.
   - section 39: no 7-adic argument can force any open length (proved). The open lengths are all
     below 42, so Wooley's theorem does not reach them.
   - search check: HiGHS's "no partner" agrees with the exact solver in all 144 decided test cases.

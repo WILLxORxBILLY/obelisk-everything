@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `b16_open_local.py` (and `b16_open_local_m<m>.json`, `.out`, `b16_open_local_recheck.py`, `.out`): the seven open p = 7 lengths have no local obstruction (section 41).
 - `b16_m47_wooley_cert.py` (and `.out`, `.json`, `b16_m47_wooley_recheck.out`): length 47 is a collision length by Wooley's theorem; every hypothesis certified for one short list (section 40).
 - `b16_padic_z3.py`, `b16_padic_lattice.py`, `b16_padic_solver.py`: the p-adic certificate solver, earlier attempts (section 39f).
 - `b16_m47_local.py`, `b16_m47_symmetric_dp.py`, `b16_omega_law.py`, `b16_binom_core.py`, `b16_m47_join_search.py` (and `.out`, `.json`): section 39.

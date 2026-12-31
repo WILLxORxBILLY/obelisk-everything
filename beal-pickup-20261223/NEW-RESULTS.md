@@ -3236,12 +3236,69 @@ n_j(t) = (47/7)·S_j(tA) with t coprime to every prime up to 73.
 - The normalized real system does not depend on t.
 - So J and S stay bounded below, and the count of partners is positive for all large such t.
 
+## 41. The seven open p = 7 lengths have no local obstruction (`b16_open_local.py`)
+
+**Result.** For each of 23, 24, 26, 30, 33, 34 and 40 there is an explicit short list A (7 entries,
+all divisible by 7) whose partner system Σ_B b^j = (m/7)·Σ_A a^j (j = 1..6) has a non-singular
+solution B of length m:
+- over the positive reals;
+- over Q_p for every prime p.
+The lists and all certificates are in `b16_open_local_m<m>.json`.
+- So no local argument can force any of these lengths: no congruence modulo any prime power, and
+  no sign or size argument. A proof that one of them is forced must be global.
+- This does not give a collision. All seven lengths are below 42, where no local-global theorem
+  is known. Forced and collision both stay possible for each.
+- It rests on Weil's bound for character sums (a written argument, below). Everything else is
+  exact computation, re-checked separately (`b16_open_local_recheck.out`).
+
+**41a. Method: section 40, for any length.**
+- p = 3: joint search (A free) over every class split the cube-root law allows, up to x -> ±x + c.
+- p = 2: joint search over the parity splits with m·a_even ≡ 7·b_even mod 64.
+- p = 5: joint search over the class splits that the law at a fifth root of unity z allows,
+  7·F_B(z) ≡ m·F_A(z) mod (1 − z)^7, up to x -> ux + c. This is new:
+  - With a random A, length 23 got no 5-adic certificate in 2 million tries. With A following
+    the law (for 23 and 24: all seven entries in one class mod 5), one came within 1 to 7 tries.
+    So at 5, as at 2 and 3, the short list matters.
+  - When 5 divides m (length 30), every target is 0 mod 5. The Vandermonde matrix mod 5 then
+    makes every class count of B a multiple of 5. Random free entries cannot meet that, which is
+    why the first run at 30 failed.
+- A is combined by CRT (mod 3^14, 2^18, 5^12, and 0 mod 7). The 2-, 3- and 5-adic certificates are
+  re-checked on the combined A.
+- Every prime from 7 up to the Weil point P0(m) is certified explicitly, with random free entries
+  until the residual polynomial splits.
+
+**41b. The Weil point for a general length.**
+- For p ≥ 7, count points mod p with additive characters. Each one-variable sum Σ_x ψ(f(x)), with
+  1 ≤ deg f ≤ 6, has size at most 5√p (Weil). So the system has at least p^(m−6) − 5^m·p^(m/2) points mod p.
+- At most 5^m·p^5 points have five or fewer distinct coordinates.
+- So once p^(m−6) > 5^m·(p^(m/2) + p^5), some point has six distinct coordinates. The Jacobian
+  minor 6!·V is then a unit, and Hensel's lemma lifts the point.
+- From (m/2 − 6)·log p > m·log 5 + log 2 on, this holds for every larger p.
+
+| length | P0 | primes below P0 certified explicitly |
+|---|---|---|
+| 23 | 950 | 161 |
+| 24 | 702 | 126 |
+| 26 | 436 | 84 |
+| 30 | 231 | 50 |
+| 33 | 169 | 39 |
+| 34 | 155 | 36 |
+| 40 | 105 | 27 |
+
+**41c. What this means for the search.**
+- The expected number of partners with entries up to X grows like X^(m − 21), a positive power
+  for every open length. Here every local factor of that count is now known to be positive.
+- The complete searches (section 31) stopped at short-list entries up to 49.
+- So the evidence now points towards collisions with larger short lists, not towards forcing.
+  This is a reading, not a proof.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 7 lengths
    (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
    64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40. 47 is a collision
    length by Wooley's theorem as read (section 40, existence only).
+   None of the seven open lengths has a local obstruction (section 41).
 2. p = 7 collisions: found (the first at 31 in class 3; section 23).
 3. The parity decoder with the least number of means: answered. Odd candidate lengths: section 33.
    An odd length tested against alternatives of any parity, including 2d's even length: the
