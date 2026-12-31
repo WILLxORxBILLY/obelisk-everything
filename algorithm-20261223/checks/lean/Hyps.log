@@ -204,6 +204,35 @@ JBlocks.ent_self :: self.mem C x ;; self.mem C z ;; z ≠ x
 JBlocks.meet :: C ≠ C' ;; self.mem C a ;; self.mem C' a ;; self.mem C b ;; self.mem C' b
 JBlocks.nbr :: self.mem C a ;; self.mem C z ;; z ≠ a
 JBlocks.tok_mem :: z ≠ x
+Ladder.Q3.ofNat_toCtorIdx :: 
+Ladder.a0 :: 3 ≤ n
+Ladder.a1 :: 3 ≤ n
+Ladder.a2 :: 3 ≤ n
+Ladder.aY :: 3 ≤ n
+Ladder.aZ :: 3 ≤ n
+Ladder.fits :: 3 ≤ n ;; o ∈ ObeliskChain.Ladder.obs
+Ladder.futures_differ :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t
+Ladder.no_merge :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t ;; R s t ;; ∀ (u v : Nat) (q : ObeliskChain.Ladder.Q3), R u v → R (ObeliskChain.Ladder.step n u q) (ObeliskChain.Ladder.step n v q) ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.Ladder.run n 0 o.fst) (ObeliskChain.Ladder.run n 0 o'.fst) → o.snd.snd.snd = o'.snd.snd.snd
+Ladder.reach :: 3 ≤ n ;; s ≤ n + 2
+Ladder.repeats :: 3 ≤ n ;; s ≤ n + 2
+Ladder.runX :: 3 ≤ n ;; k ≤ n
+Ladder.runX_side :: 3 ≤ n
+Ladder.run_append :: 3 ≤ n
+Ladder.s0X :: 3 ≤ n
+Ladder.s0Y :: 3 ≤ n
+Ladder.s0Z :: 3 ≤ n
+Ladder.s1X :: 3 ≤ n
+Ladder.s1Y :: 3 ≤ n
+Ladder.s1Z :: 3 ≤ n
+Ladder.sYX :: 3 ≤ n
+Ladder.sYY :: 3 ≤ n
+Ladder.sYZ :: 3 ≤ n
+Ladder.sZX :: 3 ≤ n
+Ladder.sZY :: 3 ≤ n
+Ladder.sZZ :: 3 ≤ n
+Ladder.sep_pos :: 3 ≤ n ;; i < j ;; j ≤ n
+Ladder.sep_side :: 3 ≤ n ;; k ≤ n ;; side = n + 1 ∨ side = n + 2
+Ladder.separate :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t
 OneBit.cnt_mono :: ∀ (z : List Bool), z.length = n → p z = true → q z = true
 OneBit.cnt_or_le :: 
 OneBit.cnt_split :: 
