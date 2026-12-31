@@ -198,3 +198,11 @@ The full replay with Lean 4.15.0, six native suites and the offline explorer exi
 ## 33 · Executing the inverse
 
 [Packet proof](REPORT-33.md). A simple length bound left room between necessity and execution. Taking differences across all compatible roots and putting the child slots alternately on the parent closes it. In rank four the two marked components initially seemed to block this argument. Summing differences within components and using connected fresh inputs restores it. The exact initialized peak-two transfer ran on a ten-leaf fixture. The dense inverse passed exhaustive two-cherry rank-six trials.
+
+## 34 · The unknown law and the known role
+
+A complete set of first makers has more points than a codimension-two flat. This fixes an entire affine hyperplane of the quadratic function. The remaining ambiguity is the explicit shear family in [34](REPORT-34.md). Exhausting the 280 rank-four combinations and checking four actual native specimens distinguished a positive scalar outcome from a fresh receipt. The single-root and two-root tests need no assumption of eventual firing.
+
+## 31–34 · Verified checks
+
+The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources and 87 individual judgment reversals. The offline explorer passed the narrow, tablet and desktop checks, including the undefined conditional law at zero hits. Five SVG figures were regenerated and inspected. The handoff distinguishes written proofs, Lean lemmas, the native wide transfer and the dense algorithm. [Start here](PARTITION.md).

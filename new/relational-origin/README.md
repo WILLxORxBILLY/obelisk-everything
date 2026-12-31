@@ -1,5 +1,9 @@
 # Can a relationship define an expression?
 
+[**What survives a hit?**](PARTITION.md) · [Interactive laboratory](partition.html) · [Five figures](PARTITION.md#five-vector-figures)
+
+[34 · What all the makers of one mark can identify](REPORT-34.md)
+
 [33 · The price of splitting a mark](REPORT-33.md)
 
 [32 · Makers, erasers and the uniformity test](REPORT-32.md)

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · What survives a hit?</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f8f7f1;--ink:#162d40;--green:#006757;--red:#ab4018;--line:#b6c8c4;color:var(--ink);background:var(--paper);margin:0;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(12px,4vw,50px)}header{border-top:8px solid var(--ink);padding:36px 0 24px}h1,h2{font:normal clamp(40px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:16px 0}h2{font-size:clamp(31px,4vw,48px)}h3,small,nav{font:700 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}h3,small,a{color:var(--green)}p{max-width:77ch;margin:.65em 0}header p{font-size:19px}a{text-underline-offset:4px}nav,.bar,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav,footer{padding:18px 0;border-top:1px solid var(--ink);gap:18px}section{border-top:1px solid var(--ink);padding:30px 0 38px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:24px;margin-top:20px}.card{border:1px solid var(--line);background:#fffefa;border-radius:6px;padding:clamp(12px,1.8vw,22px);min-width:0}aside{min-width:0;font-size:15px}h3{margin:18px 0 10px}h3:first-child{margin-top:0}button,select{cursor:pointer;background:#fffefa;border:1px solid #8ea9a4;font:600 14px/1.4 system-ui,sans-serif;color:var(--ink);border-radius:4px;min-height:38px;padding:8px 12px}button[aria-pressed=true]{background:var(--ink);color:white}button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}:focus-visible{outline:3px solid #c16b1a;outline-offset:3px}svg{width:100%;height:auto;display:block}.note{background:#e6f2ed;border-left:4px solid var(--green);padding:11px 14px;margin-top:14px;overflow-wrap:anywhere}.bad{background:#f8ede3;border-color:var(--red)}.muted{color:#4f6472;font-size:14px}.formula{font:normal 23px/1.45 Georgia,serif}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:center;padding:8px 2px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr.active{background:#e1f0ec}.box{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.box button{padding:7px 2px}.box button[aria-pressed=true]{background:var(--green)}input[type=range]{height:28px;width:100%;margin:0;accent-color:var(--green)}label{display:flex;align-items:center;gap:8px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}#actorList button[aria-pressed=true]{background:#6d3b79}.digits{font:700 18px ui-monospace,monospace;overflow-wrap:anywhere}.hdr{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}footer{padding-bottom:45px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}header{padding-top:22px}nav{gap:12px}button,select{padding:7px 10px}section{padding:22px 0}table{font-size:13px}}
+@media print{section{break-inside:avoid}body{background:white}nav,footer{display:none}*{print-color-adjust:exact}}
+section p{overflow-wrap:anywhere}.card svg{max-width:565px;margin:auto}.big{font:normal 26px/1.35 Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bar label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}input[type=range]{max-width:150px;accent-color:var(--green)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;line-height:1.25;margin:14px 0}
+.stat > div{border-top:1px solid var(--line);padding:12px 0}.stat b{display:block;font-size:clamp(15px,3.2vw,23px);font-weight:550;font-variant-numeric:tabular-nums}
+.stat span{color:#47616a;font-size:13px}.bar{margin:16px 0}.track{font:16px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.pad{background:#eaf1ef;padding:12px;border-radius:4px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}h2{max-width:24ch}
+@media(max-width:400px){.stat{grid-template-columns:repeat(2,1fr)}small{font-size:10px}select{max-width:100%}.big{font-size:21px}}
+</style></head>
+<body><main>
+<header><small>Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 31–34</small>
+<h1>What survives a hit?</h1>
+<p>Two fresh profiles meet and make a third. Pick a way to recognize it, try to erase it, then recover the two inputs from a packet that keeps just enough.</p></header>
+<nav><a href="#identify">01 Calibrate</a><a href="#carry">02 Transport</a><a href="#law">03 Sample</a><a href="#split">04 Split</a><a href="#stars">05 Identify the law</a></nav>
+<section id="identify"><small>01 &nbsp; / &nbsp; Rank four</small><h2>Who says 3 is a mark?</h2>
+<p>Every row below obeys exactly the same comparisons and positive production rules. A dot means that row would call the profile marked. Reveal what was known about the roles of the actual operands.</p>
+<div class="grid"><div class="card">
+<div id="matrix"></div></div>
+<aside><h3>Evidence on the same two hits</h3>
+<div class="bar" id="labels"><button data-ev="0">Bare hits</button><button data-ev="1">First pair fresh</button><button data-ev="2">Both pairs fresh</button><button data-ev="3">Two marks only</button></div>
+<p class="track">1 ⊕ 2 → 3 &nbsp; · &nbsp; 1 ⊕ 15 → 14</p>
+<div id="remain" class="big" aria-live="polite"></div><div class="note" id="reason"></div>
+<p class="muted">Each row is Q<sub>d</sub>(x) = Q₀(x) ⊕ B(d,x). The shifts d range over the ten zeros of the reference quadratic form, including zero. B pairs adjacent bits.</p></aside></div></section>
+<section id="carry"><small>02 &nbsp; / &nbsp; Same command, two recipients</small><h2>Can the maker erase its mark?</h2>
+<p>Start with the reference reader. The first hit by 1 on 2 writes 3. For each later command compare a fixed reader with a reader moved by that same actor. Both see the same payload.</p>
+<div class="grid"><div class="card"><div id="steps"></div><div class="bar"><button id="undo">Undo last</button><button id="reset">After creation</button><button id="loop">Try 1 → 4 → 5</button></div></div>
+<aside><h3>Issue another actor</h3><div class="box" id="actors"></div><div class="note" id="verdict" aria-live="polite"></div>
+<p id="route" class="track"></p><p class="muted">d names the current partition. The extra bit t of the physical reference can be seen by an outside probe. The payload and reader move in two actual turns. The test is at their common boundary.</p></aside></div></section>
+<section id="law"><small>03 &nbsp; / &nbsp; Preparation and information</small><h2>What do uniform marks hide?</h2>
+<p>Draw two fresh inputs independently. Issue every draw. After a hit, draw one new actor from the left law. The slider mixes uniform preparation with a second distribution.</p>
+<div class="bar"><label>Rank <select id="rank"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10</option></select></label>
+<label>Bias <select id="bias"><option value="plane">Singular plane</option><option value="atom">Point 1</option><option value="left">Point 1, left only</option></select></label>
+<label>Mix <input id="mix" type="range" value="50" min="0" max="100" step="5"><output id="pct"></output></label></div>
+<div class="grid"><div class="card"><h3>Conditional weights across marks</h3><div id="mass"></div><div class="stat" id="stats"></div><p id="test" class="muted"></p></div>
+<aside><h3>Inside a successful receipt</h3><div id="incidence" class="big"></div><div class="bar"><label>Mark <select id="mark"></select></label><label>Probe <select id="probe"></select></label></div><div id="posterior"></div><div class="note" id="defect" aria-live="polite"></div></aside></div>
+<p class="muted">The singular plane uses the first axis of each adjacent coordinate pair and omits zero. H is Shannon entropy in bits. The signed probe reads +1 for silence and −1 for a hit on the first maker. The compression defect is its conditional variance.</p>
+</section>
+<section id="split"><small>04 &nbsp; / &nbsp; Inverting a composition</small><h2>How much fits in one parent?</h2>
+<p>Only positive joins with two fresh or two marked inputs are admitted. Each sibling pair of fresh leaves is one cherry. Both layouts restore every child on a legal split. Peak counts simultaneous profile values of a single slot across inputs at one step.</p>
+<div class="bar"><label>Rank <select id="tr"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label><label>Cherries <input id="height" type="range" min="1" max="10" value="5"><output id="num"></output></label></div>
+<div class="grid"><div class="card"><div id="cost"></div><h3>Possible parents through this size</h3><div class="big" id="total"></div><p id="counts" class="muted"></p></div>
+<aside><h3>Try the native rank-six fixture</h3><div id="branch" class="pad track"></div><div class="bar"><button id="left">Left</button><button id="right">Right</button><button id="up">Join back</button><button id="top">Root</button></div>
+<div id="slots"></div><p class="muted">Even addresses carry the left subtree, odd addresses the right. Zero means absent. The packet has 32 six-bit slots. The positions alone recover the split.</p></aside></div>
+<div class="note">Peak two needs only fixed moves on successful inputs. Asking for a success bit on arbitrary submissions already forces peak three, at any width. Neither layout selects or starts an encounter.</div></section>
+<section id="stars"><small>05 &nbsp; / &nbsp; Unknown comparison table</small><h2>All makers, one output</h2>
+<p>In rank four, suppose we have all three unordered fresh pairs that make 3. They are (1, 2), (5, 6) and (9, 10). Four different comparison tables still fit. Test additional receipts against all four.</p>
+<div class="grid"><div class="card"><div id="star"></div><p class="muted">“Fresh hit” means both inputs are fresh. “Hit” means a positive call with at least one marked input. The shifts here change the comparison table itself.</p></div>
+<aside><h3>Extra pairs observed</h3><div class="bar"><button data-pair="0" aria-pressed="true">4 + 8</button><button data-pair="1" aria-pressed="false">4 + 9</button><button data-pair="2" aria-pressed="false">5 + 8</button></div>
+<label><input type="checkbox" id="typed" checked> Authenticate extra inputs as fresh</label><div class="big" aria-live="polite" id="answer"></div><div id="explain" class="note"></div></aside></div></section>
+<footer><small>Offline laboratory &nbsp; · &nbsp; Reports 31–34</small><a href="#identify">Back to the first test</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),each=(sel,f)=>document.querySelectorAll(sel).forEach(f),flag=(e,b)=>e.setAttribute("aria-pressed",String(b)),list=(n,a=0)=>Array.from({length:n},(_,i)=>i+a);
+const ink="#162d40",sea="#006757",rust="#ab4018",pale="#d7e8e1",grey="#556c77",purple="#6d3b79";
+const text=(x,y,s,r=18,c=ink,a="middle",w=500)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${r}" fill="${c}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+const line=(x,y,u,v,c=ink,d=3,dash="")=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${d}" stroke-dasharray="${dash}"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const svg=(h,l,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${h}" role="img" aria-label="${l}"><title>${l}</title>${s}</svg>`;
+const note=(id,s,b=false)=>{$(id).innerHTML=s;$(id).classList.toggle("bad",b)};
+const par=x=>{let p=0;while(x){p^=1;x&=x-1}return p};
+const Q=x=>par(x&(x>>1)&0x5555), B=(x,y)=>par((((x&0x5555)<<1)|((x&0xaaaa)>>1))&y);
+const turn=(x,y)=>y^(B(x,y)?x:0),group=r=>{let a=list((1<<r)-1,1);return [a.filter(x=>!Q(x)),a.filter(Q)]};
+const Qd=(d,x)=>Q(x)^B(d,x),rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`;
+const [X,Y]=group(4),V=list(15,1),shifts=[0,...X], sum=v=>v.reduce((a,b)=>a+b,0),fmt=(n,d=4)=>n.toFixed(d);
+const labels=[[],[[1,0],[2,0]],[[1,0],[2,0],[15,0]],[[3,1],[14,1]]];
+function matrix(k){
+ const valid=shifts.filter(d=>labels[k].every(([x,q])=>Qd(d,x)===q));
+ let s=text(22,20,"d",17,grey)+V.map(x=>text(32+31*x,20,x,17,labels[k].some(a=>a[0]===x)?rust:grey)).join("");
+ shifts.forEach((d,j)=>{
+  let y=46+27*j,ok=valid.includes(d);
+  s+=rect(2,y-14,548,25,ok?"#e1efe9":"#f1eeea")+text(22,y+6,d,17,ok?sea:grey);
+  V.forEach(x=>{s+=dot(32+31*x,y,Qd(d,x)?7:2,ok?(Qd(d,x)?sea:grey):"#c9c7c4")});
+  s+=text(529,y+6,ok?"✓":"×",18,ok?sea:rust)
+ });
+ return {s,valid}
+}
+function calibrate(k){
+ const {s,valid}=matrix(k);
+ $("matrix").innerHTML=svg(310,"Ten comparison-compatible partitions. Surviving rows are checked.",s);
+ $("remain").textContent=valid.length+" compatible partition"+(valid.length==1?"":"s");
+ note("reason",["Even the complete list of positive equations is compatible with every row.","One authenticated fresh pair eliminates seven rows. Its sum carries a dependent label.","Only the reference row remains. No other singular shift is silent on every labelled input.","Knowing the outputs were marked can constrain the partition even without the parents. These two marks hit each other."][k]);
+ each("[data-ev]",b=>flag(b,+b.dataset.ev===k))
+}
+each("[data-ev]",b=>b.onclick=()=>calibrate(+b.dataset.ev));calibrate(0);
+function path(commands){
+ let x=3,d=0,t=0,a=[[0,3,0,0]];
+ for(const u of commands){x=turn(u,x);if(!Qd(d,u)){d^=u;t^=1^Q(u)}a.push([u,x,d,t])}
+ return a
+}
+function motion(cmd){
+ const history=path(cmd),a=history.slice(-6);
+ let s=["Actor","Value","Fixed","Moved","d","t"].map((v,j)=>text([44,132,238,366,466,525][j],24,v,18,grey)).join("");
+ a.forEach(([u,x,d,t],i)=>{
+  let y=53+39*i;
+  s+=rect(4,y-19,551,35,i===a.length-1?pale:"#f6f5ef");
+  [u||"Write",x,Q(x)?"Mark":"Fresh",Qd(d,x)?"Mark":"Fresh",d,t].forEach((v,j)=>s+=text([44,132,238,366,466,525][j],y+6,v,20,v==="Fresh"?rust:v==="Mark"?sea:ink,"middle",j===2||j===3?700:500))
+ });
+ return {s,height:40+39*a.length,row:a.at(-1)}
+}
+let cmd=[1];
+function update(){
+ const m=motion(cmd),[u,x,d,t]=m.row;
+ $("steps").innerHTML=svg(m.height,"Profile, fixed label and transported label",m.s);
+ note("verdict",!Q(x)?"The fixed reader loses the mark. The transported reader still certifies it.":!d&&t?"The original partition is back, yet the physical reference has changed.":"Both readers show a mark at this cut.",!Q(x));
+ $("route").textContent=cmd.length?"After writing · "+cmd.join(" → "):"3 = 1 ⊕ 2";
+ $("undo").disabled=!cmd.length;
+ each("[data-a]",b=>{b.disabled=cmd.length>=32;flag(b,+b.dataset.a===u)});
+ if(cmd.length>=32)$("route").textContent+=" · 32 shown. Undo or reset."
+}
+$("actors").innerHTML=V.map(a=>`<button data-a="${a}">${a}</button>`).join("");
+each("[data-a]",b=>b.onclick=()=>{cmd.push(+b.dataset.a);update()});
+$("undo").onclick=()=>{cmd.pop();update()};$("reset").onclick=()=>{cmd=[];update()};$("loop").onclick=()=>{cmd=[1,4,5];update()};update();
+function H(row){
+ let n=sum(row);
+ return sum(row.map(w=>w?w/n*Math.log2(n/w):0))
+}
+function trial(r,mode,t){
+ const [x,y]=group(r),f=x.length,m=y.length,s=1<<(r/2),k=s*(s+2)/4,D=s*s/4;
+ const p=[],q=[];
+ for(const a of x){
+  p[a]=(1-t)/f+t*(mode==="plane"?Number(!(a&0xaaaa))/(s-1):Number(a===1));
+  q[a]=mode==="left"?1/f:p[a]
+ }
+ let g=[],e=[],post=[],makers=[];
+ for(const z of y){
+  const row=x.filter(a=>B(a,z)),w=row.map(a=>p[a]*q[a^z]);
+  g.push(sum(w));e.push(sum(row.map(a=>p[a])));post.push(w);makers.push(row)
+ }
+ let G=sum(g),pi=g.map(mass=>G?mass/G:0),hm=H(g),hp=sum(pi.map((a,i)=>a*H(post[i]))),er=sum(pi.map((a,i)=>a*e[i]));
+ let delta=sum(x.map(a=>(p[a]-1/f)**2)),inferred=8/(s*s)*sum(e.map(v=>(v-k/f)**2))+2/s*(D/f-G);
+ return {r,x,y,G,pi,hm,hp,er,e,g,post,makers,k,D,f,m,delta,inferred}
+}
+function distribution(values,labels,base,scale=0){
+ const w=508/values.length,top=Math.max(...values,base,scale)*1.14;
+ let s=text(24,20,fmt(top,3),16,grey,"start")+text(532,20,"Uniform  "+fmt(base,4),17,rust,"end");
+ values.forEach((v,i)=>{
+  let h=v/top*152;
+  s+=rect(25+i*w+w*.075,190-h,w*.85,h,sea);
+  if(labels.length<=12||!(i%Math.ceil(labels.length/8)))s+=text(25+(i+.5)*w,215,labels[i],17,ink)
+ });
+ let y=190-base/top*152;
+ return s+line(25,190,535,190,grey,1)+line(23,y,537,y,rust,2,"5 4")
+}
+let law;
+function condition(L,i,w){
+ let m=L.g[i];
+ if(!m)return null;
+ let mu=sum(L.post[i].map((v,j)=>v*(1-2*B(w,L.makers[i][j]))))/m;
+ return [H(L.post[i]),mu,Math.max(0,1-mu*mu),L.e[i],L.post[i].filter(v=>v>0).length]
+}
+function showMark(){
+ let L=law,i=L.y.indexOf(+$("mark").value),p=condition(L,i,+$("probe").value);
+ if(!p){$("posterior").innerHTML="";note("defect","This mark has zero probability. No conditional maker law exists here.",true);return}
+ const [hm,mu,d,e,n]=p;
+ $("posterior").innerHTML=`<div class="pad">${n} possible ordered pairs<br>H(pair | this mark) = ${fmt(hm)} bits<br>Erasure risk = ${fmt(e)}</div>`;
+ note("defect",`Signed mean ${fmt(mu)}<br>Compression defect ${fmt(d)}<br>Independent readings disagree with probability ${fmt(d/2)}.`)
+}
+function sample(){
+ const r=+$("rank").value,t=+$("mix").value/100,mode=$("bias").value;
+ const prev=law;law=trial(r,mode,t);
+ const {x,y,G,hm,hp,er,k,m,f,D,pi,delta,inferred}=law;
+ if(!prev||prev.r!==r){
+  const opts=a=>a.map(v=>`<option>${v}</option>`).join("");
+  $("mark").innerHTML=opts(y);$("probe").innerHTML=opts(list(1<<r));$("probe").value="1"
+ }
+ $("pct").textContent=Math.round(t*100)+"%";
+ $("incidence").textContent=k+" first makers, the same "+k+" erasers per mark";
+ $("mass").innerHTML=G?svg(225,"Mark probability by profile, compared to uniform",distribution(pi,y,1/m)):'<p class="note bad">No pair can hit. Conditioning on a successful call is undefined.</p>';
+ $("stats").innerHTML=[["Hit probability",fmt(G)],["Mean erasure",G?fmt(er):"—"],["Fresh profiles",f],["H(mark)",G?fmt(hm):"—"],["H(pair | mark)",G?fmt(hp):"—"],["Marks",m]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+ $("test").textContent=mode==="left"?(G?"The right parent is uniform. Mean erasure equals "+D+" times the sum of squared mark probabilities.":""):"Squared distance from uniform is "+fmt(delta,6)+". Hit rate and erasure spread reconstruct "+fmt(Math.max(0,inferred),6)+".";
+ showMark()
+}
+for(const id of ["rank","mix","bias"])$(id).oninput=sample;
+for(const id of ["mark","probe"])$(id).oninput=showMark;sample();
+function capacity(r,h){
+ const s=1n<<BigInt(r/2),k=s*(s+2n)/4n,l=k-s,F=(s*s+s-2n)/2n,M=(s*s-s)/2n;
+ let C=[0n,k],U=k;
+ for(let i=2;i<=h;i++){
+  let v=0n;for(let j=1;j<i;j++)v+=l*C[j]*C[i-j];C.push(v);U+=v
+ }
+ const P=M*U;return {P,C,F,M,lo:(P+F).toString(2).length,hi:r*2**h}
+}
+function widths(r,h){
+ const {lo,hi}=capacity(r,h);
+ let s="";
+ [lo,hi].forEach((v,i)=>{
+  const y=40+i*96,c=i?rust:sea;
+  s+=text(14,y-10,i?"Peak two · interleaved":"Peak three · dense",21,ink,"start")+text(542,y-10,v.toLocaleString("en-US")+" bits",21,c,"end",700);
+  s+=rect(14,y,528,24,"#e6e7de")+rect(14,y,528*v/Math.max(lo,hi),24,c)
+ });
+ return s
+}
+function price(){
+ const r=+$("tr").value,h=+$("height").value,{P,C}=capacity(r,h);
+ $("num").textContent=h;
+ $("cost").innerHTML=svg(186,"Parent bit widths at peak three and peak two",widths(r,h));
+ $("total").textContent=P.toLocaleString("en-US");
+ $("counts").textContent="At exactly "+(2*h)+" fresh leaves, each specified root has "+C[h].toLocaleString("en-US")+" different trees. The dense packet also admits fresh inputs and a blank."
+}
+$("tr").oninput=price;$("height").oninput=price;price();
+const tree=[[[[[61,4],[62,61]],[62,61]],[62,61]],[61,4]];
+const flatten=(t,h=5)=>{if(!Array.isArray(t))return [t,...list(2**h-1).fill(0)];let a=flatten(t[0],h-1),b=flatten(t[1],h-1);return a.flatMap((v,i)=>[v,b[i]])};
+let stack=[];
+function drawTree(){
+ let t=stack.reduce((a,k)=>a[k],tree),v=flatten(t),root=v.reduce((a,b)=>a^b),leaf=!Array.isArray(t);
+ $("branch").textContent=(leaf?"Fresh ":"Mark ")+root+" · "+(stack.map(x=>x?"R":"L").join("")||"Root")+" · "+v.filter(Boolean).length+" leaves";
+ $("left").disabled=$("right").disabled=leaf;$("up").disabled=$("top").disabled=!stack.length;
+ let s="";
+ v.forEach((x,i)=>{
+  let a=4+i%8*68,b=Math.floor(i/8)*65+3,c=i%2?purple:sea;
+  s+=rect(a,b,61,58,x?c:"#eceee8")+text(a+30,b+18,i,16,x?"#e2efef":grey)+text(a+30,b+46,x||"·",23,x?"white":grey,"middle",650)
+ });
+ $("slots").innerHTML=svg(266,"Physical slots with addresses and leaf values",s)
+}
+$("left").onclick=()=>{stack.push(0);drawTree()};$("right").onclick=()=>{stack.push(1);drawTree()};
+$("top").onclick=()=>{stack=[];drawTree()};$("up").onclick=()=>{stack.pop();drawTree()};drawTree();
+const extra=[[4,8],[4,9],[5,8]];
+function star(mask,typed){
+ const laws=[0,4,8,12], names=["Shift","4 + 8","4 + 9","5 + 8","Fits"],pos=[43,151,265,379,498];
+ let s=names.map((n,i)=>text(pos[i],24,n,19,i>0&&i<4&&mask>>(i-1)&1?rust:grey)).join(""),count=0;
+ const alive=[];
+ laws.forEach((v,j)=>{
+  const chart=x=>Q(x)^((1-B(3,x))&B(v,x));
+  const u=extra.map(([a,b])=>!B(a^(B(v,a)?3:0),b^(B(v,b)?3:0))?"Silent":chart(a)||chart(b)?"Hit":"Fresh hit");
+  let ok=u.every((x,i)=>!(mask>>i&1)||x==="Fresh hit"||(!typed&&x==="Hit"));if(ok){count++;alive.push(v)}
+  let y=55+j*47;
+  s+=rect(1,y-21,549,41,ok?pale:"#f0eeea")+text(pos[0],y+7,v,20,ink)+text(pos[4],y+7,ok?"Yes":"No",19,ok?sea:rust);
+  u.forEach((x,i)=>s+=text(pos[1+i],y+6,x,18,mask>>i&1?ink:grey))
+ });
+ return {s,alive,count}
+}
+function showStar(){
+ let mask=0;each("[data-pair]",b=>{if(b.getAttribute("aria-pressed")==="true")mask|=1<<+b.dataset.pair});
+ const typed=$("typed").checked,m=star(mask,typed);
+ $("star").innerHTML=svg(226,"Four alternative tables after the three receipts making 3",m.s);
+ $("answer").textContent=m.count+" compatible law"+(m.count===1?"":"s");
+ note("explain",m.count===1?"The table and its partition are determined. No other call is required for this inference.":!typed?"A bare hit can come from mixed or marked inputs. The three original pairs still have authenticated roles.":"All four charts agree at the original three pairs. Each additional genuine fresh hit constrains the silent side of 3.",m.count!==1)
+}
+each("[data-pair]",b=>b.onclick=()=>{flag(b,b.getAttribute("aria-pressed")!=="true");showStar()});
+$("typed").onchange=showStar;showStar();
+</script></body></html>
