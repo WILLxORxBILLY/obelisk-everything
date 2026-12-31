@@ -1,0 +1,79 @@
+Python 3.12.14
+Matplotlib 3.10.8 numpy 2.3.5
+g++ (Debian 14.2.0-19) 14.2.0
+v24.22.3
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Pinned packet checks reproduced
+Rank 3 admissible links 1
+Rank 4 admissible links 2
+Rank 5 admissible links 5
+Rank 6 admissible links 22
+Rank 7 admissible links 97
+Rank 8 admissible links 674
+Rank 9 admissible links 6785
+6 12 3 255 28
+7 16 5 252 622640
+8 19 9 82600 34914424
+9 24 12 60480 7138935008
+'Reuse.Bank.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.Bank.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnPath.same' depends on axioms: [propext, Quot.sound]
+'ReturnPath.falseCalibration' depends on axioms: [propext, Quot.sound]
+'ReturnPath.basis' depends on axioms: [propext, Quot.sound]
+'ReturnPath.witness' depends on axioms: [propext, Quot.sound]
+'ReturnPath.weights' depends on axioms: [propext, Quot.sound]
+'ReturnPath.total' depends on axioms: [propext, Quot.sound]
+'ReturnPath.entry' does not depend on any axioms
+'ReturnPath.visible' depends on axioms: [propext]
+'ReturnPath.consistent' does not depend on any axioms
+'ReturnPath.triangle' does not depend on any axioms
+'Omission.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank six positive bank 36 odd frames 2 same closure [0, 75] defect-span rank 1
+Additional whole tests, any positive launch (7, 11) physical inputs (56, 4)
+Positive scalar residual panels [(1, 2, 16), (45, 1, 27)] distinct nonzero masks 30 max caught 12
+3 1 1 0 0 0 1 example []
+4 2 2 0 0 0 1 example []
+5 6 6 0 0 0 1 example []
+6 52 32 10 10 3 255 example [(0, 3), (0, 4), (0, 5)]
+7 498 288 70 70 5 252 example [(0, 5), (0, 6), (3, 4), (3, 5), (4, 6)]
+8 15920 4608 616 280 9 82600 example [(0, 4), (0, 5), (0, 6), (0, 7), (2, 4), (2, 5), (3, 4), (3, 6), (5, 6)]
+9 533592 130560 42028 840 12 60480 example [(0, 6), (0, 7), (0, 8), (2, 3), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (4, 8), (5, 7), (5, 8)]
+6 arbitrary selectors [7, 11] smaller K33-cover candidates rejected by full forms [0]
+7 arbitrary selectors [3, 13, 22] smaller K33-cover candidates rejected by full forms [0, 0]
+8 arbitrary selectors [7, 56, 75, 89] smaller K33-cover candidates rejected by full forms [0, 0, 3]
+9 arbitrary selectors [7, 25, 97, 385, 170] smaller K33-cover candidates rejected by full forms [0, 0, 0, 94]
+6 odd 2 positive closure 2 pinned [0, 75] spans 10 5 1 1
+Spurious after charge 2 pair-optimal {'first': [(0, 4)], 'size': 1, 'count': 5} selector-optimal {'first': [12], 'size': 1, 'count': 13}
+8 odd 192 positive closure 176 pinned [0, 32803] spans 35 28 28 28
+Spurious after charge 592 pair-optimal {'first': [(0, 1), (2, 5), (3, 4), (6, 7)], 'size': 4, 'count': 45} selector-optimal {'first': [3, 69, 105], 'size': 3, 'count': 14632}
+Return certificates 6 eligible selectors 10 (known unit / unknown routing) x (any / positive) [(1, 28), (1, 10), (3, 182), (4, 51)]
+No unit (1, 2, 4, 8) launch pairs [[32, 47], [16, 31], [8, 7], [52, 59]]
+Return certificates 8 eligible selectors 28 (known unit / unknown routing) x (any / positive) [(1, 3), (2, 186), (3, 475), (3, 56)]
+No unit (3, 68, 71) launch pairs [[63, 192], [221, 34], [226, 29]]
+6 axes unit columns [1, 2, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [0, 0, 0, 0]
+6 rival unit columns [1, 2, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [0, 0, 0, 0]
+6 split unit columns [14, 13, 11, 7, 16, 32] diagonal/reuse/complement/swap failures [32, 28, 32, 28]
+6 swap unit columns [2, 1, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [32, 16, 32, 16]
+6 mixed unit columns [1, 2, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [0, 0, 56, 40]
+6 extra unit columns [5, 2, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [16, 16, 32, 16]
+6 absent unit columns [0, 2, 4, 8, 16, 32] diagonal/reuse/complement/swap failures [32, 0, 0, 0]
+8 axes unit columns [1, 2, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [0, 0, 0, 0]
+8 rival unit columns [1, 2, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [0, 0, 0, 0]
+8 split unit columns [14, 13, 11, 7, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [128, 112, 128, 112]
+8 swap unit columns [2, 1, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [128, 64, 128, 64]
+8 mixed unit columns [1, 2, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [0, 0, 224, 160]
+8 extra unit columns [5, 2, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [64, 64, 128, 64]
+8 absent unit columns [0, 2, 4, 8, 16, 32, 64, 128] diagonal/reuse/complement/swap failures [128, 0, 0, 0]
+Tables, plots and HTML match
+Six 84 judgments 2268 checked read positions 521602 bytes
+Eight 112 judgments 3584 checked read positions 811222 bytes
+Cubic 66 judgments 198 checked read positions 114110 bytes
+Cubic residuals [((0, 0), 2), ((0, 1), 12), ((1, 0), 8)] after charge 656,800 1 1
+Nonreciprocal omissions cube []
+Nonreciprocal omissions dense []
+Nonreciprocal omissions split [0, 1, 2, 3, 4, 5]
+Omit 0 judgments 3456 checked read positions 49053 bytes
+Shadow 12 judgments 5 checked read positions 1132 bytes
+Chromium 156.0.8078.79 Playwright 1.62.0
+Offline UI. 52 products × 64 selectors, 4 panel deletions, 2 banks × 7 wirings and a copy. Light/dark at 320/390/755/1180.
+Replay complete

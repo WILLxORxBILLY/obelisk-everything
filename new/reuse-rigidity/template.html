@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reuse rigidity · Obelisk</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4ed;--fg:#15333d;--soft:#4e666b;--green:#006c5c;--orange:#ae4219;--line:#bfcec9;--tile:#fffefa;--pale:#d9eee6;--fire:#ffe6cf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2229;--fg:#ecf6f3;--soft:#b9cecc;--green:#83e4c1;--orange:#ffb086;--line:#456069;--tile:#162e38;--pale:#204d45;--fire:#613726}}
+*{box-sizing:border-box}body{margin:auto;padding:24px 4vw 54px;max-width:1270px;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui,sans-serif}
+header,.tool,.spread,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}a{color:var(--green)}h1,h2,p{margin:0}h1{font:clamp(31px,4vw,53px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:24px 0 8px}
+h2{font:27px/1.2 Georgia,serif;margin-bottom:9px}h3{margin:0 0 8px}p{max-width:85ch}small,.sub{color:var(--soft)}
+.tag,.num,.word{font:bold 13px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}.tag.b,.b .tag,.b .num{color:var(--orange)}
+button,select{min-height:41px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:7px;background:var(--tile);color:inherit;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}nav{margin:23px 0 17px}nav button{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+article,.panel{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--tile);min-width:0;overflow-wrap:anywhere}article{border-top:4px solid var(--green)}article.b{border-top-color:var(--orange)}.num{font-size:30px;letter-spacing:-.04em}.word{font-size:18px}
+svg{display:block;max-width:100%;width:100%;touch-action:auto;cursor:default;user-select:none}svg:active{cursor:grabbing}svg text{fill:var(--fg);font:600 15px ui-monospace,monospace;text-anchor:middle;dominant-baseline:central}
+.stat{padding-top:9px;border-top:1px solid var(--line)}.explain{background:var(--pale);padding:16px 22px;border-radius:12px;margin:14px 0}.tool{margin:13px 0}input{accent-color:var(--green);max-width:100%;cursor:pointer}input[type=range]{width:min(390px,80vw)}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;text-align:center}th,td{padding:6px 2px;border-bottom:1px solid var(--line)}td.on{background:var(--fire);font-weight:800}th{font-weight:600}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:22px}#steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#steps button{padding:3px}#steps .past{background:var(--pale)}.bars{display:flex;flex-wrap:wrap;margin:14px 0;gap:5px}.bars span{font:14px monospace;background:var(--pale);padding:8px;border-radius:5px}.bars .warn{background:var(--fire)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}article,.panel{padding:15px}body{padding-top:13px}#steps{grid-template-columns:repeat(4,1fr)}button,select{padding:6px 9px}.tag{font-size:12px}}
+
+.tests{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:15px 0}.tests button,.pairs button{font:600 14px ui-monospace,monospace;padding:0;min-height:36px;min-width:0;border:none;background:var(--pale);color:var(--green)}
+.tests .bad{color:var(--orange);background:var(--fire)}.tests button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--fg)}
+.pairs{display:grid;gap:5px;grid-template-columns:repeat(6,1fr);margin:13px 0}.pairs button{background:var(--bg);color:var(--soft)}.pairs button[aria-pressed=true]{color:var(--tile);background:var(--green)}
+select{max-width:100%}svg{max-height:365px}svg:active{cursor:default}.deck{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.box{background:var(--bg);padding:11px;border-radius:7px}.em{color:var(--orange)}.meter{height:14px;background:var(--green);margin:5px 0 11px}.range{display:grid;grid-template-columns:75px minmax(0,1fr) 40px;margin:13px 0}.range input{width:100%}p+p{margin-top:12px}button{overflow-wrap:anywhere}nav button{flex:auto}.sub{font-size:15px}
+@media(max-width:500px){.tests,.pairs{gap:3px}.tests button{font-size:12px}.pairs button{font-size:12px}nav{display:grid;grid-template-columns:1fr 1fr}article,.panel{padding:12px}body{font-size:15px}}
+</style>
+<header><span class="tag">Obelisk &nbsp; / &nbsp; Reuse rigidity</span><span class="sub">Finite proof atlas &nbsp; · &nbsp; Offline</span></header>
+<h1>Can the same comparison be used twice?</h1>
+<p class="sub">Test a candidate product, inspect the return wires and find the smallest panel that rules out a false frame.</p>
+<nav aria-label="Experiments"><button data-tab="defect">01 &nbsp; Products</button><button data-tab="routes">02 &nbsp; Return path</button><button data-tab="panels">03 &nbsp; Test panels</button><button data-tab="law">04 &nbsp; Charge</button></nav>
+<section id="defect">
+<div class="tool"><label>Rank-six candidate <select id="code"></select></label><button id="next">Next false product</button><button id="real">Compare a true frame</button></div>
+<div class="grid"><article class="b"><div class="spread"><span class="tag">Failed pairs</span><b id="edges"></b></div><svg viewBox="0 0 440 295" id="graph" role="img" aria-label="Graph of failed pair tests"></svg><p id="status"></p></article>
+<article><div class="spread"><span class="tag">All selectors</span><b id="rate"></b></div><div class="tests" id="tests"></div><small>Select a direction to inspect. Green passes, orange fails. Each number is a binary mask written in decimal.</small></article></div>
+<div class="panel"><div class="spread"><h2 id="dir"></h2><span id="rank" class="word"></span></div>
+<div class="tool"><label>Input <select id="y"></select></label><label>Reader <select id="z"></select></label><button id="show">Find a witness</button></div>
+<div class="tool" id="presets"><small>Positive probes</small></div><p class="explain" id="sample" aria-live="polite"></p>
+<small>Input and reader are aggregate coordinates. Presets convert the physical profile triples using the six-site comparison matrix. A zero scalar may miss a nonzero whole residual.</small></div>
+</section>
+<section id="routes" hidden>
+<div class="tool"><select id="size" aria-label="Bank"><option value="six">6 sites</option><option value="eight">8 sites</option></select>
+<select id="mode" aria-label="Return wiring"><option value="mixed">Compensated split</option><option value="axes">Matched axes</option><option value="rival">Matched rival</option><option value="split">Uncompensated split</option><option value="swap">Swapped pair</option><option value="extra">Hidden extra wire</option><option value="absent">Missing wire</option><option value="clone">Equal-valued copy</option></select><button id="reset">Use witness</button></div>
+<div class="grid"><article class="b"><div class="spread"><span class="tag">Forward profile</span><span class="tag">Return profile</span></div>
+<svg viewBox="0 0 420 360" id="wires" role="img" aria-label="Routing between actual profile lists"></svg><small>Highlighted wires carry an active forward coefficient for these inputs. Outlined return circles pass it after XOR and local comparison.</small></article>
+<article><span class="tag">Experiment</span>
+<label class="range">Selector <input type="range" id="selector" min="0" value="3"><b id="sv"></b></label>
+<label class="range">Input <input type="range" id="input" min="0" value="1"><b id="iv"></b></label>
+<div class="deck" id="values"></div><p id="explain" aria-live="polite"></p><p class="sub" id="summary"></p></article></div>
+<div class="panel"><h3>Certify without a supplied unit transfer</h3><p>For each positive selector pair, add the two returns and compare to the identity on every input. Choose a button to load that selector and a failing input if one exists.</p>
+<div id="challenge" class="tool"></div><p class="sub" id="verdict"></p></div>
+<p class="explain">The complement residual adds the returns at the chosen selector, its bitwise complement and the all-ones selector. A successful profile test leaves the recipient’s physical identity open.</p>
+</section>
+<section id="panels" hidden>
+<div class="tool"><label>Reference rank <select id="n"></select></label><button id="optimal">Optimal pair panel</button><button id="clear">Clear</button></div>
+<div class="grid"><article><div class="spread"><span class="tag">Select extra pairs</span><b id="chosen"></b></div><div id="pairs" class="pairs"></div><p id="cover"></p></article>
+<article class="b"><span class="tag" id="wtitle"></span><svg viewBox="0 0 450 315" id="missing" role="img" aria-label="Six-site obstruction or completed panel"></svg><p class="sub" id="note"></p></article></div>
+<div class="panel" id="limits"></div></section>
+<section id="law" hidden>
+<h2>Which frames can the native bank actually generate?</h2><p>Test charge on the frame orbit, then require the same closure by positive productions. Projection and charge can both pass on spurious candidates.</p>
+<div class="grid" id="banks"></div><button id="survivor">Inspect charge survivor 656</button>
+<p class="explain">The contraction is a vector of linear conditions on the defect. Computing it has its own acquisition cost. The smaller panel counts here assume it has already been checked.</p>
+</section>
+<footer class="sub">All computations run locally. Geometry is schematic. &nbsp; <a href="README.md">Research notes</a></footer>
+<script>
+const D=@@DATA@@,e=k=>document.getElementById(k),num=k=>+e(k).value,arr=n=>Array.from({length:n},(_,j)=>j),all=(q,f)=>document.querySelectorAll(q).forEach(f)
+const dot=(a,b)=>{let c=a&b;c^=c>>4;c^=c>>2;c^=c>>1;return c&1},add=a=>a.reduce((u,v)=>u^v,0),mv=(cols,x)=>add(cols.map((v,i)=>x>>i&1?v:0)),trials=D.six.trials,odd=trials.filter(t=>t.fail)
+function tab(id){all('section',s=>s.hidden=s.id!==id);all('nav button',b=>b.setAttribute('aria-pressed',id===b.dataset.tab))}
+all('nav button',b=>b.onclick=()=>tab(b.dataset.tab));tab('defect')
+const line=(a,b,on)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(on?'var(--orange)':'var(--line)')+'" stroke-width="'+(on?2.6:1.6)+'"/>'
+function node(p,s,on=false){return '<g transform="translate('+p.join(' ')+')"><circle r="19" fill="'+(on?'var(--fire)':'var(--pale)')+'" stroke="'+(on?'var(--orange)':'var(--green)')+'" stroke-width="2"/><text y="1">'+s+'</text></g>'}
+const pairList=n=>arr(n).flatMap(i=>arr(n).slice(i+1).map(j=>[i,j]))
+const active=()=>trials.find(t=>t.code===num('code'))
+let sel=3
+for(let t of trials)e('code').add(new Option(t.code+' · '+(t.fail?'false':t.positive?'positive frame':'abstract frame'),t.code))
+for(let k of ['y','z'])for(let j=0;j<64;j++)e(k).add(new Option(j,j))
+function compute(x,y){return mv(active().ops.map(m=>mv(m,x)),y)}
+function inspect(){
+ let y=num('y'),z=num('z'),a=compute(sel,y),b=compute(sel,a)
+ e('sample').textContent='First '+a+'   ·   Repeat '+b+'   ·   Difference '+(a^b)+'   ·   Scalar '+dot(z,a^b)
+ e('dir').textContent='Selector '+sel
+ e('rank').textContent=active().bad.includes(sel)?'Fails · rank 2':'Passes · rank 0'
+ all('#tests button',(t,i)=>t.setAttribute('aria-pressed',i===sel))
+}
+function witness(){
+ for(let i=1;i<64;i++){
+  let a=compute(sel,i),d=a^compute(sel,a)
+  if(d){e('y').value=i;e('z').value=d&-d;break}
+ }
+ inspect()
+}
+function show(code){
+ e('code').value=code;let t=active(),test=e('tests');test.replaceChildren()
+ let E=pairList(6).filter((v,i)=>t.fail>>i&1),left=arr(6).filter(x=>!E.some(([i,j])=>i===0&&j===x)),right=arr(6).filter(x=>!left.includes(x))
+ if(!E.length){left=[0,1,2];right=[3,4,5]}
+ let P=[];[left,right].forEach((a,i)=>a.forEach((x,j)=>P[x]=[70+300*i,43+j*102]))
+ e('graph').innerHTML=E.map(([a,b])=>line(P[a],P[b],true)).join('')+P.map((p,j)=>node(p,'e'+j)).join('')
+ e('edges').textContent=E.length+' of 15';e('rate').textContent=t.bad.length+' of 64 fail'
+ e('status').textContent=t.frame?'Atoms   '+t.frame.join(', ')+(t.positive?'. Same positive closure.':'. Fails charge in this bank.'):'Passes all six basis tests. '+(D.charge[0].false.includes(code)?'Also passes charge.':'Fails charge.')+' No elementary frame represents the product.'
+ for(let j=0;j<64;j++){
+  let b=document.createElement('button');b.className=t.bad.includes(j)?'bad':'';b.textContent=j;b.title=b.className?'Fails':'Passes'
+  b.onclick=()=>{sel=j;witness()};test.append(b)
+ }
+ sel=t.bad[0]??3;witness()
+}
+e('next').onclick=()=>show(odd[(odd.indexOf(active())+1)%odd.length].code)
+e('real').onclick=()=>show(active().code===0?75:0);e('code').onchange=()=>show(num('code'))
+e('z').onchange=e('y').onchange=inspect;e('show').onclick=witness
+for(let p of [...D.six.positive,[18,1,39]]){
+ let b=document.createElement('button');b.textContent=p.join(' · ');b.onclick=()=>{let a=p.map(v=>mv(D.six.rows,v));sel=a[0];e('y').value=a[1];e('z').value=a[2];inspect()};e('presets').append(b)
+}
+show(7)
+function route(){
+ let d=D.routing[e('size').value],n=d.rows.length,o=(1<<n)-1,mode=e('mode').value
+ for(let k of ['selector','input'])e(k).max=o
+ let x=num('selector'),y=num('input');e('sv').textContent=x;e('iv').textContent=y
+ let I=arr(n).map(i=>1<<i),H=I.map(v=>dot(v,15)?v^15:v),F=mode==='rival'?H:I,G=['mixed','split','rival'].includes(mode)?H:I
+ let Dm=mode==='mixed'?H:mode==='swap'?[2,1,...I.slice(2)]:mode==='extra'?[1,2,5,...I.slice(3)]:mode==='absent'?[0,...I.slice(1)]:I
+ function output(x,y){
+  let m=add(F.map((v,i)=>I[i]*dot(v,x)*dot(v,y)))
+  let g=G.map((v,j)=>v*dot(Dm[j],m)*dot(v,x))
+  return {m,g,t:add(g)}
+ }
+ let f=output(x,y),a=f.t,b=output(x,a).t,w=output(o,y).t,z=a^w^output(x^o,y).t
+ let p=(i,j)=>[58+i*304,28+304*j/(n-1)],s=''
+ Dm.forEach((m,j)=>I.forEach((v,i)=>{if(m&v)s+=line(p(0,i),p(1,j),!!(f.m&v))}))
+ e('wires').innerHTML=s+F.map((v,i)=>node(p(0,i),v,!!(f.m&I[i]))+node(p(1,i),G[i],!!f.g[i])).join('')
+ e('values').innerHTML=['Unit','First','Repeat','Complement residual'].map((v,i)=>'<div class="box"><small>'+v+'</small><div class="num">'+[w,a,b,z][i]+'</div></div>').join('')
+ e('explain').textContent=mode==='clone'?'Every value matches the axes. The physical return was moved to an equal copy.':z?'The complement test detects cross-profile wiring.':w!==y?'The unit test detects a change.':'These particular readings agree. Check the full set of selectors below.'
+ let t=d.modes.find(v=>v.mode===(mode==='clone'?'axes':mode))
+ e('summary').textContent='Of '+(o+1)+' selectors, '+t.errors[0]+' fail diagonal, '+t.errors[1]+' fail reuse and '+t.errors[2]+' fail complement checks.'
+ let c=D.coupling.find(v=>v.n===n),reject=0;e('challenge').replaceChildren()
+ c.selectors.forEach((s,j)=>{
+   const bad=I.find(t=>(output(s,t).t^output(o^s,t).t)!==t)
+   let b=document.createElement('button');b.textContent='Launch '+c.inputs[j].join(' / ')+(bad?' · Fail':' · Pass')
+   if(bad){b.className='em';reject++}
+   b.onclick=()=>{e('selector').value=s;e('input').value=bad||1;route()}
+   e('challenge').append(b)
+ })
+ e('verdict').textContent=(reject?'Cross-profile or missing transfer detected. ':'Profile matching passes. ')+ 'Current difference from identity   '+(z^w^y)+'. Actual recipient identity still needs a bound source.'
+ return [w,a,b,z]
+}
+for(let k of ['selector','input','mode','size'])e(k).oninput=route
+e('reset').onclick=()=>{e('selector').value=3;e('input').value=1;e('mode').value='mixed';route()};route()
+
+
+let edges=[],chosen=new Set()
+function cover(){
+ let n=num('n'),N=arr(n),A,B
+ let tested=(a,b)=>chosen.has([Math.min(a,b),Math.max(a,b)].join('-'))
+ outer:for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+  let L=[i,j,k],R=N.filter(v=>!L.includes(v)&&L.every(w=>!tested(v,w)))
+  if(R.length>=3){A=L;B=R.slice(0,3);break outer}
+ }
+ e('chosen').textContent=chosen.size+' of '+edges.length
+ all('#pairs button',(b,i)=>b.setAttribute('aria-pressed',chosen.has(edges[i].join('-'))))
+ e('cover').textContent=A?'A false product can still pass. Test any red crossing pair to remove this example.':'Every false product is excluded in the computed catalogue.'
+ e('wtitle').textContent=A?'Surviving obstruction':'Certificate complete'
+ let P=N.map(i=>[225+178*Math.cos(Math.PI*2*i/n),158+129*Math.sin(Math.PI*2*i/n)])
+ let L=edges.filter(([a,b])=>A?(A.includes(a)&&B.includes(b)||A.includes(b)&&B.includes(a)):tested(a,b))
+ e('missing').innerHTML=L.map(([a,b])=>line(P[a],P[b],!!A)).join('')+P.map((p,i)=>node(p,i,A&&A.includes(i))).join('')
+ e('note').textContent=A?'Two triples   {'+A+'} and {'+B+'}. No tested pair crosses between them.':'Gray lines show the tested pairs. This criterion has been verified through rank nine.'
+ return !A
+}
+function panel(){
+ let n=num('n'),c=D.panels.find(v=>v.n===n)
+ edges=pairList(n);chosen=new Set(c.panel.map(v=>v.join('-')));e('pairs').replaceChildren()
+ for(let a of edges){let b=document.createElement('button'),s=a.join('-');b.textContent=s;b.onclick=()=>{if(chosen.has(s))chosen.delete(s);else chosen.add(s);cover()};e('pairs').append(b)}
+ let f=D.directions[n].winner
+ e('limits').innerHTML='<h2>'+c.minimum+' pairs or '+f.length+' arbitrary selectors</h2><p>After basis checks, '+c.frames.toLocaleString('en')+' of '+c.forms.toLocaleString('en')+' products are true frames. There are '+c.count.toLocaleString('en')+' minimum labelled pair panels. An optimal arbitrary panel uses '+f.join(', ')+'.</p>'
+ cover()
+}
+for(let n of [6,7,8,9])e('n').add(new Option(n,n))
+e('n').value=8;e('n').onchange=e('optimal').onclick=panel;e('clear').onclick=()=>{chosen.clear();cover()};panel()
+e('banks').innerHTML=D.charge.map(c=>'<article><span class="tag">Rank '+c.n+'</span><h2>'+c.closed.length+' lawful frames</h2>'+['Unit defect span','Charge kernel','Positive closure span'].map((s,i)=>{let v=[c.ambient,c.kernel,c.legalSpan][i];return s+' · '+v+'<div class="meter" style="width:'+100*v/c.ambient+'%"></div>'}).join('')+'<p>'+c.odd.length+' frames pass charge. '+c.false.length+' false candidates pass both charge and axis reuse. After this screen, '+c.pairs.size+' pair test(s) suffice.</p></article>').join('')
+e('survivor').onclick=()=>{tab('defect');show(656);e('presets').lastChild.click()}
+</script></html>
