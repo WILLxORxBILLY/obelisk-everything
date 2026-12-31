@@ -3320,6 +3320,35 @@ The lists and all certificates are in `b16_open_local_m<m>.json`.
 - The local theory of sections 40–41 was what made this work: it cut the short lists to a few
   per cent before any expensive search.
 
+**Coverage of the hunt so far** (A' up to K, B within 12 of A's span; finished runs only; earlier
+complete windows covered K up to 7):
+
+| length | K | short lists | pass class laws | pass local sampler | B search |
+|---|---|---|---|---|---|
+| 26 | 8 | 651 | 65 | 4 | none in the window |
+| 26 | 9 | 1001 | 261 | 10 | none in the window |
+| 26 | 10 | 1512 | 240 | 4 | none in the window |
+| 26 | 11 | 2184 | 256 | 2 | none in the window |
+| 26 | 12 | 3108 | 686 | 23 | none in the window |
+| 26 | 13 | 4284 | 651 | 14 | none in the window |
+| 30 | 8 | 651 | 96 | 26 | none in the window |
+| 30 | 9 | 1001 | 322 | 45 | none in the window |
+| 33 | 8 | 651 | 65 | 21 | none in the window |
+| 33 | 9 | 1001 | 279 | 92 | none in the window |
+| 33 | 10 | 1512 | 240 | 80 | none in the window |
+| 34 | 8 | 651 | 346 | 188 | none in the window |
+| 34 | 9 | 1001 | 476 | 176 | none in the window |
+| 40 | 8 | 651 | 65 | 24 | partner found (at the 12th) |
+| 47 | 8 | 651 | 65 | 24 | partner found (at the 9th) |
+
+- The sampler filter is reliable. On short lists known to be locally solvable (section 41) it
+  passed in 5 runs out of 5 at every prime, for each of 26, 30, 33 and 34.
+- So the small counts for 26 (4 of 240 at K = 10) are real: at short lengths few small short lists
+  are locally solvable at all.
+- The heuristic count of partners, X^(m − 21), grows slowly for the open lengths (exponent 2 to 13,
+  against 19 and 26 for 40 and 47). This is consistent with their needing larger short lists than
+  this hunt reached. It is a reading, not a proof.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths
