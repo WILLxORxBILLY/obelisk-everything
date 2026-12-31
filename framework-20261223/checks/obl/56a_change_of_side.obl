@@ -1,0 +1,32 @@
+# Step 202. A row of nine items p1 to p9, neighbours other. The part is u = p5. A step adds a piece next to what is there.
+# Two pieces added one after the other: on the same side they touch, and are other; on changed sides what was there lies between them, and they are silent. (The Ellis session found this.)
+model Row {
+  port [p1, p2, p3, p4, p5, p6, p7, p8, p9]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+zero_ = other(p1, p1)
+read zero = zero_
+# left, then left: a turn by the first piece moves the second, so they are other
+z1 = other(turn(other(p3, p4), other(p1, p2)), other(p1, p2))
+read r1 = z1
+refute force(zero, 0, r1, 0)
+# left, then right: silent
+z2 = other(turn(other(p3, p4), p6), p6)
+read r2 = z2
+prove force(zero, 0, r2, 0)
+# right, then right: other
+z3 = other(turn(other(other(p6, p7), p8), p9), p9)
+read r3 = z3
+refute force(zero, 0, r3, 0)
+# right, then left: silent
+z4 = other(turn(other(other(p6, p7), p8), other(other(p2, p3), p4)), other(other(p2, p3), p4))
+read r4 = z4
+prove force(zero, 0, r4, 0)
+# left, then left, one item each: other
+z5 = other(turn(p4, p3), p3)
+read r5 = z5
+refute force(zero, 0, r5, 0)
+# left, then right, wide: silent
+z6 = other(turn(p4, other(other(other(p6, p7), p8), p9)), other(other(other(p6, p7), p8), p9))
+read r6 = z6
+prove force(zero, 0, r6, 0)
