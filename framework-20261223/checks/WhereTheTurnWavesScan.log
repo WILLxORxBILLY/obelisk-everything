@@ -1,0 +1,60 @@
+1, 2. nets where no neighbour sum is more than 2 times the wave; begin with 1 at one place
+  2 places | below 2: row (back after 6, greatest 1)
+  3 places | below 2: row (back after 8, greatest 1)
+            just 2: ring (not back in 400, greatest 134)
+  4 places | below 2: row (back after 10, greatest 1); row, a fork at one end (back after 12, greatest 2)
+            just 2: ring (not back in 400, greatest 201)
+  5 places | below 2: row (back after 12, greatest 1); row, a fork at one end (back after 16, greatest 2)
+            just 2: ring (not back in 400, greatest 81); row, a fork at each end (not back in 400, greatest 401)
+  6 places | below 2: row (back after 14, greatest 1); row, a fork at one end (back after 20, greatest 2); three arms 1 2 2 (back after 24, greatest 3)
+            just 2: ring (not back in 400, greatest 134); row, a fork at each end (not back in 400, greatest 267)
+  7 places | below 2: row (back after 16, greatest 1); row, a fork at one end (back after 24, greatest 2); three arms 1 2 3 (back after 36, greatest 4)
+            just 2: ring (not back in 400, greatest 58); row, a fork at each end (not back in 400, greatest 201); three arms 2 2 2 (not back in 400, greatest 301)
+  8 places | below 2: row (back after 18, greatest 1); row, a fork at one end (back after 28, greatest 2); three arms 1 2 4 (back after 60, greatest 6)
+            just 2: ring (not back in 400, greatest 101); row, a fork at each end (not back in 400, greatest 161); three arms 1 3 3 (not back in 400, greatest 267)
+  9 places | below 2: row (back after 20, greatest 1); row, a fork at one end (back after 32, greatest 2)
+            just 2: ring (not back in 400, greatest 45); row, a fork at each end (not back in 400, greatest 134); three arms 1 2 5 (not back in 400, greatest 241)
+ 10 places | below 2: row (back after 22, greatest 1); row, a fork at one end (back after 36, greatest 2)
+            just 2: ring (not back in 400, greatest 81); row, a fork at each end (not back in 400, greatest 115)
+ 11 places | below 2: row (back after 24, greatest 1); row, a fork at one end (back after 40, greatest 2)
+            just 2: ring (not back in 400, greatest 37); row, a fork at each end (not back in 400, greatest 101)
+3. more neighbours: greatest whole number after 10, 20, 30, 40 beats, from 1 at one place, on nets without end; and the factor for each beat, (n + root(n^2 - 4))/2
+  1 direction(s): ['1', '1', '1', '1'] | 1.000
+  2 direction(s): ['2.94e+04', '7.93e+09', '2.8e+15', '1.11e+21'] | 3.732
+  3 direction(s): ['8.19e+05', '1.37e+13'] | 5.828
+4. the row's turn along a direction picked by chance at each beat, square net 32 x 32, a bump 3 links wide, 24 beats
+  one pick for all: mean of 4000 runs less the act of run 43: 0.002, one run less it: 0.434 (root mean square); by chance alone the first would be 0.007
+  a pick for each place: mean of 4000 runs less the act of run 43: 0.080, one run less it: 5.172 (root mean square); by chance alone the first would be 0.082
+  one long run, one pick for all: grows by a factor of 1.9059 at each beat
+  one long run, a pick for each place: grows by a factor of 1.2906 at each beat
+5. the greatest speed of all waves, 1,000,000 drawn for each line, by the formula g sin(a)/sin(w) (the Maldacena session); bound g x root k
+  1 direction(s), g = 1.000: 1.00000 | bound 1.00000
+  1 direction(s), g = 0.800: 0.80000 | bound 0.80000
+  2 direction(s), g = 0.500: 0.70711 | bound 0.70711
+  2 direction(s), g = 0.400: 0.56568 | bound 0.56569
+  3 direction(s), g = 0.333: 0.57735 | bound 0.57735
+  3 direction(s), g = 0.267: 0.46187 | bound 0.46188
+6. run 43 on a square net, 0 and then 1 at one place: the last place above 1/1000 of the greatest, in links beyond t/root 2; what can be touched ends at t along a row
+  t = 50: along a row +3.6, along the slant -1.4
+  t = 100: along a row +4.3, along the slant -1.4
+  t = 200: along a row +5.6, along the slant -1.4
+  t = 400: along a row +8.2, along the slant -1.4
+7. the turn by odd and even on a square net, 0 and then 1 at one place: how many places are odd, how many of them beyond the round edge, the farthest in links
+  beat 51: 285, 88, 50
+  beat 101: 769, 228, 100
+  beat 201: 2705, 816, 200
+8. run 43 on a square net from 1 at one place, standing: the greatest amount, and the sum of the squares over two beats
+  beat 50: 0.0573, 1.000
+  beat 100: 0.0402, 1.000
+  beat 200: 0.0283, 1.000
+  beat 400: 0.0200, 1.000
+9. with a mass the greatest speed is not the same all round (the Maldacena session): square net, f = 2g, greatest speed along a row over that along the slant
+  f = 1.000: 1.0000 | along the slant 0.7071, bound 0.7071
+  f = 0.999: 0.9784 | along the slant 0.7064, bound 0.7064
+  f = 0.990: 0.9361 | along the slant 0.7000, bound 0.7000
+  f = 0.900: 0.8345 | along the slant 0.6364, bound 0.6364
+  f = 0.500: 0.7321 | along the slant 0.3536, bound 0.3536
+10. a direction picked at each beat: the factor by which the mean square of a wave grows at each beat (the greatest root of its 3 x 3 table)
+  wave (3.14, 0.00): 4.236
+  wave (1.57, 0.00): 1.839
+  wave (0.30, 0.00): 1.023
