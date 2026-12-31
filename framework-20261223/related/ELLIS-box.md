@@ -1,13 +1,14 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`78bde375…`). It was written at Billy's "idk, figure it out", in answer to the Ellis session's question "Shall I force which box comes out, the all-alike one or the straight one?" (as that session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_price_21.pl` (PRICE, to `eb4b2de7…`; it changes line 3's note from "against decision 4" to "decision 3 only"), `fix_waves_3.pl` (WAVES, to `3d029ca1…`), `fix_trace_5.pl` (TRACE, to `73c464c1…`), `fix_short_53.pl` (SHORT, to `3f242289…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`df010b17…`), after `checks/ellis/computed/fix_box_1.pl` (read first) was run here on `78bde375…`; the result matches. **Corrected the same day: the rival box has 6 waves, not 4, and a small lean whose parts add up to nothing makes one shape's lag jump.** It was written at Billy's "idk, figure it out", in answer to the Ellis session's question "Shall I force which box comes out, the all-alike one or the straight one?" (as that session reports). The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_price_21.pl` (PRICE, to `eb4b2de7…`; it changes line 3's note from "against decision 4" to "decision 3 only"), `fix_waves_3.pl` (WAVES, to `3d029ca1…`), `fix_trace_5.pl` (TRACE, to `73c464c1…`), `fix_short_53.pl` (SHORT, to `3f242289…`); each result matches.
 - Lean: `checks/EllisBox.lean` (the report's `Box.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`0aca54c7…`) and compiles (exit 0, no `sorry`, 4 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/sixtyseventh/` holds `U1_tick_is_told.obl`, `U2_all_alike.obl`, `U3_ends_told.obl` and their generator `gen_box.sh` (the report's `gen.sh`), which (read first, text only) writes them byte for byte. `obelisk-lang run` decides all 8, 4 and 16 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). They ran on the stand-in core.
 - Program: `checks/ellis/computed/box.lean`, sent as two lines, then lines 2 to 37 and 47 to 52 of `leaning.lean`, then the rest; rebuilt here from those parts (hash `bed536f9…` matches after the usual transport change of angle brackets), read first and compiled with `leanc -O3`. Rerun here: right angles, tick² −1/3: 4 waves in 100 of 100 ways; all alike at κ 0.28: 24 in 100 of 100; at κ 0.3333: 24 in only 5; greatest κ about 0.2858 (2/7 = 0.2857); the cut table of section 4 (right angles alike for both cuts; leaning boxes not); the paper's formula met to three or four places at κ 0.26 to 0.34; the sky means 1/46.2 and 1/60.2.
+- Program for the correction: `checks/ellis/computed/rival.lean` (`box.lean` up to its `def main`, then the text sent; rebuilt here, `29aed882…` matches). Rerun here: the rival box has 6 waves in 60 of 60 ways for tick² −0.10 to −0.25, 6 in 51 at −0.28, 6 in only 22 at −1/3; all six run up to tick² about −0.2566; with leans (s, −s, 0) the way 1, 2, 3 has lags 0.0636, 0.0642, 0.0643 at s = 0.02, 0.002, 0.0002, against about 0.0104 for leans that do not add up to nothing; turning a direction round changes a lag by about s/8 to s/2, except where the leans then add up to nothing (0.06 to 0.08).
 - Note from the framework session: section 3's reading, "a tick joins a place to itself, and nothing tells its two ends apart", is the same notion as the Lincoln session's round 37 (`back_again`): things that are the same to all are taken as one. So "a link counts the other way if nothing tells its ends apart" ties line 3 to that, which may be worth citing. Section 4's "only the straight box is free of a trace of the cut" is for five boxes and five ways, as the report says.
 
 # Which box comes out?
 
-Agent-written, Dec 31, 2026. Sixty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 31, 2026. Sixty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. Corrected the same day: sections 4, 5 and 7. My first count asked only if at least 4 waves run, and missed that the rival has 6. No Python. Nothing in the repository was changed.
 
 `WAVES.md` (66) left this open. The law takes boxes with right angles and boxes that lean. The numbers for short news hold only for right angles. And there was a tempting other box: with all four edges alike no edge has to be marked as the tick, and that mark went against decision 4.
 
@@ -57,11 +58,11 @@ So of the four edges of a straight box three join a place to another one, and th
 
 The two ends of a diagonal are silent to each other too, so there the comparison of the ends also reads 0. But a third place is other to the one end and silent to the other. That holds for all 16 diagonals of the cube. [.obl: U3] For a place and itself nothing does that.
 
-So line 3 can be said so: **a link counts the other way if nothing tells its two ends apart.** That is a link from a place to itself. The law reads it from the present state. That there is such a rule is still supplied. [Mine]
+So line 3 can be said so: **a link counts the other way if nothing tells its two ends apart.** That is a link from a place to itself. The law reads it from the present state. (That things which are the same to all count as one is a demand of Lincoln's round 37, `one` in `back_again`, `checks/lincoln/r37/Order.lean`. It is taken there, and not proved.) That there is such a rule is still supplied. [Mine]
 
 ## 4. Why no edge leans
 
-With the tick upright, the edges of space may still lean. Then there are 4 waves, and they run if the tick is short enough. The law has nothing against it. But:
+With the tick upright, the edges of space may still lean. For small leans there are 4 waves, and they run if the tick is short enough. The law has nothing against it. But:
 
 - **A link has no direction.** The comparison of p with q is that of q with p. So with six links at each place nothing tells y from y turned round. If turning a direction round makes no difference, no edge leans. [Lean: `turned_round`] A lean would be a number without a reason.
 - **The cut into cells would leave a trace.** To measure gaps a box must be cut, along x + y or along x − y. With six links at each place the register does not say which. In a straight box it does not matter: the lag is the same for both cuts, in all ways tried. In each leaning box that I tried it does matter: [Program]
@@ -75,13 +76,22 @@ With the tick upright, the edges of space may still lean. Then there are 4 waves
 
 **So the straight box is the one that needs nothing more:** no mark, no lean, no cut.
 
-## 5. The runner-up
+## 5. The runner-up, and why it is out too
 
-There is one rival. Give each place eight nearest neighbours in space and not six: four edges alike, x, y, z and one against all three. The tick is upright. There are 4 waves. The longest tick is again 1/√3 of a link, to three figures. None of 300 ways has news that outruns the long waves. And if all its links are links of the register, they also say how to cut it. [Program]
+There is one rival. Give each place eight nearest neighbours in space and not six: four edges alike, x, y, z and one against all three. The tick is upright. And if all its links are links of the register, they also say how to cut it.
 
-It has a fourth edge. Three directions need only three. By the grounding rule that is one too many. That is a thin reason, and I say so. If a reason for eight neighbours is ever found, this box is next.
+**It falls for the same two reasons as the all-alike box.** [Program: `rival.lean`]
 
-It would change little. The mean lag in the square of the speed is about 1/60, and 1/46 for the straight box in the same test. So the limit for a link would go from 16 to about 18 Planck lengths.
+| Tick² | Waves that run, 60 ways by chance |
+|---|---|
+| −0.10, −0.20, −0.25 | 6 in all 60 |
+| −0.28 | 6 in 51, 4 in the others |
+| **−1/3 (the tick of run 43)** | **6 in only 22,** 4 in the others |
+
+- **One wave too many.** Beside the two shapes there is a third wave, a fast one that never becomes slow. The start would have to give 6 numbers for each way and not 4.
+- **It does not fit run 43.** Above about −0.257 for the square of the tick the third wave runs away for some ways.
+
+(My first text said: "There are 4 waves. The longest tick is again 1/√3." I had only asked if at least 4 run. So I had struck this box for a thin reason, one edge too many. Now there are two good ones.) The third wave comes in when the three edges lean away from each other by somewhere between 0.05 and 0.1, at a tick² of −0.2.
 
 ## 6. What this changes
 
@@ -93,8 +103,9 @@ It would change little. The mean lag in the square of the speed is about 1/60, a
 
 ## 7. What is not shown
 
-- **Weight leans the boxes a little,** by about 2 × 10⁻⁶ near the sun. Then the cut leaves a trace, that small. Which cut it is, nothing says. So where space is not flat, the law on a net of cubes is not quite fixed. That is a gap.
-- That only the straight box is free of a trace of the cut. I tried five boxes and five ways, and proved nothing.
+- **Weight leans the boxes a little,** by about 2 × 10⁻⁶ near the sun. Then the cut leaves a trace in the lag, of about an eighth to a half of the lean, times k². That is far below anything seen. Which cut it is, nothing says. So where space is not flat, the law on a net of cubes is not quite fixed. That is a gap.
+- **And there is a jump.** If the three leans add up to nothing, as 0.001, −0.001 and 0, one of the two shapes gets another lag, up to several times the old one. It does so however small the lean is. For the way 1, 2, 3 it is 0.064 k² and not 0.010 k², at leans of 0.02 and of 0.0002 alike. [Program: `rival.lean`] The reason is the length that nothing holds (`WAVES.md`, section 4). A lean holds it, and the more the leans add up to, the better. Where they add up to nothing, it is as good as loose, and moves with the news. Long waves do not feel it, since it goes with k². And where space bends, this can only happen in thin layers, where the sum goes through nothing. [Mine] But it shows that the free length is a true fault of the straight box. What holds it there is not found.
+- That only the straight box is free of a trace of the cut. I tried five boxes and five ways, and proved nothing. Small leans of nine kinds left a trace too.
 - For the all-alike box I did not try another cut.
 - If the ten more waves could do any good. I only say that nothing asks for them.
 - What new places by pairs do to the boxes.
@@ -105,13 +116,13 @@ For Ellis the place where time differs from space is that it passes: "a tick is 
 
 ## 9. The next reduction
 
-The boxes are straight where the net is plain. New places go in by pairs. **So the question is still: what does short news do on an uneven net?**
+The straight box comes out, and it has a length at each place that nothing holds. A lean, however small, can make it matter. **So the question to force is: what holds the loose length?** After that comes the old one: what does short news do on an uneven net?
 
 ## 10. How it was checked
 
 - `Box.lean`: 4 theorems, Lean 4.15.0 with Mathlib. No gaps, only the standard axioms.
 - Three `.obl` files, 28 judgments, all satisfied. A planted false copy of each was rejected. They ran on the stand-in core.
-- `box.lean`: each mode runs in less than a minute. It gives again the lags of `leaning.lean`, and the formula of the paper.
+- `box.lean`: each mode runs in less than a minute. it gives again the lags of `leaning.lean`, and the formula of the paper.
 
 | File | Holds |
 |---|---|
@@ -120,4 +131,5 @@ The boxes are straight where the net is plain. New places go in by pairs. **So t
 | `U2_all_alike.obl` | In the all-alike box no edge is a tick |
 | `U3_ends_told.obl` | A third place tells the two ends of each diagonal apart |
 | `box.lean` | The count of waves, the two cuts, the longest tick, the lag over the sky, the formula |
+| `rival.lean` | The third wave of the rival, and the jump |
 | `gen.sh` | Writes U1, U2 and U3 |
