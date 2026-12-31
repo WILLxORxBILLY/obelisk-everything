@@ -1,0 +1,24 @@
+model Bridge {
+ port [t1,t2,t3,t5,t6,t7,t8]
+ compare = [[0,1,1,0,1,1,0],[1,0,1,1,0,1,0],[1,1,0,1,1,0,0],[0,1,1,0,1,1,1],[1,0,1,1,0,1,1],[1,1,0,1,1,0,1],[0,0,0,1,1,1,0]]
+}
+line ab = line(t2,t3)
+line bc = line(t3,t1)
+line ac = compose(ab,bc)
+prove compose(ab,bc)
+case first = [t3,turn(t1,t2),turn(t2,t3),t1]
+read saw = compare(t1,first)
+line ad = line(t2,t7)
+line dc = line(t7,t1)
+line otherac = compose(ad,dc)
+prove compose(ad,dc)
+refute compose(ab,dc)
+case junction = [t3,turn(t1,t2),t7,turn(t5,t2)]
+case answer = [turn(t1,t2),turn(t5,t6)]
+read reveal = compare(t8,junction)
+read agree = compare(t8,answer)
+case parent = [ac,otherac]
+read lost = compare(t8,parent)
+case mid = [t3,t7]
+read revealPair = compare(t8,mid)
+refute covers(lost,revealPair)

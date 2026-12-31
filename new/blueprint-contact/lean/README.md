@@ -16,3 +16,5 @@ The geometric multiplicities, common-partner instances, coordinate witnesses, an
 ## Lineage
 
 [sources.tsv](sources.tsv) records upstream input files by commit, path and SHA-256. Rails and Width adapt Report 11 with new contact, partner and context proofs. Typed uses the arithmetic lemmas from Report 11 and interleaving from Origin. Reader adapts Origin's lift and shift proofs to local explicit frame hypotheses. Cell uses Observer's cell with an Init import. These hashes identify the inputs before local edits.
+
+[Echo.lean](Echo.lean) adds ten checks for the six-turn response. Its bypass test keeps the original signal for comparison. It is an audit, not a required input or an installed fault detector.

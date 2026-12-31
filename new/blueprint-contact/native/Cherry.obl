@@ -1,0 +1,10 @@
+model Bridge {
+ port [t1,t2,t3]
+ compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+line ab = line(t2,t3)
+line bc = line(t3,t1)
+line ac = compose(ab,bc)
+prove compose(ab,bc)
+case first = [t3,turn(t1,t2),turn(t2,t3),t1]
+read saw = compare(t1,first)
