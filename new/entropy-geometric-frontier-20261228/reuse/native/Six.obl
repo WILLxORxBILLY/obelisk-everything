@@ -1,0 +1,68 @@
+# Two installed arithmetic fixtures. Source identity is an audit label.
+model Six {
+ port [p0,p1,p2,p3,p4,p5]
+ compare = [[0,0,1,0,0,1],[0,0,1,0,1,0],[1,1,0,1,0,0],[0,0,1,0,0,0],[0,1,0,0,0,0],[1,0,0,0,0,0]]
+}
+blank = other(p0,p0)
+u0 = other(p1,other(p2,p3))
+u1 = other(p0,other(p2,p3))
+u2 = other(p0,other(p1,p3))
+u3 = other(p0,other(p1,p2))
+aliase0 = other(p0,blank)
+aliase1 = other(p1,blank)
+aliase2 = other(p2,blank)
+aliase3 = other(p3,blank)
+aliase4 = other(p4,blank)
+aliase5 = other(p5,blank)
+passe0 = turn(p4,turn(p0,p5))
+passe1 = turn(p4,turn(p1,p5))
+passe2 = turn(p4,turn(p2,p5))
+passe3 = turn(p4,turn(p3,p5))
+passe4 = turn(p4,turn(p4,p5))
+passe5 = turn(p4,turn(p5,p5))
+livee = other(other(other(turn(p0,passe0),p5),other(other(turn(p1,passe1),p5),other(turn(p2,passe2),p5))),other(other(turn(p3,passe3),p5),other(other(turn(p4,passe4),p5),other(turn(p5,passe5),p5))))
+copye = other(other(other(turn(aliase0,passe0),p5),other(other(turn(aliase1,passe1),p5),other(turn(aliase2,passe2),p5))),other(other(turn(aliase3,passe3),p5),other(other(turn(aliase4,passe4),p5),other(turn(aliase5,passe5),p5))))
+crosse = other(other(other(turn(u0,passe0),p5),other(other(turn(u1,passe1),p5),other(turn(u2,passe2),p5))),other(other(turn(u3,passe3),p5),other(other(turn(p4,passe4),p5),other(turn(p5,passe5),p5))))
+undonee = other(other(other(turn(p0,turn(p4,turn(p0,turn(p0,passe0)))),p5),other(other(turn(p1,turn(p4,turn(p1,turn(p1,passe1)))),p5),other(turn(p2,turn(p4,turn(p2,turn(p2,passe2)))),p5))),other(other(turn(p3,turn(p4,turn(p3,turn(p3,passe3)))),p5),other(other(turn(p4,turn(p4,turn(p4,turn(p4,passe4)))),p5),other(turn(p5,turn(p4,turn(p5,turn(p5,passe5)))),p5))))
+jointe = other(other(other(turn(other(turn(p0,p4),p4),p5),p5),other(other(turn(other(turn(p1,p4),p4),p5),p5),other(turn(other(turn(p2,p4),p4),p5),p5))),other(other(turn(other(turn(p3,p4),p4),p5),p5),other(other(turn(other(turn(p4,p4),p4),p5),p5),other(turn(other(turn(p5,p4),p4),p5),p5))))
+aliasu0 = other(u0,blank)
+aliasu1 = other(u1,blank)
+aliasu2 = other(u2,blank)
+aliasu3 = other(u3,blank)
+aliasu4 = other(p4,blank)
+aliasu5 = other(p5,blank)
+passu0 = turn(p4,turn(u0,p5))
+passu1 = turn(p4,turn(u1,p5))
+passu2 = turn(p4,turn(u2,p5))
+passu3 = turn(p4,turn(u3,p5))
+passu4 = turn(p4,turn(p4,p5))
+passu5 = turn(p4,turn(p5,p5))
+liveu = other(other(other(turn(u0,passu0),p5),other(other(turn(u1,passu1),p5),other(turn(u2,passu2),p5))),other(other(turn(u3,passu3),p5),other(other(turn(p4,passu4),p5),other(turn(p5,passu5),p5))))
+copyu = other(other(other(turn(aliasu0,passu0),p5),other(other(turn(aliasu1,passu1),p5),other(turn(aliasu2,passu2),p5))),other(other(turn(aliasu3,passu3),p5),other(other(turn(aliasu4,passu4),p5),other(turn(aliasu5,passu5),p5))))
+crossu = other(other(other(turn(p0,passu0),p5),other(other(turn(p1,passu1),p5),other(turn(p2,passu2),p5))),other(other(turn(p3,passu3),p5),other(other(turn(p4,passu4),p5),other(turn(p5,passu5),p5))))
+undoneu = other(other(other(turn(u0,turn(p4,turn(u0,turn(u0,passu0)))),p5),other(other(turn(u1,turn(p4,turn(u1,turn(u1,passu1)))),p5),other(turn(u2,turn(p4,turn(u2,turn(u2,passu2)))),p5))),other(other(turn(u3,turn(p4,turn(u3,turn(u3,passu3)))),p5),other(other(turn(p4,turn(p4,turn(p4,turn(p4,passu4)))),p5),other(turn(p5,turn(p4,turn(p5,turn(p5,passu5)))),p5))))
+jointu = other(other(other(turn(other(turn(u0,p4),p4),p5),p5),other(other(turn(other(turn(u1,p4),p4),p5),p5),other(turn(other(turn(u2,p4),p4),p5),p5))),other(other(turn(other(turn(u3,p4),p4),p5),p5),other(other(turn(other(turn(p4,p4),p4),p5),p5),other(turn(other(turn(p5,p4),p4),p5),p5))))
+# Live, same-valued substitution, cross-frame, restored. Each in E,U order.
+case release = [livee,liveu,copye,copyu,crosse,crossu,undonee,undoneu]
+case ideal = [jointe,jointu,jointe,jointu,jointe,jointu,jointe,jointu]
+read result = compare(p0,release)
+read expected = compare(p0,ideal)
+read bank = [0,1,0,1,0,1,0,1]
+read genuine = [1,1,0,0,0,0,0,0]
+read direct = [1,1,1,1,0,0,0,0]
+read restored = [0,0,0,0,0,0,1,1]
+read crossed = [0,0,0,0,1,1,0,0]
+read mismatch = other(result,expected)
+read end0 = compare(p0,release)
+read end1 = compare(p1,release)
+read end2 = compare(p2,release)
+read end3 = compare(p3,release)
+read end4 = compare(p4,release)
+read end5 = compare(p5,release)
+prove force(bank,0,expected,0)
+prove force(bank,1,expected,1)
+prove force(direct,1,mismatch,0)
+prove force(restored,1,result,0)
+refute force(crossed,1,mismatch,0)
+refute covers(result,bank)
+refute covers([end0,end1,end2,end3,end4,end5,bank,expected,direct,restored,crossed],genuine)
