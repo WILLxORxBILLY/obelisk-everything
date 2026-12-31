@@ -763,6 +763,19 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 204.
 
 **Outcome.** Force for "two answers" and for "one rule", both at once. Supplied: something is other to something; the rule of a pair names no way, and nobody counts the ways; new to both.
 
+### Run AD. Is anything on the list to spare?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 208.
+
+**Collision.** Take the list of step 204 and strike out one clause. Does a world get in that should not?
+
+**Report.**
+1. *Every time.* One, two or three things are enough. [Lean: nine worlds in `NoneToSpare.lean`]
+2. *With all clauses in, just the right worlds are left:* those of F2 and the sum, with one way of being other in each part. And each of these meets the list. [Lean: `exactly`]
+3. *The start can not come from the rest.* A world where all is silent meets everything else.
+
+**Outcome.** The list is exact, and no clause of it can go. Other lists for the same worlds are possible.
+
 ---
 
 ## Where each earlier result stands

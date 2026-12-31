@@ -1454,7 +1454,7 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
     - No question has more than two ways in it, since a thing has two makers. So more than four change nothing.
     - *D1's {0, 1}* then need not be put in: it comes out, for each part that hangs together. Two parts that have nothing to do with each other may use two different ways. Nobody can tell, since the ways have no names and nothing in the one is other to anything in the other.
   - *What it says.* To allow more gives less. Who allows one way only has to say that some pair is other both ways. Who allows many, and does not count or name them, gets that for nothing, and gets one way in the end.
-  - *What is put in now.* (1) Something is other to something. (2) What two others make goes by the two alone, and names no way; how many ways there are is not said. (3) It is new to both. [Mine: the question, the reading "not counted", the proof. The like for one table, `Audit38.an_answer_never_given`, is the Lincoln session's. Not looked for in print]
+  - *What is put in now.* (1) Something is other to something. (2) What two others make goes by the two alone, and names no way; how many ways there are is not said. (3) It is new to both. (None of it can be left out: step 208.) [Mine: the question, the reading "not counted", the proof. The like for one table, `Audit38.an_answer_never_given`, is the Lincoln session's. Not looked for in print]
 - **206. With more directions each direction has a width of its own. A straight thing on a net of k directions is k things on a row at once. With two directions, read as the two ways of light, that is just the order of causal diamonds in one space and one time. From three on it is not the order of anything round.** (Title and reading corrected Dec 31 after review.) Billy, Dec 31: "Push and keep going". Step 182 finds three things missing for a time like nature's. Steps 186 and 202 deal with two of them on a row. The third is a round cone when there are more directions than one. What do straight things do there?
   - *Admissible.* The net of straight steps in k directions, supplied: places are k whole numbers, and an item joins two that are one link apart in one direction. A straight thing is a shortest walk. So it never goes back in any direction. Its meaning is its two ends, p and q. One slant is taken here, where it goes up in each direction in which it goes at all; the others are the same with an axis turned round.
   - *Forced: it has a width in each direction,* q₁ − p₁, q₂ − p₂, and so on (`goes_up`). All of them together are its size, one item for each link (`whole_width`).
@@ -1478,6 +1478,32 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
   - *Known before.* Causal diamonds as places of a new space are known in physics: J. de Boer, F. Haehl, M. Heller and R. Myers (2016), arXiv:1606.03307. That space is "2d-dimensional and has multiple time-like directions", with "signature (d,d)", and for d = 2 it is "a direct product of two copies of two-dimensional de Sitter space". [quoted by the Maldacena session, which read its section 2; d counts the time too] There the roundness comes from the symmetry of the theory. Here there is no such symmetry, and no measure: the match is one of order, for one and for two directions. That walks on a net have a diamond for a cone is plain. New here is only that this is what the parts of straight things do.
   - *Result.* Straight things have the order of intervals with one direction, and the order of causal diamonds in one space and one time with two. From three on the picture parts from nature: each direction stays by itself, and nothing turns one into another. All this is about straight things only; nearly all things turn back (step 210). [The match for two directions is the Maldacena session's.] [Mine: the question and the argument. The Lean and the runs are checked here. No `.obl`: the language has no word for part or for a count]
 
+- **208. The list of step 204 has nothing to spare. It leaves just the worlds of F2 and the sum, and each of its clauses is needed.** Billy, Dec 31: "keep going, forcibly answer the next open question". Steps 184 to 204 made the list shorter and shorter. Can it be made shorter still?
+  - *The list, taken apart.*
+    1. Something is other to something.
+    2. What two others make goes by the two alone: (a) what it is to others goes by a rule of this pair; (b) what others are to it, too; (c) neither rule names a way; (d) four ways or more are allowed.
+    3. It is new: (a) not nothing; (b) not the first maker again; (c) not the second again; (d) this is asked also of a thing with itself; (e) one way of being other is enough to make.
+  - *It says no more than it should.* With four ways allowed a world meets the clauses of 2 and 3 if and only if: nothing is other to itself; what a is to b, b is to a; a thing is other to all it is other to in one way; and for any two others there is a thing that is their sum (`exactly`). So whoever takes F2 and the sum has the list, and whoever has the list has them. [Lean, core: `checks/NoneToSpare.lean`]
+  - *Each clause is needed.* For each there is a world of one, two or three things that meets all the others, four ways allowed, and is not of that kind:
+
+    | Left out | The world that then gets in |
+    |---|---|
+    | 1 | all silent. Nothing is asked and nothing is made (`without_something`) |
+    | 2a | three things; some are other to themselves (`without_left`) |
+    | 2b | three things, one pair not the same both ways (`without_right`) |
+    | 2c | three things, three ways (`without_no_names`) |
+    | 2d | a row of three with both ways, with two allowed (`OwnWays.two_ways_only`); side by side, with three; paper, scissors, stone, with one (step 188) |
+    | 3a | two things, one other to itself; with itself it makes nothing (`without_not_nothing`) |
+    | 3b, 3c | two things, and what they make is one of them again (`without_not_first`, `without_not_second`). Nothing is ever made |
+    | 3d | one thing, other to itself (`without_itself`) |
+    | 3e | two things, the one other to the other and not back (`without_one_way`) |
+
+  - *Second road.* All worlds of one and two things, 630 in all, for the whole list and with each clause left out. [`checks/NoneToSpareScan.py`; `.obl`, nine worlds against the clauses of 2 (a, b, c) and 3: `checks/obl/63a_none_to_spare.obl`, 9 judgments]
+  - *What it does not say.*
+    - It does not say that there is no other list. Step 200, round 39 and round 40 have others, for two answers. They leave the same worlds (`Audit40.same_worlds`). What is shown is that from this one nothing can be struck out.
+    - 3b and 3c need each other only because "no maker is preferred" is not on the list. Whoever adds that can drop one of them. That is a trade, not a saving. [by hand]
+    - The clauses are cut as finely as I could. A finer cut may find something to spare.
+  - *Result.* The way down ends here for this list. What is left is the start (1), "by the two alone, without names or number" (2), and "new" (3). The first can not come from the others: a world that is all silent meets them. [Mine: the question, the cut, the proofs]
 - **210. Nearly all things turn back. For them one number stands for all directions, the size, and they spread alike all round. But they spread as a random walk does, and have no edge. So of three marks of light, one number, round, and a sharp edge, things have two at a time.** Billy, Dec 31: "Push and keep going". Steps 186, 202 and 206 are about straight things, and leave out all that turn back. How many are left out, and what do they do?
   - *Admissible.* The net of step 156, alike in every place, supplied. All things that are made of just s start items, each once, straight or not. Things whose two ends meet are silent to what would come next, and are left out, as in step 156.
   - *How many.* On a square net the straight ones are 58% of all things of size 3, one in 185 of size 11, and three in a hundred million of size 31. [computed: `checks/EvenlyAllRoundScan.py`]
