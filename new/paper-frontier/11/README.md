@@ -1,5 +1,7 @@
 # 11 · Paid acquisition
 
+[Illustrated report · 14 pages](Notes.pdf) · [Print source](print.py)
+
 [Contact proof](Contact.md) · [Scalar schedules](Frames.md) · [Minimax law](Paid.md) · [Joint optimum](Cuts.md) · [Storage](Storage.md) · [Offline lab](lab.html) · [Previous checkpoint](../10/README.md) · [Heads](heads.txt)
 
 **One retained bit can replace a second live answer at an exact, measurable price.** At the six-bin benchmark, 12 calibration bits leave a single useful odd query. With two protected stages, eight accepted calls, 16 diagnostic comparisons and 324 serial turn slots, the minimum for two-thirds joint success is **4,609,153 fresh copies**. The next smaller budget fails even with arbitrary quantum processing at the same cut dimension. Fixed 5+3 quotas at those slots need 5,177,486. Different address services, fault models and payment rules can have different prices.
@@ -24,3 +26,5 @@ The mathematical proofs are written derivations. No literature priority or physi
 1. A simultaneous calendar with no held copies can forbid useful feedback at a single age. The strict 44th-draw gain has a real scheduling premise. A compromised root, unrestricted stale data or a permanent outage defeats the service.
 2. At 13 and 14 calibration bits the large-sample adaptive optimum is bracketed. The exact repeated-setting optima and the 12-bit unrestricted crossing survive the audit. The product identity needs its prior condition. A two-vote counterexample shows why.
 3. The controlled carrier and the universal table class have different error exponents. The all-mass one-wall arithmetic and arbitrary two-wall equality remain open. Neither is required for the finite joint optimum.
+
+Full replay and independent tree reconstruction passed. The additional rational inequality module was rechecked directly against its log. The audit resolves 228 pinned links, 171 distinct heads and three archive anchors. Regenerate the reading edition with `python3 -I print.py Notes.pdf` using Pandoc, Inkscape, XeLaTeX, Liberation and DejaVu fonts. Its proof links use commit 554fbfe10.
