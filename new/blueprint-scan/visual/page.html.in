@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten calls in reverse · Obelisk 08</title>
+<style>
+:root{--cream:#f5f5ed;--ink:#183537;--muted:#496763;--green:#096956;--mint:#eaf6ed;--line:#cadad1;--red:#a94018;--apricot:#fce9d7;--paper:#fffefa;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,footer,.flex,nav,.brand,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.pair{justify-content:space-between}
+header,footer{padding:24px 0}
+header{border-bottom:1px solid var(--line)}
+footer,small,.note{font-size:14px;color:var(--muted)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.4px}
+.brand span{color:var(--muted);font:14px var(--mono);letter-spacing:0;margin-left:7px}
+nav{gap:20px;font-size:15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero,.two,.step{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:18px}
+.hero{align-items:center;gap:30px;padding:50px 0 40px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+section:first-of-type{border-top:1px solid var(--line)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(32px,4vw,52px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-1.5px;text-wrap:balance}
+h1{font-size:clamp(48px,6.8vw,84px);letter-spacing:-2.6px;margin:18px 0}
+h2{margin:10px 0 15px}
+h3{font-size:19px;line-height:1.3;margin:0 0 15px}
+p+p{margin-top:10px}
+.tag{font:700 13px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:875px;margin-bottom:22px}
+strong,code,output,.mono{font:600 15px/1.45 var(--mono);overflow-wrap:anywhere}
+code{font-weight:400}
+.card,.dark,.plate{padding:23px 25px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.plate{padding:5px;cursor:zoom-in}
+svg{display:block}
+figure svg,.plate svg{width:100%;height:auto}
+.dark{color:#fff;background:var(--ink);border-color:var(--ink)}
+.dark .tag,.dark .note,.dark .pair span{color:#b8dcd0}
+.dark strong{color:#a2ebc9}
+.dark .pair{border-color:#3a5758}
+.pair{padding:9px 0;border-bottom:1px solid var(--line);gap:5px}
+.pair:last-child{border-bottom:0}
+.pair span{color:var(--muted)}
+.gap{margin-top:16px}
+.tall{height:100%}
+.rowbuttons{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.rowbuttons button{font:600 16px var(--mono);padding:4px 0}
+button,select,input{font:600 15px/1.25 Arial,Helvetica,sans-serif;min-height:41px;max-width:100%;border:1px solid #adc3b9;border-radius:8px;background:white;padding:9px 12px;color:var(--ink)}
+label{font-size:14px;font-weight:600}
+button,select{cursor:pointer}
+button:disabled,input:disabled{opacity:.47;cursor:default}
+button:enabled:hover,select:hover{border-color:var(--green);background:var(--mint);color:var(--green)}
+button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true]:hover,button.primary:hover{color:white;background:#004c3d}
+:focus-visible{outline:3px solid #eb9827;outline-offset:3px}
+input[type=number]{font-family:var(--mono);font-weight:400}
+#ord{width:220px}
+#clock{width:78px}
+#actor{width:78px}
+#preset{max-width:min(100%,375px)}
+#status,#decoded{font-size:16px}
+#digits{display:grid;grid-template-columns:repeat(11,1fr);gap:7px}
+#digits div{display:flex;gap:2px}
+#digits i{height:22px;flex:1;border-radius:2px;background:#4b6766}
+#digits i.set{background:#a5edd0}
+#digitlabel{font:14px/1.5 var(--mono);display:grid;grid-template-columns:repeat(11,1fr);text-align:center;color:#d7f1e6;gap:7px}
+#value{font:400 clamp(27px,3.4vw,43px)/1.2 Georgia,serif;margin:8px 0 18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#note{padding:14px;margin-top:15px;font-size:15px}
+.callout{border-radius:10px;padding:15px 18px;background:var(--mint);color:#134d40}
+.warn{background:var(--apricot);color:#823419}
+.matrix{display:grid;grid-template-columns:repeat(6,minmax(0,26px)) 15px minmax(0,26px);gap:5px;align-items:center}
+.matrix i{background:#e6efeb;border-radius:4px;text-align:center;color:#44635d;font:600 14px/1.75 var(--mono)}
+.matrix i.on{background:var(--green);color:white}
+.matrix i.rhs{background:var(--red);color:white}
+.matrix small{font:12px var(--mono);text-align:center}
+#equations{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px}
+#survive{font-size:14px;overflow-wrap:anywhere}
+#bitTitle,.sourceTitle{text-transform:none}
+#path{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+#path button{padding:8px 0;font:600 17px var(--mono)}
+#path small{display:block;font:13px var(--mono);color:inherit;font-weight:400;margin-bottom:6px}
+#path button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#tree{display:flex;overflow:hidden;border-radius:6px;height:23px;margin:14px 0 7px}
+#tree i:first-child{background:#65b298}
+#tree i:last-child{background:#edab7d}
+#leftCount{color:var(--green)}
+#rightCount{color:var(--red)}
+#formula{font:400 clamp(23px,2.3vw,30px)/1.4 Georgia,serif;overflow-wrap:anywhere;margin:14px 0}
+.step{grid-template-columns:1.08fr .92fr;gap:14px}
+.scroll{overflow:auto;border-radius:8px;max-height:540px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 11px}
+#route td,#route th{padding:8px 6px}
+@media(min-width:941px) and (max-width:1120px){#route table{font-size:13px}#route td,#route th{padding:8px 4px}}
+td:first-child,th:first-child{text-align:left}
+th{position:sticky;top:0;background:#eaf0eb;color:var(--muted);z-index:1}
+tr.active td{background:var(--apricot);color:#763015}
+details{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+dialog{max-height:92vh;width:min(1040px,96%);padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+dialog::backdrop{background:#122c2cbf}
+#zoom{overflow:auto;max-height:74vh}
+#zoom svg{width:100%;min-width:640px}
+#boot{margin:8px 0 16px}
+@media(max-width:940px){
+.hero,.step,.two{grid-template-columns:1fr}
+.hero{padding:36px 0;gap:17px}
+section{padding:28px 0}
+figure{width:min(100%,645px);margin-inline:auto}
+}
+@media(max-width:620px){
+header,footer{padding:16px 0}
+nav{gap:12px;font-size:14px}
+.card,.dark{padding:16px}
+#path{grid-template-columns:repeat(6,1fr)}
+#digits,#digitlabel{gap:4px}
+#digits div{gap:1px}
+#digitlabel{font-size:11px}
+.rowbuttons{grid-template-columns:repeat(6,1fr)}
+#equations{grid-template-columns:1fr}
+.lead{font-size:17px}
+#preset{width:100%}
+}
+@media(max-width:355px){#digitlabel{font-size:10px;letter-spacing:-.5px}}
+@media print{header,footer,button,nav,dialog{display:none}.card,.dark,.plate{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><path d="m1 16 8-8 14 16 8-8-8-8L9 24Z" fill="none" stroke="#096956" stroke-width="2.8"/></svg>Obelisk <span>Blueprint / 08</span></div>
+  <nav><a href="#live">Register</a><a href="#route">Route</a><a href="#cost">Cost</a><a href="#source">Receipts</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="tag">The geometric scan</div>
+      <h1>Ten calls<br>in reverse.</h1>
+      <p class="lead">One effect can hide more than 16 trillion different orders. With the complete effect, a 44-bit index and the phase, a pair of circuits can recover every actor in turn.</p>
+      <a href="#live">Open the register ↓</a>
+    </div>
+    <figure class="plate">@@pipeline@@</figure>
+  </div>
+  <section id="live">
+    <div class="tag">01 / Live register</div>
+    <h2>Give the inverse a real input.</h2>
+    <p class="lead">Load a checkpoint from a native run or change its index. Pop reads only the current register and phase. Push also needs a supplied actor. Neither circuit receives a list of earlier calls.</p>
+    <div id="boot" class="callout" role="status">Loading the offline gate networks…</div>
+    <div class="two" id="controls" inert>
+      <div class="card">
+        <h3>Start from a native checkpoint</h3>
+        <div class="flex"><label for="preset">Example</label><select id="preset"></select></div>
+        <p class="note gap">Select a duration to reload that example.</p>
+        <div id="times" class="rowbuttons gap"></div>
+        <h3 class="gap">Try a different order</h3>
+        <div class="flex"><label for="ord">Index</label><input id="ord" type="number" min="0" max="17592186044415" step="1"><button id="set">Load</button></div>
+        <div class="flex gap"><button id="low">First</button><button id="high">Last</button><button id="reject">Try padding</button></div>
+        <h3 class="gap">Choose the next operation</h3>
+        <div class="flex"><button id="pop">Pop</button><button id="push">Push</button><label for="actor">Actor</label><input id="actor" type="number" min="0" max="63" step="1"></div>
+        <div class="flex gap"><button id="commit" class="primary">Apply</button><button id="all">Undo to root</button></div>
+        <div id="note" class="callout" aria-live="polite"></div>
+      </div>
+      <div class="dark tall">
+        <div class="tag">Current index</div>
+        <div id="value"></div>
+        <div id="digits" aria-hidden="true"></div><div id="digitlabel" aria-hidden="true"></div>
+        <p class="note gap">44 bits, highest first. A filled bar denotes one.</p>
+        <div class="pair gap"><span>Duration</span><strong id="duration"></strong></div>
+        <div class="pair"><span>Orders in this effect</span><strong id="count"></strong></div>
+        <div class="pair"><span>Required index bits here</span><strong id="required"></strong></div>
+        <div class="pair"><span>Surviving starts</span><strong id="starts"></strong></div>
+        <div class="pair"><span>Displacement</span><strong id="shift"></strong></div>
+        <div class="tag gap">Actors recovered by repeated pop</div>
+        <p id="decoded" class="mono gap"></p>
+        <p class="note gap">This diagnostic copy consumes a separate workspace. Recovered actors are displayed in chronological order.</p>
+      </div>
+    </div>
+    <div id="storage" class="card gap" inert>
+      <h3>Try the 63-bit storage port</h3>
+      <p>The Store circuit packs the equations and shift into a 19-bit key. The low 44 bits carry the index unchanged. A separate phase is required. Load unpacks the key, then the phase and ordinal are checked before restoring a register.</p>
+      <div class="pair"><span>Effect key</span><strong id="key"></strong></div>
+      <div class="pair"><span>Key and index packed together</span><strong id="packet"></strong></div>
+      <div class="flex gap">
+        <label for="wire">Decimal packet</label><input id="wire" inputmode="numeric" maxlength="19" size="20" class="mono">
+        <label for="clock">Duration</label><input type="number" id="clock" min="0" max="10" step="1">
+        <button id="restore">Restore packet</button><button id="badKey">Try unused key</button>
+      </div>
+      <p class="note gap" id="port" role="status"></p>
+    </div>
+    <div class="two gap">
+      <div class="card tall">
+        <h3>Effect equations</h3>
+        <div id="equations"><div id="rows" class="matrix"></div>
+          <div><p class="note">Each occupied row asks whether the starting point pairs with its six-bit normal to give the right-hand bit. Zero rows are unused.</p>
+          <p class="note gap">Columns run from low to high bit. Pair adjacent coordinates in the alternating form.</p></div>
+        </div>
+        <details><summary>Surviving starts and their images</summary><p id="survive" class="gap mono"></p></details>
+      </div>
+      <div class="card tall">
+        <h3>Next operation</h3>
+        <p id="status" class="callout"></p>
+        <div class="pair gap"><span>Phase input</span><strong id="phase"></strong></div>
+        <div class="pair"><span id="actorTitle">Recovered actor</span><strong id="call"></strong></div>
+        <div class="pair"><span>Resulting index</span><strong id="next"></strong></div>
+        <div class="pair"><span>Resulting duration</span><strong id="nextTime"></strong></div>
+        <p class="note gap">Inspect the <a href="#route">binary decisions ↓</a> for this operation before applying it. Only the validity bit is used on refusal.</p>
+      </div>
+    </div>
+  </section>
+  <section id="route">
+    <div class="tag">02 / Prefix routing</div>
+    <h2>One decision at a time.</h2>
+    <p class="lead">Each prefix splits the remaining histories by the next bit. The circuit computes how many orders lie on the left. Pop subtracts that count to go right. Push knows its route and adds the same counts.</p>
+    <div class="card">
+      <p id="routeSummary" class="note"></p>
+      <div id="validRoute">
+        <div id="path" class="gap"></div>
+        <div class="step gap">
+          <div class="scroll" tabindex="0">
+            <table><thead><tr><th>Bit</th><th>Before</th><th>Left count</th><th>Take</th><th>After</th></tr></thead><tbody id="trace"></tbody></table>
+          </div>
+          <div>
+            <div id="bitTitle" class="tag"></div>
+            <p id="formula"></p>
+            <div id="tree"><i></i><i></i></div>
+            <div class="pair"><span>Zero · left</span><strong id="leftCount"></strong></div>
+            <div class="pair"><span>One · right</span><strong id="rightCount"></strong></div>
+            <p id="why" class="callout gap"></p>
+            <div class="flex gap"><button id="prev">← Previous bit</button><button id="nextBit">Next bit →</button></div>
+          </div>
+        </div>
+        <details><summary>Read the coordinates</summary>
+          <p id="geo" class="mono gap"></p><p>In a paired basis the scan reads two actor bits (a) and then two bits of the defining functional (ν), high bit first in each pair. A radical coordinate contributes one of each. A zero functional leaves the span unchanged. Otherwise its kernel is the preceding span.</p>
+          <p>Only the active coordinates carry information. The first call is a singleton. The remaining empty positions in a fixed-width route are padding.</p>
+        </details>
+      </div>
+    </div>
+    <div class="two gap">
+      <figure class="plate">@@structure@@</figure>
+      <div class="card tall">
+        <h3>Where the left count comes from</h3>
+        <p>The circuit reduces the effect equations to a paired basis with any leftover unpaired coordinates. It reads the comparison answers λ and shift d in that basis.</p>
+        <p>For each next bit it tentatively takes zero. A shared network counts all ways to finish the route from there. The count includes the possible earlier histories behind each legal predecessor.</p>
+        <p>When two paths have the same future calculation, the gates for that calculation are shared. Both contributions still count. This avoids storing a list of incoming intervals.</p>
+      </div>
+    </div>
+  </section>
+  <section id="cost">
+    <div class="tag">03 / Cost</div>
+    <h2>What crosses the boundary?</h2>
+    <p class="lead">The live pin format has 42 equation bits, six shift bits and 44 index bits. The optional storage port reduces this 92-bit format to 63 bits between calls. The caller supplies four phase bits and selects the direction. Push takes six more actor bits. Pop returns the actor.</p>
+    <div class="two"><figure class="plate">@@register@@</figure><figure class="plate">@@costs@@</figure></div>
+    <p class="note gap">The duration plot assumes the complete effect is known. Both compiled circuits reserve the maximum index width. These figures exclude transient arithmetic, evaluation storage, transport and diagnostic output.</p>
+    <div class="card gap">
+      <h3>Rank-six circuits in this release</h3>
+      <div class="scroll" tabindex="0">
+        <table><thead><tr><th>Execution</th><th>change</th><th>other</th><th>All gates</th><th>Source bytes</th></tr></thead><tbody id="prices"></tbody></table>
+      </div>
+      <p class="note gap">A circuit is stored once and can be called at any supported phase. Repeated push and pop totals exclude optional storage calls. Gate counts are named operations per lane. In this fragment the dictionary charges one product for each change. Elapsed time depends on the evaluator and its batches.</p>
+    </div>
+  </section>
+  <section id="source">
+    <div class="tag">04 / Evidence</div>
+    <h2>Which values ran natively?</h2>
+    <p class="lead">Each saved example contains ten forward calls and ten inverse calls evaluated in the historical language. The live controls above use a browser interpreter for the same AND and XOR connections, embedded in this file.</p>
+    <div class="card">
+      <h3>Native run by checkpoint</h3>
+      <div class="flex"><label for="receipt">Example</label><select id="receipt"></select><button id="save">Download JSON</button></div>
+      <div class="scroll gap" tabindex="0"><table><thead><tr><th>Call</th><th>Supplied actor</th><th>Prior index</th><th>Target index</th><th>Recovered actor</th><th>Restored index</th></tr></thead><tbody id="history"></tbody></table></div>
+      <p class="note gap">The same push and pop circuits handle every row. The browser checks each against the saved native pins in both directions at startup. Custom experiments have no native receipt.</p>
+    </div>
+    <div class="two gap">
+      <figure class="plate">@@route@@</figure>
+      <div class="card">
+        <h3>Compiled source digests</h3>
+        <p class="note">SHA-256 of the delivered programs used to construct the browser networks</p>
+        <div class="tag gap sourceTitle">Push.obl</div>
+        <code id="pushHash"></code>
+        <div class="tag gap sourceTitle">Pop.obl</div>
+        <code id="popHash"></code>
+        <div class="tag gap sourceTitle">Store.obl</div>
+        <code id="storeHash"></code>
+        <div class="tag gap sourceTitle">Load.obl</div>
+        <code id="loadHash"></code>
+        <p class="note gap">The caller still supplies each new actor and hands the resulting bits to the next invocation. These computations give no autonomous scheduler or implicit store. Replay the original programs from the accompanying bundle.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Obelisk / Blueprint 08 · Offline atlas<a href="#top">Back to top ↑</a></footer>
+<dialog id="large" aria-label="Enlarged plate"><button id="close">Close ×</button><div id="zoom"></div></dialog>
+<script>
+'use strict';
+const data=@@data@@, nets=@@nets@@;
+@@script@@
+</script>
+</body></html>

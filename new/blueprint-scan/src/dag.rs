@@ -306,3 +306,48 @@ fn profile() {
     );
     println!("{:?}", w.levels.each_ref().map(|z| z.children.len()));
 }
+
+#[test]
+fn all_cofactors() {
+    let s = Scan::build();
+    let w = Weights::build(&s);
+    let weights = |p: usize, id: usize, tail: usize| -> Times {
+        let mut a = w.totals[p][id];
+        for i in remaining(p)..12 {
+            let bit = tail >> (11 - i) & 1;
+            a = w.levels[i].get(a)[bit]
+        }
+        if a == 0 {
+            [0; STEPS]
+        } else {
+            w.numbers()[a - 1]
+        }
+    };
+    let mut n = 0;
+    for p in 0..24 {
+        let h = 12 - remaining(p);
+        for id in 0..=s.levels[p].children.len() {
+            let [l, r] = s.levels[p].get(id);
+            for suffix in 0..1 << h {
+                let actual = weights(p, id, suffix);
+                if p % 8 < 4 {
+                    assert_eq!(
+                        actual,
+                        weights(p + 1, if suffix >> (h - 1) == 0 { l } else { r }, suffix)
+                    )
+                } else {
+                    let x = weights(p + 1, l, suffix);
+                    let y = weights(p + 1, r, suffix);
+                    assert_eq!(actual, std::array::from_fn(|i| x[i] + y[i]))
+                }
+                assert!(actual.into_iter().all(|m| m < 1 << 44));
+                n += 1
+            }
+        }
+    }
+    let terminal = s.counts();
+    for (i, k) in terminal.into_iter().enumerate() {
+        assert_eq!(weights(24, i, 0), k)
+    }
+    println!("{n} prefix-state and unread geometry pairs checked for all 10 phases")
+}

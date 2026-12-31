@@ -118,7 +118,8 @@ fn geometries(space: &Space, c: &mut Counter) -> Vec<Query> {
                         peak[t - 1] = peak[t - 1].max(size);
                         let geo = [r, m, l, d];
                         let mut push = |j: u64| {
-                            let sample = if j < size && (t == 10 || cases.len().is_multiple_of(11)) {
+                            let sample = if j < size && (t == 10 || cases.len().is_multiple_of(11))
+                            {
                                 c.pop(t, &e, j as u128)
                             } else {
                                 None
