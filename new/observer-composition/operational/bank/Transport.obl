@@ -1,0 +1,71 @@
+model Register {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p0 = other(p1,p1)
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+p6 = other(p2,p4)
+p7 = other(other(p1,p2),p4)
+p9 = other(p1,p8)
+p10 = other(p2,p8)
+p11 = other(other(p1,p2),p8)
+p12 = other(p4,p8)
+p13 = other(other(p1,p4),p8)
+p14 = other(other(p2,p4),p8)
+p15 = other(other(other(p1,p2),p4),p8)
+# A consists of two punctured planes. Every difference is present.
+case offered = [p1,p2,p3,p4,p8,p12]
+read x = compare(p2,offered)
+read y = compare(p1,offered)
+read z = compare(p8,offered)
+read t = compare(p4,offered)
+read u = other(x,z)
+read v = other(y,t)
+read w = other(other(x,y),change(x,y))
+read backx = change(w,u)
+read backy = change(w,v)
+read backz = other(backx,u)
+read backt = other(backy,v)
+read nil = other(u,u)
+read idx = [0,1,2,3,4,5]
+prove covers([u,v,w],idx)
+refute covers([u,v],idx)
+refute build([x,y,z,t],[u,v,w],0)
+prove build([x,y,z,t],[u,v,w],1)
+refute build([u,v,w],[x,y,z,t],1)
+prove build([u,v,w],[x,y,z,t],2)
+prove force(nil,0,other(x,backx),0)
+prove force(nil,0,other(y,backy),0)
+prove force(nil,0,other(z,backz),0)
+prove force(nil,0,other(t,backt),0)
+# Kernel 0,1.
+refute covers([compare(p1,offered),compare(p4,offered),compare(p8,offered)],idx)
+# Kernel 0,2.
+refute covers([compare(p2,offered),compare(p4,offered),compare(p8,offered)],idx)
+# Kernel 0,3.
+refute covers([compare(p3,offered),compare(p4,offered),compare(p8,offered)],idx)
+# Kernel 0,4.
+refute covers([compare(p1,offered),compare(p2,offered),compare(p4,offered)],idx)
+# Kernel 0,5.
+refute covers([compare(p1,offered),compare(p4,offered),compare(p10,offered)],idx)
+# Kernel 0,6.
+refute covers([compare(p2,offered),compare(p4,offered),compare(p9,offered)],idx)
+# Kernel 0,7.
+refute covers([compare(p3,offered),compare(p4,offered),compare(p9,offered)],idx)
+# Kernel 0,8.
+refute covers([compare(p1,offered),compare(p2,offered),compare(p8,offered)],idx)
+# Kernel 0,9.
+refute covers([compare(p1,offered),compare(p6,offered),compare(p8,offered)],idx)
+# Kernel 0,10.
+refute covers([compare(p2,offered),compare(p5,offered),compare(p8,offered)],idx)
+# Kernel 0,11.
+refute covers([compare(p3,offered),compare(p5,offered),compare(p8,offered)],idx)
+# Kernel 0,12.
+refute covers([compare(p1,offered),compare(p2,offered),compare(p12,offered)],idx)
+# Kernel 0,13.
+refute covers([compare(p1,offered),compare(p6,offered),compare(p10,offered)],idx)
+# Kernel 0,14.
+refute covers([compare(p2,offered),compare(p5,offered),compare(p9,offered)],idx)
+# Kernel 0,15.
+refute covers([compare(p3,offered),compare(p5,offered),compare(p9,offered)],idx)

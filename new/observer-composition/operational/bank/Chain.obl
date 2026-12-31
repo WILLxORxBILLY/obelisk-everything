@@ -1,0 +1,88 @@
+model Register {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p0 = other(p1,p1)
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+p6 = other(p2,p4)
+p7 = other(other(p1,p2),p4)
+p9 = other(p1,p8)
+p10 = other(p2,p8)
+p11 = other(other(p1,p2),p8)
+p12 = other(p4,p8)
+p13 = other(other(p1,p4),p8)
+p14 = other(other(p2,p4),p8)
+p15 = other(other(other(p1,p2),p4),p8)
+# Exhaustive load inputs. The register entries are s0,s1,...
+case inputs = [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15]
+read s0 = compare(p1,inputs)
+read s1 = compare(p2,inputs)
+read s2 = compare(p5,inputs)
+read s3 = compare(p8,inputs)
+read nil = other(s0,s0)
+read view0 = s0
+# Command 2 and its inverse. Reads only installed bits.
+read g2 = s1
+read k2s0 = other(s0,g2)
+read k2s1 = s1
+read k2s2 = other(s2,g2)
+read k2s3 = s3
+read k2backguard = k2s1
+read k2back0 = other(k2s0,k2backguard)
+read k2back1 = k2s1
+read k2back2 = other(k2s2,k2backguard)
+read k2back3 = k2s3
+# Command 5 and its inverse. Reads only installed bits.
+read g5 = s2
+read k5s0 = s0
+read k5s1 = other(s1,g5)
+read k5s2 = s2
+read k5s3 = other(s3,g5)
+read k5backguard = k5s2
+read k5back0 = k5s0
+read k5back1 = other(k5s1,k5backguard)
+read k5back2 = k5s2
+read k5back3 = other(k5s3,k5backguard)
+# Command 8 and its inverse. Reads only installed bits.
+read g8 = s3
+read k8s0 = s0
+read k8s1 = s1
+read k8s2 = other(s2,g8)
+read k8s3 = s3
+read k8backguard = k8s3
+read k8back0 = k8s0
+read k8back1 = k8s1
+read k8back2 = other(k8s2,k8backguard)
+read k8back3 = k8s3
+# Native assertions. Original profiles below serve solely as a reference.
+case k2expected = [turn(p2,p0),turn(p2,p1),turn(p2,p2),turn(p2,p3),turn(p2,p4),turn(p2,p5),turn(p2,p6),turn(p2,p7),turn(p2,p8),turn(p2,p9),turn(p2,p10),turn(p2,p11),turn(p2,p12),turn(p2,p13),turn(p2,p14),turn(p2,p15)]
+prove force(nil,0,other(k2back0,s0),0)
+prove force(nil,0,other(k2s0,compare(p1,k2expected)),0)
+prove force(nil,0,other(k2back1,s1),0)
+prove force(nil,0,other(k2s1,compare(p2,k2expected)),0)
+prove force(nil,0,other(k2back2,s2),0)
+prove force(nil,0,other(k2s2,compare(p5,k2expected)),0)
+prove force(nil,0,other(k2back3,s3),0)
+prove force(nil,0,other(k2s3,compare(p8,k2expected)),0)
+case k5expected = [turn(p5,p0),turn(p5,p1),turn(p5,p2),turn(p5,p3),turn(p5,p4),turn(p5,p5),turn(p5,p6),turn(p5,p7),turn(p5,p8),turn(p5,p9),turn(p5,p10),turn(p5,p11),turn(p5,p12),turn(p5,p13),turn(p5,p14),turn(p5,p15)]
+prove force(nil,0,other(k5back0,s0),0)
+prove force(nil,0,other(k5s0,compare(p1,k5expected)),0)
+prove force(nil,0,other(k5back1,s1),0)
+prove force(nil,0,other(k5s1,compare(p2,k5expected)),0)
+prove force(nil,0,other(k5back2,s2),0)
+prove force(nil,0,other(k5s2,compare(p5,k5expected)),0)
+prove force(nil,0,other(k5back3,s3),0)
+prove force(nil,0,other(k5s3,compare(p8,k5expected)),0)
+case k8expected = [turn(p8,p0),turn(p8,p1),turn(p8,p2),turn(p8,p3),turn(p8,p4),turn(p8,p5),turn(p8,p6),turn(p8,p7),turn(p8,p8),turn(p8,p9),turn(p8,p10),turn(p8,p11),turn(p8,p12),turn(p8,p13),turn(p8,p14),turn(p8,p15)]
+prove force(nil,0,other(k8back0,s0),0)
+prove force(nil,0,other(k8s0,compare(p1,k8expected)),0)
+prove force(nil,0,other(k8back1,s1),0)
+prove force(nil,0,other(k8s1,compare(p2,k8expected)),0)
+prove force(nil,0,other(k8back2,s2),0)
+prove force(nil,0,other(k8s2,compare(p5,k8expected)),0)
+prove force(nil,0,other(k8back3,s3),0)
+prove force(nil,0,other(k8s3,compare(p8,k8expected)),0)
+prove compile(inputs,[view0],[turn(p2),turn(p5),turn(p8)],16)
+prove reuse(inputs,[s0,s1,s2,s3],[turn(p2),turn(p5),turn(p8)])
+prove reversible(inputs,[s0,s1,s2,s3],[view0],[turn(p2),turn(p5),turn(p8)])

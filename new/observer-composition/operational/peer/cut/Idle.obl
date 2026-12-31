@@ -1,0 +1,15 @@
+model Idle {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+ab = other(a,b)
+# The first row is idle, the second is aa from b. The third is a from b.
+case finals = [b, produce(a,produce(a,b)), produce(a,b)]
+case occurred = [other(a,a),b,b]
+read h = compare(a,finals)
+read k = compare(b,finals)
+read event = compare(a,occurred)
+prove force(k,0,event,"free")
+prove force(k,1,event,1)
+refute covers([h,k],event)
+prove covers([h,k,event],event)

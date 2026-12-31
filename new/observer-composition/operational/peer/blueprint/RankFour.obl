@@ -1,0 +1,57 @@
+# A rank-four schedule. Choices arrive at steps one and three only.
+# a,b,d,e are bits 1,2,4,8. c=a+b, j=a+d, k=c+d.
+model RankFour {
+ port [a,b,d,e]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+c = other(a,b)
+j = other(a,d)
+k = other(c,d)
+case front = [a,a,c,c]
+case side = [j,k,j,k]
+read first = compare(a,front)
+case public = [b,b,b,b]
+read one = compare(a,public)
+read r1 = first
+
+# Fixed b. Only one live bit after each of the first two calls.
+read r2 = other(one,r1)
+
+# Third call. mismatch is the domain flag for the resulting whole action.
+read third = compare(a,side)
+read mismatch = other(other(one,r2),third)
+read r3 = other(r2,mismatch)
+
+# Fixed e. The new state has two bits. The mismatch flag remains live.
+read g = mismatch
+read h = other(one,r3)
+
+# Decode backwards, reading only g,h and the public constant.
+read recover3 = other(h,one)
+read recover2 = other(recover3,g)
+read recover1 = other(recover2,one)
+read recoverThird = other(g,recover1)
+
+# Two representatives test both complete effects. All 15 starts tested
+# against the original primitive separately in Products.obl.
+z = other(e,b)
+case x = [produce(e,produce(j,produce(b,produce(a,z)))),
+          produce(e,produce(k,produce(b,produce(a,z)))),
+          produce(e,produce(j,produce(b,produce(c,z)))),
+          produce(e,produce(k,produce(b,produce(c,z))))]
+case y = [produce(e,produce(j,produce(b,produce(a,b)))),
+          produce(e,produce(k,produce(b,produce(a,b)))),
+          produce(e,produce(j,produce(b,produce(c,b)))),
+          produce(e,produce(k,produce(b,produce(c,b))))]
+read hitsX = compare(e,x)
+read hitsY = compare(e,y)
+prove covers([g,h],[first,third])
+refute covers(g,[first,third])
+refute covers(h,[first,third])
+refute covers([hitsX,hitsY],[first,third])
+prove force(one,1,other(g,hitsY),0)
+prove force(one,1,other(g,hitsX),1)
+prove force(one,1,other(recover1,first),0)
+prove force(one,1,other(recover2,r2),0)
+prove force(one,1,other(recover3,r3),0)
+prove force(one,1,other(recoverThird,third),0)

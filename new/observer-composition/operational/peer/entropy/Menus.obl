@@ -1,0 +1,26 @@
+# A fixed menu of two public actors. q=0,1,129,128.
+model Menus {
+ port [c,a,b,l,h,t]
+ compare = [[0,1,1,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+u = other(c,t)
+v = turn(a,u)
+w = turn(b,u)
+z = turn(b,v)
+m = other(l,other(a,h))
+case leaves = [u,v,w,z]
+read sign = compare(c,leaves)
+read label = compare(l,leaves)
+prove reuse(leaves,sign,[turn(a),turn(b)])
+prove reversible(leaves,[sign],sign,[turn(a),turn(b)])
+refute reversible(leaves,[sign],label,[turn(a),turn(b)])
+prove reversible(leaves,[sign,label],sign,[turn(a),turn(b)])
+refute covers([sign],label)
+case extended = [v,w,turn(l,w),turn(m,w),turn(m,turn(l,w))]
+read sbit = compare(c,extended)
+read lbit = compare(l,extended)
+read bbit = compare(b,extended)
+refute reuse(extended,sbit,[turn(l),turn(m)])
+refute reversible(extended,[sbit],sbit,[turn(l),turn(m)])
+prove reversible(extended,[sbit,lbit],sbit,[turn(l),turn(m)])
+prove reversible(extended,[sbit,lbit,bbit],sbit,[turn(l),turn(m)])

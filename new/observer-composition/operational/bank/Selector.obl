@@ -1,0 +1,48 @@
+model Register {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p0 = other(p1,p1)
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+p6 = other(p2,p4)
+p7 = other(other(p1,p2),p4)
+p9 = other(p1,p8)
+p10 = other(p2,p8)
+p11 = other(other(p1,p2),p8)
+p12 = other(p4,p8)
+p13 = other(other(p1,p4),p8)
+p14 = other(other(p2,p4),p8)
+p15 = other(other(other(p1,p2),p4),p8)
+# Two externally distinct commands on the embedded plane.
+case plane = [p0,p1,p2,p3]
+read first = compare(p1,plane)
+read second = compare(p2,plane)
+read sum = other(first,second)
+prove compile(plane,first,[turn(p1),turn(p2)],4)
+prove reversible(plane,[first,second],first,[turn(p1),turn(p2)])
+refute covers(first,sum)
+refute covers(second,sum)
+prove covers([first,second],sum)
+prove build([first,second],[sum],0)
+prove reuse(plane,sum,[turn(p3)])
+# Selector 0 means p1, 1 means p2.
+case inputs = [p0,p1,p2,p3,p0,p1,p2,p3]
+read p = compare(p1,inputs)
+read q = compare(p2,inputs)
+read c = [0,0,0,0,1,1,1,1]
+read sp = change(c,p)
+read sq = change(c,q)
+read live = other(p,other(sp,sq))
+read outp = other(p,sq)
+read outq = other(q,other(p,sp))
+read z = other(p,p)
+read must = [0,0,1,1,0,1,0,1]
+case end = [turn(p1,p0),turn(p1,p1),turn(p1,p2),turn(p1,p3),turn(p2,p0),turn(p2,p1),turn(p2,p2),turn(p2,p3)]
+prove force(z,0,other(live,must),0)
+prove force(z,0,other(outp,compare(p1,end)),0)
+prove force(z,0,other(outq,compare(p2,end)),0)
+refute covers([p,q],live)
+prove build([p,q,c],[live],1)
+refute build([p,q,c],[live,outp,outq],1)
+prove build([p,q,c],[live,outp,outq],2)

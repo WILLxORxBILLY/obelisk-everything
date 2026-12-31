@@ -1,0 +1,23 @@
+# Five actual comparison profiles in rank four. All four actions are involutions.
+model Five {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+e = other(other(a,b),other(c,d))
+case targets = [a,b,c,d,e]
+ab = other(a,b)
+bc = other(b,c)
+cd = other(c,d)
+de = other(d,e)
+read one = [1,1,1,1,1]
+read x = compare(other(b,d),targets)
+read y = compare(cd,targets)
+read raw = compare(e,targets)
+read z = other(raw,one)
+read r = compare(d,targets)
+read u = other(r,one)
+read w = change(x,y)
+read z45 = other(z,change(other(x,z),other(y,z)))
+read zero = other(x,x)
+machine = compile(targets,z,[turn(ab),turn(bc),turn(cd),turn(de)])
+prove compile(targets,z,[turn(ab),turn(bc),turn(cd),turn(de)],5)

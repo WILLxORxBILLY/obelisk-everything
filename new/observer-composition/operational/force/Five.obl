@@ -1,0 +1,48 @@
+# Five actual comparison profiles in rank four. All four actions are involutions.
+model Five {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+e = other(other(a,b),other(c,d))
+case targets = [a,b,c,d,e]
+ab = other(a,b)
+bc = other(b,c)
+cd = other(c,d)
+de = other(d,e)
+read one = [1,1,1,1,1]
+read x = compare(other(b,d),targets)
+read y = compare(cd,targets)
+read raw = compare(e,targets)
+read z = other(raw,one)
+read r = compare(d,targets)
+read u = other(r,one)
+read w = change(x,y)
+read z45 = other(z,change(other(x,z),other(y,z)))
+read zero = other(x,x)
+machine = compile(targets,z,[turn(ab),turn(bc),turn(cd),turn(de)])
+prove compile(targets,z,[turn(ab),turn(bc),turn(cd),turn(de)],5)
+refute reuse(targets,z,[turn(de)])
+prove reuse(targets,[x,y,z],[turn(ab),turn(bc),turn(cd),turn(de)])
+prove reversible(targets,[x,y,z],z,[turn(ab),turn(bc),turn(cd),turn(de)])
+prove force(z,0,z45,"free")
+prove force([x,y,z],3,z45,1)
+prove force([x,y,z],4,z45,0)
+prove force([x,y,z],5,z45,"infeasible")
+prove force(zero,0,other(u,w),0)
+prove force(zero,0,other(u,z45),0)
+prove covers([x,y,z],z45)
+prove derive([x,y,z],z45)
+prove cancel([x,y,z],[0,1,2,3])
+refute cancel([x,y,z,z45],[0,1,2,3])
+refute build([x,y,z],[z45],0)
+prove build([x,y,z],[z45],1)
+prove build([x,y,raw],[x,y,z],0)
+refute build([x,y,raw],[x,y,z,u],0)
+prove build([x,y,raw],[x,y,z,u],1)
+prove build([x,y,raw,r],[x,y,z,u],0)
+prove build([x,y,z],[z],0)
+# With the extra installed bit, all indicator columns and all updates become free.
+read isA = other(one,other(other(other(x,y),z),u))
+read isB = other(x,u)
+read isC = other(y,u)
+prove build([x,y,z,u],[isA,isB,isC,u,z],0)

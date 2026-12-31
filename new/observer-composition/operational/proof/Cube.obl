@@ -1,0 +1,36 @@
+model Cube {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read even = other(x,y)
+read zero = other(x,x)
+read full = other(even,z)
+read check = other(even,even)
+refute covers([x,y],z)
+prove covers([x,y],even)
+prove covers([x,even],y)
+refute covers([x,z],y)
+prove force(zero,0,full,"free")
+prove force(zero,0,check,0)
+refute covers(x,even)
+refute covers(x,z)
+# Shared variables are tested on one binding. Two independent repeated reads admit disagreement.
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read null = other(a,a)
+read diff = other(a,b)
+prove force(null,0,null,0)
+prove force(null,0,diff,"free")
+# Two inverse requests for AAA. Left size one versus two.
+read joint = [1,1]
+read receipt = [0,1]
+read firstlength = [1,0]
+refute covers(joint,firstlength)
+prove covers([joint,receipt],firstlength)
+# A promised operator has no required result at the missing middle.
+read roots = [0,0,1,1]
+read enabled = [1,0,1,0]
+refute covers(roots,enabled)

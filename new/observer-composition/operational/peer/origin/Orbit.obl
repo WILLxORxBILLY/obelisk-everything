@@ -1,0 +1,24 @@
+model PairOrbits {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case start = [z,a,b,ab,c,ac,bc,abc,d,ad,bd,abd,cd,acd,bcd,abcd]
+case actual = [turn(a,a),turn(a,b),turn(ab,a),turn(b,ab),turn(a,ab),turn(b,a),turn(ab,b),turn(a,c),turn(c,a),turn(a,ac),turn(ac,a),turn(a,bc),turn(abc,a),turn(bc,abc),turn(a,abc),turn(bc,a),turn(abc,bc),turn(a,d),turn(d,a),turn(a,ad),turn(ad,a),turn(a,bd),turn(abd,a),turn(bd,abd),turn(a,abd),turn(bd,a),turn(abd,bd),turn(a,cd),turn(cd,a),turn(a,acd),turn(acd,a),turn(a,bcd),turn(abcd,a),turn(bcd,abcd),turn(a,abcd),turn(bcd,a),turn(abcd,bcd),turn(b,b),turn(b,c),turn(c,b),turn(b,ac),turn(abc,b),turn(ac,abc),turn(b,bc),turn(bc,b),turn(b,abc),turn(ac,b),turn(abc,ac),turn(b,d),turn(d,b),turn(b,ad),turn(abd,b),turn(ad,abd),turn(b,bd),turn(bd,b),turn(b,abd),turn(ad,b),turn(abd,ad),turn(b,cd),turn(cd,b),turn(b,acd),turn(abcd,b),turn(acd,abcd),turn(b,bcd),turn(bcd,b),turn(b,abcd),turn(acd,b),turn(abcd,acd),turn(ab,ab),turn(ab,c),turn(c,ab),turn(ab,ac),turn(bc,ab),turn(ac,bc),turn(ab,bc),turn(ac,ab),turn(bc,ac),turn(ab,abc),turn(abc,ab),turn(ab,d),turn(d,ab),turn(ab,ad),turn(bd,ab),turn(ad,bd),turn(ab,bd),turn(ad,ab),turn(bd,ad),turn(ab,abd),turn(abd,ab),turn(ab,cd),turn(cd,ab),turn(ab,acd),turn(bcd,ab),turn(acd,bcd),turn(ab,bcd),turn(acd,ab),turn(bcd,acd),turn(ab,abcd),turn(abcd,ab),turn(c,c),turn(c,ac),turn(ac,c),turn(c,bc),turn(bc,c),turn(c,abc),turn(abc,c),turn(c,d),turn(cd,c),turn(d,cd),turn(c,ad),turn(acd,c),turn(ad,acd),turn(c,bd),turn(bcd,c),turn(bd,bcd),turn(c,abd),turn(abcd,c),turn(abd,abcd),turn(c,cd),turn(d,c),turn(cd,d),turn(c,acd),turn(ad,c),turn(acd,ad),turn(c,bcd),turn(bd,c),turn(bcd,bd),turn(c,abcd),turn(abd,c),turn(abcd,abd),turn(ac,ac),turn(ac,d),turn(acd,ac),turn(d,acd),turn(ac,ad),turn(cd,ac),turn(ad,cd),turn(ac,bd),turn(bd,ac),turn(ac,abd),turn(abd,ac),turn(ac,cd),turn(ad,ac),turn(cd,ad),turn(ac,acd),turn(d,ac),turn(acd,d),turn(ac,bcd),turn(bcd,ac),turn(ac,abcd),turn(abcd,ac),turn(bc,bc),turn(bc,d),turn(bcd,bc),turn(d,bcd),turn(bc,ad),turn(ad,bc),turn(bc,bd),turn(cd,bc),turn(bd,cd),turn(bc,abd),turn(abd,bc),turn(bc,cd),turn(bd,bc),turn(cd,bd),turn(bc,acd),turn(acd,bc),turn(bc,bcd),turn(d,bc),turn(bcd,d),turn(bc,abcd),turn(abcd,bc),turn(abc,abc),turn(abc,d),turn(abcd,abc),turn(d,abcd),turn(abc,ad),turn(ad,abc),turn(abc,bd),turn(bd,abc),turn(abc,abd),turn(cd,abc),turn(abd,cd),turn(abc,cd),turn(abd,abc),turn(cd,abd),turn(abc,acd),turn(acd,abc),turn(abc,bcd),turn(bcd,abc),turn(abc,abcd),turn(d,abc),turn(abcd,d),turn(d,d),turn(d,ad),turn(ad,d),turn(d,bd),turn(bd,d),turn(d,abd),turn(abd,d),turn(ad,ad),turn(ad,bcd),turn(bcd,ad),turn(ad,abcd),turn(abcd,ad),turn(bd,bd),turn(bd,acd),turn(acd,bd),turn(bd,abcd),turn(abcd,bd),turn(abd,abd),turn(abd,acd),turn(acd,abd),turn(abd,bcd),turn(bcd,abd),turn(cd,cd),turn(cd,acd),turn(acd,cd),turn(cd,bcd),turn(bcd,cd),turn(cd,abcd),turn(abcd,cd),turn(acd,acd),turn(bcd,bcd),turn(abcd,abcd)]
+case target = [a,ab,b,a,b,ab,a,c,a,ac,a,abc,bc,a,bc,abc,a,d,a,ad,a,abd,bd,a,bd,abd,a,cd,a,acd,a,abcd,bcd,a,bcd,abcd,a,b,c,b,abc,ac,b,bc,b,ac,abc,b,d,b,abd,ad,b,bd,b,ad,abd,b,cd,b,abcd,acd,b,bcd,b,acd,abcd,b,ab,c,ab,bc,ac,ab,ac,bc,ab,abc,ab,d,ab,bd,ad,ab,ad,bd,ab,abd,ab,cd,ab,bcd,acd,ab,acd,bcd,ab,abcd,ab,c,ac,c,bc,c,abc,c,cd,d,c,acd,ad,c,bcd,bd,c,abcd,abd,c,d,cd,c,ad,acd,c,bd,bcd,c,abd,abcd,c,ac,acd,d,ac,cd,ad,ac,bd,ac,abd,ac,ad,cd,ac,d,acd,ac,bcd,ac,abcd,ac,bc,bcd,d,bc,ad,bc,cd,bd,bc,abd,bc,bd,cd,bc,acd,bc,d,bcd,bc,abcd,bc,abc,abcd,d,abc,ad,abc,bd,abc,cd,abd,abc,abd,cd,abc,acd,abc,bcd,abc,d,abcd,abc,d,ad,d,bd,d,abd,d,ad,bcd,ad,abcd,ad,bd,acd,bd,abcd,bd,abd,acd,abd,bcd,abd,cd,acd,cd,bcd,cd,abcd,cd,acd,bcd,abcd]
+read zero = other(compare(a,actual),compare(a,actual))
+prove force(zero,0,other(compare(a,actual),compare(a,target)),0)
+prove force(zero,0,other(compare(b,actual),compare(b,target)),0)
+prove force(zero,0,other(compare(c,actual),compare(c,target)),0)
+prove force(zero,0,other(compare(d,actual),compare(d,target)),0)

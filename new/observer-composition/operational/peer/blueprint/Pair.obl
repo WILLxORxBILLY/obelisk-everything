@@ -1,0 +1,144 @@
+# Two independent calls per tick, all 64 inputs. Only incoming call bits are bound.
+model Pair { case [i0,i1,i2,i3,i4,i5,i6,i7,i8,i9,i10,i11,i12,i13,i14,i15,i16,i17,i18,i19,i20,i21,i22,i23,i24,i25,i26,i27,i28,i29,i30,i31,i32,i33,i34,i35,i36,i37,i38,i39,i40,i41,i42,i43,i44,i45,i46,i47,i48,i49,i50,i51,i52,i53,i54,i55,i56,i57,i58,i59,i60,i61,i62,i63] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read Lu = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read Lv = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read Lw = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read LA = Lu
+read LB = other(one,Lu)
+read Lhit1 = other(LA,LB)
+read LfirstX = change(Lhit1,other(one,LA))
+read LfirstY = change(Lhit1,other(one,LB))
+read Lr1 = LfirstX
+read Lx1 = Lr1
+read Ly1 = other(one,Lr1)
+read Lp1 = other(Lx1,Ly1)
+read LC = branch(Lv,Ly1,Lp1)
+read LD = branch(Lv,Lp1,Lx1)
+read Lhit2 = other(change(Lx1,LD),change(Ly1,LC))
+read LsecondX = change(Lhit2,other(Lx1,LC))
+read LsecondY = change(Lhit2,other(Ly1,LD))
+read Lq2 = change(LsecondX,LsecondY)
+read Lr2 = other(Lr1,other(LC,LD))
+read Lx2 = branch(Lq2,one,other(one,Lr2))
+read Ly2 = branch(Lq2,one,Lr2)
+read Lp2 = other(Lx2,Ly2)
+read LE = branch(Lw,Ly2,Lp2)
+read LF = branch(Lw,Lp2,Lx2)
+read Lhit3 = other(change(Lx2,LF),change(Ly2,LE))
+read LthirdX = change(Lhit3,other(Lx2,LE))
+read LthirdY = change(Lhit3,other(Ly2,LF))
+read Lq3 = change(Lq2,other(one,other(LE,Lr2)))
+read Lr3 = other(Lr2,other(LE,LF))
+read Ls = change(other(one,Lq3),LthirdX)
+read Lt = change(other(one,Lq3),LthirdY)
+read Ru = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read Rv = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read Rw = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read RA = Ru
+read RB = other(one,Ru)
+read Rhit1 = other(RA,RB)
+read RfirstX = change(Rhit1,other(one,RA))
+read RfirstY = change(Rhit1,other(one,RB))
+read Rr1 = RfirstX
+read Rx1 = Rr1
+read Ry1 = other(one,Rr1)
+read Rp1 = other(Rx1,Ry1)
+read RC = branch(Rv,Ry1,Rp1)
+read RD = branch(Rv,Rp1,Rx1)
+read Rhit2 = other(change(Rx1,RD),change(Ry1,RC))
+read RsecondX = change(Rhit2,other(Rx1,RC))
+read RsecondY = change(Rhit2,other(Ry1,RD))
+read Rq2 = change(RsecondX,RsecondY)
+read Rr2 = other(Rr1,other(RC,RD))
+read Rx2 = branch(Rq2,one,other(one,Rr2))
+read Ry2 = branch(Rq2,one,Rr2)
+read Rp2 = other(Rx2,Ry2)
+read RE = branch(Rw,Ry2,Rp2)
+read RF = branch(Rw,Rp2,Rx2)
+read Rhit3 = other(change(Rx2,RF),change(Ry2,RE))
+read RthirdX = change(Rhit3,other(Rx2,RE))
+read RthirdY = change(Rhit3,other(Ry2,RF))
+read Rq3 = change(Rq2,other(one,other(RE,Rr2)))
+read Rr3 = other(Rr2,other(RE,RF))
+read Rs = change(other(one,Rq3),RthirdX)
+read Rt = change(other(one,Rq3),RthirdY)
+# Before forgetting, test equality of the entire effect, then of the history.
+read st = change(other(one,other(Ls,Rs)),other(one,other(Lt,Rt)))
+read sameTag = other(one,other(Lr3,Rr3))
+read isPure = change(other(one,Ls),other(one,Lt))
+read agree = change(st,other(one,change(isPure,other(one,sameTag))))
+read identical = change(st,sameTag)
+# Successful cut. Four wires in the effect-equality contract.
+read sCut = change(one,Ls)
+read tCut = change(one,Lt)
+read xCut = change(one,Lr3)
+read yCut = change(one,Rr3)
+# Unpack and invert. No reads from either side of the input.
+read Ps = sCut
+read Pt = tCut
+read Pr3 = xCut
+read Qs = sCut
+read Qt = tCut
+read Qr3 = yCut
+read Ppure = change(other(one,Ps),other(one,Pt))
+read PX = branch(Ppure,Pr3,Ps)
+read PY = branch(Ppure,other(one,Pr3),Pt)
+read PbackU = other(Pr3,other(PX,PY))
+read PmixedTrip = other(Ps,Pt)
+read PbackW = other(PbackU,PmixedTrip)
+read PbackV = branch(Ppure,other(one,PbackU),branch(PmixedTrip,Pt,PbackU))
+read PoldQ2 = other(PbackU,PbackV)
+read PoldR2 = other(PbackU,other(one,PoldQ2))
+read PoldR1 = other(PoldR2,PoldQ2)
+read PbackA = PbackU
+read PbackB = PoldR1
+read PbackC = branch(PbackV,PbackU,one)
+read PbackD = branch(PbackV,one,PoldR1)
+read PbackE = other(branch(PoldQ2,one,other(one,PoldR2)),PX)
+read PbackF = other(branch(PoldQ2,one,PoldR2),PY)
+read Qpure = change(other(one,Qs),other(one,Qt))
+read QX = branch(Qpure,Qr3,Qs)
+read QY = branch(Qpure,other(one,Qr3),Qt)
+read QbackU = other(Qr3,other(QX,QY))
+read QmixedTrip = other(Qs,Qt)
+read QbackW = other(QbackU,QmixedTrip)
+read QbackV = branch(Qpure,other(one,QbackU),branch(QmixedTrip,Qt,QbackU))
+read QoldQ2 = other(QbackU,QbackV)
+read QoldR2 = other(QbackU,other(one,QoldQ2))
+read QoldR1 = other(QoldR2,QoldQ2)
+read QbackA = QbackU
+read QbackB = QoldR1
+read QbackC = branch(QbackV,QbackU,one)
+read QbackD = branch(QbackV,one,QoldR1)
+read QbackE = other(branch(QoldQ2,one,other(one,QoldR2)),QX)
+read QbackF = other(branch(QoldQ2,one,QoldR2),QY)
+# Postconditions only. Under true alignment the entire P decode works twice.
+prove force(agree,1,other(Rs,Qs),0)
+prove force(agree,1,other(Rt,Qt),0)
+prove force(agree,1,other(xCut,yCut),"free")
+prove force(identical,1,other(xCut,yCut),0)
+refute covers([agree,sCut,tCut,xCut],yCut)
+refute covers([agree,sCut,tCut,yCut],xCut)
+refute covers([sCut,tCut,xCut,yCut],[Lu,Lv,Lw,Ru,Rv,Rw])
+prove force(agree,1,other(PbackU,Lu),0)
+prove force(agree,1,other(QbackU,Ru),0)
+prove force(identical,1,other(PbackU,Ru),0)
+prove force(agree,1,other(PbackV,Lv),0)
+prove force(agree,1,other(QbackV,Rv),0)
+prove force(identical,1,other(PbackV,Rv),0)
+prove force(agree,1,other(PbackW,Lw),0)
+prove force(agree,1,other(QbackW,Rw),0)
+prove force(identical,1,other(PbackW,Rw),0)
+prove force(agree,1,other(PbackA,LA),0)
+prove force(agree,1,other(QbackA,RA),0)
+prove force(agree,1,other(PbackB,LB),0)
+prove force(agree,1,other(QbackB,RB),0)
+prove force(agree,1,other(PbackC,LC),0)
+prove force(agree,1,other(QbackC,RC),0)
+prove force(agree,1,other(PbackD,LD),0)
+prove force(agree,1,other(QbackD,RD),0)
+prove force(agree,1,other(PbackE,LE),0)
+prove force(agree,1,other(QbackE,RE),0)
+prove force(agree,1,other(PbackF,LF),0)
+prove force(agree,1,other(QbackF,RF),0)

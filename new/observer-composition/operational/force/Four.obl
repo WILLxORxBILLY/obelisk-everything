@@ -1,0 +1,21 @@
+# State words 0..15 with the low bit first. The supplied command selects one block.
+model Four {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+read x = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read y = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read z = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read u = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read f = other(other(x,y),other(z,one))
+read g = other(x,y)
+read h = other(u,y)
+read p = other(u,z)
+read j = other(x,p)
+read k = other(y,p)
+prove build([x,y,z,u],[f,y,z,u],0)
+prove build([x,y,z,u],[y,x,z,u],0)
+prove build([x,y,z,u],[g,y,z,h],0)
+prove build([x,y,z,u],[j,k,u,z],0)
+prove build([x,y,z,u],[z],0)

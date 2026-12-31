@@ -1,0 +1,47 @@
+model Register {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p0 = other(p1,p1)
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+p6 = other(p2,p4)
+p7 = other(other(p1,p2),p4)
+p9 = other(p1,p8)
+p10 = other(p2,p8)
+p11 = other(other(p1,p2),p8)
+p12 = other(p4,p8)
+p13 = other(other(p1,p4),p8)
+p14 = other(other(p2,p4),p8)
+p15 = other(other(other(p1,p2),p4),p8)
+# Exhaustive load inputs. The register entries are s0,s1,...
+case inputs = [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15]
+read s0 = compare(p1,inputs)
+read s1 = compare(p8,inputs)
+read nil = other(s0,s0)
+read view0 = s0
+# Command 8 and its inverse. Reads only installed bits.
+read g8 = s1
+read k8s0 = s0
+read k8s1 = s1
+read k8backguard = k8s1
+read k8back0 = k8s0
+read k8back1 = k8s1
+# Native assertions. Original profiles below serve solely as a reference.
+prove force(nil,0,other(g8,compare(p8,inputs)),0)
+case k8expected = [turn(p8,p0),turn(p8,p1),turn(p8,p2),turn(p8,p3),turn(p8,p4),turn(p8,p5),turn(p8,p6),turn(p8,p7),turn(p8,p8),turn(p8,p9),turn(p8,p10),turn(p8,p11),turn(p8,p12),turn(p8,p13),turn(p8,p14),turn(p8,p15)]
+prove force(nil,0,other(k8back0,s0),0)
+prove force(nil,0,other(k8s0,compare(p1,k8expected)),0)
+prove force(nil,0,other(k8back1,s1),0)
+prove force(nil,0,other(k8s1,compare(p8,k8expected)),0)
+prove compile(inputs,[view0,g8],[turn(p8)],4)
+prove reuse(inputs,[s0,s1],[turn(p8)])
+prove reversible(inputs,[s0,s1],[view0,g8],[turn(p8)])
+prove compile(inputs,view0,[turn(p8)],2)
+prove reuse(inputs,view0,[turn(p8)])
+refute covers(view0,g8)
+prove force(view0,0,g8,"free")
+refute reversible(inputs,view0,[view0,g8],[turn(p8)])
+# produce is a total map to zero on a miss, which is another contract.
+refute reuse(inputs,view0,[produce(p8)])
+refute reversible(inputs,[s0,s1],view0,[produce(p8)])

@@ -1,0 +1,44 @@
+# c is the public centre with fixed silent address offset.
+# a = e9, b = e10, l = listener 10. A private pair h,t is supplied.
+model Packet {
+ port [c,a,b,l,h,t]
+ compare = [[0,1,1,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+u = other(c,t)
+v = turn(a,u)
+w = turn(b,u)
+z = turn(b,v)
+j = turn(a,w)
+m = other(l,other(a,h))
+p = turn(m,turn(l,v))
+q = turn(m,turn(l,w))
+case initial = [u,u]
+case first = [v,w]
+case final = [z,j]
+case outcase = [p,q]
+case invcase = [turn(l,turn(m,p)),turn(l,turn(m,q))]
+case bad = [turn(m,turn(l,turn(a,c))),turn(m,turn(l,turn(b,c)))]
+read start = compare(c,initial)
+read sign = compare(c,first)
+read endbit = compare(c,final)
+read aa = compare(a,first)
+read bb = compare(b,first)
+read choice = compare(l,first)
+read finaltag = compare(l,final)
+read response = compare(c,outcase)
+read dirty = compare(b,outcase)
+read mark = compare(t,outcase)
+read undo = compare(c,invcase)
+read bare = compare(b,bad)
+prove force(start,0,sign,1)
+prove force(start,0,endbit,0)
+prove force(start,0,finaltag,1)
+prove force(start,0,aa,1)
+prove force(start,0,bb,1)
+refute covers([start,sign,endbit,aa,bb,finaltag],choice)
+refute covers([sign],response)
+prove force(start,0,other(response,choice),1)
+prove force(start,0,dirty,1)
+prove force(start,0,other(mark,choice),0)
+prove force(start,0,undo,1)
+refute force(start,0,bare,1)

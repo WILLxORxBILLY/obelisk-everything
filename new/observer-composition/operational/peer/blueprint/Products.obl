@@ -1,0 +1,99 @@
+# All four chronological spellings on all fifteen nonzero starts.
+model Products {
+ port [a,b,d,e]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+c = other(a,b)
+j = other(a,d)
+k = other(c,d)
+case starts = [a,b,other(a,b),d,other(a,d),other(b,d),other(other(a,b),d),e,other(a,e),other(b,e),other(other(a,b),e),other(d,e),other(other(a,d),e),other(other(b,d),e),other(other(other(a,b),d),e)]
+case AA = [
+ produce(e,produce(j,produce(b,produce(a,a)))),
+ produce(e,produce(j,produce(b,produce(a,b)))),
+ produce(e,produce(j,produce(b,produce(a,other(a,b))))),
+ produce(e,produce(j,produce(b,produce(a,d)))),
+ produce(e,produce(j,produce(b,produce(a,other(a,d))))),
+ produce(e,produce(j,produce(b,produce(a,other(b,d))))),
+ produce(e,produce(j,produce(b,produce(a,other(other(a,b),d))))),
+ produce(e,produce(j,produce(b,produce(a,e)))),
+ produce(e,produce(j,produce(b,produce(a,other(a,e))))),
+ produce(e,produce(j,produce(b,produce(a,other(b,e))))),
+ produce(e,produce(j,produce(b,produce(a,other(other(a,b),e))))),
+ produce(e,produce(j,produce(b,produce(a,other(d,e))))),
+ produce(e,produce(j,produce(b,produce(a,other(other(a,d),e))))),
+ produce(e,produce(j,produce(b,produce(a,other(other(b,d),e))))),
+ produce(e,produce(j,produce(b,produce(a,other(other(other(a,b),d),e)))))]
+read aAA = compare(a,AA)
+read bAA = compare(b,AA)
+read dAA = compare(d,AA)
+read eAA = compare(e,AA)
+case AB = [
+ produce(e,produce(k,produce(b,produce(a,a)))),
+ produce(e,produce(k,produce(b,produce(a,b)))),
+ produce(e,produce(k,produce(b,produce(a,other(a,b))))),
+ produce(e,produce(k,produce(b,produce(a,d)))),
+ produce(e,produce(k,produce(b,produce(a,other(a,d))))),
+ produce(e,produce(k,produce(b,produce(a,other(b,d))))),
+ produce(e,produce(k,produce(b,produce(a,other(other(a,b),d))))),
+ produce(e,produce(k,produce(b,produce(a,e)))),
+ produce(e,produce(k,produce(b,produce(a,other(a,e))))),
+ produce(e,produce(k,produce(b,produce(a,other(b,e))))),
+ produce(e,produce(k,produce(b,produce(a,other(other(a,b),e))))),
+ produce(e,produce(k,produce(b,produce(a,other(d,e))))),
+ produce(e,produce(k,produce(b,produce(a,other(other(a,d),e))))),
+ produce(e,produce(k,produce(b,produce(a,other(other(b,d),e))))),
+ produce(e,produce(k,produce(b,produce(a,other(other(other(a,b),d),e)))))]
+read aAB = compare(a,AB)
+read bAB = compare(b,AB)
+read dAB = compare(d,AB)
+read eAB = compare(e,AB)
+case BA = [
+ produce(e,produce(j,produce(b,produce(c,a)))),
+ produce(e,produce(j,produce(b,produce(c,b)))),
+ produce(e,produce(j,produce(b,produce(c,other(a,b))))),
+ produce(e,produce(j,produce(b,produce(c,d)))),
+ produce(e,produce(j,produce(b,produce(c,other(a,d))))),
+ produce(e,produce(j,produce(b,produce(c,other(b,d))))),
+ produce(e,produce(j,produce(b,produce(c,other(other(a,b),d))))),
+ produce(e,produce(j,produce(b,produce(c,e)))),
+ produce(e,produce(j,produce(b,produce(c,other(a,e))))),
+ produce(e,produce(j,produce(b,produce(c,other(b,e))))),
+ produce(e,produce(j,produce(b,produce(c,other(other(a,b),e))))),
+ produce(e,produce(j,produce(b,produce(c,other(d,e))))),
+ produce(e,produce(j,produce(b,produce(c,other(other(a,d),e))))),
+ produce(e,produce(j,produce(b,produce(c,other(other(b,d),e))))),
+ produce(e,produce(j,produce(b,produce(c,other(other(other(a,b),d),e)))))]
+read aBA = compare(a,BA)
+read bBA = compare(b,BA)
+read dBA = compare(d,BA)
+read eBA = compare(e,BA)
+case BB = [
+ produce(e,produce(k,produce(b,produce(c,a)))),
+ produce(e,produce(k,produce(b,produce(c,b)))),
+ produce(e,produce(k,produce(b,produce(c,other(a,b))))),
+ produce(e,produce(k,produce(b,produce(c,d)))),
+ produce(e,produce(k,produce(b,produce(c,other(a,d))))),
+ produce(e,produce(k,produce(b,produce(c,other(b,d))))),
+ produce(e,produce(k,produce(b,produce(c,other(other(a,b),d))))),
+ produce(e,produce(k,produce(b,produce(c,e)))),
+ produce(e,produce(k,produce(b,produce(c,other(a,e))))),
+ produce(e,produce(k,produce(b,produce(c,other(b,e))))),
+ produce(e,produce(k,produce(b,produce(c,other(other(a,b),e))))),
+ produce(e,produce(k,produce(b,produce(c,other(d,e))))),
+ produce(e,produce(k,produce(b,produce(c,other(other(a,d),e))))),
+ produce(e,produce(k,produce(b,produce(c,other(other(b,d),e))))),
+ produce(e,produce(k,produce(b,produce(c,other(other(other(a,b),d),e)))))]
+read aBB = compare(a,BB)
+read bBB = compare(b,BB)
+read dBB = compare(d,BB)
+read eBB = compare(e,BB)
+read zero = other(aAA,aAA)
+prove force(zero,0,other(aAA,aBB),0)
+prove force(zero,0,other(aAB,aBA),0)
+prove force(zero,0,other(bAA,bBB),0)
+prove force(zero,0,other(bAB,bBA),0)
+prove force(zero,0,other(dAA,dBB),0)
+prove force(zero,0,other(dAB,dBA),0)
+prove force(zero,0,other(eAA,eBB),0)
+prove force(zero,0,other(eAB,eBA),0)
+refute force(zero,0,other(eAA,eAB),0)

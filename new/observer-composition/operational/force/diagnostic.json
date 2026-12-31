@@ -1,0 +1,49 @@
+{
+  "lattice": {
+    "bristol": "0 2\n1 1\n1 1\n\n",
+    "bristol_sha256": "de582486236fd4b803732788bbff8436ab80bcbcfd49e2a3edf742e7c6cd25bd",
+    "files": {},
+    "prs": "// Obelisk Clockless QDI Dual-Rail Production Rule Set (.prs) \u2014 model Five\n// Ontology: (0,0)=spacer (no state), (1,0)=true differential, (0,1)=false differential; (1,1)=forbidden\n// Dissipative lattice quotient 'machine': 5 classes -> 3 dual-rail state pair(s), transitions=[[1, 0, 2, 3, 4], [0, 2, 1, 3, 4], [0, 1, 3, 2, 4], [0, 1, 2, 4, 3]]\n",
+    "prs_sha256": "c908d59b2f39c7eafd417524606a47d86244e462eb33d054a97cad4b7f35525e",
+    "summary": {
+      "format": [
+        "Bristol Fashion (XOR/AND/INV)",
+        "Clockless QDI Dual-Rail (.prs)"
+      ],
+      "quotient_luts": [
+        {
+          "classes": 5,
+          "dual_rail_pairs": 3,
+          "is_reversible": true,
+          "name": "machine"
+        }
+      ],
+      "roundtrip_simulated_circuits": 0,
+      "target": "lattice",
+      "total_free_xor_gates": 0,
+      "total_paid_and_muller_c_gates": 0
+    }
+  },
+  "quantum": {
+    "files": {},
+    "qasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Obelisk Sovereign Quantum Lowering \u2014 model Five\n\n// Bijective reversible quotient 'machine' (5 classes -> 3 coherent qubits, 0 garbage)\n",
+    "qasm3_sha256": "2f6c5bb5669e2dcaf5c9301e46496259f3555e0a2c23123de13ee0304614c107",
+    "stim": "# Obelisk Sovereign Stabilizer & Pauli-Frame Schedule \u2014 model Five\n",
+    "stim_sha256": "b23979e2d8d61507692524f5bf0a0ae9e385c965eaf6390ceef02e6ed53f9cfd",
+    "summary": {
+      "bennett_embeddings": 0,
+      "clifford_gates": 0,
+      "format": [
+        "OpenQASM 3.0",
+        "Stim"
+      ],
+      "paid_toffoli_ccx_gates": 0,
+      "pauli_frames": [],
+      "reversible_quotients": 1,
+      "roundtrip_simulated_circuits": 0,
+      "stim_total_qubits": 0,
+      "t_count_upper_bound": 0,
+      "target": "quantum"
+    }
+  }
+}

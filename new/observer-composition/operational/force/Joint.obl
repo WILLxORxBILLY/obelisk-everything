@@ -1,0 +1,16 @@
+# Six legal joint pairs AD, BD, BE, CE, CF, AF.
+model Joint {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+read ia = [1,0,0,0,0,1]
+read ib = [0,1,1,0,0,0]
+read jd = [1,1,0,0,0,0]
+read je = [0,0,1,1,0,0]
+read out = change(ia,jd)
+prove covers([ia,ib,jd,je],out)
+prove derive([ia,ib,jd,je],out)
+prove cancel([ia,ib,jd,je],[0,1,2,3,4,5])
+refute cancel([ia,ib,jd,je,out],[0,1,2,3,4,5])
+refute build([ia,ib,jd,je],[out],0)
+prove build([ia,ib,jd,je],[out],1)
