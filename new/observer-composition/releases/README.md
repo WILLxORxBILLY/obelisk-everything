@@ -1,3 +1,18 @@
+# Report 42 · Common realization
+
+[Source 08892ff3](https://github.com/WILLxORxBILLY/obelisk-everything/commit/08892ff36813f7f0ce25b835a70e8ba801812c31) · [Replay ZIP](obelisk-common-08892ff3.zip) · [Clean offline run](offline-08892ff3.log) · [Report](../REPORT-42.md) · [Explorer](../common/index.html) · [Plates](../common/evidence/plates.pdf) · [Proof map](../common/ATLAS.md)
+
+Extract all files including hidden directories. Run `bash REPLAY.sh` in the archive root. The ZIP contains the pinned interpreter, replacement core and vendored Rust dependencies. Tool requirements are in README.txt. Verified with an empty Cargo cache and offline Cargo. The full regenerated common directory matched the archived files byte for byte. The tests address the declared finite experiment. They do not provide physical source authentication.
+
+ZIP SHA-256 is `3f2fe4beaf7e1e64e7943a5b9297cc5d9ba6a2bef47653efe3b81442a1085d22`.
+
+[Adaptive supplement](Proof-08892ff3.md) · [Independent audit](audit-08892ff3.py) · [Results](audit-08892ff3.log). This additional audit is distributed alongside the sealed ZIP. Run from the release directory.
+
+~~~bash
+sha256sum --check --quiet SHA256SUMS
+python3 -B audit-08892ff3.py obelisk-common-08892ff3.zip | cmp - audit-08892ff3.log
+~~~
+
 # Report 41 · How can the receiver certify its geometry?
 
 [Source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/687ac1a2) · [Replay ZIP](obelisk-certified-687ac1a2.zip) · [Fresh offline build](offline-687ac1a2.log) · [Report](../REPORT-41.md) · [Atlas](../certified/index.html) · [Plates](../certified/evidence/plates.pdf)
