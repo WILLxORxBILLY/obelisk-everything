@@ -1,0 +1,22 @@
+# h=2. 0 represents a negative sign, 1 a positive sign.
+model Window { case 10 }
+read start = [0,1,2,3,4,5,6,7,8,9]
+read w = [1,2,3,4,5,6,7,8,9,0]
+read back = [9,0,1,2,3,4,5,6,7,8]
+read a = [0,1,0,1,1,0,1,0,1,0]
+read b = [0,0,0,0,1,1,1,1,1,1]
+read c = [0,0,1,1,1,1,1,0,0,0]
+read a1 = [1,0,1,1,0,1,0,1,0,0]
+read b1 = [0,0,0,1,1,1,1,1,1,0]
+read c1 = [0,1,1,1,1,1,0,0,0,0]
+read flip = [0,0,0,1,0,0,0,0,0,1]
+prove covers(back,start)
+prove covers(w,start)
+prove covers([a,a1],flip)
+prove covers([b,b1],flip)
+prove covers([a,flip],a1)
+prove covers([b,flip],b1)
+refute covers(a,a1)
+refute covers(c,c1)
+refute covers([a,b,c],b1)
+refute covers([a,b,c],w)
