@@ -2,11 +2,12 @@
 - The report matches the sha256 the Ellis session gave (`604b6108…`). It was written at Billy's "Force the short waves". The whole page is about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_settle_2.pl` (SETTLE, to `a5dc8a87…`), `fix_moment_3.pl` (MOMENT, to `ba6ea9c5…`), `fix_price_27.pl` (PRICE, to `797f4d49…`), `fix_short_60.pl` (SHORT, to `6b4dfaad…`), `fix_time_73.pl` (TIME, to `5363ee6c…`); each result matches.
 - Lean: `checks/EllisShorts.lean` (the report's `Shorts.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`4424ab77…`) and compiles (exit 0, no `sorry`, 5 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventythird/` holds `C1_cut_twice.obl` and its generator `gen_shorts.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 6 judgments, and each, flipped, is refused as unsatisfied (not as a parse error).
-- Program: `checks/ellis/computed/steps.lean` is built from `steps.build` (`e940ada4…`) and run 72's `settle.lean` (`91495e69…`) by the one-line rule the session gave; the result matches (`97e54d7d…`). It was read first and compiled with `leanc -O3`. `kin.awk`, `err.sh` and `run_kin.sh` match too. Rerun here:
+- Program: `checks/ellis/computed/steps.lean` is built from `steps.build` (`e940ada4…`) and run 72's `settle.lean` (`91495e69…`) by the one-line rule the session gave; the result matches (`97e54d7d…`). Later changed by `checks/ellis/computed/fix_steps_1.pl` (read first; adds a worth for each class, all old uses as before); the saved file is the result (`38e484f4…`), which matches, and five waves of the least-gap table come out as before, line for line. It was read first and compiled with `leanc -O3`. `kin.awk`, `err.sh` and `run_kin.sh` match too. Rerun here:
   - No cut (`acts 1 …`): every wave goes on as 1, at 3.1 and 10.3 links.
   - Family tables of 120 waves each (three parts of 40, as in `run_kin.sh`): taking back 5.57 ± 0.22, fewest acts 2.98 ± 0.16, least gap 0.50 ± 0.02. Twelve classes, seeds 31 to 34, 480 waves: 0.51. All as printed.
   - Not rerun here: the other rows of the growth table, the populations, the slid and odd cells, and the acts-of-a-size counts of section 6.
 - The page's own open points stand: the least gap is added because it works, not derived; the gaps were not summed, the third power of the beat stands in for them; all cubes are cut at one tick.
+- Later changed by `checks/ellis/computed/fix_shorts_1.pl` (read first), run here on `604b6108…`; the page below is the result (`0d8844ae…`), which matches. It answers the framework session's attack (b): acts were added as if waves lose step between cuts. The session bounds it. Waves with other steps never meet again, and other beats lose step over the time between cuts; but the two shapes of one wave keep one beat. So each wave takes the one mix of its shapes that does most harm in all later cuts. `worst.sh` (with `value.awk`, `worth.awk`) was rerun here with the changed program, and prints, as the session gave: growth 0.669, 0.740, 0.728, and in the last round all six classes 0.72 to 0.73. So the least gap gives 0.73 at worst and 0.50 in the mean; short waves die out in both. (The session also names a cruder bound, about 1.15, in which each new wave picks its own worst mix; one wave has one mix, so that cannot happen.)
 
 # What do the shortest waves do at cut after cut?
 
@@ -83,6 +84,14 @@ I took waves by chance, all sorts, sorted them in six classes by how short they 
 
 **A test without classes.** The table takes all waves of a class as alike. So I also let populations breed: 40 short waves, all give birth, and from what is born 40 are picked again. After they had settled, the least gap gave 0.60 ± 0.14 for each cut (32 values), and the fewest acts 2.6 ± 0.4 (12 values). Both agree with the table. Single values jump a lot, since now and then one wave has 40 children.
 
+**What if waves keep in step?** I added acts as if the waves lost step between two cuts. A review asked for a test. How far can that be off?
+
+- **Waves with other steps for a link never meet again.** At the next cut each goes into new waves of its own. The net repeats, and that keeps them apart. The one exception is a wave and its second set. [By hand]
+- **Waves with other beats lose step** over the many ticks between two cuts, if one takes the mean over that time. [By hand]
+- **The two shapes of a wave have the same beat for ever.** So they can keep in step. I took the mean over both. Now take for each wave the one mix that does most harm in all later cuts together. Then the least gap gives **0.73** in place of 0.50, and all six classes agree on it. [Program: `worst.sh`]
+
+So the short waves die out also in the worst case.
+
 **Fewest acts can be helped by a longer cutting tick, but not saved:** with ticks of 1, 1.5, 2, 2.5, 3 and 5 it is 3.0, 1.7, 1.17, 1.14, 1.39, 1.5.
 
 ## 4. How many stay
@@ -121,7 +130,7 @@ So after each cut there would be some waves as short as the links for each old p
 - **Why the least gap.** It is a rule that I add since it works and since it is the nearest to "bring nothing". Nothing in the register asks for it.
 - **The gaps themselves were not summed.** The third power of the beat stands for them, wave by wave. Since the powers beside it, 2 and 4, let the short waves die out too, a small difference should not matter. But it was not run.
 - That cubes are cut one after another. Here all are cut at one tick, everywhere.
-- The way of the shortest waves between two cuts. I take it that they lose step with one another, so that acts can be added.
+- What waves do that keep in step for a short time after a cut, if the next cut comes very soon. (For all later cuts see section 3.)
 - Bent space, and waves so high that they disturb each other.
 - The tables of six classes have few waves in the class of the very shortest, about 3 of 120.
 - All was done with one length of the tick beside the link.
@@ -148,4 +157,5 @@ So after each cut there would be some waves as short as the links for each old p
 | `C1_cut_twice.obl` | One reader on the link, before and after two cuts |
 | `steps.lean` | The cut with no point of a tool, all rules, families and populations |
 | `kin.awk`, `err.sh` | The growth of a family table, and its error |
+| `worst.sh`, `value.awk`, `worth.awk` | The worst case for the two shapes |
 | `gen.sh` | Writes C1 |

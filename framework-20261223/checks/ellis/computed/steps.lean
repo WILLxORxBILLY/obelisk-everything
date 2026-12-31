@@ -260,7 +260,8 @@ def least (nm : Nat) (rows : Array (FloatArray × FloatArray × C × C)) (wt : A
   for r in [0:rs.size] do if !done[r]! then let g := rs[r]!.2.2.1; let g' := rs[r]!.2.2.2; miss := max miss (Float.sqrt (g.1*g.1 + g.2*g.2 + g'.1*g'.1 + g'.2*g'.2))
   let (p, q, r, s) := (a0, a1, c0, c1)
   return (fun n m => if n == 0 then (p.get! m * wt[m]!, q.get! m * wt[m]!) else (r.get! m * wt[m]!, s.get! m * wt[m]!), sizes, miss)
-def moment (st : Store) (way : String) (cutN : Nat) (cut : List (Array V)) (T long : Float) (k : Array Float) (eps : Float) : String × Float × Float × Array (Array Float × Float) := Id.run do
+def moment (st : Store) (way0 : String) (cutN : Nat) (cut : List (Array V)) (T long : Float) (k : Array Float) (eps : Float) : String × Float × Float × Array (Array Float × Float) := Id.run do
+  let way := (way0.splitOn "|").headD ""; let worth := (((way0.splitOn "|").drop 1).headD "").splitOn "," |>.toArray |>.map fun s => (s.toNat?.getD 0).toFloat / 1000   -- what a new wave of each class is worth later
   let g1 : Array F := #[1,1,1,-36*T]; let g : Array F := #[1,1,1,-9*T]; let pi := 3.141592653589793
   let s := fun (x : Float) => Float.sin (x/2) * Float.sin (x/2)
   let beat := fun (q : Array Float) (a : Float) => 2.0 * Float.asin (Float.sqrt (36.0*T/(a*a) * (s (q[0]!*a) + s (q[1]!*a) + s (q[2]!*a))))
@@ -417,7 +418,7 @@ def moment (st : Store) (way : String) (cutN : Nat) (cut : List (Array V)) (T lo
   -- the mean over both shapes: all energy, all acts, and where the acts are (phase for each link of the net after)
   let e0 := ev w; let e1 := ev fun _ => 1
   let share := (Array.range nm).map fun m => let e := ev fun n => if n == m then 1 else 0; ((md[m]!).1.map (· * af * (if same m == flip then 1 else -1)), (e.1 + e.2) / 2)
-  return (s!"{way}: wave of {2.0*pi/(18.0*Float.sqrt (k[0]!*k[0]!+k[1]!*k[1]!+k[2]!*k[2]!))} coarse links; taken out {n1} {n2}; conditions {sizes.size} on {nt}, least, in tens {show_ sizes}; not met {miss*1e9} e-9\n   goes on {goes}; turned round {turned}; kept less 1 in e-9 {((kept.1-1)*1e9, (kept.2-1)*1e9)}; energy in new waves, in millionths {(new.1*1e6, new.2*1e6)}; all energy {all}; all acts {e1}" ++ took, (e0.1 + e0.2)/2, (e1.1 + e1.2)/2, share)
+  return (s!"{way}: wave of {2.0*pi/(18.0*Float.sqrt (k[0]!*k[0]!+k[1]!*k[1]!+k[2]!*k[2]!))} coarse links; taken out {n1} {n2}; conditions {sizes.size} on {nt}, least, in tens {show_ sizes}; not met {miss*1e9} e-9\n   goes on {goes}; turned round {turned}; kept less 1 in e-9 {((kept.1-1)*1e9, (kept.2-1)*1e9)}; energy in new waves, in millionths {(new.1*1e6, new.2*1e6)}; all energy {all}; all acts {e1}" ++ took, (if worth.size == 6 then (ev fun m => if m ≥ 4 then worth[(Float.floor (2 * how (md[m]!).1)).toUInt64.toNat]! else 0).2 else (e0.1 + e0.2)/2), (e1.1 + e1.2)/2, share)
 def main (args : List String) : IO Unit := do
   let cutN := args[1]!.toNat!; let first := if args[2]! == "odd" then -1.0 else 1.0; let slide := args[3]!.toNat!.toFloat / 10; let salt := args[4]!.toNat!
   let cut := fill cutN first slide salt; let size := cut.foldl (fun s c => s + plainWaves.sizeOf4 c) 0
