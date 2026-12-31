@@ -109,26 +109,26 @@ theorem friedmann (N C n k a r : ℝ) (ha : a ≠ 0) (count : n * N = 6 * C) :
     rw [div_eq_iff (pow_ne_zero 2 ha)]; ring
   rw [h1, h2, ← count]; ring
 /-- **8. It slows.** Under that law, a (1 + a'²) = A, the growth always slows, a has a largest value A, and there it turns. -/
-theorem slows (a r : ℝ → ℝ) (q A : ℝ) (t : ℝ) (ha : ∀ s, 0 < a s) (h1 : ∀ s, HasDerivAt a (r s) s) (h2 : HasDerivAt r q t) (law : ∀ s, a s * (1 + r s ^ 2) = A) (moving : r t ≠ 0) : q = -(1 + r t ^ 2) / (2 * a t) ∧ q < 0 ∧ a t < A := by
-  have d := (h1 t).mul ((h2.pow 2).const_add 1)
-  have c : HasDerivAt (fun s => a s * (1 + r s ^ 2)) 0 t := by rw [show (fun s => a s * (1 + r s ^ 2)) = fun _ => A from funext law]; exact hasDerivAt_const t A
+theorem slows (a r : ℝ → ℝ) (q A : ℝ) (t : ℝ) (ha : 0 < a t) (h1 : HasDerivAt a (r t) t) (h2 : HasDerivAt r q t) (law : ∀ᶠ s in nhds t, a s * (1 + r s ^ 2) = A) (moving : r t ≠ 0) : q = -(1 + r t ^ 2) / (2 * a t) ∧ q < 0 ∧ a t < A := by
+  have d := h1.mul ((h2.pow 2).const_add 1)
+  have c : HasDerivAt (fun s => a s * (1 + r s ^ 2)) 0 t := (hasDerivAt_const t A).congr_of_eventuallyEq law
   have e := d.unique c
   simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one] at e
   have e2 : r t * ((1 + r t ^ 2) + 2 * a t * q) = 0 := by linarith
   have e3 := (mul_eq_zero.1 e2).resolve_left moving
-  have p := ha t
+  have p := ha
   have q1 : q = -(1 + r t ^ 2) / (2 * a t) := by field_simp; linarith
   refine ⟨q1, ?_, ?_⟩
   · rw [q1]; apply div_neg_of_neg_of_pos <;> nlinarith [sq_nonneg (r t)]
-  · rw [← law t]; have : 0 < r t ^ 2 := by positivity
+  · rw [← law.self_of_nhds]; have : 0 < r t ^ 2 := by positivity
     nlinarith
 /-! ## Light -/
 /-- **9. Light arrives stretched by just the growth.** Light goes over 1 / l t links in each tick (l = the length of a link then). T = the count of links it has gone, from some fixed tick on. Light that leaves at t over D links arrives at the tick R t. Then two crests that leave one tick apart arrive l (R t) / l t ticks apart. -/
-theorem stretched (l T R : ℝ → ℝ) (D b t : ℝ) (hl : ∀ s, 0 < l s) (hT : ∀ s, HasDerivAt T (1 / l s) s) (way : ∀ s, T (R s) = T s + D) (hR : HasDerivAt R b t) : b = l (R t) / l t := by
-  have x := (hT (R t)).comp t hR
-  have y : HasDerivAt (T ∘ R) (1 / l t) t := by rw [show T ∘ R = fun s => T s + D from funext way]; exact (hT t).add_const D
+theorem stretched (l T R : ℝ → ℝ) (D b t : ℝ) (hl : 0 < l t) (hl2 : 0 < l (R t)) (hT : HasDerivAt T (1 / l t) t) (hT2 : HasDerivAt T (1 / l (R t)) (R t)) (way : ∀ᶠ s in nhds t, T (R s) = T s + D) (hR : HasDerivAt R b t) : b = l (R t) / l t := by
+  have x := hT2.comp t hR
+  have y : HasDerivAt (T ∘ R) (1 / l t) t := (hT.add_const D).congr_of_eventuallyEq way
   have e := x.unique y
-  have p := hl (R t); have q := hl t
+  have p := hl2; have q := hl
   field_simp at e ⊢; linarith
 end Expand
 #print axioms Expand.own_time
