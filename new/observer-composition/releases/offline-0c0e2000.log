@@ -1,0 +1,180 @@
+Archive manifest verified.
+Replaying in /tmp/tmp.iAcBjjYrWa
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling generic-array v0.14.7
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling obelisk-core v0.1.0 (/tmp/tmp.NMYodX35Dp/obelisk-service/obelisk-v8/rust/crates/obelisk-core)
+   Compiling obelisk-fundamental v0.1.0 (/tmp/tmp.NMYodX35Dp/obelisk-service/w/fundamental/rust)
+    Finished `release` profile [optimized] target(s) in 13.76s
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+v24.22.3
+31 pinned sources checked offline
+Single contact | 120 actors x 63 labels x 256 recipients, 967680 hits, 945 nonzero codes, 78 invalid words
+Two contacts | 440371 distinct accepted words, all packing, inversion and support checks passed
+Linear projection obstruction | 1044 support trials, all 4194304 differences covered
+Negative controls | malformed fields, wrong site, same-site cancellation and fusion, distinct-site overflow alias and refusal passed
+Matrices | t=1..63, 252 basis directions per t, 2079 sparse examples including each possible support size
+Alternate bank | all 1023 nonzero kernel elements at t=29, distance 59. All 15 nonzero elements at t=30,31, distance 63
+bits 1101110111
+moments [11, 59]
+recovered Some([(26, 11)])
+bits 0000010011100101101000
+moments [0, 50, 41, 5]
+recovered Some([(12, 3), (35, 3)])
+bits 1000100000101010100000
+moments [1, 1, 21, 1]
+recovered Some([(4, 4), (5, 5)])
+bits 0000000000011000000000
+moments [0, 0, 6, 0]
+recovered None
+Some([(4, 4), (5, 5)])
+bits 11110011011011110001100001100111101101101000100101011100001000111111001011001101001110100100010110010100101010110101110000100011111100101100110100111010010001011001010010101011011111100000000111010000111011110001100001100111101101101011010101
+recovered Some([(1, 1), (5, 7), (62, 15)])
+'Cut.sameMemory' does not depend on any axioms
+'Cut.noise' depends on axioms: [propext, Quot.sound]
+'Cut.balance' depends on axioms: [propext]
+'Cut.joint' depends on axioms: [propext]
+'Cut.twice' depends on axioms: [propext]
+'Cut.occurrence' depends on axioms: [propext]
+'Geometry.bank63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.fibreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.noShift' depends on axioms: [propext, Quot.sound]
+'Geometry.recover' depends on axioms: [propext, Quot.sound]
+'Geometry.decode13' depends on axioms: [propext, Quot.sound]
+'Adaptive.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.sensors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.nine' depends on axioms: [propext, Quot.sound]
+255 nonzero payloads, 120 eligible actors, 63 sites, 967680 effective triples.
+All nonzero shifts pair 56 positives, every nontrivial character is balanced.
+With known nonzero payload the fixed identification width including idle is 7.
+Ten-bit records 946 loads [(1, 1), (8, 945)]
+Thirteen-bit records 7561 all decoded, both panels verified linear per site.
+Adaptive site leaves 253 first-one capacities [(1, 63), (2, 63), (3, 63), (4, 32), (5, 16), (6, 8), (7, 4), (8, 2), (9, 1)]
+7 actors [21, 34, 77, 79, 124, 142, 168] rank 6 | unused [0, 21, 140, 153]
+126 matched edges | 252 disjoint local states | 126 different sparse receipts
+Actor multiplicities [(21, 22), (34, 16), (77, 18), (79, 22), (124, 16), (142, 20), (168, 12)]
+Countermodel at site 1. Flipping twice restores 3 under 21
+'Progress.excludes' does not depend on any axioms
+'Progress.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progress.reversible' does not depend on any axioms
+'Progress.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progress.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progress.arming' does not depend on any axioms
+Common local network {'turn': 290, 'other': 1394} 1684 gates. All input profiles and reverses passed.
+Native sample [0, 21, 140, 153, 3, 22, 151, 216] sha256 1e72ba3eb5d707e54a5ee7a9039c9e076407a10bd057d6b2f5e63fd636b467ec
+Guard.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+12-term exclusion from weights, multiplicities, diagonal, off-diagonal [38760, 35, 1, 0]
+13 rank-one terms [(60, 1), (19, 2), (20, 2), (59, 3), (14, 4), (52, 7), (10, 7), (24, 10), (37, 11), (26, 11), (21, 13), (22, 14), (6, 15)] output masks [6283, 247, 1314, 5084, 720, 4757]
+Control.obl 19 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+hit 417 1 0
+idle 0 0 0
+otherActor 417 1 0
+private 417 1 1
+silent 0 0 0
+wrong 433 0 0
+illegal 417 1 0
+repeat 0 0 0
+shadow 0 0 0
+two 739 1 0
+forged 417 1 0
+Symbolic native kernel on 504 basis columns and all 7,560 legal single differences passed.
+Restrictions 378 rank 39 of 45. All 63 nonzero alternating forms have rank 8.
+Lift 20 all 63 embeddings, pulse/dual readout and sharing verified.
+Lift 22 all 63 embeddings, pulse/dual readout and sharing verified.
+Lift 28 all 63 embeddings, pulse/dual readout and sharing verified.
+Native rank 20 [('active', 417, [26]), ('idle', 0, []), ('misbound', 417, [25]), ('stale', 417, []), ('illegal', 417, [26])]
+Native rank 22 [('active', 417, [26]), ('idle', 0, []), ('misbound', 417, [25]), ('stale', 417, []), ('illegal', 417, [26])]
+Native rank 28 [('active', 417, [26]), ('idle', 0, []), ('misbound', 417, [25]), ('stale', 417, []), ('illegal', 417, [26])]
+Cut: hidden step collision, genuine zero separator, four-slot reversible minimum, permanent flag obstruction.
+Two-site legal-looking collisions 403515 invalid 35910 per valid nonzero code 427 protected ball entries 14190
+Histories 16 including first and third, order, shadow, missing and reply controls.
+Origin 41. Actual, substitute and omitted turn, 27 independent judgment reversals.
+Blueprint 14. Old and current default instruction lists agree. 17 header sums.
+Circuit both actors, both installations, refusal and both destinations verified.
+Grouped both actors, both installations, refusal and both destinations verified.
+Small both actors, both installations, refusal and both destinations verified.
+'Sparse.polar' depends on axioms: [propext, Quot.sound]
+'Sparse.test' depends on axioms: [propext, Quot.sound]
+'Sparse.distinct' depends on axioms: [propext, Quot.sound]
+'Sparse.undo' depends on axioms: [propext, Quot.sound]
+'Sparse.delta' depends on axioms: [propext, Quot.sound]
+'Sparse.preserve' depends on axioms: [propext, Quot.sound]
+'Sparse.hit_exists' depends on axioms: [propext, Quot.sound]
+'Sparse.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.size' depends on axioms: [propext]
+'Sparse.zero' depends on axioms: [propext, Quot.sound]
+'Sparse.singular' depends on axioms: [propext]
+'Sparse.kernel_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.fibre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.atLeastFifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.tenBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.ynz' depends on axioms: [propext]
+'Sparse.reached' depends on axioms: [propext, Quot.sound]
+'Sparse.finite' depends on axioms: [propext]
+'Sparse.exactCode' depends on axioms: [propext, Quot.sound]
+'Sparse.sharp' depends on axioms: [propext, Quot.sound]
+'Sparse.observed' depends on axioms: [propext, Quot.sound]
+'Sparse.accepts_exact' depends on axioms: [propext, Quot.sound]
+'Sparse.multiply' depends on axioms: [propext, Quot.sound]
+'Sparse.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.probed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.gated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.privateReply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.attribution' depends on axioms: [propext, Quot.sound]
+'Sparse.pairedUndo' depends on axioms: [propext, Quot.sound]
+'Sparse.loss' depends on axioms: [propext, Quot.sound]
+'Sparse.fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.Fixed.exactBudget' depends on axioms: [propext, Quot.sound]
+'Sparse.Fixed.noContinuation' depends on axioms: [propext]
+'Sparse.Fixed.noInfinite' depends on axioms: [propext, Quot.sound]
+'Sparse.Fixed.sameReturn' depends on axioms: [propext]
+'Sparse.Fixed.dataAlone' depends on axioms: [propext]
+'Sparse.Fixed.stoppedOrIssued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.Coeff.separate' depends on axioms: [propext, Quot.sound]
+'Moments.Coeff.sparse' depends on axioms: [propext, Quot.sound]
+Circuit {'width': 1836, 'groups': [['calibrate', 29, 0, 29], ['capture', 9629, 3594, 6006], ['respond', 18721, 1930, 7162], ['follow', 28321, 3594, 6006], ['undo', 56642, 9118, 19203]], 'cuts': {'calibrate': 29, 'capture': 9629, 'respond': 18721, 'follow': 28321, 'undo': 56642}, 'turns': 18236, 'adds': 38406, 'gates': 56642, 'directed': 4842, 'wireBytes': 283210, 'sha256': 'd604481e10ce64700e07c9ce9e749785be134b6f2b85eac36c0226c63b477add', 'constants': 10}
+Circuit Twin1 [26, 1, 27, 27] f7dca42133402cf18c4c3c0a457d7603cd59010202bc40167d3c6b25786605c5
+per first window, intervals grouped as (turns,adds)
+Grouped {'width': 1849, 'groups': [['calibrate', 75, 0, 75], ['capture', 3754, 1168, 2511], ['respond', 12846, 1930, 7162], ['follow', 16525, 1168, 2511], ['undo', 33050, 4266, 12259]], 'cuts': {'calibrate': 75, 'capture': 3754, 'respond': 12846, 'follow': 16525, 'undo': 33050}, 'turns': 8532, 'adds': 24518, 'gates': 33050, 'directed': 5589, 'wireBytes': 165250, 'sha256': '518791facc7867e6666e1bc56cc342b223c6777e1fd237833eaa55128ee0009d', 'constants': 23, 'sections': [[159, 408], [378, 756], [0, 38], [47, 34], [0, 39], [584, 1236]]}
+Grouped Twin0 [26, 0, 26, 26] 84ac26f9a6f5ff43717ae8ce8f9a87f71449ecfe98cdec29187d17a7018116ba
+Grouped Twin1 [26, 1, 27, 27] 06f8bd88d25bbac2aa635221374c1d40d3f95880cba19177b7071a770b82d21e
+Grouped Bypass [0, 0, 0, 0] 4278ef7b44aa850bb0d2bac20681a34ca1c2e25e6ac1bfd2c93c2f203f7e71c2
+Grouped Wrong [27, 0, 27, 27] 2d8a31d3a6b0bc8ab0a78924f4af2409fe04e73fa3090b46f03f13d2d669ba77
+Grouped Shadow [26, 1, 27, 27] 9880ed59ef27a631783b155991692c6cc29db31dbbe9a40e2ae0dc5eef8e41db
+Grouped Singular [0, 0, 0, 0] 6e77a158f61446bfabb7411efb5104face6de633e6b504d06c3501003c7d2704
+per first window, intervals grouped as (turns,adds)
+Small {'width': 1836, 'groups': [['calibrate', 29, 0, 29], ['capture', 5564, 1798, 3737], ['respond', 14656, 1930, 7162], ['follow', 20191, 1798, 3737], ['undo', 40382, 5526, 14665]], 'cuts': {'calibrate': 29, 'capture': 5564, 'respond': 14656, 'follow': 20191, 'undo': 40382}, 'turns': 11052, 'adds': 29330, 'gates': 40382, 'directed': 5031, 'wireBytes': 201910, 'sha256': 'b48b2b53c8daed1302742cc580be31fd232439f4d4bb5a43454fc58db2520b1d', 'constants': 10, 'sections': [[159, 454], [693, 1323], [0, 38], [47, 34], [0, 39], [899, 1849]]}
+Small Twin0 [26, 0, 26, 26] 63877535787864424a55bbc872bb3757eddda5474619ed20344159b0a88d7636
+Inputs 32768 first live 7632 second live 5984
+Peak updated alphabet 256 first step 76 at slot 120 off-site 256 on-site 98
+Total instructions 33050 effective range 1238..13318. Every receipt, site write, reply, work release and undo passed.
+Offline browser ran both response paths, inverse, 945 codes, all 48 observer/history pairs and keyboard checks.
+Plate 1 height 888
+Plate 2 height 915
+Plate 3 height 816
+Plate 4 height 869
+Plate 5 height 918
+Plate 6 height 751
+Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Six plates and one PDF.
+Replayed results and regenerated figures in /tmp/tmp.iAcBjjYrWa

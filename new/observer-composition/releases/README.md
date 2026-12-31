@@ -1,3 +1,21 @@
+# Report 37 · What forces a turn, and what proves it?
+
+[Replay ZIP](obelisk-service-0c0e2000.zip) · [Clean offline replay](offline-0c0e2000.log) · [Independent tape audit](audit-0c0e2000.py) · [Audit output](audit-0c0e2000.log) · [Theorems](../REPORT-37.md) · [Dependency map](../service/ATLAS.md) · [Six live experiments](../service/index.html) · [Six plates](../service/evidence/plates.pdf) · [Release digests](SHA256SUMS)
+
+[Source checkpoint 0c0e20006bc5fc8bc0d70bf1a6ed3cb39fe3842d](https://github.com/WILLxORxBILLY/obelisk-everything/commit/0c0e20006bc5fc8bc0d70bf1a6ed3cb39fe3842d) descends directly from [af835edc](https://github.com/WILLxORxBILLY/obelisk-everything/commit/af835edcd5d77c8f40b5e3aa55c6f3404bbc94cd). The target branch is `research/observer-composition-d92abba-86cfa9`. Use a fresh directory and extract hidden files too.
+
+~~~bash
+set -eo pipefail
+echo '42114b9af3613069df67100a3a4dabab45fd2ce56beb53adaaa59fb78ab7bc29  obelisk-service-0c0e2000.zip' | sha256sum -c -
+unzip -q obelisk-service-0c0e2000.zip
+(cd obelisk-service && bash REPLAY.sh && sha256sum --check --quiet MANIFEST.sha256)
+python3 -B audit-0c0e2000.py obelisk-service
+~~~
+
+The 32,302,747-byte archive contains the complete primary replay and 2,343 manifest entries. The recorded extraction used an empty Cargo home, offline mode and no enclosing Git repository. The independently rebuilt `service` directory matched the archived directory byte for byte, including all six plates. The source run also checked all 31 pins against their exact Git objects. See [checkout log](../service/evidence/checkout.log). The checks include 66 printed Lean dependency reports, 62 individually reversed native judgments, the 32,768-input tape, the product-rank exclusion, coupled witnesses and rerouted controls. The [map](../service/ATLAS.md) separates written proofs, Lean fragments, numerical certificates and hardware premises.
+
+The final command uses a separate post-export audit beside the archive. It parses the emitted native program, checks all 4,096 header entries, matches each nested call to its last source binding on the binary tape, verifies the 16,525-command literal inverse and rejects two deliberate source mutations. It uses the Python standard library alone. A passing audit certifies agreement of the artifacts. Actual activation and placement are still physical hypotheses.
+
 # Report 36 · Proof-carrying causal execution
 
 [Full replay ZIP](obelisk-causal-30e03cde.zip) · [Offline replay log](offline-30e03cde.log) · [Independent chart audit](audit-30e03cde.py) · [Audit output](audit-30e03cde.log) · [Report](../REPORT-36.md) · [Dependency atlas](../causal/ATLAS.md) · [Offline explorer](../causal/index.html) · [Six plates](../causal/evidence/plates.pdf) · [Release digests](SHA256SUMS)
