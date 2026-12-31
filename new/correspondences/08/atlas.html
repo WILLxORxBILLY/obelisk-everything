@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Can a dense chart be certified? · Obelisk 08</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee9;color:#132e42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header,footer,.tools,nav,label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between;border-top:3px solid #173349;padding-top:13px;font:13px ui-monospace,monospace;letter-spacing:.09em}
+h1,h2{font:normal clamp(32px,5vw,61px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:22px 0 15px}h2{font-size:30px}p{max-width:88ch;margin:10px 0 18px}
+button,select{color:inherit;border:1px solid #9aafba;background:#fffefa;border-radius:5px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button:hover,select:hover{background:#d7ebe4}
+button[aria-pressed=true],.go{background:#15344b;color:white}nav{border-bottom:1px solid #b8c3c6;padding-bottom:18px}
+figure{margin:16px 0;border:1px solid #ccd4d1;overflow-x:auto}svg{display:block;width:100%;min-width:680px}
+input{accent-color:#008173;max-width:170px}label{font-size:14px;font-weight:600}output{display:block;color:#075d55;font-weight:650}
+details{margin:16px 0 30px;max-width:86ch}summary{cursor:pointer}footer{border-top:1px solid #bdc8c9}a{color:#006c65}
+@media(max-width:680px){main{padding:14px}nav{gap:5px}button{padding:9px}}
+</style>
+<main><header><span>OBELISK / CORRESPONDENCES 08</span><span>PAPERS · DENSE CHARTS</span></header>
+<h1>Can a dense chart be certified?</h1>
+<p>A full bank of measured comparisons, a list of raw words and a pooled moment table provide different evidence. Follow the exact calculation at each boundary.</p>
+<nav><button>01 · Captured geometry</button><button>02 · Raw verification</button><button>03 · Moment thresholds</button></nav>
+<section><h2>Where does the compiler have to work?</h2><div class="tools"><label>Installation <select id="case"><option>Six extra terms</option><option>Two equal extras</option><option>Square frame</option><option>Hidden dimension</option></select></label><label><input id="truth" type="checkbox">Recompute Gram from raw bits</label></div>
+<figure></figure><output></output><details><summary>What the colors mean</summary><p>Each blue square is a set bit in a captured word. Orange cells show where slot pairings disagree with the identity. The compiler greedily covers those cells, then keeps only columns whose multiplier is exactly their outer product. The small remainder is solved separately. A hidden dimension can alter the measured comparison without touching a public coordinate. The raw check exposes it.</p></details></section>
+<section hidden><h2>Put matrix verification inside a frame</h2><div class="tools"><label>Proposed product mask <input type="range" min="0" max="15" id="claim" value="11"></label><button onclick="setClaim(ans)">Make C correct</button><button onclick="setClaim(ans^1)">Flip one bit</button></div>
+<figure></figure><output></output><details><summary>Read the reduction</summary><p>All operations are binary. A and B sit in two upper triangular maps. One map also contains C. They act on the two sides of six hyperbolic pairs, each with a fixed third axis. The resulting eighteen-column matrix is always invertible with odd row and column weights. It is orthogonal exactly when the product is correct. Column masks use the low bit first.</p></details></section>
+<section hidden><h2>Which lists remain ambiguous?</h2><div class="tools"><label>Highest order <input id="k" type="range" min="3" max="9" value="4"></label><label>Excess budget <input id="budget" type="range" min="0" max="1024" value="12"></label><button onclick="threshold()">First ambiguous cap</button></div>
+<figure></figure><output></output><details><summary>Qualification</summary><p>The first two lists may both be invalid products. The frame comparison fixes one side to be a genuine frame. The last case keeps all original terms and adds distinct odd profiles. These thresholds are over sufficiently large ranks. Duplicate pairs can cancel at every order, including on a fully calibrated source.</p></details></section>
+<footer><button onclick="save()" class="go">Export current SVG</button><span>LOCAL · NO EXTERNAL REQUESTS</span></footer></main><script>
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),seq=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0);
+const ink='#14344b',green='#00786b',cold='#d7eee6',hot='#b44220',pale='#f8dfd1',grey='#526876',mist='#e6ecee',paper='#fffefa';
+const txt=(x,y,t,n=16,c=ink,a='start',f='Arial,sans-serif')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'" font-family="'+f+'">'+t+'</text>';
+const box=(x,y,w,h,c,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,X,Y,c=mist,w=2)=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const stat=(x,y,t,u)=>txt(x,y,t,30,ink,'start','Georgia,serif')+txt(x,y+24,u,15,grey);
+let active=0;const panels=all('section'),names=['capture','verification','orders'];
+function show(k){active=k;panels.forEach((s,i)=>{s.hidden=i!==k;all('nav button')[i].setAttribute('aria-pressed',i===k)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+function paint(i,title,body,note,answer){
+ panels[i].querySelector('figure').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 980 510"><title>'+title+'</title>'+box(0,0,980,510,paper,0)+txt(30,32,'OBELISK   /   08.0'+(i+1),14,green)+txt(950,32,['DENSE ACQUISITION','VERIFICATION','MOMENT ORDER'][i],14,grey,'end')+txt(30,78,title,31,ink,'start','Georgia,serif')+body+line(30,457,950,457)+txt(30,488,note,16,grey)+'</svg>';
+ panels[i].querySelector('output').textContent=answer;
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([panels[active].querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[active]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const bit=(v,i)=>(v>>i)&1,par=v=>sum(seq(20).map(i=>bit(v,i)))%2,xor=xs=>xs.reduce((p,q)=>p^q,0),axis=n=>seq(n).map(i=>1<<i),mv=(w,x)=>xor(w.map((v,i)=>bit(x,i)*v)),tr=(w,n)=>seq(n).map(i=>sum(w.map((x,j)=>bit(x,i)<<j))),gram=w=>w.map(a=>sum(w.map((b,j)=>par(a&b)<<j)));
+function mat(w,r,x,y,d,color){let q='';w.forEach((v,j)=>seq(r).forEach(i=>q+=box(x+d*j,y+d*i,d-1.8,d-1.8,bit(v,i)?color:mist,1.6)));return q}
+const F=[161,103,223,254,55,115,117,41];
+function capture(){
+ let i=$('case').selectedIndex,raw=$('truth').checked;
+ let w=[F.slice(5).concat(seq(32).filter(x=>par(x)&&x&(x-1)).map(x=>mv(F,x))),F.concat([13,13]),F,[F[0]^F[1]^F[2],...F.slice(1)]][i];
+ let n=w.length,g=(i===3&&!raw)?axis(n):gram(w),e=g.map((a,j)=>a^(1<<j)),mask=0,kept=0;
+ e.forEach((row,j)=>{if(!bit(mask,j)&&(row&~mask)){let h=row&~mask;mask|=(1<<j)|(h&-h)}});
+ for(let j=0;j<n;j++)if(!bit(mask,j)&&axis(8).every(k=>mv(w,mask&g[j]&tr(w,8)[Math.log2(k)])===0))kept++;
+ let s=txt(30,123,'Captured words  ·  W',17)+mat(w,8,30,145,18,ink)+txt(337,123,'Gram difference  ·  I + G',17)+mat(e,n,337,145,18,hot);
+ let count=sum(seq(n).map(j=>bit(mask,j)));
+ s+=stat(650,173,n+' slots','physical contributions')+stat(650,269,count+' covered','endpoints of matched edges')+stat(650,366,(raw&&i===3?'Reject':8-kept+' dimensions'),raw&&i===3?'zero surplus forbids any edge':'remaining factor to solve');
+ s+=txt(30,342,'Slots retained immediately',15,grey)+txt(30,389,i===3&&raw?'—':kept+' of '+n,31,ink,'start','Georgia');
+ paint(0,'Rank eight   /   '+$('case').selectedOptions[0].text,s,raw?'Reference check recomputes all dot products from coordinates. This work is charged separately.':'Mutual measurements require one common physical comparison space.',i===3?(raw?'The raw Gram test refuses the malformed chart.':'False acceptance. An invisible alternating extension changed the measured Gram matrix.'):'The exact compiler recovers the same eight atoms in each valid layout.');return [count,kept]
+}
+const A=[1,3],B=[3,1],ans=mv(A,B[0])+4*mv(A,B[1]);
+function setClaim(c){$('claim').value=c;verify()}
+function verify(){
+ let q=+$('claim').value,C=[q&3,q>>2],L=axis(6),R=axis(6),w=[];
+ seq(2).forEach(i=>{L[2+i]^=A[i];R[2+i]^=A[i];L[4+i]^=C[i]^(B[i]<<2);R[4+i]^=B[i]<<2});
+ let D=tr(R,6);
+ seq(6).forEach(i=>{let u=mv(seq(6).map(j=>3<<(3*j)),L[i]),v=mv(seq(6).map(j=>6<<(3*j)),D[i]),f=7<<(3*i);w.push(v^f,u^v^f,u^f)});
+ let e=gram(w).map((x,i)=>x^(1<<i)),ok=!e.some(Boolean);
+ let s=txt(30,120,'A',16)+txt(131,120,'B',16)+txt(232,120,'C',16)+txt(390,120,'W',16)+txt(693,120,'WᵀW + I',16);
+ [A,B,C].forEach((m,i)=>s+=mat(m,2,30+i*101,138,37,i===2?green:ink));
+ s+=mat(w,18,390,138,14,ink)+mat(e,18,693,138,14,hot);
+ s+=stat(30,284,'Mask '+q,ok?'AB = C':'AB differs from C')+stat(30,375,ok?'Orthogonal':'Gram failure',sum(e.map(x=>sum(seq(18).map(j=>bit(x,j)))))+' discrepant entries');
+ paint(1,'Two-by-two product   /   eighteen-dimensional chart',s,'Dark cells are set bits. The orange discrepancy vanishes exactly when the product is correct.',ok?'All eighteen columns form a genuine frame.':'This chart remains invertible. Invertibility alone cannot verify its geometry.');return ok
+}
+function threshold(){let k=+$('k').value;$('budget').value=2**k-k-2+k%2;orders()}
+function orders(){
+ let k=+$('k').value,t=+$('budget').value,a=2**k-k-2,v=[a+k%2,2*a,2**(k+1)],lab=['Two calibrated lists','Frame versus rival','Odd additions only'];
+ let s=stat(30,144,'Order '+k,'all moments through k')+stat(392,144,t+' extra slots','admitted per list')+stat(731,144,'2 slots','if duplicates may enter');
+ let x=z=>256+53*Math.log2(1+z);
+ for(let i of [0,3,15,63,255,1023])s+=line(x(i),208,x(i),400)+txt(x(i),425,i,14,grey,'middle');
+ v.forEach((u,i)=>{let y=220+65*i;s+=txt(30,y+25,lab[i],17)+box(256,y,x(u)-256,36,t>=u?hot:green)+txt(846,y+25,u,17,ink,'end')+txt(948,y+25,t>=u?'Ambiguous':'Unique',16,t>=u?hot:green,'end')});
+ s+=line(x(t),198,x(t),405,ink,3);
+ paint(2,'First ambiguous excess   /   simple nonzero lists',s,'The vertical line is the budget. Bars end at the first possible collision. Scale is logarithmic in 1 + excess.','An equal pair of repeated terms is invisible at every order. A visit monitor observes a different quantity.');return v
+}
+for(let id of ['case','truth'])$(id).oninput=capture;
+$('claim').oninput=verify;for(let id of ['budget','k'])$(id).oninput=orders;
+capture();verify();orders();show(0)
+</script></html>
