@@ -1,4 +1,4 @@
-/- Agent-written, 2026-12-31. Steps 13, 14 and 17 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
+/- Agent-written, 2026-12-31. Steps 13 to 17 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
 Steps 13 to 18 are proved for one pair (the questions X and Z): a state of one pair has a whole t and leans x, z, and no direction gets a negative
 weight exactly when x² + z² ≤ t² (the cone); a state forced on Z is balanced on X (right angles); dropping the lean on X
 raises the gap t² - x² - z² by x² (forgetting). Here the same for any number of questions every two other, on any cases,
@@ -17,7 +17,16 @@ plain table, and two questions are other when they anticommute.
   and a combination done twice is the sum of the squared amounts times the plain table (pair_sum). five_axes_full: so on
   three wires. one_plain_not_full: with one question that is the plain table the ball is not full; one question can fail,
   two suffice (what the filling needs is that each question is traceless). whole_nonneg: the whole is never below zero.
-Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three).
+- step 15, the geometry: a push along c (evidence, the step a + b c) mixes the whole with the lean on c and multiplies the
+  other leans by a² - b² (push_parts); a turn in the plane of c and d (the step p + q c d) turns the leans on c and d and
+  multiplies the whole and the other leans by p² + q² (turn_parts). So both keep the form of any two states, whole times
+  whole less leans times leans, up to the factor (a² - b²)² or (p² + q²)² (push_form, turn_form): they keep the gap up to that
+  factor, and the distance between states, which is read from the form.
+- step 16, the gap: it is zero when the state is forced on a question of the span (a combination with amounts whose squares
+  add to one; forced_closes), and if it is zero the state is forced on the combination of its own leans divided by the whole
+  (gap_zero_forced); it is greatest, the whole squared, exactly when every lean along the set is zero (gap_max_balanced).
+Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
+copy and count of arrangements, and step 18, for many questions.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
@@ -388,6 +397,32 @@ def mixT [DecidableEq δ] (Q : ι → (δ → R) → (δ → R)) (Is : List ι) 
 def mixL (L : List δ) (gs : List R) : List (Option R × δ) := L.map (fun d => (none, d)) ++ gs.flatMap (fun γ => L.map (fun d => (some γ, d)))
 theorem dl_dl [DecidableEq δ] (L : List δ) (hL : L.Nodup) (x y : δ) (hx : x ∈ L) (_hy : y ∈ L) : S L (fun d => (dl d x : R) * dl d y) = dl y x := by
   rw [S_only L hL _ x hx (fun d _ hne => by simp [dl, Ne.symm hne] <;> grind)]; by_cases h : x = y <;> simp [dl, h] <;> grind
+theorem ip_congr2 (L : List δ) (g h h' : δ → R) (e : ∀ y, y ∈ L → h y = h' y) : ip L g h = ip L g h' := by
+  unfold ip; apply S_congr; intro y hy; rw [e y hy]
+theorem ip_lin (L : List δ) (a b c d : R) (u v w z : δ → R) :
+    ip L (fun x => a * u x + b * v x) (fun x => c * w x + d * z x) =
+      a * c * ip L u w + a * d * ip L u z + b * c * ip L v w + b * d * ip L v z := by
+  unfold ip
+  rw [S_congr L _ (fun x => (a * c) * (u x * w x) + (a * d) * (u x * z x) + ((b * c) * (v x * w x) + (b * d) * (v x * z x))) (fun x _ => by grind)]
+  rw [S_add, S_add, S_add, S_mul, S_mul, S_mul, S_mul]; grind
+/-- A push along c: the step a + b c (evidence on c) -/
+def pushQ (Q : ι → (δ → R) → (δ → R)) (c : ι) (a b : R) (g : δ → R) : δ → R := fun x => a * g x + b * Q c g x
+theorem ip_congr1 (L : List δ) (g g' h : δ → R) (e : ∀ y, y ∈ L → g y = g' y) : ip L g h = ip L g' h := by
+  unfold ip; apply S_congr; intro y hy; rw [e y hy]
+/-- A turn in the plane of c and d: the step p + q c d -/
+def turnQ (Q : ι → (δ → R) → (δ → R)) (c d : ι) (p q : R) (g : δ → R) : δ → R := fun x => p * g x + q * Q c (Q d g) x
+/-- The form of two states (step 15): whole times whole, less the leans times the leans, along the set. Of a state with
+itself it is the gap -/
+def form (L : List δ) (Q : ι → (δ → R) → (δ → R)) (Is : List ι) {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R)
+    (ss2 : List σ2) (f2 : σ2 → δ → R) : R :=
+  whole L ss1 f1 * whole L ss2 f2 - S Is (fun i => lean L Q ss1 f1 i * lean L Q ss2 f2 i)
+theorem S_split2 [DecidableEq ι] (l : List ι) (hl : l.Nodup) (g : ι → R) (c d : ι) (hc : c ∈ l) (hd : d ∈ l) (hcd : c ≠ d) :
+    S l g = g c + g d + S l (fun i => if i = c ∨ i = d then 0 else g i) := by
+  rw [S_split l hl g c hc, S_split l hl _ d hd]
+  simp only [show (d = c) = False from propext ⟨fun h => hcd h.symm, False.elim⟩, ite_false]
+  have : S l (fun i => if i = d then 0 else if i = c then 0 else g i) = S l (fun i => if i = c ∨ i = d then 0 else g i) := by
+    apply S_congr; intro i _; by_cases h1 : i = c <;> by_cases h2 : i = d <;> simp [h1, h2]
+  rw [this]; grind
 section Mat
 variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
 include hL hQ
@@ -550,7 +585,202 @@ theorem ball_full [DecidableEq ι] (hIs : Is.Nodup) (two : ∃ a b, a ∈ Is ∧
     rw [S_comm L Is (fun x i => l i * S L (fun y => mat Q k x y * mat Q i x y))]
     rw [S_congr Is _ (fun i => l i * (if k = i then S L (fun _ => (1 : R)) else 0)) (fun i hi => by rw [S_mul, tr_pair L hL Is Q hQ k i hk hi] <;> grind)]
     rw [S_only Is hIs _ k hk (fun i _ hne => by simp [Ne.symm hne] <;> grind)]; simp; grind
+/-! Step 15 for many questions: pushes and turns keep the form. -/
+theorem Q_lin (i : ι) (hi : i ∈ Is) (a b : R) (g h : δ → R) (x : δ) (hx : x ∈ L) :
+    Q i (fun y => a * g y + b * h y) x = a * Q i g x + b * Q i h x := by
+  rw [m_apply L hL Is Q hQ i hi _ x hx, m_apply L hL Is Q hQ i hi g x hx, m_apply L hL Is Q hQ i hi h x hx, ← S_mul, ← S_mul, ← S_add]
+  apply S_congr; intro y _; grind
+theorem Q_congr (i : ι) (hi : i ∈ Is) (g h : δ → R) (e : ∀ y, y ∈ L → g y = h y) (x : δ) (hx : x ∈ L) : Q i g x = Q i h x := by
+  rw [m_apply L hL Is Q hQ i hi g x hx, m_apply L hL Is Q hQ i hi h x hx]; apply S_congr; intro y hy; rw [e y hy]
+theorem push_parts (c : ι) (hc : c ∈ Is) (a b : R) (g : δ → R) :
+    ip L (pushQ Q c a b g) (pushQ Q c a b g) = (a * a + b * b) * ip L g g + 2 * a * b * ip L g (Q c g) ∧
+    ip L (pushQ Q c a b g) (Q c (pushQ Q c a b g)) = (a * a + b * b) * ip L g (Q c g) + 2 * a * b * ip L g g ∧
+    ∀ d, d ∈ Is → d ≠ c → ip L (pushQ Q c a b g) (Q d (pushQ Q c a b g)) = (a * a - b * b) * ip L g (Q d g) := by
+  have cc : ip L (Q c g) (Q c g) = ip L g g := by rw [hQ.symm c hc]; exact ip_congr2 L g _ g (fun y hy => hQ.sq c hc g y hy)
+  have cg : ip L (Q c g) g = ip L g (Q c g) := ip_comm L _ _
+  refine ⟨?_, ?_, ?_⟩
+  · unfold pushQ; rw [ip_lin L, cc, cg]; grind
+  · rw [ip_congr2 L _ _ (fun x => a * Q c g x + b * g x) (fun x hx => by
+      unfold pushQ; rw [Q_lin L hL Is Q hQ c hc a b g (Q c g) x hx, hQ.sq c hc g x hx])]
+    unfold pushQ; rw [ip_lin L, cc, cg]; grind
+  · intro d hd hne
+    rw [ip_congr2 L _ _ (fun x => a * Q d g x + b * Q d (Q c g) x) (fun x hx => by unfold pushQ; rw [Q_lin L hL Is Q hQ d hd a b g (Q c g) x hx])]
+    unfold pushQ; rw [ip_lin L]
+    have e1 : ip L g (Q d (Q c g)) + ip L (Q c g) (Q d g) = 0 := by
+      rw [hQ.symm c hc]; unfold ip; rw [← S_add]
+      rw [S_congr L _ (fun _ => 0) (fun x hx => by rw [hQ.other c d hc hd (Ne.symm hne) g x hx]; grind)]; exact S_zero L
+    have e2 : ip L (Q c g) (Q d (Q c g)) = - ip L g (Q d g) := by
+      rw [hQ.symm c hc]
+      have : ip L g (Q c (Q d (Q c g))) = - ip L g (Q d (Q c (Q c g))) := by
+        unfold ip; rw [show (- S L (fun x => g x * Q d (Q c (Q c g)) x)) = S L (fun x => (-1) * (g x * Q d (Q c (Q c g)) x)) by rw [S_mul]; grind]
+        apply S_congr; intro x hx; rw [hQ.other c d hc hd (Ne.symm hne) (Q c g) x hx]; grind
+      rw [this, ← hQ.symm d hd, ip_comm]
+      have hh : ip L (Q c (Q c g)) (Q d g) = ip L g (Q d g) := by unfold ip; apply S_congr; intro y hy; rw [hQ.sq c hc g y hy]
+      rw [hh]
+    rw [e2]; grind
+theorem Q_neg (i : ι) (hi : i ∈ Is) (h : δ → R) (x : δ) (hx : x ∈ L) : Q i (fun y => - h y) x = - Q i h x := by
+  rw [m_apply L hL Is Q hQ i hi _ x hx, m_apply L hL Is Q hQ i hi h x hx]
+  rw [show (- S L (fun y => mat Q i x y * h y)) = S L (fun y => (-1) * (mat Q i x y * h y)) by rw [S_mul]; grind]
+  apply S_congr; intro y _; grind
+/-- Q i (Q j h) = - Q j (Q i h) as tables on L, also after a further question k -/
+theorem other_after (i j k : ι) (hi : i ∈ Is) (hj : j ∈ Is) (hk : k ∈ Is) (hne : i ≠ j) (h : δ → R) (x : δ) (hx : x ∈ L) :
+    Q k (Q i (Q j h)) x = - Q k (Q j (Q i h)) x := by
+  rw [← Q_neg L hL Is Q hQ k hk _ x hx]
+  exact Q_congr L hL Is Q hQ k hk _ _ (fun y hy => hQ.other i j hi hj hne h y hy) x hx
+theorem sq_after (i k : ι) (hi : i ∈ Is) (hk : k ∈ Is) (h : δ → R) (x : δ) (hx : x ∈ L) : Q k (Q i (Q i h)) x = Q k h x :=
+  Q_congr L hL Is Q hQ k hk _ _ (fun y hy => hQ.sq i hi h y hy) x hx
+theorem turn_parts (c d : ι) (hc : c ∈ Is) (hd : d ∈ Is) (hcd : c ≠ d) (p q : R) (g : δ → R) :
+    ip L (turnQ Q c d p q g) (turnQ Q c d p q g) = (p * p + q * q) * ip L g g ∧
+    ip L (turnQ Q c d p q g) (Q c (turnQ Q c d p q g)) = (p * p - q * q) * ip L g (Q c g) + 2 * p * q * ip L g (Q d g) ∧
+    ip L (turnQ Q c d p q g) (Q d (turnQ Q c d p q g)) = (p * p - q * q) * ip L g (Q d g) - 2 * p * q * ip L g (Q c g) ∧
+    ∀ e, e ∈ Is → e ≠ c → e ≠ d → ip L (turnQ Q c d p q g) (Q e (turnQ Q c d p q g)) = (p * p + q * q) * ip L g (Q e g) := by
+  let u := Q c (Q d g)
+  have neg_ip : ∀ (w a b : δ → R), (∀ y, y ∈ L → b y = - a y) → ip L w b = - ip L w a := by
+    intro w a b e; unfold ip
+    rw [show (- S L (fun y => w y * a y)) = S L (fun y => (-1) * (w y * a y)) by rw [S_mul]; grind]
+    apply S_congr; intro y hy; rw [e y hy]; grind
+  have F1 : ip L g u = 0 := by
+    have a : ip L g u = ip L (Q c g) (Q d g) := (hQ.symm c hc g (Q d g)).symm
+    have b : ip L (Q c g) (Q d g) = ip L (Q d (Q c g)) g := (hQ.symm d hd (Q c g) g).symm
+    have c' : ip L (Q d (Q c g)) g = ip L g (Q d (Q c g)) := ip_comm L _ _
+    have d' : ip L g (Q d (Q c g)) = - ip L g u := neg_ip g u _ (fun y hy => hQ.other d c hd hc (Ne.symm hcd) g y hy)
+    apply two_cancel; grind
+  have F2 : ip L u u = ip L g g := by
+    show ip L (Q c (Q d g)) (Q c (Q d g)) = _
+    rw [hQ.symm c hc, ip_congr2 L _ _ (Q d g) (fun y hy => hQ.sq c hc _ y hy), hQ.symm d hd]
+    exact ip_congr2 L _ _ g (fun y hy => hQ.sq d hd g y hy)
+  have uc : ip L u (Q c g) = ip L g (Q d g) := by
+    show ip L (Q c (Q d g)) (Q c g) = _
+    rw [hQ.symm c hc, ip_congr2 L _ _ g (fun y hy => hQ.sq c hc g y hy), ip_comm]
+  have ud : ip L u (Q d g) = - ip L g (Q c g) := by
+    have a : ip L u (Q d g) = ip L (Q d g) (Q c (Q d g)) := hQ.symm c hc (Q d g) (Q d g)
+    have b : ip L (Q d g) (Q c (Q d g)) = ip L g (Q d (Q c (Q d g))) := hQ.symm d hd g (Q c (Q d g))
+    have c' : ip L g (Q d (Q c (Q d g))) = - ip L g (Q c g) :=
+      neg_ip g (Q c g) _ (fun y hy => by rw [hQ.other d c hd hc (Ne.symm hcd) (Q d g) y hy, sq_after L hL Is Q hQ d c hd hc g y hy])
+    rw [a, b, c']
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold turnQ; rw [ip_lin L]; show _ * ip L g g + _ * ip L g u + _ * ip L u g + _ * ip L u u = _
+    rw [ip_comm L u g, F1, F2]; grind
+  · rw [ip_congr2 L _ _ (fun x => p * Q c g x + q * Q d g x) (fun x hx => by
+      unfold turnQ; rw [Q_lin L hL Is Q hQ c hc p q g _ x hx, hQ.sq c hc _ x hx])]
+    unfold turnQ; rw [ip_lin L]; show _ * ip L g (Q c g) + _ * ip L g (Q d g) + _ * ip L u (Q c g) + _ * ip L u (Q d g) = _
+    rw [uc, ud]; grind
+  · rw [ip_congr2 L _ _ (fun x => p * Q d g x + (-q) * Q c g x) (fun x hx => by
+      unfold turnQ; rw [Q_lin L hL Is Q hQ d hd p q g _ x hx, hQ.other d c hd hc (Ne.symm hcd) (Q d g) x hx,
+        sq_after L hL Is Q hQ d c hd hc g x hx]; grind)]
+    unfold turnQ; rw [ip_lin L]; show _ * ip L g (Q d g) + _ * ip L g (Q c g) + _ * ip L u (Q d g) + _ * ip L u (Q c g) = _
+    rw [uc, ud]; grind
+  · intro e he hec hed
+    rw [ip_congr2 L _ _ (fun x => p * Q e g x + q * Q e u x) (fun x hx => by unfold turnQ; rw [Q_lin L hL Is Q hQ e he p q g _ x hx])]
+    unfold turnQ; rw [ip_lin L]; show _ * ip L g (Q e g) + _ * ip L g (Q e u) + _ * ip L u (Q e g) + _ * ip L u (Q e u) = _
+    have X0 : ip L g (Q e u) = 0 := by
+      have a : ip L g (Q e u) = - ip L g (Q c (Q e (Q d g))) :=
+        neg_ip g _ _ (fun y hy => hQ.other e c he hc hec (Q d g) y hy)
+      have b : ip L g (Q c (Q e (Q d g))) = ip L (Q c g) (Q e (Q d g)) := (hQ.symm c hc g (Q e (Q d g))).symm
+      have c' : ip L (Q c g) (Q e (Q d g)) = ip L (Q e (Q c g)) (Q d g) := (hQ.symm e he (Q c g) (Q d g)).symm
+      have d' : ip L (Q e (Q c g)) (Q d g) = ip L (Q d (Q e (Q c g))) g := (hQ.symm d hd (Q e (Q c g)) g).symm
+      have e' : ip L (Q d (Q e (Q c g))) g = ip L g (Q e u) := by
+        rw [ip_comm]; apply ip_congr2; intro y hy
+        rw [hQ.other d e hd he (Ne.symm hed) (Q c g) y hy, other_after L hL Is Q hQ d c e hd hc he (Ne.symm hcd) g y hy]; grind
+      apply two_cancel; grind
+    have Y : ip L u (Q e u) = ip L g (Q e g) := by
+      have a : ip L u (Q e u) = ip L (Q d g) (Q c (Q e (Q c (Q d g)))) := hQ.symm c hc (Q d g) (Q e (Q c (Q d g)))
+      have b : ip L (Q d g) (Q c (Q e (Q c (Q d g)))) = - ip L (Q d g) (Q e (Q d g)) :=
+        neg_ip (Q d g) _ _ (fun y hy => by rw [hQ.other c e hc he (Ne.symm hec) (Q c (Q d g)) y hy, sq_after L hL Is Q hQ c e hc he (Q d g) y hy])
+      have c' : ip L (Q d g) (Q e (Q d g)) = ip L g (Q d (Q e (Q d g))) := hQ.symm d hd g (Q e (Q d g))
+      have d' : ip L g (Q d (Q e (Q d g))) = - ip L g (Q e g) :=
+        neg_ip g _ _ (fun y hy => by rw [hQ.other d e hd he (Ne.symm hed) (Q d g) y hy, sq_after L hL Is Q hQ d e hd he g y hy])
+      rw [a, b, c', d']; grind
+    have ue : ip L u (Q e g) = ip L g (Q e u) := by rw [← hQ.symm e he, ip_comm]
+    rw [ue, X0, Y]; grind
+/-- **Evidence keeps the form, for many questions** (push_form): pushing two states along c, by the same step a + b c,
+multiplies their form by (a² - b²)² -/
+theorem push_form [DecidableEq ι] (hIs : Is.Nodup) (c : ι) (hc : c ∈ Is) (a b : R) {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R)
+    (ss2 : List σ2) (f2 : σ2 → δ → R) :
+    form L Q Is ss1 (fun s => pushQ Q c a b (f1 s)) ss2 (fun s => pushQ Q c a b (f2 s)) = (a * a - b * b) * (a * a - b * b) * form L Q Is ss1 f1 ss2 f2 := by
+  have W : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R), whole L ss (fun s => pushQ Q c a b (f s)) =
+      (a * a + b * b) * whole L ss f + 2 * a * b * lean L Q ss f c := by
+    intro σ ss f; unfold whole lean
+    rw [S_congr ss _ _ (fun s _ => (push_parts L hL Is Q hQ c hc a b (f s)).1), S_add, S_mul, S_mul]
+  have Lc : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R), lean L Q ss (fun s => pushQ Q c a b (f s)) c =
+      (a * a + b * b) * lean L Q ss f c + 2 * a * b * whole L ss f := by
+    intro σ ss f; unfold whole lean
+    rw [S_congr ss _ _ (fun s _ => (push_parts L hL Is Q hQ c hc a b (f s)).2.1), S_add, S_mul, S_mul]
+  have Ld : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R) (d : ι), d ∈ Is → d ≠ c → lean L Q ss (fun s => pushQ Q c a b (f s)) d =
+      (a * a - b * b) * lean L Q ss f d := by
+    intro σ ss f d hd hne; unfold lean
+    rw [S_congr ss _ _ (fun s _ => (push_parts L hL Is Q hQ c hc a b (f s)).2.2 d hd hne), S_mul]
+  unfold form
+  rw [S_split Is hIs _ c hc, S_split Is hIs (fun i => lean L Q ss1 f1 i * lean L Q ss2 f2 i) c hc]
+  rw [S_congr Is (fun i => if i = c then 0 else lean L Q ss1 (fun s => pushQ Q c a b (f1 s)) i * lean L Q ss2 (fun s => pushQ Q c a b (f2 s)) i)
+    (fun i => (a * a - b * b) * (a * a - b * b) * (if i = c then 0 else lean L Q ss1 f1 i * lean L Q ss2 f2 i)) (fun i hi => by
+      by_cases h : i = c
+      · simp [h]; grind
+      · simp only [h, ite_false]; rw [Ld ss1 f1 i hi h, Ld ss2 f2 i hi h]; grind), S_mul]
+  rw [W ss1 f1, W ss2 f2, Lc ss1 f1, Lc ss2 f2]; grind
+/-- **A turn keeps the form, for many questions** (turn_form): turning two states in the plane of c and d, by the same step
+p + q c d, multiplies their form by (p² + q²)² -/
+theorem turn_form [DecidableEq ι] (hIs : Is.Nodup) (c d : ι) (hc : c ∈ Is) (hd : d ∈ Is) (hcd : c ≠ d) (p q : R)
+    {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R) (ss2 : List σ2) (f2 : σ2 → δ → R) :
+    form L Q Is ss1 (fun s => turnQ Q c d p q (f1 s)) ss2 (fun s => turnQ Q c d p q (f2 s)) =
+      (p * p + q * q) * (p * p + q * q) * form L Q Is ss1 f1 ss2 f2 := by
+  have TP := fun g => turn_parts L hL Is Q hQ c d hc hd hcd p q g
+  have W : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R), whole L ss (fun s => turnQ Q c d p q (f s)) = (p * p + q * q) * whole L ss f := by
+    intro σ ss f; unfold whole; rw [S_congr ss _ _ (fun s _ => (TP (f s)).1), S_mul]
+  have Lc : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R), lean L Q ss (fun s => turnQ Q c d p q (f s)) c =
+      (p * p - q * q) * lean L Q ss f c + 2 * p * q * lean L Q ss f d := by
+    intro σ ss f; unfold lean; rw [S_congr ss _ _ (fun s _ => (TP (f s)).2.1), S_add, S_mul, S_mul]
+  have Ld : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R), lean L Q ss (fun s => turnQ Q c d p q (f s)) d =
+      (p * p - q * q) * lean L Q ss f d - 2 * p * q * lean L Q ss f c := by
+    intro σ ss f; unfold lean
+    rw [S_congr ss _ (fun s => (p * p - q * q) * ip L (f s) (Q d (f s)) + (- (2 * p * q)) * ip L (f s) (Q c (f s))) (fun s _ => by rw [(TP (f s)).2.2.1]; grind),
+      S_add, S_mul, S_mul]; grind
+  have Le : ∀ {σ : Type} (ss : List σ) (f : σ → δ → R) (e : ι), e ∈ Is → e ≠ c → e ≠ d →
+      lean L Q ss (fun s => turnQ Q c d p q (f s)) e = (p * p + q * q) * lean L Q ss f e := by
+    intro σ ss f e he h1 h2; unfold lean; rw [S_congr ss _ _ (fun s _ => (TP (f s)).2.2.2 e he h1 h2), S_mul]
+  unfold form
+  rw [S_split2 Is hIs _ c d hc hd hcd, S_split2 Is hIs (fun i => lean L Q ss1 f1 i * lean L Q ss2 f2 i) c d hc hd hcd]
+  rw [S_congr Is (fun i => if i = c ∨ i = d then 0 else lean L Q ss1 (fun s => turnQ Q c d p q (f1 s)) i * lean L Q ss2 (fun s => turnQ Q c d p q (f2 s)) i)
+    (fun i => (p * p + q * q) * (p * p + q * q) * (if i = c ∨ i = d then 0 else lean L Q ss1 f1 i * lean L Q ss2 f2 i)) (fun i hi => by
+      by_cases h : i = c ∨ i = d
+      · simp only [h, ite_true]; grind
+      · simp only [h, ite_false]
+        have h1 : i ≠ c := fun e => h (Or.inl e); have h2 : i ≠ d := fun e => h (Or.inr e)
+        rw [Le ss1 f1 i hi h1 h2, Le ss2 f2 i hi h1 h2]; grind), S_mul]
+  rw [W ss1 f1, W ss2 f2, Lc ss1 f1, Lc ss2 f2, Ld ss1 f1, Ld ss2 f2]; grind
 end Mat
+/-! Step 16 for many questions: the gap is zero exactly when forced on one question of the span, greatest when balanced. -/
+/-- **Forced on a question of the span closes the gap** (forced_closes): if a state is forced on the combination of the set
+with amounts a, a sum of squares one (so a question), the gap is zero -/
+theorem forced_closes [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
+    {σ : Type} (ss : List σ) (f : σ → δ → R) (a : ι → R) (ha : S Is (fun i => a i * a i) = 1)
+    (hf : S Is (fun i => a i * lean L Q ss f i) = whole L ss f) :
+    form L Q Is ss f ss f = 0 := by
+  unfold form
+  have up := cone_many L Is hIs Q hQ ss f
+  have cs := cs_sum Is (fun i => a i * lean L Q ss f i) (fun i => a i * a i) (fun i => lean L Q ss f i * lean L Q ss f i)
+    (fun i _ => sq_nn _) (fun i _ => sq_nn _) (fun i _ => by grind)
+  rw [hf, ha] at cs
+  grind
+/-- **The gap closes only on a question of the span** (gap_zero_forced): if the gap is zero, the state's lean on the
+combination with amounts its own leans is the whole squared, and that combination squares to the whole squared times the plain
+table: so the state is forced on the combination divided by the whole -/
+theorem gap_zero_forced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (ss : List σ) (f : σ → δ → R)
+    (h : form L Q Is ss f ss f = 0) :
+    S Is (fun i => lean L Q ss f i * lean L Q ss f i) = whole L ss f * whole L ss f := by
+  unfold form at h; grind
+/-- **The gap is greatest exactly when balanced** (gap_max_balanced): the gap is the whole squared exactly when every lean
+along the set is zero -/
+theorem gap_max_balanced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (ss : List σ) (f : σ → δ → R) :
+    form L Q Is ss f ss f = whole L ss f * whole L ss f ↔ ∀ i, i ∈ Is → lean L Q ss f i = 0 := by
+  unfold form
+  constructor
+  · intro h i hi
+    have z : S Is (fun i => lean L Q ss f i * lean L Q ss f i) = 0 := by grind
+    have t := S_term Is (fun i => lean L Q ss f i * lean L Q ss f i) (fun i _ => sq_nn _) i hi
+    rw [z] at t; exact sq_zero _ t
+  · intro h
+    rw [S_congr Is _ (fun _ => 0) (fun i hi => by rw [h i hi]; grind), S_zero]; grind
 /-- **On three wires the five-way ball is full** (five_axes_full): every point of it with t > 0 whose squares fall short of t²
 by a sum of squares is a state, up to the factor 2 t · 8 = 16 t, above zero -/
 theorem five_axes_full (t : R) (l : Fin 5 → R) (gs : List R)
@@ -588,3 +818,10 @@ end ManyQ
 #print axioms ManyQ.five_axes_full
 #print axioms ManyQ.plain_is_question
 #print axioms ManyQ.one_plain_not_full
+#print axioms ManyQ.push_parts
+#print axioms ManyQ.push_form
+#print axioms ManyQ.turn_parts
+#print axioms ManyQ.turn_form
+#print axioms ManyQ.forced_closes
+#print axioms ManyQ.gap_zero_forced
+#print axioms ManyQ.gap_max_balanced

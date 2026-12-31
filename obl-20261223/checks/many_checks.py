@@ -57,3 +57,26 @@ for _ in range(200):
     W=sum(ip(f,f) for f in mix); Ls=[sum(ip(f,A_(f)) for f in mix) for A_ in ax]
     okf&=W==16*t*t and all(Ls[i]==16*t*l[i] for i in range(5))
 print('200 points of the five-way ball, 10 of them on its edge: the filling state has whole 16 t · t and leans 16 t · l:',okf)
+# Steps 15 and 16 (push_form, turn_form, forced_closes, gap_max_balanced), in fractions, on random mixes of three-wire tables.
+from fractions import Fraction as Fr
+def stats(mix): return sum(ip(f,f) for f in mix),[sum(ip(f,A(f)) for f in mix) for A in ax]
+def form(m1,m2):
+    (w1,l1),(w2,l2)=stats(m1),stats(m2); return w1*w2-sum(x*y for x,y in zip(l1,l2))
+ok15=True
+for _ in range(100):
+    m1=[{x:random.randint(-3,3) for x in C3} for _ in range(2)]; m2=[{x:random.randint(-3,3) for x in C3} for _ in range(3)]
+    c,d=random.sample(range(5),2); a,b,p,q=[Fr(random.randint(-4,4),random.randint(1,3)) for _ in range(4)]
+    push=lambda f:{x:a*f[x]+b*ax[c](f)[x] for x in C3}
+    turn=lambda f:{x:p*f[x]+q*ax[c](ax[d](f))[x] for x in C3}
+    ok15&=form([push(f) for f in m1],[push(f) for f in m2])==(a*a-b*b)**2*form(m1,m2)
+    ok15&=form([turn(f) for f in m1],[turn(f) for f in m2])==(p*p+q*q)**2*form(m1,m2)
+print('step 15: 100 random pairs of mixes: a push along an axis keeps the form up to (a²-b²)², a turn in the plane of two axes up to (p²+q²)²:',ok15)
+ok16=True
+for c,d in [(0,1),(2,4),(1,3)]:
+    T=lambda f:{x:Fr(3,5)*ax[c](f)[x]+Fr(4,5)*ax[d](f)[x] for x in C3}
+    for f0 in basis:
+        f={x:f0[x]+T(f0)[x] for x in C3}
+        if all(v==0 for v in f.values()): continue
+        w,L=stats([f]); ok16&=Fr(3,5)*L[c]+Fr(4,5)*L[d]==w and form([f],[f])==0
+mixall=[b_ for b_ in basis]; w,L=stats(mixall); ok16&=all(v==0 for v in L) and form(mixall,mixall)==w*w
+print('step 16: a table forced on 3/5 of one axis plus 4/5 of another has gap zero; the even mix of all cases is balanced, gap the whole squared:',ok16)
