@@ -440,3 +440,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 100 · Global closure and the exact remaining test
 
 [Report 54](finster/hinge/orbit/README.md) classifies the closed demicube graph under one-sided separation, prices the whole unbounded boost family and handles arbitrary split clouds under explicit determinant conditions. [Report 55](finster/hinge/capacity/README.md) solves the original fixture for all masses and gives an equivalent finite rational obstruction with the full pair price. Excluding all such lists remains open. [Atlas and replay](finster/hinge/Replay.md).
+
+## 101 · Forced contacts and the entire singular sector
+
+[Reports 56–59](finster/closure/README.md) recover the eighty-edge graph at a relaxed minimum from a common-law first variation and conditional draws. The explicit band allows arbitrary support size and a quantified split allowance. The corrected octet argument uses a two-dimensional restriction for its third pair. A separate symmetric-power comparison excludes all singular laws at every radius, using 4,165 new exact boxes.
+
+## 102 · A sharp local coefficient for arbitrary supports
+
+[Report 60](finster/closure/sharp/README.md) solves the leading price at the demicube with shrinking radial marks. Moving the original sign directions costs $125/32$ on squared amplitude and freeing the weights reduces it to $2059/640$. With unrestricted balanced laws the sharp coefficient on the second moment of the size-weighted mark is $2027/1920$. An actual boost with optimized leading weights attains the limit. The global crossing outside the proved regions is unresolved.

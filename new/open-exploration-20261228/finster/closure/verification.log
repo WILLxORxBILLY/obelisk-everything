@@ -1,0 +1,131 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SymPy 1.14.0 NumPy 2.3.5 python-flint 0.9.0
+../hinge/wide / fixture
+Modes.obl 16 passed and individually reversed
+B3/V 16/875 exact price gain 45 rho/32
+-3/5 -2 8
+-3/5 0 64
+-3/5 2 8
+1/5 -2 48
+1/5 0 64
+1/5 2 48
+1 -2 8
+1 2 8
+../hinge/wide / check
+89 positive rectangular arrays, 44529 rational Bernstein signs. No open cells.
+Both orientations via symmetric sectors. Minimum positive coefficient >= 4828586 e-12.
+i 213920944729/1250135003645 a 1250135003645/518107029458
+i 285917056729/1250135003645 a 1250135003645/482108973458
+../hinge/wide / replay
+endpoint -1 i = 213920944729/1250135003645 a = 1250135003645/518107029458
+endpoint 1 i = 285917056729/1250135003645 a = 1250135003645/482108973458
+hinge 1 arrays, floor scaled by 10^12 26808633
+one 1 arrays, floor scaled by 10^12 13957313
+slope 1 arrays, floor scaled by 10^12 1641266661423
+Hlo 1 arrays, floor scaled by 10^12 83619722640
+Hhi 1 arrays, floor scaled by 10^12 86362955231
+Zlo 1 arrays, floor scaled by 10^12 20081267743
+Zhi 1 arrays, floor scaled by 10^12 24546173681
+angle 1 arrays, floor scaled by 10^12 11292275316
+positive 1 arrays, floor scaled by 10^12 4452088630
+F1 1 arrays, floor scaled by 10^12 7788844819
+Fl 1 arrays, floor scaled by 10^12 102818732696
+Fneg 2 arrays, floor scaled by 10^12 84245723339
+cap 3 arrays, floor scaled by 10^12 44621400613
+far 4 arrays, floor scaled by 10^12 97506965057
+square-a 7 arrays, floor scaled by 10^12 3231949839
+square-b 7 arrays, floor scaled by 10^12 29160118
+curvature 5 arrays, floor scaled by 10^12 23579474685
+tangent-1 1 arrays, floor scaled by 10^12 4828586
+derivative-1 1 arrays, floor scaled by 10^12 641378287
+tangent1 1 arrays, floor scaled by 10^12 5269728
+derivative1 1 arrays, floor scaled by 10^12 329491186
+transition 4 arrays, floor scaled by 10^12 582604733
+base-470 4 arrays, floor scaled by 10^12 14909077758
+spread-470 4 arrays, floor scaled by 10^12 35397875115
+growth-470 3 arrays, floor scaled by 10^12 1393891686555
+base-300 4 arrays, floor scaled by 10^12 97648507867
+spread-300 4 arrays, floor scaled by 10^12 57132656068
+growth-300 3 arrays, floor scaled by 10^12 1275273314204
+base-150 4 arrays, floor scaled by 10^12 147568054155
+spread-150 4 arrays, floor scaled by 10^12 101793889113
+growth-150 3 arrays, floor scaled by 10^12 1261035255930
+base0 3 arrays, floor scaled by 10^12 6560467308
+spread0 3 arrays, floor scaled by 10^12 6560467308
+growth0 3 arrays, floor scaled by 10^12 1337228255774
+PASS ledger.csv 89 arrays, 44529 positive controls. All exact scaled lower floors match.
+PSD pivots, omitted moving endpoints, sector poles and double contact checked.
+contact / check
+star construction and transverse bounds passed
+octet, clique inversion and maximum inequality passed
+80 oriented opposite choices with 12 companions each, Walsh compression passed
+spectral, variance, radial, probability and hinge bounds passed
+cloud and independent diagonal bounds passed
+contact / replay
+direct compression eigenvalues {3/4: 4, 3/8: 5, 1/8: 11, 1/2: 20}
+all 16 deleted frames and 80 ordered maxima verified
+sign fixture admissible and strict at rho=1/100000
+closed boost fixture has a positive variance payment
+Octet restriction spare eigenvalue 12/25 verified
+support / check
+Checked 70 trace-norm strata and 24 high coefficient intervals
+low 2485 boxes 7528 positive leaves
+mixed 1680 boxes 8528 positive leaves
+Report 45 high-high ledger and one-point bound replayed
+support / replay
+Independent physical interpolation and Sturm tests passed on 15785 segments
+All mark scores, interval coverage and 16,056 leaf counts match
+Report 45 high-high interpolation replayed
+rival / check
+Higher coefficient absolute sum 273141/2560
+Vector block leading minors [233/70, 103/280, 4871/320]
+Angular polynomial and lifted moment expansion checked
+Price, graph and incidence margins checked
+Transversal and cloud reserve verified
+Square reserve implies the soft trace condition across the reduced balanced domain
+rival / replay
+Physical interpolation, higher absolute sum 273141/2560
+All residual vector pivots positive
+16 possible roots, basis recovery and incidence checked
+Both reference complement graphs have zero cubic trace and saturate the spectral inequality
+Both exact fixtures inside the stated range
+force / check
+Contact and stationary radial derivative checked. Polynomial perturbations and all Hessian entries passed.
+exact Bernstein lower on -50 -20 259/720000
+exact Bernstein lower on -20 0 1813/135000
+Middle intervals include both spread branches and all boundaries.
+All-row error, cluster sizes and scaled contact bound < 1/10000 passed.
+Canonical 1+5+10, all ten pair codes distinct. Counts force sixteen labels.
+Contradiction and cloud reserves passed.
+force / replay
+Sturm controls passed for both branches in both intervals. Contact multiplicities 2 and 1 verified.
+Cap value, derivative and Taylor loss controls passed.
+Harmonic, price, representative and row bounds passed.
+Schur reconstruction of all 45 remaining pairs passed.
+sharp / check
+Hinge displacements 5/16, 155/96. Scaled mean 25/12. Edge charge 125/32
+Mass saving 441/640. Free price 2059/640.
+Boost gain 2027/6250 in squared boost, 2027/1920 in V. Relaxation reserves passed.
+sharp / replay
+0 4 normalized coefficient times 10^12 enclosed by 3906249998855 3906249998856
+0 7 normalized coefficient times 10^12 enclosed by 3906249999999 3906250000000
+0 10 normalized coefficient times 10^12 enclosed by 3906249999999 3906250000000
+1 4 normalized coefficient times 10^12 enclosed by 3217187499983 3217187499984
+1 7 normalized coefficient times 10^12 enclosed by 3217187499999 3217187500000
+1 10 normalized coefficient times 10^12 enclosed by 3217187499999 3217187500000
+2 4 normalized coefficient times 10^12 enclosed by 1055729176765 1055729176766
+2 7 normalized coefficient times 10^12 enclosed by 1055729166666 1055729166667
+2 10 normalized coefficient times 10^12 enclosed by 1055729166666 1055729166667
+All 2304 ordered pair intervals verified at three amplitudes.
+lean -j1 contact/Contact.lean
+exit 0 and 8 axiom reports match
+lean -j1 support/Support.lean
+exit 0 and 9 axiom reports match
+lean -j1 rival/Rival.lean
+exit 0 and 6 axiom reports match
+lean -j1 force/Force.lean
+exit 0 and 7 axiom reports match
+lean -j1 sharp/Sharp.lean
+exit 0 and 6 axiom reports match
+PASS Reports 56–60, two readers, native signs, Report 53 continuum controls and Lean scalar checks.
