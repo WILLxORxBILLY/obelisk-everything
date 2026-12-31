@@ -8,7 +8,8 @@ How much of everything is other to a stretch of L places on a row (step 190): ea
 that occur (things at most n deep reach at most 2^n links, so there are finitely many).
 1. `leaves`: from min (|d|, L) of the L places a step d leads out. 2. `lesser`: so C = sum of W d x min (|d|, L): a thing counts by its own length or by the stretch's, whichever is less.
 3. `content`: if nothing is shorter than the stretch, C = L x all there is at a place. 4. `border`: if nothing is longer, C = sum of W d x |d|, the same for every such stretch.
-5. `even`: on any net with finitely many places, if all pairs of places are joined alike, C is the number of places in the region times the number outside. -/
+5. `even`: on any net with finitely many places, if all pairs of places are joined alike, C is the number of places in the region times the number outside.
+6. `tail`: C (L + 1) - C L is the weight of all things longer than L. -/
 open Finset
 namespace BorderOrContent
 /-- the stretch of places 0, 1, .. , L - 1 -/
@@ -26,6 +27,12 @@ theorem leaves (L : ℕ) (d : ℤ) : ((S L).filter fun p => p + d ∉ S L).card 
 def C (D : Finset ℤ) (W : ℤ → ℝ) (L : ℕ) : ℝ := ∑ d ∈ D, W d * (((S L).filter fun p => p + d ∉ S L).card : ℝ)
 /-- **2.** -/
 theorem lesser (D : Finset ℤ) (W : ℤ → ℝ) (L : ℕ) : C D W L = ∑ d ∈ D, W d * (min d.natAbs L : ℕ) := sum_congr rfl fun d _ => by rw [leaves]
+/-- **6. The tail.** One place more adds the weight of all things longer than the stretch. -/
+theorem tail (D : Finset ℤ) (W : ℤ → ℝ) (L : ℕ) : C D W (L + 1) - C D W L = ∑ d ∈ D.filter fun d => L < d.natAbs, W d := by
+  rw [lesser, lesser, ← sum_sub_distrib, sum_filter]; refine sum_congr rfl fun d _ => ?_
+  split_ifs with h
+  · rw [min_eq_right (by omega), min_eq_right (by omega)]; push_cast; ring
+  · rw [min_eq_left (by omega), min_eq_left (by omega)]; ring
 /-- **3.** -/
 theorem content (D : Finset ℤ) (W : ℤ → ℝ) (L : ℕ) (h : ∀ d ∈ D, L ≤ d.natAbs) : C D W L = L * ∑ d ∈ D, W d := by
   rw [lesser, mul_sum]; exact sum_congr rfl fun d hd => by rw [min_eq_right (h d hd), mul_comm]
@@ -47,3 +54,4 @@ end BorderOrContent
 #print axioms BorderOrContent.border
 #print axioms BorderOrContent.never_more
 #print axioms BorderOrContent.even
+#print axioms BorderOrContent.tail
