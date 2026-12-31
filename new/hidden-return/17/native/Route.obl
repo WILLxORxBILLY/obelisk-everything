@@ -1,0 +1,12 @@
+model Route { case 8 }
+read h = [0,1,2,3,0,1,2,3]
+read first = [0,0,1,1,0,0,1,1]
+read second = [0,1,0,1,0,1,0,1]
+read live = [1,1,1,1,0,0,0,0]
+read receipt = other(first,second)
+read release = change(live,receipt)
+refute covers([first,second],live)
+refute covers(receipt,h)
+prove covers([receipt,second],h)
+refute covers([first,second],release)
+prove covers([receipt,live],release)
