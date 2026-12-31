@@ -41,7 +41,7 @@ $$
  z_j=E[m_n^2\mid\mathcal F_j]
      =m_j^2+E\left[\sum_{i>j}(m_i-m_{i-1})^2\mid\mathcal F_j\right].
 $$
-Future differences are mutually orthogonal conditionally by the tower rule. Put $q=Em_n^2$, $c=(1+d^2)/2$, $e=q-c$. The entire shortfall from the December 21 sum splits exactly into a radial term and a nonnegative cost at each disclosure:
+Future differences are mutually orthogonal conditionally by the tower rule. Put $q=Em_n^2$, $c=(1+d^2)/2$, $e=q-c$. The entire shortfall from the December 21 sum splits exactly into a radial term and a nonnegative cost at each disclosure.
 $$
  2f(c)-S_n-C_n=
  \left[2f(c)-f(c-e)-f(c+e)\right]
@@ -60,7 +60,7 @@ At unrestricted equality the remaining conditional variance bill at **every** pr
 $$
  (p,q_-)=u(119,9)+v(9,119),\qquad u,v\ \text{nonnegative integers}.
 $$
-Necessity follows by reducing both allowed ratios. Sufficiency follows by grouping the indicated numbers of each sign, given individual access. Equivalently both components of the inverse with numerator matrix $(119,-9)$ and $(-9,119)$ and denominator 14080 must be nonnegative integers. For example two balanced children of size 256 each admit completion, whereas a balanced child of size two already forbids it. The two records can have identical present sign information. This is an operational obstruction invisible to the continuous geometry.
+Necessity follows by reducing both allowed ratios. Sufficiency follows by grouping the indicated numbers of each sign, given individual access. Equivalently both components of the inverse with numerator rows $(119,-9)$ and $(-9,119)$ and denominator 14080 must be nonnegative integers. For example two balanced children of size 256 each admit completion, whereas a balanced child of size two already forbids it. The two records can have identical present sign information. This is an operational obstruction invisible to the continuous geometry.
 
 ## 4. Actual paths in the atlas
 

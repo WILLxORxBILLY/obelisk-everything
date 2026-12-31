@@ -6,7 +6,7 @@
 
 Take a fixed pair of disjoint events with positive and negative answers respectively. Reveal the sign outside the pair. For absolute masses $p,q$ the mixed area divided by $\pi$ is $H(p,q)=4pq/(p+q)$ and its reciprocal reading is $R=4/H=1/p+1/q$. In a static connected bipartite graph, differences of two solutions in reciprocal coordinates are constant on the positive shore and opposite on the negative shore. Follow each edge to see this. A known positive total covering the positive shore fixes the shift by strict monotonicity. Normalization alone need not. Even a single pair $(1/3,1/3)$ or $(1/4,1/2)$ gives $R=6$ with a suitable unused remainder. [Report 28](../glue/Gauge.md) includes complete normalized charts with two roots.
 
-Now acquire a transcript $Y$ at a common parent. Test the **same** two events on every posterior. Write $p',q'$ for posterior probabilities, $m=(p-q)/(p+q)$ and $m'$ correspondingly. The following exact identities use $Ep'=p$, $Eq'=q$:
+Now acquire a transcript $Y$ at a common parent. Test the **same** two events on every posterior. Write $p',q'$ for posterior probabilities, $m=(p-q)/(p+q)$ and $m'$ correspondingly. The following exact identities use $Ep'=p$, $Eq'=q$.
 $$
  ER'-R=E\left[\frac{(p'-p)^2}{p^2 p'}+\frac{(q'-q)^2}{q^2 q'}\right],
 $$
