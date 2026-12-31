@@ -166,7 +166,7 @@ class Circuit:
                     turns=sum(row[2] for row in self.groups),adds=sum(row[3] for row in self.groups),
                     gates=len(self.cmd),directed=len(count),wireBytes=len(b),sha256=digest(b),
                     constants=self.startwork-FREE,
-                    writes=sum(col(i,k).bit_count() for i in range(1,64) for k in range(4)),
+                    writes=2*sum(col(i,k).bit_count() for i in range(1,64) for k in range(4)),
                     trace=self.trace)
 def replay_source(directory):
     p=Circuit().build()

@@ -123,6 +123,11 @@ def build(write=True):
     e=HERE.parent/'evidence'
     L=json.loads((e/'ledger.json').read_text())
     raw=(e/'tape.bin').read_bytes()
+    import struct
+    commands=list(struct.iter_unpack("<HHB",raw))
+    for start,end,dst in [("calibrate","capture",74),("respond","follow",87)]:
+        block=commands[L["cuts"][start]:L["cuts"][end]]
+        assert sum(dst<=t<dst+10 for t,a,op in block)==L["writes"]==2040
     assert hashlib.sha256(raw).hexdigest()==L['sha256'] and len(raw)==L['gates']*5
     files={'capture.svg':capture(),'bank.svg':bank(),'moments.svg':moments(),'costs.svg':cost(L)}
     js=(HERE/'field.js').read_text()+'\nconst ledger='+json.dumps(L,separators=(',',':'))+';\n'
