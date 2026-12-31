@@ -1,6 +1,6 @@
 # 06 · How much does near equality force?
 
-[All checkpoints](../README.md) · [Source map](../MAP.md) · [Offline lab](lab.html) · [Computations](exact.json) · [Reveal tests](orders.json) · [27 heads](upstream.txt) · [PDF and TeX archive hashes](sha256.txt)
+[18-page illustrated report](Notes.pdf) · [All checkpoints](../README.md) · [Source map](../MAP.md) · [Offline lab](lab.html) · [Computations](exact.json) · [Reveal tests](orders.json) · [27 heads](upstream.txt) · [PDF and TeX archive hashes](sha256.txt)
 
 **The strongest written results concern Nguyen §11 questions 4 and 5.** A sparse tilting obstruction determines the common tolerance to leading order. An entry cap changes the exponent. Comparing predictions in two reveal orders gives a universal row factor that strictly improves $R$ exactly at nonuniform vectors with at least three positive entries. Independently, binary posterior area has a sharp entropy price and a coordinate reversal obstructs sequential levelwise colimits. These are written derivations for review. No claim of priority or general proof certification.
 
