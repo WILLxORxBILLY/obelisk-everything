@@ -1,5 +1,9 @@
 # Can a relationship define an expression?
 
+[**What survives a hit?**](MARKED.md) · [Interactive incidence atlas](mark.html) · [Replay](MARKED.md#replay)
+
+[54 · Effective triangle](REPORT-54.md) · [55 · Scalar fibres](REPORT-55.md) · [56 · Refinement](REPORT-56.md) · [57 · Actual twins](REPORT-57.md)
+
 [**Every root changes**](PULSE.md) · [Interactive contact atlas](pulse.html) · [Replay](PULSE.md#replay)
 
 [50 · Contact rank](REPORT-50.md) · [51 · Who moves first?](REPORT-51.md) · [52 · Native and peer audit](REPORT-52.md) · [53 · Whole learning runs](REPORT-53.md)
