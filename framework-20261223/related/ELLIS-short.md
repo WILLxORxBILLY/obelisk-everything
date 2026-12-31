@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`3b5df8d3…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_38.pl`) were run here on `c43179b6…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`00342c45…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_39.pl`) were run here on `3b5df8d3…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to fifty-fourth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to fifty-fifth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`, `EDGE.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -122,7 +122,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: what is there, where a tick has no length?** Near enough to a heavy body there is such a shell (54).
+**The question to force now is: is what falls past the edge of a black hole lost?** There it acts only a finite number of times, and nothing of it comes back. But items are kept (55).
 
 ## 8. How it was checked
 
@@ -164,3 +164,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 52 | `BOUND.md` |
 | | | 53 | `MOVE.md` |
 | | | 54 | `SHELLS.md` |
+| | | 55 | `EDGE.md` |

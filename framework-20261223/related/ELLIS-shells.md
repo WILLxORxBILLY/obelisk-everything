@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 30. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`aac4fccd…`), after `checks/ellis/computed/fix_shells.pl` (read first) was run here on `e5a93696…`; the result matches. The fix keeps the two sizes apart in section 3, as noted below. It was written at Billy's "Force the heavy body". It is about a formulation, against decision 3, as it says at its head.
+- The report matches the sha256 the Ellis session gave (`9223009a…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_shells_2.pl`) were run here on `aac4fccd…`; the result matches. First version `e5a93696…`, corrected by `fix_shells.pl`. `fix_shells_2.pl` (fifty-fifth run) withdraws the line that the rule cannot go on inside: shells at rest cannot, the rule can (`ELLIS-edge.md`). The fix keeps the two sizes apart in section 3, as noted below. It was written at Billy's "Force the heavy body". It is about a formulation, against decision 3, as it says at its head.
 - Lean: `checks/EllisShells.lean` (the report's `Shells.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, standard axioms only). `length_gap` and `tick_is_slope` take the two demands (`ticks`, `edges`) as given, as the report says.
 - `.obl`: `checks/ellis/obl/fiftyfourth/` holds `H1_shell_of_twelve.obl` and its generator `gen_h1.sh`, which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 11 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/shells.lean` (read first) was run here with 200 steps: one block's angle from the corners equals the formula (1.103416); for v = 3, 4, 5, 5.9, 5.99, 5.999, b = −5.625, −1.524, −0.180, 0.446, 0.493, 0.497 (formula −5.5, −1.5, −0.174, 0.448, 0.495, 0.4995); length × gap and tick / slope stay to a few parts in a million, and the third demand holds. As the report's table says.
@@ -92,7 +92,7 @@ Nothing new in the law. The start must say that the net is fine: at least about 
 
 ## 8. The next reduction
 
-Near enough to a heavy body there is a shell where a tick has no length. The rule cannot go on inside as it stands. Ellis, with S. Hawking, showed that by Einstein's law such places cannot be avoided, and that something must end there. On a net a gap cannot open without end (`EXPAND.md`). **So the question to force is: what is there, where a tick has no length?**
+Near enough to a heavy body there is a shell where a tick has no length. Shells at rest cannot go on inside. (This line first said that the rule cannot. It can: see `EDGE.md`.) Ellis, with S. Hawking, showed that by Einstein's law such places cannot be avoided, and that something must end there. On a net a gap cannot open without end (`EXPAND.md`). **So the question to force is: what is there, where a tick has no length?** (`EDGE.md`: nothing. Who falls passes it. The end comes later.)
 
 ## 9. How it was checked
 
