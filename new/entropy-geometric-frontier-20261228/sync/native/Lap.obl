@@ -1,0 +1,45 @@
+# f and f+d give the same answer on the preparation. The difference acts on another port.
+model Lap {
+ port [f,d,a,b]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+z = other(a,a)
+ad = other(a,d)
+g = other(f,d)
+case entry = [z,z,d,d,a,a,ad,ad]
+case post = [turn(f,z),turn(g,z),turn(f,d),turn(g,d),turn(f,a),turn(g,a),turn(f,ad),turn(g,ad)]
+case undo = [turn(f,turn(f,z)),turn(g,turn(g,z)),turn(f,turn(f,d)),turn(g,turn(g,d)),turn(f,turn(f,a)),turn(g,turn(g,a)),turn(f,turn(f,ad)),turn(g,turn(g,ad))]
+case calib = [turn(f,a),turn(g,a),turn(f,a),turn(g,a),turn(f,a),turn(g,a),turn(f,a),turn(g,a)]
+case drift = [turn(f,b),turn(g,b),turn(f,b),turn(g,b),turn(f,b),turn(g,b),turn(f,b),turn(g,b)]
+read odd = [0,1,0,1,0,1,0,1]
+read signal = compare(f,entry)
+read afterlap = compare(g,entry)
+read silent = compare(d,entry)
+read old = compare(b,entry)
+read fixed = compare(b,post)
+read paid = other(old,fixed)
+read isolated = compare(b,calib)
+read carriedf = compare(a,drift)
+read carriedd = compare(b,drift)
+read carried = other(fixed,change(carriedf,compare(f,post)))
+read zero = other(signal,signal)
+prove force(zero,0,other(signal,afterlap),0)
+prove force(zero,0,silent,0)
+prove force(zero,0,other(paid,change(odd,signal)),0)
+prove force(zero,0,other(isolated,odd),0)
+prove force(zero,0,other(carriedd,odd),0)
+prove force(zero,0,other(carried,old),0)
+refute covers([signal,old,afterlap,silent,carried],odd)
+refute covers([signal,old,afterlap,silent,carried],fixed)
+refute covers([signal,old,afterlap,silent,carried,paid],odd)
+prove covers([isolated],odd)
+prove covers([isolated,signal],paid)
+prove covers([paid,old],fixed)
+read restoredf = other(compare(f,entry),compare(f,undo))
+prove force(zero,0,restoredf,0)
+read restoredd = other(compare(d,entry),compare(d,undo))
+prove force(zero,0,restoredd,0)
+read restoreda = other(compare(a,entry),compare(a,undo))
+prove force(zero,0,restoreda,0)
+read restoredb = other(compare(b,entry),compare(b,undo))
+prove force(zero,0,restoredb,0)

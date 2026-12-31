@@ -1,0 +1,52 @@
+# Three turns give the addition and its dual in the same slot.
+model Lift {
+ port [u,v,a,b]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+z = other(u,u)
+w = other(u,v)
+s0 = z
+s1 = other(z,b)
+s2 = other(z,a)
+s3 = other(other(z,a),b)
+s4 = other(z,v)
+s5 = other(other(z,v),b)
+s6 = other(other(z,v),a)
+s7 = other(other(other(z,v),a),b)
+s8 = other(z,u)
+s9 = other(other(z,u),b)
+s10 = other(other(z,u),a)
+s11 = other(other(other(z,u),a),b)
+s12 = other(other(z,u),v)
+s13 = other(other(other(z,u),v),b)
+s14 = other(other(other(z,u),v),a)
+s15 = other(other(other(other(z,u),v),a),b)
+case entry = [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]
+case post = [turn(w,turn(v,turn(u,s0))),turn(w,turn(v,turn(u,s1))),turn(w,turn(v,turn(u,s2))),turn(w,turn(v,turn(u,s3))),turn(w,turn(v,turn(u,s4))),turn(w,turn(v,turn(u,s5))),turn(w,turn(v,turn(u,s6))),turn(w,turn(v,turn(u,s7))),turn(w,turn(v,turn(u,s8))),turn(w,turn(v,turn(u,s9))),turn(w,turn(v,turn(u,s10))),turn(w,turn(v,turn(u,s11))),turn(w,turn(v,turn(u,s12))),turn(w,turn(v,turn(u,s13))),turn(w,turn(v,turn(u,s14))),turn(w,turn(v,turn(u,s15)))]
+case undo = [turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s0)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s1)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s2)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s3)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s4)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s5)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s6)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s7)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s8)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s9)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s10)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s11)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s12)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s13)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s14)))))),turn(u,turn(v,turn(w,turn(w,turn(v,turn(u,s15))))))]
+read entryu = compare(a,entry)
+read postu = compare(a,post)
+read undou = compare(a,undo)
+read entryv = compare(b,entry)
+read postv = compare(b,post)
+read undov = compare(b,undo)
+read entrya = compare(u,entry)
+read posta = compare(u,post)
+read undoa = compare(u,undo)
+read entryb = compare(v,entry)
+read postb = compare(v,post)
+read undob = compare(v,undo)
+read zero = other(entryu,entryu)
+prove force(zero,0,other(entryu,undou),0)
+prove force(zero,0,other(entryv,undov),0)
+prove force(zero,0,other(entrya,undoa),0)
+prove force(zero,0,other(entryb,undob),0)
+prove force(zero,0,other(postu,other(entryu,entryb)),0)
+prove force(zero,0,other(postv,other(entryv,entrya)),0)
+prove force(zero,0,other(posta,entrya),0)
+prove force(zero,0,other(postb,entryb),0)
+refute covers([entryu],postu)
+refute covers([entryv],postv)
+refute covers([postu,postv],entryu)
+prove covers([postu,postb],entryu)
+prove covers([postv,posta],entryv)
