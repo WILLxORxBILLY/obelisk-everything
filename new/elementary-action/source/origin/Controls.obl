@@ -1,0 +1,32 @@
+model Shutter {
+ port [e,f,twin]
+ compare = [[0,1,1],[1,0,0],[1,0,0]]
+}
+zero = other(e,e)
+armed = turn(e,f)
+erased = turn(e,armed)
+redirected = turn(e,twin)
+case actual = [armed,f,f]
+case offered = [armed,redirected,f]
+case restored = [erased,f,f]
+read changed = compare(f,actual)
+read presentation = compare(f,offered)
+read terminal = compare(f,restored)
+read paid = [1,0,0]
+read reported = [1,1,0]
+read cold = [0,0,0]
+prove force(cold,0,other(changed,paid),0)
+prove force(cold,0,other(presentation,reported),0)
+prove force(cold,0,other(terminal,cold),0)
+refute covers(presentation,paid)
+refute covers(terminal,paid)
+prove covers(changed,paid)
+prove force(presentation,1,paid,"free")
+prove force(terminal,0,paid,"free")
+case apertures = [f,armed]
+read opened = compare(f,apertures)
+read sameValues = [0,0]
+read mustCapture = [0,1]
+refute covers(sameValues,mustCapture)
+prove covers([sameValues,opened],mustCapture)
+prove force(opened,1,mustCapture,1)

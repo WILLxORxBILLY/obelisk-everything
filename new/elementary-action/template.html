@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elementary action · Obelisk</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4ed;--fg:#15333d;--soft:#4e666b;--green:#006c5c;--orange:#ae4219;--line:#bfcec9;--tile:#fffefa;--pale:#d9eee6;--fire:#ffe6cf}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2229;--fg:#ecf6f3;--soft:#b9cecc;--green:#83e4c1;--orange:#ffb086;--line:#456069;--tile:#162e38;--pale:#204d45;--fire:#613726}}
+*{box-sizing:border-box}body{margin:auto;padding:24px 4vw 54px;max-width:1270px;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui,sans-serif}
+header,.tool,.spread,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}a{color:var(--green)}h1,h2,p{margin:0}h1{font:clamp(31px,4vw,53px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:24px 0 8px}
+h2{font:27px/1.2 Georgia,serif;margin-bottom:9px}h3{margin:0 0 8px}p{max-width:85ch}small,.sub{color:var(--soft)}
+.tag,.num,.word{font:bold 13px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}.tag.b,.b .tag,.b .num{color:var(--orange)}
+button,select{min-height:41px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:7px;background:var(--tile);color:inherit;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}nav{margin:23px 0 17px}nav button{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+article,.panel{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--tile);min-width:0;overflow-wrap:anywhere}article{border-top:4px solid var(--green)}article.b{border-top-color:var(--orange)}.num{font-size:30px;letter-spacing:-.04em}.word{font-size:18px}
+svg{display:block;max-width:100%;width:100%;touch-action:none;cursor:grab;user-select:none}svg:active{cursor:grabbing}svg text{fill:var(--fg);font:600 15px ui-monospace,monospace;text-anchor:middle;dominant-baseline:central}
+.stat{padding-top:9px;border-top:1px solid var(--line)}.explain{background:var(--pale);padding:16px 22px;border-radius:12px;margin:14px 0}.tool{margin:13px 0}input{accent-color:var(--green);max-width:100%;cursor:pointer}input[type=range]{width:min(390px,80vw)}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;text-align:center}th,td{padding:6px 2px;border-bottom:1px solid var(--line)}td.on{background:var(--fire);font-weight:800}th{font-weight:600}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:22px}#steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#steps button{padding:3px}#steps .past{background:var(--pale)}.bars{display:flex;flex-wrap:wrap;margin:14px 0;gap:5px}.bars span{font:14px monospace;background:var(--pale);padding:8px;border-radius:5px}.bars .warn{background:var(--fire)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}article,.panel{padding:15px}body{padding-top:13px}#steps{grid-template-columns:repeat(4,1fr)}button,select{padding:6px 9px}.tag{font-size:12px}}
+</style>
+<header><span class="tag">Obelisk &nbsp; / &nbsp; Research instrument</span><span class="sub">Elementary action &nbsp; · &nbsp; Offline</span></header>
+<h1>What breaks the tie?</h1><p class="sub">Two graphs give the same update for every input. Change what happens before the contributions are added.</p>
+<nav aria-label="Experiments"><button data-tab="graphs">01 &nbsp; Return</button><button data-tab="panel">02 &nbsp; Aperture</button><button data-tab="cost">03 &nbsp; Capacity</button><button data-tab="tap">04 &nbsp; Capture</button></nav>
+<section id="graphs">
+<div class="tool"><select id="rank" aria-label="Frame size"><option value="eight">8 sites · cube pair</option><option value="six">6 sites · minimum</option></select>
+<select id="op" aria-label="Operation"><option value="Y">Same-lane product</option><option value="L">Ordinary aggregate</option><option value="R">Three-turn return</option></select>
+<label id="first">x <select id="x"></select></label><label>y <select id="y"></select></label><label>Read <select id="z"></select></label><button id="default">Reset</button></div>
+<div class="grid" id="decks"></div>
+<p class="sub">Drag either diagram or use its arrow keys. Both views turn together. Outlined nodes contribute to the displayed sum. Numbers name ambient profiles. Positions are for drawing only.</p>
+<div class="explain" id="outcome" aria-live="polite"></div><p id="description"></p>
+</section>
+<section id="panel" hidden><h2>Can you make the rival return 00?</h2>
+<p>Set one fixed aperture for the two comparisons. The instrument learns the weight. The slot buttons below are the simulator’s private settings.</p>
+<div class="tool" id="mask"><b>Slots</b></div><div id="aperture" class="explain" aria-live="polite"></div>
+<div id="tables" class="grid"></div><p>The matrices show every pin pair to audit the result. The panel pays for the two highlighted cells. At size zero or four the entire matrix is identical.</p></section>
+<section id="cost" hidden><h2>How much control do you have?</h2><label class="tool">Unpinned sites <input id="r" type="range" min="1" max="256" value="12"><b id="size"></b></label>
+<div class="grid"><article><div class="tag">Programmable slots</div><div id="free" class="num"></div><p>Choose any subset of stable slots per call. Assign at most three sites to each binary word.</p></article>
+<article class="b"><div class="tag">Common launches</div><div id="blind" class="num"></div><p>Request a full same-lane response for one common challenge. Pair axes of any reference basis.</p></article></div>
+<div class="panel"><h3>Program the addressable slots</h3><label>Masks <input type="range" id="m" min="0" max="7"><b id="budget"></b></label>
+<div id="bins" class="bars"></div><p id="capacity" aria-live="polite"></p></div>
+<div class="explain">Each call here returns a complete operator. Both bounds allow adaptive choices and arbitrary orthogonal bases. A restricted family can require fewer calls.</div></section>
+<section id="tap" hidden><h2>A change on which recipient?</h2><p>Choose the route of the contribution from 7. Compare the numeric answer at 64 with a fixed monitor on the actual recipient during a pulse by 16.</p>
+<div class="tool"><select aria-label="Recipient mode" id="route"><option>Genuine</option><option>Equal-valued copy</option><option>Skip</option><option>Undo before capture</option></select></div>
+<div class="panel" id="trace" aria-live="polite"></div>
+<div class="grid"><article><div class="tag">Origin 43 &nbsp; / &nbsp; held version</div><h3>Four folds and ten transfers</h3>
+<label>Order <select id="order"></select></label><div class="tool" id="steps"></div><p id="state"></p></article>
+<article class="b"><div class="tag">Blueprint 15 &nbsp; / &nbsp; independent bank</div><h3 id="demand"></h3><p id="payment"></p><div class="bars" id="packet"></div><p id="position"></p></article></div>
+<p class="sub">Select a step to inspect a successful schedule on table II. Alternate orderings are the mathematical service test. The published priority device executes order 1. This apparatus has its own installed taps. It supplies no map to cube sites.</p></section>
+<footer class="sub">Exact binary comparison tables &nbsp; / &nbsp; All calculations run in this page. &nbsp; <a href="README.md">Research notes</a></footer>
+<script>
+const D=@@FRAMES@@,C=@@COSTS@@,S=@@SERVICE@@;
+const el=id=>document.getElementById(id), each=(q,f)=>document.querySelectorAll(q).forEach(f),val=k=>+el(k).value;
+each('nav button',b=>b.onclick=()=>{each('section',s=>s.hidden=s.id!==b.dataset.tab);each('nav button',a=>a.setAttribute('aria-pressed',a===b))});
+document.querySelector('nav button').click()
+let yaw=.61,tilt=.43,bank;
+@@ROTATE@@
+const obj=i=>bank.frames[i],pair=(a,b)=>{let m=bank.lap[a]&b,r=0;while(m){r^=1;m&=m-1}return r},turn=(v,y)=>y^(pair(v,y)?v:0)
+function trial(i,x,y,z,op){
+ let w=obj(i).sites.map(v=>op==='L'?turn(v,y)^y:op==='R'?turn(v,turn(x,turn(v,y)))^y:turn(turn(v,x)^x,y)^y)
+ let total=w.reduce((a,b)=>a^b,0);return {w,total,bit:pair(z,total)}
+}
+function draw(){
+ let op=el('op').value,x=val('x'),y=val('y'),z=val('z'),ans=[];
+ el('first').style.display=op==='L'?'none':'inline-flex';
+ for(let i=0;i<2;i++){
+  const f=obj(i),col=i?'var(--orange)':'var(--green)',a=trial(i,x,y,z,op);ans.push(a.bit)
+  const pts=f.sites.map((v,j)=>{
+   let X=(j&1?1:-1),Z=(j&2?1:-1),Y=(j&4?-1:1);
+   if(f.sites.length===6){X=Math.cos(j*Math.PI/3)*1.4;Y=Math.sin(j*Math.PI/3)*1.22;Z=j%2?.65:-.65}
+   let u=X*Math.cos(yaw)+Z*Math.sin(yaw),w=Z*Math.cos(yaw)-X*Math.sin(yaw),h=Y*Math.cos(tilt)-w*Math.sin(tilt);
+   return {x:241+u*112,y:172+h*84,d:w*Math.cos(tilt)+Y*Math.sin(tilt),v,on:a.w[j]!==0,delta:a.w[j]}
+  })
+  let g=f.edges.map(([j,k])=>{let p=pts[j],q=pts[k];return `<line x1="${p.x}" x2="${q.x}" y1="${p.y}" y2="${q.y}" stroke="${p.on||q.on?col:"var(--line)"}" stroke-width="2.5"/>`}).join('')
+  for(let p of pts.sort((a,b)=>a.d-b.d)){
+   g+='<g transform="translate('+p.x+','+p.y+')"><title>Profile '+p.v+' · change '+p.delta+'</title><circle r="21" stroke="'+(p.on?col:'var(--line)')+'" stroke-width="'+(p.on?4:1.6)+'" fill="'+(p.on?(i?'var(--fire)':'var(--pale)'):'var(--tile)')+'"/><text y="1">'+p.v+'</text></g>'
+  }
+  el('svg'+i).innerHTML=g;el('sum'+i).textContent='Sum '+a.total;el('bit'+i).textContent='Bit '+a.bit;el('terms'+i).textContent='Changes   '+(a.w.filter(Boolean).join(' ⊕ ')||'none')
+ }
+ el('outcome').textContent=ans[0]===ans[1]?'This reader ties at '+ans[0]+'. '+(op==='L'?'The entire operator agrees.':'The full sums or a different challenge may still separate the frames.'):'The reader separates the frames with '+ans.join(' versus ')+'. The test requires a real return to each factor before summation.'
+ el('description').textContent={L:'Each site turns y once. Add all differences from y.',Y:'Turn x locally and cancel x. Use that difference as the actor on y. Add all differences from y.',R:'Start at y. Turn by the resident profile, by x, then by that same resident again. Sum the differences from y.'}[op]
+}
+function reset(){
+ bank=D[el('rank').value];yaw=.61;tilt=.43;el('op').value='Y'
+ for(let k of ['x','y','z']){el(k).replaceChildren();for(let j=0;j<bank.lap.length;j++)el(k).add(new Option(j,j))}
+ el('x').value=16;el('y').value=32;el('z').value=bank.rows.length===8?64:1
+ el('decks').innerHTML=bank.frames.map((f,i)=>'<article class="'+(i?'b':'')+'"><div class="spread"><span class="tag">'+(i?'U / Rival':'E / Axes')+'</span><b>'+f.edges.length+' contacts</b></div><svg viewBox="0 0 482 344" tabindex="0" role="img" aria-label="Rotate '+f.edges.length+' contact graph" id="svg'+i+'"></svg><div class="spread stat"><strong id="sum'+i+'"></strong><span class="num" id="bit'+i+'"></span></div><small id="terms'+i+'"></small></article>').join('')
+ for(let i=0;i<2;i++)rotate(el('svg'+i),draw)
+ draw()
+}
+el('rank').onchange=el('default').onclick=reset;for(let k of ['op','x','y','z'])el(k).onchange=draw;reset()
+
+let m=1
+for(let i=0;i<4;i++){
+ let b=document.createElement('button');b.textContent=String.fromCharCode(65+i);b.onclick=()=>{m^=1<<i;mask()};el('mask').append(b)
+}
+function mask(){
+ let v=D.masks[m],pins=[16,32,64,128];
+ each('#mask button',(b,i)=>b.setAttribute('aria-pressed',!!(m>>i&1)))
+ el('aperture').textContent='Size '+v.k+'   ·   '+(v.word==='00'?'No separation. Use a proper, nonempty mask.':v.panel.map(([i,j])=>pins[i]+' × '+pins[j]).join('  then  ')+'    ·    E 00    /    U '+v.word)
+ el('tables').innerHTML=v.scores.map((rows,i)=>'<article class="'+(i?'b':'')+'"><div class="spread"><span class="tag">'+(i?'U / Rival':'E / Axes')+'</span><span class="num">'+(i?v.word:'00')+'</span></div><table><thead><tr><th>×</th>'+pins.map(p=>'<th>'+p+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,j)=>'<tr><th>'+pins[j]+'</th>'+r.map((b,k)=>'<td class="'+(v.panel.some(([s,t])=>s===j&&k===t)?'on':'')+'">'+b+'</td>').join('')+'</tr>').join('')+'</tbody></table></article>').join('')
+}
+mask()
+function capacity(adjust){
+ let n=val('r'),a=C[n-1];if(adjust)el('m').value=a.free;
+ let q=val('m'),bins=Math.min(n,2**q),w=Math.ceil(n/bins)
+ el('size').textContent=n;el('budget').textContent=q;el('free').textContent=a.free+' masks';el('blind').textContent=a.blind+' slices'
+ el('bins').innerHTML=Array.from({length:bins},(_,i)=>{let size=Math.floor(n/bins)+(i<n%bins);return '<span class="'+(size>3?'warn':'')+'">'+(q?i.toString(2).padStart(q,'0'):'∅')+' × '+size+'</span>'}).join('')
+ el('capacity').textContent='Balanced assignment. Largest group '+w+'. '+(w<=3?'The unordered basis is determined.':'Four columns in one group can change together without changing any recorded mask.')
+}
+el('r').oninput=()=>capacity(true);el('m').oninput=()=>capacity(false);capacity(true)
+function route(){
+ let j=el('route').selectedIndex;
+ el('trace').innerHTML=['Offered joint bit','Offered difference','Fixed monitor','Monitored joint bit','Transported','After undo'].map((a,i)=>'<div class="spread stat"><span>'+a+'</span><span class="word">'+['1100','1100','1000','1000','0000','0000'][i][j]+'</span></div>').join('')
+}
+el('route').onchange=route;route()
+S.traces.forEach((t,i)=>el('order').add(new Option((i+1)+' · '+t.slice(0,3)+' / '+t.slice(3,5)+' / '+t.slice(5,8)+' / '+t.slice(8),i)))
+let step=2
+function service(){
+ let order=S.traces[val('order')],p=0,t=0,recs=[],keys=[]
+ el('steps').replaceChildren()
+ S.steps.forEach(([c,open,num],i)=>{
+  if(c==='F'){t++;keys.push(-1)}else{c=t+order[p++];let j=S.steps.findIndex(s=>s[0]===c);keys.push(S.steps[j][2]-1);if(i<=step)recs.push(S.ids[keys[i]])}
+  let b=document.createElement('button');b.textContent=c==='F'?'Fold '+t:'T'+c[1];b.className=i<step?'past':'';b.onclick=()=>{step=i;service()};b.setAttribute('aria-pressed',i===step);el('steps').append(b)
+ })
+ let [c,open,num]=S.steps[step],a=keys[step],j=S.steps.filter(s=>s[0]!=='F')[a]
+ el('state').textContent='Step '+(step+1)+' of 14. Shutter '+(open?'open':'closed')+'. '+num+' cells paid. '+(num===10?'Release ready.':'')
+ el('demand').textContent=c==='F'?'Fold committed':'Tap '+j[0][1]+' · phase '+(j[0][0]-1)
+ el('payment').textContent=c==='F'?'No site receipt at a fold.':'Fixed code '+S.ids[a]+'. Scalar '+S.numerators[a]+' / '+(24*4**j[0][0])+'.'
+ el('packet').innerHTML=recs.map((b,i)=>'<span class="'+(S.ids[i]===b?'':'warn')+'">'+b+'</span>').join('')
+ el('position').textContent=recs.every((b,i)=>S.ids[i]===b)?'The chronological prefix agrees.':'All transfers are legal. The chronological prefix differs. Phase and tap still identify each cell.'
+}
+el('order').onchange=service;service()
+</script></html>
