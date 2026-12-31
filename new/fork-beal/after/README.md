@@ -2,7 +2,7 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
-[Report 10](guard/README.md) investigates a single retained seed under disclosed guards.
+[Report 10](guard/REPORT.md) investigates a single retained seed under disclosed guards.
 
 [Report 09](factor/REPORT.md) studies disclosed gate structure and recovery of actual witnesses.
 

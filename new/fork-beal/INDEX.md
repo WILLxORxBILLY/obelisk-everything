@@ -2,7 +2,7 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
-* [10 · Guarded search](after/guard/README.md) · [Lean](after/guard/rebuild.log) · [Obelisk](after/guard/native/verify.log) · [Lists](after/guard/phases.log) · [Rank masks](after/guard/residue.log).
+* [10 · Guarded search](after/guard/REPORT.md) · [Index](after/guard/README.md) · [Seven views](after/guard/render.log) · [Lean](after/guard/rebuild.log) · [Obelisk](after/guard/native/verify.log) · [Lists](after/guard/phases.log) · [Rank masks](after/guard/residue.log).
 
 * [09 · Disclosed gates and witness recovery](after/factor/REPORT.md) · [Replay](after/factor/README.md) · [Lean](after/factor/rebuild.log) · [Seven views](after/factor/render.log) · [Native replay](after/factor/native/verify.log) · [Support](after/factor/SHIFT.md).
 

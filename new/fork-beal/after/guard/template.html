@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>10 / Guarded search · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172938;font:16px/1.46 system-ui,sans-serif;--ink:#172938;--sea:#125c69;--gold:#b84724;--mist:#d6e6e3;--sand:#f6e4d7}
+main{width:min(1140px,94%);margin:auto;padding:22px 0}header,.flex,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #bfc7c7}header b,.tag,.ey,small,.mono{font:600 12px/1.5 ui-monospace,'Liberation Mono',monospace;letter-spacing:.06em}header b,.ey,.tag{color:var(--sea);text-transform:uppercase}.tag{background:#dfefe9;display:inline-block;padding:4px 9px;border-radius:4px}.amber{background:var(--sand);color:#843100}.gray{background:#eee;color:#394659}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 8px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 9px}p{color:#455566}p+p{margin-top:10px}button,select{font:600 14px system-ui;color:var(--ink);border:1px solid #bccacc;border-radius:6px;background:white;padding:8px 12px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible{outline:3px solid #d88b40}nav{gap:5px;margin:13px 0 18px}nav button{font-size:13px;padding:7px 11px;background:transparent;border-color:transparent}button.on{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;margin:16px 0}.box{background:white;border:1px solid #d7dddc;border-radius:11px;padding:20px;min-width:0;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 0;gap:10px}.stat{border-top:2px solid #85aba4;background:#fbfbf8;padding:10px 13px;overflow-wrap:anywhere}.stat strong{font:600 26px/1.2 ui-monospace,monospace;display:block}.stat span,small,.caption,label{display:block;font-size:13px;color:#516270}.caption{margin:9px 0 0}label select{display:block;margin-top:4px}.row{align-items:end;margin:12px 0}.ey{margin:13px 0 5px}.note{background:#e4efeb;border-left:4px solid var(--sea);padding:11px 14px;border-radius:1px 7px 7px 1px;margin:14px 0;color:#11483f}.warn{background:#fff2e6;border-color:var(--gold);color:#80350e}.word{font:500 14px/1.55 ui-monospace,monospace;word-break:break-all;background:#f0f3f4;padding:8px 11px;max-height:145px;overflow:auto;border-radius:5px}.bits{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:16px 0}.bits button{padding:8px 0;font:700 18px monospace}.bits button:last-child{border-color:var(--gold)}.bits small{font-weight:400;font-size:11px;color:inherit}.bit{background:var(--sea);color:white}.bit:hover{color:white;background:#00514d}
+svg{display:block;width:100%;height:auto;margin:10px auto}svg text{font:13px system-ui;fill:var(--ink)}.mini{max-width:400px}.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 3px;background:var(--sea)}.key.o{background:var(--gold)}.key.w{background:#dce5e8}.matrix{display:grid;gap:3px;margin:10px auto}.cell{background:#e9eeee;text-align:center;padding:8px 0;border-radius:4px;min-width:0;font:600 15px/1.2 monospace}.cell.teal{background:#056d64;color:white}.cell.red{background:var(--gold);color:#fff}.cell.sel{box-shadow:inset 0 0 0 3px #eeac34}
+table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #e3e7e7}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#546470}details{margin:12px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:14px}footer{color:#485e68;padding:12px 0;font-size:13px;border-top:1px solid #bbc8c7}.rule{display:flex;gap:13px;align-items:start;padding:12px 0;border-bottom:1px solid #ddd}.rule b{font-size:15px}.rule p{font-size:14px}.rule .tag{min-width:67px;text-align:center}.trace{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:10px 0}.dot{aspect-ratio:1.15;padding:0;border:0;background:#e3eaeb;border-radius:2px}.dot.pos{background:var(--sea)}.dot.now{outline:3px solid #f79545;z-index:1}.dot:hover{background:#ec9656}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:6px;font-size:12px}.stat strong{font-size:21px}.box{padding:14px}.stat{padding:8px}.rule{display:block}.rule .tag{margin-bottom:6px}table{font-size:12px}th,td{padding:5px 2px}header{gap:3px}.cell{font-size:12px}}@media(max-width:450px){.bits{gap:2px}.cell{font-size:11px}.matrix{gap:2px}.tag{font-size:11px}.word{font-size:12px}.bits button{font-size:15px}main{width:94%}}
+</style>
+<main><header><b>Obelisk &nbsp; / &nbsp; Fork · Beal &nbsp; / &nbsp; 10</b><small>Guarded search &nbsp; × &nbsp; One verified witness</small></header>
+<nav aria-label="Explore"></nav><section id=page></section>
+<footer>Report 10 · All figures run offline. Counts use the serialized source and the tagged gate CNF. Uniform synthesis for arbitrary dense circuits remains open.</footer></main>
+<script>
+'use strict';
+const D=@@DATA@@,S=D.native,U=S.source, $=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),bits=(j,k)=>j.toString(2).padStart(k,'0'),f=x=>typeof x==='number'?x.toLocaleString('en-US'):x,join=a=>a.join(''),tag=(s,c='')=>`<span class="tag ${c}">${s}</span>`,
+head=(a,b,c='Finite control',d='amber')=>tag(c,d)+`<h1>${a}</h1><p>${b}</p>`,
+stats=(...a)=>`<div class=stats>${join(a.map(([u,v])=>`<div class=stat><strong>${f(u)}</strong><span>${v}</span></div>`))}</div>`,
+box=(t,s)=>`<article class=box><h2>${t}</h2>${s}</article>`,grid=(x,y)=>`<div class=grid>${x}${y}</div>`,msg=(s,w=false)=>`<div class="note ${w?'warn':''}">${s}</div>`,
+sel=(id,t,vs,h)=>`<label>${t}<select id="${id}" onchange="pick('${id}',this.value)">${join(vs.map((v,i)=>`<option value="${i}" ${h===i?'selected':''}>${v}</option>`))}</select></label>`,
+row=(...s)=>`<div class=row>${s.join('')}</div>`,cap=s=>`<p class=caption>${s}</p>`,ey=s=>`<div class=ey>${s}</div>`,word=s=>`<div class=word>${s}</div>`,
+matrix=(M,t=x=>x?'teal':'')=>`<div class=matrix style="grid-template-columns:repeat(${M[0].length},1fr)">${join(M.flatMap((r,i)=>r.map((x,j)=>`<span class="cell ${t(x,i,j)}">${x}</span>`)))}</div>`,
+table=(heads,rows)=>`<table><thead><tr>${join(heads.map(h=>`<th>${h}</th>`))}</tr></thead><tbody>${join(rows.map(r=>`<tr>${join(r.map(x=>`<td>${f(x)}</td>`))}</tr>`))}</tbody></table>`,
+svg=(h,s,t)=>`<svg viewBox="0 0 500 ${h}" role="img" aria-label="${t}">${s}</svg>`,line=(x,y,a,b,c='#cadae0')=>`<path d="M${x} ${y}L${a} ${b}" stroke="${c}" stroke-width="1.5"/>`,
+text=(x,y,s,col='#233644',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col}">${s}</text>`,
+sea='#125c69',rust='#b84724',
+plot=(series,labs,desc)=>{let high=Math.max(1,...series.flat()),n=labs.length,X=i=>44+433*i/(n-1),Y=v=>182-153*v/high;
+return svg(218,join([0,.25,.5,.75,1].map(p=>line(42,Y(p*high),481,Y(p*high))+text(34,Y(p*high)+5,Math.round(p*high*10)/10,'#637686','end')))+join(labs.map((s,i)=>text(X(i),204,s)))+join(series.map((v,j)=>`<polyline fill="none" stroke="${[sea,rust,'#5448ad'][j]}" stroke-width="3" points="${v.map((y,i)=>[X(i),Y(y)].join(',')).join(' ')}"/>`+join(v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${j?3:5}" fill="${[sea,rust,'#5448ad'][j]}"/>`)))),desc)};
+
+const st={seed:1,region:1,level:1,phase:2,test:0,tape:0,limit:0,graph:341,dim:4,order:4,wrong:0,sign:4,flip:0,k:2};
+let section=0;
+function pick(k,v){st[k]=+v;draw()}
+const press=(k,v,l,a=false)=>`<button class="${a?'on':''}" onclick="pick('${k}',${v})">${l}</button>`;
+const detail=(t,v)=>`<details><summary>${t}</summary>${word(v)}</details>`;
+function model(row){
+ let state=[...row.seed].map(Number).concat([0,1]);
+ for(let t of U.gates)state.push(t.length===1?1-state[t[0]]:state[t[0]]&state[t[1]]);
+ let m=[1,...state],fail=U.clauses.filter(c=>!c.some(([j,v])=>m[j]===v)).length;
+ if((!fail)!==!!row.enabled||(!fail&&m.join('')!==U.models[row.seed]))throw Error('incorrect model');
+ return {fail,word:m.join('')}}
+function witness(){
+ let r=S.rows[st.seed],m=model(r),scope=x=>[x.chosen,x.guard,x.enabled][st.region],size=S.rows.filter(scope).length;
+ let a=row(sel('region','Show verified support',['One chosen word','One guard · x = 00','All four guards'],st.region))+
+ `<div class=matrix style="grid-template-columns:repeat(8,1fr)">${join(S.rows.map((v,i)=>`<button title="Seed ${v.seed}" aria-label="Seed ${v.seed}" class="cell ${scope(v)?'teal':v.enabled?'red':''} ${i===st.seed?'sel':''}" onclick="pick('seed',${i})">${v.enabled}</button>`))}</div>`+
+ cap('Rows give x₁x₂, columns give y₁y₂z in binary order. Blue retains a passing seed. Orange passes outside this selection. Choose a cell to inspect the candidate.')+
+ ey('The actual enable circuit')+
+ svg(173,join([0,1].map(i=>{let x=102+i*186;return line(x-44,16,x,65)+line(x+44,16,x,65)+line(x,75,198,113)+text(x-44,13,'x'+(i+1)+' = '+r.seed[i])+text(x+44,13,'y'+(i+1)+' = '+r.seed[i+2])+`<rect x="${x-41}" y="45" width="82" height="32" rx="5" fill="${(i?r.q:r.p)?sea:'#e5eceb'}"/>`+text(x,66,'AND  '+(i?r.q:r.p),(i?r.q:r.p)?'white':sea)}))+line(420,65,219,113)+text(420,55,'z = '+r.seed[4])+`<rect x="122" y="106" width="188" height="44" rx="7" fill="${r.enabled?sea:rust}"/>`+text(216,133,'XOR → enable  '+r.enabled,'white'),'Gate evaluation')+
+ cap('Two shared products. Each successful seed determines one full model with prefix one.');
+ let b=ey('Candidate · '+r.seed)+word(m.word)+msg(m.fail?'Rejected by '+m.fail+' clause. This gives no witness.':'Verified on all 45 clauses. '+(scope(r)?'The selected guard retains this seed.':'This seed falls outside the selection.'),!!m.fail)+row(press('seed',st.seed^1,'Reverse z'),press('seed',1,'Chosen witness'))+
+ table(['Record','Mass','Prefix'],[['One word','1 / 32','1'],['One row guard','4 / 32','1'],['Four guards','16 / 32','1']])+
+ msg('Every sound rectangle here holds at most four seeds. All four row guards are needed to cover the whole fibre. One word already certifies existence.')+detail('168 source bits',U.circuit)+detail('742 CNF bits',U.cnf);
+ return head('One word can be enough','The enabled relation is z XOR x₁y₁ XOR x₂y₂. Choosing a real witness and retaining every success are different tasks.','Native .obl · Lean','')+
+ stats([size,'retained seeds'],[16,'enabled seeds'],[24,'model bits'],[742,'formula bits'])+grid(box('01 / Which inputs survive?',a),box('02 / Check the complete assignment',b))}
+function phases(){
+ let P=D.phases,q=P.rounds[st.level],bad=q.bad.includes(st.phase);
+ let a=row(sel('level','Prefix depth',arr(11).map(i=>i+1),st.level))+
+ table(['Child','Live suffixes','Density','Kept'],q.children.map((s,i)=>[s,q.numerators[i]+' / '+q.denominator,(100*q.numerators[i]/q.denominator).toFixed(2)+'%',q.kept.includes(s)?'yes':'—']))+
+ ey('13 shifted threshold groups')+
+ `<div class=matrix style="grid-template-columns:repeat(7,1fr)">${join(arr(13).map(i=>`<button class="cell ${q.bad.includes(i)?'red':'teal'} ${i===st.phase?'sel':''}" onclick="pick('phase',${i})">${i}</button>`))}</div>`+
+ cap('Orange marks groups with an invalid comparison. The algorithm cannot see those marks. This fixture shows exact counts to test its decisions.')+
+ (bad?msg('No guarantee in this group. The fixture supplies an empty list. The robustness tests also inject false lists.',true):table(['Estimate vector × 4,576','Supporting groups'],q.lists[st.phase].map((v,i)=>[v.join(' · '),q.support[st.phase][i]])))+
+ cap('A vector must have nearby support in at least 9 groups. Keep separated representatives and one maximizing child per representative.');
+ let b=plot([P.rounds.map(r=>100*Math.max(...r.numerators.filter((u,i)=>r.kept.includes(r.children[i])))/r.denominator),P.rounds.map((r,i)=>100*(.5-10*(i+1)/352))],arr(11).map(i=>i+1),'Best retained fraction and theoretical guarantee')+cap('<i class=key></i> Best retained density in percent &nbsp; <i class="key o"></i> Proved floor. The horizontal axis counts raw bits fixed.')+
+ ey('Final candidates · verified on the original source')+table(['Seed','Prefix','Gate check'],P.source.cases.map(v=>[v.seed,v.enabled?'1':'—',v.enabled?'passes':'fails']))+
+ msg('Only the passing seed is used. A list may retain a decoy at every level.')+cap('The required list oracle concerns bounded-error thresholds. Dₘ alone provides lists for exact common outputs. The extra guarantee is unresolved.')+detail('Full verified model',P.source.cases.find(c=>c.enabled).model);
+ return head('Keep the good branch without naming it','A finite simulation of the conditional list theorem. Inspect all eleven levels, including the four failed threshold groups at depth two.','Conditional method · exact controls','amber')+
+ stats([P.source.H,'circuit bits'],[P.source.c,'clauses'],[q.bad.length,'invalid groups here'],[14641,'adverse reply tests'])+grid(box('01 / Prune vectors together',a),box('02 / Enough mass reaches a leaf',b))}
+function tapes(){
+ let A=D.rows,v=A.fixture,wrong=st.test===1,fail=wrong?v.errors:v.failures,good=x=>wrong?![0,2].includes(x):x%2,src=wrong?v.wrong:v.test;
+ let a=row(sel('test','Old circuit',['Half the seeds pass','Two wrong colours among eight'],st.test))+
+ `<div class=matrix style="grid-template-columns:repeat(4,1fr)">${join(A.rows.map((v,i)=>`<button class="cell ${fail[i]?'red':'teal'} ${i===st.tape?'sel':''}" onclick="pick('tape',${i})">${bits(i,4)}</button>`))}</div>`+
+ cap('Each new four-bit word selects four original inputs. Orange marks a failing group. Select any group.')+ey('Original words at '+bits(st.tape,4))+
+ matrix([A.rows[st.tape].map(x=>bits(x,3))],s=>good(parseInt(s,2))?'teal':'red')+
+ msg(wrong?(fail[st.tape]?'Wrong or tied vote. This is a counted exception.':'The correct colour wins strictly.'):(fail[st.tape]?'No original seed in this row passes.':'At least one original seed in this row passes.'),!!fail[st.tape])+
+ cap(wrong?'The serialized predicate checks the wrong-vote event, including ties.':'The serialized predicate accepts when some original seed passes.')+detail('Exact row circuit',src.raw)+ey('Support after adding a translation')+cap('Try the shift first, then XOR it into every candidate. All original witnesses survive. Across all half sets, at most '+A.shift.worst+' of 128 translated rows miss. The replay checks '+f(A.shift.tests)+' subset bounds.');
+ let b=ey('Illustration · r bits, exponent γ = ½')+
+ table(['r','Holes below','Total seeds'],[16,64,256,1024].map(r=>[r,'2^'+Math.sqrt(r),'2^'+r]))+
+ msg('Even under this stronger input promise, uniformly finding one passing word is equivalent to deterministic dense search. The proof uses a seeded extractor and enumerates its short seed inside the circuit.')+
+ ey('When blanks are permitted')+row(sel('limit','Allowed nonblank errors',[1,2],st.limit))+
+ table(['Distinct probes','Passing windows','Total'],A.windows[st.limit].counts.slice(1).map(([g,t],i)=>[i+1,g,t]))+
+ cap('A window certifies the colour only after more sightings than the error bound. Here four of eight entries carry the true colour. The table counts all subsets of each size.');
+ return head('Very few failures can still hide the task','Use the finite hyperplane sampler to inspect the reduction. Its rows illustrate the counting proof. The uniform theorem uses the Guruswami–Umans–Vadhan extractor.','Proved reduction · finite sampler','')+
+ stats([src.H,'source bits'],[src.L,'tagged CNF bits'],[src.c,'clauses'],[fail.reduce((s,x)=>s+x,0)+' / 16','exceptional rows'])+grid(box('01 / A small row sampler',a),box('02 / How rare is rare?',b))}
+
+function torus(){
+ let T=D.band.torus,v=bits(st.graph,10),a=+T.passes[st.graph],C=T.scores[st.graph],P=i=>[85+165*(i%3),40+122*Math.floor(i/3)];
+ let wires=join(T.edges.map(([i,j])=>{let [x,y]=P(i),[X,Y]=P(j);let dx=X-x,dy=Y-y;return `<path d="M${x} ${y} Q${(x+X)/2-dy*.19} ${(y+Y)/2+dx*.19} ${X} ${Y}" fill="none" stroke="${v[i]===v[j]?'#c1ced2':rust}" stroke-width="${v[i]===v[j]?1.6:3.1}"/>`})),nodes=join(arr(9).map(i=>{let [x,y]=P(i);return `<g role=button aria-label="Toggle vertex ${i}" tabindex=0 style="cursor:pointer" onclick="pick('graph',${st.graph^(1<<(9-i))})" onkeydown="if(event.key==='Enter')this.dispatchEvent(new MouseEvent('click'))"><circle cx="${x}" cy="${y}" r="22" fill="${+v[i]?sea:'#e5eeee'}" stroke="white" stroke-width="3"/>${text(x,y+5,v[i],+v[i]?'white':sea)}</g>`}));
+ let u=svg(326,wires+nodes,'Nine data bits and disagreement edges')+cap('Toggle a vertex. Orange edges disagree. Each contributes one to the ordinary integer count.')+
+ row(press('graph',st.graph^1,'Reverse z = '+v[9]),press('graph',0,'Load zero seed'))+msg('Word '+v+' · '+(a?'Enabled. The payload is one.':'Disabled. The candidate is rejected.'),!a);
+ let z=D.band.scales[st.dim],scale=D.band.scales.slice(0,8);
+ let b=row(sel('dim','Torus side length',D.band.scales.map(s=>s.d),st.dim))+
+ table(['Resource','Exact value'],[['Data bits',z.n],['Simple edges',z.u],['Source bits',z.H],['Tagged formula bits',z.L],['Clauses',z.c],['Paid product upper bound',z.upper],['Greedy matching at one cut',z.matching]])+
+ plot([scale.map(v=>Math.log2(v.upper)),scale.map(v=>Math.log2(v.matching))],scale.map(t=>Math.log2(t.c).toFixed(1)),'Log costs against log clause count')+
+ cap('Base-two logs at the first eight instances, equally spaced by example. Horizontal labels are log₂ clauses. Blue shows paid cost of the construction, orange the measured matching at the index-order bisection.')+
+ cap('The theorem uses a spectral bound at every balanced cut. Finite matching sizes above are separate controls.');
+ return head('A threshold on crossed edges','This family allows exactly one z for each data vector. A simple passing word coexists with a large cost for representing many witnesses.','All fields · explicit circuits','')+
+ stats([C,'disagreeing edges'],[9,'threshold'],[T.sizes.c,'clauses at side 3'],['512 / 1,024','enabled seeds'])+grid(box('01 / Toggle the nine data bits',u),box('02 / Size and shared cost',b))}
+function triangular(){
+ let t=D.band.grid,w=st.wrong,R=st.order,M=t.matrix.map(s=>[...s].map(Number)),falses=w?37:0,
+ rows=M.map((r,i)=>r.map(e=>w?1:i<R?e:0)),count=rows.flat().reduce((a,b)=>a+b,0);
+ let a=row(sel('order','Number of rows retained',arr(9),R),sel('wrong','Representation',['Sound guard','Accept every candidate'],w))+
+ matrix(rows,(x,i,j)=>x?(!M[i][j]?'red':i===j?'teal sel':'teal'):'')+
+ cap('Row x and column y run from 000 to 111. The source passes exactly when the one bits of x form a subset of those in y. Gold outlines identify retained diagonal witnesses.')+
+ msg(w?'Rank one can nominate all pairs. Verification removes 37 false positives and restores full rank.':'Every sound route retaining these '+R+' diagonal witnesses has rank at least '+R+'. The displayed row selection attains equality.',!!w);
+ let b=ey('Rank budget on the 8 × 8 grid')+plot([arr(9),arr(9).map(()=>8)],arr(9),'Diagonal capacity and selected rank budget')+
+ cap('Horizontal axis is rank. Blue gives the sharp number of diagonal hits. Orange is the full diagonal. A rank-one guard suffices for one hit.')+
+ ey('Near-threshold bound per unit of rank')+table(['Edges m','Slack w','Exact fraction'],D.band.bounds.filter(r=>[4,8,12,16,20].includes(r.m)&&r.w===0).map(r=>[r.m,r.w,f(r.numerator)+' / '+f(r.denominator)]))+
+ cap('This coefficient is (3/4)ᵐ at zero slack. The global proof includes a separate tail estimate for larger slack. The table uses the formula, independently of the small grid.');
+ return head('Why one hit escapes a rank bound','Here a real 19-bit circuit realizes a triangular submatrix. Select a row budget or deliberately include unverified pairs.','Sharp local bound','')+
+ stats([t.sizes.c,'source clauses'],[w?1:R,'candidate rank'],[count,'nominated pairs'],[falses,'false positives'])+grid(box('01 / The support matrix',a),box('02 / What soundness costs',b))}
+function residue(){
+ let R=D.residue,c=R.cuts[st.sign],M=st.flip?c.wrong:c.sandwich,heat=(v,name)=>svg(254,join(v.flatMap((row,i)=>[...row].map((s,j)=>`<rect x="${127+246*j/c.N}" y="${4+246*i/c.N}" width="${246/c.N-.8}" height="${246/c.N-.8}" fill="${+s?(i===j?sea:rust):'#e1eaea'}"/>`))),name);
+ let a=row(sel('sign','Power, residue and sign',R.cuts.map(x=>'p '+x.p+' · r '+x.residue+' · '+(x.sign>0?'+':'−')),st.sign),sel('flip','Control',['Correct sign','Opposite sign'],st.flip))+
+ heat(c.mask,'Binary intersection mask')+cap('The binary mask permits intersection gap zero or p. Orange entries have positive gap. The mask factors through subsets of size p − 1.')+
+ ey('Disclosed modular fixture')+table(['Edges','Paid ≤','H','CNF bits'],[[R.source.edges.length,R.source.paidUpper,R.source.H,R.source.L]]);
+ let bad=M.reduce((t,v,i)=>t+[...v].filter((s,j)=>+s&&i!==j).length,0),
+ b=heat(M,'Mask multiplied by enabled cells')+msg(bad?'The sign reversal retains '+bad+' extra entries. Diagonal isolation fails.':'Only the diagonal remains. Any sound route on this grid pays in rank for retained hits.',!!bad)+
+ cap('The z = 1 side has only one accepted residue. Either sign then works.')+ey('Intersection budget')+
+ table(['p','k','Grid side','Rank ≤'],R.scale.slice(0,4).map(z=>[z.p,z.k,z.N,z.D]))+cap('Grid sides and mask bounds use exact binomial coefficients. This argument is specific to binary rank.');
+ return head('A second obstruction uses residues','Multiply the enabled relation by a low-rank binary mask. The right sign isolates a large diagonal on the modular family.','Independent proof · GF(2)','')+
+ stats([c.k,'subset size'],[c.N,'grid side'],[c.maskRank,'mask rank'],[bad,'extra cells after masking'])+grid(box('01 / Keep two gaps',a),box('02 / Intersect with enable',b))}
+function scope(){
+ let lineitem=(u,v,w,c='')=>`<div class=rule>${tag(u,c)}<div><b>${v}</b><p>${w}</p></div></div>`;
+ let a=lineitem('Exact','Uniform single-witness compilation','Equivalent to finding an enabled seed, deterministic Promise-RP and deterministic Promise-BPP.')+
+ lineitem('Exact','Near-full search','Allow fewer than 2<sup>r<sup>γ</sup></sup> failing seeds for any fixed rational γ between zero and one. The same search power is needed.')+
+ lineitem('Exact','Guarded prefix tree','For every inverse-polynomial tolerance the tree can retain all but that much raw support and keep a live child at every admitted prefix, precisely under the same search condition.')+
+ lineitem('Limit','Rank across a raw cut','The threshold family forces exponentially small retained mass for a polynomial list of sound low-rank routes, even with different cuts.','amber')+
+ lineitem('Open','Which guard to construct','The lower bound permits a singleton. It leaves uniform synthesis from unrestricted gate descriptions open.','gray');
+ let k=st.k+1,m=2**k-1;
+ let b=row(sel('k','Simultaneous constant-gap questions',arr(5).map(i=>i+1),st.k))+
+ table(['Parameter','Exact value'],[['Joint answers',m+1],['List after one omission',m],['Maximum children',2*m],['Shifted groups K',2*m*(m+1)+1]])+
+ msg('For fixed width, omitting just one wrong joint vector on bounded-error acceptance tests would give full search. The number of groups keeps the ambiguity bounded across all depths.')+
+ ey('The missing hypothesis')+
+ cap('Dₘ only permits zero-error nonblank colours. With Dₘ assumed, deterministic dense search holds exactly when Promise-BPP and Promise-ZPP agree.')+
+ msg('A successful seed certifies a model. An arbitrary response to an invalid query certifies nothing. No class collapse is assumed.',true);
+ return head('Where the proof ends','The two obstructions concern the support of verified routes. The equivalences concern the cost of locating just one witness.','Scope and limits','gray')+grid(box('01 / Results at a glance',a),box('02 / One omitted vector',b))}
+const names=['Witness','Pruning','Rare misses','Circuit','Rank','Residues','Limits'],pages=[witness,phases,tapes,torus,triangular,residue,scope];
+function draw(){ $('page').innerHTML=pages[section]();document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',section===i);b.setAttribute('aria-pressed',section===i)}) }
+function tab(i){section=i;draw()}
+document.querySelector('nav').innerHTML=join(names.map((n,i)=>`<button onclick="tab(${i})">0${i+1} &nbsp; ${n}</button>`));draw()
+</script></html>

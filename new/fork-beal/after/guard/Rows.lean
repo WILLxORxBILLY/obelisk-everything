@@ -52,3 +52,37 @@ theorem purify {X : Type} (window wrong copies : Finset X) (b : ℕ)
 #print axioms dodge
 #print axioms purify
 end GuardRows
+
+namespace GuardRows
+open Finset
+set_option autoImplicit false
+
+/-- The first route fixes its successful inputs. For the upper bound only
+    injectivity of each proposed map and coverage by some attempt matter. -/
+theorem multiplicity {X I : Type} [Fintype I] [DecidableEq X]
+    (A actual : Finset X) (probe : I → X → X)
+    (inj : ∀ i, Function.Injective (probe i))
+    (first : A ⊆ actual)
+    (cover : ∀ x ∈ actual, ∃ i, probe i x ∈ A) :
+    A.card ≤ actual.card ∧ actual.card ≤ Fintype.card I * A.card := by
+  classical
+  let group (i : I) := actual.filter (fun x => probe i x ∈ A)
+  have h : actual ⊆ univ.biUnion group := by
+    intro x hx
+    obtain ⟨i,hi⟩ := cover x hx
+    exact mem_biUnion.mpr ⟨i,mem_univ _,mem_filter.mpr ⟨hx,hi⟩⟩
+  have size (i : I) : (group i).card ≤ A.card := by
+    rw [← card_image_of_injective _ (inj i)]
+    exact card_le_card (by
+      intro y hy
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
+      exact (mem_filter.mp hx).2)
+  refine ⟨card_le_card first,?_⟩
+  calc
+    _ ≤ (univ.biUnion group).card := card_le_card h
+    _ ≤ ∑ i, (group i).card := card_biUnion_le
+    _ ≤ ∑ _i : I, A.card := sum_le_sum (fun i _ => size i)
+    _ = _ := by simp
+
+#print axioms multiplicity
+end GuardRows

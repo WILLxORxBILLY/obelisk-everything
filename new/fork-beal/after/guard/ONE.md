@@ -79,3 +79,23 @@ One direction is immediate by taking zero wrong words. For the other, when the c
 One can also allow the higher count bound of §1.2 **with blanks** when the correct colour has mass at least half and the total wrong mass is at most one quarter. This problem includes the always-enabled case, and deterministic Promise-BPP suffices by ordinary frequency comparisons with the stated gap. Thus its exact strength is again $S$. These are sensitivity results for hypothetical solvers, without a change to the original promise. In particular the permitted polynomial count may be zero. No positive tolerance follows automatically for an arbitrary implementation on an invalid input.
 
 [rows.py](rows.py) checks all 70 half sets and 28 wrong pairs for a finite family of 16 four-entry rows on eight points. It serializes the OR and the wrong-vote event as tagged circuits, checks all row assignments and tests the translated windows on 700 small blank tables. These incidence rows are finite controls, independent of the extractor theorem.
+
+## 1.5 Preserve every old witness with bounded multiplicity
+
+There is a stronger version of the search reduction with an explicit guard for **each attempt**, preserving the entire old support after decoding. Keep the same extractor and $k$, increase the row length $r$ until $r^\gamma\ge k+n$, and add an independent $n$-bit field $u$. On the new tape $(x,u)$ of length $r+n$, try
+$$
+ u,\qquad u\oplus F(x,s)\quad(s\text{ in increasing order}).
+$$
+First-success guards test the given attempt and all earlier failures. Each guard is a Boolean circuit. Compute the running OR once, using free negation and one paid product per binary OR, plus at most one product per guard to intersect with the earlier failures. The shifts are free XORs in the shared bank. In the explicit serialization add $nP$ XOR macros, one original evaluation, one additional OR for enable, and any requested guard outputs. A full multi-bit multiplexer to choose the first seed adds $O(n(P+1))$ gates. All clocks still hold. No cheap extraction on a given guard is assumed.
+
+**Theorem 3.** The new enable fails on fewer than $2^{k+n}\le2^{\lfloor(r+n)^\gamma\rfloor}$ tapes. The first-success decoder maps its passing set onto exactly the old passing set. For **any** subset $A$ of the original successes,
+$$
+  2^r|A|\le |\{(x,u):\text{first success belongs to }A\}|\le (P+1)2^r |A|.
+$$
+The upper bound works even when a different successful attempt may be selected separately on every tape.
+
+For each fixed $u$ apply the extractor guarantee to the original test translated by $u$. Adding the first attempt can only help. Sum over $u$. For each fixed $x$, every attempt separately permutes the $u$ words. The first attempt sends every success to itself. The union bound supplies the other inequality. In particular the original complete models can all be recovered on designated tapes and the new circuit cannot inflate the relative frequency of any chosen subset of original seeds by more than a polynomial factor before conditioning. The cost is a larger logarithmic exception budget than the one in §1.2.
+
+**Consequence for guard design.** Apply this version to [the all-field family](BAND.md). Even on a nearly full new predicate, the fraction of tapes that can reach any of a specified subexponential list of sound low-rank supports **in the old seed coordinates via the listed attempts** is exponentially small in the old data length. This conclusion holds even if every tape is allowed to choose its best attempt. Yet the new predicate admits large sound cylinders by the projection observation in §1.2. This identifies the role of the decoder. A simple input guard can have a complicated verified image. An algorithm free to abandon the candidate attempts and output a hardcoded valid word escapes this conclusion. Neither the new route descriptions nor the old support measure provide an automatic way to choose a passing tape in polynomial time.
+
+[Lean](Rows.lean) verifies the per-row bounds using injectivity, coverage and finite counting. [The controls](rows.py) check every subset of every half set in the eight-point fixture, including the two extremes.

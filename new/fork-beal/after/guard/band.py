@@ -109,7 +109,7 @@ def run():
     g=triangle(3)
     tab=[]
     for m in range(1,21):
-        for w in [0,m//16]:
+        for w in sorted({0,m//16}):
             exact=sum(comb(m,j)*2**(m-j)*sum(comb(j,i) for i in range(w+1)) for j in range(m+1))
             assert exact==sum(comb(m,i)*3**(m-i) for i in range(w+1))
             tab.append(dict(m=m,w=w,numerator=exact,denominator=4**m))

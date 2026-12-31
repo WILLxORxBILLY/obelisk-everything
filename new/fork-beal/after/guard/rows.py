@@ -74,6 +74,26 @@ def cap():
         ans.append(dict(b=b,counts=counts,lo=lo))
     return ans
 
+def multiplicity(rows):
+    worst=0
+    tests=0
+    for G in combinations(range(8),4):
+        missing=0
+        for row in rows:
+            options=[[u]+[u^x for x in row] for u in range(8)]
+            chosen=[next((y for y in o if y in G),-1) for o in options]
+            missing+=chosen.count(-1)
+            for mask in range(16):
+                A={v for i,v in enumerate(G) if mask>>i&1}
+                hits=sum(x in A for x in chosen)
+                anyhit=sum(any(v in A for v in o) for o in options)
+                assert len(A)<=hits<=anyhit<=5*len(A)
+                tests+=1
+        assert missing<=16
+        worst=max(missing,worst)
+    print('all old half sets, all subsets, per-row checks',tests,'most missing',worst,'of 128')
+    return dict(tests=tests,worst=worst)
+
 def run():
     rows=[[x for x in range(8) if (a&x).bit_count()%2==b] for a in range(1,8) for b in range(2)]
     rows+=rows[:2]
@@ -81,7 +101,7 @@ def run():
     errors=Counter(sum(sum(x in bad for x in row)>=2 for row in rows) for bad in combinations(range(8),2))
     print('histograms for 70 half sets and 28 wrong pairs',dict(missed),dict(errors))
     assert max(missed)==2 and max(errors)==4
-    return dict(rows=rows,missed=missed,errors=errors,fixture=grouped(rows),windows=cap())
+    return dict(shift=multiplicity(rows),rows=rows,missed=missed,errors=errors,fixture=grouped(rows),windows=cap())
 if __name__=='__main__':
     p=here/'rows.json'
     data=json.dumps(run(),separators=(',',':'))+'\n'
