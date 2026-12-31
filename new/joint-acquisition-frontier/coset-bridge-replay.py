@@ -61,3 +61,26 @@ for K in Ks:
  res.append((t2,4*(t1-t2),4*(t1-t2)/r))
  print('S4 x C6 matched-rank',len(H),len(K),len(L),len(c),r,t1,*res[-1])
 assert res==[(F(9),F(12),F(2)),(F(8),F(16),F(8,3))]
+# Exact rank of coset incidence matrices, corresponding to rank(PQP).
+G=set(product(permutations(range(4)),range(6)))
+def cosets(S):
+ left=set(G);out=[]
+ while left:
+  x=min(left);cell={mul(x,h) for h in S};left-=cell;out.append(cell)
+ return out
+def rank(M):
+ M=[list(map(F,r)) for r in M];i=0
+ for j in range(len(M[0])):
+  k=next((k for k in range(i,len(M)) if M[k][j]),None)
+  if k is None:continue
+  M[i],M[k]=M[k],M[i];p=M[i][j];M[i]=[v/p for v in M[i]]
+  for k in range(i+1,len(M)):
+   q=M[k][j]
+   if q:M[k]=[v-q*w for v,w in zip(M[k],M[i])]
+  i+=1
+  if i==len(M):break
+ return i
+hc=cosets(H);rr=[]
+for K in Ks:
+ kc=cosets(K);Rk=rank([[len(x&y) for y in kc] for x in hc]);rr.append(Rk);print('coset incidence',len(hc),len(kc),'rank',Rk,'hidden repair',Rk-6,'smallest signed extension',len(hc)+Rk-6)
+assert rr==[18,24]
