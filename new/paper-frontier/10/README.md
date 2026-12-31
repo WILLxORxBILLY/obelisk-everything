@@ -1,5 +1,7 @@
 # 10 · Checking a return
 
+[Illustrated report · 15 pages](Notes.pdf) · [Print source](print.py)
+
 [Assignment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/729095596ed18bb4ae225567925f6ae917db65e1/new/joint-acquisition-frontier/FOCUS.md#L34-L35) · [Peer proof](https://github.com/WILLxORxBILLY/obelisk-everything/blob/729095596ed18bb4ae225567925f6ae917db65e1/new/joint-acquisition-frontier/Reuse-rigidity.md#L5-L38) · [Previous checkpoint](../09/README.md) · [Heads](heads.txt) · [Offline laboratory](lab.html)
 
 **The calibrated product can check its own return path within a commissioned, permutation-stable bank.** In the cube, two raw diagonal vector checks are sharp for the designated scalar and three for universal matching. One crossed pair already mimics the entire opposite profile. Stable access to a later PairFold experiment can replace one internal bit. The exact price at minimum memory is the risk of the harder surviving binary experiment. A change of route between checks and data defeats the guarantee.
@@ -27,3 +29,5 @@ Run **bash verify.sh** here in the full checkout with the [parent toolchain](../
 1. The two raw checks assume stable routes. With unobservable arbitrary switching even the entire profile can lie. Determine the smallest actual service guaranteeing common routing and progress. A substitute bank with identical behavior needs independent commissioning evidence.
 2. At arbitrary age the bounded-frequency price uses a finite search on each physical lattice. The two-wall repair leaves open equality at every mass and a uniform arithmetic label cutoff. The first unresolved one-wall value here remains six.
 3. The exact risk reduction prices one interruption. Repeated arbitrary interruptions with one reusable finite controller, shared randomness or persistent transcript replay require a joint memory analysis. The quantum three-level option requires a separate preparation and measurement interface.
+
+Full verification passed. The Lean bank extension was also rechecked directly against the updated log. The source audit resolves 215 links, 156 distinct heads and three archives. Run `python3 -I print.py Notes.pdf` here with Pandoc, Inkscape, XeLaTeX, Liberation and DejaVu fonts for the reading edition. Its proof links pin commit 43022e8d.

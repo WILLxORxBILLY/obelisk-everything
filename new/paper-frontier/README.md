@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [10, checking a return](10/README.md)** · [Routing](10/Routing.md) · [Borrowed memory](10/Borrow.md) · [Wedge and cubic](10/Windows.md) · [Ages](10/Ages.md) · [Lab](10/lab.html)
+**Latest · [10, checking a return](10/README.md)** · [PDF](10/Notes.pdf) · [Routing](10/Routing.md) · [Borrowed memory](10/Borrow.md) · [Wedge and cubic](10/Windows.md) · [Ages](10/Ages.md) · [Lab](10/lab.html)
 
 **[09, five-unit rigidity](09/README.md)** · [PDF](09/Notes.pdf) · [Proof](09/Five.md) · [General bound](09/General.md) · [Commutators](09/Construction.md) · [Joint design](09/Experiment.md) · [Lab](09/lab.html)
 
