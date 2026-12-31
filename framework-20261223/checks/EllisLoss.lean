@@ -81,6 +81,17 @@ theorem never_back (m k a : ℝ) (hm : 0 < m) (ha : 0 < a) (h : 1 < 9 * m ^ 2 * 
 /-- **12. When it must.** With 9 m² k < 1 it can never get past a = 3 m: the speed² there would be less than nothing. -/
 theorem falls_back (m k : ℝ) (hm : 0 < m) (h : 9 * m ^ 2 * k < 1) : 2 * m / (3 * m) + k * (3 * m) ^ 2 / 3 - 1 < 0 := by
   rw [show 2 * m / (3 * m) = 2 / 3 by field_simp; ring]; nlinarith
+/-! ## After a review: the floor on the net itself -/
+/-- **13. The floor on a closed net of equal cells.** At rest the rule for the ticks reads: A l - M - L B l³, with A l = length × gap of all edges, M the matter, B l³ the content, L = what an empty cell holds. The net can grow past the size l only if that is less than nothing. With 27 B M² L > 4 A³ it is so at every size. -/
+theorem net_goes_on (A B M L l : ℝ) (hA : 0 < A) (hM : 0 < M) (hl : 0 < l) (h : 4 * A ^ 3 < 27 * B * M ^ 2 * L) : A * l - M - L * B * l ^ 3 < 0 := by
+  have t : 0 ≤ (2 * A * l - 3 * M) ^ 2 * (A * l + 3 * M) := by positivity
+  have u : 4 * A ^ 3 * l ^ 3 < 27 * B * M ^ 2 * L * l ^ 3 := by have := pow_pos hl 3; gcongr
+  have w : 0 < 27 * M ^ 2 * -(A * l - M - L * B * l ^ 3) := by nlinarith
+  have := (pos_iff_pos_of_mul_pos w).1 (by positivity); linarith
+/-- **14. Below the floor it stops.** At l = 3 M / (2 A) the rule is more than nothing, so the net cannot get past that size. -/
+theorem net_stops (A B M L : ℝ) (hA : 0 < A) (hM : 0 < M) (h : 27 * B * M ^ 2 * L < 4 * A ^ 3) : 0 < A * (3 * M / (2 * A)) - M - L * B * (3 * M / (2 * A)) ^ 3 := by
+  have e : A * (3 * M / (2 * A)) - M - L * B * (3 * M / (2 * A)) ^ 3 = M * (4 * A ^ 3 - 27 * B * M ^ 2 * L) / (8 * A ^ 3) := by field_simp; ring
+  rw [e]; apply div_pos (mul_pos hM (by linarith)) (by positivity)
 end Loss
 #print axioms Loss.run_back
 #print axioms Loss.cannot_tell
@@ -91,3 +102,5 @@ end Loss
 #print axioms Loss.most_room
 #print axioms Loss.never_back
 #print axioms Loss.falls_back
+#print axioms Loss.net_goes_on
+#print axioms Loss.net_stops
