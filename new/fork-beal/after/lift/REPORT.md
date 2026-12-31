@@ -29,3 +29,11 @@ For each working panel there is **one** table requiring every observation even i
 [Degree, compact decoder and memory optima](ORDER.md) · [Controls](order.json)
 
 The exact minimum degree $\min(d,\lceil\log_2(t+1)\rceil)$ refers to at most $t$ labels of odd multiplicity on the full $d$-cube. The compact power-sum construction uses just 257 bits in the 72-bit, two-address case of Report 14. Repeating an address twice defeats **every** untagged XOR moment. With distinct tags, the minimum total degree for at most $t$ events and arbitrary nonempty payload width is $1+\lfloor\log_2 t\rfloor$. A reversible accumulator gives separate exact memory bounds for ordered fires and for histories retaining the idle slots. Two extra full checkwords suffice to repair a single changed word or two erasures after custody under O7. No transmitted check can repair a false input that already generates a consistent alternative packet.
+
+## 5. Beyond quadratics, even with a choice of orders
+
+[Construction and barrier](SWITCH.md) · [Exact tests](switch.json)
+
+The strongest production result allows **any fixed degree with bounded occurrence above degree two**, unrestricted quadratic terms and polynomial-width streaming computations together in each compiled sign. Disjoint crossing triples bound correlation while many top terms cross. When few cross, the compiler moves all those top-degree monomials into the stream and continues one degree lower. Synchronized changes bound total normalized error by $(2D-2)\delta$ per sign, independent of prefix depth. Each sign may have its own order. A basis computation extends streams to gates of polynomial real matrix rank in the chosen order. All degree, width, price and circuit expansion restrictions apply to the produced proof, with polynomial clocks fixed in advance.
+
+Three cubic grid constraints separate this method from low-weight quadratic pricing. They occupy an eighth of the cube. Even with a quarter budget, signed sums of quadratic phases times bounded polynomial-rank streams in **any individual raw orders** require exponential total absolute coefficient weight in the grid side. The direct cubic compiler passes that budget. This barrier allows cancellation but does not rule out large polynomial-bit coefficients, nonlinear re-encodings, or other proofs. The grids test a slack-budget question separately from G1.

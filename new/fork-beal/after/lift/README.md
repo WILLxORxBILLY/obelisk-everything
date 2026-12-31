@@ -9,8 +9,8 @@ Use the [Report 14 environment](../packets/README.md) with Python 3.12, Lean 4.3
 
 ~~~sh
 set -eo pipefail
-for name in lift barrier; do python3 -IB "$name.py" | diff -u "$name.log" -; done
-for name in Lift Barrier; do lean -j2 -DwarningAsError=true "$name.lean" | diff -u "$name.log" -; done
+for name in lift barrier switch; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+for name in Lift Barrier Grid; do lean -j2 -DwarningAsError=true "$name.lean" | diff -u "$name.log" -; done
 ~~~
 
 * [Six-bin PairFold](PAIR.md) · [Code](pair.py) · [Matrices and controls](pair.json) · [Log](pair.log) · [Lean](Pair.lean) · [Dependencies](Pair.log)
@@ -26,3 +26,5 @@ python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
 for name in pair star order; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 (cd native && python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -)
 ~~~
+
+* [S1–4 · Higher degrees and grid barrier](SWITCH.md) · [Code](switch.py) · [Cases](switch.json) · [Log](switch.log) · [Lean](Grid.lean) · [Dependencies](Grid.log)
