@@ -250,3 +250,5 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 43 · Sealed progress and undo
 
 [PairFold experiment](REPORT-43.md) uses a repeated [native circuit](obligation/Feedback.obl) on 23 mass tables. Separate fold and read require one distinction beyond occupied cells and mass. The [inverse](obligation/undo.py) restores all cuts from known margins. The full walk loses exactly one direction per reflection class of interior cuts and no more on repetition. [Header checks](evidence/obl-side.txt) · [Actuator tests](evidence/obl-native.txt) · [Negative judgments](evidence/obl-flips.txt).
+
+[Guide](SERVICE.md) · [Trajectories](service.html) · [Replay](obligation/replay.sh). For individually required addresses cut before each. For a demand payable at several addresses, use a common topological order of the unpaid chains. [Full menu comparison](evidence/obl-blocks.txt) and [eight visual regressions](evidence/obl-visual.txt).

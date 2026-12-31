@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a service be skipped? · Obelisk 42–43</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f0e9;color:#172f40;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,96%);margin:auto}section,header,footer{padding:clamp(14px,3vw,32px)}section{margin:0 0 20px;border:1px solid #dadbd1;border-radius:14px;background:#fffefa}
+h1,h2{font:normal clamp(2.4rem,6vw,4.3rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.28em 0}h2{font-size:clamp(1.8rem,4vw,2.45rem)}
+p{max-width:79ch;margin:10px 0}header p{font-size:1.08rem}small{color:#026b62;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.controls,.options{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+button,select{color:inherit;font:600 14px system-ui;padding:9px 13px;border:1px solid #b9c7c8;background:#f7f9f6;max-width:100%;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.47;cursor:default}button:hover:enabled,select:hover{background:#e6f3ef}button.main,button[aria-pressed=true]{color:white;background:#163646}button.main:hover:enabled{background:#21675f}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf582c;outline-offset:2px}
+label{font-size:14px;font-weight:620}input{accent-color:#05796b;max-width:100%}#cursor{flex:1;min-width:110px}
+.out{padding:12px 16px;margin:10px 0 14px;background:#e9f3ee;border-radius:7px;font-variant-numeric:tabular-nums;border-left:4px solid #188377}
+.bad{background:#ffefe6;border-color:#b44721}svg{width:100%;height:auto;display:block}.diagram{background:#f8f9f5;border-radius:10px;border:1px solid #d9e1dc;overflow:hidden}
+.note{font-size:.91rem;color:#445e6f}a{color:#006b60}#history{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+#mix{display:grid;grid-template-columns:1fr 1fr;gap:12px}.options button{min-width:50px}#targets{color:#165e57}
+@media(max-width:760px){#mix{grid-template-columns:1fr}body{font-size:15px}section{margin-bottom:12px}.controls{gap:7px}button,select{padding:9px}#cursor{order:5;flex-basis:100%}}
+@media print{body{background:white}.controls,.options{display:none}section,.diagram{break-inside:avoid}}
+</style></head>
+<body><main><header>
+<small>Obelisk &nbsp; / &nbsp; Relational origin &nbsp; • &nbsp; 42–43</small>
+<h1>Can a service be skipped?</h1>
+<p>Giving a reversible device a second choice can make an obligation disappear. Test this on an actual tour, then build a four-fold experiment whose next command follows from what it still holds.</p>
+</header>
+<section>
+<small>01 &nbsp; / &nbsp; A single leaf</small><h2>One shortcut changes the guarantee</h2>
+<p>The repaired three-link tour has 16 directed moves. It must revisit 0 → 1 from every start. Keep every installed exit, then allow one extra at the same junction. The trace takes that alternative whenever it can.</p>
+<div class="controls"><button id="good">Forward skip</button><button id="bad">Unpaid loop</button><label>Arrival <select id="arr"></select></label><label>Allowed exit <select id="exit"></select></label></div>
+<div id="test" class="out" aria-live="polite"></div>
+<div id="menu" class="diagram"></div>
+<div class="controls"><button id="home">Start at choice</button><button class="main" id="follow">Take one step</button><button id="run">Trace 16 steps</button></div>
+<div id="route" class="note"></div>
+<p class="note">Labels above the track give tour positions. The rows below show physical moves and waiting times. The fixed point adds a state once every unpaid successor already belongs. A closed unmarked loop stays outside forever, even if the original tour remains available.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Six bins and three sensors</small><h2>Let the receipts choose the next action</h2>
+<p>A fold changes the held version and opens the shutter. Capture any ready tap. Only the last capture in a batch closes the shutter. The fixed native controller chooses the leftmost ready tap. Try a different order with the individual buttons.</p>
+<div class="controls"><label>Preparation <select id="fixture"></select></label><button id="start">Reset</button><button id="auto" class="main">Next commit</button><button id="finish">Finish</button><button id="back">Undo last</button></div>
+<div class="controls"><span id="depth"></span><input id="cursor" type="range" min="0" max="14" value="0" aria-label="Prefix of the fixed acquisition"><button id="tap1">Tap 1</button><button id="tap2">Tap 2</button><button id="tap3">Tap 3</button></div>
+<div id="decision" class="out" aria-live="polite"></div>
+<div id="mix"><div class="diagram" id="mass"></div><div class="diagram" id="book"></div></div>
+<p id="history"></p><p class="note" id="targets"></p>
+<p class="note">Each entry is in units of 1 / 36,864. The full table is shown for inspection. The selector sees only occupancy and the shutter. Scrubbing rebuilds the fixed-priority prefix. Interactive undo after arbitrary choices uses a viewer history, charged separately from the forward controller.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Evidence at a stationary input</small><h2>Has the fold actually happened?</h2>
+<p>The uniform table is unchanged by a fold. No cell has yet captured a value. Compare the actual aperture with a lost, copied or reversed one. The assignment of the actuator to the plant is part of the question.</p>
+<div class="controls"><label>Alternative <select id="fault"><option value="real">Bound commit</option><option value="erase">Shutter erased</option><option value="fake">Flag only</option><option value="inverse">Immediate undo</option><option value="off">No activation</option></select></label></div>
+<div id="counter" class="diagram"></div><div id="explain" class="out"></div>
+</section>
+<section>
+<small>04 &nbsp; / &nbsp; Undo with access to the whole plant</small><h2>Which initial facts survive?</h2>
+<p>Every positive power of the walk loses the same directions. Keep initial cumulative cuts to separate them. Select cut addresses and see which reflected classes are covered.</p>
+<div class="controls"><label>Bins <select id="bins"></select></label><button id="left">Leftmost minimum</button><button id="none">Keep none</button></div>
+<div id="keys" class="options"></div><div class="diagram" id="mirror"></div><div id="price" class="out"></div>
+<p class="note">This calculation assumes access to the entire current table and the correct fold count. In the six-bin experiment all original margins are supplied. Those margins already contain the initial cuts. Sealed access to just the acquired scalars is a separate problem.</p>
+</section>
+<footer>Offline interactive study · <a href="SERVICE.md">Guide and replay</a> · <a href="REPORT-42.md">Permitted exits</a> · <a href="REPORT-43.md">PairFold proof</a></footer></main>
+<script>
+'use strict';
+const {darts:D,trials,trace}={"darts":[[0,1,2,[2,0]],[1,2,3,[3,4,1]],[2,3,5,[5,2]],[3,5,4,[4,6,3]],[5,4,5,[2,5]],[4,5,6,[6,3]],[5,6,7,[7,5]],[6,7,6,[6]],[7,6,5,[5]],[6,5,3,[3]],[5,3,2,[2]],[3,2,4,[4,1]],[2,4,2,[2]],[4,2,1,[1]],[2,1,0,[0]],[1,0,1,[1]]],"trials":{"flat":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"+12":[1024,1280,768,1024,1024,1024,512,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"-12":[1024,768,1280,1024,1024,1024,1536,768,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"+13":[1024,1024,1280,768,1024,1024,1024,768,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"-13":[1024,1024,768,1280,1024,1024,1024,1280,768,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"+14":[1024,1024,1024,1280,768,1024,1024,1024,768,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"-14":[1024,1024,1024,768,1280,1024,1024,1024,1280,768,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"+15":[1024,1024,1024,1024,1280,768,1024,1024,1024,768,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"-15":[1024,1024,1024,1024,768,1280,1024,1024,1024,1280,768,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024],"+23":[1024,1024,1024,1024,1024,1024,1024,1280,768,1024,1024,512,1280,1024,1024,1024,1024,1024,1024,1024,1024],"-23":[1024,1024,1024,1024,1024,1024,1024,768,1280,1024,1024,1536,768,1024,1024,1024,1024,1024,1024,1024,1024],"+24":[1024,1024,1024,1024,1024,1024,1024,1024,1280,768,1024,1024,768,1280,1024,1024,1024,1024,1024,1024,1024],"-24":[1024,1024,1024,1024,1024,1024,1024,1024,768,1280,1024,1024,1280,768,1024,1024,1024,1024,1024,1024,1024],"+25":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1280,768,1024,1024,768,1280,1024,1024,1024,1024,1024,1024],"-25":[1024,1024,1024,1024,1024,1024,1024,1024,1024,768,1280,1024,1024,1280,768,1024,1024,1024,1024,1024,1024],"+34":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1280,768,1024,512,1280,1024,1024,1024,1024],"-34":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,768,1280,1024,1536,768,1024,1024,1024,1024],"+35":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1280,768,1024,768,1280,1024,1024,1024],"-35":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,768,1280,1024,1280,768,1024,1024,1024],"+45":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1280,768,512,1280,1024],"-45":[1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,768,1280,1536,768,1024],"I":[0,0,0,0,0,0,0,9216,0,0,0,0,9216,0,0,0,0,0,0,0,0],"II":[0,0,0,0,0,0,0,0,9216,0,0,18432,0,0,0,0,0,0,0,0,0]},"trace":{"steps":[["F",1,0],["11",1,1],["12",1,2],["13",0,3],["F",1,3],["21",1,4],["22",0,5],["F",1,5],["31",1,6],["32",1,7],["33",0,8],["F",1,8],["41",1,9],["42",0,10]],"names":["flat","+12","-12","+13","-13","+14","-14","+15","-15","+23","-23","+24","-24","+25","-25","+34","-34","+35","-35","+45","-45","I","II"],"receipts":[[1024,1152,896,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,0,0],[4096,4224,3968,4096,4096,4096,4096,4096,4096,4224,3968,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4608,0],[9216,9216,9216,9216,9216,9216,9216,9216,9216,9344,9088,9216,9216,9216,9216,9344,9088,9216,9216,9216,9216,18432,13824],[1024,1024,1024,1056,992,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,0,0],[4096,4096,4096,4160,4032,4096,4096,4096,4096,4096,4096,4128,4064,4096,4096,4096,4096,4096,4096,4096,4096,3456,3456],[1024,1064,984,1024,1024,1032,1016,1024,1024,1048,1000,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,864,0],[4096,4160,4032,4096,4096,4120,4072,4096,4096,4168,4024,4096,4096,4104,4088,4120,4072,4096,4096,4096,4096,5472,2880],[9216,9240,9192,9216,9216,9240,9192,9216,9216,9288,9144,9216,9216,9240,9192,9288,9144,9216,9216,9240,9192,15552,12960],[1024,1024,1024,1042,1006,1024,1024,1026,1022,1024,1024,1032,1016,1024,1024,1024,1024,1024,1024,1024,1024,720,720],[4096,4096,4096,4136,4056,4096,4096,4104,4088,4096,4096,4128,4064,4096,4096,4096,4096,4104,4088,4096,4096,4680,4680]]}};
+const $=s=>document.getElementById(s),R=n=>Array.from({length:n},(_,i)=>i);
+const ink='#19394b',slate='#476478',green='#09756a',red='#b84920',plum='#765491',pad='#f8f9f5',gap='#e3e9e9',mint='#d5eee4';
+function output(id,s,good=true){$(id).textContent=s;$(id).className=good?'out':'out bad'}
+const rect=(x,y,w,h,c,r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const text=(x,y,s,z=16,c=ink,b=500,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" font-weight="${b}" text-anchor="${a}">${s}</text>`;
+const line=(x,y,u,v,c,w=2)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function plot(id,w,h,title,s){$(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}" font-family="Arial,sans-serif"><title>${title}</title>${rect(0,0,w,h,pad,0)}${s}</svg>`}
+function option(value,s){return `<option value="${value}">${s}</option>`}
+const loc=(i)=>D[i][0]+' → '+D[i][1];
+$('arr').innerHTML=D.map((_,i)=>option(i,loc(i))).join('');
+let path=[],a=0,j=0;
+function choose(i,k=i){
+ a=i;$('arr').value=a;
+ $('exit').innerHTML=D.map((d,h)=>d[1]===D[a][1]?option(h,d[2]+(h===a?' · installed':'')):'').join('');
+ j=k;$('exit').value=j;path=[a];decision()
+}
+function lfp(i,k){
+ let won=R(16).map(()=>0);
+ for(let t=1;t<=16;t++){
+  let p=won.slice();
+  for(let x of R(16))if(!p[x]&&[x,...(x===i?[k]:[])].every(h=>h===15||p[h+1]))won[x]=t
+ }
+ return won
+}
+function decision(){
+ let w=lfp(a,j),yes=w.every(Boolean),c=yes?green:red,d=(j+1)%16;
+ output('test',yes?'Inevitable. Every cut enters the fixed point. The longest wait is 16 steps.':'Avoidable. Positions '+(j+1)+' through '+a+' close an unpaid loop of length '+(a-j)+'.');
+ let s=text(23,33,'Three-link tour',21,ink,700)+text(873,33,w.filter(Boolean).length+' / 16 forced starts',19,c,650,'end');
+ const x=i=>42+i*54;
+ s+=line(x(0),137,x(15),137,slate,2.4);
+ if(a!==j){
+  const u=x(a),v=x(d),y=111;
+  s+=`<path d="M${u},${y} Q${(u+v)/2},15 ${v},${y-4}" stroke="${c}" stroke-width="3.5" fill="none"/>`;
+  s+=`<polygon points="${v},116 ${v-6},104 ${v+6},104" fill="${c}"/>`
+ }
+ D.forEach(([u,v,b],i)=>{
+  if(i===path.at(-1))s+=rect(x(i)-23,114,46,46,'#eba579',10);
+  s+=rect(x(i)-19,118,38,38,i===0?plum:w[i]?green:red)+text(x(i),143,i,16,'white',700,'middle');
+  s+=text(x(i),184,u+'→'+v,14,ink,600,'middle')+text(x(i),213,w[i]||'∞',16,w[i]?green:red,650,'middle')
+ });
+ s+=text(24,253,'Position 0 is the target. The last row gives the worst wait in steps.',17,slate,500);
+ s+=text(24,286,'Arrival '+loc(a)+'     /     installed exit '+D[a][2]+'     /     tested exit '+D[j][2],18,ink,650);
+ plot('menu',896,310,'Allowed shortcut and waiting bounds at sixteen darts',s);
+ $('route').textContent='Tour positions   '+path.slice(-17).join(' → ')+'   ·   returns to 0 since start   '+path.slice(1).filter(x=>!x).length;
+}
+function follow(k){while(k-->0){let z=path.at(-1);path.push(((z===a?j:z)+1)%16)}decision()}
+$('arr').onchange=()=>choose(+$('arr').value);$('exit').onchange=()=>choose(a,+$('exit').value);
+$('good').onclick=()=>choose(1,13);$('bad').onclick=()=>choose(12,4);$('home').onclick=()=>choose(a,j);
+$('follow').onclick=()=>follow(1);$('run').onclick=()=>follow(16);
+
+const order=['11','12','13','21','22','31','32','33','41','42'];
+$('fixture').innerHTML=['I','II','flat',...Object.keys(trials).filter(k=>!['I','II','flat'].includes(k))].map(k=>option(k,k==='flat'?'Uniform':k.length===3?'Band '+k:'Pair '+k)).join('');
+let steps=[],commands=[];
+function start(name){
+ $('fixture').value=name;let k=0,W=R(6).map(()=>Array(6));
+ for(let i of R(6))for(let j=i;j<6;j++){W[i][j]=W[j][i]=trials[name][k++]}
+ steps=[{W,open:false,A:{}}];commands=[]
+}
+function fold(W){return W.map((r,i)=>r.map((_,j)=>(W[Math.max(0,i-1)][j]+W[Math.min(5,i+1)][j]+r[Math.max(0,j-1)]+r[Math.min(5,j+1)])/4))}
+function choices(s){
+ let todo=order.filter(t=>!(t in s.A));
+ if(!todo.length)return [];
+ return s.open?todo.filter(t=>t[0]===todo[0][0]):['F']
+}
+function take(c){
+ let s=steps.at(-1),m=choices(s);c=c||m[0];if(!m.includes(c))return;
+ if(c==='F')steps.push({W:fold(s.W),open:true,A:s.A});
+ else{
+  let y=0;for(let i of R(+c[1]))for(let j of R(+c[1]))y+=s.W[i][j];
+  steps.push({W:s.W,open:m.length>1,A:{...s.A,[c]:y}})
+ }
+ commands.push(c)
+}
+function replay(name,count){start(name);for(let j of R(count))take();paint()}
+function paint(){
+ let s=steps.at(-1),m=choices(s),t=commands.filter(z=>z==='F').length,k=commands.length;
+ $('depth').textContent=k+' / 14 commits';$('cursor').value=k;
+ $('back').disabled=!k;$('auto').disabled=$('finish').disabled=!m.length;
+ for(let j of [1,2,3])$('tap'+j).disabled=!m.some(c=>+c[1]===j);
+ output('decision',!m.length?'Release ready. All ten cells are occupied.':!s.open?'Closed. The next enabled action is a fold.':'Open. Ready taps   '+m.map(z=>z[1]).join(', ')+'   ·   fixed priority chooses '+m[0][1]+'.');
+ let f=text(20,33,'Lifted mass',20,ink,700)+text(424,33,'Fold '+t+' / 4',17,slate,650,'end');
+ for(let i of R(6)){
+  f+=text(79+i*62,65,i,15,slate,550,'middle')+text(24,99+i*46,i,15,slate,550,'middle');
+  for(let j of R(6)){
+   let val=s.W[i][j],x=50+62*j,y=75+46*i;
+   let strength=Math.sqrt(val/Math.max(...s.W.flat()));
+   f+=rect(x,y,59,43,!val?gap:strength>.77?green:strength>.35?'#92c9b9':mint,4)+text(x+29,y+27,val,15,strength>.77?'white':ink,550,'middle')
+  }
+ }
+ if(m.length&&s.open){
+  const z=+m[0][1];f+=`<rect x="48" y="73" width="${62*z+1}" height="${46*z+1}" fill="none" stroke="${red}" stroke-width="3"/>`
+ }
+ f+=text(21,382,s.open?'Orange outlines the next priority sum.':'Each fold averages four reflected neighbors.',15,slate);
+ plot('mass',445,405,'Six-bin symmetric integer masses',f);
+ let b=text(20,33,'Receipts',20,ink,700)+text(423,33,Object.keys(s.A).length+' / 10 cells',17,slate,650,'end');
+ for(let i of R(3))b+=text(125+115*i,73,'Tap '+(i+1),16,slate,600,'middle');
+ for(let u of R(4)){
+   b+=text(20,116+61*u,'F'+(u+1),16,ink,700);
+   for(let v of R(3)){
+    let tag=''+(u+1)+(v+1),x=72+115*v,y=86+61*u;
+    let paid=tag in s.A,ready=m.includes(tag);
+    if(!order.includes(tag)){b+=text(x+53,y+29,'—',20,slate,500,'middle');continue}
+    b+=rect(x,y,106,48,paid?green:ready?'#f8dbbf':gap)+text(x+53,y+30,paid?s.A[tag]:ready?'Ready':'Empty',17,paid?'white':ready?red:slate,650,'middle');
+   }
+ }
+ b+=text(20,360,'Shutter',17,ink,600)+text(426,360,s.open?'Open':'Closed',17,s.open?red:slate,700,'end');
+ b+=text(20,386,'Zero is a value. A dash means no target.',15,slate);
+ plot('book',445,405,'Actual acquired scalars in the four prescribed layers',b);
+ $('history').textContent=commands.length?commands.map(c=>c==='F'?'Fold':'T'+c[1]).join(' · '):'Prepared';
+ let col=trace.names.indexOf($('fixture').value);
+ let ok=order.every((z,i)=>!(z in s.A)||s.A[z]===trace.receipts[i][col]);
+ $('targets').textContent=ok?'Every occupied cell agrees with the native priority run for this input.':'Mismatch with the native trace.';
+}
+$('fixture').onchange=()=>replay($('fixture').value,0);$('start').onclick=()=>$('fixture').onchange();
+$('cursor').oninput=()=>replay($('fixture').value,+$('cursor').value);
+$('auto').onclick=()=>{take();paint()};$('back').onclick=()=>{if(commands.length){steps.pop();commands.pop()}paint()};
+$('finish').onclick=()=>{while(choices(steps.at(-1)).length)take();paint()};
+for(let i of [1,2,3])$('tap'+i).onclick=()=>{let p=choices(steps.at(-1)).find(z=>+z[1]===i);if(p){take(p);paint()}};
+
+const faults={
+ real:['Fold','Open','Tap 1','The fold and opening share one commit. The flag identifies which action can follow.'],
+ erase:['Fold','Closed','Fold','The data are unchanged. Losing the shutter makes the controller repeat the fold and miss its first batch.'],
+ fake:['None','Open','Tap 1','A flag without a fold duplicates the genuine visible state. The next sample has the wrong provenance.'],
+ inverse:['Fold, undo','Closed','Fold','The original state returns. The same unpaid excursion can repeat forever if undo remains freely enabled.'],
+ off:['None','Closed','Fold','This is a prepared cut. A next command is defined, but no activation has occurred.']};
+function fault(){
+ const id=$('fault').value,[op,flag,next,say]=faults[id];
+ let s=text(20,34,'Uniform input',21,ink,700)+text(778,34,$('fault').selectedOptions[0].text,18,slate,600,'end');
+ ['Physical action','Every mass entry','Visible shutter','Next choice'].forEach((a,i)=>{
+ let x=22+i*192;
+ s+=text(x+89,81,a,16,slate,600,'middle')+rect(x,96,178,65,[gap,gap,flag==='Open'?mint:gap,ink][i])+text(x+89,136,[op,1024,flag,next][i],20,i===3?'white':ink,700,'middle')});
+ s+=text(20,204,'All receipt cells are empty. The physical action is shown for comparison only.',16,slate);
+ plot('counter',800,230,'Distinguishing a genuine fold from a synthetic flag',s);output('explain',say,['off','real'].includes(id))
+}
+$('fault').onchange=fault;
+let n=6,kept=[];
+$('bins').innerHTML=R(9).map(i=>option(i+2,i+2)).join('');
+function mirror(){
+ const r=Math.floor(n/2),cls=i=>Math.min(i,n-i),hit=new Set(kept.map(cls));
+ $('keys').innerHTML=R(n-1).map(i=>`<button data-key="${i+1}" aria-pressed="${kept.includes(i+1)}">Cut ${i+1}</button>`).join('');
+ document.querySelectorAll('[data-key]').forEach(e=>e.onclick=()=>{let k=+e.dataset.key;kept=kept.includes(k)?kept.filter(i=>i!==k):kept.concat(k);mirror();$('keys').querySelector('[data-key="'+k+'"]').focus()});
+ let s=text(22,34,'Reflection classes',21,ink,700)+text(774,34,hit.size+' / '+r+' recovered',18,hit.size===r?green:red,650,'end');
+ const center=i=>400+(i-(r+1)/2)*145;
+ for(let i=1;i<=r;i++){
+  let x=center(i),ok=hit.has(i),c=ok?green:red;
+  if(2*i!==n)s+=line(x-29,95,x+29,95,slate,2);
+  (2*i===n?[i]:[i,n-i]).forEach(k=>{
+    let u=x+(2*i===n?0:k===i?-29:29),sel=kept.includes(k);
+    s+=dot(u,95,21,sel?green:gap)+text(u,101,k,17,sel?'white':ink,700,'middle')
+  });
+  s+=text(x,150,ok?'Covered':'Missing',15,c,700,'middle')
+ }
+ let m=n*(n+1)/2;s+=text(22,198,'Symmetric coordinates   '+m+'     /     walk rank   '+(m-r)+'     /     augmented rank   '+(m-r+hit.size),17,ink,600);
+ plot('mirror',800,223,'Exact ranks after restoring initial cut readings',s);
+ output('price',hit.size===r?'Exact restoration is possible. '+(kept.length>r?'The chosen cuts include redundancy.':'The header is minimal.'):(r-hit.size)+' independent mass direction'+(r-hit.size===1?' is':'s are')+' still hidden. Choose a cut in each missing class.',hit.size===r)
+}
+function prepare(k){n=k;$('bins').value=n;kept=R(Math.floor(n/2)).map(i=>i+1);mirror()}
+$('bins').onchange=()=>prepare(+$('bins').value);$('none').onclick=()=>{kept=[];mirror()};$('left').onclick=()=>prepare(n);
+choose(12,4);replay('I',6);fault();prepare(6)
+</script></body></html>

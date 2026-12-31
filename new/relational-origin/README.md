@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Which services become compulsory?**](SERVICE.md) · [Interactive trajectories](service.html) · [Replay](SERVICE.md#replay-and-scope)
+
 [43 · A fold needs a witness even when the table stays still](REPORT-43.md)
 
 [42 · How much choice can survive an obligatory visit?](REPORT-42.md)
