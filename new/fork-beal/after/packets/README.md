@@ -10,3 +10,7 @@ Run from this directory with Python 3.11 or newer. Use [the Report 13 Lean envir
 python3 -IB matching.py | diff -u matching.log -
 lean -j2 -DwarningAsError=true Packets.lean | diff -u Packets.log -
 ~~~
+
+* [Quadratic compiler](QUADRATIC.md) · [Extraction](quadratic.py) · [Cases](quadratic.json) · [Output](quadratic.log) · [Lean](Quadratic.lean) · [Log](Quadratic.log)
+
+Repeat the comparisons above with quadratic.py and Quadratic.lean and their matching logs.
