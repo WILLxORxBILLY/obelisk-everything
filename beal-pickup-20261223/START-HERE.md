@@ -106,7 +106,7 @@ is no last step even without P2, given a supplied tie-break, an obligation to ac
   23, 24, 26, 30, 31, 33, 34, 38, 40, 41, 45, 47, 52, 54.
 - **Joint search** (23): short and long list both unknown, one solve per window. New collisions
   at 31, 38, 41, 45, 52, 54 (Lean-checked); Lean theorem with a threshold per class
-  (`B16SevenFinal.lean`). Open at p = 7: 23, 24, 26, 30, 33, 34, 40, 47.
+  (`B16SevenFinal.lean`). Open at p = 7: 23, 24, 26, 30, 33, 34, 40. 47 is a collision length by Wooley's theorem as read (existence only; NEW-RESULTS section 40).
 - **p = 11** (24): one collision would make its forced set finite. Joint and symmetric joint
   searches built and validated; none found yet (300 to 450 undecided at 40 minutes each).
 - **Local-global picture** (25): Wooley's principle (m >= 42 at p = 7) predicts that lengths from

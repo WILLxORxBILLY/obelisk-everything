@@ -47,7 +47,12 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
     **Lean** (`lean/B16SevenFinal.lean`).
   - The base collisions are each Lean-checked: `Collision7`, `Collision37`, `Collision23`, and
     the lists in `B16SevenAll` / `B16SevenFinal`.
-- **Open (8):** 23, 24, 26, 30, 33, 34, 40, 47.
+- **Collision by Wooley's theorem (existence only; section 40):** 47.
+  - All hypotheses of Wooley's Theorem 1.1 are certified for one explicit short list (all entries
+    divisible by 7): exact non-singular p-adic solutions at 2, 3, 5, ..., 73 (`b16_m47_wooley_cert.py`,
+    re-checked in `b16_m47_wooley_recheck.out`), the Weil count for p >= 79, and a positive real solution.
+  - Rests on Wooley's theorem as read and the Weil count (a written argument). No explicit partner.
+- **Open (7):** 23, 24, 26, 30, 33, 34, 40 (and 47 has no explicit partner).
   - search: no collision in the joint windows up to K = 7 (A inside 7·{0..7}, B inside [-16, 65];
     also K = 8 for 24, 26, 33), by HiGHS. The B window is a little narrower than the moment bound
     for lopsided short lists: with at least 4 distinct values in that grid, B can range over about
@@ -55,13 +60,8 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
   - search, complete windows (section 31): no collision for any short list with entries up to 49
     (K = 7) at any of the 8, by HiGHS. HiGHS uses floating point; its "none" agreed with the exact solver in every test.
   - No obstruction found by the 2-adic, 3-adic or 7-adic tests.
-  - reading: Wooley's principle (m >= 42) predicts a collision at 47 with a larger short list.
-  - section 39: no 7-adic argument can force any open length (proved). For 47, Wooley's theorem
-    applies as read; local solutions are certified for every p >= 5 (for one short list) and for
-    every p >= 79 (any short list). The missing step is a 2-adic and 3-adic certificate for some
-    short list; the symmetric one is 3-adically impossible at 47.
-    Its local half (solutions at every prime) is not checked; short lists at 47 pass the local
-    tests at 2 and 3, and doubled known short lists still give no partner (section 26).
+  - section 39: no 7-adic argument can force any open length (proved). The open lengths are all
+    below 42, so Wooley's theorem does not reach them.
   - search check: HiGHS's "no partner" agrees with the exact solver in all 144 decided test cases.
 - **Least added distinction:** for symmetric collisions the eighth mean (16c, proof); for the
   other collisions found, the seventh.

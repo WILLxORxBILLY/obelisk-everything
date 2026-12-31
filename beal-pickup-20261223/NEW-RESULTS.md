@@ -3159,7 +3159,7 @@ s >= k^2 + k = 42; read exactly this pass). Scaling A by t makes the targets lar
   like X^26·J·S/47!, which reaches 1 only around X = 150 to 300. The complete searches stopped
   at entries of 49, which would explain why they found nothing.
 
-**39f. A p-adic solver for the certificate: built, not yet strong enough** (`b16_padic_z3.py`,
+**39f. A p-adic solver for the certificate: built, not yet strong enough (superseded: section 40 finishes the certificate another way)** (`b16_padic_z3.py`,
 `b16_padic_lattice.py`, `b16_padic_solver.py`; tested this pass).
 - **Bit-level (z3).** The whole system (47 entries, six power sums mod 2^E) as bit-vectors. It
   found a solution for 7·(0,0,1,1,2,3,4) mod 2^7 in 12 s, and timed out at 2^10 (300 s). Plain bit
@@ -3179,11 +3179,69 @@ s >= k^2 + k = 42; read exactly this pass). Scaling A by t makes the targets lar
 - **Next step:** that joint formulation, then the certificate (mod 2^25 and 3^11, or 2^15 and 3^7
   with the binomial lemma) for a short list that passes the low-precision screens.
 
+## 40. Length 47 at p = 7 is a collision length (by Wooley's theorem, as read; `b16_m47_wooley_cert.py`)
+
+**Result.** Every hypothesis of Wooley's Theorem 1.1 (arXiv:2201.02699, as read in section 39) is
+certified for one explicit short list
+A = [2767153280458, 4265738834014, 8457585540740, 4010404810664, 7868443340471, 4840957730357,
+8282954553209] (all divisible by 7). So for every large t coprime to 2·3·5·…·73, the list tA has a
+partner B of 47 non-negative integers with the same power means 1..6. **47 is a collision length.**
+- This proves existence only. B is not written down, and its entries are very large.
+- It rests on two things not checked here by machine: Wooley's theorem as read, and the Weil count
+  for p >= 79 (section 39c, a written argument).
+- The open lengths at p = 7 are now 23, 24, 26, 30, 33, 34, 40. All are below 42 = 6² + 6, where
+  Wooley's theorem does not apply.
+
+**40a. The certificate at each prime needs no precision bound.**
+- Take 41 entries of B as integers. The other 6 are the roots of the degree-6 polynomial whose
+  power sums are the exact residual n_j − Σ_free b^j (Newton's identities).
+- If all 6 roots lie in Z_p, each certified by Hensel's lemma (v(F(x)) > 2v(F'(x))), and they are
+  pairwise distinct, then B solves the system exactly in Z_p.
+  - It is non-singular: 6 distinct coordinates give Jacobian rank 6.
+  - It is primitive: some entry is a p-adic unit.
+- This replaces the lifting solvers of 39f. Those had to reach a fixed precision (2^25, 3^11). This
+  one only asks that a polynomial split, which is an open condition, so random trials find it.
+- The same test over the reals gives the real hypothesis: 41 positive rational entries, and a
+  residual polynomial with 6 distinct positive real roots, counted exactly (squarefree, Sturm).
+
+**40b. A is free at each prime, and the moment law fixes the class structure.**
+- A p-adic solution (A, B) with B non-singular survives when A moves slightly (Hensel). So the local
+  question is joint: draw A together with B's free entries.
+- p = 3: 47/7 ≡ −1 mod 27, because 47 + 7 = 54 = 2·27. So the 54 entries of A and B together have
+  every binomial moment up to degree 6 divisible by 27. At a cube root of unity this forces all
+  three class counts to agree mod 27 (proved): 18+18+18, 9+9+36, 0+27+27 or 0+0+54.
+  - The exact joint test mod 3^4 (b16_local3c) leaves only 0+27+27 (A 2+5, B 25+22).
+  - The symmetric and small short lists of section 39 all fail here.
+- p = 2: the parity law (∗) gives A 4+3 and B 36+11 (7·36 − 47·4 = 64).
+- Drawn inside these structures, about 1 trial in 280 gives an exact 3-adic certificate (357 in
+  100,000). About 1 in 88 gives an exact 2-adic one (682 in 60,000). 50 of the 3-adic ones were
+  re-checked separately to 3^55.
+
+**40c. One A for every prime.**
+- A certificate stays valid when A moves by a high enough power of p. So A is put together by CRT,
+  entry by entry: the 3-adic hit's A mod 3^14, the 2-adic hit's A mod 2^18, and 0 mod 7. Both
+  certificates were then re-checked on the combined A, and both hold.
+- p = 5, 7, 11, …, 73: random free entries until the residual polynomial splits. The first
+  certificate came after 33 to 30,403 trials, depending on the prime.
+- p >= 79: the Weil count (section 39c), for any short list.
+- Real: the residual polynomial is squarefree with 6 positive real roots, and the 41 free entries are positive.
+- `b16_m47_wooley_recheck.out`: a separate check reads the saved certificates. At every prime it
+  confirms the six equations to the stated power, the separation of the roots, and a unit entry.
+
+**40d. Why the scaled family is enough.** Wooley's asymptotic needs the targets to grow. Take
+n_j(t) = (47/7)·S_j(tA) with t coprime to every prime up to 73.
+- At those primes, tB is a solution of the same kind, and the local density does not change
+  (x -> tx is a bijection of Z_p^47).
+- For p >= 79 the Weil count holds for any targets.
+- The normalized real system does not depend on t.
+- So J and S stay bounded below, and the count of partners is positive for all large such t.
+
 ## 6. What is still open after this pass
 
-1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
+1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 7 lengths
    (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
-   64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40, 47.
+   64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40. 47 is a collision
+   length by Wooley's theorem as read (section 40, existence only).
 2. p = 7 collisions: found (the first at 31 in class 3; section 23).
 3. The parity decoder with the least number of means: answered. Odd candidate lengths: section 33.
    An odd length tested against alternatives of any parity, including 2d's even length: the
