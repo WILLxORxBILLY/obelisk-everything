@@ -10,6 +10,7 @@ python3 -B -c 'import sympy,numpy,flint;assert __debug__;print("SymPy",sympy.__v
 for f in union/Joint.lean adaptive/Resolution.lean observer/Static.lean spectral/Hinge.lean tangent/Debt.lean interface/Row.lean fourier/Bill.lean; do
  t=$(dirname "$f")
  programs="check replay"; if test "$t" = union; then programs="check local replay"; fi
+ if test "$t" = fourier; then programs="check replay example disks"; fi
  for p in $programs; do
    (cd "$t"; python3 -B "$p.py") >"$d/log"
    cmp "$d/log" "$t/$p.log"

@@ -109,3 +109,23 @@ This also allows arbitrary outliers and couplings, with a correspondingly weaker
 When both displacements are at most $1/32$, eigenvalue perturbation gives squared ratios above $.75$ by replacing u with $u+1/32$ in §1. At a common label both actual matrices are within $.05$ of its unsplit X. Their product is within $.263$ of $X^2$. The two spectral disks about $(R\pm1)^2$ are disjoint and lie in the right half-plane. For any eigenvector of the product its projection on the opposite block has norm at most $.263/(4R-.263)<.05$ by the eigen-equation. Its quadratic form under the second matrix is therefore nonzero and of the corresponding sign. The product is self-adjoint for that Hermitian form, forcing its eigenvalue real and hence positive. The exact diagonal formula still applies. Along both interpolation segments norms are below 2.65, inverse norms below two and determinant roots below two by the eigenvalue bounds. Each determinant root has derivative at most eight per unit operator displacement by the trace derivative. The derivatives of $\tau((ZW)^2)$ and $(\tau ZW)^2$ in one variable cost at most $2(2.65)^3<38$. Thus the diagonal, adjacent and far comparison values change by at most 62 times the sum of displacements.
 
 [Pauli log](check.log) · [exterior log](replay.log) · [formal controls](Bill.lean) · [axioms](lean.log).
+
+## 6. Independently enclosed physical experiment
+
+Use §4 with $t=1/100$ and, in the signed generators of §2,
+$$
+ E=\mathrm i(G_1-G_2)(G_3-G_4)/200.
+$$
+The two normalized differences are orthogonal and perpendicular to the label axis. Thus $E^2=10^{-4}I$, with block traces zero. Every row is a permutation by the common even sign action. Price the product of the uniform sixteen-point law with itself. One row contains each group difference once. The four product roots used in the calculation are those **before** dividing both matrices by four.
+
+| Quantity | Rounded value |
+|---|---:|
+| Physical S | .01000350167847 |
+| Physical T | .18060883058334 |
+| Normalized L | .95515651288973 |
+| Limiting moment floor without $\Xi$ | .93193784626588 |
+| Self and determinant floor | .93998950140000 |
+
+The [exact source](example.py) uses Pauli matrices, characteristic coefficients by the trace recurrence and squarefree decomposition over $\mathbb Q(\sqrt2)$. The [ledger](example.csv) gives coefficients in descending order as pairs $(a,b)$ for $a+b\sqrt2$, and disks with centers $(a+\mathrm i b)10^{-43}$, radius $10^{-38}$ and integer multiplicity. The five price columns and [row averages](example.log) use integer lower endpoints in units of $10^{-28}$ with open width three such units.
+
+The [independent reader](disks.py) constructs spin matrices by bit flips and phases, evaluates each original determinant by all permutations and checks the polynomial coefficients by directed intervals. For the original quartic expanded about each center it checks $|c_m|r^m>\sum_{k\ne m}|c_k|r^k$. Rouché gives m roots inside, disjoint disks count four, and the triangle inequality encloses the moduli. It checks both separate estimates and all price brackets, including the averages. [Replay log](disks.log). No rounded root is used as a bound.
