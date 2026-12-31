@@ -1,3 +1,9 @@
+# Live selection and the moving reader
+
+[33 · Probe selection and activation](REPORT-33.md) · [34 · Joint evidence](REPORT-34.md) · [35 · The minimum register](REPORT-35.md) · [Proof atlas](internal/ATLAS.md) · [Explorer](internal/index.html) · [Six plates](internal/evidence/plates.pdf) · [Releases](releases/README.md)
+
+One live contact per scalar comparison suffices under installed mixed hooks. A progress premise remains. At rank six a common signed program buys the pair in 20 contacts and installs it in 19 bits. A positive sublist certifying the law by itself changes the price.
+
 # Acquisition, certification and realization
 
 [30 · Buying positive evidence](REPORT-30.md) · [31 · The realization test](REPORT-31.md) · [32 · Weighted geometry and actual return](REPORT-32.md) · [Dependency atlas](receipt/ATLAS.md) · [Interactive laboratory](receipt/index.html) · [Five plates](receipt/evidence/plates.pdf) · [Releases](releases/README.md)

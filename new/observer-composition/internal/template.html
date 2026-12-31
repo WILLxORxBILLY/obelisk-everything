@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The moving reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102947;background:#f0f3f5;font:16px/1.45 'Liberation Sans',Arial,sans-serif;--ink:#102947;--sea:#007767;--rust:#a43f1e;--rule:#c6cfca;--blue:#3d57a1}
+main{max-width:1220px;padding:30px 40px;margin:auto}header,footer,.line,.tools,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:12px;letter-spacing:1.6px;font-weight:bold}header{border-top:4px solid;padding:14px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.1vw,51px)/1.1 Georgia,'Liberation Serif',serif;letter-spacing:-1px;margin:16px 0 10px}
+h2{font-size:17px;margin-bottom:12px}h3,.tag,label,.mono,code,th,.score strong,button,select,input,.key{font-family:'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+h3,.tag,label,th,.key{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+small,.soft,footer,.tag,.key,label{color:#486068}nav{border-block:1px solid #8a9a95;padding:8px 0;gap:6px}
+button,select,input{background:#fffefa;font-size:14px;color:var(--ink);border:1px solid #a5b4ad;border-radius:4px;padding:7px;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#006b5e;background:#d8eee6}button.on,.on{background:var(--ink);color:white}button:disabled{opacity:.5;cursor:initial}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da772f}
+label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input[type=range]{padding:0;flex:1;accent-color:var(--sea);min-width:60px}input[type=number]{width:85px}nav button{border:none;background:none;padding:9px 14px}nav button:last-child{margin-left:auto}
+.tools{margin:20px 0 0}.line{margin:14px 0}.row{gap:7px}.line b{font-size:14px}.lead{max-width:940px;color:#33505a;font-size:17px}
+.scores,.split{display:grid;gap:16px;margin:18px 0}.scores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.score{border-top:2px solid var(--ink);padding:10px 0 0}
+.score strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-1.5px}.score small{font-size:14px}.split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+article,aside{background:#ffffff;border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}aside{background:#e1ecf2}article p,aside p{font-size:15px}p+p{margin-top:9px}
+.note{border-left:4px solid var(--sea);padding:10px 15px;background:#e2efe9;font-size:16px}footer{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;letter-spacing:.8px}
+.teal{color:var(--sea)}.rust{color:var(--rust)}.blue{color:var(--blue)}.matrix,.grid{display:grid;gap:5px}.matrix{max-width:247px;margin:14px auto}.matrix b,.tile{background:#edf0ec;border-radius:4px;text-align:center;padding:6px 2px;font: bold 15px 'Liberation Mono',monospace}
+.matrix b{padding:4px 0}.matrix b.one,.tile.good{background:#007767;color:white}.tile{font-size:14px;line-height:1.6}.tile.live{outline:3px solid #182e36;outline-offset:1px}.tile.cold{color:#768581;background:#f7f7f4;border:1px dashed #c6cfca}.tile.bad{color:#8d351c;background:#fae1d2}.tile.read{background:#e0e8fb;color:#243f8b}.tile small{display:block;font-size:12px;color:inherit;font-weight:400}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.key{margin-top:14px}.key span{display:inline-block;margin-right:14px}
+code{font-size:14px;overflow-wrap:anywhere}.formula{font:italic 21px Georgia,serif;margin:12px 0}.ruled{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccd5ce;padding:7px 3px}td:last-child,th:last-child{text-align:right}
+svg{display:block;width:100%;height:auto}svg text{font-family:'Liberation Mono',monospace;font-size:14px;fill:var(--ink)}.join{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:18px;margin:12px 0}
+.join b{background:#edf0ec;padding:9px;border-radius:5px;font: bold 22px 'Liberation Mono',monospace}.join b.hit{background:var(--sea);color:white}
+@media(max-width:850px){.split{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}main{padding:18px}.lead{font-size:16px}.grid{gap:7px}nav button{padding:8px}.join{gap:5px}.join b{padding:7px}}
+@media(max-width:550px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:12px}article,aside{padding:13px}nav button,button{font-size:13px}.tools,.line{gap:8px}.tile{font-size:13px}.key{font-size:11px}.score strong{font-size:23px}.join b{font-size:17px}.line b{width:100%}svg text{font-size:23px}.tag,th,td{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.go,.line input{display:none}button,select,input{appearance:none}main{padding:25px 35px}}
+.tile.role{background:#305b9f;color:white}.tile{overflow-wrap:anywhere}body{overflow-wrap:break-word}.row{flex-wrap:wrap}button:focus-visible{outline:2px solid #ae4220;outline-offset:2px} @media(max-width:550px){.grid{gap:3px}.tile{font-size:11px}.score strong{font-size:21px}}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; EXPERIMENTS 33–35</span><span id="fig"></span></header><nav id="tabs" aria-label="Experiment"></nav>
+<h1 id="title"></h1><p id="lead" class="lead"></p><div id="ctrl"></div><div id="out" aria-live="polite"></div>
+<footer><span>OBSERVER COMPOSITION &nbsp; / &nbsp; EXACT FINITE TRIALS</span><span id="source"></span></footer>
+</main>
+<script>
+'use strict';
+const D=__DATA__, $=id=>document.getElementById(id),fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
+function parity(x){x^=x>>8;x^=x>>4;return 27030>>(x&15)&1}
+function row(n,u,v){let z=0,k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)z|=(((u>>i&v>>j)^(u>>j&v>>i))&1)<<k++;return z}
+function B(n,h,u,v){return parity(h&row(n,u,v))}
+function btn(name,what,on=false){return '<button class="'+(on?'on':'')+'" data-do="'+what+'">'+name+'</button>'}
+function slide(k,label,hi){return '<div class="line"><b id="now">'+label+' '+fmt(s[k])+' / '+fmt(hi)+'</b>'+btn('−','prev')+'<input aria-label="'+label+'" type="range" id="'+k+'" min="0" max="'+hi+'" value="'+s[k]+'">'+btn('+','next')+btn('End','end')+'</div>'}
+function stats(...a){return '<div class="scores">'+a.map(([v,k,l,c])=>'<div class="score"><div class="tag">'+k+'</div><strong class="'+(c||'')+'">'+fmt(v)+'</strong><small>'+l+'</small></div>').join('')+'</div>'}
+function parts(l,r,foot){return '<div class="split"><article>'+l+'</article><aside>'+r+'</aside></div><div class="note">'+foot+'</div>'}
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function sel(id,label,opts,val){return '<label>'+label+'<select id="'+id+'">'+opts.map(([k,v])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+
+const labels=['Routing','Activation','Evidence','Fresh stars','Processor','Junction'],
+titles=['One contact, two clean buses','What starts the next turn?','Which replies prove the law?','The ambiguity of a complete star','Move the reader with the payload','Two orders reach the same reader'],
+desc=['Choose a specimen to inspect. Its hidden coefficients affect the comparison device alone. The same list of slot pairs runs on every specimen, including those with zero replies.',
+'The data path chooses the next probe. Change the activation rule while holding that data path fixed. A turn can be required even when its target remains unchanged.',
+'Interleave authenticated role questions Q with actual polar contacts B. Check every positive equation against the original population, ignoring the order and the choices of the controller.',
+'Every displayed rival has the same complete first star at 3. Buy more comparisons or provide a second complete star at a different mark. These prices begin after the first star.',
+'Feed the installed code into a fixed word of live turns. The original comparison device is now disconnected. Scrub the issued letters to see each temporary recipient and the return of every work slot.',
+'The two standard specimens run the same graph on two different orders. Both command banks are released at the join. Test whether retaining the low bit of the intermediate payload changes the possible undo.'],
+sources=['33 · CONTROLLER / LITERAL REPLAY','33 · FIRE / ACTIVATION','34 · GAME / LIFT','34 · FRESH-STAR REPAIR','35 · CODE / SERVE','35 · NATIVE CHECKPOINTS'],
+init={tab:0,n:6,mode:'p',h:32767,q:3,step:18,drive:0,k:10,case:0,shift:0,r:2,second:0,a:9,x:1,tick:72,mark:1,j:2};
+let s={...init},cache={};
+const range=n=>Array.from({length:n},(_,i)=>i),choices=n=>range(n).map(x=>[x,x]),bits=(a,n)=>a.toString(2).padStart(n,'0'),std=n=>n===4?33:16897,
+grid=(list,c=6)=>'<div class="grid" style="grid-template-columns:repeat('+c+',minmax(0,1fr))">'+list.join('')+'</div>',
+tile=(v,cl='')=>'<div class="tile '+cl+'">'+v+'</div>',sub=(h,x)=>'<h2>'+h+'</h2>'+x,formula=x=>'<div class="formula">'+x+'</div>',P=x=>'<p>'+x+'</p>',
+trace=(a,b)=>'<div class="row">'+a.map((v,i)=>'<b style="padding:7px 11px;background:'+(i===b?'#007767;color:white':'#e0e8ee')+'">'+v+'</b>').join(' → ')+'</div>',
+lane=(a,b,color='#007767')=>'<div style="height:9px;background:#cad7de;margin:7px 0 14px"><div style="height:100%;background:'+color+';width:'+100*a/b+'%"></div></div>';
+function Q(n,h,q,x){let z=parity(q&x),k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)z^=h>>k++&x>>i&x>>j&1;return z}
+function charts(n,h){let xs=range(1<<n);return xs.filter(q=>xs.reduce((a,x)=>a+Q(n,h,q,x),0)===(n===6?28:6))}
+function turn(n,h,q,a,x){
+ let b=parity((((a&5)<<1)|((a&10)>>1))&x);
+ if(a>=16&&x>=16){let u=a>>(4+n),v=x>>(4+n);
+  b^=B(n,h,a>>4,x>>4)^parity(q&((u&1?v>>1:0)^(v&1?u>>1:0)))}
+ return b
+}
+const integer=(R,L)=>L.reduce((x,i,j)=>x|((R[i]-1)<<j),0);
+for(const d of Object.values(D.net)){d.op=new DataView(Uint8Array.from(atob(d.op),c=>c.charCodeAt(0)).buffer)}
+function run(n,mode,h,q){
+ const key=[n,mode,h,q].join('/');
+ if(cache.key===key)return cache;
+ const d=D.net[n+mode],R=d.init.slice(),log=[];let live=0;
+ for(let j=0;j<d.stop;j++){
+  let a=R[d.op.getUint16(j*4,true)],i=d.op.getUint16(j*4+2,true),x=R[i],b=turn(n,h,q,a,x);
+  R[i]^=b*a;live+=b;
+  if(j===d.tests[log.length]){let role=log.length>=d.evidence.length,p=role?n+4:4;
+   log.push({j:j+1,u:a>>p,v:x>>p,b,z:R[i]>>p,t:R[i]&15,live,role})}
+ }
+ log.forEach((e,j)=>{e.take=!e.role&&R[d.evidence[j].at(-1)]===2});
+ return cache={key,d,log,live,code:integer(R,d.C),clear:R[5]===1&&R[6]===1}
+}
+function route(){
+ let {n,mode,h,q,step}=s,{d,log,code,live,clear}=run(n,mode,h,q),e=log[Math.max(0,step-1)],
+ i=log.slice(0,step),m=i.filter(l=>l.take).length,j=i.filter(l=>l.b).length,L=d.evidence.length;
+ return stats([step,'Contacts',Math.min(step,L)+' polar · '+Math.max(0,step-L)+' role'],[j,'One replies',step-j+' zero replies'],[m,'Marked hits',mode==='p'?'polar proof only':'prefix only'],[code,'Installed code',fmt(d.stop)+' turns to install','teal'])+
+ parts(sub('Actual encounters in issue order',grid(log.map((a,k)=>tile((a.role?'Q'+(k-L+1):'B'+(k+1))+'<br>'+(k>=step?'·':(a.b+(a.take?' ✓':''))), (k===step-1?'live ':'')+(k<step&&a.b?'good':''))),n===6?6:4))+
+ P('Green gives a reply of one. A tick selects a positive polar receipt. Every tile costs exactly one contact.')+
+ '<div class="ruled">'+sub('Complete acquisition including installation',table([['Effective','Silent','Slots','Tape'],[fmt(live),fmt(d.stop-live),fmt(d.acquireSlots),d.tape+' bits']]))+'</div>',
+ sub(step?(e.role?'Authenticated axis '+(step-L):'Scalar contact '+step):'Prepared buses',step?P('Turn '+fmt(e.j)+' of '+fmt(d.stop)+'. Entries show the projected address and controller tag.')+
+ table([['Stage','Actor','Recipient'],['Prepared','0 · 1','0 · 1'],['Routed',e.u+' · 11',e.v+' · 3'],['Contact',e.u+' · 11',e.z+' · '+e.t],['Normalize',e.u+' · 11',e.z+' · 3'],['Unroute','0 · 1','0 · 1']])+formula('z = '+e.v+' ⊕ '+e.b+' × '+e.u+' = '+e.z)+P(e.role?'The actor is the reference. Axis addresses in this table use local role coordinates.':'The measured bit selects the new return address. There is no second comparison.'):P('Both start at 1. Advance to see the first actual actor and recipient.'))+
+ '<div class="ruled">'+P('Setup costs '+d.linearSetup+' profile sums and one turn, with '+d.modelNames+' named source profiles. Peak law-stage range is '+d.checked[0].peak+' on one slot across the population.')+'</div>',
+ 'The selected law mask is '+h+' and its role mask is '+q+'. The installation total includes all subsequent steps. '+(clear?'Both buses finish blank.':'ERROR'))
+}
+function activation(){
+ let {n,mode,drive}=s,d=D.activation[n+mode].cut,b=D.net[n+mode],moves=[['Ready','Fire once','Deliver'],['Initial','Each twice','Initial'],['Initial','Wait','Wait']][drive],v=drive===0;
+ return stats([d.turns,'Gates','one turn each'],[d.edges,'Edges','including read use'],[d.depth,'Longest chain','ordered turns'],[d.onceBits,'Control bits','gate and edge tokens','teal'])+
+ parts(sub('One graph under three progress rules',trace(moves,2)+formula(['All topological orders agree','Tₐ Tₐ = I','No new observation'][drive])+
+ P(['Each enabled gate eventually fires, including a silent one. Only disjoint mutable supports may exchange order. A finite decreasing count of unfired gates forces completion.',
+ 'Repeat the entire list with two consecutive uses of each turn. Every gate fires infinitely often. Every slot returns to its starting value at each period boundary.',
+ 'Pure turns allow no inference that the next expression must be enacted. An initial state with a blank record can remain there.'][drive])+
+ '<div class="ruled">'+table([['Rule','Turns per pass','Stable new record'],['Causal',fmt(d.turns),'Yes'],['Paired',fmt(2*d.turns),'No guarantee'],['Stutter',0,'No']])+'</div>'),
+ sub('Cost of activation',P('One consumed bit for each gate')+lane(d.turns,d.onceBits)+P('One ready bit per dependency')+lane(d.edges,d.onceBits,'#305b9f')+
+ P(fmt(d.sources)+' sources and '+fmt(d.sinks)+' sinks. Collecting all sink completions costs '+fmt(d.sinks-1)+' further binary ANDs.')+formula('L + E = '+fmt(d.onceBits))+P('A serial drive would instead use '+d.issueBits+' bits for position and '+(2*(b.slots-1).toString(2).length)+' bits per instruction on the full slot layout.')),
+ 'For finite unrestricted runs, first delivery is inevitable exactly when the reachable avoiding graph has no cycle and no wrong terminal. Stable readout requires the correct value on every reachable cycle.')
+}
+function example(){return s.n===6?D.lift[s.case]:D.traces[s.case]}
+function game(){
+ let {n,k}=s,{h,q,run:steps}=example(),L=D.laws[n].length,R=D.laws[n],all=R,pos=R,f=0,roles=0;
+ for(let [u,v,b] of steps.slice(0,k)){
+ if(v){let m=row(n,u,v);all=all.filter(z=>parity(z&m)===b);if(b){pos=pos.filter(z=>parity(z&m));f++}}else roles++}
+ let C=charts(n,h).filter(z=>steps.slice(0,k).every(([u,v,b])=>v||Q(n,h,z,u)===b));
+ return stats([k,'Probes',roles+' role · '+(k-roles)+' scalar'],[f,'Polar hits','all actual positives'],[pos.length,'Polar rivals','including truth','rust'],[C.length,'Charts left','given the true law','teal'])+
+ parts(sub('A mixed interrogation · law '+h+' and chart '+q,grid(steps.map(([u,v,b],j)=>tile((v?u+'·'+v:'Q'+u)+'<br>'+(j>=k?'·':b),(j===k-1?'live ':'')+(j>=k?'':v?b?'good':'':'role'))),n===6?6:4))+P('Each u·v asks B(u,v). Blue cells ask a role. Zeros still cost a probe. The right panel uses no information from the choice of question.')+
+ '<div class="ruled">'+P('Requiring a positive law proof before any role probes costs '+(n===6?30:12)+'. '+(n===6?'The mixed strategy has 138,880 worst branches in 499,968 trials. Its 29-probe upper bound is a decision tree.':'The mixed optimum is eleven. All 280 branches have a fixed live implementation.'))+'</div>',
+ sub('Laws left by scalar equations',P('Prior · '+fmt(L))+lane(L,L)+P('Positive only · '+fmt(pos.length))+lane(Math.log2(1+pos.length),Math.log2(1+L),'#ac4725')+P('Both signs · '+fmt(all.length))+lane(Math.log2(1+all.length),Math.log2(1+L),'#305b9f')+P('Bars show log₂(1 + count).'))+
+ '<div class="ruled">'+table([['Worst case','Price'],['Signed fixed',n===6?21:10],['Signed adaptive',n===6?20:9],['Separate proof',n===6?'24 – 29':'11']])+'</div>',
+ 'The entire signed path identifies the pair. A positive sublist must force the law by its own equations. Counting the issuing policy as evidence would give the verifier extra information.')
+}
+
+
+function star(){
+ let {n,shift,r,second}=s,d=D.stars[n],l=d.rivals[shift],L=l.log.slice(0,r),p=L.filter(([u,v,b])=>b),good=d.rivals.map(z=>second?z.shift===shift:p.every(([u,v])=>B(n,z.h,u,v)));
+ return stats([d.star.length,'First star','unordered makers'],[d.rivals.length,'Starting pairs','all agree at 3'],[p.length,'Added positives',r-p.length+' extra misses'],[good.filter(Boolean).length,'Pairs left',second?'two complete stars':'positive filter','teal'])+
+ parts(sub('Rivals by shift · selected shift outlined',grid(d.rivals.map((a,i)=>tile('h'+a.shift+'<br>'+a.h+'<br>q'+a.q,(good[i]?'good ':'')+(i===shift?'live':''))),4))+P('Each cell gives the shift index, polar mask and chart mask. Green cells pass every delivered test. The chosen pair packs to '+fmt(l.code)+'.')+
+ '<div class="ruled">'+P('First-star pairs &nbsp; '+d.star.map(v=>v.join('·')).join(' &nbsp; '))+'</div>',
+ sub('Paid repair path',grid(l.log.map(([u,v,b],j)=>tile('1·'+v+'<br>'+(j<r?b:'·'),(j<r&&b?'good ':'')+(j===r-1?'live':''))),4)+formula('Qʰ = Q + (1 + b)h')+P('Here b = B(3,−). If the first test at w misses, testing w ⊕ 3 yields the required hit.'))+
+ '<div class="ruled">'+table([['Worst repair','Calls'],['Signed only',n-2],['Actual positives',2*(n-2)],['Fresh production', (n-2)+' reads + '+(n-2)/2+' acts']])+'</div>',
+ 'A second complete star at any different valid mark determines the pair. It is a separate input. No test here authenticates the completeness of a claimed star.')
+}
+function service(n,code,a,x,tick){
+ let l=D.ledger[n],k=n===6?19:9,R=range(l.slots).map(()=>1),t=0,last=[],live=0;
+ [code,a,x].forEach((v,i)=>{for(let j=0;j<(i?n:k);j++)R[(i?k+n*(i-1):0)+j]+=v>>j&1});
+ outer:for(let [i,j,z,w] of D.serve[n])for(let c of w){
+ if(t>=tick)break outer;let A=c==='x'?R[j]:c==='y'?R[z]:+c,T=R[i],b=turn(n,0,0,A,T);
+ R[i]^=A*b;t++;live+=b;last=[i,A,T,b,R[i],w,c]}
+ return {R,last,live,key:integer(R,range(k)),x:integer(R,range(n).map(i=>i+k+n)),busy:R.slice(l.exposed).filter(x=>x!==1).length,flags:R.slice(k+2*n,k+2*n+2).map(x=>x-1)}
+}
+function reader(){
+ let {n,mode,h,q,tick,a,x}=s,{code}=run(n,mode,h,q),d=D.ledger[n],k=n===6?19:9,y=x^(a*B(n,h,a,x)),q1=q^(Q(n,h,q,a)?0:range(n).reduce((v,i)=>v|(B(n,h,a,1<<i)<<i),0)),o=service(n,code,a,x,tick),end=service(n,code,a,x,d.turns),last=o.last;
+ return stats([code,'Installed',k+' persistent bits'],[end.key,'Final code','chart '+q+' → '+q1,'teal'],[o.busy,'Active work','of '+d.scratch+' reserved'],[o.live,'Effective turns',fmt(tick-o.live)+' silent'])+
+ parts(sub('Current code rails · low index first',grid(o.R.slice(0,k).map((v,i)=>tile(i+'<br>'+v,(v===2?'good ':'')+(i===last[0]?'live':''))),n===6?7:5))+
+ P('A blank is 1 and a set bit is 2. During the word a rail can carry a temporary profile. Read the code only at a valid cut.')+
+ '<div class="ruled">'+sub('Issued turn',!tick?P('Prepared slots. Both status inputs start blank.'):table([['Slot','Actor','Before','Hit','After'],last.slice(0,5)])+P('Word &nbsp; <code>'+last[5]+'</code>'))+'</div>',
+ sub('Boundary check',table([['Value','In','Out'],['Payload',x,end.x],['Actor',a,a],['Chart mask',q,q1],['Hit bit',0,end.flags[0]],['Role bit',0,end.flags[1]],['Dirty work',0,end.busy]])+formula('Q′(Tₐ x) = Q(x) = '+Q(n,h,q,x))+P('The final code and payload are computed with the same word on every input. The pure service uses '+d.slots+' slots and three fixed actors.'))+
+ '<div class="ruled">'+P('The first role reply must leave at least '+(n===6?'20':'6')+' charts on one branch per surviving law.')+'</div>',
+ n===6?'The packed exceptional case uses a zero three-bit law row in the code. Its displaced nonzero row occupies the beginning of a known-zero chart field. No external flag is consulted.':'All four normalized chart coefficients are retained. Changing the actor can move the chart even when the payload stays put.')
+}
+function junction(){
+ let {n,j,mark}=s,z=D.native.filter(x=>x.n===n&&!x.short),C=D.net[n+'p'],idx=j===5?4:j;
+ let history=z.map(a=>[[10,0,a.code,0,0,0],...a.snap]),A=history[0][idx],T=C.phases.find(p=>p.name===['installed','middle','outer','undo0','undo1','done'][j]).end;
+ return stats([T,'Issued turns','plus one setup'],[A[0]===history[1][idx][0]?A[0]:'11 / 14','Target','on the two rows'],[A[2]===history[1][idx][2]?A[2]:'Two','Current code','operational pair'],[mark?1:2,'Undo choices','at the join',mark?'teal':'rust'])+
+ parts(history.map((row,i)=>sub('History '+(i+1)+' · '+z[i].order.join(' then '),trace(row.map(r=>r[0]),idx)+
+ '<div style="margin:12px 0 20px">'+table([['Axis mask','Code','Mark','Undo at join'],[row[idx][1],fmt(row[idx][2]),mark?(j===5?0:row[idx][3]):'—',mark?z[i].order[1]:'1 or 4']])+'</div>')).join('')+
+ P('The five positions show the input, intermediate, join, first undo and second undo. Clearing the mark leaves the payload unchanged.'),
+ sub('Retain one bit?',formula('10 ⊕ 1 ⊕ 4 = 15')+P('Both rows have role zero throughout. At the join their transported axis masks equal 10 and both incoming actor banks have been released.')+
+ '<div class="ruled">'+P(mark?'A seven-turn copy at the middle captures the low payload bit. Two recovered actor banks cost another 26 turns. Clearing the mark takes seven more.':'With the bit erased, any common undo decoder sees the same inputs and must fail on one history. Later snapshots show the verified runs with capture, for comparison.')+'</div>'),
+ 'These are the native staged runs. The erasure switch masks the distinguishing bit for the decoder. A reader that preserves every current role need not identify any past order.')
+}
+const draw=[route,activation,game,star,reader,junction],fields=['step',null,'k','r','tick','j'];
+function controls(){
+ let {tab:t,n,mode,h,q}=s,d=D.net[n+mode],N=D.laws[n],bar=sel('n','Rank',[[4,4],[6,6]],n),nav='';
+ if([0,1,4].includes(t))bar+=sel('mode','Acquire',[['p','Positive then roles'],['s','Signed']],mode);
+ if([0,4].includes(t)){
+ let i=N.indexOf(h);
+ bar+=btn('Standard','std',h===std(n))+btn('Dense','dense',h===N.at(-1))+'<label>Law # <input id="idx" type="number" value="'+(i+1)+'" min="1" max="'+N.length+'"></label>'+sel('q','Chart mask',charts(n,h).map(z=>[z,z]),q);
+ }
+ if(t===0)nav=slide('step','Contact',d.tests.length);
+ if(t===1)bar+=sel('drive','Progress rule',[[0,'One-shot causal'],[1,'Fair paired'],[2,'Idle']],s.drive);
+ if(t===2){bar+=sel('case','Path',(n===6?D.lift:D.traces).map((r,i)=>[i,'#'+(i+1)+' · '+r.h+' / '+r.q+' · '+r.run.length+' calls']),s.case);nav=slide('k','Probes',example().run.length)}
+ if(t===3){bar+=sel('shift','Actual shift',choices(1<<(n-2)),s.shift)+sel('second','Evidence',[[0,'One star + hits'],[1,'Add second star']],s.second);nav=slide('r','Paid probes',D.stars[n].rivals[s.shift].log.length)}
+ if(t===4){bar+=sel('a','Actor',choices(1<<n),s.a)+sel('x','Payload',choices(1<<n),s.x);nav=slide('tick','Issued',D.ledger[n].turns)}
+ if(t===5){bar+=sel('mark','Middle',[[1,'Capture low bit'],[0,'Erase bit']],s.mark)+sel('j','Checkpoint',['Installed','Middle','Join','Undo one','Undo two','Clear'].map((z,i)=>[i,z]),s.j)}
+ return '<div class="tools">'+bar+'</div>'+nav
+}
+function render(part=false){
+ let t=s.tab;
+ if(!part){
+ $('fig').textContent='PLATE   0'+(t+1)+'  /  06';$('title').textContent=titles[t];$('lead').textContent=desc[t];$('source').textContent=sources[t];
+ $('tabs').innerHTML=labels.map((v,i)=>btn((i+1)+' '+v,'t'+i,i===t)).join('')+btn('Reset','reset');
+ $('ctrl').innerHTML=controls()
+ }else{let r=document.querySelector('input[type=range]');$('now').textContent=r.getAttribute('aria-label')+' '+fmt(+r.value)+' / '+fmt(+r.max)}
+ $('out').innerHTML=draw[t]()
+}
+function update(id,v){
+ let n=s.n,N=D.laws[n];
+ if(id==='n'){let tab=s.tab;s={...init,n:+v,tab,h:std(+v),q:0,step:5,k:5}}
+ else if(['idx','std','dense'].includes(id)){s.h=id==='std'?std(n):id==='dense'?N.at(-1):N[Math.max(0,Math.min(N.length-1,Math.floor(+v)-1))];s.q=id==='dense'?(n===6?3:1):charts(n,s.h)[0]}
+ else if(id==='mode'){s.mode=v;s.step=Math.min(s.step,D.net[n+v].tests.length)}
+ else if(id==='case'){s.case=+v;s.k=Math.min(s.k,example().run.length)}
+ else if(id==='shift'){s.shift=+v;s.r=0;s.second=0}
+ else s[id]=+v;
+ render();$(id)?.focus({preventScroll:true})
+}
+document.addEventListener('input',e=>{let r=e.target;if(r.type==='range'){s[r.id]=+r.value;render(true)}});
+document.addEventListener('change',e=>{let r=e.target;if(r.type!=='range')update(r.id,r.value)});
+document.addEventListener('click',e=>{
+ let z=e.target.dataset.do;if(!z)return;
+ if(/^t\d/.test(z)){s.tab=+z[1];render()}
+ else if(z==='reset'){s={...init};render()}
+ else if(z==='std'||z==='dense')update(z,0);
+ else{let r=document.querySelector('input[type=range]');if(!r)return;r.value=z==='end'?r.max:+r.value+(z==='prev'?-1:1);s[r.id]=+r.value;render(true)}
+ document.querySelector('[data-do="'+z+'"]')?.focus({preventScroll:true})
+});
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(/^[1-6]$/.test(e.key)){s.tab=+e.key-1;render()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();document.querySelector('[data-do="'+(e.key==='ArrowRight'?'next':'prev')+'"]')?.click()}
+});
+render();
+</script>
+</html>

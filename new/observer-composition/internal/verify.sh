@@ -23,15 +23,16 @@ PY
  td=$(mktemp -d)
  export LEAN_PATH="$td"
  sed 's/List\.mem_cons_self _ _/List.mem_cons_self/g' OnlyThoseTwo.lean >"$td/OnlyThoseTwo.lean"
- cp Mark.lean Star.lean Packing.lean Counts.lean Lift.lean Transport.lean "$td/"
+ cp Mark.lean Star.lean Packing.lean Counts.lean Lift.lean Transport.lean Incidence.lean Escape.lean Traffic.lean Erasure.lean "$td/"
  sed -i "s/^  simp only at a$/  change sum l (fun x => sign (c (g x))) = sum l (fun x => sign (c x)) at a/" "$td/Counts.lean"
- (cd "$td";for f in OnlyThoseTwo Mark Star Packing Counts Lift Transport;do
+ (cd "$td";for f in OnlyThoseTwo Mark Star Packing Counts Lift Transport Incidence Escape Traffic Erasure;do
     lean -j2 -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log"; exit 1; }
     if grep -q 'sorryAx' "$f.log"; then exit 1; fi
     grep -E 'depends on axioms|does not depend' "$f.log"
  done)
  python3 -B stars.py
- python3 -B ../../boundary/native.py Lifted.obl Stars.obl Interleave.obl
+ python3 -B twins.py
+ python3 -B ../../boundary/native.py Lifted.obl Stars.obl Interleave.obl Echo.obl
 )
 lean -j2 -DwarningAsError=true Fire.lean
 bash route/verify.sh
@@ -43,3 +44,5 @@ python3 -B lift/all.py
 python3 -B verify_net.py
 python3 -B physical.py
 python3 -B activation.py
+python3 -B stars.py
+python3 -B render.py
