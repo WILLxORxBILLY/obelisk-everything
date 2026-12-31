@@ -142,3 +142,7 @@ The quadratic example forgets two repetitions of the original target. I tested w
 ## 21 · One join on the actual relation
 
 Observer 20 already proves the unavoidable price of actual operand recovery. I wanted a direct operation, without replaying a supplied spelling. The ordinary target cannot act effectively on itself, so a join through that pivot is recognizable by parity. A polynomial coefficient that vanishes both in the earlier two orders of the link and at the ordinary faithful evaluation makes this a single construction with multiple readings. In rank four K is singular. A rational section on its image suffices for exact integer composition, and the output is independent of the section. I tested all actual child values at every node of the small enumerated trees. The native test sees only the final three incoming integers before recovering the root split.
+
+## 22 · Recovering one part
+
+[Refresh](heads-32.tsv) brought Observer 23 and the new Blueprint scan proof. Observer's pinned transcription of G01224 prompted a more primitive test. Is the ordinary alternating bit enough to see one part when an even run is handed back without its length? The two-step and four-step runs already disagree on that obligation. Padding a supposed collision to an even pair and repeating the question gives descent on the gap. A terminal midpoint bit costs only one extra bit. A reusable midpoint forces injectivity. This proof has no inverse-motion or arithmetic assumption. I checked the base TwoBits experiment on actual effective edges in a separate native program.

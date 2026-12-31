@@ -1,0 +1,28 @@
+model TwoBitsOnEdges {
+ port [a,b,c,d]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case before = [a,a,a,a]
+case middle = [produce(c,a),produce(c,a),produce(cd,a),produce(cd,a)]
+case after = [produce(a,produce(c,a)),produce(ad,produce(c,a)),produce(a,produce(cd,a)),produce(ad,produce(cd,a))]
+read u = other(compare(b,before),compare(b,middle))
+read v = other(compare(b,middle),compare(b,after))
+read diff = other(u,v)
+read both = change(u,v)
+prove force(diff,1,both,0)
+prove force(diff,0,both,"free")
+refute covers(diff,both)
+prove covers([diff,both],both)
+refute covers([diff,both],u)

@@ -264,3 +264,13 @@ python3 persistence/branch.py
 ```
 
 All exit zero. [Lean](evidence/join-lean.txt) records uniqueness for the format and its assumptions. [Exact arithmetic](evidence/join.txt) checks 3,238 pointed plane trees and 1,096 rank-four trees, including every interior split. It separately evaluates the full polynomials through four and two leaves respectively. [Native](evidence/anonymous-native.txt) checks all 48 pointed plane triples with both bracketings, 23 bits per incoming value, exact removal of the root change and recovery of the split. Four judgments pass and each isolated reversal exits 2 with only that judgment rejected. The independent full operand restoration is in Python and the written proof.
+
+## Report 22
+
+```sh
+lean persistence/Half.lean
+python3 persistence/midpoint.py
+(cd persistence && python3 ../native.py TwoBitsOnEdges.obl Halves.obl)
+```
+
+All exit zero. [Lean](evidence/half-lean.txt) proves midpoint injectivity and the lower divisibility bound with propext and Quot.sound. [Finite trials](evidence/midpoint.txt) cover each unary orbit by a transient length and cycle period. The stride rows are periodic after the transient with period dividing twice the cycle period, so the finite comparisons suffice for those orbit types. [Native](evidence/midpoint-native.txt) verifies five judgments on actual rank-four probe changes and fifteen on the finite bit promises. Each reversed judgment alone exits 2 with the corresponding index rejected. For each depth the native control includes the promise flag, and the masked answer outside its promise is zero.

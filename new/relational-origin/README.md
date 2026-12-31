@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[22 · Recover one midpoint](REPORT-22.md)
+
 [21 · One relation that restores both operands](REPORT-21.md)
 
 [20 · One return bit under reuse](REPORT-20.md)
