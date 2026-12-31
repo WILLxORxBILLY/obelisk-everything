@@ -1,0 +1,1994 @@
+{
+  "calls": [
+    {
+      "body": "9257f37c20b960601514db4dd99087a26a3481e88e2bbd34d7729602c5eda8d6",
+      "inputs": [
+        {
+          "actor": 1,
+          "start": 10
+        }
+      ],
+      "name": "Load",
+      "outputs": [
+        {
+          "out": 356,
+          "valid": 1
+        }
+      ],
+      "receipt": "48d5d933e2c5a8eb8220730c062a4f6f6316c008c7b81dce18bae60c023e8fcd",
+      "source": "cef4f28340185558f8240c0ece628ffe995780c161bdf705f0440675e0efcba7",
+      "stage": "singleton"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 356,
+          "right": 390
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 11089,
+          "valid": 1
+        }
+      ],
+      "receipt": "741c5d6ce012348d8c3141d3c75b33ba1857a15a5de0094a982ffe3c8ef795a9",
+      "source": "a0fb5b036e0c0d4812dc9b134fcaa38702c836730377cc2cecaa6aaa4183abaa",
+      "stage": "singleton"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 11089
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 356,
+          "right": 390,
+          "valid": 1
+        }
+      ],
+      "receipt": "3aed57a357b1719cd11f03ea3cc36504e364de32619bcc211e20817983a5c4c1",
+      "source": "c1c6ba65d233d260cb5f724c1ee37d387bdbf832d2cfb15df1a64301335290f8",
+      "stage": "singleton"
+    },
+    {
+      "body": "8379ee22fd479217b602b5295056c370dfd7363d7655ce062565a952f92c19ed",
+      "inputs": [
+        {
+          "code": 11089
+        }
+      ],
+      "name": "Open",
+      "outputs": [
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        }
+      ],
+      "receipt": "402b2763d23a1a6c73d0e38f984c53d2fa85ea604591628efb9b44555ac139b1",
+      "source": "8d97a232ef1ceeb7c74fbe97aae0427623ae1aaa8d6ca7ece9935072a519635e",
+      "stage": "singleton"
+    },
+    {
+      "body": "3caf5f8799890100c8c8e1e78564d6cf1d1f6b5c5e0ddc3339ad2319601caa88",
+      "inputs": [
+        {
+          "actor": 1,
+          "start": 10
+        }
+      ],
+      "name": "StrideLoad",
+      "outputs": [
+        {
+          "out": 42847246854802898944,
+          "valid": 1
+        }
+      ],
+      "receipt": "14e69357310e82d2b2ca66987a4a8f8292b7750c01714dc2223a5d69dea3d81a",
+      "source": "5e470b4834d6cd8156f9a6c3507118d48b24b2c1407cd04d6e8db610017edb1c",
+      "stage": "singleton"
+    },
+    {
+      "body": "d59c26c58e6b74bd21f9f83cc33f5465c73016e55a0ebec6a9b6796e82b23fed",
+      "inputs": [
+        {
+          "left": 42847246854802898944,
+          "right": 47825976242860982272
+        }
+      ],
+      "name": "StrideJoin",
+      "outputs": [
+        {
+          "out": 43148988029836722178,
+          "valid": 1
+        }
+      ],
+      "receipt": "f59d90d2278721f429b3fa2f748e2d1c2501efeb08562c591760e2e0c637846e",
+      "source": "27730976b7cd8110b6d045088316937eb4d707f3a1563c13a129c8bbbf13943c",
+      "stage": "singleton"
+    },
+    {
+      "body": "f159ac2b838d353b84e1122563be7b9a1740c2c76036773ca5d051217b2383e5",
+      "inputs": [
+        {
+          "code": 43148988029836722178
+        }
+      ],
+      "name": "StrideSplit",
+      "outputs": [
+        {
+          "left": 42847246854802898944,
+          "right": 47825976242860982272,
+          "valid": 1
+        }
+      ],
+      "receipt": "130d591d85850b5861c443ecdca65ed29fb97e60a4dfd47ff0e42fe8772c49e8",
+      "source": "d017af88059486646eebcc07e17fa95c41648873fa21c9d8b8435070d8fa8baa",
+      "stage": "singleton"
+    },
+    {
+      "body": "156ba3fd8101bca456d9e192fa58d193a3236cba25bc48e6ff1539bcf8c9acdb",
+      "inputs": [
+        {
+          "code": 43148988029836722178
+        }
+      ],
+      "name": "StrideOpen",
+      "outputs": [
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        }
+      ],
+      "receipt": "2d59272032d1b9b42280e1bdb2678fdb1fa1497a0f7944a7e2d18a9eca27a9a6",
+      "source": "ae953825e1e54163f155b853a679aefb422cbc4b2dcdd6a5e7c1bd2f46db9008",
+      "stage": "singleton"
+    },
+    {
+      "body": "71c602279b0a69e62b3b21cce5af37fcde368608a4a39d02fb4ee96342c79fc1",
+      "inputs": [
+        {
+          "actor": 1,
+          "start": 10
+        }
+      ],
+      "name": "WideLoad",
+      "outputs": [
+        {
+          "out": 93818987437382172672,
+          "valid": 1
+        }
+      ],
+      "receipt": "84e6cef98458e2fb3d27cf2e9c0ec0247e39501d2acc4385b75e1e9cb26e2f40",
+      "source": "0a3020eb9ca14b38446cfe26b78605e9ebd9eeb6fca313aacbce8adbd7fa80aa",
+      "stage": "singleton"
+    },
+    {
+      "body": "78b8bde197eb14269d1cf71b94355e547f056bb4883f2e4729ee3f4fe72b78ea",
+      "inputs": [
+        {
+          "left": 93818987437382172672,
+          "right": 103618820226540371968
+        }
+      ],
+      "name": "WideJoin",
+      "outputs": [
+        {
+          "out": 94395448189685596162,
+          "valid": 1
+        }
+      ],
+      "receipt": "3adcd729fe61ca491f4d4994958581def87f58f5e53c8912452907e784039e80",
+      "source": "62467641fea1be255d59a5a7eb7261483968f49015db5b0b0a83f84d0b66474f",
+      "stage": "singleton"
+    },
+    {
+      "body": "9f1c07abca9b15a2b0fec64cf02e75f5fa20546be6691b2b140cdc629f36f964",
+      "inputs": [
+        {
+          "code": 94395448189685596162
+        }
+      ],
+      "name": "WideSplit",
+      "outputs": [
+        {
+          "left": 93818987437382172672,
+          "right": 103618820226540371968,
+          "valid": 1
+        }
+      ],
+      "receipt": "2c3b0094e73fec182b77d56d69dfff7ee69337dc46830f37f6960cf1980a91b7",
+      "source": "abc93fbd9b70a6040e50e3e4d5e070546fb36604136625dc40bad9965d98108e",
+      "stage": "singleton"
+    },
+    {
+      "body": "0438df70da9f4081d3706c0300c9510d54028226f12e1ccb913532dc34d8741a",
+      "inputs": [
+        {
+          "code": 94395448189685596162
+        }
+      ],
+      "name": "WideOpen",
+      "outputs": [
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        }
+      ],
+      "receipt": "0c71f3411911764d6d78b34da72bd1278803b781383029e4c24649d5c4d1fa1e",
+      "source": "f8a74a8aec9a669ba95195467c8694ed1dc1aa5854b14f338ae84569e8fe0524",
+      "stage": "singleton"
+    },
+    {
+      "body": "9257f37c20b960601514db4dd99087a26a3481e88e2bbd34d7729602c5eda8d6",
+      "inputs": [
+        {
+          "actor": 1,
+          "start": 10
+        },
+        {
+          "actor": 4,
+          "start": 11
+        },
+        {
+          "actor": 4,
+          "start": 10
+        },
+        {
+          "actor": 1,
+          "start": 14
+        },
+        {
+          "actor": 1,
+          "start": 10
+        },
+        {
+          "actor": 4,
+          "start": 11
+        },
+        {
+          "actor": 49,
+          "start": 15
+        },
+        {
+          "actor": 1,
+          "start": 10
+        },
+        {
+          "actor": 4,
+          "start": 11
+        },
+        {
+          "actor": 49,
+          "start": 15
+        },
+        {
+          "actor": 1,
+          "start": 10
+        },
+        {
+          "actor": 4,
+          "start": 11
+        },
+        {
+          "actor": 49,
+          "start": 15
+        },
+        {
+          "actor": 1,
+          "start": 62
+        },
+        {
+          "actor": 2,
+          "start": 63
+        },
+        {
+          "actor": 4,
+          "start": 61
+        },
+        {
+          "actor": 5,
+          "start": 57
+        },
+        {
+          "actor": 7,
+          "start": 60
+        },
+        {
+          "actor": 1,
+          "start": 59
+        },
+        {
+          "actor": 12,
+          "start": 58
+        },
+        {
+          "actor": 4,
+          "start": 10
+        },
+        {
+          "actor": 1,
+          "start": 14
+        },
+        {
+          "actor": 49,
+          "start": 15
+        },
+        {
+          "actor": 1,
+          "start": 62
+        },
+        {
+          "actor": 2,
+          "start": 63
+        },
+        {
+          "actor": 4,
+          "start": 61
+        },
+        {
+          "actor": 5,
+          "start": 57
+        },
+        {
+          "actor": 7,
+          "start": 60
+        },
+        {
+          "actor": 1,
+          "start": 59
+        },
+        {
+          "actor": 12,
+          "start": 58
+        },
+        {
+          "actor": 0,
+          "start": 10
+        },
+        {
+          "actor": 1,
+          "start": 10
+        },
+        {
+          "actor": 1,
+          "start": 11
+        },
+        {
+          "actor": 0,
+          "start": 0
+        },
+        {
+          "actor": 1,
+          "start": 0
+        },
+        {
+          "actor": 10,
+          "start": 10
+        },
+        {
+          "actor": 5,
+          "start": 10
+        },
+        {
+          "actor": 12,
+          "start": 54
+        }
+      ],
+      "name": "Load",
+      "outputs": [
+        {
+          "out": 356,
+          "valid": 1
+        },
+        {
+          "out": 390,
+          "valid": 1
+        },
+        {
+          "out": 358,
+          "valid": 1
+        },
+        {
+          "out": 486,
+          "valid": 1
+        },
+        {
+          "out": 356,
+          "valid": 1
+        },
+        {
+          "out": 390,
+          "valid": 1
+        },
+        {
+          "out": 542,
+          "valid": 1
+        },
+        {
+          "out": 356,
+          "valid": 1
+        },
+        {
+          "out": 390,
+          "valid": 1
+        },
+        {
+          "out": 542,
+          "valid": 1
+        },
+        {
+          "out": 356,
+          "valid": 1
+        },
+        {
+          "out": 390,
+          "valid": 1
+        },
+        {
+          "out": 542,
+          "valid": 1
+        },
+        {
+          "out": 2046,
+          "valid": 1
+        },
+        {
+          "out": 2077,
+          "valid": 1
+        },
+        {
+          "out": 2012,
+          "valid": 1
+        },
+        {
+          "out": 1885,
+          "valid": 1
+        },
+        {
+          "out": 1982,
+          "valid": 1
+        },
+        {
+          "out": 1948,
+          "valid": 1
+        },
+        {
+          "out": 1914,
+          "valid": 1
+        },
+        {
+          "out": 358,
+          "valid": 1
+        },
+        {
+          "out": 486,
+          "valid": 1
+        },
+        {
+          "out": 542,
+          "valid": 1
+        },
+        {
+          "out": 2046,
+          "valid": 1
+        },
+        {
+          "out": 2077,
+          "valid": 1
+        },
+        {
+          "out": 2012,
+          "valid": 1
+        },
+        {
+          "out": 1885,
+          "valid": 1
+        },
+        {
+          "out": 1982,
+          "valid": 1
+        },
+        {
+          "out": 1948,
+          "valid": 1
+        },
+        {
+          "out": 1914,
+          "valid": 1
+        },
+        {
+          "out": 9,
+          "valid": 1
+        },
+        {
+          "out": 356,
+          "valid": 1
+        },
+        {
+          "out": 388,
+          "valid": 1
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 1788,
+          "valid": 1
+        }
+      ],
+      "receipt": "6bd149d0d77fd37c5a5ff3a4c4bc9e24496addd61e8f8193866720455d904091",
+      "source": "f834e6cd3eff071622892f2f01db648236997f32a4a7b1246224e4e1a61f1ad2",
+      "stage": "forward"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 356,
+          "right": 390
+        },
+        {
+          "left": 358,
+          "right": 486
+        },
+        {
+          "left": 356,
+          "right": 390
+        },
+        {
+          "left": 390,
+          "right": 542
+        },
+        {
+          "left": 356,
+          "right": 390
+        },
+        {
+          "left": 2046,
+          "right": 2077
+        },
+        {
+          "left": 2012,
+          "right": 1885
+        },
+        {
+          "left": 1948,
+          "right": 1914
+        },
+        {
+          "left": 358,
+          "right": 486
+        },
+        {
+          "left": 2046,
+          "right": 2077
+        },
+        {
+          "left": 2012,
+          "right": 1885
+        },
+        {
+          "left": 1948,
+          "right": 1914
+        },
+        {
+          "left": 356,
+          "right": 486
+        },
+        {
+          "left": 356,
+          "right": 388
+        },
+        {
+          "left": 388,
+          "right": 356
+        },
+        {
+          "left": 356,
+          "right": 356
+        },
+        {
+          "left": 356,
+          "right": 9
+        },
+        {
+          "left": 9,
+          "right": 356
+        },
+        {
+          "left": 356,
+          "right": 288860735533098613311
+        },
+        {
+          "left": 288860735533098613311,
+          "right": 486
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 11089,
+          "valid": 1
+        },
+        {
+          "out": 11090,
+          "valid": 1
+        },
+        {
+          "out": 11089,
+          "valid": 1
+        },
+        {
+          "out": 12466,
+          "valid": 1
+        },
+        {
+          "out": 11089,
+          "valid": 1
+        },
+        {
+          "out": 63566,
+          "valid": 1
+        },
+        {
+          "out": 62078,
+          "valid": 1
+        },
+        {
+          "out": 60045,
+          "valid": 1
+        },
+        {
+          "out": 11090,
+          "valid": 1
+        },
+        {
+          "out": 63566,
+          "valid": 1
+        },
+        {
+          "out": 62078,
+          "valid": 1
+        },
+        {
+          "out": 60045,
+          "valid": 1
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        },
+        {
+          "out": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "9dec44d2e1dcd03860343fabf3a18035cb7c2628565e587d1bb504cc4acad987",
+      "source": "873f3bb6cf28c2fb289f0a3feb178078c7d8b1cefd6fbe11d033e52afac1a4ce",
+      "stage": "forward"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 11089,
+          "right": 542
+        },
+        {
+          "left": 356,
+          "right": 12466
+        },
+        {
+          "left": 542,
+          "right": 63566
+        },
+        {
+          "left": 1982,
+          "right": 60045
+        },
+        {
+          "left": 542,
+          "right": 63566
+        },
+        {
+          "left": 1982,
+          "right": 60045
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 688753,
+          "valid": 1
+        },
+        {
+          "out": 688242,
+          "valid": 1
+        },
+        {
+          "out": 1000046,
+          "valid": 1
+        },
+        {
+          "out": 3806701,
+          "valid": 1
+        },
+        {
+          "out": 1000046,
+          "valid": 1
+        },
+        {
+          "out": 3806701,
+          "valid": 1
+        }
+      ],
+      "receipt": "539acf46652d59b9479795fd0e20e3abef9be3e07e43c3f31e256be52bdf956b",
+      "source": "fe6692c22bf57ac710b4d766f848186468d280c89c47ab31bb7aece938587f73",
+      "stage": "forward"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 11089,
+          "right": 1000046
+        },
+        {
+          "left": 62078,
+          "right": 3806701
+        },
+        {
+          "left": 11090,
+          "right": 1000046
+        },
+        {
+          "left": 62078,
+          "right": 3806701
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 4388625902,
+          "valid": 1
+        },
+        {
+          "out": 26332739405,
+          "valid": 1
+        },
+        {
+          "out": 4388626894,
+          "valid": 1
+        },
+        {
+          "out": 26332739405,
+          "valid": 1
+        }
+      ],
+      "receipt": "02f8711b033440c438d9b4b88276ecb34aa228135e45073df54529500152bb64",
+      "source": "23a674757ae73c80f02d14a4e01fde687353e12241b6e31fba754afed5da72e2",
+      "stage": "forward"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 4388625902,
+          "right": 26332739405
+        },
+        {
+          "left": 4388626894,
+          "right": 26332739405
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 47802546962887391053,
+          "valid": 1
+        },
+        {
+          "out": 47802546969859897165,
+          "valid": 1
+        }
+      ],
+      "receipt": "96ea12414af212a3a34c0d6e2df80a7df56b2287274082c45a171a79e0b1f8b4",
+      "source": "76f2ef7422660540d49c333ab65fd54876f2961c353e5affd439ff6a760db328",
+      "stage": "forward"
+    },
+    {
+      "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+      "inputs": [
+        {
+          "left": 47802546962887391053,
+          "right": 1788
+        }
+      ],
+      "name": "Join",
+      "outputs": [
+        {
+          "out": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "96ffe8476f7a3d03c82edc4c8c10b9d63dfd82fe813dba7f68495ea6defa2936",
+      "source": "d04debd561b24980951302a12f26d574e7500de0614f983ab20ee8bd55e99dfd",
+      "stage": "overflow"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 11089
+        },
+        {
+          "code": 11090
+        },
+        {
+          "code": 688753
+        },
+        {
+          "code": 688242
+        },
+        {
+          "code": 47802546962887391053
+        },
+        {
+          "code": 47802546969859897165
+        },
+        {
+          "code": 9
+        },
+        {
+          "code": 356
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 356,
+          "right": 390,
+          "valid": 1
+        },
+        {
+          "left": 358,
+          "right": 486,
+          "valid": 1
+        },
+        {
+          "left": 11089,
+          "right": 542,
+          "valid": 1
+        },
+        {
+          "left": 356,
+          "right": 12466,
+          "valid": 1
+        },
+        {
+          "left": 4388625902,
+          "right": 26332739405,
+          "valid": 1
+        },
+        {
+          "left": 4388626894,
+          "right": 26332739405,
+          "valid": 1
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "85db8a232927abe5c417a6e4ff02b97e509e14597baaedfa868d8a5260052393",
+      "source": "ec1eb6a1be6ee065dc68d2617501aa2af499c11996d1fe84ee3a60135b9b35a0",
+      "stage": "cold"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 358
+        },
+        {
+          "code": 486
+        },
+        {
+          "code": 11089
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 12466
+        },
+        {
+          "code": 4388625902
+        },
+        {
+          "code": 26332739405
+        },
+        {
+          "code": 4388626894
+        },
+        {
+          "code": 26332739405
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 356,
+          "right": 390,
+          "valid": 1
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 390,
+          "right": 542,
+          "valid": 1
+        },
+        {
+          "left": 11089,
+          "right": 1000046,
+          "valid": 1
+        },
+        {
+          "left": 62078,
+          "right": 3806701,
+          "valid": 1
+        },
+        {
+          "left": 11090,
+          "right": 1000046,
+          "valid": 1
+        },
+        {
+          "left": 62078,
+          "right": 3806701,
+          "valid": 1
+        }
+      ],
+      "receipt": "9bb763b80ef541af70f3162925ca9dae84ded691d323a72647d9a930512f00af",
+      "source": "f5bb7d79ac46f87897fd81f642b7c696d1abf0f1cc2666a54f2ab2960e0cac01",
+      "stage": "cold"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 11089
+        },
+        {
+          "code": 1000046
+        },
+        {
+          "code": 62078
+        },
+        {
+          "code": 3806701
+        },
+        {
+          "code": 11090
+        },
+        {
+          "code": 1000046
+        },
+        {
+          "code": 62078
+        },
+        {
+          "code": 3806701
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 356,
+          "right": 390,
+          "valid": 1
+        },
+        {
+          "left": 542,
+          "right": 63566,
+          "valid": 1
+        },
+        {
+          "left": 2012,
+          "right": 1885,
+          "valid": 1
+        },
+        {
+          "left": 1982,
+          "right": 60045,
+          "valid": 1
+        },
+        {
+          "left": 358,
+          "right": 486,
+          "valid": 1
+        },
+        {
+          "left": 542,
+          "right": 63566,
+          "valid": 1
+        },
+        {
+          "left": 2012,
+          "right": 1885,
+          "valid": 1
+        },
+        {
+          "left": 1982,
+          "right": 60045,
+          "valid": 1
+        }
+      ],
+      "receipt": "e7110620ac2134b3e56c4be140268910c51aa3defa94d671b699d25d603f3f3e",
+      "source": "e56b8a5f697d163131f2a7316ba6eb0f748535df5e66f63325ad42227b635f39",
+      "stage": "cold"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 63566
+        },
+        {
+          "code": 2012
+        },
+        {
+          "code": 1885
+        },
+        {
+          "code": 1982
+        },
+        {
+          "code": 60045
+        },
+        {
+          "code": 358
+        },
+        {
+          "code": 486
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 63566
+        },
+        {
+          "code": 2012
+        },
+        {
+          "code": 1885
+        },
+        {
+          "code": 1982
+        },
+        {
+          "code": 60045
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 2046,
+          "right": 2077,
+          "valid": 1
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 1948,
+          "right": 1914,
+          "valid": 1
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 2046,
+          "right": 2077,
+          "valid": 1
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 1948,
+          "right": 1914,
+          "valid": 1
+        }
+      ],
+      "receipt": "d8dac71dfdc480384895d37a073cbefd8c59fbf6a04275735e19ffb3b356a08e",
+      "source": "09f279b8cb5b121c99b8154906ce007aa9924e275133758e3aa1b32f1db78dd3",
+      "stage": "cold"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 2046
+        },
+        {
+          "code": 2077
+        },
+        {
+          "code": 1948
+        },
+        {
+          "code": 1914
+        },
+        {
+          "code": 2046
+        },
+        {
+          "code": 2077
+        },
+        {
+          "code": 1948
+        },
+        {
+          "code": 1914
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "fc5937dd61ff6701c59974866a8f7c9d02ceb45c8b4c6b5b13251471cb982777",
+      "source": "3de04275838064e5e6457f215cc8ef6f3ebc70cbde117b3cbc37c7bc48c3d882",
+      "stage": "cold"
+    },
+    {
+      "body": "8379ee22fd479217b602b5295056c370dfd7363d7655ce062565a952f92c19ed",
+      "inputs": [
+        {
+          "code": 11089
+        },
+        {
+          "code": 11090
+        },
+        {
+          "code": 688753
+        },
+        {
+          "code": 688242
+        },
+        {
+          "code": 47802546962887391053
+        },
+        {
+          "code": 47802546969859897165
+        },
+        {
+          "code": 9
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 358
+        },
+        {
+          "code": 486
+        },
+        {
+          "code": 11089
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 12466
+        },
+        {
+          "code": 4388625902
+        },
+        {
+          "code": 26332739405
+        },
+        {
+          "code": 4388626894
+        },
+        {
+          "code": 26332739405
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 11089
+        },
+        {
+          "code": 1000046
+        },
+        {
+          "code": 62078
+        },
+        {
+          "code": 3806701
+        },
+        {
+          "code": 11090
+        },
+        {
+          "code": 1000046
+        },
+        {
+          "code": 62078
+        },
+        {
+          "code": 3806701
+        },
+        {
+          "code": 356
+        },
+        {
+          "code": 390
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 63566
+        },
+        {
+          "code": 2012
+        },
+        {
+          "code": 1885
+        },
+        {
+          "code": 1982
+        },
+        {
+          "code": 60045
+        },
+        {
+          "code": 358
+        },
+        {
+          "code": 486
+        },
+        {
+          "code": 542
+        },
+        {
+          "code": 63566
+        },
+        {
+          "code": 2012
+        },
+        {
+          "code": 1885
+        },
+        {
+          "code": 1982
+        },
+        {
+          "code": 60045
+        },
+        {
+          "code": 2046
+        },
+        {
+          "code": 2077
+        },
+        {
+          "code": 1948
+        },
+        {
+          "code": 1914
+        },
+        {
+          "code": 2046
+        },
+        {
+          "code": 2077
+        },
+        {
+          "code": 1948
+        },
+        {
+          "code": 1914
+        },
+        {
+          "code": 288860735533098613311
+        },
+        {
+          "code": 295147905179352825855
+        }
+      ],
+      "name": "Open",
+      "outputs": [
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 62,
+          "length": 3,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 62,
+          "length": 3,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 10,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 10,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 10,
+          "length": 0,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 11,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 11,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 15,
+          "length": 1,
+          "start": 11,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 14,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 15,
+          "length": 1,
+          "start": 14,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 49,
+          "end": 62,
+          "length": 1,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 11,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 62,
+          "length": 2,
+          "start": 11,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 5,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 5,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 5,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 5,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 11,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 15,
+          "length": 1,
+          "start": 11,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 15,
+          "length": 1,
+          "start": 11,
+          "valid": 1
+        },
+        {
+          "actor": 49,
+          "end": 62,
+          "length": 1,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 3,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 60,
+          "length": 2,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 3,
+          "start": 60,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 15,
+          "length": 2,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 3,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 60,
+          "length": 2,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 3,
+          "start": 60,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 11,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 15,
+          "length": 1,
+          "start": 11,
+          "valid": 1
+        },
+        {
+          "actor": 49,
+          "end": 62,
+          "length": 1,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 2,
+          "start": 62,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 57,
+          "length": 1,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 5,
+          "end": 60,
+          "length": 1,
+          "start": 57,
+          "valid": 1
+        },
+        {
+          "actor": 7,
+          "end": 59,
+          "length": 1,
+          "start": 60,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 2,
+          "start": 59,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 14,
+          "length": 1,
+          "start": 10,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 15,
+          "length": 1,
+          "start": 14,
+          "valid": 1
+        },
+        {
+          "actor": 49,
+          "end": 62,
+          "length": 1,
+          "start": 15,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 61,
+          "length": 2,
+          "start": 62,
+          "valid": 1
+        },
+        {
+          "actor": 4,
+          "end": 57,
+          "length": 1,
+          "start": 61,
+          "valid": 1
+        },
+        {
+          "actor": 5,
+          "end": 60,
+          "length": 1,
+          "start": 57,
+          "valid": 1
+        },
+        {
+          "actor": 7,
+          "end": 59,
+          "length": 1,
+          "start": 60,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 54,
+          "length": 2,
+          "start": 59,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 63,
+          "length": 1,
+          "start": 62,
+          "valid": 1
+        },
+        {
+          "actor": 2,
+          "end": 61,
+          "length": 1,
+          "start": 63,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 58,
+          "length": 1,
+          "start": 59,
+          "valid": 1
+        },
+        {
+          "actor": 12,
+          "end": 54,
+          "length": 1,
+          "start": 58,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 63,
+          "length": 1,
+          "start": 62,
+          "valid": 1
+        },
+        {
+          "actor": 2,
+          "end": 61,
+          "length": 1,
+          "start": 63,
+          "valid": 1
+        },
+        {
+          "actor": 1,
+          "end": 58,
+          "length": 1,
+          "start": 59,
+          "valid": 1
+        },
+        {
+          "actor": 12,
+          "end": 54,
+          "length": 1,
+          "start": 58,
+          "valid": 1
+        },
+        {
+          "actor": 0,
+          "end": 0,
+          "length": 0,
+          "start": 0,
+          "valid": 0
+        },
+        {
+          "actor": 0,
+          "end": 0,
+          "length": 0,
+          "start": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "858c08d5b1a18cbb119ecf879d35f41f69edcadc356f3ce0542603fa5b65eb66",
+      "source": "24972df35d7cf7b75ec2d9188bfcfc4bd0c011e32847d694c818d251bdec5de1",
+      "stage": "audit"
+    },
+    {
+      "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+      "inputs": [
+        {
+          "code": 288860735533098613311
+        },
+        {
+          "code": 295147905179352825855
+        }
+      ],
+      "name": "Split",
+      "outputs": [
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "valid": 0
+        }
+      ],
+      "receipt": "56dbc196406ed8ce1e9da9406e266576b5468f3d60aa02c74b23e2dad0381f71",
+      "source": "9147e5be0274f06f038985ebf3bdcf96cfe8270b4917241ce4893ba10bcc37f7",
+      "stage": "audit"
+    }
+  ],
+  "packed_roots_hex": "512b00000000000020b50200000000000071820a00000000002007a80000000000004db7d4a931c36497d274cb9634334c76290900000000000000401600000000000000"
+}
