@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Which encounters must actually happen?**](ENACTMENT.md) · [Interactive experiments](enact.html) · [Five figures](ENACTMENT.md#five-vector-figures)
+
 [36 · When activity can escape](REPORT-36.md) · [37 · Two infinite runs with identical receipts](REPORT-37.md)
 
 [35 · When one real encounter obliges another](REPORT-35.md)

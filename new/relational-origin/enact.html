@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Who actually fires?</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f8f7f1;--ink:#162d40;--green:#006757;--red:#ab4018;--line:#b6c8c4;color:var(--ink);background:var(--paper);margin:0;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(12px,4vw,50px)}header{border-top:8px solid var(--ink);padding:36px 0 24px}h1,h2{font:normal clamp(40px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:16px 0}h2{font-size:clamp(31px,4vw,48px)}h3,small,nav{font:700 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}h3,small,a{color:var(--green)}p{max-width:77ch;margin:.65em 0}header p{font-size:19px}a{text-underline-offset:4px}nav,.bar,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav,footer{padding:18px 0;border-top:1px solid var(--ink);gap:18px}section{border-top:1px solid var(--ink);padding:30px 0 38px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:24px;margin-top:20px}.card{border:1px solid var(--line);background:#fffefa;border-radius:6px;padding:clamp(12px,1.8vw,22px);min-width:0}aside{min-width:0;font-size:15px}h3{margin:18px 0 10px}h3:first-child{margin-top:0}button,select{cursor:pointer;background:#fffefa;border:1px solid #8ea9a4;font:600 14px/1.4 system-ui,sans-serif;color:var(--ink);border-radius:4px;min-height:38px;padding:8px 12px}button[aria-pressed=true]{background:var(--ink);color:white}button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}:focus-visible{outline:3px solid #c16b1a;outline-offset:3px}svg{width:100%;height:auto;display:block}.note{background:#e6f2ed;border-left:4px solid var(--green);padding:11px 14px;margin-top:14px;overflow-wrap:anywhere}.bad{background:#f8ede3;border-color:var(--red)}.muted{color:#4f6472;font-size:14px}.formula{font:normal 23px/1.45 Georgia,serif}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:center;padding:8px 2px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr.active{background:#e1f0ec}.box{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.box button{padding:7px 2px}.box button[aria-pressed=true]{background:var(--green)}input[type=range]{height:28px;width:100%;margin:0;accent-color:var(--green)}label{display:flex;align-items:center;gap:8px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}#actorList button[aria-pressed=true]{background:#6d3b79}.digits{font:700 18px ui-monospace,monospace;overflow-wrap:anywhere}.hdr{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}footer{padding-bottom:45px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}header{padding-top:22px}nav{gap:12px}button,select{padding:7px 10px}section{padding:22px 0}table{font-size:13px}}
+@media print{section{break-inside:avoid}body{background:white}nav,footer{display:none}*{print-color-adjust:exact}}
+section p{overflow-wrap:anywhere}.card svg{max-width:565px;margin:auto}.big{font:normal 26px/1.35 Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bar label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}input[type=range]{max-width:150px;accent-color:var(--green)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;line-height:1.25;margin:14px 0}
+.stat > div{border-top:1px solid var(--line);padding:12px 0}.stat b{display:block;font-size:clamp(15px,3.2vw,23px);font-weight:550;font-variant-numeric:tabular-nums}
+.stat span{color:#47616a;font-size:13px}.bar{margin:16px 0}.track{font:16px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.pad{background:#eaf1ef;padding:12px;border-radius:4px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}h2{max-width:24ch}
+@media(max-width:400px){.stat{grid-template-columns:repeat(2,1fr)}small{font-size:10px}select{max-width:100%}.big{font-size:21px}}
+<style>
+.grid{grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)}
+#matrix svg{max-width:460px}.readout{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+output{font-weight:700}.key{display:flex;flex-wrap:wrap;gap:12px;color:#425667;font-size:14px;margin:15px 0 0}.swatch{display:inline-block;width:12px;height:12px;margin-right:5px}
+input[type=range]{width:min(100%,290px);max-width:none;flex:1;min-width:100px}.stage{font-size:14px;color:#49616c}button{touch-action:manipulation}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<header><small>Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 35–37</small>
+<h1>Who actually fires?</h1>
+<p>A hit determines a product. Can it oblige the next encounter? Test the additional rule, then try to spot a missing act in a pair of identical observation streams.</p></header>
+<nav><a href="#return">01 The response</a><a href="#seeds">02 Seed calls</a><a href="#escape">03 Escaping activity</a><a href="#twins">04 Identical receipts</a><a href="#undo">05 Undo</a></nav>
+
+<section id="return"><small>01 &nbsp; / &nbsp; A local obligation</small><h2>One of two targets</h2>
+<p>Start with an actual 1 → 2 producing 3. A participant w has encountered maker 1. The comparison tells w exactly which of the two remaining items it can hit.</p>
+<div class="grid"><div class="card"><div id="triangle"></div>
+<div class="bar"><button data-w="2">w = 2</button><button data-w="3">w = 3</button><button data-w="6">w = 6</button><button data-w="7">w = 7</button></div></div>
+<aside><h3>What does the algebra do?</h3>
+<p class="formula">B(w, 2) ⊕ B(w, 3) = 1</p><p id="target" class="big"></p>
+<div class="bar"><button id="allow">Withhold</button><button id="issue">Issue response</button></div><div id="issued" class="note" aria-live="polite"></div>
+<p class="muted">The added rule requires the complementary directed encounter to happen at least once, with either maker in the role of 1. A response may already have happened. The proof includes w equal to the other maker.</p></aside></div></section>
+
+<section id="seeds"><small>02 &nbsp; / &nbsp; Fixed rank-four profile bank</small><h2>How far do four calls reach?</h2>
+<p>Each cell is an ordered pair. Start with a path of genuine calls. Each subsequent stage issues the newly implied responses. Stages display the proof of sufficiency and impose no timing on the underlying system.</p>
+<div class="grid"><div class="card"><div id="matrix"></div>
+<div class="key"><span><i class="swatch" style="background:#006757"></i>Earlier</span><span><i class="swatch" style="background:#6d3b79"></i>New</span><span><i class="swatch" style="background:#f6d7bf"></i>Enabled</span><span><i class="swatch" style="background:#e7e9e4"></i>Silent</span></div></div>
+<aside><h3>Starting encounters</h3><div class="bar" id="toggles"></div><h3>Response rule</h3><div class="bar"><select id="rule" aria-label="Response rule"><option value="all">All incident participants</option><option value="family">Only the two makers</option><option value="apart">Exclude the makers themselves</option><option value="none">Permission only</option></select></div>
+<div class="bar"><button id="reset">Starting calls</button><button id="next">Next stage</button><button id="finish">To closure</button></div>
+<p id="coverage" class="big" aria-live="polite"></p><p id="stages" class="stage"></p>
+<div class="note" id="why"></div>
+<p class="muted">All 15 nonzero profiles are installed in this experiment. The free identity model in the next two experiments retains distinct constructions even when their meanings match.</p></aside></div></section>
+
+<section id="escape"><small>03 &nbsp; / &nbsp; Continuing production</small><h2>Can activity disappear from view?</h2>
+<p>An item sees a call if it compares positively with its output. This is a comparison test. No central counter or clock is assumed. The local waiting condition applies only at points that keep seeing outputs.</p>
+<div class="grid"><div class="card"><div id="network"></div>
+<div class="bar"><button data-net="path">Path</button><button data-net="star">Star</button><button data-net="clique">Clique</button></div>
+<label>Items <input type="range" id="number" min="2" max="11" value="9"><output id="nval"></output></label>
+<div id="monitors" class="bar"></div><button id="least">Minimum list</button> <button id="clear">Clear</button>
+<div id="separation" class="note"></div></div>
+<aside><h3>Now let the path go on forever</h3><div id="ray"></div>
+<label>Call <input id="along" type="range" min="1" max="30" value="1"><output id="loc"></output></label>
+<div id="away" class="pad readout"></div>
+<p>Every start sees at most one output. All calls are positive. The pair 0 → 1 stays unserved forever.</p>
+<p class="muted">On a countable start, every infinite positive run has a point seeing infinitely many outputs exactly when some finite list distinguishes the ends of every initial positive edge.</p></aside></div></section>
+
+<section id="twins"><small>04 &nbsp; / &nbsp; No repeated identity pair</small><h2>Can the whole profile stream miss a firing?</h2><p>Items 0 and 1 start with meanings 1 and 2. Each production adds a distinct item. The two runs have the same ordered profile receipts but make different choices between identical meanings.</p>
+<div class="grid"><div class="card"><div id="streams"></div>
+<label>Call <input id="step" type="range" min="1" max="4096" value="3"><output id="position"></output></label>
+<div class="bar"><button id="prev">Previous</button><button id="inc">Next</button><button id="first">First difference</button><button id="last">4,096</button></div>
+</div><aside><h3>What can be read?</h3><div class="bar"><button id="hide">Profiles alone</button><button id="reveal">Reveal identities</button></div>
+<div id="pop" class="track pad"></div><div class="note" id="seen" aria-live="polite"></div>
+<p class="muted">The right run always omits 0 → 1. The left uses the earliest outstanding pair of the same type. The proof for all future cuts is in Report 37. A finite display alone cannot certify eventual service.</p></aside></div></section>
+
+<section id="undo"><small>05 &nbsp; / &nbsp; Reversible recipient</small><h2>What survives exact undo?</h2>
+<p>Now the recipient changes in place. The common actor is 1. A writing turn acts on the payload alone. Transport acts on both payload and reference. These are distinct instructions.</p>
+<div class="grid"><div class="card"><div id="inverse"></div><div class="bar"><button id="back">Previous</button><button id="forward">Next</button><button id="restore">Exact undo</button></div></div>
+<aside><div id="restoreText" class="note" aria-live="polite"></div><p class="muted">The row number and earlier rows are explanatory annotations. They are excluded from the accessible state. Retaining even one of them can change the inference.</p></aside></div></section>
+<footer><small>Offline laboratory &nbsp; · &nbsp; 35–37</small> <a href="#return">Return to the first encounter</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),each=(sel,f)=>document.querySelectorAll(sel).forEach(f),flag=(e,b)=>e.setAttribute("aria-pressed",String(b)),list=(n,a=0)=>Array.from({length:n},(_,i)=>i+a);
+const ink="#162d40",sea="#006757",rust="#ab4018",pale="#d7e8e1",grey="#556c77",purple="#6d3b79";
+const text=(x,y,s,r=18,c=ink,a="middle",w=500)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${r}" fill="${c}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+const line=(x,y,u,v,c=ink,d=3,dash="")=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${d}" stroke-dasharray="${dash}"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const svg=(h,l,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${h}" role="img" aria-label="${l}"><title>${l}</title>${s}</svg>`;
+const note=(id,s,b=false)=>{$(id).innerHTML=s;$(id).classList.toggle("bad",b)};
+const par=x=>{let p=0;while(x){p^=1;x&=x-1}return p};
+const Q=x=>par(x&(x>>1)&0x5555), B=(x,y)=>par((((x&0x5555)<<1)|((x&0xaaaa)>>1))&y);
+const turn=(x,y)=>y^(B(x,y)?x:0),group=r=>{let a=list((1<<r)-1,1);return [a.filter(x=>!Q(x)),a.filter(Q)]};
+const Qd=(d,x)=>Q(x)^B(d,x),rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`;
+const S=(x,y,w,c=ink)=>text(x,y,w,18,c,"start");
+const node=(x,y,s,c=ink,r=20)=>dot(x,y,r,c)+text(x,y+6,s,18,"white","middle",650);
+function diagram(w,fired){
+ let q=B(w,2)?2:3;
+ let s=line(55,154,234,154,ink,4)+line(234,154,469,62,grey,2)+line(234,154,469,246,grey,2);
+ for(const j of [2,3]){
+  const y=j===2?62:246,c=q===j?(fired?sea:rust):grey;
+  s+=line(55,154,469,y,c,q===j?4:1,fired&&q===j?"":"7 6");
+  s+=node(469,y,j,c,24)+text(470,y===62?23:291,j===2?"Other maker":"Output",18,ink);
+  s+=text(276,y===62?68:259,q!==j?"Silent":fired?"Issued":"Positive",20,c,"middle",650)
+ }
+ return s+node(55,154,w,purple,24)+text(55,110,"w",20,purple)+node(234,154,1,ink,24)+text(234,122,"Maker",16)+text(143,178,"Met",15)
+}
+let w=6,fired=false;
+function reflect(){
+ const q=B(w,2)?2:3;
+ $("triangle").innerHTML=svg(310,"Participant and its only possible complementary target",diagram(w,fired));
+ $("target").textContent=`The response is ${w} → ${q}.`;
+ note("issued",fired?`Issued. Its product is ${w^q}. The complementary obligation is satisfied.`:"Still unissued. Permission remains true. An infinite refusal would violate the added rule.",!fired);
+ each("[data-w]",b=>flag(b,+b.dataset.w===w));flag($("issue"),fired);flag($("allow"),!fired)
+}
+each("[data-w]",b=>b.onclick=()=>{w=+b.dataset.w;fired=false;reflect()});
+$("issue").onclick=()=>{fired=true;reflect()};$("allow").onclick=()=>{fired=false;reflect()};reflect();
+const links=[[1,2],[2,5],[5,8],[8,4]],V=list(15,1),code=(x,y)=>x*16+y;
+function stages(mask,mode){
+ let d=new Set(links.flatMap(([x,y],i)=>mask>>i&1?[code(x,y)]:[])),a=[d];
+ if(mode==="none")return a;
+ for(;;){
+  let e=new Set(d);
+  for(let p of d){
+   let x=p>>4,y=p&15;
+   for(let [s,t] of [[x,y],[y,x]])for(let j of V){
+    if(mode==="family"&&j!==t||mode==="apart"&&j===t)continue;
+    if(d.has(code(s,j))||d.has(code(j,s)))e.add(code(j,B(j,t)?t:x^y))
+   }
+  }
+  if(e.size===d.size)return a;
+  a.push(e);d=e
+ }
+}
+function field(d,prev){
+ let s=text(278,23,"Recipient",19,grey);
+ for(const x of V){
+  let u=42+x*30;
+  s+=text(u,51,x,17,ink)+text(30,u+6,x,17,ink);
+  for(const y of V){
+   let p=code(x,y),col=d.has(p)?prev.has(p)?sea:purple:B(x,y)?"#f6d7bf":"#e7e9e4";
+   s+=rect(28+y*30,u-14,27,27,col)
+  }
+ }
+ return s+text(280,543,"Each row gives one first maker",18,grey)
+}
+let mask=15,stage=1;
+$("toggles").innerHTML=links.map(([x,y],i)=>`<button data-bit="${i}">${x} → ${y}</button>`).join("");
+function redraw(){
+ let a=stages(mask,$("rule").value);stage=Math.min(stage,a.length-1);
+ let d=a[stage],end=a.at(-1).size;
+ $("matrix").innerHTML=svg(558,"Issued and available ordered encounters",field(d,a[stage-1]||new Set()));
+ $("coverage").textContent=d.size+" of 120 calls issued";
+ $("stages").textContent="Stage "+stage+" · "+a.map(z=>z.size).join(" → ");
+ note("why",stage<a.length-1?"More responses are implied. The next button actually adds them.":end===120?"Every directed positive pair has fired.":`${120-end} enabled calls remain missing at closure.${mask!==15?" Four seeds are necessary on this bank.":" The weakened rule leaves obligations open."}`,end!==120);
+ $("next").disabled=$("finish").disabled=stage===a.length-1;
+ each("[data-bit]",b=>flag(b,!!(mask>>+b.dataset.bit&1)))
+}
+each("[data-bit]",b=>b.onclick=()=>{mask^=1<<+b.dataset.bit;stage=999;redraw()});
+$("rule").onchange=()=>{stage=999;redraw()};$("reset").onclick=()=>{stage=0;redraw()};$("next").onclick=()=>{stage++;redraw()};$("finish").onclick=()=>{stage=999;redraw()};redraw();
+const weight=u=>{let n=0;while(u){u&=u-1;n++}return n};
+function graph(mode,n){
+ let E=[],adj=list(n).fill(0);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(mode==="path"?j===i+1:mode==="star"?i===0:true){
+  E.push([i,j]);adj[i]|=1<<j;adj[j]|=1<<i
+ }
+ let missed=h=>E.filter(([a,b])=>!(h&(adj[a]^adj[b]))),best=(1<<n)-1;
+ for(let h=1;h<1<<n;h++)if(weight(h)<weight(best)&&!missed(h).length)best=h;
+ return {E,best,missed}
+}
+function network(mode,n,h){
+ let {E,missed}=graph(mode,n),s="",lost=missed(h);
+ let pts=list(n).map(i=>[278-219*Math.cos(Math.PI*2*i/n),142-111*Math.sin(Math.PI*2*i/n)]);
+ for(const [a,b] of E){
+  let bad=lost.some(([x,y])=>x===a&&y===b);
+  s+=line(...pts[a],...pts[b],bad?rust:"#8ab1a8",bad?3.5:2,bad?"7 5":"")
+ }
+ for(let i=0;i<n;i++)s+=node(...pts[i],i,h>>i&1?sea:ink,19);
+ return s
+}
+let mode="path",chosen=0;
+function paint(best=false){
+ let n=+$("number").value,g=graph(mode,n);
+ if(best)chosen=g.best;
+ $("nval").textContent=n;$("network").innerHTML=svg(289,"Dashed edges have indistinguishable endpoints",network(mode,n,chosen));
+ $("monitors").innerHTML=list(n).map(i=>`<button aria-pressed="${!!(chosen>>i&1)}" data-test="${i}">${i}</button>`).join("");
+ each("[data-test]",b=>b.onclick=()=>{chosen^=1<<+b.dataset.test;paint()});
+ each("[data-net]",b=>flag(b,b.dataset.net===mode));
+ let missing=g.missed(chosen).length;
+ note("separation",`${weight(chosen)} probes chosen · Minimum ${weight(g.best)}. ${missing?missing+" edges remain indistinguishable (dashed).":"Every initial positive edge is distinguished."}`,missing>0)
+}
+each("[data-net]",b=>b.onclick=()=>{mode=b.dataset.net;paint(true)});$("number").oninput=()=>paint(true);$("least").onclick=()=>paint(true);$("clear").onclick=()=>{chosen=0;paint()};paint(true);
+function ray(j){
+ const a=4*j+2;
+ let s=S(12,24,"Output seen by four starting items",sea)+line(20,87,531,87,grey,3);
+ for(let i=0;i<6;i++)s+=node(55+87*i,87,a+i-2,i===2||i===3?purple:i===1||i===4?sea:ink,28);
+ return s+line(227,44,315,44,purple,4)+text(265,150,"Issued edge "+a+" → "+(a+1),23,purple)
+}
+function travel(){
+ let k=+$("along").value,a=4*k-2;
+ $("loc").textContent=k;$("ray").innerHTML=svg(177,"A sequence of disjoint visible neighborhoods",ray(k-1));
+ $("away").textContent=`Starts ${a-1} through ${a+2} see this output. The next output is seen only by ${a+3} through ${a+6}.`
+}
+$("along").oninput=travel;travel();
+function* arrivals(){
+ for(let j=1;;j++)for(let i=0;i<j;i++){yield [i,j];yield [j,i]}
+}
+function align(n){
+ let p=[1,2],cnt=[0,1,1,0],ag=arrivals(),queue={},usedA=new Set(),usedB=new Set(),r=32,rows=[];
+ const key=e=>e.join(","),kind=e=>[p[e[0]],p[e[1]]];
+ function get(g,used,pred){
+  for(;;){let e=g.next().value;if(e.some(x=>x>=p.length))throw Error("No live input");
+   if(!used.has(key(e))&&pred(e))return e}
+ }
+ for(let i=0;i<n;i++){
+  const b=i<3?[[1,0],[1,2],[3,1]][i]:get(ag,usedB,e=>key(e)!=="0,1"&&B(...kind(e)));
+  const [x,y]=kind(b),c=code(x,y),z=x^y;queue[c]??=arrivals();
+  const a=i<2?b:get(queue[c],usedA,e=>code(...kind(e))===c);
+  usedA.add(key(a));usedB.add(key(b));r=turn(x+16*(1-Q(x)),r);p.push(z);cnt[z]++;
+  rows.push({a,b,x,y,z,r,p:cnt.slice(1)})
+ }
+ return rows
+}
+const rows=align(4096);
+function trace(k,ids){
+ let s=["Call","Left","Right","Profile call","Ref."].map((v,i)=>text([46,148,276,418,515][i],22,v,17,grey)).join("");
+ for(let i=Math.max(0,k-5);i<k;i++){
+  let t=rows[i],y=55+(i-Math.max(0,k-5))*42,delta=ids&&t.a.join()!=t.b.join();
+  s+=rect(3,y-20,550,37,delta?"#f7dfcb":i==k-1?pale:"#f3f3ee");
+  let pp=t.x+" → "+t.y+" = "+t.z;
+  [i+1,ids?t.a.join(" → "):"hidden",ids?t.b.join(" → "):"hidden",pp,t.r].forEach((v,j)=>s+=text([46,148,276,418,515][j],y+6,v,j===1||j===2?16:17,(j===1||j===2)&&delta?rust:ink))
+ }
+ return s
+}
+let ids=false;
+function show(){
+ let k=+$("step").value,r=rows[k-1];
+ $("position").textContent=k;
+ $("prev").disabled=k===1;$("inc").disabled=k===4096;
+ $("streams").innerHTML=svg(44+42*Math.min(k,5),"Ordered parent identities, common profiles and moved reference",trace(k,ids));
+ $("pop").textContent=`Profiles 1, 2, 3 occur ${r.p.join(", ")} times in each run. Reference ${r.r} in both.`;
+ note("seen",ids?(k<3?"Both have yet to fire 0 → 1.":"Left fired 0 → 1 at call 3. Right used 3 → 1 instead, and will always skip 0 → 1."):"The visible columns agree. Whether 0 → 1 has occurred cannot in general be decided from them.",ids&&k>=3);
+ flag($("hide"),!ids);flag($("reveal"),ids)
+}
+$("step").oninput=show;
+for(let [id,j] of [["prev",-1],["inc",1],["first",3],["last",4096]])$(id).onclick=()=>{$("step").value=j>1?j:+$("step").value+j;show()};
+$("hide").onclick=()=>{ids=false;show()};$("reveal").onclick=()=>{ids=true;show()};show();
+const names=["Idle","Write","Carry","Undo carry","Undo write"];
+function cuts(){
+ let x=18,d=32,out=[];
+ for(let i=0;i<5;i++){
+  if(i)x=turn(17,x);
+  if(i===2||i===3)d=turn(17,d);
+  out.push([names[i],x%16,d,B(x,d)?"Fresh":"Marked"])
+ }
+ return out
+}
+function inverse(k){
+ let s=["State","Value","Reference","Read"].map((v,i)=>text([87,219,343,481][i],24,v,19,grey)).join("");
+ cuts().slice(0,k+1).forEach((a,j)=>{
+  let y=56+41*j;s+=rect(3,y-19,550,36,j===k?pale:"#f2f2ed");
+  a.forEach((v,i)=>s+=text([87,219,343,481][i],y+7,v,19,i===3?j===4?rust:sea:ink))
+ });return s
+}
+let undo=2;
+function undoView(){
+ $("back").disabled=undo===0;$("forward").disabled=undo===4;
+ $("inverse").innerHTML=svg(42+41*(undo+1),"Accessible state after each reversible operation",inverse(undo));
+ note("restoreText",["No event. The recipient is fresh.","A positive call produced 3. A fixed reference sees the mark.","The payload is back at 2, but the moved reference still sees a mark.","Reversing transport restores the marked value and the original reference.","Every accessible coordinate is back at the idle value. The event cannot be recovered from this state."][undo],undo===4)
+}
+$("back").onclick=()=>{undo--;undoView()};$("forward").onclick=()=>{undo++;undoView()};$("restore").onclick=()=>{undo=4;undoView()};undoView();
+</script></body></html>

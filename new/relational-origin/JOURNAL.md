@@ -214,3 +214,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 36–37 · Activity and identity
 
 [36](REPORT-36.md) gives an exact boundary on arbitrary countable starts. Initially I expected finite rank to matter. It suffices for finitely many starting rows to separate just the initially positive edges. The proof needed a second cutoff to exclude repeated use of old nonzero signatures. Lean checks the escape criterion in both directions and propagation along complementary ladders. [37](REPORT-37.md) constructs aligned infinite streams, one missing exactly one ordered pair of actual items. The exact 4,096-step test and the native 96-step test agree. The latter checks observations, not the identity theorem.
+
+## 35–37 · Replay and Observer handoff · 2026-12-31 UTC
+
+[Observer 33](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d929967/new/observer-composition/REPORT-33.md) now supplies adaptive routing. The [handoff](ENACTMENT.md) gives the obligations that remain for actual identities and persistent evidence. Checked the [updated heads](heads-43.tsv) for changes to the framework and algorithm. The [replay](enact/replay.sh) passed with the four Lean modules, three native files and 56 isolated reversals. The [explorer](enact.html) agrees with the independent checks on all 64 variants, the 30 finite graphs and the two 4,096-call streams. Five regenerated SVGs passed the bounds checks and were inspected.
