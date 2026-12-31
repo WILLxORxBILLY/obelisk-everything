@@ -23,7 +23,7 @@ Each slide uses the same phase system and keeps the code. The final phase can be
 
 For the proof use the integer polynomial of the response around the circle. Its translates contain the entire frequency space of exact order $2^h>1$ iff one residue sum modulo $2^h$ differs from the one half a period away. Reduce modulo $X^{2^{h-1}}+1$, irreducible by shifting and applying Eisenstein. Diagonalization of cyclic shift proves the criterion. Include constants for the law. The single slide misses orders $2,4,8,16,32$ and gives rank 481 with constants. The first nine two-slide ranks with constants are
 $$
- 505,\ 503,\ 505,\ 488,\ 505,\ 505,\ 505,\ 257,\ 512 .
+ 505,\ 503,\ 505,\ 488,\ 505,\ 497,\ 505,\ 257,\ 512 .
 $$
 [Exact residue sums](echo.py) show that even with the single-slide tests added, every individual spacing below nine misses at least one nonconstant order. If multiple spacings are allowed, **four** is the sharp minimum largest spacing. Spacings one and four together miss none, while all through three miss order two. Among spacings 1 through 256 exactly 172 work alone. This is a real linear test of a probability law, distinct from the binary span of one physical state.
 
