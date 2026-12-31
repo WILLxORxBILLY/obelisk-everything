@@ -24,3 +24,6 @@ python -B check.py --browser --snapshots /tmp/pairfold-pages
 
 [Pairings](walk.svg) · [Acquisition map](history.svg) · [Contact controls](contacts.svg) · [Full-state collision](restore.svg)
 
+## Guarded contact player
+
+The first card of Contact executes three additional register tapes. Guarded, Rewire and Decoy all start from II with the second private bit zero. Use the slider or step controls to inspect the individual pulse, source slot and resulting protected fields. Each change runs all ten windows, checks success or refusal and reverses every issued instruction. The scripts embed the forward halves and traverse them backwards for undo. The local fault model remains a separate control below this player.

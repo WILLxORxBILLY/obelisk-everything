@@ -48,6 +48,12 @@ TEST=r"""()=>{
  $('bit').value='0';$('bit').onchange();
  requireOK(record(state,0,'live').K===1,'Private response');
  $('reset').click();$('run').click();requireOK($('verdict').classList.contains('good'),'Replay button');
+ const guarded=['Guarded','Rewire','Decoy'].map(key=>scan(key));
+ requireOK(eq(guarded.map(a=>a.rows[1].id),[33,17,0]),'Fixed bank');
+ requireOK(guarded.every(a=>eq(a.rows.map(r=>r.value),[0,0,36,0,36,0,120,540,120,780])),'Same values');
+ $('guardMode').value='Rewire'; $('guardMode').onchange();
+ $('earlier').click(); $('later').click();
+ requireOK(+$('scrub').value===2 && $('scanEnd').textContent.includes('Refused'),'Stepping');
  return count+' full loader, register and undo tests passed';
 }"""
 BOUNDS=r"""()=>{
@@ -81,6 +87,8 @@ def browser(html,dest):
         print(q.evaluate(TEST))
         if dest:
             dest.mkdir(parents=True,exist_ok=True)
+            q.evaluate('panel','contacts')
+            q.locator('#guardCard').screenshot(path=str(dest/'guard.png'))
             for n in ['walk','history','contacts','restore']:
                 q.evaluate('panel',n)
                 q.locator('#'+n).screenshot(path=str(dest/(n+'.png')))

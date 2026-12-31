@@ -140,10 +140,22 @@ def build(write=True):
     B=(e/'load.bin').read_bytes()
     assert hashlib.sha256(T).hexdigest()==L['sha256']
     files={'walk.svg':walk(),'history.svg':history(L),'contacts.svg':contacts(),'restore.svg':restore(L,B)}
+    import sys
+    sys.path.insert(0,str(HERE.parent))
+    from guard import Guard,CASES
+    from machine import tape
+    subset={}
+    for name,(_,_,_,mode) in CASES.items():
+        p=Guard().build(mode)
+        cut=p.report()
+        prefix=tape(p.cmd[:cut['cuts']['continue']])
+        if name=='Guarded':assert tape(p.cmd)==(e/'guard.bin').read_bytes()
+        subset[name]={k:cut[k] for k in ['cuts','events','windows','values','width']}
+        subset[name]['data']=base64.b64encode(prefix).decode()
     html=(HERE/'atlas.in').read_text()
-    js='\n'.join((HERE/(f+'.js')).read_text() for f in ['walk','app','tape','controls'])
+    js='\n'.join((HERE/(f+'.js')).read_text() for f in ['walk','app','tape','controls','watch'])
     for key,data in [('STYLE',(HERE/'style.css').read_text()),('PLATES','\n'.join(files.values())),('PROGRAM',js),
-                     ('LEDGER',json.dumps(L,separators=(',',':'))),('TAPE',base64.b64encode(T).decode()),('LOAD',base64.b64encode(B).decode())]:
+                     ('WATCH',json.dumps(subset,separators=(',',':'))),('LEDGER',json.dumps(L,separators=(',',':'))),('TAPE',base64.b64encode(T).decode()),('LOAD',base64.b64encode(B).decode())]:
         html=html.replace('@@'+key+'@@',data)
     assert '@@' not in html
     files['index.html']=html

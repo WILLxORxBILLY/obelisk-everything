@@ -40,6 +40,13 @@
 </section>
 <section id="contacts" hidden>
 <div class="cap">03　/　Protected capture</div><h2>Who actually answered?</h2>
+<div class="card" id="guardCard">
+<div class="cap">Guarded program　/　Fixed three-site bank</div>
+<h3>Same reading, different wire</h3>
+<p>These three tapes run on II with the private bit off. Taps 1 and 2 start identical. Switch the wiring at window 2, then step through the actual pulses. Each change replays the complete program and its inverse.</p>
+<div class="row between"><select aria-label="Monitor wiring" id="guardMode"><option>Guarded</option><option>Rewire</option><option>Decoy</option></select><div class="row"><button id="earlier" aria-label="Previous contact">−</button><label id="scrubLabel" for="scrub"></label><input type="range" id="scrub" min="1" max="10" value="2"><button id="later" aria-label="Next contact">+</button></div></div>
+<div id="guardStats" class="stats"></div><div id="scanGrid"></div><p id="scanRead"></p><div class="note" aria-live="polite" id="scanEnd"></div></div>
+<h3>Local monitor · fault model</h3>
 <p>Try a wiring fault at tick 1, cut 2. Preparation II gives the same zero at both left taps, so a substituted value can pass unnoticed.</p>
 <div class="row"><label for="mode">Contact</label><select id="mode"><option value="live">Trusted live slot</option><option value="omit">Omit window</option><option value="substitute">Substitute tap 1</option><option value="bypass">Bypass pulse</option><option value="duplicate">Duplicate contact</option><option value="shadow">Shadow copy</option></select><button id="same">Equal values on II</button></div>
 <div id="chain"></div><div id="result" class="note"></div>

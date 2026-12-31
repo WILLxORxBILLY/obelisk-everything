@@ -12,7 +12,7 @@ class Tagged(Walk):
         self.low,self.highbit=self.word(2)
     def tick(self,last,w):
         if w>7:
-            self.cc(self.highbit,self.low,1)
+            self.op(self.highbit,self.low)
             self.op(self.low,1)
         return super().tick(last,w)
     def expected(self,t,k):return code(t,k)
@@ -45,5 +45,6 @@ def expect(name):
     return frames,v,fields,2*passed
 def compile_case(name):return build(name,Tagged,CASES,expect,actor)
 if __name__=='__main__':
-    for key in CASES:
-        print(*issue((key,sys.argv[1],'--record' in sys.argv),compile_case),flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.getenv('JOBS','1'))) as pool:
+        for row in pool.map(lambda name:issue((name,sys.argv[1],'--record' in sys.argv),compile_case),CASES):
+            print(*row,flush=True)
