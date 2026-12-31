@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**One junction, two tours**](TOPOLOGY.md) · [Interactive traversal](topology.html) · [Eight plates](TOPOLOGY.md#read-the-plates)
+
 [41 · When does a tour serve the intended recipient?](REPORT-41.md)
 
 [40 · One broken rotation suffices at every chain length](REPORT-40.md)

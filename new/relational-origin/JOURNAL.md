@@ -238,3 +238,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 41 · Service to a bound site
 
 [Report 41](REPORT-41.md) couples the 63 tree edges to live recipients. From every dart, service to site 1 alone forces a single orbit by the bridge test. [Native replay](evidence/top-native.txt) returns every live slot on the repaired lap and leaves 20 changed on each cyclic lap. [Lean](evidence/top-Adapter.txt) checks the parity and capture rules. The fixed installation admits a six-bit release. Requiring one linear reader across all embeddings recovers Blueprint's ten-bit price. Redirecting both tap and actuator defeats identification forever.
+
+## 40–41 · Leaf criterion and traversal atlas
+
+[Leaf.lean](topology/Leaf.lean) removes finiteness as a premise of the leaf criterion. If every point under an injection eventually visits either of two consecutive states, the whole space is a single finite orbit. [Guide](TOPOLOGY.md) · [Interactive traversal](topology.html) · [Replay](topology/replay.sh). Checked all 12 displayed orbits, two laps of each six-link orbit, 16 binding and cut settings and eight plates against the graph and receipt model.

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One junction, two tours · Obelisk 40–41</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e42;background:#f4f3ee;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1110px,96%);margin:0 auto}header{padding:36px 1.5% 22px}
+h1,h2{font:normal clamp(2.3rem,6vw,4.6rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.2em 0}
+h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:.25em 0 .4em}p{max-width:76ch;margin:.55em 0}
+small,.kicker{font-size:.78rem;letter-spacing:.15em;font-weight:730;text-transform:uppercase;color:#136e65}
+a{color:#12665f}header p{font-size:1.08rem}section{padding:clamp(12px,2.2vw,26px);border:1px solid #d8dfdc;border-radius:16px;margin:0 0 20px;background:#fffefa;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:18px 0}
+button,select,input{font:inherit;cursor:pointer;max-width:100%;accent-color:#10746e;color:inherit}
+button,select{font-size:.91rem;background:#f8f8f4;padding:9px 12px;border-radius:8px;border:1px solid #cbd6d5;font-weight:600}
+button:hover,select:hover{background:#e9f3ef}button[aria-pressed=true],button.primary{background:#14354b;color:white;border-color:#14354b}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d86a38;outline-offset:2px}
+.group{display:flex;gap:4px;flex-wrap:wrap}label{font-weight:600;font-size:.87rem}select{margin-left:4px}
+.panel{border-radius:12px;overflow:hidden;border:1px solid #d8dfdc;background:#f9faf7}
+svg{display:block;width:100%;height:auto}.pair{display:grid;grid-template-columns:1.08fr 1fr;gap:14px}
+.note{font-size:.93rem;color:#38556a;margin:13px 0}.bar{background:#eaf3ef;border-radius:10px;padding:12px 16px;margin:.7em 0;font-size:.97rem}
+#trace,#siteTxt,#cut{font-variant-numeric:tabular-nums}#range{min-width:120px;flex:1}strong{font-weight:680}#trace{font-weight:650}
+#stats{font-size:.94rem;color:#12665f}footer{padding:0 1.5% 32px}code{overflow-wrap:anywhere}
+@media(max-width:790px){.pair{grid-template-columns:1fr}.controls{gap:7px}header{padding:20px 1.5% 12px}button,select{padding:8px}body{font-size:15px}}
+@media print{section{break-inside:avoid}.controls{display:none}body{background:white}header{padding:0}}
+</style></head>
+<body><main>
+<header><div class="kicker">Obelisk &nbsp; / &nbsp; 40–41 &nbsp; • &nbsp; Traversal atlas</div>
+<h1>One junction, two tours</h1>
+<p>Two arrivals at word 4 exchange exits. Every directed move now belongs to one tour. Follow the swap from the tree to a physical recipient, then see which evidence survives the return.</p>
+</header>
+<section>
+<small>01 &nbsp; / &nbsp; Signed configurations</small><h2>Trace the next turn</h2>
+<p>Each word records the signs on a three-color chain. A legal edge exchanges adjacent unequal bits or flips the last bit. The rightward direction increases the weighted sum of the ones.</p>
+<div class="controls">
+<label>Links <select id="n"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<div class="group"><button id="orig">Cyclic exits</button><button id="fixed">Swap at 4</button></div>
+<label>Orbit <select id="orbit"></select></label>
+<button id="jump">Find the swap</button></div>
+<div id="stats"></div>
+<div class="controls"><div class="group"><button id="prev" aria-label="Previous step">−1</button><button id="next" class="primary">Step +1</button></div><input aria-label="Completed steps" id="range" type="range" min="0" value="0"><span id="cut"></span>
+<div class="group"><button id="reset">Start</button><button id="lap">One lap</button><button id="twice">Two laps</button></div></div>
+<div id="trace" class="bar" aria-live="polite"></div>
+<div class="panel" id="graph"></div>
+<p class="note">Numbers label binary words in decimal. Every nonzero word points down the tree by its leftmost descending move, with one exception. For words ending in 01 after a block of at least two ones and only leading zeros before that block, take the last flip instead. This joins the odd components in pairs, leaving only 4–5.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Rotation and service</small><h2>Split a local cycle, join the orbits</h2>
+<div class="pair"><div id="junction" class="panel"></div><div id="rings" class="panel"></div></div>
+<div class="controls"><button id="exchange" class="primary">Exchange destinations</button><button id="two">Arrive from 2</button><button id="five">Arrive from 5</button></div>
+<p id="verdict" class="bar"></p>
+<p class="note">Each tick marks an incoming dart. Green and violet track which orbit the dart belonged to before the exchange. The orange marker is the present dart. The local exit order is installed in advance. Continuing to apply it is an independent assumption.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Rank eight</small><h2>Which recipients changed?</h2>
+<p>The six-link tree binds 63 addresses to 63 edges. The same actor changes the same site on traversal in either direction. Other edges advance the chain alone. These controls use the native trace and the same cursor as the graph.</p>
+<div class="controls"><button id="small">58 steps</button><button id="large">166 steps</button><button id="full">224 steps</button><button id="siteStep">Step +1</button><button id="siteLap">One lap</button><button id="siteTwo">Two laps</button></div>
+<div id="siteTxt" class="bar" aria-live="polite"></div>
+<div id="sites" class="panel"></div>
+<p class="note">A return of the controller need not restore the bank. One lap of either cyclic orbit leaves 20 sites changed. A second lap clears that difference. On the joined tour, address 1 can only be served by visiting the leaf edge 0–1. Both directions of a bridge lie in one orbit, so service there from every start already forces one orbit.</p>
+</section>
+<section>
+<small>04 &nbsp; / &nbsp; The actual cut</small><h2>Who received the turn?</h2>
+<p>At 8 → 4 → 2 the assigned site and its shadow both start at 9. Actor 17 changes a live 9 to 24. Inspect the two possible measurement cuts.</p>
+<div class="controls"><label>Wiring <select id="mode"><option value="show">Genuine</option><option value="sub">Shadow</option><option value="skip">Bypass</option><option value="idle">No activation</option></select></label>
+<label>Tap <select id="tap"><option value="true">Bound to site 4</option><option value="loose">Follows presentation</option></select></label>
+<label>Cut <select id="when"><option value="inside">Before undo</option><option value="end">After undo</option></select></label></div>
+<div id="binding" class="panel"></div><p class="bar" id="claim"></p>
+<p class="note">For a single changed site i, split the actual difference into low and high nibbles (x,y). The ten released bits pack (y, i·y) over the field with 64 elements. They recover the address when the actor has charge one. The proof requires a reliable tap. A known fixed actor per site permits a six-bit linear reader.</p>
+</section>
+<footer>Offline study · No network or timer required. <a href="TOPOLOGY.md">Guide</a> · <a href="REPORT-40.md">Topological proof</a> · <a href="REPORT-41.md">Service and receipt proof</a></footer>
+</main>
+<script>
+'use strict';
+const boards=@@DATA@@, logs=@@LOGS@@;
+const $=id=>document.getElementById(id), ink='#15374c', muted='#50697a',teal='#09796c',violet='#765299',orange='#c04d21',paper='#f9faf7',light='#b7c6ca';
+const range=n=>Array.from({length:n},(_,i)=>i), key=(u,v)=>u+','+v;
+let n=4,fix=false,oi=0,t=0,M,base,rows,all,owner,old,walk;
+function wire(b,exchange){
+ const map=new Map(b.local.map(([v,a,w])=>[key(a,v),w]));
+ if(exchange){let [v,a,c]=b.swap,x=key(a,v),y=key(c,v),tmp=map.get(x);map.set(x,map.get(y));map.set(y,tmp)}
+ const seen=new Set(),cs=[];
+ for(const [a0,v0] of b.edges.flatMap(([u,v])=>[[u,v],[v,u]]).sort(([a,v],[b,w])=>a-b||v-w)){
+   let a=a0,v=v0,path=[];
+   while(!seen.has(key(a,v))){seen.add(key(a,v));const b=map.get(key(a,v));path.push([a,v,b]);a=v;v=b}
+   if(path.length)cs.push(path)
+ }
+ return cs
+}
+function setBoard(k,repaired,o=0,pos=0){
+ n=k;fix=repaired;M=boards[n-3];base=wire(M,false);all=wire(M,fix);oi=o;owner=new Map();
+ base.forEach((w,j)=>w.forEach(([a,v])=>owner.set(key(a,v),j)));
+ const ref=n===6?logs[+fix]:[];
+ rows=new Map(ref.map(p=>[key(p[0],p[1]),p]));
+ walk=all[oi];t=pos;
+ $('n').value=n;$('orbit').innerHTML=all.map((w,j)=>'<option value="'+j+'">'+('AB'[j])+' · '+w.length+'</option>').join('');$('orbit').value=oi;
+ $('orig').setAttribute('aria-pressed',!fix);$('fixed').setAttribute('aria-pressed',fix);
+ $('stats').textContent=(1<<n)+' words  ·  '+M.edges.length+' edges  ·  cycle rank '+(M.edges.length-(1<<n)+1)+'  ·  '+M.pairs.length+' cotree pairs  ·  1 odd component';
+ paint()
+}
+function change(f,arrive=null){
+ let [a,v]=arrive===null?walk[t%walk.length]:[arrive,4];
+ let cs=wire(M,f),j=cs.findIndex(p=>p.some(([u,w])=>u===a&&w===v));
+ setBoard(n,f,j,cs[j].findIndex(([u,w])=>u===a&&w===v))
+}
+function svg(id,w,h,label,body){
+ $(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}" font-family="Arial, sans-serif" fill="${ink}"><title>${label}</title><rect width="${w}" height="${h}" fill="${paper}"/>${body}</svg>`
+}
+const txt=(x,y,s,size=16,c=ink,b=500,a='start')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${b}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const line=([x,y],[u,v],c,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d||'none'}"/>`;
+const circle=([x,y],r,f,c=f,w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+function graph(a,v,b){
+ let P=[],by=range(n*(n+1)/2+1).map(()=>[]),r=[0,0,0,22,20,17,14][n];
+ range(1<<n).forEach(u=>by[range(n).reduce((s,i)=>s+((u>>i)&1)*(i+1),0)].push(u));
+ by.forEach((g,j)=>g.forEach((u,k)=>P[u]=[40+880*j/(by.length-1),225+(k-(g.length-1)/2)*Math.min(125,256/(Math.max(2,...by.map(q=>q.length))-1))]));
+ let s=txt(26,36,'G'+n+'   /   '+(fix?'After the exchange':'Before the exchange'),23,ink,700)+txt(934,36,'Next   '+a+' → '+v+' → '+b,21,orange,700,'end');
+ const draw=(u,w,c,z,d)=>line(P[u],P[w],c,z,d);
+ M.tree.forEach(([u,w])=>s+=draw(u,w,'#7892a1',2.7));
+ M.pairs.forEach(([u,w,z])=>{s+=draw(u,w,violet,2.5,'6 5')+draw(u,z,violet,2.5,'6 5')});
+ s+=draw(4,5,orange,[a,v,b].includes(4)&&[a,v,b].includes(5)?10:4.5);
+ function arrow(u,w,c,width,offset){
+   const [x,y]=P[u],[i,j]=P[w],l=Math.hypot(i-x,j-y),dx=(i-x)/l,dy=(j-y)/l;
+   const pt=(d,h)=>[x+d*dx-(h+offset)*dy,y+d*dy+(h+offset)*dx];
+   const e=l-r-2;return line(pt(r,0),pt(e-6,0),c,width)+`<polygon fill="${c}" points="${pt(e,0)} ${pt(e-10,6)} ${pt(e-10,-6)}"/>`
+ }
+ s+=arrow(a,v,teal,5,a===b?4:0)+arrow(v,b,ink,5,a===b?4:0);
+ P.forEach(([x,y],i)=>{const bg=i===v?ink:i===4?'#fce2ce':'#ffffff';
+ s+=circle([x,y],r,bg,i===4?orange:i===a?teal:i===b?ink:light,i===4||[a,b].includes(i)?3:1.4)+txt(x,y+5.2,i,n===6?13:16,i===v?'white':ink,700,'middle')});
+ ['Tree','Paired edges','Odd edge 4–5','Arrival','Exit'].forEach((l,j)=>{
+ let x=[28,171,405,655,828][j];
+ s+=line([x,416],[x+30,416],['#7892a1',violet,orange,teal,ink][j],4,j===1?'6 5':'')+txt(x+41,422,l,17,muted,600)});
+ svg('graph',960,452,'Signed chain with weighted layers and highlighted step',s)
+}
+function topology(a,v,b){
+ const f=all.flat().filter(q=>q[1]===4).sort((a,b)=>a[0]-b[0]),ids=f.map(q=>q[0]);
+ const map=new Map(f.map(([a,v,b])=>[a,b])),seen=new Set(),cycles=[];
+ ids.forEach(i=>{let p=[];while(!seen.has(i)){p.push(i);seen.add(i);i=map.get(i)}if(p.length)cycles.push('('+p.join(' ')+')')});
+ let s=txt(22,34,'Junction 4',21,ink,700)+txt(438,34,cycles.join(' '),20,fix?orange:teal,700,'end');
+ s+=txt(80,70,'ARRIVAL',13,muted,700,'middle')+txt(376,70,'EXIT',13,muted,700,'middle');
+ const y=i=>105+132*ids.indexOf(i)/(ids.length-1);
+ f.forEach(([x,_,z])=>{const c=x===a&&v===4?orange:x===8?muted:teal;
+ s+=line([99,y(x)],[355,y(z)],paper,11)+line([99,y(x)],[355,y(z)],c,3.5)+'<polygon points="357,'+y(z)+' 346,'+(y(z)+(y(x)-y(z))*11/256-6)+' 346,'+(y(z)+(y(x)-y(z))*11/256+6)+'" fill="'+c+'"/>'});
+ for (const i of ids)for(const x of [80,376])s+=circle([x,y(i)],19,'white',ink,2)+txt(x,y(i)+6,i,18,ink,700,'middle');
+ s+=txt(230,294,cycles.length+' local cycle'+(fix?'s':'')+'   ·   excess '+Number(fix),16,muted,600,'middle');
+ svg('junction',460,318,'Permutation of the arms at vertex four',s);
+ s=txt(22,34,'Service orbits',21,ink,700)+txt(438,34,'F = '+all.length,20,ink,700,'end');
+ all.forEach((cs,j)=>{
+ let x=fix?230:115+j*230,y=167,r=fix?92:80;
+ const point=(k,h)=>[+(x+(r+h)*Math.sin(2*Math.PI*k/cs.length)).toFixed(3),+(y-(r+h)*Math.cos(2*Math.PI*k/cs.length)).toFixed(3)];
+ s+=circle([x,y],r,'none','#e2e9eb',12);
+ cs.forEach(([u,w],k)=>{s+=line(point(k,-7),point(k,7),owner.get(key(u,w))?violet:teal,Math.min(8,4*r/cs.length));if(a===u&&w===v)s+=circle(point(k,15),5,orange,'white',1)});
+ s+=txt(x,y+3,cs.length,34,ink,650,'middle')+txt(x,y+26,'darts',15,muted,500,'middle')});
+ s+=txt(230,294,fix?'One connected traversal':'Two disjoint traversals',16,muted,600,'middle');
+ svg('rings',460,318,'Orbit lengths and membership before repair',s);
+ $('verdict').textContent='F + excess = '+all.length+' + '+Number(fix)+' = 2. '+(fix?'Arm 5 returns to itself at word 4. The global tour visits every directed edge.':'Every exit list is cyclic. The odd cycle rank prevents a single traversal.');
+}
+
+function payments(){
+ const counts=Array(64).fill(0);
+ let last=null;
+ if(n===6)for(let i=0;i<t;i++){
+   const [u,w]=walk[i%walk.length];last=rows.get(key(u,w));counts[last[3]]++
+ }
+ const live=counts.slice(1),touched=live.filter(x=>x).length,odd=live.filter(x=>x%2).length;
+ return {counts,last,touched,odd}
+}
+function bank(){
+ const active=n===6;
+ ['small','large','full'].forEach((id,j)=>$(id).setAttribute('aria-pressed',active&&walk.length===[58,166,224][j]));
+ const {counts,last,touched,odd}=payments();
+ const message=!active?'Select a lap above to load six links. The grid below starts empty.':!last?'Initial cut. No receipt has been issued.':'After '+t+' steps  ·  '+(t-counts[0])+' contacts  ·  '+counts[0]+' idle windows. Last move '+last[1]+' → '+last[2]+(last[3]?' served site '+last[3]+'.':' advanced the chain alone.');
+ $('siteTxt').textContent=message;
+ let s=txt(22,34,'63 bound sites',22,ink,700)+txt(778,34,active?'Cut '+t+'   /   period '+walk.length:'Before activation',18,muted,600,'end');
+ for(let i=1;i<=63;i++){
+ const x=22+51*((i-1)%9),y=58+45*Math.floor((i-1)/9),c=counts[i],hit=last&&i===last[3];
+ if(hit)s+=box(x-2.5,y-2.5,50,44,8,orange);
+ s+=box(x,y,45,39,5,c%2?teal:c?'#dbcde9':'#e3e9ea')+txt(x+22.5,y+25,i,17,c%2?'white':ink,600,'middle')
+ }
+ s+=txt(515,90,touched+' / 63',32,ink,700)+txt(515,115,'distinct sites reached',17,muted)+txt(515,163,odd+' / 63',32,teal,700)+txt(515,188,'different from start',17,muted);
+ s+=line([515,213],[770,213],light,1)+txt(515,248,'LAST RELEASE',14,muted,700)+txt(515,286,last?last[4].toString(2).padStart(10,'0'):'—',29,ink,700)+txt(515,318,last?(last[4]?'Site '+last[3]+'   ·   code '+last[4]:'Zero difference'):'No sample',17,muted,600);
+ ['Unvisited','Odd count','Even, visited','Latest step'].forEach((l,j)=>{const x=23+j*190;s+=box(x,393,18,18,3,['#e3e9ea',teal,'#dbcde9',orange][j])+txt(x+28,409,l,16,ink,600)});
+ svg('sites',800,432,'Current physical differences at the 63 sites',s)
+}
+function bindingState(m,loose,end){
+ const hit=m==='show',shadow=m==='sub',idle=m==='idle',actual=hit?24:9,spare=shadow?24:9;
+ const presented=shadow?spare:actual,read=loose?presented:actual;
+ return [actual,spare,presented,idle?null:end||read===9?0:65]
+}
+function binding(){
+ let m=$('mode').value,loose=$('tap').value==='loose',end=$('when').value==='end';
+ const [actual,shadow,presented,code]=bindingState(m,loose,end);
+ let s=txt(22,36,'Site 4   /   '+$('mode').selectedOptions[0].text,22,ink,700)+txt(778,36,loose?'Presentation tap':'Bound tap',18,muted,600,'end');
+ const cols=[222,427,646],yy=[125,201];
+ s+=box(cols[end?2:1]-84,55,168,178,9,'#dfefea');
+ ['Start','Inside','Restored'].forEach((l,i)=>s+=txt(cols[i],82,l,17,ink,650,'middle'));
+ ['Recipient','Shadow'].forEach((name,i)=>{
+ s+=txt(23,yy[i]+6,name,18,ink,600)+line([222,yy[i]],[646,yy[i]],light,3);
+ [9,i===0?actual:shadow,9].forEach((v,j)=>{const c=v===24?(i?violet:teal):ink;s+=circle([cols[j],yy[i]],23,'white',c,2.5)+txt(cols[j],yy[i]+7,v,19,c,700,'middle')})});
+ s+=line([22,250],[778,250],light,1);
+ s+=txt(22,282,'Presented inside',16,muted,600)+txt(22,317,m==='idle'?'—':presented,27,ink,700)+txt(316,282,'Read at '+(end?'return':'inner cut'),16,muted,600)+txt(316,317,code===null?'No release':code.toString(2).padStart(10,'0'),26,ink,700)+txt(605,282,'Site 4 acted',16,muted,600)+txt(605,317,m==='show'?'Yes':'No',26,m==='show'?teal:orange,700);
+ svg('binding',800,346,'Real and shadow values at the two possible cuts',s);
+ $('claim').textContent=m==='idle'?'No step means no release. The terminal values alone match the restored controls.':end?'The whole excursion has zero difference. A real hit followed by undo has the same terminal values as bypass.':loose?'The source can be redirected. Genuine and shadow both present 24 and issue code 65 on this tap.':'The bound tap reads a change only for genuine service. A zero gives no distinction between substitution and bypass.'
+}
+function paint(){
+ const L=walk.length,[a,v,b]=walk[t%L],bits=x=>x.toString(2).padStart(n,'0');
+ $('range').max=L*2;$('range').value=t;$('cut').textContent=t+' steps · lap '+L;
+ $('trace').textContent='Next   '+a+' → '+v+' → '+b+'     ·     '+bits(a)+' → '+bits(v)+' → '+bits(b)+'     ·     '+(Math.abs(v-b)===1&&(v^b)===1?'last flip':'adjacent swap');
+ graph(a,v,b);topology(a,v,b);bank()
+}
+function move(x){t=Math.max(0,Math.min(x,walk.length*2));paint()}
+$('n').onchange=()=>setBoard(+$('n').value,fix);
+$('orbit').onchange=()=>setBoard(n,fix,+$('orbit').value);
+$('range').oninput=()=>move(+$('range').value);
+$('orig').onclick=()=>{if(fix)change(false)};$('fixed').onclick=()=>{if(!fix)change(true)};
+$('exchange').onclick=()=>change(!fix);
+$('two').onclick=()=>change(fix,2);$('five').onclick=()=>change(fix,5);
+$('jump').onclick=()=>change(fix,2);
+$('reset').onclick=()=>move(0);$('lap').onclick=()=>move(walk.length);$('twice').onclick=()=>move(2*walk.length);
+$('prev').onclick=()=>move(t-1);$('next').onclick=()=>move(t===2*walk.length?1:t+1);
+['small','large','full'].forEach((id,i)=>$(id).onclick=()=>setBoard(6,i===2,+(i===1),[58,166,224][i]));
+$('siteStep').onclick=()=>n===6?$('next').click():setBoard(6,true,0,1);
+$('siteLap').onclick=()=>n===6?$('lap').click():$('full').click();
+$('siteTwo').onclick=()=>n===6?$('twice').click():setBoard(6,true,0,448);
+for(let id of ['tap','mode','when'])$(id).onchange=binding;
+setBoard(4,false);change(false,2);binding()
+</script></body></html>
