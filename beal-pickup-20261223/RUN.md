@@ -88,3 +88,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `pip install highspy`; `python3 b16_joint_highs.py m K e secs` (joint search; section 23); `lean -j1 lean/Collision23.lean`.
 `lean -j1 lean/Forced32and64.lean` (about 5 minutes; section 27).
 `lean -j1 lean/B16FiveFinal.lean` (section 30).
+`lean -j1 lean/IdealPTE.lean` (section 34).

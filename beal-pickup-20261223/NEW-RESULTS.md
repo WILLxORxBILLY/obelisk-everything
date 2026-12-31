@@ -2849,6 +2849,34 @@ nonconstant rational list of a candidate length.
 **Still open:** an even candidate length. Its mean can have a power of 2 in the denominator, so the
 deviations are not 2-adic integers; 2d's version uses h extra means there.
 
+## 34. The same-length rational minimum: N(8) = 9 (open item 7; `lean/IdealPTE.lean`)
+
+**Question (B15, ledger entry 57).** n_Q(k) is the least size of two different lists of rationals,
+of equal size, with the same first k power means. The record gave k + 1 <= n_Q(k) <= k(k - 1) and
+9 <= N(8) <= 12. Scaling makes the question one about integers, so it is the Prouhet-Tarry-Escott
+problem, and size k + 1 is its "ideal" case.
+
+**Lower bound (written proof).** Suppose two lists of size n <= k have the same power sums 1..k.
+Newton's identities then give them the same elementary symmetric functions e_1..e_n. So they have
+the same polynomial (t - a_1)...(t - a_n), and they are the same list. So n_Q(k) >= k + 1.
+
+**Upper bound = lower bound for k = 1..9 and k = 11 (Lean).** `lean/IdealPTE.lean` checks one pair
+of different lists of size k + 1 with equal power sums 1..k for each of these k. For k = 8 it is
+Letac's 1942 pair:
+  {0, 24, 30, 83, 86, 133, 157, 181, 197} and {1, 17, 41, 65, 112, 115, 168, 174, 198}.
+So **N(8) = 9**, and n_Q(k) = k + 1 for k <= 9 and k = 11.
+
+**k = 10 and k >= 12: open.** This is the open ideal Prouhet-Tarry-Escott problem. No pair of size
+11 is known, and none of size 13 or more. The published searches (Borwein, Lisonek and Percival,
+Math. Comp. 2003; "Ideal solutions in the Prouhet-Tarry-Escott problem", Math. Comp. 2024) found
+none in their ranges. So the record's claim "n_Q(k) = k + 1 in general" is a famous open problem,
+not something to settle here.
+
+**In the algorithm's terms:**
+- The record is the first k power means, at a fixed length.
+- Below size k + 1 there is no collision: the record determines the list.
+- At size k + 1 a collision is proved for k <= 9 and k = 11.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
@@ -2860,7 +2888,8 @@ deviations are not 2-adic integers; 2d's version uses h extra means there.
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
 6. Crossover at nine for all m, as a proof (section 4; same measure).
-7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
+7. Same-length rational minimum: N(8) = 9, and n_Q(k) = k+1 for k <= 9 and k = 11 (section 34,
+   Lean). Open for k = 10 and k >= 12: the ideal Prouhet-Tarry-Escott problem.
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
    that are not cosets, and any n = 2^k >= 8.
 9. B14's premises: derived (8 to 8d, native in `rooted/`) from F16 fibre by fibre and the
