@@ -1,0 +1,4 @@
+# Turns SHORT.md (4851bfb8) into the next one: perl -0pi fix_short_42.pl SHORT.md
+s{And by the thirty-second to fifty-seventh runs \((.*?)`SHINE\.md`\)}{And by the thirty-second to fifty-eighth runs ($1`SHINE.md`, `VOID.md`)};
+s{\*\*The question to force now is: what do empty cells weigh, if they are not still\?\*\* The edge of a black hole shines only if they are not\. That costs the size of one act, and places that fall in \(57\)\.}{**The question to force now is: which new places does growing space need, and can the register make them?** If empty cells are not still, nature lets the net stand only if new places are made (58). The shine of a black hole asks for the same (57). The register makes places, but they are short cuts.};
+s{\| \| \| 57 \| `SHINE\.md` \|}{| | | 57 | `SHINE.md` |\n| | | 58 | `VOID.md` |};

@@ -1,0 +1,3 @@
+# Turns PRICE.md (6648c757) into the next one: perl -0pi fix_price_10.pl PRICE.md
+s{(Items are kept, so they stay \(51\) \[Lean: `two_parts` in `Heavy\.lean`\]) \|}{$1. But by decision 3 they also make new places (58), and if the size of one act is added, new ones are needed (`VOID.md`) |};
+s{and the places must fall in \(`SHINE\.md`\)\. Nobody has seen it from a hole \|\n}{and the places must fall in (`SHINE.md`). Nobody has seen it from a hole |\n| Empty cells do not weigh much, though they are not still (58) | fits only if new places are made while space grows. If the places stay, nature strikes it (`VOID.md`) |\n};

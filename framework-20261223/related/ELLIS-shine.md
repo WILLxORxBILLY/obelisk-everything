@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`ef552b7e…`). It was written at Billy's "Force the shine". It is about the added formulation, as it says at its head. Fixes to three earlier pages came with it and were run here: `fix_loss_3.pl` (LOSS, to `aa468d18…`), `fix_price_9.pl` (PRICE, to `6648c757…`), `fix_short_41.pl` (SHORT, to `4851bfb8…`); each result matches.
-- Lean: `checks/EllisShine.lean` (the report's `Shine.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, 10 theorems, standard axioms only). `weight`, `area` and `pull` are definitions; `pull_at_edge` takes p' = g/(v l) at the edge as given (from `ticks` in `Shells.lean`).
+- The report matches the sha256 the Ellis session gave (`c57fb682…`), after `checks/ellis/computed/fix_shine.pl` (read first) was run here on `ef552b7e…`; the result matches. It was written at Billy's "Force the shine". It is about the added formulation, as it says at its head. Fixes to three earlier pages came with it and were run here: `fix_loss_3.pl` (LOSS, to `aa468d18…`), `fix_price_9.pl` (PRICE, to `6648c757…`), `fix_short_41.pl` (SHORT, to `4851bfb8…`); each result matches.
+- Lean: `checks/EllisShine.lean` (the report's `Shine.lean`; Mathlib v4.15.0, stands alone). It is the second version (`d7883717…`), made here from `16aefd83…` by `checks/ellis/computed/fix_shine_lean.pl` (read first), which adds `wedge_slope` and `weighed` (the weight formula, for a body weighed from far, with the demand for the tick as given). It matches the session's sha256 and compiles (exit 0, no `sorry`, 12 theorems, standard axioms only). `weight`, `area` and `pull` are definitions; `pull_at_edge` takes p' = g/(v l) at the edge as given (from `ticks` in `Shells.lean`).
 - `.obl`: `checks/ellis/obl/fiftyseventh/` holds `W1_half.obl` and its generator `gen_w1.sh` (the report's `gen.sh`), which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
-- Programs: `checks/ellis/computed/glow.lean` (read first) was compiled here with `leanc -O3` and run with the report's seven argument lists. It gives the report's numbers: falling places 0.1084, 0.1435, 0.1548 for k = 0.2, 0.1, 0.05 at pace 2 (Planck 0.161); 0.1435 after 200 ticks and 0.1436 after 500; pace 1 and 3: 0.531, 0.049, 0.055; places at rest 0.0153, 0.0121, 0.0056, 0.00084, 0.000021 after 0 to 300 ticks. (Also printed: 0.098 for a packet leaving 0 ticks after the hole was made, falling, k = 0.1.) `checks/ellis/computed/weigh.lean` gives C/(√3 w0 m) = 0.9995, 0.9994, 0.9993, 0.9987 at m = 0.001 for v = 3, 4, 5, 5.9.
-- Note from the framework session: `first_law` is exact for the three definitions, and its content is their scaling: weight goes as l, area as l², pull as 1/l. Any family with those powers has change of weight = (constant) × pull × change of area, and the constant here is fixed by `weight` (by hand, the program to about 1 part in 1,000) and by `pull_at_edge` (p' from `ticks`). With the definitions, pull × area = weight / 2 on every shell net. So "exact on coarse shells" holds as far as `weight` does. This is the framework session's reading.
+- Programs: `checks/ellis/computed/glow.lean` (read first) was compiled here with `leanc -O3` and run with the report's seven argument lists. It gives the report's numbers: falling places 0.1084, 0.1435, 0.1548 for k = 0.2, 0.1, 0.05 at pace 2 (Planck 0.161); 0.1435 after 200 ticks and 0.1436 after 500; pace 1 and 3: 0.531, 0.049, 0.055; places at rest 0.0153, 0.0121, 0.0056, 0.00084, 0.000021 after 0 to 300 ticks. (Also printed: 0.098 for a packet leaving 0 ticks after the hole was made, falling, k = 0.1.) `checks/ellis/computed/weigh.lean` gives C/(√3 w0 m) = 0.9995, 0.9994, 0.9993, 0.9987 at m = 0.001 for v = 3, 4, 5, 5.9. After the review, rerun here with the same build: `fall 50 20 1000` gives 0.1563 (Planck 0.1611), `fall 25 20 1500` gives 0.1599 (0.1610), `fall 100 20 1000` gives 0.1436, as the second version says; the gaps to Planck are 0.053, 0.017, 0.005, 0.001.
+- Note from the framework session (taken in by `fix_shine.pl` and `weighed`): `first_law` is exact for the three definitions, and its content is their scaling: weight goes as l, area as l², pull as 1/l. Any family with those powers has change of weight = (constant) × pull × change of area, and the constant here is fixed by `weight` (by hand, the program to about 1 part in 1,000) and by `pull_at_edge` (p' from `ticks`). With the definitions, pull × area = weight / 2 on every shell net. So "exact on coarse shells" holds as far as `weight` does. This is the framework session's reading.
 
 # Does the edge of a black hole shine, and what would that cost?
 
-Agent-written, Dec 31, 2026. Fifty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 31, 2026. Fifty-seventh run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Corrected the same day, after a review: sections 4, 5, 8 and 10.
 
 The question left by `LOSS.md`: a hole stays for good, because nothing makes it shine. In nature, S. Hawking found in 1974 that it should shine, as a warm body does. Does it follow here? If not, what has to be added?
 
@@ -25,7 +25,7 @@ The question left by `LOSS.md`: a hole stays for good, because nothing makes it 
    - **Line 3 holds only in the mean.** A hole that shines gets smaller, and so it takes in less than nothing. [Lean: `less_than_nothing`]
    - **The places must fall in.** On a net whose places rest outside the edge, the shine dies out. [Lean: `used_up`; Program]
 3. **If you pay that, it shines, and as a warm body.** The warmth is not put in. It is the pull at the edge, times the size of an act, over a full turn. [Lean: `stretched_is_warm`; Program]
-4. **And something exact comes out that needs no fine net.** On shells of any number of places: change of weight = pull × change of area. [Lean: `first_law`] So the edge counts **area × a full turn, over the size of an act**. [Lean: `count`]
+4. **And something exact comes out that needs no fine net.** On shells of any number of places: change of weight = pull × change of area. [Lean: `weighed`, `first_law`] So the edge counts **area × a full turn, over the size of an act**. [Lean: `count`]
 
 ---
 
@@ -57,12 +57,13 @@ The program has a row of places with a shortest link. A hole is made in it. Then
 |---|---|---|---|
 | 0.2 | 2 | 0.108 | 0.161 |
 | 0.1 | 2 | 0.144 | 0.161 |
-| **0.05** | **2** | **0.155** | **0.161** |
+| 0.05 | 2 | 0.1563 | 0.1611 |
+| **0.025** | **2** | **0.1599** | **0.1610** |
 | 0.1 | 1 | 0.531 | 0.585 |
 | 0.1 | 3 | 0.049 | 0.057 |
 | 0.05 | 3 | 0.055 | 0.057 |
 
-The finer the net, the nearer to Planck. And it lasts: 0.1435 after 200 ticks, and 0.1436 after 500.
+The finer the net, the nearer to Planck: the gap is 0.053, 0.017, 0.005 and 0.001. In the end it falls to about a quarter for each halving of k. And it lasts: with k = 0.1 it is 0.1435 after 200 ticks, and 0.1436 after 500 and after 1,000. A packet that leaves just as the hole is made has less: 0.098. (A review asked for the row with 0.025. It showed that long packets must leave late. With 300 ticks part of the packet left before the hole was finished, and the count was too low.)
 
 **The places rest outside, one link apart (k = 0.1, pace 2):**
 
@@ -72,11 +73,11 @@ The finer the net, the nearer to Planck. And it lasts: 0.1435 after 200 ticks, a
 
 **It dies out.** What comes out late was very close to the edge early. After log (size / link) / k ticks that is less than one link from it, and there is no place. [Lean: `used_up`] For a body like the sun with links of 10⁻³⁵ m that is about two thousandths of a second.
 
-So the shells at rest of `SHELLS.md` cannot shine. S. Corley and T. Jacobson found in 1998 that a falling net does shine. They saw a problem too: the links get longer while the net falls in. They write that one should think of "a lattice in which points can be created". The bare register makes new items at every act. But here places are items of the start (`HEAVY.md`). That does not fit yet.
+So the shells at rest of `SHELLS.md` cannot shine. S. Corley and T. Jacobson found in 1998 that a falling net does shine. They saw a problem too: the links get longer while the net falls in. They write that one should think of "a lattice in which points can be created". The bare register makes new items at every act. But here places are items of the start (`HEAVY.md`). That does not fit yet. (`VOID.md`: what two neighbouring places make is a place again. So the bare register can give new places, and it is this formulation that held them fixed.)
 
 ## 5. What the edge counts
 
-This part takes no limit, and holds for 4 places on a shell as for a million. Let the edge have the triangles' length l, and let the weight, the area and the pull be as the shells give them. Then
+This part holds for 4 places on a shell as for a million. The blocks are thin outward, and the weight is taken from far away. Let the edge have the triangles' length l, and let the weight, the area and the pull be as the shells give them. Then
 
 **change of weight = pull × change of area.** [Lean: `first_law`]
 
@@ -84,7 +85,9 @@ With the warmth h k / 2π, a warm body has a count of what it hides: change of w
 
 J. Bekenstein and S. Hawking found this for smooth space. By nature's numbers one unit of the count is an area of about 10⁻⁶⁹ m² [Standard]. I have not found the exact law for coarse shells in what I could read.
 
-(That the weight is V × length × gap / (√3 w) I have by hand, for a body far inside. The program finds it from the store to one part in a thousand.)
+The weight is V × length × gap / (√3 w). Matter that is put on a shell makes the walls outside lean less, and far out that adds √3 w to length × gap for each unit, whatever is inside already. [Lean: `weighed`, with the demand for the tick as given] The program finds it from the store to one part in a thousand, with matter at a finite distance.
+
+**What is exact and what is not.** With these three, the first law is a matter of their powers: weight goes as l, area as l², pull as 1 / l. The number before it is what the net gives, and it is just 1. The count needs the warmth as well, and that is from section 3, for smooth waves. So the count is as good as that.
 
 ## 6. One half of a shared record
 
@@ -106,11 +109,11 @@ Each swing at the edge has a half out here and a half inside. The two halves are
 
 ## 9. The next reduction
 
-If empty cells are not still, each swing in them holds something. There are very many swings. **So the question to force is: what do empty cells weigh then?** Nature has a very small number (`EMPTY.md`), and Ellis has written about just this.
+If empty cells are not still, each swing in them holds something. There are very many swings. **So the question to force is: what do empty cells weigh then?** (`VOID.md`: like light if places stay, and then nature strikes it. Nothing that can be seen, if new places are made.) Nature has a very small number (`EMPTY.md`), and Ellis has written about just this.
 
 ## 10. How it was checked
 
-- Lean 4.15.0, Mathlib v4.15.0. `Shine.lean`: 10 theorems. No gaps in the proofs, only standard axioms.
+- Lean 4.15.0, Mathlib v4.15.0. `Shine.lean`: 12 theorems. No gaps in the proofs, only standard axioms.
 - One `.obl` file, 7 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
 - `glow.lean`: ticks of 0.2. `weigh.lean`: 3 to 5.9 triangles at a place.
 - Papers: S. Corley and T. Jacobson, "Lattice black holes", Phys. Rev. D 57, 6269 (1998), arXiv:hep-th/9709166, read in part. G. F. R. Ellis (2013), arXiv:1310.4771, read in part. J. R. Muñoz de Nova, K. Golubkov, V. I. Kolobov and J. Steinhauer, Nature 569, 688 (2019), by its record. J. D. Bekenstein, Phys. Rev. D 7, 2333 (1973), by its record.
