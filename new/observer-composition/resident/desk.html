@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer 40 · The return path</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#142f3a;font:16px/1.48 system-ui,sans-serif;--deep:#102f3b;--teal:#006959;--red:#aa3923;--faint:#dae1dd}
+main{padding:22px clamp(10px,3vw,40px);max-width:1280px;margin:auto}
+header,footer,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+header,footer{justify-content:space-between}
+header,.cap,footer,small{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.075em}
+header{border-bottom:2px solid;padding-bottom:9px}footer{border-top:1px solid #b0bcb8;padding-top:14px;margin-top:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.06}h1{font-size:clamp(32px,4vw,52px);margin:19px 0 8px}h2{font-size:28px;margin:0 0 13px}
+nav,.line,p{margin:12px 0}
+button,select,input{font:inherit;max-width:100%;color:inherit}
+button,select{cursor:pointer;border:1px solid #b0bbb8;border-radius:4px;background:#fffefa;padding:8px 11px;font-size:14px;line-height:1.3}
+button:hover{border-color:var(--teal)}button.on{background:#184456;border-color:#184456;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc911d}
+.grid,.bars{display:grid;gap:14px;grid-template-columns:1.2fr 1fr;margin:15px 0}
+.grid>*,.bars>*{min-width:0}
+.bars{grid-template-columns:repeat(4,1fr);background:var(--deep);color:white;gap:1px}
+.bars>div{padding:15px;border-right:1px solid #4e6870}
+.bars b{display:block;font:500 clamp(20px,2.25vw,31px) monospace;color:#9be8ce;overflow-wrap:anywhere}.bars b.hot{color:#ffb699}
+.card{border:1px solid #c5cec9;background:#fffefa;padding:19px;border-radius:6px}
+.muted{font-size:14px;color:#47616b}.cap{color:#4f6570;margin:10px 0}
+.note{padding:12px 16px;border-left:5px solid var(--teal);background:#dfede4;margin:10px 0 0}.warn{border-color:var(--red);background:#f8e6dc}
+svg{display:block;width:100%;height:auto}svg text{font:15px system-ui;fill:var(--deep);text-anchor:middle;dominant-baseline:central}
+.nums,.matrix,.pills,.minis{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.matrix{grid-template-columns:repeat(6,1fr)}.pills{grid-template-columns:repeat(2,1fr)}.minis{grid-template-columns:repeat(4,1fr)}
+.nums>*{text-align:center;padding:8px 1px;min-width:0;background:#e5ebe5;font:15px monospace}
+.nums .changed,b.r,.r{color:var(--red)}.matrix>*{padding:7px 2px;min-width:0;text-align:center;font:15px/1.45 monospace}.matrix .used,.active{background:#cbe5dc}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--faint);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.meter{background:#e2e9e4;height:13px;margin:7px 0 12px}.meter i{display:block;height:100%;background:var(--teal)}
+kbd{font:14px monospace}input[type=range]{width:100%;accent-color:var(--teal)}
+@media(max-width:805px){.grid{display:block}.card{margin:10px 0;padding:13px}.bars{grid-template-columns:1fr 1fr}.bars>div{padding:9px}.bars small,.cap,footer{font-size:11px}nav button{flex:auto}button,select{padding:7px;font-size:13px}td,th{font-size:13px}.nums>*{font-size:12px}.minis button{font-size:12px}}
+.swatch{display:inline-block;width:12px;height:12px;margin-right:5px}.orange{color:#934024}.rows{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}.rows button{padding:6px 1px;font:13px monospace}button.fail{background:#f5d7ca;color:#802c16}button.on{background:#153648!important;color:white!important}button,select{font-size:14px}small{overflow-wrap:anywhere}@media(max-width:1160px){.rows{grid-template-columns:repeat(7,1fr)}.bars b{font-size:18px}}</style><main>
+<header><span>OBELISK &nbsp; / &nbsp; Observer 40</span><span id="folio"></span></header>
+<nav id="nav"></nav><div id="page"></div>
+<footer><span>Source-bound comparison &nbsp; / &nbsp; low bit first</span><span>Direct computation · offline</span></footer></main>
+<script>
+const D=__DATA__, tabs=['Return','Minimum panel','Live tape','Reuse','Patches','Sector','Wiring'], $=x=>document.getElementById(x),init={tab:0,t:1,f:1,j:0,n:0,p:0,pc:64,caseId:4,err:0,h:1,m:0,sign:0},s={...init}
+const L=n=>Array.from({length:n},(_,i)=>i),par=x=>x?1^par(x&(x-1)):0, dual=(t,x)=>x^(t&&par(x&15)?15:0),arr=(n,f)=>L(n).map(f).join(''),pad=(n,w=2)=>String(n).padStart(w,0)
+const titleBar=(name,intro,items)=>'<h1>'+name+'</h1><p>'+intro+'</p><div class=bars>'+items.map(([a,b,c])=>'<div><small>'+a+'</small><b class="'+(c?'hot':'')+'">'+b+'</b></div>').join('')+'</div>'
+const note=(x,w)=>'<div class="note '+(w?'warn':'')+'">'+x+'</div>',cap=x=>'<div class=cap>'+x+'</div>',grid=(a,b)=>'<div class=grid>'+a+b+'</div>', card=(h,b)=>'<section class=card><h2>'+h+'</h2>'+b+'</section>', cols=(v,other=[])=>'<div class=nums style="grid-template-columns:repeat('+v.length+',1fr)">'+v.map((x,i)=>'<span class="'+(other.length&&other[i]!=x?'changed':'')+'">'+x+'</span>').join('')+'</div>'
+const btn=(k,i,v,c='')=>'<button data-k="'+k+'" data-v="'+i+'" aria-pressed="'+(s[k]===i)+'" class="'+c+(s[k]===i?' on':'')+'">'+v+'</button>',opt=(k,V,c='line')=>'<div class='+c+'>'+V.map((x,i)=>btn(k,i,x)).join('')+'</div>'
+const svg=(w,h,b)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img">'+b+'</svg>',txt=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c,w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',G='#007568',R='#b54d27',mint='#cde8dc',rose='#ffd4bc',light='#e1e6e1'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const faults=['Honest','Copy','Swap','Alias','Skip','EarlyUndo','Replay','Drift','Relocated','Splice']
+const book=()=>D.write['6'+'EU'[s.t]+faults[s.f]]
+const describe=['All contacts return to their own roots. The last output is fed back into the same selector.','An equal-valued clone takes the first write. The corresponding primary stays still.','Sources 0 and 2 have equal first two signatures. The third challenge separates them.','Source 0 writes to root 1. Two pulses into one root may cancel.','No visit from source 0. The primary release agrees with a diverted write to an equal copy.','The device reverses before pickup. Only the restored values are visible.','Three applications per visit have the effect of one. The release cannot count events.','Swap 0 and 2 on the first challenge alone. They share this bit. The panel requires stable routing.','Move the readout, input and destinations together. The public transcript agrees despite untouched original roots.','After the panel, divert source 1. Both flags are unchanged but the live continuation fails.']
+const fmenu=()=>opt('t',['E · five edges','U · nine edges'])+opt('f',['Correct','Copy','Swap','Alias','Skip','Undo early','Triple','Drift','All moved','Late split'],'pills')
+function first(){
+ let a=book(),j=s.j,y=a.stages[2*j],F=a.boot.slice(7,13),r=a.outputs,changed=F.map((v,i)=>v!=y[i]),w=!a.verdict.some(Boolean)
+ let b=txt(70,20,'Source')+txt(256,20,'Root')+txt(390,20,'Copy')+txt(498,20,'Read')
+ for(let i=0;i<6;i++){
+ let d=a.body[j*6+i][2],h=57+i*42,z=d===null?null:d>=13?390:256,e=d===null?0:57+42*((d-1)%6)
+ if(d!==null)b+=path('M90 '+h+' C158 '+h+',161 '+e+','+(z-18)+' '+e,d==7+i?G:R,d==7+i?2:4)
+ else b+=txt(150,h,'absent')
+ }
+ for(let i=0;i<6;i++){
+ let h=57+i*42;b+=dot(70,h,18,light)+txt(70,h,F[i])+dot(256,h,18,changed[i]?mint:light)+txt(256,h,y[i])+dot(390,h,18,F[i]!=y[i+6]?rose:light)+txt(390,h,y[i+6])+txt(498,h,+changed[i])
+ }
+ return titleBar('Did the write reach its source?','Send one actor back through each route. Inspect the actual change at the original recipient before undo. Each number below is a profile in the public six-axis chart.',[['Release',w?'Refuse':'Accept '+(a.verdict[0]?'E':'U'),w],['Three samples',r.slice(0,3).join(' · ')],['Live repeat',r[3],r[3]!=r[2]],['Actual wiring',faults[s.f],s.f>0]])+
+ grid(card('Watch a return',opt('j',['First','Second','Product','Reuse'])+svg(550,302,b)+cap('Green cells changed on primary · orange on copy')+note('Full diagnostic view. Only eleven projected bits enter the decision. The repeated value is tested separately.')),card('Choose the installation',fmenu()+note(describe[s.f],s.f>0)))
+}
+function prices(){
+ let n=s.n?8:6,m=D.price[n],k=n==6?3:4,f=m.twins[s.t],r=f.returns[s.p],v=r[1],rows=f.returns.map((e,i)=>[i,e[0].join(' '),e[1][k-1],m.twins[1-s.t].returns[i][1][k-1]])
+ return titleBar('Certify the route and learn the frame','At most one destination per source, with arbitrary aliases or absences. Fewer calls give a silent source or a pair with identical signatures. The information bound is attained here.',[['Sources',n],['Fixed calls',k],['Surviving routes',8],['Final vector',v[k-1],s.p!=0]])+
+ grid(card('One bit per source and call',opt('n',['6 · five / nine','8 · twelve / twenty'])+opt('t',['Frame E','Frame U'])+
+ table(['Call','Actor','Launch','Hit pattern'],m.launches.map(([x,y],i)=>[i+1,x,y,f.codes.map(z=>z>>i&1).join(' ')]))+cap('Final source codes in decimal')+cols(f.codes)+note('The unit calls force a permutation within equal prefix classes. Every prefix is nonzero. The last call breaks all three ties and determines the frame.')),
+ card('After the unit calls',opt('p',L(8),'minis')+table(['ID','Return destinations','E','U'],rows)+note('Route '+s.p+' gives '+v.join(' · ')+'. '+(s.p?'Refuse. Only row zero is legal.':'The two legal outputs occur nowhere else.'),s.p>0)))
+}
+const raw=Object.fromEntries(Object.entries(D.tapes).map(([k,b])=>[k,Uint8Array.from(atob(b),u=>u.charCodeAt(0))]))
+function exec(k,n){
+ let r=D.write[k],v=Array(r.slots).fill(0);v.splice(0,19,...r.boot)
+ let d=raw[k],op=[0,0,0,0,0],count=0
+ for(let i=0;i<5*n;i+=5){
+ let j=d[i]+256*d[i+1],a=d[i+2]+256*d[i+3],g=d[i+4],h=v[j],b=D.price[6].rows[0].reduce((s,m,p)=>s^(v[a]>>p&1)&par(m&h),0)
+ if(!g||b)v[j]^=v[a];count+=+(h!=v[j]);op=[j,a,g,h,v[j]]
+ }
+ return {v,count,op}
+}
+function tape(){
+ let k=Object.keys(raw)[s.h],r=D.write[k],pc=s.pc,{v,count,op}=exec(k,pc),[d,a,g,l,h]=op
+ return titleBar('Step through the issued word','The page executes the exported five-byte instructions locally. The three challenges and the decoder run before a fourth call reuses the last product. Reverse follows the midpoint.',[['Instruction',pc+' / '+r.calls],['Changed',count],['Peak slots',r.slots],['Phase',pc>r.mid?'Reverse':'Forward']])+
+ grid(card('Instruction pointer',opt('h',Object.keys(raw))+ '<input id="pc" aria-label="Instruction" type=range min=0 max="'+r.calls+'" value="'+pc+'"><div class=line>'+btn('pc',Math.max(0,pc-1),'−1')+btn('pc',Math.min(r.calls,pc+1),'+1')+btn('pc',0,'Load')+btn('pc',940,'Release')+btn('pc',1880,'Undo')+'</div><div class=minis>'+r.groups.slice(0,6).map(x=>btn('pc',x[1],x[0])).join('')+'</div>'+cap('Jump to first six routed writes')+'<div class=matrix>'+r.body.slice(0,6).map(([j,i,m,u,x])=>btn('pc',x,'#'+i)).join('')+'</div>'+note(pc?(g?'turn':'other')+' uses slot '+a+' on '+d+'. Destination '+l+' → '+h+'.':'Initial state')),
+ card('Live recipients',cap('Primary 7…12')+cols(v.slice(7,13),r.boot.slice(7,13))+cap('Copies 13…18')+cols(v.slice(13,19),r.boot.slice(13,19))+cap('E and U flags · three panel returns · reuse')+cols(r.slotsAtRelease.slice(0,6).map(i=>v[i]))+note('Outputs are released at 940. A zero after full undo carries no history. The diagnostic register display has stronger access than the controller.')))
+}
+
+function choice(){
+ return '<div class=rows>'+D.cases.map((v,i)=>btn('caseId',i,v.d,v.frame?'':'fail')).join('')+'</div>'+cap('Candidate ID · orange marks a false product')
+}
+function reuse(){
+ let c=D.cases[s.caseId],q=c.code&15,last=[0,7].includes(q&7)?[21,3,12]:[3,12,17],a=c.frame
+ return titleBar('Make the second call count','All 52 candidates are calibrated and passed basis reuse. The product must stay fixed. Observe four first bits, route the final chain and demand a real repeat discrepancy on every refusal.',[['Input form',c.d],['First four bits',L(4).map(i=>q>>i&1).join(' ')],['Fifth bit',c.code>>4],['Discrepancy',c.mismatch,c.mismatch]])+
+ grid(card('Choose a calibrated candidate',choice()+table(['Contract','Fixed','Adaptive'],[['Every call repeated',10,10],['Witnessed refusal',8,6],['Switches between chains¹',7,7]])+cap('¹ Refusal by transcript. A mismatch can be avoided.')),
+ card('One adaptive decoder',table(['Product inputs and reader','First bit'],[[1,2,4],[3,5,8],[3,9,16],[5,9,17],last].map((r,i)=>[r.join(' · '),c.code>>i&1]))+note('Repeat the last chain on its own result. The fifth bit is '+(c.code>>4)+' and the normalized sixth is '+((c.code>>4)^c.mismatch)+'.',c.mismatch)+cap('Verdict')+(a?cols(a)+note('Accept. The six entries are the unordered frame.'):note('Refuse. This is an abstract candidate with split '+c.side+', not a physical frame.',true))))
+}
+function patches(){
+ let c=D.cases[s.caseId],q=D.joint.phase[c.d],z=par(s.sign),v=q.weights
+ const sample=x=>q.terms.reduce((a,[p,t])=>a^+!!((p&x)&&(t&x)),0)
+ return titleBar('One product across seven patches','Each patch admits a product. A quadratic phase from the actual repeat error is invisible to all slant commutators. A second obstruction is parity of the seven local signs.',[['Active diagonals',v+' / 64',v],['Slant defect','0'],['Odd signs',z?'Yes':'No',z],['Assembly',z||v?'Refuse':'Allowed',z||v]])+
+ grid(card('Quadratic diagonal q(x)',svg(480,206,arr(64,i=>dot(27+28*(i%16),27+48*Math.floor(i/16),12,sample(i)?R:light)+txt(27+28*(i%16),47+48*Math.floor(i/16),i)))+cap('Orange = obstruction · x = 0 to 63')+cols(q.panel)+note('Global tests at 7 and 21. Fixed input 3 and reader 12. Local tests at the six axes and 63 always give zero.',v)),
+ card('Local signs and candidate','<div class=line>'+arr(7,i=>btn('sign',s.sign^(1<<i),[1,2,4,8,16,32,63][i]+(s.sign>>i&1?' −':' +'),s.sign>>i&1?'fail':''))+'</div>'+note(z?'The seventh sign disagrees with the parity of the six axes. Every proper subset still extends.':'One selector realizes all signs. Its mask is '+(s.sign&63)+'.',z)+choice()))
+}
+function rates(x){
+ let h=x/6
+ return [(Math.sqrt(.5-h)-Math.sqrt(2*h))**2/3,2/9*((Math.sqrt(.5-2*h)-Math.sqrt(h))**2+(Math.sqrt(.5-h)-Math.sqrt(2*h))**2),4/9]
+}
+function sector(){
+ let c=s.err/100,r=rates(c),a=''
+ for(let i=0;i<=4;i++)a+=path('M54 '+(275-55*i)+' H500',light)+txt(28,275-55*i,(i/9).toFixed(2))
+ let p=54+446*c
+ for(let i=0;i<3;i++){
+ let col=[G,R,'#5a668e'][i]
+ a+=path(arr(101,j=>(j?'L':'M')+(54+4.46*j)+' '+(275-495*rates(j/100)[i])),col,4)+dot(p,275-495*r[i],6,col)
+ }
+ a+=txt(62,298,'0')+txt(480,298,'1/12')+txt(271,316,'Worst half trace error')
+ return titleBar('The price of a coherent control','One processor must convert all three opposite-sector tasks. The protected uniform task reference is the same in every test. Move the error budget to see the exact minimum leakage.',[['Allowed error',(c/12).toFixed(4)],['Full access',r[0].toFixed(4)],['One split',r[1].toFixed(4)],['Sharp record',r[2].toFixed(4)]])+
+ grid(card('Reference leakage',svg(531,340,a)+'<input type=range id=err aria-label="Fraction of threshold" min=0 max=100 value="'+s.err+'">'+btn('err',0,'Exact')+btn('err',50,'Halfway')+btn('err',100,'Constant allowed')),
+ card('What the source supplies',table(['Access','Exact leakage'],[['<b style="color:'+G+'">All three tasks</b>','1/6'],['<b style="color:'+R+'">Genuine E / U split</b>','2/9'],['<b style="color:#5a668e">Sharp report kept</b>','4/9'],['Always E','Impossible']])+note('Task labels use E, U, U. A correct aggregate simulator can supply the same answer on every task and still pass numerical reuse. A constant program requires error ≥ 1/12.',c<1)+cap('Sector weights 1/2 to 3/4 · radius 1')+'This experiment assumes a coherent encoder and a quantum channel. The native word checks classical returns only.'))
+}
+function mix(){
+ let W=[[[1,2,4,8],4],[[1,2,3,4],3],[[1,2,4,8,3],4],[[3,5,6,9,10,12,1],4]][s.m],v=W[0],k=W[1],full=(1<<k)-1
+ let masks=v.map(w=>w^full),bad=masks.map((z,i)=>masks.reduce((t,w,j)=>(j!=i&&(w&z)==z)?t&w:t,full)==z),d=bad.indexOf(true)
+ return titleBar('Can a second wire undo the first?','Behind a correct unit response, a hidden reversible mixer can act before every mask and its inverse after it. A missing distinction permits an invisible nonlinear change.',[['Coordinates',v.length],['Mask tests',k],['Redundant',bad.filter(Boolean).length],['Mixer',d<0?'Forced I':'Hidden',d>=0]])+
+ grid(card('Presence signatures',opt('m',['Four axes','Hidden shear','Add a dependency','Seven coordinates'],'pills')+
+ table(['Axis',...L(k).map(i=>'M'+i),'Forced'],masks.map((z,j)=>[j,...L(k).map(i=>z>>i&1?'●':'·'),bad[j]?'No':'Yes']))+note(d<0?'No signature is an intersection of other signatures. All commuting permutations are trivial.':'At axis '+d+', XOR in the product of axes '+masks.map((w,i)=>i!=d&&(w&masks[d])==masks[d]?i:'').filter(x=>x!=='').join(', ')+'. This commutes with every tested mask.',d>=0)),
+ card('Joint conditions',table(['Required check','What it rules out'],[['True root read','Following a copy'],['Incident write','A bypassed target'],['Joint panel','Aliasing and omissions'],['Mask consistency','Matched mixers'],['Held product','Switching mid-chain'],['Legal inverse','Incompatible resets'],['Paid descent','A stalled next round']])+cap('Maximum axes at each mask budget')+cols(D.joint.mix.map(x=>x.length))+note('These capacities 1, 2, 4, 7 assume arbitrary reversible mixers. They price whole operators in a known frame.')))
+}
+const renderers=[first,prices,tape,reuse,patches,sector,mix]
+function show(){
+ $('folio').textContent='0'+(s.tab+1)+' / 07'
+ $('nav').innerHTML=tabs.map((a,i)=>btn('tab',i,(i+1)+' · '+a)).join('')
+ $('page').innerHTML=renderers[s.tab]()
+}
+document.onclick=e=>{let a=e.target.closest('button');if(!a)return;let k=a.dataset.k,v=+a.dataset.v;s[k]=v;show();if(k!='tab')document.querySelector('button[data-k="'+k+'"][data-v="'+v+'"]')?.focus({preventScroll:true})}
+document.onchange=e=>{if(e.target.id){s[e.target.id]=+e.target.value;show();$(e.target.id)?.focus({preventScroll:true})}}
+document.onkeydown=e=>{if(/^[1-7]$/.test(e.key)){s.tab=+e.key-1;show()}}
+show()
+</script></html>

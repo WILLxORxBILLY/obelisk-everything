@@ -1,0 +1,102 @@
+29 pinned sources and results match.
+All four joint-acquisition finite scripts match their published answers.
+joint n 4 flux spaces 67 panel costs [7, 6, 7, 9, 11] replicas [5, 3, 3, 5] decision 22 promised 11
+joint n 6 flux spaces 2825 panel costs [29, 21, 17, 16, 17, 19, 21] replicas [5, 5, 5, 5] decision 36 promised 15
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+6 prefix leaves 8 joint optimum 3 [[15, 43], [15, 39], [18, 58]]
+8 prefix leaves 8 joint optimum 4 [[255, 50], [255, 49], [255, 162], [113, 58]]
+Per-call kernels by total nullity (first two) {0: 1, 1: 42, 2: 337, 3: 643, 4: 228, 5: 18} words [15605, 15605] codes [[11, 7, 10], [11, 7, 13]]
+6EHonest 1880 624 309 [53, 58, 18, 18] [15, 0]
+6ECopy 1880 624 309 [52, 58, 18, 18] [0, 0]
+6ESwap 1880 624 309 [53, 58, 22, 18] [0, 0]
+6EAlias 1880 624 309 [54, 58, 16, 16] [0, 0]
+6ESkip 1864 608 309 [52, 58, 18, 18] [0, 0]
+6EEarlyUndo 1880 624 309 [0, 0, 0, 0] [0, 0]
+6EReplay 1976 720 309 [53, 58, 18, 18] [15, 0]
+6EDrift 1880 624 309 [53, 58, 18, 18] [15, 0]
+6ERelocated 1880 624 309 [53, 58, 18, 18] [15, 0]
+6ESplice 1880 624 309 [53, 58, 18, 16] [15, 0]
+6UHonest 1880 624 309 [53, 58, 29, 29] [0, 15]
+6UCopy 1880 624 309 [59, 58, 29, 29] [0, 0]
+6USwap 1880 624 309 [53, 58, 22, 29] [0, 0]
+6UAlias 1880 624 309 [54, 58, 16, 16] [0, 0]
+6USkip 1864 608 309 [59, 58, 29, 29] [0, 0]
+6UEarlyUndo 1880 624 309 [0, 0, 0, 0] [0, 0]
+6UReplay 1976 720 309 [53, 58, 29, 29] [0, 15]
+6UDrift 1880 624 309 [53, 58, 29, 29] [0, 15]
+6URelocated 1880 624 309 [53, 58, 29, 29] [0, 15]
+6USplice 1880 624 309 [53, 58, 29, 16] [0, 15]
+8EHonest 3538 1152 577 [218, 229, 211, 80, 80] [255, 0]
+8ECopy 3538 1152 577 [218, 228, 210, 80, 80] [0, 0]
+8UHonest 3538 1152 577 [218, 229, 211, 92, 92] [0, 255]
+8UCopy 3538 1152 577 [218, 235, 221, 92, 92] [0, 0]
+'Bind.changed' does not depend on any axioms
+'Bind.accumulate' does not depend on any axioms
+'Bind.triple' does not depend on any axioms
+'Bind.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bind.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bind.unmixed' depends on axioms: [Quot.sound]
+'Patch.localPass' depends on axioms: [propext, Quot.sound]
+'Patch.globalFail' depends on axioms: [propext, Quot.sound]
+'Patch.sign' depends on axioms: [propext, Quot.sound]
+'Patch.miss' depends on axioms: [propext, Quot.sound]
+Coupled (first weight on frames, repeat weight on splits) row counts [((0, 0), 1), ((8, 0), 45), ((8, 8), 45), ((16, 0), 95), ((16, 8), 225), ((24, 0), 15), ((24, 12), 15)]
+Verdict verified, C only fixed 4 / adaptive 3. Repeat discrepancy fixed 2 / adaptive 2.
+Joint evidence, 5 first calls with 3 fixed or 1 adaptive repeated call, all 52 candidates checked.
+Full diagnosis fixed 7 versus adaptive 6. Difference-free kernel counts [552, 25920, 54720, 0]
+Switching spurious product between chains, seven calls sharp. The last second bit is always one on spurious chains.
+'Split.projection' does not depend on any axioms
+'Split.two' depends on axioms: [propext, Quot.sound]
+'Split.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.no_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.reject' depends on axioms: [propext, Quot.sound]
+'Joint.rejectFixed' depends on axioms: [propext, Quot.sound]
+'Joint.labels' depends on axioms: [propext, Quot.sound]
+'Joint.labelsFixed' depends on axioms: [propext, Quot.sound]
+'Joint.stableLabels' depends on axioms: [propext, Quot.sound]
+'Joint.silentFour' depends on axioms: [propext, Quot.sound]
+'Joint.finalOne' depends on axioms: [propext, Quot.sound]
+'Joint.finalZero' depends on axioms: [propext, Quot.sound]
+'Slice.ext' depends on axioms: [propext, Quot.sound]
+'Slice.diagonal_map' depends on axioms: [propext, Quot.sound]
+'Slice.support' depends on axioms: [propext, Quot.sound]
+'Slice.symmetricPre' does not depend on any axioms
+'Slice.right_slice' depends on axioms: [propext, Quot.sound]
+'Slice.forced_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EchoBits.third' does not depend on any axioms
+'EchoBits.moved' does not depend on any axioms
+'EchoBits.drift' does not depend on any axioms
+Exact resident-coordinate pair panels {4: [1, 6, [(0, 1)]], 5: [2, 15, [(0, 1), (2, 3)]], 6: [4, 240, [(0, 1), (0, 2), (1, 2), (3, 4)]], 7: [6, 490, [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5)]]}
+Input-dependent three-lane substitution checked on 4096 inputs.
+E Genuine [0, 0, 50, 30, 0, 0] True 1038 450 403 140
+E Orth [0, 0, 49, 29, 0, 0] False 1038 450 415 140
+E Edge [0, 12, 50, 18, 0, 0] False 1038 450 415 140
+E Drift [0, 0, 50, 30, 0, 0] True 1038 450 407 140
+E Clone [0, 0, 50, 30, 0, 0] True 1038 450 439 140
+E Shadow [0, 0, 50, 30, 0, 0] True 1110 450 511 176
+E Skip [50, 30, 13, 33, 1, 1] False 966 378 403 140
+U Genuine [0, 0, 50, 30, 12, 12] True 1038 450 403 140
+U Orth [0, 0, 49, 29, 12, 12] False 1038 450 415 140
+U Edge [12, 0, 62, 30, 0, 0] False 1038 450 415 140
+U Drift [0, 0, 50, 30, 0, 0] True 1038 450 407 140
+U Clone [0, 0, 50, 30, 12, 12] True 1038 450 439 140
+U Shadow [0, 0, 50, 30, 12, 12] True 1110 450 511 176
+U Skip [50, 30, 13, 33, 1, 1] False 966 378 403 140
+All idempotence checks on the U drifting slices passed. Calibrated diagonal fails.
+Rank-six native echo and reuse verified, 14 control judgments and 14 reversals.
+'Selector.offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.threeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.threeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.negative' does not depend on any axioms
+'Selector.fromOneComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three-axis Boolean read, exact channels and program Grams verified. 72 examples, 104 lower-bound grid rows.
+Exact three-axis leakage [((1, 1, 1), '1/6'), ((1, 2), '2/9')]
+Contraction 3,12. False weights and frame zeros Counter({0: 32, 16: 12, 24: 8}) 360 separating readers. All 128 patch words.
+Signature families by rows and number of coordinates [[1], [3, 3], [7, 21, 26, 6], [15, 105, 400, 803, 782, 340, 34]]
+Offline Chromium 156.0.8078.79 all seven panels, 5 active tapes, full inverse, six widths, seven plates verified.
+Observer 40 verified.

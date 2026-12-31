@@ -1,3 +1,7 @@
+# Did the write return to its source?
+
+[40 · The return path](REPORT-40.md) · [Interactive atlas](resident/index.html) · [Seven plates](resident/evidence/plates.pdf) · [Proof map](resident/ATLAS.md) · [Releases](releases/README.md)
+
 # Can a turn ground its own source?
 
 [39 · Joint realization and recurring service](REPORT-39.md) · [Interactive atlas](ground/index.html) · [Seven plates](ground/evidence/plates.pdf) · [All words and foundations](ground/ATLAS.md) · [Releases](releases/README.md)
