@@ -1,0 +1,35 @@
+# What four exterior records can transmit
+
+[Wang v1](https://arxiv.org/abs/2612.36661v1) Theorem 3, §§10.3–10.4, pp. 58–60 gives a sharper input than an inequality on sector counts. In the specified joined two-layer disk with empty external tags, trace out the collars and cores. The matrix-unit identity just before (98) kills each off-diagonal disk term and replaces each diagonal term with the same density matrix $ρ_q$ for its total q. The four $ρ_q$ have mutually orthogonal supports. This statement depends on the disk code, the chosen cuts and checks. It does not follow from equality of spectra. The sixteen labels in (94) count one end of neutral pairs, distinct from the number of simple boundary DHR objects.
+
+## E1. Exact statistical equivalence, including side information
+
+For k sectors the channel on the permitted input space is
+$$T(X)=\sum_{q=1}^k \operatorname{Tr}(P_q X)ρ_q,$$
+where the projections sum to identity and include the identity on the cores. This follows by linearity on matrix units. It factors as measuring q followed by fixed preparation. Conversely the support projections of $ρ_q$ read q perfectly, with any unused complement assigned arbitrarily. Thus the exterior and the measured classical register simulate each other exactly by channels. The two simulations still work on tensoring with any identity channel because the equalities are linear on all matrix units. They do not undo the measurement.
+
+For any label s with prior π and sector probabilities p(q|s), every exterior measurement can be implemented by a stochastic response to q. Conversely every such response can be implemented on the exterior. In particular
+$$P_{\rm guess}=\sum_q \max_s π_s p(q|s),\qquad
+χ=I(S;Q)\le \log_2 k.$$
+Choose a maximizing answer in each term for the first formula. For the second, orthogonal supports make the entropy of a mixture equal to the mixing entropy plus the mean sector entropy, by listing its eigenvalues. Subtract the mean conditional entropy. The sector terms cancel. A perfect read of a prescribed function of s exists iff no q of positive probability is shared by two labels requiring different answers. This is F15 with a stochastic observation, using support for zero-error service. If future duties depend only on the label, replace each required answer by its F22 continuation class and the proof is unchanged.
+
+For N labels the success is at most the sum of the largest min(k,N) prior masses, because a deterministic decision uses at most k names. For N = 16 uniform and k = 4 it is at most **1/4**, and the Holevo information is at most **two bits**. Both bounds are attained by grouping four labels in each sector if arbitrary preparations in the model are allowed. Wang supplies four distinguishable preparations. Assigning duplicate names does not furnish sixteen independent physical endpoints.
+
+## E2. Sharp tolerance and coherent loss
+
+Suppose each output differs from its reference mixture by at most ε in half trace norm, or assume this on prior average. The success bound increases by at most ε, capped at one. For a fixed measurement each correct effect lies between zero and identity, so its change is bounded by trace distance. Optimize last. The bound is sharp over sector models when N = kr. Use k orthogonal blocks of r classical bins, reference uniform on the appropriate block for each label. For label (q,i), move ε mass from the other r−1 bins in its block to bin i, evenly. For $0\le ε\le 1-1/r$ this is feasible, costs exactly ε and gives success $1/r+ε$. For r=1 no change is needed. This perturbation is permitted to leave the reference family. The equality example concerns the model class, without a locality claim for Wang's Hamiltonian.
+
+For a coherent task take an arbitrary channel from dimension D into the permitted input space and an arbitrary decoder from the exterior back to dimension D. Exclude other communication and prior shared entanglement. The composite has the form
+$$C(X)=\sum_q \operatorname{Tr}(M_q X) τ_q$$
+for a POVM M and density matrices τ. For a maximally entangled unit vector Φ the entanglement fidelity is
+$$F_e=\langle Φ|(\mathrm{id}\otimes C)(|Φ\rangle\langle Φ|)|Φ\rangle
+=D^{-2}\sum_q \operatorname{Tr}(M_q τ_q)\le\frac{\min(k,D)}{D^2}.$$
+Indeed the output is $D^{-1}\sum M_q^T\otimes τ_q$. Each trace product is at most one and at most the trace of its effect. Testing Φ gives
+$$\tfrac12\|C-\mathrm{id}\|_\diamond\ge 1-\min(k,D)/D^2.$$
+The diamond norm here maximizes the trace norm with a spectator, allowing any input operator of unit trace norm. Preprocessing and postprocessing by channels are contractions by the operator-norm contraction of their unital completely positive adjoints at every matrix level. Thus an ε perturbation in half diamond distance weakens this lower bound by at most ε. Small error only on the label ensemble in E1 does not certify that premise.
+
+**Sharpness for k dividing D.** Identify the input with a k-level register times an r-level register, D=kr. Measure the first in its standard basis, send q, prepare its basis state and the maximally mixed r-level state. This channel is the average of the k phase powers on the first factor and the $r^2$ shift and phase products on the second. On matrix units averaging phases kills off-diagonals and averaging shifts on the second gives the uniform diagonal. The identity occurs with weight $1/(kr^2)=k/D^2$. Half the diamond distance is at most one minus that weight by convexity and the channel norm bound. This attains the lower bound. For k ≥ D use D letters and dephase. The result at D=16, k=4 is **63/64**. This is an optimal communication task through the abstract exterior channel, allowing a sender to prepare its sector inputs. It does not assert an available coherent sixteen-label code in Wang.
+
+## E3. Exactly which surface order parameters fit?
+
+Combine S4 with E1. At genus j the full response table has exactly $2^{d_j}$ different values across the selected laws. A single freely assigned k-sector exterior can retain the entire table for perfect later queries iff $2^{d_j}\le k$. Necessity follows from disjoint supports, sufficiency by assigning distinct sectors. For t independent uses replace k by $k^t$, even allowing joint encodings and joint output measurements, since the product channel still factors through a classical tuple. Hence the exact minimum is $\lceil d_j/\log_2 k\rceil$ for k ≥ 2. For fixed preparations this counting criterion must be replaced by the actual support test in E1. Uniform laws and free preparations give optimum full-table guessing probability $\min(1,k^t/2^{d_j})$ by the same decision argument. This prices the **retention** of an acquired table. Its **acquisition** cost through genus j is the truncated sum in S4. It is possible to have two bits of retention and arbitrarily high replica cost by moving two generators to the same late threshold. These are consecutive finite tasks with a stipulated interface, without identifying the two underlying lattices.

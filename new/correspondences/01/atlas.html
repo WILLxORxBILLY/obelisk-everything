@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which measurements suffice? · Obelisk 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2eb;color:#132f38;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:3vw 22px}header{border-top:4px solid;padding-top:12px;letter-spacing:.15em;font:600 12px monospace}
+h1,h2{font:normal clamp(32px,5vw,58px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:22px 0}h2{font-size:28px;margin:10px 0}
+p{max-width:84ch;margin:12px 0}nav,.panel{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+button,select{font:600 14px system-ui;border:1px solid #abc2ba;background:white;color:inherit;cursor:pointer;padding:10px;border-radius:4px}
+button[aria-pressed=true]{background:#125c5b;color:white;border-color:#125c5b}button:hover{outline:2px solid #e79c6a}
+aside{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+section{padding:14px 0;border-top:1px solid #b7c5bf}svg{width:100%;display:block;min-width:575px}
+figure{overflow:auto;margin:14px 0;border:1px solid #c4d6cd;border-radius:6px}
+output{font-weight:600;color:#105e5b;display:block}a{color:#125c5b}details{margin:20px 0}summary{cursor:pointer;font-weight:600}
+small{font:13px monospace;color:#515d61}footer{border-top:1px solid #b1c8bf;padding:14px 0}
+</style><main>
+<header>OBELISK &nbsp; / &nbsp; CORRESPONDENCES &nbsp; · &nbsp; 01</header>
+<h1>Which measurements suffice?</h1>
+<p>Three finite experiments on what survives a restricted read. Change the law or the permitted questions to see which distinctions remain.</p>
+<nav><button onclick="showLab(0)">01 &nbsp; Flat surfaces</button><button onclick="showLab(1)">02 &nbsp; Boundary signs</button><button onclick="showLab(2)">03 &nbsp; Matching weights</button></nav>
+<section id="surface"><h2>One symmetry, many detection thresholds</h2>
+<p>Each block contributes one unknown sign. Choose up to six blocks, then set a genus ceiling. A flat surface can test a product of selected signs when their block genera sum to at most that ceiling.</p>
+<aside><div>Block genera &nbsp; <select id="blocks" onchange="surfacePlot()"><option>1 2 2 4 5</option><option>1 2</option><option>3 3 3 3</option><option>1 2 3 4 5 6</option><option>1 1 1</option></select></div>
+<label>Genus ≤ <b id="gval"></b> <input type="range" min="0" max="6" value="2" id="genus" oninput="surfacePlot()"></label></aside>
+<figure></figure><output></output><details open><summary>How the price is obtained</summary><p>For the block construction in S4, rank is additive on the chosen generators. Learn the cheap independent signs first. Every decision tree needs a spanning set along every leaf. One connected tricolored contraction of genus g costs 2g + 1 replicas. The price counts separate exact answers.</p></details></section>
+<section id="boundary" hidden><h2>A single sign may need sixteen states</h2>
+<p>Toggle square-free monomials of the associator exponent over four binary labels. Read a minus sign at x when q(x) is one. Equal colors in the lower strip indicate equal futures after every possible continuation.</p>
+<div class="panel" id="terms"></div>
+<button onclick="model(0)">Zero</button> <button onclick="model(7)">Triple only</button> <button onclick="model(15)">Two planes</button>
+<figure></figure><output></output><details open><summary>Why count futures?</summary><p>Group labels by translations that preserve q. A reusable deterministic detector needs one state per coset, and adding a label permutes those cosets. For the supported product test the entire chosen subspace must be positive. The largest eligible dimension here is found by exhaustive enumeration.</p></details></section>
+<section id="matching" hidden><h2>Every cubic passes. Does the whole table?</h2>
+<p>Weights are permutation signs times powers of two. Each square shows a pair of disjoint swaps. Blue denotes exact cancellation, orange a failure. Select any swap to count simultaneous failures at the identity matching.</p>
+<aside><select id="family" onchange="matchingPlot()"><option>Mixed square</option><option>First two rows</option><option>Edge product</option></select>
+<select id="order" onchange="matchingPlot()"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></aside>
+<div id="swaps" class="panel"></div><figure></figure><output></output>
+<details open><summary>What the colors certify</summary><p>The exponent is respectively the square of the sum of iσ(i), the indicator that rows 1 and 2 use columns 1 and 2, or the sum of iσ(i). All triple equations hold identically. Each failed complementary swap adds two to the smooth Hessian rank, giving one more unit of border size lower bound. This is a signed weighted polynomial.</p></details></section>
+<footer><aside><small>EXACT FINITE MODELS &nbsp; · &nbsp; PROOFS IN S4 / B1–B3 / M1–M4</small><button onclick="savePlate()">Download current SVG</button></aside></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),labs=[...document.querySelectorAll("section")], ink="#133744",green="#0a7772",pale="#d6eae5",rust="#c04920",stone="#627482";
+let active=0;
+function showLab(i){active=i;labs.forEach((s,j)=>s.hidden=j!==i);[...document.querySelectorAll("nav button")].forEach((b,j)=>b.setAttribute("aria-pressed",j===i))}
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const text=(x,y,s,size=16,c=ink,a="start",serif=false)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="${serif?'Georgia,serif':'Arial,sans-serif'}" fill="${c}" font-size="${size}">${s}</text>`;
+const box=(x,y,w,h,c,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"></rect>`;
+function plate(i,title,draw,foot,answer){
+ labs[i].querySelector('figure').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 438" role="img" aria-label="${title}"><title>${title}</title>`+box(0,0,900,438,"#fffefa",0)+text(30,34,'OBELISK    /    01.0'+(i+1),14,green)+text(870,34,['SURFACE  ·  S4','BOUNDARY  ·  B2','MATCHING  ·  M1'][i],14,stone,'end')+text(30,78,title,32,ink,'start',true)+draw+box(30,384,840,1,pale)+text(30,415,foot,16,stone)+'</svg>';
+ labs[i].querySelector('output').textContent=answer
+}
+function stat(x,y,num,label){return text(x,y,num,36,ink,'start',true)+text(x,y+25,label,15,stone)}
+function surfacePlot(){
+ let arr=$('blocks').value.split(" ").map(Number),g=+$("genus").value,d=arr.filter(a=>a<=g).length,m=arr.length,cost=arr.reduce((v,a)=>v+2*a+1,0),draw="";
+ $("gval").textContent=g;
+ for(let j=0;j<=6;j++){
+ let h=arr.filter(a=>a<=j).length,x=54+j*74;
+ draw+=box(x,145,48,180,"#edf2ef")+box(x,325-30*h,48,h*30,j<=g?green:"#98b6b2")+text(x+24,315-30*h,h,16,ink,"middle")+text(x+24,351,j,16,j===g?rust:stone,'middle')}
+ draw+=text(54,112,"Independent signs visible by genus",16,stone)+stat(628,151,d+" / "+m,"independent signs")+stat(628,236,2**(m-d),"compatible laws")+stat(628,321,cost,"replicas for full recovery")
+ plate(0,"Detection profile at genus "+g,draw,"Block genera   ·   "+arr.join("   /   ")+"        Independent readings cost 2g + 1 replicas each.",(m-d)+" unresolved bits with a uniform prior. Full recovery first occurs at genus "+Math.max(...arr)+".")
+}
+const pop=x=>x.toString(2).split('1').length-1, labels=seq(16), terms=labels.slice(1,-1).sort((a,b)=>pop(a)-pop(b));
+let chosen=[3,12];
+function model(t){chosen=t===15?[3,12]:t?[t]:[];boundaryPlot()}
+function toggle(t){chosen=chosen.includes(t)?chosen.filter(x=>x!==t):chosen.concat(t);boundaryPlot()}
+const binary=x=>x.toString(2).padStart(4,"0").split("").reverse().join("");
+function boundaryPlot(){
+ $('terms').innerHTML=terms.map(t=>`<button aria-pressed="${chosen.includes(t)}" onclick="toggle(${t})">${seq(4).filter(i=>t>>i&1).map(i=>"x"+"₁₂₃₄"[i]).join("")}</button>`).join("");
+ let q=labels.map(x=>chosen.filter(t=>(x&t)===t).length%2),future=labels.map(x=>labels.map(y=>q[x^y]).join("")),f=[...new Set(future)],spaces=[[0]];
+ for(let v=1;v<16;v++)for(let a of spaces.slice())if(!a.includes(v)&&a.every(x=>!q[x^v]))spaces.push(a.concat(a.map(x=>x^v)));
+ let dim=Math.log2(Math.max(...spaces.map(a=>a.length))),draw=text(32,121,"Input labels and observed signs",16,stone)+text(32,231,"Continuation classes",16,stone);
+ labels.forEach(x=>{let i=f.indexOf(future[x]),l=32+52.6*x;draw+=text(l+23,149,binary(x),14,stone,'middle')+box(l,159,46,39,q[x]?rust:pale)+text(l+23,185,q[x]?"−":"+",23,q[x]?"white":ink,"middle")+box(l,247,46,34,"hsl("+((i*137+175)%360)+",42%,80%)")+text(l+23,270,i,17,ink,"middle")})
+ draw+=stat(32,333,f.length,"reversible states")+stat(326,333,16/f.length,"translation periods")+stat(605,333,dim,"largest positive dimension");
+ plate(1,"A sign and its reusable memory",draw,"Coordinates run from x₁ on the left to x₄ on the right.   Orange means a negative diagonal overlap.",q.reduce((a,b)=>a+b)+" negative signs. "+Math.log2(f.length)+" bits of exact reusable memory.")
+}
+let index=1;
+function matchingPlot(){
+ let n=+$("order").value, fam=$("family").selectedIndex,pairs=seq(n).flatMap(i=>seq(n).filter(j=>j>i).map(j=>[i,j]));
+ if(index>=pairs.length)index=1;
+ let s=pairs[index],candidates=pairs.filter(p=>p.every(i=>!s.includes(i)));
+ const name=a=>"(" +a.map(i=>i+1).join("")+")",swap=(p,[i,j])=>{p=p.slice();[p[i],p[j]]=[p[j],p[i]];return p};
+ const val=p=>{let l=p.reduce((v,j,i)=>v+(i+1)*(j+1),0);return [l*l,+(p[0]<2&&p[1]<2),l][fam]};
+ let e=seq(n),a=swap(e,s),mix=candidates.map(t=>val(e)+val(swap(a,t))-val(a)-val(swap(e,t))),b=mix.filter(Boolean).length;
+ $('swaps').innerHTML=pairs.map((p,i)=>`<button aria-pressed="${i===index}" onclick="index=${i};matchingPlot()">${name(p)}</button>`).join("");
+ let draw=text(30,118,"Complementary swap   /   mixed exponent",16,stone);
+ candidates.forEach((t,i)=>{let x=30+i%5*113,y=139+Math.floor(i/5)*76;draw+=box(x,y,105,67,mix[i]?rust:green)+text(x+53,y+24,name(t),16,"white","middle")+text(x+53,y+52,mix[i],21,"white","middle")})
+ draw+=stat(641,151,b+" / "+mix.length,"square failures")+stat(641,236,2*(n+b),"Hessian rank")+stat(641,321,"≥ "+(n+b),"border size");
+ plate(2,"Order "+n+"   ·   "+$("family").value+"   ·   swap "+name(s),draw,"Each nonzero mixed exponent contributes two to rank.   All three-row equations pass.",b?"The displayed failures exclude even a limiting size-"+n+" determinant.":"No square defect at this point. Other base points and swaps may still fail.")
+}
+function savePlate(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([labs[active].querySelector("svg").outerHTML],{type:"image/svg+xml"}));a.download=labs[active].id+".svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+surfacePlot();boundaryPlot();matchingPlot();showLab(0)
+</script></html>
