@@ -54,9 +54,9 @@ def checks():
         return integral(D*U)-delta,integral(E*U)-delta-(1+v).sqrt()
     intervals=500
     out=[point(cap*i/intervals) for i in range(intervals+1)]
-    for gap in [min(z[j] for z in out) for j in range(2)]:
+    for gap in (g for pair in out for g in pair):
         assert gap-2000*(cap/intervals)**2/4>arb('0.00003')
-    assert min(point(z3,True))>arb('0.00003')
+    assert all(g>arb('0.00003') for g in point(z3,True))
     assert z3<arb('.12')
     t=arb('.289')
     assert 4*t*t*(3+arb('.636')+arb('.11')*t*t)>(1+t*t)**2

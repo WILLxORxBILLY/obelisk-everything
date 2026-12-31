@@ -1,0 +1,66 @@
+<header><nav><b>OBELISK &nbsp; / &nbsp; 12</b><a href="#price">Five savings</a><a href="#device">Run a word</a><a href="#path">Path theorem</a><a href="#wave">Fourier test</a><a id="export" download="report12.json">Save data</a></nav></header>
+<main>
+<section id="price">
+<small>12.1 &nbsp; / &nbsp; Exact dimension</small>
+<h1>Where does the fifth saving end?</h1>
+<p>Load one hidden case and one bit. Every finite sequence of commands is legal. A single terminal measurement answers for every case. Squared bias p = (1 − 2e)² specifies the worst allowed error e.</p>
+<div class="flex"><button id="n11">11 cases</button><button id="n12">12 cases</button></div>
+<div class="hero">
+<div><small>Squared bias</small><strong id="pv"></strong><span id="error"></span></div>
+<div><small>Quantum</small><strong id="dim"></strong><span id="saving"></span></div>
+<div><small>Classical</small><strong id="class"></strong><span>Every positive advantage</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>Minimum charged dimension</h3><div id="steps"></div>
+<label>Squared bias<input id="p" type="range" min="5000" max="10000"></label>
+<div class="flex" id="marks"></div><p>Filled dots include equality. The low-bias price stays at 12 through p = 1/2.</p>
+</article>
+<article class="card"><h3>Contact at a scale of 10⁻³²</h3><div id="zoom"></div>
+<div class="flex"><button id="lo">Below</button><button id="at">At equality</button><button id="hi">Above</button></div>
+<div id="box" class="note" aria-live="polite"></div><p>The shaded interval brackets the algebraic contact. Its center marks equality schematically. The two endpoints use exact decimal strings.</p>
+</article></div></section>
+<section id="device">
+<small>12.2 &nbsp; / &nbsp; The attaining device</small>
+<h2>One readout, every word</h2>
+<p id="status"></p>
+<div class="duo">
+<article class="card"><h3>Relative sign of the loaded edge</h3><div id="chain"></div>
+<label>Hidden case<select id="edge"></select></label>
+<label>Initial bit<select id="bit"><option>0</option><option>1</option></select></label>
+<div class="flex" id="calls"></div><button id="reset">Clear word</button> <span id="count" class="fine"></span>
+<div id="answer" class="note" aria-live="polite"></div>
+</article>
+<article class="card"><h3>Common rectangular block K</h3><div id="matrix"></div>
+<p>Teal entries are positive and rust entries negative. The gold border locates the occupied block. The observable uses K and its transpose in the off-diagonal blocks.</p><details><summary>Amplitudes used for this word</summary><pre id="amplitudes"></pre></details>
+</article></div></section>
+<section id="path">
+<small>12.3 &nbsp; / &nbsp; Extremal geometry</small>
+<h2>Why a path wins at minimum edge count</h2>
+<p>To save k dimensions with degree r, the smallest possible case count is (r − 1)k + 1. At the best feasible bias for this count, every hub saves one dimension and the hubs form a single path.</p>
+<div class="duo">
+<article class="card"><h3>The forced internal shape</h3>
+<label>Saving k<input id="k" type="range" min="2" max="25" value="14"><output id="kv"></output></label>
+<label>Hub degree r<select id="r"></select></label>
+<div id="shape"></div><div id="charge" class="note"></div>
+<p>Each dot denotes a hub. Private leaves are suppressed here. The semidefinite test uses slots for computing a witness. The physical cost restores every removed dimension.</p>
+</article>
+<article class="card"><h3>Which branch obstruction applies?</h3>
+<label>Forbidden shape<select id="fork"><option>Long fork</option><option>Two branches</option><option>Two long arms</option><option>Short fork</option><option>Degree three</option></select></label>
+<label id="dis">Link distance<input type="range" min="1" max="9" value="4" id="distance"><output id="dist"></output></label>
+<div id="branch"></div><div class="note hot" id="reason"></div><p>The dual matrices exclude a common read. A larger tree containing the forbidden shape inherits the obstruction by restriction to the witnessing lines.</p>
+</article></div></section>
+<section id="wave">
+<small>12.4 &nbsp; / &nbsp; A uniform construction</small>
+<h2>Two tests on the same Fourier reflection</h2>
+<p>The adjacent block must carry the internal link. The block at the same site must also supply the private leaf. The values below are numerical checks of the explicit construction at ten degrees, using 8,192 angles per degree.</p>
+<div class="duo">
+<article class="card"><h3>Attained offset for paths of any length</h3><div id="curve"></div>
+<label>Degree<select id="rr"></select></label>
+<div id="selectwave" class="note"></div>
+<p>The offset is v = 1/(1 − p) − (r − 1). Segment lines guide the eye. This guaranteed value can lie below a finite path’s optimal threshold.</p>
+</article>
+<article class="card"><h3>Squared norms against demands</h3>
+<div id="bars"></div><div class="note" id="gap"></div><p>The proof checks two positive margins using rational coefficients, trigonometric moments and interval derivative bounds. No physical register stores the Fourier variable.</p></article>
+</div></section>
+<footer>Integration 12 · Unrestricted words, independent rows, no external flags. Numerical displays are rounded. Interval proofs, rational duals, code and formal controls are in the replay bundle.</footer>
+</main><script>const data=__PAYLOAD__;</script><script>__SCRIPT__</script></body></html>

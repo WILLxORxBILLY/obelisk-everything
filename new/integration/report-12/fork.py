@@ -65,6 +65,7 @@ def check(name):
     X=np.array([[arb(y)/10**10 for y in row] for row in json.loads(Path('certificates/'+name+'.json').read_text())])
     # u is replaced by its affine tangent, a global lower bound since u(t)=sqrt(c+.11 t^2).
     step=288//(len(X)-1)
+    assert step*(len(X)-1)==288 and len(X)>=6
     degree=8
     J=arb_mat([[math.comb(degree,j)*arb(i)**j*arb(degree-i)**(degree-j)/degree**degree for j in range(degree+1)] for i in range(degree+1)]).inv()
     done=0

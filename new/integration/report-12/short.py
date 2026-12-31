@@ -65,7 +65,7 @@ def run(m,width=4):
             segment((start+end)/2,end,idx,depth+1)
             return
         count+=1
-    assert ts[-1]>=289
+    assert ts[-1]>=289 and all(x<y for x,y in zip(ts,ts[1:]))
     for i in range(len(ts)-1):
         j=min(len(ts)-width,max(0,i+1-width//2))
         segment(arb(0 if i==0 else ts[i]),arb(ts[i+1]),range(j,j+width))

@@ -143,3 +143,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## Exact steps and the high-precision limit
 
 [Report 11](../report-11/README.md) continues from c0710437. The [four-center path](../report-11/01-path.md) fixes the nine-case jump from 14 to 15 with Galois group S20. [Polynomial signs](../report-11/02-staircase.md) give the dimension for every input. [Four savings](../report-11/03-use.md) reduce to an order-ten test. For [any fixed saving](../report-11/04-bands.md) the test size can be bounded independently of the case count. [Bank projections](../report-11/05-limit.md) determine the second-order precision law and admit a converse construction using only the original charged readout. All statements retain the full-row-rank toggle request and all-word terminal-only contract of 09.
+
+## Extremal geometry of the quantum toggle
+
+[Report 12](../report-12/README.md) continues from 7e3da905. [Simultaneous relations](../report-12/01-cones.md) give the exact [fifth steps](../report-12/02-five.md) and a single semidefinite test at minimum case count for every saving. [Uniform path construction](../report-12/03-path.md) and [strict matrix certificates](../report-12/04-certificates.md) force the optimal reduced geometry there. [Residue bounds](../report-12/05-all.md) confine the remaining continuous choices to exceptional vertices. All restored dimensions count. The general residue test retains topology and relation choices.

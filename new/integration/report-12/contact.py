@@ -17,7 +17,7 @@ def jac(x):
         columns.append([(8*y.imag-w.imag)/6 for y,w in zip(t,s)])
     return arb_mat(columns).transpose()
 def col(v):return arb_mat([[i] for i in v])
-def inf(A):return max(sum(abs(x) for x in row) for row in A.tolist())
+def inf_below(A,bound):return all(sum(abs(x) for x in row)<bound for row in A.tolist())
 def box(t,d=32):
     k=int((t*10**d).floor().unique_fmpz())
     assert k<t*10**d<k+1
@@ -39,16 +39,15 @@ def run():
     Y=jac(x).inv().mid()
     Id=arb_mat(np.eye(length,dtype=int).tolist())
     z=np.array([u+arb(0,arb(10)**-55) for u in x])
-    drift=inf(Y*col(evaluate(x,np)))
-    lip=inf(Id-Y*jac(z))
-    assert drift<arb(10)**-68 and lip<arb(10)**-46
+    assert inf_below(Y*col(evaluate(x,np)),arb(10)**-68)
+    assert inf_below(Id-Y*jac(z),arb(10)**-46)
     P,M,B,W,C,A=evaluate(z,np,True)
     assert all(t>arb('0.15') for t in z[:n])
     for H in (P,B,A):
         for j in range(1,len(H)+1):
             assert arb_mat(H[:j,:j].tolist()).det()>arb('0.000001')
-    assert min((np.array(R)@A@np.array(R).T).diagonal())>arb('0.7')
-    assert min((np.array(T)@B@np.array(T).T).diagonal())>arb('0.7')
+    assert all(t>arb('0.7') for t in (np.array(R)@A@np.array(R).T).diagonal())
+    assert all(t>arb('0.7') for t in (np.array(T)@B@np.array(T).T).diagonal())
     cert=dict(variables=length,decimalScale=76,radiusPower=-55,driftBelowPower=-68,
               lipschitzBelowPower=-46,minorFloor='1/1000000',bias=box(z[0]),p=box(z[0]**2),
               v=box(1/(1-z[0]**2)-2),price=[price_box(t) for t in [arb(1),*z[1:n]]])
