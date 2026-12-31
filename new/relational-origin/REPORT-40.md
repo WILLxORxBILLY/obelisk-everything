@@ -84,7 +84,7 @@ The new tree edge removes the only edge from a one-bit cotree component. The rel
 $$0^{n-3}100\quad\longleftrightarrow\quad0^{n-3}101.$$
 Therefore **$\xi(G_n)=1$ for every $n\ge3$**. This is a uniform recursive decomposition into smaller signed chains. It does not extrapolate from enumerated trees.
 
-**Fixed repair address.** Carry out the pair construction of `3. Insert the last edge $(4,5)$ immediately after arm 2 at vertex 4. That arm always exists as the tree descent of 4. This splits the current orbit into two. Exchange the successors for arrivals from 2 and 5 at 4. The local order at 4 now has a singleton 5 and a cycle on all other arms. All other rotations remain intact. The service period is $2m$. An excess cycle counts the second part of this one local permutation, with no extra dynamic bit required *once the table and incoming arm are supplied*.
+**Fixed repair address.** Carry out the pair construction of Section 3. Insert the last edge $(4,5)$ immediately after arm 2 at vertex 4. That arm always exists as the tree descent of 4. This splits the current orbit into two. Exchange the successors for arrivals from 2 and 5 at 4. The local order at 4 now has a singleton 5 and a cycle on all other arms. All other rotations remain intact. The service period is $2m$. An excess cycle counts the second part of this one local permutation, with no extra dynamic bit required *once the table and incoming arm are supplied*.
 
 | Links | Vertices | Edges | Paired cotree groups | Service lengths before | After |
 |---:|---:|---:|---:|---:|---:|

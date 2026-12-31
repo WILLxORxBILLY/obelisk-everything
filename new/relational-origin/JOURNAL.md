@@ -234,3 +234,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 40 · From the tree to every signed chain
 
 [Report 40](REPORT-40.md) gives the flow lower bound and adjacent-pair construction in the incoming-arm model. Choosing the first downward move leaves smaller copies in the cotree. Changing the parent at each word of the form 0* 11+ 01 leaves only 4–5 odd. The swap at 4 exchanges destinations for arrivals from 2 and 5. The signed calibration issue persists even with arbitrary local splits. [Lean](evidence/top-Cotree.txt) · [Finite graphs](evidence/top-general.txt) · [Construction](evidence/top-tours.txt).
+
+## 41 · Service to a bound site
+
+[Report 41](REPORT-41.md) couples the 63 tree edges to live recipients. From every dart, service to site 1 alone forces a single orbit by the bridge test. [Native replay](evidence/top-native.txt) returns every live slot on the repaired lap and leaves 20 changed on each cyclic lap. [Lean](evidence/top-Adapter.txt) checks the parity and capture rules. The fixed installation admits a six-bit release. Requiring one linear reader across all embeddings recovers Blueprint's ten-bit price. Redirecting both tap and actuator defeats identification forever.

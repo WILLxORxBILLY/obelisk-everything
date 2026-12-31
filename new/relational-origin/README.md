@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[41 · When does a tour serve the intended recipient?](REPORT-41.md)
+
 [40 · One broken rotation suffices at every chain length](REPORT-40.md)
 
 [**Can otherness make an encounter obligatory?**](CAUSAL.md) · [Interactive causal atlas](causal.html) · [Plates](CAUSAL.md#other-plates)
