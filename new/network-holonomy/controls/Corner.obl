@@ -1,0 +1,30 @@
+model Corner {
+ port [a,b,c]
+ compare = [[0,1,0],[1,0,1],[0,1,0]]
+}
+d = produce(a,b)
+e = produce(b,c)
+g = produce(d,c)
+case makers = [a,b,d]
+case children = [d,e,g]
+case points = [a,b,c]
+read empty = [0,0,0]
+read validation = other(compare(d,points),other(compare(a,points),compare(b,points)))
+read beta = compare(b,points)
+read delta = compare(d,points)
+read alpha = compare(a,points)
+prove force(empty,0,validation,0)
+prove force(empty,0,other(alpha,other(beta,delta)),0)
+prove force(change(beta,delta),1,alpha,0)
+prove force(alpha,1,beta,0)
+prove force(alpha,1,delta,1)
+prove force(beta,1,alpha,0)
+case home = [a,a,a]
+case focal = [c,c,c]
+read direct = compare(a,focal)
+prove force(empty,0,direct,0)
+prove force(empty,0,compare(b,focal),1)
+prove force(empty,0,compare(d,focal),1)
+prove force(empty,0,compare(g,focal),1)
+prove force(empty,0,compare(e,focal),1)
+prove force(empty,0,compare(d,home),1)

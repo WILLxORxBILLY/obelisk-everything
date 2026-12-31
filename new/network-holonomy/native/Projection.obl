@@ -1,0 +1,26 @@
+model Exposure {
+ port [X,Z]
+ compare = [[0,1],[1,0]]
+}
+J = other(X,Z)
+case two = [X,Z]
+read b = compare(X,two)
+read zero = other(b,b)
+refute covers(zero,b)
+prove force(zero,0,b,"free")
+prove compile(two,zero,[turn(J)],1)
+prove compile(two,b,[turn(J)],2)
+prove reversible(two,b,b,[turn(J)])
+prove reuse(two,zero,[turn(J)])
+case four = [other(X,X),X,Z,J]
+read input = compare(X,four)
+read result = compare(Z,four)
+read expected = other(input,result)
+case moved = [turn(X,other(X,X)),turn(X,X),turn(X,Z),turn(X,J)]
+read seen = compare(Z,moved)
+prove force(seen,1,expected,1)
+prove force(seen,0,expected,0)
+refute reuse(four,result,[turn(X)])
+prove compile(four,result,[turn(X)],4)
+prove compile(four,input,[turn(X)],2)
+prove reversible(four,[input,result],result,[turn(X)])

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Network preservation</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5ee;--sheet:#fffffc;--ink:#132e37;--sub:#4a6266;--rule:#cdd9d3;--sea:#006a63;--warm:#a1451d;--wash:#e3f1eb;--glow:#fbe7d9;--rail:#b0c6c2}
+@media(prefers-color-scheme:dark){:root{--bg:#10212a;--sheet:#172e37;--ink:#eff6f2;--sub:#b2c6c6;--rule:#39535c;--sea:#81e2cd;--warm:#ffb888;--wash:#173e40;--glow:#48332e;--rail:#627880}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 32px 18px} h1,h2,p{margin:0}
+h1,h2,.big{font:normal clamp(32px,4.4vw,54px)/1.14 Georgia,serif;letter-spacing:-.03em}
+h1{margin:12px 0} h2{font-size:26px;margin-bottom:8px}p{max-width:78ch} .small,small,footer{font-size:14px;color:var(--sub)}
+header,.row,nav,.pairs,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+.eyebrow, .tag, .mono{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--sea)}
+.mono{font-size:15px;text-transform:none;letter-spacing:.02em}
+button,select{cursor:pointer;border:1px solid var(--rule);border-radius:7px;color:var(--ink);background:var(--sheet);padding:8px 12px;font:inherit;font-size:14px;max-width:100%;min-height:40px}
+button:hover{border-color:var(--sea)}:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+button[aria-pressed=true]{background:var(--wash);color:var(--sea);border-color:var(--sea)}
+nav{margin:22px 0 16px;border-bottom:1px solid var(--rule);gap:18px;flex-wrap:nowrap}
+nav button,nav button[aria-pressed=true]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:11px 2px;color:var(--sub);font-weight:650}
+nav button[aria-pressed=true]{color:var(--sea);border-color:var(--sea)}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+article{min-width:0;padding:22px;background:var(--sheet);border-radius:12px;border:1px solid var(--rule)}
+.tag{display:block;margin-bottom:14px} .block{border-top:1px solid var(--rule);margin-top:15px;padding-top:14px}
+svg{display:block;width:100%;margin:12px auto;max-height:405px;overflow:visible}
+svg text{font:600 14px ui-monospace,monospace;fill:var(--ink);dominant-baseline:middle;text-anchor:middle}
+svg .tiny{font-size:12px}
+.stat{flex:1 1 70px;align-self:stretch;min-width:0}
+.big{font-size:38px;display:block;color:var(--sea)}.stat small{display:block;line-height:1.3}
+.stats{gap:10px;margin:16px 0}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:550}
+input{accent-color:var(--sea)}input[type=checkbox]{width:18px;height:18px;margin:0}
+input[type=range]{width:100%;margin:8px 0 14px}
+.pairs{gap:7px;margin-top:10px}.pairs button{padding:7px 10px;font-family:monospace}
+.call,.group{background:var(--wash);border-radius:8px;padding:13px;margin:12px 0 0;font-size:15px;line-height:1.45}
+.warn,.group[data-tie=true]{background:var(--glow);color:var(--warm)}
+.group{margin:0;padding:6px 10px;font:600 14px/1.5 monospace}.chosen{outline:2px solid currentColor;outline-offset:1px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-weight:550;color:var(--sub)}footer{padding:20px 0} strong{color:var(--sea)}.warm{color:var(--warm)}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:18px 14px}article{padding:16px}nav{gap:13px;justify-content:space-between}nav button{font-size:13px}h2{font-size:24px}}
+@media(max-width:375px){article{padding:12px}main{padding:14px 10px}nav{gap:4px}nav button{font-size:12px} .stats{gap:6px}.stat small{font-size:12px}}
+@media print{button#reset,nav{display:none}section[hidden]{display:block!important}section{break-before:page}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><span class="eyebrow">Obelisk &nbsp; / &nbsp; Network experiment</span><button id="reset">Reset</button></header>
+<h1>What survives a return?</h1>
+<p>Follow the two ends of each question. Change a local numbering, erase a contact, or compare two assignments on the same layout.</p>
+<nav aria-label="Experiment"><button data-for="book">Selected contacts</button><button data-for="full">All contacts</button><button data-for="read">Readout cost</button></nav>
+<section id="book">
+<div class="grid">
+<article>
+<div class="row"><span class="eyebrow">01 &nbsp; The book</span><label>Pages <select id="m"></select></label></div>
+<p class="small">A and B form the spine. Each page meets both. Edge digits say whether the matching flips local slot numbers.</p>
+<svg role="img" id="pic" aria-label="Selected book and current matching digits"></svg>
+<div class="row"><label>Use pr on <select id="choice"></select></label><label><input type="checkbox" id="flip">Flip A’s numbering</label></div>
+<div class="block"><label><input type="checkbox" id="spine">Erase the spine contact</label><p class="small" style="margin-top:10px">Erase or restore either contact of each page. Dashed lines are erased. The original incidence promise stays fixed.</p>
+<div id="erase" class="pairs"></div></div>
+</article>
+<article>
+<span class="tag">02 &nbsp; Distinguishable returns</span>
+<h2 id="verdict" aria-live="polite"></h2>
+<p class="small">The displayed names are ground truth. The reader sees only the remaining closed-walk parities.</p>
+<div id="bstats" class="stats"></div>
+<div id="why" class="call"></div>
+<div class="block"><b>Cases tied by visible walks</b>
+<div class="pairs" id="groups"></div>
+<p class="small" style="margin-top:10px">0 is all stars. A number identifies the sole triangle page. Each group has one visible answer row. The outline marks the selected case.</p></div>
+<div class="block"><b>Before erasure</b><p class="small" id="prior"></p>
+<div class="pairs"><button id="example">Try a harmless erasure</button><button id="collision">Make a collision</button></div></div>
+<div class="block small">A star page has ends q and a private tip. A triangle page has ends p and r. Two triangle pages would repeat a question. Additional intersections between pages are unselected.</div>
+</article>
+</div>
+</section>
+<section id="full" hidden>
+<div class="grid">
+<article>
+<span class="tag">01 &nbsp; A complete list of intersections</span>
+<h2>One layout, two assignments</h2>
+<p class="small">The three spokes qa, qb, qc can be extended by up to three leaf pairs. Every intersection is included. Select a triangle on the right.</p>
+<svg id="sat" viewBox="0 0 370 304" role="img" aria-label="Saturated contact network with a highlighted triangle"></svg>
+<div class="row"><label>Leaf pairs <select id="leaves"><option>0</option><option>1</option><option>2</option><option selected>3</option></select></label>
+<label><input id="dual" type="checkbox">Complement each pair</label></div>
+</article>
+<article>
+<span class="tag">02 &nbsp; The four exceptional layouts</span>
+<div id="sstats" class="stats"></div>
+<p>Every triangle changes type under complementation. Chordless cycles of length four or more have fixed parity.</p>
+<div class="block"><b>Choose a closed walk</b><div class="pairs" id="tris"></div></div>
+<div class="call" id="walk" aria-live="polite"></div>
+<div class="block small">Starting with the first end, follow the shared name at each step. The other end goes to the other end. Returning to the starting name means identity. Any change of this result obstructs compatible local renamings.</div>
+</article>
+</div>
+</section>
+<section id="read" hidden>
+<div class="grid">
+<article><span class="tag">01 &nbsp; Persistent labels</span>
+<h2>The five-page native trial</h2>
+<p class="small">Three binary rails encode six lawful cases. Toggle the retained rails. Each page uses its number as a binary column.</p>
+<div class="pairs" id="digits"></div>
+<table><thead><tr><th>Case</th><th>4</th><th>2</th><th>1</th><th>Visible</th></tr></thead><tbody id="codes"></tbody></table>
+<div class="stats" id="rstats"></div>
+<div id="rank" class="call" aria-live="polite"></div>
+<p class="small block">If the original actors are unavailable and only the common joined line pr is exposed, no later function of pr alone can select the old case.</p></article>
+<article><span class="tag">02 &nbsp; Precision at a geometric cut</span>
+<h2>One binary decision</h2>
+<p class="small">Two calibrated alternatives differ in one radius. Closed error intervals must be disjoint. The slider moves in geometric depth, with no clock.</p>
+<div class="block"><label>Approach <select id="approach"><option value="regular">Regular · u = d</option><option value="flat">Flat · u = 2^(−1/2d)</option></select></label></div>
+<div class="row block"><label for="depth">Depth</label><span id="dvalue" class="mono"></span></div>
+<input type="range" min="2" max="12" value="9" id="depth">
+<div class="row"><label for="bits">Fractional bits</label><span id="pvalue" class="mono"></span></div>
+<input type="range" min="0" max="4120" value="24" id="bits">
+<svg role="img" id="meter" viewBox="0 0 340 92" aria-label="Logarithmic comparison of current precision and required precision"></svg>
+<div id="decision" class="call" aria-live="polite"></div>
+<div class="pairs"><button id="less">One bit short</button><button id="enough">Set minimum</button></div>
+<p class="small block">Each extra bit halves the error. A gap equal to twice the error still allows a common midpoint. At the apex the gap is zero. No precision can reveal the lost choice there.</p>
+</article>
+</div></section>
+<footer>Finite named-port trials · All computations run locally. The drawings display actual pairs. No native operation at zero is assumed.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), ids=n=>Array.from({length:n},(_,i)=>i),
+ text=(id,s)=>$(id).textContent=s, html=(id,s)=>$(id).innerHTML=s,
+ options=A=>A.map(x=>'<option>'+x+'</option>').join(''),
+ stats=(id,A)=>html(id,A.map(([x,y])=>'<div class="stat"><span class="big">'+x+'</span><small>'+y+'</small></div>').join('')),
+ line=(x,y,u,v,c,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="var(--${c})" stroke-width="${w}" stroke-dasharray="${d}"/>`,
+ label=(x,y,s,cl='')=>`<text x="${x}" y="${y}" class="${cl}">${s}</text>`,
+ box=(x,y,s,w=72,h=30,c='wash',r='sea')=>`<rect x="${x-w/2}" y="${y-h/2}" rx="7" width="${w}" height="${h}" fill="var(--${c})" stroke="var(--${r})" />`+label(x,y+1,s);
+function tabs(id){for(const b of document.querySelectorAll('nav button')){let a=b.dataset.for===id;b.setAttribute('aria-pressed',a);$(b.dataset.for).hidden=!a}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tabs(b.dataset.for));
+const erased=new Set(),intact=i=>!erased.has('A'+i)&&!erased.has('B'+i);
+function gain(P,Q){let a=P.filter(v=>Q.includes(v));if(a.length!==1)throw Error('Not a single junction');return P.indexOf(a[0])^Q.indexOf(a[0])}
+function follow(P,C){let y=[P[C[0]][0]];for(let j=1;j<=C.length;j++){
+ let a=P[C[j-1]],b=P[C[j%C.length]],x=y.at(-1);y.push(b.includes(x)?x:b.find(z=>!a.includes(z)))}
+ return y}
+function group(n,f){let d=new Map();for(let i=0;i<n;i++){let y=f(i);if(!d.has(y))d.set(y,[]);d.get(y).push(i)}return [...d.values()]}
+function bitsFor(G){return Math.ceil(Math.log2(Math.max(...G.map(x=>x.length))))}
+function refreshBook(){
+ const n=+$('m').value, I=ids(n).map(x=>x+1), A=$('flip').checked?['q','p']:['p','q'],B=['q','r'],p=$('choice').selectedIndex,
+ C=(i,j)=>i===j?['p','r']:['s'+i,'q'], spine=!$('spine').checked, good=I.filter(intact);
+ const answer=j=>{
+  let vals=good.map(i=>gain(A,C(i,j))^gain(B,C(i,j)));
+  if(spine)return vals.map(x=>x^gain(A,B)).join('');
+  return vals.slice(1).map(x=>x^vals[0]).join('')};
+ let H=group(n+1,answer), worst=Math.max(...H.map(x=>x.length)),beta=Math.max(0,good.length-1+Number(spine));
+ text('verdict',worst===1?'Every case remains distinct':worst+' cases share the largest group');
+ stats('bstats',[[beta,'cycles left'],[H.length,'visible rows'],[bitsFor(H),'extra bits']]);
+ html('groups',H.map(g=>'<span class="group '+(g.includes(p)?'chosen':'')+'" data-tie="'+(g.length>1)+'">'+g.join(' · ')+'</span>').join(''));
+ text('why',(!beta?'No closed comparison survives. ':spine?'Each intact page has a triangular return. ':'Only differences between intact pages survive. ')+(worst===1?(beta<n?'The missing alternative would need repeated questions.':'All cases have unique rows.'):'The reader needs '+worst+' distinct labels inside the largest group to recover the original choice.'));
+ $('why').className='call'+(worst>1?' warn':'');
+ text('prior',n+' independent cycles allow '+(2**n)+' abstract patterns. The '+(n+1)+' attainable cases need '+Math.ceil(Math.log2(n+1))+' bits with no other record.');
+ let height=Math.max(n*44+68,190),mid=(height-54)/2, bottom=height-25;
+ $('pic').setAttribute('viewBox','0 0 380 '+height);
+ let paths='',marks='';
+ for(let i of I){
+  let y=mid+44*(i-(n+1)/2),D=C(i,p);
+  for(let [l,x,V] of [['A',43,A],['B',337,B]]){
+   let on=!erased.has(l+i),end=x===43?145:235;
+   paths+=line(x,mid,end,y,on?(i===p?'warm':'sea'):'rail',on?2.2:1.5,on?'':'4 4');
+   marks+=box(x*.20+end*.80,mid*.2+y*.8,on?gain(V,D):'–',19,20,'sheet',on?'rail':'rule')}
+  marks+=box(190,y,i+' · '+D.join(''),90,30,i===p?'glow':'wash',i===p?'warm':'sea')}
+ for(let [l,x,V] of [['A',43,A],['B',337,B]]){
+  paths+=line(x,mid,x,bottom,spine?'ink':'rail',2,spine?'':'5 4');
+  marks+=box(x,mid,l+' '+V.join(''),72,36,'sheet','ink')}
+ paths+=line(43,bottom,337,bottom,spine?'ink':'rail',2,spine?'':'5 4');
+ html('pic',paths+marks+box(190,bottom,spine?'spine '+gain(A,B):'erased',92,28,'sheet','rail'));
+ for(let b of $('erase').children){b.setAttribute('aria-pressed',erased.has(b.dataset.key));b.textContent=b.dataset.key+(erased.has(b.dataset.key)?' ×':' ✓')}
+}
+function buildBook(){
+ const n=+$('m').value;erased.clear();$('spine').checked=false;$('choice').innerHTML=options(['No page',...ids(n).map(j=>'Page '+(j+1))]);$('choice').selectedIndex=Math.min(2,n);
+ $('erase').replaceChildren();
+ for(let i=1;i<=n;i++)for(let side of ['A','B']){
+  let key=side+i,b=document.createElement('button');b.dataset.key=key;b.setAttribute('aria-label','Erase contact '+key);b.onclick=()=>{if(!erased.delete(key))erased.add(key);refreshBook()};$('erase').append(b)}
+ refreshBook()}
+$('m').innerHTML=options([1,2,3,4,5,6,7]);$('m').onchange=buildBook;
+for(let id of ['spine','choice','flip'])$(id).onchange=refreshBook;
+for(let [id,n] of [['example',3],['collision',2]])$(id).onclick=()=>{$('m').value=n;buildBook();$('spine').checked=true;refreshBook()};
+
+let tri=0;
+function saturated(){
+ let n=3+Number($('leaves').value),P=['qa','qb','qc','ab','ac','bc'].slice(0,n).map(s=>$('dual').checked?[...'qabc'].filter(x=>!s.includes(x)):[...s]);
+ let xy=[[184,36],[58,242],[312,242],[86,125],[282,125],[184,265]],E=[],T=[],meet=(i,j)=>P[i].some(x=>P[j].includes(x));
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(meet(i,j)){E.push([i,j]);for(let k=j+1;k<n;k++)if(meet(i,k)&&meet(j,k))T.push([i,j,k])}
+ let now=T[tri],svg='';
+ for(let [i,j] of E)svg+=line(...xy[i],...xy[j],'rail',1.7);
+ for(let [i,j] of E)if(now.includes(i)&&now.includes(j))svg+=line(...xy[i],...xy[j],'warm',3.5);
+ for(let i=0;i<n;i++)svg+=box(...xy[i],(i+1)+' '+P[i].join(''),74,35,now.includes(i)?'glow':'sheet',now.includes(i)?'warm':'rail');
+ html('sat',svg);stats('sstats',[[n,'questions'],[E.length-n+1,'cycles'],[2,'patterns']]);
+ let trace=follow(P,now),b=trace[0]!==trace.at(-1);
+ text('walk',trace.join(' → ')+'   ·   '+(b?'Exchange (1)':'Identity (0)'));
+ $('walk').className='call'+(b?' warn':'');
+ if($('tris').children.length!==T.length){
+  $('tris').replaceChildren();T.forEach((C,index)=>{let t=document.createElement('button');t.textContent=C.map(i=>i+1).join('–');t.onclick=()=>{tri=index;saturated()};$('tris').append(t)})}
+ Array.from($('tris').children).forEach((b,i)=>b.setAttribute('aria-pressed',tri===i))}
+$('dual').onchange=saturated;$('leaves').onchange=()=>{tri=0;saturated()};
+let kept=7;
+function codes(){
+ const K=[4,2,1],bit=(i,j)=>i&j?1:0;
+ Array.from($('digits').children).forEach((b,j)=>{b.setAttribute('aria-pressed',!!(kept&K[j]));b.textContent='Rail '+K[j]+(kept&K[j]?' ✓':' ×')});
+ const G=group(6,i=>i&kept);
+ html('codes',ids(6).map(i=>'<tr><td>'+(i?'Page '+i:'All stars')+'</td>'+K.map(j=>'<td class="'+(j&kept?'mono':'small')+'">'+bit(i,j)+'</td>').join('')+'<td>'+K.map(j=>kept&j?bit(i,j):'·').join('')+'</td></tr>').join(''));
+ let a=1,r=[],used=0;
+ for(let j of [1,2,4])if(j&kept){used|=j;let k=group(6,i=>i&used).length;r.push(k-a);a=k}
+ stats('rstats',[[G.length,'visible rows'],[G.length-1,'total rank gain'],[bitsFor(G),'extra bits']]);
+ text('rank',r.length?'Adding retained rails from low to high splits '+r.join(', then ')+' record cells. '+(a===6?'All six choices are recovered.':'The largest tie contains '+Math.max(...G.map(g=>g.length))+' cases.'):'All six cases tie. A single visible record remains.')}
+for(let j of [4,2,1]){let b=document.createElement('button');b.onclick=()=>{kept^=j;codes()};$('digits').append(b)}
+// For u=1/n, the normalized radius ratio is (n⁴+2n²+1)/(n⁴−6n²+1).
+function least(h,flat){
+ const n=1n<<BigInt(flat?2**(h-1):h),D=1n<<BigInt(h),top=t=>(t*t+1n)**2n,bot=t=>top(t)-8n*t*t;
+ let num=top(n)*bot(n*n)-top(n*n)*bot(n),den=D*bot(n)*bot(n*n);
+ let p=Math.max(0,den.toString(2).length-num.toString(2).length);
+ if((num<<BigInt(p))<=den)p++;
+ return p}
+let needed=0;
+function meter(){
+ let h=+$('depth').value,p=+$('bits').value;needed=least(h,$('approach').value==='flat');
+ text('dvalue','1 / '+2**h);text('pvalue',p);let ok=p>=needed;
+ let width=x=>72+212*Math.log2(x+1)/Math.log2(Math.max(p,needed)+2);
+ html('meter',[[p,'Set',ok?'sea':'warm'],[needed,'Need','sea']].map(([x,t,c],i)=>{let y=24+42*i;return label(29,y,t)+line(72,y,284,y,'rule',10)+line(72,y,width(x),y,c,10)+label(314,y,x)}).join(''));
+ $('decision').className='call'+(ok?'':' warn');
+ text('decision',(ok?'Separable. ':'Ambiguous. ')+'Minimum '+needed+' fractional bits at this depth. Bars use log₂(bits + 1). The test uses exact integer arithmetic.')}
+$('approach').onchange=meter;$('depth').oninput=meter;$('bits').oninput=meter;
+$('less').onclick=()=>{$('bits').value=needed-1;meter()};$('enough').onclick=()=>{$('bits').value=needed;meter()};
+function init(){kept=7;tri=0;$('m').value='5';$('leaves').value='3';$('dual').checked=$('flip').checked=false;$('bits').value=24;$('approach').value='regular';$('depth').value=9;buildBook();codes();saturated();meter()}
+$('reset').onclick=init;tabs('book');init();
+</script>
+</html>

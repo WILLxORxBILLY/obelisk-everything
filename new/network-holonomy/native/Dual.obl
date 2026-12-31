@@ -1,0 +1,26 @@
+model Dual {
+ port [a=[40,1],b=[40,2],c=[40,3],d=[40,4]]
+ compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+line Lab = line(a,b)
+line Lac = line(a,c)
+line Lad = line(a,d)
+line Lbc = line(b,c)
+line Lbd = line(b,d)
+line Lcd = line(c,d)
+prove witness(Lab,Lac,Lad)
+refute witness(Lcd,Lbd,Lbc)
+refute witness(Lab,Lac,Lbc)
+prove witness(Lcd,Lbd,Lad)
+refute witness(Lab,Lad,Lbd)
+prove witness(Lcd,Lbc,Lac)
+prove witness(Lab,Lbc,Lbd)
+refute witness(Lcd,Lad,Lac)
+refute witness(Lac,Lad,Lcd)
+prove witness(Lbd,Lbc,Lab)
+prove witness(Lac,Lbc,Lcd)
+refute witness(Lbd,Lad,Lab)
+prove witness(Lad,Lbd,Lcd)
+refute witness(Lbc,Lac,Lab)
+refute witness(Lbc,Lbd,Lcd)
+prove witness(Lad,Lac,Lab)

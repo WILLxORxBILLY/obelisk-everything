@@ -1,0 +1,6 @@
+model One {
+ port [p,q]
+ compare = [[0,1],[1,0]]
+}
+line idle = line(p,p)
+prove compose(idle,idle)

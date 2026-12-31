@@ -1,0 +1,19 @@
+model Small {
+ port [X,Z]
+ compare = [[0,1],[1,0]]
+}
+empty = other(X,X)
+case start = [empty,X]
+case cut = [produce(X,empty),produce(X,X)]
+read a = compare(Z,start)
+read b = compare(X,cut)
+read c = compare(Z,cut)
+refute covers([b,c],a)
+prove force(c,0,a,"free")
+prove compile(start,b,[produce(X)],1)
+line xz = line(X,Z)
+line zx = line(Z,X)
+refute compose(xz,xz)
+refute compose(xz,zx)
+refute compose(zx,xz)
+refute compose(zx,zx)

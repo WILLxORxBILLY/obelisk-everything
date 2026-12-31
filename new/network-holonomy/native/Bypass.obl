@@ -1,0 +1,26 @@
+model TwoTails {
+ port [t,a,b,x]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line ta = line(t,a)
+line ax = line(a,x)
+line macro = compose(ta,ax)
+line at = line(a,t)
+line bt = line(b,t)
+line ba = compose(bt,ta)
+line xa = line(x,a)
+line skipA = compose(at,macro)
+line skipB = compose(bt,macro)
+refute compose(at,ta)
+prove compose(bt,ta)
+prove compose(ba,ax)
+prove compose(at,macro)
+prove compose(bt,macro)
+case ambiguous = [skipA,skipB]
+read socket = compare(x,ambiguous)
+read tail = compare(a,ambiguous)
+refute covers(socket,tail)
+prove force(socket,1,tail,"free")
+prove reuse(ambiguous,socket,[compose(ta),compose(ax),compose(macro)])
+refute compose(skipA,xa)
+prove compose(skipB,xa)
