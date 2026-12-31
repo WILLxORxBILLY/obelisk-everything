@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [09, global sharpness for (3,3,1)](09/README.md)** · [15-page report](09/Notes.pdf) · [Three-column proof](09/Global.md) · [Equality](09/Equality.md) · [Repair](09/Repair.md) · [Entropy and composition](09/Closure.md) · [Atlas](09/atlas.html)
+**Latest · [10, the cost of common reuse](10/README.md)** · [Routing](10/Routing.md) · [Panel](10/Panel.md) · [Network](10/Network.md) · [Receipt](10/Receipt.md) · [Atlas](10/atlas.html)
+
+**[09, global sharpness for (3,3,1)](09/README.md)** · [15-page report](09/Notes.pdf) · [Three-column proof](09/Global.md) · [Equality](09/Equality.md) · [Repair](09/Repair.md) · [Entropy and composition](09/Closure.md) · [Atlas](09/atlas.html)
 
 **[08, mixed permanent prices](08/README.md)** · [8-page PDF](08/Notes.pdf) · [Exact series](08/Series.md) · [Arbitrary exterior](08/Cuts.md) · [Order-four certificate](08/Fixture.md) · [Atlas](08/atlas.html)
 

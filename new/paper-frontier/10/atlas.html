@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 10 · The cost of common reuse</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; RESEARCH FRONTIER 10</small>
+<h1>The cost of common reuse</h1>
+<p>One positive bank, four comparison tables. Run the return-path test, repeat the selection and connect copies into a graph. All operations below are model calculations. Each SVG exports the current experiment.</p>
+<nav><a href="#one">Wiring</a><a href="#two">Reuse</a><a href="#three">Panels</a><a href="#four">Odd cuts</a><a href="#five">Joint price</a><a href="#six">Entropy</a><a href="#seven">Receipt</a></nav>
+<section id="one"><h2>01 · Does the signal return to its resident?</h2>
+<div class=tools><label>Swap <select id=left></select></label><label>with <select id=right></select></label>
+<button onclick="resetWire()">Straight</button><button onclick="save('wire')">SVG</button></div>
+<div class=frame id=wire></div><p>Four diagonal jobs, each paired with its middle-zero control. The result is the XOR of returning hits that missed on first contact. A swap inside an equal-signature class escapes that question. A detached copy of the whole bank would pass even the full test.</p></section>
+<section id="two"><h2>02 · Apply the same selection twice</h2>
+<div class=tools><label>List <select id=list><option>Red</option><option>Green</option><option>Blue</option><option selected>Triple</option><option>Eight unrestricted</option></select></label>
+<label>Mask x <input id=x type=range min=0 max=63 value=5></label><label>Input y <input id=y type=range min=0 max=63 value=8></label>
+<button onclick="save('product')">SVG</button></div>
+<div class=frame id=product></div><p>Each filled tile is a local dot-product hit. All four positive choices share one aggregate. The last choice removes the positive-bank restriction and realizes the same defective cubic in eight lanes. A passing input alone cannot certify the map.</p></section>
+<section id="three"><h2>03 · Hide a failure in the untested graph</h2>
+<div class=tools><label>Rank <select id=rank><option>6</option><option>7</option><option selected>8</option></select></label><button onclick="preset(1)">Minimum panel</button><button onclick="preset(2)">Omit one</button><button onclick="preset(0)">Clear</button><label>Pair <select id=edge></select></label><button onclick="toggle()">Toggle</button><button onclick="save('cuts')">SVG</button></div>
+<div class=frame id=cuts></div><p>Click any off-diagonal cell or use the pair menu. Teal marks a tested pair. Rust is a complete 3 by 3 failure pattern still hidden from the panel. Sufficiency assumes a calibrated candidate, basis success and at most two extra lanes. A surviving pattern is an explicit padded obstruction.</p></section>
+<section id="four"><h2>04 · Matching marginals on odd petals</h2>
+<div class=tools><label>Cycle length <select id=length><option>3</option><option selected>5</option><option>7</option><option>9</option></select></label>
+<label>Mode <select id=mode><option>Prescribed probabilities</option><option selected>Reusable switches</option><option>Exact agreement</option></select></label><label>Shared seed <select id=seed><option>0</option><option>1</option><option>2</option></select></label><button onclick="save('petals')">SVG</button></div>
+<div class=frame id=petals></div><p>Colored half-edges show actual endpoint selections in a fixed assignment. The three seeds occur equally often in the reusable coupling. Every endpoint has its prescribed distribution. The exact-agreement setting drops those probabilities and allows one nonreusable switch.</p></section>
+<section id="five"><h2>05 · Price connections and residents together</h2>
+<div class=tools><label>Triple cost b <input id=tax type=range min=0 max=12 value=4></label><label>Mismatch cost c <input id=fine type=range min=0 max=7 step=.25 value=2.5></label><button onclick="save('price')">SVG</button></div>
+<div class=frame id=price></div><p>All 16,384 triangular-flower choices are represented. Each point is an attainable count pair. An indifference line supports a cheapest choice. The lower envelope uses the parity-constrained auxiliary graph, with the six base lanes per vertex already paid.</p></section>
+<section id="six"><h2>06 · Same edge marginals, different memory</h2>
+<div class=tools><label>Even permutation share <input id=theta type=range min=0 max=100 value=85></label><button onclick="$('theta').value=50;info()">Uniform law</button><button onclick="save('info')">SVG</button></div>
+<div class=frame id=info></div><p>The six products on the complete bipartite 3 by 3 graph correspond to six perfect matchings. All nine edge probabilities remain one third. J vanishes. The entropy of a record that determines all future selector answers changes with the parity mixture.</p></section>
+<section id="seven"><h2>07 · When is the question chosen?</h2>
+<div class=tools><label>Labels m <input type=range min=2 max=16 value=3 id=labels></label><label>Worst error <input type=range min=0 max=50 value=20 id=error></label><button onclick="save('receipt')">SVG</button></div>
+<div class=frame id=receipt></div><p>The hub has three labels. With a protected matched reference, compare one fixed membership question, a single membership question chosen after preparation, and a whole-label reply. Each curve minimizes loss separately under its own per-label criterion. The delayed measurement may destroy the apparatus.</p></section>
+<footer>All controls work offline. Narrow screens scroll horizontally inside figures.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T={"block": {"charged": [3, 4, 5, 7, 8, 9, 11, 12, 13, 14, 16, 17, 19, 23, 27, 30, 32, 34, 35, 37, 38, 39, 41, 42, 43, 45, 49, 50, 51, 52, 54, 55, 56, 58, 59, 60], "momentRank": 35, "lawful": [[4, 8, 19, 35, 49, 50], [4, 11, 16, 35, 41, 42], [7, 8, 16, 35, 37, 38], [7, 11, 13, 14, 16, 32]], "singleSlices": [[[31, 35, 38, 42, 50, 61]], [[31, 35, 37, 41, 49, 62]], [[7, 8, 16, 35, 37, 38]], [[4, 11, 16, 35, 41, 42]], [[4, 8, 19, 35, 49, 50]], [[7, 11, 19, 35, 61, 62]]], "models": [{"f": [38, 37, 35, 8, 16, 7], "slots": [1, 0, 0], "first": 0, "again": 0}, {"f": [42, 41, 4, 35, 16, 11], "slots": [0, 1, 0], "first": 34, "again": 34}, {"f": [50, 49, 4, 8, 35, 19], "slots": [0, 0, 1], "first": 0, "again": 0}, {"f": [7, 11, 19, 35, 37, 38, 41, 42, 49, 50], "slots": [1, 1, 1], "first": 34, "again": 0}, {"f": [4, 8, 16, 28, 31, 61, 62, 35], "slots": [1, 1, 1], "first": 34, "again": 0}], "panels": [0, 0, 0, 255], "frameCodes": [0, 1, 2, 4, 8, 16, 32, 63, 64, 75, 128, 149, 256, 294, 455, 511, 512, 568, 729, 767, 874, 895, 948, 959, 960, 991, 1007, 1015, 1019, 1021, 1022, 1023], "badColors": {"7": 35, "25": 37, "42": 41, "52": 49, "193": 38, "223": 7, "322": 42, "367": 11, "388": 50, "439": 19, "584": 44, "635": 13, "656": 52, "701": 21, "800": 56, "830": 25, "971": 14, "981": 22, "998": 26, "1016": 28}}, "graph": {"tests": 1680, "hist": {"10": [[0, 2, 147], [0, 4, 1533], [0, 6, 2259], [0, 8, 1095], [0, 10, 150], [1, 0, 1], [1, 2, 216], [1, 4, 1434], [1, 6, 3120], [1, 8, 1845], [1, 10, 288], [1, 12, 8], [2, 0, 3], [2, 2, 108], [2, 4, 744], [2, 6, 1626], [2, 8, 885], [2, 10, 90], [3, 0, 3], [3, 2, 48], [3, 4, 222], [3, 6, 360], [3, 8, 135], [4, 0, 1], [4, 2, 9], [4, 4, 27], [4, 6, 27]], "6": [[0, 0, 6], [0, 2, 144], [0, 4, 423], [0, 6, 156], [1, 2, 198], [1, 4, 648], [1, 6, 540], [1, 8, 72], [2, 0, 9], [2, 2, 108], [2, 4, 558], [2, 6, 468], [2, 8, 72], [3, 2, 72], [3, 4, 288], [3, 6, 180], [4, 2, 36], [4, 4, 99], [5, 2, 18], [6, 0, 1]]}}, "couplings": {"3": [[1, 0, 3, 2, 6, 6, 5, 8, 7, 7], [4, 2, 1, 1, 0, 6, 5, 9, 9, 8], [7, 3, 3, 2, 5, 4, 4, 0, 9, 8]], "5": [[1, 0, 3, 2, 5, 4, 10, 8, 7, 10, 9, 12, 11, 14, 13, 11], [6, 2, 1, 4, 3, 1, 0, 8, 7, 10, 9, 15, 13, 12, 15, 14], [11, 5, 3, 2, 5, 4, 7, 6, 9, 8, 6, 0, 13, 12, 15, 14]], "7": [[1, 0, 3, 2, 5, 4, 7, 6, 14, 10, 9, 12, 11, 14, 13, 16, 15, 18, 17, 20, 19, 15], [8, 2, 1, 4, 3, 6, 5, 1, 0, 10, 9, 12, 11, 14, 13, 21, 17, 16, 19, 18, 21, 20], [15, 7, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 8, 0, 17, 16, 19, 18, 21, 20]], "9": [[1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 18, 12, 11, 14, 13, 16, 15, 18, 17, 20, 19, 22, 21, 24, 23, 26, 25, 19], [10, 2, 1, 4, 3, 6, 5, 8, 7, 1, 0, 12, 11, 14, 13, 16, 15, 18, 17, 27, 21, 20, 23, 22, 25, 24, 27, 26], [19, 9, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, 17, 16, 10, 0, 21, 20, 23, 22, 25, 24, 27, 26]]}, "panels": [{"n": 6, "obstructions": 10, "minimum": 3, "number": 255, "firstEdgeWitness": [[0, 1], [2, 5], [3, 4]]}, {"n": 7, "obstructions": 70, "minimum": 5, "number": 252, "firstEdgeWitness": [[0, 1], [0, 6], [1, 5], [4, 5], [4, 6]]}, {"n": 8, "obstructions": 280, "minimum": 9, "number": 82600, "firstEdgeWitness": [[0, 1], [1, 6], [1, 7], [2, 5], [3, 4], [4, 6], [4, 7], [5, 6], [5, 7]]}]},seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function item(y,h,v,c=g){txt(508,y,h,ink,17);txt(908,y,v,c,18,700,'end')}
+const parity=x=>{let a=0;while(x){x&=x-1;a^=1}return a},XOR=x=>x.reduce((a,b)=>a^b,0)
+const ten=T.block.models[3].f,P=[53,57,62,30],launch=[7,11,35,50]
+const options=(id,A)=>$(id).innerHTML=A.map(x=>'<option>'+x+'</option>').join('')
+function resetWire(){$('right').value=$('left').value;wire()}
+function wire(){
+ let a=N('left'),b=N('right'),w=ten.map(v=>v==a?b:v==b?a:v)
+ openFig('Four tests of the return wiring',a==b?'Straight return':'Swap residents '+a+' and '+b)
+ txt(25,84,'First',s,15);txt(183,84,'Return',s,15);txt(286,84,'Return hit signatures',ink,16,700)
+ let Y=i=>113+31*i
+ ten.forEach((v,i)=>{
+    let c=v==w[i]?s:o;txt(42,Y(i)+5,v,c,16,700,'middle')
+    txt(214,Y(i)+5,v,c,16,700,'middle')
+    line(63,Y(i),186,Y(w.indexOf(v)),c,c==o?3:1.4)
+    P.forEach((p,j)=>{let h=parity(v&p);rect(278+47*j,Y(i)-12,44,25,h?g:'#e7edf4');txt(300+47*j,Y(i)+5,h,h?'white':s,14,600,'middle')})
+ })
+ item(88,'Launch','Defect vector',s)
+ let D=P.map((p,j)=>{
+  let m=w.filter((v,i)=>parity(v&p)&&!parity(ten[i]&p)),d=XOR(m)
+  item(138+j*49,launch[j]+'   ·   missed '+(m.join(', ')||'none'),d,d?o:g);return d})
+ line(507,316,908,316,pale)
+ txt(508,357,D.some(Boolean)?'Wiring rejected':'No internal swap detected',D.some(Boolean)?o:g,21,700)
+ txt(508,393,'Signature columns follow launch order.',s,16)
+ show('wire');return D}
+function product(){
+ let f=T.block.models[sel('list')].f,x=N('x'),y=N('y'),m=q=>XOR(f.filter(v=>parity(v&x)*parity(v&q))),z=m(y),w=m(z)
+ openFig('One input, two consecutive selections','x = '+x+'    ·    y = '+y)
+ ;['Resident','x','y','z','x AND y','x AND z'].forEach((v,i)=>txt(59+76*i,90,v,s,14,600,'middle'))
+ f.forEach((v,i)=>{let a=parity(v&x),b=parity(v&y),c=parity(v&z)
+ ;[v,a,b,c,a*b,a*c].forEach((h,j)=>{let fill=!j?pale:h?j==5?bcol:g:'#eff3f7';rect(24+76*j,104+30*i,70,28,fill);txt(59+76*j,123+30*i,h,h&&j?'white':ink,15,600,'middle')})})
+ item(104,'Number of lanes',f.length)
+ item(154,'Selector',T.block.models[sel('list')].slots.join(''))
+ item(205,'First output z',z)
+ item(255,'Second output',w,bcol)
+ item(305,'Difference',w^z,w==z?g:o)
+ line(508,329,908,329,pale)
+ txt(508,380,w==z?'Input unchanged on reuse':'Reuse fails on this input',w==z?g:o,21,700)
+ show('product');return [z,w]}
+let tests=new Set,keys=(i,j)=>Math.min(i,j)+'–'+Math.max(i,j)
+function preset(mode){
+ let n=N('rank'),A=T.panels[n-6].firstEdgeWitness
+ tests=new Set(A.slice(0,mode==0?0:mode==1?A.length:-1).map(p=>keys(...p)))
+ options('edge',seq(n).flatMap(i=>seq(i).map(j=>keys(i,j))));cuts()}
+function toggle(k=$('edge').value){if(tests.has(k))tests.delete(k);else tests.add(k);cuts()}
+function cuts(){
+ let n=N('rank'),U=seq(n),trip=U.flatMap(i=>seq(i).flatMap(j=>seq(j).map(k=>[k,j,i]))),w=[]
+ for(let a of trip)for(let b of trip)if(a[0]<b[0]&&a.every(i=>b.every(j=>i!=j&&!tests.has(keys(i,j)))))w.push([a,b])
+ let bad=new Set(w.length?w[0][0].flatMap(i=>w[0][1].map(j=>keys(i,j))):[])
+ openFig('Pair tests and hidden obstructions','Rank '+n+'    ·    '+tests.size+' tested')
+ let t=320/n
+ for(let i of U){
+    txt(94+(i+.5)*t,82,i,s,15,700,'middle');txt(72,95+(i+.5)*t+5,i,s,15,700,'middle')
+    for(let j of U){
+      let k=keys(i,j),c=i==j?ink:tests.has(k)?g:bad.has(k)?o:pale
+      rect(94+j*t,95+i*t,t-2,t-2,c)
+    }}
+ item(101,'Sharp panel size',T.panels[n-6].minimum)
+ item(149,'Undetected cuts',w.length,w.length?o:g)
+ item(199,'Cuts before testing',T.panels[n-6].obstructions,s)
+ line(508,227,908,227,pale)
+ txt(508,276,w.length?'A defect can escape':'Every defect is hit',w.length?o:g,21,700)
+ txt(508,319,w.length?'Hidden parts     {'+w[0][0]+'}   and   {'+w[0][1]+'}':'Under the two-extra-lane promise',ink,17)
+ rect(509,364,18,18,g);txt(536,379,'Tested',s,16);rect(642,364,18,18,o);txt(669,379,'Hidden cut',s,16)
+ show('cuts');return w.length}
+$('cuts').onclick=e=>{
+ let svg=$('cuts').firstChild,r=svg.getBoundingClientRect(),n=N('rank'),i=Math.floor(((e.clientY-r.top)*432/r.height-95)*n/320),j=Math.floor(((e.clientX-r.left)*940/r.width-94)*n/320)
+ if(i>=0&&j>=0&&i<n&&j<n&&i!=j)toggle(keys(i,j))}
+function petals(){
+ let n=N('length'),h=sel('seed'),m=sel('mode'),Q=T.couplings[n],rows=Q[h].map(v=>[v]),loc=[[244,241]],edges=[]
+ if(m==2)rows[0]=[1,1+n,1+2*n]
+ for(let k=0;k<3;k++){
+    let a=1+k*n,b=-Math.PI/2+2*k*Math.PI/3,dx=Math.cos(b),dy=Math.sin(b)
+    edges.push([0,a])
+    for(let i=0;i<n;i++){
+        let t=b+Math.PI+2*i*Math.PI/n
+        loc.push([244+117*dx+54*Math.cos(t),241+117*dy+54*Math.sin(t)])
+        edges.push([a+i,a+(i+1)%n])
+        if(m==2)rows[a+i]=[i?a+i+(i%2?1:-1):0]
+    }}
+ openFig('Odd petals and one shared switch','Cycle length '+n+(m==1?'    ·    seed '+h:''))
+ let mismatch=0
+ for(let [i,j] of edges){
+    let a=loc[i],b=loc[j],mid=a.map((v,k)=>(v+b[k])/2),p=rows[i].includes(j),q=rows[j].includes(i),count=Q.filter(R=>R[i]==j).length
+    if(p!=q)mismatch++
+    line(...a,...b,'#ccd7e1',4)
+    if(!m)line(...a,...b,count==1?bcol:g,count==1?3:7)
+    else{
+        if(p)line(...a,...mid,p==q?g:o,6)
+        if(q)line(...b,...mid,p==q?g:o,6)
+        if(p!=q)point(...mid,o,4)
+    }}
+ loc.forEach(([x,y],i)=>{point(x,y,i==0&&m==2?o:ink,10);txt(x,y+4,i,'white',11,700,'middle')})
+ item(96,'Switches',3*n+1)
+ item(145,'Odd boundary demand','1')
+ item(194,'Prescribed per bridge','1 / 3',bcol)
+ line(507,222,908,222,pale)
+ if(m){item(263,'Disagreements',mismatch,mismatch?o:g);item(310,'Nonreusable switches',m-1,m==2?o:g);item(357,'Positive lanes',6*loc.length+4*(m-1))}
+ else {txt(508,262,'No global reusable law',o,21,700);txt(508,311,'Blue edges carry 1/3. Green carries 2/3.',s,16)}
+ txt(508,402,m?'Rust marks a paid defect.':'Each vertex sees a normalized distribution.',s,16)
+ show('petals');return mismatch}
+function price(){
+ let b=N('tax'),c=N('fine'),H=T.graph.hist[10],best=Math.min(...H.map(([u,v])=>b*u+c*v))
+ openFig('A joint price for disagreements and reuse','b = '+b+'    ·    c = '+c)
+ let X=i=>66+89*i,Y=j=>357-j*19
+ for(let i of seq(5)){txt(X(i),382,i,s,14,600,'middle');line(X(i),Y(14),X(i),Y(0),pale)}
+ for(let j=0;j<=14;j+=2){line(X(0),Y(j),X(4),Y(j),pale);txt(54,Y(j)+5,j,s,14,500,'end')}
+ txt(62,77,'Mismatched wires',ink,16,700);txt(244,413,'Triple switches',ink,16,600,'middle')
+ if(c&&b)line(X(0),Y(best/c),X(best/b),Y(0),o,3)
+ else if(c||b)line(X(0),Y(0),X(b?0:4),Y(c?0:14),o,3)
+ for(let [i,j,k] of H)point(X(i),Y(j),b*i+c*j==best?o:g,3+Math.log(k+1)*.73)
+ item(102,'Repair at center',b);item(146,'Keep all switches reusable',2*c)
+ item(194,'Minimum excess',best,o)
+ let U=i=>529+i*30,V=j=>350-j*10
+ line(U(0),V(0),U(12),V(0),s);line(U(0),V(0),U(0),V(12),s)
+ path(seq(49).map(i=>[U(i/4),V(Math.min(i/4,2*c))]),g)
+ point(U(b),V(best),o,6)
+ txt(515,227,'Optimum as b varies',s,15,600);txt(528,373,'0',s,14);txt(886,373,'12',s,14)
+ txt(508,408,'Larger dots represent more configurations.',s,15);show('price');return best}
+function info(){
+ let p=N('theta')/100,eta=x=>x?-x*Math.log(x):0,h=x=>eta(x)+eta(1-x),C=x=>Math.log(2)-h(x)
+ openFig('One marginal table, six compatible products','Even share '+fmt(p,2))
+ let orders=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]]
+ orders.forEach((A,k)=>{
+    let X=54+k%3*148,Y=108+157*(k>2),color=k<3?g:bcol
+    A.forEach((j,i)=>line(X,Y+35*i,X+86,Y+35*j,color,2.5))
+    seq(3).forEach(i=>{point(X,Y+35*i,color);point(X+86,Y+35*i,color)})
+    txt(X+43,Y+100,fmt((k<3?p:1-p)/3,4),color,16,700,'middle')
+ })
+ txt(38,81,'Even',g,16,700);txt(38,240,'Odd',bcol,16,700)
+ txt(39,411,'Every left selector remains uniform.',ink,16)
+ item(103,'Record entropy H',fmt(Math.log(3)+h(p),6));item(145,'Edge-law cost C',fmt(C(p),6),o);item(187,'Joint loss J','0',ink)
+ let X=x=>532+353*x,Y=y=>371-184*y
+ line(X(0),Y(0),X(1),Y(0),pale);line(X(0),Y(Math.log(2)),X(1),Y(Math.log(2)),pale)
+ path(seq(101).map(i=>[X(i/100),Y(C(i/100))]),o)
+ point(X(p),Y(C(p)),ink,6);txt(530,232,'C in nats',s,16,600)
+ for(let u of [0,.5,1])txt(X(u),398,u,s,14,500,'middle')
+ show('info');return C(p)}
+function receipt(){
+ let m=N('labels'),e=N('error')/100,q=(m-2)/(m-1)
+ openFig('Loss of matched weight',m+' labels · error '+fmt(e,2))
+ let X=u=>55+808*u,Y=u=>365-270*u,colors=[g,bcol,o]
+ function values(u){
+  let a=Math.sqrt(1-u),b=Math.sqrt(u),z=a*b+q*u/2,r=z+Math.sqrt(Math.max(0,z*z-q*u))
+  return [2*(m-1)*(1-2*a*b)/(m*m),(m-1)*(1-r)/m,1-(a+Math.sqrt(m-1)*b)**2/m].map(x=>Math.abs(x)<1e-12?0:x)
+ }
+ for(let i of [0,.25,.5,.75,1]){
+  txt(44,Y(i)+5,i,s,14,400,'end');line(X(0),Y(i),X(.5),Y(i),pale)}
+ for(let i of [0,.1,.2,.3,.4,.5])txt(X(i),388,i,s,14,400,'middle')
+ txt(250,418,'Worst error per label',s,15,600,'middle')
+ let v=values(e)
+ line(X(e),Y(0),X(e),Y(1),s,1,'4 3')
+ for(let i of [2,1,0]){
+  path(seq(301).map(k=>[X(k/600),Y(values(k/600)[i])]),colors[i],'none',2+2*i)
+  point(X(e),Y(v[i]),colors[i],4+2*i)
+  line(520,113+58*i,550,113+58*i,colors[i],4)
+  txt(564,119+58*i,['Question fixed early','One chosen later','Whole label'][i],ink,17)
+  txt(910,119+58*i,fmt(v[i]),colors[i],18,700,'end')
+ }
+ item(320,'Extra loss for whole label',fmt(v[2]-v[1]),o)
+ show('receipt');return v
+}
+for(let k of ['left','right'])options(k,ten)
+$('left').value=11;$('right').value=19
+$('rank').onchange=()=>preset(2);preset(2)
+for(let [f,ids] of [[wire,'left right'],[product,'list x y'],[petals,'mode seed length'],[price,'tax fine'],[info,'theta'],[receipt,'labels error']]){
+ for(let k of ids.split(' '))$(k).oninput=f
+ f()
+}
+</script></html>
