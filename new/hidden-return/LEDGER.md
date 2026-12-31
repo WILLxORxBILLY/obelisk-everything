@@ -106,3 +106,11 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 [Equality in the orbit inequality](14/WINDOWS.md) admits a separate replacement proof with eleven recipes, C rank at most two and sharp common period twelve. Ordered windows approach this hull at a sharp square-root rate. One strictly noisy rational point has minimum order four while some witnesses have arbitrarily large endpoint ranks. The unrestricted minimum-rank cutoff remains open.
 
 [Active differences](14/RETURN.md) separate private restoration, uninterrupted fidelity and ordered replay. Exact observer minima depend on which of these outputs is required and on injectivity of updates. A polarized signed loss formula quantifies the conditional order information discarded by site counts.
+
+## Report 15 · What survives the last tick?
+
+[Evidence and source pins](15/LEDGER.md) · [Atlas index](15/README.md) · [Replay](15/replay.sh)
+
+[Phase projection](15/PHASE.md) preserves only the required BC lags. A common rational transfer identity yields a cutoff from component periods and poles. Two noisy inputs have least C rank two and minimum orders four and twelve. Full positive windows with periodic indicator Grams can still violate a distant edge inequality. General minimum rank remains open.
+
+[PairFold](15/WALK.md) separates complete history from last-tick aliasing. Six-bin measurements recover ten coordinates. The last profile sees three and still determines a future rim contrast. Ten moving taps match the optimal error gain of all twenty. [Reversible forecast](15/MEMORY.md) proves the minimum signed autonomous dimension through every acquisition horizon and separates approximate coding from restoration of the sampled pair.
