@@ -1,0 +1,28 @@
+# V1. The five cells of a cube can be read from the comparison. Its eight places fall into two sets of four. In each set all are silent to each other: that is the middle cell.
+# Each place of the other set is other to three of these four: with them it makes a corner cell. It is silent to the fourth, the one across the whole cube. So no cell needs that link.
+model Cube {
+  port [p000, p100, p010, p110, p001, p101, p011, p111]
+  compare = [[0,1,1,0,1,0,0,0], [1,0,0,1,0,1,0,0], [1,0,0,1,0,0,1,0], [0,1,1,0,0,0,0,1], [1,0,0,0,0,1,1,0], [0,1,0,0,1,0,0,1], [0,0,1,0,1,0,0,1], [0,0,0,1,0,1,1,0]]
+}
+case middle = [p000, p110, p101, p011]
+read none = [0, 0, 0, 0]
+read m1 = compare(p000, middle)
+prove force(none, 0, m1, 0)
+read m2 = compare(p110, middle)
+prove force(none, 0, m2, 0)
+read m3 = compare(p101, middle)
+prove force(none, 0, m3, 0)
+read m4 = compare(p011, middle)
+prove force(none, 0, m4, 0)
+read w1 = [0, 1, 1, 1]
+read c1 = other(compare(p111, middle), w1)
+prove force(none, 0, c1, 0)
+read w2 = [1, 0, 1, 1]
+read c2 = other(compare(p001, middle), w2)
+prove force(none, 0, c2, 0)
+read w3 = [1, 1, 0, 1]
+read c3 = other(compare(p010, middle), w3)
+prove force(none, 0, c3, 0)
+read w4 = [1, 1, 1, 0]
+read c4 = other(compare(p100, middle), w4)
+prove force(none, 0, c4, 0)
