@@ -2,7 +2,7 @@
 
 [Replay index](README.md) · [Previous reduction](../guard/REPORT.md) · [Starting point](https://github.com/WILLxORxBILLY/obelisk-everything/commit/96b82d2c32ffffa0b04fa6d5104ea4ecff8a1b4a)
 
-**The general implication remains open.** We can remove superpolynomially many errors using conditions on either side of the circuit. One condition needs a sound local calculation only occasionally. Another requires no way of recognizing an error.
+**The general implication remains open.** [Section 7](#7-a-sharper-target-for-the-program-itself) gives an exact condition on a choice of exclusion program. We can remove superpolynomially many errors using conditions on either side of the circuit. One condition needs a sound local calculation only occasionally. Another requires no way of recognizing an error.
 
 ## 1. What must be proved
 
@@ -47,3 +47,13 @@ A fully disclosed family with at most $B$ bad tapes defeats zero-error procedure
 The single-trace proof also constructs one oracle and one fixed extension of its first-level exclusion problem which together still fail deterministic bounded-error simulation. This is **not** a counterexample to the implication in §1. An algorithm witnessing $D_m$ has a program, and an outer computation may exploit that program or use larger portions of the syntax. A first-level extension need not answer correctly about circuits calling the extension.
 
 **Remaining question.** Can the disclosed gates produce a sound partial chart on inverse-polynomially many centres, or otherwise obtain a zero-error answer, without deciding a global recognition problem? Neither an efficient construction on every extractor image nor a general impossibility follows here.
+
+## 7. A sharper target for the program itself
+
+[Equivalence and proof](LEAKAGE.md) · [Adaptive control](bases.log) · [Lean](Bases.lean)
+
+**Under $D_m$, the missing equality is equivalent to existence of an implementation whose wrong exclusions lose just one dimension on canonical restrictions.** Keep $d$ trailing bits where $k+2\le d\le k+O_m(1)$, and treat the prefix in fixed-size field coordinates. Every block is over three-quarters correct. The program may nevertheless exclude the true colour on mixed blocks. Consider just the prefixes where it actually does so.
+
+It suffices that for every required source those prefixes, after polynomially many deletions, satisfy a single unknown nonzero polynomial relation in a uniform, polynomial-sized family with the individual exponent bound in L1. Degree in total can grow. The algorithm does not know the true colour, relation or deleted points. It chooses prefixes increasing the rank of whichever omission comes back. Enough disjoint complete bases certify a safe exclusion. Report 10 then gives deterministic dense search. Conversely under the extra equality and $D_m$, a deterministic gap solver supplies an implementation with **empty** leakage.
+
+This gives a specific selection problem for a uniform program. Legality alone allows an implementation that defeats even the fixed-degree version, with a disclosed gate family. It does not follow that every implementation fails. In the 19-bit control the first completed basis gives a wrong exclusion. Requiring two disjoint bases tolerates one exceptional prefix. In the reversal ten deliberately placed errors defeat even that larger test.

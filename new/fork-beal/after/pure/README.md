@@ -9,6 +9,7 @@
 * [Nine branch pins](pins.tsv) compare the starting inventory with the previous report. The three changes concern the framework walkthrough, language walkthrough and Turok files. The present proofs are new work in this study. No priority claim is intended.
 * [Recognition gap and sharp rank boundary](COST.md) · [Cost proof](Cost.lean) · [Dependencies](Cost.log) · [Equal-length controls](gap.py) · [Data](gap.json) · [Replay](gap.log).
 * [Affine readings and one-level barrier](ACCESS.md) · [Trace and compressor](Trace.lean) · [Dependencies](Trace.log) · [Controls](boundary.py) · [Data](boundary.json) · [Replay](boundary.log).
+* [Implementation criterion](LEAKAGE.md) · [Disjoint bases](Bases.lean) · [Dependencies](Bases.log) · [Protocol](bases.py) · [Data](bases.json) · [Checks](bases.log).
 
 ## Rebuild
 
@@ -17,8 +18,8 @@ Use Python 3.12, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 a
 ~~~sh
 set -eo pipefail
 python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
-for name in flats boundary gap; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+for name in flats boundary gap bases; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 (cd native && python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/dictionary | diff -u verify.log -)
 ~~~
 
-[verify.py](verify.py) rebuilds all four handwritten modules together and checks every dependency report with warnings fatal. [Log](rebuild.log). The native certificate driver independently checks the unedited export in StandardReplay. Its isolated check with the unused import removed is recorded separately. The default Python runs compare the saved data byte for byte. Use --write on the three data generators for deliberate updates. The theorem statements indicate which steps have formal coverage. No general complexity implication is inferred from the finite runs.
+[verify.py](verify.py) rebuilds all five handwritten modules together and checks every dependency report with warnings fatal. [Log](rebuild.log). The native certificate driver independently checks the unedited export in StandardReplay. Its isolated check with the unused import removed is recorded separately. The default Python runs compare the saved data byte for byte. Use --write on the four data generators for deliberate updates. The theorem statements indicate which steps have formal coverage. No general complexity implication is inferred from the finite runs.
