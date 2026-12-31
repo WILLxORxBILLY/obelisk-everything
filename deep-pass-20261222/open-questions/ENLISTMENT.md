@@ -61,7 +61,7 @@ Two parts:
 | path of 6 | 21 | 0.6000 | equal weight; measured 0.6000 |
 
 - **Census**, over every start up to 6 items, up to isomorphism (202 starts), 50 rounds:
-  - every connected start with more than 3 meanings reaches equal weight (126 of 126);
+  - every connected start with more than 3 meanings reaches equal weight (126 of 126; proved for all 126 on Dec 31, `CONVERGENCE.md` §6);
   - of the 16 connected 3-meaning starts, 6 reach exactly 1/3, because their counts become equal, and 10 swing;
   - the 60 starts with more than 3 meanings and a split start graph were not examined.
   (corrected, audits N1-17, N1-18)
@@ -85,5 +85,5 @@ Two parts:
 
 ## Limits
 - (b) covers starts up to 4 items and runs up to 3 acts.
-- (c) and the census cover starts up to 6 items. The contraction argument is the linearization near equal weight, not a proof for every start.
+- (c) and the census cover starts up to 6 items. The contraction argument is the linearization near equal weight, not a proof for every start. (Dec 31: for the 126 census starts and 600 starts with twins, convergence under repeat rounds is now proved, `CONVERGENCE.md` §6; not for every start.)
 - The Palomar results are the study's own, with Lean proofs, which were not rerun here.

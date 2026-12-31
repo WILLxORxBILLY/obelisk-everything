@@ -11,7 +11,7 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
   - item 18, with the second part of 14: whether comparisons and symmetries force the Born-rule link, answered Free there. A detector can keep every symmetry and tie and still break the rule ("**The unconditional reconstruction fails.**", `3-studies/memory-and-records/earlier/minimum-recovery/falsification/README.md` l.5).
 - **Open, in the collection as well as here:**
   - **O22.1**, the intrinsic-origin question: whether the frame forces its own law of enactment. The Settlement keeps it open in the same paragraph as the line quoted above: "Keep the intrinsic-origin question as a research program." (l.113). F22 records it: "unless the law is itself derivable. Recorded as **O22.1**." (l.17).
-  - **Convergence from every start, for the adding process** (items 13 and 10).
+  - **Convergence from every start, for the adding process** (items 13 and 10). Since the sweep, proved for every census start and 600 starts with twins (`CONVERGENCE.md` §6); open for every start.
   - **The identification of the two quarter-turn routes** (item 17).
   - **The overnight record's open boundaries** (item 11). The Mac mini's rollouts may partly close them, since some work ran as Codex Cloud tasks.
   - **Smaller open parts** of items 1, 6, 14 and 15, listed in the table.
@@ -31,7 +31,7 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
 | 10 | The round process as a law of readings | the same question as 13 | as 13 |
 | 11 | The overnight record's open boundaries | open | the Mac mini's rollouts may partly close them |
 | 12 | Whether selection reads profiles only (P1) | answered here (F22's state restricts nothing, so P1 is a premise); the collection never derives P1 | none |
-| 13 | The start: convergence from every start | open for the adding process; for the turn version, proved on the full family with full support, and only written for other families | the adding process, every family |
+| 13 | The start: convergence from every start | open for the adding process (proved for every census start, Dec 31, `CONVERGENCE.md` §6); for the turn version, proved on the full family with full support, and only written for other families | the adding process, every family |
 | 14 | Joint readings, and the Born-rule tie above one qubit | the full family's joint law is the collection's (charge-observer); the tie above rank 2 is not in the collection; a consistency check at rank 4 is computed here | the joint law beyond two or three readings in families other than the full one |
 | 15 | How a formulation adds priorities and stops | partly: the collection has the progress test and results on priorities for laws that act one at a time; the deep pass's loop theorem for the adding round process is not in the collection | priorities for round laws in general |
 | 16 | The process weights and the fair law | answered in the collection (charge-observer) (`FAIR-LAW.md`, audit N8) | none |
@@ -46,7 +46,7 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
 - That "selection reads the present state" restricts nothing is the deep pass's argument from F22's definition of the state, not the Authority file's.
 
 **13 (with 10). Convergence to equal weight from every start.**
-- **Open for the adding process.** The deep pass's own line stands: "Still open: convergence from every start is checked, not proved."
+- **Open for the adding process.** The deep pass's own line stands: "Still open: convergence from every start is checked, not proved." (Dec 31, after the sweep: proved for every census start, `CONVERGENCE.md` §6; open for every start.)
 - **Proved for the turn version, on the full family.** The Redrawing Theorem: "Draw two independent charges from the current population, let one turn the other, and repeat using the new target law. For full initial support the system approaches the uniform law if finite." (`3-studies/gravity-and-charge/Obelisk-Charge-Persistence/README.md` l.5).
   - Its scope is the full family: "Let \(V\ne0\) have a nondegenerate alternating form \(B\) over \(\mathbb F_2\). Write \(D=V\setminus\{0\}\)." (l.11).
   - Its own extra inputs: "Probability, independence, a protocol for reusing controllers, and the choice to track a marginal are extra inputs." (l.9).
@@ -98,7 +98,7 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
 ## What this leaves
 - **Open in the collection as well as here:**
   - O22.1, whether the frame forces its own law of enactment (the Settlement's "research program");
-  - convergence from every start for the adding process (with the Redrawing Theorem as a template for the turn version on the full family);
+  - convergence from every start for the adding process (with the Redrawing Theorem as a template for the turn version on the full family; proved for every census start, Dec 31);
   - the identification of the two quarter-turn routes;
   - the overnight boundaries;
   - the smaller open parts listed in the table.

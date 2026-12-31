@@ -54,7 +54,7 @@ The whole bare frame is traced back here to the one primitive the register start
    - Over the whole fibre, every connected family had the same number of positive pairs per meaning (`whole_fibre_check.py`). That is what makes equal weight a fixed point of the share map. Here is the reason.
    - For a basis operator P, the Killing form K(P, P) is the trace of "commute with P twice". That sends Q to 4Q if Q anticommutes with P and to 0 if not, so K(P, P) = −4 × (number of family members other to P), with the anti-Hermitian basis iP. Checked for every P on five families.
    - On a simple algebra the Killing form is a fixed multiple of the trace form (Schur), and every Pauli has the same trace norm. So the number of partners, and hence of positive pairs per meaning, is the same for every meaning: 8, 6, 12 and 20 partners on su(4), sp(4), so(8) and sp(8). On the split so(4) it is the same on each piece (2).
-   - So for simple families, "equal weight is a fixed point of the share map" is now proved, not only checked. That it attracts is proved for the session's share map near equal weight for the full and edges families, and computed for the quadratic sets at ranks 4 to 8 (`contraction_ratio_check.py`); from every start it is checked, not proved. (corrected Dec 28, audit L3-17)
+   - So for simple families, "equal weight is a fixed point of the share map" is now proved, not only checked. That it attracts is proved for the session's share map near equal weight for the full and edges families, and computed for the quadratic sets at ranks 4 to 8 (`contraction_ratio_check.py`); from every start it is checked, not proved. (corrected Dec 28, audit L3-17) Dec 31: an explicit basin is proved for every connected family with ratio below 1 whose pairs are as there (`CONVERGENCE.md` §5), and convergence is proved for every census start up to 6 items and 600 starts with twins (§6); not for every start.
 
 ## In one sentence (my reading)
 
@@ -62,6 +62,6 @@ From one primitive, otherness, the register gives a binary symplectic space. Ask
 
 ## What is not settled
 
-- Convergence to equal weight from every start, under the session's round process and share map: checked, not proved. (corrected Dec 28, audit L3-22)
+- Convergence to equal weight from every start, under the session's round process and share map: checked, not proved. (corrected Dec 28, audit L3-22) Dec 31: proved for every census start up to 6 items and 600 starts with twins, for the exact round process and repeat rounds, without S6 (`CONVERGENCE.md` §6); still not proved for every start.
 - Why otherness should be read as operators. Not derived. The Core builds the Pauli form from its own moves X and Z and an independent complex scalar, and the register proposes the same reading (F8, F4 OF.3). The obelisk-local notes root X in the otherness law, but not Z, the sign or the scalar; D2 gives a commuting reading it calls exact (corrected Dec 28, audit L3-14, L3-16). Steps 3c to 3f say what the sign is and what one-bit sign rules give, but they do not derive the form from otherness or the readings W, I and P1 (corrected after audit K; names corrected Dec 28, audit M4b-09: it said "the decisions").
 - The Born rule: the tie requirement remains its premise (`MEASURE-FROM-THE-PROCESS.md`).
