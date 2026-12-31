@@ -1,76 +1,77 @@
-# Do the process weights meet the fair law as the rank grows? (Dec 31)
+# Process weights and the fair law as the rank grows (Dec 31; corrected after audit N8)
 
-Agent-written, 2026-12-31 (UTC). Billy: "keep going, forcibly answer the next open question". This answers the Open item in `../STATE.md`: "Whether the process weights meet the finite-law fair law (2^−length) as the rank grows, and what the missing zero meaning means there." Check: `../tools/fair_law_check.py` (log beside it). This file goes to its own audit before it is reported.
+Agent-written, 2026-12-31 (UTC). Billy: "keep going, forcibly answer the next open question". This takes the Open item in `../STATE.md`: "Whether the process weights meet the finite-law fair law (2^−length) as the rank grows, and what the missing zero meaning means there." Check: `../tools/fair_law_check.py` (log beside it). Audit: `../audit-20261228/N8.jsonl` (18 findings: 3 high, 8 medium, 7 low; all applied here).
 
-## The question, made exact
-- **The fair law.** The finite-law theorem (`3-studies/memory-and-records/continuation-readout/finite-law/README.md` l.3) starts: "Let F be a normalized, splitting, strictly positive real weight on binary return words." Its conclusion: "F(w) = 2^(−|w|)   for every finite word w." So every binary word of length k has weight 2^(−k).
-- **The process weights.** Equal weight on the family of meanings the process reaches.
-  - From one item per member, the round process keeps it (`MEASURE-FROM-THE-PROCESS.md`).
-  - From other connected starts with more than 3 meanings it tends there (checked, not proved).
-  - These weights rest on the session-built process S0 to S6 and the counting convention S2. They are not forced by the register (`../PREMISE-LEDGER.md`).
-- **A word.** The readings of one meaning, drawn with those weights, by k probes that are linearly independent.
-  - Comparing these words with the theorem's words is the comparison `MEASURE-FROM-THE-PROCESS.md` already makes ("near-fair single readings, off by the missing zero meaning"). It is a reading of the theorem's "words".
-  - Dependent probes cannot give a fair law. A probe that is the sum of two others always reads the sum of their readings (`many_readings_check.py`).
-- **The families.** The classified connected families (observatory O038; `contraction_ratio_check.py`):
+## The answer was already in the collection
+- **The charge-observer study** (`3-studies/gravity-and-charge/charge-observer/README.md`).
+  - Suppose "Every nonzero question has a common hit probability \(p\)." (l.34). Its Complete Record Theorem then gives the exact law of every joint reading: "\Pr(R|_E=a)=h\,\mathbf1_{a=0}+(1-h)2^{-d}" with "h=1-2p" (l.39 to 41).
+  - Its never-silent case is the full family: "If \(W\) has dimension \(d\) and the response is never silent, setting the zero-pattern probability to zero yields \(p=2^{d-1}/(2^d-1)\)." (l.55).
+  - Its Infinite Record Theorem is the limit as the rank grows: "With probability \(h\) the entire profile is silent. With probability \(1-h\) assign independent fair bits on a basis and extend linearly." (l.49).
+- **The deep pass's own MEASURE file** already has:
+  - the full family's single-probe lean, "A probe reads 1 on a share (N/2)/(N − 1) of the items" (l.27);
+  - the pattern counts, "each of the 2^k reading patterns occurs N/2^k times, except the all-silent pattern, which occurs once fewer" (l.111);
+  - the edges share: "For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows." (l.83).
+- **The quadratic count** is in the v7-ship quadric paper: "For $x\ne0$, $\#\{y:B(x,y)=1,\ Q(y)=0\}=\tfrac14\bigl(N+s-s\sigma(x)\bigr)$." (`2-core-and-proofs/20261222-repo-obelisk-v7-ship/papers/hyperbolic-quadric-supersaturation/hyperbolic-quadric-supersaturation.tex` l.303). It also gives the flat Walsh spectrum (l.300). MEASURE's table and `contraction_ratio_check.py` give the member-probe values.
+
+So the Open item was stale. This file restates the answer with its conditions, and adds at most:
+- the explicit distance;
+- the quadratic sets' behaviour over every length;
+- the even-mark edges case, checked.
+
+## The comparison, and its status
+- **The yardstick.** The finite-law theorem (`3-studies/memory-and-records/continuation-readout/finite-law/README.md` l.3) is about "a normalized, splitting, strictly positive real weight on binary return words", read through a supplied pair reader ("Form disjoint pairs from the stated origin, delete AA and BB, and send AB to A and BA to B."), with reproduction in every window and a finite linear span of continuation laws. Its conclusion is the fair law, 2^(−|w|) on every word.
+  - None of that structure is used here. Only the conclusion is used, as a yardstick: the uniform law on words of length k.
+  - The words compared are the readings of one meaning by k linearly independent probes. That is an analogy, not the theorem. MEASURE, after audit E-09: "Its single-reading share is not the 2^(−length) law on sequences".
+- **The weights.** Equal weight on the family of meanings the process reaches. They rest on:
+  - readings W and I, with enlistment, and premise P2;
+  - the act form `produce`;
+  - the start with one item per member, which MEASURE calls "a modelling choice";
+  - the session-built process S0 to S6, with the counting convention S2.
+  - From other connected starts with more than 3 meanings, equal weight is checked, not proved, and only up to rank 8 (edges up to 9 marks). Beyond that it is known only from one item per member.
+- **The families.** The classification is a written derivation, not Lean, resting on Seven's theorem and leaving out infinite rank (`3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` l.3 and l.23). Its families are:
   - the full family (every nonzero meaning);
-  - the two quadratic sets (the meanings where a hyperbolic or an elliptic quadratic form refining the comparison is 1);
-  - edges on N marks (pairs of marks, compared by the parity of their overlap).
+  - the quadratic sets (where a hyperbolic or an elliptic quadratic form refining the comparison is 1);
+  - edges on n marks (pairs of marks, compared by the parity of their overlap; n = d + 1 or d + 2).
 
-  The space has even dimension d, the rank, with N = 2^d meanings counting zero.
+  At small ranks they coincide: edges on 5 marks are the elliptic set at rank 4, edges on 6 marks are the full family at rank 4, and edges on 8 marks are the hyperbolic set at rank 6 (Classification l.19). The hyperbolic set at rank 4 is two silent triangles, not a connected family. So each verdict below is about a sequence of families as the rank grows. N = 2^d counts the meanings of the space, zero included.
 
-## The answer, family by family
-**Full family: yes, as the rank grows, and the whole difference is the missing zero meaning.**
-- k independent probes split all N meanings into 2^k equal groups, one per word, because the comparison is nondegenerate.
-- The zero meaning reads the all-silent word, and the process never holds it:
-  - `produce` acts only on positive pairs, and p + q is never zero when p and q compare positively;
-  - a turn fixes zero and sends nonzero meanings to nonzero meanings.
-- So every word has count N/2^k, except the all-silent word, which has one fewer. The process law is exactly the fair law with "nothing" removed: the fair law conditioned on a nonzero meaning.
-- Its distance from the fair law (total variation, from those counts) is (1 − 2^−k)/(N − 1). That falls to 0 as the rank grows.
-- At length k = d, the all-silent word has weight 0. So at the longest length the rank allows, the process law is not strictly positive. That is exactly the finite-law theorem's premise "strictly positive" failing. The zero meaning is the one word the process never reads.
+## What holds, given all of that
+**The full family.**
+- Each word of k independent probes has count N/2^k, except the all-silent word, which has one fewer (the charge-observer formula with h = −1/(N − 1); MEASURE l.111).
+- So the law is the uniform law conditioned on a nonzero meaning. Its total-variation distance from the uniform law, computed from the counts, is (1 − 2^−k)/(N − 1). For every fixed k it falls to 0 as the rank grows.
+- Up to length d, the law is strictly positive below length d, and has one zero-weight word at length d: the all-silent word, whose uniform weight 1/N is the zero meaning's.
+- This is not the theorem's premise. No law of readings in a finite space is strictly positive on words of every length: at length d + 1 half the words have weight 0, even with the zero meaning included (N8).
 
-**Quadratic sets: yes, as the rank grows, but more slowly.**
-- A single probe a reads 1 with weight 1/2 + s × 2^(d/2 − 1)/(2|S|), where s = ±1. The sign depends only on whether the quadratic form is 1 at a, and on the form's type.
-  - *Proof:* Q(m + a) = Q(m) + Q(a) + B(a, m). So summing (−1)^(Q(m) + B(a, m)) over all m gives ±2^(d/2), and half of that, with the opposite sign, is the sum of (−1)^B(a, m) over the set S where Q = 1.
-- Every word of k independent probes is within 2^(d/2 − 1)/|S| of 2^−k. This follows from the same sums, over the 2^k − 1 nonzero combinations of the probes.
-- Since |S| is about 2^(d − 1), the gap is about 2^(−d/2). It shrinks, but much more slowly than the full family's, which is about 2^(−d).
+**The quadratic sets.**
+- A single probe reads 1 with weight 1/2 ± 2^(d/2 − 1)/(2|S|). The sign is fixed by whether the form is 1 at the probe, and by the form's type (the quadric paper's count).
+- For each fixed length k, every word is within 2^(d/2 − 1)/|S| of 2^−k, which falls to 0.
+- Over all lengths up to the rank they do not approach the uniform law. At length d the distance is 1 − |S|/2^d, about 1/2, at every rank. The all-silent word already has weight 0 at length d/2 (hyperbolic: probes spanning a subspace where the form is 0) or d/2 + 1 (elliptic).
 
-**Edges on N marks: no.**
-- A probe that is one pair of marks reads 1 exactly on the pairs sharing one mark with it. That is 2(N − 2) of the N(N − 1)/2 pairs, a weight of 4(N − 2)/(N(N − 1)), which falls to 0 as the rank grows.
-- So the word "1" of length 1 does not tend to weight 1/2 for that probe.
+**The edges families.** A probe that is one pair of marks reads 1 with weight 4(n − 2)/(n(n − 1)), which falls to 0 (MEASURE l.83). Probes of about half the marks read 1 with weight near 1/2 (N8). So, read by pair probes, the edges families do not approach the uniform law.
+
+**Zero.**
+- From a connected start, the round process never holds the zero meaning: it performs only positive comparisons (S0), and then p + q is never zero. .obl's `produce` itself returns the zero profile for a silent pair.
+- An isolated start item has the zero meaning from the start, in 47 of the 202 tables up to 6 items. Its share falls to 0.
+
+## Verdict
+Given the analogy, the weights above, and total variation as the measure:
+- At each fixed word length, the full family and the quadratic sets tend to the uniform law, and the edges families read by pair probes do not.
+- Over all lengths up to the rank, only the full family does.
+- With a ratio measure (such as relative entropy), none does: in the full family the all-silent word of length d has weight 0, against a uniform weight of 1/N, at every rank.
+
+So "meets the fair law as the rank grows" is Free across these choices of measure and length range. It is Forced only once the measure, the range of lengths and the allowed probes are fixed. The missing zero meaning is, in the full family, the whole difference from the uniform law. The collection's charge-observer study already says this exactly.
 
 ## Least witnesses
-- **Full family, F2's minimal pair** (rank 2, N = 4, three meanings): one probe reads 1 with weight 2/3, not 1/2. With two independent probes, the words 01, 10 and 11 have weight 1/3 each and 00 never occurs; the fair law gives 1/4 each. The distance, 1/4, is the fair weight of the zero meaning.
-- **Quadratic, elliptic at rank 4** (10 meanings): single probes read 1 with weight 2/5 or 3/5.
-- **Edges, 7 marks** (rank 6, 21 meanings): a pair probe reads 1 with weight 10/21. With 31 marks it is 58/465, about 0.12.
+- **Full family at rank 2, from one item per member** (x, y, x + y): one probe reads 1 with weight 2/3. With two independent probes, the words 01, 10 and 11 have weight 1/3 each, and 00 has weight 0. From F2's minimal pair (x and y only), the round process's shares swing for ever (MEASURE), so this witness does not apply there.
+- **Quadratic, elliptic at rank 4:** single probes read 1 with weight 2/5 or 3/5. At length 4 the distance is 3/8.
+- **Edges, 7 marks:** a pair probe reads 1 with weight 10/21. With 31 marks it is 58/465.
 
-## Results (checked, exactly, by counting; `fair_law_check.py`)
-| Family | Ranks checked | Result |
-|---|---|---|
-| full | 2, 4, 6, 8, 10 | word counts N/2^k, all-silent one fewer, for every probe set tried (k up to 4); all-silent word of length d never read; distance (1 − 2^−k)/(N − 1): 1/6, 1/30, 1/126, 1/510, 1/2046 for k = 1 |
-| hyperbolic quadratic | 4, 6, 8, 10 | single-probe weights 1/3 or 2/3, 3/7 or 4/7, 7/15 or 8/15, 15/31 or 16/31, as predicted; largest word deviation (k ≤ 3) within the bound |
-| elliptic quadratic | 4, 6, 8, 10 | 2/5 or 3/5, 4/9 or 5/9, 8/17 or 9/17, 16/33 or 17/33, as predicted; within the bound |
-| edges | 5 to 31 marks | pair-probe weight 4(N − 2)/(N(N − 1)) exactly: 3/5, 10/21, 7/18, 18/55, 26/105, 19/105, 58/465 |
-
-## Verdict (force over every family, rank and independent probe set)
-- **Meets the fair law as the rank grows:** Forced yes for the full family and the quadratic sets. Forced no for the edges families.
-- **Equals the fair law at some finite rank:** Forced no, in every family.
-- **The missing zero meaning:** Forced. In the full family it is the whole difference: the process law is the fair law conditioned on "what is read is not nothing". The weight it removes from the all-silent word of length d is the zero meaning's own fair weight, 1/N. At that length it is also where the process law stops being strictly positive, the premise the finite-law theorem needs.
-
-## What was already known
-- That every pattern of k independent readings in the full family is equally likely except "silent to every probe", which is one short: `many_readings_check.py` (N = 16 and 64), and STATE's line "the weight knows only that what is read is not nothing".
-- The full family's pairwise covariance, −N/(N − 1)²: `MEASURE-FROM-THE-PROCESS.md`, "Two readings at once".
-- That the joint law of two or three readings is fixed by comparisons and sums in every family: `probe_relations_check.py`.
-- That reversible turns fix zero, so reaching zero needs "a separate, lossy step": `open-questions/README.md`, q4-008 and q4-009.
-
-New here:
-- the limit as the rank grows, with the exact distance;
-- where strict positivity fails (length d);
-- the quadratic sets' single-probe weights and word bound;
-- the edges families' failure.
-
-The sums used for the quadratic sets are the standard flat Walsh spectrum of a nondegenerate quadratic form.
-
-## Limits
-- The process weights are equal weight on the family reached. That is proved from one item per member, and from other starts it is checked, not proved. They rest on the session-built process and the counting convention S2.
-- Reading the theorem's words as the readings of one meaning by successive independent probes is a reading.
-- The quadratic word bound is checked on random probe sets with k up to 3; the bound itself is proved for every k.
+## Checked (`fair_law_check.py`, exactly, by counting)
+- **Full family, ranks 2 to 10:** the counts, and the distance computed from them, for k up to 4 (up to d).
+- **Quadratic sets, ranks 4 to 10:**
+  - the single-probe weights, as predicted;
+  - words with k ≤ 3 within the bound;
+  - the distance at length d, equal to 1 − |S|/2^d;
+  - an explicit zero-weight word at length d/2 (hyperbolic) or d/2 + 1 (elliptic).
+- **Edges:** 5, 6, 7, 8, 9, 10, 11, 12, 15, 21 and 31 marks (even counts taken modulo the all-ones vector), the pair-probe weight exactly.
+- The joint law of two or three readings is fixed by comparisons and sums at ranks 4 and 6, for probes in the family (triples sampled at rank 6; `probe_relations_check.py`).

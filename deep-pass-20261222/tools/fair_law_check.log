@@ -1,24 +1,28 @@
 FULL FAMILY (all nonzero meanings), N = 2^d:
-  d =  2, N =     4: word counts N/2^k, all-silent one fewer: True; all-silent word of length d has count 0; distance from fair: k=1 1/6, k=2 1/4, k=3 7/24
-  d =  4, N =    16: word counts N/2^k, all-silent one fewer: True; all-silent word of length d has count 0; distance from fair: k=1 1/30, k=2 1/20, k=3 7/120
-  d =  6, N =    64: word counts N/2^k, all-silent one fewer: True; all-silent word of length d has count 0; distance from fair: k=1 1/126, k=2 1/84, k=3 1/72
-  d =  8, N =   256: word counts N/2^k, all-silent one fewer: True; all-silent word of length d has count 0; distance from fair: k=1 1/510, k=2 1/340, k=3 7/2040
-  d = 10, N =  1024: word counts N/2^k, all-silent one fewer: True; all-silent word of length d has count 0; distance from fair: k=1 1/2046, k=2 1/1364, k=3 7/8184
-QUADRATIC FAMILIES (Q = 1):
-  d =  4 hyperbolic |S| =    6: single-probe weights [Fraction(1, 3), Fraction(2, 3)] (predicted [Fraction(1, 3), Fraction(2, 3)]); largest word deviation, k <= 3: 0.25000 (bound 0.33333)
-  d =  4 elliptic   |S| =   10: single-probe weights [Fraction(2, 5), Fraction(3, 5)] (predicted [Fraction(2, 5), Fraction(3, 5)]); largest word deviation, k <= 3: 0.15000 (bound 0.20000)
-  d =  6 hyperbolic |S| =   28: single-probe weights [Fraction(3, 7), Fraction(4, 7)] (predicted [Fraction(3, 7), Fraction(4, 7)]); largest word deviation, k <= 3: 0.12500 (bound 0.14286)
-  d =  6 elliptic   |S| =   36: single-probe weights [Fraction(4, 9), Fraction(5, 9)] (predicted [Fraction(4, 9), Fraction(5, 9)]); largest word deviation, k <= 3: 0.09722 (bound 0.11111)
-  d =  8 hyperbolic |S| =  120: single-probe weights [Fraction(7, 15), Fraction(8, 15)] (predicted [Fraction(7, 15), Fraction(8, 15)]); largest word deviation, k <= 3: 0.05833 (bound 0.06667)
-  d =  8 elliptic   |S| =  136: single-probe weights [Fraction(8, 17), Fraction(9, 17)] (predicted [Fraction(8, 17), Fraction(9, 17)]); largest word deviation, k <= 3: 0.05147 (bound 0.05882)
-  d = 10 hyperbolic |S| =  496: single-probe weights [Fraction(15, 31), Fraction(16, 31)] (predicted [Fraction(15, 31), Fraction(16, 31)]); largest word deviation, k <= 3: 0.02823 (bound 0.03226)
-  d = 10 elliptic   |S| =  528: single-probe weights [Fraction(16, 33), Fraction(17, 33)] (predicted [Fraction(16, 33), Fraction(17, 33)]); largest word deviation, k <= 3: 0.02652 (bound 0.03030)
-EDGES ON N MARKS (pairs of marks, overlap parity):
-  N =  5 marks (d =  4),  10 meanings: a pair-of-marks probe reads 1 with weight 3/5 = 0.6000 (predicted 3/5)
-  N =  7 marks (d =  6),  21 meanings: a pair-of-marks probe reads 1 with weight 10/21 = 0.4762 (predicted 10/21)
-  N =  9 marks (d =  8),  36 meanings: a pair-of-marks probe reads 1 with weight 7/18 = 0.3889 (predicted 7/18)
-  N = 11 marks (d = 10),  55 meanings: a pair-of-marks probe reads 1 with weight 18/55 = 0.3273 (predicted 18/55)
-  N = 15 marks (d = 14), 105 meanings: a pair-of-marks probe reads 1 with weight 26/105 = 0.2476 (predicted 26/105)
-  N = 21 marks (d = 20), 210 meanings: a pair-of-marks probe reads 1 with weight 19/105 = 0.1810 (predicted 19/105)
-  N = 31 marks (d = 30), 465 meanings: a pair-of-marks probe reads 1 with weight 58/465 = 0.1247 (predicted 58/465)
-PASS full family: fair law conditioned on "not nothing", distance (1 - 2^-k)/(N - 1), all-silent word of length d never read; quadratic: within 2^(d/2-1)/|S| of fair; edges: pair probes read 1 with weight 4(N-2)/(N(N-1)) -> 0
+  d =  2, N =     4: counts N/2^k, all-silent one fewer, and distance (from counts) = (1 - 2^-k)/(N - 1): True; distances k=1 1/6, k=2 1/4; all-silent word of length d: count 0
+  d =  4, N =    16: counts N/2^k, all-silent one fewer, and distance (from counts) = (1 - 2^-k)/(N - 1): True; distances k=1 1/30, k=2 1/20, k=3 7/120, k=4 1/16; all-silent word of length d: count 0
+  d =  6, N =    64: counts N/2^k, all-silent one fewer, and distance (from counts) = (1 - 2^-k)/(N - 1): True; distances k=1 1/126, k=2 1/84, k=3 1/72, k=4 5/336; all-silent word of length d: count 0
+  d =  8, N =   256: counts N/2^k, all-silent one fewer, and distance (from counts) = (1 - 2^-k)/(N - 1): True; distances k=1 1/510, k=2 1/340, k=3 7/2040, k=4 1/272; all-silent word of length d: count 0
+  d = 10, N =  1024: counts N/2^k, all-silent one fewer, and distance (from counts) = (1 - 2^-k)/(N - 1): True; distances k=1 1/2046, k=2 1/1364, k=3 7/8184, k=4 5/5456; all-silent word of length d: count 0
+QUADRATIC SETS (Q = 1):
+  d =  4 hyperbolic |S| =    6: single-probe weights ['1/3', '2/3'] (predicted ['1/3', '2/3']); largest word deviation, k <= 3: 0.25000 (bound 0.33333); distance at k = d: 5/8 (1 - |S|/2^d = 5/8); all-silent word for 2 probes: count 0
+  d =  4 elliptic   |S| =   10: single-probe weights ['2/5', '3/5'] (predicted ['2/5', '3/5']); largest word deviation, k <= 3: 0.15000 (bound 0.20000); distance at k = d: 3/8 (1 - |S|/2^d = 3/8); all-silent word for 3 probes: count 0
+  d =  6 hyperbolic |S| =   28: single-probe weights ['3/7', '4/7'] (predicted ['3/7', '4/7']); largest word deviation, k <= 3: 0.12500 (bound 0.14286); distance at k = d: 9/16 (1 - |S|/2^d = 9/16); all-silent word for 3 probes: count 0
+  d =  6 elliptic   |S| =   36: single-probe weights ['4/9', '5/9'] (predicted ['4/9', '5/9']); largest word deviation, k <= 3: 0.09722 (bound 0.11111); distance at k = d: 7/16 (1 - |S|/2^d = 7/16); all-silent word for 4 probes: count 0
+  d =  8 hyperbolic |S| =  120: single-probe weights ['7/15', '8/15'] (predicted ['7/15', '8/15']); largest word deviation, k <= 3: 0.05833 (bound 0.06667); distance at k = d: 17/32 (1 - |S|/2^d = 17/32); all-silent word for 4 probes: count 0
+  d =  8 elliptic   |S| =  136: single-probe weights ['8/17', '9/17'] (predicted ['8/17', '9/17']); largest word deviation, k <= 3: 0.05147 (bound 0.05882); distance at k = d: 15/32 (1 - |S|/2^d = 15/32); all-silent word for 5 probes: count 0
+  d = 10 hyperbolic |S| =  496: single-probe weights ['15/31', '16/31'] (predicted ['15/31', '16/31']); largest word deviation, k <= 3: 0.02823 (bound 0.03226); distance at k = d: 33/64 (1 - |S|/2^d = 33/64); all-silent word for 5 probes: count 0
+  d = 10 elliptic   |S| =  528: single-probe weights ['16/33', '17/33'] (predicted ['16/33', '17/33']); largest word deviation, k <= 3: 0.02652 (bound 0.03030); distance at k = d: 31/64 (1 - |S|/2^d = 31/64); all-silent word for 6 probes: count 0
+EDGES ON n MARKS (pairs of marks, overlap parity; even n taken modulo the all-ones vector):
+  n =  5 marks (rank  4),  10 meanings: a pair-of-marks probe reads 1 with weight 3/5 (predicted 3/5)
+  n =  6 marks (rank  4),  15 meanings: a pair-of-marks probe reads 1 with weight 8/15 (predicted 8/15)
+  n =  7 marks (rank  6),  21 meanings: a pair-of-marks probe reads 1 with weight 10/21 (predicted 10/21)
+  n =  8 marks (rank  6),  28 meanings: a pair-of-marks probe reads 1 with weight 3/7 (predicted 3/7)
+  n =  9 marks (rank  8),  36 meanings: a pair-of-marks probe reads 1 with weight 7/18 (predicted 7/18)
+  n = 10 marks (rank  8),  45 meanings: a pair-of-marks probe reads 1 with weight 16/45 (predicted 16/45)
+  n = 11 marks (rank 10),  55 meanings: a pair-of-marks probe reads 1 with weight 18/55 (predicted 18/55)
+  n = 12 marks (rank 10),  66 meanings: a pair-of-marks probe reads 1 with weight 10/33 (predicted 10/33)
+  n = 15 marks (rank 14), 105 meanings: a pair-of-marks probe reads 1 with weight 26/105 (predicted 26/105)
+  n = 21 marks (rank 20), 210 meanings: a pair-of-marks probe reads 1 with weight 19/105 (predicted 19/105)
+  n = 31 marks (rank 30), 465 meanings: a pair-of-marks probe reads 1 with weight 58/465 (predicted 58/465)
+PASS full family: uniform law conditioned on a nonzero meaning, distance (1 - 2^-k)/(N - 1) from the counts; quadratic: near uniform at fixed short lengths, about 1/2 away at length d, zero-weight words from length d/2 or d/2 + 1; edges: pair probes read 1 with weight 4(n-2)/(n(n-1))

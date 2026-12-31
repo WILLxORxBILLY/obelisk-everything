@@ -102,3 +102,11 @@ What N6 confirmed: the theorem and its proof, both inclusions (needing self-sile
 - **Credit.** The collection's admissible-operations studies already have in-place exchanges under once-per rules, and their order dependence.
 - **Direction versus order.** Direction and order were joined. With the direction fixed, KT is order-free in some starts.
 - **Smaller points.** Unnamed ingredients, a PASS part true by construction, and a missing step in the closure proof.
+
+## Audit N8: the fair-law answer (Dec 31)
+`N8.jsonl` holds 18 findings: 3 high, 8 medium, 7 low. All are applied in `open-questions/FAIR-LAW.md` and STATE.
+- **Already in the collection.** The full-family result, and its limit as the rank grows, are the charge-observer study's Complete and Infinite Record Theorems. The edges formula is in MEASURE, and the quadratic count is in the v7-ship quadric paper.
+- **The quadratic "yes"** holds only at each fixed word length. At length d the distance is about 1/2.
+- **The theorem comparison** is an analogy (audit E-09). Only its conclusion is used, as a yardstick.
+- **Strict positivity.** No finite-rank law of readings is strictly positive on words of every length. The missing zero does not make the theorem's premise fail.
+- **Smaller points.** Unnamed ingredients, a witness at F2's minimal pair that does not apply, distances printed from a formula rather than computed, isolated items with the zero meaning, small-rank coincidences of families, the classification's status, and one letter used for two things.
