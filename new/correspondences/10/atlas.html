@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six swaps · Obelisk 10</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f1eb;color:#142f3b;margin:0;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font:600 12px monospace;color:#126859;letter-spacing:1.5px}h1{font:normal clamp(32px,5vw,55px)/1.08 Georgia;margin:22px 0 12px}p{max-width:830px}button,select{font:inherit;border-radius:5px;border:1px solid #bbc5c6;color:inherit;background:#fffefa;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{background:#142f3b;color:white}label{display:flex;gap:7px;align-items:center;flex-wrap:wrap}input{accent-color:#086858}nav{margin:22px 0}.row{margin:15px 0}figure{margin:12px 0;border:1px solid #cfd5cf;border-radius:8px;overflow:auto;background:#fffefa}figure svg{width:100%;display:block}output{display:block;background:#e2ebe6;padding:15px;border-left:4px solid #086858}a{color:#086858}details{margin-top:16px}summary{cursor:pointer;color:#076452}footer{margin-top:28px;border-top:1px solid #bdc7c3;padding-top:16px;font-size:14px}@media(max-width:600px){main{padding:14px}figure svg{min-width:715px}button,select{font-size:14px}}
+</style>
+<main><header><span>OBELISK  /  CORRESPONDENCES 10</span><span>Q₈ × C₂</span></header>
+<h1>The reference inside the block</h1>
+<p>Can a closed word reveal the phase it acquired? Follow a loop, commission the readout and try to find two unnamed central sectors. Everything here is an exact model or a stated noise experiment.</p>
+<nav><button>01 · Six swaps</button><button>02 · Reference</button><button>03 · Blind ports</button><button>04 · Contacts</button></nav>
+<div class="row"><label>Twist <select id="t"></select></label><label>Graph <select id="j"><option>00</option><option>01</option><option>10</option><option>11</option></select></label></div>
+<section><div class="row"><label>Swap <input id="step" type="range" min="0" max="6" value="6"></label><button id="next">Next step</button><label>Pair gauge <input id="gauge" type="range" min="0" max="9" value="3"></label></div>
+<figure></figure><output></output>
+<details><summary>How to read the diagram</summary><p>Coordinates are first letter and two-letter prefix product. The total is always the quaternion minus. Vertical moves alter the right pair. Only their three exponents enter the sign. Horizontal moves are ordinary swaps. Vary the gauge to see the intermediate phases change while the total stays fixed. This plate uses an address in T.</p></details></section>
+<section hidden><div class="row"><label>Population p <input id="pop" type="range" min="0" max="100" value="50"></label><label>Coherence retained <input id="vis" type="range" min="0" max="100" value="100"></label><button id="perfect">Balanced dual</button></div>
+<figure></figure><output></output>
+<details><summary>Calibration assumptions</summary><p>Prepare a pure superposition with weights p and 1−p. Multiply the off-diagonal entries by the chosen visibility. Return through the inverse pulse and measure the starting label. The deliberate dephasing control sets the off-diagonal entries to zero. A hidden change of apparatus between trials voids this comparison.</p></details></section>
+<section hidden><div class="row"><label>Installed T <select id="active"></select></label><label>Readings <input type="range" min="0" max="8" value="8" id="n"></label><button id="probe">Next reading</button><label><input type="checkbox" id="reveal">Show hidden entries</label></div>
+<figure></figure><output></output>
+<details><summary>Decision rule</summary><p>Each observed bit is a product of the port membership bit and a graph bit. Keep every installation consistent with the observations. The eight tested entries form a cycle. The display counts 48 installations, including six physically different placements of the zero twist. Revealing hidden entries never changes the inference.</p></details></section>
+<section hidden><div class="row"><label>Rank <select id="rank"><option>8</option><option>6</option></select></label><label>Cycle edge <select id="link"><option value="0">7 → 39</option><option selected value="1">39 → 103</option><option value="2">103 → 71</option><option value="3">71 → 7</option></select></label><label>Cross matrix <input id="cross" type="range" min="0" max="15" value="15"></label></div><figure></figure><output></output></section>
+<div class="row"><button id="save">Export current SVG</button></div>
+<footer><a href="Sector.md">Marking proof</a> · <a href="Loop.md">Loop proof</a> · <a href="Readout.md">Calibration proof</a> · <a href="Sources.md">Source ledger</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),all=s=>[...document.querySelectorAll(s)],A=n=>Array.from({length:n},(_,i)=>i),ink='#173343',tea='#007564',rust='#b1462b',mist='#dde6e1',mut='#526875',white='#fffefa';
+const T=(x,y,s,n=17,c=ink,a='start',ser=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'" font-family="'+(ser?'Georgia,serif':'Arial,sans-serif')+'">'+s+'</text>';
+const L=(x,y,u,v,c=mist,w=2)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+const R=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+c+'"/>';
+const C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const B=n=>n.toString(2).padStart(3,'0').split('').reverse().join(''),bits=n=>n.toString(2).padStart(2,'0'),pairs=[3,5,9,6,10,12],names=s=>A(4).filter(i=>s>>i&1).map(i=>'ABCD'[i]).join(' + '),G=(t,j)=>(t&1)^((t>>1)&j&1)^((t>>2)&(j>>1));
+A(8).forEach(t=>$('t').add(new Option(B(t)+(t<2?[' · zero',' · C76'][t]:' · mixed'),t)));$('t').value=1;
+pairs.forEach(s=>$('active').add(new Option(names(s),s)));$('active').value=9;
+let page=0;
+function plate(i,title,s,cap,out){
+all('figure')[i].innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 1000 520"><title>'+title+'</title>'+R(0,0,1000,520,white)+T(30,34,'OBELISK   /   10.0'+(i+1)+'     •     POINTED WALL',14,tea)+T(966,34,i==3?'F8   /   F18':'b u v   '+B(+$('t').value),16,mut,'end')+T(30,79,title,34,ink,'start',true)+L(30,99,970,99)+s+L(30,462,970,462)+T(30,496,cap,17,mut)+'</svg>';all('output')[i].textContent=out}
+const m=(a,b)=>a^b^((a%4)*(b%4)&&a%4%3+1!=b%4?4:0);
+function loop(t,j){
+let a=1+8*(j>>1),b=2+8*(j&1),c=m(a,b),n=+$('step').value,k=+$('gauge').value;
+let u=(x,y)=>x*y?k*(x*x+3*x*y+5*y)%14:0;
+let P=(x,y,z)=>((7*((t&1)*(x&1)*(y&1)*(z>>1&1)+(t>>1&1)*(x&1)*(y>>3)*(z>>3)+(t>>2)*(x>>1&1)*(y>>3)*(z>>3))+u(y,z)-u(m(x,y),z)+u(x,m(y,z))-u(x,y))%14+14)%14;
+let d=[P(a,b,c),P(c,a,b),P(b,c,a)],sum=d.reduce((x,y)=>x+y)%14,part=d.slice(0,Math.ceil(n/2)).reduce((a,b)=>a+b,0)%14;
+let p=[[175,166],[175,387],[421,387],[421,277],[298,277],[298,166],[175,166]],s='';
+for(let x of [175,298,421])s+=L(x,166,x,387);for(let y of [166,277,387])s+=L(60,y,421,y);
+for(let i=0;i<6;i++)s+=L(...p[i],...p[i+1],i<n?(i%2?ink:tea):mist,6);
+for(let i=0;i<6;i++){let [x,y]=p[i];s+=C(x,y,21,i==n%6?rust:ink)+T(x,y+6,''+(i==0&&n==6?6:i),17,white,'middle')}
+s+=C(60,166,15,tea)+T(60,136,'ref',15,tea,'middle');
+['A','B','C'].forEach((v,i)=>{s+=T(175+i*123,431,'X = '+v,16,mut,'middle')+T(475,172+i*110,'Y = '+v,16,mut)});
+s+=L(570,118,570,437)+T(607,148,'GRAPH  '+bits(j)+'     /     TOTAL  z',16,tea)+T(607,188,'A, B, C   =   '+[a,b,c].join(', '),23);
+d.forEach((x,i)=>{s+=T(607,237+40*i,['ABC','CAB','BCA'][i],19)+T(930,237+40*i,x+' / 14 turns',18,i<Math.ceil(n/2)?tea:mut,'end')});
+s+=T(607,376,'Accumulated phase',17,mut)+T(607,419,part+' / 14 turns',30,ink,'start',true);
+plate(0,'One returning word and one stationary word',s,'Swaps executed   '+n+' / 6      ·      Gauge '+k+'      ·      Full loop sign   '+(sum?'−1':'+1'),'The reference stays in the same block. The completed graph '+bits(j)+' has sign '+(sum?'−1':'+1')+' for every displayed gauge.');return sum}
+function pulse(t,j){
+let p=+$('pop').value/100,v=+$('vis').value/100,r=G(t,j),d=p*p+(1-p)**2,h=2*p*(1-p)*v,blank=d+h,flip=d-h,s='';
+let pc=x=>(100*x).toFixed(1)+'%';
+for(let i=0;i<=4;i++){let x=56+128*i;s+=L(x,145,x,397)+T(x,426,i*25+'%',15,mut,'middle')}
+let path='';for(let i=0;i<=100;i++){let a=i/100;path+=(i?'L':'M')+(56+5.12*i)+' '+(397-249*4*a*(1-a)*v)}
+s+='<path d="'+path+'" fill="none" stroke="'+tea+'" stroke-width="5"/>'+C(56+p*512,397-249*2*h,9,rust)+T(56,129,'Contrast vs. initial population',17,ink)+L(56,397,568,397,mut);
+[blank,d,flip].forEach((x,i)=>{let y=162+82*i;s+=T(630,y,['Blank return','Dephased','Sign reversal'][i],16)+T(950,y,pc(x),17,ink,'end')+R(630,y+12,320,16,mist)+R(630,y+12,320*x,16,i==2?rust:tea)});
+s+=T(630,413,'Contrast   '+pc(2*h),24,tea);
+plate(1,'What the terminal comparison can see',s,'p = '+pc(p)+'      ·      Visibility '+pc(v)+'      ·      Return probability for graph '+bits(j)+'    '+pc(r?flip:blank),'The blank and dephased controls predict the sign-reversal return probability of '+pc(flip)+'. Worst direct error is '+pc(Math.max(1-blank,flip))+'.');return 2*h}
+function scan(t){
+let S=+$('active').value,n=+$('n').value,Q=[0,1,4,6,9,11,14,15].slice(0,n),read=(a,b,k)=>(a>>(k>>2)&1)*G(b,k%4),cands=[];
+for(let a of pairs)for(let b of A(8))if(Q.every(k=>read(a,b,k)==read(S,t,k)))cands.push([a,b]);
+let sets=[0,1].map(i=>new Set(cands.map(c=>c[i]))),s='';
+for(let i=0;i<4;i++){s+=T(80,188+71*i,'ABCD'[i],20)+T(174+100*i,135,bits(i),17,mut,'middle');
+for(let j=0;j<4;j++){let k=i*4+j,x=130+100*j,y=150+71*i,on=Q.includes(k),bit=read(S,t,k);s+=R(x,y,88,59,on?(bit?rust:ink):mist)+T(x+44,y+39,on||$('reveal').checked?(bit?'−':'+'):'·',30,on?white:mut,'middle')}}
+s+=T(583,163,'COMPATIBLE INSTALLATIONS',15,tea)+T(583,231,cands.length,60,ink,'start',true)+T(583,290,'Twist',17,mut)+T(583,328,sets[1].size==1?B(cands[0][1]):sets[1].size+' possibilities',24)+T(583,380,'Active addresses',17,mut)+T(583,418,sets[0].size==1?names(cands[0][0]):sets[0].size+' pairs',24);
+plate(2,'Locating the active pair without port names',s,'Readings   '+n+' / 8      ·      Dark cells are measured      ·      Rust marks a negative sign',n==8&&!t?'Even all sixteen readings cannot locate T at zero twist.':cands.length+' of 48 installations remain consistent with the measured entries.');return cands.length}
+function draw(){contact();let t=+$('t').value,j=$('j').selectedIndex;loop(t,j);pulse(t,j);scan(t)}
+function tab(i){page=i;document.querySelector('main>.row').style.display=i==3?'none':'flex';all('section').forEach((s,k)=>{s.hidden=i!=k;all('nav button')[k].setAttribute('aria-pressed',i==k)})}
+all('nav button').forEach((b,i)=>b.onclick=()=>tab(i));all('input,select').forEach(v=>v.oninput=draw);
+$('next').onclick=()=>{$('step').value=(+$('step').value+1)%7;draw()};$('probe').onclick=()=>{$('n').value=(+$('n').value+1)%9;draw()};$('perfect').onclick=()=>{$('vis').value=100;$('pop').value=50;draw()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([all('svg')[page].outerHTML],{type:'image/svg+xml'}));a.download=['loop','reference','ports','contacts'][page]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function contact(){
+let n=$('rank').selectedIndex?6:8,r=+$('link').value;
+if(n==6){r=0;$('link').value=0}$('link').disabled=n==6;
+let B=n==6?[36,20,11,4,2,1]:[22,41,73,134,97,146,148,104];
+let lin=x=>B.reduce((m,y,i)=>m^(y*(x>>i&1)),0),bit=x=>[...x.toString(2)].filter(a=>a=='1').length%2,b=(x,y)=>bit(lin(x)&y),w=n==6?51:204;
+let seq=[7,39,103,71,7],p=seq[r],q=seq[r+1],good=a=>a.every((x,k)=>a.slice(k+1).every(y=>b(x,y))),V=A(1<<n);
+let choices=V.filter(k=>good([p,q,k,k^p^q^w])),ok=choices.length,s='';
+let m=+$('cross').value;
+let ys=n==6?[7,39]:seq;
+ys.forEach((x,i)=>{let y=145+i*64,sig=b(w,x);if(i<ys.length-1)s+=L(71,y,71,y+64,i==r?rust:mist,6);
+s+=C(71,y,21,i==r||i==r+1?ink:mist)+T(71,y+6,x,16,i==r||i==r+1?white:ink,'middle')+T(115,y+5,'h = '+sig,17,sig?tea:mut)});
+s+=L(222,124,222,435)+T(257,154,'VOLUME GRADE',14,mut)+T(258,202,w,40,ink,'start',true)+T(257,245,'ORDERED COMPLETIONS',14,mut)+T(257,298,ok,44,ok?tea:rust,'start',true)+T(258,348,ok?'One admissible chart':'Incompatible endpoints',18)+T(258,389,ok?[p,q,choices[0],choices[0]^p^q^w].join('  ·  '):'Need two hits on the total',20,ok?tea:rust);
+s+=L(553,124,553,435)+T(595,151,'INDEPENDENT CROSS TEST',15,mut);
+for(let i of A(4)){let x=628+225*(i>>1),y=208+119*(i%2);for(let j=i+1;j<4;j++){let a=628+225*(j>>1),d=208+119*(j%2),on=(i>>1)==(j>>1)||((m>>(i*2+j-2))&1);s+=L(x,y,a,d,on?tea:mist,on?5:2)}}
+for(let i of A(4)){let x=628+225*(i>>1),y=208+119*(i%2);s+=C(x,y,22,ink)+T(x,y+6,'pqrs'[i],19,white,'middle')}
+s+=T(740,402,m==15?'UV = −VU':m?'Nonproportional':'UV = VU',22,m==15?rust:ink,'middle',true);
+plate(3,'Which endpoints can carry mask 51?',s,'Rank '+n+'     ·     Selected edge '+p+' → '+q+'     ·     Green edges are positive comparisons. Pale edges are silent.','The left calculation fixes the four-slide question. The right experiment varies cross comparisons independently. A generated grade still needs authorization to act.');return ok}
+draw();tab(0);
+</script></html>
