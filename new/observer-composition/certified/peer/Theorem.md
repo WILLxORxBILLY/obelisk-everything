@@ -1,0 +1,60 @@
+# Noisy recovery by packing the remaining products
+
+## Result
+
+Use the promised reusable class and public nondegenerate coefficient metric g congruent to I from [the pinned theorem](Quadratic-acquisition.md). Work in a public orthonormal chart. Each query gives one bit $C(x,y,z)$ for a freely selected triple on **one fixed frame**. Assume honest delivery except for the specified response errors. [Binding](Binding.md) gives a way to establish the profile promise in a narrower physical fault model.
+
+**Theorem P5.** There is a polynomial-time adaptive decoder with $H=O(1+\log^* r)$ batches and $O(r^2)$ scalar calls per attempt. Constants are absolute for bounded-error batches. It has the following distinct guarantees.
+
+1. With strictly fewer than $1/(2\cdot64^3)$ of the bits wrong **in each batch**, even adversarially, each attempt either names the exact unordered frame or flags an oversized cell. The flag probability is $\exp(-\Omega(\sqrt r))$ as r grows. Restart on flag gives zero error and expected quadratic calls. The executable uses sharper integer budgets.
+2. For an adversary concentrating up to T bit flips anywhere, there is a zero-error version using expected $O(r^2+H T)$ calls. In particular $T=O(r^2/H)$ preserves quadratic scaling. This does **not** prove global constant-fraction resilience for a time-adaptive adversary.
+3. If every raw answer has conditional probability of error at most a fixed $p<1/2$ given the complete past and current question, a hard quadratic cap suffices for recovery except with probability $\exp(-\Omega_p(\sqrt r))$, counting flags as failures. This includes a binary symmetric channel. No zero-error claim holds under full-support stochastic noise.
+4. A **fixed corrupted table** at any density strictly below $21/128$ in the specified uniform-triple metric admits the same asymptotic high-confidence conclusion with a gap-dependent constant. The threshold is sharp. [Proof](Static.md).
+
+These query orders are optimal for fixed small failure probability, by the frame count. For deterministic bounded length q and uniform frames at most $2^q$ leaves can name different frames. A randomized decoder succeeding with probability at least $1-\delta$ on every frame has $2^q\ge(1-\delta)M_r$ by averaging, already on the noiseless subproblem. For zero-error expected length use the peer prefix argument. The result concerns scalar calls. It does not bound physical turns by the same count.
+
+## 1. Simultaneous recovery in different cells
+
+Let $W_i$ be the current orthogonal cells. Inductively each is the span of its actual atoms, with a known local orthonormal basis $e_{ij}$. Start with the entire public chart. Let s be the largest cell size, flatten the bases into $u_1,\ldots,u_r$ and form **transversals**
+$$v_j=\sum_{i:\dim W_i\ge j}e_{ij},\quad 1\le j\le s.$$
+Given k public selectors $x_h$, the entire next batch before coding is the box
+$$A_{haj}=C(x_h,u_a,v_j),\qquad k\times r\times s.$$
+For $u_a=e_{i\ell}$, every term outside cell i vanishes, since the true atom coordinates of that argument vanish there. Thus A contains exactly the columns of every local multiplication map for every selector, padded with known zeros. This use of the shared atom basis is essential. Orthogonality of arbitrary coordinate subspaces would not imply vanishing.
+
+For each selector split the surviving pieces by the images of this projection and its complement. These commute because their actual atom matrices are diagonal. Matrices acquired before the first of the k splits restrict to all later pieces. Compute local coordinates by pairing with the old basis, apply the known matrix and embed back. Orthonormalize each image by the peer elimination algorithm. Pieces of dimension at most three are finished. There is no access to the atom labels in any choice. At the final stage take the s transversals themselves as selectors. On a cell these restrict to all its basis vectors and zeros. Distinct atoms have different coordinate lists, so the joint eigencells are singletons. Hence a box of size $rs^2$ finishes all cells simultaneously. This last box learns only the remaining **local** tensors.
+
+## 2. A schedule with few adaptive rounds
+
+Set $L=\lceil(\log_2 r)/2\rceil$. After t independent uniformly random selector bits per atom use
+$$k=\min(2^{\lfloor t/2\rfloor},L-t)$$
+new independent uniform public vectors, and increase t by k. These give independent unbiased atom coordinates under the unknown invertible basis change. One can pre-sample the selectors, but the bases in the queries depend on previous results. Before each box, including the final one, flag if
+$$s>\max(4,\lceil4r/2^t\rceil).$$
+Keep tiny finished cells unchanged. Once all cells have dimension at most three return their sorted union. The implementation can also split some already solved small pieces within a batch without affecting the criterion.
+
+**Probability of a flag.** For the ideal process any cell of size above three is contained in an equal-prefix bucket on t bits. Each bucket count has mean $\mu=r/2^t\ge \sqrt r/2$. A multiplicative Chernoff bound gives probability at most $(e^3/4^4)^\mu$ of exceeding $4\mu$. Summing over all prefixes up to L costs less than $4\sqrt r$ times the worst of these bounds. This argument uses the ideal pre-sampled selectors, without conditioning bucket sizes on earlier success. For every finite rank there is positive probability of balanced prefixes, e.g. assign consecutive integers to the atoms starting at zero and reveal least significant bits first. Independent restarts therefore cost a bounded expected factor uniformly in r. No probabilistic acceptance of a wrong projection occurs under the bounded batch budget.
+
+**Cost.** Each random stage uses at most $O(r^2 2^{-t/2})$ entries under the cap. The sum is bounded by a geometric series over integer t. The terminal size is $O(\sqrt r)$, giving $O(r^2)$ further entries. Once t is large, two successive untruncated updates increase it to at least $2^t$, since the first increases it by at least t and the second by at least $2^t$. This proves the iterated-log bound, including one truncated update and the terminal batch. Here H counts the precomputed maximum stages, optionally plus one wiring batch. For bounded small ranks one may finish directly.
+
+## 3. Turning a box into actual scalar questions
+
+A binary linear code on an axis of length n has generator rows $g_i$ and length N. Replace the list of n profiles along that axis by the N actual profiles obtained by those XORs. Do the same on the other axes. By trilinearity the clean readings are exactly the tensor-product encoding of the box. **Each coded bit is asked directly.** Encoding an already damaged box would give no such correction. There is no need for an oracle that mixes answers after measurement. Apply the same construction to a bilinear pilot with two axes.
+
+Suppose each axis decoder reconstructs a line whenever fewer than $h_i$ of its $N_i$ bits are wrong. Decode successive axes. A bad first-axis line costs at least $h_1$ errors, so fewer than $\prod h_i$ errors leave fewer than $\prod_{i>1}h_i$ bad lines. Even if every entry of every bad decoded line is wrong, each fixed first-message-coordinate slice has fewer than that many errors. Induct. Thus the strict threshold is $\prod h_i$, with no assumption on placement. This is a conservative correction guarantee, not a claim that failure starts exactly there.
+
+**Explicit polynomial component code in [codes.py](codes.py).** For n≤4 take b=n. Otherwise choose the least b≥3 with $2^b\ge2\lceil n/b\rceil-1$. Pad into $k=\lceil n/b\rceil$ binary b-bit symbols. Use evaluation of a degree <k polynomial at $2k-1$ distinct points in the field of $2^b$ elements. The implementation finds a monic irreducible polynomial by trial division through degree $\lfloor b/2\rfloor$ and uses polynomial-basis arithmetic. Existence is the usual finite-field theorem. The evaluation map is binary linear and has symbol distance at least k by the root bound.
+
+For b=1 use the identity bit. For $2\le b\le7$ use the affine evaluation code on $b-1$ bits of length $2^{b-1}$ and distance $2^{b-2}$. For larger b greedily extend a binary linear space in length $8b$ by a vector at distance at least b from the previous space. At each step fewer than $2^b$ forbidden balls each have volume at most $2^{8b H_2(1/8)}$, whose product is strictly below $2^{8b}$ by the binomial entropy bound. Old differences remain unchanged and new ones lie outside the forbidden balls. Exhaustive search is polynomial in n because $b=O(\log n)$, though expensive. Let m,d denote inner length and guaranteed distance.
+
+Use nearest inner word, followed by polynomial interpolation with $e=\lfloor(k-1)/2\rfloor$ symbol errors. Solve $Q(t_i)=y_i E(t_i)$ for a monic E of degree e and $\deg Q< k+e$. The true locator padded to degree e and Q equal to its product with the message polynomial give a solution. Every solution has that same quotient, by at least $2k-1-e\ge k+e$ correct roots of the difference. Thus
+$$N=(2k-1)m=O(n),\qquad h=\lceil d/2\rceil\lceil k/2\rceil,\qquad h/N\ge1/64.$$
+The last inequality follows from $d/m\ge1/8$ and the two half-distance factors. Outside the radius, the decoder can return arbitrary values.
+
+**Padding and global errors.** Repeat each coded bit an odd R times before line decoding. Majority multiplies the strict threshold by $(R+1)/2$, so the threshold is at least $\alpha$ times batch length with $\alpha=1/(2\cdot64^3)$. To withstand T errors in any one or all batches take the least odd R making the batch length at least $\lceil(T+1)/\alpha\rceil$. This costs less than that floor plus twice the unpadded length. Sum over H. A flip on one pilot endpoint can corrupt at most one paired bit when endpoints are never reused. The measured examples use the actual integer thresholds, without this pessimistic global padding.
+
+**Stochastic errors.** For each underlying scalar with fixed conditional bound p, repeat an odd constant number so the conditional majority error is at most $\alpha/4$, using $\exp(-2R(1/2-p)^2)$. For paired readings apply the rule to each raw endpoint at half that allowance. Conditional bounds give binomial upper tails by successive conditioning of the exponential moment. For a batch of N coded bits the probability of $\alpha N$ or more errors is at most $\exp(-2(3\alpha/4)^2N)$. Every nonempty box includes an axis of length r. Union bound over H, adding the ideal flag bound. This proof allows error dependence subject to the stated fresh conditional guarantee. The empirical 1% trials omit this very conservative amplification. With full-support independent flips any finite accepting path for one frame has positive probability on another frame, so almost-sure zero-error finite stopping for both is impossible.
+
+**Implementation boundary.** [acquire.py](acquire.py) and [codes.py](codes.py) realize successful paths and the oversized-cell flag. They are proof and research code. Outside promised radii an inconsistent projection can trigger a linear algebra exception. Treat any failed consistency or runtime check as no certified result. Never install a value on exception. The stochastic theorem charges every excessive-corruption event as failure, including undetected wrong outputs. The operation count is polynomial in r for the stated quadratic schedules. Storing a batch of replies uses $O(r^2)$ bits. The prototype materializes requests and auxiliary lookup tables, so that statement does not price its entire working memory.
+
+## Reproducible accelerated example
+
+At rank 80, the schedule takes 1,1,2 selectors and then the terminal transversals. The [independent algebraic scalar test](checks.py) recovers the frame using 246,016, 134,912, 87,296 and 198,400 coded comparisons respectively, including bursts of 1,023, 639, 191 and 127 errors. These finite costs exceed reading the unprotected calibrated tensor at this rank. They demonstrate the construction under damage, without a practical crossover claim. Forcing every selector to zero exercises the oversized-cell rejection path.

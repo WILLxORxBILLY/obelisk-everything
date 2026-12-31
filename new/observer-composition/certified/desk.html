@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer 41 · Certifying geometry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#142f3a;font:16px/1.48 system-ui,sans-serif;--deep:#102f3b;--teal:#006959;--red:#aa3923;--faint:#dae1dd}
+main{padding:22px clamp(10px,3vw,40px);max-width:1280px;margin:auto}
+header,footer,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+header,footer{justify-content:space-between}
+header,.cap,footer,small{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.075em}
+header{border-bottom:2px solid;padding-bottom:9px}footer{border-top:1px solid #b0bcb8;padding-top:14px;margin-top:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.06}h1{font-size:clamp(32px,4vw,52px);margin:19px 0 8px}h2{font-size:28px;margin:0 0 13px}
+nav,.line,p{margin:12px 0}
+button,select,input{font:inherit;max-width:100%;color:inherit}
+button,select{cursor:pointer;border:1px solid #b0bbb8;border-radius:4px;background:#fffefa;padding:8px 11px;font-size:14px;line-height:1.3}
+button:hover{border-color:var(--teal)}button.on{background:#184456;border-color:#184456;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc911d}
+.grid,.bars{display:grid;gap:14px;grid-template-columns:1.2fr 1fr;margin:15px 0}
+.grid>*,.bars>*{min-width:0}
+.bars{grid-template-columns:repeat(4,1fr);background:var(--deep);color:white;gap:1px}
+.bars>div{padding:15px;border-right:1px solid #4e6870}
+.bars b{display:block;font:500 clamp(20px,2.25vw,31px) monospace;color:#9be8ce;overflow-wrap:anywhere}.bars b.hot{color:#ffb699}
+.card{border:1px solid #c5cec9;background:#fffefa;padding:19px;border-radius:6px}
+.muted{font-size:14px;color:#47616b}.cap{color:#4f6570;margin:10px 0}
+.note{padding:12px 16px;border-left:5px solid var(--teal);background:#dfede4;margin:10px 0 0}.warn{border-color:var(--red);background:#f8e6dc}
+svg{display:block;width:100%;height:auto}svg text{font:15px system-ui;fill:var(--deep);text-anchor:middle;dominant-baseline:central}
+.nums,.matrix,.pills,.minis{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.matrix{grid-template-columns:repeat(6,1fr)}.pills{grid-template-columns:repeat(2,1fr)}.minis{grid-template-columns:repeat(4,1fr)}
+.nums>*{text-align:center;padding:8px 1px;min-width:0;background:#e5ebe5;font:15px monospace}
+.nums .changed,b.r,.r{color:var(--red)}.matrix>*{padding:7px 2px;min-width:0;text-align:center;font:15px/1.45 monospace}.matrix .used,.active{background:#cbe5dc}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--faint);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.meter{background:#e2e9e4;height:13px;margin:7px 0 12px}.meter i{display:block;height:100%;background:var(--teal)}
+kbd{font:14px monospace}input[type=range]{width:100%;accent-color:var(--teal)}
+@media(max-width:805px){.grid{display:block}.card{margin:10px 0;padding:13px}.bars{grid-template-columns:1fr 1fr}.bars>div{padding:9px}.bars small,.cap,footer{font-size:11px}nav button{flex:auto}button,select{padding:7px;font-size:13px}td,th{font-size:13px}.nums>*{font-size:12px}.minis button{font-size:12px}}
+.swatch{display:inline-block;width:12px;height:12px;margin-right:5px}.orange{color:#934024}.rows{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}.rows button{padding:6px 1px;font:13px monospace}button.fail{background:#f5d7ca;color:#802c16}button.on{background:#153648!important;color:white!important}button,select{font-size:14px}small{overflow-wrap:anywhere}@media(max-width:1160px){.rows{grid-template-columns:repeat(7,1fr)}.bars b{font-size:18px}}</style><main>
+<header><span>OBELISK &nbsp; / &nbsp; Observer 41</span><span id="folio"></span></header>
+<nav id="nav"></nav><div id="page"></div>
+<footer><span>Source-bound comparison &nbsp; / &nbsp; low bit first</span><span>Direct computation · offline</span></footer></main>
+<script>
+const D=__DATA__,tabs=['Discovery','Reuse','Exact costs','Delivery','Switching','Learning','Ledger'],$=x=>document.getElementById(x),init={tab:0,id:75,alt:0,form:656,x:17,y:2,fresh:0,num:4,sharp:0,miss:15,route:0,i:0,j:2,prior:1,n:2,noise:1,r:32},s={...init}
+const L=n=>Array.from({length:n},(_,i)=>i),par=x=>x?1^par(x&(x-1)):0, dual=(t,x)=>x^(t&&par(x&15)?15:0),arr=(n,f)=>L(n).map(f).join(''),pad=(n,w=2)=>String(n).padStart(w,0)
+const titleBar=(name,intro,items)=>'<h1>'+name+'</h1><p>'+intro+'</p><div class=bars>'+items.map(([a,b,c])=>'<div><small>'+a+'</small><b class="'+(c?'hot':'')+'">'+b+'</b></div>').join('')+'</div>'
+const note=(x,w)=>'<div class="note '+(w?'warn':'')+'">'+x+'</div>',cap=x=>'<div class=cap>'+x+'</div>',grid=(a,b)=>'<div class=grid>'+a+b+'</div>', card=(h,b)=>'<section class=card><h2>'+h+'</h2>'+b+'</section>', cols=(v,other=[])=>'<div class=nums style="grid-template-columns:repeat('+v.length+',1fr)">'+v.map((x,i)=>'<span class="'+(other.length&&other[i]!=x?'changed':'')+'">'+x+'</span>').join('')+'</div>'
+const btn=(k,i,v,c='')=>'<button data-k="'+k+'" data-v="'+i+'" aria-pressed="'+(s[k]===i)+'" class="'+c+(s[k]===i?' on':'')+'">'+v+'</button>',opt=(k,V,c='line')=>'<div class='+c+'>'+V.map((x,i)=>btn(k,i,x)).join('')+'</div>'
+const svg=(w,h,b)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img">'+b+'</svg>',txt=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c,w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',G='#007568',R='#b54d27',mint='#cde8dc',rose='#ffd4bc',light='#e1e6e1'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const pickList=(k,I)=>'<select aria-label="'+k+'" id="'+k+'">'+I.map(z=>'<option value="'+z+'"'+(s[k]==z?' selected':'')+'>'+z+'</option>').join('')+'</select>',seq=(k,lo,hi)=>'<input aria-label="'+k+'" type="range" id="'+k+'" min="'+lo+'" max="'+hi+'" value="'+s[k]+'">',bar=(v,c=G)=>'<div class=meter><i style="width:'+100*v+'%;background:'+c+'"></i></div>'
+const circ=(x,y,l,c)=>dot(x,y,17,c)+txt(x,y,l),ids=Object.keys(D.full.records).filter(k=>k.endsWith('/0')).map(parseFloat).sort((a,b)=>a-b),sum=A=>A.reduce((x,y)=>x^y,0)
+function discovery(){
+ let r=D.full.records[s.id+'/'+(s.id<0?0:s.alt)],ok=r.status[2],T=['Transfer','Unit','Read five bits','Compile','Use & repeat']
+ return titleBar('Discover the frame, then use it','The 30-position program receives a fixed positive bank. Choose a cubic ID or a calibration fault (−1, −2). Names in this view are diagnostics.',[['Cubic ID',s.id],['Live readings',r.code.join('')],['Decision',ok?'Emit':'Refuse',!ok],['Live product',r.live[0]]])+
+ grid(card('One common tape',cap('Native installation · select an example')+pickList('id',ids)+' '+[0,75,432,656,800].map(x=>btn('id',x,x)).join(' ')+opt('alt',['Short set + pairs','Complement + pairs'])+cap('Actual input positions · decimal profiles')+cols(r.inputs.slice(0,10))+cols(r.inputs.slice(10,20))+cols(r.inputs.slice(20))+
+ table(['Stage','Evidence'],T.map((t,i)=>[t,[r.status[0]?'Pass':'Fail',r.status[1]?'Pass':'Blocked',r.code.join(' '),r.output.join(' · '),r.live.join(' · ')][i]]))),
+ card('Released actors',svg(360,208,arr(6,i=>path('M'+(30+60*i)+' 50v98',light,3)+circ(30+60*i,29,1<<i,light)+circ(30+60*i,169,r.output[i],ok?mint:rose))+txt(180,87,'Five measured bits')+arr(5,i=>circ(86+47*i,123,r.code[i],r.code[i]?mint:light)))+
+ cap('Original · repeated · compiled')+cols(r.live)+note(ok?'Both banks give the same value on this downstream challenge. The certificate covers every operand by the decoded cubic.':'Refusal masks the launch and the release. Live zeros carry no positive service claim.',!ok)+
+ '<p class=muted>Changing to the complementary set keeps every cubic answer. Even a correct compiled frame cannot identify the physical population. Fault controls have only one installation.</p>'))
+}
+function mult(d){
+ let A=L(6).map(i=>L(6).map(j=>i==j?1<<i:0)),p=0
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++){
+  if((d>>p++)&1)for(let a of [i,j,k,5])for(let b of [i,j,k,5])if(a!=b)A[a][b]^=(1<<i|1<<j|1<<k|32)^(1<<a)^(1<<b)
+ }
+ return (x,y)=>{let v=x&y;for(let i=0;i<6;i++)if(x>>i&1)for(let j=0;j<6;j++)if(i!=j&&(y>>j&1))v^=A[i][j];return v}
+}
+function reuse(){
+ let M=mult(s.form),x=s.x,y=s.y,w=M(x,y),t=M(x,w),eligible=(i,j)=>!s.fresh||!!(i&&i!=63&&j&&j!=63&&i!=j&&(i^j)!=63)
+ let count=0,hits=0,canvas=arr(64,i=>arr(64,j=>{
+  let allow=eligible(i,j),v=M(i,j),bad=v!=M(i,v)
+  if(allow){count++;if(bad)hits++}
+  return allow&&bad?'<rect x="'+(30+5*i)+'" y="'+(12+5*j)+'" width="5" height="5" fill="'+R+'"/>':''
+ }))
+ let hit=hits/count
+ return titleBar('What a repeat can disprove','Every cell is recomputed from the selected ten-bit calibrated cubic. Rust cells show a real discrepancy in the mathematical product. A passed trial alone never certifies the source.',[['Rejecting pairs',hits+' / '+count],['One trial',(100*hit).toFixed(2)+'%'],['Trials',s.num],['All pass',((1-hit)**s.num).toPrecision(3)]])+
+ grid(card('Selector × operand',svg(368,365,'<rect x="30" y="12" width="320" height="320" fill="'+light+'"/>'+canvas+path('M'+(32.5+5*x)+' 12v320 M30 '+(14.5+5*y)+'h320','#153648',1)+dot(32.5+x*5,14.5+y*5,4,'#183e96')+txt(186,349,'selector x →')+txt(12,169,'y'))+'<p class=muted>The crosshair selects the displayed pair. Rows increase downward. Pale cells include any excluded dependent pairs.</p>'),
+ card('Read the same value twice',cap('Cubic ID · all 1,024 products')+pickList('form',L(1024))+' '+[0,75,656,800,432].map(i=>btn('form',i,i)).join(' ')+opt('fresh',['Uniform','Independent mod c'])+cap('x = '+x+'   /   y = '+y)+seq('x',0,63)+seq('y',0,63)+cols(['y',y,'xy',w,'x(xy)',t])+note((w==t?'This pair passes.':'This pair refutes reuse.')+(!eligible(x,y)?' Excluded by this policy.':''),w!=t)+cap('Independent trials · '+s.num)+seq('num',1,20)+bar(1-(1-hit)**s.num)+
+ '<p class=muted>Any invalid stable calibrated product fails with probability at least 27/64 under uniform sampling. The bound is attained at IDs 656 and 800. The chart above uses the exact selected distribution.</p>'))
+}
+function costs(){
+ let q=s.sharp,checks=[D.checks.fixed,D.checks.proposal][q],pop=Object.keys(D.checks.labels).map(Number),seen=pop,lines=checks.map(([m,x,y,z])=>{seen=seen.filter(d=>!par(d&m));return [m,[x,y,z].join(' · '),seen.length]})
+ return titleBar('A promise changes the price','All panels shown here follow the agreeing path of the standard frame. Every scalar probe is a decomposable row. A negative equality check alone cannot distinguish another legal frame from an invalid product.',[['Rank',6],['Admissible',352],['Goal',q?'Equality':'Frame / no'],['Optimal bits',checks.length]])+
+ grid(card('Who still agrees?',opt('sharp',['Return frame or refuse','Test proposed frame'])+table(['Mask','Triple','Survivors'],lines)+cap('Remaining candidates · logarithmic scale')+arr(lines.length,i=>bar(Math.log2(lines[i][2]+1)/Math.log2(353)))+note(q?'Every three-row prefix leaves a set no fourth admissible row can separate. Five suffice.':'There are 32 frame answers and at least one refusal. Six bits suffice even on a fixed schedule.')),
+ card('The structural premise',table(['Population','Products','Exact return'],[['All calibrated',1024,10],['≤ 9 shared slots',352,6],['Positive calibrated',32,5]])+
+ cap('Paired signatures · two entire selectors')+cols([1,2,4,8,16,32])+cols([0,0,1,1,0,0])+cols([0,0,0,0,1,1])+
+ '<p>Identical signatures occur twice. Two complete operators suffice under the slot bound. Each operator costs up to six scalar probes in this chart.</p>'+note('ID 432 fits ten positive slots and agrees on both whole operators. It defeats this shortcut. The complete positive decoder rejects it.',true)))
+}
+function contact(){
+ const f=[1,2,8,11,31,47,52,59],h=s.miss,m=f.map((x,i)=>h>>i&1?x:0),w=sum(m),p=1^sum(m.filter(x=>x&1)),tags=[15,183].map(x=>par(x&h)),r=D.contact.runs.find(x=>x.loss==h)
+ return titleBar('The same sum can hide a lost product','The unit activates all eight paths of product 656. Toggle a source to omit its return. Both observations come from the intermediate that acts on operand 1.',[['Omission mask',h],['Sum residual',w,w],['Two extra bits',tags.join(''),tags.some(Boolean)],['Delivered value',p,p!=1]])+
+ grid(card('One opportunity per role',cap('Select a native run, or toggle arbitrary lanes')+[0,15,183,184,1].map(i=>btn('miss',i,i)).join(' ')+svg(410,204,arr(8,i=>{let a=30+i*50;return circ(a,27,f[i],light)+path('M'+a+' 48v'+(m[i]?35:76),m[i]?R:G,3)+txt(a,98,m[i]?'×':'↓')+circ(a,147,m[i]?'–':f[i],m[i]?rose:mint)+txt(a,185,i)}))+'<div class=line>'+arr(8,i=>btn('miss',h^(1<<i),(m[i]?'Restore ':'Omit ')+i))+'</div>'+cap(r?'Recorded .obl run · '+r.ops+' instructions':'Algebraic preview · not a recorded native run')),
+ card('Two contact probes',cap('Tap 15 · active on positions 0–3')+cols(L(8).map(i=>15>>i&1))+cap('Tap 183 · active on 0, 1, 2, 4, 5, 7')+cols(L(8).map(i=>183>>i&1))+table(['Claim','Outcome'],[['Delivered sum equals 63',w?'No':'Yes'],['Correct on operand 1',p==1?'Yes':'No'],['All returns present',h?'No':'Yes']])+note(!h?'All returns present in this model of independent losses.':w?'The ordinary sum already rejects.':p!=1?'The aggregate passes and the product is wrong. The extra taps reject.':'Even this operand hides the omission. Operand 4 exposes it. The extra taps reject.',h)+
+ '<p class=muted>At most one contact per lane, honest incidence and a grounded output are premises. A matched permutation can survive all parity tests.</p>'))
+}
+
+function switching(){
+ let Ld=D.ledger,i=s.i,j=s.j,k=s.route,Rc=[Ld.short.banks[''+i+j],Ld.certify.banks[''+i+j],Ld.certify.shadow['00'],Ld.short.bypass['22'],Ld.shuffle][k],names=['0','75','656','800']
+ return titleBar('What persists across calls?','The short plan uses two readers on one chain. The three-chain plan learns both products and exhibits a disagreement on every refusal if the ordered pair stays fixed.',[['First bits',Rc.first.join('')],['Repeat',Rc.second.join('')],['Decision',Rc.passes?'Emit':'Refuse',!Rc.passes],['Turns',Rc.turns]])+
+ grid(card('Actual native traces',opt('route',['One chain','Three chains','Clone','Bypass','Drift'])+(k<2?cap('First product')+opt('i',names)+cap('Replacement')+opt('j',names):cap('Fixed adversarial control'))+
+ table(['Banks','First','Relaunch','Repeat'],Rc.trial.map((v,t)=>[Rc.sources[t].map(z=>names[z]).join(' → '),...v]))+cap('Released frame')+cols(Rc.emitted)),
+ card('Which pair was served?',svg(338,220,arr(4,a=>txt(96+65*a,17,names[a])+txt(38,57+44*a,names[a])+arr(4,b=>circ(96+b*65,57+a*44,Ld.short.banks[''+a+b].passes?'✓':'×',a==i&&b==j&&k<2?'#f8c462':a==b&&a<2?mint:rose))))+
+ '<p class=muted>Rows give first products. Columns give repeated products. Both plans have this same decision matrix under a fixed pair.</p>'+note(['Two readings on each side identify the first product and witness every bad pair.','The first two chains identify both products. The third catches both constant invalid products.','Both numerical products are correct. An equal copy took over.','The first invalid product was simply copied to the output. No repeat occurred.','All three pairs are bad. Their combined bits match the first frame exactly.'][k],k>1)))
+}
+function learning(){
+ let H=D.learn,A=s.prior?H.partial:H.free,n=Math.min(s.n,A.miss.length),v=A.miss[n-1],sigs=['All six','Indexed loss','One error','Compacted loss','One coordinate'],value=f=>f.split('/').map(Number).reduce((x,y)=>x/y)
+ return titleBar('A learned answer is a proposal','Freeze the candidate before fresh challenges. Only trusted same-source readings shrink the space of alternatives. The two columns on the right concern the trained real-valued channels.',[['Trusted rows',s.prior?5:0],['New readings',n],['Worst false pass',v],['One lie · exact',s.prior?'7 or 9':'12 or 14']])+
+ grid(card('Sharp minimax agreement',opt('prior',['Fresh start','Five trusted rows'])+cap('Query budget · '+n)+seq('n',1,A.miss.length)+table(['Reads','Optimal','Best-first plan'],A.miss.map((r,i)=>[i+1==n?'→ '+n:i+1,r,s.prior?A.anytime[i]:r]))+note(s.prior?'At two challenges, committing to optimal first-read detection raises the optimum miss rate from 7/31 to 7/30.':'A common nested sequence of randomized panels can attain all ten prices.')),
+ card('Does the missing index matter?',opt('noise',sigs)+table(['Model','Radius ≥','Radius ≤'],['cycle','panel'].map(t=>{let row=D.margins[t][s.noise];return [t,value(row.lower).toFixed(10),value(row.upper).toFixed(10)]}))+cap('Guaranteed cycle radius · linear')+bar(value(D.margins.cycle[s.noise].lower)/1.1)+note(value(D.margins.cycle[s.noise].lower)>.2?'A radius of 0.2 is safe here.':'A radius of 0.2 permits a collision.',value(D.margins.cycle[s.noise].lower)<.2)+'<p>Six released model outputs encode 32 possible sign labels. The smallest separation changes when a missing index is suppressed. A decoded sign carries no evidence of its physical source.</p>'))
+}
+function ledger(){
+ let r=s.r,d=(r-1)*(r-2)*(r-3)/6,n=2*r-7,m=Math.ceil(Math.log2(Math.ceil(r/2))),A=D.full.cost
+ let stages=['transfer','unit','identify','decode','serve','repeat','compiled','undo']
+ return titleBar('Which bill is being paid?','The left panel counts clean scalar questions at the chosen rank. The right panel counts actual instructions in the fixed six-dimensional positive program.',[['Rank',r],['Exact unrestricted',d],['Trial cap',n],['Whole masks · k ≤ 3',m]])+
+ grid(card('Scalar contract',cap('Rank '+r+' · 5 through 128')+seq('r',5,128)+table(['Question','Price'],[['Return / refuse',d],['Promised search · mean ≤',r*(r-1)],['One reuse trial ≤',n],['Trials for miss ≤ 10⁻⁶',Math.ceil(Math.log(1e-6)/Math.log(37/64))]])+
+ cap('Balanced certification · proof order')+svg(360,117,arr(3,i=>arr(1<<i,j=>{let w=340/(1<<i),u=j*w+10;return '<rect x="'+u+'" y="'+(2+39*i)+'" width="'+(w-4)+'" height="32" rx="3" fill="'+[mint,light,'#f2dcbc'][i]+'"/>'+txt(u+w/2,18+39*i,Math.floor((j+1)*r/(1<<i))-Math.floor(j*r/(1<<i)))})))+
+ '<p>At each nontrivial split first check the projection, then test the remaining cross terms. Bounded excess limits their rank. Squares of cell sizes sum to quadratic order.</p>'),
+ card('Native stages · cumulative',table(['Through','Steps','Turns','Slots'],stages.map(z=>[z,...A[z]]))+note('630 independent header entries. 52,248 verification readings in addition to the decision. The controller, contact incidence and continuing service are supplied.')))
+}
+const renderers=[discovery,reuse,costs,contact,switching,learning,ledger]
+
+function show(){
+ $('folio').textContent='0'+(s.tab+1)+' / 07'
+ $('nav').innerHTML=tabs.map((a,i)=>btn('tab',i,(i+1)+' · '+a)).join('')
+ $('page').innerHTML=renderers[s.tab]()
+}
+document.onclick=e=>{let a=e.target.closest('button');if(!a)return;let k=a.dataset.k,v=+a.dataset.v;s[k]=v;if(k=='prior')s.n=Math.min(s.n,5);show();if(k!='tab')document.querySelector('button[data-k="'+k+'"][data-v="'+v+'"]')?.focus({preventScroll:true})}
+document.onchange=e=>{if(e.target.id){s[e.target.id]=+e.target.value;show();$(e.target.id)?.focus({preventScroll:true})}}
+document.onkeydown=e=>{if(/^[1-7]$/.test(e.key)){s.tab=+e.key-1;show()}}
+show()
+</script></html>

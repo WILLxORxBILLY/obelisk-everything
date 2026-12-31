@@ -1,3 +1,7 @@
+# Can the receiver certify the geometry it discovers?
+
+[41 · Certification under bounded excess](REPORT-41.md) · [Interactive atlas](certified/index.html) · [Seven plates](certified/evidence/plates.pdf) · [Proof map](certified/ATLAS.md) · [Releases](releases/README.md)
+
 # Did the write return to its source?
 
 [40 · The return path](REPORT-40.md) · [Interactive atlas](resident/index.html) · [Seven plates](resident/evidence/plates.pdf) · [Proof map](resident/ATLAS.md) · [Releases](releases/README.md)
