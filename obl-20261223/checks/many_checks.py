@@ -1,4 +1,5 @@
-# Agent-written, 2026-12-31. Checks for ManyQuestions.lean: on three wires, step 25's five axes are questions every two other;
+# Agent-written, 2026-12-31. Checks for ManyQuestions.lean (every line below is listed here): on three wires, step 25's
+# five axes are questions every two other;
 # for random mixes of whole-number tables their leans lie in the ball (squares add to at most the whole squared); a table kept
 # by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans; the state of
 # ball_full fills random points and points on the edge (the axes themselves are checked on the first line); pushes and turns
@@ -149,3 +150,24 @@ for c in range(5):
 d2,told,hid=parts(edgeT); ok18&=hid==0 and d2+told==1
 same=[[basis[0],basis[1]],[basis[0],basis[1]]]; d2,told,hid=parts(same); ok18&=told==0 and d2+hid==1
 print('step 18: 100 random records: lean squared + told + hidden = 1, told and hidden at least zero; a forcing record hides nothing, a record of alike branches tells nothing:',ok18)
+# Stronger edge tests (single tables always lie on the five-way surface, so the tests above for gap zero and a forcing record
+# would pass for any table): mixes of two tables forced on 3/5 of axis c plus 4/5 of axis d have gap zero, random two-table
+# mixes do not; a record whose branches are such mixes hides nothing, one with random two-table branches hides something.
+# And step 13's single direction fails for X and Z of one wire of three: the table 1 at 000 and at 111 has whole 2, leans 0.
+def forced_mix(c,d):
+    T=lambda f:{x:Fr(3,5)*ax[c](f)[x]+Fr(4,5)*ax[d](f)[x] for x in C3}
+    out=[]
+    for f0 in random.sample(basis,8):
+        f={x:f0[x]+T(f0)[x] for x in C3}
+        if any(f.values()): out.append(f)
+        if len(out)==2: return out
+okm=True
+for _ in range(20):
+    c,d=random.sample(range(5),2); fm=forced_mix(c,d); okm&=form(fm,fm)==0
+    rm=[{x:random.randint(-3,3) for x in C3} for _ in range(2)]; okm&=form(rm,rm)>0
+d2,told,hid=parts([forced_mix(0,1),forced_mix(2,3)]); okm&=hid==0
+d2,told,hid=parts([[{x:random.randint(-3,3) for x in C3} for _ in range(2)] for _ in range(3)]); okm&=hid>0
+X1=lambda f:{x:f[(1-x[0],x[1],x[2])] for x in C3}; Z1=lambda f:{x:(-f[x] if x[0] else f[x]) for x in C3}
+g={x:int(x in [(0,0,0),(1,1,1)]) for x in C3}
+okm&=ip(g,g)==2 and ip(g,X1(g))==0 and ip(g,Z1(g))==0
+print('edges with mixes: forced mixes have gap zero and random mixes do not; forced branches hide nothing and random ones hide something; 1 at 000 and 111 lies inside the X, Z ball of one wire:',okm)

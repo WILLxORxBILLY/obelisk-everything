@@ -1,4 +1,5 @@
-/- Agent-written, 2026-12-31. Steps 13 to 18 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
+/- Agent-written, 2026-12-31. The main claims of steps 13 to 18 for many questions at once, and the ball is full, with
+conditions (DERIVATION steps 13 to 18; "Not done here").
 Steps 13 to 18 are proved for one pair (the questions X and Z): a state of one pair has a whole t and leans x, z, and no direction gets a negative
 weight exactly when x² + z² ≤ t² (the cone); a state forced on Z is balanced on X (right angles); dropping the lean on X
 raises the gap t² - x² - z² by x² (forgetting). Here the same for any number of questions every two other, on any cases,
@@ -16,12 +17,12 @@ plain table, and two questions are other when they anticommute.
   whole numbers, by Lagrange; over other ordered rings a real condition) is a state, up to a factor above zero: the columns of t + Σ l i Q i, and plain tables of those weights. On the way: each question is traceless (tr_zero),
   and a combination done twice is the sum of the squared amounts times the plain table (pair_sum). five_axes_full: so on
   three wires. one_plain_not_full: with one question that is the plain table the ball is not full; one question can fail,
-  two suffice (what the filling needs is that each question is traceless). whole_nonneg: the whole is never below zero.
+  two suffice (the construction here uses that each question is traceless). whole_nonneg: the whole is never below zero.
 - step 15, the geometry: a push along c (evidence, the step a + b c) mixes the whole with the lean on c and multiplies the
   other leans by a² - b² (push_parts); a turn in the plane of c and d (the step p + q c d) turns the leans on c and d and
   multiplies the whole and the other leans by p² + q² (turn_parts). So both keep the form of any two states, whole times
   whole less leans times leans, up to the factor (a² - b²)² or (p² + q²)² (push_form, turn_form), and so the gap. The push is
-  Obl.lean's push along Z by weights a² and b², up to 2 (evidence whose counts are squares); a distance for many questions
+  Obl.lean's push along Z by weights (a + b)² and (a - b)², up to 2 (evidence whose counts are squares); a distance for many questions
   is not defined here, and with a = ± b, or p = q = 0, the factor is zero.
 - step 16, the gap: it is zero when the state is forced on a question of the span (a combination with amounts whose squares
   add to one; forced_closes); over a field, if it is zero and the whole is above zero, the state is forced on the
@@ -42,10 +43,10 @@ plain table, and two questions are other when they anticommute.
   every branch leans as before looking (record_edges). The record is read jointly with every question of the set (a label on
   which table, or a record on other wires); the adding up to one is algebra, and only hidden ≥ 0 uses the questions.
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-count of arrangements, wear over many steps, and step 15's distance lines, for many questions. many_checks.py also
-checks pushes, turns, the gap's two ends, the copy, and the record.
+count of arrangements, wear over many steps, and step 15's distance lines, for many questions.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
-whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
+whole-number tables on three wires, the edge of the ball, the filling state for random points, pushes and turns, the gap's
+two ends with the examples above, the copy, and the record with its edges. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -80,10 +81,6 @@ theorem S_nonneg {ι : Type} (l : List ι) (g : ι → R) (h : ∀ i, i ∈ l �
   induction l with
   | nil => simp [S]
   | cons i l ih => simp only [S]; have := h i List.mem_cons_self; have := ih (fun j hj => h j (List.mem_cons_of_mem i hj)); grind
-theorem S_le {ι : Type} (l : List ι) (g h : ι → R) (e : ∀ i, i ∈ l → g i ≤ h i) : S l g ≤ S l h := by
-  induction l with
-  | nil => simp [S]
-  | cons i l ih => simp only [S]; have := e i List.mem_cons_self; have := ih (fun j hj => e j (List.mem_cons_of_mem i hj)); grind
 theorem S_term {ι : Type} (l : List ι) (g : ι → R) (h : ∀ i, i ∈ l → 0 ≤ g i) (i : ι) (hi : i ∈ l) : g i ≤ S l g := by
   induction l with
   | nil => simp at hi
@@ -374,7 +371,7 @@ axes add up, squared, to at most the whole squared -/
 theorem five_axes_ball (ss : List σ) (f : σ → C3 → R) :
     S [0, 1, 2, 3, 4] (fun i => lean cases3 axis ss f i * lean cases3 axis ss f i) ≤ whole cases3 ss f * whole cases3 ss f :=
   cone_many cases3 [0, 1, 2, 3, 4] (by decide) axis axes_questions ss f
-/-! Every point of the ball is a state. Questions as tables of numbers: mat Q i x y is Q i of the plain table at x, read at y. -/
+/-! Every point of the ball is a state, with conditions (ball_full). Questions as tables of numbers: mat Q i x y is Q i of the plain table at x, read at y. -/
 def dl [DecidableEq δ] (y : δ) : δ → R := fun x => if x = y then 1 else 0
 def mat [DecidableEq δ] (Q : ι → (δ → R) → (δ → R)) (i : ι) (x y : δ) : R := Q i (dl x) y
 theorem ip_dl [DecidableEq δ] (L : List δ) (hL : L.Nodup) (x : δ) (hx : x ∈ L) (h : δ → R) : ip L (dl x) h = h x := by
@@ -568,10 +565,10 @@ theorem dens_eq [DecidableEq ι] (hIs : Is.Nodup) (t : R) (l : ι → R) (gs : L
         (S Is (fun i => l i * mat Q i x d) * (t * dl d y) + S Is (fun i => l i * mat Q i x d) * S Is (fun j => l j * mat Q j y d))) (fun d _ => by grind)]
     rw [S_add, S_add, S_add, a1, a2, a3, a4]; grind
   rw [p1, p2]; grind
-/-- **Every point of the ball is a state** (ball_full). With at least two questions every two other, for any whole t > 0 and
+/-- **Every point of the ball is a state, up to a factor** (ball_full). With at least two questions every two other, for any whole t > 0 and
 leans l whose squares fall short of t² by a sum of squares (one square over the real numbers, four over the fractions), the state
 made of the columns of t + Σ l i Q i and of plain tables of those weights has whole 2 t N · t and leans 2 t N · l i, where N
-is the number of cases; with t > 0 and at least one case that factor is above zero, so the state is the point (t, l) -/
+is the number of cases; with t > 0 and at least one case that factor is above zero, so the state is at the point (t, l), up to that factor -/
 theorem ball_full [DecidableEq ι] (hIs : Is.Nodup) (two : ∃ a b, a ∈ Is ∧ b ∈ Is ∧ a ≠ b) (t : R) (l : ι → R) (gs : List R)
     (hg : S gs (fun γ => γ * γ) = t * t - S Is (fun i => l i * l i)) :
     whole L (mixL L gs) (mixT Q Is t l) = (2 * t * S L (fun _ => (1 : R))) * t ∧
@@ -802,7 +799,7 @@ theorem dbl_dbl (i i' j j' : ι) (F : δ × δ → R) (x y : δ) :
     apply S_congr; intro y' _; rw [← S_mul]; apply S_congr; intro x'' _; rw [← S_mul])]
   rw [S4_perm]; apply S_congr; intro x'' _; apply S_congr; intro y'' _
   rw [S_prod, S_mul_r_aux]; apply S_congr; intro x' _; rw [S_mul_r_aux]; apply S_congr; intro y' _; grind
-/-- **A doubled question is a question: done twice it is the plain table** (dbl_sq) -/
+/-- **A doubled question, done twice, is the plain table** (dbl_sq) -/
 theorem dbl_sq (i : ι) (hi : i ∈ Is) (F : δ × δ → R) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
     dbl L Q i i (dbl L Q i i F) (x, y) = F (x, y) := by
   rw [dbl_dbl L hL Is Q hQ]
@@ -854,7 +851,8 @@ theorem copy_gap {σ : Type} (ss : List σ) (f : σ → δ → R) :
       S Is (fun i => lean (prodL L L) (fun ij : ι × ι => dbl L Q ij.1 ij.2) (prodL ss ss) (fun p => tens (f p.1) (f p.2)) (i, i)) := by
   unfold form; rw [whole_copy]; congr 1; apply S_congr; intro i hi; rw [wear L hL Is Q hQ i i hi hi]
 end Mat2
-/-! Step 16 for many questions: the gap is zero exactly when forced on one question of the span, greatest when balanced. -/
+/-! Step 16 for many questions: the gap is zero when forced on one question of the span (and, over a field, only then), greatest
+when balanced. -/
 /-- **Forced on a question of the span closes the gap** (forced_closes): if a state is forced on the combination of the set
 with amounts a, a sum of squares one (its table then squares to the plain table, pair_sum), the gap is zero; forced on the
 other answer (lean = - whole) is the same with - a -/
@@ -881,19 +879,20 @@ theorem gap_max_balanced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (�
   · intro h
     rw [S_congr Is _ (fun _ => 0) (fun i hi => by rw [h i hi]; grind), S_zero]; grind
 /-- **On three wires the five-way ball is full** (five_axes_full): every point of it with t > 0 whose squares fall short of t²
-by a sum of squares is a state, up to the factor 2 t · 8 = 16 t, above zero -/
+by a sum of squares is a state, up to the factor 2 t N (N the eight cases), above zero -/
 theorem five_axes_full (t : R) (l : Fin 5 → R) (gs : List R)
     (hg : S gs (fun γ => γ * γ) = t * t - S [0, 1, 2, 3, 4] (fun i => l i * l i)) :
     whole cases3 (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) = (2 * t * S cases3 (fun _ => (1 : R))) * t ∧
     (∀ k, k ∈ [0, 1, 2, 3, 4] → lean cases3 axis (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) k = (2 * t * S cases3 (fun _ => (1 : R))) * l k) ∧
-    (0 < t → cases3 ≠ [] → 0 < 2 * t * S cases3 (fun _ => (1 : R))) :=
-  ball_full cases3 (by decide) [0, 1, 2, 3, 4] axis axes_questions (by decide) ⟨0, 1, by decide, by decide, by decide⟩ t l gs hg
+    (0 < t → 0 < 2 * t * S cases3 (fun _ => (1 : R))) :=
+  have h := ball_full cases3 (by decide) [0, 1, 2, 3, 4] axis axes_questions (by decide) ⟨0, 1, by decide, by decide, by decide⟩ t l gs hg
+  ⟨h.1, h.2.1, fun ht => h.2.2 ht (by decide)⟩
 /-- The plain table, alone, is a question -/
 theorem plain_is_question (L : List δ) : Questions L [()] (fun (_ : Unit) (g : δ → R) => g) :=
   ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl, fun i j hi hj hne => absurd (by cases i; cases j; rfl) hne⟩
 /-- **One question can leave the ball not full** (one_plain_not_full): with the plain table as the only question, every
 state's lean is its whole, so no state is at the point (t, -t) with t > 0, up to any factor above zero. Two questions every
-two other suffice (ball_full); what the filling needs is that each question is traceless -/
+two other suffice (ball_full), whose construction uses that each question is traceless -/
 theorem one_plain_not_full (L : List δ) (ss : List σ) (f : σ → δ → R) (t κ : R) (ht : 0 < t) (hκ : 0 < κ) :
     ¬ (whole L ss f = κ * t ∧ lean L (fun (_ : Unit) (g : δ → R) => g) ss f () = κ * (-t)) := by
   intro ⟨h1, h2⟩
@@ -905,7 +904,7 @@ theorem whole_nonneg (L : List δ) (ss : List σ) (f : σ → δ → R) : 0 ≤ 
   S_nonneg _ _ (fun _ _ => S_nonneg _ _ (fun _ _ => sq_nn _))
 section Fld
 variable {F : Type} [Field F] [LE F] [LT F] [Std.LawfulOrderLT F] [Std.IsLinearOrder F] [OrderedRing F]
-/-- **Over a field, a closed gap means forced on a question of the span** (gap_zero_forced): if the gap is zero and the whole
+/-- **Over a field, a closed gap gives a combination on which the state's lean is its whole** (gap_zero_forced): if the gap is zero and the whole
 is above zero, the amounts lean i / whole have squares adding to one, and the state's lean on that combination is its whole.
 Over the whole numbers this can fail: on one wire the table (2, 1) has whole 5, leans 4 and 3, gap zero, and no whole-number
 combination with squares adding to one gives lean 5 -/
@@ -923,9 +922,9 @@ theorem gap_zero_forced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ
 /-- **Step 18 for many questions: the told, the hidden and the lean add up to one** (record_law). A record splits a state into
 branches, one mix for each value v it reads, each with whole t v above zero and leans l v i. With weights w v = t v / t, the
 leans before looking d i = l i / t (l, t the sums over the branches), and in each branch ℓ v i = l v i / t v: the lean squared
-|d|², what the record tells V = Σ w v |ℓ v - d|² (the spread of the branches' leans), and what stays hidden U = Σ w v (1 -
-|ℓ v|²) (each branch's gap, over its whole squared) add up to one; V ≥ 0, and U ≥ 0 by the ball in each branch. So with
-r² = |d|² + U, every record lies in |d|² ≤ r² ≤ 1: between the cone and the cylinder (their edges: record_edges). The record
+|d|², what the record tells, told = Σ w v |ℓ v - d|² (the spread of the branches' leans), and what stays hidden, hidden = Σ w v (1 -
+|ℓ v|²) (each branch's gap, over its whole squared) add up to one; told ≥ 0, and hidden ≥ 0 by the ball in each branch. So with
+r² = |d|² + hidden, every record lies in |d|² ≤ r² ≤ 1: between the cone and the cylinder (their edges: record_edges). The record
 must be read jointly with every question of the set (a label on which table of the mix, or a record on other wires); the
 leans before looking are those of the branches added up. The adding up to one is algebra; only hidden ≥ 0 uses the
 questions -/
@@ -996,8 +995,9 @@ theorem S_zero_each {α1 : Type} (l : List α1) (g : α1 → F) (h0 : ∀ i, i �
   fun i hi => Std.le_antisymm (by have := S_term l g h0 i hi; rw [h] at this; exact this) (h0 i hi)
 /-- **The edges of step 18 for many questions** (record_edges): nothing stays hidden exactly when every branch's leans have
 squares adding to one, its gap zero, so that (over a field, gap_zero_forced) each branch is forced on one question of the
-span: the cone; the record tells nothing exactly when every branch leans as the state before looking: the cylinder -/
-theorem record_edges [DecidableEq ι] {V σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → F) → (δ → F))
+span: the cone; the record tells nothing exactly when every branch leans as the state before looking: the cylinder. It
+assumes the ball in each branch (Σ ℓ² ≤ 1), which record_law's proof gets from cone_many -/
+theorem record_edges {V σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → F) → (δ → F))
     (vs : List V) (ssv : V → List σ) (f : σ → δ → F) (hpos : ∀ v, v ∈ vs → 0 < whole L (ssv v) f) :
     let t := S vs (fun v => whole L (ssv v) f)
     let d := fun i => S vs (fun v => lean L Q (ssv v) f i) * t⁻¹
