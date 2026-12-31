@@ -2,7 +2,7 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
-[Report 11](pure/REPORT.md) studies when a disclosed almost-unanimous circuit can be made zero-error.
+[Report 11](pure/REPORT.md) studies when a disclosed almost-unanimous circuit can be made zero-error. [Atlas](pure/atlas.html) · [Implementation criterion](pure/LEAKAGE.md)
 
 [Report 10](guard/REPORT.md) investigates a single retained seed under disclosed guards.
 

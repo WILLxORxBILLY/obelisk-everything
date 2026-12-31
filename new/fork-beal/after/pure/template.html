@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>11 / Rare errors · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172938;font:16px/1.46 system-ui,sans-serif;--ink:#172938;--sea:#125c69;--gold:#b84724;--mist:#d6e6e3;--sand:#f6e4d7}
+main{width:min(1140px,94%);margin:auto;padding:22px 0}header,.flex,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #bfc7c7}header b,.tag,.ey,small,.mono{font:600 12px/1.5 ui-monospace,'Liberation Mono',monospace;letter-spacing:.06em}header b,.ey,.tag{color:var(--sea);text-transform:uppercase}.tag{background:#dfefe9;display:inline-block;padding:4px 9px;border-radius:4px}.amber{background:var(--sand);color:#843100}.gray{background:#eee;color:#394659}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 8px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 9px}p{color:#455566}p+p{margin-top:10px}button,select{font:600 14px system-ui;color:var(--ink);border:1px solid #bccacc;border-radius:6px;background:white;padding:8px 12px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible{outline:3px solid #d88b40}nav{gap:5px;margin:13px 0 18px}nav button{font-size:13px;padding:7px 11px;background:transparent;border-color:transparent}button.on{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;margin:16px 0}.box{background:white;border:1px solid #d7dddc;border-radius:11px;padding:20px;min-width:0;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 0;gap:10px}.stat{border-top:2px solid #85aba4;background:#fbfbf8;padding:10px 13px;overflow-wrap:anywhere}.stat strong{font:600 26px/1.2 ui-monospace,monospace;display:block}.stat span,small,.caption,label{display:block;font-size:13px;color:#516270}.caption{margin:9px 0 0}label select{display:block;margin-top:4px}.row{align-items:end;margin:12px 0}.ey{margin:13px 0 5px}.note{background:#e4efeb;border-left:4px solid var(--sea);padding:11px 14px;border-radius:1px 7px 7px 1px;margin:14px 0;color:#11483f}.warn{background:#fff2e6;border-color:var(--gold);color:#80350e}.word{font:500 14px/1.55 ui-monospace,monospace;word-break:break-all;background:#f0f3f4;padding:8px 11px;max-height:145px;overflow:auto;border-radius:5px}.bits{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:16px 0}.bits button{padding:8px 0;font:700 18px monospace}.bits button:last-child{border-color:var(--gold)}.bits small{font-weight:400;font-size:11px;color:inherit}.bit{background:var(--sea);color:white}.bit:hover{color:white;background:#00514d}
+svg{display:block;width:100%;height:auto;margin:10px auto}svg text{font:13px system-ui;fill:var(--ink)}.mini{max-width:400px}.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 3px;background:var(--sea)}.key.o{background:var(--gold)}.key.w{background:#dce5e8}.matrix{display:grid;gap:3px;margin:10px auto}.cell{background:#e9eeee;text-align:center;padding:8px 0;border-radius:4px;min-width:0;font:600 15px/1.2 monospace}.cell.teal{background:#056d64;color:white}.cell.red{background:var(--gold);color:#fff}.cell.sel{box-shadow:inset 0 0 0 3px #eeac34}
+table{width:100%;font-size:14px;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #e3e7e7}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#546470}details{margin:12px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;font-size:14px}footer{color:#485e68;padding:12px 0;font-size:13px;border-top:1px solid #bbc8c7}.rule{display:flex;gap:13px;align-items:start;padding:12px 0;border-bottom:1px solid #ddd}.rule b{font-size:15px}.rule p{font-size:14px}.rule .tag{min-width:67px;text-align:center}.trace{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:10px 0}.dot{aspect-ratio:1.15;padding:0;border:0;background:#e3eaeb;border-radius:2px}.dot.pos{background:var(--sea)}.dot.now{outline:3px solid #f79545;z-index:1}.dot:hover{background:#ec9656}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:6px;font-size:12px}.stat strong{font-size:21px}.box{padding:14px}.stat{padding:8px}.rule{display:block}.rule .tag{margin-bottom:6px}table{font-size:12px}th,td{padding:5px 2px}header{gap:3px}.cell{font-size:12px}}@media(max-width:450px){.bits{gap:2px}.cell{font-size:11px}.matrix{gap:2px}.tag{font-size:11px}.word{font-size:12px}.bits button{font-size:15px}main{width:94%}}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}.tile{background:#125c69;color:white;padding:8px 0;min-width:0}.tile.bad{background:#b84724}.tile.chosen{box-shadow:inset 0 0 0 3px #ffcc64}.tile:hover{color:white}.rule .tag{min-width:83px}mark{background:#ffce85}.stat strong{font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}.word{white-space:pre-wrap}@media(max-width:500px){.tile{padding:6px 0}.box{padding:12px}.stat strong{font-size:17px}.word{font-size:11px}.matrix .cell{font-size:10px}}
+.timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:20px}.rankstep{min-width:0;color:white;background:#125c69;padding:8px 0}.rankstep.leak{background:#b84724}.rankstep.chosen{box-shadow:inset 0 0 0 3px #ffcc64}.rankstep:hover{color:white}@media(max-width:500px){.timeline{grid-template-columns:repeat(8,1fr)}}
+</style>
+<main><header><b>Obelisk &nbsp; / &nbsp; Fork · Beal &nbsp; / &nbsp; 11</b><small>Disclosed circuits · Exclusion and zero error</small></header>
+<nav aria-label="Explore"></nav><section id=page></section>
+<footer>Report 11 · Offline data from the Gate, Force and support checks. The implication from Dₘ to prBPP = prZPP is open.</footer></main>
+<script>
+'use strict';
+const D=@@DATA@@,S=D.native,U=S.source, $=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),bits=(j,k)=>j.toString(2).padStart(k,'0'),f=x=>typeof x==='number'?x.toLocaleString('en-US'):x,join=a=>a.join(''),tag=(s,c='')=>`<span class="tag ${c}">${s}</span>`,
+head=(a,b,c='Finite control',d='amber')=>tag(c,d)+`<h1>${a}</h1><p>${b}</p>`,
+stats=(...a)=>`<div class=stats>${join(a.map(([u,v])=>`<div class=stat><strong>${f(u)}</strong><span>${v}</span></div>`))}</div>`,
+box=(t,s)=>`<article class=box><h2>${t}</h2>${s}</article>`,grid=(x,y)=>`<div class=grid>${x}${y}</div>`,msg=(s,w=false)=>`<div class="note ${w?'warn':''}">${s}</div>`,
+sel=(id,t,vs,h)=>`<label>${t}<select id="${id}" onchange="pick('${id}',this.value)">${join(vs.map((v,i)=>`<option value="${i}" ${h===i?'selected':''}>${v}</option>`))}</select></label>`,
+row=(...s)=>`<div class=row>${s.join('')}</div>`,cap=s=>`<p class=caption>${s}</p>`,ey=s=>`<div class=ey>${s}</div>`,word=s=>`<div class=word>${s}</div>`,
+matrix=(M,t=x=>x?'teal':'')=>`<div class=matrix style="grid-template-columns:repeat(${M[0].length},1fr)">${join(M.flatMap((r,i)=>r.map((x,j)=>`<span class="cell ${t(x,i,j)}">${x}</span>`)))}</div>`,
+table=(heads,rows)=>`<table><thead><tr>${join(heads.map(h=>`<th>${h}</th>`))}</tr></thead><tbody>${join(rows.map(r=>`<tr>${join(r.map(x=>`<td>${f(x)}</td>`))}</tr>`))}</tbody></table>`,
+svg=(h,s,t)=>`<svg viewBox="0 0 500 ${h}" role="img" aria-label="${t}">${s}</svg>`,line=(x,y,a,b,c='#cadae0')=>`<path d="M${x} ${y}L${a} ${b}" stroke="${c}" stroke-width="1.5"/>`,
+text=(x,y,s,col='#233644',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col}">${s}</text>`,
+sea='#125c69',rust='#b84724',
+plot=(series,labs,desc)=>{let high=Math.max(1,...series.flat()),n=labs.length,X=i=>44+433*i/(n-1),Y=v=>182-153*v/high;
+return svg(218,join([0,.25,.5,.75,1].map(p=>line(42,Y(p*high),481,Y(p*high))+text(34,Y(p*high)+5,Math.round(p*high*10)/10,'#637686','end')))+join(labs.map((s,i)=>text(X(i),204,s)))+join(series.map((v,j)=>`<polyline fill="none" stroke="${[sea,rust,'#5448ad'][j]}" stroke-width="3" points="${v.map((y,i)=>[X(i),Y(y)].join(',')).join(' ')}"/>`+join(v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${j?3:5}" fill="${[sea,rust,'#5448ad'][j]}"/>`)))),desc)};
+
+const st={trap:0,step:23,badstep:9,variant:1,witness:4,syntax:2,tapes:2,slice:2,seed:13,rotation:1,disclose:0,phase:8,kind:0,point:7,experiment:0,scale:2,degree:1};
+let section=0;
+function pick(k,v){st[k]=+v;draw()}
+const press=(k,v,l,a=false)=>`<button class="${a?'on':''}" onclick="pick('${k}',${v})">${l}</button>`;
+const detail=(t,v)=>`<details><summary>${t}</summary>${word(v)}</details>`;
+
+const B=D.boundary,F=D.flats,G=D.gap,V=F.convolution;
+const togg=(key,choices)=>row(...choices.map((x,i)=>press(key,i,x,st[key]===i)));
+const fill=(x,y,w,h,c,r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const soft='#deebec',plum='#5e4b99',muted='#596c79',sand='#f6e4d7',light='#f2f5f4';
+const chart=(data,labels,desc)=> {
+ let k=Math.max(...data.flat(),1),lo=Math.min(...data.flat(),0),y=v=>185-158*(v-lo)/(k-lo),x=i=>50+423*(Number(labels[i])-Number(labels[0]))/(Number(labels.at(-1))-Number(labels[0]));
+ return svg(223,join(arr(5).map(i=>{let a=lo+(k-lo)*i/4;return line(47,y(a),481,y(a))+text(39,y(a)+4,+a.toFixed(1),muted,'end')}))+line(47,y(0),481,y(0),'#81979f')+
+ join(labels.map((l,i)=>text(x(i),209,l)))+join(data.map((d,j)=>{let c=[sea,rust,plum][j];return `<polyline fill="none" stroke="${c}" stroke-width="2.8" points="${d.map((v,i)=>[x(i),y(v)].join(',')).join(' ')}"/>`+join(d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${c}"/>`))})),desc)
+};
+const legend=(a,b)=>cap(`<i class=key></i>${a} &nbsp; <i class="key o"></i>${b}`);
+const card=(x,y,w,h,a,b,c=soft)=>fill(x,y,w,h,c)+text(x+w/2,y+21,a)+text(x+w/2,y+42,b,muted);
+function switcher(){
+ let t=G[st.variant],v=st.variant,keys=Object.keys(t.models),x=keys[st.witness],model=t.models[x];
+ let out=model[0],r=st.witness;
+ let graph=card(5,9,164,55,'255 prefix bits','population count')+card(5,84,164,55,'3 repeated bits','majority z')+card(5,159,164,55,'12 guard bits','weight ≤ 1')+
+ line(169,33,202,33)+line(169,110,202,110)+line(169,186,202,186)+card(202,9,144,55,'All zero','32,768 errors')+
+ card(202,84,144,55,v?'z ∧ z':'z ∧ ¬z',v?'open at z = 1':'always closed',v?sand:light)+card(202,159,144,55,'Tail test','prefix ≥ 254',v?sand:light)+line(178,33,178,102)+line(178,118,178,153)+line(178,153,238,153)+line(238,153,238,159)+line(276,139,276,159)+line(346,33,404,33)+line(404,33,404,76)+line(346,185,404,185)+line(404,185,404,143)+card(366,76,128,67,'All errors',f(t.total),sand);
+ return head('Three bits change the error rank','Both circuits have the same easy answer. The second adds rare errors whose rows span the entire degree-one feature space.','Equal-length CNF control')+
+ stats([f(t.rank)+' / 271','error rank'],[f(t.total)+' / 65,536','errors / strict bound'],[t.H,'circuit bits'],[t.c,'tagged clauses'])+
+ grid(box('01 / Follow the live gates',togg('variant',['Contradiction','Satisfiable'])+svg(223,graph,'Core and guarded tail circuit')+cap('Every accepted tail seed also passes the displayed guard and formula. Parallel paths reuse the same prefix count.')+
+ table(['Cost on raw seeds','Only core','With tail'],[['Min. shared products','254','≥ 255'],['Min. products + width','255','≥ 256'],['Answer','1','1']])),
+ box('02 / Inspect a complete assignment',row(sel('witness','Saved tape',['All zero','Last bit','All suffix bits','One-hot prefix','Tail centre','Guard distance 1','Guard distance 2','Prefix distance 1','Prefix distance 2','Block distance 2'],r))+
+ msg(`Payload <b>${out}</b> · ${out==='0'?'Rare error':'Prevailing bit'} · flipped prefix rejected`,out==='0')+
+ ey('Circuit bits 143214 – 143240')+G.map((g,i)=>word((i?'B   ':'A   ')+g.raw.slice(143214,143226)+'<mark>'+g.raw.slice(143226,143229)+'</mark>'+g.raw.slice(143229,143241))).join('')+
+ cap('Zero-based offsets. Every other source bit agrees. The two tagged formulas differ at offsets 599866 and 599899.')+
+ detail('270-bit input',x)+detail('Complete model · 7,611 bits',model)+detail('Tagged clause window',t.cnf.slice(599830,599930))+
+ cap('Each gate valuation is unique for its seed. Both payloads extend in both circuits. Neither is a legal single-colour query.')))+msg('Proved for the general family · Recognizing the low-cost case is coNP-hard. A fixed one-hot prefix gives the prevailing answer on both sides. The hardness concerns recognition.')}
+function access(){
+ let p=st.syntax,q=st.tapes,d=B.dimensions.filter(t=>t.h===2)[st.slice],worlds=B.pair;
+ let pict=join(arr(5).map(i=>join(arr(5).map(j=>{let good=i>=3||j>=3,x=80+j*72,y=12+(4-i)*39;
+ return fill(x,y,66,33,good?sea:sand)+text(x+33,y+21,good?(j>=3?'Read':'Vote'):'Both',good?'white':'#8d3d25')+
+ (p===j&&q===i?`<rect x="${x-1}" y="${y-1}" width="68" height="35" rx="6" fill="none" stroke="#df9512" stroke-width="4"/>`:'')}))))+
+ join(arr(5).map(i=>text(60,190-i*39,i)+text(113+i*72,227,i)))+text(257,253,'Affine readings of syntax')+`<text x="16" y="115" transform="rotate(-90 16 115)" text-anchor="middle">Seed probes</text>`;
+ let bars=worlds.map((w,i)=>ey('Background '+i+' · exception at '+bits(w.at,4))+matrix([Object.values(w.models).map(x=>x[0])],(v,k,j)=>(j===w.at?'red':'teal')+([3,4].includes(j)?' sel':''))).join('')
+ return head('What can an exclusion call learn?','Charge each target for the maximum cost of one tape. The controller can combine any description bits in an affine reading. Identical questions get consistent replies.','Sharp access model','')+
+ stats([p,'syntax reads'],[q,'seed evaluations'],['2 + 2','joint lower budgets'],[worlds[0].H,'bits per disclosure'])+
+ grid(box('01 / Exact boundary at p = B = 2',row(sel('syntax','Syntax reads',arr(5),p),sel('tapes','Seed probes',arr(5),q))+svg(266,pict,'Rectangle of ambiguous transcripts and recovery budgets')+
+ msg(p>=3?'Read the two left bits of the background block, then one selected parity. Deterministic recovery succeeds.':q>=3?'A random translation of three distinct seeds gives a sound unanimous vote. The bound guarantees success on at least 10 of 16 translations.':'Both backgrounds remain possible on an adversarial transcript. This holds even with one level of adaptive binary exclusion.',p<3&&q<3)),
+ box('02 / Two disclosures, one partial table',bars+cap('Columns run from 0000 to 1111. Gold marks two shared answers. These two examples also share the two left background bits. Other readings can require different completions.')+
+ row(sel('slice','Affine codimension in the 4-bit block',arr(4),st.slice))+
+ table(['Possible outputs','Slices'],[['Both',d.both],['Only zero',d.only0],['Only one',d.only1]])+
+ cap('An inner product of two pairs of bits encodes the background. The endpoint is asymmetric. At codimension two, zero always remains possible.')+
+ detail('Physical choices · background 0',worlds[0].choices)+detail('Physical choices · background 1',worlds[1].choices)))+msg('Scope · A single nonblank trace fixes a safe exclusion for every later legal completion. The proof allows arbitrary invalid replies. It does not cover unrestricted code inspection or nested exclusion gates.',true)}
+
+
+function gates(){
+ let r=S.rows[st.seed],rot=st.rotation,vals=rot?r.rotated:r.shifted,out=rot?r.reverse:r.majority,names=['source','clean','leaky','fixed'],t=S[names[st.disclose]],model=t.models[r.seed];
+ let nodes=join(r.window.map((w,i)=>card(4,6+73*i,116,54,['Seed','Flip c','Flip b'][i],w)+line(120,33+73*i,153,33+73*i)+card(153,6+73*i,116,54,rot?'¬(a b d)':'¬(a b c)','Value '+vals[i],vals[i]?soft:sand)+line(269,33+i*73,352,105)))+
+ card(351,78,143,55,'Majority','Value '+out,out?soft:sand);
+ return head('A wrong vote can survive','Rotate one gate input while keeping two bad tapes out of sixteen. A working correction now repeats a projection and fails on two starts.','Native and Lean control')+
+ stats([S.pairs.filter(x=>!x.errors.length).length+' / 120','lines repaired'],['24 / 120','lines failing'],[40,'native judgments'],[40,'reversals rejected'])+
+ grid(box('01 / Three-vote correction',row(sel('seed','Start',S.rows.map(t=>t.seed),st.seed),sel('rotation','Last product input',['Original c','Rotated d'],rot))+svg(218,nodes,'Three translated votes and majority')+
+ matrix([S.rows.map(x=>rot?x.reverse:x.majority)],(v,i,j)=>(v?'teal':'red')+(j===st.seed?' sel':''))+msg(out?'Correct on this start.':'Wrong majority. This start is a counterexample to the rotated correction.',!out)+cap('Outputs above are ordered by seed. Five distinct probes correct every two-error case on this cube.')),
+ box('02 / Original projection and enabled fibre',row(sel('disclose','Circuit',['Always enabled','Clean','One leak','Corrected'],st.disclose))+table(['Circuit','Bits','Clauses','CNF bits'],names.map(s=>[s,S[s].circuit.length,S[s].clauses.length,S[s].cnf.length]))+
+ ey('Original source at seed '+r.seed)+word(model?'Model   '+model:'Blank   ·   no enabled model')+cap('The first model bit is the payload. This panel uses the original c gate for all four disclosures.')+
+ msg(['Two payloads extend.','Only one extends, on 14 seeds.','One extra seed allows zero.','All 16 seeds carry one.'][st.disclose],!(st.disclose%2))+
+ detail('Full source stream',t.circuit)+detail('Complete tagged CNF',t.cnf)))}
+function flats(){
+ let i=st.phase,d=F.steps[i],rev=st.kind,pts=F.steps.slice(1).map(x=>x.union),pairs=F.steps.slice(1).map(x=>x.pairLower),a=F.reversal;
+ let b=rev?a.old.map(s=>arr(16).map(k=>+s.includes(k))).concat([arr(16).map(k=>+a.incoming.includes(k))]):F.steps.slice(1).map((s,j)=>arr(8).map(k=>j+1>i?'·':k<s.overlap?'old':'new'))
+ return head('Count fresh evidence only','Each centre proposes eight points. A triple count checks overlap using binary linear systems. The algorithm does not enumerate the points of large charts.','Chart admission','')+
+ stats([d.union,'union in this colour'],[d.pairLower,'pairwise lower bound'],[F.H,'source bits'],[F.Lcnf,'CNF bits'])+
+ grid(box('01 / Union versus pairwise subtraction',row(sel('phase','Selected admission',F.steps.map((r,j)=>j?'Good chart '+j:'First chart · wrong'),i))+chart([pts,pairs],arr(8).map(j=>j+1),'Exact union and pairwise lower bound by good chart')+legend('Union size','Pairwise bound')+ey('Centre · '+d.x)+cap('Previous union '+d.old+' · overlap '+d.overlap+' · fresh '+d.fresh+' · triple score '+d.score)+detail('All eight seeds of the selected flat',d.points.join(' '))),
+ box('02 / Certificate and reversal',togg('kind',['Common core','Reverse overlap'])+(rev?
+ matrix(b,(v,u,j)=>(v?(u===3?'red':'teal'):'')+(j===7?' sel':''))+cap('Each column is a four-bit word. The top three flats already cover seven of the eight red entries. The new centre 0111 was unseen.')+msg('Veto. Its triple score is '+a.score+', well above the strict cutoff 16.',true):
+ matrix(b,x=>x==='new'?'teal':x==='old'?'red':'')+legend('Fresh points','Previously covered')+cap('Rows are good charts in order. Slots are sorted by novelty within each row. Every later chart shares four points with the first.')+msg('With fewer than 16 wrong tapes, 16 distinct agreeing seeds suffice. The conservative stopping rule uses eight same-colour charts.'))))+
+ msg('The first admitted chart has the wrong colour. Only accumulated support makes a sound answer. This control exercises overlap with exact finite counts.')}
+function triples(){
+ let j=st.point,z=V.triples[j],w=V.wrong.includes(j),errors=V.wrong;
+ let cells=join(arr(64).map(i=>`<button aria-label="Suffix ${bits(i,6)}" class="tile ${errors.includes(i)?'bad':''} ${j===i?'chosen':''}" onclick="pick('point',${i})">${i}</button>`))
+ let vals=V.triples,dist=Array.from(new Set(vals)).sort((a,b)=>b-a);
+ let ranks=dist.map(c=>[c,vals.filter(x=>x===c).length,errors.filter(x=>vals[x]===c).length])
+ return head('Local abundance versus an average','Fix thirty leading zeros. A seed in this 64-point slice is wrong when its suffix has at most three ones. Select a suffix to count all ordered XOR triples of errors that sum to it.','Fourier bound · finite slice','')+
+ stats([42,'errors out of 2³⁶'],[z,'triples at selection'],[f(Math.min(...errors.map(i=>vals[i]))),'minimum on errors'],[42*42,'triples per point at most'])+
+ grid(box('01 / Every suffix in the enclosing flat',`<div class=tiles>${cells}</div>`+legend('Correct','Wrong')+msg('Suffix '+bits(j,6)+' · '+(w?'error':'correct')+' · '+z+' ordered triples',w)+cap('The 42 errors have more than half the enclosing flat. A flat consisting only of errors has dimension at most three.')),
+ box('02 / What the bound needs',table(['Triples','Points','Errors'],ranks)+cap('Every error needs its own lower bound, apart from a known polynomial number of exceptions.')+ey('Small margin reversal')+
+ matrix(F.margin.tests.map((r,i)=>[...arr(4).map(()=>4),...arr(8).map(j=>i===j?1:0)]),v=>v===4?'red':v?'teal':'')+
+ cap('Four groups of four shared points and one distinct centre per row. Each 32-point chart has 17 wrong answers. The total is only 24, below the threshold of 64.')+
+ msg('All eight new centres have zero prior triple score. Treating a tiny positive margin as full purity would be unsound.',true)))}
+
+
+function cost(){
+ let z=B.control,a=B.family,i=st.scale,d=a[i],r=st.degree,t=z.ranks[r],ex=st.experiment,marks=a.map(s=>Math.log10(s.c).toFixed(1));
+ let view=ex?chart([z.ranks.map(x=>x[1]),z.ranks.map(x=>x[2])],arr(9),'Evaluation ranks by degree')+legend('Minority rank','Ambient rank')+row(sel('degree','Degree',arr(9),r))+msg('Rank '+t[1]+' / '+t[2]+(t[1]===t[2]?' · full, so this test fails.':' · deficient.'),t[1]===t[2])+cap('This separate eight-bit control has one free bit. The prefix has weight at most one on the 16 errors. There are 298 clauses.'):
+ chart([a.map(s=>+Math.log2(s.H).toFixed(2)),a.map(s=>s.excess)],marks,'Product excess and one logarithm against log10 of clauses')+
+ legend('log₂ of source bits','Paid excess s + k + 1 − n')+cap('Horizontal labels are log₁₀ of actual clause counts. Values use the exact compressor gate schedule. A single logarithm is a scale reference, with no universal threshold constant.')+
+ table(['log₁₀ c','Radius','Excess','log₂ H'],a.filter((s,j)=>j===i||j%3===0).map(s=>[Math.log10(s.c).toFixed(1),s.h,s.excess,Math.log2(s.H).toFixed(1)]))
+ let boundary=B.costs.map(s=>Math.log10(s.c)),X=v=>50+424*(v-boundary[0])/(boundary.at(-1)-boundary[0]),Y=v=>190-v;
+ let budget=svg(235,join([0,50,100,150].map(v=>line(45,Y(v),480,Y(v))+text(37,Y(v)+4,v,muted,'end')))+join(B.costs.map((s,j)=>{let x=X(boundary[j]),v=s.p;return fill(x-6,Y(v),12,v,sand,1)+text(x,211,boundary[j].toFixed(1))+`<circle cx="${x}" cy="${Y(v+1)}" r="4" fill="${sea}"/>`})),'Syntax width boundary by log10 of clauses')
+ return head('Where the raw rank test runs out','A shared population count produces a small minority containing an entire Hamming ball. Its rank is full through the radius of that ball. The prevailing answer remains easy.','Uniform families · formula counts','')+
+ row(sel('scale','Population family · p',a.map(s=>s.p),i))+
+ stats([d.h,'full rank through degree'],[d.k,'strict exponent k'],[d.paid,'shared products'],[d.c,'CNF clauses'])+
+ grid(box('01 / Rank and shared products',togg('experiment',['Population family','Eight-bit audit'])+view),
+ box('02 / Syntax and seed boundary',budget+legend('One more reading suffices','Both resources bounded')+cap('Horizontal axis · log₁₀ clauses in the separate disclosure family. Here p = B = n. At the shaded limit both reading budgets are insufficient together. Dots mark p + 1 syntax reads, or B + 1 probes for zero error.')+
+ ey('Selected population family')+word('H = '+f(d.H)+' bits   /   n = '+f(d.n))+detail('Exact error count',d.errors)))+
+ msg('The large examples use symbolic counts for specified circuits. The eight-bit audit evaluates all 256 tapes. A deficient rank alone does not guarantee recovery.')}
+function scope(){
+ let rule=(t,h,z,c='')=>`<div class=rule><span class="tag ${c}">${t}</span><div><b>${h}</b><p>${z}</p></div></div>`;
+ return head('Where the implication stops','Dₘ excludes one incorrect colour on a dense, single-colour promise. Bounded-error circuits can emit two colours, even when their error probability is extremely small.','Proof map','gray')+
+ grid(box('01 / Routes into a legal query',
+ rule('Proved','Occasionally certify local agreement','An inverse-polynomial yield of sound large flats with the stated margin and size bounds suffices for zero error.')+
+ rule('Proved','Control the errors point by point','Triple abundance or the small-bank condition gives deterministic recovery for total inputs. With blanks, two translated trials succeed on at least 33/49.')+
+ rule('Control','40 native reversals','Each changed assertion fails at its target. A leaked vote destroys exclusive support.','amber')+
+ rule('Open','Every disclosed extractor image','No efficient chart supply or alternative zero-error compiler is known here for all such inputs.','gray')),
+ box('02 / What the barriers exclude',
+ rule('Proved','Recognize every simple error set','The stated recognition gap already encodes CNF unsatisfiability. The two cases share an easy decision.')+
+ rule('Proved','Use too little syntax and too few seeds','The access bound allows global parity readings of the full circuit and one level of adaptive exclusion calls.')+
+ rule('Scope','Pass to a complete solver','A first-level oracle extension need not solve queries about circuits calling it. The missing rank criterion concerns one uniformly chosen program.','amber')+
+ rule('Open','Dₘ alone → prBPP = prZPP','The premise and this extra equality together would give deterministic dense search by Report 10. No separation follows.','gray')))+msg('All files run locally. Report 11 contains assumptions, proofs, exact bit counts and verification limits. The displayed controls add no language rule.')}
+function bases(){
+ let rev=st.trap, t=rev?D.bases.reverse:D.bases.good, i=rev?st.badstep:st.step, d=t.steps[i], done=i+1===t.steps.length;
+ let k=rev?'badstep':'step';
+ let timeline=join(t.steps.map((v,j)=>`<button class="rankstep ${v.y===0?'leak':''} ${j===i?'chosen':''}" aria-label="Call ${j+1}" onclick="pick('${k}',${j})">${v.y}</button>`));
+ let panel=join(d.progress.map((v,j)=>text(10,38+j*43,'Omit '+j,muted,'start')+join(arr(10).map(s=>{let x=79+s*37+(s>=5?10:0);return fill(x,16+j*43,32,32,v>s?(j===0?rust:sea):soft,4)+text(x+16,37+j*43,1+s%5,v>s?'#fff':muted)}))+text(482,37+j*43,v)))+
+ text(170,162,'Basis 1')+text(360,162,'Basis 2');
+ let verdict=done?(rev?'Wrong exclusion. Each of the two leaked bases spends a different exception.':'Safe exclusion of 1. With one possible exception, two complete bases suffice.'):(d.progress[0]>=5?'The first basis completed for colour zero. Stopping there would exclude the prevailing answer.':'A single reply does not certify a safe exclusion.');
+ return head('One missing dimension is enough','Group the 19-bit input into four field coordinates and seven suffix bits. Even one wrong suffix makes a block illegal. The algorithm builds a separate basis for each returned omission.','Implementation criterion','')+
+ stats([t.U.length+' / 16','errors / strict bound'],[t.source.H,'source bits'],[d.restricted.H,'restricted bits'],[(i+1)+' / '+t.steps.length,'selected call'])+
+ grid(box('01 / Follow the adaptive queries',row(press('trap',0,'One exception',!rev),press('trap',1,'Ten-error reversal',rev))+
+ `<div class=timeline>${timeline}</div>`+legend('Legal block','Mixed block · unconstrained reply')+
+ svg(177,panel,'Rank credited to each omitted colour')+msg(verdict,!done||rev)+cap('Each square is one independent row. Faint squares have not been earned. The algorithm never needs to know which calls are illegal.')),
+ box('02 / Why this prefix works',row(sel(k,'Call',t.steps.map((s,j)=>''+(j+1)),i))+
+ ey('Point over GF(8) · '+d.x.join('  '))+matrix([[1,...d.x],...d.normal],(z,i)=>i===0?'teal':'')+
+ cap('The first row is the point with a constant feature. The next three rows are linear forms annihilating the active spans. Each evaluates nonzero on the point.')+
+ table(['Restricted block','Count'],[['Suffixes returning 0',128-d.mixed],['Suffixes returning 1',d.mixed],['Omitted colour',d.y],['Tagged clause count',d.restricted.c]])+
+ detail('Exact restricted circuit',d.restricted.raw)))+
+ msg('Open · Dₘ protects pure blocks. The theorem needs some implementation whose actual wrong exclusions obey an unknown relation after the allowed deletions. The reversal rules out inferring this from legality alone.',true)}
+
+const names=['Recognition','Access','Votes','Overlap','Triples','Cost','Bases','Limits'],pages=[switcher,access,gates,flats,triples,cost,bases,scope];
+function draw(){ $('page').innerHTML=pages[section]();document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',section===i);b.setAttribute('aria-pressed',section===i)}) }
+function tab(i){section=i;draw()}
+document.querySelector('nav').innerHTML=join(names.map((n,i)=>`<button onclick="tab(${i})">0${i+1} &nbsp; ${n}</button>`));draw()
+</script></html>

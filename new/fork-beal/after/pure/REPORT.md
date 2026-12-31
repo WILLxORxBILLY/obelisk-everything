@@ -1,6 +1,6 @@
 # Report 11 · Can exclusion force zero error?
 
-[Replay index](README.md) · [Previous reduction](../guard/REPORT.md) · [Starting point](https://github.com/WILLxORxBILLY/obelisk-everything/commit/96b82d2c32ffffa0b04fa6d5104ea4ecff8a1b4a)
+[Interactive atlas](atlas.html) · [Eight plates](README.md#visual-atlas) · [Replay index](README.md) · [Previous reduction](../guard/REPORT.md) · [Starting point](https://github.com/WILLxORxBILLY/obelisk-everything/commit/96b82d2c32ffffa0b04fa6d5104ea4ecff8a1b4a)
 
 **The general implication remains open.** [Section 7](#7-a-sharper-target-for-the-program-itself) gives an exact condition on a choice of exclusion program. We can remove superpolynomially many errors using conditions on either side of the circuit. One condition needs a sound local calculation only occasionally. Another requires no way of recognizing an error.
 
