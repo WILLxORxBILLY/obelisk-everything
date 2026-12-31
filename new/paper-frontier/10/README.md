@@ -1,6 +1,6 @@
 # 10 · The cost of common reuse
 
-[Offline atlas](atlas.html) · [Proof checks](Law.lean) · [Native return path](route/Route.obl) · [Native feedback](Switch.obl) · [Reproduce](verify.sh) · [Research map](../MAP.md)
+[13-page illustrated report](Notes.pdf) · [Print source](print.py) · [Offline atlas](atlas.html) · [Proof checks](Law.lean) · [Native return path](route/Route.obl) · [Native feedback](Switch.obl) · [Reproduce](verify.sh) · [Research map](../MAP.md)
 
 **Review Symmetry and Entropy Papers.** Following [FOCUS, lines 45–52](https://github.com/WILLxORxBILLY/obelisk-everything/blob/729095596ed18bb4ae225567925f6ae917db65e1/new/joint-acquisition-frontier/FOCUS.md#L45-L52), from [checkpoint 09](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d2c51566e5ace030759cc26e45fad9c35a00c1f6/new/paper-frontier/09/README.md), with [head snapshot](upstream.txt). This checkpoint tests the common-choice requirement behind the earlier permanent result. There is no added axiom of physical access.
 
@@ -31,3 +31,5 @@ Run **bash verify.sh** in this directory from a clone with pinned objects, using
 1. Remove the fixed-permutation promise or provide operational evidence for it. An isomorphic substitute passes every value comparison. The proof cannot infer the anchor or authorize changing recipients between testing and use.
 2. Determine sharp panels above two extra synthesis dimensions under a fixed positive closure. The displayed eight-lane realization uses four unavailable residents. The ten-site version meets the positive requirement.
 3. Solve the disturbance cost when arbitrary inconsistent simultaneous noisy bit strings are allowed, or successive readings must leave a usable quantum apparatus. The delayed optimum permits only one chosen read. The classical whole-label optimum enforces a valid selector and a bound on whole-label error.
+
+**Replay record.** The full command exited zero including the two peer receipts, all negative controls and file comparisons. No sorryAx occurred. The [source audit](../audit.py) resolved 148 distinct pinned commits, 226 links and three archives. To rebuild the illustrated edition run **python3 -I print.py /tmp/Frontier10.pdf** with Pandoc, Inkscape, XeLaTeX and Liberation fonts. The edition links to the research sources at 3caba460dcf97ec5ac9389b52478bcf0a961a4a8.
