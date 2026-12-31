@@ -448,3 +448,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 102 · A sharp local coefficient for arbitrary supports
 
 [Report 60](finster/closure/sharp/README.md) solves the leading price at the demicube with shrinking radial marks. Moving the original sign directions costs $125/32$ on squared amplitude and freeing the weights reduces it to $2059/640$. With unrestricted balanced laws the sharp coefficient on the second moment of the size-weighted mark is $2027/1920$. An actual boost with optimized leading weights attains the limit. The global crossing outside the proved regions is unresolved.
+
+## 103 · Exterior traces and exact failed pair certificates
+
+[Reports 61–65](finster/bridge/README.md) recover the joint plane constraint, realize the six-block lower obstruction on unequal matrix pairs even with independent types, and identify the first detecting degree for a distinct all-PSD obstruction. The unrestricted lower supporting theorem is replayed. The upper audit retains 6,283 unresolved spectral pairs.
+
+## 104 · The population improves the sharp pair correction
+
+[Report 66](finster/bridge/population/README.md) uses the determinant-weighted pair distribution to beat a coefficient attained on an explicit full-rank matrix pair. The uniform replacement is 7.9794. Every contender must have mean determinant above .00613 in the normalized coordinates. The unrestricted transition remains open.
