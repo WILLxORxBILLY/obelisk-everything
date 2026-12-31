@@ -8,7 +8,7 @@
   - told: not met by 0.21, 0.071, 0.021 and 0.0038 at 5.3 to 50.3 links.
   - sum: 2.9 (shorter tick) to 6.7 times the energy on top.
   - walk: 1.5 to 716 with the cut, 1.2 to 5,188 without.
-- Later changed by `checks/ellis/computed/fix_moment_1.pl` (read first), run here on `29406882…`; the page below is the result (`ca7f1462…`), which matches. It takes in the framework session's notes: 6.7; at 10 links the tool's part is the greater; the loss of figures beyond 100 links; and its question whether some open numbers are mere moves of places. The session answered that question by printing the beats of all 216 waves in five cases. Rerun here with one line added to a scratch copy of `tick.lean` (printing sign × beat over all 216 waves) in the same five cases: all have one sign, none is 0, the least in size is the long wave itself (0.0239 at 50.3 links), and the greatest is 1.77 to 2.94. So `no_free_move` applies.
+- Later changed by `checks/ellis/computed/fix_moment_1.pl` (read first), run here on `29406882…`; the result was `ca7f1462…`. Then `checks/ellis/computed/fix_moment_2.pl` (read first; run 72) was run here on that; the page below is the result (`fa38d891…`), which matches. It takes in the framework session's notes: 6.7; at 10 links the tool's part is the greater; the loss of figures beyond 100 links; and its question whether some open numbers are mere moves of places. The session answered that question by printing the beats of all 216 waves in five cases. Rerun here with one line added to a scratch copy of `tick.lean` (printing sign × beat over all 216 waves) in the same five cases: all have one sign, none is 0, the least in size is the long wave itself (0.0239 at 50.3 links), and the greatest is 1.77 to 2.94. So `no_free_move` applies.
 
 # What does the news do at the moment when links are cut?
 
@@ -88,7 +88,7 @@ Before the cut there are fewer numbers than after it. So some fine news comes fr
 
 ## 5. Beside Ellis
 
-- **A match.** For Ellis the future is open, and spacetime grows. `TIME.md` said that this fails here, since the start decides everything. For the register that still holds. **For the law of lengths it does not.** As space grows, numbers come in that the past did not settle.
+- **A match.** For Ellis the future is open, and spacetime grows. `TIME.md` said that this fails here, since the start decides everything. For the register that still holds. **For the law of lengths it does not.** As space grows, numbers come in that the past did not settle. (Run 72: if one asks that each cut can be taken back at once, the past settles them, and this match is gone.)
 - **A clash.** For Ellis it comes with quantum acts, all the time and everywhere. [From memory] Here it comes only where new places come. Between two cuts the law settles all.
 
 ## 6. What the tool does
@@ -132,7 +132,7 @@ I looked this time, and much of it is known.
 
 ## 11. The next reduction
 
-**What settles the two open numbers of a new place?** The law of lengths does not. The least energy is my choice. The register has the pair from the start, and it has read acts all the time. If the register settles them, no choice is needed. That is the question to force now.
+**What settles the two open numbers of a new place?** The law of lengths does not. The least energy is my choice. The register has the pair from the start, and it has read acts all the time. If the register settles them, no choice is needed. ~~That is the question to force now.~~ The next run found a rule of the register that does it (`SETTLE.md`, 72): a cut can be taken back at once.
 
 ## 12. How it was checked
 

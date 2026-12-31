@@ -1,5 +1,5 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- Changed Dec 31 by `checks/ellis/computed/fix_time_71.pl` (read first; one remark from run 71, `related/ELLIS-moment.md`), run here on `1ded34d3…`; the page below is the result (`c2bdb9f6…`), which matches.
+- Changed Dec 31 by `checks/ellis/computed/fix_time_71.pl` (read first; one remark from run 71, `related/ELLIS-moment.md`), run here on `1ded34d3…`; the result was `c2bdb9f6…`. Then `checks/ellis/computed/fix_time_72.pl` (read first; run 72) was run here on that; the page below is the result (`1a21d419…`), which matches.
 - The report matches the sha256 the session gave (`1ded34d3…`). It was written at Billy's "Force the time step", and corrected the same day after the framework session's attack, by `checks/ellis/computed/fix_time.pl` (read first; text substitutions only) run here from the first version (`1a4e88b6…`); the result matches. It builds on the thirteenth run, `related/ELLIS-meet.md`.
 - Lean: `checks/EllisTimeStep.lean` (the session's `Step.lean`, renamed because `checks/EllisStep.lean` is the tenth run's; Mathlib v4.15.0) and `checks/EllisMoments.lean` (core, 13 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `EllisTimeStep.lean` takes two facts about a cell from the thirteenth run's `Meet.loop` as fields of its `Cell`.
 - `.obl`: `checks/ellis/obl/fourteenth/` holds N1 and its generator. `gen.sh` (read before running, text only) rewrites N1 byte for byte. `obelisk-lang run` decides all 29 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
@@ -93,7 +93,7 @@ In the bare register a firing adds an item and removes none (step 83). So nothin
 
 - **Agrees.** Ellis takes the direction of time to be the order of inclusion: a later universe contains the earlier one. (Ellis and Drossel, arXiv:1911.04772, §3.1, as read in `ELLIS.md`) Section 5 has just that order.
 - **Agrees.** `ELLIS.md` found that no higher level has an arrow if the law below it can be undone. Section 2 is a case of it.
-- **Fails.** For Ellis the future is open, because it is not decided yet. Here the start decides everything. (Run 71, `MOMENT.md`: in the added law of lengths that is not so. There each new place brings two numbers that the past does not settle.)
+- **Fails.** For Ellis the future is open, because it is not decided yet. Here the start decides everything. (Run 71, `MOMENT.md`: in the added law of lengths that is not so. There each new place brings two numbers that the past does not settle. Run 72, `SETTLE.md`: if one asks that each cut can be taken back at once, as in the register, the past settles them too.)
 - **Fails.** For Ellis the present is a surface with a proper time. Here a round is a depth of making, not a length of time.
 
 ## 7. What is supplied

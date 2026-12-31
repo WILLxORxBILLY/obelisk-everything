@@ -1,0 +1,3 @@
+# Turns MOMENT.md (ca7f1462) into the next one: perl -0pi fix_moment_2.pl MOMENT.md
+s{If the register settles them, no choice is needed\. That is the question to force now\.}{If the register settles them, no choice is needed. ~~That is the question to force now.~~ The next run found a rule of the register that does it (`SETTLE.md`, 72): a cut can be taken back at once.};
+s{As space grows, numbers come in that the past did not settle\.}{As space grows, numbers come in that the past did not settle. (Run 72: if one asks that each cut can be taken back at once, the past settles them, and this match is gone.)};
