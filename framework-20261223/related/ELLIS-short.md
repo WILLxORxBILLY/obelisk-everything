@@ -1,12 +1,12 @@
 **Saved by the framework session, Dec 28. Notes before reading:**
-- The report matches the sha256 of its latest version as the Ellis session gave it (`4e376e4b…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_48.pl`) were run here on `e0c37e8d…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
+- The report matches the sha256 of its latest version as the Ellis session gave it (`29a80a84…`), after the latest fixes from `checks/ellis/computed/` (read first; last `fix_short_49.pl`) were run here on `4e376e4b…`; the result matches. First version `bbfafca0…`; corrected by `fix_short.pl` and `fix_short_2.pl`, rewritten whole as the twenty-seventh run (`a1c57d6a…`, matched), then corrected by `fix_short_3.pl` and `fix_short_4.pl`; each step matched here.
 - Lean: `checks/EllisShort.lean` (Mathlib), `checks/EllisList.lean` (core). All match the session's sha256 and compile here (exit 0, no `sorry`, standard axioms only).
 - `.obl`: `checks/ellis/obl/nineteenth/` holds `O1_one_start.obl`, `L1_test_in_the_net.obl` and the generator(s). Each generator (read before running, text only) rewrites its file byte for byte. `obelisk-lang run` decides every judgment, and a planted false judgment in each file was rejected as unsatisfied (not as a parse error; the output was read). It ran on the stand-in core.
 - Limits found by the framework session, taken into the report: Decisions 2 to 4 are choices the register leaves open and Billy closed, so the two supplied things hold given them; the three of the cell is in the start; which start items are charged is a way of counting; the outside reading of run 26 and the agreement on i of runs 28 and 29 are what the measured numbers need. Whether any of it enters the chain is Billy's decision.
 
 # The short list
 
-Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to sixty-fourth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`, `EDGE.md`, `LOSS.md`, `SHINE.md`, `VOID.md`, `PLACES.md`, `UNFOLD.md`, `CHOICE.md`, `WAY.md`, `SEAM.md`, `SCALE.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to sixty-fifth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`, `SHIFT.md`, `LARGE.md`, `CLOCK.md`, `CROWD.md`, `THIRD.md`, `FALL.md`, `NEWS.md`, `STRETCH.md`, `RATIO.md`, `TICK.md`, `EXPAND.md`, `EMPTY.md`, `CONTENT.md`, `PRICE.md`, `HEAVY.md`, `BOUND.md`, `MOVE.md`, `SHELLS.md`, `EDGE.md`, `LOSS.md`, `SHINE.md`, `VOID.md`, `PLACES.md`, `UNFOLD.md`, `CHOICE.md`, `WAY.md`, `SEAM.md`, `SCALE.md`, `TRACE.md`): lines 1 and 3, the new lines 5 and 6, and section 5.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
 
@@ -123,7 +123,7 @@ The twenty-seventh run asked for a number that Obelisk could get wrong. There is
 
 Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
 
-**The question to force now is: does the finest net leave a trace that nature could show?** The register's own act is the same on every scale. The store is not: area × gap can hold on one net only, the finest that has lengths. Coarser nets have a law that follows from it (64). So the finest net is something real in the added formulation, and Einstein's law has none.
+**The question to force now is: does area × gap itself make short news lag, and by how much?** Things do not feel the finest net where space is flat, but the news does: its short waves lag behind (65). So a fast thing must shed energy, and the fastest rays from space still arrive. If acts have a size, that leaves only links shorter than about 16 Planck lengths, or between 3 × 10⁻¹¹ and 5 × 10⁻⁵ metres. The number behind it was taken from the act for one number at each place (43).
 
 ## 8. How it was checked
 
@@ -175,3 +175,4 @@ Such an i does not slip in the bare register, since a firing adds an item and ch
 | | | 62 | `WAY.md` |
 | | | 63 | `SEAM.md` |
 | | | 64 | `SCALE.md` |
+| | | 65 | `TRACE.md` |
