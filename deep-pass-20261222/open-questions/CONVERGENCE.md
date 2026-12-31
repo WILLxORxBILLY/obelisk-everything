@@ -129,7 +129,7 @@ This section covers every connected family with a ratio below 1, not only 5 mark
 
 - **Twins are starts.** An item with the same neighbours as another, and not compared with it, has the same meaning, and the reach does not change. This was checked by building the twin as a graph on one more item, for all 149 starts.
 - **Lopsided starts take longer.** The round of certification grows with lopsidedness: 8 rounds without twins, and up to 65 rounds at multiplicities up to 10^6. `far_region_check.py` had already found this for the map: steps grow with the starting spread.
-- **So, for these 875 starts, convergence to equal weight is proved, given each process.** The proof bounds the processes' deviation from the share map at every round, so it does not use S6. Each process rests on its named ingredients; none of them is forced.
+- **So convergence to equal weight is proved, given each process, for every start of both censuses and for the 600 starts with twins** (1,475 certificates in all: 149 + 126 + 2 × 600). The proof bounds the processes' deviation from the share map at every round, so it does not use S6. Each process rests on its named ingredients; none of them is forced.
 
 ## Verdict
 - **Proved, about the share map:**
