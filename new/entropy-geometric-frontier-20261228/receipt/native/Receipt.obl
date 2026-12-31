@@ -1,0 +1,92 @@
+# Exchange plane. Two effective operations with equal success.
+model Receipt {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+case actors = [a,b]
+case starts = [c,c]
+case moved = [turn(a,c),turn(b,c)]
+case undo = [turn(a,turn(a,c)),turn(b,turn(b,c))]
+case readers = [turn(a,a),turn(b,a)]
+read selected = compare(a,actors)
+read accepted = compare(c,actors)
+read initial = compare(a,starts)
+read fixed = compare(a,moved)
+read carried = other(fixed,change(selected,accepted))
+read basis = compare(a,readers)
+read backa = compare(a,undo)
+read backb = compare(b,undo)
+read zero = other(initial,initial)
+prove force(zero,0,other(carried,initial),0)
+prove force(zero,0,other(backa,initial),0)
+prove force(zero,0,other(backb,initial),0)
+prove force(zero,0,other(basis,selected),0)
+prove covers([selected],fixed)
+prove covers([fixed],selected)
+refute covers([carried,accepted],selected)
+refute covers([accepted],fixed)
+# Disclosed first reply, then one common or one soloreply port.
+read secret = [0,0,0,0,1,1,1,1]
+read pad = [0,0,1,1,0,0,1,1]
+read spare = [0,1,0,1,0,1,0,1]
+read linked = other(secret,pad)
+read soloreply = other(secret,spare)
+read tworeads = other(linked,pad)
+read none = other(secret,secret)
+prove force(none,0,other(tworeads,secret),0)
+refute covers([pad],secret)
+refute covers([linked],secret)
+prove covers([pad,linked],secret)
+refute covers([pad,soloreply],secret)
+prove covers([spare,soloreply],secret)
+# Flat 0, flat 269, active address 0 grouped by two consecutive answers.
+read active = [0,0,1,1,1,1]
+read prior = [0,1,0,0,1,1]
+read later = [0,1,0,1,0,1]
+read changed = other(prior,later)
+read common = other(prior,prior)
+prove force(active,0,changed,0)
+prove force(changed,1,active,1)
+refute force(active,1,changed,1)
+refute covers([common,prior],later)
+refute covers([active,prior],later)
+refute covers([prior,later],active)
+refute covers([common],active)
+prove covers([active],common)
+# The two flats and eight odd-parity active replies.
+read rowtype = [0,0,1,1,1,1,1,1,1,1]
+read lagzero = [0,1,0,0,0,0,1,1,1,1]
+read lagtwo = [0,1,0,0,1,1,0,0,1,1]
+read opposite = [0,1,0,1,0,1,0,1,0,1]
+read lastbit = [0,1,1,0,0,1,0,1,1,0]
+read parity = other(other(lagzero,lagtwo),other(opposite,lastbit))
+read empty = other(parity,parity)
+prove force(empty,0,other(parity,rowtype),0)
+refute covers([lagzero,lagtwo,opposite],rowtype)
+refute covers([lagzero,lagtwo,lastbit],rowtype)
+refute covers([lagzero,opposite,lastbit],rowtype)
+refute covers([lagtwo,opposite,lastbit],rowtype)
+prove covers([lagzero,lagtwo,opposite,lastbit],rowtype)
+refute covers([lagzero,lagtwo,opposite],lastbit)
+prove covers([lagzero,lagtwo,opposite,rowtype],lastbit)
+# Prescribed code bits in increasing residue order. One active unit.
+read w0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read w1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read w2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read w3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read w4 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read w5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read w6 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read target = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read four = [0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,1,1,1,1,1,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,1,1,0,1,1,0,0,1,0,0,1,1,0,0,1,1,1,1,1,0,0,0,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,1,1,1,1,1]
+read prefix = change(w4,change(other(unit,w5),other(unit,w6)))
+read shortcase = change(prefix,other(unit,w3))
+read mark = change(prefix,other(other(unit,w3),change(change(w3,w2),change(w1,w0))))
+read keptbit = other(four,mark)
+read nothing = other(mark,mark)
+prove force(nothing,0,other(target,mark),0)
+refute force(nothing,0,other(target,shortcase),0)
+prove covers([keptbit,mark],four)
+refute covers([keptbit],four)
