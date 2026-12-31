@@ -1,0 +1,141 @@
+
+def plane (a x y z : Nat) := decide (a^6*(x+y+z)^4 ≤ L^6*x^2*(x+y)*(x+z))
+def valid (f : Face) : Bool :=
+  if f.mode = 0 then
+    decide (0 < f.i+f.j+f.k) && plane f.x f.i f.j f.k && plane f.y f.j f.i f.k &&
+    plane f.z f.k f.i f.j
+  else decide (f.mode ≤ 3)
+
+-- Each plane bounds all normalized triples. The last three modes
+-- describe the nonnegative orthant. 'value' lists (lhs,rhs).
+def value (f : Face) (p : Pt) : Nat × Nat :=
+  match f.mode with
+  | 0 => (f.x*p.x+f.y*p.y+f.z*p.z,L*p.d)
+  | 1 => (0,p.x)
+  | 2 => (0,p.y)
+  | _ => (0,p.z)
+
+def hit (f : Face) (p : Pt) := (value f p).1 == (value f p).2
+def ray (f g h : Face) (idx : Nat) :=
+  let p := points.getD idx ⟨0,0,0,0,0⟩
+  decide (idx < points.length) && decide ((value f p).1 < (value f p).2) &&
+  hit g p && hit h p
+
+def checked (p : Pt) (l : Flag) : Bool :=
+  let f := faces.getD l.f ⟨0,0,0,0,0,0,0⟩
+  let g := faces.getD l.g ⟨0,0,0,0,0,0,0⟩
+  let h := faces.getD l.h ⟨0,0,0,0,0,0,0⟩
+  let c := ordinary.getD p.box ⟨0,0,0,0,0⟩
+  decide (0 < p.d) && decide (p.box < ordinary.length) &&
+  decide (Q*max p.x p.y ≤ c.x*p.d) && decide (Q*min p.x p.y ≤ c.y*p.d) &&
+  decide (Q*p.z ≤ c.z*p.d) && decide (max l.f (max l.g l.h) < faces.length) &&
+  hit f p && hit g p && hit h p &&
+  ray f g h l.u && ray g f h l.w && ray h f g l.t
+
+def cap (v : Box) : Bool :=
+  let m := max v.x (max v.y v.z)
+  decide (m ≤ Q ∧ v.a^2+v.b^2 ≤ Q^2 ∧
+    (2*m^2 ≤ Q^2 ∨ m^2+(v.a+v.b-m)^2 ≤ Q^2))
+
+def src (u v : Box) := u.x*v.x + u.y*v.y + 3*((u.x+u.y)*v.z+u.z*(v.x+v.y))
+def tgt (u v : Box) := u.a*v.b + u.b*v.a
+def rows := ordinary ++ marks
+
+theorem planes_valid : faces.all valid = true := by decide +kernel
+theorem cones : points.length = flags.length ∧
+    (points.zip flags).all (fun p => checked p.1 p.2) = true := by decide +kernel
+theorem caps : ordinary.all cap = true := by decide +kernel
+theorem pairs : rows.all (fun u => rows.all (fun v =>
+    decide (100*src u v ≤ 441*tgt u v))) = true := by decide +kernel
+
+theorem cover (p : Pt) (hp : p ∈ points) : ∃ f ∈ flags, checked p f = true := by
+  have h : p ∈ (points.zip flags).map Prod.fst := by
+    rw [List.map_fst_zip (show points.length ≤ flags.length by rw [cones.1]; exact Nat.le_refl _)]
+    exact hp
+  obtain ⟨⟨a,b⟩,h,eq⟩ := List.mem_map.mp h
+  change a = p at eq
+  subst a
+  exact ⟨b, (List.of_mem_zip h).2, List.all_eq_true.mp cones.2 _ h⟩
+
+theorem joint (u v : Box) (hu : u ∈ rows) (hv : v ∈ rows) :
+    100*src u v ≤ 441*tgt u v :=
+  of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp pairs u hu) v hv)
+#print axioms planes_valid
+#print axioms cover
+#print axioms caps
+#print axioms joint
+end Global
+
+namespace Global
+def add (u v : Box) : Box :=
+  ⟨u.x+v.x,u.y+v.y,u.z+v.z,u.a+v.a,u.b+v.b⟩
+def scale (t : Nat) (u : Box) : Box :=
+  ⟨t*u.x,t*u.y,t*u.z,t*u.a,t*u.b⟩
+def total : List (Nat × Box) → Box
+  | [] => ⟨0,0,0,0,0⟩
+  | (m,u)::xs => add (scale m u) (total xs)
+def good (xs : List (Nat × Box)) : Prop := ∀ z ∈ xs, z.2 ∈ rows
+def pays (u v : Box) : Prop := 100*src u v ≤ 441*tgt u v
+
+theorem oneSide (xs : List (Nat × Box)) (y : Box)
+    (h : ∀ z ∈ xs, pays z.2 y) : pays (total xs) y := by
+  induction xs with
+  | nil => simp [pays,src,tgt,total]
+  | cons z xs ih =>
+    have g := ih (fun q hq => h q (List.mem_cons_of_mem _ hq))
+    obtain ⟨m,x⟩ := z
+    have f : pays x y := h (m,x) (by simp)
+    have srcEq : 100*src (add (scale m x) (total xs)) y =
+        m * (100 * src x y) + 100 * src (total xs) y := by
+      simp only [src,add,scale]
+      grind
+    have tgtEq : 441*tgt (add (scale m x) (total xs)) y =
+        m * (441 * tgt x y) + 441 * tgt (total xs) y := by
+      simp only [tgt,add,scale]
+      grind
+    simp only [pays, total, srcEq, tgtEq]
+    exact Nat.add_le_add (Nat.mul_le_mul_left m f) g
+
+theorem symm {u v : Box} (h : pays u v) : pays v u := by
+  have e : src u v = src v u := by unfold src; grind
+  have f : tgt u v = tgt v u := by unfold tgt; grind
+  unfold pays
+  rw [← e, ← f]; exact h
+
+theorem mixtures (xs ys : List (Nat × Box)) (a : good xs) (b : good ys) :
+    pays (total xs) (total ys) := by
+  apply oneSide
+  intro z hz
+  apply symm
+  apply oneSide
+  intro t ht
+  exact joint _ _ (b t ht) (a z hz)
+
+def charge (op : Box → Box → Nat) (xs : List (Nat × Box × Box)) :=
+  (xs.map fun (m,u,v) => m*op u v).sum
+theorem allMinors (xs : List (Nat × Box × Box)) (ok : ∀ z ∈ xs, pays z.2.1 z.2.2) :
+    100 * charge src xs ≤ 441 * charge tgt xs := by
+  induction xs with
+  | nil => simp [charge]
+  | cons z xs ih =>
+    have g := ih (fun q hq => ok q (List.mem_cons_of_mem _ hq))
+    obtain ⟨m,u,v⟩ := z
+    have f : pays u v := ok (m,u,v) (by simp)
+    simp only [charge,List.map_cons,List.sum_cons, Nat.mul_add] at g ⊢
+    rw [Nat.mul_left_comm 100 m, Nat.mul_left_comm 441 m]
+    exact Nat.add_le_add (Nat.mul_le_mul_left m f) g
+
+def primal (x a b c : Nat) := x^6*(a+b)*(a+c)*(a+b+c)^2 ≤ 441^6*a^4
+theorem fixed :
+    primal 417 89608 4323 6069 ∧ primal 80 4323 89608 6069 ∧
+    primal 100 6069 89608 4323 ∧
+    (12:Nat)^6*8^4 < 19^6*3^2*6*5 ∧ (10:Nat)^6*8^4 < 19^6*2^2*5*5 ∧
+    (441:Nat)*1000*2000^2 < 4418*100*1999^2 ∧
+    (4418:Nat)*2000*10^8 < 442077862*1999*1000 ∧ (19:Nat)*10^6 < 4418^2 ∧
+    (82:Nat)*10^9 < 4418^3 := by
+  unfold primal
+  decide
+#print axioms mixtures
+#print axioms allMinors
+#print axioms fixed
+end Global

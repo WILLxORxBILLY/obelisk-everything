@@ -1,0 +1,27 @@
+model Assembly {
+  port [same, different]
+  compare = [[0,1],[1,0]]
+}
+read slotA = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read slotB = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read blended = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read cubic = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read split = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read now = [0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0]
+read flipped = [1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0]
+read delta = other(slotA,slotB)
+read mobile = other(now,flipped)
+prove covers([delta,blended],now)
+prove covers([delta,blended],flipped)
+refute covers([delta,cubic],now)
+refute covers([blended,cubic],now)
+refute covers([slotA,blended],now)
+refute covers([slotB,blended],now)
+prove covers(mobile,blended)
+prove covers(blended,mobile)
+refute covers([now,split],flipped)
+refute covers([flipped,split],now)
+refute covers([now,flipped,cubic],split)
+refute covers([now,flipped,split],delta)
+prove covers([now,blended,split],[now,flipped,split])
+prove covers([now,flipped,split],[now,blended,split])

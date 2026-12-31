@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 09 · The three-column cutoff</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; MATHEMATICS &nbsp; / &nbsp; 09</small>
+<h1>The three-column cutoff</h1>
+<p>A single aligned pair sets the global permanent price for (3,3,1). To pass to every dimension, two replacement columns must serve every possible pair of other rows at once.</p>
+<nav><a href="#sec1">Sharp price</a><a href="#sec2">Hypergraph</a><a href="#sec3">Transfer</a><a href="#sec4">Exterior entropy</a><a href="#sec5">Closure</a></nav>
+<section id=sec1><h2>01 &nbsp; The optimal completion</h2>
+<div class=tools><label>Row near (3,3,1) <select id=triple><option>Center</option><option>Unequal large entries</option><option>Smaller third entry</option></select></label>
+<label>Second mark <select id=align><option>Exchange large entries</option><option>Keep orientation</option><option>Move small slot</option></select></label><button onclick="save('price')">SVG</button></div>
+<div class=frame id=price></div>
+<p>The third row maximizes the permanent against the two marks. The graph shows the fixed-size maximum after taking the root per mark. The coefficient estimates of checkpoint 08 have a separate count loss.</p></section>
+<section id=sec2><h2>02 &nbsp; One exterior minor in order five</h2>
+<div class=tools><label>Slot A <select id=i><option>1</option><option>2</option></select></label>
+<label>Slot B <select id=j><option>1</option><option selected>2</option></select></label>
+<label>Blend fraction <input type=range min=0 max=5 value=5 id=blend></label><button onclick="save('graph')">SVG</button></div>
+<div class=frame id=graph></div>
+<p>Rows are hyperedges on five columns. The dashed boundary encloses the three columns being eliminated. The two ordinary rows use the exterior columns for this term. An unblended transfer can fail even though the permanent inequality holds. The 5% blend works simultaneously with the rest of the table.</p></section>
+<section id=sec3><h2>03 &nbsp; The common pair certificate</h2>
+<div class=tools><label>First point <input id=a type=range min=1 max=76 value=25></label>
+<label>Second point <input id=b type=range min=1 max=76 value=25></label>
+<button onclick="setpair(25,25)">Tightest</button><button onclick="setpair(73,73)">Blended</button><button onclick="save('table')">SVG</button></div>
+<div class=frame id=table></div>
+<p>Each cell gives K⁺/J, using the worst relative orientation of the two local triples. The last seven indices cover the marked intersections. Click the matrix or move the sliders. Gray indicates both forms vanish. Integer arithmetic decides the bound in the replay.</p></section>
+<section id=sec4><h2>04 &nbsp; Why the exterior matters</h2>
+<div class=tools><label>Triple <select id=profile><option>6, 3, 1</option><option>3, 3, 1</option><option>9, 2, 2</option></select></label>
+<label>Exterior entries <input id=ex type=range min=1 max=6 value=3></label><label>Each weight <input type=range id=weight min=0 max=8 step=.25 value=3></label><button onclick="save('outside')">SVG</button></div>
+<div class=frame id=outside></div>
+<p>The position of the selected pair must respect both its Euclidean radius and the cut chord. The right panel recomputes the normalized optimizer on appending an exterior. The ratios of consecutive probabilities flatten. Numerical controls use the suffix equations.</p></section>
+<section id=sec5><h2>05 &nbsp; Equal margins, different global realizations</h2>
+<div class=tools><label>Log tilt τ <input id=tau type=range min=-4 max=4 value=1.5 step=.1></label><button onclick="$('tau').value=0;closure()">Edge law</button><button onclick="save('gap')">SVG</button></div>
+<div class=frame id=gap></div>
+<p>In the 4 × 4 signed coefficient experiment, boost precisely those permutations whose first two images use a whole color class. Every frozen cubic passes. The four displayed completions have a nonzero log square for any nonzero tilt. The rank argument gives only a lower bound on border size.</p></section>
+<footer>All figures run offline. Scroll horizontally on narrow screens. SVG downloads embed the current values.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=__DATA__,seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function unit(q){return q.map((v,i)=>v==0?0:(v**4/((v+q[(i+1)%3])*(v+q[(i+2)%3])))**(1/6))}
+function dual(h){
+ let m=Math.max(...h);if(!m)return [0,[0,0,0]]
+ if(h.includes(0)){let l=Math.hypot(...h);return [l,h.map(v=>v/l)]}
+ let f=t=>h.map(v=>2/(1+Math.sqrt(1+4*t/(v/m)**6))),l=0,u=6
+ for(let i=0;i<80;i++){let t=(l+u)/2;if(sum(f(t))>1)l=t;else u=t}
+ let a=unit(f(u));return [dot(a,h),a]}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function item(y,name,v,col=g,x=503){txt(x,y,name,ink,17);txt(909,y,v,col,18,700,'end')}
+function price(){
+ let [a,b,c]=[[3,3,1],[3,2.9985,1],[3,3,.9995]][sel('triple')],x=[a,b,c], y=[[b,a,c],x,[a,c,b]][sel('align')], h=x.map((v,i)=>x[(i+1)%3]*y[(i+2)%3]+x[(i+2)%3]*y[(i+1)%3]),[D,w]=dual(h)
+ let p=Math.sqrt(dual([(a+b)*c,(a+b)*c,a*a+b*b])[0]),r=Math.hypot(...x),ceil=opt(x)[1]
+ openFig('One pair fixes the price in all sizes','First row   '+x.join(' / '))
+ ;[x,y,w].forEach((row,i)=>{txt(24,121+i*65,['Mark 1','Mark 2','Ordinary'][i],s,15,700)
+ row.forEach((q,j)=>{rect(114+117*j,84+i*65,114,61,i==2?'#dbf1ee':q<2?'#f7e4d7':'#e8eef4');txt(171+117*j,122+i*65,i==2?fmt(q):q,i==2?g:ink,18,600,'middle')})})
+ txt(25,312,'Cofactors',s,15,700);h.forEach((q,i)=>txt(170+117*i,312,fmt(q,4),ink,17,700,'middle'))
+ txt(25,363,'Selected pair price',s,16);txt(461,363,fmt(Math.sqrt(D),10),o,19,600,'end')
+ txt(25,402,'Sharp price',s,16);txt(461,402,fmt(p,10),g,19,600,'end')
+ let Y=v=>342-208*(v-r)/(ceil-r)
+ for(let [q,l,col] of [[ceil,'Ceiling R',bcol],[p,'Global minimum',g],[r,'Unrestricted',s]]){
+ line(530,Y(q),905,Y(q),col,2);txt(530,Y(q)-13,l,col,16,600);txt(905,Y(q)-13,fmt(q,7),col,16,600,'end')}
+ seq(9).forEach(i=>{point(530+i*46.875,Y(p),g);txt(530+i*46.875,373,i+3,s,14,400,'middle')})
+ txt(710,407,'Matrix size',ink,16,600,'middle')
+ show('price');return [p,Math.sqrt(D),ceil]}
+function graph(){
+ let a=sel('i'),b=sel('j'),d=N('blend')/100,f=3-2*d,h=1+2*d,c=a==b?18:27,budget=4.41*2*f*h
+ openFig('Three marked rows on five columns','Blend   '+N('blend')+'%')
+ let xs=[125,199,273,362,436]
+ out+='<rect x="92" y="78" width="214" height="248" rx="8" fill="#f5f9fc" stroke="#4265a6" stroke-dasharray="5 4"/>'
+ xs.forEach((x,i)=>{txt(x,105,i+1,s,15,600,'middle');line(x,118,x,309,pale,2)})
+ ;[[0,1,2],[a,2,3],[b,2,4]].forEach((r,i)=>{
+ let col=[g,bcol,o][i],y=157+i*64
+ txt(24,y+6,['Pivot','A','B'][i],col,16,700)
+ line(xs[r[0]],y,xs[r[2]],y,col,3)
+ for(let j of r){point(xs[j],y,col,j==2?12:17);txt(xs[j],y+5,j==2?1:3,'white',15,700,'middle')}})
+ txt(93,358,'Local triple',bcol,16,600);txt(340,358,'Exterior',s,16,600)
+ txt(93,397,'Each dot gives a nonzero entry.',s,15)
+ item(112,'Local coefficient K',c,ink);item(163,'New pair for A and B',fmt(f,2)+'  /  '+fmt(h,2));item(214,'Two-slot coefficient J',fmt(2*f*h,4));item(265,'Budget 4.41 × J',fmt(budget,4),budget>=c?g:o)
+ line(503,295,909,295,pale)
+ item(340,'Margin',fmt(budget-c,4),budget>=c?g:o)
+ txt(503,395,budget>=c?'This comparison passes.':'This comparison fails.',budget>=c?g:o,19,700)
+ show('graph');return [c,budget]}
+function test([x,y,z,a,b],[u,v,w,h,k]){let K=x*u+y*v+3*((x+y)*w+z*(u+v)),J=a*k+b*h;return [K,J,J?K/J:0]}
+let heat=''
+function paint(){
+ out=''
+ for(let i=0;i<76;i++)for(let j=0;j<76;j++){
+ let r=test(T[i],T[j])[2],f=Math.min(1,r/4.41),p=Math.round(179-134*f**4)
+ rect(62+4*j,83+4*i,4.1,4.1,!r?'#ccd3dd':r>4.38?o:'rgb('+p+','+(p+76)+','+(p+70)+')')}
+ heat=out}
+function table(){
+ let a=N('a')-1,b=N('b')-1,[K,J,r]=test(T[a],T[b])
+ openFig('All 5,776 partner comparisons','Selected   '+(a+1)+' × '+(b+1))
+ out+=heat
+ for(let i of [0,24,49,69,75]){txt(64+4*i,76,i+1,s,12,500,'middle');txt(52,89+4*i,i+1,s,12,500,'end')}
+ line(338,83,338,387,'white',1.3);line(62,359,366,359,'white',1.3)
+ let x=64+4*b,y=85+4*a;rect(x-6,y-6,12,12,'none','white',2);rect(x-8,y-8,16,16,'none',ink,1.5)
+ txt(62,413,'Dark green approaches 4.41. Rust exceeds 4.38.',s,14)
+ ;[a,b].forEach((i,t)=>{let w=T[i];txt(410,100+t*82,(i<69?'Ordinary ':'Marked ')+(i+1),s,15,600);txt(410,132+t*82,w.slice(0,3).map(v=>fmt(v,5)).join('  /  '),ink,17,600);txt(909,132+t*82,'→  '+w.slice(3).map(v=>fmt(v,5)).join('  /  '),g,17,600,'end')})
+ item(268,'Worst local coefficient K⁺',fmt(K,7),ink,410);item(311,'Replacement coefficient J',fmt(J,7),ink,410);item(354,'Ratio',J?fmt(r,9):'Both zero',g,410);item(397,'Margin at 4.41',fmt(4.41*J-K,9),g,410)
+ show('table');return r}
+function setpair(a,b){$('a').value=a;$('b').value=b;table()}
+$('table').onclick=e=>{let R=$('table').firstChild.getBoundingClientRect(),b=Math.floor(((e.clientX-R.left)*940/R.width-62)/4),a=Math.floor(((e.clientY-R.top)*432/R.height-83)/4);if(Math.min(a,b)>=0&&Math.max(a,b)<76)setpair(a+1,b+1)}
+function opt(x){
+ x=x.filter(t=>t>0)
+ let n=x.length,q=x.map(v=>v/sum(x)),W=seq(n).map((_,k)=>1/(n*seq(k).reduce((a,i)=>a*(n-1-i)/(i+1),1))),a=seq(2**n).slice(1).map(m=>seq(n).filter(j=>m>>j&1)),v=0
+ for(let l=0;l<90;l++){let B=x.map(()=>0)
+ for(let mask of a){let t=0;for(let i of mask)t+=q[i];let f=W[mask.length-1]*Math.log(t);for(let i of mask)B[i]+=f}
+ let d=x.map((u,j)=>u*Math.exp(B[j]));v=sum(d);q=d.map(t=>t/v)}
+ return [q,v]}
+function outside(){
+ let x=[[6,3,1],[3,3,1],[9,2,2]][sel('profile')],v=Array(N('ex')).fill(N('weight')),[q,r]=opt(x),[p,R]=opt(x.concat(v)),m=Math.max(x[0]/r,Math.SQRT1_2),w=Math.sqrt(1-m*m),X=t=>70+309*t,Y=t=>384-298*t
+ openFig('The admissible two-slot region','Triple   '+x.join(' / ')+'    •    Exterior   '+v.length+' × '+v[0])
+ let points=[[0,0],...seq(181).map(j=>{let a=Math.PI*j/360;return [Math.cos(a),Math.sin(a)]}).filter(([i,j])=>i+j<=m+w),[0,0]]
+ path(points.map(([i,j])=>[X(i),Y(j)]),g,'#e4f3f1')
+ path(seq(181).map(j=>[X(Math.cos(Math.PI*j/360)),Y(Math.sin(Math.PI*j/360))]),s,'none',1.4)
+ line(X(m),Y(w),X(w),Y(m),o,3);point(X(m),Y(w),o);point(X(w),Y(m),o)
+ line(70,384,380,384,ink);line(70,384,70,85,ink)
+ txt(62,92,'1',s,15,400,'end');txt(378,404,'1',s,15);txt(44,404,'0',s);txt(190,407,'First output',s,15)
+ txt(475,105,'Marginal ratios',ink,17,700);txt(739,105,'Local',s,16,700,'end');txt(905,105,'With exterior',g,16,700,'end')
+ for(let i of [0,1]){txt(475,153+i*43,'Slot '+(i+1)+' / '+(i+2),ink,16);txt(739,153+i*43,fmt(q[i]/q[i+1]),s,16,500,'end');txt(905,153+i*43,fmt(p[i]/p[i+1]),g,16,500,'end')}
+ line(475,223,905,223,pale);item(266,'Maximum normalized entry',fmt(x[0]/r),ink,475)
+ item(312,'Original with exterior',fmt(R,6),ink,475)
+ let h=opt([m*r,w*r,...v])[1]
+ item(357,'At chord endpoint',fmt(h,6),g,475);item(402,'Price saved',fmt(Math.max(0,R-h),6),g,475)
+ show('outside');return [R-h,q[0]/q[1]-p[0]/p[1],q[1]/q[2]-p[1]/p[2]]}
+function closure(){
+ let t=N('tau'),C=x=>x*Math.exp(x)/(Math.exp(x)+2)-Math.log((Math.exp(x)+2)/3)
+ openFig('The cubic tests stay silent','Log tilt   '+fmt(t,1)+'    •    All row margins   ¼')
+ let X=x=>55+(x+4)*47,Y=y=>337-y*210
+ for(let i=0;i<=4;i++){let c=i/4;line(55,Y(c),431,Y(c),pale);txt(48,Y(c)+5,fmt(c,2),s,13,400,'end');txt(X(2*i-4),361,2*i-4,s,14,400,'middle')}
+ txt(55,92,'Excess entropy cost in nats',g,16,600)
+ path(seq(161).map(i=>[X(i/20-4),Y(C(i/20-4))]),g)
+ path(seq(121).map(i=>[X(i/20-3),Y((i/20-3)**2/9)]),s,'none',1.6)
+ line(X(t),Y(C(t)),X(t),337,o,1.6,'5 4');point(X(t),Y(C(t)),o)
+ txt(55,402,'Gray curve gives the local quadratic τ² / 9.',s,15)
+ txt(504,92,'Log weights after the two swaps',ink,17,700)
+ for(let j of [0,1])for(let i of [0,1]){rect(514+109*i,119+59*j,105,55,i==j?'#fae9dd':'#e6edf2');txt(566+109*i,154+59*j,fmt(i==j?t:0,1),i==j?o:ink,19,600,'middle')}
+ txt(769,154,'Swap (1 3)',s,15,600);txt(769,212,'Swap (2 4)',s,15,600)
+ item(283,'Mixed difference',fmt(2*t,2),o);item(335,'KL cost',fmt(C(t),7),g);item(391,'Border size',t?'At least 5':'Exactly 4',ink);show('gap');return C(t)}
+paint()
+for(let [fn,ids] of [[price,'triple align'],[graph,'i j blend'],[table,'a b'],[outside,'profile ex weight'],[closure,'tau']]){for(let key of ids.split(' '))$(key).oninput=fn;fn()}
+</script></html>

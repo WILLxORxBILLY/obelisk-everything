@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [08, mixed permanent prices](08/README.md)** · [8-page PDF](08/Notes.pdf) · [Exact series](08/Series.md) · [Arbitrary exterior](08/Cuts.md) · [Order-four certificate](08/Fixture.md) · [Atlas](08/atlas.html)
+**Latest · [09, global sharpness for (3,3,1)](09/README.md)** · [Three-column proof](09/Global.md) · [Equality](09/Equality.md) · [Entropy and composition](09/Closure.md) · [Atlas](09/atlas.html)
+
+**[08, mixed permanent prices](08/README.md)** · [8-page PDF](08/Notes.pdf) · [Exact series](08/Series.md) · [Arbitrary exterior](08/Cuts.md) · [Order-four certificate](08/Fixture.md) · [Atlas](08/atlas.html)
 
 **[07, sharp prices and physical implementation](07/README.md)** · [22-page PDF](07/Notes.pdf) · [Atlas](07/atlas.html) · [Triple](07/Triple.md) · [Audit](07/Audit.md) · [Spin equality](07/quantum/Equality.md) · [Channels](07/channels/Price.md) · [Sensors](07/sensors/README.md)
 
