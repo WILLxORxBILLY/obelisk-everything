@@ -38,6 +38,9 @@ plain table, and two questions are other when they anticommute.
   before looking and ℓ v = l v / t v in each branch, the lean squared |d|², what the record tells (the spread Σ w v |ℓ v - d|²)
   and what stays hidden (Σ w v (1 - |ℓ v|²), each branch's gap over its whole squared) add up to one, the last two at least
   zero (record_law, over an ordered field). So every record lies in |d|² ≤ |d|² + hidden ≤ 1: step 18's cone and cylinder.
+  Nothing hidden exactly when every branch's gap is zero, each forced on one question of the span; nothing told exactly when
+  every branch leans as before looking (record_edges). The record is read jointly with every question of the set (a label on
+  which table, or a record on other wires); the adding up to one is algebra, and only hidden ≥ 0 uses the questions.
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
 count of arrangements, wear over many steps, and step 15's distance lines, for many questions. many_checks.py also
 checks pushes, turns, the gap's two ends, the copy, and the record.
@@ -922,8 +925,10 @@ branches, one mix for each value v it reads, each with whole t v above zero and 
 leans before looking d i = l i / t (l, t the sums over the branches), and in each branch ℓ v i = l v i / t v: the lean squared
 |d|², what the record tells V = Σ w v |ℓ v - d|² (the spread of the branches' leans), and what stays hidden U = Σ w v (1 -
 |ℓ v|²) (each branch's gap, over its whole squared) add up to one; V ≥ 0, and U ≥ 0 by the ball in each branch. So with
-r² = |d|² + U, every record lies in |d|² ≤ r² ≤ 1: between the cone (U = 0, the record forces every lean) and the cylinder
-(V = 0, it tells nothing) -/
+r² = |d|² + U, every record lies in |d|² ≤ r² ≤ 1: between the cone and the cylinder (their edges: record_edges). The record
+must be read jointly with every question of the set (a label on which table of the mix, or a record on other wires); the
+leans before looking are those of the branches added up. The adding up to one is algebra; only hidden ≥ 0 uses the
+questions -/
 theorem record_law [DecidableEq ι] {V σ : Type} (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → F) → (δ → F))
     (hQ : Questions L Is Q) (vs : List V) (ssv : V → List σ) (f : σ → δ → F)
     (hpos : ∀ v, v ∈ vs → 0 < whole L (ssv v) f) (hne : vs ≠ []) :
@@ -987,6 +992,58 @@ theorem record_law [DecidableEq ι] {V σ : Type} (L : List δ) (Is : List ι) (
       rw [show whole L (ssv v) f * whole L (ssv v) f * ((whole L (ssv v) f)⁻¹ * (whole L (ssv v) f)⁻¹) =
         (whole L (ssv v) f * (whole L (ssv v) f)⁻¹) * (whole L (ssv v) f * (whole L (ssv v) f)⁻¹) by grind, iv]; grind
     rw [one] at h2; grind
+theorem S_zero_each {α1 : Type} (l : List α1) (g : α1 → F) (h0 : ∀ i, i ∈ l → 0 ≤ g i) (h : S l g = 0) : ∀ i, i ∈ l → g i = 0 :=
+  fun i hi => Std.le_antisymm (by have := S_term l g h0 i hi; rw [h] at this; exact this) (h0 i hi)
+/-- **The edges of step 18 for many questions** (record_edges): nothing stays hidden exactly when every branch's leans have
+squares adding to one, its gap zero, so that (over a field, gap_zero_forced) each branch is forced on one question of the
+span: the cone; the record tells nothing exactly when every branch leans as the state before looking: the cylinder -/
+theorem record_edges [DecidableEq ι] {V σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ → F) → (δ → F))
+    (vs : List V) (ssv : V → List σ) (f : σ → δ → F) (hpos : ∀ v, v ∈ vs → 0 < whole L (ssv v) f) :
+    let t := S vs (fun v => whole L (ssv v) f)
+    let d := fun i => S vs (fun v => lean L Q (ssv v) f i) * t⁻¹
+    let w := fun v => whole L (ssv v) f * t⁻¹
+    let ℓ := fun v i => lean L Q (ssv v) f i * (whole L (ssv v) f)⁻¹
+    (0 < t → (∀ v, v ∈ vs → S Is (fun i => ℓ v i * ℓ v i) ≤ 1) →
+      (S vs (fun v => w v * (1 - S Is (fun i => ℓ v i * ℓ v i))) = 0 ↔ ∀ v, v ∈ vs → S Is (fun i => ℓ v i * ℓ v i) = 1)) ∧
+    (0 < t → (S vs (fun v => w v * S Is (fun i => (ℓ v i - d i) * (ℓ v i - d i))) = 0 ↔ ∀ v, v ∈ vs → ∀ i, i ∈ Is → ℓ v i = d i)) := by
+  intro t d w ℓ
+  have wpos : 0 < t → ∀ v, v ∈ vs → 0 < w v := by
+    intro tp v hv
+    have m := Field.mul_inv_cancel (show t ≠ 0 from fun e => by rw [e] at tp; exact Std.lt_irrefl tp)
+    have ip : 0 < t⁻¹ := by
+      rcases Std.le_total (a := t⁻¹) (b := 0) with c | c
+      · have := OrderedRing.mul_le_mul_of_nonneg_left c (Std.le_of_lt tp); have := OrderedRing.zero_lt_one (R := F); grind
+      · by_cases z : t⁻¹ = 0
+        · rw [z] at m; have := OrderedRing.zero_lt_one (R := F); grind
+        · exact Std.lt_of_le_of_ne c (Ne.symm z)
+    exact OrderedRing.mul_pos (hpos v hv) ip
+  have cancel_w : ∀ (x : F) v, 0 < w v → w v * x = 0 → x = 0 := by
+    intro x v hw h
+    rcases Std.le_total (a := x) (b := 0) with c | c
+    · by_cases z : x = 0
+      · exact z
+      · have := OrderedRing.mul_neg_of_pos_of_neg hw (Std.lt_of_le_of_ne c z); grind
+    · by_cases z : x = 0
+      · exact z
+      · have := OrderedRing.mul_pos hw (Std.lt_of_le_of_ne c (Ne.symm z)); grind
+  constructor
+  · intro tp hb
+    constructor
+    · intro h v hv
+      have e := S_zero_each vs _ (fun u hu => OrderedRing.mul_nonneg (Std.le_of_lt (wpos tp u hu)) (by have := hb u hu; grind)) h v hv
+      have := cancel_w _ v (wpos tp v hv) e; grind
+    · intro h
+      rw [S_congr vs _ (fun _ => 0) (fun v hv => by rw [h v hv]; grind)]; exact S_zero vs
+  · intro tp
+    constructor
+    · intro h v hv i hi
+      have e := S_zero_each vs _ (fun u hu => OrderedRing.mul_nonneg (Std.le_of_lt (wpos tp u hu)) (S_nonneg Is _ (fun i _ => sq_nn _))) h v hv
+      have e2 := cancel_w _ v (wpos tp v hv) e
+      have e3 := S_zero_each Is _ (fun i _ => sq_nn _) e2 i hi
+      have := sq_zero _ (Std.le_of_eq e3); grind
+    · intro h
+      rw [S_congr vs _ (fun _ => 0) (fun v hv => by
+        rw [S_congr Is _ (fun _ => 0) (fun i hi => by rw [h v hv i hi]; grind), S_zero]; grind)]; exact S_zero vs
 end Fld
 end ManyQ
 #print axioms ManyQ.whole_nonneg
@@ -1017,3 +1074,4 @@ end ManyQ
 #print axioms ManyQ.whole_copy
 #print axioms ManyQ.copy_gap
 #print axioms ManyQ.record_law
+#print axioms ManyQ.record_edges

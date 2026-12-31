@@ -125,9 +125,9 @@ gap=1*1-lx*lx-lz*lz
 print('the table (1, 0): gap zero, while the pair\'s whole less its lean on X⊗X is', w-dlean(X), '(half the pairs differ on X), on Z⊗Z', w-dlean(Z), ':',
       gap==0 and w-dlean(X)==1 and w-dlean(Z)==0)
 # Step 18 for many questions (record_law): split a random mix on three wires into random branches; with the five axes, the
-# lean squared, what the record tells and what stays hidden add up to one, each of the last two at least zero. A record that
-# forces every lean (each branch one table on the edge of the ball) hides nothing; a record whose branches lean alike tells
-# nothing.
+# lean squared, what the record tells and what stays hidden add up to one, each of the last two at least zero. A record whose
+# branches are each forced on one axis hides nothing; a record whose branches lean alike tells nothing. (With the five axes
+# every single table lies on the ball's surface, so single-table branches hide nothing too.)
 def parts(branches):
     t=sum(stats(b)[0] for b in branches); d=[Fr(sum(stats(b)[1][i] for b in branches),t) for i in range(5)]
     told=hid=Fr(0)
