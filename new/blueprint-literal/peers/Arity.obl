@@ -1,0 +1,44 @@
+model Arity {
+ port [x,y]
+ compare = [[0,1],[1,0]]
+}
+a = other(x,y)
+s1 = turn(a,x)
+s2 = turn(a,s1)
+s3 = turn(a,s2)
+s4 = turn(a,s3)
+s5 = turn(a,s4)
+s6 = turn(a,s5)
+s7 = turn(a,s6)
+s8 = turn(a,s7)
+s9 = turn(a,s8)
+s10 = turn(a,s9)
+s11 = turn(a,s10)
+s12 = turn(a,s11)
+s13 = turn(a,s12)
+s14 = turn(a,s13)
+s15 = turn(a,s14)
+s16 = turn(a,s15)
+s17 = turn(a,s16)
+s18 = turn(a,s17)
+s19 = turn(a,s18)
+s20 = turn(a,s19)
+s21 = turn(a,s20)
+s22 = turn(a,s21)
+s23 = turn(a,s22)
+s24 = turn(a,s23)
+case kids = [s1,s2,s3,s4]
+case triples = [s3,s6,s9,s12]
+case sixes = [s6,s12,s18,s24]
+read child = compare(x,kids)
+read triple = compare(x,triples)
+read six = compare(x,sixes)
+read four = [2,0,2,0]
+read partFour = [1,2,3,0]
+prove covers(triple,child)
+prove force(triple,1,child,1)
+prove force(triple,0,child,0)
+refute covers(six,child)
+prove force(six,0,child,"free")
+prove covers(four,child)
+refute covers(four,partFour)

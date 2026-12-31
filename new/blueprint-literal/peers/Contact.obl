@@ -1,0 +1,51 @@
+model Contact {
+ port [p,q,r,s,t]
+ compare = [[0,1,1,1,0],[1,0,1,0,1],[1,1,0,1,0],[1,0,1,0,1],[0,1,0,1,0]]
+}
+line pq = line(p,q)
+line qr = line(q,r)
+line ps = line(p,s)
+line sr = line(s,r)
+line leftJoin = compose(pq,qr)
+line rightJoin = compose(ps,sr)
+line qt = line(q,t)
+line st = line(s,t)
+line tp = line(t,p)
+line tr = line(t,r)
+line qp = compose(qt,tp)
+line sp = compose(st,tp)
+line sq = compose(sp,pq)
+line lossQ = compose(qt,tr)
+line lossS = compose(st,tr)
+case exterior = [qt,st]
+case outer = [leftJoin,rightJoin]
+case inside = [pq,ps]
+case meanings = [q,s]
+case spent = [lossQ,lossS]
+read old = compare(q,outer)
+read ask = compare(q,inside)
+read link = compare(q,exterior)
+read sense = compare(t,meanings)
+read still = compare(q,spent)
+refute covers(old,ask)
+prove force(old,0,ask,"free")
+refute covers(sense,ask)
+prove covers(link,ask)
+prove force(link,1,ask,1)
+prove force(link,0,ask,0)
+prove covers(still,ask)
+prove compose(qt,tp)
+prove compose(st,tp)
+refute compose(qp,pq)
+prove compose(sp,pq)
+refute compose(lossQ,pq)
+refute compose(lossS,pq)
+refute compose(lossQ,tp)
+refute compose(lossS,tp)
+refute compose(lossQ,tr)
+refute compose(lossS,tr)
+case trial = [qp,sp,sq]
+read common = compare(p,trial)
+read refined = compare(s,trial)
+refute reuse(trial,common,[compose(pq)])
+prove reuse(trial,other(common,refined),[compose(pq)])

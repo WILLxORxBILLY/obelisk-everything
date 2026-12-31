@@ -1,0 +1,34 @@
+model Trap {
+ port [p,q,r,s]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line pq = line(p,q)
+line ps = line(p,s)
+line qp = line(q,p)
+line sp = line(s,p)
+line qr = line(q,r)
+line sr = line(s,r)
+line joinq = compose(pq,qr)
+line joins = compose(ps,sr)
+line qs = compose(qp,ps)
+line sq = compose(sp,pq)
+case actual = [pq,ps]
+case trap = [qs,sq]
+read pbit = compare(p,trap)
+read qbit = compare(q,trap)
+read rbit = compare(r,trap)
+read sbit = compare(s,trap)
+read ask = compare(q,actual)
+refute covers([pbit,qbit,rbit,sbit],ask)
+prove force(qbit,1,ask,"free")
+prove reuse(trap,qbit,[compose(qs),compose(sq)])
+refute compose(qs,qs)
+refute compose(qs,sq)
+refute compose(sq,qs)
+refute compose(sq,sq)
+refute compose(qs,qp)
+prove compose(sq,qp)
+line repair = compose(sq,qp)
+case repaired = [qs,sq,repair]
+read ends = compare(q,repaired)
+refute reuse(repaired,ends,[compose(qs),compose(sq),compose(qp)])
