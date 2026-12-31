@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 18 · One-sided price bounds and inverse matching](oneside/README.md) · [Atlas](oneside/atlas/OneSide.html) · [Replay](oneside/Replay.md)
+
 [Bundle 17 · One population, joint constraints and exact price](matching/README.md) · [Atlas](matching/atlas/Matching.html) · [Replay](matching/Replay.md)
 
 [Bundle 16 · Reuse and one common population](assembly/README.md) · [Atlas](assembly/atlas/Assembly.html) · [Replay](assembly/Replay.md)

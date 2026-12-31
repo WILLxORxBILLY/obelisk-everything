@@ -504,3 +504,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 116 · Cost of the joint correction
 
 [Reports 104–106](finster/matching/README.md) prove a sharp graph ceiling and recover the full mixed price on the common W and D table by one additional mass. An exact price dual extends to compact laws by approximation. Even one rotating word spectrum forces unbounded negative squared radius for uniform two-sided Gram approximation at vanishing error. One-sided lower bounds and the unrestricted crossing remain open.
+
+## 117 · Finite one-sided comparison
+
+[Reports 107–108](finster/oneside/README.md) construct a lower polynomial touching the six W and D contact types. A fourth trace power pays for curvature. Finite polynomial certificates with a strict distance reserve exist exactly if W and D alone minimize. The inverse test at each degree has a finite size bound. The existence of a passing degree remains open.
+
+## 118 · External exchange and the price of invariance
+
+[Reports 109–112](finster/oneside/README.md) impose replacement and partner constraints across the unrestricted family. A simultaneous lift handles two independent rotations. The symmetrized cap already fails near D. Every invariant continuous one-sided kernel certificate must have at least 735 negative directions, even on one intermediate balanced spectrum. The fake angular saving is excluded for actual iid laws, and the unrestricted lower sign remains open.
