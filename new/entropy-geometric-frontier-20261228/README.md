@@ -60,6 +60,8 @@
 
 **30 · Can the optimum act again?** · [Physical receipts, half-turn closure and signed recurrence](capture/README.md) · [Report](capture/Report.pdf) · [Offline atlas](capture/atlas/Atlas.html) · [Eight plates](capture/atlas/Plates.pdf) · [Verification](capture/Replay.md)
 
+**31 · What has to come back?** · [Physical return, spin equality and a correlated reference](sync/README.md) · [Report](sync/Report.pdf) · [Offline atlas](sync/atlas/Atlas.html) · [Nine plates](sync/atlas/Plates.pdf) · [Verification](sync/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
