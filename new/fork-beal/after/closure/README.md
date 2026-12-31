@@ -11,3 +11,5 @@ set -eo pipefail
 lean -j2 -DwarningAsError=true Polar.lean | diff -u Polar.log -
 python3 -IB polar.py | diff -u polar.log -
 ~~~
+
+* [G1–6 · Graph responses](graph/README.md) · [New proof](graph/Graph.lean) · [Source check](graph/source.py) · [Seven checks at Claude’s pin](graph/source.log) · [Graph data](graph/graph.json) · [Rerun](graph/README.md#g6-replay-and-scope)
