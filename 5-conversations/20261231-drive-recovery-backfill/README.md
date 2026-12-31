@@ -57,3 +57,9 @@ the manifest):
 
 **Markdown files here: 109.** What they add to the current work is in
 `../../beal-pickup-20261223/DRIVE-FOLD-IN-20261231.md`.
+
+**Added later the same day (not in the manifest).** Uploaded to Drive at 15:01 UTC and copied byte for
+byte (sizes equal Drive's): `Obelisk-20261231-late-afternoon-SYNTHESIS.md` and
+`Obelisk-20261231-late-afternoon-README.md`. Not copied: their archive
+`Codex-Obelisk-late-afternoon-ten-session-complete-delta-20261231.zip` (82,382,612 bytes, Drive id
+`1yQ25Fyer6sGeWvMv5FlhKaUF9Y9v9kaG`), over the 10 MB limit. The synthesis has nothing on B16.
