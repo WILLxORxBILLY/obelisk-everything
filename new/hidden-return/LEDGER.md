@@ -88,3 +88,11 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 The [period theorem](12/SECTOR.md) decides a full-dimensional region on 35678 by 82 affine tests. The smallest common period is 24. [The window argument](12/RECIPROCAL.md) gives a different decision on the entire $0<z<1/4$, $\delta=2z^2$ boundary of 34678. A reciprocal rate, an even-window skew bound, the forced moment identities and a sharp repeat interval are jointly sufficient. The [constructor](12/boundary.py) attains the minimum order. Two overlapping defect counts cancel the cost of repeated slots.
 
 Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789, 46789, 56789 and 456789 and unrestricted rational decidability remain unresolved in this study.
+
+## Report 13 · What actually came back?
+
+[Report and replay](13/README.md) · [Evidence](13/LEDGER.md) · [Interactive atlas](13/atlas/index.html) · [Static plates](13/atlas/Atlas-13.pdf)
+
+[Prediction and completion](13/DECISION.md) reduce finite realization to a one-endpoint singular Gram on a balanced block. At a fixed bound the test terminates, including when the cheaper endpoint may change by orbit. The rank-one case has a sharp common period of twelve. A separate theorem characterizes finite-dimensional lag profiles on a graph by a determined endpoint in each cyclic component. Report 11's five-step examples force unbounded ranks under both choices.
+
+[The full equality region](13/PAIRS.md) extends Report 12 to arbitrary values of either or both extra readings. Accounting for the slack consumed by adjacent defects yields the exact repeat interval. The sharp minimum wait order doubles at positive adjacency for odd denominators. [The service experiments](13/SERVICE.md) distinguish two-answer observations from hidden contact, same-point return and authentication. They derive the signed conditional loss matrix under an explicit law. The original unrestricted rational cutoff remains open.

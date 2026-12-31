@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–12
+# Hidden history · Obelisk 01–13
 
-**Latest · [Report 12](12/README.md)** · [PDF](12/Report-12.pdf) · [Offline atlas](12/atlas/index.html) · [Period 24](12/SECTOR.md) · [Parabolic boundary](12/RECIPROCAL.md) · [Evidence](12/LEDGER.md) · [Replay](12/replay.sh)
+**Latest · [Report 13](13/README.md)** · [PDF](13/Report-13.pdf) · [Offline atlas](13/atlas/index.html) · [Predictive rank](13/DECISION.md) · [Full equality region](13/PAIRS.md) · [Receipts and loss](13/SERVICE.md) · [Evidence](13/LEDGER.md) · [Replay](13/replay.sh)
+
+**[Report 12](12/README.md)** · [PDF](12/Report-12.pdf) · [Offline atlas](12/atlas/index.html) · [Period 24](12/SECTOR.md) · [Parabolic boundary](12/RECIPROCAL.md) · [Evidence](12/LEDGER.md) · [Replay](12/replay.sh)
 
 **[Report 11](11/README.md)** · [PDF](11/Report-11.pdf) · [Offline atlas](11/atlas/index.html) · [Unbounded minimum](11/COUNTING.md) · [Period decisions](11/CUTOFF.md) · [Exact memory](11/SEEDS.md) · [Evidence](11/LEDGER.md) · [Replay](11/replay.sh)
 
