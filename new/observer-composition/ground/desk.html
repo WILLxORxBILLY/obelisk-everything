@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer 39 · The source of the turn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#142f3a;font:16px/1.48 system-ui,sans-serif;--deep:#102f3b;--teal:#006959;--red:#aa3923;--faint:#dae1dd}
+main{padding:22px clamp(10px,3vw,40px);max-width:1280px;margin:auto}
+header,footer,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+header,footer{justify-content:space-between}
+header,.cap,footer,small{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.075em}
+header{border-bottom:2px solid;padding-bottom:9px}footer{border-top:1px solid #b0bcb8;padding-top:14px;margin-top:18px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.06}h1{font-size:clamp(32px,4vw,52px);margin:19px 0 8px}h2{font-size:28px;margin:0 0 13px}
+nav,.line,p{margin:12px 0}
+button,select,input{font:inherit;max-width:100%;color:inherit}
+button,select{cursor:pointer;border:1px solid #b0bbb8;border-radius:4px;background:#fffefa;padding:8px 11px;font-size:14px;line-height:1.3}
+button:hover{border-color:var(--teal)}button.on{background:#184456;border-color:#184456;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc911d}
+.grid,.bars{display:grid;gap:14px;grid-template-columns:1.2fr 1fr;margin:15px 0}
+.grid>*,.bars>*{min-width:0}
+.bars{grid-template-columns:repeat(4,1fr);background:var(--deep);color:white;gap:1px}
+.bars>div{padding:15px;border-right:1px solid #4e6870}
+.bars b{display:block;font:500 clamp(20px,2.25vw,31px) monospace;color:#9be8ce;overflow-wrap:anywhere}.bars b.hot{color:#ffb699}
+.card{border:1px solid #c5cec9;background:#fffefa;padding:19px;border-radius:6px}
+.muted{font-size:14px;color:#47616b}.cap{color:#4f6570;margin:10px 0}
+.note{padding:12px 16px;border-left:5px solid var(--teal);background:#dfede4;margin:10px 0 0}.warn{border-color:var(--red);background:#f8e6dc}
+svg{display:block;width:100%;height:auto}svg text{font:15px system-ui;fill:var(--deep);text-anchor:middle;dominant-baseline:central}
+.nums,.matrix,.pills,.minis{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.matrix{grid-template-columns:repeat(6,1fr)}.pills{grid-template-columns:repeat(2,1fr)}.minis{grid-template-columns:repeat(4,1fr)}
+.nums>*{text-align:center;padding:8px 1px;min-width:0;background:#e5ebe5;font:15px monospace}
+.nums .changed,b.r,.r{color:var(--red)}.matrix>*{padding:7px 2px;min-width:0;text-align:center;font:15px/1.45 monospace}.matrix .used,.active{background:#cbe5dc}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--faint);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.meter{background:#e2e9e4;height:13px;margin:7px 0 12px}.meter i{display:block;height:100%;background:var(--teal)}
+kbd{font:14px monospace}input[type=range]{width:100%;accent-color:var(--teal)}
+@media(max-width:805px){.grid{display:block}.card{margin:10px 0;padding:13px}.bars{grid-template-columns:1fr 1fr}.bars>div{padding:9px}.bars small,.cap,footer{font-size:11px}nav button{flex:auto}button,select{padding:7px;font-size:13px}td,th{font-size:13px}.nums>*{font-size:12px}.minis button{font-size:12px}}
+</style><main>
+<header><span>OBELISK &nbsp; / &nbsp; Observer 39</span><span id="folio"></span></header>
+<nav id="nav"></nav><div id="page"></div>
+<footer><span>PairFold · six bins &nbsp; / &nbsp; cuts numbered from zero</span><span>Direct computation · offline</span></footer></main>
+<script>
+const D=__PACK__, $=id=>document.getElementById(id), l=D.live.actual, m=D.mass
+const tape=new DataView(Uint8Array.from(atob(D.tape),c=>c.charCodeAt(0)).buffer)
+const tabs=['Histories','Calibration','Contact tree','Moving aperture','Native word','Joint tests','Dependencies']
+let s={tab:0,case:1,row:5,alt:0,cut:0,variant:0,a:3,goal:1,b:1,index:0,pc:112607,p:50,q:75,t:60,module:0,drop:1}
+const n=x=>x.toLocaleString('en-US'),btn=(key,v,t,c='')=>'<button data-key="'+key+'" data-v="'+v+'" class="'+c+(s[key]===v?' on':'')+'">'+t+'</button>',opts=(key,labels,cl='line')=>'<div class="'+cl+'">'+labels.map((t,i)=>btn(key,i,t)).join('')+'</div>'
+const cap=x=>'<div class=cap>'+x+'</div>',card=(t,x)=>'<div class=card><h2>'+t+'</h2>'+x+'</div>',grid=(x,y)=>'<div class=grid>'+x+y+'</div>',note=(x,w=false)=>'<div class="note '+(w?'warn':'')+'">'+x+'</div>',mut=x=>'<p class=muted>'+x+'</p>',bar=(...a)=>'<div class=bars>'+a.map(([k,v,r])=>'<div><small>'+k+'</small><b class="'+(r?'hot':'')+'">'+v+'</b></div>').join('')+'</div>',title=(t,p)=>'<h1>'+t+'</h1><p>'+p+'</p>'
+const nums=(a,b=a)=>'<div class=nums>'+a.map((x,i)=>'<div class="'+(b[i]!=x?'changed':'')+'">'+x+'</div>').join('')+'</div>',table=(h,rows)=>'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>',range=(key,a,b)=>'<input aria-label="'+key+'" id="'+key+'" type=range min="'+a+'" max="'+b+'" value="'+s[key]+'">'
+const svg=(w,h,x)=>'<svg viewBox="0 0 '+w+' '+h+'">'+x+'</svg>',text=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>',ln=(x,y,a,b,c='#64868b',w=2)=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'" />',box=(x,y,w,v,c=false)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="44" rx="4" fill="'+(c?'#f5c9b4':'#cee4db')+'"/>'+text(x+w/2,y+22,v)
+function twins(){
+ const z=D.splice.trials, keys=['Genuine','Split','Shadow','Forged','Skipped','Alternate','WrongCut','Lower']
+ let key=keys[s.case],other=s.case==6?'Quiet':s.case==7?'Rival':'Genuine',v=z[key],u=z[other],same=JSON.stringify(v.posted)==JSON.stringify(u.posted)
+ const desc=['The intended first co-write changes the genuine recipient. The ordinary receiver sees the released bank only.','The first scalar comes from B and the other nine come from A. A and B have the same initial margins.','Move all hits and the readout to an equal copy. The designated recipients do not receive those hits.','A profile sum on a copy forms the same first value without the intended effective turn.','A zero actor leaves the first recipient blank. The ordinary packet exposes this omission.','The genuine A run changes the first body from 55 to 52. The first 10-bit tag remains 739.','The wrong first cut has the very same zero value on II. Correctness of the answer conceals its origin.','A lower cut at tick 3 returns a different scalar yet imitates another nonnegative launch. Two mass units suffice.']
+ const unit=['B','A + B','B','B','B','A','II','Two atoms'][s.case],flow=[unit,['1st cut','Split','1st cut','1st cut','1st cut','1st cut','Next cut','Lower cut'][s.case],['Hit','Hit','Copy','Sum','Idle','Hit','Hit','Hit'][s.case],'Release']
+ function row(y,arr,j){return arr.map((a,i)=>(i?ln(117*i-8,y+22,117*i+4,y+22):'')+box(4+117*i,y,105,a,j===i)).join('')}
+ return title('Does a charged receipt identify its source?','Compare the whole 19-cell release before undo. The coloured step is a physical difference hidden from the ordinary reader.')+
+ bar(['First tag',v.posted[0][0]],['First body',v.posted[0][1]],['Same release',same?'Yes':'No',same&&s.case!=0],['Full return','Exact'])+
+ grid(card('Two physical histories',cap('Reference · '+other)+svg(465,49,row(2,[s.case==6?'II':s.case==7?'Rival':'B','Actual','Hit','Release'],-1))+cap('Alternative · '+key)+svg(465,49,row(2,flow,[-1,1,2,2,2,0,1,1][s.case]))+note(desc[s.case],same&&s.case!=0)+mut('The same restored work values alone cannot establish which earlier hit occurred. Inputs are restored to their respective preparations.')),
+ card('Change the alternative',opts('case',['Genuine B','Split source','Move both','Fabricate','Skip','Genuine A','Equal wrong cut','Lower cut'],'pills')+cap('Released bodies · all 19 co-writes')+nums(v.posted.map(x=>x[1]),u.posted.map(x=>x[1]))+mut('Differences from the reference are highlighted. The equality test includes every tag as well.')))
+}
+function mark(){
+ let j=m.J[s.index],r=s.row,raw=[m.observed,m.foreign,m.rival][s.alt][r],ok=raw%13==m.sig[j]
+ let x='<span>Age</span>'+[0,1,2,3,4].map(i=>'<span>c'+i+'</span>').join('')
+ for(let i=0;i<30;i++){if(!(i%5))x+='<span>'+Math.floor(i/5)+'</span>';x+=btn('row',i,[m.observed,m.foreign,m.rival][s.alt][i]%13,m.J.includes(i)?'used':'')}
+ return title('Put the cut test inside the scalar','Prepare 13 times the raw integer table plus a fixed 66-unit addition. The same reflecting walk transports the data and the residue.')+
+ bar(['Expected',m.sig[j]],['Actual mod 13',raw%13],['Raw value',n(raw)],['Type check',ok?'Pass':'Refuse',!ok])+
+ grid(card('Choose the physical reading',opts('alt',['Marked A','Unmarked B','Marked copy B'])+'<div class=matrix>'+x+'</div>'+mut('Each button is the residue of a real mass prefix on the common 4⁵ grid. Green cells mark the demanded rows.')),
+ card('Demanded tick and cut',opts('index',m.J.map(i=>'t'+Math.floor(i/5)+' · c'+i%5),'nums')+cap('Actual scalar and its residue')+table(['Source','Raw','Residue'],[['Requested A',m.observed[j],m.sig[j]],['Delivered',raw,raw%13],['Mark alone',m.baseline[j],m.sig[j]]])+note(ok?(s.alt==2?'A second marked launch passes. Its physical identity is still open.':'The row is unique among the 30 candidates in this marked launch.'):'The value does not match the requested row.',!ok||s.alt==2)+mut('Modulo 11 the twenty excluded rows force a one-dimensional kernel. Its projection contains zero. Modulo 12 only multiples of four occur at the ten demands.')))
+}
+function tree(){
+ let mask=s.variant==0?D.tree.flips[s.cut]:Array(35).fill(0),gone=s.variant==1?D.tree.links[s.cut][1]:-1
+ let pt=[[24,40],...[0,1,2,3].map((_,i)=>[91+132*i,40])]
+ for(let j=0;j<3;j++)for(let i=0;i<10;i++)pt.push([42+i*49+Math.floor((i+2)/5)*17,121+j*67])
+ let fails=0,body=D.tree.links.map(([a,b],k)=>{let bad=mask[a]!=mask[b]||a==gone||b==gone;fails+=bad;return ln(...pt[a],...pt[b],bad?'#c44528':'#71928f',bad?5:2)}).join('')
+ body+=pt.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(i==gone?'#ddd':mask[i]?'#ffc3aa':'#b5dfd2')+'"/>'+text(x,y,i==gone?'–':i==0?'R':i<5?'F'+i:1+(i-5)%10)).join('')
+ let k=s.cut,e=D.tree.links[k]
+ return title('What makes a location the intended one?','Two anonymous copies can agree everywhere. Test local contacts between the launch, folds, samples, writes and pickups on one consistent physical history.')+
+ bar(['Roles',35],['Tree contacts',34],['Failed tests',fails,!!fails],['With chosen link omitted',fails<=1?'Pass':'Refuse',fails==1])+
+ grid(card('Remove one contact',svg(536,280,body)+mut('Rows run from the request R and four folds to ten scalar sources, ten writes and ten pickups. Orange indicates a switched subtree.')+opts('variant',['Flip subtree','Missing hook','All aligned'])),
+ card('Select the tested link',cap('Link '+(k+1)+' of 34 · roles '+e.join(' and '))+range('cut',0,33)+opts('cut',[...Array(34)].map((_,i)=>i+1),'matrix')+note(s.variant==0?'Exactly one edge sees this redirection. Deleting its check allows the entire copy through.':s.variant==1?'An absent hook breaks every incident contact. A fabricated success flag is ignored.':'Every tested link agrees. Switching the whole apparatus including R preserves those agreements.',s.variant!=2)+mut('This requires real incidence hooks. R is the actual submitting contact. Its absolute identity cannot be inferred by the tree.')))
+}
+
+function motion(){
+ let keys=['1248','bbee','37ff','777b','777f','ffff','1eee'],key=keys[s.a],R=Array.from(key,v=>parseInt(v,16)),p=D.moves.plans[key][s.goal]
+ const adj=R.map((row,i)=>[i,...[0,1,2,3].map(j=>row>>j&1?'●':'–')])
+ function shape(w){return typeof w=='string'?w+' edges':w?'('+w[0]*16+', '+w[1]*16+')':'Trap'}
+ const dd=x=>x||'∞',d=D.prices[key]
+ let pic=''
+ if(p){pic=ln(210,45,105,95)+ln(210,45,315,95)+box(145,3,130,shape(p))+text(125,66,'0')+text(291,66,'1')
+ for(let j=0;j<2;j++){let y=p[j+2],cx=105+210*j;pic+=box(cx-62,92,124,shape(y))
+ if(typeof y!='string')for(let k=0;k<2;k++){let c=cx+(k?51:-51);pic+=ln(cx,136,c,180)+text(c,154,k)+box(c-48,180,96,shape(y[2+k]),typeof y[2+k]!='string')}}
+ }
+ return title('How far can the aperture drift?','The two frames have 12 and 20 edges yet the same aggregate dynamics. Each query returns one scalar product of a launch and a reader on the current anonymous factor.')+
+ bar(['Movement mask',key],['Classify',dd(d[0])],['Serve first',dd(d[1])],['Serve every',dd(d[2]),!d[2]])+
+ grid(card('Allowed next factors',opts('a',keys,'minis')+table(['From ↓  To →','0','1','2','3'],adj)+mut('Choose a relation. Each row is a hexadecimal set of successors. The diagonal allows staying put. ∞ marks a permanent ambiguity.')+table(['All 4,096','Two','Three','Never'],[['Classify',3864,4,228],['Serve first',3852,16,228],['Serve every',1696,1676,724]])),
+ card('One optimal policy',opts('goal',['Classify','Serve first','Serve every'])+(p?svg(420,230,pic)+mut('Each pair is (launch, reader). Follow its 0 or 1 reply. A peach box asks a third question.')+p.slice(2).map(y=>typeof y=='string'?'':y.slice(2).map(z=>typeof z=='string'?'':cap(shape(z)+' ⇒ 0 gives '+z[2]+', 1 gives '+z[3])).join('')).join(''):note('The losing supports form a trap. Every admissible question leaves a possible shared answer. Longer transcripts cannot repair it.',true))+note('Serve first requires a hit on the original factor. Serve every requires an effective hit at each queried contact.')))
+}
+const mul=(x,y)=>{let z=0;for(let k=0;k<6;k++){if(y&1)z^=x;y>>=1;x=(x<<1)^((x&32)?67:0)}return z}
+let traces=Array.from({length:64},(_,a)=>{let z=a;for(let i=0;i<5;i++)z=mul(z,z)^a;return z})
+const charge=x=>{let p=(x&15)&(x>>4);p^=p>>2;p^=p>>1;return (p&1)^traces[mul((x>>8)&63,(x>>14)&63)]^((x>>20)&(x>>21)&1)}
+function exec(n){
+ let v=new Uint32Array(l.width);v.set(D.boot,1)
+ let hits=0,changes=0,z=[0,0,'Ready',0,0]
+ for(let i=0;i<n;i++){let k=5*i,d=tape.getUint16(k,true),a=tape.getUint16(k+2,true),t=tape.getUint8(k+4),x=v[d],y=v[a]
+ if(!t||(charge(x)^charge(y)^charge(x^y)))v[d]=x^y
+ hits+=t;changes+=v[d]!=x;if(i==n-1)z=[d,a,t?'turn':'other',x,v[d]]}
+ return {v,hits,changes,z}
+}
+function machine(){
+ let {v,hits,changes,z}=exec(s.pc),k=l.groups.findIndex(q=>q[1]>=s.pc)
+ let vals=l.targets.map(a=>v[a]),ncell=vals.filter(x=>x!==0&&x!==1).length
+ return title('Run the marked register word','Replay the actual ordered instructions from two raw 21-cell mass tables. Every four recipient cells carry one 19-bit scalar. The field multiplier stays 26 throughout.')+
+ bar(['Instruction',n(s.pc)],['Turns',n(hits)],['Changed slots',n(changes)],['Check rail',v[l.status]])+
+ grid(card('Execution position',range('pc',0,l.n)+'<div class=line>'+[0,l.events[0][0],75466,l.mid,l.n].map((x,i)=>btn('pc',x,['Start','First hit','40 cells','Checked','Undo'][i])).join('')+'</div>'+cap('Stage · '+l.groups[k][0])+
+ table(['Last instruction','Value'],[['Operation',z[2]],['Source slot',z[1]],['Target slot',z[0]],['Target before',n(z[3])],['Target after',n(z[4])]])+mut('The input declaration, physical routing, clocking of each instruction and evaluator remain resources. A high check rail is a computed predicate.')),
+ card('Live recipient bodies',cap(ncell+' of 40 outside the zero or clean value')+nums(vals.map(x=>x&255))+note(s.pc===l.n?'The inverse restored every reserved position. The check rail is now zero.':s.pc===l.mid?'All ten residue checks passed. No separate pilot input was used.':'Values are the low eight bits of the actual rank-22 recipients.')+mut('9,822 slots, 30,474 directed pairs and 225,214 total instructions. This is a construction, with no minimal width claim.')))
+}
+function joints(){
+ let gap=Math.abs(s.q-s.p)*s.t/30000
+ let f=i=>((2**i-1)*(2**i-2)-i*(i-1)/2),k=s.b+2,a=f(k),c=5*(2**k-1)*(2**k-2)/6
+ return title('All local tests pass. Is one operation possible?','A converter must act on every requested axis. A fixed multiplication must satisfy every triple on the same phase wires.')+
+ bar(['Two-axis error',0],['Three-axis error',gap.toFixed(4),gap>0],['Plane data',c+' bits'],['Global data',a+' bits',a>c])+
+ grid(card('Opposite central sectors',cap('Initial sector weight · '+s.p+'%')+range('p',0,100)+cap('Target sector weight · '+s.q+'%')+range('q',0,100)+cap('Common axis length · '+s.t/100)+range('t',1,100)+note('Sharp worst trace distance is |p − q| t / 3 = '+gap.toFixed(5)+'.',gap>0)+mut('For each proper axis subset transfer the excess mass by a converter reflecting an omitted axis. The full demand forces a compromise.')),
+ card('Hidden multiplication phases',opts('b',['2 axes','3 axes','4 axes'])+table(['Requested signs','Independent bits'],[['Class and commutators',0],['Every plane',c],['Whole coboundary',a]])+cap('Visible fraction of the binary rank')+'<div class=meter><i style="width:'+(100*c/a)+'%"></i></div>'+note('There are '+n(2**(a-c))+' compatible actual associators after all plane data. Different ones cannot use the same full product.',a>c)+mut('These numbers assume binary coboundaries and marked wires. The native controls evaluate supplied coefficients. Access to the physical phases is separate.')))
+}
+function deps(){
+ let details=[['Launch and source','A common signal applied to both clones does not select one. A residue identifies an actual whole row under the stated source restrictions.','F1–F3 · F12–F16','Calibration'],['Physical contact','Only an actual contact with the measured incidence can compare two anonymous lanes. A switchable copy restores the obstruction.','F4–F8 · F18','Contact tree'],['One legal policy','Intersect the actions on the entire current support before inspecting replies. Pairwise compatible commands can fail on a triple.','F9–F11 · F17','Moving aperture'],['Common implementation','Keep one support for each legal joint tuple, including shared variables and the actual inverse. A fresh implementation per test is insufficient.','F13–F19','Joint tests'],['Compulsory renewal','A finite return rank decreases at each unpaid response. An uncontrolled silent self-loop destroys that rank.','F20–F22','Histories'],['Undo and retention','The exact inverse removes the check rail. A later historical claim requires evidence outside complete restoration.','F18–F22','Native word']]
+ let x=details[s.module],u=s.drop
+ return title('What does the next program inherit?','A single implementation must keep its answers valid, deliver the required service and return to a usable cut.')+
+ bar(['Control mode',['Directed','Hidden wait','One shot'][u]],['First request',u===1?'Blocked':'Paid',u===1],['Repeat',u?'Blocked':'Paid',u>0],['Worst wait',u?'∞':'14 commits'])+
+ grid(card('Dependency path',details.map((r,i)=>'<div class=line>'+btn('module',i,(i+1)+' · '+r[0])+'<small>'+r[2]+'</small></div>').join('')+note(x[1])+btn('tab',tabs.indexOf(x[3]),'Explore '+x[3])),
+ card('The next obligation',opts('drop',['Directed','Hidden wait','One shot'])+svg(440,184,ln(65,45,370,45)+ln(370,45,370,131)+ln(370,131,65,131)+ln(65,131,65,45)+box(6,22,115,'Request')+box(164,22,114,u==1?'Stall':'Steps',u==1)+box(315,22,114,'Release')+box(140,109,164,u==2?'Dead return':'Next request',u==2))+note(['Forward rank descends to a verified end. The next request starts in the same safe family.','Even one optional unpaid self-loop defeats universal service if the plant may choose it forever.','A valid first release can enter a state with no feasible second service. The outer fixed point removes it.'][u],u>0)+mut('A 14-commit feedback contract counts four actual folds and ten transfers. Counting actuator commands is a different tariff.')))
+}
+function show(){
+ let keep=document.activeElement?.id
+ $('nav').innerHTML=opts('tab',tabs)
+ $('folio').textContent='0'+(s.tab+1)+'  /  07'
+ $('page').innerHTML=[twins,mark,tree,motion,machine,joints,deps][s.tab]()
+ if(keep&&$(keep))$(keep).focus({preventScroll:true})
+}
+document.onclick=e=>{let t=e.target.closest('button');if(!t)return;s[t.dataset.key]=+t.dataset.v;show()}
+document.oninput=e=>{if(e.target.id){s[e.target.id]=+e.target.value}};document.onchange=e=>{if(e.target.id)show()}
+document.onkeydown=e=>{if(/^[1-7]$/.test(e.key)){s.tab=+e.key-1;show()}}
+show()
+</script></html>

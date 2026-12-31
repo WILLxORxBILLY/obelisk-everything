@@ -1,3 +1,9 @@
+# Can a turn ground its own source?
+
+[39 · Joint realization and recurring service](REPORT-39.md) · [Interactive atlas](ground/index.html) · [Seven plates](ground/evidence/plates.pdf) · [All words and foundations](ground/ATLAS.md) · [Releases](releases/README.md)
+
+A single diverted computation passes every released check on two distinct launches. Follow the 19-cell splice, a one-path calibration, the minimum connected contact test and the exact price of serving an anonymous moving actor. Two independent mathematical examples show why even perfect individual tests can fail to compose.
+
 # Which cut did the reader acquire?
 
 [38 · Typed causal realization](REPORT-38.md) · [Interactive experiment](witness/index.html) · [Six plates](witness/evidence/plates.pdf) · [All foundations and words](witness/ATLAS.md) · [Releases](releases/README.md)
