@@ -96,4 +96,4 @@ They give the original six exactly when $h=0$. In particular the required revers
 
 **Consequence for 35.** From an authenticated diagonal preparation $p=x$, activity plus one junction test can compel actual reciprocal participation on a closed profile triangle. A loop of apparent complementary responses alone cannot authenticate the preparation. Nor does this certify service of new expression identities. For instance after producing $[x,y]$ the following production has a new compound identity even if its profile equals the dropped $y$. Under free identities every repeated six-profile loop can grow new terms, and the reverse between the original two may disappear. Permanently retaining all old terms elsewhere does not compel selecting them. This is a counterexample to any extension of the six-payment conclusion to all enabled identity pairs without a binding assumption.
 
-The next question is the cost of authenticating the boundary and preserving a completed result.
+[39](REPORT-39.md) gives the cost of authenticating the boundary and preserving a completed result.

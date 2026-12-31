@@ -222,3 +222,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 38 · The local tree theorem · 2026-12-31 UTC
 
 [Report 38](REPORT-38.md) isolates a local criterion under all allowed walks. [Lean](causal/Tree.lean) checks the tree proof, with separate modules for the turn and production interfaces. The two-link example needs one more distinction at an inner state. The output itself can supply it. The hidden shift first appeared when checking that a new address could actually receive the reverse. [Checks](evidence/causal-check.txt) and [native results](evidence/causal-native.txt).
+
+## 39 · Binding, occurrence and completion
+
+[Report](REPORT-39.md) · [Second source check](heads-45.tsv). The same missing direction appears with a silent displacement at the Blueprint junction, in the Observer square and on two arms of the common geometry path. [Shift](causal/Shift.lean) and [Permanent](causal/Permanent.lean) prove the projection and age arguments. The finite audit checks every nonempty local table on every labelled tree through five vertices. Explicitly separated probe access, transition evidence and the space required for an unannounced completion read.

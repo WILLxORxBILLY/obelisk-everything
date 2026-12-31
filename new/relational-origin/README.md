@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[39 · What must a return authenticate?](REPORT-39.md)
+
 [38 · Can persistent otherness force the return?](REPORT-38.md)
 
 [**Which encounters must actually happen?**](ENACTMENT.md) · [Interactive experiments](enact.html) · [Five figures](ENACTMENT.md#five-vector-figures)
