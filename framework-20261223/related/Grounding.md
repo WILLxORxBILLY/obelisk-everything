@@ -729,6 +729,23 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 196.
 
 **Outcome.** Force for F2, given a start of two that can change places and are told apart, one table, and "new to each maker". Supplied: these three.
 
+### Run AB. Must there be one rule for all pairs?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 200.
+
+**Collision.** Give every pair a rule of its own for what it makes. Take away: one table, the same from both sides, no maker preferred.
+
+**What is left to ask?** That what two make brings in nothing that the two do not see. And that it is new to both.
+
+**Report.**
+1. *Other to one maker only:* then it looks to both as the other maker does. What they make is new to that one. So: other.
+2. *Other to both:* then it looks to both as the made thing itself does. Nothing is other to itself. So: not other.
+3. *Silent to both:* one pair does not settle it. What is made next does: not other.
+4. *So every pair has the same rule,* and nobody asked for it. [Lean: `own_rule`, any number of things]
+5. *Stripped:* from one side only it fails, but not before six things. [Lean: `one_side`]
+
+**Outcome.** Force for "one rule". Supplied: two that are other to each other; "brings in nothing of its own"; "new to both".
+
 ---
 
 ## Where each earlier result stands
