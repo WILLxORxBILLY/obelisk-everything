@@ -155,3 +155,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## The price of a future distinction
 
 [Report 14](../report-14/README.md) continues from de735f06. [Common reversible transport and terminal decision](../report-14/01-price.md) give a joint price criterion. Two [actual actor streams](../report-14/02-stream.md) force the three-arm contacts without an index input. [Sharp context sectors](../report-14/03-context.md) count acquired law and trusted status. [The signed projection](../report-14/04-game.md) prices the quadratic forecast on the exposing prior. Optimizing hardware after the prior is strictly easier. [Completion](../report-14/05-clock.md) has a separate weighted divisibility law under genuine step delivery.
+
+## Who actually served?
+
+[Report 15](../report-15/README.md) continues from 26a53edb. A [ten-bit linear tap](../report-15/01-tap.md) needs a full menu and actual differences. [Silent miss games](../report-15/02-game.md) have a matching quantum frame for one opportunity and a common classical and quantum endpoint price of $1+nT$ for repeated trials of one truth. [Sharp phase and receipt](../report-15/03-joint.md) force a product on unmarked suffixes. [Repeated-site gates](../report-15/04-service.md) change the lower bound. Ever-fired set service under arbitrary repetition needs exactly $\binom{n+T}{T}$ points or dimensions. [Site moments](../report-15/05-moments.md) can lose every trace of a genuine tour.

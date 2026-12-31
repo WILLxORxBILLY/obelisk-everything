@@ -55,4 +55,9 @@ theorem noNine : 9*8/2 < 37 ∧ 43*37 > 9*(11+36*4) := by decide
 theorem stepCount : 42*64 = 2688 ∧ 18*64 = 1152 ∧ 48*64 = 3072 := by decide
 theorem firstGrid : 6*37 = 222 ∧ 6*10 = 60 ∧ 6*8 = 48 := by decide
 theorem fidelityBound : 7714^2*121 > (121-49)*10000^2 := by decide
+theorem rise (V : Nat → Nat) (h : ∀ j, V j + 1 ≤ V (j+1)) (t : Nat) : t ≤ V t := by
+  induction t with
+  | zero => exact Nat.zero_le _
+  | succ t ih => exact Nat.le_trans (Nat.succ_le_succ ih) (h t)
+theorem endpoint : 1 + 63 * 6 = 379 ∧ 99^6 * 10 > 9*100^6 := by decide
 end Receipt15

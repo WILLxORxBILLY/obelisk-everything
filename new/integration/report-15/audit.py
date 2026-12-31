@@ -56,3 +56,29 @@ def table():
     assert rows[1]['counts'][:3]==['2017','440371','2080']
     save('history',rows)
 if __name__=='__main__':audit();cycles(63);table()
+
+def repeat_endpoint():
+    from fractions import Fraction as F
+    for t in range(1,37):
+        for m in (2,3,64):
+            r=F(1,10)**t
+            s=(m-1-(m-2)*r)/(m-1+r)
+            assert s==1-r+r*(1-s)/(m-1)
+            assert s==(m-1)*(1-r)/(m-1+r)+r/(m-1+r)
+            seen=set()
+            for i in range(1,m):
+                chain=[0]+list(range(1+t*(i-1),1+t*i))
+                perm=dict(zip(chain,chain[1:]+chain[:1]))
+                assert set(perm)==set(perm.values())
+                x=0
+                for _ in range(t):
+                    x=perm[x]
+                    assert x not in seen and 1+(x-1)//t==i
+                    seen.add(x)
+            assert len(seen)==(m-1)*t and 0 not in seen
+    for i in range(1,64):
+        c=[0]+[v for v in range(1,8) if v!=i][:5]+[i]
+        assert len(set(c))==7 and c[6]==i
+    assert F(99,100)**6>F(9,10) and 1+6*63==379
+    print('108 repeated-contact endpoint controls and 63 common-blank six-step permutations')
+if __name__=='__main__':repeat_endpoint()
