@@ -1,6 +1,8 @@
 # Can a relationship define an expression?
 
-[50 · Every root must change](REPORT-50.md) · [51 · Who moves first?](REPORT-51.md)
+[**Every root changes**](PULSE.md) · [Interactive contact atlas](pulse.html) · [Replay](PULSE.md#replay)
+
+[50 · Contact rank](REPORT-50.md) · [51 · Who moves first?](REPORT-51.md) · [52 · Native and peer audit](REPORT-52.md)
 
 [**The returning contact**](RESIDENT.md) · [Interactive explorer](resident.html) · [Replay](RESIDENT.md#replay)
 

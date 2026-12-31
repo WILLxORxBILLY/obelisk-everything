@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every root changes · Relational origin 50–52</title>
+<style>
+@@STYLE@@
+html{background:#f1f3ec;scroll-padding-top:90px}
+h1{font-size:clamp(40px,5vw,74px);margin:16px 0}
+header{padding:15px 0}header p{font-size:clamp(16px,1.6vw,20px);max-width:840px;margin-top:6px}
+nav a{font-size:14px;border-radius:32px;background:transparent;border-color:#98b3a6}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:#f1f3ec;padding:10px 0;flex-wrap:wrap}
+#bar select{width:auto;max-width:100%;padding:7px;height:42px}#bar label{margin:0}#bar span{margin-left:auto;font:600 13px monospace;color:#386058}
+.row button{font-size:15px}.output{font-size:15px;font-weight:530}
+.cap{display:block;margin-top:12px}svg{box-shadow:0 4px 9px #143e3e0a}
+#info{color:#416563;font:14px/1.5 ui-monospace,monospace}
+@media (max-width:660px){#bar span,#bar label{display:none}#bar select{max-width:65%;font-size:14px}#bar select+label+select{max-width:32%}#bar{gap:4px}section{padding:20px 0}}
+@media print{#bar{position:static}.output{break-inside:avoid}}
+</style>
+<header><div class="kicker">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 50 — 52</div>
+<h1>Every root changes</h1>
+<p>Swap two returning signals. Every recipient still moves, and the product stays right. See exactly which observation reveals the substitution.</p>
+<nav><a href="#passage">01 &nbsp; Rooted write</a><a href="#window">02 &nbsp; Replay window</a><a href="#causal">03 &nbsp; Challenge</a><a href="#peer">04 &nbsp; Scalar calls</a></nav></header>
+<div id="bar"><label for="rank">Pair</label><select id="rank"><option value="0">Rank 6 · 5 / 9 edges</option><option value="1">Rank 8 · 12 / 20 edges</option></select>
+<label for="frame">Roster</label><select id="frame"><option value="0">E · axes</option><option value="1">U · twin</option></select><span id="info"></span></div>
+<section id="passage"><aside><div class="kicker">01 &nbsp; / &nbsp; Native execution</div><h2>Who answered?</h2>
+<p>A root is a continuing writable position. Each launch and each return should change the actual root, even on a zero product.</p>
+<div class="controls"><div><label for="trial">Intervention</label><select id="trial"></select></div>
+<div><label for="phase">Cut <span id="cut"></span></label><input id="phase" type="range" min="0" max="4" value="3"></div></div>
+<div class="row"><button id="run" class="primary">Play call</button><button id="next">Step</button><button id="see">Check</button></div>
+<div class="row"><button id="silent">Zero omission</button><button id="stale">Old signal</button></div>
+<div class="output" id="status" aria-live="polite"></div>
+</aside><figure><div id="call"></div><figcaption><b>What you can see.</b> The middle columns compare the expected covector with the actual change at the receiving root in the same chart. The wires show the intervention for inspection. The circuit only reads versions of the roots. After undo, this display retains the earlier capture. A grey result from a refused call is diagnostic.</figcaption></figure></section>
+<section id="window"><aside><div class="kicker">02 &nbsp; / &nbsp; Exact storage limit</div><h2>How long until a replay passes?</h2>
+<p>Allow any previous signal still in storage to replace a current delivery. Each new batch needs a disjoint set of words.</p>
+<div class="controls">
+<div><label for="d">Signal dimension <span id="width"></span></label><input id="d" type="range" min="1" max="6" value="6"></div>
+<div><label for="epoch">Batch <span id="age"></span></label><input type="range" id="epoch" min="1" max="11" value="10"></div></div>
+<div class="row"><button id="inc" class="primary">Next batch</button><button id="wrap">First repeat</button><button id="reset">Reset</button></div>
+<div class="output" id="reuse" aria-live="polite"></div></aside>
+<figure><div id="slots"></div><figcaption><b>Hall's condition.</b> Every subset of roots needs enough distinct words that hit at least one of them. Here the occupied positions are the exact matching certificates. Amber marks the first repeated batch. A controller must advance even when exposed work is aborted. It must also enforce the stated expiry.</figcaption></figure></section>
+<section id="causal"><aside><div class="kicker">03 &nbsp; / &nbsp; Worst case in one call</div><h2>Who chooses first?</h2>
+<p>Move the commitment cut. A later choice can depend on information that an earlier choice cannot see.</p>
+<div class="controls"><div><label for="attack">Fault model</label><select id="attack"><option value="fixed">Replacement fixed first</option><option value="react">Replacement sees the signal</option><option value="cycle">Route fixed first · hits only</option><option value="see">Router sees the setting</option></select></div>
+<div><label for="rd">Signal dimension <span id="dw"></span></label><input type="range" id="rd" min="1" max="6" value="3"></div></div>
+<div class="row"><button id="toggle" class="primary">Reverse order</button><button id="route">Route only</button></div>
+<div class="output" id="bound" aria-live="polite"></div></aside>
+<figure><div id="risk"></div><figcaption><b>Price of a hidden draw.</b> For full differences, an attacker commits to one replacement at a fixed target. For hits alone, the alternative is a wrong routing of current pulses. The corresponding apparatus chooses a single hidden directed cycle at rank n − 1. An additional old pulse invalidates this routing guarantee.</figcaption></figure></section>
+<section id="peer"><aside><div class="kicker">04 &nbsp; / &nbsp; Blueprint 18 and OBL</div><h2>Replay a scalar</h2><p>Inspect all 218 native twin calls. Each released bit is the comparison of the recovered product with a reader.</p>
+<div class="controls"><div><label for="stream">Recorded transcript</label><select id="stream"><option value="noisy">Coded with flips</option><option value="">Clean</option></select></div>
+<div><label for="index">Request <span id="count"></span></label><input type="range" id="index" min="0" max="20" value="0"></div></div>
+<div class="row"><button id="step">Next</button><button id="flip">Next flip</button></div>
+<div id="result" class="output"></div></aside><figure><div id="scalar"></div>
+<figcaption><b>What 27/64 measures.</b> This is the sharp rejection floor for a stable invalid calibrated cubic under independent uniform selector and target, using the entire repeated vector. These scalar noise events and the physical substitution risks above are different experiments.</figcaption></figure></section>
+<footer>Runs offline. The actual native evaluator checked the declared cases. The timing control is for inspection only. None of the cases authenticates an external installation or generates physical randomness.</footer>
+<script>
+'use strict';
+const db=@@DATA@@;
+@@UTIL@@
+const set=(k,v)=>el(k).textContent=v, model=()=>db.prices[num('rank')], frame=()=>model().frames[num('frame')], key=()=>['E','U'][num('frame')]+model().rank;
+const label={swap:'Swap with two genuine hits',honest:'Honest return',again:'Use the actual output again',zero:'Honest zero product',omit:'Silent return omitted',noLaunch:'Silent launch omitted',silentOp:'Silent local calculation omitted',decoy:'Divert to an equal copy',alias:'Two arrivals at one root',early:'Undo before capture',prior:'First full-rank setting',old:'Replay under a new setting',wrap:'Replay after a wrap',replay:'Replay with identical setting',forge:'Synthesize the expected word',extra:'Three identical writes',relocate:'Move all taps to a copy'};
+const explanation={swap:'Both swapped signals hit. The two changed words expose the error.',honest:'Every write matches. The type bit uses these same operands.',again:'The normalized output of the previous call is the new target.',zero:'No output bit changes, but every source and return is active.',omit:'The product is still zero. The first return is absent.',noLaunch:'A missing launch sends zero. The local change test fails.',silentOp:'The root visits are real. The omitted silent arithmetic has no observable effect.',decoy:'A copy changed instead. The original root has no increment.',alias:'A collision leaves one root empty.',early:'The early inverse leaves no visible change.',prior:'First full-rank word table. Try replaying it on the next setting.',old:'The old pulse still hits. Its value differs from the new one.',wrap:'An old pulse matches again after its setting repeats.',replay:'An equal stored pulse survives under a repeated setting.',forge:'A late writer can synthesize the expected value.',extra:'An added inverse pair disappears at the cut.',relocate:'All taps moved. This reader proves identity only relative to them.'};
+for(let [v,s] of Object.entries(label))el('trial').add(new Option(s,v));
+let timer=null;
+function stop(){clearInterval(timer);timer=null;set('run','Play call')}
+function bind(keys,f){for(let k of keys)el(k).oninput=()=>{stop();f()}}
+function call(){
+ let n=model().rank,F=frame(),mode=val('trial'),q=num('phase'),r=db.cases[num('rank')].find(t=>t.frame===key()[0]&&t.trial===mode),cuts=['Before','Launch','Return','Read','Undo'];
+ set('cut',cuts[q]);set('info',`${key()}    ·    ${F.join('  ')}`);
+ let b='';
+ cuts.forEach((c,i)=>{let x=70+i*140;if(i<4)b+=line(x,91,x+140,91,i<q?G:M,4);b+=point(x,91,9,i<=q?G:M)+text(x,120,c,15,i===q?C:L,'middle',i===q?700:500)});
+ [ [40,'FROM'],[211,'TO'],[325,'EXPECTED'],[440,'CHANGE'],[536,'HIT'],[630,'WORD'] ].forEach(([x,s])=>b+=text(x,153,s,14,L,'middle',600));
+ let y=i=>164+(i+.5)*246/n;
+ let pairs=r.targets.map((j,i)=>[i,j]);if(mode==='omit')pairs=pairs.map(([i,j])=>[i+1,j]);if(mode==='extra')pairs=F.map((_,i)=>[i,i]);
+ if(q>=2)for(let [i,j] of pairs){if(j>=n){b+=line(60,y(i),121,y(i),O,3)+text(130,y(i)+5,'copy',14,O);continue}
+ b+=`<path d="M58 ${y(i)} C118 ${y(i)} 126 ${y(j)} 193 ${y(j)}" fill="none" stroke="${i===j?G:O}" stroke-width="${i===j?2:4}" opacity="${q===4?.4:1}"/>`}
+ F.forEach((v,i)=>{
+  let h=r.hits[i],ok=r.words[i]===r.delta[i],z=y(i),color=q<2?L:ok?G:O;
+  b+=point(40,z,14,q===0?L:mode==='noLaunch'&&i===0?O:G)+text(40,z+5,v,14,P,'middle',700)+point(211,z,14,color)+text(211,z+5,v,14,P,'middle',700);
+  b+=text(325,z+6,q?r.words[i]:'·',17,C,'middle',600)+text(440,z+6,q>=2?r.delta[i]:'·',17,color,'middle',700);
+  [[536,h],[630,ok]].forEach(([x,v])=>b+=box(x-31,z-12,62,24,q<2?'#e7ebe4':v?T:R,6)+text(x,z+5,q<2?'·':v?'yes':'no',15,v?G:O,'middle',700));
+ });
+ let issued=q>=3,ans=issued?(r.accepted?'PASS':'REJECT'):'PENDING';
+ b+=box(22,425,656,68,!issued?T:r.accepted&&r.valid?T:R,8)+text(37,451,`x = ${r.x}     y = ${r.y}`,17,C)+text(37,478,issued?`Product  ${r.product}     Type  ${r.accepted?r.typeU?'U':'E':'—'}`:'No release yet',18,issued&&!r.accepted?L:C,'start',700);
+ b+=text(657,462,ans,22,!issued?L:r.accepted?G:O,'end',700);
+ title('call','01   Rooted write',key()+'   /   '+label[mode],b,514);
+ note('status',issued?explanation[mode]:['Read the original positions.','A first change supplies each outgoing signal.','Inspect the changes at the actual destinations.'][q],issued&&(!r.exactWord||!r.accepted));return r
+}
+function tick(){el('phase').value=(num('phase')+1)%5;call()}
+bind(['phase'],call);bind(['trial'],()=>{el('phase').value=3;call()});
+el('run').onclick=()=>{if(timer!==null){stop();return}el('phase').value=0;call();set('run','Pause');timer=setInterval(()=>{tick();if(num('phase')===4)stop()},1050)};
+el('next').onclick=()=>{stop();tick()};el('see').onclick=()=>{stop();el('phase').value=3;call()};
+for(let [k,v]of[['stale','old'],['silent','omit']])el(k).onclick=()=>{el('trial').value=v;el('see').click()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function windowView(){
+ let d=num('d'),m=model(),F=frame(),A=m.rows[d-1],W=A.window,N=W.length,K=(1<<d)-1,n=m.rank;
+ set('width',d+' / '+n);el('epoch').max=N+1;el('epoch').disabled=!N;
+ let j=num('epoch'),repeat=N&&j>N;
+ set('age',N?j+' / '+N:'—');let b=text(23,98,'NONZERO WORDS',14,L)+text(334,98,'DISJOINT BATCHES',14,L)+text(673,98,'UNUSED',14,L,'end');
+ b+=text(23,138,K,36,C,'start',700)+text(334,138,N,36,C,'start',700)+text(673,138,K-N*n,36,C,'end',700);
+ const cols=Math.min(24,K),rows=Math.ceil(K/cols),step=Math.min(42,646/cols,188/rows),left=(700-cols*step)/2,top=247-rows*step/2;
+ for(let k=0;k<K;k++){
+ let which=Math.floor(k/n)+1,focus=which===(repeat?1:j)&&which<=N,c=which>N?'#e3e5dd':focus?repeat?O:G:which<=j?'#80b5a5':'#d1e5dd';
+ b+=box(left+k%cols*step,top+Math.floor(k/cols)*step,step-2,step-2,c,3);
+ }
+ let values=N?F.map(v=>W[(j-1)%N][v]):[];
+ b+=box(22,356,656,66,repeat||!N?R:T,7)+text(39,379,!N?'No complete one-call code':repeat?'Repeated words from batch 1':`Batch ${j} · actual covectors in root order`,16,C);
+ b+=text(39,408,N?values.join('  ·  '):`Need at least ${n} nonzero signals`,20,repeat||!N?O:G,'start',700);
+ title('slots','02   Packet allocation',key()+'   /   dimension '+d,b);
+ note('reuse',!N?'At least two roots must share a word. A swap can pass.':repeat?'Batch 1 fits again. A stored copy from that batch can now replace a live signal.':`Current words are disjoint from ${j-1} earlier batches. This schedule tolerates at most ${N-1} previous batches in storage.`,repeat||!N);
+ return values
+}
+bind(['d'],()=>{el('epoch').value=1;windowView()});bind(['epoch'],windowView);
+el('inc').onclick=()=>{el('epoch').value=num('epoch')%Number(el('epoch').max)+1;windowView()};
+el('wrap').onclick=()=>{el('epoch').value=el('epoch').max;windowView()};
+el('reset').onclick=()=>{el('epoch').value=1;windowView()};
+function challenge(){
+ let m=model(),n=m.rank,mode=val('attack'),route=['cycle','see'].includes(mode),late=['react','see'].includes(mode);
+ el('rd').disabled=route;let d=route?n-1:num('rd'),K=route?m.cycles:2**(d-1),div=late?1:K;
+ set('dw',d+(route?' · fixed':' / '+n));
+ let b=text(24,96,'INFORMATION AVAILABLE',15,L);
+ let steps=late?['Draw setting','Choose fault','Read change']:['Commit fault','Draw setting','Read change'];
+ steps.forEach((s,i)=>{let x=23+i*225;if(i<2)b+=line(x+190,142,x+225,142,L,3);
+ b+=box(x,115,202,54,s.includes('fault')?R:T,6)+text(x+101,148,s,18,C,'middle',600)});
+ b+=text(24,211,route?'POSSIBLE CYCLES':'LEGAL SIGNALS',15,L)+text(675,211,'WORST FALSE PASS',15,L,'end');
+ b+=text(24,261,K.toLocaleString('en-US'),44,C,'start',700)+text(676,261,div===1?'1':'1 / '+div.toLocaleString('en-US'),40,div===1?O:G,'end',700);
+ let ticks=[1,2,3,4,5,6,7,8].slice(0,n);
+ if(!route)ticks.forEach((k,i)=>{let x=24+i*652/n,w=652/n-8;
+ b+=box(x,285,w,60,k===d?C:'#e7eee7',6)+text(x+w/2,305,'d = '+k,14,k===d?Y:L,'middle')+text(x+w/2,332,late||k===1?'1':'1/'+(2**(k-1)),18,k===d?P:C,'middle',700)});
+ else b+=text(25,320,n===6?'15 + 40 + 90 + 144 + 120 = 409':'28 + 112 + 420 + 1344 + 3360 + 5760 + 5040 = 16064',19,C);
+ b+=box(22,365,656,55,div===1?R:T,8)+text(38,399,(100/div).toLocaleString('en-US',{maximumFractionDigits:5})+'%   ·   '+(late?'choice after exposure':'choice committed before exposure'),18,C,'start',600);
+ title('risk','03   Choice order',key()+'   /   '+(route?'route faults':'substitution'),b);
+ note('bound',late?(route?'The router can follow the actual hidden cycle once it sees the setting.':'A writer allowed to copy the current signal can always pass.'):route?'Every lower-rank hit table permits a cycle. Hiding one uniformly attains this bound.':K===1?'There is only one legal signal at the target.':(2**d-1<n?'A committed fault still faces this risk. Some current routes can pass on a particular draw.':`A shared ${d-1}-bit draw suffices. Every current swap is rejected. The residual risk is an independently substituted word.`),div===1);
+ return div
+}
+bind(['rd','attack'],challenge);
+el('toggle').onclick=()=>{el('attack').value={fixed:'react',react:'fixed',cycle:'see',see:'cycle'}[val('attack')];challenge()};
+el('route').onclick=()=>{el('attack').value='cycle';challenge()};
+function series(){return db.bridge.filter(r=>r[0]===key()+val('stream'))}
+function scalar(){
+ let rows=series();el('index').max=rows.length-1;
+ let i=num('index'),[name,x,y,z,r,v,t]=rows[i],p=xor(frame().filter(a=>dot(a,x)&&dot(a,y))),f=rows.filter(a=>a[4]!==a[5]).length;
+ set('count',(i+1)+' / '+rows.length);el('flip').disabled=!f;
+ let b=text(22,98,`x = ${x}       y = ${y}       reader = ${z}`,20,C,'start',600)+text(677,98,t+' turns',16,L,'end');
+ [p,r,v].forEach((w,i)=>{let x=23+224*i;
+ if(i<2)b+=line(x+177,177,x+230,177,G,3);
+ b+=box(x,128,204,95,i===2&&r!==v?R:T,7)+text(x+102,156,['Product','Raw bit','Recorded bit'][i],17,L,'middle')+text(x+102,204,w,33,i===2&&r!==v?O:C,'middle',700)});
+ b+=text(23,266,'REQUESTS   /   ORDERED',15,L)+text(677,266,`${f} flips`,17,O,'end');
+ let cols=Math.min(rows.length,22),span=650/cols;
+ rows.forEach((a,j)=>{let u=25+j%cols*span,v=282+33*Math.floor(j/cols);b+=box(u,v,span-4,26,a[4]===a[5]?T:R,4,j===i?C:'none',2)+text(u+(span-4)/2,v+19,a[5],15,a[4]===a[5]?G:O,'middle',600)});
+ b+=text(25,409,'Native contact → scalar comparison → recorded channel',19,C);
+ title('scalar','04   Response audit',name+'   /   request '+(i+1),b);
+ note('result',r===v?'The recorded channel preserved this scalar.':'The native result agrees with the peer’s raw bit. The recorded flip happened afterward.',r!==v);
+ return [p,dot(p,z),r,v]
+}
+bind(['stream'],()=>{el('index').value=0;scalar()});bind(['index'],scalar);
+el('step').onclick=()=>{el('index').value=(num('index')+1)%series().length;scalar()};
+el('flip').onclick=()=>{let a=series();for(let i=1;i<=a.length;i++){let j=(i+num('index'))%a.length;if(a[j][4]!==a[j][5]){el('index').value=j;break}}scalar()};
+function render(){
+ let n=model().rank;el('d').max=n;el('rd').max=n;el('d').value=n;el('rd').value=n/2;el('epoch').max=32;el('epoch').value=model().rows[n-1].window.length;
+ el('phase').value=3;el('index').value=0;call();windowView();challenge();scalar();
+}
+bind(['rank','frame'],render);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render();
+</script></html>
