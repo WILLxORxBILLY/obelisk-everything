@@ -1,6 +1,6 @@
 # 19 · Can the record carry its own future?
 
-[Verification index](README.md) · [Formal theorem](FUTURE-SCOPE.md) · [Finite audit](census.log) · [Report 18](../normal/REPORT.md)
+[Verification index](README.md) · [Formal theorem](FUTURE-SCOPE.md) · [Finite audit](census.log) · [Report 18](../normal/REPORT.md) · [Expression](Seam.obl) · [Atlas](atlas.html)
 
 ## 1. The distinction that matters
 
@@ -113,11 +113,11 @@ This is the [Report 18](../normal/REPORT.md) distinction between evaluating a Bo
 
 The [common-model audit](common/README.md) gives the full proof and counterexamples. Across 720 shortest words, moved parity is always mask 63. By itself this is balanced. Beside **any** of the 17 it breaks the crossing. The first and third projected parity readings XOR to mask 51. A public exact moved count already leaks on the all-silent event for any fixed word realizing the graph on this blank installation. There is a sharp repair for parity alone. Six fixed turns suffice and are necessary for clean ingress and seven for the full extension of this five-turn word. The [general proof](common/README.md#3-how-many-turns-to-erase-just-the-parity-leak) gives the two-case law $m+1$ versus $m+2$.
 
-Reversing the first five actors preserves the final profile, count and all terminal judgments while changing the ordered hit string on 384 phases. Erasing the private tag before reversal accepts just 28 phases. They all have positive sign. Even a constant dummy payload then leaks through the acceptance status, reducing $U/w$ to $114/121$. Substitution into the actual inverse trips 17 assertions. Nothing here certifies a physical visit from a value alone.
+Reversing the first five actors preserves the final profile, count and all terminal judgments while changing the ordered hit string on 384 phases. The [Entropy 36 refusal control](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2b2d9ef66a8a87ebc51878d7e3932691e4f7b202/new/entropy-geometric-frontier-20261228/marked/Service.md), replayed here by erasing the private tag before reversal, accepts just 28 phases. They all have positive sign. Even a constant dummy payload then leaks through the acceptance status, reducing $U/w$ to $114/121$. Substitution into the actual inverse trips 17 assertions. Nothing here certifies a physical visit from a value alone.
 
 ## 8. What is minimal
 
-[Product proof and constructive data](paid/README.md). Some nonconstant reusable, geometry-preserving disclosure requires exactly **three** changes on the six-bit cut. All ten binary prices are exact, as is entry 10 at six. Entry 9 takes exactly seven when its optimal four-product coarsening is formed first. Its two output masks XOR to 1344 on the retained wires, already present after gate four. No two further products in **any** of the 1,066 possible first-stage spans suffice. Entry 10 has the same coarsening, but 32 spans suffice with two further products. The public partition alone does not specify the price of a refinement. Entry 1 remains at 5–6 and entries 9 and 12–15 at 6–7 without the staging restriction. The exact general algorithm in section 2 terminates even for these cases. The exhaustive calculation here solves the indicated subproblems, with no claim of optimality for the whole diagnostic suite.
+[Product proof and constructive data](paid/README.md). Some nonconstant reusable, geometry-preserving disclosure requires exactly **three** changes on the six-bit cut. All ten binary prices are exact, as are entries 1 and 10 at six. The [reordering theorem](paid/STRIP.md) handles every six-bit pair of a nonsingular quadratic and an odd-weight answer. Entry 9 takes exactly seven when its optimal four-product coarsening is formed first. Its two output masks XOR to 1344 on the retained wires, already present after gate four. No two further products in **any** of the 1,066 possible first-stage spans suffice. Entry 10 has the same coarsening, but 32 spans suffice with two further products. The public partition alone does not specify the price of a refinement. Entries 9 and 12–15 remain at 6–7 without the staging restriction. The exact general algorithm in section 2 terminates even for these cases. The exhaustive calculation here solves the indicated subproblems, with no claim of optimality for the whole diagnostic suite.
 
 ## 9. A minimal continuing implementation
 
@@ -133,7 +133,7 @@ For tag 6 the test with a constant or refusal-only hint fails by the four-cycle 
 
 Write $[s]$ for XOR of the indicated wires in the installed order $(x_0,\dots,x_5,1,g_0,\dots,g_6)$, where the g are the seven actual products of [circuit 9](paid/circuits.json). Use the already released reply $h=[L=2]$. With indices starting at zero, set
 $$
- q=[14981]+[15]([5810]+[4][817]),\qquad
+ q=[14981]+[15]\bigl([5810]+[4][817]\bigr),\qquad
  t'=(t_3,t_2,t_1+t_3,t_0).
 $$
 Then exactly
@@ -142,7 +142,7 @@ $$
 $$
 The two public coordinates swap. In `Seam.obl` the private step reads only the four tag wires, q and `reply`. It never reads `served`, the decoder, the next physical input, or a verdict. The two formulas are checked on all 64 words and by the corresponding native judgments on all 512 phases. The second mathematical solution, for $h=[L=1]$, is
 $$
- q=[4241]+[1]([2178]+[50][10124]),\qquad
+ q=[4241]+[1]\bigl([2178]+[50][10124]\bigr),\qquad
  q'=q+t_1+(t_2+t_3)\bigl(t_0+h+(t_0+t_3)(t_0+t_1+t_2+h)\bigr).
 $$
 [Exact data and executable proofs](feedback.py) check both injectivity and updates. For the latter question one may obtain h by XOR of the two public wires. In contrast, the scratch-based loader $[1056]+[540][14464]$ costs just one product and permits either hint, with a more expensive update.

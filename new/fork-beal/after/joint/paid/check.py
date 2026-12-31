@@ -68,11 +68,12 @@ def check():
         lowbit=min(abs(w)&-abs(w)for y in truth for w in wal(y)if w)
         lb=max(lb,7-lowbit.bit_length())
         if i==11:lb=max(lb,5)
+        if i==1:lb=max(lb,6)
         if i in [9,10,12,13,14,15]:lb=max(lb,6)
         assert lb<=len(g)
         rows.append(dict(id=i,lower=lb,upper=len(g),degrees=ds))
     assert len(basis(axis+Y))==6+11
-    assert sum(row['lower']==row['upper']for row in rows)==11
+    assert sum(row['lower']==row['upper']for row in rows)==12
     print('records: (id, lower, upper)',[(r['id'],r['lower'],r['upper'])for r in rows])
     print('total written products',total,'individual product omissions detected',flipped)
     print('joint output rank beyond affine',len(basis(axis+Y))-6)
@@ -138,6 +139,19 @@ def aligned(lines):
                 seen.add(k);yield q
     assert len(seen)==1066 and orbits==22
     print('automorphisms',len(actions),'wire-space orbits',orbits)
+def three_parallel():
+    H=col(1)
+    assert H==col(17) and set(map(abs,wal(H)))=={8} and col(1,2).bit_count()==17
+    lin=span(axis)
+    def high(q):
+        return sum(1<<i for i in bitset(anf(q))if i.bit_count()>=2)
+    products={high(lin[i]&lin[j]):(i,j)for i,j in combinations(range(1,64),2)if j<(i^j)}
+    assert len(products)==651
+    h=high(H)
+    for a,b in combinations(sorted(products),2):
+        c=h^a^b
+        if b<c and c in products:yield (*products[a],*products[b],*products[c])
+
 def exhaust():
     if not __debug__:raise ValueError('Assertions required')
     with tempfile.TemporaryDirectory()as folder:
@@ -146,6 +160,10 @@ def exhaust():
         ins=' '.join(str(col(i))for i in [8,11,9,10])+'\n'
         r=subprocess.run([exe],input=ins,text=True,capture_output=True,check=True)
         print(r.stderr.strip())
+        triples=list(three_parallel())
+        assert len(triples)==1120
+        one=' '.join(str(x)for x in [col(1),0,col(1,2),0])+'\n'+'\n'.join(' '.join(map(str,t))for t in triples)
+        print(subprocess.run([exe,'one'],input=one,text=True,capture_output=True,check=True).stdout.strip())
         rows=[' '.join(map(str,a))for a in aligned(r.stdout.splitlines())]
         s=subprocess.run([exe,'extensions'],input=ins+'\n'.join(rows),text=True,capture_output=True,check=True)
         print(s.stdout.strip())

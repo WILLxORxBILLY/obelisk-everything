@@ -35,3 +35,24 @@ python3 -IB paid/check.py | diff -u paid/check.log -
 ~~~
 
 [One-bit feedback](feedback.py) · [data](feedback.json) · [replay](feedback.log) · [cycle criterion](Edges.lean) · [dependencies](Edges.log). Run `python3 -IB feedback.py | diff -u feedback.log -`. Section 6 of the proof analyzes an encoder after a reset. The final expression uses the two-product encoder from section 9 on the live public scratch, and reuses just the emitted reply bit in its private update.
+
+## Interactive atlas and plates
+
+Open [atlas.html](atlas.html) locally. All [source data](atlas.json) are embedded. Change the phase, erase the tag, change the bank, test a public menu, or alter one feedback rule and follow an odd closed path. [Generator](atlas.py) · [template](template.html) · [generation log](atlas.log) · [browser checks](render.py) · [receipt](render.log). The browser independently evaluates 8,704 circuit rows, chronological widths and the edge equations. A plate with altered toggles is deliberately inconsistent.
+
+| Physical and logical cuts | Reuse and counterexamples |
+|---|---|
+| [Tape, transport, bank and reverse](figures/transport.png) | [Phase and projection](figures/phase.png) |
+| [All prices](figures/paid.png) · [Six-gate proof for 1](paid/STRIP.md) | [Disclosure of actual movement](figures/leak.png) |
+| [Joint menus](figures/join.png) | [Force and refusal](figures/force.png) |
+| [One-bit feedback](figures/feedback.png) | [Closed-path obstruction](figures/cycles.png) |
+
+## Full replay
+
+From `new/fork-beal/after/joint` run `bash replay.sh`. The [script](replay.sh) rebuilds and compares all checks, with no write flags. Use Python 3.12, g++ with C++17, Playwright with `/usr/bin/chromium` (version in the render receipt), Lean 4.36.0, and the following absolute paths.
+
+* `REPO` points to an Obelisk repository containing all commits in [source objects](objects.json) and the [historical log](common/peer.log). Remote archival ZIP files alone do not carry Git history.
+* `M` points to a built mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with dependencies. The verifier sets its own temporary Lean search path.
+* `BIN` points to the original [native CLI](../../native/README.md) with the digest in [native.log](native.log). This is a replay of the installed implementation. No extension to its vocabulary or interpreter is required.
+
+For a different local binary or renderer, distinguish version and image-byte differences from failed mathematical assertions. The exact comparison deliberately includes the binary digest, Chromium version and PNG bytes. To regenerate the atlas in a separate copy run `python3 -IB atlas.py --write` and `python3 -IB render.py --write`. Source pins, software dependencies and hardware assumptions lie outside the Lean derivations.

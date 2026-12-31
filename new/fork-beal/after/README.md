@@ -2,7 +2,7 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
-[Report 19 · Can the record carry its own future?](joint/REPORT.md) · [Verification](joint/README.md)
+[Report 19 · Can the record carry its own future?](joint/REPORT.md) · [Verification](joint/README.md) · [Installed expression](joint/Seam.obl) · [Atlas](joint/atlas.html)
 
 [Report 18 · Which distinctions survive a future program?](normal/REPORT.md) · [Verification](normal/README.md) · [Compiler](normal/normal.py) · [Contexts](normal/CONTEXT.md) · [One product](normal/PACKED.md) · [Confidence](normal/HOLDOUT.md) · [Atlas](normal/atlas.html)
 

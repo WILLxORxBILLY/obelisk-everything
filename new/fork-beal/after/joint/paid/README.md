@@ -17,7 +17,7 @@ The output must encode exactly the demanded partition. Extra distinctions are fo
 | 10 | 3 | **6** | coarsening 8 and one-gate exclusion |
 | 9 | 3 | **6–7**, exactly **7** after requiring an optimal coarsening first | coarsening 8 and two-gate exclusion |
 | 12–15 | 3 | **6–7** | coarsening 11 followed by an odd bit |
-| 1 | 3 | **5–6** | odd support of the second bit |
+| 1 | 3 | **6** | [quadratic and odd output rigidity](STRIP.md) |
 
 The last constant record 18 costs zero. Thus the exact price of *some* nonconstant fair descending record is **three**. Entry 17 realizes it as
 

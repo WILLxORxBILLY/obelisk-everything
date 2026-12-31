@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-[Report 19 · Can the record carry its own future?](after/joint/REPORT.md) · [Verification](after/joint/README.md)
+[Report 19 · Can the record carry its own future?](after/joint/REPORT.md) · [Verification](after/joint/README.md) · [Installed expression](after/joint/Seam.obl) · [Atlas](after/joint/atlas.html)
 
 [Report 18 · Which distinctions survive a future program?](after/normal/REPORT.md) · [Verification](after/normal/README.md) · [Compiler](after/normal/normal.py) · [Contexts](after/normal/CONTEXT.md) · [One product](after/normal/PACKED.md) · [Confidence](after/normal/HOLDOUT.md) · [Atlas](after/normal/atlas.html)
 
