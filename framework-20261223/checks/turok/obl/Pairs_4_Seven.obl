@@ -1,0 +1,16 @@
+# The seven non-swap hidden block pairs (section 7y), version 48.  Agent-written, 2026-12-31.  Eight words only.
+# A case is one pair of block patterns; p8, p4, p2 = multiple c = 1/8, 1/4, 1/2 of a twins swap.
+# INPUT, from nocode.py, enum3.c and classify3.py: settled = decided.  excluded = no two codes, one of each pattern, have the same (A8, t).  nocode = one side has no code at all.
+# Correction to Pairs_3_Seven.obl: its INPUT for d4^4 d6 d8^2 d10 came from enum3.c before it tested the all-ones class; that pattern has no code at all (nocode.py), so the pair p8_d6x5e7x2_vs_d4x4d6d8x2d10 is settled and excluded because one side has no code, not by A8.
+model Pairs7d { case [p8_d6x4e7x2_vs_d4x4d8x2d10, p8_d4d6x4e7x2_vs_d4x5d8x2d10, p8_d6x5e7x2_vs_d4x4d6d8x2d10, p4_d4x3d8e7x4_vs_d4d6x2d10x3, p4_d4x2d8e7x4_vs_d6x2d10x3, p2_d4x2e8d10x3_vs_d4d6x3d12d14, p2_d4e8d10x3_vs_d6x3d12d14] }
+read one = [1,1,1,1,1,1,1]
+read settled = [0,1,1,1,1,1,1]
+read excluded = [0,1,1,1,1,1,1]
+read nocode = [0,1,1,1,0,0,1]
+# every settled pair is excluded; only the main pair is open
+prove force(settled,1,excluded,1)
+prove force(other(one,settled),1,excluded,0)
+prove covers([settled], excluded)
+# a side with no code settles a pair, but not every settled pair has one
+prove force(nocode,1,excluded,1)
+refute covers([nocode], excluded)
