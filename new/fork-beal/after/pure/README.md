@@ -7,3 +7,18 @@
 * [Adaptive rank test](native/RANK.md) · [Native replay and prerequisites](native/README.md) · [Source judgments](native/Window.obl) · [40 reversals](native/verify.log) · [Lean](native/Pure.lean) · [Dependencies](native/Pure.lean.log).
 * [Triple counts and Fourier bound](Triple.lean) · [Dependencies](Triple.log). The translations, complexity arguments, algorithmic guarantees, exceptional set estimate and asymptotics are written proofs.
 * [Nine branch pins](pins.tsv) compare the starting inventory with the previous report. The three changes concern the framework walkthrough, language walkthrough and Turok files. The present proofs are new work in this study. No priority claim is intended.
+* [Recognition gap and sharp rank boundary](COST.md) · [Cost proof](Cost.lean) · [Dependencies](Cost.log) · [Equal-length controls](gap.py) · [Data](gap.json) · [Replay](gap.log).
+* [Affine readings and one-level barrier](ACCESS.md) · [Trace and compressor](Trace.lean) · [Dependencies](Trace.log) · [Controls](boundary.py) · [Data](boundary.json) · [Replay](boundary.log).
+
+## Rebuild
+
+Use Python 3.12, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and the pinned [native setup](native/README.md). From here run the following.
+
+~~~sh
+set -eo pipefail
+python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
+for name in flats boundary gap; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+(cd native && python3 -IB verify.py /path/to/obelisk-lang --kernel /path/to/dictionary | diff -u verify.log -)
+~~~
+
+[verify.py](verify.py) rebuilds all four handwritten modules together and checks every dependency report with warnings fatal. [Log](rebuild.log). The native certificate driver independently checks the unedited export in StandardReplay. Its isolated check with the unused import removed is recorded separately. The default Python runs compare the saved data byte for byte. Use --write on the three data generators for deliberate updates. The theorem statements indicate which steps have formal coverage. No general complexity implication is inferred from the finite runs.

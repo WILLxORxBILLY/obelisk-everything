@@ -29,3 +29,21 @@ In particular, a simultaneous bank of $s$ shared products with $s+k\le n+O(\log 
 ## 4. What the language verifies
 
 The [native control](native/README.md) uses actual build, Force and cover judgments. Rotating the rare error line spoils a three-vote correction on two seeds. One leaked payload destroys exclusive support. A legal colour, a raw satisfying seed and a complete tagged model are different objects. In the [December 21 problem](../../PROVENANCE.md) the cube concerns joint **labels on an attained record**. Neither parity nor the paid formation of a product implies existence of an executable selector. Nothing here changes a rule of the original [algorithm](../../Algorithm.lean).
+
+## 5. The obstruction on disclosed syntax
+
+[Recognition and cost proof](COST.md) · [Two actual circuits](gap.json) · [Reversal data](boundary.json)
+
+Even among circuits where a fixed one-hot prefix already gives the right answer, recognizing whether the errors have the simplest possible shape can encode CNF unsatisfiability. There is a simultaneous gap in **minimum** shared products, minimum products plus panel width, low-degree rank, and pointwise triple abundance. This persists for a supplied bank with additive excess bounded by an arbitrarily small fixed positive power of the base cost, as quantified in C1. It obstructs a complete recognizer, while leaving sufficient constructions open.
+
+On the 270-bit control, changing three bits of the circuit description changes the error rank at degree one from 16 to 271. Both descriptions have 145386 bits and 17955 tagged clauses. A separate population circuit shows that just beyond logarithmic product excess even the entire polynomial-size raw monomial test can lose its rank deficit. The proof of sharpness concerns that criterion.
+
+## 6. A sharp access bound, including exclusion
+
+[Access theorem and limits](ACCESS.md) · [Lean](Trace.lean)
+
+A fully disclosed family with at most $B$ bad tapes defeats zero-error procedures and deterministic one-level exclusion reductions under **both** limits of $p$ affine readings of the whole syntax and $B$ seed readings, with the per-target charges specified in A1. The affine budget admits arbitrary global linear combinations and covers shared banks with products plus width at most that budget. At $p+1$ syntax readings the answer is deterministic. At $B+1$ seed readings a translated unanimity test works with zero error if $2B(B+1)\le2^n$. Thus in the stated model the bounds are exact.
+
+The single-trace proof also constructs one oracle and one fixed extension of its first-level exclusion problem which together still fail deterministic bounded-error simulation. This is **not** a counterexample to the implication in §1. An algorithm witnessing $D_m$ has a program, and an outer computation may exploit that program or use larger portions of the syntax. A first-level extension need not answer correctly about circuits calling the extension.
+
+**Remaining question.** Can the disclosed gates produce a sound partial chart on inverse-polynomially many centres, or otherwise obtain a zero-error answer, without deciding a global recognition problem? Neither an efficient construction on every extractor image nor a general impossibility follows here.
