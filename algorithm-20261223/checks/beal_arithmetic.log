@@ -1,0 +1,14 @@
+B14 line 623: exact-period counts 2, 12, 240, 65,280 (total 65,534); q = r = N/2 is the minimum and is reached by 2, 4, 16, 256 sequences (total 278), exactly the half-period reversals: True
+B14 line 630: guaranteed reversal 2m/(2m+e) at m = 4: 100, 88.89, 80, 66.67, 50, 33.33 percent: True
+B14 line 632: stored bits 2 (deterministic 0011), 1.8113 (random runs >= 2 with mean 4), 2 (random even runs with mean 4): True
+B14 line 634: the surprise crossover p = (1 - p)^2 is p* = (3 - sqrt 5)/2 = 1/phi^2: True
+B15 line 642: (m, lambda, p) = (1,2,.5), (2,1.618034,.381966), ..., (5,1.324718,.245122): lambda from x^m = x^(m-1) + 1 and from direct word counts, p = lambda^-m; golden ratio at m = 2, plastic constant at m = 5: True
+B15 line 649: U = (1,4,4,6), W = (2,3,2,8): product 96, sum 15, squares 69 and 81, cubes 345 and 555; U = A + 2B, W = B + 2A with the stated (1 - 2^j) identity: True
+B15 line 654: Q(t) = P(t) + t/(2^n (n+1)) with P = prod (t - i) has n positive real roots, one in each (i - 1/2, i + 1/2), for n = 2 to 11: True
+B15 lines 656 and 660: k(k-1) + 2 = 58, 74, 92, 112, 134 for k = 8 to 12 (the earlier upper bounds); the witnesses 12, 15, 18, 21, 20 lie between k + 1 and these: True
+B16 line 679: M_R(k) = 2 floor(k/2) + 3 gives 23, 27, 35, 39 at k = 2p - 2 and 2p - 1 for p = 11, 13, 17, 19; M_R(3) = 5: True
+B16 line 692: the largest m with 0 < m < p(p-1)/2 and p not dividing m is 9, 20, 54, 77, 135, 170 for p = 5, 7, 11, 13, 17, 19: True
+B16 lines 696 and 710: A = 1..7 and B (15 entries) have mean powers 4, 20, 112, 668, 4144, and sixth means 184820/7 and 26396, difference 48/7: True
+B16 line 683, p = 5: no list of length 5 and list of length m (m = 1 to 9 except 5, entries 1 to 12) share mean powers 1 to 4 unless all entries are equal: True
+control: with only mean powers 1 to 3 matched, the same search finds non-constant pairs at m = 2, 4, 6, 7, 8, 9 (e.g. (1,3,4,5,7) and (2,6)): True
+PASS

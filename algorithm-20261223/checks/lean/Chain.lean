@@ -13939,6 +13939,44 @@ theorem turn_comm (G : Nat → Nat → Bool) (n i j : Nat) (hi : i < n) (hj : j 
       | skip
 end TurnGraph
 
+
+namespace Comparison
+namespace Descent
+variable {V : Type} (C : Comparison V)
+/-- **Descent of a turn** (Fork transcript F0131): for a subspace K, the turn by a respects the cosets of K
+    (T_a(x + k) − T_a(x) ∈ K for every x and every k ∈ K) exactly when a ∈ K or a is silent to all of K. -/
+theorem descends_iff (K : V → Prop) (hadd : ∀ u v, K u → K v → K (C.add u v)) (a : V) :
+    (∀ x k, K k → K (C.add (C.T a (C.add x k)) (C.T a x))) ↔ (K a ∨ ∀ k, K k → C.B a k = false) := by
+  have diff : ∀ x k, C.add (C.T a (C.add x k)) (C.T a x) = C.T a k := by
+    intro x k
+    rw [C.T_linear, C.add_comm (C.T a x) (C.T a k), C.add_assoc, C.add_self, C.add_zero]
+  simp only [diff]
+  constructor
+  · intro h
+    by_cases hKa : K a
+    · exact Or.inl hKa
+    · right
+      intro k hk
+      cases hb : C.B a k
+      · rfl
+      · exfalso
+        have hTk := h C.zero k hk
+        unfold T at hTk
+        rw [hb] at hTk
+        simp only [if_true] at hTk
+        have := hadd _ _ hk hTk
+        rw [← C.add_assoc, C.add_self, C.add_comm, C.add_zero] at this
+        exact hKa this
+  · intro h x k hk
+    unfold T
+    rcases h with hKa | hperp
+    · cases C.B a k
+      · exact hk
+      · exact hadd _ _ hk hKa
+    · rw [hperp k hk]; exact hk
+end Descent
+end Comparison
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -14382,3 +14420,4 @@ end ObeliskChain
 #print axioms ObeliskChain.Gauge.wilson_invariant
 #print axioms ObeliskChain.Gauge.open_not_invariant
 #print axioms ObeliskChain.TurnGraph.turn_comm
+#print axioms ObeliskChain.Comparison.Descent.descends_iff

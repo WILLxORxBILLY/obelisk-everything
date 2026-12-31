@@ -32,7 +32,9 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('beal_checks.py','beal_checks.log',[]),
         ('beal_strict_f18.py','beal_strict_f18.log',[]),
         ('blueprint_checks.py','blueprint_checks.log',[]),
-        ('beal_f18_dynamics.py','beal_f18_dynamics.log',[])]
+        ('beal_f18_dynamics.py','beal_f18_dynamics.log',[]),
+        ('beal_arithmetic.py','beal_arithmetic.log',[]),
+        ('fork_checks.py','fork_checks.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():
