@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[42 · How much choice can survive an obligatory visit?](REPORT-42.md)
+
 [**One junction, two tours**](TOPOLOGY.md) · [Interactive traversal](topology.html) · [Eight plates](TOPOLOGY.md#read-the-plates)
 
 [41 · When does a tour serve the intended recipient?](REPORT-41.md)

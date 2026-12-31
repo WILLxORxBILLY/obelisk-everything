@@ -242,3 +242,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 40–41 · Leaf criterion and traversal atlas
 
 [Leaf.lean](topology/Leaf.lean) removes finiteness as a premise of the leaf criterion. If every point under an injection eventually visits either of two consecutive states, the whole space is a single finite orbit. [Guide](TOPOLOGY.md) · [Interactive traversal](topology.html) · [Replay](topology/replay.sh). Checked all 12 displayed orbits, two laps of each six-link orbit, 16 binding and cut settings and eight plates against the graph and receipt model.
+
+## 42 · A uniquely obligated dart
+
+[The order theorem](REPORT-42.md) characterizes every successful optional menu containing a reversible routing. The only legal extras skip forward from the distinguished cut. All labels on all orbits admit a separate connected partition price. [Order](obligation/Order.lean) · [Small graphs](evidence/obl-net.txt).
