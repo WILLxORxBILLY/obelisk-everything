@@ -272,3 +272,111 @@ fn against_complete_report07_sweep() {
     assert!(t[H][0] - t[H - 1][0] > 1 << 55 && t[H][0] < 1 << 56);
     println!("All eleven layers match Report 07. Exact packet count {TOTAL}.");
 }
+
+// Every attempted push for every effective prefix of length 0,1,2,
+// followed by a cold pop of every accepted word. No edge list is compiled.
+#[test]
+fn through_triples() {
+    let g = lower();
+    let mut level = vec![(0u64, Vec::<u8>::new())];
+    let mut tried = 0;
+    let mut popped = 0;
+    for goal in [63, 3969, 246141] {
+        let mut next = vec![];
+        for (z, w) in level {
+            let ps: Vec<_> = (0..64).map(|a| (z, a, false)).collect();
+            let mut expect = vec![];
+            let mut undo = vec![];
+            let mut prev = z;
+            let state = reference(&w);
+            // Sort by frame coefficient. Each legal child has to start
+            // immediately after the preceding child's entire subtree.
+            let forward = run(&g, &ps);
+            let mut first = z + 1;
+            for c in 0..64 {
+                tried += 1;
+                let a = combine(state.basis, c);
+                let mut child = w.clone();
+                child.push(a);
+                let ok = (1..64).any(|x| act(x, &child).is_some());
+                let push = forward[a as usize];
+                assert_eq!(push.is_some(), ok);
+                if let Some(y) = push {
+                    let new_rank = state.rank + usize::from(c >= 1 << state.rank);
+                    assert_eq!(y.code, first);
+                    assert!(y.code > prev);
+                    prev = y.code;
+                    first += sizes()[10 - child.len()][new_rank];
+                    undo.push((y.code, 0, true));
+                    expect.push((z, a, new_rank));
+                    if w.len() < 2 {
+                        next.push((y.code, child));
+                    }
+                    popped += 1;
+                }
+            }
+            assert_eq!(first, z + sizes()[10 - w.len()][state.rank]);
+            assert_eq!(undo.len(), expect.len());
+            for (u, expected) in run(&g, &undo).into_iter().zip(expect) {
+                let x = u.unwrap();
+                assert_eq!((x.code, x.actor, x.rank), expected);
+                assert_eq!(&x.letter[..w.len()], w);
+            }
+        }
+        assert_eq!(popped, goal);
+        popped = 0;
+        level = next;
+    }
+    assert_eq!(tried, 4033 * 64);
+    println!("{tried} exhaustive proposals and 250173 inverse calls through depth three");
+}
+
+#[test]
+fn cold_codes_and_boundaries() {
+    let g = lower();
+    let mut codes = vec![];
+    let mut seed = 47u64;
+    // Deterministic, reproducible occupied and unoccupied probes.
+    for _ in 0..8192 {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+        codes.push(seed >> 8);
+    }
+    let tab = sizes();
+    for i in 0..=63 {
+        let edge = 1 + i * tab[9][1];
+        codes.extend([edge - 1, edge, edge + 1]);
+    }
+    codes.extend([0, TOTAL - 1, TOTAL, (1 << 56) - 1]);
+    let undo: Vec<_> = codes.iter().map(|&z| (z, 0, true)).collect();
+    let mut back = vec![];
+    let mut ids = vec![];
+    for (z, read) in codes.into_iter().zip(run(&g, &undo)) {
+        assert_eq!(read.is_some(), (1..TOTAL).contains(&z));
+        if let Some(x) = read {
+            let word = &x.letter[..x.depth];
+            let mut spec = reference(word);
+            assert_eq!(spec.code, z);
+            spec.code = reference(&word[..word.len() - 1]).code;
+            spec.actor = word[word.len() - 1];
+            assert_eq!(x, spec);
+            x.effect(word);
+            back.push((x.code, x.actor, false));
+            ids.push(z);
+        }
+    }
+    let mut full = vec![];
+    for (p, &z) in run(&g, &back).into_iter().zip(ids.iter()) {
+        let a = p.unwrap();
+        assert_eq!(a.code, z);
+        if a.depth == 9 {
+            full.push((z, a.actor, false));
+        }
+    }
+    assert!(run(&g, &full).iter().all(Option::is_none));
+    println!(
+        "{} cold proposals, {} exact re-encodings, {} further pushes refused at horizon",
+        undo.len(),
+        back.len(),
+        full.len()
+    );
+}

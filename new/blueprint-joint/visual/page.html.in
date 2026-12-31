@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One rank-six register · Obelisk 09</title>
+<style>
+:root{--cream:#f5f5ed;--ink:#183537;--muted:#496763;--green:#096956;--mint:#eaf6ed;--line:#cadad1;--red:#a94018;--apricot:#fce9d7;--paper:#fffefa;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,footer,.flex,nav,.brand,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.pair{justify-content:space-between}
+header,footer{padding:24px 0}
+header{border-bottom:1px solid var(--line)}
+footer,small,.note{font-size:14px;color:var(--muted)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.4px}
+.brand span{color:var(--muted);font:14px var(--mono);letter-spacing:0;margin-left:7px}
+nav{gap:20px;font-size:15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero,.two,.step{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:18px}
+.hero{align-items:center;gap:30px;padding:50px 0 40px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+section:first-of-type{border-top:1px solid var(--line)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(32px,4vw,52px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-1.5px;text-wrap:balance}
+h1{font-size:clamp(48px,6.8vw,84px);letter-spacing:-2.6px;margin:18px 0}
+h2{margin:10px 0 15px}
+h3{font-size:19px;line-height:1.3;margin:0 0 15px}
+p+p{margin-top:10px}
+.tag{font:700 13px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:875px;margin-bottom:22px}
+strong,code,output,.mono{font:600 15px/1.45 var(--mono);overflow-wrap:anywhere}
+code{font-weight:400}
+.card,.dark,.plate{padding:23px 25px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.plate{padding:5px;cursor:zoom-in}
+svg{display:block}
+figure svg,.plate svg{width:100%;height:auto}
+.dark{color:#fff;background:var(--ink);border-color:var(--ink)}
+.dark .tag,.dark .note,.dark .pair span{color:#b8dcd0}
+.dark strong{color:#a2ebc9}
+.dark .pair{border-color:#3a5758}
+.pair{padding:9px 0;border-bottom:1px solid var(--line);gap:5px}
+.pair:last-child{border-bottom:0}
+.pair span{color:var(--muted)}
+.gap{margin-top:16px}
+.tall{height:100%}
+.rowbuttons{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.rowbuttons button{font:600 16px var(--mono);padding:4px 0}
+button,select,input{font:600 15px/1.25 Arial,Helvetica,sans-serif;min-height:41px;max-width:100%;border:1px solid #adc3b9;border-radius:8px;background:white;padding:9px 12px;color:var(--ink)}
+label{font-size:14px;font-weight:600}
+button,select{cursor:pointer}
+button:disabled,input:disabled{opacity:.47;cursor:default}
+button:enabled:hover,select:hover{border-color:var(--green);background:var(--mint);color:var(--green)}
+button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true]:hover,button.primary:hover{color:white;background:#004c3d}
+:focus-visible{outline:3px solid #eb9827;outline-offset:3px}
+input[type=number]{font-family:var(--mono);font-weight:400}
+#actor{width:78px}
+#preset{max-width:min(100%,375px)}
+#status,#decoded{font-size:16px}
+#note{padding:14px;margin-top:15px;font-size:15px}
+.callout{border-radius:10px;padding:15px 18px;background:var(--mint);color:#134d40}
+.warn{background:var(--apricot);color:#823419}
+.scroll{overflow:auto;border-radius:8px;max-height:540px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 11px}
+#route td,#route th{padding:8px 6px}
+@media(min-width:941px) and (max-width:1120px){#route table{font-size:13px}#route td,#route th{padding:8px 4px}}
+td:first-child,th:first-child{text-align:left}
+th{position:sticky;top:0;background:#eaf0eb;color:var(--muted);z-index:1}
+tr.active td{background:var(--apricot);color:#763015}
+details{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+dialog{max-height:92vh;width:min(1040px,96%);padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+dialog::backdrop{background:#122c2cbf}
+#zoom{overflow:auto;max-height:74vh}
+#zoom svg{width:100%;min-width:640px}
+#boot{margin:8px 0 16px}
+
+#digits{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 14px}
+#digits div{text-align:center}
+#digits div div{display:flex;gap:3px}
+#digits i{height:16px;flex:1;border-radius:2px;background:#4b6766}
+#digits i.set{background:#a5edd0}
+#digits small{font:14px var(--mono);color:#cff4e8;letter-spacing:2px}
+#value{font:400 clamp(25px,3.2vw,40px)/1.3 Georgia,serif;margin:8px 0 18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#decoded{color:#a5edd0;line-height:1.65}
+#choose{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#choose p{grid-column:1/-1}
+#choose button{padding:5px;min-height:32px}
+#frame{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#frame div{padding:8px 4px;text-align:center;background:#f1f2ec;color:var(--muted);border-radius:8px}
+#frame div.live{background:var(--mint);color:var(--green)}
+#frame b,#frame span,#frame small{font-family:var(--mono);display:block}
+#frame b{font-size:20px}
+#frame span{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+#maps{font-size:14px}
+#path{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+#path button{padding:8px 0;font:600 17px var(--mono)}
+#path small{display:block;font:13px var(--mono);color:inherit;font-weight:400;margin-bottom:6px}
+#path button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#formula{font:400 clamp(23px,2.3vw,30px)/1.35 Georgia,serif;overflow-wrap:anywhere;margin-top:14px}
+.step{grid-template-columns:1.14fr .86fr;gap:16px}
+#route td,#route th{padding-inline:6px}
+#status{margin-bottom:10px}
+details p{margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.calc{font:400 clamp(18px,2vw,23px)/1.4 var(--mono);margin:13px 0;color:var(--green)}
+@media(max-width:1020px){
+.hero,.step,.two{grid-template-columns:1fr}
+.hero{padding:36px 0;gap:17px}
+section{padding:28px 0}
+figure{width:min(100%,645px);margin-inline:auto}
+}
+@media(max-width:620px){
+header,footer{padding:16px 0}
+nav{gap:12px;font-size:14px}
+.card,.dark{padding:16px}
+#path{grid-template-columns:repeat(5,1fr)}
+#digits{gap:5px}
+#digits div div{gap:2px}
+#digits small{font-size:12px;letter-spacing:0}
+.rowbuttons{grid-template-columns:repeat(6,1fr)}
+.lead{font-size:17px}
+#preset{width:100%}
+#choose{grid-template-columns:repeat(6,1fr)}
+#value{font-size:clamp(22px,7.5vw,34px)}
+}
+@media print{header,footer,button,nav,dialog{display:none}.card,.dark,.plate{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><path d="m1 16 8-8 14 16 8-8-8-8L9 24Z" fill="none" stroke="#096956" stroke-width="2.8"/></svg>Obelisk <span>Blueprint / 09</span></div>
+  <nav><a href="#live">Register</a><a href="#route">Route</a><a href="#cost">Cost</a><a href="#source">Receipts</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="tag">Joint coding at rank six</div>
+      <h1>One code for<br>every depth.</h1>
+      <p class="lead">One 56-bit number carries the order, duration and complete effect of up to ten effective calls. Give that number to the inverse and it can return the last actor and the previous number.</p>
+      <a href="#live">Open the register ↓</a>
+    </div>
+    <figure class="plate">@@pipeline@@</figure>
+  </div>
+  <section id="live">
+    <div class="tag">01 / Live register</div>
+    <h2>Start with just the number.</h2>
+    <p class="lead">Pick any of 70,964,974,101,017,809 occupied codes. The browser evaluates the AND and XOR connections compiled into Joint.obl. It recovers the duration internally. You choose which operation to apply.</p>
+    <div id="boot" class="callout" role="status">Checking the offline gate network…</div>
+    <div id="liveBox" inert>
+      <div class="two">
+        <div class="card tall">
+          <h3>Load a native checkpoint</h3>
+          <div class="flex"><label for="preset">Example</label><select id="preset"></select></div>
+          <p class="note gap">Pick a depth. The first three names refer to Report 08’s order within a single effect.</p>
+          <div id="times" class="rowbuttons gap"></div>
+          <h3 class="gap">Try another code</h3>
+          <div class="flex"><label for="address">Decimal</label><input id="address" inputmode="numeric" size="18" class="mono"><button id="set">Load</button></div>
+          <div class="flex gap"><button id="low">Empty</button><button id="high">Highest</button><button id="reject">Try padding</button></div>
+          <h3 class="gap">Choose an operation</h3>
+          <div class="flex"><button id="pop">Pop</button><button id="push">Push</button><label for="actor">Push actor</label><input id="actor" type="number" min="0" max="63" step="1"></div>
+          <div class="flex gap"><button id="commit" class="primary">Apply</button><button id="all">Undo to empty</button></div>
+          <div id="note" class="callout" aria-live="polite"></div>
+        </div>
+        <div class="dark tall">
+          <div class="tag">Current 56-bit code</div>
+          <div id="value"></div>
+          <div id="digits" aria-hidden="true"></div>
+          <p class="note gap">Read left to right, top row first. Bright bars mark ones.</p>
+          <div class="pair gap"><span>Recovered duration</span><strong id="duration"></strong></div>
+          <div class="pair"><span>Actor span dimension</span><strong id="rank"></strong></div>
+          <div class="pair"><span>Surviving starts</span><strong id="starts"></strong></div>
+          <div class="pair"><span>Displacement</span><strong id="shift"></strong></div>
+          <div class="tag gap">Recovered actors in order</div>
+          <p id="decoded" class="mono gap"></p>
+          <p class="note gap">These readings describe the incoming code. None are extra register inputs.</p>
+        </div>
+      </div>
+      <div class="two gap">
+        <div class="card tall">
+          <h3>Before you apply</h3>
+          <p id="status" class="callout"></p>
+          <div class="pair"><span id="actorTitle">Recovered actor</span><strong id="call"></strong></div>
+          <div class="pair"><span>Change in code</span><strong id="difference"></strong></div>
+          <div class="pair"><span>Resulting code</span><strong id="next"></strong></div>
+          <div class="pair"><span>Legal next actors</span><strong id="allowed"></strong></div>
+          <details><summary>Pick a legal actor for push</summary><div id="choose" class="gap"></div></details>
+        </div>
+        <div class="card tall">
+          <h3>Rebuilt geometry</h3>
+          <div id="frame"></div>
+          <p class="note gap">Each column names a basis vector and shows its comparison bit μ underneath. Green columns span the preceding actors. A dash denotes an unconstrained bit. The remaining columns complete the basis.</p>
+          <details><summary>Starting profiles and their images</summary><p id="maps" class="mono"></p></details>
+        </div>
+      </div>
+      <div class="card gap">
+        <h3>Two orders, one effect</h3>
+        <p>Actors 1 and 4 commute. Reading the final effect and duration alone would leave the order unresolved. Choose a shared depth below. Then pop either code to find its own preceding word.</p>
+        <div class="flex gap"><label for="twins">Depth</label><select id="twins"></select><span class="note" id="common"></span></div>
+        <div class="two gap" id="comparison"></div>
+      </div>
+    </div>
+  </section>
+  <section id="route">
+    <div class="tag">02 / Preorder</div>
+    <h2>Where does a word end?</h2>
+    <p class="lead">Every prefix has a place of its own. The first position means stop here. Then come actors inside the current span, followed by those outside. A residual of zero ends the word.</p>
+    <div id="routeBox" class="card" inert>
+      <p id="emptyRoute" class="callout">At code zero there is no actor to decode. Push an actor to create a route.</p>
+      <div id="detail">
+        <p class="note">Select a call to inspect the residual before and after reading that actor.</p>
+        <div id="path" class="gap"></div>
+        <div class="step gap">
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Call</th><th>Residual</th><th>Class</th><th>Digit</th><th>Actor</th><th>Next residual</th></tr></thead><tbody id="trace"></tbody></table></div>
+          <div>
+            <div id="stepName" class="tag"></div>
+            <div class="pair"><span>Span dimension</span><strong id="transition"></strong></div>
+            <div class="pair"><span>Inside codes skipped</span><strong id="skip"></strong></div>
+            <div class="pair"><span>Earlier actors in class</span><strong id="digit"></strong></div>
+            <div class="pair"><span>Codes per subtree</span><strong id="stride"></strong></div>
+            <div class="pair"><span>Offset, including stop</span><strong id="delta"></strong></div>
+            <p id="formula"></p>
+            <p id="why" class="callout gap"></p>
+            <div class="flex gap"><button id="prev" aria-label="Previous call">←</button><button id="nextBit" aria-label="Next call">→</button><button id="prefix">Restore prefix</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="two gap">
+      <figure class="plate">@@tree@@</figure>
+      <div class="card">
+        <h3>Counting the remaining choices</h3>
+        <p>Let r be the current span dimension and h the number of steps still available. At zero remaining steps the only option is to stop, so G(0, r) = 1.</p>
+        <p class="calc">G(h + 1, r) = 1 + I G(h, r) + O G(h, r + 1)</p>
+        <p class="note">The inside count I is zero at the root and 2<sup>r−1</sup> otherwise. The outside count O is 64 − 2<sup>r</sup>. At full span there is no outside term. Each outside choice raises the dimension by one.</p>
+      </div>
+    </div>
+    <details><summary>How the local digit identifies the actor</summary>
+      <p>Inside the span the coordinates must pair to one with μ. The digit omits the first coordinate where μ is one. The circuit restores it by the pairing equation. Outside the span add 2<sup>r</sup> to the digit to recover the coordinates. Multiply those binary coefficients by the current basis columns and XOR them together.</p>
+      <p>The offset equals one for the stop, plus all inside subtrees if the chosen actor is outside, plus the digit times the size of one subtree in its class. The final nonzero residual is exactly the last offset. Subtracting it from the original code restores the parent.</p>
+    </details>
+  </section>
+  <section id="cost">
+    <div class="tag">03 / Capacity and gates</div>
+    <h2>Why exactly 56 bits?</h2>
+    <p class="lead">There are more admissible words than 55 bits can distinguish. The circuit assigns every admissible word of length zero through ten a different integer, starting at zero. Unoccupied addresses fail the validity check.</p>
+    <div class="two"><figure class="plate">@@growth@@</figure><figure class="plate">@@formats@@</figure></div>
+    <div class="card gap">
+      <h3>Exact counts by horizon</h3>
+      <div class="scroll" tabindex="0">
+        <table><thead><tr><th>Horizon</th><th>Exact length</th><th>Up to this length</th><th>Bits</th></tr></thead><tbody id="growth"></tbody></table>
+      </div>
+      <p class="note gap">Each row counts ordered actor words effective from at least one nonzero start. Multiple starting witnesses for the same word do not add extra entries. The circuit uses the horizon-ten ordering throughout. The table compares separate horizon bounds.</p>
+    </div>
+    <div class="two gap">
+      <figure class="plate">@@gates@@</figure>
+      <div class="card">
+        <h3>One body, two directions</h3>
+        <div class="pair"><span>Operations per call</span><strong id="perGate"></strong></div>
+        <div class="pair"><span>AND products per call</span><strong id="perAnd"></strong></div>
+        <div class="pair"><span>Ten pushes and ten pops</span><strong id="roundGates"></strong></div>
+        <div class="pair"><span>Unused 56-bit codes</span><strong id="padding"></strong></div>
+        <p class="note gap">Named gates are counted once per invocation. The caller supplies direction and six actor bits, fixed at zero on pop. The live width excludes scratch space, diagnostics, output buffers and transport.</p>
+      </div>
+    </div>
+  </section>
+  <section id="source">
+    <div class="tag">04 / Native evidence</div>
+    <h2>Run forward. Read backward.</h2>
+    <p class="lead">The saved checkpoints come from the original evaluator. The browser checks them by evaluating the same connections with an embedded gate interpreter. Custom experiments run locally.</p>
+    <div class="card">
+      <div class="flex"><label for="receipt">Example</label><select id="receipt"></select><button id="save">Download JSON</button></div>
+      <div class="scroll gap" tabindex="0"><table><thead><tr><th>Call</th><th>Actor</th><th>Prior code</th><th>New code</th><th>Actor returned</th><th>Code restored</th></tr></thead><tbody id="history"></tbody></table></div>
+      <p class="note gap">Large numbers in the download are decimal strings. In the browser all code and residual arithmetic uses exact integers.</p>
+    </div>
+    <div class="two gap">
+      <figure class="plate">@@route@@</figure>
+      <div class="card">
+        <h3>Compiled program</h3>
+        <div class="pair"><span>Joint.obl</span><strong id="sourceSize"></strong></div>
+        <p class="note gap">SHA-256 of the supplied program before rebinding test inputs</p>
+        <code id="digest"></code>
+        <p class="note gap">The caller still selects a direction and supplies each new actor. Every checkpoint handoff passes one number. The browser uses additional workspace to show diagnostic values and preview operations.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Obelisk / Blueprint 09 · Offline atlas<a href="#top">Back to top ↑</a></footer>
+<dialog id="large" aria-label="Enlarged plate"><button id="close">Close ×</button><div id="zoom"></div></dialog>
+<script>
+'use strict';
+const data=@@data@@,net=@@net@@;
+@@script@@
+</script>
+</body></html>
