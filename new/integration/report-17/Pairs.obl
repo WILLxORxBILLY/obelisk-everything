@@ -1,0 +1,123 @@
+model Pairs {
+ port [p1,p2,p4,p8,p14,p13,p11,p7,p16,p32,p64,p128]
+ compare = [[0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1], [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1], [1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1], [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0]]
+}
+nilp = other(p1,p1)
+read empty = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read allb = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read u = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read mask0 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+read mask1 = [0,1,1,0,0,1,1,0,0,1,1,0,0,1,0,1,1,0,0,1,1,0,0,1,1,0,0,1]
+read mask2 = [0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,1,1,1,1,0,0,0,0,1,1,1]
+read mask3 = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1]
+x0 = p16
+x0p1 = other(x0,turn(p1,x0))
+x0p2 = other(x0,turn(p2,x0))
+x0p4 = other(x0,turn(p4,x0))
+x0p8 = other(x0,turn(p8,x0))
+x0p14 = other(x0,turn(p14,x0))
+x0p13 = other(x0,turn(p13,x0))
+x0p11 = other(x0,turn(p11,x0))
+x0p7 = other(x0,turn(p7,x0))
+case v0 = [x0p1,x0p2,other(x0p1,x0p2),x0p4,other(x0p1,x0p4),other(x0p2,x0p4),other(x0p1,other(x0p2,x0p4)),x0p8,other(x0p1,x0p8),other(x0p2,x0p8),other(x0p1,other(x0p2,x0p8)),other(x0p4,x0p8),other(x0p1,other(x0p4,x0p8)),other(x0p2,other(x0p4,x0p8)),x0p14,x0p13,other(x0p14,x0p13),x0p11,other(x0p14,x0p11),other(x0p13,x0p11),other(x0p14,other(x0p13,x0p11)),x0p7,other(x0p14,x0p7),other(x0p13,x0p7),other(x0p14,other(x0p13,x0p7)),other(x0p11,x0p7),other(x0p14,other(x0p11,x0p7)),other(x0p13,other(x0p11,x0p7))]
+read d0 = compare(p16,v0)
+read val0 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,1,1,1,1,0,0,1,1,0,0,0,0,1]
+prove force(empty,0,other(d0,val0),0)
+x1 = p32
+x1p1 = other(x1,turn(p1,x1))
+x1p2 = other(x1,turn(p2,x1))
+x1p4 = other(x1,turn(p4,x1))
+x1p8 = other(x1,turn(p8,x1))
+x1p14 = other(x1,turn(p14,x1))
+x1p13 = other(x1,turn(p13,x1))
+x1p11 = other(x1,turn(p11,x1))
+x1p7 = other(x1,turn(p7,x1))
+case v1 = [x1p1,x1p2,other(x1p1,x1p2),x1p4,other(x1p1,x1p4),other(x1p2,x1p4),other(x1p1,other(x1p2,x1p4)),x1p8,other(x1p1,x1p8),other(x1p2,x1p8),other(x1p1,other(x1p2,x1p8)),other(x1p4,x1p8),other(x1p1,other(x1p4,x1p8)),other(x1p2,other(x1p4,x1p8)),x1p14,x1p13,other(x1p14,x1p13),x1p11,other(x1p14,x1p11),other(x1p13,x1p11),other(x1p14,other(x1p13,x1p11)),x1p7,other(x1p14,x1p7),other(x1p13,x1p7),other(x1p14,other(x1p13,x1p7)),other(x1p11,x1p7),other(x1p14,other(x1p11,x1p7)),other(x1p13,other(x1p11,x1p7))]
+read d1 = compare(p32,v1)
+read val1 = [0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,1,1,0,1,0,1,0,1,0,0,1,0]
+prove force(empty,0,other(d1,val1),0)
+x2 = p64
+x2p1 = other(x2,turn(p1,x2))
+x2p2 = other(x2,turn(p2,x2))
+x2p4 = other(x2,turn(p4,x2))
+x2p8 = other(x2,turn(p8,x2))
+x2p14 = other(x2,turn(p14,x2))
+x2p13 = other(x2,turn(p13,x2))
+x2p11 = other(x2,turn(p11,x2))
+x2p7 = other(x2,turn(p7,x2))
+case v2 = [x2p1,x2p2,other(x2p1,x2p2),x2p4,other(x2p1,x2p4),other(x2p2,x2p4),other(x2p1,other(x2p2,x2p4)),x2p8,other(x2p1,x2p8),other(x2p2,x2p8),other(x2p1,other(x2p2,x2p8)),other(x2p4,x2p8),other(x2p1,other(x2p4,x2p8)),other(x2p2,other(x2p4,x2p8)),x2p14,x2p13,other(x2p14,x2p13),x2p11,other(x2p14,x2p11),other(x2p13,x2p11),other(x2p14,other(x2p13,x2p11)),x2p7,other(x2p14,x2p7),other(x2p13,x2p7),other(x2p14,other(x2p13,x2p7)),other(x2p11,x2p7),other(x2p14,other(x2p11,x2p7)),other(x2p13,other(x2p11,x2p7))]
+read d2 = compare(p64,v2)
+read val2 = [0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,1,1,0,1,0,0,1,1,0,0]
+prove force(empty,0,other(d2,val2),0)
+x3 = p128
+x3p1 = other(x3,turn(p1,x3))
+x3p2 = other(x3,turn(p2,x3))
+x3p4 = other(x3,turn(p4,x3))
+x3p8 = other(x3,turn(p8,x3))
+x3p14 = other(x3,turn(p14,x3))
+x3p13 = other(x3,turn(p13,x3))
+x3p11 = other(x3,turn(p11,x3))
+x3p7 = other(x3,turn(p7,x3))
+case v3 = [x3p1,x3p2,other(x3p1,x3p2),x3p4,other(x3p1,x3p4),other(x3p2,x3p4),other(x3p1,other(x3p2,x3p4)),x3p8,other(x3p1,x3p8),other(x3p2,x3p8),other(x3p1,other(x3p2,x3p8)),other(x3p4,x3p8),other(x3p1,other(x3p4,x3p8)),other(x3p2,other(x3p4,x3p8)),x3p14,x3p13,other(x3p14,x3p13),x3p11,other(x3p14,x3p11),other(x3p13,x3p11),other(x3p14,other(x3p13,x3p11)),x3p7,other(x3p14,x3p7),other(x3p13,x3p7),other(x3p14,other(x3p13,x3p7)),other(x3p11,x3p7),other(x3p14,other(x3p11,x3p7)),other(x3p13,other(x3p11,x3p7))]
+read d3 = compare(p128,v3)
+read val3 = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,0,1,0,0]
+prove force(empty,0,other(d3,val3),0)
+x4 = other(p16,p32)
+x4p1 = other(x4,turn(p1,x4))
+x4p2 = other(x4,turn(p2,x4))
+x4p4 = other(x4,turn(p4,x4))
+x4p8 = other(x4,turn(p8,x4))
+x4p14 = other(x4,turn(p14,x4))
+x4p13 = other(x4,turn(p13,x4))
+x4p11 = other(x4,turn(p11,x4))
+x4p7 = other(x4,turn(p7,x4))
+case v4 = [x4p1,x4p2,other(x4p1,x4p2),x4p4,other(x4p1,x4p4),other(x4p2,x4p4),other(x4p1,other(x4p2,x4p4)),x4p8,other(x4p1,x4p8),other(x4p2,x4p8),other(x4p1,other(x4p2,x4p8)),other(x4p4,x4p8),other(x4p1,other(x4p4,x4p8)),other(x4p2,other(x4p4,x4p8)),x4p14,x4p13,other(x4p14,x4p13),x4p11,other(x4p14,x4p11),other(x4p13,x4p11),other(x4p14,other(x4p13,x4p11)),x4p7,other(x4p14,x4p7),other(x4p13,x4p7),other(x4p14,other(x4p13,x4p7)),other(x4p11,x4p7),other(x4p14,other(x4p11,x4p7)),other(x4p13,other(x4p11,x4p7))]
+read r0 = compare(p64,v4)
+read val4 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+prove force(empty,0,other(r0,val4),0)
+x5 = other(p16,p64)
+x5p1 = other(x5,turn(p1,x5))
+x5p2 = other(x5,turn(p2,x5))
+x5p4 = other(x5,turn(p4,x5))
+x5p8 = other(x5,turn(p8,x5))
+x5p14 = other(x5,turn(p14,x5))
+x5p13 = other(x5,turn(p13,x5))
+x5p11 = other(x5,turn(p11,x5))
+x5p7 = other(x5,turn(p7,x5))
+case v5 = [x5p1,x5p2,other(x5p1,x5p2),x5p4,other(x5p1,x5p4),other(x5p2,x5p4),other(x5p1,other(x5p2,x5p4)),x5p8,other(x5p1,x5p8),other(x5p2,x5p8),other(x5p1,other(x5p2,x5p8)),other(x5p4,x5p8),other(x5p1,other(x5p4,x5p8)),other(x5p2,other(x5p4,x5p8)),x5p14,x5p13,other(x5p14,x5p13),x5p11,other(x5p14,x5p11),other(x5p13,x5p11),other(x5p14,other(x5p13,x5p11)),x5p7,other(x5p14,x5p7),other(x5p13,x5p7),other(x5p14,other(x5p13,x5p7)),other(x5p11,x5p7),other(x5p14,other(x5p11,x5p7)),other(x5p13,other(x5p11,x5p7))]
+read r1 = compare(p32,v5)
+read val5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1]
+prove force(empty,0,other(r1,val5),0)
+x6 = other(p16,p128)
+x6p1 = other(x6,turn(p1,x6))
+x6p2 = other(x6,turn(p2,x6))
+x6p4 = other(x6,turn(p4,x6))
+x6p8 = other(x6,turn(p8,x6))
+x6p14 = other(x6,turn(p14,x6))
+x6p13 = other(x6,turn(p13,x6))
+x6p11 = other(x6,turn(p11,x6))
+x6p7 = other(x6,turn(p7,x6))
+case v6 = [x6p1,x6p2,other(x6p1,x6p2),x6p4,other(x6p1,x6p4),other(x6p2,x6p4),other(x6p1,other(x6p2,x6p4)),x6p8,other(x6p1,x6p8),other(x6p2,x6p8),other(x6p1,other(x6p2,x6p8)),other(x6p4,x6p8),other(x6p1,other(x6p4,x6p8)),other(x6p2,other(x6p4,x6p8)),x6p14,x6p13,other(x6p14,x6p13),x6p11,other(x6p14,x6p11),other(x6p13,x6p11),other(x6p14,other(x6p13,x6p11)),x6p7,other(x6p14,x6p7),other(x6p13,x6p7),other(x6p14,other(x6p13,x6p7)),other(x6p11,x6p7),other(x6p14,other(x6p11,x6p7)),other(x6p13,other(x6p11,x6p7))]
+read r2 = compare(p32,v6)
+read val6 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1]
+prove force(empty,0,other(r2,val6),0)
+read first = other(d0,d1)
+read second = change(other(allb,first),other(d0,d2))
+read third = other(allb,other(first,second))
+read chosen = other(change(first,r0),other(change(second,r1),change(third,r2)))
+prove force(empty,0,other(chosen,u),0)
+refute covers([d0,d1,d2,d3],u)
+prove covers([r0,r1,r2],u)
+refute covers([r0,r1],u)
+refute covers([r0,r2],u)
+refute covers([r1,r2],u)
+prove covers([d0,d1,d2,d3,chosen],mask0)
+prove covers([d0,d1,d2,d3,chosen],mask1)
+prove covers([d0,d1,d2,d3,chosen],mask2)
+prove covers([d0,d1,d2,d3,chosen],mask3)
+case live = [turn(p1,p16),p16]
+case back = [turn(p1,turn(p1,p16)),p16]
+read actual = [1,0]
+read claim = [1,1]
+prove covers([compare(p16,live)],actual)
+refute covers([compare(p16,back),claim],actual)

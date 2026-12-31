@@ -1,0 +1,45 @@
+model Pairs {
+ port [p1,p2,p4,p8,p14,p13,p11,p7,p16,p32,p64,p128]
+ compare = [[0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1], [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1], [1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1], [0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1], [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0]]
+}
+nilp = other(p1,p1)
+read empty = [0,0,0,0,0,0,0,0]
+read ones = [1,1,1,1,1,1,1,1]
+read frame = [0,1,1,1,1,1,1,0]
+read tag = [0,0,1,1,1,1,0,0]
+read m0 = [0,1,1,0,1,0,0,1]
+read m1 = [0,1,1,0,1,0,0,1]
+read m2 = [0,1,0,1,0,1,0,1]
+read m3 = [1,0,1,1,0,0,1,0]
+launcha = other(p16,other(p32,other(p64,p128)))
+case qsa = [other(launcha,turn(p8,launcha)),other(other(launcha,turn(p14,launcha)),other(other(launcha,turn(p13,launcha)),other(launcha,turn(p11,launcha)))),other(other(launcha,turn(p14,launcha)),other(other(launcha,turn(p13,launcha)),other(launcha,turn(p7,launcha)))),other(other(launcha,turn(p11,launcha)),other(launcha,turn(p7,launcha))),other(other(launcha,turn(p14,launcha)),other(launcha,turn(p13,launcha))),other(launcha,turn(p11,launcha)),other(launcha,turn(p7,launcha)),other(other(launcha,turn(p1,launcha)),other(other(launcha,turn(p2,launcha)),other(launcha,turn(p4,launcha))))]
+read bita = compare(p16,qsa)
+launchb = other(p16,other(p32,other(p64,p128)))
+case qsb = [other(launchb,turn(p8,launchb)),other(other(launchb,turn(p14,launchb)),other(other(launchb,turn(p13,launchb)),other(launchb,turn(p11,launchb)))),other(other(launchb,turn(p14,launchb)),other(other(launchb,turn(p13,launchb)),other(launchb,turn(p7,launchb)))),other(other(launchb,turn(p11,launchb)),other(launchb,turn(p7,launchb))),other(other(launchb,turn(p14,launchb)),other(launchb,turn(p13,launchb))),other(launchb,turn(p11,launchb)),other(launchb,turn(p7,launchb)),other(other(launchb,turn(p1,launchb)),other(other(launchb,turn(p2,launchb)),other(launchb,turn(p4,launchb))))]
+read bitb = compare(p64,qsb)
+launchc = other(p16,other(p32,p128))
+case qsc = [other(launchc,turn(p8,launchc)),other(other(launchc,turn(p14,launchc)),other(other(launchc,turn(p13,launchc)),other(launchc,turn(p11,launchc)))),other(other(launchc,turn(p14,launchc)),other(other(launchc,turn(p13,launchc)),other(launchc,turn(p7,launchc)))),other(other(launchc,turn(p11,launchc)),other(launchc,turn(p7,launchc))),other(other(launchc,turn(p14,launchc)),other(launchc,turn(p13,launchc))),other(launchc,turn(p11,launchc)),other(launchc,turn(p7,launchc)),other(other(launchc,turn(p1,launchc)),other(other(launchc,turn(p2,launchc)),other(launchc,turn(p4,launchc))))]
+read bitc = compare(p16,qsc)
+launchd = other(p16,other(p32,other(p64,p128)))
+case qsd = [other(launchd,turn(p8,launchd)),other(other(launchd,turn(p14,launchd)),other(other(launchd,turn(p13,launchd)),other(launchd,turn(p11,launchd)))),other(other(launchd,turn(p14,launchd)),other(other(launchd,turn(p13,launchd)),other(launchd,turn(p7,launchd)))),other(other(launchd,turn(p11,launchd)),other(launchd,turn(p7,launchd))),other(other(launchd,turn(p14,launchd)),other(launchd,turn(p13,launchd))),other(launchd,turn(p11,launchd)),other(launchd,turn(p7,launchd)),other(other(launchd,turn(p1,launchd)),other(other(launchd,turn(p2,launchd)),other(launchd,turn(p4,launchd))))]
+read bitd = compare(p128,qsd)
+read sel = other(bita,bitb)
+read fast = compare(other(p16,p64),qsa)
+prove force(empty,0,other(fast,tag),0)
+read last = other(change(sel,bitd),change(other(ones,sel),bitc))
+refute covers([empty],tag)
+refute covers([bita],tag)
+refute covers([bitb],tag)
+prove force(empty,0,other(sel,tag),0)
+prove covers([bita,bitb],tag)
+read val0 = [0,0,0,0,1,1,1,1]
+prove force(empty,0,other(bita,val0),0)
+read val1 = [0,0,1,1,0,0,1,1]
+prove force(empty,0,other(bitb,val1),0)
+read val2 = [0,1,0,1,0,1,0,1]
+prove force(empty,0,other(last,val2),0)
+prove covers([bita,bitb,last],frame)
+prove covers([bita,bitb,last],m0)
+prove covers([bita,bitb,last],m1)
+prove covers([bita,bitb,last],m2)
+prove covers([bita,bitb,last],m3)

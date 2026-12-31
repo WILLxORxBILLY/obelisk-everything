@@ -163,3 +163,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## What survives the walk?
 
 [Report 16](../report-16/README.md) continues from 2b3e1202d7. [Unequal Walsh ranks and a rational trace separation](../report-16/01-clock.md) leave nine multiples of six under joint error 2/11. [Causal taps](../report-16/02-pairfold.md) separate reconstruction and the sign decision. Under common flagged loss [the live-space sum](../report-16/03-service.md) is exact over one compatible family. It gives 2,344 on the independent cube and forces a cross-stage penalty on the full lattice. [Plant reversal](../report-16/04-restoration.md) and [one-copy guessing](../report-16/05-spin.md) have separate costs.
+
+## One carrier for the whole service
+
+[Report 17](../report-17/README.md) · [Offline atlas](../report-17/index.html). The [clock](../report-17/01-clock.md) excludes 1,044. [PairFold](../report-17/02-correlated.md) costs 27,558–27,560 classically and 27,556–27,560 quantumly. The [joint criterion](../report-17/03-composition.md) prices reference preservation and rejection. The [grounded receipt with anonymous aperture](../report-17/06-joint.md) saves exactly one payload per pair of names if a single cut can go unreadable. [Program and sector tests](../report-17/05-sectors.md) distinguish coherent transfer from recovering names.
