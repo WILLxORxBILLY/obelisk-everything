@@ -122,3 +122,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 17 · What brings a bit back?
 
 [Evidence](17/LEDGER.md) · [Article](17/Report-17.pdf) · [Seven experiments](17/atlas/index.html) · [Reproduction](17/README.md). Simultaneous forced collisions decide recovery after a regular entrance. An entire family of inverse programs trades persistent space for genuine rereads. At the shared cut, one later question gives three different sharp reference scores for a partition log, two dimensions and unrestricted memory. On the rank-six mathematical corpus the timing of scalar delivery changes the minimum chronological receiver from 67 points to 65. Authentication and the cost of the actual combining port remain separate obligations.
+
+## Report 18 · Who paid for the bit?
+
+[Evidence](18/LEDGER.md) · [Article](18/Report-18.pdf) · [Six experiments](18/atlas/index.html) · [Reproduction](18/README.md). The continuing target and acyclic acceptance test support a shared latch. Exact receiver, release and disturbance optima hold with fixed, clean access. Returning actual routing operands costs 21 persistent bits with access to the held changes and a separate offer wire.

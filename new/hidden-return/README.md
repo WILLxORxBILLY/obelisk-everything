@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–17
+# Hidden history · Obelisk 01–18
 
-**Latest · [Report 17](17/README.md)** · [PDF](17/Report-17.pdf) · [Animated atlas](17/atlas/index.html) · [Regular decision](17/REGULAR.md) · [Return cost](17/MEMORY.md) · [Reference](17/REFERENCE.md) · [Reuse](17/REUSE.md) · [Evidence](17/LEDGER.md) · [Replay](17/replay.sh)
+**Latest · [Report 18](18/README.md)** · [PDF](18/Report-18.pdf) · [Offline atlas](18/atlas/index.html) · [Rooted contacts](18/CONTACT.md) · [Joint price](18/PRICE.md) · [Clean return](18/RESET.md) · [Source](18/SYSTEM.md) · [Actual routing](18/OFFERS.md) · [Evidence](18/LEDGER.md)
+
+**[Report 17](17/README.md)** · [PDF](17/Report-17.pdf) · [Animated atlas](17/atlas/index.html) · [Regular decision](17/REGULAR.md) · [Return cost](17/MEMORY.md) · [Reference](17/REFERENCE.md) · [Reuse](17/REUSE.md) · [Evidence](17/LEDGER.md) · [Replay](17/replay.sh)
 
 **[Report 16](16/README.md)** · [PDF](16/Report-16.pdf) · [Animated atlas](16/atlas/index.html) · [Undo lab](16/atlas/orders.html) · [Joint BC](16/RESIDUAL.md) · [Classifier](16/SERVICE.md) · [PairFold](16/APERTURE.md) · [Selective order](16/ORDER.md) · [Evidence](16/LEDGER.md) · [Replay](16/replay.sh)
 

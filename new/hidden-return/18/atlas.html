@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who paid for the bit? · Obelisk 18</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#112e40;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1160px;margin:auto;padding:25px 4% 42px}
+header{display:flex;align-items:center;justify-content:space-between;font:bold 12px monospace;letter-spacing:.1em;color:#046761}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:.45em 0}h1{font-size:clamp(34px,5vw,60px)}h2{font-size:29px}
+nav,.bar,.step{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{margin:24px 0 16px;border-bottom:1px solid #a6bdbb;padding-bottom:14px}button,select{font:600 14px system-ui;padding:9px 13px;border:1px solid #aabdbb;border-radius:8px;color:#112e40;background:#fff;cursor:pointer;max-width:100%}
+button.on,button:hover{color:white;background:#143b4a}button:focus-visible,select:focus-visible{outline:3px solid #b44520}input{accent-color:#006961;cursor:pointer}input[type=range]{width:150px;flex:1;min-width:85px}label,.small,footer{font-size:14px;color:#445969}label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}
+article,aside,.box{background:#fffefa;border:1px solid #d6dfdb;border-radius:14px;padding:20px;min-width:0}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:16px 0}.stat{display:flex;gap:10px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}.stat div{border-left:3px solid #068578;padding-left:12px;flex:1;font-size:14px;color:#475e69}.stat b{display:block;font-size:25px;color:#103449;font-variant-numeric:tabular-nums}
+.big{font:bold 26px monospace;letter-spacing:.03em}.k{font:bold 12px monospace;letter-spacing:.09em;color:#006961;text-transform:uppercase}
+svg{display:block;width:100%;margin:12px 0}p{margin:10px 0}table{width:100%;border-collapse:collapse;font:15px/1.7 monospace;text-align:center}td,th{padding:4px;border-bottom:1px solid #d7e2e1}th{font-size:13px;color:#465767}.hot,.ok{background:#d2ede6;color:#00524d}.bad{background:#fde5d7;color:#9f3518}.ok,.bad{padding:10px 13px;border-radius:8px;margin:12px 0}code{font:15px monospace}.fade{color:#75818b}.mark{background:#143b4a!important;color:white}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.chips span{min-width:32px;padding:4px 6px;text-align:center;border-radius:6px;background:#e8edec;font:14px/1.5 monospace}.chips .lit{background:#bd4930;color:white}.step{margin:12px 0}.step button:first-child{min-width:72px}footer{margin-top:20px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:820px){.grid{grid-template-columns:1fr}article,aside,.box{padding:14px}table{font-size:13px}nav button{padding:8px}header{font-size:10px}th{font-size:11px}.stat b{font-size:21px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN</span><span>18 &nbsp; · &nbsp; OFFLINE ATLAS</span></header>
+<h1>Who paid for the bit?</h1>
+<p>Follow eight resident writes, the combined reply, and the evidence still required to reset.</p>
+<nav id="nav"></nav><div id="ct"></div><div id="body"></div>
+<footer>Exact finite data · simulated ports · no claim of physical attachment. Time here scrubs the demonstration. The receiver sees only its point and declared replies. No 3D embedding is proved for these states. Edges show incidence, with no assumed spatial dynamics.</footer></main>
+<script>
+const D=INLINE18
+const el=id=>document.getElementById(id),val=id=>el(id).value,n=id=>+val(id),R=n=>Array.from({length:n},(_,i)=>i),bin=(j,k)=>j.toString(2).padStart(k,0),par=x=>x.toString(2).split('1').length%2^1
+const teal='#006961',rust='#b04321',gray='#ccdbdb',ink='#153449',purple='#694792'
+let tab=0,timer
+function options(id,label,vals,d=0){return '<label>'+label+'<select id="'+id+'">'+vals.map((x,i)=>'<option value="'+i+'" '+(i===d?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function slider(t){return '<div class="step"><button onclick="play()" id="play">Play</button><button aria-label="Back one step" onclick="move(-1)">−</button><input aria-label="Time" id="t" type="range" value="'+t+'" min="0" max="10"><button aria-label="Next step" onclick="move(1)">+</button><code id="time"></code></div>'}
+function stop(){clearInterval(timer);timer=null;if(el('play'))el('play').textContent='Play'}
+function move(d){let x=el('t');x.value=Math.max(0,Math.min(+x.max,+x.value+d));draw();if(x.value===x.max)stop()}
+function play(){if(timer)return stop();let x=el('t');if(x.value===x.max)x.value=0;draw();el('play').textContent='Pause';timer=setInterval(()=>move(1),750)}
+function tick(end){el('t').max=end;el('time').textContent=n('t')+' / '+end;return n('t')}
+function stats(...p){return '<div class="stat">'+p.map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('')+'</div>'}
+function table(head,rows,c=()=>'',r=()=>false){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((v,i)=>'<tr class="'+(r(i)?'mark':'')+'">'+v.map((z,j)=>'<td class="'+c(i,j,z)+'">'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function grid(a,b){return '<div class="grid"><article>'+a+'</article><aside>'+b+'</aside></div>'}
+function title(a,b){return '<div class="k">'+a+'</div><h2>'+b+'</h2>'}
+function note(msg,ok=true){return '<div class="'+(ok?'ok':'bad')+'">'+msg+'</div>'}
+function chips(a,c){return '<div class="chips">'+a.map((z,i)=>'<span class="'+c(i)+'">'+z+'</span>').join('')+'</div>'}
+function svg(h,s){return '<svg role="img" viewBox="0 0 540 '+h+'">'+s+'</svg>'}
+function line(x,y,u,v,c=gray,w=2){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,z,c=ink,a='middle',sz=15){return '<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+sz+'" fill="'+c+'" text-anchor="'+a+'">'+z+'</text>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function chart(rows,idx,mx){return svg(rows.length*34+8,rows.map(([l,x],i)=>txt(8,23+34*i,l,ink,'start')+line(120,18+34*i,461,18+34*i,'#e4ebea',12)+line(120,18+34*i,120+341*x/mx,18+34*i,i===idx?rust:teal,12)+txt(532,23+34*i,x,ink,'end')).join(''))}
+const ids=Object.keys(D.bank.banks).map(Number),P=D.frontier.programs
+const cases=['Separate','Six terms','Seven terms']
+const odd=x=>x.toString(2).split('1').length%2^1
+function setup(j){
+ stop();tab=j
+ el('nav').innerHTML=['01  Rooted write','02  Receiver','03  Reset','04  Whole system','05  Source stream','06  Actual routes'].map((s,i)=>'<button class="'+(j===i?'on':'')+'" onclick="setup('+i+')">'+s+'</button>').join('')
+ const pg=options('pg','Policy',cases,2),mode=options('d','Bank',ids,ids.indexOf(656)),rev=options('r','Return cap',R(5),1)
+ let a=[
+ mode+options('fault','Route',['Original','Missing','Decoy','Cross','Collision','Stale mask'])+options('read','Term mask',['63 · combined','281 · combined','1 · single','62 · single']),
+ pg+mode+options('fail','First loss',['None',1,2,3,4,5,6])+rev,
+ options('H','Total cap',[6,7,8,9,10],2)+rev+options('at','Refuse on',[1,2,3,4,5,6],4),
+ rev+options('b','Payload b',[1,2,4,8,16])+options('hw','Source layout',['Shared latch','Extra private bit','Serial · no reread','Serial · one reread']),
+ options('k','Source terms',R(8).map(v=>v+1),3)+options('m','Available bits',R(4),1),
+ mode+options('pattern','Offers',['Original','Collision','Decoy','All loss'],3)+options('leak','Witness overlap',R(21).map(x=>x+'/20'),10)
+ ][j]
+ el('ct').innerHTML='<div class="bar">'+a+'</div>'+(j<2||j===5?slider(j===0?9:j===5?8:4):'')
+ el('ct').oninput=e=>{
+ stop()
+ if(e.target.id==='k')el('m').innerHTML=R(1+n('k')).map(i=>'<option>'+i+'</option>').join('')
+ draw()}
+ draw()
+}
+function draw(){el('body').innerHTML=[roots,receiver,reset,whole,stream,offers][tab]()}
+function roots(){
+ let d=ids[n('d')],f=n('fault'),p=D.bank.cases[d][['true','omit','shadow','cross','merge','stale'][f]],W=D.bank.banks[d],q=[63,281,1,62][n('read')],ms=D.frontier.menus[q]
+ let t=tick(19),phase=t===0?'Ready':t<=8?'Write '+t:t===9?'Accumulate':t===10?'Deliver':t===11?'Clear latch':'Undo '+(20-t),k=t<=8?t:t<=11?8:19-t
+ let live=[...D.bank.root,0,D.bank.root[0]]
+ if(f===5)live[0]^=W[0]|64
+ for(let [i,j,x,y] of p.after)if(i<k)live[j]=y
+ let z=live.slice(0,8).map((v,i)=>v^D.bank.root[i]),meter=z.map((u,i)=>odd((u>>6)&D.bank.projection[i]))
+ let g=txt(15,19,'Source word',ink,'start')+txt(260,19,'Actual visit')+txt(412,19,'Root Δ')+txt(510,19,'Tap')
+ let Y=i=>48+35*i
+ p.route.forEach((j,i)=>{
+ if(j===8)return
+ let c=i===j?teal:rust,active=i<k
+ g+=line(125,Y(i),355,Y(j===9?8:j),active?c:gray,active?3:1.5)
+ })
+ W.forEach((w,i)=>{
+ let c= i<k?teal:gray
+ g+=txt(13,Y(i)+5,'R'+(i+1),ink,'start')+txt(83,Y(i)+5,w)+dot(125,Y(i),7,c)+dot(355,Y(i),7,meter[i]?teal:gray)+txt(412,Y(i)+5,z[i])+txt(510,Y(i)+5,meter[i],meter[i]?teal:rust)
+ })
+ g+=dot(355,Y(8),6,gray)+txt(370,Y(8)+5,'Decoy',rust,'start')
+ let a=0,trail=ms.map(u=>{
+ let [x,y,z]=D.menu[u];a^=odd(x&y&z)
+ p.delta.forEach(v=>{a^=odd(v&x)&odd(v&y)&odd(v&z)})
+ return [u,x,y,z,a]})
+ return grid(title('One held passage · '+d,phase)+svg(355,g)+
+ '<p class="small">Writes run left to right. Red marks diversion. Reverse uses the original order backwards. Each ten-bit change combines six data bits and four contact bits. Tap 1 is required at every position.</p>',
+ title('At capture · preview','Mask '+q)+table(['Term','x','y','z','Latch'],trail)+
+ stats([t===9||t===10?a:0,'live latch'],[meter.reduce((a,b)=>a+b,0)+'/8','current taps'],[t>=10?(p.trit==='!'?'!':a):'–','delivered'])+
+ note(f===5?'A stale pulse hides a missing visit. The target returns to its stale input.':f?'At least one original target fails. Only refusal crosses the boundary.':'A clean scan authenticates this placement under the assumed routing rules.',!f)+
+ '<p>Data and tests use the same root changes. The latch is uncomputed while those changes are held. A pulse already present before launch violates the blank requirement.</p>')+
+ grid(title('Contact rule','Singleton acceptance')+table(['From',...R(8).map(i=>i+1)],D.bank.matrix.map((r,i)=>[i+1,...r]),(i,j,x)=>j&&x?'hot':''),title('Capacity','How many roles fit?')+
+ chart(D.bank.capacity.filter(v=>v[0]===4).map(v=>[v[1]+' taps',v[2]]),1,16)+'<p>Four contact coordinates. Row zero uses an occupancy check. A single tag test at each target raises capacity from four to ten. The green matrix has no off-diagonal directed cycle.</p>')
+}
+function receiver(){
+ let p=P[n('pg')],d=ids[n('d')],x=p.path[d],r=n('r'),L=+n('fail'),fail=L&&L<=x.length,w=fail?x.slice(0,L-1)+'!':x,k=w.length
+ let t=tick(2*k),j=Math.min(t,2*k-t),u=w.slice(0,j),a=p.plans[r],y=a.groups.findIndex(g=>g.words.includes(w)),g=a.groups[y],bill=g.branches.filter(v=>w.startsWith(v))
+ let who=ids.filter(i=>p.path[i].startsWith(u.replace('!',''))),bad=who.filter(i=>D.bank.cases[i]&&p.terminals[p.path[i]].length>1).length
+ let data=R(k+1).map(i=>{
+ let v=w.slice(0,i)
+ return [i,p.nodes.indexOf(v),i?p.asks[v.slice(0,-1)]:'·',v.at(-1)||'·',i?bill.includes(v.slice(0,-1))?'Scan':'Local':'Stop']})
+ let cost=0;for(let i=0;i<k;i++)cost+=D.frontier.menus[p.asks[w.slice(0,i)]].length
+ let prob=bad/who.length
+ return grid(title('Bank '+d+' · '+cases[n('pg')],t===k?'Release '+g.label:t>k?'Undo '+(j+1):t?'Deliver '+w[j-1]:'Ready')+
+ table(['Age','Address','Mask','Reply','Undo'],data,(i,j)=>'',i=>i===j)+
+ stats([p.nodes.indexOf(u),'current address'],[bill.filter(v=>v.length>=j).length*(t>k?1:0),'return scans used'],[t>=k?y:'–','durable symbol'])+
+ '<p class="small">The complete schedule is previewed. An exclamation mark is one attempted contact refusal. A requested loss after stopping has no effect. Reverse consults the original only on marked steps.</p>',
+ title('Current point · uniform row law','Surviving candidates')+chips(who,i=>who[i]===d?'mark':p.terminals[p.path[who[i]]].length>1?'lit':'')+
+ '<p class="small">Red indicates failed algebraic reuse. Dark marks the trial. Condition only on the internal address with the same outside interruption schedule. Release and history are excluded.</p>'+
+ stats([who.length,'candidates'],[(4*prob*(1-prob)).toFixed(3),'validity defect'])+
+ '<p>Terminal receipt group</p>'+chips(g.words,i=>g.words[i]===w?'mark':'')+
+ note('At this leaf '+bill.length+' fresh calls are charged. The entire program allocates '+a.price+' output symbols.'))+
+ grid(title('Uninterrupted trials','Matched overlap × 2704')+chart(P.map((p,i)=>[cases[i],p.score]),n('pg'),440),
+ title('Identity test','The same terminal word')+'<p>Frame 1023 gives 000001 under Seven terms. Begin on frame 0, then switch to 1023 just before the sixth question. All contacts can still pass. Every delivered bit agrees with the second history.</p><button onclick="setup(1);el(\'d\').value=ids.indexOf(1023);el(\'t\').value=6;draw()">Inspect the 1023 run</button>')
+}
+function reset(){
+ const r=n('r'),H=n('H')+6,t=n('at'),z=D.combined.find(w=>w.H===H&&w.r===r),G=z.groups.filter(c=>c[0].endsWith('!')&&c[0].length===t+1)
+ return grid(title('One receiver · 97 points','Required durable symbols')+
+ table(['H / r',0,1,2,3,4],R(5).map(i=>[i+6,...D.combined.slice(i*5,i*5+5).map(q=>q.size)]),(i,j,x)=>i+6===H&&j===r+1?'mark':j&&x===39?'hot':'')+
+ stats([z.size,'output symbols'],[97*z.size,'paired slots per b'],[H*32,'turn budget'])+
+ '<p>H counts attempted scans including authorized recovery. Each of eight lanes has two forward and two reverse contact opportunities. r caps the extra scans. Dark is selected, green reaches the minimum.</p>',
+ title('Failure at attempt '+(t+1),'Compatible interruption histories')+G.map(c=>chips(c,i=>'')+'<div class="small">'+z.calls[c[0]].length+' fresh reads on first word</div>').join('')+
+ '<p>Each group uses one receipt symbol. The preceding successes can be recovered from the actual bank. The failed interaction itself is never reclassified by a later success.</p>')+
+ '<div class="box"><b>Reading the table</b> · A six-scan cap can still fit a return call after an early refusal. If denial can repeat on cleanup, use column zero. The output retains the attempted age of a refusal.</div>'
+}
+function whole(){
+ const b=2**n('b'),r=n('r'),h=n('hw'),p=P[0],q=P[2],A=p.points*b*p.plans[r].price,B=q.points*b*q.plans[r].price
+ let a=A*[2,2,4,4][h],c=B*[2,4,10,8][h]
+ return grid(title('Durable × receiver × local','Does the saving survive?')+chart([['Separate',a],['Joined',c]],1,Math.max(a,c))+note(c<a?'Yes, using the shared latch.':'No, this installation charges enough extra state to reverse the comparison.',c<a)+
+ table(['Policy','Receiver','Release','Source'],[['Separate',100*b,p.plans[r].price,[2,2,4,4][h]],['Joined',97*b,q.plans[r].price,[2,4,10,8][h]]])+
+ '<p>Products are address capacities. Multiply both by identical resident, routing and fixed work factors. The stream prices count the source controller in place of the local bit, with a separately budgeted evaluator.</p>',
+ title('Common physical words','What is kept?')+
+ '<p>Eight original positions, eight pulses and a decoy target are charged. In the held design one latch accumulates both numbers. A new dedicated bit doubles capacity if it cannot be reused.</p>'+
+ '<p>The serial design takes each term through a separate autonomous step and must unwind even after loss. A one-bit reread needs guaranteed stable access. For that option any extra storage for the callable bit is additional.</p>'+
+ '<p>Durable symbol costs here use separate forward and reset budgets. Both policies have six worst forward questions.</p>')
+}
+function stream(){
+ let k=1+n('k'),m=n('m'),d=D.stream.filter(v=>v.k===k),w=d[m]
+ return grid(title('Self-issued term source','All reachable layers')+
+ table(['Age','Good','Failure here','Per code'],w.g.map((v,i)=>[i,v,i?w.g[i-1]:'–',2**i/v]),(i,j)=>i>0&&i<=m+1?'hot':'')+
+ stats([w.clean,'clean price'],[w.fault,'with refusal'],[2**m,'exposed classes']),
+ title('Internal points per payload','Cost of keeping undo possible')+chart(d.map(v=>[v.m+' reads',v.fault]),m,d[0].fault)+
+ '<p>Green table entries carry running parity, then the stream appends the remaining bits. A refusal can first occur at any action. Its inverse restores the preceding point. Extra reads use only previously successful sites.</p>')
+}
+function offers(){
+ const d=ids[n('d')],row=D.routes.rows[d],u=row.examples[n('pattern')],t=tick(16),k=Math.min(t,16-t)
+ let [z,h]=u.states[k],g=D.routes.leak[n('leak')],a=R(9).map(j=>z[j]^(D.bank.root[j]??D.bank.root[0]))
+ let dec=i=>['1','2','3','4','5','6','7','8','Decoy','Loss'][i]
+ let b=R(9).map(i=>[i,i?dec(u.offers[i-1]):'·',u.states[i][1].toLocaleString('en-US'),row.peak[i].toLocaleString('en-US')])
+ let q=R(9).map(i=>[i===8?'Decoy':i+1,a[i],z[i]])
+ const r=g.numerator/g.q
+ return grid(title('Rank within the current array',t===0?'Ready':t===16?'Ranker clean':t<=8?'Apply offer '+k:'Return offer '+(k+1))+
+ table(['Step','Offer','Rank','Max size'],b,()=>'',i=>i===k)+
+ stats([h.toLocaleString('en-US'),'live rank'],[k,'offers held'],[t>8?dec(u.offers[k]):'–','last returned'])+
+ '<p>Each step assigns a rank inside the histories with the same writable positions. The last column gives the largest group over all arrays. Try all losses and watch a large rank accumulate on an unchanged array.</p>',
+ title('Physical carrier · '+d,'Continuing targets')+table(['Position','Change','Now'],q,(i,j,v)=>j===1&&v?'hot':'')+
+ '<p>These are decimal codes for ten binary coordinates. The decoy is a ninth physical position here. The carrier has '+row.width[k].toLocaleString('en-US')+' possible arrays at this step.</p>')+
+ grid(title('21 bits for exact undo','Distinct histories at the blank')+
+ chart(row.peak.map((x,i)=>['Step '+i,Math.ceil(Math.log2(x))]),k,21)+
+ '<p>Bars count whole bits to index the worst group. One four-bit offer wire is additional. This code needs access to the actual visit selector.</p>',
+ title('Separate experiment · ordinary scans','What if the first term leaks?')+
+ chart([['Permanent',232],['Selected',r],['Clean',432]],1,432)+
+ stats([g.p+'/'+g.q,'overlap'],[r+'/2704','matched score'])+
+ '<p>Two inaccessible witness states of the first term have the selected overlap. The score is on the uniform 52 with honest contacts, independently of the routing trial above.</p>')
+}
+
+setup(0)
+</script></html>
