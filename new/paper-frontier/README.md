@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
+**Latest · [06, endpoint transfer and continuation](06/README.md)** · [Joint second moment](06/Transfer.md) · [Slot filter](06/Slots.md) · [Sealed walk](06/Walk.md) · [Wilson estimator](06/Wilson.md) · [Window certificates](06/Precision.md) · [Lab](06/lab.html)
+
+**[05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
 
 **[04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
 
@@ -42,6 +44,8 @@
 | 05/T1–3 | [Tomar, prices](05/Prices.md) | Binary realizations, odd-clique stability, cubic resistance factor improved | [Proof](05/Profiles.md) |
 | 05/B1–3 | [Bai](05/Bai.md) | Reversal kernel, partial complex extension, simplex POT and sharp degree transition | [Gaussian norm](05/Simplex.md) · [Transition](05/Transition.md) |
 | 05/U1–4 | [Tomar, Wilson](05/Wilson.md) | Finite-charge cap and replicated permanent with first correction | [Bigons](05/Bigons.md) · [Correction](05/Correction.md) · [Triangle](05/Triangle.md) |
+| X7–8 | [Joint transfer](06/Transfer.md) and [slot support](06/Slots.md) | Sharp cost of two proof methods. Improved sufficient amplitude. No unrestricted interior upper bound. | [Plate](06/cost.svg) · [formal checks](06/Slots.lean) |
+| X9–11 | [Endpoint continuation](06/Walk.md), [Wilson estimator](06/Wilson.md) and [input precision](06/Precision.md) | Exact first tick, positive phase sampling variance and certified finite windows | [Lab](06/lab.html) · [certificates](06/window.json) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -99,6 +103,12 @@ flowchart TD
   X3 -->|all degrees| B03["05/B3 amplitude transition"]
   B02 -->|leading coefficient| U02["05/U2 bigon complex"]
   U01["05/U1 charge asymptotics"] --> U02
+  X4 --> X7["X7 collision cost"]
+  B02 --> X8["X8 block and slot tests"]
+  X5 --> X8
+  X6 --> X9["X9 sealed walk"]
+  U02 --> X10["X10 phase estimator"]
+  B03 --> X11["X11 certified windows"]
   U02 -->|positive scaling| U03["05/U3 first reversed face"]
   U02 -->|ordered support| U04["05/U4 dominant cycle"]
   L -->|rectangle after centering| G01["05/G1 torus residue"]
@@ -126,6 +136,8 @@ flowchart TD
 [Five-paper correspondences](05/README.md#exact-correspondences-and-dependencies), [amplitude follow-up](04/README.md), [third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
 
 ### Ranked unresolved opportunities
+
+**After checkpoint 06** · [Outstanding questions](06/README.md#open-questions) · Remove the uniform RMS loss for actual circuits, determine stable inversion prices and test other phase samplers.
 
 **After batch 05** · [Ranked details](05/README.md#ranked-remaining-questions) · B3 independently reproduces X4. Unrestricted circuits, the complex correction and costs of nonminimal words remain open here.
 

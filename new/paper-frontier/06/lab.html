@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 06 · Endpoint kernel</title>
+<style>
+body{margin:0 auto;padding:3vw;max-width:1000px;background:#f4f2ec;color:#182e3c;font:17px/1.5 system-ui}h1{font:clamp(32px,5vw,54px)/1.1 Georgia;margin:12px 0}h2{font:30px Georgia;margin:12px 0}section{margin-top:26px;padding:2.4%;background:white;border-top:4px solid #006d68}small,b{color:#006d68;font-weight:bold}svg{display:block;width:100%;height:auto}label,button,select,input{font:inherit;color:inherit}button,select{border:1px solid #b7c9ca;background:white;padding:6px 10px;border-radius:5px;cursor:pointer}button:hover{background:#dbefec}input{max-width:90%;accent-color:#006d68;vertical-align:middle}.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}output{display:block;font-variant-numeric:tabular-nums;margin:10px 0}p{max-width:84ch}button:focus-visible,input:focus-visible{outline:3px solid #cb5635}</style>
+<small>OBELISK　/　FRONTIER 06</small><h1>What a continuation can recover</h1>
+<p>Compare the cost of an arithmetic proof, the first tick at which actual endpoint profiles differ, and the cost of a separately supplied phase measurement. All plots run offline. Numbers here use floating point. The report links the directed interval certificates.</p>
+<section><h2>Which rows survived?</h2><div class="ctrl"><label>Order N <select id="order"><option>64</option><option>256</option><option selected>1024</option><option>4096</option></select></label>
+<label>Degree fraction <input type="range" id="fraction" min="0.1" max="1" step=".000001" value=".363902"></label>
+<button id="star">At saddle</button></div>
+<output id="a"></output><div id="cost"></div><button data-id="cost">Save plate 1</button>
+<p>Left, the logarithmic factor per row for the best balanced multiplicities on s labels. Adding the centering loss gives the total restriction cost. Right, the probability that one repeated label survives a uniformly chosen minor. The dashed curve incorrectly samples each occurrence anew. This is a barrier to one proof, not a hardness lower bound.</p></section>
+<section><h2>A signal travels to the diagonal</h2><div class="ctrl">
+<label>Bins <select id="bins"><option>4</option><option>6</option><option selected>10</option><option>14</option></select></label>
+<label>Square starts at row <input id="row" type="range" min="0" max="7" value="1"></label>
+<label>Column <input id="col" type="range" min="2" max="8" value="7"></label>
+<label>Tick <input id="time" type="range" min="0" max="12" value="6"></label>
+<button id="orig">I versus II</button><button id="last">Last corner</button></div>
+<output id="b"></output><div id="walk"></div><button data-id="walk">Save plate 2</button>
+<p>The two positive preparations put half the mass on either diagonal of one square. The left grid shows their initial double-prefix difference after lifting to ordered pairs. The right grid shows the signed difference of cumulative vertical readings through time. Each row has its own color scale. A pale row is exactly tied. Tick size ¼.</p></section>
+<section><h2>Calibration and observation noise</h2><div class="ctrl"><label>Block N <select id="n"><option>64</option><option>256</option><option>1024</option><option selected>4096</option><option>16384</option></select></label>
+<label>Noise Nσ² <input id="noise" type="range" min="0" max="20" step=".25" value="4"></label></div>
+<output id="c"></output><div id="noisePlot"></div><button data-id="noisePlot">Save plate 3</button>
+<p>Both panels show absolute cosine against the normalized background as t changes. Left, the best endpoint reading and the best polynomial of degree below 0.30N. Right, the best estimator from the entire noisy matrix. Dashes show the asymptotic prediction. Higher noise suppresses the linear-degree contribution first.</p></section>
+<section><h2>Wilson sampling on disjoint squares</h2><div class="ctrl"><label>Block N <select id="wn"><option>4</option><option>16</option><option selected>64</option><option>256</option></select></label><label>Amplitude a <input id="amp" type="range" min=".1" max="2" step=".05" value="1"></label></div>
+<output id="d"></output><div id="wilson"></div><button data-id="wilson">Save plate 4</button>
+<p>Each disjoint alternating two-by-two block has entries ±aN. Off-block entries vanish. The log second moment is the sum of the log partition function and the log boundary-character norm. Both refer to one specific complex estimator using the entire phase record and a known normalizer. The displayed minimum is over a finite grid.</p></section>
+<script>
+const $=id=>document.getElementById(id),ink='#182e3c',sea='#006d68',rust='#b44726',gray='#536974',C=1.6043010903164956,U=.36390159075358243,L=1.306349502919582,B=.7056387218419701
+const txt=(x,y,t,size=16,c=ink,a='start',w=400)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+a+'" font-weight="'+w+'">'+t+'</text>'
+const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const line=(a,b,c,d,col='#cdd9da')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'"/>'
+const curve=(points,c,dash=false)=>'<polyline points="'+points.map(x=>x.map(y=>y.toFixed(3)).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(dash?1.7:3)+'" '+(dash?'stroke-dasharray="5 4"':'')+'/>'
+function begin(title){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" font-family="Liberation Sans,Arial,sans-serif"><title>'+title+'</title>'+box(0,0,960,430,'#ffffff')+txt(24,32,title,21,ink,'start',700)}
+function logs(n){
+const a=[0,-Infinity],log=Math.log
+let b0=0,b1=-Infinity,r=log(C*Math.sqrt(n)/2)
+for(let j=1;j<n;j++){
+ const x=b1+log(2*j/n),y=b0+log(j*(n-j+1)/n**2),m=Math.max(x,y)
+ b0=b1;b1=m+Math.log1p(Math.exp(Math.min(x,y)-m))
+ r+=log(C*Math.sqrt(n)*(n-j)/((2*n-j)*Math.sqrt(j+1)))
+ a.push(2*(b1+r))
+}return a}
+const log=Math.log,exp=Math.exp,seq=n=>Array.from({length:n},(_,i)=>i)
+function plot(x,name,series,keys,hi=1,lo=0){
+ let s=txt(x,77,name,17,ink,'start',700)
+ for(let i=0;i<=4;i++){
+ let y=336-i*56;s+=line(x,y,x+368,y)+txt(x-8,y+4,(lo+i*(hi-lo)/4).toFixed(2),13,gray,'end')
+ }
+ keys.forEach((k,i)=>s+=txt(x+368*i/(keys.length-1),357,k,14,gray,'middle'))
+ let pad=0
+ series.forEach(([label,values,c,dash])=>{
+ let pts=values.map((v,i)=>[x+368*i/(values.length-1),336-224*(v-lo)/(hi-lo)])
+ s+=curve(pts,c,dash)
+ if(label){s+=line(x+pad,394,x+pad+19,394,c)+txt(x+pad+25,399,label,15,c,'start',700)
+ pad+=label.length*8+44}
+ })
+ return s}
+function cost(){
+ let n=+$('order').value,j=Math.round(n*+$('fraction').value),l=n-j,F=[0]
+ for(let i=1;i<=2*n;i++)F.push(F[i-1]+log(i))
+ let v=seq(j).map(k=>{let s=k+1,a=Math.floor(j/s)
+ return (F[n-s]-F[l]-F[j-s]-s*F[a]-(j-a*s)*log(a+1))/n})
+ let lb=logs(n)[j]/2-F[n]+F[l]+F[2*n]-F[2*n-j]-j*log(C*Math.sqrt(n))+F[j]/2
+ let top=Math.max(...v),r=v.indexOf(top)+1,hi=Math.max(.04,top*1.06),lo=Math.min(-.02,Math.min(...v))
+ let s=begin('01    Joint minor restriction    /    N = '+n+'    j = '+j)
+ s+=plot(86,'Log weight per row vs. occupied labels',[['log D₁ / N',v,sea]], [1,Math.round((j+1)/2),j],hi,lo)
+ s+=plot(548,'One label vs. number of occurrences',[['Exact',seq(10).map(()=>j/n),sea],['Independent copies',seq(10).map(i=>(j/n)**(i+1)),rust,true]],seq(10).map(i=>i+1))
+ s+=txt(232,399,'Peak at '+r+' labels',15,rust)
+ $('cost').innerHTML=s+'</svg>'
+ $('a').textContent='j = '+j+'  ·  log M₁ / N = '+top.toFixed(5)+'  ·  −log bⱼ / N = '+(-lb/n).toFixed(5)+'  ·  combined '+(top-lb/n).toFixed(5)
+ return [r,top,lb/n]}
+function walk(){
+ let n=+$('bins').value,g=n-1
+ $('row').max=n-3;let i=+$('row').value
+ $('col').max=n-2;$('col').min=i+1;let j=+$('col').value
+ $('time').max=n+2;let t=+$('time').value
+ let a=seq(g).map(u=>seq(g).map(v=>((i===u&&j===v)||(i===v&&j===u))?.25:0))
+ let y=[],s=begin('02    Sealed walk    /    '+n+' bins    •    square ('+i+', '+j+')    •    tick '+t)
+ s+=txt(60,73,'Initial prefix array H',18,ink,'start',700)+txt(520,73,'Vertical cuts after each tick',18,ink,'start',700)
+ let w=286/g,h=279/(n+3)
+ for(let u=0;u<g;u++){
+ s+=txt(47,104+(u+.5)*w,u+1,13,gray,'end')+txt(60+(u+.5)*w,94,u+1,13,gray,'middle')+txt(520+(u+.5)*w,94,u+1,13,gray,'middle')
+ for(let v=0;v<g;v++)s+=box(60+v*w,99+u*w,w-1,w-1,a[u][v]?sea:u===v?'#eacfc1':'#e9f0f1')}
+ for(let k=0;k<=n+2;k++){
+ let b=a.map((r,u)=>r[u]),m=Math.max(...b.map(Math.abs));y.push(b)
+ let p=99+k*h
+ s+=txt(511,p+h*.72,k,13,k===t?rust:gray,'end',k===t?700:400)
+ if(k===t)s+=box(486,p,4,h-1,rust)
+ b.forEach((v,u)=>s+=box(520+u*w,p,w-1,h-1,v?'rgb('+[229,238,240].map((z,q)=>Math.round(z+( (v>0?[0,109,104]:[180,71,38])[q]-z)*Math.abs(v)/m)).join(',')+')':'#e9f0f1'))
+ s+=txt(821,p+h*.72,m?m.toExponential(2):'tie',13,m?ink:gray)
+ let get=(r,c)=>a[r]?.[c]??0
+ a=a.map((r,u)=>r.map((v,z)=>(get(u-1,z)+get(u+1,z)+get(u,z-1)+get(u,z+1))/4))}
+ $('walk').innerHTML=s+txt(60,411,'Two reflected entries of ¼',15,sea)+txt(520,411,'Tick ↓     /     cut →     /     peak absolute gap',15,gray)+'</svg>'
+ let f=y.findIndex(b=>b.some(Boolean))
+ $('b').textContent='First visible tick '+f+'   ·   tick '+t+' peak gap '+Math.max(...y[t].map(Math.abs)).toPrecision(5)
+ return y}
+function noise(){
+ let n=+$('n').value,v=+$('noise').value,w=logs(n),s=begin('03    Critical window    /    N = '+n+'    Nσ² = '+v)
+ let table=seq(121).map(k=>{
+ let t=k/10-6,a=0,b=0,r=0
+ for(let i=0;i<=n;i++){let q=exp(w[i]+2*t*i/n);if(10*i<3*n)a+=q;else b+=q;r+=q*exp(-Math.log1p(v/n)*i)}
+ let z=B*exp(2*t*U)
+ return [1/Math.sqrt(a+b),Math.sqrt(a/(a+b)),Math.sqrt(r/(a+b)),Math.sqrt((L+z*exp(-U*v))/(L+z))]})
+ let q=i=>table.map(r=>r[i]),keys=[-6,-3,0,3,6]
+ s+=plot(69,'Optimal cosine vs. window t',[['Endpoints',q(0),rust],['Low degree',q(1),sea]],keys)
+ s+=plot(548,'Gaussian entry noise vs. window t',[['Finite',q(2),sea],['Limit',q(3),rust,true]],keys)
+ $('noisePlot').innerHTML=s+'</svg>'
+ $('c').textContent='At t = 0    ·    endpoints '+table[60][0].toFixed(6)+'    ·    low degree '+table[60][1].toFixed(6)+'    ·    noisy record '+table[60][2].toFixed(6)
+ return table[60]}
+function wilson(){
+ let n=+$('wn').value,a=+$('amp').value
+ let data=seq(121).map(i=>{
+ let t=2**(i/24-3),u=a*t,z=0,first=1
+ for(let k=0;k<40;k++){
+ let b=first,v=first
+ for(let l=1;l<=48;l++){b*=u*u/(l*(l+k));v+=b}
+ z+=(k?2:1)*v**4;first*=u/(k+1)}
+ let lz=log(z)/2,q=0,lk=0
+ for(let k=1;k<=n;k++){q+=2*log((n-k+1)*n/(k*t*(2*n-k+1)));lk=Math.max(lk,q)+Math.log1p(exp(-Math.abs(lk-q)))}
+ return [lz,lk/n,lz+lk/n,t]})
+ let vals=i=>data.map(r=>r[i]),min=Math.min(...vals(2)),opt=data[vals(2).indexOf(min)],keys=['⅛','¼','½','1','2','4']
+ let s=begin('04    Wilson estimator    /    N = '+n+'     a = '+a)
+ s+=plot(72,'Cost terms per row vs. sN',[['log Z / N',vals(0),rust],['log K / N',vals(1),sea]],keys,Math.ceil(Math.max(...vals(0),...vals(1))))
+ s+=plot(548,'Log second moment per row vs. sN',[['Combined cost',vals(2),ink]],keys,Math.ceil(Math.max(...vals(2))))
+ $('wilson').innerHTML=s+'</svg>'
+ $('d').textContent='Minimum at sN ≈ '+opt[3].toFixed(3)+'    ·    log second moment ≈ '+(n*min).toFixed(3)+'    ·    natural logarithms'
+ return opt}
+for(let [f,names] of [[walk,['row','col','time','bins']],[noise,['noise','n']],[wilson,['wn','amp']],[cost,['fraction','order']]]){
+ names.forEach(k=>$(k).oninput=f);f()}
+$('star').onclick=()=>{$('fraction').value=.363902;cost()}
+$('orig').onclick=()=>{$('bins').value=4;$('row').value=1;walk();$('col').value=2;$('time').value=1;walk()}
+$('last').onclick=()=>{$('row').value=0;walk();$('col').value=+$('bins').value-2;$('time').value=+$('bins').value-2;walk()}
+
+for(const b of document.querySelectorAll('button[data-id]'))b.onclick=()=>{
+ let id=b.dataset.id,a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+</script></html>

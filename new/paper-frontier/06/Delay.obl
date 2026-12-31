@@ -1,0 +1,13 @@
+model Delay {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read row = [1,1,0,0]
+read tick1 = [1,0,1,1]
+read tick2 = [0,0,1,0]
+read aligned = [1,0,1,0]
+refute covers(row,aligned)
+refute covers([row,tick1],aligned)
+refute covers([row,tick2],aligned)
+prove covers([row,tick1,tick2],aligned)
+prove covers([row,aligned],[tick1,tick2])
