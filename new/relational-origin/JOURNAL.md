@@ -210,3 +210,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 35 · Closing the relation of actual encounters
 
 [Reference heads](heads-42.tsv). I distinguished the four uses of pair-locality in the upstream sources, then applied polarization to actual incident receipts. The rule needs only one directed conclusion at a time. It forces reciprocity and shortens paths to length two. The extra dimension of the positive lift increases the seed lower bound by one. [Report](REPORT-35.md), [Lean record](evidence/incidence-lean.txt), [native tests](evidence/enact-native.txt). The interpreter executes a supplied witness and all 36 isolated judgments reverse independently.
+
+## 36–37 · Activity and identity
+
+[36](REPORT-36.md) gives an exact boundary on arbitrary countable starts. Initially I expected finite rank to matter. It suffices for finitely many starting rows to separate just the initially positive edges. The proof needed a second cutoff to exclude repeated use of old nonzero signatures. Lean checks the escape criterion in both directions and propagation along complementary ladders. [37](REPORT-37.md) constructs aligned infinite streams, one missing exactly one ordered pair of actual items. The exact 4,096-step test and the native 96-step test agree. The latter checks observations, not the identity theorem.
