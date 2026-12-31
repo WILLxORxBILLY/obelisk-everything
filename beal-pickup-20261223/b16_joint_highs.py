@@ -7,8 +7,8 @@ from fractions import Fraction as Fr
 from fpylll import IntegerMatrix, LLL
 import highspy, numpy as np
 
-def kernel_form(m, K, e):
-    lo, hi = -e, 7 * K + e
+def kernel_form(m, K, e, ehi=None):
+    lo, hi = -e, 7 * K + (e if ehi is None else ehi)
     xs = list(range(lo, hi + 1)); ys = [7 * k for k in range(K + 1)]
     nB, nA = len(xs), len(ys); n = nB + nA
     rows = [[7 * comb(x - lo, j) for x in xs] + [-m * comb(y - lo, j) for y in ys] for j in range(7)]
@@ -27,8 +27,8 @@ def kernel_form(m, K, e):
     t = part[0][n] // N1; x0 = [t * x for x in part[0][:n]]
     return xs, ys, x0, ker
 
-def solve(m, K, e, secs):
-    xs, ys, x0, ker = kernel_form(m, K, e)
+def solve(m, K, e, secs, ehi=None):
+    xs, ys, x0, ker = kernel_form(m, K, e, ehi)
     nB, nA = len(xs), len(ys); n = nB + nA; r2 = len(ker)
     h = highspy.Highs(); h.setOptionValue("output_flag", False); h.setOptionValue("time_limit", float(secs))
     inf = highspy.kHighsInf
@@ -64,7 +64,7 @@ def check(A, B):
     return len(A) == 7 and all(Fr(sum(x ** j for x in A), len(A)) == Fr(sum(y ** j for y in B), len(B)) for j in range(1, 7))
 
 if __name__ == "__main__":
-    m, K, e, secs = map(int, sys.argv[1:5])
-    st, A, B = solve(m, K, e, secs)
-    print(f"m={m} ({m % 7} mod 7) K={K} e={e}: {st}", flush=True)
+    m, K, e, secs = map(int, sys.argv[1:5]); ehi = int(sys.argv[5]) if len(sys.argv) > 5 else None
+    st, A, B = solve(m, K, e, secs, ehi)
+    print(f"m={m} ({m % 7} mod 7) K={K} window [{-e}, {7*K + (e if ehi is None else ehi)}]: {st}", flush=True)
     if A: print("A =", A); print("B =", B); print("lengths", len(A), len(B), "check:", check(A, B), flush=True)

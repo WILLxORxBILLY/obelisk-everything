@@ -2579,8 +2579,9 @@ The last three came from the larger window K = 6 and 7.
 - HiGHS reports no collision at any of the 8 for every window up to K = 7 (A inside 7·{0..7}, B
   inside [-16, 65]). HiGHS works in floating point, so these "none" reports are strong evidence,
   not proofs. (Audit, section 30: for the most lopsided short lists in that grid the moment bound
-  lets B reach about [-20, 69], a little beyond the window, so the "none" is for the window, not
-  for every short list with entries up to 49.) Larger windows are running (`b16_highs_par.out`).
+  lets B reach about [-44, 93] (short lists with at least 4 distinct values), well beyond the
+  window, so the "none" is for the window, not for every short list with entries up to 49. A
+  rerun with complete windows: section 31.) Larger windows are running (`b16_highs_par.out`).
 
 ## 24. Toward p = 11 (`b16_joint_p.py`, `b16_joint_sym.py`)
 
@@ -2752,6 +2753,19 @@ Section 22b proved one case by hand and the other by the exact solver. Both are 
     2-adic test (21d).
 - So p = 5 is complete, with its collision half kernel-checked. p = 7 has the same structure,
   except for its 8 open lengths.
+
+## 31. The joint search with complete windows (`b16_complete.out`)
+
+- Section 23's windows for the long list were too narrow for lopsided short lists (audit in 23c).
+  The complete window for each grid is the union of the moment bounds over every short list in
+  it with at least 4 distinct values: [-30, 65] for K = 5, [-37, 79] for K = 6, [-44, 93] for K = 7.
+- Results (HiGHS):
+  - K = 5 (entries up to 35): no collision at any of the 8 open lengths;
+  - K = 6 (entries up to 42): no collision at 23, 24, 26, 30, 33, 34 and 47; 40 running;
+  - K = 7 (entries up to 49): queued.
+- With complete windows, each "no collision" covers every short list in the grid (least entry 0,
+  at least 4 distinct values). It rests on HiGHS, which works in floating point. Its "no partner"
+  agreed with the exact solver in all 144 test cases (26c).
 
 ## 6. What is still open after this pass
 
