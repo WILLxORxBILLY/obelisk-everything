@@ -464,3 +464,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 106 · Completion at 7/50 and new lower-crossing exclusions
 
 [Report 70](finster/consistency/bulk/README.md) closes all 6,283 upper box pairs by signed exterior charging. [Reports 71–74](finster/consistency/README.md) exclude arbitrary two-plane and tensor splittings in common coordinates, solve the shared determinant contact load in separated ranges and prove ten-direction necessity under balance. The unrestricted 7/172 sign is still open.
+
+## 107 · Joint readings and finite witnesses
+
+[Reports 75–77 and 80](finster/realization/README.md) give the sharp signed-axis obstruction at every finite depth, a uniform O(n^−7/6) converse and the eleven-setting retained-star test. A fresh reference controls the price on the compact domain. Finite fixed one-draw averages can miss even its change.
+
+## 108 · Two all-radius certificates
+
+[Reports 78, 79 and 81](finster/realization/README.md) bound split packets and certify two different balanced classes with unrestricted radial dependence. The conditional sign theorem allows all angles. The sector theorem allows any sign bias. The unrestricted lower crossing remains open.
