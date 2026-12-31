@@ -15,7 +15,7 @@ Agent-written, 2026-12-25. A list of what would advance the work from here. Sect
    - `model`;
    - derived or supplied;
    - recovery as the centre;
-   - what the quarter turn needs;
+   - what the quarter turn needs (resolved Dec 31 from the source file: the second statement is the same session revising the first three minutes later; nothing is left for Billy here unless he disagrees);
    - "zero `Classical.choice`";
    - is a selector needed;
    - did P vs NP cycle 5 compile;

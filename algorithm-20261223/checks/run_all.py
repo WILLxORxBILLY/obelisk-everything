@@ -27,7 +27,8 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('fusion_domains.py','fusion_domains.log',[]),
         ('realize_check.py','realize_check.log',[]),
         ('clockfree_exhaustive.py','clockfree_exhaustive.log',[]),
-        ('hc4_dT_linear.py','hc4_dT_linear.log',[])]
+        ('hc4_dT_linear.py','hc4_dT_linear.log',[]),
+        ('row_map.py','row_map.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():
