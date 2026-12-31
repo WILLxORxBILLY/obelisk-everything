@@ -67,6 +67,9 @@ report "checks/Someone.lean (imports SameAndOther), Bystander.lean and Audit38.l
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Quiet.olean" Quiet.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Audit39.olean" Audit39.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Lines.olean" Lines.lean 2>&1 && lean -o "$WORK/olean37/Short.olean" Short.lean 2>&1 && lean -o "$WORK/olean37/OwnRule.olean" OwnRule.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit40.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Quiet.lean, Audit39.lean (imports Quiet, SameAndOther, Turn), Lines.lean (imports Audit39), Short.lean, Audit40.lean (imports Lines, Short, OwnRule)" $rc "see output"
+out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Many.olean" Many.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit41.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/Many.lean, Audit41.lean (imports Many)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
