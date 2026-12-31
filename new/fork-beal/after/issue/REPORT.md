@@ -1,6 +1,6 @@
 # Report 13 · Can the issuer find a witness?
 
-[Proof and replay index](README.md) · [Report 12](../repair/REPORT.md) · [Exact base](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3ddbc56f34b8b733a2fbc5a3dec3df5ff9c18d78)
+[Proof and replay index](README.md) · [Interactive atlas](atlas.html) · [Static plates](README.md#nine-views) · [Report 12](../repair/REPORT.md) · [Exact base](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3ddbc56f34b8b733a2fbc5a3dec3df5ff9c18d78)
 
 **The universal implication from $D_m$ remains open.** We have a constructive comparison method, an exact characterization of its uniform cost in complexity assumptions, and a way to detect when an issuer has silently supplied outside information.
 
@@ -35,6 +35,8 @@ The [dictionary and enactment check](OBSERVER.md#o5-the-32-words-force-and-actua
 Consider fixed schedules on affine inputs, using binary sums, actual F18 turns and affine requirements on the recorded profiles and hits. Measure the number of values of one slot at a fixed time over a subset of accepted seeds. Suppose polynomially many unknown subsets cover the successes and each slot at each cut takes at most two values per subset. An affine splitting algorithm estimates the acceptance fraction to inverse polynomial accuracy on **any** prefix with polynomial total work. Hence C3 yields actual conservative capacities for sufficiently rare marked predicates in this representation. One subset of inverse-polynomial mass already suffices for witness search. No such subset is handed to the algorithm.
 
 For three possible values, even one required hit and fixed instructions with cleanup can express general dense search. Furthermore, preserving all accepted tapes of the binary inner-product graph under any such recompilation demands exponentially many two-value subsets. This is an obstruction to a particular universal compiler. The same graph has an easy single witness.
+
+The [capacity walk](WALK.md) runs the inspector on a sufficient overcover of an actual G1 family. With 54 prefix bits the root calculation leaves more than four trillion assignments unresolved. The algorithm still computes a consistent upper bound and finds a clean prefix in 193 affine-cell visits across the path. This is a test of the mechanism on a family with an independently easy guard.
 
 ## 5. How much matching is necessary?
 
