@@ -747,6 +747,22 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 200.
 
 **Outcome.** Force for "one rule". Supplied: two that are other to each other; "brings in nothing of its own"; "new to both".
 
+### Run AC. Two answers and one rule: can both be left out?
+
+Billy, Dec 31: "keep going, forcibly answer the next open question". Step 204.
+
+**Collision.** Step 200 takes two answers and leaves out the one rule. Step 188 takes the one rule and leaves out the two answers.
+
+**What if both are left out?** With names for the ways, nothing is forced. Without names, and with four or more allowed:
+
+**Report.**
+1. *Nothing goes one way only.* Else what two make is nothing, or one of them again. No start pair is needed for this. [Lean: `both_ways`]
+2. *Two different ways can not meet.* Else what they make has to be other in a further way, and there is only one left if there are three in all. [Lean: `own_ways`, `four`]
+3. *So there are two answers,* and every pair makes the sum. [Lean: `two_answers`]
+4. *Stripped:* with just two ways allowed both can be met, in a row of three things. [Lean: `two_ways_only`]
+
+**Outcome.** Force for "two answers" and for "one rule", both at once. Supplied: something is other to something; the rule of a pair names no way, and nobody counts the ways; new to both.
+
 ---
 
 ## Where each earlier result stands
