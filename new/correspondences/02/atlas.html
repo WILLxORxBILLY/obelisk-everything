@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One expression · Obelisk 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#153843;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;padding:22px;margin:auto}header{border-top:4px solid #173642;font:600 13px monospace;letter-spacing:.14em;padding-top:14px}h1,h2{font:normal clamp(32px,5vw,58px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:20px 0}h2{font-size:28px}p{max-width:86ch}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}button,select{background:#fffefa;border:1px solid #bccdc7;padding:10px;border-radius:4px;color:#153843;font:600 14px system-ui;cursor:pointer;max-width:100%}button[aria-pressed=true],.go{background:#075c5a;color:white}button:hover{outline:2px solid #db9362}
+section{border-top:1px solid #a2b8b1}output{display:block;font-weight:600;color:#075c5a}
+figure{margin:16px 0;overflow:auto;border:1px solid #ccd4cc;border-radius:6px}svg{display:block;width:100%;min-width:630px}
+footer{border-top:1px solid #a2b8b1;display:flex;justify-content:space-between;align-items:center;font:12px monospace;gap:10px;padding-top:10px}
+label{display:flex;align-items:center;gap:7px}small{color:#53696d}input{accent-color:#075c5a;max-width:130px}
+</style><main><header>OBELISK &nbsp; / &nbsp; CORRESPONDENCES &nbsp; 02</header>
+<h1>Can one expression serve every test?</h1>
+<p>Five experiments separate the price of acquiring an answer from the constraints on reusing it. Each view exports its current state as a vector plate.</p>
+<nav><button>01 &nbsp; Local products</button><button>02 &nbsp; Surface memory</button><button>03 &nbsp; Binary sites</button><button>04 &nbsp; Spin recovery</button><button>05 &nbsp; Joint test</button></nav>
+<section><h2>Pairwise agreement, one global parity</h2>
+<p>Each plane through the common axis carries a phase product. Toggle a sign. The last direction is the sum of the others. All restrictions to the common line agree, even when there is no global multiplication.</p>
+<div class="row"><label>Planes <select id="m" onchange="glue()"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><div id="signs" class="row"></div><button onclick="fix()">Repair last sign</button></div><figure></figure><output></output>
+<p>For the full assignment task each valid report needs its own witness. Refusal needs one more message. A freely assigned Wang-type exterior use carries four distinguishable messages. The price shown counts the worst case over reports.</p></section>
+<section hidden><h2>What survives an unfinished surface?</h2>
+<p>Add a handle from one of the 28 realized increments. The first two coordinates are the open endpoint. The last two are phase bits. Repeat the default handle to see the forced τ correction.</p>
+<div class="row"><select id="handle"></select><button class="go" onclick="appendHandle()">Append</button><button onclick="historyM.pop();surface()">Undo</button><button onclick="historyM=[];surface()">Reset</button></div>
+<figure></figure><output></output><p>Each dot is one reachable continuation state. The frequency labels in the selector count ordered group pairs before conjugacy. The bars below the states count flat labelled tuples for the first two genera. Phases are observable only on a flat stop.</p></section>
+<section hidden><h2>Same aggregate, different sites</h2>
+<p>Pick any three basis probes. A filled site is hit by all three. A numbered circle shows its actual mask. Edges record the original alternating pairing. Two graphs have identical responses to all 256 aggregate inputs.</p>
+<div class="row" id="probes"></div><figure></figure><output></output><p>Probe labels 16, 32, 64 and 128 are shared anchors. The triple product requires stable site alignment before taking parity. The displayed graphs come from the same pairing table as Third.obl.</p></section>
+<section hidden><h2>One channel for every spin axis</h2>
+<p>Supply two opposite Clifford sectors and k pairs of opposite preparations. The surplus mass must cross sectors. The optimal channel allocates its single-axis sign flips in inverse proportion to each radius.</p>
+<div class="row"><label>Axes <select id="k" onchange="spin()"><option>3</option><option>5</option><option>7</option><option>9</option></select></label>
+<label>Initial + <input id="p" type="range" min="0" max="20" value="10" oninput="spin()"></label>
+<label>Target + <input id="q" type="range" min="0" max="20" value="15" oninput="spin()"></label>
+<label>Radii <select id="radii" onchange="spin()"><option>Equal</option><option>1 / i</option></select></label></div>
+<figure></figure><output></output><p>The error is the maximum half trace distance on the listed states. Deleting any one axis makes the remaining family exactly recoverable. The channel gets no external label identifying the preparation.</p></section>
+<section hidden><h2>One group, two independent obstructions</h2>
+<p>Four marked subgroups share a central coordinate. Compare two equal slots to the case where the second slot keeps only the first bit. A patch sign costs 2g + 1 replicas at its first detecting genus g. Each diagonal costs one unit.</p>
+<div class="row"><label>Slots <select id="slots" onchange="joint()"><option>Unequal</option><option>Equal</option></select></label><label>Full flux price <input type="range" min="0" max="12" value="2" id="cost" oninput="joint()"></label><label>Exterior sectors <select id="sectors" onchange="joint()"><option>2</option><option>3</option><option>4</option><option>8</option><option>9</option></select></label></div>
+<figure></figure><output></output><p>The left panel minimizes the price of detecting a global associator invisible on the patches. The right panel prices the single parity relation. If global feasibility is promised, only three independent signs need to be read. The output carries a product choice or an explicit refusal.</p></section>
+<footer><span>THEOREMS A–E, J, S &nbsp; · &nbsp; FINITE MODELS &nbsp; · &nbsp; OFFLINE</span><button onclick="save()">Export current SVG</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),panels=[...document.querySelectorAll('section')],nav=[...document.querySelectorAll('nav button')],names=['glue','surface','sites','spin','joint'];
+const teal='#087875',rust='#be461f',ink='#153843',stone='#516974',pale='#d8ebe5',rose='#f7e0d4',paper='#fffef9';
+let active=0;
+function show(i){active=i;panels.forEach((e,j)=>{e.hidden=j!==i;nav[j].setAttribute('aria-pressed',i===j)})}
+nav.forEach((b,i)=>b.onclick=()=>show(i));
+function label(x,y,t,z=16,c=ink,a='start',font='Arial,sans-serif'){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'" fill="'+c+'" font-family="'+font+'" text-anchor="'+a+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=4){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c='#96aca8',w=2){return '<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>'}
+function stat(x,y,v,t){return label(x,y,v,30,ink,'start','Georgia,serif')+label(x,y+24,t,15,stone)}
+function plate(i,title,body,foot,answer){
+ const s=panels[i];s.querySelector('figure').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" role="img" aria-label="'+title+'"><title>'+title+'</title>'+rect(0,0,960,478,paper,0)+label(28,32,'OBELISK    /    02.0'+(i+1),14,teal)+label(932,32,['BOUNDARY   ·   THEOREM B','MORAVEC   ·   THEOREM S','NATIVE    ·    THEOREM C','CHANNEL    ·    THEOREM D','JOINT    ·    THEOREM J'][i],14,stone,'end')+label(28,76,title,31,ink,'start','Georgia,serif')+body+line(28,427,932,427,pale,1)+label(28,457,foot,16,stone)+'</svg>';s.querySelector('output').textContent=answer}
+let flags=[1,0,0,0,0,0,0];
+function par(a){return a.reduce((p,v)=>p^v,0)}
+function fix(){let m=+$('m').value;flags[m-1]=par(flags.slice(0,m-1));glue()}
+function glue(){
+ let m=+$('m').value,a=flags.slice(0,m),b=par(a),c=b?rust:teal,count=2**(m-1)+1,uses=Math.ceil(Math.log(count)/Math.log(4));
+ $('signs').innerHTML=a.map((v,i)=>'<button aria-pressed="'+!!v+'" onclick="flags['+i+']^=1;glue()">H'+(i+1)+' '+(v?'−':'+')+'</button>').join('');
+ let d=label(34,118,'Local classes',16,stone)+label(344,118,'Relation on wedges',16,stone)+label(654,118,'One product on H',16,stone);
+ a.forEach((v,i)=>{let y=150+143*i/(m-1);d+=line(209,y,350,219)+rect(34,y-11,175,23,v?rose:pale)+label(45,y+6,'H'+(i+1)+'    ·    '+(i===m-1?'e₀ ∧ Σeᵢ':'e₀ ∧ e'+(i+1)),15)+label(187,y+6,v?'−':'+',18,v?rust:teal,'middle')})
+ d+=line(520,219,655,219,c,3)+rect(345,176,180,86,b?rose:pale)+label(435,210,'XOR = '+b,22,c,'middle')+label(435,239,'one relation',15,ink,'middle')+rect(650,166,275,106,b?rose:pale)+label(787,211,b?'Obstructed':'Extends',25,c,'middle','Georgia,serif')+label(787,239,b?'No common class':(2**((m-1)*(m-2)/2))+' compatible classes',16,ink,'middle');
+ d+=stat(34,367,m+' / 1','separate / mixed reads')+stat(350,367,count,'witness or refusal messages')+stat(655,367,uses,'four-sector uses');
+ plate(0,'All '+m+' plane products agree on overlaps',d,'The common line has trivial exterior square.   Global extension requires even parity.',b?'Changing any one sign repairs the obstruction.':'A global alternating form exists. Its entries off the common axis remain free.')
+}
+const hist=[[0, 0, 0, 0, 736], [0, 0, 1, 0, 288], [0, 1, 0, 0, 96], [0, 1, 0, 1, 96], [0, 1, 1, 0, 96], [0, 1, 1, 1, 96], [1, 0, 0, 1, 96], [1, 0, 1, 0, 192], [1, 0, 1, 1, 96], [1, 1, 0, 0, 96], [1, 1, 0, 1, 96], [1, 1, 1, 0, 96], [1, 1, 1, 1, 96], [2, 0, 0, 0, 288], [2, 0, 0, 1, 192], [2, 0, 1, 0, 96], [2, 0, 1, 1, 192], [2, 1, 0, 0, 96], [2, 1, 0, 1, 96], [2, 1, 1, 0, 96], [2, 1, 1, 1, 96], [3, 0, 0, 1, 96], [3, 0, 1, 0, 192], [3, 0, 1, 1, 96], [3, 1, 0, 0, 96], [3, 1, 0, 1, 96], [3, 1, 1, 0, 96], [3, 1, 1, 1, 96]];
+$('handle').innerHTML=hist.map(([a,b,c,d,w],i)=>'<option value="'+i+'">('+[a,b,c,d].join(', ')+') · '+w+' pairs</option>').join('');
+$('handle').value=2;
+let historyM=[hist[2],hist[2]];
+function appendHandle(){historyM.push(hist[+$('handle').value]);surface()}
+function sum(x,y){return [(x[0]+y[0])%4,x[1]^y[1],x[2]^y[2]^(x[1]&y[1]),x[3]^y[3]]}
+function surface(){
+ let z=historyM.reduce(sum,[0,0,0,0]),[a,b,c,d]=z,flat=!a&&!b,t=flat?['identity','τ','γ','τ + γ'][c+2*d]:'nonflat';
+ let s=label(30,118,'Endpoint   /   phase states',16,stone)+label(638,118,'Open record   (a, b, τ, γ)',16,stone);
+ for(let i=0;i<8;i++){
+ let x=78+68*i;s+=label(x,151,Math.floor(i/2)+','+(i%2),15,i===2*a+b?rust:stone,'middle');
+ for(let h=0;h<4;h++)s+=dot(x,178+28*h,i===2*a+b&&h===c+2*d?10:7,i===2*a+b&&h===c+2*d?rust:i===0?teal:'#bfceca')}
+ for(let j=0;j<4;j++)s+=label(36,183+28*j,['0','τ','γ','τγ'][j],14,stone,'middle');
+ s+=stat(636,171,'('+z.join(', ')+')','after '+historyM.length+' handles')+stat(636,250,t,'stop answer');
+ let colors=[teal,'#5db19d','#d97445','#e9ae7a'];
+ for(let [row,v] of [[0,[736,288,0,0]],[1,[1048576,737280,368640,368640]]]){
+ let x=130,y=314+36*row,tot=v.reduce((a,b)=>a+b);s+=label(30,y+18,'Genus '+(row+1));v.forEach((l,i)=>{let w=600*l/tot;s+=rect(x,y,w,24,colors[i],0);x+=w});s+=label(746,y+18,tot.toLocaleString('en-US')+' flat tuples',15)}
+ ;['0','τ','γ','τ + γ'].forEach((l,i)=>s+=rect(130+i*115,395,14,14,colors[i])+label(151+i*115,407,l,14))
+ plate(1,'Eight endpoints, four phase records each',s,'The second endpoint bit contributes a carry to τ.   Only the four states in the first column are flat.',flat?'Flat stop. The phase record is '+t+'.':'The endpoint has not closed. Phase output is withheld.')
+}
+const probes=[];for(let i=0;i<6;i++)for(let j=i+1;j<7;j++)for(let k=j+1;k<8;k++)probes.push([1<<i,1<<j,1<<k]);
+$('probes').innerHTML='<label>Three probes <select id="triple" onchange="sites()">'+probes.map((t,i)=>'<option value="'+i+'">'+t.join(' / ')+'</option>').join('')+'</select></label><button onclick="pick(true)">Shared witness</button><button onclick="pick(false)">Blind control</button>';
+function B(x,y){let r=0;for(let i of seq(8))for(let j of seq(8))if([1,2,4].includes(i^j))r^=(x>>i)&(y>>j)&1;return r}
+function pick(hit){$('triple').value=hit?probes.findIndex(t=>t[0]===16&&t[1]===32&&t[2]===64):probes.findIndex(t=>t[0]===1&&t[1]===2&&t[2]===128);sites()}
+function sites(){
+ let trip=probes[+$('triple').value],s='',result=[];
+ for(let k of [0,1]){
+ let sites=[...(k?[14,13,11,7]:[1,2,4,8]),16,32,64,128],p=sites.map((v,i)=>[90+470*k+210*(i%2)+74*(i>>2),164+138*((i>>1)&1)+60*(i>>2)]),hits=sites.map(v=>+trip.every(x=>B(x,v))),edges=0;
+ for(let i of seq(8))for(let j=0;j<i;j++)if(B(sites[i],sites[j])){s+=line(...p[i],...p[j],(i<4)===(j<4)?teal:'#95aaa7',2);edges++}
+ sites.forEach((v,i)=>{let [x,y]=p[i];s+=dot(x,y,21,hits[i]?rust:i>=4?teal:ink)+label(x,y+5,v,15,'white','middle')});
+ result.push(par(hits));s+=label(90+k*470,118,edges+' edges',18,stone)+label(375+k*470,118,'Parity '+par(hits),18,rust,'end')}
+ plate(2,'Probes   '+trip.join('   /   ')+'     ·     same-site triple',s,'Teal sites are shared.   Orange sites receive all three hits.   Every aggregate output agrees.',result[0]===result[1]?'This triple leaves the two frames tied.':'The two outputs differ. One additional released bit separates the frames.')
+}
+function spin(){
+ let k=+$('k').value,p=$('p').value/20,q=$('q').value/20,delta=Math.abs(p-q),r=seq(k).map(i=>$('radii').selectedIndex?1/(i+1):1),S=r.reduce((a,v)=>a+1/v,0),e=delta/S,s='';
+ let u=x=>x.toFixed(2),w=x=>x.toFixed(5);
+ s+=label(30,125,'Source +',15,stone)+label(30,210,'Target +',15,stone);
+ [p,q].forEach((v,i)=>{s+=rect(30,136+85*i,270,32,rose)+rect(30,136+85*i,270*v,32,teal)+label(314,158+85*i,u(v),17)});
+ s+=stat(30,325,w(e),'optimal maximum trace distance')+label(420,123,'Axis',15,stone)+label(494,123,'Flip probability',15,stone)+label(814,123,'Error',15,stone);
+ r.forEach((t,i)=>{let y=148+i*28,h=1/(t*S);s+=label(430,y+12,i+1,15)+rect(494,y,290,14,pale)+rect(494,y,290*h,14,teal)+label(814,y+12,w(delta*h*t),15)});
+ plate(3,'One physical channel across '+k+' axes',s,'Initial and target bars show sector weights.   Each axis incurs the same optimal loss.',delta?'Removing one tested axis reduces the optimum to zero.':'Sector weights agree. No transfer is required.')
+}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([panels[active].querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[active]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
+function joint(){
+ let even=$('slots').selectedIndex,c=+$('cost').value,k=+$('sectors').value,n=even?6:4;
+ let P=seq(n-1).map(i=>{let a=n-i;return (even?9:3)+c*i+a*(a-1)*(a-2)/6}),min=Math.min(...P),prices=even?[5,5,5,5]:[5,3,3,5],total=prices.reduce((x,y)=>x+y,0);
+ let s=label(30,120,'Flux tables    /    association price',17,stone)+label(510,120,'Direction    /    first genus    /    replicas',17,stone)+line(477,110,477,386,pale,2);
+ P.forEach((v,i)=>{let y=145+i*32;s+=label(32,y+15,i)+rect(75,y,280*v/Math.max(...P),18,v===min?teal:pale)+label(414,y+15,v,16,v===min?teal:ink,'end')});
+ prices.forEach((v,i)=>{let y=145+i*39;s+=label(510,y+15,['100','010','001','111'][i])+label(662,y+15,'g = '+(v-1)/2)+rect(750,y,v*26,18,rose)+label(914,y+15,v,16,rust,'end')});
+ let need=x=>{let a=0;while(k**a<x)a++;return a};
+ s+=stat(30,362,min+' + '+total+' = '+(min+total),'verdict or witness with refusal')+stat(362,362,total-5,'witness under promise')+stat(666,362,need(8)+' → '+need(9),'exterior uses with refusal added');
+ plate(4,'Four patches at flux price '+c+'    /    '+k+' sectors',s,'Teal marks the least cost.   The last direction is the sum of the first three.   All four signs enter the verdict.','An optimal panel uses '+P.indexOf(min)+' flux tables. The decoder needs eight distinct product choices and one refusal.')
+}
+glue();surface();pick(true);spin();joint();show(0)
+</script></html>
