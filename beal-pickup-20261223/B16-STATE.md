@@ -29,7 +29,8 @@ record cover the query).
 
 Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
 - Collision side: **Lean** (`lean/B16FiveFinal.lean`, section 30).
-- Forced side: below 10 and 11 by written proofs; 16 by two independent computer proofs.
+- Forced side: below 10, 11 and 16 by written proofs (16: section 32); 16 also by two independent
+  computer proofs.
 
 ## p = 7
 

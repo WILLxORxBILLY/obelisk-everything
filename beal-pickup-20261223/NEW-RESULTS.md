@@ -2767,15 +2767,53 @@ Section 22b proved one case by hand and the other by the exact solver. Both are 
   at least 4 distinct values). It rests on HiGHS, which works in floating point. Its "no partner"
   agreed with the exact solver in all 144 test cases (26c).
 
+## 32. A short proof that p = 5, length 16 has no collision (open item 4; `b16_p5_m16.py`)
+
+**Theorem.** No list of 16 rationals has the same four power means as a nonconstant list of 5
+rationals.
+
+**Proof.** Scale to integers and take lowest form for 2: if every entry of both lists has one
+parity, shift and halve, which keeps the means equal and ends because the lists are not constant.
+1. Parity (2a): 5·E_b = 16·E_a modulo 32, and E_a is odd, so E_b = 16 or -16. All of B has one
+   parity. Shift by 1 if needed, so B is even. Then A has r >= 1 odd entries.
+2. The common mean mu = S1(A)/5 is a 2-adic integer with the parity of r. Write d = a - mu and
+   delta = b - mu. Equal means say sum over B of delta^j = 16 · mu_j, with mu_j = (sum over A of
+   d^j)/5, for j = 1..4.
+3. If mu is odd:
+   - every delta is odd; write delta^2 = 1 + 8t;
+   - the relations for j = 2 and 4 give mu_4 = 2·mu_2 - 1 + 4·(sum of t^2), so mu_4 is odd;
+   - but d is odd exactly where a is even, so A has 5 - r odd deviations, an even number, and
+     mu_4 = (sum of d^4)/5 is even. Contradiction.
+4. If mu is even, r is 2 or 4, and every delta = 2e. The relations become: the sum of e^j equals
+   2^(4-j)·mu_j. Let N be the number of odd e.
+   - j = 4: odd fourth powers are 1 mod 16 and even ones 0, so N = 13·r mod 16.
+   - j = 2: N = 0 mod 4. With r = 2, N = 10 mod 16, impossible; so r = 4 and N = 4 mod 16.
+   - j = 2, mod 8: N + 4·gamma = 0 mod 8, with gamma the number of e that are 2 mod 4. So gamma is
+     odd.
+   - j = 3: odd e have e^3 = e mod 8, and even ones give 0. So the sum of e^3 equals the sum of the
+     odd e, which is minus twice the sum of the halves of the even e. That sum is odd (gamma is
+     odd), so the sum of e^3 is 2 mod 4, and mu_3 is odd.
+   - On A: with r = 4 there is one even deviation h, and the sum of d^3 equals the sum of the odd d
+     mod 8, which is -h. So mu_3 is even. Contradiction.
+
+**Checks** (`b16_p5_m16.py`):
+- the parity step;
+- the identity in step 3 (3,000 random lists of 16 odd deviations);
+- all residue facts;
+- step 4 on every pattern of A's deviations modulo 16;
+- the B-side claim of step 4 on 3,000 random lists.
+
+The machine proofs agree: the exact 2-adic test at level 7 (2b), and the central test (21d).
+
 ## 6. What is still open after this pass
 
-1. p = 5 is complete. The same statement for p = 7: where does each of the six runs end?
-   Known: remainder 1 runs at least to 57, remainder 4 at least to 25, the others at least
-   to 16, 17, 19, 20.
-2. p = 7: no collision is known at all (2b gives what was tried and an estimate).
+1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
+   (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
+   64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40, 47.
+2. p = 7 collisions: found (the first at 31 in class 3; section 23).
 3. The parity decoder with the least number of means: can the extra means (one, or h
    for an even length) be removed? (2d)
-4. A short proof that p = 5, m = 16 has no collision (the machine test is exact, but long).
+4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
 6. Crossover at nine for all m, as a proof (section 4; same measure).
 7. Same-length rational minimum: 9 <= N(8) <= 12, and n_Q(k) = k+1 in general (B15).
