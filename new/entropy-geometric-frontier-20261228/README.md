@@ -54,6 +54,8 @@
 
 **27 · What can a crossing weigh?** · [Free mass and reconstruction](mass/README.md) · [Report](mass/Report.pdf) · [Offline atlas](mass/atlas/Atlas.html) · [Ten plates](mass/atlas/Plates.pdf) · [Replay and peer notes](mass/Replay.md)
 
+**28 · When does a record fix the law?** · [Closed comparisons and reciprocal areas](glue/README.md) · [Report](glue/Report.pdf) · [Offline atlas](glue/atlas/Atlas.html) · [Eight plates](glue/atlas/Plates.pdf) · [Verification](glue/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
