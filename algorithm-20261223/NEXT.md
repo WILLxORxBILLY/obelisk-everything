@@ -60,7 +60,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
   - the minimum of 17 under full symmetry;
   - β;
   - the stabilizer polynomial's validity through 1/4 (`record-optimum`; the crossing itself is checked);
-  - every "for all n" claim.
+  - the "for all n" claims not yet proved in Lean. On Dec 30 and 31 these were proved for every size: inevitability's count, the radical index, witness flips, one message for several readers, the Reset Lifetime and Directional Preparation theorems, and the One Bit Witness Theorem (`ALGORITHM.md` 1.19 rows 81 and 83 to 88). The Neighborhood Deficit Theorem's matching is still finite here; it is classical Hall-type graph theory.
 
 ## 4. Concrete next work (an agent can do these)
 
