@@ -1,6 +1,6 @@
 # 07 · The price of a comparison
 
-[Offline mathematical atlas](atlas.html) · [Full replay](verify.sh) · [30 upstream heads](upstream.txt) · [Checkpoint 06](../06/README.md) · [Historical map](../MAP.md) · [All checkpoints](../README.md)
+[Illustrated report](Notes.pdf) · [Print source](print.py) · [Offline mathematical atlas](atlas.html) · [Full replay](verify.sh) · [30 upstream heads](upstream.txt) · [Checkpoint 06](../06/README.md) · [Historical map](../MAP.md) · [All checkpoints](../README.md)
 
 Continuation of 2e3718c33294e9dc6fc82211c1e8645138fb4926 on research/frontier-symmetry-permanent-a7402301. Prior material is unchanged. All derived theorem statements below are **written proofs for review** unless a specific Lean declaration is cited. No publication-priority or hardware claim.
 
