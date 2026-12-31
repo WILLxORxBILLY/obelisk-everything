@@ -3,9 +3,9 @@
 - Lean: `checks/EllisBounce.lean` (the report's `Bounce.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`936b0fe5…`) and compiles (exit 0, no `sorry`, 4 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventieth/` holds `X1_seam_face.obl` and its generator `gen_bounce.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 4 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/bounce.lean`, sent as three parts with lines of `shapes.lean` (run 69) and `news.lean` (run 68). It was rebuilt here, and `9f300e40…` matches after the usual transport change of angle brackets. It was read first and compiled with `leanc -O3`. Rerun here with the arguments the session gave, the tables of sections 2 and 3 come out as printed: 604 lengths; through plain coarse space 0.000000; back and on make one to about 10⁻⁹ for waves of 2.1 to 20 links; `plain 1 1 0 0 40` fails, as the session says.
-- Notes from the framework session, on its own rerun:
-  - At 50 links, the check "back and on make one" is off by 5 and 496 millionths, the same size as or larger than what goes back (5 and 10 millionths). So the row for 50 links lies at the program's floor, and the "36 times, against 38" from 20 to 50 rests on it. From 10 to 20 links the fall is 12.6 to 12.7 times, against 15.1 for a fourth power. That is not yet the long-wave limit. So the fourth power is likely, but not shown by these runs.
-  - "all" at a tilt of 75 degrees and "below 2: all" are readings: there the program prints NaN, because the wave on the far side has no real step. That this means all goes back is the session's reading, and not a computed number.
+- Later changed by `checks/ellis/computed/fix_bounce_1.pl` (read first), run here on `457e4d87…`; the page below is the result (`748e068f…`), which matches. The fix answers the framework session's review:
+  - The review had found the 50-link row at the program's floor. It had run a wave of 50.0 links, where the sum check is off by up to 496 millionths. The session used 50.3 links. Rerun here with four test pieces (`seam` 1 1, 1 2, 1 3, 2 2): back 4.0576 to 4.0580 and 10.0053 millionths at 50.3 links, 9.8035 and 24.1503 at 40.3; back and on make one to a fifth of a millionth or better. The falls from 20.3 to 40.3 links (14.96 and 14.85, against 15.5) and from 40.3 to 50.3 come out as in the new table. So the fourth power is shown by these runs. Single waves can be spoilt, as the page now says.
+  - Total reflection is now marked as "no wave on the far side", not as a number.
 
 # What does the news do at a seam?
 
@@ -43,7 +43,8 @@ The waves come straight up. The two shapes do not go back alike. The one stretch
 
 | Wave, in coarse links | Goes back, the lesser shape | The greater shape |
 |---|---|---|
-| 50 | 0.000004 | 0.00001 |
+| 50 | 0.0000041 | 0.0000100 |
+| 40 | 0.0000098 | 0.0000242 |
 | 20 | 0.00015 | 0.00036 |
 | 10 | 0.0019 | 0.0045 |
 | 7 | 0.007 | 0.015 |
@@ -53,11 +54,19 @@ The waves come straight up. The two shapes do not go back alike. The one stretch
 | 2.7 | 0.007 | 0.21 |
 | 2.3 | 0.085 | 0.50 |
 | 2.1 | 0.43 | 0.78 |
-| below 2 | all | all |
+| below 2 | no such wave can come | |
 
-(Parts of what the wave carries.)
+(Parts of what the wave carries. The waves were 50.3, 40.3, 20.3, 10.3 and 7.1 links long, and the others as given. In coarse space there are no waves below 2 links. If one comes from the fine side with a beat that coarse space cannot have, all of it goes back, by the rule and not by this table.)
 
-From 20 to 50 links it falls by 36 times. The fourth power would be 38. So for long waves about (2.3 / wave)⁴ and (2.8 / wave)⁴ goes back, with the wave in coarse links.
+How fast does it fall? A review asked for more than two long waves:
+
+| From, to | The lesser falls by | The greater by | The fourth power would be | That is a power of |
+|---|---|---|---|---|
+| 10.3 to 20.3 | 13.0 | 12.6 | 15.1 | 3.8, 3.7 |
+| 20.3 to 40.3 | 15.0 | 14.9 | 15.5 | 3.9 |
+| 40.3 to 50.3 | 2.42 | 2.41 | 2.43 | 4.0 |
+
+At 40.3 and 50.3 four test pieces with other numbers of layers agree to four figures, and back and on make one to a fifth of a millionth or better. **So the fourth power is reached.** (Not every wave is that clean. At 30.3 and 35.3 the sum is off by up to 24 millionths. The program loses figures there.) So for long waves about (2.3 / wave)⁴ and (2.8 / wave)⁴ goes back, with the wave in coarse links.
 
 **Why so little?** Both parts have the same law for long waves, with the same speed. They differ only by the lag, and that goes with the square of link / wave. What is thrown back in height goes with the same square, and what it carries with the square of that. [Mine]
 
@@ -69,9 +78,9 @@ From 20 to 50 links it falls by 36 times. The fourth power would be 38. So for l
 | 30 | 0.0009 and 0.0031 | 0.009 and 0.027 | 0.022 and 0.097 |
 | 45 | 0.0002 and 0.0021 | 0.003 and 0.021 | 0.029 and 0.092 |
 | 60, turned by 20 | 0.0001 and 0.0014 | 0.002 and 0.019 | 0.012 and 0.17 |
-| 75, turned by 10 | 0.012 and 0.014 | all | all |
+| 75, turned by 10 | 0.012 and 0.014 | no wave on the far side | no wave on the far side |
 
-At a flat tilt short news is thrown back wholly. In the fine part it lags less, so it is a little faster there. That is like light that wants to leave glass. For long waves it happens only for ways that are almost level.
+At a flat tilt short news has no wave on the far side that would fit. Then all of it must go back. In the fine part it lags less, so it is a little faster there. That is like light that wants to leave glass. For long waves it happens only for ways that are almost level.
 
 ## 4. From the other side
 
@@ -99,10 +108,10 @@ That a net that gets coarser throws waves back is well known to those who comput
 ## 8. What is not shown
 
 - **What happens when the cut comes.** Here the seam was there all the time. But links are cut at a moment, and then the net changes under a wave that is on its way.
-- That no wave clings to the seam and grows there. In all runs what came in went out again, so I saw no sign of one.
+- That no wave clings to the seam and grows there. In all runs what came in went out again. So none lies just at these waves. That is weak evidence and not a test.
 - Seams that are bent, or that run aslant through the cubes, and corners. Only one flat seam was tried.
 - Many seams, one behind the other. For long waves each throws back so little that it does not matter.
-- For waves of more than about 100 links the program's rounding is greater than what comes back. The table stops at 50.
+- For waves of more than about 100 links the program's rounding is greater than what comes back. The table stops at 50. Between, a single wave can be spoilt too, and the sum check shows it.
 
 ## 9. What it costs now
 
