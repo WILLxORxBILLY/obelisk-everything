@@ -27,3 +27,11 @@ For four possible frames, vanishing XOR on fourth moments forces even multiplici
 [Reduction H](hard/README.md)
 
 Even successful global reuse on all candidates leaves a hard fixed-record completion problem. For disclosed orthogonal blocks, dimension four permits exact affine elimination. Dimension five already gives a reusable AND cell. The explicit construction has one known baseline plus one product per satisfying assignment, even with only basis-triple pins. Deciding whether one more bit is forced on such nonempty baselines is coNP-complete. This sharpens the lesson of the earlier graph rank-three obstruction. Here the projected visible relation can have just one output bit. Extra genuine queries change the problem. No claim about P versus NP, native availability of arbitrary block families or an intrinsic activation law is made.
+
+## 5. How often must a false comparison fail?
+
+[Sharp theorem and audit of 1cb81ff8](SHARP.md) · [Native positive counterexample](tester/README.md)
+
+The exact minimum rejection probability on independent uniform inputs is **27/64**, in every rank with invalid calibrated products. Equality holds exactly for one nonassociative five-dimensional block plus ordinary lines, up to orthogonal change of coordinates. Conditioning away guaranteed agreements improves the probability and costs at most $2r-7$ scalar reads. Random passes are evidence with a stated miss rate. An exact acceptance needs its own certificate.
+
+On the common 36-profile positive bank a redundant eight-resident comparison gives the same aggregate and every expected all-hit answer. All the actual modeled returns go to the same actor. The joint vector is 12 as in U, then 60 on reuse, where U gives 12. This changes the resident-count premise of the six-basis routing theorem. It isolates compression loss from the separate substitution attack.

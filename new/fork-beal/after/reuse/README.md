@@ -52,3 +52,18 @@ python3 -IB compiler.py | diff -u compiler.log -
 python3 -IB atlas.py | diff -u atlas.log -
 python3 -IB render.py | diff -u render.log -
 ~~~
+
+## Sharp audit
+
+[Theorem 5](SHARP.md) · [Lean](Audit.lean) · [Dependencies](Audit.log) · [Probability grids](gap.json) · [Native census and positive fixture](tester/README.md)
+
+Use the pinned peer 1cb81ff834e0b0a920099875ace8c8b3dc48a367 for the added source replay. The main joint import includes Audit. The following checks also compare the original native export and all nine one-judgment reversals.
+
+~~~sh
+python3 -IB gap.py | diff -u gap.log -
+(
+ cd tester
+ python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -
+ python3 -IB audit.py "$BIN" | diff -u audit.log -
+)
+~~~
