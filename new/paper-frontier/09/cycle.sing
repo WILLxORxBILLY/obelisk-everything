@@ -1,0 +1,14 @@
+LIB "elim.lib";ring r=0,(a,b,c,d),dp;option(redSB);
+ideal I=a^3*b-a^3-a*b^3+a+b^3*c-b*c^3+c^3*d-c*d^3+d^3-d,a^4*b^2-a^4-a^2*b^4+a^2+b^4*c^2-b^2*c^4+c^4*d^2-c^2*d^4+d^4-d^2,a^5*b-a^5-a*b^5+a+b^5*c-b*c^5+c^5*d-c*d^5+d^5-d,a^6*b^2-a^6-a^2*b^6+a^2+b^6*c^2-b^2*c^6+c^6*d^2-c^2*d^6+d^6-d^2;
+I=std(I);
+I=sat(I,ideal(d-1));
+I=sat(I,ideal(c-d));
+I=sat(I,ideal(a+b));
+I=sat(I,ideal(a-1));
+I=sat(I,ideal(a+1));
+I=sat(I,ideal(b-c));
+I=sat(I,ideal(d+1));
+I=sat(I,ideal(a-b));
+I=sat(I,ideal(b+c));
+I=sat(I,ideal(c+d));
+reduce(a+b+c+d+1,std(I));quit;
