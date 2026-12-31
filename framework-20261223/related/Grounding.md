@@ -695,6 +695,8 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 188.
 
 **Outcome.** Force for "two answers". F2's "the same both ways" is supplied: it chooses the world without a direction.
 
+*A second road.* The Lincoln session reached "never three" on its own (round 33: `checks/Answers.lean`, `checks/Audit33.lean`), from "a maker silent to w changes nothing" in place of "the ways have no names". If both are dropped, four answers work that are no yes-or-no questions (`Audit33.turning`). So one of the two is supplied.
+
 ---
 
 ## Where each earlier result stands
