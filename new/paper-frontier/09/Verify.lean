@@ -64,3 +64,16 @@ theorem twoReveals (x y a b : Rat) (hx : 0 < x) (hy : 0 < y)
 #print axioms opposite
 #print axioms twoReveals
 end Checks
+
+namespace Checks
+def Lnum : Nat := 4410*2000^2
+def Lden : Nat := 4418*1999^2
+theorem repairs :
+    (82:Nat)*1000^3*Lden < Lnum*4418^3 ∧
+    (19:Nat)*1000^2*Lden < Lnum*4418^2 ∧
+    (100:Nat)*18*1000^2*Lden < 93*Lnum*4418^2 ∧
+    (93*4418+7*4359)*Lden < 100*4418*Lnum := by
+  unfold Lnum Lden
+  decide +kernel
+#print axioms repairs
+end Checks
