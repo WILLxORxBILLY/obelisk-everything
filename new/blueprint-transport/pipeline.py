@@ -31,7 +31,7 @@ def getvalue(values,key,n):
     if isinstance(item,int):return item
     a=item['answers']
     d=D[n]+([128,64,512,256] if n==6 else [])
-    coeff=a[:n]+(a[-4:] if n==6 else [])
+    coeff=a[:n]+(a[16:20] if n==6 else [])
     return cols(d,sum(b<<i for i,b in enumerate(coeff)))
 
 def read(exe,path,raw,m,n,q):

@@ -1,0 +1,467 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible transport | Blueprint 19</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f6;color:#102c45;font:16px/1.48 Arial,sans-serif}
+header{background:#102c45;color:#e3f5f3}
+header div,main{margin:auto;width:min(1140px,94%)}
+header div,.bar,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header div{padding:15px 0;justify-content:space-between;text-transform:uppercase;font:700 13px/1.4 Arial,sans-serif;letter-spacing:2px}
+header span{color:#9cd8d1;font-size:12px}
+h1,h2{font:normal 44px Georgia,serif;letter-spacing:-.025em;margin:22px 0 7px}
+h2{font-size:32px;margin:18px 0 5px}
+p{margin:0;max-width:95ch}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid #c4d2da;margin:17px 0}
+button,select{display:inline-block;font:600 15px Arial,sans-serif;min-height:38px;border:1px solid #a7bdc7;border-radius:6px;color:inherit;background:white;padding:0 12px;cursor:pointer}
+button:hover,select:hover{background:#e5f1ef}
+button[disabled]{opacity:.55;cursor:default}
+nav button{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;padding:10px 4px;border-radius:0;background:none;border:0;border-bottom:4px solid transparent;font-size:16px;white-space:nowrap}
+nav button span{font:500 14px monospace}
+nav [aria-pressed=true]{color:#00695d;background:#dbf1ea;border-color:#00695d}
+.bar{background:#e4ecf1;border-radius:8px;padding:12px 14px;margin:15px 0}
+label{display:flex;align-items:center;gap:8px;font:600 15px Arial,sans-serif}
+input[type=range]{accent-color:#00695d;width:min(340px,54vw)}
+figure{margin:0;overflow:auto;border:1px solid #c7d7de;border-radius:10px;background:white}
+svg{display:block;width:100%;min-width:890px}
+#readout{background:#102c45;border-radius:6px;padding:12px 16px;color:white;font:600 15px/1.6 monospace;overflow-wrap:anywhere;margin:12px 0}
+#notes{margin:15px 0 25px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;color:#395567}
+#notes b{color:#102c45}
+details{border-top:1px solid #bcccd4;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;min-width:700px;font-size:15px}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid #c7d7de}
+footer{font-size:14px;color:#486277;border-top:1px solid #c7d7de;padding:17px 0 30px}
+#flips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+#flips button{min-width:35px;padding:0 8px;font:15px monospace}
+#flips [aria-pressed=true]{background:#aa4118;color:#fff;border-color:#aa4118}
+#hint{display:none}small{color:#486277}
+[hidden]{display:none!important}
+@media(max-width:1050px){#hint{display:block;margin:8px 0}#notes{grid-template-columns:1fr;gap:12px}h1{font-size:34px}h2{font-size:27px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:7px 6px;font-size:15px;gap:4px}.bar{gap:8px}}
+@media(max-width:480px){nav button span{display:none}h1{font-size:31px}.bar{padding:9px}label{flex-wrap:wrap}}
+input[type=number]{font:600 16px monospace;padding:9px 4px;width:76px;border:1px solid #a7bdc7;border-radius:6px}input[type=checkbox]{accent-color:#00695d;width:18px;height:18px} input[type=range]{width:min(265px,52vw)} @media(max-width:400px){nav button{font-size:14px}.bar,label{gap:5px}select{max-width:217px}}@media print{nav,.bar,#hint{display:none}figure{border:0}figure svg{min-width:0}}
+</style></head>
+<body><header><div>Obelisk &nbsp;/&nbsp; Blueprint 19 <span>Execution atlas</span></div></header><main>
+<h1>A round trip through geometric transport</h1>
+<p>Trace the comparison forward and back, then test what happens if the auxiliary state is lost.</p>
+<nav id="nav" aria-label="Views"></nav>
+<h2 id="heading"></h2><p id="sub"></p>
+<div class="bar" id="controls"></div><div id="flips"></div>
+<small id="hint">Scroll the plate sideways to inspect every column.</small>
+<figure tabindex="0" id="fig"></figure><div role="status" id="readout"></div>
+<div id="notes"><p id="explain"></p><p id="extra"></p></div>
+<details><summary>Inspect full program costs</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>All arithmetic uses binary profiles. This offline atlas recomputes declared examples. The rack needs stable, exclusive connections and an external issuer. These traces cannot establish physical ownership or spontaneous activation.</footer>
+</main><script>'use strict'
+const seq=n=>Array.from({length:n},(_,i)=>i), bit=(x,i)=>x>>i&1
+const sum=xs=>xs.reduce((a,b)=>a+b,0), xor=xs=>xs.reduce((a,b)=>a^b,0)
+const bits=(n,x)=>seq(n).map(i=>bit(x,i)), fmt=n=>n.toLocaleString('en-US')
+const weight=x=>{let k=0;while(x){k++;x&=x-1}return k}
+const apply=(m,x)=>xor(m.filter((_,i)=>bit(x,i))), dot=(x,y)=>weight(x&y)%2
+const test=(ok,s='identity failed')=>{if(!ok)throw Error(s)}
+function rank(columns){
+ let pivots={}
+ for(let a of columns)while(a){
+   let i=31-Math.clz32(a)
+   if(!pivots[i]){pivots[i]=a;break}
+   a^=pivots[i]
+ }
+ return Object.keys(pivots).length
+}
+const map6=[36,20,11,4,2,1], map8=[22,41,73,134,97,146,148,104]
+const lifted=[96,80,136,308,522,521,68,131,304,651]
+const actorLists={paper:[512,832,192,73,125,948,3,515,26,164,1,236,97],seven:[759,319,884,832,704,97,82],five:[140,538,553,708,884],eight:[23,142,178,212],best7:[1020,756,97,836,790,268,880],alt8:[43,77,113,232]}
+const model=(name,actors)=>{
+ let r=['eight','alt8'].includes(name)?8:6,n=r===6?10:8,R=(1<<r)-1,A=r===6?[...map6,128,64,512,256]:map8
+ const pair=(a,b)=>dot(apply(A,a),b), turn=(a,v)=>v^(a*pair(a,v))
+ const fwd=v=>actors.reduce((p,a)=>turn(a,p),v)
+ const rev=v=>actors.reduceRight((p,a)=>turn(a,p),v)
+ const D=v=>apply(r===6?[32,16,8,52,10,9]:map8,v)
+ const aux=v=>fwd(v)>>r
+ const axis=seq(r).map(i=>1<<i)
+ const matrix=h=>axis.map(v=>sum(axis.map((w,i)=>h(v,w)<<i)))
+ const initial=matrix(pair), carried=matrix((v,w)=>pair(D(v),D(w)))
+ const defect=carried.map((v,i)=>v^initial[i])
+ const images=seq(1<<r).map(v=>fwd(v)), restored=images.map(v=>rev(v&R))
+ const correct=sum(restored.map((v,i)=>+(v===i)))
+ function track(x,discard=false){
+    let y=x
+    const step=actor=>{
+       const h=pair(actor,y)
+       y=turn(actor,y)
+       return {v:y,actor,h}
+    }
+    let path=[{v:x,actor:null,h:null},...actors.map(step)]
+    if(discard)y&=R
+    let cut=y
+    path.push(...[...actors].reverse().map(step))
+    return {path,cut,discard}
+ }
+ return {name,r,n,R,A,axis,actors,turn,fwd,rev,D,aux,pair,initial,carried,defect,correct,track}
+}
+const programs=Object.fromEntries(Object.entries(actorLists).map(([name,list])=>[name,model(name,list)]))
+const atoms=(r,u)=>[...(u?[14,13,11,7]:[1,2,4,8]),...seq(r-4).map(i=>16<<i)]
+
+function echo(m,u,X,Y,Z,flat=false){
+ let {r,R,D,fwd,rev,pair,turn}=m
+ let inputs=[X,Y,Z], states=inputs.map(fwd), [x,y,z]=states.map((v,i)=>flat&&i===0?v&R:v)
+ const pulses=r===6?[D(R)]:[3,252]
+ function pass(w,W){
+   let lanes=(Array.isArray(u)?u:atoms(r,u)).map(a=>{
+     let v=a,b=w
+     for(let p of pulses)v=turn(p,v)
+     let changed=v
+     for(let p of [...pulses].reverse())v=turn(p,v)
+     test(v===a&&v!==changed,'pulse')
+     let h=[v,x,v,v,x,v].map(t=>b=turn(t,b)),d=h[1]^h[2]
+     test(w===h.at(-1)&&d<=R,'return')
+     return {a,changed,h,d,v}
+   })
+   let raw=xor(lanes.map(l=>l.d)),fix=W^X*pair(x,w),q=raw^fix
+   test(q===xor(lanes.map(l=>l.v*dot(X,l.v)*dot(W,l.v))),'decoded value')
+   return {lanes,raw,fix,q}
+ }
+ const first=pass(y,Y), feedback=fwd(first.q)
+ const second=pass(feedback,first.q)
+ test(second.q===first.q&&pass(x,X).q===X&&rev(feedback)===first.q)
+ test(states.every((v,i)=>rev(v)===inputs[i]))
+ return {x,y,z,inputs,states,pulses,first,feedback,second,out:pair(first.q,z)}
+}
+const costs=[{"n":6,"kind":"data","variant":"old","direct":false,"schedule":"baseline","turns":48,"ops":{"braid":36,"change":18,"compare":98,"covers":12,"other":53,"read":55,"turn":12},"peak":151,"assigned":1282,"bytes":7930,"statements":285,"body":"110125a6377a58ba3716156d253f3c3074b77e6d8dfeabafa262ff738ab99158","output":2,"aux":0,"prepared":null,"ports":16,"lifts":0,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"stagger","direct":false,"turns":127,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":48,"read":36,"turn":91},"peak":242,"assigned":2665,"bytes":11777,"statements":405,"body":"701d96b5fa353cd951fe2a615fca0d177d48bd01f812ca516e3b3233051513aa","output":2,"aux":8,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"stagger","direct":true,"turns":127,"ops":{"change":21,"compare":157,"covers":15,"other":48,"turn":127},"peak":232,"assigned":1945,"bytes":11021,"statements":369,"body":"814a930849cac6d9866be8f1a5e36a45a5fe30a0b6c60d04552497344abe12e8","output":2,"aux":8,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"parallel","direct":false,"turns":127,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":48,"read":36,"turn":91},"peak":252,"assigned":2665,"bytes":11777,"statements":405,"body":"41c4f3e471048f3b2d5cfe003fc36905d20bc7da416a91b6bee8f9da41fbbba6","output":2,"aux":12,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"parallel","direct":true,"turns":127,"ops":{"change":21,"compare":157,"covers":15,"other":48,"turn":127},"peak":242,"assigned":1945,"bytes":11021,"statements":369,"body":"d3f5e96e89bfad73168914f6a2f6c98453821a6b99581cea30ea4f16dc9dcc4b","output":2,"aux":12,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"serial","direct":false,"turns":132,"ops":{"braid":36,"change":21,"compare":158,"covers":15,"other":53,"read":37,"turn":96},"peak":253,"assigned":2776,"bytes":12066,"statements":417,"body":"d9d6a213d29b46ac9c5e2010e34e6475aa2068c6b8ee8e83d5085095367be34d","output":2,"aux":4,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"paper","kind":"data","schedule":"serial","direct":true,"turns":132,"ops":{"change":21,"compare":158,"covers":15,"other":53,"read":1,"turn":132},"peak":247,"assigned":2056,"bytes":11310,"statements":381,"body":"9c6d9f81c47d78c72429741c22d84409a9160134da53a0003cf1bbdf058e2bb1","output":2,"aux":4,"ports":20,"prepared":17,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"stagger","direct":false,"turns":91,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":46,"read":36,"turn":55},"peak":202,"assigned":2285,"bytes":10959,"statements":367,"body":"cc7675c3af8d2a2c97d2aa8286c4628a2a29dd1b8206abc1b0fdda17b325ad20","output":2,"aux":8,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"stagger","direct":true,"turns":91,"ops":{"change":21,"compare":157,"covers":15,"other":46,"turn":91},"peak":192,"assigned":1565,"bytes":10203,"statements":331,"body":"3308710262eacce632d5872534ad015ff66cfe0154fb49bd195d9cbbc2670cce","output":2,"aux":8,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"parallel","direct":false,"turns":91,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":46,"read":36,"turn":55},"peak":212,"assigned":2285,"bytes":10959,"statements":367,"body":"a106d79e1b6d5b7f173fa7f3ba23c8b27f9db3504e61080dbd31f3c9014d241c","output":2,"aux":12,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"parallel","direct":true,"turns":91,"ops":{"change":21,"compare":157,"covers":15,"other":46,"turn":91},"peak":202,"assigned":1565,"bytes":10203,"statements":331,"body":"70182c502267851f12eca7d7a381f44b45307c18c59e9edd3a841e7bfd176908","output":2,"aux":12,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"serial","direct":false,"turns":96,"ops":{"braid":36,"change":21,"compare":158,"covers":15,"other":53,"read":37,"turn":60},"peak":213,"assigned":2416,"bytes":11298,"statements":381,"body":"eabea036d4cd01179ec4f1112815bc1b6e28b9fb689b89478df7a15a1288466c","output":2,"aux":4,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"seven","kind":"data","schedule":"serial","direct":true,"turns":96,"ops":{"change":21,"compare":158,"covers":15,"other":53,"read":1,"turn":96},"peak":207,"assigned":1696,"bytes":10542,"statements":345,"body":"18ded0b0cc7f31fec1fd234b9acc5a53035b62c3fb2b6aacb47af9a6e97b60c7","output":2,"aux":4,"ports":20,"prepared":15,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"stagger","direct":false,"turns":91,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":44,"read":36,"turn":55},"peak":202,"assigned":2265,"bytes":10908,"statements":365,"body":"1e6223223b27460b8c64a7be0f5d808de70f3acc1ee55aeedbf157eec9160aa6","output":2,"aux":8,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"stagger","direct":true,"turns":91,"ops":{"change":21,"compare":157,"covers":15,"other":44,"turn":91},"peak":192,"assigned":1545,"bytes":10152,"statements":329,"body":"042f1dad28615283f4f7000629ee6e05078a3311c721b23f645d3535c3e3e7fa","output":2,"aux":8,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"parallel","direct":false,"turns":91,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":44,"read":36,"turn":55},"peak":212,"assigned":2265,"bytes":10908,"statements":365,"body":"7e97733871b026baeeba5c34aaeb3cff8c4d2b026c457581a133ba6186eeaa94","output":2,"aux":12,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"parallel","direct":true,"turns":91,"ops":{"change":21,"compare":157,"covers":15,"other":44,"turn":91},"peak":202,"assigned":1545,"bytes":10152,"statements":329,"body":"fb95c48f4568f226aba4b9c52314082825f7149c1ba1f4df8dc48ac2eba0c9b9","output":2,"aux":12,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"serial","direct":false,"turns":96,"ops":{"braid":36,"change":21,"compare":158,"covers":15,"other":51,"read":37,"turn":60},"peak":213,"assigned":2396,"bytes":11245,"statements":379,"body":"a1c5863f663a21ec6259790d84cc11c7cc601d3d3636dce05a32851664df414d","output":2,"aux":4,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"best7","kind":"data","schedule":"serial","direct":true,"turns":96,"ops":{"change":21,"compare":158,"covers":15,"other":51,"read":1,"turn":96},"peak":207,"assigned":1676,"bytes":10489,"statements":343,"body":"3e6322c1d14db7f9e173714383eb17db97cb78e77d2ec3d273256083ebc22d8e","output":2,"aux":4,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"stagger","direct":false,"turns":79,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":43,"read":36,"turn":43},"peak":182,"assigned":2135,"bytes":10610,"statements":352,"body":"63a177edc58e370f490d9866c3fa8d52ff989191e89e92646351ac1f40315216","output":2,"aux":8,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"stagger","direct":true,"turns":79,"ops":{"change":21,"compare":157,"covers":15,"other":43,"turn":79},"peak":172,"assigned":1415,"bytes":9854,"statements":316,"body":"b0a0ec493211a76fb7ca681b796a46a4fa6e31bb519ea5df56c1ff39c9d7861c","output":2,"aux":8,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"parallel","direct":false,"turns":79,"ops":{"braid":36,"change":21,"compare":157,"covers":15,"other":43,"read":36,"turn":43},"peak":192,"assigned":2135,"bytes":10610,"statements":352,"body":"8048e6a5d656047622c46b1d9fc21f9271db35a328f38547ac2a2a575345d531","output":2,"aux":12,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"parallel","direct":true,"turns":79,"ops":{"change":21,"compare":157,"covers":15,"other":43,"turn":79},"peak":182,"assigned":1415,"bytes":9854,"statements":316,"body":"aee17fde5c5b702e98b1343b531e531fe3f6b2b40aff228a84f15a1d9566fca3","output":2,"aux":12,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"serial","direct":false,"turns":84,"ops":{"braid":36,"change":21,"compare":158,"covers":15,"other":50,"read":37,"turn":48},"peak":193,"assigned":2266,"bytes":10948,"statements":366,"body":"c81c51d157951aee6d00a34198cb70ec7c26c2a0ca781a8c532350c86d4defbd","output":2,"aux":4,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"variant":"five","kind":"data","schedule":"serial","direct":true,"turns":84,"ops":{"change":21,"compare":158,"covers":15,"other":50,"read":1,"turn":84},"peak":187,"assigned":1546,"bytes":10192,"statements":330,"body":"ee78850bb144a64c3652c3381b88a36b4f49ca04f65064f583b2f3acfb3c5969","output":2,"aux":4,"ports":20,"prepared":13,"lifts":3,"produce":0},{"n":6,"kind":"setup","variant":"old","direct":false,"schedule":"baseline","turns":84,"ops":{"braid":72,"change":37,"compare":174,"covers":19,"other":113,"read":108,"turn":12},"peak":246,"assigned":2494,"bytes":14337,"statements":537,"body":"a48d6387d3240ce6e6b65234a8d9c2deb94b84daaa4434eeba8d4ff3f02a4976","output":1,"aux":0,"prepared":null,"ports":16,"lifts":0,"produce":0},{"n":6,"variant":"paper","kind":"setup","schedule":"stagger","direct":false,"turns":266,"ops":{"braid":228,"change":43,"compare":284,"covers":26,"other":78,"read":228,"turn":38},"peak":373,"assigned":8354,"bytes":24723,"statements":926,"body":"960d2a4b79ee0a949250e321ec24c7d966deaa1b6c530e7d8b4b00b33c5e49f2","output":1,"aux":4,"ports":20,"prepared":17,"lifts":7,"produce":0},{"n":6,"variant":"paper","kind":"setup","schedule":"stagger","direct":true,"turns":266,"ops":{"change":43,"compare":284,"covers":26,"other":78,"turn":266},"peak":363,"assigned":3794,"bytes":19935,"statements":698,"body":"59336b5833dd4d11488728ed181a5ada453160009613de1502b2db37bd2d99ef","output":1,"aux":4,"ports":20,"prepared":17,"lifts":7,"produce":0},{"n":6,"variant":"seven","kind":"setup","schedule":"stagger","direct":false,"turns":182,"ops":{"braid":156,"change":43,"compare":284,"covers":26,"other":75,"read":156,"turn":26},"peak":333,"assigned":6044,"bytes":21346,"statements":767,"body":"ebe5f834fdec1ee3f7f628c0453ae2d694ce8994568deb13914306213e6ce356","output":1,"aux":4,"ports":20,"prepared":15,"lifts":7,"produce":0},{"n":6,"variant":"seven","kind":"setup","schedule":"stagger","direct":true,"turns":182,"ops":{"change":43,"compare":284,"covers":26,"other":75,"turn":182},"peak":323,"assigned":2924,"bytes":18070,"statements":611,"body":"656de441a2abb85593b2bef456235e1edf0134e8805dd7a1409f6d2b42d77cb3","output":1,"aux":4,"ports":20,"prepared":15,"lifts":7,"produce":0},{"n":6,"variant":"best7","kind":"setup","schedule":"stagger","direct":false,"turns":182,"ops":{"braid":156,"change":43,"compare":284,"covers":26,"other":77,"read":156,"turn":26},"peak":333,"assigned":6064,"bytes":21375,"statements":769,"body":"c07f70fb166742071dc884693eb55d059f476e532874a9d4934dcc9219d40b46","output":1,"aux":4,"ports":20,"prepared":13,"lifts":7,"produce":0},{"n":6,"variant":"best7","kind":"setup","schedule":"stagger","direct":true,"turns":182,"ops":{"change":43,"compare":284,"covers":26,"other":77,"turn":182},"peak":323,"assigned":2944,"bytes":18099,"statements":613,"body":"b085a490b3f6a81781ef6306b99a2a7de8017272b18c60e52403a42dc360a303","output":1,"aux":4,"ports":20,"prepared":13,"lifts":7,"produce":0},{"n":6,"variant":"five","kind":"setup","schedule":"stagger","direct":false,"turns":154,"ops":{"braid":132,"change":43,"compare":284,"covers":26,"other":76,"read":132,"turn":22},"peak":313,"assigned":5294,"bytes":20213,"statements":716,"body":"6c0505af05c6508d286db568d624e699c97de2d6bf5ecac4b66e974a18d0d973","output":1,"aux":4,"ports":20,"prepared":13,"lifts":7,"produce":0},{"n":6,"variant":"five","kind":"setup","schedule":"stagger","direct":true,"turns":154,"ops":{"change":43,"compare":284,"covers":26,"other":76,"turn":154},"peak":303,"assigned":2654,"bytes":17441,"statements":584,"body":"7df2e503d822310cfedf7b0857ad5bbfc851638263319ba14912c6e95ed818b3","output":1,"aux":4,"ports":20,"prepared":13,"lifts":7,"produce":0},{"n":6,"kind":"reuse","variant":"old","direct":false,"schedule":"baseline","turns":120,"ops":{"braid":108,"change":32,"compare":190,"covers":26,"other":98,"read":135,"turn":12},"peak":169,"assigned":3016,"bytes":16178,"statements":602,"body":"8c8ae5140dd08bca759f186fbbab55ce20fa38c50d6287885f0a72276cb91b00","output":2,"aux":0,"prepared":null,"ports":16,"lifts":0,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"stagger","direct":false,"turns":227,"ops":{"braid":135,"change":36,"compare":307,"covers":30,"other":87,"read":135,"turn":92},"peak":309,"assigned":6215,"bytes":23092,"statements":823,"body":"fdee970c7e24122ac68b55449e611baaab977eb3f996871186cb5995c46661f9","output":2,"aux":8,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"stagger","direct":true,"turns":227,"ops":{"change":36,"compare":307,"covers":30,"other":87,"turn":227},"peak":299,"assigned":3515,"bytes":20257,"statements":688,"body":"dcda40ad41c8910c060c15bea9765c13f55344014af9a04af0619d09424efe2f","output":2,"aux":8,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"parallel","direct":false,"turns":227,"ops":{"braid":135,"change":36,"compare":307,"covers":30,"other":87,"read":135,"turn":92},"peak":319,"assigned":6215,"bytes":23092,"statements":823,"body":"339cd44ac265097273077908bd20a1efb539ac077b4f04d036efbfae08165779","output":2,"aux":12,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"parallel","direct":true,"turns":227,"ops":{"change":36,"compare":307,"covers":30,"other":87,"turn":227},"peak":309,"assigned":3515,"bytes":20257,"statements":688,"body":"1e67a57c9c0b211c46043f9d59bae16652a3a2b1bafee1165fd72e066cbf691a","output":2,"aux":12,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"serial","direct":false,"turns":230,"ops":{"braid":134,"change":36,"compare":310,"covers":30,"other":94,"read":137,"turn":96},"peak":320,"assigned":6328,"bytes":23478,"statements":838,"body":"600cbfbfd0a27e555f3b7dcc24d602e60f1cd4563fc7622c0603a7d2d046ee3d","output":2,"aux":4,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"paper","kind":"reuse","schedule":"serial","direct":true,"turns":230,"ops":{"braid":62,"change":36,"compare":310,"covers":30,"other":94,"read":65,"turn":168},"peak":320,"assigned":4888,"bytes":21966,"statements":766,"body":"65dccb110834c2bda7fce8e2a0cc477762d53dfd3f4d1edc2f3778c3fbee31dc","output":2,"aux":4,"ports":20,"prepared":17,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"stagger","direct":false,"turns":179,"ops":{"braid":123,"change":36,"compare":307,"covers":30,"other":85,"read":123,"turn":56},"peak":269,"assigned":5475,"bytes":21766,"statements":761,"body":"eef023f5106c8e83fe319a7f1d05cb46eb0940e48971d1ba077e6b3d8fc9b4d0","output":2,"aux":8,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"stagger","direct":true,"turns":179,"ops":{"change":36,"compare":307,"covers":30,"other":85,"turn":179},"peak":259,"assigned":3015,"bytes":19183,"statements":638,"body":"40577970f427f0dad493c3374dc4a23b0e2c377dad064d949adb6d07e16e16e6","output":2,"aux":8,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"parallel","direct":false,"turns":179,"ops":{"braid":123,"change":36,"compare":307,"covers":30,"other":85,"read":123,"turn":56},"peak":279,"assigned":5475,"bytes":21766,"statements":761,"body":"97abb1f8139a1395b71e26df73b4cfd263e5cc124920adb34be1d3244f3a7334","output":2,"aux":12,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"parallel","direct":true,"turns":179,"ops":{"change":36,"compare":307,"covers":30,"other":85,"turn":179},"peak":269,"assigned":3015,"bytes":19183,"statements":638,"body":"219cadb1a3768c438ffb7e35e5af6f1abec6a19f3a41ff13aeafccc78c9dfefe","output":2,"aux":12,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"serial","direct":false,"turns":182,"ops":{"braid":122,"change":36,"compare":310,"covers":30,"other":94,"read":125,"turn":60},"peak":280,"assigned":5608,"bytes":22202,"statements":778,"body":"c47f9ceaf73581f96230949a910ff81fb3857ae3685fbee655eb9fd0fa8deda5","output":2,"aux":4,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"seven","kind":"reuse","schedule":"serial","direct":true,"turns":182,"ops":{"braid":50,"change":36,"compare":310,"covers":30,"other":94,"read":53,"turn":132},"peak":280,"assigned":4168,"bytes":20690,"statements":706,"body":"a5f586a7cb045e49415a0851b28e6cb75c35367dc9d2fe3e74a8cfe200be54d3","output":2,"aux":4,"ports":20,"prepared":15,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"stagger","direct":false,"turns":179,"ops":{"braid":123,"change":36,"compare":307,"covers":30,"other":83,"read":123,"turn":56},"peak":269,"assigned":5455,"bytes":21713,"statements":759,"body":"8a892f27dbff58bcd6a070001d6517608f690681309ddd0542e1f495475490ea","output":2,"aux":8,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"stagger","direct":true,"turns":179,"ops":{"change":36,"compare":307,"covers":30,"other":83,"turn":179},"peak":259,"assigned":2995,"bytes":19130,"statements":636,"body":"7c49149970ec0450664a06fb3fac418cb9ec5d34302786527cd64f28dbd6508f","output":2,"aux":8,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"parallel","direct":false,"turns":179,"ops":{"braid":123,"change":36,"compare":307,"covers":30,"other":83,"read":123,"turn":56},"peak":279,"assigned":5455,"bytes":21713,"statements":759,"body":"13fd5842485572a93a5f2fca4b348793c785648dc1adea252bd9864dc2ed4ca6","output":2,"aux":12,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"parallel","direct":true,"turns":179,"ops":{"change":36,"compare":307,"covers":30,"other":83,"turn":179},"peak":269,"assigned":2995,"bytes":19130,"statements":636,"body":"194ac6363a8cc896efe3ba4198b4bae0077dc8b75f7cb843e16aa9333165c9e9","output":2,"aux":12,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"serial","direct":false,"turns":182,"ops":{"braid":122,"change":36,"compare":310,"covers":30,"other":92,"read":125,"turn":60},"peak":280,"assigned":5588,"bytes":22147,"statements":776,"body":"48420799e6d3d23f6c0cd3d9c59ab9e56c94c7ca190f73dff92d89adbabdeefc","output":2,"aux":4,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"best7","kind":"reuse","schedule":"serial","direct":true,"turns":182,"ops":{"braid":50,"change":36,"compare":310,"covers":30,"other":92,"read":53,"turn":132},"peak":280,"assigned":4148,"bytes":20635,"statements":704,"body":"792368e0090a0b450c6a0fb43c865affc0d4ab6aef1e0c545e71a4d44f73758c","output":2,"aux":4,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"stagger","direct":false,"turns":163,"ops":{"braid":119,"change":36,"compare":307,"covers":30,"other":82,"read":119,"turn":44},"peak":249,"assigned":5205,"bytes":21241,"statements":738,"body":"bf37778f87d8476362039a0682942ef0d62abcdacdc8e681b4662f0697d4d3dd","output":2,"aux":8,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"stagger","direct":true,"turns":163,"ops":{"change":36,"compare":307,"covers":30,"other":82,"turn":163},"peak":239,"assigned":2825,"bytes":18742,"statements":619,"body":"6b3645c874622fd0f37922ed20af6dc6ff41699b0cfa476172fa89499ace2871","output":2,"aux":8,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"parallel","direct":false,"turns":163,"ops":{"braid":119,"change":36,"compare":307,"covers":30,"other":82,"read":119,"turn":44},"peak":259,"assigned":5205,"bytes":21241,"statements":738,"body":"8214e4536113ba997485931e5ba64232baacbb407d7c7ce7606c5c5b8c9c2722","output":2,"aux":12,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"parallel","direct":true,"turns":163,"ops":{"change":36,"compare":307,"covers":30,"other":82,"turn":163},"peak":249,"assigned":2825,"bytes":18742,"statements":619,"body":"27ec11d3bf0e85d4cc405416fb57b550ce02a609580bcdf0c601e1d7ca9cbeb9","output":2,"aux":12,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"serial","direct":false,"turns":166,"ops":{"braid":118,"change":36,"compare":310,"covers":30,"other":91,"read":121,"turn":48},"peak":260,"assigned":5338,"bytes":21676,"statements":755,"body":"b16376e77c2b72d005caed8f59be6c7079e07f2d89a5ff4fca56e27844ff4b25","output":2,"aux":4,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":6,"variant":"five","kind":"reuse","schedule":"serial","direct":true,"turns":166,"ops":{"braid":46,"change":36,"compare":310,"covers":30,"other":91,"read":49,"turn":120},"peak":260,"assigned":3898,"bytes":20164,"statements":683,"body":"4cfbfdd9b6d15cc924ef142c13e3e35b6c477f80335e88172788de740589f37d","output":2,"aux":4,"ports":20,"prepared":13,"lifts":4,"produce":0},{"n":8,"kind":"data","variant":"old","direct":false,"schedule":"baseline","turns":80,"ops":{"braid":48,"change":24,"compare":162,"covers":16,"other":91,"read":73,"turn":32},"peak":249,"assigned":2540,"bytes":12683,"statements":447,"body":"154bfc0865a57a1e82d73ac350725558e43f27d7a6af19b0b5a88934ae1a5d41","output":2,"aux":0,"prepared":null,"ports":20,"lifts":0,"produce":0},{"n":8,"variant":"eight","kind":"data","schedule":"stagger","direct":false,"turns":105,"ops":{"braid":48,"change":27,"compare":161,"covers":19,"other":52,"read":48,"turn":57},"peak":160,"assigned":2233,"bytes":11901,"statements":413,"body":"fe43ce681c67f4077c237524c68cb1af565a596de37cbecff8cc03d5ff9d7e6d","output":2,"aux":0,"ports":20,"prepared":10,"lifts":3,"produce":0},{"n":8,"variant":"eight","kind":"data","schedule":"stagger","direct":true,"turns":105,"ops":{"change":27,"compare":161,"covers":19,"other":52,"turn":105},"peak":152,"assigned":1465,"bytes":10893,"statements":365,"body":"6cf414257fdf6a88faa98f5b4103dd65ddd8c4bd43182643e9533c97e28f3a82","output":2,"aux":0,"ports":20,"prepared":10,"lifts":3,"produce":0},{"n":8,"variant":"alt8","kind":"data","schedule":"stagger","direct":false,"turns":105,"ops":{"braid":48,"change":27,"compare":161,"covers":19,"other":50,"read":48,"turn":57},"peak":160,"assigned":2217,"bytes":11858,"statements":411,"body":"1fe64d65b12ada6829d7293877db865a8f99111ad47f1222f7d957f0f2500177","output":2,"aux":0,"ports":20,"prepared":11,"lifts":3,"produce":0},{"n":8,"variant":"alt8","kind":"data","schedule":"stagger","direct":true,"turns":105,"ops":{"change":27,"compare":161,"covers":19,"other":50,"turn":105},"peak":152,"assigned":1449,"bytes":10850,"statements":363,"body":"0fba409b0da228cc195dd4b7e299dcae833a963b8753c4d89ccbfcb853f46bf8","output":2,"aux":0,"ports":20,"prepared":11,"lifts":3,"produce":0},{"n":8,"kind":"setup","variant":"old","direct":false,"schedule":"baseline","turns":128,"ops":{"braid":96,"change":49,"compare":296,"covers":25,"other":187,"read":160,"turn":32},"peak":448,"assigned":4940,"bytes":23167,"statements":847,"body":"e7d9c21caa9abb23399c37729fa71fae59a251d1bc6cdbe3c6cb7f3ec0255407","output":1,"aux":0,"prepared":null,"ports":20,"lifts":0,"produce":0},{"n":8,"variant":"eight","kind":"setup","schedule":"stagger","direct":false,"turns":200,"ops":{"braid":160,"change":57,"compare":304,"covers":34,"other":91,"read":160,"turn":40},"peak":297,"assigned":5284,"bytes":23170,"statements":847,"body":"a4911ccd939e9e04a73431a0c521b3b997014371c25a123e048e6650d5a99487","output":1,"aux":0,"ports":20,"prepared":10,"lifts":9,"produce":0},{"n":8,"variant":"eight","kind":"setup","schedule":"stagger","direct":true,"turns":200,"ops":{"change":57,"compare":304,"covers":34,"other":91,"turn":200},"peak":289,"assigned":2724,"bytes":19810,"statements":687,"body":"769e56382f82eb3f2d5f8560148433628ffcc0298a08dde607c06ccb4b9ec0cd","output":1,"aux":0,"ports":20,"prepared":10,"lifts":9,"produce":0},{"n":8,"variant":"alt8","kind":"setup","schedule":"stagger","direct":false,"turns":200,"ops":{"braid":160,"change":57,"compare":304,"covers":34,"other":89,"read":160,"turn":40},"peak":297,"assigned":5268,"bytes":23127,"statements":845,"body":"6422309f88291eba31235dac5d3ef431da764f612208ee59e1cbfef211ed145b","output":1,"aux":0,"ports":20,"prepared":11,"lifts":9,"produce":0},{"n":8,"variant":"alt8","kind":"setup","schedule":"stagger","direct":true,"turns":200,"ops":{"change":57,"compare":304,"covers":34,"other":89,"turn":200},"peak":289,"assigned":2708,"bytes":19767,"statements":685,"body":"ed186bb5390bee9deec4df8cbad10b8dfccf7c06b5860a57ad019f8e8552d79f","output":1,"aux":0,"ports":20,"prepared":11,"lifts":9,"produce":0},{"n":8,"kind":"reuse","variant":"old","direct":false,"schedule":"baseline","turns":176,"ops":{"braid":144,"change":42,"compare":316,"covers":34,"other":150,"read":179,"turn":32},"peak":313,"assigned":5586,"bytes":24721,"statements":898,"body":"b7d26e21dbbae68c4ad7ccfede920308ebd9ded77365985b1450599f07d4f406","output":2,"aux":0,"prepared":null,"ports":20,"lifts":0,"produce":0},{"n":8,"variant":"eight","kind":"reuse","schedule":"stagger","direct":false,"turns":211,"ops":{"braid":153,"change":46,"compare":313,"covers":38,"other":103,"read":153,"turn":58},"peak":233,"assigned":5359,"bytes":23918,"statements":865,"body":"c0702029dc5b2fcbab3f9dc21c67b283eb3b7f0fc0b2ae7fea4ae053897f2811","output":2,"aux":0,"ports":20,"prepared":10,"lifts":4,"produce":0},{"n":8,"variant":"eight","kind":"reuse","schedule":"stagger","direct":true,"turns":211,"ops":{"change":46,"compare":313,"covers":38,"other":103,"turn":211},"peak":225,"assigned":2911,"bytes":20705,"statements":712,"body":"bebdcb399522dac5daaeb081af91d0f872308ffbb3c69343580de4bd08c2907d","output":2,"aux":0,"ports":20,"prepared":10,"lifts":4,"produce":0},{"n":8,"variant":"alt8","kind":"reuse","schedule":"stagger","direct":false,"turns":211,"ops":{"braid":153,"change":46,"compare":313,"covers":38,"other":101,"read":153,"turn":58},"peak":233,"assigned":5343,"bytes":23875,"statements":863,"body":"4334382ec594aa00324229ac0b5c873fc780815341a9e79e43562005335af855","output":2,"aux":0,"ports":20,"prepared":11,"lifts":4,"produce":0},{"n":8,"variant":"alt8","kind":"reuse","schedule":"stagger","direct":true,"turns":211,"ops":{"change":46,"compare":313,"covers":38,"other":101,"turn":211},"peak":225,"assigned":2895,"bytes":20662,"statements":710,"body":"dc0025cf3d59421caf3cd266e06e91159e21fee562bfa2d20fbdfaec5fea3603","output":2,"aux":0,"ports":20,"prepared":11,"lifts":4,"produce":0}]
+// Shared vector source for live plates and paper pages.
+const ink='#122f43',muted='#476475',teal='#007361',blue='#225db4',rust='#ad4514',violet='#72409c'
+const pale='#f1f5f8',green='#d9f4eb',ice='#e1ecfc',coral='#ffe9da',lilac='#f0e6fb',edge='#c6d6df'
+const w=1100,h=484
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;')
+const text=(x,y,t,size=17,col=ink,weight=500,pos='start',more='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${col}" font-weight="${weight}" text-anchor="${pos}" ${more}>${esc(t)}</text>`
+const center=(x,y,t,size=17,col=ink,weight=600)=>text(x,y,t,size,col,weight,'middle')
+const label=(x,y,t,col=muted)=>text(x,y,t,14,col,700,'start','letter-spacing="1.3"')
+const box=(x,y,dx,dy,color=pale,rad=5,border='none',bw=1)=>`<rect x="${x}" y="${y}" width="${dx}" height="${dy}" rx="${rad}" fill="${color}" stroke="${border}" stroke-width="${bw}"/>`
+const bar=(x,y,u,v,c=edge,d=1,more='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${d}" ${more}/>`
+const arrow=(x,y,u,v,c=ink)=>bar(x,y,u,v,c,2)+`<path d="M0 -5 L10 0 L0 5 z" fill="${c}" transform="translate(${u} ${v}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI}) translate(-8 0)"/>`
+const plate=(title,s)=>`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}" viewBox="0 0 ${w} ${h}" font-family="Arial, sans-serif"><title>${esc(title)}</title>${box(0,0,w,h,'white',0)}${s}</svg>`
+const tile=(x,y,wd,name,value,col=teal,fill=green)=>box(x,y,wd,72,fill)+label(x+14,y+23,name,col)+text(x+14,y+54,value,23,col,700)
+const badge=(x,y,wd,msg,color=ink,fill=pale)=>box(x,y,wd,33,fill)+center(x+wd/2,y+23,msg,17,color)
+const titleOf={paper:'Paper lift',seven:'Full map',five:'Graph lift',eight:'Rank eight',best7:'Short prep',alt8:'Alt. eight',old:'Dwire'}
+const timing={parallel:'Parallel',stagger:'Staggered',serial:'Serial',baseline:'Dwire'}
+
+function timeline(m,start,t,discard){
+ const {n,r,actors,R}=m,L=actors.length,{path,cut}=m.track(start,discard),d=Math.min(89,932/path.length),X=i=>139+i*d
+ let s=label(23,32,'TURN INDEX')+box(X(t)-3,44,d+2,337,'none',4,ink,2)
+ let rcol=i=>i===0?ink:i>L?teal:blue
+ let top=81,step=25
+ seq(n).forEach(i=>{
+   let aux=i>=r,y=top+i*step
+   s+=text(23,y+16,(aux?'Aux  ':'V  ')+2**(aux?i-r:i),16,aux?violet:ink,600)
+   if(i===r)s+=bar(21,y-2,X(path.length),y-2,violet,1.2)
+ })
+ if(n===8)s+=text(23,top+8*step+26,'No auxiliary slots',16,muted,600)
+ s+=text(23,354,'Actor',16,ink,600)+text(23,375,'Hit',16,ink,600)
+ path.forEach(({v,actor,h},i)=>{
+   let x=X(i),q=x+(d-4)/2,col=rcol(i)
+   s+=center(q,66,i,16,col)+box(x,70,d-4,3,col,0)
+   for(let j=0;j<n;j++){
+     let y=top+j*step,b=bit(v,j),c=j>=r?violet:rcol(i)
+     s+=box(x,y,d-4,21,b?c:pale,3)+center(q,y+16,b,14,b?'white':muted,b?700:400)
+   }
+   s+=center(q,354,actor??'–',14,col)+center(q,375,h??'–',15,h?teal:muted)
+ })
+ let end=path.at(-1).v,live=path[t].v,wrong=end!==start
+ s+=label(X(1),32,'FORWARD',blue)+label(X(L+1),32,'INVERSE',teal)
+ s+=text(1075,32,discard?'Clear auxiliary before undo':'Keep full return value',16,discard?rust:teal,600,'end')
+ s+=tile(23,395,246,'STATE AT STEP '+t,live+'   ('+(live&R)+' | '+(live>>r)+')',ink,pale)
+ s+=tile(281,395,239,'AT THE CUT',path[L].v+'  →  '+cut,discard?rust:blue,discard?coral:ice)
+ s+=tile(532,395,240,'RESTORED V  /  AUX',(end&R)+'  /  '+(end>>r),wrong?rust:teal,wrong?coral:green)
+ s+=tile(784,395,293,'COMPLETE RETURN',wrong?'Mismatch':'Exact',wrong?rust:teal,wrong?coral:green)
+ return plate('Ordered turn sequence and full-state recovery',s)
+}
+function geometry(m,x,y){
+ const {r,initial,carried,defect,D,pair,fwd,R}=m
+ let s='', t=28, d=31
+ const p=pair(x,y),q=pair(D(x),D(y))
+ ;[initial,carried,defect].forEach((A,e)=>{
+   let left=24+360*e,offset=left+35
+   let col=[ink,blue,violet][e]
+   s+=label(left,31,['INPUT PAIRING','TRANSPORTED V ONLY','AUXILIARY DEFECT'][e],col)
+   for(let i=0;i<r;i++){
+     s+=center(offset+i*d+14,64,2**i,15,bit(y,i)?rust:muted)
+     s+=text(offset-9,89+i*d,2**i,15,bit(x,i)?rust:muted,600,'end')
+     for(let j=0;j<r;j++){
+       let z=offset+j*d,k=70+i*d,one=bit(A[j],i),sel=bit(x,i)&&bit(y,j)
+       s+=box(z,k,t,t,one?col:pale,4,sel?rust:'none',2.5)
+       s+=center(z+14,k+20,one,16,one?'white':muted)
+     }
+   }
+   let v=[p,q,p^q][e]
+   s+=badge(left,330,306,['B(X, Y)','B(DX, DY)','Bₑ(FX, FY)'][e]+'  =  '+v+'     ·     rank '+rank(A),col,[pale,ice,lilac][e])
+ })
+ s+=center(358,177,'⊕',32,muted)+center(713,177,'=',32,muted)
+ s+=bar(24,382,1076,382)
+ s+=tile(24,396,306,'INPUT VECTORS','X = '+x+'    Y = '+y,ink,pale)
+ s+=tile(384,396,306,'AFTER TRANSPORT',fwd(x)+'    and    '+fwd(y),blue,ice)
+ s+=tile(744,396,330,'ACTUAL LIFTED PAIRING',q+'  ⊕  '+(q^p)+'  =  '+pair(fwd(x),fwd(y)))
+ return plate('The bilinear defect and its auxiliary realization',s)
+}
+
+function contacts(m,u,X,Y,Z,retry=false){
+ const c=echo(m,u,X,Y,Z),q=retry?c.second:c.first
+ const y=retry?c.feedback:c.y,Y1=retry?c.first.q:Y
+ let s=''
+ ;[['ACTOR',X,c.x],['SIGNAL',Y1,y],['READER',Z,c.z]].forEach(([name,v,p],i)=>{
+   const l=24+272*i
+   s+=box(l,16,256,47,ice)+label(l+12,45,name,blue)+text(l+238,46,v+'  →  '+p,21,blue,700,'end')
+ })
+ s+=box(840,16,236,47,green)+label(852,45,'PAIRING',teal)+text(1058,46,m.pair(c.x,y),21,teal,700,'end')
+ const cols=[56,149,248,347,438,535,623,718,814,913,1020]
+ const headings=['Site','Pulse','Actor','Start','Turn 1','Turn 2','Turn 3','Last Δ','Undo 1','Undo 2','Undo 3']
+ headings.forEach((v,i)=>s+=center(cols[i],93,v,16,muted,600))
+ q.lanes.forEach(({a,changed,h,d,v},j)=>{
+   let at=104+j*32
+   s+=box(24,at,1052,31,j%2===0?pale:'#fff',0)+box(396,at,272,31,ice,0)+box(672,at,92,31,d?green:pale,0)
+   ;[a,changed,v,y,...h.slice(0,3),d,...h.slice(3)].forEach((n,i)=>{
+     s+=center(cols[i],at+22,n,17,i===7?(d?teal:muted):i===10?teal:i>=4&&i<7?blue:ink,i===7||i===10?700:500)
+   })
+ })
+ s+=bar(24,379,1076,379)
+ s+=tile(24,393,315,'RAW  ⊕  CORRECTION  =  Q',q.raw+'  ⊕  '+q.fix+'  =  '+q.q,ink,pale)
+ s+=tile(351,393,209,'SCALAR',c.out,teal,green)
+ s+=tile(572,393,258,'REUSE TRANSPORT',c.first.q+'  →  '+c.feedback,blue,ice)
+ s+=tile(842,393,234,'REPEATED Q',c.second.q)
+ return plate('Same-resident comparison with the full lift and its return path',s)
+}
+function schedule(m,selected){
+ let s=label(24,34,'TRANSPORT ORDER')+label(889,34,'PEAK AUXILIARY BITS')
+ let legend=[['Transport',blue],['Keep',violet],['Project',rust],['Undo',teal]]
+ legend.forEach(([t,c],i)=>{let x=262+146*i;s+=box(x,20,14,14,c,2)+text(x+22,33,t,16,c,600)})
+ let intervals=[
+    [[0,5,0],[2,4,0],[1,7,0]],
+    [[0,4,0],[1,3,0],[5,7,0]],
+    [[0,2,1],[3,5,0],[6,8,0]]
+ ]
+ const modes=['parallel','stagger','serial']
+ modes.forEach((v,i)=>{
+   let y=52+126*i
+   const active=v===selected
+   s+=box(21,y,1057,116,active?ice:pale,7,active?blue:'none')
+   s+=text(36,y+47,timing[v],22,active?blue:ink,700)
+   s+=text(36,y+76,(3-i)+' active '+(i===2?'slot':'slots'),16,muted)
+   let unit=616/9
+   intervals[i].forEach(([a,b,p],j)=>{
+     let yy=y+10+33*j
+     s+=center(204,yy+19,'XYZ'[j],16,ink)
+     let tx=228+a*unit,ux=228+b*unit
+     s+=box(tx,yy,unit-3,26,blue,3)+center(tx+unit/2-2,yy+19,'D',15,'#fff')
+     s+=box(tx+unit,yy,(b-a-1)*unit-3,26,p?rust:violet,3)+center((tx+ux+unit)/2-2,yy+19,p?'Copy':(j===2?'Read':'Echo'),15,'#fff')
+     s+=box(ux,yy,unit-3,26,teal,3)+center(ux+unit/2-2,yy+19,'D⁻¹',15,'#fff')
+     if(p)s+=bar(ux+unit+6,yy+13,228+5*unit-3,yy+13,rust,3,'stroke-dasharray="6 5"')+center(228+4*unit,yy+6,'DX retained',13,rust)
+   })
+   s+=bar(868,y+16,868,y+100)
+   s+=center(975,y+57,(m.n-m.r)*(3-i),33,violet,700)+center(975,y+86,'+ '+(i===2?m.r:0)+' projection bits',15,muted)
+ })
+ s+=text(25,462,'Phase widths are schematic. Each independent forward or inverse block costs '+m.actors.length+' turns.',17,muted)
+ return plate('Simultaneous, staggered and serial lifetimes at the ingress ports',s)
+}
+
+function graph(m,u,kind='normal'){
+ let s='',q=echo(m,u,21,4,8)
+ let skipped=kind==='skip',cloned=kind==='both',damage=kind==='damage',stopped=kind==='stop'
+ let b=kind==='normal'?teal:rust
+ function block(x,y,caption,t1,t2,color=ink,bg=pale){
+   s+=box(x,y,300,94,bg)+label(x+14,y+23,caption,color)
+   s+=text(x+14,y+52,t1,19,color,700)+text(x+14,y+77,t2,16,color)
+ }
+ s+=label(24,29,'SUPPLIED AND DERIVED')+label(400,29,'INSTALLED PROFILES')+label(777,29,'SCHEDULED OPERATIONS')
+ block(24,46,'01    PUBLIC STRUCTURE','Rank '+m.r+'   ·   B and g','Calibration fixes D = B⁻¹g',blue,ice)
+ block(400,46,'02    ACTORS','Axis pins → '+m.actors.length+' actors',titleOf[m.name]+'   ·   '+m.n+' dimensions',blue,ice)
+ block(776,46,'03    EXTERNAL ISSUE','Supply X, Y and Z','21, 4 and 8 at the ingress pins')
+ s+=arrow(329,93,393,93,blue)+arrow(550,145,550,191,blue)+arrow(926,145,926,191,ink)
+ block(24,199,'04    PROTECTED CAPTURE',cloned?'Echo uses equal shadow':skipped?'Missed resident pulse':m.r+' monitored residents',cloned?'Numerical match can pass':skipped?'Admission fails':'Return versions after change',cloned||skipped?rust:ink,cloned||skipped?coral:pale)
+ block(400,199,'05    TRANSPORT',stopped?'No next command':q.states.join('   /   '),stopped?'The schedule ends here':'Carry all live coordinates',stopped?rust:violet,stopped?coral:lilac)
+ block(776,199,'06    SAME-RESIDENT ECHO',stopped?'No interaction':'Actor → X′ → actor',stopped?'No observable displacement':'Collect last changes   ·   R = '+q.first.raw,stopped?rust:ink,stopped?coral:pale)
+ s+=arrow(705,246,769,246,stopped?edge:violet)
+ s+=bar(173,293,173,316)+bar(173,316,825,316)+arrow(825,316,825,296,stopped?edge:ink)
+ s+=text(483,338,'Returned resident supplies both ends',15,muted,500,'middle')
+ s+=arrow(926,299,926,356,stopped?edge:ink)
+ block(776,364,'07    CORRECTION',stopped?'No result':'Q = '+q.first.raw+' ⊕ '+q.first.fix+' = '+q.first.q,stopped?'No reuse':'Z′ reads '+q.out+'   ·   repeat with '+q.feedback,stopped?rust:ink,stopped?coral:pale)
+ block(400,364,'08    RETURN CHECK',damage?'Return data changed':stopped?'No live transport':'Reverse signals and lifts',damage?'Full equality fails':stopped?'Input remains at rest':'Test every profile coordinate',damage?rust:ink,damage?coral:pale)
+ s+=arrow(769,411,707,411,stopped?edge:ink)+arrow(393,411,331,411,b)
+ block(24,364,'09    RELEASE',skipped||damage?'Refused':stopped?'Stopped':cloned?'False acceptance':'Admitted · bit '+q.out,cloned?'Source premise violated':skipped||damage?'Suppress the response':stopped?'No response bit':'Commit after return checks',b,b===teal?green:coral)
+ return plate('Dependencies from input calibration and physical mounting to the released bit',s)
+}
+
+const names={statements:'Assignments',turns:'Turns',peak:'Live bits',assigned:'Bound bits',bytes:'Source bytes',read:'Reads',other:'XOR calls',compare:'Compares'}
+const cost=(row,k)=>row[k]??row.ops[k]??0
+function selectedRows(kind,schedule,direct){
+ const result=[]
+ for(let r of [6,8]){
+   const variants=r===6?['old','paper','seven','best7','five']:['old','eight','alt8']
+   for(let v of variants){
+      let options=costs.filter(a=>a.kind===kind&&a.variant===v&&a.n===r&&(v==='old'||Boolean(a.direct)===direct))
+      let target=options.find(a=>a.schedule===schedule)
+      if(!target)target=options.find(a=>a.schedule==='stagger')||options[0]
+      if(target)result.push(target)
+   }
+ }
+ return result
+}
+function prices(kind,schedule,direct,metric){
+ const rows=selectedRows(kind,schedule,direct)
+ let s='', max=Math.max(1,...rows.map(row=>cost(row,metric))),d=373/rows.length
+ const col=[29,191,608,711,805,907,1019],labels=['PROGRAM',names[metric].toUpperCase(),'TURNS','READS','PEAK','ASSIGN','BYTES']
+ labels.forEach((v,i)=>s+=i<2?label(col[i],36,v):center(col[i],36,v,14,muted,700))
+ s+=bar(25,50,1075,50)
+ rows.forEach((a,j)=>{
+    let cy=55+j*d+d/2,c=a.variant==='old'?ink:a.n===6?blue:teal
+    s+=text(29,cy+6,a.n+'   '+titleOf[a.variant],17,c,600)
+    s+=box(191,cy-10,279,20,pale,2)+box(191,cy-10,279*cost(a,metric)/max,20,c,2)
+    s+=text(543,cy+6,fmt(cost(a,metric)),18,c,700,'end')
+    ;['turns','read','peak','statements','bytes'].forEach((key,i)=>s+=center(col[i+2],cy+6,fmt(cost(a,key)),17,ink,500))
+    if(j<rows.length-1&&rows[j+1].n!==a.n)s+=bar(24,cy+d/2,1075,cy+d/2)
+ })
+ s+=bar(24,435,1076,435)
+ s+=text(26,463,'Baseline in navy    /    rank six in blue    /    rank eight in green',17,muted)
+ s+=text(1075,463,(kind==='setup'?'Calibration':kind==='data'?'Single read':'Reuse')+'    ·    '+(direct?'direct turns':'braid + read'),17,ink,600,'end')
+ return plate('Cost of the emitted programs on the two installed geometries',s)
+}
+const keys=['turns','defect','echo','schedule','cost','dependencies']
+const labels=['Transport','Defect','Contact','Schedule','Cost','Dependencies']
+const titles=['Transport and restoration','The missing comparison','Inside the lifted contact','When are the slots occupied?','The price of one program','Dependencies of a released bit']
+const subs=[
+ 'Each column after the input contains the entire profile after one issued turn. Reverse the actor order to undo the operation.',
+ 'The pairing on the projected inputs can differ from the original. The auxiliary coordinates account for that difference.',
+ 'Follow one signal through the resident, the common actor and the same resident again. Collect its final displacement.',
+ 'Three independent ingress profiles need different numbers of live slots depending on when each one is restored.',
+ 'A shorter transform can require extra preparation and return checks. Compare like-for-like bodies before the final audit.',
+ 'Read the numbered blocks in order of dependency. A source association and a command must enter the system externally.'
+]
+const notes=[
+ 'Columns start at zero. Blue indicates forward turns and green indicates undo. Purple marks the auxiliary register. The number at the bottom gives the full state and the pair of decimal masks (V | auxiliary). A hit of zero still consumes a scheduled turn.',
+ 'Weights on the margins identify the axis vectors. Orange borders show the terms selected by X and Y. The third matrix is the XOR of the first two. Its rank gives the sharp auxiliary dimension for a direct-sum symplectic lift on the full input space.',
+ 'Pulse shows the changed resident before its own restoration. The restored profile then acts twice on the signal. Last Δ is Turn 2 XOR Turn 3. Correct their sum by Y XOR cX using the pairing c of the two actual input profiles. Reuse transports the corrected Q.',
+ 'Each initialized lift at rank six has four auxiliary coordinates. Parallel keeps three live at once. Staggered releases the first two before the final reader. Serial projects the actor into charged storage, returns its original lift and then admits the signal. The extra profile is separate from the auxiliary count.',
+ 'Assign counts program assignments and peak counts logical bits under last-use reclamation. Reads count native read calls. Turns include capture, interaction, transport and undo. Bars use a shared zero and scale within this view. Interpreter memory, model wiring and external scheduling are separate.',
+ 'The calibrated metric determines the change of coordinates. It cannot guarantee which resident acts. An equal copy that replaces the monitored path can return the same bit. A failed return check suppresses the response. No calculation here issues its own next command.'
+]
+const caps=[
+ 'Rank 6   /   X = 21   /   13 forward turns and 13 inverse turns',
+ 'Rank 6   /   X = 21, Y = 4   /   defect rank 4',
+ 'U6   /   X = 21, Y = 4, Z = 8   /   full lift and protected return',
+ 'Rank 6   /   12, 8 or 4 live auxiliary bits   /   serial projection charged separately',
+ 'One scalar program   /   staggered ingress   /   direct turns',
+ 'U6   /   installed setup, commanded comparison and reuse'
+]
+function records(){
+ let m=programs.paper
+ return [timeline(m,21,13,false),geometry(m,21,4),contacts(m,true,21,4,8),schedule(m,'stagger'),prices('data','stagger',true,'statements'),graph(m,true)]
+}
+const by=id=>document.getElementById(id)
+const options=Object.entries(programs).map(([v,m])=>[v,m.r+' · '+titleOf[v]+' ('+m.actors.length+')'])
+const btn=(id,title)=>`<button id="${id}">${title}</button>`
+const select=(id,title,arr,value)=>`<label>${title}<select id="${id}">${arr.map(([v,t])=>`<option value="${v}" ${v==value?'selected':''}>${t}</option>`).join('')}</select></label>`
+const checkbox=(id,title,checked)=>`<label><input type="checkbox" id="${id}" ${checked?'checked':''}>${title}</label>`
+const number=(id,title,v,max)=>`<label>${title}<input type="number" step="1" id="${id}" min="0" max="${max}" value="${v}"></label>`
+let tab=0,m=programs.paper,t=13,init=21,discard=false,X=21,Y=4,Z=8,u=true,rerun=false
+let kind='data',sch='stagger',direct=true,metric='statements',fault='normal'
+const stages=[['stagger','Staggered'],['parallel','Parallel'],['serial','Serial']]
+const initDefaults=()=>{t=m.actors.length;init=21;discard=false;X=21;Y=4;Z=8;u=true;rerun=false;kind='data';sch='stagger';direct=true;metric='statements';fault='normal'}
+by('nav').innerHTML=labels.map((n,i)=>`<button id="tab${i}" onclick="show(${i})"><span>0${i+1}</span>${n}</button>`).join('')
+function show(i=tab){
+ tab=i
+ labels.forEach((n,j)=>by('tab'+j).setAttribute('aria-pressed',j===i))
+ by('heading').textContent=titles[i]
+ by('sub').textContent=subs[i]
+ by('explain').textContent=notes[i]
+ by('fig').scrollLeft=0
+ const main=select('variant','Path',options,m.name)
+ const frame=select('frame','Frame',[[1,'U'],[0,'E']],+u)
+ let controls=''
+ if(i===0)controls=main+number('start','Input',init,2**m.n-1)+btn('prev','Back')+`<label>Step<input id="step" type="range" min="0" max="${2*m.actors.length}" value="${t}"></label>`+btn('next','Next')+btn('cut','At cut')+btn('return','Return')+(m.r===6?checkbox('erase','Clear auxiliary at cut',discard):'')
+ if(i===1||i===2)controls=main+(i===2?frame:'')+number('x','X',X,m.R)+number('y','Y',Y,m.R)+(i===2?number('z','Z',Z,m.R)+checkbox('rerun','Show reuse',rerun):btn('counter','Witness'))
+ if(i===3)controls=select('variant','Path',options.filter(([v])=>programs[v].r===6),m.r===6?m.name:'paper')+select('schedule','Inspect',stages,sch)
+ if(i===4)controls=select('kind','Body',[['data','Single read'],['setup','Calibration'],['reuse','Reuse']],kind)+(kind==='setup'?'':select('schedule','Rank 6',stages,sch))+select('metric','Bar scale',Object.entries(names),metric)+checkbox('direct','Direct turns where possible',direct)
+ if(i===5)controls=main+frame+select('fault','Intervention',[['normal','None'],['skip','Skip pulse'],['both','Equal copy'],['damage','Damage on undo'],['stop','Stop after pulse']],fault)
+ by('controls').innerHTML=controls+btn('reset','Reset')
+ function bind(id,fn){
+   const el=by(id)
+   if(!el)return
+   if(el.type==='number'){
+     el.oninput=()=>{fn(el);render()}
+     el.onchange=()=>{el.value=integer(el,+el.max);fn(el);render()}
+   }else el.onchange=()=>{fn(el);show()}
+ }
+ function click(id,fn){if(by(id))by(id).onclick=()=>{fn();show()}}
+ function integer(el,max){return Math.min(max,Math.max(0,Math.trunc(+el.value)||0))}
+ bind('variant',el=>{m=programs[el.value];initDefaults()})
+ bind('start',el=>init=integer(el,2**m.n-1))
+ bind('x',el=>X=integer(el,m.R))
+ bind('y',el=>Y=integer(el,m.R))
+ bind('z',el=>Z=integer(el,m.R))
+ bind('erase',el=>discard=el.checked)
+ bind('frame',el=>u=!!+el.value)
+ bind('rerun',el=>rerun=el.checked)
+ bind('direct',el=>direct=el.checked)
+ bind('schedule',el=>sch=el.value)
+ bind('kind',el=>kind=el.value)
+ bind('metric',el=>metric=el.value)
+ bind('fault',el=>fault=el.value)
+ click('counter',()=>{X=1;Y=4})
+ if(by('counter'))by('counter').disabled=m.r===8
+ click('reset',()=>{m=programs.paper;initDefaults()})
+ if(i===0){
+   function move(step){by('step').value=step;t=+by('step').value;render()}
+   by('step').oninput=e=>move(+e.target.value)
+   by('next').onclick=()=>move(t+1)
+   by('prev').onclick=()=>move(t-1)
+   by('cut').onclick=()=>move(m.actors.length)
+   by('return').onclick=()=>move(2*m.actors.length)
+ }
+ render()
+}
+
+function render(){
+ let msg,extra,svg
+ if(!tab){
+    let {path,cut}=m.track(init,discard),k=m.actors.length,a=path[t]
+    by('prev').disabled=!t;by('next').disabled=t===2*k
+    svg=timeline(m,init,t,discard)
+    msg=`Step ${t} / ${2*k}   ·   ${t===0?'input':(t>k?'undo':'forward')+' with actor '+a.actor+' · hit '+a.h}   ·   state ${a.v}   ·   inverse starts at ${cut}`
+    extra=m.r===6?`Inputs 0–63 have a clean auxiliary. Only ${m.correct} of those 64 return in full after clearing that register. ${m.name==='five'?'The five-turn completion differs on 768 complete inputs. The paper image of the selected input is '+apply(lifted,init)+'.':'Both seven-turn lists match the entire paper map.'}`:'The actors commute and the four turns realize D on all 256 inputs. Reversal still takes four turns.'
+ }
+ if(tab===1){
+    svg=geometry(m,X,Y)
+    let a=m.pair(X,Y),b=m.pair(m.D(X),m.D(Y))
+    msg=`F(X) = ${m.aux(X)}   ·   F(Y) = ${m.aux(Y)}   ·   ${a!==b?'The auxiliary pairing changes the correction.':'The pairing agrees for this pair.'}`
+    extra=m.r===8?'The entire defect matrix vanishes. Rank eight needs no auxiliary lift.':'The rank is a constraint on the entire domain. A specific input can have F(X) = 0. Try Witness for an input pair with a necessary correction.'
+ }
+ if(tab===2){
+    let r=echo(m,u,X,Y,Z),o=rerun?r.second:r.first
+    let p=rerun?r.feedback:r.y,c=m.pair(r.x,p),v=m.pair(r.x&m.R,p&m.R)
+    svg=contacts(m,u,X,Y,Z,rerun)
+    msg=`${u?'U':'E'}${m.r}   ·   ${rerun?'Reuse':'First call'}   ·   full c = ${c}   ·   projected c = ${v}   ·   Q with projected c on the same raw signal = ${o.q^((v^c)*X)}`
+    extra='The correction is turn(X,Y) because the lift preserves B. The second call uses the lifted first product for Y. Its correction uses that original product in place of the first Y. The chart recomputes profile values under the stated model.'
+ }
+ if(tab===3){
+   let v=m.r===6?m:programs.paper
+   svg=schedule(v,sch)
+   let row=selectedRows('data',sch,true).find(a=>a.variant===v.name)
+   msg=`${timing[sch]}  ·  ${row.aux} auxiliary bits  ·  ${row.turns} turns  ·  ${row.peak} logical peak bits  ·  ${row.statements} assignments`
+   extra='These are allocation windows rather than a wall clock. In the direct serial program, two groups of three turns remove the two auxiliary pairs from a copy. All three original lift records are inverted when their uses finish.'
+ }
+ if(tab===4){
+   svg=prices(kind,sch,direct,metric)
+   let rows=selectedRows(kind,sch,direct)
+   msg=[6,8].map(n=>{
+     let [base,...list]=rows.filter(a=>a.n===n)
+     let low=list.sort((a,b)=>cost(a,metric)-cost(b,metric))[0]
+     return `Rank ${n}  ·  Dwire ${fmt(cost(base,metric))}  /  ${titleOf[low.variant]} ${fmt(cost(low,metric))}`
+   }).join('        |        ')
+   extra='The banner compares the original program to the least expensive replacement in each rank for the selected metric. Dwire uses the legacy path in both views. Rank eight always uses staggered ingress. These rows use XOR preparation. Separate positive product experiments are outside this comparison.'
+ }
+ if(tab===5){
+   svg=graph(m,u,fault)
+   msg=`${u?'U':'E'}${m.r}   ·   ${by('fault').selectedOptions[0].text}   ·   ${['skip','damage'].includes(fault)?'refuse':fault==='both'?'accepts an unbound copy':fault==='stop'?'no query':'admit'}`
+   extra='This diagram illustrates a contract for X = 21, Y = 4, Z = 8. A refused fixed body can still compute internal values. The external caller supplies both the command and the opportunity to run.'
+ }
+ by('fig').innerHTML=svg
+ by('readout').textContent=msg
+ by('extra').textContent=extra
+ by('ledger').innerHTML='<tr>'+['Body','Rank','Path','Schedule','Direct','Pins','Prep','Aux','Turns','Read','Produce','Live','Assigned','Bytes'].map(c=>'<th>'+c+'</th>').join('')+'</tr>'+costs.map(c=>'<tr>'+[c.kind,c.n,titleOf[c.variant],timing[c.schedule],c.direct?'yes':'no',c.ports,c.prepared??'—',c.aux,c.turns,c.ops.read??0,c.produce,c.peak,c.assigned,c.bytes].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+}
+show(0)</script></body></html>

@@ -1,0 +1,158 @@
+'Blueprint19.Form.undo' depends on axioms: [propext, Quot.sound]
+'Blueprint19.Form.isometry' depends on axioms: [propext, Quot.sound]
+'Blueprint19.displacement' depends on axioms: [propext, Quot.sound]
+'Blueprint19.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.lengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.form6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form6._native.bv_decide.ax_1_10,
+ form6._native.bv_decide.ax_1_15,
+ form6._native.bv_decide.ax_1_5]
+'Blueprint19.form8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form8._native.bv_decide.ax_1_10,
+ form8._native.bv_decide.ax_1_15,
+ form8._native.bv_decide.ax_1_5]
+'Blueprint19.form10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5]
+'Blueprint19.inverse6' depends on axioms: [propext, Classical.choice, Quot.sound, inverse6._native.bv_decide.ax_1_5]
+'Blueprint19.inverse8' depends on axioms: [propext, Classical.choice, Quot.sound, inverse8._native.bv_decide.ax_1_5]
+'Blueprint19.graphParts' depends on axioms: [propext, Classical.choice, Quot.sound, graphParts._native.bv_decide.ax_1_5]
+'Blueprint19.defect' depends on axioms: [propext, Classical.choice, Quot.sound, defect._native.bv_decide.ax_1_5]
+'Blueprint19.best7_ok' depends on axioms: [propext, Classical.choice, Quot.sound, best7_ok._native.bv_decide.ax_1_6]
+'Blueprint19.optimizedUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ best7_ok._native.bv_decide.ax_1_6,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5]
+'Blueprint19.silent8' depends on axioms: [propext, Quot.sound]
+'Blueprint19.silent5' depends on axioms: [propext, Quot.sound]
+'Blueprint19.offGraph' depends on axioms: [propext, Quot.sound]
+'Blueprint19.packedClean' depends on axioms: [propext, Quot.sound]
+'Blueprint19.cubeA_ok' depends on axioms: [propext, Classical.choice, Quot.sound, cubeA_ok._native.bv_decide.ax_1_6]
+'Blueprint19.cubeB_ok' depends on axioms: [propext, Classical.choice, Quot.sound, cubeB_ok._native.bv_decide.ax_1_6]
+'Blueprint19.five_ok' depends on axioms: [propext, Classical.choice, Quot.sound, five_ok._native.bv_decide.ax_1_6]
+'Blueprint19.seven_ok' depends on axioms: [propext, Classical.choice, Quot.sound, seven_ok._native.bv_decide.ax_1_6]
+'Blueprint19.packet_ok' depends on axioms: [propext, Classical.choice, Quot.sound, packet_ok._native.bv_decide.ax_1_6]
+'Blueprint19.restore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ five_ok._native.bv_decide.ax_1_6,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ graphParts._native.bv_decide.ax_1_5,
+ packet_ok._native.bv_decide.ax_1_6,
+ seven_ok._native.bv_decide.ax_1_6]
+'Blueprint19.cubeUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cubeA_ok._native.bv_decide.ax_1_6,
+ cubeB_ok._native.bv_decide.ax_1_6,
+ form8._native.bv_decide.ax_1_10,
+ form8._native.bv_decide.ax_1_15,
+ form8._native.bv_decide.ax_1_5]
+'Blueprint19.fullUndo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ packet_ok._native.bv_decide.ax_1_6,
+ seven_ok._native.bv_decide.ax_1_6]
+'Blueprint19.defectBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.enough' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ defect._native.bv_decide.ax_1_5,
+ enough._native.bv_decide.ax_1_5]
+'Blueprint19.needFour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ defect._native.bv_decide.ax_1_5,
+ enough._native.bv_decide.ax_1_5]
+'Blueprint19.cleanImpossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ defect._native.bv_decide.ax_1_5,
+ enough._native.bv_decide.ax_1_5]
+'Blueprint19.bareImpossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form6._native.bv_decide.ax_1_10,
+ form6._native.bv_decide.ax_1_15,
+ form6._native.bv_decide.ax_1_5]
+'Blueprint19.priceSix' depends on axioms: [propext, Classical.choice, Quot.sound, priceSix._native.bv_decide.ax_1_5]
+'Blueprint19.priceEight' depends on axioms: [propext, Classical.choice, Quot.sound, priceEight._native.bv_decide.ax_1_5]
+'Blueprint19.priceFull' depends on axioms: [propext, Classical.choice, Quot.sound, priceFull._native.bv_decide.ax_1_5]
+'Blueprint19.independent' depends on axioms: [propext, Quot.sound]
+'Blueprint19.directSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.rankSixMany' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ defect._native.bv_decide.ax_1_5,
+ enough._native.bv_decide.ax_1_5]
+'Blueprint19.three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ defect._native.bv_decide.ax_1_5,
+ enough._native.bv_decide.ax_1_5]
+'Blueprint19.fused' depends on axioms: [propext, Quot.sound]
+'Blueprint19.deltaFlag' depends on axioms: [propext, Quot.sound]
+'Blueprint19.lastChange' depends on axioms: [propext, Quot.sound]
+'Blueprint19.corrected' depends on axioms: [propext, Quot.sound]
+'Blueprint19.binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ inverse6._native.bv_decide.ax_1_5]
+'Blueprint19.spectator' depends on axioms: [propext, Quot.sound]
+'Blueprint19.wrongC' depends on axioms: [propext, Quot.sound]
+'Blueprint19.calibrated6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ calibrated6._native.bv_decide.ax_1_7]
+'Blueprint19.calibrated8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ calibrated8._native.bv_decide.ax_1_7]
+'Blueprint19.reuse6' depends on axioms: [propext, Classical.choice, Quot.sound, reuse6._native.bv_decide.ax_1_8]
+'Blueprint19.reuse8' depends on axioms: [propext, Classical.choice, Quot.sound, reuse8._native.bv_decide.ax_1_8]
+'Blueprint19.clique' depends on axioms: [propext, Quot.sound]
+'Blueprint19.fiveBranches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ fiveBranches._native.bv_decide.ax_1_5]
+'Blueprint19.Form.commuting' depends on axioms: [propext, Quot.sound]
+'Blueprint19.orthogonal' depends on axioms: [propext, Quot.sound]
+'Blueprint19.unchanged' depends on axioms: [propext, Quot.sound]
+'Blueprint19.extract' depends on axioms: [propext, Classical.choice, Quot.sound, extract._native.bv_decide.ax_1_5]
+'Blueprint19.serial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ extract._native.bv_decide.ax_1_5,
+ five_ok._native.bv_decide.ax_1_6,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5,
+ graphParts._native.bv_decide.ax_1_5]
+'Blueprint19.unprojectable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ extract._native.bv_decide.ax_1_5,
+ form10._native.bv_decide.ax_1_10,
+ form10._native.bv_decide.ax_1_15,
+ form10._native.bv_decide.ax_1_5]
+'Blueprint19.basis8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.basis6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blueprint19.basis10' depends on axioms: [propext, Classical.choice, Quot.sound]
