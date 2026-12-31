@@ -1,0 +1,21 @@
+model Binding {
+  port [a,c,p]
+  compare = [[0,0,1],[0,0,1],[1,1,0]]
+}
+line left = line(a,p)
+line right = line(c,p)
+case labels = [left,right]
+read atA = compare(a,labels)
+read atC = compare(c,labels)
+read bitby = [compare(p,a), compare(p,c)]
+hit = compare(p,a)
+chosen = read([a,c],hit)
+read atChosen = compare(chosen,labels)
+case outputs = [turn(a,p),turn(c,p)]
+read viaValue = compare(p,outputs)
+called = braid(chosen,p)
+answer = compare(p,called)
+undo = braid(chosen,called)
+checkundo = compare(p,undo)
+refute covers(viaValue,atA)
+prove covers(atChosen,atA)

@@ -1,0 +1,49 @@
+14 pinned engine inputs 1de8f1780209268b0037e5efb5a61a264ab59fd102ba56a99fbe5f3e77291aa0 dictionary a853d52aed2e260c7fb750d454d923938eebc02ddfa8e7364bc8b1cfe081434b
+word | engine.rs expression dispatch (including refusals) | judgment dispatch
+model | 1645 | -
+port | 1110 | -
+line | 1129 | -
+case | 1645 | -
+word | 1164 | -
+bit | 1189 | -
+read | 1198 | -
+compare | 1214 | -
+other | 1263 | -
+change | 1292 | -
+branch | 1315 | -
+turn | 1341 | -
+braid | 1379 | -
+produce | 1434 | -
+witness | 1449 | 2365
+compose | 1462 | -
+compile | 1511 | 2393
+enact | 1536 | -
+covers | 1590 | 2071
+force | 1596 | 2140
+switch | 1602 | 2197
+perp | 1607 | 2216
+cancel | 1619 | 2258
+derive | 1626 | 2309
+reuse | 1636 | 2465
+reversible | 1637 | 2552
+build | 1638 | 2658
+encode | 1639 | 2739
+decide | 1640 | 2788
+perp_inf | 1641 | 2826
+prove | 1645 | -
+refute | 1645 | -
+Stopped and continued 9f88a8ef8ab7555ff212b5e72ff3b3e341b6ca81d9493e5bb6197e59eab3e3a3 9380b2bbf84bb339b4ab4320371a20178e0fe55cebb55c39e5c9b166cbacbcd0 common bindings 11 flips 2
+Refused line(chosen,p) 2 type/semantic error at 16:16: line(p, q) expects two Port endpoints, got Reading
+Refused turn(chosen,p) 2 type/semantic error at 16:11: turn(a, x) expects Port/Profile operands, got Reading and Port("Binding")
+Refused turn(chosen,p,compare) 2 type/semantic error at 16:16: turn(actor, recipient, graph) expects Port at arg 1, got Reading
+Refused turn(other(a,c),p,compare) 2 type/semantic error at 16:16: cannot implicitly cast Profile to Port[Binding]: graph turn requires original boundary Port participants
+Refused branch(hit,1,read([0],1)) 2 evaluation error: read index 1 out of bounds
+E 0 cdac82295e93987e9c2d4104a924c5f3bcfe8693bc54ba00474e8c425f5d25d6 [1, 0, 0] 0 0 a 5
+E 1 8c3d7f9afee431d5089cb50672ca1f97cc9d5a59e8d398a141824b2bccdff938 [0, 1, 0] 0 0 a 5
+E 2 31ac232af0870ac28194b399304a64d9c233cd48c1da1549020a8487e9d4cec9 [0, 0, 1] 0 0 a 5
+E 3 4228bcd9bed67f4a1bb9d9089bef30a3316c99ee98a3fc821227457df37b2092 [1, 1, 0] 0 0 a 5
+U 0 e2092cd0a0589d7790578ad8f6d38daead2ea008b2cbee83b45e503203cfb95e [1, 0, 0] 0 1 b 5
+U 1 ffe95605abe2cf0b26023db907b52b44a16c76e57462a404e1084b6ad3511df7 [0, 1, 0] 0 1 b 5
+U 2 b6b34852d7c4cc4035e89768bf4014d08da1dd9bcab65fc1fa12f96da8515da7 [0, 0, 1] 1 0 b 5
+U 3 99a168ae7bcc1ea62f9a58e4058cbfb38676fb9c28ffce031fdf18cb3b5b5158 [1, 1, 0] 1 0 b 5
+10 positive runs and 42 single flips. 5 additional expected refusals.
