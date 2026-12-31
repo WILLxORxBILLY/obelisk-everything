@@ -27,6 +27,8 @@ def examples():
         initial=col(e,small),checkhit=col(h,small),after=col(e,once),
         first=col(t,once),second=col(t,again))
     assert table['initial']==table['after']==[0,0] and table['checkhit']==[0,1]
+    table.update(peerx=col(e,[1,5]),peerguard=col(t,[1,5]),peerafter=col(e,[turn(t,x) for x in (1,5)]))
+    assert table["peerguard"]==[0,1] and table["peerx"]==table["peerafter"]==[0,0]
     names=dict(g=e^h,p=e^f,s=f^h,r=e^t,v=f^t,w=h^t)
     c,a,b,l,d,k=[1<<i for i in range(6)]
     S=[c^(a*(i&1))^(b*(i>>1&1))^(d*(i>>2)) for i in range(8)]

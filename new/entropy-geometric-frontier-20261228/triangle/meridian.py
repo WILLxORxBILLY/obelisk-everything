@@ -80,4 +80,22 @@ for k in range(1,9):
         assert (loss==0)==(k==len(F))
         buckets[k]+=1
 print('All rank-four common-hit supports by size',dict(sorted(buckets.items())))
+# Identical response marginals and joint laws with sign through two calls.
+from collections import Counter
+from itertools import combinations
+def rows(masks):
+    return Counter(tuple((q&u).bit_count()%2 for u in (1,*masks)) for q in range(512))
+A,B=(2,4,6),(2,4,7)
+for i in (1,2):
+    for a,b in zip(combinations(A,i),combinations(B,i)):
+        assert rows(a)==rows(b) and len(rows(a))==2**(i+1)
+assert rows(A)!=rows(B)
+assert all((x^y^z)==0 for h,x,y,z in rows(A))
+assert all((x^y^z)==h for h,x,y,z in rows(B))
+def losses(M):
+    s=sorted(1-Q(2,i) for e in M for i in e)
+    return s,sum(1-(1-Q(1,u)-Q(1,v))**2 for u,v in M)/2
+a,b=losses([(2,2),(1,1)]),losses([(2,1),(2,1)])
+assert a[0]==b[0] and a[1]==Q(1,2) and b[1]==Q(3,4)
+print('Equal marginals, different triple. Equal signed laws, action losses',a[1],b[1])
 print('PASS')

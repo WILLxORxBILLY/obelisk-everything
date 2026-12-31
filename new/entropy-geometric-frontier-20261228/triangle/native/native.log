@@ -1,6 +1,6 @@
 Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-RankFour.obl 89a3d46b9e04132b626d76b688998113a33972983812fee52031ab6252439ba3
+RankFour.obl e0329f901be3d384a3ec31aaaaa99c6452aa8f65deece865651e55dd44f7715b
 0 reuse proved {'status': 'reusable'}
 1 reversible proved {'status': 'bijective_two_sided_congruence'}
 2 covers refuted {'answers': [0, 1], 'collision': [0, 7], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
@@ -16,8 +16,13 @@ RankFour.obl 89a3d46b9e04132b626d76b688998113a33972983812fee52031ab6252439ba3
 12 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
 13 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
 14 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
-15 positive judgments and 15 isolated reversal controls
-Raw certify exit 2 missing StandardComplexity 5aa0241fc376c28ad03f7b006b1f702611ad56c7bccb101864b7aa66a381b290
+15 reuse proved {'status': 'reusable'}
+16 covers refuted {'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+17 reversible proved {'status': 'bijective_two_sided_congruence'}
+18 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+19 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+20 positive judgments and 20 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity f9f8e45b67f1de5e178d86445ade7971597707f3bf23548d0cad9e048b8b1468
 'Cert_RankFour.modelD_valid' depends on axioms: [propext]
 'Cert_RankFour.alg_g_verified' depends on axioms: [propext]
 'Cert_RankFour.alg_p_verified' depends on axioms: [propext]
@@ -40,7 +45,12 @@ Raw certify exit 2 missing StandardComplexity 5aa0241fc376c28ad03f7b006b1f702611
 'Cert_RankFour.j_12_covers_refuted' depends on axioms: [propext, Classical.choice]
 'Cert_RankFour.j_13_force_checked' depends on axioms: [propext]
 'Cert_RankFour.j_14_force_checked' depends on axioms: [propext]
-Copy without unused import, exit 0 e5cb026cec38599a02a01fe99120388b862ad2dc6d9a4710af114a2e515cec07
+'Cert_RankFour.j_15_reuse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_RankFour.j_16_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_RankFour.j_17_reversible_proved' depends on axioms: [propext, Quot.sound]
+'Cert_RankFour.j_18_force_checked' depends on axioms: [propext]
+'Cert_RankFour.j_19_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 483da14a93ed09a268c003e2f1a360cb6ae33d40eea2fc457c28b57bbc902904
 Packet.obl f6b32b390833b5d685d58f2bc4d0f78de381c82bb250ab68266434aad258ef56
 0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
 1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
