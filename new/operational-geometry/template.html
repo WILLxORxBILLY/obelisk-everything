@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five ports · Obelisk operational geometry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#f2f3ee;--paper:#fff;--ink:#142d38;--sub:#51656e;--line:#d2dcda;--dim:#92a6ae;--key:#086961;--tint:#dcf3ec;--warn:#b5411d;--peach:#fff0e1;--wash:#f5f8f6;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{--bg:#101a21;--paper:#182932;--ink:#eef5f2;--sub:#bacacc;--line:#3e545c;--dim:#7796a0;--key:#79dbc7;--tint:#123c3a;--warn:#ffac78;--peach:#492e24;--wash:#20353d}}
+main{max-width:1190px;margin:auto;padding:32px}header,nav,.row,.cols,.group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}h1,h2,h3{font:normal 29px/1.14 Georgia,serif;letter-spacing:-.02em;margin:0}h1{font-size:clamp(38px,5vw,64px);margin:8px 0}h3{font-size:23px}p{margin:8px 0;max-width:83ch}.over,.tag{color:var(--key);font:700 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px}.tag{letter-spacing:1px}.sub,small,footer{font-size:14px;color:var(--sub)}
+button,select{background:var(--paper);border:1px solid var(--line);padding:9px 13px;color:var(--ink);font:600 14px system-ui;border-radius:7px;min-height:42px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--key)}button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+button[aria-pressed=true],button.primary{background:var(--key);color:var(--paper);border-color:var(--key)}
+button:disabled{opacity:.4;cursor:default}nav{margin:18px 0 15px;gap:18px;border-bottom:1px solid var(--line)}
+nav button,nav button[aria-pressed=true]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--ink);padding:9px 0}nav button[aria-pressed=true]{border-color:var(--key);color:var(--key)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.world{padding-bottom:14px}.world svg{width:100%;display:block;max-height:314px;cursor:grab;touch-action:none;user-select:none}.world svg:active{cursor:grabbing}
+svg text{fill:var(--ink);font:600 14px monospace;dominant-baseline:middle;text-anchor:middle}
+.call{background:var(--tint);color:var(--key);padding:12px 14px;border-radius:9px;margin:12px 0 2px}
+.warm{color:var(--warn);background:var(--peach)}
+.stat{font:normal 36px Georgia;letter-spacing:-.02em;color:var(--key)}.cols{align-items:start;gap:26px;margin:12px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:13px;align-items:center}.dot{border-radius:50%;width:10px;height:10px;display:inline-block;margin-right:4px}
+.group{gap:6px;margin:10px 0}#steps button{min-width:44px;font:600 15px monospace}#steps .done{border-color:var(--key)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}footer{margin-top:18px}label{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 4px;font-variant-numeric:tabular-nums}th{font-weight:550;color:var(--sub)}
+[hidden]{display:none!important}#matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;font:13px/1.6 monospace;text-align:center;margin-top:12px}
+#matrix span{background:var(--wash);padding:1px}.pair{min-width:90px}strong{color:var(--key)}
+@media(max-width:790px){main{padding:16px}.two{grid-template-columns:1fr}article{padding:15px}nav{gap:15px}.world svg{max-height:248px}}
+@media(max-width:445px){main{padding:12px 9px}nav{justify-content:space-between;gap:5px}nav button{font-size:12px}article{padding:12px}.legend{gap:7px}.tag{font-size:11px}h2{font-size:23px}.cols{gap:16px}#steps button{min-width:32px;padding:7px 10px}button,select{font-size:13px}#matrix{font-size:11px;gap:2px}.stat{font-size:29px}}
+</style></head>
+<body><main>
+<header><div class="over">Obelisk &nbsp; / &nbsp; 03 &nbsp; • &nbsp; Operational geometry</div><button id="reset">Reset all</button></header>
+<h1>What can five ports tell us?</h1>
+<p>Five places are shared. The same 120 profiles can produce every example below. Test what becomes knowable when a physical device reports which elementary inputs respond.</p>
+<nav aria-label="Study"><button data-tab="query">Anonymous replies</button><button data-tab="gate">Local gates</button><button data-tab="reader">Reader &amp; return</button></nav>
+<div class="row"><label>Compare cube with &nbsp;<select id="other"><option value="1">Ten-link rival</option><option value="2">Twelve-link rival</option><option value="3">Planar ladder</option><option value="4">Branched row</option></select></label>
+<div class="group"><button id="turnL" aria-label="Rotate left">↶</button><button id="turnR" aria-label="Rotate right">↷</button><button id="home">Home view</button></div></div>
+<div class="two" style="margin-top:5px">
+<article class="world"><div class="row"><h2>Cube</h2><span class="tag" id="edges0"></span></div><svg viewBox="0 0 440 296" tabindex="0" role="img" aria-label="Rotating cube" id="svg0"></svg><div id="reply0" class="call"></div></article>
+<article class="world"><div class="row"><h2 id="rival"></h2><span class="tag" id="edges1"></span></div><svg viewBox="0 0 440 296" tabindex="0" role="img" aria-label="Rotating comparison graph" id="svg1"></svg><div id="reply1" class="call"></div></article>
+</div>
+<div class="legend"><span><i class="dot" style="background:var(--key)"></i>Shared path</span><span><i class="dot" style="background:var(--warn)"></i><span id="legend"></span></span><span>Drag or use arrow keys. The 3D positions illustrate contacts only.</span></div>
+<section id="experiment" class="two">
+<article><h3 id="heading"></h3>
+<div class="group"><select id="kind" aria-label="Instrument"><option value="unique">Exactly one · 7 calls</option><option value="majority">Majority · 8 calls</option><option value="count">Full count · 5 calls</option><option value="interval">Positive joins only · 7 counts</option></select></div>
+<div class="sub" id="help"></div>
+<div id="steps" class="group"></div>
+<div id="now"></div>
+<div class="group"><button class="primary" id="next">Reveal next</button><button id="finish">Reveal all</button><button id="undo">Back</button></div>
+<p class="sub">The reference trial is the cube. Selecting a numbered test previews it. Only revealed answers narrow the population.</p>
+<div id="matrix"></div><div id="mnote" class="sub"></div>
+</article>
+<article><h3>What still fits?</h3>
+<div class="cols" aria-live="polite"><div class="pair"><div class="stat" id="n"></div><small>pinned classes</small></div><div class="pair"><div class="stat" id="s"></div><small>named site sets</small></div></div>
+<div class="call" id="status"></div>
+<p class="sub" id="boundary"></p>
+<table><thead><tr><th>Test</th><th>Cube</th><th>Rival</th><th>Classes left</th></tr></thead><tbody id="history"></tbody></table>
+<p class="sub" id="empty">No answers disclosed yet.</p></article>
+</section>
+<section id="reader" class="two" hidden>
+<article><h3>One turn, two experiments</h3>
+<p class="sub">The alternating sum of sites 32, 1 and 64 is 97. Blueprint delivers this actor as tag 16. The tag address and the Ellis site numbered 16 have distinct meanings.</p>
+<div id="roles" class="group"><button data-role="0">Original</button><button data-role="1">Fixed</button><button data-role="2">Transported</button></div>
+<div id="triangle"></div><div id="roleStatus" class="call"></div>
+</article>
+<article><h3>Does the mass ambiguity survive?</h3>
+<p class="sub">Assume the same positive masses on the three original names, with grouping available across settings. Use only opposite-role pairs. The area divided by π is 4pq / (p + q).</p>
+<table><thead><tr><th>Pair</th><th>Equal thirds</th><th>¼, ¼, ½</th></tr></thead><tbody id="areas"></tbody></table>
+<div class="call" id="gauge"></div><hr>
+<p class="sub">The third edge solves the three reciprocal masses before normalization. The profiles and all readings are identical in every displayed geometry. The triangle is an experiment on values. Its three members need not be sites.</p></article>
+</section>
+<footer>Offline experiment · Entries are verified finite contact data. The view exposes hidden details for audit. Its coordinates, labels and drawn links are unavailable to the detector.</footer>
+</main><script>
+"use strict";
+const B=/*DATA*/null, $=s=>document.getElementById(s), set=(k,v)=>$(k).textContent=v, put=(k,v)=>$(k).innerHTML=v;
+const seq=n=>Array.from({length:n},(_,i)=>i),titles=['Cube','Ten-link rival','Twelve-link rival','Planar ladder','Branched row'],fmt=n=>n.toLocaleString('en-US');
+const pc=x=>{let r=0;while(x){r+=x&1;x>>=1}return r},count=(c,j)=>c.reduce((s,u)=>s+(pc(j&u)%2),0);
+const kind=()=>$('kind').value, panel=()=>tab==='gate'?B.mixed:B.panels[kind()], val=(a,k)=>k==='unique'?+(a===1):k==='majority'?+(a>=2):a;
+let tab='query',idx=0,order=[],yaw,pitch,role=0,drag;
+const pin=[32,2,1,4,64],sens=h=>[...pin,'r'].filter((_,i)=>h>>i&1).join(' ⊕ ');
+function home(){yaw=-.53;pitch=.37;worlds()}
+function proj(points){
+ let c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+ return points.map(([x,y,z])=>{let u=c*x+s*z,v=c*z-s*x,k=a*y-b*v,d=b*y+a*v;let scale=63/(1-.045*d);return [220+u*scale,148+k*scale,d,scale/63]})
+}
+function points(j){
+ if(j<3)return [5,1,0,2,6,3,7,4].map(i=>[(i&1)?1:-1,(i&2)?-1:1,(i&4)?-1:1]);
+ if(j===3)return [1,0,2,4,5,3,6,7].map(i=>[((i>>1)-1.5)*1.1,(i%2)*1.7-.85,0]);
+ return seq(8).map(i=>i===7?[-.87,-1.35,0]:[(i-3)*.87,.35,0])
+}
+function draw(j,id){
+ let [f,E,c,mix,dep]=B.faces[j], pos=proj(points(j)), pieces=[],on=[],bad=[],src=[],dst=[],text='',high=false;
+ if(tab==='query'){
+   let a=panel()[idx],w=count(c,a);on=seq(3).filter(i=>pc(c[i]&a)%2).map(i=>i+5);
+   text='Outside hits '+w+' / 3   ·   Answer '+val(w,kind());high=val(w,kind())!==reply(0,idx);
+ } else if(tab==='gate'){
+   [src,dst,bad]=dep[idx];on=src;high=!mix[idx];text=mix[idx]?'One-hop dependency confirmed':bad.length+' forbidden '+(bad.length===1?'dependency':'dependencies');
+ } else {
+   on=seq(3).filter(i=>pc(c[i]&21)%2).map(i=>i+5);
+   text='Site inputs seen by the radical   ·   '+on.map(i=>f[i]).join(', ');
+ }
+ function add(a,b,color,w,dash=''){
+   const p=pos[a],q=pos[b];
+   pieces.push([(p[2]+q[2])*.5,'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="var(--'+color+')" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'])
+ }
+ for(let [a,b] of E)add(a,b,b<5?'key':'dim',b<5?4:2.1);
+ for(let [a,b] of bad)add(a,b,'warn',3,'6 4');
+ const nodes=pos.map(([x,y,d,k],i)=>{
+  let color=on.includes(i)?'warn':i<5?'key':'dim',fill=on.includes(i)?'peach':i<5?'tint':'paper';
+  return [d,'<g transform="translate('+x+' '+y+') scale('+k+')">'+(dst.includes(i)?'<circle r="24" fill="none" stroke="var(--key)" stroke-width="2"/>':'')+'<circle r="19" stroke-width="'+(on.includes(i)?3:1.8)+'" fill="var(--'+fill+')" stroke="var(--'+color+')"/><text y=".8">'+f[i]+'</text></g>']
+ });
+ put('svg'+id,[...pieces.sort((a,b)=>a[0]-b[0]),...nodes.sort((a,b)=>a[0]-b[0])].map(x=>x[1]).join(''));
+ set('reply'+id,text);$('reply'+id).className='call'+(high?' warm':'');set('edges'+id,E.length+' links');
+}
+function worlds(){draw(0,0);draw(+$('other').value,1);set('rival',titles[+$('other').value])}
+for(const node of document.querySelectorAll('.world svg')){
+ node.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];node.setPointerCapture(e.pointerId)};
+ node.onpointermove=e=>{if(!drag)return;yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=drag[3]-.011*(e.clientY-drag[1]);worlds()};
+ node.onlostpointercapture=node.onpointerup=node.onpointercancel=()=>drag=null;
+ node.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=e.key==='ArrowRight'?.16:e.key==='ArrowLeft'?-.16:0;pitch+=e.key==='ArrowUp'?.16:e.key==='ArrowDown'?-.16:0;worlds()};
+}
+$('turnL').onclick=()=>{yaw-=.27;worlds()};$('turnR').onclick=()=>{yaw+=.27;worlds()};$('home').onclick=home;
+function reply(j,i){let f=B.faces[j];return tab==='gate'?f[3][i]:val(count(f[2],panel()[i]),kind())}
+function matrix(){
+ let [f,E,c,m,dep]=B.faces[+$('other').value], [src,dst,bad]=dep[idx];
+ let t='<span>↓</span>'+f.map(x=>'<span>'+x+'</span>').join('');
+ for(let [b,v] of f.entries()){
+  t+='<span>'+v+'</span>';
+  for(let a of seq(8)){
+   let on=src.includes(a)&&dst.includes(b),red=bad.some(([u,w])=>a===u&&b===w);
+   t+='<span style="'+(on?'background:var(--'+(red?'peach':'tint')+');color:var(--'+(red?'warn':'key')+')':'')+'">'+(on?(red?'×':'1'):'·')+'</span>'
+  }
+ }
+ put('matrix',t);set('mnote','Rival update term. Columns are inputs. Rows are outputs. A cross marks a dependency beyond one hop.');
+}
+function run(){
+ const g=tab==='gate',p=panel(),r=+$('other').value;
+ $('reader').hidden=tab!=='reader';$('experiment').hidden=tab==='reader';$('kind').hidden=g;
+ for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab);
+ set('legend',g?'Active inputs · dashed edges violate locality':'Responding outside ports');
+ worlds();if(tab==='reader'){roles();return}
+ set('heading',g?'What counts as one hop?':'Choose an instrument');
+ set('help',g?'Allow one fixed reader r to control updates. A yes means no input affects a nonneighbor. Each gate has one target, except the radical turn.':'No outside addresses are disclosed. Each action tests the same three elementary exterior ports and returns a symmetric answer.');
+ put('steps',p.map((_,i)=>'<button aria-pressed="'+(idx===i)+'" class="'+(order.includes(i)?'done':'')+'" data-i="'+i+'">'+(i+1)+'</button>').join(''));
+ for(const b of document.querySelectorAll('[data-i]'))b.onclick=()=>{idx=+b.dataset.i;run()};
+ const x=p[idx];set('now',g?(x[0]===5?'Radical turn about '+sens(21):'Sensor '+sens(x[1])+' → target '+pin[x[0]]):'Actor   '+sens(x));
+ let total=7632,sites=89208,log='';
+ let pool=g?B.gateRows:B.records;
+ for(let i of order){
+   let v=reply(0,i);
+   if(g){pool=pool.filter(row=>(row[1]>>i&1)===v);total=new Set(pool.map(q=>q[0])).size;sites=pool.reduce((s,q)=>s+q[2],0)}
+   else{pool=pool.filter(row=>val(count(row[2],p[i]),kind())===v);total=pool.length;sites=pool.reduce((s,q)=>s+q[1],0)}
+   log+='<tr><td>'+(i+1)+'</td><td>'+v+'</td><td>'+reply(r,i)+'</td><td>'+fmt(total)+'</td></tr>'
+ }
+ set('n',fmt(total));set('s',fmt(sites));put('history',log);$('empty').hidden=!!order.length;
+ set('status',total===1?'Cube forced. The exact site set remains ambiguous.':fmt(total)+' classes still agree with the reference.');
+ set('boundary',g?'Here the placement of the reader matters. Across all 12 cubes, eight have noncube rivals even under the entire gate and turn menu.':'One class fixes all five pins. Its different lifts occupy different profile sets in the named bank.');
+ $('next').disabled=order.includes(idx);$('finish').disabled=order.length===p.length;$('undo').disabled=!order.length;
+ $('matrix').hidden=$('mnote').hidden=!g;if(g)matrix();
+}
+function roles(){
+ const carry=role===2,extra=role===1;
+ for(let b of document.querySelectorAll('[data-role]'))b.setAttribute('aria-pressed',+b.dataset.role===role);
+ let pos=[[60,146],[300,146],[180,36]], sign=extra?[0,1,0]:[0,0,1],t='';
+ for(let [a,b] of [[0,2],[1,2],[0,1]])t+='<line x1="'+pos[a][0]+'" y1="'+pos[a][1]+'" x2="'+pos[b][0]+'" y2="'+pos[b][1]+'" stroke="var(--'+(a===0&&b===1?(extra?'warn':'line'):'key')+')" stroke-width="3" stroke-dasharray="'+(a===0&&b===1&&!extra?'5 6':'')+'"/>';
+ pos.forEach(([x,y],i)=>t+='<circle cx="'+x+'" cy="'+y+'" r="28" stroke="var(--'+(sign[i]?'warn':'key')+')" stroke-width="2" fill="var(--'+(sign[i]?'peach':'tint')+')"/><text x="'+x+'" y="'+y+'">'+[97,113,16][i]+'</text>');
+ put('triangle','<svg viewBox="0 0 360 185" style="max-height:214px;width:100%" role="img" aria-label="Available edges across settings">'+t+'</svg>');
+ set('roleStatus','Roles '+sign.join(' · ')+'   /   '+(extra?'Two settings together close a triangle.':carry?'The new reader retains the old roles.':'Two opposite-role pairs are available.'));
+ put('areas',['97 – 16','113 – 16','97 – 113'].map((x,i)=>'<tr><td>'+x+'</td><td>'+(i===2&&!extra?'—':'2/3')+'</td><td>'+(i===2?(extra?'1/2':'—'):'2/3')+'</td></tr>').join(''));
+ set('gauge',extra?'No free reciprocal shift. The third edge distinguishes these laws.':'One free reciprocal shift before normalization. The two supplied laws agree.');
+}
+for(let b of document.querySelectorAll('[data-role]'))b.onclick=()=>{role=+b.dataset.role;roles()};
+function clearPanel(){idx=0;order=[];run()}
+for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;clearPanel()};
+$('other').onchange=run;$('kind').onchange=clearPanel;
+$('next').onclick=()=>{if(!order.includes(idx))order.push(idx);idx=seq(panel().length).find(i=>!order.includes(i))??idx;run()};
+$('finish').onclick=()=>{for(let i of seq(panel().length))if(!order.includes(i))order.push(i);idx=order.at(-1);run()};
+$('undo').onclick=()=>{idx=order.pop()??0;run()};
+function reset(){tab='query';role=0;$('kind').value='unique';$('other').value='1';yaw=-.53;pitch=.37;clearPanel()}
+$('reset').onclick=reset;reset();
+</script></body></html>
