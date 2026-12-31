@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [04, amplitude in the endpoint kernel](04/README.md)** · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
+**Latest · [04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
 
 **[03, three full papers](03/README.md)** · [16-page PDF](03/Notes.pdf) · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
 

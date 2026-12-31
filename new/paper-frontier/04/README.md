@@ -1,6 +1,6 @@
 # 04 · Amplitude in the endpoint kernel
 
-[Living index](../README.md) · [Spectrum](Spectrum.md) · [Circuit transfer](Transfer.md) · [Geometry](Geometry.md) · [Interactive lab](lab.html) · [Spectrum plate](mass.svg) · [Fibre plate](fibre.svg) · [25 branch heads](upstream.txt)
+[Nine-page PDF](Notes.pdf) · [Print source](print.py) · [Living index](../README.md) · [Spectrum](Spectrum.md) · [Circuit transfer](Transfer.md) · [Geometry](Geometry.md) · [Interactive lab](lab.html) · [Spectrum plate](mass.svg) · [Fibre plate](fibre.svg) · [25 branch heads](upstream.txt)
 
 31 December 2026. Follow-up to [X3](../03/Cells.md). The sharp amplitude is $1.604301090316496\sqrt N$ for the loss of endpoint-only correlation and the change of the optimal low-degree approximation. It also controls a class of circuit sums conditional on Xu. **Sharp hardness for unrestricted circuits is unresolved.**
 
@@ -34,6 +34,8 @@ cd 04
 python3 -I check.py | diff -u checks.log -
 lean -DwarningAsError=true Fibre.lean | diff -u lean.log -
 python3 -I plates.py
+# Optional with Inkscape, XeLaTeX, Pandoc and Liberation fonts
+python3 -I print.py /tmp/Frontier04.pdf
 git diff --exit-code -- mass.svg fibre.svg
 ~~~
 
