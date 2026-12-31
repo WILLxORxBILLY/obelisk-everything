@@ -1,13 +1,13 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`fb5bac9b…`). It was written at Billy's "Force the way in", in answer to the Ellis session's question "Shall I force that?" (as that session reports). Sections 1, 2, 4 and 5 are about the register's own acts on a chosen net; section 3 belongs to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_46.pl` (SHORT, to `d7c68d80…`), `fix_price_15.pl` (PRICE, to `0a0c78dc…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`147a2103…`), after `checks/ellis/computed/fix_way.pl` (read first) was run here on `fb5bac9b…`; the result matches. It was written at Billy's "Force the way in", in answer to the Ellis session's question "Shall I force that?" (as that session reports). Sections 1, 2, 4 and 5 are about the register's own acts on a chosen net; section 3 belongs to the added formulation, as it says at its head. Fixes that came with it were run here: `fix_short_46.pl` (SHORT, to `d7c68d80…`), `fix_price_15.pl` (PRICE, to `0a0c78dc…`); each result matches.
 - Lean: `checks/EllisWay.lean` (the report's `Way.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`03d88a34…`) and compiles (exit 0, no `sorry`, 10 theorems, standard axioms only). `one_alone` takes the premise `only` (in L, the near part with s, only 0 and s are silent to all far places) as given; `near.lean` checks it for one net, as below.
 - `.obl`: `checks/ellis/obl/sixtysecond/` holds `R1_pair_goes_in.obl`, `R2_one_alone.obl`, `R3_halved.obl` and their generator `gen_way.sh` (the report's `gen.sh`), which (read first, text only) writes them byte for byte. `obelisk-lang run` decides all 10, 3 and 4 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). They ran on the stand-in core.
 - Programs: the report's `near.lean`, `grow.lean` and `blocks.lean` are saved as `checks/ellis/computed/near_2.lean`, `grow_2.lean` and `blocks_2.lean`, because those names were taken by earlier runs. Read first, compiled here with `leanc -O3`, they give the report's numbers: 0 of 255, 0 of 63, 0 of 255 sums of near places hidden from far places (rings of 6, 4, 6); the table of section 3 (7,501 / 7,500 / 7,500 / 7,500 places; worst shape 0.0008, 0.074, 0.010, 0.25; mean 0.094, 0.32, 0.13, 0.25; 10 of 10, 5 of 10, 2,016 of 2,016, 1,835 of 2,016); the table of section 4 (80, 512, 1,728, 245 places, each 4,032 of 4,032, marks odd 64 of 64, each block made one place after the other).
-- Note from the framework session: `near.lean` checks the sums of near places only. That is enough for `only` when s itself is silent to all far places, since a sum with s is then silent just when its near part is. In section 4, "each time space has doubled in size" means doubled in each length, so eight times the room.
+- Note from the framework session (its first point, and three more on sections 3 to 5, taken in by `fix_way.pl`): `near.lean` checks the sums of near places only. That is enough for `only` when s itself is silent to all far places, since a sum with s is then silent just when its near part is. In section 4, "each time space has doubled in size" means doubled in each length, so eight times the room.
 
 # How does a new place go in where there are three directions?
 
-Agent-written, Dec 31, 2026. Sixty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+Agent-written, Dec 31, 2026. Sixty-second run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed. Made clearer the same day, after a review: the answer and sections 1, 3, 4 and 5.
 
 The question left by `CHOICE.md`: in a row a new place goes in by one act. In space a link is shared by a ring of cells, and all of them must make way. How does that go?
 
@@ -20,7 +20,7 @@ Sections 1, 2, 4 and 5 are about the register's own acts, on a net that was chos
 ## The answer
 
 1. **One alone cannot go in.** The end that it pushes away lets go of the whole ring. [Lean: `one_alone`; .obl: R2]
-2. **A linked pair can, by two acts,** whatever the ring is. So it works in any number of directions. [Lean: `pair_goes_in`, `no_change`; .obl: R1] But if only pairs go in, the cells get thinner and thinner. [Program]
+2. **A linked pair can, by two acts,** whatever the ring is. So it works in any number of directions. [Lean: `pair_goes_in`, `no_change`; .obl: R1] But if a pair cuts its link into three equal parts, and only pairs go in, the cells get thinner and thinner. [Program]
 3. **A whole sheet can too, by one act for each place.** And so can all of space at once: each place becomes a block of eight, by seven acts, and every link is halved. Then the cells keep their shape. [Program; .obl: R3; the counts are Lean]
 4. **An old place is a region of new ones,** and regions read just as places do. [Lean: `regions`] So growing space gets no new kind of thing. The same things are seen finer.
 
@@ -32,7 +32,9 @@ Let b and c be linked, and let r be any place of the ring round that link: next 
 
 Could it be done in another way? Say that only the two ends, the ring and s take part, and that all far places read what they read before. **Then no way is left.** If the link b - c is to go, and those to the ring are to stay, the new place is not next to the ring. [Lean: `one_alone`]
 
-That proof asks that far places see every sum of near places. The program looked at the plain net of cubes cut into cells, at all three kinds of links. None of the 255, 63 and 255 sums is hidden from far places. [Program: `near.lean`]
+That proof asks that far places see every sum of near places. The program looked at the plain net of cubes cut into cells, at all three kinds of links. None of the 255, 63 and 255 sums is hidden from far places. [Program: `near.lean`] The spare item s is itself silent to all far places. So a sum with s in it is hidden only if its near part is, and that leaves s alone. That is what the proof asks.
+
+It also asks that the ring, and not only c, reads far places as before. That is a strong demand, and section 4 breaks it.
 
 ## 2. A linked pair
 
@@ -56,13 +58,15 @@ The program let space grow by pairs: always the longest link is cut in three. It
 | Box of 64 | by pairs | 7,500 | 0.010 | 0.13 | **2,016 of 2,016** |
 | Box of 64 | one alone | 7,500 | 0.25 | 0.25 | 1,835 of 2,016 |
 
-- **The register asks for pairs, and good cells ask for halves.** With pairs alone the worst cell gets thinner all the time.
+- **Two claims, to be kept apart.** That the register asks for pairs comes from sections 1 and 2, and has no lengths in it. That pairs make thin cells comes from the thirds, and those are my choice. The register gives only the row b - z - x - c', and not how long its links are.
 - The last column shows section 1 at work: with one alone the old net is no longer there among the new things in the same way.
 - Here the new cells were taken as flat pieces of the old. By the law of the store the lengths would then move. If that would mend the thin cells is not shown.
 
 ## 4. Many together
 
-What one alone cannot do, many can do together. Let each old place become a block of new ones, and let the new net be the same plain net, only finer. For which blocks do the blocks read as the old places did?
+What one alone cannot do, many can do together. That is no clash with section 1. Here too each place goes in by itself. But all old places act, the far ones too, so the premise of section 1 does not hold.
+
+Let each old place become a block of new ones, and let the new net be the same plain net, only finer. For which blocks do the blocks read as the old places did?
 
 Count the links from block to block, axis by axis. Side by side, with m places along the axis, there are 2m - 1 ways. One after the other there is just one way. [Lean: `axis_same`, `axis_next`] All these are odd, and so is their product. [Lean: `blocks_odd`] **So blocks of every size read right.** The program checked all pairs: [Program: `blocks.lean`]
 
@@ -88,7 +92,7 @@ An old place is the sum of the new places in its region. In section 2: c = c' + 
 - **61:** which things are places is a choice, and the lengths make it.
 - **62:** when space grows, the lengths go over from a coarse choice to a finer one. The register makes both, and all between.
 
-What it costs is as before: a spare item in the start for each place that space will ever have, with the right links.
+What it costs is as before: a spare item in the start for each place that space will ever have, with the right links. **That is a large number.** Each halving takes seven spare items for each place. After k halvings the start needs 8 to the power k items for each first place. If the first links were as long as the least length that is spoken of (Planck's), and the space that we see began as one place, there were about 205 halvings, and the start needs about 10 to the power 185 items. [By hand]
 
 ## 6. Beside Ellis and others
 
