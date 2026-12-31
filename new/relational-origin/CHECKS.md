@@ -198,3 +198,12 @@ python3 direction/verify.py
 ```
 
 [Lean output](evidence/orbit-lean.txt) records the three support cardinalities for arbitrary separated rows. [Native](evidence/orbit-native.txt) checks the first component of the turn against the predicted next position on all 225 ordered inputs by four separating comparisons. The second component is the old first by definition. Each of the four accepted judgments fails alone when reversed. [Independent replay](evidence/pair-tests.txt) includes all positive first-hit swaps at two loadings, distinguished silent swaps with the link suppressed, 6,750 ordered triples for the braid, 5,460 three-slot growth tests, and the six last modular collisions.
+
+## Report 17
+
+```sh
+lean direction/Arrow.lean
+python3 direction/depth.py
+```
+
+[Lean output](evidence/arrow-lean.txt) covers the abstract disjointness and reversal conditions and the obstruction from two distinguishable first letters on returning loops. [Exact output](evidence/depth.txt) checks Gaussian and quotient-ring collisions, all shorter fixed-start histories at the indicated cutoffs, the rank-four product control, all 37,448 nonempty paths from 1 through length five for its integer component, and the polynomial differences in section 3. Finite checks supplement the proofs. They do not prove claims at arbitrary horizons.

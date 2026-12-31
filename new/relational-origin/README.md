@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[17 · Direction, precision and a six-call counterexample](REPORT-17.md)
+
 [16 · Why 0, 2 and 3?](REPORT-16.md)
 
 [15 · What arithmetic and direction does a crossing force?](REPORT-15.md)
