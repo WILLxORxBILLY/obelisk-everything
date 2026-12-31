@@ -12,6 +12,7 @@ with TemporaryDirectory() as td:
     lean = ['lean','-j2','-DwarningAsError=true']
     sp.run(lean + ['-o',td+'/Lower.olean','Lower.lean'],check=True)
     sp.run(lean + ['Lift.lean'],check=True)
+    sp.run(lean + ["Three.lean"],check=True)
     sp.run(['python3','-B','Dump.py',td],check=True)
     sp.run(lean + ['--run','Audit.lean','../peer/native/Joint.obl',td],check=True)
 PY

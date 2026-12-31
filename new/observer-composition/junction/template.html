@@ -32,7 +32,7 @@ function show(title,dek,name,val,math,panels,note,ref){
 }
 const hit=(a,b)=>range(3).reduce((h,i)=>h^((a>>(2*i)&1)&(b>>(2*i+1)&1))^((a>>(2*i+1)&1)&(b>>(2*i)&1)),0)
 const turn=(a,b)=>hit(a,b)?a^b:b
-const edge=unpack(D.edge),point=unpack(D.point)
+const edge=unpack(D.edge),point=unpack(D.point),three=unpack(D.three)
 function unpack(str){
  let z=atob(str),b=new DataView(new ArrayBuffer(z.length))
  for(let i=0;i<z.length;i++)b.setUint8(i,z.charCodeAt(i))
@@ -40,6 +40,8 @@ function unpack(str){
 }
 const TT=range(16).map(a=>range(16).map(b=>turn(a,b)))
 const rev=D.words.map(x=>Array.from(x).reverse().join(''))
+const back=Object.fromEntries(Object.entries(D.letters).map(([k,w])=>[k,[...w].reverse().join('')]))
+function word(work,i,r,p,q){return work===three?(r<0?back:D.letters)[D.kind[i]]:(r<0?rev:D.words)[p?(q?2:1):0]}
 let seen=null
 function actual(work,slots,code,a,d){
  const N=work.byteLength/8,S=new Uint8Array(slots).fill(1)
@@ -48,7 +50,7 @@ function actual(work,slots,code,a,d){
  let count=0,from=new Uint32Array(N),values=new Uint8Array(N),xv=new Uint8Array(N),yv=new Uint8Array(N)
  for(let i=0;i<N;i++){
    let r=work.getInt32(i*8,true),t=r<0?~r:r,x=work.getUint16(i*8+4,true),y=work.getUint16(i*8+6,true),
-   z=S[t],p=S[x]||0,q=S[y]||0,w=(r<0?rev:D.words)[p?(q?2:1):0]
+   z=S[t],p=S[x]||0,q=S[y]||0,w=word(work,i,r,p,q)
    from[i]=count;values[i]=z;xv[i]=p;yv[i]=q
    for(let j=0;j<w.length;j++){const h=w.charCodeAt(j);z=TT[h==120?p:h==121?q:h-48][z]}
    if(z!==1&&z!==2)throw Error('outside rails')
@@ -62,9 +64,9 @@ function actual(work,slots,code,a,d){
 }
 let q=BigInt(D.paths[0][2]),qo=65807n
 function sample(){
- const p=s.machine,code=p?qo:q
- const key=[p,code,s.cmd].join('/')
- if(!seen||key!==seen.key)seen={key,...actual(p?point:edge,p?79:45653,code,s.cmd,p?57:56)}
+ const p=s.machine===1,code=p?qo:q
+ const key=[s.machine,code,s.cmd].join('/')
+ if(!seen||key!==seen.key)seen={key,...actual(p?point:s.machine===2?three:edge,p?79:45653,code,s.cmd,p?57:56)}
  return seen
 }
 function swapCase(){
@@ -77,8 +79,8 @@ function controls(which){
 }
 function request(){
  sel('cmd','Input label',range(64).map(a=>a?'Push '+a:'Pop'))
- go('issue','Apply',()=>{const z=sample();if(s.machine)qo=z.out;else q=z.out})
- go('rewind','Apply and reverse',()=>{let z=sample();if(s.machine)qo=z.out;else q=z.out;s.cmd=z.ret;let b=sample();if(b.out!==z.code||b.ret!==z.a)throw Error('inverse');if(s.machine)qo=b.out;else q=b.out;s.cmd=b.ret;s.round=true})
+ go('issue','Apply',()=>{const z=sample();if(s.machine===1)qo=z.out;else q=z.out})
+ go('rewind','Apply and reverse',()=>{let z=sample();if(s.machine===1)qo=z.out;else q=z.out;s.cmd=z.ret;let b=sample();if(b.out!==z.code||b.ret!==z.a)throw Error('inverse');if(s.machine===1)qo=b.out;else q=b.out;s.cmd=b.ret;s.round=true})
 }
 function intro(){
  controls(false);sel('tab','Required output',['Undo one actor','Outer line only','Return both children'])
@@ -123,11 +125,11 @@ function packet(){
  s.round?'The live exchange and its inverse recovered the starting code and request.':'Preset length chooses an input for inspection. It is never connected to the running program. Apply stores the previewed result and keeps the request selector in place.','27 §3   /   28 §§1–3   /   machine/native.json')
 }
 function micro(){
- sel('machine','Register',['56 · word','57 · actual point']);controls(false);request()
+ sel('machine','Register',['56 · four profiles','57 · actual point','56 · three profiles']);controls(false);request()
  const z=sample();s.at=Math.min(s.at,z.N-1)
  c+='<label>Block (1–'+z.N+')<input type="number" min="1" max="'+z.N+'" id="at" value="'+(s.at+1)+'"></label>'
  go('prev','−1',()=>s.at=Math.max(0,s.at-1));go('next','+1',()=>s.at=Math.min(z.N-1,s.at+1))
- let i=s.at,r=z.work.getInt32(i*8,true),t=r<0?~r:r,x=z.xv[i],y=z.yv[i],w=(r<0?rev:D.words)[x?(y?2:1):0],p=z.values[i]
+ let i=s.at,r=z.work.getInt32(i*8,true),t=r<0?~r:r,x=z.xv[i],y=z.yv[i],w=word(z.work,i,r,x,y),p=z.values[i]
  let inputs=range(2).map(j=>[x,y][j]?'slot '+z.work.getUint16(i*8+4+2*j,true)+' = '+[x,y][j]:'unused')
  ;['letter','actor','hit','result'].forEach((lab,k)=>txt(14,40+48*k,lab))
  range(w.length).forEach(l=>{
@@ -135,15 +137,15 @@ function micro(){
    ;[w[l],a,h,p].forEach((v,k)=>chip(109+l*41,16+k*48,38,v,k===3?(p>2?amber:white):k===2&&h?mint:dim))
  })
  if(w.length<23)txt(779,112,'one recipient','hi')
- const shadow=s.machine?'Point '+(qo&63n)+' → '+(z.out&63n):'Label '+s.cmd+' → '+z.ret
+ const shadow=s.machine===1?'Point '+(qo&63n)+' → '+(z.out&63n):'Label '+s.cmd+' → '+z.ret
  show('Inside a reversible call','Select any block to see every issued letter. A hit is mint. Orange shows a temporary value outside the two storage rails. Switch to the pointed machine to access the actual target.',
  'block '+fmt(i+1)+'    /    slot '+t+'    /    '+(r<0?'reverse':'forward'),'turns '+fmt(z.from[i]+1)+' – '+fmt(z.from[i]+w.length),
  'x   '+inputs[0]+'     ·     y   '+inputs[1]+'     ·     recipient   '+z.values[i]+' → '+p,
  [[shadow,'Input '+fmt(z.code)+'. Status '+z.status+'. Output '+fmt(z.out)+'.'],
  [r<0?'Undo word':'Forward word','Every x and y uses the same actual source slot throughout this block.'],
- [s.machine?'79 slots':'45,653 slots','All nonterminal work slots return to profile 1. The active slot can take four different values across inputs.'],
- [fmt(z.count)+' turns',(s.machine?'Direct digit stack':'Two oracle calls')+' with the same fixed actors 3, 5, 8. Transfer to external ports costs extra.']],
- s.round?'Inverse checked. The inspection code and caller label were restored.':'The browser executes the exported instruction stream locally. The block selector is an inspection aid outside the program.','28 §§2,5   /   machine/lower.py   /   machine/physical.py')
+ [s.machine===1?'79 slots':'45,653 slots',s.machine===2?'Three values suffice on prepared inputs. All work returns to profile 1.':'All nonterminal work slots return to profile 1. The active slot can take four different values across inputs.'],
+ [fmt(z.count)+' turns',(s.machine===1?'Direct digit stack':'Two oracle calls')+' with the same fixed actors 3, 5, 8. Transfer to external ports costs extra.']],
+ s.round?'Inverse checked. The inspection code and caller label were restored.':'The browser executes the exported instruction stream locally. The block selector is an inspection aid outside the program.','28–29   /   machine/lower.py   /   machine/three.py')
 }
 function geometry(){
  sel('k','Permitted pops',range(11));go('shallower','−1',()=>s.k=Math.max(0,s.k-1));go('deeper','+1',()=>s.k=Math.min(10,s.k+1))
@@ -162,24 +164,24 @@ function geometry(){
  'For equal weights on just the two junctions the oriented difference vanishes. The symmetric crossing moves from zero to 3888/2401. A supplied population and measurement precision matter.','27 §4   /   geometry/data.json   /   Geometry.lean')
 }
 function cost(){
- let rows=[D.ledger.edge,D.space,D.physical,D.tree.exchange,D.ledger.taps]
- sel('budget','Schedule',['56 · direct','56 · intervals','57 · pointed','69 · join','808 · all taps'])
+ let rows=[D.ledger.edge,D.space,D.physical,D.tree.exchange,D.ledger.taps,D.threeLedger]
+ sel('budget','Schedule',['56 · direct','56 · intervals','57 · pointed','69 · join','808 · all taps','56 · three profiles'])
  sel('bound','Routing',['Addressed','Neighbor swaps'])
- const a=rows[s.budget],n=a.narrow||a.program,u=a.slots,steps=s.bound?a.adjacentTurns:n.turns
- for(let i=0;i<5;i++){
-   const w=rows[i],k=w.narrow||w.program,b=s.bound?w.adjacentTurns:k.turns,active=i===s.budget,y=31+i*40
-   txt(18,y,['56 direct','56 intervals','57 pointed','69 join','808 taps'][i],active?'hi':'')
+ const a=rows[s.budget],n=a.narrow||a.program||a,u=a.slots,steps=s.bound?a.adjacentTurns:n.turns
+ for(let i=0;i<6;i++){
+   const w=rows[i],k=w.narrow||w.program||w,b=s.bound?w.adjacentTurns:k.turns,active=i===s.budget,y=27+i*34
+   txt(18,y,['56 direct','56 intervals','57 pointed','69 join','808 taps','56 peak 3'][i],active?'hi':'')
    rect(175,y-16,287*Math.log10(w.slots)/5,19,active?amber:dim)
    txt(534,y,fmt(w.slots),active?'hi':'','end')
    rect(563,y-16,295*Math.log10(b)/11,19,active?mint:dim)
    txt(1055,y,fmt(b),active?'hi':'','end')
  }
- show('The storage minimum leaves a routing bill','The left series shows profile slots and the right series shows scheduled turns. Both scales are logarithmic. Each row prices a separate program with four-value recipient blocks.',
+ show('The storage minimum leaves a routing bill','The left series shows profile slots and the right series shows scheduled turns. Both scales are logarithmic. The last row uses prepared slots to reduce peak from four profiles to three.',
  'profile slots   /   issued turns',s.bound?'line with local constants':'addressed actor bank',
  '4 × '+fmt(u)+' = '+fmt(4*u)+' profile coordinates     ·     '+fmt(steps)+' turns',
  [[fmt(u)+' slots','Includes all mutable slots for this schedule. Three fixed actors and the issuer are separate.'],
- [fmt(n.byArity[2])+' products','Each AND-controlled addition in the base program uses 23 turns. One controlled addition uses 14.'],
- [fmt(n.letters[3]+n.letters[4]),'Live source uses in the base program. Movement of an outside operand or disposal of a receipt is extra.'],
+ s.budget===5?[fmt(n.byWord.A)+' products','Each product into a clean slot takes 13 turns. The first source gate temporarily supplies a clean slot.']:[fmt(n.byArity[2])+' products','Each AND-controlled addition in the base program uses 23 turns. One controlled addition uses 14.'],
+ [fmt(s.budget===5?n.letters.x+n.letters.y:n.letters[3]+n.letters[4]),'Live source uses in the base program. Movement of an outside operand or disposal of a receipt is extra.'],
  [s.bound?'Local access':'Direct access',s.bound?'Restore all operand routes after each block. This is a computed count for a specific layout.':'The issued program needs a route for every source and target, even for a miss.']],
  'The 3,700-slot gate workspace is optimal for the stated interval rule only. The 57-bit program has a different contract and a different construction.','28 §§3–6   /   machine/ledger.json   /   machine/space.json')
 }

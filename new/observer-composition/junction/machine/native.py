@@ -7,13 +7,13 @@ HEADER="""model Rails {
 }
 p2 = turn(p3,p1)
 """
-def source(w,reg,check=True):
+def source(w,reg,check=True,spell=letters):
     names=['p'+str(x) for x in reg]
     out=[HEADER];i=0;touched=set()
     for op in w:
         t=target(op[0]);touched.add(t)
         q=names[t]
-        for k in letters(op):
+        for k in spell(op):
             a=names[op[1]] if k=='x' else names[op[2]] if k=='y' else 'p'+k
             i+=1
             out.append(f'z{i} = turn({a},{q})\n')

@@ -1,5 +1,7 @@
 # 27 · The actual junction and the register
 
+[29 · The limiting alphabet is three on actual initialized calls](REPORT-29.md)
+
 [28 · Native execution and costs](REPORT-28.md) · [Geometry](junction/geometry/GEOMETRY.md) · [Literal line codec](junction/literal/LITERAL.md) · [Ten profiles](junction/ten/TEN.md) · [Lean](junction/proof/PROOF.md)
 
 **The register can be derived from the permitted uses. Its interface cannot.** Here is one example where the joint obligations, an exact geometric count, a minimum binary address and a fixed reversible turn program meet. Changing the demand from one word to one actual trajectory costs exactly one more persistent bit. Requiring the actual children of an anonymous binary operation changes the problem again.

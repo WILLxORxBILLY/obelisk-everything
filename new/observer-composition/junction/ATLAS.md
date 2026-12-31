@@ -1,4 +1,4 @@
-# One junction through native execution · Reports 27–28
+# One junction through native execution · Reports 27–29
 
 [Interactive laboratory](index.html) · [Five plates](evidence/plates.pdf) · [Theorem](../REPORT-27.md) · [Executor and ledger](../REPORT-28.md) · [Replay](verify.sh)
 
@@ -14,6 +14,7 @@ Start on the two paths from 10 to 15. Switch the demand from outer ends to a pop
 | 56 chronological bits, six command bits | Independent requests, public refusal, one history per effective word through ten calls | [Blueprint 09](../collapse/peer/scan/PROOF.md), [27 §3](../REPORT-27.md). Message bits are exchanged. Unknown actual points require a different register. |
 | Raw all-tap equality | Ordered source, separated recipient, binary inputs and restored blanks | [Actual Joint.obl](peer/native/Joint.obl), [compositional Lean proof](proof/Lower.lean), [independent audit](proof/Audit.lean), [proof guide](proof/PROOF.md). No prior semantic validity of the address algorithm needed here. |
 | Destructive service on one code | Validity and inverse laws on the contract, returned actor, accessed controls, prepared work and issued turns | [Lift.lean](proof/Lift.lean), [28 §§1–3](../REPORT-28.md), [turn ledger](machine/ledger.json), [historical file hashes](machine/native.json), [workspace optimum in a restricted order](machine/space.json). |
+| Exactly three simultaneous values on legal seven-byte calls | Separately loaded requests, prepared slots, a common issued sequence | [29](../REPORT-29.md), [Lean](proof/Three.lean), [controls](machine/Three.obl), [ledger](machine/three.json), [second complete run](machine/second.json). Four actual calls exclude two. The new compilation reuses the first gate during transfer. |
 | 57 bits for all actual chronological paths | One unreported start among 63, no external length, actual reverse hits | [Pointed.lean](machine/Pointed.lean), [scheduled machine](machine/physical.py), [evidence](machine/physical.json). On promised inputs only. |
 | 68 or 69 bits at an anonymous parent | Literal noncollapse at every node or unrestricted grouping, recursive split, one known mode | [68-bit arithmetic codec](literal/LITERAL.md), [69-bit guarded turn join](machine/tree.py), [ledger](machine/tree.json). The latter consumes both actual children and restores them on reversal. Different domains. |
 | Ten generated meanings, six from fixed actors alone | Path comparison matrix and hit closure | [Ten-point proof](ten/TEN.md), [independent Lean](ten/Ten.lean), [rejected port coercion](ten/NoPort.obl), [Claude text](peer/Contracts.md). Raw six-coordinate actuation requires a further interface. |
@@ -34,7 +35,7 @@ python3 -B machine/native.py emit edge 69353063684157 0 1 > /tmp/junction-pop.ob
 
 Both commands take a mode, unsigned little-endian address as an integer, actor and undo bit. Mode `edge` derives undo from a zero actor and checks the supplied undo bit. Modes `raw` and `taps` admit all 63-bit inputs. The streaming result packs the address in the low 56 bits, followed by actor, explicit undo if raw, then status. In tap mode the original 63 bits precede the 808 destinations. Remaining high bits must be zero on a clean run. The one-file form can take substantial interpreter memory. Each chunk is generated at a whole-gate cut, checked against the file hash and read back with four probes per touched slot. No decision on which gate to issue depends on this readback.
 
-[Proof run](evidence/replay.log) · [Browser checks](evidence/visual.log) · [Combined replay](verify.sh) · [Build export](package.sh). For development only, `FULL=0` omits the repeated multi-million-turn evaluator run and still checks its saved intermediate images. Default replay includes it.
+[Proof run](evidence/replay.log) · [Browser checks](evidence/visual.log) · [Combined replay](verify.sh) · [Build export](package.sh). For development only, `FULL=0` omits both repeated multi-million-turn evaluator runs and still checks their saved intermediate images. Default replay includes both. To regenerate the opposite three-profile pop alone run `python3 -B machine/three.py native` then `python3 -B machine/three.py check`.
 
 ## Sources and synchronization
 

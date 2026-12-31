@@ -64,7 +64,7 @@ exec bash new/observer-composition/junction/offline.sh
 RUN
 chmod +x "$root/REPLAY.sh"
 cat >"$root/README.txt" <<'README'
-One junction through native execution | Obelisk, Reports 27–28
+One junction through native execution | Obelisk, Reports 27–29
 From new/observer-composition open junction/ATLAS.md, REPORT-27.md or junction/index.html.
 The five static plates are in new/observer-composition/junction/evidence/plates.pdf.
 
@@ -77,7 +77,7 @@ Keep the output path printed at the start for the rebuilt results.
 The archive includes pinned Rust sources and locked dependencies, including
 the repository replacement core. No historical v8 implementation is assumed.
 See SOURCE.txt, peer-texts/ and new/observer-composition/junction/pins.tsv.
-The replay covers Reports 27–28 and the specified upstream components.
+The replay covers Reports 27–29 and the specified upstream components.
 The earlier reports and their saved evidence are included for context.
 Historical external links and pre-existing research archives are not mirrored.
 README

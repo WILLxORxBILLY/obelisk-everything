@@ -145,13 +145,15 @@ Run `CHECK_REFS=1 bash collapse/verify.sh` here with the absolute historical eva
 * 140 native judgments across 16 files, each reversed alone and rejected at exactly its own index. The emitted circuits are independently evaluated on all relevant rows. The native evaluator also runs the 32- and 38-turn cycle variants, both packet schedules and their reverse on the selected edge. Full packet tests at all 512 starts use independent binary-coordinate simulation. The shorter program additionally runs in the offline browser.
 * The exhaustive compiler tests include 40,320 permutations on three bits, 208 partial injections on two bits, all 256 primitive profile pairs and all 1,022 monomial input cases through eight controls for the original templates. The four-value induction is checked separately in both directions through degree eight. These checks do not infer infinite behavior from prefixes.
 
-## Reports 27–28 · One junction through native execution
+## Reports 27–29 · One junction through native execution
 
 [Proof and program guide](junction/ATLAS.md) · [Run checks](junction/verify.sh) · [Initial full run](junction/evidence/replay.log) · [Exporter](junction/package.sh)
 
 Run `CHECK_REFS=1 bash junction/verify.sh` here with the absolute historical evaluator in `B`, or `bash REPLAY.sh` at the root of the exported archive. The latter runs Cargo offline with vendored dependencies. Tested on Linux with Lean 4.36.0, Rust and Cargo 1.90.0, Python 3.12.14, NumPy 2.3.5, Playwright 1.62.0, Chromium 156.0.8078.79 at `/usr/bin/chromium`, pypdf 6.21.4 and GNU command line tools.
 
-* 66 mirrored files checked by hash and against Git at their pins. 153 Lean declaration dependency reports across local and pinned sources. The independent Lean parser checks the three exact macro streams and rejects their individual midpoint mutations. See [proof scope](junction/proof/PROOF.md).
-* 172 native judgments in twelve files individually reversed, plus invalid endpoint coercion rejected. Historical evaluator on 516 literal Joint inputs and the complete streamed junction pop. The replacement core is the one preserved in this repository. The host carries rail images over 41 internal cuts.
+* 66 mirrored files checked by hash and against Git at their pins. 158 Lean declaration dependency reports across local and pinned sources. The independent Lean parser checks the three exact macro streams and rejects their individual midpoint mutations. See [proof scope](junction/proof/PROOF.md).
+* 181 native judgments in thirteen files individually reversed, plus invalid endpoint coercion rejected. Historical evaluator on 516 literal Joint inputs and both complete streamed junction pops. The replacement core is the one preserved in this repository. The host carries rail images over 41 and 24 internal cuts.
 * Bit-parallel F18 simulation tests the raw and canonical schedules separately. The 57-bit trajectory additionally has eight direct native fixture calls. The 69-bit binary join uses simulation and inverse checks. The 68-bit literal restriction has an arithmetic implementation and native controls only.
 * Chromium replays both paths from the embedded schedules and exercises all eleven cuts. [Visual log](junction/evidence/visual.log). Screens and PDF may depend on browser and font versions.
+
+The initial full log covers Reports 27–28. Report 29 adds five Lean dependency checks, nine individually reversed native judgments, a second streamed evaluator run on the opposite junction and three new schedules. The full archive log includes all three reports. The Lean audit of entire instruction lists applies to the original three streams. The newer schedules use Lean-checked assignment words, written induction and literal replay.

@@ -1,5 +1,7 @@
 # 28 · From Joint.obl to live turns
 
+[29 · Sharp three-value execution on initialized calls](REPORT-29.md) improves the general toggle schedule below.
+
 [Theorem](REPORT-27.md) · [Input](junction/peer/native/Joint.obl) · [Compiler](junction/machine/lower.py) · [Lean proof guide](junction/proof/PROOF.md) · [Resource ledger](junction/machine/ledger.json)
 
 **Exact simulation is possible with explicit rail initialization, sequential access and reversible work space.** A closed seven-byte device with no other ports cannot perform the specified exchange. The proof concerns the program semantics of [two-input native turn](../../1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/engine.rs#L1341-L1353). A controller that makes a turn happen remains a supplied physical device.

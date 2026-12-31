@@ -146,3 +146,5 @@ The union of individually permissible mergers need not be permissible. [25](REPO
 ## Reports 27–28 · The missing junction
 
 The two crossing histories occupy the same outer line and have exactly the same guarded action. Put the two words through the seven-byte codec. Their first undo requests demand different actors. Use the entire pop transcript as a geometry panel and as the operational separation proof. [Report 27](REPORT-27.md) gives the joint criterion, the balanced crossing obstruction and the 56, 57, 68 and 69-bit boundaries. [Report 28](REPORT-28.md) gives a compositional compiler, a tighter restricted workspace schedule, a pointed alternative and an actual two-child reversible join. [Explore](junction/index.html) or [replay](junction/ATLAS.md).
+
+[29 · Actual peak](REPORT-29.md) exploits a paid initialization promise. A prepared assignment can take three intermediate values on the reachable inputs. An even four-row relation rules out two. The resulting program reuses an original gate slot and the other junction ran through the complete schedule.

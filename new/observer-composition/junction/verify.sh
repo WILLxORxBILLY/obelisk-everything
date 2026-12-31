@@ -8,7 +8,10 @@ if [[ "${FULL:-1}" == 1 ]]; then
     log=$(mktemp)
     python3 -B machine/native.py >"$log" 2>&1 &
     streamed=$!
-    trap 'if test -n "${streamed:-}"; then wait "$streamed" || cat "$log"; fi' EXIT
+    log3=$(mktemp)
+    python3 -B machine/three.py native >"$log3" 2>&1 &
+    second=$!
+    trap 'if test -n "${streamed:-}"; then wait "$streamed" || cat "$log"; fi; if test -n "${second:-}"; then wait "$second" || cat "$log3"; fi' EXIT
 fi
 lean --version
 python3 --version
@@ -46,12 +49,17 @@ bash ten/verify.sh
 bash geometry/verify.sh
 python3 -B machine/lower.py
 bash proof/verify.sh
+python3 -B machine/search3.py
+(cd machine;python3 -B ../../boundary/native.py Three.obl)
 python3 -B machine/physical.py
 python3 -B machine/peak.py
 python3 -B machine/tree.py
 python3 -B machine/audit.py
+python3 -B machine/three.py
 python3 -B machine/space.py
 if [[ "${FULL:-1}" == 1 ]]; then wait "$streamed";streamed="";cat "$log";fi
 python3 -B machine/receipt.py
+if [[ "${FULL:-1}" == 1 ]]; then wait "$second";second="";cat "$log3";fi
+python3 -B machine/three.py check
 python3 -B render.py
 echo 'Success. Verified the two coded request interfaces and the turn stream.'
