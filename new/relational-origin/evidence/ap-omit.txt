@@ -1,0 +1,10 @@
+1 turns on a plane {'total': 15, 'minimal': 9, 'full': 3, 'passed': 3}
+2 turns on a plane {'total': 225, 'minimal': 36, 'full': 24, 'passed': 6}
+3 turns on a plane {'total': 3375, 'allTestsButRedundant': 30}
+Countermodel ((1, 3), (3, 2)) transfer (2, 1) reciprocal True omissions [(2, 2), (0, 3)] bad [0, 1]
+Countermodel ((1, 0), (2, 3), (3, 2)) transfer (1, 3) reciprocal True omissions [(1, 2), (2, 0), (3, 3)] bad []
+Countermodel ((1, 2),) transfer (0, 2) reciprocal False omissions [(0, 0)] bad []
+Two failures for this same operator on unrestricted profiles ((1, 23), (23, 22), (8, 8), (32, 32), (64, 64), (134, 134), (146, 146), (148, 148))
+cube all 256 outputs agree | stationary 23 and 255 both banks agree | bad omissions []
+dense all 256 outputs agree | stationary 23 and 255 both banks agree | bad omissions []
+split all 256 outputs agree | stationary 23 and 255 both banks agree | bad omissions [0, 1, 2, 3, 4, 5]

@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[44 · When does a transfer force its own receipt?](REPORT-44.md)
+
 [**Which services become compulsory?**](SERVICE.md) · [Interactive trajectories](service.html) · [Replay](SERVICE.md#replay-and-scope)
 
 [43 · A fold needs a witness even when the table stays still](REPORT-43.md)

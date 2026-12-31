@@ -252,3 +252,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 [PairFold experiment](REPORT-43.md) uses a repeated [native circuit](obligation/Feedback.obl) on 23 mass tables. Separate fold and read require one distinction beyond occupied cells and mass. The [inverse](obligation/undo.py) restores all cuts from known margins. The full walk loses exactly one direction per reflection class of interior cuts and no more on repetition. [Header checks](evidence/obl-side.txt) · [Actuator tests](evidence/obl-native.txt) · [Negative judgments](evidence/obl-flips.txt).
 
 [Guide](SERVICE.md) · [Trajectories](service.html) · [Replay](obligation/replay.sh). For individually required addresses cut before each. For a demand payable at several addresses, use a common topological order of the unpaid chains. [Full menu comparison](evidence/obl-blocks.txt) and [eight visual regressions](evidence/obl-visual.txt).
+
+## 44 · An omission test for the actual two banks
+
+The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from the full transfer and all but one reciprocal omission. [Lean](aperture/Omission.lean) checks the exceptional-index argument. [Direct tests](evidence/ap-omit.txt) include the rank defect and a split circuit on the same eight-dimensional operator. [Exact census](evidence/ap-twins.txt) for the selection test.
