@@ -1,0 +1,17 @@
+JunctionCheck.obl 10 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+one {'ends': ['p', 'r'], 'kind': 'line', 'port_ids': [0, 2], 'sq': None}
+alt {'ends': ['p', 'r'], 'kind': 'line', 'port_ids': [0, 2], 'sq': None}
+pq {'ends': ['p', 'q'], 'kind': 'line', 'port_ids': [0, 1], 'sq': None}
+ps {'ends': ['p', 's'], 'kind': 'line', 'port_ids': [0, 3], 'sq': None}
+two {'ends': ['p', 'q'], 'kind': 'line', 'port_ids': [0, 1], 'sq': None}
+four {'ends': ['p', 'q'], 'kind': 'line', 'port_ids': [0, 1], 'sq': None}
+compose(p..q, q..r) proved quadratic_shared_port_elimination
+compose(p..s, s..r) proved quadratic_shared_port_elimination
+compose(p..s, q..r) refuted port_mismatch
+compose(p..r, r..q) proved quadratic_shared_port_elimination
+compose(p..r, r..q) proved quadratic_shared_port_elimination
+compose(p..q, q..r) proved quadratic_shared_port_elimination
+compose(p..r, r..q) proved quadratic_shared_port_elimination
+compose(p..q, q..r) proved quadratic_shared_port_elimination
+compose(p..q, r..q) refuted port_mismatch
+compose(q..r, r..q) refuted borel_one_end_collapse

@@ -150,3 +150,7 @@ Observer 20 already proves the unavoidable price of actual operand recovery. I w
 ## Delivery · 18–22
 
 [Handoff](PERSISTENCE.md) gives the exact premises to reuse in other sessions. [Final source inventory](heads-33.tsv) includes the Blueprint 08 compiler and entropy 26 closure note. The new explorer starts from the two physical bracketings and includes the reversible probe test and a midpoint-depth trial. I corrected overflow in a 320-pixel run with a 16-leaf tree and reran all three widths. The two diagrams use the computed values from the recurrence and operand inverse.
+
+## 23 · What the junction leaves behind
+
+I checked the exact returned line and the composition judgments separately. Four ports suffice to lose an actual constituent's next allowed use. The two-state left fold shows why the no-collapse check on individual lines does not prevent a return of the whole current value. The explicit refusal of the standalone reverse pair prevents silently treating that fold as an arbitrary binary tree.
