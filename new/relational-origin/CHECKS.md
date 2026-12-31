@@ -232,3 +232,12 @@ python3 persistence/native.py
 ```
 
 All exited zero. [Lean](evidence/cut-lean.txt) checks four declarations without axioms. [Arithmetic](evidence/control.txt) includes both signs on all plane words through length six for every start, 3,375 rank-four braid tests and all 960 effective rank-four two-hit paths. [Native output](evidence/persistent-native.txt) includes 16 judgments with each polarity reversed separately, exit 2 with only that judgment rejected. The idle bit is supplied as a query, never inferred by assuming coverage. The two split-coordinate effect columns use produce with failure represented by zero. The six-bit signed circuit uses other, change and branch to compute both weights, multiply and accumulate, undo with supplied increments, and test against independent integer predictions. No general unbounded-integer theorem is inferred from these finite gates.
+
+## Report 19
+
+```sh
+lean persistence/Degree.lean
+python3 persistence/degree.py
+```
+
+Both exited zero. [Axioms](evidence/degree-lean.txt) give no dependencies on the common-square lemma and the standard propext, Classical.choice and Quot.sound on the distinct-letter reduction and fixed-loading degree theorem. No placeholders. [Finite audit](evidence/degree.txt) tests permutation lifts, projected groups and positive words. The auxiliary operator-order convention in both files reverses chronology.

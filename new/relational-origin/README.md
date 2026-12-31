@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[19 · When one doubled hit forces a degree](REPORT-19.md)
+
 [18 · A distinction across one boundary](REPORT-18.md)
 
 [Explore the crossing and triangle](arrow.html) · [Moving support](evidence/plate-3.svg) · [A visible arrow](evidence/plate-4.svg)
