@@ -4,11 +4,12 @@ from prices import *
 from resident import vec,emit,combine,diff,extract,read,native,profile
 from functools import lru_cache
 
-def run(n,request=None):
+def run(n,request=None,assignment=None):
     B,E,U=bank(n);I=inv(B);u=apply(I,(1<<n)-1)
     pol=lambda a,b:dot(apply(B,a),b)
     specs=json.loads(Path('prices.json').read_text())[n//2-3]['rows']
     tables=[{int(v):w for v,w in t.items()} for t in [specs[n//2-1]['window'][0],*specs[-1]['window'][:2]]]
+    if assignment is not None:tables[0]=assignment
     # Normalize the public chart via data axes. Four different address banks have
     # identical header comparisons in pairs. Root/decoy distinction is operational.
     names=['v'+str(v)for v in E]+[s+str(i)for s in 'abcd' for i in range(n)]

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Every root changes · Relational origin 50–52</title>
+<title>Every root changes · Relational origin 50–53</title>
 <style>
 @@STYLE@@
 html{background:#f1f3ec;scroll-padding-top:90px}
@@ -15,10 +15,10 @@ nav a{font-size:14px;border-radius:32px;background:transparent;border-color:#98b
 @media (max-width:660px){#bar span,#bar label{display:none}#bar select{max-width:65%;font-size:14px}#bar select+label+select{max-width:32%}#bar{gap:4px}section{padding:20px 0}}
 @media print{#bar{position:static}.output{break-inside:avoid}}
 </style>
-<header><div class="kicker">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 50 — 52</div>
+<header><div class="kicker">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 50 — 53</div>
 <h1>Every root changes</h1>
 <p>Swap two returning signals. Every recipient still moves, and the product stays right. See exactly which observation reveals the substitution.</p>
-<nav><a href="#passage">01 &nbsp; Rooted write</a><a href="#window">02 &nbsp; Replay window</a><a href="#causal">03 &nbsp; Challenge</a><a href="#peer">04 &nbsp; Scalar calls</a></nav></header>
+<nav><a href="#passage">01 &nbsp; Rooted write</a><a href="#window">02 &nbsp; Replay window</a><a href="#causal">03 &nbsp; Challenge</a><a href="#peer">04 &nbsp; Scalar calls</a><a href="#paths">05 &nbsp; Run length</a></nav></header>
 <div id="bar"><label for="rank">Pair</label><select id="rank"><option value="0">Rank 6 · 5 / 9 edges</option><option value="1">Rank 8 · 12 / 20 edges</option></select>
 <label for="frame">Roster</label><select id="frame"><option value="0">E · axes</option><option value="1">U · twin</option></select><span id="info"></span></div>
 <section id="passage"><aside><div class="kicker">01 &nbsp; / &nbsp; Native execution</div><h2>Who answered?</h2>
@@ -50,6 +50,14 @@ nav a{font-size:14px;border-radius:32px;background:transparent;border-color:#98b
 <div class="row"><button id="step">Next</button><button id="flip">Next flip</button></div>
 <div id="result" class="output"></div></aside><figure><div id="scalar"></div>
 <figcaption><b>What 27/64 measures.</b> This is the sharp rejection floor for a stable invalid calibrated cubic under independent uniform selector and target, using the entire repeated vector. These scalar noise events and the physical substitution risks above are different experiments.</figcaption></figure></section>
+<section id="paths"><aside><div class="kicker">05 &nbsp; / &nbsp; Paired acquisition</div><h2>Will the run fit?</h2>
+<p>Suppose that every exposed signal can be replayed until learning ends. Compare the full distribution of the number of scalar calls with the available disjoint batches.</p>
+<label for="policy">First split</label><select id="policy"><option value="all">Uniform nontrivial selector</option><option value="even">Uniform even, nontrivial selector</option></select>
+<label for="capacity">Signal dimension <span id="cost"></span></label><input type="range" id="capacity" min="1" max="8" value="8">
+<div class="row"><button id="change">Switch policy</button><button id="eight">Rank 8</button></div>
+<div id="overflow" class="output" aria-live="polite"></div></aside>
+<figure><div id="law"></div><figcaption><b>Exact path distribution.</b> Each bar is a number of calls with positive probability. Copper bars exceed capacity. Heights use a square-root scale to make rare branches visible. Each uniform choice needs an actual source of randomness. Restricting the first split preserves exact decoding, even on the longest branch.</figcaption></figure></section>
+
 <footer>Runs offline. The actual native evaluator checked the declared cases. The timing control is for inspection only. None of the cases authenticates an external installation or generates physical randomness.</footer>
 <script>
 'use strict';
@@ -154,9 +162,30 @@ function scalar(){
 bind(['stream'],()=>{el('index').value=0;scalar()});bind(['index'],scalar);
 el('step').onclick=()=>{el('index').value=(num('index')+1)%series().length;scalar()};
 el('flip').onclick=()=>{let a=series();for(let i=1;i<=a.length;i++){let j=(i+num('index'))%a.length;if(a[j][4]!==a[j][5]){el('index').value=j;break}}scalar()};
+function lengths(){
+ let n=model().rank,d=num('capacity'),c=Math.floor((2**d-1)/n),law=db.lengths[num('rank')][val('policy')],entries=Object.entries(law).map(([k,r])=>[+k,r[1]]);
+ let mean=entries.reduce((s,[k,p])=>s+k*p,0),tail=entries.reduce((s,[k,p])=>s+(k>c?p:0),0),hi=n===8?35:10,lo=n===8?11:4,peak=Math.max(...entries.map(t=>t[1]));
+ const last=entries.at(-1)[0],pitch=642/(hi-lo+1);
+ set('cost',d+' / '+n);
+ let b=text(26,101,'MEAN CALLS',15,L)+text(245,101,'WORST CASE',15,L)+text(672,101,'BATCHES',15,L,'end');
+ b+=text(25,144,mean.toFixed(3),34,C,'start',700)+text(245,144,last,34,last>c?O:G,'start',700)+text(672,144,c,34,C,'end',700);
+ for(let k=lo;k<=hi;k++){
+   const p=law[k]?.[1]||0,h=p?Math.max(4,161*Math.sqrt(p/peak)):0,x=29+(k-lo)*pitch;
+   b+=box(x,325-h,pitch-4,h,k>c?O:G,3)+text(x+pitch/2-2,347,k,15,p?C:L,'middle')
+ }
+ b+=line(28,326,670,326,M,1);
+ if(c>=lo&&c<hi)b+=line(27+(c-lo+1)*pitch,163,27+(c-lo+1)*pitch,329,C,2);
+ b+=box(23,367,654,54,tail>0?R:T,7)+text(40,401,tail>0?`Over budget   ${(tail*100).toFixed(5)}% of runs`:'All paths fit without repeating a word',19,tail>0?O:G,'start',700);
+ title('law','05   Acquisition length',`rank ${n}   /   ${val('policy')==='all'?'original split':'even split'}`,b);
+ note('overflow',tail>0?(n===8&&d===8?'The probability of exceeding 31 calls is exactly 88 / 35,433. Try the even split.':'Some paths require expiry, a wider carrier or a different policy.'):'The longest path fits. No expiry is needed within this single run.',tail>0);
+ return [mean,last,c,tail]
+}
+bind(['capacity','policy'],lengths);el('change').onclick=()=>{el('policy').value=val('policy')==='all'?'even':'all';lengths()};
+el('eight').onclick=()=>{el('rank').value=1;render()};
+
 function render(){
  let n=model().rank;el('d').max=n;el('rd').max=n;el('d').value=n;el('rd').value=n/2;el('epoch').max=32;el('epoch').value=model().rows[n-1].window.length;
- el('phase').value=3;el('index').value=0;call();windowView();challenge();scalar();
+ el('phase').value=3;el('index').value=0;call();windowView();challenge();scalar();el("capacity").max=n;el("capacity").value=n;lengths();
 }
 bind(['rank','frame'],render);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render();
 </script></html>

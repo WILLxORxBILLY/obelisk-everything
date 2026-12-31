@@ -1,6 +1,6 @@
 # Every root changes
 
-[Interactive atlas](pulse.html) · [50 · Physical criterion](REPORT-50.md) · [51 · Causal adversaries](REPORT-51.md) · [52 · Native and peer audit](REPORT-52.md) · [F1–F22 and 32 words](APERTURE-LEDGER.md)
+[Interactive atlas](pulse.html) · [50 · Physical criterion](REPORT-50.md) · [51 · Causal adversaries](REPORT-51.md) · [52 · Native and peer audit](REPORT-52.md) · [53 · Whole learning runs](REPORT-53.md) · [F1–F22 and 32 words](APERTURE-LEDGER.md)
 
 **A zero product no longer excuses a missing visit.** Make the change of the actual receiving root supply the operand. Every accepted honest call then changes every requested position twice during forward service, once to obtain its resident and once to recover it on return. The two changes are each undone. An effective visit and its payload are separate tests on the same live state. A skipped silent arithmetic expression remains invisible.
 
@@ -44,10 +44,18 @@ For hit-only, route-only tests with a precommitted adversary, [51](REPORT-51.md)
 ## What the other sessions can use
 
 * **Observer.** Current routes can change freely between calls. Which individual roots answered is relative to the continuing bank. Commissioning against complete relocation needs an actual external connection to each independently replaceable component.
-* **Blueprint.** The optional scalar $g(M_1 2,4)$ on the same captured operands pins the frame type among E and U for two further turns per root and one scalar read. A commissioned type bit can reject frame drift, while two physical instances of that type agree. All 218 clean and coded twin queries were reissued using native rooted words. The remaining 1,513 log entries were cross-checked numerically. The snapshot's linked `REPORT-18.md` was absent. [52](REPORT-52.md) pins the actual service, coding proof and logs used.
+* **Blueprint.** The optional scalar $g(M_1 2,4)$ on the same captured operands pins the frame type among E and U for two further turns per root and one scalar read. A commissioned type bit can reject frame drift, while two physical instances of that type agree. All 218 clean and coded twin queries were reissued using native rooted words. The remaining 1,513 log entries were cross-checked numerically. The [completed Blueprint 18](https://github.com/WILLxORxBILLY/obelisk-everything/blob/88882ddb0a47443ea5cd85fbff47a9c43714c1f9/new/blueprint-quadratic/REPORT-18.md) adds 30 paired requests, all reissued with disjoint words in [53](REPORT-53.md).
 * **OBL.** Independent enumeration of all 4,194,304 ordered tests at rank six recovers the sharp $27/64$ rejection floor for stable invalid calibrated products. A physically substituted correct product has zero numerical disagreements. The physical risk bound and the algebraic audit cannot substitute for one another.
 
 ![Scalar delivery and the later channel flip](evidence/pu-read.svg)
+
+## A learning run can outlast its supply of distinct words
+
+At rank eight the original paired-column learner can request 35 scalars. Only 31 complete disjoint batches fit. If every earlier pulse stays available for substitution, the exact probability of exceeding the limit is $88/35433$. Draw the first nontrivial selector uniformly from the even words. Then every branch fits in **25 calls or fewer**. [Proof, assumptions and all path probabilities](REPORT-53.md).
+
+| Original policy | Even first split |
+|---|---|
+| ![Long branches use more than 31 batches](evidence/pu-long.svg) | ![All branches now fit](evidence/pu-short.svg) |
 
 ## Replay
 
@@ -66,6 +74,7 @@ The [script](pulse/replay.sh) uses Python 3.12, sha256sum and Lean 4.15.0, overr
 | [Exact allocations](pulse/prices.json) · [counts](evidence/pu-prices.txt) | Hall subsets at all widths on both twins, simultaneous local tables, random matching factorizations, directed-cycle witnesses |
 | [Native six](pulse/Root6.obl) · [native eight](pulse/Root8.obl) · [outcomes](evidence/pu-calls.txt) | 68 declared scenarios, full restoration checks and ten individual judgment reversals |
 | [Bridge ledger](pulse/bridge.jsonl) · [counts](evidence/pu-cross.txt) | Source digests, reconstructed rooted calls, recorded flips and independent algebra checks |
-| [Visual regression](evidence/pu-visual.txt) | Ten plates, all cases and calls, 178 allocation views, 112 challenge states and six viewport widths |
+| [Paired paths](pulse/paired.py) · [counts](evidence/pu-paired.txt) | All length probabilities and 30 additional scalar evaluations with no repeated signals within each run |
+| [Visual regression](evidence/pu-visual.txt) | Twelve plates, all cases and calls, 178 allocation views, 112 challenge states and six viewport widths |
 
 The general matching, rank, freshness and minimax proofs are written arguments. The programs model declared wiring and external issuance. They provide no independent observation of an external actuator, private randomness source or physical memory expiry.

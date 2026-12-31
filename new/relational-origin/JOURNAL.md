@@ -284,3 +284,7 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 52 · Same captured operand, three distinct questions
 
 [Native audit](REPORT-52.md) connects the two root changes to 218 actual twin scalar requests, all 1,731 Blueprint logged values, Observer's changing route control and the exact rank-six OBL rejection histogram. [Native outcomes](evidence/pu-calls.txt) · [Independent counts](evidence/pu-cross.txt).
+
+## 53 · One run with no repeated signal
+
+[Paired-column exposure law](REPORT-53.md). The full-width rank-eight alphabet does not cover the original worst path. A single even first split makes every path fit. [Exact lengths and 30 additional disjoint-word native requests](evidence/pu-paired.txt).

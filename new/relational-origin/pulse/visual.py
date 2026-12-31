@@ -20,7 +20,10 @@ def check(p):
     select('trial','zero');export('call','zero')
     p.click('#silent');export('call','omit')
     p.click('#stale');export('call','stale')
-    print('Ten portable mathematical plates checked')
+    export('law','long');p.click('#change');export('law','short')
+    assert p.evaluate('lengths()[1]===25 && lengths()[3]===0')
+    p.click('#change');assert p.evaluate('lengths()[1]===35 && Math.abs(lengths()[3]-88/35433)<1e-12')
+    print('Twelve portable mathematical plates and the exact overrun checked')
     ledger=json.loads(Path('cases.json').read_text())
     data=json.loads(Path('prices.json').read_text())
     calls=[json.loads(s)for s in Path('bridge.jsonl').read_text().splitlines()]

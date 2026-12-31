@@ -29,9 +29,11 @@ pid=$!
 diff -u ../evidence/pu-calls.txt "$tmp/log"
 wait "$pid"
 cat "$tmp/bridge"
+python3 -u paired.py | tee "$tmp/log"
+diff -u ../evidence/pu-paired.txt "$tmp/log"
 python3 render.py
 if [[ "${1:-}" == --visual ]]; then
     python3 -u visual.py | tee "$tmp/log"
     diff -u ../evidence/pu-visual.txt "$tmp/log"
 fi
-echo 'Reports 50–52 replayed'
+echo 'Reports 50–53 replayed'

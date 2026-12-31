@@ -37,7 +37,7 @@ collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
 files['START.md'] = f"""# Obelisk · Every root changes
 
-[Reports 50–52 and checks](new/relational-origin/PULSE.md) · [Interactive per-call atlas](new/relational-origin/pulse.html) · [Rooted product](new/relational-origin/REPORT-50.md)
+[Reports 50–53 and checks](new/relational-origin/PULSE.md) · [Interactive per-call atlas](new/relational-origin/pulse.html) · [Rooted product](new/relational-origin/REPORT-50.md)
 
 [Reports 47–49 and checks](new/relational-origin/RESIDENT.md) · [Interactive contact tests](new/relational-origin/resident.html) · [Three-turn proof](new/relational-origin/REPORT-48.md)
 
