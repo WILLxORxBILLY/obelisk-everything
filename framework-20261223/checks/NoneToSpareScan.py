@@ -35,4 +35,14 @@ for drop in (None,) + CL:
     print(f"{'nothing' if drop is None else drop} left out: {len(l)} worlds, {len(bad)} of another kind" + (f", first {bad[0]}" if bad else "") + (f"; of three things {t}: {good}" if t else ""))
     ok &= not bad if drop is None else bool(bad or good)
 s = [[0,1,1],[1,0,1],[1,1,0]]; print("the world of one pair and what it makes meets the whole list:", meets(s, None) and kind(s)); ok &= meets(s, None) and kind(s)
+# the rule for what others are to c, asked of the two makers only: a maker is to c silent, or as it is to the other maker
+def makers(R, both=True):
+    n = len(R); return all(any(goes(R[u], R[v], R[c], True) and R[u][c] in (0, R[u][v]) and (not both or R[v][c] in (0, R[v][u])) and (R[c][u], R[c][v]) not in ((0, 0), (R[u][u], R[u][v]), (R[v][u], R[v][v])) for c in range(n)) for u in range(n) for v in range(n) if R[u][v])
+free = [(i, j) for i in range(3) for j in range(3) if (i, j) != (0, 1)]; got = []
+for vals in itertools.product(range(5), repeat=8):
+    R = [[0]*3 for _ in range(3)]; R[0][1] = 1
+    for (i, j), x in zip(free, vals): R[i][j] = x
+    if makers(R): got.append(R)
+print("held to it are the two makers only: worlds of one and two things left:", sum(any(map(any, R)) and makers(R) for R in worlds), "; of three things, the first other to the second in way 1:", got); ok &= got == [s]
+six = [[0,2,2,0,3,3],[3,0,2,2,0,3],[3,2,0,2,3,0],[0,2,2,0,3,3],[3,0,2,2,0,3],[3,2,0,2,3,0]]; print("only the first maker held to it: six things meet it:", makers(six, False), "; of the kind:", kind(six)); ok &= makers(six, False) and not kind(six)
 print("as proved" if ok else "NOT as proved")

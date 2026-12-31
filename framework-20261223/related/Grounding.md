@@ -774,7 +774,9 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 208.
 2. *With all clauses in, just the right worlds are left:* those of F2 and the sum, with one way of being other in each part. And each of these meets the list. [Lean: `exactly`]
 3. *The start can not come from the rest.* A world where all is silent meets everything else.
 
-**Outcome.** The list is exact, and no clause of it can go. Other lists for the same worlds are possible.
+4. *One clause can be smaller* (the framework session's question). Of what others are to the made thing only the two makers need be asked. [Lean: `makers_are_enough`] One of them is not enough: six things. [Lean: `first_maker_only`]
+
+**Outcome.** The list is exact, and no clause of it can go. One was larger than it had to be. Other lists for the same worlds are possible.
 
 ---
 
