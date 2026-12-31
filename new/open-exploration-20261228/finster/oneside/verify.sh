@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 python3 --version
 lean --version
 python3 -B -c 'import sympy;assert __debug__;print("SymPy",sympy.__version__)'
-for dir in jets minorant replace determinant caps; do
+for dir in jets minorant replace determinant caps modes; do
  for file in replay check; do
   (cd "$dir" && python3 -B "$file.py") >"$tmp/out"
   cmp "$dir/$file.log" "$tmp/out"
