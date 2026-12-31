@@ -1,0 +1,71 @@
+# X · Gaussian correlation bounds for the permanent
+
+Shuyang Xu · [alphaXiv record](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits) · [manuscript](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf) dated 29 Dec 2026, 11 pages through references, v1, version UUID `01a2c1ba-69d7-7a24-9d18-c8f95350c394`. The slug is not an arXiv number. [File digests](sha256.txt). Binary logs. I use the complex Hermitian product linear in the first variable.
+
+**Results derived here.** X1 gives an asymptotically sharp second singular value bound for Xu's transfer. X2 improves the dependence on the fixed circuit exponent conditional on the same outside tensor estimates. X3 transports correlation hardness to a specific Gaussian law on Obelisk's invisible cells, even for a full constant-background permanent at sufficiently large amplitude. None is a priority claim.
+
+## What the source establishes
+
+[Thm 1.1 and scope, pp 1–2](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=1). For fixed $p\ge1$, at sufficiently large $N$, let $\delta=c/(p^2\log^{5/2}(2p))$. Allow a sum of at most $2^{N^\delta}$ commutative complex arithmetic circuits of size at most $N^p$ **each**, binary +, −, ×, affine leaves free, no degree or cancellation bound. Absolute cosine with the permanent is at most $2^{-N^\delta}$ in unweighted coefficient norm, also for the Zariski closure of degree-$N$ components. Distinct monomials are orthogonal under independent circular inputs. For standard complex Gaussians their squared norms are $\alpha!$, for independent uniform phases one, and for arbitrary unit-second-moment circular inputs with all moments finite at least one by Jensen. Squarefree monomials retain weight one. Hence the same cosine upper bound in those laws. Zero cosine by convention at a zero vector.
+
+This controls projection onto a global polynomial line. In particular normalized mean squared error is at least $1-2^{-2N^\delta}$. [p 10](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=10) gives second moment at least $2^{2N^\delta}$ for any independent-seed estimator in this class with expected inner product one against the normalized target, by Cauchy. A Boolean-index arithmetic sum with constant positive cosine eventually needs more than $N^\delta$ witness bits. This gives neither a pointwise statement, a corresponding unrestricted single-circuit exponential lower bound, nor a Boolean space bound.
+
+## X1 · separating the top direction
+
+[Definition 2.1, (2)–(4), Thm 2.2](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=3). Write $U=\mathrm{Per}_N/\sqrt{N!}$. A polynomial matrix $D$ of order $m$ and linear extraction $\mathcal L$ give $Y_*=\mathcal L\mathrm{Per}_m(D)$ of squared norm $L>0$. Repeat rows and columns with multiplicities $u,v$ each totaling $m$, keeping copies distinct. Assume the **squared norm of the extracted sum** over matchings fixing any $t$ links is at most $L m^{C(a+b+t)}$, with $a,b$ counting nonsingleton positions including zeros. Absolute matching weights would miss cancellations.
+
+On homogeneous degree $N$, choose independent random ordered row and column injections of length $m$. Substitute $zD$ on their rectangle, ones on the complementary diagonal block and zeros off these two blocks. Multiply rows and columns by independent uniform $(N+1)$st roots. Extract $z^m$, apply $\mathcal L$, divide by the product of all phases and multiply by $\sqrt{N!}/(N-m)!$. This $T$ satisfies $TU=Y_*$ identically. Phase averaging separates all margin pairs $(\lambda,\mu)$ without aliasing. Only permutation monomials survive in the mean, uniformly by relabeling, so $ETf=\langle f,U\rangle Y_*$.
+
+Here are the estimates behind the refinement. [Lem 3.1 pp 3–5](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=3) averages permutation matrix coefficients against the extracted matching weights and the uniform tail permutation. In type $\theta$, $l=N-\theta_1$, branching kills $l>m$. Embed the rest in ordered $l$-injections by branching from the trivial $S_{N-l}$. Tail averaging projects onto at most $(m+1)^l$ orbits, recording the specified images in the first block or an outside mark. On the first block at most $m^l$ nonzero entries per row and column occur, fixing at most $l$ links. Thus (2) controls the operator by $\sqrt L m^{O_C(a+b+l)}$ by the row/column sum test. Averaging one side by Schur orthogonality pays for the matrix-coefficient normalization. Averaging both pays a further rank/dimension in the squared estimate, since $\dim\theta\ge (N/(2l))^l$ for $1\le l\le m\ll N$ (place $l$ chosen labels from the last $N-l$ below the first row in fixed standard order).
+
+[§4 (10)–(12), pp 5–6](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=5). A contingency table $\alpha$ has $\lambda!\mu!/\alpha!$ copy matchings by distributing row copies and bijecting within columns. Lift coefficients to the uniform permutation space as $F(\pi)=\sqrt{N!}\alpha! f_\alpha/\sqrt{\lambda!\mu!}$. Then $\|F\|_2^2=\sum\alpha!|f_\alpha|^2\le\sqrt{\lambda!\mu!}\|f\|_c^2$. Specifying the $a$ exceptional labels costs at most $z_\lambda^a/(N)_a$, where $z$ counts missing labels and $(N)_a$ is falling. Enlarge the ordinary choices to all injections of remaining copies. Release either or both conditioning constraints by nonnegativity. The three bounds give the minimum of $(N)_a^{-1},(N)_b^{-1},N^{-l}$ multiplying
+$L m^{O_C(a+b+l)} z_\lambda^a z_\mu^b\|F_\theta\|_2^2/(\lambda!\mu!)$.
+Indeed exceptional positions have at most $z$ choices each and total exactly $a$ copies. Since $\lambda!\ge2^{z_\lambda}$, $z_\lambda^a/\sqrt{\lambda!}\le(C'a)^a$. Count patterns by $m^{2a+2b}$ and types by $2^l$. Triangle in RMS gives the final sum on p 6. These steps use neither a norm lower bound for individual minors nor an independence assumption for selected copies.
+
+**Refinement.** With $C_3$ as on p 6 set $r=m^{C_3}N^{-1/6}$, $\eta=(1-r)^{-3}-1$ and $\beta=2^{-1/2}+\eta$. For $N\ge m^K$, $K>6(C_3+1)$, eventually $\beta<1$. Then for $w=\langle f,U\rangle$,
+
+$$
+E\|Tf\|^2/L\le |w|^2+\beta^2\|f-wU\|_c^2 .
+$$
+
+Proof. At fixed margins remove $(a,b,l)=(0,0,0)$ from the p 6 sum. The rest costs at most $\eta$ times the input norm in normalized RMS, by summing three geometric series. On singleton margins the removed term vanishes on $U^\perp$ by orthogonality to the trivial character. On other margins its cost is at most $\|F\|_2/\sqrt{\lambda!\mu!}$ from (12), with constant one. If $\lambda!\mu!\ge4$ this suffices. Otherwise the product is two and one side is singleton, so every $\alpha!=1$ and again the cost is at most $\|f\|_c/\sqrt2$. Add orthogonal margins in squares. Finally $T(wU)$ is constant and the rest has mean zero. This proves the bound. In particular the top norm is exactly one after normalization. Pointwise cosine at most $\epsilon$ against $Y_*$ gives by averaging and Cauchy
+
+$$
+\cos_c(f,U)\le\frac{\beta\epsilon}{\sqrt{1-(1-\beta^2)\epsilon^2}} .
+$$
+
+Sharpness of the limiting uniform constant on the complement follows by taking row margins $(2,0,1,\ldots)$ and singleton columns. Give all $N!/2$ monomials equal normalized coefficients. When the selected rows miss both exceptional labels, every selected matching has $(N-m)!/2$ extensions. The normalized output is $Y_*/\sqrt2$ on this event of probability $(N-m)_2/(N)_2\to1$. This is a statement about the linear map, without a small-circuit hypothesis.
+
+## X2 · replacing the square by a bounded-degree graph
+
+[Prop 5.1 through Lem 5.2, pp 6–8](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=6) realizes one variable per vertex address, an address assigning a letter to each incident edge. Keep one variable per slot. On consistent addresses the coefficient is one, so splitting letters gives a tensor of $e$ equality wires of dimension $q$, $L=q^e$. The cited construction uses square tiles of degree at most four in [Lem 6.1, pp 8–9](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=8). Inverting the grid Laplacian there loses $\sqrt{\log d}$ in displacement, from the sum of reciprocal squared frequencies in two dimensions. The **projection** has no planarity constraint.
+
+**Conditional theorem.** Under the external price axioms and correlation estimate quoted on p 9, Xu's Thm 1.1 and its consequences hold with
+
+$$
+\delta=\frac{c'}{p^2\sqrt{\log(2p)}} .
+$$
+
+Here $c'>0$ is absolute, potentially much smaller. This improves asymptotic dependence, with no numerical crossover asserted.
+
+1. **Graphs.** For $d$ a large multiple of eight take 32 independent uniform permutations on $d$ points. Keep a distinct undirected wire for every directed arrow except loops. Degree $D_0\le64$, and we use $D_0=64$ as the bound. For fixed $S$ of size $h\le d/2$, fewer than $2h$ outgoing arrows implies at least $30h$ internal images. The probability is at most $2^{32h H_2(1/16)}(h/d)^{30h}$ by choosing these positions and sampling without replacement within each permutation. Multiply by $(ed/h)^h$ (here $e$ is Euler's number). The base in the resulting geometric bound is at most $e\,2^{32H_2(1/16)-29}<1/2$, so the sum over $h$ is below one. Fix a graph with boundary at least $2|S|$ for every such set. Existence suffices for a nonuniform lower bound.
+2. **Projection audit.** With $k$ disjoint copies and $e$ total edges, the same private cycle per address with one slot selector works. For every incompatible address pair on a common wire insert the (13) block interrupting two jumps, one per path. Parallel wires can use separate blocks. Its permanent is one, the one-port deleted minors form the identity and the two-port minor vanishes. After internal summation, path bits propagate and cannot both be one. Hence exactly the consistent assignments remain and $kd\le m\le C_{D_0}kd q^{2D_0}$. Deleting $t$ rows and columns marks at most $2t$ ordinary points or blocks, affecting at most $4t$ slots. Fix incident edges and surviving loops there and at affected selectors at cost $m^{O(t)}$, including bounded internal weights. All interrupted path segments are forced by their ends. Unaffected slots yield at most $q^e$ **distinct** monomials for fixed choices, since variables distinguish addresses. Multiplying by a fixed monomial preserves distinctness. Triangle across choices proves the squared minor estimate. Expose partners of all remaining repeated copies after prescribed links, at most $m^{a+b}$ extensions, deleting at most $t+a+b$ rows and columns in the original matrix. This proves (2) with absolute exponent. No arbitrary-degree variant of a circuit lower bound is assumed.
+3. **Placement.** For one tile write $b_e$ for signed incidence columns and $L_G=\sum b_e b_e^T$. Use terminal sites $\pm b_e/\sqrt2$, tail positive, reused across copies. For any group of $d/8\le |U|<3d/8$ slots, let $c_i$ count occurrences of vertex $i$ across copies. The terminal sum is $a_U=L_G c/\sqrt2$. Integrating the boundary estimate on superlevel sets of $c^2$ gives
+
+$$
+2\|c\|^2\le\sum_{ij\in E}|c_i^2-c_j^2|
+\le\sqrt{2D_0\|c\|^2 c^T L_G c}.
+$$
+
+   Thus $\|L_G c\|\ge(2/D_0)\|c\|$ by Cauchy, and $\|c\|^2\ge|U|$ by integrality. Take $A=\sqrt d/(2D_0)$. The support condition is automatic even for groups spread over many copies. The Gaussian width parameter $\Delta=\sqrt{2\pi}\,E\max_x g\cdot x$ on terminal sites is $O(\sqrt{\log(2d)})$ by the exponential moment bound on at most $D_0d$ unit vectors.
+4. **External inputs.** [Zhu–Ren v2 Lem 3.3](https://arxiv.org/pdf/2612.29936v2#page=11) with threshold $d/8$ gives at most $(1+8k)^{kd}$ families per circuit, each with at least $2k$ disjoint groups as above linked to the center by indices of dimension at most $s+s^2$. Splitting a table into letters occurs after grouping. Use the price rules as in [Xu companion §2.1 (3),(4)](https://www.alphaxiv.org/abs/2612.correlation-bounds-arithmetic-circuits.pdf#page=3) and its Lem 4.1. Wires cost distance times log dimension, products add, local linear maps do not increase price, summing $M$ arrays costs at most max price plus $\Delta\log M$, fixed-format sublevels are Zariski closed, and $\sup H(X)+\Delta\log(\gamma^{-2})\ge2eW$ for positive cosine $\gamma$ against these equality wires, $W=\log q$. These are substantive inputs from Xu [5,6]. I checked their use against the companion statement, without independently certifying those manuscripts.
+5. **Cost.** Put each peripheral supply at $z=\lambda a_U/\|a_U\|$, $\lambda=A/(2D_0d)$, center at zero. For each letter $\|x-z\|\le1-x\cdot z+\lambda^2/2$ by concavity. Under $\log(s+s^2)\le AW/2$, the net saving per term is at least $k\lambda AW-eW\lambda^2\ge 3kWA^2/(8D_0 d)$ since $e\le D_0kd/2$. Thus after summing and closing, if
+
+$$
+\log J+kd\log(1+8k)\le c_1 kW/\sqrt{\log(2d)}
+$$
+
+   for sufficiently small absolute $c_1$, the cosine is at most $2^{-c_1 kW/\sqrt{\log(2d)}}$. Center and supply points are internal only. Width is charged on the fixed output set.
+6. **Parameters.** Fix the projection exponent then $K$ as in X1. Take $\xi=1/(4K(2D_0+1))$, $q=\lfloor N^\xi\rfloor$, $d$ the least sufficiently large multiple of eight with $A\ge16(p+10)/\xi$, hence $d\asymp p^2$. Put $k=\lceil N^{2\delta}\rceil$. Choose $c'$ so $2\delta\le\xi$ and $3\delta d\le c_1\xi/(4\sqrt{\log(2d)})$. Then $m^K\le N$ eventually, $W\ge(\xi/2)\log N$, and $\log J\le N^\delta=o(k)$. As in [§7 pp 9–10](https://www.alphaxiv.org/abs/2612.gaussian-correlation-permanent-circuits.pdf#page=9), two truncated convolutions first extract homogeneous degree $N$, then $z$-degree $m$, costing $O((N^p+1)(N+1)^2(m+1)^2)\le N^{p+10}$ for each fixed choice of phases and injections. Both price conditions hold. The cosine bound is eventually below $2^{-2N^\delta}$. Fixed linear maps preserve inclusion in image closures by continuity. Apply X1 and orthogonality of degrees. This completes the conditional proof.
+
+The graph change uses ordinary expansion, not an identification of tensor price with a geometric area or the F18 price. X1 and the following transfer do not depend on the exponent improvement.

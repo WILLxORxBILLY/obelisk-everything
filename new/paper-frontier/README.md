@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [02, two full papers and a focused monograph investigation](02/README.md)** · [14-page PDF](02/Notes.pdf) · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
+**Latest · [03, three full papers](03/README.md)** · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
+
+**[02, two full papers and a focused monograph investigation](02/README.md)** · [14-page PDF](02/Notes.pdf) · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
 
 **[01, three full papers and proof ledger](01/README.md)** · [Interactive lab](01/lab.html) · [Uniform finite spin theorem](01/Rate.md) · [Degree-five detector](01/Detector.md)
 
@@ -27,6 +29,9 @@
 | M1–3 | [Meng, Schopieray and Yu](02/Meng.md) | Prime loop-category dichotomy, gauged meridian and line-probe decoder | [Plate](02/gauge.svg) |
 | B1–4 | [Bustillo Vazquez, focused reading](02/Pasting.md) | Descent through permutations. Sharp odd-register price and three-slot restoration. Monograph reading incomplete. | [Native](02/Orbit.obl) · [proof index](02/proofs.tsv) |
 | K1–3 | [Kesal](02/Kesal.md) | Exponential uniform gap, stronger fixed-difference rate, discrete correction and exact signed-disk equality condition | [Proof](02/Tail.md) · [scalar Lean](02/Scalar.lean) · [paper replay](02/kesal.log) |
+| S1–3 | [Schäfer-Nameki et al. v2](03/Sym.md) | Sharp local commutator gap, three-site group positivity test and support grading | [Proof](03/Seam.md) · [loops](03/Loops.md) |
+| L1–3 | [Liu and Chen v2](03/Liu.md) | Uniform separation, stable XOR rectangle and exact canonical capacity envelope | [Matching](03/Matching.md) · [native](03/Parity.obl) |
+| X1–3 | [Xu v1](03/Xu.md) | Sharp transfer norm, conditional expander improvement and singular Gaussian restriction | [Field proof](03/Cells.md) · [checks](03/check.py) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -67,6 +72,14 @@ flowchart TD
   G["Signed Klein meridian"] --> M2["M2 gauged simples"]
   M1["Prime loop criterion"] --> M2
   M2 -->|vary gauged line| M3["M3 quartic detector"]
+  H -->|coset continuations| S2["S2 three-site test"]
+  S2 -->|independent quotient letters| L2["L2 parity decoder"]
+  L1["L1 entropy stability"] --> L2
+  L2 -->|closing difference| S1["S1 duality gap"]
+  L2 -->|order two| K3
+  X1["X1 transfer contraction"] --> X2["X2 expander exponent"]
+  X2 -->|conditional improvement| X3["X3 invisible permanent"]
+  P -->|paired bins and an added law| X3
   U -->|independent hidden delay| K3["K3 phase gain"]
   K1["K1 circular gap"] -->|unit-cell smoothing| K2["K2 corrected discrete bound"]
   K2 -->|phase convolution| K3
@@ -88,9 +101,11 @@ flowchart TD
 | Quartic sign | Sector counts | Each separately gauged binary line supplies a directional derivative. |
 | Modular delay | Disk growth | Averaging after hiding the independent delay adds the variance of its conditional sign means. |
 
-[Second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
+[Third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
 
 ### Ranked unresolved opportunities
+
+**After batch 03** · [Ranked details](03/README.md#ranked-next-questions) · Background amplitude, quantitative entropy separation, channel covariance and the external price inputs.
 
 **After batch 02**
 

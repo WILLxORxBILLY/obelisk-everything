@@ -1,0 +1,15 @@
+model Parity {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read w = [0,1,0,1,0,1,0,1]
+read z = other(x,y)
+read link = other(y,w)
+read close = other(w,x)
+prove covers([x,z],y)
+prove covers([y,z],x)
+refute covers(z,x)
+prove covers([z,link],close)
+refute covers([z,link],x)

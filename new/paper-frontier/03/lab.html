@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · Finite tests</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3vw;color:#193548;background:#f6f5f0;font:17px/1.5 system-ui}h1,h2{font:normal clamp(35px,6vw,66px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:32px}small{font:bold 13px system-ui;letter-spacing:2px;color:#006f68}p{max-width:78ch}section{border-top:1px solid #81919b;margin:34px 0;padding:20px 0}label{font-weight:600}input{vertical-align:middle;accent-color:#006f68;max-width:45vw}div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:15px 0}button{background:#193548;color:white;border:0;padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums;color:#005952;font-weight:600}svg{display:block;width:100%;min-width:680px}figure{margin:15px 0;overflow:auto}
+</style>
+<small>OBELISK &nbsp; / &nbsp; FRONTIER 03 &nbsp; • &nbsp; OFFLINE LAB</small><h1>What survives a restriction?</h1><p>Edit the parameters to regenerate each plate. Scroll across on narrow screens. Vector exports include the selected settings.</p>
+<section><small>S1 &nbsp; / &nbsp; LATTICE DUALITY</small><h2>The cost of omitting one spin</h2>
+<p>Follow a single flip through conjugation by normalized duality on the even sector. Orange marks a bond touching the missing site. All other classes can avoid that site by using global parity. The sharp witness puts a sine wave on the longest allowed run.</p>
+<div><label>Sites <input id=sites type=range min=3 max=16 value=8></label><label>Missing site <input id=miss type=range min=0 max=7 value=3></label><button data-id=seam>Save SVG</button></div>
+<figure id=seam></figure><output id=so></output></section>
+<section><small>L3 &nbsp; / &nbsp; COORDINATEWISE DECODING</small><h2>Two relaxations of a Latin table</h2>
+<p>Each number is the sum of the two indices modulo k + 1. The shading groups cells by relative joint mass. Orange marks the only cell shared by every maximum matching for k ≥ 2. Vary both parameters to cross the threshold for exact attainment.</p>
+<div><label>Strip k <input id=k type=range min=1 max=8 value=3></label><label>u <input id=u type=range min=1 max=99 value=70></label><label>v <input id=v type=range min=1 max=99 value=46></label><button data-id=latin>Save SVG</button></div>
+<figure id=latin></figure><output id=lo></output></section>
+<section><small>X3 &nbsp; / &nbsp; ENDPOINT KERNEL</small><h2>A permanent invisible to both totals</h2>
+<p>The first N rows and last N columns form a complete rectangle of allowed pairs. An alternating square is highlighted inside it. The curve gives the squared Gaussian norm retained by the permanent of the whole centered block.</p>
+<div><label>Block size <input id=size type=range min=2 max=20 value=6></label><button data-id=cells>Save SVG</button></div>
+<figure id=cells></figure><output id=xo></output></section>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
+function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
+function txt(x,y,t,s=18,fill=ink,a='start',w=400){return tag('text',{x,y,'font-size':s,fill,'text-anchor':a,'font-weight':w},t)}
+function box(x,y,width,height,fill){return tag('rect',{x,y,width,height,fill})}
+function line(x1,y1,x2,y2,stroke=muted,w=1){return tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function dot(cx,cy,r,fill){return tag('circle',{cx,cy,r,fill})}
+function plate(id,title,settings,body,foot){$(id).innerHTML=tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 960 446',role:'img','aria-label':title,'font-family':'Liberation Sans,Arial,sans-serif'},box(0,0,960,446,white)+txt(32,42,title,25,ink,'start',700)+txt(928,42,settings,18,teal,'end',700)+line(32,64,928,64,pale,2)+body+line(32,391,928,391,pale,2)+txt(32,424,foot,18,muted))}
+function seam(){
+ let n=val('sites');$('miss').max=n-1;let j=val('miss'),m=2*n,w=860/m,f=2*j+1,h=i=>(i-f+m)%m;
+ let a=seq(m).map(i=>h(i)===0||h(i)>=m-2?0:Math.sin(Math.PI*h(i)/(m-2)));
+ let b=txt(34,97,'Pauli orbit   /   X = flip, Z = adjacent pair starting at the given site',18,muted)+txt(925,97,'Orange = forbidden',17,rust,'end');
+ for(let i=0;i<m;i++){
+ let x=50+w*(i+.5),bad=i%2&&(Math.floor(i/2)===j||(Math.floor(i/2)+1)%n===j);
+ b+=box(x-w*.45,118,w*.9,37,bad?rust:i%2?ink:teal)+txt(x,143,(i%2?'Z':'X')+Math.floor(i/2),m>24?12:16,white,'middle');
+ b+=line(x,348,x,348-123*a[i],teal,3)+dot(x,348-123*a[i],5,bad?rust:teal);
+ if(i)b+=line(x-w,348-123*a[i-1],x,348-123*a[i],ink,1.7)
+ }
+ let gap=2*Math.sin(Math.PI/(4*n-4));
+ b+=txt(34,201,'Optimal coefficients   /   peak normalized to 1',18,muted)+line(48,349,912,349,pale)+txt(50,376,'Step 0',16)+txt(913,376,'Step '+(m-1),16,ink,'end');
+ plate('seam','S1    Sharp commutator bound','N = '+n+'     •     omit '+j,b,'Longest allowed run   '+(m-3)+' steps      /      optimal ratio   2 sin(π / '+(4*n-4)+') = '+gap.toFixed(6));
+ $('so').value='The smallest commutator norm for unit distance from scalar operators is '+gap.toFixed(6)+'.';return a
+}
+function latin(){
+ let k=val('k'),n=k+1,u=val('u')/100,v=val('v')/100,A=(k+u)/(k*n),B=(1-u)/n,C=(k+v)/(k*n),D=(1-v)/n,M=k*A*C+B*D,d=u*v/(k*k),e=B*D,g=Math.min(d,e),step=248/n;
+ let b=txt(45,105,'Cyclic labels',19,muted)+txt(361,105,'Entropy in bits',19,muted);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ let x=45+step*j,y=123+step*i,z=(i===k?B:A)*(j===k?D:C)/(A*C);
+ b+=box(x,y,step-1,step-1,i===k&&j===k?rust:white)+box(x+2,y+2,step-5,step-5,z>.9?teal:z>.5?'#87c0b7':'#dbede9')+txt(x+step/2,y+step/2+5,(i+j)%n,17,z>.9?white:ink,'middle')
+ }
+ let H=a=>a.reduce((h,x)=>x>0?h-x*Math.log2(x):h,0),laws=[[...seq(k).map(()=>M),1-k*M],[M,...seq(k-1).map(()=>M-g),1-k*M+(k-1)*g],[M,...seq(k).map(()=>M-d)]],hs=laws.map(H);
+ hs.forEach((x,i)=>{let y=142+i*80,c=[muted,teal,rust][i];b+=txt(361,y,['Layer surrogate','Matching relaxation','Cyclic output'][i],18,c)+txt(920,y,x.toFixed(7),19,ink,'end',700)+box(361,y+12,559,17,pale)+box(361,y+12,559*x/Math.log2(n),17,c)});
+ plate('latin','L3    Canonical inputs','k = '+k+'     •     u = '+u.toFixed(2)+'     •     v = '+v.toFixed(2),b,'Matching loss per additional class   '+g.toFixed(6)+'      /      cyclic excess above matching bound   '+Math.max(0,hs[2]-hs[1]).toFixed(6)+' bits');
+ $('lo').value=k===1?'Binary XOR attains both bounds.':d<=e+1e-14?'The cyclic table attains the matching minimum for these fixed inputs.':'No Latin table can attain the matching bound for these fixed inputs.';return hs
+}
+function retained(n){let t=1,b=1;for(let j=1;j<=n;j++){t*=-(n-j+1)/n;b+=t}return b*b}
+function cells(){
+ let n=val('size'),w=250/(2*n),b=txt(42,109,'Allowed cells   i ≤ j',19,muted)+txt(392,109,'Retained squared norm',19,muted),X=i=>437+25*(i-2),Y=x=>356-(x-.19)*3350;
+ for(let i=0;i<2*n;i++)for(let j=i;j<2*n;j++){
+ let hit=i<n&&j>=n,r=i-Math.floor((n-2)/2),c=j-n-Math.floor((n-2)/2),sq=hit&&r>=0&&c>=0&&r<2&&c<2;
+ b+=box(42+w*j,127+w*i,w-.7,w-.7,sq?(r===c?teal:rust):hit?'#a9d7cc':pale)}
+ b+=txt(41,348,'+1',17,teal)+txt(80,348,'−1',17,rust);
+ for(let y of [.19,.21,.23,.25])b+=line(438,Y(y),911,Y(y),y===.25?rust:pale,1.5)+txt(428,Y(y)+5,y.toFixed(2),16,muted,'end');
+ for(let i=2;i<=20;i++){let x=X(i),y=Y(retained(i));if(i>2)b+=line(X(i-1),Y(retained(i-1)),x,y,ink,2);b+=dot(x,y,i===n?7:4,i===n?rust:teal);if(i%2===0)b+=txt(x,379,i,15,ink,'middle')}
+ plate('cells','X3    Centering both endpoints','N = '+n+'     •     '+(2*n)+' levels',b,'per(I − J / N)² = '+retained(n).toFixed(7)+'      /      limit   0.25      /      smallest plotted size   N = 2');
+ $('xo').value='The invisible block has '+(n-1)**2+' independent square directions.';return retained(n)
+}
+function draw(){seam();latin();cells()}draw();document.querySelectorAll('input').forEach(x=>x.oninput=draw);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=document.createElement('a');a.download=b.dataset.id+'.svg';a.href=URL.createObjectURL(new Blob([$(b.dataset.id).innerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)})
+</script></html>
