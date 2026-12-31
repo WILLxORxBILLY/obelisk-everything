@@ -1,0 +1,11 @@
+⚠️ 'clifford_thrust' not found. Falling back to pure PyTorch implementation (Slower).
+[["roll", 4, 32, 64, 32, 8, 4, false], ["group", 8, 64, 64, 32, 8, 8, false], ["panel", 64, 64, 64, 64, 64, 64, true], ["repeat", 64, 64, 64, 64, 64, 64, true]]
+repeat full/minus one [32, 16] hidden or fixed copy [1, 1]
+repeat-coded full/minus one [32, 32] hidden or fixed copy [1, 1]
+panel full/minus one [32, 32] hidden or fixed copy [1, 1]
+panel MSE 0.000818929 0.000258957 0.000103332 5.21209e-05 3.09536e-05 2.01385e-05 1.38e-05 9.81933e-06 7.24196e-06
+min linear sigma / residual upper / max clean and noisy errors 0.4458 3.18868e-08 4.02752e-15 0.445139
+cycle full/minus one [32, 32] hidden or fixed copy [1, 1]
+cycle MSE 0.000823171 0.000144792 5.39073e-05 2.71519e-05 1.52823e-05 9.36569e-06 6.45265e-06 5.14709e-06 4.69133e-06
+min linear sigma / residual upper / max clean and noisy errors 0.446011 0.0404573 3.63884e-15 0.437159
+hidden reflection agrees on 4 pilots, collides all 32 pairs. One known cyclic pilot trajectory resolves it.
