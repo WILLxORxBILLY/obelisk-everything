@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The returning contact · Obelisk 47–49</title>
+<style>
+*{box-sizing:border-box}html{background:#f3f1e9;color:#132f32;font:16px/1.5 system-ui,sans-serif;scroll-padding-top:12px}
+body{margin:auto;max-width:1280px;padding:22px clamp(12px,4vw,66px) 50px}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.04em;margin:.35em 0}
+h1{font-size:clamp(42px,6.3vw,88px)}h2{font-size:clamp(28px,3.1vw,45px)}
+header{padding:22px 0}header p{max-width:770px;font-size:clamp(17px,2vw,21px);margin:14px 0}
+.kicker,label,.cap{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#376064}
+nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav{padding-top:10px}a{color:#13625c;text-underline-offset:4px}
+nav a,button,select{border-radius:7px;background:#fffdf6;border:1px solid #a0b4aa;padding:8px 12px;font:inherit;color:#153f42;cursor:pointer;text-decoration:none;max-width:100%;min-height:41px}
+button:hover,nav a:hover,button[aria-pressed=true]{background:#d1eae1;border-color:#14786a}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bf681e;outline-offset:2px}
+.primary{background:#15403f;color:white;border-color:#15403f}.primary:hover{background:#255b54}
+section{padding:30px 0;border-top:1px solid #a5b5ab;display:grid;gap:22px;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);align-items:start}
+section p{margin:13px 0}figure,aside{min-width:0;margin:0}svg{width:100%;height:auto;display:block;border-radius:12px}
+label{display:block;margin-top:14px;margin-bottom:6px}label span{float:right;color:#043d3c}
+select,input[type=range]{margin:0;width:100%;accent-color:#076e61}
+.note,figcaption,footer{color:#405a58;font-size:15px}figcaption{padding:12px 3px 0}figcaption b{color:#133737}
+.output{margin-top:10px;padding:10px 14px;border-left:4px solid #248878;background:#e1eee7;min-height:56px}
+.warn{background:#fae5d4;border-color:#bf5733;color:#73391c}
+.row{margin-top:9px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.grid button{font:600 15px ui-monospace,monospace;padding:4px}.grid button[disabled]{background:#e4e4d9;cursor:default}
+#inc button[aria-pressed=true]{background:#14584e;color:white}
+footer{border-top:1px solid #9ab4aa;padding:16px 0}
+@media(max-width:875px){section{grid-template-columns:100%}figure{max-width:760px}aside{max-width:760px}.controls{display:grid;gap:0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.controls{display:block}body{padding:12px}section{gap:15px}nav a{padding:7px 9px}figcaption{font-size:14px}}
+@media print{section{break-inside:avoid;display:block}nav,.controls,.row,.grid,button{display:none}figure{max-width:640px}}
+</style>
+<header><div class="kicker">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 47 — 49</div>
+<h1>The returning contact</h1>
+<p>Can a comparison certify which resident answered? Try a swap that hides in three echoes, a copy that inherits an old signal, and two extra contributions that break reuse.</p>
+<nav><a href="#echo">01 &nbsp; Route</a><a href="#capture">02 &nbsp; Capture</a><a href="#matching">03 &nbsp; Wiring</a><a href="#capacity">04 &nbsp; Capacity</a></nav>
+</header>
+<section id="echo"><aside>
+<div class="kicker">01 &nbsp; / &nbsp; Stable wiring</div>
+<h2>Which wire came back?</h2>
+<p>Each trial sends the same signal through every occupied lane. Only the sum is visible. The wires below show the hidden installation for inspection.</p>
+<div class="controls">
+<div><label for="rank">Peer pair</label><select id="rank"><option value="0">Rank 6 · 5 / 9 edges</option><option value="1">Rank 8 · 12 / 20 edges</option></select></div>
+<div><label for="case">Installed return</label><select id="case"><option value="swap">Swap with cancelling contact</option><option value="copy">Equal copy · opposite polarity</option><option value="free">Equal copy · no attachment</option><option value="same">Same resident</option><option value="twin">Different frame U</option></select></div>
+<div><label for="length">Full-vector probes</label><select id="length"><option value="trip">Three · ordinary active panel</option><option value="mask">Four · physical test</option></select></div>
+<div><label for="step">Inspect probe <span id="which"></span></label><input id="step" type="range" min="0" max="2" value="0"></div></div>
+<div class="row"><button id="play" class="primary">Play probes</button><button id="next">Step</button><button id="four">Use four</button></div>
+<div id="routeNote" aria-live="polite" class="output"></div>
+</aside><figure><div id="route"></div><figcaption><b>Reading the plate.</b> The three bits beside each output give the first, middle and last hits on its wire. The halo marks a contact between different polarities. For a unit middle, the corrected sum K w must equal the offered word w. Probe numbers give public binary words in decimal. An unbound copy is outside the four-probe guarantee.</figcaption></figure></section>
+<section id="capture"><aside>
+<div class="kicker">02 &nbsp; / &nbsp; On the actual use</div>
+<h2>Follow the delivery</h2>
+<p>Launch a selector. The receiving signal both records the contribution and acts on the target. The return can change on every use.</p>
+<div class="controls">
+<div><label for="machine">Receiver</label><select id="machine"><option value="clean">Blank receiving bank</option><option value="live">Shared bus · paired return</option></select></div>
+<div><label for="bank">Actual frame</label><select id="bank"><option>6 E</option><option>6 U</option><option>8 E</option><option>8 U</option></select></div>
+<div><label for="trial">Native control</label><select id="trial"></select></div>
+<div><label for="phase">Observation cut <span id="at"></span></label><input type="range" min="0" max="4" value="3" id="phase"></div></div>
+<div class="row"><button class="primary" id="flow">Play passage</button><button id="advance">Step</button><button id="finish">Capture</button></div>
+<div id="delivery" class="output" aria-live="polite"></div>
+</aside><figure><div id="path"></div><figcaption><b>What the witness costs.</b> The bound row shows the installed pairing and gate presence, even on unrequested slots. Fresh preparation, isolation and the output cut are supplied. Undo shows the original launch restored, with the captured answer retained separately here for comparison. Each displayed answer was checked against the native evaluator.</figcaption></figure></section>
+<section id="matching"><aside>
+<div class="kicker">03 &nbsp; / &nbsp; Exact criterion</div><h2>Can a cycle hide?</h2>
+<p>Toggle possible contacts. A row is the first role and a column is a possible return. All four are requested. A 1 means the transfer can pass.</p>
+<div id="inc" class="grid" role="group" aria-label="Positive contacts by first and return slot"></div>
+<div class="row"><button id="safe">All forward</button><button id="loop">Close cycle</button><button id="clear">Private</button></div>
+<label for="shadow">Additional equal-valued copy</label><select id="shadow"><option value="0">Blocked</option><option value="1">Allowed at slot 1</option></select>
+<div id="criterion" class="output" aria-live="polite"></div>
+</aside><figure><div id="graph"></div><figcaption><b>The assignment test.</b> A positive off-diagonal arrow allows one role to return another’s value. A full reassignment passes exactly when every chosen arrow is present. The alternative copy is available only to the first slot. Diagram arrows show one complete matching.</figcaption></figure></section>
+<section id="capacity"><aside>
+<div class="kicker">04 &nbsp; / &nbsp; Rank six</div><h2>How reuse breaks</h2>
+<p>All twenty impostors pass the six basis tests. Only 656 and 800 can be built by adding whole residents from this positive bank. Both require at least eight.</p>
+<div class="controls">
+<div><label for="form">Calibrated form</label><select id="form"></select></div>
+<div><label for="selector">Selector x <span id="sx"></span></label><input id="selector" type="range" min="0" max="63" value="17"></div>
+<div><label for="target">Target y <span id="sy"></span></label><input id="target" type="range" min="0" max="63" value="2"></div></div>
+<div class="row"><button id="basis">Basis</button><button id="bad">Find failure</button><button id="bit">17 × 2</button></div>
+<div class="output" id="defect" aria-live="polite"></div>
+</aside><figure><div id="excess"></div><figcaption><b>Two tests.</b> Each square is a selector, increasing across the row. Copper squares have a rank-two failure somewhere. The outlined square is the chosen selector. The bottom line tests this particular target. A target can miss a real defect.</figcaption></figure></section>
+<footer>Computed locally · All additions are binary XOR. These diagrams model declared contacts and executed expressions. Only a physically attached test could establish that such contacts were used in an external system.</footer>
+<script>
+'use strict';
+const db=@@DATA@@;
+const el=k=>document.getElementById(k),val=k=>el(k).value,num=k=>+val(k),seq=n=>Array.from({length:n},(_,i)=>i),xor=a=>a.reduce((s,x)=>s^x,0);
+const bit=(x,i)=>(x>>i)&1, dot=(a,b)=>xor(seq(8).map(i=>bit(a&b,i))), apply=(A,x)=>xor(A.map((a,i)=>bit(x,i)*a));
+const C='#173536',G='#116c61',O='#b04425',Y='#f6d28a',P='#fffcf3',L='#657c77',M='#c6d7ce',T='#dcefe6',R='#f9e4d3';
+function text(x,y,s,z=18,c=C,a='start',bold=500){return `<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-weight="${bold}" text-anchor="${a}">${s}</text>`}
+function box(x,y,w,h,c,r=8,st='none',sw=1){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${st}" stroke-width="${sw}"/>`}
+function line(x,y,u,v,c=L,w=2){return `<path d="M ${x} ${y} L ${u} ${v}" stroke="${c}" stroke-width="${w}" fill="none"/>`}
+function point(x,y,r,c,s='none',w=1){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`}
+function title(id,name,tag,body,h=442){
+ el(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 ${h}" width="700" height="${h}" role="img" aria-label="${name}" font-family="DejaVu Sans, sans-serif"><title>${name} · ${tag}</title>`+box(0,0,700,h,P,0)+box(0,0,700,60,C,0)+text(22,38,name,22,P,'start',700)+text(678,37,tag,16,Y,'end',600)+body+'</svg>';
+}
+function note(k,s,warn){el(k).textContent=s;el(k).className='output'+(warn?' warn':'')}
+let timer=null;
+function stop(){clearInterval(timer);timer=null;el('flow').textContent='Play passage';el('play').textContent='Play probes'}
+function step(k,fn){let t=el(k);t.value=(+t.value+1)%(+t.max+1);fn()}
+function play(k,f,b){let was=el(b).textContent==='Pause';stop();if(was)return;el(k).value=0;f();el(b).textContent='Pause';timer=setInterval(()=>{step(k,f);if(val(k)===el(k).max)stop()},1100)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function events(keys,fn){for(const k of keys)el(k).oninput=()=>{stop();fn()}}
+function drawRoute(){
+ let z=num('rank'),F=db.routes[z],n=F.rank,E=F.E,Q=db.pole[z],W=Q[val('length')],mode=val('case');
+ el('step').max=W.length-1;let k=num('step'),w=W[k];el('which').textContent=`${k+1} / ${W.length}`;
+ let D=mode==='twin'?F.U.slice():E.slice(),t=E.map(()=>0),[_,i,j]=Q.collision;
+ if(mode==='swap'){[D[i],D[j]]=[D[j],D[i]];t[i]=t[j]=1}
+ if(mode==='copy')t[0]=1;
+ const h=D.map((d,i)=>dot(apply(F.B,d),E[i])),raw=x=>xor(D.map((d,i)=>(1^h[i]^t[i])*d*dot(E[i],x))),K=W.map(raw),ok=W.every((x,i)=>x===K[i]);
+ let b=text(26,92,'IN',15,L)+text(150,92,'PHYSICAL PATH',15,L)+text(393,92,'OUT',15,L)+text(458,92,'HITS',15,L)+text(572,92,'RETURN',15,L);
+ let dy=260/n,cy=i=>100+dy*(i+.5),r=Math.min(15,dy*.42),c=dot(w,F.unit);
+ E.forEach((a,i)=>{
+   let d=D[i],u=cy(i),v=cy(Math.max(0,mode==='twin'?i:E.indexOf(d))),bad=a!==d||i===0&&['copy','free'].includes(mode),color=bad?O:G;
+   let first=dot(a,w),last=dot(d,w)^c^((1^h[i]^t[i])*first);
+   b+=`<path d="M 57 ${u} C 175 ${u} 233 ${v} 390 ${v}" fill="none" stroke="${color}" stroke-width="${bad?4:2}" opacity="${bad?1:.5}"/>`;
+   b+=point(39,u,r,color)+text(39,u+5,a,15,P,'middle',700)+point(407,v,r,color)+text(407,v+5,d,15,P,'middle',700);
+   if(t[i])b+=point(407,v,r+4,'none',O,2);
+   [first,first^c,last].forEach((p,q)=>b+=box(452+q*27,v-11,23,22,p?C:T,4)+text(463+q*27,v+6,p,15,p?P:C,'middle',700));
+   b+=text(568,v+6,bad?(a===d?'copy':'changed'):'same',16,color);
+ });
+ W.forEach((x,i)=>{let m=652/W.length,pass=x===K[i];b+=box(24+i*m,375,m-8,49,pass?T:R,7,i===k?C:'none',2)+text(20+(i+.5)*m,406,`${x} → ${K[i]}`,19,pass?G:O,'middle',700)});
+ title('route','01   Unit echo',`rank ${n}   /   w = ${w}   /   K w = ${K[k]}`,b);
+ note('routeNote',(ok?'All probes pass. ':'Mismatch on '+W.filter((x,i)=>x!==K[i]).join(', ')+'. ')+(mode==='same'?'Both visits use the same resident.':mode==='free'?'An untied copy leaves all data unchanged.':ok?'A different resident passed. Try four probes.':'At least one return is wrong.'),!ok||mode!=='same');
+ return {K,ok};
+}
+events(['step','case','length','rank'],drawRoute);el('four').onclick=()=>{stop();el('length').value='mask';el('step').value=0;drawRoute()};
+el('play').onclick=()=>play('step',drawRoute,'play');el('next').onclick=()=>{stop();step('step',drawRoute)};
+drawRoute();
+const labels={bound:'Genuine passage',clone:'Equal copy',swap:'Swapped pair',omitFirst:'Missing first turn',omitLast:'Missing final turn',skip:'Missing first turn',drop:'Delivery dropped',split:'Split paired return',stale:'Copy with stale tag',mask:'Selector 17',select:'Selector 17',again:'Reuse the output'};
+function options(k,rows){el(k).replaceChildren(...rows.map(([v,s])=>new Option(s,v)))}
+function samples(){let [n,F]=val('bank').split(' ');return db[val('machine')][n/2-3].filter(r=>r.frame===F)}
+function install(){let old=val('trial'),tr=samples().map(r=>r.trial);options('trial',tr.map(k=>[k,labels[k]]));if(tr.includes(old))el('trial').value=old;drawPath()}
+function drawPath(){
+ let v=val('trial'),row=samples().find(r=>r.trial===v),[n,F]=val('bank').split(' '),A=db.routes[n/2-3][F],q=num('phase'),s=row.receipt??row.expected,p=row.result??row.value;
+ let good=row.genuine??(row.accepted&&v!=='split'),pass=s===row.x,live=val('machine')==='live',state=['Launch','Ingress','Return','Capture','Undo'];
+ el('at').textContent=state[q];
+ let b='';
+ state.forEach((t,i)=>{let u=62+143*i;if(i<4)b+=line(u,104,u+143,104,i<q?G:M,4);
+ b+=point(u,104,16,i<=q?G:M)+text(u,110,i,16,i<=q?P:C,'middle',700)+text(u,147,t,17,C,'middle',q===i?700:400)});
+ b+=text(23,192,'RESIDENT',15,L)+text(23,234,'REQUESTED',15,L)+text(23,276,'BOUND',15,L)+text(23,318,'DELIVERED',15,L);
+ A.forEach((a,i)=>{
+   const u=156+(i+.5)*510/n,active=dot(a,row.x),h=row.contact[i],g=dot(a,s);
+   const vals=[a,active?'yes':'–',q<2?'·':h?'yes':'no',q<3?'·':g?'yes':'–'];
+   vals.forEach((v,j)=>{
+    let color=j===2&&!h&&q>=2||j===3&&active!==g&&q>=3?R:j===0?C:j===1&&active||j===2&&h&&q>=2||j===3&&g&&q>=3?T:'#eceee6';
+    b+=box(u-27,169+j*42,54,33,color,5)+text(u,192+j*42,v,17,j===0?P:color===R?O:C,'middle',600)
+   });
+ });
+ b+=box(22,350,656,69,q<3?T:good?T:R,7)+text(40,378,`Selector  ${row.x}       Target  ${row.y}`,18,C);
+ b+=text(40,403,q<3?'No exposed sum yet':`Delivered  ${s}       Product  ${p}`,18,C,'start',700);
+ b+=text(655,392,q<3?state[q]:pass?good?'PASS':'FALSE PASS':'REJECT',22,q<3||good?G:O,'end',700);
+ title('path','02   Joint passage',val('bank')+'   /   '+labels[v],b);
+ let desc={stale:'A preloaded tag lets a copied return supply the missing term.',split:'Two bare turns were skipped. An old data comparison cancels the swap.',drop:'All contacts occurred. The delivery was discarded.',clone:'The copied return has no contact with this ingress.',swap:'The two crossed lanes cannot reach their return contacts.',again:'The previous output was normalized and fed back into this call.'};
+ note('delivery',q<3?['The active subset is encoded by the selector.','The first turn leaves a local change.','Inspect the physical contacts before reading the aggregate.'][q]:(q===4?'Launch restored. ':'')+(desc[v]||(good?'Every requested term came through the intended pair.':'An omitted turn blocks its contribution.')),q>=3&&!good);
+ return {s,p,pass,good}
+}
+events(['machine','bank'],install);events(['phase','trial'],drawPath);install();
+el('advance').onclick=()=>{stop();step('phase',drawPath)};el('flow').onclick=()=>play('phase',drawPath,'flow');el('finish').onclick=()=>{stop();el('phase').value=3;drawPath()};
+const permutations=A=>A.length?A.flatMap(i=>permutations(A.filter(a=>i!==a)).map(p=>[i,...p])):[[]],all=permutations(seq(4));
+let H=0;
+const hit=(i,j)=>i===j||bit(H,4*i+j);
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+ let b=document.createElement('button');b.setAttribute('aria-label',`Slot ${i+1} to ${j+1}`);b.disabled=i===j;b.onclick=()=>{H^=1<<(4*i+j);drawGraph()};el('inc').append(b)
+}
+function drawGraph(){
+ const copy=num('shadow'),perm=all.filter(p=>p.every((j,i)=>hit(i,j))),count=perm.length+copy*perm.filter(p=>p[0]===0).length,alt=perm[1]||perm[0],using=copy&&perm.length===1,safe=count===1;
+ [...el('inc').children].forEach((b,k)=>{const yes=!!hit(k>>2,k%4);b.textContent=+yes;b.setAttribute('aria-pressed',String(yes))});
+ let b=text(29,96,'FIRST',15,L)+text(205,96,'POSSIBLE CONTACTS',15,L)+text(572,96,'RETURN',15,L);
+ const y=i=>136+64*i;
+ for(let layer=0;layer<2;layer++)for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(hit(i,j)&&Number(alt[i]===j)===layer){
+   let c=!layer?M:i!==j||i===0&&using?O:G;
+   b+=line(79,y(i),587,y(j),c,layer?4:1.5);
+   if(layer)b+=`<path d="M 585 ${y(j)-6} L 596 ${y(j)} L 585 ${y(j)+6} Z" fill="${c}"/>`;
+ }
+ seq(4).forEach(i=>{let c=alt[i]!==i||!i&&using?O:G;b+=point(57,y(i),21,c)+text(57,y(i)+7,i+1,20,P,'middle')+point(619,y(i),21,c)+text(619,y(i)+7,i===0&&using?'1′':i+1,20,P,'middle')});
+ b+=box(23,368,654,54,safe?T:R,7)+text(42,402,safe?'Unique physical assignment':using?'Copy at role 1':`Alternative  ${alt.map(x=>x+1).join('   ')}`,19,safe?G:O,'start',700)+text(658,402,`${count} passing`,19,C,'end');
+ title('graph','03   Assignment',`4 requested   /   sum = 15`,b);
+ note('criterion',safe?'Only the genuine matching passes. Forward shortcuts alone cannot reassign a full set.':`${count-1} alternative assignment${count===2?'':'s'} can deliver exactly the right sum.`,!safe);
+ return count;
+}
+const forward=0x08ce;
+function setGraph(m){el('shadow').value=0;H=m;drawGraph()}
+el('safe').onclick=()=>setGraph(forward);el('loop').onclick=()=>setGraph(0x1842);el('clear').onclick=()=>setGraph(0);events(['shadow'],drawGraph);setGraph(0x1842);
+function rank(A){let piv={},r=0;for(let t of A){while(t){let k=31-Math.clz32(t);if(!piv[k]){piv[k]=t;r++;break}t^=piv[k]}}return r}
+const basis=db.routes[0].E;
+options('form',[[0,'0 · six residents E'],[75,'75 · six residents U'],...db.forms.false.map(r=>[r.id,r.id+(r.positive?' · positive, eight slots':' · abstract only')])]);
+el('form').value=656;
+function formData(d){let row=db.forms.false.find(r=>r.id===d),A=row?.slots||db.forms.frames[d],mul=(x,y)=>xor(A.filter(a=>dot(a,x)&&dot(a,y)));return {row,A,mul}}
+function drawExcess(){
+ let d=num('form'),x=num('selector'),y=num('target'),{row,A,mul}=formData(d),a=mul(x,y),aa=mul(x,a),z=rank(basis.map(y=>mul(x,y))),w=rank(basis.map(y=>mul(x^63,y))),ex=z+w-6;
+ el('sx').textContent=x;el('sy').textContent=y;
+ let b=text(27,96,'SELECTOR   /   0 – 63',15,L)+text(381,96,'COMPLEMENTARY RANKS',15,L);
+ for(let i=0;i<64;i++){
+  let u=25+(i%8)*41,v=110+(i>>3)*32,bad=row?.bad.includes(i);
+  b+=box(u,v,36,27,bad?R:T,4,i===x?C:'none',3)+text(u+18,v+19,i,15,bad?O:G,'middle',i===x?700:500);
+ }
+ b+=text(381,143,`${z} + ${w} = ${z+w}`,31,C,'start',700);
+ for(let i=0;i<8;i++)b+=box(382+i*36,162,30,37,i>=z+w?'#e4e6dc':i>=6?O:G,5);
+ b+=line(596,155,596,207,C,2)+text(381,232,`rank (M² + M) = ${ex}`,20,ex?O:G,'start',700);
+ let coords=t=>basis.filter(u=>t&u).join('  ');
+ b+=text(381,278,row?`H      ${coords(row.H)}`:'Orthonormal basis',19)+text(381,307,row?`K      ${coords(63^row.H)}`:'No failing selectors',19);
+ b+=text(381,348,row&&!row.positive?'Abstract form only':`${A.length} positive residents`,18,L);
+ b+=box(23,378,654,44,a===aa?T:R,6)+text(40,407,`y = ${y}     →     ${a}     →     ${aa}`,19,C,'start',700)+text(655,407,a===aa?'target passes':'target fails',18,a===aa?G:O,'end',700);
+ title('excess','04   The price of reuse',`form ${d}   /   x = ${x}`,b);
+ note('defect',ex?(a===aa?'This target passes, but the operator fails. Try another target.':`Two extra dimensions of overlap. Repeating the comparison changes ${a} into ${aa}.`):row?'This selector passes. Try one that varies on both blocks.':'Every selector is idempotent on this basis.',!!ex);
+ return {a,aa,ex};
+}
+events(['form','selector','target'],drawExcess);
+el('basis').onclick=()=>{el('selector').value=1;drawExcess()};
+el('bit').onclick=()=>{el('selector').value=17;el('target').value=2;drawExcess()};
+el('bad').onclick=()=>{if([0,75].includes(num('form')))el('form').value=656;let {row,mul}=formData(num('form')),x=row.bad[0];el('selector').value=x;el('target').value=basis.find(y=>mul(x,y)!==mul(x,mul(x,y)));drawExcess()};
+drawExcess();
+</script></html>

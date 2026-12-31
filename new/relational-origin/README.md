@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**The returning contact**](RESIDENT.md) · [Interactive explorer](resident.html) · [Replay](RESIDENT.md#replay)
+
 [47 · The price of failing reuse](REPORT-47.md) · [48 · Four echoes](REPORT-48.md) · [49 · A receipt made by the operation](REPORT-49.md)
 
 [**Where did the change happen?**](APERTURE.md) · [Animated trajectories](aperture.html) · [Replay](APERTURE.md#replay)
