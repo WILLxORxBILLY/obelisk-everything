@@ -14,9 +14,13 @@ def append(G,H):
     n,i,F,E=G;m,j,Z,Q=H
     return n+m,i,[n+x for x in Z],E+[(x,'',n+j) for x in F]+[(n+u,a,n+v) for u,a,v in Q]
 def returns(G):
-    n,i,F,E=G
-    L=E+[(i,'',v) for v in F]+[(v,'',i) for v in F]
-    return n,i,[i],L+[(v,a.swapcase(),u) for u,a,v in L]
+    # Spell (R union R^-1)* literally, so even an untrimmed input is safe.
+    L=[]
+    n=1
+    for m,i,K,E in [G,reverse(G)]:
+        L.extend([(0,'',i+n)]+[(f+n,'',0) for f in K]+[(a+n,b,c+n) for a,b,c in E])
+        n+=m
+    return n,0,[0],L
 def close(n,U):
     W=[{i} for i in range(n)]
     for i,j in U:W[i].add(j)

@@ -58,3 +58,31 @@ for k,a in A.items():
         B=Counter(str(Q(sum(1-2*x[0]*x[8]*x[9] for x,v in w),len(w))) for w in vals.values())
         assert dict(B)==m['bias']
 print('16 gate sets, 16384 forward readings, arbitrary junk suffixes, signed leaves and reference overlaps verified')
+
+# Build the autonomous machine independently on age-tagged copies.
+for row in A.values():
+    for a in [row,row['select']]:
+        d=a['levels'];T=len(d)-1
+        states=[(i,j) for i in range(T+1) for j in range(sum(d[:i+1]))]
+        assert len(states)==a['autonomous']
+        index={v:j for j,v in enumerate(states)}
+        maps={}
+        for l in 'F01!':
+            D={}
+            for s,(i,j) in enumerate(states):
+                if i==T:continue
+                if j<sum(d[:i]) or l=='!':k=j
+                elif l in ('F' if a['jobs'][i]<0 else '01'):k=a['gates'][l][j]
+                else:continue
+                D[s]=index[i+1,k]
+            assert len(set(D.values()))==len(D)
+            D.update(zip(sorted(set(range(len(states)))-D.keys()),sorted(set(range(len(states)))-set(D.values()))))
+            assert sorted(D.values())==list(range(len(states)))
+            maps[l]=D
+        clean={0};failed=set()
+        for i,j in enumerate(a['jobs']):
+            failed={M[x] for x in failed for M in maps.values()}|{maps['!'][x] for x in clean}
+            clean={maps[l][x] for x in clean for l in ('F' if j<0 else '01')}
+            assert not failed&clean and len(clean)==d[i+1] and len(failed)==sum(d[:i+1])
+            assert all(states[x][0]==i+1 for x in failed|clean)
+print('All 16 self-stopping carriers complete to permutations and attain the age lower bound')
