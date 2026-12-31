@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who acts next? · Relational origin 58–61</title>
+<style>
+@@STYLE@@
+h1{font-size:clamp(46px,7.6vw,96px)}section{box-shadow:0 3px 18px #24363505}
+.row{margin:8px 0}.plate{border:1px solid #dce5dc}.results div{min-width:116px}
+#hint{font:500 16px/1.6 system-ui}small{letter-spacing:.065em}
+</style>
+<header><div class="over">OBELISK &nbsp; / &nbsp; RELATIONAL ORIGIN &nbsp; • &nbsp; 58–61</div>
+<h1>Who acts next?</h1>
+<p>Two installations face the same demand. A resident may act only on evidence available at its own contact. Can the same rule keep the boundary moving in both worlds?</p>
+<nav><a href="#move">01 &nbsp; Live gate</a><a href="#search">02 &nbsp; Nine or ten</a><a href="#bank">03 &nbsp; Access</a><a href="#debt">04 &nbsp; Refusals</a><a href="#flow">05 &nbsp; Progress</a><a href="#map">Premises</a></nav>
+<p class="muted">Numbers and colors are for inspection. No index, phase, actor name or playback timer enters the decision rule. These are mathematical executions under supplied contact conditions.</p><small class="only">Swipe within a plate to inspect small details.</small></header>
+<main>
+<section id="move"><div class="over">01 &nbsp; / &nbsp; The local gate</div>
+<h2>Preserve the hit. Witness a new result.</h2>
+<p>Act on the live operand only if the resident hits both versions and the proposed outcome differs from the displaced value when tested by the held reference. Each installed site evaluates the same gate.</p>
+<div class="row"><label>Start <select id="case"><option>8 · 7 → 39</option><option>8 · 1 → 17</option><option>6 · 7 → 39</option></select></label>
+<label>Reference <select id="ref"><option>Unordered 3 and 35</option><option>Single operand</option></select></label>
+<label>Operand <input type="number" min="0" value="35" id="anchor"></label>
+<button id="held">35</button><button id="wrong">3</button><button id="split">105</button></div>
+<div class="row"><button id="back">←</button><label>Cut <input type="range" id="phase" value="0" min="0" max="3"></label><button id="next">→</button><button id="play" class="primary">Play cycle</button><label><input type="checkbox" id="stop">Withhold handoff</label></div>
+<div id="square" class="plate"></div><div class="results" id="stats"></div><aside id="hint" aria-live="polite"></aside>
+<p class="muted">The single-operand menu tests hypothetical supplies, including values unavailable from the actual first pair. At six the separate aggregate feedback protocol is shown in Access.</p></section>
+<section id="search"><div class="over">02 &nbsp; / &nbsp; Every local decision table</div><h2>Nine acts can conceal the wrong first choice</h2>
+<p>Require exactly one effective, authorized proposal. Start by excluding immediate undo, then relax the contract. Keep one fixed Boolean answer to every local comparison pattern wherever it occurs. A prefix is a pair of runs of the same rule on E and U.</p>
+<div class="row"><label>Contract <select id="order"><option>Unordered · exclude undo</option><option>Oriented · exclude undo</option><option>Unordered · allow undo</option></select></label>
+<label><input type="checkbox" id="reversible">Require reversible return</label><label>Run <select id="run"></select></label>
+<button id="fail">Last surviving 128 prefix</button></div>
+<div class="plate" id="choice"></div><div class="results" id="cstats"></div><aside id="ctext"></aside>
+<p class="muted">The prefix bars count records that begin with 128. They need only be feasible to that length. The continuing runs below them are listed through their first repeated cut. A dot marks the start of the repeating part.</p></section>
+<section id="bank"><div class="over">03 &nbsp; / &nbsp; Richer repeated contact</div>
+<h2>A fixed resident may be unreachable</h2>
+<p>Now allow the paid anonymous contact of Report 56. Compare the whole graph’s symmetries with operands that the circuit can actually construct. The last row excludes the previous actor.</p>
+<div class="row"><label>Panel <select id="panel"><option>8 · 7 → 39</option><option>8 · Both encounters</option><option>8 · Blind 1 → 17</option><option>6 · 7 → 39</option></select></label></div>
+<div class="plate" id="ability"></div><aside id="atext"></aside></section>
+<section id="debt"><div class="over">04 &nbsp; / &nbsp; Preserving future permissions</div>
+<h2>When can a later veto be seen?</h2>
+<p>Two copies of E start at the same cut with 35 held. The lower one refuses the request at (103, 71). Each refinement looks one request further ahead. Equal colors within a column indicate agreement at the chosen depth.</p>
+<div class="row"><label>Depth <input id="depth" type="range" value="2" min="0" max="4"></label><label><input type="checkbox" id="read">Expose current permission</label><button id="advance">One more request</button></div>
+<div class="plate" id="future"></div><aside id="ftext"></aside></section>
+<section id="flow"><div class="over">05 &nbsp; / &nbsp; Weakest monotone progress condition</div>
+<h2>Can activity bypass the debt?</h2>
+<p>Consider all cycles that leave the target unpaid. Each row shows a maximal set of boundaries that can continue together on such a path. Pledge recurring activity at the selected boundaries. If a row contains every pledge, delay can still last forever.</p>
+<div class="row"><label>Unpaid graph <select id="trap"></select></label>
+<label><input type="checkbox" id="A" checked>A</label><label><input type="checkbox" id="B">B</label><label id="cl"><input type="checkbox" id="C">C</label></div>
+<div id="threat" class="plate"></div><aside id="ptext"></aside></section>
+<section id="map"><div class="over">06 &nbsp; / &nbsp; Dependency diagram</div><h2>Where the assumptions enter</h2><div class="plate" id="deps"></div>
+<p>Authorization, sole eligibility and actual service are separate conditions. Even a complete proof of a unique viable orbit is compatible with a world that stops before the next handoff.</p></section></main>
+<footer>Relational origin · Standalone mathematical atlas. All figures and checks are available in the accompanying replay package.</footer>
+<script>
+const data=@@DATA@@
+@@UTIL@@
+const U=()=>index('case'),Q=()=>data.guards.Q[U()],B=(t,x,y)=>dot(mul(t.J,x),y)
+const names=['E','U']
+function lanes(t,F,R){
+ let x=t.x,y=t.y,out=[]
+ for(let i=0;i<4;i++){
+  const a=x^y,d=F.filter(v=>B(t,v,x)&&B(t,v,y)),g=d.filter(v=>R.every(j=>B(t,j,v^a)))
+  out.push([x,y,a,d,g])
+  if(g.length!==1)break
+  x=y;y^=g[0]
+ }
+ return out
+}
+let timer=null
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play cycle'}
+function cycle(reset=false){
+ const t=Q(),R=index('ref')?[clamp('anchor',0,(1<<t.n)-1)]:[3,35],L=names.map(k=>lanes(t,t[k],R))
+ $('anchor').disabled=!index('ref');let limit=Math.min(...L.map(p=>p.length))-1
+ $('phase').max=limit;if(reset)$('phase').value=0
+ const k=val('phase'),halt=$('stop').checked
+ let ok=L.every(l=>l.length===4&&l.at(-1)[4].length===1)
+ let s=line(500,71,500,385)
+ for(let d=0;d<2;d++){
+  let F=t[names[d]],l=L[d],h=d*480+30,[x,y,a,both,go]=l[k],w=439/F.length
+  s+=text(h,92,names[d]+'    /    '+x+' → '+y,21,navy,'start',650)+text(h+449,91,'Prior actor '+a,16,grey,'end')
+  ;['Resident','Hits both versions','Also witnessed by every reference'].forEach((j,r)=>{
+    let py=125+r*70;s+=text(h,py,j,15,grey)
+    F.forEach((v,i)=>{let on=[F,both,go][r].includes(v),c=!r?navy:r===1?grey:go.length===1?teal:red
+     s+=box(h+i*w,py+8,w-5,32,on?c:'#e5e8e5',5)+mid(h+i*w+(w-5)/2,py+30,on?v:'·',16,on?white:grey)})
+   })
+  let choice=go.length===1?go[0]:null
+  s+=box(h,323,438,45,choice?pale:'#f5dfdb')+mid(h+219,352,choice?('Offer '+choice+(halt?'    /    held':'    →    value '+(y^choice))):go.length?'Conflict   ·   '+go.length+' offers':'No offer',18,choice?teal:red)
+  for(let j=0;j<4;j++){
+   let u=h+j*111;s+=box(u,401,101,51,j===k?navy:white,6)
+   let cut=l[j];s+=mid(u+50,432,cut?cut[0]+' → '+cut[1]:'–',15,j===k?white:grey)
+  }
+ }
+ s+=text(31,485,'Cuts on the proposed route     •     filled boxes show the inspected edge',15,grey)
+ plate('square',507,'Rank '+t.n+'   /   Hold '+R.join(' and '),'CONTACT   •   CUT '+(k+1)+' OF '+(limit+1),s)
+ let a=L.map(p=>p[k][4].length)
+ cards('stats',[['offers on E',a[0]],['offers on U',a[1]],['joint four-cycle',ok?'Unique':'Fails'],['progress premise',halt?'Withheld':'Supplied']])
+ $('hint').textContent=halt?'The same comparison facts and local offers are present. No handoff is issued. The remaining boxes describe possible future cuts only.':ok?'Every edge has a unique proposal. Swapping the target roles applies the inverse. Each further shared handoff is assumed to take place.':'Inspect the last available cut. A collision or a missing offer defeats unique continuation in at least one installation.'
+ $('play').disabled=halt||!ok
+ return L
+}
+function reset(){pause();cycle(true)}
+$('case').onchange=()=>{$('ref').selectedIndex=U()?1:0;reset()}
+$('ref').onchange=reset;$('anchor').onchange=reset;$('stop').onchange=()=>{pause();cycle()}
+for(let [id,z]of [['held',35],['wrong',3],['split',105]])$(id).onclick=()=>{$('case').selectedIndex=0;$('ref').selectedIndex=1;$('anchor').value=z;reset()}
+$('phase').oninput=()=>{pause();cycle()}
+for(let [id,z]of [['back',-1],['next',1]])$(id).onclick=()=>{pause();$('phase').value=val('phase')+z;cycle()}
+$('play').onclick=()=>{if(timer!==null){pause();return}
+ $('play').textContent='Pause';timer=setInterval(()=>{$('phase').value=(val('phase')+1)%4;cycle()},850)}
+let cases=[],failure=false
+function choices(){
+ let T=data.sections[index('order')]
+ cases=T.traces.filter(row=>!$('reversible').checked||row.pre.every(x=>!x))
+ options('run',cases.map((r,i)=>[i,'#'+(i+1)+'  /  starts '+r.E[0]]))
+ failure=false;choice()
+}
+function choice(){
+ let D=data.sections[index('order')],r=cases[val('run')],L=data.sections[0].prefixes.map(a=>a.length)
+ if(failure){let t=data.sections[0].prefixes.at(-2).at(0);r={E:t[0],U:t[1],pre:[-1,-1]}}
+ let s=text(30,91,'Benchmark   /   128 first, unordered references, no undo',17,navy)
+ L.forEach((v,i)=>{let x=70+i*95,h=132*v/66;s+=box(x-26,272-h,52,Math.max(h,3),v?teal:red,3)+mid(x,259-h,v,17,v?teal:red)+mid(x,300,i+1,15,grey)})
+ s+=line(30,276,966,276)+text(30,334,'Number of commits per world',15,grey)+line(30,350,970,350)
+ s+=text(30,384,failure?'A feasible nine-act prefix    /    no joint tenth move':('Continuing run '+(val('run')+1)+'    /    '+(D.undo?'unordered, undo allowed':D.ordered?'separate roles':'interchangeable ends')),18,navy,'start',650)
+ for(let d=0;d<2;d++){
+  let p=r[names[d]],w=Math.min(63,881/p.length),y=417+59*d
+  s+=text(30,y+13,names[d],20,navy,'start',700)
+  p.forEach((v,j)=>{let x=82+w*j;s+=box(x,y-11,w-4,39,v===128?'#f3ded7':v===64?pale:white)+mid(x+w/2-2,y+15,v,Math.min(16,(w-6)/1.9),v===128?red:navy)
+   if(j===r.pre[d])s+=circ(x+w/2-2,y-15,5,teal)})
+ }
+ plate('choice',525,'The first-act test','FIXED WIRING    •    RANK 8',s)
+ let a=cases.filter(v=>v.E[0]===64).length;cards('cstats',[[ 'continuing run pairs',cases.length],['start with 64',a],['start with 128',cases.length-a],['return to start',cases.filter(r=>r.pre.every(z=>!z)).length]])
+ $('ctext').textContent=failure?'Nine requests in each world still allow the other first decision. At depth ten no consistent assignment survives.':D.undo?'Undo allows 128 to repeat. Requiring the starting cut to recur still leaves just the four-cycle.':D.ordered?'Supplying distinct roles for 3 and 35 permits both initial choices.':'Every continuing program starts at 64. Reversibility also fixes the later acts on the reachable orbit.'
+ return r
+}
+$('fail').onclick=()=>{$('order').selectedIndex=0;$('reversible').checked=false;choices();failure=true;choice()}
+$('order').onchange=choices;$('reversible').onchange=choices;$('run').onchange=()=>{failure=false;choice()}
+
+function ability(){
+ let p=index('panel'),a=data.ability[p],s=line(500,70,500,346)
+ a.rows.forEach((r,d)=>{
+  let x=31+490*d,w=438/a.n
+  s+=text(x,94,names[d]+'   /   '+r.group+' symmetr'+(r.group===1?'y':'ies'),19,navy,'start',600)
+  for(let [j,[label,arr]]of [['Fixed by symmetry',r.fixed],['Generated by contact',r.built],['Generated and a fresh hit',r.usable]].entries()){
+   let y=130+j*76;s+=text(x,y,label,16,grey)
+   r.F.forEach((v,i)=>{let ok=arr.includes(v);s+=box(x+w*i,y+10,w-4,36,ok?[navy,teal,'#9e5425'][j]:'#e4e6e4')+mid(x+w*i+(w-4)/2,y+34,v,16,ok?white:'#7b888d')})
+  }
+  s+=text(x,363,r.dead?'Only fresh result '+r.dead+'   /   blocked next':'Available choices    '+r.usable.join('  ·  '),16,r.dead?red:navy)
+ })
+ plate('ability',389,'Operand supply    /    '+a.X.join('   '),'RANK '+a.n+'   •   PAID FEEDBACK',s)
+ $('atext').textContent=['In U, 11 and 16 are individually fixed, but neither can be constructed. Acting by 7 leaves no fresh move.','With all four retained operands, repeated contact can construct every resident value. Authorization and a sole proposal are still separate requirements.','A common word acts by 1 in E and 7 in U. The two outcomes are different and all internal scalar observations still agree. Both lack a fresh continuation.','The intrinsic involution of the ordinary aggregate exchanges 16 and 32. The rank-six native program uses it for a cycle on 7, 39, 55 and 23.'][p]
+}
+$('panel').onchange=ability
+function future(){
+ const F=data.future.future,r=+$('read').checked;$('depth').max=4-r
+ let k=val('depth')+r,Z=F.layers[k],s=''
+ for(let i=0;i<4;i++){
+  let x=195+193*i,hit=Z[i]!==Z[i+4]
+  s+=mid(x+82,100,F.pairs[i].join(' → '),20,navy)+mid(x+82,127,'Reference bits '+F.labels[i].join(''),15,grey,500)
+  for(let j=0;j<2;j++){
+   let y=154+117*j,c=hit&&j?red:teal
+   s+=box(x,y,165,76,c)+mid(x+82,y+32,'Class '+(Z[i+4*j]+1),18,white)+mid(x+82,y+57,F.edges[i+4*j][0][0]==='denied'?'Veto at this cut':'Permitted',14,white,500)
+   if(i!==3)s+=mid(x+179,y+45,'→',19,grey)
+  }
+  s+=mid(x+82,387,hit?'Distinguished':'Still equal',15,hit?red:grey)
+ }
+ s+=text(28,197,'Continuous',17,navy)+text(28,313,'With veto',17,navy)
+ plate('future',419,'Future depth '+val('depth')+'    /    '+new Set(Z).size+' classes',r?'READINESS VISIBLE':'REPLY ONLY',s)
+ $('ftext').textContent=(Z[0]===Z[4]?'At the initial 7 → 39 cut the two records still agree.':'The initial 7 → 39 cut now needs two different records.')+' The permission annotations describe the test world. They enter the present record only when exposed.'
+ return Z
+}
+$('read').onchange=future;$('depth').oninput=future;$('advance').onclick=()=>{$('depth').value=val('depth')+1;future()}
+const letters=z=>['A','B','C'].filter((s,i)=>z>>i&1).join(' + ')||'None'
+function progress(){
+ let t=data.future.contracts[index('trap')],m=t.m,pledge=sum(seq(m).map(i=>+$(String.fromCharCode(65+i)).checked<<i)),s=''
+ $('cl').hidden=m!==3;$('cl').style.display=m===3?'flex':'none'
+ for(let j=0;j<m;j++){
+  let x=250+133*j
+  s+=mid(x,92,String.fromCharCode(65+j),19,navy)+mid(x,116,(pledge>>j&1)?'Pledged':'Optional',15,(pledge>>j&1)?teal:grey,500)
+ }
+ t.maximal.forEach((u,i)=>{
+  let y=165+i*76,g=!(pledge&~u)
+  s+=text(35,y+5,'Trap '+(i+1),18,grey)
+  seq(m).forEach(j=>{let x=250+j*133,on=u>>j&1;s+=box(x-54,y-24,108,48,on?navy:'#e2e7e4')+mid(x,y+5,on?'Active':'Quiet',16,on?white:grey)})
+  s+=text(621,y+5,g?'Can avoid payment':'Excluded by pledge',19,g?red:teal,'start',600)
+ })
+ let ok=t.safe.includes(pledge),y=163+76*t.maximal.length
+ s+=line(32,y-20,968,y-20)+text(34,y+17,'Minimal sufficient sets',17,grey)+text(284,y+17,t.minimal.map(letters).join('   or   ')||'Impossible here',20,navy,'start',650)+text(962,y+17,ok?'Sufficient':'Insufficient',20,ok?teal:red,'end',700)
+ plate('threat',y+53,'Progress    /    '+t.name.toUpperCase(),'PLEDGE    •    '+letters(pledge),s)
+ $('ptext').textContent=['With no unpaid cycles beyond stopping, either recurring source suffices. No single named source is uniquely necessary.','Recurring activity at A alone can bypass payment. B transfers progress.','Each boundary can continue alone on a different unpaid branch. Both must continue to rule out both traps.','One unpaid walk can visit both sources forever. Every proposed combination of these pledges fails.','B can recur in either trap. Requiring A and C together excludes both.'][index('trap')]
+ return ok
+}
+for(const id of ['trap','A','B','C'])$(id).onchange=progress
+function deps(){
+ let rows=[
+ ['Actual cut','Supplied target and versions','Same residents, held references'],
+ ['Local comparison','F7–F10 and F18','No actor identifier'],
+ ['Offer','Exactly one legal local line','Or a conflict and no choice'],
+ ['Shared request','Supplied noninverse demand','Protected until discharge'],
+ ['Commit','Supplied coupling to the gate','Actual write and handoff'],
+ ['Reuse','Four cuts return to the start','Under stable permissions'],
+ ['Progress','Supplied recurrence premise','Or a stopped world'],
+ ['Transfer','Exclude every unpaid trap','For this fixed incidence'],
+ ['Future state','F15–F16 and F21–F22','Distinguish a later refusal']]
+ let s='';rows.forEach(([h,u,v],i)=>{
+  let x=30+(i%3)*323,y=81+Math.floor(i/3)*128,extra=[0,3,4,6].includes(i)
+  s+=box(x,y,286,102,extra?'#f6e2d6':pale)+box(x,y,5,102,extra?red:teal,3)+text(x+17,y+29,h,19,navy,'start',650)+text(x+17,y+57,u,15,grey)+text(x+17,y+81,v,15,grey)
+  if(i%3!==2)s+=mid(x+303,y+57,'→',22,grey)
+  if(i===2||i===5)s+=mid(x+143,y+121,'↓',20,grey)
+  if(i===7)s+=mid(x+143,y-8,'↑',20,grey)
+ })
+ s+=circ(42,477,7,red)+text(58,483,'Operational premise',16,grey)+circ(344,477,7,teal)+text(360,483,'Derived test or consequence',16,grey)
+ plate('deps',511,'What forces the next act?','DEPENDENCY LEDGER',s)
+}
+options('trap',data.future.contracts.map((v,i)=>[i,v.name]));$('trap').selectedIndex=2
+cycle();choices();ability();future();progress();deps()
+</script></html>

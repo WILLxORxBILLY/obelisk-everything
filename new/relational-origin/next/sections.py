@@ -1,7 +1,7 @@
 """All local decisions consistent with each world. No command receives a state index."""
 from guards import *
 
-def enumerate_runs(ordered,record=True):
+def enumerate_runs(ordered,undo=False):
     b=pair(8);_,E,U=bank(8)
     def observation(x,y,v):
         endpoints=[(b[x][j],b[y][j],b[v][j])for j in (3,35)]
@@ -12,7 +12,7 @@ def enumerate_runs(ordered,record=True):
     def moves(i,x,y,truth):
         Q=row(i,x,y)
         for v,t in Q:
-            if v==x^y:continue
+            if not undo and v==x^y:continue
             if any((t==l)!=(u==v) or truth.get(l,u==v)!=(u==v)for u,l in Q):continue
             yield v,{**truth,**{l:u==v for u,l in Q}}
     def solve(i,x,y,truth,seen,path):
@@ -32,12 +32,12 @@ def enumerate_runs(ordered,record=True):
             for v in path:
                 prior.append((x,y))
                 assert [u for u in F if b[y][u] and truth.get(observation(x,y,u),False)]==[v]
-                assert v!=x^y
+                assert undo or v!=x^y
                 x,y=y,y^v
             assert (x,y)==prior[index] and len(set(prior))==len(prior)
     # Independent simultaneous prefix search. No observation of the other execution.
     depthcounts=[];failed=[]
-    if not ordered:
+    if not ordered and not undo:
         live=[(7,39,7,39,{},[],[])]
         for depth in range(1,40):
             future=[]
@@ -54,15 +54,20 @@ def enumerate_runs(ordered,record=True):
     result=Counter((p[0],q[0])for (p,_),(q,_),_ in A)
     loops=[(p,q)for (p,j),(q,k),_ in A if j==k==0]
     assert len(loops)==(5 if ordered else 1)
-    assert (len(A),result[64,64],result[128,128])==((629,265,364)if ordered else (12,12,0))
+    if undo:
+        assert not ordered and (len(A),result[64,64],result[128,128])==(347,125,222)
+        assert any(p==q==[128]*3 and j==k==1 for (p,j),(q,k),_ in A)
+    else:
+        assert (len(A),result[64,64],result[128,128])==((629,265,364)if ordered else (12,12,0))
+    if not ordered:assert loops==[([64,32,64,32],[64,32,64,32])]
     # Count total truth tables, including choices never queried. 8 unordered triples
     # with repetition, or 8*8 ordered. Inputs at silent v are outside the domain.
     N=128 if ordered else 72
     totals=sum(1<<(N-len(t))for _,_,t in A)
-    print('ordered' if ordered else 'unordered','traces',len(A),'first',dict(result),'start cycles',len(loops),'viable total tables',totals)
+    print('undo' if undo else 'ordered' if ordered else 'unordered','traces',len(A),'first',dict(result),'start cycles',len(loops),'viable total tables',totals)
     print(' simultaneous prefixes starting at 128',depthcounts)
-    if not ordered:print('  maximal length',failed[-2][:2])
-    return dict(ordered=ordered,total=str(totals),prefixes=failed,
+    if not ordered and not undo:print('  maximal length',failed[-2][:2])
+    return dict(ordered=ordered,undo=undo,total=str(totals),prefixes=failed,
                 traces=[dict(E=p,U=q,pre=[j,k],assigned=len(t))for (p,j),(q,k),t in A])
 if __name__=='__main__':
-    save('sections.json',json.dumps([enumerate_runs(i)for i in (False,True)],separators=(',',':'))+'\n')
+    save('sections.json',json.dumps([enumerate_runs(False),enumerate_runs(True),enumerate_runs(False,True)],separators=(',',':'))+'\n')

@@ -5,16 +5,14 @@ import subprocess,tempfile,os
 
 def run(n):
     J,E,U=bank(n);roles=lambda c:[c+str(i)for i in range(n)]
-    labels=['left','issuer','aux','blind','otheractor']
-    z=ports(J,labels+roles('e')+roles('u')+['v'+str(i)for i in E],(7,32,3,1,16)+E+U+E)
-    z+=['zero = other(left,left)','live = turn(issuer,left)']
+    labels=['left','aux','blind']
+    z=ports(J,labels+roles('e')+roles('u')+['v'+str(i)for i in E],(7,3,1)+E+U+E)
+    z+=['zero = other(left,left)']
     put=lambda e:emit(z,e)
     def d(a,x):return put(diff(a,x))
     def plus(*args):return put(combine(args))
     def L(F,x):return plus(*[d(v,x)for v in F])
     def turn(a,x):return put(f'turn({a},{x})')
-    if n==8:
-        z+=['held = turn(issuer,aux)','quietstart = turn(otheractor,blind)']
     tracks=[];expected=[];votes=[];voteExpected=[];back=[];stages=[]
     def step(F,x,y,refs):
         a=plus(x,y)
@@ -30,8 +28,14 @@ def run(n):
         return plus(y,*lines),lines
     for name,F in [('e',E),('u',U)]:
         rows=roles(name)
-        for refs in ([['held'],['aux','held'],['held','aux']] if n==8 else [[]]):
-            x,y='left','live'
+        # Preparation uses the installed position itself. No role name passes to the subsequent guard.
+        assert F[5]==32 and F[4]==16
+        live=turn(rows[5],'left')
+        if n==8:
+            held=turn(rows[5],'aux')
+            quietstart=turn(rows[4],'blind')
+        for refs in ([[held],['aux',held],[held,'aux']] if n==8 else [[]]):
+            x,y='left',live
             X,Y=7,39
             for a in ([64,32,64,32]if n==8 else [16,32,16,32]):
                 z1,lines=step(rows,x,y,refs)
@@ -42,7 +46,7 @@ def run(n):
                 back.append(plus(x,prev))
                 X,Y=Y,Y^a;x,y=y,z1
         if n==8:
-            x='blind';y='quietstart'
+            x='blind';y=quietstart
             a=L(rows,x)
             wanted=plus(*[d(d(v,y),a)for v in rows])
             reference=L(rows,wanted)
@@ -50,8 +54,8 @@ def run(n):
             votes.extend(pole);voteExpected.extend(v if v==(1 if F==E else 7) else 0 for v in F)
             tracks.append(plus(y,*pole));expected.append(16 if F==E else 22)
             # Same authorized cut, followed either by an actual commit or by no commit.
-            result,lines=step(rows,'left','live',['aux','held'])
-            stages.extend([result,'live',turn(plus(result,'live'),result)])
+            result,lines=step(rows,'left',live,['aux',held])
+            stages.extend([result,live,turn(plus(result,live),result)])
     # Only here do data axes and population labels enter. No read feeds an internal term.
     read(z,'outputbank',tracks,J);read(z,'contributions',votes,J);read(z,'reversed',back,J)
     z+=['case diffs = '+vec(back),'read failed = compare(left,diffs)',
@@ -70,7 +74,7 @@ def run(n):
     print(n,'native outputs',expected,'checked',len(votes),'individual proposals and',len(back),'reverse updates')
     # A generated profile is refused wherever a real port is required.
     if n==8:
-        bad='\n'.join(z[:7]+['line denied = line(left,live)'])+'\n'
+        bad='\n'.join(z[:6]+['line denied = line(left,t5)'])+'\n'
         save('Denied.obl',bad)
         p=subprocess.run([os.environ['B'],'run','Denied.obl'],text=True,capture_output=True)
         assert p.returncode and 'generated profiles are not boundary ports' in p.stderr,(p.returncode,p.stderr)
