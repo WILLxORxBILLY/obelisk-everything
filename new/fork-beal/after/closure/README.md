@@ -13,3 +13,15 @@ python3 -IB polar.py | diff -u polar.log -
 ~~~
 
 * [G1–6 · Graph responses](graph/README.md) · [New proof](graph/Graph.lean) · [Source check](graph/source.py) · [Seven checks at Claude’s pin](graph/source.log) · [Graph data](graph/graph.json) · [Rerun](graph/README.md#g6-replay-and-scope)
+
+* [N1–4 · Derivative norms and clique separation](NORM.md) · [Program](norm.py) · [Data](norm.json) · [Results](norm.log)
+
+~~~sh
+python3 -IB norm.py | diff -u norm.log -
+~~~
+
+| Side | Source | Reply | Formula | Witness |
+|---|---|---|---|---|
+| 6 | [source](case6.source.gz) | [reply](case6.reply.gz) | [cnf](case6.cnf.gz) | [model](case6.model.gz) |
+| 10 | [source](case10.source.gz) | [reply](case10.reply.gz) | [cnf](case10.cnf.gz) | [model](case10.model.gz) |
+| 16 | [source](case16.source.gz) | [reply](case16.reply.gz) | [cnf](case16.cnf.gz) | [model](case16.model.gz) |

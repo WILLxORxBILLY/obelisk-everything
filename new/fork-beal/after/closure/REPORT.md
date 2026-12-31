@@ -19,3 +19,11 @@ The equivalence at the unrestricted boundary is precise. Even mean estimation fo
 Claude's all-size theorem at a45c65e2 makes the distinction exact. There are $B_n=(3^n+3)/6$ colour orbits on $n\ge1$ ports, so there are $2^{B_n}$ possible response languages and the sharp worst-case response record needs $B_n$ bits. The realization may use very large graphs.
 
 With the additional promise of a nonempty response, real rank below three on all cuts in even one order forces every word to be possible. At rank three exact response compilation from a graph is equivalent to $P=NP$, even with a baseline colouring supplied. The rank concerns a boundary after existentially hiding interior vertices. Constructing a hidden witness can already be SAT-hard as a search task for full relations under a feasibility promise. Conversely, the explicit affine graphs have exponential rank in **every** order but admit exact prefix counts and witness construction by elimination. A graph record, a computed answer, a feasible extension and a particular earlier colouring are four different outputs.
+
+## 3. A stronger pricing barrier and a working certificate
+
+[Derivative norm proof and literal formulas](NORM.md)
+
+For three complete graphs with private edge bits, each cubic term shares variables with many others. Even with twice the necessary budget, signed prices using only bounded higher-degree interaction and polynomial rank in arbitrary individual orders need superpolynomial total weight. This holds up to interaction degree $o(m/\log m)$ on cliques of side $m$. The restriction is on the price, not an unrestricted computational lower bound.
+
+The compiler uses a uniform subspace of shifts, giving a conservative bound by a mean square on cosets. On literal G1 instances with additional restrictions it charges only the larger event. On 523 input bits, 1,604 quadratic contractions suffice for a 20.37% reservation at a 25% budget and a verified model of a 569,954-bit formula. Extra restrictions can make other proofs much cheaper. The pricing lower bound is for the larger event alone.
