@@ -1,0 +1,238 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Independent evaluator 4b0ac2414d5e29bb77823b81e0a350afbd544ad51dc76d72bc12c1680d5c24a0
+Step.obl 8b30615a653c3c5360c67562f07d852531ffe2833e14595800aca7be44e3c5e0
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 covers refuted {'answers': [1, 0], 'collision': [0, 9], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+4 covers refuted {'answers': [0, 1], 'collision': [0, 7], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 3}
+5 covers refuted {'answers': [0, 1], 'collision': [0, 8], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 3}
+6 covers refuted {'answers': [1, 0], 'collision': [0, 8], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [1, 0], 'collision': [0, 9], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+8 covers refuted {'answers': [1, 0], 'collision': [0, 4], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+9 force refuted {'least_false': 0, 'least_true': 4, 'status': 'free'}
+10 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+11 covers refuted {'answers': [0, 1], 'collision': [0, 7], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 3}
+12 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+13 covers refuted {'answers': [0, 1], 'collision': [0, 9], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 3}
+79 read columns match the independent evaluator
+14 judgments and 14 isolated reversals
+Isolated fault read wire0 = compare(p5,ingress) -> read wire0 = compare(p4,ingress) fails only 0
+Isolated fault read k10 = other(j10,j11) -> read k10 = j10 fails only 0
+Isolated fault read d0 = compare(p5,lifted) -> read d0 = compare(p4,lifted) fails only 1
+Isolated fault read tag = compare(p7,lifted) -> read tag = compare(p6,lifted) fails only 2
+Isolated fault read tagTickend0 = branch(tag,n0,tagTick0) -> read tagTickend0 = tagTick0 fails only 10
+Isolated fault read signTickendh = branch(h,nh,signTickh) -> read signTickendh = signTickh fails only 12
+Raw certify exit 2 missing StandardComplexity 800416ac10af7d9812b50e6122e4cbd2cd86422cc1503d0024b3939e3bf32877
+'Cert_Step.modelD_valid' depends on axioms: [propext]
+'Cert_Step.alg_a3_verified' depends on axioms: [propext]
+'Cert_Step.alg_a26_verified' depends on axioms: [propext]
+'Cert_Step.alg_a73_verified' depends on axioms: [propext]
+'Cert_Step.alg_a97_verified' depends on axioms: [propext]
+'Cert_Step.alg_a125_verified' depends on axioms: [propext]
+'Cert_Step.alg_a164_verified' depends on axioms: [propext]
+'Cert_Step.alg_a192_verified' depends on axioms: [propext]
+'Cert_Step.alg_a236_verified' depends on axioms: [propext]
+'Cert_Step.alg_a515_verified' depends on axioms: [propext]
+'Cert_Step.alg_a832_verified' depends on axioms: [propext]
+'Cert_Step.alg_a948_verified' depends on axioms: [propext]
+'Cert_Step.alg_v0_verified' depends on axioms: [propext]
+'Cert_Step.alg_v3_verified' depends on axioms: [propext]
+'Cert_Step.alg_v5_verified' depends on axioms: [propext]
+'Cert_Step.alg_v6_verified' depends on axioms: [propext]
+'Cert_Step.alg_v7_verified' depends on axioms: [propext]
+'Cert_Step.alg_v9_verified' depends on axioms: [propext]
+'Cert_Step.alg_v10_verified' depends on axioms: [propext]
+'Cert_Step.alg_v11_verified' depends on axioms: [propext]
+'Cert_Step.alg_v12_verified' depends on axioms: [propext]
+'Cert_Step.alg_v13_verified' depends on axioms: [propext]
+'Cert_Step.alg_v14_verified' depends on axioms: [propext]
+'Cert_Step.alg_v15_verified' depends on axioms: [propext]
+'Cert_Step.alg_v17_verified' depends on axioms: [propext]
+'Cert_Step.alg_v18_verified' depends on axioms: [propext]
+'Cert_Step.alg_v19_verified' depends on axioms: [propext]
+'Cert_Step.alg_v20_verified' depends on axioms: [propext]
+'Cert_Step.alg_v21_verified' depends on axioms: [propext]
+'Cert_Step.alg_v22_verified' depends on axioms: [propext]
+'Cert_Step.alg_v23_verified' depends on axioms: [propext]
+'Cert_Step.alg_v24_verified' depends on axioms: [propext]
+'Cert_Step.alg_v25_verified' depends on axioms: [propext]
+'Cert_Step.alg_v26_verified' depends on axioms: [propext]
+'Cert_Step.alg_v27_verified' depends on axioms: [propext]
+'Cert_Step.alg_v28_verified' depends on axioms: [propext]
+'Cert_Step.alg_v29_verified' depends on axioms: [propext]
+'Cert_Step.alg_v30_verified' depends on axioms: [propext]
+'Cert_Step.alg_v31_verified' depends on axioms: [propext]
+'Cert_Step.alg_v33_verified' depends on axioms: [propext]
+'Cert_Step.alg_v34_verified' depends on axioms: [propext]
+'Cert_Step.alg_v35_verified' depends on axioms: [propext]
+'Cert_Step.alg_v36_verified' depends on axioms: [propext]
+'Cert_Step.alg_v37_verified' depends on axioms: [propext]
+'Cert_Step.alg_v38_verified' depends on axioms: [propext]
+'Cert_Step.alg_v39_verified' depends on axioms: [propext]
+'Cert_Step.alg_v40_verified' depends on axioms: [propext]
+'Cert_Step.alg_v41_verified' depends on axioms: [propext]
+'Cert_Step.alg_v42_verified' depends on axioms: [propext]
+'Cert_Step.alg_v43_verified' depends on axioms: [propext]
+'Cert_Step.alg_v44_verified' depends on axioms: [propext]
+'Cert_Step.alg_v45_verified' depends on axioms: [propext]
+'Cert_Step.alg_v46_verified' depends on axioms: [propext]
+'Cert_Step.alg_v47_verified' depends on axioms: [propext]
+'Cert_Step.alg_v48_verified' depends on axioms: [propext]
+'Cert_Step.alg_v49_verified' depends on axioms: [propext]
+'Cert_Step.alg_v50_verified' depends on axioms: [propext]
+'Cert_Step.alg_v51_verified' depends on axioms: [propext]
+'Cert_Step.alg_v52_verified' depends on axioms: [propext]
+'Cert_Step.alg_v53_verified' depends on axioms: [propext]
+'Cert_Step.alg_v54_verified' depends on axioms: [propext]
+'Cert_Step.alg_v55_verified' depends on axioms: [propext]
+'Cert_Step.alg_v56_verified' depends on axioms: [propext]
+'Cert_Step.alg_v57_verified' depends on axioms: [propext]
+'Cert_Step.alg_v58_verified' depends on axioms: [propext]
+'Cert_Step.alg_v59_verified' depends on axioms: [propext]
+'Cert_Step.alg_v60_verified' depends on axioms: [propext]
+'Cert_Step.alg_v61_verified' depends on axioms: [propext]
+'Cert_Step.alg_v62_verified' depends on axioms: [propext]
+'Cert_Step.alg_v63_verified' depends on axioms: [propext]
+'Cert_Step.j_0_force_checked' depends on axioms: [propext]
+'Cert_Step.j_1_force_checked' depends on axioms: [propext]
+'Cert_Step.j_2_force_checked' depends on axioms: [propext]
+'Cert_Step.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_9_force_checked' depends on axioms: [propext]
+'Cert_Step.j_10_force_checked' depends on axioms: [propext]
+'Cert_Step.j_11_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Step.j_12_force_checked' depends on axioms: [propext]
+'Cert_Step.j_13_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 df8627d1394132ff4f603fdea7fe3f9e3ff94e1fd3e9f0e3f14360280d8c34c3
+Census.obl e0a8f937de1037bc3b2e484b9bd011f4725e3529e6051d3645a33323fcd3af04
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 covers refuted {'answers': [1, 0], 'collision': [0, 2], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+7 covers refuted {'answers': [0, 1], 'collision': [0, 4], 'shared_record': 1, 'status': 'collision', 'supplement_labels': 2}
+8 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+9 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+10 force refuted {'least_false': 3, 'least_true': 15, 'status': 'free'}
+11 force proved {'least_witness': 3, 'status': 'forced', 'value': False}
+829 read columns match the independent evaluator
+12 judgments and 12 isolated reversals
+Isolated fault produce(v0,v1) -> v1 fails only 0
+Isolated fault produce(v0,v2) -> v2 fails only 1
+Isolated fault produce(v0,v4) -> v4 fails only 2
+Isolated fault produce(v0,v8) -> v8 fails only 3
+Isolated fault produce(v0,v16) -> v16 fails only 4
+Isolated fault produce(v0,v32) -> v32 fails only 5
+Raw certify exit 2 missing StandardComplexity 9bc2fd0d9dbc5d4ef6c87cd30af1fa6202f5c7883fe50b0f0eb6e9d572063114
+'Cert_Census.modelD_valid' depends on axioms: [propext]
+'Cert_Census.alg_v0_verified' depends on axioms: [propext]
+'Cert_Census.alg_v3_verified' depends on axioms: [propext]
+'Cert_Census.alg_v5_verified' depends on axioms: [propext]
+'Cert_Census.alg_v6_verified' depends on axioms: [propext]
+'Cert_Census.alg_v7_verified' depends on axioms: [propext]
+'Cert_Census.alg_v9_verified' depends on axioms: [propext]
+'Cert_Census.alg_v10_verified' depends on axioms: [propext]
+'Cert_Census.alg_v11_verified' depends on axioms: [propext]
+'Cert_Census.alg_v12_verified' depends on axioms: [propext]
+'Cert_Census.alg_v13_verified' depends on axioms: [propext]
+'Cert_Census.alg_v14_verified' depends on axioms: [propext]
+'Cert_Census.alg_v15_verified' depends on axioms: [propext]
+'Cert_Census.alg_v17_verified' depends on axioms: [propext]
+'Cert_Census.alg_v18_verified' depends on axioms: [propext]
+'Cert_Census.alg_v19_verified' depends on axioms: [propext]
+'Cert_Census.alg_v20_verified' depends on axioms: [propext]
+'Cert_Census.alg_v21_verified' depends on axioms: [propext]
+'Cert_Census.alg_v22_verified' depends on axioms: [propext]
+'Cert_Census.alg_v23_verified' depends on axioms: [propext]
+'Cert_Census.alg_v24_verified' depends on axioms: [propext]
+'Cert_Census.alg_v25_verified' depends on axioms: [propext]
+'Cert_Census.alg_v26_verified' depends on axioms: [propext]
+'Cert_Census.alg_v27_verified' depends on axioms: [propext]
+'Cert_Census.alg_v28_verified' depends on axioms: [propext]
+'Cert_Census.alg_v29_verified' depends on axioms: [propext]
+'Cert_Census.alg_v30_verified' depends on axioms: [propext]
+'Cert_Census.alg_v31_verified' depends on axioms: [propext]
+'Cert_Census.alg_v33_verified' depends on axioms: [propext]
+'Cert_Census.alg_v34_verified' depends on axioms: [propext]
+'Cert_Census.alg_v35_verified' depends on axioms: [propext]
+'Cert_Census.alg_v36_verified' depends on axioms: [propext]
+'Cert_Census.alg_v37_verified' depends on axioms: [propext]
+'Cert_Census.alg_v38_verified' depends on axioms: [propext]
+'Cert_Census.alg_v39_verified' depends on axioms: [propext]
+'Cert_Census.alg_v40_verified' depends on axioms: [propext]
+'Cert_Census.alg_v41_verified' depends on axioms: [propext]
+'Cert_Census.alg_v42_verified' depends on axioms: [propext]
+'Cert_Census.alg_v43_verified' depends on axioms: [propext]
+'Cert_Census.alg_v44_verified' depends on axioms: [propext]
+'Cert_Census.alg_v45_verified' depends on axioms: [propext]
+'Cert_Census.alg_v46_verified' depends on axioms: [propext]
+'Cert_Census.alg_v47_verified' depends on axioms: [propext]
+'Cert_Census.alg_v48_verified' depends on axioms: [propext]
+'Cert_Census.alg_v49_verified' depends on axioms: [propext]
+'Cert_Census.alg_v50_verified' depends on axioms: [propext]
+'Cert_Census.alg_v51_verified' depends on axioms: [propext]
+'Cert_Census.alg_v52_verified' depends on axioms: [propext]
+'Cert_Census.alg_v53_verified' depends on axioms: [propext]
+'Cert_Census.alg_v54_verified' depends on axioms: [propext]
+'Cert_Census.alg_v55_verified' depends on axioms: [propext]
+'Cert_Census.alg_v56_verified' depends on axioms: [propext]
+'Cert_Census.alg_v57_verified' depends on axioms: [propext]
+'Cert_Census.alg_v58_verified' depends on axioms: [propext]
+'Cert_Census.alg_v59_verified' depends on axioms: [propext]
+'Cert_Census.alg_v60_verified' depends on axioms: [propext]
+'Cert_Census.alg_v61_verified' depends on axioms: [propext]
+'Cert_Census.alg_v62_verified' depends on axioms: [propext]
+'Cert_Census.alg_v63_verified' depends on axioms: [propext]
+'Cert_Census.j_0_force_checked' depends on axioms: [propext]
+'Cert_Census.j_1_force_checked' depends on axioms: [propext]
+'Cert_Census.j_2_force_checked' depends on axioms: [propext]
+'Cert_Census.j_3_force_checked' depends on axioms: [propext]
+'Cert_Census.j_4_force_checked' depends on axioms: [propext]
+'Cert_Census.j_5_force_checked' depends on axioms: [propext]
+'Cert_Census.j_6_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Census.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Census.j_8_force_checked' depends on axioms: [propext]
+'Cert_Census.j_9_force_checked' depends on axioms: [propext]
+'Cert_Census.j_10_force_checked' depends on axioms: [propext]
+'Cert_Census.j_11_force_checked' depends on axioms: [propext]
+Copy without unused import, exit 0 2e9027c2cd5fa225a9fc0ff1bcee74b26092d05d9bad767b256f383af9f7c651
+527 chronological turns and their inverse on 4096 active states, 8 closed laps, 286 inert names
+Full support for X, 512 distinct ordered pairs (X, next X), 4382 original rows checked
+All 18 projected records have full ordered-pair support on the cycle. Update mismatches [344, 188, 248, 262, 240, 268, 240, 188, 331, 330, 188, 342, 344, 342, 347, 218, 260, 0]
+Step 79 read columns of length 512
+Colour transitions (cycle) [[32, 50, 44], [50, 67, 75], [44, 75, 75]]
+Next zero after (0,1) or (2,1) 27/50 7/75
+Projected calibration vs cycle, mismatches in X, colour, sign [506, 330, 248]
+Shared input, divergent next values (phase,X,C,h,next X,next C,next h) [(0, 36, 2, 1, 50, 1, 1), (8, 36, 2, 1, 12, 2, 0)]
+C on current [(63, 63), (96, 96), (97, 97)] U/w 1
+D colour on current [(63, 63), (97, 97), (96, 96)] U/w 1
+C on next [(61, 65), (93, 99), (102, 92)] U/w 49980163/50061312
+new colour on current [(70, 56), (99, 93), (87, 107)] U/w 7098469/7151616
+pair on current [(18, 14), (24, 26), (21, 23), (29, 21), (34, 33), (33, 42), (23, 21), (41, 34), (33, 42)] U/w 56063213/56601600
+pair on next [(15, 17), (28, 22), (18, 26), (26, 24), (30, 37), (37, 38), (22, 22), (38, 37), (42, 33)] U/w 224541397/226406400
+Opposite signs in the unique 41-colour collision, starts 338 and 378
+Forward colour window 41 classes 511 current sign U/w 1/256
+Forward colour window 42 classes 512 current sign U/w 0
+unit ticks 512 signs [256, 256] colour [(63, 63), (96, 96), (97, 97)] U/w 1 d 6/7
+tagTick ticks 768 signs [384, 384] colour [(63, 95), (176, 192), (145, 97)] U/w 10323697/10553136 d 6/7
+signTick ticks 768 signs [256, 512] colour [(63, 126), (96, 192), (97, 194)] U/w 8/9 d 374/441
+Census 829 read columns, 2016 distinct unordered pairs, 1008 hits
+First offspring by type 0..63, total 62216 [0, 558, 1260, 606, 636, 1284, 630, 1514, 596, 1432, 528, 1430, 1410, 542, 1390, 786, 1328, 640, 1448, 662, 612, 156, 598, 1162, 736, 1392, 552, 1414, 1444, 636, 1430, 746, 558, 1650, 606, 1314, 1344, 636, 1448, 630, 1432, 552, 1430, 778, 760, 1410, 608, 1390, 640, 1312, 662, 1386, 1532, 612, 1400, 598, 1392, 464, 1414, 666, 636, 1444, 524, 1430]
+ingress total sign counts [256, 256] given B(63,X)=1 [128, 128]
+ingress colours given B(63,X)=1 [(40, 30), (38, 45), (50, 53)] balanced hit masks []
+first offspring total sign counts [30450, 31766] given B(63,X)=1 [16792, 15966]
+first offspring colours given B(63,X)=1 [(4194, 4050), (6454, 5850), (6144, 6066)] balanced hit masks []
+uniform nonzero total sign counts [31, 32] given B(63,X)=1 [16, 16]
+uniform nonzero colours given B(63,X)=1 [(4, 4), (6, 6), (6, 6)] balanced hit masks [7, 12, 15, 55, 56, 59, 60, 63]
+Uniform nonzero through guard positive hits [(4, 4), (6, 6), (6, 6)] conditional mixing 1
+Uniform nonzero through g1 positive hits [(4, 2), (2, 0), (2, 6)] conditional mixing 17/24
+Uniform nonzero through g2 positive hits [(4, 0), (2, 0), (2, 0)] conditional mixing 0
+Uniform nonzero through g3 positive hits [(4, 0), (2, 0), (2, 0)] conditional mixing 0

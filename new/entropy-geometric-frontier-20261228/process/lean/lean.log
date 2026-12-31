@@ -1,0 +1,62 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c8eef7d64dcad1f4589923117e9dc49e7b5f8cccc17b0eb4c93e02c833e170bb  Bridge.lean
+cd8485c4140845beb223b4909b1d90e988125c1d5e0442f4c175adeddd747e26  Paths.lean
+26135d9cfa80afbe5430601d8b4b497c1e6cb71f6046dd4aed8308cf460fe320  Cells.lean
+2bf8eb5ba5dc5f7e2f54aaeee19a3fd763ddb9ffce02b7a737314a3f65abd36d  Process.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Bridge.olean Bridge.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Paths.olean Paths.lean
+'Process.Walk.cost_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.cost_laps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.root_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.bounded_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.local_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.count_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Cells.olean Cells.lean
+'Process.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.cell_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.normalized_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.zero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.occupied_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.fair_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.public_history' depends on axioms: [propext]
+'Process.history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.all_words_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.adaptive_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.conserved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.defect_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.defect_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.packet_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Process.olean Process.lean
+'Process.Walk.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.lap_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.bounded_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.loop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.mean_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.entropy_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.receipt_limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.stationary_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.loop_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.cell_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.gap_laps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.gap_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.Walk.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.gap_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Process.aggregate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
