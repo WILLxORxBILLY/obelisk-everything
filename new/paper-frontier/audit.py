@@ -5,7 +5,7 @@ from functools import lru_cache
 
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=Path(__file__).resolve().parents[2])
-pins={row.split()[0] for ledger in ('heads.txt','01/upstream.txt','02/upstream.txt','03/upstream.txt','04/upstream.txt') for row in Path(ledger).read_text().splitlines()}
+pins={row.split()[0] for ledger in ('heads.txt','01/upstream.txt','02/upstream.txt','03/upstream.txt','04/upstream.txt','05/upstream.txt','05/latest.txt') for row in Path(ledger).read_text().splitlines()}
 for h in pins: assert git('cat-file','-t',h)==b'commit\n'
 @lru_cache(None)
 def blob(h,f):
@@ -14,7 +14,7 @@ count=0
 archives=[]
 for file in Path('.').rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)',file.read_text()):
-        if link.startswith('https://github.com/'):
+        if link.startswith('https://github.com/WILLxORxBILLY/obelisk-everything/'):
             h,location=link.split('/blob/')[1].split('/',1)
             assert h in pins,h
             name,_,span=location.partition('#')

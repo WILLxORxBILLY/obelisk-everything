@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · Endpoint readings</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:3vw;color:#193548;background:#f6f5f0;font:17px/1.5 system-ui}h1,h2{font:normal clamp(35px,6vw,66px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:32px}small{font:bold 13px system-ui;letter-spacing:2px;color:#006f68}p{max-width:78ch}section{border-top:1px solid #81919b;margin:34px 0;padding:20px 0}label{font-weight:600}input{vertical-align:middle;accent-color:#006f68;max-width:45vw}div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:15px 0}button{background:#193548;color:white;border:0;padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}output{display:block;font-variant-numeric:tabular-nums;color:#005952;font-weight:600}svg{display:block;width:100%;min-width:680px}figure{margin:15px 0;overflow:auto}
+</style>
+<small>OBELISK &nbsp; / &nbsp; FRONTIER 05 &nbsp; • &nbsp; OFFLINE LAB</small><h1>What can a reading detect?</h1><p>Edit the parameters to regenerate each plate. Scroll across on narrow screens. Vector exports include the selected settings.</p>
+<section><small>G1 &nbsp; / &nbsp; STAIRS</small><h2>Protected words on the count torus</h2><p>Opposite edges of the square are identified. Each filled cell contributes its oriented boundary. Teal and orange show the two directions along each axis. The block construction is used when possible, otherwise two staircase rims need a connector.</p>
+<div><label>Order N <input id="order" type="range" min="2" max="18" value="5"></label><label>Power r <input id="res" type="range" min="1" max="4" value="2"></label><button data-id="stairs">Save SVG</button></div>
+<figure id="stairs"></figure><output id="stairso"></output></section>
+<section><small>H2 &nbsp; / &nbsp; JOINT</small><h2>Schmidt purity from a flux table</h2><p>Two real toric planes are stacked. Change the first squared Schmidt coefficient and rotate the first basis. The nine probabilities move with the basis while their collision probability stays fixed. The omitted fourth row and column are zero.</p>
+<div><label>Weight % <input id="weight" type="range" min="0" max="100" value="70"></label><label>Rotation ° <input id="angle" type="range" min="0" max="180" value="20"></label><button data-id="joint">Save SVG</button></div>
+<figure id="joint"></figure><output id="jointo"></output></section>
+<section><small>T3 &nbsp; / &nbsp; COLOR</small><h2>Resistance of the Petersen graph</h2><p>Recolor any edge using its numbered control. Each vertex contributes the number of incident pairs of equal color. The line graph has 30 edges. Its crossing counts determine the exponent of the selected grouping.</p>
+<div><div id="edits"></div><button id="reset">Reset</button><button data-id="color">Save SVG</button></div>
+<figure id="color"></figure><output id="coloro"></output></section>
+<section><small>B3 &nbsp; / &nbsp; MASS</small><h2>Which degrees carry the permanent?</h2><p>Degree weights are computed from integer projection sums and log factorial ratios. The right panel accumulates squared norm. The vertical marker is the degree budget.</p>
+<div><label>Order n <input id="size" type="range" min="2" max="320" value="160"></label><label>1000 × c <input id="amp" type="range" min="500" max="2500" value="1604"></label><label>Budget <input id="budget" type="range" min="0" max="160" value="24"></label><button data-id="mass">Save SVG</button></div>
+<figure id="mass"></figure><output id="masso"></output></section>
+<section><small>U2 &nbsp; / &nbsp; BIGON</small><h2>Wilson coefficients by filling</h2><p>Use the two by two face array with diagonal 1 and off-diagonal −a. A minimum filling has equal diagonals j and equal off-diagonals k−j. Bar heights give each contribution divided by their sum. At a = 1 the array has zero margins.</p>
+<div><label>Charge k <input id="charge" type="range" min="1" max="30" value="9"></label><label>100 × a <input id="off" type="range" min="0" max="200" value="100"></label><label>Diagonal j <input id="diag" type="range" min="0" max="9" value="4"></label><button data-id="bigon">Save SVG</button></div>
+<figure id="bigon"></figure><output id="bigono"></output></section>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value,ink='#193548',teal='#007369',rust='#b34625',muted='#576d7c',pale='#dbe7e8',white='#fff',seq=n=>Array.from({length:n},(_,i)=>i);
+function tag(name,attrs,inside=''){return '<'+name+' '+Object.keys(attrs).map(k=>k+'="'+attrs[k]+'"').join(' ')+'>'+inside+'</'+name+'>'}
+function txt(x,y,t,s=18,fill=ink,a='start',w=400){return tag('text',{x,y,'font-size':s,fill,'text-anchor':a,'font-weight':w},t)}
+function box(x,y,width,height,fill){return tag('rect',{x,y,width,height,fill})}
+function line(x1,y1,x2,y2,stroke=muted,w=1){return tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function dot(cx,cy,r,fill){return tag('circle',{cx,cy,r,fill})}
+function plate(id,title,settings,body,foot){$(id).innerHTML=tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 960 446',role:'img','aria-label':title,'font-family':'Liberation Sans,Arial,sans-serif'},box(0,0,960,446,white)+txt(32,42,title,25,ink,'start',700)+txt(928,42,settings,18,teal,'end',700)+line(32,64,928,64,pale,2)+body+line(32,391,928,391,pale,2)+txt(32,424,foot,18,muted))}
+const sum=a=>a.reduce((x,y)=>x+y,0), info=(x,y,label,v,t=ink)=>txt(x,y,label,17,muted)+txt(x,y+33,v,25,t,'start',700);
+function stairs(){
+ let n=val('order');$('res').max=n-1;let r=val('res'),t=Math.min(r,n-r),blocks=n%t===0,w=278/n;
+ const cell=(i,j)=>{i=(i+n)%n;j=(j+n)%n;return +(blocks?Math.floor(i/t)===Math.floor(j/t):(j-i+n)%n<t)};
+ let b='',count=0;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)b+=box(72+j*w,89+i*w,w-.6,w-.6,cell(i,j)?'#b6dad4':'#f2f5f5')
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ let x=72+j*w,y=89+i*w,u=cell(i,j)-cell(i-1,j),v=cell(i,j-1)-cell(i,j);
+ if(r!==t){u=-u;v=-v}
+ if(u)b+=line(x,y,x+w,y,u>0?teal:rust,4);
+ if(v)b+=line(x,y,x,y+w,v>0?teal:rust,4);count+=Math.abs(u)+Math.abs(v)}
+ let lo=count+(blocks?0:2),hi=count+(blocks?0:2*(t-1));
+ b+=info(418,111,'Signed height per row and column',r===t?t:'−'+t)+info(418,203,'Net traversals',count+'   /   '+(blocks?'one tour possible':'two disjoint rims'),blocks?teal:rust)+info(418,299,'Minimum length of a single word',lo===hi?lo:lo+' to '+hi);
+ plate('stairs','G1    Torus boundary','N = '+n+'     •     r = '+r,b,'Top and left seams drawn once.     Teal = right or down     /     Orange = left or up.     Connector excluded.');
+ $('stairso').value=blocks?'The diagonal blocks meet at corners.':'The width '+t+' does not divide '+n+'. The lower bound includes two extra steps.';return [count,lo,hi]
+}
+function joint(){
+ let p=val('weight')/100,a=val('angle')*Math.PI/180,c=Math.cos(a),s=Math.sin(a),V=[[2,0],[1,1],[1,-1]].map(([x,y])=>[x/Math.sqrt(6),y/Math.sqrt(2)]);
+ let b='',P=[];
+ V.forEach(([x,y],i)=>V.forEach(([u,v],j)=>{
+ let z=((c*x+s*y)*u*Math.sqrt(p)+(c*y-s*x)*v*Math.sqrt(1-p))**2;
+ P.push(z);let X=48+96*j,Y=87+95*i;
+ b+=box(X,Y,92,91,pale)+box(X,Y+91-105*z,92,105*z,teal)+txt(X+46,Y+32,z.toFixed(4),18,ink,'middle',700)
+ }));
+ let q=sum(P.map(x=>x*x)),h=-Math.log(16*q);
+ b+=info(414,112,'Collision probability',q.toFixed(7))+info(414,206,'Recovered Schmidt purity   (12 C − 1) / 2',((12*q-1)/2).toFixed(6),teal)+info(414,301,'Joint Rényi-2 intercept   /   nats',h.toFixed(6));
+ plate('joint','H2    Product flux probabilities','λ = '+p.toFixed(2)+'     •     θ = '+val('angle')+'°',b,'Rows and columns ordered by vacuum and the two bosons.     Product value   −log 4 = −1.386294');
+ $('jointo').value='Squared Schmidt coefficients '+p.toFixed(2)+' and '+(1-p).toFixed(2)+'. '+(p===0||p===1?'Product lock preserved.':'Product lock lost.');return [q,sum(P)]
+}
+const orig=[0,0,1,0,1,2,1,2,0,2,0,2,1,1,0],colors=[teal,rust,'#524f97'],group=['A','B','C'];
+let cols=[...orig];
+$('reset').onclick=()=>{cols=[...orig];color()};
+for(let i=0;i<15;i++){let e=document.createElement('button');e.id='e'+i;e.onclick=()=>{cols[i]=(cols[i]+1)%3;color()};$('edits').append(e)}
+function color(){
+ const E=seq(15).map(i=>i<5?[i,(i+1)%5]:i<10?[i-5,i]:[i-5,(i+2)%5+5]);
+ const V=seq(10).map(i=>[231+(i<5?155:78)*Math.sin(i*Math.PI*.4),237-(i<5?150:76)*Math.cos(i*Math.PI*.4)]);
+ let b='',m=0,W=[0,0,0];
+ E.forEach(([a,d],i)=>{
+ let [x,y]=V[a],[u,v]=V[d],e=$('e'+i);e.style.background=colors[cols[i]];e.textContent=(i+1)+' · '+group[cols[i]];
+ b+=line(x,y,u,v,colors[cols[i]],5)});
+ E.forEach(([a,d],i)=>{let [x,y]=V[a],[u,v]=V[d],t=i>=10?.31:.5;
+ b+=dot(x*t+u*(1-t),y*t+v*(1-t),11,white)+txt(x*t+u*(1-t),y*t+v*(1-t)+5,i+1,14,ink,'middle',700)});
+ V.forEach(([x,y],k)=>{let z=0,a=cols.filter((_,i)=>E[i].includes(k));for(let i=0;i<3;i++){let u=a[i],v=a[(i+1)%3];if(u===v)z++;else W[3-u-v]++}
+ m+=z;b+=dot(x,y,z?12:6,z?rust:ink)+(z?txt(x,y+5,z,14,white,'middle',700):'')});
+ let [x,y,z]=W.slice().sort((u,v)=>v-u),omega=(x+y)*z>x*y?(x*y+x*z+y*z)**2/(4*x*y*z):x+y;
+ b+=info(451,110,'Crossing counts   BC   /   AC   /   AB',W.join('   /   '))+info(451,205,'Equilateral lower bound',(0.75*(30-m)).toFixed(3))+info(451,299,'Exponent for these three groups',omega.toFixed(6),teal);
+ plate('color','T3    Petersen edge coloring',m+' equal-color pairs',b,'Teal A    /    Orange B    /    Violet C.     Numbered orange vertices count conflicts.     Clique ceiling   22.5');
+ $('coloro').value='Conflicts '+m+'   •   resistance 2   •   grouping deficit '+(22.5-omega).toFixed(6);return [m,omega]
+}
+let cache={};
+function weights(n){
+ if(cache[n])return cache[n];
+ let z=0,arr=[];
+ for(let j=0;j<=n;j++){
+ let term=1n,total=1n,N=BigInt(n);
+ for(let s=1;s<=j;s++){term=term*BigInt((j-s+1)*(n-j+s))/BigInt(s);total=total*N+(s%2?-term:term)}
+ let v=String(total),log=total===0n?-Infinity:Math.log(Number(v.slice(0,15)))+Math.max(0,v.length-15)*Math.LN10;
+ arr.push(z+2*log);
+ if(j<n)z+=2*Math.log((n-j)/(2*n-j))-Math.log(n*(j+1));
+ }
+ return cache[n]=arr
+}
+function mass(){
+ let n=val('size'),c=val('amp')/1000;$('budget').max=n;let k=val('budget');
+ let v=weights(n).map((x,i)=>x+2*i*Math.log(c)),a=Math.max(...v),t=sum(v.map(x=>Math.exp(x-a))),law=v.map(x=>Math.exp(x-a)/t);
+ let b='',W=392/(n+1),u=0,L=0;
+ for(let x of [55,530]){
+ b+=txt(x,103,x<100?'Squared mass by degree   /   log₁₀':'Cumulative fraction',19,ink,'start',700);
+ for(let j=0;j<=4;j++){let y=135+50*j;b+=line(x,y,x+392,y,pale)+txt(x-6,y+5,x<100?(-2*j):((4-j)/4).toFixed(2),15,muted,'end')}
+ for(let j of [0,Math.floor(n/2),n])b+=txt(x+(j+.5)*W,366,j,16,ink,'middle')
+ b+=line(x+W*(k+.5),121,x+W*(k+.5),342,rust,2)}
+ law.forEach((p,i)=>{let h=Math.max(0,200+25*Math.log10(p)),x=530+W*i;
+ b+=box(55+i*W,335-h,Math.max(.9,W*.93),h,i<=k?teal:ink)+line(x,335-200*u,x+W,335-200*u,ink,2)+line(x,335-200*u,x,335-200*(u+p),ink,2);u+=p;if(i===k)L=u});
+ b+=dot(530+(k+.5)*W,335-200*L,5,rust);
+ plate('mass','B3    Centered permanent','n = '+n+'     •     c = '+c.toFixed(3)+'     •     budget = '+k,b,'Degree j runs from 0 to n.     Orange = budget.     Best cosine   '+Math.sqrt(L).toPrecision(5)+'     /     constant   '+Math.sqrt(law[0]).toPrecision(5));
+ $('masso').value='Relative squared norm '+Math.exp(a+Math.log(t)).toPrecision(6)+'   •   c* ≈ 1.604301   •   left plot clips below 10⁻⁸.';return [a+Math.log(t),L]
+}
+function bigon(){
+ let k=val('charge'),a=val('off')/100;$('diag').max=k;let j=val('diag'),b='',f=[1];
+ for(let i=1;i<=k;i++)f.push(i*f[i-1]);
+ let v=seq(k+1).map(i=>(a**(k-i)/f[i]/f[k-i])**2),t=sum(v),w=475/v.length;
+ for(let i=0;i<4;i++){let x=55+i%2*110,y=127+Math.floor(i/2)*110;b+=box(x,y,106,106,i%3?teal:ink)+txt(x+53,y+66,i%3?k-j:j,34,white,'middle')}
+ b+=txt(55,102,'Minimum filling',19,ink,'start',700)+txt(400,102,'Fraction by diagonal count',19,ink,'start',700);
+ for(let h of [0,.5,1])b+=line(400,337-202*h,875,337-202*h,pale)+txt(391,342-202*h,h,15,muted,'end');
+ v.forEach((x,i)=>{let h=x/t*202;b+=box(400+i*w,337-h,w*.94,h,i===j?rust:teal);if(i===j||i===0||i===k)b+=txt(400+(i+.47)*w,363,i,15,i===j?rust:ink,'middle')});
+ plate('bigon','U2    Leading moment at order '+2*k,'k = '+k+'     •     a = '+a.toFixed(2)+'     •     j = '+j,b,'Leading coefficient   '+t.toPrecision(6)+'     /     selected share   '+(100*v[j]/t).toFixed(3)+' %     /     each margin   '+k);
+ $('bigono').value='Cloned permanent '+(t*f[k]**4).toPrecision(6)+'   •   divide by (k!)⁴ for the coefficient.';return t
+}
+function draw(){stairs();joint();mass();bigon()}draw();color();document.querySelectorAll('input').forEach(x=>x.oninput=draw);
+document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{let a=document.createElement('a');a.download=b.dataset.id+'.svg';a.href=URL.createObjectURL(new Blob([$(b.dataset.id).innerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)})
+</script></html>

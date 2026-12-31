@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
+**Latest · [05, five full papers](05/README.md)** · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
+
+**[04, amplitude in the endpoint kernel](04/README.md)** · [9-page PDF](04/Notes.pdf) · [Exact spectrum](04/Spectrum.md) · [Circuit theorem and limits](04/Transfer.md) · [Actual geometry](04/Geometry.md) · [Lab](04/lab.html)
 
 **[03, three full papers](03/README.md)** · [16-page PDF](03/Notes.pdf) · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
 
@@ -35,6 +37,11 @@
 | L1–3 | [Liu and Chen v2](03/Liu.md) | Uniform separation, stable XOR rectangle and exact canonical capacity envelope | [Matching](03/Matching.md) · [native](03/Parity.obl) |
 | X1–3 | [Xu v1](03/Xu.md) | Sharp transfer norm, conditional expander improvement and singular Gaussian restriction | [Field proof](03/Cells.md) · [checks](03/check.py) |
 | X4–6 | [X3 follow-up](04/README.md) | Sharp endpoint and low-degree thresholds. Conditional circuit result with a spectral restriction. Fixed-mass envelope and positive fibre obstruction. | [Proofs](04/Spectrum.md) · [checks](04/check.py) |
+| 05/G1 | [Xue v4](05/Xue.md) | Minimum statistical word and exact divisibility obstruction for the two whole hops | [Proof](05/Stairs.md) |
+| 05/H1–2 | [Hu v1](05/Hu.md) | Rank-nine exception decided. Joint intercept recovers real Schmidt purity. | [Native](05/Mirror.obl) |
+| 05/T1–3 | [Tomar, prices](05/Prices.md) | Binary realizations, odd-clique stability, cubic resistance factor improved | [Proof](05/Profiles.md) |
+| 05/B1–3 | [Bai](05/Bai.md) | Reversal kernel, partial complex extension, simplex POT and sharp degree transition | [Gaussian norm](05/Simplex.md) · [Transition](05/Transition.md) |
+| 05/U1–3 | [Tomar, Wilson](05/Wilson.md) | Finite-charge cap and replicated permanent with first correction | [Bigons](05/Bigons.md) · [Correction](05/Correction.md) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -88,6 +95,15 @@ flowchart TD
   U -->|independent hidden delay| K3["K3 phase gain"]
   K1["K1 circular gap"] -->|unit-cell smoothing| K2["K2 corrected discrete bound"]
   K2 -->|phase convolution| K3
+  X3 -->|all matching coefficients| B02["05/B2 simplex extremum"]
+  X3 -->|all degrees| B03["05/B3 amplitude transition"]
+  B02 -->|leading coefficient| U02["05/U2 bigon complex"]
+  U01["05/U1 charge asymptotics"] --> U02
+  U02 -->|positive scaling| U03["05/U3 first reversed face"]
+  L -->|rectangle after centering| G01["05/G1 torus residue"]
+  A -->|label quotient| H02["05/H2 mirror readout"]
+  R -->|supplied cuts| T01["05/T1 disagreement"]
+  T01 -->|laminar or Gaussian| T02["05/T2 clique stability"]
 ```
 
 ### Correspondence ledger
@@ -106,9 +122,11 @@ flowchart TD
 | Quartic sign | Sector counts | Each separately gauged binary line supplies a directional derivative. |
 | Modular delay | Disk growth | Averaging after hiding the independent delay adds the variance of its conditional sign means. |
 
-[Third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
+[Five-paper correspondences](05/README.md#exact-correspondences-and-dependencies), [amplitude follow-up](04/README.md), [third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
 
 ### Ranked unresolved opportunities
+
+**After batch 05** · [Ranked details](05/README.md#ranked-remaining-questions) · B3 independently reproduces X4. Unrestricted circuits, the complex correction and costs of nonminimal words remain open here.
 
 **After batch 03** · [Ranked details](03/README.md#ranked-next-questions) · Background amplitude, quantitative entropy separation, channel covariance and the external price inputs.
 

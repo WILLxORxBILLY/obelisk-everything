@@ -1,0 +1,14 @@
+model Mirror {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read fermion = [0,0,0,1]
+read vacuum = [1,0,0,0]
+read different = other(x,y)
+prove covers([different,fermion],vacuum)
+prove covers([different,vacuum],fermion)
+refute covers(different,fermion)
+refute covers([different,fermion],x)
+prove covers([different,x],y)
