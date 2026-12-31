@@ -41,3 +41,11 @@ The shared four-tick fixture uses cuts 012 / 01 / 012 / 01. The native body comp
 [Exact mass profile and witness files](MASS.md)
 
 For two atoms with known margins exactly slots 8 and 10 suffice among the ten channels. They are the unique minimal fixed plan. If the issuer may see the margins before selecting a channel, one reading suffices in the worst case. Ten fixed readings first become necessary for integer mass 19. These results are about recovering the population. They do not license skipping prescribed events in a physical audit. Actual aligned and crossed records produce one, one and two extendible prefixes respectively for the ten-, two- and one-reading CNFs on square 24.
+
+## 6. What low width would really buy
+
+[Exact production and the December 21 quantifiers](FRONTIER.md)
+
+With a prescribed order and a final deterministic width promise, optimal program production and emptiness testing are equivalent uniform tasks. For rational rank the corresponding decision is vanishing of a polynomial-bit rational function. The compiler can discover all intermediate bases under the gatewise conditions of §1. A promise about the output alone removes precisely those witnesses of tractability. Semantic recognition is coNP-complete already at width one for signs.
+
+For affine target $Ax$ and all accessible data $Bx$, put $d=\operatorname{rank}([B;A])-\operatorname{rank}(B)$ using vertical stacking. With arbitrary shared computation and at most $w$ disclosed bits, the least possible worst surviving answer count is $2^{\max(d,\operatorname{rank}(A)-w)}$, attained using no products. A full cube can persist even when every unweighted parity cancels. These statements concern the declared access space. The original Fork panel sees the **entire formula encoding**.

@@ -38,3 +38,9 @@ python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
 ~~~sh
 python3 -IB lattice.py | diff -u lattice.log -
 ~~~
+
+* [Production, recognition and affine access](FRONTIER.md) · [Unrestricted partition enumeration](width.py) · [All three-bit results](width.json) · [Output](width.log)
+
+~~~sh
+python3 -IB width.py | diff -u width.log -
+~~~
