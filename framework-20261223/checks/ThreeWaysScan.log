@@ -1,0 +1,49 @@
+1. and 2.
+  pair, all of it: 6 ways, 64 states, the act changes 12 | own way back: yes | count and direction kept: yes | reads no sign: yes | amounts kept at a place: 4, beside count and direction 1; these turn over with v: yes, and have no flow: yes
+    speed, damping in 3 directions, waves 600 links long: ['0.7071, 0.104', '0.7071, 0.104', '0.7071, 0.104'] | 1/root 2 = 0.7071
+  row of three, all of it: 12 ways, 4096 states, the act changes 432 | own way back: yes | count and direction kept: yes | reads no sign: yes | amounts kept at a place: 7, beside count and direction 3; these turn over with v: yes, and have no flow: yes
+    speed, damping in 6 directions, waves 600 links long: ['0.5773, 0.538', '0.5774, 0.538', '0.5774, 0.583', '0.5774, 0.540', '0.5773, 0.487', '0.5774, 0.419'] | 1/root 3 = 0.5774
+  row of three, in balance: 12 ways, 4096 states, the act changes 1518 | own way back: yes | count and direction kept: yes | reads no sign: no | amounts kept at a place: 4, beside count and direction 0; these turn over with v: yes, and have no flow: yes
+    speed, damping in 6 directions, waves 600 links long: ['0.5774, 0.315', '0.5774, 0.315', '0.5774, 0.380', '0.5774, 0.317', '0.5774, 0.240', '0.5774, 0.141'] | 1/root 3 = 0.5774
+3. whole things: speed of a ripple in six directions; in the mean for the same waves
+  all of it: 0.575 0.577 0.572 0.577 0.574 0.577 | in the mean 0.578 0.578 0.574 0.578 0.575 0.578
+  in balance: 0.575 0.576 0.576 0.576 0.577 0.576 | in the mean 0.577 0.577 0.578 0.577 0.578 0.577
+4. the same ripple at beats 0, 60, 120, .. 420
+  all of it: [1.0, 0.52, -0.42, -0.9, -0.49, 0.36, 0.81, 0.46]
+  in balance: [1.0, 0.51, -0.44, -0.93, -0.5, 0.39, 0.87, 0.49]
+  turned by one picked by chance, whether in balance or not: [1.0, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64]
+  no act: [1.0, 0.55, 0.01, 0.36, 0.96, 0.74, 0.09, 0.18]
+5. ends of a state by meanings
+  pair: 6 renamings, 27 states; with no other end 21, one 6, more 0; the act (all of it) takes the one end in 6 of 6
+  row of three: 24 renamings, 729 states; with no other end 61, one 134, more 534; the act (all of it) takes the one end in 0 of 134
+6. sums over single things kept for ever, on ring nets L long each way
+  L = 6: step 230 41, step 226 6, square net of step 222 42
+  L = 8: step 230 49, step 226 6, square net of step 222 58
+  L = 10: step 230 61, step 226 6, square net of step 222 74
+  L = 12: step 230 77, step 226 6, square net of step 222 90
+  three directions, L = 4: all of it 193, in balance 11
+  three directions, L = 6: all of it 433, in balance 11
+  streams, damping, seats half taken: step 230, wave along a link [0.208, 0.417] between two links [0.0, 0.625]
+  three directions, all of it, four directions looked at: [[0.0, 0.876, 0.876], [0.0, 0.0, 0.0], [0.087, 0.212, 0.577], [0.294, 0.459, 0.751]]
+  three directions, in balance, four directions looked at: [[0.177, 0.571], [0.308, 0.308], [0.272, 0.471], [0.33, 0.567]]
+7. sums that change sign: a sign for each way by a class of places; classes that give one. All sums over single things, where only the number and the directions are kept at a place, on a ring net 2 long
+  pair, 6 ways: 3 of 3 classes, 3 such sums; number, directions and these 6; all sums 6
+  row of 3, 12 ways: 7 of 7 classes, 7 such sums; number, directions and these 11; all sums 11
+  row of 4, 20 ways: 15 of 15 classes, 15 such sums; number, directions and these 20; all sums 20
+  row of 5, 30 ways: 31 of 31 classes, 31 such sums; number, directions and these 37; all sums 37
+  fork of 4, 24 ways: 12 of 15 classes, 12 such sums; number, directions and these 17; all sums 17
+  fork of 5, 40 ways: 21 of 31 classes, 21 such sums; number, directions and these 27; all sums 27
+  arms 1 2 2, 72 ways: 27 of 63 classes, 27 such sums; number, directions and these 34; all sums 34
+  arms 1 2 3, 126 ways: 28 of 127 classes, 28 such sums; number, directions and these 36; all sums 36
+  arms 1 2 4, 240 ways: 0 of 255 classes, 0 such sums; number, directions and these 9; all sums 9
+8. three directions, rare acts of two by chance; two ways to two others with the same sum, head on only as a turn does it
+  acts of two head on: rates of the five sorts of push [8.0, 8.0, 8.0, 12.0, 12.0]
+  acts of two at 120 degrees: rates of the five sorts of push [0.0, 0.0, 8.0, 8.0, 8.0]
+  acts of two at right angles: rates of the five sorts of push [0.0, 0.0, 0.0, 6.0, 6.0]
+  head on 0.02, at 120 degrees 0.0336: speed, damping, two slowest streams, in four directions [(0.5774, 0.305, [0.46, 0.46]), (0.5774, 0.305, [0.46, 0.46]), (0.5774, 0.305, [0.46, 0.46]), (0.5774, 0.305, [0.46, 0.46])]
+  the three kinds 0.01 each: speed, damping, two slowest streams, in four directions [(0.5775, 0.421, [1.44, 1.44]), (0.5776, 0.822, [0.63, 1.44]), (0.5776, 0.958, [0.9, 0.9]), (0.5775, 0.67, [0.94, 1.43])]
+  head on 0.01 only: speed, damping, two slowest streams, in four directions [(0.5776, 0.652, [0.0, 0.0]), (0.5768, 1.665, [0.0, 1.96]), (0.5784, 2.0, [0.0, 0.0]), (0.5771, 1.282, [0.76, 1.18])]
+9. all of it, added up at one beat, done where the number and the whole stay: by meanings, against the act above
+  pair: 27 states; differs from the act in 0, of these five things in a ring, each other to two of them, that become another five: 0; done once more each thing is itself again: 0; two of the new five are other just when they were not before: 0; odd ones silent, fires: 20; two odd ones other, stop: a thing would become nothing: 4; two odd ones other, stop: the whole would not stay: 3
+  row of three: 729 states; differs from the act in 0, of these five things in a ring, each other to two of them, that become another five: 0; done once more each thing is itself again: 0; two of the new five are other just when they were not before: 0; odd ones silent, fires: 304; two odd ones other, fires: 25; two odd ones other, stop: a thing would become nothing: 128; two odd ones other, stop: a thing would become one that is not there: 128; two odd ones other, stop: the whole would not stay: 144
+  row of four: 59049 states; differs from the act in 12, of these five things in a ring, each other to two of them, that become another five: 12; done once more each thing is itself again: 12; two of the new five are other just when they were not before: 12; odd ones silent, fires: 9984; two odd ones other, fires: 137; two odd ones other, stop: a thing would become nothing: 8106; two odd ones other, stop: a thing would become one that is not there: 36982; two odd ones other, stop: the whole would not stay: 3840
