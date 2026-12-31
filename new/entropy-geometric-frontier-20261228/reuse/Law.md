@@ -38,7 +38,7 @@ The sharp survival curves below hold in the unrestricted isometric response mode
 
 For $N>2$ and $0<e\le1/2$ the first and second curves are strictly separated. At $e=1/2$ a fair bit can serve any separate question, while an arbitrary answer table consistent with a label must sometimes name the right one. The hypothesis about legal outputs matters. The decoder is allowed no new source call or alternative address marking.
 
-**Joint proof.** Singleton tests at the true input force estimate error at most $e$. For only parities, averaging all nonconstant parities gives $d_P$ since each wrong estimate fails exactly $N/2$ tests. Given any error bound $d\le1-1/N$, apply the posterior inequality of `1 with just the guessed label visible. At each output with conditional error $q$, Cauchy on its $N-1$ rivals gives $F\le E R_N(q)$. Concavity and monotonicity up to $1-1/N$ give $R_N(d)$. Equality is attained by reporting the true label with probability $1-d$ and each rival with probability $d/(N-1)$, using square-root amplitudes. This common transcript can subsequently answer any number of questions about its estimate.
+**Joint proof.** Singleton tests at the true input force estimate error at most $e$. For only parities, averaging all nonconstant parities gives $d_P$ since each wrong estimate fails exactly $N/2$ tests. Given any error bound $d\le1-1/N$, apply the posterior inequality of §1 with just the guessed label visible. At each output with conditional error $q$, Cauchy on its $N-1$ rivals gives $F\le E R_N(q)$. Concavity and monotonicity up to $1-1/N$ give $R_N(d)$. Equality is attained by reporting the true label with probability $1-d$ and each rival with probability $d/(N-1)$, using square-root amplitudes. This common transcript can subsequently answer any number of questions about its estimate.
 
 ## 3. Even incompatible measurements cannot improve the parity curve
 
@@ -53,7 +53,7 @@ $$
 $$
 In fact this gives an exact finite optimization for **any subset of parity requests with individual error budgets**. Maximize $t_0^2$ with the stated inequalities, $t\ge0$ and unit length. To attain it append $\sum_b(-1)^{b\cdot i}t_b|b\rangle$ on input $i$. One Walsh readout guesses a label. Its parity statistics are precisely the autocorrelations by character orthogonality. All parities can be read together. For the full family use the joint proof to obtain the claimed bound.
 
-**All predicates, one later choice.** Use the symmetric square-root vectors of `2 at $d=d_P$. They have common off-diagonal inner product $c$. For a predicate with nonempty parts of sizes $a,b$, take the two class averages. Their squared norms are $\gamma_j=c+(1-c)/j$, $j=a,b$, and their mutual dot is $c$. Centered deviations in each class are orthogonal to both means and to the opposite deviations. Read these deviation subspaces correctly. In the remaining plane realize the two means as
+**All predicates, one later choice.** Use the symmetric square-root vectors of §2 at $d=d_P$. They have common off-diagonal inner product $c$. For a predicate with nonempty parts of sizes $a,b$, take the two class averages. Their squared norms are $\gamma_j=c+(1-c)/j$, $j=a,b$, and their mutual dot is $c$. Centered deviations in each class are orthogonal to both means and to the opposite deviations. Read these deviation subspaces correctly. In the remaining plane realize the two means as
 $$
      (\sqrt{\gamma_a-s},\sqrt s),\qquad
      (\sqrt s,\sqrt{\gamma_b-s}).

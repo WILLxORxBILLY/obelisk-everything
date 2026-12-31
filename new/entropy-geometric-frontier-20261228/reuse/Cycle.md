@@ -61,4 +61,53 @@ The minimum number of released records at the 265-dimensional interior optimum, 
 
 ## 5. Where rationality enters
 
-Even for real posteriors, order dividing 512 for every linear test forces at most two occupied low points. For a proper nonempty split its mean is a cosine of a multiple of $2\pi/512$ excluding $\pm1$. The normalized field trace over the cyclotomic field is zero by summing the odd conjugates. Thus every such event has probability with normalized trace $1/2$. Three disjoint such events cannot partition the support. Grouping the low points into three parts would do so. Three distinct binary columns with first coordinate one are independent, so three-point support is impossible too. Four points require a circuit. Weights need not be uniform. A pair with probabilities $(1\pm\cos(2\pi/512))/2$ already violates uniformity. The rational price above is deliberately scoped.
+Even for real posteriors, order dividing 512 for every linear test forces at most two occupied low points. For a proper nonempty split its mean is a cosine of a multiple of $2\pi/512$ excluding $\pm1$. The normalized field trace over the cyclotomic field is zero by summing the odd conjugates. Thus every such event has probability with normalized trace $1/2$. Three disjoint such events cannot partition the support. Grouping the low points into three parts would do so. Three distinct binary columns with first coordinate one are independent, so three-point support is impossible too. Four points require a circuit. Weights need not be uniform. A pair with probabilities $(1\pm\cos(2\pi/512))/2$ already violates uniformity. The next sections solve this additional case.
+
+## 6. Exact recurrence with unrestricted real masses
+
+There is a stronger result. Let $q$ be the posterior error of guessing a most likely phase. For $b=2,4$ define
+$$
+ H_b(q)=(\sqrt{1-q}+\sqrt{(b-1)q})^2,\quad
+ x_j=(1-1/b)(1-\cos(2\pi j/N)),\quad 0\le j\le N/4.
+$$
+Let $J_b$ interpolate the points $(x_j,H_b(x_j))$ by straight lines. Put $q_*=\min\{1-1/b,e(t-1)/(t-2)\}$. With arbitrary real posterior masses, the **sharp coherent optimum** is
+$$
+                   NF_{\rm real}=J_b(q_*) .
+$$
+This formula holds for pairs at every dyadic size and for four-sets at every dyadic size through 512. The finite upper hull below is exact for four-sets of any dyadic size. For retained classical randomization the optimum remains $1+bq_*$ in these scaled units at every size. Thus the same order constraint has two different resource laws. At every interior node $H_b(q)>1+bq$ by strict concavity.
+
+**Proof.** The trace argument of `5 works for every dyadic order. With at most two points every nonconstant test gives their split and the allowed posterior errors are $x_j$ for $b=2$. For four, label the most probable phase zero and order the others arbitrarily. Every linear test restricts to a constant or a two-versus-two split on a circuit. All three splits occur because the columns have rank three. A pair or singleton can also be padded with zeros for this argument. Write $c_l$ for the mean of the split putting zero and $l$ on the positive side. Then
+$$
+ a_l=1-c_l,\qquad q=(a_1+a_2+a_3)/4,\qquad
+ p_0=1-q,\qquad p_l=q-a_l/2 .
+$$
+Each $c_l$ belongs to the full cosine grid. Sort $a_1\le a_2\le a_3$. The only constraints are $a_3\le a_1+a_2$ and $a_2+a_3\le2$ by nonnegativity and maximality. Take the upper concave hull of all points $(q,(\sum\sqrt{p_i})^2)$ given this way. This hull is increasing since it ends at the absolute maximum four. It bounds $NF$ at $q_*$ by the posterior inequality and the average error bound of `2, which remains true if the supplied guess is worse than the most likely label.
+
+Conversely take a partition into shortest circuits. On each four-set use a uniformly permuted copy of any such posterior and reveal the permutation, guessing the image of zero. This defines a uniform prior on phases by averaging. Use Bayes' rule for its forward channel and the clean square-root realization. At each input the wrong guesses are uniform on its three rivals, so each split costs $2q/3$. For $t>4$ use `3's matchings on each circuit and symmetrize the two weights on each pair. Under full rank use fixed pairs. The error per test is bounded by $q(t-2)/(t-1)$. Mixing two adjacent hull vertices attains the full upper bound. For classical tapes a fine outcome still has uniform posterior on its support, even if the published posterior is irrational. The fine support lies within the published support. Thus `3's inequality applies to the fine outcome, and the rational-posterior construction already attains it. This argument also covers registered stabilizer branches as in [Access](Access.md).
+
+## 7. Why the exact 512-step hull needs only 129 points
+
+The symmetric triples give $x_j,H_4(x_j)$. Every other feasible triple lies **strictly** below their polygon for $N=4,8,\ldots,512$. This finite lemma uses [integer bounds](angles.py) with [source data](angles.json) and [transcript](angles.log). The following specifies the entire proof by enumeration.
+
+Enclose each cosine in integer units $1/M$, $M=10^{30}$. Reduce by sign and reflection to the first quadrant. There halve the doubled angle using the positive square root of $(1+c)/2$, rounding down at the lower endpoint and rounding down plus one at the upper endpoint. The axes are exact. Denote the resulting bounds for $M a_i$ by $l_i,u_i$. Exhaust every sorted triple apart from three identical indices. Reject only if $l_3>u_1+u_2$ or $l_2+l_3>2M$, using monotonicity. This includes every feasible case, even at the boundary. For $x=\sum l_i$ use
+$$
+  4Mp_0\le 4M-x,\qquad 4Mp_i\le u_j+u_k-l_i,\quad \{i,j,k\}=\{1,2,3\}.
+$$
+Take upper integer roots after multiplying each right side by $M$, add and square. Compare this upper bound with the lower chord evaluated at $x$ in units $4Mq,4M^2 H$. For the latter move each node right to its upper abscissa, down to its lower ordinate, then round interpolation down. The monotone chord can only fall. All **109,166** surviving nonsymmetric triples at 512 pass strictly. Smaller dyadic orders pass independently. This proves the claimed hull by strict concavity of $H_4$. No floating comparison or guess about continuum extrema enters the proof.
+
+At $e=1/5$ the nodes are 75 and 76, with $q_*=3/10$. The angle at 75 has exact order 512, the other 128. The same enclosures give
+$$
+ 3.187390744490773 < 512 F_{\rm real} < 3.187390744490774 .
+$$
+In contrast $512F_{\rm per}=11/5$. A finite irrational apparatus can obey exact signed recurrence even where rational masses pay a strict penalty. Its existence does not supply an issuer of those amplitudes.
+
+## 8. Minimal release at the real optimum
+
+At rank 265, $0<e<1/2$, a minimum release has **512 labels per occupied angle**. Thus it costs 1,024 labels between nodes and 512 at an interior node. Require the estimate to be determined by the release. Indeed strictness in `7 forces adjoining symmetric posteriors only, possibly the singleton node. Each input has error $3e/2$ by `2 and saturation of the increasing curve. As in `4 the vertical error is $e/2$. For a fixed guess $i$, let $w_{ij}$ be 512 times the total probability of records naming it at node $j$. Comparing its correct probability and the vertical error on its mate gives
+$$
+ \sum_j w_{ij}(1-x_j)=1-3e/2,\qquad
+ \sum_j w_{ij} x_j/3=e/2.
+$$
+Every positive nonsingleton column naming $i$ also contains its vertical mate. These equations force the same interpolation weights at every guess, proving necessity.
+
+For each occupied node use any directed gap of [the covariant construction](Geometry.md), with a separate label per guess. Given the true phase, choose the node by its interpolation weight, then the correct guess with probability $1-x_j$ and each of the three other incident guesses with probability $x_j/3$. Their four-set is a circuit, so each test costs at most $2x_j/3$ there. The posterior on a released block has exactly these weights. Use the clean square-root isometry without extra path evidence. On a singleton omit the three zero probabilities. This meets every fixed-lag guarantee and attains the minimum with a label permutation advancing the release. A physical phase permutation, the signed rotation on conditional rows and the ability to perform this isometry are three distinct requirements.

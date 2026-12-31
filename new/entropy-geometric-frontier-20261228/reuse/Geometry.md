@@ -39,3 +39,23 @@ Use rational mixtures for a finite rational law, or real mixtures if only the po
 For classical implementation, alternately color the directed edges of each low-point gap cycle, which has even length. The two colors give perfect matchings, with opposite directed edges in a two-cycle. Choose a fair color and a fair lift of each selected edge's tail using one common bit. This supplies the four possibilities equally, with different labels for different seed choices at a given input. Reading the edge tail and lift recovers the seed on the ambiguous branch. The unambiguous branch needs no such bits. With this minimal record the active output entropy is $9+h_2(2e)$ bits. The input uncertainty given the receipt is $4e$, so the mutual information is $9-4e$ bits. Even with extra labels this mutual information is fixed by the optimal support distribution.
 
 Every one of these maximal-return receipts leaves the original counted crossing. Indeed $U<w$ and $3(d^2+U)^2-64U$ decreases strictly with $U$. The largest $S+C$ among them occurs at gap 80, the smallest at 128. They have the same physical comparison price and the same retained phase information. The counted crossing is no activation or source-binding criterion.
+
+## 3. The entropy ordering reverses
+
+Keep the original counts, the same accuracy, record covariance and the same rank-265 question bank. At the **real coherent optimum** of [`8](Cycle.md), each occupied angle has correlation $c_j=\cos(2\pi j/512)$ and interpolation mass $\lambda_j$. A minimal release has one label at that angle per guess. Its low gap is fixed by covariance since the most probable guess advances by one, and the two weights are distinct between nodes. Write $f_j$ for the balanced-start fraction of the chosen gap. Singleton nodes contribute zero to the first two equations.
+$$
+ U=w\sum_j\lambda_j f_j(1-c_j^2),\qquad
+ C=w\sum_j\lambda_j f_j g(c_j),\qquad
+ I=9-\sum_j\lambda_j[h_2(x_j)+x_j\log_2 3].
+$$
+Indeed each split sends the special guess and one other phase to one side, giving mean of magnitude $c_j$. A constant block keeps unit magnitude. The phase information follows by taking posterior entropy. The result also covers mixtures of directed gaps by averaging within an angle. Every optimal release still leaves the original crossing.
+
+At $e=1/5$ the **largest** $S+C$ uses gap **128** at both angles, the smallest uses **80**. This reverses `2, despite the same 1,024-label price and the same 512-step requirement. For a proof differentiate with respect to $f_j$. After removing the positive factor $w\lambda_j(1-c_j^2)$ the derivative is
+$$
+ \frac{g(c_j)}{1-c_j^2}-\frac{\operatorname{atanh}r}{2r\ln 2}.
+$$
+At both angles $c_j>0.59$ and $r<0.866$ by the [integer enclosures](angles.py) and $f_j\le200/256$. The first term exceeds $1.11$, since with $L=\ln 2>0.693$ the first three terms of its positive series are
+$$
+ 1+(1-1/(2L))c_j^2+(1-7/(12L))c_j^4.
+$$
+The remaining coefficients are positive by the convergent entropy series at one. The second term is below $1.10$. For instance bound $\operatorname{atanh}(x)/x$ at $x=0.866$ by summing $x^{2k}/(2k+1)$ through $k=30$ and adding $x^{62}/(63(1-x^2))$. The derivative is therefore strictly positive. The earlier sign was negative when the remaining splits had to be fair. The geometry discriminates between two implementations invisible to the error allowance, held label count and recurrence deadline alone.
