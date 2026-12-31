@@ -1,0 +1,246 @@
+[
+ {
+  "name": "Load",
+  "stage": "shape",
+  "inputs": [
+   {
+    "start": 10,
+    "actor": 1
+   },
+   {
+    "start": 11,
+    "actor": 1
+   },
+   {
+    "start": 10,
+    "actor": 4
+   },
+   {
+    "start": 11,
+    "actor": 4
+   },
+   {
+    "start": 15,
+    "actor": 1
+   },
+   {
+    "start": 14,
+    "actor": 1
+   },
+   {
+    "start": 2,
+    "actor": 9
+   },
+   {
+    "start": 11,
+    "actor": 2
+   }
+  ],
+  "body": "9257f37c20b960601514db4dd99087a26a3481e88e2bbd34d7729602c5eda8d6",
+  "source": "543c047267b1717765538dcdae20bc451e95f2bbdd412d495197e1a786aa363c",
+  "outputs": [
+   {
+    "valid": 1,
+    "out": 356
+   },
+   {
+    "valid": 1,
+    "out": 388
+   },
+   {
+    "valid": 1,
+    "out": 358
+   },
+   {
+    "valid": 1,
+    "out": 390
+   },
+   {
+    "valid": 1,
+    "out": 518
+   },
+   {
+    "valid": 1,
+    "out": 486
+   },
+   {
+    "valid": 1,
+    "out": 100
+   },
+   {
+    "valid": 1,
+    "out": 387
+   }
+  ],
+  "receipt": "97ea8aeb76a19fedd37ca6cf4fb08a5451bec39543d7b9e614f0a5fd4faac26c"
+ },
+ {
+  "name": "Join",
+  "stage": "shape",
+  "inputs": [
+   {
+    "left": 356,
+    "right": 388
+   },
+   {
+    "left": 388,
+    "right": 356
+   },
+   {
+    "left": 388,
+    "right": 358
+   },
+   {
+    "left": 356,
+    "right": 390
+   },
+   {
+    "left": 390,
+    "right": 518
+   },
+   {
+    "left": 358,
+    "right": 486
+   },
+   {
+    "left": 100,
+    "right": 390
+   },
+   {
+    "left": 100,
+    "right": 387
+   },
+   {
+    "left": 356,
+    "right": 387
+   }
+  ],
+  "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+  "source": "e8c7d9e8641e6d5b8c29400fc28f6235e06a7fd4b38ab0e2dc55a95419719652",
+  "outputs": [
+   {
+    "valid": 0,
+    "out": 0
+   },
+   {
+    "valid": 0,
+    "out": 0
+   },
+   {
+    "valid": 1,
+    "out": 12081
+   },
+   {
+    "valid": 1,
+    "out": 11089
+   },
+   {
+    "valid": 1,
+    "out": 12082
+   },
+   {
+    "valid": 1,
+    "out": 11090
+   },
+   {
+    "valid": 1,
+    "out": 3665
+   },
+   {
+    "valid": 1,
+    "out": 3617
+   },
+   {
+    "valid": 1,
+    "out": 11553
+   }
+  ],
+  "receipt": "a6c10be0204935c5a5951e0fd3d978004c2d7b363452fdf47b3af52ff0cafdda"
+ },
+ {
+  "name": "Join",
+  "stage": "shape",
+  "inputs": [
+   {
+    "left": 11089,
+    "right": 518
+   },
+   {
+    "left": 356,
+    "right": 12082
+   },
+   {
+    "left": 356,
+    "right": 12081
+   }
+  ],
+  "body": "585637f298dacf9fed9e19715a008b2f7d8fcdae248f43510fa7ddccda831768",
+  "source": "2482f1efd71c78dbb38137cb7fdf9f35849e39af3ec2e2578225f99447465df0",
+  "outputs": [
+   {
+    "valid": 1,
+    "out": 664945
+   },
+   {
+    "valid": 1,
+    "out": 664434
+   },
+   {
+    "valid": 1,
+    "out": 664433
+   }
+  ],
+  "receipt": "92bac5a4da407978af97d0da6b712aff842803e7562c1a3fe50c65ebff372ecf"
+ },
+ {
+  "name": "Split",
+  "stage": "shape",
+  "inputs": [
+   {
+    "code": 664945
+   },
+   {
+    "code": 664434
+   },
+   {
+    "code": 664433
+   },
+   {
+    "code": 11089
+   },
+   {
+    "code": 11090
+   }
+  ],
+  "body": "8097eb0e76be5a026936a9bfcddb8a403a744dd42ba1cd9053e7aab8f8ea4ee4",
+  "source": "b107cce69893fbdc5d10b81c116ee2e5fa3054bddc77e719278a2b453199925a",
+  "outputs": [
+   {
+    "valid": 1,
+    "left": 11089,
+    "right": 518
+   },
+   {
+    "valid": 1,
+    "left": 356,
+    "right": 12082
+   },
+   {
+    "valid": 1,
+    "left": 356,
+    "right": 12081
+   },
+   {
+    "valid": 1,
+    "left": 356,
+    "right": 390
+   },
+   {
+    "valid": 1,
+    "left": 358,
+    "right": 486
+   }
+  ],
+  "receipt": "1cb0fb4d334487ad86083419b84ebcad413f89b4d07890b25d8193ccb3ed4b50"
+ }
+]
