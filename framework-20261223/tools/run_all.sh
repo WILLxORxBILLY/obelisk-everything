@@ -48,6 +48,9 @@ report "checks/When.lean, Settled.lean and OneStart.lean (import Now)" $rc "see 
 out=$(cd "$FW/checks" && lean -o "$WORK/olean/Begins.olean" Begins.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/Audit30.olean" Audit30.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/OneStart.olean" OneStart.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/EveryWorld.olean" EveryWorld.lean 2>&1 && LEAN_PATH="$WORK/olean" timeout 1800 lean Audit31.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/Silence.olean" Silence.lean 2>&1 && LEAN_PATH="$WORK/olean" lean -o "$WORK/olean/First.olean" First.lean 2>&1 && LEAN_PATH="$WORK/olean" lean Audit32.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/Begins.lean, Audit30.lean, EveryWorld.lean, Audit31.lean, Silence.lean, First.lean, Audit32.lean" $rc "see output"
+out=$(cd "$FW/checks" && lean -o "$WORK/olean/Answers.olean" Answers.lean 2>&1 && LEAN_PATH="$WORK/olean" lean Audit33.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/Audit33.lean (imports Answers)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
