@@ -58,10 +58,10 @@ def fixture(name):
     assert len(fields)==302
     return frames,v,fields,nxt
 
-def build(name):
-    x,ref,b,mode=SAMPLES[name]
-    p=Walk().build(mode)
-    f,values,fields,nxt=fixture(name)
+def build(name,cls=Walk,cases=SAMPLES,oracle=fixture,actor=lambda h,mode:17):
+    x,ref,b,mode=cases[name]
+    p=cls().build(mode)
+    f,values,fields,nxt=oracle(name)
     s=Source(p,*model(x,ref,b))
     port=load()
     L=len(port)
@@ -78,7 +78,7 @@ def build(name):
     for n,h,k,r,site in p.events:
         active=(mode!='bypass' or h!=1) if h<10 else nxt==k
         v=s.boot[site]
-        changed=v^(17 if active else 0)
+        changed=v^(actor(h,mode) if active else 0)
         taps[n+L]=[(r,changed),(site,changed if site==r else v)]
     for group,lim in [('retain',346),('validate',407),('decode',406),('clear',407),('continue',420)]:
         if group=='validate':pairs=[(406,fields[288])]
@@ -98,9 +98,9 @@ def build(name):
     body=raw.split(b'nilp = other(axis0,axis0)\n')[1].split(b'case observed = ')[0]
     cost=[len(p.cmd),turn,len(set((a,d) for a,d,k in p.cmd)),p.high]
     return raw,q,digest(body),values,nxt,cost
-def issue(job):
+def issue(job,compile_case=build):
     name,exe,record=job
-    raw,q,h,v,nxt,cost=build(name)
+    raw,q,h,v,nxt,cost=compile_case(name)
     path=ROOT/'native'/(name+'.obl.xz')
     if record:path.write_bytes(lzma.compress(raw,preset=1))
     assert lzma.decompress(path.read_bytes())==raw

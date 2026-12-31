@@ -102,11 +102,15 @@ class Walk(Circuit):
             elif t:z.append(12)
             else:z.append(self.add(1,12))
         return z
+    def expected(self,t,k):return 1+16*k
+    def actor(self,h,mode):return 0 if mode=='bypass' else self.ef
+    def sample(self,h,k,r,orig):
+        self.read_value(SCHEDULE[h][0],k,DATA[h])
     def verify(self):
         start=self.mark()
         z=1
         for h,(t,k) in enumerate(SCHEDULE):
-            for d,b in [(216+h*10,1+16*k),(316+2*h,1)]:
+            for d,b in [(216+h*10,self.expected(t,k)),(316+2*h,1)]:
                 for i,e in enumerate(bits(b,10 if d<316 else 2)):
                     z=self.prod(z,d+i if e else self.add(1,d+i))
         end=len(self.cmd)
@@ -126,7 +130,7 @@ class Walk(Circuit):
         site=8+k
         m=self.mark()
         r=self.add(site) if mode=='shadow' else site
-        g=0 if mode=='bypass' else self.ef
+        g=self.actor(h,mode)
         if gate is not None:g=self.add(gate,self.turn(self.ef,gate))
         orig=self.add(r)
         ready=len(self.cmd)
@@ -134,7 +138,7 @@ class Walk(Circuit):
         self.op(r,g,1)
         self.events.append([len(self.cmd),h,k,r,site])
         self.tap(r,k,rec,2)
-        if h!=10:self.read_value(SCHEDULE[h][0],k,DATA[h])
+        if h!=10:self.sample(h,k,r,orig)
         probe=self.mark()
         ack=self.probe(self.add(r,orig),4)
         # The preimage acts on the private probe. Its response is gated by the measured change.

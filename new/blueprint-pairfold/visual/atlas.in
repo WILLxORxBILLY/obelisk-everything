@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PairFold · Obelisk Blueprint 15</title><style>@@STYLE@@</style></head><body>
+<div id="interactive">
+<header><div class="frame">
+<div class="row between"><span class="cap">OBELISK　/　BLUEPRINT 15</span><button id="print">Print four plates</button></div>
+<h1>What the endpoints remember</h1>
+<p>Follow one packet of mass through four sealed steps. Three fixed taps recover a pairing that the final endpoint readings alone can miss.</p>
+</div></header>
+<main class="frame">
+<div class="row between pick"><div class="row"><label for="fixture">Preparation</label><select id="fixture"></select><button id="contrast">Compare II</button></div>
+<div class="row"><label for="bit">Private bit at tap 2</label><select id="bit"><option value="1">1</option><option value="0">0</option></select><button id="reset">Reset</button></div></div>
+<nav id="tabs" class="row"><button data-panel="walk">01　Walk</button><button data-panel="history">02　Decode</button><button data-panel="contacts">03　Contact</button><button data-panel="restore">04　Restore</button></nav>
+<section id="walk">
+<div class="row between"><div><div class="cap">01　/　Actual endpoint measurements</div><h2 id="headline"></h2></div><div class="row"><button id="back">− Step</button><button id="step" class="solid">Step +</button></div></div>
+<div class="ticks" id="ticks"></div>
+<div class="duo">
+<div class="card"><div class="row between"><h3>Mass in each pair</h3><select id="view" aria-label="Table shown"><option value="trajectory">Incoming</option><option value="reference">Reference</option><option value="change">Difference</option></select></div>
+<p id="den"></p><div id="mass"></div><div class="small" id="details"></div></div>
+<div class="card"><div class="row between"><h3>Double prefixes</h3><span class="chip">Diagnostic</span></div>
+<p id="denH"></p><div id="H"></div><div class="small" id="explainH"></div></div>
+</div>
+<div class="card"><div class="row between"><h3>Three fixed cuts</h3><button id="finish">Complete & decode →</button></div><p>Select a tile to inspect that cut in both grids. Each tile shows the accumulated numerator and its difference from the known reference.</p><div class="schedule" id="samples"></div><div id="tapNote" class="note"></div></div>
+<details><summary>Set a new pairing with the same margins</summary><p>Transfer one unit of mass within four cells. The opposite corners gain or lose together. Each operation preserves every row and column total. Disabled moves would create a negative mass.</p>
+<div class="row"><label for="square">Square ending at cuts</label><select id="square"></select><button id="minus">− Unit</button><button id="plus">+ Unit</button></div><p id="squareNote"></p></details>
+<details><summary>How the walk works</summary><p>Each occupied pair sends its numerator to four destinations. Move just one coordinate by one bin, reflect an outward step back onto its own bin, then sort the two coordinates. Divide the new integer masses by four times the previous denominator. Totals stay at one.</p>
+<p>On the difference from a reference with identical initial margins, each scaled double prefix at the next tick is the sum of its four path neighbours. Outside this grid the values are zero. On the diagonal, half the displayed integer is precisely the difference between two cumulative vertical numerators.</p></details>
+</section>
+<section id="history" hidden>
+<div class="cap">02　/　Time as information</div><h2>Read the pairing back</h2>
+<p>Here the readout uses the scheduled measurements with intact wiring. Select how many ticks survive or remove an individual scalar. A dot indicates that the surviving equations leave a coordinate undetermined over the rationals.</p>
+<div class="row between"><div class="row"><label for="keep">Retain</label><select id="keep"><option value="4">Ticks 1–4</option><option value="1">Tick 1</option><option value="2">Ticks 1–2</option><option value="3">Ticks 1–3</option><option value="-1">Tick 4 alone</option></select></div><button id="all">Keep all ten</button></div>
+<div id="recoveryStats" class="stats"></div>
+<div class="duo">
+<div class="card"><h3>Captured history</h3><p>Each signed difference subtracts the public reference from the measured numerator.</p><div id="record"></div></div>
+<div class="card"><h3>Recovered coordinates</h3><p id="equation"></p><div id="coordinates"></div><div class="note" id="inverse"></div></div>
+</div>
+<div class="card"><div class="row between"><h3>Which measurements carry this coordinate?</h3><select aria-label="Matrix" id="matrix"><option value="inverse">Inverse × 12</option><option value="forward">Acquisition</option></select></div>
+<div id="matrixBox"></div><p id="matrixNote"></p></div>
+</section>
+<section id="contacts" hidden>
+<div class="cap">03　/　Protected capture</div><h2>Who actually answered?</h2>
+<p>Try a wiring fault at tick 1, cut 2. Preparation II gives the same zero at both left taps, so a substituted value can pass unnoticed.</p>
+<div class="row"><label for="mode">Contact</label><select id="mode"><option value="live">Trusted live slot</option><option value="omit">Omit window</option><option value="substitute">Substitute tap 1</option><option value="bypass">Bypass pulse</option><option value="duplicate">Duplicate contact</option><option value="shadow">Shadow copy</option></select><button id="same">Equal values on II</button></div>
+<div id="chain"></div><div id="result" class="note"></div>
+<div class="card"><h3>Ten protected windows</h3><p>A valid event has one hit and ten-bit identity 1 + 16 × tap number. Tick and cut come from the scheduled placement of each window.</p><div id="windowList"></div></div>
+<div class="duo"><div class="card"><h3>One window in detail</h3><p id="event"></p><div id="code" class="row"></div><p class="small">Ten-bit receipt shown most significant first. Each slot starts as 1 + 2b. The positive actor 0x11 turns the live value, the monitor samples the change, and the port is restored.</p></div>
+<div class="card"><h3>The next issued opportunity</h3><div id="next"></div><p class="small">The protected return and recovered distinction select the recipient. A preinstalled continuation supplies the turn. It adds no mass measurement.</p></div></div>
+</section>
+<section id="restore" hidden>
+<div class="cap">04　/　Reversal and execution</div><h2>Recovering what was supplied</h2>
+<div class="card"><div class="row between"><h3>Run the compiled schedule</h3><button id="run" class="solid">Replay and undo</button></div><p>Replay the embedded clean register tape from the selected table and private bit. This separate check always uses intact wiring and all ten readings. The other panels use exact arithmetic models.</p><div class="note" id="verdict" aria-live="polite"></div>
+<div class="stats" id="price"></div><div id="ledger"></div></div>
+<div class="card"><h3>Two kinds of equal endings</h3><p id="lossNote"></p><div id="compare" class="row"></div><div class="duo"><div><h4 id="leftTitle"></h4><div id="leftGrid"></div></div><div><h4 id="rightTitle"></h4><div id="rightGrid"></div></div></div><div id="verdictLoss" class="note"></div></div>
+</section>
+<footer>PAIRFOLD　·　Six bins, five interior cuts, 24 input units　 /　Offline edition</footer>
+</main></div>
+<div id="plates">@@PLATES@@</div>
+<script>@@PROGRAM@@</script></body></html>
