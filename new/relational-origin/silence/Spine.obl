@@ -1,0 +1,17 @@
+model Spine {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+m3 = produce(b,a)
+m7 = produce(c,m3)
+m6 = produce(m7,a)
+m14 = produce(d,m6)
+m15 = produce(m14,a)
+m12 = produce(m15,m3)
+case children = [m3,m7,m6,m14,m15,m12]
+case sums = [other(a,b),other(other(a,b),c),other(b,c),other(other(b,c),d),other(other(other(a,b),c),d),other(c,d)]
+read nil = [0,0,0,0,0,0]
+prove force(nil,0,other(compare(a,children),compare(a,sums)),0)
+prove force(nil,0,other(compare(b,children),compare(b,sums)),0)
+prove force(nil,0,other(compare(c,children),compare(c,sums)),0)
+prove force(nil,0,other(compare(d,children),compare(d,sums)),0)

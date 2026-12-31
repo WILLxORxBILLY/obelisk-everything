@@ -1,0 +1,29 @@
+model Blind {
+ case [g0,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20,g21,g22,g23,g24,g25,g26,g27,g28,g29,g30,g31,g32,g33,g34,g35,g36,g37,g38,g39,g40,g41,g42,g43,g44,g45,g46,g47,g48,g49,g50,g51,g52,g53,g54,g55,g56,g57,g58,g59,g60,g61,g62,g63]
+}
+read e0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read e1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read e2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read e3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read e4 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read e5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ok3 = e0
+read ok6 = e3
+read ok7 = other(other(other(e0,e1),e3),unit)
+read ok12 = e5
+read ok14 = other(other(other(e3,e4),e5),unit)
+read ok15 = other(other(other(other(other(e0,e1),e2),e3),e4),e5)
+read allsix = change(change(change(change(change(ok3,ok6),ok7),ok12),ok14),ok15)
+prove force(allsix,1,e0,1)
+prove force(allsix,1,e1,0)
+prove force(allsix,1,e2,0)
+prove force(allsix,1,e3,1)
+prove force(allsix,1,e4,0)
+prove force(allsix,1,e5,1)
+prove force(change(change(change(change(ok6,ok7),ok12),ok14),ok15),1,e0,"free")
+prove force(change(change(change(change(ok3,ok7),ok12),ok14),ok15),1,e1,"free")
+prove force(change(change(change(change(ok3,ok6),ok12),ok14),ok15),1,e1,"free")
+prove force(change(change(change(change(ok3,ok6),ok7),ok14),ok15),1,e4,"free")
+prove force(change(change(change(change(ok3,ok6),ok7),ok12),ok15),1,e2,"free")
+prove force(change(change(change(change(ok3,ok6),ok7),ok12),ok14),1,e2,"free")

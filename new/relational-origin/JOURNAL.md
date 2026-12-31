@@ -174,3 +174,7 @@ The browser audit independently checked the three minimum prices over 32,768 men
 ## 27 · Lincoln 32 on the actual types
 
 [Source heads](heads-37.tsv) include the follow-up Audit32 and Observer 29. I pinned the requested parent commit for Silence and checked the six imported sources on their original Lean 4.15.0 after finding API differences in 4.36. The finite-inspection obstruction holds even with B unchanged. Direct Lean bridge, star calculations, native comparison checks and their isolated reversals passed.
+
+## 28 · From comparison to inverse reconstruction
+
+The first extension search missed the newly added start in its old-item bank. I corrected the bank update and reran the construction across every nonempty graph through six starts. An independent closure search enumerated all admissible label sets through four starts. The linear inverse agreed in every case. The two new Lean lemmas and the native spine and blind inverse passed. The result is conditional on readable coefficient tags.
