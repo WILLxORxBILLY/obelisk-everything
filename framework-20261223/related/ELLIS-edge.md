@@ -1,10 +1,10 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`25d5a140…`). It was written at Billy's "Force the edge". It is about the added formulation with lengths, not the bare register, as it says at its head. Fixes to three earlier pages came with it and were run here: `fix_shells_2.pl` (SHELLS, to `9223009a…`), `fix_price_5.pl` (PRICE, to `ba51be50…`), `fix_short_39.pl` (SHORT, to `00342c45…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`54de36db…`), after `checks/ellis/computed/fix_edge.pl` (read first) was run here on `25d5a140…`; the result matches. The fix (fifty-sixth run, `ELLIS-loss.md`) takes back the clash of section 5: what is kept does not change and needs no act. It was written at Billy's "Force the edge". It is about the added formulation with lengths, not the bare register, as it says at its head. Fixes to three earlier pages came with it and were run here: `fix_shells_2.pl` (SHELLS, to `9223009a…`), `fix_price_5.pl` (PRICE, to `ba51be50…`), `fix_short_39.pl` (SHORT, to `00342c45…`); each result matches.
 - Lean: `checks/EllisEdge.lean` (the report's `Edge.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, 13 theorems, standard axioms only). `length_gap` takes the two demands (`leans`, `along`) as given, as the report says. `passes` compares the integrand at two ticks; it is not the finite own count of a whole fall. `never_nothing` takes length × gap = C as given.
 - `.obl`: `checks/ellis/obl/fiftyfifth/` holds `V1_no_mark.obl` and its generator `gen_v1.sh` (the report's `gen.sh`), which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 7 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/inside.lean` (read first) was run here with 200 and 800 steps, and gives the report's numbers: one block's angle 0.988432 and leaning −0.181575 from the corners, as the formulas give; last shells 0.5005, 0.3337, 0.1668, 0.0167, 0.0017 of the edge; own ticks 0.62 to 1.55; the fall from 4 times the edge, own 11.9208, far 17.95, 21.31, 24.64, 27.98.
 - **Note from the framework session: "a is as long as the shells shrink fast" is not borne out as the steps get finer.** Here the largest change of a / speed grows as the steps are made finer, for every v: at v = 3, 0.000028 (200 steps), 0.000055 (800), 0.000175 (3,200); at v = 5.99, 0.00086, 0.0031, 0.0173. Length × gap and the third demand stay within a few parts in a million at 3,200 steps (v = 5.99: 0.000022). So the program holds length × gap and the third demand, but not the a / speed law, as it stands; the cause (the rule, or the sum by which the program finds a) is not settled here.
-- Note from the framework session: the report reads a clash with "items are kept" (decision 2). In the chain, decision 3 says a comparison waits for nothing but its two things, and "all of it" says what fires. If that is so, the clash is with decision 3 as well, and it may be sharper there. This is the framework session's reading.
+- Note from the framework session (written on the first version, before `fix_edge.pl` took the clash back): the report reads a clash with "items are kept" (decision 2). In the chain, decision 3 says a comparison waits for nothing but its two things, and "all of it" says what fires. If that is so, the clash is with decision 3 as well, and it may be sharper there. This is the framework session's reading.
 
 # What is there, where a tick has no length?
 
@@ -89,9 +89,9 @@ For a body as heavy as the sun, pressed inside its edge, the end comes after abo
 
 ## 5. What this says for Obelisk
 
-- **Items are kept** (decision 2). But by line 4 of `PRICE.md` a thing acts as often as its line is long. So what falls in has only a finite count of acts left, and then the rule has no next one. **An item is kept, and there is no act that keeps it.** That does not fit, and it is the first place where the added formulation runs against the bare register from the inside. [Mine]
+- **Items are kept** (decision 2). But by line 4 of `PRICE.md` a thing acts as often as its line is long. So what falls in has only a finite count of acts left, and then the rule has no next one. **An item is kept, and there is no act that keeps it.** I first wrote that this does not fit. **It does** (`LOSS.md`): what is kept does not change, and needs no act. [Mine]
 - The bare register has no such end. There an act can always follow. [Mine]
-- So here the rule for lengths is not the whole of it. That is also what most physicists say of Einstein's law [Standard].
+- So no decision is broken here. That Einstein's law is not the whole of it at the end is what most physicists say [Standard]. The decisions do not say it.
 
 ## 6. What is not shown
 
@@ -102,7 +102,7 @@ For a body as heavy as the sun, pressed inside its edge, the end comes after abo
 
 ## 7. The next reduction
 
-What falls past the edge acts a finite number of times, and nothing of it comes back. But items are kept. **So the question to force is: is what fell in lost?**
+What falls past the edge acts a finite number of times, and nothing of it comes back. But items are kept. **So the question to force is: is what fell in lost?** (`LOSS.md`: no. What it was is out here, and what became of it is never known out here.)
 
 ## 8. How it was checked
 
