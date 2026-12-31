@@ -1,0 +1,20 @@
+model Journal { case 27 }
+read first = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+read middle = [0, 0, 0, 1, 1, 1, 2, 2, 2, 0, 0, 0, 1, 1, 1, 2, 2, 2, 0, 0, 0, 1, 1, 1, 2, 2, 2]
+read last = [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2]
+read net = [0, 1, 2, 1, 0, 3, 2, 3, 0, 1, 0, 3, 0, 1, 2, 3, 2, 1, 2, 3, 0, 3, 2, 1, 0, 1, 2]
+read clean = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read total = [0, 1, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 3, 3, 2, 3, 3, 1, 2, 2, 2, 3, 3, 2, 3, 3]
+read support = [0, 1, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 1, 1, 3, 3, 3, 3, 2, 3, 2, 3, 3, 3, 2, 3, 2]
+read left = [0, 1, 0, 1, 2, 1, 0, 1, 0, 1, 2, 1, 2, 3, 2, 1, 2, 1, 0, 1, 0, 1, 2, 1, 0, 1, 0]
+read right = [0, 0, 1, 0, 0, 1, 1, 1, 2, 0, 0, 1, 0, 0, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 3]
+read restored = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+prove covers([first,middle,last],net)
+refute covers([first,middle],restored)
+refute covers(support,restored)
+prove covers([left,right],net)
+refute covers([left,right],first)
+refute covers(net,clean)
+prove covers(support,clean)
+prove covers(net,restored)
+refute covers(restored,net)

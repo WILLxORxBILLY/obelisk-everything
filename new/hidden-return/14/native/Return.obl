@@ -1,0 +1,23 @@
+model Return {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+w = other(u,v)
+case spre = [v,w,v,w]
+read prebit = compare(v,spre)
+case smid = [turn(u,v),turn(u,w),turn(u,v),turn(u,w)]
+read midbit = compare(v,smid)
+case send = [turn(u,turn(u,v)),turn(u,turn(u,w)),turn(u,v),turn(u,w)]
+read endbit = compare(v,send)
+case sprofile = [turn(u,turn(u,v)),turn(u,turn(u,w)),turn(u,turn(u,v)),turn(u,turn(u,w))]
+read profilebit = compare(v,sprofile)
+read active = other(midbit,endbit)
+read error = other(prebit,endbit)
+read zero = other(prebit,prebit)
+prove force(zero,0,other(prebit,profilebit),0)
+prove force(zero,0,other(prebit,midbit),1)
+prove force(zero,0,other(active,error),1)
+refute covers([prebit,midbit,profilebit],error)
+refute covers(endbit,error)
+prove covers(active,error)
+prove covers([midbit,active],endbit)
