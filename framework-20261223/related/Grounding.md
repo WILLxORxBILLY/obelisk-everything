@@ -697,6 +697,21 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 188.
 
 *A second road.* The Lincoln session reached "never three" on its own (round 33: `checks/Answers.lean`, `checks/Audit33.lean`), from "a maker silent to w changes nothing" in place of "the ways have no names". If both are dropped, four answers work that are no yes-or-no questions (`Audit33.turning`). So one of the two is supplied.
 
+### Run Z. Does the choice of start decide whether whole-number turns come back?
+
+Step 192. The question is the Pusey session's.
+
+**Collision.** Two starts that make the same 120 things by twos: a row with a branch, and the corners of a cube. In whole numbers, with minus on every link, the first makes 240 and stops. The second never stops.
+
+**What was put in without being said?** The signs. A row with a branch has no loop, so its signs do not matter. A cube has loops, and "minus on every link" is a choice there.
+
+**Report.**
+1. *Coming back asks for an odd number of pluses on each loop without short cuts.* [by hand; `.obl` for a loop of four]
+2. *On the cube that leaves one way.* Then it stops too. [Lean: `CubeSigns.bounded`] It makes 240. [program]
+3. *So the difference was in the signs, not in the start.*
+
+**Outcome.** Force, given whole numbers and "it comes back". Both are supplied.
+
 ---
 
 ## Where each earlier result stands

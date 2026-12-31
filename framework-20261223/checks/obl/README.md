@@ -64,6 +64,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
 | `56a_change_of_side.obl` | Step 202 (added Dec 31): a row of nine items, a part, and pieces added next to it one after the other. Two pieces on the same side are other, two on changed sides are silent. 6 judgments; each one flipped is rejected. |
 | `56a_one_rule.obl` | Step 184 (added Dec 30): all 16 rules for what a made thing `[u, v]` is to w, given what u and v are to w. If the first made thing is not nothing, not x and not y, is not other to itself, and both ways of opening agree, the rule is the sum; without any one of these it stays free. 11 judgments; each one flipped is refused. |
 | `57a_ways_of_being_other.obl` | Step 188 (added Dec 31): three ways of being other, without names; all 32 tables that stay the same when the ways change places. All demands together: a way comes through from either maker, the same way twice is none, two different ways give the third. Without "both openings agree", "not nothing" or "no maker preferred" something stays free. 8 judgments; each one flipped is refused. |
+| `58a_sign_of_a_loop.obl` | Step 192 (added Dec 31): four things in a loop, all 16 ways to put the signs. The form stays above 0 just when the number of pluses is odd; which link has the plus stays free. 3 judgments; each one flipped is refused. |
 
 ## What I could not write in .obl, and why
 
