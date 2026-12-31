@@ -488,3 +488,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 112 · An exact alternative at the lower crossing
 
 [Report 93](finster/population/door/README.md) separates the known optimizers from a residual spectral probe and compresses the regular component without error. [Report 94](finster/population/scalar/README.md) uses the isolation proof to obtain a single sequence of finite tests with one probe. A finite strict lower certificate exists exactly if the two models alone minimize. No order giving that certificate or a cheaper iid law has been found.
+
+## 113 · Positive laws for reusable comparisons
+
+[Reports 95–98](finster/assembly/README.md) audit the cubic reuse argument. Scalar mean consistency is sharp at three settings for rank five, fifteen for rank six and five for the rank-six geometric quotient. A common positive Gram gives a second exact route. A declared Clifford readout recovers the demicube price, leaving sixteen frame imbalances invisible. A signed price isometry can require negative elementary allocations. The native controls do not establish recipient identity.
+
+## 114 · One panel for every supported price
+
+[Report 97](finster/assembly/dual/README.md) proves a stationary completion dual and the minimal five-sector failure of scalar tests with polygon closure. [Report 99](finster/assembly/global/README.md) preserves exact supported rows in a sparse law and obstructs the old test through four times ten to the power 514. [Report 100](finster/assembly/panel/README.md) extends the compression to all cross cells with a sharp general Gram selection bound. Neither sign at the lower crossing has been certified.
