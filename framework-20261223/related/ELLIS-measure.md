@@ -7,7 +7,8 @@
   - `checks/ellis/computed/source.lean` is run 73's `steps.lean` (`38e484f4…`) with `source.patch`; the result matches (`6de58513…`). Not run here.
   - `ends.awk` on `families12`: that file is the twelve-class table rerun here for run 73 (seeds 31 to 34). It matches the session's `families12` (`38b1744b…`), byte for byte. The output (`families12.ends.log`) gives section 5 as printed: growth 0.511; the end 0.00, 0.42, 0.40, 0.05, 0.05, 0.04, 0.01, 0.01, then 0.02 for classes 9 to 12; 0.72 out of place beside even and 0.67 beside heat; power 3.61. On run 73's six-class tables (rerun here) it gives 0.55 and 0.44 (fewest acts) and 0.41 and 0.30 (taking back), as in section 8.
   - Not rerun: the slid cells (`families12_slid`, not sent), `long6` and `long20`.
-- My notes. `even_if_alike` gives "enough", not "needed", as the page says; it is the same as the Pusey session's step 278 (`even_iff`) and Ellis's own `all_alike`, seen from the law's end. "The process goes there by itself" (section 2) rests on step 162, which is in rounds and under "all of it"; read it under those hypotheses.
+- My notes. `even_if_alike` gives "enough", not "needed", as the page says; it is the same as the Pusey session's step 278 (`even_iff`) and Ellis's own `all_alike`, seen from the law's end. "The process goes there by itself" (section 2) rests on step 162, which is in rounds and under "all of it"; read it under those hypotheses. (The session mended both in `fix_measure_2.pl`.)
+- Then `checks/ellis/computed/fix_measure_2.pl` (read first) was run here on `fcbb5a57…`; the page below is the result (`af59fad9…`), which matches.
 
 # What gives the measure?
 
@@ -24,7 +25,7 @@ Sections 1 and 2 are about the bare register. Sections 3 to 5 are about the adde
 ## The answer
 
 1. **The even measure is forced when two things hold:** the law has one end for all starts, and it can not tell the things apart. [Lean: `even_if_alike`] If one of the two fails, nothing forces it, and to take it is a choice.
-2. **Things in the register: both hold.** So all count alike, and the process goes there by itself, but for one pair and its copies. [Chain: 140, 162]
+2. **Things in the register: every measure that turns keep counts them alike.** And both hold if the acts go in rounds and all that can meet does meet, which is a hypothesis. Then the process goes there by itself, but for one pair and its copies. [Chain: 162]
 3. **Bodies: there are kinds, and the kind is the table** of who is other to whom among the parts. [Program; Lean: `table_kept`, `pairs_alike`] Within a kind all count alike. How much one kind counts beside another, no turn says.
 4. **Space: only the content passes through a cut.** [Lean: `content_only`] The plain count of places does not.
 5. **News: each start goes to one and the same spread of short waves,** in about four cuts. [Program] **It is not even, and not like heat.** The law makes it, and one number is left from the start: how much there is.
@@ -44,7 +45,7 @@ If the law shrinks differences, there can be only one end, and each start is for
 
 ## 2. The register: things and bodies
 
-**Things.** Each two things that a turn can reach from one another count alike in every measure that turns keep (`HEAVY.md`, `all_alike`). And the process, in which all that can meet does meet, evens the counts out from every finite start that hangs together. The one exception is one pair and its copies, where they swing for ever. [Chain: 162; by chance, on paper: 140] The two roads agree. (What one counts by matters: by size they do not even out. [Chain: 176])
+**Things.** Each two things that a turn can reach from one another count alike in every measure that turns keep (`HEAVY.md`, `all_alike`). That is one road. The other is the process. **It is shown only in rounds, and if all that can meet does meet, which is a hypothesis.** Then the counts even out from every finite start that hangs together, but for one pair and its copies, where they swing for ever. [Chain: 162] With one act at a time by even chance the same is argued on paper only [Chain: 140], and with two worlds one of them can stop for good (the Lincoln session, round 42). Where both roads are open, they agree. (What one counts by matters: by size they do not even out. [Chain: 176])
 
 **Bodies.** A body is made of parts. Take a turn that turns all its parts. Then each part reads the others as before. [Lean: `table_kept`; .obl: K1] **So the table can not change.** And there is nothing else that stays:
 
@@ -104,7 +105,7 @@ Beside the even one 0.72 of it is out of place, and beside heat 0.67. (Heat of l
 
 ## 6. What this says about entropy
 
-To count each state alike and then to look for the most even spread is right if the law forgets, and if it treats the states alike. In the register both hold for things. For the lengths the first fails between cuts, and the second fails at cuts. **So there the greatest entropy is not the law's own end.** It can be computed, but nothing goes there. [Mine]
+To count each state alike and then to look for the most even spread is right if the law forgets, and if it treats the states alike. In the register both hold for things, in rounds and under the hypothesis of section 2. For the lengths the first fails between cuts, and the second fails at cuts. **So there the greatest entropy is not the law's own end.** It can be computed, but nothing goes there. [Mine]
 
 ## 7. Beside Ellis and others
 
@@ -118,6 +119,7 @@ To count each state alike and then to look for the most even spread is right if 
 - **The exact spread is known to about a fifth.** With the nets slid (180 waves) the growth is 0.53, and 0.18 of all acts sit in other classes than above. It is 0.65 from even and 0.57 from heat. With 120 other waves in six classes, 0.12 sit elsewhere.
 - That the shape is reached is shown by the table, and not proved.
 - The weights of the kinds of bodies. They are read off the start.
+- **Whole states of the register.** This page counts things, and not whole states. The Pusey session (step 278) finds: no reading can tell an act just when the act keeps the weight of each state. And where makers stay and nothing is undone, a kept weight gives nothing to any start. So whole states have no even weight there, and a law for their weight is a law for starts. [Not checked here] It is `even_if_alike` seen from the side of the acts.
 - **Kinds of bodies where only some things turn.** The table of section 2 lets everything turn. If only what is there may turn, two bodies with the same table may not be joined, and there can be more kinds. Not tested.
 - No test in nature. The short news that is as old as space is still far shorter than anything that can be measured.
 - With acts of a size all this is open (`SHORTS.md`, 6).
