@@ -1,0 +1,86 @@
+Archive manifest verified.
+Replaying in /tmp/tmp.6d65dKH3Ys
+rustc 1.90.0 (1159e78c4 2025-09-14)
+cargo 1.90.0 (840b83a10 2025-07-30)
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling generic-array v0.14.7
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling obelisk-core v0.1.0 (/tmp/tmp.pvd5jCzNfn/obelisk-certified/obelisk-v8/rust/crates/obelisk-core)
+   Compiling obelisk-fundamental v0.1.0 (/tmp/tmp.pvd5jCzNfn/obelisk-certified/w/fundamental/rust)
+    Finished `release` profile [optimized] target(s) in 17.55s
+Pinned sources, reuse, discovery and certification scripts verified.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[{'n': 5, 'tests': Counter({'masks': 32, 'cuts': 32, 'trial': 32, 'full': 16}), 'signatures': [[5, 0], [13, 22], [29, 301]]}, {'n': 6, 'tests': Counter({'trial': 2048, 'full': 1024, 'masks': 704, 'cuts': 704}), 'signatures': [[6, 0], [47, 9], [253, 539]]}] 432 {2: 3, 3: 6, 4: 9, 5: 13, 6: 18, 7: 30, 8: 30, 9: 30, 10: 42, 11: 42, 12: 42}
+'Lifted.inverse' depends on axioms: [propext, Quot.sound]
+'Lifted.separates' depends on axioms: [propext, Quot.sound]
+'Lifted.gate' depends on axioms: [propext, Quot.sound]
+'Lifted.hidden' depends on axioms: [propext, Quot.sound]
+'Lifted.exactLift' depends on axioms: [propext, Quot.sound]
+'Lifted.noOne' depends on axioms: [propext, Quot.sound]
+'Lifted.changed' depends on axioms: [propext, Quot.sound]
+'Lifted.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank 4 ordered orthogonal frames 48 detection numerators [(0, 2)]
+Rank 5 ordered orthogonal frames 720 detection numerators [(0, 6), (432, 10)]
+Rank 6 ordered orthogonal frames 23040 detection numerators [(0, 32), (1728, 320), (2208, 480), (3120, 192)]
+Four-equation system sizes [(0, 373248), (1, 398736), (2, 198432), (3, 62448), (4, 13248), (5, 2160), (6, 288), (7, 16)]
+Basis-pass extremizers 5 0
+Basis-pass extremizers 6 20
+Basis-pass extremizers 7 210
+Basis-pass extremizers 8 6720
+'Curvature.coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core.coreMismatch' depends on axioms: [propext, Quot.sound]
+free ['91/155', '51/155', '27/155', '13/155', '1/31', '5/341', '7/1023', '1/341', '1/1023', '0']
+partial ['1/2', '7/31', '3/31', '1/31', '0']
+{'fixed': [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 798, 685, 635, 998], 'adaptive': [1, 9, 72, 66, 34, 288, 768, 528, 144, 132], 'parity': 4, 'trustedFixed': [1, 2, 4, 8, 16, 3, 12, 21, 26], 'trustedAdaptive': [1, 2, 4, 8, 16], 'trustedParity': 31}
+520 peer paths, proposal minimax counts, 13312 adaptive one-error paths verified.
+cycle ['1.0967350997', '0.7674464972', '0.0156944204', '5.12498e-05', '1.54244e-05', '4.3249e-06', '0.0001033192']
+panel ['1.0971019571', '0.7678583911', '0.0160926307', '0.0002723284', '8.48458e-05', '5.383e-07', '0.0001312581']
+'Proposal.twoMore' depends on axioms: [propext, Quot.sound]
+'Proposal.zeroPrefix' does not depend on any axioms
+'Proposal.onePrefix' depends on axioms: [propext]
+'PairReceiver.recover' depends on axioms: [propext, Quot.sound]
+'PairReceiver.second' depends on axioms: [propext, Quot.sound]
+'PairReceiver.long_exact' depends on axioms: [propext, Quot.sound]
+'PairReceiver.short_first' depends on axioms: [propext, Quot.sound]
+'PairReceiver.short_exact' depends on axioms: [propext, Quot.sound]
+'PairReceiver.switched' depends on axioms: [propext, Quot.sound]
+IDs, calibration, 27/64 mismatch rate on both excess lists and all 16 orderings verified.
+512 abstract calibrated stationary acceptances without the four-list restriction, including 32 frames.
+384 abstract calibrated stationary acceptances without the four-list restriction, including 32 frames.
+full Counter({'reject': 104, 'reject and id': 96}) single Counter({'stationary': 9216, 'stationaryDistinct': 3072}) one Counter({'strong': 15360, 'protected': 24}) panel 72
+protected [(22, 59, 15, 19), (22, 59, 15, 35), (22, 59, 15, 53), (22, 59, 15, 58), (22, 59, 19, 25), (22, 59, 19, 35)]
+total 312 [(4, (57, 17, 11), (53, 20, 7)), (4, (57, 17, 11), (53, 20, 2)), (4, (57, 17, 2), (53, 20, 7)), (4, (57, 17, 2), (53, 20, 2)), (4, (19, 22, 11), (61, 29, 17))]
+short banks 16 540 198 225 98 3828
+short same 4 540 198 225 98 3828
+short shadow 4 542 198 226 99 3846
+short bypass 4 446 150 194 90 3216
+learn banks 16 728 304 284 114 5052
+certify banks 16 1210 496 481 181 8346
+certify same 4 1210 496 481 181 8346
+certify shadow 4 1216 496 484 184 8400
+certify bypass 4 928 352 388 157 6510
+73 native executions, full inverses and 73 independent judgment reversals passed.
+Independent charge-preserving contact checks [{'loss': 0, 'delta': [0, 0, 0, 0, 0, 0, 0, 0], 'y': 1, 'ops': 174, 'turns': 48, 'slots': 53, 'alphabet': 76, 'actorAlphabet': 24, 'reads': 6356}, {'loss': 15, 'delta': [0, 0, 0, 0, 0, 0, 0, 1], 'y': 11, 'ops': 166, 'turns': 40, 'slots': 53, 'alphabet': 66, 'actorAlphabet': 20, 'reads': 6132}, {'loss': 183, 'delta': [0, 0, 0, 0, 0, 0, 1, 0], 'y': 11, 'ops': 162, 'turns': 36, 'slots': 53, 'alphabet': 61, 'actorAlphabet': 18, 'reads': 6020}, {'loss': 184, 'delta': [0, 0, 0, 0, 0, 0, 1, 1], 'y': 1, 'ops': 166, 'turns': 40, 'slots': 53, 'alphabet': 64, 'actorAlphabet': 20, 'reads': 6132}, {'loss': 1, 'delta': [0, 0, 1, 0, 0, 1, 1, 1], 'y': 0, 'ops': 172, 'turns': 46, 'slots': 53, 'alphabet': 73, 'actorAlphabet': 23, 'reads': 6300}]
+max 32 24
+sizes [6, 8, 12, 10, 8, 6, 10, 12, 12, 10, 10, 12, 10, 12, 12, 10, 8, 10, 14, 12, 10, 8, 12, 14, 10, 8, 8, 10, 8, 10, 10, 8] [0, 9, 55, 62, 66, 75, 117, 124, 391, 398, 432, 441, 453, 460, 498, 507, 656, 665, 679, 686, 722, 731, 741, 748, 791, 798, 800, 809, 853, 860, 866, 875]
+[(1, 2, [59, 55, 47]), (1, 16, [59, 55])]
+66 native populations, 32 calibrated tensors, two calibration failures, all inverses and opposite judgments. {'transfer': [1276, 378, 413], 'unit': [2904, 1116, 781], 'identify': [3293, 1306, 850], 'decode': [3391, 1331, 888], 'serve': [3580, 1423, 923], 'repeat': [3826, 1535, 977], 'compiled': [3862, 1553, 984], 'undo': [7724, 3106, 984]}
+Offline Chromium 156.0.8078.79 all seven panels, 66 installations, all 256 loss sets, all switching pairs, six widths, seven plates verified.
+Observer 41 verified.
+Replayed results and regenerated figures in /tmp/tmp.6d65dKH3Ys

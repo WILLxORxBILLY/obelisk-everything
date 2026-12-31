@@ -1,3 +1,24 @@
+# Report 41 · How can the receiver certify its geometry?
+
+[Source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/687ac1a2) · [Replay ZIP](obelisk-certified-687ac1a2.zip) · [Fresh offline build](offline-687ac1a2.log) · [Report](../REPORT-41.md) · [Atlas](../certified/index.html) · [Plates](../certified/evidence/plates.pdf)
+
+Extract with hidden files and run `bash REPLAY.sh` from the extracted root. Tool versions and scope are in README.txt. Verified with a fresh Cargo cache, networking disabled in Cargo, and a byte comparison of the entire regenerated `certified/` tree.
+
+[Additional standalone checker](audit-687ac1a2.py) · [Independent results](audit-687ac1a2.log). This second audit runs outside the sealed archive. It enumerates the calibrated parity words by meeting two lists of 262,144 sums and directly interprets the printed instruction body, including reversed port order. Run the following from this directory.
+
+~~~bash
+sha256sum --check --quiet SHA256SUMS
+where=$(mktemp -d)
+unzip -q obelisk-certified-687ac1a2.zip -d "$where"
+python3 -B audit-687ac1a2.py "$where/obelisk-certified" | cmp - audit-687ac1a2.log
+bash "$where/obelisk-certified/REPLAY.sh"
+~~~
+
+| Checkpoint | Source | Archive SHA-256 |
+|---|---|---|
+| 41 | `687ac1a2d395b9199c09c9d3a523b49e8a1fcb16` | `faece94b9f2da7904e4f8102fd35902a405e8bd68f79d47a0d881e0d7cbd9254` |
+| 40 | `6d041a4e010e99bc644587d6f5aa323e1de699b6` | `fa31e9622f98625aabce9960bcd5250e13a575b849e9a59e3751b48488641179` |
+
 # Report 40 · Did the write return to its source?
 
 [Source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/6d041a4e) · [Replay ZIP](obelisk-resident-6d041a4e.zip) · [Fresh offline build](offline-6d041a4e.log) · [Report](../REPORT-40.md) · [Atlas](../resident/index.html) · [Plates](../resident/evidence/plates.pdf)
