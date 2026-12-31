@@ -1,3 +1,24 @@
+# Reports 25–26 · When closure builds a register
+
+[Download ZIP](obelisk-closure-0b402741.zip) · [Clean replay](offline-0b402741.log) · [Checksums](SHA256SUMS) · [Compiler guide](../collapse/ATLAS.md) · [Explorer](../collapse/index.html) · [Plates](../collapse/evidence/plates.pdf)
+
+[First checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/commit/c533c0200e41ebf7f5bde01767d741d8393eced9) · [Frozen source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/0b40274158f061e0a66f0549ac29b57e3e5417fb) · [Scope and tested versions](../CHECKS.md) · [Peer hashes](../collapse/pins.tsv).
+
+```bash
+set -eo pipefail
+echo "dd954ad05faa8daac49cae51b1a113a86a984608b7fe64598c89afdad9725424  obelisk-closure-0b402741.zip" | sha256sum -c -
+unzip -q obelisk-closure-0b402741.zip
+cd obelisk-closure
+bash REPLAY.sh
+sha256sum --check --quiet MANIFEST.sha256
+```
+
+The archive has 1,770 manifest entries. The fresh run used an empty Cargo cache, frozen vendored dependencies, the pinned replacement core and no Git checkout. It rebuilt the native interpreter, reran 111 Lean declaration checks and 140 individually reversed native judgments, exercised both packet schedules and regenerated the five plates. The [mathematical scope](../REPORT-26.md) limits internal alphabet optimality to the specified one-recipient architecture. It prices a live register separately from fixed program control and the larger direct profile slots.
+
+Two adjacent results help delimit this release. The [deep pass on line composition](https://github.com/WILLxORxBILLY/obelisk-everything/blob/c6cc3c8352e15f3ea3d9bbd11095f25c86eb1ad4/deep-pass-20261222/open-questions/CONTRACTS.md) explains why generated profiles cannot simply serve as endpoints for the dictionary's `compose`. Our emitted programs sequence two-profile `turn` calls, and their finite order and routing have to be available. The [parallel exclusion study](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ff4b1b757e892e8b05d029b78821357d6f95a962/new/fork-beal/after/pure/REPORT.md) addresses implicit access to disclosed circuits. Here a polynomial pair test assumes a complete, expanded diagram. These adjacent sources are outside the offline proof dependencies.
+
+The immutable export verified against its manifest before and after replay. Of the 87 files under `collapse/`, 86 matched the rebuilt working tree byte for byte, including the HTML, PDF, programs and calculation outputs. The single difference was `evidence/plate-3.png`. Eight pixels in the box x = 30–31, y = 198–233 in its 1190 × 897 raster, at the phase input border, differed by at most one level per RGB channel. The frozen PNG has SHA-256 `5677957800d10262a9bd67e05618378b401f6080e9c01e09929e9ade5c7b6051`. The fresh PNG has SHA-256 `5daf67279beb06fec83df02670c8de8b0de3dfa0e1c78ceeb976546b8a88c232`.
+
 # Reports 23–24 · Operational closure
 
 [Download the tested ZIP](obelisk-operational-2cf9513c.zip) · [Main offline replay](offline-2cf9513c.log) · [Midpoint addendum](MIDPOINT.md) · [Addendum replay](midpoint-81e9bb42.log) · [Checksums](SHA256SUMS) · [Atlas](../operational/ATLAS.md) · [Plates](../operational/evidence/plates.pdf)
