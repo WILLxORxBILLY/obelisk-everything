@@ -1,0 +1,12 @@
+# The main pair d6^4 e7^2 against d4^4 d8^2 d10: which tests does it pass?  Agent-written, 2026-12-31.  Eight words only.
+# A case is one test (residues.py, intlevel.py, sections 7ad to 7af).
+# INPUT: passes = some code pair passes the test, on the codes in hand.  low = the test is at two words or the 4, 4, 8 level (below three vectors at stage 2).
+model Main { case [residues_A8_t, whole_numbers_level448, stage2_ten_counts] }
+read one = [1,1,1]
+read passes = [1,1,0]
+read low = [1,1,0]
+# the pair passes every test below stage 2, and no sampled pair passes stage 2
+prove force(low,1,passes,1)
+prove force(other(one,low),1,passes,0)
+prove covers([low], passes)
+refute covers([one], passes)
