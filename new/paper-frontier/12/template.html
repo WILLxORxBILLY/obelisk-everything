@@ -32,16 +32,16 @@ const c=T.census,m=T.machine,h=T.context,alpha='ABC',tags=['A','B','C'],bits=(x,
 block('map','Dependencies','01 · Proof dependencies',choice('focus','Highlight',['All','Geometry','Record','Permission']),'Each row follows a different observable. Cross-row dependence enters through the actual residual Gram and the permitted read at the cut. A verified trace alone cannot establish either root identity or compulsory capture.')
 function deps(){
  openFig('One installed experiment','12  /  inference map')
- let L=[[['11  ·  Calibrated charts','Parity support and kernel'],['Blueprint 19  ·  Tight lift','One extension per role'],['Joint form completion','Physical span and radical']],
- [['Origin 56  ·  Live terms','Parity of active classes'],['Entropy 36  ·  Signed mass','18 projected partitions'],['Three-call theorem','Two types or no record']],
- [['Papers 07  ·  Ticks','Original root and END'],['One moving profile','Charge ambiguous offsets'],['Complete continuations','Exact refusal classes']]]
+ let L=[[['11  ·  Calibrated charts','Parity support and kernel'],['Origin 56  ·  Live terms','Authorized comparisons'],['Realization test','Joint forms and actual reads']],
+ [['Blueprint 19  ·  Tight lift','One extension per role'],['Entropy 36  ·  Signed mass','18 projected partitions'],['Word closure','Three calls or six¹']],
+ [['Papers 07  ·  Ticks','Original root and END'],['Marked residual span','Charge ambiguous offsets'],['One moving profile','16 or 18 extra coordinates']]]
  L.forEach((row,i)=>row.forEach(([a,b],j)=>{
  let x=24+j*307,y=80+i*115,k=sel('focus'),col=k&&k!=i+1?s:[bcol,g,o][i]
- if(j){line(x-40,y+38,x-7,y+38,col,2);path([[x-14,y+32],[x-6,y+38],[x-14,y+44]],col)}
+ if(j==1)center(x-22,y+45,'+',col,25,700);if(j==2){line(x-40,y+38,x-7,y+38,col,2);path([[x-14,y+32],[x-6,y+38],[x-14,y+44]],col)}
  rect(x,y,263,75,'#f3f7f7');rect(x,y,4,75,col)
  txt(x+14,y+27,a,col,16,700);txt(x+14,y+53,b,ink,15)
  }))
- txt(23,416,'Shared conditions    /    actual operands    ·    same action maps    ·    paid controls    ·    released transcript',s,16)
+ txt(23,416,'¹  Three for quotient lifts with a unit edge. Six for all shortest lifts with connected unit demands.',s,16)
  show('map')
 }
 block('joint','Gram','02 · Cross terms decide the extension',choice('fixture','Role arrangement',['Two types','Marked duplicate','Bad triangle'],2)+choice('ix','Block row',tags)+choice('jx','Block column',tags,1),'Rows and columns run from A to C in blocks of four. Colored squares are ones. The marked duplicate changes the actual span while keeping every Gram entry. The bad triangle passes every pair test. Zero paired hit means the projected middle flag is preserved against the unit.')

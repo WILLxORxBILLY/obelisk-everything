@@ -1,6 +1,6 @@
 # 12 · What survives the next call?
 
-[Interactive atlas](atlas.html) · [Dependency diagram](map.svg) · [Proof controls](Law.lean) · [Native carrier](Carrier.obl) · [Replay](verify.sh) · [Head snapshot](upstream.txt) · [Research index](../README.md)
+[18-page report](Notes.pdf) · [Print source](print.py) · [Interactive atlas](atlas.html) · [Dependency diagram](map.svg) · [Proof controls](Law.lean) · [Native carrier](Carrier.obl) · [Replay](verify.sh) · [Head snapshot](upstream.txt) · [Research index](../README.md)
 
 Follow-up to [11](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1a8bff118f38e67b59f3306db390cf6369753109/new/paper-frontier/11/Glue.md#L3-L21) and the [shared experiment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d6130fd885585d265fcab542095295302018416b/new/joint-acquisition-frontier/NEXT-WAVE-2111.md#L5-L33). The main test is whether one installed choice can survive every required continuation. The answer depends both on what is left on the carrier and on what a later question can legally expose.
 
@@ -31,3 +31,5 @@ The preliminary chart criterion, Blueprint length theorem, Origin refinement, en
 1. Find a dimension-independent cutoff or a growing lower bound for arbitrary disconnected shortest-lift diagrams. The polynomial witness bound is sufficient.
 2. Extend the moving-meter construction to general deadlines, and price terminal decision alone at a lost-reference cut where only a strict subset of offsets occurs.
 3. Price joint actor preparation, compulsory capture and reversal in a physically bound installation. A copied record and an unobserved additional contributor remain separate obstructions.
+
+**Replay record.** On the isolated continuation of 1a8bff11, **bash verify.sh** exited zero with Lean 4.36.0, CPython 3.12.14 and Cargo 1.88.0. All seven standalone declarations printed their axiom reports. No sorryAx or errors occurred. The native judgments, all six separate negative controls, byte comparisons, restricted certificates and exact enumerations passed. Visual controls covered 27 block views, 3,456 three-call traces, 18 partitions, 136 meter settings, 130 context settings and 2,176 six-call traces. The link audit resolved 182 heads, 257 pinned links and three archives. Use **python3 -I print.py /tmp/Frontier12.pdf** with Pandoc, Inkscape, XeLaTeX and Liberation fonts. Proof links in the PDF use c1d12ec8f8b2dcf1a70d57aca039f2ba00f1c910.
