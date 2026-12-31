@@ -69,8 +69,11 @@ $$
 $$
 Here $q$ counts common actors, $k$ is affine dimension and $\bar W$ is the fourth return averaged over the full bank. The column model for $\mathcal H$ is $(e_u,i_8 w_u)$. The first entry at each occupied pair gives one independent column, the second contributes its difference. Constant one is available. This proves the dimension and avoids zero in the hull. A zero sum of four columns either repeats points in even multiplicities, giving $3n^2-2n$ ordered choices, or uses two entire pairs with the same $w_u$, in 24 orders. Character cancellation gives the formula.
 
-For the residue display $p=1,2,4,8,16,32$ these exponents are respectively $269,401,467,500,517,525$. At the last stop $\bar W=21/512$. **Five bits of information restore 256 bits of common effective choice.** Conversely one newly disclosed sign gives 65 such bits on average. Reading the first nine signs in order gains one bit of origin information at each step. The cumulative mean gain of log common count is
+As the number of residue bits rises from zero through five, the exponents are 269, 401, 467, 500, 517 and 525. At the last stop $\bar W=21/512$. **Five bits of information restore 256 bits of common effective choice.** Conversely one newly disclosed sign gives 65 such bits on average. Reading the first nine signs in order gains one bit of origin information at each step. The cumulative mean gain of log common count is
 $$
- 0,\ 65,\ 158,\ 417/2,\ 471/2,\ 999/4,\ 4115/16,\ 8353/32,\ 263,\ 264 .
+ \begin{aligned}
+ &0,\ 65,\ 158,\ 417/2,\ 471/2,\\
+ &999/4,\ 4115/16,\ 8353/32,\ 263,\ 264 .
+ \end{aligned}
 $$
 All comparisons here keep the ambient bank fixed. A pulse requiring the larger 511-dimensional extension changes that bank. These counts belong to the original 265-dimensional preparations. A count of choices makes no selection, execution or history law.
