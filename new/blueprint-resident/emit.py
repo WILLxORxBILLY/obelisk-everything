@@ -21,7 +21,7 @@ class Machine:
         self.axes=['p'+str(i) for i in range(n)]
         self.sites=['r'+str(i) for i in range(n)] if n>2 else self.axes
         v=dict(zip(self.axes,E));v.update(zip(self.sites,F))
-        if n>2:v.update(ask=x,arg=y,reader=z,shadow=F[0])
+        if n>2 and mode not in ('survey','short') and not mode.startswith('bank'):v.update(ask=x,arg=y,reader=z,shadow=F[0])
         self.header=['model Aperture {',' port '+csv(v),
           ' compare = '+csv(csv(self.b(a,b) for b in v.values()) for a in v.values()),'}']
         self.v=v;self.width={a:0 for a in v};self.inputs=list(v)
@@ -41,7 +41,7 @@ class Machine:
         return name
     def op(self,f,*vs,value,w=None):return self.set(f+'('+','.join(vs)+')',value,w)
     def cut(self,key):
-        a=self.src[self.last:];raw='\n'.join(a)+'\n'
+        a=self.src[self.last:];raw='\n'.join(a)+('\n' if a else '')
         self.phases[key]=[len(self.src),len(a),len(raw),dict(sorted(Counter(re.findall(r'(\w+)\(',raw)).items()))]
         self.last=len(self.src)
     def bit(self,x,y):return self.op('compare',csv([x]),csv([y]),value=self.b(self.v[x],self.v[y]),w=1)

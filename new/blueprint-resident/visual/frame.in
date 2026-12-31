@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>One resident, two visits · Obelisk 17</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@@STYLE@@</style></head><body><div id="app">
+<header><div class="wrap"><div class="eyebrow">OBELISK　/　BLUEPRINT 17　　•　　EXECUTION ATLAS</div>
+<h1>One resident, two visits</h1>
+<p>Follow a signal through a resident, a common actor and the same resident again. Which comparisons survive reuse, and what could a copy fake?</p>
+<nav><button data-view="echo">01　Echo</button><button data-view="pilots">02　Pilot tests</button><button data-view="reuse">03　Reuse</button><button data-view="defects">04　False products</button><button data-view="aggregate">05　Sum only</button></nav></div></header>
+<main class="wrap"><div class="status">Offline simulation　·　The browser computes the experiment. Source ownership is a separate installation condition.</div>
+<div id="controls"><div class="tools"><label>Pairing <select id="rank"><option value="8">Rank 8　•　12 / 20 edges</option><option value="6">Rank 6　•　5 / 9 edges</option></select></label>
+<label>Inspect <select id="frame"><option>U</option><option>E</option></select></label>
+<label>Lane <select id="lane"></select></label><button id="reset">Restore defaults</button></div><div id="bits"></div></div>
+<section id="echo"><h2>Can a second visit reveal the frame?</h2>
+<p>Both frames give the same full linear response for every launch. Edges show polar comparison one. Numbered circles are residents. The ring picks the inspected lane.</p>
+<div class="pair" id="graphs"></div>
+<h3>Move through a lane</h3>
+<div class="tools"><button id="prev">← Back</button><button class="primary" id="next">Next step →</button><input aria-label="Turn stage" id="stage" type="range" min="0" max="6" value="3"><strong id="counter"></strong></div>
+<div id="path"></div><div id="lanes"></div><div class="note" id="correct"></div>
+<p>Undo repeats the three turns in reverse order. Output recovery uses the capture made at step 3.</p></section>
+<section id="pilots" hidden><h2>Do both visits reach the same source?</h2>
+<p>The pilot jobs test every slot under a fixed wiring promise. Activate a fault on the chosen lane. These trials have their own launches.</p>
+<div class="tools"><label>Pilots <select id="kind"><option value="common">General actor t</option><option value="positive">Positive pin 16</option></select></label>
+<label>Installation <select id="route"></select></label></div>
+<div id="promise"></div><div id="checks"></div><div class="note" id="verdict"></div>
+<h3>Coverage versus cost</h3><div id="coverage"></div>
+<p>Costs count the requested turns of the two pilot words on a clean installation. Installation, probes, work storage and program costs are separate.</p>
+<h3>Before the pilots</h3><p id="rack"></p></section>
+<section id="reuse" hidden><h2>What actually gets sent back?</h2>
+<p>On each correctly bound frame, define z = Lx and w = Ly. The output Y is z ∗ w. A second multiplication by z needs a signal in launch coordinates. Use L⁻¹Y to bring the live result back to the input pins.</p>
+<div id="return"></div><h3>What happens without transport?</h3><div id="naive"></div>
+<div class="note">The inverse uses the known aggregate L. No individual resident address is supplied to choose the next signal. The second call still needs a serviced opportunity and the same installation.</div></section>
+<section id="defects" hidden><h2>Calibration can miss a false product</h2>
+<p>These abstract candidates use rank-six coefficient coordinates. Each product comes from a symmetric cubic with the calibrated unit and diagonal. Inspect which ones fail a second use.</p>
+<div id="funnel"></div><h3>Build a panel of pair sums</h3>
+<p>Select pairs of zero-based indices for x = eᵢ + eⱼ. A whole-map test checks Mₓ²y = Mₓy for all six basis inputs y. A filled cell means some input fails.</p>
+<div class="tools"><button id="minimal">Use three tests</button><button id="clear">Clear</button><button id="all">Use all 15</button></div>
+<div id="matrix"></div><div id="survive"></div>
+<h3>Two scalar checks with freer selectors</h3>
+<p>Read z · (Mₓ²y + Mₓy) on the two triples below. A one rejects the candidate. Select any row above or inspect a surviving frame.</p>
+<label>Candidate d <select id="candidate"></select></label><div id="witness"></div>
+<p>d records ten independent defect bits on increasing triples from indices 0–4, least significant first. A mathematical frame still requires separate physical evidence.</p></section>
+@@AGG@@<footer><button id="print">Print five reference plates</button> <span>Exact binary arithmetic　/　all packed words in decimal</span></footer></main>
+</div><div id="plates">@@PLATES@@</div><script>@@JS@@</script></body></html>
