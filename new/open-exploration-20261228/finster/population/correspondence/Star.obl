@@ -1,0 +1,21 @@
+model Star {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x7 = other(other(other(other(a,a),a),b),c)
+case tripleP = [x1,x2,x7]
+read zero = [0,0,0]
+read a1 = compare(x1,tripleP)
+read p1 = [0,1,1]
+read e1 = other(a1,p1)
+prove force(zero,0,e1,0)
+read a2 = compare(x2,tripleP)
+read p2 = [1,0,1]
+read e2 = other(a2,p2)
+prove force(zero,0,e2,0)
+read a7 = compare(x7,tripleP)
+read p7 = [1,1,0]
+read e7 = other(a7,p7)
+prove force(zero,0,e7,0)
