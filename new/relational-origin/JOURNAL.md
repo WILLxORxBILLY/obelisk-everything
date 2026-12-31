@@ -264,3 +264,7 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 46 · Hidden supports and the first hit
 
 [Report](REPORT-46.md) prices initial information at the actual hidden frames. At 23 the four common sites permit a unique hit. Then the sets of remaining actors are disjoint. [Price check](aperture/common.py) · [Animated trajectories](aperture.html) · [Replay guide](APERTURE.md).
+
+## 47 · The two-contribution gap
+
+[Report](REPORT-47.md) characterizes failure of reuse by the overlap of complementary deliveries. [Exhaustion](evidence/res-slack.txt) classifies the 20 false forms. The positive bank admits two with eight actual profiles. [Repeated native echo](resident/Reuse.obl) and [Lean](resident/Excess.lean).

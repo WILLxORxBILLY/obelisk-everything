@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[47 · The exact price of failing reuse](REPORT-47.md)
+
 [**Where did the change happen?**](APERTURE.md) · [Animated trajectories](aperture.html) · [Replay](APERTURE.md#replay)
 
 [46 · A common first hit can exhaust all common choices](REPORT-46.md)
