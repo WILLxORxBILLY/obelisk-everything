@@ -89,3 +89,4 @@ import `Obelisk/Recovery.lean`), reruns it, and checks `lean/Distinction.lean` a
 `lean -j1 lean/Forced32and64.lean` (about 5 minutes; section 27).
 `lean -j1 lean/B16FiveFinal.lean` (section 30).
 `lean -j1 lean/IdealPTE.lean` (section 34).
+`python3 f18_best_count_proof.py` (section 35, about 2 minutes).

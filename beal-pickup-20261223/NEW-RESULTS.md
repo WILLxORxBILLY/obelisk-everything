@@ -2877,6 +2877,64 @@ not something to settle here.
 - Below size k + 1 there is no collision: the record determines the list.
 - At size k + 1 a collision is proved for k <= 9 and k = 11.
 
+## 35. The crossover at nine, proved for every m (open item 6; `f18_best_count_proof.py`)
+
+**Theorem.** For the chain of sections 4 and 5 (J on {0..m}, started at m, compared with pi), the
+best single stopping count is 2m - 1 for m <= 8, and exactly 2m, uniquely, for every m >= 9.
+Also, 2^m times the best distance tends to 2C/3, and the best distance divided by the stationary
+distance tends to 2/3 (C = 1/prod(1 + 2^-r) = 0.41942...).
+
+**1. The chain solves exactly (proved).**
+- One step sends x^j to mu(x)·x^j + nu(x)·(x/2)^j, with mu(x) = 1/x + (1 - x)/2^(m+1) and
+  nu(x) = (x + 2)(x - 1)/(2x). This holds at j = 0 and j = m too, because the missing moves have
+  probability 0 there.
+- So a law with generating function R(x) goes to mu(x)R(x) + nu(x)R(x/2).
+- For k = 0..m, the polynomial R_k(x) = prod_{i<k}(x - 2^i) · prod_{i=1..m-k}(x + 2^i) is multiplied
+  by Lambda_k = 2^-k - (2^k - 1)/2^(m+1). The proof is a direct computation: R_k(x/2)/R_k(x) =
+  2^-m (x - 2^k)(x + 2^(m+1-k)) / ((x - 1)(x + 2)).
+- The start is x^m = sum of c_k R_k, with
+  c_k = [m choose k]_2 · (2^(m+1-k) + 2^k)/(2^(m+1-k) + 1) / (prod_{i<k}(1 + 2^i) · prod_{i=1..m-k}(1 + 2^i)).
+  - Proof: x·R_k(m-1) = a·R_k(m) + (1 - a)·R_(k+1)(m), with a = 2^k/(2^k + 2^(m-k)).
+  - So the c_k follow a Pascal rule with weights a and 1 - a. The closed form satisfies that rule;
+    with X = 2^k, Y = 2^(m-k) this reduces to the identity
+    (XY - 1)(2Y + X) = X(Y - 1)(2Y + 1) + Y(X + 2)(X - 1).
+  - So the c_k are a probability distribution.
+- The law at count t is the sum of c_k·Lambda_k^t·R_k. Checked exactly against the chain for
+  m = 1..22.
+
+**2. Two slow parts and a small rest (proved).**
+- k = 0 is the stationary law.
+- k = 1 (eigenvalue about +1/2) and k = m (eigenvalue about -1/2) are explicit multiples of
+  (x - 1)·sigma(x) and (1 - x)·sigma(-x), with sigma the stationary law for m - 1. Each starts with
+  weight about 2^m.
+- Every other k has |Lambda_k| <= 2^-min(k, m+1-k) and c_k·||R_k|| <= [m choose k]_2·f. Together
+  they have total size at most 0.91·4^-(t-m).
+
+**3. The limit (proved).** Write t = 2m + s and e = (-1)^(m+s). 2^m·dTV tends to F(s), the sum of
+the positive parts of
+
+    (1 - 2^-(s+1))·(pi_j - pi_(j-1)) + e·(2^-s / 6)·(-1)^j·(pi_j + pi_(j-1)).
+
+- At s = -1 (count 2m - 1), the +1/2 part cancels the stationary gap exactly (1 - 2^0 = 0). The
+  -1/2 part stays alone, and F(-1) = 1/3.
+- At s = 0 (count 2m), half the gap remains, and one sixth of the alternating part adds to it.
+  F(0) = 2C/3 = 0.27961, for both signs e.
+- F(s) >= C(1 - 2^-s/3) >= 5C/6 for s >= 1, and F(s) >= C·2^|s|/3 for s <= -2.
+- So every other count is worse by at least (1 - 2C)/3 = 0.0537 in the limit.
+
+**4. Explicit error bound (proved; `f18_best_count_proof.out`).**
+- |2^m·dTV_t - F(s)| <= Delta_m(s). Delta_m(s) collects 6.5·2^-m (the stationary gap beyond first
+  order), the drift of the two eigenvalues from ±1/2, 0.91·4^-(t-m) (the rest), and 4·2^-m (sigma
+  against pi).
+- The margin is positive for every m >= 11: 0.0155 at m = 11, 0.0537 from m = 30 on. It is computed
+  to m = 1000; beyond that every term only shrinks.
+- Counts t <= m + 3 are handled by monotonicity: the distance to the stationary law never
+  increases, and the stationary law is within 2^-m of pi.
+- Against the true values for m = 12..40, the error never exceeds 0.53 of the bound.
+
+**5. m <= 10 (exact).** Exact distances for every count up to 6m + 40. Every later count is excluded
+by the stationary distance minus the spectral rest. Result: 2m - 1 for m = 1..8, and 2m for m = 9, 10.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
@@ -2887,7 +2945,8 @@ not something to settle here.
    (section 33, proved and tested); for an even length it is still open.
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m, as a proof (section 3; a result about the supplied measure).
-6. Crossover at nine for all m, as a proof (section 4; same measure).
+6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
+   explicit error bounds).
 7. Same-length rational minimum: N(8) = 9, and n_Q(k) = k+1 for k <= 9 and k = 11 (section 34,
    Lean). Open for k = 10 and k >= 12: the ideal Prouhet-Tarry-Escott problem.
 8. Cylinder and F18: done for n = 2 and n = 4 (7g). Open: the 8-step path with blocks
