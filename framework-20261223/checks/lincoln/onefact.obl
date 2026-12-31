@@ -1,0 +1,20 @@
+# Written by onefact.py. A case: one of 16 tables, and a difference that is one-way or two-way: 32 cases. new: what the two make can be told, by asking about the two, from nothing and from each of them.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read two = [bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1)]
+read new = [bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(1), bit(1), bit(1)]
+read t00 = [bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1)]
+read t01 = [bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1)]
+read t10 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read t11 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+# two-way and new: the maker that is other to w decides, whichever it is
+prove force([two, new], 3, t01, 1)
+prove force([two, new], 3, t10, 1)
+# one-way and new: two makers that are silent to w make something other to w
+prove force([two, new], 2, t00, 1)
+# the rest is not told by one difference
+prove force([two, new], 3, t00, "free")
+prove force([two, new], 3, t11, "free")
+refute covers([two, new], t01)
