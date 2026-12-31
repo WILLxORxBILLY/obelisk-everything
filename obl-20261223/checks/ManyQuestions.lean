@@ -27,8 +27,14 @@ plain table, and two questions are other when they anticommute.
   add to one; forced_closes); over a field, if it is zero and the whole is above zero, the state is forced on the
   combination with amounts lean / whole (gap_zero_forced; over the whole numbers this can fail); it is greatest, the whole
   squared, exactly when every lean along the set is zero (gap_max_balanced).
+- step 16, the copy: put a state and an independent copy side by side (tens). A question asked of each, doubled (dbl), is a
+  question on the pair: symmetric, done twice the plain table (dbl_symm, dbl_sq); and the doubles of questions every two
+  other commute (dbl_commute), so they can all be asked of the two copies at once. Leans multiply (wear): the pair's lean on
+  i of the first and j of the second is the product of the leans; its whole is the product of the wholes (whole_copy). So the
+  gap is the whole of the two copies less their leans on the doubled questions (copy_gap): how far the state falls short of
+  agreeing with its copy on all of them.
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-copy, wear and count of arrangements, step 15's distance lines, and step 18, for many questions. many_checks.py also
+count of arrangements, step 15's distance lines, and step 18, for many questions. many_checks.py also
 checks pushes, turns and the gap's two ends.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
@@ -424,6 +430,24 @@ theorem S_split2 [DecidableEq ι] (l : List ι) (hl : l.Nodup) (g : ι → R) (c
   have : S l (fun i => if i = d then 0 else if i = c then 0 else g i) = S l (fun i => if i = c ∨ i = d then 0 else g i) := by
     apply S_congr; intro i _; by_cases h1 : i = c <;> by_cases h2 : i = d <;> simp [h1, h2]
   rw [this]; grind
+def prodL {α1 β1 : Type} (l1 : List α1) (l2 : List β1) : List (α1 × β1) := l1.flatMap (fun a => l2.map (fun b => (a, b)))
+theorem S_pairs {α1 β1 : Type} (l1 : List α1) (l2 : List β1) (g : α1 × β1 → R) :
+    S (prodL l1 l2) g = S l1 (fun i => S l2 (fun k => g (i, k))) := by
+  unfold prodL
+  induction l1 with
+  | nil => rfl
+  | cons i l ih => simp only [List.flatMap_cons, S_append, S_map, ih, S]
+/-- Two tables side by side: a state and a copy, or two independent states, as one table on pairs of cases -/
+def tens (f g : δ → R) : δ × δ → R := fun p => f p.1 * g p.2
+theorem S4_perm {α1 : Type} (l : List α1) (g : α1 → α1 → α1 → α1 → R) :
+    S l (fun a => S l (fun b => S l (fun c => S l (fun d => g a b c d)))) =
+      S l (fun c => S l (fun d => S l (fun a => S l (fun b => g a b c d)))) := by
+  rw [S_congr l _ (fun a => S l (fun c => S l (fun b => S l (fun d => g a b c d)))) (fun a _ => S_comm _ _ _), S_comm]
+  apply S_congr; intro c _
+  rw [S_congr l _ (fun a => S l (fun d => S l (fun b => g a b c d))) (fun a _ => S_comm _ _ _)]
+  exact S_comm _ _ _
+theorem whole_tens (L : List δ) (f g : δ → R) : ip (prodL L L) (tens f g) (tens f g) = ip L f f * ip L g g := by
+  unfold ip; rw [S_pairs, S_prod]; apply S_congr; intro x _; apply S_congr; intro y _; simp only [tens]; grind
 section Mat
 variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
 include hL hQ
@@ -749,7 +773,79 @@ theorem turn_form [DecidableEq ι] (hIs : Is.Nodup) (c d : ι) (hc : c ∈ Is) (
         have h1 : i ≠ c := fun e => h (Or.inl e); have h2 : i ≠ d := fun e => h (Or.inr e)
         rw [Le ss1 f1 i hi h1 h2, Le ss2 f2 i hi h1 h2]; grind), S_mul]
   rw [W ss1 f1, W ss2 f2, Lc ss1 f1, Lc ss2 f2, Ld ss1 f1, Ld ss2 f2]; grind
+/-! Step 16 for many questions: a state and its copy. -/
+/-- A question done on the first of two copies and another on the second, as a step on tables of pairs -/
+def dbl (i j : ι) (F : δ × δ → R) : δ × δ → R :=
+  fun p => S L (fun x' => S L (fun y' => mat Q i p.1 x' * mat Q j p.2 y' * F (x', y')))
+theorem lean_tens (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) (f g : δ → R) :
+    ip (prodL L L) (tens f g) (dbl L Q i j (tens f g)) = ip L f (Q i f) * ip L g (Q j g) := by
+  unfold ip; rw [S_pairs, S_prod]; apply S_congr; intro x hx; apply S_congr; intro y hy
+  rw [m_apply L hL Is Q hQ i hi f x hx, m_apply L hL Is Q hQ j hj g y hy]
+  simp only [tens, dbl]
+  rw [show f x * S L (fun x' => mat Q i x x' * f x') * (g y * S L (fun y' => mat Q j y y' * g y')) =
+    f x * g y * (S L (fun x' => mat Q i x x' * f x') * S L (fun y' => mat Q j y y' * g y')) by grind, S_prod]
+  congr 1; apply S_congr; intro x' _; apply S_congr; intro y' _; grind
+/-- Two doubled steps, one after the other, as tables of numbers -/
+theorem dbl_dbl (i i' j j' : ι) (F : δ × δ → R) (x y : δ) :
+    dbl L Q i i' (dbl L Q j j' F) (x, y) =
+      S L (fun x'' => S L (fun y'' => S L (fun x' => mat Q i x x' * mat Q j x' x'') * S L (fun y' => mat Q i' y y' * mat Q j' y' y'') * F (x'', y''))) := by
+  unfold dbl
+  rw [S_congr L _ (fun x' => S L (fun y' => S L (fun x'' => S L (fun y'' => mat Q i x x' * mat Q i' y y' * (mat Q j x' x'' * mat Q j' y' y'' * F (x'', y'')))))) (fun x' _ => by
+    apply S_congr; intro y' _; rw [← S_mul]; apply S_congr; intro x'' _; rw [← S_mul])]
+  rw [S4_perm]; apply S_congr; intro x'' _; apply S_congr; intro y'' _
+  rw [S_prod, S_mul_r_aux]; apply S_congr; intro x' _; rw [S_mul_r_aux]; apply S_congr; intro y' _; grind
+/-- **A doubled question is a question: done twice it is the plain table** (dbl_sq) -/
+theorem dbl_sq (i : ι) (hi : i ∈ Is) (F : δ × δ → R) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
+    dbl L Q i i (dbl L Q i i F) (x, y) = F (x, y) := by
+  rw [dbl_dbl L hL Is Q hQ]
+  rw [S_congr L _ (fun x'' => S L (fun y'' => F (x'', y'') * dl y y'' * dl x x'')) (fun x'' hx'' => by
+    apply S_congr; intro y'' hy''; rw [m_sq L hL Is Q hQ i hi x x'' hx hx'', m_sq L hL Is Q hQ i hi y y'' hy hy'']
+    simp only [dl]; by_cases h1 : x = x'' <;> by_cases h2 : y = y'' <;> simp [h1, h2, eq_comm] <;> grind)]
+  rw [S_congr L _ (fun x'' => F (x'', y) * dl x x'') (fun x'' _ => by
+    rw [← dl_pick L hL y hy (fun y'' => F (x'', y''))]; rw [S_mul_r_aux])]
+  exact dl_pick L hL x hx (fun x'' => F (x'', y))
+/-- **The doubled questions commute** (dbl_commute): the originals are every two other, so their doubles, the same question
+asked of a state and of its copy, commute, and can all be asked of the two copies at once -/
+theorem dbl_commute (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) (F : δ × δ → R) (x y : δ) (hx : x ∈ L) (hy : y ∈ L) :
+    dbl L Q i i (dbl L Q j j F) (x, y) = dbl L Q j j (dbl L Q i i F) (x, y) := by
+  by_cases e : i = j
+  · rw [e]
+  rw [dbl_dbl L hL Is Q hQ, dbl_dbl L hL Is Q hQ]
+  apply S_congr; intro x'' hx''; apply S_congr; intro y'' hy''
+  rw [m_other L hL Is Q hQ i j hi hj e x x'' hx hx'', m_other L hL Is Q hQ i j hi hj e y y'' hy hy'']; grind
+/-- **A doubled question is symmetric** (dbl_symm) -/
+theorem dbl_symm (i : ι) (hi : i ∈ Is) (F G : δ × δ → R) :
+    ip (prodL L L) (dbl L Q i i F) G = ip (prodL L L) F (dbl L Q i i G) := by
+  unfold ip dbl; rw [S_pairs, S_pairs]
+  rw [S_congr L _ (fun x => S L (fun y => S L (fun x' => S L (fun y' => mat Q i x x' * mat Q i y y' * F (x', y') * G (x, y))))) (fun x _ => by
+    apply S_congr; intro y _; rw [S_mul_r_aux]; apply S_congr; intro x' _; rw [S_mul_r_aux])]
+  rw [S4_perm]; apply S_congr; intro x' hx'; apply S_congr; intro y' hy'
+  rw [← S_mul]; apply S_congr; intro x hx; rw [← S_mul]; apply S_congr; intro y hy
+  rw [m_symm L hL Is Q hQ i hi x x' hx hx', m_symm L hL Is Q hQ i hi y y' hy hy']; grind
+/-- **Leans multiply** (wear, step 16): for two independent states side by side, the lean on question i of the first and j of
+the second is the product of their leans -/
+theorem wear (i j : ι) (hi : i ∈ Is) (hj : j ∈ Is) {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R) (ss2 : List σ2) (f2 : σ2 → δ → R) :
+    lean (prodL L L) (fun ij : ι × ι => dbl L Q ij.1 ij.2) (prodL ss1 ss2) (fun p => tens (f1 p.1) (f2 p.2)) (i, j) =
+      lean L Q ss1 f1 i * lean L Q ss2 f2 j := by
+  unfold lean; rw [S_pairs, S_prod]; apply S_congr; intro s _; apply S_congr; intro s' _
+  exact lean_tens L hL Is Q hQ i j hi hj (f1 s) (f2 s')
 end Mat
+/-- The whole of two states side by side is the product of the wholes -/
+theorem whole_copy (L : List δ) {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R) (ss2 : List σ2) (f2 : σ2 → δ → R) :
+    whole (prodL L L) (prodL ss1 ss2) (fun p => tens (f1 p.1) (f2 p.2)) = whole L ss1 f1 * whole L ss2 f2 := by
+  unfold whole; rw [S_pairs, S_prod]; apply S_congr; intro s _; apply S_congr; intro s' _; exact whole_tens L (f1 s) (f2 s')
+section Mat2
+variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
+include hL hQ
+/-- **The gap is how far a state is other to its copy** (copy_gap, step 16): put the state and an independent copy side by
+side. The gap is the whole of the two less their leans on the doubled questions, which commute (dbl_commute) and so can all be
+asked of the two copies at once. For one question c the whole less the lean on c c is step 16's count of pairs that
+differ, doubled (that reading is not written out here) -/
+theorem copy_gap {σ : Type} (ss : List σ) (f : σ → δ → R) :
+    form L Q Is ss f ss f = whole (prodL L L) (prodL ss ss) (fun p => tens (f p.1) (f p.2)) -
+      S Is (fun i => lean (prodL L L) (fun ij : ι × ι => dbl L Q ij.1 ij.2) (prodL ss ss) (fun p => tens (f p.1) (f p.2)) (i, i)) := by
+  unfold form; rw [whole_copy]; congr 1; apply S_congr; intro i hi; rw [wear L hL Is Q hQ i i hi hi]
+end Mat2
 /-! Step 16 for many questions: the gap is zero exactly when forced on one question of the span, greatest when balanced. -/
 /-- **Forced on a question of the span closes the gap** (forced_closes): if a state is forced on the combination of the set
 with amounts a, a sum of squares one (its table then squares to the plain table, pair_sum), the gap is zero; forced on the
@@ -838,3 +934,10 @@ end ManyQ
 #print axioms ManyQ.forced_closes
 #print axioms ManyQ.gap_zero_forced
 #print axioms ManyQ.gap_max_balanced
+#print axioms ManyQ.lean_tens
+#print axioms ManyQ.dbl_sq
+#print axioms ManyQ.dbl_commute
+#print axioms ManyQ.dbl_symm
+#print axioms ManyQ.wear
+#print axioms ManyQ.whole_copy
+#print axioms ManyQ.copy_gap

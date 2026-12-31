@@ -2,7 +2,8 @@
 # for random mixes of whole-number tables their leans lie in the ball (squares add to at most the whole squared); a table kept
 # by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans; the state of
 # ball_full fills random points and points on the edge (the axes themselves are checked on the first line); pushes and turns
-# keep the form (step 15); forced on a unit combination closes the gap, and the even mix is balanced (step 16). Own code.
+# keep the form (step 15); forced on a unit combination closes the gap, and the even mix is balanced (step 16); the doubled
+# axes commute, leans multiply, and the gap is the pair's whole less its leans on them (step 16's copy). Own code.
 import itertools, random
 random.seed(31)
 C3=list(itertools.product((0,1),repeat=3))
@@ -87,3 +88,24 @@ w1=sum(v*v for v in f1.values()); lx=sum(f1[k]*X(f1)[k] for k in f1); lz=sum(f1[
 units=[(a,b) for a in range(-1,2) for b in range(-1,2) if a*a+b*b==1]
 print('whole numbers: the table (2, 1) has whole 5, leans 4 and 3, gap zero, and no whole-number unit combination gives lean 5:',
       (w1,lx,lz)==(5,4,3) and w1*w1-lx*lx-lz*lz==0 and all(abs(a*lx+b*lz)!=w1 for a,b in units))
+# Step 16's copy (dbl_sq, dbl_commute, wear, copy_gap): on pairs of three-wire cases, the doubled axes A_i ⊗ A_i are symmetric,
+# square to the plain table and commute; for random mixes, the side-by-side mix has leans that multiply, and the gap is its
+# whole less its leans on the doubled axes.
+kron=lambda P,Q_:[[P[i//8][j//8]*Q_[i%8][j%8] for j in range(64)] for i in range(64)]
+D=[kron(M[i],M[i]) for i in range(5)]
+mm64=lambda P,Q_:[[sum(P[i][k]*Q_[k][j] for k in range(64) if P[i][k]) for j in range(64)] for i in range(64)]
+I64=[[int(i==j) for j in range(64)] for i in range(64)]
+okd=all(all(D[i][a][b]==D[i][b][a] for a in range(64) for b in range(64)) and mm64(D[i],D[i])==I64 for i in range(5)) and \
+    all(mm64(D[i],D[j])==mm64(D[j],D[i]) for i in range(5) for j in range(i+1,5))
+okw=True
+for _ in range(30):
+    m1=[{x:random.randint(-3,3) for x in C3} for _ in range(2)]; m2=[{x:random.randint(-3,3) for x in C3} for _ in range(2)]
+    pair=[[f[C3[a//8]]*g[C3[a%8]] for a in range(64)] for f in m1 for g in m2]
+    ipv=lambda u,v:sum(p*q for p,q in zip(u,v)); app=lambda P,u:[sum(P[a][b]*u[b] for b in range(64)) for a in range(64)]
+    w1,L1=stats(m1); w2,L2=stats(m2)
+    okw&=sum(ipv(u,u) for u in pair)==w1*w2
+    i,j=random.randrange(5),random.randrange(5)
+    okw&=sum(ipv(u,app(kron(M[i],M[j]),u)) for u in pair)==L1[i]*L2[j]
+    selfpair=[[f[C3[a//8]]*g[C3[a%8]] for a in range(64)] for f in m1 for g in m1]
+    okw&=form(m1,m1)==sum(ipv(u,u) for u in selfpair)-sum(sum(ipv(u,app(D[k],u)) for u in selfpair) for k in range(5))
+print('step 16, the copy: the doubled axes are questions that commute; leans multiply; the gap is the pair\'s whole less its leans on the doubled axes:',okd and okw)
