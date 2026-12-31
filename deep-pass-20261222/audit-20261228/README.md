@@ -121,3 +121,12 @@ What N6 confirmed: the theorem and its proof, both inclusions (needing self-sile
 - **Smaller points.** A note paraphrasing Billy's chat was used as a requirement, quotes were cut or used for another point, and two summaries in STATE were stale.
 
 What N9 confirmed: the quotes, the failure of the redrawing proof's key step for the adding process, the rank-4 computation (correct, standard and labelled as consistency), and no answer in the collection to the open questions. It also found that the redrawing map is the adding map plus one term (an item kept when its partner is silent).
+
+## Audit N10: convergence worked on (Dec 31)
+`N10.jsonl` holds 17 findings: 1 high, 4 medium, 12 low. All are applied in `open-questions/CONVERGENCE.md`, STATE and the Version 99 note.
+- **The failures are not only far from equal weight.** "The obstruction is exact" (concentrate, then spread) is withdrawn: the quantities fail from moderately lopsided shares at rank 4 too.
+- **Already in the deep pass.** Audit J-13 had found those failures, and STATE's "extremely lopsided" was stale.
+- **The share map is S6,** a heuristic, and is now named. The result is "proved about the map", with its ingredients named, not "forced".
+- **Smaller points.** Directions of the quantities, the 99% claim (three witnesses, not all), what a proof still needs (no other limit set, orbits away from the boundary), the scope of the fixed-point search, n = 4 and v of length 1, and conditions on attraction at 3 meanings.
+
+What N10 confirmed: the theorem and its proof, with no earlier copy found; the matrix form; both rank-4 identifications; every connected start of up to 5 items with more than 3 meanings reaching one of them; the witnesses; and Φ's bound and fall.

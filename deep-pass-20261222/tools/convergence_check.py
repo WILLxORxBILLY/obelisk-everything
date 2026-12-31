@@ -6,10 +6,15 @@ pairs {p, q} of the family with p + q = m, of the product of their shares. Check
  (2) interior fixed points: a Newton search finds only equal weight, on six families (edges on 5, 6 and 7 marks, the
      elliptic and hyperbolic sets at rank 6, the full family at rank 6); for edges families uniqueness is proved
      (CONVERGENCE.md);
- (3) no simple quantity falls at every step on the two rank-4 families (edges on 5 marks = the elliptic set at rank 4;
-     edges on 6 marks = the full family at rank 4): sum of logs, entropy, sum of squares and largest/smallest each rise
-     from a saved share vector (tools/data/convergence_witnesses.json), checked exactly (squares, ratio) or to 60 digits
-     (logs, entropy); from the entropy and squares witnesses one step puts more than 99% of the weight on one meaning;
+ (3) on the two rank-4 families (edges on 5 marks = the elliptic set at rank 4; edges on 6 marks, modulo the all-ones
+     vector = the full family at rank 4), each of four quantities moves away from equal weight in one step from a saved,
+     very lopsided share vector (tools/data/convergence_witnesses.json; distances from equal weight: minus the mean log of
+     M times the share, log M minus entropy, M times the sum of squares minus 1, largest/smallest), checked exactly
+     (squares, ratio) or to 60 digits (logs, entropy); from the sum-of-logs, entropy and squares witnesses one step puts
+     more than 99% of the weight on one meaning;
+ (3b) the same quantities, and Phi, also move the wrong way in one step from moderately lopsided shares on 5 marks
+     (integer shares out of a total near 1000, largest/smallest below 60), where one step leaves the largest share
+     below 0.4, so nothing concentrates (the point of audits J-13 and N10);
  (4) Phi(X) = (largest eigenvalue)^2 / (sum of squared eigenvalues), at most (n - 1)/n with equality only at equal
      weight (proved), falls in one step from some shares (edges on 5 marks; checked to 60 digits).
 Own code, Python 3 (numpy, scipy, mpmath)."""
@@ -90,7 +95,41 @@ for n in (5, 6):
             n, qn, rises, mpmath.nstr(mpmath.mpf(v0) if not isinstance(v0, Fr) else mpmath.mpf(v0.numerator) / v0.denominator, 6),
             mpmath.nstr(mpmath.mpf(v1) if not isinstance(v1, Fr) else mpmath.mpf(v1.numerator) / v1.denominator, 6), float(max(y)), float(max(x) / min(x))))
         ok &= rises
-        if qn in ('entropy', 'sum of squares'): ok &= max(y) > Fr(99, 100)
+        if qn in ('sum of logs', 'entropy', 'sum of squares'): ok &= max(y) > Fr(99, 100)
+# (3b) near equal weight, edges on 5 marks
+S5, lines5 = family('edges5'); M5 = len(S5); L5 = np.array(lines5)
+def T5(x):
+    y = np.zeros(M5); a, b, c = L5[:, 0], L5[:, 1], L5[:, 2]
+    np.add.at(y, a, x[b] * x[c]); np.add.at(y, b, x[a] * x[c]); np.add.at(y, c, x[a] * x[b]); return y / y.sum()
+P5 = list(itertools.combinations(range(5), 2)); pos5 = {S5[k]: k for k in range(M5)}
+def phi_vec(x):
+    X = np.zeros((5, 5))
+    for (i, j) in P5: X[i, j] = X[j, i] = x[pos5[(1 << i) | (1 << j)]]
+    ev = np.linalg.eigvalsh(X); return ev[-1] ** 2 / np.sum(ev ** 2)
+wrong = {'sum of logs falls': lambda x, y: np.sum(np.log(y)) < np.sum(np.log(x)) - 1e-9,
+         'entropy falls': lambda x, y: -np.sum(y * np.log(y)) < -np.sum(x * np.log(x)) - 1e-9,
+         'sum of squares rises': lambda x, y: np.sum(y * y) > np.sum(x * x) + 1e-12,
+         'largest/smallest rises': lambda x, y: y.max() / y.min() > x.max() / x.min() + 1e-9,
+         'Phi falls': lambda x, y: phi_vec(y) < phi_vec(x) - 1e-9}
+for wn, test in wrong.items():
+    best = None
+    for sigma in (0.3, 0.5, 0.8, 1.2, 1.8):
+        for _ in range(20000):
+            z = rng.normal(size=M5) * sigma; x = np.exp(z - z.max()); x /= x.sum()
+            w = np.maximum(1, np.round(x * 1000)).astype(int); r = w.max() / w.min()
+            if best is not None and r >= best[0]: continue
+            xf = w / w.sum(); yf = T5(xf)
+            if test(xf, yf): best = (r, w.copy())
+    r, w = best
+    xe = [Fr(int(v), int(w.sum())) for v in w]; ye = T_lines(xe, M5, lines5, Fr(0))
+    mp = lambda v: mpmath.mpf(v.numerator) / v.denominator
+    if wn.startswith('sum of logs'): good = mpmath.fsum(mpmath.log(mp(v)) for v in ye) < mpmath.fsum(mpmath.log(mp(v)) for v in xe)
+    elif wn.startswith('entropy'): good = -mpmath.fsum(mp(v) * mpmath.log(mp(v)) for v in ye) < -mpmath.fsum(mp(v) * mpmath.log(mp(v)) for v in xe)
+    elif wn.startswith('sum of squares'): good = sum(v * v for v in ye) > sum(v * v for v in xe)
+    elif wn.startswith('largest'): good = max(ye) / min(ye) > max(xe) / min(xe)
+    else: good = phi_vec(np.array([float(v) for v in ye])) < phi_vec(np.array([float(v) for v in xe])) - 1e-12
+    print('(3b) edges on 5 marks, %-22s from integer shares with largest/smallest %.2f: %s (largest share after one step %.4f)' % (wn, float(max(xe) / min(xe)), good, float(max(ye))))
+    ok &= good and float(max(xe) / min(xe)) < 60 and max(ye) < Fr(4, 10)
 # (4) Phi
 def phi_mp(X):
     E = mpmath.eigsy(mpmath.matrix(X))[0]; ev = [E[i] for i in range(len(X))]
@@ -114,4 +153,4 @@ p0, p1 = phi_mp(Xq), phi_mp(Y)
 U = [[mpmath.mpf(0 if i == j else 1) for j in range(n)] for i in range(n)]
 print('(4) Phi at equal weight on 5 marks = %s (= (n-1)/n = 0.8); a share vector where Phi falls in one step: %s -> %s' % (mpmath.nstr(phi_mp(U), 8), mpmath.nstr(p0, 8), mpmath.nstr(p1, 8)))
 ok &= abs(phi_mp(U) - mpmath.mpf(4) / 5) < mpmath.mpf(10) ** -40 and p1 < p0
-print(('PASS' if ok else 'FAIL') + ' edges families: the share map is "square, then delete the diagonal"; only equal weight is found as an interior fixed point; every simple quantity, and Phi, can rise or fall the wrong way, so none proves convergence')
+print(('PASS' if ok else 'FAIL') + ' edges families: the share map is "square, then delete the diagonal"; only equal weight is found as an interior fixed point on the six families searched; the four quantities and Phi each move the wrong way in one step from some shares, lopsided or near equal weight')
