@@ -1,0 +1,10 @@
+# First two rows require negation. Last row imposes the zero obligation.
+model Conflict {
+ port [p,q]
+ compare = [[0,1],[1,0]]
+}
+read x = [0,1,0]
+read target = [1,0,0]
+refute covers([x],target)
+refute derive([x],target)
+refute build([x],[target],2)

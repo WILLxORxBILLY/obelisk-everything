@@ -1,0 +1,19 @@
+# Last row is virtual input and output zero. No extra input entered the bank.
+model Padded {
+ port [p,q]
+ compare = [[0,1],[1,0]]
+}
+read x = [1,0,1,0]
+read y = [0,1,1,0]
+read want = [1,1,1,0]
+read got = other(other(x,y),change(x,y))
+read no = [1,1,1,1]
+read off = other(x,x)
+prove covers([x,y],want)
+prove force(off,0,other(got,want),0)
+prove cancel([x,y],[0,1,2,3])
+refute cancel([x,y,want],[0,1,2,3])
+refute build([x,y],[want],0)
+prove build([x,y],[want],1)
+prove build([x,y],[no],0)
+refute force(off,0,no,0)

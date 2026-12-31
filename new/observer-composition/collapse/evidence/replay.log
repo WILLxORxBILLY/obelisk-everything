@@ -1,0 +1,147 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Python 3.12.14
+Source files verified 13
+All source files matched the requested Git objects.
+proof/Toggles.lean
+'Toggles.inversion' depends on axioms: [propext]
+'Toggles.add' depends on axioms: [propext]
+'Toggles.nonlinear' depends on axioms: [propext]
+'Toggles.reversible' depends on axioms: [propext]
+'Toggles.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+peer/origin/Half.lean
+'Half.childInjective' depends on axioms: [propext, Quot.sound]
+'Half.precision' depends on axioms: [propext, Quot.sound]
+peer/scan/Joint.lean
+'Joint09.carve' depends on axioms: [propext, Quot.sound]
+'Joint09.recombine' depends on axioms: [propext]
+'Joint09.Fan.new_layer' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.positive' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.forward' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.backward' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.encode_ok' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.decode_ok' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.padding' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.snoc_ok' depends on axioms: [propext]
+'Joint09.Fan.positive_edge' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.append_exact' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.push_ok' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.pop_ok' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.push_pop' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.end_case' does not depend on any axioms
+'Joint09.Fan.pop_push' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.pop_empty' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.no_updates' depends on axioms: [propext]
+'Joint09.Fan.minimum' depends on axioms: [propext, Quot.sound]
+'Joint09.Division.law' depends on axioms: [propext, Quot.sound]
+'Joint09.Division.quotient' depends on axioms: [propext, Quot.sound]
+'Joint09.Division.selected' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.cache_get' depends on axioms: [propext]
+'Joint09.Fan.table_ok' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.grows_height' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.decreases_rank' depends on axioms: [propext, Quot.sound]
+'Joint09.Fan.root_bound' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.last' does not depend on any axioms
+'Joint09.Six.decreasing' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.exact_totals' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.sharp' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.fits_register' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.fits_trial' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.inside' does not depend on any axioms
+'Joint09.Frame.exchange' does not depend on any axioms
+'Joint09.Frame.outside' depends on axioms: [propext]
+'Joint09.Frame.nonzero_after' does not depend on any axioms
+'Joint09.Frame.drop_low' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.lift_low' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.insert_hit' depends on axioms: [propext]
+'Joint09.Frame.lift_other' depends on axioms: [propext]
+'Joint09.Frame.drop_lift' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.equal_hit' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.lift_drop' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.val_lt' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.bits_low' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.val_bits' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.bits_val' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.low_iff' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.inside_decode' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.inside_encode' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.outside_decode' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.outside_encode' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.shear_inv' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.sw_inv' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.forward_transport' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.reverse_transport' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.append_column' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.old_columns' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.shear_linear' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.next_linear' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.Chart.half' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.Chart.interior_pos' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.Chart.actor_roundtrip' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.Chart.high_witness' depends on axioms: [propext, Quot.sound]
+'Joint09.Frame.Chart.edge_roundtrip' depends on axioms: [propext, Quot.sound]
+'Joint09.Six.divide_ok' depends on axioms: [propext, Quot.sound]
+Halves.obl 15 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+JunctionCheck.obl 10 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+TwoBitsOnEdges.obl 5 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+RankFour.obl 20 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+'Terms.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.transports' does not depend on any axioms
+'Terms.invariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.finite_filters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.d7_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.d7_no_pin' depends on axioms: [propext]
+'Terms.d7_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terms.complete_iff_nand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pad.padded' does not depend on any axioms
+'Pad.paid_zero' depends on axioms: [propext]
+'Pad.free_norm' depends on axioms: [propext, Quot.sound]
+'Pad.product_norm' depends on axioms: [propext, Quot.sound]
+'Pad.lower' depends on axioms: [propext, Quot.sound]
+'Pad.pad_iff' depends on axioms: [propext, Quot.sound]
+'Pad.unit_lower' depends on axioms: [propext, Quot.sound]
+'Pad.union_upper' depends on axioms: [propext, Quot.sound]
+'Pad.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conflict.obl 3 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Padded.obl 8 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+ThreeRows.obl 3 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+{'costs': [{'inputs': 2, 'outputs': 2, 'tables': 624, 'impossible': 375, 'premiums': {0: 6, 1: 1}}, {'inputs': 3, 'outputs': 1, 'tables': 6560, 'impossible': 2187, 'premiums': {0: 63, 1: 63, 2: 1}}], 'raw': [[[1, 1, 1, 1], 0, 1]], 'padded': [[[0, 1, 1, 1], 1, 0], [[1, 1, 1, 1], 0, 1]]}
+'Physical.iso' depends on axioms: [propext]
+'Physical.sumMem' depends on axioms: [propext]
+'Physical.rigidity' depends on axioms: [propext]
+'Physical.formCriterion' depends on axioms: [propext, Quot.sound]
+[([2, 1, 5], 10, 4, 4), ([2, 4, 1], 8, 4, 2), ([1, 8], 4, 2, 2), ([2, 5], 4, 2, 0), ([2, 4, 16, 1], 16, 4, 2), ([2, 16, 1, 5], 20, 6, 6)]
+Rank four, all nonzero proper spans and active menus 65 1150 with literal gap 615
+Guard.obl 7 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Loop.obl 6 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Separate.obl 11 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+'Principal.closed' does not depend on any axioms
+'Principal.bound' does not depend on any axioms
+'Principal.covers' does not depend on any axioms
+'Principal.universal' does not depend on any axioms
+'Principal.exact_criterion' does not depend on any axioms
+'Principal.uniform' does not depend on any axioms
+'Principal.arbitrary' does not depend on any axioms
+'Principal.unique' depends on axioms: [propext, Quot.sound]
+'Marker.exact_color' depends on axioms: [propext]
+Turn.obl 13 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Principal tests [{'nodes': 2, 'theories': 4, 'displays': 16, 'allEquivalence': 4, 'allForbidden': 4}, {'nodes': 3, 'theories': 1895, 'displays': 24635, 'allEquivalence': 1895, 'allForbidden': 1528}, {'nodes': 4, 'theories': 3255, 'displays': 257145, 'allEquivalence': 3129, 'allForbidden': 1766}]
+Graph tests [{'vertices': 1, 'graphs': 1, 'chromatic': {1: 1}, 'greatest': 1, 'compiled': 1}, {'vertices': 2, 'graphs': 2, 'chromatic': {1: 1, 2: 1}, 'greatest': 2, 'compiled': 2}, {'vertices': 3, 'graphs': 8, 'chromatic': {1: 1, 2: 6, 3: 1}, 'greatest': 5, 'compiled': 8}, {'vertices': 4, 'graphs': 64, 'chromatic': {1: 1, 2: 40, 3: 22, 4: 1}, 'greatest': 15, 'compiled': 63}, {'vertices': 5, 'graphs': 1024, 'chromatic': {1: 1, 2: 375, 3: 582, 4: 65, 5: 1}, 'greatest': 52, 'compiled': 958}]
+Staged gate and lower bound tests {'costs': [1, 0, 1, 1, 1, 0], 'rows': 12, 'sha256': '199568d4a8fb4349c078a3d95eb105f5bee754ce8b86c01e9d7ccd2f6237f2e8'} {'affine': 32, 'linearWithOutputs': 128, 'products': 150, 'possibleFirstProducts': 0}
+Templates [1, 14, 17, 84, 128, 184, 240, 280, 320] packet turns 19388
+Shortest words 3 5x5385x5835x53 x58x3y5x3y5y3x85x
+Complement tests [{'rank': 2, 'fixed': [1, 2, 3], 'H': 18, 'diagonal': ['00', '11'], 'F': 18, 'stages': [[3, ['00']], [1, ['00']]]}, {'rank': 4, 'fixed': [3, 5], 'H': 288, 'diagonal': ['00', '11'], 'F': 288, 'stages': [[48, ['00']], [16, ['00']]]}, {'rank': 4, 'fixed': [3, 5, 8], 'H': 7200, 'diagonal': ['00', '01', '10', '11'], 'F': 7200, 'stages': [[3600, ['00', '01', '10', '11']]]}]
+All 225 ordered raw separations, sizes of projected groups {'120': 150, '720': 75}
+Native turn table, 256 entries. 1022 template cases matched.
+Native advance 164 -> 82
+Native reverse 82 -> 164
+Native pulse 164 -> 165
+Register [2, 4, 6, 8] (0, 1, 2) [0, 0, 1] [32]
+('loader conflict', 0, 4)
+All two-wire permutations, panel denial and emitted bank passed.
+Bank.obl 7 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Cycle.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Gate.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Step.obl 5 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Closure, certificates and native controls passed.

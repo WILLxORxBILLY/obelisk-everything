@@ -1,0 +1,15 @@
+model R {
+port [p1,p2,p4,p8]
+compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p0 = other(p1,p1)
+case stage0 = [p2,other(p2,p4)]
+case stage1 = [turn(p1,p2),turn(p1,other(p2,p4))]
+case stage2 = [turn(other(p1,p4),turn(p1,p2)),turn(other(p1,p4),turn(p1,other(p2,p4)))]
+read nil = compare(p0,stage0)
+prove force(nil,0,other(compare(p1,stage0),compare(p1,stage2)),0)
+prove force(nil,0,other(compare(p2,stage0),compare(p2,stage2)),0)
+prove force(nil,0,other(compare(other(p1,p4),stage0),compare(other(p1,p4),stage2)),0)
+refute force(nil,0,other(compare(p2,stage0),compare(p2,stage1)),0)
+refute force(nil,0,other(compare(p8,stage0),compare(p8,stage2)),0)
+refute covers(compare(p1,stage2),compare(p8,stage2))

@@ -1,0 +1,13 @@
+# The declared inputs are precisely columns x and y.
+model Trials {
+ port [p,q]
+ compare = [[0,1],[1,0]]
+}
+read x = [1,0,1]
+read y = [0,1,1]
+read want = [1,1,1]
+read off = other(x,x)
+read got = other(other(x,y),change(x,y))
+prove covers([x,y],want)
+prove force(off,0,other(got,want),0)
+prove build([x,y],[want],0)

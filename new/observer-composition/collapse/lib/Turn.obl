@@ -1,0 +1,46 @@
+# Rank-four triangle and marker d. Actual state carries just x,y.
+model Triangle {
+  port [a,b,c,d]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+lo = other(b,d)
+hi = other(c,d)
+ad = other(a,d)
+bd = other(b,d)
+cd = other(c,d)
+tag = other(a,other(b,c))
+case targets = [a,b,c,d,a,b,c,d,a,b,c,d]
+case actors = [ad,ad,ad,ad,bd,bd,bd,bd,cd,cd,cd,cd]
+read x = compare(lo,targets)
+read y = compare(hi,targets)
+read u = compare(lo,actors)
+read v = compare(hi,actors)
+read one = [1,1,1,1,1,1,1,1,1,1,1,1]
+read z = other(one,x)
+read t = other(one,y)
+read p = change(z,u)
+read q = change(t,v)
+read zu = other(z,t)
+read tv = other(u,v)
+read r = change(other(z,t),other(u,v))
+read g = other(one,other(p,other(q,r)))
+read f = other(u,other(p,g))
+read h = other(v,other(q,g))
+read mark = change(x,y)
+# The following targets are the oracle for tests only.
+case expected = [turn(ad,a),turn(ad,b),turn(ad,c),turn(ad,d),turn(bd,a),turn(bd,b),turn(bd,c),turn(bd,d),turn(cd,a),turn(cd,b),turn(cd,c),turn(cd,d)]
+read guard = [1,0,0,1,0,1,0,1,0,0,1,1]
+read zero = other(x,x)
+prove force(zero,0,other(compare(tag,targets),mark),0)
+prove force(zero,0,other(compare(lo,expected),f),0)
+prove force(zero,0,other(compare(hi,expected),h),0)
+prove force(zero,0,other(guard,g),0)
+refute covers([x,y],f)
+refute covers([u,v],f)
+refute build([x,y],[mark],0)
+prove build([x,y],[mark],1)
+prove build([x,y,u,v],[z,t,zu,tv],0)
+prove build([z,u],[p],1)
+prove build([t,v],[q],1)
+prove build([zu,tv],[r],1)
+prove build([p,q,r,u,v],[f,h,g],0)

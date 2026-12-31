@@ -1,0 +1,29 @@
+model Ports {
+ port [p1,p2,p4,p8]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+p3 = other(p1,p2)
+p5 = other(p1,p4)
+read i0x0 = [0,1,0,1,0,1,0,1]
+read i0x1 = [0,0,1,1,0,0,1,1]
+read i0x2 = [0,0,0,0,1,1,1,1]
+read o0x0 = [0,1,0,1,0,1,0,1]
+read o0x1 = [0,0,1,1,0,0,1,1]
+read o0x2 = [0,0,0,0,1,1,1,1]
+prove covers([i0x0,i0x1,i0x2],[o0x0,o0x1,o0x2])
+prove build([i0x0,i0x1,i0x2],[o0x0,o0x1,o0x2],0)
+read i1x0 = [0,1,0,1,0,1,0,1]
+read i1x1 = [0,0,1,1,0,0,1,1]
+read i1x2 = [0,0,0,0,1,1,1,1]
+read o1x0 = [0,0,0,0,1,1,1,1]
+prove covers([i1x0,i1x1,i1x2],[o1x0])
+prove build([i1x0,i1x1,i1x2],[o1x0],0)
+read i2x0 = [0,1,0,1,0,1,0,1]
+read i2x1 = [0,0,1,1,0,0,1,1]
+read i2x2 = [0,0,0,0,1,1,1,1]
+read o2x0 = [1,0,1,0,1,0,1,0]
+read o2x1 = [0,1,1,0,0,1,1,0]
+read o2x2 = [0,0,0,1,1,1,1,0]
+prove covers([i2x0,i2x1,i2x2],[o2x0,o2x1,o2x2])
+refute build([i2x0,i2x1,i2x2],[o2x0,o2x1,o2x2],0)
+prove build([i2x0,i2x1,i2x2],[o2x0,o2x1,o2x2],1)
