@@ -14,3 +14,4 @@ cat checks/clock.log
 python3 boxes.py >checks/boxes.log
 cat checks/boxes.log
 python3 checks/box_test.py
+sh checks/face.sh

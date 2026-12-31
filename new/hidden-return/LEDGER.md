@@ -76,3 +76,7 @@ Theorems 1–4 are derivations in this edition. Classical lumpability, condition
 ## Edition 10 · Three probes and one clock
 
 [Report 10](10/REPORT-10.md) proves a **sharp common period of twelve through four step comparisons** under one cross tail. Five steps can require **exactly eighteen** on an open box. Four is the smallest step count for failure of all fixed balanced lag windows. The full menu has sharp universal cube radius 1/5 and exact thresholds in 1,008 of 1,024 equal-magnitude directions. A joint margin gives a computable cutoff. Arbitrary three-name inputs beyond the covered menus remain open. [Cutoff](10/CUTOFF.md) · [Sharpness](10/SHARP.md) · [Five-step witness](10/FULL.md) · [Ledger](10/LEDGER.md) · [Atlas](10/atlas/index.html) · [Replay](10/replay.sh).
+
+## Edition 11 · Five steps and an unbounded clock
+
+[Report 11](11/REPORT-11.md) proves **five is the sharp step count for unbounded minimum orders**. The exact odd-order family lies in a decidable sector whose infinitely many corners rule out fixed real polynomial tests on eleven residual menus. Every requested pair cell can stay at least one sixth while required orders grow. All nineteen residual menus have a period-twelve decision on bounded magnitudes, and a forced zero budget restores a sharp twelve even at arbitrary amplitudes. General decision remains open. [Counting](11/COUNTING.md) · [Cutoffs](11/CUTOFF.md) · [Exact memory](11/SEEDS.md) · [Ledger](11/LEDGER.md) · [Atlas](11/atlas/index.html) · [Replay](11/replay.sh).
