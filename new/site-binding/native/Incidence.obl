@@ -1,0 +1,88 @@
+# One rank-two section. For the last four cases both inputs are live.
+model Incidence {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+z = other(a,a)
+case actors = [z,z,a,a]
+case starts = [z,b,z,b]
+case first = [turn(z,z),turn(z,b),turn(a,z),turn(a,b)]
+case undo = [turn(z,turn(z,z)),turn(z,turn(z,b)),turn(a,turn(a,z)),turn(a,turn(a,b))]
+read left = compare(b,actors)
+read right = compare(a,starts)
+read written = compare(b,first)
+read carried = compare(a,first)
+read old = compare(a,undo)
+read erased = compare(b,undo)
+read blank = other(left,left)
+prove force(blank,0,other(written,change(left,right)),0)
+prove force(blank,0,other(carried,right),0)
+prove force(blank,0,other(old,right),0)
+prove force(blank,0,erased,0)
+prove covers([left,right],written)
+refute covers([left],written)
+refute covers([right],written)
+refute covers([written,carried],left)
+prove cancel([left,right],[0,1,2,3])
+refute cancel([left,right,written],[0,1,2,3])
+refute build([left,right],[written],0)
+prove build([left,right],[written],1)
+
+# Active addresses 0,1,2, in order plus and minus for each.
+# The query joins address 0 plus with address 1 minus.
+read namezero = [1,1,0,0,0,0]
+read nameone = [0,0,1,1,0,0]
+read neg = [0,1,0,1,0,1]
+read pooled = [1,0,0,1,0,0]
+read outside = [0,1,0,0,0,1]
+read zeroneg = change(namezero,neg)
+read zeropos = other(namezero,zeroneg)
+read oneneg = change(nameone,neg)
+read empty = other(neg,neg)
+prove force(empty,0,other(other(zeropos,oneneg),pooled),0)
+prove force(empty,0,other(other(neg,oneneg),outside),0)
+prove force(empty,0,change(pooled,outside),0)
+prove covers([namezero,nameone,neg],pooled)
+prove covers([namezero,nameone,neg],outside)
+refute covers([namezero,nameone],pooled)
+refute covers([neg],pooled)
+refute covers([pooled,outside],neg)
+refute covers([pooled,outside],namezero)
+refute covers([pooled,outside],nameone)
+refute build([namezero,nameone,neg],[pooled,outside],1)
+prove build([namezero,nameone,neg],[pooled,outside],2)
+# Both signs at the same address. Mixed is namezero.
+read outzero = other(neg,zeroneg)
+refute build([namezero,neg],[namezero,outzero],0)
+prove build([namezero,neg],[namezero,outzero],1)
+
+# Rows are flats 0 and 269 then addresses 0 and 1, each with both signs.
+read flatpos = [1,0,0,0,0,0]
+read flatneg = [0,1,0,0,0,0]
+read curved = [0,0,1,1,0,0]
+read answer = [0,1,0,1,0,1]
+read onlyflats = other(flatpos,flatneg)
+read pureminus = other(answer,flatneg)
+read hybrid = other(flatpos,change(curved,answer))
+read purehybrid = other(answer,change(curved,answer))
+prove build([flatpos,flatneg,curved,answer],[onlyflats,pureminus],0)
+refute build([flatpos,flatneg,curved,answer],[hybrid,purehybrid],0)
+prove build([flatpos,flatneg,curved,answer],[hybrid,purehybrid],1)
+
+# A programmable setting discloses two membership flags on the current name.
+read wantplus = [0,0,0,0,1,1,1,1]
+read wantminus = [0,0,1,1,0,0,1,1]
+read result = [0,1,0,1,0,1,0,1]
+read middle = [0,0,0,1,1,0,1,1]
+read remainder = [0,1,0,0,0,1,0,0]
+read none = other(result,result)
+read x = change(wantplus,result)
+read y = change(wantminus,result)
+prove force(none,0,other(middle,other(wantplus,other(x,y))),0)
+prove force(none,0,other(remainder,other(result,y)),0)
+prove force(none,0,change(middle,remainder),0)
+refute build([wantplus,wantminus,result],[middle,remainder],1)
+prove build([wantplus,wantminus,result],[middle,remainder],2)
+refute covers([wantplus,wantminus],middle)
+refute covers([wantplus,result],middle)
+refute covers([wantminus,result],middle)

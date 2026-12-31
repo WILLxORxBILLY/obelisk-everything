@@ -1,0 +1,17 @@
+# Four independent addressable inputs, two lawful frames. No change to the input basis.
+model Fork {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+e = produce(a,b)
+back = produce(e,b)
+case installed = [a,b,c,d]
+case fork = [e,b,c,d]
+read round = other(compare(back,installed),compare(a,installed))
+read new = compare(e,fork)
+read old = compare(a,installed)
+read edge = compare(c,fork)
+prove force([0,0,0,0],0,round,0)
+prove force([0,0,0,0],0,other(new,[0,1,1,0]),0)
+prove force([0,0,0,0],0,other(old,[0,1,0,0]),0)
+prove force([0,0,0,0],0,other(edge,[1,1,0,1]),0)

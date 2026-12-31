@@ -1,0 +1,27 @@
+# Three genuine names, two equal-valued recipients.
+model Alias {
+ port [a,b,c]
+ compare = [[0,1,1],[1,0,0],[1,0,0]]
+}
+line preferred = line(a,b)
+line alternate = line(a,c)
+case routes = [preferred,alternate]
+read named = compare(b,routes)
+prove force([0,0],0,other(named,[1,0]),0)
+case live = [turn(a,b),c]
+case swapped = [b,turn(a,c)]
+case idle = [b,c]
+case untrusted = [turn(a,b),turn(a,c)]
+case terminal = [turn(a,turn(a,b)),turn(a,turn(a,c)),b,c]
+read here = compare(b,live)
+read there = compare(b,swapped)
+read missed = compare(b,idle)
+read forwarded = compare(b,untrusted)
+read resetA = compare(a,terminal)
+read resetB = compare(b,terminal)
+prove force([0,0],0,other(here,[1,0]),0)
+prove force([0,0],0,other(there,[0,1]),0)
+prove force([0,0],0,missed,0)
+prove force([0,0],0,other(forwarded,[1,1]),0)
+prove force([0,0,0,0],0,other(resetA,[1,1,1,1]),0)
+prove force([0,0,0,0],0,resetB,0)
