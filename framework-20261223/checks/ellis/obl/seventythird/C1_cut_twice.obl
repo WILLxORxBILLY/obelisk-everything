@@ -1,0 +1,22 @@
+# C1. A link a - b is cut twice. First it takes in p1, p2. Then its first third takes in r1, r2. All wait from the start.
+# A thing x is at a and is turned by a. news = x before, x after. Who on that link reads the act?
+# Before any cut: b, read through all that wait. After the first cut: p1, read through r1 and r2, and not p2. After the second: r1, and not r2 and not p1. It is one each time.
+model Twice {
+  port [x, a, r1, r2, p1, p2, b]
+  compare = [[0,1,0,0,0,0,0], [1,0,1,0,0,0,0], [0,1,0,1,0,0,0], [0,0,1,0,1,0,0], [0,0,0,1,0,1,0], [0,0,0,0,1,0,1], [0,0,0,0,0,1,0]]
+}
+case news = [x, turn(a, x)]
+read none = [0, 0]
+read heard = [0, 1]
+read d1 = other(compare(turn(r1, turn(r2, turn(p1, turn(p2, b)))), news), heard)
+prove force(none, 0, d1, 0)
+read d2 = other(compare(turn(r1, turn(r2, p1)), news), heard)
+prove force(none, 0, d2, 0)
+read d3 = other(compare(p2, news), none)
+prove force(none, 0, d3, 0)
+read d4 = other(compare(r1, news), heard)
+prove force(none, 0, d4, 0)
+read d5 = other(compare(r2, news), none)
+prove force(none, 0, d5, 0)
+read d6 = other(compare(p1, news), none)
+prove force(none, 0, d6, 0)

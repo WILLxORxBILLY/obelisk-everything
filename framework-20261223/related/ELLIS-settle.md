@@ -12,6 +12,7 @@
   - With the tool's points moved, the weakest is 10^-0.19.
   - That the two weak ones left come from the tool, being weaker still with no cut, is the session's finding, not rerun here.
   - The page now also quotes the neighbour in Dittrich and Steinhaus, pages 17 and 25, as read by the session.
+- Then `checks/ellis/computed/fix_settle_2.pl` (read first; run 73) was run here on `09cc64fb…`; the page below is the result (`a5dc8a87…`), which matches.
 
 # What settles the two open numbers of a new place?
 
@@ -20,6 +21,8 @@ Agent-written, Dec 31, 2026. Seventy-second run, by the Obelisk algorithm, in th
 When all links are cut in three, each new place brings two numbers that the law of lengths leaves open (`MOMENT.md`, 71). There I took the least energy, and that was my choice. This run asks if anything settles them without a choice.
 
 This whole page is about the added formulation. Whether to keep that is Billy's to say.
+
+**Struck by the next run (`SHORTS.md`, 73):** with the rule of this page the shortest waves become more than five times as many at each cut. That the rule settles all numbers stands. That the lengths may be asked to follow it does not, if there is any short news at all.
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = run by a compiled Lean program. **[Read]** = I read it in the paper. **[Mine]** = my reading, or a proof by hand.
 
@@ -137,7 +140,7 @@ The two sets of conditions are like where a thing is and how fast it goes. With 
 
 ## 10. The next reduction
 
-**What do the shortest waves do at cut after cut?** Each cut makes waves of about 3.5 links or less, and they meet the next cut as such. If they grow each time, this way to grow is dead. To see it, the cut must be built in single steps, with no point in the middle of a cell. That is the question to force now.
+**What do the shortest waves do at cut after cut?** Each cut makes waves of about 3.5 links or less, and they meet the next cut as such. If they grow each time, this way to grow is dead. To see it, the cut must be built in single steps, with no point in the middle of a cell. ~~That is the question to force now.~~ It is done (`SHORTS.md`, 73). No single steps were needed.
 
 ## 11. How it was checked
 

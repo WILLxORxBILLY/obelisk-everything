@@ -4,6 +4,7 @@
 - Lean: `checks/EllisTimeStep.lean` (the session's `Step.lean`, renamed because `checks/EllisStep.lean` is the tenth run's; Mathlib v4.15.0) and `checks/EllisMoments.lean` (core, 13 s). Both match the session's sha256 and compile (exit 0, no `sorry`, standard axioms only). `EllisTimeStep.lean` takes two facts about a cell from the thirteenth run's `Meet.loop` as fields of its `Cell`.
 - `.obl`: `checks/ellis/obl/fourteenth/` holds N1 and its generator. `gen.sh` (read before running, text only) rewrites N1 byte for byte. `obelisk-lang run` decides all 29 judgments, and a planted false judgment is rejected (exit 2). It ran on the stand-in core.
 - Limits, as the report states them and as the framework session's attack found: "each set is one meaning" holds in the frame of the twelve items, not in the frame of all 36; the order of section 5 is the order by depth that the start fixes (CHAIN step 90), not an order of events; `one_edge_per_step` shows each way to a corner also uses the edge opposite, so it does not by itself bear a fastest speed. Whether any of it enters the chain is Billy's decision.
+- Then `checks/ellis/computed/fix_time_73.pl` (read first; run 73) was run here on `1a21d419…`; the page below is the result (`5363ee6c…`), which matches.
 
 # Is it a step of time?
 
@@ -93,7 +94,7 @@ In the bare register a firing adds an item and removes none (step 83). So nothin
 
 - **Agrees.** Ellis takes the direction of time to be the order of inclusion: a later universe contains the earlier one. (Ellis and Drossel, arXiv:1911.04772, §3.1, as read in `ELLIS.md`) Section 5 has just that order.
 - **Agrees.** `ELLIS.md` found that no higher level has an arrow if the law below it can be undone. Section 2 is a case of it.
-- **Fails.** For Ellis the future is open, because it is not decided yet. Here the start decides everything. (Run 71, `MOMENT.md`: in the added law of lengths that is not so. There each new place brings two numbers that the past does not settle. Run 72, `SETTLE.md`: if one asks that each cut can be taken back at once, as in the register, the past settles them too.)
+- **Fails.** For Ellis the future is open, because it is not decided yet. Here the start decides everything. (Run 71, `MOMENT.md`: in the added law of lengths that is not so. There each new place brings two numbers that the past does not settle. Runs 72 and 73, `SETTLE.md` and `SHORTS.md`: a rule must settle them, and then the past settles all here too.)
 - **Fails.** For Ellis the present is a surface with a proper time. Here a round is a depth of making, not a length of time.
 
 ## 7. What is supplied
