@@ -36,7 +36,10 @@ $$
 $$
 Zero-mass tags contribute nothing. **recover**, **pairing**, **compression_drop** and **preserves_iff** prove
 $$
- t_e(b_e-m)=|V|^{-1}\sum_x c_x(-1)^{C(Fx,e)},\qquad
+ t_e(b_e-m)=|V|^{-1}\sum_x c_x(-1)^{C(Fx,e)}.
+$$
+
+$$
  (1-m^2)-\sum_e t_e(1-b_e^2)=\sum_e t_e(b_e-m)^2=|V|^{-1}\sum_x c_xd_x .
 $$
 Thus retaining the whole tag as an observation leaves the scalar defect unchanged precisely when every $c_x$ vanishes. For a binary target this is independence, hence exactly preservation of its conditional entropy on that old record. At $m=0$, **quarter_after_tag** is the all-mixed-moments criterion. An unweighted sum of $c_x^2$ would charge $t_e^2$ in place of $t_e$. A menu with restricted probes need not determine these coefficients. A product of two answers requires the same row or other validated access to their joint law.

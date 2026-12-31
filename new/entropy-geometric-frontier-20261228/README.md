@@ -70,6 +70,8 @@
 
 **35 · Which answers survive reuse?** · [Delayed choice, recurring entropy and sharp closed dimensions](late/README.md) · [Report](late/Report.pdf) · [Interactive atlas](late/atlas/Atlas.html) · [Ten plates](late/atlas/Plates.pdf) · [Replay](late/Replay.md)
 
+**36 · Which contacts carry the crossing?** · [Marked transport, conserved sign and exact reusable records](marked/README.md) · [Report](marked/Report.pdf) · [Interactive atlas](marked/atlas/Atlas.html) · [Eleven plates](marked/atlas/Plates.pdf) · [Replay](marked/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

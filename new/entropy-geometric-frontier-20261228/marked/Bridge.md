@@ -34,7 +34,7 @@ $$
 $$
 The integers denote bit masks. This is a pointwise identity on every active row, before any averaging. A change at **each** middle gate gives exactly the four-slide answer. There are 48 permutations of the six even taps with this property, since the four selected slots must receive the four specified lags. Necessity follows from full six-bit support. A plain chronological ordering gives a different mask. Arm comparison requires two aligned evaluations or a certified computation of one from the other. The actual scalar request $Z=51$ alone serves the same answer, with no need to observe the internal pair. The ordinary rack releases status and the gated scalar only.
 
-At rank eight $D=B$, $D^2=I$. The same $Z=51$ still gives $h_i$ on the same phases, even though the comparison discrepancy vanishes everywhere. The six-bit support is full with multiplicities 1 through 15 in range. The eight-bit support has size 195. We never count these profiles equally. Rank eight is an exact counterexample to necessity of positive alternating defect for the historical loss.
+At rank eight $D=B$, $D^2=I$. The same $Z=51$ still gives $h_i$ on the same phases, even though the comparison discrepancy vanishes everywhere. The six-bit support is full with multiplicities minimum 1 and maximum 15. The eight-bit support has size 195. We never count these profiles equally. Rank eight is an exact counterexample to necessity of positive alternating defect for the historical loss.
 
 ## 3. Where the original sign lives
 

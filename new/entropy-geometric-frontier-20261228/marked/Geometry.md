@@ -12,7 +12,7 @@ For $m=E[S_*\mid R]$ the visible block is multiplication by $1-m^2$. This follow
 $$
  (2P-I)T=\begin{pmatrix}m&\sqrt{1-m^2}\\-\sqrt{1-m^2}&m\end{pmatrix}.
 $$
-Thus orthogonality of the signed constant to the record, equal mass on both sides, one conditional bit, unit defect and a quarter turn on that plane are equivalent. A pure cell has no such plane. The original 294-name compression has 8 unit eigenvalues and 286 zero eigenvalues on the visible carrier. The common sign-generated enlargement of the 294 visible directions for **one** sign has 302 directions, including eight hidden ones. Requiring the full real function space of the 4,382 cases is a separate demand.
+Thus orthogonality of the signed constant to the record, equal mass on both sides, one conditional bit, unit defect and a quarter turn on that plane are equivalent. A pure cell has no such plane. The original 294-name compression has 8 unit eigenvalues and 286 zero eigenvalues on the visible carrier. The sign-generated enlargement of the 294 visible directions for **one** sign has 302 directions, including eight hidden ones. Requiring the full real function space of the 4,382 cases is a separate demand.
 
 For a common graph lift define $\chi_y(x)=(-1)^{\Delta(x,y)}=(-1)^{J(Fx,Fy)}$. On any one old cell use the conditional tag law $p_e$ on the quotient. Then
 $$
