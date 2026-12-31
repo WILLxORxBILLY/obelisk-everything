@@ -3074,6 +3074,87 @@ Also recorded by those reports and consistent with this folder:
 
 The rest of the backfill is summarized in `DRIVE-FOLD-IN-20261231.md`.
 
+## 39. The open p = 7 lengths: the 7-adic picture, and the local-global route for 47
+
+**39a. No 7-adic argument can force an open length (proved).**
+- Translate A into the class 0 mod 7. The prime theorem's argument (section 1) then gives more
+  than it states. B's counts c_r in the nonzero classes satisfy r·c_r = κ mod 7 for one constant κ.
+  - If κ ≠ 0 (shape I), the counts mod 7 are a permutation of 1..6. That costs at least 21
+    entries, which is where 21 = p(p-1)/2 comes from.
+  - If κ = 0 (shape II), every count is a multiple of 7. At most two occupied classes are ruled out
+    mod 49.
+- Shape I occupies all six nonzero classes. At each deeper 7-adic level the top digit of each
+  class's sum is a new free variable: six unknowns against at most five equations (rows k r^(k-1)).
+  So shape I is solvable at every 7-adic level, for every length with room for 21 nonzero-class
+  entries. The A-side condition mod 7 is met by one entry of A' at s = -κ/m and six at 0.
+- Both shapes occur in the known collisions: 31, 37, 38, 41, 45 and 54 use shape I; 37, 39, 41, 52
+  and 71 use shape II with four or more classes (`b16_highs_found.json` and the Lean base pairs,
+  tabulated this pass).
+- So the eight open lengths are not 7-adically obstructed. If one is forced, the reason is at
+  another prime, or global.
+
+**39b. Length 47 by Wooley's theorem: the framing is right.** With A fixed, a partner of length 47
+is a solution in non-negative integers of x_1^j + ... + x_47^j = n_j (j = 1..6), with
+n_j = (47/7)·S_j(A). That is the Hilbert-Kamke system of arXiv:2201.02699, Theorem 1.1 (k >= 3,
+s >= k^2 + k = 42; read exactly this pass). Scaling A by t makes the targets large.
+- The theorem gives a partner for large t once the system has:
+  - a non-singular real solution with positive coordinates;
+  - a primitive non-singular p-adic solution at every prime.
+- Scaling by t prime to the finitely many bad primes, and translating, keeps those local
+  solutions and their densities.
+- (Checked this pass: the paper's section 7 remark on coefficient systems with total 0 does not
+  apply here, because A is fixed.)
+
+**39c. Local solutions: what is certified.**
+- **p >= 79, any A.** By Weil's bound the full 47-variable system has at least
+  p^41 - 5^47·p^23.5 points mod p. Fewer than p^5·5^47 of them have five or fewer distinct
+  coordinates, so for p >= 79 there is a point with six distinct coordinates. The Jacobian minor
+  6!·V is then a unit, and Hensel's lemma lifts the point.
+- **The symmetric short list A_c = 7·{0, +-1, +-2, +-3}**, with symmetric B = {0, +-y_1..y_23}
+  (three even equations), certified exactly (`b16_m47_local.py`, `.json`, `.out`):
+  - p = 5 mod 5^3 (minor valuation 1);
+  - p = 7 and every p from 11 to 73 mod p (minor valuation 0).
+- **But A_c cannot be used.**
+  - It has no 3-adic partner of length 47 at all: `local_ok` (residue counts, exact solver) reports
+    INFEASIBLE mod 3^3.
+  - Symmetric long lists are impossible for it mod 2^6 and mod 3^3, by exact reachability
+    (`b16_m47_symmetric_dp.py`, `.out`).
+- **Other short lists at 47** (`local_ok`, exact solver, 120 s each):
+  - 7·(0,2,2,3,4,4,6): INFEASIBLE mod 3^4;
+  - 7·(0,0,2,2,5,6,7): INFEASIBLE mod 2^7;
+  - 7·(0,0,1,1,2,3,4) and 7·(0,1,1,2,3,3,4): pass mod 2^7, undecided mod 3^4.
+  - So local solubility at 2 and 3 depends strongly on A. Section 26b's "all 120 pass" was tested
+    only mod 2^6 and 3^3.
+- **The p-adic join** (an integer partner of length m1 plus a p-adic piece of length 47 - m1) found
+  nothing in 20,000 trials per case at 2, 3 and 5 (`b16_m47_join_search.py`). The pieces are
+  shorter than 21, and many such lengths are p-adically impossible; at 2, for example, (*) rules
+  out 8, 9 and 10.
+
+**39d. Two tools for finishing it.**
+- **The 3-adic cube-root law (proved).** Normalize by the largest power of 3 shared by all
+  differences. Then 7·F_B - m·F_A lies in (1 - w)^7 = 27(1 - w) in Z[w], where F_S counts the
+  entries of S by class mod 3. It follows from (X - 1)^7 dividing D(X) (section 2e), evaluated at
+  a cube root of unity.
+  - At p = 7 it excludes only m = 1..6, 10, 13 and 20, and no known collision
+    (`b16_omega_law.py`).
+  - Every open length passes it.
+- **The binomial basis.** Write the equations as sum_B C(x, j) = (m/7)·sum_A C(a, j). On the core
+  0..5 the Jacobian minor is V/(0!·1!·2!·3!·4!·5!) = 1. The Taylor coefficients have denominators
+  dividing 6!. So p-adic Newton converges from a solution mod p^K with K = 2·d1 + v_p(6!) + 1,
+  where p^d1 bounds the denominators of the inverse Jacobian: K = 15 at 2, 7 at 3, 4 at 5
+  (`b16_binom_core.py`). The power basis needs 2^25, 3^11 and 5^5. (A written argument; not
+  formalized.)
+
+**39e. Where 47 stands.**
+- Its existence proof is reduced to one finite certificate: a short list A with a solution mod 2^15
+  and mod 3^7 in the binomial basis (core 0..5 present). Then:
+  - the p >= 5 certificates are redone for that A (scripted, as in 39c);
+  - a real non-singular positive solution is certified (Kantorovich).
+- Not done: the solver did not decide mod 3^4 within the time given for the candidates tried.
+- **A reading, not a proof.** Per short list, the number of partners with entries up to X behaves
+  like X^26·J·S/47!, which reaches 1 only around X = 150 to 300. The complete searches stopped
+  at entries of 49, which would explain why they found nothing.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths

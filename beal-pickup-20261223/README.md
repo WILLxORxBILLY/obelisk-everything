@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `b16_m47_local.py`, `b16_m47_symmetric_dp.py`, `b16_omega_law.py`, `b16_binom_core.py`, `b16_m47_join_search.py` (and `.out`, `.json`): section 39.
 - `cylinder_path8_check.py`, `cylinder_two_tick_check.py` (and `.out`): section 37.
 - `f18_best_count_proof.py` (and `.out`): the crossover at nine for every m (section 35).
 - `lean/IdealPTE.lean`: equal-size pairs of size k + 1 sharing k power sums, k <= 9 and 11; the product-free version of B15 (section 34).

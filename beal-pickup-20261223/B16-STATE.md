@@ -56,6 +56,10 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
     (K = 7) at any of the 8, by HiGHS. HiGHS uses floating point; its "none" agreed with the exact solver in every test.
   - No obstruction found by the 2-adic, 3-adic or 7-adic tests.
   - reading: Wooley's principle (m >= 42) predicts a collision at 47 with a larger short list.
+  - section 39: no 7-adic argument can force any open length (proved). For 47, Wooley's theorem
+    applies as read; local solutions are certified for every p >= 5 (for one short list) and for
+    every p >= 79 (any short list). The missing step is a 2-adic and 3-adic certificate for some
+    short list; the symmetric one is 3-adically impossible at 47.
     Its local half (solutions at every prime) is not checked; short lists at 47 pass the local
     tests at 2 and 3, and doubled known short lists still give no partner (section 26).
   - search check: HiGHS's "no partner" agrees with the exact solver in all 144 decided test cases.
