@@ -22,8 +22,13 @@ plain table, and two questions are other when they anticommute.
   other leans by a² - b² (push_parts); a turn in the plane of c and d (the step p + q c d) turns the leans on c and d and
   multiplies the whole and the other leans by p² + q² (turn_parts). So both keep the form of any two states, whole times
   whole less leans times leans, up to the factor (a² - b²)² or (p² + q²)² (push_form, turn_form), and so the gap. The push is
-  Obl.lean's push along Z by weights (a + b)² and (a - b)², up to 2 (evidence whose counts are squares); a distance for many questions
-  is not defined here, and with a = ± b, or p = q = 0, the factor is zero.
+  Obl.lean's push along Z by weights (a + b)² and (a - b)², up to 2 (evidence whose counts are squares); with a = ± b, or
+  p = q = 0, the factor is zero.
+- step 15, the distance: the form of two states is never below zero, and its square is at least the product of their gaps
+  (form_states, from lor_nonneg and reverse Cauchy–Schwarz, lor_rev_cs), so cosh d = form / √(gap gap') ≥ 1 is defined;
+  pushes and turns keep it (push_form, turn_form, all forms scaled alike); and it is a distance: the triangle inequality
+  (triangle_many, over an ordered field, from Cauchy–Schwarz at right angles to a state, lor_perp_cs). The lines on evidence
+  along one question (half the log of the odds, evidence adds, the surface endlessly far) are Distance.lean's.
 - step 16, the gap: it is zero when the state is forced on a question of the span (a combination with amounts whose squares
   add to one; forced_closes); over a field, if it is zero and the whole is above zero, the state is forced on the
   combination with amounts lean / whole (gap_zero_forced; over the whole numbers this can fail); it is greatest, the whole
@@ -43,10 +48,10 @@ plain table, and two questions are other when they anticommute.
   every branch leans as before looking (record_edges). The record is read jointly with every question of the set (a label on
   which table, or a record on other wires); the adding up to one is algebra, and only hidden ≥ 0 uses the questions.
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-count of arrangements, wear over many steps, and step 15's distance lines, for many questions.
+count of arrangements and wear over many steps, for many questions.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, the filling state for random points, pushes and turns, the gap's
-two ends with the examples above, the copy, and the record with its edges. -/
+two ends with the examples above, the copy, the record with its edges, and the distance. -/
 open Lean.Grind
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -453,6 +458,12 @@ theorem S4_perm {α1 : Type} (l : List α1) (g : α1 → α1 → α1 → α1 →
   exact S_comm _ _ _
 theorem whole_tens (L : List δ) (f g : δ → R) : ip (prodL L L) (tens f g) (tens f g) = ip L f f * ip L g g := by
   unfold ip; rw [S_pairs, S_prod]; apply S_congr; intro x _; apply S_congr; intro y _; simp only [tens]; grind
+theorem le_of_sq_R (s t : R) (hs : 0 ≤ s) (h : t * t ≤ s * s) : t ≤ s := by
+  apply Classical.byContradiction; intro hn
+  have h1 : s < t := by grind
+  have h2 : s * s ≤ s * t := OrderedRing.mul_le_mul_of_nonneg_left (by grind) hs
+  have h3 : s * t < t * t := OrderedRing.mul_lt_mul_of_pos_right h1 (by grind)
+  grind
 section Mat
 variable [DecidableEq δ] (L : List δ) (hL : L.Nodup) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
 include hL hQ
@@ -1045,6 +1056,160 @@ theorem record_edges {V σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ 
       rw [S_congr vs _ (fun _ => 0) (fun v hv => by
         rw [S_congr Is _ (fun _ => 0) (fun i hi => by rw [h v hv i hi]; grind), S_zero]; grind)]; exact S_zero vs
 end Fld
+/-! Step 15's distance for many questions, on (whole, leans) vectors. -/
+/-- The form of two (whole, leans) vectors: whole times whole, less leans times leans -/
+def lor (Is : List ι) (t1 : R) (l1 : ι → R) (t2 : R) (l2 : ι → R) : R := t1 * t2 - S Is (fun i => l1 i * l2 i)
+/-- **Reverse Cauchy–Schwarz** (lor_rev_cs): for any vector C with form above zero, and any vector w, the form of w and C,
+squared, is at least the product of their forms with themselves -/
+theorem lor_rev_cs (Is : List ι) (tc : R) (lc : ι → R) (tw : R) (lw : ι → R) (hc : 0 < lor Is tc lc tc lc) :
+    lor Is tw lw tw lw * lor Is tc lc tc lc ≤ lor Is tw lw tc lc * lor Is tw lw tc lc := by
+  -- z = tc w - tw C has whole zero, so its form is minus a sum of squares
+  let zl : ι → R := fun i => tc * lw i - tw * lc i
+  have zq : lor Is 0 zl 0 zl ≤ 0 := by
+    unfold lor; have := S_nonneg Is (fun i => zl i * zl i) (fun i _ => sq_nn _); grind
+  have zexp : lor Is 0 zl 0 zl = tc * tc * lor Is tw lw tw lw - 2 * tc * tw * lor Is tw lw tc lc + tw * tw * lor Is tc lc tc lc := by
+    unfold lor
+    rw [S_congr Is (fun i => zl i * zl i) (fun i => (tc * tc) * (lw i * lw i) + (-2 * tc * tw) * (lw i * lc i) + (tw * tw) * (lc i * lc i)) (fun i _ => by
+      simp only [zl]; grind), S_add, S_add, S_mul, S_mul, S_mul]; grind
+  have tc0 : tc ≠ 0 := by
+    intro e; unfold lor at hc; rw [e] at hc
+    have := S_nonneg Is (fun i => lc i * lc i) (fun i _ => sq_nn _); grind
+  have tcp : 0 < tc * tc := sq_pos tc tc0
+  -- c · Q(z) = (c β + b α)² + α² (a c - b²), with a = Q(w), b = B(w, C), c = Q(C), α = tc, β = -tw
+  have id : lor Is tc lc tc lc * lor Is 0 zl 0 zl =
+      (lor Is tc lc tc lc * (-tw) + lor Is tw lw tc lc * tc) * (lor Is tc lc tc lc * (-tw) + lor Is tw lw tc lc * tc) +
+      tc * tc * (lor Is tw lw tw lw * lor Is tc lc tc lc - lor Is tw lw tc lc * lor Is tw lw tc lc) := by rw [zexp]; grind
+  have neg : lor Is tc lc tc lc * lor Is 0 zl 0 zl ≤ 0 := by
+    have := OrderedRing.mul_le_mul_of_nonneg_left zq (Std.le_of_lt hc); grind
+  have sqnn := sq_nn (lor Is tc lc tc lc * (-tw) + lor Is tw lw tc lc * tc)
+  have : tc * tc * (lor Is tw lw tw lw * lor Is tc lc tc lc - lor Is tw lw tc lc * lor Is tw lw tc lc) ≤ 0 := by grind
+  have := cancel_pos (lor Is tw lw tw lw * lor Is tc lc tc lc - lor Is tw lw tc lc * lor Is tw lw tc lc) 0 (tc * tc) tcp (by grind)
+  grind
+/-- **The form of two states is never below zero** (lor_nonneg): for two states in the ball (whole ≥ 0 and leans squared at
+most whole squared), whole times whole is at least leans times leans -/
+theorem lor_nonneg (Is : List ι) (t1 : R) (l1 : ι → R) (t2 : R) (l2 : ι → R) (h1 : 0 ≤ t1) (h2 : 0 ≤ t2)
+    (b1 : S Is (fun i => l1 i * l1 i) ≤ t1 * t1) (b2 : S Is (fun i => l2 i * l2 i) ≤ t2 * t2) : 0 ≤ lor Is t1 l1 t2 l2 := by
+  unfold lor
+  have cs := cs_sum Is (fun i => l1 i * l2 i) (fun i => l1 i * l1 i) (fun i => l2 i * l2 i) (fun i _ => sq_nn _) (fun i _ => sq_nn _) (fun i _ => by grind)
+  have p : S Is (fun i => l1 i * l1 i) * S Is (fun i => l2 i * l2 i) ≤ (t1 * t1) * (t2 * t2) :=
+    Std.le_trans (OrderedRing.mul_le_mul_of_nonneg_right b1 (S_nonneg _ _ (fun i _ => sq_nn _)))
+      (OrderedRing.mul_le_mul_of_nonneg_left b2 (sq_nn _))
+  have : S Is (fun i => l1 i * l2 i) * S Is (fun i => l1 i * l2 i) ≤ (t1 * t2) * (t1 * t2) := by grind
+  have := le_of_sq_R (t1 * t2) (S Is (fun i => l1 i * l2 i)) (OrderedRing.mul_nonneg h1 h2) this
+  grind
+theorem lor_lin (Is : List ι) (a b c d t1 t2 t3 t4 : R) (l1 l2 l3 l4 : ι → R) :
+    lor Is (a * t1 + b * t2) (fun i => a * l1 i + b * l2 i) (c * t3 + d * t4) (fun i => c * l3 i + d * l4 i) =
+      a * c * lor Is t1 l1 t3 l3 + a * d * lor Is t1 l1 t4 l4 + b * c * lor Is t2 l2 t3 l3 + b * d * lor Is t2 l2 t4 l4 := by
+  unfold lor
+  rw [S_congr Is _ (fun i => (a * c) * (l1 i * l3 i) + (a * d) * (l1 i * l4 i) + ((b * c) * (l2 i * l3 i) + (b * d) * (l2 i * l4 i))) (fun i _ => by grind)]
+  rw [S_add, S_add, S_add, S_mul, S_mul, S_mul, S_mul]; grind
+theorem lor_symm (Is : List ι) (t1 : R) (l1 : ι → R) (t2 : R) (l2 : ι → R) : lor Is t1 l1 t2 l2 = lor Is t2 l2 t1 l1 := by
+  unfold lor; rw [S_congr Is (fun i => l1 i * l2 i) (fun i => l2 i * l1 i) (fun i _ => by grind)]; grind
+section Fld2
+variable {F : Type} [Field F] [LE F] [LT F] [Std.LawfulOrderLT F] [Std.IsLinearOrder F] [OrderedRing F]
+/-- **Cauchy–Schwarz at right angles to C** (lor_perp_cs): if C's form is above zero, the form is never positive on vectors
+at right angles to C (lor_rev_cs), so for two such vectors the form, squared, is at most the product of their forms -/
+theorem lor_perp_cs (Is : List ι) (tc : F) (lc : ι → F) (tu : F) (lu : ι → F) (tv : F) (lv : ι → F)
+    (hc : 0 < lor Is tc lc tc lc) (hu : lor Is tu lu tc lc = 0) (hv : lor Is tv lv tc lc = 0) :
+    lor Is tu lu tv lv * lor Is tu lu tv lv ≤ lor Is tu lu tu lu * lor Is tv lv tv lv := by
+  have perp_neg : ∀ (a b : F), lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) (a * tu + b * tv) (fun i => a * lu i + b * lv i) ≤ 0 := by
+    intro a b
+    have h := lor_rev_cs Is tc lc (a * tu + b * tv) (fun i => a * lu i + b * lv i) hc
+    have e : lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) tc lc = 0 := by
+      have := lor_lin Is a b 1 0 tu tv tc tc lu lv lc lc
+      simp only [show (fun i => 1 * lc i + 0 * lc i) = lc from funext (fun i => by grind), show 1 * tc + 0 * tc = tc by grind] at this
+      rw [this, hu, hv]; grind
+    rw [e] at h
+    rcases Std.le_total (a := lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) (a * tu + b * tv) (fun i => a * lu i + b * lv i)) (b := 0) with c | c
+    · exact c
+    · have := OrderedRing.mul_nonneg c (Std.le_of_lt hc)
+      have z : lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) (a * tu + b * tv) (fun i => a * lu i + b * lv i) * lor Is tc lc tc lc = 0 := by grind
+      by_cases q : lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) (a * tu + b * tv) (fun i => a * lu i + b * lv i) = 0
+      · rw [q]; exact Std.le_refl 0
+      · have := OrderedRing.mul_pos (Std.lt_of_le_of_ne c (Ne.symm q)) hc; grind
+  have expand : ∀ (a b : F), lor Is (a * tu + b * tv) (fun i => a * lu i + b * lv i) (a * tu + b * tv) (fun i => a * lu i + b * lv i) =
+      a * a * lor Is tu lu tu lu + 2 * a * b * lor Is tu lu tv lv + b * b * lor Is tv lv tv lv := by
+    intro a b; rw [lor_lin, lor_symm Is tv lv tu lu]; grind
+  generalize hQu : lor Is tu lu tu lu = Qu at *
+  generalize hQv : lor Is tv lv tv lv = Qv at *
+  generalize hB : lor Is tu lu tv lv = B at *
+  have Qv0 : Qv ≤ 0 := by have := perp_neg 0 1; rw [expand] at this; grind
+  by_cases hq : Qv = 0
+  · -- then B = 0
+    by_cases hb : B = 0
+    · rw [hb, hq]; grind
+    · have two_ne : (2 : F) * B ≠ 0 := by
+        intro e
+        have h2 : (0 : F) < 2 := by have := OrderedRing.zero_lt_one (R := F); grind
+        rcases Std.le_total (a := B) (b := 0) with c | c
+        · have := OrderedRing.mul_neg_of_pos_of_neg h2 (Std.lt_of_le_of_ne c hb); grind
+        · have := OrderedRing.mul_pos h2 (Std.lt_of_le_of_ne c (Ne.symm hb)); grind
+      have inv := Field.mul_inv_cancel two_ne
+      have := perp_neg 1 ((1 - Qu) * (2 * B)⁻¹)
+      rw [expand, hq] at this
+      have : (1 : F) * 1 * Qu + 2 * 1 * ((1 - Qu) * (2 * B)⁻¹) * B = 1 := by
+        rw [show 2 * 1 * ((1 - Qu) * (2 * B)⁻¹) * B = (1 - Qu) * ((2 * B) * (2 * B)⁻¹) by grind, inv]; grind
+      have := OrderedRing.zero_lt_one (R := F); grind
+  · have hlt : Qv < 0 := Std.lt_of_le_of_ne Qv0 hq
+    have := perp_neg Qv (-B)
+    rw [expand] at this
+    have e : Qv * Qv * Qu + 2 * Qv * -B * B + -B * -B * Qv = Qv * (Qu * Qv - B * B) := by grind
+    rw [e] at this
+    rcases Std.le_total (a := Qu * Qv - B * B) (b := 0) with c | c
+    · by_cases z : Qu * Qv - B * B = 0
+      · grind
+      · have := OrderedRing.mul_pos (show 0 < -Qv by grind) (show 0 < -(Qu * Qv - B * B) by grind); grind
+    · grind
+/-- **The triangle inequality, for many questions** (triangle_many): for vectors A, B, C with C's form above zero, and SA, SB
+the square roots of B(A,C)² - Q(A) Q(C) and B(C,B)² - Q(B) Q(C), B(A,B) Q(C) ≤ B(A,C) B(C,B) + SA SB: cosh d(A, B) ≤
+cosh (d(A, C) + d(C, B)) -/
+theorem triangle_many (Is : List ι) (tA : F) (lA : ι → F) (tB : F) (lB : ι → F) (tC : F) (lC : ι → F)
+    (hC : 0 < lor Is tC lC tC lC) (SA SB : F) (hSA : 0 ≤ SA) (hSB : 0 ≤ SB)
+    (eA : SA * SA = lor Is tA lA tC lC * lor Is tA lA tC lC - lor Is tA lA tA lA * lor Is tC lC tC lC)
+    (eB : SB * SB = lor Is tC lC tB lB * lor Is tC lC tB lB - lor Is tB lB tB lB * lor Is tC lC tC lC) :
+    lor Is tA lA tB lB * lor Is tC lC tC lC ≤ lor Is tA lA tC lC * lor Is tC lC tB lB + SA * SB := by
+  generalize hg : lor Is tC lC tC lC = g at *
+  have bc : lor Is tB lB tC lC = lor Is tC lC tB lB := lor_symm Is _ _ _ _
+  -- A' = g A - α C, B' = g B - β C
+  let α := lor Is tA lA tC lC
+  let β := lor Is tC lC tB lB
+  have pA : lor Is (g * tA + (-α) * tC) (fun i => g * lA i + (-α) * lC i) tC lC = 0 := by
+    have := lor_lin Is g (-α) 1 0 tA tC tC tC lA lC lC lC
+    simp only [show (fun i => 1 * lC i + 0 * lC i) = lC from funext (fun i => by grind), show 1 * tC + 0 * tC = tC by grind] at this
+    rw [this, hg]; grind
+  have pB : lor Is (g * tB + (-β) * tC) (fun i => g * lB i + (-β) * lC i) tC lC = 0 := by
+    have := lor_lin Is g (-β) 1 0 tB tC tC tC lB lC lC lC
+    simp only [show (fun i => 1 * lC i + 0 * lC i) = lC from funext (fun i => by grind), show 1 * tC + 0 * tC = tC by grind] at this
+    rw [this, hg, bc]; grind
+  have hc' : 0 < lor Is tC lC tC lC := by rw [hg]; exact hC
+  have cs := lor_perp_cs Is tC lC _ _ _ _ hc' pA pB
+  rw [lor_lin, lor_lin, lor_lin, hg, bc, lor_symm Is tC lC tA lA] at cs
+  have gp : 0 < g * g := OrderedRing.mul_pos hC hC
+  have key : (lor Is tA lA tB lB * g - α * β) * (lor Is tA lA tB lB * g - α * β) ≤ (SA * SB) * (SA * SB) := by
+    have e : (SA * SB) * (SA * SB) = (SA * SA) * (SB * SB) := by grind
+    rw [e, eA, eB]
+    apply cancel_pos _ _ (g * g) gp
+    simp only [α, β] at *; grind
+  have := le_of_sq_R (SA * SB) _ (OrderedRing.mul_nonneg hSA hSB) key
+  simp only [α, β] at *; grind
+end Fld2
+/-- **Two states have a distance** (form_states): for any two states, their form is never below zero, and its square is at
+least the product of their gaps; so for gaps above zero, cosh d = form / √(gap gap') ≥ 1 is defined -/
+theorem form_states [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q)
+    {σ1 σ2 : Type} (ss1 : List σ1) (f1 : σ1 → δ → R) (ss2 : List σ2) (f2 : σ2 → δ → R) :
+    0 ≤ form L Q Is ss1 f1 ss2 f2 ∧
+    form L Q Is ss1 f1 ss1 f1 * form L Q Is ss2 f2 ss2 f2 ≤ form L Q Is ss1 f1 ss2 f2 * form L Q Is ss1 f1 ss2 f2 := by
+  have e : ∀ {σa σb : Type} (sa : List σa) (fa : σa → δ → R) (sb : List σb) (fb : σb → δ → R),
+      form L Q Is sa fa sb fb = lor Is (whole L sa fa) (lean L Q sa fa) (whole L sb fb) (lean L Q sb fb) := fun _ _ _ _ => rfl
+  have c1 := cone_many L Is hIs Q hQ ss1 f1
+  have c2 := cone_many L Is hIs Q hQ ss2 f2
+  constructor
+  · rw [e]; exact lor_nonneg Is _ _ _ _ (whole_nonneg L ss1 f1) (whole_nonneg L ss2 f2) c1 c2
+  · rw [e, e, e]
+    have g2 : 0 ≤ lor Is (whole L ss2 f2) (lean L Q ss2 f2) (whole L ss2 f2) (lean L Q ss2 f2) := by unfold lor; grind
+    by_cases z : lor Is (whole L ss2 f2) (lean L Q ss2 f2) (whole L ss2 f2) (lean L Q ss2 f2) = 0
+    · rw [z]; have := sq_nn (lor Is (whole L ss1 f1) (lean L Q ss1 f1) (whole L ss2 f2) (lean L Q ss2 f2)); grind
+    · exact lor_rev_cs Is _ _ _ _ (Std.lt_of_le_of_ne g2 (Ne.symm z))
 end ManyQ
 #print axioms ManyQ.whole_nonneg
 #print axioms ManyQ.cone_many
@@ -1075,3 +1240,8 @@ end ManyQ
 #print axioms ManyQ.copy_gap
 #print axioms ManyQ.record_law
 #print axioms ManyQ.record_edges
+#print axioms ManyQ.lor_rev_cs
+#print axioms ManyQ.lor_nonneg
+#print axioms ManyQ.lor_perp_cs
+#print axioms ManyQ.triangle_many
+#print axioms ManyQ.form_states

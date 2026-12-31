@@ -5,7 +5,8 @@
 # ball_full fills random points and points on the edge (the axes themselves are checked on the first line); pushes and turns
 # keep the form (step 15); forced on a unit combination closes the gap, and the even mix is balanced (step 16); the doubled
 # axes commute, leans multiply, and the gap is the pair's whole less its leans on them (step 16's copy); a record's lean
-# squared, told and hidden add up to one (step 18). Own code.
+# squared, told and hidden add up to one (step 18); the examples (2, 1) and (1, 0); the edges with mixes; the distance with its
+# triangle inequality (step 15). Own code.
 import itertools, random
 random.seed(31)
 C3=list(itertools.product((0,1),repeat=3))
@@ -171,3 +172,19 @@ X1=lambda f:{x:f[(1-x[0],x[1],x[2])] for x in C3}; Z1=lambda f:{x:(-f[x] if x[0]
 g={x:int(x in [(0,0,0),(1,1,1)]) for x in C3}
 okm&=ip(g,g)==2 and ip(g,X1(g))==0 and ip(g,Z1(g))==0
 print('edges with mixes: forced mixes have gap zero and random mixes do not; forced branches hide nothing and random ones hide something; 1 at 000 and 111 lies inside the X, Z ball of one wire:',okm)
+# Step 15's distance for many questions (form_states, triangle_many): for random mixes on three wires with the five axes, the
+# form of two states is at least zero and its square at least the product of their gaps (exact); and with cosh d = form /
+# sqrt(gap gap'), d(A, B) ≤ d(A, C) + d(C, B) (floating point, 300 random triples of states with gaps above zero).
+import math
+okd15=True
+for _ in range(200):
+    m1=[{x:random.randint(-3,3) for x in C3} for _ in range(3)]; m2=[{x:random.randint(-3,3) for x in C3} for _ in range(3)]
+    okd15&=form(m1,m2)>=0 and form(m1,m1)*form(m2,m2)<=form(m1,m2)**2
+def dist(a,b):
+    c=form(a,b)/math.sqrt(form(a,a)*form(b,b)); return math.acosh(max(1.0,c))
+tri=0
+while tri<300:
+    A,B_,C=[[{x:random.randint(-3,3) for x in C3} for _ in range(3)] for _ in range(3)]
+    if min(form(A,A),form(B_,B_),form(C,C))<=0: continue
+    tri+=1; okd15&=dist(A,B_)<=dist(A,C)+dist(C,B_)+1e-9
+print('step 15, distance: forms of two states at least zero, squared at least the product of gaps; triangle inequality on 300 triples:',okd15)
