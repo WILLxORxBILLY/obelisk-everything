@@ -9,6 +9,7 @@ Some two things u and v are other to each other, both ways.
 Results, for any number of things:
 1. `self`       nothing is other to itself.      2. `both_ways`   what a is to b, b is to a, for all a and b.
 3. `own_rule`   for EVERY pair u, v and every c that they make: c is other to w just when exactly one of u and v is. So all rules are one rule, the sum.
+4. `short_road` a short proof of the same, with "a silent maker changes nothing" (Lincoln session, Quiet.lean) in place of "new to both" and of the first three places of the rule.
 Each premise removed: `one_side` (only `left`: six things, one way somewhere), `without_alike` (four things, each other to the others). For the rest: `SameAndOther.without_new`, `without_one`, `Ways.round`.
 How it is proved. Each lemma a1 to b5 is a statement about finitely many yes-or-no values. A small program (gen.py, in the scratch folder of the session) looked for the splits and wrote them down; Lean checks each. The lemmas say nothing by themselves; read from `Made` and from `self` on.
 -/
@@ -853,6 +854,35 @@ theorem own_rule (W : World D) {x y : U} (xy : D x y = true) (yx : D y x = true)
     (∀ a, D a a = false) ∧ (∀ a b, D a b = D b a) ∧ ∀ u v c, D u v = true → Made D u v c → ∀ w, D c w = xor (D u w) (D v w) ∧ D w c = xor (D w u) (D w v) :=
   have s := both_ways W xy yx
   ⟨self W, s, fun u v _ uv m w => have k := sum_two W m uv ((s v u).trans uv) w; ⟨k, by rw [s w _, k, s u w, s v w]⟩⟩
+/-! ## A short road, if a silent maker changes nothing -/
+/-- c is what u and v make; if v is silent to w, c is to w what u is; if w is silent to u, w is to c what it is to v (Lincoln session, `Audit39.Half`). Of a w that both makers are other to nothing is said, but that c answers all such alike: each pair may have its own answer. -/
+structure Quietly (D : U → U → Bool) (u v c : U) : Prop where
+  left_v : ∀ w, D v w = false → D c w = D u w
+  right_u : ∀ w, D w u = false → D w c = D w v
+  last : ∀ w w', D u w = true → D v w = true → D u w' = true → D v w' = true → D c w = D c w'
+/-- **The same end by a proof one can read.** If v were silent to u, and u other to v: u is other to c and v silent to c, so c is to itself what u is to it, other. So all goes both ways. Then both makers are other to c. So c is to all that both are other to what it is to itself: silent. No start pair is asked. -/
+theorem short_road (self : ∀ a, D a a = false) (makes : ∀ u v, D u v = true → ∃ c, Quietly D u v c) :
+    (∀ a b, D a b = D b a) ∧ ∀ u v c, D u v = true → Quietly D u v c → ∀ w, D c w = xor (D u w) (D v w) := by
+  have one : ∀ u v, D u v = true → D v u = false → False := fun u v uv vu => by
+    obtain ⟨c, q⟩ := makes u v uv
+    have uc : D u c = true := (q.right_u u (self u)).trans uv
+    have vc : D v c = false := (q.right_u v vu).trans (self v)
+    have cc := (q.left_v c vc).trans uc
+    rw [self c] at cc; cases cc
+  have sym : ∀ a b, D a b = D b a := fun a b => by
+    cases h : D a b <;> cases k : D b a
+    · rfl
+    · exact (one b a k h).elim
+    · exact (one a b h k).elim
+    · rfl
+  refine ⟨sym, fun u v c uv q w => ?_⟩
+  have uc : D u c = true := (q.right_u u (self u)).trans uv
+  have vc : D v c = true := (sym v c).trans ((q.left_v v (self v)).trans uv)
+  cases h : D u w <;> cases k : D v w
+  · exact (q.left_v w k).trans h
+  · exact (sym c w).trans ((q.right_u w ((sym w u).trans h)).trans ((sym w v).trans k))
+  · exact (q.left_v w k).trans h
+  · exact (q.last w c h k uc vc).trans (self c)
 /-! ## Each premise removed -/
 /-- some thing of n can be looked for -/
 instance someFin {n : Nat} (P : Fin n → Prop) [DecidablePred P] : Decidable (∃ x, P x) :=
@@ -867,6 +897,7 @@ theorem without_alike : let D : Fin 4 → Fin 4 → Bool := fun a b => !(a == b)
 #print axioms self
 #print axioms both_ways
 #print axioms own_rule
+#print axioms short_road
 #print axioms one_side
 #print axioms without_alike
 end OwnRule
