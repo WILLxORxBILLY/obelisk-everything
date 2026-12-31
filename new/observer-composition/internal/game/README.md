@@ -16,7 +16,7 @@ For a deterministic question tree the rivals giving the same answers to the quer
 | Rank | Worlds | Standalone bits | Signed fixed | Signed adaptive | Separate positive fixed | Separate positive adaptive |
 |---|---:|---:|---:|---:|---:|---:|
 | 4 | 280 | 9 | 10 | 9 | 16 | **11** |
-| 6 | 499,968 | 19 | 21 | **20** | at least 31 | See the [lift](../lift) |
+| 6 | 499,968 | 19 | 21 | **20** | at least 31 | [24 to 28](../mixed/README.md) |
 
 In the separate fixed contract, add the exact polar-bank cost from [30](../../REPORT-30.md) to $n$ axis roles. Indeed every chart over each one law must still separate by its fixed role answers alone. A fixed polar bank must itself work on every law. This proves additivity for that particular contract.
 

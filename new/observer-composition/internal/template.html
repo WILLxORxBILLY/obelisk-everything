@@ -118,9 +118,9 @@ function game(){
  let C=charts(n,h).filter(z=>steps.slice(0,k).every(([u,v,b])=>v||Q(n,h,z,u)===b));
  return stats([k,'Probes',roles+' role · '+(k-roles)+' scalar'],[f,'Polar hits','all actual positives'],[pos.length,'Polar rivals','including truth','rust'],[C.length,'Charts left','given the true law','teal'])+
  parts(sub('A mixed interrogation · law '+h+' and chart '+q,grid(steps.map(([u,v,b],j)=>tile((v?u+'·'+v:'Q'+u)+'<br>'+(j>=k?'·':b),(j===k-1?'live ':'')+(j>=k?'':v?b?'good':'':'role'))),n===6?6:4))+P('Each u·v asks B(u,v). Blue cells ask a role. Zeros still cost a probe. The right panel uses no information from the choice of question.')+
- '<div class="ruled">'+P('Requiring a positive law proof before any role probes costs '+(n===6?30:12)+'. '+(n===6?'The mixed strategy has 138,880 worst branches in 499,968 trials. Its 29-probe upper bound is a decision tree.':'The mixed optimum is eleven. All 280 branches have a fixed live implementation.'))+'</div>',
+ '<div class="ruled">'+P('Requiring a positive law proof before any role probes costs '+(n===6?30:12)+'. '+(n===6?'The mixed strategy has 338,272 worst branches in 499,968 trials. Its 28-probe upper bound is a decision tree.':'The mixed optimum is eleven. All 280 branches have a fixed live implementation.'))+'</div>',
  sub('Laws left by scalar equations',P('Prior · '+fmt(L))+lane(L,L)+P('Positive only · '+fmt(pos.length))+lane(Math.log2(1+pos.length),Math.log2(1+L),'#ac4725')+P('Both signs · '+fmt(all.length))+lane(Math.log2(1+all.length),Math.log2(1+L),'#305b9f')+P('Bars show log₂(1 + count).'))+
- '<div class="ruled">'+table([['Worst case','Price'],['Signed fixed',n===6?21:10],['Signed adaptive',n===6?20:9],['Separate proof',n===6?'24 – 29':'11']])+'</div>',
+ '<div class="ruled">'+table([['Worst case','Price'],['Signed fixed',n===6?21:10],['Signed adaptive',n===6?20:9],['Separate proof',n===6?'24 – 28':'11']])+'</div>',
  'The entire signed path identifies the pair. A positive sublist must force the law by its own equations. Counting the issuing policy as evidence would give the verifier extra information.')
 }
 

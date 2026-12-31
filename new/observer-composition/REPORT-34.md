@@ -1,6 +1,6 @@
 # 34 · Learning a law and its reader
 
-[Costs, lower proofs and policy](internal/game/README.md) · [Rank-six extension](internal/lift/all.py) · [Star trials](internal/stars.json) · [Joint processor](REPORT-35.md)
+[Costs, lower proofs and policy](internal/game/README.md) · [Mixed opening](internal/mixed/README.md) · [Direct extension](internal/lift/all.py) · [Star trials](internal/stars.json) · [Joint processor](REPORT-35.md)
 
 ## 1 · One promise, three questions
 
@@ -20,7 +20,7 @@ The polar law alone cannot determine any one of the nonconstant role probes. If 
 | Adaptive signed questions | **9** | **20** |
 | Adaptive polar proof, unknown law alone | **8** | **24** |
 | Finish polar proof before first role probe, then acquire chart | **12** | **30** |
-| Interleaved, positive polar sublist alone must force $B$ | **11** | **24 to 29** |
+| Interleaved, positive polar sublist alone must force $B$ | **11** | **24 to 28** |
 | Signed repair after one complete fresh star | **2** | **4** |
 | Repair by actual positive polar probes after that star | **4** | **8** |
 
@@ -46,14 +46,16 @@ Fixed signed lists require all $M$ probes. Every nonzero polar difference occurs
 
 At rank four, make every positive polar comparison free in a relaxation, retain unit cost on each miss and role reply, and require only identification. On a set $S$ of worlds the exact relaxed recursion has zero cost at a singleton. At a nonconstant test take the larger of the two child values plus their respective edge prices, then minimize over tests. Use only proper splits. A deterministic test cannot reduce the remaining identification price. This yields a finite recursion even with free edges. Both [280-world Python search](internal/game/policy.py) and [independent C++ lower check](internal/game/lower.cpp) give a worst branch costing at least seven. The [formal deduction](internal/game/Price.lean) separates the finite potential from its application. Each fully compliant branch additionally has at least four actual positive polar receipts. This proves eleven. [The witness](internal/game/policy.json) meets it with four positive polar contacts on every branch. All 280 evidence intersections, the actual eleven-stage turn implementation and the two replays are described [here](internal/game/README.md). The controller needs six role addresses. Axis access alone does not by itself validate this policy.
 
-**Rank six, one fewer than two-stage acquisition.** The following extension works on all 499,968 inputs with arbitrary role addresses.
+**Rank six, direct pivot roles.** The following extension works on all 499,968 inputs with arbitrary role addresses.
 
 1. Choose $a=e_1$ and test the other axes in order to the first actual hitting $c$. Read both pivot rows on the four remaining axes, reusing prior misses. This takes precisely nine polar calls, including an actual pivot success. Compute the four projected addresses $w'=w+B(a,w)c+B(c,w)a$.
 2. Obtain $Q(a),Q(c)$. On the residual four-frame the chart is minus iff both replies are one. This follows by multiplying the two Gauss signs of the orthogonal summands. The plus-only promise cannot be silently reapplied to the complement.
 3. Run the corresponding [plus](internal/game/policy.json) or [minus](internal/lift/minus.json) four-plane tree. Both use at most eleven probes and produce four true positive polar receipts. Every local address is mapped back through the computed frame before the actual interrogation.
 4. Request seven further positive comparisons. The [finite extension certificate](internal/lift/patches.json) lists choices for each of the 56 sign and four-receipt cases. Its keys use only measured data. In coordinates ordered residual frame, $a,c$, intersect the pivot hit, the four **actual** hits and these seven rows against all 13,888 nonsingular laws. [The checker](internal/lift/all.py) requires precisely the intended block diagonal law each time. Transport by the invertible frame proves the result in original coordinates. No prior knowledge of the cross terms is granted to the verifier. The two pivot role labels and residual role labels then settle the chart.
 
-Hence $9+2+11+7=29$. The extra seven were found by a deterministic seeded search and are verified without trusting the search. [Complete composition check and sample transcripts](internal/lift/result.json) give 138,880 worst branches, with four to six role reads over the whole population. These counts are for this scalar strategy. No 29-contact native network is claimed. The native rank-six program separately demonstrates the stronger staging restriction, with 24 polar calls followed by six roles.
+Hence $9+2+11+7=29$. The extra seven were found by a deterministic seeded search and are verified without trusting the search. [Complete composition check and sample transcripts](internal/lift/result.json) give 138,880 worst branches, with four to six role reads over the whole population. These counts are for this scalar strategy. This is sharp with this opening. No 29-contact native network is claimed. The native rank-six program separately demonstrates the stronger staging restriction, with 24 polar calls followed by six roles.
+
+**Rank six, the mixed pivot saves another call.** Keep the same nine scalar calls and $Q(a)$, then ask $Q(c+w)$ where $w$ is the first projected residual axis. If $t_0=Q(a)$, $\beta=Q(c+w)$ and $R$ is the residual chart, work with $S=R+t_0 B(w,-)$. The sign bit of $S$ is exactly $t_0\beta$. The mixed reply lets the controller obtain either $S(z)$ or $S(z)+S(w)$ from one genuine role question. Two verified ten-step trees use this to save one call. With seven further positive hits the total is $9+2+10+7=28$. The [full proof and matching conditional lower bounds](internal/mixed/README.md) show that **28 is sharp given the first nine scalar calls and $Q(a)$**, even with arbitrary continuation. Insisting on both direct pivot roles costs exactly 29. [Original-coordinate replay](internal/mixed/verify.py) checks all 499,968 pairs and deletes each delivered hit individually. This improves the general upper bound to 28. It is a scalar policy with no claimed 28-contact native implementation.
 
 For the unrestricted stronger lower bound, [exact Boolean transform](internal/game/parity.py) gives degree nine for the promise indicator on 21 bits. The top-degree terms are all polar. Take a miss whenever feasible and any feasible reply to each role request. Inductively all successes on this path are already forced by earlier misses and role replies. Fewer than twelve such affine filters leave degree below 21, hence an even number of survivors. Identification needs at least twelve filters on some branch in addition to twelve positive encounters. At equality the role addresses must span all six coordinates, since the leading term otherwise misses one axis variable after changing the linear coefficient basis. This explains the 24 lower bound and its limitation.
 

@@ -10,7 +10,7 @@ D={k:read(k) for k in ('net','activation','native','stars')}
 D.update(laws={n:sorted(r[0] for r in records(n)) for n in (4,6)},
          serve={k:v['serve'] for k,v in read('code/streams').items()},
          ledger={k:v['serve'] for k,v in read('code/ledger').items()},
-         lift=read('lift/result')['examples'],
+         lift=read('mixed/examples'),
          traces=[dict(h=h,q=q,run=[r[1:] for r in tr]) for h,q,tr in read('game/traces')])
 for k,d in D['net'].items():
     d['init']=initial(d)

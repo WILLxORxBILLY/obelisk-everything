@@ -45,4 +45,5 @@ python3 -B verify_net.py
 python3 -B physical.py
 python3 -B activation.py
 python3 -B stars.py
+bash mixed/verify.sh
 python3 -B render.py
