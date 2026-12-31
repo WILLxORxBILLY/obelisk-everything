@@ -187,7 +187,7 @@ reg_p2 = braid(reg_id, [0, 1, 1, 0, 1, 1])
 
 **The turn is classified, its firing is not** (`3-studies/exchange-and-witnesses/admissible-operations/README.md`; `DRIVE:MULTICUT` §4). Require no new witness outside span(q,x) and preservation of positive comparisons. Then "For each q there is exactly one bit e(q) such that" "F_q(x) = x + e(q) B(x,q) q." The bit e(q) is free: "the idle rule remains admissible without motion" (`DRIVE:MULTICUT` §4). Plain words: the algebra fixes what a turn is; it does not make it happen.
 
-**6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1 (answered Dec 31, chain step 216, Maldacena session, `checks/PaidStep.lean`: R1 is the turn F18, done by the input itself; that it is done stays supplied). The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
+**6. Open.** That bare comparison forces the signed lift (binary × sign); `pt-start` found no proof. Deriving R1 (answered Dec 31, chain step 216, Maldacena session, `checks/PaidStep.lean`: R1 is the turn F18, done by the input itself; that it is done stays supplied. Products also come from comparing two things that both carry the input, with no turn by it: chain step 220, `checks/ManyProducts.lean`, so acts and the register's count of products are within no bound of each other). The register's Pauli reading is marked "not yet source-checked" (`SPEC/F8/text.md:27`); my check confirms it.
 
 ---
 
