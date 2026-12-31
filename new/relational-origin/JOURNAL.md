@@ -182,3 +182,7 @@ The first extension search missed the newly added start in its old-item bank. I 
 ## 29–30 · Optional turns, completion and access
 
 The optimal fresh alphabet uses the opposite quadratic sign from 07. Rank four has ten maximizing alphabets and the recipient-only mark has six possible ordered makers. The one-turn readout and Observer 29's distinct initialized-output contract both passed native controls. On the new peer's nondegenerate prior, the rank-four complete start needs one more call if all evidence is to meet at one descendant. [Heads](heads-38.tsv) pin that comparison. The Lean receipt and cancellation modules passed with 4.15.0.
+
+## 27–30 · Verified replay
+
+The full replay with Lean 4.15.0, six native suites and the offline explorer exited zero. I checked all six original files against the Git blobs at 455a8bb6 and the later framework branch. Both sets agree. The explorer cross-checks every initial rank-four alphabet and every later menu on a maximal preparation. [Handoff and precise scopes](SILENCE.md).

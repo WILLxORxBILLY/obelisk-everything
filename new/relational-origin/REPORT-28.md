@@ -2,7 +2,7 @@
 
 [Lincoln bridge](REPORT-27.md) · [Lean](silence/Bank.lean) · [Construction and exhaustive inverse](silence/bank.py) · [Native production](silence/Spine.obl) · [Native inverse](silence/Blind.obl)
 
-**Every connected start on $n$ named items admits one descendant whose construction determines the entire initial comparison table in exactly $\binom n2$ positive productions.** The decoder needs neither the order of production nor the actual parent links. It needs a specific kind of accessible exterior. The theorem gives an exact test of when that exterior suffices, including incomplete cases. It does not require or imply that any enabled call ever occurs.
+**Every connected start on $n$ named items admits one descendant whose construction determines the entire initial comparison table in exactly $\binom n2$ positive productions.** Here the count measures full linear rank over unrestricted hollow tables. With F2 already assumed on just two starts, its only pair is known positive before any call. The decoder needs neither the order of production nor the actual parent links. It needs a specific kind of accessible exterior. The theorem gives an exact test of when that exterior suffices, including incomplete cases. It does not require or imply that any enabled call ever occurs.
 
 ## 1 · The interface
 
