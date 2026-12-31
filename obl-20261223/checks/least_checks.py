@@ -84,3 +84,24 @@ def tsb(f2):
     return good
 print('third_side_bits: standard swapping meets its form exactly:',tsb({(x,y):int(x==y) for x in B for y in B}),
       '| negative control, with a partial B-C link the standard c and W do not fit:',not tsb({(x,y):(3 if x==0 else 1)*int(x==y) for x in B for y in B}))
+# third_side_any: a start with no full link factor. A and B share a three-way state of equal weights (A: a in 0..2; B: b1 in
+# 0..2), B's second part b2 and C share a full link. B's maps: pick a pair S_k of B's three cases (k = 0..2), then read
+# (pair case, b2) in the four-charge basis: twelve messages, kappa = 2. Each branch, before C's fix-up: one leftover piece,
+# P_j(a) = [a = s_j] (A's end of the new link is the pair S_k, so it moves with the branch), Q_j(c) = bell_m(j, c), weight 1/2.
+pairs=[(0,1),(1,2),(0,2)]; T3=(0,1,2)
+def beta(k,m,b1,b2): S_=pairs[k]; return bv(m,(S_.index(b1),b2)) if b1 in S_ else 0
+Bc3=[(b1,b2) for b1 in T3 for b2 in B]
+Km=[(k,m) for k in range(3) for m in range(4)]
+Kmap=lambda km,b,b2_:Fr(beta(*km,*b)*beta(*km,*b2_),2)
+okA,kap3=keeps([lambda x,y,km=km:Kmap(km,x,y) for km in Km],Bc3)
+okc=True
+for km in Km:
+    k,m=km
+    G={(b,a,cc):sum(Kmap(km,b,b_)*int(b_[0]==a)*int(b_[1]==cc) for b_ in Bc3) for b in Bc3 for a in T3 for cc in B}
+    cvec={b:Fr(beta(k,m,*b),2) for b in Bc3}
+    P_={j:{a:int(a==pairs[k][j]) for a in T3} for j in B}; Q_={j:{cc:bv(m,(j,cc)) for cc in B} for j in B}
+    okc&=all(G[(b,a,cc)]==cvec[b]*sum(P_[j][a]*Q_[j][cc] for j in B) for b in Bc3 for a in T3 for cc in B)
+    okc&=all(sum(P_[j][a]*P_[j2][a] for a in T3)==int(j==j2) and sum(Q_[j][cc]*Q_[j2][cc] for cc in B)==int(j==j2) for j in B for j2 in B)
+    okc&=sum(v*v for v in cvec.values())==Fr(1,2)
+print('third_side_any: from a three-way A-B state with no full link factor, twelve messages make a full A-C link in its form:',
+      okA and kap3==2 and okc)

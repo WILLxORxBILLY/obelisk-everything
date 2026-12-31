@@ -14,8 +14,11 @@ a fixed multiple of the weight. One round, one way, no errors.
   on its end of the A–B link first, which on a full link is the same as putting it on A's end, so any protocol that makes a
   full A–C link leaves side 2 holding one of four charges at right angles. (Its form: in every branch, before side 2's fix-up,
   A's end of the joined A–B link is fully linked into side 2; C's end and any leftover are anywhere in side 2. This is needed:
-  the rest of the start may already hold an A–C link, and then no message is needed. A start whose A–B side holds only links
-  that are not full is not covered.)
+  the rest of the start may already hold an A–C link, and then no message is needed.) third_side_any: the same from any links,
+  partial or not, when A and C share nothing at the start: read from B, side 2's start fills a product of rank(A part) ×
+  rank(C part); summed over the messages B's steps change nothing side 2 can read (ns_any); and a branch holding a full A–C
+  link, A's end anywhere in A and C's anywhere in C, fills at most a quarter of that product (support_count, count_orth,
+  trace_count, with marg_form, diag_form, parseval_w). Fix-ups are by A and by C, each on its own side.
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
@@ -777,6 +780,484 @@ theorem third_side_bits {ρ σ κ' : Type} [DecidableEq κ'] (rL : List ρ) (sL 
     rw [S_congr [false, true] _ (fun a' => S ks (fun k => c m k b * (W m k a' s * bell x (a', a)))) (fun a' _ => by
       rw [← S_mul]; apply S_congr; intro k _; grind), S_comm]
     apply S_congr; intro k _; rw [S_mul]
+/-! A link to a third side from any links: the count by room. -/
+/-- The inner product of two tables on a list -/
+def ip {δ : Type} (L : List δ) (x y : δ → F) : F := S L (fun d => x d * y d)
+/-- **Parseval, with weights** (parseval_w): for tables c k every two at right angles, of sizes nu k, the size of a sum is the
+sum of the sizes -/
+theorem parseval_w {δ κ' : Type} [DecidableEq κ'] (L : List δ) (ks : List κ') (hks : ks.Nodup) (c : κ' → δ → F) (nu : κ' → F)
+    (hc : ∀ k k', k ∈ ks → k' ∈ ks → S L (fun d => c k d * c k' d) = if k = k' then nu k else 0) (al : κ' → F) :
+    S L (fun d => S ks (fun k => al k * c k d) * S ks (fun k => al k * c k d)) = S ks (fun k => nu k * (al k * al k)) := by
+  rw [S_congr L _ (fun d => S ks (fun k => S ks (fun k' => al k * al k' * (c k d * c k' d)))) (fun d _ => by
+    rw [S_prod]; apply S_congr; intro k _; apply S_congr; intro k' _; grind)]
+  rw [S_comm]; apply S_congr; intro k hk
+  rw [S_comm]
+  rw [S_congr ks _ (fun k' => al k * al k' * (if k = k' then nu k else 0)) (fun k' hk' => by rw [S_mul, hc k k' hk hk'])]
+  rw [S_only ks hks _ k hk (fun k' _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp; grind
+/-- **The trace count** (trace_count). A branch's tables, with weights nu k ≥ 0 and readings o k p against test tables p,
+never take more than the start in any direction made of the test tables (where the start has sizes s p > 0). Then the
+readings, each divided by the start's size, add up to at most the number of the branch's tables -/
+theorem trace_count {ρ' κ' : Type} (Ps : List ρ') (s : ρ' → F) (hs : ∀ p, p ∈ Ps → 0 < s p)
+    (ks : List κ') (nu : κ' → F) (hnu : ∀ k, k ∈ ks → 0 ≤ nu k) (o : κ' → ρ' → F)
+    (hle : ∀ z : ρ' → F, S ks (fun k => nu k * (S Ps (fun p => z p * o k p) * S Ps (fun p => z p * o k p))) ≤
+      S Ps (fun p => s p * (z p * z p))) :
+    S ks (fun k => nu k * S Ps (fun p => o k p * o k p * (s p)⁻¹)) ≤ S ks (fun _ => 1) := by
+  have sne : ∀ p, p ∈ Ps → s p ≠ 0 := fun p hp e => by have := hs p hp; rw [e] at this; exact Std.lt_irrefl this
+  have i0 : ∀ p, p ∈ Ps → 0 ≤ (s p)⁻¹ := by
+    intro p hp
+    have m : s p * (s p)⁻¹ = 1 := Field.mul_inv_cancel (sne p hp)
+    rcases Std.le_total (a := (s p)⁻¹) (b := 0) with c | c
+    · have := OrderedRing.mul_le_mul_of_nonneg_left c (Std.le_of_lt (hs p hp)); have := OrderedRing.zero_lt_one (R := F); grind
+    · exact c
+  apply S_le; intro k hk
+  let g := S Ps (fun p => o k p * o k p * (s p)⁻¹)
+  let z : ρ' → F := fun p => o k p * (s p)⁻¹
+  have lin : S Ps (fun p => z p * o k p) = g := by apply S_congr; intro p _; simp only [z]; grind
+  have rhs : S Ps (fun p => s p * (z p * z p)) = g := by
+    apply S_congr; intro p hp; simp only [z]; have := sne p hp; grind
+  have h := hle z; rw [rhs] at h
+  have g0 : 0 ≤ g := S_nonneg _ _ (fun p hp => OrderedRing.mul_nonneg (sq_nn _) (i0 p hp))
+  have one : nu k * (g * g) ≤ g := by
+    have := S_term ks (fun k => nu k * (S Ps (fun p => z p * o k p) * S Ps (fun p => z p * o k p)))
+      (fun k hk => OrderedRing.mul_nonneg (hnu k hk) (sq_nn _)) k hk
+    simp only [lin] at this; exact Std.le_trans this h
+  show nu k * g ≤ 1
+  by_cases gz : g = 0
+  · rw [gz]; have := OrderedRing.zero_lt_one (R := F); grind
+  · have gp : 0 < g := Std.lt_of_le_of_ne g0 (Ne.symm gz)
+    apply cancel_pos _ _ g gp; grind
+/-- **The support count** (support_count). If tables P p, every two at right angles and of size 1, with weights dd p > 0,
+never take more than a fixed multiple of a start whose tables are e i (every two at right angles, size 1), then there are no
+more of the P than of the e -/
+theorem support_count {δ ι1 ρ' : Type} [DecidableEq ι1] [DecidableEq ρ'] (L : List δ) (is1 : List ι1) (his : is1.Nodup)
+    (e : ι1 → δ → F) (he : ∀ i i', i ∈ is1 → i' ∈ is1 → S L (fun d => e i d * e i' d) = if i = i' then 1 else 0)
+    (lam : ι1 → F) (Js : List ρ') (hJs : Js.Nodup) (P : ρ' → δ → F)
+    (hP : ∀ p p', p ∈ Js → p' ∈ Js → S L (fun d => P p d * P p' d) = if p = p' then 1 else 0)
+    (dd : ρ' → F) (hdd : ∀ p, p ∈ Js → 0 < dd p) (Cc : F)
+    (hle : ∀ v : δ → F, S Js (fun p => dd p * (ip L (P p) v * ip L (P p) v)) ≤ Cc * S is1 (fun i => lam i * lam i * (ip L (e i) v * ip L (e i) v))) :
+    S Js (fun _ => (1 : F)) ≤ S is1 (fun _ => (1 : F)) := by
+  have sub : ∀ (g h : δ → F), S L (fun d => g d - h d) = S L g - S L h := by
+    intro g h; have := S_add L g (fun d => - h d); have m := S_mul L (-1) h
+    rw [S_congr L _ (fun d => g d + - h d) (fun d _ => by grind), this, S_congr L (fun d => - h d) (fun d => -1 * h d) (fun d _ => by grind), m]; grind
+  have inspan : ∀ p, p ∈ Js → S is1 (fun i => ip L (e i) (P p) * ip L (e i) (P p)) = 1 := by
+    intro p hp
+    let co : ι1 → F := fun i => ip L (e i) (P p)
+    let r : δ → F := fun d => P p d - S is1 (fun i => co i * e i d)
+    have er : ∀ i, i ∈ is1 → ip L (e i) r = 0 := by
+      intro i hi
+      have : ip L (e i) r = S L (fun d => e i d * P p d - S is1 (fun i' => co i' * (e i d * e i' d))) := by
+        unfold ip; apply S_congr; intro d _
+        have : S is1 (fun i' => co i' * (e i d * e i' d)) = e i d * S is1 (fun i' => co i' * e i' d) := by
+          rw [← S_mul]; apply S_congr; intro i' _; grind
+        rw [this]; simp only [r]; grind
+      rw [this, sub, S_comm, S_congr is1 _ (fun i' => co i' * (if i = i' then 1 else 0)) (fun i' hi' => by rw [S_mul, he i i' hi hi'])]
+      rw [S_only is1 his _ i hi (fun i' _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp only [co, ip, ite_true]; grind
+    have h := hle r
+    rw [S_congr is1 _ (fun _ => 0) (fun i hi => by rw [er i hi]; grind), S_zero] at h
+    have hz : S Js (fun p => dd p * (ip L (P p) r * ip L (P p) r)) = 0 := by
+      have := S_nonneg Js (fun p => dd p * (ip L (P p) r * ip L (P p) r)) (fun p hp => OrderedRing.mul_nonneg (Std.le_of_lt (hdd p hp)) (sq_nn _))
+      grind
+    have t := S_term Js (fun p => dd p * (ip L (P p) r * ip L (P p) r)) (fun p hp => OrderedRing.mul_nonneg (Std.le_of_lt (hdd p hp)) (sq_nn _)) p hp
+    rw [hz] at t
+    have pr0 : ip L (P p) r * ip L (P p) r = 0 := by
+      have := hdd p hp
+      have nn := sq_nn (ip L (P p) r)
+      rcases Std.le_total (a := ip L (P p) r * ip L (P p) r) (b := 0) with c | c
+      · exact Std.le_antisymm c nn
+      · have := OrderedRing.mul_le_mul_of_nonneg_left c (Std.le_of_lt (hdd p hp))
+        have m : dd p * (ip L (P p) r * ip L (P p) r) = 0 := Std.le_antisymm t (OrderedRing.mul_nonneg (Std.le_of_lt (hdd p hp)) nn)
+        rcases Std.le_total (a := ip L (P p) r * ip L (P p) r) (b := 0) with d | d
+        · exact Std.le_antisymm d nn
+        · by_cases q : ip L (P p) r * ip L (P p) r = 0
+          · exact q
+          · have qp : 0 < ip L (P p) r * ip L (P p) r := Std.lt_of_le_of_ne d (Ne.symm q)
+            have := OrderedRing.mul_pos (hdd p hp) qp; grind
+    have pr : ip L (P p) r = 0 := by
+      rcases Std.le_total (a := ip L (P p) r) (b := 0) with c | c <;>
+      · by_cases q : ip L (P p) r = 0
+        · exact q
+        · have := sq_pos _ q; grind
+    have : ip L (P p) r = 1 - S is1 (fun i => co i * co i) := by
+      have : ip L (P p) r = S L (fun d => P p d * P p d - S is1 (fun i => co i * (e i d * P p d))) := by
+        unfold ip; apply S_congr; intro d _
+        have : S is1 (fun i => co i * (e i d * P p d)) = P p d * S is1 (fun i => co i * e i d) := by
+          rw [← S_mul]; apply S_congr; intro i _; grind
+        rw [this]; simp only [r]; grind
+      rw [this, sub, hP p p hp hp, S_comm]; simp only [ite_true]; congr 1
+      apply S_congr; intro i _; rw [S_mul]; simp only [co, ip]
+    simp only [co] at this
+    grind
+  rw [S_congr Js _ (fun p => S is1 (fun i => ip L (e i) (P p) * ip L (e i) (P p))) (fun p hp => (inspan p hp).symm), S_comm]
+  apply S_le; intro i hi
+  have b := bessel L Js hJs P 1 OrderedRing.zero_lt_one hP (e i)
+  rw [he i i hi hi] at b; simp only [ite_true] at b
+  have : S Js (fun p => ip L (e i) (P p) * ip L (e i) (P p)) = S Js (fun p => S L (fun d => P p d * e i d) * S L (fun d => P p d * e i d)) := by
+    apply S_congr; intro p _; simp only [ip]
+    rw [S_congr L (fun d => e i d * P p d) (fun d => P p d * e i d) (fun d _ => by grind)]
+  rw [this]; grind
+/-- A reading of tables that adds up: the reading of a sum is the sum of the readings -/
+def Additive {δ : Type} (Λ : (δ → F) → F) : Prop :=
+  ∀ (ι : Type) (l : List ι) (t : ι → F) (X : ι → δ → F), Λ (fun x => S l (fun i => t i * X i x)) = S l (fun i => t i * Λ (X i))
+/-- A weighted sum of values at points is a reading that adds up -/
+theorem additive_eval {δ ε : Type} (L : List ε) (W : ε → F) (π : ε → δ) : Additive (fun x : δ → F => S L (fun d => W d * x (π d))) := by
+  intro ι l t X
+  show S L (fun d => W d * S l (fun i => t i * X i (π d))) = S l (fun i => t i * S L (fun d => W d * X i (π d)))
+  rw [S_congr L _ (fun d => S l (fun i => t i * (W d * X i (π d)))) (fun d _ => by rw [← S_mul]; apply S_congr; intro i _; grind), S_comm]
+  apply S_congr; intro i _; rw [S_mul]
+/-- **No signalling, for any reading** (ns_any): summed over the messages, side 1's steps change no reading side 2 can make -/
+theorem ns_any {β' δ : Type} (bL : List β') (ms : List μ) (K : μ → β' → β' → F) (κ : F)
+    (hA : ∀ g : β' → F, S ms (fun m => S bL (fun b => S bL (fun b' => K m b b' * g b') * S bL (fun b' => K m b b' * g b'))) =
+      κ * S bL (fun b => g b * g b))
+    (f : β' → δ → F) (G : μ → β' → δ → F) (carry : ∀ m, m ∈ ms → ∀ b x, S bL (fun b' => K m b b' * f b' x) = G m b x)
+    (Λ : (δ → F) → F) (hΛ : Additive Λ) :
+    S ms (fun m => S bL (fun b => Λ (G m b) * Λ (G m b))) = κ * S bL (fun b => Λ (f b) * Λ (f b)) := by
+  rw [← hA (fun b => Λ (f b))]
+  apply S_congr; intro m hm; apply S_congr; intro b _
+  have : G m b = fun x => S bL (fun b' => K m b b' * f b' x) := funext (fun x => (carry m hm b x).symm)
+  rw [this, hΛ]
+/-- An orthonormal family on a list without repeats has no more members than the list -/
+theorem count_orth {δ κ' : Type} [DecidableEq δ] [DecidableEq κ'] (L : List δ) (hL : L.Nodup) (ks : List κ') (hks : ks.Nodup)
+    (xi : κ' → δ → F) (hxi : ∀ k k', k ∈ ks → k' ∈ ks → S L (fun d => xi k d * xi k' d) = if k = k' then 1 else 0) :
+    S ks (fun _ => (1 : F)) ≤ S L (fun _ => (1 : F)) := by
+  rw [S_congr ks _ (fun k => S L (fun d => xi k d * xi k d)) (fun k hk => by rw [hxi k k hk hk]; simp), S_comm]
+  apply S_le; intro d hd
+  have b := bessel L ks hks xi 1 OrderedRing.zero_lt_one hxi (fun d' => if d' = d then 1 else 0)
+  have pick : ∀ k, S L (fun d' => xi k d' * (if d' = d then 1 else 0)) = xi k d := by
+    intro k; rw [S_only L hL _ d hd (fun d' _ hne => by rw [if_neg hne]; grind)]; simp; grind
+  have one : S L (fun d' => (if d' = d then (1 : F) else 0) * (if d' = d then 1 else 0)) = 1 := by
+    rw [S_only L hL _ d hd (fun d' _ hne => by rw [if_neg hne]; grind)]; simp; grind
+  simp only [pick, one] at b; grind
+theorem S_one_pairs {ι κ : Type} (l1 : List ι) (l2 : List κ) : S (prodL l1 l2) (fun _ => (1 : F)) = S l1 (fun _ => (1 : F)) * S l2 (fun _ => (1 : F)) := by
+  simp only [prodL]; rw [S_pairs, S_prod]; apply S_congr; intro _ _; apply S_congr; intro _ _; grind
+/-- **The marginal of a full link times anything** (marg_form): reading the side-1-of-the-link part with a table v, the size on
+the other part is the sum, over the other part's frame, of the squared readings -/
+theorem marg_form {αX γY LX LY : Type} [DecidableEq LY] (aL : List αX) (cL : List γY) (ls : List LX) (ls' : List LY) (hls' : ls'.Nodup)
+    (P : Bool × LX → αX → F) (Q : Bool × LY → γY → F)
+    (hQ : ∀ p p', p ∈ prodL [false, true] ls' → p' ∈ prodL [false, true] ls' → S cL (fun c => Q p c * Q p' c) = if p = p' then 1 else 0)
+    (xi : LX × LY → F) (v : αX → F) :
+    S cL (fun c => S aL (fun a => v a * S [false, true] (fun j => S ls (fun l => S ls' (fun l' => xi (l, l') * P (j, l) a * Q (j, l') c)))) *
+      S aL (fun a => v a * S [false, true] (fun j => S ls (fun l => S ls' (fun l' => xi (l, l') * P (j, l) a * Q (j, l') c))))) =
+    S (prodL [false, true] ls') (fun p => S ls (fun l => xi (l, p.2) * ip aL (P (p.1, l)) v) * S ls (fun l => xi (l, p.2) * ip aL (P (p.1, l)) v)) := by
+  have hnd : (prodL [false, true] ls').Nodup := pairs_nodup [false, true] ls' (by decide) hls'
+  have e : ∀ c, S aL (fun a => v a * S [false, true] (fun j => S ls (fun l => S ls' (fun l' => xi (l, l') * P (j, l) a * Q (j, l') c)))) =
+      S (prodL [false, true] ls') (fun p => S ls (fun l => xi (l, p.2) * ip aL (P (p.1, l)) v) * Q p c) := by
+    intro c; simp only [prodL]; rw [S_pairs]
+    rw [S_congr aL _ (fun a => S [false, true] (fun j => S ls (fun l => S ls' (fun l' => v a * (xi (l, l') * P (j, l) a * Q (j, l') c))))) (fun a _ => by
+      rw [← S_mul]; apply S_congr; intro j _; rw [← S_mul]; apply S_congr; intro l _; rw [← S_mul])]
+    rw [S_comm]; apply S_congr; intro j _
+    rw [S_comm, S_congr ls _ (fun l => S ls' (fun l' => S aL (fun a => v a * (xi (l, l') * P (j, l) a * Q (j, l') c)))) (fun l _ => S_comm _ _ _)]
+    rw [S_comm]; apply S_congr; intro l' _
+    rw [S_mul_r_aux]; apply S_congr; intro l _
+    have : S aL (fun a => v a * (xi (l, l') * P (j, l) a * Q (j, l') c)) = S aL (fun a => (xi (l, l') * Q (j, l') c) * (P (j, l) a * v a)) :=
+      S_congr aL _ _ (fun a _ => by grind)
+    rw [this, S_mul]; simp only [ip]; grind
+  rw [S_congr cL _ _ (fun c _ => by rw [e c])]
+  exact parseval_w cL (prodL [false, true] ls') hnd Q (fun _ => 1) hQ _ |>.trans (by apply S_congr; intro p _; grind)
+/-- **The weights of the other part** (diag_form): with the leftover's weights on one part's frame every two apart (dA), the
+readings of the marginal add up to dA times the squared readings -/
+theorem diag_form {κ' LX LY : Type} [DecidableEq LX] (ks : List κ') (ls : List LX) (hls : ls.Nodup) (ls' : List LY)
+    (nu : κ' → F) (xi : κ' → LX × LY → F) (dA : LX → F)
+    (hDA : ∀ l l1, l ∈ ls → l1 ∈ ls → S ks (fun k => nu k * S ls' (fun l' => xi k (l, l') * xi k (l1, l'))) = if l = l1 then dA l else 0)
+    (pv : Bool × LX → F) :
+    S ks (fun k => nu k * S (prodL [false, true] ls') (fun p => S ls (fun l => xi k (l, p.2) * pv (p.1, l)) * S ls (fun l => xi k (l, p.2) * pv (p.1, l)))) =
+    S (prodL [false, true] ls) (fun p => dA p.2 * (pv p * pv p)) := by
+  simp only [prodL]; rw [S_pairs]
+  -- expand each square, push nu k inside
+  rw [S_congr ks _ (fun k => S [false, true] (fun j => S ls' (fun l' => S ls (fun l => S ls (fun l1 =>
+      nu k * (xi k (l, l') * xi k (l1, l')) * (pv (j, l) * pv (j, l1))))))) (fun k _ => by
+    rw [S_pairs, ← S_mul]; apply S_congr; intro j _; rw [← S_mul]; apply S_congr; intro l' _
+    rw [S_prod, ← S_mul]; apply S_congr; intro l _; rw [← S_mul]; apply S_congr; intro l1 _; grind)]
+  rw [S_comm]; apply S_congr; intro j _
+  -- bring the two sums over ls outside
+  rw [S_congr ks _ (fun k => S ls (fun l => S ls (fun l1 => S ls' (fun l' => nu k * (xi k (l, l') * xi k (l1, l')) * (pv (j, l) * pv (j, l1)))))) (fun k _ => by
+    rw [S_comm]; apply S_congr; intro l _; rw [S_comm])]
+  rw [S_comm]; apply S_congr; intro l hl; rw [S_comm]
+  rw [S_congr ls _ (fun l1 => (pv (j, l) * pv (j, l1)) * (if l = l1 then dA l else 0)) (fun l1 hl1 => by
+    rw [← hDA l l1 hl hl1, ← S_mul]; apply S_congr; intro k _
+    rw [← S_mul_r_aux, S_mul]; grind)]
+  rw [S_only ls hls _ l hl (fun l1 _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp; grind
+theorem mem_prodL {ι κ : Type} (l1 : List ι) (l2 : List κ) (p : ι × κ) : p ∈ prodL l1 l2 ↔ p.1 ∈ l1 ∧ p.2 ∈ l2 := by
+  obtain ⟨a, b⟩ := p; simp [prodL, List.mem_flatMap, List.mem_map]
+theorem prod_orth {ι κ β1 β2 : Type} [DecidableEq ι] [DecidableEq κ] (b1L : List β1) (b2L : List β2) (is1 : List ι) (is2 : List κ)
+    (u : ι → β1 → F) (hu : ∀ i i', i ∈ is1 → i' ∈ is1 → S b1L (fun b => u i b * u i' b) = if i = i' then 1 else 0)
+    (v : κ → β2 → F) (hv : ∀ i i', i ∈ is2 → i' ∈ is2 → S b2L (fun b => v i b * v i' b) = if i = i' then 1 else 0) :
+    ∀ p p', p ∈ prodL is1 is2 → p' ∈ prodL is1 is2 →
+      S (prodL b1L b2L) (fun b => (u p.1 b.1 * v p.2 b.2) * (u p'.1 b.1 * v p'.2 b.2)) = if p = p' then 1 else 0 := by
+  intro p p' hp hp'
+  rw [mem_prodL] at hp hp'
+  simp only [prodL]; rw [S_pairs]
+  rw [S_congr b1L _ (fun b1 => (u p.1 b1 * u p'.1 b1) * S b2L (fun b2 => v p.2 b2 * v p'.2 b2)) (fun b1 _ => by
+    rw [← S_mul]; apply S_congr; intro b2 _; grind)]
+  rw [← S_mul_r_aux, hu _ _ hp.1 hp'.1, hv _ _ hp.2 hp'.2]
+  obtain ⟨a, b⟩ := p; obtain ⟨a', b'⟩ := p'
+  by_cases h1 : a = a' <;> by_cases h2 : b = b' <;> simp [h1, h2] <;> grind
+/-- **A link to a third side needs two message bits, from any links** (third_side_any). Side 1 is B, with two parts; side 2
+is A and C together. The start: any state between A and B's first part (in Schmidt form, amounts la), times any state between
+B's second part and C (amounts mu); so A and C share nothing at the start, and the A–B and B–C links may be partial. B does
+any steps, one map per message, that together keep the weight. The protocol makes a full A–C link: every branch, before the
+fix-ups of A and C (each on its own side), is a full link between some two cases of A and some two cases of C (frames P on
+A, Q on C), times any leftover shared by B and the rest of A and C (weights nu k, tables xi k, marginal weights dA, dC > 0 on
+the frames). Then there are at least four messages. The reason is room: read from B, side 2's start fills a product of
+rank(A part) × rank(C part); summed over messages B's steps change nothing side 2 can read; and each branch, holding a full
+link, fills at most a quarter of that product -/
+theorem third_side_any {αA γC β1 β2 ι1 ι2 LA LC κ' : Type} [DecidableEq ι1] [DecidableEq ι2] [DecidableEq LA] [DecidableEq LC]
+    [DecidableEq κ'] (aL : List αA) (cL : List γC) (b1L : List β1) (b2L : List β2) (ms : List μ)
+    (is1 : List ι1) (h1 : is1.Nodup) (n1 : is1 ≠ []) (e : ι1 → αA → F)
+    (he : ∀ i i', i ∈ is1 → i' ∈ is1 → S aL (fun a => e i a * e i' a) = if i = i' then 1 else 0)
+    (u : ι1 → β1 → F) (hu : ∀ i i', i ∈ is1 → i' ∈ is1 → S b1L (fun b => u i b * u i' b) = if i = i' then 1 else 0)
+    (la : ι1 → F) (hla : ∀ i, i ∈ is1 → la i ≠ 0)
+    (is2 : List ι2) (h2 : is2.Nodup) (n2 : is2 ≠ []) (fC : ι2 → γC → F)
+    (hf : ∀ i i', i ∈ is2 → i' ∈ is2 → S cL (fun c => fC i c * fC i' c) = if i = i' then 1 else 0)
+    (v : ι2 → β2 → F) (hv : ∀ i i', i ∈ is2 → i' ∈ is2 → S b2L (fun b => v i b * v i' b) = if i = i' then 1 else 0)
+    (mu : ι2 → F) (hmu : ∀ i, i ∈ is2 → mu i ≠ 0)
+    (K : μ → β1 × β2 → β1 × β2 → F) (κ : F) (hκ : 0 < κ)
+    (hA : ∀ g : β1 × β2 → F, S ms (fun m => S (prodL b1L b2L) (fun b => S (prodL b1L b2L) (fun b' => K m b b' * g b') *
+      S (prodL b1L b2L) (fun b' => K m b b' * g b'))) = κ * S (prodL b1L b2L) (fun b => g b * g b))
+    (ks : μ → List κ') (hks : ∀ m, (ks m).Nodup) (ls : μ → List LA) (hls : ∀ m, (ls m).Nodup)
+    (ls' : μ → List LC) (hls' : ∀ m, (ls' m).Nodup)
+    (P : μ → Bool × LA → αA → F) (hP : ∀ m p p', p ∈ prodL [false, true] (ls m) → p' ∈ prodL [false, true] (ls m) →
+      S aL (fun a => P m p a * P m p' a) = if p = p' then 1 else 0)
+    (Q : μ → Bool × LC → γC → F) (hQ : ∀ m p p', p ∈ prodL [false, true] (ls' m) → p' ∈ prodL [false, true] (ls' m) →
+      S cL (fun c => Q m p c * Q m p' c) = if p = p' then 1 else 0)
+    (c : μ → κ' → β1 × β2 → F) (nu : μ → κ' → F)
+    (hc : ∀ m k k', k ∈ ks m → k' ∈ ks m → S (prodL b1L b2L) (fun b => c m k b * c m k' b) = if k = k' then nu m k else 0)
+    (xi : μ → κ' → LA × LC → F)
+    (hxi : ∀ m k k', k ∈ ks m → k' ∈ ks m → S (prodL (ls m) (ls' m)) (fun x => xi m k x * xi m k' x) = if k = k' then 1 else 0)
+    (dA : μ → LA → F) (hdA : ∀ m l, l ∈ ls m → 0 < dA m l)
+    (hDA : ∀ m l l1, l ∈ ls m → l1 ∈ ls m →
+      S (ks m) (fun k => nu m k * S (ls' m) (fun l' => xi m k (l, l') * xi m k (l1, l'))) = if l = l1 then dA m l else 0)
+    (dC : μ → LC → F) (hdC : ∀ m l', l' ∈ ls' m → 0 < dC m l')
+    (hDC : ∀ m l' l1', l' ∈ ls' m → l1' ∈ ls' m →
+      S (ks m) (fun k => nu m k * S (ls m) (fun l => xi m k (l, l') * xi m k (l, l1'))) = if l' = l1' then dC m l' else 0)
+    (carry : ∀ m, m ∈ ms → ∀ (b : β1 × β2) (x : αA × γC), S (prodL b1L b2L) (fun b' => K m b b' *
+      (S is1 (fun i => la i * u i b'.1 * e i x.1) * S is2 (fun i => mu i * v i b'.2 * fC i x.2))) =
+      S (ks m) (fun k => c m k b * S [false, true] (fun j => S (ls m) (fun l => S (ls' m) (fun l' =>
+        xi m k (l, l') * P m (j, l) x.1 * Q m (j, l') x.2))))) :
+    4 ≤ ms.length := by
+  -- names
+  let bL := prodL b1L b2L
+  let xL := prodL aL cL
+  let g : β1 → αA → F := fun b1 a => S is1 (fun i => la i * u i b1 * e i a)
+  let h : β2 → γC → F := fun b2 c' => S is2 (fun i => mu i * v i b2 * fC i c')
+  let f : β1 × β2 → αA × γC → F := fun b x => g b.1 x.1 * h b.2 x.2
+  let w : μ → κ' → αA × γC → F := fun m k x => S [false, true] (fun j => S (ls m) (fun l => S (ls' m) (fun l' =>
+    xi m k (l, l') * P m (j, l) x.1 * Q m (j, l') x.2)))
+  let G : μ → β1 × β2 → αA × γC → F := fun m b x => S (ks m) (fun k => c m k b * w m k x)
+  have nu0 : ∀ m k, k ∈ ks m → 0 ≤ nu m k := by
+    intro m k hk; have := hc m k k hk hk; simp only [ite_true] at this; rw [← this]; exact S_nonneg _ _ (fun b _ => sq_nn (c m k b))
+  -- each branch, read any way that adds up
+  have TF : ∀ Λ : (αA × γC → F) → F, Additive Λ → ∀ m, S bL (fun b => Λ (G m b) * Λ (G m b)) =
+      S (ks m) (fun k => nu m k * (Λ (w m k) * Λ (w m k))) := by
+    intro Λ hΛ m
+    have e1 : ∀ b, Λ (G m b) = S (ks m) (fun k => Λ (w m k) * c m k b) := by
+      intro b; have := hΛ κ' (ks m) (fun k => c m k b) (w m); simp only [G]; rw [this]; apply S_congr; intro k _; grind
+    rw [S_congr bL _ _ (fun b _ => by rw [e1 b])]
+    exact parseval_w bL (ks m) (hks m) (c m) (nu m) (hc m) (fun k => Λ (w m k))
+  have NS : ∀ Λ : (αA × γC → F) → F, Additive Λ →
+      S ms (fun m => S bL (fun b => Λ (G m b) * Λ (G m b))) = κ * S bL (fun b => Λ (f b) * Λ (f b)) :=
+    fun Λ hΛ => ns_any bL ms K κ hA f G (fun m hm b x => carry m hm b x) Λ hΛ
+  have Le2 : ∀ Λ : (αA × γC → F) → F, Additive Λ → ∀ m, m ∈ ms →
+      S (ks m) (fun k => nu m k * (Λ (w m k) * Λ (w m k))) ≤ κ * S bL (fun b => Λ (f b) * Λ (f b)) := by
+    intro Λ hΛ m hm; rw [← TF Λ hΛ m, ← NS Λ hΛ]
+    exact S_term ms (fun m => S bL (fun b => Λ (G m b) * Λ (G m b))) (fun m _ => S_nonneg bL _ (fun b _ => sq_nn (Λ (G m b)))) m hm
+  -- the start, read on the test tables E p = e i ⊗ fC i'
+  let Ps := prodL is1 is2
+  have hPs : Ps.Nodup := pairs_nodup is1 is2 h1 h2
+  let E : ι1 × ι2 → αA × γC → F := fun p x => e p.1 x.1 * fC p.2 x.2
+  let U : ι1 × ι2 → β1 × β2 → F := fun p b => u p.1 b.1 * v p.2 b.2
+  have hU := prod_orth b1L b2L is1 is2 u hu v hv
+  have ge : ∀ i, i ∈ is1 → ∀ b1, S aL (fun a => e i a * g b1 a) = la i * u i b1 := by
+    intro i hi b1; simp only [g]
+    rw [S_congr aL _ (fun a => S is1 (fun k => la k * u k b1 * (e i a * e k a))) (fun a _ => by
+      rw [← S_mul]; apply S_congr; intro k _; grind), S_comm]
+    rw [S_congr is1 _ (fun k => la k * u k b1 * (if i = k then 1 else 0)) (fun k hk => by rw [S_mul, he i k hi hk])]
+    rw [S_only is1 h1 _ i hi (fun k _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp; grind
+  have hfc : ∀ i, i ∈ is2 → ∀ b2, S cL (fun c' => fC i c' * h b2 c') = mu i * v i b2 := by
+    intro i hi b2; simp only [h]
+    rw [S_congr cL _ (fun c' => S is2 (fun k => mu k * v k b2 * (fC i c' * fC k c'))) (fun c' _ => by
+      rw [← S_mul]; apply S_congr; intro k _; grind), S_comm]
+    rw [S_congr is2 _ (fun k => mu k * v k b2 * (if i = k then 1 else 0)) (fun k hk => by rw [S_mul, hf i k hi hk])]
+    rw [S_only is2 h2 _ i hi (fun k _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp; grind
+  have Ef : ∀ p, p ∈ Ps → ∀ b, S xL (fun x => E p x * f b x) = (la p.1 * mu p.2) * U p b := by
+    intro p hp b; rw [mem_prodL] at hp
+    simp only [xL, prodL]; rw [S_pairs]
+    rw [S_congr aL _ (fun a => (e p.1 a * g b.1 a) * S cL (fun c' => fC p.2 c' * h b.2 c')) (fun a _ => by
+      rw [← S_mul]; apply S_congr; intro c' _; simp only [E, f]; grind)]
+    rw [← S_mul_r_aux, ge p.1 hp.1, hfc p.2 hp.2]; simp only [U]; grind
+  -- readings
+  let o : μ → κ' → ι1 × ι2 → F := fun m k p => S xL (fun x => E p x * w m k x)
+  let Lz : (ι1 × ι2 → F) → (αA × γC → F) → F := fun z X => S xL (fun x => S Ps (fun p => z p * E p x) * X x)
+  have Lz_add : ∀ z, Additive (Lz z) := fun z => additive_eval xL (fun x => S Ps (fun p => z p * E p x)) id
+  have Lz_lin : ∀ z X, Lz z X = S Ps (fun p => z p * S xL (fun x => E p x * X x)) := by
+    intro z X; simp only [Lz]
+    rw [S_congr xL _ (fun x => S Ps (fun p => z p * (E p x * X x))) (fun x _ => by rw [S_mul_r_aux]; apply S_congr; intro p _; grind), S_comm]
+    apply S_congr; intro p _; rw [S_mul]
+  have Rz : ∀ z, S bL (fun b => Lz z (f b) * Lz z (f b)) = S Ps (fun p => (la p.1 * mu p.2) * (la p.1 * mu p.2) * (z p * z p)) := by
+    intro z
+    rw [S_congr bL _ (fun b => S Ps (fun p => (z p * (la p.1 * mu p.2)) * U p b) * S Ps (fun p => (z p * (la p.1 * mu p.2)) * U p b)) (fun b _ => by
+      rw [Lz_lin, S_congr Ps _ (fun p => (z p * (la p.1 * mu p.2)) * U p b) (fun p hp => by rw [Ef p hp b]; grind)])]
+    rw [parseval_w bL Ps hPs U (fun _ => 1) hU (fun p => z p * (la p.1 * mu p.2))]
+    apply S_congr; intro p _; grind
+  let s' : ι1 × ι2 → F := fun p => κ * ((la p.1 * mu p.2) * (la p.1 * mu p.2))
+  have hs' : ∀ p, p ∈ Ps → 0 < s' p := by
+    intro p hp; rw [mem_prodL] at hp
+    have : la p.1 * mu p.2 ≠ 0 := by
+      intro z; have a1 := hla _ hp.1; have a2 := hmu _ hp.2
+      have := Field.mul_inv_cancel a1; have := Field.mul_inv_cancel a2; grind
+    exact OrderedRing.mul_pos hκ (sq_pos _ this)
+  -- the trace count in each branch
+  let tr : μ → F := fun m => S (ks m) (fun k => nu m k * S Ps (fun p => o m k p * o m k p * (s' p)⁻¹))
+  have trle : ∀ m, m ∈ ms → tr m ≤ S (ks m) (fun _ => 1) := by
+    intro m hm
+    refine trace_count Ps s' hs' (ks m) (nu m) (nu0 m) (o m) (fun z => ?_)
+    have := Le2 (Lz z) (Lz_add z) m hm
+    rw [Rz z] at this
+    have e2 : ∀ k, Lz z (w m k) = S Ps (fun p => z p * o m k p) := fun k => Lz_lin z (w m k)
+    simp only [e2] at this
+    refine Std.le_trans this (Std.le_of_eq ?_)
+    rw [← S_mul]; apply S_congr; intro p _; simp only [s']; grind
+  -- summed over the messages, the readings give the number of test tables
+  have trsum : S ms tr = S Ps (fun _ => (1 : F)) := by
+    simp only [tr]
+    rw [S_congr ms _ (fun m => S Ps (fun p => (s' p)⁻¹ * S (ks m) (fun k => nu m k * (o m k p * o m k p)))) (fun m _ => by
+      rw [S_congr (ks m) _ (fun k => S Ps (fun p => (s' p)⁻¹ * (nu m k * (o m k p * o m k p)))) (fun k _ => by
+        rw [← S_mul]; apply S_congr; intro p _; grind), S_comm]
+      apply S_congr; intro p _; rw [S_mul])]
+    rw [S_comm]; apply S_congr; intro p hp
+    rw [S_mul]
+    have hLp := additive_eval xL (E p) id
+    have rd : ∀ m, S (ks m) (fun k => nu m k * (o m k p * o m k p)) =
+        S bL (fun b => (fun X : αA × γC → F => S xL (fun d => E p d * X (id d))) (G m b) *
+          (fun X : αA × γC → F => S xL (fun d => E p d * X (id d))) (G m b)) := fun m => (TF _ hLp m).symm
+    rw [S_congr ms _ _ (fun m _ => rd m), NS _ hLp]
+    rw [S_congr bL _ (fun b => ((la p.1 * mu p.2) * (la p.1 * mu p.2)) * (U p b * U p b)) (fun b _ => by
+      show S xL (fun x => E p x * f b x) * S xL (fun x => E p x * f b x) = _
+      rw [Ef p hp b]; grind), S_mul, hU p p hp hp]
+    simp only [ite_true, s']
+    have := hs' p hp; simp only [s'] at this
+    have ne : κ * ((la p.1 * mu p.2) * (la p.1 * mu p.2)) ≠ 0 := fun z => by rw [z] at this; exact Std.lt_irrefl this
+    have := Field.mul_inv_cancel ne; grind
+  -- room on A: the frame of A's end and the rest of A in a branch fit inside the A part of the start
+  have roomA : ∀ m, m ∈ ms → S (prodL [false, true] (ls m)) (fun _ => (1 : F)) ≤ S is1 (fun _ => (1 : F)) := by
+    intro m hm
+    let Hn : F := S b2L (fun b2 => S cL (fun c' => h b2 c' * h b2 c'))
+    refine support_count aL is1 h1 e he la (prodL [false, true] (ls m)) (pairs_nodup _ _ (by decide) (hls m)) (P m) (hP m)
+      (fun p => dA m p.2) (fun p hp => hdA m p.2 ((mem_prodL _ _ p).1 hp).2) (κ * Hn) (fun vv => ?_)
+    let Lc : γC → (αA × γC → F) → F := fun c0 X => S aL (fun a => vv a * X ((fun a => (a, c0)) a))
+    have each := fun c0 => Le2 (Lc c0) (additive_eval aL vv (fun a => (a, c0))) m hm
+    have tot : S cL (fun c0 => S (ks m) (fun k => nu m k * (Lc c0 (w m k) * Lc c0 (w m k)))) ≤
+        S cL (fun c0 => κ * S bL (fun b => Lc c0 (f b) * Lc c0 (f b))) := S_le cL _ _ (fun c0 _ => each c0)
+    have lhs : S cL (fun c0 => S (ks m) (fun k => nu m k * (Lc c0 (w m k) * Lc c0 (w m k)))) =
+        S (prodL [false, true] (ls m)) (fun p => dA m p.2 * (ip aL (P m p) vv * ip aL (P m p) vv)) := by
+      rw [S_comm, S_congr (ks m) _ (fun k => nu m k * S (prodL [false, true] (ls' m)) (fun p =>
+          S (ls m) (fun l => xi m k (l, p.2) * ip aL (P m (p.1, l)) vv) * S (ls m) (fun l => xi m k (l, p.2) * ip aL (P m (p.1, l)) vv))) (fun k _ => by
+        rw [S_mul, ← marg_form aL cL (ls m) (ls' m) (hls' m) (P m) (Q m) (hQ m) (xi m k) vv])]
+      exact diag_form (ks m) (ls m) (hls m) (ls' m) (nu m) (xi m) (dA m) (hDA m) (fun q => ip aL (P m q) vv)
+    have rhs : S cL (fun c0 => κ * S bL (fun b => Lc c0 (f b) * Lc c0 (f b))) =
+        κ * Hn * S is1 (fun i => la i * la i * (ip aL (e i) vv * ip aL (e i) vv)) := by
+      let X : β1 → F := fun b1 => S is1 (fun i => (la i * ip aL (e i) vv) * u i b1)
+      have gx : ∀ b1, S aL (fun a => vv a * g b1 a) = X b1 := by
+        intro b1; simp only [g, X, ip]
+        rw [S_congr aL _ (fun a => S is1 (fun i => la i * u i b1 * (e i a * vv a))) (fun a _ => by
+          rw [← S_mul]; apply S_congr; intro i _; grind), S_comm]
+        apply S_congr; intro i _; rw [S_mul]; grind
+      have lf : ∀ c0 b, Lc c0 (f b) = h b.2 c0 * X b.1 := by
+        intro c0 b; show S aL (fun a => vv a * (g b.1 a * h b.2 c0)) = _
+        rw [← gx, ← S_mul]; apply S_congr; intro a _; grind
+      have px : S b1L (fun b1 => X b1 * X b1) = S is1 (fun i => la i * la i * (ip aL (e i) vv * ip aL (e i) vv)) := by
+        rw [parseval_w b1L is1 h1 u (fun _ => 1) hu (fun i => la i * ip aL (e i) vv)]; apply S_congr; intro i _; grind
+      rw [S_congr cL _ (fun c0 => κ * S b1L (fun b1 => S b2L (fun b2 => (h b2 c0 * h b2 c0) * (X b1 * X b1)))) (fun c0 _ => by
+        simp only [bL, prodL]; rw [S_pairs]; congr 1; apply S_congr; intro b1 _; apply S_congr; intro b2 _; rw [lf]; grind)]
+      rw [S_mul, S_comm, ← px]
+      simp only [Hn]
+      rw [show κ * S b1L (fun b1 => S cL (fun c0 => S b2L (fun b2 => h b2 c0 * h b2 c0 * (X b1 * X b1)))) =
+          κ * (S b1L (fun b1 => X b1 * X b1) * S b2L (fun b2 => S cL (fun c' => h b2 c' * h b2 c'))) by
+        congr 1; rw [S_mul_r_aux]; apply S_congr; intro b1 _
+        generalize X b1 * X b1 = Y
+        rw [S_comm, ← S_mul]; apply S_congr; intro b2 _
+        rw [← S_mul]; apply S_congr; intro c' _; grind]
+      grind
+    rw [lhs] at tot; rw [rhs] at tot; exact tot
+  -- room on C, the same with the sides' parts exchanged
+  have roomC : ∀ m, m ∈ ms → S (prodL [false, true] (ls' m)) (fun _ => (1 : F)) ≤ S is2 (fun _ => (1 : F)) := by
+    intro m hm
+    let Hn' : F := S b1L (fun b1 => S aL (fun a => g b1 a * g b1 a))
+    refine support_count cL is2 h2 fC hf mu (prodL [false, true] (ls' m)) (pairs_nodup _ _ (by decide) (hls' m)) (Q m) (hQ m)
+      (fun p => dC m p.2) (fun p hp => hdC m p.2 ((mem_prodL _ _ p).1 hp).2) (κ * Hn') (fun vv => ?_)
+    let La : αA → (αA × γC → F) → F := fun a0 X => S cL (fun c' => vv c' * X ((fun c' => (a0, c')) c'))
+    have each := fun a0 => Le2 (La a0) (additive_eval cL vv (fun c' => (a0, c'))) m hm
+    have tot : S aL (fun a0 => S (ks m) (fun k => nu m k * (La a0 (w m k) * La a0 (w m k)))) ≤
+        S aL (fun a0 => κ * S bL (fun b => La a0 (f b) * La a0 (f b))) := S_le aL _ _ (fun a0 _ => each a0)
+    have sw : ∀ k a0, La a0 (w m k) = S cL (fun c' => vv c' * S [false, true] (fun j => S (ls' m) (fun l => S (ls m) (fun l' =>
+        (fun x : LC × LA => xi m k (x.2, x.1)) (l, l') * Q m (j, l) c' * P m (j, l') a0)))) := by
+      intro k a0; apply S_congr; intro c' _; congr 1; apply S_congr; intro j _; rw [S_comm]
+      apply S_congr; intro l _; apply S_congr; intro l' _; grind
+    have lhs : S aL (fun a0 => S (ks m) (fun k => nu m k * (La a0 (w m k) * La a0 (w m k)))) =
+        S (prodL [false, true] (ls' m)) (fun p => dC m p.2 * (ip cL (Q m p) vv * ip cL (Q m p) vv)) := by
+      rw [S_comm, S_congr (ks m) _ (fun k => nu m k * S (prodL [false, true] (ls m)) (fun p =>
+          S (ls' m) (fun l => (fun x : LC × LA => xi m k (x.2, x.1)) (l, p.2) * ip cL (Q m (p.1, l)) vv) *
+          S (ls' m) (fun l => (fun x : LC × LA => xi m k (x.2, x.1)) (l, p.2) * ip cL (Q m (p.1, l)) vv))) (fun k _ => by
+        rw [S_mul, ← marg_form cL aL (ls' m) (ls m) (hls m) (Q m) (P m) (hP m) (fun x => xi m k (x.2, x.1)) vv]
+        congr 1; apply S_congr; intro a0 _; rw [sw k a0])]
+      exact diag_form (ks m) (ls' m) (hls' m) (ls m) (nu m) (fun k x => xi m k (x.2, x.1)) (dC m) (hDC m) (fun q => ip cL (Q m q) vv)
+    have rhs : S aL (fun a0 => κ * S bL (fun b => La a0 (f b) * La a0 (f b))) =
+        κ * Hn' * S is2 (fun i => mu i * mu i * (ip cL (fC i) vv * ip cL (fC i) vv)) := by
+      let Y : β2 → F := fun b2 => S is2 (fun i => (mu i * ip cL (fC i) vv) * v i b2)
+      have hy : ∀ b2, S cL (fun c' => vv c' * h b2 c') = Y b2 := by
+        intro b2; simp only [h, Y, ip]
+        rw [S_congr cL _ (fun c' => S is2 (fun i => mu i * v i b2 * (fC i c' * vv c'))) (fun c' _ => by
+          rw [← S_mul]; apply S_congr; intro i _; grind), S_comm]
+        apply S_congr; intro i _; rw [S_mul]; grind
+      have lf : ∀ a0 b, La a0 (f b) = g b.1 a0 * Y b.2 := by
+        intro a0 b; show S cL (fun c' => vv c' * (g b.1 a0 * h b.2 c')) = _
+        rw [← hy, ← S_mul]; apply S_congr; intro c' _; grind
+      have py : S b2L (fun b2 => Y b2 * Y b2) = S is2 (fun i => mu i * mu i * (ip cL (fC i) vv * ip cL (fC i) vv)) := by
+        rw [parseval_w b2L is2 h2 v (fun _ => 1) hv (fun i => mu i * ip cL (fC i) vv)]; apply S_congr; intro i _; grind
+      rw [S_congr aL _ (fun a0 => κ * S b1L (fun b1 => S b2L (fun b2 => (g b1 a0 * g b1 a0) * (Y b2 * Y b2)))) (fun a0 _ => by
+        simp only [bL, prodL]; rw [S_pairs]; congr 1; apply S_congr; intro b1 _; apply S_congr; intro b2 _; rw [lf]; grind)]
+      rw [S_mul, S_comm, ← py]
+      simp only [Hn']
+      rw [show κ * S b1L (fun b1 => S aL (fun a0 => S b2L (fun b2 => g b1 a0 * g b1 a0 * (Y b2 * Y b2)))) =
+          κ * (S b1L (fun b1 => S aL (fun a => g b1 a * g b1 a)) * S b2L (fun b2 => Y b2 * Y b2)) by
+        congr 1; rw [S_mul_r_aux]; apply S_congr; intro b1 _; rw [S_mul_r_aux]; apply S_congr; intro a0 _
+        generalize g b1 a0 * g b1 a0 = Z
+        rw [← S_mul]]
+      grind
+    rw [lhs] at tot; rw [rhs] at tot; exact tot
+  -- the count
+  have pos1 : ∀ {ι : Type} (l : List ι), l ≠ [] → (0 : F) < S l (fun _ => (1 : F)) := by
+    intro ι l hl
+    cases l with
+    | nil => exact absurd rfl hl
+    | cons i l => simp only [S]; have := S_nonneg l (fun _ => (1 : F)) (fun _ _ => Std.le_of_lt OrderedRing.zero_lt_one); have := OrderedRing.zero_lt_one (R := F); grind
+  have nn : ∀ {ι : Type} (l : List ι), (0 : F) ≤ S l (fun _ => (1 : F)) := fun l => S_nonneg l _ (fun _ _ => Std.le_of_lt OrderedRing.zero_lt_one)
+  have two : ∀ {ι : Type} (l : List ι), S (prodL [false, true] l) (fun _ => (1 : F)) = 2 * S l (fun _ => (1 : F)) := by
+    intro ι l; rw [S_one_pairs]; simp [S]; grind
+  let N : F := S is1 (fun _ => (1 : F)) * S is2 (fun _ => (1 : F))
+  have Npos : 0 < N := OrderedRing.mul_pos (pos1 is1 n1) (pos1 is2 n2)
+  have per : ∀ m, m ∈ ms → 4 * tr m ≤ N := by
+    intro m hm
+    have t1 := trle m hm
+    have t2 : S (ks m) (fun _ => (1 : F)) ≤ S (ls m) (fun _ => (1 : F)) * S (ls' m) (fun _ => (1 : F)) := by
+      rw [← S_one_pairs]; exact count_orth (prodL (ls m) (ls' m)) (pairs_nodup _ _ (hls m) (hls' m)) (ks m) (hks m) (xi m) (hxi m)
+    have rA := roomA m hm; rw [two] at rA
+    have rC := roomC m hm; rw [two] at rC
+    have A0 := nn (ls m); have C0 := nn (ls' m)
+    have m1 := OrderedRing.mul_le_mul_of_nonneg_right rA (Std.le_trans (OrderedRing.mul_nonneg (Std.le_of_lt two_pos) C0) rC)
+    have m2 := OrderedRing.mul_le_mul_of_nonneg_left rC (OrderedRing.mul_nonneg (Std.le_of_lt two_pos) A0)
+    simp only [N]; grind
+  have sumN : S ms tr = N := by rw [trsum]; simp only [Ps, N]; exact S_one_pairs is1 is2
+  have h4 : 4 * N ≤ N * S ms (fun _ => (1 : F)) := by
+    have a := S_mul ms 4 tr
+    have b : S ms (fun m => 4 * tr m) ≤ S ms (fun _ => N) := S_le ms _ _ per
+    have c : S ms (fun _ => N) = N * S ms (fun _ => (1 : F)) := by rw [← S_mul]; apply S_congr; intro _ _; grind
+    rw [sumN] at a; grind
+  have h4' : (4 : F) ≤ S ms (fun _ => (1 : F)) := cancel_pos _ _ N Npos (by grind)
+  have l4 : S [(0 : Nat), 1, 2, 3] (fun _ => (1 : F)) ≤ S ms (fun _ => (1 : F)) := by
+    have : S [(0 : Nat), 1, 2, 3] (fun _ => (1 : F)) = 4 := by simp [S]; grind
+    rw [this]; exact h4'
+  have := len_le 1 OrderedRing.zero_lt_one _ _ l4
+  simpa using this
 end Least
 #print axioms Least.messages_count
 #print axioms Least.bessel
@@ -784,6 +1265,14 @@ end Least
 #print axioms Least.carry_count_any
 #print axioms Least.free_needs_two_bits
 #print axioms Least.third_side_bits
+#print axioms Least.third_side_any
+#print axioms Least.parseval_w
+#print axioms Least.trace_count
+#print axioms Least.support_count
+#print axioms Least.ns_any
+#print axioms Least.count_orth
+#print axioms Least.marg_form
+#print axioms Least.diag_form
 #print axioms Least.cs_sum
 #print axioms Least.bil_keep
 #print axioms Least.link_monotone
