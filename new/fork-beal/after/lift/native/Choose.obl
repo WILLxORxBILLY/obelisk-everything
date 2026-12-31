@@ -1,0 +1,41 @@
+# All 32 publicly disclosed stationary availability masks.
+model Choose {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+read a1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read a2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read a3 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read a4 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read a5 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b5 = change(other(one,a1),a5)
+read b4 = change(other(one,a2),a4)
+read outer = other(a1,b5)
+read inner = other(a2,b4)
+read ready = change(outer,inner)
+read o1 = change(a1,inner)
+read o5 = change(b5,inner)
+read i2 = change(a2,outer)
+read i4 = change(b4,outer)
+read outerOne = other(o1,o5)
+read innerOne = other(i2,i4)
+read missOuter = other(change(o1,other(one,a1)),change(o5,other(one,a5)))
+read missInner = other(change(i2,other(one,a2)),change(i4,other(one,a4)))
+read h = change(a1,a2)
+prove force(ready,1,outerOne,1)
+prove force(ready,1,innerOne,1)
+prove force(ready,0,outerOne,0)
+prove force(ready,0,innerOne,0)
+prove force(ready,1,missOuter,0)
+prove force(ready,1,missInner,0)
+prove force(outer,0,ready,0)
+prove force(inner,0,ready,0)
+prove force(outer,1,ready,"free")
+prove force(one,0,ready,"infeasible")
+prove force(h,1,ready,1)
+refute covers([outer,inner],o1)
+refute covers([ready,a3],i4)
+prove covers([o1,o5],ready)
+prove covers([i2,i4],ready)
+prove covers([a1,a2,a4,a5],[ready,o1,o5,i2,i4])

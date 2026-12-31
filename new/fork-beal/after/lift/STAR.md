@@ -1,0 +1,13 @@
+# Which of the ten readings can an adaptive policy skip?
+
+[PairFold contract and native access](PAIR.md) · [Rigorous integer control](star.py) · [Four centres and forty neighbours](star.json) · [Run](star.log)
+
+Consider one fixed successful panel, with all margins known. We even allow probing its ten stored slots in an arbitrary order after the experiment, charging each scalar observed and giving no information through timing or omitted values. The stopping policy may depend on the actual answers. Distinct omission examples per slot would not suffice to show that some one input needs ten probes.
+
+**Result.** For each of the four panels a single nonnegative integer population forces all ten probes. The smallest possible mass of a centre having alternatives at *every* individual coordinate is 564 for 12 and 54, and 3,609 for 14 and 52. Thus even adaptive zero-error probing has worst case ten within the uniform 4,095 mass limit. These numbers minimize the specified centre property. They are not claimed to be the first masses at which some decision tree needs ten probes.
+
+Use the 21 by 21 inverse from P2. In the known-margin fibre a difference changing only reading $i$ lies in the line of inverse column $11+i$ (zero-based). Clear denominators and divide by the gcd to obtain the primitive integer vector $v_i$. Every integral difference on that line is an integer multiple by Bézout. Each $v_i$ has zero margins. A centre $x$ admitting some nonzero feasible multiple in one direction also admits the primitive step in that direction, by convexity. Thus with a fixed sign choice $s\in\{-1,1\}^{10}$, the least centre entry by entry is
+$$x_j(s)=\max(0,\max_i(-s_i(v_i)_j)).$$
+Every indicated neighbour is feasible, with exactly the same mass and margins. Taking the smallest total over the 1,024 choices is necessary and sufficient. The checker verifies primitivity, all unchanged observations, the integer inverse on each neighbour, and all four minima.
+
+Run any policy on the centre. Until it looks at slot $i$, its entire transcript, next choice and stop decision are identical on the $i$-th neighbour by induction. Hence it cannot terminate correctly on the centre without every slot. This proof tolerates any common initialization, disclosed panel, earlier policy and fixed legal oracle response rule determined by that same visible information. A trusted checksum computed from unread slots would be an additional observation. The result concerns the ten channels of a particular panel, not a policy allowed to redesign the panel or read arbitrary functions of the hidden table. Padding every table in a given collection by the same nonnegative table extends the witness to any higher prescribed mass.

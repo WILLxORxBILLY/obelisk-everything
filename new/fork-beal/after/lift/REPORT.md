@@ -15,3 +15,17 @@ Under the explicit $D_m$ hypothesis, this supplies the original C2 capacities fo
 [Proof and sharp controls](BARRIER.md)
 
 An ordered threshold that needs just a running count can require exponentially many simultaneous quadratic systems, even if each system has its own arbitrary triangular change of coordinates. The obstruction extends to auxiliary witnesses with substantial fractional mass and exact projection. It concerns exact representation. There are generous conservative overcovers of the same sets. An informed choice of transformation could even cover every sufficiently rare set, leaving the production cost of that choice as the issue. On a separate tight-budget task, even polynomial additive slack can require exact counting.
+
+## 3. A selection policy with no privileged choice of tap
+
+[Native program and integer decoder](PAIR.md) · [Adaptive lower bound](STAR.md)
+
+We specialize the pinned X9 generator to six bins with known margins, scaled integer ticks and exactly two stationary readings on each of five ticks. Four pairs work. Select one available outer cut and one available inner cut in a fixed priority order before seeing the population. Of the 32 permission masks, 18 admit such a panel. On two programmable banks the exact failure capacity is 196 out of 1,024. The quarter budget fits, and the walk names a mask. This is a control for guard logic, independent of the near-unanimous promise.
+
+For each working panel there is **one** table requiring every observation even if an adaptive policy sees the answers before choosing the next slot. All four examples fit the tested 4,095 mass bound. A missing tap or a cut-3 substitute is rejected by the protected guard. If someone can put a different value under the correct tag before trusted acquisition, the same decoder can certify another feasible table. It cannot establish which installation ran.
+
+## 4. A named occurrence is different from an odd address
+
+[Degree, compact decoder and memory optima](ORDER.md) · [Controls](order.json)
+
+The exact minimum degree $\min(d,\lceil\log_2(t+1)\rceil)$ refers to at most $t$ labels of odd multiplicity on the full $d$-cube. The compact power-sum construction uses just 257 bits in the 72-bit, two-address case of Report 14. Repeating an address twice defeats **every** untagged XOR moment. With distinct tags, the minimum total degree for at most $t$ events and arbitrary nonempty payload width is $1+\lfloor\log_2 t\rfloor$. A reversible accumulator gives separate exact memory bounds for ordered fires and for histories retaining the idle slots. Two extra full checkwords suffice to repair a single changed word or two erasures after custody under O7. No transmitted check can repair a false input that already generates a consistent alternative packet.

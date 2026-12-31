@@ -12,3 +12,17 @@ set -eo pipefail
 for name in lift barrier; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 for name in Lift Barrier; do lean -j2 -DwarningAsError=true "$name.lean" | diff -u "$name.log" -; done
 ~~~
+
+* [Six-bin PairFold](PAIR.md) · [Code](pair.py) · [Matrices and controls](pair.json) · [Log](pair.log) · [Lean](Pair.lean) · [Dependencies](Pair.log)
+* [Adaptive stopping](STAR.md) · [Optimizer](star.py) · [Cases](star.json) · [Log](star.log)
+* [Reversible and tagged histories](ORDER.md) · [Decoder](order.py) · [Cases](order.json) · [Log](order.log) · [Lean](Order.lean) · [Dependencies](Order.log)
+* [Selection](native/Choose.obl) · [Capture](native/Tap.obl) · [Generate inverse tapes](native/emit.py) · [Native tests](native/verify.py) · [Controls](native/runs.json) · [Raw export](native/Choose.raw.lean) · [Dependencies](native/Choose.lean.log) · [All results](native/verify.log)
+* [Fresh joint Lean build](verify.py) · [Log](rebuild.log)
+
+Use the [pinned CLI](../../native/README.md#reproduction-and-limits) and [StandardReplay](../../standard/README.md#unedited-native-certificates). As before the isolated build drops the unavailable unused StandardComplexity import, and the full certificate replay checks the unedited export. Native execution uses a fixed host schedule to deliver measured words and route generated circuits as specified in P4.
+
+~~~sh
+python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
+for name in pair star order; do python3 -IB "$name.py" | diff -u "$name.log" -; done
+(cd native && python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -)
+~~~
