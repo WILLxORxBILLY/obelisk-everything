@@ -11,7 +11,8 @@ goes up in every direction in which it goes at all (for the others turn an axis 
 1. `goes_up`, `whole_width`: then p ≤ q in each direction, and u has as many items as all its widths together. 2. `parts_lie_in_it`: a part of a straight thing is straight and lies in it, in each direction.
 3. `each_can`: and any straight u that lies between c and d in each direction is a part of some straight thing from c to d. So lying in it is asked of each direction by itself.
 4. `how_many`: the meanings that can stand between are the product, over the directions, of (gap at the one end + 1) x (gap at the other end + 1): one flat space-time of step 186 for each direction.
-5. `forget`: take only the whole width R, all directions together. Then a middle moved by x is allowed just when the sum of |x| over the directions is at most the change of R: a diamond. -/
+5. `forget`: take only the whole width R, all directions together. Then a middle moved by x is allowed just when the sum of |x| over the directions is at most the change of R: a diamond.
+6. `two_directions`, `box_in_box`: with two directions, read as the two ways of light, straight things are the causal diamonds of one space and one time, and part in whole is diamond in diamond. 7. `stretch`. -/
 open Finset
 namespace OneTimeEach
 set_option linter.unusedSectionVars false
@@ -131,6 +132,17 @@ theorem forget (x : D → ℤ) (R : ℤ) [Nonempty D] : (∃ r : D → ℤ, ∑ 
       split_ifs
       · linarith
       · simp
+/-! ## The order by itself (the Maldacena and framework sessions' review) -/
+/-- **6. Two directions are one space and one time.** Read the two directions of the net as the two ways of light: t = a + b, x = a - b. Then "further on in both directions" is "in the future of": |x| ≤ t. -/
+theorem two_directions (a b : ℤ) : (0 ≤ a ∧ 0 ≤ b) ↔ |a - b| ≤ a + b := by rw [abs_le]; constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
+/-- so the places between p and q, further on than p and less far than q, are those in the future of p and in the past of q; and one thing lies in another just when all places between its ends are between the
+ends of the other -/
+theorem box_in_box {a b c d : D → ℤ} (h : a ≤ b) : Icc a b ⊆ Icc c d ↔ c ≤ a ∧ b ≤ d := Finset.Icc_subset_Icc_iff h
+/-- **7. The order knows no measure:** stretch the places of each direction as you like, so long as their order stays; which thing lies in which stays the same. -/
+theorem stretch (φ : D → ℤ → ℤ) (up : ∀ l, StrictMono (φ l)) (a b c d : D → ℤ) : ((fun l => φ l (c l)) ≤ (fun l => φ l (a l)) ∧ (fun l => φ l (b l)) ≤ (fun l => φ l (d l))) ↔ (c ≤ a ∧ b ≤ d) := by
+  constructor
+  · rintro ⟨h, k⟩; exact ⟨fun l => (up l).le_iff_le.1 (h l), fun l => (up l).le_iff_le.1 (k l)⟩
+  · rintro ⟨h, k⟩; exact ⟨fun l => (up l).le_iff_le.2 (h l), fun l => (up l).le_iff_le.2 (k l)⟩
 end OneTimeEach
 #print axioms OneTimeEach.goes_up
 #print axioms OneTimeEach.whole_width
@@ -138,3 +150,6 @@ end OneTimeEach
 #print axioms OneTimeEach.each_can
 #print axioms OneTimeEach.how_many
 #print axioms OneTimeEach.forget
+#print axioms OneTimeEach.two_directions
+#print axioms OneTimeEach.box_in_box
+#print axioms OneTimeEach.stretch
