@@ -61,9 +61,9 @@ mkdir -p "$WORK/olean37"
 out=$(cd "$FW/checks" && lean -o "$WORK/olean37/Turn.olean" Turn.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Audit36.olean" Audit36.lean 2>&1 && cd lincoln/r37 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Order.olean" Order.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit37.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
 report "checks/lincoln/r37/Order.lean, Audit37.lean (round 37; own olean folder, since checks/Order.lean is round 26)" $rc "see output"
-out=$(cd "$FW/checks" && lean -o "$WORK/olean37/SameAndOther.olean" SameAndOther.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Someone.olean" Someone.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Bystander.lean 2>&1); rc=$?
+out=$(cd "$FW/checks" && lean -o "$WORK/olean37/SameAndOther.olean" SameAndOther.lean 2>&1 && LEAN_PATH="$WORK/olean37" lean -o "$WORK/olean37/Someone.olean" Someone.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Bystander.lean 2>&1 && LEAN_PATH="$WORK/olean37" timeout 1800 lean Audit38.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorry" && rc=1
-report "checks/Someone.lean (imports SameAndOther), Bystander.lean (imports Someone)" $rc "see output"
+report "checks/Someone.lean (imports SameAndOther), Bystander.lean and Audit38.lean (import Someone)" $rc "see output"
 
 # 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
 if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
