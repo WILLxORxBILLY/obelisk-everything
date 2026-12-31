@@ -1,0 +1,6 @@
+model Contact {
+ port [p,q,r,s,t]
+ compare = [[0,1,1,1,0],[1,0,1,0,1],[1,1,0,1,0],[1,0,1,0,1],[0,1,0,1,0]]
+}
+generated = other(p,q)
+line bad = line(generated,r)

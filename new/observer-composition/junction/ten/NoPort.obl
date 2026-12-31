@@ -1,0 +1,11 @@
+model Ten {
+ port [p1,p3,p5,p8]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+p2 = turn(p1,p3)
+p6 = turn(p3,p5)
+p13 = turn(p5,p8)
+p7 = turn(p1,p6)
+p14 = turn(p3,p13)
+p15 = turn(p2,p13)
+line impossible = line(p2,p8)

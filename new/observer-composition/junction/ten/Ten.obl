@@ -1,0 +1,37 @@
+model Ten {
+ port [p1,p3,p5,p8]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+p2 = turn(p1,p3)
+p6 = turn(p3,p5)
+p13 = turn(p5,p8)
+p7 = turn(p1,p6)
+p14 = turn(p3,p13)
+p15 = turn(p2,p13)
+case target = [turn(p1,p1),turn(p1,p2),turn(p1,p3),turn(p1,p5),turn(p1,p6),turn(p1,p7),turn(p1,p8),turn(p1,p13),turn(p1,p14),turn(p1,p15),turn(p2,p1),turn(p2,p2),turn(p2,p3),turn(p2,p5),turn(p2,p6),turn(p2,p7),turn(p2,p8),turn(p2,p13),turn(p2,p14),turn(p2,p15),turn(p3,p1),turn(p3,p2),turn(p3,p3),turn(p3,p5),turn(p3,p6),turn(p3,p7),turn(p3,p8),turn(p3,p13),turn(p3,p14),turn(p3,p15),turn(p5,p1),turn(p5,p2),turn(p5,p3),turn(p5,p5),turn(p5,p6),turn(p5,p7),turn(p5,p8),turn(p5,p13),turn(p5,p14),turn(p5,p15),turn(p6,p1),turn(p6,p2),turn(p6,p3),turn(p6,p5),turn(p6,p6),turn(p6,p7),turn(p6,p8),turn(p6,p13),turn(p6,p14),turn(p6,p15),turn(p7,p1),turn(p7,p2),turn(p7,p3),turn(p7,p5),turn(p7,p6),turn(p7,p7),turn(p7,p8),turn(p7,p13),turn(p7,p14),turn(p7,p15),turn(p8,p1),turn(p8,p2),turn(p8,p3),turn(p8,p5),turn(p8,p6),turn(p8,p7),turn(p8,p8),turn(p8,p13),turn(p8,p14),turn(p8,p15),turn(p13,p1),turn(p13,p2),turn(p13,p3),turn(p13,p5),turn(p13,p6),turn(p13,p7),turn(p13,p8),turn(p13,p13),turn(p13,p14),turn(p13,p15),turn(p14,p1),turn(p14,p2),turn(p14,p3),turn(p14,p5),turn(p14,p6),turn(p14,p7),turn(p14,p8),turn(p14,p13),turn(p14,p14),turn(p14,p15),turn(p15,p1),turn(p15,p2),turn(p15,p3),turn(p15,p5),turn(p15,p6),turn(p15,p7),turn(p15,p8),turn(p15,p13),turn(p15,p14),turn(p15,p15)]
+case expect = [p1,p3,p2,p5,p7,p6,p8,p13,p15,p14,p3,p2,p1,p7,p6,p5,p8,p15,p14,p13,p2,p1,p3,p6,p5,p7,p8,p14,p13,p15,p1,p7,p6,p5,p3,p2,p13,p8,p14,p15,p7,p2,p5,p3,p6,p1,p14,p13,p8,p15,p6,p5,p3,p2,p1,p7,p15,p13,p14,p8,p1,p2,p3,p13,p14,p15,p8,p5,p6,p7,p1,p15,p14,p8,p6,p7,p5,p13,p3,p2,p15,p2,p13,p5,p8,p7,p6,p3,p14,p1,p14,p13,p3,p5,p6,p8,p7,p2,p1,p15]
+case undo = [turn(p1,turn(p1,p1)),turn(p1,turn(p1,p2)),turn(p1,turn(p1,p3)),turn(p1,turn(p1,p5)),turn(p1,turn(p1,p6)),turn(p1,turn(p1,p7)),turn(p1,turn(p1,p8)),turn(p1,turn(p1,p13)),turn(p1,turn(p1,p14)),turn(p1,turn(p1,p15)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p5)),turn(p2,turn(p2,p6)),turn(p2,turn(p2,p7)),turn(p2,turn(p2,p8)),turn(p2,turn(p2,p13)),turn(p2,turn(p2,p14)),turn(p2,turn(p2,p15)),turn(p3,turn(p3,p1)),turn(p3,turn(p3,p2)),turn(p3,turn(p3,p3)),turn(p3,turn(p3,p5)),turn(p3,turn(p3,p6)),turn(p3,turn(p3,p7)),turn(p3,turn(p3,p8)),turn(p3,turn(p3,p13)),turn(p3,turn(p3,p14)),turn(p3,turn(p3,p15)),turn(p5,turn(p5,p1)),turn(p5,turn(p5,p2)),turn(p5,turn(p5,p3)),turn(p5,turn(p5,p5)),turn(p5,turn(p5,p6)),turn(p5,turn(p5,p7)),turn(p5,turn(p5,p8)),turn(p5,turn(p5,p13)),turn(p5,turn(p5,p14)),turn(p5,turn(p5,p15)),turn(p6,turn(p6,p1)),turn(p6,turn(p6,p2)),turn(p6,turn(p6,p3)),turn(p6,turn(p6,p5)),turn(p6,turn(p6,p6)),turn(p6,turn(p6,p7)),turn(p6,turn(p6,p8)),turn(p6,turn(p6,p13)),turn(p6,turn(p6,p14)),turn(p6,turn(p6,p15)),turn(p7,turn(p7,p1)),turn(p7,turn(p7,p2)),turn(p7,turn(p7,p3)),turn(p7,turn(p7,p5)),turn(p7,turn(p7,p6)),turn(p7,turn(p7,p7)),turn(p7,turn(p7,p8)),turn(p7,turn(p7,p13)),turn(p7,turn(p7,p14)),turn(p7,turn(p7,p15)),turn(p8,turn(p8,p1)),turn(p8,turn(p8,p2)),turn(p8,turn(p8,p3)),turn(p8,turn(p8,p5)),turn(p8,turn(p8,p6)),turn(p8,turn(p8,p7)),turn(p8,turn(p8,p8)),turn(p8,turn(p8,p13)),turn(p8,turn(p8,p14)),turn(p8,turn(p8,p15)),turn(p13,turn(p13,p1)),turn(p13,turn(p13,p2)),turn(p13,turn(p13,p3)),turn(p13,turn(p13,p5)),turn(p13,turn(p13,p6)),turn(p13,turn(p13,p7)),turn(p13,turn(p13,p8)),turn(p13,turn(p13,p13)),turn(p13,turn(p13,p14)),turn(p13,turn(p13,p15)),turn(p14,turn(p14,p1)),turn(p14,turn(p14,p2)),turn(p14,turn(p14,p3)),turn(p14,turn(p14,p5)),turn(p14,turn(p14,p6)),turn(p14,turn(p14,p7)),turn(p14,turn(p14,p8)),turn(p14,turn(p14,p13)),turn(p14,turn(p14,p14)),turn(p14,turn(p14,p15)),turn(p15,turn(p15,p1)),turn(p15,turn(p15,p2)),turn(p15,turn(p15,p3)),turn(p15,turn(p15,p5)),turn(p15,turn(p15,p6)),turn(p15,turn(p15,p7)),turn(p15,turn(p15,p8)),turn(p15,turn(p15,p13)),turn(p15,turn(p15,p14)),turn(p15,turn(p15,p15))]
+case prior = [p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15,p1,p2,p3,p5,p6,p7,p8,p13,p14,p15]
+read silent = other(compare(p1,prior),compare(p1,prior))
+prove force(silent,0,other(compare(p1,target),compare(p1,expect)),0)
+prove force(silent,0,other(compare(p3,target),compare(p3,expect)),0)
+prove force(silent,0,other(compare(p5,target),compare(p5,expect)),0)
+prove force(silent,0,other(compare(p8,target),compare(p8,expect)),0)
+prove force(silent,0,other(compare(p1,undo),compare(p1,prior)),0)
+prove force(silent,0,other(compare(p3,undo),compare(p3,prior)),0)
+prove force(silent,0,other(compare(p5,undo),compare(p5,prior)),0)
+prove force(silent,0,other(compare(p8,undo),compare(p8,prior)),0)
+refute force(silent,0,other(compare(p1,target),compare(p1,prior)),0)
+case meanings = [p1,p2,p3,p5,p6,p7,p8,p13,p14,p15]
+read q1 = compare(p1,meanings)
+read q2 = compare(p2,meanings)
+read q3 = compare(p3,meanings)
+read q5 = compare(p5,meanings)
+read q6 = compare(p6,meanings)
+read q7 = compare(p7,meanings)
+read q8 = compare(p8,meanings)
+read q13 = compare(p13,meanings)
+read q14 = compare(p14,meanings)
+read q15 = compare(p15,meanings)
+prove covers([q1,q3,q5,q8],[q2,q6,q7,q13,q14,q15])
+refute covers([q1,q3,q5],[q8])

@@ -1,0 +1,54 @@
+# Six basis ports and four additional declared ports. Rows 6-9 encode 10,11,14,15.
+model Cross {
+ port [a,b,c,d,e,f,p,q,s,r]
+ compare = [[0, 1, 0, 0, 0, 0, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 1, 0, 0, 1, 1, 1, 1], [0, 0, 1, 0, 0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 1, 1, 0], [1, 1, 1, 0, 0, 0, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0, 1, 0, 0, 1], [1, 1, 1, 1, 0, 0, 0, 1, 1, 0]]
+}
+line pq = line(p,q)
+line qr = line(q,r)
+line ps = line(p,s)
+line sr = line(s,r)
+line first = compose(pq,qr)
+line second = compose(ps,sr)
+prove compose(pq,qr)
+prove compose(ps,sr)
+refute compose(ps,qr)
+refute compose(pq,sr)
+case start = [p,p]
+case one = [turn(a,p),turn(c,p)]
+case two = [turn(c,turn(a,p)),turn(a,turn(c,p))]
+case undo = [turn(c,r),turn(a,r)]
+case original = [turn(a,turn(c,r)),turn(c,turn(a,r))]
+case junction = [q,s]
+case finish = [r,r]
+read zero = other(compare(a,start),compare(a,start))
+read ones = compare(a,start)
+read z = compare(b,one)
+refute covers([compare(b,two),compare(d,two)],z)
+prove covers([compare(d,undo)],z)
+prove force(zero,0,other(compare(c,start),ones),0)
+prove force(zero,0,other(compare(a,one),ones),0)
+prove force(zero,0,other(compare(c,one),ones),0)
+prove force(zero,0,other(compare(a,one),compare(a,junction)),0)
+prove force(zero,0,other(compare(b,one),compare(b,junction)),0)
+prove force(zero,0,other(compare(c,one),compare(c,junction)),0)
+prove force(zero,0,other(compare(d,one),compare(d,junction)),0)
+prove force(zero,0,other(compare(e,one),compare(e,junction)),0)
+prove force(zero,0,other(compare(f,one),compare(f,junction)),0)
+prove force(zero,0,other(compare(a,two),compare(a,finish)),0)
+prove force(zero,0,other(compare(b,two),compare(b,finish)),0)
+prove force(zero,0,other(compare(c,two),compare(c,finish)),0)
+prove force(zero,0,other(compare(d,two),compare(d,finish)),0)
+prove force(zero,0,other(compare(e,two),compare(e,finish)),0)
+prove force(zero,0,other(compare(f,two),compare(f,finish)),0)
+prove force(zero,0,other(compare(a,undo),compare(a,junction)),0)
+prove force(zero,0,other(compare(b,undo),compare(b,junction)),0)
+prove force(zero,0,other(compare(c,undo),compare(c,junction)),0)
+prove force(zero,0,other(compare(d,undo),compare(d,junction)),0)
+prove force(zero,0,other(compare(e,undo),compare(e,junction)),0)
+prove force(zero,0,other(compare(f,undo),compare(f,junction)),0)
+prove force(zero,0,other(compare(a,original),compare(a,start)),0)
+prove force(zero,0,other(compare(b,original),compare(b,start)),0)
+prove force(zero,0,other(compare(c,original),compare(c,start)),0)
+prove force(zero,0,other(compare(d,original),compare(d,start)),0)
+prove force(zero,0,other(compare(e,original),compare(e,start)),0)
+prove force(zero,0,other(compare(f,original),compare(f,start)),0)

@@ -1,0 +1,6 @@
+model Refusal {
+ port [p,q]
+ compare = [[0,1],[1,0]]
+}
+g = other(p,q)
+line invalid = line(p,g)
