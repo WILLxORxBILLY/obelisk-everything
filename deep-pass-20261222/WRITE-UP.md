@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 98, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N8). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 99, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N8). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,10 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 99.** The Open items swept, and convergence forced as far as it goes (`open-questions/OPEN-SWEEP.md`, `open-questions/CONVERGENCE.md`, `convergence_check.py`; sweep corrected after audit N9; convergence audit N10 running).
+- **Sweep.** Most Open items already had a verdict. Open in the collection as well: O22.1 (whether the frame forces its own law of enactment), convergence from every start for the adding process, the identification of the two quarter-turn routes, and the overnight boundaries.
+- **Convergence.** On edges families, including both connected families at rank 4, the share map is "square the weight matrix, delete the diagonal", and equal weight is the only interior fixed point (proved). No standard quantity, nor the largest-eigenvalue share, falls at every step, even at rank 4: one step can put over 99% of the weight on one meaning before it spreads again. Convergence from every start stays open; the obstruction is exact.
 
 **Version 98.** The process weights and the fair law as the rank grows (`open-questions/FAIR-LAW.md`, `fair_law_check.py`; corrected after audit N8).
 - **Already in the collection.** STATE's Open item was already answered there. The charge-observer study's Complete Record Theorem gives the exact law of joint readings, and its never-silent case is the full family. Its Infinite Record Theorem gives the limit. MEASURE had the edges formula, and the v7-ship quadric paper the quadratic count.
