@@ -81,4 +81,30 @@ for n in (2, 3):
                 desc_ok &= respects == (a in K or all(Bf(a, kk, n) == 0 for kk in K))
 report("P00: for every a, x with B(a,x) = 1 in F2^4 and F2^6, exactly the three ordered pairs (a,x), (c,a), (x,c), c = a + x, give T_u T_v = T_a T_x", fact_ok)
 report("F05 (F0131): in F2^4, for every subspace K and every a, the turn by a respects the cosets of K exactly when a is in K or silent to K (also proved in Lean, 1.19 row 98)", desc_ok)
+# F04 (06-sprint30b/Fork-0118-to-0124-contact-permission.md, lines 402 to 487): expressions generate their own interactions
+Pp = range(4)
+Ed = [(x, y) for x in Pp for y in Pp if x != y]
+def closure(S):
+    S = set(S)
+    while True:
+        new = {(x, z) for (x, y) in S for (y2, z) in S if y == y2 and x != z} - S
+        if not new: return frozenset(S)
+        S |= new
+def comp(L, R): return (L[0], R[1]) if L[1] == R[0] and L[0] != R[1] else None
+def classes(lines, rights=(), lefts=(), result=False):
+    f = (lambda Xx: Xx) if result else (lambda Xx: Xx is not None)
+    return len({(tuple(f(comp(L, R)) for R in rights), tuple(f(comp(Xx, L)) for Xx in lefts)) for L in lines})
+A_, B_, C_, D_ = 0, 1, 2, 3
+orig = [(A_, B_), (B_, A_), (A_, C_), (C_, D_)]
+Fc = sorted(closure(orig))
+report("F04: AB, BA, AC, CD generate exactly AD, BC, BD; with observations that record whether a composition is defined, the classes are 3, 4, 4, 7 as stated",
+       sorted(set(Fc) - set(orig)) == [(A_, D_), (B_, C_), (B_, D_)] and (classes(Fc, orig), classes(Fc, Fc), classes(Fc, (), Fc), classes(Fc, Fc, Fc)) == (3, 4, 4, 7))
+fams = set(); lose = 0
+for mm in range(1 << len(Ed)):
+    S = [Ed[i] for i in range(len(Ed)) if mm >> i & 1]
+    Fm = sorted(closure(S)); fams.add(frozenset(Fm))
+    if S and classes(Fm, S, (), True) < classes(Fm, Fm, (), True): lose += 1
+report("F04: over all 4,096 directed graphs on four ports there are 355 composition-closed families (the labelled preorders on 4 points), and 1,646 graphs whose starting operands lose distinctions when an observation records the composed line",
+       len(fams) == 355 and lose == 1646)
+print("  (the example's 3, 4, 4, 7 holds when observations record definedness, the count 1,646 when they record the composed line; I found no one reading giving both)")
 print("PASS" if ok_all else "FAIL")

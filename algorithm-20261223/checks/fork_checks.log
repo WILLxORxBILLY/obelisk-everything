@@ -8,4 +8,7 @@ F09: I - W^2 = (1 - m^2)/2 [[1,-1],[-1,1]], exactly for p = 0, 1/100, ..., 1: Tr
 F11: E(s,w) = k - min(k, w, floor((s+w)/m)) at k = m = 8, w = 4 recovers 0, 1, 2, 3, 4, 4 (worst remaining 8, 7, 6, 5, 4, 4) as the budget grows, and E = k - w first at s = w(m - 1) = 28: True
 P00: for every a, x with B(a,x) = 1 in F2^4 and F2^6, exactly the three ordered pairs (a,x), (c,a), (x,c), c = a + x, give T_u T_v = T_a T_x: True
 F05 (F0131): in F2^4, for every subspace K and every a, the turn by a respects the cosets of K exactly when a is in K or silent to K (also proved in Lean, 1.19 row 98): True
+F04: AB, BA, AC, CD generate exactly AD, BC, BD; with observations that record whether a composition is defined, the classes are 3, 4, 4, 7 as stated: True
+F04: over all 4,096 directed graphs on four ports there are 355 composition-closed families (the labelled preorders on 4 points), and 1,646 graphs whose starting operands lose distinctions when an observation records the composed line: True
+  (the example's 3, 4, 4, 7 holds when observations record definedness, the count 1,646 when they record the composed line; I found no one reading giving both)
 PASS
