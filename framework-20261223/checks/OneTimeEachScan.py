@@ -25,3 +25,13 @@ for d in ((2,2),(1,1,1),(2,1,1)):
 def fits(x,R): return any(sum(r)==R and all(abs(a)<=b for a,b in zip(x,r)) for r in product(range(R+1),repeat=len(x)))
 for k in (2,3): assert all(fits(x,R)==(sum(map(abs,x))<=R) for R in range(5) for x in product(range(-4,5),repeat=k))
 print('the whole width only: a move x of the middle fits a change R just when |x1| + |x2| + .. <= R. Places reached in two directions with R = 3:'); print('\n'.join('   '+''.join('#' if fits((x,y),3) else '.' for x in range(-4,5)) for y in range(-4,5)))
+# two directions read as the two ways of light (the Maldacena session's point): thing in thing against diamond in diamond, t = a + b, x = a - b
+import random
+from math import sqrt
+random.seed(206); same=0
+before=lambda p,q:abs((q[0]-q[1])-(p[0]-p[1]))<=(q[0]+q[1])-(p[0]+p[1])      # q is in the future of p
+for _ in range(100000):
+    a,b,c,d=[tuple(random.randint(0,6) for _ in (0,1)) for _ in range(4)]
+    if a[0]<=b[0] and a[1]<=b[1] and c[0]<=d[0] and c[1]<=d[1]: assert (all(c[l]<=a[l] and b[l]<=d[l] for l in (0,1)))==(before(c,a) and before(b,d)); same+=1
+print('two directions, drawn pairs of straight things:',same,'; "lies in" by the net and by the light of one space and one time never differ')
+print('three directions: of all directions the corner of the net takes %.4f; the round cone through its edges %.4f, the round one inside it %.4f'%(1/8,(1-1/sqrt(3))/2,(1-sqrt(2/3))/2))
