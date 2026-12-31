@@ -1,3 +1,9 @@
+# Which cut did the reader acquire?
+
+[38 · Typed causal realization](REPORT-38.md) · [Interactive experiment](witness/index.html) · [Six plates](witness/evidence/plates.pdf) · [All foundations and words](witness/ATLAS.md) · [Releases](releases/README.md)
+
+An invertible panel can accept a measurement from the wrong cut. Follow a six-bin launch from its physical tap through a private reply, reconstruction, prediction and complete undo. Compare a shadow bank and a split pilot route. The same study settles the charge-preserving receipt at rank 22 for arbitrary same-site continuations.
+
 # What forces a turn, and what proves it?
 
 [37 · The causal witness theorem](REPORT-37.md) · [Dependency map](service/ATLAS.md) · [Six live experiments](service/index.html) · [Print plates](service/evidence/plates.pdf) · [Replays](releases/README.md)

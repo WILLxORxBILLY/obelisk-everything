@@ -1,0 +1,16 @@
+model Twins {
+ port [g,left,right]
+ compare = [[0,1,1],[1,0,0],[1,0,0]]
+}
+slot = left
+copy = turn(g,right)
+received = copy
+back = turn(g,received)
+case delivery = [received,back]
+case actual = [slot,copy]
+read shown = compare(left,delivery)
+read whereHit = compare(left,actual)
+read nils = [0,0]
+read code = [1,0]
+prove force(nils,0,other(shown,code),0)
+refute force(nils,0,other(whereHit,code),0)

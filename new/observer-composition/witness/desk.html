@@ -1,0 +1,132 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>PairFold · What did the reader actually see?</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eee9;margin:0;color:#142e39;font:16px/1.48 system-ui,sans-serif;--sea:#006c64;--blue:#345397;--red:#aa432a;--mut:#46606b;--edge:#ccd7d2}
+main{margin:auto;max-width:1250px;padding:22px clamp(10px,3vw,38px) 12px}header,footer{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;color:#244553}header,footer,.cap,label{font:bold 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}
+nav,.tools{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0;align-items:center}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.1}h1{font-size:clamp(33px,4.6vw,52px);margin:16px 0 8px}h2{font-size:27px;margin:0 0 12px}
+p{margin:9px 0}small,.mut{color:var(--mut)}small{display:block;font-size:14px}button,select,input{font:inherit;accent-color:var(--sea);max-width:100%}
+button,select{color:inherit;background:#ffffffeb;border:1px solid #aebcb7;padding:8px 11px;border-radius:5px;font-size:14px;cursor:pointer}button:hover{border-color:#05736b}button.on,button[aria-pressed=true]{color:white;background:var(--sea)}:focus-visible{outline:3px solid #f3a54b;outline-offset:2px}input[type=range]{flex:1;min-width:90px}
+.card,.dash{background:#fcfdfb;border:1px solid var(--edge);border-radius:10px;min-width:0;padding:19px}
+.split{display:grid;grid-template-columns:1.28fr 1fr;gap:12px;margin:14px 0}.split>*{min-width:0}.dash{padding:0;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;margin:13px 0;background:#153b45;color:#fff}
+.dash div{padding:15px 18px;border-right:1px solid #3c5f66}.dash b{display:block;font:500 clamp(20px,2.2vw,30px) monospace;color:#8fefcc;overflow-wrap:anywhere}.dash b.bad{color:#ffab87}
+.good{color:var(--sea)}.bad{color:var(--red)}.note{padding:13px 16px;border-left:5px solid var(--sea);background:#d8e9e2}.note.warn{border-color:var(--red);background:#f8e4db}
+footer{padding-top:16px;font-size:11px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d4ddda;text-align:right;font-size:14px;padding:7px 4px}td:first-child,th:first-child{text-align:left}
+.mtx{display:grid;gap:3px;margin:12px 0}.mtx span,.mtx button{min-width:0;text-align:center;font:15px monospace;padding:10px 1px;border:0;border-radius:3px}.mtx button.sel{outline:3px solid #ac4428;outline-offset:-3px}.mtx span.edge{box-shadow:inset 0 0 0 2px #345397}
+svg{display:block;width:100%;height:auto}svg text{font-family:system-ui}code{font-family:monospace;font-weight:600}.vec{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0 14px}.vec span{background:#e4ecea;font:bold 16px monospace;padding:8px 6px;flex:1;text-align:center;border-radius:3px}.vec span.hot{background:#b24728;color:white}.vec span.cold{background:#006c64;color:white}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.chips button{text-align:left;min-width:0;font-size:13px;line-height:1.25}.chips .shared{background:#f8e0d4;border-color:#ce917c}.chips .chosen{box-shadow:inset 0 0 0 2px #153b45;font-weight:bold}
+.bar{display:flex;gap:5px;align-items:center;padding:5px 0;border-bottom:1px solid var(--edge)}.bar i{display:block;height:15px;background:#80bfb3;border-radius:3px}.bar span{width:58px}.bar b{min-width:110px;text-align:right;font:14px monospace}
+@media(max-width:780px){.split{display:block}.split>*{margin:10px 0}.dash{grid-template-columns:1fr 1fr}.dash div{padding:9px}.card{padding:13px}nav button{flex:auto;padding:7px}.mtx span{font-size:12px}.cap,label{font-size:11px}td,th{font-size:12px}body{font-size:15px}.wide{overflow:auto}.wide svg{min-width:490px}}
+</style>
+<main><header><span>Obelisk &nbsp; / &nbsp; Observer 38</span><span id=count></span></header><nav id=nav></nav><div id=view></div><footer><span>PairFold · six bins · stationary sensors 0, 1, 2</span><span>All data and instructions held locally</span></footer></main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id),tabs=['Two histories','Geometry','Calibration','Live tape','Undo & age','Dependencies']
+const init={tab:0,k:6,mask:0,t:3,row:0,h:0,pc:946,age:4,selector:3},s={...init}
+const n=x=>x.toLocaleString('en-US'),lab=j=>'t'+(1+Math.floor(j/5))+' · c'+j%5
+const C=(name,body)=>'<article class=card><h2>'+name+'</h2>'+body+'</article>', split=(a,b)=>'<div class=split>'+a+b+'</div>', note=(body,b=false)=>'<div class="note '+(b?'warn':'')+'">'+body+'</div>', title=(a,b)=>'<h1>'+a+'</h1>'+b
+const cap=x=>'<div class=cap>'+x+'</div>',vec=(a,b=[],c=false)=>'<div class=vec>'+a.map((x,i)=>'<span class="'+(x!==b[i]&&b.length?'hot':c?'cold':'')+'">'+x+'</span>').join('')+'</div>'
+const dash=a=>'<div class=dash>'+a.map(([k,x,e])=>'<div>'+cap(k)+'<b class="'+(e?'bad':'')+'">'+x+'</b></div>').join('')+'</div>'
+const table=(h,a)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+a.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+const tools=(x)=>'<div class=tools>'+x+'</div>',btn=(txt,key,val,on=s[key]===val)=>'<button data-key="'+key+'" data-value="'+val+'" aria-pressed="'+on+'">'+txt+'</button>'
+const names=['Genuine','Wrong cut','Swapped cuts','Wrong site','Extra tick','Unmarked wait','Redirect both','Redirect tap','Missing tap','Omission','Two hits','Three hits','Fabricated','Split pilots','Preloaded','Erased record','No activation','Equal value']
+const reasons=['The same route carried both probes and the sample. The genuine binding is a physical premise.','The payload followed cut 1 instead of 0. Its pilot signature differs.','The reader swaps 0 and 1 throughout. Both coefficient systems are invertible.','The actual monitored lane is 27. Independent placement exposes the change.','The source is one committed tick older than requested.','A wait with no change or delivery leaves no mark.','The actor and the tap moved to an equal shadow. Lane 26 never changed.','The real service happened but the tap moved. A failed witness need not imply failed service.','No measurement arrives. A real close boundary is needed to conclude it is missing.','No effective hit. The live panel would return zero.','Two effective turns cancel. The aggregate is zero.','Three hits leave the same effect as one.','A synthetic reply duplicates the entire ordinary delivery.','The data moves alone. Both pilots are right and the decoded geometry is wrong.','A preloaded value is replayed without current acquisition.','Before full undo the reply is visible. After full undo the final data agree with omission.','The enabled machine can stop without a single delivery.','This launch makes cuts 0 and 1 agree numerically at tick one. The type still exposes substitution.']
+const text=(x,y,t,size=15,col='#193844')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'">'+t+'</text>'
+const box=(x,y,a,b,c)=>'<rect x="'+x+'" y="'+y+'" width="120" height="66" rx="6" fill="'+c+'"/>'+text(x+60,y+24,a,14)+text(x+60,y+48,b,16)
+function twin(){
+ const u=D.trials[s.k],r=D.pairs[s.mask][s.k],a=u.acts[0],z=a?.[10]??'—',nh=a?.[5]||0
+ let g='<div class=wide><svg viewBox="0 0 560 243" aria-label="Genuine and alternate route">'
+ for(let i=0;i<2;i++){
+  let e=i?a:D.trials[0].acts[0],y=32+125*i
+  g+=text(73,y-11,i?'Alternative':'Genuine',14)+ '<path stroke="#91aaaa" stroke-width="3" d="M50 '+(y+32)+'h460"/>'
+  let values=e?[[lab(e[1]),'data '+e[6]],['Pilot row',lab(e[2])],[e[3]===64?'Shadow':'Site '+e[3],e[5]+' hit'+(e[5]===1?'':'s')],['Reported',e[10]+' / '+e[11]]]:Array(4).fill(['Stopped','—'])
+  let first=D.trials[0].acts[0]
+  values.forEach((v,j)=>{let diff=!e||[[1,6],[2],[3,5],[10,11]][j].some(k=>e[k]!==first[k]);g+=box(4+j*143,y,...v,diff?'#f7d6c7':'#d4eae4')})
+ }
+ g+='</svg></div>'
+ let t=tools(['Source route','Physical hits','Tap route','Wait mark'].map((v,j)=>btn(v,'mask',s.mask^(1<<j),!!(s.mask&(1<<j)))).join(''))
+ let list='<div class=chips>'+names.map((v,i)=>'<button class="'+(r.includes(i)?'shared ':'')+(s.k===i?'chosen':'')+'" data-key=k data-value='+i+'>'+v+'</button>').join('')+'</div>'
+ return title('Can the reader tell who acted?','Choose a history. Add independent evidence to the recipient’s view. The two paths show the first window, while the comparison uses every delivered letter.')+
+ dash([['First receipt',z],['Hits at 26',a&&a[3]===26?nh:0],['Ordinary test',u.accepted?'Accept':s.k===16?'Pending':'No proof',!u.accepted],['Same view',r.length+' / 18',r.length>1]])+
+ split(C('Synchronize at delivery',g+cap('Additional protected inputs')+t+note(reasons[s.k],s.k!==0)),C('Which histories still agree?',list+'<p><small>Peach marks matching delivered words. The border selects a history. The sample counts are exact for these trials only. A missing tap is silent on the causal channel. The register example samples a zero at a separate issued close.</small></p>'))
+}
+function matrix(a,w,edges=[]){
+ let m=Math.max(1,...a.map(Math.abs))
+ return '<div class=mtx style="grid-template-columns:repeat('+w+',1fr)">'+a.map((x,k)=>'<span class="'+(edges.includes(k)?'edge':'')+'" style="background:'+(x>0?'#007c70':x<0?'#bd512f':'#d9e2df')+Math.round(40+200*Math.abs(x)/m).toString(16)+';color:'+(Math.abs(x)/m>.59?'white':'inherit')+'">'+x+'</span>').join('')+'</div>'
+}
+function geo(){
+ const y=D.states[s.t].flat(),u=D.trials[s.h],decl=[0,3,5,8,10,10][s.t]
+ return title('Ten readings recover the launch','The diagonal is zero only at launch. The grid evolves by the path stencil. The highlighted diagonal entries are read from the moving sheet.')+
+ tools([0,1,2,3,4,5].map(i=>btn('Tick '+i,'t',i)).join('')+btn('Genuine','h',0)+btn('Swapped','h',2)+btn('Split pilots','h',13))+
+ dash([['Walk denominator',4**s.t],['Panel rank',decl+' / 10'],['Full sensor rank',[0,4,7,9,10,10][s.t]],['Determinant','−12']])+
+ split(C('Cut sheet × '+4**s.t,matrix(y,5,D.J.filter(j=>Math.floor(j/5)+1===s.t).map(j=>6*(j%5)))+cap('Stationary rows · ticks 1 to 4')+table(['Tick','Cut 0','Cut 1','Cut 2'],[1,2,3,4].map(i=>[i,...[0,1,2].map(k=>D.J.includes(5*i-5+k)?D.raw[5*i-5+k]:'—')]))),
+ C('Recover from the readings',cap('Launch coordinates')+vec(D.H)+cap('Values on the ten received lanes mod 7')+vec(u.obs.map(a=>a[1]>>1&7))+cap('Inversion without checking types')+vec(u.bare,D.H)+cap('Type check')+note(s.h===0?'The pilot readings agree. Every coefficient is recovered.':s.h===2?'The data are consistent with a second launch. The pilots detect the swap.':'The expected pilots pass even though the data came from a different source.',!!s.h)+'<p><small>The sheet and tick table use the actual launch. The table shows 4ᵗHₜ(ii)/2. The packet uses centered residues on −3 through 3. The held-out reading at tick 5 is outside the ten.</small></p>'))
+}
+function calibration(){
+ let r=s.row,z=D.tag[r],k=D.J.indexOf(r)
+ let pad='<div class=mtx style="grid-template-columns:repeat(6,1fr)"><span></span>'+[0,1,2,3,4].map(x=>'<span>c'+x+'</span>').join('')
+ for(let i=0;i<25;i++){
+  if(!(i%5))pad+='<span>t'+(1+i/5)+'</span>'
+  pad+='<button class="'+(i===r?'sel':'')+'" data-key=row data-value='+i+' style="color:'+(D.J.includes(i)?'white':'#234')+';background:'+(D.J.includes(i)?'#007169':D.tag[i]===z?'#f3c6a0':'#e4eae8')+'">'+D.tag[i]+'</button>'
+ }
+ return title('Can two test patterns identify a cut?','Two known tables travel through the same acquisition as the unknown table. Select a physical row to read its calibration signature.')+
+ dash([['Physical row',lab(r)],['Pattern P',z%7],['Pattern Q',Math.floor(z/7)],['Decoded type',k<0?'Outside':k,k<0]])+
+ split(C('Every possible row through tick 5',pad+'</div>'+cap('Geometric row in launch coordinates')+vec(D.R[r])+'<small>Teal marks all ten required rows. The cell value is P + 7Q. Duplicate signatures are allowed between irrelevant rows.</small>'),
+ C('Shared path requirement',cap('Pattern P · ten coefficients')+vec(D.P)+cap('Pattern Q · ten coefficients')+vec(D.Q)+table(['Interface','Minimum'],[['Stationary permutation','1 pilot'],['25 possible rows','2 pilots'],['Arbitrary linear row','10 pilots'],['Common type across rows','11 classes']])+'<p><small>Cut 2 at tick 6 duplicates a required signature. A protected horizon is part of this test. Even within it a split wire can send only the patterns along the correct path.</small></p>'))+note('A calibration result authenticates a row only against the declared alternatives. A second physical copy can have the same signature forever.')
+}
+let code=Uint8Array.from(atob(D.tape),x=>x.charCodeAt(0)),byte=new DataView(code.buffer)
+function run(pc){
+ let a=new Uint8Array(1424),v=9
+ for(let j=0;j<8;j++)a[1+j]=1<<j
+ D.trials[0].acts.forEach(r=>{a[v++]=2*r[6];a[v++]=r[7]+8*r[8]})
+ let counts=[0,0],events=[],moves=0,prev='Setup'
+ for(let i=0;i<pc;i++){
+  let p=5*i,t=byte.getUint16(p,true),u=byte.getUint16(p+2,true),g=code[p+4],x=a[t],b=a[u],y=(x>>4&b)^(b>>4&x)
+  counts[g]++
+  if(!g||((y^y>>1^y>>2^y>>3)&1))a[t]^=b
+  if(a[t]!=x){moves++;if(g&&t>28&&t<=92)events.push([n(i+1),t-28,x,a[t]])}
+  if(i+1===pc)prev=(g?'Turn':'Sum')+' from '+u+' to '+t+'     ·     '+x+' → '+a[t]
+ }
+ return {a,counts,events,moves,prev}
+}
+function tape(){
+ let {a,counts,events,moves,prev}=run(s.pc), val=(j,w)=>Array.from(a.slice(j,j+w)).reduce((v,x,i)=>v+x*(2**i),0)
+ let h=D.H.map((x,i)=>val(204+3*i,3)).map(x=>x>3?x-7:x)
+ return title('A live recipient, then a second program','Move along the compiled instruction list. Each step reads the current source slot and updates a different destination. The private packet and ten receipt rails survive the scan.')+
+ tools([['Start',0],['First hit',946],['Ten returns',21969],['Decode',27860],['Next use',28455],['Full inverse',56910]].map(([a,i])=>btn(a,'pc',i)).join(''))+
+ tools('<button data-key=pc data-value='+Math.max(s.pc-1,0)+'>−</button><input id=cursor aria-label="Tape position" type=range min=0 max=56910 value='+s.pc+'><button data-key=pc data-value='+Math.min(56910,s.pc+1)+'>+</button>'+n(s.pc)+' / 56,910')+
+ dash([['Turns',n(counts[1])],['Profile sums',n(counts[0])],['Changes',n(moves)],['Site hits',events.length]])+
+ split(C('Actual payload visits',cap(prev)+table(['Instruction','Site','Before','After'],events.slice(-7))+'<p><small>Showing up to seven recent effective turns. Installation writes are sums. The monitor is external to the simulated packet.</small></p>'),
+ C('What survives this cut?',cap('First receipt bits, low first')+vec(Array.from(a.slice(93,103)))+cap('Recovered data · valid flag '+a[203])+vec(h)+cap('Prediction for tick 5, cut 1')+vec([val(234,3)])+'<small>Read after the indicated cut. Intermediate rails may contain scratch. The second program reads only the coefficient block and installed constants.</small>'))+note(s.pc===56910?'All input and scratch have returned. No newly created occurrence proof survives this full inverse.':'Calibration, dispatch, initialized slots and acquisition of the input readings remain physical obligations.',s.pc===56910)
+}
+function age(){
+ let m=s.age
+ return title('Different launches can reach one sheet','Choose an age bound. Every displayed launch arrives at the identical nonzero W. From then on the autonomous walk cannot distinguish their origins.')+
+ tools([1,2,3,4,5,6,7,8].map(i=>btn('≤ '+i,'age',i)).join(''))+
+ dash([['Possible launches',m+1],['Extra bits',Math.ceil(Math.log2(m+1))],['One-step inverse','1 bit'],['Full trace bound','10 letters']])+
+ split(C('The same current W',table(['Actual age','Launch / scale','Now'],Array.from({length:m+1},(_,i)=>[i,4**Math.ceil(i/2)+(i%2?' V':' W'),'W']))+'<p><small>A common small scale keeps every six-bin table positive. TV = W/4 and T²W = W/4. The two inverse branches already disagree at age one.</small></p>'),
+ C('Reversible prefix memory',Array.from({length:11},(_,i)=>'<div class=bar><span>'+i+' / 10</span><i style="width:'+((i+1)*4)+'%"></i><b>'+n(7**i)+'</b></div>').join('')+'<p><small>Bars use a logarithmic scale. Under the ten-letter bound one memory value per correct typed prefix suffices. No step counter is supplied to the reader.</small></p>'))+note('The exact sum is 329,554,457 states, or 29 bits. This is a permutation-table optimum. The native tape separately prices a concrete register layout.')
+}
+function deps(){
+ let mark=s.selector
+ const a=[['Scope','F1–F3','Which comparisons are available?','Admit a distinct shadow and the same delivered value.'],['Expression','F4–F11','Can the table be represented?','A linear row alone cannot identify its physical support.'],['Force','F12–F17','Do all compatible causes agree?','Ten valid numbers can be explained by a second launch.'],['Placement','Extra input','Did the intended slot actually change?','Redirect the actor and the tap. A correct code still arrives.'],['Execution','F18–F19','Are all demanded continuations valid?','Two actors expose the rank-20 charge correction.'],['Memory','F20–F22','What survives recovery and inversion?','An exact physical inverse can erase the entire witness.']]
+ let g='<div class=wide><svg viewBox="0 0 540 294" role="img" aria-label="Dependency paths"><defs><marker id="arr" markerWidth="6" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#487577"/></marker></defs>'
+ const coords=[[6,10],[202,10],[202,111],[6,211],[413,111],[413,211]]
+ g+='<path d="M126 43H199 M262 76V108 M126 244H156V144H199 M322 144H410 M473 177V208" marker-end="url(#arr)" stroke="#487577" stroke-width="3" fill="none"/>'
+ a.forEach(([v,b],i)=>g+=box(...coords[i],v,b,mark===i?'#ffcf9f':i===3?'#e5dfcb':'#cde7e0'))
+ return title('What must be supplied?','Trace the path from an available distinction to a reusable action. A placement claim needs evidence about physical alternatives.')+
+ tools(a.map(([v],i)=>btn(v,'selector',i)).join(''))+
+ split(C('Logical and physical inputs',g+'</svg></div>'+note('<b>'+a[mark][2]+'</b><br>'+a[mark][3],mark===3)),
+ C('Embedding the ten-bit witness',table(['Required faithfulness','Rank'],[['Within-site polar only','20'],['Charge and identical undo','20'],['Charge and two actors','22'],['All cross-site comparisons','28']])+cap('Two successive actors at site 26')+table(['Lift','Start','17','136'],[['Original',9,24,144],['Isolated 20',9,24,24],['Reusable 22',9,24,144]])+'<p><small>The second hit disappears in the cheaper isolated construction. No rank alone prevents a swap of two identical external sites.</small></p>'))+
+ note('The rank theorem concerns the entire 120-actor menu and prescribed linear tag reads. The fixed actor 17 in the acquisition tape is a restricted service.')
+}
+function render(){
+ $('nav').innerHTML=tabs.map((t,i)=>btn((i+1)+' · '+t,'tab',i)).join('')
+ $('count').textContent='0'+(s.tab+1)+' / 06'
+ $('view').innerHTML=[twin,geo,calibration,tape,age,deps][s.tab]()
+}
+document.onclick=e=>{let o=e.target.closest('[data-key]');if(o){s[o.dataset.key]=+o.dataset.value;render()}}
+document.onchange=e=>{if(e.target.id==='cursor'){s.pc=+e.target.value;render()}}
+document.onkeydown=e=>{if(/^[1-6]$/.test(e.key)){s.tab=Number(e.key)-1;render()}}
+render()
+</script></html>
