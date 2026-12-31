@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The junction experiment · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#122f38;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1250px;margin:auto;padding:28px 44px}header,footer,.line,nav,.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header,footer,.line{justify-content:space-between}header,footer,label,.small,h3{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header{border-bottom:2px solid;padding-bottom:11px}header b{color:#a14123}button,select,input{border-radius:4px;padding:8px 10px;border:1px solid #a4b7b4;background:#fffefa;color:#193b40;font:500 15px system-ui;cursor:pointer;min-height:38px;max-width:100%}button[aria-pressed=true],button.go{background:#163d44;color:white;border-color:#163d44}button:hover,select:hover{border-color:#b94a27;box-shadow:inset 0 -2px #ce5e38}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb552a;outline-offset:2px}nav{margin:16px 0}h1{font:500 clamp(32px,4vw,51px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:23px 0 6px}p{margin:5px 0 12px}#dek{font-size:17px;max-width:1000px}.controls{gap:15px;margin:18px 0;align-items:end}.controls select,.controls input{display:block;margin-top:3px}.controls label{color:#456363}.controls input{width:110px}article{background:#10333d;color:white;border-radius:7px;overflow:hidden}svg{width:100%;display:block}svg text{font:17px monospace;fill:#d5e4e2}svg .hi{fill:#ffb486;font-weight:bold}svg .ink{fill:#10333d;font-weight:bold}.frame{overflow:auto}.line{padding:12px 18px;border-bottom:1px solid #34545d;color:#b8dfd9}.line b{color:#ffb486}#math{border-top:1px solid #34545d;padding:12px 18px;font:16px/1.5 ui-monospace,monospace;color:#e4f6ee}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}section{border-top:3px solid #247567;background:#fffefa;padding:15px 17px}section:nth-child(even){border-color:#bb532b}h3{color:#2a665e;margin:0 0 6px}section:nth-child(even) h3{color:#9b4123}h2{font:500 26px/1.14 Georgia,serif;letter-spacing:-.02em;margin:5px 0 10px}section p{font-size:15px;margin:0}.note{padding:0 0 0 14px;border-left:3px solid #bf5228;max-width:1070px;margin:20px 0}footer{margin-top:20px;padding-top:10px;border-top:1px solid #9daea7;color:#456363}#panel{overflow-wrap:anywhere}small{display:none}a{color:inherit}
+@media(max-width:920px){main{padding:20px}.cards{grid-template-columns:1fr 1fr}.frame svg{min-width:885px}small{display:block;color:#bcd3ce;padding:3px 12px}nav button{flex:1 0 25%}}
+@media(max-width:540px){main{padding:15px}.cards{grid-template-columns:1fr}nav button{flex-basis:42%;font-size:14px}.controls{gap:9px}.line{padding:10px}h2{font-size:23px}}
+@media print{nav,.go,#reset{display:none}*{-webkit-print-color-adjust:exact}}
+input[type=number]{width:110px}.go{white-space:normal}.controls label{max-width:100%}svg .hi{fill:#ffc096}select{max-width:100%}</style><main>
+<header><span>Obelisk &nbsp; / &nbsp; The junction experiment</span><b id="num"></b></header>
+<nav aria-label="Experiments"></nav><h1></h1><p id="dek"></p><div class="controls"></div>
+<div id="panel" aria-live="polite"><article><div class="line small"></div><small>Scroll the diagram horizontally for all values.</small><div class="frame" tabindex="0"><svg viewBox="0 0 1080 215" role="img"></svg></div><div id="math"></div></article>
+<div class="cards"></div><p class="note"></p></div>
+<footer><span id="ref"></span><span>One load &nbsp; / &nbsp; One decoder</span></footer>
+</main>
+<script>
+const D=__DATA__, $=q=>document.querySelector(q), range=n=>Array.from({length:n},(_,i)=>i), count=x=>new Set(x).size, fmt=i=>i.toLocaleString('en-US'),bits=(q,n)=>q.toString(2).padStart(n,'0')
+const titles=['01  Junction','02  Seven bytes','03  Turn trace','04  Geometry','05  Costs']
+const init={page:0,route:0,depth:2,cmd:0,at:2,machine:0,tab:0,bound:0,k:2,budget:0};
+let s={...init},c='',v='',act={}
+const mint='#7cdbc5',amber='#ffaf7e',dim='#305760',white='#eaf6f3',grey='#9ebfbb'
+function txt(x,y,t,k='',al='start'){v+=`<text x="${x}" y="${y}" class="${k}" text-anchor="${al}">${t}</text>`}
+function rect(x,y,w,h,color,r=4){v+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`}
+function path(x,y,xx,yy,color=grey){v+=`<path d="M${x} ${y} L${xx} ${yy}" stroke="${color}" stroke-width="2" fill="none"/>`}
+function chip(x,y,w,t,color){rect(x,y,w,36,color);txt(x+w/2,y+24,t,color===dim?'':'ink','middle')}
+function sel(id,label,opts){c+=`<label>${label}<select id="${id}">${opts.map((o,i)=>`<option value="${i}" ${s[id]===i?'selected':''}>${o}</option>`).join('')}</select></label>`}
+function phase(){c+=`<label>Phase<input id="i" type="number" min="0" max="511" value="${s.i}"></label>`}
+function go(id,label,fn){c+=`<button class="go" id="${id}">${label}</button>`;act[id]=fn}
+function show(title,dek,name,val,math,panels,note,ref){
+ $('h1').textContent=title;$('#dek').textContent=dek;$('.line').innerHTML=`<span>${name}</span><b>${val}</b>`;$('#math').textContent=math
+ $('svg').innerHTML=v;$('svg').setAttribute('aria-label',name+' · '+val+' · '+math)
+ $('.cards').innerHTML=panels.map(([t,p],i)=>`<section><h3>0${i+1} / ${['Observation','Obligation','Carrier','Execution'][i]}</h3><h2>${t}</h2><p>${p}</p></section>`).join('')
+ $('.note').textContent=note;$('#ref').textContent=ref
+}
+const hit=(a,b)=>range(3).reduce((h,i)=>h^((a>>(2*i)&1)&(b>>(2*i+1)&1))^((a>>(2*i+1)&1)&(b>>(2*i)&1)),0)
+const turn=(a,b)=>hit(a,b)?a^b:b
+const edge=unpack(D.edge),point=unpack(D.point)
+function unpack(str){
+ let z=atob(str),b=new DataView(new ArrayBuffer(z.length))
+ for(let i=0;i<z.length;i++)b.setUint8(i,z.charCodeAt(i))
+ return b
+}
+const TT=range(16).map(a=>range(16).map(b=>turn(a,b)))
+const rev=D.words.map(x=>Array.from(x).reverse().join(''))
+let seen=null
+function actual(work,slots,code,a,d){
+ const N=work.byteLength/8,S=new Uint8Array(slots).fill(1)
+ for(let i=0;i<d;i++)S[i]=1+Number((code>>BigInt(i))&1n)
+ for(let i=0;i<6;i++)S[i+d]=1+(a>>i&1)
+ let count=0,from=new Uint32Array(N),values=new Uint8Array(N),xv=new Uint8Array(N),yv=new Uint8Array(N)
+ for(let i=0;i<N;i++){
+   let r=work.getInt32(i*8,true),t=r<0?~r:r,x=work.getUint16(i*8+4,true),y=work.getUint16(i*8+6,true),
+   z=S[t],p=S[x]||0,q=S[y]||0,w=(r<0?rev:D.words)[p?(q?2:1):0]
+   from[i]=count;values[i]=z;xv[i]=p;yv[i]=q
+   for(let j=0;j<w.length;j++){const h=w.charCodeAt(j);z=TT[h==120?p:h==121?q:h-48][z]}
+   if(z!==1&&z!==2)throw Error('outside rails')
+   S[t]=z;count+=w.length
+ }
+ let out=0n,ret=0
+ for(let i=0;i<d;i++)out+=BigInt(S[i]-1)<<BigInt(i)
+ for(let i=0;i<6;i++)ret+=(S[d+i]-1)<<i
+ if(!S.slice(d+7).every(t=>t===1))throw Error('Uncleared scratch')
+ return {out,ret,status:S[d+6]-1,count,from,values,xv,yv,N,code,a,d,work}
+}
+let q=BigInt(D.paths[0][2]),qo=65807n
+function sample(){
+ const p=s.machine,code=p?qo:q
+ const key=[p,code,s.cmd].join('/')
+ if(!seen||key!==seen.key)seen={key,...actual(p?point:edge,p?79:45653,code,s.cmd,p?57:56)}
+ return seen
+}
+function swapCase(){
+ q=BigInt(D.paths[s.route][s.depth])
+ qo=BigInt(D.physical.records[s.route][Math.min(2,s.depth)])
+}
+function controls(which){
+ sel('route','Junction',['11  ·  actors 1, 4','14  ·  actors 4, 1'])
+ if(which)sel('depth','Preset length',range(11))
+}
+function request(){
+ sel('cmd','Input label',range(64).map(a=>a?'Push '+a:'Pop'))
+ go('issue','Apply',()=>{const z=sample();if(s.machine)qo=z.out;else q=z.out})
+ go('rewind','Apply and reverse',()=>{let z=sample();if(s.machine)qo=z.out;else q=z.out;s.cmd=z.ret;let b=sample();if(b.out!==z.code||b.ret!==z.a)throw Error('inverse');if(s.machine)qo=b.out;else q=b.out;s.cmd=b.ret;s.round=true})
+}
+function intro(){
+ controls(false);sel('tab','Required output',['Undo one actor','Outer line only','Return both children'])
+ go('inspect','Open packet',()=>{s.depth=2;s.cmd=0;s.page=1;swapCase()})
+ const mid=[11,14][s.route],a=s.route?4:1,b=5-a
+ for(let i=0;i<2;i++){
+  const y=48+i*111,z=i===s.route?amber:dim
+  path(137,104,280,y);path(350,y,498,104)
+  chip(280,y-17,70,[11,14][i],z)
+  txt(163,y-(i? -22:0),'turn '+[1,4][i]);txt(395,y-(i? -22:0),'turn '+[4,1][i])
+  txt(644,y-6,i===s.route?'Selected path':'Other path',i===s.route?'hi':'')
+  txt(644,y+23,s.tab===1?'10 → 15':s.tab===2?'10 → '+[11,14][i]+'    +    '+[11,14][i]+' → 15':'pop '+[4,1][i]+'   /   '+fmt(BigInt(D.paths[i][2])))
+ }
+ chip(65,87,75,10,mint);chip(498,87,75,15,mint);path(609,16,609,199,dim)
+ show('Where did the junction go?','Both paths pass every guard on the same 16 starts. The diagram follows one of them through declared ports. Select what the next operation needs.',
+ 'Rank six    /    common start 10','active junction '+mid,'B(1, 4) = 0     ·     10 ⊕ '+a+' ⊕ '+b+' = 15     ·     both actions add 5',
+ [['10 → 15','The native outer line and the complete guarded action agree. Both take two calls.'],
+ [s.tab===1?'One class':'Two classes',s.tab===1?'No use of the lost contact is required in this view.':'Appending 11 → 15 to the first operand succeeds only on the upper path.'],
+ [s.tab===1?'0 extra bits':'1 extra bit','Conditional price for this pair given its outer ends. The full population costs more.'],
+ [s.tab===1?'No recovery':s.tab===2?'Split the packet':'Pop '+b,s.tab===1?'Repeated access to the composite alone cannot recreate this choice.':'The additional record must be installed while the paths can still be distinguished.']],
+ 'The first two actual line trees have literal ordinals 11,089 and 11,090. A generated comparison profile alone cannot serve as a line port.','27 §§1,6   /   Cross.obl   /   Literal.obl')
+}
+function packet(){
+ s.machine=0;controls(true);request()
+ go('look','Inspect turns',()=>{s.page=2;s.at=2})
+ const z=sample()
+ for(let j=0;j<7;j++){
+   const x=109+j*136
+   txt(x+60,31,'byte '+j,'','middle')
+   for(let i=0;i<2;i++){
+     let b=Number(((i?z.out:q)>>BigInt(8*j))&255n)
+     chip(x,50+i*73,124,bits(b,8),i?(b!==Number((q>>BigInt(j*8))&255n)?amber:mint):dim)
+   }
+ }
+ txt(14,74,'input');txt(14,146,'output');txt(109,194,'Low byte first. Orange bytes changed during this call.')
+ show('One command, seven persistent bytes','Choose a preset depth or send requests to the current packet. The two ten-call presets use the original commuting words. Every preview runs the embedded profile turns.',
+ 'label '+s.cmd+'   →   '+z.ret+'    /    status '+z.status,z.status?'accepted':'refused   ·   held',fmt(q)+'  →  '+fmt(z.out),
+ [[z.status?'Valid edge':'No edge','A zero input requests pop. A nonzero input supplies the proposed actor.'],
+ ['Return '+z.ret,'The returned label requests the inverse. The next command comes from a separate caller.'],
+ ['56 stored bits','Each command runs with 45,590 clean work slots and a separate status output. All scratch returns to zero.'],
+ [fmt(z.count),'Actual issued turns in this browser simulation. No phase, digit table or previous actor enters.']],
+ s.round?'The live exchange and its inverse recovered the starting code and request.':'Preset length chooses an input for inspection. It is never connected to the running program. Apply stores the previewed result and keeps the request selector in place.','27 §3   /   28 §§1–3   /   machine/native.json')
+}
+function micro(){
+ sel('machine','Register',['56 · word','57 · actual point']);controls(false);request()
+ const z=sample();s.at=Math.min(s.at,z.N-1)
+ c+='<label>Block (1–'+z.N+')<input type="number" min="1" max="'+z.N+'" id="at" value="'+(s.at+1)+'"></label>'
+ go('prev','−1',()=>s.at=Math.max(0,s.at-1));go('next','+1',()=>s.at=Math.min(z.N-1,s.at+1))
+ let i=s.at,r=z.work.getInt32(i*8,true),t=r<0?~r:r,x=z.xv[i],y=z.yv[i],w=(r<0?rev:D.words)[x?(y?2:1):0],p=z.values[i]
+ let inputs=range(2).map(j=>[x,y][j]?'slot '+z.work.getUint16(i*8+4+2*j,true)+' = '+[x,y][j]:'unused')
+ ;['letter','actor','hit','result'].forEach((lab,k)=>txt(14,40+48*k,lab))
+ range(w.length).forEach(l=>{
+   let a=w[l]==='x'?x:w[l]==='y'?y:Number(w[l]),h=hit(a,p);p=turn(a,p)
+   ;[w[l],a,h,p].forEach((v,k)=>chip(109+l*41,16+k*48,38,v,k===3?(p>2?amber:white):k===2&&h?mint:dim))
+ })
+ if(w.length<23)txt(779,112,'one recipient','hi')
+ const shadow=s.machine?'Point '+(qo&63n)+' → '+(z.out&63n):'Label '+s.cmd+' → '+z.ret
+ show('Inside a reversible call','Select any block to see every issued letter. A hit is mint. Orange shows a temporary value outside the two storage rails. Switch to the pointed machine to access the actual target.',
+ 'block '+fmt(i+1)+'    /    slot '+t+'    /    '+(r<0?'reverse':'forward'),'turns '+fmt(z.from[i]+1)+' – '+fmt(z.from[i]+w.length),
+ 'x   '+inputs[0]+'     ·     y   '+inputs[1]+'     ·     recipient   '+z.values[i]+' → '+p,
+ [[shadow,'Input '+fmt(z.code)+'. Status '+z.status+'. Output '+fmt(z.out)+'.'],
+ [r<0?'Undo word':'Forward word','Every x and y uses the same actual source slot throughout this block.'],
+ [s.machine?'79 slots':'45,653 slots','All nonterminal work slots return to profile 1. The active slot can take four different values across inputs.'],
+ [fmt(z.count)+' turns',(s.machine?'Direct digit stack':'Two oracle calls')+' with the same fixed actors 3, 5, 8. Transfer to external ports costs extra.']],
+ s.round?'Inverse checked. The inspection code and caller label were restored.':'The browser executes the exported instruction stream locally. The block selector is an inspection aid outside the program.','28 §§2,5   /   machine/lower.py   /   machine/physical.py')
+}
+function geometry(){
+ sel('k','Permitted pops',range(11));go('shallower','−1',()=>s.k=Math.max(0,s.k-1));go('deeper','+1',()=>s.k=Math.min(10,s.k+1))
+ const z=D.cuts[s.k],n=BigInt(z.classes)
+ for(let i=0;i<11;i++){
+  const x=55+i*92,h=D.cuts[i].width*2.55
+  rect(x,178-h,62,Math.max(2,h),i===s.k?amber:i<s.k?mint:dim)
+  txt(x+31,170-h,D.cuts[i].width,i===s.k?'hi':'','middle');txt(x+31,203,i,'','middle')
+ }
+ show('How many histories can the next answers separate?','Bar height is minimum binary width. The horizontal axis counts permitted pops. A refusal at the root is a public answer. Every cut uses the same original set of possible words.',
+ 'Pops   /   '+s.k+' of 10',fmt(n)+' cells','1 + tr(Σ⁺ ΣZ) = 1 + '+fmt(n-1n)+' = '+fmt(n),
+ [['Width '+z.width,'This many bits suffice for the selected bounded transcript. The next pop can require a finer partition.'],
+ [Object.keys(z.histogram).length+' cell sizes','A full suffix of rank r has G(10 − k, r) possible prehistories. Shorter transcripts are singletons.'],
+ ['Area / π','The weighted area is exactly '+fmt(n-1n)+'. The trace requires a panel spanning all centered cell indicators.'],
+ ['1 / 182','The symmetric crossing estimate overcounts by at most this amount before rounding under the stated calibration.']],
+ 'For equal weights on just the two junctions the oriented difference vanishes. The symmetric crossing moves from zero to 3888/2401. A supplied population and measurement precision matter.','27 §4   /   geometry/data.json   /   Geometry.lean')
+}
+function cost(){
+ let rows=[D.ledger.edge,D.space,D.physical,D.tree.exchange,D.ledger.taps]
+ sel('budget','Schedule',['56 · direct','56 · intervals','57 · pointed','69 · join','808 · all taps'])
+ sel('bound','Routing',['Addressed','Neighbor swaps'])
+ const a=rows[s.budget],n=a.narrow||a.program,u=a.slots,steps=s.bound?a.adjacentTurns:n.turns
+ for(let i=0;i<5;i++){
+   const w=rows[i],k=w.narrow||w.program,b=s.bound?w.adjacentTurns:k.turns,active=i===s.budget,y=31+i*40
+   txt(18,y,['56 direct','56 intervals','57 pointed','69 join','808 taps'][i],active?'hi':'')
+   rect(175,y-16,287*Math.log10(w.slots)/5,19,active?amber:dim)
+   txt(534,y,fmt(w.slots),active?'hi':'','end')
+   rect(563,y-16,295*Math.log10(b)/11,19,active?mint:dim)
+   txt(1055,y,fmt(b),active?'hi':'','end')
+ }
+ show('The storage minimum leaves a routing bill','The left series shows profile slots and the right series shows scheduled turns. Both scales are logarithmic. Each row prices a separate program with four-value recipient blocks.',
+ 'profile slots   /   issued turns',s.bound?'line with local constants':'addressed actor bank',
+ '4 × '+fmt(u)+' = '+fmt(4*u)+' profile coordinates     ·     '+fmt(steps)+' turns',
+ [[fmt(u)+' slots','Includes all mutable slots for this schedule. Three fixed actors and the issuer are separate.'],
+ [fmt(n.byArity[2])+' products','Each AND-controlled addition in the base program uses 23 turns. One controlled addition uses 14.'],
+ [fmt(n.letters[3]+n.letters[4]),'Live source uses in the base program. Movement of an outside operand or disposal of a receipt is extra.'],
+ [s.bound?'Local access':'Direct access',s.bound?'Restore all operand routes after each block. This is a computed count for a specific layout.':'The issued program needs a route for every source and target, even for a miss.']],
+ 'The 3,700-slot gate workspace is optimal for the stated interval rule only. The 57-bit program has a different contract and a different construction.','28 §§3–6   /   machine/ledger.json   /   machine/space.json')
+}
+function draw(f=''){
+ c='';v='';act={}
+ $('nav').innerHTML=titles.map((t,i)=>'<button id="tab'+i+'" aria-pressed="'+(s.page===i)+'">'+t+'</button>').join('')
+ $('#num').textContent='PLATE 0'+(s.page+1)+'   /   05'
+ ;[intro,packet,micro,geometry,cost][s.page]()
+ $('.controls').innerHTML=c+'<button id="reset">Reset</button>'
+ document.querySelectorAll('select,input').forEach(e=>e.onchange=()=>{
+  const n=Math.floor(+e.value)||0
+  s.round=false;s[e.id]=e.id==='at'?Math.max(0,n-1):n
+  if(e.id==='route'||e.id==='depth'){if(s.page===2)s.depth=2;swapCase()}
+  if(e.id==='machine')s.at=2
+  draw(e.id)
+ })
+ Object.entries(act).forEach(([i,g])=>$('#'+i).onclick=()=>{s.round=false;g();draw(i)})
+ $('#reset').onclick=()=>{s={...init,page:s.page};swapCase();draw('reset')}
+ titles.forEach((_,i)=>$('#tab'+i).onclick=()=>{s.page=i;draw('tab'+i)})
+ if(f)$('#'+f)?.focus({preventScroll:true})
+}
+draw()
+</script></html>

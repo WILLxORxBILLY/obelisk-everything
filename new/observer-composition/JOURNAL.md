@@ -142,3 +142,7 @@ Began at 5a9e1aef. [First checkpoint](https://github.com/WILLxORxBILLY/obelisk-e
 ## 25–26 · 2026-12-31 · Can closure build its own register?
 
 The union of individually permissible mergers need not be permissible. [25](REPORT-25.md) tests that union and, separately, the stronger equality of forced and sufficient identifications. Neither property issues a command. [26](REPORT-26.md) extracts universal conditional permutations from live profile turns and distinguishes a register's exposed bit count from its internal alphabet. Checking the shortest word exposed a second optimization. A longer AND-controlled word needs only four possible recipient values at a given stage. Parity rules out three and an anchored four-edge star suffices at every degree. The [atlas](collapse/ATLAS.md) links the proof, certificates and executable examples.
+
+## Reports 27–28 · The missing junction
+
+The two crossing histories occupy the same outer line and have exactly the same guarded action. Put the two words through the seven-byte codec. Their first undo requests demand different actors. Use the entire pop transcript as a geometry panel and as the operational separation proof. [Report 27](REPORT-27.md) gives the joint criterion, the balanced crossing obstruction and the 56, 57, 68 and 69-bit boundaries. [Report 28](REPORT-28.md) gives a compositional compiler, a tighter restricted workspace schedule, a pointed alternative and an actual two-child reversible join. [Explore](junction/index.html) or [replay](junction/ATLAS.md).

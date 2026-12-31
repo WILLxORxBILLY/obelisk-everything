@@ -29,5 +29,8 @@ def peak(w,X,n):
     return hi
 if __name__=='__main__':
     X=[q+(a<<56) for q in [0,1,10,69353063684157,3448637544685005,M-1] for a in [0,1,2,3,4,5,63]]
-    print('edge peak',peak(schedule('edge'),X,build('edge')[0]))
-    print('physical peak',peak(P,[s+(a<<57) for s in (74,2059,2318,65807,73743) for a in [0,1,2,3,4,5,63]],79))
+    e=peak(schedule('edge'),X,build('edge')[0])
+    p=peak(P,[s+(a<<57) for s in (74,2059,2318,65807,73743) for a in [0,1,2,3,4,5,63]],79)
+    assert e[:3]==(4,2,2) and p[:3]==(4,1,2)
+    print('edge peak',e)
+    print('physical peak',p)

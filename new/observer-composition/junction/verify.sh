@@ -53,4 +53,5 @@ python3 -B machine/audit.py
 python3 -B machine/space.py
 if [[ "${FULL:-1}" == 1 ]]; then wait "$streamed";streamed="";cat "$log";fi
 python3 -B machine/receipt.py
+python3 -B render.py
 echo 'Success. Verified the two coded request interfaces and the turn stream.'

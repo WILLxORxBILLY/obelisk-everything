@@ -55,6 +55,9 @@ if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='emit':
         _,_,mode,q,a,u=sys.argv
         sys.stdout.buffer.write(source(schedule(mode),initial(mode,int(q),int(a),int(u)),False)[0])
+    elif len(sys.argv)>1 and sys.argv[1]=='chunks':
+        _,_,mode,q,a,u=sys.argv
+        print(json.dumps(chunks(mode,int(q),int(a),int(u))))
     elif len(sys.argv)>1 and sys.argv[1]=='bench':
         chunks('edge',69353063684157,0,1,int(sys.argv[2]),1)
     else:

@@ -1,3 +1,9 @@
+# One junction through native execution
+
+[27 · Exact coincidence theorem](REPORT-27.md) · [28 · The live turn compiler](REPORT-28.md) · [Proof and program atlas](junction/ATLAS.md) · [Interactive explorer](junction/index.html) · [Five plates](junction/evidence/plates.pdf) · [Releases](releases/README.md)
+
+Two paths give the same composite and opposite undo demands. A fixed live-turn schedule implements the seven-byte chronological register. One unreported physical start among 63 raises the sharp persistent minimum to 57 bits. Actual binary split has a further cost.
+
 # When closure builds a register
 
 [25 · Exact collapse conditions](REPORT-25.md) · [26 · Deriving the executor](REPORT-26.md) · [Proof and program atlas](collapse/ATLAS.md) · [Interactive explorer](collapse/index.html) · [Five plates](collapse/evidence/plates.pdf) · [Releases](releases/README.md)
