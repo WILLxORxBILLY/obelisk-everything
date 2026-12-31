@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 14 · What a change can prove</title>
+<style>@@STYLE@@</style>
+<body><div class="screen">
+<header><div class="bar"><a class="logo" href="#contact"><i></i> Obelisk <span>/ 14</span></a><nav><a href="#contact">Contact</a><a href="#bank">Codes</a><a href="#moments">Moments</a><a href="#price">Costs</a></nav><button id="print">Print plates</button></div></header>
+<main>
+<div class="intro"><div class="over">Blueprint 14 <em>·</em> Receipt experiment</div>
+<h1>What a change can prove</h1>
+<p>A protected bank can distinguish idle from a change at any of 63 sites. Follow the reply to the next address, then withhold the instruction that would act on it.</p></div>
+<section id="contact">
+<div class="row"><div><div class="over">01 &nbsp; / &nbsp; Contact and reversal</div><h2>Same ending, different interaction</h2></div><button id="reset">Reset example</button></div>
+<div id="fixtures" class="row tools"></div>
+<div class="settings">
+<label>Requested site<select id="site"></select></label>
+<label>Actor <span>· (x, y)</span><select id="actor"></select></label>
+<label>Installed site 26<select id="bit"><option value="0">0x01 · reply 0</option><option value="1">0x03 · reply 1</option></select></label>
+<label>First wiring<select id="wiring"><option value="live">Real recipient</option><option value="bypass">Bypass</option><option value="wrong">Swap sites 26 and 27</option><option value="shadow">Substitute tap on copy</option></select></label>
+</div>
+<div class="row"><label class="toggle"><input id="issue" type="checkbox" checked>Issue the follow-up</label><button id="twin">Flip site 26’s private bit</button></div>
+<p id="install"></p><div id="path"></div>
+<div class="trace"><div class="row"><div id="phase"></div><div class="row tools"><button id="back">← Back</button><button id="forward">Next →</button><button class="primary" id="undo">Show undo</button></div></div>
+<label for="cursor" class="sr">Observation cut</label><input type="range" id="cursor" min="0" max="6" step="1" value="3">
+<div class="marks"><span>Loaded</span><span>First change</span><span>Receipt</span><span>Reply</span><span>Second</span><span>Returned</span><span>Undo</span></div>
+<div id="snapshot"></div><p id="desc" aria-live="polite"></p></div>
+<div class="row"><div class="over">Equal-terminal test · first contact only</div><button id="example">Load 26 with reply 1</button></div>
+<div class="scroll"><table><thead><tr><th>First wiring</th><th>Changed site</th><th>After restoration</th><th>Tap code</th><th>Decoded site</th><th>Reply</th><th>Ready site</th></tr></thead><tbody id="history"></tbody></table></div>
+<p id="verdict"></p>
+<details><summary>Which parts of this view are supplied?</summary><p>The controls vary input data and compare alternative wiring diagrams. An authorized tap observes the difference before restoration. The reply reads x bit 1 at the decoded site. The next address XORs that bit into the low bit of the decoded site. A zero address is off.</p><p>The step control is a mathematical view of successive cuts. The command to issue the next scan is a separate experimental choice. See Costs for the fixed register replay.</p></details>
+</section>
+<section id="bank">
+<div class="over">02 &nbsp; / &nbsp; The ten-bit receipt</div><h2>Where all 945 active codes fit</h2>
+<p>Each row fixes the four-bit difference y. Each column fixes the six-bit product i · y in the field with polynomial z⁶ + z + 1. Every colored cell decodes to a unique pair. Choose a cell or flip a bit to test it.</p>
+<div class="row"><div class="row tools"><button id="record">Load current tap</button><button id="idle">Idle</button><button id="unused">Unused</button></div><div id="bits"></div></div>
+<div id="decode" aria-live="polite"></div>
+<div class="scroll grid-scroll"><div id="codeGrid"></div></div>
+<div class="legend"><span><i class="active"></i>945 active</span><span><i class="same"></i>Same site</span><span><i class="gold"></i>Selected</span><span><i class="empty"></i>1 idle</span><span><i class="absent"></i>78 unused</span></div>
+<div class="row"><label>Highlight site <select id="focus"></select></label><label>Pick y <select id="weight"></select></label><div id="explain"></div></div>
+<details><summary>Why nine fixed linear measurements cannot work</summary>
+<p>For each site the kernel cannot contain any q = 1 change. The kernel is totally singular and has dimension at most four. At dimension four every nonzero coset contains an allowed change. A smaller kernel has at most eight elements and 120 allowed changes need at least 15 cosets. Each site needs at least 15 nonzero outputs and different sites need disjoint outputs. Including idle gives 946 possibilities, exceeding 512.</p>
+<p>The four-bit y drops x. Each active code has eight possible positive actors. The receiver identifies a changed site under the sparse promise and trusted wiring. It cannot infer the original actor, a trusted issuer or an unbounded event history.</p></details>
+</section>
+<section id="moments">
+<div class="over">03 &nbsp; / &nbsp; More than one site</div><h2>Recover the net changes</h2>
+<p>Try two equal differences at different sites. Their first sum M₀ vanishes. The other moments still reveal both sites. Move the second change onto the first site to erase every moment.</p>
+<div class="row tools"><button id="duo">Two sites</button><button id="cancel">Repeat and cancel</button><button id="overflow">Exceed the promise</button><button id="add">+ Add term</button></div>
+<div class="split"><div><div id="entries"></div><label class="inline">Decode up to <select id="limit"></select> distinct sites</label></div>
+<div class="trace"><div class="over">Moment readout</div><div id="syndrome"></div><div id="coeff"></div><div id="reconstruction"></div></div></div>
+<p id="momentNote" aria-live="polite"></p>
+<details><summary>How the decoder works</summary>
+<p>Each visible term is a site and its y difference. For exponent j the bank XORs all products y · iʲ. The decoder receives only the first 2t field sums. It solves the leading Hankel systems, finds roots among 63 sites, recovers the coefficients and rechecks every moment. The demonstration uses at most four events and t ≤ 4. It does not modify the native tape.</p>
+<p>Two different answers with at most t nonzero sites would have a nonzero difference on at most 2t sites. Distinct field elements give an invertible Vandermonde matrix there. This proves uniqueness under the bound, including when M₀ = 0. Outside the bound a legal-looking answer can be wrong.</p></details>
+</section>
+<section id="price"><div class="over">04 &nbsp; / &nbsp; Execution ledger</div><h2>The cost behind the receipt</h2>
+<div id="prices"></div><div id="tapeControls"></div>
+<div id="ledger"></div>
+<p>Running a finite instruction list supplies execution. The first response can change which scheduled turn has an effect. The response alone cannot make the next instruction run.</p>
+</section>
+<footer>Obelisk research · Blueprint 14 &nbsp; / &nbsp; Offline experiment &nbsp; / &nbsp; All arithmetic is local.</footer>
+</main></div>
+<div class="printing">@@PLATES@@</div>
+<script>@@CODE@@</script></body></html>
