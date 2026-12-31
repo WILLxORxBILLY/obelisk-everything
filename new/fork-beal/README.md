@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+**[Report 12 · Uniform repair of exclusion](after/repair/REPORT.md)** · [Verification](after/repair/README.md) · [Reversible tree](after/repair/CAPACITY.md) · [Grid barrier](after/repair/GRID.md)
+
 **[Report 11 · Almost-unanimous circuits](after/pure/REPORT.md)** · [Verification](after/pure/README.md) · [Local conditions](after/pure/FLATS.md) · [Rank and cost](after/pure/BIAS.md) · [Program criterion](after/pure/LEAKAGE.md) · [Interactive atlas](after/pure/atlas.html)
 
 **[Report 10 · Guarded search](after/guard/REPORT.md)** · [Interactive atlas](after/guard/atlas.html) · [Verification](after/guard/README.md) · [One-witness equivalence](after/guard/ONE.md) · [Joint lists](after/guard/LISTS.md) · [Sound route obstruction](after/guard/RESIDUE.md)
