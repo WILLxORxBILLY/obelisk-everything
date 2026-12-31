@@ -1,0 +1,17 @@
+model Trade {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read q0 = [52, 52, 52, 52, 49, 51, 51, 48, 48]
+read q1 = [201, 197, 197, 185, 181, 181, 181, 181, 177]
+read q2 = [85, 85, 82, 85, 76, 82, 79, 73, 70]
+read q3 = [22, 21, 21, 20, 19, 19, 19, 19, 18]
+read label = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+prove covers([q0,q1,q2,q3],label)
+prove covers(label,[q0,q1,q2,q3])
+read low = [0, 0, 0, 0, 1, 0, 0, 1, 1]
+read high = [1, 1, 1, 1, 1, 1, 1, 0, 0]
+read plus = [0, 0, 0, 0, 1, 0, 0, 0, 0]
+refute derive([low],plus)
+refute derive([high],plus)
+prove derive([low,high],plus)

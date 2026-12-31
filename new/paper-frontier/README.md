@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [08, when pairings cancel](08/README.md)** · [13-page PDF](08/Notes.pdf) · [Wall order](08/Orders.md) · [Converse](08/Lower.md) · [Deadlines](08/Design.md) · [Exact designs](08/Finite.md) · [Lab](08/lab.html)
+**Latest · [09, five-unit rigidity](09/README.md)** · [Proof](09/Five.md) · [General bound](09/General.md) · [Commutators](09/Construction.md) · [Joint design](09/Experiment.md) · [Lab](09/lab.html)
+
+**[08, when pairings cancel](08/README.md)** · [13-page PDF](08/Notes.pdf) · [Wall order](08/Orders.md) · [Converse](08/Lower.md) · [Deadlines](08/Design.md) · [Exact designs](08/Finite.md) · [Lab](08/lab.html)
 
 **[07, PairFold acquisition](07-walk/README.md)** · [13-page PDF](07-walk/Notes.pdf) · [Stationary theorem](07-walk/Acquisition.md) · [Two-atom optimum](07-walk/Delay.md) · [All fixed lattices](07-walk/Sparse.md) · [Lab](07-walk/lab.html) · [Six-bin exchange](07-walk/PEERS.md)
 

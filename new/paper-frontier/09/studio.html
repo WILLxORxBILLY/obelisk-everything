@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairFold · Five-unit rigidity</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ec;color:#102e40;margin:0 auto;padding:22px 3%;max-width:1080px;font:17px/1.5 system-ui}h1{font:600 clamp(32px,5vw,56px) Georgia;margin:8px 0}h2{font:600 26px Georgia;margin:0 0 12px}small{letter-spacing:.14em;font-weight:700;color:#006960}section{background:white;margin:30px 0;border-top:3px solid #19394b;padding:18px}button,select{font:inherit;border:1px solid #98aaa9;background:#f9fcfb;color:#12384a;border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#cef2ec}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{margin-left:auto}svg{display:block;width:100%;height:auto}p{max-width:80ch}output{color:#006960;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.chart{overflow-x:auto}svg{min-width:700px}section{padding:10px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; RESEARCH NOTES &nbsp; 09</small>
+<h1>Which pairings survive the cut?</h1>
+<p>Explore exact signed trades, their propagation and the calibrated six-bin experiment. The three views use different controls. On a small screen, scroll each chart horizontally.</p>
+<section><h2>01 &nbsp; Signed wall trades</h2><nav><label>Positive mass <select id="mass"><option value="0">4</option><option selected value="1">6</option><option value="2">10</option></select></label><label>Moment <select id="test"></select></label><button data-id="wall">Save SVG</button></nav>
+<div class="chart" id="wall"></div><output id="total"></output>
+<p>Rows and columns count bins from the right wall. Each occupied cell has weight +1 or −1. Contributions are listed in row order. A vanishing sum can conceal large terms.</p></section>
+<section><h2>02 &nbsp; Paired modes at the central cut</h2><nav><label>Frequencies <select id="mode"><option>1,3</option><option>1,5</option><option>3,5</option></select></label><label>Tick <select id="tick"><option value="0">n² / 32</option><option value="1" selected>n² / 32 + 1</option></select></label><label><input type="checkbox" id="scale" checked> Multiply by n⁸</label><button data-id="edges">Save SVG</button></nav><div class="chart" id="edges"></div><output id="edgeNote"></output>
+<p>Order-eight witness padded to five. Each point pairs one unordered mode with its reflected partner. The full read sums over all modes. Values use 70-digit cosine sums checked against the cut-space identity.</p></section>
+<section><h2>03 &nbsp; One installed experiment</h2><nav><label>Calibration bits <select id="bits"></select></label><label>Basis <select id="basis"></select></label><button data-id="design">Save SVG</button></nav>
+<div class="chart" id="design"></div><output id="result"></output>
+<p>Choose a basis to see its ten physical addresses. Each score minimizes over 106,754 pairs and maximizes over the selected addresses. Zero permits identical calibrated laws. The red outline marks the selected basis. All fourteen preserve continuous rank.</p></section>
+<script>
+const [W,S,J]=DATA_HERE;
+const $=id=>document.getElementById(id),ink='#13344a',teal='#00766f',red='#bf4b29',muted='#496479',pale='#e2e9e9'
+function txt(x,y,t,size=16,c=ink,anchor='start',w=400){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function put(id,h,body){$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+id+'">'+rect(0,0,960,h,'white')+body+'</svg>'}
+function opts(id,l,i){$(id).innerHTML=l.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('');$(id).value=i}
+function reset(){let w=W[+$('mass').value];opts('test',w.tests.map(([a,b,c])=>'M('+a+', '+b+')'+(c?'  ≠ 0':'')),w.tests.findLastIndex(t=>!t[2]));wall()}
+function wall(){
+ let w=W[+$('mass').value],[a,b,val]=w.tests[+$('test').value],z=i=>(i%2?-1:1)*(2*i+1),k=w.D.at(-1)[0],d=355/(k+1),x=52,y=90
+ let g=txt(25,38,'Mass '+w.Q+'   /   Order '+w.K,23,ink,'start',700)+txt(450,38,'Signed terms of M('+a+', '+b+')',22,ink,'start',700)
+ for(let i=0;i<=k;i++){
+  g+=txt(x+(i+.5)*d,y-12,i,15,muted,'middle')+txt(x-13,y+d*(i+.5)+5,i,15,muted,'end')
+  for(let j=0;j<=i;j++)g+=rect(x+j*d,y+i*d,d-2,d-2,'#f1f4f3')
+ }
+ let terms=w.D.map(([i,j,s])=>s*(z(i)**a*z(j)**b+z(i)**b*z(j)**a)),max=Math.max(...terms.map(Math.abs)),h=372/terms.length
+ w.D.forEach(([i,j,s],l)=>{
+  let c=terms[l],r=128*Math.abs(c)/max,Y=74+(l+.5)*h
+  g+=rect(x+j*d,y+i*d,d-2,d-2,s>0?teal:red)+txt(x+(j+.5)*d-1,y+(i+.5)*d+6,s>0?'+':'−',22,'white','middle',700)
+  g+=txt(457,Y+5,i+' , '+j,14,muted)+rect(645-(c<0?r:0),Y-h*.32,Math.max(.6,r),h*.64,c>0?teal:red)+txt(929,Y+5,c.toLocaleString('en-US'),14,ink,'end')
+ })
+ g+=rect(645,71,1,379,ink)+txt(53,484,'Positive cells',17,teal)+txt(224,484,'Negative cells',17,red)+txt(926,484,'Sum   '+val.toLocaleString('en-US'),18,ink,'end',700)
+ put('wall',506,g);$('total').textContent=w.terms.map(([i,j,s],l)=>(s<0?' − ':l?' + ':'')+'W('+i+', '+j+')').join('')+'   ·   cost '+(a+b+2*(a%2))
+}
+function edges(){
+ let odd=+$('tick').value,norm=$('scale').checked,m=$('mode').value,points=S[m].map(([n,a,b,c])=>[n,...(odd?[c/2,c/2,c]:[a,b,0]).map(y=>y*(norm?n**8:1))])
+ let g=txt(28,39,'Modes '+m+'   /   '+(odd?'odd':'even')+' tick',23,ink,'start',700)+txt(928,39,norm?'Signed contribution × n⁸':'Signed contribution',18,muted,'end')
+ let peak=Math.max(...points.flatMap(z=>z.slice(1).map(Math.abs))),fx=n=>130+760*Math.log2(n/16)/5,fy=v=>224-130*v/peak
+ for(let f of [-1,-.5,0,.5,1])g+=rect(119,fy(f*peak),794,1,f? pale:muted)+txt(107,fy(f*peak)+5,f?(f*peak).toExponential(2):'0',15,ink,'end')
+ points.forEach(([n])=>{g+=txt(fx(n),383,n,15,muted,'middle')})
+ ;[1,2,3].forEach((j,i)=>{
+ let c=[teal,red,ink][i]
+ g+='<polyline points="'+points.map(p=>fx(p[0])+','+fy(p[j])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(j===1?5:2.5)+'" '+(j===2?'stroke-dasharray="7 6"':'')+'/>'
+ for(let p of points)g+='<circle cx="'+fx(p[0])+'" cy="'+fy(p[j])+'" r="'+(j===1?5:3)+'" fill="'+c+'"/>'
+ g+=rect(120+245*i,420,21,4,c)+txt(150+245*i,428,['Low edge','Reflected edge','Pair sum'][i],17,c)
+ })
+ g+=txt(931,383,'n',16,ink)
+ put('edges',451,g);$('edgeNote').textContent=odd?'The two individual traces coincide. Their sum doubles.':'The reflection reverses the sign. The sum is exactly zero.'
+}
+function design(){
+ let j=+$('basis').value,R=J.rows[+$('bits').value],B=J.bases[j],max=Math.max(1,...R.bounds.map(z=>z[0]))
+ let g=txt(24,40,'Basis '+j+'   /   '+(R.bits?R.bits+' bits':'ideal'),23,ink,'start',700)+txt(430,40,'Worst squared Hellinger distance × 10⁶',21,ink,'start',700)
+ for(let a=0;a<3;a++)g+=txt(151+a*84,91,'cut '+a,16,muted,'middle')
+ J.schedule.forEach(([t,i],k)=>{
+ let x=114+i*84,y=105+62*(t-1),on=B.includes(k)
+ if(!i)g+=txt(93,y+32,'tick '+t,17,ink,'end')
+ g+=rect(x,y,74,53,on?teal:pale,6)+txt(x+37,y+33,on?'read':'—',16,on?'white':muted,'middle')
+ })
+ g+=txt(30,397,'Gap   '+(J.gap[j]===4?'1 / 320':'1 / 1280'),22,ink,'start',700)
+ R.bounds.forEach(([a,b],i)=>{
+ let y=78+i*25,x=481,v=a/max*340,c=a&&R.winners.includes(i)?teal:muted
+ if(i===j)g+='<rect x="423" y="'+(y-15)+'" width="512" height="24" fill="none" stroke="'+red+'" stroke-width="2"/>'
+ g+=txt(461,y+2,i,15,ink,'end')+rect(x,y-11,v,14,c)+txt(922,y+2,(a/1e11).toFixed(5),15,c,'end')
+ })
+ put('design',445,g);$('result').textContent=R.bounds[j][0]?'J = '+(R.bounds[j][0]/1e17).toPrecision(7)+'   ·   '+(R.winners.includes(j)?'information optimum':'below optimum'):'Indistinguishable under allowed calibration error.'
+}
+opts('basis',J.bases.map((_,i)=>i),8);opts('bits',J.rows.map(r=>r.bits||'ideal'),2)
+for(let [id,fn] of Object.entries({mass:reset,test:wall,mode:edges,tick:edges,scale:edges,basis:design,bits:design}))$(id).onchange=fn
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{let id=b.dataset.id,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+reset();edges();design()
+</script></html>
