@@ -44,3 +44,21 @@ python3 -IB lattice.py | diff -u lattice.log -
 ~~~sh
 python3 -IB width.py | diff -u width.log -
 ~~~
+
+## Offline atlas
+
+[Interactive HTML](atlas.html) · [Embedded data](atlas.json) · [Template](template.html) · [Assembler](atlas.py) · [Log](atlas.log) · [Render tests](render.py) · [Checks](render.log)
+
+| Plates | Inspect |
+|---|---|
+| [01](figures/sign.png) · [02](figures/eliminate.png) · [03](figures/walk.png) · [04](figures/price.png) | Orientation, dense overlaps, the actual capacity walk and asymptotic pricing |
+| [05](figures/orbits.png) · [06](figures/width.png) · [07](figures/cube.png) | Colour orbits, width and the surviving affine answer cube |
+| [08](figures/taps.png) · [09](figures/guard.png) | Actual measured differences and thirteen window controls |
+| [10](figures/mass.png) · [11](figures/cnf.png) · [12](figures/scope.png) | Change the mass and retained slots, inspect CNF prefixes, trace dependencies |
+
+~~~sh
+python3 -IB atlas.py | diff -u atlas.log -
+python3 -IB render.py | diff -u render.log -
+~~~
+
+Use Playwright for Python and /usr/bin/chromium with the recorded browser version and fonts for exact PNG replay. No network connection is needed by the HTML. The two mathematical source replays use distinct Lean versions as indicated in G6. Native evidence uses the pinned evaluator of the [parent study](../../native/README.md) and [StandardReplay](../../standard/README.md). No task here changes the underlying language.

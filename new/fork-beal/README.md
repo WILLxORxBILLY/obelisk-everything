@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-[Report 16 · Constructive Force](after/closure/REPORT.md) · [Verification](after/closure/README.md) · [Signed descent](after/closure/CLOSURE.md) · [Simultaneous sample](after/closure/COMMON.md)
+[Report 16 · Constructive Force](after/closure/REPORT.md) · [Verification](after/closure/README.md) · [Signed descent](after/closure/CLOSURE.md) · [Simultaneous sample](after/closure/COMMON.md) · [Graph](after/closure/graph/README.md) · [Selective aperture](after/closure/aperture/README.md) · [Atlas](after/closure/atlas.html)
 
 [Report 15 · Lifted observations and certified selection](after/lift/REPORT.md) · [Verification](after/lift/README.md) · [Compiler](after/lift/LIFT.md) · [Separation](after/lift/BARRIER.md) · [Higher degrees](after/lift/SWITCH.md) · [Literal CNFs](after/lift/BRIDGE.md) · [Interactive atlas](after/lift/atlas.html)
 

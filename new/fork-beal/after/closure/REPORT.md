@@ -1,12 +1,14 @@
 # Report 16 · How far can the compiler go?
 
+[Interactive atlas](atlas.html) · [Twelve static plates](README.md#offline-atlas) · [Source and verification](README.md)
+
 [Verification index](README.md) · [Report 15](../lift/REPORT.md) · [December 21 evidence](../../PROVENANCE.md)
 
 ## 1. Remove the occurrence bound
 
 [Proof and exact reduction](CLOSURE.md) · [Simultaneous sampler](COMMON.md)
 
-Every fixed-degree binary phase multiplied by a polynomial-width, discoverable rational stream admits uniform deterministic signed estimation on every restriction. The two parts may share every input. Translated products lower degree while the stream pairs its states. They give squared averages. To recover the missing sign, descend through the child with the larger estimated magnitude. A bias large enough to matter cannot reverse along that path. One final evaluation orients the answer. This chooses a sign anchor. A verified witness requires the subsequent conservative walk and an independent check.
+Every fixed-degree binary phase multiplied by a bounded, polynomial-width, discoverable rational stream admits uniform deterministic signed estimation on every restriction. The two parts may share every input. Translated products lower degree while the stream pairs its states. They give squared averages. To recover the missing sign, descend through the child with the larger estimated magnitude. A bias large enough to matter cannot reverse along that path. One final evaluation orients the answer. This chooses a sign anchor. A verified witness requires the subsequent conservative walk and an independent check.
 
 The result extends to polynomially many simultaneous equations and alternatives under the printed expansion and per-character hypotheses. It supplies conservative capacities for the corresponding actual $D_m$ programs with the Report 12 parameters. A second construction produces one explicit sample for a whole polynomial list of disclosed tests. Neither uses the answer or a counting oracle.
 
@@ -18,13 +20,13 @@ The equivalence at the unrestricted boundary is precise. Even mean estimation fo
 
 Claude's all-size theorem at a45c65e2 makes the distinction exact. There are $B_n=(3^n+3)/6$ colour orbits on $n\ge1$ ports, so there are $2^{B_n}$ possible response languages and the sharp worst-case response record needs $B_n$ bits. The realization may use very large graphs.
 
-With the additional promise of a nonempty response, real rank below three on all cuts in even one order forces every word to be possible. At rank three exact response compilation from a graph is equivalent to $P=NP$, even with a baseline colouring supplied. The rank concerns a boundary after existentially hiding interior vertices. Constructing a hidden witness can already be SAT-hard as a search task for full relations under a feasibility promise. Conversely, the explicit affine graphs have exponential rank in **every** order but admit exact prefix counts and witness construction by elimination. A graph record, a computed answer, a feasible extension and a particular earlier colouring are four different outputs.
+With the additional promise of a nonempty response, real rank below three on all cuts in even one order forces every word to be possible. At a rank budget of three exact response compilation from a graph is equivalent to $P=NP$, even with a baseline colouring supplied. The rank concerns a boundary after existentially hiding interior vertices. Constructing a hidden witness can already be SAT-hard as a search task for full relations under a feasibility promise. Conversely, the explicit affine graphs have exponential rank in **every** order but admit exact prefix counts and witness construction by elimination. A graph record, a computed answer, a feasible extension and a particular earlier colouring are four different outputs.
 
 ## 3. A stronger pricing barrier and a working certificate
 
 [Derivative norm proof and literal formulas](NORM.md)
 
-For three complete graphs with private edge bits, each cubic term shares variables with many others. Even with twice the necessary budget, signed prices using only bounded higher-degree interaction and polynomial rank in arbitrary individual orders need superpolynomial total weight. This holds up to interaction degree $o(m/\log m)$ on cliques of side $m$. The restriction is on the price, not an unrestricted computational lower bound.
+For three complete graphs with private edge bits, each cubic term shares variables with many others. Even with twice the necessary budget, signed prices using only bounded higher-degree interaction and polynomial rank in arbitrary individual orders need superpolynomial total weight. This holds up to interaction degree $o(m/\log m)$ on cliques of side $m$. The lower bound concerns this form of price.
 
 The compiler uses a uniform subspace of shifts, giving a conservative bound by a mean square on cosets. On literal G1 instances with additional restrictions it charges only the larger event. On 523 input bits, 1,604 quadratic contractions suffice for a 20.37% reservation at a 25% budget and a verified model of a 569,954-bit formula. Extra restrictions can make other proofs much cheaper. The pricing lower bound is for the larger event alone.
 
@@ -40,7 +42,7 @@ The shared four-tick fixture uses cuts 012 / 01 / 012 / 01. The native body comp
 
 [Exact mass profile and witness files](MASS.md)
 
-For two atoms with known margins exactly slots 8 and 10 suffice among the ten channels. They are the unique minimal fixed plan. If the issuer may see the margins before selecting a channel, one reading suffices in the worst case. Ten fixed readings first become necessary for integer mass 19. These results are about recovering the population. They do not license skipping prescribed events in a physical audit. Actual aligned and crossed records produce one, one and two extendible prefixes respectively for the ten-, two- and one-reading CNFs on square 24.
+For two atoms with known margins exactly slots 8 and 10 suffice among the ten channels. They are the unique optimal fixed plan. If the issuer may see the margins before selecting a channel, one reading suffices in the worst case. Ten fixed readings first become necessary for integer mass 19. These results are about recovering the population. They do not license skipping prescribed events in a physical audit. Actual aligned and crossed records produce one, one and two extendible prefixes respectively for the ten-, two- and one-reading CNFs on square 24.
 
 ## 6. What low width would really buy
 
