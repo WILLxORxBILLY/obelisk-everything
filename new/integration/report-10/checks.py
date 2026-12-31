@@ -89,6 +89,23 @@ def arithmetic():
                 k=max(k for k in range(n+1) if (r-1)*k+ceil(F(k,3 if 5*(r*q)-q>=5 else 2))<=n)
                 assert price.exact(n,p)==2*n-k
                 law+=1
+    assert price.exact(9,F(5,8))==14
+    assert price.exact(1075200,F(2,3))==1720320
+    assert price.exact(16862860541952,F(2,3))==26980576867124
+    hubs=0
+    for r in range(3,41):
+        for j in range(2,r+1):
+            u=F(4,j+3)
+            q=1/(r-1+u)
+            assert (j*j*u-(j-1+u)-(j-1)*(1-u))**2==4*(j-1+u)*(j-1)*(1-u)
+            assert j*j*u-(j-1+u)-(j-1)*(1-u)>0
+            # Two rational eigenvalues determine the attaining residual matrix.
+            g=(r-j)*q
+            assert 1-g+(j-1)*q*(1-u)/(j-1)==j*q
+            n=(r-1)*(j+1)+1
+            assert price.exact(n,1-q)==2*n-j-1
+            hubs+=1
+    print(hubs,'exact hub-star crossings, two large charged fibres')
     curves=[]
     for r in range(3,41):
         qb=F(5,5*r-1)

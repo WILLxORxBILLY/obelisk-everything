@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bit through every toggle · Obelisk 10</title>
+<style>
+:root{--ink:#102c3d;--sub:#456271;--teal:#086f67;--hot:#b64019;--ln:#c7d6d5;--bg:#eef3f1;--blue:#3658ae;--gold:#ffdc92}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}header,.hero{background:var(--ink);color:#fff}
+nav,main{max-width:1190px;margin:auto}nav{display:flex;align-items:center;gap:20px;padding:17px 25px;flex-wrap:wrap;font-size:14px}a{color:inherit;text-underline-offset:5px}nav b{margin-right:auto;letter-spacing:2px;font-size:13px}
+section{padding:34px 25px;border-bottom:1px solid var(--ln)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,4.5vw,52px)/1.1 Georgia,serif;letter-spacing:-1.3px;margin:10px 0}
+h2{font-size:clamp(31px,3.6vw,44px)}h3{font-size:17px}small{color:var(--teal);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:760}p{max-width:930px;color:var(--sub);margin:9px 0 14px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);border-radius:11px;margin:18px 0 16px;padding:19px 0}.hero div{padding:0 22px}.hero div+div{border-left:1px solid #57737d}.hero small{color:#b6e1d9}.hero strong{display:block;font:normal 31px Georgia,serif;margin:8px 0}.hero div:nth-child(2) strong{color:var(--gold)}.hero span{font-size:14px;color:#dfedf0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--ln);background:white;border-radius:12px;padding:20px;min-width:0;box-shadow:0 5px 12px #162a3004}.card p,label,button,select,input,summary,.note,.fine{font-size:14px}label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0}input,select,button{accent-color:var(--teal);font-family:inherit;color:var(--ink);background:#fff;border:1px solid #a4b7bf;padding:8px 11px;border-radius:6px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd9d00;outline-offset:2px}
+input[type=range]{padding:0;flex:1}input[type=number]{width:100px}svg{width:100%;display:block;max-width:570px;margin:9px auto}svg text{font-family:system-ui,sans-serif}
+.flex{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.note{border-left:3px solid var(--teal);background:#edf5f2;padding:12px 14px;border-radius:5px;margin-top:12px;overflow-wrap:anywhere}
+.hot{background:#fcf0eb;border-color:var(--hot)}
+summary{color:var(--teal);margin:12px 0}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.wide{margin-top:16px}footer{padding:20px;color:var(--sub)}#calls button{flex:1 0 40px}#bit{font-size:23px;color:var(--teal);font-weight:650}
+@media(max-width:830px){.duo{grid-template-columns:1fr}.card{padding:16px}section{padding:25px 15px}nav{gap:12px}nav b{width:100%}.hero{grid-template-columns:1fr;gap:10px;padding:14px}.hero div{padding:0}.hero div+div{border:0;border-top:1px solid #476372;padding:9px 0 0}.hero strong{display:inline-block;font-size:23px;margin:0 0 2px 14px}.hero span{display:block;font-size:13px}small{font-size:11px}.card h3{font-size:16px}svg{margin:10px auto}label{gap:9px}}
+</style></head><body>
+<header><nav><b>OBELISK &nbsp; / &nbsp; 10</b><a href="#price">Dimension</a><a href="#operate">Run a word</a><a href="#matrix">Common readout</a><a href="#boundary">Threshold</a><a id="export" download="toggle-data.json">Save data</a></nav></header>
+<main>
+<section id="price">
+<small>10.1 &nbsp; / &nbsp; Closed reversible memory</small>
+<h1>One bit through every toggle</h1>
+<p>A hidden case determines which command flips the final answer. The device must work for every finite sequence with a single read at the end. All stored dimensions count. The graphs use squared bias p = (1 − 2e)², where e is worst-case error.</p>
+<div class="hero">
+<div><small>Cases</small><strong id="cases"></strong><span>Independent toggle requests</span></div>
+<div><small>Quantum dimension</small><strong id="dim"></strong><span id="basis"></span></div>
+<div><small>Classical points</small><strong id="class"></strong><span>For every positive advantage</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>What changes at seven cases?</h3>
+<div id="stair"></div>
+<label>Squared bias <input type="range" min="500" max="1000" value="643" id="p"><output id="pp"></output></label>
+<div class="flex" id="presets"></div>
+<div class="note" id="seven"></div>
+</article>
+<article class="card"><h3>Price the same bias for other case counts</h3>
+<div id="cost"></div>
+<label>Independent cases <input type="range" min="1" max="40" value="7" id="n"><output id="nn"></output></label>
+<div class="note" id="reason"></div>
+<details><summary>How to use the algebraic rule</summary><p>Green marks a closed answer. Where a blue interval appears, the integer shortcuts alone do not decide. Report 10 gives the exact finite root calculation. Run the command below from its source folder for the current point. Large tests can be expensive.</p><pre id="cmd"></pre></details>
+</article></div>
+</section>
+<section id="operate">
+<small>10.2 &nbsp; / &nbsp; An exact eleven-dimensional construction</small>
+<h2>Follow the relative sign</h2>
+<p>Seven cases, squared bias 9/14. Load an edge. Each toggle changes signs on the far side of that edge. Only the loaded edge’s relative sign controls the answer. The diagram exposes the state for inspection. The machine has no history wire.</p>
+<div class="duo">
+<article class="card"><h3>Eight subspaces, seven possible inputs</h3><div id="graph"></div>
+<label>Loaded case<select id="chosen"></select></label>
+<label>Initial answer<select id="init"><option>0</option><option>1</option></select></label>
+<p>Apply a toggle. A highlighted button has occurred an odd number of times.</p><div id="calls" class="flex"></div>
+<button id="clear">Clear word</button><span id="length" class="fine"></span>
+</article>
+<article class="card"><h3>Encoded amplitudes in the whole register</h3>
+<div id="amps"></div>
+<p>Six row coordinates and five column coordinates carry the state together. The two colors indicate amplitude sign.</p>
+<div class="note" aria-live="polite"><div id="bit"></div><div id="expect"></div></div>
+<details><summary>Inspect the exact basis amplitudes</summary><pre id="vector"></pre></details>
+</article></div>
+</section>
+<section id="matrix">
+<small>10.3 &nbsp; / &nbsp; Measurement feasibility</small>
+<h2>Which entries keep the readout physical?</h2>
+<p>The block K maps five column coordinates into six row coordinates. An admissible binary readout requires K to be a contraction. Orange and green indicate negative and positive entries. Outlined cells belong to the seven tests.</p>
+<div class="duo">
+<article class="card"><h3>Inspect the rectangular block</h3><div id="heat"></div>
+<label>Keep<select id="mode"><option>All entries</option><option>All except the closing corner</option><option>Only requested edges</option></select></label>
+</article>
+<article class="card"><h3>Exact acceptance test</h3><div id="spectrum"></div>
+<div class="note" id="accepted"></div><p id="why"></p>
+<details><summary>Exact entries in the chosen block</summary><pre id="entries"></pre></details>
+</article></div>
+</section>
+<section id="boundary">
+<small>10.4 &nbsp; / &nbsp; Shared decoder obstruction</small>
+<h2>Three centers must fit one measurement</h2>
+<p>Link three groups of r edges in a path. Each group has r − 1 dimensions. At each end the private leaf directions must capture at least t = 1 − (r − 1)q from one remaining vector, with q = 1 − p. Their simultaneous capacity depends on the overlap.</p>
+<div class="duo">
+<article class="card"><h3>Residual vectors after the middle projection</h3><div id="resid"></div>
+<label>Hub degree <input id="r" type="range" min="3" max="24" value="3"><output id="rr"></output></label>
+<label>Ratio t / q <input id="ratio" type="range" min="0" max="100" value="80"><output id="rt"></output></label>
+<div class="flex"><button id="equal">Exact crossing</button><button id="saturate">Local saturation</button></div>
+</article>
+<article class="card"><h3>Required and available capture per end</h3><div id="crossing"></div>
+<div class="note" id="verdict"></div><p>At 4/5 the best two-way separation just pays both demands. Beyond it the individual counts still fit. The joint read fails.</p>
+</article></div>
+</section>
+<footer>Integration Report 10 · Finite trees and algebraic thresholds · Offline edition. Display decimals are rounded. The decision controls compare integers.</footer>
+</main>
+<script>const data={"seven":{"K":[["sqrt(91)/14","0","sqrt(91)/14","0","0"],["sqrt(35)/14","0","-sqrt(35)/14","0","3*sqrt(14)/14"],["sqrt(7)/7","sqrt(2)/2","-sqrt(7)/14","0","-sqrt(70)/28"],["sqrt(7)/7","-sqrt(2)/2","-sqrt(7)/14","0","-sqrt(70)/28"],["-sqrt(7)/14","0","sqrt(7)/7","sqrt(2)/2","sqrt(70)/28"],["-sqrt(7)/14","0","sqrt(7)/7","-sqrt(2)/2","sqrt(70)/28"]],"basisMasks":[0,0,9,17,34,66,1,1,2,2,4],"excess":"3/14","labels":[{"edge":"HL","preparations":[["sqrt(13)/6","sqrt(5)/6","0","0","0","0","sqrt(2)/2","0","0","0","0"],["sqrt(13)/6","sqrt(5)/6","0","0","0","0","-sqrt(2)/2","0","0","0","0"]]},{"edge":"HR","preparations":[["sqrt(13)/6","-sqrt(5)/6","0","0","0","0","0","0","sqrt(2)/2","0","0"],["sqrt(13)/6","-sqrt(5)/6","0","0","0","0","0","0","-sqrt(2)/2","0","0"]]},{"edge":"H0","preparations":[["0","sqrt(2)/2","0","0","0","0","0","0","0","0","sqrt(2)/2"],["0","sqrt(2)/2","0","0","0","0","0","0","0","0","-sqrt(2)/2"]]},{"edge":"L1","preparations":[["0","0","sqrt(2)/2","0","0","0","1/3","sqrt(14)/6","0","0","0"],["0","0","sqrt(2)/2","0","0","0","-1/3","-sqrt(14)/6","0","0","0"]]},{"edge":"L2","preparations":[["0","0","0","sqrt(2)/2","0","0","1/3","-sqrt(14)/6","0","0","0"],["0","0","0","sqrt(2)/2","0","0","-1/3","sqrt(14)/6","0","0","0"]]},{"edge":"R3","preparations":[["0","0","0","0","sqrt(2)/2","0","0","0","1/3","sqrt(14)/6","0"],["0","0","0","0","sqrt(2)/2","0","0","0","-1/3","-sqrt(14)/6","0"]]},{"edge":"R4","preparations":[["0","0","0","0","0","sqrt(2)/2","0","0","1/3","-sqrt(14)/6","0"],["0","0","0","0","0","sqrt(2)/2","0","0","-1/3","sqrt(14)/6","0"]]}],"minor":"-45/392"},"breaks":[{"one":3,"p":"9/14","r":3,"saturation":"2/3","three":7,"two":5},{"one":4,"p":"14/19","r":4,"saturation":"3/4","three":10,"two":7},{"one":5,"p":"19/24","r":5,"saturation":"4/5","three":13,"two":9},{"one":6,"p":"24/29","r":6,"saturation":"5/6","three":16,"two":11},{"one":7,"p":"29/34","r":7,"saturation":"6/7","three":19,"two":13},{"one":8,"p":"34/39","r":8,"saturation":"7/8","three":22,"two":15},{"one":9,"p":"39/44","r":9,"saturation":"8/9","three":25,"two":17},{"one":10,"p":"44/49","r":10,"saturation":"9/10","three":28,"two":19},{"one":11,"p":"49/54","r":11,"saturation":"10/11","three":31,"two":21},{"one":12,"p":"54/59","r":12,"saturation":"11/12","three":34,"two":23},{"one":13,"p":"59/64","r":13,"saturation":"12/13","three":37,"two":25},{"one":14,"p":"64/69","r":14,"saturation":"13/14","three":40,"two":27},{"one":15,"p":"69/74","r":15,"saturation":"14/15","three":43,"two":29},{"one":16,"p":"74/79","r":16,"saturation":"15/16","three":46,"two":31},{"one":17,"p":"79/84","r":17,"saturation":"16/17","three":49,"two":33},{"one":18,"p":"84/89","r":18,"saturation":"17/18","three":52,"two":35},{"one":19,"p":"89/94","r":19,"saturation":"18/19","three":55,"two":37},{"one":20,"p":"94/99","r":20,"saturation":"19/20","three":58,"two":39},{"one":21,"p":"99/104","r":21,"saturation":"20/21","three":61,"two":41},{"one":22,"p":"104/109","r":22,"saturation":"21/22","three":64,"two":43},{"one":23,"p":"109/114","r":23,"saturation":"22/23","three":67,"two":45},{"one":24,"p":"114/119","r":24,"saturation":"23/24","three":70,"two":47},{"one":25,"p":"119/124","r":25,"saturation":"24/25","three":73,"two":49},{"one":26,"p":"124/129","r":26,"saturation":"25/26","three":76,"two":51},{"one":27,"p":"129/134","r":27,"saturation":"26/27","three":79,"two":53},{"one":28,"p":"134/139","r":28,"saturation":"27/28","three":82,"two":55},{"one":29,"p":"139/144","r":29,"saturation":"28/29","three":85,"two":57},{"one":30,"p":"144/149","r":30,"saturation":"29/30","three":88,"two":59},{"one":31,"p":"149/154","r":31,"saturation":"30/31","three":91,"two":61},{"one":32,"p":"154/159","r":32,"saturation":"31/32","three":94,"two":63},{"one":33,"p":"159/164","r":33,"saturation":"32/33","three":97,"two":65},{"one":34,"p":"164/169","r":34,"saturation":"33/34","three":100,"two":67},{"one":35,"p":"169/174","r":35,"saturation":"34/35","three":103,"two":69},{"one":36,"p":"174/179","r":36,"saturation":"35/36","three":106,"two":71},{"one":37,"p":"179/184","r":37,"saturation":"36/37","three":109,"two":73},{"one":38,"p":"184/189","r":38,"saturation":"37/38","three":112,"two":75},{"one":39,"p":"189/194","r":39,"saturation":"38/39","three":115,"two":77},{"one":40,"p":"194/199","r":40,"saturation":"39/40","three":118,"two":79}],"values":{"K":[[0.6813851438692469,0.0,0.6813851438692469,0.0,0.0],[0.4225771273642583,0.0,-0.4225771273642583,0.0,0.8017837257372732],[0.37796447300922725,0.7071067811865476,-0.18898223650461363,0.0,-0.2988071523335984],[0.37796447300922725,-0.7071067811865476,-0.18898223650461363,0.0,-0.2988071523335984],[-0.18898223650461363,0.0,0.37796447300922725,0.7071067811865476,0.2988071523335984],[-0.18898223650461363,0.0,0.37796447300922725,-0.7071067811865476,0.2988071523335984]],"psi":[[[0.6009252125773316,0.37267799624996495,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.0],[0.6009252125773316,0.37267799624996495,0.0,0.0,0.0,0.0,-0.7071067811865476,0.0,0.0,0.0,0.0]],[[0.6009252125773316,-0.37267799624996495,0.0,0.0,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0],[0.6009252125773316,-0.37267799624996495,0.0,0.0,0.0,0.0,0.0,0.0,-0.7071067811865476,0.0,0.0]],[[0.0,0.7071067811865476,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7071067811865476],[0.0,0.7071067811865476,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.7071067811865476]],[[0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.3333333333333333,0.6236095644623235,0.0,0.0,0.0],[0.0,0.0,0.7071067811865476,0.0,0.0,0.0,-0.3333333333333333,-0.6236095644623235,0.0,0.0,0.0]],[[0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.3333333333333333,-0.6236095644623235,0.0,0.0,0.0],[0.0,0.0,0.0,0.7071067811865476,0.0,0.0,-0.3333333333333333,0.6236095644623235,0.0,0.0,0.0]],[[0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.0,0.3333333333333333,0.6236095644623235,0.0],[0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.0,-0.3333333333333333,-0.6236095644623235,0.0]],[[0.0,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,0.3333333333333333,-0.6236095644623235,0.0],[0.0,0.0,0.0,0.0,0.0,0.7071067811865476,0.0,0.0,-0.3333333333333333,0.6236095644623235,0.0]]]},"spectra":[[1.0,1.0,1.0,1.0,1.0],[1.3327793237,1.0,1.0,1.0,0.3100778192],[1.2142857143,1.1220145666,1.0,1.0,0.1636997191]]};</script>
+<script>"use strict";
+const $=id=>document.getElementById(id), wr=(id,s)=>$(id).textContent=s;
+const I='#102c3d',S='#456271',G='#08776d',B='#355eb0',R='#b0401c',L='#c8d7d6',P='#edf3f1',W='#fff',Y='#ffdc92';
+const line=(x,y,u,v,c=L,k=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>';
+const txt=(x,y,s,c=I,size=15,w=475,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+a+'">'+s+'</text>';
+const rect=(x,y,w,h,c=P,r=5)=>'<rect x="'+x+'" y="'+y+'" rx="'+r+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const pt=(x,y,c=G,r=5,s=W)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.6"/>';
+const draw=(id,h,s)=>$(id).innerHTML='<svg role="img" aria-label="'+$(id).closest('article').querySelector('h3').textContent+'" viewBox="0 0 500 '+h+'">'+s+'</svg>';
+const curve=(a,c,k=3)=>'<polyline stroke-width="'+k+'" stroke="'+c+'" fill="none" points="'+a.map(x=>x.join(',')).join(' ')+'"/>';
+const cases=data.seven.labels, mat=data.values.K;
+$('export').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+function cost(n,a,b){
+ if(2*a===b)return [2*Math.ceil(n/2),2*Math.ceil(n/2),'Pauli pairs'];
+ if(a===b)return [2*n,2*n,'Orthogonal pairs'];
+ const q=b-a,r=Math.ceil(b/q);
+ let lo=Math.floor(2*n/(2*r-1)),hi=Math.floor((n-1)/(r-1)),tag='Integer counts';
+ if(r*q===b){hi=lo;tag='Saturation theorem'}
+ else if((b+(r-2)*q)**2>=4*a*b){lo=hi;tag='Path construction'}
+ else if((5*r-1)*q>=5*b){const j=Math.min(r,Math.floor(4*q/(b-(r-1)*q))-3);lo=Math.max(lo,Math.floor((j+1)*n/((r-1)*(j+1)+1)));tag='Groups of up to '+(j+1)}
+ else if(hi>=3&&n===(r-1)*hi+1){hi--;tag='Three-center obstruction'}
+ return [2*n-hi,2*n-lo,lo===hi?tag:'Algebraic test needed'];
+}
+const marks=[[1,2],[9,14],[2,3],[3,4],[6,7],[1,1]];
+let a=9,b=14;
+function pricing(){
+ const n=+$('n').value,p=a/b,[low,high,why]=cost(n,a,b);
+ wr('cases',n);wr('class',2*n);wr('dim',low===high?low:low+' – '+high);wr('basis',low===high?'All dimensions counted':'Integer bounds only');wr('reason',why+' · '+(low===high?'exact for this budget.':'use the finite tree test to select the exact dimension.'));wr('nn',n);wr('pp',p.toFixed(4));wr('cmd','python3 price.py '+n+' '+a+'/'+b);
+ wr('seven','At p = '+a+'/'+b+', seven cases require '+cost(7,a,b)[0]+' dimensions. Maximum error '+(50*(1-Math.sqrt(p))).toFixed(4)+'%.');
+ Array.from($('presets').children).forEach((e,i)=>e.setAttribute('aria-pressed',a*marks[i][1]===b*marks[i][0]));
+ let s=txt(9,18,'Dimension',S,14,540,'start'),X=p=>44+(p-.5)*858,Z=d=>195-25*(d-8);
+ for(let d of [8,10,11,12,13,14])s+=line(44,Z(d),473,Z(d))+txt(31,Z(d)+5,d,S,14);
+ for(let p of [.5,.6,.7,.8,.9,1])s+=txt(X(p),218,p.toFixed(1),S,14);
+ s+=txt(260,242,'Squared bias',S,14)+line(X(p),29,X(p),201,B,1.8,'4 4');
+ for(let [u,v,d] of [[.5,9/14,11],[9/14,3/4,12],[3/4,6/7,13],[6/7,1,14]])s+=line(X(u),Z(d),X(v),Z(d),G,3.5)+pt(X(u),Z(d),W,4,G)+pt(X(v),Z(d));
+ s+=pt(X(.5),Z(8))+pt(X(p),Z(cost(7,a,b)[0]),R,7)+txt(X(9/14),Z(11)+26,'9/14',R,15,690);
+ draw('stair',252,s);
+ const points=Array.from({length:40},(_,i)=>cost(i+1,a,b)),x=i=>36+11*i,y=v=>202-2.1*v;
+ s=txt(8,18,'Dimension',S,14,540,'start')+txt(478,18,'Exact  /  interval',S,14,540,'end');
+ for(let j=0;j<=80;j+=20)s+=line(44,y(j),476,y(j))+txt(26,y(j)+5,j,S,14);
+ for(let j of [1,10,20,30,40])s+=txt(x(j),222,j,S,14);
+ s+=txt(260,243,'Cases',S,14)+line(x(n),28,x(n),202,R,1.7,'4 4');
+ points.forEach(([lo,hi],i)=>{let u=x(i+1);s+=lo===hi?pt(u,y(lo),G,3.8):line(u,y(lo)+1,u,y(hi)-1,B,6)});
+ draw('cost',252,s);
+}
+marks.forEach(([m,d])=>{const e=document.createElement('button');e.textContent=d===1?'Perfect':m+'/'+d;e.onclick=()=>{a=m;b=d;$('p').value=Math.round(1000*a/b);pricing()};$('presets').append(e)});
+$('p').oninput=()=>{a=+$('p').value;b=1000;pricing()};$('n').oninput=pricing;pricing();
+let word=0, len=0;
+function reset(){word=0;len=0;operate()}
+function odd(mask){return ((word&mask).toString(2).split('1').length-1)%2}
+function operate(){
+ let i=$('chosen').selectedIndex,init=+$('init').value;
+ const mask=data.seven.basisMasks,psi=data.values.psi[i][init].map((x,j)=>odd(mask[j])?-x:x);
+ const signed=mat.reduce((s,row,j)=>s+row.reduce((t,m,k)=>t+2*m*psi[j]*psi[6+k],0),0);
+ const nodes={H:[250,64,0],L:[123,178,6],R:[377,178,8],0:[408,64,10],1:[47,291,2],2:[196,291,3],3:[304,291,4],4:[453,291,5]};
+ let s='';
+ cases.forEach(({edge},j)=>{
+   const [x,y]=nodes[edge[0]],[u,v]=nodes[edge[1]],cx=(x+u)/2,cy=(y+v)/2;
+   s+=line(x,y,u,v,j===i?R:L,j===i?6:3)+rect(cx-19,cy-12,38,24,j===i?Y:P)+txt(cx,cy+5,edge,I,14,700);
+   $('calls').children[j].setAttribute('aria-pressed',!!(word&(1<<j)));
+ });
+ for(let [name,[x,y,k]] of Object.entries(nodes)){
+   let hub='HLR'.includes(name),sel=cases[i].edge.includes(name);
+   if(sel)s+=pt(x,y,Y,36);
+   s+=pt(x,y,odd(mask[k])?R:I,30)+txt(x,y-2,name+(odd(mask[k])?' −':' +'),W,16,660)+txt(x,y+16,hub?'2D':'1D','#d8f3ea',13);
+ }
+ s+=txt(6,17,'Vertex signs after the word',S,14,540,'start');
+ draw('graph',333,s);
+ s=txt(7,19,'Real amplitude',S,14,540,'start');
+ ['H₁','H₂','1','2','3','4','L₁','L₂','R₁','R₂','0'].forEach((l,j)=>{
+    let y=37+26*j,a=psi[j];s+=txt(23,y+13,l,S,15)+rect(50,y,376,17,P,2)+rect(241+Math.min(0,235*a),y,Math.abs(235*a),17,a<0?R:G,2)+txt(498,y+13,a===0?'0':a.toFixed(3),I,14,550,'end')
+ });
+ s+=line(241,32,241,317,S,1)+txt(241,337,'0',S,14);
+ draw('amps',344,s);
+ wr('length','   '+len+' calls');wr('bit','Required bit '+(signed<0?1:0));
+ wr('expect','Expectation '+signed.toFixed(6)+'  ·  Correct '+(50*(1+Math.abs(signed))).toFixed(4)+'%');
+ wr('vector',cases[i].preparations[init].map((x,j)=>x==='0'?'0':odd(mask[j])?x.startsWith('-')?x.slice(1):'-'+x:x).join(', '));
+}
+cases.forEach(({edge},j)=>{let b=document.createElement('button');b.textContent=edge;b.onclick=()=>{word^=1<<j;len++;operate()};$('calls').append(b);$('chosen').add(new Option(edge))});
+$('clear').onclick=reset;$('init').onchange=reset;$('chosen').onchange=reset;reset();
+function matrix(){
+ let mode=$('mode').selectedIndex, s='',list=[];
+ ['L₁','L₂','R₁','R₂','0'].forEach((x,i)=>s+=txt(110+83*i,28,x));
+ mat.forEach((row,i)=>{
+  let f=[];s+=txt(40,69+i*49,['H₁','H₂','1','2','3','4'][i]);
+  row.forEach((v,j)=>{
+   let x=110+83*j,y=64+49*i,req=i<2||(j<4&&((i<4)===(j<2)));
+   if((mode===2&&!req)||(mode===1&&j===4&&i>1))v=0;
+   if(req)s+=rect(x-40,y-23,80,46,I,5);
+   s+=rect(x-38,y-21,76,42,v===0?P:v>0?G:R,4)+txt(x,y+5,v===0?'0':v.toFixed(3),v===0?S:W,15,590);f.push(v===0?'0':data.seven.K[i][j]);
+  });list.push(f.join('   '));
+ });
+ draw('heat',347,s);wr('entries',list.join('\n'));
+ let values=data.spectra[mode];
+ s=txt(8,22,'Eigenvalues of KᵀK',S,15,540,'start');
+ values.forEach((v,i)=>{let y=51+39*i;s+=txt(23,y+16,i+1,S,15)+rect(46,y,331,22)+rect(46,y,242*v,22,v>1+1e-8?R:G)+txt(482,y+16,v.toFixed(5),I,15,580,'end')});
+ s+=line(288,33,288,231,I,1.5,'5 3')+txt(288,253,'Maximum allowed · 1',S,14);draw('spectrum',268,s);
+ $('accepted').className='note'+(mode?' hot':'');
+ wr('accepted',['Accepted · KᵀK = I₅ exactly.','Rejected · norm slack has a principal minor of −45/392.','Rejected · a unit vector gains 3/14 in squared norm.'][mode]);
+ wr('why',mode?'Every requested block is unchanged. The modified matrix cannot be used in the proposed measurement.':'The full Hermitian readout has five +1 eigenvalues, five −1 eigenvalues and one zero. All eleven dimensions are charged.');
+}
+$('mode').onchange=matrix;matrix();
+function boundary(){
+ let r=+$('r').value,g=+$('ratio').value,m=g/100,h=(1+Math.sqrt(1-m*m))/2,theta=Math.asin(m)/2,c=Math.cos(theta),s=Math.sin(theta);
+ wr('rr',r);wr('rt',m.toFixed(2));
+ let a=line(33,152,467,152)+line(250,20,250,284)+pt(250,152,'none',122,L);
+ for(let [v,u,color,name] of [[c,-s,G,'L'],[-s,c,B,'R']]){
+   let x=250+122*v,y=152-122*u;a+=line(250,152,x,y,color,4)+pt(x,y,color,6)+txt(x+18*v,y-18*u+4,name,color,16,650)
+ }
+ a+=txt(12,22,'Scaled to unit length',S,14,550,'start')+txt(250,305,'Inner product  −'+m.toFixed(2),S);
+ draw('resid',322,a);
+ let X=x=>41+433*x,Y=y=>240-196*y;
+ a=txt(12,19,'Capture / q',S,14,600,'start')+txt(476,19,'Demand',R,14,670,'end')+txt(395,19,'Capacity',G,14,670,'end');
+ for(let u of [0,.25,.5,.75,1])a+=line(41,Y(u),474,Y(u))+txt(28,Y(u)+4,u,S,13)+txt(X(u),261,u,S,13);
+ a+=curve(Array.from({length:241},(_,i)=>[X(i/240),Y((1+Math.sqrt(1-(i/240)**2))/2)]),G)+line(X(0),Y(0),X(1),Y(1),R,3)+line(X(m),Y(1),X(m),Y(0),S,1.4,'3 3')+pt(X(m),Y(m),R,6)+pt(X(m),Y(h),G,4)+txt(250,287,'Overlap t / q',S);
+ draw('crossing',299,a);$('verdict').className='note'+(g>80?' hot':'');
+ wr('verdict',(g<=80?'Feasible':'Impossible')+' · '+(3*r-2)+' cases, '+(6*r-7)+' dimensions. Boundary squared bias '+(5*r-6)+'/'+(5*r-1)+'. Available '+h.toFixed(4)+' against '+m.toFixed(4)+'.')
+}
+$('r').oninput=boundary;$('ratio').oninput=boundary;
+$('equal').onclick=()=>{$('ratio').value=80;boundary()};$('saturate').onclick=()=>{$('ratio').value=100;boundary()};boundary();
+</script>
+</body></html>

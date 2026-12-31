@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bit through every toggle · Obelisk 10</title>
+<style>
+:root{--ink:#102c3d;--sub:#456271;--teal:#086f67;--hot:#b64019;--ln:#c7d6d5;--bg:#eef3f1;--blue:#3658ae;--gold:#ffdc92}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}header,.hero{background:var(--ink);color:#fff}
+nav,main{max-width:1190px;margin:auto}nav{display:flex;align-items:center;gap:20px;padding:17px 25px;flex-wrap:wrap;font-size:14px}a{color:inherit;text-underline-offset:5px}nav b{margin-right:auto;letter-spacing:2px;font-size:13px}
+section{padding:34px 25px;border-bottom:1px solid var(--ln)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,4.5vw,52px)/1.1 Georgia,serif;letter-spacing:-1.3px;margin:10px 0}
+h2{font-size:clamp(31px,3.6vw,44px)}h3{font-size:17px}small{color:var(--teal);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:760}p{max-width:930px;color:var(--sub);margin:9px 0 14px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);border-radius:11px;margin:18px 0 16px;padding:19px 0}.hero div{padding:0 22px}.hero div+div{border-left:1px solid #57737d}.hero small{color:#b6e1d9}.hero strong{display:block;font:normal 31px Georgia,serif;margin:8px 0}.hero div:nth-child(2) strong{color:var(--gold)}.hero span{font-size:14px;color:#dfedf0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--ln);background:white;border-radius:12px;padding:20px;min-width:0;box-shadow:0 5px 12px #162a3004}.card p,label,button,select,input,summary,.note,.fine{font-size:14px}label{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0}input,select,button{accent-color:var(--teal);font-family:inherit;color:var(--ink);background:#fff;border:1px solid #a4b7bf;padding:8px 11px;border-radius:6px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd9d00;outline-offset:2px}
+input[type=range]{padding:0;flex:1}input[type=number]{width:100px}svg{width:100%;display:block;max-width:570px;margin:9px auto}svg text{font-family:system-ui,sans-serif}
+.flex{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.note{border-left:3px solid var(--teal);background:#edf5f2;padding:12px 14px;border-radius:5px;margin-top:12px;overflow-wrap:anywhere}
+.hot{background:#fcf0eb;border-color:var(--hot)}
+summary{color:var(--teal);margin:12px 0}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.wide{margin-top:16px}footer{padding:20px;color:var(--sub)}#calls button{flex:1 0 40px}#bit{font-size:23px;color:var(--teal);font-weight:650}
+@media(max-width:830px){.duo{grid-template-columns:1fr}.card{padding:16px}section{padding:25px 15px}nav{gap:12px}nav b{width:100%}.hero{grid-template-columns:1fr;gap:10px;padding:14px}.hero div{padding:0}.hero div+div{border:0;border-top:1px solid #476372;padding:9px 0 0}.hero strong{display:inline-block;font-size:23px;margin:0 0 2px 14px}.hero span{display:block;font-size:13px}small{font-size:11px}.card h3{font-size:16px}svg{margin:10px auto}label{gap:9px}}
+</style></head><body>
+<header><nav><b>OBELISK &nbsp; / &nbsp; 10</b><a href="#price">Dimension</a><a href="#operate">Run a word</a><a href="#matrix">Common readout</a><a href="#boundary">Threshold</a><a id="export" download="toggle-data.json">Save data</a></nav></header>
+<main>
+<section id="price">
+<small>10.1 &nbsp; / &nbsp; Closed reversible memory</small>
+<h1>One bit through every toggle</h1>
+<p>A hidden case determines which command flips the final answer. The device must work for every finite sequence with a single read at the end. All stored dimensions count. The graphs use squared bias p = (1 − 2e)², where e is worst-case error.</p>
+<div class="hero">
+<div><small>Cases</small><strong id="cases"></strong><span>Independent toggle requests</span></div>
+<div><small>Quantum dimension</small><strong id="dim"></strong><span id="basis"></span></div>
+<div><small>Classical points</small><strong id="class"></strong><span>For every positive advantage</span></div>
+</div>
+<div class="duo">
+<article class="card"><h3>What changes at seven cases?</h3>
+<div id="stair"></div>
+<label>Squared bias <input type="range" min="500" max="1000" value="643" id="p"><output id="pp"></output></label>
+<div class="flex" id="presets"></div>
+<div class="note" id="seven"></div>
+</article>
+<article class="card"><h3>Price the same bias for other case counts</h3>
+<div id="cost"></div>
+<label>Independent cases <input type="range" min="1" max="40" value="7" id="n"><output id="nn"></output></label>
+<div class="note" id="reason"></div>
+<details><summary>How to use the algebraic rule</summary><p>Green marks a closed answer. Where a blue interval appears, the integer shortcuts alone do not decide. Report 10 gives the exact finite root calculation. Run the command below from its source folder for the current point. Large tests can be expensive.</p><pre id="cmd"></pre></details>
+</article></div>
+</section>
+<section id="operate">
+<small>10.2 &nbsp; / &nbsp; An exact eleven-dimensional construction</small>
+<h2>Follow the relative sign</h2>
+<p>Seven cases, squared bias 9/14. Load an edge. Each toggle changes signs on the far side of that edge. Only the loaded edge’s relative sign controls the answer. The diagram exposes the state for inspection. The machine has no history wire.</p>
+<div class="duo">
+<article class="card"><h3>Eight subspaces, seven possible inputs</h3><div id="graph"></div>
+<label>Loaded case<select id="chosen"></select></label>
+<label>Initial answer<select id="init"><option>0</option><option>1</option></select></label>
+<p>Apply a toggle. A highlighted button has occurred an odd number of times.</p><div id="calls" class="flex"></div>
+<button id="clear">Clear word</button><span id="length" class="fine"></span>
+</article>
+<article class="card"><h3>Encoded amplitudes in the whole register</h3>
+<div id="amps"></div>
+<p>Six row coordinates and five column coordinates carry the state together. The two colors indicate amplitude sign.</p>
+<div class="note" aria-live="polite"><div id="bit"></div><div id="expect"></div></div>
+<details><summary>Inspect the exact basis amplitudes</summary><pre id="vector"></pre></details>
+</article></div>
+</section>
+<section id="matrix">
+<small>10.3 &nbsp; / &nbsp; Measurement feasibility</small>
+<h2>Which entries keep the readout physical?</h2>
+<p>The block K maps five column coordinates into six row coordinates. An admissible binary readout requires K to be a contraction. Orange and green indicate negative and positive entries. Outlined cells belong to the seven tests.</p>
+<div class="duo">
+<article class="card"><h3>Inspect the rectangular block</h3><div id="heat"></div>
+<label>Keep<select id="mode"><option>All entries</option><option>All except the closing corner</option><option>Only requested edges</option></select></label>
+</article>
+<article class="card"><h3>Exact acceptance test</h3><div id="spectrum"></div>
+<div class="note" id="accepted"></div><p id="why"></p>
+<details><summary>Exact entries in the chosen block</summary><pre id="entries"></pre></details>
+</article></div>
+</section>
+<section id="boundary">
+<small>10.4 &nbsp; / &nbsp; Shared decoder obstruction</small>
+<h2>Three centers must fit one measurement</h2>
+<p>Link three groups of r edges in a path. Each group has r − 1 dimensions. At each end the private leaf directions must capture at least t = 1 − (r − 1)q from one remaining vector, with q = 1 − p. Their simultaneous capacity depends on the overlap.</p>
+<div class="duo">
+<article class="card"><h3>Residual vectors after the middle projection</h3><div id="resid"></div>
+<label>Hub degree <input id="r" type="range" min="3" max="24" value="3"><output id="rr"></output></label>
+<label>Ratio t / q <input id="ratio" type="range" min="0" max="100" value="80"><output id="rt"></output></label>
+<div class="flex"><button id="equal">Exact crossing</button><button id="saturate">Local saturation</button></div>
+</article>
+<article class="card"><h3>Required and available capture per end</h3><div id="crossing"></div>
+<div class="note" id="verdict"></div><p>At 4/5 the best two-way separation just pays both demands. Beyond it the individual counts still fit. The joint read fails.</p>
+</article></div>
+</section>
+<footer>Integration Report 10 · Finite trees and algebraic thresholds · Offline edition. Display decimals are rounded. The decision controls compare integers.</footer>
+</main>
+<script>const data=__PAYLOAD__;</script>
+<script>__SCRIPT__</script>
+</body></html>

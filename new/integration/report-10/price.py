@@ -22,12 +22,13 @@ def bounds(n,p):
     if (1+(r-2)*q)**2>=4*p:
         return r,hi,hi,'chain'
     if (5*r-1)*q>=5:
-        lo=max(lo,3*n//(3*r-2))
+        j=min(r,(4*q)//(1-(r-1)*q)-3)
+        lo=max(lo,(j+1)*n//((r-1)*(j+1)+1))
     elif hi>=3 and n==(r-1)*hi+1:
         # A saving-hi tree would consist entirely of degree-r single savers.
         # Any three consecutive ones restrict to a forbidden triple.
         hi-=1
-    return r,lo,hi,'integer and triple' if lo==hi else 'tree'
+    return r,lo,hi,'integer and hub stars' if lo==hi else 'tree'
 
 def trees(k):
     """All increasing parent arrays, covering every rooted tree.
