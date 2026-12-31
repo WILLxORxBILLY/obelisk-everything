@@ -1,0 +1,42 @@
+model Block6Miss {
+ port [p2,p3,p6,p7,p9,p11,p12,p18,p19,p23,p27,p34,p35,p39,p43]
+ compare = [[0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1], [1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0], [1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1], [1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0], [1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1], [0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0], [0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0], [1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1], [1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0], [1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0], [0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0], [1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0]]
+}
+case v0 = [p3]
+read a0 = compare(p2,v0)
+case v1 = [p7]
+read a1 = compare(p6,v1)
+case v2 = [p11]
+read a2 = compare(p9,v2)
+case v3 = [p12]
+read a3 = compare(p11,v3)
+case v4 = [p19]
+read a4 = compare(p2,v4)
+case v5 = [p35]
+read a5 = compare(p2,v5)
+case v6 = [p18]
+read a6 = compare(p3,v6)
+case v7 = [p34]
+read a7 = compare(p3,v7)
+case v8 = [p23]
+read a8 = compare(p6,v8)
+case v9 = [p39]
+read a9 = compare(p6,v9)
+case v10 = [p27]
+read a10 = compare(p9,v10)
+case v11 = [p43]
+read a11 = compare(p9,v11)
+read zero = other(a0,a0)
+prove force(zero,0,a0,1)
+prove force(zero,0,a1,1)
+prove force(zero,0,a2,1)
+prove force(zero,0,a3,1)
+prove force(zero,0,a4,1)
+prove force(zero,0,a5,1)
+prove force(zero,0,a6,1)
+prove force(zero,0,a7,1)
+prove force(zero,0,a8,1)
+prove force(zero,0,a9,1)
+prove force(zero,0,a10,1)
+refute force(zero,0,a11,1)
+prove force(zero,0,a11,0)

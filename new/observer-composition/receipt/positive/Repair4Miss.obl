@@ -1,0 +1,18 @@
+model Repair4Miss {
+ port [p1,p2,p4,p5,p6,p8]
+ compare = [[0, 0, 1, 1, 1, 1], [0, 0, 1, 1, 1, 0], [1, 1, 0, 1, 1, 0], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 0, 0], [1, 0, 0, 1, 0, 0]]
+}
+case v0 = [p6]
+read a0 = compare(p1,v0)
+case v1 = [p5]
+read a1 = compare(p2,v1)
+case v2 = [p5]
+read a2 = compare(p8,v2)
+case v3 = [p6]
+read a3 = compare(p8,v3)
+read zero = other(a0,a0)
+prove force(zero,0,a0,1)
+prove force(zero,0,a1,1)
+prove force(zero,0,a2,1)
+refute force(zero,0,a3,1)
+prove force(zero,0,a3,0)

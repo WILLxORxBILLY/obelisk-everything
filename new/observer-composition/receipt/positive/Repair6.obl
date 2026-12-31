@@ -1,0 +1,41 @@
+model Repair6 {
+ port [p1,p2,p4,p5,p8,p16,p19,p32,p63]
+ compare = [[0, 1, 0, 0, 0, 0, 1, 0, 1], [1, 0, 0, 1, 0, 0, 1, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 1], [0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 1, 1], [1, 1, 0, 1, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 1, 0, 1, 1, 1, 1, 0]]
+}
+case v0 = [p2]
+read a0 = compare(p1,v0)
+case v1 = [p19]
+read a1 = compare(p1,v1)
+case v2 = [p63]
+read a2 = compare(p1,v2)
+case v3 = [p5]
+read a3 = compare(p2,v3)
+case v4 = [p19]
+read a4 = compare(p2,v4)
+case v5 = [p63]
+read a5 = compare(p2,v5)
+case v6 = [p8]
+read a6 = compare(p4,v6)
+case v7 = [p5]
+read a7 = compare(p8,v7)
+case v8 = [p63]
+read a8 = compare(p8,v8)
+case v9 = [p19]
+read a9 = compare(p32,v9)
+case v10 = [p63]
+read a10 = compare(p32,v10)
+case v11 = [p19]
+read a11 = compare(p5,v11)
+read zero = other(a0,a0)
+prove force(zero,0,a0,1)
+prove force(zero,0,a1,1)
+prove force(zero,0,a2,1)
+prove force(zero,0,a3,1)
+prove force(zero,0,a4,1)
+prove force(zero,0,a5,1)
+prove force(zero,0,a6,1)
+prove force(zero,0,a7,1)
+prove force(zero,0,a8,1)
+prove force(zero,0,a9,1)
+prove force(zero,0,a10,1)
+prove force(zero,0,a11,1)

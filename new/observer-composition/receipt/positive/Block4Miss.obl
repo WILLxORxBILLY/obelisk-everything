@@ -1,0 +1,18 @@
+model Block4Miss {
+ port [p2,p3,p6,p7,p9,p11,p12]
+ compare = [[0, 1, 1, 0, 1, 1, 1], [1, 0, 0, 1, 0, 1, 0], [1, 0, 0, 1, 1, 0, 1], [0, 1, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 1, 1], [1, 1, 0, 0, 1, 0, 0], [1, 0, 1, 0, 1, 0, 0]]
+}
+case v0 = [p3]
+read a0 = compare(p2,v0)
+case v1 = [p7]
+read a1 = compare(p6,v1)
+case v2 = [p11]
+read a2 = compare(p9,v2)
+case v3 = [p12]
+read a3 = compare(p11,v3)
+read zero = other(a0,a0)
+prove force(zero,0,a0,1)
+prove force(zero,0,a1,1)
+prove force(zero,0,a2,1)
+refute force(zero,0,a3,1)
+prove force(zero,0,a3,0)

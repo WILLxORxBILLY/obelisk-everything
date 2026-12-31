@@ -1,0 +1,74 @@
+model Charged {
+ port [q,a,b,c,p,r,x0,x1,x5,x13]
+ compare = [[0, 1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 1, 1, 1], [1, 0, 0, 1, 0, 1, 0, 1, 1, 0], [1, 0, 1, 0, 1, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 1, 0, 0, 0, 1], [0, 1, 0, 0, 1, 1, 0, 0, 1, 0]]
+}
+case initial = [x0,x1,x5,x13]
+read t0 = compare(q,initial)
+read z = other(t0,t0)
+zFi0j0 = turn(a,x0)
+zFi0j1 = turn(a,x1)
+zFi0j2 = turn(a,x5)
+zFi0j3 = turn(a,x13)
+case F1 = [zFi0j0,zFi0j1,zFi0j2,zFi0j3]
+read tF1 = compare(q,F1)
+zFi1j0 = turn(b,zFi0j0)
+zFi1j1 = turn(b,zFi0j1)
+zFi1j2 = turn(b,zFi0j2)
+zFi1j3 = turn(b,zFi0j3)
+case F2 = [zFi1j0,zFi1j1,zFi1j2,zFi1j3]
+read tF2 = compare(q,F2)
+zFi2j0 = turn(c,zFi1j0)
+zFi2j1 = turn(c,zFi1j1)
+zFi2j2 = turn(c,zFi1j2)
+zFi2j3 = turn(c,zFi1j3)
+case F3 = [zFi2j0,zFi2j1,zFi2j2,zFi2j3]
+read tF3 = compare(q,F3)
+zFi3j0 = turn(c,zFi2j0)
+zFi3j1 = turn(c,zFi2j1)
+zFi3j2 = turn(c,zFi2j2)
+zFi3j3 = turn(c,zFi2j3)
+case F4 = [zFi3j0,zFi3j1,zFi3j2,zFi3j3]
+read tF4 = compare(q,F4)
+zFi4j0 = turn(b,zFi3j0)
+zFi4j1 = turn(b,zFi3j1)
+zFi4j2 = turn(b,zFi3j2)
+zFi4j3 = turn(b,zFi3j3)
+case F5 = [zFi4j0,zFi4j1,zFi4j2,zFi4j3]
+read tF5 = compare(q,F5)
+zFi5j0 = turn(a,zFi4j0)
+zFi5j1 = turn(a,zFi4j1)
+zFi5j2 = turn(a,zFi4j2)
+zFi5j3 = turn(a,zFi4j3)
+case F6 = [zFi5j0,zFi5j1,zFi5j2,zFi5j3]
+read tF6 = compare(q,F6)
+zAi0j0 = turn(b,x0)
+zAi0j1 = turn(b,x1)
+zAi0j2 = turn(b,x5)
+zAi0j3 = turn(b,x13)
+case A1 = [zAi0j0,zAi0j1,zAi0j2,zAi0j3]
+read tA1 = compare(q,A1)
+zAi1j0 = turn(a,zAi0j0)
+zAi1j1 = turn(b,zAi0j1)
+zAi1j2 = turn(b,zAi0j2)
+zAi1j3 = turn(a,zAi0j3)
+case A2 = [zAi1j0,zAi1j1,zAi1j2,zAi1j3]
+read tA2 = compare(q,A2)
+zAi2j1 = turn(c,zAi1j1)
+zAi2j2 = turn(c,zAi1j2)
+zAi2j3 = turn(a,zAi1j3)
+case A3 = [zAi1j0,zAi2j1,zAi2j2,zAi2j3]
+read tA3 = compare(q,A3)
+zAi3j1 = turn(c,zAi2j1)
+case A4 = [zAi1j0,zAi3j1,zAi2j2,zAi2j3]
+read tA4 = compare(q,A4)
+prove force(z,0,other(compare(q,F6),compare(q,initial)),0)
+prove force(z,0,other(compare(a,F6),compare(a,initial)),0)
+prove force(z,0,other(compare(p,F6),compare(p,initial)),0)
+prove force(z,0,other(compare(r,F6),compare(r,initial)),0)
+prove force(z,0,other(compare(q,A4),compare(q,initial)),0)
+prove force(z,0,other(compare(a,A4),compare(a,initial)),0)
+prove force(z,0,other(compare(p,A4),compare(p,initial)),0)
+prove force(z,0,other(compare(r,A4),compare(r,initial)),0)
+prove covers([t0,tF1,tF2,tF3],[compare(q,initial),compare(a,initial),compare(p,initial),compare(r,initial)])
+refute covers([t0,tF1,tF2],[compare(q,initial),compare(a,initial),compare(p,initial),compare(r,initial)])
+refute force(z,0,other(compare(q,F1),t0),0)
