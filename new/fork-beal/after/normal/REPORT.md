@@ -2,6 +2,12 @@
 
 [Verification and code](README.md) · [Report 17, fourth moments](../reuse/FOUR.md) · [December 21 sources](../../PROVENANCE.md)
 
+[Interactive explorer](atlas.html) · [Complete context theorem](CONTEXT.md) · [Native feedback](native/README.md) · [Held-out verification](HOLDOUT.md) · [Single installed product](PACKED.md)
+
+**Main result.** An explicit affine family can be recognized and factored without searching all its worlds. At fixed public inputs a single vector product can carry every distinction any base program can use. One scalar reply can carry just one parity. When gates connect components, tracing essential inputs gives an exact criterion for which switches matter, even after the answers cease to be affine.
+
+![Compiled vector and its independent native check](figures/packed.png)
+
 ## 1. The contract
 
 **Force** asks for agreement on a nonempty set of worlds. A single answer, universal continuation agreement, identifying a world, constructing a witness and establishing which resident answered are separate demands. Work over the binary field with a public nonsingular metric $g$ in orthonormal coordinates, characteristic unit $u=\sum e_i$, $r\ge1$. A world has an unordered orthonormal frame $F$, product and scalar response
@@ -62,5 +68,6 @@ The three switches $p,q,p+q$ in [normal.json](normal.json) cost two bits togethe
 * [5–9 · Exact agreement beyond affine terms](CONTEXT.md). Follow the essential input atoms of each possible output. This gives a complete class invariant, the exact maximum Boolean degree, exact adaptive and fixed widths and a construction realizing every affine decision tree with one fixed linear interface. Three independent three-leaf receivers even separate compressed storage from a list of program outputs.
 * [Native theorem · What one public actor can do](native/README.md). With the product interface sealed, the minimum number of extra unit turns for separate scalar readings equals affine decision-tree depth with affine leaves and the available query rows. A quadratic scalar costs half its polar rank when the invisible kernel is isotropic. Otherwise it is impossible. The file proves both directions and accounts for the literal turn bodies separately. The addressing example separates a fixed printed circuit from fixed tests.
 * [10–12 · Sharp held-out verification](HOLDOUT.md). The general calibrated law and the distinct promise needed to reduce it to a linear-code experiment. Two checks can leave a false-accept probability of exactly $1/7$ in three residual dimensions. A valid out-of-family substitute passes even the complete seven-row panel.
+* [13–14 · One installed vector product](PACKED.md). A common pair of public legs simultaneously exposes every effective switch. An explicit affine decoder reuses that vector for an arbitrary fixed-input base term. The fixed native body obtains its switches exclusively through the installed comparison model.
 
 All statements count resources under the interfaces indicated. The broadest semantic theorem uses fixed total maps on vectors. The native feedback theorem restricts that menu and prices its uses. Neither gives the receiver power to select the true source by mathematical inference alone.

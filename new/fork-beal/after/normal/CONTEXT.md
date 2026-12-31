@@ -6,7 +6,7 @@
 
 Keep the constants, product and XOR of §1. Permit any specified finite menu of **fixed, total** maps $G:V^a\to V$, independent of the unknown parameter. These model named interfaces such as linear rewiring and value multiplexers. The set of allowed contexts matters. A restricted macro interface and one that also exports the macro's intermediate readings can have different answers. Claims about general maps describe mathematical interfaces or compilable macros where implemented. They grant no new language rule. We handle actual turn operations separately. No history-dependent hidden state is included.
 
-In world $p$ make a directed graph on $F_p$. Draw $a\to v$ when some allowed $G$, some port and some ambient input tuple give a change in $g(v,G(-))$ on adding $a$ at that port. For a linear $L$ this is just $g(v,La)=1$. Let $D_p(v)$ be all ancestors including $v$. These are **possible** dependencies over contexts, not evidence of a data path actually traversed.
+In world $p$ make a directed graph on $F_p$. Draw $a\to v$ when some allowed $G$, some port and some ambient input tuple give a change in $g(v,G(-))$ on adding $a$ at that port. For a linear $L$ this is just $g(v,La)=1$. Let $D_p(v)$ be all ancestors including $v$. The graph records possible dependencies over contexts. It supplies no evidence of the data path actually traversed.
 
 **Theorem 18.4 (pointed worlds).** Two sites $(p,v),(q,w)$ give the same coordinate bit on every generated term iff
 $$
