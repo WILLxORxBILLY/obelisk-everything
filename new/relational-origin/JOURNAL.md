@@ -230,3 +230,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 38–39 · Replayed causal atlas and dictionary
 
 [Guide](CAUSAL.md) · [Experiments](causal.html). The atlas compares two and three links, changes local junctions, tests the displaced return and prices completion. After correcting an incomplete operand readout in the two avoiding controls, checked all displayed transitions against their actual changed slot. All 2,112 shift and probe combinations, 230 prices and all three widths pass. The [replay](causal/replay.sh) also checks the ordered 32-word inventory, the five Lean modules, finite computations, native judgments and refusal controls.
+
+## 40 · From the tree to every signed chain
+
+[Report 40](REPORT-40.md) gives the flow lower bound and adjacent-pair construction in the incoming-arm model. Choosing the first downward move leaves smaller copies in the cotree. Changing the parent at each word of the form 0* 11+ 01 leaves only 4–5 odd. The swap at 4 exchanges destinations for arrivals from 2 and 5. The signed calibration issue persists even with arbitrary local splits. [Lean](evidence/top-Cotree.txt) · [Finite graphs](evidence/top-general.txt) · [Construction](evidence/top-tours.txt).

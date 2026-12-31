@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[40 · One broken rotation suffices at every chain length](REPORT-40.md)
+
 [**Can otherness make an encounter obligatory?**](CAUSAL.md) · [Interactive causal atlas](causal.html) · [Plates](CAUSAL.md#other-plates)
 
 [39 · What must a return authenticate?](REPORT-39.md)
