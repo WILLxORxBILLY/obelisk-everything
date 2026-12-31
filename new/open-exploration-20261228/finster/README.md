@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 12 · common populations and the completed upper proof](consistency/README.md) · [Updated atlas](consistency/atlas/Consistency.html) · [Replay](consistency/Replay.md)
+
 [Bundle 11 · the third draw, unequal spectra and the independent endpoint audit](bridge/README.md) · [Updated atlas](bridge/atlas/Bridge.html) · [Replay](bridge/Replay.md)
 
 [Bundle 10 · forced contacts, all singular spectra and the sharp local cost](closure/README.md) · [Updated atlas](closure/atlas/Closure.html) · [Replay](closure/Replay.md)

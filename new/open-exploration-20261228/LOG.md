@@ -456,3 +456,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 104 · The population improves the sharp pair correction
 
 [Report 66](finster/bridge/population/README.md) uses the determinant-weighted pair distribution to beat a coefficient attained on an explicit full-rank matrix pair. The uniform replacement is 7.9794. Every contender must have mean determinant above .00613 in the normalized coordinates. The unrestricted transition remains open.
+
+## 105 · The common population and the seventh slot
+
+[Reports 67–69](finster/consistency/README.md) separate four-slot bias detection from the sharp seven-slot obstruction to the false angular optimizer. Retained Beal frames admit wrong triples at every finite extension depth, with a sharp leading constant, and force their true common directing law at infinite depth.
+
+## 106 · Completion at 7/50 and new lower-crossing exclusions
+
+[Report 70](finster/consistency/bulk/README.md) closes all 6,283 upper box pairs by signed exterior charging. [Reports 71–74](finster/consistency/README.md) exclude arbitrary two-plane and tensor splittings in common coordinates, solve the shared determinant contact load in separated ranges and prove ten-direction necessity under balance. The unrestricted 7/172 sign is still open.
