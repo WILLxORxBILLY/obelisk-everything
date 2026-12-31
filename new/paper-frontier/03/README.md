@@ -1,6 +1,6 @@
 # 03 · What survives a restriction?
 
-[Living index](../README.md) · [Offline interactive lab](lab.html) · [Seam](seam.svg) · [Latin table](latin.svg) · [Cells](cells.svg) · [24 branch heads](upstream.txt) · [Source digests](sha256.txt)
+[16-page PDF](Notes.pdf) · [Living index](../README.md) · [Offline interactive lab](lab.html) · [Seam](seam.svg) · [Latin table](latin.svg) · [Cells](cells.svg) · [24 branch heads](upstream.txt) · [Source digests](sha256.txt)
 
 31 December 2026. Full text, figures, tables where present and appendices of the three listed versions were examined. Source results and independently derived extensions are separated in the linked notes. Literature checks included the papers' own comparisons, the two linked external complexity inputs and targeted searches for local duality commutators, entropy stability and expander tensor-price bounds. These did not establish priority. This checkpoint makes no novelty claim and is not a peer review of the entire external dependency chain.
 
@@ -21,7 +21,7 @@
 
 ## Ranked next questions
 
-1. Determine the threshold in X3 by computing the projected norms of intermediate $\sigma_j$ and the cosine of low-degree truncations. Large amplitude and small amplitude have opposite answers.
+1. Determine the threshold in X3 by computing the projected norms of intermediate $\sigma_j$ and the cosine of low-degree truncations. Large amplitude and bounded amplitude have opposite answers.
 2. Quantify L1 by retaining the production residual and minimizing it on the compact compressed simplex. Combine with L3 to bound the higher-strip boundary effectively.
 3. Price approximate **channel** covariance under Kraus mixing. S1 is sharp for single commuting operators, and the paper's twirl warns against interchanging the quantifiers.
 4. Audit the underlying tensor geometry results used by X2, and determine if terminal width can be reduced without losing displacement. The exponent is asymptotic and conditional.
@@ -38,6 +38,8 @@ cd 03
 OPENBLAS_NUM_THREADS=1 python3 -I check.py | diff -u checks.log -
 lean -DwarningAsError=true Small.lean | diff -u lean.log -
 python3 -I plates.py
+# Optional print edition with Inkscape, Pandoc, XeLaTeX and Liberation fonts
+python3 -I print.py /tmp/Frontier03.pdf
 git diff --exit-code -- seam.svg latin.svg cells.svg
 ```
 

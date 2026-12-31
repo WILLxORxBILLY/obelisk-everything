@@ -1,9 +1,10 @@
 """Generate the portable reading edition from the pinned research notes."""
 import re, subprocess as sp, sys, tempfile
+from urllib.parse import urljoin
 from pathlib import Path
 out=Path(sys.argv[1]).resolve()
 here=Path(__file__).resolve().parent
-base='https://github.com/WILLxORxBILLY/obelisk-everything/blob/FIRSTHASH/new/paper-frontier/03/'
+base='https://github.com/WILLxORxBILLY/obelisk-everything/blob/4ffeb96ff182b7bdadb604f166496d5287f85181/new/paper-frontier/03/'
 header=r'''\documentclass[10pt,a4paper]{article}
 \usepackage[margin=23mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amsfonts,amssymb,fontspec,graphicx,xcolor,longtable,array,booktabs,calc,fancyhdr,titlesec,hyperref,needspace}
@@ -51,7 +52,7 @@ with tempfile.TemporaryDirectory() as folder:
     src=header
     for name,fig in [('Sym',None),('Seam',None),('Loops',None),('Liu',None),('Matching','latin'),('Xu',None),('Cells','cells')]:
         md=(here/(name+'.md')).read_text()
-        md=re.sub(r'\]\((?!https:)([^)]+)\)',lambda m:']('+__import__('urllib.parse',fromlist=['urljoin']).urljoin(base,m[1])+')',md)
+        md=re.sub(r'\]\((?!https:)([^)]+)\)',lambda m:']('+urljoin(base,m[1])+')',md)
         md=md.replace('∎',r'$\square$').replace('–','--').replace('↔',r'$\leftrightarrow$')
         body=sp.check_output(['pandoc','-f','markdown+tex_math_dollars','-t','latex','--wrap=none'],input=md.encode()).decode()
         if fig:

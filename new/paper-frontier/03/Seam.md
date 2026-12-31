@@ -34,3 +34,13 @@ On a run of $l$ allowed entries, absorb the phases along the run, possible since
 **Operational scope.** The result constrains a microscopic implementation. Equations (VI.74)–(VI.77) instead average conjugations by $X_i$ and $Z_iZ_{i+1}$. Their Pauli twirls commute as superoperators. Only $I,U$ survive in the commutant since commuting with each $X_i$ removes all $z$, and the bonds then force constant $x$. Thus a state of even parity goes to $(I+U)/2^N$, weakly invariant with scale two, even though the individual generators fail the commutator test. An odd input gives the opposite sign and scale zero, which cannot be postselected as a successful operation. The output states have identical proper-subsystem reductions. A full parity measurement separates them. Local indistinguishability here specifies the tests, not a claim of equality under arbitrary future controls.
 
 **Additional exact classification.** With (II.7) on this finite chain, $D\rho D^\dagger=\kappa\rho$ for a density matrix implies either support on the odd sector and $\kappa=0$, or support on the even sector, $\kappa=2$ and $[\rho_+,W]=0$. Use the trace and range of $D$. Strong duality in the latter case further requires support in a single eigenspace of $W$. Thus a mixture of distinct eigenvalues is weak only. These are algebraic sector statements. A gapped parent, finite depth preparation and admissible commands still need independent proofs.
+
+## Channel consequence with an implementation promise
+
+For a trace-preserving channel with a specified Kraus family $K_a$, each missing some site, write $F_e$ for its entanglement fidelity on the maximally mixed input. Then
+
+$$
+\sum_a\|[D,K_a]\|_2^2\ \ge\ 4\sin^2\!\left(\frac{\pi}{4N-4}\right)(1-F_e).
+$$
+
+Indeed $F_e=\sum_a|2^{-N}\operatorname{Tr}K_a|^2$ by testing one half of a normalized maximally entangled vector, while $\sum_a\|K_a\|_2^2=1$. Subtract the scalar parts and sum S1. Both quantities are invariant under isometric Kraus mixing by expanding the squares. It suffices that **one** such local decomposition exists. The constant is sharp as an infimum even for two Kraus operators on the same proper subset. Take a traceless Hermitian extremizer $A$ above and use $tA,(I-t^2 A^2)^{1/2}$ for small positive $t$. The second operator differs from identity by $O(t^2)$, contributing only $O(t^4)$ to both squared deviations. Divide by $t^2$ and pass to the limit. The left side measures failure of individual commutation in aggregate, a different test from covariance of the channel under conjugation.

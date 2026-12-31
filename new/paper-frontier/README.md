@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [03, three full papers](03/README.md)** · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
+**Latest · [03, three full papers](03/README.md)** · [16-page PDF](03/Notes.pdf) · [Lab](03/lab.html) · [Sharp seam cost](03/Seam.md) · [Entropy separation](03/Liu.md) · [Invisible permanent](03/Cells.md)
 
 **[02, two full papers and a focused monograph investigation](02/README.md)** · [14-page PDF](02/Notes.pdf) · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
 
