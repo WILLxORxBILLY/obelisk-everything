@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [06, endpoint transfer and continuation](06/README.md)** · [Joint second moment](06/Transfer.md) · [Slot filter](06/Slots.md) · [Sealed walk](06/Walk.md) · [Wilson estimator](06/Wilson.md) · [Window certificates](06/Precision.md) · [Lab](06/lab.html)
+**Latest · [06, endpoint transfer and continuation](06/README.md)** · [13-page PDF](06/Notes.pdf) · [Joint second moment](06/Transfer.md) · [Slot filter](06/Slots.md) · [Sealed walk](06/Walk.md) · [Wilson estimator](06/Wilson.md) · [Window certificates](06/Precision.md) · [Lab](06/lab.html)
 
 **[05, five full papers](05/README.md)** · [23-page PDF](05/Notes.pdf) · [Interactive plates](05/lab.html) · [Permanent transition](05/Transition.md) · [Wilson correction](05/Correction.md) · [Protected words](05/Stairs.md)
 

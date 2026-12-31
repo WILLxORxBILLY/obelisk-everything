@@ -1,6 +1,6 @@
 # 06 · Beyond the degree threshold
 
-[Parent map](../README.md) · [04](../04/README.md) · [05 at the branch base](../05/README.md) · [Interactive laboratory](lab.html) · [27 fetched heads](upstream.txt)
+[Illustrated report · 13 pages](Notes.pdf) · [Print source](print.py) · [Parent map](../README.md) · [04](../04/README.md) · [05 at the branch base](../05/README.md) · [Interactive laboratory](lab.html) · [27 fetched heads](upstream.txt)
 
 **Result.** A constant circuit has limiting cosine $0.704997\ldots$ at $c_*\sqrt N$. The high-degree part is a different question. For the joint zero-outside-minor transfer the worst-case RMS loss on centered tensors is $\exp((0.55225434\ldots+o(1))N)$ at the interior peak. An exact row-slot projector also has a sharp movement barrier. These results limit two proofs. Unrestricted Xu-circuit hardness for fixed $c>c_*$ remains open.
 
@@ -42,6 +42,8 @@ sh formal.sh
 python3 -I certify.py | diff -u window.json -
 python3 -I checks.py | diff -u checks.log -
 python3 -I plates.py
+# Optional with Inkscape, Pandoc, XeLaTeX and Liberation fonts
+python3 -I print.py /tmp/Endpoint06.pdf
 git diff --exit-code -- cost.svg noisePlot.svg walk.svg wilson.svg
 ~~~
 
