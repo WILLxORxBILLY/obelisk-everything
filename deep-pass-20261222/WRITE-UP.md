@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 102, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N12; audit N13 running). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 102, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N13). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -689,13 +689,13 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
-**Version 102.** The Dec 31 evening wave, folded in under Billy's "KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE" (`BACKFILL-20261231.md` §7; audit N13 running).
+**Version 102.** The Dec 31 evening wave, folded in under Billy's "KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE" (`BACKFILL-20261231.md` §7; corrected after audit N13).
 - **What arrived:** three Drive files (an evening README and synthesis, and a 586 MB archive of 12 Codex sessions, read on the MacBook only for its 90 user messages) and new commits on 16 Codex branches (2,942 file versions), read by four readers.
-- **O22.1:** on Dec 31 Billy asked five sessions whether "the returned distinction itself" can "force and enact the next interaction without an external issuer or clock". The studies answer no for every mechanism they test, now with runs of .obl's own interpreter (Blueprint 16). No session answered with a construction, and O22.1 stays open.
-- **The witness:** one kept exterior bit is necessary as well as sufficient for a happened-or-never record, and it is enough only for once-only service (observer-composition REPORT-39).
-- **D7 against P2** is priced (relational-origin REPORT-45). The round process's need to read history fits the N − r count (observer-composition REPORT-41). Identity is relative, up to one anchor per connected component.
-- **The square law** follows from a supplied privacy premise (entropy Report 33), so the Born-rule verdict Free stands.
-- **Corrected:** the index-only count in `BACKFILL-20261231.md` §4 (44, not 26).
+- **O22.1:** on Dec 31 user messages asked one of Billy's sessions (twice) whether "the returned distinction itself" can "force and enact the next interaction without an external issuer or clock", and three other sessions related questions. The studies answer no for every mechanism they test, now with runs of .obl's archived interpreter that Blueprint 16 reports (not rerun here). No study read here constructs self-issuance (the sessions' replies were not read), and O22.1 stays open.
+- **The witness:** on a fibre where the histories tie, one kept exterior bit is necessary for a happened-or-never record, and it suffices under exclusive once-only service with the bit kept outside undo; with repeated unmarked hits a toggled bit records only parity (observer-composition REPORT-39; "only for once-only service" is a reading).
+- **D7 against P2** is priced in relational-origin REPORT-45's model; for sequential selection the tension stands. REPORT-41 gives a linear-aggregate analogue (N − r extra bits in its delivery model) of why the round process reads history (a reading). In REPORT-51's model relative comparisons fix identity only up to one flip per connected component; one supplied anchor per component is necessary and sufficient.
+- **The square law** follows from supplied premises, a privacy premise among them (entropy Report 33), so the Born-rule verdict Free stands.
+- **Clarified:** the index-only count in `BACKFILL-20261231.md` §4 (44 in the Dec 31 READMEs, 26 in the Dec 24 index-only bundle; not reconciled).
 
 **Version 101.** Billy: "Fold in the backfill" (`BACKFILL-20261231.md`, `backfill_inventory_check.py`, `backfill_quotes_check.py`; corrected after audit N12).
 - **What arrived on Dec 31:**

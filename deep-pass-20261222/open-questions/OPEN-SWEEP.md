@@ -102,5 +102,5 @@ Agent-written, 2026-12-31 (UTC). Billy: "Sweep Open items". Each Open item in `.
   - the identification of the two quarter-turn routes;
   - the overnight boundaries;
   - the smaller open parts listed in the table.
-- **Research questions behind verdicts of Free:** whether a further principle gives the Born-rule link, like O22.1 for enactment. (Dec 31 evening: entropy Report 33 derives the square law for its return test from a supplied premise, that a private balanced mix be undetectable, with a fourth-power countermodel when the premise is dropped; the premise is supplied, so Free stands; `../BACKFILL-20261231.md` §7.)
+- **Research questions behind verdicts of Free:** whether a further principle gives the Born-rule link, like O22.1 for enactment. (Dec 31 evening, corrected after audit N13: entropy Report 33 derives the square law for its return test from supplied premises, an invisible private balanced mix, pooling consistency, a bright/dark reader and signed amounts, and its return formula from further budget conditions, with a fourth-power countermodel to forcing from permutations and reuse alone; the premises are supplied, so Free stands; `../BACKFILL-20261231.md` §7.)
 - **The most concrete mathematical question is convergence for the adding process.**

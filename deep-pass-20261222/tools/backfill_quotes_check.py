@@ -1,7 +1,7 @@
 """Check the quotes of the Dec 31 backfill fold-in (BACKFILL-20261231.md). Own code, Python 3; reads only.
 
-Part 1. Every record in backfill-20261231/readers/R*.jsonl (the nine readers) and M.jsonl (records the main session
-took by script from the files that audit N12 cited) has `claim` (an exact quote) and `source`:
+Part 1. Every record in backfill-20261231/readers/R*.jsonl (readers R1 to R13) and M.jsonl (records the main session
+took by script) has `claim` (an exact quote) and `source`:
   "<ref>:<path>:<line>"  a file on a branch of this repository, read at the commit pinned for that branch in
                          backfill-20261231/PINNED-COMMITS.tsv ("HEAD" for a collected file, which never changes);
   "drive:<title>:<line>" a file of Billy's Drive folder, read from DRIVE_DIR;
@@ -18,10 +18,11 @@ omission leaves out, in backfill-20261231/LONG-OMISSIONS-REVIEWED.tsv). A quote 
 lines of the cited line (a range a-b counts as its lines), "elsewhere" if only farther away. Every omitted stretch is
 printed at the end of the log, for review.
 
-Part 2. Every quoted string of 12 or more characters in BACKFILL-20261231.md must occur in a record cited on the same
-line (R<n>-<k> or M-<k>), or in the deep pass's own files, CLAUDE.md, the saved bundle guides or listing, or the Drive
-notes; the second kind are listed in the log, with any records that also quote them. Four requests Billy typed in
-this conversation are listed as such. A quote found only in records the line does not cite fails.
+Part 2. Every quoted string of 12 or more characters in BACKFILL-20261231.md (quotation marks paired in order on each line) must occur in a record cited on the same
+line (R<n>-<k> or M-<k>). A quote found only in records the line does not cite fails. A quote in no record may occur
+in the deep pass's own files, CLAUDE.md or the saved bundle guides or listing, or, on a line that cites no record, in
+the Drive notes; those are listed in the log. Four requests Billy typed in this conversation, and the short reviewed
+exception list below, are listed as such.
 
 Usage: backfill_quotes_check.py [DRIVE_DIR] [IDS_FILE], or with the environment variable BACKFILL_DRIVE_DIR;
 with IDS_FILE, only the record ids listed there (one per line). Fetch the pinned commits first
@@ -128,34 +129,38 @@ for f in files:
             omitted.append((d.get('id'), [whole[use[k][1]:use[k + 1][0]].strip() for k in range(len(use) - 1)]))
 print('records: %d; quotes near the cited line: %d; elsewhere in the file: %d; not found: %d; source unreadable: %d'
       % (sum(counts.values()), counts['near'], counts['elsewhere'], counts['not found'], counts['unreadable']))
-print('Drive and MacBook copies used: %d equal to the backfill manifest, %d equal to the MacBook manifests, %d not listed in a manifest, %d different'
+print('Drive and MacBook copies used: %d equal to the backfill manifest or EVENING-DRIVE-FILES.tsv, %d equal to the MacBook manifests, %d not listed in a manifest, %d different'
       % (len(hashes['manifest equal']), len(hashes['MacBook copy equal']), len(hashes['not in the manifest']), len(hashes['different'])))
 for p in sorted(hashes['not in the manifest']): print('    not listed:', os.path.basename(p))
 for b in bad[:80]: print('   ', b[0], '|', b[1])
 ok1 = counts['not found'] == 0 and counts['unreadable'] == 0 and not hashes['different']
-pool = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
+pool_own = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
         [os.path.join(root, n) for n in ('STATE.md', 'WRITE-UP.md', 'PREMISE-LEDGER.md', 'audit-20261228/FACTS2.md')] +
         sorted(glob.glob(os.path.join(root, 'open-questions', '*.md'))) + [os.path.join(repo, 'CLAUDE.md'),
-        os.path.join(B, 'bigzip-guides.txt'), os.path.join(B, 'dec11-archive-listing.txt')] +
-        (sorted(glob.glob(os.path.join(drive, '*.md'))) if drive else []) if os.path.exists(x)]
+        os.path.join(B, 'bigzip-guides.txt'), os.path.join(B, 'dec11-archive-listing.txt')] if os.path.exists(x)]
+pool_drive = [norm(open(x, encoding='utf8', errors='replace').read()) for x in (sorted(glob.glob(os.path.join(drive, '*.md'))) if drive else [])]
+exceptions = {'there are no adopted laws': "Billy's words of Dec 28, kept in STATE.md; a Codex audit quotes them too (R11-15)"}
 typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next'}
-n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'not in a cited record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes': 0}
+n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'in the reviewed exception list': 0, 'in no record; in the deep pass, CLAUDE.md or the saved listings': 0, 'in no record; in a Drive note, on a line citing no record': 0}
 listed = []; bad2 = []
 for no, line in enumerate(open(os.path.join(root, 'BACKFILL-20261231.md'), encoding='utf8'), 1):
     ids = re.findall(r'\b(R\d+-\d+|M-\d+)\b', line)
-    for q in re.findall(r'"([^"]{12,})"', line):
+    for q in [s for s in line.split('"')[1::2] if len(s) >= 12]:
         k = norm(q)
         if q in typed: n2['typed by Billy in this conversation'] += 1; listed.append((no, 'typed', q)); continue
         if any(k in claims.get(i, '') for i in ids): n2['in a cited record'] += 1; continue
+        if q in exceptions: n2['in the reviewed exception list'] += 1; listed.append((no, 'exception: ' + exceptions[q], q)); continue
         holders = sorted(i for i, c in claims.items() if k in c)
-        if any(k in s for s in pool):
-            n2['not in a cited record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes'] += 1
-            listed.append((no, 'deep pass or Drive' + (' (also quoted in %s)' % ', '.join(holders[:4]) if holders else ''), q)); continue
         if holders: bad2.append('l.%d %s | occurs only in uncited record(s) %s' % (no, q[:70], ', '.join(holders[:4]))); continue
+        if any(k in s for s in pool_own):
+            n2['in no record; in the deep pass, CLAUDE.md or the saved listings'] += 1; listed.append((no, 'deep pass', q)); continue
+        if any(k in s for s in pool_drive):
+            if ids: bad2.append('l.%d %s | only in a Drive note, on a line that cites study records' % (no, q[:70])); continue
+            n2['in no record; in a Drive note, on a line citing no record'] += 1; listed.append((no, 'Drive note', q)); continue
         bad2.append('l.%d %s | not found in a record or source' % (no, q[:70]))
 print('BACKFILL-20261231.md quotes: %d; ' % (sum(n2.values()) + len(bad2)) + '; '.join('%s: %d' % kv for kv in n2.items()) + '; failing: %d' % len(bad2))
 for b in bad2: print('   ', b)
-print(('PASS' if ok1 and not bad2 else 'FAIL') + ' every record quote occurs at its cited line in a checksum-verified source, and every quote in BACKFILL-20261231.md occurs in a record it cites or, if in no record, in a listed source')
+print(('PASS' if ok1 and not bad2 else 'FAIL') + ' every record quote occurs at its cited line in a checksum-verified source, and every quote in BACKFILL-20261231.md occurs in a record it cites, in a listed source if it occurs in no record, or in the reviewed exception list')
 print('\nQuotes of BACKFILL-20261231.md matched outside the records (line, kind, quote):')
 for no, kind, q in listed: print('  l.%d | %s | %s' % (no, kind, q[:110]))
 print('\nOmitted stretches, for review (record id: the text each "..." or " / " leaves out):')

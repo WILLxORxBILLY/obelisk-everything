@@ -198,3 +198,46 @@ What N12 confirmed:
 - a false match between 10-digit prefixes is very unlikely (about one in a thousand overall);
 - Billy's two typed lines, word for word;
 - no e-mail address or credential in the committed files.
+
+## Audit N13: the evening wave (Dec 31)
+`N13.jsonl` holds 22 findings: 2 high, 7 medium, 13 low. All are applied in `BACKFILL-20261231.md` §7 (now after §6), STATE, WRITE-UP, HOW-A-WITNESS-HAPPENS, OPEN-SWEEP and the quote tool.
+- **Billy's questions (high).**
+  - The question "can the returned distinction itself force and enact the next interaction..." went to one session, twice (15:46 and 17:42 UTC), not to five sessions.
+  - The six quoted messages come from four sessions, and two of them (fold and receipt; a distinguishing intervention) are not O22.1.
+  - Each quoted line opens a longer directive, so whether he typed or pasted the wording is not known.
+  - "No session answered with a construction" spoke of replies that were not read. It now says that no study read here constructs self-issuance.
+- **The witness (high).** REPORT-39's lower bound holds on a tied fibre, after a rollback. Attainment needs an exclusive once-only service edge and a bit kept outside undo. "Enough only for once-only service" is a reading. It narrows the gap; it does not close it. STATE's witness row now carries the condition as well.
+- **Conditions restored:**
+  - REPORT-41's delivery model (the N − r count is a linear-aggregate analogue, not the cause, of ENLISTMENT §4's check (b));
+  - REPORT-45's view, its compiled representative, and its supplied batch apparatus (the tension stands for sequential selection);
+  - the models behind relative identity;
+  - entropy Report 33's further premises (pooling consistency is kept, not swapped);
+  - noisy-acquisition's conditions;
+  - the scope of Blueprint 16's runs (reported, not rerun).
+- **Added:**
+  - the independence caveat;
+  - the answers to the two other questions;
+  - three witness limits;
+  - what the closure forgets;
+  - the later pick-up version and its B16 state, reported by a Codex audit and not in this clone;
+  - the Claude branches' Dec 31 advances, not read.
+- **Counts and wording:**
+  - 283 reader records plus 7 taken by script;
+  - the Lean coverage;
+  - the index-only count, now 44 and 26 side by side, not reconciled (it was called a correction);
+  - the synthesis's four phrases (two overstate, one is not the source's word, one understates).
+- **Tool.**
+  - A quote found only in records that its line does not cite fails again; one reviewed exception, Billy's "there are no adopted laws", is listed in the log.
+  - A quote found only in a Drive note fails on a line that cites study records.
+  - Quotation marks are paired in order on each line.
+  - The docstring and the summary line are updated.
+- Records M-51 to M-59 hold the quotes these fixes needed, each taken by script from its file.
+
+What N13 confirmed:
+- the quote check reproduced its committed log, and the new id pattern is right;
+- the evening user-message text and the two evening Drive notes match their manifests;
+- M-44 to M-49 are quoted exactly, with the right UTC times;
+- every record cites a pinned commit;
+- the Freshness-Hall commit is an ancestor of the joint-acquisition commit that was read;
+- no evening study claims a construction in which the next act starts itself;
+- no personal details or credentials were added; no clock is described as missing; nothing is presented as adopted.
