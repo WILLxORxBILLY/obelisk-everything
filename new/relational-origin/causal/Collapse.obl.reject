@@ -1,0 +1,7 @@
+model Collapse {
+ port [a,b,c]
+ compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+line ab = line(a,b)
+line ba = line(b,a)
+line bad = compose(ab,ba)

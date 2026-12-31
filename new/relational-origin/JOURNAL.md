@@ -218,3 +218,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 35–37 · Replay and Observer handoff · 2026-12-31 UTC
 
 [Observer 33](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d929967/new/observer-composition/REPORT-33.md) now supplies adaptive routing. The [handoff](ENACTMENT.md) gives the obligations that remain for actual identities and persistent evidence. Checked the [updated heads](heads-43.tsv) for changes to the framework and algorithm. The [replay](enact/replay.sh) passed with the four Lean modules, three native files and 56 isolated reversals. The [explorer](enact.html) agrees with the independent checks on all 64 variants, the 30 finite graphs and the two 4,096-call streams. Five regenerated SVGs passed the bounds checks and were inspected.
+
+## 38 · The local tree theorem · 2026-12-31 UTC
+
+[Report 38](REPORT-38.md) isolates a local criterion under all allowed walks. [Lean](causal/Tree.lean) checks the tree proof, with separate modules for the turn and production interfaces. The two-link example needs one more distinction at an inner state. The output itself can supply it. The hidden shift first appeared when checking that a new address could actually receive the reverse. [Checks](evidence/causal-check.txt) and [native results](evidence/causal-native.txt).
