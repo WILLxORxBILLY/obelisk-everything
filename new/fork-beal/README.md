@@ -1,6 +1,6 @@
 # What survives a shared product?
 
-[Report 15 · Lifted observations and certified selection](after/lift/REPORT.md) · [Verification](after/lift/README.md) · [Compiler](after/lift/LIFT.md) · [Separation](after/lift/BARRIER.md)
+[Report 15 · Lifted observations and certified selection](after/lift/REPORT.md) · [Verification](after/lift/README.md) · [Compiler](after/lift/LIFT.md) · [Separation](after/lift/BARRIER.md) · [Higher degrees](after/lift/SWITCH.md) · [Literal CNFs](after/lift/BRIDGE.md) · [Interactive atlas](after/lift/atlas.html)
 
 [Report 14 · Safe prefixes and actual selection](after/packets/REPORT.md) · [Verification](after/packets/README.md) · [Two-point theorem](after/packets/MATCHING.md) · [Rank reduction](after/packets/BOOST.md) · [Interactive atlas](after/packets/atlas.html)
 

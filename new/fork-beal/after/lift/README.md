@@ -27,7 +27,7 @@ for name in pair star order; do python3 -IB "$name.py" | diff -u "$name.log" -; 
 (cd native && python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -)
 ~~~
 
-* [S1–4 · Higher degrees and grid barrier](SWITCH.md) · [Code](switch.py) · [Cases](switch.json) · [Log](switch.log) · [Lean](Grid.lean) · [Dependencies](Grid.log)
+* [S1–5 · Higher degrees and grid barrier](SWITCH.md) · [Code](switch.py) · [Cases](switch.json) · [Log](switch.log) · [Lean](Grid.lean) · [Dependencies](Grid.log)
 
 * [F1–3 · Literal Force bridge](BRIDGE.md) · [CNF compiler](bridge.py) · [Models](bridge.json) · [Log](bridge.log) · [Switches](blocks.py) · [Lengths](blocks.json) · [Log](blocks.log) · [Lean](Packet.lean) · [Dependencies](Packet.log)
 
@@ -36,3 +36,21 @@ Run both Python checks from this directory.
 ~~~sh
 for name in bridge blocks; do python3 -IB "$name.py" | diff -u "$name.log" -; done
 ~~~
+
+## Offline atlas
+
+[Interactive HTML](atlas.html) · [Data](atlas.json) · [Template](template.html) · [Assembler](atlas.py) · [Output](atlas.log) · [Render tests](render.py) · [Checks](render.log)
+
+| Plates | Subject |
+|---|---|
+| [01](figures/eliminate.png) · [02](figures/grids.png) · [03](figures/covers.png) | Elimination, grid prices, limits on exact covers |
+| [04](figures/choose.png) · [05](figures/decode.png) · [06](figures/necessity.png) | Mask selection, live arithmetic replay of logged packets, ten necessary readings |
+| [07](figures/custody.png) · [08](figures/order.png) | Custody boundary, reversible order and tagged moments |
+| [09](figures/force.png) · [10](figures/cube.png) · [11](figures/scope.png) | Population prefixes, switch panel comparisons and dependencies |
+
+~~~sh
+python3 -IB atlas.py | diff -u atlas.log -
+python3 -IB render.py | diff -u render.log -
+~~~
+
+Use Playwright for Python with /usr/bin/chromium, version in the log. Pixel identity requires the recorded browser and matching system fonts. The atlas embeds the data, formatting integers outside the JavaScript safe range as decimal strings. No connection is needed. The browser computes the host inverse on demand from the recorded test data. Physical acquisition is simulated in the native tests. All reported hypotheses and limitations are in the linked proofs.

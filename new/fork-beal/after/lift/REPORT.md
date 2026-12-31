@@ -1,5 +1,9 @@
 # Report 15 · What can we certify before choosing a witness?
 
+[Interactive atlas](atlas.html) · [Eleven static plates](README.md#offline-atlas) · [Proof dependencies](figures/scope.png)
+
+**Main result.** The compiler extends to bounded occurrence above degree two, together with unrestricted quadratic terms and small streaming programs. A cubic grid separates it from a broad class of signed quadratic prices even with twice the needed space. See [§5](#5-beyond-quadratics-even-with-a-choice-of-orders) for that boundary and [§6](#6-what-the-recovered-packet-forces-on-literal-cnfs) for the exact shared-product test on actual formulas.
+
 [Verification index](README.md) · [Report 14](../packets/REPORT.md) · [Base](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f834ed96a889519aaf0c1680dbe71ead7e7ae85e)
 
 ## 1. Uniform production on a larger class
