@@ -1,0 +1,43 @@
+model Erasure {
+ port [v1,v2,v5,v8,v4,lens]
+ compare = [[0,1,0,0,0,1],[1,0,1,0,0,1],[0,1,0,1,0,1],[0,0,1,0,1,1],[0,0,0,1,0,1],[1,1,1,1,1,0]]
+}
+z = produce(v1,v2)
+same = produce(v1,v2)
+opposite = produce(v2,v1)
+write = turn(v1,v2)
+carry = turn(v1,write)
+moved = turn(v1,lens)
+restore = turn(v1,carry)
+reader = turn(v1,moved)
+undo = turn(v1,restore)
+case images = [z,same,opposite,write,carry,restore,undo,lens,moved,reader]
+case expect = [z,z,z,z,v2,z,v2,lens,moved,lens]
+read nil = [0,0,0,0,0,0,0,0,0,0]
+read plain = compare(lens,images)
+read paired = compare(moved,images)
+read orderless = compare(z,images)
+prove force(nil,0,other(compare(v1,images),compare(v1,expect)),0)
+prove force(nil,0,other(compare(v2,images),compare(v2,expect)),0)
+prove force(nil,0,other(compare(v5,images),compare(v5,expect)),0)
+prove force(nil,0,other(compare(v8,images),compare(v8,expect)),0)
+prove force(nil,0,other(compare(v4,images),compare(v4,expect)),0)
+prove force(nil,0,other(compare(lens,images),compare(lens,expect)),0)
+case swap = [turn(z,v1),turn(z,v2),turn(z,lens)]
+case goal = [v2,v1,lens]
+read none = [0,0,0]
+prove force(none,0,other(compare(v1,swap),compare(v1,goal)),0)
+prove force(none,0,other(compare(v2,swap),compare(v2,goal)),0)
+prove force(none,0,other(compare(v5,swap),compare(v5,goal)),0)
+prove force(none,0,other(compare(v8,swap),compare(v8,goal)),0)
+prove force(none,0,other(compare(v4,swap),compare(v4,goal)),0)
+prove force(none,0,other(compare(lens,swap),compare(lens,goal)),0)
+case erasure = [v2,undo]
+read before = compare(lens,erasure)
+read similar = [0,0]
+prove force(similar,0,before,1)
+case paid = [write,carry]
+read raw = compare(lens,paid)
+refute force(similar,0,raw,0)
+read mobile = compare(moved,paid)
+prove force(raw,1,mobile,0)

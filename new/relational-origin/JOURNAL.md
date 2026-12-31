@@ -206,3 +206,7 @@ A complete set of first makers has more points than a codimension-two flat. This
 ## 31–34 · Verified checks
 
 The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources and 87 individual judgment reversals. The offline explorer passed the narrow, tablet and desktop checks, including the undefined conditional law at zero hits. Five SVG figures were regenerated and inspected. The handoff distinguishes written proofs, Lean lemmas, the native wide transfer and the dense algorithm. [Start here](PARTITION.md).
+
+## 35 · Closing the relation of actual encounters
+
+[Reference heads](heads-42.tsv). I distinguished the four uses of pair-locality in the upstream sources, then applied polarization to actual incident receipts. The rule needs only one directed conclusion at a time. It forces reciprocity and shortens paths to length two. The extra dimension of the positive lift increases the seed lower bound by one. [Report](REPORT-35.md), [Lean record](evidence/incidence-lean.txt), [native tests](evidence/enact-native.txt). The interpreter executes a supplied witness and all 36 isolated judgments reverse independently.

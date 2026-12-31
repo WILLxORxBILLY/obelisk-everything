@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[35 · When one real encounter obliges another](REPORT-35.md)
+
 [**What survives a hit?**](PARTITION.md) · [Interactive laboratory](partition.html) · [Five figures](PARTITION.md#five-vector-figures)
 
 [34 · What all the makers of one mark can identify](REPORT-34.md)
