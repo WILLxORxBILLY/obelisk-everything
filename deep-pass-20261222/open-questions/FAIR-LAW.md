@@ -54,7 +54,7 @@ So the Open item was stale. This file restates the answer with its conditions, a
 - An isolated start item has the zero meaning from the start, in 47 of the 202 tables up to 6 items. Its share falls to 0.
 
 ## Added Dec 31: the fairest law without zero
-report-parity (Codex, Dec 28 to 29; Lean) proves that without the zero report, under any law on the nonzero reports, even with signed weights, some parity is odd with probability at least 2^(d−1)/(2^d−1), with equality exactly when every nonzero report has the same mass. So equal weight is the unique fairest law possible without the zero meaning. It is a static fact and says nothing about a process reaching it (`../BACKFILL-20261231.md` §3.4).
+report-parity (Codex, Dec 28 to 29; it reports a Lean proof, not rerun here) states that on the full family (every nonzero report present), without the zero report, under any law on the nonzero reports (even signed weights), some parity is odd with probability at least 2^(d−1)/(2^d−1), with equality exactly when every nonzero report has the same mass (the weights inside a repeated fibre may vary). So on the full family, equal weight per meaning is the unique fairest law possible without the zero meaning (corrected after audit N12-22). It is a static fact and says nothing about a process reaching it (`../BACKFILL-20261231.md` §3.4).
 
 ## Verdict
 Given the analogy, the weights above, and total variation as the measure:

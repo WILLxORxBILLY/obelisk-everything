@@ -167,3 +167,34 @@ What N11 confirmed:
 - the credit to `far_region_check.py`;
 - no earlier explicit basin or certificate argument in the collection;
 - nothing presented as Billy's.
+
+## Audit N12: the Dec 31 backfill fold-in (Dec 31)
+`N12.jsonl` holds 24 findings: 1 high, 8 medium, 15 low. All are applied in `BACKFILL-20261231.md`, its evidence folder, the two backfill tools and their logs, STATE, WRITE-UP and the open-question files.
+- **The recorded answers (high).** They are not Codex records of typed answers. Agent-written Lean files of the framework lane (the "Maldacena session") record them second-hand, and the Codex branches copied those files. Only "Yes, only those two" is dated (Dec 29). No file says who typed "Yes, all of it" or when, and files read it in three different ways. Billy's line "don't consider any decision of mine as binding" (Dec 30, by its message id; the archive is dated Dec 31) answered a Codex message about his "Use all of it" decision. The record now says all of this.
+- **O22.1.** F22's two readings (realizability, necessity) are named. Each proof status is given: some countermodels are written, not Lean. The studies had read the deep pass. relational-origin's criterion is now stated for its own model.
+- **Conditions restored:** active-existence's positive-pair model; Origin 37's two-start example and the trusted monitor; the custody model behind "one protected bit"; report-parity's transport test; the maker study; the promises of the Beal decoder; report-parity's full family and its fibre weights; UNIFORM's predecessor (the Lincoln session's T2).
+- **Corrections carried to every line that states them:** the P1 labels in WRITE-UP l.256, l.288 and l.290 and in ENLISTMENT; the pick-up's Lean status (its branch has had `lean/check.log` since Dec 25); and the r3-cost note (it was attached to the wrong claim).
+- **Counts:**
+  - 12,975 file versions of 12,957 paths;
+  - 182 copied, and 179 of them in the manifest;
+  - 93 of the 407 bundle members are in the Codex base (the inventory tool now hashes the base's seven folders from git; 4,108 files);
+  - session archives of seven to ten sessions.
+- **Tools.**
+  - `backfill_quotes_check.py` now compares every Drive and MacBook copy with its manifest's SHA-256.
+  - An omitted stretch may be at most 300 characters long, or 1,000 for 11 records reviewed by hand (`backfill-20261231/LONG-OMISSIONS-REVIEWED.tsv`). Every omitted stretch is printed, and all were read.
+  - A quote in BACKFILL must be in a record cited on its line. Quotes matched only against the deep pass or Drive notes are listed in the log.
+  - 43 main-session records (`readers/M.jsonl`) hold the quotes taken from the files N12 cited.
+- **Privacy.** The machine name and home path are taken out of the two saved MacBook outputs, and the scratch paths out of R9's digest.
+- **One finding applied differently.** N12-17 said that the two saved outputs were truncated. They are not: the transfer cut them inside padding added after the output, so nothing printed is missing. Their headers now say so.
+
+What N12 confirmed:
+- both tools reproduce their logs;
+- the Dec 24 audit's counts (24, 33, 20);
+- all six MEASURE edits;
+- the .obl emitter fault, in the collection's code;
+- §1's counts and times;
+- the 179 manifest checksums and the 69 transcript checksums;
+- the Dec 11 archive figure (171 of 178);
+- a false match between 10-digit prefixes is very unlikely (about one in a thousand overall);
+- Billy's two typed lines, word for word;
+- no e-mail address or credential in the committed files.

@@ -47,7 +47,7 @@ Over every comparison table up to 5 items with an edge, up to isomorphism (47 st
 
 **Proofs.**
 - **K3 is never stuck** (OBL-TIEBREAK l.45). After an act on (i, j), the new item t = i + j compares positively with i, since B(i, t) = B(i, j) = 1. So (i, t) is owed. With the fairness clause, no execution stops.
-- **Every fair execution of K3 reaches the closure** (OBL-TIEBREAK l.59), by induction on the closure's construction. Fairness is an input here, not an outcome. (Dec 31: it holds because the record keeps every produced item, reading I; in reversible systems fairness alone gives no lasting readout, as observer-composition proves in Lean; `../BACKFILL-20261231.md` §3.3.)
+- **Every fair execution of K3 reaches the closure** (OBL-TIEBREAK l.59), by induction on the closure's construction. Fairness is an input here, not an outcome. (Dec 31, my reading, corrected after audit N12-13: the proof uses enlistment and a record that keeps every produced item; with involutive in-place turns a fair schedule can return everything to the start each period, as observer-composition reports in Lean, `Fire.fairCounter`, not rerun here; `../BACKFILL-20261231.md` §3.3.)
 - **K4 ends, for a finite start (S5).** The closure is then finite, so it has finitely many meaning pairs, and each is witnessed once.
 - **K4's final counts are order-free.** Every positive meaning pair of the closure becomes owed and is witnessed exactly once, in any order, and each witness adds one item with the produced meaning.
 

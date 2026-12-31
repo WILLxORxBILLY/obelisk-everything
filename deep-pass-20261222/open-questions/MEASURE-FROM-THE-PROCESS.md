@@ -140,7 +140,7 @@ Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q
 **The route.** The minimum-recovery study derives the qubit Born rule from a tie requirement. Two preparations are compared "with the same randomly chosen charge i, then forget i." (Q350). Its counting holds "for any fixed sampling weights a,b,c ≥ 0 summing to one." (Q351). The tie requirement then forces "a = c and b = c. All three weights are 1/3." (Q352), and gives p = (1 + s·n)/2. The study states the catch itself: "The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference." (Q353).
 
 **What the process gives.**
-- At rank 2 the full family is exactly the three charges X, Y, Z. The session-built round process (readings W and I, premise P2, S0 to S5; corrected Dec 28, audits L2-02 and M4b-16;(corrected Dec 31, from the backfill's reader R9: P1 removed here, since the round process reads history; audit N6-03 had corrected only the status line), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
+- At rank 2 the full family is exactly the three charges X, Y, Z. The session-built round process (readings W and I, premise P2, S0 to S5; corrected Dec 28, audits L2-02 and M4b-16; corrected Dec 31, from the backfill's reader R9: P1 removed here, since the round process reads history; audit N6-03 had corrected only the status line), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
 - So, from that start, the process's own weights are the same 1/3 that the tie requirement forces. Identifying the study's classical random choice of which test to run with item counts in the process is my reading.
 - From F2's minimal start (two charges only) the weights are never 1/3; they settle into a two-step cycle, about 0.41, 0.41, 0.17 and then 0.23, 0.23, 0.54 (checked; two traces per pair). Under S3, one trace per pair, the phases are about 0.37, 0.37, 0.26 and 0.29, 0.29, 0.42 (corrected Dec 28, audit L2-06).
 - With weights 1/3, the study's counting gives d = (s·n)/3, and the Born rule p = (1 + s·n)/2 is the same statement as the study's p = 2 − 3q (checked on 200 random cases).
@@ -168,7 +168,7 @@ Check: `../tools/construction_check.py` (log beside it), exact fractions.
 ## Are constructed terms items? The theory says no (Dec 26)
 
 Billy, on whether to adopt "constructed terms are items": "Idk, search deeply and follow the obelisk math and logic and theory". Check: `../tools/constructed_items_check.py` (log beside it). It runs the .obl force judgment over two readings and four starts at rank 4:
-- reading A: the items are the start plus the performed traces (readings W and I, premise P2, in the round process S0 to S5; corrected Dec 28, audits L2-02 and M4b-16;(corrected Dec 31, from the backfill's reader R9: P1 removed here, since the round process reads history; audit N6-03 had corrected only the status line);
+- reading A: the items are the start plus the performed traces (readings W and I, premise P2, in the round process S0 to S5; corrected Dec 28, audits L2-02 and M4b-16; corrected Dec 31, from the backfill's reader R9: P1 removed here, since the round process reads history; audit N6-03 had corrected only the status line);
 - reading C: every term built with `other` is an item.
 
 | Question | Reading A | Reading C |
