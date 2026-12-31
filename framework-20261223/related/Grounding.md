@@ -819,6 +819,19 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 220.
 
 **Outcome.** Force: the two counts are not within any bound of each other. Which is Obelisk's cost stays a choice (D5: "No cost model has been written down yet").
 
+### Run AH. Do the computing results hold on one source?
+
+Billy, Dec 31: "keep going, all sessions on the three hard problems"; in this session, "Start it". Step 224, point 2, the computing side.
+
+**Collision.** Steps 216 and 220 hold "in any world". The register's costs (step 21) hold over every set of answers. Billy's point 2 asks for one source.
+
+**Report.**
+1. *One pair: nothing to pay.* [Lean: `CostOfSource.one_pair_free`]
+2. *Pairs alone: nothing to pay; 220's comparing reads yes.* [Lean: `planar_reads`, `planar_free`; scan: 3m things]
+3. *m − 1 links make every thing, and there the sum of two products costs two.* [Lean: `connected_needs_two`; scan: m − 1 is the least]
+
+**Outcome.** Force, under H-require and H-two. The source decides the cost; a start that links its pairs carries steps 212 to 220 together.
+
 ---
 
 ## Where each earlier result stands
