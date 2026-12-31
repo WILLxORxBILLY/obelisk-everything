@@ -63,7 +63,7 @@ L_=sorted(glob.glob(BASE+'/running/sessions/*/*.obl')); say(all(sh([B,'run',p]).
 # 3. the plain-code checks
 def script(p):
     a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'
-    good=r.returncode==0 and not re.search(r'\bFalse\b|\bFAIL\b(?!:? 0)|Traceback',re.sub(r'line across ever: False|\d+: False','',r.stdout))
+    good=r.returncode==0 and not re.search(r'\bFalse\b|\bFAIL\b(?!:? 0)|Traceback',re.sub(r'line across ever: False|\d+: False(?=[,}])','',r.stdout))
     return os.path.basename(p),good,(not os.path.exists(log)) or open(log).read()==r.stdout
 S=glob.glob(HERE+'/*_checks.py')+[HERE+'/all_pairs.py',HERE+'/all_orders.py']+[p for p in glob.glob(BASE+'/checks/*_checks.py')]
 with ThreadPoolExecutor(4) as x: R=list(x.map(script,S))

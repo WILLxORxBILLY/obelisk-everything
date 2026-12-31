@@ -1,24 +1,24 @@
-/- Agent-written, 2026-12-30. The two fields for more than one pair at once, for combinations of charges every two other
+/- Agent-written, 2026-12-30; one pair's counts and whole roots added 2026-12-31. The two fields for more than one pair at once, for combinations of charges every two other
 (DERIVATION step 30). Step 30 found the two fields for one pair: x X + z Z + e E squares to x² + z² - e², and its sign tells
-a question (two ports), a forced answer (one port) and a turn (no port). Here, for any number of pairs, from the sign rules of
+a question (two ports, when its square has a whole root), a forced answer (one port) and a turn (no port). Here, for any number of pairs, from the sign rules of
 `word` alone (Law.lean's Words, copied whole below; that the word of no charge does nothing follows, act_zero_id):
 - the square law (square_law): a combination of charges, every two other, squares to a plain number, the sum of the squares
   of the amounts, with a minus for each turn;
 - what its sign says (fields, port_square): below zero, no direction is kept; at zero, every kept direction is sent to
   nothing, and the combination sends every table to such a direction or to nothing; above zero, with a root r, every kept
   direction is turned by r or by -r, and 2 r times any table is a part turned by r plus a part turned by -r. A kept direction
-  turned by mu / nu needs mu² = nu² times the square, so with whole numbers it needs the square to be a square of a fraction.
-  With whole numbers a kept direction needs a whole root of the square (port_whole_root). For more pairs the kept directions
+  turned by mu / nu needs mu² = nu² times the square, so with whole numbers it needs a whole root of the square
+  (port_whole_root). For more pairs the kept directions
   come in larger families, not counted here; T = 0, the point A, falls in the zero case;
 - on whole-number tables over n wires (Law.lean's words): the 2 n ends, as words by obl/50-Pairing's dictionary, are every two
   other (ends_other); an exterior end is a question and an interior end a turn (end_own); so a combination of the ends squares
   to the squares of the exterior amounts less the squares of the interior amounts (ends_square).
-Not covered: combinations of charges that are not every two other; X on two wires, which are silent, squares to 2 + 2 X X, no
-plain number. - for one pair (step 30's x X + z Z + e E, as in Obl.lean, section OnePair): exactly two ports, in different directions,
+- for one pair (step 30's x X + z Z + e E, as in Obl.lean, section OnePair): exactly two ports, in different directions,
   when the square is k * k with k > 0 (two_ports_exactly); exactly one when the square is zero and the element is not nothing
   (one_port_exactly); none when the square is not the square of a whole number (no_root_no_port), which covers the interior
   and, in the exterior, X + Z. So step 30's table holds with whole numbers, the exterior when its square has a whole root.
-fields_checks.py checks ends_square on random tables over 1 to 4 wires, and the one-pair counts for amounts -4 to 4. -/
+Not covered: combinations of charges that are not every two other; X on two wires, which are silent, squares to 2 + 2 X X, no
+plain number. fields_checks.py checks ends_square on random tables over 1 to 4 wires, and the one-pair counts for amounts -4 to 4. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.deprecated false
@@ -532,7 +532,7 @@ theorem fields (cs : List (V × Int))
     refine ⟨?_, ?_, by grind⟩
     · rw [l1, sq, ← hr]; grind
     · rw [l2, sq, ← hr]; grind
-/-! On real tables over n wires: the ends of n pairs, as words (obl/50-Pairing's dictionary). -/
+/-! On whole-number tables over n wires: the ends of n pairs, as words (obl/50-Pairing's dictionary). -/
 open Charges
 /-- End i: wire i / 2; exterior (Z on the wires before, X on its wire) when i is even, interior (J on its wire) when odd -/
 def endC (i : Nat) : Many := fun w =>
@@ -547,10 +547,6 @@ theorem par_point' (n a : Nat) : par n (fun w => decide (w = a)) = decide (a < n
     · by_cases h2 : a = m
       · subst h2; simp
       · simp [h1, h2, show ¬ a < m + 1 by omega, show m ≠ a by omega]
-theorem par_false' (n : Nat) : par n (fun _ => false) = false := by
-  induction n with
-  | zero => rfl
-  | succ m ih => simp only [par, ih]; rfl
 theorem BB_par : ∀ n (u v : Many), BB n u v = par n (fun w => Bc (u w) (v w))
   | 0, _, _ => rfl
   | n + 1, u, v => by simp only [BB, par, BB_par n u v]
@@ -590,11 +586,6 @@ theorem end_own (n i : Nat) (hi : i < 2 * n) : (charges n).own (endC i) = (i % 2
     · rw [h, endC_eq i]; simp [left]
     · rw [endC_gt i w h]; simp [left, show w ≠ i / 2 by omega]
   rw [par_congr _ _ _ (fun w _ => pt w), par_and', par_point']; simp; omega
-theorem words_zero (n : Nat) (f : Bits → Int) (k : Bits) : (words n).act (charges n).zero f k = f k := by
-  show sgn (ex n zeroC k) * f (fl n zeroC k) = f k
-  have e1 : fl n zeroC k = k := by funext i; simp only [fl, zeroC]; split <;> simp
-  have e2 : ex n zeroC k = false := by simp only [ex, zeroC, Bool.and_false]; exact par_false' n
-  rw [e1, e2]; simp [sgn]
 /-- **The two fields for any number of pairs** (ends_square): on whole-number tables over n wires, a combination of the 2 n ends
 with amounts a squares to a plain number: the squares of the exterior amounts, less the squares of the interior amounts.
 With `fields` and `port_whole_root` (the ends are every two other, ends_other), its sign says what is kept: above zero,

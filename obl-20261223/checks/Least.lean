@@ -9,9 +9,9 @@ a fixed multiple of the weight. One round, one way, no errors.
   carry_count_any: a protocol that leaves side 2, after a fix-up that keeps sizes, holding a table placed on its own cases,
   beside any leftover shared with side 1 (spare links included), takes as many messages as the states it carries apart
   (bessel: Bessel's inequality). free_needs_two_bits: the four charges of step 20 are every two at right angles (bell_orth), so
-  carrying side 1's wire whole needs four messages, two bits. third_side_bits: a link to a third side
-  that joins a full A–B link needs two bits too, whatever B does and however side 2 fixes up: with B as side 1 and A and C together as side 2, B can put one of the four charges
-  on its end of the A–B link first, which on a full link is the same as putting it on A's end, so any protocol that makes a
+  carrying side 1's wire whole needs four messages, two bits. third_side_bits: a link to a third side that joins a full A–B
+  link needs two bits too, whatever B does and however side 2 fixes up: with B as side 1 and A and C together as side 2, B
+  can put one of the four charges on its end of the A–B link first, which on a full link is the same as putting it on A's end, so any protocol that makes a
   full A–C link leaves side 2 holding one of four charges at right angles. (Its form: in every branch, before side 2's fix-up,
   A's end of the joined A–B link is fully linked into side 2; C's end and any leftover are anywhere in side 2. This is needed:
   the rest of the start may already hold an A–C link, and then no message is needed.) third_side_any: the same from any links,
@@ -20,7 +20,7 @@ a fixed multiple of the weight. One round, one way, no errors.
   link, A's end anywhere in A and C's anywhere in C, fills at most a quarter of that product (support_count, count_orth,
   trace_count, with marg_form, diag_form, parseval_w). Fix-ups are by A and by C, each on its own side. It counts the
   messages whose branch happens. (A and C share nothing exactly when, after a size-keeping step of B, B's cases split into a
-  part paired with A and a part paired with C, the start's form here.)
+  part paired with A and a part paired with C, the start's form here, if B may add blank cases; not written in Lean.)
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
@@ -33,9 +33,9 @@ a fixed multiple of the weight. One round, one way, no errors.
   A–B link; neither is assumed full. no_link_fails and partial_fails: no link, and one link not full, fail the measure.
 A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added (a blank wire changes neither
 the weight nor the measure; that line is not written out). The form of a branch in link_needed_local (weights times unit
-families at right angles) always exists over the real numbers; over a smaller field it is an assumption, as are the Schmidt forms and frames of third_side_any (in third_side_bits, W has size 1 in the field whenever side 2's fix-up has
-entries in the field). least_checks.py checks that the
-usual ways (one full link and four messages; with a spare link; swapping, for swap_links, third_side_bits and third_side_any;
+families at right angles) always exists over the real numbers; over a smaller field it is an assumption, as are the
+Schmidt forms and frames of third_side_any (in third_side_bits, W has size 1 in the field whenever side 2's fix-up has
+entries in the field). least_checks.py checks that the usual ways (one full link and four messages; with a spare link; swapping, for swap_links, third_side_bits and third_side_any;
 a three-way start with no full link factor, for third_side_any) meet these
 hypotheses, so the bounds are met. -/
 open Lean.Grind
@@ -117,8 +117,8 @@ theorem len_le {ι κ : Type} (c : F) (hc : 0 < c) : ∀ (l : List ι) (l' : Lis
     simp only [List.length_cons]; omega
 /-! The setting. Side 1 has cases α, side 2 cases β; a shared state is a table f on α × β, so it holds any links. Side 1's
 input x picks a set of steps on side 1 alone, one map L x m on α for each message m, that together keep the total weight
-(up to one factor κ): this covers questions, turns, extra ends and any branching. Side 2, given m, reads with a complete set
-of directions V m y on β, one list for each value y it may answer. -/
+(up to one factor κ): this covers questions, turns, extra ends and any branching. Side 2, given m, reads with directions
+V m y on β, one list for each value y it may answer, which together take at most ρ times the weight. -/
 variable {α β ι μ : Type}
 /-- The table after side 1's map for input x and message m -/
 def Lf (aL : List α) (L : ι → μ → α → α → F) (f : α → β → F) (x : ι) (m : μ) (a : α) (b : β) : F :=
@@ -336,7 +336,7 @@ theorem bil_keep (aL : List α) (ms : List μ) (K : μ → α → α → F) (κ 
   have le1 : A ≤ κ * S aL (fun a => g a * h a) := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   have le2 : κ * S aL (fun a => g a * h a) ≤ A := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   exact Std.le_antisymm le1 le2
-/-- **Side 1's own steps cannot make every branch fully linked from a state that is not** (link_monotone). If in every branch no product direction
+/-- **At most half caught in every branch means at most half caught before** (link_monotone). If in every branch no product direction
 catches more than half the weight, the same holds for the state before -/
 theorem link_monotone (aL : List α) (bL : List β) (ms : List μ) (K : μ → α → α → F) (κ : F) (hκ : 0 < κ)
     (hA : ∀ g : α → F, S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a'))) =
@@ -626,7 +626,7 @@ theorem free_needs_two_bits {κ' : Type} [DecidableEq κ'] (aL : List α) (bL : 
   have := carry_count_any aL bL [0, 1, 2, 3] (by decide) ms ks hks f hN L κ hκ hA bell E 2 two
     (fun m hm x y k k' _ _ hk hk' => fam m hm x y k k' hk hk') c (fun x _ m hm a b => carry x m hm a b)
   simpa using this
-/-- **Carrying a free question whole needs a full link** (link_needed): side 1's wire q starts fully linked with a reference R'
+/-- **Carrying a free question whole needs a state at least as linked as one full link** (link_needed): side 1's wire q starts fully linked with a reference R'
 that side 1 keeps; carrying q whole leaves, in every branch, a full link across times any shared leftover. So no product
 direction catches more than half of the shared state f. This is link_needed_local with side 1's own state the full link of q
 and R' -/
@@ -932,7 +932,7 @@ theorem count_orth {δ κ' : Type} [DecidableEq δ] [DecidableEq κ'] (L : List 
   simp only [pick, one] at b; grind
 theorem S_one_pairs {ι κ : Type} (l1 : List ι) (l2 : List κ) : S (prodL l1 l2) (fun _ => (1 : F)) = S l1 (fun _ => (1 : F)) * S l2 (fun _ => (1 : F)) := by
   simp only [prodL]; rw [S_pairs, S_prod]; apply S_congr; intro _ _; apply S_congr; intro _ _; grind
-/-- **The marginal of a full link times anything** (marg_form): reading the side-1-of-the-link part with a table v, the size on
+/-- **The marginal of a full link times anything** (marg_form): reading one part of the link (the part with frame P) with a table v, the size on
 the other part is the sum, over the other part's frame, of the squared readings -/
 theorem marg_form {αX γY LX LY : Type} [DecidableEq LY] (aL : List αX) (cL : List γY) (ls : List LX) (ls' : List LY) (hls' : ls'.Nodup)
     (P : Bool × LX → αX → F) (Q : Bool × LY → γY → F)
@@ -1009,7 +1009,7 @@ open Classical in
 is A and C together. The start: any state between A and B's first part (in Schmidt form, amounts la), times any state between
 B's second part and C (amounts mu); so A and C share nothing at the start, and the A–B and B–C links may be partial. B does
 any steps, one map per message, that together keep the weight. The protocol makes a full A–C link: every branch, before the
-fix-ups of A and C (each on its own side), is a full link between some two cases of A and some two cases of C (frames P on
+fix-ups of A and C (each on its own side), is a full link between a two-valued part of A and one of C (frames P on
 A, Q on C: A's end is the two-valued part j of the frame P, and C's of Q), times any leftover shared by B and the rest of A and C (weights nu k, tables xi k, marginal weights dA, dC > 0 on
 the frames). Then there are at least four messages. The reason is room: read from B, side 2's start fills a product of
 rank(A part) × rank(C part); summed over messages B's steps change nothing side 2 can read; and each branch, holding a full
