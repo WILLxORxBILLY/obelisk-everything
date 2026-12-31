@@ -1,0 +1,55 @@
+model Live {
+ port [a,b,q,s,p,r]
+ compare = [[0,0,1,1,0,0],[0,0,1,1,0,0],[1,1,0,0,0,0],[1,1,0,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+three = other(a,q)
+five = other(a,p)
+line as = line(a,s)
+line bs = line(b,s)
+line qs = line(q,s)
+line qa = line(q,a)
+line qb = line(q,b)
+line pq = line(p,q)
+line ps = line(p,s)
+line qr = line(q,r)
+line sr = line(s,r)
+line joinq = compose(pq,qr)
+line joins = compose(ps,sr)
+case west = [as,as,as,as,qs,qs,qa,qa]
+case east = [bs,bs,qs,qs,bs,bs,qb,qb]
+case operand = [ps,ps,ps,ps,ps,ps,pq,pq]
+case outer = [joins,joins,joins,joins,joins,joins,joinq,joinq]
+case sensorX = [a,a,a,a,q,q,q,q]
+case sensorY = [b,b,q,q,b,b,q,q]
+case rail = [a,q,a,q,a,q,a,q]
+case actual = [turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,a))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,q))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,a))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,q))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,a))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,q))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,a))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,q)))))))))))))))))]
+case undo = [turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,a)))))))))))))))))))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,turn(a,turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,q)))))))))))))))))))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,a)))))))))))))))))))))))))))))))))),turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,turn(a,turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,q)))))))))))))))))))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,a)))))))))))))))))))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,turn(q,turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,q)))))))))))))))))))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,a)))))))))))))))))))))))))))))))))),turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,turn(q,turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,q))))))))))))))))))))))))))))))))))]
+case shorter = [turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,a)))))))))))))))),turn(five,turn(r,turn(a,turn(three,turn(b,turn(five,turn(b,turn(three,turn(a,turn(five,turn(b,turn(three,turn(a,turn(r,turn(five,turn(a,q)))))))))))))))),turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,a)))))))))))))))),turn(five,turn(r,turn(a,turn(three,turn(q,turn(five,turn(q,turn(three,turn(a,turn(five,turn(q,turn(three,turn(a,turn(r,turn(five,turn(a,q)))))))))))))))),turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,a)))))))))))))))),turn(five,turn(r,turn(q,turn(three,turn(b,turn(five,turn(b,turn(three,turn(q,turn(five,turn(b,turn(three,turn(q,turn(r,turn(five,turn(q,q)))))))))))))))),turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,a)))))))))))))))),turn(five,turn(r,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(five,turn(q,turn(three,turn(q,turn(r,turn(five,turn(q,q))))))))))))))))]
+read u = compare(q,west)
+read v = compare(q,east)
+read diff = other(u,v)
+read joint = change(u,v)
+read goalbit = compare(q,operand)
+read blank = compare(q,outer)
+read xx = compare(a,sensorX)
+read yy = compare(a,sensorY)
+prove force(diff,1,goalbit,0)
+prove force(diff,0,goalbit,"free")
+refute covers(diff,goalbit)
+refute covers(blank,goalbit)
+refute covers(u,goalbit)
+refute covers(v,goalbit)
+prove covers([u,v],goalbit)
+prove force(blank,0,other(joint,goalbit),0)
+prove force(blank,0,other(xx,u),0)
+prove force(blank,0,other(yy,v),0)
+read flipped = other(compare(a,actual),compare(a,rail))
+prove force(blank,0,other(flipped,goalbit),0)
+refute force(blank,0,other(other(compare(a,shorter),compare(a,rail)),goalbit),0)
+prove force(blank,0,other(compare(a,undo),compare(a,rail)),0)
+prove force(blank,0,other(compare(q,undo),compare(q,rail)),0)
+prove force(blank,0,other(other(compare(q,actual),compare(q,rail)),goalbit),0)
+prove force(blank,0,other(compare(p,undo),compare(p,rail)),0)
+prove force(blank,0,other(compare(p,actual),compare(p,rail)),0)
+prove force(blank,0,other(compare(r,undo),compare(r,rail)),0)
+prove force(blank,0,other(compare(r,actual),compare(r,rail)),0)

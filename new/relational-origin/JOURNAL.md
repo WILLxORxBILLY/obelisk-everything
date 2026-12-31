@@ -162,3 +162,7 @@ I checked the exact returned line and the composition judgments separately. Four
 ## 25 · A split can ask two different questions
 
 I used the same collision gap in both tests. Aligning and chaining it generates the exact gcd divisor. Returning a reusable child then gives a smaller gap whenever the old period shares a factor with the arity. Lean, all finite orbit checks, the native 24-turn file and all seven isolated reversals passed.
+
+## 26 · Which end is shared?
+
+I removed the public orientation and used actual line membership. The sole obstruction on incident arms is a reversed pair on every slot with no permitted departure on either side. The exact price of adding individual right actions to safe outlets is a vertex cover. The live TwoBits test uses the same named endpoints as actuators in Observer 26's conjunction word, with no implicit data conversion. [Second source inventory](heads-35.tsv) catches Blueprint 10. Lean, native assertions and inversions, and enumeration all passed.

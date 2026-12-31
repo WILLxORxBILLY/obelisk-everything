@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[26 · When neither end is marked](REPORT-26.md)
+
 [25 · Three blocks and six blocks](REPORT-25.md)
 
 [24 · Shared-junction preservation](REPORT-24.md)
