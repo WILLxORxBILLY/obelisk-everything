@@ -1,8 +1,8 @@
 /- Agent-written, 2026-12-31. Steps 13, 14 and 17 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
-Steps 13 to 18 are proved for one question: a state of one pair has a whole t and leans x, z, and no direction gets a negative
+Steps 13 to 18 are proved for one pair (the questions X and Z): a state of one pair has a whole t and leans x, z, and no direction gets a negative
 weight exactly when x² + z² ≤ t² (the cone); a state forced on Z is balanced on X (right angles); dropping the lean on X
 raises the gap t² - x² - z² by x² (forgetting). Here the same for any number of questions every two other, on any cases,
-over any ordered ring. A state is any list of tables (a mix); a question is a step that is symmetric, done twice is the
+over any commutative, linearly ordered ring. A state is any list of tables (a mix); a question is a step that is symmetric, done twice is the
 plain table, and two questions are other when they anticommute.
 - cone_many: the leans along questions every two other lie in a ball: their squares add up to at most the whole squared.
 - forced_balanced: a state forced on one question of the set (lean = ± the whole) is balanced on every other one.
@@ -11,11 +11,13 @@ plain table, and two questions are other when they anticommute.
   having twice the whole).
 - five_axes_ball: the five axes of three wires (step 25, every two other, ManySides.lean) give a five-way ball for any
   state on three wires.
-- ball_full: the ball is full. With at least two questions every two other, every point (t, l) whose squares fall short of
-  t² by a sum of squares (one square over the real numbers; four over the fractions, by Lagrange) is a state, up to a positive
-  factor: the columns of t + Σ l i Q i, and plain tables of those weights. On the way: each question is traceless (tr_zero),
+- ball_full: the ball is full. With at least two questions every two other and at least one case, every point (t, l) with
+  t > 0 whose squares fall short of t² by a sum of squares (one square over the real numbers; four over the fractions and the
+  whole numbers, by Lagrange; over other ordered rings a real condition) is a state, up to a factor above zero: the columns of t + Σ l i Q i, and plain tables of those weights. On the way: each question is traceless (tr_zero),
   and a combination done twice is the sum of the squared amounts times the plain table (pair_sum). five_axes_full: so on
-  three wires. one_plain_not_full: with one question that is the plain table the ball is not full, so two are needed.
+  three wires. one_plain_not_full: with one question that is the plain table the ball is not full; one question can fail,
+  two suffice (what the filling needs is that each question is traceless). whole_nonneg: the whole is never below zero.
+Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three).
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
@@ -262,8 +264,8 @@ theorem forced_balanced [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.
     (fun i _ => by by_cases h : i = c <;> simp [h] <;> first | exact Std.le_refl 0 | exact sq_nn _) d hd
   simp only [hne, ite_false] at t
   apply sq_zero; grind
-/-- **Forgetting, for many questions at once** (forget_many): mix the state with c of it. The whole doubles, the lean on c
-doubles, and the lean on every other question of the set is dropped -/
+/-- **c of the state** (forget_parts): done on every table of a mix, a question c of the set keeps the whole and the lean on c,
+and turns over the lean on every other question of the set -/
 theorem forget_parts (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ → R)) (hQ : Questions L Is Q) (ss : List σ)
     (f : σ → δ → R) (c : ι) (hc : c ∈ Is) :
     whole L ss (fun s => Q c (f s)) = whole L ss f ∧ lean L Q ss (fun s => Q c (f s)) c = lean L Q ss f c ∧
@@ -285,6 +287,9 @@ theorem forget_parts (L : List δ) (Is : List ι) (Q : ι → (δ → R) → (δ
     have : ip L (Q c (Q c (f s))) (Q d (f s)) = ip L (f s) (Q d (f s)) := by
       unfold ip; apply S_congr; intro x hx; rw [hQ.sq c hc _ x hx]
     rw [this]; grind
+/-- **Forgetting, for many questions at once** (forget_many): mix the state with c of it (its wholes and leans add). The whole
+doubles, the lean on c doubles, and the lean on every other question of the set is dropped, so the gap grows, times four, by
+their squares -/
 theorem forget_many [DecidableEq ι] (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → R) → (δ → R))
     (hQ : Questions L Is Q) (ss : List σ) (f : σ → δ → R) (c : ι) (hc : c ∈ Is) :
     let t' := whole L ss f + whole L ss (fun s => Q c (f s))
@@ -495,14 +500,27 @@ theorem dens_eq [DecidableEq ι] (hIs : Is.Nodup) (t : R) (l : ι → R) (gs : L
         (S Is (fun i => l i * mat Q i x d) * (t * dl d y) + S Is (fun i => l i * mat Q i x d) * S Is (fun j => l j * mat Q j y d))) (fun d _ => by grind)]
     rw [S_add, S_add, S_add, a1, a2, a3, a4]; grind
   rw [p1, p2]; grind
-/-- **Every point of the ball is a state** (ball_full). With at least two questions every two other, for any whole t and leans
-l whose squares fall short of t² by a sum of squares (one square over the real numbers, four over the fractions), the state
+/-- **Every point of the ball is a state** (ball_full). With at least two questions every two other, for any whole t > 0 and
+leans l whose squares fall short of t² by a sum of squares (one square over the real numbers, four over the fractions), the state
 made of the columns of t + Σ l i Q i and of plain tables of those weights has whole 2 t N · t and leans 2 t N · l i, where N
-is the number of cases: up to that factor, it is the point (t, l) -/
+is the number of cases; with t > 0 and at least one case that factor is above zero, so the state is the point (t, l) -/
 theorem ball_full [DecidableEq ι] (hIs : Is.Nodup) (two : ∃ a b, a ∈ Is ∧ b ∈ Is ∧ a ≠ b) (t : R) (l : ι → R) (gs : List R)
     (hg : S gs (fun γ => γ * γ) = t * t - S Is (fun i => l i * l i)) :
     whole L (mixL L gs) (mixT Q Is t l) = (2 * t * S L (fun _ => (1 : R))) * t ∧
-    ∀ k, k ∈ Is → lean L Q (mixL L gs) (mixT Q Is t l) k = (2 * t * S L (fun _ => (1 : R))) * l k := by
+    (∀ k, k ∈ Is → lean L Q (mixL L gs) (mixT Q Is t l) k = (2 * t * S L (fun _ => (1 : R))) * l k) ∧
+    (0 < t → L ≠ [] → 0 < 2 * t * S L (fun _ => (1 : R))) := by
+  have pos : 0 < t → L ≠ [] → 0 < 2 * t * S L (fun _ => (1 : R)) := by
+    intro ht hL0
+    cases L with
+    | nil => exact absurd rfl hL0
+    | cons x L' =>
+      simp only [S]
+      have := S_nonneg L' (fun _ => (1 : R)) (fun _ _ => Std.le_of_lt OrderedRing.zero_lt_one)
+      have h1 := OrderedRing.zero_lt_one (R := R)
+      have p : (0 : R) < 1 + S L' (fun _ => (1 : R)) := by grind
+      have := OrderedRing.mul_pos (show (0 : R) < 2 * t by grind) p; grind
+  suffices main : whole L (mixL L gs) (mixT Q Is t l) = (2 * t * S L (fun _ => (1 : R))) * t ∧
+      ∀ k, k ∈ Is → lean L Q (mixL L gs) (mixT Q Is t l) k = (2 * t * S L (fun _ => (1 : R))) * l k from ⟨main.1, main.2, pos⟩
   obtain ⟨a, b, ha, hb, hab⟩ := two
   have trz : ∀ i, i ∈ Is → S L (fun x => mat Q i x x) = 0 := by
     intro i hi
@@ -533,18 +551,31 @@ theorem ball_full [DecidableEq ι] (hIs : Is.Nodup) (two : ∃ a b, a ∈ Is ∧
     rw [S_congr Is _ (fun i => l i * (if k = i then S L (fun _ => (1 : R)) else 0)) (fun i hi => by rw [S_mul, tr_pair L hL Is Q hQ k i hk hi] <;> grind)]
     rw [S_only Is hIs _ k hk (fun i _ hne => by simp [Ne.symm hne] <;> grind)]; simp; grind
 end Mat
-/-- **On three wires the five-way ball is full** (five_axes_full): every point of it whose squares fall short of t² by a sum of
-squares is a state, up to the factor 16 t -/
+/-- **On three wires the five-way ball is full** (five_axes_full): every point of it with t > 0 whose squares fall short of t²
+by a sum of squares is a state, up to the factor 2 t · 8 = 16 t, above zero -/
 theorem five_axes_full (t : R) (l : Fin 5 → R) (gs : List R)
     (hg : S gs (fun γ => γ * γ) = t * t - S [0, 1, 2, 3, 4] (fun i => l i * l i)) :
     whole cases3 (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) = (2 * t * S cases3 (fun _ => (1 : R))) * t ∧
-    ∀ k, k ∈ [0, 1, 2, 3, 4] → lean cases3 axis (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) k = (2 * t * S cases3 (fun _ => (1 : R))) * l k :=
+    (∀ k, k ∈ [0, 1, 2, 3, 4] → lean cases3 axis (mixL cases3 gs) (mixT axis [0, 1, 2, 3, 4] t l) k = (2 * t * S cases3 (fun _ => (1 : R))) * l k) ∧
+    (0 < t → cases3 ≠ [] → 0 < 2 * t * S cases3 (fun _ => (1 : R))) :=
   ball_full cases3 (by decide) [0, 1, 2, 3, 4] axis axes_questions (by decide) ⟨0, 1, by decide, by decide, by decide⟩ t l gs hg
-/-- **With one question that is the plain table, the ball is not full** (one_plain_not_full): every state's lean on it is its
-whole, so the point (t, -t) with t > 0 is no state. This is why ball_full asks for two questions -/
-theorem one_plain_not_full (L : List δ) (ss : List σ) (f : σ → δ → R) :
-    lean L (fun (_ : Unit) (g : δ → R) => g) ss f () = whole L ss f := rfl
+/-- The plain table, alone, is a question -/
+theorem plain_is_question (L : List δ) : Questions L [()] (fun (_ : Unit) (g : δ → R) => g) :=
+  ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl, fun i j hi hj hne => absurd (by cases i; cases j; rfl) hne⟩
+/-- **One question can leave the ball not full** (one_plain_not_full): with the plain table as the only question, every
+state's lean is its whole, so no state is at the point (t, -t) with t > 0, up to any factor above zero. Two questions every
+two other suffice (ball_full); what the filling needs is that each question is traceless -/
+theorem one_plain_not_full (L : List δ) (ss : List σ) (f : σ → δ → R) (t κ : R) (ht : 0 < t) (hκ : 0 < κ) :
+    ¬ (whole L ss f = κ * t ∧ lean L (fun (_ : Unit) (g : δ → R) => g) ss f () = κ * (-t)) := by
+  intro ⟨h1, h2⟩
+  have : lean L (fun (_ : Unit) (g : δ → R) => g) ss f () = whole L ss f := rfl
+  rw [this, h1] at h2
+  have := OrderedRing.mul_pos hκ ht; grind
+/-- The whole of a state is never below zero, so the ball of cone_many is the part with t ≥ 0 -/
+theorem whole_nonneg (L : List δ) (ss : List σ) (f : σ → δ → R) : 0 ≤ whole L ss f :=
+  S_nonneg _ _ (fun _ _ => S_nonneg _ _ (fun _ _ => sq_nn _))
 end ManyQ
+#print axioms ManyQ.whole_nonneg
 #print axioms ManyQ.cone_many
 #print axioms ManyQ.forced_balanced
 #print axioms ManyQ.forget_parts
@@ -555,4 +586,5 @@ end ManyQ
 #print axioms ManyQ.pair_sum
 #print axioms ManyQ.ball_full
 #print axioms ManyQ.five_axes_full
+#print axioms ManyQ.plain_is_question
 #print axioms ManyQ.one_plain_not_full

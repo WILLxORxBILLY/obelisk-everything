@@ -1,6 +1,7 @@
 # Agent-written, 2026-12-31. Checks for ManyQuestions.lean: on three wires, step 25's five axes are questions every two other;
 # for random mixes of whole-number tables their leans lie in the ball (squares add to at most the whole squared); a table kept
-# by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans. Own code.
+# by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans; the state of
+# ball_full fills random points and points on the edge (the axes themselves are checked on the first line). Own code.
 import itertools, random
 random.seed(31)
 C3=list(itertools.product((0,1),repeat=3))
@@ -50,8 +51,9 @@ okf=True
 for _ in range(200):
     l=[random.randint(-3,3) for _ in range(5)]; A=sum(v*v for v in l)
     t=random.randint(int(A**0.5)+1,int(A**0.5)+5); gs=four(t*t-A)
+    if _<10: l=[[3,4,0,0,0],[0,0,1,2,2],[2,0,0,0,0],[1,2,2,4,0],[0,6,0,0,8]][_%5]; A=sum(v*v for v in l); t=round(A**0.5); gs=four(0)
     cols=[{x:t*int(x==d)+sum(l[i]*ax[i](basis[C3.index(d)])[x] for i in range(5)) for x in C3} for d in C3]
     mix=cols+[{x:g*int(x==d) for x in C3} for g in gs for d in C3]
     W=sum(ip(f,f) for f in mix); Ls=[sum(ip(f,A_(f)) for f in mix) for A_ in ax]
     okf&=W==16*t*t and all(Ls[i]==16*t*l[i] for i in range(5))
-print('200 random points of the five-way ball: the filling state has whole 16 t · t and leans 16 t · l:',okf)
+print('200 points of the five-way ball, 10 of them on its edge: the filling state has whole 16 t · t and leans 16 t · l:',okf)
