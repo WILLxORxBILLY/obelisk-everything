@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which history returned? · Obelisk 19</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#112e40;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1160px;margin:auto;padding:25px 4% 42px}
+header{display:flex;align-items:center;justify-content:space-between;font:bold 12px monospace;letter-spacing:.1em;color:#046761}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:.45em 0}h1{font-size:clamp(34px,5vw,60px)}h2{font-size:29px}
+nav,.bar,.step{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{margin:24px 0 16px;border-bottom:1px solid #a6bdbb;padding-bottom:14px}button,select{font:600 14px system-ui;padding:9px 13px;border:1px solid #aabdbb;border-radius:8px;color:#112e40;background:#fff;cursor:pointer;max-width:100%}
+button.on,button:hover{color:white;background:#143b4a}button:focus-visible,select:focus-visible{outline:3px solid #b44520}input{accent-color:#006961;cursor:pointer}input[type=range]{width:150px;flex:1;min-width:85px}label,.small,footer{font-size:14px;color:#445969}label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}
+article,aside,.box{background:#fffefa;border:1px solid #d6dfdb;border-radius:14px;padding:20px;min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:16px 0}.stat{display:flex;gap:10px;justify-content:space-between;margin:18px 0;flex-wrap:wrap}.stat div{border-left:3px solid #068578;padding-left:12px;flex:1;font-size:14px;color:#475e69}.stat b{display:block;font-size:25px;color:#103449;font-variant-numeric:tabular-nums}
+.big{font:bold 26px monospace;letter-spacing:.03em}.k{font:bold 12px monospace;letter-spacing:.09em;color:#006961;text-transform:uppercase}
+svg{display:block;width:100%;margin:12px 0}p{margin:10px 0}table{width:100%;border-collapse:collapse;font:15px/1.7 monospace;text-align:center}td,th{padding:4px;border-bottom:1px solid #d7e2e1}th{font-size:13px;color:#465767}.hot,.ok{background:#d2ede6;color:#00524d}.bad{background:#fde5d7;color:#9f3518}.ok,.bad{padding:10px 13px;border-radius:8px;margin:12px 0}code{font:15px monospace}.fade{color:#75818b}.mark{background:#143b4a!important;color:white}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.chips span{min-width:32px;padding:4px 6px;text-align:center;border-radius:6px;background:#e8edec;font:14px/1.5 monospace}.chips .lit{background:#bd4930;color:white}.step{margin:12px 0}.step button:first-child{min-width:72px}footer{margin-top:20px}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:820px){.grid{grid-template-columns:1fr}article,aside,.box{padding:14px}table{font-size:13px}nav button{padding:8px}header{font-size:10px}th{font-size:11px}.stat b{font-size:21px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN</span><span>19 &nbsp; · &nbsp; OFFLINE ATLAS</span></header>
+<h1>Which history returned?</h1>
+<p>Run the same six inputs through two transports. Track what changes, what returns and what a witness must keep.</p>
+<div id="top"></div><nav id="nav"></nav><div id="ct"></div><div id="body"></div>
+<footer>Exact finite data · simulated ports · no claim of physical attachment. Time here scrubs the demonstration. The receiver sees only its point and declared replies. No 3D embedding is proved for these states. Edges show incidence, with no assumed spatial dynamics.</footer></main>
+<script>
+const D=INLINE19
+const el=id=>document.getElementById(id),val=id=>el(id).value,n=id=>+val(id),R=n=>Array.from({length:n},(_,i)=>i),bin=(j,k)=>j.toString(2).padStart(k,0),par=x=>x.toString(2).split('1').length%2^1
+const teal='#006961',rust='#b04321',gray='#ccdbdb',ink='#153449',purple='#694792'
+let tab=0,timer
+function options(id,label,vals,d=0){return '<label>'+label+'<select id="'+id+'">'+vals.map((x,i)=>'<option value="'+i+'" '+(i===d?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function slider(t){return '<div class="step"><button onclick="play()" id="play">Play</button><button aria-label="Back one step" onclick="move(-1)">−</button><input aria-label="Time" id="t" type="range" value="'+t+'" min="0" max="10"><button aria-label="Next step" onclick="move(1)">+</button><code id="time"></code></div>'}
+function stop(){clearInterval(timer);timer=null;if(el('play'))el('play').textContent='Play'}
+function move(d){let x=el('t');x.value=Math.max(0,Math.min(+x.max,+x.value+d));draw();if(x.value===x.max)stop()}
+function play(){if(timer)return stop();let x=el('t');if(x.value===x.max)x.value=0;draw();el('play').textContent='Pause';timer=setInterval(()=>move(1),750)}
+function tick(end){el('t').max=end;el('time').textContent=n('t')+' / '+end;return n('t')}
+function stats(...p){return '<div class="stat">'+p.map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('')+'</div>'}
+function table(head,rows,c=()=>'',r=()=>false){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((v,i)=>'<tr class="'+(r(i)?'mark':'')+'">'+v.map((z,j)=>'<td class="'+c(i,j,z)+'">'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function grid(a,b){return '<div class="grid"><article>'+a+'</article><aside>'+b+'</aside></div>'}
+function title(a,b){return '<div class="k">'+a+'</div><h2>'+b+'</h2>'}
+function note(msg,ok=true){return '<div class="'+(ok?'ok':'bad')+'">'+msg+'</div>'}
+function chips(a,c){return '<div class="chips">'+a.map((z,i)=>'<span class="'+c(i)+'">'+z+'</span>').join('')+'</div>'}
+function svg(h,s){return '<svg role="img" viewBox="0 0 540 '+h+'">'+s+'</svg>'}
+function line(x,y,u,v,c=gray,w=2){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,z,c=ink,a='middle',sz=15){return '<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+sz+'" fill="'+c+'" text-anchor="'+a+'">'+z+'</text>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function chart(rows,idx,mx){return svg(rows.length*34+8,rows.map(([l,x],i)=>txt(8,23+34*i,l,ink,'start')+line(120,18+34*i,461,18+34*i,'#e4ebea',12)+line(120,18+34*i,120+341*x/mx,18+34*i,i===idx?rust:teal,12)+txt(532,23+34*i,x,ink,'end')).join(''))}
+const V=D.live,C=D.continuation,pol=['AAAAAAAA','GGGGGGGG','GAGGAAGA','AGAGAGAG']
+const lin=(m,x)=>m.reduce((z,v,i)=>z^((x>>i&1)?v:0),0)
+const odd=x=>x.toString(2).split('1').length%2^1
+let labels=[...new Set(C.plans[2].states.map(r=>r[0]))]
+el('top').innerHTML='<div class="bar">'+options('phase','Phase',V.X.map((v,i)=>i+' · X '+v),V.X.indexOf(1))+options('policy','Paid advances',pol,0)+options('depth','After',R(9),2)+options('rec','Record',R(17).map(j=>j+1),9)+options('frame','Roster',['E','U'],1)+options('lane','Visit',['Lift · G','Lift · A','Serial · G'],0)+'</div><div id="banner"></div>'
+el('top').oninput=()=>{stop();draw()}
+function state(){
+ let start=V.X[n('phase')],z=start,y=start,seq=[{z,y,action:'·'}],p=pol[n('policy')],r=C.records[n('rec')]
+ for(let a of p){z=lin(V[a],z);y=lin(V.D,y);seq.push({z,y,action:a})}
+ let h=n('depth'),v=seq[h],u=n('frame'),m='GAS'[n('lane')],call=V.calls.find(w=>w.x===v.y&&w.u===u&&w.mode===m)
+ return {...v,seq,h,r,u,m,start,call,p}
+}
+function setup(i){
+ stop();tab=i
+ el('nav').innerHTML=['Lifts','Resident','Disclosure','Deadline','Chronology','Phases'].map((x,k)=>'<button class="'+(i===k?'on':'')+'" onclick="setup('+k+')">0'+(k+1)+' '+x+'</button>').join('')
+ let menu=['',options('site','Role',R(6).map(i=>i+1)),options('reader','Public Z',R(64),1),
+ options('trial','Events',['123456','654321','12345','113456','123456†','1234561111','123456††††','††††††'])+options('slack','Slack h',R(6),3),
+ options('jobs','Attempt cap K',R(8).map(v=>v+1),1)+options('slack','Slack h',R(6),3),''][i]
+ el('ct').innerHTML='<div class="bar">'+menu+'</div>'+([0,1,3].includes(i)?slider([6,3,0,6][i]):'')
+ el('ct').oninput=()=>{stop();draw()}
+ draw()
+}
+function draw(){
+ const a=state()
+ el('banner').innerHTML=stats([a.z,'live ten-bit point'],[a.y,'owed six-bit input'],[a.r.colors[a.y],'lifted public label'],[odd(51&a.y)?'−':'+','private sign'])+
+ '<div class="small">One phase on an active name. G advances by five turns and A by seven. Each advance also owes one D update. Visit is a clean job on the owed input. The panels expose private checks to the experimenter.</div>'
+ el('body').innerHTML=[lifts,resident,privacy,deadline,history,phases][tab](a)
+}
+function graph(v,t,mark){
+ let pic='',x=i=>34+470*i/(v.length-1),y=i=>36+21*(i%2)
+ v.forEach((z,i)=>{
+ let c=i===t?rust:i<t?teal:gray
+ if(i)pic+=line(x(i-1),y(i-1),x(i),y(i),c,3)
+ pic+=dot(x(i),y(i),i===t?10:6,c)+txt(x(i),y(i)+(i%2?27:-17),z,i===t?rust:ink,'middle',13)
+ })
+ let a=mark||10
+ for(let j=0;j<a;j++){
+ pic+=txt(11,112+j*16,j,ink,'middle',12)
+ v.forEach((z,i)=>{pic+='<rect x="'+(x(i)-11)+'" y="'+(100+j*16)+'" width="22" height="13" fill="'+((z>>j)&1?j<6?teal:purple:'#e1e6e5')+'" stroke="'+(i===t?rust:'none')+'"/>'})
+ }
+ return svg(110+16*a,pic)
+}
+function lifts(a){
+ let {z,r,seq,h}=a
+ let K=a.p[h%8],w=K==='A'?V.a:V.g,tr=[z],t=tick(w.length*2)
+ for(let v of w.concat([...w].reverse()))tr.push(tr.at(-1)^(v*odd(lin(V.B,v)&tr.at(-1))))
+ let rows=seq.map(({action,z,y},i)=>[i,action,z,z%64,y,r.colors[z%64],r.public[labels.indexOf(z)]])
+ return grid(title('Clocked obligations','Same pulse, different future')+table(['i','Op','Live','Low','Owed','Naive','Lift'],rows,(i,j,x)=>j===5&&x!==rows[i][6]?'bad':'',i=>i===h)+note(rows[h][5]===rows[h][6]?'Both labels agree at this cut.':'Discarding the auxiliary channels changes the public label here.',rows[h][5]===rows[h][6])+'<p class="small">The owed data follow fresh D. The lifted label is read from the joint point alone. G² restores the live point while D² can move the question.</p>',
+ title('Trial from this cut · '+K,'Advance and undo')+graph(tr,t)+stats([tr[t],'current'],[tr[t]>>6,'auxiliary'],[t===0?'·':tr[t]===tr[t-1]?'miss':'hit','last turn'])+
+ '<p>Teal shows the six low bits. Purple shows four live auxiliary bits. Each column follows one actor, including silent turns. This trial reverses the exact actors.</p>')+
+ grid(title('Full future queries','How many answers fit this live point?')+chips(C.plans[2].states.filter(v=>v[0]===z).map(v=>v[1]),i=>C.plans[2].states.filter(v=>v[0]===z)[i][1]===a.y?'mark':'')+
+ '<p>The alternatives need at most two extra bits. Exposing the public colour alone needs none if the full physical point is available.</p>',title('Attained boundary states','Reachable pairs')+chart(C.plans.map((v,i)=>[['G','A','Mixed'][i],v.pairs]),n('policy')===0?1:n('policy')===1?0:2,1300))
+}
+function resident(a){
+ let {call:c,y,m,u}=a,i=n('site'),t=tick(6),l=c.lanes[i],other=V.calls.find(v=>v.x===y&&v.u===u&&v.mode===(m==='S'?'G':'S'))
+ return grid(title('Fresh visit · role '+(i+1),'Three turns and their inverse')+graph(l.path,t)+stats([c.actor,'middle actor'],[l.path[t],'signal'],[t===0?'·':l.path[t]===l.path[t-1]?0:1,'actual hit'])+'<p>Orange marks the selected version. The middle actor uses the full lift or a separately retained projection. The last forward change supplies the raw term.</p>',
+ title('A full authorized pass','Contact capture')+table(['v','Hits','Other M','Δ','XOR'],c.lanes.map((v,j)=>[v.v,v.flags.join(''),other.lanes[j].flags[1],v.d,v.latch]),()=>'',j=>i===j)+stats([c.c,'cross bit'],[c.raw,'raw'],[c.q,'corrected'])+note('Middle bits differ by '+(l.flags[1]^other.lanes[i].flags[1])+' across the two layouts on every role. Releasing both would disclose the conserved sign.'))+
+ grid(title('A paid distinction','What is the roster?')+'<p>With unit 63, corrected replies never distinguish E and U. A separately supplied effective pair 7 → 39 on this same chart enables the two pooled signals below.</p>'+table(['Frame','S','C','B'],V.twins.map((r,i)=>['EU'[i],...r]),()=>'',i=>i===u),
+ title('Clean data job','Native turns')+chart([['Lift · G',79],['Lift · A',91],['Serial · G',84]],n('lane'),91)+'<p>Counts include the mount and inverse. One serial job retains an extra six-bit projection. The carried point is separate.</p>')
+}
+function privacy({r}){
+ let mask=n('reader'),safe=mask?r.quiet[mask-1]:'∞'
+ return grid(title('All 512 starts · record '+r.id,'Reading only the low output')+table(['A steps','Wrong','Excess by cell','U / w'],r.clock.map(c=>[c.offset,c.wrong,c.gap.join(' '),(c.loss.includes('/')?c.loss.split('/').reduce((a,b)=>a/b):1).toFixed(5)]),(i,j,x)=>j===1&&x?'bad':'',i=>i===n('depth')&&n('policy')===0)+
+ '<p>These rows use repeated A. Wrong counts disagreement with the promised label. Excess is positive minus negative mass. U / w equals one exactly at the fair crossing.</p>',
+ title('Private taps','Repair on the actual point')+stats([r.taps,'linear taps'],[r.kernels.length,'optimal kernels'],[safe,'safe calls'])+
+ '<p>Low six bits are available privately. The selected record needs a tap map on the auxiliary word. One optimal kernel contains</p>'+chips(r.kernels[0],()=>'mark')+
+ '<p>Safe calls count how many corrected replies for the fixed public Z can follow this initial label, starting at the original X and applying fresh D between replies. A zero reader is always dark.</p>')+
+ grid(title('17 nonconstant choices','Minimum auxiliary taps')+chips(C.records.slice(0,17).map(z=>z.id+' · '+z.taps),i=>i===r.id-1?'mark':''),title('With source damage','Even a dark reply can leak')+'<p>Deleting the auxiliary tag before inverse passes 28 starts, all positive. Releasing that status alone lowers the area ratio to 114/121.</p>')
+}
+const trials=['123456','654321','12345','113456','123456†','1234561111','123456††††','††††††']
+function deadline(a){
+ let w=trials[n('trial')],h=n('slack'),end=w.length,t=tick(2*end),k=Math.min(t,2*end-t),M=0,l=0
+ let rows=R(end+1).map(j=>{
+ let q=w[j-1],v=+q-1
+ if(j&&q!=='†'){M^=1<<v;l^=a.call.lanes[v].d}
+ return [j,q||'·',bin(M,6),j%(h+1),l,(M===63&&j%(h+1)===6%(h+1))?'yes':'no']})
+ let ok=rows[k][5]==='yes'
+ return grid(title('Reversible register · '+(t>end?'Undo':'Forward'),'What the end test would say')+table(['Age','Tick','Parity','Mod','Raw','Pass'],rows,(i,j)=>i>6+h&&j===0?'bad':'',i=>i===k)+
+ note(k>6+h?'Outside the promise. A wrap can falsely accept.':ok?'Valid if an authenticated end is presented here.':'Would refuse at an authenticated end.',k<=6+h&&ok)+
+ '<p>† means an observed invalid, blocked contribution. A visit counts even when its numerical change vanishes. Undo requires the actual letters in reverse order.</p>',
+ title('Exact capacity · six roles','Who enforces the deadline?')+chart([['External',64*(h+1)],['Self-stop',64*(h+4)],['Early',128],['Lossy',65]],1,64*(h+4))+
+ '<p>External is a promised bound. Self-stop must detect event '+(6+h)+'. Early stops on the first known error. Lossy uses an absorbing reject. None can turn silence into a trusted end.</p>'+stats([rows[k][4],'raw latch'],[a.y,'valid target'],[6+h,'event cap']))
+}
+function history({m}){
+ let q=D.orders[m==='A'?1:0],h=n('slack'),k=1+n('jobs'),f=D.full.find(z=>z.h===h&&z.k===k),p=D.time.prices.find(z=>z.H===h&&z.K===k)
+ return grid(title('Variable short words · '+q.k+' turns','How many actual schedules?')+table(['Age','Prefixes','Residual maps'],q.prefixes.map((v,i)=>[i,v,q.residuals[i]]))+
+ stats([q.total,'all prefixes'],[Object.keys(q.hits).length,'hit strings at X = 1'])+'<p>These are ordered shortest ingress words for a fixed transformation. The number of possible terminal actions can be one.</p>',
+ title('Three fixed visit commands','If the entire trace is owed')+table(['Cut','History labels'],[['Ready',p.begin],['In flight',p.stream],['Refused',p.rejected]])+
+ '<h2>'+Number(p.labels).toExponential(5)+'</h2><code>'+p.labels+'</code><p>Exact total for K bounded attempts, with explicit orders, refusals and end controls. At X = 0 every carried point agrees. A fixed roster still admits 720 orders per success.</p>'+title('Phase and trace','What else must fit?')+table(['Signal already held','Extra addresses'],[['Live point',f.overZ],['Live and numerical',f.overPair]])+'<p>15 starts at input 21 force two distinct prices. Count successes modulo two for the live point and modulo eight for the pair. Totals can coincide at small budgets.</p>')+
+ grid(title('Two commands · start 1','Walk counts after '+k+' advances')+chart(D.time.branch[k-1].map((v,i)=>['A^'+i,v]),-1,Math.max(...D.time.branch[k-1])),title('The inverse','What actually happened?')+'<p>A successful terminal monitor admits any of 720 role orders. A valid replacement restores the aggregate, but cannot name the issuer sequence. If the protocol never recorded it, later point queries cannot supply it.</p>')
+}
+function phases(a){
+ let s=n('phase'),r=a.r,both=D.joint.both
+ let line1=R(32).map(j=>V.X[(s+j)%512]),line2=[a.start];for(let i=1;i<32;i++)line2.push(lin(V.D,line2.at(-1)))
+ let lanes=[line1.map(v=>r.colors[v]),line2.map(v=>r.colors[v]),line1.map(v=>odd(v&51)),line2.map(v=>odd(v&51))]
+ let g=lanes.map((v,i)=>txt(4,25+i*52,['Slide · f','D · f','Slide · h','D · h'][i],ink,'start')+v.map((z,j)=>'<rect x="'+(98+13.6*j)+'" y="'+(5+i*52)+'" width="12" height="28" fill="'+[gray,teal,purple][z]+'"/>'+txt(104+13.6*j,24+i*52,z,z?'white':ink,'middle',12)).join('')).join('')
+ return grid(title('Phase '+s+' · next 32 starts','Two different clocks')+svg(200,g)+'<p>A real slide moves the sampling window by one place. D recalibrates the same operand. Releasing two successive slide labels already biases the original sign on every nonconstant choice.</p>'+note('A full public slide history has period 512. It eventually identifies the starting phase.',false),
+ title('Per public label','Which private distinctions survive?')+table(['Demand','Worst cell'],[['Current input',r.x],['Phase now',r.phase],['D · on return',r.private[0]],['D · any cut',r.private[1]],['Live + D · on return',both.onReturn.private[r.id-1]],['Live + D · any cut',both.immediate.private[r.id-1]]])+'<p>D alone owes the numerical input. Live + D also retains the physical point under mixed commands. Return rows require the actual inverse command sequence. All prices here assume only the public label is already held.</p>')+
+ grid(title('Actual label samples','All 512 phases')+svg(160,R(512).map(j=>'<rect x="'+(6+8.25*(j%64))+'" y="'+(4+19*Math.floor(j/64))+'" width="7" height="17" fill="'+(j===s?rust:[gray,teal,purple][r.colors[V.X[j]]])+'"/>').join('')),title('Label key','Rank-six input')+'<p>Gray is label zero, teal one, purple two. Orange marks the chosen start. The eight active names share the same ordered 512 phases.</p>')
+}
+setup(0)
+</script></html>

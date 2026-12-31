@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–18
+# Hidden history · Obelisk 01–19
 
-**Latest · [Report 18](18/README.md)** · [PDF](18/Report-18.pdf) · [Offline atlas](18/atlas/index.html) · [Rooted contacts](18/CONTACT.md) · [Joint price](18/PRICE.md) · [Clean return](18/RESET.md) · [Source](18/SYSTEM.md) · [Actual routing](18/OFFERS.md) · [Evidence](18/LEDGER.md)
+**Latest · [Report 19](19/README.md)** · [PDF](19/Report-19.pdf) · [Offline atlas](19/atlas/index.html) · [Live state](19/TRANSPORT.md) · [Delayed disclosure](19/DISCLOSURE.md) · [Stopping](19/SERVICE.md) · [Actual sequence](19/HISTORY.md) · [Evidence](19/LEDGER.md)
+
+**[Report 18](18/README.md)** · [PDF](18/Report-18.pdf) · [Offline atlas](18/atlas/index.html) · [Rooted contacts](18/CONTACT.md) · [Joint price](18/PRICE.md) · [Clean return](18/RESET.md) · [Source](18/SYSTEM.md) · [Actual routing](18/OFFERS.md) · [Evidence](18/LEDGER.md)
 
 **[Report 17](17/README.md)** · [PDF](17/Report-17.pdf) · [Animated atlas](17/atlas/index.html) · [Regular decision](17/REGULAR.md) · [Return cost](17/MEMORY.md) · [Reference](17/REFERENCE.md) · [Reuse](17/REUSE.md) · [Evidence](17/LEDGER.md) · [Replay](17/replay.sh)
 

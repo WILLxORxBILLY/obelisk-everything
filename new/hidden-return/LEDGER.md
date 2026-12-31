@@ -126,3 +126,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 18 · Who paid for the bit?
 
 [Evidence](18/LEDGER.md) · [Article](18/Report-18.pdf) · [Six experiments](18/atlas/index.html) · [Reproduction](18/README.md). The continuing target and acyclic acceptance test support a shared latch. Exact receiver, release and disturbance optima hold with fixed, clean access. Returning actual routing operands costs 21 persistent bits with access to the held changes and a separate offer wire.
+
+## Report 19 · Which history returned?
+
+[Evidence](19/LEDGER.md) · [Article](19/Report-19.pdf) · [Six experiments](19/atlas/index.html) · [Reproduction](19/README.md). Keeping the ten-bit point and all numerical queries under either advance requires 1,300 joint states in mixed service. Every balanced descending record lifts privately. A slide exposes the original sign statistically. The correct terminal clock and the actual orders have different prices. Exact phase and chronology together cost 15 times the largest class of histories modulo two or eight, according to the signals still present at the cut.
