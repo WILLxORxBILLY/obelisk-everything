@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [07, PairFold acquisition](07-walk/README.md)** · [13-page PDF](07-walk/Notes.pdf) · [Stationary theorem](07-walk/Acquisition.md) · [Two-atom optimum](07-walk/Delay.md) · [All fixed lattices](07-walk/Sparse.md) · [Lab](07-walk/lab.html) · [Six-bin exchange](07-walk/PEERS.md)
+**Latest · [08, when pairings cancel](08/README.md)** · [Wall order](08/Orders.md) · [Converse](08/Lower.md) · [Deadlines](08/Design.md) · [Exact designs](08/Finite.md) · [Lab](08/lab.html)
+
+**[07, PairFold acquisition](07-walk/README.md)** · [13-page PDF](07-walk/Notes.pdf) · [Stationary theorem](07-walk/Acquisition.md) · [Two-atom optimum](07-walk/Delay.md) · [All fixed lattices](07-walk/Sparse.md) · [Lab](07-walk/lab.html) · [Six-bin exchange](07-walk/PEERS.md)
 
 **[06, endpoint transfer and continuation](06/README.md)** · [13-page PDF](06/Notes.pdf) · [Joint second moment](06/Transfer.md) · [Slot filter](06/Slots.md) · [Sealed walk](06/Walk.md) · [Wilson estimator](06/Wilson.md) · [Window certificates](06/Precision.md) · [Lab](06/lab.html)
 
@@ -49,6 +51,7 @@
 | X7–8 | [Joint transfer](06/Transfer.md) and [slot support](06/Slots.md) | Sharp cost of two proof methods. Improved sufficient amplitude. No unrestricted interior upper bound. | [Plate](06/cost.svg) · [formal checks](06/Slots.lean) |
 | X9–11 | [Endpoint continuation](06/Walk.md), [Wilson estimator](06/Wilson.md) and [input precision](06/Precision.md) | Exact first tick, positive phase sampling variance and certified finite windows | [Lab](06/lab.html) · [certificates](06/window.json) |
 | 07/A–E | [PairFold inverse](07-walk/README.md) | Sharp stationary acquisition, fixed-lattice exponents, two-atom optimal timing and continuous obstruction | [Lean](07-walk/Acquisition.lean) · [Data](07-walk/bench.json) |
+| 08/A–E | [Delayed recovery](08/README.md) | Sharp powers for three and four atoms, all-Q integer reduction and timing threshold | [Lean](08/Six.lean) · [Designs](08/finite.json) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 
@@ -139,6 +142,8 @@ flowchart TD
 [Five-paper correspondences](05/README.md#exact-correspondences-and-dependencies), [amplitude follow-up](04/README.md), [third batch correspondences](03/README.md#correspondences-and-dependencies), [second batch claim ledger](02/README.md) and [paper glossary and cross-paper obstructions](01/README.md#claim-ledger-and-exact-glossary) extend this ledger.
 
 ### Ranked unresolved opportunities
+
+**After checkpoint 08** · [Open arithmetic](08/README.md#remaining-questions) · Evaluate the wall cancellation order beyond four atoms and determine optimal constants.
 
 **After checkpoint 07** · [Open prices](07-walk/README.md#remaining-questions) · Sharp polynomial powers for larger fixed lattices and conditioning of the left installation.
 

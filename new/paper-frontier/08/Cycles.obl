@@ -1,0 +1,13 @@
+model Cycles {
+  port [a, b]
+  compare = [[0,1],[1,0]]
+}
+read q0 = [68, 63, 58, 53, 53, 53]
+read q1 = [1136, 1136, 1136, 1016, 1116, 996]
+read q2 = [244, 234, 234, 224, 224, 224]
+read label = [0,1,2,3,4,5]
+refute covers(q0,label)
+refute covers(q1,label)
+refute covers(q2,label)
+prove covers([q0,q1,q2],label)
+prove covers(label,[q0,q1,q2])
