@@ -34,9 +34,8 @@ Allow a declared error $\epsilon\ge0$ on a single reading, imposing only
 $$
               y-x\le\epsilon.
 $$
-There is no restriction on a decrease of the reference plus probability. These tolerances describe alternative joint tables. They need not be attainable by touching the system alone. Write
+The reference plus probability may decrease. These tolerances describe alternative joint tables. They need not be attainable by touching the system alone. Set $\theta=\arcsin(c/(2g))$. Write
 $$
- \theta=\arcsin(c/(2g)),\quad
  \alpha_0=\operatorname{atan2}(\sqrt q\sin\theta,\sqrt p+\sqrt q\cos\theta),\quad
  \alpha_f=\operatorname{atan2}(q\sin\theta,p+q\cos\theta).
 $$
