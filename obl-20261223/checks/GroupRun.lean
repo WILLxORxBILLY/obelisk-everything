@@ -12,7 +12,7 @@ it is proved for any number of sides and any run:
 - so along any run of such steps, from any start of groups that share no side, the full table is exactly the one the short
   record gives, with no rescaling (run_table).
 - from any table, once every side has asked itself one time, every side is a group of one: the table is the record of
-  groups of one, times a number no side's answer changes (all_asked).
+  groups of one, times a number no asked side's answer changes (all_asked).
 The amounts, the steps and the record are those of group_checks.py: the amount of a group is the first part of its number
 turned back by the hands of its yes members, (p, q, -p, -q); E of step 19 is minus the quarter turn J here, so E E = J J. GroupsAll.lean uses the mirror convention (amount
 Re(Z E^k)): a group's number there is the conjugate of its number here. Two remarks: a group that a leaving leaves with no
@@ -344,7 +344,7 @@ theorem rest_upd (ws : Nat → C) (f : Cs → Int) : ∀ m (x : Cs) (i : Nat) (b
     · rw [upd_comm x i m b false e, upd_comm x i m b true e, rest_upd ws f m _ i b (by omega), rest_upd ws f m _ i b (by omega)]
 /-- **Once every side has asked itself, every side is a group of one** (all_asked): from any table of n sides, after each side
 asks itself once along any direction, the table is the record of n groups of one, each with its direction as its number, times
-a number that no side's answer changes -/
+a number that no asked side's answer changes -/
 theorem all_asked (ws : Nat → C) (f : Cs → Int) : ∀ m (x : Cs),
     allAsk ws m f x = tab (singles ws m) x * rest ws m f x ∧ ∀ i b, i < m → rest ws m f (upd x i b) = rest ws m f x
   | 0, x => ⟨by simp [allAsk, singles, tab, prodL, rest], fun i b h => absurd h (by omega)⟩

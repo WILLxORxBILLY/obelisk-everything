@@ -10,18 +10,20 @@ a fixed multiple of the weight. One round, one way, no errors.
   beside any leftover shared with side 1 (spare links included), takes as many messages as the states it carries apart
   (bessel: Bessel's inequality). free_needs_two_bits: the four charges of step 20 are every two at right angles (bell_orth), so
   carrying side 1's wire whole needs four messages, two bits. With side 2 taken as the two sides that end up linked, the same
-  holds for a link to a third side.
+  holds for a link to a third side when the protocol carries B's end of the A–B link whole to C, as swapping does; that every protocol making that link carries it whole is not proved here.
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
-  the state before (with Cauchy–Schwarz summed, cs_sum, and inner products kept, bil_keep); side 1 alone can make a branch more
-  caught, never every branch less. branch_half_any: a full link times any shared state is at most half caught.
+  the state before (with Cauchy–Schwarz summed, cs_sum, and inner products kept, bil_keep); so side 1's own steps cannot make every
+  branch at least as linked as one full link from a state that is not. branch_half_any: a full link times any shared state is at most half caught.
   link_needed_local: if the acting side starts with its part of the shared state f and a state of its own, and every branch is a
   full link across times any shared leftover, then f is at least as linked as one full link. link_needed: carrying a free
   question whole (side 1's wire starting fully linked with a reference side 1 keeps) needs this. swap_links: a link from A to C
   made from links A–B and B–C needs both: across A | B C the acting side holds the B–C link as its own state, across A B | C the
   A–B link; neither is assumed full. no_link_fails and partial_fails: no link, and one link not full, fail the measure.
-A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added. least_checks.py checks that the
+A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added (a blank wire changes neither
+the weight nor the measure; that line is not written out). The form of a branch in link_needed_local (weights times unit
+families at right angles) always exists over the real numbers; over a smaller field it is an assumption. least_checks.py checks that the
 usual ways (one full link and four messages; with a spare link; swapping) meet these hypotheses, so the bounds are met. -/
 open Lean.Grind
 set_option autoImplicit false
@@ -321,7 +323,7 @@ theorem bil_keep (aL : List α) (ms : List μ) (K : μ → α → α → F) (κ 
   have le1 : A ≤ κ * S aL (fun a => g a * h a) := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   have le2 : κ * S aL (fun a => g a * h a) ≤ A := cancel_pos _ _ 2 (two_pos (F := F)) (by rw [this]; grind)
   exact Std.le_antisymm le1 le2
-/-- **Side 1's own steps cannot make every branch more linked** (link_monotone). If in every branch no product direction
+/-- **Side 1's own steps cannot make every branch fully linked from a state that is not** (link_monotone). If in every branch no product direction
 catches more than half the weight, the same holds for the state before -/
 theorem link_monotone (aL : List α) (bL : List β) (ms : List μ) (K : μ → α → α → F) (κ : F) (hκ : 0 < κ)
     (hA : ∀ g : α → F, S ms (fun m => S aL (fun a => S aL (fun a' => K m a a' * g a') * S aL (fun a' => K m a a' * g a'))) =

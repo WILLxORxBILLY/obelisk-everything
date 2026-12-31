@@ -1,4 +1,5 @@
-# Agent-written, 2026-12-30, redone 2026-12-31 after review. Checks for Least.lean, exact, in whole numbers and fractions:
+# Agent-written, 2026-12-30, redone 2026-12-31 after review. Checks for Least.lean, exact, in whole numbers and fractions
+# (the link lines check a form whose weight is a square root, see below):
 # the standard ways meet the hypotheses of free_needs_two_bits / carry_count_any, link_needed and swap_links. Own code.
 from fractions import Fraction as Fr
 import itertools
@@ -17,7 +18,8 @@ def keeps(maps,cases):                                     # sum over m of (L m)
     return k>0 and all(G[(i,j)]==(k if i==j else 0) for i in cases for j in cases), k
 ok,k=keeps([lambda a1,a2,m=m:Lm(m,a1,a2) for m in range(4)],cells)
 print('hA: side 1\'s four readings keep the weight exactly, kappa =',k,':',ok)
-# fam: the placed tables E m (bell x) are every two at right angles, size 2, for every m
+# fam: the placed tables E m (bell x) are every two at right angles, size 2, for every m (any signed relabelling passes this;
+# the carry line below is what tests the fix-up)
 print('fam: placed charges every two at right angles, size 2:',all(dot(fix(m,bell[x]),fix(m,bell[y]))==(2 if x==y else 0)
       for m in range(4) for x in range(4) for y in range(4)))
 # carry, with a spare link of amounts 3 and 1 kept by both sides: side 1 (q,a,s1), side 2 (b,R,s2)
@@ -39,7 +41,8 @@ def check_carry(spare):
     return good
 print('carry_count_any\'s form holds with no spare link, and with a spare link of amounts 3 and 1:',check_carry(False),check_carry(True))
 # columns test: a table to a side with two cases is a full link times something on the other side alone exactly when its two
-# columns are at right angles and of one size (then branch_half_any applies with one leftover piece)
+# columns are at right angles and of one size. Then branch_half_any applies with one leftover piece, s the root of the column
+# size: here 1/2, so s = 1/√2, a real number, not a fraction. These lines check the form over the real numbers.
 def full_cols(cols): u,v=cols; s=sum(t*t for t in u); return s>0 and s==sum(t*t for t in v) and sum(p*q for p,q in zip(u,v))==0
 # link_needed: q fully linked with R' (side 1), one full link (a,b); after side 1's reading every branch, as a table from side
 # 1's cases (q,R',a) to b, has its two columns at right angles and of one size

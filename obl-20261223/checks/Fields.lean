@@ -8,13 +8,17 @@ a question (two ports), a forced answer (one port) and a turn (no port). Here, f
   nothing, and the combination sends every table to such a direction or to nothing; above zero, with a root r, every kept
   direction is turned by r or by -r, and 2 r times any table is a part turned by r plus a part turned by -r. A kept direction
   turned by mu / nu needs mu² = nu² times the square, so with whole numbers it needs the square to be a square of a fraction.
-  For one pair these are step 30's two ports, one and none. For more pairs the kept directions come in larger families (an
-  end on n pairs has 2^(n-1) independent ones of each sign), and T = 0, the point A, falls in the zero case;
-- on real tables over n wires (Law.lean's words): the 2 n ends, as words by obl/50-Pairing's dictionary, are every two
+  With whole numbers a kept direction needs a whole root of the square (port_whole_root). For more pairs the kept directions
+  come in larger families, not counted here; T = 0, the point A, falls in the zero case;
+- on whole-number tables over n wires (Law.lean's words): the 2 n ends, as words by obl/50-Pairing's dictionary, are every two
   other (ends_other); an exterior end is a question and an interior end a turn (end_own); so a combination of the ends squares
   to the squares of the exterior amounts less the squares of the interior amounts (ends_square).
 Not covered: combinations of charges that are not every two other; X on two wires, which are silent, squares to 2 + 2 X X, no
-plain number. fields_checks.py checks ends_square on random tables over 1 to 4 wires. -/
+plain number. - for one pair (step 30's x X + z Z + e E, as in Obl.lean, section OnePair): exactly two ports, in different directions,
+  when the square is k * k with k > 0 (two_ports_exactly); exactly one when the square is zero and the element is not nothing
+  (one_port_exactly); none when the square is not the square of a whole number (no_root_no_port), which covers the interior
+  and, in the exterior, X + Z. So step 30's table holds with whole numbers, the exterior when its square has a whole root.
+fields_checks.py checks ends_square on random tables over 1 to 4 wires, and the one-pair counts for amounts -4 to 4. -/
 set_option autoImplicit false
 set_option linter.unusedSimpArgs false
 set_option linter.deprecated false
@@ -352,6 +356,43 @@ theorem charges_law (n : Nat) (F : Many → Prop) (f : Bits → Int) (hF : full 
   law_from_asking (words n) (supp n) (supp_add n) F f hF hFf c hc (by rw [charges_own]; exact hq) r hg
 end Charges
 
+namespace Whole
+/-- A fraction whose square is a whole number is a whole number -/
+theorem nat_sq (D v L : Nat) (hv : 0 < v) (h : D * (v * v) = L * L) : ∃ k, k * k = D := by
+  have g0 : 0 < Nat.gcd v L := Nat.gcd_pos_of_pos_left L hv
+  have cop := Nat.coprime_div_gcd_div_gcd g0
+  obtain ⟨b, hb⟩ := Nat.gcd_dvd_left v L
+  obtain ⟨a, ha⟩ := Nat.gcd_dvd_right v L
+  have vb : v / Nat.gcd v L = b := by have := Nat.mul_div_cancel_left b g0; rw [← hb] at this; exact this
+  have La : L / Nat.gcd v L = a := by have := Nat.mul_div_cancel_left a g0; rw [← ha] at this; exact this
+  rw [vb, La] at cop
+  have e : D * (b * b) = a * a := by
+    have h2 : (Nat.gcd v L * Nat.gcd v L) * (D * (b * b)) = (Nat.gcd v L * Nat.gcd v L) * (a * a) := by
+      have : D * (v * v) = L * L := h
+      rw [hb, ha] at this; grind
+    exact Nat.eq_of_mul_eq_mul_left (Nat.mul_pos g0 g0) h2
+  have bd : b ∣ a * a := ⟨D * b, by grind⟩
+  have b1 : b = 1 := Nat.Coprime.eq_one_of_dvd cop (cop.dvd_of_dvd_mul_left bd)
+  exact ⟨a, by rw [b1] at e; grind⟩
+theorem int_sq (D v L : Int) (hv : v ≠ 0) (h : D * (v * v) = L * L) : ∃ k : Int, k * k = D := by
+  have hD : 0 ≤ D := by
+    rcases Int.lt_or_le D 0 with c | c
+    · have p : 0 < v * v := by
+        rcases Int.lt_or_lt_of_ne hv with d | d
+        · exact Int.mul_pos_of_neg_of_neg d d
+        · exact Int.mul_pos d d
+      have : D * (v * v) < 0 := Int.mul_neg_of_neg_of_pos c p
+      have : 0 ≤ L * L := by rw [← Int.natAbs_mul_self]; exact Int.natCast_nonneg _
+      omega
+    · exact c
+  have hn := congrArg Int.natAbs h
+  simp only [Int.natAbs_mul] at hn
+  obtain ⟨k, hk⟩ := nat_sq D.natAbs v.natAbs L.natAbs (Int.natAbs_pos.2 hv) hn
+  refine ⟨(k : Int), ?_⟩
+  have : (D.natAbs : Int) = D := Int.natAbs_of_nonneg hD
+  rw [← this, ← hk]; simp
+end Whole
+
 namespace Fields
 open Law
 variable {V K : Type} {W : SBil V} (X : Words V K W)
@@ -436,10 +477,17 @@ theorem port_square (cs : List (V × Int)) (hp : cs.Pairwise (fun p q => W.bil.B
   rcases Int.mul_eq_zero.1 this with e | e
   · omega
   · exact absurd e hk
+/-- **With whole numbers, a kept direction needs a whole root** (port_whole_root): if T keeps the direction of a table, turning it
+by mu / nu with nu ≠ 0, then T² is the square of a whole number -/
+theorem port_whole_root (cs : List (V × Int)) (hp : cs.Pairwise (fun p q => W.bil.B p.1 q.1 = true))
+    (f : K → Int) (μ ν : Int) (hf : ∃ k, f k ≠ 0) (hν : ν ≠ 0) (h : ∀ k, ν * comb X cs f k = μ * f k) :
+    ∃ r : Int, r * r = lam (W := W) cs := by
+  have := port_square X cs hp f μ ν hf h
+  exact Whole.int_sq (lam (W := W) cs) ν μ hν (by grind)
 /-- **The three fields** (fields): with lam the square of a combination T of charges every two other: below zero, T keeps no
 direction; zero, every direction T keeps it sends to nothing, and T sends every table to such a direction or to nothing;
-above zero with a root r, every table is the sum of a part T turns by r and a part T turns by -r, and every kept direction is
-turned by r or by -r -/
+above zero with a root r, every kept direction is turned by r or by -r, and 2 r times any table is the sum of a part T turns
+by r and a part T turns by -r -/
 theorem fields (cs : List (V × Int))
     (hp : cs.Pairwise (fun p q => W.bil.B p.1 q.1 = true)) :
     (lam (W := W) cs < 0 → ∀ f, ¬ IsPort (comb X cs) f) ∧
@@ -547,10 +595,11 @@ theorem words_zero (n : Nat) (f : Bits → Int) (k : Bits) : (words n).act (char
   have e1 : fl n zeroC k = k := by funext i; simp only [fl, zeroC]; split <;> simp
   have e2 : ex n zeroC k = false := by simp only [ex, zeroC, Bool.and_false]; exact par_false' n
   rw [e1, e2]; simp [sgn]
-/-- **The two fields for any number of pairs** (ends_square): on real tables over n wires, a combination of the 2 n ends
+/-- **The two fields for any number of pairs** (ends_square): on whole-number tables over n wires, a combination of the 2 n ends
 with amounts a squares to a plain number: the squares of the exterior amounts, less the squares of the interior amounts.
-With `fields`, its sign says what is kept: above zero, directions turned by the root or minus it; zero, directions sent to
-nothing; below zero, none -/
+With `fields` and `port_whole_root` (the ends are every two other, ends_other), its sign says what is kept: above zero,
+directions turned by the root or minus it, and none when the square has no whole root; zero, directions sent to nothing;
+below zero, none -/
 theorem ends_square (n : Nat) (a : Nat → Int) (f : Bits → Int) (k : Bits) :
     let cs := (List.range (2 * n)).map (fun i => (endC i, a i))
     comb (words n) cs (comb (words n) cs f) k =
@@ -571,10 +620,117 @@ theorem ends_square (n : Nat) (a : Nat → Int) (f : Bits → Int) (k : Bits) :
   rw [end_own n i (List.mem_range.1 hi)]
   by_cases h : i % 2 = 1 <;> simp [h, sgn]
 end Fields
+
+namespace OnePair
+open Whole
+/-! Step 30's one pair, as in Obl.lean (copied: M, el, fieldOf, Dir, br, on, IsPort) -/
+structure M where (a b c d : Int)
+def el (x z e : Int) : M := ⟨z, x - e, x + e, -z⟩
+def fieldOf (x z e : Int) : Int := x*x + z*z - e*e
+abbrev Dir := Int × Int
+def br (p q : Dir) : Int := p.1*q.2 - p.2*q.1
+def on (m : M) (w : Dir) : Dir := (m.a*w.1 + m.b*w.2, m.c*w.1 + m.d*w.2)
+def IsPort (m : M) (w : Dir) : Prop := w ≠ (0, 0) ∧ br w (on m w) = 0
+/-- The port condition, written out: u (x+e) u - 2 z u v - (x-e) v v = 0 -/
+theorem port_iff (x z e u v : Int) :
+    IsPort (el x z e) (u, v) ↔ (u, v) ≠ (0, 0) ∧ (x + e) * u * u - 2 * z * u * v - (x - e) * v * v = 0 := by
+  simp only [IsPort, br, on, el]
+  constructor <;> intro ⟨a, b⟩ <;> exact ⟨a, by grind⟩
+theorem ne00 (u v : Int) : (u, v) ≠ (0, 0) ↔ ¬ (u = 0 ∧ v = 0) := by simp
+/-- **No whole root, no port** (no_root_no_port): if the square is not the square of a whole number (so in the interior, and
+in the exterior when the square has no whole root, as X + Z), the element keeps no direction -/
+theorem no_root_no_port (x z e : Int) (h : ∀ k : Int, k * k ≠ fieldOf x z e) (w : Dir) : ¬ IsPort (el x z e) w := by
+  obtain ⟨u, v⟩ := w
+  rw [port_iff, ne00]; intro ⟨n, q⟩
+  by_cases hxe : x + e = 0
+  · exact h z (by simp only [fieldOf]; grind)
+  · have key : ((x + e) * u - z * v) * ((x + e) * u - z * v) = fieldOf x z e * (v * v) := by
+      simp only [fieldOf]
+      have : (x + e) * ((x + e) * u * u - 2 * z * u * v - (x - e) * v * v) = 0 := by rw [q]; simp
+      grind
+    by_cases hv : v = 0
+    · rw [hv] at key
+      have : (x + e) * u * ((x + e) * u) = 0 := by grind
+      rcases Int.mul_eq_zero.1 this with c | c <;> rcases Int.mul_eq_zero.1 c with d | d <;> grind
+    · obtain ⟨k, hk⟩ := int_sq (fieldOf x z e) v _ hv key.symm
+      exact h k hk
+/-- **Exterior with a whole root: exactly two ports** (two_ports_exactly): when the square is k * k with k > 0, there are two
+ports p and q in different directions, and every port lies along p or along q -/
+theorem two_ports_exactly (x z e k : Int) (hk : 0 < k) (h : fieldOf x z e = k * k) :
+    ∃ p q : Dir, IsPort (el x z e) p ∧ IsPort (el x z e) q ∧ br p q ≠ 0 ∧
+      ∀ w, IsPort (el x z e) w → br w p = 0 ∨ br w q = 0 := by
+  simp only [fieldOf] at h
+  by_cases hxe : x + e = 0
+  · have hz : z * z = k * k := by grind
+    have z0 : z ≠ 0 := by intro c; rw [c] at hz; have := Int.mul_pos hk hk; omega
+    refine ⟨(1, 0), (x - e, -2 * z), ?_, ?_, ?_, ?_⟩
+    · rw [port_iff, ne00]; exact ⟨by simp, by grind⟩
+    · rw [port_iff, ne00]; exact ⟨by intro c; exact z0 (by omega), by grind⟩
+    · simp only [br]; intro c; exact z0 (by omega)
+    · intro ⟨u, v⟩ hw; rw [port_iff] at hw
+      have : v * (2 * z * u + (x - e) * v) = 0 := by grind
+      rcases Int.mul_eq_zero.1 this with c | c
+      · left; simp only [br]; grind
+      · right; simp only [br]; grind
+  · have fac : ∀ u v : Int, (x + e) * ((x + e) * u * u - 2 * z * u * v - (x - e) * v * v) =
+        ((x + e) * u - (z + k) * v) * ((x + e) * u - (z - k) * v) := by intro u v; grind
+    have port_of : ∀ u v : Int, (u, v) ≠ (0, 0) → ((x + e) * u - (z + k) * v) * ((x + e) * u - (z - k) * v) = 0 →
+        IsPort (el x z e) (u, v) := by
+      intro u v n z0; rw [port_iff]; refine ⟨n, ?_⟩; rw [← fac] at z0
+      rcases Int.mul_eq_zero.1 z0 with c | c
+      · exact absurd c hxe
+      · exact c
+    refine ⟨(z + k, x + e), (z - k, x + e), port_of _ _ (by simp; intro _; exact hxe) (by grind),
+      port_of _ _ (by simp; intro _; exact hxe) (by grind), ?_, ?_⟩
+    · simp only [br]; intro c
+      have : (2 * k) * (x + e) = 0 := by grind
+      rcases Int.mul_eq_zero.1 this with d | d
+      · omega
+      · exact hxe d
+    · intro ⟨u, v⟩ hw; rw [port_iff] at hw
+      have := fac u v; rw [hw.2, Int.mul_zero] at this
+      rcases Int.mul_eq_zero.1 this.symm with c | c
+      · left; simp only [br]; grind
+      · right; simp only [br]; grind
+/-- **On the boundary: exactly one port** (one_port_exactly): when the square is zero and the element is not nothing, there is
+a port, and every port lies along it -/
+theorem one_port_exactly (x z e : Int) (h : fieldOf x z e = 0) (hne : ¬ (x = 0 ∧ z = 0 ∧ e = 0)) :
+    ∃ p : Dir, IsPort (el x z e) p ∧ ∀ w, IsPort (el x z e) w → br w p = 0 := by
+  simp only [fieldOf] at h
+  by_cases hxe : x + e = 0
+  · have hz : z * z = 0 := by grind
+    have z0 : z = 0 := by rcases Int.mul_eq_zero.1 hz with c | c <;> exact c
+    have xe : x - e ≠ 0 := by intro c; exact hne ⟨by omega, z0, by omega⟩
+    refine ⟨(1, 0), ?_, ?_⟩
+    · rw [port_iff, ne00]; exact ⟨by simp, by grind⟩
+    · intro ⟨u, v⟩ hw; rw [port_iff] at hw
+      have : (x - e) * (v * v) = 0 := by rw [z0] at hw; grind
+      rcases Int.mul_eq_zero.1 this with c | c
+      · exact absurd c xe
+      · simp only [br]; rcases Int.mul_eq_zero.1 c with d | d <;> grind
+  · have fac : ∀ u v : Int, (x + e) * ((x + e) * u * u - 2 * z * u * v - (x - e) * v * v) =
+        ((x + e) * u - z * v) * ((x + e) * u - z * v) := by intro u v; grind
+    refine ⟨(z, x + e), ?_, ?_⟩
+    · rw [port_iff]; refine ⟨by simp; intro _; exact hxe, ?_⟩
+      have := fac z (x + e)
+      have z0 : ((x + e) * z - z * (x + e)) * ((x + e) * z - z * (x + e)) = 0 := by grind
+      rw [z0] at this
+      rcases Int.mul_eq_zero.1 this with c | c
+      · exact absurd c hxe
+      · exact c
+    · intro ⟨u, v⟩ hw; rw [port_iff] at hw
+      have := fac u v; rw [hw.2, Int.mul_zero] at this
+      simp only [br]
+      rcases Int.mul_eq_zero.1 this.symm with c | c <;> grind
+end OnePair
 #print axioms Fields.act_zero_id
 #print axioms Fields.square_law
 #print axioms Fields.port_square
+#print axioms Fields.port_whole_root
 #print axioms Fields.fields
 #print axioms Fields.ends_other
 #print axioms Fields.end_own
 #print axioms Fields.ends_square
+#print axioms OnePair.no_root_no_port
+#print axioms OnePair.two_ports_exactly
+#print axioms OnePair.one_port_exactly
