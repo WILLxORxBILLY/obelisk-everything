@@ -256,3 +256,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 44 · An omission test for the actual two banks
 
 The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from the full transfer and all but one reciprocal omission. [Lean](aperture/Omission.lean) checks the exceptional-index argument. [Direct tests](evidence/ap-omit.txt) include the rank defect and a split circuit on the same eight-dimensional operator. [Exact census](evidence/ap-twins.txt) for the selection test.
+
+## 45 · Intrinsic selection and its limit
+
+[Report](REPORT-45.md) and [ledger](APERTURE-LEDGER.md) separate an equivariant first choice, an interchangeable batch and obligatory service. [Native exchange](aperture/README.md) shares the same actual frames with Dynamics and provides the Blueprint coordinate map. [Control audit](evidence/ap-guard.txt) tests every ready set. [Guard.lean](aperture/Guard.lean) proves clearance in two batches.

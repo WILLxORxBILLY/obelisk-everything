@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[45 · Can the aperture choose its own actor?](REPORT-45.md) · [Premise ledger](APERTURE-LEDGER.md) · [Native exchange](aperture/README.md)
+
 [44 · When does a transfer force its own receipt?](REPORT-44.md)
 
 [**Which services become compulsory?**](SERVICE.md) · [Interactive trajectories](service.html) · [Replay](SERVICE.md#replay-and-scope)
