@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 19 · The lower crossing and its inverse partners](partners/README.md) · [Atlas](partners/atlas/Partners.html) · [Replay](partners/Replay.md)
+
 [Bundle 18 · One-sided price bounds and inverse matching](oneside/README.md) · [Atlas](oneside/atlas/OneSide.html) · [Replay](oneside/Replay.md)
 
 [Bundle 17 · One population, joint constraints and exact price](matching/README.md) · [Atlas](matching/atlas/Matching.html) · [Replay](matching/Replay.md)

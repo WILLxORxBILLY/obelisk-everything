@@ -512,3 +512,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 118 · External exchange and the price of invariance
 
 [Reports 109–112](finster/oneside/README.md) impose replacement and partner constraints across the unrestricted family. A simultaneous lift handles two independent rotations. The symmetrized cap already fails near D. Every invariant continuous one-sided kernel certificate must have at least 735 negative directions, even on one intermediate balanced spectrum. The fake angular saving is excluded for actual iid laws, and the unrestricted lower sign remains open.
+
+## 119 · Sixteen pivots and inverse partner budgets
+
+[Reports 113–117](finster/partners/README.md) replace the invariant polynomial rank allowance with actual pivot distances. Finite stopping follows from local cloud coercivity and one conditional replacement. Every tail label must pay its share of a common inverse row. Sign-plane deletion improves the unrestricted approximation exponent to 5/4. There is no completed sign test or cheaper iid witness at the lower crossing.
+
+## 120 · Fair release and conditional prices
+
+[Report 118](finster/partners/transport/README.md) compares the public planes on the pinned six-tap record under an explicit demicube valuation. The sharp replication factor concerns phase-aware recovery with no conditional price gain. Neither the geometric valuation nor that replication is an enacted turn.
