@@ -13,6 +13,7 @@ def validate(n,cells,sp,prefix,rng):
         for cell in cells: (a if rng.getrandbits(1) else b).extend(cell)
         checks.append((rnd(a),rnd(b),rng.getrandbits(n),0))
     if sp is None: return checks+[(0,0,0,0)]*12
+    if hasattr(sp,'readers'): return checks+list(sp.checks(prefix,rng))
     u=sp.u; k=len(u)
     i,j=sp.p[len(prefix)]
     rows=[0]*k
@@ -29,7 +30,7 @@ def budget(n,delta):
     q=n*n+2*n*log(2/delta)
     return ceil(max(4*q,35*log(2/delta)))
 
-def walk(n,ask,T,seed=None,events=None):
+def walk(n,ask,T,seed=None,events=None,fast=False):
     """A seeded tape is for replay. Use independent private draws in the theorem."""
     if seed is None:
         from random import SystemRandom
@@ -38,11 +39,19 @@ def walk(n,ask,T,seed=None,events=None):
         choices=Random(seed)
         fresh=Random((seed<<8)+71)
     tape={}
+    def direction(h,k):
+        key=('column',h,k)
+        if key not in tape: tape[key]=choices.randrange(1,1<<k)
+        return tape[key]
     def setup(part,h):
         slot=next((i for i,v in enumerate(part) if len(v)>=4),None)
         if slot is None: return part,None,None,[],h
         s=len(part[slot])
         if (h,s) not in tape: tape[h,s]=choices.randrange(1,(1<<s)-1)
+        if fast:
+            from paired import start
+            e=part[slot]
+            return part,slot,start(e,mix(e,tape[h,s]),lambda k:direction(h,k)),[],h
         return part,slot,Split(part[slot],tape[h,s]),[],h
     stack=[setup([axes(n)],0)]
     for t in range(T):
@@ -54,7 +63,9 @@ def walk(n,ask,T,seed=None,events=None):
             checks=validate(n,cells,sp,a,fresh)
         assert len(checks)==44
         fail=sum(ask(x,y,z)!=bit for x,y,z,bit in checks)
-        if sp:
+        if sp and fast:
+            b=ask(sp.x,sp.y,sp.readers[len(a)])
+        elif sp:
             i,j=sp.p[len(a)]
             b=ask(sp.x,sp.u[i],sp.u[j])
         else:
@@ -68,7 +79,20 @@ def walk(n,ask,T,seed=None,events=None):
         else:
             action='push'
             payload=a+[b]
-            if len(payload)<len(sp.p):
+            if fast:
+                if len(payload)<len(sp.readers):
+                    stack.append((cells,idx,sp,payload,h))
+                else:
+                    try:
+                        outcome=sp.advance(payload,lambda k:direction(h,k))
+                    except ValueError:
+                        stack.append(None)
+                    else:
+                        if isinstance(outcome,tuple):
+                            l,r=outcome
+                            stack.append(setup(cells[:idx]+[l,r]+cells[idx+1:],h+1))
+                        else: stack.append((cells,idx,outcome,[],h))
+            elif len(payload)<len(sp.p):
                 stack.append((cells,idx,sp,payload,h))
             else:
                 try:

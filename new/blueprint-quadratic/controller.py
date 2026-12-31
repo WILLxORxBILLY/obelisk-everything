@@ -13,7 +13,12 @@ def wire(x,y,z):
 
 if __name__=='__main__':
     n,mode=int(sys.argv[1]),sys.argv[2]
-    if mode=='stochastic':
+    if mode=='paired':
+        from paired import paired
+        history=[]
+        a=paired(n,wire,Random(71),history)
+        result=dict(answer=a,history=history)
+    elif mode=='stochastic':
         from noise.certified import recover
         attempts=[]
         a=recover(n,wire,Random(71),'0.02','0.125',attempts)

@@ -6,7 +6,7 @@ leaner="${LEAN:-lean}"
 work=$(mktemp -d)
 trap 'rm -f "$work"/*.olean "$work"/proof.txt && rmdir "$work"' EXIT
 export LEAN_PATH="$work"
-for module in Quotient Pivots Readout Native Noise Walk; do
+for module in Quotient Pivots Readout Native Noise Walk Paired; do
   "$leaner" -DwarningAsError=true -o "$work/$module.olean" "$module.lean"
 done | tee "$work/proof.txt"
 if grep -q 'sorryAx' "$work/proof.txt"; then exit 1; fi

@@ -1,6 +1,6 @@
 # Blueprint 18 · Lean checks
 
-Run `bash verify.sh` in this directory with Lean 4.36.0 on PATH or set `LEAN` to the binary. Six files build in a clean directory using Lean core with warnings as errors. The script checks [the exact 33 theorem dependency lines](axioms.txt). The only dependencies in those lines are standard Lean infrastructure. The modules introduce no extra hardware operation.
+Run `bash verify.sh` in this directory with Lean 4.36.0 on PATH or set `LEAN` to the binary. Seven files build in a clean directory using Lean core with warnings as errors. The script checks [the exact 38 theorem dependency lines](axioms.txt). The only dependencies in those lines are standard Lean infrastructure. The modules introduce no extra hardware operation.
 
 ## From the actual signal to the triangle
 
@@ -23,3 +23,5 @@ In `delivered`, all three inputs are transported by $D$. The hypothesis $B(v,Da)
 [Walk](Walk.lean) proves a global deterministic progress theorem for an arbitrary frozen correct answer path. A stack holds the newest symbol first. Its score is the length of its correct prefix in chronological order less the remaining suffix length. An ordinary step pushes the next true symbol on a clean prefix or pops one bad symbol otherwise. A faulty step may push anything, pop or hold. For $T$ steps of which $f$ are faulty, `progress` proves score at least $T-2f$. If $T>Q+2f$, `finish` forces strictly more than $Q$ correct symbols and `answer` recovers the first extension past the leaf. For output at the current stack top, `top` additionally requires that every extension of a terminal prefix preserves its terminal answer. This is the repeated-leaf discipline in [walk.py](../walk.py). Merely reaching a large depth says nothing about which branch was followed.
 
 The modules establish the stated algebraic, correction and walk facts. The sampling and probability bounds, protection of the control path, actual correspondence of emitted programs, source attribution, feasibility of the full frame model and cost accounting require the other arguments and checks in the report.
+
+[Paired](Paired.lean) proves the two complementary directions, the free values on learned eigenspaces and the integer numerator bound on expected loss in a single column. Uniformity in the quotient, sampling, stopping and the whole-tree recurrence are written arguments.

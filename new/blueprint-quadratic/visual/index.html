@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadratic acquisition | Blueprint 18</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f6;color:#102c45;font:16px/1.48 Arial,sans-serif}
+header{background:#102c45;color:#e3f5f3}
+header div,main{margin:auto;width:min(1140px,94%)}
+header div,.bar,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header div{padding:15px 0;justify-content:space-between;text-transform:uppercase;font:700 13px/1.4 Arial,sans-serif;letter-spacing:2px}
+header span{color:#9cd8d1;font-size:12px}
+h1,h2{font:normal 44px Georgia,serif;letter-spacing:-.025em;margin:22px 0 7px}
+h2{font-size:32px;margin:18px 0 5px}
+p{margin:0;max-width:95ch}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid #c4d2da;margin:17px 0}
+button,select{display:inline-block;font:600 15px Arial,sans-serif;min-height:38px;border:1px solid #a7bdc7;border-radius:6px;color:inherit;background:white;padding:0 12px;cursor:pointer}
+button:hover,select:hover{background:#e5f1ef}
+button[disabled]{opacity:.55;cursor:default}
+nav button{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;padding:12px;border-radius:0;background:none;border:0;border-bottom:4px solid transparent;font-size:16px;white-space:nowrap}
+nav button span{font:500 14px monospace}
+nav [aria-pressed=true]{color:#00695d;background:#dbf1ea;border-color:#00695d}
+.bar{background:#e4ecf1;border-radius:8px;padding:12px 14px;margin:15px 0}
+label{display:flex;align-items:center;gap:8px;font:600 15px Arial,sans-serif}
+input[type=range]{accent-color:#00695d;width:min(340px,54vw)}
+figure{margin:0;overflow:auto;border:1px solid #c7d7de;border-radius:10px;background:white}
+svg{display:block;width:100%;min-width:890px}
+#readout{background:#102c45;border-radius:6px;padding:12px 16px;color:white;font:600 15px/1.6 monospace;overflow-wrap:anywhere;margin:12px 0}
+#notes{margin:15px 0 25px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;color:#395567}
+#notes b{color:#102c45}
+details{border-top:1px solid #bcccd4;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;min-width:700px;font-size:15px}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid #c7d7de}
+footer{font-size:14px;color:#486277;border-top:1px solid #c7d7de;padding:17px 0 30px}
+#flips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+#flips button{min-width:35px;padding:0 8px;font:15px monospace}
+#flips [aria-pressed=true]{background:#aa4118;color:#fff;border-color:#aa4118}
+#hint{display:none}small{color:#486277}
+[hidden]{display:none!important}
+@media(max-width:950px){#hint{display:block;margin:8px 0}#notes{grid-template-columns:1fr;gap:12px}h1{font-size:34px}h2{font-size:27px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:7px 6px;font-size:15px;gap:4px}.bar{gap:8px}}
+@media(max-width:430px){nav button span{display:none}h1{font-size:31px}.bar{padding:9px}label{flex-wrap:wrap}}
+</style></head>
+<body><header><div>Obelisk &nbsp;/&nbsp; Blueprint 18 <span>Execution atlas</span></div></header><main>
+<h1>Learning a frame, one bit at a time</h1>
+<p>A trace explorer for the same-resident comparison. Start at the installed contacts, then follow the decoder through exact splits, noisy repair and reuse.</p>
+<nav id="nav" aria-label="Views"></nav>
+<h2 id="heading"></h2><p id="sub"></p>
+<div class="bar" id="controls"></div><div id="flips"></div>
+<small id="hint">Scroll the plate sideways to inspect every column.</small>
+<figure tabindex="0" id="fig"></figure><div role="status" id="readout"></div>
+<div id="notes"><p id="explain"></p><p id="extra"></p></div>
+<details><summary>Compare paired and triangular runs</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>All arithmetic uses binary profiles. This offline atlas recomputes declared examples. The rack needs stable, exclusive connections and an external issuer. These traces cannot establish physical ownership or spontaneous activation.</footer>
+</main><script>const traces=[{"name":"E6","n":6,"frame":[1,2,4,8,16,32],"noise":false,"steps":[{"basis":[1,2,4,8,16,32],"x":21,"complement":[4,8,16,32],"queries":[[21,4,8,0,0],[21,4,16,0,0],[21,4,32,0,0],[21,8,16,0,0],[21,8,32,0,0],[21,16,32,0,0]],"columns":[1,0,4,0,16,0],"left":[1,4,16],"right":[2,8,32]}],"answer":[1,2,4,8,16,32]},{"name":"U6","n":6,"frame":[14,13,11,7,16,32],"noise":false,"steps":[{"basis":[1,2,4,8,16,32],"x":21,"complement":[4,8,16,32],"queries":[[21,4,8,1,1],[21,4,16,0,0],[21,4,32,0,0],[21,8,16,0,0],[21,8,32,0,0],[21,16,32,0,0]],"columns":[11,5,14,5,16,0],"left":[11,14,16],"right":[7,13,32]}],"answer":[7,11,13,14,16,32]},{"name":"E8","n":8,"frame":[1,2,4,8,16,32,64,128],"noise":false,"steps":[{"basis":[1,2,4,8,16,32,64,128],"x":83,"complement":[2,8,16,32,64,128],"queries":[[83,2,8,0,0],[83,2,16,0,0],[83,2,32,0,0],[83,2,64,0,0],[83,2,128,0,0],[83,8,16,0,0],[83,8,32,0,0],[83,8,64,0,0],[83,8,128,0,0],[83,16,32,0,0],[83,16,64,0,0],[83,16,128,0,0],[83,32,64,0,0],[83,32,128,0,0],[83,64,128,0,0]],"columns":[1,2,0,0,16,0,64,0],"left":[1,2,16,64],"right":[4,8,32,128]},{"basis":[1,2,16,64],"x":65,"complement":[16,64],"queries":[[65,16,64,0,0]],"columns":[1,0,0,64],"left":[1,64],"right":[2,16]},{"basis":[4,8,32,128],"x":136,"complement":[32,128],"queries":[[136,32,128,0,0]],"columns":[0,8,0,128],"left":[8,128],"right":[4,32]}],"answer":[1,2,4,8,16,32,64,128]},{"name":"U8","n":8,"frame":[14,13,11,7,16,32,64,128],"noise":false,"steps":[{"basis":[1,2,4,8,16,32,64,128],"x":83,"complement":[2,8,16,32,64,128],"queries":[[83,2,8,1,1],[83,2,16,0,0],[83,2,32,0,0],[83,2,64,0,0],[83,2,128,0,0],[83,8,16,0,0],[83,8,32,0,0],[83,8,64,0,0],[83,8,128,0,0],[83,16,32,0,0],[83,16,64,0,0],[83,16,128,0,0],[83,32,64,0,0],[83,32,128,0,0],[83,64,128,0,0]],"columns":[13,14,3,3,16,0,64,0],"left":[13,14,16,64],"right":[7,11,32,128]},{"basis":[13,14,16,64],"x":77,"complement":[16,64],"queries":[[77,16,64,0,0]],"columns":[13,0,0,64],"left":[13,64],"right":[14,16]},{"basis":[7,11,32,128],"x":139,"complement":[32,128],"queries":[[139,32,128,0,0]],"columns":[0,11,0,128],"left":[11,128],"right":[7,32]}],"answer":[7,11,13,14,16,32,64,128]},{"name":"E6noisy","n":6,"frame":[1,2,4,8,16,32],"noise":true,"steps":[{"basis":[1,2,4,8,16,32],"x":21,"complement":[4,8,16,32],"queries":[[21,4,8,0,1],[21,4,16,0,0],[21,4,32,0,0],[21,4,44,1,1],[21,4,52,1,1],[21,4,56,0,0],[21,8,16,0,0],[21,8,32,0,0],[21,8,44,0,0],[21,8,52,0,0],[21,8,56,0,1],[21,16,32,0,0],[21,16,44,0,0],[21,16,52,1,1],[21,16,56,1,1],[21,32,44,0,0],[21,32,52,0,0],[21,32,56,0,0],[21,44,52,1,1],[21,44,56,0,0],[21,52,56,1,0]],"columns":[1,0,4,0,16,0],"left":[1,4,16],"right":[2,8,32]}],"answer":[1,2,4,8,16,32]},{"name":"U6noisy","n":6,"frame":[14,13,11,7,16,32],"noise":true,"steps":[{"basis":[1,2,4,8,16,32],"x":21,"complement":[4,8,16,32],"queries":[[21,4,8,1,0],[21,4,16,0,0],[21,4,32,0,0],[21,4,44,0,0],[21,4,52,1,1],[21,4,56,1,1],[21,8,16,0,0],[21,8,32,0,0],[21,8,44,1,1],[21,8,52,1,1],[21,8,56,0,1],[21,16,32,0,0],[21,16,44,0,0],[21,16,52,1,1],[21,16,56,1,1],[21,32,44,0,0],[21,32,52,0,0],[21,32,56,0,0],[21,44,52,0,0],[21,44,56,1,1],[21,52,56,0,1]],"columns":[11,5,14,5,16,0],"left":[11,14,16],"right":[7,13,32]}],"answer":[7,11,13,14,16,32]},{"name":"E8noisy","n":8,"frame":[1,2,4,8,16,32,64,128],"noise":true,"steps":[{"basis":[1,2,4,8,16,32,64,128],"x":83,"complement":[2,8,16,32,64,128],"queries":[[83,2,8,0,1],[83,2,16,0,0],[83,2,32,0,0],[83,2,64,0,0],[83,2,128,0,0],[83,2,106,1,1],[83,2,178,1,1],[83,2,56,0,0],[83,2,192,0,0],[83,8,16,0,0],[83,8,32,0,0],[83,8,64,0,0],[83,8,128,0,0],[83,8,106,0,0],[83,8,178,0,0],[83,8,56,0,0],[83,8,192,0,0],[83,16,32,0,0],[83,16,64,0,0],[83,16,128,0,0],[83,16,106,0,0],[83,16,178,1,1],[83,16,56,1,0],[83,16,192,0,0],[83,32,64,0,0],[83,32,128,0,0],[83,32,106,0,0],[83,32,178,0,0],[83,32,56,0,0],[83,32,192,0,0],[83,64,128,0,0],[83,64,106,1,1],[83,64,178,0,0],[83,64,56,0,0],[83,64,192,1,1],[83,128,106,0,0],[83,128,178,0,0],[83,128,56,0,0],[83,128,192,0,0],[83,106,178,1,1],[83,106,56,0,0],[83,106,192,1,1],[83,178,56,1,1],[83,178,192,0,0],[83,56,192,0,1]],"columns":[1,2,0,0,16,0,64,0],"left":[1,2,16,64],"right":[4,8,32,128]},{"basis":[1,2,16,64],"x":65,"complement":[16,64],"queries":[[65,16,64,0,1],[65,16,80,0,0],[65,16,16,0,0],[65,16,64,0,0],[65,64,80,1,1],[65,64,16,0,1],[65,64,64,1,1],[65,80,16,0,0],[65,80,64,1,1],[65,16,64,0,1]],"columns":[1,0,0,64],"left":[1,64],"right":[2,16]},{"basis":[4,8,32,128],"x":136,"complement":[32,128],"queries":[[136,32,128,0,1],[136,32,160,0,0],[136,32,32,0,0],[136,32,128,0,0],[136,128,160,1,1],[136,128,32,0,1],[136,128,128,1,1],[136,160,32,0,0],[136,160,128,1,1],[136,32,128,0,1]],"columns":[0,8,0,128],"left":[8,128],"right":[4,32]}],"answer":[1,2,4,8,16,32,64,128]},{"name":"U8noisy","n":8,"frame":[14,13,11,7,16,32,64,128],"noise":true,"steps":[{"basis":[1,2,4,8,16,32,64,128],"x":83,"complement":[2,8,16,32,64,128],"queries":[[83,2,8,1,0],[83,2,16,0,0],[83,2,32,0,0],[83,2,64,0,0],[83,2,128,0,0],[83,2,106,0,0],[83,2,178,1,1],[83,2,56,1,1],[83,2,192,0,0],[83,8,16,0,0],[83,8,32,0,0],[83,8,64,0,0],[83,8,128,0,0],[83,8,106,1,1],[83,8,178,1,1],[83,8,56,0,0],[83,8,192,0,0],[83,16,32,0,0],[83,16,64,0,0],[83,16,128,0,0],[83,16,106,0,0],[83,16,178,1,1],[83,16,56,1,0],[83,16,192,0,0],[83,32,64,0,0],[83,32,128,0,0],[83,32,106,0,0],[83,32,178,0,0],[83,32,56,0,0],[83,32,192,0,0],[83,64,128,0,0],[83,64,106,1,1],[83,64,178,0,0],[83,64,56,0,0],[83,64,192,1,1],[83,128,106,0,0],[83,128,178,0,0],[83,128,56,0,0],[83,128,192,0,0],[83,106,178,0,0],[83,106,56,1,1],[83,106,192,1,1],[83,178,56,0,0],[83,178,192,0,0],[83,56,192,0,1]],"columns":[13,14,3,3,16,0,64,0],"left":[13,14,16,64],"right":[7,11,32,128]},{"basis":[13,14,16,64],"x":77,"complement":[16,64],"queries":[[77,16,64,0,1],[77,16,80,0,0],[77,16,16,0,0],[77,16,64,0,0],[77,64,80,1,1],[77,64,16,0,1],[77,64,64,1,1],[77,80,16,0,0],[77,80,64,1,1],[77,16,64,0,1]],"columns":[13,0,0,64],"left":[13,64],"right":[14,16]},{"basis":[7,11,32,128],"x":139,"complement":[32,128],"queries":[[139,32,128,0,1],[139,32,160,0,0],[139,32,32,0,0],[139,32,128,0,0],[139,128,160,1,1],[139,128,32,0,1],[139,128,128,1,1],[139,160,32,0,0],[139,160,128,1,1],[139,32,128,0,1]],"columns":[0,11,0,128],"left":[11,128],"right":[7,32]}],"answer":[7,11,13,14,16,32,64,128]}]
+const walk={"name":"U6","n":6,"answer":[7,11,13,14,16,32],"queries":1080,"events":[{"step":1,"action":"hold","depth":0,"failed":1,"flips":1},{"step":2,"action":"push","depth":1,"failed":0,"flips":0},{"step":3,"action":"push","depth":2,"failed":0,"flips":1},{"step":4,"action":"pop","depth":1,"failed":2,"flips":0},{"step":5,"action":"push","depth":2,"failed":0,"flips":0},{"step":6,"action":"push","depth":3,"failed":0,"flips":0},{"step":7,"action":"push","depth":4,"failed":0,"flips":0},{"step":8,"action":"push","depth":5,"failed":0,"flips":0},{"step":9,"action":"push","depth":6,"failed":0,"flips":1},{"step":10,"action":"pop","depth":5,"failed":0,"flips":0},{"step":11,"action":"push","depth":6,"failed":0,"flips":0},{"step":12,"action":"tail","depth":7,"failed":0,"flips":0},{"step":13,"action":"tail","depth":8,"failed":0,"flips":0},{"step":14,"action":"pop","depth":7,"failed":1,"flips":1},{"step":15,"action":"tail","depth":8,"failed":0,"flips":0},{"step":16,"action":"tail","depth":9,"failed":0,"flips":0},{"step":17,"action":"tail","depth":10,"failed":0,"flips":0},{"step":18,"action":"tail","depth":11,"failed":0,"flips":0},{"step":19,"action":"tail","depth":12,"failed":0,"flips":0},{"step":20,"action":"tail","depth":13,"failed":0,"flips":0},{"step":21,"action":"tail","depth":14,"failed":0,"flips":0},{"step":22,"action":"tail","depth":15,"failed":0,"flips":0},{"step":23,"action":"tail","depth":16,"failed":0,"flips":0},{"step":24,"action":"tail","depth":17,"failed":0,"flips":0}],"frame":[14,13,11,7,16,32]}
+const paired=[{"name":"E6","n":6,"frame":[1,2,4,8,16,32],"requests":[["0c4b4cf670abb359734ae278ae49a649603dcb0373adae9d35bf18d4f2d69515",21,9,1,1,1],["77621b7db86571d6263c9527794add39a5d7a9e16c5b508a46a6c2f087c1ee2a",21,9,2,0,0],["57d2e116808faf1e9ca3975e9ce2ca8c5bc6a96e88494b79b1987de6a246061e",21,9,4,0,0],["0b786cddca5c83bfb0d5e2b2bb0dd4ce860a956c884851fa1e0edfa0a5787a5c",21,6,2,0,0]],"answer":[1,2,4,8,16,32],"history":[{"e":[1,2,4,8,16,32],"x":21,"A":[21],"B":[42],"y":9,"readers":[1,2,4],"bits":[1,0,0],"u":1,"v":8,"left":2,"right":2},{"e":[1,2,4,8,16,32],"x":21,"A":[21,1],"B":[42,8],"y":6,"readers":[2],"bits":[0],"u":4,"v":2,"left":3,"right":3}]},{"name":"U6","n":6,"frame":[14,13,11,7,16,32],"requests":[["dbc664e7694ffedfa64a67932b06d6213647ea18fcb1a165db0806041ab2d2f9",21,9,1,0,0],["6a46dce9363442870094534243f4e343317ac103f7d2c56b003a014f53776654",21,9,2,1,1],["e91b093c91832684f1e4be7da45155148e3f6544cda0e618030b46080e12fec0",21,9,4,1,1],["d967d31e08526c3da2100c9ef05c449d101af59ffdec9d124b7482449e76436e",21,3,1,0,0]],"answer":[7,11,13,14,16,32],"history":[{"e":[1,2,4,8,16,32],"x":21,"A":[21],"B":[42],"y":9,"readers":[1,2,4],"bits":[0,1,1],"u":14,"v":7,"left":2,"right":2},{"e":[1,2,4,8,16,32],"x":21,"A":[21,14],"B":[42,7],"y":3,"readers":[1],"bits":[0],"u":14,"v":13,"left":2,"right":3},{"e":[1,2,4,8,16,32],"x":21,"A":[21,14],"B":[42,7,13],"y":1,"readers":[],"bits":[],"u":11,"v":10,"left":3,"right":3}]},{"name":"E8","n":8,"frame":[1,2,4,8,16,32,64,128],"requests":[["84fd542dc48539c4285a929a93525beaa521b1da6e159ddc632c525a23707998",83,33,1,1,1],["0f6db7dab1dc12e3ed6de0077546ba88a1b348b3492eec08346d4b2f945acec5",83,33,2,0,0],["db3baecd79bfa3f9a4a286c49daef97156acdc95dd3aff81ca3cdcb7602dc282",83,33,4,0,0],["84ecbeced5d03a93013336524a8114f08de0346d38f80e3d4d27a9332a2eb947",83,33,8,0,0],["6995eebdacf2b68e331b1710e937bd2c68d2f8ee26bb63884a716c77054538a2",83,33,16,0,0],["32afd24838c96a4b3fd74e1a4a8077471b17be42e2ac7f06f38a6dfe26fd825f",83,20,2,0,0],["da073bfb7f2ab7c554e5d05c191888bf76e611d38c3ebefdef1026ed038f1355",83,20,4,0,0],["96b8831a29487fc7fd0d262fa4569f23ed84dcde1592b036bb01fb1dd9ea5543",83,20,8,0,0],["a18ac6d03f3c8399fa21b854bfa7aec01138bbce90e9446c4b5c73c950181a3a",83,2,8,0,0],["5ac066ef2b439b3a9ef06750510620a639d09922619d704fe7162a885b69eed2",3,1,16,0,0],["5c9ad56e5c52c028165f51097ad593217854edf523efa1959992fda34a0f9c6d",8,32,4,0,0]],"answer":[1,2,4,8,16,32,64,128],"history":[{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83],"B":[172],"y":33,"readers":[1,2,4,8,16],"bits":[1,0,0,0,0],"u":1,"v":32,"left":2,"right":2},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,1],"B":[172,32],"y":20,"readers":[2,4,8],"bits":[0,0,0],"u":16,"v":4,"left":3,"right":3},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,1,16],"B":[172,32,4],"y":2,"readers":[8],"bits":[0],"u":2,"v":0,"left":4,"right":3},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,1,16,2],"B":[172,32,4],"y":8,"readers":[],"bits":[],"u":0,"v":8,"left":4,"right":4},{"e":[1,2,16,64],"x":3,"A":[3],"B":[80],"y":1,"readers":[16],"bits":[0],"u":1,"v":0,"left":2,"right":1},{"e":[1,2,16,64],"x":3,"A":[3,1],"B":[80],"y":16,"readers":[],"bits":[],"u":0,"v":16,"left":2,"right":2},{"e":[32,8,4,128],"x":8,"A":[8],"B":[164],"y":32,"readers":[4],"bits":[0],"u":0,"v":32,"left":1,"right":2},{"e":[32,8,4,128],"x":8,"A":[8],"B":[164,32],"y":4,"readers":[],"bits":[],"u":0,"v":4,"left":1,"right":3}]},{"name":"U8","n":8,"frame":[14,13,11,7,16,32,64,128],"requests":[["c499e71f1be6360e5746926db1d78659db002befbc3f3136a911b579bc9fba8e",83,33,1,1,1],["5ec21cd8e12c3e7e9c935babae586bf6a4c37181bab4d6e959ea803177558a45",83,33,2,0,0],["3d542191aa2376b41042daa6d2be4bf1a72215399dd4554246812a54d10dbcbd",83,33,4,1,1],["455915cd657093035083170d73ec2327096c08b0efb619a206422cf67882473d",83,33,8,1,1],["23b07058b24bf4e045d29035257eca7b661adb8cb69608aa7c5602cf5aab19b8",83,33,16,0,0],["949b22b98f5f8c5236e2a656514313211d071227c339c722a7ff7388541907ee",83,18,1,0,0],["aec75876ef2907df12669c990621178c4a3bdabd41183cd0b627b1b2752da9f0",83,18,2,1,1],["8b6d32b156f7eae92523acd37b3a414b6b800d5c146e24b9143c2d1e2d0e8f3b",83,18,4,1,1],["84a28816d7a680f9b2dafca7b8469f7c926644ff48021f9de7eaff78ce7f3715",83,2,4,1,1],["4283749da80d5934d3dc3d6f439eee1522e7f06934d1cf77779b11147cf61b73",3,13,64,0,0],["b6f7afaabaa35f29ce0a097763de56618585f705955c5d938e06ff0ae252d38e",171,44,140,1,1]],"answer":[7,11,13,14,16,32,64,128],"history":[{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83],"B":[172],"y":33,"readers":[1,2,4,8,16],"bits":[1,0,1,1,0],"u":13,"v":44,"left":2,"right":2},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,13],"B":[172,44],"y":18,"readers":[1,2,4],"bits":[0,1,1],"u":30,"v":12,"left":3,"right":3},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,13,30],"B":[172,44,12],"y":2,"readers":[4],"bits":[1],"u":14,"v":12,"left":4,"right":3},{"e":[1,2,4,8,16,32,64,128],"x":83,"A":[83,13,30,14],"B":[172,44,12],"y":4,"readers":[],"bits":[],"u":3,"v":7,"left":4,"right":4},{"e":[13,14,64,16],"x":3,"A":[3],"B":[80],"y":13,"readers":[64],"bits":[0],"u":13,"v":0,"left":2,"right":1},{"e":[13,14,64,16],"x":3,"A":[3,13],"B":[80],"y":64,"readers":[],"bits":[],"u":0,"v":64,"left":2,"right":2},{"e":[44,171,140,167],"x":171,"A":[171],"B":[7],"y":44,"readers":[140],"bits":[1],"u":43,"v":7,"left":2,"right":1},{"e":[44,171,140,167],"x":171,"A":[171,43],"B":[7],"y":140,"readers":[],"bits":[],"u":139,"v":7,"left":3,"right":1}]}]
+'use strict'
+const range=n=>Array.from({length:n},(_,i)=>i)
+const sum=a=>a.reduce((x,y)=>x+y,0), xor=a=>a.reduce((x,y)=>x^y,0)
+const bit=(v,i)=>v>>i&1, pop=v=>{let n=0;while(v){v&=v-1;n++}return n}
+const dot=(v,w)=>pop(v&w)&1
+const select=(arr,m)=>xor(arr.filter((a,i)=>bit(m,i)))
+const ok=(b,s)=>{ if(!b) throw Error(s) }
+function installation(n){
+ const rows=n===6?[36,20,11,4,2,1]:[22,41,73,134,97,146,148,104]
+ const D=[]
+ range(1<<n).forEach(x=>D[select(rows,x)]=x)
+ const B=(a,b)=>dot(select(rows,a),b)
+ const turn=(a,b)=>b^(a*B(a,b))
+ return {D,B,turn}
+}
+const engine={6:installation(6),8:installation(8)}
+function contact(rec,trial) {
+ const {n}=rec,{D,B,turn}=engine[n]
+ const [X,Y,Z,truth,wire]=trial, x=D[X], y=D[Y], reader=D[Z]
+ const pulses=n===6?[D[63]]:[3,252]
+ const lanes=rec.frame.map(v=>{
+   let p=v
+   const pulsed=pulses.map(a=>p=turn(a,p))
+   const back=[...pulses].reverse().map(a=>p=turn(a,p))
+   ok(p===v&&pulsed.at(-1)!==v,'pulse')
+   let h=y
+   const legs=[p,x,p,p,x,p].map(a=>h=turn(a,h))
+   ok(h===y,'restoration')
+   const delta=legs[1]^legs[2], read=B(reader,delta)
+   return {v,pulsed,back,legs,delta,read}
+ })
+ const raw=xor(lanes.map(l=>l.delta))
+ const correction=Y^(B(x,y)*X), decoded=raw^correction
+ const answer=B(reader,decoded)
+ ok(answer===+truth,'scalar')
+ ok(decoded===xor(rec.frame.map(v=>v*dot(X,v)*dot(Y,v))),'correction')
+ return {n,X,Y,Z,x,y,reader,lanes,raw,correction,decoded,answer,wire:+wire,pulses}
+}
+const choose2=n=>n*(n-1)/2, choose3=n=>choose2(n)*(n-2)/3
+function curves(N){
+ const H=[0,0,0,0],D=range(N+1).map(()=>new Float64Array(N+1))
+ for(let k=1;k<=N;k++)for(let i=0;i<=k;i++){
+   const j=k-i,u=(2**i-1)/(2**k-1),v=(2**j-1)/(2**k-1)
+   D[i][j]=k-1+(i?u*D[i-1][j]:0)+(j?v*D[i][j-1]:0)+(i&&j?(1-u-v)*D[i-1][j-1]:0)
+ }
+ const F=[0,0,0,0],P=[0,0,0,0],info=[0,0,0,0]
+ for(let s=4;s<=N;s++){
+   let hcost=0,binom=1,a=0,b=0,h=s*(s-1)/2
+   for(let i=1;i<s;i++){
+     binom*=(s-i+1)/i
+     hcost+=binom*(H[i]+H[s-i]+D[i-1][s-i-1])
+     a+=binom*(F[i]+F[s-i]); b+=binom*(P[i]+P[s-i])
+   }
+   H[s]=hcost/(2**s-2)
+   F[s]=choose2(s-2)+a/(2**s-2);P[s]=choose2(s-1)+b/(2**s-2)
+   for(let t=1;t<=s;t++)h-=Math.log2(t)
+   for(let t=1;t<=(s-1)/2;t++)h+=Math.log2(1-4**-t)
+   info[s]=h
+ }
+ return {F,P,H,info}
+}
+const series=curves(256)
+const basisMasks=k=>{
+ const m=range(k).map(i=>1<<i),par=[]
+ for(let j=1,i=0;i<k;j++){
+   if((j&(j-1))===0){par.push(0);continue}
+   par.forEach((_,h)=>par[h]|=bit(j,h)<<i); i++
+ }
+ return m.concat(par)
+}
+const mat=(k,fn)=>range(k).map(i=>range(k).map(j=>fn(i,j)))
+const encode=(A,m)=>mat(m.length,(i,j)=>dot(m[i],select(A,m[j])))
+const pairs=k=>range(k).flatMap(i=>range(k).slice(i+1).map(j=>[i,j]))
+function makeSquare(k,x){
+ const A=range(k).fill(0)
+ pairs(k).forEach(([i,j],t)=>{if(bit(x,t)){A[i]|=1<<j; A[j]|=1<<i}})
+ return encode(A,basisMasks(k))
+}
+const word=A=>pairs(A.length).map(([i,j])=>A[i][j]).join('')
+const hamming=(a,b)=>sum(range(a.length).map(j=>+(a[j]!==b[j])))
+const squareTable=range(64).map(x=>makeSquare(4,x)),upperWords=squareTable.map(word)
+function findNearest(received) {
+ const n=received.length,k=n===7?4:6
+ let best=1e6,count=0,at
+ const M=word(received)
+ for(let u=0;u<2**choose2(k);u++){
+    const A=squareTable[u],d=hamming(upperWords[u],M)
+    if(d<best){best=d;count=1;at=A}
+    else if(d===best)count++
+ }
+ return {best,count,at}
+}
+function rowBoard(x=19,changes=[0,1,2]){
+ const A=makeSquare(4,x),R=A.map(a=>a.slice())
+ changes.forEach(t=>{const [i,j]=pairs(7)[t];R[i][j]^=1;R[j][i]^=1})
+ return {x,A,R,changes,...findNearest(R)}
+}
+const A='#102c45',mid='#486277',line='#c8d7dd',jade='#00695d',mint='#d6f1e6',amber='#aa4118',cream='#ffe8d3',blue='#365ca6',sky='#e1ebfe',white='#ffffff'
+const rect=(x,y,w,h,fill,r=0,decor='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}" ${decor}/>`
+const txt=(x,y,v,size=17,c=A,anchor='start',weight=500,mono=false)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}"${mono?' font-family="DejaVu Sans Mono,monospace"':''}>${v}</text>`
+const bar=(x1,y1,x2,y2,c=line,w=1,dec='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none" ${dec}/>`
+const circ=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const plate=(title,s,H=462)=>`<svg role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 ${H}" font-family="Arial, sans-serif"><title>${title}</title>${rect(0,0,1120,H,white)}${s}</svg>`
+const label=(x,y,v,c=mid)=>txt(x,y,v,14,c,'start',700)
+const center=(x,y,v,c=A,b=500)=>txt(x,y,v,17,c,'middle',b,true)
+function drawQuery(q){
+ const {x,y,reader,X,Y,Z,n,lanes}=q
+ let s=rect(22,18,1076,58,A,8)
+ ;[[44,'SELECTOR',X,x],[302,'SIGNAL',Y,y],[570,'READER',Z,reader]].forEach(([x,col,i,o])=>{
+   s+=label(x,51,col,'#a6dcd4')+txt(x+103,53,i+' → '+o,18,white,'start',600,true)
+ })
+ s+=txt(1075,52,'D = B⁻¹',18,white,'end',600)
+ const keys=['Site','Pulse','Return','Start','Turn 1','Turn 2','Turn 3','Δ last','Read','Undo 1','Undo 2','Undo 3']
+ keys.forEach((k,j)=>s+=txt(65+j*90,109,k,15,j===7?jade:mid,'middle',700))
+ const step=264/n
+ lanes.forEach(({v,pulsed,legs,delta,read},i)=>{
+   const top=118+i*step,d=top+step/2+6
+   s+=rect(23,top,1074,step,i%2?'#f3f7f9':white)
+   const cells=[v,pulsed.at(-1),v,y,...legs.slice(0,3),delta,read,...legs.slice(3)]
+   cells.forEach((h,j)=>{
+     let col=j===7&&delta?jade:j===8&&read?amber:j===1?blue:A
+     const px=65+j*90
+     if(col!==A)s+=rect(px-39,top+2,78,step-4,col===jade?mint:col===amber?cream:sky,4)
+     s+=center(px,d,h,col,j===0||col!==A?700:500)
+   })
+ })
+ for(let i of [3,7,9])s+=bar(20+90*i,119,20+90*i,382)
+ s+=rect(22,394,1076,50,mint,7)+label(39,425,'LAST SUM',jade)+txt(138,427,`${q.raw} ⊕ ${q.correction} = ${q.decoded}`,19,jade,'start',700,true)
+ s+=label(437,425,'READ',jade)+txt(504,427,`B(${reader}, ${q.decoded}) = ${q.answer}`,18,jade,'start',700,true)
+ s+=label(853,425,'DELIVERED',q.answer===q.wire?jade:amber)+center(1053,426,q.wire,q.answer===q.wire?jade:amber,700)
+ return plate('Three resident turns and three inverse turns with protected pulse capture',s)
+}
+function drawSplit(st){
+ const {basis,columns,complement,left,right,x}=st,k=basis.length,c=xor(basis)
+ let s=label(30,39,'01     REFERENCE CELL')+label(367,39,'02     PRODUCT MATRIX')+label(767,39,'03     ORTHOGONAL CHILDREN')
+ s+=txt(30,84,'Dimension '+k,26,A,'start',700)+txt(30,120,'Cell basis',17,mid)
+ const pack=(arr,x,y,col,bg)=>{
+   let r=''
+   arr.forEach((v,j)=>r+=rect(x+(j%4)*67,y+Math.floor(j/4)*38,60,32,bg,5)+center(x+(j%4)*67+30,y+Math.floor(j/4)*38+22,v,col,600))
+   return r
+ }
+ s+=pack(basis,30,132,A,'#ebf1f5')
+ s+=txt(30,245,'Radical contains',17,mid)+txt(30,275,`x = ${x}  ·  c = ${c}`,19,amber,'start',700,true)
+ s+=txt(30,316,'Complement basis',17,mid)+pack(complement,30,330,jade,mint)
+ s+=bar(327,30,327,411)+bar(737,30,737,411)
+ const size=288/k
+ for(let i=0;i<k;i++){
+   const u=420+size*(i+0.5)
+   s+=center(u,90,basis[i],mid)+center(388,104+size*(i+0.5)+6,basis[i],mid)
+   for(let j=0;j<k;j++){
+     const b=dot(columns[j],basis[i]),cx=420+size*j,cy=104+size*i
+     s+=rect(cx+1,cy+1,size-2,size-2,b?jade:'#edf2f5',3)+center(cx+size/2,cy+size/2+6,b,b?white:mid)
+   }
+ }
+ for(let b of [1,0]){
+   const vals=b?left:right, top=b?77:247, col=b?jade:blue,bg=b?mint:sky
+   s+=txt(767,top+10,b?'Image of M':'Image of I + M',22,col,'start',700)
+   s+=txt(1085,top+9,'dim '+vals.length,16,mid,'end',600)
+   s+=pack(vals,767,top+28,col,bg)
+   s+=txt(767,top+132,vals.length<=3?'Terminal cell':'Recurse on this cell',17,col)
+ }
+ s+=bar(767,224,1084,224)
+ s+=txt(30,439,`Clean split   ·   ${choose2(k-1)} off-diagonal reads → ${choose2(k-2)} after both radical directions are removed`,18,A,'start',700)
+ return plate('Splitting a cell by reconstructing the multiplication projection',s)
+}
+function drawNoise(b){
+ const masks=basisMasks(4)
+ let s=''
+ ;[b.A,b.R,b.at].forEach((G,j)=>{
+   const x=59+j*371,pass=b.best<=3
+   s+=label(x-14,39,['01     ENCODED RESIDUAL','02     RECEIVED WORD',pass?'03     UNIQUE IN RADIUS':'03     NO WORD IN RADIUS'][j])
+   if(j===2&&!pass){s+=txt(x,154,'Refuse',33,amber,'start',700)+txt(x,203,`Nearest distance   ${b.best}`,19)+txt(x,237,`Words tied   ${b.count}`,19);return}
+   masks.forEach((m,i)=>{
+     s+=center(x+20+i*41,82,m,mid)+center(x-21,117+i*41,m,mid)
+     masks.forEach((_,k)=>{
+       let tone=i===k?'#f1f4f5':i>k?'#e8edf2':j===1&&G[i][k]!==b.A[i][k]?amber:G[i][k]?jade:mint
+       const xx=x+k*41,yy=91+i*41
+       s+=rect(xx,yy,39,39,tone,4)+center(xx+20,yy+26,i===k?'·':G[i][k],i>=k?mid:[amber,jade].includes(tone)?white:jade,600)
+     })
+   })
+ })
+ const cols=[`6 bits   →   21 reads`,`${b.changes.length} flipped   ·   3 guaranteed`,b.best>3?'Outside radius':word(b.A)===word(b.at)?'Original restored':'Accepted wrong word']
+ cols.forEach((str,i)=>s+=txt(195+i*371,424,str,19,i===1||i===2&&word(b.A)!==word(b.at)?amber:jade,'middle',700))
+ return plate('Shortened Hamming product with only the upper triangle acquired',s)
+}
+function plotWalk(w,j){
+ const events=w.events,selected=events[j]
+ let s=label(35,43,'TESTED PREFIX DEPTH')+label(811,43,'THIS ROUND')
+ const mx=Math.max(4,...events.map(e=>e.depth)),scale=Math.ceil(mx/4)
+ const X=i=>74+(i*680/events.length), Y=d=>355-(d*65/scale)
+ for(let k=0;k<5;k++){
+    s+=bar(74,Y(k*scale),754,Y(k*scale))+txt(56,Y(k*scale)+6,k*scale,16,mid,'end')
+ }
+ let xx=74,yy=Y(0)
+ for(const [i,e] of events.entries()){
+    const x=X(i+1),y=Y(e.depth)
+    if(e.flips)s+=rect(xx,64,x-xx,309,cream)
+    s+=bar(xx,yy,x,y,e.failed?amber:jade,2.4)
+    if(e.failed)s+=circ(x,y,3.6,amber)
+    xx=x; yy=y
+ }
+ const x=X(j+1),y=Y(selected.depth)
+ s+=bar(x,71,x,367,A,1.2,'stroke-dasharray="5 4"')+circ(x,y,8,A)+circ(x,y,4,white)
+ for(let k=0;k<=4;k++){
+   const i=Math.round(k*events.length/4)
+   s+=txt(X(i),398,i,16,mid,'middle')
+ }
+ s+=label(367,434,'ROUND')+bar(784,28,784,426)
+ s+=txt(811,98,`${j+1}   /   ${events.length}`,26,A,'start',700)
+ ;[['Action',selected.action],['After step',selected.depth],['Flips',selected.flips],['Mismatches',selected.failed],['Calls so far',(j+1)*45]].forEach(([a,b],i)=>{
+   s+=txt(811,155+46*i,a,18,mid)+txt(1080,155+46*i,b,19,i===0&&selected.failed?amber:A,'end',700,true)+bar(811,172+46*i,1080,172+46*i)
+ })
+ s+=rect(811,384,21,18,cream)+txt(846,399,'Flips in this round',16,mid)+circ(821,424,5,amber)+txt(846,430,'Check failed',16,mid)
+ return plate('Verified prefix, rewind and resumption under corruption',s)
+}
+function drawCost(at){
+ const {P,F,H,info}=series
+ const lines=[[A,'General defect',r=>choose3(r-1)],[blue,'Packet decoder',r=>P[r]],[jade,'Two directions',r=>F[r]],['#92399b','Paired columns',r=>H[r]],[amber,'Frame entropy',r=>info[r]]]
+ let s=label(31,36,'SCALAR READS OR BITS    /    LOG SCALE')+label(817,36,'RANK    '+at)
+ const X=r=>95+663*(Math.log2(r)-2)/6,Y=n=>385-Math.log2(Math.max(1,n))*14.6
+ for(let i=0;i<=21;i+=3){
+   s+=bar(95,Y(2**i),758,Y(2**i))+txt(78,Y(2**i)+5,(2**i).toLocaleString('en-US'),15,mid,'end')
+ }
+ for(let i=2;i<=8;i++)s+=txt(X(2**i),412,2**i,16,mid,'middle')
+ s+=label(395,444,'RANK')+bar(790,34,790,423)+bar(X(at),60,X(at),390,mid,1,'stroke-dasharray="4 3"')
+ lines.forEach(([c,name,f],k)=>{
+   const path=range(253).map(i=>[X(i+4),Y(f(i+4))].join(',')).join(' ')
+   s+=`<polyline points="${path}" stroke="${c}" fill="none" stroke-width="${k===1?5:2.9}" ${k===1?'stroke-dasharray="6 4"':''}/>`
+   s+=circ(X(at),Y(f(at)),k===1?6:4,c)
+   s+=bar(817,70+k*74,850,70+k*74,c,4)+txt(863,76+k*74,name,17,mid)
+   s+=txt(817,109+k*74,f(at).toLocaleString('en-US',{maximumFractionDigits:2}),28,c,'start',700)
+ })
+ return plate('Clean adaptive reads compared with frame entropy and the unrestricted alternating defect dimension',s)
+}
+const title=['Where one bit comes from','Two directions we already know','Repairing three arbitrary flips','Rolling back a bad prefix','Two learning problems']
+const sub=[
+ 'The same resident acts twice on a signal. Only the corrected comparison leaves the rack.',
+ 'Subtract the reference product. The resulting alternating form vanishes on both x and the cell unit c.',
+ 'Encode both inputs before each contact. Reading the strict upper triangle avoids paying twice for symmetry.',
+ 'A short demonstration with concentrated faults. A fresh set of checks can invalidate an earlier answer.',
+ 'Use the product law to identify an unordered frame. Removing that promise changes the information budget.'
+]
+const note=[
+ 'Profiles use decimal bit masks. Pulse shows the resident after all capture turns. The returned resident acts on the signal, then the selector acts, then the resident acts again. The last displacement is turn 2 ⊕ turn 3. The Read column shows its contribution before correction. The three inverse turns restore Start.',
+ 'The matrix shows the reconstructed projection M in the displayed cell basis. The two image bases describe complementary subspaces. At dimension three or less there is just one unordered orthonormal frame, so that branch stops.',
+ 'After subtracting the reference comparison, the six residual bits in the rank-six U example determine a 7 × 7 alternating word. The labels give four-bit linear masks. Gray entries are free by symmetry. Orange shows flipped readings. The upper triangle has minimum distance eight. Four flips can tie two answers and five can cause a wrong acceptance.',
+ 'Each round issues 32 partition tests, six full-row tests, six partial-row tests and one data call, padding unused slots. A failed test or impossible state retracts one step if available. Tail steps keep testing a completed frame. The 24-round example illustrates behavior, without a finite-sample reliability guarantee.',
+ 'The purple algorithm reuses both halves of every column. All three decoders use the same random split law. The orange curve is log₂ of the frame count. The navy curve is the dimension of a calibrated alternating defect on the quotient by the unit, equal to (r−1 choose 3). All costs here exclude noise and installation.'
+]
+const keys=['contact','split','noise','walk','cost']
+const labels=['Contact','Split','Repair','Rollback','Scaling']
+const turns=n=>n*(n===6?8:10)
+const r6=traces.find(r=>r.name==='U6noisy')
+const r8=traces.find(r=>r.name==='U8')
+const step8=r8.steps[0]
+const preset=[0,10,20]
+const witness=range(21).filter(i=>word(makeSquare(4,1))[i]==='1')
+const records=()=>[
+ drawQuery(contact(r8,step8.queries[0])),
+ drawSplit(step8),
+ drawNoise(rowBoard(1,preset)),
+ plotWalk(walk,3),
+ drawCost(64)
+]
+const caps=[
+ 'U8   /   split 1   /   call 1   /   48 signal turns + 32 capture turns',
+ 'U8   /   15 clean reads for this split   /   17 over the whole tree',
+ 'U6   /   21 acquired bits   /   positions 1, 11 and 21 flipped',
+ 'U6   /   24 rounds   /   1,080 calls   /   4 injected flips',
+ 'Ranks 4 through 256   /   base-two axes   /   one bit per clean read'
+]
+const more=[[[9,0,3,0,0],[26,0,13,0,1],[52,0,4,0,0],[0,28,39,0,0],[0,38,60,0,0],[0,18,63,0,0],[0,48,30,0,0],[36,0,2,0,0],[0,53,40,0,0],[0,4,33,0,0],[0,0,62,0,0],[4,0,25,0,0],[22,0,14,0,0],[0,33,49,0,0],[17,0,0,0,0],[0,0,49,0,0],[0,40,45,0,0],[0,2,22,0,0],[16,0,40,0,0],[0,58,38,0,0],[21,0,13,0,0],[53,0,24,0,0],[11,0,6,0,0],[0,2,60,0,0],[0,1,32,0,0],[37,0,30,0,0],[13,0,40,0,0],[0,5,63,0,0],[1,0,9,0,0],[0,53,7,0,0],[0,26,11,0,0],[19,0,63,0,0],[21,0,0,0,0],[21,0,28,0,0],[21,0,4,0,0],[21,0,36,0,0],[21,0,20,0,0],[21,0,36,0,0],[21,4,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,4,0,0,0],[21,4,0,0,0],[21,0,0,0,0],[21,4,8,1,1],[30,0,3,0,0],[0,52,34,0,0],[43,0,12,0,0],[57,0,2,0,0],[25,0,48,0,0],[30,0,38,0,0],[58,0,10,0,0],[49,0,51,0,0],[0,24,60,0,0],[0,22,60,0,0],[0,4,47,0,0],[0,63,55,0,0],[0,55,36,0,0],[63,0,26,0,0],[51,0,63,0,0],[0,30,19,0,0],[0,23,4,0,0],[0,23,48,0,0],[51,0,7,0,0],[5,0,34,0,0],[0,33,63,0,0],[0,9,12,0,0],[0,36,10,0,0],[0,10,52,0,0],[0,0,6,0,0],[0,11,23,0,0],[0,3,34,0,0],[10,0,23,0,0],[0,55,51,0,0],[0,11,18,0,0],[0,62,12,0,0],[3,0,28,0,0],[21,0,56,0,0],[21,0,0,0,0],[21,0,32,0,0],[21,0,44,0,0],[21,0,36,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,4,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,4,8,1,1],[0,10,3,0,0],[0,22,52,0,0],[0,13,58,0,0],[5,0,10,0,0],[0,25,28,0,0],[0,46,12,0,0],[13,0,23,0,0],[0,14,44,0,0],[43,0,21,0,0],[30,0,54,0,0],[20,0,19,0,0],[47,0,38,0,0],[45,0,41,0,0],[1,0,8,0,0],[0,60,22,0,0],[16,0,55,0,0],[0,18,32,0,0],[0,3,52,0,0],[0,37,3,0,0],[0,9,21,0,0],[0,25,9,0,0],[55,0,10,0,0],[0,4,20,0,0],[0,35,40,0,0],[0,6,10,0,0],[52,0,49,0,0],[0,42,4,0,0],[46,0,19,0,0],[59,0,26,0,0],[60,0,23,0,0],[22,0,56,0,0],[0,58,61,0,0],[21,0,20,0,0],[21,0,52,0,0],[21,0,32,0,0],[21,0,36,0,0],[21,0,56,0,0],[21,0,28,0,0],[21,4,8,1,1],[21,0,8,0,0],[21,0,8,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,4,16,0,1],[0,43,62,0,0],[27,0,57,0,0],[0,3,54,0,0],[4,0,14,0,0],[0,29,31,0,0],[1,0,17,0,0],[0,14,21,0,0],[0,30,60,0,0],[28,0,60,0,0],[14,0,63,0,0],[0,50,32,0,0],[13,0,60,0,0],[0,45,33,0,0],[0,24,27,0,0],[29,0,39,0,0],[0,0,28,0,0],[0,26,61,0,0],[0,11,54,0,0],[0,0,59,0,0],[21,0,34,0,0],[0,13,61,0,0],[0,33,59,0,0],[47,0,11,0,0],[0,30,57,0,0],[2,0,59,0,0],[0,24,30,0,0],[7,0,44,0,0],[0,5,12,0,0],[0,6,45,0,0],[0,54,16,0,0],[0,20,22,0,0],[44,0,14,0,0],[21,0,44,0,0],[21,0,32,0,0],[21,0,60,0,0],[21,0,52,0,0],[21,0,4,0,0],[21,0,32,0,0],[21,0,0,0,0],[21,4,0,0,0],[21,4,8,1,1],[21,0,8,0,0],[21,4,24,1,1],[21,4,16,0,0],[21,4,32,0,0],[49,0,57,0,0],[32,0,31,0,0],[0,60,20,0,0],[0,35,53,0,0],[0,15,24,0,0],[29,0,20,0,0],[27,0,3,0,0],[48,0,2,0,0],[0,23,49,0,0],[1,0,9,0,0],[46,0,32,0,0],[0,6,41,0,0],[60,0,19,0,0],[0,43,47,0,0],[0,28,0,0,0],[0,58,2,0,0],[0,38,24,0,0],[0,35,59,0,0],[1,0,25,0,0],[0,36,53,0,0],[0,46,13,0,0],[61,0,0,0,0],[0,53,46,0,0],[45,0,49,0,0],[15,0,38,0,0],[6,0,57,0,0],[20,0,4,0,0],[0,48,51,0,0],[49,0,43,0,0],[0,25,9,0,0],[39,0,0,0,0],[17,0,36,0,0],[21,0,12,0,0],[21,0,24,0,0],[21,0,24,0,0],[21,0,36,0,0],[21,0,44,0,0],[21,0,16,0,0],[21,0,8,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,4,8,1,1],[21,4,8,1,1],[21,0,0,0,0],[21,4,16,0,0],[23,0,48,0,0],[37,0,25,0,0],[56,0,29,0,0],[34,0,19,0,0],[36,0,41,0,0],[24,0,53,0,0],[56,0,34,0,0],[0,58,2,0,0],[42,0,31,0,0],[0,14,43,0,0],[0,9,47,0,0],[24,0,34,0,0],[0,4,57,0,0],[42,0,55,0,0],[63,0,13,0,0],[24,0,55,0,0],[0,8,33,0,0],[0,24,14,0,0],[0,20,58,0,0],[2,0,31,0,0],[52,0,16,0,0],[0,55,35,0,0],[55,0,60,0,0],[0,47,4,0,0],[60,0,13,0,0],[43,0,19,0,0],[0,26,36,0,0],[0,30,5,0,0],[10,0,45,0,0],[53,0,8,0,0],[0,52,4,0,0],[21,0,15,0,0],[21,0,40,0,0],[21,0,52,0,0],[21,0,56,0,0],[21,0,48,0,0],[21,0,24,0,0],[21,0,44,0,0],[21,0,8,0,0],[21,4,16,0,0],[21,0,0,0,0],[21,4,8,1,1],[21,4,0,0,0],[21,0,8,0,0],[21,4,32,0,0],[0,59,11,0,0],[0,31,5,0,0],[19,0,53,0,0],[0,20,47,0,0],[26,0,17,0,0],[0,24,14,0,0],[0,10,58,0,0],[0,33,21,0,0],[0,3,35,0,0],[0,39,18,0,0],[0,28,30,0,0],[0,16,44,0,0],[0,61,2,0,0],[0,59,53,0,0],[41,0,9,0,0],[42,0,45,0,0],[0,0,21,0,0],[5,0,57,0,0],[11,0,52,0,0],[0,35,5,0,0],[8,0,39,0,0],[0,5,30,0,0],[0,30,45,0,0],[60,0,36,0,0],[33,0,17,0,0],[39,0,8,0,0],[43,0,19,0,0],[0,52,45,0,0],[0,54,45,0,0],[57,0,28,0,0],[0,52,28,0,0],[0,58,28,0,0],[21,4,4,1,1],[21,0,28,0,0],[21,4,4,1,1],[21,4,20,1,1],[21,0,28,0,0],[21,0,0,0,0],[21,8,0,0,0],[21,8,0,0,0],[21,0,0,0,0],[21,8,0,0,0],[21,0,0,0,0],[21,8,0,0,0],[21,8,16,0,0],[63,0,19,0,0],[43,0,10,0,0],[0,33,33,0,0],[54,0,6,0,0],[30,0,28,0,0],[16,0,29,0,0],[0,12,1,0,0],[63,0,33,0,0],[0,12,56,0,0],[27,0,0,0,0],[0,6,7,0,0],[0,62,61,0,0],[9,0,40,0,0],[58,0,58,0,0],[0,7,3,0,0],[0,17,11,0,0],[41,0,17,0,0],[58,0,54,0,0],[0,49,51,0,0],[0,58,14,0,0],[41,0,48,0,0],[0,55,40,0,0],[54,0,21,0,0],[21,0,52,0,0],[0,3,56,0,0],[0,20,10,0,0],[49,0,36,0,0],[0,46,45,0,0],[4,0,49,0,0],[0,46,1,0,0],[29,0,7,0,0],[0,8,2,0,0],[21,0,60,0,0],[21,0,32,0,0],[21,4,60,0,0],[21,0,16,0,0],[21,0,44,0,0],[21,4,56,1,1],[21,8,0,0,0],[21,0,16,0,0],[21,0,16,0,0],[21,0,0,0,0],[21,8,0,0,0],[21,8,16,0,0],[21,8,32,0,0],[25,0,46,0,0],[23,0,36,0,0],[0,41,10,0,0],[0,9,3,0,0],[0,12,26,0,0],[0,15,14,0,0],[0,49,10,0,0],[35,0,27,0,0],[8,0,23,0,0],[44,0,29,0,0],[0,56,13,0,0],[19,0,20,0,0],[3,0,47,0,0],[26,0,58,0,0],[0,24,62,0,0],[51,0,59,0,0],[0,0,37,0,0],[0,1,33,0,0],[28,0,60,0,0],[0,58,4,0,0],[0,50,16,0,0],[29,0,16,0,0],[30,0,16,0,0],[0,59,40,0,0],[0,44,47,0,0],[0,56,56,0,0],[0,0,24,0,0],[13,0,36,0,0],[0,35,22,0,0],[0,41,36,0,0],[51,0,45,0,0],[2,0,26,0,0],[21,4,4,1,1],[21,8,60,1,1],[21,0,4,0,0],[21,8,28,1,1],[21,0,20,0,0],[21,0,8,0,0],[21,0,0,0,0],[21,16,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,16,0,0,0],[21,0,0,0,0],[21,16,32,0,1],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[32,0,12,0,0],[29,0,44,0,0],[5,0,34,0,0],[20,0,17,0,0],[21,0,40,0,0],[0,4,49,0,0],[26,0,39,0,0],[0,16,10,0,0],[0,36,2,0,0],[39,0,10,0,0],[0,20,55,0,0],[13,0,4,0,0],[0,8,57,0,0],[0,60,56,0,0],[0,18,41,0,0],[62,0,28,0,0],[0,26,14,0,0],[49,0,61,0,0],[60,0,38,0,0],[0,18,1,0,0],[16,0,15,0,0],[0,19,20,0,0],[0,59,62,0,0],[0,49,12,0,0],[0,49,22,0,0],[0,46,35,0,0],[35,0,25,0,0],[0,43,56,0,0],[0,19,36,0,0],[0,36,30,0,0],[43,0,60,0,0],[18,0,29,0,0],[21,8,28,1,1],[21,8,28,1,1],[21,0,4,0,0],[21,8,36,1,1],[21,4,32,0,0],[21,4,20,1,1],[21,16,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,16,0,0,0],[21,0,0,0,0],[21,0,0,0,0],[21,16,32,0,0],[39,0,58,0,0],[0,60,63,0,0],[49,0,30,0,0],[25,0,62,0,0],[0,57,59,0,0],[30,32,28,0,0],[17,0,48,0,0],[14,7,47,0,0],[26,0,49,0,0],[0,20,22,0,0],[55,0,13,0,0],[30,7,3,0,0],[42,14,25,0,0],[11,0,0,0,0],[27,45,37,0,0],[7,5,28,0,0],[0,59,28,0,0],[43,0,34,0,0],[0,40,7,0,0],[21,39,43,0,0],[0,13,39,0,0],[0,23,41,0,0],[0,47,36,0,0],[16,42,34,0,0],[7,16,61,0,0],[27,0,1,0,0],[44,0,45,0,0],[32,14,49,0,0],[5,45,35,0,0],[0,29,16,0,0],[45,27,51,0,0],[51,0,16,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,25,18,0,0],[40,0,13,0,0],[9,0,4,0,0],[7,0,47,0,0],[32,5,7,0,0],[39,0,31,0,0],[7,21,3,0,0],[0,35,40,0,0],[0,36,45,0,0],[0,2,7,0,0],[0,8,24,0,0],[10,16,37,0,0],[60,0,7,0,0],[21,45,34,0,0],[14,7,28,0,0],[28,0,0,0,0],[55,0,31,0,0],[13,0,10,0,0],[11,39,32,0,0],[45,30,30,0,0],[0,27,29,0,0],[50,0,35,0,0],[27,10,45,0,0],[42,30,38,0,0],[0,30,0,0,0],[14,42,5,0,0],[27,10,12,0,0],[0,30,18,0,0],[0,39,57,0,0],[29,0,15,0,0],[0,24,51,0,0],[0,11,58,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[16,13,5,0,0],[52,0,27,0,0],[29,0,23,0,0],[19,0,45,0,1],[0,49,39,0,0],[48,0,25,0,0],[0,3,57,0,0],[0,56,17,0,0],[0,53,39,0,0],[17,0,44,0,0],[45,30,36,0,0],[32,11,27,0,0],[10,0,10,0,0],[0,5,5,0,0],[13,14,18,0,0],[51,0,14,0,0],[13,11,28,0,0],[5,42,52,0,0],[0,54,36,0,0],[33,0,55,0,0],[16,39,37,0,0],[0,16,25,0,0],[33,0,22,0,0],[27,0,17,0,0],[10,27,27,0,0],[7,16,43,0,0],[16,0,51,0,0],[9,0,41,0,0],[27,42,21,0,0],[0,9,21,0,0],[32,5,30,0,0],[0,7,53,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,53,42,0,0],[0,33,42,0,0],[59,0,0,0,0],[13,30,25,0,0],[9,0,18,0,0],[0,15,53,0,0],[43,0,63,0,0],[0,7,16,0,0],[0,27,8,0,0],[55,0,15,0,0],[42,0,51,0,0],[44,0,63,0,0],[45,14,25,0,0],[30,39,51,0,0],[7,14,33,0,0],[42,16,2,0,0],[0,2,29,0,0],[0,49,40,0,0],[60,0,28,0,0],[0,20,13,0,0],[0,58,55,0,0],[49,0,12,0,0],[32,14,23,0,0],[42,16,38,0,0],[10,11,62,0,0],[15,0,16,0,0],[0,40,18,0,0],[8,0,34,0,0],[10,27,51,0,0],[0,25,46,0,0],[0,33,49,0,0],[45,11,6,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,14,18,0,0],[0,42,9,0,0],[0,9,19,0,0],[0,21,38,0,0],[0,13,11,0,0],[0,38,10,0,0],[13,0,28,0,0],[30,0,31,0,0],[37,0,34,0,0],[7,16,1,0,0],[19,0,51,0,0],[0,32,43,0,0],[14,39,6,0,0],[44,0,9,0,0],[59,0,27,0,0],[0,40,43,0,0],[0,24,56,0,0],[0,0,53,0,0],[21,32,33,0,0],[1,0,59,0,0],[46,0,12,0,0],[30,0,35,0,0],[60,0,14,0,0],[61,0,56,0,0],[54,0,23,0,0],[7,0,49,0,0],[14,13,33,0,0],[0,35,0,0,0],[43,0,15,0,0],[0,45,1,0,0],[21,0,45,0,0],[7,0,33,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[11,10,5,0,0],[7,0,9,0,0],[0,42,18,0,0],[27,0,3,0,0],[0,24,37,0,0],[16,45,45,0,0],[10,0,29,0,0],[14,13,63,0,0],[44,0,33,0,0],[10,21,27,0,0],[14,32,52,0,0],[14,0,42,0,0],[30,45,37,0,0],[0,43,27,0,0],[0,3,24,0,0],[0,59,29,0,0],[39,0,22,0,0],[0,42,15,0,0],[16,0,19,0,0],[7,14,43,0,0],[45,14,37,0,0],[11,42,18,0,0],[3,0,43,0,0],[45,21,17,0,0],[39,0,46,0,0],[13,11,30,0,0],[35,0,19,0,0],[24,0,27,0,0],[0,45,1,0,0],[0,62,45,0,0],[0,17,11,0,0],[7,21,63,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[29,0,26,0,0],[13,30,50,0,0],[0,21,26,0,0],[10,11,3,0,0],[0,0,30,0,0],[16,7,61,0,0],[7,30,30,0,0],[32,0,41,0,0],[0,0,0,0,0],[13,0,8,0,0],[61,0,50,0,0],[0,48,23,0,0],[26,0,54,0,0],[24,0,19,0,0],[29,0,45,0,0],[0,23,35,0,0],[39,11,25,0,0],[0,42,31,0,0],[40,0,23,0,0],[10,16,48,0,0],[11,39,22,0,0],[25,0,26,0,0],[11,0,42,0,0],[0,17,34,0,0],[32,30,50,0,0],[42,0,39,0,0],[16,0,53,0,0],[0,34,4,0,0],[21,13,12,0,0],[26,0,44,0,0],[54,0,59,0,0],[47,0,53,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[41,0,28,0,0],[39,5,38,0,0],[27,13,8,0,0],[0,8,22,0,0],[4,0,14,0,0],[11,45,29,0,0],[0,43,9,0,0],[27,42,16,0,0],[0,39,0,0,0],[40,0,25,0,0],[0,0,6,0,0],[0,11,60,0,0],[10,30,46,0,0],[0,61,16,0,0],[0,5,20,0,0],[7,27,5,0,0],[32,21,54,0,0],[0,32,16,0,0],[21,0,25,0,0],[11,39,40,0,0],[0,12,31,0,0],[42,27,46,0,0],[14,10,55,0,0],[16,10,2,0,0],[0,40,40,0,0],[0,58,11,0,0],[32,27,56,0,0],[20,0,24,0,0],[0,14,35,0,0],[0,6,46,0,0],[10,0,46,0,0],[16,7,35,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[51,0,49,0,0],[47,0,34,0,0],[13,27,13,0,0],[0,3,21,0,0],[16,42,46,0,0],[47,0,42,0,0],[0,7,57,0,0],[42,11,16,0,0],[38,0,35,0,0],[0,40,35,0,0],[14,13,16,0,0],[14,7,24,0,0],[0,48,57,0,0],[11,32,7,0,0],[0,54,21,0,0],[20,0,22,0,0],[7,11,49,0,0],[0,39,2,0,0],[27,32,46,0,0],[0,62,25,0,0],[21,42,18,0,0],[10,30,37,0,0],[5,0,32,0,0],[5,10,4,0,0],[0,55,28,0,0],[39,16,20,0,0],[0,14,61,0,0],[16,10,29,0,0],[0,11,5,0,0],[0,44,33,0,0],[10,27,39,0,0],[11,0,32,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[23,0,4,0,0],[17,0,17,0,0],[22,0,2,0,0],[11,42,9,0,0],[0,29,56,0,0],[0,14,1,0,0],[0,34,41,0,0],[0,18,16,0,0],[0,45,57,0,0],[0,39,8,0,0],[27,42,30,0,0],[27,0,5,0,0],[0,54,36,0,0],[0,61,51,0,0],[25,0,44,0,0],[30,7,4,0,0],[5,45,40,0,0],[42,5,37,0,0],[39,21,31,0,0],[0,34,60,0,0],[0,53,6,0,0],[21,10,29,0,0],[30,0,44,0,0],[42,30,63,0,0],[34,0,17,0,0],[45,0,28,0,0],[0,32,59,0,0],[17,0,47,0,0],[10,5,29,0,0],[7,14,2,0,0],[10,30,37,0,0],[37,0,37,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,39,58,0,0],[6,0,29,0,0],[39,0,27,0,0],[0,42,57,0,0],[10,16,60,0,0],[42,27,60,0,0],[17,0,63,0,0],[0,1,20,0,0],[27,42,20,0,0],[0,57,10,0,0],[51,0,60,0,0],[42,30,15,0,0],[7,27,14,0,0],[16,0,50,0,0],[13,30,25,0,0],[45,27,55,0,0],[51,0,52,0,0],[41,0,27,0,0],[53,0,22,0,0],[32,0,12,0,0],[32,0,14,0,0],[39,16,58,0,0],[14,10,48,0,0],[5,45,63,0,0],[21,32,34,0,0],[21,13,29,0,0],[21,10,2,0,0],[32,14,37,0,0],[10,0,15,0,0],[3,0,41,0,0],[5,0,51,0,0],[14,7,34,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[57,0,40,0,0],[0,39,36,0,0],[7,30,58,0,0],[57,0,46,0,0],[32,27,28,0,0],[21,10,54,0,0],[0,27,49,0,0],[27,10,42,0,0],[21,0,14,0,0],[27,32,58,0,0],[42,16,29,0,0],[32,27,59,0,0],[39,30,20,0,0],[0,31,13,0,0],[0,37,1,0,0],[0,7,30,0,0],[11,45,1,0,0],[16,0,2,0,0],[27,0,45,0,0],[14,45,45,0,0],[0,11,46,0,0],[0,18,25,0,0],[5,0,4,0,0],[0,8,10,0,0],[7,16,63,0,0],[21,42,25,0,0],[1,0,45,0,0],[11,7,36,0,0],[0,62,51,0,0],[2,0,49,0,0],[32,16,61,0,0],[0,41,12,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[59,0,48,0,0],[7,0,29,0,0],[0,46,48,0,0],[32,16,7,0,0],[39,0,62,0,0],[30,32,49,0,0],[0,16,8,0,0],[16,0,28,0,0],[0,53,61,0,0],[45,0,20,0,0],[0,10,47,0,0],[43,0,42,0,0],[14,32,1,0,0],[5,10,36,0,0],[8,0,11,0,0],[21,13,33,0,0],[21,39,47,0,0],[39,0,16,0,0],[39,14,30,0,0],[14,39,16,0,0],[30,13,29,0,0],[11,13,30,0,0],[0,39,40,0,0],[19,0,6,0,0],[13,11,3,0,0],[0,51,36,0,0],[7,30,9,0,0],[16,0,31,0,0],[32,30,32,0,0],[57,0,53,0,0],[3,0,62,0,0],[0,53,45,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],[[21,4,4,1,1],[21,4,8,0,0],[21,4,16,0,0],[21,4,32,1,1],[21,4,44,0,0],[21,4,52,0,0],[21,4,56,1,1],[21,8,4,0,0],[21,8,8,0,1],[21,8,16,0,0],[21,8,32,0,1],[21,8,44,0,0],[21,8,52,0,0],[21,8,56,0,0],[21,16,4,0,0],[21,16,8,0,0],[21,16,16,1,1],[21,16,32,0,0],[21,16,44,0,0],[21,16,52,1,1],[21,16,56,1,1],[21,32,4,1,1],[21,32,8,0,0],[21,32,16,0,0],[21,32,32,0,0],[21,32,44,1,1],[21,32,52,1,1],[21,32,56,0,0],[21,44,4,0,0],[21,44,8,0,0],[21,44,16,0,0],[21,44,32,1,1],[21,44,44,1,1],[21,44,52,1,1],[21,44,56,1,1],[21,52,4,0,0],[21,52,8,0,0],[21,52,16,1,1],[21,52,32,1,1],[21,52,44,1,1],[21,52,52,0,0],[21,52,56,0,0],[21,56,4,1,1],[21,56,8,0,0],[21,56,16,1,1],[21,56,32,0,0],[21,56,44,1,1],[21,56,52,0,0],[21,56,56,1,1],[1,33,19,0,0],[25,33,11,0,0],[25,7,24,0,1],[3,46,58,0,0],[16,44,21,0,0],[4,44,3,0,0],[49,24,19,1,1],[41,55,57,0,0],[12,2,31,1,1],[18,19,31,1,1],[45,38,2,0,0],[32,44,26,1,1],[50,3,8,0,0],[12,31,12,0,0],[37,17,53,1,1],[61,63,45,0,0],[37,12,26,0,0],[38,27,20,1,1],[56,60,41,1,1],[33,12,33,0,0],[3,4,24,0,0],[28,60,41,0,0],[39,31,34,1,1],[18,6,63,1,1],[59,30,16,1,1],[11,27,56,1,1],[35,59,54,0,0],[33,39,48,1,1],[40,62,63,0,0],[0,52,27,0,0],[58,38,37,0,0],[1,6,54,0,0],[54,8,41,0,0],[31,43,19,0,0],[57,44,61,1,1],[6,36,48,1,1],[13,36,39,1,1],[39,2,34,1,1],[48,41,52,0,0],[32,46,13,1,1],[57,60,9,0,0],[32,63,20,0,0],[61,55,50,0,0],[23,57,63,0,0],[57,16,16,1,1],[7,9,57,1,1],[30,18,21,0,0],[24,58,1,0,0],[46,18,1,0,0],[61,17,16,1,1],[19,1,61,1,1],[0,3,7,0,0],[47,51,13,1,1],[34,33,41,1,1],[2,32,46,1,1],[35,24,57,0,0],[37,8,7,0,0],[36,49,37,0,0],[6,33,29,0,0],[43,36,55,1,1],[41,39,26,0,0],[42,62,8,1,1],[33,30,58,0,0],[27,50,41,0,0],[14,37,56,1,1],[38,62,54,1,1],[32,35,8,0,0],[20,35,50,0,0],[11,0,24,0,0],[11,30,14,0,0],[53,11,17,1,1],[21,24,23,1,1],[28,8,25,1,1],[62,44,27,1,1],[61,5,23,0,0],[49,7,51,0,0],[49,29,35,0,0],[31,29,58,0,0],[61,38,12,0,0],[25,42,25,1,1],[21,31,21,1,1],[37,22,41,0,0],[56,54,46,1,1],[62,9,5,0,0],[22,21,34,0,0],[41,43,47,1,1],[38,21,39,1,1],[36,4,32,0,0],[0,35,35,0,0],[10,54,56,1,1],[25,3,2,0,0],[45,24,7,0,0],[60,57,60,1,1],[0,22,57,0,0],[53,29,9,0,0],[57,47,4,0,0],[41,27,9,1,1],[13,11,1,0,0],[10,13,25,0,0],[38,48,19,1,1],[31,46,14,1,1],[61,16,31,1,1],[2,18,23,1,1],[34,54,31,0,0],[8,10,38,0,0],[26,59,9,0,0],[12,21,10,1,1],[45,21,46,0,0],[37,46,14,0,0],[57,20,40,1,1],[62,11,4,1,1],[8,6,28,0,0],[48,3,19,0,0],[4,9,24,0,0],[28,46,23,0,0],[44,33,50,1,1],[17,36,24,0,0],[48,54,23,1,1],[19,56,52,1,1],[21,38,41,1,1],[2,56,46,1,1],[58,52,8,0,0],[4,51,41,0,0],[32,28,34,1,1],[44,9,52,0,0],[29,8,7,0,0],[4,30,28,1,1],[3,18,25,0,0],[52,19,13,0,0],[8,56,16,0,0],[29,58,19,1,1],[1,32,51,1,1],[51,42,59,0,0],[43,35,57,0,0],[22,42,28,1,1],[58,20,53,0,0],[31,36,4,1,1],[31,46,45,1,1],[8,14,51,0,0],[38,31,51,0,0],[45,28,63,0,0],[4,60,36,1,1],[37,62,45,0,0],[18,9,14,1,1],[49,46,14,0,0],[29,31,50,1,1],[42,59,24,1,1],[11,10,24,1,1],[4,30,16,0,0],[29,33,19,1,1],[55,10,15,1,1],[1,29,2,1,1],[44,50,52,1,1],[44,14,19,0,0],[56,49,29,0,0],[55,20,39,1,1],[47,24,41,1,1],[6,20,55,1,1],[48,14,18,1,1],[12,0,49,0,0],[11,26,3,1,1],[47,24,35,0,0],[19,49,10,1,1],[29,7,41,0,0],[54,25,34,0,0],[12,23,50,1,1],[19,28,11,0,0],[19,6,55,1,1],[27,9,47,0,0],[28,61,22,0,0],[58,45,63,0,0],[28,23,8,0,0],[35,63,34,0,0],[63,28,41,1,1],[48,31,36,0,0],[60,6,50,0,0],[16,21,47,0,0],[48,20,3,0,0],[24,49,59,1,1],[57,53,34,0,0],[37,31,12,0,0],[28,0,4,0,0],[12,21,1,0,0],[17,40,5,1,1],[18,40,21,0,0],[0,37,45,0,0],[18,12,28,0,0],[4,55,60,1,1],[57,50,50,0,0],[34,59,22,0,0],[54,12,14,0,0],[51,36,29,1,1],[33,10,44,1,1],[56,4,28,0,0],[29,16,27,1,1],[44,6,23,0,0],[19,4,28,0,0],[58,57,46,1,1],[25,35,30,1,1],[2,24,23,0,0],[33,39,46,1,1],[21,8,46,0,0],[59,11,22,0,0],[9,29,35,1,1],[2,20,43,0,0],[5,28,42,0,0],[43,4,22,0,0],[36,15,22,0,1],[52,11,14,0,0],[20,5,33,1,1],[18,36,52,0,0],[29,38,41,1,1],[41,46,60,1,1],[4,14,5,0,0],[10,39,4,0,0],[11,21,4,1,1],[52,37,32,0,0],[29,61,30,0,0],[48,27,56,1,1],[2,49,52,1,1],[44,36,9,0,0],[48,40,7,0,0],[18,43,14,1,1],[10,44,33,1,1],[41,56,50,0,0],[63,45,6,1,0],[9,55,35,1,1],[37,44,20,0,0],[59,9,30,0,0],[33,50,48,0,0],[43,40,59,0,0],[58,48,21,1,1],[17,7,9,1,1],[55,63,7,1,1],[28,18,38,1,1],[50,13,23,0,0],[51,3,10,0,0],[52,61,49,1,1],[44,25,26,1,1],[54,14,26,0,0],[63,17,53,0,0],[18,6,17,1,1],[62,16,8,0,0],[57,29,44,1,1],[28,22,63,0,0],[43,56,28,1,1],[25,8,12,1,1],[19,44,47,0,0],[33,60,25,1,1],[18,18,36,0,0],[21,50,49,1,1],[30,16,63,1,1],[28,6,40,1,1],[48,0,26,0,0],[34,24,43,0,0],[54,25,51,1,1],[41,24,11,1,1],[62,25,18,1,1],[28,49,18,1,1],[28,6,41,0,0],[13,7,59,0,0],[58,62,42,1,1],[20,63,55,0,1],[52,54,54,1,1],[2,17,24,0,0],[50,0,62,0,0],[60,9,55,0,0],[31,35,5,0,0],[23,28,60,0,0],[3,21,55,1,1],[39,25,43,1,1],[16,8,24,0,0],[41,38,18,1,1],[20,36,43,0,0],[2,55,11,1,1],[8,8,5,0,0],[48,31,30,1,1],[58,42,60,0,0],[5,40,50,0,0],[23,20,51,1,1],[2,57,20,0,0],[19,31,22,1,1],[3,6,41,0,0],[39,40,2,0,0],[6,47,61,1,1],[39,46,22,0,0],[15,56,44,1,1],[8,17,21,0,0],[55,43,26,1,1],[23,29,7,0,0],[61,35,8,0,0],[2,33,16,0,0],[27,47,17,1,1],[8,63,43,1,1],[31,62,47,1,1],[55,31,34,1,1],[18,21,0,0,0],[22,5,54,0,0],[3,54,16,0,0],[11,40,53,1,1],[28,41,55,0,0],[3,33,4,1,1],[7,34,48,0,0],[31,15,60,0,0],[59,37,61,0,0],[16,5,38,0,0],[48,10,37,0,0],[60,7,62,0,0],[48,55,62,0,0],[12,46,48,1,1],[10,9,55,0,0],[58,63,34,0,0],[4,39,0,0,0],[62,20,58,1,1],[24,47,35,0,0],[49,48,61,1,1],[59,0,53,0,0],[4,30,27,1,1],[22,43,16,0,0],[56,3,17,1,1],[41,63,26,1,1],[60,35,49,0,0],[26,14,43,0,0],[46,59,12,1,1],[13,27,9,1,1],[49,22,58,1,1],[14,40,16,0,0],[45,51,22,0,0],[6,0,61,0,0],[55,51,59,0,0],[13,30,7,0,0],[39,31,14,0,0],[2,33,2,0,0],[51,32,57,0,0],[45,19,19,1,1],[8,48,24,0,0],[38,13,42,0,0],[62,36,35,0,0],[25,12,6,1,1],[12,50,9,0,0],[26,14,62,1,1],[50,5,11,0,0],[58,7,28,1,1],[37,63,55,1,1],[29,5,43,1,1],[52,15,46,0,0],[27,19,44,0,1],[21,62,15,0,0],[16,7,53,0,0],[15,55,50,1,1],[39,6,1,0,0],[44,34,53,0,0],[23,36,39,1,1],[9,35,20,0,0],[63,12,4,1,1],[60,39,9,0,0],[22,60,14,1,1],[20,23,61,1,1],[30,60,48,0,0],[55,58,28,1,1],[23,10,47,1,1],[53,29,34,0,0],[44,58,36,1,1],[43,54,29,0,0],[50,58,34,0,0],[44,1,45,0,0],[0,33,4,0,0],[34,50,2,1,1],[4,43,44,0,0],[41,43,13,1,1],[52,2,57,1,1],[22,50,26,1,1],[19,50,45,1,1],[44,0,27,0,0],[53,29,9,0,0],[59,12,35,0,0],[52,26,0,0,0],[42,30,29,1,1],[61,22,14,1,1],[47,30,56,1,0],[20,9,0,0,0],[63,42,53,1,1],[0,43,28,0,0],[30,13,49,0,0]],{"frame":[7,38,16,37,8,35],"count":433,"answer":[7,8,16,35,37,38],"attempts":[{"misses":6,"accepted":true}]}]
+const speed=paired.map(t=>({...t,name:t.name+' paired',steps:[{queries:t.requests.map(x=>x.slice(1))}]}))
+const other=[...speed,
+ {name:'Walk',n:6,frame:walk.frame,steps:[{queries:more[0]}]},
+ {name:'Third',n:6,frame:more[2].frame,steps:[{queries:more[1]}]}
+]
+const allRecords=traces.concat(other)
+const by=id=>document.getElementById(id)
+let tab=0,r=r8,si=0,qi=0,changes=preset.slice(),wi=3,rank=64
+function pick(label,id,opts,value){
+ return `<label>${label} <select id="${id}">${opts.map(([a,b])=>`<option value="${a}" ${a===value?'selected':''}>${b}</option>`).join('')}</select></label>`
+}
+const btn=(id,name)=>`<button id="${id}">${name}</button>`
+const runner=(title,n,j)=>btn('prev','Back')+`<label>${title} <input type="range" min="1" max="${n}" value="${j+1}" id="slider"></label>`+btn('next','Next')
+const costs=r=>{
+ const m=sum(r.steps.map(st=>st.queries.length)),f=sum(r.steps.map(st=>st.queries.filter(q=>q[3]!==q[4]).length))
+ return [m,f,m*turns(r.n)]
+}
+by('ledger').innerHTML='<tr><th>Trace</th><th>Cell sizes</th><th>Calls</th><th>Flips</th><th>Turns¹</th><th>Recovered frame</th></tr>'+traces.concat(speed).map(q=>'<tr>'+[q.name,q.history?q.history.map(c=>c.e.length).filter((s,i,A)=>!i||s!==A[i-1]).join(' → '):q.steps.map(a=>a.basis.length).join(' → '),...costs(q),q.answer.join(', ')].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'<tr><td colspan="6">¹ Signal, capture and inverse turns for data calls. Setup, routing, controller and arithmetic are separate.</td></tr>'
+by('nav').innerHTML=labels.map((k,i)=>`<button id="tab${i}" onclick="show(${i})"><span>0${i+1}</span>${k}</button>`).join('')
+function show(i=tab){
+ tab=i
+ for(let k=0;k<5;k++)by('tab'+k).setAttribute('aria-pressed',tab===k)
+ by('heading').textContent=title[i]
+ by('sub').textContent=sub[i]
+ by('explain').textContent=note[i]
+ by('flips').hidden=i!==2
+ by('fig').scrollLeft=0
+ const st=r.steps[si]
+ let p=''
+ if(i===1&&other.includes(r)){ r=r6;si=qi=0 }
+ if(i<2)p+=pick('Trace','trace',(i===0?allRecords:traces).map(q=>[q.name,q.name.replace('noisy',' · noisy')]),r.name)+(other.includes(r)?'':pick('Split','split',r.steps.map((q,k)=>[k,(k+1)+' of '+r.steps.length]),si))
+ if(!i)p+=runner('Read',st.queries.length,qi)
+ if(i===0)p+=btn('corrupted','Next flip')
+ if(i===2)p+=btn('clean','Clean')+btn('sample','Recorded flips')+btn('tie','Four-flip tie')+btn('wrong','Five-flip mistake')+'<small>Or toggle a paid position below</small>'
+ if(i===3)p+=runner('Round',walk.events.length,wi)+btn('fault','Next flip')
+ if(i===4)p+=`<label>Rank <input type="range" id="size" min="4" max="256" value="${rank}"></label>`+[6,8,16,64,256].map(n=>btn('at'+n,n)).join('')
+ by('controls').innerHTML=p
+ if(i<2){
+  by('trace').onchange=e=>{r=allRecords.find(r=>r.name===e.target.value);si=qi=0;show()}
+  if(by('split'))by('split').onchange=e=>{si=+e.target.value;qi=0;show()}
+ }
+ if(i===0||i===3){
+   const slide=by('slider')
+   slide.oninput=()=>{ if(i===0)qi=slide.value-1;else wi=slide.value-1;render() }
+   by('prev').onclick=()=>{slide.stepDown();slide.oninput()}
+   by('next').onclick=()=>{slide.stepUp();slide.oninput()}
+   if(i===0){
+      const q=st.queries
+      by('corrupted').disabled=q.every(t=>t[3]===t[4])
+      by('corrupted').onclick=()=>{
+        let j=q.findIndex((t,j)=>j>qi&&t[3]!==t[4])
+        if(j<0)j=q.findIndex(t=>t[3]!==t[4])
+        slide.value=j+1;slide.oninput()
+      }
+   }
+   if(i===3)by('fault').onclick=()=>{
+     const j=walk.events.findIndex((e,j)=>j>wi&&e.flips)
+     slide.value=(j<0?0:j)+1;slide.oninput()
+   }
+ }
+ if(i===2){
+   for(const [id,v] of [['clean',[]],['sample',preset],['tie',witness.slice(0,4)],['wrong',witness.slice(0,5)]])by(id).onclick=()=>{changes=v.slice();render()}
+   by('flips').innerHTML=range(21).map(i=>btn('flip'+i,i+1)).join('')
+   for(let j=0;j<21;j++)by('flip'+j).onclick=()=>{changes=changes.includes(j)?changes.filter(a=>a!==j):changes.concat(j);render()}
+ }
+ if(i===4){
+   by('size').oninput=e=>{rank=+e.target.value;render()}
+   for(let n of [6,8,16,64,256])by('at'+n).onclick=()=>{rank=n;by('size').value=rank;render()}
+ }
+ render()
+}
+function render(){
+ let msg,svg,extra
+ const st=r.steps[si]
+ if(tab===0||tab===3){
+    const el=by('slider')
+    by('prev').disabled=el.value===el.min
+    by('next').disabled=el.value===el.max
+ }
+ if(tab===0){
+   const q=contact(r,st.queries[qi])
+   svg=drawQuery(q)
+   msg=`Read ${qi+1} of ${st.queries.length}  ·  C(${q.X}, ${q.Y}, ${q.Z}) = ${q.answer}  ·  received ${q.wire}  ·  ${turns(r.n)} turns${q.answer!==q.wire?'  ·  channel flip':''}`
+   extra=`The capture uses ${q.pulses.join(' then ')} and its inverse sequence. Each signal takes ${6*q.n} turns including undo, plus ${2*q.n*q.pulses.length} capture turns across ${q.n} residents. Full run with ${costs(r)[0]} calls and ${costs(r)[2]} turns. Setup and orchestration cost extra.`
+ }
+ if(tab===0&&r.history){
+   let j=qi
+   for(const c of r.history){
+     if(j<c.bits.length) {
+       extra+=' Current column y = '+c.y+'. Side dimensions '+c.A.length+' and '+c.B.length+'. After all '+c.bits.length+' reads it splits into '+c.u+' and '+c.v+' and gives dimensions '+c.left+' and '+c.right+'.'
+       break
+     }
+     j-=c.bits.length
+   }
+ }
+ if(tab===0&&r.name==='Walk')extra+=` Round ${Math.floor(qi/45)+1}, position ${qi%45+1} of 45. The Rollback view tracks the resulting state.`
+ if(tab===0&&r.name==='Third')extra+=` Third frame trial with 49 acquisition and 384 validation calls. This call is for ${qi<49?'acquisition':'validation'}. Six validation discrepancies met the acceptance threshold of 48.`
+ if(tab===1){
+   svg=drawSplit(st)
+   msg=`${r.name}  ·  ${st.queries.length} reads here  ·  ${costs(r)[0]} over all splits  ·  final frame {${r.answer.join(', ')}}`
+   extra=`The chosen cell has dimension ${st.basis.length}. Its ${st.complement.length} free directions need only ${choose2(st.complement.length)} clean scalar values. ${r.noise?'This coded run pays for additional noisy readings.':'The clean run asks each needed scalar once.'} Select a later split to inspect a child when one exists.`
+ }
+ if(tab===2){
+   const b=rowBoard(1,changes)
+   svg=drawNoise(b)
+   msg=`${changes.length} flips  ·  nearest distance ${b.best}  ·  ${b.count} nearest  ·  ${b.best>3?'refuse':word(b.A)===word(b.at)?'correct':'incorrect'}`
+   extra='Static input from U6noisy at the first split. Only the recorded three flips belong to that trial. The other changes are exploratory. This small display checks all 64 possible messages as a separate control on the polynomial decoder.'
+   for(let i=0;i<21;i++)by('flip'+i).setAttribute('aria-pressed',changes.includes(i))
+ }
+ if(tab===3){
+   const e=walk.events[wi]
+   svg=plotWalk(walk,wi)
+   msg=`U6  ·  round ${e.step}  ·  ${e.action}  ·  ${e.step*45} calls so far  ·  ${walk.queries} in total`
+   extra=`${e.action==='pop'&&!e.failed?'An impossible state causes this rollback despite zero mismatches.':e.failed?'The random check found a mismatch.':e.flips?'The flipped data bit enters the prefix. A later check can still reject it.':'No failed comparison in this step.'} Final frame {${walk.answer.join(', ')}}. This schedule and the independent block code are separate methods.`
+ }
+ if(tab===4){
+   svg=drawCost(rank)
+   const f=series.H[rank],p=series.P[rank]
+   msg=`Rank ${rank}  ·  expected saving ${(p-f).toFixed(2)} calls (${(100*(1-f/p)).toFixed(1)}%)  ·  ${(f/series.info[rank]).toFixed(2)} × entropy`
+   extra='All curves assume the public calibration is available. A reusable product has only frame degrees of freedom. The larger ambient family permits defects that break reuse. The paired algorithm recovers two complementary directions from one column. All expectations use a uniform nontrivial selector at each split.'
+ }
+ by('fig').innerHTML=svg; by('readout').textContent=msg; by('extra').textContent=extra
+}
+show(0)</script></body></html>
