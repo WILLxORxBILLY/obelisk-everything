@@ -40,7 +40,7 @@ $$
  s_1(X)s_2(X)\le a\sqrt{1-a^2}\,d,\qquad
  s_1(Y)s_2(Y)\le a\,d\sqrt{1-d^2}.
 $$
-Removing the top singular term of each leaves a rank-at-most-two approximant to $C$ with error at most $s_2(X)+s_2(Y)$. Therefore
+Summing the top singular term of each gives a rank-at-most-two approximant to $C$ with error at most $s_2(X)+s_2(Y)$. Therefore
 $$
  c^2\le ad\left(\sqrt{1-a^2}+\sqrt{1-d^2}\right)
        \le 2c^2\sqrt{1-c^2}<c^2.

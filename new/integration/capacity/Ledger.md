@@ -167,3 +167,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## One carrier for the whole service
 
 [Report 17](../report-17/README.md) · [Offline atlas](../report-17/index.html). The [clock](../report-17/01-clock.md) excludes 1,044. [PairFold](../report-17/02-correlated.md) costs 27,558–27,560 classically and 27,556–27,560 quantumly. The [joint criterion](../report-17/03-composition.md) prices reference preservation and rejection. The [grounded receipt with anonymous aperture](../report-17/06-joint.md) saves exactly one payload per pair of names if a single cut can go unreadable. [Program and sector tests](../report-17/05-sectors.md) distinguish coherent transfer from recovering names.
+
+## Borrowed exterior memory
+
+[Report 18](../report-18/README.md) · [Offline atlas](../report-18/index.html). A [two-way suffix test](../report-18/02-borrow.md) decides when a later reply can replace a receipt. [Repeated sign](../report-18/03-price.md) with two historical commands, payload three and error 1/3 costs 27 classical points or 23 quantum dimensions for one later call. [Best matched return](../report-18/05-eight.md) raises the quantum price to 24. [Anonymous calibration](../report-18/01-binding.md) certifies profiles. [Writable roots](../report-18/06-root.md) certify parity and one of two frames in exactly $n^2$ adaptive scalar calls.
