@@ -3345,6 +3345,8 @@ complete windows covered K up to 7):
   passed in 5 runs out of 5 at every prime, for each of 26, 30, 33 and 34.
 - So the small counts for 26 (4 of 240 at K = 10) are real: at short lengths few small short lists
   are locally solvable at all.
+- Stopped unfinished at the end of this pass: 26 at K = 14 (20 of 34 short lists searched), 30 at K = 10,
+  33 at K = 11 (60 of 87), 34 at K = 10. 23 and 24 were not run yet. `b16_hunt_queue.sh m K_from K_to` resumes.
 - The heuristic count of partners, X^(m − 21), grows slowly for the open lengths (exponent 2 to 13,
   against 19 and 26 for 40 and 47). This is consistent with their needing larger short lists than
   this hunt reached. It is a reading, not a proof.
