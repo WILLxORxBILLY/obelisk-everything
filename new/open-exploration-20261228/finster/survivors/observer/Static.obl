@@ -1,0 +1,82 @@
+model Static {
+ port [a,b,c,d]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+x0 = other(a,a)
+x1 = other(other(a,a),a)
+x2 = other(other(a,a),b)
+x3 = other(other(other(a,a),a),b)
+x4 = other(other(a,a),c)
+x5 = other(other(other(a,a),a),c)
+x6 = other(other(other(a,a),b),c)
+x7 = other(other(other(other(a,a),a),b),c)
+x8 = other(other(a,a),d)
+x9 = other(other(other(a,a),a),d)
+x10 = other(other(other(a,a),b),d)
+x11 = other(other(other(other(a,a),a),b),d)
+x12 = other(other(other(a,a),c),d)
+x13 = other(other(other(other(a,a),a),c),d)
+x14 = other(other(other(other(a,a),b),c),d)
+x15 = other(other(other(other(other(a,a),a),b),c),d)
+case second = [x13,x8,x2,x5,x11,x12,x9,x14,x1,x10,x3,x7,x4,x15,x6]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read test0 = compare(x13,second)
+read target0 = [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read err0 = other(test0,target0)
+prove force(zero,0,err0,0)
+read test1 = compare(x8,second)
+read target1 = [1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1]
+read err1 = other(test1,target1)
+prove force(zero,0,err1,0)
+read test2 = compare(x2,second)
+read target2 = [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
+read err2 = other(test2,target2)
+prove force(zero,0,err2,0)
+read test3 = compare(x5,second)
+read target3 = [1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1]
+read err3 = other(test3,target3)
+prove force(zero,0,err3,0)
+read test4 = compare(x11,second)
+read target4 = [0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0]
+read err4 = other(test4,target4)
+prove force(zero,0,err4,0)
+read test5 = compare(x12,second)
+read target5 = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1]
+read err5 = other(test5,target5)
+prove force(zero,0,err5,0)
+read test6 = compare(x9,second)
+read target6 = [1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0]
+read err6 = other(test6,target6)
+prove force(zero,0,err6,0)
+read test7 = compare(x14,second)
+read target7 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1]
+read err7 = other(test7,target7)
+prove force(zero,0,err7,0)
+read test8 = compare(x1,second)
+read target8 = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1]
+read err8 = other(test8,target8)
+prove force(zero,0,err8,0)
+read test9 = compare(x10,second)
+read target9 = [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1]
+read err9 = other(test9,target9)
+prove force(zero,0,err9,0)
+read test10 = compare(x3,second)
+read target10 = [1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1]
+read err10 = other(test10,target10)
+prove force(zero,0,err10,0)
+read test11 = compare(x7,second)
+read target11 = [0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1]
+read err11 = other(test11,target11)
+prove force(zero,0,err11,0)
+read test12 = compare(x4,second)
+read target12 = [1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0]
+read err12 = other(test12,target12)
+prove force(zero,0,err12,0)
+read test13 = compare(x15,second)
+read target13 = [1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read err13 = other(test13,target13)
+prove force(zero,0,err13,0)
+read test14 = compare(x6,second)
+read target14 = [0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]
+read err14 = other(test14,target14)
+prove force(zero,0,err14,0)
