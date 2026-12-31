@@ -1,0 +1,4 @@
+# Turns PLACES.md (cf76ee4b) into the next one: perl -0pi fix_places.pl PLACES.md
+s{The program shows it for up to 10 items\. In general, by hand: what is made}{The program shows it for up to 10 items, and Lean for any number (`no_plane` in `UNFOLD.md`). What is made};
+s{It falls about with the third power of the time\. Growing space has much time: each place needs one new one in about 10⁶⁰ ticks\. By hand, if the fall goes on like that, a birth of about 10⁴³ ticks would hide it from all that we know\. That is about a second\.}{Growing space has much time: each place needs one new one in about 10⁶⁰ ticks. (I first wrote that it falls with the third power, and what that would ask of nature. `UNFOLD.md` has births that go with the growth of space. There it falls with the second power of the rate, as the law itself does, if the place opens gently.)};
+s{(\*\*So the question to force is: what lets places unfold one after another\?\*\*)}{$1 (`UNFOLD.md`: room.)};

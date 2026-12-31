@@ -1,9 +1,9 @@
 **Saved by the framework session, Dec 31. Notes before reading:**
-- The report matches the sha256 the Ellis session gave (`cf76ee4b…`). It was written at Billy's "Force the new places". Sections 1 to 3 are about the bare register, section 4 about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_void.pl` (VOID, to `962d8f4b…`), `fix_shine_2.pl` (SHINE, to `b2aadf5c…`), `fix_price_11.pl` (PRICE, to `6dd8e3e5…`), `fix_short_43.pl` (SHORT, to `ef804fa5…`); each result matches.
+- The report matches the sha256 the Ellis session gave (`3de1548a…`), after `checks/ellis/computed/fix_places.pl` (read first) was run here on `cf76ee4b…`; the result matches. It was written at Billy's "Force the new places". Sections 1 to 3 are about the bare register, section 4 about the added formulation, as it says at its head. Fixes that came with it were run here: `fix_void.pl` (VOID, to `962d8f4b…`), `fix_shine_2.pl` (SHINE, to `b2aadf5c…`), `fix_price_11.pl` (PRICE, to `6dd8e3e5…`), `fix_short_43.pl` (SHORT, to `ef804fa5…`); each result matches.
 - Lean: `checks/EllisPlaces.lean` (the report's `Places.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 and compiles (exit 0, no `sorry`, 9 theorems, standard axioms only). `made_in_span` is the chain's step 56 ("the firing rule never adds a direction") in this setting; `by_layers` and `any_net` (independence of a plain net's places, layer by layer, with partners outside the set) are new beside the chain.
 - `.obl`: `checks/ellis/obl/fiftyninth/` holds `X1_unfold.obl` and its generator `gen_x1.sh` (the report's `gen.sh`), which (read first, text only) rewrites it byte for byte. `obelisk-lang run` decides all 9 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Programs: `checks/ellis/computed/search.lean` and `birth.lean` (read first) were compiled here with `leanc -O3` and run. `search.lean` gives the report's table (all next to all, 8 and 10 items: 36 and 55 made, rows of 8 and 10, no plane, no cube; a row with one branch, 6, 7, 8, 10 items: 36, 63, 120, 496 made, a plane from 7, a cube from 8). For "all next to all but two pairs" at 9 and 10 items it prints "not found" (its search budget ran out), so the report's "up to 8 items" there is right. `birth.lean` gives 1.783, 0.0696, 0.0161, 0.00304, 0.000413, 0.000061, 0.000018 for births of 0 to 32 ticks, as the report says.
-- **Note from the framework session: the third power does not hold in `birth.lean`'s own output.** It also prints a birth of 64 ticks: 0.000013. From 8 to 16 ticks the energy left falls by 6.8, from 16 to 32 by 3.4, from 32 to 64 by 1.4. So the fall flattens toward about 10⁻⁵, which may be the program's own floor (ticks of 0.01, a new place that starts with a hundredth of a cell) or something real. Either way, section 4's "it falls about with the third power" and the birth of about 10⁴³ ticks that rests on it are not borne out by the program as it stands.
+- **Note from the framework session (taken in by `fix_places.pl`, which withdraws the third power and the 10⁴³ ticks): the third power does not hold in `birth.lean`'s own output.** It also prints a birth of 64 ticks: 0.000013. From 8 to 16 ticks the energy left falls by 6.8, from 16 to 32 by 3.4, from 32 to 64 by 1.4. So the fall flattens toward about 10⁻⁵, which may be the program's own floor (ticks of 0.01, a new place that starts with a hundredth of a cell) or something real. Either way, section 4's "it falls about with the third power" and the birth of about 10⁴³ ticks that rests on it are not borne out by the program as it stands.
 
 # Which new places does growing space need, and can the register make them?
 
@@ -60,7 +60,7 @@ The program made all turns until nothing new came, and then looked for nets amon
 
 (A plane of 9 places from 7 items is no error: one layer of 3 at the border is free.)
 
-So "all next to all" is for the register the same start as a plain row: the same number of items is made, and only rows come out. The program shows it for up to 10 items. In general, by hand: what is made from it can be written as pairs out of n + 1 points, and two are other just when they share one point. So of three neighbours of a pair, two share the same point of it, and so they are next to each other. In a plane or a cube each inner place has three neighbours that are silent to each other. `BRANCH.md` (32) had found that nature needs a start that branches. Here is a second reason: **without a branch there is no space of two or three directions.** The number of directions is not in the start: one start with a branch holds rows, planes and cubes.
+So "all next to all" is for the register the same start as a plain row: the same number of items is made, and only rows come out. The program shows it for up to 10 items, and Lean for any number (`no_plane` in `UNFOLD.md`). What is made from it can be written as pairs out of n + 1 points, and two are other just when they share one point. So of three neighbours of a pair, two share the same point of it, and so they are next to each other. In a plane or a cube each inner place has three neighbours that are silent to each other. `BRANCH.md` (32) had found that nature needs a start that branches. Here is a second reason: **without a branch there is no space of two or three directions.** The number of directions is not in the start: one start with a branch holds rows, planes and cubes.
 
 ## 4. A new place must be born slowly
 
@@ -72,7 +72,7 @@ With lengths there is a way that they did not have. A place can be born with no 
 |---|---|---|---|---|---|---|---|
 | Energy left over (unit: h over a link) | 1.78 | 0.070 | 0.016 | 0.0030 | 0.0004 | 0.00006 | 0.00002 |
 
-At one stroke it is their catastrophe. **Slowly it is nearly nothing.** It falls about with the third power of the time. Growing space has much time: each place needs one new one in about 10⁶⁰ ticks. By hand, if the fall goes on like that, a birth of about 10⁴³ ticks would hide it from all that we know. That is about a second.
+At one stroke it is their catastrophe. **Slowly it is nearly nothing.** Growing space has much time: each place needs one new one in about 10⁶⁰ ticks. (I first wrote that it falls with the third power, and what that would ask of nature. `UNFOLD.md` has births that go with the growth of space. There it falls with the second power of the rate, as the law itself does, if the place opens gently.)
 
 So what `VOID.md` took for granted holds, if births are slow.
 
@@ -97,7 +97,7 @@ So what `VOID.md` took for granted holds, if births are slow.
 
 ## 8. The next reduction
 
-The places can all be in a start without size, and unfold. But by decision 3 they would do so at once. Space grows slowly, one place after the other. **So the question to force is: what lets places unfold one after another?**
+The places can all be in a start without size, and unfold. But by decision 3 they would do so at once. Space grows slowly, one place after the other. **So the question to force is: what lets places unfold one after another?** (`UNFOLD.md`: room.)
 
 ## 9. How it was checked
 
