@@ -1,3 +1,23 @@
+# Reports 30–32 · Acquisition, certification and realization
+
+[Replay ZIP](obelisk-receipt-f437e4ae.zip) · [Offline log](offline-f437e4ae.log) · [Independent symbolic auditor](audit-f437e4ae.py) · [Audit receipt](audit-f437e4ae.log) · [SHA-256](SHA256SUMS) · [Explorer](../receipt/index.html) · [Five plates](../receipt/evidence/plates.pdf)
+
+[First proof and execution](https://github.com/WILLxORxBILLY/obelisk-everything/commit/6a28edef115d0cfd6474dd0cc92bf9ffe4770d93) · [Frozen source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/f437e4ae9db1f35cbda4184d8820778494f8a548) · [Atlas](../receipt/ATLAS.md) · [Inputs by exact commit](../receipt/pins.tsv) · [Tools and scope](../CHECKS.md)
+
+```bash
+set -eo pipefail
+echo "6985732add10b1ac56cb8d5af7d8f5464747d413060ee44c780b3137ccffe02d  obelisk-receipt-f437e4ae.zip" | sha256sum -c -
+unzip -q obelisk-receipt-f437e4ae.zip
+(cd obelisk-receipt && bash REPLAY.sh && sha256sum --check --quiet MANIFEST.sha256)
+python3 -B audit-f437e4ae.py obelisk-receipt
+```
+
+The full ZIP stands alone for the reported work. The last line runs a second, separate release audit from this directory against the frozen archive with only the Python standard library. The archive has 2,035 manifest entries. A fresh extraction and frozen Cargo rebuild with an empty cache, the pinned sources and replacement core reproduced the results without a Git checkout. It ran 78 Lean dependency reports, the original positive checker, 191 individual native reversals, all four integrated graphs and the browser tests. The regenerated receipt directory matched the archived files byte for byte. All code for the primary replay is inside the ZIP. Supply the tools listed in the README at its root.
+
+**Additional all-input verification.** The independent auditor constructs the nonsingular population by excluding every possible radical vector. It follows both serialized controllers, testing even impossible successors, the exact delivered intersections and all packed positive trajectories in the explorer. Separately it reads the browser's actual instruction streams. It enumerates every allowed local input of each literal word, rechecks peak three and reversal, and composes those identities as multilinear Boolean polynomials in the actor, target and incoming status. Polynomial coefficients are entire truth tables on the promised laws. Union of variable masks implements multiplication of monomials. Intersection of coefficient masks multiplies truth values. At each forward product the destination must be zero. At each inverse it must still equal the product. This proves the final symbolic identity on **14,336** rank-four and **113,770,496** rank-six inputs, including the retained code, actor and every work slot. Replacing the status addition with a flip, with the turn count adjusted, fails the final identity at both ranks. This is a deterministic exact computation over the frozen streams, separate from the Lean proofs and native sample runs.
+
+The coverage is for the stated models. The physical connection needs prepared mixed profiles, switching, feedback, a controller and authenticated output. The common law service runs after acquisition. Its three-value bound excludes the sensing buses. The complete standard junction programs wire through a selected branch. The fixed rank-six positive-bank optimum is open.
+
 # Reports 27–29 · One junction through native execution
 
 [Download the checked ZIP](obelisk-junction-1edffc4a.zip) · [Clean replay](offline-1edffc4a.log) · [Checksums](SHA256SUMS) · [Proof and program guide](../junction/ATLAS.md) · [Explorer](../junction/index.html) · [Static plates](../junction/evidence/plates.pdf)
