@@ -1,0 +1,27 @@
+# Regenerated from Pauli products by audit.py. Dense ordinal encodings.
+# m=0 is a pool. Positive m are deliberately relaxed records.
+model Audit { case 12 }
+read p0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p2 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read p3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p5 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read p6 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read p7 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read p8 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read jj = [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+read score = [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+read over = [0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]
+read overfree = [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1]
+read cross = [5, 4, 3, 2, 1, 0, 5, 4, 3, 2, 1, 0]
+read passMenu = [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+read positive = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+refute covers([p0, p1, p2, p3, p4, p5, p6, p7, p8, passMenu], score)
+refute covers([p0, p1, p2, p3, p4, p5, p6, p7, p8, passMenu], overfree)
+refute covers([p0, p1, p2, p3, p4, p5, p6, p7, p8, passMenu], jj)
+prove covers([p0, p1, p2, p3, p4, p5, p6, p7, p8, jj], score)
+prove covers([cross], score)
+prove force(positive,1,over,0)
+prove force(positive,1,overfree,0)
+refute covers([passMenu],positive)
