@@ -166,6 +166,33 @@ FreeCompare.swap02 ::
 FreeCompare.swap_zero :: 
 FreeCompare.wire21 :: 
 FusionTie.tie_lets_and_survive :: 
+HallDef.cnt_add :: 
+HallDef.cnt_congr :: ∀ (i : Nat), i < k → p i = q i
+HallDef.cnt_erase :: x < k ;; p x = true
+HallDef.cnt_exists :: 1 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.cnt_false :: 
+HallDef.cnt_ie :: 
+HallDef.cnt_le :: 
+HallDef.cnt_le_one :: ObeliskChain.HallDef.cnt p k ≤ 1 ;; a < k ;; b < k ;; p a = true ;; p b = true
+HallDef.cnt_mono :: ∀ (i : Nat), i < k → p i = true → q i = true
+HallDef.cnt_pos :: x < k ;; p x = true
+HallDef.cnt_single :: j < k
+HallDef.cnt_split :: 
+HallDef.cnt_true :: 
+HallDef.cnt_two :: 2 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.deficit_attained :: ∀ (i j : Nat), G i j = G j i ;; ∀ (S : Nat → Bool),   ObeliskChain.HallDef.Indep G n S →     ObeliskChain.HallDef.cnt S n ≤ ObeliskChain.HallDef.cnt (ObeliskChain.HallDef.nb G n S) n + k
+HallDef.deficit_exists :: 
+HallDef.deficit_upper :: ObeliskChain.HallDef.PMatch G n n mt f
+HallDef.edges_del :: y < m ;; adj x y = true ;; x < n
+HallDef.first_ok :: 1 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.hall :: ObeliskChain.HallDef.edges adj m n ≤ e ;; ObeliskChain.HallDef.Hall adj n m
+HallDef.hall_base :: ObeliskChain.HallDef.Hall adj n m ;; ∀ (x : Nat), x < n → ObeliskChain.HallDef.cnt (adj x) m ≤ 1
+HallDef.hall_def :: ∀ (A : Nat → Bool), ObeliskChain.HallDef.cnt A n ≤ ObeliskChain.HallDef.cnt (ObeliskChain.HallDef.nb adj n A) m + k
+HallDef.hall_keep :: x < n ;; y1 ≠ y2 ;; ObeliskChain.HallDef.Hall adj n m
+HallDef.inj_cnt :: ∀ (i : Nat), i < n → S i = true → g i < N ∧ T (g i) = true ;; ∀ (i j : Nat), i < n → j < n → S i = true → S j = true → g i = g j → i = j
+HallDef.nb_iff :: 
+HallDef.neighborhood_deficit :: ∀ (i j : Nat), G i j = G j i
+HallDef.row_le_edges :: x < n
 Inevitability.allL_nodup :: 
 Inevitability.count_all :: 
 Inevitability.count_classes :: 
