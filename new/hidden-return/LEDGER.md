@@ -96,3 +96,13 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 [Prediction and completion](13/DECISION.md) reduce finite realization to a one-endpoint singular Gram on a balanced block. At a fixed bound the test terminates, including when the cheaper endpoint may change by orbit. The rank-one case has a sharp common period of twelve. A separate theorem characterizes finite-dimensional lag profiles on a graph by a determined endpoint in each cyclic component. Report 11's five-step examples force unbounded ranks under both choices.
 
 [The full equality region](13/PAIRS.md) extends Report 12 to arbitrary values of either or both extra readings. Accounting for the slack consumed by adjacent defects yields the exact repeat interval. The sharp minimum wait order doubles at positive adjacency for odd denominators. [The service experiments](13/SERVICE.md) distinguish two-answer observations from hidden contact, same-point return and authentication. They derive the signed conditional loss matrix under an explicit law. The original unrestricted rational cutoff remains open.
+
+## Report 14 · When does a return count?
+
+[Report and replay](14/README.md) · [Evidence](14/LEDGER.md) · [Animated atlas](14/atlas/index.html) · [Five plates](14/atlas/Atlas-14.pdf)
+
+[Joint shift equations](14/MODES.md) give a computable cutoff when the forced components cannot cancel their cross spectra. Two radius-one supports branch on both endpoints but force a six-date clock and an impossibility respectively. The frequency relaxation has an exact converse. A surviving relaxation is inconclusive about binary paths.
+
+[Equality in the orbit inequality](14/WINDOWS.md) admits a separate replacement proof with eleven recipes, C rank at most two and sharp common period twelve. Ordered windows approach this hull at a sharp square-root rate. One strictly noisy rational point has minimum order four while some witnesses have arbitrarily large endpoint ranks. The unrestricted minimum-rank cutoff remains open.
+
+[Active differences](14/RETURN.md) separate private restoration, uninterrupted fidelity and ordered replay. Exact observer minima depend on which of these outputs is required and on injectivity of updates. A polarized signed loss formula quantifies the conditional order information discarded by site counts.
