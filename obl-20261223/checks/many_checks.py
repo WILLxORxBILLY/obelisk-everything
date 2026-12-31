@@ -3,7 +3,8 @@
 # by one axis is balanced on the other four (the ball's edge); forgetting along one axis drops the other leans; the state of
 # ball_full fills random points and points on the edge (the axes themselves are checked on the first line); pushes and turns
 # keep the form (step 15); forced on a unit combination closes the gap, and the even mix is balanced (step 16); the doubled
-# axes commute, leans multiply, and the gap is the pair's whole less its leans on them (step 16's copy). Own code.
+# axes commute, leans multiply, and the gap is the pair's whole less its leans on them (step 16's copy); a record's lean
+# squared, told and hidden add up to one (step 18). Own code.
 import itertools, random
 random.seed(31)
 C3=list(itertools.product((0,1),repeat=3))
@@ -123,3 +124,28 @@ lx,lz=sum(f0[k]*X(f0)[k] for k in f0),sum(f0[k]*Z(f0)[k] for k in f0)
 gap=1*1-lx*lx-lz*lz
 print('the table (1, 0): gap zero, while the pair\'s whole less its lean on X⊗X is', w-dlean(X), '(half the pairs differ on X), on Z⊗Z', w-dlean(Z), ':',
       gap==0 and w-dlean(X)==1 and w-dlean(Z)==0)
+# Step 18 for many questions (record_law): split a random mix on three wires into random branches; with the five axes, the
+# lean squared, what the record tells and what stays hidden add up to one, each of the last two at least zero. A record that
+# forces every lean (each branch one table on the edge of the ball) hides nothing; a record whose branches lean alike tells
+# nothing.
+def parts(branches):
+    t=sum(stats(b)[0] for b in branches); d=[Fr(sum(stats(b)[1][i] for b in branches),t) for i in range(5)]
+    told=hid=Fr(0)
+    for b in branches:
+        tv,lv=stats(b); w=Fr(tv,t); l=[Fr(x,tv) for x in lv]
+        told+=w*sum((l[i]-d[i])**2 for i in range(5)); hid+=w*(1-sum(x*x for x in l))
+    return sum(x*x for x in d),told,hid
+ok18=True
+for _ in range(100):
+    mix=[{x:random.randint(-3,3) for x in C3} for _ in range(random.randint(2,6))]
+    mix=[f for f in mix if any(f.values())]
+    if len(mix)<2: continue
+    k=random.randint(1,len(mix)); br=[mix[i::k] for i in range(k)]; br=[b for b in br if b]
+    d2,told,hid=parts(br); ok18&=d2+told+hid==1 and told>=0 and hid>=0
+edgeT=[]
+for c in range(5):
+    f0=basis[c]; f={x:f0[x]+ax[c](f0)[x] for x in C3}
+    if any(f.values()): edgeT.append([f])
+d2,told,hid=parts(edgeT); ok18&=hid==0 and d2+told==1
+same=[[basis[0],basis[1]],[basis[0],basis[1]]]; d2,told,hid=parts(same); ok18&=told==0 and d2+hid==1
+print('step 18: 100 random records: lean squared + told + hidden = 1, told and hidden at least zero; a forcing record hides nothing, a record of alike branches tells nothing:',ok18)

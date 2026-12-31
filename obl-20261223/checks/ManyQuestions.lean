@@ -1,4 +1,4 @@
-/- Agent-written, 2026-12-31. Steps 13 to 17 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
+/- Agent-written, 2026-12-31. Steps 13 to 18 for many questions at once, and the ball is full (DERIVATION steps 13 to 18; "Not done here").
 Steps 13 to 18 are proved for one pair (the questions X and Z): a state of one pair has a whole t and leans x, z, and no direction gets a negative
 weight exactly when x² + z² ≤ t² (the cone); a state forced on Z is balanced on X (right angles); dropping the lean on X
 raises the gap t² - x² - z² by x² (forgetting). Here the same for any number of questions every two other, on any cases,
@@ -34,9 +34,13 @@ plain table, and two questions are other when they anticommute.
   (whole_copy). So the gap is the whole of the two copies less their leans on the doubled questions (copy_gap). For one
   question c this is step 16's count, twice the pairs that differ on c (algebra, not written here); with two or more it is
   not a count of pairs that differ (one wire, table (1, 0): gap zero, yet it differs from its copy on X in half the pairs).
+- step 18, the record: a record splits a state into branches, one mix per value. With weights w v = t v / t, leans d = l / t
+  before looking and ℓ v = l v / t v in each branch, the lean squared |d|², what the record tells (the spread Σ w v |ℓ v - d|²)
+  and what stays hidden (Σ w v (1 - |ℓ v|²), each branch's gap over its whole squared) add up to one, the last two at least
+  zero (record_law, over an ordered field). So every record lies in |d|² ≤ |d|² + hidden ≤ 1: step 18's cone and cylinder.
 Not shown: that a single table lies on the ball's surface (false for some sets: X and Z of one wire of three); step 16's
-count of arrangements, wear over many steps, step 15's distance lines, and step 18, for many questions. many_checks.py also
-checks pushes, turns, the gap's two ends, and the copy.
+count of arrangements, wear over many steps, and step 15's distance lines, for many questions. many_checks.py also
+checks pushes, turns, the gap's two ends, the copy, and the record.
 many_checks.py checks that the five axes are questions every two other, the ball and the forgetting on random mixes of
 whole-number tables on three wires, the edge of the ball, and the filling state for random points. -/
 open Lean.Grind
@@ -913,6 +917,76 @@ theorem gap_zero_forced {σ : Type} (L : List δ) (Is : List ι) (Q : ι → (δ
   constructor
   · rw [S_congr Is _ (fun i => ((whole L ss f)⁻¹ * (whole L ss f)⁻¹) * (lean L Q ss f i * lean L Q ss f i)) (fun i _ => by grind), S_mul, A]; grind
   · rw [S_congr Is _ (fun i => (whole L ss f)⁻¹ * (lean L Q ss f i * lean L Q ss f i)) (fun i _ => by grind), S_mul, A]; grind
+/-- **Step 18 for many questions: the told, the hidden and the lean add up to one** (record_law). A record splits a state into
+branches, one mix for each value v it reads, each with whole t v above zero and leans l v i. With weights w v = t v / t, the
+leans before looking d i = l i / t (l, t the sums over the branches), and in each branch ℓ v i = l v i / t v: the lean squared
+|d|², what the record tells V = Σ w v |ℓ v - d|² (the spread of the branches' leans), and what stays hidden U = Σ w v (1 -
+|ℓ v|²) (each branch's gap, over its whole squared) add up to one; V ≥ 0, and U ≥ 0 by the ball in each branch. So with
+r² = |d|² + U, every record lies in |d|² ≤ r² ≤ 1: between the cone (U = 0, the record forces every lean) and the cylinder
+(V = 0, it tells nothing) -/
+theorem record_law [DecidableEq ι] {V σ : Type} (L : List δ) (Is : List ι) (hIs : Is.Nodup) (Q : ι → (δ → F) → (δ → F))
+    (hQ : Questions L Is Q) (vs : List V) (ssv : V → List σ) (f : σ → δ → F)
+    (hpos : ∀ v, v ∈ vs → 0 < whole L (ssv v) f) (hne : vs ≠ []) :
+    let t := S vs (fun v => whole L (ssv v) f)
+    let d := fun i => S vs (fun v => lean L Q (ssv v) f i) * t⁻¹
+    let w := fun v => whole L (ssv v) f * t⁻¹
+    let ℓ := fun v i => lean L Q (ssv v) f i * (whole L (ssv v) f)⁻¹
+    let told := S vs (fun v => w v * S Is (fun i => (ℓ v i - d i) * (ℓ v i - d i)))
+    let hidden := S vs (fun v => w v * (1 - S Is (fun i => ℓ v i * ℓ v i)))
+    S Is (fun i => d i * d i) + told + hidden = 1 ∧ 0 ≤ told ∧ 0 ≤ hidden := by
+  intro t d w ℓ told hidden
+  have tv0 : ∀ v, v ∈ vs → whole L (ssv v) f ≠ 0 := fun v hv e => by have := hpos v hv; rw [e] at this; exact Std.lt_irrefl this
+  have tpos : 0 < t := by
+    cases vs with
+    | nil => exact absurd rfl hne
+    | cons v vs' =>
+      show 0 < whole L (ssv v) f + S vs' (fun v => whole L (ssv v) f)
+      have := hpos v List.mem_cons_self
+      have := S_nonneg vs' (fun v => whole L (ssv v) f) (fun u _ => whole_nonneg L (ssv u) f); grind
+  have t0 : t ≠ 0 := fun e => by rw [e] at tpos; exact Std.lt_irrefl tpos
+  have it := Field.mul_inv_cancel t0
+  have inv_nn : ∀ x : F, 0 < x → 0 ≤ x⁻¹ := by
+    intro x hx
+    have m := Field.mul_inv_cancel (show x ≠ 0 from fun e => by rw [e] at hx; exact Std.lt_irrefl hx)
+    rcases Std.le_total (a := x⁻¹) (b := 0) with c | c
+    · have := OrderedRing.mul_le_mul_of_nonneg_left c (Std.le_of_lt hx); have := OrderedRing.zero_lt_one (R := F); grind
+    · exact c
+  have w0 : ∀ v, v ∈ vs → 0 ≤ w v := fun v hv => OrderedRing.mul_nonneg (whole_nonneg L (ssv v) f) (inv_nn t tpos)
+  have wsum : S vs w = 1 := by show S vs (fun v => whole L (ssv v) f * t⁻¹) = 1; rw [S_mul_r_aux.symm]; exact it
+  have wl : ∀ i, S vs (fun v => w v * ℓ v i) = d i := by
+    intro i; show S vs (fun v => whole L (ssv v) f * t⁻¹ * (lean L Q (ssv v) f i * (whole L (ssv v) f)⁻¹)) = S vs (fun v => lean L Q (ssv v) f i) * t⁻¹
+    rw [S_mul_r_aux]; apply S_congr; intro v hv
+    have := Field.mul_inv_cancel (tv0 v hv); grind
+  -- the told part, opened up
+  have toldE : told = S vs (fun v => w v * S Is (fun i => ℓ v i * ℓ v i)) - S Is (fun i => d i * d i) := by
+    show S vs (fun v => w v * S Is (fun i => (ℓ v i - d i) * (ℓ v i - d i))) = _
+    rw [S_congr vs _ (fun v => S Is (fun i => w v * (ℓ v i * ℓ v i) + ((-2) * d i) * (w v * ℓ v i) + (d i * d i) * w v)) (fun v _ => by
+      rw [← S_mul]; apply S_congr; intro i _; grind), S_comm]
+    rw [S_congr Is _ (fun i => S vs (fun v => w v * (ℓ v i * ℓ v i)) + (-2) * d i * d i + d i * d i) (fun i _ => by
+      rw [S_add, S_add, S_mul, S_mul, wl i, wsum]; grind)]
+    rw [S_add, S_add, S_comm]
+    rw [S_congr vs (fun v => S Is (fun i => w v * (ℓ v i * ℓ v i))) (fun v => w v * S Is (fun i => ℓ v i * ℓ v i)) (fun v _ => by rw [S_mul])]
+    rw [show S Is (fun i => (-2) * d i * d i) = (-2) * S Is (fun i => d i * d i) by rw [← S_mul]; apply S_congr; intro i _; grind]
+    grind
+  have hiddenE : hidden = 1 - S vs (fun v => w v * S Is (fun i => ℓ v i * ℓ v i)) := by
+    show S vs (fun v => w v * (1 - S Is (fun i => ℓ v i * ℓ v i))) = _
+    rw [S_congr vs _ (fun v => w v + (-1) * (w v * S Is (fun i => ℓ v i * ℓ v i))) (fun v _ => by grind), S_add, S_mul, wsum]; grind
+  refine ⟨?_, ?_, ?_⟩
+  · rw [toldE, hiddenE]; grind
+  · exact S_nonneg vs _ (fun v hv => OrderedRing.mul_nonneg (w0 v hv) (S_nonneg Is _ (fun i _ => sq_nn _)))
+  · apply S_nonneg; intro v hv
+    apply OrderedRing.mul_nonneg (w0 v hv)
+    have cone := cone_many L Is hIs Q hQ (ssv v) f
+    have iv := Field.mul_inv_cancel (tv0 v hv)
+    have e : S Is (fun i => ℓ v i * ℓ v i) = S Is (fun i => lean L Q (ssv v) f i * lean L Q (ssv v) f i) * ((whole L (ssv v) f)⁻¹ * (whole L (ssv v) f)⁻¹) := by
+      rw [S_mul_r_aux]; apply S_congr; intro i _; show lean L Q (ssv v) f i * (whole L (ssv v) f)⁻¹ * (lean L Q (ssv v) f i * (whole L (ssv v) f)⁻¹) = _; grind
+    rw [e]
+    have n2 := OrderedRing.mul_nonneg (inv_nn _ (hpos v hv)) (inv_nn _ (hpos v hv))
+    have h2 := OrderedRing.mul_le_mul_of_nonneg_right cone n2
+    have one : whole L (ssv v) f * whole L (ssv v) f * ((whole L (ssv v) f)⁻¹ * (whole L (ssv v) f)⁻¹) = 1 := by
+      rw [show whole L (ssv v) f * whole L (ssv v) f * ((whole L (ssv v) f)⁻¹ * (whole L (ssv v) f)⁻¹) =
+        (whole L (ssv v) f * (whole L (ssv v) f)⁻¹) * (whole L (ssv v) f * (whole L (ssv v) f)⁻¹) by grind, iv]; grind
+    rw [one] at h2; grind
 end Fld
 end ManyQ
 #print axioms ManyQ.whole_nonneg
@@ -942,3 +1016,4 @@ end ManyQ
 #print axioms ManyQ.wear
 #print axioms ManyQ.whole_copy
 #print axioms ManyQ.copy_gap
+#print axioms ManyQ.record_law
