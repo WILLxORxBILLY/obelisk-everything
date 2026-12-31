@@ -246,3 +246,7 @@ The [replay](partition/replay.sh) passed with Lean 4.15.0, three native sources 
 ## 42 · A uniquely obligated dart
 
 [The order theorem](REPORT-42.md) characterizes every successful optional menu containing a reversible routing. The only legal extras skip forward from the distinguished cut. All labels on all orbits admit a separate connected partition price. [Order](obligation/Order.lean) · [Small graphs](evidence/obl-net.txt).
+
+## 43 · Sealed progress and undo
+
+[PairFold experiment](REPORT-43.md) uses a repeated [native circuit](obligation/Feedback.obl) on 23 mass tables. Separate fold and read require one distinction beyond occupied cells and mass. The [inverse](obligation/undo.py) restores all cuts from known margins. The full walk loses exactly one direction per reflection class of interior cuts and no more on repetition. [Header checks](evidence/obl-side.txt) · [Actuator tests](evidence/obl-native.txt) · [Negative judgments](evidence/obl-flips.txt).

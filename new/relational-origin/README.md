@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[43 · A fold needs a witness even when the table stays still](REPORT-43.md)
+
 [42 · How much choice can survive an obligatory visit?](REPORT-42.md)
 
 [**One junction, two tours**](TOPOLOGY.md) · [Interactive traversal](topology.html) · [Eight plates](TOPOLOGY.md#read-the-plates)
