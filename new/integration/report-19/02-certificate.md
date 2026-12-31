@@ -2,7 +2,7 @@
 
 **Theorem 19.1.** On the promised class, for any proposed orthonormal frame there is a uniform polynomial construction of $O(r^2)$ scalar comparisons whose clean response differs from the proposal in $\Omega(r^2)$ places for **every** other frame. The decoder for this test is a discrepancy count. It requires no search over frames. Repetition gives an exact terminal decision with $O(r^2+T)$ queries for any $T$ substitutions. All queries after the proposal are fixed.
 
-This is a proof of a particular candidate under the promise, not an efficient decoder for a universal fixed panel. The candidate itself is acquired in §03. The rival is a fixed physical frame, never a trial index available to the algorithm.
+This is a proof of a particular candidate under the promise, not an efficient decoder for a universal fixed panel. The candidate itself is acquired in §03. The rival is a fixed orthonormal frame, never a trial index available to the algorithm.
 
 ## Why cubes
 
@@ -19,7 +19,7 @@ $$
 $$
 For the two largest occupied pole orders $a>b$, the unique leading pole has order $2a+b$. Its coefficient cannot cancel. Thus **one fixed ordered list** works for every potential hidden $w$ of weight at least two, including across different rivals.
 
-At an evaluation place expand $f_i$ and $f_i^2$ in a public binary basis of the constant field. Use every pair of binary component rows of those two lists as $x,y$. If $R_w$ is nonzero there, at least one component pair must exhibit the displayed binary discrepancy. Indeed multiplying each such discrepancy by the associated pair of field basis elements and summing gives $R_w$. This argument uses only linear combinations to specify the probe. Each response is a real binary scalar query $C(x,y,z)$. No extension-field measurement is assumed. Use every row of a constant-rate, positive-distance binary linear encoder as $z$. A single nonzero vector discrepancy now forces linearly many actual bit discrepancies.
+At an evaluation place expand $f_i$ and $f_i^2$ in a public binary basis of the constant field. Use every pair of binary component rows of those two lists as $x,y$. If $R_w$ is nonzero there, at least one component pair must exhibit the displayed binary discrepancy. Indeed multiplying each such discrepancy by the associated pair of field basis elements and summing gives $R_w$. This argument uses only linear combinations to specify the probe. Each response is a binary scalar query $C(x,y,z)$. No extension-field measurement is assumed. Use every row of a constant-rate, positive-distance binary linear encoder as $z$. A single nonzero vector discrepancy now forces linearly many actual bit discrepancies.
 
 ## Uniform construction and numbers
 
@@ -38,4 +38,4 @@ Take any repetition count $R$ with $R d_v>2T$, using the lower bound if desired.
 
 For $r\le 42$ one may instead take $f_i(t)=t^i$ for $0\le i<r$ on the rational line over $\mathbb F_{256}$ and use any $6r$ distinct finite arguments. At least $6r-3(r-1)$ of these are nonzero on $R_w$. [The executable](seal.py) includes this uniform short version. For smaller ranks it also constructs a denser binary panel by exact enumeration of the potential *single columns*, without enumerating rival frames. That finite optimization is deliberately outside the asymptotic complexity proof. Its polynomial-time alternative is the function construction. For larger ranks the proof invokes the published tower algorithm. The replay does not implement the general Riemann–Roch basis generator.
 
-For any size a compact checkable instance of the certificate consists of pairs of binary rows, a third-axis encoder, and lower bounds $d_1,d_2$ for the number of violated pairs per nonsingleton odd column and for nonzero encoded weight. Their product is a lower bound on the physical Hamming distance. The finite replay checks the two individual minima, all rank-six rival pairs independently, and the exact distinction between physical and represented answers. The bound need not be the actual minimum distance.
+For any size a compact checkable instance of the certificate consists of pairs of binary rows, a third-axis encoder, and lower bounds $d_1,d_2$ for the number of violated pairs per nonsingleton odd column and for nonzero encoded weight. Their product is a lower bound on the response-word Hamming distance. The finite replay checks the two individual minima, all rank-six rival pairs independently, and, in §04, an unrestricted optimum for fixed verification at rank six. The bound need not be the actual minimum distance.
