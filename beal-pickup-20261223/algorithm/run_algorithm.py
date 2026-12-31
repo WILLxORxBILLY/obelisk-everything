@@ -122,11 +122,13 @@ print("\nreading I: performances add trace items (profile of the turned target, 
 items = [("u", U, 0), ("v", Vv, 0), ("both", add(U, Vv), 0)]      # (label, profile, depth)
 from math import ceil, log2
 from collections import Counter
+fired = set()          # each ordered positive pair (actor, target) is performed once (corrected Dec 31, section 38)
 for rnd in range(1, 4):
     new = []
     for la, pa, da in items:
         for lb, pb, db in items:
-            if B(pa, pb):                                         # every positive comparison (no priority, present state)
+            if B(pa, pb) and (la, lb) not in fired:               # every positive comparison not yet performed
+                fired.add((la, lb))
                 new.append((f"t{rnd}.{len(new)}", add(pb, pa), max(da, db) + 1))
     # step 3: each trace item collides with the existing items of its profile (same record)
     collide = all(any(n[1] == o[1] for o in items) for n in new)
@@ -134,7 +136,9 @@ for rnd in range(1, 4):
     # profile; this is a theorem, shown natively for the first trace in Witness.obl below
     items += new
     classes = Counter(p for _, p, _ in items)
-    least = sum(ceil(log2(k)) for k in classes.values() if k > 1)
+    # comparisons already separate the profile classes, so one added record can reuse its labels in
+    # every class: the least width is set by the largest class (corrected Dec 31, section 38)
+    least = ceil(log2(max(classes.values())))
     profiles = set(classes)
     print(f" round {rnd}: {len(new)} trace items, each colliding with an item of its profile: {collide}; "
           f"least record beyond comparisons that separates every "

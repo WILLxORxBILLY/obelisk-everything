@@ -14,18 +14,27 @@ then went down to the primitives of the theory. Three files carry the content:
   and what it supplies.
 - `LEDGER.md`, `FORK-LEDGER.md`: every result of the two records, and its status here.
 
-## Decisions Billy adopted (24 to 26 December)
+## Readings Billy chose, and their status now (corrected 31 December, NEW-RESULTS 38)
 
-1. F2's "witnessed positivity" means a distinction has been witnessed: a comparison with outcome
-   1 was actually performed.
-2. Reading I: a performed trace is a new item, a derivation compared through its profile. In
-   the register it is invariants 13 and 14 applied to F21's trace.
-3. In the bare frame there is no priority, adopted on the condition that it be grounded in the
-   framework and .obl. The argument needs two premises: P1, the law reads profiles only; P2,
-   no anchor beyond the pair (deep-pass audit E-01; `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md`
-   on branch `claude/modest-ramanujan-xt1cwm`; NEW-RESULTS 14m). It stands with that scope.
-4. (26 December) Selection reads the present state only: P1. A policy that reads history
-   belongs to a formulation (NEW-RESULTS 14o).
+Billy, 28 December: "force everything with math and logic there are no adopted laws". So none of the
+four below is a standing law. Each is a named ingredient: a result that uses one must say so.
+1. **Reading W** (chosen 24 December): F2's "witnessed positivity" means a comparison with outcome 1
+   was actually performed. It is not forced by the register or .obl (deep-pass audit M, 28 Dec).
+2. **Reading I** (chosen 24 December): a performed trace is a new item, a derivation compared through
+   its profile (invariants 13 and 14 applied to F21's trace). That the derivation then acts later
+   (enlistment) is supplied, not forced.
+3. **P2, no anchor beyond the pair** ("no priority in the bare frame"). Billy's 24 December answer was
+   conditional: "As long as it's grounded in obelisk framework and .obl". The audit of 25 December
+   found the grounding needs P2 itself, so the condition was not met, and he did not adopt it
+   afterwards. It was never a standing decision.
+4. **P1, the law reads profiles only** ("Present state only", 26 December). After 28 December it is an
+   ingredient like the others.
+
+What the Lean theorems say stays true: `no_last_step` and `endless_chain_of_new_steps` hold for
+the session-built round process, given reading I, P1 and P2 (14m, 14u). They are not theorems of
+the register. Its traces are ordered single acts (F20), and its D7 requires a fixed tie-break. The
+deep pass's `open-questions/OBL-TIEBREAK.md` (branch `claude/modest-ramanujan-xt1cwm`) shows there
+is no last step even without P2, given a supplied tie-break, an obligation to act and enlistment.
 
 ## The spine: what follows from what
 

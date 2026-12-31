@@ -944,7 +944,7 @@ the bare frame.)
 **What was already settled** (`deep-pass-20261222/open-questions/WHY-A-STEP.md`, branch
 `claude/modest-ramanujan-xt1cwm`, 24 December). Nothing static forces a step: the frozen
 world (nothing performed) has the same comparison table as the full one. Billy adopted the
-reading of F2's witnessed positivity as "a distinction has been witnessed": at least one
+reading (since 28 December a named ingredient, reading W; section 38) of F2's witnessed positivity as "a distinction has been witnessed": at least one
 comparison with outcome 1 was actually performed. That gives the first step, and with the
 comparison symmetries in a finite space every positive comparison is performed (6 ordered
 pairs at N = 4, 120 at N = 16), as a set, and then nothing more. Left open there: whether
@@ -1034,7 +1034,8 @@ Three syntheses in Billy's Drive folder `obelisk` (23 December, read on 24 Decem
   unresolved conflict" (Blueprint, "Derive a policy before optimizing it"). Continuation is
   forced only on the first option. With an authorized priority, or a recorded conflict,
   nothing here forces a next step.
-- **Settled for the bare frame (Billy, 24 December).** Billy adopted "in the bare frame there
+- **Settled for the bare frame (Billy, 24 December)** [superseded: the condition was not met,
+  and on 28 December Billy said "there are no adopted laws"; section 38]. Billy adopted "in the bare frame there
   is no priority" on the condition that it be grounded in the framework and .obl. The other
   session grounded it: `deep-pass-20261222/open-questions/SYMMETRY-PREMISE.md` and
   `tools/bare_law_check.py`, branch `claude/modest-ramanujan-xt1cwm`; rerun here, all pass at
@@ -1493,7 +1494,8 @@ makes a trace a query.
   by the frame. Under history-reading selection, a stop is consistent. A next step is then forced
   only by an added duty (the deep pass cites `q6-008`) or by restricting selection to the present
   state.
-- **Decision 3** stands with that scope, as the deep pass records it. The choice between
+- **Decision 3** stands with that scope, as the deep pass records it [superseded: P2 is a named
+  ingredient, never a standing decision; section 38]. The choice between
   present-state and history-reading selection was Billy's: present state only (14o,
   2026-12-26).
 
@@ -1527,7 +1529,8 @@ Asked whether selection reads only the present state or may also read history, B
 (profiles) of the present state, not derivations. A policy that reads history belongs to a
 formulation, like a priority or a stop. The register files in the collection are unchanged.
 
-**What follows, with the earlier decisions:**
+**What follows, with the earlier decisions** [after 28 December all four are named ingredients, not
+adopted laws; section 38]**:**
 - decision 1, F2 read as witnessed;
 - decision 2, reading I;
 - decision 3, no priority in the bare frame, which is P2;
@@ -1845,9 +1848,12 @@ neither (0,0), is, isn't, both. The turns act on it as the six symmetries of the
   least additional distinction is therefore not a comparison: it is a record, performed or not.
   That is the trace (F20), the witness Billy's F2 reading asks for (`Witness.obl`:
   `prove covers(witness, which)`).
-- **Step 6 repeats forever.** With every positive comparison performed (decisions 3 and 4), the
-  least record beyond comparisons that separates every item grows: 6, 15, 30 bits over the first
-  three rounds (classes of 3, 21 and 903 items per profile). It never closes. So the algorithm's
+- **Step 6 repeats forever.** With every positive comparison performed once (P1 and P2, named
+  ingredients; section 38), the least record beyond comparisons that separates every item grows:
+  2, 5, 10 bits over the first three rounds (classes of 3, 19 and 723 items per profile). It never
+  closes. (Corrected 31 December, section 38. The first version fired used pairs again, giving
+  classes of 21 and 903, and added the widths of the classes where the largest class decides,
+  giving 6, 15, 30.) So the algorithm's
   own repetition never terminates. That is "no last step" (14j), reached from the algorithm's
   steps instead of from a separate argument.
 
@@ -3032,6 +3038,42 @@ qualified 7g.
 cosets. A single process over many ticks, with no fresh draw inside the site, is impossible for
 these commuting two-actor mixtures. That is the honest form of 7g's reading.
 
+## 38. Corrections from the Drive backfill (31 December)
+
+The recovery effort's reports of Dec 24 to 28 (`5-conversations/20261231-drive-recovery-backfill/`)
+audited this folder. Three of their points were checked here and are corrected:
+
+1. **The algorithm demo (section 15, `algorithm/run_algorithm.py`).** Source: `INDEPENDENT-AUDIT.md`
+   and `README(20261226-032416).md`.
+   - Its reading-I rounds fired positive pairs again that earlier rounds had already performed.
+   - It added the widths of the profile classes. The comparisons already separate the classes, so
+     one added record can reuse its labels in every class, and the largest class decides.
+   - Fixed and rerun: 6, 48 and 2,112 new traces; classes of 3, 19 and 723; least widths 2, 5 and
+     10 bits (was 21 and 903; 6, 15 and 30).
+   - Checked by hand: round 2 has 54 positive ordered pairs, 6 already performed, leaving 48, so
+     3 + 16 = 19 per class.
+   - The conclusion stands: the width grows without bound.
+2. **The status of the readings and premises (9c, 11, 11b, 14o; `START-HERE.md`).** Billy, 28
+   December, recorded in this repository's notes: "force everything with math and logic there are
+   no adopted laws".
+   - Reading W (F2 witnessed), reading I, P1 and P2 are named ingredients.
+   - P2's 24 December adoption was conditional, and the condition (grounding in the framework and
+     .obl) was found unmet on 25 December. This folder's 9c had kept calling it adopted, and the
+     parallel lanes flagged the conflict ("Preserve the disagreement").
+   - The Lean results are unchanged; only their description changes. They hold for the
+     session-built round process, given those ingredients. They are not theorems of the register:
+     its traces are ordered single acts (F20), and D7 requires a tie-break.
+3. **The cylinder reading of 7g.** One tick only (section 37).
+
+Also recorded by those reports and consistent with this folder:
+- `lean/PairLaw.lean` does not show that an arbitrary formulation allows only those leaves, nor
+  that the execution policy cannot read history (14m already says so).
+- `lean/Grown.lean`'s new anchor W is a conditional extension: its choice is not derived from the
+  old comparison and the turn.
+- "timeout or UNKNOWN is not exclusion" (B16-STATE already marks solver runs that way).
+
+The rest of the backfill is summarized in `DRIVE-FOLD-IN-20261231.md`.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 8 lengths
@@ -3058,9 +3100,10 @@ these commuting two-actor mixtures. That is the honest form of 7g's reading.
    and is proved in Lean (14l).
 9b. Fork and Beal shared one premise: why a step must add a distinction. Derived (10) from
     F22, self-silence and the identity of indiscernibles.
-9c. That a step happens at all: settled by Billy's F2 reading (WHY-A-STEP.md). That a next
-    step happens: forced under reading I (11, adopted by Billy on 2026-12-24) with no priority
-    in the bare frame (11b, adopted 2026-12-24); proved for every carrier in Lean (14j), given
+9c. (Status corrected 31 December, section 38: Billy, 28 December, "there are no adopted laws";
+    reading W, reading I, P1 and P2 are named ingredients, and P2 was never adopted.) That a step
+    happens at all: given reading W (WHY-A-STEP.md). That a next step happens: given reading I
+    (11) and no priority in the bare frame (11b); proved for every carrier in Lean (14j), given
     P1 (the law reads profiles only) and P2 (no anchor beyond the pair), see 14m. Under
     history-reading selection a stop is consistent. Billy decided on 2026-12-26: present state
     only (14o). So no last step holds. The turn itself: derived from F2 (witnessed),
