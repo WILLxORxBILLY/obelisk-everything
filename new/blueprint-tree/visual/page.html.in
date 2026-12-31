@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recover both operands · Obelisk Blueprint 10</title>
+<style>
+:root{--cream:#f5f5ed;--ink:#183537;--muted:#496763;--green:#096956;--mint:#eaf6ed;--line:#cadad1;--red:#a94018;--apricot:#fce9d7;--paper:#fffefa;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,footer,.flex,nav,.brand,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.pair{justify-content:space-between}
+header,footer{padding:24px 0}
+header{border-bottom:1px solid var(--line)}
+footer,small,.note{font-size:14px;color:var(--muted)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.4px}
+.brand span{color:var(--muted);font:14px var(--mono);letter-spacing:0;margin-left:7px}
+nav{gap:20px;font-size:15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero,.two,.step{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:18px}
+.hero{align-items:center;gap:30px;padding:50px 0 40px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+section:first-of-type{border-top:1px solid var(--line)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(32px,4vw,52px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-1.5px;text-wrap:balance}
+h1{font-size:clamp(48px,6.8vw,84px);letter-spacing:-2.6px;margin:18px 0}
+h2{margin:10px 0 15px}
+h3{font-size:19px;line-height:1.3;margin:0 0 15px}
+p+p{margin-top:10px}
+.tag{font:700 13px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:875px;margin-bottom:22px}
+strong,code,output,.mono{font:600 15px/1.45 var(--mono);overflow-wrap:anywhere}
+code{font-weight:400}
+.card,.dark,.plate{padding:23px 25px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.plate{padding:5px;cursor:zoom-in}
+svg{display:block}
+figure svg,.plate svg{width:100%;height:auto}
+.dark{color:#fff;background:var(--ink);border-color:var(--ink)}
+.dark .tag,.dark .note,.dark .pair span{color:#b8dcd0}
+.dark strong{color:#a2ebc9}
+.dark .pair{border-color:#3a5758}
+.pair{padding:9px 0;border-bottom:1px solid var(--line);gap:5px}
+.pair:last-child{border-bottom:0}
+.pair span{color:var(--muted)}
+.gap{margin-top:16px}
+.tall{height:100%}
+.rowbuttons{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.rowbuttons button{font:600 16px var(--mono);padding:4px 0}
+button,select,input{font:600 15px/1.25 Arial,Helvetica,sans-serif;min-height:41px;max-width:100%;border:1px solid #adc3b9;border-radius:8px;background:white;padding:9px 12px;color:var(--ink)}
+label{font-size:14px;font-weight:600}
+button,select{cursor:pointer}
+button:disabled,input:disabled{opacity:.47;cursor:default}
+button:enabled:hover,select:hover{border-color:var(--green);background:var(--mint);color:var(--green)}
+button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true]:hover,button.primary:hover{color:white;background:#004c3d}
+:focus-visible{outline:3px solid #eb9827;outline-offset:3px}
+input[type=number]{font-family:var(--mono);font-weight:400}
+#actor{width:78px}
+#preset{max-width:min(100%,375px)}
+#status,#decoded{font-size:16px}
+#note{padding:14px;margin-top:15px;font-size:15px}
+.callout{border-radius:10px;padding:15px 18px;background:var(--mint);color:#134d40}
+.warn{background:var(--apricot);color:#823419}
+.scroll{overflow:auto;border-radius:8px;max-height:540px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 11px}
+#route td,#route th{padding:8px 6px}
+@media(min-width:941px) and (max-width:1120px){#route table{font-size:13px}#route td,#route th{padding:8px 4px}}
+td:first-child,th:first-child{text-align:left}
+th{position:sticky;top:0;background:#eaf0eb;color:var(--muted);z-index:1}
+tr.active td{background:var(--apricot);color:#763015}
+details{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+dialog{max-height:92vh;width:min(1040px,96%);padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+dialog::backdrop{background:#122c2cbf}
+#zoom{overflow:auto;max-height:74vh}
+#zoom svg{width:100%;min-width:640px}
+#boot{margin:8px 0 16px}
+
+.row,.btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.minor{font:700 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--green)}
+.gap2{margin-top:25px}
+input{font:15px var(--mono)}
+input[type=range]{min-height:26px;accent-color:var(--green);padding:0}
+input:not([type=range]),select,#preset{display:block;width:100%;margin-top:4px;max-width:100%}
+.wide{width:100%}
+.spread>*{flex:1}
+.stretch{flex:1 1 180px}
+.card>label{display:block}
+label.small{width:103px}
+#address{font:500 clamp(21px,3vw,36px)/1.2 Georgia,serif;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:12px 0 20px}
+.rails{display:grid;grid-template-columns:repeat(23,1fr);gap:4px}
+.rails i{display:block;height:23px;background:currentColor;border-radius:3px}
+.rails .off{opacity:.24}
+.shape{color:#fdaf7e}.hit{color:#beefce}.initial{color:#a9c4ff}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font:13px/1.35 var(--mono);margin-top:11px}
+.legend span:before{content:'■';margin-right:6px}
+#path{font-size:16px;color:white;letter-spacing:.02em}
+.tree{overflow:auto;padding:0 0 5px}
+.tree svg{margin:0 auto;max-width:940px;min-width:520px;width:100%;height:auto}
+.child.l{border-top:4px solid var(--green)}.child.r{border-top:4px solid var(--red)}
+.child.r .tag{color:var(--red)}
+.child output{font-size:17px}
+.edit{align-items:end}
+.edit label{flex:1 1 235px}
+td{font-family:var(--mono)}
+.compact{font-size:14px}
+.callout{overflow-wrap:anywhere}
+.dark .minor{color:#bee4d6}
+[hidden]{display:none!important}
+#costRows td{font-size:13px}
+#bars{height:90px;display:flex;align-items:end;gap:3px;border-bottom:1px solid var(--line)}
+#bars i{background:var(--green);display:block;flex:1;min-width:1px;border-radius:2px 2px 0 0}
+#bars i.picked{background:var(--red)}
+@media(max-width:950px){.hero,.two{grid-template-columns:1fr}.plate{width:min(670px,100%);margin:auto}.hero{gap:25px;padding:36px 0}.hero h1{font-size:clamp(48px,9vw,80px)}}
+@media(max-width:700px){
+.card,.dark{padding:18px 16px}
+header{padding:17px 0 13px}
+nav{font-size:14px;gap:14px}
+.brand span{font-size:12px;margin-left:0}
+section{padding:32px 0}
+.hero{padding:32px 0}
+.lead{font-size:16px}
+button{font-size:14px;padding:8px}
+.rails{gap:3px}
+.rails i{height:19px}
+#address{font-size:clamp(18px,6.4vw,32px)}
+.btns{gap:6px}
+.child output{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M4 23L16 5L28 23M4 23H28" fill="none" stroke="#006253" stroke-width="2.3"/><g fill="#006253"><circle cx="16" cy="5" r="4"/><circle cx="4" cy="23" r="4"/><circle cx="28" cy="23" r="4"/></g></svg>Obelisk <span>Blueprint / 10</span></div>
+<nav aria-label="Report sections"><a href="#register">Register</a><a href="#collision">Collisions</a><a href="#cost">Costs</a><a href="#turns">Live actors</a><a href="#audit">Checks</a></nav>
+</header>
+<main>
+<div class="hero">
+ <div><div class="tag">Rank six &nbsp; / &nbsp; Anonymous split</div>
+ <h1>What survives<br>a join?</h1>
+ <p class="lead">Two compatible operands form a single 69-bit record. Given the mode, that record restores both operands even when another tree has exactly the same history of calls.</p>
+ <a href="#register">Try a join and split ↓</a></div>
+ <figure class="plate">@pipeline@</figure>
+</div>
+<noscript>Enable JavaScript to exercise the compiled circuits. The static plates remain available below.</noscript>
+<section id="register">
+<div class="tag">01 &nbsp; / &nbsp; Live register</div>
+<h2>Read the parent, recover both children.</h2>
+<p class="lead">The browser runs the gates from Load.obl, Join.obl, Split.obl and Open.obl. The mode is a declared input. The parent provides its own shape and length. The browser calculations are separate from the recorded native executions.</p>
+<div id="boot" class="callout" role="status">Reading the embedded gates…</div>
+<div class="two gap">
+ <div class="card tall">
+  <h3>Register contract</h3>
+  <div class="btns spread"><button id="word" aria-pressed="false">Word and tree</button><button id="pointed" aria-pressed="true">Also keep start</button></div>
+  <p id="contract" class="note gap"></p>
+  <label class="gap">Example<select id="preset"></select></label>
+  <div class="flex gap">
+   <label class="stretch">Actors in order<input id="actors" spellcheck="false" placeholder="1 4 16 1 4"></label>
+   <label class="small">Actual start<input id="start" type="number" min="1" max="63" step="1"></label>
+  </div>
+  <div class="flex gap">
+   <label class="stretch">Bracketing, from zero<input id="shape" class="wide" aria-label="Bracketing slider" type="range" min="0" max="1" step="1"></label>
+   <label class="small">Ordinal<input id="ordinal" type="number" min="0" max="1"></label>
+  </div>
+  <div class="row"><span id="countShapes" class="note"></span><span id="survivors" class="note"></span></div>
+  <div class="btns gap"><button id="make" class="primary">Build from leaves</button><button id="balance">Balance</button><button id="clear">Empty load</button></div>
+ </div>
+ <div class="dark tall">
+  <div class="tag">Active packet &nbsp; / &nbsp; 69 bits</div>
+  <output id="address"></output>
+  <div class="rails" id="rails" role="img" aria-label="69-bit address"></div>
+  <div class="legend"><span class="shape">13 shape</span><span class="hit">50 hit digits</span><span class="initial">6 profile</span></div>
+  <p class="note gap">High bits first, left to right. Bright cells are ones.</p>
+  <div class="gap">
+   <div class="pair"><span>Mode</span><strong id="modeRead"></strong></div>
+   <div class="pair"><span>Shape tag</span><strong id="tagRead"></strong></div>
+   <div class="pair"><span>Leaves</span><strong id="lenRead"></strong></div>
+   <div class="pair"><span id="sourceRead"></span><strong id="profileRead"></strong></div>
+   <div class="pair"><span>Root split</span><strong id="cutRead"></strong></div>
+  </div>
+  <div class="minor gap">Recovered ordered tree</div>
+  <code id="path"></code>
+ </div>
+</div>
+<div class="card gap">
+ <div class="row"><h3>Split a stored packet</h3><button id="save">Export replay ↓</button></div>
+ <div class="flex edit gap"><label>Unsigned decimal input<input id="raw" spellcheck="false" inputmode="numeric"></label><button class="primary" id="split">Read and split</button><button id="padding">Try padding</button></div>
+ <p id="feedback" class="callout gap" role="status"></p>
+ <div id="tree" class="tree gap" tabindex="0" aria-label="Recovered subtrees"></div>
+ <div class="two gap" id="parts">
+  <div class="card child l"><div class="tag">Left operand</div><output id="leftCode"></output><div class="note gap" id="leftText"></div><button id="leftTake" class="gap">Inspect left</button></div>
+  <div class="card child r"><div class="tag">Right operand</div><output id="rightCode"></output><div class="note gap" id="rightText"></div><button id="rightTake" class="gap">Inspect right</button></div>
+ </div>
+ <details id="flow"><summary>Inspect the reconstructed call sequence</summary>
+  <p class="note gap" id="flowNote"></p><div class="scroll"><table><thead><tr><th>Call</th><th>Actor</th><th>Before</th><th>After</th><th>Digit</th></tr></thead><tbody id="steps"></tbody></table></div>
+ </details>
+ <h3 class="gap2">Join any two packets</h3>
+ <p class="note">Use packets in the same mode. Only nonempty operands totaling at most ten calls may join.</p>
+ <div class="flex edit gap">
+  <label>Left packet<input id="leftIn" inputmode="numeric" spellcheck="false"></label>
+  <label>Right packet<input id="rightIn" inputmode="numeric" spellcheck="false"></label>
+  <button id="join" class="primary">Join</button>
+ </div>
+ <div class="btns gap"><button id="match">Try two matching leaves</button><button id="reject">Try a refused join</button></div>
+ <p class="note gap" id="joinFeedback" role="status"></p><p class="note gap">An invalid edit leaves the previous accepted record visible. A leaf and the empty load have no legal split. An empty load is never a join operand.</p>
+</div>
+</section>
+<section id="collision">
+<div class="tag">02 &nbsp; / &nbsp; Smallest counterexamples</div>
+<h2>What did the projection lose?</h2>
+<p class="lead">An ordered spelling hides the tree. An exposed line hides its junction. They are different losses, with different repairs.</p>
+<div class="two">
+ <div>
+  <figure class="plate">@collision@</figure>
+  <div class="card gap">
+   <h3>The repeated actor</h3>
+   <p>Keep the initial profile 2 and all three actors equal to 1. Compare the two root cuts with exactly the same endpoint.</p>
+   <div class="btns gap"><button id="aaL">(AA)A</button><button id="aaR">A(AA)</button></div>
+   <div class="pair"><span>Split into</span><strong id="aCut"></strong></div>
+   <div class="pair"><span>Parent</span><strong id="aPacket"></strong></div>
+   <div class="pair"><span>Plane column at t = 1</span><strong id="t1"></strong></div>
+   <div class="pair"><span>Plane column at t = 3</span><strong id="t3"></strong></div>
+   <p class="note gap">Origin 21 adds a directed join update. At 3, peeling the actual integer column follows the minimum entry. An even pivot records a join (J) and an odd pivot records a leaf (L). At 1 that join update vanishes.</p>
+   <div class="pair"><span>Reverse pivot types</span><strong id="peeled"></strong></div>
+   <button id="sendAA" class="gap">Open this tree in the register ↑</button>
+  </div>
+ </div>
+ <div>
+  <figure class="plate">@junction@</figure>
+  <div class="card gap">
+   <h3>The missing junction</h3>
+   <p>In the label-only line model, pick the original pair and decide whether the junction is exposed. Can the first operand accept a line from q to r?</p>
+   <div class="btns gap"><button id="q">Via q</button><button id="s">Via s</button><button id="reveal">Expose junction</button></div>
+   <div class="pair"><span>Original inputs</span><strong id="lines"></strong></div>
+   <div class="pair"><span>Available reading</span><strong id="reading"></strong></div>
+   <div class="pair"><span>Actual answer</span><strong id="actual"></strong></div>
+   <div class="pair"><span>Determined by reading</span><strong id="forced"></strong></div>
+   <p class="note gap">The exposed line p → r has two possible intermediate labels, so one extra bit suffices given those ends. Four distinct labels are necessary for this ambiguity. A profile appearing inside a calculation is never promoted to a line port here.</p>
+   <p class="note gap">Origin 23 also shows why the legal bracketings of a partial line product can be fewer than the bracketings of an effective hit word.</p>
+  </div>
+ </div>
+</div>
+</section>
+<section id="cost">
+<div class="tag">03 &nbsp; / &nbsp; Exact capacity and costs</div>
+<h2>More records, the same final width.</h2>
+<p class="lead">Every nonempty effective spelling admits all ordered full binary tree shapes at that length. Repeated splitting separates any two different trees. An actual start creates more cases. At ten calls both totals lie strictly between 2⁶⁸ and 2⁶⁹.</p>
+<div class="two">
+ <figure class="plate">@growth@</figure>
+ <figure class="plate">@gates@</figure>
+</div>
+<div class="card gap">
+ <h3>Choose a maximum number of calls</h3>
+ <div class="btns" id="lengthBtns"></div>
+ <div class="pair gap"><span>Bracketings at that length</span><strong id="cats"></strong></div>
+ <div class="pair"><span>Word and tree through that length</span><strong id="u"></strong></div>
+ <div class="pair"><span>Also keep start through that length</span><strong id="p"></strong></div>
+ <p class="note gap">The empty load is one case without the starting profile, or 63 cases with it. It participates in no join. Each nonempty layer uses the appropriate Catalan number. For actual starts each of 63 initial profiles admits exactly 32 choices per step. In word mode a spelling with many starts still counts once.</p>
+ <details><summary>All horizons and exact cumulative counts</summary>
+ <div class="scroll"><table><thead><tr><th>Calls</th><th>Shapes</th><th>Word + tree</th><th>Bits</th><th>With start</th><th>Bits</th></tr></thead><tbody id="allCounts"></tbody></table></div>
+ </details>
+</div>
+<div class="card gap">
+ <h3>Cost per invocation</h3>
+ <div class="scroll"><table><thead><tr><th>Module</th><th>Input pins</th><th>Output bits</th><th>Peak temporary bits</th><th>AND</th><th>XOR</th><th>Source bytes</th></tr></thead><tbody id="costRows"></tbody></table></div>
+ <p class="note gap">Peak counts gate values in source order, retaining output drivers through readout and releasing other wires after their last use. Constants and input pins are separate. The actual interpreter can retain all named values. A split needs two 69-bit output destinations and one validity signal. Choosing which module to invoke is external.</p>
+ <p class="note gap">Shape tags distinguish all 6,919 shapes including the empty load. They encode length and every cut. Padding patterns are refused. The layout attains the minimum number of bits for this horizon and need not fill every address.</p>
+</div>
+</section>
+<section id="turns">
+<div class="tag">04 &nbsp; / &nbsp; Physical access</div>
+<h2>When can a live profile act?</h2>
+<p class="lead">Observer 26 supplies repeated access to two live rank-four controls and fixed actors 3, 5 and 8. Follow the 23 turns implementing an AND-controlled flip. Profiles 1 and 2 represent the two bit values at the start and finish.</p>
+<div class="two">
+ <figure class="plate">@turns@</figure>
+ <div class="card">
+  <h3>Replay the controlled flip</h3>
+  <div class="btns"><button id="x">X</button><button id="y">Y</button><button id="z">Target</button><button id="reverse">Reverse</button></div>
+  <div class="pair gap"><span>Issued actor</span><strong id="issued"></strong></div>
+  <div class="pair"><span>Current recipient profile</span><strong id="recipient"></strong></div>
+  <div class="pair"><span>Distinct profiles at this step</span><strong id="peak"></strong></div>
+  <div class="pair"><span>Final target bit</span><strong id="final"></strong></div>
+  <label for="turn" class="tag gap" id="turnLabel" style="display:block"></label>
+  <input class="wide" id="turn" type="range" min="0" max="23" value="3">
+  <code id="letters"></code>
+  <p class="note gap">The symbolic x and y name reusable inputs. A generated intermediate profile stays internal. Wiring to the recipient, the turn order and access to those actors must be supplied separately. This rank-four calculation illustrates an access contract. The rank-six codec above runs Boolean gates.</p>
+ </div>
+</div>
+</section>
+<section id="audit">
+<div class="tag">05 &nbsp; / &nbsp; Evidence</div>
+<h2>Compare against native execution.</h2>
+<p class="lead">Each row below comes from an invocation of the archived evaluator. The browser reads the same input columns through a local gate interpreter and compares all defined outputs. A refusal defines only the validity bit.</p>
+<div class="card">
+ <div class="flex"><label class="stretch">Native operation batch<select id="batch"></select></label><button id="export">Export batch ↓</button></div>
+ <p class="note gap" id="summary"></p>
+ <div class="scroll gap"><table><thead><tr><th>Lane</th><th>Mode</th><th>Input</th><th>Native result</th><th>Browser check</th><th>Inspect</th></tr></thead><tbody id="receiptRows"></tbody></table></div>
+ <details><summary>Program identities and references</summary>
+ <div id="hashes"></div>
+ <p class="note gap">This file embeds the circuit definitions and native readings. It neither contacts a server nor launches the original interpreter. The companion archive contains the .obl programs and complete verification commands.</p>
+ <p class="note gap">Research basis · Blueprint 09, Relational Origin 21 and 23, Observer 24 and 26. The two directed columns above use Origin’s comparison plane. The six-dimensional code makes no assumption of a directed table at its own ports.</p>
+ </details>
+</div>
+</section>
+</main>
+<footer><span>Obelisk &nbsp; / &nbsp; Blueprint 10 &nbsp; · &nbsp; Self-contained replay</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="install">
+<h3>Supply an actual start for this new example</h3>
+<p>The current record retains no choice of an actual start. Pick one of the profiles that satisfies every hit. This rebuild creates new pointed operands.</p>
+<label>New starting profile<select id="startChoices"></select></label>
+<div class="btns gap"><button id="confirmStart" class="primary">Use this input</button><button id="cancelStart">Cancel</button></div>
+</dialog>
+<dialog id="large"><div class="row"><h3>Static plate</h3><button id="close">Close</button></div><div id="zoom"></div></dialog>
+<script id="payload" type="application/json">@data@</script>
+<script>
+@bench@
+</script>
+</body>
+</html>

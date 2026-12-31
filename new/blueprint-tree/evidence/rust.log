@@ -1,0 +1,55 @@
+   Compiling tree10 v0.1.0 (/workspace/obelisk-everything/new/blueprint-tree)
+    Finished `release` profile [optimized] target(s) in 2.76s
+     Running unittests src/lib.rs (/workspace/scratch/dec21-tree/target/release/deps/tree10-cefedb6a2cce6451)
+
+running 1 test
+test shape::tests::shape_all_codes_and_ordered_pairs ... 8192 tags including 1273 padding, 6917 legal ordered pairs, both inverse directions
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (/workspace/scratch/dec21-tree/target/release/deps/tree10-758958439cf1d158)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/origin.rs (/workspace/scratch/dec21-tree/target/release/deps/origin-9c655dad6a419b6f)
+
+running 2 tests
+test both_translations_commute_at_rank_six ... 13837 pointed gate splits/rejoins via t=3, 9724 at ten leaves. Peak actual-column reading 96000181965805427232165965 (87 bits).
+ok
+test planes_and_access ... Unmarked X(3) recovered the actual start and tree on 12 plane pairs and 48 plane triples
+Origin 21 exact plane triples and children, t=1 collapse, unmarked root tests, 87-bit upper bound per reading
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/rails.rs (/workspace/scratch/dec21-tree/target/release/deps/rails-aaa928729f29557d)
+
+running 2 tests
+test clean_join_and_exact_reverse ... Clean split uses 694496 + 638688 = 1333184 rank-four turns. Exact inverse has identical cost.
+16 native parent codes, all workspace and result slots restored on literal reverse
+ok
+test literal_peak ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/records.rs (/workspace/scratch/dec21-tree/target/release/deps/records-2e4d4b7374f21b29)
+
+running 3 tests
+test all_loads_and_triples ... 8192 loads and 500094 unpointed bracketed triple proposals, 492282 exact two-child inverses
+ok
+test all_pointed_pairs ... 4064256 pointed leaf pairs, 64512 exact two-operand restores
+ok
+test unpointed_seeds_are_local ... 6917 direct unpointed root checks through ten leaves, 3936 needed child seed replacement
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.95s
+
+   Doc-tests tree10
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
