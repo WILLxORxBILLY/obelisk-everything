@@ -276,3 +276,7 @@ The [rank-saturating circuit theorem](REPORT-44.md) derives diagonal actors from
 ## 49 · The receipt is part of the computation
 
 [Joint contact theorem](REPORT-49.md) and [controls](evidence/res-clean.txt). A blank receiver tests the same operand that acts. Every accepted active assignment is genuine exactly when positive alternatives contain no reassignment cycle or equal-instance replacement. A stale preload and a split shared return exhibit the two distinct hazards.
+
+## 50–51 · Binding a call with a changing route
+
+[Report 50](REPORT-50.md) replaces a silent product pulse by an always-effective root change that supplies the operand. It prices full differences, hit-only checks and exact stale windows. [Report 51](REPORT-51.md) proves the sharp conditional risk of a committed substitution and a one-dimension route saving. [Prices](evidence/pu-prices.txt) · [Lean](pulse/Pulse.lean).
