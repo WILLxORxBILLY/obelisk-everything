@@ -73,6 +73,14 @@ theorem unfold_row (alt : ∀ x, B x x = 0) (x : ℕ → V) (all : ∀ i j, i �
 theorem one_act (x : ℕ → V) (all : ∀ i j, i ≠ j → B (x i) (x j) = 1) (i : ℕ) : x i + B (x i) (x (i + 1)) • x (i + 1) = x i + x (i + 1) := by rw [all i (i + 1) (by omega), one_smul]
 /-- **8. But the start stays a hub.** x i is next to e i and e (i - 1), and to all of the start. So any two places of the row are three links apart at most, as long as the start counts as places. -/
 theorem hub (alt : ∀ x, B x x = 0) (x : ℕ → V) (all : ∀ i j, i ≠ j → B (x i) (x j) = 1) (i : ℕ) : B (x i) (x i + x (i + 1)) = 1 := by simp [alt, all i (i + 1) (by omega)]
+/-! ## After a review: closed nets -/
+/-- **9. A closed ring** of n places needs a start of at least n - 2 items. So to close it saves two at most. -/
+theorem ring (n : ℕ) (p : ℕ → V) (next : ∀ i j, i < n → j < n → B (p i) (p j) = if (j = i + 1 ∨ i = j + 1) ∨ (i = 0 ∧ j + 1 = n) ∨ (j = 0 ∧ i + 1 = n) then 1 else 0) (start : Finset V) (made : ∀ i < n, Made B start (p i)) : n - 2 ≤ start.card := by
+  have := no_more B start (fun i : Fin (n - 2) => p (i + 1)) (fun i : Fin (n - 2) => p (i + 2)) (fun i : Fin (n - 2) => (i : ℕ)) (fun i => made _ (by have := i.2; omega)) (fun i => by
+    rw [next _ _ (by have := i.2; omega) (by have := i.2; omega), if_pos]; left; left; rfl) (fun i j ne le => by
+    have a : (j : ℕ) ≠ i := fun e => ne (Fin.ext e); have b : (j : ℕ) ≤ i := le; have c := i.2; have d := j.2
+    rw [next _ _ (by omega) (by omega), if_neg]; omega)
+  simpa using this
 end Places
 #print axioms Places.made_in_span
 #print axioms Places.by_layers
@@ -82,3 +90,4 @@ end Places
 #print axioms Places.never_farther
 #print axioms Places.unfold_row
 #print axioms Places.hub
+#print axioms Places.ring
