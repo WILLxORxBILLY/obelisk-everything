@@ -1,3 +1,9 @@
+# Proof-carrying causal execution
+
+[36 · Theorem and exact prices](REPORT-36.md) · [Dependency atlas](causal/ATLAS.md) · [Interactive turn bench](causal/index.html) · [Six plates](causal/evidence/plates.pdf) · [Replay releases](releases/README.md)
+
+Start with five hits. Checking a claimed polar law takes seven more measurements. Checking compatibility with the original chart policy is a separate question. The independent recipient composes and reverses while keeping the protected proof.
+
 # Live selection and the moving reader
 
 [33 · Probe selection and activation](REPORT-33.md) · [34 · Joint evidence](REPORT-34.md) · [35 · The minimum register](REPORT-35.md) · [Proof atlas](internal/ATLAS.md) · [Explorer](internal/index.html) · [Six plates](internal/evidence/plates.pdf) · [Releases](releases/README.md)

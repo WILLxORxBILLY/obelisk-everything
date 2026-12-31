@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Causal execution</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102947;background:#f0f3f5;font:16px/1.45 'Liberation Sans',Arial,sans-serif;--ink:#102947;--sea:#007767;--rust:#a43f1e;--rule:#c6cfca;--blue:#3d57a1}
+main{max-width:1220px;padding:30px 40px;margin:auto}header,footer,.line,.tools,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:12px;letter-spacing:1.6px;font-weight:bold}header{border-top:4px solid;padding:14px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(30px,4.1vw,51px)/1.1 Georgia,'Liberation Serif',serif;letter-spacing:-1px;margin:16px 0 10px}
+h2{font-size:17px;margin-bottom:12px}h3,.tag,label,.mono,code,th,.score strong,button,select,input,.key{font-family:'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+h3,.tag,label,th,.key{font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+small,.soft,footer,.tag,.key,label{color:#486068}nav{border-block:1px solid #8a9a95;padding:8px 0;gap:6px}
+button,select,input{background:#fffefa;font-size:14px;color:var(--ink);border:1px solid #a5b4ad;border-radius:4px;padding:7px;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#006b5e;background:#d8eee6}button.on,.on{background:var(--ink);color:white}button:disabled{opacity:.5;cursor:initial}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da772f}
+label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}input[type=range]{padding:0;flex:1;accent-color:var(--sea);min-width:60px}input[type=number]{width:85px}nav button{border:none;background:none;padding:9px 14px}nav button:last-child{margin-left:auto}
+.tools{margin:20px 0 0}.line{margin:14px 0}.row{gap:7px}.line b{font-size:14px}.lead{max-width:940px;color:#33505a;font-size:17px}
+.scores,.split{display:grid;gap:16px;margin:18px 0}.scores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.score{border-top:2px solid var(--ink);padding:10px 0 0}
+.score strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-1.5px}.score small{font-size:14px}.split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+article,aside{background:#ffffff;border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}aside{background:#e1ecf2}article p,aside p{font-size:15px}p+p{margin-top:9px}
+.note{border-left:4px solid var(--sea);padding:10px 15px;background:#e2efe9;font-size:16px}footer{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;letter-spacing:.8px}
+.teal{color:var(--sea)}.rust{color:var(--rust)}.blue{color:var(--blue)}.matrix,.grid{display:grid;gap:5px}.matrix{max-width:247px;margin:14px auto}.matrix b,.tile{background:#edf0ec;border-radius:4px;text-align:center;padding:6px 2px;font: bold 15px 'Liberation Mono',monospace}
+.matrix b{padding:4px 0}.matrix b.one,.tile.good{background:#007767;color:white}.tile{font-size:14px;line-height:1.6}.tile.live{outline:3px solid #182e36;outline-offset:1px}.tile.cold{color:#768581;background:#f7f7f4;border:1px dashed #c6cfca}.tile.bad{color:#8d351c;background:#fae1d2}.tile.read{background:#e0e8fb;color:#243f8b}.tile small{display:block;font-size:12px;color:inherit;font-weight:400}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}.key{margin-top:14px}.key span{display:inline-block;margin-right:14px}
+code{font-size:14px;overflow-wrap:anywhere}.formula{font:italic 21px Georgia,serif;margin:12px 0}.ruled{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccd5ce;padding:7px 3px}td:last-child,th:last-child{text-align:right}
+svg{display:block;width:100%;height:auto}svg text{font-family:'Liberation Mono',monospace;font-size:14px;fill:var(--ink)}.join{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:18px;margin:12px 0}
+.join b{background:#edf0ec;padding:9px;border-radius:5px;font: bold 22px 'Liberation Mono',monospace}.join b.hit{background:var(--sea);color:white}
+@media(max-width:850px){.split{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}main{padding:18px}.lead{font-size:16px}.grid{gap:7px}nav button{padding:8px}.join{gap:5px}.join b{padding:7px}}
+@media(max-width:550px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:12px}article,aside{padding:13px}nav button,button{font-size:13px}.tools,.line{gap:8px}.tile{font-size:13px}.key{font-size:11px}.score strong{font-size:23px}.join b{font-size:17px}.line b{width:100%}svg text{font-size:23px}.tag,th,td{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.go,.line input{display:none}button,select,input{appearance:none}main{padding:25px 35px}}
+.tile.role{background:#305b9f;color:white}.tile{overflow-wrap:anywhere}body{overflow-wrap:break-word}.row{flex-wrap:wrap}button:focus-visible{outline:2px solid #ae4220;outline-offset:2px} @media(max-width:550px){.grid{gap:3px}.tile{font-size:11px}.score strong{font-size:21px}}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; PROOF-CARRYING EXECUTION   ·   36</span><span id="fig"></span></header><nav id="tabs" aria-label="Experiment"></nav>
+<h1 id="title"></h1><p id="lead" class="lead"></p><div id="ctrl"></div><div id="out" aria-live="polite"></div>
+<footer><span>OBSERVER COMPOSITION &nbsp; / &nbsp; EXACT FINITE TRIALS</span><span id="source"></span></footer>
+</main>
+<script>
+'use strict';
+const D=__DATA__, $=id=>document.getElementById(id),fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
+function parity(x){x^=x>>8;x^=x>>4;return 27030>>(x&15)&1}
+function row(n,u,v){let z=0,k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)z|=(((u>>i&v>>j)^(u>>j&v>>i))&1)<<k++;return z}
+function B(n,h,u,v){return parity(h&row(n,u,v))}
+function btn(name,what,on=false){return '<button class="'+(on?'on':'')+'" data-do="'+what+'">'+name+'</button>'}
+function slide(k,label,hi){return '<div class="line"><b id="now">'+label+' '+fmt(s[k])+' / '+fmt(hi)+'</b>'+btn('−','prev')+'<input aria-label="'+label+'" type="range" id="'+k+'" min="0" max="'+hi+'" value="'+s[k]+'">'+btn('+','next')+btn('End','end')+'</div>'}
+function stats(...a){return '<div class="scores">'+a.map(([v,k,l,c])=>'<div class="score"><div class="tag">'+k+'</div><strong class="'+(c||'')+'">'+fmt(v)+'</strong><small>'+l+'</small></div>').join('')+'</div>'}
+function parts(l,r,foot){return '<div class="split"><article>'+l+'</article><aside>'+r+'</aside></div><div class="note">'+foot+'</div>'}
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function sel(id,label,opts,val){return '<label>'+label+'<select id="'+id+'">'+opts.map(([k,v])=>'<option value="'+k+'" '+(k==val?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+
+const labels=['Disclosure','Challenge','Acquisition','Archive','Turn bench','Occurrence'],
+titles=['What did the five labels disclose?','Remove one premise','Learning and proving on the same specimen','What can a second program reuse?','From live actors to a private reply','Two histories, one ordered stream'],
+lead=['In rank six the polar law B determines comparisons. A compatible quadratic chart Q supplies additional role readings. Start with the five displayed hits. Decide whether the known chart could have led the original policy to choose this list.',
+'Verify a proposed law using just measured positive equations. Delete a supplemental receipt. The two matrices satisfy every remaining test and disagree on the deleted one.',
+'Start after the authenticated opening. A signed reader keeps misses. A positive proof must still work when the recipient gets only the hits. Every contact costs one, including each miss.',
+'Freeze the joint policy before its final patch. Keep the pivot and the four local hits. Vary the number of old receipts that can travel with them. Fresh calls are additional physical comparisons.',
+'Run the literal address stream on live slots. The selected law enters only through the comparison rule. The private input belongs to the receiving program. Step backwards across the handoff to see which evidence survives.',
+'The third ordered encounter can use the original item or a descendant of equal profile. Both infinite continuations agree on every ordered profile reading. Compare their first 96 calls.'],
+init={tab:0,n:6,h:656,q:0,drop:6,step:9,mode:1,ex:14,budget:8,priv:1,tick:366710,age:3,ids:0}
+let s={...init},key='',limit=0;
+function count(n){return Array.from({length:n},(_,i)=>i)}
+const pairs=(a,f=()=>'',g=()=>'+')=>'<div class="grid">'+a.map(([u,v,b],j)=>'<div class="tile '+f(j,b)+'">'+u+'·'+v+'<small>'+g(j,b)+'</small></div>').join('')+'</div>',
+hint=(a,b)=>'<h2>'+a+'</h2><p>'+b+'</p>',selnum=(k,l,opts)=>sel(k,l,opts.map(x=>[x,x]),s[k]),
+bar=(k,l,v)=>{key=k;limit=v;s[k]=Math.min(v,s[k]);return slide(k,l,v)},
+ctrl=(html,sub='')=>{$('ctrl').innerHTML='<div class="tools">'+html+'</div>'+sub},
+fill=html=>$('out').innerHTML=html,
+lawlist=n=>D.audit[n].trace.map(t=>t[0]),
+match=(n,H,a)=>H.filter(t=>a.every(([u,v,b=1])=>B(n,t,u,v)===b)),
+matrix=(n,h,g=h)=>'<div class="matrix" style="grid-template-columns:repeat('+n+',1fr)">'+count(n*n).map(i=>{let u=1<<(i%n),v=1<<Math.floor(i/n),x=B(n,h,u,v);return '<b '+(x!==B(n,g,u,v)?'style="background:#ffbe8b;color:#702b15"':'class="'+(x?'one':'')+'"')+'>'+x+'</b>'}).join('')+'</div>',
+which=(n,h)=>D.audit[n].trace.find(t=>t[0]===h),
+pick=()=>selnum('n','Rank',[4,6])+selnum('h','Law mask',lawlist(s.n))+btn('Witness','base')+btn('Rival','rival'),
+Q=(h,q,u)=>parity(q&u)^parity(h&D.tri[u])
+function policy(){
+ let e=D.role.example,p=e.tree,x=s.q,path=[],Z=D.charts
+ while(Array.isArray(p)){let u=p[0],b=Q(656,x,u);Z=Z.filter(q=>Q(656,q,u)===b);path.push(['Q('+u+')',b,Z.length]);p=p[b+1]}
+ ctrl(selnum('q','True chart at B = 656',D.charts)+btn('Fits list','fit')+btn('Fails policy','fail'))
+ fill(stats([424,'Bare laws','all five equations hold'],[1,'Policy law','orthogonal complement enforced','teal'],[18,'Compatible charts','out of 36 over this law'],[p?'Fits':'Refuse','Current chart',path.length+' actual role readings',p?'teal':'rust'])+
+ parts('<h2>Pivot and residual hits</h2>'+pairs(D.audit[6].start,j=>j?'good':'role',j=>j?'residual':'pivot')+hint('Chart test after independent law verification','Each role reading below is made now. A matching chart establishes compatibility. The issuer could still have skipped the entire historical procedure.')+table([['Role address','Read','Charts left'],...path]),
+ hint('Where the address came from','The issuer measured the pivot rows. They determine a shear into the orthogonal complement. Dropping those answers leaves their effect visible in the labels.')+'<div class="formula">W = span of residual ends</div><p>The five answers alone are constant. Reproducing all observed schedules with only those answers needs 50,592 distinct initial choices. The full policy needs one.</p>',
+ 'On all 50,592 messages the optimal compatibility panel takes two, three or four role questions in the worst case. Here three fixed tests suffice at 2, 21 and 8.'))
+}
+function challenge(){
+ let {h,n}=s,a=D.audit[n].start,R=D.proof[n][h],k=R.length;s.drop=Math.min(s.drop,k-1)
+ let g=which(n,h)[4][s.drop],Z=match(n,lawlist(n),R.filter((_,i)=>i!==s.drop))
+ ctrl(pick()+sel('drop','Delete',R.map(([x,y],i)=>[i,x+' · '+y]),s.drop))
+ fill(stats([a.length,'Opening','authenticated hits'],[k,'Supplement','claimed law available'],[Z.length,'After deletion','surviving laws','rust'],[1,'When restored','unique law','teal'])+
+ parts('<h2>Additional positive equations</h2>'+pairs(R,i=>i===s.drop?'bad':'good',i=>i===s.drop?'omitted':'kept')+'<div class="split" style="grid-template-columns:1fr 1fr"><div><h3>Claim '+h+'</h3>'+matrix(n,h,g)+'</div><div><h3>Rival '+g+'</h3>'+matrix(n,g,h)+'</div></div><p>Orange entries differ. Matrix coordinates follow ascending powers of two.</p>',hint('Inspect the missing row','The claimed law answers 1 at ('+R[s.drop]+'). The rival answers 0. All other supplied equations agree.')+'<div class="formula">m = n(n − 2) / 2</div><p>The Pfaffian degree bounds how many variables can remain after affine filtering. A full certificate needs at least '+(k+a.length)+' independent rows.</p>',
+ 'An authenticated reading binds the equation to the chosen specimen. A freely edited list can describe a different law perfectly.'))
+}
+function acquire(){
+ let {h,n}=s,t=which(n,h),a=t[s.mode?2:1],k=a.length,i=Math.min(k,s.step),H=lawlist(n),z=a.slice(0,i),
+ series=[[H.length,H.length],...a.map((r,j)=>{let L=a.slice(0,j+1);return [match(n,H,L).length,match(n,H,L.filter(x=>x[2])).length]})]
+ ctrl(pick()+sel('mode','Plan',[[1,'Positive proof'],[0,'Signed identification']],s.mode),bar('step','Contacts',k))
+ let chart='<svg viewBox="0 0 600 137" role="img" aria-label="Logarithm of surviving counts for signed records and hits only">'+[1,0].map(id=>'<polyline stroke="'+(id?'#a43f1e':'#007767')+'" stroke-width="4" fill="none" points="'+series.map((x,j)=>[10+575*j/k,119-105*Math.log(x[id])/Math.log(H.length)].join(',')).join(' ')+'"/>').join('')+'<path d="M'+(10+575*i/k)+' 2v129" stroke="#182e36" stroke-dasharray="4 3" stroke-width="2"/></svg>'
+ fill(stats([h,'Law','comparison device'],[series[i][0],'Signed survivors','all queried equations','teal'],[series[i][1],'Hit survivors','misses removed','rust'],[z.filter(x=>!x[2]).length,'Misses',i+' paid calls'])+
+ parts('<h2>Actual operands and answers</h2>'+pairs(a,(j,b)=>(j===i-1?'live ':'')+(j>=i?'cold':b?'good':'bad'),(j,b)=>j>=i?'later':b?'hit':'miss')+'<h3>Surviving laws · log scale</h3>'+chart+'<p class="soft">Green keeps signs. Rust keeps hits. Broken line marks this cut. Pale probes show the subsequent path for this specimen.</p>',hint('Three different prices','Worst costs after this opening, paid in actual scalar comparisons.')+table([['Demand','Calls'],['Check a claim',t[3]],['Identify adaptively',n===6?9:4],['Identify with fixed tests',n===6?10:4],['Acquire a positive proof',2*t[3]]])+'<p class="ruled">The miss-first path forces at least '+t[3]+' misses before its signed record can identify the law. A positive proof also needs '+t[3]+' hits.</p>',
+ 'The native program on the turn bench remeasures the opening. Only the positive plan is wired into that program.'))
+}
+function archive(){
+ let V=D.arc.examples,E=V[s.ex],b=s.budget,[a,t]=E.positiveBudget[b],z=E.signedBudget[b]
+ ctrl(sel('ex','Archive',V.map((e,i)=>[i,e.h+' / '+e.q+' · '+e.k+' hits']),s.ex),bar('budget','Old additions allowed',8))
+ fill(stats([E.prefix.length,'Already paid','before the patch'],[z,'Signed archive','fresh calls needed'],[a,'Positive archive','fewest new calls','teal'],[t,'Twelve positives','fresh calls needed',a===t?'teal':'rust'])+
+ parts('<h2>Opening in original coordinates</h2>'+pairs(E.prefix.slice(0,9),(i,v)=>E.base[0].join()==E.prefix[i].slice(0,2).join()?'role':v?'good':'bad',(i,v)=>E.base[0].join()==E.prefix[i].slice(0,2).join()?'pivot':v?'old hit':'old miss')+hint('Fresh calls at each archive allowance','Read down the selected column. All deliveries retain the original five hits.')+table([['Old limit',...count(9)],...['Signed','Positive','Twelve'].map((v,k)=>[v,...E.signedBudget.map((x,i)=>'<span class="'+(b===i?'on':'')+'">&nbsp;'+(k?E.positiveBudget[i][k-1]:x)+'&nbsp;</span>')])]),hint('Full archive witness','Actual new pairs when exactly twelve positives must travel, using up to eight old readings.')+pairs(E.new12,()=> 'role',()=> 'new')+'<p>Reuse '+E.use12.length+' old positives. A shortest proof can cost extra physical work.</p>',
+ 'Reuse lowers the number of 28-call inputs from 338,272 to 3,410. The worst cost for this opening stays at 28. Arbitrary openings have a proved interval of 26 to 28.'))
+}
+
+const programs={}
+function simulate(n,h,b,t){
+ let d=D.run[n],ops=programs[n]??=Uint8Array.from(atob(d.word),x=>x.charCodeAt(0)),X=d.init.slice()
+ X[d.secret]=b+1
+ let last=null,f=0
+ for(let i=0;i<t;i++){
+  let j=4*i,a=ops[j]+256*ops[j+1],c=ops[j+2]+256*ops[j+3],u=X[a],v=X[c],
+  hit=parity((((u&5)<<1)|((u&10)>>1))&v)^((u>>4&&v>>4)?B(n,h,u>>4,v>>4):0)
+  f+=hit;X[c]=v^(hit*u)
+  if(i+1===t)last={a,c,u,v,r:X[c],hit}
+ }
+ return {last,f,status:X[d.status]-1,reply:X[d.reply]-1,A:d.A.map(i=>X[i]-1),P:d.P.map(i=>X[i]-1),ans:d.ans.map(i=>X[i]-1)}
+}
+function bench(){
+ let {n,h,priv}=s,d=D.run[n],t=Math.min(s.tick,d.turns),e=simulate(n,h,priv,t),l=e.last,until=d.cut+d.bill.copy,
+ stage=t===0?'Ready':t<=d.cut?'Acquire':t<=until?'Copy':t===d.turns?'Returned':'Verify',
+ m=lawlist(n).filter(x=>B(n,x,2,1<<(n-2))).length,K=lawlist(n).length,
+ loss=priv*4*m*(K-m)/K**2,arr=x=>'('+ (x>>4)+' | '+(x%16)+')'
+ ctrl(pick()+selnum('priv','Private bit',[0,1])+btn('Start','start')+btn('Probe','probe')+btn('Handoff','cut')+btn('Copy','copy')+btn('Undo service','back'),bar('tick','Issued F18 turns',d.turns))
+ fill(stats([stage,'Stage',fmt(t)+' of '+fmt(d.turns)],[e.f,'Effective',fmt(t-e.f)+' silent'],[t===d.turns?e.status+' / '+e.reply:'Pending','Status / reply','request (2,'+(1<<(n-2))+')','teal'],[loss.toFixed(4),'Merge defect','uniform opening · fixed private bit','rust'])+
+ parts((l?'<h2>Turn '+fmt(t)+' <span class="soft"> / slot '+l.a+' acts on '+l.c+'</span></h2><div class="join"><b>'+arr(l.u)+'</b>on<b>'+arr(l.v)+'</b>→<b class="'+(l.hit?'hit':'')+'">'+arr(l.r)+'</b></div><p>Pairs show specimen and control components. The rightmost pair is the new recipient.</p>':'<h2>All answer rails prepared</h2>')+
+ '<h3 class="ruled">Stored answers · blank and zero share a value</h3><div class="grid" style="grid-template-columns:repeat(7,1fr)">'+e.ans.map((x,j)=>'<div class="tile '+(t<d.ends[j]?'cold':x?'good':'bad')+'">'+(t<d.ends[j]?'·':x)+'</div>').join('')+'</div><p>Protected proof has '+e.A.reduce((x,y)=>x+y,0)+' set rails. The second tape has '+e.P.reduce((x,y)=>x+y,0)+'. Counts describe rails at this cut, including unfinished work.</p>',
+ hint('Cost of the common word','One slot is counted once, including every blank. The comparison calibration and activation rule are supplied.')+table([['Resource','Units'],['Slots',fmt(d.slots)],['Setup sums',d.setupSums],['Hook slots',d.hooks],['Maximum values',d.peak],['Proof transfer',fmt(d.bill.copy)],['Recipient turns',fmt(d.bill.recipient)]])+'<p class="ruled">The header also prepares profile 2 in one turn.</p>',
+ 'Undo service returns the two destinations and removes the presentation copy. The protected proof and answers remain. Rewinding the whole graph also spends the inverse contacts.'))
+}
+function eventView(){
+ let i=s.age,a=D.twins[i-1],distinct=i>=3&&s.ids
+ ctrl(sel('ids','Observer',[[0,'Profiles only'],[1,'Authenticated parent identities']],s.ids),bar('age','Calls completed',96))
+ let ix=[...new Set([1,2,3,...count(4).map(j=>i-3+j)].filter(j=>j>0&&j<=i))]
+ fill(stats([i,'Prefix length','one birth per act'],[distinct?'Split':'Equal','Visible histories','under this observer',distinct?'teal':'rust'],[i>=3?'Yes':'No','Served trace','0 acted on 1'],['No','Omitting trace','0 acted on 1'])+
+ parts('<h2>First divergence and most recent calls</h2>'+table([['Call','Served','Omitting','Shared receipt'],...ix.map(j=>{let [a,b,[x,y,z]]=D.twins[j-1];return [j,...[a,b].map(l=>s.ids?'<b class="'+(j===3?'rust':'blue')+'">'+l+'</b>':'hidden',),x+','+y+' → '+z]})])+'<p class="ruled">Items 0 and 3 both have profile 1 after call two. The third receipt is compatible with either first parent. Identity labels are additional observations.</p>',hint('A second failure mode','Blueprint 13 skips both turns on site 15. Its final answer agrees with genuine contact. The intermediate active tap changes.')+'<h3 class="ruled">Which premise pays?</h3><p>Check an actual transition with a protected tap and a specified fault model. Proving the whole interval also requires coverage. Continuing activity needs an additional rule.</p>',
+ 'The omitting construction can continue forever while serving every other enabled pair. Undoing a value never withdraws an already observed encounter.'))
+}
+function render(){
+ key='';let i=s.tab
+ $('tabs').innerHTML=labels.map((x,j)=>btn(x,'tab'+j,i===j)).join('')+btn('Reset','reset')
+ $('title').textContent=titles[i];$('lead').textContent=lead[i]
+ $('fig').textContent='0'+(i+1)+' / 06';$('source').textContent=['CALIBRATION • ORIGINAL POLICY','PROOF • DELETE ONE','REPLAY • BARE LAWS','PRICING • 499,968 PAIRS','F18 • DIRECT EXECUTION','ORIGIN • TWO RUNS'][i]
+ ;[policy,challenge,acquire,archive,bench,eventView][i]()
+}
+document.addEventListener('click',e=>{
+ let w=e.target.dataset.do;if(!w)return
+ let d=D.run[s.n]
+ if(w.startsWith('tab'))s.tab=Number(w.slice(3))
+ else if(w==='reset')s={...init}
+ else if(w==='fit'||w==='fail')s.q=w==='fit'?0:3
+ else if(w==='base'||w==='rival')s.h=(s.n===6?[656,4882]:[12,22])[+(w==='rival')]
+ else if(['next','prev','end'].includes(w))s[key]=w==='end'?limit:Math.max(0,Math.min(limit,s[key]+(w==='next'?1:-1)))
+ else s.tick=({cut:d.cut,copy:d.cut+d.bill.copy,probe:d.tests.find(j=>j>=s.tick)+1||d.tests[0]+1,start:0,back:d.cut})[w]
+ render();document.querySelector('[data-do="'+w+'"]')?.focus({preventScroll:true})
+})
+document.addEventListener('change',e=>{let k=e.target.id;if(!k)return;s[k]=+e.target.value
+ if(k==='n'){s.h=s.n===6?656:12;s.tick=D.run[s.n].turns;s.drop=s.n===6?6:2}
+ render();$(k)?.focus({preventScroll:true})})
+document.addEventListener('input',e=>{if(e.target.type==='range'){s[key]=+e.target.value;$('now').textContent=fmt(s[key])+' / '+fmt(limit);[,,acquire,archive,bench,eventView][s.tab] instanceof Function&&updateOnly()}})
+function updateOnly(){let old=$('ctrl');old.id='drag';let t=document.createElement('div');t.id='ctrl';old.after(t);[,,acquire,archive,bench,eventView][s.tab]();t.remove();old.id='ctrl'}
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(/^[1-6]$/.test(e.key)){s.tab=+e.key-1;render()}})
+render()
+</script></html>

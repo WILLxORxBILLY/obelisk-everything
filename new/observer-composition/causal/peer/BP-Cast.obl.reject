@@ -1,0 +1,6 @@
+model Bridge {
+ port [t1,t2,t3]
+ compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+generated = turn(t1,t2)
+line bad = line(generated,t1)
