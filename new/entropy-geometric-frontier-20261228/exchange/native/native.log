@@ -1,0 +1,72 @@
+Python 3.12.14 evaluator 7ebc9a8f1048ca96ddd6e04e2296875f9b17a971e4475fedd4516fe7cdabcde4
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exchange.obl 6398ec73ddc99b738cd9711a2342ba139ddaf814225d343b7caa4e56b1b40ff2
+0 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+1 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+2 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+3 force proved {'least_witness': 0, 'status': 'forced', 'value': True}
+4 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+5 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+6 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+7 force proved {'least_witness': 0, 'status': 'forced', 'value': False}
+8 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+9 positive judgments and 9 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity 6d7699dbacfda750a3d389731a2d7a71153a7056ecc030fa365b7cbe433e506b
+'Cert_Exchange.modelD_valid' depends on axioms: [propext]
+'Cert_Exchange.alg_v_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_w_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_x_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_y_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_s_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_t_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_p_verified' depends on axioms: [propext]
+'Cert_Exchange.alg_q_verified' depends on axioms: [propext]
+'Cert_Exchange.j_0_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_1_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_2_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_3_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_4_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_5_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_6_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_7_force_checked' depends on axioms: [propext]
+'Cert_Exchange.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 dc776d0c95fdb85706b87a7e0153ef0d5704d1f9826e17ce616f953818371155
+Mix.obl 457edad21730e0562919960059d6c81aab0921830121e3845518163d82fcbf44
+0 covers proved {'attained_classes': 4, 'status': 'determined'}
+1 covers proved {'attained_classes': 3, 'status': 'determined'}
+2 covers proved {'attained_classes': 8, 'status': 'determined'}
+3 covers proved {'attained_classes': 4, 'status': 'determined'}
+4 covers proved {'attained_classes': 4, 'status': 'determined'}
+5 covers proved {'attained_classes': 3, 'status': 'determined'}
+6 covers proved {'attained_classes': 3, 'status': 'determined'}
+7 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+8 covers refuted {'answers': [0, 1], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+9 covers refuted {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}
+10 covers refuted {'answers': [0, 1], 'collision': [2, 3], 'shared_record': 2, 'status': 'collision', 'supplement_labels': 2}
+11 positive judgments and 11 isolated reversal controls
+Raw certify exit 2 missing StandardComplexity bed856d62c4b85333f520aa956f3f74ac05dbb034459b54a35d3b3870cfbbf6e
+'Cert_Mix.j_0_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_1_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_2_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_3_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_4_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_5_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_6_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_Mix.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Mix.j_8_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Mix.j_9_covers_refuted' depends on axioms: [propext, Classical.choice]
+'Cert_Mix.j_10_covers_refuted' depends on axioms: [propext, Classical.choice]
+Copy without unused import, exit 0 b6ff93b33a804ac817b3b36d11b4bea4f2ccd5ed27cacb3ad4cab1d0447abb15
+Exchange 7 columns agree
+Mix 9 columns agree
+Two-slot squared differences, all tag bases and both relative signs passed
+Verified 4382 raw rows, phase assignment, 4096 advances and signed comparisons.
+Affine rank 264, difference order 265, all 8 translates and 4096 reversible G writes passed
+Any 126736 offsets for 130816 unordered pairs [(1, 122880), (2, 3840), (16, 16)]
+Opposite F 63476 offsets for 65536 unordered pairs [(1, 61528), (2, 1940), (16, 8)]
+Opposite F and G 55160 offsets for 56968 unordered pairs [(1, 53464), (2, 1688), (16, 8)]
+Joint projection, G / signed test / F sign times G / F 1/2 1/117248 3025/8192 1/2
+Two-ray receipt leakage matrix 1071/8192 times identity
+Both exchange words and reversals for every offset passed. Flat control input is zero.
+Single stabilizer acceptance scale 2^-255 on the orbit and 1 on the unloaded window
+PASS

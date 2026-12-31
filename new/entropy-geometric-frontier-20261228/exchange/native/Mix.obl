@@ -1,0 +1,22 @@
+# Supplied two-slot signed amounts. 0 plus, 1 minus, 2 balanced.
+model Mix { case 8 }
+read lefttag = [0,0,0,0,1,1,1,1]
+read righttag = [0,0,1,1,0,0,1,1]
+read phase = [0,1,0,1,0,1,0,1]
+read shift = other(lefttag,righttag)
+read plain = [0,1,2,2,2,2,0,1]
+read paired = [2,2,0,1,0,1,2,2]
+read tagplus = [0,1,0,1,0,1,0,1]
+read tagminus = [0,1,1,0,1,0,0,1]
+read forgotten = [0,1,2,2,2,2,0,1]
+prove covers([plain,paired],phase)
+prove covers(plain,shift)
+prove covers([lefttag,righttag,phase],paired)
+prove covers([tagplus,tagminus],shift)
+prove covers([tagminus,shift],phase)
+prove covers(plain,forgotten)
+prove covers(forgotten,plain)
+refute covers([lefttag,righttag],plain)
+refute covers([lefttag,righttag,plain],phase)
+refute covers([lefttag,righttag,paired],phase)
+refute covers([lefttag,righttag,forgotten],tagplus)

@@ -1,0 +1,32 @@
+# Matched system/reference, one clean writable tag. Opposite F slots.
+model Exchange {
+ port [f,a,r,b,d,e]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+v = other(f,r)
+w = other(v,d)
+x = other(a,b)
+y = other(x,v)
+s = other(x,d)
+t = other(y,d)
+p = other(f,v)
+q = other(f,w)
+case init = [x,s,y,t]
+case plain = [turn(p,turn(f,x)),turn(p,turn(f,s)),turn(p,turn(f,y)),turn(p,turn(f,t))]
+case paired = [turn(q,turn(f,x)),turn(q,turn(f,s)),turn(q,turn(f,y)),turn(q,turn(f,t))]
+read zero = compare(d,init)
+read source = compare(a,init)
+read tag = compare(e,init)
+read moved = compare(a,plain)
+read flipped = compare(a,paired)
+read copied = compare(e,plain)
+read toggled = compare(e,paired)
+prove force(zero,0,other(source,moved),1)
+prove force(zero,0,other(source,flipped),1)
+prove force(zero,0,other(copied,tag),0)
+prove force(zero,0,other(toggled,tag),1)
+prove force(zero,0,other(moved,compare(b,plain)),0)
+prove force(zero,0,other(flipped,compare(b,paired)),0)
+prove force(zero,0,compare(v,init),0)
+prove force(zero,0,compare(w,init),0)
+refute covers([source,moved,flipped],tag)
