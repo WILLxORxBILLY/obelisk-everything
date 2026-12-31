@@ -83,4 +83,4 @@ def tsb(f2):
         good&=all(G[(b,a,cc)]==Fr(bv(m,b),2)*W[(a,cc)] for b in cells for a in B for cc in B)
     return good
 print('third_side_bits: standard swapping meets its form exactly:',tsb({(x,y):int(x==y) for x in B for y in B}),
-      '| negative control, a partial B-C link does not:',not tsb({(x,y):(3 if x==0 else 1)*int(x==y) for x in B for y in B}))
+      '| negative control, with a partial B-C link the standard c and W do not fit:',not tsb({(x,y):(3 if x==0 else 1)*int(x==y) for x in B for y in B}))

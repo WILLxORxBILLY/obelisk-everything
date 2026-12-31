@@ -10,10 +10,12 @@ a fixed multiple of the weight. One round, one way, no errors.
   beside any leftover shared with side 1 (spare links included), takes as many messages as the states it carries apart
   (bessel: Bessel's inequality). free_needs_two_bits: the four charges of step 20 are every two at right angles (bell_orth), so
   carrying side 1's wire whole needs four messages, two bits. third_side_bits: a link to a third side
-  needs two bits too, whatever the protocol: with B as side 1 and A and C together as side 2, B can put one of the four charges
+  that joins a full A–B link needs two bits too, whatever B does and however side 2 fixes up: with B as side 1 and A and C together as side 2, B can put one of the four charges
   on its end of the A–B link first, which on a full link is the same as putting it on A's end, so any protocol that makes a
-  full A–C link leaves side 2 holding one of four charges at right angles. (Its form: the A end of the new link is A's wire,
-  which side 2's fix-up leaves alone; C's end and any leftover are anywhere in side 2.)
+  full A–C link leaves side 2 holding one of four charges at right angles. (Its form: in every branch, before side 2's fix-up,
+  A's end of the joined A–B link is fully linked into side 2; C's end and any leftover are anywhere in side 2. This is needed:
+  the rest of the start may already hold an A–C link, and then no message is needed. A start whose A–B side holds only links
+  that are not full is not covered.)
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
@@ -26,7 +28,8 @@ a fixed multiple of the weight. One round, one way, no errors.
   A–B link; neither is assumed full. no_link_fails and partial_fails: no link, and one link not full, fail the measure.
 A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added (a blank wire changes neither
 the weight nor the measure; that line is not written out). The form of a branch in link_needed_local (weights times unit
-families at right angles) always exists over the real numbers; over a smaller field it is an assumption. least_checks.py checks that the
+families at right angles) always exists over the real numbers; over a smaller field it is an assumption (in third_side_bits, W has size 1 in the field whenever side 2's fix-up has
+entries in the field). least_checks.py checks that the
 usual ways (one full link and four messages; with a spare link; swapping, for swap_links and third_side_bits) meet these
 hypotheses, so the bounds are met. -/
 open Lean.Grind
@@ -678,7 +681,7 @@ theorem swap_links {αA β1 β2 γ μ1 μ2 κ1 κ2 : Type} [DecidableEq κ1] [De
     obtain ⟨K, κ, ks, s, p, Q, hκ, hA, hks, hp, hQ, carry⟩ := cutC
     exact link_needed_local b2 (prodL aA b1) cC ms2 f2 (fun ab => f1 ab.1 ab.2)
       (by rw [nrm_pairs]; exact h1) K κ hκ hA ks hks s p Q hp hQ carry u v
-/-! A link to a third side, whatever the protocol. -/
+/-! A link to a third side that joins a full A–B link, whatever B does. -/
 /-- Side 1 puts charge x on its wire: the charge as a map on (wire, rest) -/
 def Px {ρ : Type} (x : Fin 4) (g : Bool × ρ → F) : Bool × ρ → F := fun b => S [false, true] (fun b1 => bell x (b.1, b1) * g (b1, b.2))
 theorem Px_keep {ρ : Type} (rL : List ρ) (x : Fin 4) (g : Bool × ρ → F) :
@@ -696,13 +699,13 @@ theorem bell_orth2 (x y : Fin 4) : S [false, true] (fun a => S [false, true] (fu
     if x = y then 2 else 0 := by
   have := bell_orth (F := F) x y
   simp only [S, cells] at this ⊢; grind
-/-- **A link to a third side needs two message bits, whatever the protocol** (third_side_bits). Side 1 (B) has a wire b1 and
+/-- **A link to a third side that joins a full A–B link needs two message bits** (third_side_bits). Side 1 (B) has a wire b1 and
 the rest of its cases; side 2 (A and C together) has A's wire a and the rest of its cases. The start: a full link between b1
 and a, times any shared state f2 between the rests (the B–C link, and anything else). Side 1 does any steps, one map per
 message, that together keep the weight. The protocol makes a full link between a and C: every branch, before side 2's fix-up
-(which keeps sizes and leaves a alone), is a sum over leftovers k of a weight c on side 1's cases times W m k, where W m k c'
+(any step of side 2 that keeps sizes, C's or A's), is a sum over leftovers k of a weight c on side 1's cases times W m k, where W m k c'
 puts C's end of the link, in case c', into side 2's rest, every two (c', k) at right angles and of size 1. Then there are at
-least four messages: two bits. No other assumption about the protocol is made: side 1 can put one of the four charges on b1
+least four messages: two bits. This form is the one assumption about the protocol; B's steps are any. The reason: side 1 can put one of the four charges on b1
 first, which on the full link is the same as putting it on a, so side 2 ends up holding one of four charges at right angles -/
 theorem third_side_bits {ρ σ κ' : Type} [DecidableEq κ'] (rL : List ρ) (sL : List σ) (ms : List μ) (ks : List κ')
     (hks : ks.Nodup) (f2 : ρ → σ → F) (hN : 0 < nrm2 rL sL f2)
