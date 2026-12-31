@@ -1,0 +1,110 @@
+model Lifted {
+ port [v1,v2,v4,v8,v5,lens]
+ compare = [[0,1,0,0,0,1],[1,0,0,0,1,1],[0,0,0,1,0,1],[0,0,1,0,1,1],[0,1,0,1,0,1],[1,1,1,1,1,0]]
+}
+v3 = produce(v2,v1)
+v12 = produce(v8,v4)
+v7 = produce(v5,v2)
+v13 = produce(v5,v8)
+v6 = produce(v3,v5)
+v9 = produce(v12,v5)
+v15 = produce(v7,v8)
+v11 = produce(v7,v12)
+v14 = produce(v13,v3)
+v10 = produce(v6,v12)
+case bank = [v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15]
+read init = compare(lens,bank)
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read expected = [1,1,0,1,1,1,0,1,1,1,0,0,0,0,1]
+prove force(zero,0,other(init,expected),0)
+case after1 = [turn(v1,v1),turn(v1,v2),turn(v1,v3),turn(v1,v4),turn(v1,v5),turn(v1,v6),turn(v1,v7),turn(v1,v8),turn(v1,v9),turn(v1,v10),turn(v1,v11),turn(v1,v12),turn(v1,v13),turn(v1,v14),turn(v1,v15)]
+p1 = turn(v1,lens)
+read same1 = compare(p1,after1)
+prove force(zero,0,other(init,same1),0)
+refute force(zero,0,other(init,compare(lens,after1)),0)
+case after2 = [turn(v2,v1),turn(v2,v2),turn(v2,v3),turn(v2,v4),turn(v2,v5),turn(v2,v6),turn(v2,v7),turn(v2,v8),turn(v2,v9),turn(v2,v10),turn(v2,v11),turn(v2,v12),turn(v2,v13),turn(v2,v14),turn(v2,v15)]
+p2 = turn(v2,lens)
+read same2 = compare(p2,after2)
+prove force(zero,0,other(init,same2),0)
+refute force(zero,0,other(init,compare(lens,after2)),0)
+case after3 = [turn(v3,v1),turn(v3,v2),turn(v3,v3),turn(v3,v4),turn(v3,v5),turn(v3,v6),turn(v3,v7),turn(v3,v8),turn(v3,v9),turn(v3,v10),turn(v3,v11),turn(v3,v12),turn(v3,v13),turn(v3,v14),turn(v3,v15)]
+p3 = turn(v3,lens)
+read same3 = compare(p3,after3)
+prove force(zero,0,other(init,same3),0)
+prove force(zero,0,other(init,compare(lens,after3)),0)
+case after4 = [turn(v4,v1),turn(v4,v2),turn(v4,v3),turn(v4,v4),turn(v4,v5),turn(v4,v6),turn(v4,v7),turn(v4,v8),turn(v4,v9),turn(v4,v10),turn(v4,v11),turn(v4,v12),turn(v4,v13),turn(v4,v14),turn(v4,v15)]
+p4 = turn(v4,lens)
+read same4 = compare(p4,after4)
+prove force(zero,0,other(init,same4),0)
+refute force(zero,0,other(init,compare(lens,after4)),0)
+case after5 = [turn(v5,v1),turn(v5,v2),turn(v5,v3),turn(v5,v4),turn(v5,v5),turn(v5,v6),turn(v5,v7),turn(v5,v8),turn(v5,v9),turn(v5,v10),turn(v5,v11),turn(v5,v12),turn(v5,v13),turn(v5,v14),turn(v5,v15)]
+p5 = turn(v5,lens)
+read same5 = compare(p5,after5)
+prove force(zero,0,other(init,same5),0)
+refute force(zero,0,other(init,compare(lens,after5)),0)
+case after6 = [turn(v6,v1),turn(v6,v2),turn(v6,v3),turn(v6,v4),turn(v6,v5),turn(v6,v6),turn(v6,v7),turn(v6,v8),turn(v6,v9),turn(v6,v10),turn(v6,v11),turn(v6,v12),turn(v6,v13),turn(v6,v14),turn(v6,v15)]
+p6 = turn(v6,lens)
+read same6 = compare(p6,after6)
+prove force(zero,0,other(init,same6),0)
+refute force(zero,0,other(init,compare(lens,after6)),0)
+case after7 = [turn(v7,v1),turn(v7,v2),turn(v7,v3),turn(v7,v4),turn(v7,v5),turn(v7,v6),turn(v7,v7),turn(v7,v8),turn(v7,v9),turn(v7,v10),turn(v7,v11),turn(v7,v12),turn(v7,v13),turn(v7,v14),turn(v7,v15)]
+p7 = turn(v7,lens)
+read same7 = compare(p7,after7)
+prove force(zero,0,other(init,same7),0)
+prove force(zero,0,other(init,compare(lens,after7)),0)
+case after8 = [turn(v8,v1),turn(v8,v2),turn(v8,v3),turn(v8,v4),turn(v8,v5),turn(v8,v6),turn(v8,v7),turn(v8,v8),turn(v8,v9),turn(v8,v10),turn(v8,v11),turn(v8,v12),turn(v8,v13),turn(v8,v14),turn(v8,v15)]
+p8 = turn(v8,lens)
+read same8 = compare(p8,after8)
+prove force(zero,0,other(init,same8),0)
+refute force(zero,0,other(init,compare(lens,after8)),0)
+case after9 = [turn(v9,v1),turn(v9,v2),turn(v9,v3),turn(v9,v4),turn(v9,v5),turn(v9,v6),turn(v9,v7),turn(v9,v8),turn(v9,v9),turn(v9,v10),turn(v9,v11),turn(v9,v12),turn(v9,v13),turn(v9,v14),turn(v9,v15)]
+p9 = turn(v9,lens)
+read same9 = compare(p9,after9)
+prove force(zero,0,other(init,same9),0)
+refute force(zero,0,other(init,compare(lens,after9)),0)
+case after10 = [turn(v10,v1),turn(v10,v2),turn(v10,v3),turn(v10,v4),turn(v10,v5),turn(v10,v6),turn(v10,v7),turn(v10,v8),turn(v10,v9),turn(v10,v10),turn(v10,v11),turn(v10,v12),turn(v10,v13),turn(v10,v14),turn(v10,v15)]
+p10 = turn(v10,lens)
+read same10 = compare(p10,after10)
+prove force(zero,0,other(init,same10),0)
+refute force(zero,0,other(init,compare(lens,after10)),0)
+case after11 = [turn(v11,v1),turn(v11,v2),turn(v11,v3),turn(v11,v4),turn(v11,v5),turn(v11,v6),turn(v11,v7),turn(v11,v8),turn(v11,v9),turn(v11,v10),turn(v11,v11),turn(v11,v12),turn(v11,v13),turn(v11,v14),turn(v11,v15)]
+p11 = turn(v11,lens)
+read same11 = compare(p11,after11)
+prove force(zero,0,other(init,same11),0)
+prove force(zero,0,other(init,compare(lens,after11)),0)
+case after12 = [turn(v12,v1),turn(v12,v2),turn(v12,v3),turn(v12,v4),turn(v12,v5),turn(v12,v6),turn(v12,v7),turn(v12,v8),turn(v12,v9),turn(v12,v10),turn(v12,v11),turn(v12,v12),turn(v12,v13),turn(v12,v14),turn(v12,v15)]
+p12 = turn(v12,lens)
+read same12 = compare(p12,after12)
+prove force(zero,0,other(init,same12),0)
+prove force(zero,0,other(init,compare(lens,after12)),0)
+case after13 = [turn(v13,v1),turn(v13,v2),turn(v13,v3),turn(v13,v4),turn(v13,v5),turn(v13,v6),turn(v13,v7),turn(v13,v8),turn(v13,v9),turn(v13,v10),turn(v13,v11),turn(v13,v12),turn(v13,v13),turn(v13,v14),turn(v13,v15)]
+p13 = turn(v13,lens)
+read same13 = compare(p13,after13)
+prove force(zero,0,other(init,same13),0)
+prove force(zero,0,other(init,compare(lens,after13)),0)
+case after14 = [turn(v14,v1),turn(v14,v2),turn(v14,v3),turn(v14,v4),turn(v14,v5),turn(v14,v6),turn(v14,v7),turn(v14,v8),turn(v14,v9),turn(v14,v10),turn(v14,v11),turn(v14,v12),turn(v14,v13),turn(v14,v14),turn(v14,v15)]
+p14 = turn(v14,lens)
+read same14 = compare(p14,after14)
+prove force(zero,0,other(init,same14),0)
+prove force(zero,0,other(init,compare(lens,after14)),0)
+case after15 = [turn(v15,v1),turn(v15,v2),turn(v15,v3),turn(v15,v4),turn(v15,v5),turn(v15,v6),turn(v15,v7),turn(v15,v8),turn(v15,v9),turn(v15,v10),turn(v15,v11),turn(v15,v12),turn(v15,v13),turn(v15,v14),turn(v15,v15)]
+p15 = turn(v15,lens)
+read same15 = compare(p15,after15)
+prove force(zero,0,other(init,same15),0)
+refute force(zero,0,other(init,compare(lens,after15)),0)
+prove reuse(bank,init,[turn(v3),turn(v7),turn(v11),turn(v12),turn(v13),turn(v14)])
+refute reuse(bank,init,[turn(v1)])
+looped = turn(v5,turn(v4,turn(v1,lens)))
+prove force(zero,0,other(init,compare(looped,bank)),0)
+case back = [turn(v1,turn(v1,v1)),turn(v1,turn(v1,v2)),turn(v1,turn(v1,v3)),turn(v1,turn(v1,v4)),turn(v1,turn(v1,v5)),turn(v1,turn(v1,v6)),turn(v1,turn(v1,v7)),turn(v1,turn(v1,v8)),turn(v1,turn(v1,v9)),turn(v1,turn(v1,v10)),turn(v1,turn(v1,v11)),turn(v1,turn(v1,v12)),turn(v1,turn(v1,v13)),turn(v1,turn(v1,v14)),turn(v1,turn(v1,v15))]
+case witnesses = [lens,looped,turn(v1,p1)]
+read test = compare(lens,witnesses)
+read none = [0,0,0]
+read goalbit = [0,1,0]
+prove force(none,0,other(test,goalbit),0)
+prove force(zero,0,other(compare(v1,bank),compare(v1,back)),0)
+prove force(zero,0,other(compare(v2,bank),compare(v2,back)),0)
+prove force(zero,0,other(compare(v4,bank),compare(v4,back)),0)
+prove force(zero,0,other(compare(v8,bank),compare(v8,back)),0)
+prove force(zero,0,other(compare(v5,bank),compare(v5,back)),0)
+prove force(zero,0,other(compare(lens,bank),compare(lens,back)),0)

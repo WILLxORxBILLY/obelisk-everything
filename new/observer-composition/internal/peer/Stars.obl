@@ -1,0 +1,96 @@
+model Stars {
+ port [p0x1,p0x2,p0x3,p0x4,p0x5,p0x6,p0x8,p0x9,p0x10,p0x12,p4x1,p4x2,p4x3,p4x4,p4x5,p4x6,p4x8,p4x9,p4x10,p4x12,p8x1,p8x2,p8x3,p8x4,p8x5,p8x6,p8x8,p8x9,p8x10,p8x12,p12x1,p12x2,p12x3,p12x4,p12x5,p12x6,p12x8,p12x9,p12x10,p12x12,lens]
+ compare = [[0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[1,1,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,1,1,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[1,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,1,1,1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[1,0,1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,1,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,1,0,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0],[1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,0,0]]
+}
+z0q0 = produce(p0x1,p0x2)
+z0q4 = produce(p4x1,p4x2)
+z0q8 = produce(p8x1,p8x2)
+z0q12 = produce(p12x1,p12x2)
+case out0 = [z0q0,z0q4,z0q8,z0q12]
+case make0v1 = [p0x1,p4x1,p8x1,p12x1]
+read seenmake0v1 = compare(lens,make0v1)
+case make0v2 = [p0x2,p4x2,p8x2,p12x2]
+read seenmake0v2 = compare(lens,make0v2)
+read active0 = compare(other(other(other(p0x1,p4x1),p8x1),p12x1),out0)
+z1q0 = produce(p0x5,p0x6)
+z1q4 = produce(p4x5,p4x6)
+z1q8 = produce(p8x5,p8x6)
+z1q12 = produce(p12x5,p12x6)
+case out1 = [z1q0,z1q4,z1q8,z1q12]
+case make1v5 = [p0x5,p4x5,p8x5,p12x5]
+read seenmake1v5 = compare(lens,make1v5)
+case make1v6 = [p0x6,p4x6,p8x6,p12x6]
+read seenmake1v6 = compare(lens,make1v6)
+read active1 = compare(other(other(other(p0x5,p4x5),p8x5),p12x5),out1)
+z2q0 = produce(p0x9,p0x10)
+z2q4 = produce(p4x9,p4x10)
+z2q8 = produce(p8x9,p8x10)
+z2q12 = produce(p12x9,p12x10)
+case out2 = [z2q0,z2q4,z2q8,z2q12]
+case make2v9 = [p0x9,p4x9,p8x9,p12x9]
+read seenmake2v9 = compare(lens,make2v9)
+case make2v10 = [p0x10,p4x10,p8x10,p12x10]
+read seenmake2v10 = compare(lens,make2v10)
+read active2 = compare(other(other(other(p0x9,p4x9),p8x9),p12x9),out2)
+z3q0 = produce(p0x4,p0x8)
+z3q4 = produce(p4x4,p4x8)
+z3q8 = produce(p8x4,p8x8)
+z3q12 = produce(p12x4,p12x8)
+case out3 = [z3q0,z3q4,z3q8,z3q12]
+case make3v4 = [p0x4,p4x4,p8x4,p12x4]
+read seenmake3v4 = compare(lens,make3v4)
+case make3v8 = [p0x8,p4x8,p8x8,p12x8]
+read seenmake3v8 = compare(lens,make3v8)
+read active3 = compare(other(other(other(p0x4,p4x4),p8x4),p12x4),out3)
+z4q0 = produce(p0x4,p0x9)
+z4q4 = produce(p4x4,p4x9)
+z4q8 = produce(p8x4,p8x9)
+z4q12 = produce(p12x4,p12x9)
+case out4 = [z4q0,z4q4,z4q8,z4q12]
+case make4v4 = [p0x4,p4x4,p8x4,p12x4]
+read seenmake4v4 = compare(lens,make4v4)
+case make4v9 = [p0x9,p4x9,p8x9,p12x9]
+read seenmake4v9 = compare(lens,make4v9)
+read active4 = compare(other(other(other(p0x4,p4x4),p8x4),p12x4),out4)
+z5q0 = produce(p0x5,p0x8)
+z5q4 = produce(p4x5,p4x8)
+z5q8 = produce(p8x5,p8x8)
+z5q12 = produce(p12x5,p12x8)
+case out5 = [z5q0,z5q4,z5q8,z5q12]
+case make5v5 = [p0x5,p4x5,p8x5,p12x5]
+read seenmake5v5 = compare(lens,make5v5)
+case make5v8 = [p0x8,p4x8,p8x8,p12x8]
+read seenmake5v8 = compare(lens,make5v8)
+read active5 = compare(other(other(other(p0x5,p4x5),p8x5),p12x5),out5)
+read nil = [0,0,0,0]
+read one = [1,1,1,1]
+prove force(nil,0,other(compare(lens,make0v1),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make0v2),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make1v5),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make1v6),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make2v9),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make2v10),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make3v4),[1,1,0,0]),0)
+prove force(nil,0,other(compare(lens,make3v8),[1,0,1,0]),0)
+prove force(nil,0,other(compare(lens,make4v4),[1,1,0,0]),0)
+prove force(nil,0,other(compare(lens,make4v9),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make5v5),[1,1,1,1]),0)
+prove force(nil,0,other(compare(lens,make5v8),[1,0,1,0]),0)
+prove force(nil,0,other(active0,[1,1,1,1]),0)
+read receipt0 = compare(lens,out0)
+prove force(nil,0,other(receipt0,[0,0,0,0]),0)
+prove force(nil,0,other(active1,[1,1,1,1]),0)
+read receipt1 = compare(lens,out1)
+prove force(nil,0,other(receipt1,[0,0,0,0]),0)
+prove force(nil,0,other(active2,[1,1,1,1]),0)
+read receipt2 = compare(lens,out2)
+prove force(nil,0,other(receipt2,[0,0,0,0]),0)
+prove force(nil,0,other(active3,[1,1,1,1]),0)
+read receipt3 = compare(lens,out3)
+prove force(nil,0,other(receipt3,[0,1,1,0]),0)
+prove force(nil,0,other(active4,[1,1,0,0]),0)
+read receipt4 = compare(lens,out4)
+prove force(nil,0,other(receipt4,[0,0,0,0]),0)
+prove force(nil,0,other(active5,[1,0,1,0]),0)
+read receipt5 = compare(lens,out5)
+prove force(nil,0,other(receipt5,[0,0,0,0]),0)
