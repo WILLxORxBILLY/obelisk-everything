@@ -51,15 +51,34 @@ def main(a,tmp):
     same(py('witness.py',exe),ev/'witness.log')
     runs={}
     for s in ['echo','couple','small','live','compact']:
-        log=py(('access' if s=='live' else s)+'.py',exe)
+        log=py(('access' if s=='live' else s)+'.py','-')
         same(log,ev/(s+'.log'))
         for line in log.decode().splitlines():
             name,*rest=line.split()
             runs[name]=rest
-        print(s,len(log.splitlines()),'receipts rebuilt' if exe=='-' else 'native interpreter passes')
+        print(s,len(log.splitlines()),'receipts rebuilt')
     assert {p.name for p in (root/'native/live').iterdir()}=={s+'.obl.xz' for s in runs} and len(runs)==24
     for i,j in [('Split','SplitAlt'),('Small','SmallShift'),('OpenUndo','OpenUndoAlt'),('IndexStd','IndexShift')]:
         assert runs[i][8]==runs[j][8] and runs[i][7]!=runs[j][7]
+    if exe!='-':
+        import lzma,json,concurrent.futures
+        def check(name):
+            info=runs[name]
+            digest=lambda b:hashlib.sha256(b).hexdigest()
+            raw=lzma.decompress((root/'native/live'/(name+'.obl.xz')).read_bytes())
+            path=tmp/(name+'.obl')
+            path.write_bytes(raw)
+            rec=json.loads(run(exe,'run',path))['payload']
+            assert rec['input']['source_sha256']==info[7]==digest(raw)
+            assert rec['result']['all_satisfied']
+            outputs={key:rec['result']['values'][key] for key in re.findall(r'^read (\w+) =',raw.decode(),re.M)}
+            assert sum(map(len,outputs.values()))==int(info[6])
+            assert digest(json.dumps(outputs,sort_keys=True).encode())==info[9]
+            path.unlink()
+            return name
+        with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            for name in pool.map(check,sorted(runs,key=lambda name:-int(runs[name][2]))):
+                print('Historical interpreter passed',name,flush=True)
     print('Turns, profile sums, audit bits',*[sum(int(v[i]) for v in runs.values()) for i in [2,3,6]])
     print('Receipt replay only. No new interpreter run.' if exe=='-' else 'Fresh interpreter run verified.')
 if __name__=='__main__':
@@ -67,5 +86,6 @@ if __name__=='__main__':
     mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument('--engine',type=Path)
     mode.add_argument('--receipts-only',action='store_true')
+    p.add_argument('--jobs',type=int,default=1)
     p.add_argument('--browser',action='store_true')
     with tempfile.TemporaryDirectory() as d:main(p.parse_args(),Path(d))
