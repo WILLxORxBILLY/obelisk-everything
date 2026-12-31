@@ -1,0 +1,40 @@
+# a,b,c,d are values of a disclosed two-input predicate in lexicographic order.
+model Select { case [u0000,u0001,u0010,u0011,u0100,u0101,u0110,u0111,u1000,u1001,u1010,u1011,u1100,u1101,u1110,u1111] }
+read a = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+
+# Read a column at a time, choosing the first row that wins a comparison.
+read t = other(a,c)
+read u = change(other(b,one),d)
+read row = other(u,change(t,other(c,u)))
+read first = other(a,change(row,t))
+read second = other(b,change(row,other(b,d)))
+read col = other(first,one)
+read win = other(first,change(col,second))
+read anyL = other(a,change(other(a,one),b))
+read anyR = other(c,change(other(c,one),d))
+read possible = other(anyL,change(other(anyL,one),anyR))
+read error = other(possible,win)
+read bad = change(possible,other(a,one))
+read empty = change(other(possible,one),win)
+prove force(one,1,error,0)
+prove force(possible,1,win,1)
+prove force(possible,0,win,0)
+prove force(empty,1,win,"infeasible")
+prove force(bad,1,a,0)
+prove force(possible,1,col,"free")
+prove force(possible,1,row,"free")
+prove force(col,0,first,1)
+prove force(row,1,anyR,1)
+prove covers([a,b,c,d],row)
+prove covers([row,t,a],col)
+refute covers([possible],row)
+refute covers([possible],col)
+refute covers([a,b],row)
+prove build([a,c,row,one],[col],1)
+refute build([a,c,row,one],[col],0)
+prove build([first,second,one],[win],1)
+refute build([first,second,one],[win],0)

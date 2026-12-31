@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 13 · Witness issuance and uniformity](after/issue/REPORT.md) · [Verification](after/issue/README.md) · [Comparison](after/issue/WINDOWS.md) · [Observer](after/issue/OBSERVER.md) · [Port theorem](after/issue/PORTS.md)
+
 **[Report 12 · Uniform repair of exclusion](after/repair/REPORT.md)** · [Verification](after/repair/README.md) · [Reversible tree](after/repair/CAPACITY.md) · [Grid barrier](after/repair/GRID.md) · [Nested calls](after/repair/NESTED.md) · [Packing precision](after/repair/PRECISION.md) · [Interactive atlas](after/repair/atlas.html)
 
 **[Report 11 · Almost-unanimous circuits](after/pure/REPORT.md)** · [Verification](after/pure/README.md) · [Local conditions](after/pure/FLATS.md) · [Rank and cost](after/pure/BIAS.md) · [Program criterion](after/pure/LEAKAGE.md) · [Interactive atlas](after/pure/atlas.html)

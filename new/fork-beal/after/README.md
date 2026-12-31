@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 13 · Witness issuance and uniformity](issue/REPORT.md) · [Verification](issue/README.md) · [Comparison](issue/WINDOWS.md) · [Observer](issue/OBSERVER.md) · [Port theorem](issue/PORTS.md)
+
 [Report 12](repair/REPORT.md) compares repairing one implementation with repairing every implementation. [Atlas](repair/atlas.html) · [Sharp two-level bound](repair/NESTED.md) · [Precision barrier](repair/PRECISION.md)
 
 [Report 11](pure/REPORT.md) studies when a disclosed almost-unanimous circuit can be made zero-error. [Atlas](pure/atlas.html) · [Implementation criterion](pure/LEAKAGE.md)
