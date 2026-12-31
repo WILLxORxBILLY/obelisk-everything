@@ -51,6 +51,8 @@ def run(work, trial="Path", count=9):
     if trial=="Taps": os.chdir(here/"07-walk")
     if trial=="Cycles": os.chdir(here/"08")
     if trial=="Trade": os.chdir(here/"09")
+    if trial=="Borrow": os.chdir(here/"10")
+    if trial=="Route": os.chdir(here/"10"/"route")
     assert sp.check_output([tool,'run',trial+'.obl'])==Path('native.json').read_bytes()
     src=Path(trial+'.obl').read_text()
     changed=0
@@ -85,6 +87,6 @@ def run(work, trial="Path", count=9):
     print(len(modules),'imports and',checked.count('theorem '),'certificate statements checked.')
 if __name__=='__main__':
     import sys
-    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"])
+    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"], ["Borrow"], ["Route"])
     with tempfile.TemporaryDirectory(dir=os.getenv('TMPDIR',here)) as t:
-        run(Path(t).resolve(),*((sys.argv[1],5) if sys.argv[1:] else ()))
+        run(Path(t).resolve(),*((sys.argv[1],6 if sys.argv[1]=="Borrow" else 5) if sys.argv[1:] else ()))

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairFold · Checking a return</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ec;color:#102e40;margin:0 auto;padding:22px 3%;max-width:1080px;font:17px/1.5 system-ui}h1{font:600 clamp(32px,5vw,56px) Georgia;margin:8px 0}h2{font:600 26px Georgia;margin:0 0 12px}small{letter-spacing:.14em;font-weight:700;color:#006960}section{background:white;margin:30px 0;border-top:3px solid #19394b;padding:18px}button,select{font:inherit;border:1px solid #98aaa9;background:#f9fcfb;color:#12384a;border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#cef2ec}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{margin-left:auto}svg{display:block;width:100%;height:auto}p{max-width:80ch}output{color:#006960;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.chart{overflow-x:auto}svg{min-width:700px}section{padding:10px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; RESEARCH NOTES &nbsp; 10</small>
+<h1>Can the comparison survive?</h1>
+<p>Follow a turn back to its resident, a bit through an unknown interruption and a probability difference through the walk. Each view is a conditional experiment. On a narrow screen, scroll the plots sideways.</p>
+<section><h2>01 &nbsp; Two complete visits</h2>
+<nav><label>Bank <select id="bank"><option>E</option><option selected>U</option></select></label>
+<label>Swap <select id="first"></select></label><label>with <select id="second"></select></label>
+<label><input type="checkbox" id="switch"> Switch after pilots</label><button data-id="wires">Save SVG</button></nav>
+<div id="wires" class="chart"></div><output id="why"></output>
+<p>Choose equal indices for straight routing. The two pilots compare the entire diagonal profiles with their straight predictions. The reader sees the aggregate data profile at pin 64. All displayed signals are computed by the three actual turn formulas.</p></section>
+<section><h2>02 &nbsp; Borrowing a parity</h2>
+<nav><label>Available <select id="par"><option value="0">Even</option><option value="1" selected>Odd</option></select></label><label>Fresh starts <select id="starts"></select></label><button data-id="memory">Save SVG</button></nav>
+<div id="memory" class="chart"></div><output id="exact"></output>
+<p>Six bins, three installed sensors, ages 8 through 13. The receiver protects a payload of dimension d and keeps one additional bit. Bars show the minimax advantage over a random guess. A precise probability read would instead give exact recovery.</p></section>
+<section><h2>03 &nbsp; A detector can lose a mode</h2>
+<nav><label>Bins <select id="bins"></select></label><label>Age window <select id="win"></select></label><label>Cut k <select id="cut"></select></label><button data-id="detectors">Save SVG</button></nav>
+<div id="detectors" class="chart"></div><output id="info"></output>
+<p>Each point chooses the largest gap at that sensor over the indicated ages and parity. The earliest maximizing age wins ties. Fractional bits b give absolute error at most 2⁻ᵇ and require disjoint error intervals. Integer transport determines all winners and bit counts. H² at that age is shown as a sample cost indicator.</p></section>
+<script>
+const [W,R]=DATA_HERE;
+const $=id=>document.getElementById(id),ink='#13344a',teal='#00766f',red='#bf4b29',muted='#496479',pale='#e2e9e9'
+function txt(x,y,t,size=16,c=ink,anchor='start',w=400){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function put(id,h,body){$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+id+'">'+rect(0,0,960,h,'white')+body+'</svg>'}
+function opts(id,l,i){$(id).innerHTML=l.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('');$(id).value=i}
+const range=n=>Array.from({length:n},(_,i)=>i),ix=range(8),val=id=>+$(id).value
+const mid=(x,y,t,c=ink,s=17)=>txt(x,y,t,s,c,'middle',600)
+const line=(x,y,u,v,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const B=[22,41,73,134,97,146,148,104]
+function hit(x,y){let z=0;for(let i of ix)if(x>>i&1)z^=B[i]&y;return z.toString(2).split('1').length%2^1}
+function turn(x,y){return y^x*hit(x,y)}
+function wires(){
+ let F=$('bank').value==='U'?[14,13,11,7,16,32,64,128]:ix.map(i=>1<<i),q=ix.slice(),a=val('first'),b=val('second');q[a]=b;q[b]=a
+ let pilot=$('switch').checked?ix:q
+ let lane=(i,j,x,y)=>turn(F[j],turn(x,turn(F[i],y)))^y
+ let read=(p,x,y)=>p.reduce((z,j,i)=>z^lane(i,j,x,y),0)
+ let data=read(q,16,32),honest=read(ix,16,32),bad=hit(64,data^honest)
+ let g=txt(18,36,'Outward',21,ink,'start',700)+txt(325,36,'Return',21,ink,'start',700)+txt(438,36,'Δ word',18,muted)+txt(577,36,'Echo   /   '+$('bank').value+' bank',22,ink,'start',700)
+ for(let i of ix){
+  let y=72+i*40,j=q[i],c=i===j?muted:red
+  g+=mid(33,y,i,muted)+rect(68,y-23,66,30,pale)+mid(101,y,F[i])+line(139,y-8,320,64+j*40,c,i===j?2:4)+rect(325,y-23,66,30,pale)+mid(358,y,F[i])+mid(468,y,lane(q[i],i,16,32),c)
+ }
+ let pass=true
+ for(let i=0;i<2;i++){
+  let x=16<<i,r=read(pilot,x,x),d=read(ix,x,x),ok=r===d;pass=pass&&ok
+  g+=txt(577,85+48*i,'Pilot '+x+'    '+r+' / '+d,19)+txt(858,85+48*i,ok?'PASS':'FAIL',17,ok?teal:red,'start',700)
+ }
+ g+=line(578,158,920,158,pale)+txt(577,195,'Aggregate   '+data+'      Expected   '+honest,19)+txt(577,242,'Bit   '+hit(64,data)+'     '+(bad?'Wrong answer':'Correct answer'),23,bad?red:teal,'start',700)
+ g+=rect(576,272,347,77,pass?(bad?'#ffe7db':'#e4f5ef'):pale)+mid(750,304,pass?(bad?'FALSE ACCEPT':'ACCEPT'):'REJECT',pass&&bad?red:ink,20)+mid(750,331,$('switch').checked?'Straight pilots, then data route':'Shared pilot and data route',muted,16)
+ g+=txt(18,402,'Lane index and resident word   •   Δ = returned word XOR input   •   Data inputs 16, 32',17,muted)
+ put('wires',422,g);$('why').textContent=pass&&bad?'The route changed. The pilots no longer certify the data.':pass?'Both pilot profiles match.':'A mismatch blocks delivery, even if this particular answer happens to be right.'
+}
+function memory(){
+ let p=val('par'),s=val('starts'),r=R[p][s],c=p?red:teal
+ let g=txt(24,37,'Exact lookup   /   '+(p?'odd':'even')+' ages',22,ink,'start',700)+txt(485,37,'Noisy gain   /   ½ − optimal error',22,ink,'start',700)
+ ;['a b','XOR','visible','recover'].forEach((x,i)=>g+=mid(68+102*i,87,x,muted))
+ range(4).forEach(i=>{
+  let a=i>>1,b=i&1,t=a^b,z=p?b:a,y=133+i*51
+  g+=rect(22,y-28,397,41,z?'#e4f5ef':'#f0f3f5')+mid(68,y,a+' '+b)+mid(170,y,t)+mid(272,y,(p?'b':'a')+' = '+z,c)+mid(374,y,(p?'a':'b')+' = '+(z^t))
+ })
+ R[p].forEach((u,i)=>{
+  let y=109+i*44,d=.5-u.decimal
+  g+=txt(487,y,i+1+'×')+rect(534,y-18,255,20,pale)+rect(534,y-18,255*d/(.5-R[p][4].decimal),20,i===s?c:muted)+txt(809,y,d.toFixed(8),17,i===s?c:ink)
+ })
+ g+=txt(22,356,'One protected supplement bit',19,teal,'start',700)+txt(485,356,'Error   '+r.decimal.toFixed(9),21,c,'start',700)+txt(22,397,'2d storage   •   Available parity announced after encoding   •   Bar scale follows selected parity',17,muted)
+ put('memory',418,g);$('exact').textContent='Exact error   '+r.risk+'    ·    '+r.vertices+' frontier vertices'
+}
+function detectors(){
+ let n=Object.keys(W)[val('bins')],k=val('cut'),D=W[n][val('win')],m=D.curves[0].length,dx=830/m,X=i=>80+dx*(i+.5)
+ let top=Math.ceil(Math.max(...D.curves.flat().map(q=>q[1]))/4)*4,Y=b=>318-235*b/top
+ let g=txt(22,37,n+' bins   /   ages '+D.A+' – '+D.L,23,ink,'start',700)+txt(540,37,'Minimum calibration bits',19,muted)+rect(X(k)-dx*.43,65,.86*dx,261,'#f6f2e7')
+ for(let i=0;i<=4;i++){let b=top*i/4;g+=line(79,Y(b),910,Y(b),pale)+mid(47,Y(b)+5,b,muted)}
+ range(m).forEach(i=>g+=mid(X(i),351,i+1,i===k?ink:muted))
+ let note=[]
+ D.curves.forEach((A,p)=>{
+  let c=p?red:teal,j=p?'Odd':'Even'
+  A.forEach(([t,b],i)=>{
+   if(b===null)return
+   if(i&&A[i-1][1])g+=line(X(i-1),Y(A[i-1][1]),X(i),Y(b),c,2.6)
+   g+='<circle cx="'+X(i)+'" cy="'+Y(b)+'" r="'+(i===k?7:4)+'" fill="'+c+'"/>'
+  })
+  let [t,b,d,h]=A[k],x=25+464*p
+  g+=txt(x,404,j+'    '+(b?b+' bits at tick '+t:'blind'),20,c,'start',700)+txt(x,436,'Gap   '+d.toExponential(4)+'      H²   '+h.toExponential(4),17)
+  note.push(j+'   '+(b?'1/H² ≈ '+(1/h).toExponential(4):'blind'))
+ })
+ g+=mid(500,375,'Cut k   /   bins to the left',muted,16)
+ put('detectors',464,g);$('info').textContent='Cut '+(k+1)+'    ·    '+note.join('    ·    ')
+}
+function reset(){
+ let n=Object.keys(W)[val('bins')];opts('win',W[n].map(d=>d.A+' – '+d.L),8);opts('cut',range(n>>1).map(i=>i+1),(n>>1)-1);detectors()
+}
+opts('first',ix,2);opts('second',ix,3);opts('bins',Object.keys(W),5);opts('starts',[1,2,3,4,5],4)
+for(let [id,fn] of Object.entries({bank:wires,first:wires,second:wires,switch:wires,bins:reset,win:detectors,cut:detectors,par:memory,starts:memory}))$(id).onchange=fn
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{let id=b.dataset.id,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+reset();wires();memory()
+</script></html>
