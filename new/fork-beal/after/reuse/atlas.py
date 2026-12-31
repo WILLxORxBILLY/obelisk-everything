@@ -3,7 +3,10 @@ import json,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
 D={k.split("/")[-1]:json.loads((root/(k+".json")).read_text())
-   for k in ("acquire","compiler","hard/switch","native/route","native/scalar")}
+   for k in ("acquire","compiler","hard/switch","native/route","native/scalar","gap","tester/audit","receiver","install")}
+for i,case in enumerate(D["audit"]["cases"]):
+    assert D["gap"]["data"][i]["cells"]==case["grid"]
+
 def safe(x):
     if isinstance(x,dict):return {k:safe(v) for k,v in x.items()}
     if isinstance(x,list):return list(map(safe,x))

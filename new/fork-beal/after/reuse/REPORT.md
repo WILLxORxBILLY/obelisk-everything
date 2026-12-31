@@ -1,6 +1,6 @@
 # Report 17 · Learning an elementary comparison and testing its return
 
-[Interactive atlas](atlas.html) · [Verification and replay](README.md) · [Report 16](../closure/REPORT.md) · [December 21 sources](../../PROVENANCE.md)
+[Interactive atlas](atlas.html) · [Verification and replay](README.md) · [Report 16](../closure/REPORT.md) · [December 21 sources](../../PROVENANCE.md) · [Sharp audit](SHARP.md) · [Exact receiver](STRUCTURE.md)
 
 ## 1. Which observation belongs to this source?
 
@@ -35,3 +35,11 @@ Even successful global reuse on all candidates leaves a hard fixed-record comple
 The exact minimum rejection probability on independent uniform inputs is **27/64**, in every rank with invalid calibrated products. Equality holds exactly for one nonassociative five-dimensional block plus ordinary lines, up to orthogonal change of coordinates. Conditioning away guaranteed agreements improves the probability and costs at most $2r-7$ scalar reads. Random passes are evidence with a stated miss rate. An exact acceptance needs its own certificate.
 
 On the common 36-profile positive bank a redundant eight-resident comparison gives the same aggregate and every expected all-hit answer. All the actual modeled returns go to the same actor. The joint vector is 12 as in U, then 60 on reuse, where U gives 12. This changes the resident-count premise of the six-basis routing theorem. It isolates compression loss from the separate substitution attack.
+
+## 6. Can the receiver verify instead of trusting reuse?
+
+[Theorem and cost](STRUCTURE.md) · [Lean width proof](Width.lean) · [Source checker](wiring.py) · [End-to-end native record](install.log)
+
+Yes, under a weaker enforceable architecture condition. For stable binary replies formed from at most $r+k$ triple products of linear forms, each leg may have an independent projection. At fixed excess $k$, **deterministic recovery with exact refusal uses $\Theta(r^2)$ scalar queries** and polynomial computation. The proof uses a classical commutator bound followed by low-rank rectangle tests at recursively verified cuts. It does not assume valid calibration or a supplied hidden basis. The query bound counts paid requests. The version attaining quadratic order has a potentially high polynomial preparation cost. A simpler version pays an extra logarithmic factor.
+
+The native verifier learned both six-resident frames, checked their continuations and refused both bad eight-resident programs. Trusting an unverified channel budget is unsound. The unrestricted calibrated oracle still needs $\binom{r-1}{3}$ exact queries for the combined task. For physical adoption the missing evidence is a faithful, continuing link between the checked program and this actual source.

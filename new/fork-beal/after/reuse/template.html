@@ -33,9 +33,9 @@ sea='#14566f',rust='#ac461e',
 plot=(series,labs,desc)=>{let high=Math.max(1,...series.flat()),n=labs.length,X=i=>68+406*i/(n-1),Y=v=>182-153*v/high;
 return svg(218,join([0,.25,.5,.75,1].map(p=>line(66,Y(p*high),481,Y(p*high))+text(60,Y(p*high)+5,Math.round(p*high*10)/10,'#637686','end')))+join(labs.map((s,i)=>text(X(i),204,s)))+join(series.map((v,j)=>`<polyline fill="none" stroke="${[sea,rust,'#5448ad'][j]}" stroke-width="3" points="${v.map((y,i)=>[X(i),Y(y)].join(',')).join(' ')}"/>`+join(v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="${j?3:5}" fill="${[sea,rust,'#5448ad'][j]}"/>`)))),desc)};
 
-const st={n:1,model:1,panel:1,test:13,sample:4,step:4,rank:13,ctrl:32,face:0,cn:2,variant:1,who:1};
+const st={gap:0,gx:1,trials:3,mode:0,twin:2,seed:2,second:1,bank:1,calls:0,sz:4,n:1,model:1,panel:1,test:13,sample:4,step:4,rank:13,ctrl:32,face:0,cn:2,variant:1,who:1};
 let section=0;
-function pick(k,v){st[k]=+v;if(k==="sample")st.step=0;draw()}
+function pick(k,v){st[k]=+v;if(k==="gap")st.gx=1;if(k==="bank")st.calls=0;if(k==="sample")st.step=0;draw()}
 const press=(k,v,l,a=false)=>`<button class="${a?'on':''}" onclick="pick('${k}',${v})">${l}</button>`;
 const detail=(t,v)=>`<details><summary>${t}</summary>${word(v)}</details>`;
 
@@ -123,7 +123,54 @@ function forge(){
  grid(box('Altered returns on passing paths',plot([arr(p.n+1).map(i=>a.partial.edits[i]||0)],arr(p.n+1),'Scalar path passing counts by number of edits')+cap('Horizontal axis counts changed returns. The line includes scalar-only imitations.')+msg(a.composite.passes?'Three changes first suffice after adding the joint witness and repeat.':'No mapping imitates the target with this joint witness.',!!a.composite.passes)),
  box('Fixed tensor · rank six',matrix(b.trace.map(row=>bits(row[4],10).split('').reverse().map(Number)))+cap('Seven rows in the ten-dimensional defect space. Blue entries are 1. Defect 72 pairs to zero on all seven.')+msg('The hidden tensor sends 1 → 40 → 0 under selector 4. Reuse fails despite a unique reusable completion.',true)+bar('Unique fit among 1,024 inputs',432/1024)+bar('Actually reusable',32/1024,rust)))
 }
-const names=['Challenge','Custody','Split','Cost','Eliminate','Fourth leg','CNF','Forgery'],pages=[bridge,faults,learn,price,closePanel,four,hard,forge];
+
+const gapSel=()=>sel('gap','Rank · defect',D.gap.data.map(c=>c.r+' · '+c.mask),st.gap);
+const pc=p=>(p*100).toFixed(3)+'%';
+function sharp(){
+ const c=D.gap.data[st.gap],n=1<<c.r,rate=c.miss/(st.mode?c.independent:n*n),lo=27/64*n*n/(st.mode?c.independent:n*n),t=st.trials+1,j=286/n;
+ let paths=join(c.cells.map((s,i)=>join(Array.from(s,(u,l)=>u==='1'?fill(93+j*l,12+j*i,j+.12,j+.12,st.mode?plum:rust,0):''))));
+ return head('The worst invalid product fails 27 times in 64','Every minimizer is one five-dimensional nonassociative block plus ordinary lines. On each trial a single disagreement certifies failure.','Sharp for uniform pairs','')+
+ row(gapSel(),togg('mode',['All pairs','Independent mod unit']),sel('trials','Trials',arr(15).map(i=>i+1),st.trials))+
+ stats([c.miss,'failed pairs'],[st.mode?c.independent:n*n,'eligible pairs'],[pc(rate),'case rejection'],[st.mode?2*c.r-7:2*c.r,'max calls / trial'])+
+ grid(box('Reuse grid · selector x down, y across',svg(327,fill(93,12,286,286,soft,0)+paths+text(80,22,0,muted,'end')+text(80,296,n-1,muted,'end')+text(98,317,0)+text(375,317,n-1),'All input pairs. Dark squares mean non-idempotent on this pair.')+cap('Dark cells are exact failures. The independent version omits guaranteed passes only. The first three grids match every native bit.')),
+ box('Confidence after '+t+' fresh trials',bar('Peer lower bound',3/16,muted)+bar('Sharp lower bound · invalid',lo,sea)+bar('Worst miss · invalid',Math.pow(1-lo,t),rust)+msg(c.miss?`This fixed input escapes all ${t} trials with probability ${pc((1-rate)**t)}. A pass supplies no exact certificate.`:'The identity frame passes every trial. The lower bound applies only to invalid forms.',!!c.miss)+cap('One-sided error assumes the calibrated, stationary, honest scalar interface. It does not price an adaptive substitution or a noisy apparatus.')))
+}
+function collision(){
+ let c=D.gap.data[st.gap],N=c.N,m=c.m,x=st.gx,a=c.T[x],h=c.rank[x],good=c.good.includes(x),vals=c.pairs.slice(0,N),w=435/N;
+ return head('Count good pairs by their sum','A bad selector that is the sum of two good ones contributes a nonzero commutator killed by evaluation. That extra kernel direction halves the bucket limit.','General counting proof','')+
+ row(gapSel(),sel('gx','Selector x',arr(1<<c.r),x))+
+ stats([N,'central index N'],[m,'good cosets m'],[h,'rank of Kₓ'],[a,'rank of Tₓ'])+
+ grid(box('Good-pair counts for raw sums',svg(208,join(arr(1<<c.r).map(i=>{let n=c.pairs[i],w=456/c.pairs.length;return fill(30+w*i,175-144*n/m,w-.8,144*n/m,i===x?plum:c.good.includes(i)?sea:rust,1)}))+line(30,176,486,176)+text(18,36,m)+text(30,197,0)+text(484,197,c.pairs.length-1),'Bar heights are good pairs per coset, repeated on each raw lift')+legend('Good sum','Bad sum')+cap('The selected bar is purple. Repeated labels from central directions have equal counts.')),
+ box('Why the bound improves',rule('Zero','m pairs','Each successful coset pairs with itself.')+rule('Good','At most N / 4 away from zero','A noncentral projection exposes two independent mixed entries.')+rule('Bad','At most N / 8','Any occupied bad bucket forces at least eight distinct commutators.')+msg(`x = ${x} has ${c.pairs[x]} good pairs per lift after dividing by the centre. Bound ${a===0?m:good?N/4:N/8}.`)))
+}
+const parity=x=>{let p=0;while(x){p^=1;x&=x-1}return p};
+function excess(){
+ let L=[[14,13,11,7,16,32],D.audit.eight.factors,D.audit.positive.factors][st.twin],n=L.length,x=st.seed,y=st.second,project=z=>L.map(a=>parity(a&z)),back=A=>A.reduce((s,e,i)=>s^(e?L[i]:0),0),mul=(a,b)=>a.map((u,i)=>u*b[i]),X=project(x),Y=project(y),M=mul(X,Y),v=back(M),N=project(v),W=mul(X,N),q=back(W);
+ return head('The same return can lose the comparison','Try the normalized inputs 2 and 1 from the native launches 16 and 32. Each lane returns to its own actor. Only the aggregate survives between calls.','Exact binary simulation','')+
+ row(togg('twin',['U · basis','D · extra ports','H · positive']),sel('seed','x',arr(64),x),sel('second','y',arr(64),y),`<button onclick="st.seed=2;pick('second',1)">Native pair</button>`)+
+ stats([n,'actual lanes in model'],[v,'first product'],[q,'repeated product'],[v===q?'pass':'fail','local reuse'])+
+ grid(box('From residents to one six-bit word',table(['Actor','x','y','Both','Lift','Again'],L.map((z,i)=>[z,X[i],Y[i],M[i],N[i],W[i]]))+cap('Lift measures the retained aggregate against each original resident. Again selects that lift by x.')),
+ box('What the compression erased',matrix([M,N,M.map((t,i)=>t^N[i])])+cap('Selected · lifted · difference')+svg(160,card(2,8,143,53,'Lane word',M.join(''))+line(145,34,177,34)+card(177,8,145,53,'Aggregate',bits(v,6),sand)+line(322,34,355,34)+card(355,8,143,53,'Lift',N.join(''))+line(425,61,425,92)+card(355,92,143,53,'Reselect',bits(q,6),q===v?soft:sand),'Measured compression before the second selection')+msg(st.twin===2?'H generates exactly the same 36 positive profiles as E and U. Its all-hit replies agree with U.':st.twin===1?'D uses extra declared ports outside the common generated bank.':'U has no kernel. Every lane word is recovered.',q!==v)))
+}
+
+
+function controller(){
+ let c=D.install[st.bank],q=c.path[st.calls],pos=0,labels=['Discover','Slice','Cut','Leaf','Reuse'],width=c.cost.concat([c.path.length-c.cost.reduce((a,b)=>a+b)]),blocks=join(width.map((n,i)=>{let w=447/c.path.length,st=25+pos*w;pos+=n;return n?fill(st,20,n*w-1,38,[plum,sea,muted,rust,'#287759'][i],2):''}));
+ return head('Read only the released bit','Run the fixed learner and certificate checker against four declared installations. The receiver is denied the header and the individual lane outputs.','Native receipts','')+
+ row(sel('bank','Installed list',D.install.map(t=>t.key),st.bank),sel('calls','Receipt',c.path.map((_,i)=>i+1),st.calls))+
+ stats([c.m,'residents'],[c.charged.calls,'native requests'],[c.charged.turns,'turns incl. undo'],[c.charged.sourceBytes,'source bytes'])+
+ grid(box('Requests in order',svg(98,blocks+text(25+(st.calls+.5)*447/c.path.length,76,'▲',rust)+text(25,94,'1')+text(472,94,c.path.length),'Receipt positions by stage')+table(['Stage','Calls'],labels.map((l,i)=>[l,width[i]]))+msg(c.result?'Frame recovered and checked · '+c.result.join(' '):'Refused. A bad path cannot be released as a valid frame.',!c.result)),
+ box('Receipt '+(st.calls+1),table(['x','y','z','bit','Bytes'],[q.slice(0,5)])+blockbits(q.slice(0,3),6)+cap('Public masks x, y and z in reference coordinates, low bit first.')+detail('Input SHA-256',q[5])+detail('Reply SHA-256',q[6])+msg('These digests identify reproducible evaluator files. They cannot certify physical execution or control the next launch.')))
+}
+function fold(){
+ const a=D.receiver.sizes,t=a[st.sz],n=t[0];
+ return head('Certify the geometry without assuming reuse','Three independent binary projections may share r + k product channels. A verified architecture gives a rank bound across every checked cut. Fixed k permits exact quadratic certification.','Conditional theorem','')+
+ row(sel('sz','Rectangle side',a.map(u=>u[0]),st.sz))+
+ stats([n*n,'all entries'],[t[1],'folded mask pairs'],[2,'rectangle rank cap'],[pc(t[1]/(n*n)),'price vs table'])+
+ grid(box('One recursive cut',svg(229,fill(26,10,102,102,soft)+fill(131,115,102,102,soft)+fill(131,10,102,102,sand)+fill(26,115,102,102,sand)+text(77,63,'Recurse')+text(182,63,'Test zero')+text(77,169,'Test zero')+text(182,169,'Recurse')+text(269,51,'1   Demand a projection',sea,'start')+text(269,94,'2   Test both rectangles',rust,'start')+text(269,137,'3   Swap the fixed leg',sea,'start')+text(269,180,'4   Check both children',sea,'start'),'Two coloured cross rectangles and two recursive principal blocks')+cap('An identity slice bounds each commutator rank by 2k. For tied odd channels the two rectangles are transposes and each has rank at most k.')),
+ box('Fast panel · rank two',table(['Side','Binary tests','All entries'],a)+msg('Small cuts can cost more than direct reading. The theorem allows the cheaper direct fallback. The fast design has a logarithmic overhead. The fixed-k quadratic design uses a costlier local search.')+cap('An unverified width breaks the proof. Mask 288 fools the 73-call path if zero excess is falsely supplied.')))
+}
+const names=['Challenge','Custody','Split','Cost','Eliminate','Fourth leg','CNF','Forgery','Sharp audit','Collisions','Compression','Receiver','Width'],pages=[bridge,faults,learn,price,closePanel,four,hard,forge,sharp,collision,excess,controller,fold];
 function draw(){ $('page').innerHTML=pages[section]();document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',section===i);b.setAttribute('aria-pressed',section===i)}) }
 function tab(i){section=i;draw()}
 document.querySelector('nav').innerHTML=join(names.map((n,i)=>`<button onclick="tab(${i})">${String(i+1).padStart(2,'0')} &nbsp; ${n}</button>`));draw()

@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as w:
     cmd=['lean','-j2','-DwarningAsError=true']
     names=[]
     total=0
-    for name in ['Split','Four','Audit','hard/Switch','native/Route']:
+    for name in ['Split','Four','Audit','Width','hard/Switch','native/Route']:
         f=root/(name+'.lean')
         doc=f.read_text()
         assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|run_cmd)\b',doc)

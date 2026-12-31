@@ -44,6 +44,11 @@ Run without write flags for verification. Native model headers describe fixture 
 6. [Fourth moment and incidence](figures/four.png)
 7. [Literal SAT controls](figures/cnf.png)
 8. [Stable defect and post-test forgery](figures/forgery.png)
+9. [Sharp probability grid](figures/audit.png)
+10. [Good-pair count](figures/collision.png)
+11. [Positive overcomplete bank](figures/excess.png)
+12. [Receiver ledger](figures/receiver.png)
+13. [Width and cut panel](figures/fold.png)
 
 [FOUR §F4](FOUR.md#f4-discovering-a-family-from-a-fixed-panel) explains the [compiler](compiler.py) and [controls](compiler.json). Run the following here. The renderer uses Python Playwright and /usr/bin/chromium. Exact PNG comparisons use the recorded Chromium build and system fonts. On another installation regenerate into a disposable copy using the render script's --write option and compare visually.
 
@@ -66,4 +71,23 @@ python3 -IB gap.py | diff -u gap.log -
  python3 -IB verify.py "$BIN" --kernel "$KERNEL" | diff -u verify.log -
  python3 -IB audit.py "$BIN" | diff -u audit.log -
 )
+~~~
+
+## Exact receiver and complete replay
+
+[Theorem 6](STRUCTURE.md) · [Lean](Width.lean) · [Dependency log](Width.log) · [Wiring checker](wiring.py) · [Receiver](receiver.py) · [Fold tests](receiver.log) · [Native driver](install.py) · [Receipts](install.json)
+
+Width proves the binary channel bound by a two-bit encoding. The recursive recognition, extension-field masks and asymptotic analysis are written proofs. The greedy local search is constructive, with a high polynomial exponent. The finite runs exercise coordinate, tiling and folded implementations and independent projection controls. They do not benchmark the asymptotic crossover. The native emitter exercises finite powers of the existing dictionary.
+
+For a single command set **absolute** paths and export REPO, M, BIN and KERNEL as above. See [original dictionary modules and executable hash](../../native/README.md) and [unedited certificate support](../../standard/README.md#unedited-native-certificates). The full replay needs scripts in the surrounding study, so preserve the folder structure.
+
+~~~sh
+bash replay.sh
+~~~
+
+[Replay script](replay.sh) compares every new verification log, including the additional commands below.
+
+~~~sh
+python3 -IB receiver.py | diff -u receiver.log -
+python3 -IB install.py "$BIN" | diff -u install.log -
 ~~~

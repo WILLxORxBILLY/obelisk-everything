@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     page.set_content((root/'atlas.html').read_text())
     page.evaluate('document.fonts.ready')
     check()
-    for i,name in enumerate(["challenge","custody","split","cost","eliminate","four","cnf","forgery"]):
+    for i,name in enumerate(["challenge","custody","split","cost","eliminate","four","cnf","forgery","audit","collision","excess","receiver","fold"]):
         tab(i)
         assert page.evaluate("() => [...document.querySelectorAll('select')].every(x=>Number(x.value)===st[x.id])")
         page.evaluate('document.activeElement.blur();scrollTo(0,0)')
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
             check()
     for width in [810,768,390,320]:
         page.set_viewport_size(dict(width=width,height=820))
-        for i in range(8):tab(i)
+        for i in range(13):tab(i)
         print("PASS responsive",width)
     def click(name):
         page.get_by_role('button',name=name,exact=True).click()
@@ -71,4 +71,22 @@ with sync_playwright() as pw:
     tryall('n',2)
     tryall('who',2)
     print('PASS native routes, split traces, inference panels, fourth moments and literal SAT controls')
+    tab(8)
+    tryall('gap',6)
+    tryall('mode',2)
+    tryall('trials',15)
+    tab(9)
+    tryall('gap',6)
+    tryall('gx',32)
+    tab(10)
+    tryall('twin',3)
+    tryall('seed',64)
+    tryall('second',64)
+    tab(11)
+    for i in range(4):
+        select('bank',i)
+        select('calls',page.locator('#calls option').count()-1)
+    tab(12)
+    tryall('sz',5)
+    print('PASS rejection rates, collision fibres, 64 launch masks in both legs, 4 receivers and 5 cut sizes')
     browser.close()
