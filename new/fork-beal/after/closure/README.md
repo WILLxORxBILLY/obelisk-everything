@@ -25,3 +25,10 @@ python3 -IB norm.py | diff -u norm.log -
 | 6 | [source](case6.source.gz) | [reply](case6.reply.gz) | [cnf](case6.cnf.gz) | [model](case6.model.gz) |
 | 10 | [source](case10.source.gz) | [reply](case10.reply.gz) | [cnf](case10.cnf.gz) | [model](case10.model.gz) |
 | 16 | [source](case16.source.gz) | [reply](case16.reply.gz) | [cnf](case16.cnf.gz) | [model](case16.model.gz) |
+
+* [A1–5 · Selective aperture](aperture/README.md) · [Window](aperture/Window.obl) · [Guard](aperture/Guard.obl) · [Native data](aperture/runs.json) · [All replay commands](aperture/README.md#a5-reproduction)
+* [Joint Lean rebuild](verify.py) · [Dependencies](rebuild.log)
+
+~~~sh
+python3 -IB verify.py /path/to/mathlib4 | diff -u rebuild.log -
+~~~

@@ -27,3 +27,11 @@ With the additional promise of a nonempty response, real rank below three on all
 For three complete graphs with private edge bits, each cubic term shares variables with many others. Even with twice the necessary budget, signed prices using only bounded higher-degree interaction and polynomial rank in arbitrary individual orders need superpolynomial total weight. This holds up to interaction degree $o(m/\log m)$ on cliques of side $m$. The restriction is on the price, not an unrestricted computational lower bound.
 
 The compiler uses a uniform subspace of shifts, giving a conservative bound by a mean square on cosets. On literal G1 instances with additional restrictions it charges only the larger event. On 523 input bits, 1,604 quadratic contractions suffice for a 20.37% reservation at a 25% budget and a verified model of a 569,954-bit formula. Extra restrictions can make other proofs much cheaper. The pricing lower bound is for the larger event alone.
+
+## 4. When the aperture itself can be guarded
+
+[Acquisition contract, proof and executable evidence](aperture/README.md)
+
+On an affine history space with acquired bits $Bx+b$ and attained nonconstant obligation $Ax=t$, the exact guard criterion is $\ker B\subseteq\ker A$, positive width $w$ and $s+w\ge\mathrm{rank}(A)$ for paid-product budget $s$. This allows arbitrary shared intermediates, free decoding and adaptive queries in the declared model. An inaccessible history difference defeats any budget.
+
+The shared four-tick fixture uses cuts 012 / 01 / 012 / 01. The native body computes the selected integer sums from a held table and obtains each payload from the same recipient difference as its pilot and address. Monitoring successive deltas catches a triple hit that passes an endpoint check. Joint redirection to an equal copy or an untruthful initial table cannot be detected by the same bytes. The fixed installation, version handoff, custody, host evolution and final inverse are explicit assumptions and costs.

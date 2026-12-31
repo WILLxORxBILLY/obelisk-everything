@@ -1,0 +1,35 @@
+# All cumulative three-cut bits, repeated on the equal shadow. Truth for certification only.
+model Guard {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read first = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read middle = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read last = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read secondHit = other(first,middle)
+read thirdHit = other(middle,last)
+read noExtra = change(other(one,secondHit),other(one,thirdHit))
+read pass = change(first,noExtra)
+read triple = change(first,change(secondHit,thirdHit))
+read genuine = [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+read original = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]
+read linked = change(pass,original)
+prove force(pass,1,first,1)
+prove force(pass,1,secondHit,0)
+prove force(pass,1,thirdHit,0)
+prove force(last,1,pass,"free")
+prove force(triple,1,pass,0)
+prove force(triple,1,last,1)
+prove force(pass,1,genuine,"free")
+prove force(noExtra,1,triple,0)
+prove force(one,0,pass,"infeasible")
+prove force(linked,1,genuine,1)
+prove force(linked,0,genuine,0)
+refute covers([first,middle],pass)
+refute covers([first,last],pass)
+refute covers([middle,last],pass)
+prove covers([first,noExtra],pass)
+prove covers([first,middle,last],pass)
+refute covers([first,middle,last,pass],genuine)
+prove covers([first,middle,last,original],genuine)
