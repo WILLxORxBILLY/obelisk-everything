@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 01 • Four tests of recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw 16px;max-width:1050px;background:#eef2f1;color:#142939;font:17px/1.5 system-ui}header{margin-bottom:32px}h1{font:normal clamp(32px,5vw,56px)/1.08 Georgia;margin:12px 0}article{margin:20px 0 42px;border:1px solid #ccd6d7;background:white}small{font:700 13px monospace;color:#146864;letter-spacing:2px}section{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:16px 24px;background:#f6f8f8}label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}input{max-width:100%;accent-color:#086562}select,button{font:inherit;background:white;border:1px solid #7c929a;border-radius:4px;padding:4px 10px;color:inherit}svg{display:block;width:100%;height:auto}p{padding:0 24px}output{font-weight:650;color:#085855}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #cb6b30}@media(max-width:630px){section{gap:12px;padding:12px}p{padding:0 12px;font-size:15px}.plate{overflow:auto}.plate svg{min-width:695px}}@media print{body{background:white}header,section,p{display:none}article{page-break-inside:avoid;border:none;break-after:page}}
+</style>
+<header><small>OBELISK   /   FRONTIER 01</small><h1>Four tests of recovery</h1>Vary one assumption at a time. Each panel is independent. Scroll a plate horizontally on a narrow screen.</header>
+<article><div class="plate" id="spin"></div><section>
+<label>Singlet-pair fraction <input type="range" id="mix" min="0" max="100" value="100"><output id="pct"></output></label>
+<button id="more">Observe +</button><button id="less">Observe −</button><button id="reset">Clear history</button>
+</section><p id="sp" aria-live="polite"></p><p>Each preparation starts with two spin-2 legs. The pure sector has total spin 3. The second preparation uses two singlets with spectator ends. The circles show the initial outer disk and the disk remaining after the terminal count is known. Bars update after each outcome. Changing the preparation clears the history.</p></article>
+<article><div class="plate" id="weyl"></div><section>
+<label>Cyclic order d <input id="dim" type="range" min="2" max="16" value="8"></label>
+<label>Shift h in units of π/4 <input id="shift" type="range" min="0" max="7" value="1"></label>
+</section><p id="wp" aria-live="polite"></p><p>Left, the coefficient moduli of parity in the ordinary displacement basis for a cyclic group. Right, a separate gauged memory test. Compare the two marked starting phases after a branch-labelled translation. A symmetric incoherent average would keep the two replies equal.</p></article>
+<article><div class="plate" id="response"></div><section>
+<label><input id="three" type="checkbox" checked>Include background 3</label>
+<label>Signature copies k <select id="k"><option>0</option><option selected>1</option></select></label>
+<label>Bosonic copies j <input id="j" type="range" min="0" max="15" value="0"></label>
+</section><p id="rp" aria-live="polite"></p><p>Each pair represents kS + jB, with 2S = 2B. A single background leaves a collision in every column. The second separates it. These are ideal evaluations on closed four-manifolds, with no assumption about single-shot phase measurements.</p></article>
+<article><div class="plate" id="detector"></div><section><label>Charge refinement <select id="mode"><option value="0">Hyperbolic plane</option><option value="1">Anisotropic plane</option><option value="2" selected>Two anisotropic planes</option></select></label></section><p id="dp" aria-live="polite"></p><p>Use the projective bundle of the tautological real line plus three trivial lines. Each label has two bits per plane. The hyperbolic charge is the product of those bits, the anisotropic charge is one on any nonzero pair. Charges add modulo two across planes. A valid cell requires two zero charges with pairing one.</p></article>
+<script>
+const el=id=>document.getElementById(id), val=id=>+el(id).value, ink='#142939', sea='#0a716a', gold='#bc4d26', grey='#526877', pale='#e1eae9', w='#fff', pi=Math.PI
+const t=(x,y,s,size=17,col=ink,align='start',bold=400)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" fill="'+col+'" font-weight="'+bold+'">'+s+'</text>'
+const rect=(x,y,a,b,c)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+c+'"/>'
+const line=(x,y,u,v,c=grey,b=1)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="'+b+'"/>'
+const circ=(x,y,r,c,edge=c,b=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+b+'"/>'
+const label=(x,y,s)=>t(x,y,s,16,grey,'start',600)
+function plate(id,num,title,sub,body,foot){
+el(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 518" role="img" aria-label="'+title+'" font-family="DejaVu Sans, sans-serif"><title>'+title+'</title>'+rect(0,0,960,518,w)+t(32,38,'OBELISK     /     01      +      '+num,14,sea,'start',700)+t(32,82,title,30,ink,'start',600)+t(32,111,sub,17,grey)+line(32,133,928,133,pale,2)+body+line(32,462,928,462,pale,2)+t(32,494,foot,15,grey)+'</svg>'}
+let historyBits=[]
+const fmt=x=>x.toFixed(3)
+function drawSpin(){
+let f=val('mix')/100,x=2,y=2,p=[1,3,5,7,9].map((a,i)=>a*f/25+(i===3?1-f:0)),js=[0,1,2,3,4], mass=1
+const likelihood=j=>(j*(j+1)-(x-y-1)*(x-y))/(2*x*(2*y+1))
+function next(){return x?js.reduce((s,j)=>s+p[j]*likelihood(j),0):0}
+for(let yes of historyBits){
+let weights=js.map(j=>p[j]*(yes?likelihood(j):1-likelihood(j))),z=weights.reduce((a,b)=>a+b)
+mass*=z;p=weights.map(a=>a/z);x-=.5;y+=yes?.5:-.5}
+let prob=next(),V=12*f/25,R=Math.sqrt(1-V)
+let body=label(36,171,'Sector weights after '+historyBits.length+' of 4 exchanges')+label(553,171,'Initial meridian   /   d = 1/5')
+for(let a of [0,.5,1])body+=line(74,390-177*a,467,390-177*a,pale)+t(61,395-177*a,a,14,grey,'end')
+js.forEach(j=>{let X=116+77*j,h=p[j]*177;body+=rect(X-24,390-h,48,h,j===3?gold:sea)+t(X,381-h,fmt(p[j]),14,ink,'middle')+t(X,414,j,16,ink,'middle')})
+body+=t(267,444,'Total pair spin  j',16,grey,'middle')+circ(727,298,100,'#f8dfcc',gold)+circ(727,298,R*100,'#e3f1ec',sea,2)+line(727,298,747,298,ink,2)+line(747,298,747,298-100*Math.sqrt(R*R-.04),sea,2)+line(727,298,747,298-100*Math.sqrt(R*R-.04),ink,2)+t(842,267,'r² = '+fmt(R*R),15,sea)+t(842,298,'V = '+fmt(V),15,gold)+t(842,329,'U = '+fmt(.96-V),15,sea)+t(728,435,'Swept area = '+fmt(V)+' π',16,ink,'middle')
+plate('spin','C  /  2612.47228','A common first reply hides different futures','Initial P(+) = 3/5     •     Singlet-pair fraction '+val('mix')+'%     •     History  '+(historyBits.map(b=>b?'+':'−').join(' ')||'empty'),body,'C2, C4     /     P(history) = '+fmt(mass)+'     •     x = '+x+'     y = '+y+'     •     '+(x?'P(next +) = '+fmt(prob):'Depleted. The final y equals j.'))
+el('pct').value=val('mix')+'%';el('more').disabled=!x||prob<1e-10;el('less').disabled=!x||prob>1-1e-10
+el('sp').textContent=x?'Next plus probability '+fmt(prob)+'. The terminal count removes '+fmt(V)+' of initial squared sign uncertainty.':'Depleted at j = '+y+'. Clear the history to run another preparation.'
+return [prob,...p]}
+function drawWeyl(){
+let d=val('dim'),g=d%2?1:2,h=val('shift'),size=226/d,body=label(38,169,'Parity support   /   d = '+d)+label(461,169,'Squared response   /   h = '+h+'π/4')
+for(let i=0;i<d;i++)for(let j=0;j<d;j++)body+=rect(89+size*i,196+size*j,size-1,size-1,i%g||j%g?pale:sea)
+body+=t(200,446,'translation a →',15,grey,'middle')+t(53,311,'χ',19,ink)+t(330,238,'Teal',15,sea)+t(330,260,g+'/'+d,17,sea)+t(330,312,'Grey',15,grey)+t(330,334,'0',17,grey)
+let ys=[1,.5,0,.5],Y=a=>390-160*a,X=a=>485+49*a
+for(let a of [0,.5,1])body+=line(X(0),Y(a),X(8),Y(a),pale)+t(475,Y(a)+5,a,14,grey,'end')
+for(let i=0;i<=8;i++)body+=t(X(i),411,i,14,grey,'middle')
+for(let [offset,col] of [[1,sea],[-1,gold]]){
+let pts=Array.from({length:241},(_,i)=>X(i/30)+','+Y(Math.cos(pi*(i/30+offset)/4)**2)).join(' ')
+body+='<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="3"/>'+t(offset===1?509:727,206,offset===1?'q = π/4':'q = −π/4',16,col)}
+body+=line(X(h),217,X(h),391,ink)+circ(X(h),Y(ys[(h+1)%4]),7,sea)+circ(X(h),Y(ys[(h+3)%4]),4,gold,w)+t(683,444,'Shift in quarter-π units',15,grey,'middle')
+let a=ys[(h+1)%4],b=ys[(h+3)%4]
+plate('weyl','A  /  2612.49040','Parity support and a translated memory test','Two independent diagnostics     •     cyclic Weyl expansion     /     cos²(q + h)',body,'A3     /     '+(d/g)**2+' of '+d*d+' coefficients survive     •     A2     /     translated replies   '+a+'   and   '+b)
+el('wp').textContent=(g===2?'A flat unitary involution fails the trace test.':'Parity has flat coefficients.')+' The selected shift '+(a===b?'keeps':'separates')+' the two replies'+(a===b?' equal.':'.')
+return [(d/g)**2,a,b]}
+function drawResponse(){
+let k=val('k'),j=val('j'),both=el('three').checked,u=(k+j)%16,v=(k+9*j)%16
+let body=label(37,170,'Columns by first residue  k + j  (mod 16)')+t(910,170,'Cells show j',16,grey,'end')
+for(let x=0;x<16;x++){
+let X=89+52*x;body+=t(X+23,210,x,16,grey,'middle')
+for(let b=0;b<2;b++){
+let n=(x-b+16)%16,Y=222+62*b,hit=x===u&&(!both||v===(b+9*n)%16)
+body+=rect(X,Y,46,54,hit?(b===k?sea:gold):pale)+t(X+23,Y+34,n,19,hit?w:ink,'middle',hit?700:400)}}
+body+=t(30,256,'k = 0',16)+t(30,318,'k = 1',16)+t(89,390,'At g = 1',16,grey)+t(89,425,u+' / 16',27,sea)+t(355,390,'At g = 3',16,grey)+t(355,425,both?v+' / 16':'omitted',27,both?sea:grey)+t(643,390,'Compatible (k, j)',16,grey)+t(643,425,both?'1 of 32':'2 of 32',27,both?sea:gold)
+plate('response','J  /  2612.48683','Two projective-plane probes separate all 32 classes','Twisted ℤ₈     •     k = '+k+'     j = '+j+'     •     shown residues are minus the additive phases',body,'J1     /     k + jg²   modulo 16     •     teal = selected class     •     rust = unresolved alternative')
+el('rp').textContent=both?'The column and second residue determine the row.':'The other row in the selected column agrees at 1. At 3 it differs by a half-turn.'
+return [u,v,both?1:2]}
+for(let id of ['mix','reset'])el(id).addEventListener(id==='mix'?'input':'click',()=>{historyBits=[];drawSpin()})
+for(let id of ['more','less'])el(id).onclick=()=>{historyBits.push(id==='more');drawSpin()}
+for(let id of ['dim','shift'])el(id).oninput=drawWeyl
+for(let id of ['three','k','j'])el(id).oninput=drawResponse
+drawSpin();drawWeyl();drawResponse()
+function drawDetector(){
+let m=val('mode'),r=m===2?16:4,step=236/r
+function q(a){let x=a&1,y=(a>>1)&1;return x*y^(m===0?0:x^y)^(r===16&&a>=4?1:0)}
+let hit=0,first='',body=label(34,169,'Degree-one labels   /   (v, w)')+label(430,169,'Real projective bundle over ℝP²')
+for(let a=0;a<r;a++)for(let b=0;b<r;b++){
+let B=q(a)^q(b)^q(a^b),ok=!q(a)&&!q(b)&&B
+if(ok){hit++;if(!first)first='v = '+a.toString(2).padStart(Math.log2(r),'0')+'     w = '+b.toString(2).padStart(Math.log2(r),'0')}
+body+=rect(86+step*b,189+step*a,step-1,step-1,ok?sea:B?'#e4aa87':pale)
+if(r===4)body+=t(86+step*(b+.5),196+step*(a+.5),ok?'✓':B?'×':'·',20,ok?w:ink,'middle')
+}
+for(let i=0;i<r;i++)body+=t(86+step*(i+.5),442,i,r===4?15:10,grey,'middle')+t(75,189+step*(i+.5)+4,i,r===4?15:10,grey,'end')
+body+=t(429,215,'a = x²Q(v) + xy B(v,w) + y²Q(w)',23)+t(429,253,'w₂ = xy       ∫ x²y³ = 1       x³ = 0',21,grey)+line(429,277,912,277,pale)+t(429,320,hit+' / '+r*r+' admissible',28,hit?sea:gold)+t(429,360,first||'No isotropic pair with unit pairing',18)+t(429,401,hit?'Every teal entry yields phase −1.':'This manifold admits no such field.',17,ink)
+plate('detector','J  /  C28 × B24','Which pairs detect the five-dimensional sign?',el('mode').selectedOptions[0].textContent+'     •     rows v, columns w in binary order',body,'J3     /     teal = admissible     •     tan = pairing one but wrong square     •     grey = pairing zero')
+el('dp').textContent=hit?'Each allowed background has a = w₂. The integral of a Sq¹a is odd.':'No background passes here. A separate Wu identity forces phase +1 on every allowed manifold for this refinement.'
+return hit}
+el('mode').oninput=drawDetector
+drawDetector()
+</script></html>

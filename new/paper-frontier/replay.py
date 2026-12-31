@@ -40,10 +40,11 @@ def sources(work):
         order[m]=f
     visit('ForceDictionary')
     return order
-def run(work):
+def run(work, trial="Path", count=9):
     tool=build(work)
-    assert sp.check_output([tool,'run','Path.obl'])==Path('native.json').read_bytes()
-    src=Path('Path.obl').read_text()
+    if trial=='Sign': os.chdir(here/'01')
+    assert sp.check_output([tool,'run',trial+'.obl'])==Path('native.json').read_bytes()
+    src=Path(trial+'.obl').read_text()
     changed=0
     for m in re.finditer(r'^(prove|refute) ',src,re.M):
         f=work/'negative.obl'
@@ -51,30 +52,31 @@ def run(work):
         r=sp.run([tool,'run',f],capture_output=True)
         assert r.returncode and sum(not j['satisfied'] for j in json.loads(r.stdout)['payload']['result']['judgments'])==1
         changed+=1
-    assert changed==9
-    print('Native replay and nine inverted judgments passed.',flush=True)
+    assert changed==count
+    print('Native replay and all inverted judgments passed.',flush=True)
     lean=os.environ['LEAN36']
     env=dict(os.environ,LEAN_PATH=str(work),PATH=str(Path(lean).parent)+os.pathsep+os.environ['PATH'])
     assert b'4.36.0' in sp.check_output([lean,'--version'])
     modules=sources(work)
-    assert list(modules.values())==Path("imports.txt").read_text().splitlines()
+    assert list(modules.values())==(here/"imports.txt").read_text().splitlines()
     for m in modules:
         name=m.replace('.','/')
         sp.run([lean,'-o',name+'.olean',name+'.lean'],cwd=work,env=env,check=True)
     # Same unused-import restriction as obl-20261223/obl/check.py lines 110–114.
     raw=work/'Raw.lean'
-    r=sp.run([tool,'certify','Path.obl',raw],env=env,capture_output=True)
+    r=sp.run([tool,'certify',trial+'.obl',raw],env=env,capture_output=True)
     if r.returncode:
         assert b'StandardComplexity' in r.stderr+r.stdout, (r.stderr+r.stdout)[:600]
     source=raw.read_text()
     assert source.count('StandardComplexity')==1
     checked=source.replace('import StandardComplexity\n','')
-    assert checked==Path('Path.cert.lean').read_text()
-    log=sp.check_output([lean,'-DwarningAsError=true','-DmaxRecDepth=100000','-DmaxHeartbeats=4000000','Path.cert.lean'],env=env)
+    assert checked==Path(trial+'.cert.lean').read_text()
+    log=sp.check_output([lean,'-DwarningAsError=true','-DmaxRecDepth=100000','-DmaxHeartbeats=4000000',trial+'.cert.lean'],env=env)
     assert b'sorryAx' not in log and b'error:' not in log
     assert log==Path('cert.log').read_bytes()
     print(len(modules),'imports and',checked.count('theorem '),'certificate statements checked.')
 if __name__=='__main__':
-    assert __debug__
+    import sys
+    assert __debug__ and sys.argv[1:] in ([], ["Sign"])
     with tempfile.TemporaryDirectory(dir=os.getenv('TMPDIR',here)) as t:
-        run(Path(t).resolve())
+        run(Path(t).resolve(),*(("Sign",5) if sys.argv[1:] else ()))
