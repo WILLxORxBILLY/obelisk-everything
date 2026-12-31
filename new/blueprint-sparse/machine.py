@@ -128,7 +128,7 @@ class Circuit:
         for s in rails:
             r=self.add(r,self.prod(r,s))
         return self.add(E,r)
-    def respond(self):
+    def respond(self,private=1):
         # Only the receipt and restored bank are accessible at this cut.
         start=self.mark()
         active=self.any(range(R,R+4))
@@ -139,10 +139,10 @@ class Circuit:
                 d=self.add(R+4+j,*(R+k for k in range(4) if mul(i,1<<k)>>j&1))
                 p=self.add(p,self.prod(p,d))
             selected.append(p)
-            w=self.to_axis(p,5)
+            w=self.to_axis(p,private+4)
             answers.append(self.add(self.turn(8+i,w),w))
-        # T_{r_i}(p f1)+p f1 = p x1(r_i) r_i. Read x1 again.
-        ans=self.probe(self.add(*answers),1)
+        # T_{r_i}(p f_private)+p f_private = p x_private(r_i) r_i. Read the same bit again.
+        ans=self.probe(self.add(*answers),private)
         name=self.add(*(self.to_axis(self.add(*(s for i,s in enumerate(selected,1) if i>>k&1)),k) for k in range(6)))
         end=len(self.cmd)
         self.op(K,name);self.op(BIT,ans);self.op(NEXT,name);self.op(NEXT,ans)

@@ -185,6 +185,7 @@ fn execute(ops: &[Op], a: u8, kind: u8) {
 }
 
 fn main() {
+    check_decoder();
     let bytes = fs::read(env::args().nth(1).expect("tape path")).unwrap();
     assert_eq!(bytes.len(), 56642 * 5);
     let ops: Vec<_> = bytes
@@ -229,4 +230,65 @@ fn main() {
     execute(&ops, 83, 2);
     println!("513 batches of 64 complete traces. Every input address, every actor, both comparison polarities when possible. All cuts, pulses and literal inverses passed.");
     println!("All 32832 prefix inverses also restore without issuing the follow block. Its static targets and sources exclude the original request and first receipt.");
+}
+
+fn check_decoder() {
+    let bytes = fs::read(env::args().nth(2).expect("decoder path")).unwrap();
+    assert_eq!(bytes.len(), 35479 * 5);
+    let ops: Vec<_> = bytes
+        .chunks_exact(5)
+        .map(|r| {
+            let t = usize::from(u16::from_le_bytes([r[0], r[1]]));
+            let s = usize::from(u16::from_le_bytes([r[2], r[3]]));
+            assert!(t >= 98 && (s < 2 || (76..98).contains(&s) || s == 420 || s >= 424));
+            assert!(t != s && r[4] <= 1);
+            Op(t, s, r[4])
+        })
+        .collect();
+    let mut samples = vec![(0u8, 0u8, 0u8, 0u8)];
+    for i in 1..64 {
+        for v in 1..16 {
+            samples.push((i, v, 0, 0));
+            for j in i + 1..64 {
+                for w in 1..16 {
+                    samples.push((i, v, j, w));
+                }
+            }
+        }
+    }
+    assert_eq!(samples.len(), 440371);
+    for rows in samples.chunks(64) {
+        let mut m = vec![[0; 8]; 1406];
+        m[1][0] = !0;
+        m[420][0] = !0;
+        m[420][4] = !0;
+        let mut out = [[0u64; 8]; 315];
+        for (col, &(i, v, j, w)) in rows.iter().enumerate() {
+            let mut p = v;
+            let mut q = w;
+            for (ptr, n) in [(76, 4), (80, 6), (86, 6), (92, 6)] {
+                for h in 0..n {
+                    m[ptr + h][0] |= u64::from((p ^ q) >> h & 1) << col;
+                }
+                p = gf(i, p) as u8;
+                q = gf(j, q) as u8;
+            }
+            for (l, x) in [(i, v), (j, w)] {
+                if l == 0 {
+                    continue;
+                }
+                let ptr = (l as usize - 1) * 5;
+                for k in 0..5 {
+                    out[ptr + k][0] |= u64::from(((x * 2 + 1) >> k) & 1) << col;
+                }
+            }
+        }
+        let mut expected = m.clone();
+        expected[98..413].copy_from_slice(&out);
+        for &op in &ops {
+            apply(&mut m, op);
+        }
+        assert!(m == expected);
+    }
+    println!("The 35479 decoder instructions recovered support and weights and cleared scratch on all 440371 promised vectors, including zero leading sums.");
 }

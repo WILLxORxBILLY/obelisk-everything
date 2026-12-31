@@ -1,0 +1,49 @@
+model Cut {
+ port [u0,u1,u2,u3,u4,u5,u6,u7,r26,r27,actor]
+ compare = [[0,0,0,0,1,0,0,0,0,0,1],[0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,1],[0,0,0,0,0,0,0,1,0,0,0],[1,0,0,0,0,0,0,0,1,1,1],[0,1,0,0,0,0,0,0,1,0,1],[0,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,1,0,0,0,0,1],[0,0,0,0,1,0,0,0,0,0,1],[1,0,1,0,1,1,0,0,1,1,0]]
+}
+mid = turn(actor,r26)
+restored = turn(actor,mid)
+diff = other(r26,mid)
+tapped = compare(r26,mid)
+y0 = compare(u0,diff)
+y1 = compare(u1,diff)
+y2 = compare(u2,diff)
+y3 = compare(u3,diff)
+code0 = y0
+code1 = y1
+code2 = y2
+code3 = y3
+code4 = other(y2,y3)
+code5 = other(y0,y2)
+code6 = other(y1,y3)
+code7 = other(y0,y2)
+code8 = other(y0,other(y1,y3))
+code9 = other(y1,y2)
+axis17 = other(u0,u4)
+axis18 = other(u1,u4)
+axis50 = other(u5,axis18)
+axis19 = other(u0,axis18)
+returnTag = other(turn(restored,u5),u5)
+answer32 = other(turn(u5,returnTag),returnTag)
+answer = turn(axis19,turn(axis50,answer32))
+site26 = other(other(u1,u3),u4)
+nextRef = other(site26,answer)
+case visible = [r26,r27,mid,diff,restored,answer,nextRef]
+read base = [0,0,0,0,0,0,0]
+read axis0 = compare(u4,visible)
+read axis1 = compare(u5,visible)
+read axis2 = compare(u6,visible)
+read axis3 = compare(u7,visible)
+read axis4 = compare(u0,visible)
+read axis5 = compare(u1,visible)
+read axis6 = compare(u2,visible)
+read axis7 = compare(u3,visible)
+prove force(base,0,other(axis0,[1,1,0,1,1,1,1]),0)
+prove force(base,0,other(axis1,[1,0,0,1,1,0,1]),0)
+prove force(base,0,other(axis2,[0,0,0,0,0,0,0]),0)
+prove force(base,0,other(axis3,[0,0,0,0,0,0,1]),0)
+prove force(base,0,other(axis4,[0,0,1,1,0,0,1]),0)
+prove force(base,0,other(axis5,[0,0,0,0,0,0,0]),0)
+prove force(base,0,other(axis6,[0,0,1,1,0,0,0]),0)
+prove force(base,0,other(axis7,[0,0,0,0,0,0,0]),0)
