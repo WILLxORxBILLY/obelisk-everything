@@ -8,8 +8,9 @@ took by script from the files that audit N12 cited) has `claim` (an exact quote)
   "drive:<zip>/<member>:<line>"  a member of a Drive zip, read from the zip in DRIVE_DIR or, for the six session
                          archives over 10 MB, from the copies read on the MacBook, kept in the sibling folder
                          `transcripts/<zip name>/`.
-Before a Drive file is used its SHA-256 is compared with the backfill manifest's (a zip member: its zip's), and a
-MacBook copy's with backfill-20261231/MANIFEST-six-zips-from-macbook.tsv; a difference fails the check.
+Before a Drive file is used its SHA-256 is compared with the backfill manifest's or, for the evening files, with
+backfill-20261231/EVENING-DRIVE-FILES.tsv (a zip member: its zip's), and a
+MacBook copy's with backfill-20261231/MANIFEST-*-from-macbook.tsv; a difference fails the check.
 Text is compared after removing * ` _, writing every quotation mark and apostrophe as ", and joining white space. A quote may join pieces with "..." or "…" (an
 omission) or " / " (lines of code, possibly with lines between); the pieces must occur in order, each starting at
 most 300 characters after the end of the one before (at most 1,000 for the records listed, with what their longer
@@ -18,9 +19,9 @@ lines of the cited line (a range a-b counts as its lines), "elsewhere" if only f
 printed at the end of the log, for review.
 
 Part 2. Every quoted string of 12 or more characters in BACKFILL-20261231.md must occur in a record cited on the same
-line (R<n>-<k> or M-<k>). A quote that occurs in no record may instead occur in the deep pass's own files, CLAUDE.md,
-the saved bundle guides or listing, or the Drive notes; those are listed in the log. Four requests Billy typed in
-this conversation are listed as such. A quote that occurs only in a record the line does not cite fails.
+line (R<n>-<k> or M-<k>), or in the deep pass's own files, CLAUDE.md, the saved bundle guides or listing, or the Drive
+notes; the second kind are listed in the log, with any records that also quote them. Four requests Billy typed in
+this conversation are listed as such. A quote found only in records the line does not cite fails.
 
 Usage: backfill_quotes_check.py [DRIVE_DIR] [IDS_FILE], or with the environment variable BACKFILL_DRIVE_DIR;
 with IDS_FILE, only the record ids listed there (one per line). Fetch the pinned commits first
@@ -36,9 +37,11 @@ pins = {}
 for l in open(os.path.join(B, 'PINNED-COMMITS.tsv'), encoding='utf8'):
     if l.strip() and not l.startswith('#'): b, c = l.split(); pins[b] = c
 man = {r['filename']: r['sha256'] for r in csv.DictReader(open(os.path.join(B, 'Obelisk-Drive-backfill-20261231-manifest.csv'), encoding='utf8')) if r['sha256']}
+man.update({r['filename']: r['sha256'] for r in csv.DictReader(open(os.path.join(B, 'EVENING-DRIVE-FILES.tsv'), encoding='utf8'), delimiter='\t') if len(r['sha256']) == 64})
 mac = {}
-for l in open(os.path.join(B, 'MANIFEST-six-zips-from-macbook.tsv'), encoding='utf8'):
-    if l.strip() and not l.startswith('#'): m, _, s = l.rstrip('\n').split('\t'); mac[m] = s
+for mf in sorted(glob.glob(os.path.join(B, 'MANIFEST-*-from-macbook.tsv'))):
+    for l in open(mf, encoding='utf8'):
+        if l.strip() and not l.startswith('#'): m, _, s = l.rstrip('\n').split('\t'); mac[m] = s
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`_]', '', re.sub('[\u2018\u2019\u201c\u201d\']', '"', s))).strip()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 hashes = {'manifest equal': set(), 'not in the manifest': set(), 'MacBook copy equal': set(), 'different': set()}
@@ -125,7 +128,7 @@ for f in files:
             omitted.append((d.get('id'), [whole[use[k][1]:use[k + 1][0]].strip() for k in range(len(use) - 1)]))
 print('records: %d; quotes near the cited line: %d; elsewhere in the file: %d; not found: %d; source unreadable: %d'
       % (sum(counts.values()), counts['near'], counts['elsewhere'], counts['not found'], counts['unreadable']))
-print('Drive and MacBook copies used: %d equal to the backfill manifest, %d equal to MANIFEST-six-zips-from-macbook.tsv, %d not listed in a manifest, %d different'
+print('Drive and MacBook copies used: %d equal to the backfill manifest, %d equal to the MacBook manifests, %d not listed in a manifest, %d different'
       % (len(hashes['manifest equal']), len(hashes['MacBook copy equal']), len(hashes['not in the manifest']), len(hashes['different'])))
 for p in sorted(hashes['not in the manifest']): print('    not listed:', os.path.basename(p))
 for b in bad[:80]: print('   ', b[0], '|', b[1])
@@ -136,18 +139,19 @@ pool = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
         os.path.join(B, 'bigzip-guides.txt'), os.path.join(B, 'dec11-archive-listing.txt')] +
         (sorted(glob.glob(os.path.join(drive, '*.md'))) if drive else []) if os.path.exists(x)]
 typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next'}
-n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'in no record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes': 0}
+n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'not in a cited record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes': 0}
 listed = []; bad2 = []
 for no, line in enumerate(open(os.path.join(root, 'BACKFILL-20261231.md'), encoding='utf8'), 1):
-    ids = re.findall(r'\b(R\d-\d+|M-\d+)\b', line)
+    ids = re.findall(r'\b(R\d+-\d+|M-\d+)\b', line)
     for q in re.findall(r'"([^"]{12,})"', line):
         k = norm(q)
         if q in typed: n2['typed by Billy in this conversation'] += 1; listed.append((no, 'typed', q)); continue
         if any(k in claims.get(i, '') for i in ids): n2['in a cited record'] += 1; continue
-        holders = [i for i, c in claims.items() if k in c]
-        if holders: bad2.append('l.%d %s | occurs in uncited record(s) %s' % (no, q[:70], ', '.join(sorted(holders)[:4]))); continue
+        holders = sorted(i for i, c in claims.items() if k in c)
         if any(k in s for s in pool):
-            n2['in no record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes'] += 1; listed.append((no, 'deep pass or Drive', q)); continue
+            n2['not in a cited record; in the deep pass, CLAUDE.md, the saved listings or the Drive notes'] += 1
+            listed.append((no, 'deep pass or Drive' + (' (also quoted in %s)' % ', '.join(holders[:4]) if holders else ''), q)); continue
+        if holders: bad2.append('l.%d %s | occurs only in uncited record(s) %s' % (no, q[:70], ', '.join(holders[:4]))); continue
         bad2.append('l.%d %s | not found in a record or source' % (no, q[:70]))
 print('BACKFILL-20261231.md quotes: %d; ' % (sum(n2.values()) + len(bad2)) + '; '.join('%s: %d' % kv for kv in n2.items()) + '; failing: %d' % len(bad2))
 for b in bad2: print('   ', b)

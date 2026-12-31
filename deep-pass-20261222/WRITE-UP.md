@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 101, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N12). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 102, 2026-12-31 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to 31 audits N1 to N12; audit N13 running). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,14 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 102.** The Dec 31 evening wave, folded in under Billy's "KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE" (`BACKFILL-20261231.md` §7; audit N13 running).
+- **What arrived:** three Drive files (an evening README and synthesis, and a 586 MB archive of 12 Codex sessions, read on the MacBook only for its 90 user messages) and new commits on 16 Codex branches (2,942 file versions), read by four readers.
+- **O22.1:** on Dec 31 Billy asked five sessions whether "the returned distinction itself" can "force and enact the next interaction without an external issuer or clock". The studies answer no for every mechanism they test, now with runs of .obl's own interpreter (Blueprint 16). No session answered with a construction, and O22.1 stays open.
+- **The witness:** one kept exterior bit is necessary as well as sufficient for a happened-or-never record, and it is enough only for once-only service (observer-composition REPORT-39).
+- **D7 against P2** is priced (relational-origin REPORT-45). The round process's need to read history fits the N − r count (observer-composition REPORT-41). Identity is relative, up to one anchor per connected component.
+- **The square law** follows from a supplied privacy premise (entropy Report 33), so the Born-rule verdict Free stands.
+- **Corrected:** the index-only count in `BACKFILL-20261231.md` §4 (44, not 26).
 
 **Version 101.** Billy: "Fold in the backfill" (`BACKFILL-20261231.md`, `backfill_inventory_check.py`, `backfill_quotes_check.py`; corrected after audit N12).
 - **What arrived on Dec 31:**
