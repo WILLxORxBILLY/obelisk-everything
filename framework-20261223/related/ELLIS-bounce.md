@@ -3,7 +3,7 @@
 - Lean: `checks/EllisBounce.lean` (the report's `Bounce.lean`; Mathlib v4.15.0, stands alone). It matches the session's sha256 (`936b0fe5…`) and compiles (exit 0, no `sorry`, 4 theorems, standard axioms only).
 - `.obl`: `checks/ellis/obl/seventieth/` holds `X1_seam_face.obl` and its generator `gen_bounce.sh` (the report's `gen.sh`), which (read first, text only) writes it byte for byte. `obelisk-lang run` decides all 4 judgments, and each, flipped, is refused as unsatisfied (not as a parse error). It ran on the stand-in core.
 - Program: `checks/ellis/computed/bounce.lean`, sent as three parts with lines of `shapes.lean` (run 69) and `news.lean` (run 68). It was rebuilt here, and `9f300e40…` matches after the usual transport change of angle brackets. It was read first and compiled with `leanc -O3`. Rerun here with the arguments the session gave, the tables of sections 2 and 3 come out as printed: 604 lengths; through plain coarse space 0.000000; back and on make one to about 10⁻⁹ for waves of 2.1 to 20 links; `plain 1 1 0 0 40` fails, as the session says.
-- Later changed by `checks/ellis/computed/fix_bounce_1.pl` (read first), run here on `457e4d87…`; the page below is the result (`748e068f…`), which matches. The fix answers the framework session's review:
+- Later changed by `checks/ellis/computed/fix_bounce_1.pl` (read first), run here on `457e4d87…`; the result was `748e068f…`. Then `checks/ellis/computed/fix_bounce_2.pl` (read first; run 71) was run here on that; the page below is the result (`7f16aae8…`), which matches. The fix answers the framework session's review:
   - The review had found the 50-link row at the program's floor. It had run a wave of 50.0 links, where the sum check is off by up to 496 millionths. The session used 50.3 links. Rerun here with four test pieces (`seam` 1 1, 1 2, 1 3, 2 2): back 4.0576 to 4.0580 and 10.0053 millionths at 50.3 links, 9.8035 and 24.1503 at 40.3; back and on make one to a fifth of a millionth or better. The falls from 20.3 to 40.3 links (14.96 and 14.85, against 15.5) and from 40.3 to 50.3 come out as in the new table. So the fourth power is shown by these runs. Single waves can be spoilt, as the page now says.
   - Total reflection is now marked as "no wave on the far side", not as a number.
 
@@ -107,7 +107,7 @@ That a net that gets coarser throws waves back is well known to those who comput
 
 ## 8. What is not shown
 
-- **What happens when the cut comes.** Here the seam was there all the time. But links are cut at a moment, and then the net changes under a wave that is on its way.
+- ~~What happens when the cut comes.~~ The next run shows it for long news (`MOMENT.md`, 71): with a tick of its own, a cut does little to it.
 - That no wave clings to the seam and grows there. In all runs what came in went out again. So none lies just at these waves. That is weak evidence and not a test.
 - Seams that are bent, or that run aslant through the cubes, and corners. Only one flat seam was tried.
 - Many seams, one behind the other. For long waves each throws back so little that it does not matter.

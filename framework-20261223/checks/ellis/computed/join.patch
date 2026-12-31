@@ -1,0 +1,200 @@
+2,5c2,5
+< /- What does the news do when all links are cut at one tick? Before: coarse cubes, links of 18. Then one tick in which each cube becomes 27. After: fine cubes, links of 6. The store is area × gap to second order, as in bounce.lean. A wave of the lengths comes from before. The cutting tick is filled with cells: one point in the middle of each block and one in each wall (tools, no items), all skin joined to them.
+<    After the cut there are more lengths than equations: the law leaves the new lengths open. The program takes the choice that leaves the least energy.
+<    tick DIRECTION CUTOFF PARTS MOVE T WAVES..   for example: tick 0,0,1 3 3 0 33 103 203. PARTS = 3 (a cut) or 1 (no cut, a test). MOVE = 0 or 1 moves the points of the tool. T = tick² in hundredths of a fine link². WAVES in tenths of a coarse link.
+<    tick walk CUTOFF PARTS MOVE T SEED HOW-MANY STEPS   waves by chance -/
+---
+> /- What does the news do when all links are cut at one moment? Before the moment 0: coarse cubes, links of 18. After it: fine cubes, links of 6. The store is area × gap to second order, cell by cell, as in bounce.lean. A wave of the lengths comes from before.
+>    Nothing is put between the two. There are two ways to join them. told: each new length is what the flat inside of the old cells says, and no small change of an OLD length may cost anything. sum: each old length is the sum of the new ones on it, and no small change of a NEW length may cost anything. The new places may be moved about (four numbers each).
+>    What the law then leaves open is chosen so that the energy is least.
+>    join told|sum DIRECTION CUTOFF PARTS T WAVES..   for example: join sum 0,0,1 3 3 33 103 503. PARTS = 1: no cut at all (a test; then all must go on as before). -/
+162,181c162,179
+< /-- the tick from 0 to 2 in which the cube at o is cut -/
+< def cutBlock (n : Nat) (mv : Int) (o : P) : List (Array V) := Id.run do
+<   let nn := List.range n; let u := 18 / Int.ofNat n
+<   let mid := up (add o #[9+mv,9-2*mv,9+mv]) 1; let mut skin : List (List V) := []
+<   for (a, b, c, d) in fiveCells o 3 do skin := [up a 0, up b 0, up c 0, up d 0] :: skin
+<   for x in nn do for y in nn do for z in nn do for (a, b, c, d) in fiveCells (add o #[u*Int.ofNat x, u*Int.ofNat y, u*Int.ofNat z]) (u/6) do skin := [up a 2, up b 2, up c 2, up d 2] :: skin
+<   let evn := fun (s : Int) (a : P) => (a[0]!/s + a[1]!/s + a[2]!/s) % 2 == 0
+<   for i in [0:3] do for s in [0, 1] do
+<     let j := (i+1) % 3; let k := (i+2) % 3; let o := add o (ax i (18*s)); let w := up (add o (add (ax j (9-mv)) (ax k (9+2*mv)))) 1
+<     let sq := fun (a : P) (l t : Int) => let b := add a (ax j l); let c := add b (ax k l); let d := add a (ax k l); if evn l a then [[up a t, up b t, up c t], [up a t, up c t, up d t]] else [[up a t, up b t, up d t], [up b t, up c t, up d t]]
+<     let mut tri := sq o 18 0
+<     for x in nn do for y in nn do tri := sq (add o (add (ax j (u*Int.ofNat x)) (ax k (u*Int.ofNat y)))) u 2 ++ tri
+<     -- the four sides: a link below, its thirds above
+<     for (a, m) in [(o, j), (o, k), (add o (ax k 18), j), (add o (ax j 18), k)] do
+<       let b := add a (ax m 18); let q := fun (n : Int) => up (add a (ax m (u*n))) 2
+<       if n == 1 then tri := (if evn 18 a then [[up a 0, q 0, q 1], [up a 0, q 1, up b 0]] else [[up b 0, q 1, q 0], [up b 0, q 0, up a 0]]) ++ tri
+<       else tri := (if evn 18 a then [[up a 0, q 0, q 1], [up a 0, q 1, q 2], [up a 0, q 2, up b 0], [up b 0, q 2, q 3]] else [[up b 0, q 3, q 2], [up b 0, q 2, q 1], [up b 0, q 1, up a 0], [up a 0, q 1, q 0]]) ++ tri
+<     for t in tri do skin := (w :: t) :: skin
+<   return skin.map fun t => (mid :: t).toArray
+< def moment (cutN : Nat) (mvT : Int) (T : Float) (k : Array Float) (eps : Float) (weigh : Bool) : String × Float × Array (Array Float × Float) := Id.run do
+---
+> /-- the length of a new link inside the old cells: which old links tell its square, and with what weight. It is taken in six pieces, each in one old cell -/
+> def inside (u v : P) : List (P × P × Float) := Id.run do
+>   let d := sub v u; let mut out := []
+>   for p in [0:6] do
+>     let m := (Array.range 3).map fun i => 12 * u[i]! + (2 * Int.ofNat p + 1) * d[i]!   -- twelfths
+>     let o : P := m.map fun x => 18 * (x / 216); let mut found := false
+>     for (a, b, c, e) in fiveCells o 3 do if !found then
+>       let t := #[a, b, c, e]; let D := det (sub b a) (sub c a) (sub e a)
+>       let w := fun (x : P) (s : Int) => let y := sub x (a.map (· * s)); let z := fun (p : P) => p; #[det y (sub c a) (sub e a), det (sub b a) y (sub e a), det (sub b a) (sub c a) y] |> z
+>       let r := w m 12; let r0 := 12 * D - r[0]! - r[1]! - r[2]!
+>       if (#[r0, r[0]!, r[1]!, r[2]!]).all fun x => x * D ≥ 0 then
+>         found := true
+>         let c1 := #[det d (sub c a) (sub e a), det (sub b a) d (sub e a), det (sub b a) (sub c a) d].map fun x => Float.ofInt x / Float.ofInt D
+>         let g := #[-(c1[0]! + c1[1]! + c1[2]!), c1[0]!, c1[1]!, c1[2]!]
+>         for i in [0:4] do for j in [i+1:4] do let x := -g[i]! * g[j]! / 6; if x.abs > 1e-12 then out := (t[i]!, t[j]!, x) :: out
+>     if !found then out := (u, v, 0.0/0.0) :: out
+>   return out
+> def moment (told : Bool) (cutN : Nat) (T : Float) (k : Array Float) (eps : Float) (weigh : Bool) : String × Float × Array (Array Float × Float) := Id.run do
+198c196
+<   let before_ := (base.flatMap fun o => fiveCells o 3).flatMap (slab · (-2)); let cut := base.flatMap (cutBlock cutN mvT)
+---
+>   let before_ := (base.flatMap fun o => fiveCells o 3).flatMap (slab · (-2))
+200,213c198,217
+<   let after_ := fine.flatMap (slab · 2)
+<   let size := cut.foldl (fun s c => s + plainWaves.sizeOf4 c) 0
+<   -- kinds of links: 0 before or at the moment 0; 1 inside the cutting tick; 2 at the moment 2 or after
+<   let kind := fun (l : Array Int) => let t := l[3]!; let u := t + l[7]!; if t ≤ 0 && u ≤ 0 then 0 else if t ≥ 2 && u ≥ 2 then 2 else 1
+<   let isRow := fun (l : Array Int) => kind l == 1 || (l[7]! == 0 && (l[3]! == 0 || l[3]! == 2))
+<   let mut ins : Map := {}; let mut rows : Map := {}; let mut fut : Map := {}; let mut futs : Array (Array Int) := #[]
+<   for c in cut ++ after_ do for (i, j) in pairs5 do
+<     let (l, _) := key k c[i]! c[j]!
+<     if kind l == 1 && !ins.contains l then ins := ins.insert l ins.size
+<     if isRow l && !rows.contains l then rows := rows.insert l rows.size
+<     if kind l == 2 && !fut.contains l then fut := fut.insert l fut.size; futs := futs.push l
+<   let Ni := ins.size; let N := Ni + nm; let R := rows.size
+<   let mut mv : Array (Array C) := futs.map fun l => md.map fun (q, th, v) => val L2 a2 q th 2 v l
+<   -- how much each fine wave carries, through the moment 2; made to carry one
+---
+>   let after_ := fine.flatMap (slab · 0)
+>   -- links after the moment, new places at the moment, old links at the moment
+>   let mut fut : Map := {}; let mut futs : Array (Array Int) := #[]; let mut pts : Map := {}; let mut now : Map := {}; let mut nows : Array (V × V × V × C) := #[]; let mut olds : Map := {}
+>   for c in after_ do
+>     for (i, j) in pairs5 do
+>       let (l, p) := key k c[i]! c[j]!
+>       if !fut.contains l then fut := fut.insert l fut.size; futs := futs.push l
+>       if l[3]! == 0 && l[7]! == 0 && !now.contains l then now := now.insert l now.size; nows := nows.push (l, c[i]!, c[j]!, p)
+>     for v in c do if v[3]! == 0 then let (h, _) := home v; if !pts.contains h then pts := pts.insert h pts.size
+>   for c in before_ do for (i, j) in pairs5 do let (l, _) := key k c[i]! c[j]!; if l[3]! == 0 && l[7]! == 0 && !olds.contains l then olds := olds.insert l olds.size
+>   let Ni := 4 * pts.size; let N := Ni + nm; let R := now.size + olds.size
+>   -- the moves of the new places: how they change a link that touches the moment 0
+>   let moves := fun (l : Array Int) => Id.run do
+>     let u := l.extract 0 4; let d := l.extract 4 8; let v := addV u d; let mut out : List (Nat × C) := []
+>     for (x, s) in [(u, -1.0), (v, 1.0)] do if x[3]! == 0 then
+>       let (h, sh) := home x; let ph := ex (dotk k sh); let i := (pts.get? h).getD 0
+>       for n in [0:4] do let y := s * 2 * g[n]! * Float.ofInt d[n]!; if y != 0 then out := (4*i + n, (y * ph.1, y * ph.2)) :: out
+>     return out
+>   let mut mv : Array (Array C) := futs.map fun l => md.map fun (q, th, v) => val L2 a2 q th 0 v l
+>   -- how much each fine wave carries, through the moment 0; made to carry one
+217c221
+<     for a in [0:10] do let (la, pa) := id[a]!; if la[3]! == 2 && la[7]! == 0 then for b in [0:10] do let (lb, pb) := id[b]!; if !(lb[3]! == 2 && lb[7]! == 0) then
+---
+>     for a in [0:10] do let (la, pa) := id[a]!; if la[3]! == 0 && la[7]! == 0 then for b in [0:10] do let (lb, pb) := id[b]!; if !(lb[3]! == 0 && lb[7]! == 0) then
+239c243
+<   let q00 := Q[0]!.2; let mut out := s!"wave of {2.0*pi/(18.0*Float.sqrt (k[0]!*k[0]!+k[1]!*k[1]!+k[2]!*k[2]!))} coarse links, {Ni} lengths in the cutting tick, {R} equations, {nm} waves after; sizes {size / (2*18*18*18*2)}"
+---
+>   let q00 := Q[0]!.2; let mut out := s!"wave of {2.0*pi/(18.0*Float.sqrt (k[0]!*k[0]!+k[1]!*k[1]!+k[2]!*k[2]!))} coarse links, {Ni} moves, {R} equations, {nm} waves after"
+242,248c246,282
+<   for c in before_ ++ cut ++ after_ do
+<     let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+<     for a in [0:10] do
+<       let (la, pa) := id[a]!
+<       if isRow la then match rows.get? la with
+<         | none => pure ()
+<         | some r => for t in [0:10] do
+---
+>   if told then
+>     -- the first join: each new length at the moment is what the flat inside of the old cells says, and no change of an OLD length costs anything
+>     let mut told : Array (List (Nat × C)) := Array.mkArray now.size []
+>     for (l, u, v, p) in nows do
+>       let r := (now.get? l).getD 0; let z := mv[(fut.get? l).getD 0]!
+>       for m in [0:nm] do A := A.set! (r*N + Ni + m) z[m]!
+>       for (i, y) in moves l do A := A.modify (r*N + i) (ca · y)
+>       for (x, y, w) in inside (u.extract 0 3) (v.extract 0 3) do
+>         let (lo, po) := key k (up x 0) (up y 0); let f := cm (cc p) po; let f : C := (w * f.1, w * f.2)
+>         told := told.modify r (((olds.get? lo).getD 9999, f) :: ·); let s := cm f (old 0 lo); let t := cm f (old 1 lo); b := b.modify r fun o => (ca o.1 s, ca o.2 t)
+>     for c in after_ do
+>       let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+>       for a in [0:10] do
+>         let (la, pa) := id[a]!
+>         if la[3]! == 0 && la[7]! == 0 then
+>           let tl := told[(now.get? la).getD 0]!
+>           for t in [0:10] do
+>             let (lb, pb) := id[t]!; let z := cm (cc pa) pb; let x := scale * K[a*10+t]!; let z : C := (x*z.1, x*z.2); let u := mv[(fut.get? lb).getD 0]!; let mb := moves lb
+>             for (o, f) in tl do
+>               let r := now.size + o; let y := cm (cc f) z
+>               for m in [0:nm] do A := A.modify (r*N + Ni + m) (ca · (cm y u[m]!))
+>               for (i, e) in mb do A := A.modify (r*N + i) (ca · (cm y e))
+>     for c in before_ do
+>       let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+>       for a in [0:10] do
+>         let (la, pa) := id[a]!
+>         if la[3]! == 0 && la[7]! == 0 then for t in [0:10] do
+>           let (lb, pb) := id[t]!; let z := cm (cc pa) pb; let x := scale * K[a*10+t]!; let z : C := (x*z.1, x*z.2)
+>           b := b.modify (now.size + (olds.get? la).getD 0) fun o => (cs o.1 (cm z (old 0 lb)), cs o.2 (cm z (old 1 lb)))
+>   else
+>     -- the second join: each OLD length is the sum of the new ones on it (for squares: n times the sum), and no change of a NEW length costs anything
+>     let mut push : Array (C × C) := Array.mkArray olds.size ((0,0),(0,0))
+>     for c in before_ do
+>       let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+>       for a in [0:10] do
+>         let (la, pa) := id[a]!
+>         if la[3]! == 0 && la[7]! == 0 then for t in [0:10] do
+250,254c284,303
+<           match kind lb with
+<           | 0 => let v := cm z (old 0 lb); let v' := cm z (old 1 lb); b := b.modify r fun u => (cs u.1 v, cs u.2 v')
+<           | 1 => A := A.modify (r*N + (ins.get? lb).getD 0) (ca · z)
+<           | _ => let u := mv[(fut.get? lb).getD 0]!; for m in [0:nm] do A := A.modify (r*N + Ni + m) (ca · (cm z u[m]!))
+<   -- first take out the lengths inside the cutting tick, greatest entry each time
+---
+>           push := push.modify ((olds.get? la).getD 0) fun o => (ca o.1 (cm z (old 0 lb)), ca o.2 (cm z (old 1 lb)))
+>     for (l, r0) in olds.toList do
+>       let r := now.size + r0; let u := l.extract 0 4; let d := (l.extract 4 8).map (· / Int.ofNat cutN); b := b.set! r (old 0 l, old 1 l)
+>       for n in [0:cutN] do
+>         let x := addV u (d.map (· * Int.ofNat n)); let (ln, p) := key k x (addV x d); let f := cutN.toFloat; let p : C := (f*p.1, f*p.2)
+>         let i := (now.get? ln).getD 9999999; let z := mv[(fut.get? ln).getD 0]!
+>         for m in [0:nm] do A := A.modify (r*N + Ni + m) (ca · (cm p z[m]!))
+>         for (j, y) in moves ln do A := A.modify (r*N + j) (ca · (cm p y))
+>         b := b.modify i fun o => (cs o.1 (cm (cc p) push[r0]!.1), cs o.2 (cm (cc p) push[r0]!.2))
+>     for c in after_ do
+>       let K := cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+>       for a in [0:10] do
+>         let (la, pa) := id[a]!
+>         if la[3]! == 0 && la[7]! == 0 then
+>           let r := (now.get? la).getD 0
+>           for t in [0:10] do
+>             let (lb, pb) := id[t]!; let z := cm (cc pa) pb; let x := scale * K[a*10+t]!; let z : C := (x*z.1, x*z.2); let u := mv[(fut.get? lb).getD 0]!
+>             for m in [0:nm] do A := A.modify (r*N + Ni + m) (ca · (cm z u[m]!))
+>             for (i, e) in moves lb do A := A.modify (r*N + i) (ca · (cm z e))
+>   -- first take out the moves, greatest entry each time
+312,313c361,362
+<   let show_ := fun (l : Array Float) => ((l.toList.reverse.take 9).map fun x => toString (Float.floor (100 * Float.log x / Float.log 10) / 100))
+<   out := out ++ s!"\n   inner lengths taken out {piv.size}; conditions {sizes.size}, sizes of the least, in tens {show_ sizes}; not met {miss*1e9} e-9"
+---
+>   let show_ := fun (l : Array Float) => ((l.toList.reverse.take 12).map fun x => toString (Float.floor (100 * Float.log x / Float.log 10) / 100))
+>   out := out ++ s!"\n   moves taken out {piv.size}; conditions {sizes.size}, sizes of the least, in tens {show_ sizes}; not met {miss*1e9} e-9"
+318,319c367,369
+< def main (args : List String) : IO Unit := do
+<   let pi := 3.141592653589793; let eps := Float.pow 10 (-(args[1]!.toNat!.toFloat)); let cutN := args[2]!.toNat!; let mvT := args[3]!.toInt!; let T := args[4]!.toNat!.toFloat / 100
+---
+> def main (args0 : List String) : IO Unit := do
+>   let told := args0[0]! == "told"; let args := args0.drop 1
+>   let pi := 3.141592653589793; let eps := Float.pow 10 (-(args[1]!.toNat!.toFloat)); let cutN := args[2]!.toNat!; let T := args[3]!.toNat!.toFloat / 100
+321,322c371,372
+<     let mut s : UInt64 := Nat.toUInt64 (88172645463325252 + 7919 * args[5]!.toNat!); for _ in [0:20] do s := next s
+<     for _ in [0:args[6]!.toNat!] do
+---
+>     let mut s : UInt64 := Nat.toUInt64 (88172645463325252 + 7919 * args[4]!.toNat!); for _ in [0:20] do s := next s
+>     for _ in [0:args[5]!.toNat!] do
+325,326c375,376
+<       for _ in [0:args[7]!.toNat!] do
+<         let (_, g, sh) := moment cutN mvT T (th.map (· / 18)) eps true
+---
+>       for _ in [0:args[6]!.toNat!] do
+>         let (_, g, sh) := moment told cutN T (th.map (· / 18)) eps true
+334c384
+<     for s in args.drop 5 do let K := 2*pi/(s.toNat!.toFloat/10)/18; IO.println (moment cutN mvT T (d.map fun x => K*x/l + 1e-7) eps true).1
+---
+>     for s in args.drop 4 do let K := 2*pi/(s.toNat!.toFloat/10)/18; IO.println (moment told cutN T (d.map fun x => K*x/l + 1e-7) eps true).1

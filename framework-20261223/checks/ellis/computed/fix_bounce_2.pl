@@ -1,0 +1,2 @@
+# Turns BOUNCE.md (748e068f) into the next one: perl -0pi fix_bounce_2.pl BOUNCE.md
+s{- \*\*What happens when the cut comes\.\*\* Here the seam was there all the time\. But links are cut at a moment, and then the net changes under a wave that is on its way\.}{- ~~What happens when the cut comes.~~ The next run shows it for long news (`MOMENT.md`, 71): with a tick of its own, a cut does little to it.};
