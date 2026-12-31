@@ -159,3 +159,7 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## Who actually served?
 
 [Report 15](../report-15/README.md) continues from 26a53edb. A [ten-bit linear tap](../report-15/01-tap.md) needs a full menu and actual differences. [Silent miss games](../report-15/02-game.md) have a matching quantum frame for one opportunity and a common classical and quantum endpoint price of $1+nT$ for repeated trials of one truth. [Sharp phase and receipt](../report-15/03-joint.md) force a product on unmarked suffixes. [Repeated-site gates](../report-15/04-service.md) change the lower bound. Ever-fired set service under arbitrary repetition needs exactly $\binom{n+T}{T}$ points or dimensions. [Site moments](../report-15/05-moments.md) can lose every trace of a genuine tour.
+
+## What survives the walk?
+
+[Report 16](../report-16/README.md) continues from 2b3e1202d7. [Unequal Walsh ranks and a rational trace separation](../report-16/01-clock.md) leave nine multiples of six under joint error 2/11. [Causal taps](../report-16/02-pairfold.md) separate reconstruction and the sign decision. Under common flagged loss [the live-space sum](../report-16/03-service.md) is exact over one compatible family. It gives 2,344 on the independent cube and forces a cross-stage penalty on the full lattice. [Plant reversal](../report-16/04-restoration.md) and [one-copy guessing](../report-16/05-spin.md) have separate costs.
