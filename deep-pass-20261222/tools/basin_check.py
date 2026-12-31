@@ -20,15 +20,20 @@ Lemma (proof in CONVERGENCE.md section 5): |G(e)| <= rho |e| + sqrt(N/2) |e|^2. 
 (3) The round process (S0 to S5 with readings W and I and premise P2; the recursion of whole_fibre_check.py's run(),
     one trace per performed pair): every start up to 6 items whose reach hangs together and has more than 3 meanings.
     Exactly, D' = Q(D) + Bil(C, D), where D are the newest items, C all older ones, and Bil(C, D)_w sums
-    C_u D_v + C_v D_u over the pairs {u, v} of w. At some round T three conditions hold (checked in interval
+    C_u D_v + C_v D_u over the pairs {u, v} of w. (3a) checks this against whole_fibre_check.py's own run(), taken
+    from that file with ast (its module code is not executed), for 8 rounds on every start of the census. At some round T three conditions hold (checked in interval
     arithmetic); by the perturbed Lemma (CONVERGENCE.md section 6) they imply that the newest items' shares tend to
     equal weight at every later round.
 (4) Repeat rounds (ENLISTMENT.md section 5; enlistment_check.py's repeat_rounds): every connected start up to 6 items
     with more than 3 meanings. Exactly, c' = c + Q(c) for all items; the same kind of certificate for their shares.
+    (4a) checks this against enlistment_check.py's own repeat_rounds(), taken from that file with ast, for 8 rounds.
 (5) Starts with twins: an item with the same neighbours as another, not compared with it, has the same meaning, and
-    the reach is unchanged. So any multiplicities on a census start's meanings are a start. 600 of them (each census
-    start of (3) in turn, each item repeated 1 to 10^k times, k = 0 to 6 at random, fixed seed): both certificates.
-    This proves convergence for those 600 starts, and shows how the round of certification grows with lopsidedness."""
+    the reach is unchanged. So any multiplicities on a census start's meanings are a start. 600 draws (each census start
+    of (3) in turn, each item repeated 1 to 10^k times, k = 1 to 6 at random, fixed seed; a draw with no repeated item is
+    drawn again), counted once per distinct count vector: both certificates (for repeat rounds, items of the zero
+    meaning, which never pair and are never made, are left out). This proves convergence for those starts, and shows
+    how the round of certification grows with lopsidedness. The last comparisons of every certificate are made in
+    interval arithmetic too (corrected after audit N11)."""
 import itertools, random
 from fractions import Fraction as Fr
 from math import isqrt
@@ -81,7 +86,7 @@ def lemma(c):
     kap = iv.mpf(M) / N * iv.exp(2 * iv.sqrt(2) * R1)
     lmb = iv.mpf(N) / M * iv.exp(-2 * iv.sqrt(2) * R1)
     eb = (1 - q) * R1 / (iv.sqrt(M) * kap)
-    return dict(rstar=rs, r1=r1, q=mpf(q.b), kap=mpf(kap.b), lam=mpf(lmb.a), ebar=mpf(eb.a))
+    return dict(rstar=rs, r1=r1, R1sq=mpf((R1 * R1).a), q=mpf(q.b), kap=mpf(kap.b), lam=mpf(lmb.a), ebar=mpf(eb.a))
 print('(1) families: comparison graph strongly regular, pairs per meaning N, ratio rho, basin radius r* = sqrt(2)(1 - rho)/sqrt(N)')
 fam_c = {}
 for name in ('edges5', 'edges6', 'full4', 'edges7', 'edges8', 'hyp6', 'ell6', 'full6', 'edges9'):
@@ -150,22 +155,6 @@ def reach(n, es):
     for i in range(n):
         if row(1 << i): start[idx[row(1 << i)]] += 1        # items of the zero meaning never pair and are never made
     return F, pairs, start, len(seen) == len(F)
-def run_counts(n, es, rounds):
-    # whole_fibre_check.py's run(), one trace per pair: cumulative counts per meaning after each round
-    row, B = setup(n, es); rep = {}
-    for i in range(n): rep.setdefault(row(1 << i), 1 << i)
-    cnt = {}
-    for i in range(n): cnt[row(1 << i)] = cnt.get(row(1 << i), 0) + 1
-    prev = {m: 0 for m in cnt}; cur = dict(cnt); hist = [dict(cur)]
-    for r in range(rounds):
-        ms = list(cur); nxt = dict(cur)
-        for i, u in enumerate(ms):
-            for v in ms[i + 1:]:
-                if B(rep[u], rep[v]):
-                    d = cur[u] * cur[v] - prev.get(u, 0) * prev.get(v, 0)
-                    if d: w = u ^ v; rep.setdefault(w, rep[u] ^ rep[v]); nxt[w] = nxt.get(w, 0) + d
-        prev, cur = cur, nxt; hist.append(dict(cur))
-    return hist
 def expanded_counts(pairs, start, rounds):
     # the same process written as D' = Q(D) + Bil(C, D): cumulative counts after each round
     M = len(start); Cp = [0] * M; D = list(start); out = [list(start)]
@@ -180,7 +169,7 @@ def norm2_upper(Y):
     return mpf(sum(((l - m) ** 2 for l in L), iv.mpf(0)).b)
 def positive(Y): return all((y > 0) if isinstance(y, int) else (mpf(y.a) > 0) for y in Y)
 def certify_round_process(pairs, start, lc, maxr=200):
-    M = len(start); Cp = [0] * M; D = list(start); exact = True; r1sq = lc['r1'] ** 2; e1 = min(lc['ebar'], mpf(1))
+    M = len(start); Cp = [0] * M; D = list(start); exact = True; r1sq = lc['R1sq']; e1 = min(lc['ebar'], mpf(1))
     for t in range(1, maxr + 1):
         nD = [0] * M if exact else [iv.mpf(0)] * M
         for i, j, w in pairs: nD[w] = nD[w] + D[i] * D[j] + Cp[i] * D[j] + Cp[j] * D[i]
@@ -189,10 +178,10 @@ def certify_round_process(pairs, start, lc, maxr=200):
         if not positive(D): continue
         sC = big(sum(Cp, 0 if exact else iv.mpf(0))); sD = big(sum(D, 0 if exact else iv.mpf(0)))
         n2 = norm2_upper(D); eps = mpf((sC / sD).b)
-        if n2 <= r1sq and eps <= e1 and lc['lam'] * mpf(sD.a) >= 2 / e1: return t, n2 ** 0.5, eps
+        if n2 <= r1sq and eps <= e1 and mpf((iv.mpf(lc['lam']) * sD).a) >= mpf((2 / iv.mpf(e1)).b): return t, n2 ** 0.5, eps
     return None
 def certify_repeat_rounds(pairs, start, lc, maxr=200):
-    M = len(start); c = list(start); exact = True; r1sq = lc['r1'] ** 2; e1 = min(lc['ebar'], lc['lam'])
+    M = len(start); c = list(start); exact = True; r1sq = lc['R1sq']; e1 = min(lc['ebar'], lc['lam'])
     for t in range(1, maxr + 1):
         add = [0] * M if exact else [iv.mpf(0)] * M
         for i, j, w in pairs: add[w] = add[w] + c[i] * c[j]
@@ -228,15 +217,34 @@ def report(title, res, epsname):
     ok &= cert == tot
     return tot
 print('(3)+(4) censuses: every graph with an edge on 2 to 6 items, up to relabelling: %d starts' % nstarts)
-same = 0; tested = 0
+import ast, os
+def original(path, names):
+    # the named top-level functions of one of the deep pass's own tools, without running its module code
+    src = open(path).read(); ns = {'np': np, 'itertools': itertools, 'Fr': Fr}
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.FunctionDef) and node.name in names: exec(compile(ast.Module([node], []), path, 'exec'), ns)
+    return ns
+here = os.path.dirname(os.path.abspath(__file__))
+wf = original(os.path.join(here, 'whole_fibre_check.py'), {'setup', 'run'})
+en = original(os.path.join(here, 'enlistment_check.py'), {'form', 'closure', 'repeat_rounds'})
+same = 0; tested = 0; same4 = 0; tested4 = 0
 for n in range(2, 7):
     for es in graphs(n):
         F, pairs, start, hangs = reach(n, es)
         if not hangs or len(F) <= 3: continue
-        tested += 1; h = run_counts(n, es, 6); x = expanded_counts(pairs, start, 6)
-        same += all(all(h[r].get(m, 0) == x[r][k] for k, m in enumerate(F)) and all(m == 0 or m in F for m in h[r]) for r in range(7))
-print('(3a) for all %d starts of (3), the written-out recursion D\' = Q(D) + Bil(C, D) gives exactly the counts of whole_fibre_check.py\'s run() for 6 rounds: %d of %d' % (tested, same, tested))
-ok &= same == tested == 149
+        tested += 1; h = wf['run'](n, es, 8)[0]; x = expanded_counts(pairs, start, 8)
+        same += all(all(h[r].get(m, 0) == x[r][k] for k, m in enumerate(F)) and all(m == 0 or m in F for m in h[r]) for r in range(9))
+        if graph_connected(n, es):
+            tested4 += 1; K, mper, ratio, sh = en['repeat_rounds'](n, es, 8); c = list(start); good = K == len(F)
+            for r in range(8):
+                add = [0] * len(F)
+                for i, j, w in pairs: add[w] += c[i] * c[j]
+                c = [a + b for a, b in zip(c, add)]; tot = sum(c)
+                good &= max(abs(c[k] / tot - sh[r][k]) for k in range(len(F))) < 1e-12
+            same4 += good
+print('(3a) for all %d starts of (3), D\' = Q(D) + Bil(C, D) gives exactly the counts of whole_fibre_check.py\'s own run() (taken with ast) for 8 rounds: %d of %d' % (tested, same, tested))
+print('(4a) for all %d starts of (4), c\' = c + Q(c) gives the shares of enlistment_check.py\'s own repeat_rounds() (taken with ast) for 8 rounds, to 1e-12: %d of %d' % (tested4, same4, tested4))
+ok &= same == tested == 149 and same4 == tested4 == 126
 t3 = report('(3) round process, reach hangs together and has more than 3 meanings: %d starts, %d certified to converge to equal weight', res_round, 'older items / newest items')
 t4 = report('(4) repeat rounds, connected start graph and more than 3 meanings: %d starts, %d certified to converge to equal weight', res_rep, '1 / number of items')
 ok &= t3 == 149 and t4 == 126
@@ -255,25 +263,32 @@ for n, es, F, pairs in census:
     for i in range(n):
         if row(1 << i): mult[idx[row(1 << i)]] += 1
     mult[idx[row(1 << i0)]] += 1
-    h = run_counts(n + 1, es2, 6); x = expanded_counts(pairs, mult, 6)
+    h = wf['run'](n + 1, es2, 6)[0]; x = expanded_counts(pairs, mult, 6)
     agree += all(all(h[r].get(lift(m), 0) == x[r][k] for k, m in enumerate(F)) and all(m == 0 or m in {lift(f) for f in F} for m in h[r]) for r in range(7))
-print('(5a) for all %d starts of (3), a twin of the first item with a nonzero meaning, built as a graph on one more item: its run() for 6 rounds equals the run with that meaning counted twice, exactly: %d of %d'
+print('(5a) for all %d starts of (3), a twin of the first item with a nonzero meaning, built as a graph on one more item: whole_fibre_check.py\'s own run() on it for 6 rounds equals the run with that meaning counted twice, exactly: %d of %d'
       % (len(census), agree, len(census)))
 ok &= agree == len(census) == 149
-tw = {}; nfail = 0
+tw = {}; nfail = 0; seen = set(); sizes = []
 for trial in range(600):
     n, es, F, pairs = census[trial % len(census)]; row, B = setup(n, es); idx = {m: i for i, m in enumerate(F)}
-    k = random.randint(0, 6); mult = [0] * len(F)
+    while True:
+        k = random.randint(1, 6); per = [random.randint(1, 10 ** k) for i in range(n)]
+        if any(p > 1 for i, p in enumerate(per) if row(1 << i)): break
+    mult = [0] * len(F)
     for i in range(n):
-        if row(1 << i): mult[idx[row(1 << i)]] += random.randint(1, 10 ** k)
+        if row(1 << i): mult[idx[row(1 << i)]] += per[i]
+    key = (trial % len(census), tuple(mult))
+    if key in seen: continue
+    seen.add(key); sizes.append(sum(per))
     good, c = constants(len(F), pairs); lc = lcache.setdefault((len(F), c['N'], c['rho']), lemma(c))
     a = certify_round_process(pairs, mult, lc); b = certify_repeat_rounds(pairs, mult, lc)
     nfail += not (good and a and b)
     if a and b: tw.setdefault(k, []).append(max(a[0], b[0]))
-print('(5) 600 starts with twins (multiplicities 1 to 10^k): %d certified for both processes; latest round of certification by k: %s'
-      % (600 - nfail, ', '.join('k=%d: %d' % (k, max(v)) for k, v in sorted(tw.items()))))
+ntw = len(seen)
+print('(5) %d distinct starts with twins (600 draws; each has a repeated item; %d to %d items, %d of them with more than 6): %d certified for both processes; latest round of certification by k: %s'
+      % (ntw, min(sizes), max(sizes), sum(s > 6 for s in sizes), ntw - nfail, ', '.join('k=%d: %d' % (k, max(v)) for k, v in sorted(tw.items()))))
 ok &= nfail == 0
 print(('PASS' if ok else 'FAIL') + ' the Lemma\'s constants are exact and its inequality held at every tested point; every start of both censuses'
-      ' (149 for the round process, 126 for repeat rounds) and 600 starts with twins reach the basin with the perturbation'
+      ' (149 for the round process, 126 for repeat rounds) and %d starts with twins reach the basin with the perturbation' % ntw +
       ' small enough, so by the perturbed Lemma their shares tend to equal weight (a proof for these starts, given the'
       ' processes; no use of S6)')

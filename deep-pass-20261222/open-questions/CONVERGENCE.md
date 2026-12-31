@@ -1,6 +1,6 @@
 # Convergence to equal weight, worked on as far as it goes (Dec 31; corrected after audit N10; sections 5 and 6 added after Billy's "Try the 5-mark proof")
 
-Agent-written, 2026-12-31 (UTC). Billy: "Force convergence next". This takes the Open item in `../STATE.md` ("Still open: convergence from every start is checked, not proved"), which the sweep (`OPEN-SWEEP.md`) found open in the collection as well. Checks: `../tools/convergence_check.py` (sections 1 to 4) and `../tools/basin_check.py` (sections 5 and 6), logs beside them. Audit: `../audit-20261228/N10.jsonl` (17 findings: 1 high, 4 medium, 12 low; all applied here).
+Agent-written, 2026-12-31 (UTC). Billy: "Force convergence next". This takes the Open item in `../STATE.md` ("Still open: convergence from every start is checked, not proved"), which the sweep (`OPEN-SWEEP.md`) found open in the collection as well. Checks: `../tools/convergence_check.py` (sections 1 to 4) and `../tools/basin_check.py` (sections 5 and 6), logs beside them. Audits: `../audit-20261228/N10.jsonl` on sections 1 to 4 (17 findings: 1 high, 4 medium, 12 low) and `N11.jsonl` on sections 5 and 6 (16 findings: 3 medium, 13 low); all applied here.
 
 ## The question
 - **The share map.** Both the session's round process and repeat rounds approach one map on shares, once new items swamp the old ones. The new share of a meaning m is proportional to the sum, over the positive pairs {p, q} of the family with p + q = m, of the product of their shares.
@@ -100,42 +100,57 @@ This section covers every connected family with a ratio below 1, not only 5 mark
 **The ball is small.** For example, on 10 meanings it holds every share vector whose shares all lie within a factor e^0.086 ≈ 1.09 of their geometric mean, and some others.
 - Before this, the deep pass had attraction near equal weight only in linear form (the contraction ratios).
 - It also had a search that found no widening double step where the geometric mean of the shares is at least about 55% of the equal share (`two_step_region_check.py`, MEASURE l.291), which is not a proof.
-- No proved basin was found in the collection or the deep pass (searched for "basin", "Hoeffding" and "log-sum-exp").
+- No explicit basin, with a stated radius, was found in the collection, the deep pass or the 22 Codex research branches of Dec 28 to 31 (`research/*`, `codex/*` in this repository). The deep pass had only that some neighbourhood attracts, from the contraction ratios. Searched for "basin", "Hoeffding", "log-sum-exp", "Lyapunov", "region of attraction", "centred log", "log-ratio" and statements of convergence to the uniform law. The collection's convergence proofs are for the turn version and for a map that averages permutations (`Grand150/src/9` l.10006; audit N11).
 
-## 6. Proved: both processes converge from every census start, without S6
+## 6. Proved: both processes converge from every census start whose reach hangs together and has more than 3 meanings, without S6
 **Both processes, written exactly.**
-- **The round process** (S0 to S5; readings W and I; premise P2; the recursion of `whole_fibre_check.py`'s run(), one trace per pair). The newest items D obey D′ = Q(D) + Bil(C, D), where C counts all older items and Bil(C, D)_w sums C_u·D_v + C_v·D_u over the pairs {u, v} of w. This was checked against run(), exactly, for 6 rounds on all 149 census starts.
-- **Repeat rounds** (`ENLISTMENT.md` §5's ingredients). All items c obey c′ = c + Q(c).
+- **The round process** (S0 to S5; readings W and I; premise P2; the recursion of `whole_fibre_check.py`'s run(), one trace per pair). The newest items D obey D′ = Q(D) + Bil(C, D), where C counts all older items and Bil(C, D)_w sums C_u·D_v + C_v·D_u over the pairs {u, v} of w. This was checked against `whole_fibre_check.py`'s own run() (taken from the file with ast), exactly, for 8 rounds on all 149 census starts, and by audit N11 for 12 rounds on all 202 starts.
+- **Repeat rounds** (`ENLISTMENT.md` §5's ingredients). All items c obey c′ = c + Q(c). This was checked against `enlistment_check.py`'s own repeat_rounds() for 8 rounds on all 126 census starts, and by audit N11 for 12 rounds.
 - So each process is the share map plus a nonnegative extra term: Bil(C, D) in the round process, c itself in repeat rounds. Weights are counts per meaning (S2) in both.
 
 **The perturbed Lemma.**
 - In centred log-shares, e′ = G(e) + (the centred δ), where 0 ≤ δ_w ≤ (extra term)_w / Q_w ≤ ε·κ(|e|). Here:
   - ε = |C|/|D| in the round process, or 1/|c| in repeat rounds;
   - κ(r) = (M/N)·e^(2√2·r), from max share/(min share)² ≤ M·e^(2√2|e|).
+  - Here |C|, |D| and |c| are total counts (sums over meanings), shares sum to 1, and |Q(y)| is the total of Q(y). Only |e| is a Euclidean length.
 - So |e′| ≤ ρ|e| + √(N/2)|e|² + √M·κ(|e|)·ε.
 - Fix r₁ = 0.9 r*, q₁ = ρ + √(N/2)·r₁, λ(r) = (N/M)·e^(−2√2·r) (then |Q(y)| ≥ λ(|e|)·|y|²), and ε̄ = (1 − q₁)·r₁/(√M·κ(r₁)).
 - **The conditions at a round T:**
   - round process: |e_T| ≤ r₁, ε_T ≤ min(ε̄, 1), and λ(r₁)·|D_T| ≥ 2/min(ε̄, 1);
   - repeat rounds: |e_T| ≤ r₁ and ε_T ≤ min(ε̄, λ(r₁)).
-- **Why they are enough.** By induction the conditions hold at every later round: |e| stays at most r₁, and the item count grows at least like λ·(count)², so ε keeps falling. Then ε → 0, and |e_{t+1}| ≤ q₁|e_t| + √M·κ(r₁)·ε_t gives |e_t| → 0.
+- **Why they are enough.**
+  - If |e_t| ≤ r₁ and ε_t ≤ ε̄, then |e_{t+1}| ≤ q₁|e_t| + √M·κ(r₁)·ε_t ≤ q₁r₁ + (1 − q₁)r₁ = r₁.
+  - Round process: |D_{t+1}| ≥ |Q(D_t)| ≥ λ(r₁)|D_t|². So ε_{t+1} = (|C_t| + |D_t|)/|D_{t+1}| ≤ (1 + ε_t)/(λ(r₁)|D_t|) ≤ min(ε̄, 1), and λ(r₁)|D_{t+1}| ≥ (λ(r₁)|D_t|)² ≥ 2/min(ε̄, 1).
+  - Repeat rounds: ε_{t+1} < ε_t²/λ(r₁) ≤ ε_t.
+  - So the conditions hold at every later round, the counts grow doubly exponentially, and ε_t → 0. Then |e_{t+1}| ≤ q₁|e_t| + √M·κ(r₁)·ε_t gives |e_t| → 0.
 
-**The certificates** (`basin_check.py`: exact integer counts, then interval arithmetic with outward rounding once counts pass 2000 bits).
+**The certificates** (`basin_check.py`: exact integer counts, then interval arithmetic with outward rounding once counts pass 2000 bits; the last comparisons are made in interval arithmetic too, at 80 digits).
 
 | Census | Starts | Certified | Round of certification |
 |---|---|---|---|
 | round process, reach hangs together, more than 3 meanings (MEASURE's 65 + 41 + 11 + 32) | 149 | 149 | 5 to 9 |
 | repeat rounds, connected start graph, more than 3 meanings (ENLISTMENT's 126) | 126 | 126 | 3 to 9 |
-| starts with twins: each census start in turn, each item repeated 1 to 10^k times (k = 0 to 6, random, fixed seed), both processes | 600 | 600 | up to 65 |
+| starts with twins: each round-process census start in turn, each item repeated 1 to 10^k times (k = 1 to 6, random, fixed seed; at least one item repeated; 10 to 4,260,386 items), both processes | 600 | 600 | up to 60 |
+
+For repeat rounds on starts with twins, items of the zero meaning, which never pair and are never made, are left out. (Corrected after audit N11: an earlier draw allowed k = 0, which repeats census starts.)
 
 - **Twins are starts.** An item with the same neighbours as another, and not compared with it, has the same meaning, and the reach does not change. This was checked by building the twin as a graph on one more item, for all 149 starts.
-- **Lopsided starts take longer.** The round of certification grows with lopsidedness: 8 rounds without twins, and up to 65 rounds at multiplicities up to 10^6. `far_region_check.py` had already found this for the map: steps grow with the starting spread.
-- **So convergence to equal weight is proved, given each process, for every start of both censuses and for the 600 starts with twins** (1,475 certificates in all: 149 + 126 + 2 × 600). The proof bounds the processes' deviation from the share map at every round, so it does not use S6. Each process rests on its named ingredients; none of them is forced.
+- **Lopsided starts take longer.** The round of certification grows with lopsidedness: up to 9 rounds without twins (the censuses), and up to 60 rounds at multiplicities up to 10^6. `far_region_check.py` had already found this for the map: steps grow with the starting spread.
+- **So convergence to equal weight is proved, given each process, for every start of both censuses and for the 600 starts with twins** (1,475 certificates: 149 + 126 + 2 × 600).
+  - What converges: in the round process, the newest items' shares, and so the shares of all items, since older items become a vanishing fraction; in repeat rounds, the shares of all items.
+  - Every certificate round is at most 9. So the censuses' own computations (the share map run from round 11 or later in `whole_fibre_check.py`, and from round 10 in `enlistment_check.py`) start inside the basin of section 5, and are covered too.
+  - The proof runs the exact process up to the certificate round and bounds its deviation from the share map at every later round, so it does not use S6. Each process rests on its named ingredients; none of them is forced.
 
 ## Verdict
 - **Proved, about the share map:**
   - on every edges family (n = 3 or n ≥ 5), which includes both connected families at rank 4, the only interior fixed point is equal weight (section 2);
   - on every connected family whose ratio ρ is below 1 and whose pairs are as in section 5, every share vector within r* of equal weight, in centred log-shares, tends to equal weight (section 5; constants checked for the seven families in the table).
-- **Proved (computer-checked) about the processes:** from all 149 starts of the round-process census, all 126 of the repeat-rounds census, and 600 starts with twins, the shares tend to equal weight (section 6). The proof needs only the processes; it does not use S6. Over the census fibre, "ends at equal weight, given the reach hangs together and has more than 3 meanings" was ForcedTrue on checks; it is now ForcedTrue with a proof for each start.
+- **Proved (computer-checked) about the processes, given each process's ingredients:**
+  - the round process: S0 to S5, readings W and I, premise P2;
+  - repeat rounds: `ENLISTMENT.md` §5's list;
+  - both: counts per meaning (S2).
+
+  None of these is forced. From all 149 starts of the round-process census, all 126 of the repeat-rounds census, and 600 starts with twins, the shares tend to equal weight (section 6). The proof does not use S6. Over the census fibre, given the round process, "ends at equal weight, given the reach hangs together and has more than 3 meanings" was ForcedTrue on checks; it is now ForcedTrue with a proof for each start.
 - **Checked, not proved:**
   - convergence from random larger tables (the deep pass);
   - a unique interior fixed point on the elliptic set and the full family at rank 6.
@@ -143,12 +158,15 @@ This section covers every connected family with a ratio below 1, not only 5 mark
   - convergence from every start, of any size;
   - convergence of the share map from every interior share vector, on every connected family with more than 3 meanings.
 
-  Nothing found refutes either.
-- **What remains for a proof.** Each single start is now a finite computation: run the process exactly until the certificate holds. What is missing is an argument that covers all starts at once, far from equal weight. The orbit must reach the basin; it must not drift to the boundary or settle into another cycle or recurring set. The max-plus skeleton alone does not pull the shares in (`far_region_check.py`), so such an argument has to use the pair counts.
+  Nothing found refutes either. On 5 marks (the 10-meaning family) in particular, convergence of the map from every interior share vector is still open. Proved there: the basin |e| < 0.272 (section 5), and convergence of both processes from the 65 round-process and 48 repeat-rounds census starts on that family and from their starts with twins (section 6).
+- **What remains for a proof.**
+  - For each single start, convergence can now be confirmed in finitely many rounds if it holds: run the process exactly until the certificate holds. If some start did not converge, the run would never stop. So this confirms convergence; it does not decide it.
+  - What is missing is an argument that covers all starts at once, far from equal weight. The orbit must reach the basin; it must not drift to the boundary or settle into another cycle or recurring set.
+  - The max-plus skeleton alone does not pull the shares in (`far_region_check.py`). So such an argument has to use the smaller terms the skeleton drops (my reading, as in `far_region_check.py`: the count of contributing pairs).
 
 ## Limits
 - Sections 1 to 4 are about the share map, the processes' limit only through S6, a session heuristic. Sections 5 and 6 do not use S6.
 - The Lemma needs ρ < 1 and the pair structure of section 5. These were checked for the seven families in the table and for every census reach.
-- The certificates use exact integers and mpmath interval arithmetic (outward rounding); they were not checked by a second system.
+- The certificates use exact integers and mpmath interval arithmetic. Audit N11 recomputed them in another formulation (normalized shares and log-totals, mpmath at 60 digits) and found the same round of certification for every start. They were not checked in a second library.
 - The fixed-point search and the witness searches of sections 2 and 3 are numerical; the witnesses are then checked exactly, or to 60 digits.
 - The uniqueness proof covers edges families only.

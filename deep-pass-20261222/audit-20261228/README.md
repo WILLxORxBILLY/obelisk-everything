@@ -130,3 +130,40 @@ What N9 confirmed: the quotes, the failure of the redrawing proof's key step for
 - **Smaller points.** Directions of the quantities, the 99% claim (three witnesses, not all), what a proof still needs (no other limit set, orbits away from the boundary), the scope of the fixed-point search, n = 4 and v of length 1, and conditions on attraction at 3 meanings.
 
 What N10 confirmed: the theorem and its proof, with no earlier copy found; the matrix form; both rank-4 identifications; every connected start of up to 5 items with more than 3 meanings reaching one of them; the witnesses; and Φ's bound and fall.
+
+## Audit N11: the explicit basin and the census certificates (Dec 31)
+`N11.jsonl` holds 16 findings: 3 medium, 13 low, none high. All are applied in `open-questions/CONVERGENCE.md` §5 and §6, `tools/basin_check.py` and its log, STATE, WRITE-UP and the one-line updates.
+- **Starts with twins.** The first draw allowed k = 0, which repeats census starts (91 of 600). The tool now draws k = 1 to 6 with at least one repeated item, and counts distinct count vectors: 600 distinct starts with twins, 10 to 4,260,386 items, all certified.
+- **"Each single start is now a finite computation"** is withdrawn. The run confirms convergence when it holds; it does not decide it.
+- **Ingredients are now named** in the Verdict, the STATE sub-bullet and the Version 100 note.
+- **Smaller points:**
+  - up to 9 rounds without twins;
+  - the extra term is bounded only from the certificate round on;
+  - "explicit basin", not "proved basin";
+  - totals, not lengths;
+  - the induction written out;
+  - which shares converge;
+  - interval-safe last comparisons;
+  - (3a) and (4a) now run the deep pass's own run() and repeat_rounds(), taken with ast;
+  - "my reading" kept;
+  - the 5-mark status said plainly;
+  - the qualifier "whose reach hangs together and has more than 3 meanings" added where it was missing;
+  - lines missed before now updated;
+  - pairs per meaning named in STATE.
+
+What N11 confirmed:
+- the Lemma and every step of its proof;
+- the e^0.086 example;
+- an adversarial search on six families (no counterexample; inside r* the one-step factor stays near ρ, and |e| first grows only at about 8.4 r*);
+- the perturbed Lemma with totals;
+- both recursions against the deep pass's own code (12 rounds, all 202 and all 126 starts);
+- the census counts;
+- the twin argument;
+- the r* table;
+- mpmath's enclosures;
+- the log reproducing exactly;
+- an independent recomputation of every certificate in another formulation (same round for every start);
+- no use of S6;
+- the credit to `far_region_check.py`;
+- no earlier explicit basin or certificate argument in the collection;
+- nothing presented as Billy's.

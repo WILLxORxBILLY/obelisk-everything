@@ -10,7 +10,8 @@
     edges9  36 meanings: SRG(36, 14, 7, 4), eigenvalues off all-ones 5 and -2, N = 7, rho = 5/7, r* = 0.152721 (exact check True)
 (2) |G(e)| - (rho|e| + sqrt(N/2)|e|^2) over 30000 random points with |e| up to 3 r*, five families: largest -2.008e-04 (must be <= 0)
 (3)+(4) censuses: every graph with an edge on 2 to 6 items, up to relabelling: 202 starts
-(3a) for all 149 starts of (3), the written-out recursion D' = Q(D) + Bil(C, D) gives exactly the counts of whole_fibre_check.py's run() for 6 rounds: 149 of 149
+(3a) for all 149 starts of (3), D' = Q(D) + Bil(C, D) gives exactly the counts of whole_fibre_check.py's own run() (taken with ast) for 8 rounds: 149 of 149
+(4a) for all 126 starts of (4), c' = c + Q(c) gives the shares of enlistment_check.py's own repeat_rounds() (taken with ast) for 8 rounds, to 1e-12: 126 of 126
 (3) round process, reach hangs together and has more than 3 meanings: 149 starts, 149 certified to converge to equal weight
     10 meanings, N =  3, rho = 2/3  r* = 0.2722, r1 = 0.9 r*:  65 starts,  65 certified, at round 5 to 8 (there |e| <= 0.236; older items / newest items <= 8.96e-5)
     15 meanings, N =  4, rho = 1/2  r* = 0.3536, r1 = 0.9 r*:  41 starts,  41 certified, at round 5 to 7 (there |e| <= 0.302; older items / newest items <= 0.000207)
@@ -21,6 +22,6 @@
     15 meanings, N =  4, rho = 1/2  r* = 0.3536, r1 = 0.9 r*:  35 starts,  35 certified, at round 3 to 7 (there |e| <= 0.318; 1 / number of items <= 0.000215)
     21 meanings, N =  5, rho = 3/5  r* = 0.253, r1 = 0.9 r*:  11 starts,  11 certified, at round 4 to 9 (there |e| <= 0.227; 1 / number of items <= 2.75e-7)
     36 meanings, N = 10, rho = 2/5  r* = 0.2683, r1 = 0.9 r*:  32 starts,  32 certified, at round 4 to 7 (there |e| <= 0.238; 1 / number of items <= 4.9e-7)
-(5a) for all 149 starts of (3), a twin of the first item with a nonzero meaning, built as a graph on one more item: its run() for 6 rounds equals the run with that meaning counted twice, exactly: 149 of 149
-(5) 600 starts with twins (multiplicities 1 to 10^k): 600 certified for both processes; latest round of certification by k: k=0: 8, k=1: 15, k=2: 23, k=3: 39, k=4: 40, k=5: 56, k=6: 65
+(5a) for all 149 starts of (3), a twin of the first item with a nonzero meaning, built as a graph on one more item: whole_fibre_check.py's own run() on it for 6 rounds equals the run with that meaning counted twice, exactly: 149 of 149
+(5) 600 distinct starts with twins (600 draws; each has a repeated item; 10 to 4260386 items, 600 of them with more than 6): 600 certified for both processes; latest round of certification by k: k=1: 19, k=2: 26, k=3: 33, k=4: 42, k=5: 54, k=6: 60
 PASS the Lemma's constants are exact and its inequality held at every tested point; every start of both censuses (149 for the round process, 126 for repeat rounds) and 600 starts with twins reach the basin with the perturbation small enough, so by the perturbed Lemma their shares tend to equal weight (a proof for these starts, given the processes; no use of S6)
