@@ -2,7 +2,7 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
-[Report 17 · Faithful reuse](reuse/REPORT.md) · [Verification](reuse/README.md) · [Scalar acquisition](reuse/ACQUIRE.md) · [Fourth moments](reuse/FOUR.md) · [Native routes](reuse/native/README.md) · [Hardness](reuse/hard/README.md)
+[Report 17 · Faithful reuse](reuse/REPORT.md) · [Verification](reuse/README.md) · [Scalar acquisition](reuse/ACQUIRE.md) · [Fourth moments](reuse/FOUR.md) · [Native routes](reuse/native/README.md) · [Hardness](reuse/hard/README.md) · [Atlas](reuse/atlas.html)
 
 [Report 16 · Constructive Force](closure/REPORT.md) · [Verification](closure/README.md) · [Signed descent](closure/CLOSURE.md) · [Simultaneous sample](closure/COMMON.md) · [Graph](closure/graph/README.md) · [Selective aperture](closure/aperture/README.md) · [Atlas](closure/atlas.html)
 

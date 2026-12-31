@@ -31,3 +31,24 @@ python3 -IB acquire.py | diff -u acquire.log -
 ~~~
 
 Run without write flags for verification. Native model headers describe fixture internals. The policy interface is restricted separately and only the released bits feed the learner.
+
+## Offline atlas
+
+[Interactive receiver](atlas.html) · [Source template](template.html) · [Data](atlas.json) · [Render checks](render.log)
+
+1. [All-hit challenge](figures/challenge.png)
+2. [Custody counterexample](figures/custody.png)
+3. [Public scalar split](figures/split.png)
+4. [Acquisition bound](figures/cost.png)
+5. [Certificate elimination](figures/eliminate.png)
+6. [Fourth moment and incidence](figures/four.png)
+7. [Literal SAT controls](figures/cnf.png)
+8. [Stable defect and post-test forgery](figures/forgery.png)
+
+[FOUR §F4](FOUR.md#f4-discovering-a-family-from-a-fixed-panel) explains the [compiler](compiler.py) and [controls](compiler.json). Run the following here. The renderer uses Python Playwright and /usr/bin/chromium. Exact PNG comparisons use the recorded Chromium build and system fonts. On another installation regenerate into a disposable copy using the render script's --write option and compare visually.
+
+~~~sh
+python3 -IB compiler.py | diff -u compiler.log -
+python3 -IB atlas.py | diff -u atlas.log -
+python3 -IB render.py | diff -u render.log -
+~~~

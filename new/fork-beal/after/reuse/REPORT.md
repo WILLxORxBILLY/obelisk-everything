@@ -1,6 +1,6 @@
 # Report 17 · Learning an elementary comparison and testing its return
 
-[Verification and replay](README.md) · [Report 16](../closure/REPORT.md) · [December 21 sources](../../PROVENANCE.md)
+[Interactive atlas](atlas.html) · [Verification and replay](README.md) · [Report 16](../closure/REPORT.md) · [December 21 sources](../../PROVENANCE.md)
 
 ## 1. Which observation belongs to this source?
 
