@@ -2760,9 +2760,9 @@ Section 22b proved one case by hand and the other by the exact solver. Both are 
   The complete window for each grid is the union of the moment bounds over every short list in
   it with at least 4 distinct values: [-30, 65] for K = 5, [-37, 79] for K = 6, [-44, 93] for K = 7.
 - Results (HiGHS):
-  - K = 5 (entries up to 35): no collision at any of the 8 open lengths;
-  - K = 6 (entries up to 42): no collision at 23, 24, 26, 30, 33, 34 and 47; 40 running;
-  - K = 7 (entries up to 49): queued.
+  - K = 5, 6 and 7: no collision at any of the 8 open lengths (24 runs, all "Infeasible").
+  - So no short list with entries up to 49 (in units where A lies in 7Z, least entry 0, at least 4
+    distinct values) has a partner at 23, 24, 26, 30, 33, 34, 40 or 47.
 - With complete windows, each "no collision" covers every short list in the grid (least entry 0,
   at least 4 distinct values). It rests on HiGHS, which works in floating point. Its "no partner"
   agreed with the exact solver in all 144 test cases (26c).
