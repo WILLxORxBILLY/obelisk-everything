@@ -1,3 +1,9 @@
+# Report 40 · Did the write return to its source?
+
+[Source](https://github.com/WILLxORxBILLY/obelisk-everything/commit/6d041a4e) · [Replay ZIP](obelisk-resident-6d041a4e.zip) · [Fresh offline build](offline-6d041a4e.log) · [Report](../REPORT-40.md) · [Atlas](../resident/index.html) · [Plates](../resident/evidence/plates.pdf)
+
+Extract with hidden files and run `bash REPLAY.sh` from the extracted root. Tool versions and scope are in README.txt. Verified with a fresh Cargo cache, networking disabled in Cargo, and a byte comparison of the entire regenerated `resident/` tree.
+
 # Report 39 · Can a turn ground its own source?
 
 [Replay ZIP](obelisk-ground-3c7a503b.zip) · [Offline replay](offline-3c7a503b.log) · [Independent audit](audit-3c7a503b.py) · [Audit output](audit-3c7a503b.log) · [Report](../REPORT-39.md) · [Proof map](../ground/ATLAS.md) · [Interactive atlas](../ground/index.html) · [Seven plates](../ground/evidence/plates.pdf)
