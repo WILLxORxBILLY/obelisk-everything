@@ -1,0 +1,24 @@
+model JunctionCheck {
+ port [p,q,r,s]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line pq = line(p,q)
+line qr = line(q,r)
+line ps = line(p,s)
+line sr = line(s,r)
+line rq = line(r,q)
+line one = compose(pq,qr)
+line alt = compose(ps,sr)
+line two = compose(one,rq)
+line three = compose(two,qr)
+line four = compose(three,rq)
+prove compose(pq,qr)
+prove compose(ps,sr)
+refute compose(ps,qr)
+prove compose(one,rq)
+prove compose(alt,rq)
+prove compose(two,qr)
+prove compose(three,rq)
+prove compose(four,qr)
+refute compose(two,rq)
+refute compose(qr,rq)

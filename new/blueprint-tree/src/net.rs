@@ -189,6 +189,9 @@ impl Net {
         }
         peak
     }
+    pub fn drivers(&self) -> Vec<Bit> {
+        self.0.borrow().outs.iter().map(|p| p.1).collect()
+    }
     pub fn gates(&self) -> Vec<(bool, Bit, Bit)> {
         self.0.borrow().gates.clone()
     }

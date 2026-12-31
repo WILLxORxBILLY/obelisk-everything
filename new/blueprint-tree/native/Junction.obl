@@ -1,0 +1,23 @@
+model Junction {
+ port [p,q,r,s]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+line pq = line(p,q)
+line qr = line(q,r)
+line ps = line(p,s)
+line sr = line(s,r)
+line first = compose(pq,qr)
+line second = compose(ps,sr)
+case supplied = [q,s]
+read side = compare(q,supplied)
+read nil = [0,0]
+prove force(side,0,side,0)
+prove force(side,1,side,1)
+refute force(nil,0,side,0)
+refute force(nil,0,side,1)
+line leftq = compose(first,line(r,q))
+line rightq = compose(line(q,p),first)
+line lefts = compose(second,line(r,s))
+line rights = compose(line(s,p),second)
+prove compose(leftq,qr)
+refute compose(lefts,qr)
