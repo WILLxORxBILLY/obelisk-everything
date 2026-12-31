@@ -43,16 +43,14 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
     central test over all 105 splits agrees).
 - **Collision (proved):** every other length that 7 does not divide, except the 8 open ones.
   - Per class, every length from the threshold has a collision: class 1 from 71, class 2 from
-    37, class 3 from 31, class 4 from 39, class 5 from 54, class 6 from 41.
+    37, class 3 from 31, class 4 from 39, class 5 from 54 (from 40 by section 42), class 6 from 41.
     **Lean** (`lean/B16SevenFinal.lean`).
   - The base collisions are each Lean-checked: `Collision7`, `Collision37`, `Collision23`, and
     the lists in `B16SevenAll` / `B16SevenFinal`.
-- **Collision by Wooley's theorem (existence only; section 40):** 47.
-  - All hypotheses of Wooley's Theorem 1.1 are certified for one explicit short list (all entries
-    divisible by 7): exact non-singular p-adic solutions at 2, 3, 5, ..., 73 (`b16_m47_wooley_cert.py`,
-    re-checked in `b16_m47_wooley_recheck.out`), the Weil count for p >= 79, and a positive real solution.
-  - Rests on Wooley's theorem as read and the Weil count (a written argument). No explicit partner.
-- **Open (7):** 23, 24, 26, 30, 33, 34, 40 (and 47 has no explicit partner).
+- **Collision, explicit (section 42; kernel-checked, `lean/B16SevenHunt.lean`):** 40 and 47.
+  - 40: A = [0, 0, 14, 21, 42, 42, 56] with a partner of 40 entries. Class 5 now has collisions from 40 on (was 54).
+  - 47: A = [0, 0, 14, 14, 14, 35, 56] with a partner of 47 entries (section 40 had shown existence via Wooley's theorem).
+- **Open (6):** 23, 24, 26, 30, 33, 34.
   - No local obstruction (section 41): for each, one explicit short list has non-singular solutions
     over the positive reals and every Q_p (`b16_open_local.py`, re-checked in
     `b16_open_local_recheck.out`). Forcing one of them needs a global argument.

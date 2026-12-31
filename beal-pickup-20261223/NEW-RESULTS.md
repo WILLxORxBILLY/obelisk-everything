@@ -3292,13 +3292,41 @@ The lists and all certificates are in `b16_open_local_m<m>.json`.
 - So the evidence now points towards collisions with larger short lists, not towards forcing.
   This is a reading, not a proof.
 
+## 42. Explicit partners: 40 is a collision length, and 47 has an explicit partner (`b16_hunt_pipeline.py`, `lean/B16SevenHunt.lean`)
+
+**Results** (exact; kernel-checked in Lean):
+- **Length 40:** A = [0, 0, 14, 21, 42, 42, 56],
+  B = [-7, -1, 0, 0, 2, 2, 3, 3, 3, 3, 3, 6, 6, 6, 11, 12, 14, 15, 29, 29, 29, 29, 29, 29, 32, 33, 33, 41, 42, 44, 44, 48, 50, 53, 53, 53, 53, 53, 53, 60].
+  So class 5 has collisions from 40 on (was 54), by joining copies of A (`class5_from_40`).
+- **Length 47:** A = [0, 0, 14, 14, 14, 35, 56],
+  B = [-3, -1, -1, -1, -1, -1, 0, 0, 0, 2, 3, 6, 6, 6, 6, 6, 9, 11, 11, 11, 14, 14, 14, 14, 14, 14, 15, 15, 15, 18, 18, 23, 23, 26, 26, 27, 29, 35, 42, 42, 50, 51, 57, 57, 57, 57, 57].
+  This makes section 40 constructive; Wooley's theorem is no longer needed for 47.
+- A few entries of B are negative. Adding 7 to every entry of both lists keeps the means equal
+  and A divisible by 7, so both are collisions in non-negative integers too.
+
+**Method.**
+- The joint program over A and B together (section 23) did not finish at K = 8 in 10 minutes.
+- So the work is split:
+  1. List the short lists A = 7·A' with A' in 0..K, both 0 and K present, up to reflection.
+  2. Keep those whose class counts are allowed by the laws at 3 (cube root), 2 (mod 64) and 5
+     (fifth root).
+  3. Keep those for which the local sampler of sections 40–41 finds exact 2-, 3- and 5-adic
+     solutions.
+  4. Solve for B alone, in [min A − 12, max A + 12] (HiGHS on the lattice form).
+- The B-only solver recovers all seven earlier known partners from their short lists (3 to 118 s),
+  and proves "no partner in the window" for most short lists in seconds.
+- At K = 8, length 47: 651 short lists, 65 pass the class laws, 24 pass the sampler, and the 9th
+  B search found the partner. Length 40: the same counts, and the 12th B search found it.
+- The local theory of sections 40–41 was what made this work: it cut the short lists to a few
+  per cent before any expensive search.
+
 ## 6. What is still open after this pass
 
-1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 7 lengths
+1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths
    (sections 16 to 31; `B16-STATE.md`). Forced: below 21, 22, 25, 27, 29, 32, 36, 43, 50, 57,
-   64. Collisions: every other length except 23, 24, 26, 30, 33, 34, 40. 47 is a collision
-   length by Wooley's theorem as read (section 40, existence only).
-   None of the seven open lengths has a local obstruction (section 41).
+   64. Collisions: every other length except 23, 24, 26, 30, 33, 34. 40 is a collision length
+   and 47 has an explicit partner (section 42). None of the open lengths has a local
+   obstruction (section 41).
 2. p = 7 collisions: found (the first at 31 in class 3; section 23).
 3. The parity decoder with the least number of means: answered. Odd candidate lengths: section 33.
    An odd length tested against alternatives of any parity, including 2d's even length: the
