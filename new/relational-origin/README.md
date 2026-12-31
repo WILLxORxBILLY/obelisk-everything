@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[18 · A distinction across one boundary](REPORT-18.md)
+
 [Explore the crossing and triangle](arrow.html) · [Moving support](evidence/plate-3.svg) · [A visible arrow](evidence/plate-4.svg)
 
 [17 · Direction, precision and a six-call counterexample](REPORT-17.md)

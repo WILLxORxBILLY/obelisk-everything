@@ -126,3 +126,7 @@ I first tried to derive the signs of two integer shears under preservation of a 
 ## Delivery · 15–17
 
 [Final branch inventory](heads-29.tsv) includes the extended Integration 10 atlas. The explorer separates crossing two slots from holding the bank fixed while moving one target. An initial browser test exposed evaluation of invalid letters before validation. The corrected version rejects those inputs and recovers to a valid example. Its exact tables agree with the separate Python implementation at all three widths. The bundle includes the two small pinned source trees needed to replay the native tests without the full repository.
+
+## 18 · A local cut and two incompatible records
+
+[Inventory](heads-30.tsv) pins the current Observer, Blueprint, Integration and entropy heads. I rejoined the original screen parts and checked the hash recorded above. The Dec 21 recovered material at T04-B0139–0140 distinguishes a defined result from an actual application, and leaves the necessity of a continuation open. I treated the supplied quadratic lift as a control. The first run of 46 from 1 failed with the earlier adjacent-pair basis. The split basis gives the requested collision and a bit permutation reconciles both experiments. Native Force confirms that comparison at the end alone does not certify use. The quadratic law forgets another two calls by the original target after the first move. That example, coupled to a signed degree record, rules out a least reversible refinement of the use bit.

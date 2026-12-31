@@ -1,0 +1,23 @@
+model Split {
+ port [a,b,c,d]
+ compare = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+z = other(a,a)
+ab = other(b,a)
+ac = other(c,a)
+bc = other(c,b)
+abc = other(bc,a)
+ad = other(d,a)
+bd = other(d,b)
+abd = other(bd,a)
+cd = other(d,c)
+acd = other(cd,a)
+bcd = other(cd,b)
+abcd = other(bcd,a)
+case first = [produce(bc,produce(c,z)),produce(bc,produce(c,a)),produce(bc,produce(c,b)),produce(bc,produce(c,ab)),produce(bc,produce(c,c)),produce(bc,produce(c,ac)),produce(bc,produce(c,bc)),produce(bc,produce(c,abc)),produce(bc,produce(c,d)),produce(bc,produce(c,ad)),produce(bc,produce(c,bd)),produce(bc,produce(c,abd)),produce(bc,produce(c,cd)),produce(bc,produce(c,acd)),produce(bc,produce(c,bcd)),produce(bc,produce(c,abcd))]
+case second = [produce(c,produce(bc,z)),produce(c,produce(bc,a)),produce(c,produce(bc,b)),produce(c,produce(bc,ab)),produce(c,produce(bc,c)),produce(c,produce(bc,ac)),produce(c,produce(bc,bc)),produce(c,produce(bc,abc)),produce(c,produce(bc,d)),produce(c,produce(bc,ad)),produce(c,produce(bc,bd)),produce(c,produce(bc,abd)),produce(c,produce(bc,cd)),produce(c,produce(bc,acd)),produce(c,produce(bc,bcd)),produce(c,produce(bc,abcd))]
+read zz = other(compare(a,first),compare(a,first))
+prove force(zz,0,other(compare(a,first),compare(a,second)),0)
+prove force(zz,0,other(compare(b,first),compare(b,second)),0)
+prove force(zz,0,other(compare(c,first),compare(c,second)),0)
+prove force(zz,0,other(compare(d,first),compare(d,second)),0)

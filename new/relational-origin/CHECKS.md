@@ -219,3 +219,16 @@ python3 direction/bundle.py /tmp/Obelisk-direction.zip
 The [offline explorer](arrow.html) uses JavaScript BigInt. [Browser tests](evidence/arrow-js.txt) use Python Playwright and Chromium on PATH. Each of three widths checks all 127 plane paths from 1 through length six under five laws against independent Python calculations. The test also covers 294 crossing settings, alternate examples, error recovery, a long input and viewport width. [Desktop](evidence/arrow-1100.png) and [mobile](evidence/arrow-390.png) captures show the default comparison. The [count plate](evidence/plate-3.svg) and [direction plate](evidence/plate-4.svg) also have PNG copies.
 
 The last command needs a Git checkout and a fresh destination filename. It reads HEAD and the two pinned source trees named in build-native.sh. The resulting archive contains the report strand, F specifications, native interpreter and stand-in sources. It checks every Git blob identity before adding it and rereads every ZIP entry. START.md contains the no-Git build instructions.
+
+## Report 18
+
+Run from this directory with the versions at the top of this file and the same pinned B.
+
+```sh
+lean persistence/Cut.lean
+python3 persistence/control.py
+python3 persistence/native.py
+(cd persistence && python3 ../native.py Idle.obl Split.obl DegreeTwo.obl)
+```
+
+All exited zero. [Lean](evidence/cut-lean.txt) checks four declarations without axioms. [Arithmetic](evidence/control.txt) includes both signs on all plane words through length six for every start, 3,375 rank-four braid tests and all 960 effective rank-four two-hit paths. [Native output](evidence/persistent-native.txt) includes 16 judgments with each polarity reversed separately, exit 2 with only that judgment rejected. The idle bit is supplied as a query, never inferred by assuming coverage. The two split-coordinate effect columns use produce with failure represented by zero. The six-bit signed circuit uses other, change and branch to compute both weights, multiply and accumulate, undo with supplied increments, and test against independent integer predictions. No general unbounded-integer theorem is inferred from these finite gates.
