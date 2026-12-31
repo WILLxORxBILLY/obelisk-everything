@@ -2,6 +2,8 @@
 
 31 December 2026, end of coordinated joint wave. Research roadmap only; no new rule, primitive or canon change.
 
+**Author's condensed objective, December 31 at 22:03 UTC:** “Quantum causal deterministic reasoning and computational substrate is what obelisk is, if i had to condense it to one phrase”. This is the target of the program, not an assertion that the current implementation achieves it or an additional primitive. A quantum-compatible causal execution model must explicitly separate deterministic inference and transition rules from probabilistic measurement outcomes; the substrate must make these semantics executable rather than simply name them.
+
 ## The original object
 
 The [historical theory](https://github.com/WILLxORxBILLY/obelisk-everything/blob/243185caaf5a09a96cb0eba3c5782907bdcf5c40/20261222-repo-obelisk-theory/theory/CURRENT-POSITION.md) is **a fixed geometric representation relative to an operative axiom A; it does not select a universal dynamics.** Its three paired axes are material/constitutive (modal reachability), local/global and input/output, with polarity the later proposed primitive reading. The 45° cone is the reference; the horizontal/vertical arms reach two setpoints. Factspace, expressionspace and their boundary are not a freely redefined carrier. L1 concerns operativity of A, L2 is supplied activation, L3 is normalized signed change of the declared geometric residual; work, activation, residual and entropy are not interchangeable. Trace changes the transition law, not fixed-endpoint readings. The field dynamics, exact outer envelope, measurement mappings and boundary balance remain open. The theory itself does not prescribe its own physics.
