@@ -2,6 +2,8 @@
 
 > **Status of earlier choices (Dec 31).** Billy, Dec 31: the walkthrough "still treats earlier choices as binding even though you've explicitly said they aren't. I would resolve that by retaining them only as testable hypotheses." So, throughout this folder: **"decision 1" to "decision 4", P1/P2, "all of it", "every run", "only those two", and every other choice of Billy's quoted here are hypotheses H1, H2, …, not rules.** Billy's standing word is "no rules unless i say there is a rule explicitly" (CLAUDE.md). A result that uses one of them holds **if** that hypothesis holds; where a check removed the premise, the text says what happens without it. "Forced" means forced by the math under the premises named, never by a choice of Billy's. Where older text says a choice "fixes", "settles" or "decides" something, read "under that hypothesis".
 
+> **The three hard problems (Dec 31).** `SHARED.md` lists the versions of the problem now in use (source, continuations, bill) and where they do not match. Each session now works on one of the three problems from a different side.
+
 Agent-written, Dec 23–29, 2026. This folder walks through every dimension of the formal framework of Obelisk. It derives the framework as one chain from one pair of things that are other to each other, and checks each step: in Lean, in `.obl` with `obelisk-lang`, or both.
 
 ## What to read
