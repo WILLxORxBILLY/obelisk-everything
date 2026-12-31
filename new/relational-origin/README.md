@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[27 · The limit of local inspection](REPORT-27.md)
+
 [**Shared-junction preservation**](JUNCTION.md) · [Interactive laboratory](junction.html) · [Four plates](JUNCTION.md#plates)
 
 [26 · When neither end is marked](REPORT-26.md)

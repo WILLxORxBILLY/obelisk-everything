@@ -170,3 +170,7 @@ I removed the public orientation and used actual line membership. The sole obstr
 ## 24–26 · Reproduction and handoff
 
 The browser audit independently checked the three minimum prices over 32,768 menu and probe combinations, and 1,224 scale values. I fixed a four-pixel range-input margin on the narrow display. The four vector plates regenerate from the same model as the interactive laboratory. The full command in [JUNCTION](JUNCTION.md) exited zero including all three Lean files, native checks, finite comparisons and browser tests. [Latest inventory](heads-36.tsv) includes the Blueprint 10 proof guide.
+
+## 27 · Lincoln 32 on the actual types
+
+[Source heads](heads-37.tsv) include the follow-up Audit32 and Observer 29. I pinned the requested parent commit for Silence and checked the six imported sources on their original Lean 4.15.0 after finding API differences in 4.36. The finite-inspection obstruction holds even with B unchanged. Direct Lean bridge, star calculations, native comparison checks and their isolated reversals passed.
