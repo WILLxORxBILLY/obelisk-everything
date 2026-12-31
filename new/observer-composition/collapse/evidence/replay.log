@@ -8,6 +8,10 @@ proof/Toggles.lean
 'Toggles.nonlinear' depends on axioms: [propext]
 'Toggles.reversible' depends on axioms: [propext]
 'Toggles.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toggles.smallAdd' depends on axioms: [propext]
+'Toggles.smallAnd' depends on axioms: [propext]
+'Toggles.starEntry' depends on axioms: [propext]
+'Toggles.rectSum' depends on axioms: [propext]
 peer/origin/Half.lean
 'Half.childInjective' depends on axioms: [propext, Quot.sound]
 'Half.precision' depends on axioms: [propext, Quot.sound]
@@ -137,11 +141,29 @@ Native turn table, 256 entries. 1022 template cases matched.
 Native advance 164 -> 82
 Native reverse 82 -> 164
 Native pulse 164 -> 165
+Minimum turns at peak 3 for x, at peaks 4,5,6 for xy [('x358x5x5x853x3', 14), ('x5x538x358y5x853y835y5y', 23), ('x58x3y53xyx35y3x85x', 19), ('x58x3y5x3y5y3x85x', 17)]
+Four-value star construction through eight controls [34, 52, 88, 160, 304, 592, 1168, 2320]
 Register [2, 4, 6, 8] (0, 1, 2) [0, 0, 1] [32]
 ('loader conflict', 0, 4)
 All two-wire permutations, panel denial and emitted bank passed.
+Peak histogram by command {2: 8, 4: 38976, 3: 1336} partial {2: 60, 3: 148}
+Four-value packet, all forward and inverse starts 37098
+Native deployment design.json 3 -> 4
+Native deployment design.json 4 -> 3
+Native deployment compact.json 3 -> 4
+Native deployment compact.json 4 -> 3
+Native deployment compact-packet.json 164 -> 82
+Native deployment compact-packet.json 82 -> 164
 Bank.obl 7 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Cycle.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Gate.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+Narrow.obl 9 judgments exit 0, each reversed alone exit 2 with only its own index rejected
 Step.obl 5 judgments exit 0, each reversed alone exit 2 with only its own index rejected
+All 512 phases both directions, 3 words × 8 nonlinear inputs, 8 graphs, inverse and keyboard actions passed.
+Plate 1 height 897
+Plate 2 height 919
+Plate 3 height 897
+Plate 4 height 919
+Plate 5 height 919
+Chromium 156.0.8078.79 offline. Widths 320, 390, 780, 825, 960 and 1240 passed. Five plates and one PDF.
 Closure, certificates and native controls passed.

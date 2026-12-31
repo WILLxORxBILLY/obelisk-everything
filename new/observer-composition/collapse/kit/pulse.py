@@ -1,6 +1,6 @@
 def hit(a,x):return ((((a&5)<<1)|((a&10)>>1))&x).bit_count()%2
 def turn(a,x):return x^a if hit(a,x) else x
-def shortest(k):
+def shortest(k,bound=10):
     palette=[3,5,8]
     m=2**k
     S=bytes([1,2]*m)
@@ -15,7 +15,7 @@ def shortest(k):
         for s in a:
             for p in ops:
                 x=move(s,p)
-                if x in A:continue
+                if x in A or len(set(x))>bound:continue
                 A[x]=A[s]+p
                 if x in B:
                     return A[x]+B[x][::-1] if t%2 else B[x]+A[x][::-1]

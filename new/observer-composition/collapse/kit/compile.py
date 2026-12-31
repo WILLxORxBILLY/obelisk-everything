@@ -77,6 +77,7 @@ def route(p):
 def tables(C):
     seq,J,L=quotient(C)
     m=len(set(L));d=width(m)
+    if d>9:raise ValueError("compiled templates support at most nine register bits")
     init=dict(zip(codes(C['panel'],J),L))
     view=dict(zip(L,C['view']))
     rows=[]

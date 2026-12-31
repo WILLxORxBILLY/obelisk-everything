@@ -56,8 +56,8 @@ def load_primitive():
     b=[sum((a*2 if a&5 else a//2)*V['b'+str(a)][i] for a in [1,2,4,8]) for i in range(256)]
     assert b==[turn(i//16,i%16) for i in range(256)]
     return b
-def controls():
-    w=words['2']
+def controls(w=None,nameout='Gate.obl'):
+    if w is None:w=words['2']
     lines=[head]
     def gate(n,t,w):
         y=f'p{t}'
@@ -72,7 +72,7 @@ def controls():
         for u,v in [('actual','expected'),('back','inputs')]:
             lines.append(f'prove force(nil,0,other(compare(p{a},{u}),compare(p{a},{v})),0)')
     lines.append('refute force(nil,0,other(compare(p1,truncated),compare(p1,expected)),0)')
-    Path('Gate.obl').write_text('\n'.join(lines)+'\n')
+    Path(nameout).write_text('\n'.join(lines)+'\n')
 def check():
     table=load_primitive()
     controls()

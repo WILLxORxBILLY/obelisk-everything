@@ -22,7 +22,11 @@ bash lib/verify.sh
 python3 -B pulse.py
 python3 -B groups.py
 python3 -B register.py
+python3 -B capacity.py
 python3 -B compile.py
+python3 -B peak.py
 python3 -B deploy.py
+python3 -B recheck.py
 python3 -B ../../boundary/native.py *.obl)
+python3 -B render.py
 echo 'Closure, certificates and native controls passed.'

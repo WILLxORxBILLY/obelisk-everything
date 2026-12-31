@@ -58,4 +58,49 @@ theorem support {A B : X → Prop} {g h gi hi : S → S} {u v r t : Device X S}
 #print axioms nonlinear
 #print axioms reversible
 #print axioms support
+
+def narrowX (x : Nat) := [x,3,5,8,x,5,x,5,x,8,5,3,x,3]
+def narrowXY (x y : Nat) := [x,5,x,5,3,8,x,3,5,8,y,5,x,8,5,3,y,8,3,5,y,5,y]
+def enter (x : Nat) := [3,5,3,x,3,5,3,x,5,x,5,8]
+theorem smallAdd (a b : Bool) :
+    act (narrowX (rail a)) (rail b) = rail (b ^^ a) := by
+  cases a <;> cases b <;> decide
+theorem smallAnd (a b c : Bool) :
+    act (narrowXY (rail a) (rail b)) (rail c) = rail (c ^^ (a && b)) := by
+  cases a <;> cases b <;> cases c <;> decide
+theorem starEntry (a b : Bool) :
+    act (enter (rail a)) (rail b) = (if b then 13 else 14) := by
+  cases a <;> cases b <;> decide
+
+/- After padding up to a three-letter alphabet, each step has a sign depending
+   on one bit. A product of those signs cannot select a nonlinear rectangle. -/
+def rect (f : Bool → Bool → Bool) :=
+  (f false false ^^ f false true) = (f true false ^^ f true true)
+def signs : List (Bool → Bool → Bool) → Bool → Bool → Bool
+  | [], _, _ => false
+  | h :: t, i, j => h i j ^^ signs t i j
+theorem rectSum (w : List (Bool → Bool → Bool)) (h : ∀ f ∈ w, rect f) : rect (signs w) := by
+  induction w with
+  | nil => rfl
+  | cons a w ih =>
+    have s := h a (by simp)
+    have t := ih (fun f m => h f (by simp [m]))
+    unfold rect at s t ⊢
+    simp only [signs]
+    revert s t
+    generalize a false false = b₁
+    generalize a false true = b₂
+    generalize a true false = b₃
+    generalize a true true = b₄
+    generalize signs w false false = c₁
+    generalize signs w false true = c₂
+    generalize signs w true false = c₃
+    generalize signs w true true = c₄
+    cases b₁ <;> cases b₂ <;> cases b₃ <;> cases b₄ <;> cases c₁ <;>
+      cases c₂ <;> cases c₃ <;> cases c₄ <;> decide
+
+#print axioms smallAdd
+#print axioms smallAnd
+#print axioms starEntry
+#print axioms rectSum
 end Toggles

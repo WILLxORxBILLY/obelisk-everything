@@ -1,3 +1,9 @@
+# When closure builds a register
+
+[25 · Exact collapse conditions](REPORT-25.md) · [26 · Deriving the executor](REPORT-26.md) · [Proof and program atlas](collapse/ATLAS.md) · [Interactive explorer](collapse/index.html) · [Five plates](collapse/evidence/plates.pdf) · [Releases](releases/README.md)
+
+A pair test decides when the forced and sufficient identifications coincide. The live-turn construction exposes a second width inside each call. On a full cube, two possible recipient values suffice for translations, three for affine permutations and four for arbitrary permutations. The 512-phase packet runs forward and backward in two native schedules.
+
 # Can the record run? · Operational closure
 
 [23 · The joint defect theorem](REPORT-23.md) · [24 · Physical minimum widths](REPORT-24.md) · [Dependency atlas](operational/ATLAS.md) · [Interactive explorer](operational/index.html) · [Six plates](operational/evidence/plates.pdf) · [Word-by-word ledger](operational/force/FORCE.md) · [Releases](releases/README.md)

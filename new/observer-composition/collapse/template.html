@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inside a live turn · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#122f38;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1250px;margin:auto;padding:28px 44px}header,footer,.line,nav,.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header,footer,.line{justify-content:space-between}header,footer,label,.small,h3{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header{border-bottom:2px solid;padding-bottom:11px}header b{color:#a14123}button,select,input{border-radius:4px;padding:8px 10px;border:1px solid #a4b7b4;background:#fffefa;color:#193b40;font:500 15px system-ui;cursor:pointer;min-height:38px;max-width:100%}button[aria-pressed=true],button.go{background:#163d44;color:white;border-color:#163d44}button:hover,select:hover{border-color:#b94a27;box-shadow:inset 0 -2px #ce5e38}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb552a;outline-offset:2px}nav{margin:16px 0}h1{font:500 clamp(32px,4vw,51px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:23px 0 6px}p{margin:5px 0 12px}#dek{font-size:17px;max-width:1000px}.controls{gap:15px;margin:18px 0;align-items:end}.controls select,.controls input{display:block;margin-top:3px}.controls label{color:#456363}.controls input{width:110px}article{background:#10333d;color:white;border-radius:7px;overflow:hidden}svg{width:100%;display:block}svg text{font:17px monospace;fill:#d5e4e2}svg .hi{fill:#ffb486;font-weight:bold}svg .ink{fill:#10333d;font-weight:bold}.frame{overflow:auto}.line{padding:12px 18px;border-bottom:1px solid #34545d;color:#b8dfd9}.line b{color:#ffb486}#math{border-top:1px solid #34545d;padding:12px 18px;font:16px/1.5 ui-monospace,monospace;color:#e4f6ee}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}section{border-top:3px solid #247567;background:#fffefa;padding:15px 17px}section:nth-child(even){border-color:#bb532b}h3{color:#2a665e;margin:0 0 6px}section:nth-child(even) h3{color:#9b4123}h2{font:500 26px/1.14 Georgia,serif;letter-spacing:-.02em;margin:5px 0 10px}section p{font-size:15px;margin:0}.note{padding:0 0 0 14px;border-left:3px solid #bf5228;max-width:1070px;margin:20px 0}footer{margin-top:20px;padding-top:10px;border-top:1px solid #9daea7;color:#456363}#panel{overflow-wrap:anywhere}small{display:none}a{color:inherit}
+@media(max-width:920px){main{padding:20px}.cards{grid-template-columns:1fr 1fr}.frame svg{min-width:885px}small{display:block;color:#bcd3ce;padding:3px 12px}nav button{flex:1 0 25%}}
+@media(max-width:540px){main{padding:15px}.cards{grid-template-columns:1fr}nav button{flex-basis:42%;font-size:14px}.controls{gap:9px}.line{padding:10px}h2{font-size:23px}}
+@media print{nav,.go,#reset{display:none}*{-webkit-print-color-adjust:exact}}
+</style><main>
+<header><span>Obelisk &nbsp; / &nbsp; Closure to execution</span><b id="num"></b></header>
+<nav aria-label="Experiments"></nav><h1></h1><p id="dek"></p><div class="controls"></div>
+<div id="panel" aria-live="polite"><article><div class="line small"></div><small>Scroll the diagram horizontally for all values.</small><div class="frame" tabindex="0"><svg viewBox="0 0 1080 215" role="img"></svg></div><div id="math"></div></article>
+<div class="cards"></div><p class="note"></p></div>
+<footer><span id="ref"></span><span>One load &nbsp; / &nbsp; One decoder</span></footer>
+</main>
+<script>
+const D=__DATA__, $=q=>document.querySelector(q), range=n=>Array.from({length:n},(_,i)=>i), count=x=>new Set(x).size, fmt=i=>i.toLocaleString('en-US'),bits=(q,n)=>q.toString(2).padStart(n,'0')
+const titles=['01  Closure','02  Live gate','03  Packet','04  Profiles','05  Promises']
+const init={page:0,root:3,dep:2,control:3,t:0,mode:0,gate:8,rev:0,i:0,step:56,at:4,p:0,x:2,graph:1}
+let s={...init},c='',v='',act={}
+const mint='#7cdbc5',amber='#ffaf7e',dim='#305760',white='#eaf6f3',grey='#9ebfbb'
+function txt(x,y,t,k='',al='start'){v+=`<text x="${x}" y="${y}" class="${k}" text-anchor="${al}">${t}</text>`}
+function rect(x,y,w,h,color,r=4){v+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`}
+function path(x,y,xx,yy,color=grey){v+=`<path d="M${x} ${y} L${xx} ${yy}" stroke="${color}" stroke-width="2" fill="none"/>`}
+function chip(x,y,w,t,color){rect(x,y,w,36,color);txt(x+w/2,y+24,t,color===dim?'':'ink','middle')}
+function sel(id,label,opts){c+=`<label>${label}<select id="${id}">${opts.map((o,i)=>`<option value="${i}" ${s[id]===i?'selected':''}>${o}</option>`).join('')}</select></label>`}
+function phase(){c+=`<label>Phase<input id="i" type="number" min="0" max="511" value="${s.i}"></label>`}
+function go(id,label,fn){c+=`<button class="go" id="${id}">${label}</button>`;act[id]=fn}
+function show(title,dek,name,val,math,panels,note,ref){
+ $('h1').textContent=title;$('#dek').textContent=dek;$('.line').innerHTML=`<span>${name}</span><b>${val}</b>`;$('#math').textContent=math
+ $('svg').innerHTML=v;$('svg').setAttribute('aria-label',name+' · '+val+' · '+math)
+ $('.cards').innerHTML=panels.map(([t,p],i)=>`<section><h3>0${i+1} / ${['Observation','Forced ties','Carrier','Transport'][i]}</h3><h2>${t}</h2><p>${p}</p></section>`).join('')
+ $('.note').textContent=note;$('#ref').textContent=ref
+}
+const hit=(a,b)=>range(3).reduce((h,i)=>h^((a>>(2*i)&1)&(b>>(2*i+1)&1))^((a>>(2*i+1)&1)&(b>>(2*i)&1)),0)
+const turn=(a,b)=>hit(a,b)?a^b:b
+const pins="xyzuvwrs"
+function run(t,w,ctrl){
+ let z=t;return Array.from(w,k=>{let a=Number(k)||ctrl[pins.indexOf(k)],b=z;z=turn(a,b);return {k,a,b,z,hit:+(z!==b)}})
+}
+function simulate(q,C,rev=0){
+ let S=range(9).map(i=>1+(q>>i&1))
+ let A=(rev?[...C].reverse():C).map(([t,c])=>{
+ let w=D.program.words[c.length];if(rev)w=Array.from(w).reverse().join('')
+ let control=c.map(i=>S[i]),B=S.slice(),r=run(S[t],w,control)
+ S[t]=r.at(-1).z;return {r,t,c,B,control,after:S.slice()}
+ })
+ return {A,q:S.reduce((v,x,i)=>v+((x-1)<<i),0)}
+}
+function closure(){
+ const G=D.design,i=s.root,j=i&7,a=simulate(j,G.commands[0].route,s.rev),q=a.q
+ sel('root','Root',range(16));sel('dep','Refinement',['Initial','1 pass','2 passes','3 passes']);sel('rev','Direction',['Advance','Reverse'])
+ go('next','Apply',()=>s.root=(i&8)|q)
+ go('inspect','Inspect product',()=>{s.page=1;s.control=j&3;s.t=j>>2;s.gate=8;s.mode=0;s.rev=0})
+ ;['input','view','class','stored'].forEach((t,k)=>txt(16,40+49*k,t))
+ range(16).forEach(x=>{
+ let p=119+59*x,h=G.ladder[s.dep];[x,G.ladder[0][x],h[x],bits(G.labels[x],3)].forEach((t,k)=>chip(p,15+49*k,54,t,i===x?amber:k===2&&h[x]===h[i]?mint:k===3&&G.labels[x]===j?white:dim))
+ })
+ show('Build the register from the questions','Orange follows one installed root. Mint identifies its current class during refinement. The final code ignores one incoming bit. Run a step or inspect its forward nonlinear gate.',
+ '16 roots    /    1 observed bit',bits(j,3)+' → '+bits(q,3)+'   ·   answer '+(j>>2)+' → '+(q>>2),
+ 'Class counts   '+G.ladder.map(count).join(' → ')+'      /      forward   z′ = z ⊕ xy,   y′ = y ⊕ x,   x′ = x ⊕ 1',
+ [[count(G.ladder[s.dep])+' classes','At this depth '+G.ladder[s.dep].filter(x=>x===G.ladder[s.dep][i]).length+' roots give the selected answer pattern.'],
+ [i+' ≡ '+(i^8),'Loading only the three lower bits forces exactly the final pairs. The common decoder reads the top stored bit.'],
+ ['3 bits','Eight future classes fill the binary register. A single 8-cycle precludes affine motion at this width.'],
+ ['32 turns','One 17-turn product, one 14-turn controlled flip and one fixed turn. The Boolean implementation pays one product.']],
+ 'The observed bit alone is insufficient. A denied third probe ties roots 0 and 4 despite their different answers. The compiler rejects the loader before issuing a word.',
+ '25 §3  /  26 §5  /  Cycle.obl')
+}
+function live(){
+ const controls=[1+(s.control&1),1+(s.control>>1)],row=D.limits.rows[3-s.mode],w=row.word,n=w.length,dx=952/n,p=run(1+s.t,s.rev?[...w].reverse().join(''):w,controls),r=p[s.gate],q=p.at(-1).z
+ sel('control','Controls x · y',['0 · 0','1 · 0','0 · 1','1 · 1']);sel('t','Target bit',[0,1]);sel('rev','Direction',['Forward','Inverse']);sel('mode','Word',['17 turns','19 turns','23 turns']);sel('gate','Letter',range(n).map(i=>i+1))
+ go('prev','−1',()=>s.gate=(s.gate+n-1)%n);go('letter','+1',()=>s.gate=(s.gate+1)%n);go('undo','Reverse result',()=>{s.rev^=1;s.t=q-1;s.gate=0})
+ ;['letter','actor','hit','profile'].forEach((t,k)=>txt(14,40+k*48,t))
+ p.forEach((a,l)=>{[a.k,a.a,a.hit,a.z].forEach((b,k)=>chip(110+dx*l,16+k*48,dx-5,b,l===s.gate?amber:(k===3&&b>2)?white:k===2&&b?mint:dim))})
+ show('Watch a product emerge from turns','Each column applies one actor to the same recipient. The two control wires never change. White cells mark intermediate profiles outside the stored pair 1 and 2.',
+ 'Rank 4    /    fixed actors 3, 5, 8','letter '+(s.gate+1)+'    ·    T('+r.a+', '+r.b+') = '+r.z,
+ 'Tₐ(z) = z ⊕ B(a,z)a      /      '+bits(r.b,4)+' ⊕ '+r.hit+' × '+bits(r.a,4)+' = '+bits(r.z,4),
+ [['Bit '+s.t+' → '+(q-1),'Controls have profile values '+controls.join(' and ')+'. The recipient flips exactly when both are 2.'],
+ ['Shared controls','Every x reads the same first profile and every y reads the same second profile, even on reversal.'],
+ [row.bound+' values at peak','After this letter the same recipient has '+row.counts[s.rev?n-s.gate-1:s.gate+1]+' possible profiles across all eight inputs. Its direct implementation reserves four coordinates.'],
+ [p.filter(a=>a.hit).length+' hits','All '+n+' calls are issued. The other letters hold the target. The fixed script cannot skip a miss by looking ahead.']],
+ 'The shortest words allowing 4, 5 or 6 simultaneous values take 23, 19 or 17 turns. Three values force an affine flip. Change the word above to compare the same operation.',
+ '26 §6  /  Narrow.obl  /  Toggles.lean')
+}
+function packet(){
+ const q=D.chart[s.i],z=simulate(q,D.program.circuit,s.rev),m=z.A[s.step],k=Math.min(s.at,m.r.length-1),r=m.r[k],dest=D.chart.indexOf(z.q)
+ phase();sel('rev','Direction',['Advance','Reverse']);sel('step','Block',range(z.A.length).map(i=>i+1));sel('at','Letter',range(m.r.length).map(i=>i+1))
+ go('block','Next block',()=>{s.step=(s.step+1)%159;s.at=0});go('apply','Apply',()=>s.i=dest);go('reverse','Undo result',()=>{s.i=dest;s.rev^=1;s.step=158-s.step;s.at=m.r.length-1-k})
+ ;['slot','before','after'].forEach((l,i)=>txt(20,35+45*i,l))
+ range(9).forEach(j=>{[j,m.B[j],m.after[j]].forEach((t,i)=>chip(109+j*63,10+45*i,56,t,m.t===j?amber:m.c.includes(j)?mint:dim))})
+ txt(710,34,'Acting on slot '+m.t,'hi');txt(710,78,'actor '+r.a+'    ·    hit '+r.hit);txt(710,122,'recipient '+r.b+' → '+r.z)
+ let start=Math.min(Math.max(k-21,0),Math.max(0,m.r.length-42))
+ txt(20,183,'turns')
+ m.r.slice(start,start+42).forEach((a,j)=>chip(107+22.5*j,158,21,a.k,k===start+j?amber:a.hit?mint:dim))
+ show('One complete 512-phase advance','The 159 blocks are a fixed script. Inspect a recipient in orange and its controls in mint. The lower strip follows individual turns inside this block, with the selected letter in orange.',
+ 'Phase '+s.i+' → '+dest+'   /   raw '+q+' → '+z.q,'block '+(s.step+1)+'   ·   turn '+(k+1)+' of '+m.r.length,
+ 'Word bits   '+bits(q,9)+' → '+bits(z.q,9)+'      /      common sign bit   '+(q&1)+' → '+(z.q&1),
+ [['512 classes','The next nine sign tests distinguish every phase. The screen index is an inspection aid only.'],
+ ['One input','The incoming raw bits select one phase on this chart. No fresh sample or phase signal arrives at any step.'],
+ ['9 profile slots','Nine bits of boundary information. Four coordinates per slot in a direct realization, plus fixed actor access.'],
+ [fmt(D.program.turns)+' turns','135 polynomial terms and 24 controlled additions. Reverse the actual letters for exact undo.']],
+ 'A larger alphabet is available inside each block. This is why the program can use nine recipients while binary NOT, CNOT and Toffoli on nine writable bits cannot implement this odd cycle.',
+ '26 §5  /  program.json  /  register.py')
+}
+function literal(){
+ const M=D.phys[s.p],x=s.x,syn=x=>M.W.reduce((q,a,k)=>q+(hit(a,x)<<k),0),Q=syn(x),L=M.literal,n=2**M.W.length
+ sel('p','Panel and actors',D.phys.slice(0,4).map(b=>b.U.join(',')+'  /  '+b.A.join(',')));sel('x','Starting profile',range(16))
+ M.A.forEach(a=>go('go'+a,'Apply '+a,()=>s.x=turn(a,x)))
+ if(s.p===0)go('loop','1 then 5',()=>s.x=turn(5,turn(1,x)))
+ txt(22,40,'syndrome');txt(22,92,'profiles');txt(22,178,'required')
+ range(n).forEach(j=>{let a=138+j*115,group=range(16).filter(y=>syn(y)===j),size=L.loops[j].length
+ chip(a,16,106,bits(j,M.W.length),Q===j?amber:dim)
+ group.forEach((y,k)=>chip(a+(k%2)*54,66+41*Math.floor(k/2),50,y,y===x?amber:mint))
+ chip(a,153,106,size,size>1?amber:dim)})
+ show('Can one profile stand for each class?','Columns group the original profiles by their comparison readings. The bottom row counts the minimum number of representatives required in each fibre under literal active names. Orange marks the input and any excess cost.',
+ 'Probe '+M.U.join(',')+'    /    names '+M.A.join(',')+(M.guards?'    /    guard':'    /    total'),'profile '+x+'  ·  syndrome '+bits(Q,M.W.length),
+ 'W = span {'+M.W.join(', ')+'}      /      minimum occupied profiles = Σ |Kᵧ| = '+L.states,
+ [[n+' syndromes','A basis of '+M.W.length+' independent comparisons suffices for the joint future.'],
+ [L.states>n?'No section':'Section exists',L.states>n?'A loop with a nonzero displacement ends in the same class at a different physical point.':'Active motions admit one representative in each fibre. Loading those values is a separate issue.'],
+ [L.states+' profiles','Literal active commands need that many attained values. The original comparison space here has 16 points.'],
+ [M.machine.k+' retained bits','Separate turn-based example with '+M.machine.m+' clean coordinates and an explicit released complement. The retained block consists of whole planes.']],
+ ['Start at 2 and call 1 then 5. The target becomes 6, still in syndrome 110. Repeating the word restores 2. A hidden choice of representative would silently discard this displacement.','One active actor, no forced loop displacement. A three-bit quotient still cannot fill a whole number of two-coordinate planes.','The guard is observed. The active-only contract can skip a silent update. Insisting on literal actor 8 instead requires six occupied profiles.','This closed span is nondegenerate. A fixed change of comparison frame extracts its two bits without a clean auxiliary plane.'][s.p],
+ '25 §5  /  Physical section theorem  /  Loop.obl')
+}
+const edges=[[0,1],[0,2],[1,2]]
+function graphStats(mask){
+ const E=edges.filter((e,i)=>mask>>i&1)
+ let chi=1,cs
+ for(;chi<=3;chi++){
+ cs=range(chi**3).map(z=>range(3).map(i=>Math.floor(z/chi**i)%chi)).find(c=>E.every(([a,b])=>c[a]!==c[b]))
+ if(cs)break
+ }
+ return {E,chi,cs,bad:E.length===1}
+}
+function graph(){
+ sel('graph','Edges among a, b, c',range(8).map(i=>graphStats(i).E.map(([a,b])=>'abc'[a]+'abc'[b]).join(' · ')||'None'))
+ edges.forEach(([a,b],i)=>go('edge'+i,'Toggle '+'abc'[a]+'abc'[b],()=>s.graph^=1<<i))
+ const {E,chi,cs,bad}=graphStats(s.graph),d=Math.ceil(Math.log2(chi+1)),colors=[mint,amber,white],A=[[102,158],[235,48],[366,158]]
+ E.forEach(([a,b])=>path(...A[a],...A[b],white))
+ A.forEach(([x,y],j)=>chip(x-42,y-18,84,'abc'[j]+' · '+cs[j],colors[cs[j]]))
+ txt(453,36,'Pair');txt(574,36,'Merge allowed?');txt(811,36,'This coloring')
+ edges.forEach(([a,b],i)=>{let j=56+49*i;chip(450,j,70,'abc'[a]+'abc'[b],dim);chip(567,j,167,s.graph>>i&1?'forbidden':'yes',s.graph>>i&1?amber:mint);chip(809,j,211,cs[a]===cs[b]?'same':'distinct',dim)})
+ show('A minimum can lack a least quotient','Each command swaps one vertex with the marker and must fix its neighbors. Other inputs are only promised away. Edge endpoints cannot share a code. Change the edges to see which pairwise mergers fit simultaneously.',
+ 'Three vertices   /   one separate marker',bad?'Principal test fails':'Principal test passes',
+ 'State alphabet = 1 + χ = '+(1+chi)+'      /      panel and storage = '+d+' bits      /      actor message = '+Math.ceil(Math.log2(chi))+' bits',
+ [['Marker test','Every turn and its own inverse must preserve a single terminal test for the marker.'],
+ [bad?'Incompatible':'Compatible',bad?'Two separate permitted ties would together identify an adjacent pair. A coloring must choose.':'All permissible pairs fit together. Their classes give a coloring without a search.'],
+ [(chi+1)+' codes','The marker is separate. This diagram shows one optimum coloring of the other three states.'],
+ [Math.ceil(Math.log2(chi))+' command bits','Actor and target use the corresponding comparison probes. A triangle needs three shared products for the joint updater.']],
+ 'Refusal is absent on unpromised inputs. Making legality observable would distinguish the nonneighbors too. For general graphs even deciding whether two state bits work is NP-complete.',
+ '25 §2  /  Promised turns  /  Turn.obl')
+}
+function draw(focus=''){
+ c='';v='';act={}
+ $('nav').innerHTML=titles.map((t,i)=>`<button id="tab${i}" aria-pressed="${s.page===i}">${t}</button>`).join('')
+ $('#num').textContent='Plate 0'+(s.page+1)+'   /   05'
+ ;[closure,live,packet,literal,graph][s.page]()
+ $('.controls').innerHTML=c+'<button id="reset">Reset</button>'
+ document.querySelectorAll('select,input').forEach(e=>e.onchange=()=>{s[e.id]=Math.min(511,Math.max(0,Math.round(+e.value)||0));if(e.id==='mode')s.gate=0;if(e.id==='step'||e.id==='rev')s.at=0;draw(e.id)})
+ Object.entries(act).forEach(([id,fn])=>$('#'+id).onclick=()=>{fn();draw(id)})
+ $('#reset').onclick=()=>{s={...init,page:s.page};draw('reset')}
+ titles.forEach((t,i)=>$('#tab'+i).onclick=()=>{s.page=i;draw('tab'+i)})
+ if(focus)$('#'+focus)?.focus({preventScroll:true})
+}
+draw()
+</script></html>
