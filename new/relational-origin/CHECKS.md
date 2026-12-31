@@ -241,3 +241,12 @@ python3 persistence/degree.py
 ```
 
 Both exited zero. [Axioms](evidence/degree-lean.txt) give no dependencies on the common-square lemma and the standard propext, Classical.choice and Quot.sound on the distinct-letter reduction and fixed-loading degree theorem. No placeholders. [Finite audit](evidence/degree.txt) tests permutation lifts, projected groups and positive words. The auxiliary operator-order convention in both files reverses chronology.
+
+## Report 20
+
+```sh
+lean persistence/Echo.lean
+python3 persistence/histogram.py
+```
+
+Both exit zero. [Axiom list](evidence/echo-lean.txt) and [integer checks](evidence/histogram.txt) show the proof scope and exact counts. The Python test constructs the matching prefixes and runs both signed continuations on common-end pairs.

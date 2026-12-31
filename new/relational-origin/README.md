@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[20 · One return bit under reuse](REPORT-20.md)
+
 [19 · When one doubled hit forces a degree](REPORT-19.md)
 
 [18 · A distinction across one boundary](REPORT-18.md)

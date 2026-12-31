@@ -134,3 +134,7 @@ I first tried to derive the signs of two integer shears under preservation of a 
 ## 19 · One doubled edge
 
 [Branch inventory](heads-31.tsv) records the entropy update on pulse designs after the requested 324c6d2d control. Its placement protocol is different. For the same-name theorem I initially considered transfer over the finite permutation group. Directly moving repeated names together in a list gives a smaller proof and removes the ambient finite-rank condition. The Lean proof amplifies the difference of two putatively coincident lengths and bounds the remainder by a finite list. One transitive orbit of names is important. A symmetric lattice example shows the repeated-edge test alone fails without a lift constraint. The distinction between total algebraic manipulations and successful words is explicit.
+
+## 20 · From one comparison to every multiplicity
+
+The quadratic example forgets two repetitions of the original target. I tested whether the same identification survives a matching prefix. It does not. Composing with the reverse of one whole candidate turns the single yes/no equality test into equality of each pulled-back displacement. For the quadratic port this gives the entrywise square of K, whose rank is full even where K itself loses rank. The same argument works with nothing beyond the bit change at a stationary probe and a reversible infinite flip orbit. The identifying constraint is the availability of those two-sided experiments. A positive terminal use bit cannot supply them on its own.
