@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [02, two full papers and a focused monograph investigation](02/README.md)** · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
+**Latest · [02, two full papers and a focused monograph investigation](02/README.md)** · [14-page PDF](02/Notes.pdf) · [Interactive lab](02/lab.html) · [Uniform exponential estimate](02/Tail.md) · [Exact braid price](02/Pasting.md) · [Line decoder](02/Meng.md)
 
 **[01, three full papers and proof ledger](01/README.md)** · [Interactive lab](01/lab.html) · [Uniform finite spin theorem](01/Rate.md) · [Degree-five detector](01/Detector.md)
 
@@ -26,7 +26,7 @@
 | J1–4 | [Jia et al. v1](01/Jia.md) | Optimal response probes. C28 survival iff hyperbolic pair. Exact charge register price. | [Detector](01/Detector.md) · [Lean](01/Small.lean) · [native](01/Sign.obl) |
 | M1–3 | [Meng, Schopieray and Yu](02/Meng.md) | Prime loop-category dichotomy, gauged meridian and line-probe decoder | [Plate](02/gauge.svg) |
 | B1–4 | [Bustillo Vazquez, focused reading](02/Pasting.md) | Descent through permutations. Sharp odd-register price and three-slot restoration. Monograph reading incomplete. | [Native](02/Orbit.obl) · [proof index](02/proofs.tsv) |
-| K1–3 | [Kesal](02/Kesal.md) | Exponential uniform gap, stronger fixed-difference rate, discrete correction and exact signed-disk equality condition | [Proof](02/Tail.md) · [checks](02/checks.log) |
+| K1–3 | [Kesal](02/Kesal.md) | Exponential uniform gap, stronger fixed-difference rate, discrete correction and exact signed-disk equality condition | [Proof](02/Tail.md) · [scalar Lean](02/Scalar.lean) · [paper replay](02/kesal.log) |
 
 Each paper entry records version, acquisition source, theorem and proof locations, hypotheses and resource model, both proposed transfers, failure witnesses, literature status and replay evidence. Shared objects acquire a link only when a map and its domain are specified.
 

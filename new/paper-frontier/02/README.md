@@ -1,6 +1,6 @@
 # 02 · Counting outcomes, planar returns and the entropy of a wrap
 
-[Living index](../README.md) · [Download the offline laboratory](lab.html) · [Branch snapshot](upstream.txt) · [Primary digests](sha256.txt)
+[14-page PDF](Notes.pdf) · [Living index](../README.md) · [Download the offline laboratory](lab.html) · [Branch snapshot](upstream.txt) · [Primary digests](sha256.txt)
 
 ## Scientific result
 
@@ -58,10 +58,32 @@ python3 -I audit.py
 
 * [Independent checks](checks.py) and [log](checks.log) cover 21 and 506 orbits on the two complete populations, joint and pure actions, every shorter fixed positive return, three- through nine-slot odd cases, line ranks, all nine nontrivial cyclotomic orders for the 512-phase observation and 12 rational hidden-delay cases. The scalar carry comparison and 625 uniform-plus-arc entropy examples use floating point. [Plot tests](plates.py) render three vector plates, compare 312 register states against ternary transport, four gauging settings, 605 entropy settings, SVG bounds and mobile layout. Open [lab.html](lab.html) locally. No network is needed.
 * [Core Lean 4.15.0](Small.lean) and [axioms](lean.log) verify seven lemmas covering the plane relation, square, cube, ternary encoding, two-bit line decoder, prime squeeze and a finite degree comparison. [Native program](Orbit.obl), [receipt](native.json), [restricted certificate](Orbit.cert.lean) and [axiom log](cert.log). [Replay script](../replay.py) built the original Rust tool with Cargo 1.88.0 and the same documented [walkthrough stand-in and import restriction](../README.md#reproduction-and-proof-scope). Five positive/negative judgments passed and each individual inversion failed. Unmodified certificate generation encounters the missing unconditional `StandardComplexity` import. Only that unused import is removed. All 15 emitted statements passed with 20 compiled modules on Lean 4.36.0. Both Lean checks use at most `propext`, `Classical.choice` and `Quot.sound`, with no `sorryAx`. This does not verify compiler correctness, general analytic estimates or a physical machine.
-* [Primary audit](sources.py) and [log](sources.log) verify all six digests, the supplied hashes of 82 Kesal modules, a source trust scan and matching author axiom reports for 618 names. See `anc/Circular.lean` L89, `IntervalPower.lean` L52, `UniformLimit.lean` L64, `CirclePower.lean` L38, `Improved.lean` L83–94 and L120–128, `Split.lean` L147 onward, `Audit.txt` L99, L188 and `audit/Readback.lean`. Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The official binary cache returned HTTP 403. The independent dependency build from source was still running at this checkpoint. No local proof replay of those 618 statements claimed at this stage.
+* [Primary audit](sources.py) and [log](sources.log) verify all six digests, the supplied hashes of 82 Kesal modules, a source trust scan and matching author axiom reports for 618 names. See `anc/Circular.lean` L89, `IntervalPower.lean` L52, `UniformLimit.lean` L64, `CirclePower.lean` L38, `Improved.lean` L83–94 and L120–128, `Split.lean` L147 onward, `Audit.txt` L99, L188 and `audit/Readback.lean`. Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The official binary cache returned HTTP 403. The fallback build completed locally from source. [Rebuild](kesal.log) and [readback](readback.log) both passed. See the details below.
 * The first group of replay commands completed successfully, with the expected negative controls and raw import failure handled by the replay. The source and page scan is separate from checking proofs. No primary paper is republished in this directory.
 
 
 ## Independent formal supplement
 
 [Scalar.lean](Scalar.lean) L61–69 gives the precise implication formalized in Lean 4.33.1 with the paper's pinned Mathlib. Its variable $G$ is the **loss** $S-h(W)$, the negative of the signed gain in [K1b](Tail.md). Inputs are conditioning, the double-mixture inequality with the nonnegative terms dropped, and the one-sided mixture estimate for every log width $x$ with $e^x\le1/4$. The last uses the actual clipped mass $p$ instead of its upper bound. The proof establishes the dual entropy inequality, uses its slopes $A-1$ and $B$ to get $p\le4e^{-A}$, picks the admissible cut and obtains $G\le12e^{-m}$. This alternate derivation avoids the numerical root estimate for $p$. The [axiom printout](scalar.log) uses only the standard three. The measure-theoretic steps to the two mixture bounds and the further K1c estimates remain written proofs. Reproduce from the configured ancillary project with `lake env lean -DwarningAsError=true /absolute/path/to/Scalar.lean`.
+
+## Kesal verification record
+
+The prepared copy of the arXiv ancillary directory used the correct Lean release archive (SHA-256 `890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235`). The Mathlib tag is v4.33.1. The eight transitive revisions were taken directly from its manifest. All nine revisions matched the independently generated Lake manifest. The source audit in [sources.py](sources.py) checks the primary source files against the paper's logs. The following commands show the subsequent clean source build and proof checks with that dependency checkout in place. Start in `anc` with the matching Lean distribution on PATH, after resolving packages. Set `FRONTIER` to the absolute path of this report directory.
+
+```sh
+set -eu
+export LEAN_NUM_THREADS=4
+lake build $(grep -h '^import Mathlib\.' *.lean | cut -d' ' -f2 | sort -u)
+lake env python3 verify.py --jobs 3 --keep src-check
+lake env printenv LEAN_PATH > ../leanpath
+LEAN_PATH="$PWD/src-check:$(cat ../leanpath)" lean -j1 -DwarningAsError=true audit/Readback.lean > ../readback.log
+cmp ../readback.log audit/Readback.txt
+lake env lean -DwarningAsError=true "$FRONTIER/Scalar.lean" > ../scalar.log
+cmp ../scalar.log "$FRONTIER/scalar.log"
+```
+
+All commands exited zero. Lake completed 3,115 jobs. The project verifier compiled into a new directory with one Lean thread per module, warnings as errors and an axiom audit. Module order in the log can vary. It passed all 82 files, including the index, and all 618 named statements. The 17 readback axiom lines, including two helpers, match the supplied text byte for byte. This is an independent local recompilation using the author's verifier, not an independent kernel implementation. The author's additional `leanchecker` passes were not repeated. None of these 618 statements includes the new uniform bound. Its additional scalar proof has its own log and explicit hypotheses.
+
+## Portable edition
+
+[Notes.pdf](Notes.pdf) contains the three detailed investigations, the two sharper tail estimates and the even-arity supplement. The embedded figures are vector drawings. Regenerate with `python3 -I print.py Notes.pdf` using Inkscape, Pandoc 3.1.11.1, XeLaTeX, Liberation Sans, Liberation Serif and DejaVu Sans Mono. Its links refer to the mathematical source checkpoint `64c43b76`. This live index contains the subsequent full Lean replay result.
