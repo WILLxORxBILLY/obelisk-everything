@@ -1,6 +1,7 @@
 # Agent-written, 2026-12-30, redone 2026-12-31 after review. Checks for Least.lean, exact, in whole numbers and fractions
 # (the link lines check a form whose weight is a square root, see below):
-# the standard ways meet the hypotheses of free_needs_two_bits / carry_count_any, link_needed and swap_links. Own code.
+# the standard ways meet the hypotheses of free_needs_two_bits / carry_count_any, link_needed, swap_links, third_side_bits and
+# third_side_any (swapping with four messages; a three-way start with no full link factor, twelve messages). Own code.
 from fractions import Fraction as Fr
 import itertools
 B=(0,1); P=lambda n: list(itertools.product(*[B]*n))
@@ -84,7 +85,7 @@ def tsb(f2):
     return good
 print('third_side_bits: standard swapping meets its form exactly:',tsb({(x,y):int(x==y) for x in B for y in B}),
       '| negative control, with a partial B-C link the standard c and W do not fit:',not tsb({(x,y):(3 if x==0 else 1)*int(x==y) for x in B for y in B}))
-# third_side_any: a start with no full link factor. A and B share a three-way state of equal weights (A: a in 0..2; B: b1 in
+# third_side_any: a start with no full link factor (more than a full link, not less). A and B share a three-way state of equal weights (A: a in 0..2; B: b1 in
 # 0..2), B's second part b2 and C share a full link. B's maps: pick a pair S_k of B's three cases (k = 0..2), then read
 # (pair case, b2) in the four-charge basis: twelve messages, kappa = 2. Each branch, before C's fix-up: one leftover piece,
 # P_j(a) = [a = s_j] (A's end of the new link is the pair S_k, so it moves with the branch), Q_j(c) = bell_m(j, c), weight 1/2.
@@ -105,3 +106,12 @@ for km in Km:
     okc&=sum(v*v for v in cvec.values())==Fr(1,2)
 print('third_side_any: from a three-way A-B state with no full link factor, twelve messages make a full A-C link in its form:',
       okA and kap3==2 and okc)
+# third_side_any with four messages: standard swapping in its form. One leftover piece, P_j(a) = [a = j], Q_j(c) = bell_m(j, c),
+# c(b) = bell_m(b)/2 with weight 1/2, xi = 1, dA = dC = 1/2.
+ok4=True
+for m in range(4):
+    G={(b,a,cc):sum(Lm(m,b,(b1,b2))*int(b1==a)*int(b2==cc) for b1 in B for b2 in B) for b in cells for a in B for cc in B}
+    ok4&=all(G[(b,a,cc)]==Fr(bv(m,b),2)*sum(int(a==j)*bv(m,(j,cc)) for j in B) for b in cells for a in B for cc in B)
+    ok4&=all(sum(bv(m,(j,cc))*bv(m,(j2,cc)) for cc in B)==int(j==j2) for j in B for j2 in B)
+    ok4&=sum(Fr(bv(m,b),2)**2 for b in cells)==Fr(1,2)
+print('third_side_any: standard swapping meets its form with four messages:',ok4)

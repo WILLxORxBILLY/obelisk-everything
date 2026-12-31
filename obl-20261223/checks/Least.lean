@@ -18,7 +18,9 @@ a fixed multiple of the weight. One round, one way, no errors.
   partial or not, when A and C share nothing at the start: read from B, side 2's start fills a product of rank(A part) ×
   rank(C part); summed over the messages B's steps change nothing side 2 can read (ns_any); and a branch holding a full A–C
   link, A's end anywhere in A and C's anywhere in C, fills at most a quarter of that product (support_count, count_orth,
-  trace_count, with marg_form, diag_form, parseval_w). Fix-ups are by A and by C, each on its own side.
+  trace_count, with marg_form, diag_form, parseval_w). Fix-ups are by A and by C, each on its own side. It counts the
+  messages whose branch happens. (A and C share nothing exactly when, after a size-keeping step of B, B's cases split into a
+  part paired with A and a part paired with C, the start's form here.)
 - The links. A link is measured by how much of a state's weight one product direction (a direction of side 1 times one of
   side 2) can catch: a full link, at most half. This is "at least as linked as one full link": with more pairs of wires, links
   that are not full can together meet it. link_monotone: if every branch after side 1's own steps is at most half caught, so was
@@ -31,9 +33,10 @@ a fixed multiple of the weight. One round, one way, no errors.
   A–B link; neither is assumed full. no_link_fails and partial_fails: no link, and one link not full, fail the measure.
 A reading by side 2 is covered as a step that keeps sizes on side 2 with a blank wire added (a blank wire changes neither
 the weight nor the measure; that line is not written out). The form of a branch in link_needed_local (weights times unit
-families at right angles) always exists over the real numbers; over a smaller field it is an assumption (in third_side_bits, W has size 1 in the field whenever side 2's fix-up has
+families at right angles) always exists over the real numbers; over a smaller field it is an assumption, as are the Schmidt forms and frames of third_side_any (in third_side_bits, W has size 1 in the field whenever side 2's fix-up has
 entries in the field). least_checks.py checks that the
-usual ways (one full link and four messages; with a spare link; swapping, for swap_links and third_side_bits) meet these
+usual ways (one full link and four messages; with a spare link; swapping, for swap_links, third_side_bits and third_side_any;
+a three-way start with no full link factor, for third_side_any) meet these
 hypotheses, so the bounds are met. -/
 open Lean.Grind
 set_option autoImplicit false
@@ -976,6 +979,16 @@ theorem diag_form {κ' LX LY : Type} [DecidableEq LX] (ks : List κ') (ls : List
     rw [← hDA l l1 hl hl1, ← S_mul]; apply S_congr; intro k _
     rw [← S_mul_r_aux, S_mul]; grind)]
   rw [S_only ls hls _ l hl (fun l1 _ hne => by rw [if_neg (Ne.symm hne)]; grind)]; simp; grind
+theorem S_filter {ι : Type} (l : List ι) (p : ι → Bool) (g : ι → F) (h0 : ∀ i, i ∈ l → p i = false → g i = 0) :
+    S l g = S (l.filter p) g := by
+  induction l with
+  | nil => rfl
+  | cons i l ih =>
+    have ih' := ih (fun j hj => h0 j (List.mem_cons_of_mem i hj))
+    by_cases hp : p i = true
+    · simp only [List.filter_cons, hp, ite_true, S, ih']
+    · have : p i = false := by simpa using hp
+      simp only [List.filter_cons, this, S, ih', h0 i List.mem_cons_self this]; grind
 theorem mem_prodL {ι κ : Type} (l1 : List ι) (l2 : List κ) (p : ι × κ) : p ∈ prodL l1 l2 ↔ p.1 ∈ l1 ∧ p.2 ∈ l2 := by
   obtain ⟨a, b⟩ := p; simp [prodL, List.mem_flatMap, List.mem_map]
 theorem prod_orth {ι κ β1 β2 : Type} [DecidableEq ι] [DecidableEq κ] (b1L : List β1) (b2L : List β2) (is1 : List ι) (is2 : List κ)
@@ -991,15 +1004,16 @@ theorem prod_orth {ι κ β1 β2 : Type} [DecidableEq ι] [DecidableEq κ] (b1L 
   rw [← S_mul_r_aux, hu _ _ hp.1 hp'.1, hv _ _ hp.2 hp'.2]
   obtain ⟨a, b⟩ := p; obtain ⟨a', b'⟩ := p'
   by_cases h1 : a = a' <;> by_cases h2 : b = b' <;> simp [h1, h2] <;> grind
+open Classical in
 /-- **A link to a third side needs two message bits, from any links** (third_side_any). Side 1 is B, with two parts; side 2
 is A and C together. The start: any state between A and B's first part (in Schmidt form, amounts la), times any state between
 B's second part and C (amounts mu); so A and C share nothing at the start, and the A–B and B–C links may be partial. B does
 any steps, one map per message, that together keep the weight. The protocol makes a full A–C link: every branch, before the
 fix-ups of A and C (each on its own side), is a full link between some two cases of A and some two cases of C (frames P on
-A, Q on C), times any leftover shared by B and the rest of A and C (weights nu k, tables xi k, marginal weights dA, dC > 0 on
+A, Q on C: A's end is the two-valued part j of the frame P, and C's of Q), times any leftover shared by B and the rest of A and C (weights nu k, tables xi k, marginal weights dA, dC > 0 on
 the frames). Then there are at least four messages. The reason is room: read from B, side 2's start fills a product of
 rank(A part) × rank(C part); summed over messages B's steps change nothing side 2 can read; and each branch, holding a full
-link, fills at most a quarter of that product -/
+link, fills at most a quarter of that product. The count is of messages whose branch happens (some leftover weight not zero) -/
 theorem third_side_any {αA γC β1 β2 ι1 ι2 LA LC κ' : Type} [DecidableEq ι1] [DecidableEq ι2] [DecidableEq LA] [DecidableEq LC]
     [DecidableEq κ'] (aL : List αA) (cL : List γC) (b1L : List β1) (b2L : List β2) (ms : List μ)
     (is1 : List ι1) (h1 : is1.Nodup) (n1 : is1 ≠ []) (e : ι1 → αA → F)
@@ -1033,7 +1047,7 @@ theorem third_side_any {αA γC β1 β2 ι1 ι2 LA LC κ' : Type} [DecidableEq �
       (S is1 (fun i => la i * u i b'.1 * e i x.1) * S is2 (fun i => mu i * v i b'.2 * fC i x.2))) =
       S (ks m) (fun k => c m k b * S [false, true] (fun j => S (ls m) (fun l => S (ls' m) (fun l' =>
         xi m k (l, l') * P m (j, l) x.1 * Q m (j, l') x.2))))) :
-    4 ≤ ms.length := by
+    4 ≤ (ms.filter (fun m => decide (∃ k, k ∈ ks m ∧ nu m k ≠ 0))).length := by
   -- names
   let bL := prodL b1L b2L
   let xL := prodL aL cL
@@ -1246,14 +1260,22 @@ theorem third_side_any {αA γC β1 β2 ι1 ι2 LA LC κ' : Type} [DecidableEq �
     have m1 := OrderedRing.mul_le_mul_of_nonneg_right rA (Std.le_trans (OrderedRing.mul_nonneg (Std.le_of_lt two_pos) C0) rC)
     have m2 := OrderedRing.mul_le_mul_of_nonneg_left rC (OrderedRing.mul_nonneg (Std.le_of_lt two_pos) A0)
     simp only [N]; grind
-  have sumN : S ms tr = N := by rw [trsum]; simp only [Ps, N]; exact S_one_pairs is1 is2
-  have h4 : 4 * N ≤ N * S ms (fun _ => (1 : F)) := by
-    have a := S_mul ms 4 tr
-    have b : S ms (fun m => 4 * tr m) ≤ S ms (fun _ => N) := S_le ms _ _ per
-    have c : S ms (fun _ => N) = N * S ms (fun _ => (1 : F)) := by rw [← S_mul]; apply S_congr; intro _ _; grind
+  let ms' := ms.filter (fun m => decide (∃ k, k ∈ ks m ∧ nu m k ≠ 0))
+  have sumN : S ms' tr = N := by
+    rw [← S_filter ms _ tr (fun m _ hp => by
+      have : ¬ ∃ k, k ∈ ks m ∧ nu m k ≠ 0 := by simpa using hp
+      simp only [tr]; rw [S_congr (ks m) _ (fun _ => 0) (fun k hk => by
+        have : nu m k = 0 := Classical.byContradiction (fun q => this ⟨k, hk, q⟩)
+        rw [this]; grind)]; exact S_zero _), trsum]
+    simp only [Ps, N]; exact S_one_pairs is1 is2
+  have per' : ∀ m, m ∈ ms' → 4 * tr m ≤ N := fun m hm => per m (List.mem_filter.1 hm).1
+  have h4 : 4 * N ≤ N * S ms' (fun _ => (1 : F)) := by
+    have a := S_mul ms' 4 tr
+    have b : S ms' (fun m => 4 * tr m) ≤ S ms' (fun _ => N) := S_le ms' _ _ per'
+    have c : S ms' (fun _ => N) = N * S ms' (fun _ => (1 : F)) := by rw [← S_mul]; apply S_congr; intro _ _; grind
     rw [sumN] at a; grind
-  have h4' : (4 : F) ≤ S ms (fun _ => (1 : F)) := cancel_pos _ _ N Npos (by grind)
-  have l4 : S [(0 : Nat), 1, 2, 3] (fun _ => (1 : F)) ≤ S ms (fun _ => (1 : F)) := by
+  have h4' : (4 : F) ≤ S ms' (fun _ => (1 : F)) := cancel_pos _ _ N Npos (by grind)
+  have l4 : S [(0 : Nat), 1, 2, 3] (fun _ => (1 : F)) ≤ S ms' (fun _ => (1 : F)) := by
     have : S [(0 : Nat), 1, 2, 3] (fun _ => (1 : F)) = 4 := by simp [S]; grind
     rw [this]; exact h4'
   have := len_le 1 OrderedRing.zero_lt_one _ _ l4
