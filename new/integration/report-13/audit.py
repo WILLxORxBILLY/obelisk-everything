@@ -36,6 +36,9 @@ def check():
         assert price13(n,F(2,3))==2*n-k+1
         count+=1
     for r in [*range(3,125),10**6,10**15]:
+        for k in (5,6,7):
+            assert decision13((r-1)*k+2,k,1-F(1,r),True) is False
+            count+=1
         for k,v in [(5,F(9015,10000)),(6,F(22,25)),(7,F(831,1000))]:
             p=1-1/(r-1+v)
             n=(r-1)*k+2

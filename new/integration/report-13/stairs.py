@@ -58,6 +58,7 @@ def decision13(n,k,p,quick=False):
     if p<=F(1,2) or p==1 or r<3 or j==1 or k<=4:return decision12(n,k,p,quick)
     v=1/(1-p)-(r-1)
     if v>1:return False
+    if v==1:return 2*j>=k  # Exact saturation, including small fan steps.
     if k>=8 or j>2:
         if j==2 and v>F(4,5):return False
         q0=decision12(n,k,p,True)
