@@ -9,11 +9,11 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 3 | The encoding contract: every colour and mark stands for one fact, tested by script | done for all built views |
 | 4 | The algebra as solid objects, with GLB, STL and STEP, a path-traced picture and a print plate | done, first version |
 | 5 | Who read whom: an order of reading without a clock, and a test of independence for each agreement | done, first version |
-| 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | next |
-| 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | |
+| 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | done |
+| 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | next |
 | 8 | Every record on one map: local embeddings, UMAP, search, lasso | |
 | 9 | Corrections: what each later round and audit changed, old text beside new | |
-| 10 | Print plates for every view | claims, reading and algebra done |
+| 10 | Print plates for every view | done for all built views |
 
 ## More algebra, later
 - The 15,625 four-mark sign charts, and why exactly 153 have a trivial kernel.
@@ -22,6 +22,8 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 - The ring as a tower: one floor for each hit, so that two orders can be compared floor by floor.
 
 ## Ideas kept for later
+- The join as a table: which supplies have been tried together, in which model, and whether they add or clash.
+- The twin boxes as path-traced pictures and as CAD files.
 - One linked selection across all views, so a record lit on the map is lit in the graph.
 - A reading path for a newcomer: ten steps, each one view and one sentence.
 - A check that every formula shown is also checked by the exact tool.

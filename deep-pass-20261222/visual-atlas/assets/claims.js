@@ -350,13 +350,14 @@
   const where = (...l) => h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2);overflow-wrap:anywhere' }, l.map((x, i) => [i ? h('br') : '', x]));
   const relCard = (r) => h('details', { class: 'rec' }, h('summary', {}, `${r.id}: ${r.headline}`), h('dl', {}, [['Lane and commit', `${r.lane}, ${r.commit}`], ['Premises it states', r.premises], ['Evidence', r.evidence], ['Missing', r.missing], ['Novelty', r.novelty], ['Status change', r.change]].flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])), h('button', { class: 'disclose', onclick: () => openRelease(r) }, 'Light up this release in the graph'));
   const H = C.history, title = A.edition, changes = (n) => A.changes(n.id);
+  const twinOf = (id) => Object.entries((window.ATLAS.twins || { notes: {} }).notes).filter(([, t]) => t.claims.includes(id) || t.adds.some((a) => a.node === id)).map(([o]) => o)[0];
   function openNode(n) {
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
     const head = [h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(n.status, 'none', 16) }), A.ROLE[n.status].name), h('span', { class: 'chip q' }, A.EVID[n.recheck].name), h('span', { class: 'chip q' }, n.obligation === 'all' ? 'All four' : n.obligation + ' ' + A.OBL[n.obligation].name)), h('h2', { style: 'margin-top:8px' }, n.short || n.label)];
     if (n.id === 'Q') {
       drawer.open(head, [h('p', { class: 'full' }, C.verdict), where('deep-pass-20261222/joint-audit-20270101/AUDIT.md, section 1'),
         changes(n),
-        ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), carriers[s.id].agrees.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, 'Later claims that agree. The lanes read each other, so this is not independent support.'), list(carriers[s.id].agrees)] : null))]);
+        ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), window.ATLAS.twins ? h('p', { style: 'margin:8px 0 0' }, h('a', { href: 'twins.html#' + s.id }, 'See the two worlds')) : null, h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), carriers[s.id].agrees.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, 'Later claims that agree. The lanes read each other, so this is not independent support.'), list(carriers[s.id].agrees)] : null))]);
       return;
     }
     const fall = [...fallen(n.id)].filter((i) => !BEAM(i));
@@ -365,6 +366,7 @@
       n.id === 'Q-join' ? h('p', { class: 'full' }, C.open.replace(/\*\*/g, '')) : null,
       n.status === 'supplied' ? h('p', { class: 'warn', style: 'margin-top:12px' }, 'Supplied. Nothing in the existing primitives forces it, and nobody adopted it.') : null,
       fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : null,
+      twinOf(n.id) ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'twins.html#' + twinOf(n.id) }, 'See the two worlds')) : null,
       n.premises.length && n.status !== 'supplied' ? A.section('Stands on these supplied premises', list(n.premises)) : n.status === 'derived' ? A.section('Stands on', h('p', { class: 'note' }, 'The graph draws no premise here. The conditions are in the label above, in the records, and in the release\u2019s own premises below.')) : null,
       A.section('Who checked it', h('p', { class: 'note' }, h('b', {}, A.EVID[n.recheck].name + '. '), n.recheck === 'none' ? 'The evidence below is the source\u2019s own.' : n.recheck_why), h('dl', { class: 'ob' }, h('dt', {}, 'Evidence'), h('dd', {}, n.evidence), n.checked_here ? [h('dt', {}, 'Tool'), h('dd', {}, n.checked_here)] : null)),
       A.section('Rests on', list(up)), A.section('Used by', list(down)),

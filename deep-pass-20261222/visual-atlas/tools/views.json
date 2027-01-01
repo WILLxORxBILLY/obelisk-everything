@@ -70,6 +70,61 @@
   ]
  },
  {
+  "id": "twins",
+  "page": "twins.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 884,
+    "query": "o=O2",
+    "clip": {
+     "x": 0,
+     "y": 164,
+     "width": 1680,
+     "height": 720
+    },
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "twins",
+    "page": "plate.html?p=twins"
+   }
+  ],
+  "probe": "PROBES.twins()",
+  "hues": [
+   "atlasView.select('O1',true)",
+   "atlasView.select('O2',true)",
+   "atlasView.select('O3',true)",
+   "atlasView.select('O4',true)",
+   "atlasView.choose(0)"
+  ],
+  "keys": [
+   {
+    "focus": "#ex button[data-id=\"O3\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 250,
+    "name": "Enter on a tab opens the pair",
+    "read": "document.querySelector('#console .wd b').textContent"
+   },
+   {
+    "press": "f",
+    "wait": 250,
+    "name": "F shows the boxes face on",
+    "read": "document.querySelector('#cam [aria-pressed=\"true\"]').textContent"
+   },
+   {
+    "press": "4",
+    "wait": 250,
+    "name": "A number key opens a pair",
+    "read": "document.querySelector('#console .wd b').textContent"
+   }
+  ]
+ },
+ {
   "id": "lanes",
   "page": "lanes.html",
   "stills": [

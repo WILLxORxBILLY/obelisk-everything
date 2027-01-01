@@ -98,6 +98,34 @@
       S.push(block(W - pad - 440, H - 216 - 30, { title: 'Who read whom before writing', source: 'the lanes\u2019 own git history, tools/scan_lanes.py; pins from ' + src.file, sum: 'sha256 ' + src.sha256, counts: `${X.lanes.length} lanes, ${A.fmt(X.commits)} commits, ${A.fmt(X.readings)} places of reading` }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Who read whom before writing</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
+    /* the twin worlds: one row for each obligation, the common face, the two insides, and what tells them apart */
+    twins: () => {
+      const X = D.twins, W = 1760, rowh = 322, pad = 44, H = 120 + 4 * rowh + 20, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
+      const sub = 'For each of the four obligations, two worlds that the existing primitives both allow. The face of each box is computed from the world behind it. The two faces are equal, and the insides differ in one fact. So the fact does not follow from what the face shows. Each addition that tells them apart is supplied.';
+      S.push(T(pad, 46, 'Twin worlds: the same face, a different inside', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const by = new Map(D.claims.nodes.map((n) => [n.id, n])), half = (k, x, y) => (k ? `<path d="M${x - 3} ${y - 7.4}a7.4 7.4 0 0 1 0 14.8z" fill="none" stroke="${col('countermodel')}" stroke-width="1.4"/>` : `<path d="M${x + 3} ${y - 8}a8 8 0 0 0 0 16z" fill="${col('countermodel')}"/>`);
+      Object.keys(X.pairs).forEach((id, r) => {
+        const n = X.notes[id], y0 = 122 + r * rowh, v = { spin: -1, pitch: 0.24, scale: 1.78 };
+        S.push(`<path d="M${pad} ${y0 - 8}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`);
+        S.push(T(pad, y0 + 16, `${id} ${A.OBL[id].name}: ${n.title}`, 16, { w: 640 }));
+        let y = body(n.lead, pad, y0 + 37, 300, 12, 11) + 8;
+        y = body('On these terms: ' + n.conditions.join(' '), pad, y, 300, 11, 9.6) + 6;
+        body('Free: ' + n.free.join(' '), pad, y, 300, 5, 9.6);
+        [0, 1].forEach((k) => { const cx = 560 + k * 400, cy = y0 + 172; S.push(half(k, cx - 150, y0 + 15), T(cx - 136, y0 + 20, n.worlds[k][0], 14, { w: 640 }), ...A.wrap(n.worlds[k][1], "400 10.4px 'Inter Atlas'", 350, 1).map((t) => T(cx - 136, y0 + 35, t, 10.4, { c: 'ink-2' })), `<g transform="translate(${cx} ${cy})">${A.twinDrawing(id, k, v, col)}</g>`); });
+        const ax = 1186, aw = W - pad - ax;
+        S.push(T(ax, y0 + 16, 'What would tell them apart', 13, { w: 640 }));
+        let yy = y0 + 38;
+        n.adds.forEach((a) => { S.push(A.glyph(a.node ? by.get(a.node).status : a.role, 'none', ax + 8, yy - 3.5, 6.6, col), T(ax + 24, yy, `${a.name} (${a.kind})`, 11.4, { w: 600 })); yy = body(`${a.kind === 'reading' ? `The faces then differ: \u201c${a.reads[0]}\u201d and \u201c${a.reads[1]}\u201d.` : `It leaves only \u201c${n.worlds[a.leaves][0]}\u201d.`} ${a.text}`, ax + 24, yy + 13.5, aw - 26, 4, 9.8); yy = body('The least? ' + a.least + ' ' + a.cites.join(', ') + '.', ax + 24, yy + 1, aw - 26, 2, 9.8, 'ink') + 12; });
+      });
+      const src = D.meta.sources.find((q) => q.file.endsWith('AUDIT.md')), H2 = H + 232;
+      S.push(`<path d="M${pad} ${H - 14}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, H + 8, 'What each mark stands for', 13, { w: 640 }));
+      const cw = (W - 2 * pad - 470) / 4;
+      let cc = 0, yy = H + 28;
+      for (const m of D.encodings.views.twins) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H2 - 14) { cc++; yy = H + 28; } S.push(T(pad + cc * cw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", cw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
+      S.push(block(W - pad - 440, H2 - 216 - 12, { title: 'Twin worlds', source: 'tools/twins.py, exact integer arithmetic; ' + src.file, sum: 'sha256 ' + src.sha256, counts: `4 pairs of worlds, ${Object.values(X.notes).reduce((s, n) => s + n.adds.length, 0)} additions` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H2}" width="${mm}mm" height="${f((mm * H2) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Twin worlds</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H2}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H2) / W)] };
     }
   };
   const q = new URLSearchParams(location.search);

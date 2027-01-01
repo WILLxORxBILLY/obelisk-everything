@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 6. Twin worlds
+- `twins.html`: each of the four countermodels as two boxes with the same face and a different inside. Turn both boxes at once and see the fact that the face does not show.
+  - O1: one record of six acts. One world goes on, the other stops.
+  - O2: three calls give every slot its reading back. In one world the two bearers have changed places. No copy is needed.
+  - O3: contacts 12 and 34 in either order move every mark alike. The two acts are opposite.
+  - O4: two schedules of 94,899 and 94,894 single acts under the same rules. In one the shares even out. In the other one meaning goes to a half.
+- Twelve additions that tell the worlds apart, each supplied, each with what is known about a smaller one. A reading makes the faces differ. A rule leaves only one of the worlds.
+- "The same face" is tested on the glass: 0 of 240,350 pixels differ in each pair.
+- The models are checked again with other means: every program of up to five steps for O2, 8 by 8 matrices for O3, and a replay of every scheduled act for O4.
+- Each countermodel in the claim graph now has a button that opens its two worlds.
+- A print plate, a picture for the home page, and smoother rods in the vector drawings.
+
 ## 5. Who read whom before writing
 - `lanes.html`: 43 lanes and 2,950 commits, in the order of reading. The order comes from who names whose commit, and no clock is used. 6,283 places, each with its commit, file and line.
 - What it shows: every lane had other lanes in its past, and each of the 903 pairs of lanes shares a past.

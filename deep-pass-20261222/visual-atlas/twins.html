@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin worlds · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.work .pane { flex: 1 1 0; }
+#hint { color: var(--ink); opacity: .62; }
+.console { flex: none; background: var(--surface); border-top: 1px solid var(--line); padding: 13px 18px 15px; display: grid; grid-template-columns: minmax(250px, .9fr) minmax(300px, 1.1fr) minmax(340px, 1.5fr); gap: 10px 30px; max-height: 46vh; overflow: auto; }
+.console h3 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 7px; }
+.console p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.face { border-collapse: collapse; font-size: 12.8px; margin-top: 2px; }
+.face td { padding: 2px 16px 2px 0; }
+.face td:last-child { color: var(--ink-2); }
+.wd { display: grid; grid-template-columns: 24px 1fr; gap: 2px 9px; margin-bottom: 9px; font-size: 13.5px; line-height: 1.42; }
+.wd b { font-weight: 620; }
+.wd.out { opacity: .42; }
+.ad { display: grid; gap: 5px; }
+.ad button { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; align-items: center; text-align: left; font: inherit; font-size: 13px; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.ad button:hover { background: var(--surface-2); }
+.ad button[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ad small { color: var(--ink-2); font-size: 11.8px; }
+.ad .tx { font-size: 12.8px; line-height: 1.45; padding: 2px 4px 5px; color: var(--ink-2); }
+.ad .tx b { color: var(--ink); font-weight: 600; }
+.lead2 { font-size: 14px; line-height: 1.52; }
+ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
+@media (max-width: 1180px) { .console { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .console { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>Twin worlds: the same face, a different inside</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="ex" role="group" aria-label="Obligation"></div>
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="face" title="Key F">Face on</button><button data-v="turned" title="Key T">Turned</button><button data-v="behind" title="Key B">From behind</button></div>
+      <button class="btn" id="info" aria-pressed="true">What it shows</button>
+      <button class="btn" id="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work">
+      <section class="pane stage" id="stage" aria-label="The two worlds in 3D"><div class="hint" id="hint">Drag to turn both boxes, shift-drag to move, scroll to zoom</div></section>
+      <section class="console" id="console" aria-label="What both show, what differs, and what tells them apart"></section>
+    </div>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/twins.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/twins2d.js"></script>
+<script src="assets/twins.js"></script>
+</body>
+</html>

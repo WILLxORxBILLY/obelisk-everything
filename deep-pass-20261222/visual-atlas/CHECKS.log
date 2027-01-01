@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run at 2027-01-01 21:02 UTC (when the check ran; not part of the theory).
+Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run at 2027-01-01 21:21 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
@@ -13,7 +13,7 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass every lane reply kept word for word: 60 in 5 groups
   pass records per reader: {'M': 110, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34, 'R36': 42, 'R37': 39, 'R38': 26, 'R39': 37, 'R40': 35, 'R41': 36, 'R42': 34, 'R43': 42, 'R44': 37, 'R45': 33}
   pass every record is kept word for word (quote, source, status, premises, view): 2922 records, all ids different
-  pass the records a claim cites are the same text as in the reader files: 204 cited records
+  pass the records a claim cites are the same text as in the reader files: 208 cited records
   pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
   pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12, 'afternoon': 13, 'evening1': 22}
   pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35', 'R36', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 'R43', 'R44', 'R45']
@@ -88,11 +88,11 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass palette dark: contrast of text: 5.43 to 1 at worst (ink-3 on surface)
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 7457 colours read in 24 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 11409 colours read in 28 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
-  pass every view that is built has its marks in the contract: claims 13, algebra 9, lanes 13
+  pass every view that is built has its marks in the contract: claims 13, algebra 9, lanes 13, twins 12
   pass nothing invented: layouts unchanged when the rows of dag.json are shuffled: 20 of 20
 
 4c. The algebra exhibits
@@ -130,6 +130,25 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass the path-traced pictures show the present geometry
   pass algebra.svg: parts drawn of each object: {'cover': 202, 'cross': 246, 'turns': 156, 'band': 94, 'ring': 53}
 
+4f. The twin worlds
+  pass each pair: the faces computed from the two worlds are equal, and they are the face on the page: 4 pairs
+  pass each pair: the fact holds in the first world and not in the second
+  pass O1: each act of the record joins two that are there and are other, once, the less deep first
+  pass O1: pairs that stand ready when the record ends: Ready to act next: 4 pairs
+  pass O1: acts after the record in the two worlds: [4, 0]
+  pass O2: of all programs that give the asked readings, some keep the bearers and some exchange them, and the parity of the turns decides (R45-03): 30 programs: 18 exchange, 12 do not
+  pass O2: each row follows from the one before: p, q becomes p + q, p: [['a', 'b'], ['c', 'a'], ['b', 'c'], ['a', 'b']]
+  pass O3: by matrices, the two acts are opposite and move every mark alike, as on the face
+  pass O4: every act of both schedules is allowed, uses a new pair, and serves the oldest waiting pair with that output: 184,215 acts played back
+  pass O4: the shares lie within one hundredth of a tenth in the first world, and one meaning has more than four tenths in the second: largest 0.101 and 0.410
+  pass O4: the height of each pile is its share, on one scale
+  pass every addition is supplied or a price, never forced, and says what is known about a smaller one: 12 additions
+  pass every claim and every record that a pair cites exists
+  pass every pair shows a countermodel of its own obligation from the claim graph
+  pass what the audit says about sharpness is quoted word for word
+  pass the texts on the page are the reviewed texts
+  pass twins.svg: worlds drawn, and the parts of each: {'O1-0': '39', 'O1-1': '24', 'O2-0': '14', 'O2-1': '170', 'O3-0': '24', 'O3-1': '24', 'O4-0': '51', 'O4-1': '51'}
+
 4e. Who read whom
   pass commits that stand in one order of reading, with no circle: 2950
   pass pinned commits shown, and the lines of PINNED-COMMITS.tsv: 139
@@ -149,23 +168,35 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass lanes.svg: agreements listed: 24
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass index.html: no error, no warning, no network request: ready in 0.8 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 9.8 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 8.0 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 5.4 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 7.2 s with software rendering
+  pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
+  pass lanes.html: no error, no warning, no network request: ready in 8.6 s with software rendering
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 7.4 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 12.9 s with software rendering
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 2922
-  pass home: every view card has both of its pictures: 6
+  pass home: every view card has both of its pictures: 8
   pass index.html, light: every coloured pixel has the hue of a role (as opened): 6504 coloured pixels, 0 of another hue 
   pass index.html, dark: every coloured pixel has the hue of a role (as opened): 7134 coloured pixels, 0 of another hue 
   pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1242 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 7544 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11182 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11182 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 7432 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11059 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11059 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 6005 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (select('O2')): 6626 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (select('O3')): 6073 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (select('O4')): 5483 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (choose(0)): 8606 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (select('O1')): 6098 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (select('O2')): 6710 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (select('O3')): 6176 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (select('O4')): 5556 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (choose(0)): 9351 coloured pixels, 0 of another hue 
   pass lanes.html, light: every coloured pixel has the hue of a role (as opened): 0 coloured pixels, 0 of another hue 
   pass lanes.html, light: every coloured pixel has the hue of a role (choose(idOf(28,7),'two')): 0 coloured pixels, 0 of another hue 
   pass lanes.html, light: every coloured pixel has the hue of a role (openAgree()): 0 coloured pixels, 0 of another hue 
@@ -217,6 +248,14 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass lanes, keyboard: Arrow keys read out a cell of the table: finster ten words reading report-parity. Nothing on record: finster ten words neither names report-parity nor had it through others.
   pass lanes, keyboard: Enter opens the places of that cell: finster ten words reading report-parity
   pass lanes, keyboard: Search opens the agreements: 24 agreements, none independent
+  pass twins: parts inside each box in 3D: {'O1': [39, 24], 'O2': [14, 170], 'O3': [24, 24], 'O4': [51, 51]}
+  pass twins: face on, the two boxes of each pair are equal in every pixel of the face: O1 0 of 240,350 differ, O2 0 of 240,350 differ, O3 0 of 240,350 differ, O4 0 of 240,350 differ
+  pass twins: turned, and from behind, they are not: O1 26,142, O2 30,249, O3 20,904, O4 42,129
+  pass twins: a reading makes the faces differ, and a rule leaves the world that the text names: 12 additions
+  pass twins: drawing budget: 30 draw calls, 94854 triangles
+  pass twins, keyboard: Enter on a tab opens the pair: 12 first, then 34. 
+  pass twins, keyboard: F shows the boxes face on: Face on
+  pass twins, keyboard: A number key opens a pair: The shares even out. 
   pass claims: each line of the kind "agrees" says whether its two sides are independent: [('D-least', 'Q-join', True), ('D-charge', 'Q', True), ('D-shift', 'Q', True), ('D-excl', 'Q', True), ('D-stop', 'O1-happen', True), ('D-stop', 'Q', True), ('D-exp', 'Q', True), ('D-indep', 'Q-join', True), ('D-clash', 'Q-join', True), ('L-signevent', 'Q', True), ('L-issue', 'Q', True), ('L-nooccur', 'Q', True), ('L-nocomp', 'Q-join', True), ('MD-waiting', 'Q', True), ('MD-choice', 'O1-happen', True), ('MD-transcript', 'R4-subst', True), ('AF-hall', 'O1-happen', True), ('AF-keptrec', 'Q-join', True), ('AF-kept15', 'P1-read', True), ('EV-progress', 'O1-happen', True), ('EV-continuity', 'R4-subst', True), ('EV-balance', 'Q', True), ('EV-adds', 'Q-join', True), ('EV-clash', 'Q-join', True)]
   pass claims: claims on the plate drawn: 74
   pass claims: claims in 3D drawn: 74
@@ -235,10 +274,10 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   pass claims, keyboard: Enter in search opens the claim: The stopped world, restated with no axioms
 
 6. Privacy and scope
-  pass no e-mail address, home path, scratch path, machine name or key in any text file: 70 files
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 77 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 23.6 MB in 105 files
+  pass no file over 50 MB: atlas total 24.8 MB in 116 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -251,7 +290,7 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
   caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2922 records, all ids differe
   caught a record is dropped: FAIL records per reader: page or data has {'M': 109, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
-  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 204 cited records
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 208 cited records
   caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
   caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
@@ -267,6 +306,10 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   caught a hidden sign is claimed at rank two: FAIL meetings: a hidden sign exactly at rank one (R23-51): nine cases
   caught a CAD file is older than the geometry: FAIL the CAD files were made from the present geometry
   caught a condition is dropped from an exhibit: FAIL every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
+  caught the face of a twin world tells something else: FAIL each pair: the faces computed from the two worlds are equal, and they are the face on the page: 4 pairs
+  caught an addition is shown as derived: FAIL every addition is supplied or a price, never forced, and says what is known about a smaller one: 12 addit
+  caught a pile is taller than its share: FAIL O4: the height of each pile is its share, on one scale
+  caught the audit is misquoted: FAIL what the audit says about sharpness is quoted word for word
   caught a lane's past is cut short: FAIL the past of every pinned commit: the set, the count for each lane, the highest rank and how direct it is:
   caught a reading is dropped from the table: FAIL ranks shown are the ranks of the tables: highest 124
   caught an agreement is shown as independent: FAIL no agreement is shown as more independent than its most dependent comparison: {'had': 22, 'none': 1, 'sam
@@ -274,6 +317,6 @@ Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run 
   caught a named file counts although nobody read the place: FAIL each place where a lane names a file, but no commit, was read by hand: 26 places, and 3 left out with a r
   caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 73, source has 74
-  pass every planted fault is caught: PASS self-test: 32 planted faults, 32 caught
+  pass every planted fault is caught: PASS self-test: 36 planted faults, 36 caught
 
-PASS 218 checks, 0 failed
+PASS 255 checks, 0 failed

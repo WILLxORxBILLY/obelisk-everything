@@ -129,5 +129,28 @@ window.PROBES = {
     V.openAgree();
     out.agree = { said: document.querySelector('#drawer h2').textContent, rows: document.querySelectorAll('#drawer .ag').length };
     return out;
+  },
+
+  /* the twin worlds: are the two faces equal on the glass, and are the insides different? */
+  twins() {
+    const V = atlasView, X = ATLAS.twins, [W, H, D] = V.box, st = V.stage, out = {};
+    const shot = (k, spin, pitch) => { /* one box, straight in front of the eye, without perspective */
+      V.turn(spin); V.S.view = '';
+      st.rig.set({ yaw: 0, pitch, persp: 0, x: V.SIDE[k], y: -6, z: -D / 2, span: H + 34 });
+      st.settle(); st.draw();
+      const wide = spin ? 46 : -2, g = st.renderer.getContext(), r = st.renderer.getPixelRatio(), h = Math.round(st.h * r), w = Math.round(st.w * r), px = h / (H + 34), bw = Math.round((W + wide) * px), x0 = Math.round(w / 2 - bw / 2), b = new Uint8Array(bw * h * 4); /* the whole face, or the whole box */
+      g.readPixels(x0, 0, bw, h, g.RGBA, g.UNSIGNED_BYTE, b);
+      return b;
+    };
+    const diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n++; return n; };
+    for (const id of Object.keys(X.pairs)) {
+      V.select(id, true);
+      const caps = V.cur().worlds.map((w) => w.cap), hide = () => { caps.forEach((c) => { c.alpha = 0; }); V.lab.touch(); }, two = (s, p) => { hide(); return diff(shot(0, s, p), shot(1, s, p)); };
+      const o = (out[id] = { parts: V.cur().worlds.map((w) => w.inside), face: two(0, 0), turned: two(-1, 0.24), behind: two(2.6, 0.3), total: shot(0, 0, 0).length / 4, words: X.pairs[id].worlds.length, adds: [] });
+      X.notes[id].adds.forEach((a, i) => { V.S.add = -1; V.choose(i); const said = document.querySelector('.ad .tx b').textContent; o.adds.push({ kind: a.kind, face: a.kind === 'reading' ? two(0, 0) : 0, gone: V.cur().worlds.map((w) => w.gone), said }); });
+      V.choose(V.S.add);
+    }
+    V.select('O2', true); V.look('turned', true); st.settle();
+    return out;
   }
 };

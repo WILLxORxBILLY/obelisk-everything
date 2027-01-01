@@ -208,6 +208,115 @@ def encoding_checks():
     same('nothing invented: layouts unchanged when the rows of dag.json are shuffled', '%d of 20' % good, '20 of 20')
 
 
+def twins_checks():
+    """the twin worlds, checked with other means than tools/twins.py used"""
+    say()
+    say('4f. The twin worlds')
+    import twins as tw
+    from collections import Counter
+    X = read_js('twins.js')
+    P, N, src = X['pairs'], X['notes'], jload(os.path.join(HERE, 'twins_notes.json'))
+    made = dict(O1=tw.progress(), O2=tw.source(), O3=tw.sign(), O4=tw.measure())
+    ok('each pair: the faces computed from the two worlds are equal, and they are the face on the page', all(t['face'](t['worlds'][0]) == t['face'](t['worlds'][1]) == P[o]['face'] for o, t in made.items()), '4 pairs')
+    ok('each pair: the fact holds in the first world and not in the second', all([t['fact'](w) for w in t['worlds']] == [True, False] == [w['holds'] for w in P[o]['worlds']] for o, t in made.items()))
+    # O1: read the record off the face, and test every act of it again
+    rows = [r[1].split(' meets ') for r in P['O1']['face']['rows']]
+    mean = lambda t: {'x': 1, 'y': 2}.get(t) or mean(split(t)[0]) ^ mean(split(t)[1])
+    deep = lambda t: 0 if t in 'xy' else 1 + max(map(deep, split(t)))
+
+    def split(t):
+        d, t = 0, t[1:-1]
+        for i, c in enumerate(t):
+            d += (c == '[') - (c == ']')
+            if c == ' ' and not d:
+                return t[:i], t[i + 1:]
+    there, done, good = ['x', 'y'], [], True
+    left = lambda: [(u, v) for u in there for v in there if mean(u) != mean(v) and (u, v) not in done]
+    for u, v in map(tuple, rows):
+        least = min(max(deep(a), deep(b)) for a, b in left())
+        good &= (u, v) in left() and max(deep(u), deep(v)) == least
+        done.append((u, v))
+        there.append('[%s %s]' % (u, v))
+    least = min(max(deep(a), deep(b)) for a, b in left())
+    ready = sum(max(deep(a), deep(b)) == least for a, b in left())
+    ok('O1: each act of the record joins two that are there and are other, once, the less deep first', good and len(done) == 6)
+    same('O1: pairs that stand ready when the record ends', 'Ready to act next: %d pairs' % ready, P['O1']['face']['foot'])
+    parts = lambda o, k, name: sum(len(g['data']) for g in P[o]['worlds'][k]['groups'] if g['name'] == name)
+    same('O1: acts after the record in the two worlds', [parts('O1', k, 'thing made by an act after the record') for k in (0, 1)], [4, 0])
+    # O2: every way to do the requested call with at most five turns and exchanges, by brute force
+    B = lambda p, q: p != q and p and q
+    step = {'left': lambda l, r: ((l[0] ^ r[0], l[1]), r) if B(l[0], r[0]) else None, 'right': lambda l, r: (l, (r[0] ^ l[0], r[1])) if B(l[0], r[0]) else None, 'exchange': lambda l, r: (r, l)}
+    hit, n = Counter(), 0
+    for k in range(1, 6):
+        for w in itertools.product(step, repeat=k):
+            s = ((1, 'A'), (2, 'B'))
+            for o in w:
+                s = s and step[o](*s)
+            if s and (s[0][0], s[1][0]) == (3, 1):
+                n += 1
+                t = sum(o != 'exchange' for o in w)
+                hit[(s[0][1] + s[1][1] == 'BA', t % 2 == 1, (t + w.count('exchange')) % 2 == 0)] += 1
+    ok('O2: of all programs that give the asked readings, some keep the bearers and some exchange them, and the parity of the turns decides (R45-03)', set(hit) == {(True, True, True), (False, False, True)}, '%d programs: %d exchange, %d do not' % (n, hit[True, True, True], hit[False, False, True]))
+    g = [[x[1] for x in r[1:3]] if False else r[1:3] for r in P['O2']['face']['rows']]
+    xor = {'a': 1, 'b': 2, 'c': 3}
+    ok('O2: each row follows from the one before: p, q becomes p + q, p', all((xor[g[i + 1][0]], xor[g[i + 1][1]]) == (xor[g[i][0]] ^ xor[g[i][1]], xor[g[i][0]]) for i in range(3)) and g[3] == g[0], g)
+    # O3: with four anticommuting 8 x 8 integer matrices
+    kron = lambda P_, Q_: [[a * b for a in r for b in t] for r in P_ for t in Q_]
+    I, Xm, Z, Y = [[1, 0], [0, 1]], [[0, 1], [1, 0]], [[1, 0], [0, -1]], [[0, -1], [1, 0]]
+    m = [kron(kron(Xm, I), I), kron(kron(Z, I), I), kron(kron(Y, Y), Xm), kron(kron(Y, Y), Z)]
+    mul = lambda P_, Q_: [[sum(a * b for a, b in zip(r, t)) for t in zip(*Q_)] for r in P_]
+    plus = lambda p, q: [[a + b for a, b in zip(r, t)] for r, t in zip(p, q)]
+    U, V = plus(m[0], m[1]), plus(m[2], m[3])
+    uv, vu = mul(U, V), mul(V, U)
+    conj = lambda a, b: [next((j + 1, s) for j in range(4) for s in (1, -1) if mul(mul(a, m[i]), b) == [[4 * s * v for v in r] for r in m[j]]) for i in range(4)]
+    ok('O3: by matrices, the two acts are opposite and move every mark alike, as on the face', uv == [[-v for v in r] for r in vu] and conj(uv, vu) == conj(vu, uv) == [(int(r[1]), 1 if r[2] == 'same side' else -1) for r in P['O3']['face']['rows']])
+    # O4: play back every act of both schedules
+    bad, M, E = [], 10, list(itertools.combinations(range(5), 2))
+    third = lambda a, b: E.index(tuple(sorted(set(E[a]) ^ set(E[b])))) if len(set(E[a]) & set(E[b])) == 1 else None
+    T3 = [[third(a, b) for b in range(M)] for a in range(M)]
+    for r in made['O4']['worlds']:
+        K, log, full, used = r['kinds'], r['log'], r['full'], set()
+        warm = len(K) - len(log)
+        last = {}
+        for t, (i, j) in enumerate(log):
+            w = K[warm + t]
+            if not (i < j < warm + t and j >= full and T3[K[i]][K[j]] == w and (i, j) not in used and (j, i) > last.get(w, (-1, -1))):
+                bad.append((t, i, j))
+            used.add((i, j))
+            last[w] = (j, i)
+        wait = sum(1 for j in range(full, 400) for i in range(j) if T3[K[i]][K[j]] is not None and (i, j) not in used) if full < 400 else 0
+        older = 0                                            # does any pair that is older than the last one served still wait?
+        seen = [0] * M
+        cnt = Counter((K[p[0]], K[p[1]]) for p in used)
+        for w, (J, i0) in last.items():
+            c = [0] * M
+            tot = 0
+            for j in range(J + 1):
+                u = next((u for u in range(M) if T3[u][K[j]] == w), None)
+                if u is not None and j >= full:
+                    tot += c[u] if j < J else sum(1 for i in range(i0 + 1) if K[i] == u)
+                c[K[j]] += 1
+            older += tot - sum(1 for t in range(len(log)) if K[warm + t] == w)
+        if wait or older:
+            bad.append(('waiting', wait, older))
+    ok('O4: every act of both schedules is allowed, uses a new pair, and serves the oldest waiting pair with that output', not bad, bad[:3] or '%s acts played back' % format(sum(len(r['log']) for r in made['O4']['worlds']), ','))
+    sh = P['O4']['numbers']['share']
+    ok('O4: the shares lie within one hundredth of a tenth in the first world, and one meaning has more than four tenths in the second', max(abs(s - .1) for s in sh[0]) < .01 and max(sh[1]) > .4 and abs(sum(sh[1]) - 1) < 1e-3, 'largest %.3f and %.3f' % (max(sh[0]), max(sh[1])))
+    hgt = [[d[4] for g in w['groups'] if g['kind'] == 'slab' for d in g['data']] for w in P['O4']['worlds']]
+    ok('O4: the height of each pile is its share, on one scale', all(abs(h / 160 - s) < 1e-4 for a, b in zip(hgt, sh) for h, s in zip(a, b)))
+    C = {n['id']: n for n in read_js('claims.js')['nodes']}
+    R = read_js('claims.js')['records']
+    adds = [(o, a) for o, n in N.items() for a in n['adds']]
+    ok('every addition is supplied or a price, never forced, and says what is known about a smaller one', all((C[a['node']]['status'] if a['node'] else a['role']) in ('supplied', 'price') and a['least'] and a['kind'] in ('rule', 'reading') for _, a in adds), '%d additions' % len(adds))
+    ok('every claim and every record that a pair cites exists', all(i in C for n in N.values() for i in n['claims'] + [a['node'] for a in n['adds'] if a['node']]) and all(i in R for n in N.values() for i in n['cites'] + [c for a in n['adds'] for c in a['cites']]))
+    ok('every pair shows a countermodel of its own obligation from the claim graph', all(any(C[i]['status'] == 'countermodel' and C[i]['obligation'] == o for i in n['claims']) for o, n in N.items()))
+    lines = read(os.path.join(AUDIT, 'AUDIT.md')).splitlines()
+    ok('what the audit says about sharpness is quoted word for word', all(lines[int(p['sharp']['at'].split(':')[1]) - 1] == '- ' + p['sharp']['text'] for p in P.values()))
+    ok('the texts on the page are the reviewed texts', N == {k: v for k, v in src.items() if not k.startswith('_')})
+    t = read(os.path.join(ATLAS, 'plates', 'twins.svg'))
+    same('twins.svg: worlds drawn, and the parts of each', dict(re.findall(r'data-object="(O\d-\d)" data-parts="(\d+)"', t)), {'%s-%d' % (o, k): str(sum(len(g['data']) for g in w['groups'])) for o, p in P.items() for k, w in enumerate(p['worlds'])})
+
+
 def lanes_checks():
     """who read whom, worked out again with other means: plain sets and a count of arrows, where the builder uses bits and a search"""
     say()
@@ -461,6 +570,7 @@ def page_checks(dag):
     ok('claims: the five kinds of relation differ by shape alone', e['ties'][0] > .2, 'least difference %.0f%% of the ink (%s, %s)' % (100 * e['ties'][0], *e['ties'][1:]))
     algebra_page(P['algebra'])
     lanes_page(P['lanes'])
+    twins_page(P['twins'])
     g = read_js('lanes.js')['agree']
     same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
     c = P['claims']['counts']
@@ -480,6 +590,19 @@ def page_checks(dag):
     for k in P['claims']['keys']:
         want = {'Enter on a claim opens its panel': 'Shares even out', 'Escape closes it': 'false', 'Slash opens search and typing finds a claim': 'stopped world', 'Enter in search opens the claim': 'stopped world'}[k['name']]
         ok('claims, keyboard: ' + k['name'], want in str(k['got']), str(k['got'])[:90])
+
+
+def twins_page(p):
+    X, q = read_js('twins.js'), p['probe']
+    same('twins: parts inside each box in 3D', {o: v['parts'] for o, v in q.items()}, {o: [sum(len(g['data']) for g in w['groups']) for w in t['worlds']] for o, t in X['pairs'].items()})
+    ok('twins: face on, the two boxes of each pair are equal in every pixel of the face', all(v['face'] == 0 for v in q.values()), ', '.join('%s %d of %s differ' % (o, v['face'], format(v['total'], ',')) for o, v in q.items()))
+    ok('twins: turned, and from behind, they are not', all(min(v['turned'], v['behind']) > 5000 for v in q.values()), ', '.join('%s %s' % (o, format(v['turned'], ',')) for o, v in q.items()))
+    bad = [(o, i) for o, v in q.items() for i, (a, b) in enumerate(zip(v['adds'], X['notes'][o]['adds'])) if not (a['kind'] == b['kind'] and (a['face'] > 500 and a['gone'] == [False, False] if b['kind'] == 'reading' else a['gone'] == [k != b['leaves'] for k in (0, 1)]))]
+    ok('twins: a reading makes the faces differ, and a rule leaves the world that the text names', not bad and sum(len(v['adds']) for v in q.values()) == sum(len(n['adds']) for n in X['notes'].values()), bad or '%d additions' % sum(len(v['adds']) for v in q.values()))
+    c = p['counts']['stats']
+    ok('twins: drawing budget', c['calls'] <= 90 and c['triangles'] <= 900000, '%d draw calls, %d triangles' % (c['calls'], c['triangles']))
+    for k in p['keys']:
+        ok('twins, keyboard: ' + k['name'], {'Enter on a tab opens the pair': '12 first, then 34', 'F shows the boxes face on': 'Face on', 'A number key opens a pair': 'The shares even out'}[k['name']] in str(k['got']), k['got'])
 
 
 def lanes_page(p):
@@ -566,6 +689,7 @@ def main():
     dag = data_checks()
     encoding_checks()
     algebra_checks()
+    twins_checks()
     lanes_checks()
     if full:
         page_checks(dag)

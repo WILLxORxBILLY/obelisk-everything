@@ -2,18 +2,19 @@
    painted from back to front. Agent-written. Tones keep their meaning on paper: grey no sign, white +1, black -1, amber supplied. */
 (function () {
   'use strict';
-  const A = window.Atlas, X = window.ATLAS.algebra, f = (n) => +n.toFixed(2), MINUS = '\u2212';
+  const A = window.Atlas, X = window.ATLAS.algebra || { exhibits: {} }, f = (n) => +n.toFixed(2), MINUS = '\u2212';
   const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = (a) => Math.hypot(...a), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = len(a) || 1; return a.map((v) => v / l); };
-  const TONE = { grey: '#a6a6a6', white: '#ffffff', black: '#000000' };
+  const TONE = { grey: '#a6a6a6', white: '#ffffff', black: '#000000', countermodel: window.ATLAS.encodings.hex.light.countermodel };
 
   A.objectDrawing = function (id, view, col, labels) {
     const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch), R = [cy, 0, -sy], U = [-sy * sp, cp, -cy * sp], B = [sy * cp, sp, cy * cp], s = view.scale, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const P = (p) => [dot(p, R) * s, -dot(p, U) * s], D = (p) => dot(p, B), ink = col('ink'), L = [], put = (z, g) => L.push([z, g]);
-    const line = (pts, w, tone, amber) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], p = P(a), q = P(b), d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d) || 1, o = 0.35, x = (d[0] / l) * o, y = (d[1] / l) * o, seg = `M${f(p[0] - x)} ${f(p[1] - y)}L${f(q[0] + x)} ${f(q[1] + y)}`; put((D(a) + D(b)) / 2, amber ? `<path d="${seg}" stroke="${col('supplied')}" stroke-width="${f(w)}"/>` : `<path d="${seg}" stroke="${ink}" stroke-width="${f(w + 1.1)}"/><path d="${seg}" stroke="${tone}" stroke-width="${f(w)}"/>`); } };
+    const line = (pts, w, tone, amber) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], p = P(a), q = P(b), d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d) || 1, o = 0.35, x = (d[0] / l) * o, y = (d[1] / l) * o, seg = `M${f(p[0] - x)} ${f(p[1] - y)}L${f(q[0] + x)} ${f(q[1] + y)}`; const z = (D(a) + D(b)) / 2; if (amber) put(z, `<path d="${seg}" stroke="${col('supplied')}" stroke-width="${f(w)}"/>`); else { /* the outline lies a little deeper than the body, so the pieces of one rod join without a seam */ put(z - Math.max(w / s, 2.4), `<path d="${seg}" stroke="${ink}" stroke-width="${f(w + 1.1)}"/>`); put(z, `<path d="${seg}" stroke="${tone}" stroke-width="${f(w)}"/>`); } } };
     const pieces = (a, b, step) => { const n = Math.max(1, Math.ceil(len(sub(b, a)) / step)); return Array.from({ length: n + 1 }, (_, i) => add(a, sub(b, a), i / n)); };
     const disc = (c, n, r, k) => { const u = unit(Math.abs(n[1]) < 0.9 ? cross([0, 1, 0], n) : cross([1, 0, 0], n)), v = cross(n, u); return Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * Math.PI * 2; return P(add(add(add(c, n, k), u, r * Math.cos(a)), v, r * Math.sin(a))); }); };
     const poly = (p) => 'M' + p.map((q) => f(q[0]) + ' ' + f(q[1])).join('L') + 'z';
-    for (const g of X.exhibits[id].groups) for (const d of g.data) {
+    const E = typeof id === 'string' ? X.exhibits[id] : id;
+    for (const g of E.groups) for (const d of g.data) {
       const t = TONE[g.mat], c = d.slice(0, 3);
       if (g.kind === 'ball') { const p = P(c); put(D(c) + g.r, `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(g.r * s)}" fill="${t}" stroke="${ink}" stroke-width="0.9"/>`); }
       else if (g.kind === 'rod' && g.mat === 'hair') for (const q of [pieces(c, d.slice(3), 6)]) for (let i = 1; i < q.length; i++) { const a = P(q[i - 1]), b = P(q[i]); put((D(q[i - 1]) + D(q[i])) / 2, `<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="${col('ink-3')}" stroke-width="0.6"/>`); }
@@ -23,6 +24,9 @@
       else if (g.kind === 'half') { /* the half that faces away shows a half disc; the one that faces the eye also covers the cut */
         const n = d.slice(3, 6), p = P(c), m = [dot(n, R), -dot(n, U)], l = Math.hypot(...m) || 1, a = Math.atan2(m[1], m[0]), r = g.r * s, near = dot(n, B) > 0, half = `M${f(p[0] + r * Math.cos(a - Math.PI / 2))} ${f(p[1] + r * Math.sin(a - Math.PI / 2))}A${f(r)} ${f(r)} 0 0 1 ${f(p[0] + r * Math.cos(a + Math.PI / 2))} ${f(p[1] + r * Math.sin(a + Math.PI / 2))}z`;
         put(D(c) + (near ? 0.02 : 0.01), `<path d="${half}" fill="${t}" stroke="${ink}" stroke-width="0.8"/>${near ? `<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r * Math.sqrt(Math.max(0, 1 - l * l)))}" ry="${f(r)}" transform="rotate(${f((a * 180) / Math.PI)} ${f(p[0])} ${f(p[1])})" fill="${t}"/>` : ''}`);
+      } else if (g.kind === 'slab' && g.mat !== 'supplied') { /* an upright box: the three sides that face the eye */
+        const [w, h, q] = d.slice(3).map((v) => v / 2), F = [[[1, 0, 0], [[w, -h, -q], [w, h, -q], [w, h, q], [w, -h, q]], '#8f8f8f'], [[0, 1, 0], [[-w, h, -q], [w, h, -q], [w, h, q], [-w, h, q]], '#c4c4c4'], [[0, 0, 1], [[-w, -h, q], [w, -h, q], [w, h, q], [-w, h, q]], '#a6a6a6']];
+        for (const [n, p, t2] of F) { const k = dot(n, B) > 0 ? 1 : -1, m = add(c, n, k * [w, h, q][n.indexOf(1)]); put(D(m), `<path d="${poly(p.map((v) => P(add(c, v.map((z, i) => (n[i] ? z * k : z)), 1))))}" fill="${t2}" stroke="${ink}" stroke-width="0.6"/>`); }
       } else if (g.kind === 'slab') { const [w, , q] = d.slice(3), a = w > q ? [w / 2, 0, 0] : [0, 0, q / 2]; line([sub(c, a), add(c, a, 1)], 1.9, '', true); }
       else if (g.kind === 'band') {
         const [q, w, t2, hf] = d.slice(3), n = 120, at = (i, k) => { const a = (2 * Math.PI * i) / n, e = (a / 2) * hf, r = q + k * Math.sin(e) * (w / 2); return add([r * Math.sin(a), (k * Math.cos(e) * w) / 2, r * Math.cos(a)], c, 1); };
@@ -32,7 +36,7 @@
     }
     L.sort((a, b) => a[0] - b[0]);
     const txt = (labels || []).map(([p, t, dx, dy, o]) => { const q = P(p); return `<text x="${f(q[0] + (dx || 0))}" y="${f(q[1] + (dy || 0))}" font-size="${(o && o.size) || 11}" font-weight="600" text-anchor="${(o && o.a) || 'middle'}" fill="${ink}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${A.esc(t)}</text>`; }).join('');
-    return `<g fill="none" data-object="${id}" data-parts="${X.exhibits[id].groups.reduce((n, g) => n + g.data.length, 0)}">${L.map((l) => l[1]).join('')}</g>${txt}`;
+    return `<g fill="none" data-object="${typeof id === 'string' ? id : id.id}" data-parts="${E.groups.reduce((n, g) => n + g.data.length, 0)}">${L.map((l) => l[1]).join('')}</g>${txt}`;
   };
 
   /* what to write beside the parts of each drawing */

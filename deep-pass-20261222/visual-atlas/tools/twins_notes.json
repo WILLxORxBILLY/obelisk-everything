@@ -1,0 +1,324 @@
+{
+ "_note": "Agent-written texts for the twin worlds. 'claims' are node ids of dag.json, 'cites' are reader record ids; the page shows both word for word. 'adds' are the additions that tell the two worlds apart: a 'reading' makes the two faces differ, and a 'rule' leaves only one of the two worlds. That split is mine. Each addition is supplied, and nothing forces it. 'least' says what is known about whether a smaller one would do. 'free' lists the choices in the drawing that carry no fact. 'recomputed' says what tools/twins.py computed for the picture: that checks the picture, and it raises no evidence role.",
+ "O1": {
+  "title": "The stopped world",
+  "ask": "Does a next act happen?",
+  "lead": "One record, two worlds. Six acts were done, and each was allowed. In one world more acts follow. In the other, nothing follows. Whatever you read off the record, and whatever testable rule you add, both worlds pass.",
+  "worlds": [
+   [
+    "It goes on",
+    "A next act comes."
+   ],
+   [
+    "It stops",
+    "No next act comes."
+   ]
+  ],
+  "adds": [
+   {
+    "name": "A promise that it goes on",
+    "node": "S-prog",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "A law that says a next act always comes, and someone who issues it. No record can ever show that it is broken, so it cannot be tested. Alone it still lets any one act wait for ever.",
+    "least": "Not known in general. Beside it goes a rule on what may not wait. Four such rules are named, and none is the weakest.",
+    "cites": [
+     "R14-12",
+     "R17-28",
+     "R45-18"
+    ]
+   },
+   {
+    "name": "Each two sooner or later compared, in both orders",
+    "node": "AF-hall",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "If each two others that are there sooner or later get compared, there is always a next act. The framework lane first claimed that its core decisions force this, and withdrew the claim within minutes.",
+    "least": "Not shown to be least. Nothing shown so far forces it.",
+    "cites": [
+     "R36-08",
+     "R36-09"
+    ]
+   },
+   {
+    "name": "The weakest promise for one fixed installation",
+    "node": null,
+    "role": "price",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "Say which contacts will keep coming back, so that each pattern of endless waiting is escaped. In that model each promise that is enough implies this one.",
+    "least": "Least in its own model: a fixed finite installation, and promises about which contacts recur. A written proof, reported.",
+    "cites": [
+     "R18-06"
+    ]
+   }
+  ],
+  "conditions": [
+   "A world is a way it goes: which records are ever there. With a record, its parts are there too.",
+   "A rule is testable if, wherever it is broken, some record shows it.",
+   "The theorem holds for any records, any reading of them and any testable rules. The record drawn here is one small example."
+  ],
+  "free": [
+   "Which six acts stand in the record, and that there are six.",
+   "Where a thing stands from left to right. Here it is its meaning.",
+   "How many more acts are drawn in the first world."
+  ],
+  "claims": [
+   "O1-happen",
+   "D-stop",
+   "R1-adv",
+   "L-issue"
+  ],
+  "cites": [
+   "R36-10",
+   "R25-02",
+   "R26-05",
+   "R18-01"
+  ],
+  "recomputed": "The six acts of the record were generated and checked against the rules: two things that are there, other to each other, each ordered pair once, the less deep first. The same four pairs stand ready in both worlds when the record ends."
+ },
+ "O2": {
+  "title": "The exchanged bearers",
+  "ask": "Is it the same source?",
+  "lead": "Two slots, two bearers, three calls. After each call both slots read the same in both worlds, and after three calls every reading is back. In one world each bearer stands where it began. In the other the two have changed places. No copy and no substitute is needed.",
+  "worlds": [
+   [
+    "Each bearer is back",
+    "The left slot holds the bearer that it began with."
+   ],
+   [
+    "They changed places",
+    "The left slot holds the other bearer."
+   ]
+  ],
+  "adds": [
+   {
+    "name": "One bit that is tied to the bearers",
+    "node": null,
+    "role": "price",
+    "kind": "reading",
+    "reads": [
+     "changed places: an even number of times",
+     "changed places: an odd number of times"
+    ],
+    "text": "One yes-or-no answer on a path that the exchange cannot move.",
+    "least": "One such bit is the smallest for one question of this kind (a written proof, reported). Which device gives it is open: three are named, and none is the unique weakest.",
+    "cites": [
+     "R16-12",
+     "R45-06"
+    ]
+   },
+   {
+    "name": "Exactly one turn in each call, certified",
+    "node": null,
+    "role": "supplied",
+    "kind": "rule",
+    "leaves": 1,
+    "text": "If each call is known to be a single turn, the ordered output forces the exchange. So this rule leaves the world in which they changed places.",
+    "least": "Enough in this closed model. Not shown to be least in general.",
+    "cites": [
+     "R45-03"
+    ]
+   },
+   {
+    "name": "A trusted issuer",
+    "node": "S-iss",
+    "kind": "reading",
+    "reads": [
+     "issuer: bearer A is at the left",
+     "issuer: bearer B is at the left"
+    ],
+    "text": "Someone outside installs each source, ties a name to it and can take the name back.",
+    "least": "Not shown to be least.",
+    "cites": [
+     "R16-21"
+    ]
+   }
+  ],
+  "conditions": [
+   "Two roles, in the smallest space that allows a hit at all. Every call is granted: that it happens is not shown.",
+   "The requested call takes the readings p, q to p + q, p. The two worlds do it in two ways: one turn and an exchange, or two turns.",
+   "Nothing that is read may depend on the bearer itself. A reading that uses up a real material mark would break this."
+  ],
+  "free": [
+   "Which bearer passes in front when they change places.",
+   "Which bearer is drawn solid and which as a ring."
+  ],
+  "claims": [
+   "EV-continuity",
+   "R4-subst",
+   "R2-repl",
+   "R11-id",
+   "MD-transcript",
+   "D-excl",
+   "D-shift"
+  ],
+  "cites": [
+   "R45-02",
+   "R18-33",
+   "R18-38",
+   "R35-09"
+  ],
+  "recomputed": "Both ways of doing the call were run on the plane of three readings. All four rows agree, every call hits, and the bearers end as A B in one world and B A in the other."
+ },
+ "O3": {
+  "title": "The hidden sign",
+  "ask": "Can the relative sign be read?",
+  "lead": "Contact 12 and contact 34, each done once. In either order each mark ends at the same place with the same side up. But the two acts are opposite: one is minus the other. Moving the marks never shows it.",
+  "worlds": [
+   [
+    "12 first, then 34",
+    "The act is the reference act itself: +1."
+   ],
+   [
+    "34 first, then 12",
+    "The act is minus the reference act: −1."
+   ]
+  ],
+  "adds": [
+   {
+    "name": "A common reference that does the same act",
+    "node": "S-ref",
+    "kind": "reading",
+    "reads": [
+     "the sum is there, the difference is not",
+     "the difference is there, the sum is not"
+    ],
+    "text": "A control that holds both the act and its reference, started together. It gives half the sum and half the difference of the two. Only one of them is there, so the sign is read with no probability.",
+    "least": "Narrowed by the framework lane to a carrier for the literal act. Whether the primitives give one is open.",
+    "cites": [
+     "M-72",
+     "R40-05"
+    ]
+   },
+   {
+    "name": "A receipt of which came first",
+    "node": "D-least",
+    "kind": "reading",
+    "reads": [
+     "receipt: 12 came first",
+     "receipt: 34 came first"
+    ],
+    "text": "If each side keeps only its own record, the two records agree. A receipt of the order, or an equal joint reading, is needed.",
+    "least": "Needed in its own model: versions can be used again, and no calibration is fixed.",
+    "cites": [
+     "R21-12"
+    ]
+   },
+   {
+    "name": "One kept child of the first act",
+    "node": "D-least",
+    "kind": "reading",
+    "reads": [
+     "the kept child: same",
+     "the kept child: opposite"
+    ],
+    "text": "Keep one real child of the first act, hold it stable, and read it once against the target. On the bank with nine roles this makes ten.",
+    "least": "Ten roles are needed and enough in that menu. Or nine, with two supplied signed samples.",
+    "cites": [
+     "R23-41",
+     "R23-42"
+    ]
+   }
+  ],
+  "conditions": [
+   "Four marks that are all other to each other. This chart is supplied.",
+   "That the contacts are legal acts with one fixed lift each is supplied too.",
+   "The marks are moved by ordinary conjugation only."
+  ],
+  "free": [
+   "Which of the four contacts changes the sheet. Only that it is an odd number of them is a fact.",
+   "Which of the two acts is called the reference."
+  ],
+  "claims": [
+   "P1-blind",
+   "C09-blind",
+   "EV-attach",
+   "L-tables",
+   "P1-cover",
+   "silent"
+  ],
+  "cites": [
+   "M-73",
+   "M-82",
+   "R40-03",
+   "R41-15"
+  ],
+  "recomputed": "Both orders were multiplied out with exact integers. The moves of the four marks are equal, the two acts are opposite, and half the sum and half the difference come out as the act and nothing, or nothing and the act."
+ },
+ "O4": {
+  "title": "The free schedule",
+  "ask": "How much of each?",
+  "lead": "Ten meanings, one act at a time. Both worlds keep the same rules: each act is allowed, no pair is used twice, and the oldest waiting pair goes first, so each pair gets its turn. In one world the shares even out. In the other, one meaning goes to a half. What is asked for next is free, and that decides.",
+  "worlds": [
+   [
+    "The shares even out",
+    "Each of the ten meanings goes to one tenth."
+   ],
+   [
+    "One meaning takes half",
+    "One meaning goes to a half, the other nine to one eighteenth each."
+   ]
+  ],
+  "adds": [
+   {
+    "name": "A supplied order: rounds, or the repeat list",
+    "node": "S-proc",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "Under either of the two pair processes a full inventory goes to equal shares, from every finite generating start, on a connected family that comparison tells apart, with more than three meanings.",
+    "least": "Whether one of the supplies is least is not shown in general.",
+    "cites": [
+     "R17-01",
+     "R17-04"
+    ]
+   },
+   {
+    "name": "Each thing meets its less deep partners first",
+    "node": null,
+    "role": "supplied",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "Then the shares are equal at each completed cut. Between two cuts they can still swing from nearly all of one meaning to nearly all of another.",
+    "least": "Not shown to be least, and it does not help between cuts.",
+    "cites": [
+     "R17-06"
+    ]
+   },
+   {
+    "name": "An order rule that reads the whole past, or chance",
+    "node": "MD-memory",
+    "kind": "rule",
+    "leaves": 0,
+    "text": "For a stronger demand, near even shares at every moment. In the framework lane’s growing register a supplied order rule keeps them only if it reads the makers’ pasts without a bound, or uses chance.",
+    "least": "Inside that class this answers the demand from both sides. It does not show that one rule is least.",
+    "cites": [
+     "R32-08",
+     "R32-05"
+    ]
+   }
+  ],
+  "conditions": [
+   "A connected family that the start generates. Here: the ten pairs out of five points, other when they share one point.",
+   "Each new thing stays and can act. Each pair of things is used at most once.",
+   "There is no check that less deep partners go first."
+  ],
+  "free": [
+   "Which meaning gets the half, and that it is a half. Any shares can be reached.",
+   "The order of the piles."
+  ],
+  "claims": [
+   "R5-any",
+   "R6-hist",
+   "D-exp",
+   "L-nooccur",
+   "MD-waiting"
+  ],
+  "cites": [
+   "R17-05",
+   "R29-14",
+   "R26-07"
+  ],
+  "recomputed": "Both schedules were run act by act by the recipe of the source (its section B.3). Each act was checked. The dark piles are the shares after the last act that was run. The thin frames are the shares that the written proof gives for the limit."
+ }
+}
