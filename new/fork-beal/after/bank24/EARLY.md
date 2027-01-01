@@ -1,6 +1,6 @@
 # 24.9 · Exact prices at the actual Blueprint cut
 
-[Blueprint 28 ``1–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3715d7ccca74d20d581dd4c8623802b26e3f0c5d/new/blueprint-incidence/REPORT-28.md) · [Acquisition](core/README.md) · [Core calls](suffix.py) · [Force](Late.obl) · [Compiler](early.py) · [XOR translation](early_xor.py)
+[Blueprint 28 §§1–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3715d7ccca74d20d581dd4c8623802b26e3f0c5d/new/blueprint-incidence/REPORT-28.md) · [Acquisition](core/README.md) · [Core calls](suffix.py) · [Force](Late.obl) · [Compiler](early.py) · [XOR translation](early_xor.py)
 
 ## 1. What is forced
 

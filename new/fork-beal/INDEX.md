@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 24 · What does the full joint bank cost?](after/bank24/REPORT.md) · [Early bank](after/bank24/EARLY.md) · [Continuing price](after/bank24/FUTURES.md) · [Literal CNFs](after/bank24/encoding/README.md) · [Atlas](after/bank24/explorer.html) · [Replay](after/bank24/README.md)
+
 [Report 23 · What can the next legal comparison distinguish?](after/dynamic23/REPORT.md) · [Moving actor](after/dynamic23/MOVING.md) · [Uniform transducer](after/dynamic23/STREAM.md) · [Interactive atlas](after/dynamic23/explorer.html) · [Verification](after/dynamic23/README.md)
 
 [Report 22 · A four-bit record that updates itself](after/controller22/REPORT.md) · [Joint cost](after/controller22/COMPILER.md) · [Flags](after/controller22/FLAGS.md) · [Interactive atlas](after/controller22/explorer.html) · [Verification](after/controller22/README.md)

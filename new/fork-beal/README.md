@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 24 · What does the full joint bank cost?](after/bank24/REPORT.md) · [Early bank](after/bank24/EARLY.md) · [Continuing price](after/bank24/FUTURES.md) · [Literal CNFs](after/bank24/encoding/README.md) · [Atlas](after/bank24/explorer.html) · [Replay](after/bank24/README.md)
+
 [Report 23 · What can the next legal comparison distinguish?](after/dynamic23/REPORT.md) · [Moving actor](after/dynamic23/MOVING.md) · [Uniform transducer](after/dynamic23/STREAM.md) · [Interactive atlas](after/dynamic23/explorer.html) · [Verification](after/dynamic23/README.md)
 
 [Report 22 · A four-bit record that updates itself](after/controller22/REPORT.md) · [Joint cost](after/controller22/COMPILER.md) · [Flags](after/controller22/FLAGS.md) · [Interactive atlas](after/controller22/explorer.html) · [Verification](after/controller22/README.md)

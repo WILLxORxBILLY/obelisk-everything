@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 24 · What does the full joint bank cost?](bank24/REPORT.md) · [Early bank](bank24/EARLY.md) · [Continuing price](bank24/FUTURES.md) · [Literal CNFs](bank24/encoding/README.md) · [Atlas](bank24/explorer.html) · [Replay](bank24/README.md)
+
 [Report 23 · What can the next legal comparison distinguish?](dynamic23/REPORT.md) · [Moving actor](dynamic23/MOVING.md) · [Uniform transducer](dynamic23/STREAM.md) · [Interactive atlas](dynamic23/explorer.html) · [Verification](dynamic23/README.md)
 
 [Report 22 · A four-bit record that updates itself](controller22/REPORT.md) · [Joint cost](controller22/COMPILER.md) · [Flags](controller22/FLAGS.md) · [Interactive atlas](controller22/explorer.html) · [Verification](controller22/README.md)
