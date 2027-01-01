@@ -44,7 +44,7 @@ int main(int argc,char**argv){
  }
  if(argc>2 && pairs.size()<24)continue;
  z[0]=128;bool ok=false;
- for(int rep=0;rep<8000&&!ok;rep++){
+ for(int rep=0;rep<(argc>2?8000:3000)&&!ok;rep++){
   memset(protectedCount,0,sizeof protectedCount);protectedCount[128]=1;memset(cnt,0,sizeof cnt);dups=0;add(128);order.clear();
   ok=place(1,128,0,2)&&place(2,128,0,2);
  }
