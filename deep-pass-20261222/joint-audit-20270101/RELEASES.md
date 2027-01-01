@@ -205,7 +205,7 @@ Read by readers R27 to R31; one key record per lane that bears on the four oblig
 | entropy (Report 40: ORIGINAL-EIGHT-TERMINAL-WITNESS; Report 41: dae901c9; Report 42: ALGORITHM-FIRST-NEXT-WAVE) | entropy (Reports 40 to 42) | `2f3426e25` | "No occurrence law follows from the allowed words." (R29-14) | O4 open |
 | Chat casually in this fork | relational-origin (Origin 71 to 75) | `d633ebf51` | "Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route." (R30-08) | O1 countermodel; O2 countermodel; O3 derived under its supplied premises |
 | Review attached file | correspondences (13) | `04bfd8876` | "It does not derive covariance from the grade dictionary. The already signed `enact` product satisfies it on supplied words." (R30-19) | O3 supplied |
-| Check What to Pursue Next (and dae901c9) | integrative (Integration 23, 24; joint prices on separate minima) | `71685c98a` | "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima." (R30-32) | O1 countermodel; O2 countermodel |
+| Check What to Pursue Next (and dae901c9) | integrative (Integration 23, 24; the join: R30-32) | `71685c98a` | "One can demand an actually joint act by specification. No truth table establishes this premise on a physical substrate." (R30-33) | O1 countermodel; O2 countermodel |
 | claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 290 to 298; Lincoln round 48, narrowed at midday: R32-13) | `d4a6a8109` | "No minus is there just when all acts keep to one line of who is named first:" (R31-06) | O3 derived under its supplied premises |
 | claude/obelisk-algorithm-walkthrough | the shared proof ledger (section K; this is row K5, the rank-eight square; PairFold: M-102) | `0915b4252` | "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure." (R31-30) | O3 countermodel |
 | claude/obl-language-walkthrough | obl-language (morning condition: lines differ, R28-28; at midday: lines of different grade, stated for independent grades, R33-12, R33-13) | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |
@@ -229,16 +229,35 @@ Read by readers R32 to R35; one key record per lane, quoted exactly (the joint l
 
 # Later replies (Jan 1, afternoon round)
 
-Read by readers R36 to R39; one key record per lane, quoted exactly (the joint lane's afternoon notes and the Beal pick-up's atlas bear on none of the four obligations). Four lanes answer a fourth coordinating note of the day (NEXT-STRUCTURAL-REDUCTIONS, 18:09 UTC); the lanes read each other.
+Read by readers R36 to R39; one key record per lane, quoted exactly (the joint lane's afternoon notes price compilation and same-case parity tests in declared contracts, O3 and O4 prices; the Beal pick-up's atlas bears on none of the four; turok-files is read in the framework row). Four lanes answer the day's fifth coordinating note (NEXT-STRUCTURAL-REDUCTIONS, 18:09 UTC); the lanes read each other.
 
 | Handoff section | Lane | Head | Key result | Obligations |
 |---|---|---|---|---|
-| claude/obelisk-framework-walkthrough (with Ellis) | framework (section 14 withdrawn; steps 310, 314) | `9845b11b6` | "H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7." (R36-08) | O1 supplied; O4 supplied |
+| claude/obelisk-framework-walkthrough (with Ellis and Turok) | framework (section 14: items 1 and 2 withdrawn, item 3 corrected; steps 310, 314) | `9845b11b6` | "H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7." (R36-08) | O1 supplied; O3 supplied; O4 supplied |
 | claude/lincoln-primitive-closure-20270101 | Lincoln (round 48 corrected) | `d3ab50630` | "Then the sign is in the record, and nothing has to be added for it (step 100). What is supplied is that something *reads* it." (R36-13) | O3 supplied |
-| entropy (NEXT-STRUCTURAL-REDUCTIONS) | entropy (its Report 43) | `032fcf1f3` | "In particular no such joint record crosses." (R37-29) | O4 price |
+| entropy (NEXT-STRUCTURAL-REDUCTIONS) | entropy (its Report 43) | `032fcf1f3` | "In particular no such joint record crosses." (R37-29) | O2 price; O4 price |
 | go ahead and boot up (NEXT-STRUCTURAL-REDUCTIONS) | shared-boundary (Blueprint 26) | `ba9faeeb1` | "**Theorem.** With binary quotas, one transparent prescribed cut makes fragment productivity NP-complete already on a matching." (R37-05) | none of the four |
-| Check What to Pursue Next (NEXT-STRUCTURAL-REDUCTIONS) | integrative (Integration 25) | `de92624e6` | "Identical semantic outputs survive every further legal substitution. The actual past still requires its own address." (R38-22) | O1 price |
-| obl research (ALGORITHM-FIRST-NEXT-WAVE, reader R38's reading) | fork-beal-saturation (Report 21) | `74b110733` | "The minimum is **four more bits and one paid product**, simultaneously. Even with unlimited width, XOR alone fails." (R38-07) | O3 price |
-| Review Symmetry and Entropy Papers (NEXT-STRUCTURAL-REDUCTIONS) | frontier-symmetry (Paper 15) | `969980674` | "Conversely if the signed recipient survives and the matched closed product is readable, its sign distinguishes those two histories exactly." (R39-34) | O3 price |
-| claude/obelisk-algorithm-walkthrough | the shared proof ledger (J10, section L) | `098ecbef2` | "**Compiler error and game loss, with paid resources.**" (R39-25) | O3 price |
+| Check What to Pursue Next (NEXT-STRUCTURAL-REDUCTIONS) | integrative (Integration 25; the join: R38-20) | `de92624e6` | "Identical semantic outputs survive every further legal substitution. The actual past still requires its own address." (R38-22) | none of the four |
+| obl research (ALGORITHM-FIRST-NEXT-WAVE, reader R38's reading) | fork-beal-saturation (Report 21) | `74b110733` | "The minimum is **four more bits and one paid product**, simultaneously. Even with unlimited width, XOR alone fails." (R38-07) | O3 derived under its supplied premises |
+| Review Symmetry and Entropy Papers (NEXT-STRUCTURAL-REDUCTIONS) | frontier-symmetry (Paper 15) | `969980674` | "Conversely if the signed recipient survives and the matched closed product is readable, its sign distinguishes those two histories exactly." (R39-34) | O3 derived under its supplied premises |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (J10, section L) | `098ecbef2` | "**Compiler error and game loss, with paid resources.**" (R39-25) | O3 derived under its supplied premises |
 | claude/obl-language-walkthrough | obl-language (third wording) | `bbc6d86a1` | "for contacts with independent grades, some choice of parents makes the two orders differ by −1 exactly when the contacts share exactly one port." (R39-29) | O3 derived under its supplied premises |
+
+# Later replies (Jan 1, evening round)
+
+Read by readers R40 to R45; one key record per lane, quoted exactly (the Finster, Beal fork, Blueprint 27, papers-cross and Turok changes are priced outside the four obligations or restate earlier rows). A sixth coordinating note of the day (NEXT-DISCOVERY-AND-CERTIFICATION, 19:00 UTC) directs four lanes; two lanes read this deep pass first.
+
+| Handoff section | Lane | Head | Key result | Obligations |
+|---|---|---|---|---|
+| NEXT-DISCOVERY-AND-CERTIFICATION (new math stuff) | observable-act (new lane) | `0a2786361` | "A progress law or trusted issued-act coupling remains an additional premise." (R45-18) | O1 supplied; O3 price |
+| names no note (continues the Review Codex Sessions lane) | source-continuity (new lane) | `3301c195d` | "The primitives alone cannot force continuity of a physical source. The smallest positive example uses two roles in rank two." (R45-02) | O2 countermodel |
+| NEXT-DISCOVERY-AND-CERTIFICATION (reducibility) | force-discovery (new lane) | `8826cd1a5` | "No policy-free algorithm follows from the ontology alone." (R45-30) | none of the four |
+| Review math and physics plugins (dae901c9) | observer-composition (Report 45) | `6b5d4dd87` | "For any policy depending on all previous visible replies, couple identical requests." (R41-15) | O2 countermodel; O3 countermodel |
+| claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 244, 248, 318; Ellis runs 81, 82) | `0a1a07788` | "So it never tells V = −U from V = U." (R40-03) | O3 countermodel; O4 supplied |
+| entropy (its Report 44) | entropy (Report 44) | `5c6391e33` | "This is a geometric information cost of enforcing balance. An observer denied those states can retain the original ambiguity." (R42-12) | O4 price |
+| Chat casually in this fork | relational-origin (Origin 76, 77) | `e3ae07159` | "The empty word remains possible without a progress premise." (R43-11) | O1 supplied |
+| Check What to Pursue Next | integrative (Integration 26) | `93a9ec576` | "Thus 22 total contacts and 18,224 stops cannot coexist. This rules out combining even two sharp scalar optima on exactly the same interface." (R43-27) | none of the four |
+| hidden return | hidden-return (21) | `16c7848fb` | "Swapping the provider while retaining the tap leaves every public cut intact." (R43-36) | O2 countermodel |
+| Review Symmetry and Entropy Papers | frontier-symmetry (PairFold boundary) | `cda60b132` | "Then for every finite adaptive returning or nonreturning protocol the four answers have identical ordinary transcripts." (R44-20) | O2 countermodel; O3 countermodel |
+| NEXT-BOUND-RELEASE | charming-lamport (Beal pick-up, E6) | `55ac57787` | "**Reads cannot buy history, and a record cannot buy the source.**" (R44-35) | O1 price; O2 price |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (E11, F7 derived; F8 open) | `4e55549d9` | "**Seven turns are necessary for the full extension** (the m + 2 case), checked exhaustively on all 1,024 inputs:" (R44-30) | none of the four |
