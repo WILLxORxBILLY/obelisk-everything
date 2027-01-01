@@ -93,8 +93,10 @@ Let s be a state, H the symmetries in S that keep s, and "kept" mean kept by eve
    In the other 704 there are several, and the symmetry alone singles one out. No state has two or more kept sends, so
    wherever a law that singles out nothing exists, it is unique. The reason (the Lincoln session): all new answers of one side
    are alike, so a send is kept only if its side has just one; if each side has just one, the exchange of roles swaps them.
-   Of the 1,232 agreeing pairs whose sure sets are incomparable, 704 are forced and 528 need a name (`sym_runtime.log`, last
-   line; the Lincoln session finds the same, and 704 / 432 / 96 with the sides named). Three bits: 26,292
+   Of the 1,232 agreeing pairs whose sure sets are incomparable, 704 are forced and 528 need a name (the Lincoln session
+   finds the same, and 704 / 432 / 96 with the sides named). On the 3,616 disagreeing pairs with a productive send: 1,952
+   forced, 0 with two kept, 1,664 none. So uniqueness holds on all 6,561 pairs (`sym_runtime.log`, last lines; the Maldacena
+   session's step 272 rebuilt the runtime with no shared code and found the same). Three bits: 26,292
    of 36,444 (5,992 with several sends, `sym_general.log`). **[native]** `obl/S3_runtime_pick.obl`: A = {0, 1}, B =
    {0, 2, 4, 6}; A may send the answers to inputs 1 and 2, and B the answer to input 0. The exchange of inputs 1 and 2 keeps
    A and B and swaps A's two sends, so the one kept act is B's send.
@@ -188,7 +190,14 @@ Let s be a state, H the symmetries in S that keep s, and "kept" mean kept by eve
    does not say which act a real process takes. It says what any process that singles out nothing must do.
 2. **One common implementation.** All laws that single out nothing agree exactly at the states with one kept act. Where two
    or more are kept, they may differ without naming anything. Where none is kept, no such law picks one act. In the runtime,
-   under its full symmetry, the middle case never occurs: such a law is unique wherever it exists.
+   under its full symmetry, the middle case never occurs: such a law is unique wherever it exists. *But not in the register*
+   (the Maldacena session, step 272, asked by Billy to test this "rigorously"; rechecked here): there two or more kept acts
+   are the rule (bare frame, at 5 acts: 1,224 of 1,230 states; linked start, after one act: all 13 ready acts), and three laws
+   that single out nothing spend differently before 10 of 15 meanings first exist. The reason is the one given for the
+   runtime: there the new answers of one side are alike, while the register's words differ. What does give one continuation
+   is a law that reads only the pair (P2) and the present (P), with "it goes on": all of it, in rounds. N is not needed for
+   that. So hard problem 2's one implementation rests on P2, P and "it goes on", and in the Lincoln session's sorts "it goes
+   on" can never be caught from inside.
 3. **Measure.** Equal weight is forced within each orbit, and only there. It is fully forced in 2,256 of the 3,040 stuck
    pairs. Across orbits the weights stay supplied. This is not a Born rule. It is the exact part of "no priority" that
    reaches weights.

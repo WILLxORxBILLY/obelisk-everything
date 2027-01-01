@@ -75,6 +75,9 @@ def main():
     Mf = Model(range(16), 1); inc = [(A, B) for A, B in agree if not (L.K(A) <= L.K(B) or L.K(B) <= L.K(A))]
     ri = Analysis(Mf).agreeing(inc)
     out.append(f'== full set, agreeing pairs whose sure sets are incomparable: {ri["n"]}; forced {ri["forced"]}, several kept {ri["several"]}, none kept {ri["tie"]}')
+    rd2 = Analysis(Mf).agreeing(dis)
+    out.append(f'== full set, disagreeing pairs with a productive send: {rd2["n"]}; forced {rd2["forced"]}, several kept {rd2["several"]}, none kept {rd2["tie"]} '
+               f'(so on all 6,561 pairs no state has two kept sends; the Maldacena session, step 272, found the same)')
     return out
 if __name__ == '__main__':
     print('\n'.join(main()))

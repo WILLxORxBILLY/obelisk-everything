@@ -760,3 +760,10 @@ is enacted next when several are possible (the midnight question, first half; li
 - **Maldacena, step 268** (`687cb209c`, `d5b7c0706`; rechecked here): `checks/OpenSweepScan.py` as logged (parts A, B, C, ALL OK);
   `checks/obl/86m_same_thing_made.obl`, 5 judgments, each refused when flipped alone; `open-sweep/replay.sh` PASS (native,
   plate and data byte for byte, sums). Four of its open lines settled by proof or count, one up to six answers, two open.
+- **Maldacena, step 272** (`816b5203b`, `c8c03d7f8`; rechecked here: `checks/NoNamesScan.py` as logged; `87m_no_common_next.obl`,
+  7 judgments, each refused when flipped alone; `no-names/replay.sh` PASS). Billy asked to test the symmetry law against hard
+  problem 2 "rigorously". Verdict: right for the runtime (rebuilt with no shared code; the 768 maps are exactly the group of
+  the rule-keeping generators; no state of the 6,561 has two kept sends, which I have now added), but not one common
+  implementation in the register: two or more kept acts are the rule there, and three laws that single out nothing spend
+  differently. One continuation comes from P2 + P + "it goes on" (all of it, in rounds). Taken into
+  `closure/symmetry/SYMMETRY-LAW.md`, section 5.
