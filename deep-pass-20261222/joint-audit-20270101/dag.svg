@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1242" font-family="sans-serif" font-size="11">
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#999"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><text x="20" y="30" font-size="16">Joint primitive-closure audit: dependency DAG (deep pass, 2027-01-01)</text>
+<text x="40" y="64" font-size="13" font-weight="bold">O1: progress / actual occurrence</text>
+<text x="380" y="64" font-size="13" font-weight="bold">O2: source identity / attachment</text>
+<text x="720" y="64" font-size="13" font-weight="bold">O3: signed reference and control</text>
+<text x="1060" y="64" font-size="13" font-weight="bold">O4: time / measure</text>
+<path d="M1000,110 C1038,110 1038,446 1002,446" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1000,222 C1038,222 1038,390 1002,390" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="860" y1="410" x2="860" y2="426" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1000,390 C1038,390 1038,782 1002,782" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1000,446 C1038,446 1038,614 1002,614" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1000,446 C1038,446 1038,670 1002,670" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="860" y1="690" x2="860" y2="706" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1000,278 C1038,278 1038,726 1002,726" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="860" y1="466" x2="860" y2="482" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1000,166 C1038,166 1038,558 1002,558" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="860" y1="522" x2="860" y2="538" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1000,334 C1038,334 1038,838 1002,838" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1000,166 C1038,166 1038,838 1002,838" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M720,894 C690,894 690,838 718,838" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="180" y1="130" x2="180" y2="146" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="180" y1="186" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="180" y1="242" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M40,278 C10,278 10,222 38,222" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M660,222 C698,222 698,1148 662,1148" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M660,278 C698,278 698,1148 662,1148" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M660,110 C698,110 698,278 662,278" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M660,334 C698,334 698,1148 662,1148" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="520" y1="186" x2="1200" y2="370" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1340,110 C1378,110 1378,222 1342,222" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1060,278 C1030,278 1030,222 1058,222" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="1200" y1="298" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="860" y1="522" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="860" y1="802" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="860" y1="914" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="1200" y1="354" x2="520" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M720,1006 C690,1006 690,502 718,502" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="860" y1="1082" x2="180" y2="146" stroke="#bbb" marker-end="url(#m)"/>
+<path d="M1340,166 C1378,166 1378,390 1342,390" fill="none" stroke="#999" marker-end="url(#m)"/>
+<path d="M1000,950 C1038,950 1038,1148 1002,1148" fill="none" stroke="#999" marker-end="url(#m)"/>
+<line x1="520" y1="1168" x2="860" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<line x1="1200" y1="410" x2="860" y2="1128" stroke="#bbb" marker-end="url(#m)"/>
+<rect x="720" y="90" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-lift"/>
+<text x="726" y="103" pointer-events="none">S-lift: Unit contact lifts are legal acts</text>
+<rect x="720" y="146" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-ref"/>
+<text x="726" y="159" pointer-events="none">S-ref: An anchored two-sector reference with a</text>
+<text x="726" y="171" pointer-events="none">same-action competitor</text>
+<rect x="720" y="202" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-amb"/>
+<text x="726" y="215" pointer-events="none">S-amb: Independent parent grades in a</text>
+<text x="726" y="227" pointer-events="none">nondegenerate ambient</text>
+<rect x="720" y="258" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-lin"/>
+<text x="726" y="271" pointer-events="none">S-lin: A complex-linear realization of the</text>
+<text x="726" y="283" pointer-events="none">contact relations</text>
+<rect x="720" y="314" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-c09"/>
+<text x="726" y="327" pointer-events="none">S-c09: v6 spin lift, compactification, pointed</text>
+<text x="726" y="339" pointer-events="none">model</text>
+<rect x="380" y="90" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-iss"/>
+<text x="386" y="103" pointer-events="none">S-iss: A trusted issuer: installation,</text>
+<text x="386" y="115" pointer-events="none">association, revocation</text>
+<rect x="380" y="146" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-chart"/>
+<text x="386" y="159" pointer-events="none">S-chart: Public chart, stable bank, trustworthy</text>
+<text x="386" y="171" pointer-events="none">status</text>
+<rect x="1060" y="90" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-proc"/>
+<text x="1066" y="103" pointer-events="none">S-proc: Process ingredients: rounds or the</text>
+<text x="1066" y="115" pointer-events="none">repeat list, W, I, P2, produce</text>
+<rect x="1060" y="146" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-prob"/>
+<text x="1066" y="159" pointer-events="none">S-prob: Success probabilities</text>
+<rect x="40" y="90" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-prog"/>
+<text x="46" y="103" pointer-events="none">S-prog: A progress promise: an explicit law and</text>
+<text x="46" y="115" pointer-events="none">issuer</text>
+<rect x="720" y="370" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="H-disc"/>
+<text x="726" y="383" pointer-events="none">H-disc: UV is a scalar times VU iff the cross</text>
+<text x="726" y="395" pointer-events="none">matrix is constant</text>
+<rect x="720" y="426" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="P1-cover"/>
+<text x="726" y="439" pointer-events="none">P1-cover: Double cover: disjoint lifts</text>
+<text x="726" y="451" pointer-events="none">anticommute, conjugations commute</text>
+<rect x="720" y="482" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="P1-blind"/>
+<text x="726" y="495" pointer-events="none">P1-blind: Conjugation-only probes cannot see the</text>
+<text x="726" y="507" pointer-events="none">relative sign</text>
+<rect x="720" y="538" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="P1-read"/>
+<text x="726" y="551" pointer-events="none">P1-read: With the supplied reference the sign is</text>
+<text x="726" y="563" pointer-events="none">read with no probability; F09 defect = P</text>
+<rect x="720" y="594" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="P2-kernel"/>
+<text x="726" y="607" pointer-events="none">P2-kernel: Kernel {+1,-1} iff disjoint or equal</text>
+<text x="726" y="619" pointer-events="none">shared coefficient</text>
+<rect x="720" y="650" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="P2-graded"/>
+<text x="726" y="663" pointer-events="none">P2-graded: Disjoint contacts compose by a graded</text>
+<text x="726" y="675" pointer-events="none">(Clifford) law</text>
+<rect x="720" y="706" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="P2-dim"/>
+<text x="726" y="719" pointer-events="none">P2-dim: A linear realization needs dimension</text>
+<text x="726" y="731" pointer-events="none">2^floor(k/2)</text>
+<rect x="720" y="762" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="silent"/>
+<text x="726" y="775" pointer-events="none">silent: Silent sides (all-zero cross matrix)</text>
+<text x="726" y="787" pointer-events="none">carry no sign</text>
+<rect x="720" y="818" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="C09-mark"/>
+<text x="726" y="831" pointer-events="none">C09-mark: One marked central sector fixes all</text>
+<text x="726" y="843" pointer-events="none">eight twists</text>
+<rect x="720" y="874" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="C09-blind"/>
+<text x="726" y="887" pointer-events="none">C09-blind: A grade-only observer can miss C76</text>
+<text x="726" y="899" pointer-events="none">for its whole history</text>
+<rect x="720" y="930" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R9-pair"/>
+<text x="726" y="943" pointer-events="none">R9-pair: Pairwise compatibility does not give</text>
+<text x="726" y="955" pointer-events="none">three-way closure</text>
+<rect x="720" y="986" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="R6-sign"/>
+<text x="726" y="999" pointer-events="none">R6-sign: A round can keep sign and label while</text>
+<text x="726" y="1011" pointer-events="none">losing history</text>
+<rect x="720" y="1042" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="R3-force"/>
+<text x="726" y="1055" pointer-events="none">R3-force: Forced on a record iff fibre attained</text>
+<text x="726" y="1067" pointer-events="none">and answer constant</text>
+<rect x="40" y="146" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="O1-happen"/>
+<text x="46" y="159" pointer-events="none">O1-happen: No evidence and no testable rule</text>
+<text x="46" y="171" pointer-events="none">force a next act</text>
+<rect x="40" y="202" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R1-adv"/>
+<text x="46" y="215" pointer-events="none">R1-adv: Selection without priority, but no</text>
+<text x="46" y="227" pointer-events="none">advance</text>
+<rect x="40" y="258" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R1-tenth"/>
+<text x="46" y="271" pointer-events="none">R1-tenth: No tenth act in both rank-eight worlds</text>
+<rect x="380" y="202" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R2-repl"/>
+<text x="386" y="215" pointer-events="none">R2-repl: Whole-source replacement defeats every</text>
+<text x="386" y="227" pointer-events="none">internal test</text>
+<rect x="380" y="258" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R4-subst"/>
+<text x="386" y="271" pointer-events="none">R4-subst: Value-only queries cannot identify the</text>
+<text x="386" y="283" pointer-events="none">source under substitution</text>
+<rect x="380" y="314" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R11-id"/>
+<text x="386" y="327" pointer-events="none">R11-id: Native .obl cannot certify width and</text>
+<text x="386" y="339" pointer-events="none">endpoint identity</text>
+<rect x="1060" y="202" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="R5-conv"/>
+<text x="1066" y="215" pointer-events="none">R5-conv: Equal shares on connected, told-apart</text>
+<text x="1066" y="227" pointer-events="none">families (&gt;3 meanings)</text>
+<rect x="1060" y="258" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R5-any"/>
+<text x="1066" y="271" pointer-events="none">R5-any: One act at a time without lower-partner</text>
+<text x="1066" y="283" pointer-events="none">checks: any limit law</text>
+<rect x="1060" y="314" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="R6-hist"/>
+<text x="1066" y="327" pointer-events="none">R6-hist: Unrestricted history is impossible at</text>
+<text x="1066" y="339" pointer-events="none">finite capacity</text>
+<rect x="1060" y="370" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="prices"/>
+<text x="1066" y="383" pointer-events="none">prices: Prices in supplied models: 2^r+1,</text>
+<text x="1066" y="395" pointer-events="none">2^n(h+1), b[N+(M-1)d], 13/17/20</text>
+<rect x="380" y="1128" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="Q"/>
+<text x="386" y="1141" pointer-events="none">Q: Primitive closure (handoff question): not</text>
+<text x="386" y="1153" pointer-events="none">forced by the existing primitives</text>
+<rect x="720" y="1128" width="280" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="2" data-id="Q-join"/>
+<text x="726" y="1141" pointer-events="none">Q-join: Whether the minimal supplies for the</text>
+<text x="726" y="1153" pointer-events="none">four obligations compose</text>
+<rect x="20" y="1212" width="14" height="14" fill="#b8860b"/><text x="40" y="1223">supplied</text>
+<rect x="170" y="1212" width="14" height="14" fill="#2e7d32"/><text x="190" y="1223">derived</text>
+<rect x="320" y="1212" width="14" height="14" fill="#c62828"/><text x="340" y="1223">countermodel</text>
+<rect x="470" y="1212" width="14" height="14" fill="#1565c0"/><text x="490" y="1223">open</text>
+</svg>

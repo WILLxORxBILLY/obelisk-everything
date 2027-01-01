@@ -3,8 +3,8 @@
 Repo (read only, change nothing): /home/user/obelisk-everything . The write-up is deep-pass-20261222/WRITE-UP.md.
 Quote ids (Q1..Q257) resolve in deep-pass-20261222/claims/WRITE-UP.jsonl (file, line, exact quote). Other ids
 (e.g. ov-beal-011, q5-001, r3-cost-013) resolve in deep-pass-20261222/missing-pass/*.jsonl, open-questions/*.jsonl,
-prior-tests/*.jsonl. Zip members are unpacked under /tmp/claude-0/s/428013881965/scratchpad/scan/<top>/x/ (map: labels-plus.tsv).
-Drive notes: /tmp/claude-0/s/428013881965/scratchpad/drive-new/ (label drive:NAME). Check scripts: deep-pass-20261222/tools/*.py (you may run those, with python3 -I; run nothing from the collection).
+prior-tests/*.jsonl. Zip members are unpacked under <session scratch>/scan/<top>/x/ (map: labels-plus.tsv).
+Drive notes: <session scratch>/drive-new/ (label drive:NAME). Check scripts: deep-pass-20261222/tools/*.py (you may run those, with python3 -I; run nothing from the collection).
 
 The owner (Billy) has caught these kinds of error in this write-up:
 1. Structure that a source says is supplied (a reader, a pairing, a phase, a clock, an encoding, a weighting, a guard, a graph) written up as if the dynamics or the premise forced it.

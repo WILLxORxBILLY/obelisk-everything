@@ -1,0 +1,299 @@
+"""Builds the joint audit's data and pictures from one list (the RELEASES and NODES below): releases.tsv, RELEASES.md,
+dag.json, dag.svg, obligations.svg, discriminator.svg and index.html. Own code, Python 3, no network. Run from this folder:
+python3 -I build_dag.py. Every quoted fragment below is an exact substring of the record it cites (R.. records: the night
+round's readers; M-65 to M-83: quotes taken by script from the handoff, the two proofs and Correspondences 09); the quote
+check tools/joint_audit_quotes_check.py verifies this, and tools/backfill_quotes_check.py verifies each record at its source."""
+import json, os, html
+here = os.path.dirname(os.path.abspath(__file__))
+OBL = {'O1': 'progress / actual occurrence', 'O2': 'source identity / attachment', 'O3': 'signed reference and control', 'O4': 'time / measure'}
+# role of a release for an obligation: D derived (under its stated premises), C countermodel, S supplied (a premise it states),
+# P price (an exact cost inside a supplied model), '' not addressed
+RELEASES = [
+ dict(id='R1', label='Chat casually in this fork', lane='relational-origin', commit='2b239121e8c720454ac3caf33610ecc093173ab5',
+      headline='Selection without priority, but no advance; the tenth act cannot be guaranteed in both rank-eight worlds.',
+      quote=('A requirement to remain capable of serving can select the next actor without a priority. It cannot make the boundary advance.', 'R18-01'),
+      premises='One model of the two Blueprint alternatives: a supplied contact interface, an unordered held reference pair, no immediate undo (N14-13). An authentic one-step premise that a terminal comparison "cannot force" (R18-22).',
+      evidence='Written proofs with exhaustive finite search (not rerun). Lean present: Contact.lean (propext). Ten.lean proves the census and the obstruction with native_decide, so it trusts Lean.ofReduceBool: "The census, last layer and therefore the obstruction use Lean\'s native evaluation trust" (R18-23). Native fixtures Select6.obl and Select8.obl reported, not rerun.',
+      roles={'O1': 'C', 'O2': 'D', 'O3': 'D'}, missing='O1: an advance is not forced. O2: the interface is supplied.',
+      novelty='The stopped-world core is standard and was already in the first backfill (R5-168, N14-28). The tenth-act count and the single-port theorem are new in the collection (no wider claim checked).',
+      change='The tenth-act obstruction is a computation trusted by native evaluation, not a kernel-only proof. O1 stays Free.'),
+ dict(id='R2', label='Review math and physics plugins', lane='observer-composition (Report 42)', commit='270b4326dda250fc033ce445262355b032202381',
+      headline='Whole-source replacement defeats every internal test; no bounded reversible terminal counter suffices.',
+      quote=('None of those reductions proves that a physical source cannot be replaced wholesale or that a permitted call must occur.', 'R18-29'),
+      premises='Prescribed operations; reversible unary updates for the counter result (R18-32).',
+      evidence='Written proofs; Lean present (Common.permit, CommonBoundary, Common.probe0 to probe3), not rerun; native fault programs (Switched.obl.xz, Split.obl.xz) reported, not rerun. The release bundle: 1,687 files in two SHA256SUMS, all match.',
+      roles={'O1': 'C', 'O2': 'C', 'O4': 'P'}, missing='O1 and O2 both stay supplied: "defeats every internal test by induction on prescribed operations" (R18-33).',
+      novelty='The counter result is the standard fact that reversible letters act by permutations (cited as standard by Papers 08, R18-37).',
+      change='None to primitive status; O2 countermodel sharpened.'),
+ dict(id='R3', label='obl research', lane='fork-beal (Report 19 sections, Seam)', commit='4c81047f170bcc0ee74dfa3381156a393cdfd3c2',
+      headline='An answer is forced on a partial record exactly when its fibre is attained and the answer is constant there; the moved bit is read from adjacent versions.',
+      quote=('A public answer is forced on a partial record precisely when the fibre is attained and the answer is constant there.', 'R17-26'),
+      premises='The schedule is issued, dependent references retained, contacts allowed (R17-27).',
+      evidence='Written proofs; Lean present: Seam.lean (144 theorems), Future.lean, Even.lean, Return.lean, not rerun; Seam.obl native run reported, not rerun.',
+      roles={'O1': 'S', 'O3': 'D'}, missing='O1: "A1 and A2 require an explicit law and, if autonomous selection is claimed, a specified deterministic issuer including tie handling." (R17-28)',
+      novelty='The force characterization is the .obl words covers and force (the collection\'s own); the Seam transcription is new Lean.',
+      change='None to primitive status.'),
+ dict(id='R4', label='go ahead and boot up and familiarize with the obelisk work', lane='shared-boundary (Blueprints 18 to 20)', commit='5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc',
+      headline='Value-only queries cannot identify the original source under full substitution; a sticky monitor for r roles has 2^r + 1 states.',
+      quote=('Thus no number of value-only queries identifies the original physical source under simultaneous full substitution.', 'R16-12'),
+      premises='"A trusted issuer supplies opportunity, installation, stable association, revocation and the allowance." (R16-21) Blueprints 18 and 19 also state "an independently calibrated symmetric metric $g$" (R16-02): a supplied geometry.',
+      evidence='Written proofs; Lean present (nine modules in Blueprint 19, five in Blueprint 20), not rerun; 169 native negative-control jobs reported, not rerun. Bundle: 2,000 files in 20 SHA256SUMS, all match (the receipts manifests list paths from the repository root).',
+      roles={'O2': 'C', 'O3': 'S', 'O4': 'P'}, missing='O2 attachment is supplied by the trusted issuer.',
+      novelty='2^r + 1 is the standard minimal-automaton count for the language in which each of r letters occurs exactly once (subsets plus one dead state; my reading).',
+      change='The price holds only inside the supplied monitor model (N14-26).'),
+ dict(id='R5', label='entropy', lane='entropy-geometric-frontier (Report 37)', commit='501948c398fe9a21cdd55bf1f5a75d75e3af059a',
+      headline='A complete inventory tends to equal shares on connected, told-apart families with more than three meanings; without lower-partner checks any limit law is possible.',
+      quote=('converges to equal shares of the meanings', 'R17-01'),
+      premises='Each process\'s ingredients: S0 to S5 or the repeat-round list, readings W and I, P2, produce, persistence, enlistment, individual counting (R17-04, N14-21).',
+      evidence='Written proof of the limit (Appendix A); Lean for the ratio steps only: "The formal check ends at the two-step comparison." (R17-03). The limit is in Lean elsewhere: EveryRound.lean (framework lane, Dec 30, N14-03). Census.obl native run reported, not rerun.',
+      roles={'O4': 'D', 'O1': ''}, missing='O4 as experienced measure: which completed expressions are experienced is not derived. "Even demanding eventual use of every positive individual pair once permits" any limit law (R17-05).',
+      novelty='A second route to the framework lane\'s Dec 27 ratio (Settle.lean); the limit also in EveryRound.lean. Not new to the collection as a result.',
+      change='The deep pass\'s convergence item: answered on stated terms. Equal weight needs a supplied order (N14-04).'),
+ dict(id='R6', label='hidden return', lane='hidden-return (Report 19)', commit='2dea1b93648c52dce8ec7322b332930272285d80',
+      headline='A round can keep the right sign and label while losing history; unrestricted history needs unbounded memory.',
+      quote=('For unrestricted successful repetition the history demand is impossible at finite capacity.', 'R17-42'),
+      premises='A fixed resident label set; the native mounted read (R17-38, R17-41).',
+      evidence='Written proofs A to D with finite controls (not rerun); Lean 4.36.0 for 14 results (Time.lean), not rerun here; 43 pinned source triples (R17-44). Bundle: 2,935 files in 19 SHA256SUMS, all match.',
+      roles={'O2': 'C', 'O3': 'D', 'O4': 'C'}, missing='Authentication of an occurrence: a replayed result is not an occurrence (the lane\'s next task).',
+      novelty='"The two full actions generate the dihedral group of order 16." (R17-46): new in the collection.',
+      change='None to primitive status.'),
+ dict(id='R7', label='Check What to Pursue Next', lane='integrative (Integration Report 20)', commit='5bf2c2f29e0f30b9cc725363e4b3609330d2ecf5',
+      headline='Exact live-record size b[N+(M-1)d] for a monitored service; zero extra replies is optimal under the changed rule.',
+      quote=('Let $N$ be the number of distinguishable successful values', 'R18-43'),
+      premises='A supplied access contract (rosters, replies); a reversible realization cannot merge pasts with the same futures (R18-42).',
+      evidence='Written proofs (Theorems 20.1, 20.5); Lean for supporting arithmetic only (report-20/Joint.lean).',
+      roles={'O4': 'P', 'O2': 'S'}, missing='A common authenticated joint-acquisition contract (the lane\'s next task).',
+      novelty='Counting in a supplied model; new in the collection.', change='None to primitive status.'),
+ dict(id='R8', label='Review Codex Sessions', lane='deterministic-acquisition', commit='906b027e0ab2a9d23849a20e2f9049f567698cbd',
+      headline='Rank eight: optimal adaptive deadlines 13, 17 and 20 calls for zero, one and two damaged answers.',
+      quote=('Rank eight is exact for zero, one and two damaged answers.', 'R16-64'),
+      premises='"Both releases require the same public binary chart, orthonormal stable bank, complete role set, trustworthy status, compulsory once-only use" (R16-68).',
+      evidence='Computed certificates (finite.py, certify.py, not rerun); written proof of Theorem 1; Lean for local arithmetic only (Cost.lean, Grid.lean). Bundle: 549 files in 10 SHA256SUMS, all match.',
+      roles={'O2': 'S', 'O4': 'P'}, missing='Attachment authentication is supplied: "trustworthy status" is a stated premise (R16-68).',
+      novelty='An instance of search with lies (adaptive queries with damaged answers, a classical setting; my reading); the exact values are new in the collection.',
+      change='None to primitive status.'),
+ dict(id='R9', label='Review Symmetry and Entropy Papers', lane='frontier-symmetry (paper-frontier 11, 12)', commit='087f97e09f5e6d818fccd2baf853c656a5950077',
+      headline='Pairwise compatibility does not give three-way closure; complete refusal partitions by present answers.',
+      quote=('Three roles with all off-diagonal blocks $(0,8,8,6)$ have a valid rank-eight Gram and every two-role restriction works forever.', 'R18-47'),
+      premises='Its own scope: fresh projected advances, the dirty role test keeps the residual; neither gives a physical source (R18-45).',
+      evidence='Written proofs with exhaustive enumeration (closure.py, census.json, not rerun); Lean present.',
+      roles={'O3': 'C'}, missing='A dimension-independent closure test (the lane\'s next task).',
+      novelty='New in the collection.', change='Composition: pairwise is not enough (a countermodel that bears on joining the four obligations).'),
+ dict(id='R10', label='Ground in Obelisk research', lane='pairfold-arithmetic (joint service)', commit='560c721dd4dfafa05f01aecf28b5fd124dedafd0',
+      headline='Separate optima compose exactly when the two success regions share a supporting distribution.',
+      quote=('At a fixed deterministic seal the separate optima compose exactly when the two correct-probability regions share a supporting distribution.', 'R18-49'),
+      premises='"Written derivations and finite tests under explicit paid premises." (R18-48) Success probabilities are supplied: a measure the handoff forbids inventing.',
+      evidence='Written proof; rational computations (game.py, witness.json), not rerun.',
+      roles={'O2': 'S', 'O3': 'S', 'O4': 'S'}, missing='Everything it prices is supplied.',
+      novelty='A minimax composition condition (standard game-theory form; my reading).', change='None to primitive status.'),
+ dict(id='R11', label='Papers', lane='correspondences 08', commit='977036eaad551b1e066db17b3b3c0fa0f81f4b78',
+      headline='Quadratic acquisition on dense charts; native .obl cannot certify both width and endpoint identity from the 06 interface.',
+      quote=('Native .obl cannot independently certify both physical width and original endpoint identity from the 06 interface at any cost.', 'R18-38'),
+      premises='The original-root cut, completeness of the event stream, END, role-to-actuator attachment, clean capture (R18-40).',
+      evidence='Written proofs (Theorems A to F); Lean present; standard results cited (R18-37). Bundle: 281 files in 16 SHA256SUMS, all match.',
+      roles={'O2': 'C', 'O4': 'P'}, missing='O2: identity stays supplied.',
+      novelty='Cites its standard sources (reversible automata); the dense-chart result is new in the collection.', change='O2 countermodel inside native .obl.'),
+ dict(id='R12', label='Explain current state and priorities', lane='open-exploration (Finster)', commit='11444cb06630c38c6c6591ee2e5edfff05edd375',
+      headline='The Finster crossing stays open; a partner system reaches 47/2752 at kappa = 7/172.',
+      quote=('The unrestricted crossing is still open.', 'R17-34'),
+      premises='Its own normalizations; native Signs.obl reported.',
+      evidence='Written proofs (Reports 107 to 118) with exact finite checks; Lean for selected scalar steps.',
+      roles={}, missing='Not a primitive-closure item; the handoff keeps it apart from entropy.',
+      novelty='New in the collection.', change='None.'),
+ dict(id='P1', label='coherent-contact cover', lane='joint-acquisition-frontier', commit='32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c',
+      headline='Literal contact lifts form a double cover of the signed actions; disjoint contacts carry a sign that conjugation cannot see.',
+      quote=('The availability of these unit lifts and actual legal controls remains a hypothesis.', 'M-71'),
+      premises='Unit lifts as legal acts (M-71); an explicitly supplied common two-sector control for readout (M-72).',
+      evidence='Exact JavaScript enumeration in the study ("No fresh Lean, native runtime or laboratory replay.", M-74). Reproduced here by own code: relations, and K4 counts 384 / 192 / 24 (M-75).',
+      roles={'O3': 'D'}, missing='"If ordinary conjugations are the only admitted probes, the two phases remain exactly indistinguishable." (M-73)',
+      novelty='"No worldwide novelty claim." (M-76) The counts have the orders of classical reflection groups (n! and n! 2^(n-1); my reading, not checked beyond the replayed cases).',
+      change='Restricted by the handoff to coordinate-disjoint supports, not silent sides (M-70); silent sides carry no sign (checked here).'),
+ dict(id='P2', label='mixed-contact concurrency', lane='joint-acquisition-frontier', commit='32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c',
+      headline='Kernel {+1, -1} exactly when two contacts are disjoint or share a vertex with equal coefficients; disjoint contacts compose by a graded law.',
+      quote=('Exactly 15,472 charts possess a two-element scalar kernel; 153 have trivial kernel.', 'M-78'),
+      premises='"Literal normalized unit enactment and anchored readout are still explicit conditions." (M-77) The dimension bound assumes a linear realization (M-80).',
+      evidence='Exhaustive JavaScript replay in the study ("not a Lean replay", M-79). Reproduced here by own code on all 15,625 charts, with the same totals (4,132,273 and 2,066,545).',
+      roles={'O3': 'D'}, missing='Whether .obl\'s native semantics keeps the common algebra for jointly enacted contacts (the note\'s own next target).',
+      novelty='The Clifford algebra and its representation size are standard (the note cites them); the graph kernel classification is new in the collection.',
+      change='The kernel criterion and totals: reproduced exactly by an independent implementation.'),
+ dict(id='C09', label='Review attached file (running)', lane='correspondences 09', commit='b09fba2571efaa3c7c5f9cdf3f22aeb63056a72b',
+      headline='One marked central sector fixes all eight twists; the unmarked wall fixes only three orbits; a grade-only observer can miss C76.',
+      quote=('A grade-only native observer can nevertheless miss the difference between C76 and the zero twist for its entire history.', 'M-82'),
+      premises='"This conclusion uses the v6 spin lift, a specified compactification and the pointed model." (M-81)',
+      evidence='Written proofs; Lean Wall.lean (5 theorems) rechecked here: compiles on Lean 4.15.0 with no axioms. Bundle: 47 files in 2 SHA256SUMS, all match.',
+      roles={'O3': 'D'}, missing='"The next decisive experiment is independent identification of the marked central sector with a stable reference." (M-83)',
+      novelty='Uses established fusion-category results (Xu; Turaev-Virelizier, as its README names them); the cone recovery is new in the collection.',
+      change='Wall.lean: reported before, rechecked here.'),
+]
+NODES = [
+ # id, obligation, status, label, rests on (sources), evidence, checked here
+ ('S-lift', 'O3', 'supplied', 'Unit contact lifts are legal acts', 'P1 (M-71)', 'stated hypothesis', ''),
+ ('S-ref', 'O3', 'supplied', 'An anchored two-sector reference with a same-action competitor', 'P1 (M-72)', 'stated hypothesis', ''),
+ ('S-amb', 'O3', 'supplied', 'Independent parent grades in a nondegenerate ambient', 'handoff (M-69)', 'stated condition', 'coherent_contact_check.py (1): without it, M = 6, 9 give central commutators'),
+ ('S-lin', 'O3', 'supplied', 'A complex-linear realization of the contact relations', 'P2 (M-80)', 'stated hypothesis', ''),
+ ('S-c09', 'O3', 'supplied', 'v6 spin lift, compactification, pointed model', 'C09 (M-81)', 'stated premises', ''),
+ ('S-iss', 'O2', 'supplied', 'A trusted issuer: installation, association, revocation', 'R4 (R16-21)', 'stated premises', ''),
+ ('S-chart', 'O2', 'supplied', 'Public chart, stable bank, trustworthy status', 'R8 (R16-68)', 'stated premises', ''),
+ ('S-proc', 'O4', 'supplied', 'Process ingredients: rounds or the repeat list, W, I, P2, produce', 'R5 (R17-04)', 'named ingredients', ''),
+ ('S-prob', 'O4', 'supplied', 'Success probabilities', 'R10 (R18-48, R18-49)', 'stated', ''),
+ ('S-prog', 'O1', 'supplied', 'A progress promise: an explicit law and issuer', 'R3 (R17-28)', 'stated requirement', ''),
+ ('H-disc', 'O3', 'derived', 'UV is a scalar times VU iff the cross matrix is constant', 'handoff (M-69)', 'exact check; peer Lean cross_law', 'coherent_contact_check.py (1); joint_lean_replay.py (cross_law: propext)'),
+ ('P1-cover', 'O3', 'derived', 'Double cover: disjoint lifts anticommute, conjugations commute', 'P1', 'study replay', 'coherent_contact_check.py (2), (3)'),
+ ('P1-blind', 'O3', 'countermodel', 'Conjugation-only probes cannot see the relative sign', 'P1 (M-73)', 'written', ''),
+ ('P1-read', 'O3', 'derived', 'With the supplied reference the sign is read with no probability; F09 defect = P', 'P1', 'written', 'coherent_contact_check.py (6)'),
+ ('P2-kernel', 'O3', 'derived', 'Kernel {+1,-1} iff disjoint or equal shared coefficient', 'P2 (M-78)', 'study replay', 'coherent_contact_check.py (4): all 15,625 charts'),
+ ('P2-graded', 'O3', 'derived', 'Disjoint contacts compose by a graded (Clifford) law', 'P2', 'written, study replay', 'coherent_contact_check.py (5)'),
+ ('P2-dim', 'O3', 'derived', 'A linear realization needs dimension 2^floor(k/2)', 'P2 (M-80)', 'written proof (standard)', ''),
+ ('silent', 'O3', 'countermodel', 'Silent sides (all-zero cross matrix) carry no sign', 'handoff (M-70)', 'stated', 'coherent_contact_check.py (1): M = 0 gives UV = VU'),
+ ('C09-mark', 'O3', 'derived', 'One marked central sector fixes all eight twists', 'C09', 'written; Lean Wall.lean', 'joint_lean_replay.py (Wall: no axioms)'),
+ ('C09-blind', 'O3', 'countermodel', 'A grade-only observer can miss C76 for its whole history', 'C09 (M-82)', 'written; native', ''),
+ ('R9-pair', 'O3', 'countermodel', 'Pairwise compatibility does not give three-way closure', 'R9 (R18-47)', 'written, enumeration', ''),
+ ('R6-sign', 'O3', 'derived', 'A round can keep sign and label while losing history', 'R6 (R17-46)', 'written; Lean reported', ''),
+ ('R3-force', 'O3', 'derived', 'Forced on a record iff fibre attained and answer constant', 'R3 (R17-26)', 'written; Lean Seam reported', ''),
+ ('O1-happen', 'O1', 'countermodel', 'No evidence and no testable rule force a next act', 'framework step 274 (Happen.lean)', 'Lean', 'joint_lean_replay.py (no_evidence_forces_a_next)'),
+ ('R1-adv', 'O1', 'countermodel', 'Selection without priority, but no advance', 'R1 (R18-01)', 'written; search', ''),
+ ('R1-tenth', 'O1', 'countermodel', 'No tenth act in both rank-eight worlds', 'R1 (R18-02, R18-23)', 'Lean with native_decide', ''),
+ ('R2-repl', 'O2', 'countermodel', 'Whole-source replacement defeats every internal test', 'R2 (R18-33)', 'written; native reported', ''),
+ ('R4-subst', 'O2', 'countermodel', 'Value-only queries cannot identify the source under substitution', 'R4 (R16-12)', 'written; native controls reported', ''),
+ ('R11-id', 'O2', 'countermodel', 'Native .obl cannot certify width and endpoint identity', 'R11 (R18-38)', 'written', ''),
+ ('R5-conv', 'O4', 'derived', 'Equal shares on connected, told-apart families (>3 meanings)', 'R5 (R17-01); Settle; EveryRound', 'written; Lean steps and limit', 'joint_lean_replay.py (Settle steps); ratio_potential_check.py'),
+ ('R5-any', 'O4', 'countermodel', 'One act at a time without lower-partner checks: any limit law', 'R5 (R17-05)', 'written', ''),
+ ('R6-hist', 'O4', 'countermodel', 'Unrestricted history is impossible at finite capacity', 'R6 (R17-42)', 'written', ''),
+ ('prices', 'O4', 'derived', 'Prices in supplied models: 2^r+1, 2^n(h+1), b[N+(M-1)d], 13/17/20', 'R4, R11, R7, R8', 'written; Lean parts', ''),
+ ('Q', 'all', 'countermodel', 'Primitive closure (handoff question): not forced by the existing primitives', 'this audit (join)', 'one countermodel per obligation', 'the checks above'),
+ ('Q-join', 'all', 'open', 'Whether the minimal supplies for the four obligations compose', 'this audit', 'open (R9 warns: pairwise is not enough)', ''),
+]
+EDGES = [('S-lift', 'P1-cover'), ('S-amb', 'H-disc'), ('H-disc', 'P1-cover'), ('H-disc', 'silent'), ('P1-cover', 'P2-kernel'), ('P1-cover', 'P2-graded'),
+         ('P2-graded', 'P2-dim'), ('S-lin', 'P2-dim'), ('P1-cover', 'P1-blind'), ('S-ref', 'P1-read'), ('P1-blind', 'P1-read'), ('S-c09', 'C09-mark'),
+         ('S-ref', 'C09-mark'), ('C09-blind', 'C09-mark'), ('S-prog', 'O1-happen'), ('O1-happen', 'Q'), ('R1-adv', 'Q'), ('R1-tenth', 'R1-adv'),
+         ('R2-repl', 'Q'), ('R4-subst', 'Q'), ('S-iss', 'R4-subst'), ('R11-id', 'Q'), ('S-chart', 'prices'), ('S-proc', 'R5-conv'), ('R5-any', 'R5-conv'),
+         ('R5-any', 'Q'), ('P1-blind', 'Q'), ('silent', 'Q'), ('C09-blind', 'Q'), ('R6-hist', 'Q'), ('R6-sign', 'P1-blind'), ('R3-force', 'O1-happen'),
+         ('S-prob', 'prices'), ('R9-pair', 'Q-join'), ('Q', 'Q-join'), ('prices', 'Q-join')]
+ids = {n[0] for n in NODES}; assert all(a in ids and b in ids for a, b in EDGES)
+# ---------------------------------------------------------------- data files
+ROLE = {'D': 'derived', 'C': 'countermodel', 'S': 'supplied', 'P': 'price', '': ''}
+with open(os.path.join(here, 'releases.tsv'), 'w', encoding='utf8') as f:
+    f.write('id\thandoff label\tlane\tcommit\theadline\tquote\trecord\tpremises\tevidence\tO1\tO2\tO3\tO4\tmissing\tnovelty\tstatus change\n')
+    for r in RELEASES:
+        f.write('\t'.join([r['id'], r['label'], r['lane'], r['commit'], r['headline'], r['quote'][0], r['quote'][1], r['premises'], r['evidence']] +
+                [ROLE[r['roles'].get(o, '')] for o in OBL] + [r['missing'], r['novelty'], r['change']]).replace('\n', ' ') + '\n')
+md = ['# The releases, one by one', '', 'Built by `build_dag.py` from its RELEASES list (the same list gives `releases.tsv`, the plates and the interactive view). '
+      'Each quote is exact and names its record: R.. records are the night round\'s readers (`../backfill-20261231/readers/`), M-65 to M-83 are quotes taken by script '
+      'from the handoff, the two proofs and Correspondences 09 (`../backfill-20261231/readers/M.jsonl`). "Not rerun" means I read the claim and did not run its check. '
+      'Obligations: O1 progress, O2 source identity and attachment, O3 signed reference and control, O4 time and measure.', '']
+for r in RELEASES:
+    md += ['## %s · %s' % (r['id'], r['label']), '', '- **Lane and commit:** %s, `%s`.' % (r['lane'], r['commit']),
+           '- **Result:** %s "%s" (%s)' % (r['headline'], r['quote'][0], r['quote'][1]), '- **Premises:** %s' % r['premises'], '- **Evidence:** %s' % r['evidence'],
+           '- **Obligations:** %s.' % ('; '.join('%s %s' % (o, ROLE[r['roles'][o]]) for o in OBL if r['roles'].get(o)) or 'none of the four'),
+           '- **Missing:** %s' % r['missing'], '- **Novelty:** %s' % r['novelty'], '- **Status change:** %s' % r['change'], '']
+open(os.path.join(here, 'RELEASES.md'), 'w', encoding='utf8').write('\n'.join(md))
+data = {'title': 'Joint primitive-closure audit: dependency DAG (deep pass, 2027-01-01)', 'obligations': OBL, 'releases': RELEASES,
+        'nodes': [dict(id=i, obligation=o, status=s, label=l, sources=src, evidence=ev, checked_here=v) for i, o, s, l, src, ev, v in NODES],
+        'edges': [dict(source=a, target=b) for a, b in EDGES]}
+json.dump(data, open(os.path.join(here, 'dag.json'), 'w', encoding='utf8'), indent=1, ensure_ascii=False)
+# ---------------------------------------------------------------- DAG plate
+COL = {'supplied': '#b8860b', 'derived': '#2e7d32', 'countermodel': '#c62828', 'open': '#1565c0'}
+cols = ['O1', 'O2', 'O3', 'O4']; pos = {}
+for c, o in enumerate(cols):
+    for r, n in enumerate([n for n in NODES if n[1] == o]): pos[n[0]] = (40 + c * 340, 90 + r * 56)
+rows = max(sum(1 for n in NODES if n[1] == o) for o in cols)
+pos['Q'] = (40 + 1.0 * 340, 90 + rows * 56 + 30); pos['Q-join'] = (40 + 2.0 * 340, 90 + rows * 56 + 30)
+W, H = 1420, 90 + rows * 56 + 30 + 44 + 70
+def wrap(s, n):
+    out, line = [], ''
+    for w in s.split():
+        if len(line) + len(w) + 1 > n: out.append(line); line = w
+        else: line = (line + ' ' + w).strip()
+    return out + [line]
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" font-family="sans-serif" font-size="11">' % (W, H),
+       '<defs><marker id="m" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#999"/></marker></defs>',
+       '<rect width="100%%" height="100%%" fill="white"/><text x="20" y="30" font-size="16">%s</text>' % html.escape(data['title'])]
+for c, o in enumerate(cols): svg.append('<text x="%d" y="64" font-size="13" font-weight="bold">%s: %s</text>' % (40 + c * 340, o, html.escape(OBL[o])))
+for a, b in EDGES:
+    (x1, y1), (x2, y2) = pos[a], pos[b]
+    if x1 == x2 and y2 - y1 > 56:
+        svg.append('<path d="M%d,%d C%d,%d %d,%d %d,%d" fill="none" stroke="#999" marker-end="url(#m)"/>' % (x1 + 280, y1 + 20, x1 + 318, y1 + 20, x2 + 318, y2 + 20, x2 + 282, y2 + 20))
+    elif x1 == x2 and y2 < y1:
+        svg.append('<path d="M%d,%d C%d,%d %d,%d %d,%d" fill="none" stroke="#999" marker-end="url(#m)"/>' % (x1, y1 + 20, x1 - 30, y1 + 20, x2 - 30, y2 + 20, x2 - 2, y2 + 20))
+    else:
+        svg.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#bbb" marker-end="url(#m)"/>' % (x1 + 140, y1 + 40, x2 + 140, y2))
+for n in NODES:
+    x, y = pos[n[0]]
+    svg.append('<rect x="%d" y="%d" width="280" height="40" rx="6" fill="white" stroke="%s" stroke-width="2" data-id="%s"/>' % (x, y, COL[n[2]], n[0]))
+    for k, ln in enumerate(wrap('%s: %s' % (n[0], n[3]), 48)[:3]):
+        svg.append('<text x="%d" y="%d" pointer-events="none">%s</text>' % (x + 6, y + 13 + 12 * k, html.escape(ln)))
+for k, (s, c) in enumerate(COL.items()):
+    svg.append('<rect x="%d" y="%d" width="14" height="14" fill="%s"/><text x="%d" y="%d">%s</text>' % (20 + k * 150, H - 30, c, 40 + k * 150, H - 19, s))
+svg.append('</svg>')
+SVG = '\n'.join(svg)
+open(os.path.join(here, 'dag.svg'), 'w', encoding='utf8').write(SVG)
+# ---------------------------------------------------------------- obligations plate
+RC = {'D': '#2e7d32', 'C': '#c62828', 'S': '#b8860b', 'P': '#6a1b9a'}
+ob = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="%d" font-family="sans-serif" font-size="12">' % (120 + 28 * len(RELEASES)),
+      '<rect width="100%" height="100%" fill="white"/><text x="20" y="28" font-size="15">What each release does for each obligation (audit reading; see RELEASES.md)</text>']
+for j, o in enumerate(cols): ob.append('<text x="%d" y="62" font-weight="bold">%s</text><text x="%d" y="76" font-size="10">%s</text>' % (430 + j * 110, o, 430 + j * 110, html.escape(OBL[o][:18])))
+for i, r in enumerate(RELEASES):
+    y = 92 + 28 * i
+    ob.append('<text x="20" y="%d">%s · %s</text>' % (y + 15, r['id'], html.escape((r['lane'])[:52])))
+    for j, o in enumerate(cols):
+        v = r['roles'].get(o, '')
+        ob.append('<rect x="%d" y="%d" width="96" height="22" fill="%s" opacity="%s" stroke="#888"/>' % (430 + j * 110, y, RC.get(v, '#ffffff'), '0.75' if v else '1'))
+        if v: ob.append('<text x="%d" y="%d" fill="white" font-size="11">%s</text>' % (436 + j * 110, y + 15, ROLE[v]))
+yl = 100 + 28 * len(RELEASES)
+for k, (v, c) in enumerate(RC.items()): ob.append('<rect x="%d" y="%d" width="14" height="14" fill="%s"/><text x="%d" y="%d">%s</text>' % (20 + k * 140, yl, c, 40 + k * 140, yl + 11, ROLE[v]))
+ob.append('</svg>')
+open(os.path.join(here, 'obligations.svg'), 'w', encoding='utf8').write('\n'.join(ob))
+# ---------------------------------------------------------------- discriminator plate (from the check's definitions)
+d = ['<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" font-family="sans-serif" font-size="12">',
+     '<rect width="100%" height="100%" fill="white"/><text x="20" y="28" font-size="15">The 16 cross-comparison patterns M (rows x, y; columns z, w)</text>',
+     '<text x="20" y="48">Checked exactly (tools/coherent_contact_check.py (1)): UV = lambda VU iff M is constant. Green: lambda = +1 (silent sides). Red: lambda = -1.</text>',
+     '<text x="20" y="66">Grey: mixed, no scalar relation. Dashed border: inside the four parents alone the commutator is central (M = 0, 6, 9, 15).</text>']
+for m in range(16):
+    M = [[m >> 0 & 1, m >> 1 & 1], [m >> 2 & 1, m >> 3 & 1]]
+    x0, y0 = 30 + (m % 8) * 92, 96 + (m // 8) * 160
+    const = len({M[0][0], M[0][1], M[1][0], M[1][1]}) == 1
+    fill = '#2e7d32' if const and M[0][0] == 0 else ('#c62828' if const else '#bbbbbb')
+    dash = ' stroke-dasharray="5,3" stroke-width="2"' if m in (0, 6, 9, 15) else ''
+    d.append('<rect x="%d" y="%d" width="72" height="72" fill="%s" fill-opacity="0.25" stroke="#333"%s/>' % (x0, y0, fill, dash))
+    for i in range(2):
+        for j in range(2): d.append('<text x="%d" y="%d" font-size="16">%d</text>' % (x0 + 18 + j * 30, y0 + 30 + i * 30, M[i][j]))
+    d.append('<text x="%d" y="%d">M = %d</text><text x="%d" y="%d">%s</text>' % (x0, y0 + 90, m, x0, y0 + 106, 'lambda = +1' if const and M[0][0] == 0 else ('lambda = -1' if const else 'mixed')))
+d.append('</svg>')
+open(os.path.join(here, 'discriminator.svg'), 'w', encoding='utf8').write('\n'.join(d))
+# ---------------------------------------------------------------- interactive page
+page = '''<!DOCTYPE html><html><head><meta charset="utf-8"><title>Joint primitive-closure audit</title>
+<style>body{font-family:sans-serif;margin:20px;max-width:1460px}#g{border:1px solid #ccc;overflow:auto}.k{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px}
+#info{margin:10px 0;padding:10px;border:1px solid #ddd;min-height:90px}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccc;padding:4px 6px;vertical-align:top}
+td.D{background:#c8e6c9}td.C{background:#ffcdd2}td.S{background:#ffe0b2}td.P{background:#e1bee7}tr.sel{outline:2px solid #1565c0}</style></head><body>
+<h2>Joint primitive-closure audit</h2>
+<p>Lane claude/modest-ramanujan-xt1cwm. Handoff commit 20f037ea, proofs 32e210f9, Correspondences 09 b09fba25. Click a node for its sources and checks; click a release row to light up its nodes.
+Filter: <select id="f"><option value="">all</option><option>derived</option><option>supplied</option><option>countermodel</option><option>open</option></select>
+<span class="k" style="background:#2e7d32"></span>derived<span class="k" style="background:#b8860b"></span>supplied<span class="k" style="background:#c62828"></span>countermodel<span class="k" style="background:#1565c0"></span>open</p>
+<div id="g"></div><div id="info">Select a node or a release.</div>
+<table id="t"><tr><th>id</th><th>release</th><th>commit</th><th>O1</th><th>O2</th><th>O3</th><th>O4</th><th>status change</th></tr></table>
+<script>const DATA = __DATA__; const SVG = __SVG__;
+document.getElementById('g').innerHTML = SVG;
+const rects = {}; document.querySelectorAll('#g rect[data-id]').forEach(r => rects[r.dataset.id] = r);
+const byId = {}; DATA.nodes.forEach(n => byId[n.id] = n);
+function showNode(n) { const up = DATA.edges.filter(e => e.target === n.id).map(e => e.source).join(', ') || 'none';
+  const down = DATA.edges.filter(e => e.source === n.id).map(e => e.target).join(', ') || 'none';
+  document.getElementById('info').innerHTML = '<b>' + n.id + '</b> (' + n.obligation + ', ' + n.status + ')<br>' + n.label + '<br><i>Sources:</i> ' + n.sources +
+    '<br><i>Evidence:</i> ' + n.evidence + '<br><i>Checked here:</i> ' + (n.checked_here || 'no') + '<br><i>Rests on:</i> ' + up + '<br><i>Used by:</i> ' + down; }
+Object.entries(rects).forEach(([id, r]) => { r.style.cursor = 'pointer'; r.addEventListener('click', () => showNode(byId[id])); });
+const names = {D: 'derived', C: 'countermodel', S: 'supplied', P: 'price'}; const t = document.getElementById('t');
+DATA.releases.forEach(r => { const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + r.id + '</td><td>' + r.label + '<br><small>' + r.lane + '</small></td><td><code>' + r.commit.slice(0, 9) + '</code></td>' +
+    ['O1', 'O2', 'O3', 'O4'].map(o => '<td class="' + (r.roles[o] || '') + '">' + (names[r.roles[o]] || '') + '</td>').join('') + '<td>' + r.change + '</td>';
+  tr.style.cursor = 'pointer';
+  tr.addEventListener('click', () => { document.querySelectorAll('#t tr').forEach(x => x.classList.remove('sel')); tr.classList.add('sel');
+    Object.values(rects).forEach(x => x.style.opacity = 0.2);
+    DATA.nodes.filter(n => n.sources.split(/[ ;,()]+/).includes(r.id)).forEach(n => rects[n.id] && (rects[n.id].style.opacity = 1));
+    document.getElementById('info').innerHTML = '<b>' + r.id + ' ' + r.label + '</b> (' + r.lane + ', ' + r.commit + ')<br>' + r.headline + '<br><i>Premises:</i> ' + r.premises +
+      '<br><i>Evidence:</i> ' + r.evidence + '<br><i>Missing:</i> ' + r.missing + '<br><i>Novelty:</i> ' + r.novelty; });
+  t.appendChild(tr); });
+document.getElementById('f').addEventListener('change', e => { const v = e.target.value;
+  DATA.nodes.forEach(n => { const r = rects[n.id]; if (r) r.style.opacity = (!v || n.status === v) ? 1 : 0.15; }); });
+</script></body></html>'''
+page = page.replace('__DATA__', json.dumps(data, ensure_ascii=False)).replace('__SVG__', json.dumps(SVG))
+open(os.path.join(here, 'index.html'), 'w', encoding='utf8').write(page)
+print('releases %d, nodes %d, edges %d' % (len(RELEASES), len(NODES), len(EDGES)))

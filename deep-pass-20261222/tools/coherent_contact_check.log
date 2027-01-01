@@ -1,0 +1,17 @@
+(1) the cross-comparison discriminator: U = a x + b y, V = c z + d w, all 16 cross matrices M, all 16 sign choices
+    pattern failures against "UV = lambda VU iff M constant (lambda = +1 all zero, -1 all one); conjugations commute iff M constant": 0 of 256
+    constant patterns: 2 (all zero and all one); mixed patterns with noncommuting conjugation for every sign choice: 14 of 14
+    cross matrices for which the 4-generator form alone is degenerate (rank < 4): 6, 7, 9, 11, 13, 14
+    inside the four-parent algebra alone, the commutator U V U V is central for M = 0, 6, 9, 15; of these it is not a scalar for M = 6, 9
+    (reversed judgment: so without the nondegenerate ambient, "mixed M gives noncommuting conjugations" fails for those M)
+(2) COHERENT-CONTACT-COVER relations, all-anticommuting chart:
+    disjoint edges anticommute; adjacent edges give u_e u_f + u_f u_e = 1 and (u_e u_f)^3 = -1, on 4 and 6 marks: failures 0
+(3) group counts (literal L, signed actions G, grade permutations):
+    K4: 384 / 192 / 24 (the proof: 384 / 192 / 24); two disjoint edges: 8 / 4 / 4 (8 / 4 / 4)
+(4) MIXED-CONTACT-CONCURRENCY kernel criterion on four marks:
+    charts checked: all 15625 (each of six edges absent or one of four coefficient pairs); the criterion agrees on 15625; kernel {+-1} in 15472, trivial in 153
+    literal elements summed over charts: 4132273 (the proof: 4,132,273); signed actions (projected classes) summed: 2066545 (the proof: 2,066,545)
+(5) graded concurrency law for k disjoint pairs:
+    u^x u^y = (-1)^(sum_{i>j} x_i y_j) u^(x+y) for all x, y and random local signs, and rank(J + I) = k or k - 1, k = 2, 3, 4: failures 0
+(6) F09 defect: PTP = 0, D = P: True
+PASS the discriminator (UV proportional to VU, and commuting conjugations, exactly for constant cross matrices), the cover relations and counts, the kernel criterion, the graded law and the F09 example, checked independently

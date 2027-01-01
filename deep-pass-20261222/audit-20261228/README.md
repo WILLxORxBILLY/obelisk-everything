@@ -241,3 +241,32 @@ What N13 confirmed:
 - the Freshness-Hall commit is an ancestor of the joint-acquisition commit that was read;
 - no evening study claims a construction in which the next act starts itself;
 - no personal details or credentials were added; no clock is described as missing; nothing is presented as adopted.
+
+## Audit N14: the night round (Jan 1)
+`N14.jsonl` holds 31 findings: 2 high, 9 medium, 20 low. All are applied in `BACKFILL-20261231.md` (§8, with §3.4, §3.7 and §7), STATE, WRITE-UP, the ledger (S6), CONVERGENCE, OPEN-SWEEP, FAIR-LAW, MEASURE, FROM-OTHERNESS, ENLISTMENT, OBELISK-ON-ITSELF, reader record R15-16, the quote tool, the ratio check's docstring and PASS line, and the rebuild script's header.
+- **`Settle.lean` (high).** It does not prove convergence. It holds the ratio steps in Lean (never grows; three rounds of the map with no start kept), and its folder's README puts the limit on paper. The limit is in Lean in `EveryRound.lean` (Dec 30).
+- **The round process (high).** There the kept start can raise the ratio for a round (by at most 1/3, in 8 of 149 census starts). It never rises only under the share map and in repeat rounds, and it still falls to 1.
+- **Status and history:**
+  - the limit's Lean status was understated: it is `EveryRound.lean`'s `any_beat`, with the passage to the deep pass's processes written in Report 37;
+  - the chronology: the framework lane's two files came before CONVERGENCE.md's Dec 31 work, the first in answer to the deep pass's Dec 26 open line; Report 37 came after it and builds on it;
+  - the miss: `Settle.lean` sat in this clone on two branches, in a folder the backfill had hashed; `EveryRound.lean` was only on the walkthrough branch.
+- **Conditions restored:** equal weight one act at a time needs a supplied order, not only the rounds; D7 against P2 holds in one model; the quarter turn's natural lift; the three prices with their supplied resources; `EveryRound.lean`'s `Made` and `Joined`; "each pair once" read from constructions stays against P1.
+- **Billy's recorded answers:** six more of Dec 29 to 30 and one of Dec 28; two quotations put back in their context.
+- **Carried through:** the convergence item is shown as answered in every live file, and §3.7 and §7 carry §8's corrections.
+- **Added:** the readers' ranked items that §8 had left out; R5-168 as the earlier source of the stopped-world argument.
+- **Counts and wording:** 1,326 versions; Drive files of 22:42 to 22:50 UTC; of the four notes, three byte copies and one earlier version; what the readers read; who drafted the §7 directives is not known.
+- **Tools.**
+  - The quote tool names readers R1 to R19, lists "Fold in new commits" among the requests Billy typed in this conversation (BACKFILL's header now records it), and prints the pdftotext version in its log.
+  - The ratio check's docstring and PASS line say what it computes.
+  - The rebuild script and STATE name pdftotext as a requirement.
+  - A scratch path is out of reader record R15-16.
+- **Applied with changes:**
+  - N14-02 said the ratio was lower at round 12 in every start. In the 8 round-process starts where it rises, it was 1 at the first round with every count positive and ends just above 1, so the text says so.
+  - N14-30 counted 14 PDF-page records; the tool reads 9 (all in R19).
+  - "On paper, not in Lean" (N14-01) is in no record, so §3.4 gives it without quotation marks.
+  - Where a fix's wording would have credited a list or a Lean result beyond its source (the ingredients Report 37 lists; what `any_beat` covers in the ledger; r - 2 as a lower bound), the text keeps to the source.
+
+What N14 confirmed:
+- both tools reproduce their committed logs;
+- the register's counts (89 in the collection, 12 on joint-acquisition-frontier, 56 neither);
+- `EveryRound.lean` has no `sorry`, admit or axiom declaration, and its log lists the standard three axioms.

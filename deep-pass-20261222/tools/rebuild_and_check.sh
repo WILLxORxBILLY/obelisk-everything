@@ -4,6 +4,8 @@
 #   SCRATCH    an empty folder outside the repo (needs about 7 GB for the unzipped archives)
 #   DRIVE_DIR  optional: copies of the Drive files listed in ../DRIVE-SOURCES-FOR-QUOTES.tsv (zips unzipped into the
 #              local folder named there). Without it, quotes from Drive files report "no-such-file".
+# Requires pdftotext (poppler-utils) for the 9 PDF-page records of backfill_quotes_check.py; their layout line numbers
+# were taken with pdftotext 24.02.0, and that check's log prints the version used.
 # Reads the collected files only. Runs ./rejoin.sh (the one collection script allowed) and nothing else from the collection.
 set -u
 S=$(realpath -m "$1"); DRV=${2:-}

@@ -17,8 +17,9 @@ z, a bijection, with B(y, f(y)) = 1. So Q_w / Q_z <= max x_y / x_{f(y)} <= K(x):
     process (the counts of whole_fibre_check.py's run(), equal to D' = Q(D) + Bil(C, D) by basin_check.py (3a); in
     cumulative counts X' = X_0 + Q(X)) and repeat rounds (c' = c + Q(c), equal to enlistment_check.py's repeat_rounds() by
     basin_check.py (4a)). For repeat rounds K never rises once every count is positive; for the round process K never rises
-    from the round where every count is positive, up to the start term X_0, which this check bounds; both end within 1e-6 of
-    1 (the fall over 12 rounds is checked; convergence itself is the proofs' and CONVERGENCE.md's certificates').
+    from the round where every count is positive, up to the start term X_0, which this check bounds; both are lower at
+    round 12 than at their first round with every count positive, or were 1 there (largest K - 1 at round 12: 0.040 for
+    the round process, 0.025 for repeat rounds); convergence itself is the proofs' and CONVERGENCE.md's certificates'.
 Reads only; runs no collected file."""
 import ast, itertools, os, random
 from fractions import Fraction as Fr
@@ -140,4 +141,4 @@ for n in range(2, 7):
 print('    round process: %d starts; K rose beyond the start-term bound in %d; largest rise seen %.3e; K at round 12 below its first value (or already 1): %d; largest K - 1 at round 12: %.3e' % (n_round, bad_round, float(worst_start_term), end_round, max(last_round)))
 print('    repeat rounds (connected start graph): %d starts; K rose in %d; K at round 12 below its first value (or already 1): %d; largest K - 1 at round 12: %.3e' % (n_rep, bad_rep, end_rep, max(last_rep)))
 ok &= n_round == 149 and bad_round == 0 and n_rep == 126 and bad_rep == 0 and end_round == 149 and end_rep == 126
-print(('PASS' if ok else 'FAIL') + ' the pairing lemma holds on every family checked; the comparison ratio never rises under the share map and drops over two steps on every connected, separated family above 3 meanings (hyp4, two separate triangles, is outside that); on the deep pass\'s processes it never rises (repeat rounds) or rises only within the start term (round process), and falls over the run')
+print(('PASS' if ok else 'FAIL') + ' the pairing lemma holds on every family checked; the comparison ratio never rises under the share map and drops over two steps on the eight connected, separated named families above 3 meanings (hyp4, two separate triangles, is outside that); on the deep pass\'s processes it never rises (repeat rounds) or rises only within the start term (round process), and at round 12 it is below its first value or that value was 1')

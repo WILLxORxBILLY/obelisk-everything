@@ -86,5 +86,5 @@ Two parts:
 
 ## Limits
 - (b) covers starts up to 4 items and runs up to 3 acts.
-- (c) and the census cover starts up to 6 items. The contraction argument is the linearization near equal weight, not a proof for every start. (Dec 31: for the 126 census starts and 600 starts with twins, convergence under repeat rounds is now proved, `CONVERGENCE.md` §6; not for every start.)
+- (c) and the census cover starts up to 6 items. The contraction argument is the linearization near equal weight, not a proof for every start. (Dec 31: for the 126 census starts and 600 starts with twins, convergence under repeat rounds is now proved, `CONVERGENCE.md` §6; and since the night of Dec 31 for every start whose reach is connected, told apart by comparison and has more than 3 meanings, `../BACKFILL-20261231.md` §8.)
 - The Palomar results are the study's own, with Lean proofs, which were not rerun here.

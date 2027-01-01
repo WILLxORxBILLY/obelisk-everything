@@ -1,9 +1,9 @@
 # Brief: find where the collection answers one open question
 
 Repo (read only): /home/user/obelisk-everything . Do not change, move or delete anything in it. Do not run any script from the collection.
-Members of zips and tarballs are already unpacked under /tmp/claude-0/s/428013881965/scratchpad/scan/<top>/x/ ; the file
-/tmp/claude-0/s/428013881965/scratchpad/labels-plus.tsv maps each repo label (e.g. `a/b.zip!c/d.md`) to its unpacked disk path (column `disk`).
-Newer Drive notes (Dec 22-23) are in /tmp/claude-0/s/428013881965/scratchpad/drive-new/ (label them `drive:<FILENAME>`).
+Members of zips and tarballs are already unpacked under <session scratch>/scan/<top>/x/ ; the file
+<session scratch>/labels-plus.tsv maps each repo label (e.g. `a/b.zip!c/d.md`) to its unpacked disk path (column `disk`).
+Newer Drive notes (Dec 22-23) are in <session scratch>/drive-new/ (label them `drive:<FILENAME>`).
 Session copies: 7-background/20261222-observatory-context-NOT-AUTHORITATIVE/{Grand150/src,GrandRead/history}, 4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions.
 The overnight work of Dec 21 (Beal, Fork, Atlas, Blueprint, Portfolio) is in the Codex recovery zips under 5-conversations/ (e.g. 01-previous/*-arc.md, sprint folders 05 to 14).
 The existing write-up deep-pass-20261222/WRITE-UP.md says this item is "put in by hand" or "open". Billy says the answer is in the collection. Find it.

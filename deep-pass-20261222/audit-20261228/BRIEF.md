@@ -6,8 +6,8 @@ Sources:
 - The register: 1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/<ID>/text.md (D1..D7, F1..F22).
 - .obl: 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/DICTIONARY.md and README.md in the same folder.
 - The Blueprint: 1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md (collection guidance, NOT the register).
-- Quote ids Q1..Q370: deep-pass-20261222/claims/WRITE-UP.jsonl (file, line, exact quote). Other ids (q5-001, ov-beal-011, ...): deep-pass-20261222/open-questions/q*.jsonl, missing-pass/*.jsonl, prior-tests/*.jsonl. Zip members are unpacked under /tmp/claude-0/s/428013881965/scratchpad/scan/<top>/x/ (map: /tmp/claude-0/s/428013881965/scratchpad/labels-plus.tsv). Drive notes: /tmp/claude-0/s/428013881965/scratchpad/drive-new/.
-- Settled facts from earlier audits: /tmp/claude-0/s/428013881965/scratchpad/audit5/FACTS.md. Read it first. Anything NOT in FACTS.md (in particular everything that versions 90 and 91 added) is under audit, not settled.
+- Quote ids Q1..Q370: deep-pass-20261222/claims/WRITE-UP.jsonl (file, line, exact quote). Other ids (q5-001, ov-beal-011, ...): deep-pass-20261222/open-questions/q*.jsonl, missing-pass/*.jsonl, prior-tests/*.jsonl. Zip members are unpacked under <session scratch>/scan/<top>/x/ (map: <session scratch>/labels-plus.tsv). Drive notes: <session scratch>/drive-new/.
+- Settled facts from earlier audits: <session scratch>/audit5/FACTS.md. Read it first. Anything NOT in FACTS.md (in particular everything that versions 90 and 91 added) is under audit, not settled.
 
 Errors the owner (Billy) has caught again and again in this work (from the record of earlier audits):
 1. Structure that is supplied (a reader, a pairing, a family of candidate rules, a statistic, a weighting, a counting, an order, a model built into a check) written up as if the sources forced it.

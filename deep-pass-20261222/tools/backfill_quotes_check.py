@@ -1,11 +1,14 @@
 """Check the quotes of the Dec 31 backfill fold-in (BACKFILL-20261231.md). Own code, Python 3; reads only.
 
-Part 1. Every record in backfill-20261231/readers/R*.jsonl (readers R1 to R13) and M.jsonl (records the main session
+Part 1. Every record in backfill-20261231/readers/R*.jsonl (readers R1 to R19) and M.jsonl (records the main session
 took by script) has `claim` (an exact quote) and `source`:
   "<ref>:<path>:<line>"  a file on a branch of this repository, read at the commit pinned for that branch in
                          backfill-20261231/PINNED-COMMITS.tsv ("HEAD" for a collected file, which never changes);
   "drive:<title>:<line>" a file of Billy's Drive folder, read from DRIVE_DIR;
-  "<ref>:<file>.pdf:p.<page> (pdftotext -layout line <line>)"  one page of a PDF, read with pdftotext -layout;
+  "<ref>:<file>.pdf:p.<page> (pdftotext -layout line <line>)"  one page of a PDF, read with pdftotext -layout
+                         (poppler-utils; the layout line numbers depend on its version, were taken with
+                         pdftotext 24.02.0, and the log prints the version used; without pdftotext these
+                         records count as unreadable);
   "drive:<zip>/<member>:<line>"  a member of a Drive zip, read from the zip in DRIVE_DIR or, for the six session
                          archives over 10 MB, from the copies read on the MacBook, kept in the sibling folder
                          `transcripts/<zip name>/`.
@@ -22,7 +25,7 @@ printed at the end of the log, for review.
 Part 2. Every quoted string of 12 or more characters in BACKFILL-20261231.md (quotation marks paired in order on each line) must occur in a record cited on the same
 line (R<n>-<k> or M-<k>). A quote found only in records the line does not cite fails. A quote in no record may occur
 in the deep pass's own files, CLAUDE.md or the saved bundle guides or listing, or, on a line that cites no record, in
-the Drive notes; those are listed in the log. Four requests Billy typed in this conversation, and the short reviewed
+the Drive notes; those are listed in the log. Five requests Billy typed in this conversation, and the short reviewed
 exception list below, are listed as such.
 
 Usage: backfill_quotes_check.py [DRIVE_DIR] [IDS_FILE], or with the environment variable BACKFILL_DRIVE_DIR;
@@ -87,6 +90,13 @@ def pdf_page(src, page):
         f = os.path.join(d, 'x.pdf'); open(f, 'wb').write(r.stdout)
         o = subprocess.run(['pdftotext', '-layout', '-f', str(page), '-l', str(page), f, '-'], capture_output=True)
     return o.stdout.decode('utf8', 'replace') if o.returncode == 0 else None
+def pdf_version():
+    """the pdftotext in use, as its -v line reports it (None if pdftotext is missing)"""
+    import shutil
+    if not shutil.which('pdftotext'): return None
+    r = subprocess.run(['pdftotext', '-v'], capture_output=True); out = (r.stderr + r.stdout).decode('utf8', 'replace')
+    m = re.search(r'pdftotext version (\S+)', out)
+    return ('pdftotext %s%s' % (m.group(1), ' (poppler)' if 'oppler' in out else '')) if m else 'pdftotext (no version reported)'
 def split_source(s):
     m = re.match(r'^(.+\.pdf):p\.(\d+) \(pdftotext -layout line (\d+)\)$', s.strip())
     if m:
@@ -113,7 +123,7 @@ def chains(pieces, hay, gap):
         if c: yield c
         i = hay.find(pieces[0], i + 1)
 files = sorted(glob.glob(os.path.join(B, 'readers', 'R*.jsonl'))) + [os.path.join(B, 'readers', 'M.jsonl')]
-counts = {'near': 0, 'elsewhere': 0, 'not found': 0, 'unreadable': 0}; bad = []; omitted = []
+counts = {'near': 0, 'elsewhere': 0, 'not found': 0, 'unreadable': 0}; bad = []; omitted = []; npdf = 0
 claims = {}
 for f in files:
     for line in open(f, encoding='utf8'):
@@ -124,6 +134,7 @@ for f in files:
         claims[d.get('id')] = norm(str(d.get('claim', '')))
         if only is not None and d.get('id') not in only: continue
         src, ln = split_source(str(d.get('source', '')))
+        npdf += src.startswith('pdf|')
         t = text(src)
         if t is None: counts['unreadable'] += 1; bad.append((d.get('id'), 'source not readable or its checksum differs: ' + src)); continue
         q = norm(str(d.get('claim', '')).strip().strip('"').strip("'"))
@@ -149,6 +160,9 @@ print('records: %d; quotes near the cited line: %d; elsewhere in the file: %d; n
 print('Drive and MacBook copies used: %d equal to the backfill manifest or EVENING-DRIVE-FILES.tsv, %d equal to the MacBook manifests, %d not listed in a manifest, %d different'
       % (len(hashes['manifest equal']), len(hashes['MacBook copy equal']), len(hashes['not in the manifest']), len(hashes['different'])))
 for p in sorted(hashes['not in the manifest']): print('    not listed:', os.path.basename(p))
+pv = pdf_version()
+print(('PDF pages read with %s, for %d records (their layout line numbers were taken with pdftotext 24.02.0)' % (pv, npdf)) if pv else
+      'PDF pages: pdftotext not found, so the %d records that cite a PDF page count as unreadable' % npdf)
 for b in bad[:80]: print('   ', b[0], '|', b[1])
 ok1 = counts['not found'] == 0 and counts['unreadable'] == 0 and not hashes['different']
 pool_own = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
@@ -158,7 +172,7 @@ pool_own = [norm(open(x, encoding='utf8', errors='replace').read()) for x in
 pool_drive = [norm(open(x, encoding='utf8', errors='replace').read()) for x in (sorted(glob.glob(os.path.join(drive, '*.md'))) if drive else [])]
 exceptions = {'there are no adopted laws': "Billy's words of Dec 28, kept in STATE.md; a Codex audit quotes them too (R11-15)",
               'selection reads the present state': "STATE.md's own words (the P1 line); a pick-up file quotes them too (R15-06)"}
-typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next'}
+typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next', 'Fold in new commits'}
 n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'in the reviewed exception list': 0, 'in no record; in the deep pass, CLAUDE.md or the saved listings': 0, 'in no record; in a Drive note, on a line citing no record': 0}
 listed = []; bad2 = []
 for no, line in enumerate(open(os.path.join(root, 'BACKFILL-20261231.md'), encoding='utf8'), 1):
