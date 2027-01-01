@@ -1,18 +1,23 @@
 from sparse import *
-def factor(g,split=None):
+def factor(g,split=None,cache=None):
     H,F,Z,rows,blocks=extract(g)
     n=Net(13);base=[1]+list(range(2,15))
     def form(r):return n.parity([base[j] for j in bitlist(r)])
     for i in range(44):base.append(n.op('change',form(rows[2*i]),form(rows[2*i+1])))
     # Prepare local points with the source decoder, retaining its internal sums.
-    A=evalnet(n.result(),8192,[pack(x>>i&1 for x in range(8192)) for i in range(13)])
-    get=space([A[v] for v in base])
-    atoms=[]
-    for w in blocks[:2]:
-        for j in range(32):
-            x=sum(((j>>t)&1)<<bit for t,bit in enumerate(bitlist(w)))
-            p=get(pack(k&w==x for k in range(8192)))
-            atoms.append(sum(1<<i for i in p) if p!=None else None)
+    if cache is not None and cache:
+        assert cache['source'] is g
+        atoms=cache['atoms']
+    else:
+        A=evalnet(n.result(),8192,[pack(x>>i&1 for x in range(8192)) for i in range(13)])
+        get=space([A[v] for v in base])
+        atoms=[]
+        for w in blocks[:2]:
+            for j in range(32):
+                x=sum(((j>>t)&1)<<bit for t,bit in enumerate(bitlist(w)))
+                p=get(pack(k&w==x for k in range(8192)))
+                atoms.append(sum(1<<i for i in p) if p!=None else None)
+        if cache is not None:cache.update(source=g,atoms=atoms)
     def f(x):return parity(atoms[i] for i in bitlist(x))
     # Use overlapping bases to preserve already-available parities.
     def choose(r):
