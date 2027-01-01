@@ -1,6 +1,6 @@
 # 19 · The price of reversal
 
-[Proof](Theorem.md) · [3D atlas](atlas.html) · [STEP](Flow.step) · [Finite results and scope](Controls.md) · [Dependency map](map.svg) · [Source pins](upstream.txt) · [Previous checkpoint](../18/README.md)
+[11-page illustrated report](Notes.pdf) · [Proof](Theorem.md) · [3D atlas](atlas.html) · [STEP](Flow.step) · [Finite results and scope](Controls.md) · [Dependency map](map.svg) · [Source pins](upstream.txt) · [Previous checkpoint](../18/README.md)
 
 **The last independent sign has leading price two.** In the independent normalized binary total-call model, for even dimension,
 
@@ -43,5 +43,7 @@ export LEAN36=$(command -v lean)
 ~~~
 
 [Replay](verify.sh) checks the source links, compiled certificates, exact calculations, negative controls, geometry and interactive outputs. [Native replay](native.py) invokes the pinned Rust build and inherited comparison stand-in. The Lean certificate omits the inherited unused unavailable StandardComplexity import. The conditional scalar proof does not formalize the geometric counting argument. Exact finite execution does not authenticate a source or grant observations.
+
+Rebuild the [illustrated edition](print.py) with `python3 print.py Notes.pdf` using Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu. The report links pin the proof commit. The recorded replay passed the mathematical tests, 165 view checks, four decoder deletions, both exports, the mobile width check, CAD reimport and native certificate comparison.
 
 The sharp second term, exact dimension-twelve maximum and minimum cost of completing the rotation family remain open here.
