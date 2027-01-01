@@ -1,0 +1,116 @@
+# 10 grades with 2 signed representatives, on the original two installations.
+model Return {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+word minusI = word("-IIII")
+word plusI = word("IIII")
+# E opening. Slot 8 uses licensed other on the live product.
+g0 = p0
+g1 = p1
+g2 = p2
+g3 = p3
+g4 = p4
+g5 = p5
+g6 = p6
+g7 = p7
+word w2 = word("IIXJ")
+word w3 = word("IIZJ")
+word w4 = word("XIZJ")
+word w5 = word("IXXJ")
+word w6 = word("IZZJ")
+word w7 = word("ZIXJ")
+word w8 = word("ZXIJ")
+word w9 = word("XZJX")
+unit = compare(p0,p1)
+g8 = produce(g0,g1)
+word w10 = enact(w2,w3)
+g9 = other(g8,g6)
+word w11 = enact(w10,w8)
+g10 = turn(g9,g5)
+word w12 = enact(w7,w11)
+g11 = turn(g0,g1)
+word w13 = enact(w3,w2)
+g12 = turn(g10,g11)
+word w14 = enact(w13,w12)
+g13 = turn(g12,g2)
+word w15 = enact(w4,w14)
+g14 = turn(g13,g6)
+word w16 = enact(w8,w15)
+# U opening. Slot 8 uses licensed other on the live product.
+g3166 = other(other(p1,p2),p3)
+g3167 = other(other(p0,p2),p3)
+g3168 = other(other(p0,p1),p3)
+g3169 = other(other(p0,p1),p2)
+g3170 = p4
+g3171 = p5
+g3172 = p6
+g3173 = p7
+word w7148 = word("XXXJ")
+word w7149 = word("XXZJ")
+word w7150 = word("IXZJ")
+word w7151 = word("XIXJ")
+word w7152 = word("IZZJ")
+word w7153 = word("ZIXJ")
+word w7154 = word("ZXIJ")
+word w7155 = word("XZJX")
+g3174 = produce(g3166,g3167)
+word w7156 = enact(w7148,w7149)
+g3175 = other(g3174,g3172)
+word w7157 = enact(w7156,w7154)
+g3176 = turn(g3175,g3171)
+word w7158 = enact(w7153,w7157)
+g3177 = turn(g3176,g3169)
+word w7159 = enact(w7151,w7158)
+g3178 = turn(g3177,g3172)
+word w7160 = enact(w7154,w7159)
+g3179 = turn(g3166,g3167)
+word w7161 = enact(w7149,w7148)
+g3180 = turn(g3176,g3179)
+word w7162 = enact(w7161,w7158)
+
+read fixed = [0,0,0,0,0,0,0,0,0,0]
+uniformr0 = enact(enact(enact(enact(w9,w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w16),w14),w11),w16),w14),w12),w12),w11),w16)),"sign")
+uniformr1 = enact(enact(enact(enact(enact(w9,w16),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w16),w16),w11),w14),w14),w12),w16),w11),w12),w16)),"sign")
+uniformr2 = enact(enact(enact(enact(enact(w9,w11),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w12),w14),w16),w12),w14)),"sign")
+uniformr3 = enact(enact(enact(enact(enact(enact(w9,w16),w14),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w16),w14),w14),w16),w11),w14),w16),w11),w14)),"sign")
+uniformr4 = enact(enact(enact(enact(enact(enact(w9,w16),w12),w11),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w16),w12),w11),w16),w12),w11),w16),w12),w11)),"sign")
+uniformr5 = enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w11),w14),w12),w11),w14),w12),w16),w16)),"sign")
+uniformr6 = enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),w11),w12),w16),w11),w12),w16)),"sign")
+uniformr7 = enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w16),w14),w11),w16),w14),w11),w12),w12),w16)),"sign")
+uniformr8 = enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w16),w16),w14),w12),w11),w14),w12),w11),w16)),"sign")
+uniformr9 = enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),w11),w12),w14),w11),w12),w14)),"sign")
+read uniform = [uniformr0,uniformr1,uniformr2,uniformr3,uniformr4,uniformr5,uniformr6,uniformr7,uniformr8,uniformr9]
+shorterr0 = enact(enact(enact(enact(w9,w16),"inv"),enact(enact(enact(enact(enact(enact(enact(w9,w16),w14),w11),w16),w14),w11),w16)),"sign")
+shorterr1 = enact(enact(enact(enact(enact(w9,w16),w16),"inv"),enact(enact(enact(enact(enact(enact(w9,w16),w16),w16),w16),w16),w16)),"sign")
+shorterr2 = enact(enact(enact(enact(enact(w9,w11),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w11),w14),w16),w11),w14)),"sign")
+shorterr3 = enact(enact(enact(enact(enact(enact(w9,w16),w14),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w16),w14),w14),w16),w11),w14),w16),w11),w14)),"sign")
+shorterr4 = enact(enact(enact(enact(enact(enact(w9,w16),w12),w11),"inv"),enact(enact(enact(enact(enact(enact(enact(w9,w16),w12),w11),w16),w16),w11),w11)),"sign")
+shorterr5 = enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w16),w16),w16),w16)),"sign")
+shorterr6 = enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),w16),w16)),"sign")
+shorterr7 = enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w14),w16),w16),w14),w11),w16),w14),w11),w16)),"sign")
+shorterr8 = enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w16),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w16),w16),w11),w11),w16)),"sign")
+shorterr9 = enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),"inv"),enact(enact(enact(enact(enact(enact(enact(enact(enact(w9,w11),w12),w16),w14),w14),w16),w16),w14),w14)),"sign")
+read shorter = [shorterr0,shorterr1,shorterr2,shorterr3,shorterr4,shorterr5,shorterr6,shorterr7,shorterr8,shorterr9]
+prove force(fixed,0,uniform,1)
+refute derive([fixed],shorter)
+refute force(fixed,0,shorter,1)
+# Guards [1, 12, 14, 17, 54, 86, 114]   signed masks [1, 2, 32, 36, 48, 67, 207]
+word a0 = word("XIII")
+word a1 = word("IXII")
+word a2 = word("IZII")
+word a3 = word("IZXI")
+word a4 = word("ZZII")
+word a5 = word("XXZI")
+word a6 = word("XXJJ")
+trace0 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a0),a4),a1),a2),a3),a1),a4),a5),a2),a1),a3),a0),a4),a6),a2),a3),a4),a2),a6),a1),a2),a5),a0),a4),a1),a2),a3),a1),a4),a0),"sign")
+trace1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a2),a1),a1),a2),a2),a3),a5),a3),a1),a4),a2),a1),a3),a6),a2),a0),a4),a2),a6),a4),a3),a1),a2),a5),a0),a4),a1),a2),"sign")
+trace2 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a1),a1),a3),a2),a1),a1),a1),a5),a2),a4),a0),a1),a4),a6),a2),a1),a1),a2),a5),a4),a1),a2),a6),a0),a4),a1),a2),a3),a1),a1),"sign")
+trace3 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a0),a0),a4),a1),a2),a3),a1),a4),a6),a2),a1),a3),a5),a2),a1),a0),a1),a2),a6),a0),a3),a1),a2),a5),a4),a1),a3),a2),a1),a4),"sign")
+trace4 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a1),a1),a1),a1),a2),a4),a1),a1),a4),a4),a6),a1),a3),a5),a5),a0),a4),a1),a6),a1),a4),a0),a3),a1),a2),a4),"sign")
+trace5 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a1),a1),a1),a1),a2),a4),a1),a5),a2),a3),a0),a1),a1),a3),a4),a2),a6),a4),a1),a2),a0),a4),a1),a5),a1),a4),a6),a4),"sign")
+trace6 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(plusI,a1),a2),a3),a1),a4),a0),a0),a4),a1),a3),a2),a6),a1),a2),a5),a4),a1),a2),a0),a4),a3),a2),a5),a4),a0),a3),a1),a2),a6),a4),"sign")
+read tracePanel = [trace0,trace1,trace2,trace3,trace4,trace5,trace6]
+read expected = [0,0,1,1,0,1,0]
+prove force([0,0,0,0,0,0,0],0,other(tracePanel,expected),0)
+refute derive([[0,0,0,0,0,0,0]],tracePanel)
