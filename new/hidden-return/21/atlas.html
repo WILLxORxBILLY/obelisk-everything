@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The order witness · Obelisk 21</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#112d40;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--ink:#112d40;--sea:#006f69;--foam:#dcece6;--amb:#b24d0a;--edge:#ced7d3;--wash:#e7ebe7;--red:#aa3c26;--steel:#506974;--code:ui-monospace,"DejaVu Sans Mono",monospace}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);min-width:0}button,select{padding:8px 13px;border-radius:6px;background:white;border:1px solid #b5c4c2;font-size:14px;font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce6d2b;outline-offset:2px}button.on{background:var(--ink);border-color:var(--ink);color:white}
+main{max-width:1530px;margin:auto;padding:18px clamp(12px,3.5vw,57px)}
+header,nav,.row,.tools,.between,.rail,.spread,footer,.legend,.dims{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.between,footer,.spread{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid #bdcbc7}
+.k,header,th,.meta,.label,output,.flag{font:600 11.5px/1.42 var(--code);text-transform:uppercase;letter-spacing:1.2px;color:var(--sea)}header button{font:600 13px/1.45 system-ui,sans-serif}
+.emblem{display:inline-grid;background:var(--ink);color:#fff;place-items:center;width:30px;height:30px;letter-spacing:0;font-size:15px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}h1{font-size:clamp(40px,4.9vw,73px);margin:18px 0 8px}h2{font-size:clamp(24px,2.5vw,38px);margin:6px 0 14px}p{color:var(--steel)}.sub{font-size:17px;max-width:760px}.spread{padding-bottom:15px}
+nav{gap:0;border-bottom:1px solid var(--edge);margin-bottom:17px}nav button{border:0;background:none;padding:11px 16px;border-radius:0;border-bottom:3px solid transparent;color:var(--steel)}nav button.on{background:none;color:var(--ink);border-color:var(--sea)}
+#stock,.split,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin-bottom:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}article,.dark{padding:clamp(15px,1.5vw,26px);border:1px solid #d7ddd7;border-radius:14px;background:#fffefa;min-width:0}article p{margin-top:10px}.dark{position:relative;overflow:hidden;display:flex;flex-direction:column;border:0;background:#0f2333;color:white;isolation:isolate;min-height:490px;background-image:linear-gradient(90deg,#9bd6ea09 1px,transparent 1px),linear-gradient(#9bd6ea09 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#203e50,#0b1f2f);background-size:36px 36px,36px 36px,100% 100%}
+.dark .k,.dark .meta{color:#92d6ce}.dark .meta{color:#adbfcc;font-size:11px;letter-spacing:.5px}.dark button{background:#132d40;border-color:#426073;color:#daeaed;font-size:13px;padding:6px 10px}.dark button.on,.dark button:hover{background:#c2ede6;border-color:#c2ede6;color:#062d3a}.dark input{accent-color:#e58c42}.dark h2{margin:3px 0 5px;font-size:28px}.dark p{color:#b5cbd7;font-size:13px}.dark label{font:600 12px var(--code);color:#cde7ea}
+#scene{flex:1;position:relative;min-height:350px;touch-action:none;cursor:grab;user-select:none}canvas,#tags,#drawing{position:absolute;inset:0;width:100%;height:100%}#tags{pointer-events:none}#tags button{pointer-events:auto;position:absolute;border-color:#77929a80;transform:translate(-50%,-50%);font:600 12px var(--code);padding:3px 6px;background:#112539d9;color:#e9f3f9}
+#tags .orange{background:#ffac61;color:#17242e}#tags .jade{background:#57dfc7;color:#142a34}.legend{gap:12px;color:var(--steel);font-size:13px;margin-top:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sea)}.dark .legend{color:#d3e5e9}
+.tools{margin:0 0 14px;background:#e2eae6;padding:13px;border-radius:10px;gap:10px}label{display:grid;gap:5px;font-weight:600;color:var(--steel);font-size:12px}.tools label{flex:1 1 97px}.tools label.wide{flex-basis:185px}.tools select{width:100%;min-height:38px}select{color:var(--ink);text-overflow:ellipsis}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:420px;width:100%;margin:10px auto 6px;font:13px var(--code)}.matrix>*{display:grid;place-items:center;font-weight:600;min-width:0;min-height:24px}.matrix button{padding:0;border:1px solid transparent;border-radius:3px;font:500 16px var(--code);min-height:clamp(22px,2.16vw,33px)}.matrix .neg{color:#fff;background:#156c70}.matrix .plus{color:#385c69;background:#dfe9eb}.matrix .pick{background:#f2a153;color:#132b3e;outline:2px solid var(--ink);outline-offset:0}.matrix .sel{background:#ffddb9;color:#692e04}.matrix .diag{background:#fbfbf7;color:#6e858c}
+.call{margin:14px 0 2px;border-left:3px solid var(--sea);padding:10px 14px;background:#e8f2ee;color:#174a49;line-height:1.46;font-size:14px}.warn{background:#fbebde;color:#863718;border-color:#c95e1d}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:12px}.numbers div{padding:5px 0 5px 14px;border-left:2px solid var(--sea);min-width:0}.numbers b{display:block;font:400 clamp(25px,2.65vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em}.numbers span{color:var(--steel);display:block;margin-top:6px;font-size:13px}
+.rail{margin:14px 0;gap:9px}.rail input{flex:1;min-width:50px}.rail button{min-width:43px}.rail button:first-child{min-width:74px}.rail output{color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.4px}tr.focus{background:#d7ebe6;font-weight:650}.stripe{margin:10px 0;display:grid;gap:8px;grid-template-columns:115px 1fr 65px;align-items:center}.stripe span{background:#e6ece8;border-radius:3px}.stripe i{height:15px;background:#146865;display:block;border-radius:3px}.stripe b{text-align:right;font:600 14px var(--code)}
+#details svg,article svg{width:100%;display:block;height:auto}#stock[hidden],#page[hidden],#legacy[hidden],.rail[hidden]{display:none}#legacy{width:100%;height:92vh;border:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips button{min-width:38px}.chips .bad{background:#ad4421;color:white}
+.dims span{color:#cfdee2;font:13px var(--code)}.scroll{overflow-x:auto}.scroll svg{min-width:590px}.grid512{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:14px 0}.grid512 button{aspect-ratio:1;padding:0;border:0;border-radius:1px}.grid512 .selected{outline:3px solid #d86822;outline-offset:1px;z-index:1}
+footer{font-size:13px;color:var(--steel);border-top:1px solid #cad6d1;padding:17px 0;margin-top:20px}footer span{max-width:850px}small{font-size:12px;color:var(--steel)}.brand{display:flex;align-items:center;gap:9px}kbd{background:white;border:1px solid #c6d1cd;border-radius:4px;padding:2px 6px}
+@media(max-width:940px){#stock,.split,.pair{grid-template-columns:1fr}.dark{min-height:480px}.matrix{max-width:500px}.matrix button{min-height:30px}nav button{padding:10px}.numbers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:530px){header{font-size:10px;letter-spacing:.7px}header button{font-size:12px;padding:6px 8px}nav{gap:4px}nav button{font-size:13px;padding:8px 9px}.dark{min-height:460px;padding:12px}#scene{min-height:314px}#tags button{font-size:10px;padding:2px 4px}.matrix{font-size:11px}.matrix button{min-height:24px}.rail{gap:5px}.rail button{min-width:31px;padding:7px}.rail button:first-child{min-width:52px}.rail output{font-size:11px;letter-spacing:0}.dark h2{font-size:23px}td,th{font-size:12px;padding:7px 3px}.tools{padding:8px}.sub{font-size:15px}.numbers span{font-size:12px}footer{gap:16px}.row button{font-size:12px}.stripe{grid-template-columns:95px 1fr 56px;font-size:13px}}
+</style>
+<main>
+<header><div class=brand><span class=emblem>21</span> OBELISK　/　HIDDEN RETURN</div><div class=row><button onclick="download('data')">Exact data ↓</button><button onclick="download('step')">STEP ↓</button></div></header>
+<div class=spread><div><h1>The order witness</h1><p class=sub>One service returns to grade 7 in either order. Follow the extra register that tells the two runs apart, then try to fool it.</p></div></div>
+<nav id=tabs></nav>
+<div id=stock>
+<div class=dark><div class=between><div><div class=k>01　/　Stock geometry</div><h2 id=pairtitle></h2></div><div class=row><button onclick="home()">Home</button><button id=spin onclick="orbit()">Orbit</button><button id=xray onclick="filterRods()">Isolate</button></div></div>
+<div id=scene tabindex=0 aria-label="Rotatable projection of the ten banks. Drag to orbit or use arrow keys. The matrix provides keyboard access to all pairs."><div id=drawing></div><div id=tags></div></div>
+<div class=between><div class=row><button id=names onclick="labels()">Labels</button><label>Zoom<input id=zoom type=range min=65 max=155 value=100 oninput="paint()"></label></div><span class=meta id=renderinfo></span></div>
+<p>Drag to rotate. Pick two hubs or a matrix cell. A rod marks a negative exchange with aligned lines. Dimensions belong to the CAD drawing.</p></div>
+<article><div class=k>02　/　Ordered pairs</div><h2>Where does order matter?</h2><div id=mat class=matrix></div><div class=legend><span><i></i>30 opposite</span><span><i style="background:#dfe9eb"></i>15 equal</span><span><i style="background:#f2a153"></i>Selected</span></div><div id=matnote></div></article>
+</div>
+<div id=page>
+<div id=tools></div>
+<div id=rail class=rail><button id=play onclick="toggle()">Play</button><button onclick="jump(-1)" aria-label="Previous step">←</button><input id=time type=range min=0 max=44 value=22 oninput="pause();draw()" aria-label="Playback position"><button onclick="jump(1)" aria-label="Next step">→</button><output id=age></output></div>
+<div id=details></div>
+</div>
+<iframe id=legacy title="Report 20 archive" hidden></iframe>
+<footer><span>These are calculations on issued words. A display frame supplies no physical event, phase reference or time law. The geometric projection preserves incidence. It supplies no physical metric.</span><div class=row><button onclick="download('frame')">CAD coordinates ↓</button><button onclick="download('svg')">Current figure ↓</button></div></footer>
+</main>
+<script>/*THREE*/</script><script>
+const D=/*DATA*/,F=D.frame,M=D.labels,B=D.cross,$=i=>document.getElementById(i),range=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toLocaleString('en-US')
+const I='#122f42',G='#006e69',O='#b54a10',L='#69818a',P='#69548d',pale='#ddeae8'
+const tabs=['Stock in 3D','Live replay','Signed paths','Readout faults','512 starts','Report 20']
+let tab=0,s={i:0,j:1,twist:0,rank:0,route:0,split:2,fault:-1,phase:1,mark:0},timer=null
+const msg=(t,b=false)=>'<div class="call '+(b?'warn':'')+'">'+t+'</div>',block=(k,t,h)=>'<article><div class=k>'+k+'</div><h2>'+t+'</h2>'+h+'</article>',pair=(a,b)=>'<div class=pair>'+a+b+'</div>'
+const stat=rows=>'<div class=numbers>'+rows.map(([x,y])=>'<div><b>'+x+'</b><span>'+y+'</span></div>').join('')+'</div>'
+const table=(h,a,r=-1)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+a.map((z,i)=>'<tr class="'+(i===r?'focus':'')+'">'+z.map(u=>'<td>'+u+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const bars=(a,m=Math.max(...a.map(v=>v[1])))=>a.map(([t,n],i)=>'<div class=stripe>'+t+'<span><i style="width:'+100*n/m+'%;background:'+(i===a.length-1?O:G)+'"></i></span><b>'+fmt(n)+'</b></div>').join('')
+const text=(x,y,t,c=I,n=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>'
+const line=(x,y,a,b,c=G,w=2,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+c+'"/>'
+const svg=(w,h,t)=>'<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+w+' '+h+'" role="img">'+t+'</svg>'
+function download(k){
+ let blob,name='Order-21-'+k
+ if(k==='step')blob=new Blob([atob('/*STEP*/')]),name+='.step'
+ else if(k==='svg'){const v=$('details').querySelector('svg');if(!v||tab===5)return download('data');blob=new Blob([v.outerHTML],{type:'image/svg+xml'});name+='.svg'}
+ else{blob=new Blob([JSON.stringify(k==='frame'?F:D)],{type:'application/json'});name+='.json'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const mesh=/*MESH*/,scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-100,100,100,-100,.1,1500),H=$('scene')
+let yaw,pitch,drag,auto=false,iso=false,renderer,ctx
+camera.up.set(0,0,1)
+try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});$('drawing').append(renderer.domElement)}
+catch(e){const el=document.createElement('canvas');$('drawing').append(el);ctx=el.getContext('2d')}
+$('renderinfo').textContent=renderer?'STEP mesh  /  orthographic':'Axial fallback  /  orthographic'
+scene.add(new THREE.HemisphereLight(0xe2faff,0x345371,1.55))
+for(const [x,y,z,pow,col] of [[4,-3,6,2.4,0xfff2e2],[-3,4,2,3,0xa5d7ff],[1,3,-3,.9,0xffffff]]){
+ const l=new THREE.DirectionalLight(col,pow);l.position.set(x,y,z);scene.add(l)
+}
+const objects=mesh.map(([name,v,t],i)=>{
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v.flat(),3));g.setIndex(t.flat());g.computeVertexNormals()
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:.31,metalness:.19,side:THREE.DoubleSide}));scene.add(m);return m
+})
+$('tags').innerHTML=M.map((v,i)=>'<button onclick="choose(s.j,'+i+')">'+v+'</button>').join('')
+function paint(){
+ if(tab!==0)return
+ const w=H.clientWidth,h=H.clientHeight,unit=Math.min(w,h)*$('zoom').value/22800,scale=Math.min(2,devicePixelRatio||1)
+ if(!w)return
+ Object.assign(camera,{left:-w/2/unit,right:w/2/unit,bottom:-h/2/unit,top:h/2/unit})
+ camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(450)
+ camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+ const pts=F.centers.map(v=>{let q=new THREE.Vector3(...v).project(camera);return [(1+q.x)*w/2,(1-q.y)*h/2,q.z]})
+ let taken=[]
+ for(const i of [...new Set([s.i,s.j,...range(10)])]){
+  let [x,y]=pts[i],b=$('tags').children[i];b.className=i===s.i?'orange':i===s.j?'jade':''
+  b.hidden=x<0||y<0||x>w||y>h
+  x=Math.max(19,Math.min(w-19,x));y=Math.max(13,Math.min(h-13,y))
+  for(let r=0;r<12&&taken.some(([u,v])=>Math.abs(u-x)<38&&Math.abs(v-y)<24);r++)y+=y>h-32?-48:24
+  taken.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'
+ }
+ let rows=objects.map((m,i)=>{
+  const [a,b]=i<10?[i,i]:F.rods[i-10],sel=j=>j===s.i||j===s.j,both=sel(a)&&sel(b)
+  const color=i<10?(i===s.i?'#ff942f':i===s.j?'#22c4ae':'#b5ceda'):both?'#ffab41':sel(a)||sel(b)?'#709fae':'#597383'
+  m.material.color.set(color);m.visible=!iso||both||i<10
+  return {a,b,color,z:pts[a][2]+pts[b][2],on:m.visible}
+ })
+ if(renderer){
+  if(renderer.domElement.width!==Math.floor(w*scale)||renderer.domElement.height!==Math.floor(h*scale)){renderer.setPixelRatio(scale);renderer.setSize(w,h)}
+  renderer.render(scene,camera)
+ }else{
+  const c=ctx;c.canvas.width=w*scale;c.canvas.height=h*scale;c.scale(scale,scale)
+  for(let {a,b,color,on} of rows.sort((x,y)=>y.z-x.z))if(on){
+   let [x,y]=pts[a],[u,v]=pts[b];c.beginPath()
+   if(a===b){const r=11*unit,g=c.createRadialGradient(x-r*.4,y-r*.4,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.45,color);g.addColorStop(1,'#233744');c.fillStyle=g;c.arc(x,y,r,0,2*Math.PI);c.fill()}
+   else{c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=2.2*unit;c.stroke()}
+  }
+ }
+}
+function home(){yaw=.29;pitch=.245;$('zoom').value=100;paint()}
+function labels(){$('tags').hidden=!$('tags').hidden;$('names').classList.toggle('on',!$('tags').hidden)}
+function filterRods(){iso=!iso;$('xray').classList.toggle('on',iso);paint()}
+function spin(){if(!auto)return;yaw+=.007;paint();requestAnimationFrame(spin)}
+function orbit(){auto=!auto;$('spin').classList.toggle('on',auto);if(auto)spin()}
+function move(dx,dy){yaw+=dx;pitch=Math.max(-1.54,Math.min(1.54,pitch+dy));paint()}
+H.onpointerdown=e=>{if(e.target.closest('button'))return;if(auto)orbit();H.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+H.onpointermove=e=>{if(drag){move((drag[0]-e.clientX)*.009,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY]}}
+H.onlostpointercapture=()=>drag=null
+H.onkeydown=e=>{let k=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(k>=0){e.preventDefault();move([-.15,.15,0,0][k],[0,0,.15,-.15][k])}}
+function choose(i,j){s.i=i;s.j=j;if(i===j)s.twist=0;draw()}
+const symbol=x=>x?'−':'+',factor=x=>symbol(x)+'1'
+function stock(){
+ let {i,j,twist}=s,b=B[i][j],x=M[i],y=M[j],v=x^y
+ $('pairtitle').textContent=x+' → '+y+'　/　'+factor(b^twist)
+ $('mat').innerHTML='<span>↱</span>'+M.map((u,h)=>'<span class="'+(h===j?'sel':'')+'">'+u+'</span>').join('')+B.map((r,a)=>'<span class="'+(a===i?'sel':'')+'">'+M[a]+'</span>'+r.map((d,c)=>'<button class="'+(a===i&&c===j?'pick':a===c?'diag':d?'neg':'plus')+'" title="'+M[a]+' then '+M[c]+' • aligned '+factor(d)+'" onclick="choose('+a+','+c+')">'+(a===c?'·':symbol(d))+'</button>').join('')).join('')
+ $('matnote').innerHTML=msg('Aligned exchange <b>'+factor(b)+'</b>. '+x+' and '+y+' share '+D.incidence[i].filter(a=>D.incidence[j].includes(a)).length+' of five indices. The matrix always shows matched lines.')+'<div class=chips><button onclick="s.twist^=1;draw()" '+(i===j?'disabled':'')+' class="'+(twist?'on':'')+'">Reverse second line</button><button onclick="choose(0,1);s.twist=0;s.split=2;show(1)">Replay 63 / 94 →</button></div>'
+ const bank=z=>[36^z,100^z],z=bank(x),w=bank(y)
+ let h=text(85,26,'Bank '+x,G,17)+text(365,26,'Bank '+y,O,17)
+ for(let a of [0,1])for(let c of [0,1]){
+  let u=55+115*a,t=55+115*c,k=b^a^c
+  h+=line(117,u,333,t,k?O:G,k?4:2,k?'':'stroke-dasharray="6 4"')+dot(160,u+(t-u)*.2,13,'white')+text(160,u+(t-u)*.2+5,k,k?O:G)
+ }
+ for(let [a,t] of [[85,z],[365,w]])for(let c of [0,1])h+=box(a-32,39+c*115,64,32,I)+text(a,61+c*115,t[c],'white',17)
+ const f=a=>D.incidence[a].map(k=>D.axes[k]).join(' ⊕ ')
+ $('details').innerHTML=pair(block('03　/　Cross hits','The four parent tests',svg(450,205,h)+'<p>Solid lines hit. Dashed lines miss. Both parent products have grade 64. The relative sign of those products is an additional requirement.</p>'),block('04　/　Signed comparison',factor(b^twist)+' exchange factor',table(['Shift','Axis sum','Product'],[[x,f(i),'C'],[y,f(j),symbol(twist)+'C']])+msg('Order exponent = '+b+' ⊕ '+twist+'. '+(twist?'Line reversal also changes the service. The paired register alone records the aligned coefficient.':'For aligned products, the two-term formal product reduces to the ordered right parents.'),twist)+'<p>The ten hubs project the vertices of Δ(2,5). Two incidence pairs sharing one axis are joined. This construction preserves edges, without assigning physical lengths to comparisons.</p>'))
+ paint()
+}
+const parity=v=>v?1^parity(v&(v-1)):0,hit=(x,y)=>parity((D.tri[x]&y)^(D.tri[y]&x)),prod=([x,a],[y,b])=>[x^y,a^b^parity(D.tri[x]&y)],inv=([v,a])=>[v,a^D.Q[v]],signed=([x,a])=>symbol(a)+x
+function replay(){
+ const k=s.rank?'U':'E',bank=D.runs[k],r=D.setup[k],V=bank[63].snaps[0].slice(),order=r.order.concat(range(8).filter(i=>!r.order.includes(i)),8)
+ const roles=['P','U','V','X','R','T','J','K','Y'],name=i=>roles[order.indexOf(i)],seq=[],states=[V.slice()],notes=[],commands=[]
+ for(let j of [0,1]){
+  const f=M[s.route^(s.split===1)^j],g=M[s.route^j],n=f===63?3:7,m=g===63?3:7
+  let resident=s.split===2,rot=resident&&g===94?3:0,d=resident?3:n
+  commands.push([f,g,seq.length+rot+d,seq.length+2*rot+d+6,rot])
+  if(resident)seq.push(...D.resident[k][g].slice(0,9+2*rot))
+  else seq.push(...bank[f].path.slice(0,n),...bank[g].path.slice(m,m+6))
+ }
+ for(let [a,b,d] of seq.concat(seq.slice().reverse().map(([a,b,d])=>[a,b,d^1]))){
+  let u=d?inv(V[a]):V[a],x=V[b],h=hit(u[0],x[0])
+  if(h)V[b]=prod(x,u)
+  notes.push({a,b,d,u,x,h,y:V[b]});states.push(V.slice())
+ }
+ return {states,notes,commands,order,name}
+}
+function trace(t){
+ const {states,notes,commands,order,name}=replay(),N=notes.length/2,curr=states[t],v=notes[t-1],j=t>N?2*N-t:t
+ let g=''
+ for(let a of [0,1]){
+  let [f,l,n,m,r]=commands[a],q=a?commands[0][3]:0
+  for(let [x,y,tag,c] of [[q,n,'Service '+f,I],[n,m,'Witness '+l,G]]){
+   g+=box(62+x*35,0,(y-x)*35-3,27,c)+text(60+(x+y)*17.5,18,tag,'white',14)
+  }
+ }
+ for(let [i,b] of order.entries()){
+  let y=70+31*i
+  g+=text(17,y+5,name(b),I,16)
+  for(let h=0;h<=N;h++){
+   const u=states[h][b],n=notes[h-1],c=n&&n.b===b?(n.h?b===8?O:G:P):h===j?I:i%2?pale:'#edf1f2'
+   g+=box(28+h*35,y-13,34,28,c)+text(45+h*35,y+5,signed(u),c[1]==='e'||c===pale?I:'white',12)
+  }
+ }
+ for(let h=0;h<=N;h++)g+=text(45+h*35,48,h,h===j?O:L,13)
+ g+='<rect x="'+(28+j*35)+'" y="53" width="34" height="283" stroke="#ea8831" stroke-width="3" rx="5" fill="none"/>'
+ const cut=t>N?'Return':t?'Forward':'Ready',first=commands[0][3],bit=hit(states[commands[0][0]===63?0:s.split===2?3:2][order[0]][0],91),tap=hit(states[commands[0][3]][8][0],91)
+ let detail=v?'<b>'+name(v.b)+' ← '+name(v.b)+' × '+name(v.a)+(v.d?'⁻¹':'')+'</b>　'+signed(v.x)+' × '+signed(v.u)+'　'+(v.h?'writes ':'misses, keeps ')+signed(v.y):'The child Y holds the signed product PU.'
+ return block('01　/　'+cut+' · cut '+j,'The nine occupied roles',stat([[''+signed(curr[order[3]]),'X · service'],[signed(curr[8]),'Y · witness'],[notes.slice(0,t).filter(q=>q.h).length,'Successful writes'],[notes.slice(0,t).filter(q=>!q.h).length,'Misses']])+'<div class=scroll>'+svg(70+35*N,342,g)+'</div><p>Columns are issued operations. Green marks a write, amber a witness write, violet a genuine miss. Reverse playback uses actual inverse operands.</p>'+msg(detail,v&&!v.h))+pair(block('02　/　Unpadded issued trace',''+(s.split===2?'One resident selector':'Two choices per call')+'',table(['Call','Service','Witness','Cut'],commands.map(([a,b,n,m],i)=>[i+1,a,b,m]),j===0?-1:+(j>commands[0][3]))+'<p>'+(s.split===2?'The 94 block adds three turns before the service and their inverses after the scan. Both calls use the very same slots. The spare V carries grade 97 during selection.':'The short service takes three operations and the long one takes seven. Each scan takes six. Two hit–undo pairs can pad the short service.')+'</p>'),block('03　/　Source check','At the first seam',table(['Test against 91','Grade','Bit'],[['First parent',commands[0][0]===63?27:122,bit],['Y after call 1',states[commands[0][3]][8][0],tap]])+msg((bit===tap?'Match. ':'Substitution. ')+'This diagnostic uses the original grade 91 and two reached cuts from the complete trace. The terminal witness alone always reports the tap order.',bit!==tap)))
+}
+function paths(t){
+ const graph=D.pair,pts=range(8).map(i=>[220+157*Math.cos(Math.PI*i/4),199+157*Math.sin(Math.PI*i/4)])
+ const seq=s.route?[1,0]:[0,1],walk=(w)=>{let path=[0];for(let [x,d]of w)path.push(d?graph.edges.findIndex(r=>r[x]===path.at(-1)):graph.edges[path.at(-1)][x]);return path}
+ const go=a=>walk(a.map(i=>[i,0]).concat((s.phase===1?a.slice().reverse():a).map(i=>[i,s.phase===1])))
+ let a=go(seq),b=go(seq.slice().reverse()),g=''
+ function link(i,j,c,w,active){
+  let [x,y]=pts[i],[u,v]=pts[j],n=Math.hypot(x-u,y-v),h=(u-x)/n,k=(v-y)/n,r=25
+  let X=u-r*h,Y=v-r*k
+  return line(x+r*h,y+r*k,X,Y,c,w)+(active?'<path fill="'+c+'" d="M'+X+' '+Y+' l'+(-12*h-5*k)+' '+(-12*k+5*h)+' l'+(10*k)+' '+(-10*h)+' Z"/>':'')
+ }
+ for(let [i,row] of graph.edges.entries())for(let j of row)g+=link(i,j,'#d1dede',1.5,false)
+ for(let [path,c] of [[b,O],[a,G]])for(let i=0;i<t;i++)g+=link(path[i],path[i+1],c,i===t-1?4:2,i===t-1)
+ pts.forEach(([x,y],i)=>{let c=i===a[t]&&i===b[t]?P:i===a[t]?G:i===b[t]?O:I;g+=dot(x,y,24,c)+text(x,y+5,signed(graph.states[i]),'white',14)})
+ const row=path=>path.map(i=>signed(graph.states[i]))
+ const current=graph.states[a[t]],val=current[0],q=D.Q[val]
+ return pair(block('01　/　Eight signed states','The quaternion walk',svg(440,398,g)+'<div class=legend><span><i></i>Selected</span><span><i style="background:#b54a10"></i>Swapped</span><span><i style="background:#69548d"></i>Coincident</span></div>'),block('02　/　Normalized generators','Same grade, opposite sign',table(['Step','Selected','Swapped','Y grade'],a.map((i,j)=>[j,row(a)[j],row(b)[j],64^graph.states[i][0]^(D.Q[graph.states[i][0]]?100:0)]),t)+msg('Current v = '+val+', Q(v) = '+q+'. The witness role carries grade 64 ⊕ v ⊕ 100 Q(v). The graph uses canonical signs for the two generators.')+'<p>At step 2 both products have grade 97. Their signs differ. The actual inverse word returns to +0. Repeating the same word reaches −0, retaining the central sign.</p><p>Each edge is multiplication by grade 63 or 94 in the compressed algebra. The mounted roots may change generator signs. The live replay uses those roots directly.</p>'))
+}
+function faults(){
+ let {states,order,name}=replay(),V=states[(states.length-1)/2].slice(),ix=s.fault
+ if(ix>=0)V[order[ix]]=[V[order[ix]][0],V[order[ix]][1]^1]
+ let support=[0,2,4,5,8],m=support.slice(0,4).map(i=>V[order[i]]).reduce(prod),a=prod(inv(m),V[8]),reading=a[1]^1,h=''
+ for(let [i,k]of order.entries()){
+  let y=24+35*i,c=i===ix?O:support.includes(i)?G:L
+  if(support.includes(i))h+=line(140,y,269,164,c,2)
+  h+=box(5,y-14,135,29,c)+text(72,y+5,name(k)+'     '+signed(V[k]),'white')
+ }
+ h+=dot(269,164,33,I)+text(269,170,'×', 'white',26)+line(302,164,382,164,I)+dot(382,164,33,reading===s.route?G:O)+text(382,170,factor(a[1]),'white',21)
+ return pair(block('01　/　One terminal sign change','Which slots affect the read?',svg(430,326,h)+'<p>Read (PVRT)⁻¹Y. The five joined slots form the only nonempty zero-grade subset. Grey roles have zero coefficient.</p>'),block('02　/　Adversarial test','Challenge the record','<div class=chips>'+[-1,...range(9)].map(i=>'<button class="'+(ix===i?'on':'')+'" onclick="s.fault='+i+';draw()">'+(i<0?'Clean':name(order[i]))+'</button>').join('')+table(['Evidence','First','Second'],[['Service',M[s.route^(s.split===1)],M[1^s.route^(s.split===1)]],['Tap',M[s.route],M[1^s.route]],['Decoded',M[reading],M[reading^1]]])+msg((ix<0?'Clean terminal read. ':support.includes(ix)?'The fault flips the decoded order. ':'The change is invisible here. ')+(s.split===1?'The provider is reversed. Even a clean witness follows only the tap.':'The tap is coupled by the supplied program.'),s.split===1||support.includes(ix))+'<p>A single sign change on the support gives the other valid scalar. No terminal syndrome detects it under this read. The test changes a sign after computation, outside the lawful run.</p>'))+protect()
+}
+function protect(){
+ const w=D.repair[s.rank?'U':'E'],idx=s.issue??8,code=w.cases[14*s.route+idx+1][2],bits=a=>a.toString(2).padStart(5,'0')
+ const {name}=replay(),lab=i=>i<0?'Clean':i<9?name(i):'C'+(i-8)
+ let m='',h=''
+ for(let j=0;j<13;j++){
+  let x=52+32*j,c=j===idx?O:I;m+=text(x,19,lab(j),c,14)+text(x,206,w.grades[j],c,13)
+  for(let i=0;i<5;i++){
+   let bit=(w.rows[i]|256<<i)>>j&1
+   m+=box(x-14,32+i*31,28,28,bit?j===idx?O:G:pale)+text(x,52+i*31,bit,bit?'white':L)
+  }
+ }
+ for(let i=0;i<5;i++)m+=text(18,52+i*31,'r'+i,I,14)
+ for(let a=0;a<32;a++){
+  let r=w.cases.find(([d,f,b])=>b===a),x=a%8*57,y=Math.floor(a/8)*53,c=a===code?O:!r?pale:r[0]?P:G
+  h+=box(x,y,54,49,c)+text(x+27,y+17,bits(a),r?'white':L,12)+text(x+27,y+38,r?lab(r[1]):'·',r?'white':L,14)
+ }
+ return pair(block('03　/　Protected read · 13 slots','Add four genuine children','<p>Pick a fault after all four births. This experiment uses the same order and stock as above, with a separate fault selector.</p><div class=chips>'+range(14).map(i=>'<button onclick="s.issue='+(i-1)+';draw()" class="'+(i-1===idx?'on':'')+'">'+lab(i-1)+'</button>').join('')+svg(462,221,m)+'<p>Rows show which signs enter each closed product, low bit first. The last line gives the grades. A flip toggles the highlighted column.</p>'),block('04　/　Decoder · 28 of 32 words',bits(code)+'　/　'+lab(idx),svg(456,212,h)+'<div class=legend><span><i></i>63 first</span><span><i style="background:#69548d"></i>94 first</span><span><i style="background:#b54a10"></i>Observed</span></div>'+msg('Raw '+bits(code^w.offset)+' ⊕ offset '+bits(w.offset)+' = '+bits(code)+'. '+(idx<0?'No repair.':'Apply '+lab(w.repair[idx])+' twice to '+lab(idx)+' before undo.'))+'<p>The five checks identify the tap order and fault under the one-flip promise. An earlier replacement can affect every child together. Such an event escapes this guarantee.</p>'))
+}
+function joint(t){
+ const a=D.joint.starts,r=a[s.mark],mx=[1023,63,255],names=['z · 10 bits','y · 6 bits','u · 8 bits']
+ let v=a.map(x=>x[t][s.phase]),col=x=>'hsl('+(187-20*x/mx[s.phase])+',48%,'+(93-68*x/mx[s.phase])+'%)'
+ let g=names.map((name,i)=>text(9,29+i*42,name,I,14,'start')+r.map((row,j)=>box(110+j*100,7+i*42,94,34,t===j?G:pale)+text(156+j*100,30+i*42,row[i],t===j?'white':I,16)).join('')).join('')
+ return pair(block('01　/　Two numerical A calls','The 512 entrance rows','<div class=grid512>'+v.map((x,i)=>'<button class="'+(s.mark===i?'selected':'')+'" title="Row '+(i+1)+' · '+x+'" style="background:'+col(x)+'" onclick="s.mark='+i+';draw()"></button>').join('')+'</div><div class=between><small>0　·　light</small><small>'+names[s.phase]+'</small><small>dark　·　'+mx[s.phase]+'</small></div>'+msg('Row '+(s.mark+1)+'　/　'+new Set(v).size+' distinct labels at this cut. Colour follows the integer code. It conveys no distance or probability.')+svg(418,136,g)+'<p>Columns show start, first and second service. Both orders project to the same numerical path.</p>'),block('02　/　All finite G, 63, 94 words','What must survive?',bars(['Base','+ grade Y','+ signed Y','+ sign X'].map((k,i)=>[k,D.joint.counts[i]]))+'<p>Each row adds one bit over every previous state. These are exact reachable tuple counts for the respective literal retention demands across the common starts.</p>'+msg('A bounded tuple never captures arbitrary chronology. Recording every issued word of length h and its start takes 512 × 3ʰ values when every word is legal.')+'<p>The entrance grid preserves the pinned packet order. The joint count covers all words, beyond the two calls displayed here.</p>'))
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function jump(d){pause();$('time').value=+$('time').value+d;draw()}
+function toggle(){
+ if(timer)return pause()
+ if($('time').value===$('time').max)$('time').value=0
+ draw();$('play').textContent='Pause'
+ timer=setInterval(()=>{let c=$('time');c.value=+c.value+1;draw();if(c.value===c.max)pause()},[0,480,1200,0,1300][tab])
+}
+function draw(){
+ if(!tab)return stock()
+ if(tab===5)return
+ if(tab===1)$('time').max=s.split===2?48:44
+ let t=+$('time').value
+ $('age').textContent=t+' / '+$('time').max
+ $('details').innerHTML=[null,trace,paths,faults,joint][tab](t)
+}
+function show(i){
+ pause();if(auto)orbit();tab=i
+ $('legacy').hidden=i!==5;$('page').hidden=i===5;$('stock').hidden=i!==0;$('rail').hidden=[0,3,5].includes(i)
+ if(i===5&&!$('legacy').srcdoc)$('legacy').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0)))
+ $('tabs').innerHTML=tabs.map((t,j)=>'<button class="'+(j===tab?'on':'')+'" onclick="show('+j+')">'+t+'</button>').join('')
+ $('time').max=[0,44,4,0,2,0][i];$('time').value=[0,s.split===2?24:22,2,0,1,0][i];s.phase=1
+ const sel=(k,t,opts)=>'<label>'+t+'<select id="c'+k+'" onchange="s.'+k+'=+this.value;draw()">'+opts.map((o,j)=>'<option value="'+j+'" '+(s[k]===j?'selected':'')+'>'+o+'</option>').join('')+'</select></label>'
+ let a=sel('route','Tap order',['63 → 94','94 → 63']),b=sel('rank','Root stock',['E · basis','U · alternate']),c=sel('split','Service',['Separate · matched','Separate · reversed','Resident · one slot'])
+ let tools=['',b+a+c,a+sel('phase','After two',['Repeat word','Actual inverse']),b+a+c,sel('phase','Signal',['z · corrected','y · receiver','u · exterior']),''][i]
+ $('tools').innerHTML=tools?'<div class=tools>'+tools+'</div>':''
+ draw()
+}
+home();show(0);new ResizeObserver(paint).observe(H)
+</script></html>

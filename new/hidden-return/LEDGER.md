@@ -134,3 +134,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 20 · What comes back after a lap?
 
 [Shared ledger crosswalk](20/LEDGER.md) · [Article](20/Report-20.pdf) · [Seven experiments](20/atlas/index.html) · [Reproduction](20/README.md). In the displayed live square four grade states lift to eight signed and eight anchored states. A pure negative loop needs a changed permission. For held parents the full cross matrix determines the later order obstruction. The charge-one positive inventory forbids all scalar quarter turns on the specified algebra. Its ten rank-eight shifted alternatives require 64 signed and 128 literal states if commanded with calibrated reuse. Admitting one of the six missing banks doubles the latter price when all phases are read. Grade-only replay cannot authenticate those acts.
+
+## Report 21 · The order witness
+
+[Shared proof ledger](21/LEDGER.md) · [Article](21/Report-21.pdf) · [3D atlas](21/atlas/index.html) · [Replay](21/README.md). On either positive roster three in-place changes select the other pair and one additional child retains the aligned order sign. Thirteen roles and five closed signs identify both the witnessed order and any one late sign fault. Legal reselection can put the opposite service behind the same complete terminal bank. Source continuity and actual delivery remain independent obligations.
