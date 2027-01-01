@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The original eight</title>
+<style>
+:root{--n:#112e42;--g:#00655c;--skin:#eff4f4;--ink:#435d6c;--hair:#c8d7d9;--orange:#9b3713}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;font:16px/1.55 Arial,sans-serif;color:var(--n)}
+header{background:var(--n);color:white}
+main,.inner{max-width:1130px;width:94%;margin:auto}
+.inner,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.inner{padding:14px 0;justify-content:space-between;text-transform:uppercase;font-weight:700;font-size:14px;letter-spacing:2.5px}
+.inner span{color:#9adaee}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px auto}
+button,select{border:1px solid #afc2c6;border-radius:5px;color:inherit;background:white;font:600 15px Arial,sans-serif;min-height:38px;cursor:pointer;padding:7px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--g);background:#dcf2e9}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #407cd4;outline-offset:1px}
+button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+button:disabled{cursor:default;opacity:.55}
+nav button{min-width:0;border:0;background:#e3eaea;padding:7px 1px}
+nav small{font:14px monospace;margin-right:6px}
+h1{font:normal clamp(31px,4vw,47px)/1.1 Georgia,serif;margin:24px 0 10px;letter-spacing:-.03em}
+p{margin:0}
+.panel{background:#e4ebed;margin:16px 0;padding:12px 16px;border-radius:8px}
+label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:bold}
+.row+.row{margin-top:10px}
+.row[hidden],.group[hidden]{display:none}
+.row>.end{margin-left:auto}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#step{accent-color:var(--g);flex:1;min-width:80px;display:block;width:100%;height:36px;cursor:ew-resize}
+#progress{font:600 15px monospace;color:var(--g);min-width:8ch}
+#pathbuttons{display:flex;gap:3px;align-items:stretch;width:100%}
+#pathbuttons button{min-width:0;flex:1;padding:3px 0;border:0;font:600 15px monospace;color:var(--n);background:#fff}
+#pathbuttons button.refuse{background:#ffebdf;color:var(--orange)}
+#pathbuttons button.hit{background:#d8f3e9;color:var(--g)}
+#pathbuttons button.prep{background:#d7e4ff;color:#244fa6}
+#pathbuttons button[aria-pressed=true]{background:var(--n);color:white}
+#key{color:var(--ink);font-size:14px;align-items:center}
+#key b{color:var(--n)}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--hair);background:white}
+svg{display:block;width:100%;height:auto;min-width:0}
+svg+svg{border-left:1px solid var(--hair)}
+output{display:block;background:var(--n);color:white;padding:15px 18px;border-radius:6px;font-size:17px;font-weight:bold;margin:14px 0}
+#note{color:var(--ink);max-width:92ch}
+footer{justify-content:space-between;border-top:1px solid var(--hair);padding:17px 0 25px;margin-top:19px;color:var(--ink);font-size:14px}
+@media(max-width:1040px){nav{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:895px){main,.inner{max-width:620px}figure{display:block}svg+svg{border-left:0;border-top:1px solid var(--hair)}#pathbuttons{display:grid;grid-template-columns:repeat(10,1fr)}.row>.end{margin-left:0}}
+@media(max-width:490px){.inner{letter-spacing:1px}.inner span{font-size:12px}.panel{padding:9px 8px}.row{gap:6px}nav small{display:none}nav button{font-size:14px}.grp{gap:4px}button,select{padding:6px}button,select,label{font-size:14px}output{font-size:15px}#progress{min-width:6ch}h1{margin-top:15px}}
+@media(max-width:375px){nav{grid-template-columns:repeat(2,1fr)}nav small{display:inline}}
+@media print{nav,.panel,footer{display:none}figure{display:grid}}
+#fault{max-width:128px} .row[hidden]{display:none} #history{font-family:monospace} @media(max-width:600px){#choose label,#options label{flex-grow:1;justify-content:space-between}} </style></head>
+<body><header><div class="inner">Obelisk / Blueprint 23 <span>From eight roles and back</span></div></header>
+<main><nav id="menu" aria-label="Views"></nav>
+<h1 id="title">From eight roles and back</h1><p id="sub"></p>
+<section class="panel" aria-label="Explore execution">
+<div id="choose" class="row">
+<label>Bank<select id="tag"><option>E</option><option>U</option></select></label>
+<label>Histories<select id="group"><option value="16">16 distinct</option><option value="44">44 broad</option></select></label>
+<label>Path<select id="history"></select></label>
+<div class="grp"><button id="abc">ABC</button><button id="cba">CBA</button></div>
+<label>Read<select id="iface"><option value="10">10 · terminal</option><option value="9">9 · temporal</option></select></label>
+</div>
+<div id="options" class="row">
+<label>Negate factor<select id="fault"><option value="0">None</option></select></label>
+<label>Repair<select id="fix"><option value="0">Central</option><option value="1">H only</option></select></label>
+<label id="scenario">Compare E with<select id="mode"></select></label>
+</div>
+<div class="row" id="navrow">
+<div class="grp"><button id="prev" aria-label="Previous step">←</button><span id="progress"></span><button id="next" aria-label="Next step">→</button></div>
+<input id="step" type="range" min="0" value="0" aria-label="Step through the program">
+<div class="grp"><button id="open">Installed</button><button id="refusal">Refusal</button><button id="closed">Restored</button></div>
+</div>
+<div class="row" id="turns"><div id="pathbuttons"></div></div>
+<div class="row" id="key"></div>
+<div class="row" id="deps"></div>
+</section>
+<noscript>Enable JavaScript to use the interactive atlas. The print edition contains eight static examples.</noscript>
+<figure id="fig"></figure>
+<output id="status" aria-live="polite"></output><p id="note"></p>
+<footer><span>Offline register model · Explicit binding assumptions · No physical sign access implied</span><div class="grp"><button id="reset">Reset</button><button id="continue">Next plate →</button></div></footer>
+</main><script>
+@@
+</script></body></html>
