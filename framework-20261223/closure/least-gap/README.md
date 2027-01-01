@@ -19,7 +19,11 @@ Sections 2 to 5 are about the added formulation (places with lengths). Whether t
    - **A told length must keep its hold, however often space is cut.** That is so just when the rule is acts × beatⁿ with n greater than 1. [Lean: `told_lengths`, in the plain model; Program: on the net of lengths] The fewest acts (0) and the least energy (1) fail.
    - **A rule may charge only for what can be read, place by place.** Of lengths, only the gaps can be read so. [Program] The least such rule is the least sum of squared gaps. That is n = 3.
 3. **The roads meet.** A rule that reads place by place has an odd n. The first odd n above 1 is 3. [Lean: `first_odd`]
-4. **So the least gap is no longer added because it works.** What is added now is one demand, and it is an old one: what changes no reading costs nothing. It is still a demand, and not a result.
+4. **So the least gap is no longer added because it works.** By the second road it follows from two demands:
+   - **bring as little as the law allows.** Runs 71 to 73 had this already;
+   - **H-read: charge only for what can be read.** This one is new for the lengths of a cut.
+
+   Both are demands, and not results. (**Corrected** after the framework session's recheck: I had counted one.)
 5. **For the joint question:** a length can be a lasting reference only if the rule passes this test. A next act and the source are not forced by any of this.
 
 ---
@@ -72,7 +76,9 @@ For each pair of places there are 12 lengths at one moment. Moving the two place
 
 A charge that is never negative and is made of readings is, at its least order, a sum of squared gaps. Energy is not of this kind: no reading at a place shows it. [Standard]
 
-**The ground.** `../../related/ELLIS-heavy.md` has for the cut: what changes no reading costs nothing. Put to the rule for new lengths it says: charge only for what can be read. Then a cut is to bring as little to read as the law allows. **That is the least gap.** [Mine]
+**The ground.** In runs 71 to 73 a cut was to bring as little as the law allows. That did not say little of what: of acts, of energy, or of gap. **H-read says it: of what can be read.** Then a cut brings as little to read as the law allows, and that is the least gap. [Mine]
+
+H-read is near to a sentence of run 57 (`../../related/ELLIS-heavy.md`, section 2, marked as my own): what changes no reading costs nothing. There it was said of a new place in an empty cell, and of a thing that is silent to everything. To say it of the lengths of a cut is a further step. So it has its own name here.
 
 **This also pays what run 73 owed:** I had used acts × beat³ for the squared gaps. Now the gaps themselves are summed, and the two agree to a few parts in a hundred (1.41 and 1.44, 1.56 and 1.59, 1.58 and 1.62).
 
@@ -89,7 +95,7 @@ A charge that is never negative and is made of readings is, at its least order, 
 
 ## 5. What it changes
 
-- `ELLIS-shorts.md` and `ELLIS-measure.md`: that short news stays few, and the spread it goes to, hang on the least gap. They hang now on "charge only for what can be read".
+- `ELLIS-shorts.md` and `ELLIS-measure.md`: that short news stays few, and the spread it goes to, hang on the least gap. They hang now on the two demands of answer 4.
 - **The joint audit `PRIMITIVES-AUDIT.md` (section 7, at `20f037ea`) still cites run 72,** "a cut can be taken back at once". Run 73 struck that rule for lengths: with it short waves grow more than five times at each cut.
 
 ## 6. Beside the sign: who made it
@@ -123,7 +129,7 @@ The handoff asks each lane for the sign test on the real forms. This is a small 
 
 ## 9. The next reduction
 
-**Is "charge only for what can be read" needed, or does it follow?** It is used three times now: for the cut, for the weight of what is silent to everything, and for the least gap. If it follows from "exists without happening", three demands become none. That is the question to force now.
+**Is H-read needed, or does it follow?** It is used twice now: in run 57, for a new place and for what is silent to everything, and here, for the least gap. If it follows from "exists without happening", it is no demand of its own. That is the question to force now.
 
 ## 10. How it was checked
 
