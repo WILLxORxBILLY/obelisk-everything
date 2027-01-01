@@ -1,5 +1,5 @@
 from sparse import *
-def factor(g):
+def factor(g,split=None):
     H,F,Z,rows,blocks=extract(g)
     n=Net(13);base=[1]+list(range(2,15))
     def form(r):return n.parity([base[j] for j in bitlist(r)])
@@ -30,6 +30,10 @@ def factor(g):
 
     lower0=lower(g)[1][0]
     for i,(h,t) in enumerate(zip(H,F)):
+        if i==split:
+            assert len(h)==2
+            todo.extend([choose(f(h[0])),choose(f(t[0])),choose(f(h[1])),choose(f(t[1])),choose(f(cross(*lower0[i])))])
+            continue
         a,b=h[0],t[0]
         if len(h)==2:a^=t[1];b^=h[1]
         old=cross(*lower0[i])
@@ -60,7 +64,12 @@ def factor(g):
     def read():return emit(next(roots))
     pos=59
     for _ in atoms:wire[pos]=read();pos+=1
-    for _ in H:
+    for i in range(len(H)):
+        if i==split:
+            a,b,c,d,z=[read() for _ in range(5)]
+            wire[pos]=n.parity([n.op('change',a,b),n.op('change',c,d),z])
+            pos+=1
+            continue
         x,y,z=read(),read(),read()
         wire[pos]=n.op('other',n.op('change',x,y),z);pos+=1
     for _ in range(g['ands']-44-len(H)):
