@@ -1,0 +1,185 @@
+{
+ "C": [
+  11,
+  11,
+  11,
+  14,
+  14,
+  14
+ ],
+ "R": [
+  7,
+  63
+ ],
+ "native": {
+  "cost": {
+   "bytes": 193217,
+   "change": 1659,
+   "checker": 1659,
+   "compare": 0,
+   "other": 2863,
+   "produce": 0,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=1681)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 42,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=1681)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=1681)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      1,
+      42
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=1681, reads=1)",
+    "head": "derive",
+    "index": 3,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      41,
+      42
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=1681)",
+    "head": "covers",
+    "index": 4,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=1681, reads=2)",
+    "head": "derive",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "c9eafe64421fad75a0275e452d426420a87c899879cf42f608f2a7a628279cb3"
+ },
+ "path": "1111110111111000010011001001111001100000100000100",
+ "pivots": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  32,
+  48,
+  64,
+  80,
+  96,
+  112,
+  128,
+  144,
+  160,
+  176,
+  192,
+  208,
+  256,
+  512,
+  768,
+  1024,
+  1280,
+  1536,
+  1792,
+  2048,
+  2304,
+  2560,
+  2816,
+  3072,
+  3328
+ ],
+ "slots": [
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   5
+  ]
+ ],
+ "stages": [
+  54,
+  1521,
+  5,
+  79
+ ]
+}
