@@ -124,8 +124,8 @@ treats the two-path cancellation law, and this result does not restate it.
 
 The admitted axis is the source. Substitute h + z for it, z silent to the square (z in Z = W-perp, 15 nonzero), and run the
 excursions of section 1 (`source_shift.py`, `source_shift2.py`, `source_shift3.py`, `source_shift4.py` and their `.json`).
-- **The excursion neither cleans nor hides the source.** Every run returns the start bank exactly, except that slot 8 still
-  holds h + z.
+- **The excursion neither cleans nor hides the source.** Every run that the guard lets through returns the start bank
+  exactly, except that slot 8 still holds h + z.
 - **The square's own comparisons never tell.** The distinguishing comparisons all involve slots outside the square, the
   trusted outside reads of the four-read law (the note's common-shift result). Inside the square the substitute is a
   same-image witness.
@@ -144,10 +144,12 @@ paid. Authenticating the source costs the same before, during or after the rever
 (`joint_price.py` → `.json`.)
 - **Per excursion, the guard's free read is all or nothing.** Each install refuses either no substituted source or exactly the
   same 8 (the one linear read of E5): on E with h = 96, 20 installs refuse none and 20 refuse those 8.
-- **The source test and the hold-point test are mostly the same question.** For unrefused substitutes the hold chart is exactly
-  the common shift H + z in 84 to 91% of installs (E, h = 96: 370 of 440). There, certifying the actual axes at the hold point
-  and authenticating the source are one question about z. In the rest the hold chart is not a common shift at all, outside the
-  note's contract.
+- **Every unrefused substitute carries the whole common shift to the hold point.** In every unrefused run (install word and
+  shift; 4,226 runs) all five axes shifted by z are present at the hold point. In 3,721 of them (84 to 91% per case; E with
+  h = 96: 370 of 440) nothing else in the bank is an axis under any silent shift, so the chart is exactly H + z, and certifying
+  the actual axes at the hold point and authenticating the source are one question about z. In the other 505 one more slot
+  holds an axis: a second copy of a shifted axis (227), that and an axis under a different silent shift (221), or an unshifted
+  axis and an axis under a different silent shift (57) (`joint_price_rest.py` → `.json`).
 - **Reads cannot buy history, and a record cannot buy the source.** Every excursion ends on the same bank (E1), so no read sees
   which excursion occurred. The record is about the path, not the seed. Identifying (source, history) among the 16 × (N + 1)
   alternatives needs log2(16(N + 1)) bits. 4 reads (one of them supplied by the guard on a refusing install) plus a

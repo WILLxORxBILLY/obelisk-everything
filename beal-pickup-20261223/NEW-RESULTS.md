@@ -3414,24 +3414,34 @@ cost of the actual reference against a same-image witness. Result, all exact on 
   anticommuting actors writing one slot) is forbidden by the positivity guard itself (one-line proof; about 27.5 million
   pairs replayed). This is why an inverse-signed undo restores every sign.
 - the actual source: a substituted admitted axis h + z comes back intact in its slot; over all installs the guard's refusals
-  amount to exactly one linear read (8 of the 15 substitutes), and the other 7 need exactly 3 paid trusted reads: the
-  four-read law splits as 1 free + 3 paid.
+  amount to exactly one linear read (8 of the 15 substitutes), and the other 7 need exactly 3 paid trusted reads. So the
+  4 fixed reads that detect a substitute split as 1 supplied by the guard (only on an install that refuses: half or more of
+  the installs refuse none) + 3 paid.
 Kernel-checked core: `lean/ExcursionSigns.lean`. Document: `joint-excursion-20270101/EXCURSION-KEEPS-NO-RECORD-20270101.md`.
 
-## 45. Symmetric pairs at the open lengths, settled by the class laws (`b16_sym_classlaw.py`, `.out`, `.json`)
+## 45. No symmetric partner at 26 or 33: the class law at 3 and a descent (`b16_sym_classlaw.py`, `b16_sym_descent_check.py`)
 
-A symmetric short list is c + 7·{0, ±a1, ±a2, ±a3}. The class laws at 2 (parity, mod 64), 3 (cube root) and 5 (fifth root)
-are necessary for any integer partner. They depend only on A's residues mod 2, 3 and 5, so on the a_i mod 30, and they are
-unchanged by translation, which permutes the classes of A and B together. So the 4,960 residue multisets (a1, a2, a3) mod 30
-cover every symmetric short list, of any size. Controls: the known symmetric partners at 39 (a = 1, 1, 2) and 71
-(a = 1, 1, 3) pass all three laws.
-- **m = 26: no symmetric pair exists, for any short list.** Every residue multiset fails the cube-root law at 3. (The
-  symmetric law of 16c had left 26 open for symmetric pairs.)
-- **m = 33, 40, 47:** only 110 multisets survive, all with every a_i divisible by 3. So a symmetric short list there lies in
-  c + 21·Z.
-- **m = 34:** the cube-root law allows every multiset; the parity law removes half (2,480 survive).
-- The symmetric hunt of section 42 agrees: at 26 the class laws removed all 12,306 symmetric short lists up to half-width 40,
-  and at 34 no symmetric partner has been found up to half-width 12 (a run from 13 was stopped before finishing it).
+A symmetric short list is A = c + 7·{0, ±a1, ±a2, ±a3}; B is any list. Four facts, each checked:
+1. **Residues mod 30 decide the class laws.** The laws at 2 (parity, mod 64), 3 (cube root, first order) and 5 (fifth root) are
+   necessary for any integer partner in lowest form. They depend only on A's classes mod 2, 3, 5, so on the a_i mod 30, and
+   translation moves the classes of A and B together. So the 4,960 residue multisets (a1, a2, a3) mod 30 cover every symmetric
+   short list (`b16_sym_classlaw.out`). Controls: the known symmetric partners at 39 (A4 = 7·{0, ±1, ±1, ±2}) and 71
+   (A1 = 7·{0, ±1, ±1, ±3}) in `lean/B16SevenFinal.lean` pass all three laws.
+2. **At 26 and 33 the cube-root law leaves symmetric A only in one class mod 3.** At 26 it allows no symmetric class vector at
+   all in lowest form; at 33 (also 40, 47) it allows only A in one class (all a_i divisible by 3).
+3. **At 26, 33, 34, 40, 47, A in one class mod 3 forces B into that class.** At 26 the first-order law already does. At the
+   others the first-order law also allows B with 27 entries in another class (hand check: with A in 3Z the law at a cube root
+   of 1 needs 27 | b1 and 27 | b2); these splits are infeasible at precision 3^3 with the centred model of section 22 (CP-SAT)
+   and at 3^4 with a fresh raw-residue model (HiGHS, `b16_sym_descent_check.out`).
+4. **Descent.** If A is symmetric and all of A and B lie in c0 + 3Z (c0 the centre), then ((A − c0)/3, (B − c0)/3) is again a
+   partner of the same length, with symmetric short list 7·{0, ±a1/3, ±a2/3, ±a3/3}. At 26 and 33, facts 2 and 3 apply to it
+   again, so every a_i is divisible by every power of 3, so all a_i = 0 and A is constant, and then B is the same constant
+   (its variance is A's, zero). That is the trivial pair, which is not a partner.
+
+**Result: no partner at length 26 or 33 has a symmetric short list, whatever B is.** (16c had left 26, 33, 34 open for symmetric
+pairs; 23, 24, 30 were already closed there.) The same argument shows that no partner at 40 or 47 has a symmetric short list;
+the known partners there are not symmetric. At 34 the laws allow symmetric A with mixed classes mod 3 (parity keeps those with
+0 or 2 of the a_i even), so 34 stays open for symmetric pairs; the hunt found none up to half-width 12.
 
 Also recorded: adding the mod-7 law (r·c_r constant) and the cube-root splits as linear constraints to the B-only program
 (`b16_hunt_struct.py`) found the known partners no faster, and decided no undecided case that the plain program could not.

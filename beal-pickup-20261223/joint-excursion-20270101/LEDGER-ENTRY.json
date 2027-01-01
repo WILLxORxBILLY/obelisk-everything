@@ -64,12 +64,12 @@
   },
   {
    "id": "EX-E5",
-   "statement": "A substituted source h + z (z silent to the square) is returned intact to its slot; over all installs the guard's refusals catch exactly the 8 shifts of one linear read; the other 7 (a 3-dim subspace) pass every guard and need exactly 3 paid trusted reads; 1 + 3 = the four-read law",
+   "statement": "A substituted source h + z (z silent to the square) is returned intact (in every run the guard lets through) to its slot; over all installs the guard's refusals catch exactly the 8 shifts of one linear read; the other 7 (a 3-dim subspace) pass every guard and need exactly 3 paid trusted reads; 1 + 3 = the four-read law",
    "status": "derived; exact enumeration"
   },
   {
    "id": "EX-E6",
-   "statement": "Per install the guard refuses none or exactly the same 8 substitutes; for unrefused substitutes the hold chart is exactly H + z in 84-91% of installs; identifying (source, history) needs log2(16(N+1)) bits, attained up to rounding by 4 reads plus a ceil(log2(N+1))-bit record",
+   "statement": "Per install the guard refuses none or exactly the same 8 substitutes; every unrefused run carries all five axes shifted by z to the hold point, and in 3,721 of 4,226 runs (84-91% per case) the chart is exactly H + z; identifying (source, history) needs log2(16(N+1)) bits, attained up to rounding by 4 reads plus a ceil(log2(N+1))-bit record",
    "status": "derived; exact enumeration"
   },
   {
@@ -84,7 +84,7 @@
   }
  ],
  "files": {
-  "EXCURSION-KEEPS-NO-RECORD-20270101.md": "6b11bbf63e238b34c95f90ecd8817c3111736ab095c8606d58dd5918f6e86ebc",
+  "EXCURSION-KEEPS-NO-RECORD-20270101.md": "b41fc3505a4f1e174ad08d50085ec994363b205fffd59293841f4c8a10a496a6",
   "excursion_census.py": "d927b6818d38de9386b39ba40b31d9ce11b6de3458e942b5683aeedf6ea4dc9c",
   "excursion_census.json": "84da9c1cdb181352ca6d04c5969184a5bc6ef8986a7efdb9d3eb03c1102047d8",
   "excursion_signs.py": "dd9a33631b2b18f464194569f120b0e5326f73a5b0161c8e9b78ef1d8c2da000",
@@ -111,6 +111,8 @@
   "source_shift3.json": "859e8bce6452a69fc98bcbfb41cdec0b883414f930ecec588703fb2c3a115331",
   "source_shift4.json": "52815265316d494bfdf4b86effed88598db363433d6ba2127eb4a64a074c5530",
   "joint_price.py": "a513c5f347f697ed4bec36af4040ae67b4e7f395f96f8e4efae6e9d8b433cce7",
-  "joint_price.json": "25c6b8c01885e3d2a8416b305e8fc35c09cc00cf02755da937c891d401e35a1c"
+  "joint_price.json": "25c6b8c01885e3d2a8416b305e8fc35c09cc00cf02755da937c891d401e35a1c",
+  "joint_price_rest.py": "98eaac75d526aa85c931987de0917ca93e495e0b5750d248d504841aa978be82",
+  "joint_price_rest.json": "4d825562db1ad19d42cfaa97c472fad50184266ad73c8e687995cc8c5bdaf89e"
  }
 }
