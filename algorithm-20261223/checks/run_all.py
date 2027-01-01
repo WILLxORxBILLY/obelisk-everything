@@ -36,7 +36,13 @@ CHECKS=[('algorithm_check.py','algorithm_check.log',[]),
         ('beal_arithmetic.py','beal_arithmetic.log',[]),
         ('fork_checks.py','fork_checks.log',[]),
         ('beal_symplectic.py','beal_symplectic.log',[]),
-        ('transcript_obl.py','transcript_obl.log',[])]
+        ('transcript_obl.py','transcript_obl.log',[]),
+        ('../joint-closure/cover_replay.py','../joint-closure/cover_replay.log',[]),
+        ('../joint-closure/native_comparator.py','../joint-closure/native_comparator.log',[]),
+        ('../joint-closure/peer_checks.py','../joint-closure/peer_checks.log',[]),
+        ('../joint-closure/ledger_check.py','../joint-closure/ledger_check.log',[]),
+        ('../joint-closure/plates.py','../joint-closure/plates.log',[]),
+        ('../joint-closure/atlas.py','../joint-closure/atlas.log',[])]
 def norm(text):
     out=[]
     for line in text.splitlines():

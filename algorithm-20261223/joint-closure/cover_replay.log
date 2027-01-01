@@ -1,0 +1,13 @@
+PASS  handoff discriminator: UV = lambda VU iff the cross matrix M is constant (lambda = +1 all zero, -1 all one); independent of the 16 endpoint sign choices; the 14 mixed patterns have a non-scalar commutator
+PASS  handoff caveat: in the four-generator algebra alone, some mixed patterns make the form degenerate; there the commutator can be central but not scalar, so the 'commute iff M constant' step needs the nondegenerate ambient: 6 of 16 patterns give a degenerate form; 2 mixed patterns have a central non-scalar commutator
+PASS  native shadow: the F18 comparison of the two contact actors is B(x+y, z+w) = M11+M12+M21+M22 mod 2 (bilinearity), so it sees only the parity of M: parity 0 holds the all-zero (lambda +1), all-one (lambda -1) and 6 mixed patterns; parity 1 holds 8 mixed
+PASS  cover 3: all 64 four-mark graphs: projective classes = independently generated signed-action group = prod n_i! 2^(b_i(n_i-1)); literal = 2x projective exactly when there are >= 2 edges: 8581 literal elements and 4297 projective classes summed over graphs (the cover reports 8,581 and 4,297)
+PASS  cover 2: shortest equal-length phase collision is 2 calls with a disjoint pair, 3 with >= 2 edges and no disjoint pair, none (up to length 4, and by the trivial kernel) with <= 1 edge
+PASS  cover 6: six-mark K6 46,080/23,040; path and star 1,440/720 (literal/projective), projective = the signed formula: {'K6': (46080, 23040, 23040), 'path P6': (1440, 720, 720), 'star K1,5': (1440, 720, 720)}
+PASS  mixed: all 5^6 = 15,625 charts: literal 4,132,273, projective 2,066,545, scalar kernel in 15,472, trivial in 153; kernel criterion and twisted-cycle formula hold in every chart: 4132273, 2066545, 15472, 153; histogram {'0:1': 1, '1:1': 24, '2:2': 144, '2:1': 96, '3:2': 1248, '3:1': 32, '4:2': 3840, '5:2': 6144, '6:2': 4096}
+PASS  cover 4 / mixed: no multiplicative section: on every one of the 64 sign charts of the three-edge star, the braid ratios multiply to -1 around the star (no phases z_e exist); disjoint lifts anticommute for any phases
+PASS  concurrency: k = 1..4 disjoint pairs give 2^k (k=1) or 2^(k+1) literal elements, the stated graded normal-form law, and commutator form J+I of rank k (even) or k-1 (odd): [(1, 2, 2, 0), (2, 8, 8, 2), (3, 16, 16, 2), (4, 32, 32, 4)]
+PASS  representation: the displayed Z/X/Y tensor matrices realize k = 1..7 anticommuting involutions on dimension 2^floor(k/2); for even k the 2^k monomials are trace-orthogonal (full matrix algebra)
+PASS  cover 5: two-sector routing: same word -> only sector 0 survives; V = -U -> only sector 1 survives (exact cancellation, no probability); F09 defect D = PT^2P - (PTP)^2 equals P for T = diag(1,-1), P the plus projector
+PASS  cover_replay.json is exactly the recomputed data
+PASS

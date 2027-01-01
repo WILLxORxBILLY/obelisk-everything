@@ -1,0 +1,28 @@
+# Joint primitive closure: the literal comparator lane
+
+Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work, separate from the historical record. Start with [LEDGER.md](LEDGER.md): it names the assignment, every source pin, and every claim with its status (derived, supplied, countermodel, open, not rechecked).
+
+## What is here
+
+| File | What it does |
+|---|---|
+| [LEDGER.md](LEDGER.md) | The common indexed proof ledger, and this lane's answer on primitive closure |
+| [clifford.py](clifford.py) | Exact charge-word arithmetic (integers over powers of √2), shared by the checks |
+| [cover_replay.py](cover_replay.py) · [log](cover_replay.log) · [data](cover_replay.json) | Replays both coherent-contact proofs and the handoff's 16-pattern discriminator |
+| [native_comparator.py](native_comparator.py) · [log](native_comparator.log) · [data](native_comparator.json) | Generates the `.obl` fixtures in [native/](native/) and runs them through `../checks/obl_eval2.py`. It checks every native column against the exact arithmetic, and computes the compiler obligation (Report 19, theorem 19.1) |
+| [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
+| [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
+| [plates.py](plates.py) · [log](plates.log) | Three static plates in [plates/](plates/) |
+| [atlas.py](atlas.py) · [log](atlas.log) · [atlas.html](atlas.html) | The interactive atlas. It recomputes everything in its own JavaScript and runs a self-test |
+| [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
+| [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |
+
+Lean rows 99 to 103 are in `../checks/lean/Chain.lean` (log `../checks/lean/Chain.log`).
+
+## Replay
+
+From this folder, in a clone that contains commits 20f037ea, 32e210f9, 4c81047f and 5bcfdd53 (run `git fetch origin <commit>` for each), run `bash replay.sh`. It needs Python 3 with numpy, Node with Playwright and Chromium, and Lean 4.15 (`leanprover/lean4:v4.15.0`). It writes nothing in the repository. Each script regenerates its output in memory and compares it with the saved file. To regenerate the saved files, run the Python scripts with `--write`.
+
+## Colours
+
+The plates and the atlas use the three validated all-pairs slots of the dataviz reference palette (blue, orange, aqua). Every colour also has a text label.
