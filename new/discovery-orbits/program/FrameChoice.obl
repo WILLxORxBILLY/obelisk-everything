@@ -1,0 +1,17 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read u = [0, 0, 0, 0, 1, 1, 1, 1]
+read v = [1, 1, 0, 0, 1, 1, 0, 0]
+read w = [1, 0, 1, 0, 1, 0, 1, 0]
+read ok = change(change(u,v),w)
+read nil = other(u,u)
+candidate = force(nil,0,ok)
+law = derive([u,v,w],ok)
+refute covers(nil,ok)
+refute covers([u,v],ok)
+refute covers([u,w],ok)
+refute covers([v,w],ok)
+prove covers([u,v,w],ok)
+prove derive([u,v,w],ok)
