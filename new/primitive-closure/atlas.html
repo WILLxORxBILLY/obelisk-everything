@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept, or shown</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f4;--ink:#191919;--sub:#666666;--line:#d9d9d9;--a:#257de0;--b:#f47230;--hit:#dbe9fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--soft:#242424;--ink:#efefef;--sub:#a6a6a6;--line:#444;--a:#338ced;--b:#e76624;--hit:#1d3a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:21px;margin:56px 0 6px;text-wrap:balance}
+p{margin:8px 0;max-width:68ch}
+.sub{color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;margin-right:10px;color:var(--sub);font-size:14px;padding:8px 0}
+button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:10px;padding:16px 18px}
+.say{font-weight:600;margin:12px 0 0}
+svg text{fill:var(--ink);font:400 14px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.wrap{overflow-x:auto}
+td.n{text-align:center;border:1px solid var(--line);background:var(--bg);min-width:52px}
+td.n.hit{background:var(--hit);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pat{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border-left-width:6px;padding:8px 10px}
+.pat.meets{border-left-color:var(--a)}.pat.common{border-left-color:var(--b)}
+.pat svg{flex:none}
+.pat[aria-pressed=true]{background:var(--soft);color:var(--ink);border-top-color:var(--ink);border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.pat.meets[aria-pressed=true]{border-left-color:var(--a)}.pat.common[aria-pressed=true]{border-left-color:var(--b)}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+details{margin-top:18px}summary{cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<main>
+<h1>Both orders can happen, or there is a minus. Never both.</h1>
+<p class="sub">Two acts on one thing can come in two orders. Does a sign stand between the two? Every number here is computed on this page or read from <code>data.json</code>, which comes from the real comparison tables.</p>
+
+<section aria-labelledby="h0a">
+<h2 id="h0a">Native acts</h2>
+<p>x is other to both actors. Choose how the two actors stand to each other.</p>
+<div class="bar"><fieldset id="act"><legend>The two actors are</legend><button data-v="0" aria-pressed="true">Silent to each other</button><button data-v="1" aria-pressed="false">Other to each other</button></fieldset></div>
+<div class="wrap"><table><thead><tr><th>Order</th><th>After the first act</th><th>Can the second act?</th><th>The word</th></tr></thead><tbody id="ord"></tbody></table></div>
+<p class="say" id="ordsay" role="status"></p>
+</section>
+
+<section aria-labelledby="h1a">
+<h2 id="h1a">Two orders on the real square</h2>
+<p>Here the actors are silent, so both orders can happen and the native words are equal. Suppose now that each act is a supplied sum of its two parents, as in the contact proof (rank eight). Then a minus does stand between the two orders. Can it be seen? The handoff holds the value it has just displaced.</p>
+<div class="bar">
+<fieldset id="rank"><legend>Square</legend><button data-v="8" aria-pressed="true">Rank eight</button><button data-v="6" aria-pressed="false">Rank six</button></fieldset>
+<fieldset id="cmp"><legend>Compare</legend><button data-v="two" aria-pressed="true">Two orders</button><button data-v="lap" aria-pressed="false">A whole lap with no act</button></fieldset>
+<fieldset id="held"><legend>Displaced value</legend><button data-v="1" aria-pressed="true">Held, left alone</button><button data-v="0" aria-pressed="false">Handed back</button><button data-v="2" aria-pressed="false">Recombined too</button></fieldset>
+</div>
+<div class="two"><div id="sq"></div><div class="card" id="found"></div></div>
+<p class="say" id="verdict" role="status"></p>
+<p class="sub" id="note"></p>
+</section>
+
+<section aria-labelledby="h2a">
+<h2 id="h2a">Two pairs, sixteen patterns</h2>
+<p>x and y are other, and so are z and w. Pick a pattern, or switch one of the four cross comparisons.</p>
+<div class="grid" id="pats"></div>
+<div class="card" style="margin-top:12px"><div class="bar" id="flip" style="margin:0 0 8px"></div><div id="patsay" role="status"></div></div>
+</section>
+
+<section aria-labelledby="h3a">
+<h2 id="h3a">Turn a making round</h2>
+<p>There is a second kind of order, inside one act: [x, y] or [y, x]. Here a minus does stand between the two. Turn any act round. What one who compares is told does not change. The signed word does.</p>
+<div class="wrap"><table><thead><tr><th>Act</th><th>What was made</th><th>Told: it means</th><th>Sign beside the first record</th><th></th></tr></thead><tbody id="rec"></tbody></table></div>
+<p class="say" id="recsay" role="status"></p>
+</section>
+
+<section aria-labelledby="h4a">
+<h2 id="h4a">What is free, and what has to be put in</h2>
+<div class="wrap"><table>
+<thead><tr><th></th><th>Makers stay</th><th>Acts change things in place</th></tr></thead>
+<tbody>
+<tr><th>Who acted, and who came first</th><td>Free. The thing shows both, to one who sees how it was made.</td><td>Who acted may be kept. Which came first may not, if a sign is to show. After a lap nothing tells that there was one.</td></tr>
+<tr><th>A minus between two orders</th><td>Only inside a making. It is in the record and needs no reference. Between two acts on one thing there is none.</td><td>Only for the supplied sum-lifts, with the same signs on every use, a route and a recombining.</td></tr>
+<tr><th>Something hangs on it</th><td>Only if a rule asks who was first. That rule is put in.</td><td>Only if no record is left of which came first.</td></tr>
+<tr><th>It happens</th><td>Put in: it goes on, and a rule on what may not wait.</td><td>Put in: a promise that it is done.</td></tr>
+</tbody></table></div>
+<p class="sub">This is enough. That none of it can be left out is not shown.</p>
+<details><summary>The numbers behind this page</summary><div class="wrap" id="raw"></div></details>
+</section>
+</main>
+<script>
+const D={"patterns":[{"p":"0000","meets":0,"common":1},{"p":"0001","meets":1,"common":0},{"p":"0010","meets":1,"common":0},{"p":"0011","meets":0,"common":0},{"p":"0100","meets":1,"common":0},{"p":"0101","meets":0,"common":0},{"p":"0110","meets":0,"common":0},{"p":"0111","meets":1,"common":0},{"p":"1000","meets":1,"common":0},{"p":"1001","meets":0,"common":0},{"p":"1010","meets":0,"common":0},{"p":"1011","meets":1,"common":0},{"p":"1100","meets":0,"common":0},{"p":"1101","meets":1,"common":0},{"p":"1110","meets":1,"common":0},{"p":"1111","meets":0,"common":-1}],"squares":[{"rank":8,"order":[32,64],"lap":[7,39,103,71,7],"read":{"3":[1,0,0,1,1],"35":[0,1,1,0,0]},"gate":{"3":1,"35":1}},{"rank":8,"order":[64,32],"lap":[7,71,103,39,7],"read":{"3":[1,1,0,0,1],"35":[0,0,1,1,0]},"gate":{"3":1,"35":1}},{"rank":6,"order":[32,16],"lap":[7,39,55,23,7],"read":{"3":[0,1,0,1,0],"35":[1,0,1,0,1]},"gate":{"3":0,"35":0}},{"rank":6,"order":[16,32],"lap":[7,23,55,39,7],"read":{"3":[0,1,0,1,0],"35":[1,0,1,0,1]},"gate":{"3":0,"35":0}}]};
+const $=s=>document.querySelector(s),st={rank:8,cmp:'two',held:1},minus=v=>String(v).replace('-','−');
+for(const id of ['rank','cmp','held'])$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[id]=id==='cmp'?b.dataset.v:+b.dataset.v;for(const c of b.parentNode.querySelectorAll('button'))c.setAttribute('aria-pressed',c===b);square()});
+function square(){
+ const q=D.squares.filter(s=>s.rank===st.rank),A=q[0].lap,B=q[1].lap,[a,v]=q[0].order,lap=st.cmp==='lap';
+ const P={[A[0]]:[60,250],[A[1]]:[330,250],[A[2]]:[330,50],[B[1]]:[60,50]};
+ const E=(p,s,c,t,dx,dy)=>{const[x1,y1]=P[p],[x2,y2]=P[s],d=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/d,w=(y2-y1)/d,X=x2-32*u,Y=y2-32*w;return`<line x1="${x1+32*u}" y1="${y1+32*w}" x2="${X-8*u}" y2="${Y-8*w}" stroke="${c}" stroke-width="2"/><path d="M${X} ${Y}L${X-9*u-5*w} ${Y-9*w+5*u}L${X-9*u+5*w} ${Y-9*w-5*u}Z" fill="${c}"/><text x="${(x1+x2)/2+dx}" y="${(y1+y2)/2+dy}" text-anchor="middle">${t}</text>`};
+ const e=lap?[E(A[0],A[1],'var(--a)',a,0,22),E(A[1],A[2],'var(--a)',v,20,5),E(A[2],A[3],'var(--a)',a,0,-12),E(A[3],A[4],'var(--a)',v,-20,5)]:[E(A[0],A[1],'var(--a)',a,0,22),E(A[1],A[2],'var(--a)',v,20,5),E(B[0],B[1],'var(--b)',v,-20,5),E(B[1],B[2],'var(--b)',a,0,-12)];
+ $('#sq').innerHTML=`<svg viewBox="0 0 390 300" width="100%" role="img" aria-label="Targets ${A.join(', ')}">${e.join('')}${Object.entries(P).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="27" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y+6}" text-anchor="middle" style="font-weight:600;font-size:17px">${k}</text>`).join('')}</svg>`+
+ (lap?`<p class="sub">Blue: ${a}, ${v}, ${a}, ${v}. Back at ${A[4]}.</p>`:`<p class="sub">Blue: ${a} first, then ${v}. Orange: ${v} first, then ${a}. Both end at ${A[2]}.</p>`);
+ const h0=lap?A[0]:A[1],h1=lap?A[0]:B[1],differ=!lap&&st.held>0,too=!lap&&st.held===2,left=differ?[h0,h1]:[h0];
+ const row=(s,n)=>`<tr><th>${n}</th>${[0,1].map(c=>left.map((r,i)=>{const at=r=>(r===h0?1:0)+(c?-s:s)*((differ?r===h1:r===h0)?1:0);const x=too?at(h0)+(i?-1:1)*at(h1):at(r);return`<td class="n${x?' hit':''}">${minus(x)}</td>`}).join('')).join('')}</tr>`;
+ $('#found').innerHTML=`<strong>Recombined: what can be found, and where</strong><div class="wrap"><table style="margin-top:8px"><thead><tr><th></th><th colspan="${left.length}">Sum sector</th><th colspan="${left.length}">Difference sector</th></tr>${differ?`<tr><th class="sub">left over</th>${[0,1].map(()=>left.map((r,i)=>`<td class="n">${too?(i?'difference':'sum'):r}</td>`).join('')).join('')}</tr>`:''}</thead><tbody>${row(1,'if the words were the same')}${row(-1,'the words are opposite')}</tbody></table></div><p class="sub">Exact sums. 0: never found there. That the route, the recombining and the sums can be had at all is supplied.</p>`;
+ const r3=[q[0].read[3][1],q[1].read[3][1]];
+ $('#verdict').textContent=too?'Route and left-over agree for the same word, and differ for the opposite one. So the sign shows. Which came first is lost.':differ?`What is held tells which came first: ${h0} or ${h1}. No sector says the sign.`:lap?'After a lap all is as before. The sector can say the sign. Nothing tells that there was a lap.':'Nothing tells which came first any more. The sector can say the sign.';
+ $('#note').textContent=lap?'The four literal sums multiply to −1 over a lap. The native words come back with +1. And the −1 needs the same signs on both uses of each act. Nothing native sees to that.':too?'This is the known eraser. It takes one more joint act on the route and the held value.':differ?`Witness 3 reads ${h0} as ${r3[0]} and ${h1} as ${r3[1]}. The gate bit B(3, ${a} + ${v}) is ${q[0].gate[3]}. ${q[0].gate[3]?'The held values differ, since the actors differ. The gate bit lets witness 3 read which it is.':'The held values differ here too, but witness 3 does not read it.'}`:'To hand it back is one more act. It gives up the receipt of which came first. Who acted may still be kept.';
+}
+const mini=p=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">${[...p].map((c,i)=>`<rect x="${1+(i%2)*22}" y="${1+(i>>1)*22}" width="19" height="19" rx="4" fill="${c==='1'?'var(--ink)':'var(--bg)'}" stroke="var(--ink)"/>`).join('')}</svg>`;
+let cur='1111';const info=p=>D.patterns.find(x=>x.p===p);
+function pats(){
+ $('#pats').innerHTML=D.patterns.map(x=>`<button class="pat ${x.meets?'meets':x.common?'common':''}" data-p="${x.p}" aria-pressed="${x.p===cur}">${mini(x.p)}<span>${x.meets?'can meet':x.common?'common sign '+(x.common>0?'+':'−'):'neither'}</span></button>`).join('');
+ $('#flip').innerHTML=['x and z','x and w','y and z','y and w'].map((n,i)=>`<button data-i="${i}" aria-pressed="${cur[i]==='1'}">${n}: ${cur[i]==='1'?'other':'silent'}</button>`).join('');
+ const x=info(cur);$('#patsay').innerHTML=`<p class="say" style="margin-top:0">${x.meets?'[x, y] and [z, w] are other, so they can act on each other.':'[x, y] and [z, w] are silent, so there is no act between them.'}</p><p>${x.common?`The two sums x + y and z + w have one common sign for both orders: ${x.common>0?'+. They simply change places':'−. This is the double cover of the contact proof'}.`:'The two sums have no common sign for both orders: some terms change sign and some do not.'} The native products change places with ${x.meets?'a minus':'no minus'}.</p>`;
+}
+$('#pats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;pats();$(`#pats [data-p="${cur}"]`).focus()}});
+$('#flip').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;cur=cur.slice(0,i)+(1-cur[i])+cur.slice(i+1);pats();$(`#flip [data-i="${i}"]`).focus()}});
+const acts=[['x','y'],[0,'y'],['y',0],[0,1],[1,'y'],[3,'x']],turned=new Set(),name={1:'x',2:'y',3:'x and y'};
+const mul=(a,b)=>[a[0]^b[0]^((a[1]>>1&1)&(b[1]&1)),a[1]^b[1]];
+function build(t){const M=[];const get=r=>r==='x'?{s:'x',w:[0,1]}:r==='y'?{s:'y',w:[0,2]}:M[r];acts.forEach(([p,q],i)=>{let a=get(p),b=get(q);if(t.has(i))[a,b]=[b,a];if(a.w[1]===b.w[1])throw Error('two silent things can not act: '+a.s+', '+b.s);M.push({s:`[${a.s}, ${b.s}]`,w:mul(a.w,b.w)})});return M}
+function rec(){const A=build(new Set()),B=build(turned);$('#rec').innerHTML=B.map((m,i)=>`<tr><td>${i+1}</td><td><code>${m.s}</code></td><td>${name[m.w[1]]}</td><td>${m.w[0]===A[i].w[0]?'same':'opposite'}</td><td><button data-i="${i}" aria-pressed="${turned.has(i)}" aria-label="Turn act ${i+1} round">Turn round</button></td></tr>`).join('');
+ const k=B.filter((m,i)=>m.w[0]!==A[i].w[0]).length;$('#recsay').textContent=k?`Told: no difference. ${k} of ${B.length} things have the other sign.`:'This is the first record.'}
+$('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;turned.has(i)?turned.delete(i):turned.add(i);rec();$(`#rec [data-i="${i}"]`).focus()}});
+$('#raw').innerHTML=`<table><thead><tr><th>Rank</th><th>Order</th><th>Targets</th><th>3 reads them as</th><th>35 reads them as</th><th>Gate bits for 3, 35</th></tr></thead><tbody>${D.squares.map(s=>`<tr><td>${s.rank}</td><td>${s.order.join(', ')}</td><td>${s.lap.join(', ')}</td><td>${s.read[3].join(', ')}</td><td>${s.read[35].join(', ')}</td><td>${s.gate[3]}, ${s.gate[35]}</td></tr>`).join('')}</tbody></table>`;
+function ord(o){const n=o?['a','u']:['a','v'],row=(p,q)=>`<tr><td>${p} first, then ${q}</td><td>x + ${p}</td><td>${o?`No. ${q} is silent to x + ${p}`:`Yes. It gives x + ${n[0]} + ${n[1]}`}</td><td>${p===n[0]?`x ${p} ${q}`:`x ${p} ${q}, which is ${o?'−':''}x ${n[0]} ${n[1]}`}</td></tr>`;$('#ord').innerHTML=row(n[0],n[1])+row(n[1],n[0]);$('#ordsay').textContent=o?'The words would be opposite. But neither order can be finished.':'Both orders can be done. The words are equal: there is no minus.'}
+$('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const c of b.parentNode.querySelectorAll('button'))c.setAttribute('aria-pressed',c===b);ord(+b.dataset.v)});
+ord(0);square();pats();rec();
+</script>
+</body>
+</html>
