@@ -52,12 +52,18 @@
 <line x1="1200" y1="1840" x2="520" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <line x1="860" y1="1530" x2="520" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <path d="M720,1566 C690,1566 690,446 718,446" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
-<line x1="860" y1="1642" x2="180" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
-<path d="M720,1678 C690,1678 690,614 718,614" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
-<path d="M720,1734 C690,1734 690,614 718,614" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <path d="M320,390 C358,390 358,1820 322,1820" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M720,1622 C690,1622 690,614 718,614" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M720,1678 C690,1678 690,614 718,614" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M320,446 C358,446 358,1820 322,1820" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <line x1="1200" y1="578" x2="180" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <line x1="1540" y1="1840" x2="520" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M1060,614 C1030,614 1030,222 1058,222" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<line x1="1200" y1="690" x2="180" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M40,502 C10,502 10,166 38,166" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M380,502 C350,502 350,278 378,278" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<line x1="860" y1="1754" x2="520" y2="1800" stroke="#bbb" stroke-dasharray="4,3" marker-end="url(#m)"/>
+<path d="M40,558 C10,558 10,166 38,166" fill="none" stroke="#999" stroke-dasharray="4,3" marker-end="url(#m)"/>
 <rect x="720" y="90" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-lift"/>
 <text x="726" y="103" pointer-events="none">S-lift: Unit contact lifts are legal acts</text>
 <rect x="720" y="146" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="S-acc"/>
@@ -181,8 +187,8 @@
 <text x="726" y="1235" pointer-events="none">is fixed; the order is the missing datum</text>
 <rect x="720" y="1266" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="D-oddring"/>
 <text x="726" y="1279" pointer-events="none">D-oddring: Jan 1: in a supplied signed lift,</text>
-<text x="726" y="1291" pointer-events="none">same hits give opposite signs exactly on an odd</text>
-<text x="726" y="1303" pointer-events="none">ring</text>
+<text x="726" y="1291" pointer-events="none">same hits can give opposite signs exactly on an</text>
+<text x="726" y="1303" pointer-events="none">odd ring, for a suitable start (from a fixed</text>
 <rect x="720" y="1322" width="280" height="40" rx="6" fill="white" stroke="#2e7d32" stroke-width="2" data-id="D-rank1"/>
 <text x="726" y="1335" pointer-events="none">D-rank1: Jan 1: opposite words with the same</text>
 <text x="726" y="1347" pointer-events="none">effect exactly at binary rank one (signed-lift</text>
@@ -222,31 +228,55 @@
 <text x="726" y="1515" pointer-events="none">literal descent (a global test exists); six</text>
 <text x="726" y="1527" pointer-events="none">calls for the fair label</text>
 <rect x="720" y="1546" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-batteryK"/>
-<text x="726" y="1559" pointer-events="none">L-batteryK: Later Jan 1: ledger section K:</text>
-<text x="726" y="1571" pointer-events="none">actual receipts do not meet the cover&#x27;s premise;</text>
-<text x="726" y="1583" pointer-events="none">512-phase class open; E6 derived</text>
-<rect x="720" y="1602" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-signevent"/>
-<text x="726" y="1615" pointer-events="none">L-signevent: Later Jan 1: a perfect sign reading</text>
-<text x="726" y="1627" pointer-events="none">does not establish the act or the source</text>
-<rect x="720" y="1658" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="L-covar"/>
-<text x="726" y="1671" pointer-events="none">L-covar: Later Jan 1: the sign read needs the</text>
-<text x="726" y="1683" pointer-events="none">child&#x27;s sign to depend on its parent&#x27;s; not</text>
-<text x="726" y="1695" pointer-events="none">derived from the grade dictionary</text>
-<rect x="720" y="1714" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-tables"/>
-<text x="726" y="1727" pointer-events="none">L-tables: Later Jan 1: with every signed update</text>
-<text x="726" y="1739" pointer-events="none">and a fixed reference, two phase tables remain</text>
-<text x="726" y="1751" pointer-events="none">(one model)</text>
-<rect x="40" y="370" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-issue"/>
-<text x="46" y="383" pointer-events="none">L-issue: Later Jan 1: the bare gate cannot</text>
-<text x="46" y="395" pointer-events="none">authenticate a silent comparison; F22 leaves</text>
-<text x="46" y="407" pointer-events="none">issuance open</text>
+<text x="726" y="1559" pointer-events="none">L-batteryK: Later Jan 1: ledger section K: no</text>
+<text x="726" y="1571" pointer-events="none">actual fixture supplies the cover&#x27;s premises as</text>
+<text x="726" y="1583" pointer-events="none">they stand (square: K5; PairFold: lifts do not</text>
+<rect x="40" y="370" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-signevent"/>
+<text x="46" y="383" pointer-events="none">L-signevent: Later Jan 1: on a bypassable route</text>
+<text x="46" y="395" pointer-events="none">a perfect sign reading does not establish the</text>
+<text x="46" y="407" pointer-events="none">act or the source</text>
+<rect x="720" y="1602" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="L-covar"/>
+<text x="726" y="1615" pointer-events="none">L-covar: Later Jan 1: the sign read needs the</text>
+<text x="726" y="1627" pointer-events="none">child&#x27;s sign to depend on its parent&#x27;s; not</text>
+<text x="726" y="1639" pointer-events="none">derived from the grade dictionary</text>
+<rect x="720" y="1658" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-tables"/>
+<text x="726" y="1671" pointer-events="none">L-tables: Later Jan 1: with every signed update</text>
+<text x="726" y="1683" pointer-events="none">and a fixed reference, two phase tables remain</text>
+<text x="726" y="1695" pointer-events="none">(one model)</text>
+<rect x="40" y="426" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-issue"/>
+<text x="46" y="439" pointer-events="none">L-issue: Later Jan 1: the bare gate cannot</text>
+<text x="46" y="451" pointer-events="none">authenticate a silent comparison; F22 leaves</text>
+<text x="46" y="463" pointer-events="none">issuance open</text>
 <rect x="1060" y="538" width="280" height="40" rx="6" fill="white" stroke="#1565c0" stroke-width="2" data-id="L-nooccur"/>
 <text x="1066" y="551" pointer-events="none">L-nooccur: Later Jan 1: no occurrence law</text>
 <text x="1066" y="563" pointer-events="none">follows from the allowed words</text>
 <rect x="1400" y="1800" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="L-nocomp"/>
 <text x="1406" y="1813" pointer-events="none">L-nocomp: Later Jan 1: no scalar composition</text>
-<text x="1406" y="1825" pointer-events="none">rule on separate minima; two lift requests</text>
-<text x="1406" y="1837" pointer-events="none">exclude each other (one model)</text>
+<text x="1406" y="1825" pointer-events="none">rule on separate minima; three lift requests</text>
+<text x="1406" y="1837" pointer-events="none">clash, any two can be met (one model)</text>
+<rect x="1060" y="594" width="280" height="40" rx="6" fill="white" stroke="#6a1b9a" stroke-width="2" data-id="MD-memory"/>
+<text x="1066" y="607" pointer-events="none">MD-memory: Midday Jan 1: an even share at every</text>
+<text x="1066" y="619" pointer-events="none">moment costs memory without a bound, or chance</text>
+<text x="1066" y="631" pointer-events="none">(order rules of steps 302 to 306)</text>
+<rect x="1060" y="650" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="MD-waiting"/>
+<text x="1066" y="663" pointer-events="none">MD-waiting: Midday Jan 1: no choice of waiting</text>
+<text x="1066" y="675" pointer-events="none">times makes every reusable cell fair (records of</text>
+<text x="1066" y="687" pointer-events="none">fixed size)</text>
+<rect x="40" y="482" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="MD-choice"/>
+<text x="46" y="495" pointer-events="none">MD-choice: Midday Jan 1: progress and a unique</text>
+<text x="46" y="507" pointer-events="none">choice are separate supplies; no symmetric root</text>
+<text x="46" y="519" pointer-events="none">choice exists</text>
+<rect x="380" y="482" width="280" height="40" rx="6" fill="white" stroke="#c62828" stroke-width="2" data-id="MD-transcript"/>
+<text x="386" y="495" pointer-events="none">MD-transcript: Midday Jan 1: when each request</text>
+<text x="386" y="507" pointer-events="none">returns the same value, every finite adaptive</text>
+<text x="386" y="519" pointer-events="none">client has the same transcript</text>
+<rect x="720" y="1714" width="280" height="40" rx="6" fill="white" stroke="#6a1b9a" stroke-width="2" data-id="MD-arity"/>
+<text x="726" y="1727" pointer-events="none">MD-arity: Midday Jan 1: a sign spread over t</text>
+<text x="726" y="1739" pointer-events="none">parts needs one joint read across all t</text>
+<rect x="40" y="538" width="280" height="40" rx="6" fill="white" stroke="#b8860b" stroke-width="2" data-id="MD-parity"/>
+<text x="46" y="551" pointer-events="none">MD-parity: Midday Jan 1: one held marker records</text>
+<text x="46" y="563" pointer-events="none">the parity of uses; exactly one use needs a</text>
+<text x="46" y="575" pointer-events="none">supplied never-decrease rule</text>
 <rect x="20" y="1884" width="14" height="14" fill="#b8860b"/><text x="40" y="1895">supplied</text>
 <rect x="170" y="1884" width="14" height="14" fill="#2e7d32"/><text x="190" y="1895">derived</text>
 <rect x="320" y="1884" width="14" height="14" fill="#c62828"/><text x="340" y="1895">countermodel</text>
