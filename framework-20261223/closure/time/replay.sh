@@ -13,15 +13,15 @@ if [ -n "${OBL:-}" ]; then F=G15.obl; "$OBL" run $F > "$T/o.json" 2>&1; grep -q 
   [ "$b" = 0 ] && ok "$F: $n judgments satisfied, each turned round alone is refused" || bad "$F: $b"; else echo "skip .obl (set OBL)"; fi
 (node beat.mjs exact > "$T/exact.log"; node beat.mjs kinds > "$T/signs.log") &
 node beat.mjs speed > "$T/speed.log" &
-(node beat.mjs five > "$T/five.log"; node beat.mjs tilt > "$T/tilt.log"; node full.mjs > "$T/full.log"; node readers.mjs > "$T/readers.log") &
-if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp kinds.lean Time.lean Carried.lean Shares.lean "$T/"; cd "$T"
-  if [ -n "${MATHPROJ:-}" ]; then (LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g")"; export LEAN_PATH; for f in Time Carried Shares; do (lean $f.lean < /dev/null; echo "exit $?") > $f.log 2>&1 & done; wait) &
+(node beat.mjs five > "$T/five.log"; node beat.mjs tilt > "$T/tilt.log"; node full.mjs > "$T/full.log"; node readers.mjs > "$T/readers.log"; node row.mjs > "$T/row.log") &
+if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp kinds.lean Time.lean Carried.lean Shares.lean Room.lean "$T/"; cd "$T"
+  if [ -n "${MATHPROJ:-}" ]; then (LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g")"; export LEAN_PATH; for f in Time Carried Shares Room; do (lean $f.lean < /dev/null; echo "exit $?") > $f.log 2>&1 & done; wait) &
   else echo "skip the proofs (set MATHPROJ)"; fi
   (lean -c kinds.c kinds.lean > /dev/null < /dev/null && leanc -O3 kinds.c -o kinds.bin && { ./kinds.bin laws > laws.log; (./kinds.bin travel; ./kinds.bin rank) > travel.log; }) &
   wait
   for f in laws travel; do same $f.log "$D/$f.log" "$f.log"; done
-  for f in Time Carried Shares; do [ -f $f.log ] && same $f.log "$D/$f.log" "$f.lean compiles, axioms as logged"; done
+  for f in Time Carried Shares Room; do [ -f $f.log ] && same $f.log "$D/$f.log" "$f.lean compiles, axioms as logged"; done
   cd "$D"
 else echo "skip the Lean program and proofs (set LEAN_BIN)"; wait; fi
-for f in exact signs speed five tilt; do same "$T/$f.log" $f.log "$f.log: gravity on the net"; done; same "$T/full.log" full.log "full.log: things and meanings"; same "$T/readers.log" readers.log "readers.log: readers as shares"
+for f in exact signs speed five tilt; do same "$T/$f.log" $f.log "$f.log: gravity on the net"; done; same "$T/full.log" full.log "full.log: things and meanings"; same "$T/readers.log" readers.log "readers.log: readers as shares"; same "$T/row.log" row.log "row.log: layers made by themselves"
 rm -rf "$T"; exit $fail

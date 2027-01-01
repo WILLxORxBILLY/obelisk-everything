@@ -35,7 +35,17 @@ Know a layer by its shares: which part of its things means v. The next layer is 
 - One layer more adds no more news than its makers bring. [Lean: `Shares.layer_news`]
 - So if the first layer and the makers of each layer are at most e apart, then after t layers all is at most (t + 1) e apart. **News can grow like a line, and never by a factor.** Any makers, other ones at each layer. [Lean: `at_most_a_line`, `no_factor`]
 - A thing that means what nothing meant before brings no surprise. The number on its links changes by no more than the readers do. [Lean: `link_news`]
-- If each layer is made by itself, each depth can double the news, and not more. But it also doubles the starts in each thing. So counted in starts it is a line again. [Lean: `at_most_doubled`]
+- **If each layer is made by itself,** each depth can double the news at most, for any start. [Lean: `at_most_doubled`] But while there is room it does far less. Where an act touches nothing, all cancels. Let one start touch at most the part k of all starts. Then, as long as the starts in a thing are no more than 1/(2k), **all depths together make the news at most e² = 7.4 times as large.** [Lean: `Room.while_there_is_room`] That is as long as a past is small beside the start, and that is also when there is room (run 85).
+
+So it does not matter for this whether a layer of time is an act or a depth. The framework session suggests: a depth, where nothing is supplied that breaks the symmetry. [Not checked by me]
+
+| Each layer made by itself, 64 starts in a row | Depth 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| News, one start changed | 1.00 | 1.03 | 1.06 | 1.09 | 1.11 | 1.13 | 1.15 | 1.17 |
+| **News, a slow wave** | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** |
+| News, every other start | 1.00 | 1.00 | 1.00 | 0.99 | 0.99 | 0.98 | 0.97 | 0.96 |
+
+[Program: `row.log`; the theorem covers depth 0 to 4 here]
 
 Measured on a row of 16 starts, both ways of making: the news on links never went above 1.16 times the news in the starts, and then it fell. [Program: `readers.log`]
 
@@ -54,7 +64,7 @@ Measured on a row of 16 starts, both ways of making: the news on links never wen
 
 **A correction of my own.** In the second part of this run I closed the joint in another way: a finite start, and a register that is full. That is proved (`Carried.lean`): things are made without end, but from a finite start only finitely many meanings can ever be made, so news that is small on all of them stays small. But it had a price that I had not seen. A full register has time and no space. So that condition is out. The proof here does not use it. And `Carried.new_is_free`, that news on a new meaning can be anything, holds for any number one likes to put on meanings. It does not hold for shares of readers.
 
-**What is put in:** the number on a link is the share of the readers that tell its ends apart. The makers of each layer are no further apart than e. And each beat that the law allows can also happen, so that no growing one can hide. For an endless start each finite stretch is treated by itself: the bounds do not name the number of meanings. [Mine]
+**What is put in:** the number on a link is the share of the readers that tell its ends apart. If the makers of a layer come from outside it, they are no further apart than e. If they come from the layer itself, nothing is put in, but the proof holds only while the past is small beside the start. And each beat that the law allows can also happen, so that no growing one can hide. For an endless start each finite stretch is treated by itself: the bounds do not name the number of meanings. [Mine]
 
 ## 2. Time
 
@@ -138,7 +148,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 | Before (run 87) | Now |
 |---|---|
 | Near: a link reads only what shares a cell with it | **Finite reach,** and we look from afar |
-| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, the number on a link is the share of the readers that tell its ends apart, the makers of each layer bring no more than small news, and each beat that the law allows can happen |
+| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, the number on a link is the share of the readers that tell its ends apart, makers from outside a layer bring no more than small news, the past is small beside the start, and each beat that the law allows can happen |
 | A start with room, a number of directions | The same |
 | One number for each link | The same |
 | Two-way for numbers; first order | The same |
@@ -162,7 +172,7 @@ One number of the world stands now on top of the list: **why four directions?** 
 
 ## 10. How it was checked
 
-- `Time.lean`: 8 main theorems, `Shares.lean`: 8, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
+- `Time.lean`: 8 main theorems, `Shares.lean`: 8, `Room.lean`: 5, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
 - `kinds.lean`: exact modulo 2³¹ − 1. That can only make a count of laws too large. The ten laws of run 87 give 10 from below.
 - `beat.mjs`: the law of run 87 for any metric; `exact` in whole numbers, the rest in rounded ones.
 - `G15.obl`: 5 judgments, all satisfied, and each one turned round alone is refused.
@@ -173,6 +183,7 @@ One number of the world stands now on top of the list: **why four directions?** 
 |---|---|
 | `Time.lean`, `Time.log` | Sections 1, 2, 3, 5 |
 | `Shares.lean`, `Shares.log`, `readers.mjs`, `readers.log` | Section 1: readers as shares |
+| `Room.lean`, `Room.log`, `row.mjs`, `row.log` | Section 1: each layer made by itself, while there is room |
 | `Carried.lean`, `Carried.log`, `full.mjs`, `full.log` | Section 1: things and meanings from a finite start |
 | `G15.obl`, `time_obl.awk` | Two-way, and yet an order |
 | `kinds.lean`, `laws.log`, `travel.log` | Sections 4 and 5 |
