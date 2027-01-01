@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a refusal survive a turn? · Origin 78–79</title><style>
+:root{--ink:#102e37;--muted:#456268;--sea:#006b69;--orange:#aa3916;--paper:#faf9f3;--navy:#0b2330;--line:#c5d5d3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header,main,footer{max-width:1250px;margin:auto;padding:0 25px}
+header,footer,.row,.selector,.tags{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-top:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+small,header,footer,.eyebrow,output,th{font:600 12px/1.5 'DejaVu Sans Mono',monospace;letter-spacing:1.2px;text-transform:uppercase}
+header a{color:var(--sea);text-decoration:none}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(37px,5.5vw,72px);margin:14px 0 16px}h2{font-size:clamp(29px,3.7vw,43px);margin:9px 0 13px}h3{font-weight:600;font-size:20px}
+p{color:var(--muted);max-width:850px}section{padding:40px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--sea)}.brand{color:#087169}.brand i{background:#086c6a;box-shadow:6px 0 #dc592a;display:inline-block;width:8px;height:13px;transform:skew(-18deg);margin:0 16px 0 4px}
+button,select{color:var(--ink);background:white;border:1px solid #b4ccca;border-radius:7px;padding:10px 13px;font:600 14px system-ui;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db6429}button.active,button:hover{background:var(--sea);color:white;border-color:var(--sea)}button:disabled{opacity:.45;cursor:auto}
+.selector{justify-content:flex-start;margin:24px 0 16px;gap:12px}.selector label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.panel{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(295px,1fr);border-radius:14px;overflow:hidden;background:white;border:1px solid #cbdbd7}
+.figure{background:var(--navy);display:grid;align-items:center}.figure svg{width:100%;display:block}.side{padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.side p{font-size:15px}.side b{font-size:21px;font-weight:600}.measure{border-top:1px solid var(--line);padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.note{margin-top:12px;font-size:14px}.bad{color:var(--orange)}.ok{color:var(--sea)}
+.pill{padding:12px 15px;background:#e9f1ef;border-radius:8px;color:var(--ink);font-size:14px}.pill strong{font-family:monospace}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}.strip{margin:17px 0;display:flex;gap:12px;align-items:center}input[type=range]{flex:1;min-width:55px;accent-color:var(--sea)}
+.hold{display:flex;gap:7px;flex-wrap:wrap}.hold button{font-size:13px;font-family:monospace;min-width:53px}.scroll{overflow-x:auto}.scroll svg{display:block;min-width:780px;width:100%}
+.card{padding:20px;background:white;border-radius:12px;border:1px solid var(--line);margin:22px 0 12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.three p{font-size:15px}.three article{border-top:3px solid var(--sea);padding:14px 0}
+footer{padding-top:25px;padding-bottom:36px}details{padding:18px 0}summary{cursor:pointer;color:var(--sea);font-weight:600}
+[data-v]{cursor:pointer}[data-v]:focus circle,[data-v]:hover circle{stroke:white;stroke-width:3px}code{font-family:monospace}
+@media(max-width:880px){.panel,.three{grid-template-columns:1fr}.side{padding:18px}.side p{max-width:100%}section{padding:27px 0}.card{padding:10px}header,main,footer{padding-left:15px;padding-right:15px}.selector label{flex-wrap:wrap}}
+@media(max-width:480px){.figure{overflow:auto;display:block}.figure svg{min-width:0}.side{padding:14px}.tabs button{font-size:13px;padding:9px}.strip{gap:6px}output{font-size:10px;letter-spacing:0}}
+</style></head>
+<body><header><span class="brand"><i></i>Obelisk &nbsp; / &nbsp; Origin 78–79</span><span><a href="#cut">Cuts</a> · <a href="#history">Histories</a> · <a href="#distance">Distance</a></span></header>
+<main>
+<section id="cut"><div class="eyebrow">01 / The refused encounter</div>
+<h1>Can a refusal survive a turn?</h1>
+<p>At the middle of each gate, grade 100 compares silently with X. Every possible fifth hit makes that comparison positive. Which residents would have to move together to preserve every current silence?</p>
+<div class="selector"><label>Bank <select id="bank"><option>E</option><option>U</option></select></label>
+<label>History <select id="word"></select></label><button id="mirror">Mirror history</button><button id="export">Save diagram</button></div>
+<div class="tabs" id="presets"><button data-mode="live">X alone</button><button data-mode="pair">X and 100</button><button data-mode="block">Smallest safe set</button><button data-mode="price">Keep 100 fixed</button><button data-mode="serial">One at a time</button></div>
+<div class="panel">
+<div class="figure" id="network"></div>
+<div class="side" aria-live="polite"><small class="eyebrow" id="mode"></small><h3 id="verdict"></h3><p id="story"></p><div id="stats"></div><div id="math" class="pill"></div></div>
+</div>
+<div class="strip"><button id="play" aria-label="Play serial sequence">▶</button><span>Serial order</span><input type="range" id="step" min="0" value="1" max="8" aria-label="Serial prefix"><output id="prefix"></output></div>
+<div class="hold" id="buttons"></div>
+<p class="note">Choose a socket or button to toggle that recipient. Each edge is an initially silent pair hit at both ends by the actor. A cut edge becomes positive. The joint update is a proposed atomic extension. Only X changes in the original script.</p>
+<details><summary>Why these are the exact costs</summary><p>Every actor hit adds the same grade to its recipient. For two recipients hit by the actor, the old comparison changes by the XOR of their move bits. Hence an unbroken component must move as one unit. With X moving and 100 fixed, minimizing broken pairs is an edge cut. Serial mode minimizes the peak number broken after any prefix of one pass through the smallest component. It counts only the original silent pairs, without renewing any new silences mid-pass.</p><p id="cutlist"></p></details>
+</section>
+<section id="history"><div class="eyebrow">02 / What a release pays for</div><h2>One gate, three different promises</h2>
+<p>Follow X through the eight effective calls. The stationary refusal by grade 100 sits just after hit 4. The witness W holds grade 164. Each column is a completed hit, including its signed target value.</p>
+<div class="card"><div class="scroll" id="timeline"></div></div>
+<div class="row"><button id="savehist">Save timeline</button><span id="counts"></span></div>
+<div class="three">
+<article><h3>One issued refusal</h3><p>Keep the middle reply to grade 100 valid. The fifth hit must cross a release boundary, even when W sees no change.</p></article>
+<article><h3>All residents against W</h3><p>Three rises from 0 to 1 require release. Each fall from 1 to 0 creates a new silence.</p></article>
+<article><h3>Include positive products</h3><p>Every fall also breaks a silent product query. In total, six writes require release. A stored old product and a product evaluated again on changed inputs have different meanings.</p></article>
+</div></section>
+<section id="distance"><div class="eyebrow">03 / Earliest possible failure</div><h2>How long can the silence last?</h2>
+<p>Here edges are positive comparisons. Remove an actor from the menu or use a shortcut. The shortest positive path between W and C sets the first possible violation, even if internal actors can themselves be written.</p>
+<div class="tabs"><button id="chain">Chain</button><button id="shortcut">Shortcut</button><button id="fork">Two routes</button><button id="savepath">Save path</button></div>
+<div class="panel"><div class="figure" id="graph"></div><div class="side"><small class="eyebrow">Eligible internal actors</small><div id="pool" class="hold"></div><h3 id="bound"></h3><p id="proof"></p><div id="route" class="pill"></div></div></div>
+<div class="strip"><button id="back">−</button><input type="range" id="advance" min="0" max="4" value="0" aria-label="Shortest path step"><button id="next">+</button><output id="length"></output></div>
+<p class="note">This is a separate experiment with a fixed actor menu and no release. The path proves existence. Its display supplies no autonomous routing or physical access.</p></section>
+</main><footer>F2 · F8 · F18 · F19 · F22 <span>Exact finite controls / no physical actuation inferred</span></footer>
+<script>const bankData=__DATA__
+__SCRIPT__</script></body></html>

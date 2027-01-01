@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can otherness make refusal persist?**](REFUSAL.md) · [Interactive cuts](refusal.html) · [Nearest breach](REPORT-78.md) · [Release boundaries](REPORT-79.md)
+
 [**Can a witness protect itself?**](CUSTODY.md) · [3D atlas](custody.html) · [Plates](evidence/cu-plates.pdf) · [CAD](evidence/cu-CAD.zip) · [Reuse](REPORT-76.md) · [Exact inputs](REPORT-77.md)
 
 [**The missing connection**](PASSAGE.md) · [Explore](passage.html) · [The primitive limit](REPORT-74.md) · [Exact signed detours](REPORT-75.md)

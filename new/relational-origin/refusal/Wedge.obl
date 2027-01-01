@@ -1,0 +1,43 @@
+model Path {
+ port [w,a,x,z]
+ compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+line wa = line(w,a)
+line ax = line(a,x)
+line wx = compose(wa,ax)
+prove compose(wa,ax)
+x0 = turn(w,x)
+x1 = turn(a,x0)
+w1 = turn(a,w)
+x2 = turn(a,x1)
+read fixed = [compare(w,x0),compare(w,x1),compare(w,x2)]
+read transported = [compare(w,x0),compare(w1,x1),compare(w,x2)]
+read blank = other(fixed,fixed)
+prove force(blank,0,transported,0)
+prove force(blank,0,fixed,"free")
+refute covers(transported,fixed)
+read endpoint = [compare(w,x),compare(w,x2)]
+prove force(other(endpoint,endpoint),0,endpoint,0)
+case hits = [x,x1,w,w1,other(x,z),other(x1,z),other(w,z),other(w1,z)]
+read now = compare(w,hits)
+case later = [turn(a,x),turn(a,x1),turn(a,w),turn(a,w1),turn(a,other(x,z)),turn(a,other(x1,z)),turn(a,other(w,z)),turn(a,other(w1,z))]
+read after = compare(w,later)
+read same = compare(w1,later)
+prove reuse(hits,now,[turn(a)])
+prove reversible(hits,now,now,[turn(a)])
+prove force(now,0,after,1)
+prove force(now,1,after,0)
+prove force(now,0,same,0)
+prove force(now,1,same,1)
+case probes = [w,a,x,z]
+case lhs = [turn(a,turn(w,w)),turn(a,turn(w,a)),turn(a,turn(w,x)),turn(a,turn(w,z))]
+case rhs = [turn(w1,turn(a,w)),turn(w1,turn(a,a)),turn(w1,turn(a,x)),turn(w1,turn(a,z))]
+read d0 = other(compare(w,lhs),compare(w,rhs))
+read d1 = other(compare(a,lhs),compare(a,rhs))
+read d2 = other(compare(x,lhs),compare(x,rhs))
+read d3 = other(compare(z,lhs),compare(z,rhs))
+read zero = other(d0,d0)
+prove force(zero,0,d0,0)
+prove force(zero,0,d1,0)
+prove force(zero,0,d2,0)
+prove force(zero,0,d3,0)
