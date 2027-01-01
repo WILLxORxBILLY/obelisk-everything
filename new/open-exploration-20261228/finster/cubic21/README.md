@@ -1,6 +1,6 @@
 # 21 · Cubic moments, inverse columns and a sixteen-site packing theorem
 
-[Atlas, 133 offline views](atlas/Cubic.html) · [Replay](Replay.md) · [Starting checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a6b90b8ccd88a65dbddfc581d110c80fc9ab1f21/new/open-exploration-20261228/finster/closure20) · [Earlier results](../README.md)
+[Atlas, 134 offline views](atlas/Cubic.html) · [Replay](Replay.md) · [Starting checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a6b90b8ccd88a65dbddfc581d110c80fc9ab1f21/new/open-exploration-20261228/finster/closure20) · [Earlier results](../README.md)
 
 **The unrestricted crossing remains open.** W and D attain $S+(7/172)T=47/2752$, or $L=47/50$. We have no cheaper iid population and no proof that all other laws cost more. The main new results are a geometric packing theorem, a positive finite stopping test and a separate inverse test that charges angular and spectral constraints to the same population. [Report 134](pack/README.md) is the shortest route to the new stopping rule.
 
@@ -22,7 +22,7 @@ At the initial search level the conclusion of [134](pack/README.md) is therefore
 * **Two incompatible marks** with exact rows at the same putative minimum, and at most 24 priced sites. The permitted excess above that minimum is at most the measured Gram variance divided by 21.
 * **At most sixteen groups** of diameter at most $1/2$ and at most 26 priced sites total. Only variation inside those groups pays for the excess. The factor is at most $11/80$, sharp for the abstract rounding problem. At 29 sites it falls below one tenth.
 
-All weights in both tests are nonnegative. Increasing the allowance gives an equivalence for sign **and equality** by local coercivity. Passing any one level proves the conjecture. We have not ruled out either system at a common level.
+All weights in both tests are nonnegative. Increasing the allowance gives an equivalence for sign **and equality** by local coercivity. Passing any one level proves the conjecture. [135](rotate/README.md) gives an exact survivor through level 99,988. It also gives a stronger test on the full packing, with nine priced sites and seventeen common marks at level 26. The combined tests remain open.
 
 ## What the inverse adds
 
@@ -40,5 +40,6 @@ Two numerical traps are resolved exactly. The earlier pivot rule accepts altered
 | [132](stop/README.md) | Signed Schur reduction and a last-row correction | [143](atlas/143-stop.png) |
 | [133](cells/README.md) | Sharp measured variation bound for positive samples | [144](atlas/144-groups.png) |
 | [134](pack/README.md) | Robust Clifford packing and the positive stopping rule | [145](atlas/145-pack.png) |
+| [135](rotate/README.md) | A rotated demicube passes the two rows at positive price. Retaining all seventeen marks excludes this support | [146](atlas/146-turn.png) |
 
 The [earlier upper interval and budget results](../closure20/README.md) are unchanged. The comparison algebra supplies the Clifford geometry. The Hermitian representation, price, independent sampling law and constraints remain explicit inputs. The [native records](../closure20/Ledger.md) do not implement a real-valued anticommutator measurement or supply a physical sampler.

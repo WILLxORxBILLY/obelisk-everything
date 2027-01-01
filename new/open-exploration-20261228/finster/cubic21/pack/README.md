@@ -74,3 +74,5 @@ We check the sole quota issue at $N=26,l=16$ without any mass floor. If all $u_j
 At the initial level **24 priced sites plus two marks**, or **26 priced sites in at most sixteen groups**, suffice for this relaxation. The costs include all cross terms and self terms. At 29 the measured-scatter factor in both branches is at most one tenth. The new test is a finite criterion. It gives neither a bound on the first passing level nor a proof that such a level exists.
 
 [Actual model products](check.py) · [Independent rank and sign calculation](replay.py) · [Tolerance table](margin.csv) · [Scalar formal checks](Clifford.lean) · [Dependencies](lean.log). No binary execution, sampling rule or identification of source follows from this conditional geometry.
+
+[Report 135](../rotate/README.md) gives a new rotated support passing the first branch through level 99,988, and a stronger joint packing test.

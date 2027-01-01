@@ -1,4 +1,4 @@
-# Reproduce Reports 127–134
+# Reproduce Reports 127–135
 
 [Results](README.md) · [Runner](verify.sh) · [Exact output](verification.log) · [Atlas regression](atlas/render.log) · [Previous bundle](../closure20/Replay.md)
 
@@ -24,8 +24,8 @@ cmp render.log render-local.log
 sha256sum -c images.sha256
 ~~~
 
-Each independent reader runs before its corresponding generator. The eight pairs compare against committed logs. The readers use different routes where material, including separate polynomial interpolation, a complete dyadic partition and homogeneous leaf coefficients for Report 129. Some generators write the same CSV files again. The 29 Lean lemmas check scalar steps in seven files. The runner rejects errors, warnings, unfinished proofs and explicit axiom declarations there. The Hilbert space, compactness, rounding, local geometry and stopping arguments are written proofs.
+Each independent reader runs before its corresponding generator. The nine pairs compare against committed logs. The readers use different routes where material, including separate polynomial interpolation, a complete dyadic partition and homogeneous leaf coefficients for Report 129. Some generators write the same CSV files again. The 32 Lean lemmas check scalar steps in eight files. The runner rejects errors, warnings, unfinished proofs and explicit axiom declarations there. The Hilbert space, compactness, rounding, local geometry and stopping arguments are written proofs.
 
 The native replay uses the existing Actual, Window and Selected controls, including 33 judgments, their individual reversals and the profile-to-port refusal. Those tests concern the declared discrete comparison layer. They supply neither a physical execution nor a formal verification of the variational inequality.
 
-[Build script](atlas/build.py) uses the previous offline atlas and [eight new views](atlas/extra.js). [Rendering](atlas/render.py) uses offline Chromium, checks all 133 views and 130 mobile layouts, exercises sliders and earlier controls and saves eight static plates. The HTML requires no server. Figures display rounded values. Font and browser differences can change raster digests. The [image manifest](atlas/images.sha256) describes the recorded environment. For previous computational results follow their own pinned replay instructions.
+[Build script](atlas/build.py) uses the previous offline atlas and [nine new views](atlas/extra.js). [Rendering](atlas/render.py) uses offline Chromium, checks all 134 views and 131 mobile layouts, exercises sliders and earlier controls and saves nine static plates. The HTML requires no server. Figures display rounded values. Font and browser differences can change raster digests. The [image manifest](atlas/images.sha256) describes the recorded environment. For previous computational results follow their own pinned replay instructions.

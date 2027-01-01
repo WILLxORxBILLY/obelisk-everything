@@ -536,3 +536,7 @@ The distinction left open by these results concerns the domain of execution itse
 ## 124 · Positive weights and the packing alternative
 
 [Reports 133–134](finster/cubic21/pack/README.md) give a second reduction with positive populations. Seventeen separated sites force a pair outside the reference tolerances. Otherwise sixteen small groups suffice, with a sharp general measured-scatter factor 11/80 at 26 sites. The two exact false controls through levels 270 and 258 are excluded on their original supports. No level has been proved empty.
+
+## 125 · Two marked rows lose fifteen companions
+
+[Report 135](finster/cubic21/rotate/README.md) gives a rational single-site rotation with strictly positive definite price passing the two-mark test through 99,988. The stronger seventeen-mark criterion rejects this support. No global level or actual iid saving is established.

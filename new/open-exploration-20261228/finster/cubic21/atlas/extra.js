@@ -125,7 +125,7 @@ function pack21(){
  'The demicube attains the sharp packing count of sixteen. Select a site to see its cosine classes. A hypothetical seventeenth compatible site would require six nearly anticommuting directions and too many independent matrix products.',
  ['rows21','Demicube • five-sign coordinates',slider17('point21','Marked site, indexed from zero',15,4)],
  ['limit21','22 products in 16 complex dimensions',slider17('error21','Anticommutator defect × 10⁶',60,30)],
- 'Left • each row is an actual demicube site. Right • the green region gives the proved tolerance. Beyond it the line only shows the rank estimate. The positive test uses 24 priced sites plus two marks, or up to 26 priced sites in small groups. No level is certified empty.');
+ 'Left • each row is an actual demicube site. Right • the green region gives the proved tolerance. Beyond it the line only shows the rank estimate. The positive test uses 24 priced sites plus two marks, or up to 26 priced sites in small groups. The next view shows why two marks alone can mislead.');
  wire('point2112 error2112',()=>{
  let j=k12('point21'),a=span20(15,i=>{let v=span20(3,k=>1-2*((i>>k)&1));return [...v,v.reduce((p,u)=>p*u,1)]}),s='';
  for(let i=0;i<16;i++){
@@ -162,5 +162,27 @@ function groups21(){
  s+=line(58,Y(.1),531,Y(.1),A,1.8);
  for(let [k,c] of [[2,V],[3,G]])s+=graph19(a.map(z=>[z[0],z[k]]),X,Y,j,c);
  chart16('rates21',[[V,'All masses'],[G,'Uniform'],[A,'One tenth']],s,[['Sites',26+j],['All masses',fmt(a[j][2],5)],['Uniform',fmt(a[j][3],5)]]);
+ });
+}
+function rotate21(){
+ plate18(135,'Adversarial control','Two exact rows can conceal a positive price',
+ 'Rotate one site of the demicube and adjust the masses so both marked rows are zero. The two-point test accepts this positive definite table to a high level. Keeping the entire seventeen-point packing would rule out this support.',
+ ['cost21','True excess and accepted level',slider17('turn21','Rotation index, n = 100 + 10 × index',149,140)],
+ ['edges21','Contacts of the turned site',slider17('site21','Neighbor index, zero starts at one',14,0)],
+ 'The exact data use rational half-angle parameter 1 / n. The 15 neighbors are grouped by sign pattern. Four formerly zero hinges become positive. The other eleven keep their off-diagonal price. The graph scales the excess by a million.');
+ wire('turn2112 site2112',()=>{
+ let j=k12('turn21'),r=data21.turn[j],n=r[0],u=k12('site21'),a=data21.turn,X=x=>x18((x-100)/1490),Y=y=>y18(y/125);
+ let s=dots17(X,Y,[100,400,700,1000,1300,1590],[0,30,60,90,120],'n','scaled value');
+ for(let [k,c,f] of [[5,G,1e6],[7,A,.001]])s+=graph19(a.map(v=>[v[0],f*v[k]]),X,Y,j,c);
+ chart16('cost21',[[G,'Excess × 10⁶'],[A,'Last level / 1,000']],s,[['n',n],['Excess × 10⁶',fmt(1e6*r[5],4)],['Last level',r[7]]]);
+ let b=2*n/(1+n*n),d=b/n,h=b*(3+b)/10,l=d*(3+d)/10;
+ s='';
+ for(let k=0;k<15;k++){
+    let z=2*Math.PI*k/15-Math.PI/2,x=275+172*Math.cos(z),y=166+134*Math.sin(z),co=k<3?A:k===3?V:steel21;
+    s+=line(275,166,x,y,co,k===u?5:2)+pt(x,y,9,co);
+    if(k===u)s+=ring21(x,y,14,N);
+ }
+ s+=pt(275,166,12,G);
+ chart16('edges21',[[G,'Turned'],[A,'Three first order'],[V,'One second order'],[steel21,'Fixed']],s,[['Neighbor',u+1],['Gain in K',((u<3?h:u===3?l:0)*40/49).toExponential(2)],['Marked mass',fmt(r[2],7)]]);
  });
 }

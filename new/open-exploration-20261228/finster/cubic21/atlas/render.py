@@ -13,7 +13,7 @@ with sync_playwright() as e:
     page.set_content(Path('Cubic.html').read_text())
     assert not errors,errors
     def tab(i):
-        page.locator('nav button').nth(i+34).click()
+        page.locator('nav button').nth(i+35).click()
     def check():
         assert not errors,errors
         assert not page.locator('main svg [fill=""], main svg [fill="undefined"]').count()
@@ -29,9 +29,9 @@ with sync_playwright() as e:
     def pick(sel,j): page.locator('#'+sel).select_option(str(j))
     def slider(sel,j):page.locator('#'+sel).evaluate("(el,n)=>{el.value=n;el.dispatchEvent(new Event('input'))}",j)
     for i,(name,ids) in enumerate([
-        ('145-pack',['point21','error21']),('144-groups',['count21','total21']),('138-round',['obs21','sample21']),('139-split',['mean21','case21']),('140-rank',['shell21','harm21']),
+        ('145-pack',['point21','error21']),('146-turn',['turn21','site21']),('144-groups',['count21','total21']),('138-round',['obs21','sample21']),('139-split',['mean21','case21']),('140-rank',['shell21','harm21']),
         ('141-quartic',['dim21','width21']),('142-cone',['mark21','raise21']),('143-stop',['shift21','level21'])]):
-        tab(i-34);snap(name)
+        tab(i-35);snap(name)
         for q in ids:
             page.evaluate("""sel=>{
                 let e=document.querySelector('#'+sel+'12');
@@ -149,9 +149,9 @@ with sync_playwright() as e:
             fr.locator('#weak').click()
             assert fr.locator('#pair').inner_text()=='Pair 267404'
         if i==98:fr.locator('h1').filter(has_text='gap').first.wait_for()
-        print(i+34,fr.locator('h1').first.inner_text())
+        print(i+35,fr.locator('h1').first.inner_text())
     page.set_viewport_size(dict(width=385,height=750))
-    for i in range(-34,96):
+    for i in range(-35,96):
         tab(i);check()
     browser.close()
-    print("PASS 133 offline views, 130 mobile layouts, sliders, all 168 configurations, both profile orders, audit picks and prior controls.")
+    print("PASS 134 offline views, 131 mobile layouts, sliders, all 168 configurations, both profile orders, audit picks and prior controls.")
