@@ -8,10 +8,10 @@ def augment(T,M):
         constraints.extend(x for x in row if x)
         constraints.extend(x&y for x,y in itertools.combinations(row,2) if x&y)
     return {x:v|(pack(z>>x&1 for z in constraints)<<48) for x,v in T.items()}
-def layers(g,M,m):
+def layers(g,M,m,finalize=finish,active=range(6)):
     # Discover a basis of outputs using minimum paired cost across the entire
     # nonzero span. No separate optimization of history coefficients.
-    n,V=start(g);D=decoder(n)
+    n,V=start(g);dec=decoder(n);D=[dec[i] for i in active]
     A=wires(g);J=Span(A);assert all(not J.residual(z) for row in M for z in row)
     @functools.lru_cache(None)
     def possible(x):return [] if not J.residual(x) else None
@@ -39,7 +39,7 @@ def layers(g,M,m):
         calls.append([i,edges])
     restore=space(basis)
     outputs=[n.parity([products[i] for i in restore(1<<j)]) for j in range(12)]
-    return finish(n,outputs,m),dict(chosen=calls,pairChoices=work,overlapQueries=possible.cache_info().misses)
+    return finalize(n,outputs,m),dict(chosen=calls,pairChoices=work,overlapQueries=possible.cache_info().misses)
 def check_rank(M):
     # Flatten output and request into joint coordinates. Rank certificates
     # modulo constants use the all-zero unused row as the baseline.
