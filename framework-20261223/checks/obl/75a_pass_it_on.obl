@@ -1,0 +1,182 @@
+# Step 310. Origin's roster U of rank 6. Things stand in a line: t0 to t5 are the start. Each in turn meets all that stand before it and are other to it. Inside a turn the order is such that each act shares a maker with the act just before it.
+# What is decided here: each act of the path happens (its two are other), and each pair that is left out is silent. That neighbours share a maker can be read off the names.
+model Roster {
+  port [t0, t1, t2, t3, t4, t5]
+  compare = [[0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 0, 1], [1, 1, 0, 1, 1, 1], [0, 0, 1, 0, 1, 1], [1, 0, 1, 1, 0, 0], [0, 1, 1, 1, 0, 0]]
+}
+case all = [t0, t1, t2, t3, t4, t5]
+zero = other(t0, t0)
+read none = compare(zero, all)
+t6 = other(t2, t0)
+t7 = other(t0, t2)
+# t2 and t0: both acts happen, t6 and t7
+read z1 = compare(other(turn(t2, t0), t6), all)
+prove force(none, 0, z1, 0)
+t8 = other(t2, t1)
+t9 = other(t1, t2)
+# t2 and t1: both acts happen, t8 and t9, shares t2 with the act before
+read z2 = compare(other(turn(t2, t1), t8), all)
+prove force(none, 0, z2, 0)
+t10 = other(t3, t2)
+t11 = other(t2, t3)
+# t3 and t2: both acts happen, t10 and t11, shares t2 with the act before
+read z3 = compare(other(turn(t3, t2), t10), all)
+prove force(none, 0, z3, 0)
+t12 = other(t4, t2)
+t13 = other(t2, t4)
+# t4 and t2: both acts happen, t12 and t13, shares t2 with the act before
+read z4 = compare(other(turn(t4, t2), t12), all)
+prove force(none, 0, z4, 0)
+t14 = other(t4, t0)
+t15 = other(t0, t4)
+# t4 and t0: both acts happen, t14 and t15, shares t4 with the act before
+read z5 = compare(other(turn(t4, t0), t14), all)
+prove force(none, 0, z5, 0)
+t16 = other(t4, t3)
+t17 = other(t3, t4)
+# t4 and t3: both acts happen, t16 and t17, shares t4 with the act before
+read z6 = compare(other(turn(t4, t3), t16), all)
+prove force(none, 0, z6, 0)
+t18 = other(t5, t3)
+t19 = other(t3, t5)
+# t5 and t3: both acts happen, t18 and t19, shares t3 with the act before
+read z7 = compare(other(turn(t5, t3), t18), all)
+prove force(none, 0, z7, 0)
+t20 = other(t5, t2)
+t21 = other(t2, t5)
+# t5 and t2: both acts happen, t20 and t21, shares t5 with the act before
+read z8 = compare(other(turn(t5, t2), t20), all)
+prove force(none, 0, z8, 0)
+t22 = other(t5, t1)
+t23 = other(t1, t5)
+# t5 and t1: both acts happen, t22 and t23, shares t5 with the act before
+read z9 = compare(other(turn(t5, t1), t22), all)
+prove force(none, 0, z9, 0)
+t24 = other(t6, t1)
+t25 = other(t1, t6)
+# t6 and t1: both acts happen, t24 and t25, shares t1 with the act before
+read z10 = compare(other(turn(t6, t1), t24), all)
+prove force(none, 0, z10, 0)
+t26 = other(t6, t2)
+t27 = other(t2, t6)
+# t6 and t2: both acts happen, t26 and t27, shares t6 with the act before
+read z11 = compare(other(turn(t6, t2), t26), all)
+prove force(none, 0, z11, 0)
+t28 = other(t6, t3)
+t29 = other(t3, t6)
+# t6 and t3: both acts happen, t28 and t29, shares t6 with the act before
+read z12 = compare(other(turn(t6, t3), t28), all)
+prove force(none, 0, z12, 0)
+t30 = other(t6, t5)
+t31 = other(t5, t6)
+# t6 and t5: both acts happen, t30 and t31, shares t6 with the act before
+read z13 = compare(other(turn(t6, t5), t30), all)
+prove force(none, 0, z13, 0)
+t32 = other(t6, t0)
+t33 = other(t0, t6)
+# t6 and t0: both acts happen, t32 and t33, shares t6 with the act before
+read z14 = compare(other(turn(t6, t0), t32), all)
+prove force(none, 0, z14, 0)
+t34 = other(t7, t0)
+t35 = other(t0, t7)
+# t7 and t0: both acts happen, t34 and t35, shares t0 with the act before
+read z15 = compare(other(turn(t7, t0), t34), all)
+prove force(none, 0, z15, 0)
+t36 = other(t7, t2)
+t37 = other(t2, t7)
+# t7 and t2: both acts happen, t36 and t37, shares t7 with the act before
+read z16 = compare(other(turn(t7, t2), t36), all)
+prove force(none, 0, z16, 0)
+t38 = other(t7, t3)
+t39 = other(t3, t7)
+# t7 and t3: both acts happen, t38 and t39, shares t7 with the act before
+read z17 = compare(other(turn(t7, t3), t38), all)
+prove force(none, 0, z17, 0)
+t40 = other(t7, t5)
+t41 = other(t5, t7)
+# t7 and t5: both acts happen, t40 and t41, shares t7 with the act before
+read z18 = compare(other(turn(t7, t5), t40), all)
+prove force(none, 0, z18, 0)
+t42 = other(t7, t1)
+t43 = other(t1, t7)
+# t7 and t1: both acts happen, t42 and t43, shares t7 with the act before
+read z19 = compare(other(turn(t7, t1), t42), all)
+prove force(none, 0, z19, 0)
+# t1 and t0 are silent: left out
+read z20 = compare(other(turn(t1, t0), t0), all)
+prove force(none, 0, z20, 0)
+# t3 and t0 are silent: left out
+read z21 = compare(other(turn(t3, t0), t0), all)
+prove force(none, 0, z21, 0)
+# t3 and t1 are silent: left out
+read z22 = compare(other(turn(t3, t1), t1), all)
+prove force(none, 0, z22, 0)
+# t4 and t1 are silent: left out
+read z23 = compare(other(turn(t4, t1), t1), all)
+prove force(none, 0, z23, 0)
+# t5 and t0 are silent: left out
+read z24 = compare(other(turn(t5, t0), t0), all)
+prove force(none, 0, z24, 0)
+# t5 and t4 are silent: left out
+read z25 = compare(other(turn(t5, t4), t4), all)
+prove force(none, 0, z25, 0)
+# t6 and t4 are silent: left out
+read z26 = compare(other(turn(t6, t4), t4), all)
+prove force(none, 0, z26, 0)
+# t7 and t4 are silent: left out
+read z27 = compare(other(turn(t7, t4), t4), all)
+prove force(none, 0, z27, 0)
+# t7 and t6 are silent: left out
+read z28 = compare(other(turn(t7, t6), t6), all)
+prove force(none, 0, z28, 0)
+# If one thing meets all at once: whatever it makes is other to it, so only some meanings grow. Shown for t0 and all that is there
+case here = [t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33, t34, t35, t36, t37, t38, t39, t40, t41, t42, t43]
+m0 = turn(t0, t0)
+m1 = turn(t0, t1)
+m2 = turn(t0, t2)
+m3 = turn(t0, t3)
+m4 = turn(t0, t4)
+m5 = turn(t0, t5)
+m6 = turn(t0, t6)
+m7 = turn(t0, t7)
+m8 = turn(t0, t8)
+m9 = turn(t0, t9)
+m10 = turn(t0, t10)
+m11 = turn(t0, t11)
+m12 = turn(t0, t12)
+m13 = turn(t0, t13)
+m14 = turn(t0, t14)
+m15 = turn(t0, t15)
+m16 = turn(t0, t16)
+m17 = turn(t0, t17)
+m18 = turn(t0, t18)
+m19 = turn(t0, t19)
+m20 = turn(t0, t20)
+m21 = turn(t0, t21)
+m22 = turn(t0, t22)
+m23 = turn(t0, t23)
+m24 = turn(t0, t24)
+m25 = turn(t0, t25)
+m26 = turn(t0, t26)
+m27 = turn(t0, t27)
+m28 = turn(t0, t28)
+m29 = turn(t0, t29)
+m30 = turn(t0, t30)
+m31 = turn(t0, t31)
+m32 = turn(t0, t32)
+m33 = turn(t0, t33)
+m34 = turn(t0, t34)
+m35 = turn(t0, t35)
+m36 = turn(t0, t36)
+m37 = turn(t0, t37)
+m38 = turn(t0, t38)
+m39 = turn(t0, t39)
+m40 = turn(t0, t40)
+m41 = turn(t0, t41)
+m42 = turn(t0, t42)
+m43 = turn(t0, t43)
+case then = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31, m32, m33, m34, m35, m36, m37, m38, m39, m40, m41, m42, m43]
+read act = compare(t0, here)
+read made = compare(t0, then)
+prove force(act, 1, made, 1)
+prove force(act, 0, made, 0)

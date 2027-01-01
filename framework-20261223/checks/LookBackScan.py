@@ -1,4 +1,4 @@
-"""How far back must an order rule look? (CHAIN step 306). Agent-written, Jan 1, 2027. No chance. Uses checks/LineScan.py.
+"""How far back must an order rule look? (CHAIN step 306). Needs LineScan.py beside it. Agent-written, Jan 1, 2027. No chance. Uses checks/LineScan.py.
 The register in step. The rule by shape (step 302) tells pasts apart all the way down. Here the look is cut off: k steps down, and there only the depth is seen. k = 0: depth alone. k = 1: the depths of both makers. And so on. Things that look alike make a level.
 1. For k = 0 to 4: the largest level of a round, as a part of all things at its end. 2. The same for the whole shape. 3. How many kinds a rule must tell apart at least, if all shares are to stay within e of even (few_kinds in LookBack.lean)."""
 import os, sys, math, numpy as np

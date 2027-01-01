@@ -1,4 +1,4 @@
-"""Does the order of the start count? (CHAIN step 302). Agent-written, Jan 1, 2027. No chance. Two pairs linked by a fifth thing, first come, first served (step 294), with the five start things in each of their 120 orders. Uses checks/LineScan.py.
+"""Does the order of the start count? (CHAIN step 302). Needs LineScan.py beside it. Agent-written, Jan 1, 2027. No chance. Two pairs linked by a fifth thing, first come, first served (step 294), with the five start things in each of their 120 orders. Uses checks/LineScan.py.
 1. How far apart the shares of the 120 runs are, at every moment up to 20,000 things and at some later ones. (The framework session asked for every moment; its own code gives 0.229 for 14 to 84 things.) 2. For each order the certificate of step 294."""
 import os, sys, itertools, numpy as np
 from multiprocessing import Pool
