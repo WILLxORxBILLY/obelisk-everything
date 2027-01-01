@@ -84,6 +84,8 @@
 
 **42 · When the centre survives** · [The exit obstruction, sharp reusable score and seven-tap trigger](centre/README.md) · [Report](centre/Report.pdf) · [Interactive atlas](centre/atlas/Atlas.html) · [Replay](centre/Replay.md)
 
+**43 · The cost of a fair return** · [Products, guarded permutations and exact receipt costs](fibres/README.md) · [Report](fibres/Report.pdf) · [Interactive atlas](fibres/atlas/Atlas.html) · [Replay](fibres/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

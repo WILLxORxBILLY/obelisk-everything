@@ -86,7 +86,7 @@ $$
  R(L)=\binom nD,\qquad
  \text{minimum total calls}=\sum_{d=1}^t c(d)\left(\binom nd-\binom n{d-1}\right).
 $$
-The boundary layers have rank one at zero. Products on the same original grade, charged the sum of word lengths, give no discount. Their relative sign is the relative sign of the concatenation. At $(5,2)$ this gives 72 calls. At $(11,5)$ or $(12,6)$ it gives 4,546 with ranks 1, 165, 330, 462 at 0, 8, 10, 12 calls. The least worst length grows only linearly in the slice depth, even though the hardest interior kernel element costs quadratically in $N$.
+The boundary layers have rank one at zero. Products on the same original grade, charged the sum of word lengths, give no discount. Their relative sign is the relative sign of the concatenation. At $(5,2)$ this gives [72 calls](score.log). At $(11,5)$ or $(12,6)$ it gives 4,546 with ranks 1, 165, 330, 462 at 0, 8, 10, 12 calls. The least worst length grows only linearly in the slice depth, even though the hardest interior kernel element costs quadratically in $N$.
 
 **Converse.** Track original tokens. At each ordinary slot, list the token initially there and the token deposited at each call to that slot. In a return this is a closed walk. Its edges are exactly those swaps, counted once each. An active slot requires at least two calls. If exactly two, both edges cancel in parity. Let $k$ be the number of active slots, $b$ the number of calls. The odd graph uses at most $k$ ordinary vertices and at most
 $$
