@@ -59,12 +59,14 @@ In smooth space, solutions of the law can also be cut off exactly, so that far b
 
 Each old link mends itself with the least squared gaps, with new links up to so many new links away. Then a wave is cut, and its squared gaps are put beside the least there can be. [Program: `price.lean`]
 
-| Reach, in new links | wave of 4 old links | same, other shape | 2.8, aslant | 12 |
+| Reach: a box of this many new links round the old link | wave of 4 old links | same, other shape | 2.8, aslant | 12 |
 |---|---|---|---|---|
 | 1 | 121 | 110 | 117 | 133 |
 | 2 | 3.1 | 2.8 | 2.9 | 2.7 |
 | 3 | 2.8 | 2.6 | 1.9 | 2.0 |
 | 4 | 2.2 | 2.2 | 1.4 | 1.5 |
+
+**A reach is a set of new links, and not a number** (found by the framework session). Two sets of one size can have different least gaps. The table is for boxes only.
 
 More reach never costs more. [Lean: `more_reach`] With no end to the reach this way gives the least gap itself, as the least way to mend a sum is the sum of the least ways. [Mine] So the least gap is the far end of a row of near rules.
 
@@ -102,9 +104,9 @@ For the whole net at once, in all directions, I have only a run that gets closer
 | A cut brings as little as the law allows | The same |
 | News adds to news | The same. The near rule has it |
 | H-near | **Can be had strictly.** It does not clash with the law |
-| A link of lengths is a link of the start | **Named now as a premise of its own.** The framework session found it: `by_acts` is about links of the start, and lengths are added. Without it the speed limit says nothing of lengths |
+| A link of lengths is a link of the start | The framework session named this as a premise of its own. **Run 78 (`../links/README.md`): it is not derived, it is not enough, and the right one is H-near again.** What is needed for a ground is that only what stands at a place now acts |
 
-With H-near strict, the first demand can only mean: as little as the law allows *within the reach*. So the rule has the reach as its number. Two ends of the row stand out:
+With H-near strict, the first demand can only mean: as little as the law allows *within the reach*. So the rule has the reach as its own free part, and a reach is a set of links, not only a number. Two ends of the row stand out:
 - **Fewest acts:** the first reach at which the law can be met. That is one new link, and it has no free number. But it is dear.
 - **Least gap:** no end to the acts.
 

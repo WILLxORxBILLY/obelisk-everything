@@ -155,3 +155,13 @@ Full text: `closure/near-rule/README.md`; page `closure/near-rule/atlas.html`; p
 - **The premises of H-gap now:** as little as the law allows; news adds; H-near; and, named by the framework session, a link of lengths is a link of the start.
 - **Still supplied:** the reach, which is how many acts a cut takes. That is the next question. No next act, source or chance is derived.
 - **Ellis run 77 rechecked here** (`closure/near-rule/replay.sh`: G2.obl, page, the 12 patches, rule in true fractions, 16 price runs, `NearRule.lean`, `Patch.lean`; run 76's page now passes too): a strictly near rule that meets the law exists with a reach of one new link. Its `flat` hypothesis is checked by program only. Nearness alone does not pick the rule.
+
+## Is a link of lengths a link of the start? (Jan 1, Ellis session, run 78; hard problem 3)
+
+Full text: `closure/links/README.md`; page `closure/links/atlas.html`; plate 8; replay `closure/links/replay.sh`. Asked by the framework session, as the fourth premise under H-near.
+- **Not derived. Countermodel at every length:** all things next to all, lengths put as a row. Each link of lengths is a comparing link, `by_acts` holds, and one act joins the two ends (`Links.premise_not_enough`).
+- **The sentence points the wrong way.** Needed is: each comparing link is short in lengths. For one act that is H-near itself (`near_iff_short`). So the least gap rests on three demands, not four, but H-near has no ground in the speed limit alone. Run 76's ground is withdrawn in that form.
+- **What decides it is who still acts after a cut.** If all that ever stood at a place acts, five acts cross any distance, whatever the number of cuts (`old_self`, `five_links`; program, seven cuts). If only what stands there now acts, one act is one new link (`link_for_act`).
+- **Price of the second:** the law must see that a thing was turned since, and that is not in the two. It goes against "only those two", as a thing's own past does.
+- **New: a cut in three is one turn at each end of each link,** in any net, with no end singled out (`thirds_by_turns`). In two it needs one end singled out (`halves_single_one_out`). Given: the two new things, next to both ends and to each other.
+- **Next:** is the act that cuts a link the act that settles its lengths? If so, the reach of run 77 is one new link. No next act, source or chance is derived.
