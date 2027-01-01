@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • The cost of a missing contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece7;color:#133445;font:16px Arial,sans-serif}main{max-width:1460px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 12px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 14px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#123c48;color:white;border-color:#123c48}
+h1{font:normal 43px/1.03 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.16fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#092733;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#113743;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+</style>
+<main><header class="top"><div><strong>OBELISK</strong> &nbsp; / &nbsp; Variational geometry &nbsp; 22</div><div id="seq"></div></header>
+<nav></nav><h1></h1><p class="caption"></p><div class="grid"><figure>
+<canvas width="1720" height="990" aria-label="Scientific figure. In three-dimensional views drag to rotate."></canvas>
+<div class="bar"><label for="range"></label><input id="range" type="range"><output></output><button id="reset">Reset</button></div>
+</figure><aside><div><div class="tag"></div><h2></h2><div id="stats"></div><div class="note"></div></div><div id="read" aria-live="polite"></div></aside></div>
+<footer><span id="source"></span><span>Teal · verified &nbsp; / &nbsp; Amber · control or open &nbsp; / &nbsp; Drawing precision only</span></footer></main>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),R=$('input'),m=Math;
+const W='#ebf4ed',T='#62e1c7',O='#ffb969',P='#a2c7ff',G='#93b1ba',B='#092733',L='#2b4a54',S='#ef8f92';
+let ix=0,yaw,pitch,drag,at;
+const tabs=[
+['01  Shape','The spectral region and the audited cells','Normalized positive trace  ·  The roof is the maximum smaller slot product m allowed by the ordered signs.','Split d',-55,55,-12,'136–138   /   Proof coverage','A complete local tube','The two endpoint kernels pass throughout the word tube. The mesh samples the exact one-point boundary. Its color encodes height. The amber boxes locate the first spectrum of two repaired bulk cells.','Drag to rotate. The white curve is the chosen d slice. The teal point is the word spectrum. The projected boxes do not certify neighboring cells.'],
+['02  Margins','How close the six contact checks came','Each bar uses an independent rational evaluation on the weakest accepted leaf of a directed tree.','Selected leaf',1,6,4,'137   /   Directed bounds','A small but positive reserve','The low and high endpoints both clear the uniform threshold. Each leaf is priced after the curvature and tail deductions. The upper endpoint’s same-direction face is the tightest.','These are bounds on divided slack. The 593,326 visited cells belong to the contact calculation alone.'],
+['03  Carrier','Sixteen equal roles and one extra contact','An orthogonal 5D to 3D projection of the actual demicube directions. Colors encode the added point’s hinge row.','Medium label',1,3,1,'141   /   Exact construction','Three minimal obstructions','Each gold triangle uses the extra site, the major site and one medium site. Each pair of row equations admits a common probability. The three together exclude all seventeen available partners.','Drag to turn the projection. Lengths and crossings in this view are projections only. The exact distances are computed before projection.'],
+['04  Dual','The missing joint constraint','Three selected stationarity residuals. The vertical coordinate subtracts the two ordinary rows from the added row with exact hinge weights.','Vertical scale',1,2.4,2,'141   /   Separating plane','Zero lies below every column','The two horizontal coordinates are the major and medium residuals. Up is the signed combination R₊ − A R₁ − B R₂. Every positive combination of partner columns stays above the zero plane.','Drag to rotate. The height axis is magnified. Repeated columns are merged. The small positive floor is computed in exact arithmetic.'],
+['05  Screen','Where the compressed test loses information','Compact excess units  ·  Scaled radius a = 5/2 + 10⁻²⁴  ·  Added mass 1/1024.','Level N',17,160,122,'140–141   /   Exact threshold','A positive-price survivor','A proposed shift must sit above the measured lower bound and below the PSD ceiling. At level 123 the two bounds cross. A model insertion probe rejects the carrier at every level, even allowing new partners.','The unrefined screen admits the packet through level 122. This gives no lower price.'],
+['06  Phase','Two attained prices and a proved interval','Physical price S + κT  ·  Equal trace  ·  The W and D lines use their actual independent populations.','κ × 10⁵',0,16000,4070,'139   /   Global scope','The lower crossing stays open','The dark teal band gives unrestricted uniqueness for W. The dashed bracket marks FOURTEEN’s wider claim. This audit establishes that bracket for the local tube. Global bulk coverage remains unresolved.','The outward extensions below 1/8 and above 7/50 are smaller than a pixel here. The plot labels the exact formulas.'],
+['07  Rows','Which observations survive composition?','The actual price table and the 120 candidate pairs that can accompany the added site. Select a pair in the right triangle.','Ordinary pair',1,120,8,'141   /   Discovery cost','Three choices, one joint table','There are 680 triples. The 560 omitting the added point all pass. For the remaining 120, a strict obstruction occurs exactly when the two hinge weights sum to more than one.','Every pair of stationarity equations is feasible on this carrier. The lower triangle on the right is blank because the two labels are unordered.']];
+function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
+function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
+function poly(v,col,s,w=1){c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(col){c.fillStyle=col;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function dot(p,r,col){let [x,y]=p;let g=c.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);g.addColorStop(0,W);g.addColorStop(.38,col);g.addColorStop(1,col+'a0');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=B;c.lineWidth=1;c.stroke()}
+function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin(yaw)+y*m.cos(yaw);return[a+s*u,b+s*(v*m.sin(pitch)-z*m.cos(pitch)),v*m.cos(pitch)+z*m.sin(pitch)]}
+function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function init(i){
+ ix=i;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=[-.62,0,.49,.63,0,0][i];pitch=[.5,0,-.22,.49,0,0][i];
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split(' ')[0]+'   •   e7f8beab → contact22';$('#seq').textContent='Plate  '+(147+i)+'  /  153';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.step=i===3?.1:1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
+ const t=+R.value;$('output').textContent=ix===0?(t/100).toFixed(2):ix===5?(t/1e5).toFixed(5):t;
+ text(24,32,['ORDERED SPECTRA','SURPLUS ABOVE  2⁻¹⁷','CONTACT INCIDENCE','RESIDUAL COLUMNS','SHIFT BOUNDS','ACTION  /  TWO CONFIGURATIONS','PRICE MATRIX   K'][ix],15,G,'left','bold');text(833,32,[0,2,3].includes(ix)?'↔   DRAG TO ROTATE':'EXACT DATA   /   LINEAR AXES',14,G,'right');
+ if(ix===0){
+ const v=(x,y)=>m.min(.25,(1-x*x-2*y*y+2*x*y-2*m.abs(y)*m.sqrt(m.max(0,1-2*y*y)))/4);
+ const F=(x,y,z)=>tr([(x-.5)*2.16,y*1.9,(z-.075)*4.4],193,431,272);
+ for(let i=0;i<=10;i++){let a=i/10;line(F(0,a-.5,0),F(1,a-.5,0));line(F(a,-.5,0),F(a,.5,0))}
+ let Q=[];for(let i=0;i<70;i++)for(let j=-40;j<40;j++){
+ let w=i/70,d=j/70,D0=[[w,d],[w+1/70,d],[w+1/70,d+1/70],[w,d+1/70]];
+ let z=v(w+.5/70,d+.5/70);if(z<0)continue;
+ let X=D0.map(([u,h])=>F(u,h,m.max(0,v(u,h))));
+ Q.push([X.reduce((s,p)=>s+p[2],0),X,'hsl('+(211-z*193)+' 56% '+(32+z*140)+'%)',i%5===0||j%5===0])}
+ Q.sort((a,b)=>a[0]-b[0]);for(let [,X,col,mesh] of Q)poly(X,col,mesh?'#173b4277':col,.6);
+ for(let i=1;i<=300;i++){let x=i/300,y=t/100;if(m.min(v(x,y),v(x-1/300,y))>=0)line(F(x,y,v(x,y)),F(x-1/300,y,v(x-1/300,y)),W,2.5)}
+ let p=F(m.SQRT1_2,0,.125);dot(p,8,T);text(p[0]+14,p[1]-9,'W',18,W);
+ for(let [l,r,a,b] of [[1/32,3/64,0,1/128],[0,1/32,1/64,3/128]]){
+ let X=[];for(let x of [l,r])for(let z of [a,b])for(let y of [-13/32,-3/8])X.push(F(x,y,z));
+ for(let i=0;i<8;i++)for(let j of [1,2,4])line(X[i],X[i^j],O,1.7)}
+ for(let [q,label] of [[F(1,-.5,0),'w = 1'],[F(0,.5,0),'d = 0.5'],[F(0,0,.25),'m = ¼']])text(q[0],q[1]-14,label,16,W,'center');
+ text(26,471,'Two repaired boxes · first-site projection',15,O);text(829,471,'Tube   ρ ≤ 0.02   •   both spectra required',15,T,'right');
+ stats([['Certified multiplier ends','23/200 · 3/20'],['Accepted contact cells','256,443'],['Bulk repairs','2 cells'],['Whole new interval','open']])
+ }
+ if(ix===1){
+ const base=2**(-17),X=x=>196+x*19.2;
+ for(let i=0;i<=30;i+=5){line([X(i),62],[X(i),406],i?L:G);text(X(i),432,i+'',15,G,'center')}
+ D.Y.forEach((r,i)=>{let x=(r.replayLo/1e15/base-1)*1000,y=87+i*56+(i>2?14:0),col=t===i+1?O:i<3?T:P;
+ text(24,y+5,i<3?'23/200':'3/20',16,col);text(110,y+5,['Same','Opposite','Other'][i%3],16,W);
+ line([X(0),y],[X(x),y],col,7);dot([X(x),y],7,col);text(X(x)+14,y+5,x.toFixed(3),15,col)});
+ text(432,472,'Independent surplus  /  parts per thousand above the floor',16,W,'center');
+ const y=D.Y[t-1];stats([['Selected branch',y.price.replace('_','/')+' · '+y.tag],['Directed floor × 10¹⁵',y.directedLo],['Rational floor × 10¹⁵',y.replayLo],['Visited cells',Number(y.visited).toLocaleString('en-US')]])
+ }
+ if(ix===2){
+ const pos=D.V.map((p,i)=>{let a=p.reduce((s,x)=>s+x,0)/5,b=p.reduce((s,x,j)=>s+x*m.cos(j*m.PI*.4),0)*m.sqrt(2)/5,d=p.reduce((s,x,j)=>s+x*m.sin(j*m.PI*.4),0)*m.sqrt(2)/5;return tr([b,d,a],192,360,248)});
+ let medium=D.U.flatMap((v,i)=>v>.1&&v<.2?[i]:[]),j=medium[t-1],tri=[0,j,16];
+ for(let a=0;a<16;a++)for(let b=0;b<a;b++){if(D.V[a].filter((x,i)=>x!==D.V[b][i]).length===2)line(pos[a],pos[b],'#5f8f9b6e',1.2)}
+ poly(tri.map(x=>pos[x]),'#ffc06644',O,2.1);
+ for(let n of medium)line(pos[16],pos[n],n===j?O:T,n===j?2.7:1.7,n===j?[]:[4,5])
+ ;[...pos.keys()].sort((a,b)=>pos[a][2]-pos[b][2]).forEach(i=>{let v=pos[i],h=tri.includes(i),color=h?O:D.U[i]>.1?T:D.U[i]>0?P:G;
+ dot(v,h?12:8+v[2]*2,color);text(v[0]+(i===16?-25:15),v[1]+(i===16?-4:5),i===16?'+':i+'',h?21:14,h?W:G)});
+ text(611,85,'ADDED HINGE ROW',14,G);
+ for(let [a,i] of [0,...medium,D.U.findIndex(x=>x>0&&x<.1)].entries()){
+ let y=129+a*46; text(611,y,i+'',17,tri.includes(i)?O:W);line([641,y-5],[750,y-5],L,4);line([641,y-5],[641+109*D.U[i],y-5],tri.includes(i)?O:T,7);text(823,y,D.U[i].toFixed(4),16,W,'right')}
+ text(611,369,'11 more at zero',16,G);
+ text(26,471,'δ measured in full Gram space',15,G);text(824,471,'Gold   /   joint failure',16,O,'right');
+ stats([['Blocking triple','+, 0, '+j],['Joint triples','3 / 680'],['Blocked pairs','0 / 136'],['Worst-case discovery','15 calls']])
+ }
+ if(ix===3){
+ const [a,b]=[D.U[0],D.U[8]],h=1/(16+(D.U.reduce((x,y)=>x+y)-1)**2/(1-D.U.reduce((x,y)=>x+y*y,0)));
+ const f=(x,y,z)=>tr([(x-.41)*1.63,(y-.4)*1.63,(z-.06)*t*3.1],219,415,255);
+ let d=h*(a+b-1);
+ for(let i=0;i<12;i++){let x=i/10-.1;line(f(-.1,x,0),f(1,x,0));line(f(x,-.1,0),f(x,1,0))}
+ let z=f(0,0,0);line(f(-.1,0,0),f(1,0,0),P);line(f(0,-.1,0),f(0,1,0),P);
+ let verts=[[-h,-h,d], [1-h,-h,d],[-h,1-h,d], [a-h,b-h,d+1-a*a-b*b],[-h,-h,d+b],[-h,-h,d+53/1445]].map(v=>f(...v));
+ for(let F of [[0,1,2],[1,2,3],[1,3,4],[2,3,4],[0,4,2],[0,4,1]])poly(F.map(i=>verts[i]),F[0]===0?'#58e8c432':'#77c5fd20','#78c7c47f',1.15);
+ for(let i=0;i<6;i++){let p=verts[i];dot(p,8,i<3?T:P);if(i!==5)text(p[0]+(i===2?-28:16),p[1]+(i===0?-14:6),['0 × 11','Major','B','+','B × 2'][i],15,W)}
+ dot(z,6,O);line(z,[z[0]+63,z[1]+35],O,1.3);text(z[0]+71,z[1]+40,'zero target',15,O);
+ text(27,471,'z = 0   /   blue grid',15,P);text(828,471,'Minimum height  +'+d.toFixed(6),16,T,'right');
+ stats([['Smallest signed support','3 rows'],['Nonnegative support','13 rows'],['Critical h ≈',h.toFixed(8)],['Fixed-carrier force','excluded']])
+ }
+ if(ix===4){
+ const X=n=>83+(n-17)*5.06,Y=x=>420-340*(x+.022)/.023;
+ for(let x of [-.02,-.015,-.01,-.005,0]){line([83,Y(x)],[806,Y(x)]);text(71,Y(x)+4,x.toFixed(3),15,G,'right')}
+ for(let n of [17,40,60,80,100,122,140,160])text(X(n),446,''+n,15,G,'center')
+ let U=-.007328290804311085,I=.000045097629344275626,sd=D.K[0]-I
+ const lower=n=>I-sd/(n>26?n-18.8:16*(n-16)/(48-n));
+ c.save();c.beginPath();c.rect(83,80,723,340);c.clip();
+ poly([[X(17),Y(U)],[X(122),Y(U)],...Array.from({length:106},(_,i)=>[X(122-i),Y(lower(122-i))])],'#5edec534');
+ for(let n=18;n<=160;n++)line([X(n-1),Y(lower(n-1))],[X(n),Y(lower(n))],O,3);
+ line([X(17),Y(U)],[X(160),Y(U)],P,2);line([X(17),Y(-.0005)],[X(160),Y(-.0005)],T,2,[5,4]);line([X(t),80],[X(t),420],W,1,[6,4]);dot([X(t),Y(lower(t))],8,O);c.restore();
+ text(87,67,'Universal insertion floor  −0.0005',15,T);
+ text(90,Y(U)-12,'PSD ceiling',16,P);text(230,302,'Admissible shifts',16,T);
+ text(812,390,'Required minimum  b(N)',15,O,'right');text(435,478,'Priced-site allowance N   •   lower curve clipped',16,W,'center')
+ stats([['Lower bound b(N)',lower(t).toFixed(8)],['Ceiling',U.toFixed(8)],['Single-table test',t<=122?'survives':'rejected'],['Extension test','rejected']])
+ }
+ if(ix===5){
+ let X=x=>82+4480*x,Y=y=>411-310*(y-.008)/.031,kw=x=>(1+9*x)/80,kd=x=>(.625+11.5*x)/64;
+ c.fillStyle='#176060';c.fillRect(X(.125),90,X(.14)-X(.125),321);
+ for(let v of [.01,.015,.02,.025,.03,.035]){line([82,Y(v)],[799,Y(v)]);text(70,Y(v)+4,v.toFixed(3),15,G,'right')}
+ for(let i=0;i<9;i++)text(X(i*.02),437,(i*.02).toFixed(2),15,G,'center');
+ let J=7/172;
+ for(let x of [.115,.15])line([X(x),65],[X(x),411],O,1,[5,4]);
+ line([X(.115),65],[X(.15),65],O,1.4);text(X(.115)-13,69,'Local comparison only',15,O,'right');
+ for(let [fn,col] of [[kd,P],[kw,T]])line([X(0),Y(fn(0))],[X(.16),Y(fn(.16))],col,3.1);
+ line([X(t/1e5),85],[X(t/1e5),411],W,1.1,[4,4]);dot([X(J),Y(kw(J))],7,O);text(X(J)+9,Y(kw(J))+29,'7/172',17,O);
+ text(813,Y(kd(.16))+5,'D',17,P);text(813,Y(kw(.16))+5,'W',17,T);
+ text(89,468,'κ    •    W globally unique from 1/8 − 2⁻²⁶ to 7/50 + 2/(5 × 2³⁵)',16,T)
+ stats([['W at selected κ',kw(t/1e5).toFixed(8)],['D at selected κ',kd(t/1e5).toFixed(8)],['At exact crossing','47/2752'],['Global lower endpoint','open']])
+ }
+if(ix===6){
+ text(483,32,'TRIPLE WITH  +',15,G,'left','bold');
+ let [a,b]=pairs[t-1],L0=D.U[a]+D.U[b];
+ for(let i=0;i<17;i++){
+ let v=i===16?'+':i+'',sel=i===a||i===b||i===16;
+ for(let x of [44,483]){
+ if(i===16&&x===483)continue;
+ text(x-9,100+21*i,v,13,sel?O:G,'right');text(x+10+21*i,74,v,13,sel?O:G,'center');
+ for(let j=0;j<(x===44?17:16);j++){
+ if(x===483&&j<=i)continue;
+ let l=x+21*j,y=85+21*i,f=D.K[i*17+j];c.fillStyle=x===483?(D.U[i]+D.U[j]>1?O:'#22585d'):i===j?P:f>0?O:f>-.05?'#59918a':'#1c4a56';
+ c.fillRect(l,y,19,19);
+ if((x===483&&a===i&&b===j)||(x===44&&sel&&[a,b,16].includes(j))){c.strokeStyle=W;c.lineWidth=1.6;c.strokeRect(l-.4,y-.4,20,20)}
+ }}}
+ text(44,471,'Blue diagonal   /   Gold positive cross prices',15,P);text(485,471,'3 blocked   /   117 feasible',15,O)
+ stats([['Selected rows','+, '+a+', '+b],['Weight sum',L0.toFixed(6)],['Result',L0>1?'blocked':'feasible'],['Reusable choices','104 codes']])
+ }
+}
+const pairs=[];for(let a=0;a<16;a++)for(let b=a+1;b<16;b++)pairs.push([a,b]);
+cv.addEventListener('click',e=>{if(ix!==6)return;let r=cv.getBoundingClientRect(),y=m.floor(((e.clientY-r.top)*495/r.height-85)/21),x=m.floor(((e.clientX-r.left)*860/r.width-483)/21);
+let p=pairs.findIndex(([i,j])=>i===y&&j===x);if(p>=0){R.value=p+1;draw()}})
+tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});
+R.oninput=draw;$('#reset').onclick=()=>init(ix);cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=m.max(-1.4,m.min(1.4,drag[3]+.011*(e.clientY-drag[1])));draw()}};cv.onlostpointercapture=()=>drag=null;init(0)
+</script></html>
