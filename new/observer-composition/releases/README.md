@@ -1,3 +1,9 @@
+# Report 44 · Which signed actions compose?
+
+[Report](../REPORT-44.md) · [Source 90be1e5e](https://github.com/WILLxORxBILLY/obelisk-everything/commit/90be1e5e215b86b429dc78b605c6153ee832e901) · [Interactive experiment](../contact/index.html) · [Seven plates](../contact/evidence/plates.pdf) · [Ledger](../contact/ATLAS.md) · [Complete ZIP](obelisk-contact-90be1e5e.zip) · [Offline replay](offline-90be1e5e.log) · [Receipt](Receipt-90be1e5e.md)
+
+Run `bash REPLAY.sh` from the extracted directory. An offline build with an empty Cargo cache reproduced the entire contact tree byte for byte. The replay covers 45 Lean declarations, 42 native cases, all 82 individual judgment reversals, two type refusals, both calibration tables and the 231-row controller join.
+
 # Report 43 · Who performed the second turn?
 
 [Report](../REPORT-43.md) · [Source feb359a7](https://github.com/WILLxORxBILLY/obelisk-everything/commit/feb359a747733a7ae29d3606f2c202ec207ea316) · [Interactive atlas](../continuity/index.html) · [Plates](../continuity/evidence/plates.pdf) · [Proof ledger](../continuity/ATLAS.md) · [Replay ZIP](obelisk-continuity-feb359a7.zip) · [Offline run](offline-feb359a7.log) · [Receipt](Receipt-feb359a7.md)
