@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A thing and its past</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f4;--ink:#191919;--sub:#666666;--line:#d9d9d9;--a:#257de0;--b:#f47230;--hit:#dbe9fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--soft:#242424;--ink:#efefef;--sub:#a6a6a6;--line:#444;--a:#338ced;--b:#e76624;--hit:#1d3a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:21px;margin:56px 0 6px;text-wrap:balance}
+p{margin:8px 0;max-width:68ch}
+.sub{color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;margin-right:10px;color:var(--sub);font-size:14px;padding:8px 0}
+button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:10px;padding:16px 18px}
+.say{font-weight:600;margin:12px 0 0}
+svg text{fill:var(--ink);font:400 14px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.wrap{overflow-x:auto}
+td.n{text-align:center;border:1px solid var(--line);background:var(--bg);min-width:52px}
+td.n.hit{background:var(--hit);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pat{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border-left-width:6px;padding:8px 10px}
+.pat.meets{border-left-color:var(--a)}.pat.common{border-left-color:var(--b)}
+.pat svg{flex:none}
+.pat[aria-pressed=true]{background:var(--soft);color:var(--ink);border-top-color:var(--ink);border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.pat.meets[aria-pressed=true]{border-left-color:var(--a)}.pat.common[aria-pressed=true]{border-left-color:var(--b)}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+details{margin-top:18px}summary{cursor:pointer;min-height:32px}
+button:disabled{color:var(--sub);background:var(--soft);cursor:not-allowed;text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.acts button{font:14px ui-monospace,Menlo,Consolas,monospace}
+.new td{background:var(--hit)}
+</style>
+</head>
+<body>
+<main>
+<h1>If a thing is how it was made, what it has done is not in it.</h1>
+<p class="sub">Start with one x and one y. Two things that are other make a new one, and both stay. Everything here is worked out on this page.</p>
+
+<section aria-labelledby="h1">
+<h2 id="h1">Do the acts yourself</h2>
+<p>Pick what the rule reads, then pick an act. Crossed out: two others that are there, but the rule says wait.</p>
+<div class="bar"><fieldset id="rule"><legend>The rule reads</legend>
+<button data-v="none" aria-pressed="false">The two only</button><button data-v="less" aria-pressed="true">One past</button><button data-v="own" aria-pressed="false">Both pasts</button><button data-v="step" aria-pressed="false">What all have done</button><button data-v="once" aria-pressed="false">Each two once</button><button data-v="lead" aria-pressed="false">One line for good</button></fieldset></div>
+<p class="sub" id="says"></p>
+<div class="acts" id="acts"></div>
+<div class="bar"><button id="undo">Take back</button><button id="clear">Start again</button><button id="both">Go to where both ways are there</button></div>
+<div class="wrap"><table><thead><tr><th>Thing</th><th>It means</th><th>How it was made</th><th>What it has met</th></tr></thead><tbody id="things"></tbody></table></div>
+<p class="say" id="status" role="status"></p>
+</section>
+
+<section aria-labelledby="h2">
+<h2 id="h2">Leave one act out</h2>
+<p>The demand: it has met all others that are less deep than the other one. Of whom is it asked? One act is left out, and everything else goes on as far as it can. If it always stops, then "it goes on" gives all of it.</p>
+<div class="bar"><fieldset id="out"><legend>Left out</legend><button data-v="0" aria-pressed="true">[y, x]</button><button data-v="1" aria-pressed="false">[x, [x, y]]</button><button data-v="2" aria-pressed="false">[[x, y], x]</button></fieldset></div>
+<div class="wrap"><table><thead><tr><th>It is asked of</th><th>Acts that can be done</th></tr></thead><tbody id="far"></tbody></table></div>
+</section>
+
+<section aria-labelledby="h3">
+<h2 id="h3">The two ways round</h2>
+<p>x, y and [x, y] are other to each other. So these three can act on x in two orders.</p>
+<div class="wrap"><table><thead><tr><th>Acts on x</th><th>It means on the way</th><th>At the end</th><th>The word</th></tr></thead><tbody id="ways"></tbody></table></div>
+<p class="say">Both can be done, nothing that compares tells them apart, and the words are opposite.</p>
+<p>For this pair it is the old minus: with w = [x, y], the two ways differ by [w, x] or [x, w]. Where each two meet in both orders, both ways come. Where each two meet once, they never do.</p>
+</section>
+
+<section aria-labelledby="h4">
+<h2 id="h4">When is no minus there at all?</h2>
+<p>A minus is there when two things mean the same and have opposite words. Each two once does not keep it out: pick “Each two once” above and try. Just one thing does. Every act has to keep to one line of who is named first: x, then x + y, then y. Or every act the other way round.</p>
+<div class="wrap"><table><thead><tr><th>Each two meet</th><th>Is a minus there?</th></tr></thead><tbody><tr><td>in both orders</td><td>Yes, from [x, y] and [y, x] on</td></tr><tr><td>once, in any order</td><td id="oncecount"></td></tr><tr><td>once, all on one line</td><td>Never</td></tr></tbody></table></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),K=new Map(),D=new Map(),key=a=>typeof a==='string'?a:a.k,X='x',Y='y';
+const memo=new Map();function two(a,b){const k='['+key(a)+', '+key(b)+']';if(!memo.has(k))memo.set(k,{k,a,b,m:kind(a)^kind(b),d:1+Math.max(depth(a),depth(b))});return memo.get(k)}
+function kind(a){return a===X?1:a===Y?2:a.m}function depth(a){return typeof a==='string'?0:a.d}
+const other=(a,b)=>kind(a)!==kind(b)&&kind(a)*kind(b)!==0,name=m=>['nothing','x','y','x + y'][m];
+const LV=[[X,Y]];for(let t=0;t<3;t++){const l=LV[t],n=[X,Y];for(const a of l)for(const b of l)if(other(a,b))n.push(two(a,b));LV.push(n)}
+const upto=d=>d<0?[]:LV[d],id=(a,b)=>key(a)+'|'+key(b);
+function waits(r,u,v,done){const du=depth(u),dv=depth(v),U=()=>upto(dv-1).every(z=>!other(u,z)||done.has(id(u,z))),V=()=>upto(du-1).every(z=>!other(v,z)||done.has(id(v,z)));
+ if(r==='lead'){if(!hist.length)return true;const L=(a,b)=>['1,2','1,3','3,2'].includes(kind(a)+','+kind(b)),[p,q]=hist[0];return L(p,q)?L(u,v):L(v,u)}if(r==='once'){if(done.has(id(v,u)))return false;const T=state().T,m=Math.max(du,dv);return T.every(a=>T.every(b=>!other(a,b)||Math.max(depth(a),depth(b))>=m||done.has(id(a,b))||done.has(id(b,a))))}if(r==='none')return true;if(r==='own')return U()&&V();if(r==='less')return du<=dv?U():V();const l=upto(Math.max(du,dv)-1);return l.every(a=>l.every(b=>!other(a,b)||done.has(id(a,b))))}
+const SAYS={none:'Any two others that are there may act. Then any one act can be left out for ever, and the rest goes on.',less:'Before two meet, the less deep one has met all others less deep than the other one. If both are as deep, the one named first has. Only that one is asked what it has done.',own:'Each of the two has met all others less deep than the other one.',step:'Nothing goes deeper while any less deep act is left. Every act done so far is asked about.',once:'Each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met. The rule does not say who is named first: you choose.',lead:'The first act says it for good: x before x + y before y, or the other way round. In every act the one further on that line is named second.'};
+let rule='less',hist=[];
+const W=two(X,Y),T1=two(two(two(X,Y),X),W),T2=two(two(two(X,W),X),Y);
+function state(){const done=new Set(hist.map(([a,b])=>id(a,b))),T=[X,Y,...hist.map(([a,b])=>two(a,b))];return{done,T}}
+function draw(){const {done,T}=state(),last=hist[hist.length-1];$('#says').textContent=SAYS[rule];
+ const box=$('#acts');box.textContent='';let n=0,w=0;
+ for(const a of T)for(const b of T)if(other(a,b)&&!done.has(id(a,b))){const ok=depth(a)<4&&depth(b)<4&&waits(rule,a,b,done);ok?n++:w++;if(n+w>60)continue;const e=document.createElement('button');e.textContent=key(two(a,b));e.disabled=!ok;e.onclick=()=>{hist.push([a,b]);draw()};box.append(e)}
+ const tb=$('#things');tb.textContent='';for(const a of T){const r=tb.insertRow();if(last&&a===two(...last))r.className='new';const met=hist.filter(([p])=>p===a).map(([,q])=>key(q));for(const [s,c] of [[key(a),1],[name(kind(a)),0],[typeof a==='string'?'given':key(a.a)+' met '+key(a.b),0],[met.length?met.join(', '):'nothing yet',0]]){const d=r.insertCell();if(c){const q=document.createElement('code');q.textContent=s;d.append(q)}else d.textContent=s}}
+ const h1=T.includes(T1),h2=T.includes(T2);
+ $('#status').textContent=`${hist.length} ${hist.length===1?'act':'acts'} done. ${n} may be done now${w?`, ${w} must wait`:''}. `+(h1&&h2?'Both ways round are there, with opposite words.':rule==='once'||rule==='lead'?'The two ways round will never both be there.':'The two ways round are not both there yet.')+minus(T)+(hist.length?` Change the names x and y, and what is made is ${even(T)?'the same':'not the same'}.`:'')+(last?` The last act changed what ${key(last[0])} has met, and ${key(last[0])} itself is the same.`:'');
+ $('#undo').disabled=$('#clear').disabled=!hist.length;$('#both').disabled=rule==='once'||rule==='lead'}
+function minus(T){const seen={};for(const a of T){const [s]=word(a),m=kind(a);if(m in seen&&seen[m][0]!==s)return ` A minus is there: ${key(seen[m][1])} and ${key(a)} mean the same and have opposite words.`;seen[m]??=[s,a]}return ' No minus is there.'}
+const sw=a=>a===X?Y:a===Y?X:two(sw(a.a),sw(a.b));function even(T){return T.every(a=>T.includes(sw(a)))}
+function into(a,s=[]){if(typeof a!=='string'){into(a.a,s);into(a.b,s);s.push([a.a,a.b])}return s}
+function need(r,u,v){const du=depth(u),dv=depth(v),U=upto(dv-1).filter(z=>other(u,z)).map(z=>[u,z]),V=upto(du-1).filter(z=>other(v,z)).map(z=>[v,z]);if(r==='none')return[];if(r==='own')return[...U,...V];if(r==='less')return du<=dv?U:V;const l=upto(Math.max(du,dv)-1),o=[];for(const a of l)for(const b of l)if(other(a,b))o.push([a,b]);return o}
+function toBoth(){const got=new Map(),todo=[...into(T1),...into(T2)];while(todo.length){const e=todo.pop(),k=id(...e);if(got.has(k))continue;got.set(k,e);todo.push(...into(e[0]),...into(e[1]),...need(rule,...e))}
+ const rest=[...got.values()],done=new Set();hist=[];while(rest.length){const i=rest.findIndex(([a,b])=>[a,b].every(t=>typeof t==='string'||done.has(id(t.a,t.b)))&&waits(rule,a,b,done));const [e]=rest.splice(i,1);done.add(id(...e));hist.push(e)}draw()}
+function far(r,o){const done=new Set(),T=[X,Y];let go=true;while(go){go=false;for(let i=0;i<T.length;i++)for(let j=0;j<T.length;j++){const a=T[i],b=T[j],k=id(a,b);if(k!==o&&other(a,b)&&!done.has(k)&&waits(r,a,b,done)){done.add(k);T.push(two(a,b));go=true}}}return done.size}
+const outs=[id(Y,X),id(X,W),id(W,X)];
+function farTable(i){$('#far').innerHTML=[['Nobody',null],['The deeper one',null],['The one named first',null],['The less deep one','less'],['Both','own'],['Everyone','step']].map(([t,r])=>`<tr><td>${t}</td><td>${r?far(r,outs[i])+', then it stops':'no end'}</td></tr>`).join('')}
+function word(a){if(typeof a==='string')return[0,kind(a)];const [s,p]=word(a.a),[t,q]=word(a.b);return[s^t^(p>>1&1&q),p^q]}
+$('#ways').innerHTML=[['y, x, [x, y]',T1],['[x, y], x, y',T2]].map(([s,t])=>{const [n,l]=word(t);return`<tr><td>${s}</td><td>${name(kind(t.a.a))}, then ${name(kind(t.a))}</td><td>means ${name(kind(t))}</td><td>${n?'−':''}${name(l)}</td></tr>`}).join('');
+function pick(s,f){$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const c of b.parentNode.querySelectorAll('button'))c.setAttribute('aria-pressed',c===b);f(b.dataset.v)})}
+pick('#rule',v=>{rule=v;hist=[];draw()});pick('#out',v=>farTable(+v));$('#undo').onclick=()=>{hist.pop();draw()};$('#clear').onclick=()=>{hist=[];draw()};$('#both').onclick=toBoth;
+{let F=[[]],k=s=>s.map(e=>id(...e)).sort().join(';');for(let n=0;n<7;n++){const G=new Map();for(const s of F){const T=[X,Y,...s.map(e=>two(...e))],d=new Set(s.map(e=>id(...e))),l=[];for(const a of T)for(const b of T)if(other(a,b)&&!d.has(id(a,b))&&!d.has(id(b,a)))l.push([a,b]);const m=Math.min(...l.map(([a,b])=>Math.max(depth(a),depth(b))));for(const e of l)if(Math.max(depth(e[0]),depth(e[1]))===m){const t=[...s,e];G.set(k(t),t)}}F=[...G.values()]}const c=F.filter(s=>minus([X,Y,...s.map(e=>two(...e))]).startsWith(' No')).length;$('#oncecount').textContent=`Mostly. Of ${F.length} sets of 7 acts, ${c} have none`}
+draw();farTable(0);
+</script>
+</body>
+</html>

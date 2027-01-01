@@ -228,3 +228,9 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **Rule (d) narrows the swing but does not fix the share,** and the swing does not shrink as the depth grows. A greedy adversary only gives a lower bound, so the true swing is at least this wide.
 - **So no rule of the list in section 4 derives the experienced share in the growing register.** It is derived only where the rounds are small beside the total: the fixed net of waiting parts (`d_apart`, section 10) and `round_small` (section 11).
 
+**A thing's own past, and when no minus is there (the Lincoln session; `new/own-past/` at `c70115bf4`, merged here; its replay gives ALL PASS here: 5 Lean files, 60 theorems; 14 native judgments each refused when turned over; exact replay; plates; page). Hard problem 1.**
+- **A thing's own past is not part of the thing,** if a thing is how it was made (`Own.before_and_after`). So rule (d) does not keep "only those two". It needs no memory, though: where makers stay, "u has met w" is "[u, w] is there".
+- **None of the four rules keeps the native minus out.** Both orders bring it. Each two meeting once does not keep it out either: seven acts, each two met once, leave one (`AuditOnce.once_lets_a_minus_in`).
+- **Exactly when no minus is there** (`Lead.no_minus_is_one_lead`, bare frame): all acts keep to one line of who is named first (x, then x + y, then y), or all go the other way round. I checked this here with my own code (Pauli words, x² = y² = 1, xy = −yx): on all 5,389 nonempty lawful sets of up to five acts, the 250 without a minus are exactly those. With the empty set, that is the session's 5,390 and 251.
+- **So "no minus is there" is a rule that can be tested, names nothing and goes on for ever** (`no_minus_can_go_on`). But under it, each two meet once, and x or y comes first for good.
+

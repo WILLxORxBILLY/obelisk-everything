@@ -1,0 +1,20 @@
+fewest acts with both ways there, u=x v=y: {'none': 6, 'less': 16, 'own': 17, 'step': 91}
+acts in one way / the other way: 3 4 shared: 1
+fewest acts with [x,y] and [y,x] there (the old minus): {'none': 2, 'less': 2, 'own': 2, 'step': 2}
+left out, rule own {'[y,x]': (3, 2), '[x,[x,y]]': (49, 4), '[[x,y],x]': (77, 4)}
+left out, rule less {'[y,x]': (3, 2), '[x,[x,y]]': (121, 4), '[[x,y],x]': (77, 4)}
+left out, rule step {'[y,x]': (1, 1), '[x,[x,y]]': (9, 2), '[[x,y],x]': (9, 2)}
+three random orders, own, [y,x] and less, [x,[x,y]]: [(3, 2), (3, 2), (3, 2)] [(121, 4), (121, 4), (121, 4)]
+rule as worded (no wait when both are as deep), left out [[y,x],x]: None
+  the same with the tie clause (Less): (77, 4)
+
+D. past counted in, old one staying ([y,x] left out): what does an act make?
+acts, versions, {new things made by an act: how many acts}: (11, 8, {2: 3, 0: 8})
+
+C. Less on other nets, one act between start items left out
+two pairs, silent to each other | leave out (2, 3) -> still going at the cap
+x-y-z (path of 3) | leave out (1, 2) -> stops after 15 acts, depth 2
+2 start items | nets whose items that are other to something hang together: 1 | it fails on 0 | more acts needed at most 1 | nets in two live parts: 0 | it holds on 0
+3 start items | nets whose items that are other to something hang together: 7 | it fails on 0 | more acts needed at most 1 | nets in two live parts: 0 | it holds on 0
+4 start items | nets whose items that are other to something hang together: 60 | it fails on 0 | more acts needed at most 2 | nets in two live parts: 3 | it holds on 0
+5 start items | nets whose items that are other to something hang together: 968 | it fails on 0 | more acts needed at most 3 | nets in two live parts: 55 | it holds on 0
