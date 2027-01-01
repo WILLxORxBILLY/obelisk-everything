@@ -12,15 +12,16 @@ if NODE_PATH="${NODE_PATH:-$(npm root -g 2>/dev/null)}" node -e 'require("playwr
 if [ -n "${OBL:-}" ]; then F=G11.obl; "$OBL" run $F > "$T/o.json" 2>&1; grep -q '"all_satisfied": *true' "$T/o.json" || bad "$F not satisfied"
   n=$(grep -cE '^(prove|refute) ' $F); b=0; for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' $F > "$T/flip.obl"; "$OBL" run "$T/flip.obl" > "$T/f.json" 2>/dev/null; [ "$(grep -o '"satisfied": *false' "$T/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
   [ "$b" = 0 ] && ok "$F: $n judgments satisfied, each turned round alone is refused" || bad "$F: $b"; else echo "skip .obl (set OBL)"; fi
-if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp count.lean Reader.lean "$T/"; cd "$T"
+if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp count.lean edgeface.lean Reader.lean "$T/"; cd "$T"
   # the proofs and the program side by side
   if [ -n "${MATHPROJ:-}" ] && [ -f "$D/../ways/Ways.lean" ] && [ -f "$D/../twins/Past.lean" ]; then
     (LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g"):$T"; export LEAN_PATH; cp "$D/../ways/Ways.lean" "$D/../twins/Past.lean" .
      lean -o Ways.olean Ways.lean < /dev/null > /dev/null; lean -o Past.olean Past.lean < /dev/null > /dev/null; (lean Reader.lean < /dev/null; echo "exit $?") > Reader.log 2>&1) &
   else echo "skip the proofs (set MATHPROJ; needs ../ways/Ways.lean and ../twins/Past.lean)"; fi
-  (lean -c count.c count.lean > /dev/null < /dev/null && leanc -O3 count.c -o count.bin && { ./count.bin where > where.log & ./count.bin gap 8 10 12 > g1 & ./count.bin gap 14 > g2 & wait; }) &
+  (lean -c count.c count.lean > /dev/null < /dev/null && leanc -O3 count.c -o count.bin && { ./count.bin where > where.log & ./count.bin gap 8 10 12 > g1 & ./count.bin gap 14 > g2 & ./count.bin kinds 8 10 12 > kinds.log & wait; }) &
+  (lean -c edgeface.c edgeface.lean > /dev/null < /dev/null && leanc -O3 edgeface.c -o edgeface.bin && { for k in 0 1 2; do ./edgeface.bin $k > e$k & done; wait; cat e0 e1 e2 > edgeface.log; }) &
   wait; cat g1 g2 | sed 's/NaN/-/g' > gap.log
-  for f in where gap; do same $f.log "$D/$f.log" "$f.log"; done
+  for f in where gap kinds edgeface; do same $f.log "$D/$f.log" "$f.log"; done
   if [ -f Reader.log ]; then same Reader.log "$D/Reader.log" "Reader.lean compiles on the files of runs 81 and 83, axioms as logged"; fi
   cd "$D"
 else echo "skip the Lean program and proofs (set LEAN_BIN)"; fi

@@ -75,6 +75,30 @@ Why may no act count twice? A gap is a number, got by adding. In the core, count
 
 **Does it matter which rings one takes?** For the law, the mean and the price: no. Each choice of rings that share no act has the same spread. For the bend of one single past: yes. Only the first readers give a count that needs no choice. It tends to the least gap too, but more slowly.
 
+### Edge links and face links
+
+The framework session passed on step 334: on the net an edge link has rings of four and a face link rings of six, and one past holds far more rings of six. If each ring is a piece, then what is least is the sum of squared gaps over the number of pieces, and face links get nearly all of the bend. Two questions were asked.
+
+**Does it do harm? Yes.** [Program: `edgeface.log`, three waves]
+
+| Rings of six for each ring of four | Squared gaps, in times the least | On face links |
+|---|---|---|
+| The least-gap way itself | 1 | 71 to 78 % |
+| 1: no act counts twice | 1.18 to 1.23 | 40 to 47 % |
+| 51: each ring counts, depth 20 | 1.35 to 1.51 | 99 % |
+| 3,694: each ring counts, depth 35 | 1.51 to 1.78 | 100 % |
+
+**Is there another count that treats both alike? Yes, and it is the one of this run.** If no act counts twice, a link has at most as many rings as there are copies of each act, whatever the length of the ring. [Lean: `at_most_copies`] And that many can be had. [Lean: `copies_give`] On real pasts:
+
+| Copies of each act, about | Rings of six for each ring of four, as sets | If no act counts twice |
+|---|---|---|
+| 17 | 173 | 0.76 |
+| 69 | 3,849 | 0.97 |
+
+[Program: `kinds.log`, three linked pairs, 20 things for each row] So no new line is needed, and no gap has to be measured in units of its own size.
+
+**What stays is the 1.18 to 1.23 of run 82.** It comes from two other things: two edge links in line share one ring, and the pieces are of length × gap.
+
 ### All layers together
 
 The framework session asked if the results for one layer combine. **For the orders of the acts they do.** Take any places in a past, high and low. Over all things of one depth and meaning, each once, the product of the orders there comes out even. [Lean: `orders_free`] So each act of a past brings one free order, on every layer.
@@ -111,8 +135,9 @@ The *signs* of things are not free from layer to layer. A thing, and its two mak
 
 | File | Holds |
 |---|---|
-| `Reader.lean`, `Reader.log` | Sections 1 to 4, 11 theorems |
+| `Reader.lean`, `Reader.log` | Sections 1 to 4, 13 theorems |
 | `G11.obl`, `reader_obl.awk` | A ring of four in signed words |
-| `count.lean`, `where.log`, `gap.log` | Real pasts: where the readers are, and the three counts |
+| `count.lean`, `where.log`, `gap.log`, `kinds.log` | Real pasts: where the readers are, the three counts, rings of four and six |
+| `edgeface.lean`, `edgeface.log` | The cut net with more pieces for face links |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-15-reader.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |
