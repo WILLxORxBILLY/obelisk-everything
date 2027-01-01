@@ -136,8 +136,10 @@ excursions of section 1 (`source_shift.py`, `source_shift2.py`, `source_shift3.p
 - **Three reads must be paid.** The other 7 substitutes, together with zero, form a subspace of dimension 3 that passes
   every guard of every install. Catching them takes exactly 3 trusted reads: every 2 leave one unseen, and 3 suffice.
   For bank E they can be comparisons with the bank's own outside slots 8, 16 and 128.
-So the four reads of the note's law split exactly into one supplied by the excursion's own guard and three that must be
-paid. Authenticating the source costs the same before, during or after the reversible excursion.
+So the four reads split exactly into one supplied by the excursion's own guard and three that must be paid. The
+four-read law itself (with a known pure complement, n = r − 4 reads) is prior work: item 1 of the peer note
+`SOURCE-AUTHENTICATION-20270101.md` on `research/joint-acquisition-frontier-20261231` ("n reads, as prior proof"). E5's own
+content is the split: which of those reads the guard's refusals supply, and that the rest form a 3-dimensional blind space. Authenticating the source costs the same before, during or after the reversible excursion.
 
 ## 4d. Theorem E6 (derived, exact): the joint price of the actual excursion is additive and sharp
 

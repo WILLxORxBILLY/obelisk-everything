@@ -1,0 +1,4 @@
+closed form = chain (m <= 12): True | down(j+1) + up(j) = 1 - 2^-(m+1): True | P_t(0) nondecreasing (m <= 30, t < 3m): True
+first count with P_t(0) >= pi_0 is 2m for even m >= 6 and 2m-1 otherwise (m = 1..60): True | (b) exact to 60 : True True
+thresholds 2^m > 12m + 31.5/C and 2^m > 12m + 5 + 24*2^-m + 21/C for m >= 8: True True | component bounds hold for m = 8..40: True
+2^m (P_{2m+s}(0) - pi_0)/C, s = -4..2: {59: [-9.666667, -1.666667, -1.666667, 0.333333, 0.333333, 0.833333, 0.833333], 60: [-4.333333, -4.333333, -0.333333, -0.333333, 0.666667, 0.666667, 0.916667]} | predicted: [-4.333333, -4.333333, -0.333333, -0.333333, 0.666667, 0.666667, 0.916667]

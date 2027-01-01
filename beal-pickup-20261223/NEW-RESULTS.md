@@ -3521,6 +3521,52 @@ What this is not: not an unrestricted nonexistence result at any open length (th
 short lists); not checked against the Prouhet–Tarry–Escott literature, where divisibility properties of this kind are
 studied, so no novelty is claimed.
 
+## 47. F18 under the 7:43 contract: the recovered passages, the level-0 structure, and an independent check of the peer budget theorem
+
+**Sources recovered** (`t03-recovery-20270101/T03-PASSAGES.md`, copied verbatim with sha256 and line ranges): B05; the T03
+chain from 6:44 to 7:35 AM (`Beal-F18-stopping-and-growth.md`); 7:35 to 7:43 AM (`Beal-late-F18-chronology.md`); B14 to B16
+and the supplementary B14 for 9:55 to 10:47 AM. The 7:43 AM contract, in the record's words: the supplied choices are
+"Independent uniform selection of actors among all generated profiles", "An independently selected number of requests
+between zero and 2m", "A specified infinite reference distribution", "Total variation as the measure of discrepancy";
+d(m) is the least discrepancy with the count independent and at most 2m, and the written proof gave
+−log₂ d(m) = m²/2 + O(m log m). The record's open conjecture: exact attainment of the conditioned reference on at most
+m + 1 counts. (At most m + 1 counts is automatic once any attaining law exists: a basic solution of the m + 1 matching
+equations has at most m + 1 non-zero weights.)
+
+**Where this stands on the shared board (checked before writing).** The Codex lane (`new/open-exploration-20261228/beal/`
+at `001d6062b`) has: exact attainment for every m with counts up to 2m (computer-assisted: written spectral arguments plus
+3,317 integer inequalities; not Lean); and a complete written proof (`Budget.md`) that the least cap attaining the tail
+bound is 2m − 1 for m ≤ 4 and 2m for every m ≥ 5, by the test function F(j) = 2^j(1 − β(−1)^(j−m)).
+- *Independent replay of the budget theorem* (`f18_budget_replay.py`, `.out`; own chain code, exact rationals): for every
+  m = 6 to 40, F ≤ 2^m on j ≤ m and F ≥ 2^m beyond, E_π F = 2, E_t F > 2 for every count t ≤ 2m − 1, and their closed form
+  E_t F = s + (M − s)(a^t − D(−b)^t) holds exactly. (A first run reported failures. They were my bug, a negative power of
+  −1 computed as a float, and are fixed.)
+
+**Level-0 structure (written proof, exact range, explicit bounds; `f18_level0_obstruction.py`, `.out`, `.json`).**
+- *Monotone growth.* The chain is stochastically monotone: the down probability at level j + 1 plus the up probability at
+  level j equals 1 − 2^−(m+1) ≤ 1. Started at the top level m, its level-0 mass P_t(0) can only grow with t (checked
+  exactly for m ≤ 30 as a control). So a count law capped at T can dominate level 0 only if P_T(0) ≥ π₀.
+- *Exact profile.* P_t(0) = Σ_k c_k L_k^t R_k(0), with R_k(0) = (−1)^k 2^(k(k−1)/2 + (m−k)(m−k+1)/2) (equal to the chain for
+  m ≤ 12). Three eigenvalues carry the main part: 1 (the finite stationary mass 1/∏_{i≤m}(1 + 2^−i)), L₁ ≈ 1/2 and
+  L_m ≈ −1/2. So P_t(0) = π₀ + C(2^−m − 2^(m−t+d)/3) + O(m·4^−m) near t = 2m, with C = π₀ and d = 1 when t and m differ
+  in parity. The limit 2^m(P_{2m+s}(0) − π₀)/π₀ → 1 − 2^(d−s)/3 matches to six digits at m = 59, 60.
+- *Consequence.* The first count with P_t(0) ≥ π₀ is 2m for even m ≥ 6 and 2m − 1 otherwise (exact for m = 1 to 60).
+  For all m this is proved by the explicit bound: P_t(0) − π₀ ≤ E0 + C2^−m + term₁ + term_m + mid, with 0 ≤ E0 ≤ C4^−m,
+  term₁ ≤ −C2^(m−1−t)(1 − (t+1)2^−m), term_m = ±(2^m + 2)/6·π₀^(m−1)|L_m|^t, and
+  |mid| ≤ 2.01·K·4^−m (K = ∏(1 − 2^−j)^−1 < 3.47), from the q-binomial bound. This gives
+  −C2^−m/3 + 4^−m(4Cm + 7) < 0 at t = 2m − 1 (even m), and similar at t = 2m − 2, for every m ≥ 8. Below 8 it is checked
+  exactly. So every exact attaining law under the 7:43 contract gives positive weight to the count 2m for every even m ≥ 6,
+  and to 2m − 1 or 2m for every m ≥ 2. This is a second, independent proof of the even half of the Codex budget theorem;
+  at odd m, level 0 alone allows 2m − 1, and the joint test function of `Budget.md` is needed.
+- Plate: `atlas-3d-20270101/plates/P10-f18-level0.png`.
+
+**What is and is not connected.** The parity term d comes from the eigenvalue near −1/2, a sign-alternating mode of J. It
+makes the first detectable crossing depend on the phase of t against m, at the cost of one extra count for even m. In
+section 46 the readout at the cube root ω sees the class imbalance only to depth ⌈J/2⌉. Both are phase readouts of limited
+resolution. This is a parallel between the two problems, not a derived relation between them. No link to the
+minimum-memory quarter turn (B14) or to entropy-rate stability is derived here. Still open: the exact minimum number of
+counts (the Codex lane brackets it between 3m/4 − O(log m) and m + 1), and a Lean proof of any part of F18 attainment.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths
