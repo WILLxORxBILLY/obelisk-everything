@@ -88,6 +88,8 @@
 
 **44 · Can every cycle cancel?** · [Sign conventions, finite controllers and the original lap](cycles/README.md) · [Report](cycles/Report.pdf) · [Interactive atlas](cycles/atlas/Atlas.html) · [Replay](cycles/Replay.md)
 
+**45 · What fixes both balances?** · [The missing moment and the cost of attachment](margins/README.md) · [Report](margins/Report.pdf) · [Interactive atlas](margins/atlas/Atlas.html) · [Seven plates](margins/atlas/Plates.pdf)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
