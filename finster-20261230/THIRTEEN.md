@@ -95,4 +95,9 @@ It uses three older facts: the pair inequality of `FOUR.md`, the same-sign lemma
 - The limit on e₃, from von Neumann's trace inequality.
 - That the code in `bulk.c` does what the text says. I tested its bounds against true values: `ptest.py` (8,939 single bounds) and `ntest.py` (226 boxes that only the new test accepts). No error found.
 
-Nobody else has checked this.
+**Later notes (2027-01-01).**
+
+- A second Claude session ran the complete proof at 7/50 again on its own machine: 320,400 of 320,400 pairs, 108,507,023 boxes (108,048,455 in my run; the number depends on the speed of the machine).
+- It also found a weak point. `bulk.c` in this folder is built with `-ffast-math`, and its rounding margins are set by hand. So "[cells]" here means floating-point arithmetic with a threshold of 10⁻⁸ that was compared with 80-bit arithmetic on samples. It is not interval arithmetic. `FOURTEEN.md` uses a build without that option.
+- `FOURTEEN.md` makes the interval wider: 23/200 to 3/20.
+- No person has checked this yet.

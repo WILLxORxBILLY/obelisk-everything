@@ -1,0 +1,70 @@
+# Output of my run.  The machine was restarted during pass 2, so the log has three parts.  Pass 1 was not repeated: the program went on from the saved list of 234 pairs, with the same bulk.c and the same kernel.
+# --- part 1 (before the restart)
+kappa = 23/200   value of the ten words = 814/125
+touches L at the words with zero slope in every direction, exactly: True
+level   0 size 64 positive definite: True (least pivot 4.7e-04)  kills the word direction exactly: True
+level  15 size 108 positive definite: True (least pivot 5.6e-04)
+level  20 size 27 positive definite: True (least pivot 2.1e-03)  kills the word direction exactly: True
+level  84 size 50 positive definite: True (least pivot 3.3e-03)
+level 265 size 22 positive definite: True (least pivot 1.8e-04)
+level 300 size 22 positive definite: True (least pivot 3.9e-03)
+step 1: True 5 s
+other rest 8.2e-04 (orders 7-8: 4.1e-04, beyond: 3.3e-04) PROVED cells 19048 least 1.02e-05 time 1
+opp rest 8.9e-04 (orders 7-8: 4.7e-04, beyond: 3.3e-04) PROVED cells 61368 least 1.01e-05 time 2
+same rest 9.9e-04 (orders 7-8: 8.9e-04, beyond: 1.4e-05) PROVED cells 39942 least 1.10e-05 time 2
+PROVED slopes near the words: base boxes 49 cells 22792 failed 0 least 4.8e-05
+step 2: True 14 s
+base boxes 800 pairs 320400
+pairs done 320400 proved 320166 open 234 cells 61954105 tables 5000329 least 1.0e-08 time 2530
+# --- part 2 (after the restart: pairs 1 to 144 of pass 2; stopped and started again to use a longer time limit) and part 3 (the rest)
+kappa = 23/200   value of the ten words = 814/125
+touches L at the words with zero slope in every direction, exactly: True
+level   0 size 64 positive definite: True (least pivot 4.7e-04)  kills the word direction exactly: True
+level  15 size 108 positive definite: True (least pivot 5.6e-04)
+level  20 size 27 positive definite: True (least pivot 2.1e-03)  kills the word direction exactly: True
+level  84 size 50 positive definite: True (least pivot 3.3e-03)
+level 265 size 22 positive definite: True (least pivot 1.8e-04)
+level 300 size 22 positive definite: True (least pivot 3.9e-03)
+step 1: True 7 s
+other rest 8.2e-04 (orders 7-8: 4.1e-04, beyond: 3.3e-04) PROVED cells 19048 least 1.02e-05 time 1
+opp rest 8.9e-04 (orders 7-8: 4.7e-04, beyond: 3.3e-04) PROVED cells 61368 least 1.01e-05 time 2
+same rest 9.9e-04 (orders 7-8: 8.9e-04, beyond: 1.4e-05) PROVED cells 39942 least 1.10e-05 time 2
+PROVED slopes near the words: base boxes 49 cells 22792 failed 0 least 4.8e-05
+step 2: True 19 s
+going on from saved parts: 1 of pass 1, 0 of pass 2
+pass 1: pairs 320400 proved 320166 open 234 boxes 61954105
+pass 2 pairs 1 to 24 : proved 24 open 0 boxes 304759 107 s
+pass 2 pairs 25 to 48 : proved 24 open 0 boxes 8102544 1146 s
+pass 2 pairs 49 to 72 : proved 24 open 0 boxes 10272663 3128 s
+pass 2 pairs 73 to 96 : proved 24 open 0 boxes 599213 3272 s
+pass 2 pairs 97 to 120 : proved 24 open 0 boxes 1153451 3531 s
+pass 2 pairs 121 to 144 : proved 24 open 0 boxes 21004006 6753 s
+kappa = 23/200   value of the ten words = 814/125
+touches L at the words with zero slope in every direction, exactly: True
+level   0 size 64 positive definite: True (least pivot 4.7e-04)  kills the word direction exactly: True
+level  15 size 108 positive definite: True (least pivot 5.6e-04)
+level  20 size 27 positive definite: True (least pivot 2.1e-03)  kills the word direction exactly: True
+level  84 size 50 positive definite: True (least pivot 3.3e-03)
+level 265 size 22 positive definite: True (least pivot 1.8e-04)
+level 300 size 22 positive definite: True (least pivot 3.9e-03)
+step 1: True 6 s
+other rest 8.2e-04 (orders 7-8: 4.1e-04, beyond: 3.3e-04) PROVED cells 19048 least 1.02e-05 time 1
+opp rest 8.9e-04 (orders 7-8: 4.7e-04, beyond: 3.3e-04) PROVED cells 61368 least 1.01e-05 time 4
+same rest 9.9e-04 (orders 7-8: 8.9e-04, beyond: 1.4e-05) PROVED cells 39942 least 1.10e-05 time 3
+PROVED slopes near the words: base boxes 49 cells 22792 failed 0 least 4.8e-05
+step 2: True 22 s
+going on from saved parts: 1 of pass 1, 6 of pass 2
+pass 1: pairs 320400 proved 320166 open 234 boxes 61954105
+pass 2 pairs 1 to 24 : proved 24 open 0 boxes 304759 22 s
+pass 2 pairs 25 to 48 : proved 24 open 0 boxes 8102544 22 s
+pass 2 pairs 49 to 72 : proved 24 open 0 boxes 10272663 22 s
+pass 2 pairs 73 to 96 : proved 24 open 0 boxes 599213 22 s
+pass 2 pairs 97 to 120 : proved 24 open 0 boxes 1153451 22 s
+pass 2 pairs 121 to 144 : proved 24 open 0 boxes 21004006 22 s
+pass 2 pairs 145 to 168 : proved 24 open 0 boxes 7975478 2226 s
+pass 2 pairs 169 to 192 : proved 24 open 0 boxes 1060443 2327 s
+pass 2 pairs 193 to 216 : proved 24 open 0 boxes 1657955 2508 s
+pass 2 pairs 217 to 234 : proved 18 open 0 boxes 615093 2641 s
+all pairs 320400 proved 320400 open 0 boxes 114699710
+step 3: True 2641 s
+PROVED: at kappa = 23/200, for two cells, every finite set of points has action >= 814/125 = the ten words
