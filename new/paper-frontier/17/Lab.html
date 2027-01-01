@@ -1,0 +1,131 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>One controller · Obelisk 17</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f2;color:#162f42;font:16px/1.45 system-ui}main{margin:auto;max-width:1220px;padding:2.5vw}h1{font:500 clamp(30px,4.6vw,58px)/1.07 Georgia;margin:16px 0}header,nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;color:#08776e;letter-spacing:2px;font:bold 13px monospace}nav{margin:22px 0}label{font-size:14px}button,select,input{border:1px solid #aec2c4;border-radius:5px;padding:9px;font:inherit;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button.active{color:white;background:#15475b}section{padding:2%;background:white;border:1px solid #d5e1df;border-radius:9px}svg{display:block;width:100%;height:auto}svg [data-k]{cursor:pointer}svg [data-k]:hover{stroke:#ac451f;stroke-width:2px}.plate{overflow:auto;margin:14px 0}.plate svg{min-width:760px}p{max-width:87ch}#info{padding:14px;border-left:4px solid #09857e;background:#edf6f5;min-height:3em}footer{font-size:14px;color:#466372;margin:15px 0}summary{cursor:pointer}#audit{font:14px monospace}table{border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}a{color:#007069}
+</style><main><header>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 17 <span>RANK 8 &nbsp; · &nbsp; EXACT DISCRETE DATA</span></header>
+<h1>One controller, six charts</h1><p>Following both orders returns the same grade and index. Their signs disagree. Explore all 256 targets or inspect the obstruction to using fewer than eight indices.</p>
+<nav><button>01 &nbsp; Exchange</button><button>02 &nbsp; Odd witness</button><button>03 &nbsp; Four indices</button></nav>
+<section><div class=controls id=tools></div><div class=plate id=plate></div><div id=info aria-live=polite></div><p id=guide></p>
+<div class=controls><button id=save>Download SVG</button><button id=csv>Export data</button><button id=run>Check every square</button><span id=audit></span></div></section>
+<footer>All calculations run locally. The chart filters the experimental questions and never enters the update. These are symbolic signed permutations. No phase detector or physical occurrence is assumed.</footer></main>
+<script>
+const d={"L": [[0, 228, 196, 227, 163, 1, 184, 217], [0, 228, 196, 227, 163, 1, 62, 176, 184], [0, 228, 196, 227, 163, 1, 95, 209, 217], [0, 228, 196, 227, 163, 62, 95, 238, 230], [0, 228, 196, 227, 163, 176, 209, 238, 104], [0, 228, 196, 227, 163, 184, 217, 230, 104]], "table": {"1": [0, 0, 224], "2": [6, 1, 68], "5": [6, 1, 157], "7": [5, 0, 5], "8": [7, 3, 83], "10": [6, 1, 10], "13": [6, 1, 85], "19": [7, 4, 161], "21": [0, 0, 39], "27": [7, 4, 239], "29": [0, 0, 105], "32": [1, 0, 64], "34": [4, 5, 135], "39": [2, 5, 198], "42": [4, 5, 201], "50": [2, 4, 98], "53": [2, 4, 228], "58": [2, 4, 44], "61": [2, 4, 128], "62": [0, 0, 232], "63": [7, 4, 248], "64": [2, 5, 186], "69": [4, 5, 164], "71": [1, 0, 74], "77": [4, 5, 33], "83": [5, 0, 12], "84": [5, 0, 54], "91": [5, 0, 66], "92": [5, 0, 196], "94": [0, 0, 134], "95": [3, 1, 96], "97": [2, 7, 237], "103": [0, 1, 27], "104": [7, 4, 64], "114": [0, 0, 129], "116": [7, 4, 73], "122": [0, 0, 129], "124": [7, 4, 7], "134": [7, 4, 100], "139": [2, 4, 36], "140": [2, 4, 212], "142": [3, 6, 34], "155": [4, 5, 160], "157": [3, 1, 150], "162": [7, 4, 120], "163": [0, 0, 187], "172": [0, 0, 176], "176": [0, 0, 162], "177": [7, 3, 66], "184": [0, 0, 119], "185": [5, 3, 20], "187": [6, 1, 211], "188": [6, 1, 1], "196": [0, 0, 150], "197": [7, 4, 144], "203": [0, 0, 88], "208": [0, 7, 44], "209": [7, 4, 87], "216": [2, 7, 97], "217": [7, 4, 20], "218": [1, 0, 25], "221": [1, 5, 59], "226": [5, 0, 146], "227": [0, 0, 145], "228": [0, 0, 97], "229": [5, 0, 98], "230": [3, 1, 247], "238": [3, 1, 49], "250": [3, 1, 126], "252": [4, 5, 56]}, "anchors": {"1": 110, "2": 221, "5": 208, "7": 95, "8": 202, "10": 175, "13": 170, "19": 236, "21": 228, "27": 158, "29": 150, "32": 148, "34": 30, "39": 156, "42": 108, "50": 47, "53": 39, "58": 93, "61": 104, "62": 232, "63": 137, "64": 52, "69": 179, "71": 59, "77": 132, "83": 207, "84": 147, "91": 189, "92": 181, "94": 8, "95": 6, "97": 183, "103": 216, "104": 148, "114": 126, "116": 4, "122": 126, "124": 118, "134": 79, "139": 219, "140": 212, "142": 187, "155": 250, "157": 105, "162": 225, "163": 34, "172": 155, "176": 211, "177": 189, "184": 17, "185": 40, "187": 162, "188": 22, "196": 105, "197": 9, "203": 115, "208": 93, "209": 131, "216": 16, "217": 40, "218": 241, "221": 74, "226": 32, "227": 31, "228": 16, "229": 47, "230": 121, "238": 229, "250": 129, "252": 117}, "B": [0, 22, 41, 73, 134, 97, 146, 148, 104], "counts": [[0, 215040, 157696], [1, 387072, 251904], [2, 387072, 272384], [3, 387072, 190464], [4, 387072, 272384], [5, 387072, 272384]], "stats": [[135, 2520, 11950, 7], [120, 1960, 7170, 0]], "charges": [0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0]},W=[[1, 51, 52, 60, 59], [-1, 51, 52, 85, 82], [-1, 72, 79, 201, 206], [1, 72, 79, 193, 198], [1, 82, 85, 206, 201], [-1, 59, 60, 198, 193], [1, 85, 93, 125, 117], [1, 20, 28, 59, 51], [-1, 20, 28, 125, 117], [-1, 85, 93, 198, 206], [1, 52, 60, 198, 206], [1, 79, 111, 93, 125], [-1, 20, 52, 111, 79], [1, 20, 52, 85, 117], [-1, 72, 111, 82, 117], [1, 28, 59, 111, 72], [1, 20, 51, 82, 117], [1, 82, 96, 93, 111], [1, 79, 125, 251, 201], [-1, 82, 96, 251, 201], [-1, 72, 117, 251, 198], [1, 93, 96, 251, 198], [-1, 149, 193, 154, 206], [1, 28, 72, 206, 154], [1, 59, 111, 149, 193], [-1, 20, 79, 193, 154], [-1, 52, 111, 149, 206], [-1, 28, 125, 251, 154], [1, 20, 117, 251, 154]],hist=[[0, 120, 4, 0], [1, 103, 20, 1], [2, 121, 3, 0], [3, 97, 24, 3], [4, 104, 19, 1], [6, 98, 23, 3], [8, 120, 4, 0], [9, 100, 23, 1], [12, 101, 22, 1], [15, 118, 5, 1]],$=id=>document.getElementById(id)
+const ink='#152f42',sea='#00776e',rust='#bc4824',muted='#4e6876',blue='#345daa',thin='#d8e4e6'
+const dot=(x,y)=>{let v=x&y;v^=v>>4;v^=v>>2;return (v^(v>>1))&1}
+const range=n=>Array.from({length:n},(_,i)=>i),bits=(v,n=3)=>v.toString(2).padStart(n,'0')
+const B=(a,b)=>dot(b,range(8).reduce((r,i)=>r^((a>>i&1)*d.B[i+1]),0))
+const names=['Early U8','Centre 55','Centre 86','Centre 105','Centre 231','Centre 239','Union']
+let pairs=d.L.map(L=>{let U=L.flatMap((x,i)=>L.slice(i+1).map(y=>x^y)).sort((a,b)=>a-b);return U.flatMap((x,i)=>U.slice(i+1).filter(y=>!B(x,y)).map(y=>[x,y]))})
+pairs.push([...new Set(pairs.flat().map(String))].map(x=>x.split(',').map(Number)).sort(([a,b],[c,d])=>a-c||b-d))
+const hits=(j,t)=>pairs[j].filter(([a,b])=>B(t,a)&&B(t,b))
+const step=([t,p,s],a,del=false)=>{let [x,y,f]=d.table[a];return [t^a,p^x,s^dot(p,y)^(del?0:dot(t,f))]}
+let m=0,j=6,t=6,p=3,s=0,k=0,del=false,wi=0,off=false,which=0,html='',data=[]
+function text(x,y,v,n=17,c=ink,w=400,a='start',font='DejaVu Sans'){html+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="'+font+'" font-size="'+n+'" font-weight="'+w+'" text-anchor="'+a+'">'+v+'</text>'}
+function box(x,y,w,h,fill,id='',r=2){html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+(id===''?'':'data-k="'+id+'"')+'/>'}
+function line(x,y,u,v,c=thin,w=1){html+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function sel(id,title,choices,i){return '<label>'+title+' <select id="'+id+'">'+choices.map((x,l)=>'<option value="'+l+'" '+(i===l?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function bind(id,fn){$(id).onchange=e=>{fn(+e.target.value);draw()}}
+function start(n,title,tag){html='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" role="img" aria-label="'+title+'">';box(0,0,1100,610,'white');text(20,29,'OBELISK   /   17.'+n,14,sea,700);text(1080,29,tag,14,muted,600,'end');text(20,73,title,30,ink,700);line(20,94,1080,94)}
+function exchange(){
+ let choices=hits(j,t);k=Math.min(k,Math.max(0,choices.length-1))
+ $('tools').innerHTML=sel('j','Panel',names,j)+sel('t','Grade',range(256),t)+sel('k','Actors',choices.length?choices.map(([a,b])=>a+' / '+b):['No square'],k)+sel('p','Index',range(8).map(v=>bits(v)),p)+sel('s','Sign',['+','−'],s)+sel('del','Side term',['Keep','Remove'],+del)
+ bind('j',v=>{j=v;k=0});bind('t',v=>{t=v;k=0});bind('p',v=>p=v);bind('s',v=>s=v);bind('k',v=>k=v);bind('del',v=>del=!!v)
+ start(1,'Two orders on grade '+t,names[j]+'    /    Q = '+d.charges[t]+'    /    '+choices.length+' legal pairs')
+ let counts=range(256).map(v=>hits(j,v).length),mx=Math.max(...counts)
+ text(20,129,'Available comparisons',19,ink,700);text(20,153,'Grade = 16 × row + column',15,muted)
+ for(let i of range(16)){text(60+22*i,182,i,12,muted,500,'middle');text(39,204+22*i,i,12,muted,500,'end')}
+ for(let i of range(256)){let u=counts[i]/mx;box(50+(i%16)*22,190+(i>>4)*22,21,21,i===t?rust:!u?'#f0f2f2':'rgb('+[221-215*u,241-132*u,238-129*u].map(Math.round)+')',i)}
+ text(50,569,'0',13);for(let i of range(100))box(72+2.5*i,559,3,10,'rgb('+[221-2.15*i,241-1.32*i,238-1.29*i].map(Math.round)+')')
+ text(330,569,mx+' pairs',13);text(50,595,'Orange marks the selected grade.',14,rust)
+ data=[['order','stage','actor','grade','index','sign']]
+ if(!choices.length){text(470,300,'No comparison at this grade.',24,muted);$('info').textContent='Select a colored cell. Grade zero has no hits.';return}
+ let [a,b]=choices[k],routes=[]
+ for(let r of [0,1]){
+    let z=[t,p,s],order=r?[b,a]:[a,b],y=134+146*r
+    text(453,y,order.join('   then   '),17,r?blue:sea,700)
+    for(let i of range(3)){
+       if(i)z=step(z,order[i-1],del)
+       let x=453+i*219
+       box(x,y+14,179,76,z[2]?'#fbece6':'#e8f4f2','',6)
+       text(x+15,y+45,'grade  '+z[0],18,ink,600);text(x+15,y+73,bits(z[1])+'     '+(z[2]?'−':'+'),20,z[2]?rust:sea,700)
+       if(i<2)text(x+187,y+62,'→',22,muted)
+       data.push([r,i,i?order[i-1]:'',...z])
+    }routes.push(z)
+ }
+ let ok=routes[0][2]!==routes[1][2]
+ text(453,422,ok?'Equal index   /   opposite signs':'Equal index   /   same sign',22,ok?sea:rust,700)
+ let labels=['Actor','Shift','Character','Mask','Anchor']
+ let xs=[453,551,643,807,982]
+ labels.forEach((v,i)=>text(xs[i],470,v,15,muted,600))
+ ;[a,b].forEach((v,h)=>{let [x,y,f]=d.table[v];[v,bits(x),bits(y),bits(f,8),d.anchors[v]].forEach((n,i)=>text(xs[i],500+h*27,n,17))})
+ let [x,y,f]=d.table[a],[u,v,g]=d.table[b]
+ text(453,576,'Shift pairing  '+(dot(x,v)^dot(u,y))+'     ⊕     side terms  '+(del?0:dot(a,g)^dot(b,f))+'     =     '+Number(ok),18,ink,700)
+ $('info').textContent='Actors '+a+' and '+b+' occur together as a disjoint pair in '+names.slice(0,6).filter((_,i)=>pairs[i].some(([x,y])=>x===a&&y===b)).join(', ')+'. '+(del?'Side correction removed. This individual test '+(ok?'survives.':'fails.'):'All four moves use the common table.')
+}
+function witness(){
+ $('tools').innerHTML=sel('wi','Inspect square',W.map((v,i)=>1+i+' · '+v.slice(1).join(' → ')),wi)+sel('off','Perturbation',['All included','Drop selected'],+off)
+ bind('wi',v=>wi=v);bind('off',v=>off=!!v)
+ let edges=[],cols=[],mass=0
+ for(let [l,...f] of W){let v={};for(let i of range(4)){let key=[f[i],f[(i+1)%4]].sort((a,b)=>a-b).join('–');if(!edges.includes(key))edges.push(key);v[key]=l*(i%2?-1:1)}cols.push(v)}
+ start(2,'How an odd sum cancels every edge','INTEGER CERTIFICATE    /    29 SQUARES   ×   57 EDGES')
+ text(20,129,'Weighted alternating boundary',18,ink,700)
+ text(20,153,'Rows are squares. Columns follow first edge occurrence.',15,muted)
+ data=[['square','weight',...edges]]
+ let totals=edges.map(()=>0)
+ W.forEach(([v,...f],i)=>{let y=170+13*i,keep=!off||i!==wi
+ if(keep)mass+=v
+ box(15,y,650,13,wi===i?'#ffe0a8':i%2?'#f4f7f8':'#edf1f3',i,0)
+ text(45,y+11,i+1,11,ink,500,'end')
+ let vals=edges.map((e,h)=>{let n=keep?(cols[i][e]||0):0;totals[h]+=n;if(n)box(60+h*10.5,y+1,10,11,n>0?sea:rust,i,0);return n})
+ data.push([i+1,keep?v:0,...vals])})
+ text(45,571,'Σ',15,ink,700,'end');totals.forEach((n,i)=>box(60+10.5*i,558,10,14,n?rust:thin))
+ let [l,...f]=W[wi]
+ text(710,137,'Square '+(wi+1)+'    /    weight '+(l>0?'+1':'−1'),20,ink,700)
+ let pos=[[777,213],[990,213],[990,362],[777,362]]
+ pos.forEach(([x,y],i)=>{let [u,v]=pos[(i+1)%4],n=l*(i%2?-1:1);line(x,y,u,v,off?thin:n>0?sea:rust,5);text((x+u)/2+(x===u?(x<850?-19:19):0),(y+v)/2+(y===v?(y<280?-12:28):6),off?'0':n>0?'+1':'−1',18,ink,700,'middle')})
+ pos.forEach(([x,y],i)=>{box(x-32,y-19,64,38,ink,'',6);text(x,y+6,f[i],18,'white',600,'middle')})
+ let r=totals.filter(Boolean).length
+ text(710,443,'Coefficient sum      '+mass,19,ink,600)
+ text(710,476,'Uncancelled edges      '+r,19,r?rust:sea,600)
+ text(710,520,r?'Certificate broken':'0 = π   mod 2π',25,r?rust:sea,700)
+ text(710,557,'Each edge has the same variable',15,muted)
+ text(710,578,'in either direction.',15,muted)
+ text(20,598,'Teal  +1      Vermilion  −1      Gold  selected row',14,muted)
+ $('info').textContent='Triangle actors 1, 162, 163. Selected square actors '+(f[0]^f[1])+' and '+(f[0]^f[3])+'. '+(r?'Dropping this equation leaves a nonzero boundary.':'All 57 coefficients vanish exactly. An odd multiple of π remains on the right.')
+}
+function cases(){
+ $('tools').innerHTML=sel('which','Quadratic refinement',hist.map(([e])=>bits(e,4)),which)
+ bind('which',v=>which=v)
+ start(3,'Every four-index case closes','PAULI REDUCTION    /    124 PATTERNS   ×   10 REFINEMENTS')
+ text(20,135,'Cases by maximum binary split depth',19,ink,700)
+ data=[['refinement','zero','one','two'],...hist]
+ hist.forEach(([e,...h],i)=>{let x=97,y=168+36*i;box(15,y-4,700,35,which===i?'#ffedcf':'#f4f7f8',i);text(26,y+18,bits(e,4),15,ink,600)
+ h.forEach((n,l)=>{if(n)box(x,y,4.7*n,26,[sea,blue,rust][l],i,0);if(n>6)text(x+4.7*n-8,y+18,n,14,'white',600,'end');x+=4.7*n})})
+ ;['No split','One split','Two splits'].forEach((a,i)=>{box(20+i*211,554,17,17,[sea,blue,rust][i]);text(46+i*211,568,a,15)})
+ text(748,135,'Elimination',19,ink,700)
+ ;[['11,950','charge-zero faces'],['69','flat binary parameters'],['61','independent triple rows'],['802','central constraints'],['0','surviving patterns']].forEach(([v,n],i)=>{text(750,199+i*82,v,29,sea,700);text(750,223+i*82,n,16,muted)})
+ let [e,a,b,c]=hist[which];$('info').textContent='Refinement '+bits(e,4)+' has '+a+' cases with no split, '+b+' with one and '+c+' with two. All reach the contradiction 0 = 1.'
+}
+function draw(){
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',m===i);b.onclick=()=>{m=i;draw()}})
+ ;[exchange,witness,cases][m]()
+ $('plate').innerHTML=html+'</svg>'
+ $('guide').textContent=['Each state shows grade, three index bits and sign. Select any cell or use the menus. A correction mask acts by binary dot product on the current grade. The anchor gives the same bit by the resident comparison.','Select any row. Each square requires an alternating sum of phase angles equal to π modulo 2π if the dimension is two modulo four. Summing with the displayed weights rules this out.','Select a bar. Each row covers the same two palettes of triangle labels up to symmetry. Split depth counts binary choices after linear elimination. Larger depth does not indicate a larger error.'][m]
+ $('plate').onclick=e=>{if(e.target.dataset.k===undefined)return;let i=+e.target.dataset.k;if(m===0){t=i;k=0}else if(m===1)wi=i;else which=i;draw()}
+}
+function save(v,type,ext){let link=document.createElement('a'),u=URL.createObjectURL(new Blob([v],{type}));link.href=u;link.download=['Exchange','Witness','Exclusion'][m]+ext;link.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('save').onclick=()=>save(html+'</svg>','image/svg+xml','.svg')
+$('csv').onclick=()=>save(data.map(x=>x.join(',')).join('\n'),'text/csv','.csv')
+function replay(){
+ let n=0,r=0
+ for(let [a,b]of pairs[6])for(let t=0;t<256;t++)if(B(t,a)&&B(t,b)&&t<Math.min(t^a,t^b,t^a^b)){
+   n++
+   for(let p=0;p<8;p++)for(let s=0;s<2;s++){
+    let x=[t,p,s],v=step(step(x,a),b),w=step(step(x,b),a)
+    if(v[0]!==w[0]||v[1]!==w[1]||v[2]===w[2])r++
+   }
+ }
+ $('audit').textContent=n.toLocaleString('en-US')+' squares × 16 states · '+r+' failures with full table'
+ return [n,r]
+}
+$('run').onclick=replay;draw()
+</script></html>

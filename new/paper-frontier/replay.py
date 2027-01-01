@@ -54,6 +54,7 @@ def run(work, trial="Path", count=9):
     if trial=="Borrow": os.chdir(here/"10")
     if trial=="Route": os.chdir(here/"10"/"route")
     if trial in ("Paid6","Paid8"): os.chdir(here/"11"/trial[-1])
+    if trial=='Full': os.chdir(here/'17')
     if trial=='Joint': os.chdir(here/'12')
     if trial=='Twin': os.chdir(here/'12'/'eight')
     if trial in ('Track6','Track8'): os.chdir(here/'16'/trial[-1])
@@ -94,6 +95,6 @@ def run(work, trial="Path", count=9):
     print(len(modules),'imports and',checked.count('theorem '),'certificate statements checked.')
 if __name__=='__main__':
     import sys
-    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"], ["Borrow"], ["Route"], ["Paid6"], ["Paid8"], ["Joint"], ["Twin"], ["Bridge6"], ["Bridge8"], ["Atlas6"], ["Atlas8"], ["Return6"], ["Return8"], ["Track6"], ["Track8"])
+    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"], ["Borrow"], ["Route"], ["Paid6"], ["Paid8"], ["Joint"], ["Twin"], ["Bridge6"], ["Bridge8"], ["Atlas6"], ["Atlas8"], ["Return6"], ["Return8"], ["Track6"], ["Track8"], ["Full"])
     with tempfile.TemporaryDirectory(dir=os.getenv('TMPDIR',here)) as t:
-        run(Path(t).resolve(),*((sys.argv[1],8 if sys.argv[1].startswith("Track") else 17 if sys.argv[1].startswith("Return") else 8 if sys.argv[1].startswith("Atlas") else 6 if sys.argv[1]=="Borrow" or sys.argv[1].startswith("Bridge") else 5) if sys.argv[1:] else ()))
+        run(Path(t).resolve(),*((sys.argv[1],9 if sys.argv[1]=="Full" else 8 if sys.argv[1].startswith("Track") else 17 if sys.argv[1].startswith("Return") else 8 if sys.argv[1].startswith("Atlas") else 6 if sys.argv[1]=="Borrow" or sys.argv[1].startswith("Bridge") else 5) if sys.argv[1:] else ()))
