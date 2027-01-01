@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Primitive closure audit: cross signs</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#212529}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.cell{border:1px solid #adb5bd;border-radius:6px;padding:6px;text-align:center;cursor:pointer;font-size:12px}
+.cell.sel{outline:3px solid #f08c00}
+.m{display:inline-grid;grid-template-columns:18px 18px;gap:2px;margin:4px}
+.m span{width:18px;height:18px;border:1px solid #343a40}
+.on{background:#343a40}
+.g{background:#ebfbee}.b{background:#e7f5ff}.r{background:#fff5f5}
+pre{background:#f8f9fa;padding:10px;border-radius:6px;white-space:pre-wrap}
+input{font-family:monospace;font-size:14px;width:180px}
+label{margin-right:12px}
+</style></head><body>
+<h1>Cross signs of two contacts</h1>
+<p>Framework session, Jan 1, 2027. Works offline. Every number on this page is computed here, by exact integer charge-word products, the same rule as <code>cross_sign.py</code>. No probability, clock, distance or Hilbert space is used.</p>
+<h2>1. The 16 cross matrices</h2>
+<p>Parents x, y (contact U = a x + b y) and z, w (contact V = c z + d w). Inside a contact the parents are other. Click a matrix.</p>
+<div class="grid" id="grid"></div>
+<pre id="out1"></pre>
+<h2>2. Relative sign from the order record</h2>
+<p>Three pairwise disjoint contacts 0, 1, 2. Each pair of contacts has one cross value (all four cross comparisons equal). Type two words with the same letters. The page multiplies both literally and compares with the sign read from the order of calls and the three cross values alone.</p>
+<p><label>c(0,1) <input type="checkbox" id="c01" checked></label><label>c(0,2) <input type="checkbox" id="c02"></label><label>c(1,2) <input type="checkbox" id="c12" checked></label></p>
+<p>Word 1 <input id="w1" value="01201"> Word 2 <input id="w2" value="21010"></p>
+<pre id="out2"></pre>
+<script>
+function mono(a,b,C,n){let s=0;for(let j=0;j<n;j++)if(b>>j&1)for(let i=j+1;i<n;i++)if(a>>i&1)s^=C[i][j];return [s?-1:1,a^b];}
+function mul(P,Q,C,n){const R=new Map();for(const[a,p]of P)for(const[b,q]of Q){const[s,m]=mono(a,b,C,n);R.set(m,(R.get(m)||0)+s*p*q);}for(const[k,v]of[...R])if(!v)R.delete(k);return R;}
+function eq(P,Q,s){if(P.size!==Q.size)return false;for(const[k,v]of P)if(Q.get(k)*s!==v)return false;return true;}
+function gen(i,c){return new Map([[1<<i,c]]);}
+function add(P,Q){const R=new Map(P);for(const[k,v]of Q)R.set(k,(R.get(k)||0)+v);for(const[k,v]of[...R])if(!v)R.delete(k);return R;}
+function pairC(M){const C=[[0,1,M[0][0],M[0][1]],[1,0,M[1][0],M[1][1]],[M[0][0],M[1][0],0,1],[M[0][1],M[1][1],1,0]];return C;}
+function classify(M){const C=pairC(M);let res=new Set();for(const a of[1,-1])for(const b of[1,-1])for(const c of[1,-1])for(const d of[1,-1]){const U=add(gen(0,a),gen(1,b)),V=add(gen(2,c),gen(3,d));const UV=mul(U,V,C,4),VU=mul(V,U,C,4);res.add(eq(UV,VU,1)?1:eq(UV,VU,-1)?-1:0);}return [...res];}
+function regCommute(M){const C=pairC(M);const B=(p,q)=>{let s=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(p>>i&1&&q>>j&1)s^=C[i][j];return s;};const t=(p,q)=>B(p,q)?q^p:q;for(let i=0;i<4;i++)if(t(3,t(12,1<<i))!==t(12,t(3,1<<i)))return false;return true;}
+const grid=document.getElementById('grid');
+for(let k=0;k<16;k++){const M=[[k&1,k>>1&1],[k>>2&1,k>>3&1]];const r=classify(M);const lam=r.length===1?r[0]:'?';const d=document.createElement('div');d.className='cell '+(lam===1?'g':lam===-1?'b':'r');
+d.innerHTML='<div class="m">'+[M[0][0],M[0][1],M[1][0],M[1][1]].map(v=>'<span class="'+(v?'on':'')+'"></span>').join('')+'</div><div>M = '+k+'</div><div><b>'+(lam===1?'UV = VU':lam===-1?'UV = −VU':'no scalar')+'</b></div>';
+d.onclick=()=>{document.querySelectorAll('.cell').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');
+document.getElementById('out1').textContent='M = '+JSON.stringify(M)+'  (rows x, y; columns z, w)\nliteral relation, same for all 16 choices of a, b, c, d: '+(lam===1?'U V = + V U':lam===-1?'U V = - V U':'none of U V = ± V U')+'\nsignless register turns by x+y and z+w commute on the parents: '+regCommute(M)+'\n'+(lam===1||lam===-1?'The register turns act as in the other constant matrix; only the comparison B(x, z) = '+M[0][0]+' tells the sign.':'Mixed: the sign is not a scalar; in a nondegenerate ambient the signed conjugations do not commute.');};grid.appendChild(d);}
+function chart(c){const n=6,C=[...Array(n)].map(()=>Array(n).fill(0));for(let a=0;a<3;a++){C[2*a][2*a+1]=C[2*a+1][2*a]=1;}const v={'01':c[0],'02':c[1],'12':c[2]};for(const[ab,val]of Object.entries(v)){const a=+ab[0],b=+ab[1];for(const i of[2*a,2*a+1])for(const j of[2*b,2*b+1])C[i][j]=C[j][i]=val;}return C;}
+function predicted(W1,W2,c){const cv=(a,b)=>({'01':c[0],'02':c[1],'12':c[2]})[Math.min(a,b)+''+Math.max(a,b)];const tag=W=>{const cnt={};return W.map(t=>{cnt[t]=(cnt[t]||0)+1;return t+':'+cnt[t];});};const t1=tag(W1),t2=tag(W2);const where={};t2.forEach((x,i)=>where[x]=i);let s=0;for(let i=0;i<t1.length;i++)for(let j=i+1;j<t1.length;j++){const a=W1[i],b=W1[j];if(a!==b&&where[t1[i]]>where[t1[j]])s^=cv(a,b);}return s?-1:1;}
+function run2(){const c=['c01','c02','c12'].map(id=>document.getElementById(id).checked?1:0);const W1=[...document.getElementById('w1').value].filter(ch=>'012'.includes(ch)).map(Number),W2=[...document.getElementById('w2').value].filter(ch=>'012'.includes(ch)).map(Number);const o=document.getElementById('out2');
+if([...W1].sort().join()!==[...W2].sort().join()){o.textContent='The two words must use the same calls (same multiset).';return;}
+const C=chart(c);const u=[0,1,2].map(a=>add(gen(2*a,1),gen(2*a+1,a%2?-1:1)));let P1=new Map([[0,1]]),P2=new Map([[0,1]]);for(const t of W1)P1=mul(P1,u[t],C,6);for(const t of W2)P2=mul(P2,u[t],C,6);
+const lit=eq(P2,P1,1)?1:eq(P2,P1,-1)?-1:0;const pr=predicted(W1,W2,c);o.textContent='literal: word 2 = '+(lit===1?'+':lit===-1?'-':'?')+' word 1\norder record and cross values: '+(pr===1?'+':'-')+'\n'+(lit===pr?'They agree.':'They DISAGREE.')+'\nThe turn record alone (no signs) is the same for both words and for every choice of the three cross values.';}
+['c01','c02','c12','w1','w2'].forEach(id=>document.getElementById(id).addEventListener('input',run2));run2();grid.firstChild.click();
+</script>
+<p>Source: <code>closure/PRIMITIVE-CLOSURE-AUDIT.md</code>. Static plate: <a href="PLATE-cross.svg">PLATE-cross.svg</a>.</p>
+</body></html>

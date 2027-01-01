@@ -1,0 +1,22 @@
+1. Two contacts U = a x + b y, V = c z + d w; all 16 cross matrices M, all 16 sign choices.
+   UV = +VU (commute): M = [0] (all zero: silent sides)
+   UV = -VU (anticommute): M = [15] (all one: common chart)
+   no scalar relation: 14 mixed matrices
+1b. The same 16 matrices inside the algebra of the four parents alone (no other generators).
+   the commutator U V U^-1 V^-1 commutes with all four parents for M = [0, 6, 9, 15]
+   for M = 6 and 9 it is +-(x y z w), not a scalar: the pair algebra has a center beyond the scalars there.
+   In any ambient whose comparison form is nondegenerate and holds x, y, z, w independent, x y z w is not central,
+   so there the conjugations do not commute for all 14 mixed M, as the handoff says (its premise "nondegenerate ambient").
+2. Coherent-contact cover, two claims, all-anticommuting chart on 4 marks (unnormalized, so 1 -> 2, -1 -> -8).
+   disjoint: (u_e u_f)^2 = -1; adjacent: u_e u_g + u_g u_e = 1 and (u_e u_g)^3 = -1. All hold.
+3. Order-record law: words over k pairwise disjoint contacts with constant cross blocks.
+   k = 2 (words to length 6), 3 (to 5), 4 (to 4); every constant pattern; every pair of words with one multiset:
+   literal product of the second = (order-record sign) x literal product of the first, in 20006 comparisons, no failure.
+4. Register side: parents as profiles over F2 with the standard alternating form on 4 pairs.
+   all 16 cross matrices are realized by four independent profiles.
+   M all zero and M all one: turn by x+y swaps x, y and fixes z, w; turn by z+w swaps z, w and fixes x, y; the two turns commute.
+   So the register turns act alike in both, and the literal commutator sign is +1 in one and -1 in the other (part 1).
+   The one comparison B(x, z) tells them apart: 0 against 1.
+   mixed matrices where the two turns do not commute on the parents: 8 of 14
+   the signless register turns commute for M = [0, 3, 5, 6, 9, 10, 12, 15] (8 of the 14 mixed do not):
+   the register, which has no signs, sees the rows-or-columns-constant and diagonal patterns as commuting.

@@ -1,0 +1,29 @@
+# X2. Silent sides: no cross pair other (M all zero). The literal sign is +1. Every turn judgment is word for word as in X1; only the matrix and the cross comparison differ.
+# Actors: e = turn(x, y) = x + y and f = turn(z, w) = z + w. Each judgment says a read equals its stated row.
+model Cross {
+  port [x, y, z, w]
+  compare = [[0,1,0,0], [1,0,0,0], [0,0,0,1], [0,0,1,0]]
+}
+case all = [x, y, z, w]
+case cross = [z, w]
+read none = [0, 0, 0, 0]
+read none2 = [0, 0]
+read d1 = other(compare(turn(turn(x, y), x), all), compare(y, all))
+prove force(none, 0, d1, 0)
+read d2 = other(compare(turn(turn(x, y), y), all), compare(x, all))
+prove force(none, 0, d2, 0)
+read d3 = other(compare(turn(turn(x, y), z), all), compare(z, all))
+prove force(none, 0, d3, 0)
+read d4 = other(compare(turn(turn(x, y), w), all), compare(w, all))
+prove force(none, 0, d4, 0)
+read d5 = other(compare(turn(turn(z, w), z), all), compare(w, all))
+prove force(none, 0, d5, 0)
+read d6 = other(compare(turn(turn(z, w), x), all), compare(x, all))
+prove force(none, 0, d6, 0)
+read d7 = other(compare(turn(turn(x, y), turn(turn(z, w), x)), all), compare(y, all))
+prove force(none, 0, d7, 0)
+read d8 = other(compare(turn(turn(z, w), turn(turn(x, y), x)), all), compare(y, all))
+prove force(none, 0, d8, 0)
+read c = [0, 0]
+read dc = other(compare(x, cross), c)
+prove force(none2, 0, dc, 0)

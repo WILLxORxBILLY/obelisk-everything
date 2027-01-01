@@ -1,0 +1,137 @@
+# Primitive closure audit: the framework lane
+
+Agent-written, framework session, Jan 1, 2027. This is the work of one lane of a joint handoff. It is my reading and my checks. Each claim says where it comes from. "Checked here" means that I ran the check and say how. "Reported" means that I read it and did not rerun it.
+
+## 0. Which assignment, and from which source
+
+- **Handoff.** `new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` at commit `20f037ea12ac5a8a34aeb5f2e763295319472c98` (Dec 31, 23:45 UTC, "Coordinate all twelve Codex lanes and nine Claude branches on primitive closure"). I read all of it, all 172 lines.
+- **My lane.** Section "Claude cross-platform routing", entry `claude/obelisk-framework-walkthrough`. **Source checkpoint:** `ff000d232efd65d1eb563ba42b942aee534fb24b`, the Ellis run 74 fix on this branch. The assignment says, exactly: "Lead a cross-platform first-principles derivation audit: ELLIS-measure, least-gap selection, measure of completed vs experienced events, and whether native otherness/contact can force actual progress and stable reference. Read entropy 501948c39, Origin 2b239121 and Observer 270b4326; integrate new proofs and exact countermodels."
+- **Read for this audit** (all fetched by commit hash):
+  - the two new proofs at `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c`: `COHERENT-CONTACT-COVER-20261231.md` and `MIXED-CONTACT-CONCURRENCY-20261231.md`;
+  - Entropy, `501948c39`: `process/README.md` (Report 37) and `process/Stationary.md`;
+  - Origin, `2b239121`: `NEXT-ACT.md` and Reports 60 and 61;
+  - Observer, `270b4326`: `releases/Proof-08892ff3.md` and `releases/README.md` (Report 42 supplement).
+- **What I do not do,** because other lanes have it:
+  - the 32-word translation and steps 32 and 33 (obl-language lane);
+  - the referee proof of the cross-comparison criterion (Papers lane);
+  - the marked central sector (Correspondences 09).
+
+  I use the criterion as an input and check it. I do not claim it.
+
+## 1. The question, in the four parts the handoff names
+
+The joint question is: can an actual positive producing encounter, under the existing primitives, force four things?
+
+1. **Progress:** an act that is done, not only selected.
+2. **Source identity:** the comparison keeps its legal physical origin.
+3. **Signed reference:** a relative sign that stays readable through composition.
+4. **Time and measure:** which weight the events have.
+
+My answer is a sharp countermodel for each part, and one reduction.
+
+- **The reduction:** the value of the relative sign needs no new source. It is a function of the retained parents' comparisons and the order of the calls. That is the new theorem of this lane (section 3).
+- **What stays supplied:** progress, the reading of the sign against a reference, and the measure of experienced events. None of the three is forced by the primitives.
+
+## 2. Check of the handoff's cross-comparison discriminator (checked here)
+
+**Set-up:** contacts U = a x + b y and V = c z + d w, with a, b, c, d equal to ±1. Inside each contact the parents anticommute. M is the 2 × 2 matrix of cross comparisons (1 = other).
+
+**Method:** `closure/cross_sign.py` multiplies charge words exactly, with integers. It uses no floating point and no chance. The output is in `closure/cross_sign.log`.
+
+**Results:**
+- **The criterion holds.** For all 16 matrices M and all 16 sign choices:
+  - U V = + V U just for M all zero;
+  - U V = − V U just for M all one;
+  - the 14 mixed matrices give no scalar relation.
+- **A boundary of the criterion.** Inside the algebra of the four parents alone, the commutator U V U⁻¹ V⁻¹ is central for M = 0, 6, 9 and 15. For M = 6 and M = 9 it is ±(x y z w), which is not a scalar.
+  - So there, the two conjugations commute on the pair's own algebra, though no scalar relation holds.
+  - The handoff's sentence "all 14 mixed cross patterns give noncommuting full conjugation effects" needs its stated premise: an ambient with a nondegenerate comparison form that holds x, y, z and w independent. There, x y z w is not central, and the sentence holds.
+- **The signless register sees less than signed conjugation.** Over F₂, the register turns (F18: x ↦ x + B(p, x) p) by x + y and by z + w commute for M = 0, 3, 5, 6, 9, 10, 12 and 15. So they do not commute for only 8 of the 14 mixed matrices. The register carries no signs, so it is coarser than the signed action.
+- **The cover's central claims reproduce exactly** (all-anticommuting chart, 4 marks):
+  - disjoint lifts: (u_e u_f)² = −1;
+  - adjacent lifts: u_e u_g + u_g u_e = 1 and (u_e u_g)³ = −1.
+
+## 3. New theorem: the sign is in the order record and one comparison
+
+**The statement.** Let contacts be pairwise disjoint, each with two parents that are other to each other. Suppose that, for each two contacts a and b, all four cross comparisons have one value c(a, b).
+- The literal contact elements then obey u_a u_b = (−1)^c(a,b) u_b u_a.
+- So two words with the same calls in a different order differ by the sign (−1)^Σ c(a,b). The sum runs over the pairs of calls whose order differs.
+
+**What it means:** the relative sign is a function of two things that the register already has:
+1. the **order-only record** of the calls, which needs no slot clock (Turok, `checks/turok/obl/Common_7_Order.obl`: "the clock adds only when");
+2. the **cross comparisons of the retained parents**, which are ordinary comparisons (F-level readouts).
+
+**The proof:**
+- **Lean** (`checks/ClosureSign.lean`, Mathlib, exit 0, standard axioms):
+  - `const_cross`: in any ring, one cross value s for the four cross pairs gives (a x + b y)(c z + d w) = s (c z + d w)(a x + b y). It holds even when s is not central.
+  - `swap_adj`: in any word of such elements, a swap of two neighbours multiplies the product by their sign. Every reordering is a chain of such swaps.
+- **Exhaustive check** (`cross_sign.py`, part 3): all constant patterns, for 2 contacts (words up to length 6), 3 contacts (up to 5) and 4 contacts (up to 4). There are 20,006 comparisons of two words with one multiset, with no failure. The local parent signs are mixed on purpose.
+
+**The countermodel: the turn record does not carry the sign.**
+- **In Lean:** `ClosureSign.register_blind`. With any one cross value c:
+  - the turn by x + y swaps x and y and fixes z and w;
+  - the turn by z + w swaps z and w and fixes x and y;
+  - the two turns commute.
+
+  None of this depends on c. But the literal sign is +1 for c = 0 and −1 for c = 1.
+- **Native:** `closure/obl/X1_common.obl` (M all one) and `closure/obl/X2_silent.obl` (M all zero). Their turn judgments are word for word the same; only the matrix and one cross read differ. `obelisk-lang` decides 9 of 9 judgments in each file, and each judgment, flipped alone, is refused. `closure/obl/X3_mixed.obl` is the mixed control: the turn by x + y moves z, and the two orders of the turns differ on x. That judgment is refuted, and each flip is refused.
+
+**What is supplied and what is open:**
+- **Supplied: the reading of the sign as an effect.** The cover's section 5 needs a supplied common two-sector control and a same-action reference. Nothing in the primitives gives that. Without it, an ordinary signed readout cannot see the ±, as the cover says.
+- **Open: mixed matrices and adjacent contacts.** When the cross matrix is mixed, or contacts share a parent, the sign is not a reordering sign. Braid relations then enter (the cover, section 2). The theorem above does not cover them.
+- **My reading [Mine].** The sign's value needs source identity (part 2 of section 1), not a new source. Whoever keeps the parents and the order of calls can predict the outcome of the anchored interference test without doing it. To *observe* the sign needs a supplied reference. To *predict* it does not.
+
+## 4. Progress: selection is not enactment (two independent proofs agree)
+
+- **Origin, Report 60** (reported): "A requirement to remain capable of serving can select the next actor without a priority. It cannot make the boundary advance." Outstanding demand, authorized incidence and a unique local proposal "are compatible with a world that stops." Origin names its liveness input explicitly.
+- **Lincoln session, round 46** (checked here earlier; `checks/Happen.lean`, `Two.lean` and `Audit46.lean`, 61 theorems): no evidence and no testable rule force a next act, even all together (`may_stop`, `no_evidence_forces_a_next`). They can say which act comes next, but not that one comes (`Audit46.half_done`).
+- **The bridge [Mine]:** each of Origin's three conditions forbids some records, so each is testable in Lincoln's sense. So `Happen.may_stop` applies to them, and the stopped world is the common countermodel. The two proofs were made apart and agree.
+- **What is put in:** one line that can never be found wrong ("it goes on"). Beside it goes a rule on what may not wait: one of four, none the weakest (`Audit46.no_weakest`). How much a tie order puts in is one number for each loop of the net (Lincoln, `checks/lincoln/tie.py` and `kinds.py`, rerun here; not audited). On step 262's real net, that count is six kinds, not two (the Pusey session; reported).
+
+## 5. Source identity: comparing alone cannot tell a replay
+
+- **Lincoln, round 46** (checked here): with only comparisons and no known start, no rule on acts that lets nothing happen can be tested (`Audit46.comparing_tests_nothing`). Even with the start known, the same act twice looks like the act and its reverse (`a_repeat_unseen`, no axioms).
+- **Observer, Report 42 supplement** (reported, not rerun): six outside tests are each compulsory. "For each bit there is a transformed set with that one bit flipped and every internal answer unchanged." The admission price is 17 on E and 16 on U, adaptive, and 19 fixed.
+- **Consequence for section 3:** the sign's value rests on retained parents. So it inherits exactly this price. A substituted, indistinguishable source with other cross comparisons would give the opposite predicted sign, and no comparison of the current turn results would show it. That is the handoff's negative control with an indistinguishable substituted source, in its smallest form: X1 against X2.
+
+## 6. Measure: completed against experienced
+
+**What is derived:**
+- **The completed inventory.** The weight of enacted expressions goes to equal shares of the meanings:
+  - Entropy, Report 37 section 1 (reported): this holds from every finite generating start, with more than three meanings, under either of the two pair processes;
+  - this chain, step 162: in rounds, under H-all.
+- **An even measure, for a given total,** is forced when the law has one end and cannot tell the things apart (Ellis, `checks/EllisMeasure.lean`: `even_if_alike` and `even_share`, checked here). The total was missing at first; the Pusey session found that gap (`without_total`).
+
+**What is not derived:**
+- **The experienced frequencies.** The same pairs under the same checks can give arrival frequencies that swing from nearly all positive to nearly all negative (Entropy 37, section 2 and Appendix B; reported). Without the waiting rule, any limit is possible.
+- **A weight reached under reversible acts.** Acts that can be undone never forget (Ellis `undone_never_forgets`; the Pusey session's `never_forgets`). So where all acts can be undone, even weight is there from the start or never.
+- **The least gap** (Ellis runs 73 and 74). It settles the open numbers of the lengths, and short news then dies out: 0.50 a cut in the mean, 0.73 at worst (rerun here). But it is added because it works (hypothesis H-gap). Nothing in the register asks for it. I found no derivation, so it stays open.
+
+**The joint statement [Mine, from the cited parts]:** the completed measure is derived where things are made and nothing is undone. The experienced measure equals it only under an occurrence or participation law that forgets and treats the events alike. No such law is derived. The Pusey session's step 278 (on the branch since the merge of this audit; `checks/OneEnd.lean`, core, 6 theorems; `checks/Evenly.lean`, Mathlib, 8 theorems; `checks/EvenlyScan.py`; all rechecked here, axioms as logged, scan byte for byte; it names `even_if_alike`) says the same from the acts: an even weight on states and "it can be told that something happened" exclude each other. It also fits Entropy 37's note that "the remaining freedom is operational."
+
+## 7. Status table
+
+| Part | Derived | Supplied | Countermodel | Open |
+|---|---|---|---|---|
+| Progress | which act is next, under a rule | "it goes on", and one of four rules | the stopped world (`Happen.may_stop`; Origin 60) | which rule |
+| Source identity | the turn results | retained parents; the admission price | the repeat unseen (`a_repeat_unseen`); Observer's six flips | a native reusable receipt |
+| Signed reference | the **value**, from the order record and the cross comparisons (section 3) | the **reading**: a two-sector control and a same-action reference | X1 against X2: same turns, opposite sign | mixed and adjacent contacts |
+| Measure | the completed inventory; even for a given total if the law has one end and cannot tell things apart | the occurrence law for experienced events; the least gap | oscillating frequencies (Entropy 37 B); reversible acts never forget | a ground for the least gap |
+
+No physical reference, scheduler, probability, distance or Hilbert geometry is used. The two-sector control of the cover is named as supplied, not used.
+
+## 8. How to replay
+
+Run `closure/replay.sh`. It:
+- reruns `cross_sign.py` and compares its output with the log;
+- rebuilds the three `.obl` files and the plate, and compares them by hash;
+- runs `obelisk-lang` on each `.obl` file with every judgment flipped alone, if `OBL` is set;
+- compiles `checks/ClosureSign.lean`, if `MATHPROJ` and `LEAN_BIN` are set.
+
+`closure/ATLAS.html` is the interactive page. It works offline and computes every product in the browser. I tested it in headless Chromium: no errors, the 16 classes are as in part 1, and the word test agrees. `closure/PLATE-cross.svg` is the static plate. `closure/SHA256SUMS` lists every file of this audit.
+
+## 9. Cross-references
+
+- Shared ledger: `framework-20261223/SHARED.md`, section "Primitive closure audit (Jan 1)".
+- Handoff: the pinned file above. Peer heads as pinned in section 0.
+- Checks already on this branch and used here: `checks/Happen.lean`, `Two.lean`, `Audit46.lean`, `EllisMeasure.lean` and `turok/obl/Common_7_Order.obl`.

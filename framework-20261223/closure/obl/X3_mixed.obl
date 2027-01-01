@@ -1,0 +1,24 @@
+# X3. Mixed: only x is other to z. Here the turn by x + y moves z, and the two orders of the turns differ on x (the last judgment is refuted).
+# Actors: e = turn(x, y) = x + y and f = turn(z, w) = z + w. Each judgment says a read equals its stated row.
+model Cross {
+  port [x, y, z, w]
+  compare = [[0,1,1,0], [1,0,0,0], [1,0,0,1], [0,0,1,0]]
+}
+case all = [x, y, z, w]
+case cross = [z, w]
+read none = [0, 0, 0, 0]
+read none2 = [0, 0]
+read r1 = [0, 1, 1, 1]
+read d1 = other(compare(turn(turn(x, y), z), all), r1)
+prove force(none, 0, d1, 0)
+read r2 = [1, 1, 0, 1]
+read d2 = other(compare(turn(turn(x, y), turn(turn(z, w), x)), all), r2)
+prove force(none, 0, d2, 0)
+read r3 = [1, 0, 0, 0]
+read d3 = other(compare(turn(turn(z, w), turn(turn(x, y), x)), all), r3)
+prove force(none, 0, d3, 0)
+read order = other(compare(turn(turn(x, y), turn(turn(z, w), x)), all), compare(turn(turn(z, w), turn(turn(x, y), x)), all))
+refute force(none, 0, order, 0)
+read c = [1, 0]
+read dc = other(compare(x, cross), c)
+prove force(none2, 0, dc, 0)
