@@ -1,0 +1,9 @@
+[
+ {"id": "home", "page": "index.html"},
+ {"id": "claims", "page": "claims.html",
+  "stills": [{"w": 1680, "h": 884, "query": "panes=3d&view=angle", "clip": {"x": 0, "y": 164, "width": 1680, "height": 720}, "out": 1680}],
+  "plates": [{"name": "claims", "page": "plate.html?p=claims"}],
+  "probe": "(()=>{const v=atlasView;v.select('R1-adv');const t=[...document.querySelectorAll('#drawer .rec')].map(e=>[e.dataset.rec,(e.querySelector('blockquote')||{}).textContent]);v.select(null);return {quotes:t}})()",
+  "hover": "(()=>{const s=atlasView.T3().stage,r=s.canvas.getBoundingClientRect(),L=ATLAS.claimsLayout.screen,ids=ATLAS.claims.nodes.filter(n=>n.round==='morning'&&!['Q','Q-join'].includes(n.id)).map(n=>n.id),T=Kit.THREE;const out=ids.map(i=>{const b=L.boxes[i],p=s.project(new T.Vector3(b[0]+b[2]*.62-L.w/2,L.h/2-b[1]-b[3]/2,300));return {x:r.left+p[0],y:r.top+p[1],want:ATLAS.claims.nodes.find(n=>n.id===i).short}});const g=document.querySelector('#stage2 [data-n=\"H-disc\"]').getBoundingClientRect();out.push({x:g.x+g.width*.7,y:g.y+g.height/2,want:ATLAS.claims.nodes.find(n=>n.id==='H-disc').short});return out})()",
+  "keys": [{"focus": "#stage2 [data-n=\"R5-conv\"]"}, {"press": "Enter", "wait": 400, "name": "Enter on a claim opens its panel", "read": "document.querySelector('#drawer').classList.contains('open')&&document.querySelector('#drawer h2').textContent"}, {"press": "Escape", "wait": 400, "name": "Escape closes it", "read": "String(document.querySelector('#drawer').classList.contains('open'))"}, {"press": "/", "wait": 100}, {"type": "stopped world", "wait": 120, "name": "Slash opens search and typing finds a claim", "read": "document.querySelector('dialog.find li').textContent"}, {"press": "Enter", "wait": 400, "name": "Enter in search opens the claim", "read": "document.querySelector('#drawer h2').textContent"}]}
+]

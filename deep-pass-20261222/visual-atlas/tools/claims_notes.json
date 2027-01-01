@@ -1,0 +1,226 @@
+{
+ "_note": "Agent-written reading aids for the claim graph, one entry per node of dag.json. 'short' is a plain label for the 3D view; the full label of dag.json, with its conditions, is always in the tooltip and the record panel. 'tex' is the formula or a list of formulas, one click away. 'recheck' is how far the claim was rechecked here: full, part or none. Any node with a non-empty 'checked_here' field in dag.json must have an entry with 'recheck' and 'why'; tools/check.py fails otherwise. Nothing here raises a role.",
+ "nodes": {
+  "S-lift": {
+   "short": "Contact lifts count as legal acts",
+   "tex": "u_{ij}=\\tfrac{1}{\\sqrt2}\\,(g_i+g_j)"
+  },
+  "S-acc": {
+   "short": "Every pair of marks anticommutes, even rank",
+   "tex": "g_i\\,g_j=-\\,g_j\\,g_i\\quad(i\\neq j)"
+  },
+  "S-ref": {
+   "short": "An anchored reference with a same-action rival"
+  },
+  "S-amb": {
+   "short": "Independent parents, nondegenerate space",
+   "tex": "\\operatorname{rad}B=0",
+   "recheck": "part",
+   "why": "The tool shows what fails without this condition: for M = 6 and 9 the commutator is central but not a scalar. The condition itself stays supplied."
+  },
+  "S-lin": {
+   "short": "Contacts act as complex matrices"
+  },
+  "S-c09": {
+   "short": "Spin lift v6, compactified, pointed model"
+  },
+  "S-iss": {
+   "short": "A trusted issuer"
+  },
+  "S-chart": {
+   "short": "Public chart, stable bank, honest status"
+  },
+  "S-proc": {
+   "short": "Process ingredients: rounds or repeats"
+  },
+  "S-prob": {
+   "short": "Success probabilities"
+  },
+  "S-prog": {
+   "short": "A promise of progress, with an issuer"
+  },
+  "H-disc": {
+   "short": "Swapping costs only a scalar iff the cross matrix is constant",
+   "tex": [
+    "UV=\\lambda\\,VU\\iff M\\ \\text{is constant}",
+    "U=ax+by,\\qquad V=cz+dw",
+    "\\lambda=+1\\ (M=0),\\qquad \\lambda=-1\\ (M=\\text{all ones})"
+   ],
+   "recheck": "full",
+   "why": "All 16 cross matrices and all 16 sign choices, exact, 0 failures in 256. Lean cross_law compiled here proves the coefficient law behind the first half; the half about conjugations is not in Lean."
+  },
+  "P1-cover": {
+   "short": "Double cover of the signed actions",
+   "tex": [
+    "u_e\\,u_f=-\\,u_f\\,u_e\\qquad(e\\cap f=\\varnothing)",
+    "\\mathrm{Ad}(u_e)\\,\\mathrm{Ad}(u_f)=\\mathrm{Ad}(u_f)\\,\\mathrm{Ad}(u_e)"
+   ],
+   "recheck": "part",
+   "why": "Relations rechecked on 4 and 6 marks, and the group counts on K4, K6, the six-mark path and star and all 64 four-mark graphs. The general even-rank statement is a written proof."
+  },
+  "P1-blind": {
+   "short": "Conjugation alone cannot see the sign"
+  },
+  "P1-read": {
+   "short": "With a supplied reference, the sign can be read",
+   "tex": [
+    "PTP=0",
+    "D=PT^2P-(PTP)^2=P"
+   ],
+   "recheck": "part",
+   "why": "Only the 2 by 2 F09 example was rechecked here. The two-sector readout was checked by the ledger lane, not here."
+  },
+  "P2-kernel": {
+   "short": "When exactly the sign hides: kernel {+1, −1}",
+   "tex": "\\ker(L\\to G)=\\{\\pm1\\}",
+   "recheck": "part",
+   "why": "All 15,625 four-mark charts rechecked (15,472 with a two-element kernel, 153 with a trivial one). For every even rank there is a written proof."
+  },
+  "P2-graded": {
+   "short": "Disjoint contacts compose by a graded law",
+   "tex": "u^{x}u^{y}=(-1)^{\\sum_{i>j}x_i y_j}\\,u^{x+y}",
+   "recheck": "part",
+   "why": "Rechecked for 2, 3 and 4 disjoint pairs."
+  },
+  "P2-dim": {
+   "short": "Matrix size at least doubles every two contacts",
+   "tex": "\\dim\\ge 2^{\\lfloor k/2\\rfloor}"
+  },
+  "silent": {
+   "short": "Control: silent sides carry no sign",
+   "tex": "M=0\\ \\Rightarrow\\ UV=VU",
+   "recheck": "full",
+   "why": "The case M = 0 of the exact check, all 16 sign choices."
+  },
+  "C09-mark": {
+   "short": "One marked sector fixes all eight twists",
+   "recheck": "part",
+   "why": "Only the readout algebra (five local lemmas of Wall.lean) was compiled here. The cohomology and categorical steps are not in Lean."
+  },
+  "C09-blind": {
+   "short": "A grade-only observer can miss C76"
+  },
+  "R9-pair": {
+   "short": "Every pair can fit when all three do not"
+  },
+  "R6-sign": {
+   "short": "Sign and label kept, history lost"
+  },
+  "R3-force": {
+   "short": "When a partial record forces an answer"
+  },
+  "O1-happen": {
+   "short": "No evidence forces a next act",
+   "recheck": "full",
+   "why": "Happen.no_evidence_forces_a_next compiled here with Lean 4.15.0, standard axioms."
+  },
+  "R1-adv": {
+   "short": "Who acts can be chosen; that it acts cannot"
+  },
+  "R1-tenth": {
+   "short": "No tenth act in both rank-eight worlds"
+  },
+  "R2-repl": {
+   "short": "A perfect replacement passes every inside test"
+  },
+  "R4-subst": {
+   "short": "Values alone cannot name the source"
+  },
+  "R11-id": {
+   "short": "Native .obl cannot certify width and endpoint"
+  },
+  "R5-conv": {
+   "short": "Shares even out, given the process",
+   "recheck": "part",
+   "why": "The ratio steps of Settle.lean compiled here, and the ratio check ran on the deep pass's own process code. The limit itself is a written proof, with Lean in EveryRound.lean that was not run here."
+  },
+  "R5-any": {
+   "short": "Single acts allow any limit shares"
+  },
+  "R6-hist": {
+   "short": "Unlimited history needs unlimited memory"
+  },
+  "prices": {
+   "short": "Exact prices inside supplied models",
+   "tex": [
+    "2^{r}+1",
+    "2^{n}(h+1)",
+    "b\\,[N+(M-1)d]",
+    "13,\\ 17,\\ 20"
+   ]
+  },
+  "R10-comp": {
+   "short": "Two optima compose iff they share a support"
+  },
+  "Q": {
+   "short": "Verdict: none of the four is forced",
+   "recheck": "part",
+   "why": "Rechecked here for O1 (Lean) and O3 (own exact code). The countermodels for O2 and O4 are written proofs, reported and not rerun."
+  },
+  "Q-join": {
+   "short": "Open: do the four supplies join into one contract?"
+  },
+  "D-fixture": {
+   "short": "The real rank-eight cycle is not the free chart",
+   "tex": "7\\oplus39\\oplus103\\oplus71=0"
+  },
+  "D-order": {
+   "short": "The phase is fixed; the order is the missing fact"
+  },
+  "D-oddring": {
+   "short": "Same hits, opposite signs: only on an odd ring"
+  },
+  "D-rank1": {
+   "short": "At any word length, the sign hides at rank one",
+   "tex": "\\operatorname{rank}_{\\mathbb F_2}M=1"
+  },
+  "D-least": {
+   "short": "Least additions, each in its own model"
+  },
+  "D-charge": {
+   "short": "No scalar quarter turn from positive contacts"
+  },
+  "D-shift": {
+   "short": "Ruling out shifts costs n − 4 questions"
+  },
+  "D-excl": {
+   "short": "No built-in word grants exclusivity"
+  },
+  "D-stop": {
+   "short": "The stopped world, restated with no axioms"
+  },
+  "D-exp": {
+   "short": "Experienced measure: not derived"
+  },
+  "D-indep": {
+   "short": "Four predicates come apart at one cut"
+  },
+  "D-clash": {
+   "short": "A kept arm record can defeat the comparator"
+  },
+  "D-nobound": {
+   "short": "No fixed test length certifies the sign"
+  },
+  "L-batteryK": {
+   "short": "Real receipts do not meet the cover's premise"
+  },
+  "L-signevent": {
+   "short": "A perfect sign reading does not prove the act"
+  },
+  "L-covar": {
+   "short": "The child's sign must follow its parent's"
+  },
+  "L-tables": {
+   "short": "Two phase tables still fit"
+  },
+  "L-issue": {
+   "short": "The bare gate cannot vouch for a silent comparison"
+  },
+  "L-nooccur": {
+   "short": "Allowed words give no occurrence law"
+  },
+  "L-nocomp": {
+   "short": "Separate minima do not add up"
+  }
+ }
+}

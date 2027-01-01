@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claims · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.w, .n { transition: opacity .16s; }
+.n { cursor: pointer; outline: none; }
+.n:focus-visible .bx, .n:focus-visible > rect:first-of-type { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.w { cursor: pointer; }
+.w.hot .l { stroke-width: 2.8; }
+svg.focus .n, svg.focus .w { opacity: .13; }
+svg.focus .n.on, svg.focus .w.on { opacity: 1; }
+svg .n.sel .bx, svg .n.sel.beam > rect { stroke: var(--ink); stroke-width: 2.6; stroke-dasharray: none; }
+svg .n.gone { opacity: .2 !important; }
+svg .w.gone { opacity: .07 !important; }
+svg .n.fall .bx { stroke: var(--countermodel); stroke-width: 1.6; stroke-dasharray: 2 3; }
+.banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: var(--surface); padding: 8px 10px 8px 15px; border-radius: 11px; display: flex; gap: 12px; align-items: center; width: max-content; max-width: min(860px, 92%); font-size: 13px; line-height: 1.4; box-shadow: var(--shadow); }
+.banner[hidden] { display: none; }
+.banner .btn { height: 27px; background: transparent; color: inherit; border-color: color-mix(in srgb, var(--surface) 40%, transparent); }
+.rounds label { padding: 3px 9px 3px 7px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); cursor: pointer; }
+.rounds label:has(input:not(:checked)) { opacity: .5; }
+.rounds input { accent-color: var(--ink); margin: 0; }
+.pane.off { display: none; }
+#stage2 { background: var(--surface); }
+#stage2 svg { cursor: grab; touch-action: none; }
+#stage2 svg:active { cursor: grabbing; }
+.ob { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; margin-top: 8px; }
+.ob dt { color: var(--ink-3); }
+.ob dd { margin: 0; }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>What rests on what</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="panes" role="group" aria-label="Panes"><button data-m="3d">3D</button><button data-m="both">Both</button><button data-m="2d">Plate</button></div>
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key 1">Angle</button><button data-v="front" title="Key 2">Front</button><button data-v="side" title="Key 3">Side</button><button data-v="top" title="Key 4">Top</button></div>
+      <label>Open the sheets <input id="open" type="range" min="0" max="100" value="100"></label>
+      <div class="chips rounds" id="rounds" role="group" aria-label="Reading rounds"></div>
+      <label>Show <select class="btn" id="filter" style="height:31px"></select></label>
+      <button class="btn" id="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="main">
+    <section class="pane stage" id="stage3" aria-label="Claim graph in 3D"><div class="hud" style="pointer-events:none;color:var(--ink-3);font-size:11.5px">Across: obligation. Up: a claim sits above what it rests on. Depth: reading round, which is collection metadata. Drag to turn, shift-drag to move, scroll to zoom.</div></section>
+    <section class="pane" id="stage2" aria-label="Claim graph as a plate"></section>
+    <div class="banner" id="banner" hidden role="status"></div>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/claims-layout.js"></script>
+<script src="assets/katex.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/claims2d.js"></script>
+<script src="assets/claims.js"></script>
+</body>
+</html>
