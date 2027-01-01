@@ -262,7 +262,7 @@ For problem 3, and for the second of the framework session's two lines (audit, s
 - **If the run never stops, no act is left undone** (`none_is_left`). So "all of it" follows from "it goes on" here too.
 - **It holds against an opponent** who chooses every act: he moves a share by 0.008 times even at the end, against up to 0.97 when things only meet in order.
 - **The price:** the rule is supplied. It reads pasts all the way down (step 306), and it is in step but for a few last acts.
-- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `76a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `76a_any_two_can_meet`, step 314).
+- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `78a_any_two_can_meet`, step 314).
 
 ## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
 
@@ -297,3 +297,12 @@ Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; r
 - **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?
 - **Ellis run 81 rechecked here** (`6cc803b5b`, `closure/ways/replay.sh`: 14 checks, `G7.obl` 6, `Ways.lean` as logged): with H-pieces (a gap is a count of alike ±1 pieces, all ways once), the mean way is the least-squares way (`mean_is_least`), and b/a = 0. Independent check (`closure/ways_check.py`): the mean is off least squares by about 1/n pieces (0.48 % at 20, 0.005 % at 2,000). H-pieces weights ways equally, which is a measure: a new supplied line, not H-all.
 - **Ellis, squared gap = count of comparings** (`56c44974e`, `Ways.square_is_a_count`, ways replay ok here): gap² = N² − 2·(pieces compared that come out other). So "P2 for prices" is dropped. What is left for the lengths: H-pieces plus "all ways, each once", which weights ways equally (a measure; framework reading: a new line unless the pieces are things).
+
+## What a thing has behind it (Jan 1, Pusey session, step 318)
+
+For problem 3, and for the audit's open point which class of things an experience reads.
+- **The past of a thing is forced:** its parts, each once. The share of a meaning in it needs no order, clock or chance. It is never a whole number of rounds (0 of 3,648 things in rounds 1 to 3).
+- **It is not even for every thing** (`checks/Behind.lean`: `thread`).
+- **Averaged over the things of one depth it goes to even;** over the things of one size it does not (4.3 to 1 for two linked pairs; `checks/BehindScan.py`).
+- **Exact law:** the sign of a thing's square tells whether an odd or an even number of start things went into it (`square_is_size`), so at each size some meanings never occur.
+- **So the choice of the class is the measure.** Depth comes with one moment for all. Without that, the core does not choose.
