@@ -1,0 +1,45 @@
+# C · Before the missing direction arrives
+
+## The physical grades in the two frames
+
+Use [14, A, Theorem 1](../14/Reference.md) with the [reversed pass](../14/solve.py). It starts with 7, 39 and 16 or 64. The following extensions are in the **specified quadratic convention** $Q(x)=|x|+\sum_{i<j}B_{ij}x_ix_j\bmod 2$, where $|x|$ is bit count. $Q$ is one on both resident lists and on all four parents. Each actor grade is required to have charge one. This tests positive signed actors, without demanding that all synthesized operands be resident writes.
+
+Let $W$ be the span of the four parents, and $h$ their sum. Their Gram matrix is zero on the diagonal and one elsewhere, so $W$ is nonsingular. $B(h,p)=1$ on each parent and $Q(h)=0$. A further parent must be $h+z$ for $z\in W^\perp$ with $Q(z)=1$. Two new parents hit precisely when their residuals hit.
+
+* At six, $P=(45,13,42,58)$ and $h=48$. The only eligible $z$ is 4. Both internal frames synthesize 52 after the second pass. The six-letter obstruction therefore already occurs at rank six.
+* At eight, $P=(228,196,227,163)$ and $h=96$. The five nonzero charge-zero residuals are $H=(55,86,105,231,239)$. They hit pairwise. The ten charge-one residuals are exactly their pair sums. These finite lists are checked directly by [actual](force.py) on all grades. Thus the new parents are themselves indexed by edges of a **second five-letter graph**. Pairwise intersecting edges either share a vertex or lie in a triangle. Indeed after $ab,ac$, an edge avoiding $a$ must be $bc$, excluding all further edges. The only maximum completions are the five stars of size four, giving nine letters with full span.
+
+In U8 the initially accessible hyperplane after the second pass is $142^\perp$, with $142=105+231$. The eligible edges are that edge itself and the opposite triangle. They yield 238 alone or the triple $1,184,217$. Choose the latter, giving eight letters. The seven nonzero generators sum to zero but the 28 pair grades are distinct, as checked by exact pair comparison. This triangle is maximal by inclusion and **cannot** be extended to a four-star. After a transverse input such as 3, at least one of its generators has to be dropped for a nine-letter chart. A full span alone would miss this replacement cost. E8 already reaches full span by its third pass. The early restriction in what follows is the U8 experiment.
+
+## Theorem 5 · Exact price of a record usable under five replacements
+
+Fix one independent unknown bit per unordered pair of adjacent **actual target grades**, identical whenever that same transition recurs. Allow all assignments. Calls give exact face parities, exclusively on the chosen eight-letter chart before the switch, exclusively on the announced nine-letter chart afterwards. Either stage can adapt. No side oracle, free transcripts, branch correlated with the bits, or other retained history. Require all answers for any one late chart. The announcement is public. These are conditional data calls, separate from resident passes, elapsed time and actual issue of observations. The formal signed controller in Part A has *known* settings and requires no learning of its own table.
+
+Let $s_x$ be required savings against 188 late calls for centre $x$. The rich centres $A,B,C=55,86,239$ permit 0 through 69. The other two $105,231$ permit 0 through 14. These caps hold even with the entire early chart. Write
+$$c=\min(14,\max_x s_x),\qquad
+u\le v\le w=\text{ordered values of }(s_x-c)_+\text{ on }A,B,C.$$
+Then the minimum worst early calls **and** the minimum retained bits across the switch are simultaneously
+$$M=c+\max\left\{w,\ \left\lceil\frac{u+v+w}{2}\right\rceil,\ v+w-21,\ u+v+w-63\right\}.$$
+A budget of 14 buys 174 late calls on every completion. A budget of 116 achieves 119 on the three rich branches and 174 on the others. No amount of early work guarantees fewer than 174 on all five. For example, requiring savings 50 on all three rich branches and 14 elsewhere costs 68 early, consisting of 14 common and 18 on each pair. This trades time of acquisition against late load. For a single branch, doing everything late minimizes total direct calls if early acquisition is optional.
+
+**Finite incidence certificate.** Index the 810 distinct transitions of the six charts. Form one row of four units per face. The [elimination](force.py) and [certificate](data.json) give ranks of all 64 chart unions, bit zero early, then centres in $H$ order. The intersection of early and each late row span has dimension $119+188-\operatorname{rank}(\mathrm{union})$, respectively $69,69,14,14,69$. Directly common rows already have these ranks. Here is the stronger simultaneous certificate. Traverse early faces in lexicographic actor order within the following classes. Keep each row increasing the current rank.
+
+| Rich charts literally containing the face | ABC | AB | AC | BC | A | B | C | none |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Independent additions | 14 | 21 | 21 | 21 | 13 | 13 | 13 | 3 |
+
+Each narrow chart shares precisely the ABC face set. The counts on each branch add to the intersection dimension, hence these subsets of **one independent basis** span each intersection. The certificate includes early indices, matching late indices and extension menus. All five late spans together have rank 669 and adjoining the early one gives 672. If all five late services were available together, 116 early and 553 further direct calls would attain this 669. A single announced branch does not supply that menu.
+
+**Converse allowing nonlinear messages.** Use uniform counting over independent side assignments only to lower-bound a zero-error, worst-case procedure. The 119 early basis answers are independent fair bits $X_j$. In a late basis the coordinates outside the intersection are jointly independent of the whole early vector by linear independence. If $Z$ is everything retained, saving $s_x$ calls requires $I(Z;X_{J_x})\ge s_x$, where $J_x$ indexes its intersection. Indeed the conditional entropy of the full late row given $Z$ cannot exceed the maximum depth of the remaining binary tree. Its reduction equals precisely this mutual information. For any subset $J$,
+$$I(Z;X_J)\le\sum_{j\in J} I(Z;X_j\mid X_{<j}).$$
+Apply the chain rule. The unconditional bits are independent, and conditioning on more previous bits can only reduce their entropy given the record. Each summand lies in $[0,1]$, and their total is bounded by either the number of retained bits or the maximum early decision depth. This argument does not require a physical prior.
+
+Call either budget $m$. One saving cannot exceed $m$. Two rich savings sum to at most $m+14+21$ by shared coordinates. Three sum to at most $2m+14$ by multiplicity and at most $m+28+63$ by excess multiplicity. For $c=14$, subtract 14 from each positive residual's original demand and apply these bounds to the active subset. With one or two active residuals the absent bounds follow from the single or pair bounds. For $c<14$ all residuals vanish. This gives the formula and the caps.
+
+**Attainment.** Take $c$ common probes. For the three residual demands buy as many pair probes useful twice as possible. Their maximum number is
+$$p=\min\{\lfloor(u+v+w)/2\rfloor,\ u+v,\ u+21,\ 63\}.$$
+Indeed the edge opposite demand $y$ needs at least $(p-y)_+$ of the $p$ units and permits 21. These lower limits fit individually and sum to at most $p$ by the displayed bounds, checking how many are positive. Distribute the remaining units up to the caps. No two unsatisfied vertices have an unused pair between them, by maximality. For each remaining deficit fill from its private 13 and unused incident pairs. There is no conflict and the total available per vertex is 55. This costs $c+u+v+w-p=M$. Use the selected early answers, read any still missing common basis entries on the requested late chart and finish its extension menu. Transform to the optimal permanent record of Part B by XOR. This counts the cross-switch message and final storage separately, without a claim about transient reversible workspace.
+
+The [independent dynamic program](force.py) starts with private answers only and admits 63 individual pair choices, taking the cheaper of skipping or satisfying up to one unit at either endpoint simultaneously. It checks all $56^3$ residual triples. The integer matching step is also [Lean checked](Return.lean).
+
+**Removing premises.** If the late apparatus can reset the side values, an identical early record allows every late basis string. Savings become zero. If the early menu includes the late chart itself, the intersection cap no longer applies. If the five announcements may depend on hidden data, the announcement is an additional channel. If only ordinary profiles are returned, all sign assignments are indistinguishable. The [four-world obstruction](../14/Boundary.md) still forbids a self-authenticated source or physical relative sign under its invariance premises. No claimed saving creates the first informative coupling.
