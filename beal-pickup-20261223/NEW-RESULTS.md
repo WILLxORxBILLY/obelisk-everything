@@ -3465,6 +3465,62 @@ Also recorded: adding the mod-7 law (r·c_r constant) and the cube-root splits a
 (`b16_hunt_struct.py`) found the known partners no faster, and decided no undecided case that the plain program could not.
 The laws are implied by the integer equations; in this form they do not help the solver.
 
+## 46. The one-class law at 3, and how cancellation order controls what a phase readout loses (`lean/OneClassLaw.lean`)
+
+Premises (all supplied by the B16 setting, nothing Obelisk-specific): A and B are finite lists of integers, |A| = n with
+3 not dividing n (n = 7 at p = 7), and their normalized power means agree up to order J, i.e. n·S_j(B) = m·S_j(A) for
+j ≤ J after any common translation.
+
+**Theorem (one-class law, J = 6).** If every entry of A lies in one class c mod 3, and every entry of B lies in c or in one
+other class, then the number N of entries of B outside c is divisible by 81.
+- *Written proof.* Translate by c, so A ⊂ 3Z. Then 81 divides S_j(A) for j ≥ 4, hence 81 divides n·S_j(B), hence S_j(B)
+  (3 does not divide n). Entries of B in 3Z add 0 mod 81 to S_4, S_5, S_6. For the other class use the certificate
+  67 + 3x⁴ + 6x⁵ + 5x⁶ ≡ 0 (mod 81) for every x ≡ 1 (mod 3) (check the 27 residues; for x ≡ 2 use x ↦ −x, i.e. the sign of
+  the x⁵ term flips). Summing it over B gives 67·N ≡ 0 (mod 81), and 67 is prime to 3.
+- *Lean* (`lean/OneClassLaw.lean`, core Lean 4.37.1, no Mathlib; `lean/oneclasslaw_check.log`): `one_class_law` and
+  `one_class_law2` in the B16 form (factor 7), for both other classes; axioms propext, Classical.choice, Quot.sound. The
+  residue facts are kernel `decide` over all 81 residues. Scope: the hypotheses are the three equations of orders 4, 5, 6;
+  the reduction from equal means to those equations (translation) is the written step above, not in Lean.
+- *Native*: the same result by exhaustive search over the reduced unknowns (N mod 81, Σt mod 27, Σt² mod 9, Σt³ mod 3 with
+  x = 1 + 3t, and Fermat's t³ ≡ t): only N ≡ 0 (mod 81) survives. Without Fermat's relation one false solution survives,
+  (Σt, Σt², Σt³) ≡ (9, 6, 1); it is exactly Fermat that removes it.
+
+**Controls.**
+- The hypothesis "one other class" is needed: with entries in both other classes, (N1, N2) = (27, 27), (27, 54), (54, 27),
+  (54, 54) all satisfy the order-4-to-6 congruences mod 81; only the one-class cases (27, 0), (54, 0), (0, 27), (0, 54) fail.
+- The law is not vacuous: 27 entries equal to 1 satisfy the certificate identity while their fourth power sum is 27 mod 81
+  (`control27`, Lean).
+- The known partners at 39, 40, 47, 71 and the rest never have A in one class mod 3, as the corollary below requires.
+
+**Corollary 1 (all six open lengths, any B, written proof).** At p = 7 with m < 54, a partner whose short list lies in one
+class mod 3 has B in the same class too. So it is not in lowest form, and dividing by 3 gives a partner of the same length.
+In lowest form at 3, A is never in one class mod 3. Proof: the law at a cube root of 1, ω, gives
+D(ω) = 7(ω − 1)(N1 − N2ω²) with (1 − ω)⁷ dividing it, so 27 divides N1 and N2; with N1 + N2 ≤ m < 54 at most one of them is
+non-zero; the theorem makes it 0. This holds for 23, 24, 26, 30, 33, 34, and it restricts the hunt's short lists.
+
+**Corollary 2.** Section 45's fact 3 (B forced into A's class at 26, 33, 34, 40, 47) now has this written proof. It no longer
+rests on the CP-SAT and HiGHS infeasibility runs, which agree with it. So "no symmetric partner at 26 or 33" is a complete
+written argument: the class law at 3 (an exact check over the residue classes) plus the one-class law plus descent.
+
+**Cancellation order and the first information a phase readout loses** (`b16_cancellation_depth.py`, `.json`, plate
+`atlas-3d-20270101/plates/P9-cancellation-depth.png`). Same setting, but B's outside entries in one class, the equal means
+up to order J, and only the consequence S_j(B) ≡ 0 (mod 3^j) used. The exact forced 3-adic depth of N (a lattice/Hermite
+normal form computation over all residues) against what the reading of D at the phase ω alone forces, which is
+⌈J/2⌉ (because v(D(ω)) = 1 + 2·v₃(N) ≥ J + 1):
+
+| J | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| all power sums force v₃(N) ≥ | 1 | 1 | 3 | 3 | 3 | 4 | 4 | 5 |
+| phase readout at ω alone | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
+
+The phase readout first loses information at order 3, and loses it again at 4, 6 and 8. At J = 6 (the B16 order) the
+digit it loses is exactly the 3⁴ digit that the one-class law recovers. The table is exact for the stated relaxed system
+(residue level). It is not claimed that every row is attained by actual integer partners.
+
+What this is not: not an unrestricted nonexistence result at any open length (the one-class case is only one class of
+short lists); not checked against the Prouhet–Tarry–Escott literature, where divisibility properties of this kind are
+studied, so no novelty is claimed.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths

@@ -111,6 +111,21 @@ for ax, m in ((axs[1], "33"), (axs[2], "34")):
     ax.set_xlabel("a2"); ax.set_ylabel("a3"); ax.set_title(f"m = {m}, slice a1 = 0\ngold: passes · blue: parity fails · grey: cube root fails", loc="left", fontsize=9.5, color=INK)
 fig.text(0.01, -0.24, "At 26 and 33 the cube-root law leaves symmetric lists only in one class mod 3; B is then forced into the same class, the pair reduces by 3, and descent ends at the trivial pair: no symmetric partner. Controls 39 and 71 pass.", fontsize=9, color=MUTE)
 save(fig, "P8-symmetric-class-laws")
+# P9 cancellation order against forced 3-adic depth (section 46)
+CD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "b16_cancellation_depth.json")))
+Js = sorted(int(k) for k in CD); g = [CD[str(J)]["forced v3(N)"] for J in Js]; ph = [CD[str(J)]["phase readout alone"] for J in Js]
+fig, ax = plt.subplots(figsize=(8.6, 4.2))
+ax.step(Js, g, where="mid", color=GOLD, lw=2.6, label="all power sums up to order J (exact, residue level)")
+ax.step(Js, ph, where="mid", color=BLUE, lw=2, ls="--", label="phase readout at a cube root of 1 alone: ceil(J/2)")
+first = True
+for J, a, b in zip(Js, g, ph):
+    if a > b:
+        ax.add_patch(plt.Rectangle((J - 0.5, b), 1, a - b, color=RED, alpha=0.18, label="what the phase readout loses" if first else None)); first = False
+ax.scatter([6], [4], s=120, facecolor="none", edgecolor=RED, lw=1.6, zorder=5); ax.annotate("J = 6 (B16 at p = 7): 81 | N, Lean-checked", (6, 4), xytext=(-150, 22), textcoords="offset points", fontsize=8.5, color=INK, arrowprops=dict(arrowstyle="-", color=MUTE))
+ax.set_xlabel("cancellation order J (equal power means up to order J)"); ax.set_ylabel("forced 3-adic valuation of N")
+ax.set_title("A in one class mod 3, B's other entries in one other class: how divisible their number N must be", loc="left", fontsize=10, color=INK)
+ax.legend(frameon=False, fontsize=8.5, loc="upper left"); ax.set_xticks(Js); ax.set_yticks(range(0, max(g) + 2)); ax.set_ylim(0, max(g) + 1.5)
+save(fig, "P9-cancellation-depth")
 # ---------- CAD meshes
 def sphere(c, r, col):
     m = trimesh.creation.icosphere(subdivisions=3, radius=r); m.apply_translation(c); m.visual.vertex_colors = col; return m
