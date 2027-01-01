@@ -2,6 +2,10 @@
 
 Agent-written. Newest first.
 
+## 9. Deep pass v113
+- Took in version 113, which applies audit N21. Four claims were reworded, and five cite more exact records. The old text stands beside the new. No role changed, and the verdict is the same.
+- Three short titles now say what the corrected claims say: the balance demands on the tape are supplied, the end grades tell which version acted and not who bore it, and the result on the material bearer is about one model.
+
 ## 8. What the order does to the shares
 - `shares.html`: the same acts in five orders, side by side and one at a time. Two questions are put to every thing, so the shares of the four answers are one point in a tetrahedron.
   - In rounds, 64 starts go to equal shares. With only three meanings the shares swing between two points.

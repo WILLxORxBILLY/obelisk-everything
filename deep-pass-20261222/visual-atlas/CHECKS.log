@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run at 2027-01-01 22:03 UTC (when the check ran; not part of the theory).
+Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run at 2027-01-01 22:08 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
@@ -13,7 +13,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass every lane reply kept word for word: 74 in 6 groups
   pass records per reader: {'M': 110, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34, 'R36': 42, 'R37': 39, 'R38': 26, 'R39': 37, 'R40': 35, 'R41': 36, 'R42': 34, 'R43': 42, 'R44': 37, 'R45': 33, 'R46': 40, 'R47': 34, 'R48': 35, 'R49': 31, 'R50': 49, 'R51': 39}
   pass every record is kept word for word (quote, source, status, premises, view): 3150 records, all ids different
-  pass the records a claim cites are the same text as in the reader files: 238 cited records
+  pass the records a claim cites are the same text as in the reader files: 247 cited records
   pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
   pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12, 'afternoon': 13, 'evening1': 22, 'late1': 19}
   pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35', 'R36', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 'R43', 'R44', 'R45', 'R46', 'R47', 'R48', 'R49', 'R50', 'R51']
@@ -22,10 +22,10 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass every row of the literature comparison (AUDIT.md section 8) is kept word for word: 10 rows
 
 1b. Edit history: old text is kept beside the new
-  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea', '4feba4350270f1c7d0e210a1f2ef5352ff31e7c2', 'f08494e921b27fbfdc6f61c9ce4d447b696a0d2e', '6f47143a19ae29c1f74690306cce0bbbc0b07978']
-  pass every change to a claim is shown with its exact old and new text: 76 changes to 38 claims
+  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea', '4feba4350270f1c7d0e210a1f2ef5352ff31e7c2', 'f08494e921b27fbfdc6f61c9ce4d447b696a0d2e', '6f47143a19ae29c1f74690306cce0bbbc0b07978', '63f9c0972cc804374ee9bcf7693baddc9cdf9379']
+  pass every change to a claim is shown with its exact old and new text: 84 changes to 42 claims
   pass every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
-  pass claims with a revision triangle: 38
+  pass claims with a revision triangle: 42
 
 2. Evidence roles are never raised
   pass every claim has a reviewed short label: 79 labels
@@ -62,7 +62,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass print layout: no wire ends at a beam or a bar that it only passes behind
   pass claims.svg: claims drawn: 79
   pass claims.svg: relations drawn: 75
-  pass claims.svg: revision triangles: 38
+  pass claims.svg: revision triangles: 42
   pass claims.svg names the checksum of its source
   pass claims.pdf holds every claim as real text
 
@@ -88,7 +88,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass palette dark: contrast of text: 5.43 to 1 at worst (ink-3 on surface)
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 19574 colours read in 32 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 19587 colours read in 32 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
@@ -178,7 +178,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass shares.svg: bars: 36
 
 4e. Who read whom
-  pass commits that stand in one order of reading, with no circle: 3110
+  pass commits that stand in one order of reading, with no circle: 3111
   pass pinned commits shown, and the lines of PINNED-COMMITS.tsv: 158
   pass every pinned commit was written by the lane whose branch is pinned, or is the place where that lane starts: 159 pins
   pass ranks shown are the ranks of the tables: highest 130
@@ -186,11 +186,11 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass lanes stand in the order of the rank of their last pinned commit, then by name
   pass the sentence "each pair of lanes shares a past" is true: 946 pairs
   pass agreements judged, and relations of the kind "agrees" in dag.json: [('D-least', 'Q-join'), ('D-charge', 'Q'), ('D-shift', 'Q'), ('D-excl', 'Q'), ('D-stop', 'O1-happen'), ('D-stop', 'Q'), ('D-exp', 'Q'), ('D-indep', 'Q-join'), ('D-clash', 'Q-join'), ('L-signevent', 'Q'), ('L-issue', 'Q'), ('L-nooccur', 'Q'), ('L-nocomp', 'Q-join'), ('MD-waiting', 'Q'), ('MD-choice', 'O1-happen'), ('MD-transcript', 'R4-subst'), ('AF-hall', 'O1-happen'), ('AF-keptrec', 'Q-join'), ('AF-kept15', 'P1-read'), ('EV-progress', 'O1-happen'), ('EV-continuity', 'R4-subst'), ('EV-balance', 'Q'), ('EV-adds', 'Q-join'), ('EV-clash', 'Q-join'), ('LT-occupant', 'R4-subst')]
-  pass every comparison of an agreement says what the sets say, and its chain leads to the other side: 129 comparisons
+  pass every comparison of an agreement says what the sets say, and its chain leads to the other side: 133 comparisons
   pass no agreement is shown as more independent than its most dependent comparison: {'had': 24, 'same': 1}
   pass each place where a lane names a file, but no commit, was read by hand: 27 places, and 3 left out with a reason
   pass nothing invented: the same view when the rows of both tables are shuffled
-  pass every named commit stands in the file and the line that the table gives, looked up again in git: 6747 places
+  pass every named commit stands in the file and the line that the table gives, looked up again in git: 6765 places
   pass every start and every merge is a parent in git: 149 places
   pass lanes.svg: rows, filled cells, bare lists: [44, 1413, 242]
   pass lanes.svg: agreements listed: 25
@@ -198,15 +198,15 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
 5. Pages, opened from file:// in Chromium with the network off
   pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 7.9 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 8.3 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 7.1 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 6.7 s with software rendering
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 8.5 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 8.4 s with software rendering
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 11.6 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 10.7 s with software rendering
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 13.6 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 8.9 s with software rendering
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 3150
@@ -214,7 +214,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass index.html, light: every coloured pixel has the hue of a role (as opened): 8299 coloured pixels, 0 of another hue 
   pass index.html, dark: every coloured pixel has the hue of a role (as opened): 9058 coloured pixels, 0 of another hue 
   pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1284 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6408 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6537 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11360 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11360 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 6005 coloured pixels, 0 of another hue 
@@ -318,10 +318,10 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass claims: rows in the table twin drawn: 79
   pass claims: relations on the plate drawn: 75
   pass claims: relations in 3D drawn: 75
-  pass claims: revision triangles on the plate: 38
-  pass claims: revision triangles in 3D (the two beams show theirs on the plate): 36
+  pass claims: revision triangles on the plate: 42
+  pass claims: revision triangles in 3D (the two beams show theirs on the plate): 40
   pass claims: role glyphs in 3D (the two beams carry their own): 77
-  pass claims: drawing budget: 50 draw calls (at most 90), 354794 triangles (at most 900,000)
+  pass claims: drawing budget: 50 draw calls (at most 90), 354920 triangles (at most 900,000)
   pass claims: the panel shows the exact quote of each record: R18-01
   pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 8 of 8
   pass claims, keyboard: Enter on a claim opens its panel: Shares even out, given the process
@@ -333,7 +333,7 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   pass no e-mail address, home path, scratch path, machine name or key in any text file: 84 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 28.1 MB in 128 files
+  pass no file over 50 MB: atlas total 28.2 MB in 128 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -342,11 +342,11 @@ Built from deep pass v112, commit 6f47143a19ae29c1f74690306cce0bbbc0b07978. Run 
   caught a supplied premise is shown as derived: FAIL every field of every dag.json node is kept word for word
   caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 67, 'part': 8, 'full': 4}
   caught a partial recheck is shown as full: FAIL a check that dag.json calls partial is shown as partial
-  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 76 changes to 38 claims
+  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 84 changes to 42 claims
   caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
   caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 3150 records, all ids differe
   caught a record is dropped: FAIL records per reader: page or data has {'M': 109, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
-  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 238 cited records
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 247 cited records
   caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
   caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']

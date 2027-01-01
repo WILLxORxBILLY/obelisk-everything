@@ -22,6 +22,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 - The ring as a tower: one floor for each hit, so that two orders can be compared floor by floor.
 
 ## Ideas kept for later
+- The candidates of 1 January (`candidates-20270101/`): the 24-cell of the contextuality candidate as a 4D solid, and the genuine multi-entropy of Gaussian states as a surface over the covariances, with its zero set and its exact obstructions.
 - Draw your own set of limits: pick points in the tetrahedron, and the page finds an order of acts that keeps coming back to them.
 - The join as a table: which supplies have been tried together, in which model, and whether they add or clash.
 - The twin boxes as path-traced pictures and as CAD files.
