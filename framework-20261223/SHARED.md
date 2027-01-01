@@ -143,3 +143,4 @@ Referee of the joint frontier lane's `ORIGINAL-EIGHT-TERMINAL-WITNESS` at `23670
 - **Strangers and old things:** a stranger of equal meaning and sign is never found out. An old thing is, just when the word foretells a minus.
 - **Two looks by one reader** in nine places carry the other line of the fork in the reader.
 - **Still supplied:** what binds the thing shown to the thing that was hit, and why a next act happens.
+- **Step 298 rechecked here** (`terminal-witness/replay.sh`, 15 of 15: 87 native judgments, `Fork.lean`). A closed product tests the acts just when the target's line has forked (a child kept with both makers). So a fork is the native way to keep a set that adds up to nothing (step 286), which is a stable reference, at the price of keeping the child.

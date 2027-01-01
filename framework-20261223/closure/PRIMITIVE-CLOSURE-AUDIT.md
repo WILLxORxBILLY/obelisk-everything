@@ -234,3 +234,9 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **Exactly when no minus is there** (`Lead.no_minus_is_one_lead`, bare frame): all acts keep to one line of who is named first (x, then x + y, then y), or all go the other way round. I checked this here with my own code (Pauli words, x² = y² = 1, xy = −yx): on all 5,389 nonempty lawful sets of up to five acts, the 250 without a minus are exactly those. With the empty set, that is the session's 5,390 and 251.
 - **So "no minus is there" is a rule that can be tested, names nothing and goes on for ever** (`no_minus_can_go_on`). But under it, each two meet once, and x or y comes first for good.
 
+**Step 298, the Pusey session** (`framework-20261223/terminal-witness/`; its `replay.sh` passes all 15 parts here: the pinned 270 banks, five programs as logged, `Shared.obl` and `Apart.obl` with 43 and 44 judgments each refused when flipped alone, `Fork.lean`, plates, SHA256SUMS). Hard problem 1, the stable reference.
+- **A closed product is a test, not a calculation, just when the target's line has forked.** A child was made from this very target, both makers were kept, and the child is still there. Then child, target and other maker multiplied together test every later act on the target. Without a fork, nothing does (`Fork.lean`).
+- **The joint frontier lane's run from the original eight to the gate holds with all signs,** in all 44 histories on both rosters (90,112 signed runs).
+- **Two of its prices are narrower than stated:** 24 actions if the target is 128, 22 if the target may be one the axes make; a minus is turned back by 6 hits on true axes, or by 2 with a held thing of charge 1.
+- **Reading with section 10 [Mine]:** the reference is a fact where held things add up to nothing (step 286). A fork makes such a set (child, target and other maker) and keeps it. So a fork is the native way to make a stable reference, at the price of keeping the child.
+
