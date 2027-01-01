@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 113, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N21). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 114, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N21). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,11 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 114.** The manuscript candidates of Jan 1 were added in `candidates-20270101/`, at Billy's request of that day.
+- *Three Dec 19 papers, checked against primary sources:* 24-cell contextuality, fermionic multi-entropy and quadratic Bell rigidity. Each is largely superseded or known; the new parts are listed in `candidates-20270101/REGISTER-UPDATE.md`, with the Dec 20, Dec 21 Portfolio and Dec 21 Atlas verdicts.
+- *One new result on fermionic Gaussian multi-entropy:* GM₂ ≥ 0, and GM₂ = 0 exactly for states built from blocks of at most two parties, whenever some party's marginal is maximally mixed (Lemma F; Theorems G and H). It was corrected after the independent audit X1 (`candidates-20270101/audit-X1/`). The general case stays open (Conjecture E).
+- *Unchanged:* the chain and verdict of this write-up.
 
 **Version 113.** Audit N21 of version 112 applied (22 findings: 2 high, 8 medium, 12 low; `audit-20261228/N21.jsonl`). The two high findings: section 14 cited the wrong record (R48-14, a prescribed chain needing only b bits) for records under synchronized composition (R48-12), and its list of supplies that do not compose again included three results that their own readers call analogies outside the four obligations. The list now keeps one single-model case that does not compose (a binding refusal against the gate's service, R50-10) and names the three analogies as such. Other fixes: conditions restored on the cases that add (an endpoint promise; a word's inversion parity, not the literal contact sign), the square-only ledger row K5 no longer stated for every fixture, the obl-language scope applied to all four replies rows, Lean marked as reported where not rerun, labels matched to records, and the commit-stamp clock used throughout. The 316 MB Drive archive was hashed and listed read-only on the MacBook; its members were not read.
 
