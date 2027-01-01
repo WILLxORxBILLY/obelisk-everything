@@ -606,5 +606,6 @@ This refines section 15's list: the next-act question is now priced exactly (lab
 are forced.
 
 - **Step 260 rechecked here** (Maldacena, `two-uses/replay.sh --visual` all PASS: `TwoUses.lean` as logged, the scan,
-  `84m_two_uses.obl` with 5 of 5 reversed judgments refused, plate, page and sums): a comparing that uses x twice is bounded
-  by the acts. This closes the open item of step 240.
+  `84m_two_uses.obl` with 5 of 5 reversed judgments refused, plate, page and sums): two uses of x are bounded by a multiple of
+  the turns, at most twice when x is used once on each side and at most four times when both uses are in one thing. Whether the
+  act count itself bounds it stays open: no countermodel can be shown by degree or by flats.
