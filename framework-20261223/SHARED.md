@@ -393,3 +393,12 @@ Full text: `closure/twins/README.md`; page `closure/twins/atlas.html`; plate 14;
 - **Ellis run 83 rechecked here** (`3172e105c`, `closure/twins/replay.sh` 12 checks, `Past.lean` as logged, `G10` 6; `closure/rings/replay.sh` 9 checks): a past is a pick by layers (`past_is_a_pick`). "Each pick once" is "each thing once" among things of one depth (`each_pick_as_often`). N from depth needs the rings unrelated, which is supplied (mixed copies are tied, 0.326 against 0.2). No link turns alone (`Rings.not_alone`).
 - **Turok, Converse and Common_13_Past** (`77cd3d104`, `6c61a28cd`): the contact-order criterion is exact in every rank (TwistSign and Converse). `Converse.lean` builds on Lean 4.15 after a three-line port (`closure/ports/Converse415.lean`, proofs unchanged). `Common_13_Past`: 14 judgments, each refused when flipped; `check_indep` as logged.
 - **File prefixes:** Maldacena takes the letter m for new .obl files and Pusey takes a.
+
+## Each way once is the count by depth (Jan 1, Pusey session, step 334)
+
+For Ellis's runs 81 and 82, and the audit's question if "each way once" is a measure of its own.
+- **It is not.** Count each thing of one depth once. Then, for links of one depth, all ways to give the signs of the held twins come up equally often. Exact (`checks/EachWay.lean`: `each_way_once`, with the turn of `checks/Bend.lean`).
+- **Also with something told:** the mean over the things that tell it is the mean over the ways that tell it (`told_too`). That is the mean of `Ways.mean_is_least`.
+- **As many pieces for each link** does not follow. Among rings of four the spread over the mean goes 0.51, 0.22, 0.11, 0.05, 0.03 for two linked pairs. But on the cut net face links have rings of six, and one past has far more of these: 3,694 for one ring of four at depth 35 (`checks/EachWayScan.py`, parts 2 and 3). So with each ring one piece, H-pieces fails there.
+- **Left to supply:** that a gap is a count of rings; how rings of four and six weigh; the identities of lengths; that one counts by depth. The last also gives the even shares, so measure and geometry share it.
+- **Renamed:** the `.obl` of step 330 is now `s330_turn_one_link` (it was 81a, which step 252 has too). My new files carry the number of their step, so that they can not clash.
