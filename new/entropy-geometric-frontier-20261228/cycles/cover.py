@@ -47,6 +47,6 @@ def cover(path):
     text(244,192,"Completed departures",size=11)
     text(52,142,"The scalar balance visits 60 levels and ends at zero. Each step credits one relative sign.","Serif-Regular",13)
     text(52,120,"Source     data.json    /    scalar.H    /    512 phases in the archived order",size=10)
-    text(52,69,"1 January 2027    /    Continuing Report 43 at 032fcf1f    /    Eight appendices and ten plates","Sans-Bold",10,teal)
+    text(52,69,"1 January 2027    /    Continuing Report 43 at 032fcf1f    /    Nine appendices and eleven plates","Sans-Bold",10,teal)
     c.showPage()
     c.save()

@@ -1,6 +1,6 @@
 # 44 · Can every cycle cancel?
 
-[Reading copy](Report.pdf) · [Interactive atlas](atlas/Atlas.html) · [Ten plates](atlas/Plates.pdf) · [Replay](Replay.md)
+[Reading copy](Report.pdf) · [Interactive atlas](atlas/Atlas.html) · [Eleven plates](atlas/Plates.pdf) · [Replay](Replay.md)
 
 ## 1. What is forced
 
@@ -18,7 +18,7 @@ For the [whole-word bank](macros/Macros.md), unrestricted switching cancels sepa
 
 For a prescribed zero-sum lap, the least enforcing state is its cumulative charge before departure, provided the increment can label the update. Equal states must cut out a zero-sum interval. Retaining the height suffices by addition.
 
-On the [original lap](Packet.md), signed balance in four cut-six cells needs 444 states. Four rim cells need 434. Require both sets of balances and all **512** phases separate. Keeping the original edges then leaves exactly one possible successor per site. Requiring balance in their intersections instead fails in all sixteen cells. The distinction is between separately keeping two accounts and charging their joint observation.
+On the [original lap](Packet.md), signed balance in four cut-six cells needs 444 states. Four rim cells need 434. Require both sets of balances and all **512** phases separate. The [remaining frequency dimensions](Flow.md) fall from 68 and 78 respectively to zero. Equal phase frequencies then follow on these sites. Requiring balance in their intersections instead fails in all sixteen cells. The distinction is between separately keeping two accounts and charging their joint observation.
 
 ## 4. The next irreducible reduction
 

@@ -55,7 +55,7 @@ function edge(){
 }
 on('mode',init);on('see name component',draw);on('ph',()=>pick(n('ph')));on('jump',()=>{if(v('jump')&&$('jump').validity.valid)pick(n('jump'))});on('to',edge);
 click('usual',()=>pick(n('ph')));click('fail',()=>{let h=current().H;put('to',I.find(j=>!eq(h[j],h[(n('ph')+1)%512])));edge()});pos('track',x=>pick(Math.min(511,Math.round(x*512))));
-function change(m,j){put('mode',m);init();pick(j);tab('lap')}
+function change(m,j){put('mode',m);init();flowbox();pick(j);tab('lap')}
 set('cross',table(['Q / R','0 · +x','1 · −y','2 · +y','3 · −x'],range(4).map(q=>[q,...range(4).map(r=>{let z=I.filter(i=>A.join.F[i]==q+4*r),c=sum(z.map(i=>D.S[i]));return '<button data-j="'+z[0]+'">'+(z.length+c)/2+' / '+(z.length-c)/2+'</button>'})])));
 for(let b of $('cross').querySelectorAll('button'))b.onclick=()=>change('join',+b.dataset.j);
 set('summary',table(['Required','Heights','Allowed edges','End vector'],Object.keys(modes).map(k=>['<button data-mode="'+k+'">'+modes[k]+'</button>',A[k].stats.H?.n||'Fails',fmt(A[k].legal),A[k].end.join(' ')])));
@@ -161,3 +161,28 @@ function prefix(){
  set('exactC','2<sup>MC</sup> = <code>'+t+'</code>. Divide the binary logarithm by '+m+' to recover C in bits per event.')
 }
 on('kh mh',prefix);pos('prefix',f=>{put('mh',Math.max(1,Math.round(f*64)));prefix()});$('prefix').style.cursor='pointer';prefix();
+const FL=get('flow');
+opts('published',[['six','Signed cut six'],['rim','Rim direction'],['scalar','Constant'],['join','Intersection'],['undo','Reversible prefix'],['boundary','Crossed scalar boundary']]);
+function loadedge(i,length){pick((i+length-1)%512);put('to',i);edge();$('edge').scrollIntoView({block:'center'})}
+function flowbox(){
+ const z=FL.cases[v('mode')];$('flowbox').hidden=!z;
+ set('occ',z?'Keep the 512 original sites, their charges and all original edges. Include every compatible extra edge as a mathematical test. These jumps require separate permission.':'The lap fails, so no extension keeps it and meets the demand.');
+ if(!z)return;
+ let k=v('published'),[r,w]=z.views[k];
+ set('ranks',metrics([['Phase frequencies',z.freedom],['Label frequencies',r[0]],['Signed totals',r[1]],['Joint frequencies',r[2]]]));
+ set('proof',w?'<div class="bad">A compatible return fails the public test. Start at '+w[0]+', count '+w[1]+' consecutive departures and jump back. Label '+w[2]+' has sign excess '+pm(w[3])+'.</div>':'<div class="good">Every compatible closed walk is fair in every visited public label. This concerns the conditional sign. See the label dimension above for the freedom in stocks.</div>');
+ $('loadedge').hidden=!w;if(w)click('loadedge',()=>loadedge(w[0],w[1]));
+ let l=k==='boundary'?FL.boundary:A[k].F;
+ set('basis',z.basis.length?table(['Start','Length','Nonzero label excesses'],z.basis.map(([i,j])=>{
+   let x=new Map();for(let p=i;p<j;p++)x.set(l[p],(x.get(l[p])||0)+D.S[p]);
+   return ['<button>'+i+'</button>',j-i,[...x].filter(t=>t[1]).map(([k,s])=>'Label '+k+'  '+pm(s)).join(' · ')||'All zero']
+ })):'Only the lap is needed. There are no repeated heights.');
+ $('basis').querySelectorAll('button').forEach((b,u)=>b.onclick=()=>{let [i,j]=z.basis[u];loadedge(i,j-i)})
+}
+const borders=[...new Set(FL.boundary)].sort((a,b)=>a-b),bt=b=>I.filter(j=>FL.boundary[j]===b);
+set('border',table(['Lower height','Up','Down','Cut labels'],borders.map(t=>{
+ let a=bt(t),p=a.filter(j=>D.S[j]>0).length;return ['<button>'+t+'</button>',p,a.length-p,new Set(a.map(j=>A.six.F[j])).size]
+})));
+$('border').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ tokens('borderph',bt(borders[i]),j=>{pick(j);$('track').scrollIntoView({block:'center'})});$('borderph').scrollIntoView({block:'center'})});
+on('published',flowbox);on('mode',()=>{init();flowbox()});flowbox();

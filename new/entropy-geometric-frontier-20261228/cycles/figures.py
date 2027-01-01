@@ -174,4 +174,31 @@ for p,c,shape in [(2,blue,'o'),(3,teal,'x')]:
 a.set_xlim(0,36);a.set_ylim(0,1);a.set_xticks(range(0,37,4));key(a,'upper left')
 labels(a,'Total vertices N, including star','Minimum failing fraction')
 done(f,'10-calibration','gauge.json • bad and prices. Rust marks the bin containing the installed convention. Right panel uses the complete hit bank. Fractions are counts, not probabilities.')
+f=start('11','When do the possible frequencies collapse to one law?','Preserve every chronological edge. Admit all additional compatible jumps on these same sites. No jump permission follows from the test.')
+v=read('flow')['cases']
+ks=['centre','scalar','rim','six','centreSix','both','four']
+modes=['Centre','Sign','Rim','Cut','Centre + cut','Cut + rim','Four masks']
+a=f.add_axes([.135,.208,.339,.49],facecolor=paper)
+a.set_title('One dimension per free frequency',weight='bold',loc='left',fontsize=14,pad=27)
+z=np.array([v[k]['freedom'] for k in ks]);y=np.arange(len(ks))
+assert all(P[k]['stats']['H']['n']+r==512 for k,r in zip(ks,z))
+a.barh(y,512-z,height=.51,color=teal);a.barh(y,z,height=.51,left=512-z,color=blue)
+for i,t in enumerate(z):
+    for startx,x in [(0,512-t),(512-t,t)]:
+        if x>=40:h(a,startx+x/2,i,x,'white')
+        elif x:h(a,startx+x/2,i-.38,x,ink)
+a.set_xlim(0,512);a.set_ylim(6.56,-.74);a.set_yticks(y,modes);a.set_xticks([0,128,256,384,512])
+labels(a,'Controller states + free dimensions','')
+a.text(0,-.93,'Least states',color=teal,weight='bold');a.text(230,-.93,'Free dimensions',color=blue,weight='bold')
+a=f.add_axes([.525,.208,.433,.49],facecolor=paper)
+a.set_title('Public balance on every compatible cycle',weight='bold',loc='left',fontsize=14,pad=27)
+a.set_xlim(-.5,5.5);a.set_ylim(6.56,-.74);a.set_yticks([]);a.set_xticks([])
+for j,(k,tag) in enumerate(zip(['scalar','six','rim','join','undo','boundary'],['Sign','Cut','Rim','Joint','Undo','Level'])):
+    h(a,j,-1,tag)
+    for i,c in enumerate(ks):
+        w=v[c]['views'][k][1]
+        h(a,j,i,str(w[1]) if w else 'All',red if w else teal)
+a.set_xlabel('All = passes. Numbers give a failing interval length in phases.',labelpad=12)
+f.text(.05,.103,'Rows set the cancellation requirement. Joint reads both labels together. Level reads the lower scalar height of the move.',size=11)
+done(f,'11-laws','flow.json • 42 tests. Length is shortest among chronological intervals closed by one jump. A full lap has length 512. Flow.md proves the dimension formula.')
 pdf.close()

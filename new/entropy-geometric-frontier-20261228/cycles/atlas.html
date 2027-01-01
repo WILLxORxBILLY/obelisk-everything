@@ -19,11 +19,19 @@ section{padding:26px 0 36px}.panel,.pair>article,details{background:#fff;border:
 <div class="panel"><h3>Chronological ledger</h3><div class="controls"><label>Component<select id="component"></select></label><label class="grow">Departure phase <b id="pn"></b><input type="range" min="0" max="511" value="101" id="ph"></label><label>Jump to phase<input id="jump" type="number" min="0" max="511" value="101"></label></div>
 <div class="wide" id="track"></div><p class="note">The step trace shows one coordinate. The strip below marks every departure with the <strong>same full height</strong> as the selected phase. Select a position or use the slider. Phase 512 is the lap endpoint.</p>
 <p id="vec"></p></div>
-<div class="pair"><article><h3>Test a next phase</h3><p class="note">Keep every original advance. Charge the departure as before, jump once, then return in chronological order.</p>
+<div class="pair"><article><h3>Test a next phase</h3><p class="note">Keep every original advance. Charge the departure as before, jump once, then return in chronological order. Z refers to the original lap. Jump tests constrain the selected increments only. They do not guarantee a matching incoming sign or a physically available jump.</p>
 <div class="controls"><label>Proposed successor<input type="number" min="0" max="511" id="to" value="102"></label><button id="usual">Original</button><button id="fail">Find failure</button></div><div id="edge"></div><div id="next" class="tokens"></div>
 <details><summary>Show this return in order</summary><div id="tour" class="tokens"></div></details></article>
 <article><h3>Inspect the visible cell</h3><p id="cell"></p><div id="members" class="tokens"></div><p id="one"></p><button id="fold">Compare geometric readings</button></article></div>
 <div class="panel"><h3>Source occurrence</h3><div id="phaseRaw"></div><p id="route"></p></div>
+<div class="panel"><h3>What remains free if every compatible arc is allowed?</h3><p id="occ"></p>
+<div id="flowbox">
+<label>Public label to test<select id="published"></select></label>
+<div id="ranks" class="metrics"></div><p class="note">Each number is an affine dimension of possible limiting visit fractions, in independent real coordinates. The joint rank includes both label and sign. A fixed signed total can still be nonzero.</p>
+<div id="proof"></div><button id="loadedge">Inspect failing return above</button>
+<details><summary>All independent interval tests</summary><p>The basis also uses one complete lap. Each row is an interval starting at the first occurrence of a height, ending just before a repeated occurrence. It can close by a single compatible jump. Select a row to inspect the source and edge above.</p><div id="basis" class="scroll"></div></details>
+<details><summary>The 59 scalar boundaries</summary><p>Group by the lower of the two successive scalar heights. Every crossed boundary has equal positive and negative stock on any closed walk preserving scalar cancellation. A fair site label for every scalar continuation must be constant within each row. With the starting scalar height, the row reveals the sign. Select a row for its phases.</p><div class="scroll" id="border"></div><div id="borderph" class="tokens"></div></details>
+</div></div>
 <details><summary>All 16 cut × rim intersections</summary><div class="scroll" id="cross"></div><p>Cells show positive / negative stock. Choose a cell to inspect its first phase under the joint test.</p></details>
 <details><summary>Compare the complete return tests</summary><div class="scroll" id="summary"></div></details></section>
 <section id="geometry" hidden><small>02 &nbsp; / &nbsp; Same record as the lap</small><h2>The two maxima use different coordinates</h2>
@@ -67,7 +75,7 @@ section{padding:26px 0 36px}.panel,.pair>article,details{background:#fff;border:
 <p id="src"></p><div class="controls"><label>CSV record (first data record is 1)<input type="number" value="1" min="1" max="4382" id="rid"></label><button id="inspect">Inspect in the lap</button></div><div id="raw"></div>
 <h3>Inputs and calculated tables</h3><p>Download the embedded sources. JSON row indices, phase indices and word indices start at zero. Raw CSV headers are retained. The complete proof and native receipts are in the replay bundle.</p><div id="files" class="scroll"></div>
 <h3>Resolution and limits</h3><p>Counts and rational fractions are exact. Rounded analytic values are marked ≈. Binary entropy intervals come from integer powers and comparisons. Charts use the underlying ratios, without sampling intervals. No measured population or external error model is available. Program counts are exhaustive for the specified finite menus. They imply no frequency, physical timing, access to independent contacts or authorization of an additional control.</p>
-<h2>Ten static plates</h2><p class="note">Scroll horizontally on small screens. Each plate names its data and units.</p>@plates@</section>
+<h2>Eleven static plates</h2><p class="note">Scroll horizontally on small screens. Each plate names its data and units.</p>@plates@</section>
 <footer>All computation here uses embedded evidence. No network access is needed. No transition selector or probability law is inferred. The controls explore explicitly chosen observation contracts.</footer></main>
 <script>const source=@source@;
 @code@

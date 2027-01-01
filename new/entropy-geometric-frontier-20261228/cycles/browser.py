@@ -10,7 +10,21 @@ checks=r"""()=>{
  for(let j=287;j<4383;j++){
    let p=(j-287)%512,r=rows[j];test(+r[5]===p&&D.X[p]===+r[7]&&D.S[p]===+r[6]&&+r[0]===286+Math.floor((j-287)/512),'taps')
  }
- let total=0,edges=0;
+ let total=0,edges=0,contracts=0;
+ for(let [k,z] of Object.entries(FL.cases)){
+  put('mode',k);init();
+  test(z.freedom===512-new Set(A[k].H.map(String)).size,'dimension');
+  for(let [t,[r,w]]of Object.entries(z.views)){
+   put('published',t);flowbox();contracts++;
+   test($('basis').querySelectorAll('button').length===z.freedom,'basis');
+   if(w){
+    $('loadedge').click();test($('edge').querySelector('.good')&&$('tour').children.length===w[1],'legal return');
+    let net=0,l=t==='boundary'?FL.boundary:A[t].F;
+    for(let a=0;a<w[1];a++){let j=(w[0]+a)%512;if(l[j]===w[2])net+=D.S[j]}
+    test(net===w[3]&&net!==0,'public failure')
+   }else test($('loadedge').hidden&&r[1]===0,'forced')
+  }
+ }
  for(let [key,a] of Object.entries(A)){
   put('mode',key);init();
   let h=a.end.map(()=>0),hist=[h];for(let j of I){
@@ -96,7 +110,7 @@ checks=r"""()=>{
   let y=Math.log2(2*Math.cos(Math.PI/(a.K+1)))*1e9;
   test(y>=a.C[0]-.00001&&y<=a.C[1]+.00001&&a.flow.every(Number.isSafeInteger)&&a.v.every(Number.isSafeInteger),'certificate')
  }
- return [rows.length-1,total,edges,G.bad.length,T.words.length**2,M.rows.length,menus.valid.length,M.precision.length,B.length,HZ.flat().length]
+ return [rows.length-1,total,edges,G.bad.length,T.words.length**2,M.rows.length,menus.valid.length,M.precision.length,B.length,HZ.flat().length,contracts]
 }"""
 with sync_playwright()as w:
     b=w.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
@@ -110,7 +124,7 @@ with sync_playwright()as w:
             assert p.evaluate('document.documentElement.scrollWidth')==width
             assert not p.evaluate("""()=>[...document.querySelectorAll('section:not([hidden]) svg text')].some(t=>{
               let r=t.getBBox(),v=t.ownerSVGElement.viewBox.baseVal;return r.x<0||r.y<0||r.x+r.width>v.width||r.y+r.height>v.height})"""),name
-        assert p.evaluate("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)&&document.images.length===10")
+        assert p.evaluate("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)&&document.images.length===11")
         for k,s in p.evaluate("Object.entries(source).map(([p,a])=>[p,a[0]])"):
             assert hashlib.sha256(Path(k).read_bytes()).hexdigest()==s
         p.fill('#rid','4382');p.click('#inspect')
@@ -125,9 +139,9 @@ with sync_playwright()as w:
         assert p.evaluate("n('program')===M.frontier[11].ids[0]")
         p.click('[data-tab=limits]');p.select_option('#E','40')
         assert p.evaluate("$('contacts').querySelectorAll('tbody tr').length===40")
-        print('Viewport',width,'seven views, ten plates, source hashes and interactions checked')
+        print('Viewport',width,'seven views, eleven plates, source hashes and interactions checked')
         if width==1280:
-            print('Rows, record panels, arcs, calibrations, word pairs, actions, menus, tours, budgets, prefix optima',p.evaluate(checks))
+            print('Rows, record panels, arcs, calibrations, word pairs, actions, menus, tours, budgets, prefix optima, public tests',p.evaluate(checks))
         assert not err,err
         p.close()
     b.close()

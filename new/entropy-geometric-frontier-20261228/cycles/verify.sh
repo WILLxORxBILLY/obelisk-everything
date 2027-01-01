@@ -22,7 +22,7 @@ if [[ "${1:-}" == --full || "${1:-}" == --math ]];then
 fi
 bash macros/verify.sh "${extra[@]}"
 bash native/verify.sh "${extra[@]}"
-for n in tape height bounds gauge horizon;do python3 -I "$n.py"|diff -u "$n.log" -;done
+for n in tape height bounds gauge horizon flow;do python3 -I "$n.py"|diff -u "$n.log" -;done
 python3 -I judge.py "${extra[@]}" |diff -u judge.log -
 python3 -I judge.py --gauge "${extra[@]}" |diff -u gauge-judge.log -
 if [[ "${1:-}" == --full ]];then python3 -I figures.py;fi

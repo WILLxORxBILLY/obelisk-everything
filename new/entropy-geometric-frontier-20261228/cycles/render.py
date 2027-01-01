@@ -31,10 +31,10 @@ def main():
         width='.975'
         pages[i]+='\n\n'+r'\vfill\centerline{\includegraphics[page='+str(n)+',width='+width+r'\linewidth]{atlas/Plates.pdf}}'+'\n\n'
     source=r'\clearpage'.join(pages)
-    for tag,name in zip("ABCDEFGH",["Potential","Gauge","Packet","Ceilings","native/Native","macros/Macros","lean/Lean","Replay"]):
+    for tag,name in zip("ABCDEFGHI",["Potential","Gauge","Packet","Ceilings","Flow","native/Native","macros/Macros","lean/Lean","Replay"]):
         sub=report.chapter(f"cycles/{name}.md")
         sub=sub.replace('# ', '# Appendix '+tag+' • ',1)
-        size=dict(A="1.15",B="0.98",C="1.07",D="1.04",E="1.03",F="1.065",G="0.94",H="1.06").get(tag,"1.06")
+        size=dict(A="1.15",B="0.98",C="1.07",D="1.11",E="1.03",F="1.065",G="1.06",H="0.94",I="1.06").get(tag,"1.06")
         sub=r'\normalsize\setstretch{'+size+'}'+'\n\n'+sub
         source+='\n\n\\clearpage\n\n'+sub
 
