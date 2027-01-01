@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 26 · Two fives</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#102d43;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}nav,main,footer{width:min(1240px,95%);margin:auto}header{background:#102e40;color:white}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{padding:13px 0}nav strong{margin-right:auto;letter-spacing:.1em;font-size:13px}
+button,select,input{font:inherit;font-size:14px;background:white;color:inherit;padding:5px 9px;border:1px solid #849eac;border-radius:4px}input{max-width:6em}button,select,summary{cursor:pointer}button:hover,select:hover,input:hover,*:focus-visible{outline:2px solid #d37523;outline-offset:1px}nav button{color:white;background:transparent}button[aria-pressed=true]{background:#cef0ea;color:#153449;border-color:#65a597}
+h1{font:normal clamp(1.9rem,4.3vw,3rem)/1.12 Georgia,serif;margin:19px 0 10px}h2{font-size:20px;line-height:1.3;margin:0 0 9px}h3{font-size:17px;margin:14px 0 7px}p{margin:7px 0 13px}.intro{max-width:100ch}.small,details,footer{font-size:14px}footer{padding:17px 0 30px}a,summary{color:#046070}summary{font-weight:600}details{margin:10px 0}summary+*{margin-top:6px}
+.grid,.stack{display:grid;gap:13px;align-items:start;min-width:0}.grid{grid-template-columns:1.05fr 1fr}article{min-width:0;padding:17px;background:white;border:1px solid #cad8dc;border-radius:6px}.note{background:#ecf5f5;border-left:3px solid #068377;padding:11px;margin:12px 0}.warning{background:#fdf3e6;border-color:#b55f1c}p:last-child{margin-bottom:0}.wrap,code{overflow-wrap:anywhere}code{font-size:14px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}td,th{padding:6px 5px;border-bottom:1px solid #d7e2e5;white-space:nowrap}th:first-child,td:first-child{text-align:left}tfoot td{font-weight:700}tr.selected{background:#e2f1f2}.scroll{overflow-x:auto;max-width:100%}.swatch{display:inline-block;width:12px;height:12px;margin-right:7px;border:1px solid #16304733}.panel{border:1px solid #bacad0;background:#fff;padding:10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-radius:5px;margin-bottom:13px}.panel label{margin-right:4px}.right{margin-left:auto}#signal{font-size:15px;font-weight:600}.value{font-weight:700;color:#045f62}#bankcanvas{display:block;width:min(100%,545px);aspect-ratio:1;margin:4px auto;cursor:crosshair}
+.tile{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));margin:9px auto;border:1px solid white;max-width:524px}.tile>*{display:flex;justify-content:center;align-items:center;min-width:0;aspect-ratio:1;border-radius:0;padding:0;font-size:14px;line-height:1}.tile span{font-size:12px;color:#395767}.tile button{border:1px solid #d0dce0}.tile .yes{background:#125969;color:white}.tile .same{background:#b4e0d1;color:#123546}#masks button{font-size:clamp(8px,2.4vw,12px)}.tile button.pick{box-shadow:inset 0 0 0 3px #f18d2e;z-index:1}.tile button:hover{z-index:2}.binary td,.binary th{text-align:center}.binary td:nth-child(6),.binary th:nth-child(6){border-right:2px solid #8aa2ad}.binary td:first-child,.binary th:first-child{text-align:left}.binary .hit{background:#19717c;color:white}.actions{margin:12px 0}.marker{display:inline-block;width:12px;height:12px;border:3px solid #f18d2e;vertical-align:baseline;margin-right:3px}#slotbody button{padding:3px 6px}#slotbody tr{cursor:pointer}
+@media(max-width:925px){.grid{grid-template-columns:1fr}main,footer{max-width:695px}article{padding:13px}.right{margin-left:0}}@media(max-width:680px){nav strong{width:100%}nav{gap:6px}nav button{font-size:13px;padding:6px}.panel{gap:6px}body{font-size:15px}td,th{font-size:13px;padding:5px 4px}.tile>*{font-size:12px}.tile span{font-size:11px}.small,details{font-size:13px}article{padding:10px}h2{font-size:18px}}
+@media(max-width:430px){.tile>*{font-size:10px}.tile span{font-size:10px}#masks button{font-size:clamp(8px,2.4vw,12px)}.tile button.pick{box-shadow:inset 0 0 0 2px #f18d2e}.panel{padding:7px}#signal{font-size:14px}button,select,input{font-size:13px;padding:5px 6px}}
+</style>
+<header><nav><strong>OBELISK · REPORT 26</strong><button onclick="tab(0)">Bank</button><button onclick="tab(1)">Eight slots</button><button onclick="tab(2)">Calibration</button><button onclick="tab(3)">Residues</button></nav></header>
+<main>
+<h1 id="heading"></h1><p id="intro" class="intro"></p>
+<div class="panel"><label>Case <select id="case" onchange="choose(+this.value)"></select></label><button onclick="choose(35)">Case 35</button><button onclick="choose(256)">Held row</button><span id="signal"></span><span class="right" id="status"></span></div>
+<section id="bank"><div class="grid">
+<article>
+<h2>67 × 67 answer basis</h2>
+<p class="small">Rows index A. Columns index B. Each square represents one function, including the free unit at the origin. Select a square or enter its indices.</p>
+<canvas width="1340" height="1340" id="bankcanvas" aria-label="Matrix of 4489 tensor directions by role. Use A row and B column to select a coordinate."></canvas>
+<div class="row"><label>A row <input id="ia" type="number" min="0" max="66" value="66" onchange="pick(+this.value,bcol)"></label><label>B column <input id="ib" type="number" min="0" max="66" value="66" onchange="pick(arow,+this.value)"></label><button onclick="pick(66,66)">Joint sign</button><button onclick="pick(14,1)">y938</button></div>
+<p class="note" id="selected"></p>
+<details><summary>Trace the selected wire</summary><div class="wrap" id="wire"></div></details>
+</article>
+<div class="stack"><article>
+<h2>What this circuit pays</h2>
+<div class="scroll"><table><thead><tr><th>Function role</th><th>Directions</th><th>Products</th></tr></thead><tbody id="ledger"></tbody><tfoot><tr><td>Total</td><td>4,489</td><td>4,454</td></tr></tfoot></table></div>
+<p class="note"><strong>4,448</strong> by rank = 4,489 − 40 raw taps − 1 unit.<br><strong>4,454</strong> in the construction = 4,448 + 6.</p>
+<p class="small">The eight diagonal products provide two class XORs plus six independent directions outside the demand. The 131 finishing products include the joint sign.</p>
+<div class="row"><button onclick="tab(1)">Inspect eight slots</button><button onclick="tab(3)">Count six extras</button></div>
+</article><article>
+<h2>Which inputs were checked?</h2>
+<p>The native run checks every output on 256 attained inputs. Its row rank with the unit is 251. An independent symbolic check verifies every input using squarefree Boolean polynomials.</p>
+<p class="small">The complete input cube has 2<sup>40</sup> = 1,099,511,627,776 points. Symbolic verification does not execute those rows natively. The lower-bound argument is separate.</p>
+<details><summary>Symbolic degree counts</summary><p>Number of nonconstant outputs by exact degree in the forty raw bits.</p><table id="degrees"></table></details>
+<a href="../native/TwoFives.obl">Native program</a> · <a href="../native/symbolic.py">Symbolic audit</a> · <a href="basis.csv">All directions</a>
+</article></div>
+</div></section>
+<section id="slots" hidden><div class="grid">
+<article>
+<h2>Eight products, evaluated at this case</h2>
+<p class="small">P is the XOR of low bits a. D is the XOR of high bits d. Remove mixed terms from P × D by XOR with C to obtain the diagonal Δ. Select a row.</p>
+<div class="scroll"><table><thead><tr><th>Slot</th><th>Sites</th><th>P</th><th>D</th><th>P × D</th><th>C</th><th>Δ</th><th>Goes to</th></tr></thead><tbody id="slotbody"></tbody></table></div>
+<p class="note" id="diag"></p>
+<h3>Recover the two class signs</h3>
+<div class="scroll"><table id="recover"></table></div>
+<p class="small">For each site, the original sign is ad XOR a linear correction on its 13 local contrasts. Each class uses the XOR of its five corrections. Slot numbering starts at 1, sites start at 0.</p>
+<details><summary>Route and local correction</summary><p id="route" class="wrap"></p></details>
+</article>
+<div class="stack"><article>
+<h2>What breaks if this product is dropped?</h2>
+<p>Replace the selected raw product by zero, keeping the remaining wiring fixed.</p>
+<p id="drop" class="note warning"></p>
+<div class="row"><button onclick="omission()">First failure</button><button onclick="viewOmission()">Locate its output</button></div>
+<p class="small">Counts cover all 256 calibration cases. They test this deletion only. They cannot rule out a different circuit.</p>
+</article><article>
+<h2>Actual inputs to this computation</h2>
+<div class="scroll"><table id="sites"></table></div>
+<p class="small">The taps a,b,c,d encode cell a + 2b + 4c + 8d. A and B use independent continuing sites.</p>
+<details><summary>Representative admitted spellings</summary><p id="spell" class="wrap"></p></details>
+</article></div></div></section>
+<section id="cal" hidden><div class="grid">
+<article>
+<h2>The 256 calibration rows</h2>
+<label>Show <select id="field" onchange="refresh()"><option value="2">A sign × B sign</option><option value="0">A sign</option><option value="1">B sign</option><option value="3">Required y938</option><option value="4">Cheaper y938</option><option value="5">Error at y938</option></select></label>
+<p class="small">Rows are u. Columns are v. Each square gives the answer bit for case 16u + v. Dark is 1. Choose any square. The held case lies outside this grid.</p>
+<div id="cases" class="tile"></div>
+<p id="caseLegend" class="note"></p>
+<details><summary>Why every cross-class pair occurs</summary><p>Cell Aᵢ = u + 2iv mod 16. Cell Bⱼ = v + 2ju mod 16. The determinant 1 − 4ij is odd, so all 256 cell pairs appear once for each i,j. Yet the low bit in every A cell is that of u.</p></details>
+</article><div class="stack">
+<article>
+<h2>A false one-product saving</h2>
+<p>The alias uses w130 instead of paying for w975. This passes all 4,488 outputs on the grid. A single additional legal input exposes the error.</p>
+<div class="scroll"><table id="compare"></table></div>
+<p id="error" class="note warning"></p>
+<div class="row"><button onclick="choose(256)">Reveal the omitted case</button><button onclick="tab(0);pick(14,1)">Trace y938</button></div>
+<p class="small">Only y938 uses w975. The error is (w0 XOR w4) × w20, true on 2<sup>38</sup> of the 2<sup>40</sup> possible inputs. This is an exact count, with no sampling assumption.</p>
+</article><article>
+<h2>Held case 256</h2>
+<p>Cells A = [0, 1, 0, 0, 0] and B = [1, 0, 0, 0, 0]. The required answer is 1. The alias gives 0. Every other output agrees.</p>
+<p class="small">The native test marker separates the grid and held case after computation. It is never a gate input.</p>
+<a href="../native/Alias.obl">Alias program</a> · <a href="../native/alias.json">Force evidence</a> · <a href="cases.csv">Exact cases</a>
+</article></div></div></section>
+<section id="res" hidden><div class="grid">
+<article>
+<h2>Which slot XORs are already demanded?</h2>
+<p class="small">Mask = 16 × row + column. Each square gives the decimal mask. Bit 0 selects slot 1. Dark masks are in the demand. Mint marks other masks equivalent to the selection. Orange outlines the selection.</p>
+<div id="masks" class="tile"></div>
+<div class="row"><label>Mask <input id="maskNumber" type="number" min="0" max="255" onchange="setmask(+this.value)"></label><button onclick="setmask(231)">A</button><button onclick="setmask(248)">B</button><button onclick="setmask(31)">A XOR B</button></div>
+<p id="maskCount" class="note"></p>
+</article><div class="stack"><article>
+<h2>Follow the selected combination</h2>
+<p id="selectedSlots"></p>
+<div class="scroll"><table id="parities" class="binary"></table></div>
+<p id="residual" class="note"></p>
+<h3>Equivalent masks</h3>
+<div class="row" id="equivalent"></div>
+<p class="small">Two masks are equivalent when their difference is already in the demanded span. Within a class, a constant parity vector is either zero or its full sign sum, up to the available contrasts. XOR with the first entry of each class removes those two possibilities.</p>
+</article><article>
+<h2>Count the excess</h2>
+<p>Only masks 0, 31, 231 and 248 lie in the demand. Every residue contains four masks. Thus 256 ÷ 4 = 64 distinct residues, a space of <strong>six binary dimensions</strong>.</p>
+<p>Symbolic elimination on the literal products gives rank 4,495 including input bits and the unit. Subtracting the demand rank 4,489 confirms the same excess.</p>
+<p class="small">This ranks the produced functions over all inputs. Coincident values on one selected row do not establish functional equality.</p>
+<a href="../native/symbolic.json">Symbolic ranks</a> · <a href="masks.csv">All masks</a> · <button onclick="tab(1)">Slot values</button>
+</article></div></div></section>
+</main>
+<footer>Counts and indices are exact. Cell labels are categorical. The probe sets certify no physical provenance. Embedded data run locally. Source links require the study directory.<br>
+<a href="../REPORT.md">Report 26</a> · <a href="../native/README.md">Native proof and replay</a> · <a href="../../price25/atlas/index.html">Report 25</a> · <a href="data.json">Source data</a> · <a href="README.md">Atlas checks</a></footer>
+<script>
+const D=@EMBED@
+const $=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i),bit=(x,i)=>x>>i&1,xor=a=>a.reduce((u,v)=>u^v,0),sum=a=>a.reduce((u,v)=>u+v,0),num=x=>x.toLocaleString('en-US'),ids=(m,n)=>range(n).filter(i=>bit(m,i)),site=i=>'AB'[+(i>=5)]+i%5
+const head=['Two fives need a joint product bank','How eight diagonal products are shared','What a calibration can miss','Why eight slots add six directions']
+const intro=['The construction uses 4,454 products on forty raw bits. Its 4,488 nonconstant outputs span every joint question at each common four-turn future by XOR.','Each slot uses at most one site per class. The first three feed A, the next two feed B and the last three feed both.','A 4,453-product circuit matches the full calibration even though every cross-class pair projection is covered. The held row breaks that agreement.','The mixed terms already occur in the bank. What remains of each slot modulo the demand is a parity vector on its selected sites.']
+const tabs=['bank','slots','cal','res'],colors=['#203447','#687e8e','#3363a5','#b5dfd0','#ae4818','#1f7678'],roles=['Unit','Raw taps','Local contrasts','A × B contrasts','Class XORs','Sign with opposite factor']
+const tr=(a,h=false,style='')=>'<tr class="'+style+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>'
+function tab(i){tabs.forEach((k,j)=>{$(k).hidden=i!==j;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});$('heading').textContent=head[i];$('intro').textContent=intro[i];window.scrollTo(0,0)}
+function role(i,j){const t=Math.max(i,j);return !t?0:!(i*j)?(t===66?4:(t-1)%13<4?1:2):t===66?5:3}
+function axis(z){return [1,...z.flatMap(x=>D.basis.map(f=>bit(f,x))),xor(z.map(x=>D.q[x]))]}
+function slot(z,J){const p=xor(J.map(i=>z[i]&1)),d=xor(J.map(i=>z[i]>>3)),diag=xor(J.map(i=>(z[i]&1)&(z[i]>>3)));return [p,d,p&d,(p&d)^diag,diag]}
+function record(z){const a=axis(z.slice(0,5)),b=axis(z.slice(5)),s=D.slots.map(J=>slot(z,J)),q=a[66],r=b[66],answer=z[1]&z[5]&1,alias=z[0]&z[5]&1;return {z,a,b,s,f:[q,r,q&r,answer,alias,answer^alias]}}
+const rows=D.rows.map(record)
+let idx=35,arow=66,bcol=66,slotID=5,mask=1
+function choose(i){idx=i;$('case').value=i;refresh()}
+function cell(i,j){const r=rows[idx];return r.a[i]&r.b[j]}
+function localWire(i,s){return s<4?4*i+s:40+9*i+s-4}
+function cross(i,j,s,t){return 130+169*(5*i+j)+13*s+t}
+function label(c,k){return !k?'unit':k===66?'sign '+c:c+Math.floor((k-1)/13)+' · V'+((k-1)%13)}
+function emitAxis(c,i){
+ if(i===0)return '1'
+ if(i<66)return 'w'+localWire((c==='B'?5:0)+Math.floor((i-1)/13),(i-1)%13)
+ return c==='A'?'y4421':'y65'
+}
+function wire(i,j){
+ const a=emitAxis('A',i),b=emitAxis('B',j),r=role(i,j)
+ if(!r)return 'The unit is implicit.'
+ if(r===1)return 'Raw input '+(i?a:b)+'.'
+ if(r===2){const z=i||j,f=(z-1)%13,t=(i?0:5)+Math.floor((z-1)/13),addr=k=>ids(k,13).map(s=>'w'+localWire(t,s)).join(' ⊕ ');return (i?a:b)+' = '+D.local[f-4].map(k=>'('+addr(k)+')').join(' × ')}
+ if(r===4)return (i?a:b)+' is the XOR of corrected slots '+(i?'1, 2, 3, 6, 7, 8':'4, 5, 6, 7, 8')+' and the five local correction values. See Eight slots.'
+ const w=r===3?cross(Math.floor((i-1)/13),Math.floor((j-1)/13),(i-1)%13,(j-1)%13):4363+(i===66?65+j-1:i-1)
+ return 'w'+w+' = '+a+' × '+b+'. Class sign references stand for their expanded XORs in the native source.'
+}
+
+function draw(){
+ const ctx=$('bankcanvas').getContext('2d'),d=17,x0=146,y0=124
+ ctx.clearRect(0,0,1340,1340)
+ function ink(t,x,y){ctx.fillStyle='#18394c';ctx.textBaseline='middle';ctx.textAlign='center';ctx.font='30px system-ui';ctx.fillText(t,x,y)}
+ for(let i=0;i<67;i++)for(let j=0;j<67;j++){
+   ctx.fillStyle=colors[role(i,j)];ctx.fillRect(x0+d*j,y0+d*i,d,d)
+ }
+ ctx.strokeStyle='#ffffffaa';ctx.lineWidth=2
+ for(let k of [1,14,27,40,53,66]){
+   ctx.beginPath();ctx.moveTo(x0+k*d,y0);ctx.lineTo(x0+k*d,y0+67*d);ctx.moveTo(x0,y0+k*d);ctx.lineTo(x0+67*d,y0+k*d);ctx.stroke()
+ }
+ for(let k of [0,13,26,39,52,66]){ink(k,x0+(k+.5)*d,88);ink(k,99,y0+(k+.5)*d)}
+ ink('B column',x0+d*33.5,32)
+ ctx.save();ctx.translate(28,y0+d*33.5);ctx.rotate(-Math.PI/2);ink('A row',0,0);ctx.restore()
+ ctx.strokeStyle='#d85813';ctx.lineWidth=5;ctx.strokeRect(x0+bcol*d-1,y0+arow*d-1,19,19)
+ ctx.strokeStyle='#132d40';ctx.lineWidth=3;ctx.strokeRect(x0+bcol*d-5,y0+arow*d-5,27,27)
+}
+$('bankcanvas').onclick=ev=>{let t=ev.target.getBoundingClientRect(),j=Math.floor(((ev.clientX-t.left)*1340/t.width-146)/17),i=Math.floor(((ev.clientY-t.top)*1340/t.height-124)/17);if(Math.min(i,j)>=0&&Math.max(i,j)<67)pick(i,j)}
+function pick(i,j){
+ const bound=x=>Math.min(Math.max(0,Math.round(x||0)),66)
+ i=arow=bound(i);j=bcol=bound(j)
+ $('ia').value=i;$('ib').value=j;draw()
+ const t=i*67+j
+ $('selected').textContent=(t?'y'+(t-1):'Free unit')+' · '+label('A',i)+' × '+label('B',j)+' = '+rows[idx].a[i]+' × '+rows[idx].b[j]+' = '+cell(i,j)
+ $('wire').textContent=wire(i,j)
+ $('ledger').innerHTML=roles.map((k,t)=>tr(['<span class="swatch" style="background:'+colors[t]+'"></span>'+k,num(D.stageCount[t]),num(D.bill[t])],false,t===role(i,j)?'selected':'')).join('')
+}
+function chooseSlot(i){
+ slotID=i
+ const {s,z,a,b}=rows[idx]
+ $('slotbody').innerHTML=s.map((bits,t)=>'<tr class="'+(t===i?'selected':'')+'" onclick="chooseSlot('+t+')"><td><button aria-pressed="'+(i===t)+'">'+(t+1)+'</button></td><td>'+D.slots[t].map(site).join(' + ')+'</td>'+bits.map(x=>'<td>'+x+'</td>').join('')+'<td>'+['','A','B','A, B'][D.tags[t]]+'</td></tr>').join('')
+ const [p,d,r,c,delta]=s[i],J=D.slots[i]
+ const cp=J.length===2?'w'+cross(J[0],J[1]-5,0,3)+' ⊕ w'+cross(J[0],J[1]-5,3,0):'0 (singleton)'
+ $('diag').textContent='Slot '+(i+1)+' · w'+(4355+i)+' = '+p+' × '+d+' = '+r+'. C = '+cp+'. Δ = '+r+' ⊕ '+c+' = '+delta+'.'
+ const corr=z.map(x=>D.q[x]^((x&1)&(x>>3)))
+ $('recover').innerHTML=tr(['Side','Slots','Δ XOR','Correction','Sign'],true)+[0,1].map(h=>{
+   const mask=D.tags.map((v,t)=>bit(v,h)?t:-1).filter(v=>v>=0)
+   return tr(['AB'[h],mask.map(x=>x+1).join(', '),xor(mask.map(t=>s[t][4])),xor(corr.slice(5*h,5*h+5)),(h?b:a)[66]])
+ }).join('')
+ $('sites').innerHTML=tr(['Site','Cell','a','b','c','d','Correction','Sign'],true)+z.map((x,t)=>tr([site(t),x,...range(4).map(k=>bit(x,k)),corr[t],D.q[x]],false,J.includes(t)?'selected':'')).join('')
+ $('spell').textContent=z.map((x,t)=>site(t)+' '+D.representatives[x]).join(' · ')+'. Representatives realize these cells. They do not identify the historical source.'
+ const rec=D.omissions[i]
+ $('drop').textContent='Omitting w'+rec.wire+' changes '+num(rec.changed_bits)+' output bits on '+rec.row_count+' cases. Witness y'+rec.first_output+' at case '+rec.first_row+'. On the selected input '+(r?'the class sign changes for '+['','A','B','both A and B'][D.tags[i]]+'.':'the product already equals zero.')
+}
+function omission(){choose(D.omissions[slotID].first_row)}
+function viewOmission(){omission();let n=D.omissions[slotID].first_output+1;pick(Math.floor(n/67),n%67);tab(0)}
+function tile(id,value,style,on,desc){
+ let html=['',...range(16)].map(v=>'<span>'+v+'</span>').join('')
+ for(let t=0;t<256;t++){
+  if(t%16===0)html+='<span>'+(t>>4)+'</span>'
+  html+='<button data-n="'+t+'" class="'+style(t)+'" aria-label="'+desc(t)+'" onclick="'+on+'('+t+')">'+value(t)+'</button>'
+ }
+ $(id).innerHTML=html
+}
+function cases(){
+ const k=+$('field').value,answer=t=>rows[t].f[k],ones=sum(range(256).map(answer))
+ tile('cases',answer,t=>(answer(t)?'yes ':'')+(idx===t?'pick':''),'choose',t=>'case '+t+', value '+answer(t))
+ $('caseLegend').textContent=ones+' ones and '+(256-ones)+' zeros. '+(idx===256?'Held case 256 is outside the grid.':'Case '+idx+' has u = '+(idx>>4)+', v = '+(idx%16)+'.')
+ const {z,f}=rows[idx]
+ $('compare').innerHTML=tr(['Input or output','Bit'],true)+[['w0 · A0 low',z[0]&1],['w4 · A1 low',z[1]&1],['w20 · B0 low',z[5]&1],['Required y938 = w4 × w20',f[3]],['Cheaper y938 = w0 × w20',f[4]]].map(t=>tr(t)).join('')
+ $('error').textContent='Case '+idx+' · '+(f[5]?'Mismatch at y938. One output differs.':'All 4,488 outputs agree here.')+' Error bit = '+f[5]+'.'
+}
+const maskInfo=range(256).map(m=>{
+ const sites=range(10).map(i=>xor(ids(m,8).map(t=>+D.slots[t].includes(i))))
+ const key=range(8).reduce((r,k)=>r+((sites[k+(k<4?1:2)]^sites[k<4?0:5])<<k),0)
+ return {sites,key}
+})
+function setmask(t){
+ t=mask=Math.min(255,Math.max(0,Math.round(t||0)))
+ $('maskNumber').value=t
+ const {sites,key}=maskInfo[t],sel=ids(t,8)
+ const equiv=range(256).filter(m=>maskInfo[m].key===key)
+ tile('masks',n=>n,n=>(maskInfo[n].key===0?'yes ':equiv.includes(n)?'same ':'')+(n===t?'pick':''),'setmask',n=>'mask '+n+', residual '+maskInfo[n].key)
+ $('maskCount').textContent='Mask '+t+(key===0?' lies in the demand.':' contributes a direction outside the demand.')+' The four masks in the demand are 0, 31, 231 and 248.'
+ $('selectedSlots').textContent='Slots '+(sel.length?sel.map(i=>i+1).join(', '):'∅')+' · raw product XOR = '+xor(sel.map(i=>rows[idx].s[i][2]))+' on case '+idx+'.'
+ $('parities').innerHTML=tr(['Site',...range(10).map(site)],true)+tr(['Parity',...sites])+tr(['Residual',...sites.map((x,j)=>x^sites[j<5?0:5])])
+ $('residual').textContent='Residual ID '+key+' from A1…A4 then B1…B4, low bit first. '+(key?'A nonconstant site parity survives.':'Both classes have constant parity.')
+ $('equivalent').innerHTML=equiv.map(x=>'<button onclick="setmask('+x+')" aria-pressed="'+(x===t)+'">'+x+'</button>').join('')
+}
+function refresh(){
+ const r=rows[idx]
+ $('status').textContent=idx===256?'Held · alias run only':'Native calibration'
+ $('signal').textContent='A sign '+r.f[0]+' · B sign '+r.f[1]+' · joint '+r.f[2]
+ pick(arow,bcol);chooseSlot(slotID);cases();setmask(mask)
+}
+$('route').textContent='Switch path '+D.path+'. Columns '+D.C.join(', ')+'. XOR mask '+D.corr+' selects V indices '+ids(D.corr,13).join(', ')+'.'
+$('degrees').innerHTML=tr(['Degree','Output count'],true)+Object.entries(D.sym.blocks.outputs.degree).map(([a,b])=>tr([a,num(b)])).join('')
+$('case').innerHTML=range(257).map(i=>'<option value="'+i+'">'+i+(i===256?' · held':'')+'</option>').join('')
+choose(35);tab(0)
+</script></html>

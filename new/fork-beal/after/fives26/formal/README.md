@@ -1,0 +1,8 @@
+# Lean evidence
+
+Run `bash replay.sh` with the same Lean and mathlib setup as [Report 25](../../price25/README.md). The script rebuilds the original reconstructed [shared-product definition](../../../Protected.lean), checks the declarations and audits the [dependency reports](Five.log).
+
+* `zeroSum`, `transversal` and `sliceRank` prove the binary representative argument. In a d+1 dimensional space, if the exceptional vector e lies in the span of each local set containing zero and cannot be realized by one point per set, there are at most d sets. The [written application](../saturated/README.md) translates by an attained tuple, identifies e with the last bit, and supplies the Cartesian interpretation and local odd parity.
+* `liftFree` and `charge` lift all outputs of a `Can` program to free readings after imposing one more initial-bank test per product. At an arbitrary point p the new test fixes the first factor to its actual value there. The product is then zero or the other factor on that slice. This stays true when both factors use previous products.
+* `obstruction` proves the resulting bound for a prescribed output even if agreement is required only on an inhabited slice. The hypothesis `hard` is the affine slice bound supplied by the preceding argument. The statement and induction do not use an oracle issuing comparison outcomes. They concern mathematical restrictions.
+* `rankSix` checks the integer consequence of the [saturation theorem](../saturated/README.md). Its saturation premise and the [mixed criterion](../zero/MIXED.md) are written mathematics. Lean does not decide the full two-fives optimum here.
