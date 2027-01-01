@@ -1,0 +1,120 @@
+"""Plates (matplotlib) and CAD meshes (trimesh) from atlas-data.json."""
+import json, math, os, itertools
+import numpy as np
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import trimesh
+from fractions import Fraction as Fr
+D = json.load(open("atlas-data.json")); os.makedirs("plates", exist_ok=True); os.makedirs("cad", exist_ok=True)
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.spines.top": False, "axes.spines.right": False})
+INK, MUTE, GOLD, BLUE, RED, GREEN, GREY = "#1d2330", "#5a6475", "#d9a621", "#2d6cdf", "#c0392b", "#1e8a4c", "#aab2c0"
+def save(fig, name):
+    fig.savefig(f"plates/{name}.png", dpi=220, bbox_inches="tight"); fig.savefig(f"plates/{name}.svg", bbox_inches="tight"); plt.close(fig)
+# P1 record cost
+C = D["costs"]; keys = ["E36", "E67", "E96", "E99", "E100", "U36", "U67", "U96", "U99", "U100"]
+fig, ax = plt.subplots(figsize=(8.2, 4.6))
+N = np.array([C[k]["N"] for k in keys]); bits = np.array([C[k]["bits"] for k in keys]); sb = np.array([math.log2(C[k]["best_signed_patterns"]) for k in keys])
+xs = np.logspace(1, 4, 200); ax.plot(xs, np.log2(xs + 1), color=GREY, lw=1.2, label="log2(N + 1)")
+ax.scatter(N, bits, s=60, color=INK, zorder=3, label="record needed to say which excursion (bits)")
+ax.scatter(N, sb, s=60, marker="D", color=GOLD, zorder=3, label="most a fixed sign convention can carry (bits)")
+OFF = {"E99": (-34, 6), "U36": (6, -12), "U67": (-34, 6), "E100": (6, -12)}
+for k, n, y in zip(keys, N, bits): ax.annotate(k, (n, y), xytext=OFF.get(k, (5, 4)), textcoords="offset points", fontsize=8.5, color=MUTE)
+ax.axhline(0, color=BLUE, lw=1, ls="--"); ax.text(11, 0.25, "inverse-signed undo: 0 bits (every sign restored)", color=BLUE, fontsize=8.5)
+ax.set_xscale("log"); ax.set_xlabel("number of excursions N (five install + five undo turns)"); ax.set_ylabel("bits")
+ax.set_title("The reversible excursion keeps no record of itself", loc="left", fontsize=12.5, color=INK)
+ax.legend(frameon=False, fontsize=8.8, loc="upper left"); save(fig, "P1-record-cost")
+# P2 history fibres
+F = D["fibres"]; L = sorted(int(k) for k in F)
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.plot(L, [F[str(l)]["bits needed to retrieve the word from its literal image (exact, pigeonhole)"] for l in L], "o-", color=INK, label="extra bits to retrieve the word")
+ax.plot(L, [math.log2(F[str(l)]["literal classes"]) for l in L], "s--", color=GOLD, label="log2(literal classes)")
+ax.set_xlabel("word length ℓ (alphabet U, V; all-one chart)"); ax.set_ylabel("bits"); ax.legend(frameon=False)
+ax.set_title("No readout retrieves the actual history (ℓ − 1 bits for 2 ≤ ℓ ≤ 10)", loc="left", fontsize=12, color=INK); save(fig, "P2-history-fibres")
+# P3 guard law
+gs = D["guard"]["pair_stats"]
+labels = {"disjoint or same actor | grades and signs agree": "disjoint slots or same actor:\ngrades and signs agree",
+          "same target | actors commute | signs agree": "same target, commuting actors:\ngrades and signs agree",
+          "one writes the other's actor | grades differ": "one writes the other's actor:\ngrades differ"}
+vals = [gs[k] for k in labels] + [0.9]
+fig, ax = plt.subplots(figsize=(8.2, 3.8))
+bars = ax.barh(list(labels.values()) + ["same target, anticommuting actors:\nnever both allowed (guard)"], vals, color=[GREEN, GREEN, GREY, RED])
+ax.set_xscale("log"); ax.set_xlabel("pairs of writes allowed in both orders (log scale)")
+for bar, v in zip(bars, vals): ax.text(bar.get_width() * 1.15, bar.get_y() + bar.get_height() / 2, f"{int(v):,}" if v >= 1 else "0", va="center", fontsize=9)
+ax.set_title("Guarded writes cannot record their own order (about 27.5 million pairs, no violation)", loc="left", fontsize=11.5, color=INK); save(fig, "P3-guard-law")
+# P4 B16 order of agreement
+P = D["b16"]
+fig, ax = plt.subplots(figsize=(8.2, 4.2))
+M = np.zeros((len(P), 8))
+for r, p in enumerate(P):
+    A, B = p["A"], p["B"]
+    for j in range(1, 9):
+        d = Fr(sum(a ** j for a in A), len(A)) - Fr(sum(x ** j for x in B), len(B))
+        M[r, j - 1] = 0 if d == 0 else 1
+im = ax.imshow(M, cmap=matplotlib.colors.ListedColormap([GREEN, RED]), aspect="auto", vmin=0, vmax=1)
+ax.set_xticks(range(8)); ax.set_xticklabels([f"mean {j}" for j in range(1, 9)], fontsize=8.5)
+ax.set_yticks(range(len(P))); ax.set_yticklabels([f"m = {p['m']}" for p in P])
+ax.set_title("B16 partners (Lean-checked): power means equal (green) through 6; the first difference", loc="left", fontsize=11.2, color=INK)
+save(fig, "P4-b16-agreement")
+# P5 cross matrices
+fig, axs = plt.subplots(4, 4, figsize=(6.2, 6.2))
+for k, c in enumerate(D["cross"]):
+    a = axs[k // 4][k % 4]; col = {"silent": "#e4e7ec", "phase": "#f6d77a", "mixed": "#bcd3f5"}[c["class"]]
+    a.set_facecolor(col); a.set_xticks([]); a.set_yticks([])
+    for (r, cc), v in zip([(0, 0), (0, 1), (1, 0), (1, 1)], c["M"]): a.text(0.3 + 0.4 * cc, 0.7 - 0.4 * r, str(v), ha="center", va="center", fontsize=13, transform=a.transAxes)
+fig.suptitle("Order of two contacts: silent (grey), one retained sign (gold), read by ordinary readouts (blue)", fontsize=10.5, x=0.02, ha="left")
+save(fig, "P5-cross-matrices")
+# P6 excursion anatomy (E96)
+run = D["runs"]["E96"]; S = set(D["square"]["S"]); Hs = set(D["square"]["H"])
+cls = np.array([[2 if g in Hs else 1 if g in S else 0 for g in st["grades"]] for st in run["steps"]])
+fig, ax = plt.subplots(figsize=(8.2, 3.6))
+ax.imshow(cls.T, cmap=matplotlib.colors.ListedColormap(["#eef1f6", BLUE, GOLD]), aspect="auto", vmin=0, vmax=2)
+for t, st in enumerate(run["steps"]):
+    for k, g in enumerate(st["grades"]):
+        ax.text(t, k, str(g), ha="center", va="center", fontsize=7, color=INK)
+        if st["signA"][k] == 1: ax.add_patch(plt.Rectangle((t - 0.5, k - 0.5), 1, 1, fill=False, ec=RED, lw=1.6))
+ax.set_xticks(range(11)); ax.set_xticklabels([str(t) for t in range(11)]); ax.set_yticks(range(9)); ax.set_yticklabels([f"slot {k}" for k in range(9)])
+ax.set_xlabel("turn (0 = start, 5 = hold point, 10 = back)")
+ax.set_title("Excursion E, h = 96: grades per slot (gold: axis H, blue: edge S); red box: sign negated under a uniform turn", loc="left", fontsize=10.3, color=INK)
+save(fig, "P6-excursion-anatomy")
+# ---------- CAD meshes
+def sphere(c, r, col):
+    m = trimesh.creation.icosphere(subdivisions=3, radius=r); m.apply_translation(c); m.visual.vertex_colors = col; return m
+def rod(p, q, r, col):
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    m = trimesh.creation.cylinder(radius=r, segment=[p, q], sections=24); m.visual.vertex_colors = col; return m
+def export(parts, name):
+    mesh = trimesh.util.concatenate(parts); mesh.export(f"cad/{name}.glb"); mesh.export(f"cad/{name}.stl"); return mesh
+gold, blue, grey, red, green, white, ink = [217, 166, 33, 255], [45, 108, 223, 255], [170, 178, 192, 255], [192, 57, 43, 255], [30, 138, 76, 255], [240, 240, 240, 255], [29, 35, 48, 255]
+# K5 / 4-simplex: orthonormal basis of the hyperplane sum = 0 in R^5, then a fixed 3D view
+E5 = np.eye(5) - 0.2; Q, _ = np.linalg.qr(E5[:, :4]); coords4 = E5 @ Q
+R = np.linalg.qr(np.array([[1, .3, .2, .1], [.2, 1, .4, .3], [.1, .2, 1, .5], [.3, .1, .2, 1]]))[0]
+V3 = (coords4 @ R)[:, :3] * 3.0
+parts = [sphere(V3[i], 0.28, gold) for i in range(5)]
+for i, j in itertools.combinations(range(5), 2):
+    parts.append(rod(V3[i], V3[j], 0.06, blue)); parts.append(sphere((V3[i] + V3[j]) / 2, 0.12, blue))
+export(parts, "selected-square-K5")
+# tesseract of cross matrices
+verts = np.array(list(itertools.product((0, 1), repeat=4)), float) - 0.5
+R4 = np.linalg.qr(np.array([[1, .5, .2, .7], [.3, 1, .6, .1], [.4, .2, 1, .5], [.6, .3, .2, 1]]))[0]
+V4 = verts @ R4; P3 = V4[:, :3] / (2.2 - V4[:, 3:4]) * 4.0
+parts = [sphere(P3[k], 0.16, {"silent": grey, "phase": gold, "mixed": blue}[D["cross"][k]["class"]]) for k in range(16)]
+for a, c in itertools.combinations(range(16), 2):
+    if np.sum(np.abs(verts[a] - verts[c])) == 1: parts.append(rod(P3[a], P3[c], 0.025, grey))
+export(parts, "cross-matrix-tesseract")
+# moment curve with the m = 47 partner
+p47 = next(p for p in P if p["m"] == 47)
+curve = [np.array([t, t * t, t ** 3]) * 3 for t in np.linspace(-1.05, 1.05, 90)]
+parts = [rod(curve[k], curve[k + 1], 0.02, grey) for k in range(len(curve) - 1)]
+from collections import Counter
+for t, n in Counter(p47["tA"]).items(): parts.append(sphere(np.array([t, t * t, t ** 3]) * 3, 0.09 + 0.03 * n, gold))
+for t, n in Counter(p47["tB"]).items(): parts.append(sphere(np.array([t, t * t, t ** 3]) * 3, 0.05 + 0.015 * n, blue))
+parts.append(sphere(np.array(p47["centroid"][:3]) * 3, 0.14, white))
+export(parts, "b16-moment-curve-m47")
+# bank graph at the hold point (E96)
+st = run["steps"][5]; ang = np.linspace(0, 2 * np.pi, 10)[:9]
+pos = np.c_[3 * np.cos(ang), 3 * np.sin(ang), 0.6 * np.sin(3 * ang)]
+parts = [sphere(pos[k], 0.25, gold if st["grades"][k] in Hs else blue if st["grades"][k] in S else grey) for k in range(9)]
+for a, c in itertools.combinations(range(9), 2):
+    if st["adj"][a][c]: parts.append(rod(pos[a], pos[c], 0.03, ink))
+export(parts, "bank-graph-E96-hold")
+print("plates:", sorted(os.listdir("plates"))); print("cad:", sorted(os.listdir("cad")))
