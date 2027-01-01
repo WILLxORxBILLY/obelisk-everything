@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Obelisk · Incidence and execution</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1510px;background:#edf1ee;color:#122c37;font:16px/1.5 system-ui;padding:34px 4vw}header,.row,.key,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,.k,button,small,output,code{font:600 13px/1.5 monospace;letter-spacing:.03em;color:#01665d}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.033em;margin:10px 0}h1{font-size:clamp(36px,4vw,64px)}h2{font-size:34px}h3{font-size:25px}p{margin:8px 0 14px}.grid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px;margin:16px 0}article,.box{background:#fffefa;border:1px solid #d0dcd9;border-radius:13px;min-width:0;padding:22px}.dark{background:#102032;color:#ecf6ff;padding:0;overflow:hidden;position:relative;min-height:390px}.dark .k,.dark button{color:#c5ede5}.dark .row{position:absolute;left:17px;right:17px;z-index:2;top:12px}.dark button{background:#183047;border-color:#506070}.dark footer{position:absolute;bottom:12px;left:18px;right:16px;font:13px monospace}#stage{position:absolute;inset:0;cursor:grab;touch-action:none}button,select{background:#fffefa;border:1px solid #b7cbc8;border-radius:6px;padding:7px;cursor:pointer}select{font:15px monospace;max-width:100%}input{accent-color:#00786e;max-width:100%;cursor:pointer}input[type=range]{width:100%}label{display:block;font-size:14px}b{color:#007368}.dark b{color:#efad4d}.key{justify-content:start;gap:12px;font:13px monospace}.key i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}.grey{color:#536570;font-size:14px}.values{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;gap:9px}.values div{background:#eef5f2;padding:9px 12px;font-size:12px}.values b{display:block;font:25px Georgia}svg{width:100%;height:auto;display:block}#word{font-size:17px}#lanes{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}#lanes button.picked{background:#cdeee8}article{margin-top:14px}a{color:#01665d}.note{font-size:15px;background:#eaf2f6;padding:12px 14px;border-radius:6px}#panel{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}#panel span{display:inline-block;font:13px monospace;background:#e6eeef;padding:4px 8px;border-radius:4px}#panel .ok{background:#00786e;color:white}#panel .past{background:#efe7db}canvas{display:block}button:hover{filter:brightness(.92)}@media(max-width:880px){.grid{grid-template-columns:1fr}.dark{min-height:340px}body{padding:20px 3vw}article,.box{padding:16px}.dark{padding:0}h2{font-size:28px}.values div{padding:8px}.values b{font-size:21px}#lanes{grid-template-columns:1fr 1fr}.key{font-size:11px}.dark .k{font-size:11px}}
+</style>
+<header><span>OBELISK &nbsp;/&nbsp;  JOINT ACQUISITION</span><span>STUDY 02 &nbsp; · &nbsp; EXACT FINITE MODELS</span></header>
+<h1>One stream, four possible histories</h1>
+<p>Six visible changes give <strong>AACBBC</strong>. The final grade is 128 in every lane. Only three lanes finish.</p>
+<div class=grid>
+<div class="box dark"><div id=stage></div><div class=row><span class=k>01 &nbsp; / &nbsp; CAD &nbsp; · &nbsp; 95 SOLIDS</span><div><button id=plan>Plan</button> <button id=reset>Reset</button></div></div><footer class=key id=legend></footer></div>
+<div class=box><div class=k>WHAT THE RECEIVER MISSES</div><h2>Two invisible hits</h2><p>From back to front, the first lane stalls. The others put DD in gap 5, 3 or 1. A red peg marks E after four paid hits.</p>
+<div id=lanes></div><div id=verdict class=note></div><p><label><input type=checkbox id=hide> Show only what the two channels see</label></p>
+<label>Explode the assembly <output id=height></output><input type=range id=lift min=0 max=10 value=1></label>
+<small id=hint>DRAG TO ORBIT · SELECT A LANE TO ISOLATE</small></div></div>
+<article><div class=k>02 &nbsp; / &nbsp; JOINT MESSAGES</div><h2>When does a parity save space?</h2>
+<div class=row><div><label for=model>Admissible early rows</label><select id=model><option>All four per copy</option><option>Only flexible rows</option><option>One row per shape</option></select></div>
+<div style="flex:1;min-width:180px"><label>Active copies &nbsp; <output id=count></output></label><input type=range id=n min=2 max=64 value=16></div></div>
+<div class=grid><div><div id=chart></div><div id=lines class=key></div></div>
+<div><h3>One global parity</h3><div id=nums class=values></div><div id=ratio class=note></div><p class=grey>Height is log₂ of the ratio of individual to joint alphabets. Integer costs round each log up separately. Adjacent queries couple consecutive copies. Disjoint pairs use one parity per pair, with a singleton for any leftover.</p><button id=export>Download SVG</button></div></div></article>
+<article><div class=k>03 &nbsp; / &nbsp; INTEGRATION 25</div><h2>Recover an actual fragment</h2><div class=row>
+<label>Late budget &nbsp;<select id=budget><option>20</option><option>1</option></select></label>
+<label>Fragment &nbsp;<select id=word></select></label><span id=label></span></div>
+<div class=grid><div><div id=cost></div><div class=key><span>● &nbsp;Minimum labels</span><span style="color:#a65220">● &nbsp;Same tests for every label</span></div></div><div><h3>Decoder trace</h3><p id=trial></p><div id=panel></div><p class=grey>Numbered tiles are support IDs. Sand marks denials, green marks a hit and grey marks unissued tests. F is the fallback slot. A denial costs one attempt.</p></div></div>
+<div class=note>Communication labels can change the test schedule. The decoder has a persistent source and can try a calibrated left and right context. With no source the sender needs 820 labels. A fallback gives an inference without a witnessed hit.</div></article>
+<p class=grey>Original Blueprint 25 contract · Geometry is schematic in mm · All plotted values and decoder tables are embedded · <a href="https://github.com/WILLxORxBILLY/obelisk-everything/tree/research/observable-act-20270101/new/observable-act/joint">Proofs and replay</a></p>
+<script>__THREE__</script><script>
+const D=__DATA__, $=id=>document.getElementById(id), W=D.cad.words;
+const colors=['#007569','#ce672d','#6656a4'],key=(c,x)=>'<span><i style="background:'+c+'"></i>'+x+'</span>';
+$('legend').innerHTML=['A','B','C','D pair','E peg'].map((x,i)=>key(['#40d8bc','#76a9fa','#b49aff','#ffb852','#fc6b62'][i],x)).join('')
+let scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-150,150,95,-95,1,900),gl,stage=$('stage'),lane=-1,az=.14,el=.86,down;
+try{gl=new THREE.WebGLRenderer({alpha:true,antialias:true});gl.setPixelRatio(Math.min(2,devicePixelRatio));stage.append(gl.domElement)}catch(e){$('hint').innerText='WEBGL OFF · FIXED REFERENCE PROJECTION';stage.style.background='center / contain no-repeat url(__STILL__)'}
+scene.add(new THREE.HemisphereLight(0xe6efff,0x999abf,1.95))
+for(let [x,y,z,k] of [[40,50,30,2.3],[-40,50,-40,1.3]]){let l=new THREE.DirectionalLight(0xfffafa,k);l.position.set(x,y,z);scene.add(l)}
+for(let p of D.mesh){
+ let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));geo.setIndex(p.f);geo.computeVertexNormals()
+ let o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:p.c,metalness:.15,roughness:.63,flatShading:true}))
+ o.rotation.x=-Math.PI/2;o.userData=p;scene.add(o)
+}
+function draw(){
+ let hidden=$('hide').checked,k=+$('lift').value;
+ $('height').textContent=k*3+' mm';
+ scene.traverse(o=>{if(!o.isMesh)return;let p=o.userData,row=p.name.match(/(?:Lane|Outcome)(\d)/)
+ o.visible=(!row||lane<0||+row[1]===lane)&&(!hidden||!(p.layer>=2||p.name.startsWith('Outcome')))
+ o.position.y=-10+k*p.layer
+ })
+ if(gl){let w=stage.clientWidth,h=stage.clientHeight,s=Math.max(92,129*h/w);gl.setSize(w,h);Object.assign(cam,{left:-s*w/h,right:s*w/h,top:s,bottom:-s})
+ cam.position.set(400*Math.sin(az)*Math.cos(el),400*Math.sin(el),400*Math.cos(el)*Math.cos(az));cam.lookAt(0,0,0);cam.updateProjectionMatrix();gl.render(scene,cam)}
+ $('verdict').innerText=hidden?'Channels 68 and 103 give AACBBC for every lane. Completion is unresolved.':lane<0?'A counter sees 4 changes on the stalled run and 6 on each success. It cannot tell the three successes apart.':lane===0?'D remains disabled. No D occurred. The A comparison changed four times.':'Completed. Two D hits in gap '+(7-lane*2)+'. The A comparison changed six times.'
+ Array.from($('lanes').children).forEach((x,i)=>x.classList.toggle('picked',i===lane))
+}
+W.forEach((w,i)=>{let x=document.createElement('button');x.textContent=(i+1)+' · '+w;x.onclick=()=>{lane=lane===i?-1:i;draw()};$('lanes').append(x)})
+stage.onpointerdown=e=>{down=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)}
+stage.onpointermove=e=>{if(down){az-=(e.clientX-down[0])/100;el=Math.max(.15,Math.min(1.57,el+(e.clientY-down[1])/100));down=[e.clientX,e.clientY];draw()}}
+stage.onpointerup=stage.onpointercancel=()=>down=null
+$('plan').onclick=()=>{az=0;el=1.5707;draw()}
+$('reset').onclick=()=>{az=.14;el=.86;lane=-1;$('hide').checked=false;$('lift').value=1;draw()}
+$('lift').oninput=$('hide').onchange=draw;new ResizeObserver(draw).observe(stage);draw()
+function plot(dest,series,X,Y,xLabel,yLabel,mark){
+ const sx=x=>68+558*x/X,sy=y=>252-210*y/Y
+ let h='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 300" style="font:14px monospace" fill="#264454"><rect width="650" height="300" fill="#fffefa"/><text x="8" y="19">'+yLabel+'</text>'
+ for(let i=0;i<=4;i++){let y=sy(i*Y/4),x=sx(i*X/4)
+ h+='<path d="M68 '+y+'H626" stroke="#d3dedf"/><text text-anchor="end" x="59" y="'+(y+4)+'">'+(Y*i/4).toFixed(Y<8?2:0)+'</text><text text-anchor="middle" x="'+x+'" y="274">'+X*i/4+'</text>'}
+ for(let a of series)h+='<polyline points="'+a.points.map(([x,y])=>sx(x)+','+sy(y)).join(' ')+'" fill="none" stroke="'+a.color+'" stroke-width="3" stroke-linejoin="round" stroke-dasharray="'+(a.dash||'none')+'"/>'
+ h+='<path d="M'+sx(mark)+' 36V252" stroke="#112a38" stroke-dasharray="4 5"/>'
+ for(let a of series){let z=a.points.find(x=>x[0]===mark);if(z)h+='<circle cx="'+sx(mark)+'" cy="'+sy(z[1])+'" r="4" fill="'+a.color+'"/>'}
+ $(dest).innerHTML=h+'<text x="347" text-anchor="middle" y="296">'+xLabel+'</text></svg>'
+}
+const pow=(b,n)=>BigInt(b)**BigInt(n),bits=x=>x===1n?0:(x-1n).toString(2).length
+function parity(){
+ let n=+$('n').value,f=$('model').selectedIndex;$('count').value=n
+ function vals(m){let T=pow(4,m),g=pow(2,m)
+ if(f===1)return [g,2n,pow(2,Math.ceil(m/2)),g/2n]
+ if(f===2)return Array(4).fill(pow(3,m))
+ return [T,2n*pow(3,m)-g,pow(14,Math.floor(m/2))*pow(4,m%2),T-g/2n]}
+ let [a,b]=vals(n);$('nums').innerHTML=[[bits(a),'Individual bits'],[bits(b),'Joint bits'],[bits(a)-bits(b),'Bits saved']].map(([v,x])=>'<div><b>'+v+'</b>'+x+'</div>').join('')
+ $('ratio').innerText='Exact alphabet sizes\n'+a.toLocaleString('en-US')+' → '+b.toLocaleString('en-US')
+ let log=(j,m)=>{if(j===2&&f===0)return -Math.log1p(-Math.pow(2,-m-1))/Math.LN2;let v=vals(m);return Math.log2(Number(v[0])/Number(v[j+1]))}
+ plot('chart',colors.map((color,j)=>({color,dash:['none','9 4','3 3'][j],points:Array.from({length:63},(_,i)=>[i+2,log(j,i+2)])})),64,[28,64,1][f],'Active copies','log₂ alphabet ratio',n)
+ $('lines').innerHTML=['Global parity','Disjoint pairs','Adjacent pairs'].map((x,i)=>key(colors[i],x+' · '+(log(i,n)>0&&log(i,n)<.001?log(i,n).toExponential(2):log(i,n).toFixed(3)))).join('')
+}
+$('model').onchange=$('n').oninput=parity;parity()
+$('export').onclick=()=>{let a=document.createElement('a');a.href='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent($('chart').innerHTML);a.download='Parity.svg';a.click()}
+let words=D.ctx.flatMap(r=>r.words.flat()).sort()
+words.forEach(w=>$('word').add(new Option(w||'∅',w)));$('word').value='AACB'
+function replay(){
+ let w=$('word').value,B=+$('budget').value,book=D[B],k=book.findIndex(p=>p.some(([b,i,E])=>E.some(([z,j])=>D.ctx[i].words[z][j]===w))),p=book[k],stop=false
+ $('label').innerText='Label '+(k+1)+' of '+book.length
+ $('panel').innerHTML=p.map(([b,i,E])=>{
+ let good=E.some(([z,j])=>D.ctx[i].words[z][j]===w),cl=stop?'':good?'ok':'past'
+ if(good){stop=true;let [l,r]=D.ctx[i].context
+ $('trial').innerText=b===B?'No hit. Fall back to '+(w||'∅')+'.':'Trial '+(b+1)+' hits support '+i+'. The exterior '+(l||'∅')+' [block] '+(r||'∅')+' admits '+l+w+r+'.'}
+ return '<span class="'+cl+'">'+(b===B?'F':i)+'</span>'
+ }).join('')
+ let sz=D.ctx.map(x=>x.words.flat().length).sort((x,y)=>y-x)
+ plot('cost',[D.price.slice(0,41),D.price.slice(0,41).map((_,i)=>Math.max(28,820-sz.slice(0,i).reduce((a,b)=>a+b,0)))].map((v,i)=>({color:colors[i],points:v.map((u,j)=>[j,u])})),40,840,'Paid tests per label','Handoff alphabet K(B)',B)
+}
+$('budget').onchange=$('word').onchange=replay;replay()
+</script></html>
