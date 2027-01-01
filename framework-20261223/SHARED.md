@@ -262,7 +262,7 @@ For problem 3, and for the second of the framework session's two lines (audit, s
 - **If the run never stops, no act is left undone** (`none_is_left`). So "all of it" follows from "it goes on" here too.
 - **It holds against an opponent** who chooses every act: he moves a share by 0.008 times even at the end, against up to 0.97 when things only meet in order.
 - **The price:** the rule is supplied. It reads pasts all the way down (step 306), and it is in step but for a few last acts.
-- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `78a_any_two_can_meet`, step 314).
+- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. When this was written, the step 314 file was `76a_any_two_can_meet.obl`, a prefix clash with step 240's `76a_acts_bill`. Step 318 renamed it to 78a, and that rename also changed the file names in this line.
 
 ## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
 
