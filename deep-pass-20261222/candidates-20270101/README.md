@@ -6,6 +6,7 @@ Agent-written, 2027-01-01 (UTC), at Billy's request of that day ("Do not merely 
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result. It gives an exact reduction of the fermionic multi-entropy determinant; a proof that GM₂ ≥ 0 whenever any party's marginal is maximally mixed (Theorem G, via the matrix inequality of Lemma F); a non-negative stratum of every size; positivity at high noise; the Clifford ∩ Gaussian zero set; the open general conjecture (GM₂ ≥ 0 for every fermionic Gaussian state) with evidence; and exact obstructions showing that parity superselection and Gaussianity are both needed.
-- `bellrig/` and `fermion/`: the independent dossiers on the Bell-rigidity and fermionic multi-entropy papers, with their scripts, logs and figures.
+- `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
-- `REGISTER-UPDATE.md`: the register update. The 24-cell dossier is added when its check finishes.
+- `REGISTER-UPDATE.md`: the register update, with the verdict, countermodels, originality and open obligations of each entry.
+- `HANDOFF-TO-LANES.md`: a short, source-pinned note for the Codex and Claude lanes.
