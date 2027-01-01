@@ -32,6 +32,10 @@ so GM₂ = −½ log of the right side. Also U + Uᵀ = −2S with S = Yᵀ(I + 
 
 The paper's special case Γ_AA = Γ_BB = 0 (`main.tex:114` onward) is the subcase X = 0, W = 0. At equality, W = 0 makes the B marginal maximally mixed, and S a projector makes each B direction either perfectly correlated with A or uncorrelated with A, hence paired with C. So B's Majorana operators pair up with A or with C. That is the Majorana-pairing structure of Theorem C, on B's side.
 
+**Proposition D (positive at high noise).** For any Γ, GM₂ of the depolarized marginal tΓ is (t²/2)‖Y‖²_F + O(t³) as t → 0. So every Gaussian state whose A and B are correlated (Y ≠ 0) has GM₂ > 0 once enough noise is added.
+
+*Proof.* In Theorem A with tΓ, U = tW − t²YᵀY + O(t³). Then log det(I + UUᵀ) = t²‖W‖²_F + O(t³), log det(I + t²WWᵀ)^½ = (t²/2)‖W‖²_F + O(t⁴), and log |det(I − U)| = −tr U − ½ tr U² + O(t³) = t²‖Y‖²_F + (t²/2)‖W‖²_F + O(t³), because tr W = 0 and −tr W² = ‖W‖²_F. So log R = −t²‖Y‖²_F + O(t³). ∎ Checked against Theorem A on 200 random contractions at t ≤ 0.01: largest relative error 1.8·10⁻⁴ (`checks/smallt.log`).
+
 **Theorem C (the Clifford ∩ Gaussian zero set).** Every pure fermionic Gaussian state that is also a stabilizer state has GM₂ = 0 in every tripartition. These are the Majorana-pairing states: every covariance entry is 0 or ±1.
 
 *Proof.* A Majorana-pairing state is fixed by a perfect matching of the Majorana operators. Each pair lies inside one party or joins two parties. Let n_AB, n_BC and n_CA count the pairs between parties. Each party has an even number of Majorana operators, so these three counts have the same parity. Local Gaussian unitaries may regroup a party's Majorana operators into modes in any way. If the counts are even, the pairs group into local modes and bipartite Bell pairs. If they are odd, one triangle (one AB, one BC and one CA pair, one mode per party) is left over. So the state is a tensor product of local pieces, bipartite pieces and triangles. GM₂ is additive under tensor products (the covariance is a direct sum of blocks, and the determinant of Theorem A factorizes over such blocks) and zero on local and bipartite pieces. On the triangle it is zero exactly: Z = 1/8 and every purity is 1/2 (`checks/exact_obstruction.log`, the even triangle equals local-Hadamard GHZ). ∎
@@ -54,7 +58,15 @@ At three Majorana-pairing states in (2,2,2) (two triangles; one triangle, an AB 
 
   det(I + UUᵀ)² ≤ det(I + WWᵀ) · det(I − U)².
 
-Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition. I expect equality exactly on local-unitary products of bipartite pieces and Majorana triangles. Status: open as far as checked. Proved: one party with one mode (paper 03, Theorem 4, not rerun here) and the stratum of Proposition B.
+Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition. I expect equality exactly on local-unitary products of bipartite pieces and Majorana triangles. Status: open as far as checked. Proved: one party with one mode (paper 03, Theorem 4, not rerun here), the stratum of Proposition B, and high noise (Proposition D). Reduced to Lemma F, below, when one party's marginal is maximally mixed.
+
+**Lemma F (a clean matrix form of one case; conjectured).** For every real square matrix M whose symmetric part P satisfies 0 ⪯ P ⪯ I, with antisymmetric part A:
+
+  det(I + MMᵀ) ≤ det(I + A) · |det(I + M)|.
+
+*Why it matters.* If Γ_AA = 0 (A's marginal maximally mixed), then in Theorem A, U = W − YᵀY. Put M = −U, so P = YᵀY and A = −W. The ratio becomes det(I + MMᵀ) / (det(I + A) |det(I + M)|), because det(I − W) = det(I + WWᵀ)^½ for antisymmetric W. So Lemma F gives Conjecture E whenever Γ_AA = 0. The ratio is unchanged when A and B swap roles (checked on 150 contractions, largest difference 1.4·10⁻¹⁵), so Lemma F also gives the case Γ_BB = 0. Lemma F needs no link between P and A beyond 0 ⪯ P ⪯ I.
+
+*Status.* Proved when P and A commute, block by block: (1 + p² + a²)² ≤ (1 + a²)((1 + p)² + a²) reduces to s(2 − s − s³) ≥ 0 with s = p ∈ [0, 1]. Also proved at P = 0 (equality) and P = I. Adversarial search found no violation for sizes 2, 3, 4, 6, 8 and 10 (`checks/lemmaF.log`). The general non-commuting case is open.
 
 ## 5. Sharp converse: each supplied premise is needed (exact rational checks)
 
@@ -71,6 +83,7 @@ Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripa
 | Pauli-realignment proof of the stabilizer collapse | known result, different method | here |
 | Theorem A (reduction to a 2m_B-dimensional determinant) | not found in the works checked; known kind (Schur complements of Gaussian determinants) | searched arXiv 2612.23129, 2610.26814 and the Dec 20 audit's list |
 | Proposition B | not found in the works checked | as above |
+| Proposition D | not found in the works checked; an elementary expansion | as above |
 | Conjecture E | open as far as checked | arXiv 2612.23129 makes no such claim; OpenAlex and alphaXiv searches on "genuine multi-entropy", "Markov gap", "reflected entropy" with "stabilizer" or "Gaussian" found no proof |
 
 Agreement between research lanes is not counted as evidence here. The new atlas (`4a2d84ce2` on `claude/obelisk-visual-atlas-20270101`) reports shared dependencies between every pair of its 43 lanes. Every check above is my own code or a primary paper.
@@ -92,9 +105,11 @@ Agreement between research lanes is not counted as evidence here. The new atlas 
 | Paper 03, Theorem 1 (determinant) | paper's sketch; the Dec 20 audit finds the bridge incomplete | yes: matches state vectors to 2.7·10⁻¹⁵ on 150 states | reported by the source, not rebuilt | none |
 | Theorem A | mine, above | yes: 1,600 contractions | none | none |
 | Proposition B | mine, above | implied by the Theorem A checks | none | none |
+| Proposition D | mine, above | yes: 200 contractions | none | none |
 | Theorem C | mine (regrouping) plus known results | exact triangle value; Hessian checks | none | none |
 | Local check at the zero set | none | yes (finite differences) | none | none |
 | Conjecture E | none | 360 adversarial restarts, no counterexample | none | none |
+| Lemma F | commuting case and endpoints only | adversarial search to size 10, no counterexample | none | none |
 | Obstructions | exact arithmetic | yes (`fractions.Fraction`) | none | none |
 
 ## 9. Replay
