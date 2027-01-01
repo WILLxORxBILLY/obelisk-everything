@@ -1,0 +1,57 @@
+# S1. The smallest symmetric tie (three bits; sym_general.log). A = {0} is sure of every parity; B = {1, 2}; they disagree.
+# A may send q1, q2, q5 or q6; each alone is accepted and ends the link. The exchange s of bits 0 and 1 keeps A and B,
+# carries q1 to q2 and q5 to q6, and swaps the two ends. Every set of sends that s keeps is refused when made at once.
+model Tie {
+ case [c0,c1,c2,c3,c4,c5,c6,c7]
+}
+read unit = [1,1,1,1,1,1,1,1]
+read A = [1,0,0,0,0,0,0,0]
+read B = [0,1,1,0,0,0,0,0]
+read p1 = [0,1,0,1,0,1,0,1]
+read p2 = [0,0,1,1,0,0,1,1]
+read p3 = [0,1,1,0,0,1,1,0]
+read p5 = [0,1,0,1,1,0,1,0]
+read p6 = [0,0,1,1,1,1,0,0]
+# images under s (typed data, computed from s)
+read As = [1,0,0,0,0,0,0,0]
+read Bs = [0,1,1,0,0,0,0,0]
+read p1s = [0,0,1,1,0,0,1,1]
+read p5s = [0,0,1,1,1,1,0,0]
+read n1 = other(p1, unit)
+read n2 = other(p2, unit)
+read n5 = other(p5, unit)
+read n6 = other(p6, unit)
+read e1 = change(B, n1)
+read e2 = change(B, n2)
+read e5 = change(B, n5)
+read e6 = change(B, n6)
+read e1s = change(Bs, other(p1s, unit))
+# they disagree: no common case; A is sure of q3 = 0 and B of q3 = 1, so B sends only what A refuses
+refute force(change(A, B), 1, unit, 1)
+prove force(A, 1, p3, 0)
+prove force(B, 1, p3, 1)
+refute force(change(A, p3), 1, unit, 1)
+# A is sure of q1 and q2 (answer no); B is sure of neither
+prove force(A, 1, p1, 0)
+prove force(A, 1, p2, 0)
+refute force(B, 1, p1, 0)
+refute force(B, 1, p1, 1)
+refute force(B, 1, p2, 0)
+refute force(B, 1, p2, 1)
+# s keeps A and B, and carries q1 to q2 and q5 to q6
+prove force(unit, 1, other(A, As), 0)
+prove force(unit, 1, other(B, Bs), 0)
+prove force(unit, 1, other(p1s, p2), 0)
+prove force(unit, 1, other(p5s, p6), 0)
+# each send alone is accepted; q1 and q5 end at {2}, q2 and q6 at {1}; the two ends differ
+prove force(e1, 1, unit, 1)
+prove force(e2, 1, unit, 1)
+prove force(unit, 1, other(e5, e1), 0)
+prove force(unit, 1, other(e6, e2), 0)
+refute force(unit, 1, other(e1, e2), 0)
+# s swaps the two ends, so no end is kept by the symmetry
+prove force(unit, 1, other(e1s, e2), 0)
+# every set of sends that s keeps ({q1, q2}, {q5, q6}, all four) is refused when made at once: "all of it" cannot break the tie
+refute force(change(e1, n2), 1, unit, 1)
+refute force(change(e5, n6), 1, unit, 1)
+refute force(change(change(e1, n2), change(n5, n6)), 1, unit, 1)

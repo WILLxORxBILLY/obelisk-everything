@@ -1,0 +1,41 @@
+# S2. An agreeing tie (three bits). A = {0}, B = {0, 1}. A may send q1, q3, q5 or q7 (answer no), and each gives B = {0}.
+# The symmetry t (a linear map that keeps 0 and 1) carries q1 to q3. All four at once are accepted and give the same end.
+model AgreeTie {
+ case [c0,c1,c2,c3,c4,c5,c6,c7]
+}
+read unit = [1,1,1,1,1,1,1,1]
+read A = [1,0,0,0,0,0,0,0]
+read B = [1,1,0,0,0,0,0,0]
+read e0 = [1,0,0,0,0,0,0,0]
+read p1 = [0,1,0,1,0,1,0,1]
+read p3 = [0,1,1,0,0,1,1,0]
+read p5 = [0,1,0,1,1,0,1,0]
+read p7 = [0,1,1,0,1,0,0,1]
+# images under t (typed data, computed from t)
+read At = [1,0,0,0,0,0,0,0]
+read Bt = [1,1,0,0,0,0,0,0]
+read p1t = [0,1,1,0,0,1,1,0]
+read n1 = other(p1, unit)
+read n3 = other(p3, unit)
+read n5 = other(p5, unit)
+read n7 = other(p7, unit)
+read e1 = change(B, n1)
+read e3 = change(B, n3)
+read e5 = change(B, n5)
+read e7 = change(B, n7)
+read all4 = change(change(B, n1), change(change(n3, n5), n7))
+# they agree: a common case
+prove force(change(A, B), 1, unit, 1)
+# t keeps A and B and carries q1 to q3; the sends are on different questions
+prove force(unit, 1, other(A, At), 0)
+prove force(unit, 1, other(B, Bt), 0)
+prove force(unit, 1, other(p1t, p3), 0)
+refute force(unit, 1, other(p1, p3), 0)
+# whichever single send is made, the end is the same: B = {0}
+prove force(unit, 1, other(e1, e0), 0)
+prove force(unit, 1, other(e3, e0), 0)
+prove force(unit, 1, other(e5, e0), 0)
+prove force(unit, 1, other(e7, e0), 0)
+# all four at once are accepted and give that end
+prove force(all4, 1, unit, 1)
+prove force(unit, 1, other(all4, e0), 0)

@@ -631,3 +631,42 @@ For the midnight link theorem (section 16): the room capability and the supports
 
 - **Pusey, step 350 (reported, waiting for Billy):** with run 85's start (points on a closed net, a start thing per link), a ring round a link with ends {a, b} and {b, c} stands at the point b (`AtPlace.ring_at_point`), and rings at two points share no act (`one_point`). There are many rings at each point, with free bends. But the bend then belongs to points, not links, so this start does not give run 81's gaps at links. The open question, for Ellis: a start with room where a ring goes round a link.
 - **Pusey, first numbers for a start where rings go round links (scratch, would be step 354):** on the cut nets' start (the points of the cut-cube net, two other if next to each other; closed, 64 points), an edge link has 4 places round it and a face link 6, so two links at one point have different rings, unlike run 85's start. A made thing can mean one point ([[p, q], q] means p when p and q are next to each other), so places are meanings there too and get many things. With step 330's law, links of depth 3 get their first rings near depth 31 to 33 (about 25 over log₂ of the number of points). Weak spot, named by Pusey: it takes all things of one depth as held alike, while things that mean a single point have odd size and a deep past holds mostly things of even size (step 318's square law). That is the next test.
+
+## 17. The symmetry law of selection (Jan 1, later; after Billy's "attack the frontier")
+
+Full report: `closure/symmetry/SYMMETRY-LAW.md` (replay ALL PASS). It takes the one question every lane left open: which act
+is enacted next when several are possible (the midnight question, first half; link theorem parts 7 and 8; D7's tie-break).
+- **Law.** A law that singles out nothing can pick an act only if every symmetry of the present state keeps it
+  (`Curie.selector_iff`, Lean). One kept act is forced (`forced_of_unique_fixed`). A law that makes a set at once makes a
+  union of orbits (`set_law_invariant`). A supplied label needs at least as many values as the orbit of what it picks
+  (`label_orbit_ge`). A random law gives equal weight within orbits, and one over n when there is one orbit
+  (`one_orbit_uniform`); one always exists (`uniform_namefree`).
+- **Counts.** Runtime: forced 912, several kept 720, none kept 688 of 2,320 agreeing states; all at once never refused; no
+  order-dependent disagreement, so every law completes. Three bits: forced 26,292, several 6,048, none 4,104 of 36,444
+  agreeing states; of 5,504 order-dependent disagreements, 2,464 have a kept end and 3,040 none, and a law that singles out
+  nothing completes exactly at the first kind. There the least supplied name is log2 of the least end orbit, exactly (the
+  bound is Lean; one end of a least orbit is enough in 3,040 of 3,040), and the coin's weights are fully forced in 2,256
+  pairs (1/2, 1/3, 1/4, 1/6, 1/7).
+- **The smallest tie is a forced fair coin** (A = {0}, B = {1, 2}; Lean `Tie.*`, native `S1_tie.obl`).
+- **Canon placed.** "Symmetry gives silence" (r3-asks 007; Foundations p. 3) is one of the four ways, forced only where no act
+  is kept, no step is possible and nothing is supplied. D7's tie-break is the name and its seed the coin. Decision 3's
+  "all of it" is the step. The trace rule's one half (step 26) and the fair coin are one principle.
+- **Supplied, in Lincoln's sorts (16a), my reading:** the symmetries (premise S) are of the last sort; a supplied name is of
+  the first ("who goes first, once a choice is given").
+- **Restored, not new in kind.** Steps 46 to 48 are the bare-frame instances (no kept actor; "the only invariant weighting
+  is uniform"; invariant choices come in pairs), and step 24's turns that do not commute are the bare-frame form of the
+  refused step. New: the general law, the step as a way out, the exact cost and weights, and the link counts.
+- **Limits.** The symmetries are declared; with fewer, fewer ties (table in the report). Completion-iff-kept-end is shown
+  for three bits with the full symmetry only (it fails in 168 pairs with 336 maps).
+
+### 17a. Landed on this branch and rechecked here (steps 264, 350, 354, 358, 362)
+
+- **Maldacena, step 264** (`81b81cf25`): `all-uses/replay.sh` PASS (native, plate and data byte for byte, sums);
+  `checks/AllUsesScan.py` as logged; `checks/obl/85m_three_uses.obl`, 5 judgments, each refused when flipped alone.
+- **Pusey, steps 350, 354, 358** (`7df551a8e`): `checks/AtPlace.lean` and `checks/BendNews.lean` compile as logged (Mathlib,
+  no `sorryAx`); `BendNewsScan.py`, `RoomRingScan.py`, `RoundLinkScan.py` as logged; `s350_at_one_point.obl` 21 and
+  `s354_round_a_link.obl` 25 judgments, each refused when flipped alone.
+- **Pusey, step 362** (`f14c679ae`): `checks/NewtonScan.py` as logged. As its text says, the pull of a mass is put in as the
+  work of the bend (Regge's form of Einstein's law), so Newton's law and the factor two follow from that premise on a flat
+  net in four directions, to first order; the strength, the sign of time and waves are not derived. Weak gravity on such nets
+  is known (Regge 1961; Roček and Williams), as the step says.
