@@ -1,0 +1,13 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case actual = [turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(other(p2,p5),p6),turn(other(p5,p6),turn(other(other(p0,p1),p6),turn(other(p2,p5),turn(other(p2,p5),p6))))))),turn(other(other(p0,p1),p6),turn(other(other(other(p0,p1),p5),p6),turn(other(other(other(p0,p1),p5),p6),turn(other(p5,p6),turn(other(other(p2,p5),p6),turn(other(p5,p6),turn(other(other(p0,p1),p6),turn(other(p2,p5),turn(other(p2,p5),p6)))))))))]
+read a = compare(p6,actual)
+read b = compare(p2,actual)
+read c = compare(other(other(other(p0,p1),p2),p5),actual)
+read d = compare(other(other(p0,p1),p2),actual)
+read left = change(other(a,b),other(a,c))
+read right = change(d,other(other(a,b),c))
+read mark = other(other(left,right),other(other(b,c),d))
+read demand = [0,1]
+refute covers([a,b,c,d],demand)
+prove force(mark,1,demand,"free")
