@@ -1,0 +1,109 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk · A standing drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 4%;max-width:1480px;background:#f0f2ed;color:#142e39;font:15px/1.5 system-ui}header,nav,.line,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.line{justify-content:space-between}header,small,label,output,footer{font:600 13px/1.5 monospace;letter-spacing:.015em;color:#04665e}h1,h2{font:normal clamp(36px,4.5vw,64px)/1.1 Georgia;letter-spacing:-.04em;margin:18px 0 8px}h2{font-size:30px;margin-top:7px}p{margin:6px 0 13px}button,select{font:600 14px/1.45 system-ui;background:white;padding:6px 12px;border-radius:7px;border:1px solid #aec5c6;color:inherit;cursor:pointer}button:hover,button.active{background:#006c64;color:white;border-color:#006c64}input{width:100%;accent-color:#00746b}nav{margin:18px 0}nav label{margin-left:15px}main{display:grid;grid-template-columns:1.9fr 1fr;gap:15px}section{border:1px solid #cdd9d8;border-radius:14px;padding:20px;background:#fffeff;min-width:0}.dark{display:flex;flex-direction:column;justify-content:space-between;background:#102339;color:#e9f5ff;overflow:hidden}.dark small,.dark label{color:#aaddde}.dark output{color:#ffbf69}svg{width:100%;height:auto;display:block}#hit{padding:10px 12px;background:#e0f3ed;color:#124e49;border-radius:7px;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:13px 0}.stats div{background:#edf3f2;border-radius:6px;font-size:12px;padding:9px}b{color:#006c64}.stats b{display:block;font:26px/1.3 Georgia}.fine{font-size:13px;color:#52666f}.dark .fine{color:#bcd2dc}#status{padding:8px 0;font-size:15px}footer{margin-top:15px}.tag{font:17px monospace;letter-spacing:.16em;color:#ffca77}#output{font:15px monospace;padding:7px 0}a{color:#006c64}.wide{grid-column:1/-1}#check{font-size:13px;padding:9px;background:#faefdc;color:#624109;border-radius:6px}
+@media(max-width:850px){main{grid-template-columns:1fr}body{padding:18px 3%}section{padding:14px}nav label{margin:0}.dark{padding:12px}svg{min-width:0}.buttons{gap:4px}button{font-size:12px;padding:6px 8px}}
+</style>
+<header><span>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT &nbsp; · &nbsp; 03</span><span>F18 &nbsp; / &nbsp; LIVE COMPARISONS</span></header>
+<h1>When can the next act still wait?</h1>
+<p>Explore a two-register gate with a finite internal source. Choose the sign, change the load and inspect the first commitment that the system can no longer postpone.</p>
+<nav><label>Target</label><button id=neg>Negative −</button><button id=pos>Positive +</button><label for=path>Tie resolution</label><select id=path></select><button id=jump>Inspect E</button><button id=finish>Last reachable cut</button></nav>
+<main>
+<section class=dark><div class=line><small>01 &nbsp; / &nbsp; DIAGONAL TURNS</small><span id=letters class=tag></span></div><div id=tracks></div><div class=line><label for=cut>Inspect committed cut</label><output id=at></output></div><input type=range id=cut min=0 max=9 value=5><div id=status></div><div class=fine>Each dot is one binary coordinate, high bit at the top. Gold marks the service on E. Dashed space beyond the last commitment is unreachable.</div></section>
+<section><small>LIVE STATE &nbsp; / &nbsp; FROM GRADES ONLY</small><h2 id=title></h2><div class=stats id=stats></div><div id=hit></div><p id=output></p><div class=fine id=note></div><hr style="border:0;border-top:1px solid #d4dfdf;margin:15px 0"><div class=line><label for=load>Initial supply S</label><output id=stock></output></div><input type=range id=load min=1 max=15 step=.1 value=11><div class=buttons><button id=eq>10 · limit</button><button id=over>11 · finish</button><button id=off>Disconnect</button></div></section>
+<section><div class=line><small>02 &nbsp; / &nbsp; PASSIVE FILL AND DISCHARGE</small><output id=time></output></div><div id=plot></div><div class=fine>Receiver y over normalized time. A vertical discharge costs one unit. Gold locates the inspected cut. With S = 10 the final fill only approaches the threshold asymptotically.</div></section>
+<section><small>03 &nbsp; / &nbsp; WHAT CHANGED?</small><h2 id=head></h2><p id=why></p><div id=check></div><p class=fine>Equal normalized capacities, y ≤ 1, conductance 1 when connected, no losses. The drive and exclusive shared write are extra physical assumptions. The model makes no claim about built hardware.</p></section>
+<section class=wide><div class=line><small>04 &nbsp; / &nbsp; INDEPENDENT REALIZATION · NO TANK</small><output id=level></output></div>
+<h2>Which way is downhill?</h2>
+<div class=fine>Each column tests one of the five original turns at the selected cut. Under linear interpolation on unit edges, the potential drop is the forward slope of descent. Only the green contacts descend.</div>
+<div id=grades style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0"></div>
+<div id=summary></div><p class=fine>Here the initial pair stores nine units above its terminal energy. All five contacts are present. A dissipative motion law drives each descending edge at unit speed. The supply slider above belongs only to the separate receiver experiment. Both models assume an exclusive contact and a shared write.</p></section>
+</main><footer>Exact route enumeration &nbsp; · &nbsp; Timing plots use floating-point evaluations of the analytic solution &nbsp; · &nbsp; <a href="https://github.com/WILLxORxBILLY/obelisk-everything/tree/research/observable-act-20270101/new/observable-act/boundary">Proofs and sources</a></footer>
+<script>
+const $=id=>document.getElementById(id), form=[22,41,73,134,97,146,148,104],V={A:36,B:96,C:67,D:99,E:100}
+const bits=x=>x.toString(2).split('1').length-1, B=(x,y)=>form.reduce((u,v,i)=>u^((x>>i&1)*(bits(v&y)%2)),0)
+function turn(a,x){return B(V[a],x)?x^V[a]:x}
+function coeff(x){return Object.values(V).slice(0,4).reduce((p,u,i)=>p+(B(100^u,x)<<i),0)}
+function mark(w){const j=bits(coeff(w));return j*(j+1)/2%2}
+let g=1,on=true,routes=[]
+const masks=[1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 16, 17, 18, 20, 24, 32, 33, 34, 36, 40, 48, 64, 65, 66, 68, 72, 80, 96, 128, 129, 130, 132, 136, 144, 160, 192],weights=[[-4, 5, 5, -5, -5, 5, 5, 5, 0, 5, 1, -3, 0, 0, 0, -18, 3, 0, 0, 5, -4, 8, 4, 2, 2, 2, 2, 4, -18, 3, 5, 0, 0, -4, -16, 4], [0, 4, 2, -10, -6, 9, 4, 2, -2, 9, 11, 5, 0, 4, 0, -2, 5, -5, 7, 0, 2, -1, 1, 2, -6, 2, 0, -2, -2, 5, 0, 7, -5, 2, -9, -2]]
+function energy(x,w){
+ const v=coeff(x^128)|(coeff(w)<<4)
+ return weights[g].reduce((s,a,i)=>s+a*(bits(v&masks[i])%2),0)/2
+}
+function visit(x,w,h,history){
+ if(h.length>9)throw Error('loop')
+ let p=coeff(x^128),r=mark(w)
+ const e=energy(x,w), entries=Object.keys(V).map(a=>[a,e-energy(turn(a,x),turn(a,w))])
+ const m=entries.filter(([a,d])=>d>0).map(v=>v[0]).join('')
+ const cuts=history.concat([{x,w,r,p,m,entries,e}])
+ if(!m){routes.push({h,cuts});return}
+ for(const a of m)visit(turn(a,x),turn(a,w),h+a,cuts)
+}
+function update(){
+ routes=[];visit(128,64,'',[])
+ $('path').innerHTML=routes.map((r,i)=>'<option value="'+i+'">'+(i+1)+' / '+routes.length+' · '+r.h[0]+r.h[1]+r.h[5]+'</option>').join('')
+ $('neg').className=g?'active':'';$('pos').className=g?'':'active';render()
+}
+const svg=(w,h,v)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+v+'</svg>'
+const tx=(x,y,s,c='#b4ccdd',size=15)=>'<text text-anchor="middle" fill="'+c+'" font-size="'+size+'" font-family="monospace" x="'+x+'" y="'+y+'">'+s+'</text>'
+const line=(x,y,a,b,c,wd=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+wd+'"/>'
+function render(){
+ const {h,cuts}=routes[+$('path').value],S=+$('load').value,t=[0]
+ while(on&&t.length<10&&S-(t.length-1)>2){let v=S-t.length+1;t.push(t.at(-1)+.5*Math.log(v/(v-2)))}
+ let k=t.length-1;$('cut').max=k
+ let j=+$('cut').value,c=cuts[j],prev=cuts[j-1]
+ $('level').textContent='Excess energy '+(c.e-energy(128,64)+9)+' / 9'
+ $('grades').innerHTML=c.entries.map(([a,d])=>'<div style="border-radius:6px;text-align:center;padding:10px 0;font:15px monospace;color:'+(d>0?'#fff;background:#006c64':d===0?'#203b43;background:#ebf1f0':'#714409;background:#faefdc')+'">'+a+'<div style="font:25px Georgia;margin:4px 0">'+(d>0?'+':'')+d+'</div><span style="font-size:11px">'+(d>0?'DOWN':d===0?'FLAT':'UP')+'</span></div>').join('')
+ $('summary').textContent=c.m?'Descending at this cut · '+c.m.split('').join(' or ')+'. The selected route takes '+h[j]+'.':'No downhill exit. The pair is at rest.'
+ $('letters').textContent=h.slice(0,k)+'·'.repeat(9-k)
+ $('stock').textContent=S.toFixed(1);$('at').textContent=j+' / '+k
+ $('title').textContent=j===9?'Closed return':j===5?'A silent service':j?'After '+h[j-1]:'Initial contact'
+ $('stats').innerHTML=[[c.x,'X · target'],[c.w,'W · shadow'],[c.r,'Q(W)']].map(([n,a])=>'<div><b>'+n+'</b>'+a+'</div>').join('')
+ $('hit').textContent=j===5?'X stays at 228. W changes from '+prev.w+' to '+c.w+'. Its quadratic mark switches to one.':j===9?'The fixed comparison with 64 reads '+B(64,c.w)+', certifying '+(g?'negative':'positive')+' on this route family.':'The two operands compare to '+B(c.x,c.w)+'. '+(j===6?'The tie reads B(E,W) = '+B(100,c.w)+'.':'Their shared turn preserves that comparison.')
+ $('output').textContent='Grants  '+(c.m.split('').join('  ')||'∅')+'    •    p = '+c.p.toString(2).padStart(4,'0')
+ $('note').textContent='Tie letters choose only between simultaneous grants. The replay discovers each next menu from the five energy differences below.'
+ $('status').textContent='t = '+t[j].toFixed(4)+'    /    '+(j===k?(k===9?'No enabled transition.':'A grant remains. The receiver cannot finish filling.'):'Next act '+h[j]+' at t = '+t[j+1].toFixed(4))
+ $('head').textContent=k===9?'All nine must occur':k===8&&S===10?'Eight, then an asymptote':k+' of nine commitments'
+ $('why').textContent=!on?'Disconnecting the drive leaves the same initial operands and permissions, with no progress.':k===9?'The source remains above the opposing pressure at every unfinished full cut. A wait past capacity is inconsistent with the flow law.':S-k===2?'After '+k+' commitments, the receiver tends to one but never reaches it in finite time.':'The final receiver level tends to '+((S-k)/2).toFixed(2)+'. That is below the discharge level.'
+ $('check').textContent=k===9?'Guaranteed sign '+(g?'−':'+')+' on all eight tie paths. The exact word is still contingent.':'The configured sign is a target. No completed sign has been observed.'
+ $('time').textContent='t'+k+' = '+t[k].toFixed(4)
+ $('off').textContent=on?'Disconnect':'Reconnect';$('off').className=on?'':'active'
+ let a='',X=i=>88+65*i
+ for(let i=0;i<10;i++){
+  let x=X(i),z=cuts[i],clr=i===5?'#ffc06a':i===j?'white':'#b8ccde'
+  if(i===j)a+='<rect x="'+(x-27)+'" y="5" width="54" height="319" rx="9" fill="#29425a" stroke="#6c95a5"/>'
+  if(i>k){a+=tx(x,173,'┆','#708394',22);continue}
+  a+=tx(x,31,i?h[i-1]:'0',clr,21)
+  for(let row=0;row<2;row++){
+   let y=52+row*139,value=row?z.w:z.x
+   if(i===0)a+=tx(29,y+49,row?'W':'X','#dbebeb',22)
+   for(let bit=0;bit<8;bit++)a+='<rect x="'+(x-15)+'" y="'+(y+bit*11)+'" width="30" height="8" rx="2" fill="'+(value>>(7-bit)&1?(row?'#4fdfc3':'#83b6ff'):'#233a51')+'"/>'
+   a+=tx(x,y+111,value,clr,17)
+  }
+ }
+ $('tracks').innerHTML=svg(715,331,a)
+ let T=k===9?t[k]*1.055:t[k]+2.75,p=x=>42+628*x/T,y=v=>200-v*162
+ a=''
+ for(let i=0;i<=4;i++){a+=line(42,y(i/4),670,y(i/4),i===4?'#bc6249':'#deeaef')+tx(18,y(i/4)+4,(i/4).toFixed(2),'#264354',12)+tx(p(T*i/4),222,(T*i/4).toFixed(2),'#264354',13)}
+ for(let i=0;i<=k;i++){
+  let points=[],end=t[i+1]||T
+  for(let s=0;s<=80;s++){
+   let u=(end-t[i])*s/80,x=t[i]+u,v=i<9&&on?(S-i)/2*(1-Math.exp(-2*u)):0
+   points.push(p(x)+','+y(v))
+  }
+  a+='<polyline points="'+points.join(' ')+'" stroke="#007f73" fill="none" stroke-width="2.8"/>'
+  if(i<k)a+=line(p(end),38,p(end),200,'#4b7495',1.8)+tx(p(end),26,h[i],h[i]==='E'?'#b66013':'#315687',14)
+ }
+ a+=line(p(t[j]),33,p(t[j]),203,'#eea123',4)
+ $('plot').innerHTML=svg(700,235,a)
+}
+function reset(stock){on=true;$('load').value=stock;render();$('cut').value=9;render()}
+$('neg').onclick=()=>{g=1;update()};$('pos').onclick=()=>{g=0;update()}
+$('eq').onclick=()=>reset(10);$('over').onclick=()=>reset(11)
+$('off').onclick=()=>{on=!on;render()}
+$('path').onchange=$('load').oninput=$('cut').oninput=render
+$('jump').onclick=()=>{if(+$('cut').max<5)reset(11);$('cut').value=5;render()}
+$('finish').onclick=()=>{$('cut').value=9;render()}
+update()
+</script></html>
