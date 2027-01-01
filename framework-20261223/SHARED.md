@@ -326,6 +326,15 @@ Full text: `new/twins/README.md`; replay `new/twins/replay.sh`. Audited by a sep
 - **"In the whole there is no bend" rests on each order being an act of its own.** If each two are compared once, the whole has one sign for each ring; which one is the choice of who goes first, and that is put in (`Twins.the_whole_can_be_a_pick`, `AuditTwins.the_choice_is_free`).
 - **"An experience reads its own past" can be found wrong:** a past has one thing that all the rest went into (`AuditTwins.not_a_past`). If a world need only be lawful, each past is the whole of some world (`Twins.a_past_is_a_world`); if its acts go by depth, size or the level of step 302, no past of two acts or more is (`no_past_goes_by_a_clock`).
 
+## What can a thing be sure of? (Jan 1, Lincoln session; the list of what is supplied in audit 15)
+
+Full text: `new/sure-of/README.md`; replay `new/sure-of/replay.sh` (with `MATHPROJ` for `mathlib/OnceRound.lean`). Audited by a separate agent before it was published; it broke the first headline.
+- *z is sure of an act* if in every world that keeps the laws, whenever z is there, that act has been done by then.
+- **The rule on the order settles what a thing can read.** No rule: just its own past (`Sure.sure_of_its_past`). By a clock: all that is earlier by it, and its own making, and no more (`sure_by_a_clock`). In step, each two once: that all less deep have met; in which order, for its own past only (`SureOnce.once_sure`).
+- **For an even share no weight on readers is needed, if the acts go in step:** every thing but finitely many is sure of a nearly even share, in linked nets (with step 162). One line that no record can break is traded for one that a record can. Price: "only those two", "what they mean only", and a reader that knows the laws, and the start, unless every start item went into it (`AuditSure.sure_without_the_start`, `Start.all_went_in`).
+- **For the bend it does not help.** Who counts all it is sure of alike sees none; its own past still has one (`AuditSure.one_thing_two_readings`). Not every thing has a ring (`not_every_thing_has_a_ring`). So the weight on things stays there.
+- **Each two once, in step: the shares go to even as well** (`Rounds.once_even_out`, `once_shares`, Mathlib; step 162's proof for starts that are not whole). The numbers do not hang on who goes first, and all readers agree on the sign of every ring (`AuditSure.one_bend_for_all`). But "each way once" (step 334) is then supplied again (`no_turn_stays`).
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
