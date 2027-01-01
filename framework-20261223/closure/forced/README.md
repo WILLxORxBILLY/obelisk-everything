@@ -127,6 +127,8 @@ So the metric is the second difference of one number for each place. If no place
 
 **Ten metrics are left, and nature has one kind: three directions alike and one of its own kind.** The register has makers before what they make. Ask that small news stays small from makers to made. Long waves can do that only if one direction stands against all others. [Mine, not worked out] **Is time forced?** That is the question to force now.
 
+**Run 88 (`../time/README.md`): yes.** If news stays small from makers to made, one direction stands against all others. In the core news does stay small, because each act can be taken back. And "near" goes down to "finite reach, seen from afar".
+
 ## 9. How it was checked
 
 - `Forced.lean`: 7 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
