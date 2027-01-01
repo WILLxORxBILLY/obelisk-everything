@@ -1,0 +1,252 @@
+# Common indexed proof ledger: literal comparator lane
+
+Agent-written, Jan 1, 2027, on branch `claude/obelisk-algorithm-walkthrough`. This is new work. It does not change any historical transcript or collected file.
+
+## Which assignment this is
+
+The joint handoff is `new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md`, pinned at commit `20f037ea12ac5a8a34aeb5f2e763295319472c98`. Its section "claude/obelisk-algorithm-walkthrough" (lines 130 to 134) names the source checkpoint `094ce32271b3b72f8762fce59539de6e347f9ffe` and gives this assignment:
+
+> Integrate actual Dec21 5:47 centre work and 33 verified judgments with latest OBL Report 19, Blueprint 20 and phase-cover compiler obligations. Verify record distinctions/reuse/canonical refusal and actual chronological constraints; create a common indexed proof ledger and minimal literal comparator or inability result, without revising historic transcripts.
+
+The branch head when the handoff was written was 094ce322. The later commit a0887be1 (the 1:00 AM checks) is included here.
+
+## Sources read, with pins
+
+| Key | What | Pin |
+|---|---|---|
+| H | The joint handoff | `20f037ea:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+| CC | Coherent contact cover | `32e210f9:new/joint-acquisition-frontier/COHERENT-CONTACT-COVER-20261231.md` |
+| MC | Mixed contact concurrency | `32e210f9:new/joint-acquisition-frontier/MIXED-CONTACT-CONCURRENCY-20261231.md` |
+| R19 | OBL Report 19 and its `Seam.obl` | `4c81047f:new/fork-beal/after/joint/REPORT.md`, `.../README.md`, `.../Seam.obl` |
+| B20 | Blueprint 20 | `5bcfdd53:new/blueprint-lease/REPORT-20.md`, `.../delivery/README.md` |
+| SL | Shared ledger of the three hard problems (source, continuations, bill) | `ff000d23:framework-20261223/SHARED.md` |
+| TR | Joint theorem register | `20f037ea:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md` |
+| O | Origin reports 57 and 58, and the native `next/Actual8.obl` | `2b239121:new/relational-origin/REPORT-57.md`, `.../REPORT-58.md`, `.../next/Actual8.obl` |
+| B16 | Blueprint 16 (PairFold, cube chart, declared charge) | `5bcfdd53:new/blueprint-aperture/REPORT-16.md` |
+| D21 | Dec 21 transcripts (master recovery zip) | `Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md` (5:47 AM), `!02-current/Midnight-foundation-excerpts-sprint30.md` (1:00 AM), `!06-sprint30b/Fork-0118-to-0124-contact-permission.md` (Junction) |
+
+Short commit names in this file stand for the full ones above. The peer `.js` and `.py` replays were read, not run. Every check in this folder is my own code.
+
+## Status words
+
+- **derived**: proved from the stated premises, and checked here (exact finite computation, a native `.obl` replay, or Lean).
+- **supplied**: a premise or an input that is taken as given. Examples: a reference, an issuer, a retained record, a scheduler.
+- **countermodel**: an explicit model that refutes an implication.
+- **open**: not settled.
+- **not rechecked**: stated in a source; I did not check it. This gives it neither more nor less weight.
+
+## A. Inputs from Dec 21 (integration items of the assignment)
+
+| ID | Claim | Source | Status | Check here |
+|---|---|---|---|---|
+| A1 | Maximum entropy at the centre holds exactly when the weighted rim directions cancel. A question about a rim population can be recovered from the centre exactly when it lies in the row span of the retained record. A full-rank bank of n rim expressions hides an (n−3)-dimensional space. | D21 5:47 AM, sections I and II | derived | `checks/fork_checks.py` (rank 3, row-span test) |
+| A2 | Force, covers, perp and derive agree with "zero unresolved conditional entropy on every fair opposite-answer pair". The law is a fair choice between the two tested cases, not a measure over histories. | D21 5:47 AM, section III | derived (for the fixtures here) | J5 below uses exactly this two-point law |
+| A3 | Force has four outcomes: infeasible, forced 0, forced 1, free. Free is not maximum entropy. | D21 5:47 AM, section IV | derived | every force judgment in `native/` |
+| A4 | The 33 judgments of the nine complete `.obl` programs written in the Dec 21 transcripts all hold. | transcripts, see `checks/transcript_obl.py` | derived | `checks/transcript_obl.log` |
+| A5 | Junction: a record that keeps only `seesB` cannot reuse `compose(bc)`, and the one that keeps `seesB` and `seesC` can. This is the canonical refusal of reuse. | D21, `Fork-0118-to-0124-contact-permission.md` line 132 | derived | `checks/transcript_obl.log` (5 of 5 hold, both polarities) |
+| A6 | The 1:00 AM fermionic form: $E_{ij}=\gamma_i\gamma_j$, $E^2=-I$, $E_{ij}E_{jk}=E_{ik}$, and conjugation by $(I+E_{ij})/\sqrt2$ exchanges endpoints up to sign. All 36 contact actions hold. The session called the signed extension a hypothesis. | D21 1:00 AM | derived | `checks/fork_checks.py` |
+| A7 | The F09 return defect $D=PT^2P-(PTP)^2$. | D21, and CC section 5 | derived | J9 below |
+
+## B. The coherent contact cover (CC)
+
+| ID | Claim | Status | Check here |
+|---|---|---|---|
+| B1 | For parent-preserving unit lifts $u_e=(g_i+g_j)/\sqrt2$ in the all-anticommuting chart, disjoint lifts anticommute and their conjugations commute. | derived | `cover_replay.py` section E |
+| B2 | Shortest equal-length phase collision: 2 calls with a disjoint pair, 3 with at least two edges and no disjoint pair, none with at most one edge. | derived (all 64 four-mark graphs, words up to length 4, plus the trivial kernel) | `cover_replay.py` section B |
+| B3 | The kernel of literal → signed action is exactly $\{\pm1\}$ with at least two edges, and trivial otherwise. \|L\| = 2\|G\|, with \|G\| = ∏ nᵢ! 2^(bᵢ(nᵢ−1)). | derived | all 64 four-mark graphs: 8,581 literal, 4,297 projective; K6 46,080 / 23,040; path and star on six marks 1,440 / 720 |
+| B4 | No multiplicative section, even with complex phases. | derived (disjoint pair and all 64 sign charts of the three-edge star) | `cover_replay.py` section E |
+| B5 | A supplied two-sector control with common initialization reads the relative sign with no probability law. | derived inside the supplied model; the control is **supplied** | `cover_replay.py` section G |
+| B6 | With only ordinary conjugations as probes, the two phases stay indistinguishable. | derived, and sharpened by J2 and J3 | `native/LevelsK4.obl` |
+
+## C. Mixed contact concurrency (MC)
+
+| ID | Claim | Status | Check here |
+|---|---|---|---|
+| C1 | For any local signs, the kernel is $\{\pm1\}$ exactly when there are two disjoint edges or two incident edges with the same coefficient at the shared mark. | derived | all 15,625 charts: 4,132,273 literal, 2,066,545 projective, kernel in 15,472, trivial in 153, same histogram |
+| C2 | k independent contacts: $2^{k+1}$ literal elements (k ≥ 2), normal form law $(x,z)(y,w)=(x+y,\,z+w+\sum_{i>j}x_iy_j)$, commutator form $J+I$ of rank k or k−1. | derived | `cover_replay.py` section F; Lean row 102 |
+| C3 | Minimal module dimension $2^{\lfloor k/2\rfloor}$, with the displayed X/Y/Z realization. | derived for the realization and the trace test (k ≤ 7); the lower-bound argument is read, not formalized | `cover_replay.py` section F |
+
+## D. The handoff discriminator (H)
+
+| ID | Claim | Status | Check here |
+|---|---|---|---|
+| D1 | $UV=\lambda VU$ exactly when the cross matrix M is constant: +1 for all zero, −1 for all one. This holds for all 16 endpoint signs, and the 14 mixed patterns do not commute. | derived | Lean row 99; `cover_replay.py` section A |
+| D2 | "Full conjugation effects commute iff M is constant" needs the nondegenerate ambient. In the four-generator algebra alone, 6 of the 16 patterns give a degenerate form. For 2 mixed patterns the commutator is then central but not a scalar. | derived (this sharpens H's own caveat) | `cover_replay.py` section A |
+
+## E. OBL Report 19 (R19)
+
+| ID | Claim | Status | Check here |
+|---|---|---|---|
+| E1 | Theorem 19.1: a reusable record must refine the response-history partition P. The minimum extra width is ⌈log₂ max #P-cells per old name⌉. | derived on the cover (J6) | `native_comparator.py` section 5 |
+| E2 | Theorem 19.3: the quotients of one cycle that update under the next step are the residues modulo divisors. A nonconstant balanced one exists iff the signed sums vanish modulo some prime divisor. | derived for cycle lengths 1 to 9 and every sign vector | `peer_checks.py` |
+| E3 | Section 11: drop the silent slots, reverse the effective actors, and the start returns. The slot positions do not return. | derived in general | Lean row 103 |
+| E4 | Section 11.1 table for the 720 shortest words: slot placements C(5,k), extra bits 0 3 4 4 3 0, issued words remaining 720 240 60 20 5 1, return turns 0 1 2 1 2 1. | derived from the stated K6-star structure and a silent-actor model | `peer_checks.py` |
+| E5 | Section 5: pairwise sufficiency fails in general (parity of three bits). | derived | `peer_checks.py` |
+| E6 | On the 512-phase tape, rechecked from the pinned inputs (`common/inputs.json` at 4c81047f):
+- the five actors take X to (DX, FX);
+- residue sums −20 and +20;
+- all 17 records balanced, and exactly the twelve maximal menus;
+- no family of one to three records (833) determines the bit, and exactly 12 of four do, with 22 union labels;
+- the tag kernel {0, 3, 48, 51}; record 9's occupancies 14/25/25 and 126/198/188, multiplicity 2, and its supplement r on all 31 pairs with the stated differences; every other record has a four-input collision;
+- reversal changes 384 / 430 / 480 traces with the endpoint and bill fixed;
+- erasure accepts 28 phases, all positive, with 228/256 in the failed cell and area 114/121;
+- the crossing root w = 4/147 is unique on [0, w]. | derived | `r19_tape.py` |
+| E7 | Section 6: the sealed supplement costs exactly two products on the eight wires (no affine function and no one-product form ab + c separates the 31 pairs). Section 9:
+- circuit 9 (pinned `paid/circuits.json`) encodes record 9, and labels 1 and 2 swap under D with tag law t′ = (t3, t2, t1+t3, t0);
+- both displayed one-bit codes are injective with tag and label and update exactly by their laws, with two products per load and per step;
+- the sealed r fails every binary hint at the stated witnesses;
+- tag 6's cycle 12, 60, 63, 15 rules out an autonomous one-bit code. | derived | `r19_tape.py` |
+| E8 | Section 9's lower bounds, rechecked exactly by a method different from the report's certificate:
+- **No code for [L=0].** Fibre by fibre along the tag cycles, there are 0 one-bit codes with a constant hint or with [L=0], and 2²⁹ each with [L=1] and [L=2].
+- **Two products per update.** The update flips on the 28 covered points, and nonzero degree-≤2 polynomials on five bits have weight at least 8. So any update with at most two products is a toggle q + z(t, h). The feasible toggles over all 2²⁹ codes form an affine space (by elimination), and none of the 9,984 one-product functions lies in it.
+- **One product to load.** No valid code is affine in the 14 loader wires.
+- **A cheap load costs more per step.** For all 8,192 first factors of a one-product load, no valid code has a toggle among the 28,304 two-product classes.
+- **Conclusion.** The joint price is at least min(1 + 3k, 2 + 2k) = 2 + 2k, and the construction attains it. The one-product scratch loader admits an update under either hint. | derived | `r19_tape.py` |
+| E9 | Section 7.3 and the common audit, sections 2 and 3:
+- hit masks 15, 18, 33, 11, 8, with trace kernel {0, 51}, and no record is a function of the trace;
+- exactly six orthonormal odd coefficient sets (720 words), all with the printed transport and moved parity mask 63;
+- parity counts 120/120 and 136/136, failing beside all 17 records, with record 16 at U = 377186465/377213922 and its 83/84 cell;
+- reissue masks 15 and 12, and zero moves only at 0 and 51;
+- the printed table, and the unique maximum U = 258178687/293395200;
+- only parity-type balanced level sets;
+- the six-turn repair (even parity on clean starts, differing on 512 of 1,024, count k + (k mod 2), U = 6042931/6799104) and the seven-turn full extension with 719.
+
+Section 10's bill, counted in the pinned `Seam.obl`:
+- 1,062,346 bytes, 30,730 turns and 273 changes (139,776 scalar products);
+- 18,975 profile XORs, 1,810 read XORs and 69 inside judgments;
+- 88 comparisons, and 69 force and 53 coverage judgments;
+- its table is the ten-column form with the six residents. | derived | `r19_tape.py` |
+| E10 | Six fixed turns are necessary for the clean parity repair. This is checked exhaustively: of the 9,999,360 ordered bases of the displacement space, exactly 720 five-turn words give the clean transport, which also confirms the six sets without Blueprint's equality case. All 720 have parity mask 63 and none is even. | derived | `enum5.c`, `enum5_check.py` |
+| E11 | That seven turns are necessary for the full extension (the m + 2 case), and the three-product cost of the repaired count. | not rechecked (written proofs; an exhaustive six-turn search over 1,023⁶ words is out of reach) | open for this lane |
+
+## F. Blueprint 20 (B20)
+
+| ID | Claim | Status | Check here |
+|---|---|---|---|
+| F1 | A lease needs exactly KM+1 predictive states. | derived (M ≤ 4, K ≤ 4) | `peer_checks.py` |
+| F2 | The sticky monitor has $2^r+1$ residual states. | derived (r ≤ 5) | `peer_checks.py` |
+| F3 | $F_A=I+UAU^t$ is orthogonal, and the triangular schedule reads $A_{ij}$. | derived (all 72 matrices at ranks six and eight) | `peer_checks.py` |
+| F4 | A moved monitor or an equal-valued copy cannot be detected from the numbers. Attachment is a supplied condition. | derived in its own model; here J8 gives the same failure for a substituted contact | `native/Worlds.obl` |
+| F5 | **The bill reconciles exactly from its own stated prices.** The setup is 144 / 1,126 and 176 / 1,440 per session, with 8 and 6 sessions and 1,575 + 186 requests:
+- the frontier's turn column: 2,208 / 53,922 / 75,798 / 143,187 / 149,487 / 168,039;
+- the first table's turns, and its native assignments up to the same 28 in every row (2 per session, my reading);
+- root visits 96 and 11,034;
+- the formulas 6k, 2r + 6k and 2r + 6r + 6k + 1;
+- section 7's allowances (50,913 calls), 34 writes, 784 bank turns, and the orbit costs 269,824 / 538,594 / 5,396,480. | derived (as reconciliation; the per-request and setup prices are stated inputs) | `b20_checks.py` |
+| F6 | **The entropy appendix**, from the pinned phases (the same 512 inputs as Report 19):
+- 1,057 / 77 / 3 / 3 / 1 balanced tag subsets for one to five tests, with minimum private alternatives 16 / 16 / 48 / 48 / 64;
+- the unique two-test partition, with masses 122 / 120 / 134 / 136 and lag-2 excesses 26 / −4 / −18 / −4;
+- the release code and its decoder (a permutation of all 64 states);
+- no one-gate release survives both tests;
+- readers 15 and 60 are each fair but not jointly;
+- the refusal area 114/121. | derived | `b20_checks.py` |
+| F7 | The per-request and setup prices themselves (the native emission counts), and the historical Dwire and Blueprint 19 totals. | not rechecked (measured on emitted programs) | open |
+
+## G. New results of this lane (J)
+
+| ID | Result | Status | Evidence |
+|---|---|---|---|
+| J1 | **Native comparison sees only the parity of the cross matrix.** For every comparison structure, $\beta(x+y,z+w)$ is the XOR of the four parent comparisons. So native silence (0) covers the commuting pattern, the anticommuting pattern and 6 mixed ones. Odd parity forces a mixed pattern. | derived | Lean row 100; `native/Discriminator.obl`, 14 of 14 judgments |
+| J2 | **The four parent comparisons are necessary and sufficient to certify the class.** No three of them are enough. "UV is a scalar multiple of VU" costs exactly 2 `change` operations on them. This answers H's demand that a fixture "prove the native fixture has the stated relation". It needs parent receipts, not only contact actors. | derived | `native/Discriminator.obl` |
+| J3 | **The native state is the grade permutation only.** In the all-anticommuting chart, the F18 turn by a parent pair is a transposition. Disjoint pairs are natively silent although their lifts anticommute. On $K_4$ the native endpoint has 24 classes; the signed actions number 192 and the literal elements 384. | derived | Lean row 101; `native/LevelsK4.obl` |
+| J4 | **The literal sign is a function of the issue record, not of the state.** For two disjoint contacts the phase is $\sum_{s<t}(1\oplus c_s)c_t$. A native `other`/`change` register computes it on every word. Its exact price is ⌊L/2⌋ products (checked for L = 2 to 5, both bounds). The endpoint never determines it, but it does determine whether reversal flips it ($n_an_b$ odd). | derived | Lean row 102; `native/Comparator2.obl` to `Comparator5.obl`, 75 of 75 judgments |
+| J5 | **In 5:47 AM terms.** On the pair (ab, ba), the endpoint leaves one bit unresolved under A2's fair two-point law. The issue record leaves none. Capacity is one bit. One bit of entropy appears only under that stated two-point law; no measure over histories is derived or used. | derived | `native/Comparator2.obl` (force free on the shared endpoint) |
+| J6 | **Compiler obligation of the phase cover (theorem 19.1 on the cover).** Take the native endpoint as the old name. The minimum extra width is 0 for native-only continuations, $\sum b_i(n_i-1)$ with ordinary signed readout, and $1+\sum b_i(n_i-1)$ with an anchored phase reply (at least two edges). Values: two disjoint edges 0/0/1; path, star and C₄ 0/0/1; triangle 0/2/3; $K_4$ 0/3/4. | derived | `native_comparator.py` section 5 |
+| J7 | **An anchored reply without signed readout depends on the reference.** With 64 random references per graph it separates every literal element. A reference invariant under a grade-trivial involution leaves only 192 of the 384 on $K_4$. | derived and countermodel | `native_comparator.py` section 5 |
+| J8 | **Source identity must be in the record.** A substituted contact a* with the same F18 profile as a (opposite parent sign) is invisible to the endpoint and to a profile record. It is visible to a source record. The words a·b and a*·b have opposite signed actions. The no-action world has the same endpoint as five two-contact words, and the same literal element as aa, a*a* and bb. Only the bill shows that acts occurred. | derived | `native/Worlds.obl`, 10 of 10 judgments |
+| J9 | Two-sector routing and the F09 defect: the same word leaves sector 0, and $V=-U$ leaves sector 1. $D=P$. | derived inside the supplied two-sector model | `cover_replay.py` section G |
+| J10 | **Compiler error and game loss, with paid resources.** Over words of length 2 to 6 on two disjoint contacts, the best compiler that keeps only the native endpoint misanswers the literal phase on 1, 2, 6, 12 and 28 words, so an adversary always wins. The issue record removes every error at ⌊L/2⌋ products. Under the anchored comparator, keeping the endpoint misanswers half the literal elements (4 of 8; 192 of 384 on $K_4$), and adding signed readout still misanswers half. Adding the phase bit, the paid register of J6, misanswers none. So on these graphs the comparator's whole content beyond the signed class is that one bit. | derived | `native_comparator.py` section 6 |
+
+## H. The lane's answer on primitive closure
+
+**Inability (derived).** Under the admitted native operations (`turn`, `compare`, `other`, `change`, `force`, `covers`, `derive`, `build`), the state after a word of contacts carries the grade permutation and nothing more (J3). The literal relative sign is not a function of that state (J4: `refute covers(endpoint, lit)` on every fixture). Native continuations act on states. So no continuation from the state can realize the anchored comparator. Report 19's test then gives zero obligation: a compiler that serves only native continuations may forget the sign (J6). This proves, for this semantics, MC's own sentence: "If the native grammar only realizes ordinary disjoint channel composition, the double cover is not physically observable in that model."
+
+**Minimal literal comparator (derived, conditional).** Suppose a record of issued contacts is retained, with the source identity of each contact (J8). Then the sign is native-computable: the `other`/`change` register of J4 costs ⌊L/2⌋ products for two contacts. An online register of $1+\sum b_i(n_i-1)$ bits beyond the native state is necessary and enough (J6). This is arithmetic on a record. It replays what was issued. It does not observe a present sign, and it does not authenticate an occurrence. B20 says the same of its bank: "Even a correct numerical continuation cannot create the event it would be asked to attest."
+
+**Countermodel to closure.** Take two histories with the same native state and opposite literal sign (ab and ba, or a·b and a*·b). They give identical values to every native judgment that reads the state. A supplied anchored two-sector reference (B5) separates them. So the existing primitives do not force a jointly observable relative sign. The smallest additional premises found in this lane are:
+1. parent receipts, meaning the four parent comparisons (J2);
+2. a retained, source-identified issue record (J4, J8), or else a supplied anchored reference with two-sector control (B5);
+3. for the reference, the reference set matters (J7).
+
+Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
+
+**Open for this lane.**
+- E11 and F7: the m + 2 half of Report 19's parity repair, and Blueprint 20's measured emission prices.
+- A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
+
+## K. The native acceptance battery (second pass, Jan 1, 2027)
+
+The handoff asks whether the actual fixtures embed the independent four-mark contact model ("embed or prove no embedding"). The check is `battery.py` (21 checks, log `battery.log`), with Lean rows 104 and 105 and the native program `native/Square8.obl`. Sources, read as data: Origin REPORT-57 and REPORT-58 and `next/Actual8.obl` at `2b239121`; Blueprint 16 at `5bcfdd53`; Report 19 at `4c81047f`.
+
+| ID | Result | Status | Evidence |
+|---|---|---|---|
+| K1 | **Receipt parity.** The signed structure of a real charge algebra is a quadratic refinement $q$ of the comparison ($g_p^2=(-1)^{q(p)}$). On every actual hit $x\to x+v$, $q(x+v)=q(x)\oplus\lnot q(v)$. The two versions of a hit have equal squares exactly when the actor is odd. This holds for every comparison structure. | derived | Lean row 104 |
+| K2 | **The rank-eight chart is the cube.** Report 57's $J_8$, the e-block of the native table in `Actual8.obl`, and Blueprint 16's chart ($\beta_{ij}=1$ when $i\oplus j\in\{1,2,4\}$) are one form. It is nondegenerate, so the centre of its charge algebra is scalar. | derived | `battery.py` |
+| K3 | **The square.** From the hit (7, 39), residents 64, 32, 64, 32 return through 103 and 71, and 32 and 64 are mutually silent. This holds natively and in Lean. | derived | `native/Square8.obl` (12 of 12 judgments); Lean row 105 |
+| K4 | **No independent pair inside the square.** Any two of the square's four receipts span only three dimensions. Four independent grades appear only with the held pair R = (3, 35) and a receipt of actor 64: (39, 103) or (71, 7). Their cross matrices are 0101 and 1010, both mixed. So their literal lifts do not commute: the commutator is neither scalar nor central. Yet the native comparison of the two actors is 0. The actual fixture is neither the cover's coordinate-disjoint witness (all one) nor genuinely silent (all zero). | derived | `battery.py`; Lean row 105 |
+| K5 | **Signed structure on the square.** Only two of the 256 refinements give every resident one square, in E and in U: all even, and all odd. The second is Blueprint 16's declared charge. With residents even, the hit (7, 39) joins an even and an odd version, and its real lift $(g_7+g_{39})/\sqrt2$ is nilpotent. With residents odd, both versions are odd, and the lift is a unitary square root of −1. 16 refinements make all six actual versions involutions, but each tells residents apart by their square. So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure. Both uniform structures have Arf invariant 0, so the chart's symmetries do not prefer either. Native judgments never read q, so the signed structure is a supplied reference. | countermodel | Lean rows 104, 105; exact algebra in `battery.py` |
+| K6 | Under Blueprint 16's declared charge, a single actual contact generates a group of order 4 that contains −1. So B3's "trivial kernel with at most one edge" does not hold for actual receipts there. | derived | `battery.py` |
+| K7 | **Embedding, as profiles.** The independent four-mark witness embeds in the chart as profiles: 2,048 ordered choices of parents $p_1,p_1+32,p_3,p_3+64$ with all six comparisons 1 and full rank. None uses only the actual retained versions. | derived | `battery.py` |
+| K8 | **PairFold** (Blueprint 15/16). Actor 3 on tap 1 and actor 12 on tap 4 leave the receipts (1, 2) and (4, 8). The cross matrix is 1001, mixed, and the native actor comparison is 0. Under the declared charge the parents are odd. With residents even they are involutions and the lifts are unit involutions, but the lifts do not commute. | derived | `battery.py`; Lean row 105 |
+| K9 | **Rank six.** The same hit 7 → 39, together with R, spans only three dimensions. No independent four-mark witness exists there. | derived | `battery.py` |
+| K10 | **The 512-phase transport.** The five actors 140, 538, 553, 708 and 884 are mutually silent in Report 19's ten-column form. The fixture exposes actors but no parent receipts. For every pair of actors, parent factorizations of all three classes exist. So the fixture does not determine whether its literal lifts commute (J2). | derived (existence, by exact comparisons on a sample of parents) | `battery.py` |
+
+**What K adds to section H.** The actual fixtures do not supply the cover's premise.
+- No actual pair of receipts has the all-one cross matrix.
+- Under any resident-uniform signed structure, actual receipts are not involutive parents of real unit lifts.
+- Where parents are missing (the 512-phase transport), the class is left undetermined.
+
+So the double-cover bit on the actual fixtures needs supplied premises: a signed structure that tells residents apart, or a complex phase, plus parent receipts. The cover's algebra itself is not in doubt; section B replays it exactly.
+
+## L. The handoff's battery checklist
+
+The handoff asks every candidate to carry the items below. Each row says where this lane carries it.
+
+| Item in the handoff | Where it is carried | Outcome |
+|---|---|---|
+| source receipts | `native/Worlds.obl` (source record); `battery.py` (actual receipts of the square and PairFold) | a source record is needed: a profile record cannot see a substituted source (J8) |
+| legal initialization | every fixture starts from the chart's basis profiles or Report 58's retained versions | as supplied by the fixtures |
+| comparison readout | `compare` in every fixture; four parent comparisons in `Discriminator.obl` and `Square8.obl` | native comparison of actors sees only parity (J1); parent comparisons decide the class (J2) |
+| actual act | `turn` in every fixture; the square's five hits in `Square8.obl` | grade permutation only (J3) |
+| hidden return | the reversed words in `Comparator2.obl`–`Comparator5.obl` restore every start; Lean row 103 | the value returns, the slots do not (E3) |
+| negative control with an indistinguishable substituted source | a* in `Worlds.obl` | invisible to the endpoint and to a profile record (J8) |
+| no-action world | the empty word in `Worlds.obl` | same endpoint as five two-contact words; only the bill shows acts (J8) |
+| genuine silent cross matrix | pattern 0000 in `Discriminator.obl` | commuting lifts; native bit 0 |
+| mixed cross matrix | the 14 mixed patterns in `Discriminator.obl`; the actual receipts in `battery.py` | noncommuting lifts, often with native bit 0 (J1, K4, K8) |
+| opposite signed action words | a·b and a*·b in `Worlds.obl`; signed levels in `LevelsK4.obl` | natively identical; distinct signed actions |
+| actual rank-eight 7→39→103→71→7 selection | `battery.py`, `Square8.obl`, Lean row 105 | no independent receipt pair inside it; mixed with R (K3, K4) |
+| actual rank-six/eight PairFold | `battery.py` | mixed cross matrix 1001 (K8) |
+| actual 512-phase geometry | `battery.py` (transport actors), `r19_tape.py` | class undetermined without receipts (K10); the report's figures reproduce (E6 to E10) |
+| independent four-mark contact model, embed or prove no embedding | `battery.py` | embeds as profiles, but not through any actual receipts (K7) |
+
+## I. Entry for the shared ledger (SL: source, continuations, bill)
+
+| Line of work | Source | Continuations | Bill | Hypotheses used |
+|---|---|---|---|---|
+| Literal comparator lane (this folder) | An even number of marks with pairwise comparisons (all 1 in the all-anticommuting chart), and contacts as parent pairs | Native: F18 turns issued by a supplied issuer. Optional: a supplied anchored two-sector reference | Products (`change`) for the phase register; retained width in bits (J6); turns | Unit lifts and their signs (CC and MC hypotheses); a signed structure (quadratic refinement), which the actual fixtures do not supply (K5); issuer; record retention; source identity |
+
+## J. Quotes used (each is checked by `ledger_check.py` against the pinned object)
+
+| Q | Exact text | Source |
+|---|---|---|
+| Q1 | Thus UV=λ VU for a scalar λ iff M is constant, with λ=+1 for all zero, -1 for all one. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+| Q2 | An implementation must prove the native fixture has the stated relation, not merely declare independent labels. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+| Q3 | If ordinary conjugations are the only admitted probes, the two phases remain exactly indistinguishable. | `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c:new/joint-acquisition-frontier/COHERENT-CONTACT-COVER-20261231.md` |
+| Q4 | The availability of these unit lifts and actual legal controls remains a hypothesis. | `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c:new/joint-acquisition-frontier/COHERENT-CONTACT-COVER-20261231.md` |
+| Q5 | If the native grammar only realizes ordinary disjoint channel composition, the double cover is not physically observable in that model. | `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c:new/joint-acquisition-frontier/MIXED-CONTACT-CONCURRENCY-20261231.md` |
+| Q6 | A record sufficient today is reusable precisely when it refines immediate demands and the equal-record relation is closed under every required reply and next state. | `4c81047f170bcc0ee74dfa3381156a393cdfd3c2:new/fork-beal/after/joint/REPORT.md` |
+| Q7 | Its endpoint and integer bill never change. | `4c81047f170bcc0ee74dfa3381156a393cdfd3c2:new/fork-beal/after/joint/REPORT.md` |
+| Q8 | Even a correct numerical continuation cannot create the event it would be asked to attest. | `5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc:new/blueprint-lease/REPORT-20.md` |
+| Q9 | This is a literal orthogonality theorem. | `zip:06-sprint30b/Fork-0527-to-0547-reconstruction.md` |
+| Q10 | The probability law in that expression is a fair choice between the two cases being tested. | `zip:06-sprint30b/Fork-0527-to-0547-reconstruction.md` |
+| Q11 | The signed extension and its exchange law remain explicit mathematical hypotheses. | `zip:02-current/Midnight-foundation-excerpts-sprint30.md` |
+| Q12 | When I retain both `seesB` and `seesC`, the distinction survives and `reuse` succeeds. | `zip:06-sprint30b/Fork-0118-to-0124-contact-permission.md` |
+| Q13 | Integrate actual Dec21 5:47 centre work and 33 verified judgments with latest OBL Report 19, Blueprint 20 and phase-cover compiler obligations. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+| Q14 | Verify record distinctions/reuse/canonical refusal and actual chronological constraints; create a common indexed proof ledger and minimal literal comparator or inability result, without revising historic transcripts. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+
+| Q15 | The comparison matrices are $J_6=(36,20,11,4,2,1)$ and $J_8=(22,41,73,134,97,146,148,104)$. | `2b239121e8c720454ac3caf33610ecc093173ab5:new/relational-origin/REPORT-57.md` |
+| Q16 | Take actual retained target versions $x=7,y=39$ from one hit and the pair $R=\{3,35\}$ from another. | `2b239121e8c720454ac3caf33610ecc093173ab5:new/relational-origin/REPORT-58.md` |
+| Q17 | Charge $q$ is parity of occupied vertices plus occupied edges. | `5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc:new/blueprint-aperture/REPORT-16.md` |
+| Q18 | Native acceptance battery: actual rank-eight 7→39→103→71→7 selection, actual rank-six/eight PairFold and actual 512-phase geometry, and independent four-mark contact model (embed or prove no embedding; do not identify them by analogy). | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+
+`zip:` stands for `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!`.

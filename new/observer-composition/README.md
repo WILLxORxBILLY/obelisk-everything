@@ -1,3 +1,7 @@
+# What can the original eight actually recombine?
+
+[45 · The reversible trit mixer and its limits](REPORT-45.md) · [Nine interactive views](aperture/index.html) · [Thirteen plates](aperture/evidence/plates.pdf) · [3D assembly](aperture/cad/README.md) · [Proof and cost atlas](aperture/ATLAS.md) · [Releases](releases/README.md)
+
 # Which signed actions compose?
 
 [44 · Opening, signed lifts and the missing phase comparison](REPORT-44.md) · [Interactive experiment](contact/index.html) · [Seven plates](contact/evidence/plates.pdf) · [Dependency and cost atlas](contact/ATLAS.md) · [Releases](releases/README.md)
