@@ -165,6 +165,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/near/r
 report "closure/near/replay.sh (Ellis run 76: H-near)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/near-rule/replay.sh" 2>&1); rc=$?
 report "closure/near-rule/replay.sh (Ellis run 77: a near rule that meets the law)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/links/replay.sh" 2>&1); rc=$?
+report "closure/links/replay.sh (Ellis run 78: who still acts after a cut)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

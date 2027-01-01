@@ -259,3 +259,10 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **Nearness does not pick the rule.** With a reach of 1, the squared gaps are 110 to 133 times those of the least; 1.4 to 2.2 times with a reach of 4.
 - **The fourth premise,** "a link of lengths is a link of the start", is now named in the session's pages.
 
+**Run 78, the Ellis session** (`closure/links/` at `1ba3d8b06`, merged here; replay passes 9 of 9 here: `G3.obl`, 8 judgments each refused when turned round; page; `kept.log`; `Links.lean` on run 15's file). On the fourth premise.
+- **"A link of lengths is a link of the start" is not derived.** There is a countermodel at every length (`Links.premise_not_enough`).
+- **The needed form is the converse:** each comparing link is short in lengths. For one act that is H-near itself (`near_iff_short`). So H-near has no ground in the speed limit alone, and run 76's ground in that form is withdrawn.
+- **What decides is who still acts after a cut.** If all that ever stood at a place acts, news goes five links for any number of cuts. If only what stands there now acts, one act goes one new link. The second needs the law to see that a thing was turned since, which goes against "only those two" (by hand).
+- **New:** a cut in three is one turn at each end of each link, with no end singled out (`thirds_by_turns`).
+- **Reading [Mine]:** "only what stands there now acts" is free in a bank that writes over its target (the Pusey session's step 290 setting), where the old thing is gone. It is not free where makers stay, as in the growing register. So H-near fits the writing-over form of the law, not the growing register.
+
