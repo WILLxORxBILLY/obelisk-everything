@@ -1,0 +1,18 @@
+model Orders { case 10 }
+read rate0 = [0,0,1,0,1,0,1,0,1,0]
+read rate1 = [0,1,0,1,1,0,1,1,0,1]
+read flip = [0,1,1,0,0,1,1,1,0,0]
+read end = [1,0,1,0,1,0,0,1,0,1]
+read left0 = [0,1,1,0,0,1,0,0,1,1]
+read left1 = [0,0,0,1,1,1,0,0,0,0]
+read left2 = [0,0,0,0,0,0,1,1,1,1]
+prove force([rate0,rate1],0,flip,"free")
+prove force([rate0,rate1],1,flip,"free")
+prove force([rate0,rate1],2,flip,"free")
+prove force([rate0,rate1],3,flip,"free")
+refute covers([rate0,rate1],flip)
+refute derive([rate0,rate1],flip)
+prove covers([left0,left1,left2],flip)
+prove derive([left0,left1,left2],flip)
+refute covers([rate0,rate1,flip],end)
+prove covers([rate0,rate1,flip,end],[left0,left1,left2])

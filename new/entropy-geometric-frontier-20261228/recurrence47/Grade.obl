@@ -1,0 +1,20 @@
+model Grade { port [a,b]
+compare = [[0,1],[1,0]]
+}
+ab = other(a,b)
+o = other(a,a)
+case roles = [o,a,b,ab]
+read u = compare(a,roles)
+read v = compare(b,roles)
+prove perp([u,v])
+refute reuse(roles,[u],[turn(a),turn(b)])
+prove reuse(roles,[u,v],[turn(a),turn(b)])
+prove compile(roles,u,[turn(a),turn(b)],4)
+prove reversible(roles,[u,v],u,[turn(a),turn(b)])
+case seeds = [a,b,ab,b,ab,a]
+read ca = compare(a,seeds)
+read cb = compare(b,seeds)
+read nativeY = [0,1,0,0,0,0]
+refute covers([ca,cb],nativeY)
+refute derive([ca,cb],nativeY)
+prove force([ca,cb],1,nativeY,"free")
