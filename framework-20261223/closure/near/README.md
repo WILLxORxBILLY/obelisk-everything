@@ -62,7 +62,7 @@ By hand the powers 4, 5 and 6 are to be expected: each of the three charges has 
 
 ## 4. The ground for near
 
-**Withdrawn in this form by run 78 (`../links/README.md`).** What follows holds only if what stood at a place before a cut acts no more. If it still acts, five acts cross any distance. And "a link of lengths is a link of the start" is not what is needed: each comparing link must be short in lengths.
+**Withdrawn in this form by run 78 (`../links/README.md`).** **And run 80 (`../core/README.md`) gives H-near another ground: a price that reads only the two can not know a distance.** What follows holds only if what stood at a place before a cut acts no more. If it still acts, five acts cross any distance. And "a link of lengths is a link of the start" is not what is needed: each comparing link must be short in lengths.
 
 `../../related/ELLIS-speed.md` has, for every start of the bare register: one act brings news over one link at most, and news never jumps a gap. [Lean: `by_acts`, `no_jump`] Say that the new lengths are settled by acts too. Then after k acts nothing more than k links away can count.
 

@@ -263,3 +263,13 @@ For problem 3, and for the second of the framework session's two lines (audit, s
 - **It holds against an opponent** who chooses every act: he moves a share by 0.008 times even at the end, against up to 0.97 when things only meet in order.
 - **The price:** the rule is supplied. It reads pasts all the way down (step 306), and it is in step but for a few last acts.
 - **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `76a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `76a_any_two_can_meet`, step 314).
+
+## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
+
+Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; replay `closure/core/replay.sh`. Asked by the framework session.
+- **News adds: forced** in the core (`Core.news_adds`). In numbers just when the two pieces do not meet (`counts_add_iff`), so for weak news.
+- **H-near by acts: refuted where makers stay.** An old thing is the sum of its 3^n new things, so two acts cross it after any number of cuts (`kept_is_a_stretch`, `two_acts_cross`). "Only what stands there now exists after the round" does not hold.
+- **H-near by price: forced, if "only those two" holds for prices too** (named: H3 for prices). What two gaps cost together can not go by their distance (`no_distance`), and what is far counts only by its total (`far_by_total`). The least energy and the fewest acts are out. One harmless number stays open (`like_squares`).
+- **As little as the law allows: not forced** (`two_rules`). Only "nothing comes from nothing" is (`nothing_from_nothing`). The forced step is nearly its opposite: all that is ready goes.
+- **So three demands and a bridge become one demand and one reading:** a cut brings the least price, and H3 for prices. "Acts settle lengths" is not needed any more.
+- **Next:** why a least price at all?
