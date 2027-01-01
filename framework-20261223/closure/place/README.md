@@ -150,7 +150,7 @@ The grids above have no end. Let the grid close after some links in each directi
 
 **How finely can a bend have a place?** With a closed start and a deep past there are pieces enough. But then the lowest layers hold both twins, and they have no bend (run 83). A bend is there only in the layers above them, and the things there are longer. So a bend in one past can not have a place finer than such a thing is long. I call that the **grain**.
 
-A lead, and not a result: by hand the grain grows as the root of the depth. [Mine] If that holds, and if a round is one tick, it is a length that can be worked out and looked for. That is the question to force now.
+**Run 86 (`../grain/README.md`) refutes this lead. There is no grain.** I took the usual length of a thing for the size of its place. But a thing means its two ends, and long ways with near ends are not rare. So a bend can have a place as fine as one link.
 
 ## 8. How it was checked
 

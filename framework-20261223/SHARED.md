@@ -297,4 +297,15 @@ Full text: `closure/place/README.md`; page `closure/place/atlas.html`; plate 16;
 - **In three directions a place gets no pieces from depth.** Each start link that a past uses is used 1.2 times at depth 8, 10, 12 and 14 (in a row 4.8 to 36.8). A region of size b gets about 4 b^2: the square, as an area. This corrects runs 83 and 84.
 - **The same for a start of places** (the cut nets' kind; asked by the framework session): 1.1 uses for each place in three directions, and 12, 45, 171, 525 uses within 2, 4, 8, 16 steps (`sets.lean`). In a row both programs agree.
 - **Run 81's estimate** of about 10^122 pieces for each smallest gap under Einstein's law can be met in a closed start, by a past about 1,000 rounds deep (by hand). In an endless start it can not.
-- **Supplied:** a start with room. **Open:** the even places. **Next:** how finely can a bend have a place? The lowest layers hold both twins and have no bend, and things above them are longer.
+- **Supplied:** a start with room. **Open:** the even places. **Next:** how finely can a bend have a place? (Run 86: as fine as one link.)
+
+## How finely can a bend have a place? (Jan 1, Ellis session, run 86; hard problem 3)
+
+Full text: `closure/grain/README.md`; page `closure/grain/atlas.html`; plate 17; replay `closure/grain/replay.sh`. Billy: "Force the grain".
+- **There is no grain. My lead of run 85 is refuted.** A bend can have a place as fine as one link of the start.
+- **The lowest layers lose all bend** (`Grain.both_cancel`, `left_over`), by a sharp law: a thing of depth k has its twin in a past of depth n with chance 1 - exp(-2^(n-k) / T), T = the number of things of depth k. Drawn 89.5, 13.5, 85.3, 15.4 % against 89.9, 13.7, 85.0, 15.2 %. The layer goes as 2^k = (n - log2 of the points) / 3.5 in three directions.
+- **The things above are long as a rule** (`length_doubles`): 0.59 times the root of the depth. With Planck length and time that is 27 to 32 micrometres. **That is not a prediction and not a smallest size.** It is the usual length, and not the size of a place.
+- **Why not:** a thing means its two ends. At each depth there are things that mean what a start thing means (`small_again`), and no distance has more things than the shortest (`shortest_has_most`). In the layers without twins, things with ends one link apart keep 93 to 103 % of their bend.
+- **Comes out beside it:** edge links and face links get the same number of pieces once the usual length is large (1.77 to 1 at depth 3, 1.22 at depth 4).
+- **Not shown:** the start of places beyond depth 3 (there small meanings get rare, but not too rare by the trend).
+- **Next:** at even places, why do the counts come from lengths?
