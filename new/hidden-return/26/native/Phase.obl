@@ -1,0 +1,18 @@
+model Phase { case [p1,m1,p2,m2,p3,m3,p4,m4] }
+read time = [1,1,2,2,3,3,4,4]
+read flip = [0,1,0,1,0,1,0,1]
+read mag = [2,2,4,4,8,8,16,16]
+read raw = [1,0,1,0,1,0,1,0]
+read clean = [1,1,1,1,1,1,1,1]
+read gain = [12,2,30,12,90,56,306,240]
+refute covers(time,flip)
+prove covers(flip,raw)
+refute covers(clean,raw)
+prove covers(raw,clean)
+refute covers(mag,gain)
+prove covers([mag,raw],gain)
+prove force(gain,12,flip,"free")
+prove force(gain,2,flip,1)
+prove force(gain,1,flip,"infeasible")
+prove covers(time,mag)
+prove covers([gain,time],flip)

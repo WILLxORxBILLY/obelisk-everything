@@ -1,0 +1,18 @@
+model Score { case [aaa,aab,aba,abb,baa,bab,bba,bbb] }
+read count = [0,1,1,2,1,2,2,3]
+read top = [0,1,1,0,1,0,0,0]
+read prefix = [1,1,0,0,0,0,0,0]
+read hit = [0,1,0,0,0,0,0,0]
+read final = [0,1,0,1,0,1,0,1]
+read depth = [2,3,1,1,0,0,0,0]
+prove covers(count,top)
+refute covers(top,hit)
+refute covers(prefix,hit)
+prove covers([prefix,top],hit)
+prove force(top,1,hit,"free")
+prove force(hit,1,final,1)
+prove force(count,4,hit,"infeasible")
+refute covers([count,final],depth)
+prove covers(depth,hit)
+refute covers(hit,depth)
+prove covers(depth,prefix)
