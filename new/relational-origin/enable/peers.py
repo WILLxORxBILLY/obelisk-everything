@@ -4,6 +4,8 @@ import sys, subprocess, os, hashlib, json, tempfile, lzma, math, itertools
 from collections import Counter
 pins={'Joint':'ac508a0083923ed0f3773b57c461c9bbec8ff96ad54d55f0bef6129cc9df9e04',
       'Twin':'b01a63f760a74b3d02383d8b1b029195bb511ef8d21b1804d3774b49aad39070',
+      'Fold':'6422271bcc55b5f463c9714f9e662e6c1a9d70ef51a342953509db160fe01537',
+      'Bound8':'bfd711a4a79a4ee2619a307cbc37a82879f0f973a0a29e92d9f10ae6a7803d46',
       'Seam':'7a987cb5d38e4dcf9622fdd13eb2736133597e5f3716d6dfd0221c89b158e6a8'}
 def taps(xs):
     first={}
@@ -48,6 +50,13 @@ with tempfile.TemporaryDirectory() as tmp:
         assert j['input']['source_sha256']==sha and j['result']['all_satisfied']
         r=j['result']['values']
         if name=='Seam':geometry(r)
+        elif name=='Fold':
+            c=[[sum(r[k][i:i+384])for i in range(0,1536,384)]for k in ('cut2','cut3')]
+            assert c==[[12,12,16,16],[21,18,21,18]] and not any(r['fail20'])
+            print('Six-bin PairFold',c,'on 384 three-step paths per rank pair')
+        elif name=='Bound8':
+            assert len(r['packet'])==102 and not any(r['failed'])
+            print('Bound8 packet',len(r['packet']),'reversed',len(r['reversedb0']))
         else:
             assert r['flag']==r['expected'] and r['historic']==r['historicgoal'] and all(r['undo'])
             print(name,'live',r['flag'],'committed',r['historic'],'undo',r['undo'])

@@ -15,10 +15,17 @@ run_table(){
     diff -u "../evidence/en-$tag.txt" "$tmp/out"
 }
 run_table Local "$L" -DwarningAsError=true -o "$tmp/Local.olean" Local.lean
-if grep -Eq 'sorryAx|declaration uses .*sorry' "$tmp/out"; then exit 1; fi
+run_table Latch "$L" -DwarningAsError=true -o "$tmp/Latch.olean" Latch.lean
+if grep -Eq 'sorryAx|declaration uses .*sorry' ../evidence/en-{Local,Latch}.txt; then exit 1; fi
 run_table closure python3 -u closure.py
 run_table native python3 -u native_cut.py
+run_table axis python3 -u axis.py
+run_table axis-neg python3 ../native.py Axis.obl
+run_table bridge python3 -u bridge.py
+run_table volume python3 ../native.py Bridge.obl
 run_table negate python3 ../native.py Cut.obl Terms.obl
 (cd ../next;run_table squares python3 ../native.py Actual6.obl Actual8.obl)
 run_table peers python3 -u peers.py
-echo 'Reports 62–63 replayed'
+python3 render.py
+if [[ "${1:-}" == --visual ]]; then run_table visual python3 -u visual.py; fi
+echo 'Reports 62–65 replayed'

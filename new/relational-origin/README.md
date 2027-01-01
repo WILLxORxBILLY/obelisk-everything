@@ -1,5 +1,9 @@
 # Can a relationship define an expression?
 
+[**A square before the act**](ENABLE.md) · [Offline experiments](enable.html) · [Proof ledger](ENABLE.md#shared-proof-ledger) · [Replay](ENABLE.md#replay)
+
+[62 · Intrinsic chart](REPORT-62.md) · [63 · Local progress](REPORT-63.md) · [64 · Archived comparison](REPORT-64.md) · [65 · Reversible pulse](REPORT-65.md)
+
 [**Who acts next?**](NEXT-ACT.md) · [Interactive decisions](next.html) · [Replay](NEXT-ACT.md#replay)
 
 [58 · Nine or ten acts](REPORT-58.md) · [59 · Local handoff](REPORT-59.md) · [60 · Progress](REPORT-60.md) · [61 · Permission and reuse](REPORT-61.md)

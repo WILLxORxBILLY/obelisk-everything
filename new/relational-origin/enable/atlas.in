@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A square before the act · Obelisk 62–65</title>
+<style>@@STYLE@@
+header{padding-top:42px} header p{font-size:18px}button:focus-visible,select:focus-visible{outline:3px solid #d38922}section{box-shadow:0 2px 5px #1231}.plate{border:1px solid #e1e9e4}
+button[aria-pressed=true]{background:#163a42;color:white}aside{font-size:16px} .warning{color:#9b371d} nav{margin-top:24px}
+</style>
+<header><div class="over">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 62 – 65</div>
+<h1>A square before the act</h1>
+<p>The four marks can already be computed while a handoff waits. Follow what changes, what survives a return and what a second resident can reveal.</p>
+<nav><a href="#start">01 &nbsp; Handoff</a><a href="#star">02 &nbsp; Parents</a><a href="#charge">03 &nbsp; Two volumes</a><a href="#phase">04 &nbsp; 512 starts</a><a href="#latch">05 &nbsp; Pulse</a><a href="#map">06 &nbsp; Assumptions</a></nav>
+<p class="muted">Offline experiment. Controls explore mathematical histories. Playback supplies no signal to a gate. Numbers name profiles in the audit chart. Wide plates scroll on small screens.</p></header>
+<main><section id="start"><div class="over">01 / Progress &nbsp; · &nbsp; actual rank-eight values</div><h2>Did this resident act?</h2>
+<p>Hold both target versions and the secondary pair 3, 35. The next resident qualifies by comparison alone. Try substituting one with the same value, or letting the whole square return.</p>
+<div class="row"><label>Starting cut <select id="edge"></select></label><label>Window <select id="event"><option>Pending</option><option selected>Genuine</option><option>Substitution</option><option>Four forward acts</option><option>Act and rollback</option></select></label><button id="step">Next cut →</button><button id="play" class="primary">Play cuts</button></div>
+<div class="plate" id="route"></div><div class="results" id="st" aria-live="polite"></div><aside id="why"></aside>
+</section>
+<section id="star"><div class="over">02 / The ten positive profiles</div><h2>Which parents carry the sign?</h2>
+<p>Each edge represents one value. Two edges hit if they share exactly one end. Every triangle is a positive production. The highlighted edges are the proposed parents. The top vertex is the common end of the four distinguished edges.</p>
+<div class="row"><label>Parents for 32 <select id="A"></select></label><label>Parents for 64 <select id="V"></select></label><button id="one">All one</button><button id="mix">Mixed</button><button id="quiet">Silent</button></div>
+<div class="plate" id="graph"></div><aside id="classify" aria-live="polite"></aside>
+</section>
+<section id="charge"><div class="over">03 / Mounted archive &nbsp; · &nbsp; rank-eight comparison</div><h2>Which sign did we compute?</h2>
+<p>The square fixes volume 96. The archived four-slide question uses 204. Select a roster and compare the two circuits. Restrict the available comparisons to see the least possible error count on the archive.</p>
+<div class="row"><label>Roster <select id="bank"><option>E</option><option>U</option></select></label><label>Construction <select id="path"><option>Two contributors</option><option>Parallel local tests</option></select></label><label>Read access <select id="access"><option>96 alone</option><option>Square span</option><option>One more resident</option><option selected>Two more residents</option></select></label></div>
+<div class="plate" id="bridge"></div><aside id="error" aria-live="polite"></aside>
+</section>
+<section id="phase"><div class="over">04 / Mounted chronological successor</div><h2>What can one cut remember?</h2>
+<p>Each tile is one archived start. Its color records whether the inferred and archived volume bits agree. Add odd taps to the six even ones to test if an observed cut can count forward advances modulo any integer greater than one.</p>
+<div class="row"><label>Start <input type="range" min="0" max="511" value="0" id="pos"><output id="position"></output></label><button id="back">←</button><button id="forth">→</button><button id="loop">Equal next read</button></div>
+<div class="row" id="taps"><b>Extra taps</b><button id="bare">Clear</button><button id="add4">Four sufficient</button></div>
+<div class="plate" id="tape"></div><div class="results" id="vals" aria-live="polite"></div><aside id="diagnosis"></aside>
+</section>
+<section id="latch"><div class="over">05 / Expose one missing axis</div><h2>Can a shared edge certify a pulse?</h2>
+<p>In a recoded target register, combine the last difference with the secondary difference 32. A nonzero result lets a turn change the comparison between the two retained secondary ends. The exit is tested while that change is still present.</p>
+<div class="row"><label>Held pair <select id="held"></select></label><label>Driver <select id="source"><option>Installed register</option><option>Equal-profile copy</option></select></label>
+<label>Read <select id="stage"><option>Before turn</option><option selected>After turn</option><option>After inverse</option></select></label></div>
+<div class="plate" id="pulse"></div><aside id="ptext" aria-live="polite"></aside></section><section id="map"><div class="over">06 / What the experiment assumes</div><h2>Where the proof stops</h2>
+<div class="plate" id="deps"></div>
+<p>The native word tests multiply signed monomials. The common literal acts and balanced comparison pulse would require a physical realization. No signal in this experiment initiates itself.</p></section></main>
+<footer>Relational origin &nbsp; / &nbsp; December 31 handoff &nbsp; · &nbsp; Reports 62–65 &nbsp; · &nbsp; See ENABLE.md for proof and reproduction.</footer>
+<script>
+const D=@@DATA@@;
+@@UTIL@@
+const ring=[7,39,103,71], C=D.closure,B=(a,b)=>C.table[a][C.W.indexOf(b)],at=i=>ring[i%4],edge=i=>[at(i),at(i+1)],pair=i=>edge(i).join(' → '),mono='monospace',fmt=(i)=>String(i).padStart(3,'0')
+const arrow=(x,y,u,v,c=teal)=>line(x,y,u,v,c,2.5)+'<path fill="'+c+'" d="M'+u+' '+v+'l-10 -5v10z" transform="rotate('+(Math.atan2(v-y,u-x)*180/Math.PI)+' '+u+' '+v+')"/>'
+const pill=(x,y,w,l,c=teal)=>box(x,y,w,36,c)+mid(x+w/2,y+24,l,17,white)
+options('edge',seq(4).map(i=>[i,pair(i)]))
+function service(){
+ const i=val('edge'),j=index('event'), k=(i+[0,1,1,4,0][j])%4, actor=add(edge(i+1)), pre=B(3,add(edge(i))),post=B(3,add(edge(k))), paid=[0,1,0,1,1][j],n=[0,1,1,4,2][j]
+ const pt=[[140,136],[423,136],[423,334],[140,334]]
+ let g=''
+ for(let z=0;z<4;z++){
+   let [x,y]=pt[z],[u,v]=pt[(z+1)%4],h=Math.sign(u-x),l=Math.sign(v-y),active=j===3||(j>0&&z===i),color=active?(j===2?red:teal):'#9aafaf'
+   g+=arrow(x+68*h,y+35*l,u-68*h,v-35*l,color)+mid((x+u)/2-38*l,(y+v)/2+(h?-16:6),add(edge(z+1)),18,color)
+ }
+ pt.forEach(([x,y],z)=>{g+=box(x-63,y-33,126,66,z===k?teal:z===i?navy:white,9)+mid(x,y-3,pair(z),18,z===k||z===i?white:navy)+mid(x,y+19,'b = '+B(3,add(edge(z))),15,z===k||z===i?white:grey)})
+ g+=line(538,89,538,385)+text(577,112,'SELECTED  /  BEFORE',14,grey,'start',650)+text(577,157,actor+' on '+at(i+1),34,navy,'start',580,'Georgia,serif')
+ const fields=[['Proposed target',at(i+2)],['Delivered target',at(k+1)],['Comparison b',pre+' → '+post],['Window',$('event').selectedOptions[0].text],['Designated act',paid?'occurred':'absent']]
+ fields.forEach(([label,v],a)=>{g+=text(577,207+a*38,label,17,grey)+text(965,207+a*38,v,18,a===4&&!paid?red:navy,'end',650)})
+ g+=text(36,416,'Nodes show held versions. Arrows show the qualified actor. Green marks the final cut.',16,grey)
+ plate('route',442,'The comparison that alternates','b = B(3, X + Y)',g)
+ cards('st',[['Proposed value',at(i+2)],['Window operations',n],['Toggle',pre===post?'No':'Yes'],['Known from b alone','Free']])
+ $('why').textContent=['The stop preserves both actual preparations and every live comparison. No fact on the pending cut entails that the next act happens.','Under protected writing the toggle certifies progress. A substitute can create exactly the same observed change.','A copy with the same value produces the full proposed target. Its visible comparison agrees with the genuine act.','Four payments restore both held versions. With stable literal lifts from the unique star the alternating word has scalar −1. No absolute scalar is observed here.','The first act paid. Restoring both registers erases the difference. The rollback is an additional permitted intervention in this control.'][j]
+ return [actor,pre,post,paid]
+}
+let timer=null
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play cuts'}
+function advance(){$('edge').value=(val('edge')+1)%4;service()}
+$('step').onclick=()=>{pause();advance()};$('play').onclick=()=>{if(timer)return pause();$('event').selectedIndex=1;service();timer=setInterval(advance,1150);$('play').textContent='Pause'}
+for(const key of ['event','edge'])$(key).onchange=()=>{pause();service()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+const P=[[3,35],[7,39],[71,103],[67,99]],Q=[[4,68],[39,103],[7,71],[36,100]]
+for(const [key,list] of [['A',P],['V',Q]])options(key,list.map((p,i)=>[i,p.join(' + ')+(i===3?'  · XOR':'')]))
+function graph(){
+ let a=P[val('A')],b=Q[val('V')],M=a.flatMap(x=>b.map(y=>B(x,y))).join(''),pure=M==='1111'||M==='0000'
+ let pts=[[254,88],[453,196],[380,372],[120,372],[51,196]],Z=[0,3,35,68,4],lines='',labels=''
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+   let [x,y]=pts[i],[u,v]=pts[j],n=Z[i]^Z[j],c=a.includes(n)?(b.includes(n)?gold:teal):b.includes(n)?red:grey
+   let f=j-i===2?.216:j-i===3?.784:.5
+   let X=x+(u-x)*f,Y=y+(v-y)*f
+   lines+=line(x,y,u,v,c===grey?'#b9c9c4':c,c===grey?2:5)
+   labels+=circ(X,Y,19,c===grey?white:c,c)+mid(X,Y+6,n,16,c===grey?navy:white)
+ }
+ let g=lines+labels+pts.map(([x,y])=>circ(x,y,8,navy)).join('')+line(506,85,506,399)
+ g+=pill(559,91,166,a.join(' + ')+' = 32')+pill(760,91,166,b.join(' + ')+' = 64',red)
+ b.forEach((v,i)=>g+=mid(718+93*i,167,v,19,red))
+ a.forEach((v,i)=>{g+=mid(624,220+64*i,v,19,teal);b.forEach((w,j)=>{let r=B(v,w);g+=box(678+93*j,184+64*i,80,54,r?navy:pale)+mid(718+93*j,220+64*i,r,24,r?white:navy)})})
+ let dim=C.pairs.find(([p,q])=>p.join()==a.join()&&q.join()==b.join())[3]===16?4:3
+ g+=mid(745,348,dim===3?'Shared grade':pure?(M[0]==='1'?'UV = −VU':'UV = VU'):'Mixed cross terms',24,navy)
+ g+=mid(745,380,'Span dimension '+dim+'    /    '+M,17,grey)
+ g+=text(38,425,'Green produces 32. Red produces 64. Gold is shared. XOR parents outside the ten profiles appear only at right.',15,grey)
+ plate('graph',449,'One positive closure, nine parent choices','Seven further parent choices',g)
+ $('classify').textContent=(val('A')===3||val('V')===3?'These parents require a larger seed set or unrestricted fusion. ':'')+(dim===3?'These pairs share a parent. The independent four-grade argument does not apply.':M==='1111'?'All four cross terms reverse sign. With stable literal choices the four-call return is −1.':M==='0000'?'All four cross terms commute. No relative minus is generated by reordering.':'Reversing order changes some term signs and preserves others. No common scalar relates the words.')
+ return [M,dim]
+}
+for(let id of ['A','V'])$(id).onchange=graph
+for(let [id,n] of [['one',0],['mix',1],['quiet',3]])$(id).onclick=()=>{$('A').value=0;$('V').value=n;graph()}
+
+function volume(){
+ let U=index('bank'),fast=index('path'),level=index('access'),raw=U?'11':'1, 2, 8', r=U?11:8
+ let g=text(37,100,'CURRENT EDGE   /   39 → 103',15,grey,'start',650)+text(537,100,'LEAST ERRORS   /   512 ROWS',15,grey,'start',650)
+ const steps=[['Hit tests on the square','128   and   {'+raw+'}'],fast?['Pool every survivor',U?'128 + 11':'128 + 1 + 2 + 8']:['Also hit 128',r+'   with   128'],fast?['Add the local value 71','204']:['Two positive pairs','43 + 167 = 140'],fast?['Read the volume','B(204, X)']:['Apply the correction','96 + 172 = 204']]
+ steps.forEach(([s,v],i)=>{let y=143+i*72;g+=circ(56,y,17,i===3?teal:navy)+mid(56,y+6,i+1,16,white)+text(90,y-7,s,15,grey)+text(90,y+20,v,21,navy,'start',630);if(i<3)g+=line(56,y+20,56,y+53)})
+ g+=line(488,91,488,394)
+ const losses=[236,sum(D.loss.map(r=>r[2])),sum(D.loss.map(r=>r[3])),0]
+ losses.forEach((n,i)=>{let y=149+i*70,c=i===level?teal:grey;g+=text(537,y-5,['96 alone','All comparisons in W','W and one extra read','W and two extra reads'][i],16,c,'start',i===level?750:500)+box(537,y+5,353,16,'#e2e9e4')+box(537,y+5,353*n/256,16,i===level?teal:'#94aca8')+text(957,y+17,n,21,c,'end',650)})
+ g+=line(35,407,965,407)+text(37,441,'Contributors to the volume and reads against the input are separate resources. Both gates scan eight residents.',16,grey)
+ plate('bridge',468,'The archive asks a different question','Roster '+(U?'U':'E')+'    /    96 ⊕ 172 = 204',g)
+ $('error').textContent=['The best bit-only rule flips the intrinsic bit on every row. Simply copying it would miss 276 rows.','Every one of the 16 fibres of the square span contains both answers.','Even choosing an extra resident separately in every fibre leaves 96 mistakes. The fixed extra resident 128 already attains this bound.','Only the extra resident pair '+r+' and 128 succeeds among fixed pairs on this roster. The chart can then be generated. This yields a grade comparison without establishing physical delivery.'][level]
+ return losses[level]
+}
+for(const key of ['bank','path','access'])$(key).onchange=volume
+let taps=[1,3,5,7,9]
+for(let i of taps){let c=document.createElement('button');c.id='tap'+i;c.textContent='+'+i;c.setAttribute('aria-pressed','false');c.onclick=()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');archive()};$('taps').append(c)}
+function tapset(L){for(let i of taps)$('tap'+i).setAttribute('aria-pressed',L.includes(i));archive()}
+function archive(){
+ let i=val('pos'),extra=taps.filter(k=>$('tap'+k).getAttribute('aria-pressed')==='true'),[_,n,m,bad]=D.taps.cuts.find(row=>row[0].join()===extra.join())
+ $('position').textContent=fmt(i)
+ let g=text(37,91,'512 MOUNTED STARTS    /    ROWS OF 32',14,grey,'start',680)
+ const xy=j=>[36+19*(j%32),113+18*Math.floor(j/32)]
+ for(let j=0;j<512;j++){
+   let [x,y]=xy(j)
+   g+=box(x,y,16,15,D.bridge.raw[j]===D.bridge.joined[j]?teal:'#c76a48',2)
+ }
+ let [x,y]=xy(i)
+ g+='<rect x="'+(x-2)+'" y="'+(y-2)+'" width="20" height="19" stroke="'+navy+'" stroke-width="3" fill="none"/>'+circ(x+8,y+7,4,white)
+ g+=box(36,425,14,14,teal,3)+text(61,438,'236 equal',16)+box(211,425,14,14,'#c76a48',3)+text(236,438,'276 different',16)+text(640,438,'Start '+fmt(i),16,grey,'end')
+ g+=line(670,89,670,440)+text(699,99,'LOCAL RECORD',15,grey,'start',650)
+ let t=[['Six taps',D.taps.X[i]],['Eight taps',D.bridge.X[i]],['Volume 96',D.bridge.raw[i]],['Correction 172',D.bridge.fix[i]],['Volume 204',D.bridge.joined[i]],['Distinct records',n],['Modulus d',m]]
+ t.forEach(([s,v],j)=>{g+=text(699,148+46*j,s,17,grey)+text(953,148+46*j,v,20,j===6&&m===1?red:navy,'end',660)})
+ plate('tape',463,'Can a cut count its own advances?','Chronological seam    /    +'+extra.length+' taps',g)
+ cards('vals',[['Even taps','0 2 4 6 8 10'],['Added taps',extra.join(' ')||'None'],['Distinct records',n],['Advance modulus',m]])
+ $('diagnosis').textContent=bad.length?'Starts '+bad.join(' and ')+' give identical selected taps and opposite parity. Even an arbitrary decoder cannot increment a bit on every step.':'Every phase has a distinct record. Its residue can be decoded under the prescribed successor. This says nothing about whether it advances.'
+ return [n,m]
+}
+$('pos').oninput=archive
+function seek(i){$('pos').value=(i+512)%512;archive()}
+$('back').onclick=()=>seek(val('pos')-1);$('forth').onclick=()=>seek(val('pos')+1);$('loop').onclick=()=>{tapset([]);seek(val('pos')===216?472:216)}
+$('bare').onclick=()=>tapset([]);$('add4').onclick=()=>tapset([1,3,5,7])
+function deps(){
+ let g=''
+ const rows=[['Retained hits and gate','Qualified proposal','Four-mark profile chart'],['Protected target','Actual local change','Payment certified'],['Two resident values','Correction 172','Archived grade answer'],['Stable signed parents','Literal joint control','Relative sign readout']]
+ const notes=['The full computation can finish on the pending side.','A parallel unpaid write destroys this inference.','A source replacement can preserve all 512 answers.','Physical issuance, coherence and delivery remain open.']
+ rows.forEach((R,i)=>{
+   const y=85+i*112
+   R.forEach((v,j)=>{let x=36+j*319,c=(i===3||i===1&&j===1)?red:(j===0?navy:teal);g+=box(x,y,285,49,c)+mid(x+142,y+31,v,18,white,620);if(j<2)g+=arrow(x+288,y+25,x+315,y+25,grey)})
+   g+=text(38,y+78,notes[i],17,grey)
+ })
+ g+=text(36,555,'Navy shows inputs, green shows results and rust marks the event or physical extension required.',16,navy)
+ plate('deps',581,'Four separate implications','Primitive closure    /    assumption ledger',g)
+}
+options('held',seq(4).map(j=>[j,pair(j)]));$('held').value=1
+function pulse(){
+ let i=val('held'),[x,y]=edge(i),d=x^y^32,u=B(x,3)?35:3,r=u^32,stage=index('stage'),v=u^(stage===1?d:0),ok=1-B(v,r),copy=index('source')
+ let g=text(40,103,'RECODE THE TWO VERSIONS',15,grey,'start',640)+pill(40,129,220,x+'  and  '+y,navy)+arrow(266,147,338,147)+pill(350,129,234,'D = '+(x^y)+' ⊕ 32 = '+d,d?teal:grey)
+ g+=text(40,219,'SECONDARY CONTACT',15,grey,'start',640)+circ(112,297,37,navy)+mid(112,305,r,25,white)+circ(504,297,37,copy?red:teal)+mid(504,305,v,25,white)
+ if(!ok)g+=line(149,297,467,297,navy,4)
+ g+=mid(309,277,ok?'Silent • release open':'Positive • exit closed',19,ok?teal:grey)
+ g+=mid(112,364,'Held end',17,grey)+mid(504,364,'Working end',17,grey)
+ g+=line(626,88,626,374)+text(665,105,'WHAT CAN BE CERTIFIED?',15,grey,'start',640)
+ ;[['Initial comparison',1],['Current comparison',1-ok],['Intended hit',d&&!copy&&stage?'Yes':'No'],['Driver',copy?'Copy':'Installed'],['Exit rule',ok?'Pass':'Wait']].forEach(([k,v],j)=>{g+=text(665,161+47*j,k,16,grey)+text(962,161+47*j,v,19,j===3&&copy?red:navy,'end',640)})
+ plate('pulse',401,'An exit while the difference survives','The same roles can be restored',g)
+ $('ptext').textContent=!d?'The last difference equals 32. The exposed profile is zero, so the secondary hit is unavailable.':!stage?'The positive pair is ready. Stopping here violates no algebraic test.':stage===2?'Returning the working end erases the evidence. Any tested release must have used the intermediate comparison.':copy?'The gate is open, even though the intended register did not drive it. Exclusive contact matters.':'The working end was hit. Under exclusive binding a real exit through this gate certifies that hit. No rule forces the exit.'
+ return [d,u,r,v,ok]
+}
+for(let key of ['held','stage','source'])$(key).onchange=pulse
+service();graph();volume();archive();pulse();deps()
+</script></html>
