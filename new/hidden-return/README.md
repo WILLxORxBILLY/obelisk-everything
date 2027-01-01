@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–24
+# Hidden history · Obelisk 01–25
 
-**Latest · [Report 24](24/README.md)** · [PDF](24/Report-24.pdf) · [Atlas](24/atlas/index.html) · [Seven plates](24/atlas/Atlas-24.pdf) · [Two waits](24/OBSTRUCTION.md) · [Uniform separation](24/UNIFORM.md) · [Optimal error](24/MINIMAX.md) · [Evidence](24/LEDGER.md)
+**Latest · [Report 25](25/README.md)** · [PDF](25/Report-25.pdf) · [Interactive atlas](25/atlas/index.html) · [Six plates](25/atlas/Atlas-25.pdf) · [Attainment](25/ATTAIN.md) · [Order](25/RIGIDITY.md) · [Sharp thresholds](25/TRANSPORT.md) · [Evidence](25/LEDGER.md)
+
+**[Report 24](24/README.md)** · [PDF](24/Report-24.pdf) · [Atlas](24/atlas/index.html) · [Seven plates](24/atlas/Atlas-24.pdf) · [Two waits](24/OBSTRUCTION.md) · [Uniform separation](24/UNIFORM.md) · [Optimal error](24/MINIMAX.md) · [Evidence](24/LEDGER.md)
 
 **[Report 23](23/README.md)** · [PDF](23/Report-23.pdf) · [Atlas](23/atlas/index.html) · [Six plates](23/atlas/Atlas-23.pdf) · [Kernel and lag](23/KERNEL.md) · [Active survey](23/STOCK.md) · [Repair](23/REPAIR.md) · [Quantum realization](23/WAIT.md) · [Raw return](23/SCALE.md) · [Evidence](23/LEDGER.md)
 

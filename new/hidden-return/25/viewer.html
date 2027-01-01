@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>One bit at the optimum · Obelisk 25</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#112d40;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--ink:#112d40;--sea:#006f69;--foam:#dcece6;--amb:#b24d0a;--edge:#ced7d3;--wash:#e7ebe7;--red:#aa3c26;--steel:#506974;--code:ui-monospace,"DejaVu Sans Mono",monospace}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);min-width:0}button,select{padding:8px 13px;border-radius:6px;background:white;border:1px solid #b5c4c2;font-size:14px;font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce6d2b;outline-offset:2px}button.on{background:var(--ink);border-color:var(--ink);color:white}
+main{max-width:1530px;margin:auto;padding:18px clamp(12px,3.5vw,57px)}
+header,nav,.row,.tools,.between,.rail,.spread,footer,.legend,.dims{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.between,footer,.spread{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid #bdcbc7}
+.k,header,th,.meta,.label,output,.flag{font:600 11.5px/1.42 var(--code);text-transform:uppercase;letter-spacing:1.2px;color:var(--sea)}header button{font:600 13px/1.45 system-ui,sans-serif}
+.emblem{display:inline-grid;background:var(--ink);color:#fff;place-items:center;width:30px;height:30px;letter-spacing:0;font-size:15px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}h1{font-size:clamp(40px,4.9vw,73px);margin:18px 0 8px}h2{font-size:clamp(24px,2.5vw,38px);margin:6px 0 14px}p{color:var(--steel)}.sub{font-size:17px;max-width:760px}.spread{padding-bottom:15px}
+nav{gap:0;border-bottom:1px solid var(--edge);margin-bottom:17px}nav button{border:0;background:none;padding:11px 16px;border-radius:0;border-bottom:3px solid transparent;color:var(--steel)}nav button.on{background:none;color:var(--ink);border-color:var(--sea)}
+#stock,.split,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin-bottom:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}article,.dark{padding:clamp(15px,1.5vw,26px);border:1px solid #d7ddd7;border-radius:14px;background:#fffefa;min-width:0}article p{margin-top:10px}.dark{position:relative;overflow:hidden;display:flex;flex-direction:column;border:0;background:#0f2333;color:white;isolation:isolate;min-height:490px;background-image:linear-gradient(90deg,#9bd6ea09 1px,transparent 1px),linear-gradient(#9bd6ea09 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#203e50,#0b1f2f);background-size:36px 36px,36px 36px,100% 100%}
+.dark .k,.dark .meta{color:#92d6ce}.dark .meta{color:#adbfcc;font-size:11px;letter-spacing:.5px}.dark button{background:#132d40;border-color:#426073;color:#daeaed;font-size:13px;padding:6px 10px}.dark button.on,.dark button:hover{background:#c2ede6;border-color:#c2ede6;color:#062d3a}.dark input{accent-color:#e58c42}.dark h2{margin:3px 0 5px;font-size:28px}.dark p{color:#b5cbd7;font-size:13px}.dark label{font:600 12px var(--code);color:#cde7ea}
+#scene{flex:1;position:relative;min-height:350px;touch-action:none;cursor:grab;user-select:none}canvas,#tags,#drawing{position:absolute;inset:0;width:100%;height:100%}#tags{pointer-events:none}#tags button{pointer-events:auto;position:absolute;border-color:#77929a80;transform:translate(-50%,-50%);font:600 12px var(--code);padding:3px 6px;background:#112539d9;color:#e9f3f9}
+#tags .orange{background:#ffac61;color:#17242e}#tags .jade{background:#57dfc7;color:#142a34}.legend{gap:12px;color:var(--steel);font-size:13px;margin-top:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sea)}.dark .legend{color:#d3e5e9}
+.tools{margin:0 0 14px;background:#e2eae6;padding:13px;border-radius:10px;gap:10px}label{display:grid;gap:5px;font-weight:600;color:var(--steel);font-size:12px}.tools label{flex:1 1 97px}.tools label.wide{flex-basis:185px}.tools select{width:100%;min-height:38px}select{color:var(--ink);text-overflow:ellipsis}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:420px;width:100%;margin:10px auto 6px;font:13px var(--code)}.matrix>*{display:grid;place-items:center;font-weight:600;min-width:0;min-height:24px}.matrix button{padding:0;border:1px solid transparent;border-radius:3px;font:500 16px var(--code);min-height:clamp(22px,2.16vw,33px)}.matrix .neg{color:#fff;background:#156c70}.matrix .plus{color:#385c69;background:#dfe9eb}.matrix .pick{background:#f2a153;color:#132b3e;outline:2px solid var(--ink);outline-offset:0}.matrix .sel{background:#ffddb9;color:#692e04}.matrix .diag{background:#fbfbf7;color:#6e858c}
+.call{margin:14px 0 2px;border-left:3px solid var(--sea);padding:10px 14px;background:#e8f2ee;color:#174a49;line-height:1.46;font-size:14px}.warn{background:#fbebde;color:#863718;border-color:#c95e1d}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:12px}.numbers div{padding:5px 0 5px 14px;border-left:2px solid var(--sea);min-width:0}.numbers b{display:block;font:400 clamp(25px,2.65vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em}.numbers span{color:var(--steel);display:block;margin-top:6px;font-size:13px}
+.rail{margin:14px 0;gap:9px}.rail input{flex:1;min-width:50px}.rail button{min-width:43px}.rail button:first-child{min-width:74px}.rail output{color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.4px}tr.focus{background:#d7ebe6;font-weight:650}.stripe{margin:10px 0;display:grid;gap:8px;grid-template-columns:115px 1fr 65px;align-items:center}.stripe span{background:#e6ece8;border-radius:3px}.stripe i{height:15px;background:#146865;display:block;border-radius:3px}.stripe b{text-align:right;font:600 14px var(--code)}
+#details svg,article svg{width:100%;display:block;height:auto}#stock[hidden],#page[hidden],#legacy[hidden],.rail[hidden]{display:none}#legacy{width:100%;height:92vh;border:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips button{min-width:38px}.chips .bad{background:#ad4421;color:white}
+.dims span{color:#cfdee2;font:13px var(--code)}.scroll{overflow-x:auto}.scroll svg{min-width:590px}.grid512{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:14px 0}.grid512 button{aspect-ratio:1;padding:0;border:0;border-radius:1px}.grid512 .selected{outline:3px solid #d86822;outline-offset:1px;z-index:1}
+footer{font-size:13px;color:var(--steel);border-top:1px solid #cad6d1;padding:17px 0;margin-top:20px}footer span{max-width:850px}small{font-size:12px;color:var(--steel)}.brand{display:flex;align-items:center;gap:9px}kbd{background:white;border:1px solid #c6d1cd;border-radius:4px;padding:2px 6px}
+@media(max-width:940px){#stock,.split,.pair{grid-template-columns:1fr}.dark{min-height:480px}.matrix{max-width:500px}.matrix button{min-height:30px}nav button{padding:10px}.numbers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:530px){header{font-size:10px;letter-spacing:.7px}header button{font-size:12px;padding:6px 8px}nav{gap:4px}nav button{font-size:13px;padding:8px 9px}.dark{min-height:460px;padding:12px}#scene{min-height:314px}#tags button{font-size:10px;padding:2px 4px}.matrix{font-size:11px}.matrix button{min-height:24px}.rail{gap:5px}.rail button{min-width:31px;padding:7px}.rail button:first-child{min-width:52px}.rail output{font-size:11px;letter-spacing:0}.dark h2{font-size:23px}td,th{font-size:12px;padding:7px 3px}.tools{padding:8px}.sub{font-size:15px}.numbers span{font-size:12px}footer{gap:16px}.row button{font-size:12px}.stripe{grid-template-columns:95px 1fr 56px;font-size:13px}}
+#stock{grid-template-columns:minmax(0,1.42fr) minmax(370px,1fr)}.numbers{grid-template-columns:repeat(3,1fr)}button:disabled{cursor:default;opacity:.48}.tight{padding:12px 16px;background:#dcebe8;border-radius:8px;font:15px var(--code)}.dark{min-height:465px}.dark input{max-width:112px}
+#out svg{display:block;width:100%;height:auto;overflow:visible}article h3{font-size:17px;margin:12px 0 5px}.tools{margin-top:10px}.tools label{flex-basis:90px}.tools button{padding:7px}.tools #entry{flex:1 1 180px}
+.dark{min-height:0!important}.dark p{margin-top:13px}.mono{font:13px/1.6 var(--code);overflow-wrap:anywhere}
+#word{padding:8px;border:1px solid #a9c1bc;color:var(--ink);font:15px var(--code);border-radius:6px;width:100%}
+.metric{border-left:2px solid var(--sea);padding:0 12px}.metric b{display:block;font:30px Georgia,serif}.metric span{font-size:13px;color:var(--steel)}
+#out .numbers div{padding-left:7px}#out .numbers b{font-size:clamp(20px,2.25vw,36px)}
+#ball{cursor:grab;touch-action:none}#zone{cursor:crosshair;touch-action:none}
+.chips button{font:13px var(--code);padding:6px 10px}
+.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:15px 0}
+.track{display:flex;overflow-x:auto;margin:14px 0 8px;padding:4px 0;gap:3px;scrollbar-width:thin}
+.track button{background:#d8ece5;border:1px solid transparent;padding:6px 8px;font:14px var(--code)}
+.track button.lilac{background:#eae0fc}.track button.on{background:#153346;color:white}.track button.dim{opacity:.5}
+.scroll table{min-width:305px}.tag{font:600 14px var(--code);color:var(--sea);padding:7px 10px;background:#e3efe9;border-radius:6px}.tag.no{color:#a43923;background:#faecde}
+.labelled{margin:14px 0;display:grid;gap:8px}.labelled input{width:100%}.line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.line label{flex:1}
+.panel{background:#f1f1ea;padding:13px 14px;margin-top:12px;border-radius:7px}
+#out button{font-size:13px}.mini{font-size:13px}.lead{max-width:810px;font-size:17px}
+@media(max-width:540px){h1{font-size:37px}.metric b{font-size:24px}.lead{font-size:15px}#out .numbers{gap:3px}#out .numbers span{font-size:11px}.tools label{font-size:11px}.tools button{font-size:13px}.tools #entry{flex-basis:145px}#out button{padding:6px 8px}article h2{font-size:25px}#out .mono{font-size:12px}.track button{padding:5px}.tools{gap:5px}.sub{font-size:14px}.labelled{margin:9px 0}.spread{gap:15px}nav{gap:0}nav button{padding:7px 8px}}
+</style>
+<body><main>
+<header><span class=brand><span class=emblem>25</span> Obelisk &nbsp; / &nbsp; Hidden return</span><button onclick="save()">↓ Exact tables</button></header>
+<div class=spread><div><h1>One bit at the optimum</h1><p class=lead>After the first wait, a single forecast stays within the sharp error for every word. Keeping the order of the waits changes what the device must do.</p></div><div class=metric><b>5.0718 pp</b><span>Minimum worst-case error</span></div></div>
+<nav id=tabs></nav>
+<section id=panels><div id=commands></div><div id=out></div></section>
+<iframe id=legacy title="Archive · Report 24" hidden></iframe>
+<footer><span>Exact rational enclosures are in the download. Charts use rounded values. Probability errors are in percentage points (pp). The qubit view is a mathematical realization under supplied channels.</span><button onclick="save(true)">↓ Save session</button></footer>
+</main>
+<script>
+const D=/*DATA*/,P=Object.fromEntries(Object.entries(D.values).map(([k,v])=>[k,+v[0]]))
+const {C,error:E,mid:m,u,b}=P,Z=1-C/2,R=1/u,alpha=b/u
+const $=id=>document.getElementById(id),fmt=(x,k=5)=>x.toFixed(k),range=n=>Array.from({length:n},(_,i)=>i)
+const ink='#18394e',pale='#d6e1dd',red='#b74324',teal='#007568',blue='#2468a4',violet='#68459b',gold='#ffb16b',mint='#5ee3c9',lav='#bfa7fd',light='#bcd5de'
+let tab=0,w="ABBAA",j=5,device=0,site=0,closed=0,log=[],depth=C,branch=1,s=.9*u,t=.9*b,play=0,yaw=-.76,pitch=.34
+const f=v=>Number(v).toFixed(4)
+function svg(W,H,body,title,id=''){return '<svg viewBox="0 0 '+W+' '+H+'" id="'+id+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+body+'</svg>'}
+function txt(x,y,v,c=ink,a='middle',k=14){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+k+'" fill="'+c+'">'+v+'</text>'}
+function dot(x,y,r,c,e='none'){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+e+'" stroke-width="1.5"/>'}
+function line(x,y,X,Y,c=ink,k=1,d=''){return '<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>'}
+function rect(x,y,w,h,c,r=0){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function poly(a,c,k=2,f='none'){return '<polyline points="'+a.map(z=>z.join(',')).join(' ')+'" stroke-linejoin="round" fill="'+f+'" stroke="'+c+'" stroke-width="'+k+'"/>'}
+const card=(n,title,b,d=false)=>'<article class="'+(d?'dark':'')+'"><div class=k>'+n+'</div><h2>'+title+'</h2>'+b+'</article>'
+const pair=(a,b,eq=false)=>'<div class="'+(eq?'pair':'split')+'">'+a+b+'</div>'
+const call=(s,b=false)=>'<div class="call '+(b?'warn':'')+'">'+s+'</div>'
+const stats=arr=>'<div class=numbers>'+arr.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>'
+const btn=(s,op,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+op+'">'+s+'</button>'
+const opt=(list,k)=>list.map((s,i)=>'<option value="'+i+'" '+(i===k?'selected':'')+'>'+s+'</option>').join('')
+const tag=(s,on)=>'<span class="tag '+(on?'':'no')+'">'+s+(on?' ✓':' ×')+'</span>'
+function move([x,y],ch,v=u,z=b){return ch=='A'?[v*(x+y),v*y]:[z*x,z*(x+y)]}
+function route(word,v=u,z=b){let a=[[1,0]];for(let c of word)a.push(move(a.at(-1),c,v,z));return a}
+function record(q){let z=Z;return [Z,...[...q].map(c=>z=c==='A'?0:b*z-depth*(1-b))]}
+const names=['One-bit latch','Two-state order','Retained signal','Constant · return']
+function states(){
+ let x=route(w),v=route(w,s,t),a=record(w)
+ return x.map(([x,y],i)=>{
+ let p=.5+x/8,q=[i?m:.625,m+a[i]/8,m+Z*v[i][0]/8,.5625][device]
+ return {i,x,y,p,q,v:v[i],z:a[i],err:100*(q-p)}
+ })
+}
+function graph(){
+ let fresh=j===0&&!closed,h=''
+ for(let [x,t,q,color,on] of [[121,'Fresh','0.625000',mint,fresh],[465,'Spent',fmt(m,6),lav,!fresh&&!closed],[293,'Closed','Move issued',gold,closed]]){
+  let y=x===293?179:53
+  h+=rect(x-83,y-32,166,69,on?color:'#1f4256',12)+txt(x,y-4,t,on?ink:color,'middle',19)+txt(x,y+20,q,on?ink:light,'middle',16)
+ }
+ h+=line(204,50,379,50,mint,2)+poly([[365,43],[379,50],[365,57]],mint,1,mint)+txt(291,39,'A or B',mint,'middle',16)
+ h+=line(160,91,247,145,light,2)+line(430,91,337,145,light,2)+txt(292,119,'Move ↓',light,'middle',15)
+ h+='<path d="M207 186 Q 70 186 75 92" fill="none" stroke="'+gold+'" stroke-width="2"/>'+poly([[68,105],[75,92],[82,105]],gold,1,gold)+txt(79,173,'Repair',gold,'end',15)
+ h+=txt(463,109,'blanks stay spent',lav,'middle',15)
+ return svg(596,229,h,'One-bit forecast. Open either fresh or spent. Only repair from closed restores fresh.')
+}
+function chart(series,dark=true,smooth=false){
+ let max=series[0].a.length-1,lo=smooth?0:.415,hi=smooth?1:.69,wd=550,x=i=>52+wd*i/Math.max(1,max),y=p=>219-192*(p-lo)/(hi-lo),body='',fg=dark?light:ink
+ if(!smooth)body+=poly([...series[0].a.map((v,i)=>[x(i),y(v+E)]),...series[0].a.map((v,i)=>[x(i),y(v-E)]).reverse()], 'none',0,dark?'#75b5be31':'#d8ebe7')
+ for(let n of smooth?[0,.25,.5,.75,1]:[.45,.5,.55,.6,.65])body+=line(52,y(n),602,y(n),dark?'#40616c':pale)+txt(45,y(n)+5,fmt(n,2),fg,'end',15)
+ for(let [i,{a,c,k}]of series.entries()){
+ let ps=a.map((v,i)=>[x(i),y(v)])
+ body+=poly(ps,c,2.5)+line(63+179*i,10,85+179*i,10,c,3)+txt(91+179*i,15,k,c,'start',15)
+ if(max<35)for(let p of ps)body+=dot(...p,3,c)
+ }
+ let jj=Math.min(j,max);body+=line(x(jj),23,x(jj),220,fg,1.5,'4 4')+txt(x(jj),240,jj,fg)
+ for(let {a,c}of series)body+=dot(x(jj),y(a[jj]),5,c,dark?ink:'white')
+ return svg(627,252,body,smooth?'Private high-state probability before and after conditioning':'Shift-one probability versus waits, with admissible error interval')
+}
+function lab(){
+ let seq=states(),v=seq[j],small=device===0
+ let a=card('01 / Ordered words',small?'The first wait spends the bit':names[device],
+ (small?graph():'')+chart([{a:seq.map(x=>x.p),c:mint,k:'Target'},{a:seq.map(x=>x.q),c:gold,k:'Forecast'}])+
+ '<p>Horizontal axis · waits since opening. The shaded band is the allowed ±5.0718 pp around each target probability. All cuts before the selected move are potential read times.</p>',true)
+ let z=card('Current site '+site+' / gate '+(closed?'closed':'open'),closed?'Shift +'+closed+' issued':'Cut '+j+' of '+w.length,
+ '<label>Candidate forecast<select onchange="device=+this.value;draw()">'+opt(names,device)+'</select></label>'+
+ stats([[fmt(v.p,4),'target'],[fmt(v.q,4),'forecast'],[fmt(Math.abs(v.err),3),'error · pp']])+
+ (closed?call('Last open values shown. The gate now refuses waits and moves until repair.'):call(device===3?'The constant 9/16 is optimal under return. The empty word exceeds the two-state budget.':device===1?'A erases the previous distribution. B preserves some information. Change the contrast on the Order tab.':device===2?'This formula keeps both predictive coordinates. The Feasibility tab tests which devices can implement it.':'Fresh predicts the empty read exactly. Spent is the unique best constant for every nonempty word.',device===3))+
+ '<h3>Issue a command at this cut</h3><div class=wrap>'+['A','B','Move +1','Move +2','Repair'].map((s,i)=>btn(s,'act('+i+')')).join('')+'</div><p class=mini>Move buttons choose a branch of the same read for inspection. A blank replaces the planned suffix. Repair after a move opens a fresh round.</p><div class="panel mono">'+(log.slice(-4).join('<br>')||'No move issued yet.')+'</div><div class=wrap>'+btn('New run','reset()')+'</div>')
+ $('out').innerHTML=pair(a,z)+pair(card('Error budget','Dimension one','<p>A one-state device must give a constant answer. Empty and long A runs force a worst-case error of at least 6.25 pp. The same price holds for any wait that restores the starting forecast along arbitrarily long powers.</p>'),card('Sharp minimum','Two classical states or one qubit','<p>The latch gains '+fmt(P.advantage*100,5)+' pp over the best constant. With injective waits and observable order the minima become three classical states or one qubit. Those are extra requirements.</p>'),true)
+}
+function act(i){
+ stop()
+ if((closed&&i!==4)||(!closed&&i===4)){log.push('Refused · '+['A','B','move','move','repair'][i]);draw();return}
+ if(i===4){closed=0;w='';j=0;log.push('Repaired at '+site)}
+ else if(i<2){w=w.slice(0,j)+'AB'[i];j=w.length;log.push('Blank '+('AB'[i]))}
+ else{w=w.slice(0,j);closed=i-1;site=(site+closed)%52;log.push('+'+closed+' → site '+site+' · P = '+fmt(closed===1?states()[j].q:1-states()[j].q))}
+ show(0)
+}
+function reset(){site=closed=j=0;log=[];w='';show(0)}
+function slope(){
+ let a=1n,b0=0n,c=0n,d=1n,word=w.slice(0,j)
+ for(let k of word)if(k==='A'){a+=c;b0+=d}else{c+=a;d+=b0}
+ let r=+D.parameters.r[0],l=+D.parameters.l[0],f=Number(c)/Number(a),g=Number(b0)/Number(a)
+ let slack=c+b0-a,ok=j>0&&slack>=0n
+ let limit=Math.max(1.18,f*1.08,g*1.08),x=z=>54+343*z/limit,y=z=>368-343*z/limit
+ let p=poly([[x(0),y(0)],[x(1),y(0)],[x(0),y(1)]],'none',0,'#f8e4d6')
+ for(let z of [0,.25,.5,.75,1]){
+ p+=line(x(z),25,x(z),368,pale)+line(54,y(z),397,y(z),pale)
+ if(limit<2||z===0||z===1)p+=txt(x(z),389,z)+txt(45,y(z)+4,z,ink,'end')
+ }
+ p+=line(x(1),y(0),x(0),y(1),red,1.4,'5 3')
+ for(let z of D.winners){let h=z['21']/z['11'],k=z['12']/z['11'];if(h<=limit&&k<=limit)p+=dot(x(h),y(k),3,teal)}
+ p+=line(x(r),25,x(r),368,ink,1,'3 5')+line(54,y(l),397,y(l),ink,1,'3 5')+dot(x(r),y(l),5,ink)+dot(x(f),y(g),8,ok?blue:red,'white')
+ p+=txt(225,417,'Lower left / gain →')+txt(55,16,'Upper right / gain ↑',ink,'start')
+ let count=[...word].filter(c=>c==='B').length,win=D.winners.find(z=>+z.length===j&&+z.Bcount===count)
+ let facts=ok?'At least one ratio is strictly above its irrational threshold. The corresponding extension improves the signal.':j?'This word misses the sufficient endpoint test. Select the balanced maximizer at the same counts.':'The empty word is the unique overshoot. The positive-length test does not apply.'
+ $('out').innerHTML=pair(card('02 / Finite envelope','The two slopes',svg(425,431,p,'Prefix and suffix slopes with balanced winners')+'<p>Dashed guides intersect at the limiting pair (r, ℓ). Dots show selected winners within the axes. The large marker is the current word. The diagonal is the integer certificate.</p>'),card('Exact integer certificate','Cut '+j,'<div class="mono panel">'+(word||'Empty')+'<br>['+a+', '+b0+']<br>['+c+', '+d+']</div>'+stats([[fmt(f,3),'left slope'],[fmt(g,3),'right slope'],[slack.toString().length>6?(slack>0n?'> 0':'< 0') : String(slack),'slack']])+'<div class=mono>Exact slack = '+slack+'</div>'+call(facts,!ok)+
+ '<h3>Asymptotic extension multipliers</h3><table><tr><th>Insert long block</th><th>Ratio</th></tr><tr><td>After</td><td>'+fmt(C*(1+l*f),8)+'</td></tr><tr><td>Before</td><td>'+fmt(C*(1+r*g),8)+'</td></tr></table><p class=mini>Above one means improvement. Ratios are rounded and can be close to one.</p><div class=wrap>'+btn('Tie · BBAA',"loadWord('BBAA')")+btn('Winner · BABA',"loadWord('BABA')")+(win?btn('Best at these counts',"loadWord('"+win.word+"')"):'')+'</div><p class=mini>The exhaustive winner lookup covers lengths 1–14. The proof covers every length.</p>'),true)
+}
+function order(){
+ let q=w.slice(0,j),zs=record(q),hi=.625,lo=m-depth/8,weights=zs.map(z=>(z+depth)/(Z+depth)),L=branch===1?[lo,hi]:[1-lo,1-hi],post=[]
+ for(let i=j;i>=0;i--){
+ let h=weights[i];post.unshift(h*L[1]/((1-h)*L[0]+h*L[1]))
+ if(i){
+  let f=z=>((q[i-1]==='A'?0:b*z-depth*(1-b))+depth)/(Z+depth)
+  let back=z=>L[0]*(1-f(z))+L[1]*f(z)
+  L=[back(-depth),back(Z)]
+ }}
+ let D0=(1-b)*depth/8
+ $('out').innerHTML=pair(card('03 / Forward and backward','Given a move at cut '+j,chart([{a:weights,c:teal,k:'Forward'},{a:post,c:red,k:'Given +'+branch}],false,true)+'<div class=wrap>'+btn('Given +1','branch=1;draw()',branch===1)+btn('Given +2','branch=2;draw()',branch===2)+btn('Inspect AB',"loadWord('AB')")+'</div>'+stats([[fmt(weights[j],4),'forward high'],[fmt(post[j],4),'posterior high'],['1.0000','after repair']])+
+ '<p>Each point gives the probability of the high state. The backward likelihood conditions on a selected shift at the last plotted cut. A makes earlier states independent of that shift. Repair physically reinitializes the simulated record.</p>'),card('Best possible classical contrast','Two states, observable order','<label class=labelled>Depth d = '+fmt(depth,6)+'<input type=range min=0 max="'+C+'" step=any value="'+depth+'" onchange="depth=+this.value;draw()"></label><div class=wrap>'+btn('Zero','depth=0;draw()')+btn('Match target','depth=P.match;draw()')+btn('Maximum','depth=C;draw()')+'</div>'+
+ '<table><tr><th>Test</th><th>Target</th><th>Simulator</th></tr><tr><td>AB</td><td>'+fmt(.5+u*b/8)+'</td><td>'+fmt(m-D0)+'</td></tr><tr><td>BA</td><td>'+fmt(.5+2*u*b/8)+'</td><td>'+fmt(m)+'</td></tr><tr><td>Gap (pp)</td><td>'+fmt(P.target*100)+'</td><td>'+fmt(D0*100)+'</td></tr></table>'+call('The maximum is '+fmt(P.cap*100,6)+' pp. A nonzero gap requires A to erase its input distribution.')+'<div class=wrap>'+btn('Use this device','device=1;show(0)')+'</div>'))
+}
+function maxT(x){if(!x)return 1;let a=1/x-x;return 2*a/(1+Math.sqrt(1+4*a*a))}
+function choose(l){s=l*u;t=l*b;draw()}
+function flags(){let tri=s+t<=1+1e-12,qu=(1/s-s)*(1/t-t)>=1-1e-12;return [tri,qu]}
+function region(){
+ let [tri,qu]=flags(),x=v=>60+454*(v-.39)/(u-.39),y=v=>355-310*(v-.26)/(b-.26)
+ let body=rect(60,45,454,310,'#f9e2d5'),xs=range(301).map(i=>.39+(u-.39)*i/300)
+ for(let [fn,c,f]of [[maxT,violet,'#e7dffd'],[x=>1-x,teal,'#c3e7dc']]){
+ let pts=xs.map(z=>[x(z),y(Math.min(b,fn(z)))])
+ body+=poly([[60,355],...pts,[514,355]],'none',0,f)+poly(pts,c,2)
+ }
+ for(let k of [.4,.5,.6,.7])body+=line(x(k),45,x(k),355,'#ffffff88')+txt(x(k),377,k)
+ for(let k of [.3,.4,.5])body+=line(60,y(k),514,y(k),'#ffffff88')+txt(50,y(k)+4,k,ink,'end')
+ body+=line(x(.39),y(.39*b/u),x(u),y(b),ink,1.5,'4 4')
+ body+=txt(128,257,'Both',teal,'start',19)+txt(292,88,'Qubit only',violet,'start',17)+txt(286,404,'Upper coefficient s →')+txt(60,27,'Lower coefficient t ↑',ink,'start')
+ body+=dot(x(s),y(t),9,ink,'white')
+ const sl=(name,k,z,a,g)=>'<label class=labelled>'+name+' = '+fmt(z,7)+'<input type=range min="'+a+'" max="'+g+'" value="'+z+'" step=any onchange="'+k+'=+this.value;draw()"></label>'
+ $('out').innerHTML=pair(card('04 / Sharp device boundaries','Select a pair of waits',svg(560,413,body,'Admissible simulator coefficients in the upper region','zone')+'<p>Click inside the detail view. The dashed line is common retention. The peach tip excludes both small devices. All coefficients shown preserve the optimal error as real response formulas.</p><div class=wrap>'+btn('s = t = ½','s=t=.5;draw()')+btn('s = .60, t = .50','s=.60;t=.50;draw()')+btn('λ = .90','choose(.90)')+btn('λ = 1','choose(1)')+'</div>'),card('Compare the same forecast','Which memory fits?','<div class=wrap>'+tag('Three states',tri)+tag('One qubit',qu)+'</div>'+sl('Upper s','s',s,.39,u)+sl('Lower t','t',t,.26,b)+'<table><tr><th>Slack ≥ 0</th><th>Value</th></tr><tr><td>1 − s − t</td><td>'+fmt(1-s-t,7)+'</td></tr><tr><td>(1/s − s)(1/t − t) − 1</td><td>'+fmt((1/s-s)*(1/t-t)-1,7)+'</td></tr></table><h3>Common retention thresholds</h3><div class=wrap>'+btn('Classical · .80559','choose(P.classical)')+btn('Qubit · .98791','choose(P.qubit)')+'</div>'+call(qu?'The XZ plane admits a common contracting metric. A qubit channel implements each wait.':'The two required shear bounds are incompatible in any single Euclidean metric.',!qu)+'<div class=wrap>'+btn('View Bloch model','show(4)')+btn('Use formula','device=2;show(0)')+'</div>'))
+ $('zone').onclick=e=>{let z=$('zone'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(z.getScreenCTM().inverse());s=Math.min(u,Math.max(.39,.39+(p.x-60)*(u-.39)/454));t=Math.min(b,Math.max(.26,.26+(355-p.y)*(b-.26)/310));draw()}
+}
+function ballBody(){
+ let h=Math.sqrt((1/s-s)/(1/t-t)),v=route(w,s,t),pts=v.map(([x,z])=>[x,0,z/h]),cut=pts[j]
+ const project=([x,y,z])=>{
+ let a=x*Math.cos(yaw)-y*Math.sin(yaw),d=x*Math.sin(yaw)+y*Math.cos(yaw)
+ return [308+187*a,221+187*(Math.sin(pitch)*d-Math.cos(pitch)*z)]
+ }
+ let shell=dot(308,221,187,'#09283ec0','#507586')
+ for(let i=0;i<6;i++){
+ let a=Math.PI*i/6;let ps=range(97).map(j=>{let v=j*Math.PI/48;return project([Math.cos(a)*Math.cos(v),Math.sin(a)*Math.cos(v),Math.sin(v)])})
+ shell+=poly(ps,i?'#37607488':mint,i?1:1.65,i?'none':'#63dcb515')
+ }
+ for(let z of [-.75,-.5,-.25,0,.25,.5,.75]){
+ let r=Math.sqrt(1-z*z)
+ shell+=poly(range(97).map(i=>project([r*Math.cos(i*Math.PI/48),r*Math.sin(i*Math.PI/48),z])),z?'#58718855':'#95b4c0aa',1)
+ }
+ for(let [ax,c]of [[0,mint],[1,light],[2,mint]]){
+ let p=range(3).map(i=>i===ax?1:0)
+ shell+=line(...project([0,0,0]),...project(p),c,1.5,'5 4')+txt(...project(p.map(z=>z*1.1)),'XYZ'[ax],c,'middle',16)
+ }
+ let q=pts.map(project)
+ shell+=poly(q,'#bcd5de66',1.8)+poly(q.slice(0,j+1),gold,2.8)
+ q.forEach((p,i)=>shell+=dot(...p,i===0?5:3,i<=j?gold:light))
+ let now=q[j];shell+=dot(...now,10,'#efb67244',gold)+dot(...now,4,'white')
+ shell+=txt(9,24,'X = '+fmt(cut[0]),mint,'start',15)+txt(9,48,'Y = 0',light,'start',15)+txt(9,72,'Z = '+fmt(cut[2]),mint,'start',15)
+ return shell
+}
+function geometry(){
+ let [tri,qu]=flags()
+ if(!qu){$('out').innerHTML=card('05 / Blocked by the metric','No qubit at these gains',call('The product of the two shear bounds is '+fmt((1/s-s)*(1/t-t),7)+'. It has to be at least one. No Bloch trajectory is asserted here.',true)+'<div class=wrap>'+btn('Use λ = .90','choose(.9)')+btn('Edit gains','show(3)')+'</div>');return}
+ let h=Math.sqrt((1/s-s)/(1/t-t)),v=route(w,s,t)[j],X=v[0],Zb=v[1]/h,p=Math.hypot(X,Zb)
+ let summary=''
+ for(let [name,z,k]of [['A',s,h],['B',t,1/h]]){
+ let p=z*(Math.sqrt(4+k*k)+k)/2,r=z*z/p
+ summary+='<tr><td>'+name+'</td><td>'+fmt(p)+'</td><td>'+fmt(r)+'</td><td>'+fmt(z*z)+'</td></tr>'
+ }
+ $('out').innerHTML=pair(card('05 / XZ plane · supplied quantum model','Bloch ball at cut '+j,
+ '<div class=row>'+btn('Rotate −','yaw-=.3;draw()')+btn('Rotate +','yaw+=.3;draw()')+btn('XZ face','yaw=pitch=0;draw()')+btn('Home','yaw=-.76;pitch=.34;draw()')+'</div>'+svg(615,452,ballBody(),'Drag to rotate the Bloch ball and operating disk','ball')+'<p>Drag to orbit. The teal circle bounds the XZ disk. The gold path is the selected prefix. The rest is planned. This is a state representation, not an embedding of the Obelisk stock.</p>',true),
+ card('One qubit · state and effect','From X to a read',stats([[fmt(p,3),'Bloch radius'],[fmt((1+p*p)/2,3),'purity'],[fmt(m+Z*X/8,4),'P(+1)']])+
+ '<div class=mono>s = '+fmt(s,6)+' &nbsp; t = '+fmt(t,6)+'<br>h = '+fmt(h,6)+' &nbsp; Z = y / h</div><h3>Contraction factors</h3><table><tr><th>Wait</th><th>Major</th><th>Minor</th><th>Y</th></tr>'+summary+'</table><p>Two rotations and independent Pauli flips implement each contraction. The Y coordinate stays zero on this path.</p><div class=wrap>'+tag('Three states',tri)+tag('Qubit',qu)+'</div>'+call(tri?'Both carriers can implement this ordered law.':'The qubit fits. The invariant-triangle test excludes three states.')+'<div class=wrap>'+btn('Change gains','show(3)')+btn('Use ABBAA',"loadWord('ABBAA')")+'</div>'))
+ let o=$('ball'),start
+ o.onpointerdown=e=>{o.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,pitch]}
+ o.onpointermove=e=>{if(!start)return;yaw=start[2]+(e.clientX-start[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,start[3]+(e.clientY-start[1])*.01));o.innerHTML=ballBody()}
+ o.onpointerup=o.onpointercancel=()=>start=null
+}
+function stop(){clearInterval(play);play=0}
+function jump(i){stop();j=Math.min(w.length,Math.max(0,i));draw()}
+function animate(){
+ if(play)stop()
+ else if(w.length){if(j>=w.length)j=0;play=setInterval(()=>{j++;if(j>=w.length)stop();draw()},490)}
+ draw()
+}
+function draw(){
+ if(tab===5)return
+ if($('stamp')){
+ $('stamp').textContent=j+' / '+w.length;$('seek').value=j;$('play').textContent=play?'Pause':'Play'
+ let tape=$('tape')
+ tape.innerHTML=[...'·'+w].map((s,i)=>'<button title="Cut '+i+'" class="'+(s==='B'?'lilac':'')+(i===j?' on':i>j?' dim':'')+'" onclick="jump('+i+')">'+s+'</button>').join('')
+ tape.scrollLeft=tape.children[j].offsetLeft-tape.offsetLeft-tape.clientWidth/2
+ }
+ ;[lab,slope,order,region,geometry][tab]()
+}
+function loadWord(v){stop();w=v;j=v.length;closed=site=0;log=[];show(tab)}
+function edit(){
+ let el=$('word'),s=el.value.toUpperCase().replace(/\s/g,'')
+ if(/[^AB]/.test(s)){el.setCustomValidity('Use A or B only.');el.reportValidity();return}
+ loadWord(s)
+}
+const presets=['ABBAA','BAABA','BBAA','BABA','A'.repeat(24),'B'.repeat(24),('AB').repeat(20),range(55).map(i=>'AB'[Math.ceil((i+1)*.3819660112501051)-Math.ceil(i*.3819660112501051)]).join(''),'']
+async function show(k){
+ stop();tab=k
+ $('tabs').innerHTML=['The device','Endpoint test','Order & smoothing','Feasibility','3D qubit','Report 24'].map((n,i)=>btn(n,'show('+i+')',i==k)).join('')
+ $('legacy').hidden=k!==5;$('panels').hidden=k===5
+ if(k===5){
+ if(!$('legacy').srcdoc){let packed=Uint8Array.from(atob('/*PREV*/'),x=>x.charCodeAt(0))
+ let stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))
+ $('legacy').srcdoc=await new Response(stream).text()}
+ return
+ }
+ let setup='<div class=tools><label>Example<select onchange="if(this.value!==\'\')loadWord(presets[+this.value])"><option value="">Choose</option>'+opt(['ABBAA','BAABA','Tie · BBAA','Winner · BABA','Only A','Only B','Repeat AB','Upper cut · 55','Empty'],-1)+'</select></label><label id=entry>Enter a wait word · loading starts a new trial<input id=word maxlength=96 value="'+w+'" onkeydown="if(event.key===\'Enter\')edit()"></label>'+btn('Load','edit()')+'</div>'
+ let rail='<div class=rail><button id=play onclick="animate()">Play</button><button aria-label="Previous" onclick="jump(j-1)">−</button><input id=seek aria-label="Wait index" type=range min=0 max="'+w.length+'" oninput="jump(+this.value)"><button aria-label="Next" onclick="jump(j+1)">+</button><output id=stamp></output></div><div class=track id=tape></div>'
+ $('commands').innerHTML=k===3?'':setup+(closed?'<div class=wrap><span class=tag>Closed · last open cut '+j+'</span>'+btn('Repair','act(4)')+'</div>':rail)
+ draw()
+}
+function save(sess=false){
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(sess?{w,j,device,depth,s,t,branch,site,closed,log,cuts:states()}:D,null,2)],{type:'application/json'}));a.download=sess?'session-25.json':'exact-25.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+show(0)
+</script></body></html>
