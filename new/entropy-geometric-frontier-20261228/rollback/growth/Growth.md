@@ -67,20 +67,35 @@ The [updated audit](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e5c
 
 Let $X_d$ count individuals through depth $d$, let $s_d$ be its total and $m_d$ its smallest count on the positive family. The finitely many silent seeds are ignored in ratios. For all sufficiently large $d$ bound the width in the depth-$d$ parent list by $w_d\ge1$.
 
-**Order slack theorem.** All running meaning shares tend to the uniform positive-family limit whenever
+**Sharp order theorem.** For any prescribed sequence of caps, every legal order in this class converges at every running prefix to the uniform positive-family limit **if and only if**
 $$
- \sum_d w_d/m_{d-1}<\infty .
+                    w_d/s_{d-1}\longrightarrow 0 .
 $$
-This includes an arbitrary finite exceptional past of completed levels. It permits bands of size $1+\lfloor m_{d-1}/d^2\rfloor$. For bounds $w_d=\max(1,\lfloor c s_{d-1}^{\alpha}\rfloor)$ at any $c>0$, the conclusion holds for every legal interleaving exactly for $\alpha<1$. For the installed 63 meanings the same threshold applies to existence of a universally forced limiting histogram of the sixteen marks. The statement is about these power caps. It does not assert a necessary summability condition on arbitrary caps.
+Equivalently this is the condition forcing the completed limit of any one fixed nonconstant indicator on the family. The installed four-slide answer is one. In particular powers of the preceding inventory work precisely below exponent one. The denominator is the total **before the parent cohort was born**, much smaller than the number of parents now available. The caps bound permitted bands. Any smaller bands including single rows must be allowed for the necessity assertion. The order among the seeds can be arbitrary.
 
-**Proof of sufficiency.** Write $A=2Q$ for the homogeneous ordered-pair count map of Contraction, $b$ for seed counts. For an inventory $y$ during a band let $x$ be the actual earlier inventory at the parent cutoff immediately before this band. The completed rectangle of pairs is a square of this prefix, so
+**The prefix comparison.** Write $A=2Q$ for the homogeneous ordered-pair count map of Contraction, $b$ for seed counts. The completed inventories $X_d=b+A(X_{d-1})$ grow quadratically, with $m_d\sim s_d/M$ for $M$ positive meanings. Work beyond full support. For an inventory $y$ during a band let $x$ be the actual earlier inventory at the parent cutoff immediately before this band. Its entire square of compatible ordered pairs has been completed. Thus
 $$
- A(x)\le y\le b+A(x+z)\le (1+\delta_d)A(x),\qquad
- \delta_d=(1+w_d/m_{d-1})^2-1+\|b\|_\infty/(2N m_{d-1}^2)
+ b+A(x)\le y\le b+A(x+z),\qquad x\ge X_{d-1},\qquad \|z\|_1\le w_d
 $$
-on positive coordinates, where $z$ counts the band. Indeed $x\ge X_{d-1}$ and every nonconstant contribution to $y$ comes from two parents in that larger prefix. Empty rows cause no problem. The parent prefix is itself a cut of the preceding pass. Let $K$ be the largest oriented adjacent ratio, $R$ the global ratio and $\ell$ the diameter. The one-step bound $K(Ax)\le K(x)$ gives a **uniform** bound for $K$ on all sufficiently late prefixes by the convergent product of $1+\delta_d$, starting with a finite full-support pass. Thus $R\le K^\ell$ stays bounded.
+on positive coordinates, where $z$ counts the band. Indeed all children so far have both parents in the larger prefix. Empty rows cause no problem. The parent prefix is itself a cut of the preceding pass, including the endpoints. Iteration gives a chain of actual inventories through successively earlier passes. Below we follow such chains forwards, one step from $x$ to $y$ at a time.
 
-Apply the square comparison twice. For the grandparent cutoff $v$ this traps $y$ between $A^2(v)$ and $(1+\delta_d)(1+\delta_{d-1})^2 A^2(v)$. The two-step edge estimate contracts $K-1$ by a uniform factor less than one since $N>1$ and $R$ is bounded. Taking the limsup over passes, the vanishing error implies limsup excess zero. This proves convergence at every prefix, independently of the initial ordering. Completed inventories grow quadratically and $m_d\sim s_d/M$ for $M$ positive meanings, so every stated sublinear power satisfies summability.
+**Why vanishing relative width suffices without summability.** Put $h(x)=\min_i x_i/X_{d-1,i}$ on the positive family. At the next cut use $X_d$ as denominator. These ratios are at least one. Let $K$ be the largest oriented adjacent ratio, $R$ the global ratio and $\ell$ the diameter. Since $A$ has $2N$ ordered summands per coordinate, we have
+$$
+ A(x)\le y\le (1+\delta)A(x),\qquad
+ 1+\delta=\left(1+\frac{w_d}{h(x)m_{d-1}}\right)^2+
+ \frac{\|b\|_\infty}{2N h(x)^2m_{d-1}^2}.
+$$
+Consequently $K(y)\le (1+\delta) K(x)$ by the one-step bound. Even for merely bounded $w_d/s_{d-1}$ there is a fixed $C$ with $\log(1+\delta)\le C/h(x)$. A long product of such factors could seem unbounded. The lower square prevents this.
+
+First, for all late steps, $h(y)-1\ge(3/4)(h(x)^2-1)\ge(3/2)(h(x)-1)$. Indeed the seed term accounts for at most one fourth of any completed coordinate. Second, if any single ratio $x_i/X_{d-1,i}$ exceeds one by $a$, each neighbour's next ratio exceeds one by at least $a/(8\cdot 2N)$. For a neighbour $j$ the term with parents $i,i+j$ alone increases by at least $a m_{d-1}^2$. Its denominator $X_{d,j}$ is at most $8(2N)m_{d-1}^2$ since completed coordinates are eventually within a factor two. Every pair of vertices is joined by a walk of exactly $\ell+2$ edges. Pad a shortest path by backtracks and, if needed, a triangle at its end. Each edge lies on such a triangle by closure. Therefore one excess of at least one forces
+$$
+ h-1\ \ge\ (8\cdot 2N)^{-(\ell+2)}
+$$
+within $\ell+2$ forward steps if the chain continues.
+
+Start each chain at the same sufficiently late pass, with finitely bounded $K$. Up to its first $K>4$ no estimate is needed. At that first crossing $K$ is bounded by the starting bound or $4\exp C$. Some coordinate now exceeds twice its completed baseline since those baselines differ by at most a factor two. The next $\ell+2$ steps cost at most $(\ell+2)C$ in log ratio. Thereafter $h-1$ has a uniform positive lower bound growing geometrically along the chain. The remaining sum of $C/h$ is uniformly finite. This bounds $K$ independently of the cut and hence $R\le K^\ell$ too.
+
+Finally $w_d=o(s_{d-1})$ ensures that the supremum $\delta_d$ of the errors tends to zero. For the grandparent cutoff $v$ this traps $y$ between $A^2(v)$ and $(1+\delta_d)(1+\delta_{d-1})^2 A^2(v)$. The [two-step edge estimate](../../process/Contraction.md) contracts $K-1$ by a uniform factor less than one since $N>1$ and $R$ is bounded. Taking the limsup over passes, the vanishing error implies limsup excess zero. More precisely the suprema $E_d$ of $K-1$ during the passes satisfy $E_d\le\rho E_{d-2}+O(\delta_d+\delta_{d-1})$ for some fixed $\rho<1$. This proves convergence at every prefix.
 
 **Sharpness.** Suppose the permitted first band can include $\lfloor c' s_{d-1}\rfloor$ parents infinitely often for some fixed $c'>0$. After any finite sequence of excursions, continue by single rows. By the theorem this continuation converges. Choose an eligible depth so late that both $X_{d-1}$ and the prefix after the first $\lfloor c's_{d-1}\rfloor$ additional births are as close to uniform as desired. Their difference, the first band, is therefore asymptotically uniform too. Produce the entire depth-$d$ parent list in that same single-row regime. In the first band of the next pass do all contacts with older depths first, in increasing older depth. Now the contacts inside the band are free. Their number is asymptotic to $(2N/M)(c')^2s_{d-1}^2$, their output is asymptotically uniform, and the past including the mixed work is $O(s_{d-1}^2)$. Put one nonconstant mark's positives first. The share immediately before and immediately after that positive block cannot both approach its interior target, by the nonvanishing relative size. Complete the pass and repeat with decreasing errors. Completed cuts still converge. This single admissible run therefore fails convergence. Apply it to the positive four-slide sign for the installed packet. Any power cap with exponent at least one allows such bands.
 

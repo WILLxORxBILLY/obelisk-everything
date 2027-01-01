@@ -22,4 +22,5 @@ pin e5cc3399 framework-20261223/closure/{fcfs_check.py,PRIMITIVE-CLOSURE-AUDIT.m
 pin 69b4a440 new/blueprint-transfer/{controller.tsv,runtime/README.md}
 pin d633ebf5 new/relational-origin/REPORT-{74,75}.md
 pin dd0e991a new/joint-acquisition-frontier/PROTECTED-CARRIER-EXTENSION-20270101.md
+pin 71685c98 new/integration/report-24/{README,01-law,03-frontier}.md
 } |LC_ALL=C sort -u
