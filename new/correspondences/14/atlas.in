@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forks and passage · 14</title>
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:3vw;background:#f7f6f0;color:#112f44;font:17px/1.55 system-ui}h1{font:600 clamp(32px,5vw,54px) Georgia;margin:.3em 0}small,b{color:#007166}small{letter-spacing:.16em;font-weight:bold}section,details{padding:20px;background:white;border-radius:12px;margin:16px 0}label{display:inline-block;margin:6px 14px 6px 0}select,button{font:inherit;color:inherit;padding:6px;border:1px solid #93a6ae;background:#f9fafb;border-radius:5px}button{cursor:pointer;min-width:40px}button:hover,button.on{background:#00796f;color:white}button.next{border:2px solid #bc542f}table{border-spacing:3px;width:100%;text-align:center;font:16px monospace}td{padding:6px;min-width:31px;border-radius:3px;background:#ecf1f1}td.y{background:#00786f;color:white}td.t{background:#285272;color:white}td.f{outline:2px solid #e95e24}#grid{overflow:auto}summary{cursor:pointer;font-weight:bold}svg{width:100%}output{display:block;padding:12px 0}strong{color:#ab4620}#bar{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}h2{font-size:23px;margin:0 0 8px}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 14 &nbsp; + &nbsp; SIGNED EXECUTION</small><h1>Can the actor be skipped?</h1>
+A stop anywhere on the 44 routes. Change the occupied panel, inject faults, then invert the actual prefix. All results assume genuine event delivery and protected cleanup.
+<section><h2>01 &nbsp; Forward receipt and rollback</h2>
+<label>Bank <select id="bank"><option>E</option><option>U</option></select></label>
+<label>Route <select id="route"></select></label><button id="pop">← Undo</button> <button id="step">Advance →</button>
+<div id="bar"></div>Click a letter to stop after it. The outlined E is a stationary refusal.
+<output id="rank" aria-live="polite"></output></section>
+<section><h2>02 &nbsp; Repair after pulling back</h2>
+<label>Extra children <select id="birth"></select></label>
+<label><input type="checkbox" id="bad"> Vulnerable carry</label>
+<label>Other fault <select id="fault"></select></label>
+<label><input type="checkbox" id="delta" checked> Target discrepancy</label>
+<output id="bill"></output><div id="grid"></div>
+Teal rows read closed products. Blue rows compare with the pre-service bits. Outlines show errors after inversion. Bit 0 is at the top.
+<output id="decoded" aria-live="polite"></output><div id="passage"></div></section>
+<details open><summary>03 &nbsp; Chain of dependencies</summary>WIRES_HERE</details>
+<details><summary>04 &nbsp; Full frontier</summary>FRONT_HERE</details>
+<script>
+const D=DATA_HERE, el=id=>document.getElementById(id),opt=(id,a)=>el(id).innerHTML=a.map(([i,n])=>'<option value="'+i+'">'+n+'</option>').join(''),name=i=>'ABCDE'[i],range=n=>Array.from({length:n},(_,i)=>i);
+let stop=9; opt('route',Object.keys(D.routes).map(w=>[w,Array.from(w,name).join('')]));opt('birth',range(8).map(i=>[i,i]));el('birth').value=2
+function draw(fresh=false){
+ const tag=el('bank').value,k=+el('birth').value,bad=+el('bad').checked,w=el('route').value,u=w.slice(0,stop),[g,r]=D.code[u],p=D.p.find(v=>v.tag==tag&&v.k==k&&v.bad==bad),n=9+k
+ const label=i=>i==-1?'none':i<0?'bit '+(-2-i):'slot '+i
+ if(fresh)opt('fault',[-1,...range(n).filter(i=>i!=7),...range(bad*p.b).map(i=>-2-i)].map(i=>[i,label(i)]))
+ const a=+el('fault').value,d=+el('delta').checked,actors=[6,1,8,5],odd=Array.from(u).filter(i=>actors[i]==a).length%2,e=d^odd
+ el('bar').innerHTML=Array.from('·'+w,(l,i)=>'<button class="'+(i<=stop?'on ':'')+(l=='4'?'next':'')+'" onclick="stopAt('+i+')">'+(i?name(l):'0')+'</button>').join('')
+ el('rank').innerHTML='Grade <b>'+g+'</b> · rank <b>'+r+'</b> of '+Object.values(D.code).filter(v=>v[0]==g).length+' (zero based) · reverse emits <b>'+(Array.from(u,name).reverse().join(' ')||'empty')+'</b><br>'+(stop==9?'Formal P = '+D.routes[w]+' · relative phase θ = '+(D.routes[w]^d):'Open prefix · no terminal phase claimed')
+ el('bill').innerHTML=n+' roles · '+p.b+' carry bits · '+p.d+' closed reads · '+p.cols.filter(c=>c>>p.d).length+' sampled roles per cut · '+(30+2*k)+' structural actions on a full return before toggles'
+ let v=(a>=0?p.cols[a]:a==-1?0:1<<(p.d-2-a))^(e*p.cols[7]),[j,f]=p.lookup[v]
+ el('grid').innerHTML='<table><tr><th>Slot</th>'+range(n).map(i=>'<th>'+i+'</th>').join('')+'<th>bit</th></tr>'+p.rows.map((row,h)=>'<tr><th>'+(h<p.d?'C':'T')+h+'</th>'+range(n).map(i=>'<td class="'+(row.includes(i)?h<p.d?'y':'t':'')+((i==7&&e)||i==a?' f':'')+'">'+(row.includes(i)?'1':'·')+'</td>').join('')+'<th>'+((v>>h)&1)+'</th></tr>').join('')+'</table>'
+ el('decoded').innerHTML='Inverse transport adds <b>'+odd+'</b> to the target discrepancy. Correct X by <b>'+f+'</b> and repair <b>'+label(j)+'</b>. Recovered stop discrepancy = '+(f^odd)+'.'
+ let T=range(n).map(()=>0);p.edges.forEach(([i,j],h)=>[i,j,9+h].forEach(z=>T[z]|=1<<h))
+ let skip=actors.map((i,h)=>T[i]&&T[i]!=T[7]?name(h):'').join(' ')
+ el('passage').innerHTML=skip.trim()?'<strong>Signed bypass possible for '+skip+'</strong> with only X writable.':'<b>Every hit needs its current actor</b> when only X is writable. This still cannot authenticate a wire.'
+}
+function stopAt(i){stop=Math.max(0,Math.min(i,9));draw()}
+for(let x of ['birth','bank','bad','fault','delta','route'])el(x).onchange=()=>draw(['birth','bank','bad'].includes(x))
+el('pop').onclick=()=>stopAt(stop-1);el('step').onclick=()=>stopAt(stop+1);draw(true)
+</script></html>
