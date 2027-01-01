@@ -195,6 +195,13 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/midnight/replay.sh (the midnight foundation: Force on a shared link)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/symmetry/replay.sh" 2>&1); rc=$?
 report "closure/symmetry/replay.sh (the symmetry law of selection)" $rc "$(echo "$out" | tail -1)"
+MLP=$(cd "$ML" && lake env sh -c 'echo $LEAN_PATH' | tr ':' '\n' | sed "s|^\./\./|$ML/|; s|^\./|$ML/|" | paste -sd:)
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" bash "$FW/../new/who-acts/replay.sh" 2>&1); rc=$?
+report "new/who-acts/replay.sh (Lincoln: who acts; the price of one act at a time)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/forced/replay.sh" 2>&1); rc=$?
+report "closure/forced/replay.sh (Ellis run 87: one thing to tell round a ring; the laws)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/time/replay.sh" 2>&1); rc=$?
+report "closure/time/replay.sh (Ellis run 88: time; the beat of gravity on the net)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

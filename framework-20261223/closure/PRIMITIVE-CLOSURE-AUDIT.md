@@ -641,7 +641,7 @@ is enacted next when several are possible (the midnight question, first half; li
   union of orbits (`set_law_invariant`). A supplied label needs at least as many values as the orbit of what it picks
   (`label_orbit_ge`). A random law gives equal weight within orbits, and one over n when there is one orbit
   (`one_orbit_uniform`); one always exists (`uniform_namefree`).
-- **Counts.** Runtime: forced 912, several kept 720, none kept 688 of 2,320 agreeing states; all at once never refused; no
+- **Counts.** Runtime, full symmetry (768 maps; corrected from 96 after the Lincoln session's audit): forced 1,136, several kept 0, none kept 1,184 of 2,320 agreeing states; all at once never refused; no
   order-dependent disagreement, so every law completes. Three bits: forced 26,292, several 6,048, none 4,104 of 36,444
   agreeing states; of 5,504 order-dependent disagreements, 2,464 have a kept end and 3,040 none, and a law that singles out
   nothing completes exactly at the first kind. There the least supplied name is log2 of the least end orbit, exactly (the
@@ -674,3 +674,44 @@ is enacted next when several are possible (the midnight question, first half; li
   work of the bend (Regge's form of Einstein's law), so Newton's law and the factor two follow from that premise on a flat
   net in four directions, to first order; the strength, the sign of time and waves are not derived. Weak gravity on such nets
   is known (Regge 1961; Roček and Williams), as the step says.
+
+### 17b. The symmetry law, attacked and corrected; Lincoln's "who acts"; Ellis runs 87 and 88 (rechecked here)
+
+- **Lincoln's attack** (`new/who-acts/`, pull request 14, head `b97c16225`; replay ALL PASS here, the two Mathlib files
+  compiled as logged). Taken in full in `closure/symmetry/SYMMETRY-LAW.md`:
+  - The runtime symmetries of the first version (96) were not the full symmetry of L: all 16 answer flips keep every rule
+    (checked here on the generators over all 6,561 pairs). With all 768 maps: forced 1,136, several kept 0, none 1,184. So
+    in the runtime a law that singles out nothing is unique wherever it exists.
+  - P2 implies N, but under P2 each send is decided alone, so only "all of it" is left; the forced single act needs the
+    weaker reading of decision 3.
+  - Part 4's exact criterion is completion through kept sets (`NF`); "some end is kept" is necessary, and sufficient only in
+    the full three-bit model. "Always enough" (part 5) is shown for three bits only.
+  - D7's tie-break is a name fixed once for all states; Lincoln's `ChainRound.total` (Mathlib): |G| = the product of the
+    alternatives at each act times the symmetry left, so one act at a time costs exactly log2 |G| bits. Part 9's 1 and 2
+    bits are log2 2 and log2 4. A seed, once read, is a name.
+  - The four ways hold for laws that read the present state (decision 4, P1); a kept history can break ties
+    (`history_breaks`).
+- **Lincoln, round 57 ("who acts", same pull request):** in the runtime, a law written in the constructions picks only a
+  kept send (`Mirror.lone_is_forced`); a name must carry at least as many values as the alternatives (`AuditChain.at_least`,
+  `no_use`); of the 1,232 agreeing pairs with incomparable sure sets, 704 forced, 528 need a name (sides named: 704, 432 a
+  law's choice of side, 96 a name). x and y alone: the first act needs a name, none after it if the order of making is kept.
+- **Ellis run 87** (`ba3d7ea47`; `closure/forced/` tree `86c9af5e7` after run 88's note; replay passes, 14 ok lines; Forced.lean
+  as logged): round a ring there is one thing to tell, the bend (`Forced.one_thing_to_tell`), and before it closes nothing;
+  a count round a link that answers to the link numbers at all is the bend to first order, and bends balance at each place;
+  in three directions one law and one strength; in four, the laws alike at every place are Regge's for the 10 numbers of a
+  metric and no others (counted exactly on the plain grid: 0, 1, 10, 81 for 2 to 5 directions). Put in, by Ellis's own
+  list: one number per link, news adds, no place has a position, near (only links that share a cell), two-way. Ellis's own
+  weakest points: "near" is not forced for acts (run 78); two-way is a reading; the count is on one pattern of cells; first
+  order; no novelty claimed for smooth space.
+- **Pusey, step 366 (reported, not pushed; waits for Billy):** the same count, reached separately: linear laws for small
+  changes of squared lengths that read one cell, are alike at each place, two-way, and blind to moving a point: 0, 1, 10
+  (and 81 in decimals) for 2 to 5 directions; the ten are one to one with symmetric 4 x 4 tables S, and Regge's law is S
+  the metric of the net. Two sessions, two programs, one count. [The agreement is mine to note; neither file rechecks the
+  other.]
+- **Ellis run 88** (`91e25e890`; `closure/time/` tree `d8fdd12bd`; replay passes, 11 checks, 0 not ok; Time.lean as logged):
+  news never grows in the core (`Time.acts_never_grow`: a turn done twice is nothing, so a row of acts shuffles meanings, and
+  on a finite register no reading grows); if each layer is settled by the ones before and news of each shape has a real
+  beat, then all that is square to the order of making is of the opposite kind: one time, the rest space (`one_against_all`,
+  `then_it_goes`); the exact beat of gravity on the grid; one metric for all news that reads lengths. Ellis's own weakest
+  joint, which I share: the register grows at every layer, so "one and the same row of acts on a finite register" is not yet
+  the situation of point 1.

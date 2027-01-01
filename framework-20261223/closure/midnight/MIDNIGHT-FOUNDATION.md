@@ -302,7 +302,12 @@ The words used in the native files are all dictionary words: `model`, `case`, `r
    which productive send is enacted next? The midnight answer left the same question ("When several distinctions can be
    supplied, does the expression's existing construction force which one is enacted next, or is the complete collection of
    available interactions itself the required result?", `main.md`, line 3976). Part 6 answers its second half in full: the
-   complete collection, and its end, are forced. Its first half stays open, with parts 8 and 9 giving the exact price.
+   complete collection, and its end, are forced. *Its first half is now answered* (`closure/symmetry/SYMMETRY-LAW.md`, and the
+   Lincoln session's `new/who-acts/`): a property of the constructions fixes the next send just when one productive send is
+   kept by every symmetry of the state. Under the runtime's full symmetry (768 maps) that is 1,136 of the 2,320 agreeing
+   states with a productive send, and 704 of the 1,232 whose sure sets are incomparable; the other 528 need a supplied name
+   (with the sides named: 704 forced, 432 a law's choice of side, 96 a name). This needs the weaker reading of decision 3;
+   under P2 only "all of it" is left.
 
 ## 8. Adversarial controls
 
