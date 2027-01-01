@@ -1,0 +1,155 @@
+import Std
+namespace Fresh
+
+-- Each list element denotes a history, so a repeated value counts repeatedly.
+structure Op where
+  start : Nat
+  width : Nat
+  mask : Nat
+  value : Nat
+
+def next (a : Op) (x j : Nat) := x ^^^ (((1 <<< j) - 1) <<< a.start)
+
+def play : List Op → Nat → List Nat
+  | [], x => [x]
+  | a :: p, x => (List.range (a.width+1)).flatMap fun j =>
+    let y := next a x j
+    if (y &&& a.mask) = a.value then play p y else []
+
+theorem compose (p q : List Op) (x : Nat) :
+    play (p ++ q) x = (play p x).flatMap (play q) := by
+  induction p generalizing x with
+  | nil => simp [play]
+  | cons a p ih =>
+    simp only [List.cons_append, play, List.flatMap_assoc]
+    congr 1
+    funext j
+    by_cases h : (next a x j &&& a.mask) = a.value <;> simp [h, ih]
+
+theorem one (p q : List Op) (x y : Nat) (h : play p x = [y]) :
+    play (p ++ q) x = play q y := by simp [compose, h]
+
+theorem dead (p q : List Op) (x : Nat) (h : play p x = []) :
+    play (p ++ q) x = [] := by simp [compose, h]
+
+def rebase (k : Nat) (a : Op) : Op :=
+  { a with value := a.value ^^^ (k &&& a.mask) }
+
+theorem cancel (u v k : Nat) : (u ^^^ k = v ^^^ k) ↔ u = v := by
+  constructor
+  · intro h
+    have a := congrArg (fun x => x ^^^ k) h
+    simpa [Nat.xor_assoc] using a
+  · intro h; rw [h]
+
+theorem translate (k x : Nat) (p : List Op) :
+    play (p.map (rebase k)) (x ^^^ k) = (play p x).map (fun y => y ^^^ k) := by
+  induction p generalizing x with
+  | nil => simp [play]
+  | cons a p ih =>
+    have step (j : Nat) : next (rebase k a) (x ^^^ k) j = next a x j ^^^ k := by
+      unfold next
+      simp only [rebase, Nat.xor_assoc]
+      rw [Nat.xor_comm k]
+    simp only [List.map_cons, play, List.map_flatMap, step]
+    change List.flatMap _ (List.range (a.width+1)) = List.flatMap _ _
+    congr 1
+    funext j
+    simp only [show (rebase k a).mask = a.mask by rfl, Nat.and_xor_distrib_right,
+      show (rebase k a).value = a.value ^^^ (k &&& a.mask) by rfl, cancel]
+    by_cases h : (next a x j &&& a.mask) = a.value <;> simp [h, ih]
+
+def pair (i j : Nat) (x y : Bool) : Nat := (x.toNat <<< i) ^^^ (y.toNat <<< j)
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 12000000
+
+def locate (d : Nat) (a : Op) : Op :=
+  ⟨a.start+d, a.width, a.mask <<< d, a.value <<< d⟩
+
+theorem shiftCancel (u v d : Nat) : (u <<< d = v <<< d) ↔ u = v := by
+  constructor
+  · intro h
+    have a := congrArg (fun x => x >>> d) h
+    simpa using a
+  · intro h; rw [h]
+
+theorem place (d x : Nat) (p : List Op) :
+    play (p.map (locate d)) (x <<< d) = (play p x).map (fun y => y <<< d) := by
+  induction p generalizing x with
+  | nil => simp [play]
+  | cons a p ih =>
+    have step (j : Nat) : next (locate d a) (x <<< d) j = next a x j <<< d := by
+      simp only [next, locate, Nat.shiftLeft_xor_distrib, Nat.shiftLeft_add]
+    simp only [List.map_cons, play, List.map_flatMap, step]
+    change List.flatMap _ (List.range (a.width+1)) = List.flatMap _ _
+    congr 1
+    funext j
+    simp only [show (locate d a).mask = (a.mask <<< d) by rfl,
+      show (locate d a).value = (a.value <<< d) by rfl, ← Nat.shiftLeft_and_distrib, shiftCancel]
+    by_cases h : (next a x j &&& a.mask) = a.value <;> simp [h, ih]
+
+theorem spectator (z x : Nat) (p : List Op) (outside : ∀ a ∈ p, z &&& a.mask = 0) :
+    play p (x ^^^ z) = (play p x).map (fun y => y ^^^ z) := by
+  have base : p.map (rebase z) = p := by
+    refine Eq.trans (List.map_congr_left (g := id) (f := rebase z) (l := p) ?_) ?_
+    · intro a h; simp [rebase, outside a h]
+    · simp
+  have h := translate z x p
+  rw [base] at h
+  exact h
+
+theorem insertPulse (p : List Op) (x y z d k : Nat)
+    (done : play p x = [y])
+    (hidden : ∀ a ∈ p.map (locate d), z &&& a.mask = 0) :
+    play ((p.map (locate d)).map (rebase k)) (((x <<< d) ^^^ z) ^^^ k) =
+      [((y <<< d) ^^^ z) ^^^ k] := by
+  rw [translate, spectator _ _ _ hidden, place, done]
+  rfl
+
+#print axioms shiftCancel
+#print axioms place
+#print axioms spectator
+#print axioms insertPulse
+
+-- INSERT
+-- A fresh binary input and its separately charged destructive clear.
+theorem freeBit : play [⟨0, 2, 2, 0⟩] 0 = [0,1] := by decide +kernel
+
+theorem clearBit : ∀ x : Bool, play [⟨0, 2, 3, 0⟩] x.toNat = [0] := by decide +kernel
+
+def passes (a b : Bool) : Nat := (play jointOrder (pair 2 5 a b)).length
+
+def meetCount (a b c : Bool) : Nat :=
+  passes a c * passes b c * passes (!(xor a c)) (xor b c)
+
+theorem uniqueAnd (a b c : Bool) :
+    meetCount a b c = if c = (a && b) then 1 else 0 := by
+  simp only [meetCount, passes, jointOrder_exact]
+  cases a <;> cases b <;> cases c <;> decide
+
+-- A preceding multiplicity and any continuation on the generated value.
+theorem extension (n : Nat) (a b : Bool) (future : Bool → Nat) :
+    n * meetCount a b false * future false + n * meetCount a b true * future true =
+      n * future (a && b) := by
+  simp only [uniqueAnd]
+  cases a <;> cases b <;> simp
+
+theorem free4 : play [⟨0, 4, 2, 0⟩] 0 = [0,1] := by decide +kernel
+
+theorem clear4 : ∀ x : Bool, play [⟨0, 4, 3, 0⟩] x.toNat = [0] := by decide +kernel
+
+#print axioms free4
+#print axioms clear4
+#print axioms freeBit
+#print axioms clearBit
+#print axioms uniqueAnd
+#print axioms extension
+
+
+#print axioms compose
+#print axioms one
+#print axioms dead
+#print axioms cancel
+#print axioms translate
+end Fresh
