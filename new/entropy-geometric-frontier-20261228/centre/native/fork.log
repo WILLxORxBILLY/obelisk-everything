@@ -1,0 +1,31 @@
+F02: Boolean functions of n inputs with at most two essential coordinates number 2 + 2n + 10 C(n,2), n = 1 to 4 (all 65,536 at n = 4): True
+F05: F = abc has D_aD_bF = c, D_aD_cF = b, D_bD_cF = a, D_aD_bD_cF = 1, so at 0 every pairwise test is 0 while the triple effect is present: True
+F01: with Pauli words for the 4 vectors of F2^2, UVUV = (-1)^beta(u,v) I on all 16 pairs: ten +I and six -I: True
+F07: S = H2((1 + r)/2) is 1 bit at the center, 0.811 halfway and 0 at the rim; cone exterior 0, 43.75, 75, 93.75, 100 percent at heights 0, .25, .5, .75, 1: True
+F07: with alpha = 2 arcsin(1/8), a gap 2 pi/n above alpha (n <= 25) makes a balanced oriented interaction impossible, a double gap above alpha (n <= 50) forces the successor pairing, and from 51 several are possible: True
+F07: at n = 52 the second-successor pairing splits into gcd(2,52) = 2 cycles of 26, the successor pairing is one 52-cycle: True
+F09: I - W^2 = (1 - m^2)/2 [[1,-1],[-1,1]], exactly for p = 0, 1/100, ..., 1: True
+F11: E(s,w) = k - min(k, w, floor((s+w)/m)) at k = m = 8, w = 4 recovers 0, 1, 2, 3, 4, 4 (worst remaining 8, 7, 6, 5, 4, 4) as the budget grows, and E = k - w first at s = w(m - 1) = 28: True
+P00: for every a, x with B(a,x) = 1 in F2^4 and F2^6, exactly the three ordered pairs (a,x), (c,a), (x,c), c = a + x, give T_u T_v = T_a T_x: True
+F05 (F0131): in F2^4, for every subspace K and every a, the turn by a respects the cosets of K exactly when a is in K or silent to K (also proved in Lean, 1.19 row 98): True
+F04: AB, BA, AC, CD generate exactly AD, BC, BD; with observations that record whether a composition is defined, the classes are 3, 4, 4, 7 as stated: True
+F04: over all 4,096 directed graphs on four ports there are 355 composition-closed families (the labelled preorders on 4 points), and 1,646 graphs whose starting operands lose distinctions when an observation records the composed line: True
+  (the example's 3, 4, 4, 7 holds when observations record definedness, the count 1,646 when they record the composed line; I found no one reading giving both)
+Fork 5:47 AM, line 484: every reduced rational unit vector with denominator up to 2,000 (640 in the first quadrant) has an odd denominator and exactly one odd numerator, so a zero-sum population is even; no 3 of the 36 rational unit vectors with denominators up to 25 sum to zero: True
+Fork 5:47 AM, lines 505 to 556: 96 - 50 = 46 locally possible interactions become impossible at n = 50; the two pairings at n = 52 use 2 x 52 = 104; with equal weight H(Y|X) = 1 and I(X;Y) = log2 52 - 1: True
+midnight G00726: for F = x + y + zw, deterministic local replies win at most 75%, the best quantum strategy cos^2(pi/8) = 85.3553% (also found by a grid search over angles), and one bit (z) gives 100%: True
+midnight G00727: of the 16^3 = 4,096 systems of three Boolean decisions with pairwise constraints, 1,296 have exactly one solution, and repeating R_ij <- R_ij n (R_ik o R_kj) leaves exactly the globally possible pairs in every system: True
+F01 (S13 G01191): with H(y,x) = (-1)^(sum y_i (x_i + x_(i+1))) and D = 2^(-n/2) H on a ring, D^T D = D D^T = I + G, DG = GD = D, D^2 = T(I + G), X_i D = D Z_i Z_(i+1) and D X_i = Z_(i-1) Z_i D, exactly for n = 2 to 6: True
+Fork 3:46 AM: with turns by the four ports plus one added actor and an observation inside the A-B region, the observable-future states number 4 for 0, A, B, C, D, A+B, C+D and 16 for each of the nine mixed actors, as in the record's table (the observation is my reading): True
+Fork 3:46 AM: B+C compares [1,0,0,1] with A, B, C, D, and its turn updates the readings as a' = a+b+c, b' = b, c' = c, d' = d+b+c (so a'+d' = a+d): True
+Fork geometry, lines 357 to 415: from 2(1-h) = p.q and 2r = |p||q|, the identity (p.q)^2 + [p,q]^2 = |p|^2|q|^2 gives 4(r^2 - (1-h)^2) = [p,q]^2 (2,000 exact rational cases), and h >= 1 - |cos theta| gives 0.0341, 0.1340, 0.2929, 0.5000, 0.7412 at 15 to 75 degrees: True
+Fork geometry, line 584: the sharp return bound 1 - sqrt(63)/8 = 0.00784326 equals 1 - cos(alpha/2) for the same cap alpha = 2 arcsin(1/8): True
+Fork midnight G01202: configurations 3, 18, 216, 5,184, 248,832 (3^n graphs-and-states) with 3, 18, 204, 4,224, 158,832 unique terminal results (totals 254,253 and 163,281), by simulating every acquisition order; the boundary criterion agrees in every case: True
+Fork midnight G01199: for all 64 labelled graphs on four sites, with rank r of the incidence matrix over F2, the signed matrix has real rank 2^r with equal singular values (entanglement entropy r bits) and the observations fall in 2^r classes: True
+Fork midnight G01183: of 65,536 ordered pairs of 3-input Boolean functions, 64,372 share an essential coordinate and 312 = 3(64) + 3(5)(8) fuse productively (some decoder that takes both values on the occurring inputs is unchanged when the shared coordinates vary), and 65,536 x 256 = 16,777,216 pair-and-target tests: True
+Fork midnight G01183: for f = 1 + a + bc and g = bc + d exactly XOR and XNOR survive besides constants (the exterior a + d), and with g = (b or c) + d only the constant decoders survive: True
+Fork 5:47 AM, lines 171 to 252: the centre keeps 3 numbers of a 6-point rim population (rank 3, invisible dimension 6 - 3); a population is balanced exactly when its weighted directions cancel; xz is not in the row span, while 2 + 3x - z is: True
+midnight 1:00 AM: on the path A-B-C-D, with A observing its comparison, the observable-future states are 2, 4, 8, 16 as B, then C, then D may act; and b_p(T_a x) = b_p(x) + beta(p,a) b_a(x) for all p, a, x: True
+midnight 1:00 AM: the four change-sets make each reading lie in exactly two junctions (K4, readings as edges), there are exactly 12 pairs that meet at one junction (the proof applications), and the six readings have only 3 distinct comparison profiles: True
+midnight 1:00 AM: with four Majorana generators, E_ij = g_i g_j has E^2 = -I, E_ij E_jk = E_ik and (1/2)[E_ij, E_jk] = E_ik, and conjugating each of the 6 pair operators by each U_ij = (I + E_ij)/sqrt 2 gives, up to sign, the pair with i and j exchanged: all 36 contact actions: True
+PASS

@@ -82,6 +82,8 @@
 
 **41 · The cost of undoing a sign** · [Unlabelled rollback, four peaks and the ordering threshold](rollback/README.md) · [Report](rollback/Report.pdf) · [Atlas](rollback/atlas/Atlas.html) · [Eleven plates](rollback/atlas/Plates.pdf) · [Replay](rollback/Replay.md)
 
+**42 · When the centre survives** · [The exit obstruction, sharp reusable score and seven-tap trigger](centre/README.md) · [Report](centre/Report.pdf) · [Interactive atlas](centre/atlas/Atlas.html) · [Replay](centre/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
