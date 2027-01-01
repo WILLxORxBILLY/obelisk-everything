@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBELISK 18 · The cost of feedback</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(96%,1170px);background:#101820;color:#f3f0e8;font:16px/1.5 system-ui}header,nav,aside,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0;color:#b0bfcc;font:14px monospace}h1{font:clamp(32px,5vw,62px)/1 Georgia;margin:13px 0}nav{margin:22px 0 0}aside{padding:14px 0;min-height:80px}button,select{background:#1a2d3a;color:inherit;padding:9px 13px;border:1px solid #456173;border-radius:5px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:white}button.on{color:#0d1720;background:#90efcf}#save{margin-left:auto}label{display:flex;align-items:center;gap:8px}input{accent-color:#90efcf;max-width:33vw}main{overflow:auto;border:1px solid #364955;border-radius:7px}svg{display:block;width:100%;min-width:740px}article{max-width:960px;color:#c5d3df}a,strong{color:#90efcf}footer{line-height:1.7}output{min-width:30px;font-family:monospace}
+</style>
+<header><strong>OBELISK  /  PAPERS 18</strong> F18 · REVERSIBLE PROGRAMS</header>
+<h1>The cost of feedback</h1>Two changing profiles, one fixed program and a workspace that returns to its start.
+<nav><button>01 &nbsp; Execute</button><button>02 &nbsp; Feedback</button><button>03 &nbsp; Signed cuts</button><button>04 &nbsp; Contact plate</button><button id="save">Save SVG ↓</button></nav>
+<aside></aside><main></main><p id="status" aria-live="polite"></p><article></article>
+<footer>ZERO-BASED ACTORS · BINARY FIELD <span><a href="Feedback.md">Proof</a> / <a href="Sign.md">Phase law</a> / <a href="Contacts.step">STEP</a> / <a href="Contacts.stl">STL</a></span></footer>
+<script>
+const d=DATAHERE,$=q=>document.querySelector(q),seq=n=>Array.from({length:n},(_,i)=>i),sum=v=>v.reduce((a,b)=>a+b,0)
+let page=0,s,iv,bg='#12212c',paper='#efeee3',mut='#a3b7c8',mint='#90efcf',sky='#82b9fc',amber='#ffc278',red='#fe907a',grid='#314754'
+function text(x,y,t,c=paper,n=16,a='start',f='monospace'){s+='<text x="'+x+'" y="'+y+'" font-family="'+f+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+a+'">'+t+'</text>'}
+function line(x,y,u,v,c=grid,w=1){s+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,c,r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function dot(x,y,r,c){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function start(t,l){s='<svg viewBox="0 0 1120 654" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+t+'"><title>'+t+'</title>';rect(0,0,1120,654,bg);text(30,36,'0'+(page+1)+'    /    '+l,mint,15);text(30,80,t,paper,34,'start','Georgia');line(30,104,1090,104)}
+function end(note,status,about){line(30,601,1090,601);text(30,634,note,mut,15);$('main').innerHTML=s+'</svg>';$('#status').textContent=status;$('article').textContent=about}
+const bit=(x,i)=>x>>i&1,code=x=>seq(5).map(i=>bit(x,i)).join(''),raw=i=>2*(i>>1)+3*(i%2)
+function B(x,y){let b=0;for(let i=0;i<10;i++)if(bit(x,i)){b^=bit(y,i^1);if(i%2){if(i>1)b^=bit(y,i-2);b^=bit(y,i+2)}}return b}
+function run(x,drop=-1){
+ let v=[sum(seq(5).map(i=>bit(x,i)<<(2*i))),2],states=[v.slice()],hits=[]
+ d.cc.forEach(([r,i],j)=>{let a=i<0?v[1-r]:1<<i,h=B(v[r],a);if(j!=drop)v[r]^=a*h;states.push(v.slice());hits.push(h)})
+ return {states,hits}
+}
+const tables=seq(32).map(i=>run(i))
+function gate(){
+ let x=+$('#input').value,t=+$('#turn').value,o=+$('#omit').value-1,{states,hits}=run(x,o)
+ let done=states[34],ok=done.join()==tables[x].states[34].join(),q=states[t]
+ start('Compute, transfer, restore','RAW BANK    /    INPUT '+code(x)+'    /    TURN '+t+' OF 34')
+ for(let r of [0,1]){let x0=36+r*545;text(x0,143,r?'Y    /    workspace':'X    /    data',r?amber:mint,18)
+ for(let i=0;i<5;i++){let a=x0+47+i*100;line(a,205,a,280,grid,4);if(i<4)line(a,280,a+100,280,grid,4)
+ for(let k=0;k<2;k++){let y=205+k*75,j=2*i+k,c=bit(q[r],j)?(r?amber:mint):grid;dot(a,y,25,c);text(a,y+6,(k?'S':'L')+i,c==grid?mut:bg,16,'middle');text(a,y+(k?44:-34),'a'+raw(j),mut,13,'middle')}}}
+ let X=i=>47+i*30.6
+ for(let [k,n,l]of [[0,16,'COMPUTE'],[16,2,'X'],[18,16,'RESTORE']]){line(X(k),359,X(k+n)-5,359,sky,2);text(X(k)+5,382,l,sky,14)}
+ d.cc.forEach(([r,i],k)=>{let a=X(k);rect(a,393,26,43,k==o?red:hits[k]?r?amber:mint:grid,2);text(a+13,420,i<0?(r?'X':'Y'):raw(i),k==o||hits[k]?bg:mut,14,'middle');if(i<0)line(a,441,a+26,441,sky,3)})
+ line(X(t)-2,385,X(t)-2,457,paper,2)
+ text(42,478,t?('Last turn   '+t+'   /   '+(t-1==o?'omitted':hits[t-1]?'hit':'miss')):'Ready',paper,18)
+ text(580,478,'Final record   '+(ok?'correct':'altered'),ok?mint:red,18)
+ text(42,526,'Input   '+code(x)+'     ·     Final leaves   '+code(sum(seq(5).map(i=>bit(done[0],2*i)<<i))),paper,18)
+ text(42,566,'Y restored    '+(done[1]==2?'yes':'no')+'      /      Failed inputs under omission    '+(o<0?0:d.deletions[o])+' of 32',mut,16)
+ end('Lit nodes are present coefficients. Bars encode hits on X or Y. Blue underlines mark moving actors.',ok?'The final pair matches the specified update.':'The omitted instruction changes at least one final profile.','Input bits run from leaf 0 to leaf 4. Leaves 0 and 2 control the paired flip of leaves 3 and 4. Step through the two middle turns or remove an instruction. Each deletion changes at least eight of the 32 inputs. The full raw word was checked on every one.')
+}
+function feedback(){
+ let n=+$('#bits').value,r=+$('#cycle').value,cy=+$('#edge').value
+ start('A return path changes the dimension bound',n+' LOGICAL BITS   /   '+r+' ROLES')
+ for(let i of seq(r)){let point=j=>[253+170*Math.cos(j*2*Math.PI/r-1.57),338+170*Math.sin(j*2*Math.PI/r-1.57)]
+ let [x,y]=point(i),[u,v]=point(i+1),dx=u-x,dy=v-y,z=Math.hypot(dx,dy);dx/=z;dy/=z
+ let a=x+dy*6,b=y-dx*6,p=u-dx*25+dy*6,q=v-dy*25-dx*6,c=i==r-1?(cy?grid:amber):mint
+ line(a,b,p,q,c,3);for(let k of [-1,1])line(p,q,p-11*dx+k*5*dy,q-11*dy-k*5*dx,c,3)}
+ for(let i of seq(r)){let x=253+170*Math.cos(i*2*Math.PI/r-1.57),y=338+170*Math.sin(i*2*Math.PI/r-1.57)
+ dot(x,y,22,i?grid:mint);text(x,y+6,i?'R'+i:'X',i?paper:bg,16,'middle')}
+ text(253,565,cy?'Last edge removed':'All relays restored',cy?red:mint,18,'middle')
+ let X=i=>552+(i-4)*2,Y=v=>498-v*1.31
+ for(let i of [0,64,128,192,256]){let y=Y(i);line(548,y,1066,y);text(536,y+5,i,mut,13,'end')}
+ text(546,137,'log₂ profile dimension',mut)
+ for(let j=4;j<261;j++){line(X(j),Y(j),X(j+1),Y(j+1),amber,3);line(X(j),Y(Math.log2(2*j+4)),X(j+1),Y(Math.log2(2*j+6)),mint,3)}
+ line(X(n),150,X(n),510,sky);dot(X(n),Y(n),6,amber);dot(X(n),Y(Math.log2(2*n+4)),6,mint)
+ for(let i of [4,64,128,192,261])text(X(i),528,i,mut,14,'middle')
+ text(553,558,'Acyclic  2^'+n,amber,17);text(850,558,'Cycle  '+(2*n+4),mint,17)
+ end('Horizontal axis is data bits. Orange is the exact clean acyclic minimum. Green is a construction.',cy?'The acyclic lower bound applies regardless of the number of roles.':'After placement, local Toffoli takes '+(34+4*(r-2)+4*(r%2))+' issued turns.','The graph gives permission to use the changing source at the next role. It does not determine whether an encounter happens. An acyclic machine with hidden state still needs exponential dimension for this reusable gate interface.')
+}
+function cuts(){
+ let k=+$('#cut').value
+ start('Identical complete advance, different prefix costs','527 ACTORS   /   CUT '+k)
+ for(let j of [0,1]){
+ let R=j?d.optimized:d.standard,y=260+206*j,X=i=>67+1.9*i
+ text(40,y-112,j?'Commuting reorder':'Published sequence',paper,24,'start','Georgia')
+ text(1072,y-112,'cut rank '+R[k]+'   /   sum '+sum(R),j?mint:amber,17,'end')
+ for(let i of [0,1,2]){line(66,y-39*i,1070,y-39*i);text(48,y-39*i+6,i,mut,14)}
+ R.forEach((v,i)=>{if(v)rect(X(i),y-39*v,1.5,v*39,j?mint:amber)})
+ line(X(k),y-98,X(k),y+7,sky,2);dot(X(k),y-R[k]*39,4,paper)
+ for(let i of [0,128,256,384,527])text(X(i),y+25,i,mut,14,'middle')}
+ text(42,547,'Published   '+d.order.slice(Math.max(0,k-4),k).map((v,i)=>Math.max(0,k-4)+i).join('  ')+'  |  '+seq(Math.min(4,527-k)).map(i=>k+i).join('  '),amber,15)
+ text(563,547,'Reordered   '+d.order.slice(Math.max(0,k-4),k).join('  ')+'  |  '+d.order.slice(k,k+4).join('  '),mint,15)
+ end('Height is the exact number of Boolean products for the requested sign at one cut, given linear inputs.',k==1?'The split twin requires one exterior grade distinction.':'A complete pass has zero quadratic cost in the ordered convention.','At each cut the sign is linear up to the binary pairing between the two sides. Its product cost is the rank of that cross matrix. Only commuting neighbors were exchanged. The totals price independent recalculation at every cut.')
+}
+function card(){
+ let j=+$('#column').value-1,a=+$('#angle').value*Math.PI/180
+ start('A tactile record of every effective turn','CONTACT PLATE   /   152 × 140 × 3 mm')
+ function P(x,y,z=0){x-=76;y-=70;return [361+3.38*(x*Math.cos(a)-y*Math.sin(a)),356+2.12*(x*Math.sin(a)+y*Math.cos(a))-3.1*z]}
+ let outline=[[0,4],[4,0],[152,0],[152,140],[0,140]]
+ for(let z of [0,1,2,3])s+='<polygon fill="'+(z==3?'#aac2cc':'#486175')+'" points="'+outline.map(p=>P(...p,z).join(',')).join(' ')+'"/>'
+ for(let i of seq(32))for(let k of seq(34)){
+ let [x,y]=P(7+4*k+3*(k>=16)+3*(k>=18),7+4*i,3),r=d.cc[k][1]<0?1.5:1.05
+ if(tables[i].hits[k])s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+3.38*r+'" ry="'+2.12*r+'" fill="'+(k==j?'#9d3a1a':bg)+'"/>'
+ else if(k==j)dot(x,y,2.1,'#9d3a1a')}
+ rect(736,128,353,433,'#192f3e',7)
+ text(759,170,'TURN '+(j+1)+' / 34',amber,21);text(759,217,'Effective inputs',mut,16)
+ text(759,265,sum(tables.map(t=>t.hits[j]))+' of 32',paper,31)
+ text(759,318,'Hole diameter',mut);text(759,356,d.cc[j][1]<0?'3.0 mm · moving':'2.1 mm · fixed',mint,21)
+ text(759,419,'Deletion failures',mut);text(759,456,d.deletions[j]+' of 32',paper,23)
+ text(759,524,'320 holes · 1 solid',mut)
+ end('Notch marks input zero. The selected column has red holes for hits and small red dots for misses.','32 inputs × 34 turns. Each through-hole marks a positive comparison.','The two gaps separate computation, transfer and restoration. The lightweight view projects the same hole coordinates used by the CAD builder. The STEP solid was reimported and checked against all measured hole centers and radii. This plate is a data model, not an actuator.')
+}
+const slider=(id,a,b,x)=>'<label>'+id+' <input id="'+id+'" type="range" min="'+a+'" max="'+b+'" value="'+x+'"><output>'+x+'</output></label>'
+const select=(id,list,k)=>'<label>'+id+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'" '+(i==k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
+function render(){[gate,feedback,cuts,card][page]()}
+function stop(){clearInterval(iv);if($('#play'))$('#play').textContent='Play'}
+function go(i){stop();page=i;document.querySelectorAll('nav button').forEach((b,j)=>b.className=i==j?'on':'')
+ $('aside').innerHTML=[select('input',seq(32).map(code),5)+slider('turn',0,34,16)+'<button id="play">Play</button>'+select('omit',['None',...seq(34).map(i=>i+1)],0),slider('bits',4,261,128)+slider('cycle',2,12,5)+select('edge',['Closed','Open'],0),slider('cut',0,527,139),slider('column',1,34,17)+slider('angle',-40,40,22)][i]
+ if(i==0)$('#play').onclick=()=>{if($('#play').textContent=='Pause'){stop();return}$('#play').textContent='Pause';let t=$('#turn');if(t.value==34)t.value=0;iv=setInterval(()=>{t.value=+t.value+1;t.nextElementSibling.value=t.value;render();if(t.value==34)stop()},240)}
+ render()}
+$('aside').oninput=e=>{stop();if(e.target.type=='range')e.target.nextElementSibling.value=e.target.value;render()}
+document.querySelectorAll('nav button:not(#save)').forEach((b,i)=>b.onclick=()=>go(i))
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk18-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+go(0)
+</script></html>
