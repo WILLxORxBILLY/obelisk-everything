@@ -970,6 +970,21 @@ Step 240's open item. Step 260.
 
 ---
 
+### Run AR. Any number of uses of x: is the bill bounded by the acts, whatever the world?
+
+The frontier left by step 260 (hard problem 2). Step 264.
+
+**Collision.** For three or more uses only a bound that grows with the world's size was known. A bill that depended on the world would not be one bill.
+
+**Report.**
+1. *A general construction: readings go down through segments and meetings, one product each; a fixed turn moves across; two uses meet in a quadratic form of rank at most the fixed turns between them.* [register programs built and checked by the scan]
+2. *Its count: products <= 8uP + 5u^2 + 3u + floor(u^2 F/4) <= (13u + u^2/4)(turns + 1), free of the world.* [on paper; checked on every program; measured about 1.4 u turns]
+3. *Any program, with reuse and several comparings: at most turns x things, by the pair table.* [checked]
+
+**Outcome.** Force: for each fixed number of uses the register's count is a fixed multiple of the acts at most, whatever the world; for every program at most quadratic. Open: a uniform linear bound, and the factor 1.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
