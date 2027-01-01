@@ -1,0 +1,72 @@
+Lean 4.36.0, Std
+
+Residual.lean SHA-256 c5267327425c93dfd76b6654f83f2db6b7bab61df350785248654022c5a2068a
+'Reuse.zero_add' depends on axioms: [propext, Quot.sound]
+'Reuse.add_zero' depends on axioms: [propext, Quot.sound]
+'Reuse.add_self' depends on axioms: [propext, Quot.sound]
+'Reuse.add_comm' depends on axioms: [Quot.sound]
+'Reuse.add_assoc' depends on axioms: [Quot.sound]
+'Reuse.undo' depends on axioms: [propext, Quot.sound]
+'Reuse.cancel' depends on axioms: [propext, Quot.sound]
+'Reuse.remaining' depends on axioms: [propext, Quot.sound]
+'Reuse.delta_append' depends on axioms: [propext, Quot.sound]
+'Reuse.cut' depends on axioms: [propext, Quot.sound]
+'Reuse.residual_cut' depends on axioms: [propext, Quot.sound]
+'Reuse.residual_step' depends on axioms: [Quot.sound]
+'Reuse.on_budget' depends on axioms: [propext, Quot.sound]
+'Reuse.common_suffix' depends on axioms: [propext, Quot.sound]
+'Reuse.distinguish' depends on axioms: [propext, Quot.sound]
+'Reuse.fixed_iff' depends on axioms: [propext, Quot.sound]
+'Reuse.dead_iff' does not depend on any axioms
+'Reuse.all_targets' depends on axioms: [propext, Quot.sound]
+
+Reverse.lean SHA-256 26280d0fc956e3ec79e9666b23a1022c367463386b478a3cfb37e6c6748985d9
+'Reuse.converse' depends on axioms: [propext, Quot.sound]
+'Reuse.free_inverse_iff' depends on axioms: [propext, Quot.sound]
+'Reuse.constrained_converse' depends on axioms: [propext, Quot.sound]
+'Reuse.known_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.rank_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.mapped_distinct' depends on axioms: [propext, Quot.sound]
+'Reuse.rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.labelled_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.guardConverse' does not depend on any axioms
+'Reuse.guardRoundTrip' does not depend on any axioms
+'Reuse.split_recovery' depends on axioms: [propext, Quot.sound]
+'Reuse.loss_iff' depends on axioms: [propext, Quot.sound]
+'Reuse.supplement' does not depend on any axioms
+
+Transport.lean SHA-256 7f58e482d29e2a94aabb65184718bc406ed662f84360390dbc7e59443398948c
+'Reuse.Transport.join' does not depend on any axioms
+'Reuse.Transport.append_disp' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.translation' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.same_tag' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.fixed_tag' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.twice' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.gauge_path' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.gauge_loop' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.conjugacy' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.loops_zero' does not depend on any axioms
+'Reuse.Transport.loops_add' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.faithful_iff' depends on axioms: [propext, Quot.sound]
+'Reuse.Transport.trivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiler.lean SHA-256 0ba53fdafe45171b5bc0ac12d6ff703a040181fc1e361e54dd7cbf86464eeef9
+'Reuse.Compiler.exact_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.Compiler.consume' depends on axioms: [propext, Quot.sound]
+'Reuse.Compiler.right_stable' depends on axioms: [propext, Quot.sound]
+'Reuse.Compiler.recover_here' depends on axioms: [propext]
+'Reuse.Compiler.condition_stable' does not depend on any axioms
+'Reuse.Compiler.right_derivative' depends on axioms: [propext, Quot.sound]
+'Reuse.Compiler.unique_endpoint' depends on axioms: [propext, Quot.sound]
+'Reuse.Compiler.nonblank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.Compiler.payload_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reuse.Compiler.reached_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Limits.lean SHA-256 3a768f321b639653da5bbad66ce34127418925a9766a9753809bcb4e68c6aaea
+'Reuse.Limits.both_live' depends on axioms: [propext, Quot.sound]
+'Reuse.Limits.gross_diff' does not depend on any axioms
+'Reuse.Limits.trimmed_same' depends on axioms: [propext, Quot.sound]
+'Reuse.Limits.other_target_diff' depends on axioms: [propext, Quot.sound]
+'Reuse.Limits.neutral_loops' does not depend on any axioms
+'Reuse.Limits.no_gauge' depends on axioms: [propext, Quot.sound]
