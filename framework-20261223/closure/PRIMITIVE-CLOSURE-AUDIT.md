@@ -289,3 +289,75 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 
 **Step 306 (the Pusey session; landed at `6df3e8630`, rechecked here: `checks/LookBack.lean`, Mathlib, 6 theorems, axioms as logged; `LookBackScan.py` as logged, with `LineScan.py` beside it; `74a_one_look_two_things.obl`, 13 judgments, each refused when flipped alone):** in the growing register, in step, no rule that sorts a round into a bounded number of levels, and none that looks back a fixed number of steps, keeps all shares near even for every order inside its levels. So even shares at every moment cost a look back without a bound, or chance. It uses section 11's bound for any number of levels. If it holds, it prices step 302's rule: the shape of the whole past is needed.
 
+## 13. The three problems on two lines (Jan 1, later; Billy: "keep going. lets get some fucking breakthroughs")
+
+**The statement.** Take two supplied lines and nothing else of Billy's beyond the register:
+- **(S1) "It goes on":** the run never stops. It can never be found wrong (Lincoln's `neither_is_testable`), and nothing below derives it.
+- **(S2) First come, first served,** in its name-free form (step 302: acts are compared by the shapes of their makers' pasts, the younger first). It can be tested, since it only forbids records. It reads the whole past (step 306 shows that it must). It gives up "only those two" (H-two), because it compares an act with other ready acts.
+
+From S1 and S2 follow, in the register:
+1. **"All of it" becomes a theorem, not a hypothesis.** Every act that is ever ready is done at some step (`checks/GoesOnOrder.lean`: `ready_is_done`, Mathlib, standard axioms). With the depth induction closed too, every act is done (`all_done`): an act is ready once the acts that made its makers are done, and each of those is less deep. S1 enters as the run having a next act at every step (`pick : ℕ → Act`). The premise needed is that each key has finitely many acts at or below it, which holds for birth ranks and for shape ranks. So H-all, with both orders of each two, is derived.
+2. **The native minus is then forced** (Lincoln, `Both.all_brings_it`). In the exact run it stands after the second act (`closure/two_lines.py`, signed words with squares −1, the chain's pair).
+3. **So the sign reference is a native fact, not a supplied one.** [x, y] and [y, x] are both held, mean the same and have opposite words. That is a set of held things adding up to nothing, where step 286 says a sign is a fact. Forks keep such sets (step 298), and one more act plus one bit of reading shows the sign for made things (step 282).
+4. **The completed measure is even in linked frames** (step 162, Entropy 37 section 1). **The experienced measure is even at every moment** from the round step 302 names (checked there at every level boundary up to about 10²⁶ things).
+5. **In the bare frame FCFS keeps the rounds exactly.** The counts at the round ends are step 58's (1, 1, 2), (5, 5, 2), (21, 21, 50), (2101, 2101, 882), and every act whose makers are at most d deep is done by the end of round d + 1 (`two_lines.py`). So FCFS refines "in step" and adds the order inside a round.
+
+**What this buys [Mine, from the cited, rechecked parts].** Billy's H-all and the "signed reference: supplied" row drop out as separate premises. The measure of experienced events is fixed. What replaces them is one testable rule (S2), at the price of H-two. Only S1 stays untestable, and Lincoln proved that one such line is needed.
+
+**What is still supplied.**
+- S1 itself.
+- S2's choice among the rules beside S1. It is not the weakest (`Audit46.no_weakest`); it is the one known to fix the measure.
+- The reading of a sign as an outcome, if that is wanted beyond a held fact. That means the two-sector control of the cover.
+- The lengths and geometry: the Ellis chain rests on three demands plus the bridge "acts settle lengths".
+
+**Reported, may remove the price (step 314, the Pusey session, awaiting Billy):** an order rule with neither names nor waiting for strangers. Things that a renaming of the start carries into one another look alike and take their turn together. Two old groups are meeting places: each thing meets one group first and the other last, turn about. So every act waits only for acts it shares a maker with.
+- **In Lean (`Meeting.lean`, not yet on the branch):** all things keep pace within two stages, in any order of the acts.
+- **If the run never stops, every act is done,** provided each old thing of a group meets someone first again and again. So H-all follows from S1 here as well.
+- **Every share goes to even at every later moment,** for the five starts.
+- **The cost:** it reads pasts all the way down. It is "in step" only but for a few last acts, so item 5 would not hold exactly. One joint is on paper: that the acts off the line are at most a constant times n, against about n² things.
+
+If it holds, S2 need not give up "only those two" in the sense of comparing with strangers.
+
+**What would break it.**
+- A linked start where FCFS in shape form leaves some act waiting. `ready_is_done` says this cannot happen if the key classes are finite.
+- A reading of H-all as one comparing per pair, not two acts (Lincoln, `AuditTable.done_and_no_minus`). Then item 2 needs "both orders" stated separately.
+
+## 14. Forced, from the core (Jan 1, later; Billy: "the math and core primitives answer all questions, forcibly")
+
+Sections 11 to 13 asked what rule must be supplied for progress and for the order inside a round. Billy's word sends us back to what the core already forces. The chain proved it, in step 176. These sections did not use it.
+
+**The forced step (step 176, first road; `checks/Settled.lean`, `performed_now`, no axioms; rechecked in this folder's run before):** whether u with v is performed now can depend on nothing:
+- not on what they mean: a turn carries any two others to any two others (decision 3, no names);
+- not on how they were made or how long they waited (decision 4, P1);
+- not on what else is there (P2, "only those two");
+- not on a coin or a clock: D7 allows chance only "as an explicit seed in the record", and a seed is a third thing beside the two, which P2 forbids.
+
+So all ready ones go now, or none ever does. Decision 1 says one was performed. So **all ready ones go, in every situation.**
+
+**What follows, forcibly [Mine, from the cited, rechecked parts]:**
+1. **Progress is forced.**
+   - New ready pairs appear after every act (`Happen.always_left`: something is always left), and by the forced step they go.
+   - So "it goes on" (S1) is a consequence of decisions 1, 3, 4, P2 and D7. It is not an added line.
+   - This does not contradict Lincoln's `no_evidence_forces_a_next`: the forced step is not a testable rule on records. It is the law's own decision, which the premises leave no room to withhold.
+2. **The states of the world are the ends of rounds.** After a situation, all that was ready in it is done. So no state holds part of a round without the rest. An order inside a round is not in any state.
+   - The things agree: they hold only "a part comes before the whole" (`before_is_part`).
+   - Any two runs that leave nothing out make the same things (`same_things`).
+3. **So the experienced measure is the completed measure at the round ends.**
+   - The swings of sections 11 and 12 are in states the forced law never makes.
+   - In linked frames the shares go to even (step 162; Entropy 37 section 1).
+   - On one pair and its copies they swing for ever, the one exception, as step 162 says.
+   - No order rule needs to be supplied. FCFS and the shape order (steps 294 to 314) refine a present that the forced law does not have.
+4. **"All of it" is forced** (all ready ones go), in every run, with both orders of each two. So the native minus is forced (Lincoln, `Both.all_brings_it`).
+5. **The sign is a held fact:** [x, y] and [y, x] are held, mean the same and have opposite words, which is a set adding up to nothing (step 286). It needs no supplied reference.
+6. **"Only those two" is kept:** it is a premise of the forced step, not a price.
+
+**So sections 11 to 13 change.**
+- Section 11: the growing register's "not derived" holds only for orders that one act at a time puts in. The forced law does not put them in.
+- Section 12: rule (d) is not needed.
+- Section 13: S1 and S2 are not supplied. S1 is forced, and S2 is replaced by the forced rounds.
+
+**What is still open, as I read it.**
+- **Lincoln's note on step 176** (`Now176.again_at_every_beat`, `rounds_say_more`) says that one common moment for all is built into what a run is. I read the forced step as fixing the states (all ready done together), not a clock. This is the point to attack.
+- **The lengths and geometry** (the Ellis chain), which the register does not reach.
+- **Finster's price κ,** which is outside the register.
+
