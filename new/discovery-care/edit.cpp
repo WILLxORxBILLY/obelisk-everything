@@ -160,4 +160,5 @@ int main(int argc,char**argv){
   if(price(g)>best+4)g=record;
  }
  cout<<init<<" "<<best<<" "<<examined<<"\n";
+ return 0;
 }
