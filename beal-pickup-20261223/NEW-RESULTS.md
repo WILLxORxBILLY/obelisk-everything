@@ -3570,6 +3570,35 @@ section adds no link of its own to the minimum-memory quarter turn (B14) or to e
 the native algorithm (§4.1) on these results. Still open: the exact minimum number of
 counts (the Codex lane brackets it between 3m/4 − O(log m) and m + 1), and a Lean proof of any part of F18 attainment.
 
+## 48. The minimum number of counts of an exact F18 selector is m + 1 (exact for 2 ≤ m ≤ 13) (`f18_min_support.py`, `lean/F18MinSupport.lean`)
+
+Setting: the 7:43 AM contract (section 47): counts chosen independently, at most 2m. The open item: the least number of
+distinct counts in a law that realizes the conditioned reference τ = π(· | J ≤ m) exactly. The Codex lane brackets it
+between 3m/4 − O(log m) (their proof uses positivity of the weights) and m + 1 (`beal/Memory.md`).
+
+**Theorem (exact, 2 ≤ m ≤ 13).** Every exact selector uses at least m + 1 distinct counts, so the minimum is exactly
+m + 1 (section 3's exact LP solutions have support m + 1). For 3 ≤ m ≤ 13 this holds even for signed weights: no
+combination of m count laws equals τ at all. For 3 ≤ m ≤ 8 it also holds with counts allowed up to 2m + 8.
+- *Reduction (written).* If a law on a set S of at most m counts were exact, τ would lie in the span of the columns P_t,
+  t ∈ S. Adding counts to reach |S| = m gives det[τ | P_S] = 0. τ is rational: τ_j ∝ ∏_{i=j+1}^{m} (2^i − 1), because C
+  cancels. The columns are integer vectors after scaling by 2^((m+1)t).
+- *Native (exact).* All C(2m+1, m) determinants, batched mod p = 2147483629; any zero is rechecked in rationals:
+  m = 3 to 13, that is 35, 126, 462, 1716, 6435, 24310, 92378, 352716, 1352078, 5200300 and 20058300 sets. None is zero.
+  With counts up to 2m + 8: m = 3 to 8, none is zero. (`f18_min_support.out`, `f18_min_support_m13.out`, the `.json` files.)
+- *Lean* (`lean/F18MinSupport.lean`, core Lean 4.37.1, `decide +kernel`; `lean/f18minsupport_check.log`): the chain in
+  integers, τ, fraction-free determinants, and all sets for m = 3, 4, 5. Axioms propext and Classical.choice.
+- *Controls.* m = 1: the single count 1 is exact (P_1 = τ = (1/2, 1/2)), so the minimum there is 1. m = 2: exactly one
+  pair, {1, 2}, combines to τ, with weights −1/7 and 8/7; so a signed two-count combination exists, but a probability law
+  needs 3 counts. Both are kernel-checked, and both show the test detects zeros when they exist. The determinant routine is
+  checked on known matrices.
+
+**What it says.** For m ≥ 3 the lower bound is not about positivity. It is a linear-algebra fact about the node set (the
+eigenvalues 1, about ±2^−k) and the target: τ lies in no hyperplane spanned by m of the count columns. A record that
+distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exactly, in this range (the Codex lane's
+log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
+proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
+the minimum is m + 1 for every m ≥ 2. Open for m ≥ 14.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths
