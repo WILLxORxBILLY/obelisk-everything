@@ -353,6 +353,14 @@ Full text: `new/midnight-audit/README.md`; replay `new/midnight-audit/replay.sh`
 - **Local play needs no supplied condition.** The deadlock comes from the demand that a send be certified productive first. P4 does not ask it. W2's reply is not read in the code, and could not certify anything (`AuditMidnight.even_with_replies`). Each side sends what it forces and what has not crossed: all 2,401 agreeing pairs reach the forced end, in every order, with at most 4 sends (`Link.local_play_ends`). That they send at all stays supplied.
 - **"One bit" for an unmet obligation** is too few in 241 of 1,105 unmet pairs.
 
+## Who acts next (Jan 1, Lincoln session, round 57; answers the midnight text's section 7, item 4)
+
+Full text: `new/who-acts/README.md`; replay `new/who-acts/replay.sh`. Checked by a separate agent before it was published.
+- **A law written in the constructions, not in names, picks only a send that every symmetry of the state keeps.** Just one kept: it is forced (`Mirror.lone_is_forced`). Two or more: a law chooses. None: a name must be put in.
+- **Midnight runtime** (384 symmetries of the questions), the 1,232 agreeing pairs with incomparable forced sets: **704 forced** (the side with one new answer sends first), 432 a law's choice of side, 96 a supplied name (sides named; unnamed: 704 and 528).
+- **The price of one act at a time, any finite G:** |G| = product of the alternatives at each act × the symmetry left (`ChainRound.total`, Mathlib). What is put in needs at least |G| values and must be a name (`AuditChain`).
+- **x and y alone:** the first act needs a name (old here: round 48, FOUNDATIONS section 3, steps 46 to 48 and 314; it is the supplied "ordered positive pair"). New: none after it, if the order of making is kept. Up to names one run for each law; which law stays wholly open.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.

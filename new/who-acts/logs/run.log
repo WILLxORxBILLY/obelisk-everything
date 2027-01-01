@@ -1,0 +1,29 @@
+== sources
+all files match SHA256SUMS
+== Lean, core: Lean (version 4.15.0
+Mirror: 7 theorems listed, axioms: Quot.sound propext 
+== Lean, Mathlib
+'ChainRound.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainRound.all_made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditChain.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditChain.enough' depends on axioms: [propext]
+'AuditChain.no_use' depends on axioms: [propext]
+== .obl: the file, then each judgment turned over alone
+Mirror.obl: exit 0, 5 judgments, 5 of 5 refused when turned over
+== program and plate
+1. things up to depth 0..3: [2, 4, 12, 92] (control: the numbers of Turok Common_13 are 2, 4, 12, 92) | swap and place-swap keep "other": True
+   things that are their own mirror (swap): 0 of 92 | fixed by swap and place-swap together: 10
+   swap only            (|G| = 2): 300 random lawful orders, each making all 90 acts | bits spent (sum of log2 orbit sizes), symmetry left at the end: [(1.0, 1)] | at which act the bits fall: {0: 300}
+   swap and place-swap  (|G| = 4): 300 random lawful orders, each making all 90 acts | bits spent (sum of log2 orbit sizes), symmetry left at the end: [(2.0, 1)] | at which act the bits fall: {0: 300, 1: 234, 2: 66}
+2. runtime, sides named  : agreeing pairs 2401 | one productive send 432 | two or more 1888 | of these, a send the symmetry fixes 1136 | of these, none: a choice must be supplied 752 | smallest choice then (alternatives: pairs) {2: 528, 3: 192, 4: 32}
+2. runtime, sides unnamed: agreeing pairs 2401 | one productive send 432 | two or more 1888 | of these, a send the symmetry fixes 704 | of these, none: a choice must be supplied 1184 | smallest choice then (alternatives: pairs) {2: 864, 3: 192, 4: 128}
+   least total choice over a whole run to the forced end, sides named (bits: pairs): {0.0: 945, 1.0: 1008, 2.0: 96, 2.584963: 320, 4.584963: 32}
+3. only the set kept: visits to a mirror-symmetric set before an act, over 300 orders each | random: [1, 2, 3] | finish each mirror pair at once: [45] | keep one mirror for the end: [1]
+4. agreeing pairs with incomparable forced sets: 1232 | sides named: 2 kept: a law must choose among them 432 | none kept: no law can pick one 96 | one kept: every law in the constructions picks it 704
+   the same pairs, sides unnamed: none kept 528 | one kept 704
+96: 24 input perms x global flip x roles (theirs)    | all 2320 states with a productive send: forced 912, several kept 720, none 688 | incomparable 1232: [320, 576, 336]
+768: 24 perms x all 16 translations x roles          | all 2320 states with a productive send: forced 1136, several kept 0, none 1184 | incomparable 1232: [704, 0, 528]
+384 sides named (round 57)                           | all 2320 states with a productive send: forced 1136, several kept 432, none 752 | incomparable 1232: [704, 432, 96]
+48 sides named, global flip                          | all 2320 states with a productive send: forced 912, several kept 1008, none 400 | incomparable 1232: [320, 864, 48]
+the plate is what plates.py writes
+ALL PASS

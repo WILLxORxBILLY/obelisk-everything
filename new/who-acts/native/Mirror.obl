@@ -1,0 +1,23 @@
+# Who acts next. Two worlds: a run that makes things one at a time, and its mirror (x and y swapped all through). Nothing in the primitives tells x from y.
+# World 0: the first act is [x, y], the second [x, [x, y]]. World 1: the first act is [y, x], the second [y, [y, x]].
+# A judgment force(reads, k, target, answer) looks at the k-th class of worlds that the reads cannot tell apart, classes taken in the order of their first world.
+model Mirror {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read always = [1, 1]
+# readings in the constructions only: the same in both worlds
+read first_act_depth_one = [1, 1]
+read second_joins_the_first_act_with_its_own_first_thing = [1, 1]
+# readings that use the names
+read first_act_begins_with_x = [1, 0]
+read second_act_is_x_with_xy = [1, 0]
+# everything written in the constructions is settled; what the second act is, by shape, is settled with no bit at all
+prove force([always], 0, second_joins_the_first_act_with_its_own_first_thing, 1)
+# but no reading in the constructions tells which way the first act went
+prove force([first_act_depth_one, second_joins_the_first_act_with_its_own_first_thing], 0, first_act_begins_with_x, "free")
+# nor, then, which act came second, by name
+prove force([first_act_depth_one, second_joins_the_first_act_with_its_own_first_thing], 0, second_act_is_x_with_xy, "free")
+# one bit settles it, and all that follows
+prove force([first_act_begins_with_x], 0, second_act_is_x_with_xy, 1)
+prove force([first_act_begins_with_x], 1, second_act_is_x_with_xy, 0)
