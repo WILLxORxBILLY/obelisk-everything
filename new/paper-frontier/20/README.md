@@ -1,6 +1,6 @@
 # 20 · The price of closure
 
-[Interactive 3D atlas](atlas.html) · [111-call STEP](Word.step) · [Source pins](upstream.txt) · [Previous checkpoint](../19/README.md)
+[16-page illustrated report](Notes.pdf) · [Interactive 3D atlas](atlas.html) · [111-call STEP](Word.step) · [Source pins](upstream.txt) · [Previous checkpoint](../19/README.md)
 
 **The coefficient two survives.** The lower bound improves to $2d^2-O(d^{3/2})$ in the independent normalized total-call model. At dimension twelve, 111 calls implement the path trace. A separate sparse census gives a 169-call cap for connected eleven-actor graphs with up to fifteen edges fitting that dimension. Both the precise second-order term and the unrestricted maximum at twelve remain open.
 
@@ -48,3 +48,5 @@ export LEAN36=$(command -v lean)
 1. Determine the sign and size of the second-order term. The short-window variance estimate still permits a square-root loss.
 2. Improve the dimension-twelve lower bound above 75 or certify a matching universal upper bound. The sparse result does not settle dense inputs, all actor counts or shortest unrestricted words.
 3. Determine the minimum rotation-complete program with arbitrary signed-operation-preserving edits. Pair insertion is solved. The 157-call rewrite falsifies its unrestricted extension.
+
+The [print source](print.py) builds the reading edition with `python3 print.py Notes.pdf` using Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu fonts. The 65 links in the illustrated edition pin the source commits.
