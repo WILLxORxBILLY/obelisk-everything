@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'bank24'))
 from four import *
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from colors import coloring
 from math import prod as multiply
 
 # Sign-preserving retraction. Choose the coordinates on the section first.
@@ -38,6 +40,7 @@ def prices(path):
     if r==2:
         assert len(M)==2
         hi=min(hi,k+(l+1)//2-2)
+    if coloring(C,R,Span,pack) is not None:hi=k
     assert lo<=hi
     return b,d,b-1-4*m,lo,hi
 
@@ -155,6 +158,10 @@ def diagonals(C,R):
     """Yield (site set, mask on r baseline rows) for an analytic upper bill."""
     groups=sorted(([i for i,u in enumerate(C) if u==v]for v in dict.fromkeys(C)),
                   key=len,reverse=True)
+    special=coloring(C,R,Span,pack)
+    if special is not None:
+        yield from special
+        return
     h=[pack(row>>g[0]&1 for row in R) for g in groups]
     if len(R)==2:
         # Positions labelled A, B, A+B. Disjoint recoveries per target.
