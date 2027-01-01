@@ -1,4 +1,4 @@
-"""Full check, rank eight: every choice of parents x, y (other) and z, w (other) whose four grades add up to nothing.
+"""Needs check_indep.py in the same folder (it reads its algebra from there).  Full check, rank eight: every choice of parents x, y (other) and z, w (other) whose four grades add up to nothing.
 Same exact algebra as check_indep.py (imported).  Checks that M is 0110 or 1001, that the two orders have one signed action,
 and that the order sign is -h (0110) or +h (1001).  Lift signs: random per case (the law holds for each choice)."""
 import random, collections, sys
