@@ -28,14 +28,32 @@ code{font-size:14px;overflow-wrap:anywhere}.grid{display:grid;grid-template-colu
 <p>For calibration, each 0 uses the first word realizing tap cell 0 and each 1 the first cell with negative sign. Every joint pattern is attained on independent sites.</p>
 <div id="detail"></div>
 <details><summary>Inspect switches and spelling counts</summary><div id="route"></div></details>
+</section>
+<section><h2>5 · Why four turns can cost more than rank</h2>
+<p id="lower"></p>
+<details id="weights"><summary>Inspect the integer test on the 16 cells</summary>
+<p>Choose any XOR of the 13 contrast basis wires by mask. Each bit contributes its sign (+1 for zero, −1 for one). Cell zero is counted three times. These are proof weights.</p>
+<label>Mask <input id="mask" style="width:7em" type="number" min="0" max="8191" step="1" value="0" oninput="inspect()"></label>
+<div id="example"></div><p id="sums"></p>
+<p><a href="@ROOT@defect.json">All score counts and wire masks</a> · <a href="@ROOT@Defect.lean">Divisibility lemma</a></p></details>
 </section></div>
 <div class="stack"><section><h2>3 · Compare shared product costs</h2>
 <div id="bill"></div><p id="limit" class="minor"></p><p><b>Now</b> means every product of the current outputs. <b>Four</b> and <b>Five</b> allow each site its own word of register turns, using one common future for the factors of a product. <b>Mixed</b> also permits products across different futures.</p>
-<p class="minor">Linear scale from zero. Inputs are the four taps per site. Unit and XOR are free. Issuing a context and acquiring a history are separate costs.</p></section>
+<div class="hint" id="floor"></div><p class="minor">Linear scale from zero. Inputs are the four taps per site. Unit and XOR are free. Issuing a context and acquiring a history are separate costs.</p></section>
 <section><h2>4 · Rebuild the five-turn total</h2><p>Each independent set of j columns contributes 14<sup>j</sup> directions. Select any row to open its underlying subsets. A filled site button above marks membership.</p>
 <div id="order"></div><div id="total" class="hint"></div>
 <div id="groups"></div><div id="setList" class="controls"></div>
 <details><summary>Occupied cells for the current outputs</summary><p class="minor">Counts below are over the equally enumerated 16 tap patterns per site. This is an arithmetic check of the denominator argument. It assigns no physical probabilities.</p><div id="mass" class="data"></div></details>
+</section>
+<section><h2>6 · Move the cut to the early taps</h2>
+<p>Keep a,b per site. Each response now uses a late vector c,d. Common products use the same vector for all factors. Mixed products may use different ones.</p>
+<div id="prices"></div><p id="base"></p>
+<div class="controls"><label>Early index <input id="early" type="number" style="width:6em" min="0" value="0" oninput="sample()"></label>
+<label>Late index <input id="late" type="number" style="width:6em" min="0" value="0" oninput="sample()"></label></div>
+<p class="minor">Decimal indices use two bits per site, site 1 low. Each pair puts a or c in the low position.</p>
+<div id="sample"></div><p id="target"></p>
+<details><summary>Check every late response on this row</summary><div id="responses" class="data"></div></details>
+<p><a href="@ROOT@EARLY.md">Exact reduction</a> · <a href="@ROOT@early.json">Prices</a> · <a href="@ROOT@suffix.json">Core rows</a></p>
 </section></div></div>
 <footer>Exact discrete counts. Cell and wire IDs have no metric scale. Legal alternatives do not certify an occurred event or retrieve an erased history.
 <a href="@ROOT@FUTURES.md">Five-turn proof</a> · <a href="@ROOT@FOUR.md">Four-turn proof</a> · <a href="@ROOT@BODY.md">Current answers</a> · <a href="@ROOT@data.json">Raw cases</a> · <a href="@ROOT@bank.py">Compiler</a></footer></main>
@@ -46,7 +64,7 @@ $('core').srcdoc=@CELLS@
 $('encoding').srcdoc=@CHARTS@
 new ResizeObserver(()=>document.body.style.setProperty('--h',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))
 function view(i){P.forEach((s,j)=>{$(s).hidden=i!==j;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});scrollTo(0,0)}
-const titles={chain:'Two edges · path',double:'Two edges · parallel',triangle:'Triangle',triple:'Three parallel edges',square:'Square',pad:'Triangle with padding',tree:'Four-edge path',loop:'One cancelled fold'}
+const titles={chain:'Two edges · path',double:'Two edges · parallel',triangle:'Triangle',triple:'Three parallel edges',pairs:'Two parallel pairs',square:'Square',pad:'Triangle with padding',tree:'Four-edge path',loop:'One cancelled fold'}
 const range=n=>Array.from({length:n},(_,j)=>j),bit=(x,i)=>(x>>i)&1,ids=n=>range(24).filter(j=>bit(n,j)),wt=x=>ids(x).length
 const tr=(v,k='td',cls='')=>'<tr class="'+cls+'">'+v.map(x=>'<'+k+'>'+x+'</'+k+'>').join('')+'</tr>',table=(a,b)=>'<table>'+tr(a,'th')+b+'</table>'
 const parity=x=>wt(x)%2,sub=(x,s)=> (x&s)===x
@@ -58,6 +76,30 @@ function dependent(s){return range(s).map(i=>i+1).find(x=>sub(x,s)&&!ys(x))}
 function choose(m){M=m;order=wt(m);show()}
 function switchCase(k){$('case').value=k;z=D.cases[k];choose((1<<z.m)-1)}
 function swap(){switchCase($('case').value==='chain'?'double':'chain')}
+function sample(){
+const x=$('early').valueAsNumber,y=$('late').valueAsNumber,n=4**z.m
+if([x,y].some(t=>!Number.isInteger(t)||t<0||t>=n)){
+$('sample').textContent='Both indices must be integers from 0 through '+(n-1)+'.';$('target').textContent=$('responses').textContent='';return}
+const pat=(u,i)=>(u>>(2*i))&3
+function record(j){
+    const cells=range(z.m).map(i=>pat(x,i)+4*pat(j,i))
+    const signs=cells.map(t=>D.q[t])
+    const answer=ys(signs.reduce((a,v,i)=>a+(v<<i),0))
+    return {cells,signs,answer}
+}
+const w=record(y)
+$('sample').innerHTML=table(['Site','Cell','Sign'],w.cells.map((c,i)=>tr([i+1,c,w.signs[i]])).join(''))
+$('target').textContent='Folds and terminal · '+output(w.answer)
+$('responses').innerHTML=table(['Late index','Answer'],range(n).map(j=>tr([j,output(record(j).answer)],'td',j===y?'highlight':'')).join(''))
+}
+function inspect(){
+const t=$('mask').valueAsNumber,U=D.test.cells
+if(!Number.isInteger(t)||t<0||t>8191){$('example').textContent='Enter an integer from 0 to 8191.';$('sums').textContent='';return}
+const v=ids(t).reduce((a,i)=>a^D.test.basis[i],0),q=D.test.q
+const sum=w=>U.reduce((s,i)=>s+1-2*bit(w,i),0)
+$('example').innerHTML=table(['Cell','Copies','v','q ⊕ v'],[...new Set(U)].map(i=>tr([i,U.filter(j=>j===i).length,bit(v,i),bit(v^q,i)])).join('')+tr(['Sign sum','',sum(v),sum(q^v)],'td','sense'))
+$('sums').textContent='For every mask, the first sum is divisible by four. The shifted sum is twice an odd integer. The fifth turn breaks the first condition with a contrast of score '+D.test.fifth+'.'
+}
 function show(){
 const m=z.m,r=z.r,K=$('case').value,all=range(1<<m),site=range(m),H=range(z.h)
 $('flip').textContent=K==='chain'?'Compare parallel pair':'Compare two-edge path'
@@ -67,16 +109,25 @@ $('site').innerHTML=tr(['Site',...site.map(i=>`<button aria-label="Site ${i+1}" 
 const rel=dependent(M),X=all.filter(i=>sub(i,M)),Y=X.map(ys)
 const minor=range(1<<z.h).find(t=>wt(t)===wt(M)&&new Set(Y.map(y=>y&t)).size===X.length)
 $('judge').className='hint'+(rel?' bad':'')
-$('judge').textContent=!M?'Select a nonempty set to test a product.':rel?'Dependent. Flipping sites '+siteName(rel)+' leaves every output unchanged. No joint product can detect this whole set.':'Independent. Rows '+siteName(minor)+' give a product of minimum order '+wt(M)+' with odd contrast. The terminal is row '+z.h+'.'
+$('judge').textContent=!M?'Select a nonempty set to test a product.':rel?'Dependent. Flipping sites '+siteName(rel)+' leaves every output unchanged. Every product has even parity over these corners.':'Independent. Rows '+siteName(minor)+' give a product of minimum order '+wt(M)+' with odd contrast. The terminal is row '+z.h+'.'
 $('rule').textContent='Other signs are fixed to 0. Bits read left to right in site or row order. '+(rel?'Matched corners have identical answers.':'The product is 1 at exactly one corner.')
 const pat=x=>site.map(i=>bit(x,i)).join('')
 $('cube').innerHTML=table(['Signs','Answer',rel?'Matched signs':'Product'],X.map((x,i)=>tr([pat(x),output(Y[i]),rel?pat(x^rel):+sub(minor,Y[i])],'td',!rel&&sub(minor,Y[i])?'highlight':'')).join(''))
 $('detail').innerHTML=table(['Sign','Spelling','Tap cell'],D.words.map((w,i)=>tr([i,'<code>'+w[0]+'</code>',w[1]])).join(''))
 $('route').innerHTML='<p>Swap indices (zero based) · '+(z.ops.join(', ')||'none')+'<br>Cut flags with implicit end · '+z.cuts.join('')+'<br>All spellings · '+44**m+'</p>'
+const e=z.early
+$('prices').innerHTML=table(['Request','Dimension','Products'],tr(['Common',e.span,e.one])+tr(['Mixed',e.classes,e.any]))
+$('base').textContent=e.classes+' early classes · subtract '+(m+r+1)+' free affine directions from each dimension.'
+for(const i of ['early','late']){$(i).max=4**m-1;if(!$(i).checkValidity())$(i).value=0}
+sample()
 const [lo,lower,four]=z.four,costs=[z.price[0],four,z.price[1],z.price[2]],max=costs[3]
 const bills=costs.map((v,i)=>`<tr><td>${['Now','Four','Five','Mixed'][i]}</td><td class="track"><span class="bars"><b style="width:${100*v/max}%"></b></span></td><td>${i===1&&four!==lower?lower+'–':''}${v}</td></tr>`)
 $('bill').innerHTML=table(['Bank',`<div class="scale"><span>0</span><span>${max}</span></div>`,'Products'],bills.join(''))
 $('limit').textContent=four!==lower?'Four-turn price unresolved. The bar ends at the achieved upper bound. The lower and upper bounds are shown in the last cell.':'All four minima are proved for this wiring.'
+const k=Math.max(...z.C.map(c=>z.C.filter(d=>c===d).length))
+$('floor').textContent='Four turns · Rank gives '+lo+' products. The largest group of identical columns has '+k+' site'+(k===1?'':'s')+', forcing '+(k-1)+' more.'
+$('lower').textContent='Keep only the '+k+' site'+(k===1?'':'s')+' of one largest group. Give every local contrast away. A free sign sum is divisible by '+4**k+'. The terminal scores '+6**k+', divisible by '+2**k+' but not '+2**(k+1)+'. Each product can lose at most one factor of two. Rank already includes one direction for the terminal.'
+inspect()
 const rows=range(m).map(i=>{let j=i+1,A=all.filter(x=>wt(x)===j),k=A.filter(x=>!dependent(x)).length;return tr([`<button onclick="choose(${A[0]})">${j}</button>`,A.length,k,k*14**j],'td',j===order?'sense':'')})
 $('order').innerHTML=table(['Order j','Sets','Independent','Directions'],rows.join(''))
 $('total').textContent=(z.price[1]+4*m)+' directions − '+4*m+' free inputs = '+z.price[1]+' products'

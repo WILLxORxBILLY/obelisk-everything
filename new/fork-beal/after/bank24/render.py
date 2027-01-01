@@ -11,12 +11,13 @@ def save0(name,b):
 def js(v):return json.dumps(v,separators=(',',':')).replace('</','<\\/')
 cases=json.loads(Path('data.json').read_text())['cases']
 four=json.loads(Path('four.json').read_text())['bills']
-D=dict(cases=cases,words=[[words[cell['representatives'][cell['signs'].index(i)]],cell['signs'].index(i)]for i in range(2)])
+early=json.loads(Path("early.json").read_text())
+D=dict(cases=cases,q=cell["signs"],test=json.loads(Path('defect.json').read_text()),words=[[words[cell['representatives'][cell['signs'].index(i)]],cell['signs'].index(i)]for i in range(2)])
 for k,v in cases.items():
     m,ops,cuts=parse(v['path'])
-    v.update(four=four[k],ops=ops,cuts=cuts,h=sum(cuts)+1)
+    v.update(early={j:early[k][j]for j in ['classes','span','one','any']},four=four[k],ops=ops,cuts=cuts,h=sum(cuts)+1)
     assert all(d==columns(v['path'])[i]for i,d in enumerate(v['C']))
-src=Path('screen.html').read_text().replace('@ROOT@','https://github.com/WILLxORxBILLY/obelisk-everything/blob/f1ceb6c49ca68dbaf499f62a4fa195e7d6e65f93/new/fork-beal/after/bank24/').replace('@DATA@',js(D))
+src=Path('screen.html').read_text().replace('@ROOT@','https://github.com/WILLxORxBILLY/obelisk-everything/blob/3855086150b8a7738077efa751aa5163097daaee/new/fork-beal/after/bank24/').replace('@DATA@',js(D))
 for k,s in [('CELLS','core'),('CHARTS','encoding')]:
     src=src.replace('@'+k+'@',js(Path(s+'/atlas/index.html').read_text()))
 save0('explorer.html',src.encode())
@@ -27,16 +28,33 @@ with sync_playwright() as pw:
     p.set_content(src);f=p.evaluate
     assert not errors,errors
     p.click('#flip');assert f('z.price[1]')==20
+    p.fill('#early','3');p.fill('#late','1')
+    p.locator('details').filter(has_text='Check every late response').locator('summary').click()
+    f('scrollTo(0,0)')
     save0('parallel.png',p.screenshot(full_page=True))
+    p.locator('details').filter(has_text='Check every late response').locator('summary').click()
+    p.fill('#early','0');p.fill('#late','0');f('scrollTo(0,0)')
     p.click('#flip');save0('path.png',p.screenshot(full_page=True))
     p.select_option('#case','square');save0('square.png',p.screenshot(full_page=True))
-    p.select_option('#case','triple');assert '29–30'in p.inner_text('#bill')
+    p.select_option('#case','triple');assert '28 products' in p.inner_text('#floor') and 'forcing 2 more' in p.inner_text('#floor')
+    p.click('#weights summary')
+    sums=f('''()=>{let a=[],e=document.getElementById('mask');for(let i=0;i<8192;i++){e.value=i;inspect();let r=document.querySelector('#example tr:last-child');a.push([+r.cells[2].textContent,+r.cells[3].textContent])}return a}''')
+    for i,k in enumerate(['free','shifted']):
+        assert sorted(Counter(a[i]for a in sums).items())==list(map(tuple,D['test'][k]))
+    p.fill('#mask','0');f('scrollTo(0,0)')
+    save0('triple.png',p.screenshot(full_page=True))
+    print('PASS 8192 contrast masks and terminal translates')
     checks=corners=0
     for k,v in cases.items():
         p.select_option('#case',k);m=v['m'];r=v['r']
         assert f('''[...document.querySelectorAll('#site tr')].slice(1,-1).map(x=>[...x.cells].slice(1).map(c=>+c.innerText))''')==[[c>>j&1 for c in v['C']]for j in range(v['h'])]
         res=f('''[...document.querySelectorAll('#order tr')].slice(1).map(x=>[...x.cells].slice(2).map(c=>+c.innerText))''')
         assert res==[z[1:]for z in v['profile']]+[[0,0]]*(m-r)
+        e=early[k]
+        assert f("[...document.querySelectorAll('#prices tr')].slice(1).map(x=>[+x.cells[1].textContent,+x.cells[2].textContent])")==[[e['span'],e['one']],[e['classes'],e['any']]]
+        for x in (range(4**m)if m<=2 else [0,4**m-1]):
+            data=f("""(()=>{document.getElementById('early').value=String("""+str(x)+""");sample();return [...document.querySelectorAll('#responses tr')].slice(1).map(x=>x.cells[1].textContent)})()""")
+            assert [int(t[::-1],2)for t in data]==[pack(exchange(v['path'],[effective((x>>(2*i)&3)+4*(y>>(2*i)&3))for i in range(m)],xor))for y in range(4**m)]
         bars=f("""[...document.querySelectorAll('.bars')].map(e=>[e.getBoundingClientRect().width,e.firstChild.getBoundingClientRect().width,e.parentElement.nextElementSibling.innerText])""")
         for i,(a,b,z)in enumerate(bars):
             c=[v['price'][0],four[k][-1],*v['price'][1:]][i]
@@ -68,5 +86,5 @@ with sync_playwright() as pw:
                     p.select_option('#case',k)
                     assert f('document.documentElement.scrollWidth<=innerWidth'),(w,k)
     assert not errors,errors
-    print('PASS',checks,'subsets',corners,'corners, 32 bar lengths, all row masses, six viewport widths and linked subviews')
+    print('PASS',checks,'subsets',corners,'corners, 36 bar lengths, all row masses, six viewport widths and linked subviews')
     browser.close()
