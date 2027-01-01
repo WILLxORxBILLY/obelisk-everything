@@ -1,8 +1,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
@@ -13,7 +12,10 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 /-!
 # The converse of the contact-order criterion (result BK)
 
-Checked with Lean 4.36.0 (leanprover/lean4:v4.36.0) and the Mathlib commit in lakefile.toml.
+Checked with Lean 4.36.0 (leanprover/lean4:v4.36.0) and the Mathlib commit in lakefile.toml.  Written to build on Lean 4.15.0 /
+Mathlib v4.15.0 as well: linear independence comes in through `Mathlib.LinearAlgebra.StdBasis` (its own files are split
+differently in the two versions), and the span lemma is named after `open Submodule`, so it resolves to
+`Submodule.mem_span_range_iff_exists_fun` here and to the root `mem_span_range_iff_exists_fun` in v4.15.
 
 Setting: a field `K` with `2 ≠ 0`, a `K`-algebra `A`, a finite group `V` of grades with `v + v = 0`, and lifts `e : V → A`
 that are linearly independent, square to 1, have `e 0 = 1`, multiply to a scalar times the lift of the sum, and commute up
@@ -201,7 +203,8 @@ theorem converse (e : V → A) (σ : V → V → K) (h2 : (2 : K) ≠ 0)
     Submodule.add_mem _ (Submodule.smul_mem _ _ (hmem z)) (Submodule.smul_mem _ _ (hmem w))
   have hZmem : Z ∈ Submodule.span K (Set.range e) :=
     hspan_mul _ _ (hspan_mul _ _ hUmem hWmem) (hspan_mul _ _ hUmem hWmem)
-  obtain ⟨f, hf⟩ := (Submodule.mem_span_range_iff_exists_fun K).mp hZmem
+  obtain ⟨f, hf⟩ := (by open Submodule in exact (mem_span_range_iff_exists_fun K).mp hZmem :
+    ∃ f : V → K, ∑ v, f v • e v = Z)
   have hf0 := center_scalar e σ h2 hli hsq hcomm hfull f (by intro u; rw [hf]; exact hZc u)
   have hZs : Z = f 0 • (1 : A) := by
     rw [← hf, ← he0]
