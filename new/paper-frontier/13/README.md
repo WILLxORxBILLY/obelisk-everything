@@ -1,6 +1,6 @@
 # 13 · Six calls and a hidden sign
 
-[Joint proof ledger](Ledger.md) · [Offline atlas](atlas.html) · [Dependencies](map.svg) · [Replay](verify.sh) · [Peer heads](upstream.txt) · [Index](../README.md)
+[18-page report](Notes.pdf) · [Print source](print.py) · [Joint proof ledger](Ledger.md) · [Offline atlas](atlas.html) · [Dependencies](map.svg) · [Replay](verify.sh) · [Peer heads](upstream.txt) · [Index](../README.md)
 
 **Review Symmetry and Entropy Papers** · [pinned assignment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md#L81-L87) · source [Checkpoint 12](../12/README.md) at 087f97e09f5e6d818fccd2baf853c656a5950077.
 
@@ -26,3 +26,7 @@ In a clone containing the pinned Git objects, set LEAN36 to the absolute path to
 1. Derive or rule out a lawful common route reference from a genuine encounter. Binary continuations alone fail the countermodel even when the role order has been calculated.
 2. Determine the tight relation length versus dimension beyond perpendicular commuting tags. The minimality proof is in that class.
 3. Characterize closure with no unit edge or with state-dependent restricted issuance. The unrestricted six-call test uses an anchor and every continuation.
+
+## Verification record
+
+The standalone induction and both finite certificates were checked with Lean 4.36.0. The native comparisons and 55 independent judgment inversions passed from a locked rebuild. The atlas checks cover 40 cross blocks, 1,024 traces, 256 order settings, 24 square cuts, 512 phase shifts and eight trade cells. All seven downloadable SVG plates were compared with their source views. The tested environment used CPython 3.12.14 and Cargo 1.88.0. Rebuild the illustrated text with **python3 -I print.py /tmp/Frontier13.pdf** using Pandoc, Inkscape, XeLaTeX, Liberation fonts and DejaVu Sans Mono. Its proof links use 191fd8e3d1891906453ceba2ed62f76efc9b71eb.
