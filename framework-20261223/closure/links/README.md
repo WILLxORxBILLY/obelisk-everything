@@ -100,7 +100,7 @@ Nothing in the register that I found picks one of them. I do not pick either.
 
 ## 6. The next reduction
 
-Run 77 left one thing open: how far may a near rule reach? Here each end of each link takes one act, and it reads nothing but its own new thing, one new link away. **Is the act that cuts a link the same act that settles its lengths?** If it is, the reach is one new link, and the rule is the nearest one of run 77. If not, the lengths need acts of their own, and their number is open.
+Run 77 left one thing open: how far may a near rule reach? Here each end of each link takes one act, and it reads nothing but its own new thing, one new link away. **Is the act that cuts a link the same act that settles its lengths?** (**No:** run 79, `../settle/README.md`.) If it is, the reach is one new link, and the rule is the nearest one of run 77. If not, the lengths need acts of their own, and their number is open.
 
 ## 7. How it was checked
 
