@@ -1,0 +1,14 @@
+model Response {
+ port [x,y]
+ compare = [2,1]
+}
+read b = [0, 0, 0, 0, 1, 1, 1, 1]
+read u = [0, 0, 1, 1, 0, 0, 1, 1]
+read e = [0, 1, 0, 1, 0, 1, 0, 1]
+read wrong = other(change(b,u),e)
+law = derive([b,u,e],wrong)
+prove covers([b,u,e],wrong)
+refute covers([b,u],wrong)
+refute covers([b,e],wrong)
+refute covers([u,e],wrong)
+prove derive([b,u,e],wrong)

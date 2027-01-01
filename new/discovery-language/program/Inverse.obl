@@ -1,0 +1,11 @@
+model Response {
+ port [x,y]
+ compare = [2,1]
+}
+read rec = [0, 4, 0, 4, 2, 4, 4, 3]
+read u = [0, 0, 1, 1, 0, 0, 1, 1]
+refute covers(rec,u)
+inv0 = force(rec,0,u)
+inv1 = force(rec,1,u)
+inv2 = force(rec,2,u)
+inv3 = force(rec,3,u)
