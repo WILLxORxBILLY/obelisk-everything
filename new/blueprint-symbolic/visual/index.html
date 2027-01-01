@@ -1,0 +1,497 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint 26 · Symbolic composition</title>
+<style>
+:root{--ink:#172d45;--muted:#445f70;--edge:#c7d7da;--green:#085e64;--pale:#e5eeef}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+.wrap,main{margin:auto;width:min(94%,1070px)}
+header{background:var(--ink);color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:13px 0;font-weight:700;font-size:12px;letter-spacing:2px}header span{color:#a8e4d8}
+nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{margin:18px 0 20px}nav button{flex:1;white-space:nowrap;padding:9px 7px;background:var(--pale);border:1px solid transparent;color:var(--ink);font-size:15px}
+nav button b{margin-right:7px;font-size:12px;opacity:.8}
+button,select{background:white;border:1px solid #a8bdc1;border-radius:6px;color:var(--ink);font:600 15px Arial,sans-serif;min-height:38px;max-width:100%;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:hover,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button:disabled{opacity:.48;cursor:default;box-shadow:none}
+:focus-visible{outline:3px solid #b34c19;outline-offset:3px}
+input{width:9em;border:1px solid #8da7ac;border-radius:5px;padding:8px;font:16px monospace}label{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:14px;margin-right:5px;max-width:100%}
+h1{font:normal clamp(30px,3.6vw,42px)/1.1 Georgia,serif;letter-spacing:-.5px;text-wrap:balance;margin:0 0 10px}
+p{margin:8px 0}#sub{color:var(--muted);font-size:17px;margin-bottom:14px}
+#controls{border-radius:10px;background:var(--pale);padding:12px;margin:0 0 14px}
+.row+.row{margin-top:9px}.row button.num{min-width:40px;font-family:monospace;font-size:17px}
+#fig{display:grid;grid-template-columns:1fr 1fr;gap:12px}svg{display:block;width:100%;border-radius:10px;border:1px solid var(--edge);background:white}
+#message{background:var(--ink);color:white;font-weight:600;padding:12px 16px;border-radius:9px;margin:14px 0 11px}
+#note,.credit{font-size:15px;color:var(--muted)}footer{justify-content:space-between;border-top:1px solid var(--edge);margin-top:20px;padding:16px 0 10px}.credit{margin-bottom:22px}#step{font-weight:bold}
+@media(max-width:850px){#fig{grid-template-columns:1fr}.wrap,main{max-width:640px}nav button{flex:1 1 23%}}
+@media(max-width:490px){h1{font-size:29px}nav button{flex-basis:29%;font-size:13px;padding:6px 3px}nav button b{margin-right:3px}nav{gap:5px;margin-top:10px;margin-bottom:13px}#sub,#message{font-size:15px}header .wrap{letter-spacing:1.2px;font-size:10px}.row button.num{min-width:34px}.row,.row label{font-size:14px}svg{border-radius:6px}#controls{padding:9px}.row button{padding:6px 9px}#fig{gap:8px}#sub,.credit{line-height:1.38}}
+@media print{header,main{background:white;color:#172d45}.wrap,main{width:98%;max-width:100%}#controls,nav,footer{display:none}#fig{grid-template-columns:1fr 1fr}#message{color:#172d45;padding:0}.credit{display:none}}
+details{overflow-wrap:anywhere}summary{cursor:pointer}details p{font:14px monospace}details,small{display:block;margin-top:8px}small{color:var(--muted)}
+</style></head>
+<body><header><div class="wrap">OBELISK &nbsp;/&nbsp; BLUEPRINT 26 <span>SYMBOLIC COMPOSITION</span></div></header>
+<main><nav aria-label="Experiments" id="tabs"></nav>
+<h1 id="title"></h1><p id="sub"></p>
+<div id="controls"></div><div id="fig"></div>
+<p id="message" role="status"></p><p id="note"></p>
+<footer><button id="reset">Reset view</button><span id="step"></span><button id="next">Next →</button></footer>
+<div class="credit">Independent replay from the calibrated geometry. Both installations give the same gate transitions. Interactive requests are made by the reader. No history tape enters the displayed inverse.</div>
+</main><noscript>Use the static plates PDF for a version without JavaScript.</noscript><script>'use strict';
+// Geometry, commissioned paths and quota contract only.
+const roots=[[1,2,4,8,16,32,64,128],[14,13,11,7,16,32,64,128]],
+ gram=[22,41,73,134,97,146,148,104], alphabet="ABCDE",
+ plans=[[[8,5],[0,1],[5,1],[1,2],[2,6]],[[8,5],[5,3],[3,6],[0,1],[5,1]]],
+ slots=[[6,1,8,5,2],[6,1,8,5,3]];
+const seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((p,x)=>p+x,0),odd=x=>x&1;
+function guard(x,y){let s=0;for(const [i,r] of gram.entries())if(x>>i&1)s^=r&y;return odd(s.toString(2).split('1').length-1)}
+function stock(u,k){
+ const a=roots[u].slice(),z=[];
+ for(const [i,j] of [[0,1],[6,8],...plans[u]].slice(0,k)){
+  const b=guard(a[i],a[j]),t=i===6&&j===8;
+  z.push([i,j,b,a.length===8?8:j]);
+  if(b===Number(t))throw Error('incompatible plan');
+  if(a.length===8)a.push(a[i]^a[j]);else a[j]^=a[i];
+ }
+ return {a,z}
+}
+const H=slots[0].map(i=>stock(0,7).a[i]), P=H.slice(0,4).map(x=>guard(x,128));
+const panel=({c,e,p})=>{const [a,b,d,f]=c.map(x=>+(x===2));return [e,b^f,d^p,a^b^d].join('')}
+const gr=c=>c.reduce((g,v,i)=>odd(v)?g^H[i]:g,128);
+function mask(t,v){return t?(v<2?1:0):(v===1?2:v===0?4:0)}
+const blocked=(ps,c)=>c.reduce((m,v,i)=>m|mask(ps[i],v),0)===4;
+const start=()=>({c:[0,0,0,0],e:0,p:0,r:0n});
+function attempt(s,a){
+ const j=alphabet.indexOf(a),{c,e,p}=s,k=sum(c),g=gr(c),b=guard(g,H[j]),marker=j===4,
+ phase=marker?(k===4&&!e):(k<4||(k>=4&&!!e)),room=marker?!e:c[j]<2,
+ hit=marker?!b:!!b,valid=phase&&room&&hit;
+ const out={c:c.map((x,i)=>x+(i===j)),e:e|+marker,p:p^odd(sum(c.slice(j+1)))};
+ const trap=valid&&blocked(P,out.c);
+ return {phase,room,b,g,hit,valid,out,trap,ok:valid&&!trap};
+}
+// Canonical P-before-N. Deleting one actor falls into four families.
+function aggregate(m,n){
+ let memo=new Map,work=0;
+ function F(u,o,v,h){
+  let z=[u,o,v,h],key=z.join(),total=[0n,0n];
+  if(memo.has(key))return memo.get(key);
+  const k=2*(m+n-u-v)-o-h;
+  function add(z,pos,neg){
+   if(!pos&&!neg)return;
+   const [a,b]=F(...z);work++;
+   total[0]+=a*BigInt(pos)+b*BigInt(neg);total[1]+=b*BigInt(pos)+a*BigInt(neg)
+  }
+  function opening(z,x,above){
+   let lo=Math.floor(x/2),hi=x-lo;
+   odd(above)?add(z,lo,hi):add(z,hi,lo)
+  }
+  if(k===0)total=[1n,0n];
+  else if(o-h===odd(k)){
+   if(odd(k)){
+    opening([u+1,o-1,v,h],o,h);
+    add([u,o,v,h+1],n-v-h,0)
+   }else{
+    opening([u,o,v+1,h-1],h,0);
+    const d=m-u-o;add([u,o+1,v,h],odd(h)?0:d,odd(h)?d:0)
+   }
+  }
+  memo.set(key,total);return total
+ }
+ return {F,memo,work:()=>work}
+}
+function countPair({c,e},ps=P,counter=tiny){
+ if(ps===P&&((sum(c)<4&&e)||(sum(c)>4&&!e)))return [0n,0n];
+ let oddN=0,b=0,z=[0,0,0,0];
+ c.forEach((x,i)=>{
+  if(x<2)z[2*(1-ps[i])+x]++;
+  if(x===1){if(ps[i])b^=oddN;else oddN^=1}
+ });
+ const pair=counter.F(...z);return b?[pair[1],pair[0]]:pair
+}
+const tiny=aggregate(2,2),ways=s=>countPair(s)[s.p];
+function incoming(s){
+ const {c,e,p}=s;let left=0n,intervals=[];
+ for(let j=0;j<5;j++){
+  if(j<4?!c[j]:!e)continue;
+  const pred={c:c.map((x,i)=>x-(i===j)),e:j===4?0:e,p:p^odd(sum(c.slice(j+1)))};
+  const a=alphabet[j],n=ways(pred);
+  if(!n||!attempt(pred,a).ok)continue;
+  intervals.push({a,pred,low:left,n});left+=n
+ }
+ return intervals
+}
+function push(s,a){
+ const z=attempt(s,a);if(!z.ok)return;
+ const part=incoming(z.out).find(x=>x.a===a);return {...z.out,r:s.r+part.low}
+}
+function undo(s){
+ let x=incoming(s).find(x=>x.low<=s.r&&s.r<x.low+x.n);
+ return x&&[x.a,{...x.pred,r:s.r-x.low}]
+}
+function word(s){let w='',t;while((t=undo(s))){w=t[0]+w;s=t[1]}return w}
+function input(w){let s=start();for(const a of w){s=push(s,a);if(!s)return}return s}
+function signature(w,n=4){
+ let f=seq(n).map(()=>0),a=f.map(()=>-1),k=0,p=0,t=-1,ok=true;
+ for(const j of (typeof w==='string'?[...w].map(x=>alphabet.indexOf(x)):w)){
+  if(j===n){if(t>=0)ok=false;t=k;continue}
+  if(f[j]===0)a[j]=odd(k);
+  else if(f[j]===2||a[j]===odd(k))ok=false;
+  p^=odd(sum(f.slice(j+1)));k++;f[j]++
+ }
+ return {f,a,k,p,t,ok}
+}
+function compose(x,y){
+ const f=x.f.map((z,i)=>z+y.f[i]),a=x.a.map((z,i)=>z>=0?z:y.a[i]<0?-1:y.a[i]^odd(x.k)),
+ k=x.k+y.k,t=x.t>=0?x.t:y.t<0?-1:x.k+y.t;
+ let p=x.p^y.p,ok=x.ok&&y.ok&&(x.t<0||y.t<0)&&f.every(x=>x<=2),higher=0;
+ for(let i=f.length-1;i>=0;i--){
+  if(x.f[i]&&y.f[i]&&x.a[i]===odd(y.a[i]+x.k))ok=false;
+  p^=higher&odd(y.f[i]);higher^=odd(x.f[i])
+ }
+ return {f,a,k,p,t,ok}
+}
+function accepts(s,x,ps=P,m=4){
+ const k=sum(s.c);
+ if(!x.ok||(x.t>=0?(s.e||k+x.t!==m):!s.e&&k+x.k>m))return false;
+ const d=s.c.map((v,i)=>v+x.f[i]);
+ return d.every((u,i)=>u<=2&&(!x.f[i]||(ps[i]^odd(k+x.a[i]+s.c[i]))))&&!blocked(ps,d)
+}
+
+// Direct peer domain test. At the exact E boundary an unmarked nonempty
+// fragment must use e=1. Issuance on the boundary is otherwise optional.
+function domain(x,ps=P,m=4){
+ let work=0,peak=0,by=[],witness=null;
+ const n=ps.length;
+ if(x.ok)for(let k=0;k<=2*n-x.k;k++){
+  if(x.t>=0&&k+x.t!==m)continue;
+  const e=+(k>m||x.t<0&&k+x.k>m);
+  if(x.t<0&&e&&k<m)continue;
+  let states=new Map([[0,[0,0,0,0,0,[]]]]),widths=[1];
+  for(let j=0;j<n;j++){
+   let fresh=new Map;
+   for(const [s,b,f,r,d,v] of states.values())for(let h=0;h<=2-x.f[j];h++){
+    work++;
+    const t=ps[j],u=s+h;if(u>k||u+2*(n-j-1)<k)continue;
+    if(x.f[j]&&!(t^odd(k+x.a[j]+h)))continue;
+    const q=[u,b+(2*t-1)*odd(h),f|mask(t,h),r|mask(t,2-h),d|mask(t,h+x.f[j])];
+    const key=q.join();
+    if(!fresh.has(key))fresh.set(key,[...q,[...v,h]])
+   }
+   states=fresh;widths.push(states.size);peak=Math.max(peak,states.size)
+  }
+  const ok=[...states.values()].find(([s,b,f,r,d])=>s===k&&b===odd(k)&&![f,r,d].includes(4));
+  if(ok&&!witness)witness={c:ok[5],e};
+  by.push({k,e,widths,ok:!!ok})
+ }
+ return {work,peak,by,witness}
+}
+function equivalent(x,y){
+ const a=domain(x),b=domain(y),fx=a.witness,fy=b.witness;
+ let reason=!fx&&!fy?'both impossible':!fx||!fy?'one impossible':
+  x.f.join()!==y.f.join()||(x.t<0)!==(y.t<0)?'different histogram':
+  x.a.join()!==y.a.join()||x.t!==y.t?'different start domain':
+  x.p!==y.p?'opposite parity':'same signed action';
+ return {a,b,reason,ok:['both impossible','same signed action'].includes(reason)}
+}
+
+
+// Exact domain test for complete cross form and integral arbitrary quotas.
+// Slot colors 0,1 alternate. Entry bit ps=1 starts in color 0.
+// m is a stationary cut guaranteed to commute with every state at that cut.
+function capacity(ps,Q,x,m){
+ let n=ps.length,K=sum(Q),D=K-x.k,work=0,trials=0,sweep=0;
+ const result=(chosen=null)=>({chosen,work,trials,sweep,D});
+ if(!x.ok||D<0||sum(Q.map((v,i)=>odd(v)*(ps[i]?1:-1)))!==odd(K))return result();
+ const d=Q.map((q,i)=>q-x.f[i]);if(Math.min(...d)<0)return result();
+ for(let r of [0,1]){
+  const fixed=ps.map((p,i)=>x.a[i]<0?-1:1^p^r^x.a[i]),L=[],R=[],reps=new Map();
+  for(let i=0;i<n;i++){
+   work++;
+   // A suffix read backward must start with a letter whose last slot color matches.
+   let rev=(ps[i]^odd(Q[i])^1^odd(K))===0;
+   let type=[ps[i],rev,fixed[i],d[i]<4?d[i]:4+odd(d[i])].join();
+   let seen=reps.get(type)||0;if(seen>=2)continue;
+   reps.set(type,seen+1);if(ps[i])L.push(i);if(rev)R.push(i)
+  }
+  let cuts=x.t>=0?[[m-x.t,m-x.t]]:[[0,m-x.k],[m,D]];
+  for(let i of [-1,...L])for(let j of [-1,...R]){
+   trials++;
+   let a=[0,0],b=[0,0],h=[0,0],A=0,B=0,delta=r,bad=false;
+   for(let v=0;v<n;v++){
+    work++;
+    let l=+(v===i),u=d[v]-(v===j),t=ps[v],f=fixed[v];
+    if(l>u){bad=true;break}
+    if(f<0&&l<u){a[t]+=odd(l);b[t]+=odd(u);h[t]++}
+    else{
+     if(f<0)f=odd(l);
+     l+=odd(l)^f;u-=odd(u)^f;if(l>u){bad=true;break}
+     delta-=(2*t-1)*f;
+    }
+    A+=l;B+=u
+   }
+   if(bad)continue;
+   for(let t=Math.max(0,-delta);t<=Math.min(h[0],h[1]-delta);t++){
+    sweep++;
+    let low=A+Math.abs(a[0]-t)+Math.abs(a[1]-t-delta),high=B-Math.abs(b[0]-t)-Math.abs(b[1]-t-delta);
+    for(const [s,e] of cuts){
+     let k=Math.max(low,s,i<0?0:1,j<0?D:0);k+=odd(k)^r;
+     if(k<=Math.min(high,e,i<0?0:D,j<0?D:D-1))return result({r,i,j,t,delta,k,low,high,h,a,b})
+    }
+   }
+  }
+ }
+ return result()
+}
+function exactComplete(n,m){
+ const a=aggregate(m,n-m),pair=a.F(0,0,0,0);
+ return {m,n,pair,size:a.memo.size,arithmetic:a.work(),bit:(pair[0]+pair[1]).toString(2).length,grid:3n**BigInt(n)}
+}
+const steps=new Map();
+function growth(n){
+ if(!steps.has(n))steps.set(n,exactComplete(n,Math.ceil(n/2)));
+ return steps.get(n)
+}
+
+// All drawings share a 508 x 412 canvas, checked in Chromium.
+const ink='#132f42',teal='#00645c',amber='#9d3c0d',gray='#445f70',
+ green='#d4eee7',peach='#ffead8',light='#ecf1f3',border='#ccdadd',paper='#fff',blue='#144f7e'
+const face='Arial,sans-serif',mono='monospace'
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const rect=(x,y,width,height,fill=light,rx=6)=>tag('rect',{x,y,width,height,fill,rx})
+const tag=(name,attrs,t)=>'<'+name+' '+Object.entries(attrs).map(([k,v])=>k+'="'+v+'"').join(' ')+(t==null?'/>' : '>'+t+'</'+name+'>')
+const text=(x,y,t,b=16,fill=ink,w=400,k='start',f=face)=>tag('text',{x,y,fill,'font-family':f,'font-size':b,'text-anchor':k,'font-weight':w},esc(t))
+const center=(x,y,t,b=16,c=ink,w=400,f=face)=>text(x,y,t,b,c,w,'middle',f)
+const label=(x,y,t)=>text(x,y,t,14,gray,700)
+const line=(x1,y1,x2,y2,stroke=border,w=1)=>tag('line',{x1,y1,x2,y2,stroke,'stroke-width':w})
+const map=(s,f)=>s.map(f).join('')
+const inset=(t,u,c=teal,b=green)=>rect(18,337,472,60,b)+text(31,361,t,16,c,700)+text(31,383,u,15,ink)
+const tile=(title,body)=>tag('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:'0 0 508 412',role:'img'},'<title>'+esc(title)+'</title>'+rect(0,0,508,412,paper)+text(19,34,title,21,ink,700)+line(18,49,490,49)+body)
+const frame=(name,title,sub,first,second,cap,note)=>({name,title,sub,first,second,cap,note})
+
+const row=(y,items,x,s=17,b=ink,w=600)=>map(items,(t,i)=>center(x[i],y,t,s,b,w)),
+ heads=(items,x,y=72)=>row(y,items,x,14,gray,700),
+ strip=(a,y,w=51)=>map(seq(9),i=>rect(20+i*w,y,w-4,35,!a[i]?light:a[i]==='E'?peach:green)+center(18+(i+.5)*w,y+24,a[i]||'·',20,a[i]==='E'?amber:teal,700,mono)),
+ num=x=>String(x).length>20?String(x).slice(0,12)+'… ('+String(x).length+' digits)':String(x),
+ chip=(x,y,w,t,c=teal,b=green)=>rect(x,y,w,32,b)+center(x+w/2,y+22,t,16,c,700),
+ kv=(a,y=80,dy=40)=>map(a,([k,v],i)=>text(20,y+i*dy,k,16,gray)+text(486,y+i*dy,v,17,ink,700,'end',mono)+line(20,y+i*dy+10,486,y+i*dy+10)),
+ bar=(x,y,w,h,f,c=teal)=>rect(x,y,w,h,light,3)+rect(x,y,w*f,h,c,3);
+function setup({u,k}){
+ const {a,z}=stock(u,k),names=slots[u],t=z.at(-1),a0=roots[u];
+ let left=label(20,73,'Source row')+label(20,113,'Current row');
+ for(let i=0;i<9;i++){
+  left+=center(154+i*39,73,a0[i]||'·',16,gray)+rect(135+i*39,88,37,34,t&&t[3]===i?peach:light)+center(154+i*39,111,a[i]||'·',16,ink,700)
+ }
+ left+=heads(['step','acting','recipient','guard','writes'],[62,147,246,362,453],146);
+ for(const [i,v] of stock(u,7).z.entries()){
+  let [j,h,b,m]=v;
+  left+=rect(18,155+i*25,470,23,i===k-1?green:i<k?light:paper,2)+row(172+i*25,[['open','silent'][i]||'T'+(i-1),j,h,b,m],[62,147,246,362,453],15,i>=k?gray:ink)
+ }
+ left+=inset('Ordered bank '+(u?'U':'E')+'    ·    '+k+' / 7 operations','The 64 update requires separate permission.');
+ const xy=i=>[230+80*Math.sin(i*Math.PI/2),187-80*Math.cos(i*Math.PI/2)];
+ let net='',dots='';
+ for(let i=0;i<4;i++){
+  for(let j=0;j<i;j++)if(guard(H[i],H[j]))net+=line(...xy(i),...xy(j),teal,2);
+  if(P[i])net+=line(72,187,...xy(i),amber,2);
+  const [x,y]=xy(i);dots+=chip(x-36,y-16,72,alphabet[i]+' '+H[i]);
+ }
+ net+=chip(20,171,100,'X   128',amber,peach)+dots+chip(376,171,100,'E   100',blue,light);
+ net+=label(20,74,'TARGET')+label(184,74,'PAID ACTORS')+label(390,74,'MARKER')+center(251,316,'A → '+names[0]+'     B → '+names[1]+'     C → '+names[2]+'     D → '+names[3]+'     E → '+names[4],17,ink,700);
+ net+=inset('A and C have positive initial comparison.','E crosses all four and compares zero at paid depth 4.');
+ return frame('source','What comes from the original eight?','Choose a bank and step through its commissioned installation. The right diagram shows the final paid comparison graph and slot addresses.',tile('Original and current grades',left),tile('Target contacts and cross hits',net),'All six distinct paid pairs compare positively. No transition table supplies these bits.','The graph is computed from the eight-row Gram form. The two orange edges are possible initial choices. They do not issue a command.')
+}
+function admission({w,a}){
+ const s=input(w),out=attempt(s,a),{g,hit,phase,room,trap,b,valid}=out,t=out.out,alias=input('CDDCE');
+ let left=strip(w+a,63)+kv([['Paid counts before',s.c.join(' ')],['Offered letter',a],['Measured comparison',b],['Quota available',room?'yes':'no'],['Correct phase',phase?'yes':'no'],['Correct guard',hit?'yes':'no']],132,35);
+ const verdict=out.ok?'ADMIT':trap?'REFUSE   ·   dead after payment':'REFUSE   ·   local guard';
+ left+=inset(verdict,'Current grade '+g+'    ·    panel y = '+panel(s),out.ok?teal:amber,out.ok?green:peach);
+ const m=t.c.reduce((z,v,i)=>z|mask(P[i],v),0);
+ let right=label(22,78,'Is there …')+map(['a positive actor still unclosed?','an open negative actor?','an unused negative actor?'],(v,i)=>text(22,117+i*39,v,17)+chip(394,95+i*39,88,!valid?'—':m>>i&1?'yes':'no'));
+ right+=heads(['state','counts','grade','panel y'],[96,235,337,434],234)+row(265,['proposed',valid?t.c.join(''):'—',valid?gr(t.c):'—',valid?panel(t):'—'],[96,235,337,434],17,trap?amber:ink)+row(301,['live CDDCE',alias.c.join(''),128,panel(alias)],[96,235,337,434],17,teal);
+ right+=inset(trap?'Trap pattern  0 · 0 · 1':!valid?'No candidate to project.':'The proposed inventory can finish.',trap?'The projected destination alone can mislead.':'All admission tests run at the source.',trap?amber:teal,trap?peach:green);
+ return frame('admission','Check the source before projecting','The candidate extends a live prefix. Three local tests can pass while the next state has no legal completion.',tile('The proposed operation',left),tile('Completion test and collision',right),'AACBEBC and CDDCE project to grade 128 and panel 1111. Only CDDCE can finish.','Each paid actor has quota two. The four-bit panel y combines the marker flag, closed-actor bits and parity. An admitted E leaves the grade fixed and consumes the opportunity.')
+}
+
+function counts({n,m}){
+ let d=exactComplete(n,m),[a,b]=d.pair,tot=a+b;
+ let left=label(22,82,'Actors by initial comparison')+bar(22,102,464,30,m/n)+text(22,161,m+' positive',17,teal,700)+text(485,161,(n-m)+' negative',17,ink,700,'end');
+ left+=kv([['Total',num(tot)],['Positive sign',num(a)],['Negative sign',num(b)]],206,39);
+ left+=inset('Exact total length    ·    '+d.bit+' bits','The complete counts are available in the explorer.');
+ let right=label(20,81,'Deletion terms per aggregate cell')+map(['odd  /  remove opening P','odd  /  remove closing N','even  /  remove opening N','even  /  remove closing P'],(t,i)=>rect(20,99+i*42,467,35,i%2?light:green)+text(31,123+i*42,t,17,ink,600)+text(470,123+i*42,i%2?'closed':'open',16,teal,600,'end'));
+ right+=center(254,301,'Open P  −  open N  =  paid depth mod 2',17,ink,700)+inset(d.size+' memo cells    ·    '+d.arithmetic+' grouped terms','One count pair per visited tuple, including dead cells.');
+ return frame('counts','Count labeled words without visiting each profile','Aggregate by unused and open counts within the two initial types. A fixed transparent E contributes no inversion.',tile('Exact signed totals',left),tile('Four grouped predecessor types',right),'Each deletion adds a pair of arbitrary-precision counts. Its parity may swap the two entries.','The terminal histogram is even, so its parity is independent of how labels are ordered. At intermediate profiles, reordering odd-count labels can reverse the sign.')
+}
+function rewind({s,msg}){
+ let w=word(s),ints=incoming(s),pop=undo(s),tot=ways(s);
+ let left=strip(w,66)+kv([['Grade',gr(s.c)],['Paid histogram',s.c.join(' ')],['E committed',s.e],['Inversion parity',s.p],['Prefixes in this cell',tot],['Local rank',s.r]],140,34);
+ left+=inset(msg||'Decoded from state and local rank','Each pop reads the current state only.');
+ let right=heads(['last','start','end excl.','width'],[65,180,300,430]);
+ for(const [i,x] of ints.entries()){
+  const chosen=x.low<=s.r&&s.r<x.low+x.n;
+  right+=rect(18,90+37*i,470,32,chosen?green:light)+row(112+37*i,[x.a,x.low,x.low+x.n,x.n],[65,180,300,430],17,chosen?teal:ink)
+ }
+ if(!ints.length)right+=center(254,177,'Root has no incoming interval.',19,gray);
+ const t=Number(tot);
+ for(let j=0;j<t;j++)right+=rect(20+j*468/t,266,468/t-2,32,j===Number(s.r)?amber:[teal,blue][ints.findIndex(i=>i.low<=j&&j<i.low+i.n)&1],2);
+ right+=label(20,318,'0')+text(485,318,tot,14,gray,700,'end');
+ right+=inset(pop?'Recovered '+pop[0]+'    ·    predecessor rank '+pop[1].r:'Root only',pop?'Subtract the selected interval start.':'No earlier actor can be recovered here.');
+ return frame('rollback','Which actor actually arrived last?','Change the local rank, issue an offer or pop an actor. Every interval width is a signed predecessor count.',tile('Reconstructed history',left),tile('Disjoint incoming intervals',right),'AACB and CBAA have equal signed futures. Their last actors differ, so their inverse ranks differ.','The explorer keeps the inventory, marker bit, parity and rank explicitly. It demonstrates interval unranking without packing those fields into the six-bit grade-local code.')
+}
+const clean=t=>t.toUpperCase().replace(/[^ABCDE]/g,'').slice(0,9);
+function fragments({x,y,z}){
+ let a=signature(x),b=signature(y),j=compose(a,b),k=signature(z),d=equivalent(j,k);
+ const c=[94,228,329,408,465];
+ let left=heads(['block','counts','offsets','E at','p'],c);
+ for(const [i,v] of [a,b,j,k].entries()){
+  left+=rect(18,94+i*51,472,43,i===2?green:i===3?peach:light);
+  const h=[x||'ε',y||'ε','join',z||'ε'][i];
+  left+=row(121+i*51,[h,v.f.map(t=>t>9?'!':t).join(''),v.a.map(t=>t<0?'·':t).join(''),v.t<0?'·':v.t,v.p],c,16,ink)
+ }
+ left+=label(21,319,'Offsets are first paid-position parities for A, B, C, D.');
+ left+=inset('Crossing bit    ·    '+(a.p^b.p^j.p),'Join parity = left XOR right XOR crossings.');
+ let right='';
+ for(const [i,Q] of [d.a,d.b].entries()){
+  const y=75+i*139;
+  right+=label(20,y,i?'Candidate':'Joined block');
+  for(let t=0;t<9;t++){
+   const u=Q.by.find(q=>q.k===t);
+   right+=chip(19+t*52,y+12,45,t,u?.ok?paper:u?amber:gray,u?.ok?teal:u?peach:light)
+  }
+  right+=text(20,y+73,Q.witness?'Start counts  '+Q.witness.c.join(' ')+'   ·   E flag  '+Q.witness.e:'No productive context',16,Q.witness?teal:amber,700)
+ }
+ right+=inset((d.ok?'Equivalent':'Distinct')+'    ·    '+d.reason,'Dark cells mark possible incoming paid depths.',d.ok?teal:amber,d.ok?green:peach);
+ return frame('fragments','Join two summaries and test a replacement','Change either operand and the candidate fragment. The grouped domain test checks feasibility in all legal left and right contexts.',tile('Signed signatures',left),tile('Admissible entry depths',right),'A productive replacement must preserve every paid multiplicity. Even a valid rewrite saves no hits.','The first-position masks and E offset fix the domain once a context exists. Orange depth cells fail a count or trap test. Gray cells fail local validity or timing. The reduced fragment is atomic on failure.')
+}
+
+function intervals({Q,m,x}){
+ const d=capacity(P,Q,signature(x),m),z=d.chosen;
+ const f=signature(x).f;
+ let left=heads(['actor','quota','in block','available before'],[62,154,262,399]);
+ for(const i of seq(4)){
+  left+=row(112+48*i,[alphabet[i],Q[i],f[i],Q[i]-f[i]],[62,154,262,399]);
+  left+=bar(27,124+48*i,454,6,Math.max(0,1-f[i]/Q[i]))
+ }
+ const req=sum(Q.map((v,i)=>odd(v)*(2*P[i]-1))),r=odd(sum(Q));
+ left+=label(22,309,'Full quota balance    ·    '+req+' supplied, '+r+' required.');
+ left+=inset('Fragment '+(x||'ε')+'    ·    transparent E cut '+m,'Quota bars show the portion outside the fragment.');
+ let right=kv([['Actor scans',d.work],['Endpoint witness trials',d.trials],['Odd-count trials',d.sweep]],86,36);
+ if(z){
+  const e=i=>i<0?'empty':alphabet[i];
+  right+=text(23,210,'Prefix opens with '+e(z.i)+'    ·    suffix ends with '+e(z.j),16,ink,600);
+  const X=v=>34+430*v/(d.D||1);
+  right+=line(34,264,464,264,border,4)+line(X(z.low),264,X(z.high),264,teal,11);
+  right+=tag('circle',{cx:X(z.k),cy:264,r:10,fill:amber});
+  right+=center(250,310,'['+z.low+', '+z.high+']    step 2     ·     selected depth '+z.k,17,teal,700)
+ }else right+=center(252,257,'No compatible interval.',20,amber,700);
+ right+=inset(z?'There is a productive start.':'There is no admissible start.',z?'Orange point meets both timing and balance.':'Try changing the cut, block or quotas.',z?teal:amber,z?green:peach);
+ return frame('capacity','When can the quotas grow?','Use arbitrary hit limits on a complete cross-hit graph. A transparent marker is compulsory at the selected depth. The fragment menu uses up to two copies per actor.',tile('Residual quota by actor',left),tile('Feasible depth certificate',right),'After fixing the two endpoint witnesses, attainable sums at fixed parity fill a step-two interval.','The capacity pass counts actor scans inside witness construction and interval tests. It excludes parsing and arithmetic bit costs. Quota values in the explorer are capped for exact browser arithmetic.')
+}
+function obstruction({m,subset}){
+ const w=[1,2,3,4],a=w.map(z=>2*z+1);
+ let left='',right='',hit=0;
+ for(let i=0;i<4;i++){
+  left+=text(20,83+i*62,'Pair '+(i+1),16,ink,600);
+  for(let j=0;j<=a[i];j++){
+   let c=j===0||j===a[i];
+   left+=chip(90+40*j,63+i*62,35,c?'A':'B',c?paper:gray,c?(j===(subset>>i&1)*a[i]?amber:teal):light)
+  }
+  left+=text(91,113+i*62,'Entry offset  '+(subset>>i&1)*a[i],14,gray,600)
+ }
+ const value=u=>sum(a.map((v,i)=>v*(u>>i&1))),v=value(subset);
+ left+=inset('Selected depth '+v+'   ·   E cut '+m,v===m?'This choice permits the fragment.':'The chosen offsets do not sum to the cut.',v===m?teal:amber,v===m?green:peach);
+ right+=label(20,78,'Subset mask and incoming paid depth');
+ for(let i=0;i<16;i++){
+  let x=19+119*(i%4),y=94+57*Math.floor(i/4),pass=value(i)===m;hit+=+pass;
+  right+=rect(x,y,110,48,pass?teal:i===subset?peach:light)+center(x+55,y+18,i.toString(2).padStart(4,'0').split('').reverse().join(''),14,pass?paper:gray,600,mono)+center(x+55,y+40,value(i),18,pass?paper:ink,700)
+ }
+ right+=inset(hit+' of 16 choices permit E A₁ A₂ A₃ A₄.','A local A is ready only at depths 0 and 2w + 1.',hit?teal:amber,hit?green:peach);
+ return frame('boundary','What fails on disjoint edges?','Each pair has one positive A with quota two and one negative B with quota 2w. Orange marks the A that must follow the transparent cut.',tile('Local words forced by the guards',left),tile('Four independent pairs, one cut',right),'The global cut asks whether a subset of 3, 5, 7 and 9 sums to its depth.','Here the four pairs do not interact across edges. Independent shuffles let their local offsets add. Exhausting all 16 masks illustrates this small example only. The proof handles the binary input family.')
+}
+function scale({n}){
+ const list=[...new Set([2,4,8,16,32,n].filter(v=>v<=n))].sort((a,b)=>a-b).map(growth),d=list.at(-1);
+ let l=label(20,78,'Bit length of grid size and visited cell count');
+ const val=x=>x.toString(2).length,dim=val(d.grid);
+ for(const [i,z] of list.entries()){
+  let y=95+i*37;
+  l+=text(23,y+20,z.n,17,ink,700)+bar(70,y,375,12,val(z.grid)/dim,amber)+bar(70,y+14,375,12,val(z.size)/dim,teal)+text(453,y+10,val(z.grid),12,amber,700)+text(453,y+25,val(z.size),12,teal,700)
+ }
+ l+=inset('Orange   ·   full labeled grid 3ⁿ','Green   ·   aggregate signed recurrence, one terminal query');
+ let r=kv([['Paid actors',d.n],['Labeled grid',num(d.grid)],['Aggregate cells',d.size],['Grouped terms',d.arithmetic],['Count bits',d.bit],['End sign',d.pair[0]>d.pair[1]?'+ more':d.pair[0]<d.pair[1]?'− more':'equal']],83,40)
+ r+=inset('No labeled-profile sweep enters this graph.','The grid count is a direct integer power.');
+ return frame('growth','Count discovered states and exact output bits','Vary the number of actors with evenly split initial types and quota two. Both series use binary length on the same axis, starting at zero.',tile('State scale by actor count',l),tile('Current terminal query',r),'Grouping shrinks the visited state space. Its arbitrary-precision counts still grow with the output.','The chart reports one independent grouped computation per size. It excludes interpreter compilation, physical reads and delivery. Memo cells do not measure clock time or hardware storage.')
+}
+const tabs=['Source','Admit','Count','Pop','Join','Quotas','Limits','Scale'];
+function base(i){return {i,u:0,k:7,w:'AACBEB',a:'C',n:i===7?64:4,m:i===6?12:2,s:input('ABCDEDABC'),x:i===5?'EA':'AA',y:'CB',z:'CBAA',Q:[4,2,6,4],subset:9}}
+function draw(o){return [setup,admission,counts,rewind,fragments,intervals,obstruction,scale][o.i](o)}
+
+
+
+let o=base(0),events=[];
+const $=id=>document.getElementById(id);
+function paint(){
+ events=[];
+ const put=(id,s)=>$(id).innerHTML=s;
+ function button(id,t,fn,lit=false){
+  events.push(()=>$(id).onclick=()=>{fn();paint()});
+  return '<button id="'+id+'" aria-pressed="'+lit+'">'+esc(t)+'</button>'
+ }
+ function choose(id,t,v,values,fn){
+  events.push(()=>$(id).onchange=e=>{fn(e.target.value);paint()});
+  return '<label>'+esc(t)+' <select id="'+id+'">'+map(values,k=>'<option '+(v==k?'selected':'')+' value="'+esc(k)+'">'+esc(k||k===0?k:'empty')+'</option>')+'</select></label>'
+ }
+ const pick=(id,t,v,values)=>choose(id,t,v,values,x=>o[id]=Number(x));
+ const group=(...x)=>'<div class="row">'+x.join('')+'</div>';
+ put('tabs',map(tabs,(t,i)=>button('tab'+i,'0'+(i+1)+'  '+t,()=>o=base(i),o.i===i)));
+ let controls='';
+ switch(o.i){
+ case 0:
+  controls=group(button('e','Bank E',()=>o.u=0,!o.u),button('u','Bank U',()=>o.u=1,!!o.u),
+   ...seq(8).map(k=>button('k'+k,['Start','Open','Silent'][k]||'T'+(k-1),()=>o.k=k,o.k===k)));break;
+ case 1:
+  controls=group(choose('w','Before',o.w,['','AAC','AACBEB','CDDC','CDDCE','ABCD','ABCDE','CBAA','CBAAE'],w=>o.w=w),
+   ...[...alphabet].map(a=>button('a'+a,'Offer '+a,()=>o.a=a,o.a===a)),
+   button('dead','Collision',()=>o=base(1)),button('live','Live twin',()=>Object.assign(o,{w:'CDDC',a:'E'})));break;
+ case 2:{
+  o.m=Math.min(o.m,o.n);
+  const d=exactComplete(o.n,o.m),[p,q]=d.pair;
+  controls=group(pick('n','Actors',o.n,[1,2,3,4,5,6,8,10,12,16,20,24,32,40,48,56,64]),pick('m','Positive',o.m,seq(o.n+1)),
+   button('big','64 actors',()=>Object.assign(o,{n:64,m:32})))+
+   '<details><summary>Full decimal counts</summary><p>All &nbsp; '+(p+q)+'</p><p>Even &nbsp; '+p+'</p><p>Odd &nbsp; '+q+'</p></details>';break;
+ }
+ case 3:
+  controls=group(...['AACB','CBAA','ABCD','ABCDEDABC','ABCDEDCBA',''].map((w,i)=>button('ex'+i,w||'Root',()=>Object.assign(o,{s:input(w),msg:''}))))+
+   group(choose('rank','Local rank',o.s.r,seq(Number(ways(o.s))),r=>{o.s.r=BigInt(r);o.msg=''}),
+    ...[...alphabet].map(a=>button('p'+a,a,()=>{
+     const t=push(o.s,a);
+     if(t){o.s=t;o.msg=a==='E'?'E committed with no grade change':'Paid '+a}
+     else o.msg=a+' denied, retained key unchanged'
+    })),button('pop','Pop without a letter',()=>{
+     const z=undo(o.s);if(z){o.s=z[1];o.msg='Popped '+z[0]}else o.msg='Root reached'
+    }));break;
+ case 4:{
+  controls=group(...['Left','Right','Candidate'].map((t,i)=>{let k='xyz'[i];return '<label>'+t+'<input id="'+k+'" size="8" maxlength="9" value="'+o[k]+'"></label>'}),
+   button('test','Compare',()=>{for(const k of 'xyz')o[k]=clean($(k).value)}));
+  controls+=group(...[['Equivalent','AA','CB','CBAA'],['Sign','CB','AA','ABCA'],['Domain','AB','','BA'],['Histogram','A','','AA'],['Both fail','AA','CC','EEE']].map(([t,x,y,z],i)=>button('pair'+i,t,()=>Object.assign(o,{x,y,z}))));
+  controls+='<small>A to E, up to nine letters per field. Empty means identity. Compare discards all other characters.</small>';break
+ }
+ case 5:{
+  o.m=Math.min(o.m,sum(o.Q));
+  let v=[1,2,3,4,5,6,7,8,16,1000,1000000,1000000000];
+  controls=group(...o.Q.map((q,i)=>choose('q'+i,alphabet[i],q,v,r=>o.Q[i]=+r)))+group(
+   choose('f','Fragment',o.x,['','A','AA','AB','AACC','ABC','EA','B','E','ABCD','BE','BEA'],x=>o.x=x),
+   pick('m','E cut',o.m,[...new Set([...seq(Math.min(17,sum(o.Q)+1)),Math.floor(sum(o.Q)/2),sum(o.Q),o.m])].sort((a,b)=>a-b)),
+   button('huge','Billion quotas',()=>Object.assign(o,{Q:[1e9,1e9,1e9,1e9],m:2e9,x:'EA'}))
+  );break
+ }
+ case 6:
+  controls=group(pick('m','E cut',o.m,seq(25)),...seq(4).map(i=>button('b'+i,'Pair '+(i+1)+'  +'+(2*i+3),()=>o.subset^=1<<i,!!(o.subset>>i&1))),
+    button('impossible','Unreachable cut',()=>o.m=6));break;
+ case 7:
+  controls=group(pick('n','Largest bank',o.n,[4,6,8,12,16,20,24,32,40,48,56,64,80,96]),'Exact cell and work counts are recomputed on this device.');break
+ }
+ const page=draw(o);
+ put('controls',controls);put('title',page.title);put('sub',page.sub);put('fig',page.first+page.second);put('message',page.cap);put('note',page.note);put('step',(o.i+1)+' / 8');
+ for(const f of events)f();
+ $('reset').onclick=()=>{o=base(o.i);paint()};
+ $('next').onclick=()=>{o=base((o.i+1)%8);paint()};
+ $('next').textContent=o.i===7?'First view ↺':'Next →';
+ for(let k of document.querySelectorAll('input'))k.onkeydown=e=>{if(e.key==='Enter')$('test').click()}
+}
+paint();
+
+</script></body></html>

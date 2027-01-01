@@ -1,0 +1,57 @@
+model Commission {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read r0z0 = [0,0,0,0,1,1,1,1]
+read r0z1 = [0,0,1,1,0,0,1,1]
+read r0z2 = [0,1,0,1,0,1,0,1]
+read a0 = [0,1,1,0,1,0,0,1]
+d0 = derive([r0z0,r0z1,r0z2],a0)
+prove derive([r0z0,r0z1,r0z2],a0)
+refute derive([r0z0,r0z1],a0)
+read r1z0 = [0,0,0,0,1,1,1,1]
+read r1z1 = [0,0,1,1,0,0,1,1]
+read r1z2 = [0,1,0,1,0,1,0,1]
+read a1 = [0,0,0,1,0,1,1,1]
+d1 = derive([r1z0,r1z1,r1z2],a1)
+prove derive([r1z0,r1z1,r1z2],a1)
+refute derive([r1z0,r1z1],a1)
+read r2z0 = [0,0,1,1]
+read r2z1 = [0,1,0,1]
+read a2 = [0,1,1,1]
+d2 = derive([r2z0,r2z1],a2)
+prove derive([r2z0,r2z1],a2)
+refute derive([r2z0],a2)
+read r3z0 = [0,1]
+read a3 = [1,0]
+d3 = derive([r3z0],a3)
+prove derive([r3z0],a3)
+refute covers([0,0],a3)
+read r4z0 = [0,0,0,0,1,1,1,1]
+read r4z1 = [0,0,1,1,0,0,1,1]
+read r4z2 = [0,1,0,1,0,1,0,1]
+read a4 = [0,1,0,0,0,0,0,0]
+d4 = derive([r4z0,r4z1,r4z2],a4)
+prove derive([r4z0,r4z1,r4z2],a4)
+refute derive([r4z0,r4z1],a4)
+read r5z0 = [0,0,0,0,1,1,1,1]
+read r5z1 = [0,0,1,1,0,0,1,1]
+read r5z2 = [0,1,0,1,0,1,0,1]
+read a5 = [0,1,0,0,0,0,0,0]
+d5 = derive([r5z0,r5z1,r5z2],a5)
+prove derive([r5z0,r5z1,r5z2],a5)
+refute derive([r5z0,r5z1],a5)
+read r6z0 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read r6z1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r6z2 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read r6z3 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read a6 = [0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]
+d6 = derive([r6z0,r6z1,r6z2,r6z3],a6)
+prove derive([r6z0,r6z1,r6z2,r6z3],a6)
+refute derive([r6z0,r6z1,r6z2],a6)
+read r7z0 = [0,0,1,1]
+read r7z1 = [0,1,0,1]
+read a7 = [0,1,1,0]
+d7 = derive([r7z0,r7z1],a7)
+prove derive([r7z0,r7z1],a7)
+refute derive([r7z0],a7)

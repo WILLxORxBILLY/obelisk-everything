@@ -1,0 +1,52 @@
+
+// Verification counters live outside the service. They never flow to control.
+thread_local! {static STAT: std::cell::Cell<[usize;7]>=const {std::cell::Cell::new([0;7])};}
+fn usage(a:usize,b:usize,c:usize){
+    STAT.with(|z|{let mut t=z.get();t[0]+=1;
+        for (i,x) in [a,b,c].into_iter().enumerate(){t[i+1]+=x;t[i+4]=t[i+4].max(x)}
+        z.set(t)});
+}
+#[derive(Clone,Copy,Debug,PartialEq)]
+struct Block{f:Counts,bits:[[u8;3];4],p:u8,cut:Option<u8>}
+impl Block {
+    fn one()->Self{Self{f:[0;4],bits:[[1,1,0];4],p:0,cut:None}}
+    fn letter(a:usize)->Self{
+        let mut x=Self::one();
+        if a==4{x.cut=Some(0)}
+        else{x.f[a]=1;for i in 0..4{x.bits[i]=[(i!=a) as u8,1,GRAM[i][a] as u8]}}
+        x
+    }
+    fn join(self,v:Self)->Self{
+        let mut z=self;z.p^=v.p;
+        for i in 0..4{
+            let [a,b,c]=self.bits[i];let [d,e,f]=v.bits[i];
+            z.bits[i]=wire([a,b,c,d,e,f]);
+            z.f[i]+=v.f[i];
+            z.p^=(v.f[i]&1)*(toggle(self.f,i) as u8);
+        }
+        if let Some(t)=v.cut {assert!(z.cut.is_none());z.cut=Some(weight(self.f)+t)}
+        z
+    }
+}
+fn challenge(tag:char,h:&str) {
+    let mut g=Gate::new(tag,0);let mut block=Block::one();
+    for a in h.bytes(){
+        let j=(a-b'A')as usize;
+        g.offer(j as u8).commit().unwrap();
+        block=block.join(Block::letter(j));
+    }
+    assert!((0..4).all(|i|block.bits[i][P[i]as usize]==1));
+    if block.cut.is_some(){assert_eq!(block.cut,Some(4))}
+    let mut approved=0;
+    for j in 0..5{
+        let before=(g.bank.snapshot(),g.packed);
+        if let Some(e)=g.offer(j).commit(){
+            approved|=1<<j;
+            let q=g.pop().unwrap();
+            assert_eq!((q[0],q[1],q[7],q[10]),(e[0],e[1],e[10],e[7]));
+        }
+        assert_eq!(before,(g.bank.snapshot(),g.packed))
+    }
+    println!("[{},{},{},{},{}]",g.bank.slots[X].g,g.packed&63,approved,block.p,block.cut.is_some()as u8);
+}
+

@@ -1,0 +1,131 @@
+{
+  "rank": {
+    "terminal": 44,
+    "positive": 28,
+    "negative": 16,
+    "prefixes": 231,
+    "suffixes": 231,
+    "rank": 60,
+    "rowClasses": 85,
+    "colClasses": 85,
+    "rankByGrade": {
+      "128": 14,
+      "132": 2,
+      "135": 2,
+      "160": 6,
+      "163": 6,
+      "164": 8,
+      "195": 8,
+      "196": 6,
+      "199": 6,
+      "228": 2
+    },
+    "transitionCounts": {
+      "A": 18,
+      "C": 18,
+      "B": 18,
+      "D": 18,
+      "E": 13
+    },
+    "singularValueSquaredHistogram": {
+      "1": 8,
+      "2": 8,
+      "3": 16,
+      "4": 8,
+      "10": 8,
+      "12": 4,
+      "16": 2,
+      "22": 4,
+      "44": 2
+    },
+    "prefixFibreHistogram": {
+      "1": 31,
+      "2": 6,
+      "3": 8,
+      "4": 6,
+      "6": 2,
+      "10": 4,
+      "22": 2,
+      "44": 1
+    },
+    "largestPrefixFibres": [
+      {
+        "profile": "2,2,2,2,1",
+        "n": 44,
+        "m": 1,
+        "grade": 128
+      }
+    ],
+    "projectionTrace": 60,
+    "projectionLossTrace": 171,
+    "examples": [
+      {
+        "w": "AACB",
+        "profile": [
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "p": 1,
+        "grade": 163,
+        "futures": [
+          "EBDDC"
+        ],
+        "last": "B"
+      },
+      {
+        "w": "CBAA",
+        "profile": [
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "p": 1,
+        "grade": 163,
+        "futures": [
+          "EBDDC"
+        ],
+        "last": "A"
+      }
+    ]
+  },
+  "defect": {
+    "fractions": {
+      "1/1": 37,
+      "3/5": 4,
+      "1/2": 12,
+      "2/3": 6,
+      "1/4": 4,
+      "1/6": 4,
+      "1/11": 2,
+      "1/3": 4,
+      "3/4": 4,
+      "2/5": 4,
+      "5/11": 4
+    },
+    "maxDefect": {
+      "num": 20,
+      "den": 22
+    },
+    "maxExamples": [
+      {
+        "j": "A",
+        "source": "0,2,2,2,1",
+        "dest": "1,2,2,2,1",
+        "n": 2,
+        "m": 22
+      },
+      {
+        "j": "C",
+        "source": "2,2,0,2,1",
+        "dest": "2,2,1,2,1",
+        "n": 2,
+        "m": 22
+      }
+    ]
+  }
+}
