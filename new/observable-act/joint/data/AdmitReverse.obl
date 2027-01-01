@@ -1,0 +1,12 @@
+model Admit { case [c0,c1,c2,c3,c4,c5,c6,c7] }
+read q = [0,1,1,0,1,0,0,1]
+read same = [1,1,1,1,1,1,1,1]
+read success = [0,0,0,0,0,0,0,1]
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+prove covers(q,success)
+refute force(q,1,success,"free")
+refute build([x,y,z],[q],0)
+prove build([x,y,z],[success],1)
+refute build([x,y,z],[success],2)
