@@ -1,0 +1,66 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verified every bit in the literal Lean tape against mask 51 and eight 512-phase addresses
+d81505b8377f937bcaddda6f3883242c2660d0cc5bf8cc49e3048f7f46a8cc83  Congruence.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Congruence.olean Congruence.lean
+'C42.force' depends on axioms: [propext]
+'C42.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.strip' does not depend on any axioms
+'C42.old_read' does not depend on any axioms
+'C42.right_congruence' depends on axioms: [propext, Quot.sound]
+'C42.least' depends on axioms: [propext, Quot.sound]
+'C42.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+8 theorems in Congruence
+8fad7b28168ed618a6715ec66289892f828951436eac2f300d18cae41e04ca3e  Trade.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Trade.olean Trade.lean
+'C42.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.needs_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.full_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 theorems in Trade
+ff39517caf053a4ca27cee39450fd12372c8be2c791a1653e1fbc5fd0271837e  Readout.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Readout.olean Readout.lean
+'C42.sum_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.sum_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.bound_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.bound_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.reusable_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.refine_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.F09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+16 theorems in Readout
+d85b7035753a3ca1fa73a1fd7740ee14b76df8badd92b16fa52889b5ce8cd431  Cycle.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Cycle.olean Cycle.lean
+'C42.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.overtake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.even_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 theorems in Cycle
+bcec2695f91feec650dc2b6fbdcea119667140ab1594847bb50c50b62f1298c7  Tape.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Tape.olean Tape.lean
+'C42.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+1 theorems in Tape
+75b5608d225e0b11ce356e74416caf35f246f48e1dc896da3c44374a576b419a  Sharp.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Sharp.olean Sharp.lean
+'C42.inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.parity_is_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.parity_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.parity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.fair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.cannot_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+10 theorems in Sharp
+exit 0
