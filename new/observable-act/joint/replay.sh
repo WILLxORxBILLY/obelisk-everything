@@ -7,7 +7,7 @@ work=$(mktemp -d "${TMPDIR:-$PWD}/observable.XXXXXXXX")
 printf 'Staging in %s\n' "$work"
 mkdir -p "$work/joint"
 cp -r ../Atlas "$work/Atlas"
-cp derive.py sources.json source_check.py controls.py laws.py "$work/joint/"
+cp derive.py sources.json source_check.py controls.py population.py laws.py "$work/joint/"
 cp -r data "$work/reference"
 cd "$work"
 (cd Atlas; sha256sum --quiet -c SHA256SUMS)
@@ -29,5 +29,6 @@ python3 derive.py
 python3 source_check.py
 python3 laws.py
 python3 controls.py
+python3 population.py
 diff -qr ../reference data
 echo 'PASS original and joint machine records byte identical, excluding console logs'
