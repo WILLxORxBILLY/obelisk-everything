@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>What the frame forgets · Obelisk 23</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#112d40;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--ink:#112d40;--sea:#006f69;--foam:#dcece6;--amb:#b24d0a;--edge:#ced7d3;--wash:#e7ebe7;--red:#aa3c26;--steel:#506974;--code:ui-monospace,"DejaVu Sans Mono",monospace}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);min-width:0}button,select{padding:8px 13px;border-radius:6px;background:white;border:1px solid #b5c4c2;font-size:14px;font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce6d2b;outline-offset:2px}button.on{background:var(--ink);border-color:var(--ink);color:white}
+main{max-width:1530px;margin:auto;padding:18px clamp(12px,3.5vw,57px)}
+header,nav,.row,.tools,.between,.rail,.spread,footer,.legend,.dims{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.between,footer,.spread{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid #bdcbc7}
+.k,header,th,.meta,.label,output,.flag{font:600 11.5px/1.42 var(--code);text-transform:uppercase;letter-spacing:1.2px;color:var(--sea)}header button{font:600 13px/1.45 system-ui,sans-serif}
+.emblem{display:inline-grid;background:var(--ink);color:#fff;place-items:center;width:30px;height:30px;letter-spacing:0;font-size:15px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}h1{font-size:clamp(40px,4.9vw,73px);margin:18px 0 8px}h2{font-size:clamp(24px,2.5vw,38px);margin:6px 0 14px}p{color:var(--steel)}.sub{font-size:17px;max-width:760px}.spread{padding-bottom:15px}
+nav{gap:0;border-bottom:1px solid var(--edge);margin-bottom:17px}nav button{border:0;background:none;padding:11px 16px;border-radius:0;border-bottom:3px solid transparent;color:var(--steel)}nav button.on{background:none;color:var(--ink);border-color:var(--sea)}
+#stock,.split,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin-bottom:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}article,.dark{padding:clamp(15px,1.5vw,26px);border:1px solid #d7ddd7;border-radius:14px;background:#fffefa;min-width:0}article p{margin-top:10px}.dark{position:relative;overflow:hidden;display:flex;flex-direction:column;border:0;background:#0f2333;color:white;isolation:isolate;min-height:490px;background-image:linear-gradient(90deg,#9bd6ea09 1px,transparent 1px),linear-gradient(#9bd6ea09 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#203e50,#0b1f2f);background-size:36px 36px,36px 36px,100% 100%}
+.dark .k,.dark .meta{color:#92d6ce}.dark .meta{color:#adbfcc;font-size:11px;letter-spacing:.5px}.dark button{background:#132d40;border-color:#426073;color:#daeaed;font-size:13px;padding:6px 10px}.dark button.on,.dark button:hover{background:#c2ede6;border-color:#c2ede6;color:#062d3a}.dark input{accent-color:#e58c42}.dark h2{margin:3px 0 5px;font-size:28px}.dark p{color:#b5cbd7;font-size:13px}.dark label{font:600 12px var(--code);color:#cde7ea}
+#scene{flex:1;position:relative;min-height:350px;touch-action:none;cursor:grab;user-select:none}canvas,#tags,#drawing{position:absolute;inset:0;width:100%;height:100%}#tags{pointer-events:none}#tags button{pointer-events:auto;position:absolute;border-color:#77929a80;transform:translate(-50%,-50%);font:600 12px var(--code);padding:3px 6px;background:#112539d9;color:#e9f3f9}
+#tags .orange{background:#ffac61;color:#17242e}#tags .jade{background:#57dfc7;color:#142a34}.legend{gap:12px;color:var(--steel);font-size:13px;margin-top:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sea)}.dark .legend{color:#d3e5e9}
+.tools{margin:0 0 14px;background:#e2eae6;padding:13px;border-radius:10px;gap:10px}label{display:grid;gap:5px;font-weight:600;color:var(--steel);font-size:12px}.tools label{flex:1 1 97px}.tools label.wide{flex-basis:185px}.tools select{width:100%;min-height:38px}select{color:var(--ink);text-overflow:ellipsis}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:420px;width:100%;margin:10px auto 6px;font:13px var(--code)}.matrix>*{display:grid;place-items:center;font-weight:600;min-width:0;min-height:24px}.matrix button{padding:0;border:1px solid transparent;border-radius:3px;font:500 16px var(--code);min-height:clamp(22px,2.16vw,33px)}.matrix .neg{color:#fff;background:#156c70}.matrix .plus{color:#385c69;background:#dfe9eb}.matrix .pick{background:#f2a153;color:#132b3e;outline:2px solid var(--ink);outline-offset:0}.matrix .sel{background:#ffddb9;color:#692e04}.matrix .diag{background:#fbfbf7;color:#6e858c}
+.call{margin:14px 0 2px;border-left:3px solid var(--sea);padding:10px 14px;background:#e8f2ee;color:#174a49;line-height:1.46;font-size:14px}.warn{background:#fbebde;color:#863718;border-color:#c95e1d}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:12px}.numbers div{padding:5px 0 5px 14px;border-left:2px solid var(--sea);min-width:0}.numbers b{display:block;font:400 clamp(25px,2.65vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em}.numbers span{color:var(--steel);display:block;margin-top:6px;font-size:13px}
+.rail{margin:14px 0;gap:9px}.rail input{flex:1;min-width:50px}.rail button{min-width:43px}.rail button:first-child{min-width:74px}.rail output{color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.4px}tr.focus{background:#d7ebe6;font-weight:650}.stripe{margin:10px 0;display:grid;gap:8px;grid-template-columns:115px 1fr 65px;align-items:center}.stripe span{background:#e6ece8;border-radius:3px}.stripe i{height:15px;background:#146865;display:block;border-radius:3px}.stripe b{text-align:right;font:600 14px var(--code)}
+#details svg,article svg{width:100%;display:block;height:auto}#stock[hidden],#page[hidden],#legacy[hidden],.rail[hidden]{display:none}#legacy{width:100%;height:92vh;border:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips button{min-width:38px}.chips .bad{background:#ad4421;color:white}
+.dims span{color:#cfdee2;font:13px var(--code)}.scroll{overflow-x:auto}.scroll svg{min-width:590px}.grid512{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:14px 0}.grid512 button{aspect-ratio:1;padding:0;border:0;border-radius:1px}.grid512 .selected{outline:3px solid #d86822;outline-offset:1px;z-index:1}
+footer{font-size:13px;color:var(--steel);border-top:1px solid #cad6d1;padding:17px 0;margin-top:20px}footer span{max-width:850px}small{font-size:12px;color:var(--steel)}.brand{display:flex;align-items:center;gap:9px}kbd{background:white;border:1px solid #c6d1cd;border-radius:4px;padding:2px 6px}
+@media(max-width:940px){#stock,.split,.pair{grid-template-columns:1fr}.dark{min-height:480px}.matrix{max-width:500px}.matrix button{min-height:30px}nav button{padding:10px}.numbers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:530px){header{font-size:10px;letter-spacing:.7px}header button{font-size:12px;padding:6px 8px}nav{gap:4px}nav button{font-size:13px;padding:8px 9px}.dark{min-height:460px;padding:12px}#scene{min-height:314px}#tags button{font-size:10px;padding:2px 4px}.matrix{font-size:11px}.matrix button{min-height:24px}.rail{gap:5px}.rail button{min-width:31px;padding:7px}.rail button:first-child{min-width:52px}.rail output{font-size:11px;letter-spacing:0}.dark h2{font-size:23px}td,th{font-size:12px;padding:7px 3px}.tools{padding:8px}.sub{font-size:15px}.numbers span{font-size:12px}footer{gap:16px}.row button{font-size:12px}.stripe{grid-template-columns:95px 1fr 56px;font-size:13px}}
+#stock{grid-template-columns:minmax(0,1.42fr) minmax(370px,1fr)}.numbers{grid-template-columns:repeat(3,1fr)}button:disabled{cursor:default;opacity:.48}.tight{padding:12px 16px;background:#dcebe8;border-radius:8px;font:15px var(--code)}.dark{min-height:465px}.dark input{max-width:112px}
+#tags button{font-size:14px;padding:5px 9px;background:#0e2336d9;cursor:default;border:1px solid #789dab}#tags .orange{border-color:#ffb771;box-shadow:0 0 0 7px #fc985831}#pulse{position:absolute;pointer-events:none;border-radius:50%;box-shadow:0 0 16px #fff;background:#fff;border:3px solid #fd9c53;width:19px;height:19px;transform:translate(-50%,-50%)}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}.jump button{padding:7px 2px;font:600 13px var(--code)}.jump button.good{color:#044e49;background:#d6eee4}.jump button.long{color:#853715;background:#faead7}article+article{min-width:0}.guide{color:#65808f;font:13px var(--code);margin:10px 0}.badge{display:inline-block;border-radius:5px;padding:2px 7px;background:var(--foam);font:13px var(--code)}.taps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.taps button{padding:7px;font:13px var(--code)}.tools label{flex:1 1 118px}.tools label.wide{flex:2 1 200px}.rail{margin:10px 0 15px}#controls[hidden]{display:none}.scroll svg{min-width:530px}#side h2{font-size:30px}h1{font-size:clamp(38px,4vw,65px)}#details>.pair{margin-top:12px}.dark h2{font-size:28px}.dark .meta{color:#bbd1e4}.row.ruler{width:100%}.row.ruler input{flex:1}footer{margin-top:15px}.card{padding:12px;background:#edf3ef;border-radius:7px}
+@media(max-width:940px){#stock{grid-template-columns:1fr}.dark{min-height:445px}}@media(max-width:500px){.dark{min-height:410px}#scene{min-height:263px}.tools label{flex:1 1 40%}.tools label.wide{flex:1 1 90%}.dark h2{font-size:22px}.numbers span{font-size:12px}.numbers div{padding-left:7px}#tags button{font-size:12px;padding:4px 6px}.taps button{padding:6px 0}#side h2{font-size:25px}}
+.dark{display:flex;min-height:0;flex-direction:column;justify-content:space-between}.dark svg{width:100%;height:auto;display:block}.dark p{font-size:14px;color:#cedde2}.dark label{color:#d5e4e3}.dark input{width:100%;max-width:none}.dark .row label{flex:1}.tools label{min-width:120px}.jump button{font-size:14px}.eq{padding:10px;background:#efece2;font-family:var(--code);overflow-wrap:anywhere;font-size:14px;border-radius:7px}.scroll table{min-width:390px}p,.tight,td{overflow-wrap:anywhere}#tools input{width:100%}button.hot{color:white;background:#007069}button.cold{color:#934123;background:#f9e8dc}.small{font-size:13px;color:#465d6a}.scroll{max-width:100%}.rail[hidden]{display:none}details{margin-top:12px}summary{cursor:pointer;font-weight:600}output{color:#174441}#intro{max-width:860px}
+</style><main>
+<header><div class=brand><span class=emblem>23</span> OBELISK　/　HIDDEN RETURN</div><div class=row><button onclick="save(false)">Exact data ↓</button><button onclick="save(true)">Figure ↓</button></div></header>
+<div class=spread><div><h1>What the frame forgets</h1><p class=sub id=intro></p></div></div>
+<nav id=tabs></nav>
+<div class=tools id=tools></div>
+<div class=rail id=rail><button id=play onclick="play()">Play</button><button aria-label="Earlier" onclick="tick(-1)">←</button><input id=time type=range min=0 value=0 aria-label="Cut" oninput="stop();scrub()"><button aria-label="Later" onclick="tick(1)">→</button><output id=pos></output></div>
+<div id=details></div>
+<iframe id=legacy title="Report 22 · archive" hidden></iframe>
+<footer>Exact evidence in the JSON download · Camera angles, spacing and playback speed are for exposition. No clock is supplied to the predictor.</footer></main>
+<script>
+const D=/*DATA*/, $=i=>document.getElementById(i),range=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toLocaleString('en-US')
+const I='#122f42',G='#006e69',O='#b54a10',L='#69818a',P='#69548d',pale='#ddeae8'
+const msg=(t,b=false)=>'<div class="call '+(b?'warn':'')+'">'+t+'</div>',block=(k,t,h)=>'<article><div class=k>'+k+'</div><h2>'+t+'</h2>'+h+'</article>',pair=(a,b)=>'<div class=pair>'+a+b+'</div>'
+const stat=rows=>'<div class=numbers>'+rows.map(([x,y])=>'<div><b>'+x+'</b><span>'+y+'</span></div>').join('')+'</div>'
+const table=(h,a,r=-1)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+a.map((z,i)=>'<tr class="'+(i===r?'focus':'')+'">'+z.map(u=>'<td>'+u+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const bars=(a,m=Math.max(...a.map(v=>v[1])))=>a.map(([t,n],i)=>'<div class=stripe>'+t+'<span><i style="width:'+100*n/m+'%;background:'+(i===a.length-1?O:G)+'"></i></span><b>'+fmt(n)+'</b></div>').join('')
+const text=(x,y,t,c=I,n=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>'
+const line=(x,y,a,b,c=G,w=2,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+c+'"/>'
+const svg=(w,h,t)=>'<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+w+' '+h+'" role="img">'+t+'</svg>'
+const titles=['Live permissions','Reversible repair','Fixed or fresh','Nonsharp read','Raw return','Report 22']
+const notes=['Drive the actual 63 / 94 relay. At each cut the reader sees the site and two hot bits. How many hidden configurations still fit?','Reset all 400 predictive points to one. Price an internal permutation or give it a sealed output that cannot be read back.','Two shifts on a balanced 52-site ring agree for one move. The same next request exposes an entirely different history.','One silent wait, one binary measurement and a repair. Every answer stays noisy. Can a finite stochastic machine reproduce the curve?','A double cross returns the middle direction. Rotate the raw cylinder and follow the exact loss of scale.','Open the preceding signed service, including the STEP assembly, undo and equal-record collisions.']
+let tab=0,timer,s={wide:0,trial:0,cut:2,seed:0,period:8,k:2,policy:0,len:2,diagnostic:1,wait:1,site:0,left:1,right:1,depth:1,yaw:23,pitch:16,pass:0}
+const names=[7,92,71,61],ops=['U','P','Q','V','C','D','Y','Z','Reset'],fixtures=[[0,6,1,6,7,2,7,3],[7,7,7,7,7,7,7,7],[0,1,2,3],[0,6,1,7,8,3,6,0]],money=[1,2,8,32,100,200,399,400]
+let path=fixtures[0].slice(),prev=false
+const st=()=>D.stock[s.wide?'complete':'square'],frac=t=>{let [x,y]=String(t).split('/');return +x/(+y||1)},num=x=>Number(x).toFixed(4)
+const choose=(k,title,rows)=>'<label>'+title+'<select aria-label="'+title+'" onchange="change(\''+k+'\',+this.value)">'+rows.map((r,i)=>'<option value="'+i+'" '+(s[k]===i?'selected':'')+'>'+r+'</option>').join('')+'</select></label>'
+function change(k,v){stop();s[k]=v;if(['trial','wide'].includes(k)){path=fixtures[s.trial].slice();s.cut=0}show(tab)}
+const graph=()=>choose('wide','Graph',['Square · 4 edges','Complete · 6 edges'])
+const attr=['cut','period','len','wait','depth']
+function show(i){
+ stop();tab=i
+ $('intro').textContent=notes[i];$('legacy').hidden=i!==5
+ $('tabs').innerHTML=titles.map((n,j)=>'<button class="'+(i===j?'on':'')+'" onclick="show('+j+')">'+n+'</button>').join('')
+ $('tools').style.display=i===5?'none':'flex';$('rail').hidden=i===5
+ if(i===5){$('details').innerHTML='';if(!prev){$('legacy').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('/*PREV*/'),v=>v.charCodeAt(0)));prev=true}return}
+ $('tools').innerHTML=[graph()+choose('trial','Path',['Service · grade trace','Tap Z repeatedly','Survey cycle','Repair and revisit'])+choose('seed','Observer entrance',['Only initial frame','Known point'])+choose('pass','Contact mode',['Write on hit','Passive check only']),graph()+choose('k','Sealed symbols per reset',money),choose('policy','Preparation',['Retain shift','Fresh each round'])+choose('diagnostic','Additional diagnostic',['None','Saw one · 75% accurate','Saw two · 75% accurate']),choose('policy','Compare with',['Retained fair bit','Fresh fair bit']),choose('site','Middle site',range(52))+choose('left','Incoming gap',['One step','Two steps'])+choose('right','Outgoing gap',['One step','Two steps'])][i]
+ let el=$('time');el.min=i===2?1:0;el.max=[path.length,32,12,80,10][i];el.value=s[attr[i]];scrub()
+}
+function scrub(){let t=+$('time').value;s[attr[tab]]=t;$('pos').textContent=['Cut ','Horizon ','Moves ','Waits ','Returns '][tab]+t;draw()}
+function tick(d){stop();$('time').value=+$('time').value+d;scrub()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function play(){if(timer)return stop();let t=$('time');if(+t.value===+t.max)t.value=t.min;scrub();$('play').textContent='Pause';timer=setInterval(()=>{if(+t.value>=+t.max)return stop();t.value=+t.value+1;scrub()},tab===3?210:740)}
+function save(pic){let v=$('details').querySelector('svg');if(!v)pic=false
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob([pic?v.outerHTML:JSON.stringify(D)],{type:pic?'image/svg+xml':'application/json'}));a.href=u;a.download='HR23-'+tab+(pic?'.svg':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const pop=n=>n?1+pop(n&n-1):0, masks=range(16).filter(n=>[2,3].includes(pop(n)))
+const frame=([x,y,z])=>[x,(y>>x)&1,(z>>x)&1],edges=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]]
+function run(u,a){
+ let [x,y,z]=u
+ if(a===8)return [[0,10,5],true]
+ if(a<6){let [p,q]=edges[a],hit=p===x||q===x;return [[hit?x^p^q:x,y,z],hit]}
+ let i=a-5,h=frame(u)[i],v=u.slice()
+ if(h&&!s.pass)v[i]^=15^(1<<x)
+ return [v,!!h]
+}
+function observe(){
+ let hidden=[0,10,5],cases=s.seed?[hidden]:masks.filter(m=>!(m&1)).flatMap(y=>masks.filter(m=>m&1).map(z=>[0,y,z]))
+ let histories=cases.map(x=>[x]),log=[]
+ for(let j=0;j<=path.length;j++){
+  let hit=true
+  if(j){let a=path[j-1];[hidden,hit]=run(hidden,a)
+   histories=histories.flatMap(t=>{let [v,r]=run(t.at(-1),a);return r===hit&&''+frame(v)===''+frame(hidden)?[[...t,v]]:[]})}
+  const distinct=p=>new Map(p.map(u=>[''+u,u]))
+  log.push({h:hidden,filtered:[...distinct(histories.map(t=>t[j])).values()],hit})
+ }
+ log.forEach((u,i)=>u.smooth=new Set(histories.map(t=>''+t[i])).size)
+ return log
+}
+function append(a){stop();path=path.slice(0,s.cut);if(a>=0)path.push(a);s.cut=path.length;show(0)}
+function camera(){return '<div class=row>'+['yaw','pitch'].map((k,j)=>'<label>'+['Rotation','Elevation'][j]+'<input type=range min="'+(j?-64:-180)+'" max="'+(j?64:180)+'" value="'+s[k]+'" oninput="s.'+k+'=+this.value;paint()"></label>').join('')+'</div>'}
+const rot=([x,y,z],scale=92)=>{let a=s.yaw*Math.PI/180,b=s.pitch*Math.PI/180,u=x*Math.sin(a)+y*Math.cos(a);return [265+scale*(x*Math.cos(a)-y*Math.sin(a)),178-scale*(z*Math.cos(b)-u*Math.sin(b)),u*Math.cos(b)+z*Math.sin(b)]}
+const mesh=(h,prev)=>{
+ let p=D.frame.centers.map(u=>rot(u.map(x=>x/60),94)),g=box(0,0,530,358,I)
+ for(let [i,j]of st().edges){const on=prev!==h[0]&&[i,j].includes(prev)&&[i,j].includes(h[0]);g+=line(...p[i].slice(0,2),...p[j].slice(0,2),on?'#ffb464':'#51828a',on?6:3)}
+ for(let i of range(4).sort((i,j)=>p[j][2]-p[i][2])){
+   let [x,y]=p[i],on=i===h[0]
+   g+=dot(x,y,25,on?'#ffb464':'#c5dfdf')+dot(x,y,22,on?'#ce581b':'#1e4356')+text(x,y+6,names[i],'white',18)
+   for(let r=1;r<=2;r++)g+=dot(x+(r===1?-12:12),y+29,9,(h[r]>>i)&1?(r===1?'#5fdec7':'#d3a9ff'):'#516474')+text(x+(r===1?-12:12),y+33,r===1?'Y':'Z',I,10)
+ }
+ return svg(530,358,g)
+}
+function paint(){if(tab===0){let p=observe();$('map').innerHTML=mesh(p[s.cut].h,p[Math.max(0,s.cut-1)].h[0])}if(tab===4)$('map').innerHTML=cylinder()}
+function live(){
+ let log=observe(),{h,filtered}=log[s.cut],f=frame(h),x=f[0],n=filtered.length
+ let buttons=ops.map((name,i)=>{if(!s.wide&&(i===4||i===5))return '';let [v,ok]=run(h,i);return '<button class="'+(ok?'hot':'cold')+'" onclick="append('+i+')">'+(i<6?name+(ok?' → '+names[v[0]]:' ×'):i<8?(s.pass?'See ':'Tap ')+name+(ok?' ✓':' ×'):'Repair')+'</button>'}).join('')
+ let g=''
+ for(let j of [1,2]){g+=text(15,68+(j-1)*68,j===1?'Y':'Z',I,18)
+  for(let i of range(4)){
+    let a=filtered.filter(u=>u[j]>>i&1).length,xp=92+111*i,yp=64+(j-1)*68
+    if(j===1)g+=text(xp,20,names[i],i===x?O:L,16)
+    g+=box(xp-49,yp-27,98,54,a===0?'#e3e9e5':a===n?G:'#f4d5b6')+text(xp,yp+6,a+'/'+n,a===n?'white':I,17)
+  }}
+ let left='<div class=dark><div class=k>Private point　/　3D incidence</div><h2>Target '+names[x]+' · '+(s.cut?ops[path[s.cut-1]]+(log[s.cut].hit?' accepted':' refused'):'entrance')+'</h2><div id=map></div>'+camera()+'<p>Bright dots show the full hidden permissions. Only the orange site releases its two bits. The tetrahedron encodes the edge graph.</p></div>'
+ let right=block('Released frame　/　causal observer',n+' possible point'+(n===1?'':'s'),stat([[names[x],'Site'],[f[1],'Y hot'],[f[2],'Z hot']])+svg(488,168,g)+'<p>Enabled candidates / current candidates. Teal is forced, grey impossible, amber unresolved. No probabilities assumed.</p><div class=chips>'+buttons+'</div><div class=row><button onclick="append(-1)">Trim after cut</button><button onclick="path=[];s.cut=0;show(0)">Clear</button></div><p>Branch here. Rust-coloured attempts return refusal and idle. Repair resets to the initial point.</p>')
+ let cols=log.map((_,i)=>i),rr=[['Issued',...['in',...path.map(a=>ops[a])]],['Site',...log.map(z=>names[z.h[0]])],['Y Z',...log.map(z=>frame(z.h).slice(1).join(''))],['Filter',...log.map(z=>z.filtered.length)],['Smooth',...log.map(z=>z.smooth)]]
+ let raster=rr.map((a,i)=>'<tr>'+a.map((v,j)=>'<td style="white-space:nowrap;background:'+(j===s.cut+1?'#b5e1d9':i>2&&j?'hsl(29 72% '+(97-6*Math.log2(v))+'%)':'transparent')+'">'+v+'</td>').join('')+'</tr>').join('')
+ return '<div class=split>'+left+right+'</div>'+block('One transcript　/　cut indexed','What later evidence rules out','<div class=scroll><table><thead><tr>'+['Cut',...cols].map(i=>'<th>'+i+'</th>').join('')+'</tr></thead>'+raster+'</table></div><p>Filter counts current points using only the prefix. Smooth uses every observation in this displayed run. Neither calculation changes a point. A reported repair can merge points while preserving ambiguity about their past.</p>')+pair(block('Original active contract','Point versus observer',bars([['Frames',16],['Points',400],['Observer',st().observer.layers.at(-1)]])+'<p>Unknown-start memory counts distinct sets of possible points. The active contract permits both witness updates.</p>'),block('Try the obstruction','A long replay can say very little','<p>Choose “Tap Z repeatedly”. The visible bits stay fixed while remote permissions flip. Switch to passive checks to remove the disturbance. A survey cycle visits all four sites and identifies the point.</p>'))
+}
+function lineChart(rows,at,lo,hi,step,title){
+ let n=rows[0][0].length,g=text(52,17,title,L,13,'start')
+ for(let j=0;j<=4;j++){let y=228-j*47;g+=line(51,y,501,y,pale,1)+text(43,y+4,+(lo+j*(hi-lo)/4).toFixed(2),L,12,'end')}
+ const x=i=>52+449*i/(n-1),y=v=>228-188*(v-lo)/(hi-lo)
+ for(let i=0;i<n;i+=step)g+=text(x(i),250,i,L,12)
+ g+=line(x(at),30,x(at),233,'#c8a47f',1.5)
+ for(let [a,c] of rows){g+='<polyline fill="none" stroke="'+c+'" stroke-width="2.4" points="'+a.map((t,i)=>x(i)+','+y(t)).join(' ')+'"/>'+dot(x(at),y(a[at]),5.5,c)}
+ return svg(516,262,g)
+}
+function repair(){
+ const d=st().capacity,a=d.shells,k=money[s.k],T=s.period,cur=d.counts[k]
+ let p=Math.log10(+d.counts[1].at(-1)),row=t=>d.counts[t].map(x=>Math.log10(+x))
+ const data=money.map(t=>[t,BigInt(d.counts[t][T]).toLocaleString('en-US'),(BigInt(d.counts[t][T])-1n).toString(2).length])
+ return pair(block('01　/　Cost through the horizon','Reset to one ready point',lineChart([[row(1),O],[row(k),G]],T,0,Math.ceil(p),4,'log₁₀ internal states  ·  horizon in commands')+msg('Teal · '+k+' sealed symbols. Amber · no informative output. At '+T+' commands the selected machine needs '+data[s.k][1]+' states.')+'<p>Output symbols must survive for reversal. The forward controller cannot read them back. Four hundred symbols remove the need for internal growth.</p>'),block('02　/　All starting points','Internal capacity',table(['Symbols','Exact states','Bits'],data,s.k)))+block('03　/　Distances after repair','Why a faster return costs more',lineChart([[a,G]],Math.min(T,a.length-1),0,80,1,'points  ·  shortest ordinary distance from ready')+'<p>Each ordinary command carries its hidden alternatives forward. A shorter walk spreads the need for additional storage sooner. With all six edges the sixth-horizon cost without receipts rises from 229,426 to 349,126.</p>')
+}
+function shifts(){
+ let n=s.len,pi=[.5,.75,.25][s.diagnostic],a=range(n+1).map(i=>i===0?pi:i===n?1-pi:0),b=[pi,1-pi]
+ for(let i=1;i<n;i++)b=range(i+2).map(j=>((b[j-1]||0)+(b[j]||0))/2)
+ let g='',sel=s.policy?b:a
+ for(let i=0;i<=n;i++){let w=460/(n+1),x=30+(i+.5)*w
+   for(let [u,c,k]of [[a,G,-1],[b,P,1]])g+=box(x+(k<0?-.37:.02)*w,222-u[i]*235,w*.35,u[i]*235,c)
+   g+=text(x,243,n+i,L,14)+text(x,209-235*Math.max(a[i],b[i]),+sel[i].toFixed(3),I,n>8?10:13)
+ }
+ let z=range(52).map(i=>[230+166*frac(D.shift.rim[i][1]),195-166*frac(D.shift.rim[i][2])])
+ let h=z.map(([x,y],i)=>line(x,y,...z[(i+1)%52],pale,2)+line(x,y,...z[(i+2)%52],pale,1)).join('')
+ for(let [i,[x,y]]of z.entries()){
+   let prob=sel[i-n]||0;h+=dot(x,y,i===0?7:4+9*Math.sqrt(prob),i===0?O:prob?(s.policy?P:G):'#aec2c3')
+ }
+ h+=text(230,178,n+' move'+(n===1?'':'s'),I,24)+text(230,204,s.policy?'Fresh draws':'One retained bit',s.policy?P:G,17)+text(230,228,sel.filter(Boolean).length+' reachable sites',L,15)
+ return pair(block('01　/　Clockwise orientation','The 52-site support',svg(460,393,h)+'<p>Amber is the known starting site. A move advances one or two sites. Repair reopens the gate. No waits here.</p>'),block('02　/　Posterior displacement','Fixed and fresh',svg(510,260,g)+'<p>Teal · fixed. Purple · fresh. Labels give probabilities for the selected law, rounded to three decimals. The diagnostic concerns the first move.</p>'+msg('If two moves total three, '+(s.policy?'the smoothed probability of path (1,2) is '+pi+'.':'the selected model has no such history.'),!s.policy)+table(['First report','P(first = 1)','P(second = 1)'],[['Filtered',pi,s.policy?.5:pi],['Given total 3',s.policy?pi:'—',s.policy?1-pi:'—']])))
+}
+function wait(){
+ const w=s.wait,prob=D.shift.p.map(frac),p=prob[w],cos=Math.cos(Math.atan2(4,3)*w),a=prob.map(()=>.5)
+ let h=dot(220,164,131,'#d5e6df')+dot(220,164,128,'#fffefa')+line(75,164,365,164,pale)+line(220,19,220,309,pale)
+ for(let i=0;i<=w;i++){let x=220+128*Math.cos(i*Math.atan2(4,3)),y=164-512*(prob[i]-.5);h+=dot(x,y,i===w?8:3,i===w?O:G)}
+ h+=line(220,164,220+128*cos,164-512*(p-.5),O,2)+text(220,158,'phase',L)+text(380,169,'Re')+text(240,20,'Im')
+ return pair(block('01　/　Identical offered requests','Wait rotates the phase. Repair resets it.',svg(440,330,h)+'<p>The open system starts at phase 1. Each wait multiplies by (3 + 4i) / 5. The read closes the gate. Repair prepares phase 1 again.</p>'),block('02　/　One move after j waits','Probability of shift one',lineChart([[a,P],[prob,G]],w,0,1,10,'probability  ·  legal waits since opening')+msg('Teal · nonsharp read '+num(p)+'　 Purple · '+(s.policy?'fresh':'fixed, before the first move')+' 0.5000')+'<details><summary>Exact probability at this cut</summary><div class=eq>'+D.shift.p[w]+'</div></details>'+table(['Realization','Rank / site','Finite classical'],[['Fixed',4,'Yes'],['Fresh',2,'Yes'],['Nonsharp',4,'No']],2)+'<p>Rank includes both gate frames. The nonsharp model uses two open quantum dimensions and one closed dimension per site.</p>'))
+}
+function triple(){
+ let i=s.site,a=s.left+1,b=s.right+1,r=[(i+52-a)%52,i,(i+b)%52].map(j=>D.shift.rim[j].map(frac))
+ let g=D.shift.gains[4*i+2*s.left+s.right][3]
+ return [r,g]
+}
+function cylinder(){
+ let [r,q]=triple(),g=frac(q),f=g**(2**s.depth-1)
+ let p=([d,x,z])=>rot([x,-z,d-.5],133),circ=(i,d)=>p([d,Math.cos(i*Math.PI/64),Math.sin(i*Math.PI/64)])
+ let h=box(0,0,530,358,I)
+ for(let d of [0,.25,.5,.75,1])for(let i=0;i<128;i++)h+=line(...circ(i,d).slice(0,2),...circ(i+1,d).slice(0,2),d===1?'#77c1b5':'#315366',d===1?2:1)
+ for(let i=0;i<128;i+=8)h+=line(...circ(i,0).slice(0,2),...circ(i,1).slice(0,2),'#3b5e71',1)
+ for(let v of D.shift.rim)h+=dot(...p(v.map(frac)).slice(0,2),2.5,'#9dc8c4')
+ const zero=p([0,0,0]),center=p(r[1])
+ h+=line(...zero.slice(0,2),...center.slice(0,2),'#fdb774',2)
+ for(let [i,v]of r.entries())h+=dot(...p(v).slice(0,2),i===1?7:5,i===1?'white':'#a9e4db')
+ for(let j=0;j<=s.depth;j++)h+=dot(...p(r[1].map(x=>x*g**(2**j-1))).slice(0,2),j===s.depth?7:3,'#ff9f48')
+ h+=text(15,27,'d = 1   /   unit rim','#d2edef',14,'start')+text(15,339,'d = 0   /   base','#d2edef',14,'start')
+ return svg(530,358,h)
+}
+function scaleView(){
+ let [r,q]=triple(),g=frac(q),d=s.depth,b=range(11).map(i=>Math.log10(g)*(2**i-1)),s0=b[d]
+ let a='<div class=dark><div class=k>01　/　Raw coefficient space</div><h2>Direction held · scale decays</h2><div id=map></div>'+camera()+'<p>White begins at the central site of the chosen triple. Teal marks both neighbors. Amber follows the same ray through successive returns.</p></div>'
+ return '<div class=split>'+a+block('02　/　No normalization','Double-cross contraction',stat([[num(g),'Gain g'],[d,'Returns'],[num(s0),'log₁₀ s']])+lineChart([[b,O]],d,Math.floor(b[10]),0,1,'log₁₀ scale  ·  double crosses')+'<div class=eq>g = '+q+'<br>s = g ^ '+(2**d-1)+'</div>'+msg('Permission at scale ≥ 1/2 is '+(s0>=Math.log10(.5)?'open.':'closed.'),s0<Math.log10(.5))+'<p>The threshold is optional. The chart uses exact rational input coordinates, with floating-point projection for display.</p>')+'</div>'
+}
+function draw(){$('details').innerHTML=[live,repair,shifts,wait,scaleView][tab]();paint()}
+show(0)
+</script></html>

@@ -142,3 +142,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 22 · Can a service prove its own order?
 
 [Proof ledger](22/LEDGER.md) · [Article](22/Report-22.pdf) · [3D atlas](22/atlas/index.html) · [Replay](22/README.md). In a factored positive service eight effective writes and a terminal read force actual value continuity. The four-edge reader needs six adaptive or eight fixed comparisons including refusal. For n covered interior vertices on a complete graph the tight grade price is 2n − 2 taps. Over unrestricted words even a passive finite reversible observer can be reset by opposite powered loops. No material identity or deadline follows.
+
+## Report 23 · What the frame forgets
+
+[Proof ledger](23/LEDGER.md) · [Report](23/Report-23.pdf) · [Atlas](23/atlas/index.html) · [Replay](23/README.md). The sum of framewise exterior-square dimensions is a sharp finite-lag cutoff for a supplied full kernel. The relay has 16 frames, 400 predictive points and 932 square observer states. No passive lag suffices. A covering walk takes three moves. Reset capacity depends only on distances and sealed alphabet. For uniformly interior one-wait renewal reads, finite rank is necessary and sufficient for finite quantum realization. Finite stochastic realization additionally requires periodic peripheral frequencies.

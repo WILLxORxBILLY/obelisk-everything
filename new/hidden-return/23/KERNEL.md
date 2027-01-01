@@ -10,7 +10,7 @@ If incompatible hidden preparations can produce the **same entire acquired histo
 
 <!-- page -->
 
-## 23.5 · Finite dimension, deterministic storage and implementation
+## 23.5 · Linear dimension and deterministic storage
 
 For a supplied consistent controlled law replace support by conditional cylinder mass. Include the empty column of mass one and the current frame. Use **interventional** probabilities for issued requests. No behavior policy is multiplied in. Let $K$ be the resulting history by continuation array. A row of a given frame is extended by zero off that block. For a branch $e$ from $f$ to $g$ the linear prefix restriction $D_e$ acts from $V_f$ to $V_g$, the respective row spans. Let $\ell$ read empty mass. Then
 $$
