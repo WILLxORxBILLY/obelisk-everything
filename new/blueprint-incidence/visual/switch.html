@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28 / Routed outputs</title><style>
+*{box-sizing:border-box}body{background:#eef3f1;color:#132f3d;font:16px/1.5 system-ui;margin:0}
+article{background:white;padding:22px;max-width:1140px;margin:10px auto}h1{margin:5px 0;font:clamp(26px,4vw,40px) Georgia}
+p{max-width:90ch}button,select{padding:7px 12px;background:#fff;color:#005d52;font:inherit;border:1px solid #82aaa4;border-radius:6px}
+button[aria-pressed=true]{background:#006e63;color:white}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#view{overflow:auto}svg{width:100%;min-width:810px}code{overflow-wrap:anywhere}button,select,input{cursor:pointer}
+</style><article><h1>Which signs reach the output?</h1>
+<p>Each switch costs three XORs. Choose an installed test, flip its input signs, or move back through the adjacent exchanges. The final switch configuration determines which copies are folded together. All costs in the figure apply to the completed program.</p>
+<div class="line"><select id="choose" aria-label="Program"></select><label for="step">Exchanges</label>
+<input type="range" id="step" min="0"><button id="finish">Finish</button><button id="toggle">Flip all signs</button></div>
+<div class="line" id="choices"></div><div id="view"></div>
+<p id="info"></p><div>Switch program <code id="packet"></code></div>
+<h2>A test for the extra sign</h2><p>Finish Triangle0 and flip all three bits. The folds agree and the terminal flips. In Square0 the terminal stays fixed too. Triangle1 and Triangle2 keep that final bit and add one or two genuine gates. The semantic prices satisfy <b>856 − 2 × 248 = 6 × 60</b>. Each diagram uses the recorded switch instructions. The output columns serve only as a final cross-check.</p>
+<p>A blueprinted diagnostic issues two legal spellings, AACBEBDDC and ABBDECADC, for q = 0 and 1. It uses the E installation on all bit patterns and U on the zero and one-bit pulses. Substitute changes the switch word on E only. The switch program and stable access to the repaired bits are declared resources. No physical source authentication is inferred.</p>
+</article><script>const D={"Clique0":{"cube":{"change":78,"columns":[19,21,25,22,26,28],"comparisons":37,"lanes":64,"other":303,"outputs":5,"program":"11111101111111111100001001100100101010001100111011001011001100000100100100","swaps":11,"trace_bytes":16977,"turns":113},"impulse":{"change":78,"columns":[19,21,25,22,26,28],"comparisons":37,"lanes":7,"other":303,"outputs":5,"program":"11111101111111111100001001100100101010001100111011001011001100000100100100","swaps":11,"trace_bytes":10540,"turns":113}},"Parallel0":{"cube":{"change":39,"columns":[7,7,7],"comparisons":25,"lanes":8,"other":147,"outputs":3,"price":[46,256],"program":"11101111001000101101000100","swaps":4,"trace_bytes":5482,"turns":59},"impulse":{"change":39,"columns":[7,7,7],"comparisons":25,"lanes":4,"other":147,"outputs":3,"program":"11101111001000101101000100","swaps":4,"trace_bytes":5274,"turns":59}},"Square0":{"cube":{"change":52,"columns":[19,22,28,25],"comparisons":29,"lanes":16,"other":198,"outputs":5,"price":[248,1296],"program":"1111011111101101011000110100010101010","swaps":6,"trace_bytes":7783,"turns":77},"impulse":{"change":52,"columns":[19,22,28,25],"comparisons":29,"lanes":5,"other":198,"outputs":5,"program":"1111011111101101011000110100010101010","swaps":6,"trace_bytes":6984,"turns":77}},"Substitute":{"change":39,"columns":[8,8,8],"comparisons":25,"lanes":8,"other":147,"outputs":4,"price":[46,256],"program":"11101111000000000000001010","swaps":4,"trace_bytes":5499,"turns":59},"Triangle0":{"cube":{"change":39,"columns":[11,14,13],"comparisons":25,"lanes":8,"other":147,"outputs":4,"price":[64,216],"program":"11101111010001101000101010","swaps":4,"trace_bytes":5616,"turns":59},"impulse":{"change":39,"columns":[11,14,13],"comparisons":25,"lanes":4,"other":147,"outputs":4,"program":"11101111010001101000101010","swaps":4,"trace_bytes":5292,"turns":59}},"Triangle1":{"cube":{"change":52,"columns":[19,22,21,16],"comparisons":29,"lanes":16,"other":192,"outputs":5,"price":[248,1296],"program":"11110111101000110100010101010","swaps":4,"trace_bytes":7609,"turns":77},"impulse":{"change":52,"columns":[19,22,21,16],"comparisons":29,"lanes":5,"other":192,"outputs":5,"program":"11110111101000110100010101010","swaps":4,"trace_bytes":6810,"turns":77}},"Triangle2":{"cube":{"change":65,"columns":[19,22,21,16,16],"comparisons":33,"lanes":32,"other":237,"outputs":5,"price":[856,7776],"program":"111110111100100001100100001010101000","swaps":4,"trace_bytes":10765,"turns":95},"impulse":{"change":65,"columns":[19,22,21,16,16],"comparisons":33,"lanes":6,"other":237,"outputs":5,"program":"111110111100100001100100001010101000","swaps":4,"trace_bytes":8351,"turns":95}}}
+;
+/* Replay the finite differences in the emitted programs. Never import a matrix as input. */
+function unpack(s){
+ const m=s.indexOf('0'), n=s.indexOf('0',m+1)-m-1, w=(2*m-1).toString(2).length;
+ let i=2+m+n, ops=[];
+ for(let j=0;j<n;j++,i+=w)ops.push(parseInt(s.slice(i,i+w),2));
+ return {m,ops,cut:s.slice(i)+'1'};
+}
+function execute(code,k){
+ let {m,ops,cut}=unpack(code), rows=[Array.from({length:2*m},(_,i)=>i>>1)];
+ for(let j of ops.slice(0,k)){
+   let a=rows.at(-1).slice();[a[j],a[j+1]]=[a[j+1],a[j]];rows.push(a);
+ }
+ let groups=[[]];
+ rows.at(-1).forEach((x,i)=>{groups.at(-1).push(x);if(i+1<cut.length&&cut[i]=='1')groups.push([])});
+ let columns=Array.from({length:m},(_,j)=>groups.reduce((v,g,i)=>v^(g.filter(x=>x==j).length%2<<i),1<<groups.length));
+ return {m,rows,groups,columns,ops};
+}
+function plate(data,key,k=100,bits=1){
+ let entry=data[key].cube||data[key],{m,rows,groups,columns,ops}=execute(entry.program,k);
+ let w=1080,h=248+54*m, dy=27,top=120,dx=505/ops.length,n=rows.length-1;
+ let colors=['#007567','#b44317','#4250a4','#8b3963','#4b722c','#1663a0'];
+ let r='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" font-family="system-ui,sans-serif" role="img" aria-label="Adjacent switches and terminal sign"><rect width="100%" height="100%" fill="#f5f8f6"/>';
+ let text=(x,y,v,s=15,c='#132f3d',b=500)=>r+='<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="'+b+'" fill="'+c+'">'+v+'</text>';
+ text(30,34,'OBELISK    /    28     •     OUTPUT WIRING',13,'#006e63',750);
+ text(30,68,key.replace(/(\d)$/,'   +   $1')+'     ·     '+n+' of '+ops.length+' exchanges',25);
+ text(32,99,'Signs',14);text(135,99,'Two uses per sign',14);text(680,99,'Folds',14);text(900,99,'Pulse columns',14);
+ const yy=i=>top+dy*i;
+ for(let i=0;i<2*m;i++){
+   let y=yy(i);
+   for(let j=0;j<=ops.length;j++){
+    let x=103+j*dx, a=rows[Math.min(j,n)][i], b=(bits>>a)&1;
+    let target=i;
+    if(j<n){let u=ops[j];if(i==u)target++;else if(i==u+1)target--}
+    if(j==ops.length)break;
+    r+='<line x1="'+x+'" x2="'+(x+dx)+'" y1="'+y+'" y2="'+yy(target)+'" stroke="'+colors[a]+'" stroke-width="'+(b?4:2)+'" opacity="'+(b?1:.54)+'"/>';
+   }
+   if(i%2===0)text(32,y+18,'q'+(1+i/2)+'   '+(bits>>(i/2)&1),16,colors[i/2],730);
+   let a=rows.at(-1)[i];
+   text(625,y+5,'q'+(1+a),14,colors[a],720)
+ }
+ let j=0
+ groups.forEach((g,i)=>{
+   let a=yy(j)-7,b=yy(j+g.length-1)+7; j+=g.length;
+   r+='<path d="M655 '+a+' h8 V'+b+' h-8" stroke="#657e8a" stroke-width="1.5" fill="none"/>';
+   let reply=g.reduce((u,q)=>u^(bits>>q&1),0);
+   text(682,5+(a+b)/2,'Y'+(i+1)+'   =   '+reply,16,'#132f3d',700)
+ });
+ for(let i=0;i<m;i++){
+   text(896,yy(i)+5,'q'+(i+1),15,colors[i]);
+   text(932,yy(i)+5,columns[i].toString(2).padStart(groups.length+1,'0').split('').reverse().join(' '),15)
+ }
+ let total=Array.from({length:m},(_,i)=>bits>>i&1).reduce((x,y)=>x^y,0);
+ text(30,h-80,'Terminal sign    '+total,17,'#132f3d',700);
+ text(268,h-80,'Last column bit = terminal. Bold lines carry a 1.',15);
+ text(30,h-43,n<ops.length?'Intermediate wiring only. Prices below apply at completion.':'Native end state verified from two admitted words per gate.',15);
+ text(696,h-43,entry.price?'N = '+entry.price[0]+'      C = '+entry.price[1]:'Incidence check only',18,'#006e63',700);
+ return r+'</svg>';
+}
+if(typeof module!=='undefined')module.exports={plate,execute,unpack};
+
+let $=id=>document.getElementById(id),v=1;
+for(const k of Object.keys(D))$('choose').add(new Option(k,k));
+$('choose').value='Triangle1';
+function refresh(finish=false){
+ let k=$('choose').value, a=D[k].cube||D[k], info=unpack(a.program);
+ $('step').max=info.ops.length;if(finish)$('step').value=$('step').max;
+ v=v&((1<<info.m)-1);$('choices').replaceChildren();
+ for(let i=0;i<info.m;i++){
+ let q=document.createElement('button');q.textContent='q'+(i+1)+' = '+(v>>i&1);
+ q.setAttribute('aria-pressed',String(Boolean(v>>i&1)));q.onclick=()=>{v^=1<<i;refresh()};$('choices').append(q)}
+ let j=+$('step').value;
+ $('view').innerHTML=plate(D,k,j,v);
+ $('packet').textContent=a.program;
+ $('info').textContent='Native E program on '+a.lanes+' lanes · '+a.turns+' turn expressions · '+a.comparisons+' compare · '+a.change+' change · '+a.other+' other · '+a.trace_bytes+' source bytes.';
+ if(j===info.ops.length&&String(execute(a.program,j).columns)!==String(a.columns))throw Error('mismatch');
+}
+$('choose').onchange=()=>refresh(true);$('step').oninput=()=>refresh();$('finish').onclick=()=>refresh(true);
+$('toggle').onclick=()=>{v=~v;refresh()};refresh(true);
+</script></html>
