@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**The missing connection**](PASSAGE.md) · [Explore](passage.html) · [The primitive limit](REPORT-74.md) · [Exact signed detours](REPORT-75.md)
+
 [**Did they meet?**](SUCCESSION.md) · [Interactive control](succession.html) · [Joint transfer](REPORT-71.md) · [Least quotient](REPORT-72.md) · [Original-eight deployment](REPORT-73.md)
 
 [**Which 128 returned?**](LIVE.md) · [Offline gate](live.html) · [Odd crossing](REPORT-67.md) · [Signed discharge](REPORT-70.md) · [Replay](LIVE.md#replay)

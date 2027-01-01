@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing connection · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2eb;color:#182d37;font:16px/1.52 system-ui,sans-serif;margin:0}main{max-width:1100px;padding:25px clamp(12px,4vw,50px) 48px;margin:auto}nav,.tools,.result{display:flex;gap:15px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;border-bottom:1px solid #acb6ae;padding-bottom:14px}nav,b,.tag{letter-spacing:1.6px;font:bold 12px/1.5 ui-monospace,monospace;color:#285f63}h1,h2{font:normal clamp(34px,5.5vw,66px)/1.07 Georgia,serif;margin:22px 0 14px;letter-spacing:-1.4px}h2{font-size:clamp(27px,4vw,42px)}p{max-width:78ch;margin:.7em 0 1.2em}section{border-top:1px solid #b4bdb5;margin-top:36px;padding-top:22px}select,button,input{font:inherit;color:inherit;max-width:100%;accent-color:#007269;cursor:pointer}select,button{padding:8px 10px;border:1px solid #8b9f99;border-radius:5px;background:#fffef9}button:hover,button:focus{background:#e1eee7}button:disabled{opacity:.55}#run{background:#164d51;color:white;min-width:77px}label{display:block;max-width:100%}.tools{margin:13px 0;font-size:14px}label b{display:block;font-size:11px;margin-bottom:4px}input[type=range]{flex:1;min-width:60px}input[type=checkbox]{vertical-align:middle;width:18px;height:18px}.stage{border-radius:9px;overflow:auto;border:1px solid #bdc7bf;background:#fffef9}svg{width:100%;height:auto;display:block}.result{align-items:stretch;gap:1px;margin-top:12px}.result span{background:#e3ebe5;padding:12px;flex:1;min-width:142px}.result strong{display:block;color:#006458}.result span.no{background:#f2e3d8}.no strong{color:#963c21}#story,#advice{border-left:3px solid #ba5026;padding-left:15px;margin-top:19px}small,footer{font-size:14px;color:#445e65}footer{margin-top:32px;border-top:1px solid #acb6ae;padding-top:17px}a{color:#145d65}#step{font-family:monospace}#detail{font:15px/1.55 ui-monospace,monospace;white-space:pre-line;margin-top:12px}.narrow{display:none}#pair{max-width:100%}label.inline{display:flex;gap:6px;align-items:center}@media(max-width:700px){.stage svg{min-width:700px}.narrow{display:block}.tools{gap:8px}nav{font-size:10px}.result span{font-size:14px;min-width:124px}button,select{padding:8px}#detail{font-size:14px}}
+</style>
+<main>
+<nav><span>OBELISK &nbsp; / &nbsp; ORIGIN 74–75</span><span>RELATIONAL MECHANICS</span></nav>
+<h1>The missing connection</h1>
+<p>Can a correct signed return prove the actor reached the target? Compare two five-write histories. In one, every write goes straight to X. In the other, X receives its answer from a product retained before this request.</p>
+<div class="tools">
+<label><b>HISTORY</b><select id="mode"><option>1 · Direct hit</option><option>4 · Relay through J</option><option>4 · Exchange from X</option><option>4 · Exchange from W</option><option selected>5 · Witness reused</option><option>5 · Five direct hits</option></select></label>
+<label><b>BANK</b><select id="bank"><option>E</option><option>U</option></select></label>
+<label class="inline"><input type="checkbox" id="flip">Reverse A’s sign after opening</label>
+<label class="inline"><input type="checkbox" id="lock">Protect W from writes</label>
+</div>
+<div class="stage" tabindex="0" id="route"></div>
+<small class="narrow">Scroll the plate sideways for full detail. The selected cut is also printed below.</small>
+<div class="tools"><button id="prev" aria-label="Previous cut">−</button><button id="run">Replay</button><button id="next" aria-label="Next cut">+</button><input type="range" id="scrub" min="0" max="5" value="5" aria-label="Selected cut"><span id="step"></span></div>
+<div id="detail" aria-live="polite"></div>
+<div id="out" class="result"></div>
+<p id="story"></p>
+<small>A path follows the proposed transfers. It may exist even when contributions cancel. No path indicator is available to the residents. Reversing A independently is a separate input control. Protecting W rejects a forbidden write before it changes the bank.</small>
+<section><div class="tag">02 &nbsp; / &nbsp; THE GATE</div>
+<h2>How many relays could replace a hit?</h2>
+<p>Each actor among the five H roles hits every other. Whenever one can hit X, at least one more can too. Choose a legal history, then inspect the four writes that replace any single hit with the same signed result. The stationary refusal still requires a real response.</p>
+<div class="tools"><label><b>HISTORY · [E] IS THE REFUSAL</b><select id="word"></select></label><label><b>HIT</b><select id="pos"></select></label><label><b>RELAY</b><select id="helper"></select></label></div>
+<div class="stage" id="gate" tabindex="0"></div>
+<p id="advice"></p></section>
+<section><div class="tag">03 &nbsp; / &nbsp; THE SMALLEST PLANE</div>
+<h2>Three comparisons, two readings</h2>
+<p>Drop the r reader. Disagreement of the p and q readings still gives the correct response to r. Try any sequence of turns. A direct r turn and the three total turns p, q, p remain identical on values.</p>
+<div class="tools"><label><b>INITIAL PROFILE</b><select id="seed"><option>0</option><option selected>p</option><option>q</option><option>r</option></select></label><button data-t="1">Turn p</button><button data-t="2">Turn q</button><button data-t="3">Turn r</button><button id="clear">Reset</button></div>
+<div class="stage" id="plane" tabindex="0"></div>
+<p id="prefix"></p></section>
+<footer>All steps are mathematical tests. A specified information requirement, a chosen realization and an enacted request carry different proof obligations. No timer here participates in the model. The animation only replays a chosen word.</footer>
+</main>
+<script>
+const data={"banks":{"E":[[1,0],[96,0],[100,1],[8,0],[16,0],[99,0],[36,1],[128,0],[67,1],[164,0]],"U":[[14,0],[96,0],[11,0],[100,0],[16,0],[99,0],[36,0],[128,0],[67,1],[164,1]]},"scripts":[[[0,1]],[[3,1],[0,3],[3,1],[0,3]],[[1,2],[2,1],[1,2],[0,2]],[[2,1],[1,2],[2,1],[0,2]],[[2,0],[1,2],[2,1],[0,2],[2,0]],[[0,1],[0,1],[0,1],[0,1],[0,1]]],"h":[36,96,67,99,100],"words":["AACBBDDC","AACDDBBC","ABBACDDC","ABBDCADC","ABBDCCDA","ABBDDACC","ABCABDDC","ABCCBDDA","ABCDBADC","ABCDBCDA","ABCDDABC","ABCDDCBA","ADCADBBC","ADCBBADC","ADCBBCDA","ADCBDABC","ADCBDCBA","ADCCDBBA","ADDACBBC","ADDBBACC","ADDBCABC","ADDBCCBA","CBAABDDC","CBACBDDA","CBADBADC","CBADBCDA","CBADDABC","CBADDCBA","CBBCADDA","CBBDAADC","CBBDACDA","CBBDDCAA","CCABBDDA","CCADDBBA","CDAADBBC","CDABBADC","CDABBCDA","CDABDABC","CDABDCBA","CDACDBBA","CDDBAABC","CDDBACBA","CDDBBCAA","CDDCABBA"],"pairs":{"0":{"0":[0,0],"3":[0,0],"4":[0,0],"7":[0,0],"32":[0,0],"35":[0,0],"36":[0,0],"39":[0,0],"64":[0,0],"67":[0,0],"68":[0,0],"71":[0,0],"96":[0,0],"99":[0,0],"100":[0,0],"103":[0,0],"128":[0,0],"131":[0,0],"132":[0,0],"135":[0,0],"160":[0,0],"163":[0,0],"164":[0,0],"167":[0,0],"192":[0,0],"195":[0,0],"196":[0,0],"199":[0,0],"224":[0,0],"227":[0,0],"228":[0,0],"231":[0,0]},"3":{"0":[0,0],"3":[0,1],"4":[1,0],"7":[1,1],"32":[1,1],"35":[1,0],"36":[0,1],"39":[0,0],"64":[0,0],"67":[0,1],"68":[1,0],"71":[1,1],"96":[1,1],"99":[1,0],"100":[0,1],"103":[0,0],"128":[0,1],"131":[0,0],"132":[1,1],"135":[1,0],"160":[1,0],"163":[1,1],"164":[0,0],"167":[0,1],"192":[0,1],"195":[0,0],"196":[1,1],"199":[1,0],"224":[1,0],"227":[1,1],"228":[0,0],"231":[0,1]},"4":{"0":[0,0],"3":[1,1],"4":[0,1],"7":[1,0],"32":[0,0],"35":[1,1],"36":[0,1],"39":[1,0],"64":[1,1],"67":[0,0],"68":[1,0],"71":[0,1],"96":[1,1],"99":[0,0],"100":[1,0],"103":[0,1],"128":[0,0],"131":[1,1],"132":[0,1],"135":[1,0],"160":[0,0],"163":[1,1],"164":[0,1],"167":[1,0],"192":[1,1],"195":[0,0],"196":[1,0],"199":[0,1],"224":[1,1],"227":[0,0],"228":[1,0],"231":[0,1]},"7":{"0":[0,0],"3":[1,0],"4":[1,1],"7":[0,1],"32":[1,1],"35":[0,1],"36":[0,0],"39":[1,0],"64":[1,1],"67":[0,1],"68":[0,0],"71":[1,0],"96":[0,0],"99":[1,0],"100":[1,1],"103":[0,1],"128":[0,1],"131":[1,1],"132":[1,0],"135":[0,0],"160":[1,0],"163":[0,0],"164":[0,1],"167":[1,1],"192":[1,0],"195":[0,0],"196":[0,1],"199":[1,1],"224":[0,1],"227":[1,1],"228":[1,0],"231":[0,0]},"32":{"0":[0,0],"3":[1,0],"4":[0,0],"7":[1,0],"32":[0,1],"35":[1,1],"36":[0,1],"39":[1,1],"64":[0,1],"67":[1,1],"68":[0,1],"71":[1,1],"96":[0,0],"99":[1,0],"100":[0,0],"103":[1,0],"128":[1,0],"131":[0,0],"132":[1,0],"135":[0,0],"160":[1,1],"163":[0,1],"164":[1,1],"167":[0,1],"192":[1,1],"195":[0,1],"196":[1,1],"199":[0,1],"224":[1,0],"227":[0,0],"228":[1,0],"231":[0,0]},"35":{"0":[0,0],"3":[1,1],"4":[1,0],"7":[0,1],"32":[1,0],"35":[0,1],"36":[0,0],"39":[1,1],"64":[0,1],"67":[1,0],"68":[1,1],"71":[0,0],"96":[1,1],"99":[0,0],"100":[0,1],"103":[1,0],"128":[1,1],"131":[0,0],"132":[0,1],"135":[1,0],"160":[0,1],"163":[1,0],"164":[1,1],"167":[0,0],"192":[1,0],"195":[0,1],"196":[0,0],"199":[1,1],"224":[0,0],"227":[1,1],"228":[1,0],"231":[0,1]},"36":{"0":[0,0],"3":[0,1],"4":[0,1],"7":[0,0],"32":[0,1],"35":[0,0],"36":[0,0],"39":[0,1],"64":[1,0],"67":[1,1],"68":[1,1],"71":[1,0],"96":[1,1],"99":[1,0],"100":[1,0],"103":[1,1],"128":[1,0],"131":[1,1],"132":[1,1],"135":[1,0],"160":[1,1],"163":[1,0],"164":[1,0],"167":[1,1],"192":[0,0],"195":[0,1],"196":[0,1],"199":[0,0],"224":[0,1],"227":[0,0],"228":[0,0],"231":[0,1]},"39":{"0":[0,0],"3":[0,0],"4":[1,1],"7":[1,1],"32":[1,0],"35":[1,0],"36":[0,1],"39":[0,1],"64":[1,0],"67":[1,0],"68":[0,1],"71":[0,1],"96":[0,0],"99":[0,0],"100":[1,1],"103":[1,1],"128":[1,1],"131":[1,1],"132":[0,0],"135":[0,0],"160":[0,1],"163":[0,1],"164":[1,0],"167":[1,0],"192":[0,1],"195":[0,1],"196":[1,0],"199":[1,0],"224":[1,1],"227":[1,1],"228":[0,0],"231":[0,0]},"64":{"0":[0,0],"3":[0,0],"4":[1,0],"7":[1,0],"32":[0,1],"35":[0,1],"36":[1,1],"39":[1,1],"64":[0,1],"67":[0,1],"68":[1,1],"71":[1,1],"96":[0,0],"99":[0,0],"100":[1,0],"103":[1,0],"128":[1,0],"131":[1,0],"132":[0,0],"135":[0,0],"160":[1,1],"163":[1,1],"164":[0,1],"167":[0,1],"192":[1,1],"195":[1,1],"196":[0,1],"199":[0,1],"224":[1,0],"227":[1,0],"228":[0,0],"231":[0,0]},"67":{"0":[0,0],"3":[0,1],"4":[0,0],"7":[0,1],"32":[1,0],"35":[1,1],"36":[1,0],"39":[1,1],"64":[0,1],"67":[0,0],"68":[0,1],"71":[0,0],"96":[1,1],"99":[1,0],"100":[1,1],"103":[1,0],"128":[1,1],"131":[1,0],"132":[1,1],"135":[1,0],"160":[0,1],"163":[0,0],"164":[0,1],"167":[0,0],"192":[1,0],"195":[1,1],"196":[1,0],"199":[1,1],"224":[0,0],"227":[0,1],"228":[0,0],"231":[0,1]},"68":{"0":[0,0],"3":[1,1],"4":[1,1],"7":[0,0],"32":[0,1],"35":[1,0],"36":[1,0],"39":[0,1],"64":[1,0],"67":[0,1],"68":[0,1],"71":[1,0],"96":[1,1],"99":[0,0],"100":[0,0],"103":[1,1],"128":[1,0],"131":[0,1],"132":[0,1],"135":[1,0],"160":[1,1],"163":[0,0],"164":[0,0],"167":[1,1],"192":[0,0],"195":[1,1],"196":[1,1],"199":[0,0],"224":[0,1],"227":[1,0],"228":[1,0],"231":[0,1]},"71":{"0":[0,0],"3":[1,0],"4":[0,1],"7":[1,1],"32":[1,0],"35":[0,0],"36":[1,1],"39":[0,1],"64":[1,0],"67":[0,0],"68":[1,1],"71":[0,1],"96":[0,0],"99":[1,0],"100":[0,1],"103":[1,1],"128":[1,1],"131":[0,1],"132":[1,0],"135":[0,0],"160":[0,1],"163":[1,1],"164":[0,0],"167":[1,0],"192":[0,1],"195":[1,1],"196":[0,0],"199":[1,0],"224":[1,1],"227":[0,1],"228":[1,0],"231":[0,0]},"96":{"0":[0,0],"3":[1,0],"4":[1,0],"7":[0,0],"32":[0,0],"35":[1,0],"36":[1,0],"39":[0,0],"64":[0,0],"67":[1,0],"68":[1,0],"71":[0,0],"96":[0,0],"99":[1,0],"100":[1,0],"103":[0,0],"128":[0,0],"131":[1,0],"132":[1,0],"135":[0,0],"160":[0,0],"163":[1,0],"164":[1,0],"167":[0,0],"192":[0,0],"195":[1,0],"196":[1,0],"199":[0,0],"224":[0,0],"227":[1,0],"228":[1,0],"231":[0,0]},"99":{"0":[0,0],"3":[1,1],"4":[0,0],"7":[1,1],"32":[1,1],"35":[0,0],"36":[1,1],"39":[0,0],"64":[0,0],"67":[1,1],"68":[0,0],"71":[1,1],"96":[1,1],"99":[0,0],"100":[1,1],"103":[0,0],"128":[0,1],"131":[1,0],"132":[0,1],"135":[1,0],"160":[1,0],"163":[0,1],"164":[1,0],"167":[0,1],"192":[0,1],"195":[1,0],"196":[0,1],"199":[1,0],"224":[1,0],"227":[0,1],"228":[1,0],"231":[0,1]},"100":{"0":[0,0],"3":[0,1],"4":[1,1],"7":[1,0],"32":[0,0],"35":[0,1],"36":[1,1],"39":[1,0],"64":[1,1],"67":[1,0],"68":[0,0],"71":[0,1],"96":[1,1],"99":[1,0],"100":[0,0],"103":[0,1],"128":[0,0],"131":[0,1],"132":[1,1],"135":[1,0],"160":[0,0],"163":[0,1],"164":[1,1],"167":[1,0],"192":[1,1],"195":[1,0],"196":[0,0],"199":[0,1],"224":[1,1],"227":[1,0],"228":[0,0],"231":[0,1]},"103":{"0":[0,0],"3":[0,0],"4":[0,1],"7":[0,1],"32":[1,1],"35":[1,1],"36":[1,0],"39":[1,0],"64":[1,1],"67":[1,1],"68":[1,0],"71":[1,0],"96":[0,0],"99":[0,0],"100":[0,1],"103":[0,1],"128":[0,1],"131":[0,1],"132":[0,0],"135":[0,0],"160":[1,0],"163":[1,0],"164":[1,1],"167":[1,1],"192":[1,0],"195":[1,0],"196":[1,1],"199":[1,1],"224":[0,1],"227":[0,1],"228":[0,0],"231":[0,0]},"128":{"0":[0,0],"3":[0,1],"4":[0,0],"7":[0,1],"32":[1,1],"35":[1,0],"36":[1,1],"39":[1,0],"64":[1,1],"67":[1,0],"68":[1,1],"71":[1,0],"96":[0,0],"99":[0,1],"100":[0,0],"103":[0,1],"128":[0,1],"131":[0,0],"132":[0,1],"135":[0,0],"160":[1,0],"163":[1,1],"164":[1,0],"167":[1,1],"192":[1,0],"195":[1,1],"196":[1,0],"199":[1,1],"224":[0,1],"227":[0,0],"228":[0,1],"231":[0,0]},"131":{"0":[0,0],"3":[0,0],"4":[1,0],"7":[1,0],"32":[0,0],"35":[0,0],"36":[1,0],"39":[1,0],"64":[1,1],"67":[1,1],"68":[0,1],"71":[0,1],"96":[1,1],"99":[1,1],"100":[0,1],"103":[0,1],"128":[0,0],"131":[0,0],"132":[1,0],"135":[1,0],"160":[0,0],"163":[0,0],"164":[1,0],"167":[1,0],"192":[1,1],"195":[1,1],"196":[0,1],"199":[0,1],"224":[1,1],"227":[1,1],"228":[0,1],"231":[0,1]},"132":{"0":[0,0],"3":[1,0],"4":[0,1],"7":[1,1],"32":[1,1],"35":[0,1],"36":[1,0],"39":[0,0],"64":[0,0],"67":[1,0],"68":[0,1],"71":[1,1],"96":[1,1],"99":[0,1],"100":[1,0],"103":[0,0],"128":[0,1],"131":[1,1],"132":[0,0],"135":[1,0],"160":[1,0],"163":[0,0],"164":[1,1],"167":[0,1],"192":[0,1],"195":[1,1],"196":[0,0],"199":[1,0],"224":[1,0],"227":[0,0],"228":[1,1],"231":[0,1]},"135":{"0":[0,0],"3":[1,1],"4":[1,1],"7":[0,0],"32":[0,0],"35":[1,1],"36":[1,1],"39":[0,0],"64":[0,0],"67":[1,1],"68":[1,1],"71":[0,0],"96":[0,0],"99":[1,1],"100":[1,1],"103":[0,0],"128":[0,0],"131":[1,1],"132":[1,1],"135":[0,0],"160":[0,0],"163":[1,1],"164":[1,1],"167":[0,0],"192":[0,0],"195":[1,1],"196":[1,1],"199":[0,0],"224":[0,0],"227":[1,1],"228":[1,1],"231":[0,0]},"160":{"0":[0,0],"3":[1,1],"4":[0,0],"7":[1,1],"32":[1,0],"35":[0,1],"36":[1,0],"39":[0,1],"64":[1,0],"67":[0,1],"68":[1,0],"71":[0,1],"96":[0,0],"99":[1,1],"100":[0,0],"103":[1,1],"128":[1,1],"131":[0,0],"132":[1,1],"135":[0,0],"160":[0,1],"163":[1,0],"164":[0,1],"167":[1,0],"192":[0,1],"195":[1,0],"196":[0,1],"199":[1,0],"224":[1,1],"227":[0,0],"228":[1,1],"231":[0,0]},"163":{"0":[0,0],"3":[1,0],"4":[1,0],"7":[0,0],"32":[0,1],"35":[1,1],"36":[1,1],"39":[0,1],"64":[1,0],"67":[0,0],"68":[0,0],"71":[1,0],"96":[1,1],"99":[0,1],"100":[0,1],"103":[1,1],"128":[1,0],"131":[0,0],"132":[0,0],"135":[1,0],"160":[1,1],"163":[0,1],"164":[0,1],"167":[1,1],"192":[0,0],"195":[1,0],"196":[1,0],"199":[0,0],"224":[0,1],"227":[1,1],"228":[1,1],"231":[0,1]},"164":{"0":[0,0],"3":[0,0],"4":[0,1],"7":[0,1],"32":[1,0],"35":[1,0],"36":[1,1],"39":[1,1],"64":[0,1],"67":[0,1],"68":[0,0],"71":[0,0],"96":[1,1],"99":[1,1],"100":[1,0],"103":[1,0],"128":[1,1],"131":[1,1],"132":[1,0],"135":[1,0],"160":[0,1],"163":[0,1],"164":[0,0],"167":[0,0],"192":[1,0],"195":[1,0],"196":[1,1],"199":[1,1],"224":[0,0],"227":[0,0],"228":[0,1],"231":[0,1]},"167":{"0":[0,0],"3":[0,1],"4":[1,1],"7":[1,0],"32":[0,1],"35":[0,0],"36":[1,0],"39":[1,1],"64":[0,1],"67":[0,0],"68":[1,0],"71":[1,1],"96":[0,0],"99":[0,1],"100":[1,1],"103":[1,0],"128":[1,0],"131":[1,1],"132":[0,1],"135":[0,0],"160":[1,1],"163":[1,0],"164":[0,0],"167":[0,1],"192":[1,1],"195":[1,0],"196":[0,0],"199":[0,1],"224":[1,0],"227":[1,1],"228":[0,1],"231":[0,0]},"192":{"0":[0,0],"3":[0,1],"4":[1,0],"7":[1,1],"32":[1,0],"35":[1,1],"36":[0,0],"39":[0,1],"64":[1,0],"67":[1,1],"68":[0,0],"71":[0,1],"96":[0,0],"99":[0,1],"100":[1,0],"103":[1,1],"128":[1,1],"131":[1,0],"132":[0,1],"135":[0,0],"160":[0,1],"163":[0,0],"164":[1,1],"167":[1,0],"192":[0,1],"195":[0,0],"196":[1,1],"199":[1,0],"224":[1,1],"227":[1,0],"228":[0,1],"231":[0,0]},"195":{"0":[0,0],"3":[0,0],"4":[0,0],"7":[0,0],"32":[0,1],"35":[0,1],"36":[0,1],"39":[0,1],"64":[1,0],"67":[1,0],"68":[1,0],"71":[1,0],"96":[1,1],"99":[1,1],"100":[1,1],"103":[1,1],"128":[1,0],"131":[1,0],"132":[1,0],"135":[1,0],"160":[1,1],"163":[1,1],"164":[1,1],"167":[1,1],"192":[0,0],"195":[0,0],"196":[0,0],"199":[0,0],"224":[0,1],"227":[0,1],"228":[0,1],"231":[0,1]},"196":{"0":[0,0],"3":[1,0],"4":[1,1],"7":[0,1],"32":[1,0],"35":[0,0],"36":[0,1],"39":[1,1],"64":[0,1],"67":[1,1],"68":[1,0],"71":[0,0],"96":[1,1],"99":[0,1],"100":[0,0],"103":[1,0],"128":[1,1],"131":[0,1],"132":[0,0],"135":[1,0],"160":[0,1],"163":[1,1],"164":[1,0],"167":[0,0],"192":[1,0],"195":[0,0],"196":[0,1],"199":[1,1],"224":[0,0],"227":[1,0],"228":[1,1],"231":[0,1]},"199":{"0":[0,0],"3":[1,1],"4":[0,1],"7":[1,0],"32":[0,1],"35":[1,0],"36":[0,0],"39":[1,1],"64":[0,1],"67":[1,0],"68":[0,0],"71":[1,1],"96":[0,0],"99":[1,1],"100":[0,1],"103":[1,0],"128":[1,0],"131":[0,1],"132":[1,1],"135":[0,0],"160":[1,1],"163":[0,0],"164":[1,0],"167":[0,1],"192":[1,1],"195":[0,0],"196":[1,0],"199":[0,1],"224":[1,0],"227":[0,1],"228":[1,1],"231":[0,0]},"224":{"0":[0,0],"3":[1,1],"4":[1,0],"7":[0,1],"32":[1,1],"35":[0,0],"36":[0,1],"39":[1,0],"64":[1,1],"67":[0,0],"68":[0,1],"71":[1,0],"96":[0,0],"99":[1,1],"100":[1,0],"103":[0,1],"128":[0,1],"131":[1,0],"132":[1,1],"135":[0,0],"160":[1,0],"163":[0,1],"164":[0,0],"167":[1,1],"192":[1,0],"195":[0,1],"196":[0,0],"199":[1,1],"224":[0,1],"227":[1,0],"228":[1,1],"231":[0,0]},"227":{"0":[0,0],"3":[1,0],"4":[0,0],"7":[1,0],"32":[0,0],"35":[1,0],"36":[0,0],"39":[1,0],"64":[1,1],"67":[0,1],"68":[1,1],"71":[0,1],"96":[1,1],"99":[0,1],"100":[1,1],"103":[0,1],"128":[0,0],"131":[1,0],"132":[0,0],"135":[1,0],"160":[0,0],"163":[1,0],"164":[0,0],"167":[1,0],"192":[1,1],"195":[0,1],"196":[1,1],"199":[0,1],"224":[1,1],"227":[0,1],"228":[1,1],"231":[0,1]},"228":{"0":[0,0],"3":[0,0],"4":[1,1],"7":[1,1],"32":[1,1],"35":[1,1],"36":[0,0],"39":[0,0],"64":[0,0],"67":[0,0],"68":[1,1],"71":[1,1],"96":[1,1],"99":[1,1],"100":[0,0],"103":[0,0],"128":[0,1],"131":[0,1],"132":[1,0],"135":[1,0],"160":[1,0],"163":[1,0],"164":[0,1],"167":[0,1],"192":[0,1],"195":[0,1],"196":[1,0],"199":[1,0],"224":[1,0],"227":[1,0],"228":[0,1],"231":[0,1]},"231":{"0":[0,0],"3":[0,1],"4":[0,1],"7":[0,0],"32":[0,0],"35":[0,1],"36":[0,1],"39":[0,0],"64":[0,0],"67":[0,1],"68":[0,1],"71":[0,0],"96":[0,0],"99":[0,1],"100":[0,1],"103":[0,0],"128":[0,0],"131":[0,1],"132":[0,1],"135":[0,0],"160":[0,0],"163":[0,1],"164":[0,1],"167":[0,0],"192":[0,0],"195":[0,1],"196":[0,1],"199":[0,0],"224":[0,0],"227":[0,1],"228":[0,1],"231":[0,0]}}}, el=s=>document.getElementById(s), set=(s,v)=>el(s).textContent=v
+const ink='#182d37',dark='#135b62',red='#a43e1a',line='#ccd4cc',pale='#dfefe6',bg='#fffef9',gold='#fbe6d2',dim='#526872'
+function txt(x,y,s,size=18,c=ink,w=500,anc='start',font='sans-serif'){return `<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${size}" font-weight="${w}" font-family="${font}" fill="${c}">${s}</text>`}
+function box(x,y,w,h,c,r=0){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`}
+function rule(x,y,u,v,c=line,w=1){return `<path d="M${x},${y} L${u},${v}" stroke="${c}" fill="none" stroke-width="${w}"/>`}
+function title(n,t,h,content){return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t}" viewBox="0 0 960 ${h}">${box(0,0,960,h,bg)}${txt(28,34,'OBELISK   /   '+n,14,dark,700)}${txt(28,75,t,30,ink,500,'start','Georgia, serif')}${rule(28,93,932,93)}${content}</svg>`}
+const sgn=([x,b])=>(b?'−':'+')+x, eq=(v,u)=>JSON.stringify(v)===JSON.stringify(u),mult=([x,s],[a,t])=>[x^a,s^t^data.pairs[x][a][1]],other=(a,b)=>data.pairs[a][b][0]
+function records(v,script){
+  let rows=[v],paths=[[true,false,false,false]]
+  for(let [i,j]of script){
+    let u=rows.at(-1).slice(),d=paths.at(-1).slice()
+    if(!other(u[i][0],u[j][0]))throw Error("ineffective step")
+    u[j]=mult(u[j],u[i]);d[j]=d[j]||d[i];rows.push(u);paths.push(d)
+  }return {rows,paths}
+}
+const labels=['A','X','W','J']
+function draw(w,rows,paths,n,names){
+  let z='',x=i=>200+i*133,y=i=>147+i*67
+  for(let i=0;i<4;i++){
+    z+=txt(29,y(i)+7,names[i],18,ink,650)+rule(x(0),y(i),x(w.length),y(i),line,2)
+  }
+  for(let i=0;i<=w.length;i++){
+    if(i===n)z+=box(x(i)-48,102,96,283,'#edf0eb',6)
+    z+=txt(x(i),121,i?String(i):'IN',13,dim,700,'middle')
+    if(i>0){
+      let [a,b]=w[i-1],c=paths[i-1][a]?red:dark
+      let u=x(i-1)+40,v=x(i)-40,k=y(a),l=y(b)
+      z+=rule(u,k,v,l,c,2.6)
+      z+=`<circle cx="${u}" cy="${k}" r="4" fill="${c}"/><path d="M-9,-5 L0,0 L-9,5 Z" transform="translate(${v},${l}) rotate(${Math.atan2(l-k,v-u)*180/Math.PI})" fill="${c}"/>`
+      z+=txt(x(i),411,labels[a]+' → '+labels[b],16,i<=n?ink:dim,650,'middle')
+    }
+    rows[i].forEach((r,j)=>{
+      let c=paths[i][j]?red:dark
+      z+=box(x(i)-39,y(j)-17,78,34,paths[i][j]?gold:pale,5)+txt(x(i),y(j)+6,sgn(r),18,c,700,'middle','monospace')
+    })
+  }
+  return z+rule(28,430,932,430)+box(28,453,15,15,red,2)+txt(52,466,'Path from the current A input',16,red,600)+box(392,453,15,15,dark,2)+txt(416,466,'Other inputs',16,dark,600)+txt(930,466,'± grade in the fixed signed chart',15,dim,500,'end')
+}
+function init(){
+  let v=[6,7,9,8].map(i=>data.banks[el('bank').value][i].slice())
+  if(el('flip').checked)v[0][1]^=1
+  let full=data.scripts[el('mode').selectedIndex],f=el('lock').checked?full.findIndex(([i,j])=>j===2):-1,w=f===-1?full:full.slice(0,f)
+  let goal=records(v,data.scripts[0]).rows[1]
+  return {w,...records(v,w),goal,blocked:f!==-1}
+}
+let timer
+function stop(){clearInterval(timer);timer=null;set('run',+el('scrub').value===+el('scrub').max?'Replay':'Play')}
+function render(n=null){
+  let {w,rows,paths,goal,blocked}=init(),k=w.length,m=el('mode').selectedIndex
+  n=Math.max(0,Math.min(n??k,k));el('scrub').max=k;el('scrub').value=n
+  el('route').innerHTML=title('01   /   '+el('bank').value+'    ·    '+(el('flip').checked?'LATE A FLIP':'PREPARED')+'    ·    '+(el('lock').checked?'W HELD':'W WRITABLE'),el('mode').value+(blocked?'   /   stopped at protected W':''),490,draw(w,rows,paths,n,['A   Actor','X   Target','W   Witness','J    Relay']))
+  let curr=rows[n],prefix=w.slice(0,n),grade=curr.every((v,i)=>v[0]===goal[i][0])
+  set('step',n+' / '+k);el('prev').disabled=!n;el('next').disabled=n===k;el('run').disabled=!k
+  if(!timer)stop()
+  set('detail','At cut '+n+'     '+curr.map((v,i)=>labels[i]+' '+sgn(v)).join('    ')+'\nDirect goal  '+goal.map((v,i)=>labels[i]+' '+sgn(v)).join('    '))
+  let tests=[['A slot acted',prefix.some(([i])=>i===0)],['A reached X',paths[n][1]],['A wrote X',prefix.some(([i,j])=>i===0&&j===1)],['Grades match',grade],['Signs and grades',eq(curr,goal)]]
+  el('out').innerHTML=tests.map(([s,t])=>`<span class="${t?'':'no'}">${s}<strong>${t?'Yes':'No'}</strong></span>`).join('')
+  set('story',blocked?'The first forbidden write into W is blocked. The displayed prefix is all this permission allows.':[
+    'A supplies X in the single requested transfer.',
+    'J carries A into X during the third write. J returns to its starting value. No A to X contact is needed.',
+    'The swap reaches the right grades. The final W sign disagrees with the required restoration.',
+    'The other swap also fails signed restoration. A grade-only comparison misses this.',
+    el('flip').checked?'With the earlier witness unchanged, reversing A changes the direct answer. The output of the five-write detour does not follow the reversal.':'At write 3 the witness holds the exact signed value of the original actor. A acts only at write 4, after the final write to X. No path carries this request’s A input into X.',
+    'Compare the other five-write history on the prepared bank. The signed endpoints and duration agree. The two action traces differ.'
+  ][m])
+}
+function menu(id,options){el(id).innerHTML=options.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}
+function gate(reset=false){
+  let b=data.banks[el('bank').value],w=data.words[+el('word').value],i=+el('pos').value
+  let h=data.h.map(x=>b.find(v=>v[0]===x)),a=h[w.charCodeAt(i)-65],x=b[7]
+  for(let j=0;j<i;j++)x=mult(x,h[w.charCodeAt(j)-65])
+  let opts=h.filter(r=>other(r[0],x[0])&&other(r[0],a[0]))
+  if(reset)menu('helper',opts.map(r=>'J = '+r[0]))
+  let d=opts[+el('helper').value],r=records([a,x,b[9],d],data.scripts[1])
+  let expected=[a,mult(x,a),b[9],d]
+  if(!eq(expected,r.rows.at(-1)))throw Error('wrong relay')
+  let t='Hit '+(i+1)+'   /   '+w[i]+' = '+a[0]+'     ·     J = '+d[0]+'     ·     '+opts.length+' eligible'
+  el('gate').innerHTML=title('02   /   '+el('bank').value+'   ·   '+w.slice(0,4)+' [E] '+w.slice(4)+'   ·   PREPARED',t,490,draw(data.scripts[1],r.rows,r.paths,4,['A   Selected','X   Target','W   Held','J    Relay']))
+  set('advice','X moves from '+sgn(x)+' to '+sgn(expected[1])+'. All four contacts are positive. J returns to '+sgn(d)+'. A is the selected actor for this diagram. The alternatives are witnesses of possibility, with no automatic priority rule.')
+  return r.rows
+}
+let seq=[]
+function plane(){
+  let names=['0','p','q','r'],turn=(a,x)=>a&&x&&x!==a?a^x:x
+  let u=el('seed').selectedIndex
+  for(let b of seq)u=turn(b,u)
+  let z='',cols=[82,208,325,464,608,761,880]
+  ;['Input','p read','q read','p ⊕ q','r read','Turn r','p q p'].forEach((t,i)=>z+=txt(cols[i],129,t,17,dim,650,'middle'))
+  for(let i=0;i<4;i++){
+    let y=169+47*i,p=+(i>1),q=i%2
+    z+=box(29,y-25,903,40,i===u?gold:i%2?pale:bg,5)
+    ;[names[i],p,q,p^q,+(i===1||i===2),names[turn(3,i)],names[turn(1,turn(2,turn(1,i)))]].forEach((s,j)=>z+=txt(cols[j],y+2,s,20,i===u?red:ink,650,'middle','monospace'))
+  }
+  z+=rule(29,357,931,357)+txt(29,391,'Four distinct states survive using just the first two readings. The action words still differ.',18,dark,600)
+  el('plane').innerHTML=title('03   /   RANK TWO','A complete comparison without the r reader',417,z)
+  set('prefix','Current target '+names[u]+'. Issued test word '+(seq.map(i=>names[i]).join(' ')||'empty')+'.')
+}
+for(let id of ['bank','mode','flip','lock'])el(id).onchange=()=>{stop();render();gate(true)}
+el('scrub').oninput=()=>{stop();render(+el('scrub').value)}
+for(let [id,d]of [['prev',-1],['next',1]])el(id).onclick=()=>{stop();render(+el('scrub').value+d)}
+el('run').onclick=()=>{
+ if(timer){stop();return}
+ if(+el('scrub').value===+el('scrub').max)render(0)
+ set('run','Pause');timer=setInterval(()=>{render(+el('scrub').value+1);if(+el('scrub').value===+el('scrub').max)stop()},800)
+}
+menu('word',data.words.map(w=>w.slice(0,4)+' [E] '+w.slice(4)+(new Set(w.slice(0,4)).size===4?' · strict':'')))
+menu('pos',Array.from({length:8},(_,i)=>'Hit '+(i+1)))
+for(let id of ['word','pos','helper'])el(id).onchange=()=>gate(id!=='helper')
+el('seed').onchange=el('clear').onclick=()=>{seq=[];plane()}
+for(let b of document.querySelectorAll('[data-t]'))b.onclick=()=>{seq.push(+b.dataset.t);plane()}
+render();gate(true);plane()
+</script></html>

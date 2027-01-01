@@ -1,0 +1,25 @@
+model Plane {
+ port [p,q,r]
+ compare = [[0,1,1],[1,0,1],[1,1,0]]
+}
+z = other(p,p)
+case plane = [z,p,q,r]
+read u = compare(p,plane)
+read v = compare(q,plane)
+read h = compare(r,plane)
+read blank = other(u,u)
+prove force(blank,0,other(h,other(u,v)),0)
+refute covers(u,h)
+refute covers(v,h)
+prove covers([u,v],h)
+case direct = [turn(r,z),turn(r,p),turn(r,q),turn(r,r)]
+case via = [turn(p,turn(q,turn(p,z))),turn(p,turn(q,turn(p,p))),turn(p,turn(q,turn(p,q))),turn(p,turn(q,turn(p,r)))]
+read du = compare(p,direct)
+read dv = compare(q,direct)
+read vu = compare(p,via)
+read vv = compare(q,via)
+prove force(blank,0,other(du,vu),0)
+prove force(blank,0,other(dv,vv),0)
+prove reuse(plane,[u,v],[turn(p),turn(q),turn(r)])
+refute reuse(plane,u,[turn(p),turn(q),turn(r)])
+prove reversible(plane,[u,v],h,[turn(p),turn(q),turn(r)])
