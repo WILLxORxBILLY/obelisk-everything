@@ -1,0 +1,59 @@
+inputs_and_duals 0.03555
+planes 866251507 triples 7246282 inside 10326771 nonzero 40960
+quartic 2.741595
+classify_and_native_decode 0.380149
+cubic_and_native_selection 4.780618
+planes 4096 partitions 1146880 cubic 950272 completions 54001664 balanced 0 systems 13762560 solved 180224 retained 8388608
+all_lifts 12.940115
+two_examples_native 0.008996
+prefixes 3717120 first 15488 rank0 3717120
+fourth 6.207053
+planes 256 partitions 71680 cubic 71680 completions 9043968 balanced 0 systems 860160 solved 0 retained 0
+bare 0.491153
+hash 0.065534
+45 dual trades, two disjoint witnesses over 231 keys and native receipts checked
+1039 sampled prefix ranks checked independently
+old 16 changes, 21 XORs. Median nanoseconds [2.6941185, 2.72242761]
+'ForceDiscovery.forced_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForceDiscovery.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcedContinuation.two_in_cubic' depends on axioms: [propext, Quot.sound]
+'ForcedContinuation.reroute' does not depend on any axioms
+{
+  "planes": {
+    "wall": 0.2479956110000785,
+    "cpu": 0.24712399999999998
+  },
+  "lifts": {
+    "wall": 0.6037636280002516,
+    "cpu": 0.603191
+  },
+  "fourth": {
+    "wall": 0.2544857919997412,
+    "cpu": 0.25395500000000015
+  },
+  "discovery": {
+    "wall": 27.71055046900028,
+    "cpu": 27.689849
+  },
+  "audit": {
+    "wall": 0.7595507020000696,
+    "cpu": 0.756482000000001
+  },
+  "benchmark": {
+    "wall": 0.6249154059996727,
+    "cpu": 0.6302239999999983
+  },
+  "exchange": {
+    "wall": 0.40825997399997505,
+    "cpu": 0.40060400000000107
+  },
+  "barrier": {
+    "wall": 0.2696595699999307,
+    "cpu": 0.2698999999999987
+  },
+  "excludingBenchmarkLoop": 30.30529582700001,
+  "childMaxRSSKiB": 524288,
+  "callsToRepay": null,
+  "temporaryBytes": 120101604
+}
+All deterministic results reproduced

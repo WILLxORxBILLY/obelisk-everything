@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>
+@page{size:1500px 1060px;margin:0}*{box-sizing:border-box}
+body{width:1500px;height:1060px;overflow:hidden;margin:0;padding:40px 54px;background:#09131e;color:#edf6ff;font:19px/1.4 system-ui,sans-serif;print-color-adjust:exact}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer,.tag{font:15px monospace;letter-spacing:1.6px;color:#a8bcd1}
+header{border-bottom:1px solid #3c5161;padding-bottom:18px}
+h1{font-size:52px;letter-spacing:-1.7px;line-height:1.12;margin:25px 0 10px;font-weight:540}
+h2{font-size:25px;letter-spacing:-.6px;font-weight:550;margin:6px 0 10px}
+p{margin:4px 0;color:#bfd0e0}
+main{display:grid;grid-template-columns:680px 1fr;gap:24px;margin-top:25px;height:736px}
+figure{position:relative;margin:0;background:radial-gradient(ellipse at 50% 45%,#1b3349,#0c1927 73%);border:1px solid #304253;border-radius:12px}
+img{position:absolute;left:76px;top:24px;height:666px}
+.legend{position:absolute;left:17px;font:16px monospace}.legend b{display:block;font-size:24px}.legend i{display:inline-block;width:48px;height:1px;background:currentColor;vertical-align:middle;margin-left:8px}
+figcaption{position:absolute;bottom:14px;left:17px;font:14px monospace;color:#b8c8d9}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0 12px}
+.g b{font:17px monospace}canvas{width:147px;display:block;margin:9px 0}
+aside{padding:8px 0 0 10px}aside p{font-size:16px;line-height:1.38}
+.tag{color:#55d6c9;font-size:14px}
+hr{border:0;border-top:1px solid #34495d;margin:15px 0}
+.m{font:17px/1.59 monospace}
+footer{font-size:13px;margin-top:18px;border-top:1px solid #3c5161;padding-top:18px;letter-spacing:.65px}
+</style></head>
+<body><header><b style="color:#5cdece">◈ &nbsp; O B E L I S K</b> <span>COMPUTATIONAL REDUCTION &nbsp; / &nbsp; BLUEPRINT 25</span><span>PLATE 01 &nbsp; · &nbsp; 231 LIVE CASES</span></header>
+<h1>Four products recover both terminal flags</h1>
+<p>One gate marks negative terminals. Three gates mark positive terminals. Their XOR identifies all 44 terminal states.</p>
+<main><figure><img src="data:image/png;base64,__PHOTO__" alt="Four-layer CAD truth stack"><div id="labels"></div><figcaption>108 × 108 mm carriers &nbsp; / &nbsp; 47 mm pitch &nbsp; / &nbsp; 924 data posts</figcaption></figure>
+<aside>
+<div class="tag">01 &nbsp; READOUTS</div><h2>Each plate uses the same key order</h2>
+<div class="g" id="maps"></div>
+<p>Each color marks a 1. Read the 16 × 16 grid by rows in ascending key order. Dark pads are 0. The last 25 locations are blank.</p>
+<hr><div class="tag">02 &nbsp; DISCOVERED CIRCUIT &nbsp; / &nbsp; + IS XOR &nbsp; · &nbsp; × IS AND</div>
+<div class="m" style="margin-top:12px">
+<div style="color:#30daca">G1 = r9 × (1 + r1 + r8)</div>
+<div style="color:#ffb25e">G2 = (1 + r1 + r6 + r7) × (r5 + r6)</div>
+<div style="color:#ad97ff">G3 = (r0 + r1 + r3 + r7 + r8) × (G2 + r6 + r7)</div>
+<div style="color:#70c6ff">G4 = (1 + r0 + r2 + r9) × (G3 + r7 + r8)</div>
+<div style="margin-top:9px">Terminal = G1 + G4 &nbsp; &nbsp; Negative = G1</div></div>
+<hr><div class="tag">03 &nbsp; DISCOVERY COST &nbsp; / &nbsp; FIRST MEASURED REPLAY</div>
+<h2 id="ns"></h2>
+<p id="cost"></p><p style="margin-top:9px">The pair is exact on the live bank. Reordered cases and outputs, with permuted and complemented inputs, gave 94 successes in 128 trials. Outside the bank, 404 keys disagree with the zero extension.</p>
+</aside></main>
+<footer><span>WILLxORxBILLY / OBELISK-EVERYTHING &nbsp; · &nbsp; 5a8f6169 &nbsp; · &nbsp; CAD DATA MODEL</span><span>GCC 14.2 &nbsp; · &nbsp; AMD EPYC 9V45 &nbsp; · &nbsp; SCALAR TWO-FLAG TEST</span></footer>
+<script>
+const d=__DATA__,live=d.t.filter(x=>x[1]),cols=['#30daca','#ffb25e','#ad97ff','#70c6ff'],c=d.bill.result;
+for(let i=0;i<4;i++){
+ let n=live.filter(x=>x[4]>>i&1).length,p=document.createElement('div'),q=document.createElement('canvas')
+ q.width=q.height=320
+ let a=q.getContext('2d')
+ live.forEach((v,j)=>{a.fillStyle=(v[4]>>i&1)?cols[i]:'#32475c';a.fillRect(j%16*20,Math.floor(j/16)*20,16,16)})
+ p.style.color=cols[i];p.innerHTML='<b>G'+(i+1)+' · '+n+' high</b>';p.append(q);document.getElementById('maps').append(p)
+ document.getElementById('labels').innerHTML+='<div class="legend" style="color:'+cols[i]+';top:'+(119+(3-i)*144)+'px"><b>G'+(i+1)+'<i></i></b>'+n+' high</div>'
+}
+document.getElementById('ns').textContent='16 → 4 paid changes   /   '+c.ns.map(x=>x.toFixed(2)).join(' → ')+' ns per call'
+document.getElementById('cost').textContent='Discovery, independent checks and compilation took '+(1000*c.pipeline).toFixed(0)+' ms with dependencies built. At the measured saving, repayment takes about '+(c.pipeline_calls/1e6).toFixed(0)+' million calls.'
+</script></body></html>

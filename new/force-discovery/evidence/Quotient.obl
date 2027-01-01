@@ -1,0 +1,9 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read x = [1, 0, 0, 1]
+read y = [0, 0, 1, 1]
+read ans = [0, 0, 1, 0]
+refute build([x,y],[ans],0)
+prove build([x,y],[ans],1)

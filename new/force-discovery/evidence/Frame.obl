@@ -1,0 +1,17 @@
+model Frame {
+ port [a,b]
+ compare = [2,1]
+}
+read x = [0, 1, 1, 0]
+read y = [1, 0, 1, 0]
+d = other(x,y)
+t = change(x,y)
+prove force(d,0,t,"free")
+prove force(d,1,t,0)
+refute covers(d,t)
+refute derive([d],t)
+prove covers([d,x],t)
+prove derive([d,x],t)
+prove perp([d,x])
+prove build([x,y],[d,t],1)
+refute build([x,y],[d,t],0)

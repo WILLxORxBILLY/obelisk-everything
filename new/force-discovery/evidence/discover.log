@@ -1,0 +1,100 @@
+{
+  "frame": [
+    "01",
+    "10",
+    "11",
+    "00"
+  ],
+  "contract": {
+    "forward": 85,
+    "pop": 231,
+    "grade": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gradeTies": 5,
+    "codeBits": 6,
+    "conflict": [
+      0,
+      2
+    ],
+    "targetClasses": 230,
+    "inputSHA": "8066dca89b01a5f0e49bb96580f628da81b53f1ed87373e655fd1ca6d1632a5e"
+  },
+  "coreCalls": 235,
+  "synthesis": {
+    "nativeTree": 580,
+    "domainChanges": 24,
+    "domainSize": 66,
+    "pairOccurrencesChecked": 128148,
+    "sharedXorsSaved": 851,
+    "splitChanges": 230,
+    "readoutTerms": 1979,
+    "coreSplits": 230,
+    "probeMasks": 235520,
+    "cutRowVisits": 1976
+  },
+  "compiled": {
+    "change": 254,
+    "other": 1353,
+    "depth": 54
+  },
+  "baseline": {
+    "change": 1163,
+    "other": 1917,
+    "depth": 28
+  },
+  "live": {
+    "rank": 11,
+    "changes": 220,
+    "attempts": 2169,
+    "basisXors": 44669,
+    "first": [
+      2,
+      3,
+      "0xc000000000000a00000000000000000000000000000000000000"
+    ]
+  },
+  "reverse": {
+    "rank": 11,
+    "changes": 220,
+    "attempts": 2129,
+    "basisXors": 42185,
+    "first": [
+      11,
+      10,
+      "0x7888000008000000000000008000000000000000000000000000000000"
+    ]
+  },
+  "liveBounds": {
+    "rankDeficit": 46,
+    "firstProduct": [
+      258,
+      512
+    ],
+    "tests": 2580,
+    "lower": 46
+  },
+  "cubeBounds": {
+    "rankDeficit": 47,
+    "firstProduct": null,
+    "tests": 10230,
+    "lower": 51,
+    "highRanks": [
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      11,
+      1,
+      0
+    ],
+    "minDegree": 6
+  }
+}
+Timing seconds {"controls": 0.010418272999913825, "source": 0.012109816000020146, "discovery": 0.10027713999988919, "verification": 0.259675795000021, "aux": 0.07856205000007321, "total": 0.4610430739999174}

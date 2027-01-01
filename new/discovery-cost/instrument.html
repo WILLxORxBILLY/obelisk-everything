@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk · The price of discovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07111c;color:#e6eef6;font:15px/1.55 system-ui,sans-serif;--mute:#a0b1c5;--line:#2b3c4d;--accent:#49dfcb;--shade:#0e1d2b;--mono:"DejaVu Sans Mono",monospace}
+main{max-width:1390px;margin:auto;padding:20px 3.5vw 42px}header,nav,.flex,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header{justify-content:space-between}header{font:12px var(--mono);letter-spacing:1.1px;color:var(--mute);padding:6px 0 20px;border-bottom:1px solid var(--line)}header b{letter-spacing:3px;font-size:14px;color:white}header b:before{content:'◈';font-size:21px;color:var(--accent);vertical-align:-2px;margin-right:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,43px);line-height:1.18;letter-spacing:-1.4px;font-weight:540;margin:20px 0 7px}h2{font-size:21px;font-weight:550;letter-spacing:-.5px;margin:6px 0 10px}h3{font-size:16px;font-weight:550}p{color:#b1c3d4;max-width:88ch;margin:5px 0 13px}strong{color:white}small,.small{font-size:12px;color:var(--mute)}label,.label{font:11px/1.55 var(--mono);letter-spacing:1.3px;color:var(--mute);text-transform:uppercase}.label strong{color:var(--accent)}button,select,input{background:#132737;border:1px solid #365165;color:inherit;border-radius:5px;font:13px system-ui;padding:7px 11px;max-width:100%}button,select{cursor:pointer}button:hover,button.on{border-color:#64d8c7;color:#81efdc}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}nav{border-bottom:1px solid var(--line);margin:17px 0 20px;gap:14px}nav button{font-size:14px;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;padding:9px 6px 13px;color:var(--mute)}nav button.on{border-color:var(--accent);color:#ecfffc}nav button span{font:11px var(--mono);color:var(--accent);margin-right:8px}
+.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:22px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel,figure{min-width:0;margin:0;border-radius:11px;background:var(--shade);border:1px solid var(--line);padding:20px}figure{background:radial-gradient(ellipse at 55% 43%,#193147,#0b1826 75%);position:relative;overflow:hidden;padding:0}#scene{width:100%;height:clamp(480px,55vw,645px);display:block;touch-action:none;cursor:grab}.tools{padding:12px 16px;border-top:1px solid var(--line);gap:9px;background:#0e1d2b}.tools button{font-size:12px}.tools input{width:95px;vertical-align:middle;padding:0;accent-color:var(--accent)}.number{font:19px var(--mono);letter-spacing:0;color:#f1fbff}.big{font:clamp(24px,3.4vw,44px)/1.3 var(--mono);letter-spacing:-1.5px}input[type=number]{width:84px;font:16px var(--mono)}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;max-width:290px;width:100%;align-self:start}.grid button,.grid i{width:100%;aspect-ratio:1;padding:0;border:none;border-radius:2px;background:#2c4355}.grid i{background:#17293a}.grid button.hot{background:var(--t)}.grid button.selected{outline:2px solid #fff;outline-offset:1px}.grid button:hover{outline:1px solid #fff}.padmap{display:grid;grid-template-columns: minmax(155px,1.36fr) minmax(137px,1fr);gap:16px;align-items:center}.legend{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--mute);margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px}.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:13px 0}.gates button{text-align:left;padding:10px 8px;background:#102332;border-color:var(--line);line-height:1.25}.gates .on{border-color:var(--t);background:color-mix(in srgb,var(--t) 9%,#0b1926)}.gates b{font:16px var(--mono);color:var(--t)}.gates small{display:block;margin-top:6px;font-size:11px}.mono,code{font:13px/1.65 var(--mono);overflow-wrap:anywhere}.readout{background:#071521;border-radius:5px;padding:12px 14px;margin-top:12px}.outval{font:15px var(--mono);color:var(--accent)}#formula{min-height:43px}.line{display:flex;gap:10px;align-items:center;margin:12px 0}.line>span{flex:0 0 95px;font:12px var(--mono)}.track{height:12px;flex:1;background:#213647;border-radius:1px}.track div{height:100%;background:var(--accent)}.line b{font:13px var(--mono);min-width:68px;text-align:right}.note{border-left:2px solid #ffb25e;padding:7px 0 7px 14px;color:#cbdaeb;margin:15px 0;font-size:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute)}td:first-child,th:first-child{text-align:left}a{color:#6ee9d7}footer{margin-top:20px}section[hidden]{display:none}section>.panel{margin-top:16px}.seg{display:flex;gap:4px;margin:12px 0}.seg button{flex:1;padding:7px 1px;font-family:var(--mono);font-size:12px}#logrows td{text-align:left}#logrows td:first-child{color:var(--accent)}.warn{color:#ffbd83}.ghost{color:var(--mute)}.status{padding:6px 0}.stat{margin:14px 0}.inline{display:inline-flex;gap:8px;align-items:center}#chart{width:100%;height:225px;display:block}
+@media(max-width:930px){.split,.pair{grid-template-columns:1fr}#scene{height:540px}.panel{padding:16px}.grid{max-width:320px}main{padding:12px 4vw 36px}}
+@media(max-width:560px){nav{gap:2px;justify-content:space-between}nav button{font-size:12px;padding:8px 2px}nav button span{display:none}.padmap{grid-template-columns:1fr}.grid{max-width:100%}.padmap>div:last-child{display:grid;grid-template-columns:1fr 1fr;column-gap:6px}#scene{height:460px}.gates button{padding:7px 4px}.seg{flex-wrap:wrap}.seg button{min-width:26px}.line>span{flex-basis:80px}.tools input{width:65px}header{font-size:10px}.big{font-size:26px}.mono,code{font-size:12px}td,th{padding:6px 3px;font-size:11px}.pair{gap:12px}}
+</style></head><body><main>
+<header><b>OBELISK</b><span>EXPERIMENT 04 &nbsp; / &nbsp; BLUEPRINT 25</span><span>231 LIVE KEYS &nbsp;·&nbsp; 47 OUTPUTS</span></header>
+<h1>The price of discovery</h1>
+<p>Four paid products recover both terminal flags. Inspect a case, follow a failed parity test, or compare the cost of finding the circuit with the cost of running it.</p>
+<nav id="nav"><button class="on"><span>01</span>Truth stack</button><button><span>02</span>Discovery</button><button><span>03</span>Bounds</button><button><span>04</span>Cost ledger</button></nav>
+<section id="truth">
+<div class="split">
+<figure>
+<canvas id="scene" aria-label="Orthographic view of four gate layers. Each pin is high when that gate is one."></canvas>
+<div class="flex tools"><button id="home">Assembly</button><button id="top">Top view</button><button id="isolate">Isolate G4</button><label>Spacing <input id="pitch" type="range" min="36" max="75" value="47"></label></div>
+</figure>
+<div class="panel">
+<div class="spread"><div class="label"><strong>Key inspector</strong></div><select id="preset" aria-label="Example input"><option value="37">Positive terminal</option><option value="517">Negative terminal</option><option value="3">Unfinished</option><option value="-1">Unused mismatch</option></select></div>
+<div class="spread" style="margin:12px 0"><div class="flex"><button id="prev" aria-label="Previous live key">‹</button><input type="number" min="0" max="1023" value="37" id="key" aria-label="Ten-bit key"><button id="next" aria-label="Next live key">›</button></div><span class="mono" id="bits"></span></div>
+<div class="small" id="keyInfo"></div><div class="gates" id="gates"></div>
+<div class="padmap"><div><div class="grid" id="grid"></div><div class="legend" id="legend"></div></div>
+<div id="values"></div></div>
+<div class="readout"><div class="label" id="gateName"></div><div id="formula" class="mono"></div><hr><div id="flags" class="mono"></div></div>
+<div id="status" role="status" class="small status"></div>
+</div>
+</div>
+<div class="panel"><h3>How to read the assembly</h3><p>Each plate is a gate truth table, indexed in ascending live-key order. The first 231 positions are occupied. The last 25 are blank. A 5.40 mm post means 1 and a 0.68 mm pad means 0. The four corner guides register the plates. The small holes along the front edge count the gate number.</p><p class="small">The display uses the CAD dimensions at 47 mm spacing. Drag to rotate, choose a pad in the grid or enter any key from 0 to 1023. The assembly represents data and has no implied electrical or timing behavior.</p></div>
+</section>
+<section hidden id="disc">
+<div class="pair"><div class="panel"><div class="label"><strong>Parity repair</strong> / 15 observed conflicts</div><h2>Where must a split make a distinction?</h2><p>Each colored set cancels everything still available at the proposed lower degree. The required answer has odd parity on it. A valid split must remove at least one of those cases.</p><div id="steps" class="seg"></div>
+<div class="padmap"><div><div id="trade" class="grid"></div><div class="legend"><i class="dot" style="background:#ffb25e"></i> Odd witness  <i class="dot" style="background:#49dfcb"></i> Chosen pivot</div></div><div id="tradeInfo"></div></div><div id="keys" class="mono readout"></div><p class="small">Select a case to inspect its four gate values.</p></div>
+<div class="panel"><div class="label">Decision trace</div><h2 id="nodeName"></h2><div id="nodeChart"></div><div id="path" class="note"></div>
+<h3>What does the choice itself cost?</h3><p class="small">These are retrospective, minimum affine yes/no tests needed to certify local success at the chosen split. Each row holds its own remaining domain fixed.</p><table><thead><tr><th>Output · budget</th><th>Pass / total</th><th>Pivots</th><th>Min. bits</th></tr></thead><tbody id="meta"></tbody></table><div id="metaNote" class="note"></div></div></div>
+<div class="panel"><h3>Synthesis rule</h3><p>Choose a free mask h for which L = h·t is already free. The continuation u only has to agree with t where h is zero. Then t = L ⊕ (1 ⊕ h)·u. Each successful split costs one product. The mask restriction is sufficient and can miss valid programs.</p><div class="mono" id="eqs"></div></div>
+</section>
+<section hidden id="bounds">
+<div class="pair"><div class="panel"><div class="label">After the negative flag is available</div><h2>When can a new answer appear?</h2><p>Each row spans all products up to a given degree in the available readings. An answer direction counts only if it adds information beyond the 12 free directions.</p><table><thead><tr><th>Degree</th><th>Rank</th><th>With answers</th><th>New directions</th></tr></thead><tbody id="rank"></tbody></table>
+<div class="note">Two paid products can produce at most a cubic. All 45 outstanding answer directions lie outside the cubic span, so the next answer costs at least three more products.</div><h3>Independent cancellation witnesses</h3><div class="spread"><label for="witness">Answer basis</label><select id="witness"></select></div><div id="cert" class="readout mono"></div>
+</div><div class="panel"><div class="label">Earlier exhaustive classification</div><h2>Which distinctions were forced?</h2><div id="history"></div><p class="small">The counts describe different objects. The new discovery procedure consumes none of these candidate lists.</p>
+<div class="note">The earlier classification proves that the terminal flag is the only new direction at the earliest return. The faster procedure finds one circuit. Its certificate proves the price of the pair without proving that classification again.</div>
+<table><thead><tr><th>Contract</th><th>Lower</th><th>Upper</th></tr></thead><tbody><tr><td>Negative flag, live</td><td>1</td><td>1</td></tr><tr><td>Terminal flag, live</td><td>4</td><td>4</td></tr><tr><td>Both flags, live</td><td>4</td><td>4</td></tr><tr><td>47 outputs, live</td><td>49</td><td>220</td></tr><tr><td>47 outputs, zero elsewhere</td><td>51</td><td>254</td></tr></tbody></table></div></div>
+<div class="panel"><h3>All 47 outputs · earlier full-cube tests</h3><table><tr><th>Implementation</th><th>AND</th><th>XOR</th><th>Depth</th><th>ns per call</th></tr><tr><td>Blueprint 25</td><td>1,163</td><td>1,917</td><td>28</td><td>172.10</td></tr><tr><td>Manual 4+6</td><td>332</td><td>1,111</td><td>19</td><td>356.84</td></tr><tr><td>Derived split</td><td>254</td><td>1,353</td><td>54</td><td>323.51</td></tr><tr><td>8 KiB lookup</td><td>—</td><td>—</td><td>—</td><td>1.42</td></tr></table><p class="small">The earlier full controller experiment used a different workload. An ordinary lookup spends memory. The current benchmark evaluates only two live flags.</p></div><div class="panel"><h3>Dropping the live-key promise</h3><p id="off"></p><div id="boundary" style="display:grid;grid-template-columns:repeat(64,1fr);gap:1px"></div><div class="legend"><i class="dot" style="background:#46ddc4"></i> Live match <i class="dot" style="background:#ffaf68"></i> Unused mismatch <i class="dot" style="background:#34485b"></i> Unused match</div><p class="small">Every address is shown once, increasing left to right and then down. Select any square to inspect the key.</p></div></section>
+<section hidden id="cost">
+<div class="pair"><div class="panel"><div class="label">Measured locally · two flags</div><h2>Running the circuit</h2><canvas id="chart" aria-label="Paired CPU timing samples in nanoseconds"></canvas><p class="small">Each dot is the mean time per call in a batch, shown by implementation. Five compilations × 31 batches. Dashed vertical marks show the median of five run medians.</p><div id="cpu"></div><p>GCC 14.2, −O3, AMD EPYC 9V45. The same warmed 65,536-key stream drives both implementations. These observations do not establish a hardware-independent advantage.</p>
+<hr><div class="label">Amortization model</div><div class="spread"><select id="bill"><option value="pipeline">Generate + audit + compile</option><option value="study">Include Lean + stress tests</option><option value="cold">Include dependency rebuild</option></select><label>Calls <input type="number" id="calls" min="0" value="1000000000" style="width:126px"></label></div><div id="net" class="readout"></div></div>
+<div class="panel"><div class="label">Measured locally · milliseconds</div><h2>Finding the circuit</h2><div id="billTable"></div><p class="small">Fresh Python processes with existing tools. Discovery includes the stalled branch. The independent verifier checks all live results. The separate classification took 27.78 s and answered additional questions.</p>
+<hr><h3>Order sensitivity</h3><div id="stress"></div><p class="small">128 seeded trials vary case order, input order, input polarities and output order. The stress run mirrors the native first-tie decisions in Python. Each square represents one complete trial.</p><div class="note">A failed repair is an unknown result. The same function still has a four-change circuit.</div></div></div>
+</section>
+<footer class="spread small"><span>Private research · Blueprint 25 · 5a8f6169 &nbsp; / &nbsp; Logic cost counts AND only</span><button id="csv">Export 1,024 keys ↓</button></footer></main>
+<script>
+const D=__DATA__;
+const $=x=>document.getElementById(x), K=D.t.filter(x=>x[1]), colors=['#30daca','#ffb25e','#ad97ff','#70c6ff'],names=['Negative flag','First intermediate','Second intermediate','Positive flag'],eq=['r₉ ∧ (1 ⊕ r₁ ⊕ r₈)','(1 ⊕ r₁ ⊕ r₆ ⊕ r₇) ∧ (r₅ ⊕ r₆)','(r₀ ⊕ r₁ ⊕ r₃ ⊕ r₇ ⊕ r₈) ∧ (G2 ⊕ r₆ ⊕ r₇)','(1 ⊕ r₀ ⊕ r₂ ⊕ r₉) ∧ (G3 ⊕ r₇ ⊕ r₈)'];
+let key=37, g=3, yaw=.51, tilt=.31, solo=false,gap=47,step=0;
+let count=g=>K.filter(x=>x[4]>>g&1).length;
+function item(label,value){return '<div class="stat"><div class="label">'+label+'</div><div class="number">'+value+'</div></div>'}
+function line(label,v,max,out,col){return '<div class="line"><span>'+label+'</span><div class="track"><div style="width:'+100*v/max+'%;background:'+col+'"></div></div><b>'+out+'</b></div>'}
+function section(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);document.querySelectorAll('nav button').forEach((s,j)=>{s.classList.toggle('on',i===j);s.setAttribute('aria-pressed',i===j)});if(i===0)draw();if(i===3)plot()}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>section(i))
+function grid(box,match,selected,color,fn){
+ const el=$(box);el.innerHTML=''
+ K.forEach((v,i)=>{let b=document.createElement('button');b.title='Key '+v[0]+' · '+(match(i)?1:0);b.setAttribute('aria-label',b.title);b.style.setProperty('--t',selected===i&&box==='trade'?'#49dfcb':color);b.className=(match(i)?'hot ':'')+(i===selected?'selected':'');b.onclick=()=>fn(v[0]);el.append(b)})
+ for(let i=231;i<256;i++)el.append(document.createElement('i'))
+}
+function setKey(x){key=Math.min(1023,Math.max(0,Math.round(Number(x)||0)));$('key').value=key
+const [k,live,ref,val,m]=D.t[key],idx=K.findIndex(v=>v[0]===key)
+$('bits').innerHTML=k.toString(2).padStart(10,'0')+' <span class="small">r9…r0</span>'
+$('keyInfo').textContent=(live?'Live · pad '+String(idx).padStart(3,'0')+' · row '+(idx>>4)+' / col '+(idx%16):'Unused address · no physical pad')+' · grade '+(k&15)+' · history '+(k>>4)
+$('preset').value=[37,517,3].includes(k)?String(k):(!live&&val?'-1':'')
+$('gates').innerHTML=colors.map((c,i)=>'<button style="--t:'+c+'" class="'+(g===i?'on':'')+'" aria-pressed="'+(g===i)+'"><b>G'+(i+1)+' · '+(m>>i&1)+'</b><small>'+count(i)+' high</small></button>').join('')
+document.querySelectorAll('#gates button').forEach((b,j)=>b.onclick=()=>{g=j;setKey(key)})
+grid('grid',i=>K[i][4]>>g&1,idx,colors[g],setKey)
+$('legend').innerHTML='<i class="dot" style="background:'+colors[g]+'"></i> High · 1 <i class="dot" style="background:#435a72"></i> Low · 0'
+$('values').innerHTML=item('Gate output','G'+(g+1)+' = '+(m>>g&1))+item('Live support',count(g)+' / 231')+item('Selected post',live?((m>>g&1)?'5.40':'0.68')+' mm':'—')
+$('gateName').innerHTML='<span style="color:'+colors[g]+'">G'+(g+1)+' · '+names[g]+'</span>'
+$('formula').textContent=eq[g];$('flags').innerHTML='a0 · Terminal = G1 ⊕ G4 &nbsp; <b class="outval">'+(val&1)+'</b><br>a1 · Negative = G1 &nbsp; <b class="outval">'+(val>>1)+'</b>'
+$('status').innerHTML=live?'✓ Both outputs match the supplied bank.':'<span class="warn">Outside the promise. '+(val?'Disagrees with':'Matches')+' the zero extension.</span>'
+$('isolate').textContent=solo?'All gates':'Isolate G'+(g+1);draw()
+}
+$('key').onchange=e=>setKey(e.target.value)
+$('prev').onclick=()=>setKey((K.slice().reverse().find(x=>x[0]<key)||K.at(-1))[0])
+$('next').onclick=()=>setKey((K.find(x=>x[0]>key)||K[0])[0])
+$('preset').onchange=e=>setKey(e.target.value==='-1'?D.t.find(x=>!x[1]&&x[3])[0]:e.target.value)
+function canvas(id){
+ const a=$(id),w=a.clientWidth,h=a.clientHeight,d=Math.min(2,window.devicePixelRatio||1);a.width=w*d;a.height=h*d
+ const c=a.getContext('2d');c.scale(d,d);return [c,w,h]
+}
+const photo=new Image();photo.onload=()=>draw();photo.src='data:image/webp;base64,__PHOTO__'
+let iso=true;const hit=[]
+function draw(){
+ if($('truth').hidden)return
+ const [c,w,h]=canvas('scene'),idx=K.findIndex(v=>v[0]===key)
+ const s=Math.sin(yaw),a=Math.cos(yaw),v=Math.sin(tilt),b=Math.cos(tilt),width=108*(Math.abs(s)+Math.abs(a))
+ const unit=Math.min((w-(w<440?43:104))/(width+7),(h-84)/(solo?width*v+22:Math.max(205,width*v+(gap*3+10)*b)))
+ const z0=solo?4.5:(gap*1.5+2.5)
+ function p(x,y,z){return [w/2+unit*(a*x+s*y),h/2+unit*(v*(s*x-a*y)-b*(z-z0))]}
+ function line(x,y,X,Y,color,l=1){c.strokeStyle=color;c.lineWidth=l;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+ function text(u,x,y,col='#a8bdd3',size=11){c.font=size+'px monospace';c.fillStyle=col;c.fillText(u,x,y)}
+ function poly(arr,color,stroke){c.beginPath();arr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.stroke()}}
+ function dot(x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+ for(let i=w/2%30;i<w;i+=30)line(i,0,i,h,'#b1c5e109')
+ for(let i=h/2%30;i<h;i+=30)line(0,i,w,i,'#b1c5e109')
+ text('ORTHO   /   '+(solo?'DETAIL':'ASSEMBLY'),16,24);c.textAlign='right';text('DRAG TO ROTATE',w-16,24);c.textAlign='left'
+ const xyz=(i,j)=>[(j%16-7.5)*5.55,(7.5-(j>>4))*5.55,solo?0:i*gap]
+ const xy=(i,j)=>{let [x,y,z]=xyz(i,j);return p(x,y,z+3.6+((K[j][4]>>i&1)?5.4:.68))}
+ const render=iso&&!solo&&photo.complete&&photo.naturalWidth
+ if(render)c.drawImage(photo,w/2-unit*205*1380/1720/2,h/2-unit*205/2,unit*205*1380/1720,unit*205)
+ const co=[[-54,-54],[54,-54],[54,54],[-54,54]],order=K.map((_,j)=>j).sort((i,j)=>{let [x,y]=xyz(0,i),[X,Y]=xyz(0,j);return (x-X)*s-(y-Y)*a})
+ const marks=[];hit.length=0
+ for(let i=0;i<4;i++){
+  if(solo&&i!==g)continue
+  let z=solo?0:i*gap
+  if(!render){
+   if(!solo&&i)for(const [x,y] of co)line(...p(x*.89,y*.89,z-gap+3.6),...p(x*.89,y*.89,z),'#8ea7bc',unit*3.3)
+   let top=co.map(([x,y])=>p(x,y,z+3.6)),bottom=co.map(([x,y])=>p(x,y,z))
+   poly(bottom,'#102134')
+   top.forEach((u,n)=>poly([u,bottom[n],bottom[(n+1)%4],top[(n+1)%4]],'#132434'))
+   poly(top,'#20384e',i===g?colors[i]:'#778fa7')
+   for(let j of order){
+    let [X,Y]=xy(i,j),hi=K[j][4]>>i&1,R=unit*(hi?2.03:1.69),height=b*unit*(hi?5.4:.68)
+    c.fillStyle=hi?colors[i]+'b8':'#344d64';c.fillRect(X-R,Y,2*R,height)
+    dot(X,Y+height,R,R*v,c.fillStyle);dot(X,Y,R,R*v,hi?colors[i]:'#648096')
+   }
+   for(let j=0;j<=i;j++)dot(...p(-32+j*6,-49,z+3.6),1.35*unit,1.35*unit*v,'#091521')
+   co.forEach(([x,y])=>{let P=p(x*.89,y*.89,z+4.6);dot(...P,4*unit,4*unit*v,'#a8bfce');dot(...P,2.8*unit,2.8*unit*v,'#14293b')})
+  }
+  const Y=p(0,0,z+5)[1]
+  text('G'+(i+1),13,Y,colors[i],14)
+  if(w>440){text(('00'+count(i)).slice(-3),13,Y+16);line(39,Y-4,Math.max(42,(w-width*unit)/2-6),Y-4,colors[i]+'77')}
+  hit.push({i,Y});if(idx>=0)marks.push([i,...xy(i,idx)])
+ }
+ c.setLineDash([3,4]);for(let j=1;j<marks.length;j++)line(...marks[j-1].slice(1),...marks[j].slice(1),'#f8fcffb0',1.2)
+ c.setLineDash([])
+ for(let [i,x,y] of marks){
+   dot(x,y,8,8,'#071421c9');dot(x,y,4,4,colors[i]);c.beginPath();c.arc(x,y,i===g?10:8,0,7);c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke()
+ }
+ const Y=h-20
+ line(16,Y,16+10*unit,Y,'#adc5d2',2);text('10 mm',22+10*unit,Y+4)
+ c.textAlign='right';text(idx<0?'NO LIVE PAD':'KEY '+key+'  /  PAD '+idx,w-14,Y+4,idx<0?'#ffb25e':'#ccdeee')
+}
+let drag=null
+$('scene').onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];e.target.setPointerCapture(e.pointerId)}
+$('scene').onpointermove=e=>{if(!drag)return;let [x,y,Y,T]=drag;if(Math.abs(x-e.clientX)+Math.abs(y-e.clientY)<4)return;iso=false;yaw=Y+(e.clientX-x)/137;tilt=Math.min(1.56,Math.max(.08,T+(e.clientY-y)/180));draw()}
+$('scene').onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[0])+Math.abs(e.clientY-drag[1])<4&&hit.length){let y=e.clientY-e.target.getBoundingClientRect().top;g=hit.reduce((a,b)=>Math.abs(a.Y-y)<Math.abs(b.Y-y)?a:b).i;setKey(key)}drag=null}
+$('scene').onpointercancel=()=>drag=null
+function home(){yaw=Math.atan2(165,310);tilt=Math.atan2(120,Math.hypot(165,310));gap=47;$('pitch').value=47;solo=false;iso=true;setKey(key)}
+$('home').onclick=home;$('top').onclick=()=>{iso=false;solo=true;tilt=Math.PI/2;yaw=0;setKey(key)}
+$('isolate').onclick=()=>{if(solo){home();return}solo=true;iso=false;tilt=.82;setKey(key)}
+$('pitch').oninput=e=>{gap=Number(e.target.value);iso=false;solo=false;tilt=Math.min(.36,tilt);setKey(key)}
+function jump(x){setKey(x);section(0);$('nav').scrollIntoView({block:'start'})}
+function parity(mask){const w=BigInt(mask);return K.flatMap((v,i)=>(w>>BigInt(i))&1n?[v[0]]:[])}
+function eventView(j){
+ const e=D.r.events[j],n=D.r.nodes[e.node],W=parity(e.w)
+ document.querySelectorAll('#steps button').forEach((b,i)=>b.classList.toggle('on',i===j))
+ grid('trade',i=>W.includes(K[i][0]),e.pivot,'#ffb25e',jump)
+ $('tradeInfo').innerHTML=item('Output · budget','a'+n.answer+' / '+e.k)+item('Feasible hits',e.hits+' of '+e.trade)+item('Chosen key',e.key??'None')
+ $('keys').textContent='Witness keys  ·  '+W.join('   ')
+ $('nodeName').textContent='a'+n.answer+' · '+n.rows+' live cases'
+ $('nodeChart').innerHTML=line('Case domain',n.rows,231,n.rows,'#8ca7c1')+(n.still?line('Continue',n.still,231,n.still,'#49dfcb'):'')+line('Directions',e.dim,n.kernel,e.dim+' / '+n.kernel,'#ad97ff')
+ $('path').textContent=e.hits?'Obelisk selects key '+e.key+' as the least movable case in this witness. '+e.ties+' single-direction repairs can flip it. The pivot fixes one condition.':'Every remaining direction vanishes here. This branch stalls. It cannot rule out other choices.'
+ $('meta').innerHTML=D.m.map(z=>{let b=D.r.nodes[z.node];return '<tr style="color:'+(z.node===e.node?'#49dfcb':'inherit')+'"><td>a'+b.answer+' · '+b.k+'</td><td>'+z.passed.length+' / '+z.trials+'</td><td>'+z.pivots.length+'</td><td>'+(z.affine?.minimum??'—')+'</td></tr>'}).join('')
+ const z=D.m.find(z=>z.node===e.node)
+ $('metaNote').textContent=z.affine?(z.case.ok?'The observed pivot readings suffice for this local test.':'The observed pivots alone leave a collision. The implementation also chooses a representative of the unobserved directions.'):'Two admissible local masks existed before the choices. Neither is reached on this path. Local viability does not guarantee an entire circuit.'
+}
+$('steps').innerHTML=D.r.events.map((e,i)=>'<button aria-label="Conflict '+(i+1)+'">'+(i+1)+'</button>').join('')
+document.querySelectorAll('#steps button').forEach((b,i)=>b.onclick=()=>eventView(i))
+$('eqs').innerHTML=eq.map((x,i)=>'<div style="color:'+colors[i]+'">G'+(i+1)+' = '+x+'</div>').join('')+'a0 = G1 ⊕ G4 &nbsp;&nbsp; a1 = G1'
+$('rank').innerHTML=D.hist.ranks.map(([i,b,w])=>'<tr><td>'+i+'</td><td>'+b+'</td><td>'+w+'</td><td>'+(b+57-w-12)+'</td></tr>').join('')
+$('witness').innerHTML=D.cert.answers.map(i=>'<option value="'+i+'">a'+i+'</option>').join('')
+$('witness').onchange=()=>{let keys=parity(D.cert.dual[$('witness').value]);$('cert').textContent=keys.length+' keys · odd on a'+$('witness').value+', even on all cubics and the other basis answers.  '+keys.join(' ')}
+$('witness').onchange()
+$('history').innerHTML='<table>'+[['Leading four-dimensional spaces','866,251,507'],['Spaces with a nonzero answer class','40,960'],['After cubic compatibility','4,096'],['Distinct first directions','15,488'],['Distinct shortest prefixes','3,717,120'],['Fourth-step returns','0']].map(x=>'<tr><td>'+x[0]+'</td><td class="mono">'+x[1]+'</td></tr>').join('')+'</table>'
+$('off').textContent='The new pair differs from the original zero extension on '+D.t.filter(x=>x[2]!==x[3]).length+' of 793 unused keys. The two circuits agree on all 231 live keys.'
+D.t.forEach(([k,l,b,f])=>{let x=document.createElement('button');x.style.cssText='aspect-ratio:1;padding:0;border:none;border-radius:0;background:'+(l?'#46ddc4':b!==f?'#ffaf68':'#34485b');x.title='Key '+k;x.setAttribute('aria-label',x.title);x.onclick=()=>jump(k);$('boundary').append(x)})
+const cost=D.bill.result,ns=cost.ns,save=ns[0]-ns[1],fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
+function plot(){
+ const [c,w,h]=canvas('chart'),vals=D.bill.benchmark.flatMap(z=>z.raw.flat()),min=Math.floor(Math.min(...vals)*2)/2,max=Math.ceil(Math.max(...vals)*2)/2
+ let x=v=>35+(v-min)/(max-min)*(w-58)
+ for(let j=0;j<=4;j++){let a=min+j*(max-min)/4;c.strokeStyle='#264158';c.beginPath();c.moveTo(x(a),23);c.lineTo(x(a),h-30);c.stroke();c.fillStyle='#b0c4d8';c.font='11px monospace';c.fillText(a.toFixed(2),x(a)-12,h-12)}
+ ;['Original','Recovered'].forEach((l,i)=>{let y=57+i*88;c.fillStyle=colors[1-i];c.font='13px monospace';c.fillText(l+'   '+ns[i].toFixed(3)+' ns',14,y-31)
+ D.bill.benchmark.forEach((run,j)=>run.raw[i].forEach((a,k)=>{c.globalAlpha=.45;c.beginPath();c.arc(x(a),y+(j-2)*8+Math.sin(k*7)*2.1,2.6,0,7);c.fill()}));c.globalAlpha=1;c.setLineDash([3,3]);c.strokeStyle='#e5f1ff';c.beginPath();c.moveTo(x(ns[i]),y-24);c.lineTo(x(ns[i]),y+24);c.stroke();c.setLineDash([])})
+}
+$('cpu').innerHTML=line('Original',16,16,'16 AND',colors[1])+line('Recovered',4,16,'4 AND',colors[0])
+function net(){
+ const t=({pipeline:cost.pipeline,study:cost.study,cold:cost.study+D.cold.wall})[$('bill').value],calls=Math.max(0,+$('calls').value||0),v=calls*save*1e-9-t
+ $('net').innerHTML='<div class="label">Estimated net time '+(v>=0?'saved':'spent')+'</div><div class="big">'+Math.abs(v).toFixed(3)+' s</div><div>Setup '+t.toFixed(3)+' s · '+(save>0?'break-even ≈ '+fmt(Math.ceil(t*1e9/save))+' calls':'no break-even')+'</div>'
+}
+$('calls').oninput=net;$('bill').onchange=net;net()
+$('billTable').innerHTML='<table>'+Object.entries({'Acquire bank':cost.inside.acquire,'Conflict loop':cost.inside.discovery,'Native check':cost.inside.native_check,'Lower-bound certificate':cost.inside.cert,'Pipeline incl. startup':cost.wall.pipeline,'Independent check':cost.wall.check,'C compilation':cost.pipeline-cost.wall.pipeline-cost.wall.check,'Stress and repair audit':cost.wall.meta_and_stress,'Lean files':cost.wall.Exchange+cost.wall.Barrier+cost.wall.Repair,'Cold dependency build':D.cold.wall}).map(([n,v])=>'<tr><td>'+n+'</td><td>'+fmt(v*1000)+' ms</td></tr>').join('')+'</table>'
+const ok=D.stress.filter(x=>x[1]===4).length
+$('stress').innerHTML='<div class="big">'+ok+' / '+D.stress.length+'</div><div style="display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:12px 0">'+D.stress.map(([i,k,n])=>'<i title="Seed '+i+', '+n+' checks" style="aspect-ratio:1;background:'+(k===4?colors[0]:k?colors[1]:'#db7089')+'"></i>').join('')+'</div><div class="small">Teal · complete &nbsp; Amber · one flag &nbsp; Rose · stalled immediately</div>'
+$('csv').onclick=()=>{let a=document.createElement('a');a.download='obelisk-keys.csv';a.href=URL.createObjectURL(new Blob(['key,live,reference_pair,recovered_pair,G1,G2,G3,G4\n'+D.t.map(([k,l,r,f,m])=>[k,+l,r,f,...[0,1,2,3].map(j=>m>>j&1)].join(',')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+window.addEventListener('resize',()=>{if(!$('truth').hidden)draw();if(!$('cost').hidden)plot()})
+eventView(0);home()
+</script></body></html>

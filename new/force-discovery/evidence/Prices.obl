@@ -1,0 +1,16 @@
+model Frame {
+ port [a,b]
+ compare = [2,1]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read u = [0,0,0,1,0,1,1,1]
+read s = [0,1,1,0,1,0,0,1]
+read t = [0,0,0,0,0,0,0,1]
+prove covers([x,y,z],[s,u])
+prove cancel([x,y,z],[0,1,2,3])
+refute build([x,y,z],[s,u],0)
+prove build([x,y,z],[s,u],1)
+refute build([x,y,z],[t],1)
+prove build([x,y,z],[t],2)
