@@ -1,0 +1,53 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read role = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]
+read demand = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read key0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key0],demand)
+read key1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key1],demand)
+read key2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key2],demand)
+read key3 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key3],demand)
+read key4 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key4],demand)
+read key5 = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key5],demand)
+read key6 = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([role,key6],demand)
+read key7 = [0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+refute covers([role,key7],demand)
+read key8 = [0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+refute covers([role,key8],demand)
+read key9 = [0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+refute covers([role,key9],demand)
+read key10 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+refute covers([role,key10],demand)
+read key11 = [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0]
+refute covers([role,key11],demand)
+read key12 = [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0]
+refute covers([role,key12],demand)
+read key13 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0]
+refute covers([role,key13],demand)
+read key14 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key14],demand)
+read key15 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key15],demand)
+read key16 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key16],demand)
+read key17 = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key17],demand)
+read key18 = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key18],demand)
+read key19 = [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+refute covers([role,key19],demand)
+read key20 = [0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1]
+refute covers([role,key20],demand)
+prove covers([role,key12,key19],demand)
+read bit0 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read bit1 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read bit2 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+prove derive([bit0,bit1,bit2,key12,key19],demand)
