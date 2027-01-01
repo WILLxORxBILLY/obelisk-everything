@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report 22 · Offers and signed futures</title>
+<style>
+:root{--ink:#142f39;--muted:#425a64;--thin:#cbd6d8;--hit:#086157;--still:#f0c471;--quiet:#e8eef0;--hot:#8e3235;--paper:#f7f9f8;--white:#fff;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1420px,96%);margin:auto;padding:20px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(29px,3.5vw,44px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:9px 0 6px}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.02em}h3{font-size:14px;margin:14px 0 6px}p{color:var(--muted);max-width:86ch}
+a{color:var(--hit);text-underline-offset:3px}code,.mono{font-family:var(--mono)}.cap,label{font-size:13px;color:var(--muted)}
+header,.row,.legend,.fields{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center}
+header{font:600 12px var(--mono);color:var(--hit);text-transform:uppercase;letter-spacing:.07em;justify-content:space-between}
+button,select{font:inherit;color:var(--ink);background:var(--white);border:1px solid #93a8af;border-radius:4px;padding:6px 10px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px;position:relative;z-index:2}
+button.primary{background:var(--ink);color:var(--white)}
+section,aside{min-width:0;background:var(--white);border:1px solid var(--thin);padding:16px;border-radius:7px}
+.banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 26px;margin:16px 0}
+.totals{display:grid;gap:12px;align-content:center}.fig{display:flex;gap:18px;flex-wrap:wrap}.fig>div{flex:1 1 auto;color:var(--muted);font-size:13px}.fig b{display:block;color:var(--ink);font:600 30px var(--mono)}
+#bars{display:grid;gap:2px;align-content:center}.scale,.bar{display:grid;grid-template-columns:23px 1fr 58px;gap:8px;align-items:center}.scale{font:12px var(--mono);color:var(--muted)}.ticks{display:flex;justify-content:space-between}
+.bar{font:600 13px var(--mono);text-align:right}.bar b{text-align:center}
+.track{background:var(--quiet);height:13px}.track i{height:100%;display:block}
+.hit{background:var(--hit);color:var(--white)}.still{background:var(--still);color:var(--ink)}.trap{background:#f9d8dc;color:#702343}.refuse{background:var(--quiet);color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(345px,1fr);align-items:start;gap:14px}
+.legend{margin:8px 0;font-size:13px;gap:4px 13px}.legend i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.matrixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--muted);font-weight:550}
+th,td{text-align:right;padding:5px 3px;border-bottom:1px solid var(--quiet)}
+td:first-child,th:first-child{text-align:left}
+.matrix{table-layout:fixed;border-collapse:separate;border-spacing:2px;font:13px var(--mono)}
+.matrix td,.matrix th{text-align:center;border:0;padding:0}
+.matrix th{font-weight:600;line-height:24px}.matrix th:first-child{width:15%}
+.matrix .active th{background:var(--ink);color:var(--white)}
+.matrix button{width:100%;padding:0;border:0;border-radius:0;height:24px;font-weight:600;display:block;line-height:24px}
+.matrix button:hover,.matrix button[aria-pressed=true]{outline:2px solid var(--hot);outline-offset:0;position:relative;z-index:1}
+.matrix button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px}
+.matrix thead th.act{text-decoration:underline;text-underline-offset:3px;color:var(--hot)}
+.fields{align-items:end;margin:9px 0;gap:8px}label{min-width:0;flex:1 1 70px}select{display:block;width:100%;margin-top:2px;font-size:14px}
+#rawLabel{flex-basis:165px}#proposal{font:600 17px/1.35 var(--mono);padding:10px 12px;overflow-wrap:anywhere}
+#explain{font-size:14px;margin:5px 0 8px}.row{font-size:14px;gap:6px}.row button{font-weight:500}
+#route td,#record td:not(:first-child){font-family:var(--mono)}
+#trail{display:flex;flex-wrap:wrap;gap:4px}#trail button{font:13px var(--mono);padding:4px}
+#trail button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--white)}
+#trace{margin-top:8px;overflow-wrap:anywhere}
+details{padding:9px 0}summary{cursor:pointer;font-weight:600}
+details p{font-size:14px;margin:7px 0}details code{overflow-wrap:anywhere;font-size:13px}
+#evidence{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 var(--mono);margin-top:7px}
+footer{font-size:13px;color:var(--muted);margin:14px 0}
+@media(max-width:1160px){.layout{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr)}.matrixes{gap:4px}.matrix{font-size:12px}.matrix th:first-child{width:14%}section,aside{padding:12px}.fields label{flex-basis:65px}}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}aside{grid-row:1}.matrixes{gap:10px}.matrix{font-size:13px}.banner{grid-template-columns:minmax(0,1fr)}.legend{font-size:12px}.fig b{font-size:24px}.matrix button{height:28px}}
+@media(max-width:690px){.matrixes{grid-template-columns:minmax(0,1fr)}.matrix button{height:40px}main{width:94%}.fig{gap:7px}.fig>div{font-size:12px}.fields label{flex:1 1 72px}.matrix{font-size:15px}td,th{font-size:12px}#proposal{font-size:15px}section,aside{padding:10px}.legend{gap:6px}}
+@media(pointer:coarse){select,.row button,#trail button{min-height:44px;font-size:16px}.matrixes{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.matrix button{height:44px}}
+</style>
+<main>
+<header><span>Obelisk &nbsp; / &nbsp; Fork · Beal &nbsp; / &nbsp; 22</span><span>Signed controller · finite model</span></header>
+<h1>When can an offer change the state?</h1>
+<p>Each row groups prefixes with the same possible completions and final signs. A refusal keeps the row. A successful E changes the state while leaving its grade unchanged.</p>
+<section class="banner">
+<div class="totals">
+<h2>All state and offer combinations</h2>
+<div id="counts" class="fig"></div>
+<p class="cap" id="unit"></p>
+</div>
+<div>
+<h2>Accepting states per offer</h2>
+<div id="bars"></div>
+</div>
+</section>
+<div class="layout">
+<section id="map">
+<h2>Next state by current state and offer</h2>
+<div class="legend"><span><i class="hit"></i>Grade changes</span><span><i class="still"></i>Grade held on E</span><span><i class="refuse"></i>– Refused</span><span><i class="trap"></i>× Dead end refused</span></div>
+<p class="cap">IDs run down each block. Select a cell to see its destination ID. Both refusal symbols keep the row ID.</p>
+<div class="matrixes" id="matrices"></div>
+<p class="cap">Ten refused cells pass the local test but have no valid completion. They represent 18 raw offers. Order follows first appearance. IDs are labels. Their differences and the distance between cells have no quantitative meaning.</p>
+</section>
+<aside id="detail">
+<h2>Inspect one transition</h2>
+<div class="fields">
+<label>State ID<select id="state"></select></label>
+<label>Offer<select id="offer"></select></label>
+<label id="rawLabel">Prefix by raw row<select id="raw"></select></label>
+</div>
+<div aria-live="polite">
+<div id="proposal"></div>
+<p id="explain"></p>
+</div>
+<div class="row">
+<button id="advance" class="primary">Apply offer</button>
+<button id="start">At root</button>
+<a href="#map">Matrix</a>
+</div>
+<h3>State data</h3>
+<table id="record"><thead><tr><th>Field</th><th>Current</th><th>Next</th></tr></thead><tbody></tbody></table>
+<p class="cap">Four-bit names read high bit first. The sign becomes an answer only at completion.</p>
+<h3 id="members"></h3>
+<div id="trail"></div>
+<h3>Path from the root</h3>
+<p class="cap">Applied offers append to the chosen path, including refusals. Choosing a state or prefix starts a new path.</p>
+<div id="trace"></div>
+<details id="inspect">
+<summary>Source row and offered action</summary>
+<div id="evidence"></div>
+</details>
+</aside>
+</div>
+<section style="margin-top:14px">
+<details>
+<summary>Source files, row numbering and assumptions</summary>
+<p>All counts are exact over the supplied bank. There is no sampled uncertainty or assumed rate of offers. The table gives conditional outcomes under a specified offer. It supplies neither a selection policy nor evidence that any step occurred.</p>
+<p>IDs and raw prefix indices start at zero. Offer columns use A, B, C, D, E in order. Each accepted offer appends its letter. Grade starts at 128 and toggles by the actor mask at a paid letter. E is stationary. Intermediate parity counts paid-letter inversions modulo two.</p>
+<p>Charts 0 and 1 and the earlier private name each accompany the current grade. They are three separately supplied encodings. No gate cost is inferred here.</p>
+<div id="source"></div>
+<p><a href="offers.csv">All 425 rows in CSV</a> · <a href="README.md">Replay and verification</a></p>
+</details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+'use strict'
+const data=@@DATA@@,S=data.states,P=data.words,ABC='ABCDE',act=Array.from(ABC)
+const el=k=>document.getElementById(k),join=a=>a.join('')
+const txt=(id,s)=>{el(id).textContent=s},name=w=>w||'root',bin=x=>x.toString(2).padStart(4,'0')
+const option=(s,k)=>`<option value="${k}">${s}</option>`
+const style=(i,j)=>S[i].trap.includes(ABC[j])?'trap':S[i].next[j]===i?'refuse':S[S[i].next[j]].grade===S[i].grade?'still':'hit'
+const counts=act.map((_,j)=>S.filter(r=>r.next[j]!==r.id).length),offered=S.length*act.length,accepts=counts.reduce((a,b)=>a+b,0)
+const held=S.reduce((a,r)=>a+r.next.filter((d,j)=>style(r.id,j)==='still').length,0)
+const tallies=[[offered,'outcomes'],[accepts,'accepted'],[held,'of those hold grade'],[offered-accepts,'refused']]
+el('counts').innerHTML=join(tallies.map(([v,n])=>`<div><b>${v}</b>${n}</div>`))
+txt('unit',`One count for each of ${S.length} states × ${act.length} offers. The states group ${P.length} distinct prefixes. Each state counts once per offer, regardless of its prefix count.`)
+el('bars').innerHTML=`<div class="scale"><span></span><div class="ticks"><span>0</span><span>${S.length} states</span></div></div>`+join(act.map((a,j)=>`<div class="bar"><b>${a}</b><div class="track"><i class="${a==='E'?'still':'hit'}" style="width:${100*counts[j]/S.length}%"></i></div><span>${counts[j]} / ${S.length}</span></div>`))
+const block=(start,end)=>`<table class="matrix" aria-label="States ${start} to ${end-1}"><thead><tr><th scope="col">ID</th>${join(act.map((a,j)=>`<th scope="col" data-column="${j}">${a}</th>`))}</tr></thead><tbody>${join(S.slice(start,end).map(s=>`<tr id="r${s.id}"><th scope="row">${s.id}</th>${join(s.next.map((d,j)=>`<td><button id="k${s.id}-${j}" data-r="${s.id}" data-j="${j}" class="${style(s.id,j)}" aria-label="State ${s.id}, offer ${act[j]}, ${s.trap.includes(act[j])?'dead end, hold':d===s.id?'refused, hold':'accepted, to'} ${d}" aria-pressed="false">${s.trap.includes(act[j])?'×':d===s.id?'–':d}</button></td>`))}</tr>`))}</tbody></table>`
+const n=Math.ceil(S.length/3)
+el('matrices').innerHTML=join([0,n,2*n].map(k=>block(k,Math.min(S.length,k+n))))
+el('state').innerHTML=join(S.map(s=>option(s.id,s.id)))
+el('offer').innerHTML=join(act.map(option))
+el('raw').innerHTML=join(P.map((w,j)=>option(j+' · '+name(w),j)))
+el('source').innerHTML=join(['../rows.json','../../closure21/prefix.json','../../closure21/transfer/data.json'].map((s,j)=>`<p><a href="${s}">${s}</a><br>SHA-256 <code>${data.sources[j]}</code></p>`))
+txt('foot',`Report 22 · Exact finite table · ${S.length} states · ${P.length} prefixes · ${data.sources[0].slice(0,12)}`)
+let raw=4,offer=4,trail=[],previous=null
+const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`
+function transition(m,j){
+ const id=data.classes[m],d=S[id].next[j],word=P[m],result=P.indexOf(word+ABC[j])
+ if((d===id)!==(result===-1)||result!==-1&&data.classes[result]!==d)throw Error('Transition mismatch')
+ return {m,id,j,d,next:result===-1?m:result}
+}
+function draw(){
+ const t=transition(raw,offer),s=S[t.id],d=S[t.d],ok=t.id!==t.d
+ el('state').value=s.id
+ el('offer').value=offer
+ el('raw').value=raw
+ if(previous){previous.setAttribute('aria-pressed','false');el('r'+previous.dataset.r).classList.remove('active')}
+ previous=el('k'+s.id+'-'+offer)
+ previous.setAttribute('aria-pressed','true')
+ el('r'+s.id).classList.add('active')
+ document.querySelectorAll('[data-column]').forEach(a=>a.classList.toggle('act',Number(a.dataset.column)===offer))
+ el('proposal').className=style(s.id,offer)
+ txt('proposal',`${s.id}  +  ${ABC[offer]}  →  ${d.id}  ·  ${ok?'Accepted':'Refused'}`)
+ txt('explain',ok?`${name(P[raw])} advances to ${P[t.next]}. ${s.grade===d.grade?'E commits at the same grade.':'The grade changes.'}`:`${name(P[raw])} stays in place. ${s.done?'This state is terminal.':s.trap.includes(ABC[offer])?'The local test passes but no completion exists.':'The local test fails.'}`)
+ const set=f=>act.slice(0,4).filter((a,j)=>f>>j&1).join(' ')||'∅'
+ const fields=[['Raw row',(_,idx)=>idx],['Grade',x=>x.grade],['Paid once',x=>set(x.o)],['Paid twice',x=>set(x.c)],['E committed',x=>x.e?'yes':'no'],['Inversion parity',x=>x.s],['Chart 0',x=>bin(x.z[0])],['Chart 1',x=>bin(x.z[1])],['Report 21',x=>bin(x.z[2])],['Final sign',x=>x.done?(x.sign?'negative':'positive'):'pending']]
+ el('record').tBodies[0].innerHTML=join(fields.map(([k,v])=>row(k,v(s,raw),v(d,t.next))))
+ txt('members',`${s.indices.length} ${s.indices.length===1?'prefix':'prefixes'} in state ${s.id}`)
+ el('trail').innerHTML=join(s.indices.map(i=>`<button data-index="${i}" aria-pressed="${i===raw}">${i} · ${name(P[i])}</button>`))
+ el('trace').innerHTML=trail.length?`<table id="route"><thead><tr><th>From</th><th>Offer</th><th>Result</th><th>To</th><th>Raw</th></tr></thead><tbody>${join(trail.map(t=>`<tr><td>${t.id}</td><td>${ABC[t.j]}</td><td>${t.id===t.d?'refused':'accepted'}</td><td>${t.d}</td><td>${t.next}</td></tr>`))}</tbody></table>`:'At the empty prefix.'
+ const target=i=>JSON.stringify({id:i.id,grade:i.grade,o:i.o,c:i.c,e:i.e,s:i.s,done:i.done,sign:i.sign,z:i.z,next:i.next})
+ txt('evidence',`rows.json /states/${s.id}
+${target(s)}
+/states/${s.id}/next/${offer} = ${d.id}
+prefix.json /words/${raw} = "${P[raw]}"
+/actions/${offer}/${raw} = ${ok?t.next:'null'}
+/signed/6/${raw} = ${s.id}
+The sign field is padded with 0 before completion.`)
+}
+function choose(m,j){
+ raw=m;offer=j;trail=[]
+ let p=0
+ for(const letter of P[m]){const t=transition(p,ABC.indexOf(letter));trail.push(t);p=t.next}
+ if(p!==m)throw Error('Prefix replay failed')
+ draw()
+}
+function selectState(i,j){choose(data.classes[raw]===i?raw:S[i].indices[0],j)}
+function applyOffer(){
+ const t=transition(raw,offer)
+ trail.push(t)
+ raw=t.next
+ draw()
+}
+el('state').onchange=e=>selectState(+e.target.value,offer)
+el('offer').onchange=e=>{offer=+e.target.value;draw()}
+el('raw').onchange=e=>choose(+e.target.value,offer)
+el('trail').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.index,offer)}
+el('matrices').onclick=e=>{const b=e.target.closest('button');if(!b)return
+ selectState(+b.dataset.r,+b.dataset.j)
+ const rect=el('detail').getBoundingClientRect()
+ if(rect.top<0||rect.top>innerHeight*.6)el('detail').scrollIntoView({block:'start'})}
+el('advance').onclick=applyOffer
+el('start').onclick=()=>choose(0,offer)
+choose(raw,offer)
+</script>
+</html>
