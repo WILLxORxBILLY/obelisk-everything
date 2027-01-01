@@ -16,6 +16,11 @@ def check(p):
     select('event',2);plate('route','shadow');select('event',3);plate('route','lap')
     click('mix');plate('graph','mixed');click('quiet');plate('graph','silent')
     click('add4');plate('tape','four')
+    plate('shiftd','shift');select('pairmode',1);plate('shiftd','shifted')
+    for f,k,m in times(range(2),range(2),range(3)):
+        data=p.evaluate("([f,k,m])=>{$('roster').selectedIndex=f;$('recoded').checked=!!k;$('pairmode').selectedIndex=m;return shifts()}",[f,k,m])
+        assert data==[(100 if k else 3)^(9 if m==1 else 0),9 if m==1 else 0,int(m!=1)]
+        fit()
     plate('pulse','pulse');select('source',1);plate('pulse','copied')
     for i,k,j in times(range(4),range(2),range(3)):
         v=p.evaluate("([i,k,j])=>{$('held').value=i;$('source').selectedIndex=k;$('stage').selectedIndex=j;return pulse()}",[i,k,j])
@@ -38,14 +43,14 @@ def check(p):
         assert p.evaluate("a=>{tapset(a);return archive()}",extra)==[n,m]
         fit()
     assert p.evaluate("""()=>seq(512).every(j=>{seek(j);return $('position').textContent===fmt(j)&&$('tape').textContent.includes('Volume 204'+D.bridge.joined[j])})""")
-    print('Checked 24 pulse windows, 20 causal windows, 16 parent choices, 16 access modes, 32 tap sets and 512 phase selections')
+    print('Checked 12 shift cases, 24 pulse windows, 20 causal windows, 16 parent choices, 16 access modes, 32 tap sets and 512 phase selections')
     click('loop');assert p.evaluate("val('pos')===216");click('back');click('forth')
     for width in (320,390,768,885,1180,1500):
         p.set_viewport_size(dict(width=width,height=920))
         select('event',4);select('bank',0);click('one');click('bare');fit()
     select('edge',0);click('play');p.wait_for_function("val('edge')===1");click('play')
     assert p.evaluate("timer===null")
-    print('Six layouts passed from 320 to 1500 px, playback, no offline errors, twelve static plates')
+    print('Six layouts passed from 320 to 1500 px, playback, no offline errors, fourteen static plates')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM',shutil.which('chromium')),args=['--no-sandbox'])
     p=b.new_page(offline=True,viewport=dict(width=1180,height=920),reduced_motion='reduce')

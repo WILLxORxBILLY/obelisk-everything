@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A square before the act · Obelisk 62–65</title>
+<title>A square before the act · Obelisk 62–66</title>
 <style>@@STYLE@@
 header{padding-top:42px} header p{font-size:18px}button:focus-visible,select:focus-visible{outline:3px solid #d38922}section{box-shadow:0 2px 5px #1231}.plate{border:1px solid #e1e9e4}
 button[aria-pressed=true]{background:#163a42;color:white}aside{font-size:16px} .warning{color:#9b371d} nav{margin-top:24px}
 </style>
-<header><div class="over">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 62 – 65</div>
+<header><div class="over">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 62 – 66</div>
 <h1>A square before the act</h1>
 <p>The four marks can already be computed while a handoff waits. Follow what changes, what survives a return and what a second resident can reveal.</p>
-<nav><a href="#start">01 &nbsp; Handoff</a><a href="#star">02 &nbsp; Parents</a><a href="#charge">03 &nbsp; Two volumes</a><a href="#phase">04 &nbsp; 512 starts</a><a href="#latch">05 &nbsp; Pulse</a><a href="#map">06 &nbsp; Assumptions</a></nav>
+<nav><a href="#start">01 &nbsp; Handoff</a><a href="#star">02 &nbsp; Parents</a><a href="#charge">03 &nbsp; Two volumes</a><a href="#phase">04 &nbsp; 512 starts</a><a href="#latch">05 &nbsp; Pulse</a><a href="#shifts">06 &nbsp; Shifts</a><a href="#map">07 &nbsp; Assumptions</a></nav>
 <p class="muted">Offline experiment. Controls explore mathematical histories. Playback supplies no signal to a gate. Numbers name profiles in the audit chart. Wide plates scroll on small screens.</p></header>
 <main><section id="start"><div class="over">01 / Progress &nbsp; · &nbsp; actual rank-eight values</div><h2>Did this resident act?</h2>
 <p>Hold both target versions and the secondary pair 3, 35. The next resident qualifies by comparison alone. Try substituting one with the same value, or letting the whole square return.</p>
@@ -35,10 +35,15 @@ button[aria-pressed=true]{background:#163a42;color:white}aside{font-size:16px} .
 <p>In a recoded target register, combine the last difference with the secondary difference 32. A nonzero result lets a turn change the comparison between the two retained secondary ends. The exit is tested while that change is still present.</p>
 <div class="row"><label>Held pair <select id="held"></select></label><label>Driver <select id="source"><option>Installed register</option><option>Equal-profile copy</option></select></label>
 <label>Read <select id="stage"><option>Before turn</option><option selected>After turn</option><option>After inverse</option></select></label></div>
-<div class="plate" id="pulse"></div><aside id="ptext" aria-live="polite"></aside></section><section id="map"><div class="over">06 / What the experiment assumes</div><h2>Where the proof stops</h2>
+<div class="plate" id="pulse"></div><aside id="ptext" aria-live="polite"></aside></section><section id="shifts"><div class="over">06 / Cancel an exterior shift</div><h2>Which pair actually meets?</h2>
+<p>Both installed banks contain two candidate pairs indistinguishable by their comparisons inside the square. A comparison with 128 separates them. Test a reversible change to one held operand using the current target 103.</p>
+<div class="row"><label>Roster <select id="roster"><option>E</option><option>U</option></select></label>
+<label>Pair <select id="pairmode"><option>Matching shifts</option><option>Unequal shifts</option><option>Copy at the same value</option></select></label>
+<label><input type="checkbox" id="recoded" checked>Authorize register change</label></div>
+<div class="plate" id="shiftd"></div><aside id="snote"></aside></section><section id="map"><div class="over">07 / What the experiment assumes</div><h2>Where the proof stops</h2>
 <div class="plate" id="deps"></div>
 <p>The native word tests multiply signed monomials. The common literal acts and balanced comparison pulse would require a physical realization. No signal in this experiment initiates itself.</p></section></main>
-<footer>Relational origin &nbsp; / &nbsp; December 31 handoff &nbsp; · &nbsp; Reports 62–65 &nbsp; · &nbsp; See ENABLE.md for proof and reproduction.</footer>
+<footer>Relational origin &nbsp; / &nbsp; December 31 handoff &nbsp; · &nbsp; Reports 62–66 &nbsp; · &nbsp; See ENABLE.md for proof and reproduction.</footer>
 <script>
 const D=@@DATA@@;
 @@UTIL@@
@@ -165,5 +170,18 @@ function pulse(){
  return [d,u,r,v,ok]
 }
 for(let key of ['held','stage','source'])$(key).onchange=pulse
-service();graph();volume();archive();pulse();deps()
+function shifts(){
+ const f=index('roster'),m=index('pairmode'),[p,r,[i,a],[j,b],w,[k],o,pass]=D.enlist.panels[f][+(m===1)],enable=$('recoded').checked
+ const rows=[['First resident',p,i,a],['Second resident',r,j,b],['Working register',enable?w:r,enable?k:j,b],['If turned',enable?o:p^r,enable?100:3,a^b]]
+ let g=''
+ ;['Role','Value','In square span','Outside'].forEach((h,i)=>g+=text([40,256,350,515][i],103,h,16,grey,'start',650))
+ rows.forEach(([h,n,c,d],l)=>{let y=153+53*l;g+=text(40,y,h,18,navy);[n,c,d].forEach((z,q)=>g+=mid([273,404,546][q],y,z,20,q===2&&d!==0?red:teal))})
+ g+=line(38,275,601,275)+line(638,85,638,344)+text(672,104,'LOCAL FILTER',16,grey,'start',650)+pill(672,129,276,pass?'128 agrees':'128 rejects',pass?teal:red)+text(672,212,'Would the axis be exact?',17,grey)+text(672,245,enable&&pass?'Yes, 100':'No',24,navy,'start',640)+text(672,293,'Was a copy used?',17,grey)+text(672,326,m===2?'Yes':'No',23,m===2?red:navy,'start',630)
+ g+=text(38,387,'The last row shows what the indicated pair would produce, including a rejected or substituted counterfactual.',16,grey)
+ plate('shiftd',412,'The same local table can conceal a different source','Roster '+(f?'U':'E'),g)
+ $('snote').textContent=m===2?'The copied input opens the same numerical filter and restores the same values. Binding remains an independent requirement.':!pass?'Without the final filter a residual shift of 9 survives. It is invisible to comparisons inside the square.':enable?'The matched pair cancels its exterior part. The pulse requires a writable live operand and a protected interval.':'The unmodified pair produces 3, already in the positive closure.'
+ return [rows[3][1],a^b,pass]
+}
+for(let key of ['roster','pairmode','recoded'])$(key).onchange=shifts
+service();graph();volume();archive();pulse();shifts();deps()
 </script></html>

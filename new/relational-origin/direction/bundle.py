@@ -37,7 +37,7 @@ collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
 files['START.md'] = f"""# Obelisk · A square before the act
 
-[Reports 62–65, proof ledger and checks](new/relational-origin/ENABLE.md) · [Interactive experiments](new/relational-origin/enable.html) · [Occurrence](new/relational-origin/REPORT-63.md) · [Reversible pulse](new/relational-origin/REPORT-65.md)
+[Reports 62–66, proof ledger and checks](new/relational-origin/ENABLE.md) · [Interactive experiments](new/relational-origin/enable.html) · [Occurrence](new/relational-origin/REPORT-63.md) · [Reversible pulse](new/relational-origin/REPORT-65.md)
 
 [Reports 58–61 and checks](new/relational-origin/NEXT-ACT.md) · [Interactive local decisions](new/relational-origin/next.html) · [Sharp ten-act theorem](new/relational-origin/REPORT-58.md)
 
