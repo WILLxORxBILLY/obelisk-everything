@@ -1,0 +1,8 @@
+model Closed {
+ port [u,v]
+ compare = [[0,1],[1,0]]
+}
+a = word("X")
+b = word("Z")
+p = produce(u,v)
+line missing = line(u,p)

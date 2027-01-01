@@ -1,0 +1,28 @@
+model Witness {
+ port [held,root,shadow]
+ compare = [[0,1,1],[1,0,0],[1,0,0]]
+}
+nilp = other(held,held)
+w1 = other(root,nilp)
+w2 = other(held,nilp)
+case domaininitial = [root]
+read initial = compare(held,domaininitial)
+w3 = other(held,root)
+case domaininspection = [w3]
+read inspection = compare(w1,domaininspection)
+w4 = other(held,w2)
+case domainanswer = [w4]
+read answer = compare(w1,domainanswer)
+case domainsecond = [w4]
+read second = compare(held,domainsecond)
+w5 = other(held,w4)
+w6 = other(held,w3)
+w7 = other(held,w5)
+w8 = other(w6,w1)
+case trail = [w1,w2,w3,w4,w5,w6,w7,w8,nilp,held,w6,shadow,w8,w7]
+read trace0 = compare(held,trail)
+read trace1 = compare(root,trail)
+read trace2 = compare(shadow,trail)
+read yes = [1]
+refute force(yes,1,answer,1)
+prove force(yes,1,inspection,1)

@@ -1,0 +1,27 @@
+model Act {
+ port [axis0,axis1,axis2,axis3,axis4,axis5]
+ compare = [[0,0,1,0,0,1],[0,0,1,0,1,0],[1,1,0,1,0,0],[0,0,1,0,0,0],[0,1,0,0,0,0],[1,0,0,0,0,0]]
+}
+replica = produce(produce(produce(axis0,axis2),axis1),axis4)
+case basis = [axis0,axis1,axis2,axis3,axis4,axis5]
+out0 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis0)))))))
+check0 = other(out0,turn(replica,axis0))
+read test0 = compare(check0,basis)
+out1 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis1)))))))
+check1 = other(out1,turn(replica,axis1))
+read test1 = compare(check1,basis)
+out2 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis2)))))))
+check2 = other(out2,turn(replica,axis2))
+read test2 = compare(check2,basis)
+out3 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis3)))))))
+check3 = other(out3,turn(replica,axis3))
+read test3 = compare(check3,basis)
+out4 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis4)))))))
+check4 = other(out4,turn(replica,axis4))
+read test4 = compare(check4,basis)
+out5 = turn(axis4,turn(axis1,turn(axis2,turn(axis0,turn(axis2,turn(axis1,turn(axis4,axis5)))))))
+check5 = other(out5,turn(replica,axis5))
+read test5 = compare(check5,basis)
+read tally = compare(replica,basis)
+read zero = [0,0,0,0,0,0]
+prove force(zero,0,test0,0)

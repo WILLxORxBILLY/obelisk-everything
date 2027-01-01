@@ -1,0 +1,30 @@
+model Shift {
+ port [axis0,axis1,axis2,axis3,axis4,axis5,acting,target]
+ compare = [[0,0,1,0,0,1,0,0],[0,0,1,0,1,0,1,0],[1,1,0,1,0,0,1,0],[0,0,1,0,0,0,1,0],[0,1,0,0,0,0,1,0],[1,0,0,0,0,0,0,1],[0,1,1,1,1,0,0,1],[0,0,0,0,0,1,1,0]]
+}
+actual = turn(acting,target)
+nilp = other(axis0,axis0)
+b0 = compare([actual],[axis0])
+b1 = compare([actual],[axis1])
+b2 = compare([actual],[axis2])
+b3 = compare([actual],[axis3])
+b4 = compare([actual],[axis4])
+b5 = compare([actual],[axis5])
+a0 = other(nilp,read([nilp,read([read([nilp,read([nilp,read([nilp,read([axis0,nilp],b0)],b1)],b2)],b3),nilp],b4)],b5))
+a1 = other(a0,read([nilp,read([nilp,read([nilp,read([nilp,read([nilp,read([axis0,nilp],b0)],b1)],b2)],b3)],b4)],b5))
+a2 = other(a1,read([read([read([nilp,read([nilp,read([read([axis0,nilp],b0),nilp],b1)],b2)],b3),nilp],b4),nilp],b5))
+a3 = other(a2,read([read([nilp,read([read([read([nilp,read([nilp,axis0],b0)],b1),nilp],b2),nilp],b3)],b4),nilp],b5))
+a4 = other(a3,read([nilp,read([nilp,read([read([nilp,read([nilp,read([nilp,axis0],b0)],b1)],b2),nilp],b3)],b4)],b5))
+a5 = other(a4,read([read([read([nilp,read([read([nilp,read([nilp,axis0],b0)],b1),nilp],b2)],b3),nilp],b4),nilp],b5))
+a6 = other(a5,read([nilp,read([read([nilp,read([nilp,read([nilp,read([nilp,axis0],b0)],b1)],b2)],b3),nilp],b4)],b5))
+a7 = other(a6,read([read([nilp,read([read([nilp,read([read([axis0,nilp],b0),nilp],b1)],b2),nilp],b3)],b4),nilp],b5))
+a8 = other(a7,read([read([nilp,read([nilp,read([read([nilp,read([nilp,axis0],b0)],b1),nilp],b2)],b3)],b4),nilp],b5))
+a9 = other(a8,read([nilp,read([nilp,read([nilp,read([nilp,read([nilp,read([nilp,axis0],b0)],b1)],b2)],b3)],b4)],b5))
+a10 = other(a9,read([read([read([read([nilp,read([read([axis0,nilp],b0),nilp],b1)],b2),nilp],b3),nilp],b4),nilp],b5))
+a11 = other(a10,read([nilp,read([nilp,read([read([nilp,read([nilp,read([axis0,nilp],b0)],b1)],b2),nilp],b3)],b4)],b5))
+case single = [a11]
+read accept = compare(axis2,single)
+case basis = [axis0,axis1,axis2,axis3,axis4,axis5]
+read value = compare(actual,basis)
+read zeros = [0]
+refute force(zeros,0,accept,0)
