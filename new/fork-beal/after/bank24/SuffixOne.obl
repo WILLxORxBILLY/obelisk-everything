@@ -1,0 +1,18 @@
+model SuffixOne { case 16 }
+read x0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read x1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read g0 = change(x1,x0)
+read g1 = change(x3,x2)
+read y0 = other(x0,x2)
+read y1 = x1
+read y2 = g0
+read y3 = x3
+read y4 = g1
+read zero = other(x0,x0)
+read ref = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]
+prove force(zero,0,other(ref,y4),0)
+prove force(zero,0,ref,"free")
+refute covers(zero,ref)
+prove derive([x0,x1,x2,x3],ref)

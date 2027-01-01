@@ -38,6 +38,7 @@ def check():
             assert reduce(xor,map(mon,T),0)==reduce(int.__and__,(A[i]for i in indices(mask)))
         print(name,'cells',length,'products',(1<<len(A))-1,'XOR terms',k)
 if __name__=='__main__':
+    sys.set_int_max_str_digits(0)
     if sys.argv[1]=='test':check()
     else:
         m,*tail=map(int,sys.argv[1:])

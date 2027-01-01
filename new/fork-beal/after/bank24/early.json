@@ -1,0 +1,214 @@
+{
+ "chain": {
+  "any": 11,
+  "classes": 16,
+  "native": {},
+  "one": 11,
+  "span": 16
+ },
+ "double": {
+  "any": 10,
+  "classes": 14,
+  "native": {
+   "any": {
+    "cost": {
+     "bytes": 860,
+     "change": 10,
+     "checker": 10,
+     "compare": 0,
+     "other": 7,
+     "produce": 0,
+     "turn": 0
+    },
+    "judgments": [
+     {
+      "evidence": {
+       "least_witness": 0,
+       "status": "forced",
+       "value": false
+      },
+      "goal": "force(fibre=0, domain=16)",
+      "head": "force",
+      "index": 0,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     },
+     {
+      "evidence": {
+       "least_false": 0,
+       "least_true": 15,
+       "status": "free"
+      },
+      "goal": "force(fibre=0, domain=16)",
+      "head": "force",
+      "index": 1,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     },
+     {
+      "evidence": {
+       "answers": [
+        0,
+        1
+       ],
+       "collision": [
+        0,
+        15
+       ],
+       "shared_record": 0,
+       "status": "collision",
+       "supplement_labels": 2
+      },
+      "goal": "covers(domain=16)",
+      "head": "covers",
+      "index": 2,
+      "mode": "refute",
+      "satisfied": true,
+      "verdict": "refuted"
+     },
+     {
+      "evidence": {
+       "formula": "other(bit(0), change(read(0), other(other(bit(0), change(read(1), other(other(bit(0), change(read(2), other(read(3), bit(0)))), bit(0)))), bit(0))))",
+       "status": "derived",
+       "tree_change_cost": 3
+      },
+      "goal": "derive(domain=16, reads=4)",
+      "head": "derive",
+      "index": 3,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     }
+    ],
+    "sha256": "0a78fb3bddd920e280db8fbc6532b1ed987de730eee7c627397e553073fbccb8"
+   },
+   "one": {
+    "cost": {
+     "bytes": 520,
+     "change": 2,
+     "checker": 2,
+     "compare": 0,
+     "other": 3,
+     "produce": 0,
+     "turn": 0
+    },
+    "judgments": [
+     {
+      "evidence": {
+       "least_witness": 0,
+       "status": "forced",
+       "value": false
+      },
+      "goal": "force(fibre=0, domain=16)",
+      "head": "force",
+      "index": 0,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     },
+     {
+      "evidence": {
+       "least_false": 0,
+       "least_true": 12,
+       "status": "free"
+      },
+      "goal": "force(fibre=0, domain=16)",
+      "head": "force",
+      "index": 1,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     },
+     {
+      "evidence": {
+       "answers": [
+        0,
+        1
+       ],
+       "collision": [
+        0,
+        12
+       ],
+       "shared_record": 0,
+       "status": "collision",
+       "supplement_labels": 2
+      },
+      "goal": "covers(domain=16)",
+      "head": "covers",
+      "index": 2,
+      "mode": "refute",
+      "satisfied": true,
+      "verdict": "refuted"
+     },
+     {
+      "evidence": {
+       "formula": "other(bit(0), change(read(2), other(read(3), bit(0))))",
+       "status": "derived",
+       "tree_change_cost": 1
+      },
+      "goal": "derive(domain=16, reads=4)",
+      "head": "derive",
+      "index": 3,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+     }
+    ],
+    "sha256": "0ccc3d1325850aea3bf3921d3a00cf807a8a42a411bcf5475329366d33b05676"
+   }
+  },
+  "one": 2,
+  "span": 6
+ },
+ "loop": {
+  "any": 1,
+  "classes": 4,
+  "native": {},
+  "one": 1,
+  "span": 4
+ },
+ "pad": {
+  "any": 240,
+  "classes": 248,
+  "native": {},
+  "one": 112,
+  "span": 120
+ },
+ "pairs": {
+  "any": 189,
+  "classes": 196,
+  "native": {},
+  "one": 29,
+  "span": 36
+ },
+ "square": {
+  "any": 240,
+  "classes": 248,
+  "native": {},
+  "one": 112,
+  "span": 120
+ },
+ "tree": {
+  "any": 247,
+  "classes": 256,
+  "native": {},
+  "one": 247,
+  "span": 256
+ },
+ "triangle": {
+  "any": 57,
+  "classes": 64,
+  "native": {},
+  "one": 57,
+  "span": 64
+ },
+ "triple": {
+  "any": 41,
+  "classes": 46,
+  "native": {},
+  "one": 3,
+  "span": 8
+ }
+}

@@ -1,0 +1,63 @@
+# 24.9 · Exact prices at the actual Blueprint cut
+
+[Blueprint 28 ``1–4](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3715d7ccca74d20d581dd4c8623802b26e3f0c5d/new/blueprint-incidence/REPORT-28.md) · [Acquisition](core/README.md) · [Core calls](suffix.py) · [Force](Late.obl) · [Compiler](early.py) · [XOR translation](early_xor.py)
+
+## 1. What is forced
+
+Use the original split. On each independently admitted site keep the two early comparisons a,b. Treat c,d as a specified late suffix. For the actual sign q use the routed folds and terminal with columns H from [calibration](obtain.py). Let r be binary rank and $a_j$ the counts of independent j-subsets of columns, including $a_0=1$. Put $I=\sum_j a_j$. The early expression is formed once. All required answers must be available by affine recombination. Here is the exact price in unrestricted shared products for m positive.
+
+| Joint request on early inputs | Dimension including unit | Paid products |
+|---|---:|---:|
+| All individual answers over all suffixes | $1+2m+r$ | $m$ |
+| All products of rows evaluated at one common suffix vector, for every such vector | $B=2^r I$ | $B-1-m-r$ |
+| All products also between different suffix vectors | $N=\sum_{J\subseteq[m]} 2^{m-|J|+r(J)}$ | $N-1-m-r$ |
+
+Here $r(J)$ is rank on J. **N is exactly the minimum semantic early alphabet of Blueprint 28**. The width in fixed bits is $\lceil\log_2 N\rceil$ even for single answers, which already separate its classes. The full mixed bank converts that alphabet to an exact paid price by subtracting the unit and the accessible affine subspace. The common bank depends on a different count. Its minimum is #P-complete under polynomial-time Turing reductions. This holds without any new register turns.
+
+* Just the terminal, or m parallel sites, gives $B=2(m+1)$ and $N=2\cdot3^m-2^m$. Therefore the common price is m while the mixed price is $2\cdot3^m-2^m-m-2$. The first difference is m=2, with prices 2 and 10.
+* In the passive path theorem of Blueprint 28, the recoverable parity basis is the indicators of disjoint groups of sizes $k_1,\ldots,k_r$. Use all these recovered answers as the demand. Then $B=2^r\prod_i(1+k_i)$ and $N=\prod_i(2\cdot3^{k_i}-2^{k_i})$. Both prices are polynomial-time computable from the groups, by multiplying polynomial-bit integers. The path theorem requires independent legal choices, observation equality invariant under a common incoming flip and the terminal. Its path trimming identifies the groups. One extra routed occurrence per site also gives disjoint groups if the exposed folds use disjoint sites and the terminal supplies any remainder.
+* With two routed uses the square gives $N=248$ yet $B=120$, shared prices 240 and 112. If all individual signs are also demanded H becomes full column rank, $N=B=4^m$ and both prices become $4^m-1-2m$. Generally the prices coincide **iff H has full column rank**. To see strictness otherwise, take any minimal dependent set S. The product of its b coordinates belongs to the mixed bank and is forbidden in the common expansion below.
+
+## 2. What is supplied and acquired
+
+The m copies, specification of suffix substitutions, output folds, terminal, permitted simultaneous products and tariff are supplied. The available raw bits are a,b at each site. All sixteen local early/late cells occur. For each fixed suffix all four early inputs survive. Replacing a late cell specifies a possible answer of this table. It does not assert the spelling can be changed in place. The suffix and routing are public indices of requests. Context selection, acquisition, dynamic dispatch, fetching a particular history and reconstruction of a spelling are separate obligations.
+
+[Native sign cells](core/cell.json) give the truth masks 6, 1, 9, 2 for suffix index $c+2d$ and input index $a+2b$. Thus
+$$ q_{00}=a+b,\qquad q_{cd}=q_{00}+c+d+c\,ab+cd\,b. $$
+The differences span exactly $1,b,ab$. The first two bits are on the receiver side of this cut. Giving it the signs or the later grades would change the problem. See [raw masks](early.log).
+
+[Core](suffix.log) was invoked again before constructing the early gate lists. Cases are pairs of an early vector x and a current suffix y, indexed $4^m x+y$ with site zero low. The current record is the actual routed word. Each action overwrites the complete suffix by a specified vector. The target combines the entire response row and the current answer. All assignments of suffixes are present. For probe minimization only, merge suffix columns differing by a constant XOR word, since these induce identical partitions. This yields at most nine probes here, within Core's twelve-probe limit. The probe charge is one **whole suffix reading**. Indices are in first appearance order after normalization. Replaying all 45 decision programs twice gives 9,840 outputs per pass. The observer produces first-appearance class numbers.
+
+| Wiring | First collision | Extra probes | Number of optima | Current plus future classes | With initial suffix zero |
+|---|---|---|---:|---:|---:|
+| One site, cancelled fold | 1, 4 | 0,1,2 | 1 | 8 | 4 |
+| Two parallel | 1, 16 | 1,2,3,6 | 1 | 28 | 14 |
+| Two-edge path | 1, 16 | 2,4,6 | 6 | 64 | 16 |
+
+[Tables and witnesses](suffix.json) · [Native derivation and opposites](suffix_native.json). At fixed initial suffix zero on the parallel pair, the least collision for suffix one is early rows 0 and 3. Force at the current value zero gives both answers. A blank at value one is infeasible. All four early bits derive the target. The entire response row forces the first b but fails to force the first a. All suffixes compose by last overwrite. Equality of response rows and current value therefore survives every continuation. The original four- and five-turn `reuse` and `compile` calls concern the captured register. The suffix action table uses Swift Core. No native overwrite word is postulated.
+
+## 3. The minimum repair in shared products
+
+Work with a basis of the output rows. Put $Y=Ha$. A common-suffix function is $f(Y+H\delta)$ where $\delta_i=b_i+c_i a_i b_i+c_i d_i b_i+c_i+d_i$. Expand with Boolean differences $\Delta_i f(y)=f(y+h_i)+f(y)$ along the columns. A dependent set of differences vanishes by pairing. Each independent set U contributes a term $\prod_{i\in U}\delta_i$ times a function invariant under the columns in U. Expanding constants may shrink U to S. The residual invariant still factors through $Y\bmod\langle h_i:i\in S\rangle$.
+
+Consequently at support S in the b variables only independent S occur. The coefficient of $b_S$ is a function of $a_S$ and the $r-|S|$ independent coordinates of that quotient. These r bits vary independently. The quotient uses the other sites alone and those sites span it. There are at most $2^r$ directions per S.
+
+Conversely, for independent S take any function g on the quotient. Choose f whose S-difference is g by setting f on one representative per coset and zero elsewhere. XOR over the corners varying the suffixes on S. This gives $\prod_{i\in S}(q_{y_i}+q_{y'_i})$ times g evaluated on the outside signs in the quotient. We can select either b or ab per site by linear combination. To take g on the outside a's alone, choose the same arbitrary outside suffix for all corners of a contrast, then linearly combine over those outside suffixes. Concretely at each outside site the XOR of its three masks **6, 1, 2** is 5, the complement of a. An odd combination preserves constants, and any function of the answer is multilinear in the individual scalar signs. Therefore these tensor substitutions replace outside signs by $1+a_i$. Shift g by the known constant. This argument works for an empty S as well. It uses only products at one common suffix per summand.
+
+This proves the exact common dimension by uniqueness of the b expansion. At order one the same substitutions and single-site differences give H a, all b and all ab. Each column is nonzero, and affine dimension is $1+m+r$. Indeed at $b=0$ every response factors through H a up to public constants, so the a-part of any affine combination must be in its row space. All b and H a are available. This argument applies to both full banks.
+
+For mixed products the entire algebra is generated by H a, b, ab. At fixed b with support S, the record is exactly H a and $a_S$, leaving $2^{|S|+r(\bar S)}$ possible words. Summing gives N. Indicators of occupied records belong to the algebra, so N is also its dimension. A triangular basis uses **every** S and multiplies $b_S$ by every multilinear monomial on $a_S$ and a subset of original row forms on a that stay independent on the complement and span its row space. These $|S|+r(\bar S)$ variables are independent. Their products with $b_S$ are available using ab. Different S have different b supports. This accounts for all N directions.
+
+Each product adds at most one dimension beyond the full affine inputs, giving all lower bounds even with cancellation. To attain them, build each pure $b_Sa_T$, $T\subseteq S$, by extension from a smaller support or by adding the last a to its b. Every required support has all its subsets. Then append subset products of the chosen quotient forms one factor at a time, with a basis row on empty support free. Every nonlinear direction costs exactly once. [Parallel pair common](SuffixOne.obl) · [mixed](SuffixAny.obl). Supplying a free arbitrary decoder instead would let the receiver keep the $2m$ raw bits with zero products.
+
+## 4. Uniform reduction and remaining boundaries
+
+For the common price use the [routed subdivision](FUTURES.md). Exact price gives $I=(s+1+m+r)/2^r$. A subdivision of a graph with e edges has
+$$ I=\sum_{F\ {\rm forest}}3^{e-|F|}. $$
+Only complete edges of the subdivision can form a cycle. Thus $3^{R-e}I=T_G(4,1)$ for original graphic rank R. The [Jaeger–Vertigan–Welsh theorem](https://doi.org/10.1017/S0305004100068936) at this point supplies the external hardness input. Membership follows by guessing the basis labels just constructed and omitting the unit, b singletons and free basis rows. Use m bits per field S, T and row subset with all unused positions zero, accepting only that exact witness length. Decide independence, canonical basis positions and validity in polynomial time. Malformed inputs have count zero. For the mixed price use the same witness procedure with the second basis and the exact count N reduction of Blueprint 28. This last hardness assertion relies on the peer reduction. The common result has its own direct one-call reduction. These are results about exact prices under polynomial-time Turing reductions.
+
+[Program](early.py) · [Coefficient compiler](early_xor.py). Use [the identical binary path](FUTURES.md) as first line. `price one` and `price any` give a success bit and binary price. `run` adds a line of exactly $2m$ early bits in site order a,b. It emits status then the entire nonconstant basis. `compile` emits the actual gate list. Single contexts cost polynomial time to evaluate directly. For a translated product give the path to `early_xor.py` and specify suffix integer and positive output-mask integer in decimal pairs after `one` or `any`. Success gives 1 then the unit coefficient followed by the XOR mask in output order. A mixed request under `one` is refused.
+
+The translator extracts the $b_S$ coefficient by summing over submasks at zero outside S. For each assignment to the selected a coordinates and row forms it finds one preimage by linear elimination. The coefficient depends only on these values by the proofs above. Binary subset inversion then gives the XOR coefficients. These evaluations use no live case. [Tests](early_xor.log) check 20,576 bits against direct evaluation. [Full audit](early.log) constructs the actual common and mixed spans on nine wirings from all early and late pairs and compares every generated expression on every early input.
+
+For input length L including any requested product, and dimension D including unit, all masks use $O(L+1)$ bits. Every support contributes at least one direction. Traversing supports, recalculating bases by elimination and emitting wires uses polynomial work per direction. Every coefficient table uses at most D entries and at most D submasks per entry. Even using full scans, $O((D+1)^3(L+1)^8)$ bit time and $O((D+1)^2(L+1)^4)$ working bits suffice for each named machine. The basis output itself costs D bit writes with status. The exact price fits $2m+1$ bits with status. The path from a graph is computed in polynomial time independently of D. Neither the time bounds nor the gate counts charge an exponentially long output as a single machine step.

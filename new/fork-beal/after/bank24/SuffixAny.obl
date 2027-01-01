@@ -1,0 +1,34 @@
+model SuffixAny { case 16 }
+read x0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read x1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read g0 = change(x1,other(x0,x2))
+read g1 = change(x1,x0)
+read g2 = change(g1,other(x0,x2))
+read g3 = change(x3,other(x0,x2))
+read g4 = change(x3,x2)
+read g5 = change(g4,other(x0,x2))
+read g6 = change(x1,x3)
+read g7 = change(g1,x3)
+read g8 = change(g6,x2)
+read g9 = change(g7,x2)
+read y0 = other(x0,x2)
+read y1 = x1
+read y2 = g0
+read y3 = g1
+read y4 = g2
+read y5 = x3
+read y6 = g3
+read y7 = g4
+read y8 = g5
+read y9 = g6
+read y10 = g7
+read y11 = g8
+read y12 = g9
+read zero = other(x0,x0)
+read ref = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+prove force(zero,0,other(ref,y12),0)
+prove force(zero,0,ref,"free")
+refute covers(zero,ref)
+prove derive([x0,x1,x2,x3],ref)
