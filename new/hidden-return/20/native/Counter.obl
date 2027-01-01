@@ -1,0 +1,35 @@
+model Counter {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+read live = [1,1,1,1,1,1,1,1,1]
+read zero = other(live,live)
+read A0 = [0,1,0,1,1,0,0,0,1]
+read G0 = [0,0,1,0,0,1,1,1,0]
+read z0 = other(zero,change(zero,G0))
+read m0 = other(zero,A0)
+read A1 = [0,0,1,1,0,1,0,0,1]
+read G1 = [0,1,0,0,1,0,1,1,0]
+read z1 = other(z0,change(m0,G1))
+read m1 = other(m0,A1)
+read A2 = [0,0,0,0,1,0,1,0,1]
+read G2 = [0,0,0,1,0,1,0,1,0]
+read z2 = other(z1,change(m1,G2))
+read m2 = other(m1,A2)
+read A3 = [0,0,0,0,0,1,1,0,1]
+read G3 = [0,0,0,1,1,0,0,1,0]
+read z3 = other(z2,change(m2,G3))
+read m3 = other(m2,A3)
+read u3 = other(m3,A3)
+read r3 = other(z3,change(u3,G3))
+read u2 = other(u3,A2)
+read r2 = other(r3,change(u2,G2))
+read u1 = other(u2,A1)
+read r1 = other(r2,change(u1,G1))
+read u0 = other(u1,A0)
+read r0 = other(r1,change(u0,G0))
+read expected = [0,1,0,0,1,1,0,0,0]
+prove force(live,1,other(z3,expected),0)
+refute covers(m3,expected)
+prove force(live,1,r0,0)
+prove force(live,1,u0,0)
