@@ -179,3 +179,5 @@ The same stop contract and legal words apply throughout the sequential results. 
 ## The price of a reusable decision
 
 [Report 20](../report-20/README.md) · [Offline atlas](../report-20/index.html). The [closed price](../report-20/02-joint.md) is $b[N+(M-1)d]$ with one shared failure transition. [Fourier reuse](../report-20/03-modes.md) allows savings unavailable to points. On the [14-input cell](../report-20/04-full.md) with four paid bits and exact sign, the price is 649 versus 1,792 per payload unit. [Independent verdicts per extra call](../report-20/06-episodes.md) can reverse the optimal choice of budget.
+
+**The cost of a comparison.** [Report 21](../report-21/README.md) · [Interactive atlas](../report-21/index.html) · [Proof ledger](../report-21/06-ledger.md). For two equal-effect roles the exact internal-depth receiver costs $b(7d+N)$ for effect and $b(7d+2N)$ for order. The [game](../report-21/02-game.md) prices a supplied two-sector comparison and proves when exact reuse loses its advantage. The [joint obstruction](../report-21/04-joint.md) and [six-law panel](../report-21/05-six.md) test the actual selected square.

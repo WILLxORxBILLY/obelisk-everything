@@ -1,0 +1,91 @@
+# 21.2 · Comparing what was enacted
+
+## A countermodel before any metric
+
+Over $\mathbb Q(\sqrt2)$ first take a literal charge product and its action on every signed observable by conjugation. Central multiplication by $-1$ changes no such action. Represent each ordinary state by its ordinary transition table, retain every permitted ordinary receipt, implement every step and inverse on this table, and give no operation adding two executions. This is an ordinary realization of those equations. Even replicating the table arbitrarily does not yield an off-diagonal entry. Two refinements of one implementation can differ on a central orientation of a route and agree on *all* ordinary responses. A controller receiving equal responses remains identical by induction for every adaptive ordinary policy. In the ordinary model the unrepresented relative sign may simply be undefined. If the question is extended to the two possible refinements, deterministic worst-case success is zero. With an expressly supplied private fair terminal coin the exact minimax success is $1/2$. This bound holds for every memory and number of ordinary replays.
+
+There are two separate checks on this argument.
+
+1. Fix the literal operators and their exact coherent routing in a common chart. For the disjoint pair in the all-one chart the relative sign of the opposite orders is *forced*. One may predict it without a single experiment. The two refinements above are alternatives under an ordinary contract. They are **not** both implementations of the stipulated literal circuit. Flipping the sign of one generator in both orders cannot reverse this balanced witness.
+2. An isomorphic substitute with the same replies, including the same literal responses if available, still defeats testing the identity of the original. A stall without another signal gives no event on which to advance a clock. With a spoofable reporting port even a nonacting world can supply the same declared tape. A protected same-transition input excludes the latter pair by hypothesis. It does not imply eventual activation. An unbounded successful primitive-closure claim fails before the optimization begins.
+
+There is an algebraic test for the missing resource. If two routed products on a nonzero through input give $v$ and $\sigma v$, retained path records $r,s$ and the unnormalised sum/difference interface give outputs proportional to
+$$v\otimes(r+\sigma s),\qquad v\otimes(r-\sigma s).$$
+The correctly dark output vanishes iff $r=s$ in the calibrated convention. A common invertible cleanup cannot make unequal vectors equal. A route-conditioned inverse can, at the price of access to the route, the inverse and every other distinguishing receipt. This statement needs linear combination and an accessible zero distinction. It needs no probability, scalar product or pre-existing occurrence law. The ordinary countermodel does not provide the linear combination.
+
+## The conditional, paid two-sector experiment
+
+The following is a **specified extension**, to measure exactly what would follow from that extra access. Use §21.1 and demand sharp ordinary effect $E$ and $x$ on every accepted word. Group valid histories into blocks $B$ of identical ordinary effect. Assume the enacted through operations within each block are identical up to sign, with the same action on arbitrary protected data. Distinct conjugations need not satisfy this. For a single pure marker implementation write $r_{xu}$ for the normalised residual vector after the paid close. Fix its phase by the actual updates, excluding the through sign. No environment may retain another order record.
+
+* In the **order test**, feed one actual history as a single route. The decision sees only the receiver marker, including sharp $x,E$. Report the order. No controller log, programme address or rail is an input to this decision.
+* In the **sign test**, for any two distinct histories $u,v$ in the same block and the same $x$, supply balanced coherent execution on the two sectors. The total relative through sign $\sigma=\pm1$ is the answer. Allow either orientation of one arm in the test family, e.g. a terminal blind sign after the calls. This challenges the readout against a constant chart prediction. No gate on the marker sees that setting. The setting changes no $L$, timing, ordinary effect or success receipt. The only sign answer is the fixed balanced sum/difference port with calibrated labels. No access to joint rail and marker at decision and no order-dependent erasure after the calls. A public reorientation convention is fixed in advance.
+* These are two input modes of **one** receiver. The receiver sees the same letter operation in both. There is no test-mode switch for its marker. All prefixes, including failures, must still satisfy §21.1. The sign challenge compares two genuine good paths. The test does not turn an invalid path into a successful service. The model requires the same controlled source and the same protected role coupling on both paths. Replacing the roles by two independently reset experiments gives no such premise.
+
+For the numerical game only, supply complex inner products, unitary evolution and the usual squared-norm readout. Accept any terminal POVM for order. Nature chooses the input, the test and, for sign, the pair and orientation. There is no prior. The fixed sign port succeeds with probability
+$$q_{uv}=(1+\operatorname{Re}\langle r_{xu},r_{xv}\rangle)/2.$$
+This follows by expanding the two output norms. In the phase test the ordinary effect and $x$ are still sharp. For either task the least worst loss over all terminal decision games with payoffs in $[0,1]$ on that answer equals the guessing error, with the stipulated answer channel. The identity reward is necessary. Acting optimally for the guess loses at most one on an error. This comparison of risks does not grant a joint read of incompatible outputs.
+
+## Exact minimax curve and the price of equality
+
+Fix sign guarantee $q=(1+c)/2$, $0\le c\le1$. For **every** block of size $m$ the best guaranteed order score, attainable simultaneously in all blocks, is
+$$
+\boxed{P_m(c)=\frac{\left(\sqrt{1+(m-1)c}+(m-1)\sqrt{1-c}\right)^2}{m^2}.}
+$$
+Use $P_1=1$ and no sign obligation on singletons. The global guarantee is the minimum over blocks. For a single nontrivial block the minimax game with an adversarial choice of task has the unique crossing $P_m(c)=(1+c)/2$. For two orders this is $(1+1/\sqrt2)/2$. No random task distribution is used.
+
+**Converse and rigidity.** Fix $x,B$. Dilate the decision into orthogonal outcome spaces by stacking the square roots of its effects. Write $\Psi$ for the matrix of the resulting unit vectors as columns. In outcome space $i$ choose the unit direction of the correct component of column $i$. Together these form an isometry $H$ (pad empty directions). Thus $\operatorname{Re}\operatorname{tr}H^*\Psi$ is the sum of square roots of correct probabilities. Put $J=\mathbf1\mathbf1^*/m$, $K=I-J$. The squared Frobenius norm $t=\|\Psi J\|_F^2$ is at least $1+(m-1)c$, by all the pair constraints. Cauchy–Schwarz on the two projected matrix pairs gives
+$$
+ m\sqrt{p_{\min}}\ \le\ \operatorname{Re}\operatorname{tr}H^*\Psi
+ \ \le\ \sqrt t+\sqrt{(m-1)(m-t)} .
+$$
+The right side decreases from $t=1$ to $m$. At equality for $m>1$ both projected matrices are nonnegative scalar multiples of their respective $H$ projections, including a possible zero on $K$. Hence the **complex** Gram is uniquely
+$$G=(1-c)I+c\,\mathbf1\mathbf1^*.$$
+Conversely use the columns of $G^{1/2}=\sqrt{1+(m-1)c}\,J+\sqrt{1-c}\,K$ and the coordinate measurement. The equal diagonal gives the stated score and every pair meets the sign floor. The measurement dilation is a proof device. No dilation flag is needed for this construction, and at $c=1$ use an expressly priced terminal uniform guess among indistinguishable orders.
+
+**Sequential equality theorem.** To hit each block's own optimum, the least receiver dimension is exactly
+$$
+D_{\rm receiver}=
+\begin{cases}
+D_E & c=1,\\
+D_{\rm chronology} & 0\le c<1 .
+\end{cases}
+$$
+For the lower bound at $c<1$ the full-rank block at a successful end forces independence, including every subset of its columns. Distinct effects and distinct $x$ are orthogonal. At each good subset append one fixed common completion and use one largest reply fibre. Pull back these independent columns by the same gates. This forces $d|S|!$ live directions there even though no sharp order was demanded. Apply the damaged-slot recurrence. At $c=1$ identical block vectors suffice and the exact effect bound applies.
+
+For attainment give every partial subset and fibre index separate sectors. Within each partial effect use the very same Gram rule on its histories. Appending a fresh letter preserves the entire Gram on the allowed inputs by two-way cancellation. Different source subsets that admit that letter have different target subsets. Each prescribed map is therefore an isometry. Extend across failures and remaining directions as in §21.1. At the terminal reply replace indices by $x$ through a common isometry for that reply, preserving all phases. This proves a simultaneous implementation with one unitary per letter. The result is an equality theorem for the blockwise frontier. If only the worst block is scored, smaller blocks may have slack. The exact test below handles slack.
+
+For two roles with a common effect this solves **every receiver budget**. Below $b(7d+N)$ even the sharp duties fail. Up to but excluding $b(7d+2N)$ order success cannot exceed $1/2$ at a worst input. Indeed success above half for both pure alternatives at every $x$ forces two independent vectors per $x$. In this range perfect sign and fair order are attainable. At and above the larger threshold the whole quarter circle
+$$(2p-1)^2+(2q-1)^2=1,\quad p,q\ge1/2$$
+is the upper boundary. If effects differ, exact effect already forces both orders and the sign question across them is outside this experiment.
+
+## Exact finite test away from the frontier
+
+One positive matrix suffices in place of independently optimized layers. Index $G$ by $(x,u)$ for all complete permutations, **before** the final query. Require unit diagonal. Entries between different $x$ sharing one $L$ vanish. Entries for the same $x$ and different effects vanish. For each subset $S$, take the principal matrix $G_S$ on all $(x,vw)$ with $v$ ordering $S$ and one common order $w$ of its complement. Require the resulting indexed matrix to be independent of $w$ **entrywise**, including complex phases. Put $G^+=\bigoplus_x G[x,x]$ where $G[x,x]$ is the whole history block. Impose the real overlap floors there. For each $x$, require positive matrices $M_i$ summing to $G[x,x]$, with $(M_u)_{uu}\ge p$ for every order $u$. They are the inner products through the decision effects. On the column span a factorization of the Gram gives the converse POVM by restriction or pseudoinverse, since each $M_i$ kills its kernel.
+
+The exact minimum receiver dimension is
+$$
+ b\min_G\left[\sum_{S\subsetneq[n]}(n+1-|S|)\operatorname{rank}G_S+
+ \operatorname{rank}G^+\right].
+$$
+All matrices above are positive semidefinite where specified, including $G$. Necessity follows by pulling back the *raw* success through the common suffix with no reply yet. For sufficiency realize the principal matrices in separate subset spaces. Taking suffixes beginning with a prescribed fresh letter proves that the partial maps preserve Gram. For one reply the cross-input zeros make the final replacement by $G^+$ isometric on its domain. The raw terminal rank fits because the sum of the individual span dimensions dominates the joint span. Complete the other directions as before. This rank problem is a finite real-algebraic feasibility test for algebraic thresholds. The rank constraints are nonconvex. It assumes unrestricted common reversible marker gates and the declared load interface. Further installed gate restrictions require additional equations.
+
+## What the quantum advantage costs
+
+Even granting the **same** balanced rail hardware to a classical point marker, any two distinct terminal points kill the cross term. Any strictly positive visibility floor forces one point per block, with worst order success $1/m$ using a private terminal coin. Grant even a lottery over sharp reversible loggers with a recorded seed. For a fixed seed and $k$ cells, mean order success on a uniform test list is at most $k/m$. The fraction of ordered unequal pairs that agree is at most $(m-k+1)(m-k)/(m(m-1))\le(m-k)/(m-1)$ by concentrating all surplus in one cell. Averaging these inequalities gives the upper chord $1-(m-1)c/m$. This dual test list supplies no input law. Mixing a complete and an empty order log with weights $1-c,c$ attains the chord for a single block if the seed and both devices are supplied. The pure Gram curve beats even this relaxation for $0<c<1,\ m>1$, by direct expansion. Thus the advantage survives the same paid reference, load, reply, clock and payload bill. At $m=2,c=3/5$ the three order scores are $9/10$, at most $7/10$ with the lottery, and $1/2$ for a single point logger. Sign success is $4/5$.
+
+There is no advantage for exact ordinary word functions under §21.1, for the endpoints of this comparison against the corresponding point strategies, or below the larger binary threshold when both are feasible. Without coherence even exact chronology cannot detect an independent central slip. With perfect order demanded the fixed sign port falls to chance. With **joint** access to the rail and the log after the challenge, a controlled inverse of the two known record preparations can align them separately. That alternative removes the restriction and the curve. It requires reversible access to every copy and a programme that identifies the two candidates. A blind common cleanup never suffices.
+
+## Explicit bill and return
+
+Use a dedicated two-state rail throughout in the comparison version. This is a tensor-port contract with arbitrary basis input per reachable receiver slot. Count $2D_{\rm receiver}$. The rail is separate from the payload. With a terminal bit latch independent of that rail add a two-state factor if it must also be present as a free independent register. Otherwise the rail itself is the output. A coherent two-arm test in this menu needs both sectors, one basis-to-balanced preparation and one balanced-to-basis read. With only one mixer and all other path operations monomial, no phase can affect any basis probability. The mixer can be reused. This minimality is for the stated menu. A natural reference internal to another system must be included in its charged dimension instead.
+
+A concrete finite supplier can retain a read-only ordered pair of words and multiplex the actual symbol by the protected rail and the receiver's depth. Provision $(n+1)^{2n}$ programme addresses for two arbitrary full streams, or $n!^2$ for the permutation-only comparison menu. This is a sufficient direct store. Smaller issuers may exist. No addresses go to the decision. One active interrogation requires one loading contact, $n$ delivered slots, $n$ controlled two-way role selections (two installed alternatives per slot), one guarded $L$ call on success if nonconstant, and one terminal test. The two mixers occur at entry and depth $n$. They can be fused with the entry and final transition, without a separate time signal. The programme, source ($N$ values), requested mode and blind orientation setting reside outside the receiver. Count two settings each for mode and sign if stored as binary controls. A private reply command has $|\mathrm{im}\,L|$ values plus absence if multiplexed. As a direct controlled gate it has no persistent copy. An explicit reusable bus must be provisioned and returned separately. A fixed pure through state does not get the arbitrary-payload lower bound. In the all-one rank-four chart the regular charge representation for example suffices on 16 basis monomials, since generator multiplication is a signed permutation and the two-term involutions are orthogonal there. The normalized sum and difference can equally be regarded as algebraic matrices without a measurement postulate.
+
+All calculations refer to a reversible operation up to the chosen terminal test. Reversing before measurement uses the inverse mixers, the same controls, inverse contacts in reverse order and the inverse close including its side access. Copying a sharp deterministic answer to a paid blank and uncomputing on its eigenspace is lawful in the model. At intermediate visibility, measuring the guess generally precludes such a clean return. No unlimited repeatable sampling of a disturbed state or autonomous reset is asserted.
+## Exact reuse without a fresh enactment
+
+One more cut changes the answer. Suppose the order test must return its **same pure input marker**, with no new contact or reverse programme, while delivering a readable guess. Include all discarded registers in an isometric implementation. Purity of the returned marginal forces
+$$r_i\longmapsto r_i\otimes e_i.$$
+Taking inner products shows $e_i=e_j$ on every edge with $\langle r_i,r_j\rangle\ne0$. Thus all accessible outcome laws are constant on connected components of the nonorthogonality graph. Conversely distinct components span orthogonal subspaces, so a component tag can be copied reversibly. This is the exact reusable answer quotient. With a supplied terminal tie coin the optimal worst order success is the reciprocal of the largest component size.
+
+For our complete pair menu, *any* $q>1/2$ connects the entire effect block. The reusable order score collapses to $1/m$ and $D_E$ suffices for perfect sign on the separate balanced challenge. At $q=1/2$ an orthogonal history log can be copied exactly. The sign challenge at perfect alignment itself leaves an eigenport and can be copied before reversing the experiment. These conclusions concern restoration on the stated test inputs. Promising to leave every superposition unchanged while disclosing the branch is stronger and impossible. Fresh execution by replaying the controller is another paid experiment. This separates unitary processing, exact reuse of the acquired state and reuse of the apparatus.

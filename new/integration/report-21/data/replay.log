@@ -1,0 +1,80 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+v24.22.3
+inputs/packet.csv: OK
+inputs/engine.txt: OK
+inputs/pins.txt: OK
+inputs/heads.tsv: OK
+inputs/coherent-contact-cover-replay.js: OK
+inputs/coherent-contact-cover-replay.json: OK
+inputs/mixed-contact-concurrency-replay.js.gz: OK
+inputs/mixed-contact-concurrency-replay.json: OK
+inputs/selected-square-duality-replay.js: OK
+inputs/selected-square-duality-replay.json: OK
+exact peer replay · mixed signs
+exact peer replay inputs/coherent-contact-cover-replay.js
+exact peer replay inputs/selected-square-duality-replay.js
+'Price21.clockLower' depends on axioms: [propext, Quot.sound]
+'Price21.clockExact' depends on axioms: [propext, Quot.sound]
+'Price21.noActor' does not depend on any axioms
+'Price21.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price21.oriented' does not depend on any axioms
+'Price21.threeFixed' depends on axioms: [propext, Quot.sound]
+PairFold [[Fraction(1, 32), Fraction(1, 24)], [Fraction(7, 128), Fraction(3, 64)]]
+6 {'0': 8, '1': 8, '2': 8, '3': 0, '4': 8, '5': 0, '6': 0, '7': 0, '8': 8, '9': 0, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0} None
+6 {'0': 8, '1': 4, '2': 4, '3': 12, '4': 4, '5': 12, '6': 0, '7': 12, '8': 4, '9': 0, '10': 12, '11': 12, '12': 12, '13': 12, '14': 12, '15': 0} None
+8 {'0': 48, '1': 48, '2': 48, '3': 0, '4': 48, '5': 0, '6': 48, '7': 0, '8': 48, '9': 48, '10': 0, '11': 0, '12': 0, '13': 0, '14': 0, '15': 0} None
+8 {'0': 16, '1': 0, '2': 0, '3': 64, '4': 0, '5': 64, '6': 128, '7': 64, '8': 0, '9': 128, '10': 64, '11': 64, '12': 64, '13': 64, '14': 64, '15': 96} [14, 13, 64, 128]
+{0: 2048, 15: 2048, 12: 2048, 3: 2048, 10: 2048, 6: 1920, 5: 2048, 9: 1920} {0: [2, 34, 4, 68], 15: [2, 34, 5, 69], 12: [2, 34, 6, 70], 3: [2, 34, 7, 71], 10: [6, 38, 4, 68], 6: [6, 38, 7, 71], 5: [6, 38, 36, 100], 9: [6, 38, 39, 103]} 9
+PASS · 256 contact charts, full ambient effects, rosters, walkers and weighted packet
+6 8 8 {'unfiltered': {3: 4, 4: 4}, 'onCycle': {3: 4, 4: 4}, 'example': [1, 13, 31]} [([1, 13, 31], 24, 471), ([2, 14, 47], 12, 174), ([9, 47, 53], 72, 511), ([10, 31, 54], 114, 511)]
+choice 12 152
+8 16 896 {'unfiltered': {4: 790, 3: 100, 2: 6}, 'onCycle': {4: 383, 3: 52, 2: 2}, 'example': [103, 155]} [([103, 155], 13, 511), ([111, 147], 5, 511)]
+choice 5 489
+Compatible star and independent volume at minimum edits [{'mask': 105, 'changed': [1, 7, 8, 14, 32, 64], 'volume': 0, 'additional': [5, 13, 212], 'reuse': 16}, {'mask': 106, 'changed': [2, 7, 8, 13, 32, 64], 'volume': 0, 'additional': [1, 54, 235], 'reuse': 16}]
+PASS · K6 signature [{'d': 6, 'grades': [], 'effect': 48, 'order': 54}, {'d': 4, 'grades': [3], 'effect': 34, 'order': 40}, {'d': 2, 'grades': [3, 36], 'effect': 20, 'order': 26}, {'d': 2, 'grades': [3, 4, 32], 'effect': 20, 'order': 26}, {'d': 1, 'grades': [3, 4, 32, 64], 'effect': 13, 'order': 19}] [6, 4, 2, 1, 1]
+machines 166 replayed histories 104914
+2 8 9 9
+3 20 27 31
+4 48 75 129
+5 112 193 651
+6 256 469 3913
+7 576 1095 27399
+8 1280 2487 219201
+{6: [{'d': 64, 'full': 576, 'aligned': 512}, {'d': 32, 'full': 352, 'aligned': 288}, {'d': 32, 'full': 352, 'aligned': 288}, {'d': 16, 'full': 240, 'aligned': 176}, {'d': 16, 'full': 240, 'aligned': 176}, {'d': 8, 'full': 184, 'aligned': 120}, {'d': 4, 'full': 156, 'aligned': 92}, {'d': 2, 'full': 142, 'aligned': 78}, {'d': 1, 'full': 135, 'aligned': 71}], 8: [{'d': 195, 'full': 1755, 'aligned': 1560}, {'d': 99, 'full': 1083, 'aligned': 888}, {'d': 50, 'full': 740, 'aligned': 545}, {'d': 26, 'full': 572, 'aligned': 377}, {'d': 14, 'full': 488, 'aligned': 293}, {'d': 7, 'full': 439, 'aligned': 244}, {'d': 4, 'full': 418, 'aligned': 223}, {'d': 2, 'full': 404, 'aligned': 209}, {'d': 1, 'full': 397, 'aligned': 202}]}
+Contact.obl 919106b6a3088a8edfe359667527ec6e9997b7cc7ef025f100c8182d49e21f2d 73 turns
+original exit 0
+reverse 0 exit 2
+reverse 1 exit 2
+reverse 2 exit 2
+reverse 3 exit 2
+reverse 4 exit 2
+reverse 5 exit 2
+reverse 6 exit 2
+reverse 7 exit 2
+reverse 8 exit 2
+reverse 9 exit 2
+reverse 10 exit 2
+reverse 11 exit 2
+reverse 12 exit 2
+reverse 13 exit 2
+reverse 14 exit 2
+reverse 15 exit 2
+reverse 16 exit 2
+reverse 17 exit 2
+reverse 18 exit 2
+reverse 19 exit 2
+reverse 20 exit 2
+reverse 21 exit 2
+reverse 22 exit 2
+reverse 23 exit 2
+reverse 24 exit 2
+reverse 25 exit 2
+reverse 26 exit 2
+reverse 27 exit 2
+reverse 28 exit 2
+reverse 29 exit 2
+reverse 30 exit 2
+PASS · standalone atlas
+PASS · five plates, 375/768/1200 px, controls, 16 matrices, no remote loads
+PASS · Integration 21

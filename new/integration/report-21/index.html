@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a comparison · Integration 21</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0ef;color:#142d3d;font:16px/1.45 system-ui,sans-serif}main{max-width:1190px;margin:auto;padding:24px}section{background:#fff;padding:30px 36px;margin-bottom:23px;border-radius:15px}h1,h2{font:normal clamp(29px,4vw,43px)/1.12 Georgia,serif;margin:10px 0;letter-spacing:-.6px}h3{font-size:17px;margin:8px 0}p{margin:9px 0}small,.note{font-size:14px;color:#4b6474}.k{font:bold 13px/1.4 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#007164}.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;margin-top:14px}.card{background:#f2f6f6;padding:19px;border-radius:10px;min-width:0}svg{display:block;width:100%;overflow:visible;font:15px system-ui}select,button{font:inherit;background:white;color:#142d3d;border:1px solid #9daeb8;padding:5px 10px;border-radius:7px;cursor:pointer}label{display:flex;align-items:center;gap:9px;font-size:15px}input{accent-color:#057d70;min-width:72px;max-width:100%;flex:1}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row>label:last-child{flex:1}output{font-weight:650;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stats b{display:block;color:#006d64;font-size:clamp(20px,3.1vw,32px);letter-spacing:-.6px;font-variant-numeric:tabular-nums}.stats div{border-top:2px solid #a9c7c3;padding-top:4px}.stats div:last-child b,.red{color:#ab4621}hr{border:0;border-top:1px solid #ccdadb;margin:16px 0}.tag{padding:10px 13px;border-left:4px solid #057d70;background:#edf7f5;margin-top:12px;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:180px}.grid button{padding:8px 20px;font-family:monospace;font-weight:bold}.grid [aria-pressed=true]{background:#174556;color:white}.pair{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;margin:14px 0}a{color:#076b65}.mono{font-family:monospace}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #be622f}
+@media(max-width:820px){main{padding:8px}section{padding:18px 14px}.cols{grid-template-columns:1fr;gap:8px}.pair{grid-template-columns:114px 1fr;gap:10px}.grid button{padding:8px}.card{padding:13px}.stats{gap:6px}.stats div{font-size:13px}.row>label{flex-wrap:wrap}.row>label:last-child{flex:1 1 185px}select{max-width:100%}}
+@media print{section{break-after:page;margin:0}main{padding:0}.cols{grid-template-columns:1.3fr 1fr}body{background:white}}
+</style></head>
+<body><main>
+<section id="game">
+<div class="k">Integration 21 &nbsp; / &nbsp; 01 &nbsp; · &nbsp; conditional minimax</div>
+<h1>How much order can a comparison keep?</h1>
+<p>One reversible record. A single-route test asks which order ran. A balanced two-route test asks for the relative sign. Only the fixed sum or difference port reports sign.</p>
+<div class="cols">
+<div><div class="row"><label>Orders <select id="m"><option>2</option><option>6</option><option>24</option><option>120</option></select></label><label>Visibility <input type="range" min="0" max="100" value="60" id="c"><output id="co"></output></label></div>
+<div id="plot"></div></div>
+<div class="card"><div class="k">Best guaranteed success</div>
+<div class="stats" id="rates"></div>
+<div id="rails"></div>
+<p id="explain"></p>
+<small>A lottery can use complete or empty point logs. The coherent curve additionally permits nonorthogonal pure records. The comparison hardware is shared in this test.</small>
+</div></div>
+<div class="tag" id="bill"></div>
+</section>
+<section id="price"><div class="k">Integration 21 &nbsp; / &nbsp; 02 &nbsp; · &nbsp; common reversible updates</div>
+<h2>One clock, three demands</h2>
+<p>All roles anticommute across pairs in this abstract chart. Every delivered slot counts, including a blank. Only complete permutations succeed.</p>
+<div class="cols"><div>
+<div class="row"><label>Roles <select id="n"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label><label>Charge <select id="clock"><option value="clock">Internal depth</option><option value="external">External bound</option></select></label></div>
+<div id="bars"></div><small id="formula"></small>
+</div><div class="card">
+<div class="k">Two independent roles × archival source</div>
+<h3>What does a same-source revisit save?</h3>
+<div class="row"><label>Rank <select id="rank"><option>6</option><option selected>8</option></select></label><label>Last tap <select id="tap"><option>None</option><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label></div>
+<div id="tariff"></div><div class="stats" id="joint"></div>
+<small id="taps"></small></div></div>
+<div class="tag">The receiver includes all depth sectors. Each blank injects the entire preceding layer into damaged states. The side block arrives only on raw success. Loading, reference, route controls and inverse access are separate charges.</div>
+</section>
+<section id="chart"><div class="k">Integration 21 &nbsp; / &nbsp; 03 &nbsp; · &nbsp; contact geometry</div>
+<h2>Four marks and a common square law</h2>
+<p>Each vertical pair hits internally. Switch any cross edge to compare the two orders in the signed algebra. All four marks are independent in this test.</p>
+<div class="cols"><div>
+<div id="marks"></div>
+<div class="pair"><div class="grid" id="matrix"></div><div><b id="result"></b><p class="note" id="coeff"></p></div></div>
+<div class="row"><button data-code="0">Silent</button><button data-code="5">Mixed</button><button data-code="15">All four hits</button></div>
+</div>
+<div class="card"><div class="k">The actual selected square</div><div id="cycle"></div>
+<p>Witness 35 selects the alternating actors after the supplied first hit. The pending star has marks <b>3, 35, 4, 68</b> and volume <b>96</b>.</p>
+<p>Its parents 35 and 4 hit. If both square to +1, their sum-grade 39 squares to −1. This excludes any four-involution chart anchored on 39 in the same real sign convention.</p>
+<hr><label>Refinement <select id="mask"><option value="0">E and U involutions</option><option value="105" selected>Star · mask 105</option><option value="106">Star · mask 106</option></select></label><p id="repair"></p></div>
+</div><div class="tag">A profile construction can finish before payment. A witness of the selected proposal cannot certify that the actual resident moved, or supply a mixer.</div></section>
+<section id="phase"><div class="k">Integration 21 &nbsp; / &nbsp; 04 &nbsp; · &nbsp; distance on a fixed archive</div>
+<h2>Waiting for the missing grades</h2>
+<p>Fix the common E and U involution convention. Read the 512 active phases in their archived cyclic order. Each trace is the last offset needed to see every extra grade of one common chart.</p>
+<div class="row"><label>Rank <select id="r"><option selected>6</option><option>8</option></select></label><label>Chart <select id="which"></select></label><label>Start <input type="range" min="0" max="511" value="153" id="start"><output id="idx"></output></label></div>
+<div id="timeline"></div><div class="stats" id="times"></div>
+<p class="note" id="why"></p><div class="tag">These distances describe the archive. A working issuer would need actual progress, access to the same source, recognition and retention of the encountered values. The lower envelope requires a separate selection strategy.</div></section>
+<section id="panel"><div class="k">Integration 21 &nbsp; / &nbsp; 05 &nbsp; · &nbsp; six possible square laws</div>
+<h2>Every paid question selects two laws</h2>
+<p>Five complementary axes and five stars give six mutually exclusive specifications. A calibrated square probe at each nonzero grade selects one pair. Choose a fixed panel and inspect the remaining indistinguishable rows.</p>
+<div class="row"><label>Paid replies <input id="reads" type="range" min="0" max="4" value="3"><output id="nr"></output></label><label>Highlight grade <select id="grade"></select></label></div>
+<div class="cols"><div id="table"></div><div class="card">
+<div class="k">Internal depth · two roles · unit payload</div><div id="sixbill" class="stats"></div><div id="pairs"></div><p class="note" id="detail"></p></div></div>
+<div class="tag">Three fixed probes give six membership marks in total. Six distinct three-bit rows need at least seven. An adaptive third probe can finish by splitting the surviving pair, with its controller and transcript charged separately.</div></section></main><script>const D={"prices":{"2":{"effect":{"clock":8,"external":4,"layers":[1,3,4],"levels":[1,2,1]},"history":{"clock":9,"external":5,"layers":[1,3,5],"levels":[1,2,2]},"sign":{"clock":9,"external":5,"layers":[1,3,5],"levels":[1,2,2]}},"3":{"effect":{"clock":20,"external":8,"layers":[1,4,7,8],"levels":[1,3,3,1]},"history":{"clock":31,"external":16,"layers":[1,4,10,16],"levels":[1,3,6,6]},"sign":{"clock":27,"external":12,"layers":[1,4,10,12],"levels":[1,3,6,2]}},"4":{"effect":{"clock":48,"external":16,"layers":[1,5,11,15,16],"levels":[1,4,6,4,1]},"history":{"clock":129,"external":65,"layers":[1,5,17,41,65],"levels":[1,4,12,24,24]},"sign":{"clock":75,"external":27,"layers":[1,5,17,25,27],"levels":[1,4,12,8,2]}},"5":{"effect":{"clock":112,"external":32,"layers":[1,6,16,26,31,32],"levels":[1,5,10,10,5,1]},"history":{"clock":651,"external":326,"layers":[1,6,26,86,206,326],"levels":[1,5,20,60,120,120]},"sign":{"clock":193,"external":58,"layers":[1,6,26,46,56,58],"levels":[1,5,20,20,10,2]}},"6":{"effect":{"clock":256,"external":64,"layers":[1,7,22,42,57,63,64],"levels":[1,6,15,20,15,6,1]},"history":{"clock":3913,"external":1957,"layers":[1,7,37,157,517,1237,1957],"levels":[1,6,30,120,360,720,720]},"sign":{"clock":469,"external":121,"layers":[1,7,37,77,107,119,121],"levels":[1,6,30,40,30,12,2]}},"7":{"effect":{"clock":576,"external":128,"layers":[1,8,29,64,99,120,127,128],"levels":[1,7,21,35,35,21,7,1]},"history":{"clock":27399,"external":13700,"layers":[1,8,50,260,1100,3620,8660,13700],"levels":[1,7,42,210,840,2520,5040,5040]},"sign":{"clock":1095,"external":248,"layers":[1,8,50,120,190,232,246,248],"levels":[1,7,42,70,70,42,14,2]}},"8":{"effect":{"clock":1280,"external":256,"layers":[1,9,37,93,163,219,247,255,256],"levels":[1,8,28,56,70,56,28,8,1]},"history":{"clock":219201,"external":109601,"layers":[1,9,65,401,2081,8801,28961,69281,109601],"levels":[1,8,56,336,1680,6720,20160,40320,40320]},"sign":{"clock":2487,"external":503,"layers":[1,9,65,177,317,429,485,501,503],"levels":[1,8,56,112,140,112,56,16,2]}}},"packet":{"6":{"histogram":[[1,10],[2,6],[3,6],[4,4],[6,2],[7,4],[9,4],[10,2],[12,4],[13,6],[14,6],[15,10]],"metrics":[{"L":1,"d":64,"mask":0,"weightedLeak":"1"},{"L":2,"d":32,"mask":1,"weightedLeak":"1"},{"L":2,"d":32,"mask":1,"weightedLeak":"1"},{"L":4,"d":16,"mask":5,"weightedLeak":"4095/4096"},{"L":4,"d":16,"mask":5,"weightedLeak":"4095/4096"},{"L":8,"d":8,"mask":7,"weightedLeak":"2027/2048"},{"L":16,"d":4,"mask":23,"weightedLeak":"995/1024"},{"L":32,"d":2,"mask":31,"weightedLeak":"279/512"},{"L":64,"d":1,"mask":63,"weightedLeak":"0"}]},"8":{"histogram":[[1,46],[2,42],[3,46],[4,61]],"metrics":[{"L":1,"d":195,"mask":0,"weightedLeak":"1"},{"L":2,"d":99,"mask":1,"weightedLeak":"1"},{"L":4,"d":50,"mask":65,"weightedLeak":"8151/8192"},{"L":8,"d":26,"mask":69,"weightedLeak":"2037/2048"},{"L":16,"d":14,"mask":197,"weightedLeak":"501/512"},{"L":32,"d":7,"mask":199,"weightedLeak":"977/1024"},{"L":64,"d":4,"mask":215,"weightedLeak":"463/512"},{"L":128,"d":2,"mask":223,"weightedLeak":"111/256"},{"L":195,"d":1,"mask":255,"weightedLeak":"0"}]},"phases":[36,114,137,14,208,21,66,163,164,76,73,49,16,42,130,156,68,83,161,6,200,5,80,33,2,168,36,120,9,58,144,30,194,151,228,103,233,45,120,25,26,178,182,206,239,213,125,99,155,140,118,241,47,234,189,92,123,147,158,198,247,197,111,225,61,104,27,184,54,250,175,222,253,87,219,167,214,237,71,249,37,90,169,54,216,15,210,149,102,227,173,76,89,49,18,170,166,220,109,115,185,14,218,149,118,227,175,204,125,113,27,170,182,220,111,243,189,110,251,189,94,219,151,246,231,207,237,85,89,35,146,140,102,241,45,106,153,28,82,179,134,206,229,85,73,35,144,12,66,177,36,106,137,28,80,51,130,174,196,125,97,59,168,62,248,63,250,191,222,255,215,255,199,255,197,127,225,63,200,31,208,23,226,167,204,109,113,25,42,146,156,102,243,173,78,217,21,82,131,166,196,109,97,25,40,18,184,38,250,173,94,217,23,210,135,198,229,101,105,9,56,16,58,130,158,228,87,201,7,208,5,66,161,4,104,1,56,0,58,128,30,192,23,192,7,192,5,64,33,0,8,32,16,40,34,184,12,90,177,54,234,175,220,125,115,155,142,246,213,111,227,189,108,123,153,62,242,191,206,255,213,127,227,191,204,127,241,63,234,191,220,95,211,151,230,199,205,101,113,9,42,144,28,66,179,164,78,201,21,80,35,130,172,68,89,1,50,128,14,192,21,64,35,128,12,64,49,0,42,128,28,96,19,168,38,216,13,114,145,14,226,181,76,75,177,52,106,139,156,116,115,139,142,244,85,75,131,180,68,75,161,52,104,11,184,52,122,139,158,244,87,203,135,212,101,99,137,12,80,49,34,138,140,116,113,11,170,180,92,75,179,180,78,203,149,116,67,139,132,116,97,11,168,52,120,11,186,180,94,203,151,244,71,235,165,92,73,19,144,6,194,133,100,97,9,40,16,56,2,186,164,94,201,23,240,39,234,173,124,121,27,186,182,222,239,215,253,71,219,133,118,225,47,232,29,120,19,186,166,222,237,87,217,7,210,133,102,225,45,104,25,24,50,178,174,206,253,85,91,163,182,204,111,241,61,106,155,156,118,211,175,198,253,69,91,161,54,232,47,248,61,122,155,158,246,215,207,231,213,109,67,153]},"joint":{"6":[{"aligned":512,"d":64,"full":576},{"aligned":288,"d":32,"full":352},{"aligned":288,"d":32,"full":352},{"aligned":176,"d":16,"full":240},{"aligned":176,"d":16,"full":240},{"aligned":120,"d":8,"full":184},{"aligned":92,"d":4,"full":156},{"aligned":78,"d":2,"full":142},{"aligned":71,"d":1,"full":135}],"8":[{"aligned":1560,"d":195,"full":1755},{"aligned":888,"d":99,"full":1083},{"aligned":545,"d":50,"full":740},{"aligned":377,"d":26,"full":572},{"aligned":293,"d":14,"full":488},{"aligned":244,"d":7,"full":439},{"aligned":223,"d":4,"full":418},{"aligned":209,"d":2,"full":404},{"aligned":202,"d":1,"full":397}]},"volume":{"6":{"E":{"example":[13,31],"onCycle":{"2":2,"3":4,"4":2},"unfiltered":{"2":2,"3":4,"4":2}},"Gauss":8,"U":{"example":[1,31],"onCycle":{"2":2,"3":4,"4":2},"unfiltered":{"2":2,"3":4,"4":2}},"anchored":2,"charts":8,"choice":[44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,64,63,62,61,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,152,151,150,149,148,147,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,57,56,55,54,53,52,51,50,49,48,47,46,45],"common":{"example":[1,13,31],"onCycle":{"3":4,"4":4},"unfiltered":{"3":4,"4":4}},"edges":[],"w":51,"windows":[{"best":24,"bestStart":291,"extra":[1,13,31],"held":[32],"indices":[[235,315],[296,336],[179,291]],"worst":471,"worstStart":337},{"best":12,"bestStart":32,"extra":[2,14,47],"held":[16],"indices":[[6,14,24,32,148,156,223,231,303,311,420,428],[3,43,101,141,194,266,278,306,318,339,352,392,475],[44,52,62,70,106,114,261,269,444,452,482,490,498]],"worst":174,"worstStart":270},{"best":72,"bestStart":269,"extra":[9,47,53],"held":[32],"indices":[[2,10,28,144,152,219,227,299,307,376,416,424,432],[44,52,62,70,106,114,261,269,444,452,482,490,498],[341]],"worst":511,"worstStart":342},{"best":114,"bestStart":267,"extra":[10,31,54],"held":[16],"indices":[[381],[179,291],[42,50,68,83,104,112,123,259,267,442,450,480,488,496,504]],"worst":511,"worstStart":382}]},"8":{"E":{"example":[13,208],"onCycle":{"2":14,"3":97,"4":326},"unfiltered":{"2":24,"3":176,"4":696}},"Gauss":16,"U":{"example":[1,208],"onCycle":{"2":12,"3":92,"4":333},"unfiltered":{"2":24,"3":176,"4":696}},"anchored":12,"charts":896,"choice":[48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,489,488,487,486,485,484,483,482,481,480,479,478,477,476,475,474,473,472,471,470,469,468,467,466,465,464,463,462,461,460,459,458,457,456,455,454,453,452,451,450,449,448,447,446,445,444,443,442,441,440,439,438,437,436,435,434,433,432,431,430,429,428,427,426,425,424,423,422,421,420,419,418,417,416,415,414,413,412,411,410,409,408,407,406,405,404,403,402,401,400,399,398,397,396,395,394,393,392,391,390,389,388,387,386,385,384,383,382,381,380,379,378,377,376,375,374,373,372,371,370,369,368,367,366,365,364,363,362,361,360,359,358,357,356,355,354,353,352,351,350,349,348,347,346,345,344,343,342,341,340,339,338,337,336,335,334,333,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93,92,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76,75,74,73,72,71,70,69,68,67,66,65,64,63,62,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,57,56,55,54,53,52,51,50,49],"common":{"example":[103,155],"onCycle":{"2":2,"3":52,"4":383},"unfiltered":{"2":6,"3":100,"4":790}},"edges":[{"Q":[0,1],"allSingular":0,"anyGrade":0,"edge":[7,39]},{"Q":[1,0],"allSingular":0,"anyGrade":32,"edge":[39,103]},{"Q":[0,1],"allSingular":0,"anyGrade":0,"edge":[103,71]},{"Q":[1,0],"allSingular":0,"anyGrade":0,"edge":[71,7]}],"w":204,"windows":[{"best":13,"bestStart":35,"extra":[103,155],"held":[16,32],"indices":[[35],[48,265,486,502]],"worst":511,"worstStart":36},{"best":5,"bestStart":57,"extra":[111,147],"held":[16,32],"indices":[[62,114,269,482],[57]],"worst":511,"worstStart":58}]}},"join":{"closure":[3,4,7,32,35,39,64,68,71,103],"refinements":[{"changed":[1,7,11,13,32,64],"mask":97,"volume":1},{"changed":[2,7,11,14,32,64],"mask":98,"volume":1},{"additional":[5,13,212],"changed":[1,7,8,14,32,64],"mask":105,"reuse":16,"volume":0},{"additional":[1,54,235],"changed":[2,7,8,13,32,64],"mask":106,"reuse":16,"volume":0},{"changed":[1,7,11,13,16,32,64],"mask":113,"volume":1},{"changed":[2,7,11,14,16,32,64],"mask":114,"volume":1},{"additional":[6,50,219],"changed":[1,7,8,14,16,32,64],"mask":121,"reuse":35,"volume":0},{"additional":[1,24,246],"changed":[2,7,8,13,16,32,64],"mask":122,"reuse":35,"volume":0},{"additional":[5,31,198],"changed":[1,7,11,13,32,64,128],"mask":225,"reuse":16,"volume":0},{"additional":[1,13,208],"changed":[2,7,11,14,32,64,128],"mask":226,"reuse":16,"volume":0},{"changed":[1,7,8,14,32,64,128],"mask":233,"volume":1},{"changed":[2,7,8,13,32,64,128],"mask":234,"volume":1},{"additional":[6,50,219],"changed":[1,7,11,13,16,32,64,128],"mask":241,"reuse":35,"volume":0},{"additional":[1,13,227],"changed":[2,7,11,14,16,32,64,128],"mask":242,"reuse":35,"volume":0},{"changed":[1,7,8,14,16,32,64,128],"mask":249,"volume":1},{"changed":[2,7,8,13,16,32,64,128],"mask":250,"volume":1}],"star":[3,35,4,68],"volume":96},"six":{"W":[3,4,7,32,35,36,39,64,67,68,71,96,99,100,103],"adaptive":[6,4,2,1,1],"charts":[[36,67,96,99,100],[36,103,68,71,64],[67,103,35,32,39],[96,68,35,3,4],[99,71,32,3,7],[100,64,39,4,7]],"fixed":[{"d":6,"effect":48,"grades":[],"order":54},{"d":4,"effect":34,"grades":[3],"order":40},{"d":2,"effect":20,"grades":[3,36],"order":26},{"d":2,"effect":20,"grades":[3,4,32],"order":26},{"d":1,"effect":13,"grades":[3,4,32,64],"order":19}],"rows":[[1,1,1,1,1,0,1,1,0,1,1,0,0,0,1],[1,1,1,1,1,0,1,0,1,0,0,1,1,1,0],[1,1,1,0,0,1,0,1,0,1,1,1,1,1,0],[0,0,1,1,0,1,1,1,1,0,1,0,1,1,1],[0,1,0,0,1,1,1,1,1,1,0,1,0,1,1],[1,0,0,1,1,1,0,0,1,1,1,1,1,0,1]],"tests":[[36,0,1],[67,0,2],[96,0,3],[99,0,4],[100,0,5],[103,1,2],[68,1,3],[71,1,4],[64,1,5],[35,2,3],[32,2,4],[39,2,5],[3,3,4],[4,3,5],[7,4,5]]}};</script><script>const $=x=>document.getElementById(x),put=(id,s)=>$(id).innerHTML=s,num=id=>+$(id).value;
+const ink='#17384b',green='#00796b',rust='#ac4924',grey='#627682',line='#d7e2e4',fmt=x=>x.toLocaleString('en-US'),pct=x=>(x*100).toFixed(1)+'%';
+const svg=(w,h,s,desc)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">'+s+'</svg>';
+const text=(x,y,t,col=ink,a='middle',size=15)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+a+'" style="font-size:'+size+'px">'+t+'</text>';
+const seg=(x,y,u,v,col=line,w=1)=>'<path d="M'+x+','+y+'L'+u+','+v+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+const dot=(x,y,r,col)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>';
+const path=(xs,col,w=3)=>'<polyline points="'+xs.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>';
+const stats=xs=>xs.map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+function game(){
+ let m=num('m'),c=num('c')/100;put('co',c.toFixed(2));
+ const P=t=>((Math.sqrt(1+(m-1)*t)+(m-1)*Math.sqrt(1-t))/m)**2,C=t=>1-(m-1)*t/m;
+ const x=t=>58+480*t,y=p=>297-252*p;
+ let s=text(58,22,'Order success',ink,'start');
+ for(let j=0;j<=4;j++){
+ let t=j/4;s+=seg(x(0),y(t),x(1),y(t))+text(48,y(t)+5,j*25+'%',grey,'end',13)+text(x(t),319,50+50*t+'%',grey,'middle',14)}
+ s+=text(298,347,'Sign success')+seg(x(0),y(1/m),x(1),y(1/m),grey,2)+seg(x(0),y(1),x(1),y(1/m),rust,2.7)+path(Array.from({length:401},(_,i)=>[x(i/400),y(P(i/400))]),green,3.5);
+ s+=seg(x(c),y(0),x(c),y(P(c)),ink,1.2)+dot(x(c),y(C(c)),6,rust)+dot(x(c),y(P(c)),7,green);
+ for(let [i,t,col]of [[0,'Coherent record',green],[1,'Lottery bound',rust],[2,'One point log¹',grey]])s+=seg(44+i*175,374,64+i*175,374,col,3)+text(70+i*175,379,t,col,'start',14);
+ put('plot',svg(580,395,s,'Best order success against sign success')+'<small>¹ A single point log at positive visibility. At zero visibility a full point log retains all orders.</small>');
+ put('rates',stats([['Sign',pct((1+c)/2)],['Order',pct(P(c))],['Lottery',pct(C(c))]]));
+ let t=text(10,18,'Balanced input',ink,'start')+text(408,18,'Fixed read',ink,'end');
+ for(let i of [0,1]){
+ let Y=55+60*i;t+=seg(30,85,90,Y,ink,2)+seg(90,Y,315,Y,ink,2)+seg(315,Y,380,85,ink,2)+dot(30,85,6,green)+dot(380,85,6,rust);
+ t+=text(200,Y-10,i?'Order v  ·  σ rᵥ':'Order u  ·  rᵤ',ink);
+ }t+=text(205,152,'Real overlap  '+c.toFixed(2)+'    /    residual rank  '+(c===1?1:m),green);
+ put('rails',svg(420,163,t,'Two routed products and residual marker vectors'));
+ put('explain',c===1?'Identical markers give perfect sign and leave an order tie.':c===0?'Perfect order leaves no interference in the fixed readout.':'Every pair meets the same sign floor. The record spans all '+m+' directions at the optimum.');
+ let n=({2:2,6:3,24:4,120:5})[m],W=D.prices[n][c===1?'effect':'history'].clock;
+ put('bill','<b>'+n+' roles · '+fmt(W)+' receiver slots · '+fmt(W*2)+' with the dedicated rail.</b> Unit source and payload. Both branches need a genuine common action. Without interference the two blind orientations have identical ordinary reports.');
+}
+function price(){
+ let n=num('n'),a=D.prices[n],mode=$('clock').value,s='';
+ let w=435/(n+1);
+ ['effect','sign','history'].forEach((key,i)=>{
+ let r=a[key],A=r[mode==='clock'?'layers':'levels'],top=Math.max(...A),Y=96+i*110,col=[ink,green,rust][i];
+ s+=text(8,Y-55,['Effect','Literal','Order'][i],col,'start',16)+text(8,Y-25,fmt(r[mode]),col,'start',18)+seg(115,Y,550,Y);
+ A.forEach((v,j)=>{let X=115+(j+.5)*w,h=62*v/top;s+=seg(X,Y,X,Y-h,col,w*.65)+text(X,Y-h-6,fmt(v),col,'middle',12);if(i===2)s+=text(X,Y+18,j,grey)});
+ });
+ put('bars',svg(570,365,s+text(330,360,'Delivered slots'),'Per-depth prices in three different units of demand'));
+ put('formula','One source value, unit payload. Each row has its own linear scale. The left total adds the displayed widths.');
+ let R=num('rank'),j=$('tap').selectedIndex,T=D.joint[R],r=T[j],x=i=>40+i*43,y=v=>178-145*v/T[0].full;
+ s=seg(30,179,394,179)+seg(x(j),30,x(j),178,grey);
+ for(let [key,C]of [['aligned',ink],['full',green]])s+=path(T.map((u,i)=>[x(i),y(u[key])]),C)+dot(x(j),y(r[key]),6,C);
+ T.forEach((_,i)=>s+=text(x(i),200,['–',0,1,2,3,4,6,8,10][i],grey));
+ s+=text(25,17,'Two orders',green,'start')+text(400,17,'One effect',ink,'end');
+ put('tariff',svg(420,210,s,'Internal two-role price by last tap'));
+ put('joint',stats([['Effect',fmt(r.aligned)],['Order',fmt(r.full)],['Fibre',r.d]]));
+ put('taps','Internal depth, unit payload. The price is 7d + N or 7d + 2N. The tap disclosure leaves mean defect '+D.packet[R].metrics[j].weightedLeak+'.');
+}
+let code=15;
+function chart(){
+ let A=[[62,48],[62,203],[448,48],[448,203]],s='',m='';
+ for(let i of [0,2])s+=seg(...A[i],...A[i+1],ink,5);
+ for(let j=0;j<4;j++){let hit=!!(code>>j&1),label=['pr','ps','qr','qs'][j];s+=seg(...A[j>>1],...A[2+j%2],hit?green:line,hit?4:1);
+ m+='<button aria-pressed="'+hit+'" aria-label="Toggle '+label+'" data-bit="'+j+'">'+label+' '+Number(hit)+'</button>'}
+ A.forEach(([x,y],i)=>s+=dot(x,y,23,ink)+text(x,y+6,'pqrs'[i],'white','middle',20));
+ put('marks',svg(510,246,s,'Two internal comparisons and the four cross comparisons'));
+ put('matrix',m);put('result',code===15?'Opposite representatives':code===0?'Identical representatives':'Distinct signed effects');
+ put('coeff','Reversal factors in pr, ps, qr, qs order are '+[0,1,2,3].map(i=>code>>i&1?'−1':'+1').join(', ')+'. '+(code===0||code===15?'One ordinary effect.':'No scalar sign compares the orders.'));
+ s='';[7,39,103,71,7].forEach((v,i)=>{let a=32+i*88;if(i<4)s+=seg(a,51,a+88,51,green,2)+text(a+44,23,i%2?64:32,green);s+=dot(a,51,23,ink)+text(a,57,v,'white')});
+ put('cycle',svg(420,86,s,'Selected square by alternating 32 and 64'));
+ let z=D.join.refinements.find(a=>a.mask===num('mask'));
+ put('repair',!z?'The star fails the common square test. A separate volume chart can use 16, 32, 111, 147.':'Change six named squares. A separate volume-204 chart reuses '+z.reuse+' with '+z.additional.join(', ')+'.');
+}
+function phase(reset=false){
+ let v=D.volume[num('r')];if(reset)put('which',v.windows.map((w,i)=>'<option value="'+i+'">'+w.extra.join(' · ')+'</option>').join(''));
+ let w=v.windows[num('which')],i=num('start');put('idx',i);
+ let F=v.choice.map((_,k)=>Math.max(...w.indices.map(J=>Math.min(...J.map(j=>(j-k+512)%512)))));
+ let x=k=>56+918*k/511,y=t=>275-235*t/511,s='';
+ for(let j of [0,128,256,384,511])s+=seg(56,y(j),974,y(j))+text(47,y(j)+5,j,grey,'end')+text(x(j),296,j,grey);
+ s+=text(56,20,'Offset to last grade',ink,'start')+text(970,20,'Fixed chart',ink,'end')+text(810,20,'Best available chart',green,'end');
+ for(let [a,col]of [[F,ink],[v.choice,green]])s+=path(a.map((t,k)=>[x(k),y(t)]),col,2.5);
+ s+=seg(x(i),34,x(i),275,rust,2)+dot(x(i),y(F[i]),6,rust)+text(510,321,'Start index');
+ put('timeline',svg(1010,330,s,'Latest required cyclic offset for each of 512 possible start positions'));
+ put('times',stats([['Fixed here',F[i]],['Best here',v.choice[i]],['Worst fixed',w.worst]]));
+ put('why','Held '+w.held.join(', ')+'. At this start the individual offsets are '+w.indices.map(J=>Math.min(...J.map(j=>(j-i+512)%512))).join(', ')+'. The best fixed worst case is '+Math.min(...v.windows.map(a=>a.worst))+'. With chart choice after the start it is '+Math.max(...v.choice)+'.');
+}
+for(let id of ['m','c'])$(id).oninput=game;
+for(let id of ['n','clock','tap','rank'])$(id).oninput=price;
+$('mask').oninput=chart;$('matrix').onclick=e=>{if(e.target.dataset.bit!=null){let j=+e.target.dataset.bit;code^=1<<j;chart();$('matrix').children[j].focus()}};
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{code=+b.dataset.code;chart()});
+$('r').oninput=()=>phase(true);$('which').oninput=$('start').oninput=()=>phase();
+game();price();chart();phase(true);
+function six(){
+ const A=D.six,k=num('reads'),r=A.fixed[k],g=num('grade'),names=['H','36','67','96','99','100'];
+ let s='',ord=[...r.grades,...A.W.filter(t=>!r.grades.includes(t))];
+ put('nr',k);put('sixbill',stats([['Largest fibre',r.d],['Effect',r.effect],['Order',r.order]]));
+ let y=i=>108+i*42,x=j=>72+32*j;
+ s+=text(12,21,'Square-positive answers',ink,'start',18)+text(536,21,'Paid columns in teal',green,'end',15);
+ names.forEach((n,i)=>s+=text(46,y(i)+5,n,ink,'end'));
+ ord.forEach((v,j)=>{
+ s+=text(x(j),69,v,j<k?green:grey,'middle',13)+seg(x(j),86,x(j),340,v===g?'#ffe5c9':j<k?'#d4ede8':'#f2f6f7',30);
+ A.rows.forEach((R,i)=>{s+=dot(x(j),y(i),R[A.W.indexOf(v)]?2:9,R[A.W.indexOf(v)]?'#bdcdcf':j<k?green:ink)})
+ });
+ put('table',svg(560,365,s,'Six refinement rows and fifteen pair tests'));
+ let P=names.map((t,i)=>[200+106*Math.cos(Math.PI*i/3),136+99*Math.sin(Math.PI*i/3)]),selected;
+ s='';for(let [v,a,b] of A.tests)if(!r.grades.includes(v))s+=seg(...P[a],...P[b],line,2);
+ for(let [v,a,b]of A.tests){if(r.grades.includes(v))s+=seg(...P[a],...P[b],green,5);if(g===v)selected=[a,b]}
+ s+=seg(...P[selected[0]],...P[selected[1]],rust,3);
+ P.forEach(([a,b],i)=>s+=dot(a,b,21,selected.includes(i)?rust:ink)+text(a,b+5,names[i],'white'));
+ put('pairs',svg(400,270,s,'All six laws, paid pairs in teal and highlighted probe in orange'));
+ put('detail','Grade '+g+' accepts '+selected.map(i=>names[i]).join(' and ')+'. Paid grades are '+(r.grades.join(', ')||'absent')+'. An adaptive block at this depth leaves largest fibre '+A.adaptive[k]+'.');
+}
+put('grade',D.six.W.map(t=>'<option>'+t+'</option>').join(''));$('reads').oninput=$('grade').oninput=six;six();
+</script></body></html>
