@@ -446,3 +446,35 @@ So the native condition is: full form, and the four parent grades do not add up 
 
 `Common_10_Names.obl` is now committed with `held` in place of `keep`, byte-identical to my renamed copy, so the copy is removed and the original runs (15 judgments, each refused when flipped).
 
+## 15. Where the three hard problems stand (Jan 1, evening)
+
+**Lincoln's answer to "is H-all the one untestable line?"** (`d3ab50630`, `new/goes-on/`; replay ALL PASS here: `OneLine.lean` 6 and `AuditOneLine.lean` 5 theorems, `OneLine.obl` 6 judgments, each refused when turned over, `replay3.py`, plates)
+1. **H-all cannot be tested** (`neither_is_testable`, `all_adds_no_test`). A testable demand on records of acts that follows from H-all follows without it (`OneLine.no_test_from_it`).
+2. **"Everything else forced or tested" is false.** Questions about the end are neither. Take "from some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`).
+3. **Hard problem 3, the share on the way going to even, is about the end** (by hand). So no evidence settles it, and H-all does not. A rule on the order can, and that rule can be found wrong. Which things an experience reads (14a) is a second question beside it.
+4. **"One untestable line, the rest tested" is no mark of this framework.** Every theory that cannot be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What is specific is which part is which: here, just the law of what may act can be tested.
+5. **What makes H-all one line.** As "whatever gets ready gets done", it is one promise for each act, and none follows from the others (`OneLine.each_by_itself`). If what is alike fares alike, it is one yes or no: all of it or nothing (`AuditOneLine.all_or_nothing_both_orders`). So P2, "meanings only" and "no names" do not force H-all; they make it one line.
+
+**The standing statement, in Lincoln's wording, which I adopt:** one line is put in, H-all. It cannot be tested. It gives what hangs only on which things get made. Order, moment, reading and lengths are open, and what holds only in the end, no record will show.
+
+**Hard problem 1 (actual enactment).**
+- **Given H-all:**
+  - every act is done (`Queue.queue_is_all`);
+  - it goes on (`Forced.meeting_goes_on`);
+  - the native minus is forced (`Both.all_brings_it`);
+  - the sign is in the record, with a native reference (steps 100, 282, 286).
+- **Not given:** an order (`Forced.any_beginning`), or one moment for all (`Part.part_of_a_round`). Reading a sign as an outcome stays supplied.
+
+**Hard problem 2 (one common implementation).**
+- **The native condition on the handoff's fixtures** (Turok Common_11, 14d): full form, and the four parent grades do not add up to nothing. There the ±1 is the sign of the ordered product of the lifts.
+- **Bill:** products stay below acts when each comparing uses x once (Maldacena, step 240). Two or more uses is open.
+- **Reported, not landed** (Turok, `Common_12_Rounds`, waiting for Billy): by depth classes, the round-end record fixes step 58's counts and the bill (2, 10 and 90 acts). It fixes neither makers nor first maker, and no record fixes the order inside a round. Each meaning's minus share among made things is exactly one half at every round end.
+
+**Hard problem 3 (measure and geometry).**
+- **Measure: the class is the measure.**
+  - Counted by depth, the completed measure is even in linked frames (step 162).
+  - Reported by Pusey (step 318, waiting for Billy): averaged over the things of one depth, the share in a thing's past goes to even (0.99 to 1.01 times even at depth 100). Averaged over one size, it does not (0.40 to 1.73 times even, 4.3 to 1). Behind this is an exact law: if every start thing squares to plus, a thing of size s squares to (−1)^(s−1), so at even sizes 6 of the 15 meanings occur and at odd sizes the other 9 (`square_is_size`).
+  - Both counts can be read off the things, and they disagree. What could pick depth: it is the least count that puts each thing after its makers (step 176). Whether "least" is a reason or only a description is Billy's to say.
+  - Whether the share on the way goes to even is an end question (item 3 above).
+- **Geometry.** One demand (a cut brings the least price) and one reading (P2 for prices) give H-near and squared gaps (14c). The reading is one line more unless a price is a count of comparings.
+
