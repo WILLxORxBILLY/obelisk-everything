@@ -600,7 +600,7 @@
   },
   {
    "label": "claude/obl-language-walkthrough",
-   "lane": "obl-language (needs the two lines to differ, R28-28; at midday stated for independent grades, R33-12)",
+   "lane": "obl-language (morning condition: lines differ, R28-28; at midday: lines of different grade, stated for independent grades, R33-12, R33-13)",
    "head": "444d25776",
    "record": "R28-27",
    "quote": "So the two orders can differ by exactly a sign only when the sides share exactly one port.",
@@ -654,7 +654,7 @@
    }
   },
   {
-   "label": "Review attached file",
+   "label": "Review attached file (dae901c9)",
    "lane": "correspondences (14, 15)",
    "head": "40883ea02",
    "record": "R35-09",
@@ -669,7 +669,7 @@
    "lane": "frontier-symmetry (Paper 14)",
    "head": "9aeae5a43",
    "record": "R35-30",
-   "quote": "Sharing classical answers of many lower-arity tests does not help.",
+   "quote": "Consequently **arity $t$ is necessary and sufficient** in this closed-test model. Sharing classical answers of many lower-arity tests does not help.",
    "roles": {
     "O3": "P"
    }
@@ -681,12 +681,12 @@
    "record": "R32-25",
    "quote": "Without a set of held things that adds up to nothing, the sign the order leaves is only a name.",
    "roles": {
-    "O3": "S"
+    "O3": "D"
    }
   },
   {
    "label": "claude/obl-language-walkthrough",
-   "lane": "obl-language",
+   "lane": "obl-language (reworded again in the afternoon, R39-29)",
    "head": "8c15be32d",
    "record": "R33-12",
    "quote": "for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port",
@@ -702,16 +702,110 @@
    "quote": "No read of the final bank, however complete, tells them apart.",
    "roles": {
     "O1": "C",
-    "O3": "S"
+    "O2": "C",
+    "O3": "P"
    }
   },
   {
    "label": "claude/obelisk-algorithm-walkthrough",
-   "lane": "the shared proof ledger (E8, F5, F7, E11)",
+   "lane": "the shared proof ledger (E8 in Report 19's coding model; F5, F7, E11)",
    "head": "5916a44ce",
    "record": "R33-07",
    "quote": "**The bill reconciles exactly from its own stated prices.**",
+   "roles": {
+    "O3": "P"
+   }
+  }
+ ],
+ "afternoon_replies": [
+  {
+   "label": "claude/obelisk-framework-walkthrough (with Ellis)",
+   "lane": "framework (section 14 withdrawn; steps 310, 314)",
+   "head": "9845b11b6",
+   "record": "R36-08",
+   "quote": "H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7.",
+   "roles": {
+    "O1": "S",
+    "O4": "S"
+   }
+  },
+  {
+   "label": "claude/lincoln-primitive-closure-20270101",
+   "lane": "Lincoln (round 48 corrected)",
+   "head": "d3ab50630",
+   "record": "R36-13",
+   "quote": "Then the sign is in the record, and nothing has to be added for it (step 100). What is supplied is that something *reads* it.",
+   "roles": {
+    "O3": "S"
+   }
+  },
+  {
+   "label": "entropy (NEXT-STRUCTURAL-REDUCTIONS)",
+   "lane": "entropy (its Report 43)",
+   "head": "032fcf1f3",
+   "record": "R37-29",
+   "quote": "In particular no such joint record crosses.",
+   "roles": {
+    "O4": "P"
+   }
+  },
+  {
+   "label": "go ahead and boot up (NEXT-STRUCTURAL-REDUCTIONS)",
+   "lane": "shared-boundary (Blueprint 26)",
+   "head": "ba9faeeb1",
+   "record": "R37-05",
+   "quote": "**Theorem.** With binary quotas, one transparent prescribed cut makes fragment productivity NP-complete already on a matching.",
    "roles": {}
+  },
+  {
+   "label": "Check What to Pursue Next (NEXT-STRUCTURAL-REDUCTIONS)",
+   "lane": "integrative (Integration 25)",
+   "head": "de92624e6",
+   "record": "R38-22",
+   "quote": "Identical semantic outputs survive every further legal substitution. The actual past still requires its own address.",
+   "roles": {
+    "O1": "P"
+   }
+  },
+  {
+   "label": "obl research (ALGORITHM-FIRST-NEXT-WAVE, reader R38's reading)",
+   "lane": "fork-beal-saturation (Report 21)",
+   "head": "74b110733",
+   "record": "R38-07",
+   "quote": "The minimum is **four more bits and one paid product**, simultaneously. Even with unlimited width, XOR alone fails.",
+   "roles": {
+    "O3": "P"
+   }
+  },
+  {
+   "label": "Review Symmetry and Entropy Papers (NEXT-STRUCTURAL-REDUCTIONS)",
+   "lane": "frontier-symmetry (Paper 15)",
+   "head": "969980674",
+   "record": "R39-34",
+   "quote": "Conversely if the signed recipient survives and the matched closed product is readable, its sign distinguishes those two histories exactly.",
+   "roles": {
+    "O3": "P"
+   }
+  },
+  {
+   "label": "claude/obelisk-algorithm-walkthrough",
+   "lane": "the shared proof ledger (J10, section L)",
+   "head": "098ecbef2",
+   "record": "R39-25",
+   "quote": "**Compiler error and game loss, with paid resources.**",
+   "roles": {
+    "O3": "P"
+   }
+  },
+  {
+   "label": "claude/obl-language-walkthrough",
+   "lane": "obl-language (third wording)",
+   "head": "bbc6d86a1",
+   "record": "R39-29",
+   "quote": "for contacts with independent grades, some choice of parents makes the two orders differ by −1 exactly when the contacts share exactly one port.",
+   "roles": {
+    "O3": "D"
+   }
   }
  ],
  "nodes": [
@@ -1070,7 +1164,7 @@
    "id": "D-oddring",
    "obligation": "O3",
    "status": "derived",
-   "label": "Jan 1: in a supplied signed lift, same hits can give opposite signs exactly on an odd ring, for a suitable start (from a fixed start: readings not all zero, of even weight)",
+   "label": "Jan 1: in a supplied signed lift, same hits can give opposite signs exactly on an odd ring, for a suitable start (from a fixed start on a chordless odd ring with no other actors: readings not all zero, of even weight)",
    "sources": "dawn (R26-99; R24-33); midday (R35-31)",
    "evidence": "Lean (reported) and written",
    "checked_here": ""
@@ -1232,7 +1326,7 @@
    "id": "MD-memory",
    "obligation": "O4",
    "status": "price",
-   "label": "Midday Jan 1: an even share at every moment costs memory without a bound, or chance (order rules of steps 302 to 306)",
+   "label": "Midday Jan 1: in the framework lane's growing register, a supplied order rule keeps every share near even at every moment, against any order inside its levels, only if it reads the makers' pasts without a bound, or uses chance (steps 302 to 306)",
    "sources": "midday (R32-08, R32-05)",
    "evidence": "Lean for part, paper for part, a script for one condition (reported)",
    "checked_here": ""
@@ -1241,7 +1335,7 @@
    "id": "MD-waiting",
    "obligation": "O4",
    "status": "countermodel",
-   "label": "Midday Jan 1: no choice of waiting times makes every reusable cell fair (records of fixed size)",
+   "label": "Midday Jan 1: on the supplied 512-phase tape, for a self-updating record that decodes the display, no waiting times make every reusable cell fair",
    "sources": "midday (R34-16)",
    "evidence": "Lean for the general step (reported)",
    "checked_here": ""
@@ -1250,16 +1344,16 @@
    "id": "MD-choice",
    "obligation": "O1",
    "status": "countermodel",
-   "label": "Midday Jan 1: progress and a unique choice are separate supplies; no symmetric root choice exists",
-   "sources": "midday (R34-09, R34-23)",
-   "evidence": "written; native runs (reported)",
+   "label": "Midday Jan 1: progress and a unique choice are separate supplies; on the abstract language with row order forgotten no equivariant single root choice exists",
+   "sources": "midday (R34-08, R34-09, R34-23)",
+   "evidence": "written; Lean for the choice lemmas; native runs (reported)",
    "checked_here": ""
   },
   {
    "id": "MD-transcript",
    "obligation": "O2",
    "status": "countermodel",
-   "label": "Midday Jan 1: when each request returns the same value, every finite adaptive client has the same transcript",
+   "label": "Midday Jan 1: when each request returns the same value and the same visible next state, every finite adaptive client has the same transcript",
    "sources": "midday (R35-09)",
    "evidence": "Lean, no axioms (reported)",
    "checked_here": ""
@@ -1268,18 +1362,63 @@
    "id": "MD-arity",
    "obligation": "O3",
    "status": "price",
-   "label": "Midday Jan 1: a sign spread over t parts needs one joint read across all t",
+   "label": "Midday Jan 1: in one extremal family (signed operation installed) a sign spread over t blocks needs a joint read of all t",
    "sources": "midday (R35-30)",
    "evidence": "written (reported)",
    "checked_here": ""
   },
   {
    "id": "MD-parity",
+   "obligation": "O2",
+   "status": "supplied",
+   "label": "Midday Jan 1: on a prepared chart, holds on the marker and the actor make one bit record the parity of uses; exactly one use needs a supplied never-decrease rule",
+   "sources": "midday (R35-20, R35-21, M-106)",
+   "evidence": "written proof, scripts; Lean for the elementary steps (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "AF-hall",
    "obligation": "O1",
    "status": "supplied",
-   "label": "Midday Jan 1: one held marker records the parity of uses; exactly one use needs a supplied never-decrease rule",
-   "sources": "midday (R35-20, M-106)",
-   "evidence": "Lean (reported)",
+   "label": "Afternoon Jan 1: the framework lane withdrew its claim that core decisions force progress; H-all (each two sooner or later compared) is supplied",
+   "sources": "afternoon (R36-04, R36-05, R36-08)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "AF-signrec",
+   "obligation": "O3",
+   "status": "supplied",
+   "label": "Afternoon Jan 1: the sign is in the record; only its reading is supplied (round 48 corrected)",
+   "sources": "afternoon (R36-13)",
+   "evidence": "written",
+   "checked_here": ""
+  },
+  {
+   "id": "AF-keptrec",
+   "obligation": "all",
+   "status": "countermodel",
+   "label": "Afternoon Jan 1: on the 512-phase packet a truthful kept record of each edit blocks the measure crossing (one model)",
+   "sources": "afternoon (R37-29)",
+   "evidence": "written; exhaustive search (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "AF-address",
+   "obligation": "O1",
+   "status": "price",
+   "label": "Afternoon Jan 1: the actual past needs its own address: 820, 292 or 28 label values with 0, 1 or 20 replays of a supplied block",
+   "sources": "afternoon (R38-22)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "AF-kept15",
+   "obligation": "O3",
+   "status": "price",
+   "label": "Afternoon Jan 1: Paper 15's sign read needs the signed recipient kept",
+   "sources": "afternoon (R39-34, R39-07)",
+   "evidence": "written (reported)",
    "checked_here": ""
   }
  ],
@@ -1578,6 +1717,31 @@
    "source": "MD-parity",
    "target": "O1-happen",
    "kind": "refines"
+  },
+  {
+   "source": "AF-hall",
+   "target": "O1-happen",
+   "kind": "agrees"
+  },
+  {
+   "source": "AF-signrec",
+   "target": "P1-read",
+   "kind": "refines"
+  },
+  {
+   "source": "AF-keptrec",
+   "target": "Q-join",
+   "kind": "agrees"
+  },
+  {
+   "source": "AF-address",
+   "target": "O1-happen",
+   "kind": "refines"
+  },
+  {
+   "source": "AF-kept15",
+   "target": "P1-read",
+   "kind": "agrees"
   }
  ]
 }

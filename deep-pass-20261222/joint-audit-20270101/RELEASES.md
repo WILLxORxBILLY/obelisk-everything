@@ -208,21 +208,37 @@ Read by readers R27 to R31; one key record per lane that bears on the four oblig
 | Check What to Pursue Next (and dae901c9) | integrative (Integration 23, 24; joint prices on separate minima) | `71685c98a` | "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima." (R30-32) | O1 countermodel; O2 countermodel |
 | claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 290 to 298; Lincoln round 48, narrowed at midday: R32-13) | `d4a6a8109` | "No minus is there just when all acts keep to one line of who is named first:" (R31-06) | O3 derived under its supplied premises |
 | claude/obelisk-algorithm-walkthrough | the shared proof ledger (section K; this is row K5, the rank-eight square; PairFold: M-102) | `0915b4252` | "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure." (R31-30) | O3 countermodel |
-| claude/obl-language-walkthrough | obl-language (needs the two lines to differ, R28-28; at midday stated for independent grades, R33-12) | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |
+| claude/obl-language-walkthrough | obl-language (morning condition: lines differ, R28-28; at midday: lines of different grade, stated for independent grades, R33-12, R33-13) | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |
 | (coordinating lane) | joint-acquisition (11 notes) | `a1bac9a87` | "Three such children are sufficient by majority and necessary even granting all current terminal closed products, within the original nine-role grade bank plus k genuine retained ordered-product births." (R30-37) | O3 price |
 
 # Later replies (Jan 1, midday round)
 
-Read by readers R32 to R35; one key record per lane, quoted exactly (the joint lane's midday notes and finster-ten-words bear on none of the four obligations). The lanes read each other; the entropy lane and Correspondences 14 now pin this deep pass or this audit.
+Read by readers R32 to R35; one key record per lane, quoted exactly (the joint lane's midday notes price compilation inside declared grammars, one of them hidden sign bits with the sign supplied; finster-ten-words minimizes a supplied action at supplied prices, O4 supplied). The lanes read each other; the entropy lane and Correspondences 14 now pin this deep pass or this audit.
 
 | Handoff section | Lane | Head | Key result | Obligations |
 |---|---|---|---|---|
 | claude/obelisk-framework-walkthrough (with Lincoln) | framework (steps 302, 306) | `5f94335fb` | "An even share at every moment costs memory without a bound, or chance." (R32-08) | O4 price |
 | entropy (ALGORITHM-FIRST-NEXT-WAVE) | entropy (Reports 42b, 42c) | `347f9d2ee` | "No choice of waiting times makes every reusable cell fair." (R34-16) | O1 open; O4 countermodel |
 | go ahead and boot up (ALGORITHM-FIRST-NEXT-WAVE) | shared-boundary (Blueprint 25) | `89b0c458b` | "On the abstract language with row order forgotten, no equivariant singleton root choice exists." (R34-09) | O1 countermodel; O2 price; O3 price |
-| Review attached file | correspondences (14, 15) | `40883ea02` | "**every finite adaptive client has the same transcript on every realization**" (R35-09) | O1 supplied; O2 countermodel |
-| Review Symmetry and Entropy Papers | frontier-symmetry (Paper 14) | `9aeae5a43` | "Sharing classical answers of many lower-arity tests does not help." (R35-30) | O3 price |
-| claude/turok-files | turok (Common_10_Names) | `2be3a6f34` | "Without a set of held things that adds up to nothing, the sign the order leaves is only a name." (R32-25) | O3 supplied |
-| claude/obl-language-walkthrough | obl-language | `8c15be32d` | "for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port" (R33-12) | O3 derived under its supplied premises |
-| NEXT-BOUND-RELEASE (Jan 1, 00:44 UTC) | charming-lamport (Beal pick-up) | `2195c8425` | "No read of the final bank, however complete, tells them apart." (R33-19) | O1 countermodel; O3 supplied |
-| claude/obelisk-algorithm-walkthrough | the shared proof ledger (E8, F5, F7, E11) | `5916a44ce` | "**The bill reconciles exactly from its own stated prices.**" (R33-07) | none of the four |
+| Review attached file (dae901c9) | correspondences (14, 15) | `40883ea02` | "**every finite adaptive client has the same transcript on every realization**" (R35-09) | O1 supplied; O2 countermodel |
+| Review Symmetry and Entropy Papers | frontier-symmetry (Paper 14) | `9aeae5a43` | "Consequently **arity $t$ is necessary and sufficient** in this closed-test model. Sharing classical answers of many lower-arity tests does not help." (R35-30) | O3 price |
+| claude/turok-files | turok (Common_10_Names) | `2be3a6f34` | "Without a set of held things that adds up to nothing, the sign the order leaves is only a name." (R32-25) | O3 derived under its supplied premises |
+| claude/obl-language-walkthrough | obl-language (reworded again in the afternoon, R39-29) | `8c15be32d` | "for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port" (R33-12) | O3 derived under its supplied premises |
+| NEXT-BOUND-RELEASE (Jan 1, 00:44 UTC) | charming-lamport (Beal pick-up) | `2195c8425` | "No read of the final bank, however complete, tells them apart." (R33-19) | O1 countermodel; O2 countermodel; O3 price |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (E8 in Report 19's coding model; F5, F7, E11) | `5916a44ce` | "**The bill reconciles exactly from its own stated prices.**" (R33-07) | O3 price |
+
+# Later replies (Jan 1, afternoon round)
+
+Read by readers R36 to R39; one key record per lane, quoted exactly (the joint lane's afternoon notes and the Beal pick-up's atlas bear on none of the four obligations). Four lanes answer a fourth coordinating note of the day (NEXT-STRUCTURAL-REDUCTIONS, 18:09 UTC); the lanes read each other.
+
+| Handoff section | Lane | Head | Key result | Obligations |
+|---|---|---|---|---|
+| claude/obelisk-framework-walkthrough (with Ellis) | framework (section 14 withdrawn; steps 310, 314) | `9845b11b6` | "H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7." (R36-08) | O1 supplied; O4 supplied |
+| claude/lincoln-primitive-closure-20270101 | Lincoln (round 48 corrected) | `d3ab50630` | "Then the sign is in the record, and nothing has to be added for it (step 100). What is supplied is that something *reads* it." (R36-13) | O3 supplied |
+| entropy (NEXT-STRUCTURAL-REDUCTIONS) | entropy (its Report 43) | `032fcf1f3` | "In particular no such joint record crosses." (R37-29) | O4 price |
+| go ahead and boot up (NEXT-STRUCTURAL-REDUCTIONS) | shared-boundary (Blueprint 26) | `ba9faeeb1` | "**Theorem.** With binary quotas, one transparent prescribed cut makes fragment productivity NP-complete already on a matching." (R37-05) | none of the four |
+| Check What to Pursue Next (NEXT-STRUCTURAL-REDUCTIONS) | integrative (Integration 25) | `de92624e6` | "Identical semantic outputs survive every further legal substitution. The actual past still requires its own address." (R38-22) | O1 price |
+| obl research (ALGORITHM-FIRST-NEXT-WAVE, reader R38's reading) | fork-beal-saturation (Report 21) | `74b110733` | "The minimum is **four more bits and one paid product**, simultaneously. Even with unlimited width, XOR alone fails." (R38-07) | O3 price |
+| Review Symmetry and Entropy Papers (NEXT-STRUCTURAL-REDUCTIONS) | frontier-symmetry (Paper 15) | `969980674` | "Conversely if the signed recipient survives and the matched closed product is readable, its sign distinguishes those two histories exactly." (R39-34) | O3 price |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (J10, section L) | `098ecbef2` | "**Compiler error and game loss, with paid resources.**" (R39-25) | O3 price |
+| claude/obl-language-walkthrough | obl-language (third wording) | `bbc6d86a1` | "for contacts with independent grades, some choice of parents makes the two orders differ by −1 exactly when the contacts share exactly one port." (R39-29) | O3 derived under its supplied premises |

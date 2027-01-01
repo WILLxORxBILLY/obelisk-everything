@@ -11,7 +11,7 @@ for l in open(os.path.join(dp, 'tools', 'joint_audit_sources_check.log'), encodi
 read_heads = {}
 for l in open(os.path.join(dp, 'backfill-20261231', 'PINNED-COMMITS.tsv'), encoding='utf8'):
     p = l.rstrip('\n').split('\t')
-    if len(p) >= 2 and p[0].split(':')[0] in ('dawn', 'morning', 'midday'):
+    if len(p) >= 2 and p[0].split(':')[0] in ('dawn', 'morning', 'midday', 'afternoon'):
         rnd, br = p[0].split(':', 1); read_heads.setdefault(br, {})[rnd] = p[1][:9]
 BUNDLE = ['AUDIT.md', 'RELEASES.md', 'REPLAY.md', 'releases.tsv', 'dag.json', 'dag.svg', 'obligations.svg', 'discriminator.svg', 'index.html', 'build_dag.py', 'finalize.py',
           '../tools/coherent_contact_check.py', '../tools/coherent_contact_check.log', '../tools/joint_lean_replay.py', '../tools/joint_lean_replay.log',
@@ -27,7 +27,7 @@ entry = {
  'codex_releases_audited': {r['label']: r['commit'] for r in data['releases'] if r['id'].startswith('R')},
  'peer_heads_scanned_for_citations': heads,
  'peer_heads_read': read_heads,
- 'shared_proof_ledger': {'branch': 'claude/obelisk-algorithm-walkthrough', 'commit': 'aa0f78587', 'file': 'algorithm-20261223/joint-closure/LEDGER.md', 'later_heads': {'0915b4252': 'section K added (the native battery on three fixtures); E6 derived', '5916a44ce': 'E8 derived; F5 reconciles from its own stated prices; F7 and E11 new open items; the rows mapped below unchanged'}, 'note': 'absent at a0887be1d (00:04 UTC), published at aa0f78587 (00:46 UTC); this entry maps onto its IDs and adds rows for O1, O2 and O4'},
+ 'shared_proof_ledger': {'branch': 'claude/obelisk-algorithm-walkthrough', 'commit': 'aa0f78587', 'file': 'algorithm-20261223/joint-closure/LEDGER.md', 'later_heads': {'0915b4252': 'section K added (the native battery on three fixtures); E6 derived', '5916a44ce': 'E8 derived; F5 reconciles from its own stated prices; F7 and E11 new open items; the rows mapped below unchanged', '098ecbef2': 'J10 and section L added (the handoff battery checklist); no row changed'}, 'note': 'absent at a0887be1d (00:04 UTC), published at aa0f78587 (00:46 UTC); this entry maps onto its IDs and adds rows for O1, O2 and O4'},
  'ledger_cross_reference': {'P1-cover': ['B1', 'B3'], 'P2-kernel': ['C1'], 'P2-graded': ['C2'], 'H-disc': ['D1'], 'S-amb': ['D2'], 'P1-read': ['J9', 'A7'], 'R2-repl': ['J8'], 'R4-subst': ['J8'], 'R11-id': ['J8'], 'Q': ['H']},
  'verdict': 'Under the existing primitives none of the four obligations (progress, source identity and attachment, signed reference and control, time and measure) is forced; each has a published countermodel (rechecked here for O1 in Lean and O3 with own exact code; those for O2 and O4 are written proofs with native runs reported by their releases). Open, partly answered on Jan 1: whether minimal supplies for the four compose.',
  'claims': [{'id': n['id'], 'obligation': n['obligation'], 'statement': n['label'], 'status': n['status'], 'sources': n['sources'], 'evidence': n['evidence'],
