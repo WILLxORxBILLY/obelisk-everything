@@ -2,19 +2,23 @@
 import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
-src=Path('ReturnContrast.obl').read_text()
+flag='--flag'in sys.argv
+src=Path('Flag.obl'if flag else 'ReturnContrast.obl').read_text()
+receipt=Path('flag.json'if flag else 'contrast.json')
+expected=61 if flag else 68
 h=lambda x:hashlib.sha256(x).hexdigest()
 neg=re.sub('^(prove|refute) ',lambda m:'refute 'if m[1]=='prove'else 'prove ',src,flags=re.M)
 bad=src.replace('read h1 = other(answer,d1)','read h1 = other(answer,c1)')
+if flag:bad=src.replace('read a0 = other(n0,e0)','read a0 = other(n0,J)')
 cases=[src,neg,bad]
 def verify(text,r):
     d=r['payload'];assert d['input']['source_sha256']==h(text.encode())
     assert r['sha256']==h(json.dumps(d,sort_keys=True,separators=(',',':')).encode())
     js=d['result']['judgments']
-    assert len(js)==68
+    assert len(js)==expected
     misses=[j['index']for j in js if not j['satisfied']]
-    if text==bad:assert len(misses) in range(1,8) and 23 in misses
-    else:assert misses==([]if text==src else list(range(68)))
+    if text==bad:assert misses==([0] if flag else [23,26,27,28])
+    else:assert misses==([]if text==src else list(range(expected)))
     return js,misses
 if '--full' in sys.argv or '--build'in sys.argv:
     with tempfile.TemporaryDirectory()as t:
@@ -29,8 +33,8 @@ if '--full' in sys.argv or '--build'in sys.argv:
             assert a.stdout==b.stdout and a.returncode==b.returncode==2*(text!=src)
             actual.append(json.loads(a.stdout));js,misses=verify(text,actual[-1])
             assert [r[:3]for r in Prog(text).run()]==[(j['head'],j['mode'],j['satisfied'])for j in js]
-        if '--build'in sys.argv:Path('contrast.json').write_text(json.dumps(actual,separators=(',',':'))+'\n')
-        assert json.load(open('contrast.json'))==actual
-for text,r in zip(cases,json.load(open('contrast.json')),strict=True):
+        if '--build'in sys.argv:receipt.write_text(json.dumps(actual,separators=(',',':'))+'\n')
+        assert json.load(open(receipt))==actual
+for text,r in zip(cases,json.load(open(receipt)),strict=True):
     js,misses=verify(text,r)
-    print(h(text.encode()),len(js),'failed',misses if len(misses)<68 else 'all')
+    print(h(text.encode()),len(js),'failed',misses if len(misses)<expected else 'all')
