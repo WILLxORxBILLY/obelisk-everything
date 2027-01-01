@@ -1,3 +1,9 @@
+# Report 43 · Who performed the second turn?
+
+[Report](../REPORT-43.md) · [Source feb359a7](https://github.com/WILLxORxBILLY/obelisk-everything/commit/feb359a747733a7ae29d3606f2c202ec207ea316) · [Interactive atlas](../continuity/index.html) · [Plates](../continuity/evidence/plates.pdf) · [Proof ledger](../continuity/ATLAS.md) · [Replay ZIP](obelisk-continuity-feb359a7.zip) · [Offline run](offline-feb359a7.log) · [Receipt](Receipt-feb359a7.md)
+
+Use Bash to run REPLAY.sh inside the extracted directory. With an empty Cargo cache and offline Cargo, the complete regenerated continuity directory agreed byte for byte with the archive. All 34 Lean declarations, 239 native case runs, 294 judgments and their reversals, three rejection controls and four peer replays passed. The archive reports the exact scope of the conditional resident test.
+
 # Report 42 · Common realization
 
 [Source 08892ff3](https://github.com/WILLxORxBILLY/obelisk-everything/commit/08892ff36813f7f0ce25b835a70e8ba801812c31) · [Replay ZIP](obelisk-common-08892ff3.zip) · [Clean offline run](offline-08892ff3.log) · [Report](../REPORT-42.md) · [Explorer](../common/index.html) · [Plates](../common/evidence/plates.pdf) · [Proof map](../common/ATLAS.md)
