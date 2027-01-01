@@ -20,6 +20,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice.py`, `b16_scan.py`, `b16_general_sym.py`, `b16_p7_lattice_part1.json`, `b16_p11_lattice.json`: the exhaustive lattice method and its scans (section 16b).
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
+- `joint-excursion-20270101/` and `lean/ExcursionSigns.lean`: second joint wave, the reversible excursion keeps no record of itself (section 44).
 - `joint-closure-20270101/` (theorem, `replay.py`, `replay.json`, `view.html`, `PLATE.svg`, `LEDGER-ENTRY.json`) and `lean/ReplacementRetrieval.lean`: joint primitive closure, replacement is not retrieval (section 43).
 - `b16_hunt_sym.py` (symmetric mode), `b16_hunt_queue2.sh`, `b16_hunt_rerun.py` (and `b16_hunt_sym_m<m>_*.out`): the hunt resumed (section 42).
 - `b16_hunt_pipeline.py`, `b16_hunt_fixedA.py`, `b16_hunt.py`, `b16_hunt_queue.sh` (and `b16_hunt_m<m>_K<K>.out`, `b16_hunt_found_m<m>.json`), `lean/B16SevenHunt.lean`: explicit partners, 40 and 47 (section 42).

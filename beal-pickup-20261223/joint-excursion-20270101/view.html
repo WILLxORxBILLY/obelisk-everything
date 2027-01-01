@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The reversible excursion keeps no record of itself</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1000px;margin:22px auto;color:#1d2330;line-height:1.45}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;border-bottom:1px solid #dde2ea;padding-bottom:4px}
+.sub,.note{color:#5a6475;font-size:13.5px}select,button{font-size:14px;padding:4px 10px;margin:2px;border:1px solid #9aa4b5;border-radius:5px;background:#fff;cursor:pointer}
+button.on{background:#2d4a7a;color:#fff;border-color:#2d4a7a}table{border-collapse:collapse;font-size:13.5px}td,th{border:1px solid #d5dbe5;padding:4px 8px;text-align:center}
+th{background:#f3f5f9}.H{background:#f6d77a}.neg{color:#a3261c;font-weight:700}.pos{color:#13703a;font-weight:700}.big{font-size:18px;font-weight:700}
+</style></head><body>
+<h1>The reversible excursion keeps no record of itself</h1>
+<div class="sub">Lane claude/charming-lamport-jwhw0a, 1 January 2027. Actual comparison rows, banks E and U, axes 36 67 96 99 100 (SIMULTANEOUS-AXIS-INSTALLATION). The signed turn G<sub>j</sub> ← ε·i·G<sub>i</sub>·G<sub>j</sub> is a supplied convention.</div>
+<h2>1. Step through one excursion (the note's install and its exact reverse)</h2>
+<div>Bank <select id="bank"><option>E</option><option>U</option></select> seed h <select id="seed"><option>36</option><option>67</option><option selected>96</option><option>99</option><option>100</option></select>
+&nbsp; undo convention <button id="cA">A: uniform turn</button><button id="cB" class="on">B: inverse undo</button>
+&nbsp; <button id="flip">flip the last install sign</button></div>
+<div style="margin-top:8px"><button id="back">◀ step</button><button id="fwd">step ▶</button><span id="stepinfo" class="note"></span></div>
+<table style="margin-top:8px"><thead><tr><th>slot</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody id="bankrows"></tbody></table>
+<div id="status" style="margin-top:8px"></div>
+<h2>2. The whole family, exact counts</h2>
+<div id="family"></div>
+<div class="note">A record kept outside the bank of ⌈log2(N+1)⌉ bits is needed to say which excursion occurred (or none). Signs carry at most 4 bits under the best fixed convention, none under B.</div>
+<script>
+const ROWS=[22,41,73,134,97,146,148,104],H=[36,67,96,99,100],BANKS={E:[1,2,4,8,16,32,64,128],U:[14,13,11,7,16,32,64,128]},DATA={"E36": {"installs": 8, "N": 26, "bits": 5, "best": 7, "vol": {"+1": 8}}, "E67": {"installs": 6, "N": 14, "bits": 4, "best": 4, "vol": {"+1": 3, "-1": 3}}, "E96": {"installs": 40, "N": 600, "bits": 10, "best": 16, "vol": {"-1": 40}}, "E99": {"installs": 20, "N": 150, "bits": 8, "best": 16, "vol": {"+1": 10, "-1": 10}}, "E100": {"installs": 30, "N": 350, "bits": 9, "best": 16, "vol": {"-1": 30}}, "U36": {"installs": 20, "N": 158, "bits": 8, "best": 13, "vol": {"+1": 10, "-1": 10}}, "U67": {"installs": 30, "N": 342, "bits": 9, "best": 14, "vol": {"-1": 15, "+1": 15}}, "U96": {"installs": 12, "N": 54, "bits": 6, "best": 8, "vol": {"-1": 12}}, "U99": {"installs": 120, "N": 5400, "bits": 13, "best": 16, "vol": {"-1": 60, "+1": 60}}, "U100": {"installs": 80, "N": 2450, "bits": 12, "best": 16, "vol": {"-1": 40, "+1": 40}}};
+const par=x=>{let n=0;while(x){n^=1;x&=x-1}return n};
+function b(x,y){let z=0;for(let i=0;i<8;i++)if(x>>i&1)z^=ROWS[i];return par(z&y)}
+function beta(x,y){let s=0;for(let i=0;i<8;i++)if(x>>i&1)for(let j=0;j<i;j++)if((y>>j&1)&&(ROWS[i]>>j&1))s++;return s}
+const mul=(a,c)=>[(a[0]+c[0]+2*beta(a[1],c[1]))%4,a[1]^c[1]];
+function turn(G,i,j,neg){const p=mul([1,0],mul(G[i],G[j]));const H2=G.slice();H2[j]=[(p[0]+(neg?2:0))%4,p[1]];return H2}
+function greedy(start){const V=start.slice(),ops=[];const step=(i,j)=>{V[j]^=V[i];ops.push([i,j])};step(1,0);
+ while(H.some(h=>!V.includes(h))){let done=false;for(let j=0;j<8&&!done;j++){if(H.includes(V[j]))continue;for(let i=0;i<9;i++){if(H.includes(V[i])&&b(V[i],V[j])&&H.includes(V[i]^V[j])&&!V.includes(V[i]^V[j])){step(i,j);done=true;break}}}if(!done)break}return ops}
+let conv='B',flip=false,t=0;
+function state(){const start=BANKS[bank.value].concat([+seed.value]);const G0=start.map(x=>[beta(x,x)%2,x]);const inst=greedy(start);const word=inst.concat(inst.slice().reverse());
+ let G=G0;const snaps=[G0];word.forEach(([i,j],k)=>{const neg=k<5?(flip&&k===4):(conv==='B');G=turn(G,i,j,neg);snaps.push(G)});return {G0,word,snaps}}
+function vol(G){let P=[0,0];for(const h of H){const g=G.find(r=>r[1]===h);if(!g)return null;P=mul(P,g)}return P}
+function sgn(g,g0){return g[0]===g0[0]?'+':'−'}
+function render(){const {G0,word,snaps}=state();t=Math.max(0,Math.min(10,t));const G=snaps[t];
+ let r1='<tr><th>grade</th>'+G.map(g=>`<td class="${H.includes(g[1])?'H':''}">${g[1]}</td>`).join('')+'</tr>';
+ let r2='<tr><th>sign vs start</th>'+G.map((g,k)=>{const same=(g[1]===G0[k][1]);return `<td>${same?`<span class="${g[0]===G0[k][0]?'pos':'neg'}">${g[0]===G0[k][0]?'+':'−'}</span>`:'·'}</td>`}).join('')+'</tr>';
+ bankrows.innerHTML=r1+r2;
+ stepinfo.textContent=` turn ${t} of 10`+(t>0?`: actor ${word[t-1][0]} writes target ${word[t-1][1]}`:'')+(t===5?' (hold point)':'');
+ let s='';if(t===5){const v=vol(G);s=`<span class="big">five-axis volume: ${v&&v[1]===0?(v[0]===0?'+1':'−1'):'not scalar'}</span>`}
+ if(t===10){const gr=G.every((g,k)=>g[1]===G0[k][1]),sg=G.every((g,k)=>g[0]===G0[k][0]);s=`<span class="big">grades restored: ${gr?'yes':'no'}; signs restored: ${sg?'yes':'no'}</span>`}
+ status.innerHTML=s;
+ const d=DATA[bank.value+seed.value];family.innerHTML=`<table><tr><th>installs</th><th>excursions N</th><th>bits to retrieve which</th><th>most sign patterns, best convention</th><th>hold volume over installs</th></tr><tr><td>${d.installs}</td><td>${d.N}</td><td>${d.bits}</td><td>${d.best}</td><td>${Object.entries(d.vol).map(([k,n])=>k+': '+n).join(', ')}</td></tr></table>`;
+ cA.className=conv==='A'?'on':'';cB.className=conv==='B'?'on':'';document.getElementById('flip').className=flip?'on':''}
+fwd.onclick=()=>{t++;render()};back.onclick=()=>{t--;render()};cA.onclick=()=>{conv='A';render()};cB.onclick=()=>{conv='B';render()};
+document.getElementById('flip').onclick=()=>{flip=!flip;render()};bank.onchange=()=>{t=0;render()};seed.onchange=()=>{t=0;render()};render();
+</script></body></html>

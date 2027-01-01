@@ -3399,6 +3399,19 @@ replay, a Lean file (`lean/ReplacementRetrieval.lean`), an interactive view, a p
   flips it (exact countermodel to identifying a reference by its image);
 - no readout retrieves the actual history (ℓ − 1 extra bits for words of length ℓ ≤ 10).
 
+## 44. Second joint wave: the reversible excursion keeps no record of itself (`joint-excursion-20270101/`)
+
+Handoff `NEXT-BOUND-RELEASE-20270101.md` (1 January) asks this branch to connect "replacement is not retrieval" to the
+actual source and the new finite reversible excursion (five-turn install of all five axes, five-turn undo), with the exact
+cost of the actual reference against a same-image witness. Result, all exact on the actual banks:
+- all 9,544 excursions (banks E and U, five seeds) end on the start bank, so the stopped world is a free same-image witness;
+  saying which excursion occurred needs 4 to 13 bits kept outside the bank;
+- with signed residents (supplied rule): one uniform signed turn never restores every sign; an inverse-signed undo always
+  does; the best fixed convention carries at most 4 bits. No convention-free signed record exists;
+- at the hold point the five-axis volume is ±1, path-dependent in 6 of 10 cases, and one supplied sign flips it with every
+  grade unchanged; certifying the actual axes costs 4 adaptive or 5 fixed reads (peer result, re-derived).
+Kernel-checked core: `lean/ExcursionSigns.lean`. Document: `joint-excursion-20270101/EXCURSION-KEEPS-NO-RECORD-20270101.md`.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths

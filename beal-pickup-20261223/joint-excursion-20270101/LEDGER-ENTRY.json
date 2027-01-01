@@ -1,0 +1,77 @@
+{
+ "lane": "claude/charming-lamport-jwhw0a",
+ "date_utc": "2027-01-01",
+ "handoff": {
+  "file": "NEXT-BOUND-RELEASE-20270101.md",
+  "where": "Drive folder obelisk, created 2027-01-01T00:44:37Z; copy 5-conversations/20270101-drive-newyear/"
+ },
+ "assignment_checkpoint": "90f560d8b65d5b2833646e6e72648d052691fd6c",
+ "sources": {
+  "SIMULTANEOUS-AXIS-INSTALLATION-20270101.md": "pins 50f48e66401f75be858d715e6c2daa71205b4ede (as cited by the handoff); read with its replay as text, not run",
+  "UNLABELLED-ROLLBACK-20270101.md": "Drive obelisk 2027-01-01T03:47Z",
+  "earlier lane theorem": "joint-closure-20270101/REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md"
+ },
+ "claims": [
+  {
+   "id": "EX-1",
+   "statement": "Census: every 5-turn install reaching all five axes and every 5-turn undo restoring all nine slots, banks E/U x 5 seeds: 9,544 excursions",
+   "status": "derived; exact enumeration"
+  },
+  {
+   "id": "EX-E1",
+   "statement": "The final bank is a same-image witness for the stopped world and every other excursion; retrieving which occurred needs ceil(log2(N+1)) bits kept outside the bank (4 to 13)",
+   "status": "derived; exact"
+  },
+  {
+   "id": "EX-E2a",
+   "statement": "Uniform signed turn (eps = +1): no excursion restores every sign; 2 final sign patterns per seed",
+   "status": "derived; exact; kernel-checked for E, h = 96"
+  },
+  {
+   "id": "EX-E2b",
+   "statement": "Inverse-signed undo: every excursion restores every sign",
+   "status": "derived; exact; kernel-checked for E, h = 96"
+  },
+  {
+   "id": "EX-E2c",
+   "statement": "Free supplied signs reach 16 or 32 patterns per excursion (3 classes); the best of 1,024 fixed conventions gives at most 16 patterns (4 bits)",
+   "status": "derived; exact"
+  },
+  {
+   "id": "EX-E3a",
+   "statement": "Hold-point five-axis volume is a scalar +-1; path-dependent in 6 of 10 cases; one supplied install sign flips it with grades unchanged",
+   "status": "derived; exact; kernel-checked for E, h = 96"
+  },
+  {
+   "id": "EX-E3b",
+   "statement": "Certifying the actual axes over 160 bank/seed/shift worlds: 4 adaptive or 5 fixed reads (common-shift contract)",
+   "status": "peer result re-derived with own code"
+  },
+  {
+   "id": "EX-S",
+   "statement": "the signed-turn rule G_j <- eps*i*G_i*G_j",
+   "status": "supplied (modelling choice); other signed rules not tested"
+  },
+  {
+   "id": "EX-O",
+   "statement": "that native contact supplies a retained record or reference",
+   "status": "open; not claimed"
+  }
+ ],
+ "files": {
+  "EXCURSION-KEEPS-NO-RECORD-20270101.md": "24cada1fe0501c618dba7db192b302f64fb760186f679a9fa351fd5151e9b601",
+  "excursion_census.py": "d927b6818d38de9386b39ba40b31d9ce11b6de3458e942b5683aeedf6ea4dc9c",
+  "excursion_census.json": "84da9c1cdb181352ca6d04c5969184a5bc6ef8986a7efdb9d3eb03c1102047d8",
+  "excursion_signs.py": "dd9a33631b2b18f464194569f120b0e5326f73a5b0161c8e9b78ef1d8c2da000",
+  "excursion_signs.json": "cf78c16dde3a4169285d4d4c61255c4c540c0beceef35ceb1f8c113686988a7d",
+  "excursion_signs2.py": "c1346e06088a7e43f6c246d05e217085fb126cac1f4222661457609afc5a653a",
+  "excursion_signs2.json": "c49ab231843ea6938c609d31567669eb7875342ad0298369b6c7b213d396c092",
+  "excursion_best_convention.py": "8d3439ed0e01b317e44ff2e069a44860f64f17010d8e586dad8eeee606fcc132",
+  "excursion_best_convention.json": "7c602c6e2dbddaf40cb5ceaebfb61eb776047a0007ee96db7dff617ded261508",
+  "certification_check.py": "f919215d5da6d3ffc52643ac4c6815e5d4ead2aa769ed48c61b7e249d1f74c7a",
+  "certification_check.json": "42f91ff5a4e49f2e7cf9f3abb16db0b949d18cc11f8011c68940308471391ff8",
+  "view.html": "37ae6675b130860304d1c733f1e5e78aba9e46af4f11e77301737ab866da55ea",
+  "PLATE.svg": "c51abc50627947c00472c074cc3dfe7a77eb02e5de404503a438ec0bd12ad8ff",
+  "../lean/ExcursionSigns.lean": "c551c12510e952829a4426c790635503c8719d28f2ca6ccbdcff57c82be58ba5"
+ }
+}
