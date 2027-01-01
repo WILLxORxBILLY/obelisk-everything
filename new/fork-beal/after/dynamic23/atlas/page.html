@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When a signed state splits · 23</title>
+<style>
+*{box-sizing:border-box}body{max-width:1450px;margin:auto;padding:20px clamp(8px,2vw,32px);background:#f4f7f8;color:#173342;font:16px/1.43 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{color:#00646b;font-size:14px;font-weight:600;display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between}a,summary{color:#00606c;cursor:pointer}
+h1{font:clamp(31px,3.8vw,48px)/1.15 Georgia,serif;margin:6px 0}h2{font-size:20px;margin:0 0 4px}h3{font-size:17px;margin:9px 0 5px}p{margin:5px 0 10px}p:last-child{margin-bottom:0}
+main{display:grid;grid-template-columns:minmax(400px,2fr) minmax(550px,3fr);gap:16px;align-items:start}
+.left{display:grid;gap:12px}section{min-width:0;padding:15px;background:white;border:1px solid #c5d6df;border-radius:7px}
+.note,details{font-size:14px;color:#415866;overflow-wrap:anywhere}details{margin-top:10px}summary{font-weight:600}
+button,select{cursor:pointer;border:1px solid #a4bac3;border-radius:4px;background:white;color:inherit;padding:5px 7px;font:14px/1.4 system-ui}button:hover,button:focus-visible{outline:2px solid #00646b}
+.hrow{display:grid;grid-template-columns:55px 1fr 57px;gap:8px;text-align:right;padding:4px;align-items:center;width:100%;border-color:transparent}
+.hrow>span:first-child{text-align:center}.axis{display:flex;justify-content:space-between}
+.hrow[aria-pressed=true]{border-color:#006475;background:#e5f4f3;font-weight:700}
+.track{background:#e7eff3;height:13px}.track span{display:block;background:#126e78;height:100%}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 12px}#grid button{border:0;padding:6px 0}
+[data-n="1"]{background:#e8f0f4}[data-n="2"]{background:#8abfce}[data-n="3"]{background:#125474;color:white}
+#grid [aria-pressed=true]{outline:3px solid #b3421a;font-weight:700}#legend{display:flex;gap:9px;flex-wrap:wrap}#legend span{border-radius:3px;padding:3px}
+#reset{float:right}.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{font-size:14px;font-weight:600}select{display:block;width:100%;font-family:monospace;margin-top:3px}
+#status{background:#eff5f6;border-left:3px solid #126e78;padding:8px 10px;font-size:15px;margin-top:10px}
+table{width:100%;font-size:14px;border-collapse:collapse}th,td{text-align:center;padding:4px 3px;border-bottom:1px solid #d6e0e6}
+th{color:#354e60}.hit{background:#ffe4c6;color:#772a00;font-weight:700}
+tr.chosen{background:#ebf5f6;outline:2px solid #006475;outline-offset:-2px}td button{padding:3px 7px;font:14px/1.25 monospace}
+.chosen button{background:#005969;color:white}#proof{padding:9px 11px;margin-top:12px;border:1px solid #c8dce1;background:#f9fbfc}#proof h3{margin-top:0}
+.flex{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flex>div{min-width:0;overflow-wrap:anywhere;font-size:14px}footer{margin-top:14px}
+@media(max-width:1030px){main{grid-template-columns:1fr}.left{grid-template-columns:1fr 1fr}#grid button{padding:4px 0}}
+@media(max-width:750px){.left{grid-template-columns:1fr}section{padding:11px}}
+@media(max-width:565px){.selects{grid-template-columns:repeat(2,minmax(0,1fr))}.selects label:last-child{grid-column:1/-1}.flex{grid-template-columns:1fr}table,td button{font-size:13px}td button{padding:4px}h2{font-size:18px}th,td{padding:5px 1px}}
+@media(max-width:400px){#grid{grid-template-columns:repeat(8,minmax(0,1fr))}.selects{grid-template-columns:1fr}table,td button{font-size:12px}section{padding:8px}#reset{float:none;margin-bottom:4px}}
+</style>
+<header><span>OBELISK　·　23　·　FINITE CONTROLLER</span><nav><a href="../finite/README.md">Proof</a>　<a href="traces.json">Raw rows</a>　<a href="plate.png">Static plate</a></nav></header>
+<h1>When does a signed state split?</h1>
+<p>Two histories can allow the same endings with the same signs. After each paid hit, ask whether its comparison column adds a new independent direction. The answer can still depend on the history.</p>
+<main><div class="left">
+<section><h2>Future questions separate 121 states</h2>
+<p class="note">Keep the original 85 signed states. Choose how many further offers to inspect for a difference in rank gain. Counts stabilize at five.</p>
+<div class="hrow note"><span>Offers</span><span class="axis"><span>0</span><span>231 prefixes</span></span><span>Classes</span></div><div id="bars"></div></section>
+<section><h2>Refinements of each original state</h2>
+<p class="note">Select an original ID. Its shading counts distinct answers through the selected horizon. Orange outlines the selection.</p>
+<div id="legend" class="note"></div><div id="grid"></div><p class="note" id="counts"></p></section></div>
+<section><button id="reset">First collision</button><h2 id="title"></h2><p id="summary" class="note"></p>
+<div class="selects"><label>Left raw row<select id="l"></select></label><label>Right raw row<select id="r"></select></label><label>Common ending<select id="suffix"></select></label></div>
+<div id="status" aria-live="polite"></div>
+<h3>Rank gain on the selected ending</h3><p class="note">Select a step to inspect its witnesses. Ranks are dimensions over the binary field. Shaded gains differ.</p>
+<table><thead><tr><th rowspan="2">Step</th><th rowspan="2">Post<br>grade</th><th rowspan="2">Receipt<br>mask</th><th colspan="2">Left</th><th colspan="2">Right</th></tr><tr><th>Rank</th><th>Gain</th><th>Rank</th><th>Gain</th></tr></thead><tbody id="trace"></tbody></table>
+<div id="proof"></div>
+<details><summary>Inspect both prefixes and their spans</summary><div class="flex" id="full"></div></details>
+<details><summary>Inspect all common endings</summary><div id="all"></div></details>
+</section></main>
+<footer class="note">Exact finite counts over 231 live prefixes of 44 complete words. No sampling, timing or physical enactment is represented. The order of IDs carries no distance.
+<details><summary>Source, masks and scope</summary>
+<p>Root grade 128. After each successful A–D offer let g be the post-hit grade. The receipt is <code>produce(A,g)</code>, equal to <code>36 XOR g</code> when A and g compare to one, and zero otherwise. Accepted E adds no receipt. Denials leave the entire state fixed and return zero gain. Omitting denials cannot conceal an earlier difference.</p>
+<p id="mapping"></p><p>IDs use first appearance at each horizon. Differences of IDs have no meaning. Continuations are mathematical tests. No physical reset is implied.</p>
+<p><a href="../../controller22/rows.json">Report 22 rows</a> · <a href="../finite/data.json">Independent machine</a> · <a href="build.py">Trace reconstruction</a> · <a href="README.md">Replay</a></p><p id="source"></p></details></footer>
+<script>
+const D=@@DATA@@,R=D.raw,S=D.states,el=x=>document.getElementById(x),txt=w=>w||'ε',row=x=>x.id+' · '+txt(x.word)
+let f=4,h=5,a=4,b=119,s="EBDDC",k=5
+const diff=(x,y)=>Array.from(x).findIndex((c,i)=>c!==y[i])+1
+function shortest(){
+ const ds=Object.keys(R[a].paths).map(t=>[diff(R[a].responses[t],R[b].responses[t]),t]).filter(x=>x[0]).sort((u,v)=>u[0]-v[0])
+ return ds[0]||[0,Object.keys(R[a].paths)[0]]
+}
+function state(i){f=i;[a,b,,s]=S[i].pick;ending(s)}
+function pair(){a=+el('l').value;b=+el('r').value;ending(shortest()[1])}
+function ending(t){s=t;k=diff(R[a].responses[s],R[b].responses[s])||s.length;update()}
+function horizon(){
+ el('bars').innerHTML=D.counts.map((c,i)=>`<button class="hrow" aria-pressed="${i===h}" onclick="h=${i};update()"><span>${i}</span><span class="track"><span style="width:${100*c/R.length}%"></span></span><b>${c}</b></button>`).join('')
+ const sizes=[1,2,3].map(d=>S.filter(z=>z.counts[h]===d).length)
+ el('legend').innerHTML=sizes.map((v,i)=>`<span data-n="${i+1}">${i+1} class${i?'es':''} × ${v}</span>`).join('')
+ el('grid').innerHTML=S.map(z=>`<button aria-label="State ${z.id}, ${z.counts[h]} classes" aria-pressed="${z.id===f}" data-n="${z.counts[h]}" onclick="state(${z.id})">${z.id}</button>`).join('')
+ el('counts').textContent=`At horizon ${h}, ${85-sizes[0]} of 85 old states split. ${D.counts[h]} classes cover all 231 prefixes. Keeping the entire past span alongside the original state would yield 157 classes.`
+}
+function inspect(j){
+ k=j
+ document.querySelectorAll('#trace tr').forEach((t,i)=>t.classList.toggle('chosen',k===i+1))
+ if(!k){el('proof').innerHTML='<b>Finished.</b> No accepted event remains. Refused offers leave both registers fixed.';return}
+ const post=x=>R[R[x].paths[s][k-1]],pre=x=>R[k===1?x:R[x].paths[s][k-2]]
+ const y=post(a),e=s[k-1]==='E'
+ const claim=(x,z,side)=>`<div><b>${side} · row ${z.id} · ${z.word}</b><br>Prior span ${e?'unchanged':x.W.includes(y.h)?'contains '+y.h:'excludes '+y.h} · <b>gain ${z.inc}</b><br><code>{${x.W.join(', ')}}</code></div>`
+ el('proof').innerHTML=`<h3>Step ${k} · ${s[k-1]} · ${e?'stationary, no receipt':'receipt '+y.h}</h3>`+
+ (e?'':`<p class="note">${y.h?'36 ⊕ '+y.g+' = '+y.h+' on a positive comparison.':'Comparison with A is zero.'} The eight root comparisons give <code>${y.col.toString(2).padStart(8,'0')}</code> (bit 7 first). Sets below use equivalent profile masks.</p>`)+`<div class="flex">${claim(pre(a),post(a),'Left')}${claim(pre(b),post(b),'Right')}</div>`
+}
+function update(){
+ horizon()
+ const t=S[f],x=R[a],y=R[b],n=t.counts[h]
+ el('title').textContent=`State ${f} · grade ${x.g}`
+ el('summary').textContent=`${t.ids.length} raw prefix${t.ids.length===1?'':'es'} · ${n} class${n===1?'':'es'} at horizon ${h} · ${t.counts[5]} at closure.`
+ for(const [id,cur]of [['l',a],['r',b]]){
+  el(id).innerHTML=t.ids.map(i=>`<option value="${i}">${row(R[i])}</option>`).join('');el(id).value=cur
+ }
+ el('suffix').innerHTML=Object.keys(x.paths).map(w=>`<option value="${w}">${txt(w)}</option>`).join('');el('suffix').value=s
+ const [d,w]=shortest(),sep=x.refined[h]!==y.refined[h],so=diff(x.responses[s],y.responses[s])
+ const why=d?`Shortest distinction after ${d} offer${d===1?'':'s'} on <b>${w.slice(0,d)}</b>.`:a===b?'These are the same prefix.':'All admitted endings agree on every gain.'
+ el('status').innerHTML=`<b>${sep?'Split':'Together'} at horizon ${h}</b> · IDs ${x.refined[h]} and ${y.refined[h]}. ${why} `+
+  (d&&so!==d?(so?'Selected ending first separates at step '+so+'.':'Selected ending does not separate these prefixes.'):'')
+ el('trace').innerHTML=x.paths[s].map((u,i)=>{
+  const l=R[u],r=R[y.paths[s][i]],v=l.inc!==r.inc?'hit':''
+  return `<tr><td><button onclick="inspect(${i+1})">${i+1} ${s[i]}</button></td><td>${l.g}</td><td>${s[i]==='E'?'—':l.h}</td><td>${l.rank}</td><td class="${v}">${l.inc}</td><td>${r.rank}</td><td class="${v}">${r.inc}</td></tr>`
+ }).join('')||'<tr><td colspan="7">No further accepted step.</td></tr>'
+ const span=(x,k)=>`<code>{${x[k].join(', ')}}</code>`
+ el('full').innerHTML=[x,y].map(z=>`<div><h3>${row(z)}</h3>Receipts in order · ${z.past.map(i=>R[i].word.endsWith('E')?'—':R[i].h).join(', ')||'none'}<br>Past W · ${span(z,'W')}<br>Span of possible future receipts · ${span(z,'T')}<br>Intersection · ${span(z,'L')}<br>IDs by horizon · ${z.refined.join(', ')}</div>`).join('')
+ el('all').innerHTML='<table><tr><th>Ending</th><th>Left gains</th><th>Right gains</th></tr>'+Object.keys(x.paths).map(w=>`<tr><td><button onclick="ending('${w}')">${txt(w)}</button></td><td><code>${txt(x.responses[w])}</code></td><td><code>${txt(y.responses[w])}</code></td></tr>`).join('')+'</table>'
+ inspect(k)
+}
+el('mapping').textContent='Masks are unsigned integers. Root i compares by the parity of receipt AND form row i, with rows '+D.form.join(', ')+'. This linear transformation is invertible on all 256 masks. Receipt and comparison spans give equal ranks.'
+el('source').textContent='Report 22 rows.json · SHA-256 '+D.src
+el('l').onchange=el('r').onchange=pair
+el('suffix').onchange=e=>ending(e.target.value)
+el('reset').onclick=()=>{h=5;state(4)}
+state(4)
+</script></html>
