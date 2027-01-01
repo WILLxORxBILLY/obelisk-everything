@@ -6,7 +6,7 @@ D = json.load(open('replay.json')); R = D['reads']; names = D['cases']; bad = 0;
 pairs = {'abc': 'cba', 'acb': 'bca', 'bac': 'cab'}
 for i, nm in enumerate(names):
     if nm[0] == 'a':
-        keep = int(nm[1]); c = list(map(int, nm[2:8])); run = nm.split('_')[1]
+        held = int(nm[1]); c = list(map(int, nm[2:8])); run = nm.split('_')[1]
         Bm = {}
         for (a, b), v in zip([(0, 1), (0, 2), (0, 3), (1, 2), (2, 3), (1, 3)], c): Bm[a, b] = Bm[b, a] = v
         def go(r):
@@ -18,9 +18,9 @@ for i, nm in enumerate(names):
             return T, ok, ks
         (T1, o1, k1), (T2, o2, k2) = go(run), go(pairs[run])
         same = int(o1 and o2 and T1 == T2); lam = int(same and (c[3] + c[4] + c[5]) % 2)
-        seen = keep * lam
+        seen = held * lam
         got = (same, lam, seen, tuple(k1 + k2)); want = (R['same'][i], R['lam'][i], R['seen'][i], tuple(R[f'k{j}'][i] for j in range(1, 7)))
-        if not keep and lam:
+        if not held and lam:
             # a change of names: t with B(t,a)=B(t,b)=B(t,c)=0 and B(t,x)=1, t in the span of x, a, b, c
             ok = any(all(sum(t[m] * Bm.get((m, j), 0) for m in range(4)) % 2 == (1 if j == 0 else 0) for j in range(4))
                      for t in itertools.product((0, 1), repeat=4))

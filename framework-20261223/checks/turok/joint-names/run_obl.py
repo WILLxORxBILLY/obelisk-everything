@@ -8,6 +8,7 @@ def args(s):
         else: c+=ch
     return out+[c.strip()]
 RESERVED=set("bit braid branch build cancel case change compare compile compose covers decide derive enact encode force line model other perp perp_inf port produce prove read refute reuse reversible switch turn witness word".split())   # obelisk-lang's 32 reserved words
+RETIRED=set('action allow apply assume by cap cert cup heat inverse keep least let measure par probe recover return sample seq state superpose tensor type wire'.split())   # tokens obelisk-lang's parser rejects (rust/src/ast.rs)
 def run(text,flip=None):
     env={};names=[];rows=[];model='';k=0
     def term(e):
@@ -32,9 +33,13 @@ def run(text,flip=None):
         l=l.split('#')[0].strip()
         if not l: continue
         m=re.fullmatch(r'model (\w+) \{ case \[(.*)\] \}',l)
-        if m: model,names,env=m[1],args(m[2]),{}; continue
+        if m:
+            model,names,env=m[1],args(m[2]),{}
+            bad=[n for n in names if n in RESERVED|RETIRED]
+            if bad: raise SystemExit('reserved or retired word used as a case name: '+bad[0])
+            continue
         m=re.fullmatch(r'read (\w+)\s*= \[(.*)\]',l)
-        if m and m.group(1) in RESERVED: raise SystemExit('reserved word used as a read name: '+m.group(1))
+        if m and m.group(1) in RESERVED|RETIRED: raise SystemExit('reserved or retired word used as a read name: '+m.group(1))
         if m:
             env[m[1]]=[int(x) for x in args(m[2])]; assert len(env[m[1]])==len(names),l
             if flip and flip[0]==model and flip[1]==m[1]: env[m[1]][flip[2]]^=1
