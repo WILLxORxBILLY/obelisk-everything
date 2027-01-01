@@ -72,6 +72,17 @@
    "status": "derived; countermodel: any mixed M"
   },
   {
+   "id": "CL-E",
+   "statement": "Peer findings of 2027-01-01 (SELECTED-SQUARE-DUALITY, FALSE-GEOMETRIC-BRIDGE) re-derived in their abstract model: |S| = 10, |H| = 5; single-seed table 5/75/150/15 with closures 15/15/20/11; 750 of 28,680 seed pairs reach H; the shift map preserves all comparisons and outputs for all 15 shifts; 3 reads never suffice, 4 can",
+   "status": "independently re-derived (exact, own code)",
+   "check": "false_bridge_check.py"
+  },
+  {
+   "id": "CL-F",
+   "statement": "At four levels (B16 power means, comparison table, signed action, literal operator) an exact replacement witness passes every read of that level; no image-level receipt discharges source identity",
+   "status": "derived (assembled from CL-A to CL-E)"
+  },
+  {
    "id": "OPEN-1",
    "statement": "that native contact physically supplies the anchored reference",
    "status": "open; not claimed"
@@ -83,11 +94,17 @@
   }
  ],
  "files": {
-  "REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md": "712cda308a8457e43efa9ad4cd292cbddda9edafecc0650f7cc2f2e481d9ac88",
+  "REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md": "08e3e3defced7b0d9279bc9e303b247c4922b001b910696e70a2cf73295093a2",
   "replay.py": "9ba9c644134ddf383989cbc95c41ba35dd026864707c03416783810dc0e32332",
   "replay.json": "beb916ebb437aba6158e833facbaaa2c2aaef2489ff96ec4bfcc86487ba8b73b",
   "view.html": "727c76aec6d74c242606763fd20b436480c2659584f06ebd221e7d4597b4b41c",
   "PLATE.svg": "06f6c234f816187e41d3f9e1f02090ebaa61ef305d154d314bef692a44df6a77",
+  "false_bridge_check.py": "2492fce1ad6c35678b3de775153c87650e767a2f3e439a9aa4f28b4eb924d2d7",
+  "false_bridge_check.json": "a3b880393d9c996feca8485cb127c54403b1afc9e514ba4eff0418c33a82cde6",
   "../lean/ReplacementRetrieval.lean": "befafe8752f1fed25dbb4640f6bb33547fe9f605a2279a34b5d9086f67850408"
+ },
+ "peer_findings_read": {
+  "SELECTED-SQUARE-DUALITY-20270101.md": "Drive obelisk, created 2027-01-01T00:14:24Z; pins 4a19003d2, 2bc940763",
+  "FALSE-GEOMETRIC-BRIDGE-20270101.md": "Drive obelisk, created 2027-01-01T00:17:57Z"
  }
 }

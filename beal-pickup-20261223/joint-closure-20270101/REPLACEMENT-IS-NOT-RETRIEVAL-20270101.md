@@ -105,6 +105,42 @@ more. A replayed word that reproduces the literal image authenticates the image,
   **Fixed-image reasoning of the Beal type composes with contextual equivalence only at the commutative quotient, never
   with retained phase.** Exact countermodel to "a commutative fixed image decides contextual equivalence": any mixed M.
 
+## 5b. The latest peer findings: a fourth instance, independently checked
+
+Two peer notes appeared in the Drive folder `obelisk` at 00:14 and 00:17 UTC on 1 January, after the handoff:
+`SELECTED-SQUARE-DUALITY-20270101.md` and `FALSE-GEOMETRIC-BRIDGE-20270101.md` (sources pinned there at `4a19003d2` and
+`2bc940763`). In their stated abstract model (W of rank 4 with the all-hit pairing on four parents, a nondegenerate
+complement Z, rank 8 in all), this lane re-derived with its own code (`false_bridge_check.py` → `.json`):
+- the positive closure S of the parents has 10 elements; its nonzero complement H in W has 5 pairwise-positive axes
+  summing to zero; no production inside S reaches H;
+- the single-seed table: 5 true axes, 75 shifted axes, 150 shifted edges and 15 silent seeds, with closure sizes
+  15, 15, 20 and 11, true axes reached 5, 0, 0 and 0, hits on S 4, 4, 6 and 0;
+- exactly 750 of the 28,680 pairs of seeds outside W reach H;
+- for each of the 15 nonzero shifts z, the map that fixes S and sends h to h + z preserves every comparison and every
+  positive output on S ∪ H;
+- on Z, every 3 trusted linear reads leave some nonzero shift unseen, and some 4 reads see every shift (r − 4 = 4).
+
+**How it composes with this lane's theorems.** The comparison table of the generated grades is a fixed image. The shifted
+geometry S ∪ (H + z) is a replacement witness for it, for every nonzero z, and it passes every read built from the table.
+Retrieving the actual membership in W costs exactly r − 4 trusted outside reads, the peer theorem, whose linear step is
+checked above. This is the table-level form of Theorem B: there a substituted reference passes every ordinary signed
+readout and flips the anchored comparator; here a substituted geometry passes every table read and is not the actual one.
+
+So at four levels the same gap between replacing and retrieving is exact:
+
+| record (fixed image) | replacement witness | what retrieving the actual object costs |
+|---|---|---|
+| B16 power means, p = 7 | partners of another length (m ≥ 21, where they exist) | impossible from the record; free below 21 |
+| comparison table of generated grades | shifted axes S ∪ (H + z) | r − 4 trusted outside reads |
+| signed action G | the opposite-order word (M all one), or an opposite signed word | one sign, relative to the actual reference |
+| literal operator L | any word with the same product (insert u u, or reorder within the fibre) | ℓ − 1 bits for words of length ℓ ≤ 10 |
+
+**Consequence for the common closure theorem.** However complete, no receipt at the level of images discharges
+source identity or attachment. At each level an exact substituted object passes every read that level offers. What
+closes the gap is a retained datum about the actual object, whose exact size the table gives. Whether native contact
+supplies and keeps that datum is the open premise, and this lane does not claim it. Its countermodel is now explicit at
+every level.
+
 ## 6. Status ledger (derived / supplied / countermodel / open)
 
 | item | status |
@@ -118,7 +154,8 @@ more. A replayed word that reproduces the literal image authenticates the image,
 | B16 forced range m < 21 (p = 7) | derived (section 1) |
 | B16 partners as replacement witnesses; decoder wrong on each | derived; partners kernel-checked |
 | commutative records blind to chronology (all 16 M) | derived |
-| that native contact physically supplies the anchored reference | **open**, not claimed |
+| peer table-level substitution (FALSE-GEOMETRIC-BRIDGE) and selected-square counts | independently re-derived (exact, own code) |
+| that native contact physically supplies the anchored reference, or the r − 4 trusted reads | **open**, not claimed |
 | native .obl replay, rank-eight 7→39→103→71→7, PairFold, 512-phase, four-mark embedding | **open** in this lane (not run) |
 
 No physical reference, occurrence scheduler, probability, Euclidean or Hilbert structure is used. The charge algebra is a
@@ -129,6 +166,7 @@ finite twisted group algebra over the integers; √2 is a positive normalization
 - `replay.py` → `replay.json` (integers and fractions only; about 1 minute). Run from this folder: `python3 replay.py`.
 - `../lean/ReplacementRetrieval.lean` (Lean 4, `lean -j1`, about 1.5 minutes; axioms: propext, Classical.choice, Quot.sound).
 - `view.html` (interactive, self-contained) and `PLATE.svg` (static plate).
+- `false_bridge_check.py` → `false_bridge_check.json`: the independent check of section 5b (seconds).
 - `LEDGER-ENTRY.json`: the claims above in a form a shared ledger can index, with file hashes.
 
 ## 8. Cross-references

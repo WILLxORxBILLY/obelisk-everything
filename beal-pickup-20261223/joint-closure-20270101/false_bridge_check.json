@@ -1,0 +1,66 @@
+{
+ "S_size": 10,
+ "H_size": 5,
+ "H_pairwise_positive": true,
+ "H_sum_zero": true,
+ "no_internal_production_reaches_H": true,
+ "single_seed": {
+  "true axis": {
+   "count": 5,
+   "closure sizes": [
+    15
+   ],
+   "true H attained": [
+    5
+   ],
+   "hits on S": [
+    4
+   ]
+  },
+  "silent": {
+   "count": 15,
+   "closure sizes": [
+    11
+   ],
+   "true H attained": [
+    0
+   ],
+   "hits on S": [
+    0
+   ]
+  },
+  "shifted edge": {
+   "count": 150,
+   "closure sizes": [
+    20
+   ],
+   "true H attained": [
+    0
+   ],
+   "hits on S": [
+    6
+   ]
+  },
+  "shifted axis": {
+   "count": 75,
+   "closure sizes": [
+    15
+   ],
+   "true H attained": [
+    0
+   ],
+   "hits on S": [
+    4
+   ]
+  }
+ },
+ "two_seed": {
+  "pairs": 28680,
+  "attain_H": 750
+ },
+ "substitution_map_preserves_comparisons_and_outputs_all_15_shifts": true,
+ "reads_on_Z": {
+  "every 3 reads leave a nonzero shift unseen": true,
+  "some 4 reads see every shift": true
+ }
+}
