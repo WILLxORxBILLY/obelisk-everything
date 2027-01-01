@@ -242,7 +242,7 @@ MIDDAY = [
  ('Review attached file (dae901c9)', 'correspondences (14, 15)', '40883ea02', 'R35-09', '**every finite adaptive client has the same transcript on every realization**', {'O1': 'S', 'O2': 'C'}),
  ('Review Symmetry and Entropy Papers', 'frontier-symmetry (Paper 14)', '9aeae5a43', 'R35-30', 'Consequently **arity $t$ is necessary and sufficient** in this closed-test model. Sharing classical answers of many lower-arity tests does not help.', {'O3': 'P'}),
  ('claude/turok-files', 'turok (Common_10_Names)', '2be3a6f34', 'R32-25', 'Without a set of held things that adds up to nothing, the sign the order leaves is only a name.', {'O3': 'D'}),
- ('claude/obl-language-walkthrough', 'obl-language (reworded again in the afternoon, R39-29)', '8c15be32d', 'R33-12', 'for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port', {'O3': 'D'}),
+ ('claude/obl-language-walkthrough', 'obl-language (reworded again in the afternoon, R39-29; later scoped to parents that are questions, R51-28)', '8c15be32d', 'R33-12', 'for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port', {'O3': 'D'}),
  ('NEXT-BOUND-RELEASE (Jan 1, 00:44 UTC)', 'charming-lamport (Beal pick-up)', '2195c8425', 'R33-19', 'No read of the final bank, however complete, tells them apart.', {'O1': 'C', 'O2': 'C', 'O3': 'P'}),
  ('claude/obelisk-algorithm-walkthrough', 'the shared proof ledger (E8 in Report 19\'s coding model; F5, F7, E11)', '5916a44ce', 'R33-07', '**The bill reconciles exactly from its own stated prices.**', {'O3': 'P'}),
 ]
@@ -266,14 +266,14 @@ AFTERNOON = [
  ('obl research (ALGORITHM-FIRST-NEXT-WAVE, reader R38\'s reading)', 'fork-beal-saturation (Report 21)', '74b110733', 'R38-07', 'The minimum is **four more bits and one paid product**, simultaneously. Even with unlimited width, XOR alone fails.', {'O3': 'D'}),
  ('Review Symmetry and Entropy Papers (NEXT-STRUCTURAL-REDUCTIONS)', 'frontier-symmetry (Paper 15)', '969980674', 'R39-34', 'Conversely if the signed recipient survives and the matched closed product is readable, its sign distinguishes those two histories exactly.', {'O3': 'D'}),
  ('claude/obelisk-algorithm-walkthrough', 'the shared proof ledger (J10, section L)', '098ecbef2', 'R39-25', '**Compiler error and game loss, with paid resources.**', {'O3': 'D'}),
- ('claude/obl-language-walkthrough', 'obl-language (third wording)', 'bbc6d86a1', 'R39-29', 'for contacts with independent grades, some choice of parents makes the two orders differ by −1 exactly when the contacts share exactly one port.', {'O3': 'D'}),
+ ('claude/obl-language-walkthrough', 'obl-language (third wording; later scoped to parents that are questions, R51-28)', 'bbc6d86a1', 'R39-29', 'for contacts with independent grades, some choice of parents makes the two orders differ by −1 exactly when the contacts share exactly one port.', {'O3': 'D'}),
 ]
 NODES += [
  ('AF-hall', 'O1', 'supplied', 'Afternoon Jan 1: the framework lane withdrew its claim that core decisions force progress; H-all (each two sooner or later compared, both orders as two acts) is supplied', 'afternoon (R36-03, R36-04, R36-05, R36-08)', 'written; Lean (reported)', ''),
  ('AF-signrec', 'O3', 'supplied', 'Afternoon Jan 1: given that a thing says who was first, the sign is in the record; only its reading is supplied (round 48 corrected)', 'afternoon (R36-13)', 'written', ''),
- ('AF-keptrec', 'all', 'countermodel', 'Afternoon Jan 1: on the outward edit menu of the 512-phase packet, a truthful kept flag of each edit blocks the measure crossing (one model)', 'afternoon (R37-29)', 'written; exhaustive search (reported)', ''),
- ('AF-address', 'O1', 'price', 'Afternoon Jan 1: the actual past needs its own address: 820, 292 or 28 label values with 0, 1 or 20 label-dependent replays of a supplied block (a fixed panel needs 299)', 'afternoon (R38-14, R38-22)', 'written; Lean for the counting step only, with the bank\'s counts as inputs (reported)', ''),
- ('AF-kept15', 'O3', 'price', 'Afternoon Jan 1: Paper 15\'s sign read needs a retained recipient or a matched reference', 'afternoon (R39-09, R39-34, R39-07)', 'written (reported)', ''),
+ ('AF-keptrec', 'all', 'price', 'Afternoon Jan 1: on the outward edit menu of the 512-phase packet, a truthful kept flag of each edit blocks the measure crossing (one model)', 'afternoon (R37-29)', 'written; exhaustive search (reported)', ''),
+ ('AF-address', 'O1', 'price', 'Afternoon Jan 1 (placed under O1 by this audit; the records carry no obligation tag): the actual past needs its own address: 820, 292 or 28 label values with 0, 1 or 20 label-dependent replays of a supplied block (a fixed panel needs 299)', 'afternoon (R38-14, R38-22)', 'written; Lean for the counting step only, with the bank\'s counts as inputs (reported)', ''),
+ ('AF-kept15', 'O3', 'derived', 'Afternoon Jan 1: Paper 15\'s sign read needs a retained recipient or a matched reference', 'afternoon (R39-09, R39-34, R39-07)', 'written (reported)', ''),
 ]
 EDGES += [('AF-hall', 'O1-happen', 'agrees'), ('AF-signrec', 'P1-read', 'refines'), ('AF-keptrec', 'Q-join', 'agrees'), ('AF-address', 'O1-happen', 'refines'), ('AF-kept15', 'P1-read', 'agrees')]
 # evening of Jan 1 (readers R40 to R45)
@@ -282,24 +282,49 @@ EVENING = [
  ('names no note (continues the Review Codex Sessions lane)', 'source-continuity (new lane)', '3301c195d', 'R45-02', 'The primitives alone cannot force continuity of a physical source. The smallest positive example uses two roles in rank two.', {'O2': 'C'}),
  ('NEXT-DISCOVERY-AND-CERTIFICATION (reducibility)', 'force-discovery (new lane)', '8826cd1a5', 'R45-30', 'No policy-free algorithm follows from the ontology alone.', {}),
  ('Review math and physics plugins (dae901c9)', 'observer-composition (Report 45)', '6b5d4dd87', 'R41-15', 'For any policy depending on all previous visible replies, couple identical requests.', {'O2': 'C', 'O3': 'C'}),
- ('claude/obelisk-framework-walkthrough (with Lincoln and Ellis)', 'framework (steps 244, 248, 318; Ellis runs 81, 82)', '0a1a07788', 'R40-03', 'So it never tells V = −U from V = U.', {'O3': 'C', 'O4': 'S'}),
- ('entropy (its Report 44)', 'entropy (Report 44)', '5c6391e33', 'R42-12', 'This is a geometric information cost of enforcing balance. An observer denied those states can retain the original ambiguity.', {'O4': 'P'}),
- ('Chat casually in this fork', 'relational-origin (Origin 76, 77)', 'e3ae07159', 'R43-11', 'The empty word remains possible without a progress premise.', {'O1': 'S'}),
- ('Check What to Pursue Next', 'integrative (Integration 26)', '93a9ec576', 'R43-27', 'Thus 22 total contacts and 18,224 stops cannot coexist. This rules out combining even two sharp scalar optima on exactly the same interface.', {}),
+ ('claude/obelisk-framework-walkthrough (with Lincoln and Ellis)', 'framework (steps 244, 248, 318; Ellis runs 81, 82)', '0a1a07788', 'R40-03', 'So it never tells V = −U from V = U.', {'O1': 'S', 'O3': 'C', 'O4': 'S'}),
+ ('entropy (its Report 44)', 'entropy (Report 44)', '5c6391e33', 'R42-12', 'This is a geometric information cost of enforcing balance. An observer denied those states can retain the original ambiguity.', {'O3': 'P', 'O4': 'P'}),
+ ('Chat casually in this fork', 'relational-origin (Origin 76, 77; O1: R43-11)', 'e3ae07159', 'R43-02', 'Even at *every* elementary cut, the complete row of W against moving residents can remain unchanged during an effective rewrite of W.', {'O1': 'C', 'O2': 'D'}),
+ ('Check What to Pursue Next', 'integrative (Integration 26)', '93a9ec576', 'R43-27', 'Thus 22 total contacts and 18,224 stops cannot coexist. This rules out combining even two sharp scalar optima on exactly the same interface.', {'O2': 'P'}),
  ('hidden return', 'hidden-return (21)', '16c7848fb', 'R43-36', 'Swapping the provider while retaining the tap leaves every public cut intact.', {'O2': 'C'}),
- ('Review Symmetry and Entropy Papers', 'frontier-symmetry (PairFold boundary)', 'cda60b132', 'R44-20', 'Then for every finite adaptive returning or nonreturning protocol the four answers have identical ordinary transcripts.', {'O2': 'C', 'O3': 'C'}),
+ ('Ground in Obelisk research', 'pairfold-arithmetic (paper 14 boundary)', '2e93c7437', 'R44-20', 'Then for every finite adaptive returning or nonreturning protocol the four answers have identical ordinary transcripts.', {'O2': 'C', 'O3': 'C'}),
  ('NEXT-BOUND-RELEASE', 'charming-lamport (Beal pick-up, E6)', '55ac57787', 'R44-35', '**Reads cannot buy history, and a record cannot buy the source.**', {'O1': 'P', 'O2': 'P'}),
+ ('Review Symmetry and Entropy Papers', 'frontier-symmetry (paper 16)', 'cda60b132', 'R44-13', '**The uniform-minus problem is closed at every star size and layer in the total-call model.** The last independent relation is a separate problem.', {'O3': 'P'}),
+ ('Review attached file', 'correspondences (16)', '3d2b07729', 'R43-14', 'We can remove both assumed holds and the assumed monotonicity from the acceptance test.', {'O2': 'D'}),
+ ('(coordinating lane: NEXT-DISCOVERY-AND-CERTIFICATION and result notes)', 'joint-acquisition', '9482c83c9', 'R44-02', 'nevertheless not even the first nontrivial one-product extension can be uniquely determined equivariantly by the intrinsic demand and free observations.', {}),
  ('claude/obelisk-algorithm-walkthrough', 'the shared proof ledger (E11, F7 derived; F8 open)', '4e55549d9', 'R44-30', '**Seven turns are necessary for the full extension** (the m + 2 case), checked exhaustively on all 1,024 inputs:', {}),
 ]
 NODES += [
- ('EV-progress', 'O1', 'supplied', 'Evening Jan 1: a progress law or trusted issued-act coupling remains an added premise (observable-act)', 'evening (R45-18, R45-10)', 'written; Lean (reported)', ''),
+ ('EV-progress', 'O1', 'supplied', 'Evening Jan 1: a progress law or trusted issued-act coupling remains an added premise (observable-act)', 'evening (R45-18, R45-10)', 'a scope statement and an exhaustive script (reported); no Lean at this head', ''),
  ('EV-continuity', 'O2', 'countermodel', 'Evening Jan 1: the primitives alone cannot force continuity of a physical source (two roles, rank two; no copy needed)', 'evening (R45-02, R45-06)', 'written proof; small Lean lemmas (reported)', ''),
- ('EV-attach', 'O3', 'countermodel', 'Evening Jan 1: the sign is computable from unsigned turns, but no adaptive unsigned policy tells the two phase tables apart (one model)', 'evening (R41-07, R41-15)', 'Lean for the mixer; written coupling proof (reported)', ''),
+ ('EV-attach', 'O3', 'countermodel', 'Evening Jan 1: the sign is computable by unsigned turns on offered inputs, with supplied settings and orientation, but granting two lift models no adaptive unsigned policy tells their phase tables apart (one model)', 'evening (R41-08, R41-15)', 'written proofs; Lean for the gate\'s sufficient conditions and for the projected mixer (reported)', ''),
  ('EV-balance', 'O4', 'price', 'Evening Jan 1: enforcing balance on every walk costs the observer ambiguity; a sign-tracking credit cannot balance every walk (one model)', 'evening (R42-12, R42-14, R42-10)', 'written; Lean for the graph steps (reported)', ''),
- ('EV-adds', 'all', 'price', 'Evening Jan 1: source identity composes additively with the sign and with an occurrence record (two single-model cases)', 'evening (R44-20, R44-21, R44-35)', 'written; Lean, native (reported)', ''),
- ('EV-clash', 'all', 'countermodel', 'Evening Jan 1: two sharp optima cannot coexist on one interface; equal total parity cannot certify the factors (single models)', 'evening (R43-27, R41-17)', 'written (reported)', ''),
+ ('EV-adds', 'all', 'price', 'Evening Jan 1: reader R44\'s reading: in two single-model cases source identity adds to the sign, and to an occurrence record, at a summed price', 'evening (R44-20, R44-21, R44-35)', 'written counts; PairFold\'s policy lemma in Lean and its native controls, the Beal count by script (reported)', ''),
+ ('EV-clash', 'all', 'price', 'Evening Jan 1: two price optima of one service cannot both be met; a joint parity check cannot certify its parts (single models)', 'evening (R43-27, R41-17)', 'written (reported)', ''),
 ]
 EDGES += [('EV-progress', 'O1-happen', 'agrees'), ('EV-continuity', 'R4-subst', 'agrees'), ('EV-attach', 'P1-read', 'refines'), ('EV-balance', 'Q', 'agrees'), ('EV-adds', 'Q-join', 'agrees'), ('EV-clash', 'Q-join', 'agrees')]
+# late evening of Jan 1 (readers R46 to R51)
+LATE = [
+ ('NEXT-DISCOVERY-AND-CERTIFICATION (new math stuff)', 'observable-act (progress under a supplied law)', 'eeb234717', 'R47-15', 'With N steps, storage C and loss allowance L, the exact guarantee is S > N−1+2C+L. A deliberate stall at equality defeats a weak inequality.', {'O1': 'S'}),
+ ('Review Codex Sessions (child of source-continuity)', 'continuation (new lane)', '7d38eda27', 'R47-02', 'A particular material occupant need never occur in the state description.', {'O2': 'C'}),
+ ('hidden return', 'hidden-return (22)', 'ccdeb8214', 'R50-26', '**Theorem.** With at most eight effective writes after entry, a final grade triple $(X,Y,Z)=(7,122,58)$ forces the circuit $o,m,h,n,o$.', {'O2': 'D'}),
+ ('Chat casually in this fork', 'relational-origin (Origin 78, 79)', '70a9dba33', 'R50-05', '**Otherness and lawful composition do not force a refusal to persist at the same two roles.**', {'O1': 'C', 'O2': 'C'}),
+ ('claude/obelisk-framework-walkthrough (with Lincoln and Turok)', 'framework (steps 252, 256, 326, 334; Turok converse)', '049c34e3a', 'R46-05', 'As the primitives stand, the literal action would be a new primitive.', {'O3': 'S', 'O4': 'S'}),
+ ('entropy (handoff entropy section)', 'entropy (Reports 44d to 45e)', '2927c299f', 'R49-15', 'Both together leave **zero** dimensions, so equal phase frequency follows on these fixed sites even without a stochastic premise.', {'O4': 'D'}),
+ ('Ground in Obelisk research', 'pairfold-arithmetic (paper 15)', '4ffec6012', 'R50-39', '**The fourth-root repair breaks at the very next letter.**', {'O3': 'C'}),
+ ('obl research (WHOLE-BOARD priority A)', 'fork-beal-saturation (Report 23)', 'ce21ee528', 'R48-14', '**Sharp loss.** Exactly $2^b$ continuation classes remain. The largest class contains $2^{\\lfloor b^2/4\\rfloor}$ different intersections.', {}),
+ ('Explain current state and priorities', 'open-exploration (Finster 136 to 148)', '5d8a09da1', 'R48-23', '**The proposed wider interval $[23/200,3/20]$ remains open globally in this audit.**', {'O4': 'S'}),
+ ('(coordinating lane)', 'joint-acquisition (closed-actor note; whole-board note)', '06d46946b', 'R51-16', '**Every subspace L of U=span(e1,...,en) has a legal positive-turn history whose entire unsigned roster returns to its initial state, whose per-ordered-role call counts are identical for every L, and whose visited target span is exactly span(x,m,L).**', {'O1': 'P', 'O2': 'P'}),
+ ('claude/obl-language-walkthrough', 'obl-language (step 35 scoped)', '45883b4f5', 'R51-28', 'Everything below is derived for parents that are questions.', {'O3': 'S'}),
+]
+NODES += [
+ ('LT-progress', 'O1', 'supplied', 'Late Jan 1: progress with exact thresholds under a supplied law (hybrid model; observable-act)', 'late (R47-15, R47-17)', 'written; Lean for the finite cuts (reported)', ''),
+ ('LT-occupant', 'O2', 'countermodel', 'Late Jan 1: no material occupant need occur in the state description; identity returns only as an extra permission or output', 'late (R47-02, R47-10)', 'written (reported)', ''),
+ ('LT-budget', 'O2', 'derived', 'Late Jan 1: under a supplied work budget of eight writes, terminal grades force the circuit (the budget cannot be enforced passively)', 'late (R50-26, R50-33)', 'written; Lean for the obstruction (reported)', ''),
+ ('LT-newprim', 'O3', 'supplied', 'Late Jan 1: as the primitives stand, the literal action would be a new primitive (step 256)', 'late (R46-05, R46-06)', 'Lean for the act lemma; written for the rest (reported)', ''),
+ ('LT-pinned', 'O4', 'derived', 'Late Jan 1: on the 512-phase fixture two balance accounts leave zero free directions, so equal phase frequency follows (menu not all native)', 'late (R49-15, R49-20, R49-21)', 'written proofs; exhaustive scripts (reported)', ''),
+]
+EDGES += [('LT-progress', 'O1-happen', 'refines'), ('LT-occupant', 'R4-subst', 'agrees'), ('LT-budget', 'R4-subst', 'refines'), ('LT-newprim', 'P1-read', 'refines'), ('LT-pinned', 'Q-join', 'refines')]
 EDGES = [e if len(e) == 3 else (e[0], e[1], 'rests') for e in EDGES]
 ids = {n[0] for n in NODES}; assert all(a in ids and b in ids for a, b, k in EDGES)
 # ---------------------------------------------------------------- data files
@@ -334,9 +359,13 @@ md += ['', '# Later replies (Jan 1, afternoon round)', '', 'Read by readers R36 
        '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
 for lab, lane, head, rid, q, roles in AFTERNOON:
     md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o)) or 'none of the four'))
-md += ['', '# Later replies (Jan 1, evening round)', '', 'Read by readers R40 to R45; one key record per lane, quoted exactly (the Finster, Beal fork, Blueprint 27, papers-cross and Turok changes are priced outside the four obligations or restate earlier rows). A sixth coordinating note of the day (NEXT-DISCOVERY-AND-CERTIFICATION, 19:00 UTC) directs four lanes; two lanes read this deep pass first.', '',
+md += ['', '# Later replies (Jan 1, evening round)', '', 'Read by readers R40 to R45; one key record per lane, quoted exactly (the Finster and Blueprint 27 changes bear on none of the four; the Beal fork, papers-cross and Turok changes price or derive O3 in supplied models and get no row of their own). A sixth coordinating note of the day (NEXT-DISCOVERY-AND-CERTIFICATION, 19:00 UTC) directs four lanes; three lanes read this deep pass first (Correspondences 16, observable-act and the coordinating lane), and paper 16 and PairFold list it among their pins.', '',
        '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
 for lab, lane, head, rid, q, roles in EVENING:
+    md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o)) or 'none of the four'))
+md += ['', '# Later replies (Jan 1, late-evening round)', '', 'Read by readers R46 to R51; one key record per lane, quoted exactly (force-discovery, Blueprint 28, the Beal pick-up, paper 17 and observer-composition are priced outside the four obligations or restate earlier rows). The coordinating lane\'s whole-board note read this audit before restating its verdict.', '',
+       '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
+for lab, lane, head, rid, q, roles in LATE:
     md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o)) or 'none of the four'))
 open(os.path.join(here, 'RELEASES.md'), 'w', encoding='utf8').write('\n'.join(md) + '\n')
 data = {'title': 'Joint primitive-closure audit: dependency DAG (deep pass, 2027-01-01)', 'obligations': OBL, 'releases': RELEASES,
@@ -345,6 +374,7 @@ data = {'title': 'Joint primitive-closure audit: dependency DAG (deep pass, 2027
         'midday_replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in MIDDAY],
         'afternoon_replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in AFTERNOON],
         'evening_replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in EVENING],
+        'late_replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in LATE],
         'nodes': [dict(id=i, obligation=o, status=s, label=l, sources=src, evidence=ev, checked_here=v) for i, o, s, l, src, ev, v in NODES],
         'edges': [dict(source=a, target=b, kind=k) for a, b, k in EDGES]}
 json.dump(data, open(os.path.join(here, 'dag.json'), 'w', encoding='utf8'), indent=1, ensure_ascii=False)
