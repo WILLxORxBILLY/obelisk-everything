@@ -183,7 +183,7 @@ Answers the question at the end of audit section 11, for problem 3.
 - **With it every share goes to even at every moment** (`checks/EvenOnTheWay.lean`: `even_on_the_way`), once one whole pass is near enough. Shown near enough for two linked pairs and Origin's four rosters (`checks/LineScan.py`). One pair never settles.
 - **Rules that fail:** one that reads only meaning and depth (section 11's bound), and one where each thing in turn meets all that is there (from even to three to one, again in every round).
 - **Supplied:** the rule, and an order of the start. The order of the start is not needed after all (step 302).
-- **Open:** why that order.
+- **Open:** why that order. (Step 306: nothing that looks back a bounded way can do it.)
 - **Steps 290 and 294 rechecked here** (ActIsFact 16 and EvenOnTheWay 43 theorems as logged; both scans as logged; 71a with 33 and 72a with 5 judgments, each refused when flipped alone). Step 294's one-pair curve was recomputed independently (`closure/fcfs_check.py`): it ends at 50/92 and 882/5,084 and runs 0.222 to 0.543 and 0.173 to 0.538 inside the rounds. So "first come, first served", a full order read from the pasts, fixes the experienced share where rule (d) does not.
 
 ## The order rule without names (Jan 1, Pusey session, step 302)
@@ -193,3 +193,11 @@ Continues step 294, for problem 3.
 - **The order of the start was a name.** On two linked pairs it moves the shares inside a round, but not at its end, and all 120 orders go to even (`checks/StartOrderScan.py`).
 - **Less is not enough:** by depth, or by the depths of both makers, one level comes to be nearly all there is, and the order inside it is free.
 - **Supplied:** the rule itself. No names, no chance, no weight.
+
+## How far back an order rule must look (Jan 1, Pusey session, step 306)
+
+For problem 3, after step 302.
+- **Few kinds are not enough.** A rule that sorts each round into n levels leaves some share off even by a fixed amount, in some order inside its levels, in every late round (`checks/LookBack.lean`: `few_kinds`). It holds for rules with names as well.
+- **A look of fixed length is not enough.** Late in the register nearly all pasts look alike for any fixed number of steps down (`both_inside`, `steps_down`). Looking 3 steps down, one level is 0.82 of all there is in round 6; with the whole shape 0.0125 (`checks/LookBackScan.py`).
+- **So:** an even share at every moment, in the growing register in step, costs a look back without a bound, or chance. Step 302 shows that the whole shape is enough.
+- **Supplied still:** that there is such an order.
