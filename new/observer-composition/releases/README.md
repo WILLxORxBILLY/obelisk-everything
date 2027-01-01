@@ -1,3 +1,9 @@
+# Report 47 · A nonreal comparison from the eight
+
+[Main theorem](../REPORT-47.md) · [Orientation proof](../relative/Continuity.md) · [Exact 17/19 tradeoff](Proof-32e6b3d1.md) · [Print edition](Obelisk-47.pdf) · [Interactive geometry](../relative/index.html) · [64 histories](../relative/seam.html) · [Source receipt](Receipt-32e6b3d1.md)
+
+Download the [replayed source ZIP](obelisk-cross-term-32e6b3d1.zip) and [small one-link supplement](one-link-32e6b3d1.zip). Extract each separately. The [independent verifier](audit-32e6b3d1.py) in the supplement runs with Python 3.12 alone. For the full check run **bash REPLAY.sh** in the source folder. Pass the temporary directory printed after “Replaying in” to **python3 -I -B audit-native-32e6b3d1.py** in the supplement. See [requirements and check scope](../relative/ATLAS.md), [fresh run](offline-32e6b3d1.log), [additional native run](one-link-32e6b3d1.log) and [permutation audit](routes-32e6b3d1.log).
+
 # Report 46 · Which comparisons force a quantum realization?
 
 [Report](../REPORT-46.md) · [Print edition with proofs and plates](Obelisk-46.pdf) · [Eight live experiments](../quantum/index.html) · [Dependency and replay atlas](../quantum/ATLAS.md) · [Complete source ZIP](obelisk-reference-3d31f13b.zip) · [Fresh replay](offline-3d31f13b.log) · [Source receipt](Receipt-3d31f13b.md)
