@@ -120,6 +120,25 @@ signs to positions), never from the order of its writes. Chronology can be kept 
 the bank. The all-one case of Theorem A, where order is a pure sign, has no counterpart among guarded local writes. Observer 44
 treats the two-path cancellation law, and this result does not restate it.
 
+## 4c. Theorem E5 (derived, exact): the actual source through the excursion
+
+The admitted axis is the source. Substitute h + z for it, z silent to the square (z in Z = W-perp, 15 nonzero), and run the
+excursions of section 1 (`source_shift.py`, `source_shift2.py`, `source_shift3.py`, `source_shift4.py` and their `.json`).
+- **The excursion neither cleans nor hides the source.** Every run returns the start bank exactly, except that slot 8 still
+  holds h + z.
+- **The square's own comparisons never tell.** The distinguishing comparisons all involve slots outside the square, the
+  trusted outside reads of the four-read law (the note's common-shift result). Inside the square the substitute is a
+  same-image witness.
+- **The guard gives exactly one read for free.** Some writes become refused, since a refusal is a negative comparison. Over
+  every install of every case, the refused substitutes are exactly the 8 shifts with b(t0, z) = 1 for one vector t0
+  (t0 = 1 for bank E, 9 for bank U): one linear read on Z, however many excursions are run. On each bank, half or more of
+  the installs refuse no substitute at all.
+- **Three reads must be paid.** The other 7 substitutes, together with zero, form a subspace of dimension 3 that passes
+  every guard of every install. Catching them takes exactly 3 trusted reads: every 2 leave one unseen, and 3 suffice.
+  For bank E they can be comparisons with the bank's own outside slots 8, 16 and 128.
+So the four reads of the note's law split exactly into one supplied by the excursion's own guard and three that must be
+paid. Authenticating the source costs the same before, during or after the reversible excursion.
+
 ## 5. Exact costs: same-image witness against the actual object
 
 | what | same-image witness | cost to construct it | cost to obtain the actual |
@@ -127,6 +146,7 @@ treats the two-path cancellation law, and this result does not restate it.
 | that an excursion occurred, and which | the stopped world, or any other excursion | nothing (zero turns) | ⌈log2(N + 1)⌉ bits kept outside the bank: 4 to 13 |
 | signed trace after the return | the same excursion under convention B, or with one supplied sign flipped | one supplied sign | at most 4 bits under the best convention, relative to the actual start signs; 0 under B |
 | actual axes at the hold point | a common shift z | nothing (it passes every internal read) | 4 adaptive or 5 fixed trusted reads (common-shift contract) |
+| the actual source (admitted axis) | h + z, z silent to the square | nothing | 1 read supplied by the excursion's guard refusals, 3 paid trusted reads (exact) |
 | volume sign at the hold point | one install sign flipped, or one representative negated | one sign | one bit, relative to the actual retained representatives |
 
 ## 6. Consequence for the common target
@@ -150,6 +170,7 @@ lane's Theorem C (no readout retrieves the history).
 | free signs: 16 or 32 patterns, 3 classes; best convention at most 16 patterns | derived; exact |
 | hold volume ±1, path dependence, flip by one supplied sign | derived; exact (kernel-checked for E, h = 96) |
 | 4 adaptive / 5 fixed certification over 160 worlds | peer result, re-derived with own code |
+| the source through the excursion: returned intact; guard refusals = one linear read; 3 paid reads for the rest (E5) | derived; exact enumeration |
 | guarded writes cannot record their own order (E4) | derived (one-line proof); exhaustively replayed (about 27.5 million pairs) |
 | every undo uses the install's turns; reorderings only of disjoint, same-actor or same-target pairs | derived; exact enumeration |
 | the signed-turn rule G_j <- ε·i·G_i·G_j | **supplied** (a modelling choice consistent with the note's square-positive involutions); other signed rules not tested |

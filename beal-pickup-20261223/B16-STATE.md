@@ -51,6 +51,8 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
   - 40: A = [0, 0, 14, 21, 42, 42, 56] with a partner of 40 entries. Class 5 now has collisions from 40 on (was 54).
   - 47: A = [0, 0, 14, 14, 14, 35, 56] with a partner of 47 entries (section 40 had shown existence via Wooley's theorem).
 - **Open (6):** 23, 24, 26, 30, 33, 34.
+  - Symmetric pairs (section 45): impossible at 23, 24, 30 (16c) and now at 26 (cube-root law over all residues mod 30);
+    at 33 a symmetric short list must lie in c + 21·Z; at 34 the laws leave half the residue classes.
   - No local obstruction (section 41): for each, one explicit short list has non-singular solutions
     over the positive reals and every Q_p (`b16_open_local.py`, re-checked in
     `b16_open_local_recheck.out`). Forcing one of them needs a global argument.

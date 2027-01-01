@@ -3413,7 +3413,29 @@ cost of the actual reference against a same-image witness. Result, all exact on 
 - guarded writes cannot record their own order: the only reordering invisible in grades but visible in signs (two
   anticommuting actors writing one slot) is forbidden by the positivity guard itself (one-line proof; about 27.5 million
   pairs replayed). This is why an inverse-signed undo restores every sign.
+- the actual source: a substituted admitted axis h + z comes back intact in its slot; over all installs the guard's refusals
+  amount to exactly one linear read (8 of the 15 substitutes), and the other 7 need exactly 3 paid trusted reads: the
+  four-read law splits as 1 free + 3 paid.
 Kernel-checked core: `lean/ExcursionSigns.lean`. Document: `joint-excursion-20270101/EXCURSION-KEEPS-NO-RECORD-20270101.md`.
+
+## 45. Symmetric pairs at the open lengths, settled by the class laws (`b16_sym_classlaw.py`, `.out`, `.json`)
+
+A symmetric short list is c + 7·{0, ±a1, ±a2, ±a3}. The class laws at 2 (parity, mod 64), 3 (cube root) and 5 (fifth root)
+are necessary for any integer partner. They depend only on A's residues mod 2, 3 and 5, so on the a_i mod 30, and they are
+unchanged by translation, which permutes the classes of A and B together. So the 4,960 residue multisets (a1, a2, a3) mod 30
+cover every symmetric short list, of any size. Controls: the known symmetric partners at 39 (a = 1, 1, 2) and 71
+(a = 1, 1, 3) pass all three laws.
+- **m = 26: no symmetric pair exists, for any short list.** Every residue multiset fails the cube-root law at 3. (The
+  symmetric law of 16c had left 26 open for symmetric pairs.)
+- **m = 33, 40, 47:** only 110 multisets survive, all with every a_i divisible by 3. So a symmetric short list there lies in
+  c + 21·Z.
+- **m = 34:** the cube-root law allows every multiset; the parity law removes half (2,480 survive).
+- The symmetric hunt of section 42 agrees: at 26 the class laws removed all 12,306 symmetric short lists up to half-width 40,
+  and at 34 no symmetric partner has been found up to half-width 12 and beyond (run stopped, see section 42).
+
+Also recorded: adding the mod-7 law (r·c_r constant) and the cube-root splits as linear constraints to the B-only program
+(`b16_hunt_struct.py`) found the known partners no faster, and decided no undecided case that the plain program could not.
+The laws are implied by the integer equations; in this form they do not help the solver.
 
 ## 6. What is still open after this pass
 
