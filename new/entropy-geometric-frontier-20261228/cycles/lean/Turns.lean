@@ -121,6 +121,33 @@ theorem retained_control :
   have t := (menu_test _ (by intro i x; simp) _ _ (by intro x; cases x <;> decide)).mp h () false
   exact (by decide : true ≠ false) t.1
 
+/-- Any two cancelling integer readings on a reversible graph have
+constant product on each component. Take one reading to be the bipartition. -/
+theorem product_rigid {R : X → X → Prop} (sym : ∀ x y, R x y → R y x)
+    {s t : X → ℤ} (ok : Closed (Depart R s))
+    (alt : ∀ x y, R x y → t x + t y = 0)
+    {x y : X} {l : List X} {a : M} {E : X → X → M → Prop}
+    (proj : ∀ u v b, E u v b → R u v)
+    (w : Walk E x l y a) : s x * t x = s y * t y := by
+  induction w with
+  | nil => rfl
+  | @snoc y z _ _ _ _ e ih =>
+    have f := proj _ _ _ e
+    have hs := backtrack ok f (sym _ _ f)
+    have ht := alt _ _ f
+    rw [ih, show s z = -s y by omega, show t z = -t y by omega, neg_mul_neg]
+
+theorem even_reversal {R : X → X → Prop} (sym : ∀ x y, R x y → R y x)
+    {s t : X → ℤ} (alt : ∀ x y, R x y → t x + t y = 0)
+    {x y : X} {l : List X} {a : M} {E : X → X → M → Prop}
+    (proj : ∀ u v b, E u v b → R u v)
+    (w : Walk E x l y a) (same : t y = t x) (nt : t x ≠ 0)
+    (flip : s y = -s x) (ns : s x ≠ 0) : ¬ Closed (Depart R s) := by
+  intro ok
+  have h := product_rigid sym ok alt proj w
+  rw [same, flip, neg_mul] at h
+  exact (mul_ne_zero ns nt) (by omega)
+
 end R44
 
 #print axioms R44.backtrack
@@ -135,3 +162,5 @@ end R44
 #print axioms R44.alternating_control
 #print axioms R44.same_hit_control
 #print axioms R44.retained_control
+#print axioms R44.product_rigid
+#print axioms R44.even_reversal

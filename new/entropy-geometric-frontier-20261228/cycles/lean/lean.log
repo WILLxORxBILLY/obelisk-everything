@@ -26,7 +26,7 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o L
 'R44.limit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R44.uniform_bound_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 7 theorems in Limit
-0be3ed30e59131a756553d2b80f6d01af069e7749532bd83006e34e7db056de3  Turns.lean
+c8d7f38c0376bd292e1aa3544fb674daedcd62270e59f2049a90906b014e3e69  Turns.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Turns.olean Turns.lean
 'R44.backtrack' depends on axioms: [propext]
 'R44.alternate' depends on axioms: [propext]
@@ -40,7 +40,9 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o T
 'R44.alternating_control' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R44.same_hit_control' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R44.retained_control' depends on axioms: [propext, Classical.choice, Quot.sound]
-12 theorems in Turns
+'R44.product_rigid' depends on axioms: [propext, Quot.sound]
+'R44.even_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+14 theorems in Turns
 e05c1a794ee922eaac1fc9da4ec5a6eb9768404aceaeb5a99caedd88a7e7833e  Height.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Height.olean Height.lean
 'R44.along_image' does not depend on any axioms

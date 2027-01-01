@@ -2,12 +2,14 @@
 import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
-src=Path('Heights.obl').read_text()
-receipt=Path('height.json')
-expected=1243
+gauge='--gauge' in sys.argv
+src=Path('Gauge.obl' if gauge else 'Heights.obl').read_text()
+receipt=Path('gauge-receipts.json' if gauge else 'height.json')
+expected=24 if gauge else 1243
 h=lambda x:hashlib.sha256(x).hexdigest()
 neg=re.sub('^(prove|refute) ',lambda m:'refute 'if m[1]=='prove'else 'prove ',src,flags=re.M)
 bad=src.replace('other(sign,step)','other(sign,x0)')
+if gauge:bad=src.replace('other(ok0,expect0)','other(ok0,zero)')
 cases=[src,neg,bad]
 def verify(text,r):
     d=r['payload'];assert d['input']['source_sha256']==h(text.encode())

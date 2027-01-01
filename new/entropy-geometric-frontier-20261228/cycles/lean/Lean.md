@@ -1,6 +1,6 @@
 # Formal scope of the cycle test
 
-The [run](lean.log) checks 48 statements with Lean 4.36.0 and Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. From this directory set MATHLIB to the prepared checkout, then run `bash replay.sh | diff -u lean.log -`. The [driver](replay.sh) compiles into a fresh directory, treats warnings as errors and prints every theorem's axioms. Only the standard logical dependencies occur.
+The [run](lean.log) checks 50 statements with Lean 4.36.0 and Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. From this directory set MATHLIB to the prepared checkout, then run `bash replay.sh | diff -u lean.log -`. The [driver](replay.sh) compiles into a fresh directory, treats warnings as errors and prints every theorem's axioms. Only the standard logical dependencies occur.
 
 ## From local moves to the long run
 
@@ -8,7 +8,7 @@ The [run](lean.log) checks 48 statements with Lean 4.36.0 and Mathlib at fc4f59e
 
 [Limit](Limit.lean) takes integer charges bounded in absolute value by $C$. If every cycle cancels, every walk has absolute total at most $(n-1)C$. For a root reaching all vertices this is equivalent to uniform cancellation per step. Specifically, for each positive integer $k$, every sufficiently long walk starting there has $k$ times its absolute total strictly below its length. A violating cycle can be reached once and repeated arbitrarily often. The argument requires no transition weights. For a single fibre, mask charges outside it. The same partial sum bound gives vanishing bias per visit if that fibre receives unboundedly many visits. The premise of infinitely many visits is separate.
 
-[Turns](Turns.lean) gives the exact local test for symmetric move graphs. Charge each departure in the coordinate of its observed fibre. For nonzero integer signs a two-step return requires the same fibre and opposite signs at both ends. This local rule suffices. Every finite path has total zero or exactly the initial charge vector. The file checks a charged stationary edge, a two-state alternating example and failures obtained by retaining the state or assigning equal signs.
+[Turns](Turns.lean) gives the exact local test for symmetric move graphs. Charge each departure in the coordinate of its observed fibre. For nonzero integer signs a two-step return requires the same fibre and opposite signs at both ends. This local rule suffices. Every finite path has total zero or exactly the initial charge vector. The file checks a charged stationary edge, a two-state alternating example and failures obtained by retaining the state or assigning equal signs. For any two alternating integer readings, `product_rigid` proves that their product is constant along every projected walk. Hence `even_reversal` rules out a cancelling nonzero reading which changes sign while the bipartition returns.
 
 ## What a repair has to retain
 
