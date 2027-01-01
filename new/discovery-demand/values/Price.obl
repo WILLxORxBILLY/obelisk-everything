@@ -1,0 +1,17 @@
+model Price {
+ port [p,q]
+ compare = [2,1]
+}
+read parity = [1,0,1,0]
+read ask = [1,1,0,0]
+read diff = other(parity,ask)
+read same = other(diff,diff)
+read joint = change(parity,ask)
+prove force(parity,1,diff,"free")
+prove force(ask,1,diff,"free")
+refute covers(parity,diff)
+refute covers(ask,diff)
+prove covers([parity,ask],diff)
+prove force(joint,1,diff,0)
+rule = derive([parity,ask],diff)
+prove derive([parity,ask],diff)
