@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh stops · Obelisk 31</title>
+<style>
+:root{--ink:#112b40;--muted:#456174;--t:#006c61;--mist:#dceee8;--gold:#ad6307;--cream:#f6f3e9;--line:#d7e1e2;--red:#ab3928;--rust:#ffcc92}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f2;color:var(--ink);font:17px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--ink);color:white;padding:35px 4%}
+header>div,main{max-width:1170px;margin:auto}
+main{padding:14px}
+h1,h2,h3,p{margin:0 0 .65em}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(34px,5vw,65px)}h2{font-size:clamp(28px,3vw,43px)}
+header p{max-width:820px;color:#dce8ec} a{color:var(--t);text-underline-offset:.2em}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{color:#b1e8d8}
+.cap{font-size:13px;letter-spacing:.14em;font-weight:750;color:var(--t);text-transform:uppercase}
+header .cap{color:#8ce1cb}.cap i{color:#fdbf7f;font-style:normal}
+section{padding:clamp(15px,3vw,32px);background:white;margin-bottom:18px;border-radius:14px;border:1px solid #e0e7e5}
+button,select,input{font:inherit}button,select{cursor:pointer;padding:9px 13px;border-radius:6px;color:var(--ink);border:1px solid #a0b7ba;background:white;max-width:100%;font-size:16px}
+select{background:#f5f8f7}
+button:hover,select:hover{border-color:var(--t)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #efb25f;outline-offset:3px}
+button.on,button[aria-pressed=true],button.primary{color:white;background:var(--t);border-color:var(--t)}
+button:disabled{opacity:.4;cursor:default}.bar,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:20px 0;padding:12px 0;align-items:start}
+.stats b{font-size:28px;display:block;line-height:1.2}.stats span,small,.hint{font-size:14px;color:var(--muted)}
+label{font-size:14px;color:var(--muted);font-weight:650}
+label select{display:block;margin-top:4px;font-weight:500}
+.screen{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.screen>*{min-width:0}h3{font-size:20px}
+article{background:#f6f9f8;padding:18px;border-radius:10px;min-width:0}
+input[type=range]{width:100%;accent-color:var(--t);margin:4px 0 12px}
+#bits{display:grid;gap:4px;align-items:center;margin:14px 0}
+#bits>span{font-size:13px;color:var(--muted)}#bits>i{display:grid;place-items:center;border-radius:4px;font:600 17px/2 ui-monospace,monospace;font-style:normal;background:white}
+#bits>i.site{font-size:13px;background:transparent;line-height:1.5;color:var(--muted)}
+#bits>i.active{background:var(--mist)}#bits>i.flip{background:var(--t);color:white}
+#bits>i.tap{box-shadow:inset 0 -4px 0 #da8e35;background:var(--cream)}
+#bits>i.port{color:var(--t);font-weight:800;outline:1px solid var(--t)}
+#bits>i.off{color:#738793;font-weight:400}
+#bits>i.frame{background:#e3e7ed}
+.hot{color:var(--gold);font-weight:700}.ok{color:var(--t);font-weight:bold}.no{color:var(--red);font-weight:bold}
+.overflow{overflow:auto;padding:2px}
+#bits.wide{min-width:550px}
+.readout{color:var(--ink);background:var(--cream);border-radius:9px;padding:15px;margin:14px 0;overflow-wrap:anywhere}
+.readout p:last-child{margin:0}.tiny{font-size:12px}
+#counts{display:flex;gap:3px;align-items:flex-end;height:150px;border-bottom:1px solid var(--line);margin:8px 0}
+#counts button{flex:1;min-width:0;position:relative;height:100%;border-radius:2px;padding:0;border:none;background:transparent}
+#counts button:hover,#counts button.here{background:#e8f2ef}
+#counts i{display:block;position:absolute;bottom:23px;width:44%;left:4%;background:#ce8124}
+#counts i+i{left:52%;background:var(--t)}
+#counts span{position:absolute;bottom:0;left:0;right:0;font-size:12px}
+#counts button.here span{font-weight:800;color:var(--t)}
+footer{margin:20px 3% 60px;color:var(--muted)}
+.big{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-weight:700;font-size:clamp(18px,2vw,24px)}
+.gridbox{display:grid;grid-template-columns:repeat(5,minmax(36px,1fr));align-items:center;justify-items:center;row-gap:13px;margin:22px 0}
+.gridbox b{display:grid;place-items:center;background:var(--ink);color:white;border-radius:100%;width:48px;height:48px}
+.gridbox button{font-weight:bold;font-size:23px;width:100%;padding:0;height:36px;line-height:1.1}
+.gridbox button.vertical{width:36px;height:51px}
+#tests{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+#tests div{border-radius:7px;padding:10px;background:var(--mist);font-size:15px}
+#tests div.no{background:#f9e5dd}#tests strong{display:block;font-weight:650}
+#tests b{display:block;font-size:23px}
+dl{display:grid;grid-template-columns:1.3fr 1fr;margin:0 0 15px;gap:7px}
+dt{color:var(--muted)}dd{font-weight:700;margin:0}
+code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+details{padding-top:10px}summary{cursor:pointer;color:var(--t);font-weight:650}
+@media(max-width:850px){.screen{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}article{padding:12px}}
+@media(max-width:550px){header{padding:23px 5%}main{padding:9px}body{font-size:16px}
+#counts button:nth-child(even) span{display:none}#counts{gap:1px}#tests{grid-template-columns:1fr}#tests b{font-size:18px}
+#bits{gap:3px}#bits>i{font-size:14px}#bits>span{font-size:12px}#bits>i.site{font-size:10px}}
+@media print{body{background:white;font-size:12pt}header{padding:15px;color:var(--ink);background:white}
+header p, header .cap{color:var(--ink)}nav{display:none}section{break-before:page;overflow:visible}section:first-child{break-before:avoid}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div><p class="cap">Obelisk &nbsp; / &nbsp; Blueprint 31 &nbsp; <i>Executable atlas</i></p>
+<h1>What can fresh stops remember?</h1>
+<p>Every stroke draws a new prefix. Each tap reads one actual site and filters the surviving histories. Earlier choices are unavailable. Explore the conditional computation and the price of exact counting.</p>
+<nav><a href="#addition">01 · Addition</a><a href="#grid">02 · Precision</a><a href="#gate">03 · AND</a></nav>
+</div></header>
+<main>
+<section id="addition">
+<p class="cap">01 &nbsp; / &nbsp; Motion and reversal</p>
+<h2>Follow a single surviving history</h2>
+<p>Two logical bits occupy a line. One stays fixed at the end, the other receives their XOR. Each action may flip any prefix of its interval, including none. The script recomputes all legal alternatives and highlights the one that meets every tap.</p>
+<div class="bar">
+<label>Layout<select id="kind"><option value="compact">8 sites · widths 2 and 4</option><option value="uniform">14 sites · width 4 only</option></select></label>
+<label>Forward input<select id="input"><option>10</option><option>00</option><option>01</option><option>11</option></select></label>
+<label>Add<select id="direction"><option value="right">Right · A, A ⊕ B</option><option value="left">Left · A ⊕ B, B</option></select></label>
+<label>Program<select id="mode"><option value="f">Forward</option><option value="r">Reverse from output</option></select></label>
+</div>
+<div id="cost"></div>
+<div class="stats" id="stats"></div>
+<div class="screen">
+<article>
+<h3 id="phase"></h3>
+<div class="bar"><button id="prev">← Back</button><button id="next" class="primary">Next →</button><button id="end">Finish</button><button id="first">Start</button></div>
+<label for="stroke" id="strokeText">Step</label><input type="range" id="stroke" min="0" max="21" value="13">
+<div class="overflow"><div id="bits"></div></div>
+<div id="pathNote" class="hint"></div>
+<details><summary>Stop sequence and orientation</summary><p id="sequence"></p><p>Site zero is the leftmost and least significant bit. The tap row shows the expected raw value. At a compiled boundary the known frame gives the logical output by XOR. Between boundaries a projected pair may have moved away from the original data sites.</p></details>
+</article>
+<article><h3>After every tap block</h3><div class="hint"><span class="hot">■ Histories</span> &nbsp; <span class="ok">■ Distinct words</span></div>
+<div id="counts"></div>
+<p id="countsText"></p>
+<label>Alter the selected stroke<select id="fault"><option value="skip">Skip its tap block</option><option value="stale">Apply preceding taps</option><option value="flip">Invert first tap</option></select></label>
+<div class="readout" id="broken"></div>
+<small>The intervention reruns the whole program with one change. If two histories reach the same word, a future tap on that word cannot split them.</small>
+</article>
+</div>
+<p class="readout" id="answer"></p>
+<small>Back browses the trace. Reverse runs a second conditioned search from the raw output with fresh draws and reverse guards. Neither action restores rejected histories or provides a selector for the unique surviving path.</small>
+</section>
+<section id="grid">
+<p class="cap">02 &nbsp; / &nbsp; Width two</p><h2>One bit of support, many different counts</h2>
+<p>Each circular node is a site window ending at a zero tap. Toggle adjacent links. The schedule issues eight independent draws per enabled link, each touching its two endpoint windows. The all-zero history always works.</p>
+<div class="screen"><article><h3>Six windows, seven possible links</h3>
+<div id="mesh" class="gridbox"></div><div class="bar"><button id="full">All links</button><button id="empty">No links</button></div>
+<p id="sequence2" class="hint"></p></article>
+<article><h3>Exact history count</h3><div id="raw" class="big"></div>
+<div id="compare" class="readout"></div>
+<p id="digit"></p>
+<p class="hint">Average a ±1 sign per window. An edge contributes 3 if both signs are positive, and ±1 otherwise. The eighth power turns the latter values into 1. The lowest base-6,561 digit after multiplication by 64 counts sets with no selected edge.</p></article></div>
+</section>
+<section id="gate"><p class="cap">03 &nbsp; / &nbsp; Width four</p><h2>Try an inconsistent answer</h2>
+<p>The proposed output C must pass three ordered comparisons. Change any bit. The full compiled example recomputes the surviving population from fresh width-four draws and scalar tests.</p>
+<div class="bar"><button id="a"></button><button id="b"></button><button id="c"></button></div>
+<div id="tests"></div>
+<div class="readout" id="gateout"></div>
+<small id="gatecost"></small>
+</section>
+<footer>Offline atlas · The embedded operations come from <code>compiler/sweep.py</code> and <code>compiler/strict.py</code>. Counts are recomputed locally with integer arithmetic. The experiments use an explicit chronology and distinguish filtering from physical selection.</footer>
+</main><script>const packet={"edges":[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[4,5]],"g":{"compactleft":{"f":[[3,4,40,8],[3,4,80,80],[3,4,104,96],[3,4,16,16],[1,4,24,16],[4,2,0,0],[1,4,114,82],[0,2,0,0],[1,4,8,8],[3,2,18,2],[1,4,24,8],[1,4,2,0],[0,4,8,0],[1,4,19,17],[1,4,0,0],[4,2,24,16],[1,4,16,16],[3,4,106,98],[3,4,80,80],[3,4,40,8],[3,4,90,2]],"frame":[0,0,0,112,112,112,112,93,67,91,69,91,84,74,119,119,119,119,7,7,7,7],"n":8,"p":[2,5],"parts":[3,4,7,4,3],"r":[[3,4,40,8],[3,4,80,80],[3,4,106,98],[3,4,16,16],[1,4,24,16],[4,2,0,0],[1,4,19,17],[1,4,8,0],[0,4,2,0],[1,4,24,8],[1,4,18,2],[3,2,8,8],[1,4,0,0],[0,2,114,82],[1,4,0,0],[4,2,24,16],[1,4,16,16],[3,4,104,96],[3,4,80,80],[3,4,40,8],[3,4,219,0]]},"compactright":{"f":[[3,4,40,8],[3,4,80,80],[3,4,104,96],[3,4,16,16],[1,4,24,16],[4,2,0,0],[1,4,114,82],[4,2,0,0],[1,4,4,0],[1,2,18,16],[1,4,6,2],[1,4,16,0],[2,4,4,4],[1,4,50,32],[1,4,0,0],[4,2,24,0],[1,4,16,0],[3,4,106,66],[3,4,80,64],[3,4,40,40],[3,4,90,18]],"frame":[0,0,0,112,112,112,112,94,94,94,94,94,94,94,66,66,66,66,50,50,50,50],"n":8,"p":[2,5],"parts":[3,4,7,4,3],"r":[[3,4,40,40],[3,4,80,64],[3,4,106,66],[3,4,16,0],[1,4,24,0],[4,2,0,0],[1,4,50,32],[1,4,4,4],[2,4,16,0],[1,4,6,2],[1,4,18,16],[1,2,4,0],[1,4,0,0],[4,2,114,82],[1,4,0,0],[4,2,24,16],[1,4,16,16],[3,4,104,96],[3,4,80,80],[3,4,40,8],[3,4,219,0]]},"uniformleft":{"f":[[6,4,320,64],[6,4,640,640],[6,4,832,768],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,200],[0,4,2,2],[3,4,32,0],[5,4,200,136],[3,4,96,0],[3,4,8,0],[2,4,32,32],[3,4,76,68],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,424,8],[5,4,320,64],[5,4,160,160],[5,4,360,264],[6,4,640,640],[6,4,320,64],[6,4,704,0]],"frame":[0,0,0,896,896,896,576,576,576,576,711,703,863,807,863,867,795,607,607,607,607,927,927,927,31,31,31,31],"n":14,"p":[4,8],"parts":[6,4,7,4,6],"r":[[6,4,320,64],[6,4,640,640],[6,4,360,264],[5,4,160,160],[5,4,320,64],[5,4,424,8],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,76,68],[3,4,32,32],[2,4,8,0],[3,4,96,0],[3,4,200,136],[5,4,32,0],[3,4,2,2],[0,4,456,200],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,416,0],[5,4,320,64],[5,4,160,160],[5,4,832,768],[6,4,640,640],[6,4,320,64],[6,4,16111,0]]},"uniformright":{"f":[[6,4,320,64],[6,4,640,640],[6,4,832,768],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,200],[6,4,256,0],[3,4,16,16],[1,4,76,68],[3,4,24,24],[3,4,64,0],[4,4,16,0],[3,4,200,0],[3,4,32,32],[4,4,96,0],[3,4,64,0],[5,4,424,136],[5,4,320,0],[5,4,160,32],[5,4,360,328],[6,4,640,512],[6,4,320,0],[6,4,704,192]],"frame":[0,0,0,896,896,896,576,576,576,576,712,712,712,712,712,712,712,654,654,654,654,846,846,846,206,206,206,206],"n":14,"p":[4,8],"parts":[6,4,7,4,6],"r":[[6,4,320,0],[6,4,640,512],[6,4,360,328],[5,4,160,32],[5,4,320,0],[5,4,424,136],[5,4,64,0],[3,4,96,0],[4,4,32,32],[3,4,200,0],[3,4,16,0],[4,4,64,0],[3,4,24,24],[3,4,76,68],[1,4,16,16],[3,4,256,0],[6,4,456,200],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,416,0],[5,4,320,64],[5,4,160,160],[5,4,832,768],[6,4,640,640],[6,4,320,64],[6,4,16111,0]]}},"meet":{"alt":[0,0,4096,4096],"j":1072,"s":[[4,4,32,0],[8,4,512,0],[12,4,8192,0],[6,4,320,64],[6,4,640,640],[6,4,832,768],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,200],[6,4,256,0],[3,4,16,16],[1,4,76,68],[3,4,24,24],[3,4,64,0],[4,4,16,0],[3,4,200,0],[0,4,2,0],[3,4,32,0],[5,4,200,64],[3,4,96,64],[3,4,8,8],[2,4,32,32],[3,4,76,8],[6,4,256,0],[3,4,16,0],[1,4,76,4],[3,4,24,8],[3,4,64,64],[4,4,16,16],[3,4,200,192],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,424,8],[5,4,320,64],[5,4,160,160],[5,4,360,264],[6,4,640,640],[6,4,320,64],[6,4,704,0],[10,4,5120,1024],[10,4,10240,10240],[10,4,13312,12288],[9,4,2560,2560],[9,4,5120,1024],[9,4,6656,0],[9,4,1024,1024],[7,4,1536,1024],[8,4,512,512],[7,4,7296,3200],[10,4,4096,0],[7,4,256,256],[5,4,1216,1088],[7,4,384,384],[7,4,1024,0],[8,4,256,0],[7,4,3200,0],[4,4,32,0],[7,4,512,0],[9,4,3200,1024],[7,4,1536,1024],[7,4,128,128],[6,4,512,512],[7,4,1216,128],[10,4,4096,0],[7,4,256,0],[5,4,1216,64],[7,4,384,128],[7,4,1024,1024],[8,4,256,256],[7,4,3200,3072],[7,4,512,512],[8,4,1536,1024],[7,4,1024,1024],[9,4,6784,128],[9,4,5120,1024],[9,4,2560,2560],[9,4,5760,4224],[10,4,10240,10240],[10,4,5120,1024],[10,4,11264,0],[14,4,81920,16384],[14,4,163840,163840],[14,4,212992,196608],[13,4,40960,40960],[13,4,81920,16384],[13,4,106496,0],[13,4,16384,16384],[11,4,24576,16384],[12,4,8192,8192],[11,4,116736,51200],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,17408],[11,4,6144,6144],[11,4,16384,0],[12,4,4096,0],[11,4,51200,0],[11,4,8192,8192],[12,4,24576,0],[11,4,16384,0],[13,4,108544,34816],[13,4,81920,0],[13,4,40960,8192],[13,4,92160,83968],[14,4,163840,131072],[14,4,81920,0],[14,4,180224,49152],[10,4,5120,0],[10,4,10240,8192],[10,4,13312,13312],[9,4,2560,0],[9,4,5120,0],[9,4,6656,2560],[9,4,1024,0],[7,4,1536,512],[8,4,512,0],[7,4,7296,0],[10,4,4096,0],[7,4,256,0],[5,4,1216,128],[7,4,384,0],[7,4,1024,1024],[8,4,256,256],[7,4,3200,3200],[4,4,32,32],[7,4,512,512],[9,4,3200,2176],[7,4,1536,512],[7,4,128,0],[6,4,512,0],[7,4,1216,1088],[10,4,4096,0],[7,4,256,256],[5,4,1216,1152],[7,4,384,256],[7,4,1024,0],[8,4,256,0],[7,4,3200,128],[7,4,512,0],[8,4,1536,512],[7,4,1024,0],[9,4,6784,2560],[9,4,5120,0],[9,4,2560,0],[9,4,5760,5632],[10,4,10240,8192],[10,4,5120,0],[10,4,11264,3072],[6,4,320,64],[6,4,640,128],[6,4,832,256],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,192],[6,4,256,0],[3,4,16,0],[1,4,76,72],[3,4,24,0],[3,4,64,0],[4,4,16,16],[3,4,200,8],[0,4,2,2],[3,4,32,0],[5,4,200,72],[3,4,96,64],[3,4,8,0],[2,4,32,32],[3,4,76,4],[6,4,256,0],[3,4,16,16],[1,4,76,8],[3,4,24,16],[3,4,64,64],[4,4,16,0],[3,4,200,200],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,424,0],[5,4,320,64],[5,4,160,160],[5,4,360,256],[6,4,640,128],[6,4,320,64],[6,4,704,512],[14,4,81920,0],[14,4,163840,131072],[14,4,212992,212992],[13,4,40960,8192],[13,4,81920,0],[13,4,106496,32768],[13,4,16384,0],[11,4,24576,0],[12,4,8192,8192],[11,4,116736,0],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,2048],[11,4,6144,4096],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,51200],[8,4,512,512],[11,4,8192,0],[13,4,51200,34816],[11,4,24576,0],[11,4,2048,0],[10,4,8192,8192],[11,4,19456,17408],[14,4,65536,0],[11,4,4096,0],[9,4,19456,18432],[11,4,6144,0],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,2048],[11,4,8192,8192],[12,4,24576,0],[11,4,16384,0],[13,4,108544,32768],[13,4,81920,0],[13,4,40960,8192],[13,4,92160,81920],[14,4,163840,131072],[14,4,81920,0],[14,4,180224,49152],[18,4,1310720,262144],[18,4,2621440,2621440],[18,4,3407872,3145728],[17,4,655360,655360],[17,4,1310720,262144],[17,4,1703936,0],[17,4,262144,262144],[15,4,393216,262144],[16,4,131072,131072],[15,4,1867776,786432],[18,4,1048576,0],[15,4,65536,65536],[13,4,311296,294912],[15,4,98304,65536],[15,4,262144,0],[16,4,65536,0],[15,4,819200,32768],[15,4,131072,131072],[16,4,393216,0],[15,4,262144,0],[17,4,1736704,524288],[17,4,1310720,0],[17,4,655360,131072],[17,4,1474560,1310720],[18,4,2621440,2097152],[18,4,1310720,0],[18,4,2883584,786432],[14,4,81920,16384],[14,4,163840,163840],[14,4,212992,196608],[13,4,40960,32768],[13,4,81920,16384],[13,4,106496,8192],[13,4,16384,16384],[11,4,24576,24576],[12,4,8192,0],[11,4,116736,51200],[14,4,65536,0],[11,4,4096,0],[9,4,19456,17408],[11,4,6144,2048],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,0],[8,4,512,0],[11,4,8192,8192],[13,4,51200,16384],[11,4,24576,24576],[11,4,2048,2048],[10,4,8192,0],[11,4,19456,2048],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,1024],[11,4,6144,6144],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,49152],[11,4,8192,0],[12,4,24576,24576],[11,4,16384,16384],[13,4,108544,10240],[13,4,81920,16384],[13,4,40960,32768],[13,4,92160,75776],[14,4,163840,163840],[14,4,81920,16384],[14,4,180224,0],[18,4,1310720,0],[18,4,2621440,2097152],[18,4,3407872,3407872],[17,4,655360,131072],[17,4,1310720,0],[17,4,1703936,524288],[17,4,262144,0],[15,4,393216,0],[16,4,131072,131072],[15,4,1867776,32768],[16,4,458752,0],[10,4,5120,0],[10,4,10240,0],[10,4,13312,5120],[9,4,2560,0],[9,4,5120,0],[9,4,6656,2560],[9,4,1024,0],[7,4,1536,512],[8,4,512,0],[7,4,7296,128],[10,4,4096,0],[7,4,256,256],[5,4,1216,64],[7,4,384,384],[7,4,1024,1024],[8,4,256,0],[7,4,3200,3072],[4,4,32,0],[7,4,512,512],[9,4,3200,2048],[7,4,1536,512],[7,4,128,128],[6,4,512,0],[7,4,1216,1152],[10,4,4096,0],[7,4,256,0],[5,4,1216,1088],[7,4,384,128],[7,4,1024,0],[8,4,256,256],[7,4,3200,0],[7,4,512,0],[8,4,1536,512],[7,4,1024,0],[9,4,6784,2688],[9,4,5120,0],[9,4,2560,0],[9,4,5760,5760],[10,4,10240,0],[10,4,5120,0],[10,4,11264,11264],[14,4,81920,16384],[14,4,163840,131072],[14,4,212992,196608],[13,4,40960,0],[13,4,81920,16384],[13,4,106496,40960],[13,4,16384,16384],[11,4,24576,24576],[12,4,8192,0],[11,4,116736,16384],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,18432],[11,4,6144,4096],[11,4,16384,0],[12,4,4096,0],[11,4,51200,34816],[11,4,8192,0],[12,4,24576,8192],[11,4,16384,0],[13,4,108544,8192],[13,4,81920,0],[13,4,40960,32768],[13,4,92160,90112],[14,4,163840,163840],[14,4,81920,0],[14,4,180224,16384],[10,4,5120,1024],[10,4,10240,2048],[10,4,13312,4096],[9,4,2560,2560],[9,4,5120,1024],[9,4,6656,0],[9,4,1024,1024],[7,4,1536,1024],[8,4,512,512],[7,4,7296,3072],[10,4,4096,0],[7,4,256,0],[5,4,1216,1152],[7,4,384,0],[7,4,1024,0],[8,4,256,256],[7,4,3200,128],[4,4,32,32],[7,4,512,0],[9,4,3200,1152],[7,4,1536,1024],[7,4,128,0],[6,4,512,512],[7,4,1216,64],[10,4,4096,0],[7,4,256,256],[5,4,1216,128],[7,4,384,256],[7,4,1024,1024],[8,4,256,0],[7,4,3200,3200],[7,4,512,512],[8,4,1536,1024],[7,4,1024,1024],[9,4,6784,0],[9,4,5120,1024],[9,4,2560,2560],[9,4,5760,4096],[10,4,10240,2048],[10,4,5120,1024],[10,4,11264,8192],[14,4,81920,0],[14,4,163840,163840],[14,4,212992,212992],[13,4,40960,32768],[13,4,81920,0],[13,4,106496,8192],[13,4,16384,0],[11,4,24576,8192],[12,4,8192,0],[11,4,116736,34816],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,1024],[11,4,6144,6144],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,16384],[8,4,512,0],[11,4,8192,8192],[13,4,51200,0],[11,4,24576,8192],[11,4,2048,2048],[10,4,8192,0],[11,4,19456,18432],[14,4,65536,0],[11,4,4096,0],[9,4,19456,17408],[11,4,6144,2048],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,32768],[11,4,8192,0],[12,4,24576,8192],[11,4,16384,0],[13,4,108544,10240],[13,4,81920,0],[13,4,40960,32768],[13,4,92160,92160],[14,4,163840,163840],[14,4,81920,0],[14,4,180224,16384],[18,4,1310720,262144],[18,4,2621440,524288],[18,4,3407872,1048576],[17,4,655360,655360],[17,4,1310720,262144],[17,4,1703936,0],[17,4,262144,262144],[15,4,393216,262144],[16,4,131072,131072],[15,4,1867776,819200],[18,4,1048576,0],[15,4,65536,65536],[13,4,311296,262144],[15,4,98304,98304],[15,4,262144,0],[16,4,65536,0],[15,4,819200,0],[15,4,131072,131072],[16,4,393216,0],[15,4,262144,0],[17,4,1736704,557056],[17,4,1310720,0],[17,4,655360,131072],[17,4,1474560,1343488],[18,4,2621440,0],[18,4,1310720,0],[18,4,2883584,2883584],[14,4,81920,16384],[14,4,163840,131072],[14,4,212992,196608],[13,4,40960,8192],[13,4,81920,16384],[13,4,106496,32768],[13,4,16384,16384],[11,4,24576,16384],[12,4,8192,8192],[11,4,116736,16384],[14,4,65536,0],[11,4,4096,0],[9,4,19456,18432],[11,4,6144,0],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,34816],[8,4,512,512],[11,4,8192,0],[13,4,51200,51200],[11,4,24576,16384],[11,4,2048,0],[10,4,8192,8192],[11,4,19456,1024],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,2048],[11,4,6144,4096],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,18432],[11,4,8192,8192],[12,4,24576,16384],[11,4,16384,16384],[13,4,108544,32768],[13,4,81920,16384],[13,4,40960,8192],[13,4,92160,65536],[14,4,163840,131072],[14,4,81920,16384],[14,4,180224,32768],[18,4,1310720,0],[18,4,2621440,0],[18,4,3407872,1310720],[17,4,655360,131072],[17,4,1310720,0],[17,4,1703936,524288],[17,4,262144,0],[15,4,393216,0],[16,4,131072,131072],[15,4,1867776,0],[16,4,458752,0],[6,4,320,64],[6,4,640,640],[6,4,832,768],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,200],[6,4,256,0],[3,4,16,16],[1,4,76,68],[3,4,24,24],[3,4,64,0],[4,4,16,0],[3,4,200,0],[0,4,2,0],[3,4,32,0],[5,4,200,64],[3,4,96,64],[3,4,8,8],[2,4,32,32],[3,4,76,8],[6,4,256,0],[3,4,16,0],[1,4,76,4],[3,4,24,8],[3,4,64,64],[4,4,16,16],[3,4,200,192],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,424,8],[5,4,320,64],[5,4,160,160],[5,4,360,264],[6,4,640,640],[6,4,320,64],[6,4,704,0],[10,4,5120,1024],[10,4,10240,10240],[10,4,13312,12288],[9,4,2560,2560],[9,4,5120,1024],[9,4,6656,0],[9,4,1024,1024],[7,4,1536,1024],[8,4,512,512],[7,4,7296,3200],[10,4,4096,0],[7,4,256,256],[5,4,1216,1088],[7,4,384,384],[7,4,1024,0],[8,4,256,0],[7,4,3200,0],[4,4,32,0],[7,4,512,0],[9,4,3200,1024],[7,4,1536,1024],[7,4,128,128],[6,4,512,512],[7,4,1216,128],[10,4,4096,0],[7,4,256,0],[5,4,1216,64],[7,4,384,128],[7,4,1024,1024],[8,4,256,256],[7,4,3200,3072],[7,4,512,512],[8,4,1536,1024],[7,4,1024,1024],[9,4,6784,128],[9,4,5120,1024],[9,4,2560,2560],[9,4,5760,4224],[10,4,10240,10240],[10,4,5120,1024],[10,4,11264,0],[14,4,81920,16384],[14,4,163840,163840],[14,4,212992,196608],[13,4,40960,40960],[13,4,81920,16384],[13,4,106496,0],[13,4,16384,16384],[11,4,24576,16384],[12,4,8192,8192],[11,4,116736,51200],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,17408],[11,4,6144,6144],[11,4,16384,0],[12,4,4096,0],[11,4,51200,0],[11,4,8192,8192],[12,4,24576,0],[11,4,16384,0],[13,4,108544,34816],[13,4,81920,0],[13,4,40960,8192],[13,4,92160,83968],[14,4,163840,131072],[14,4,81920,0],[14,4,180224,49152],[10,4,5120,0],[10,4,10240,8192],[10,4,13312,13312],[9,4,2560,0],[9,4,5120,0],[9,4,6656,2560],[9,4,1024,0],[7,4,1536,512],[8,4,512,0],[7,4,7296,0],[10,4,4096,0],[7,4,256,0],[5,4,1216,128],[7,4,384,0],[7,4,1024,1024],[8,4,256,256],[7,4,3200,3200],[4,4,32,32],[7,4,512,512],[9,4,3200,2176],[7,4,1536,512],[7,4,128,0],[6,4,512,0],[7,4,1216,1088],[10,4,4096,0],[7,4,256,256],[5,4,1216,1152],[7,4,384,256],[7,4,1024,0],[8,4,256,0],[7,4,3200,128],[7,4,512,0],[8,4,1536,512],[7,4,1024,0],[9,4,6784,2560],[9,4,5120,0],[9,4,2560,0],[9,4,5760,5632],[10,4,10240,8192],[10,4,5120,0],[10,4,11264,3072],[6,4,320,64],[6,4,640,128],[6,4,832,256],[5,4,160,160],[5,4,320,64],[5,4,416,0],[5,4,64,64],[3,4,96,64],[4,4,32,32],[3,4,456,192],[6,4,256,0],[3,4,16,0],[1,4,76,72],[3,4,24,0],[3,4,64,0],[4,4,16,16],[3,4,200,8],[0,4,2,2],[3,4,32,0],[5,4,200,72],[3,4,96,64],[3,4,8,0],[2,4,32,32],[3,4,76,4],[6,4,256,0],[3,4,16,16],[1,4,76,8],[3,4,24,16],[3,4,64,64],[4,4,16,0],[3,4,200,200],[3,4,32,32],[4,4,96,64],[3,4,64,64],[5,4,424,0],[5,4,320,64],[5,4,160,160],[5,4,360,256],[6,4,640,128],[6,4,320,64],[6,4,704,512],[14,4,81920,0],[14,4,163840,131072],[14,4,212992,212992],[13,4,40960,8192],[13,4,81920,0],[13,4,106496,32768],[13,4,16384,0],[11,4,24576,0],[12,4,8192,8192],[11,4,116736,0],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,2048],[11,4,6144,4096],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,51200],[11,4,8192,8192],[12,4,24576,16384],[11,4,16384,16384],[13,4,108544,0],[13,4,81920,16384],[13,4,40960,40960],[13,4,92160,65536],[14,4,163840,163840],[14,4,81920,16384],[14,4,180224,0],[10,4,5120,1024],[10,4,10240,10240],[10,4,13312,12288],[9,4,2560,2560],[9,4,5120,1024],[9,4,6656,0],[9,4,1024,1024],[7,4,1536,1024],[8,4,512,512],[7,4,7296,3200],[10,4,4096,0],[7,4,256,256],[5,4,1216,1088],[7,4,384,384],[7,4,1024,0],[8,4,256,0],[7,4,3200,0],[4,4,32,0],[7,4,512,0],[9,4,3200,1024],[7,4,1536,1024],[7,4,128,128],[6,4,512,512],[7,4,1216,128],[10,4,4096,0],[7,4,256,0],[5,4,1216,64],[7,4,384,128],[7,4,1024,1024],[8,4,256,256],[7,4,3200,3072],[7,4,512,512],[8,4,1536,1024],[7,4,1024,1024],[9,4,6784,128],[9,4,5120,1024],[9,4,2560,2560],[9,4,5760,4224],[10,4,10240,10240],[10,4,5120,1024],[10,4,11264,0],[14,4,81920,16384],[14,4,163840,163840],[14,4,212992,196608],[13,4,40960,40960],[13,4,81920,16384],[13,4,106496,0],[13,4,16384,16384],[11,4,24576,16384],[12,4,8192,8192],[11,4,116736,51200],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,17408],[11,4,6144,6144],[11,4,16384,0],[12,4,4096,0],[11,4,51200,0],[8,4,512,0],[11,4,8192,0],[13,4,51200,16384],[11,4,24576,16384],[11,4,2048,2048],[10,4,8192,8192],[11,4,19456,2048],[14,4,65536,0],[11,4,4096,0],[9,4,19456,1024],[11,4,6144,2048],[11,4,16384,16384],[12,4,4096,4096],[11,4,51200,49152],[11,4,8192,8192],[12,4,24576,16384],[11,4,16384,16384],[13,4,108544,2048],[13,4,81920,16384],[13,4,40960,40960],[13,4,92160,67584],[14,4,163840,163840],[14,4,81920,16384],[14,4,180224,0],[18,4,1310720,262144],[18,4,2621440,2621440],[18,4,3407872,3145728],[17,4,655360,655360],[17,4,1310720,262144],[17,4,1703936,0],[17,4,262144,262144],[15,4,393216,262144],[16,4,131072,131072],[15,4,1867776,819200],[18,4,1048576,0],[15,4,65536,65536],[13,4,311296,278528],[15,4,98304,98304],[15,4,262144,0],[16,4,65536,0],[15,4,819200,0],[15,4,131072,131072],[16,4,393216,0],[15,4,262144,0],[17,4,1736704,557056],[17,4,1310720,0],[17,4,655360,131072],[17,4,1474560,1343488],[18,4,2621440,2097152],[18,4,1310720,0],[18,4,2883584,786432],[14,4,81920,0],[14,4,163840,131072],[14,4,212992,212992],[13,4,40960,0],[13,4,81920,0],[13,4,106496,40960],[13,4,16384,0],[11,4,24576,8192],[12,4,8192,0],[11,4,116736,0],[14,4,65536,0],[11,4,4096,0],[9,4,19456,2048],[11,4,6144,0],[11,4,16384,16384],[12,4,4096,4096],[11,4,51200,51200],[8,4,512,512],[11,4,8192,8192],[13,4,51200,34816],[11,4,24576,8192],[11,4,2048,0],[10,4,8192,0],[11,4,19456,17408],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,18432],[11,4,6144,4096],[11,4,16384,0],[12,4,4096,0],[11,4,51200,2048],[11,4,8192,0],[12,4,24576,8192],[11,4,16384,0],[13,4,108544,40960],[13,4,81920,0],[13,4,40960,0],[13,4,92160,90112],[14,4,163840,131072],[14,4,81920,0],[14,4,180224,49152],[10,4,5120,1024],[10,4,10240,2048],[10,4,13312,4096],[9,4,2560,2560],[9,4,5120,1024],[9,4,6656,0],[9,4,1024,1024],[7,4,1536,1024],[8,4,512,512],[7,4,7296,3072],[10,4,4096,0],[7,4,256,0],[5,4,1216,1152],[7,4,384,0],[7,4,1024,0],[8,4,256,256],[7,4,3200,128],[4,4,32,32],[7,4,512,0],[9,4,3200,1152],[7,4,1536,1024],[7,4,128,0],[6,4,512,512],[7,4,1216,64],[10,4,4096,0],[7,4,256,256],[5,4,1216,128],[7,4,384,256],[7,4,1024,1024],[8,4,256,0],[7,4,3200,3200],[7,4,512,512],[8,4,1536,1024],[7,4,1024,1024],[9,4,6784,0],[9,4,5120,1024],[9,4,2560,2560],[9,4,5760,4096],[10,4,10240,2048],[10,4,5120,1024],[10,4,11264,8192],[14,4,81920,0],[14,4,163840,131072],[14,4,212992,212992],[13,4,40960,0],[13,4,81920,0],[13,4,106496,40960],[13,4,16384,0],[11,4,24576,8192],[12,4,8192,0],[11,4,116736,2048],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,1024],[11,4,6144,6144],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,49152],[8,4,512,0],[11,4,8192,8192],[13,4,51200,32768],[11,4,24576,8192],[11,4,2048,2048],[10,4,8192,0],[11,4,19456,18432],[14,4,65536,0],[11,4,4096,0],[9,4,19456,17408],[11,4,6144,2048],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,0],[11,4,8192,0],[12,4,24576,8192],[11,4,16384,0],[13,4,108544,43008],[13,4,81920,0],[13,4,40960,0],[13,4,92160,92160],[14,4,163840,131072],[14,4,81920,0],[14,4,180224,49152],[18,4,1310720,0],[18,4,2621440,2097152],[18,4,3407872,3407872],[17,4,655360,131072],[17,4,1310720,0],[17,4,1703936,524288],[17,4,262144,0],[15,4,393216,0],[16,4,131072,131072],[15,4,1867776,0],[18,4,1048576,0],[15,4,65536,65536],[13,4,311296,32768],[15,4,98304,65536],[15,4,262144,262144],[16,4,65536,0],[15,4,819200,819200],[15,4,131072,131072],[16,4,393216,262144],[15,4,262144,262144],[17,4,1736704,0],[17,4,1310720,262144],[17,4,655360,655360],[17,4,1474560,1048576],[18,4,2621440,2621440],[18,4,1310720,262144],[18,4,2883584,0],[14,4,81920,16384],[14,4,163840,163840],[14,4,212992,196608],[13,4,40960,40960],[13,4,81920,16384],[13,4,106496,0],[13,4,16384,16384],[11,4,24576,16384],[12,4,8192,8192],[11,4,116736,49152],[14,4,65536,0],[11,4,4096,0],[9,4,19456,18432],[11,4,6144,0],[11,4,16384,0],[12,4,4096,4096],[11,4,51200,2048],[8,4,512,512],[11,4,8192,0],[13,4,51200,18432],[11,4,24576,16384],[11,4,2048,0],[10,4,8192,8192],[11,4,19456,1024],[14,4,65536,0],[11,4,4096,4096],[9,4,19456,2048],[11,4,6144,4096],[11,4,16384,16384],[12,4,4096,0],[11,4,51200,51200],[11,4,8192,8192],[12,4,24576,16384],[11,4,16384,16384],[13,4,108544,0],[13,4,81920,16384],[13,4,40960,40960],[13,4,92160,65536],[14,4,163840,163840],[14,4,81920,16384],[14,4,180224,0],[18,4,1310720,262144],[18,4,2621440,2621440],[18,4,3407872,3145728],[17,4,655360,655360],[17,4,1310720,262144],[17,4,1703936,0],[17,4,262144,262144],[15,4,393216,262144],[16,4,131072,131072],[15,4,1867776,819200],[16,4,458752,327680],[0,0,4096,0],[4,4,48,0],[8,4,768,0],[12,4,12288,0],[15,4,491520,327680],[16,4,983040,786432],[18,4,3932160,2621440],[19,4,7864320,2097152],[21,4,31457280,0]],"stats":{"cells":26,"draw2":0,"draw4":1080,"parts":{"clear":3,"free":3,"order":3,"out":1,"reset":1,"right":8,"swap":20},"taps":2181}},"sites":[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]]};</script><script>"use strict";
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
+const wt=x=>x.toString(2).split('1').length-1;
+const at=(x,i)=>(x>>i)&1;
+const ones=(i,j)=>((1<<j)-1)<<i;
+const total=p=>[...p.values()].reduce((s,v)=>s+v,0n);
+const check=(ok,what)=>{if(!ok)throw Error(what)};
+function extend(p,[a,w,m,b]){
+ const q=new Map();
+ for(const [x,c] of p)for(let j=0;j<=w;j++){
+  const y=x^ones(a,j);
+  if((y&m)===b)q.set(y,(q.get(y)||0n)+c);
+ }
+ return q;
+}
+function steps(seq,start){
+ const all=[new Map([[start,1n]])];
+ for(const op of seq)all.push(extend(all.at(-1),op));
+ const last=all.at(-1),end=last.keys().next().value;
+ let path=null;
+ if(total(last)===1n){
+  const words=[end],stops=[];
+  for(let k=seq.length-1;k>=0;k--){
+   const [a,w]=seq[k],choices=[];
+   for(let j=0;j<=w;j++){
+    const x=words[0]^ones(a,j);
+    if(all[k].has(x))choices.push([j,x]);
+   }
+   check(choices.length===1,'predecessor not unique');
+   stops.unshift(choices[0][0]);words.unshift(choices[0][1]);
+  }
+  path={words,stops};
+ }
+ return {all,end,path,last,count:total(last)};
+}
+function runGate(g,input,mode){
+ const start=Number(input[0])<<g.p[0]|Number(input[1])<<g.p[1];
+ const f=steps(g.f,start);
+ check(f.count===1n,'forward multiplicity');
+ const isReverse=mode==='r';
+ const q=isReverse?steps(g.r,f.end):f;
+ check(q.count===1n,'inverse multiplicity');
+ if(isReverse)check(q.end===start&&q.path.stops.join()===[...f.path.stops].reverse().join(),'reverse');
+ const pair=x=>g.p.map(j=>at(x,j)).join('');
+ const frames=isReverse?[...g.frame].reverse():g.frame;
+ const op=g[mode],raw=q.end,offset=frames.at(-1);
+ const output=pair(raw^offset);
+ return {...q,g,frames,op,raw,offset,output,inpair:pair(q.path.words[0]^frames[0])};
+}
+function alt(q,t,kind){
+ const index=t-1;
+ if(t===0||(kind==='stale'&&t===1))return null;
+ let [l,w,m,b]=q.op[index];
+ if((kind==='flip'||kind==='skip')&&m===0)return null;
+ if(kind==='stale'){
+  const z=q.op[index-1];
+  m=z[2];b=z[3];
+ }else if(kind==='flip')b^=m&(-m);
+ else m=b=0;
+ const z=q.op.slice();z[index]=[l,w,m,b];
+ return steps(z,q.path.words[0]);
+}
+function drawGrid(data,active){
+ const cs=data.sites.map(([x,y])=>[x+y,4*(x-y)]);
+ const actions=cs.map(([i,t])=>[t+3,[0,0,1<<i,0]]);
+ const selected=data.edges.filter((edge,j)=>active>>j&1);
+ for(let [a,b] of selected){
+  let [i,t]=cs[a],[j,u]=cs[b];
+  for(let k=0;k<8;k++)actions.push([(t+u)/2,[Math.min(i,j),2,0,0]]);
+ }
+ actions.sort((a,b)=>a[0]-b[0]);
+ const q=steps(actions.map(x=>x[1]),0);
+ let sets=0;
+ for(let i=0;i<64;i++)if(selected.every(([a,b])=>!(at(i,a)&&at(i,b))))sets++;
+ const recovered=Number(64n*q.count%6561n);
+ check(q.count%2n===1n&&sets===recovered,'grid reduction');
+ return {sets,count:q.count,links:selected.length,n:actions.length};
+}
+function meet(data,a,b,c){
+ const d=data.meet;
+ let p=new Map([[0,1n]]),peak=1;
+ for(let [idx,op] of d.s.entries()){
+  if(idx===d.j&&c)op=d.alt;
+  if(idx<=1){
+   let [l,w,m,r]=op;op=[l,w,m|(1<<l),r|((idx?b:a)<<l)];
+  }
+  p=extend(p,op);peak=Math.max(peak,p.size);
+ }
+ const tests=[[a,c],[b,c],[1^a^c,b^c]];
+ const count=total(p);
+ check(count===BigInt(tests.every(([x,y])=>x>=y))&&count===BigInt(c===(a&b)),'AND');
+ return {count,peak,tests};
+}
+function page(){
+ let baseline;
+ const put=(id,z)=>$(id).textContent=z;
+ const add=(id,z)=>$(id).innerHTML=z;
+ function apply(){
+  const g=packet.g[$('kind').value+$('direction').value];
+  baseline=runGate(g,$('input').value,$('mode').value);
+  const q=baseline;
+  const cost=q.op.reduce((a,x)=>a*BigInt(x[1]+1),1n);
+  $('stroke').max=q.op.length;
+  put('cost',g.n+' sites · data at '+g.p.join(' and ')+' · '+q.op.length+' draws · '+q.op.reduce((s,x)=>s+wt(x[2]),0)+' tap bits · '+fmt(cost)+' stop tuples');
+  update();
+ }
+ function update(){
+  const q=baseline,g=q.g,t=Number($('stroke').value),N=q.op.length;
+  const l=q.path.words[t],s=q.path.stops[t-1]??0;
+  const [a,w,m,b]=q.op[t-1]||[0,0,0,0];
+  const fresh=ones(a,s);
+  const v=q.all[t],frames=q.frames,prev=q.path.words[Math.max(0,t-1)];
+  let title='Entrance',moved=0;
+  const labs=['Move together','Dock','Controlled addition','Undock','Separate'];
+  for(let [j,size] of g.parts.entries()){
+   if(t>moved&&t<=moved+size)title=labs[j];
+   moved+=size;
+  }
+  put('phase',t+' / '+N+'  ·  '+title);
+  put('strokeText',t?('Interval ['+a+', '+(a+w)+')   ·   stop '+s+'   ·   '+wt(m)+(wt(m)===1?' tap bit':' tap bits')):'Prepared raw word');
+  $('prev').disabled=t===0;$('next').disabled=t===N;
+  const stats=[['Input → output',q.inpair+' → '+q.output],['Draws completed',t],['Surviving histories',fmt(total(v))],['Distinct raw words',v.size]];
+  add('stats',stats.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b></div>').join(''));
+  const bits=$('bits');bits.classList.toggle('wide',g.n>8);bits.style.gridTemplateColumns='auto repeat('+g.n+',minmax(0,1fr))';
+  let body='';
+  function row(name,f){
+   body+='<span>'+name+'</span>';
+   for(let i=0;i<g.n;i++){
+    const [u,cl]=f(i);
+    body+='<i class="'+cl+'">'+u+'</i>';
+   }
+  }
+  row('Site',i=>[i,'site'+(g.p.includes(i)?' port':'')]);
+  row('Before',i=>[at(prev,i),'']);
+  row('Flip',i=>[at(fresh,i),at(fresh,i)?'flip':i>=a&&i<a+w?'active':'off']);
+  row('After',i=>[at(l,i),'']);
+  row('Taps',i=>[at(m,i)?at(b,i):'·',at(m,i)?'tap':'off']);
+  row('Frame',i=>[at(frames[t],i),'frame']);
+  row('XOR',i=>[at(l^frames[t],i),t===N&&g.p.includes(i)?'flip':'']);
+  bits.innerHTML=body;
+  put('pathNote','Raw word '+l+' ⊕ frame '+frames[t]+' = '+(l^frames[t])+'. '+(t&&t<N?'The frame tracks known corrections at this stage. The data sites are read at the endpoints.':'Outlined sites are the data positions.'));
+  put('sequence',q.path.stops.join(' · '));
+  let largest=Number(q.all.reduce((a,p)=>a>total(p)?a:total(p),0n));
+  add('counts',q.all.slice(1).map((p,i)=>{
+    const tag='Draw '+(i+1)+', '+total(p)+' histories on '+p.size+' words';
+    return '<button data-i="'+(i+1)+'" title="'+tag+'" aria-label="'+tag+'" class="'+(i+1===t?'here':'')+'"><i style="height:'+118*Number(total(p))/largest+'px"></i><i style="height:'+118*p.size/largest+'px"></i><span>'+(i+1)+'</span></button>';
+  }).join(''));
+  put('countsText','Peak '+largest+' histories. '+(t?('At this step '+fmt(total(q.all[t-1])*BigInt(w+1)-total(v))+' extensions fail the taps. '):'')+'Pick a bar to inspect its step.');
+  const z=alt(q,t,$('fault').value);
+  if(!z)put('broken','No applicable change here. Choose a later stroke with a tap.');
+  else{
+   const outcome=z.count===0n?'Empty':z.count===1n&&z.end===q.end?'Same terminal':z.count===1n?'Wrong terminal':'Multiple histories';
+   add('broken','<b>'+outcome+'</b><br>'+fmt(z.count)+(z.count===1n?' final history on ':' final histories on ')+z.last.size+(z.last.size===1?' raw word.':' raw words.')+(z.count===1n&&z.end===q.end?(z.path.stops.join()===q.path.stops.join()?' Same full stop sequence.':' Stop sequence changed.'):''));
+  }
+  add('answer','<strong>Final read</strong> &nbsp; '+q.raw+' ⊕ '+q.offset+' = '+(q.raw^q.offset)+'. The data sites read <b>'+q.output+'</b>. '+($('mode').value==='r'?'The inverse used fresh draws. Its stop sequence agrees with the reversed witness.':'Switch to Reverse to test recovery without supplying the previous stops.'));
+ }
+ function step(k){$('stroke').value=k;update()}
+ ['input','direction','mode','kind'].forEach(id=>$(id).onchange=apply);
+ $('stroke').oninput=update;$('fault').onchange=update;
+ $('prev').onclick=()=>step(+$('stroke').value-1);$('next').onclick=()=>step(+$('stroke').value+1);
+ $('first').onclick=()=>step(0);$('end').onclick=()=>step(baseline.op.length);
+ $('counts').onclick=e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)};
+ apply();
+ let active=127;
+ function grid(){
+  const Q=drawGrid(packet,active);
+  let h='';
+  packet.sites.forEach(([i,j],k)=>h+='<b style="grid-area:'+(2*j+1)+' / '+(2*i+1)+'">'+k+'</b>');
+  packet.edges.forEach(([a,b],k)=>{
+   const [x,y]=packet.sites[a],[u,v]=packet.sites[b],vert=x===u;
+   h+='<button style="grid-area:'+(y+v+1)+' / '+(x+u+1)+'" class="'+(vert?'vertical':'')+'" aria-label="Toggle link '+a+' to '+b+'" aria-pressed="'+!!at(active,k)+'" data-id="'+k+'">'+(at(active,k)?vert?'│':'─':'+')+'</button>';
+  });
+  add('mesh',h);put('sequence2',Q.links+' links · '+(Q.n-6)+' fresh draws · 6 zero taps. The rotated coordinates assign each vertex (x,y) to site x+y and center time 4(x−y).');
+  put('raw',fmt(Q.count));put('compare','Support yes · Parity odd · '+Q.sets+' independent sets');
+  put('digit','64 × count mod 6,561 = '+Q.sets+'. Verified against all 64 vertex subsets.');
+ }
+ $('mesh').onclick=e=>{if(e.target.dataset.id!=null){active^=1<<Number(e.target.dataset.id);grid()}};
+ $('empty').onclick=()=>{active=0;grid()};$('full').onclick=()=>{active=127;grid()};grid();
+ let abc=[1,1,0];
+ function gate(){
+  const z=meet(packet,...abc);
+  ['a','b','c'].forEach((id,i)=>{put(id,['Input A','Input B','Propose C'][i]+' = '+abc[i]);$(id).setAttribute('aria-pressed',abc[i]?'true':'false')});
+  add('tests',z.tests.map(([x,y],j)=>'<div class="'+(x>=y?'ok':'no')+'"><strong>'+['A ≥ C','B ≥ C','1 ⊕ A ⊕ C ≥ B ⊕ C'][j]+'</strong><b>'+x+' ≥ '+y+'</b>'+(x>=y?'Pass':'Fail')+'</div>').join(''));
+  put('gateout',(z.count?'One surviving history. All 26 sites return to zero.':'No compatible history.')+' Peak '+z.peak+' distinct raw words for this input.');
+  const c=packet.meet.stats;put('gatecost',c.cells+' sites · '+fmt(c.draw4)+' fresh width-four draws · '+fmt(c.taps+2)+' tap bits including two added data pins. The output is tested before the final clearing sequence.');
+ }
+ ['a','b','c'].forEach((id,i)=>$(id).onclick=()=>{abc[i]^=1;gate()});gate();
+}
+if(typeof window!=='undefined')page();
+if(typeof module!=='undefined')module.exports={runGate,alt,drawGrid,meet,total};
+</script></body></html>
+

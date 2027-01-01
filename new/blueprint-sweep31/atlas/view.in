@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh stops · Obelisk 31</title>
+<style>
+:root{--ink:#112b40;--muted:#456174;--t:#006c61;--mist:#dceee8;--gold:#ad6307;--cream:#f6f3e9;--line:#d7e1e2;--red:#ab3928;--rust:#ffcc92}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f2;color:var(--ink);font:17px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--ink);color:white;padding:35px 4%}
+header>div,main{max-width:1170px;margin:auto}
+main{padding:14px}
+h1,h2,h3,p{margin:0 0 .65em}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(34px,5vw,65px)}h2{font-size:clamp(28px,3vw,43px)}
+header p{max-width:820px;color:#dce8ec} a{color:var(--t);text-underline-offset:.2em}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{color:#b1e8d8}
+.cap{font-size:13px;letter-spacing:.14em;font-weight:750;color:var(--t);text-transform:uppercase}
+header .cap{color:#8ce1cb}.cap i{color:#fdbf7f;font-style:normal}
+section{padding:clamp(15px,3vw,32px);background:white;margin-bottom:18px;border-radius:14px;border:1px solid #e0e7e5}
+button,select,input{font:inherit}button,select{cursor:pointer;padding:9px 13px;border-radius:6px;color:var(--ink);border:1px solid #a0b7ba;background:white;max-width:100%;font-size:16px}
+select{background:#f5f8f7}
+button:hover,select:hover{border-color:var(--t)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #efb25f;outline-offset:3px}
+button.on,button[aria-pressed=true],button.primary{color:white;background:var(--t);border-color:var(--t)}
+button:disabled{opacity:.4;cursor:default}.bar,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:20px 0;padding:12px 0;align-items:start}
+.stats b{font-size:28px;display:block;line-height:1.2}.stats span,small,.hint{font-size:14px;color:var(--muted)}
+label{font-size:14px;color:var(--muted);font-weight:650}
+label select{display:block;margin-top:4px;font-weight:500}
+.screen{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.screen>*{min-width:0}h3{font-size:20px}
+article{background:#f6f9f8;padding:18px;border-radius:10px;min-width:0}
+input[type=range]{width:100%;accent-color:var(--t);margin:4px 0 12px}
+#bits{display:grid;gap:4px;align-items:center;margin:14px 0}
+#bits>span{font-size:13px;color:var(--muted)}#bits>i{display:grid;place-items:center;border-radius:4px;font:600 17px/2 ui-monospace,monospace;font-style:normal;background:white}
+#bits>i.site{font-size:13px;background:transparent;line-height:1.5;color:var(--muted)}
+#bits>i.active{background:var(--mist)}#bits>i.flip{background:var(--t);color:white}
+#bits>i.tap{box-shadow:inset 0 -4px 0 #da8e35;background:var(--cream)}
+#bits>i.port{color:var(--t);font-weight:800;outline:1px solid var(--t)}
+#bits>i.off{color:#738793;font-weight:400}
+#bits>i.frame{background:#e3e7ed}
+.hot{color:var(--gold);font-weight:700}.ok{color:var(--t);font-weight:bold}.no{color:var(--red);font-weight:bold}
+.overflow{overflow:auto;padding:2px}
+#bits.wide{min-width:550px}
+.readout{color:var(--ink);background:var(--cream);border-radius:9px;padding:15px;margin:14px 0;overflow-wrap:anywhere}
+.readout p:last-child{margin:0}.tiny{font-size:12px}
+#counts{display:flex;gap:3px;align-items:flex-end;height:150px;border-bottom:1px solid var(--line);margin:8px 0}
+#counts button{flex:1;min-width:0;position:relative;height:100%;border-radius:2px;padding:0;border:none;background:transparent}
+#counts button:hover,#counts button.here{background:#e8f2ef}
+#counts i{display:block;position:absolute;bottom:23px;width:44%;left:4%;background:#ce8124}
+#counts i+i{left:52%;background:var(--t)}
+#counts span{position:absolute;bottom:0;left:0;right:0;font-size:12px}
+#counts button.here span{font-weight:800;color:var(--t)}
+footer{margin:20px 3% 60px;color:var(--muted)}
+.big{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-weight:700;font-size:clamp(18px,2vw,24px)}
+.gridbox{display:grid;grid-template-columns:repeat(5,minmax(36px,1fr));align-items:center;justify-items:center;row-gap:13px;margin:22px 0}
+.gridbox b{display:grid;place-items:center;background:var(--ink);color:white;border-radius:100%;width:48px;height:48px}
+.gridbox button{font-weight:bold;font-size:23px;width:100%;padding:0;height:36px;line-height:1.1}
+.gridbox button.vertical{width:36px;height:51px}
+#tests{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+#tests div{border-radius:7px;padding:10px;background:var(--mist);font-size:15px}
+#tests div.no{background:#f9e5dd}#tests strong{display:block;font-weight:650}
+#tests b{display:block;font-size:23px}
+dl{display:grid;grid-template-columns:1.3fr 1fr;margin:0 0 15px;gap:7px}
+dt{color:var(--muted)}dd{font-weight:700;margin:0}
+code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+details{padding-top:10px}summary{cursor:pointer;color:var(--t);font-weight:650}
+@media(max-width:850px){.screen{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}article{padding:12px}}
+@media(max-width:550px){header{padding:23px 5%}main{padding:9px}body{font-size:16px}
+#counts button:nth-child(even) span{display:none}#counts{gap:1px}#tests{grid-template-columns:1fr}#tests b{font-size:18px}
+#bits{gap:3px}#bits>i{font-size:14px}#bits>span{font-size:12px}#bits>i.site{font-size:10px}}
+@media print{body{background:white;font-size:12pt}header{padding:15px;color:var(--ink);background:white}
+header p, header .cap{color:var(--ink)}nav{display:none}section{break-before:page;overflow:visible}section:first-child{break-before:avoid}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div><p class="cap">Obelisk &nbsp; / &nbsp; Blueprint 31 &nbsp; <i>Executable atlas</i></p>
+<h1>What can fresh stops remember?</h1>
+<p>Every stroke draws a new prefix. Each tap reads one actual site and filters the surviving histories. Earlier choices are unavailable. Explore the conditional computation and the price of exact counting.</p>
+<nav><a href="#addition">01 · Addition</a><a href="#grid">02 · Precision</a><a href="#gate">03 · AND</a></nav>
+</div></header>
+<main>
+<section id="addition">
+<p class="cap">01 &nbsp; / &nbsp; Motion and reversal</p>
+<h2>Follow a single surviving history</h2>
+<p>Two logical bits occupy a line. One stays fixed at the end, the other receives their XOR. Each action may flip any prefix of its interval, including none. The script recomputes all legal alternatives and highlights the one that meets every tap.</p>
+<div class="bar">
+<label>Layout<select id="kind"><option value="compact">8 sites · widths 2 and 4</option><option value="uniform">14 sites · width 4 only</option></select></label>
+<label>Forward input<select id="input"><option>10</option><option>00</option><option>01</option><option>11</option></select></label>
+<label>Add<select id="direction"><option value="right">Right · A, A ⊕ B</option><option value="left">Left · A ⊕ B, B</option></select></label>
+<label>Program<select id="mode"><option value="f">Forward</option><option value="r">Reverse from output</option></select></label>
+</div>
+<div id="cost"></div>
+<div class="stats" id="stats"></div>
+<div class="screen">
+<article>
+<h3 id="phase"></h3>
+<div class="bar"><button id="prev">← Back</button><button id="next" class="primary">Next →</button><button id="end">Finish</button><button id="first">Start</button></div>
+<label for="stroke" id="strokeText">Step</label><input type="range" id="stroke" min="0" max="21" value="13">
+<div class="overflow"><div id="bits"></div></div>
+<div id="pathNote" class="hint"></div>
+<details><summary>Stop sequence and orientation</summary><p id="sequence"></p><p>Site zero is the leftmost and least significant bit. The tap row shows the expected raw value. At a compiled boundary the known frame gives the logical output by XOR. Between boundaries a projected pair may have moved away from the original data sites.</p></details>
+</article>
+<article><h3>After every tap block</h3><div class="hint"><span class="hot">■ Histories</span> &nbsp; <span class="ok">■ Distinct words</span></div>
+<div id="counts"></div>
+<p id="countsText"></p>
+<label>Alter the selected stroke<select id="fault"><option value="skip">Skip its tap block</option><option value="stale">Apply preceding taps</option><option value="flip">Invert first tap</option></select></label>
+<div class="readout" id="broken"></div>
+<small>The intervention reruns the whole program with one change. If two histories reach the same word, a future tap on that word cannot split them.</small>
+</article>
+</div>
+<p class="readout" id="answer"></p>
+<small>Back browses the trace. Reverse runs a second conditioned search from the raw output with fresh draws and reverse guards. Neither action restores rejected histories or provides a selector for the unique surviving path.</small>
+</section>
+<section id="grid">
+<p class="cap">02 &nbsp; / &nbsp; Width two</p><h2>One bit of support, many different counts</h2>
+<p>Each circular node is a site window ending at a zero tap. Toggle adjacent links. The schedule issues eight independent draws per enabled link, each touching its two endpoint windows. The all-zero history always works.</p>
+<div class="screen"><article><h3>Six windows, seven possible links</h3>
+<div id="mesh" class="gridbox"></div><div class="bar"><button id="full">All links</button><button id="empty">No links</button></div>
+<p id="sequence2" class="hint"></p></article>
+<article><h3>Exact history count</h3><div id="raw" class="big"></div>
+<div id="compare" class="readout"></div>
+<p id="digit"></p>
+<p class="hint">Average a ±1 sign per window. An edge contributes 3 if both signs are positive, and ±1 otherwise. The eighth power turns the latter values into 1. The lowest base-6,561 digit after multiplication by 64 counts sets with no selected edge.</p></article></div>
+</section>
+<section id="gate"><p class="cap">03 &nbsp; / &nbsp; Width four</p><h2>Try an inconsistent answer</h2>
+<p>The proposed output C must pass three ordered comparisons. Change any bit. The full compiled example recomputes the surviving population from fresh width-four draws and scalar tests.</p>
+<div class="bar"><button id="a"></button><button id="b"></button><button id="c"></button></div>
+<div id="tests"></div>
+<div class="readout" id="gateout"></div>
+<small id="gatecost"></small>
+</section>
+<footer>Offline atlas · The embedded operations come from <code>compiler/sweep.py</code> and <code>compiler/strict.py</code>. Counts are recomputed locally with integer arithmetic. The experiments use an explicit chronology and distinguish filtering from physical selection.</footer>
+</main><script>const packet=__DATA__;</script><script>__JS__</script></body></html>
+
