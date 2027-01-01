@@ -1,0 +1,28 @@
+# Four start things in a row, each other to the next ones: p, q, r, s. The sixteen ordered pairs (i, j) of them.
+model Row {
+  port [p, q, r, s]
+  compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+}
+# the comparison of the two
+read two = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0]
+# is it the same one?
+read same = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+# what each of the two is to p, q, r and s
+read i_p = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read i_q = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read i_r = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read i_s = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read j_p = [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+read j_q = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+read j_r = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read j_s = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+# the comparison of the two alone does not tell if it is the same one
+refute covers([two], same)
+# if they are silent it stays open; if they are other it is not the same one
+prove force([two], 0, same, "free")
+prove force([two], 1, same, 0)
+# with what each is to all the others, it is told. That reads third things.
+prove covers([i_p, i_q, i_r, i_s, j_p, j_q, j_r, j_s], same)
+# and with fewer of them it is not
+refute covers([two, i_p, j_p], same)
+refute covers([two, i_p, i_q, j_p, j_q], same)

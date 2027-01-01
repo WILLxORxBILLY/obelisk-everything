@@ -299,6 +299,15 @@ Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; r
 - **Ellis, squared gap = count of comparings** (`56c44974e`, `Ways.square_is_a_count`, ways replay ok here): gap² = N² − 2·(pieces compared that come out other). So "P2 for prices" is dropped. What is left for the lengths: H-pieces plus "all ways, each once", which weights ways equally (a measure; framework reading: a new line unless the pieces are things).
 - **Turok, Common_12_Rounds and check_zsum8** (`d2d121a77`, rechecked here: 18 judgments, each refused when flipped alone; both `check_indep.py` runs and `check_zsum8.py` as logged; all five joint-* SHA256SUMS pass): the round-end record, read by depth under H-all, fixes step 58's counts and the bill (2, 10, 90). It fixes neither makers nor the order inside a round. A rival order makes the same 92 things, but its first 4 and first 12 are not round ends. On rank 8, all 1,044,480 cases with grades adding to nothing are 0110 or 1001, with the sign −h / +h. Note: `check_zsum8.py` needs `check_indep.py` beside it.
 
+## Can a price be a count of comparings? (Jan 1, Lincoln session; asked by the framework session, for Ellis runs 80 and 81)
+
+Full text: `new/price-count/README.md`; replay `new/price-count/replay.sh`. Audited twice by a separate agent before it was published.
+- **Yes (Ellis, run 81),** in one gap: its square is N² less twice the pairs of pieces that are other. This session's first answer, "it must be supplied", was too strong, and was not published.
+- **If all pieces are compared with all, the exact condition is:** turning one link around by itself never changes the count. Just then are the most pairs other where the squares are least, whatever is told (`AuditPieces.exactly`, any number of links and pieces). Link to link as a whole is enough (`Pieces.whole_links`). So pieces of two gaps may be compared, and links can be neighbours.
+- **All pieces of one pair:** the count sees the total of the gaps and no more (`Pieces.one_pair_picks_nothing`).
+- **What it costs:** then no comparing ties the + of one link to the + of the next (`AuditPieces.its_own_sign`). What is told of several gaps, with its signs, must come from elsewhere. And only the start pieces are counted; made things change the count.
+- **"The most others win" is supplied, and is not "each way once".** With unequal numbers of pieces they pick different ways: told 120, pieces 200 and 400: 60 and 60 against 40 and 80.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
