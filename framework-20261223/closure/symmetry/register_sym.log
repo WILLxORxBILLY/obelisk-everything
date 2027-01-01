@@ -1,0 +1,16 @@
+== G1 = {1, s}
+1. in step: 92 things at the end; per round (things, symmetries of the world, ready acts, kept ready acts, orbit sizes, round kept whole):
+   (2, 2, 2, 0, [2], True)
+   (4, 2, 8, 0, [2], True)
+   (12, 2, 80, 0, [2], True)
+2. one act at a time, a history that makes the least kept act: 90 acts (92 things); one kept act (forced): 1; several kept: 86; no kept act, supplied choice: 3, bits spent: 3
+3. fewest supplied bits to make every thing one act at a time (search described in fewest): 1; no history spends fewer than 1 in its first three acts
+4. after the first act [x, y], the kept ready acts: 5 (all: the world has no symmetry left)
+== G2 = {1, s, r, sr}
+1. in step: 92 things at the end; per round (things, symmetries of the world, ready acts, kept ready acts, orbit sizes, round kept whole):
+   (2, 4, 2, 0, [2], True)
+   (4, 4, 8, 0, [4], True)
+   (12, 4, 80, 0, [2, 4], True)
+2. one act at a time, a history that makes the least kept act: 90 acts (92 things); one kept act (forced): 2; several kept: 84; no kept act, supplied choice: 4, bits spent: 5
+3. fewest supplied bits to make every thing one act at a time (search described in fewest): 2; no history spends fewer than 2 in its first three acts
+4. after the first act [x, y], the kept ready acts: [('y', 'x')]

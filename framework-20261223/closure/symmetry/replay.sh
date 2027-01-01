@@ -6,7 +6,7 @@ set -uo pipefail
 cd "$(dirname "$0")"
 T=$(mktemp -d); fails=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
-for p in sym_runtime sym_general brute_check; do
+for p in sym_runtime sym_general brute_check register_sym; do
   python3 -I "$p.py" > "$T/$p.log" 2>&1 && cmp -s "$T/$p.log" "$p.log" && ok "$p.py reproduces $p.log" || bad "$p.py differs from $p.log"
 done
 cp -r obl "$T/obl.kept"; for f in PLATE-1-tie.svg PLATE-2-counts.svg PLATE-3-exits.svg; do cp "$f" "$T/$f.kept"; done
