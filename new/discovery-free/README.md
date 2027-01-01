@@ -34,6 +34,10 @@ Divide the named costs by each [paired saving](race/results.json) using the matc
 
 The original force semantics validate the finite demands. The controller relation, binary interface, definition of the readout, compiler families, resource metric and test workloads are supplied. The gate path also retains experimental search lengths, prefix choice and seeds. The direct compiler recovers the feature space from the raw bytes. No result here forces these engineering choices from ontology alone.
 
+## Standalone deployment and replication
+
+[Two-file build](standalone/README.md) uses only Python standard-library code, GCC and the raw bytes. A successful isolated process took [0.413 s](standalone.json) including compilation and 8192 checks. The header and coordinate files matched the research implementation exactly. The [detached checkout](repeat/README.md) reproduced the performance separation on both streams.
+
 ## Replay
 
 Use the [pinned environment](../discovery-speed/README.md#replay) including Git history for the pinned objects. Linux x86-64 with AVX-512 BW and VBMI, GFNI, BMI2, taskset, CPython 3.12.14, GCC and g++ 14.2.0, Lean 4.15.0, Cargo, Swift and Matplotlib 3.10.8. Enable assertions. From the repository root use

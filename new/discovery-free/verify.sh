@@ -43,6 +43,12 @@ for m in ['match','race']:
     assert a['checks']==b['checks'] and a['plans']==b['plans']
     assert [x['source'] for x in a['compiles']]==[x['source'] for x in b['compiles']]
 PY
+python3 -B portable.py "$d/build.py"
+cmp standalone/build.py "$d/build.py"
+cmp standalone/raw.bin "$F"
+python3 -I -S "$d/build.py" standalone/raw.bin "$d/isolated"
+cmp "$d/isolated/direct.h" direct47/direct.h
+cmp "$d/isolated/coordinates.json" direct47/coordinates.json
 python3 -B plot.py
 sha256sum --quiet -c SHA256SUMS
 echo 'Replay complete'
