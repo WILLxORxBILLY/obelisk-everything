@@ -248,3 +248,13 @@ Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; r
 - **What is supplied now:** H-pieces (a gap is such a count, as many pieces for each link), and each way once. The second is a measure and not H-all (corrected after the framework session's recheck). H-pieces is not forced by the core, which has no lengths; but the core makes numbers only by counting.
 - **It can fail.** A single way strays from the mean by about the root of the number of pieces. So each cut brings noise.
 - **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?
+
+## What are the pieces? (Jan 1, Ellis session, run 82; hard problem 3)
+
+Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13; replay `closure/rings/replay.sh`. Test proposed by the framework session. Weak news, in the added formulation.
+- **The pieces can be the signs of the rings round a link.** Each is plus or minus, is a fact and no name (`Rings.no_name`), and over all picks two different rings have nothing to do with each other, also when they share things (`two_rings`). So counts of them are such gaps as run 81 needs (`ring_gaps_are_least`). That a gap *is* such a count is not shown.
+- **In the whole there is no bend.** H-all makes both twins of each thing, [p, q] and [q, p]. Then every ring is as often plus as minus (`all_is_even`). A bend is there only for one who holds one of each two twins: a pick.
+- **So "each way once" does not become H-all.** It becomes "each pick of twins once". The picks are made of things, but a pick is not a thing. It stays supplied. This is the class question of audit 14a in other words.
+- **Lengths:** the signs have as many identities at each place as gaps from lengths, three (204 and 195 on 64 places, 300 and 291 on 96). At odd places they are the same. At even places they are not, so there it must be asked that the counts come from lengths.
+- **Two open numbers:** the identities are in whole numbers for length x gap, and two links in line share one ring, so an edge link counts half if each ring counts once. That rule has 1.18 to 1.23 times the least squared gaps (five waves).
+- **Open:** how many rings there are; why zero is the even mixture. **Next:** who holds one twin of each? Is a thing's own past a pick?
