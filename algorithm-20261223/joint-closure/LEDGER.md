@@ -151,7 +151,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 - assignments = setup + per-request + 2, the same 2 per session that accounts for the constant 28 in the totals;
 - Origin adds 4r + 2 turns;
 - the dual program's comparisons are setup plus 3r. | derived | `b20_checks.py` |
-| F8 | The historical Dwire and Blueprint 19 totals. | not rechecked (older pinned data) | open |
+| F8 | **The historical Dwire and Blueprint 19 totals.** All ten entries of the pinned matched totals are rebuilt exactly, field by field, from the pinned per-job costs (8 and 6 setups, 1,575 and 186 requests, one reuse per session where marked). Dwire is 'old+old' and Blueprint 19 is 'five+eight' with the direct variants, and both equal the frontier's rows and REPORT-20's first table. | derived | `b20_checks.py` |
 
 ## G. New results of this lane (J)
 
@@ -159,7 +159,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 |---|---|---|---|
 | J1 | **Native comparison sees only the parity of the cross matrix.** For every comparison structure, $\beta(x+y,z+w)$ is the XOR of the four parent comparisons. So native silence (0) covers the commuting pattern, the anticommuting pattern and 6 mixed ones. Odd parity forces a mixed pattern. | derived | Lean row 100; `native/Discriminator.obl`, 14 of 14 judgments |
 | J2 | **The four parent comparisons are necessary and sufficient to certify the class.** No three of them are enough. "UV is a scalar multiple of VU" costs exactly 2 `change` operations on them. This answers H's demand that a fixture "prove the native fixture has the stated relation". It needs parent receipts, not only contact actors. | derived | `native/Discriminator.obl` |
-| J3 | **The native state is the grade permutation only.** In the all-anticommuting chart, the F18 turn by a parent pair is a transposition. Disjoint pairs are natively silent although their lifts anticommute. On $K_4$ the native endpoint has 24 classes; the signed actions number 192 and the literal elements 384. | derived | Lean row 101; `native/LevelsK4.obl` |
+| J3 | **The native state is the grade permutation only.** In the all-anticommuting chart, the F18 turn by a parent pair is a transposition. Disjoint pairs are natively silent although their lifts anticommute. On $K_4$ the native endpoint has 24 classes; the signed actions number 192 and the literal elements 384. | derived | Lean rows 101 and 106 (row 106 for every chart: the turn by p + q swaps the parents and fixes every profile comparing equally with both, and disjoint contacts with all-one cross comparisons give the same native state in either order); `native/LevelsK4.obl` |
 | J4 | **The literal sign is a function of the issue record, not of the state.** For two disjoint contacts the phase is $\sum_{s<t}(1\oplus c_s)c_t$. A native `other`/`change` register computes it on every word. Its exact price is ⌊L/2⌋ products (checked for L = 2 to 5, both bounds). The endpoint never determines it, but it does determine whether reversal flips it ($n_an_b$ odd). | derived | Lean row 102; `native/Comparator2.obl` to `Comparator5.obl`, 75 of 75 judgments |
 | J5 | **In 5:47 AM terms.** On the pair (ab, ba), the endpoint leaves one bit unresolved under A2's fair two-point law. The issue record leaves none. Capacity is one bit. One bit of entropy appears only under that stated two-point law; no measure over histories is derived or used. | derived | `native/Comparator2.obl` (force free on the shared endpoint) |
 | J6 | **Compiler obligation of the phase cover (theorem 19.1 on the cover).** Take the native endpoint as the old name. The minimum extra width is 0 for native-only continuations, $\sum b_i(n_i-1)$ with ordinary signed readout, and $1+\sum b_i(n_i-1)$ with an anchored phase reply (at least two edges). Values: two disjoint edges 0/0/1; path, star and C₄ 0/0/1; triangle 0/2/3; $K_4$ 0/3/4. | derived | `native_comparator.py` section 5 |
@@ -182,7 +182,6 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- F8: the historical Dwire and Blueprint 19 totals, which Blueprint 20 cites for comparison.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)

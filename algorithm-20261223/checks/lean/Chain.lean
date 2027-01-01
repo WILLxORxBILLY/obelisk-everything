@@ -14142,6 +14142,39 @@ theorem mixed_cross : (B 3 39, B 35 39, B 3 103, B 35 103) = (false, true, false
     ∧ B 32 64 = false ∧ B 3 12 = false := by decide
 end Rank8
 
+/-! Row 106 (Jan 1 2027): the native turn of a positive parent pair, for every comparison structure. -/
+namespace Comparison
+variable {V : Type} (C : Comparison V)
+theorem zero_add_pair (x : V) : C.add C.zero x = x := by rw [C.add_comm, C.add_zero]
+/-- the turn by the sum of two positive parents exchanges them -/
+theorem pair_turn_swap (p q : V) (h : C.B p q = true) : C.T (C.add p q) p = q ∧ C.T (C.add p q) q = p := by
+  constructor
+  · unfold T
+    rw [C.B_add_left, C.B_self, C.B_symm q p, h]
+    simp only [Bool.false_xor, if_true]
+    rw [← C.add_assoc, C.add_self, zero_add_pair]
+  · unfold T
+    rw [C.B_add_left, h, C.B_self]
+    simp only [Bool.xor_false, if_true]
+    rw [C.add_comm p q, ← C.add_assoc, C.add_self, zero_add_pair]
+/-- and fixes every profile that compares equally with both -/
+theorem pair_turn_fix (p q r : V) (h : C.B p r = C.B q r) : C.T (C.add p q) r = r := by
+  unfold T; rw [C.B_add_left, h]; simp
+/-- two contacts whose cross comparisons have even parity commute natively, from every start -/
+theorem even_cross_commute (p q r s x : V)
+    (hpar : xor (xor (C.B p r) (C.B p s)) (xor (C.B q r) (C.B q s)) = false) :
+    C.T (C.add p q) (C.T (C.add r s) x) = C.T (C.add r s) (C.T (C.add p q) x) := by
+  apply C.silent_commute
+  rw [C.B_add_left, C.B_add_right, C.B_add_right]
+  revert hpar; cases C.B p r <;> cases C.B p s <;> cases C.B q r <;> cases C.B q s <;> simp
+/-- in particular, disjoint contacts with all four cross comparisons 1 (the cover's coordinate-disjoint witness, whose
+literal lifts anticommute by row 99) give the same native state in either order -/
+theorem disjoint_contacts_same_state (p q r s x : V) (h1 : C.B p r = true) (h2 : C.B p s = true)
+    (h3 : C.B q r = true) (h4 : C.B q s = true) :
+    C.T (C.add p q) (C.T (C.add r s) x) = C.T (C.add r s) (C.T (C.add p q) x) :=
+  C.even_cross_commute p q r s x (by rw [h1, h2, h3, h4]; rfl)
+end Comparison
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -14603,3 +14636,7 @@ end ObeliskChain
 #print axioms ObeliskChain.Rank8.uniform_refinements
 #print axioms ObeliskChain.Rank8.no_uniform_involutive_receipt
 #print axioms ObeliskChain.Rank8.mixed_cross
+#print axioms ObeliskChain.Comparison.pair_turn_swap
+#print axioms ObeliskChain.Comparison.pair_turn_fix
+#print axioms ObeliskChain.Comparison.even_cross_commute
+#print axioms ObeliskChain.Comparison.disjoint_contacts_same_state

@@ -67,9 +67,11 @@ Comparison.conj ::
 Comparison.crossing :: 
 Comparison.detect_fails :: ∀ (e : V), e ∈ M → C.B e a = false ;; ∀ (e : V), e ∈ M → C.B e b = false
 Comparison.detect_works :: ∀ (e : V), e ∈ M → ∀ (e' : V), e' ∈ M → C.B e e' = false ;; ∀ (a b : V), (∀ (e : V), e ∈ M → C.B e a = false) → (∀ (e : V), e ∈ M → C.B e b = false) → C.B a b = false ;; C.B a b = true
+Comparison.disjoint_contacts_same_state :: C.B p r = true ;; C.B p s = true ;; C.B q r = true ;; C.B q s = true
 Comparison.edges :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero
 Comparison.effective_return :: 
 Comparison.equal_squares_iff :: ∀ (a b : V), q (C.add a b) = (q a ^^ q b ^^ C.B a b) ;; C.B v x = true
+Comparison.even_cross_commute :: (C.B p r ^^ C.B p s ^^ (C.B q r ^^ C.B q s)) = false
 Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
 Comparison.fibres_are_radical_cosets :: 
 Comparison.fix_move :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x' y1 ;; C.Ind2 x' y' ;; C.B x' y1 = C.B x' y'
@@ -90,6 +92,8 @@ Comparison.lin2_zero :: C.Ind2 u v ;; C.add (C.sm c1 u) (C.sm c2 v) = C.zero
 Comparison.pair_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y' ;; F x y = C.add (C.sm c1 x) (C.sm c2 y)
 Comparison.pair_parity :: 
 Comparison.pair_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y'
+Comparison.pair_turn_fix :: C.B p r = C.B q r
+Comparison.pair_turn_swap :: C.B p q = true
 Comparison.partner_characterization :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → (C.B t p ^^ C.B t' p) = c
 Comparison.perp_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (y : V), C.B a y = false → C.B v y = false
 Comparison.perp_perp_span :: ∀ (z : V), (∀ (s : V), s ∈ l → C.B s z = false) → C.B w z = false
@@ -153,6 +157,7 @@ Comparison.x0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y
 Comparison.xx_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x x = C.sm c x
 Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F C.zero x = C.sm c x
 Comparison.zero_add' :: 
+Comparison.zero_add_pair :: 
 Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
 Count7.count :: 
 Directional.U0_beyond :: k < n

@@ -2,7 +2,7 @@
 the pinned phase inputs (my code, Jan 1 2027). Usage: python3 -I b20_checks.py. Reads REPORT-20.md, COST.md,
 entropy/README.md and entropy/phases.csv with git; runs no peer code."""
 import sys; sys.dont_write_bytecode = True
-import os, re, csv, io, itertools, subprocess, functools
+import os, re, csv, io, json, itertools, subprocess, functools
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); C20 = '5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc'
 blob = lambda p: subprocess.run(['git', 'cat-file', 'blob', f'{C20}:{p}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -64,6 +64,38 @@ dual_cmp = [prog_stats(blob(f'new/blueprint-lease/native/E{rk}Sealeddualdata.obl
 report("the emitted programs: in all 32 request programs (16 kinds at ranks six and eight) the turn count (a two-slot braid counts one turn, as COST.md says) equals the setup (144 or 176) plus COST.md's per-request price, and the assignment count equals setup plus per-request assignments plus 2, the same 2 per session as in the totals; Origin adds 4r + 2 turns; the dual program's comparisons are setup (561, 692) plus 3r",
        all(rows_ok) and len(rows_ok) == 32 and dual_cmp == [561 + 18, 692 + 24] and 'One explicit `produce` costs one' in cost and 'A two-slot `braid` contributes one turn' in cost, str(mism) if mism else "")
 
+# ---------- A3. the historical Dwire and Blueprint 19 totals, rebuilt from the pinned per-job costs ----------
+bt_tot = json.loads(blob('new/blueprint-transport/evidence/totals.json')); bt_cost = json.loads(blob('new/blueprint-transport/evidence/costs.json'))
+def bt_find(n, kind, variant, schedule, direct):
+    rr = [c_ for c_ in bt_cost if c_['n'] == n and c_['kind'] == kind and c_['variant'] == variant and c_['schedule'] == schedule and bool(c_['direct']) == direct]
+    return rr[0] if len(rr) == 1 else None
+def bt_total(parts):
+    o = {}
+    for mult, c_ in parts:
+        for f in ('turns', 'assigned', 'bytes', 'statements', 'output', 'lifts', 'produce'): o[f] = o.get(f, 0) + mult * (c_[f] or 0)
+        for k, v in c_['ops'].items(): o['op.' + k] = o.get('op.' + k, 0) + mult * v
+        o['placed'] = o.get('placed', 0) + mult * c_['ports']; o['compareTableBits'] = o.get('compareTableBits', 0) + mult * c_['ports'] ** 2
+    return o
+rebuilt = {}
+for key, tv in bt_tot.items():
+    six, eight = key.split()[0].split('+'); reuse_ = key.endswith('reuse'); ok_key = []
+    for sch in ('stagger', 'parallel', 'serial'):
+        for d6, d8 in itertools.product((False, True), repeat=2):
+            g = lambda n, kind, var, dd: bt_find(n, kind, var, 'baseline' if var == 'old' else ('stagger' if kind == 'setup' or n == 8 else sch), False if var == 'old' else dd)
+            parts = [(8, g(6, 'setup', six, d6)), (6, g(8, 'setup', eight, d8)), (1575, g(6, 'data', six, d6)), (186, g(8, 'data', eight, d8))]
+            if reuse_: parts += [(8, g(6, 'reuse', six, d6)), (6, g(8, 'reuse', eight, d8))]
+            if any(c_ is None for _, c_ in parts): continue
+            tot = bt_total(parts); common = [f for f in tot if f in tv]
+            if len(common) >= 14 and all(tot[f] == tv[f] for f in common): ok_key.append((sch, d6, d8))
+    rebuilt[key] = ok_key
+dw, b19 = bt_tot['old+old'], bt_tot['five+eight']
+report("the historical totals: all ten entries of Blueprint 19's matched totals (pinned at 5bcfdd53) are rebuilt exactly, field by field, from its per-job costs (8 and 6 setups, 1,575 and 186 requests, one reuse per session in the reuse entries); Dwire is 'old+old' and Blueprint 19 is 'five+eight' with direct variants, and their turns, statements, comparisons, products, XORs, covers and assigned bits are the frontier's rows",
+       all(rebuilt[k] for k in bt_tot) and all(d6 and d8 for (_, d6, d8) in rebuilt['five+eight'])
+       and (dw['turns'], dw['statements'], dw['op.compare'], dw['op.read'], dw['op.change'], dw['op.other'], dw['op.covers'], dw['assigned']) == (91920, 541395, 187650, 102027, 33404, 102427, 22178, 2541182)
+       and (b19['turns'], b19['statements'], b19['op.compare'], b19['op.change'], b19['op.other'], b19['op.covers'], b19['assigned']) == (146387, 574384, 281317, 38783, 78551, 27571, 2538691)
+       and '| Dwire | 91920 | 187650 | 102027 | 33404 | 102427 | 22178 | 2541182 |' in cost and '| Blueprint 19 | 146387 | 281317 | 0 | 38783 | 78551 | 27571 | 2538691 |' in cost
+       and '| Historical Dwire | 11,034 | 91,920 | 541,395 |' in rep and '| Blueprint 19 initialized lifts | 11,034 | 146,387 | 574,384 |' in rep)
+
 alw = {'E6': (31, 12288), 'U6': (1111, 12288), 'E8': (93, 12288), 'U8': (93, 12288), 'stochastic': (433, 0)}
 report("section 7: allowances 12,319 / 13,399 / 12,381 / 12,381 / 433 sum to the 50,913 scalar calls; 12,288 = 8 orbits x 512 phases x 3; five captures write 6+6+8+8+6 = 34 originals; the bank turns are 144+144+176+176+144 = 784",
        sum(a + b for a, b in alw.values()) == 50913 and 8 * 512 * 3 == 12288 and 6 + 6 + 8 + 8 + 6 == 34 and 144 * 3 + 176 * 2 == 784
@@ -76,7 +108,6 @@ X = [int(r_['x6']) for r_ in rows]; N = len(X)
 h = lambda x: bin(51 & x).count('1') % 2; s = [(-1) ** h(x) for x in X]
 tag = lambda x: (x & 1 ^ x >> 1 & 1) | (x >> 2 & 1) << 1 | (x >> 3 & 1) << 2 | ((x >> 4 & 1) ^ (x >> 5 & 1)) << 3
 r19 = subprocess.run(['git', 'cat-file', 'blob', '4c81047f170bcc0ee74dfa3381156a393cdfd3c2:new/fork-beal/after/joint/common/inputs.json'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-import json
 report("the 512 phase inputs of Blueprint 20's entropy appendix are Report 19's; the tag t = (X0+X1, X2, X3, X4+X5) is F.X with F = (1,1,2,4,8,8); every tag has four X",
        N == 512 and X == json.loads(r19)['X'] and all(int(r_['tag']) == tag(int(r_['x6'])) for r_ in rows) and all(sum(1 for x in range(64) if tag(x) == t) == 4 for t in range(16)))
 vec = lambda k: [tuple(sum(s[(i + l) % N] for i in range(N) if tag(X[i]) == t) for l in range(k)) for t in range(16)]

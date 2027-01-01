@@ -22,7 +22,7 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
 | [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |
 
-Lean rows 99 to 105 are in `../checks/lean/Chain.lean` (log `../checks/lean/Chain.log`).
+Lean rows 99 to 106 are in `../checks/lean/Chain.lean` (log `../checks/lean/Chain.log`).
 
 ## Replay
 

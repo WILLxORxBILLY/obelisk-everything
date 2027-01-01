@@ -9,7 +9,7 @@ done
 if node render_check.js | diff -u render_check.log - > /dev/null; then echo "SAME    render_check.js"; else echo "CHANGED render_check.js"; fail=1; fi
 if command -v lean >/dev/null || [ -x "$HOME/.elan/bin/lean" ]; then
   LEAN=$(command -v lean || echo "$HOME/.elan/bin/lean")
-  if (cd ../checks/lean && "$LEAN" Chain.lean) | diff -u ../checks/lean/Chain.log - > /dev/null; then echo "SAME    Chain.lean (rows 1 to 105)"; else echo "CHANGED Chain.lean"; fail=1; fi
+  if (cd ../checks/lean && "$LEAN" Chain.lean) | diff -u ../checks/lean/Chain.log - > /dev/null; then echo "SAME    Chain.lean (rows 1 to 106)"; else echo "CHANGED Chain.lean"; fail=1; fi
 fi
 sha256sum -c --quiet SHA256SUMS && echo "SAME    SHA256SUMS"
 [ $fail = 0 ] && echo "ALL SAME" || { echo "SOME CHECKS CHANGED"; exit 1; }
